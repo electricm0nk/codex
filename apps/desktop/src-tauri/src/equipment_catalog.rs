@@ -556,6 +556,14 @@ pub fn build_equipment_catalog() -> EquipmentCatalogResponse {
         .chain(equipment_gap_tables::equipment_gap_rows().map(map_gap_entry))
         .collect::<Vec<_>>();
 
+    // The approved name for a record whose own name is an unfilled template; a `(Base)` row keeps its
+    // name, which `market_name` and `hidden_from_market` read.
+    for entry in &mut entries {
+        if !entry.name.ends_with(" (Base)") {
+            entry.name = codex::rules_core::display_name::display_name(&entry.key, &entry.name);
+        }
+    }
+
     let mut types_error = None;
     match codex::rules_core::equipment_types::equipment_types() {
         Ok(types) => {
@@ -2695,5 +2703,15 @@ mod tests {
         assert_eq!(wire["variants"][0]["modifierKey"], "Special Ability ~ +1 ~ Weapon");
         let filter: MarketFilter = serde_json::from_value(serde_json::json!({ "category": "magicItem" })).unwrap();
         assert_eq!(filter.category, MarketCategory::MagicItem);
+    }
+
+    /// E4.2: the Equipment Catalog screen reads the same catalog as the Market, so an approved name
+    /// shows there too, not only on a Market row.
+    #[test]
+    fn the_catalog_shows_an_approved_name_not_the_unfilled_template() {
+        let catalog = build_equipment_catalog();
+        let hill = catalog.entries.iter().find(|e| e.key == "Giant Hide (Hill)").expect("the Hill giant-hide record is in the catalog");
+        assert_eq!(hill.name, "Hill Giant-hide");
+        assert!(catalog.entries.iter().all(|e| !codex::rules_core::display_name::holds_placeholder(&e.name) || e.name.ends_with(" (Base)")));
     }
 }
