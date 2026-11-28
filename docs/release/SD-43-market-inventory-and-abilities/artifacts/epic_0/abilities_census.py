@@ -679,6 +679,12 @@ def build(root) -> dict:
                               "cause": ("ingest: the oracle types members into it on {lines} line(s) ({mod_lines} "
                                         ".MOD) that the corpus does not apply").format(**oh) if oh["lines"]
                                        else "the books in the corpus define no members"})
+    # E3.32: the Favored Class sub-tab's one data gap (the sentence is `RACE_ALTERNATES_GAP` in src/rules_core/ability_budget.rs).
+    data_gaps.append({"subtab": "Favored Class", "pool": "favored_class_bonus",
+                      "sentence": ("The corpus holds none of the race alternate favored class options (PCGen's Advanced Player's "
+                                   "Guide / Advanced Race Guide lists name 703 favored class bonus options; the converted books carry "
+                                   "only the Core Rulebook's +1 hit point and +1 skill rank), so only those two can be taken."),
+                      "cause": "the books in the corpus define none of the race alternates (artifacts/epic_3/E3.8/figures.py counts 703 in the oracle)"})
     no_category = sorted(n for n, r in pool_rows.items() if r["abilitycategory"] is None)
 
     return {

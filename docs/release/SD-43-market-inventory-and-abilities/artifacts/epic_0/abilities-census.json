@@ -524,7 +524,7 @@
    "budget": "abilities.budget.class_features.<pool>.{granted,spent,remaining} rows (ability_budget.rs, E3.4)",
    "budget_grep": {
     "pattern": "abilities\\.budget|pool_budget|class_feature[a-z_]*\\.budget",
-    "matches": 39
+    "matches": 46
    },
    "prereq_add_path": "none",
    "prereq_grep": {
@@ -13640,6 +13640,12 @@
    "pool": "Viking Bonus Feat",
    "sentence": "The corpus holds no Viking Bonus Feat records to select.",
    "cause": "the books in the corpus define no members"
+  },
+  {
+   "subtab": "Favored Class",
+   "pool": "favored_class_bonus",
+   "sentence": "The corpus holds none of the race alternate favored class options (PCGen's Advanced Player's Guide / Advanced Race Guide lists name 703 favored class bonus options; the converted books carry only the Core Rulebook's +1 hit point and +1 skill rank), so only those two can be taken.",
+   "cause": "the books in the corpus define none of the race alternates (artifacts/epic_3/E3.8/figures.py counts 703 in the oracle)"
   }
  ]
 }

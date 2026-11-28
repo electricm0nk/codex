@@ -141,10 +141,11 @@ Grantor `other` = the owner (key text before ' ~ ') is neither a corpus class no
 
 ## Data-gap list
 
-3 entries.
+4 entries.
 
 - Class Features / Canny Foe: The corpus holds no Canny Foe records to select. Cause: the books in the corpus define no members.
 - Class Features / Swift Powder Choice: The corpus holds no Swift Powder Choice records to select. Cause: the books in the corpus define no members.
 - Class Features / Viking Bonus Feat: The corpus holds no Viking Bonus Feat records to select. Cause: the books in the corpus define no members.
+- Favored Class / favored_class_bonus: The corpus holds none of the race alternate favored class options (PCGen's Advanced Player's Guide / Advanced Race Guide lists name 703 favored class bonus options; the converted books carry only the Core Rulebook's +1 hit point and +1 skill rank), so only those two can be taken. Cause: the books in the corpus define none of the race alternates (artifacts/epic_3/E3.8/figures.py counts 703 in the oracle).
 
-0 of 3 entries are ingest gaps (the oracle has members the corpus does not carry), not book gaps: under decisions.md §18 they are engine/ingest work, not on-screen notices, unless the lead rules otherwise.
+0 of 4 entries are ingest gaps (the oracle has members the corpus does not carry), not book gaps: under decisions.md §18 they are engine/ingest work, not on-screen notices, unless the lead rules otherwise.

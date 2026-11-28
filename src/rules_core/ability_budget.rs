@@ -61,7 +61,7 @@ use std::collections::{BTreeMap, HashMap};
 use std::sync::OnceLock;
 
 use crate::rules_core::character_input::{CharacterClassLevel, CharacterInput, SelectedChoice};
-use crate::rules_core::feat_budget::{feat_pool_of, grant_amount, repeats_the_line};
+use crate::rules_core::feat_budget::{feat_budget, feat_pool_of, grant_amount, repeats_the_line};
 use crate::rules_core::feat_identity;
 use crate::rules_core::ability_prereqs;
 use crate::rules_core::archetype_resolver::{archetype_catalog_entries, archetype_resolve, ARCHETYPE_CHOICE_ID, ARCHETYPE_SELECTION_PREFIX};
@@ -1241,7 +1241,11 @@ fn class_feature_options(package: &SheetRulePackage, input: &CharacterInput, bas
             });
             continue;
         }
-        let Some(selects) = pool_member_selector(package, &held_rules, pool) else { continue };
+        let listed_before = options.len();
+        let Some(selects) = pool_member_selector(package, &held_rules, pool) else {
+            options.push(pool_gap_option(pool));
+            continue;
+        };
         // label -> index in `options` of the record kept for it.
         let mut labels: HashMap<String, usize> = HashMap::new();
         for rule in package.rules.values().filter(|rule| selects(rule) && !rule.label.is_empty()) {
@@ -1275,9 +1279,35 @@ fn class_feature_options(package: &SheetRulePackage, input: &CharacterInput, bas
                 }
             }
         }
+        if options.len() == listed_before {
+            options.push(pool_gap_option(pool));
+        }
+    }
+    // A Feats-sub-tab pool whose member filter admits no feat record (Viking Bonus Feat) is the same gap (E0.1 files it here).
+    for feat_pool in feat_budget(package, input, base, &[]).pools().iter().filter(|p| p.granted > 0 && p.lists_no_feat(package)) {
+        if !options.iter().any(|o| o.pool == feat_pool.id) {
+            options.push(pool_gap_option(&feat_pool.id));
+        }
     }
     options.sort_by(|a, b| (&a.pool, &a.label, &a.id).cmp(&(&b.pool, &b.label, &b.id)));
     options
+}
+
+/// The notice a granted pool with no member renders (E0.1's data-gap list): the books in the corpus define none.
+/// shortcut: the pool's words are its slug title-cased, right for the 3 listed gaps; use the grant's label if a gap needs another casing.
+fn pool_gap_option(pool: &str) -> AbilityOption {
+    let name: Vec<String> = pool.split('_').map(|w| w[..1].to_uppercase() + &w[1..]).collect();
+    let sentence = format!("The corpus holds no {} records to select.", name.join(" "));
+    AbilityOption {
+        id: format!("{pool}:data_gap"),
+        label: name.join(" "),
+        pool: pool.to_owned(),
+        category: Some("not in the corpus".to_owned()),
+        qualified: false,
+        unmet: vec![sentence.clone()],
+        parameter: None,
+        description: Some(sentence),
+    }
 }
 
 fn trait_options(package: &SheetRulePackage, input: &CharacterInput, base: &PilotBaseChassisComputation) -> Vec<AbilityOption> {
@@ -1987,6 +2017,34 @@ mod tests {
         }
         eprintln!("census: granted class-owned class-feature pools {pools}; listing members {listed}; data gap {gap}; memberless {memberless:?}");
         assert!(memberless.is_empty(), "pools listing no member: {memberless:?}");
+    }
+
+    /// E3.32: each pool on E0.1's data-gap list renders its sentence where a held archetype grants it.
+    #[test]
+    fn ability_budget_class_features_granted_pools_on_e0_1_data_gap_list_render_their_sentence() {
+        use crate::rules_core::character_input::SelectedChoice;
+        let census = census();
+        let all = census["data_gap_list"].as_array().expect("gap list");
+        assert_eq!(all.len(), 4, "E0.1 lists three class-feature pool gaps and the Favored Class race alternates");
+        let favored = all.iter().find(|g| g["subtab"] == "Favored Class").expect("the Favored Class gap");
+        assert_eq!(favored["sentence"].as_str(), Some(RACE_ALTERNATES_GAP), "the Favored Class notice is E0.1's sentence");
+        let gaps: Vec<(&str, &str)> = all
+            .iter()
+            .filter(|g| g["subtab"] == "Class Features")
+            .map(|g| (g["pool"].as_str().expect("pool"), g["sentence"].as_str().expect("sentence")))
+            .collect();
+        let holders = [("Canny Foe", "bard_archetype_daredevil"), ("Swift Powder Choice", "cavalier_archetype_musketeer"), ("Viking Bonus Feat", "fighter_archetype_viking")];
+        for (pool, sentence) in gaps {
+            let (_, holder) = holders.iter().find(|(name, _)| *name == pool).expect("a holder for the gap");
+            let (selection, rule) = archetype_records(package(), &archetype_keys()).into_iter().find(|(_, rule)| rule.id.ends_with(holder)).expect("archetype record");
+            let mut input = input_for(&load_sweep_fixture().expect("census fixture"), archetype_class(rule), 20);
+            input.chosen.selected_choices.push(SelectedChoice { choice_set_id: ARCHETYPE_CHOICE_ID.to_owned(), selection_id: selection });
+            let options = ability_options(package(), &input, &compute_pilot_base_chassis(&input), SubTab::ClassFeatures);
+            let slug = crate::rules_core::sheet_rule::id_slug(pool);
+            let shown: Vec<&AbilityOption> = options.iter().filter(|o| o.pool == slug && o.unmet.iter().any(|u| u == sentence)).collect();
+            assert_eq!(shown.len(), 1, "{pool}: one gap notice carrying E0.1's sentence; options {:?}", options.iter().map(|o| (&o.pool, &o.label)).collect::<Vec<_>>());
+            assert!(!shown[0].qualified && shown[0].description.as_deref() == Some(sentence));
+        }
     }
 
     #[test]

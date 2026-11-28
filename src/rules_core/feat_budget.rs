@@ -77,6 +77,14 @@ impl FeatPool {
         self.id.replace('_', " ")
     }
 
+    /// Whether the pool takes only some feats and no feat record of the package is one of them.
+    pub(crate) fn lists_no_feat(&self, package: &SheetRulePackage) -> bool {
+        self.restricted()
+            && !package.rules.values().filter(|rule| rule.pool == FEAT_POOL && !rule.id.contains('#')).any(|rule| {
+                self.admits(&HeldFeat { tag_sets: vec![rule.tags.clone()], ids: vec![rule.id.clone()] })
+            })
+    }
+
     /// Whether the pool takes only some feats.
     fn restricted(&self) -> bool {
         self.admits.is_some() || !self.named.is_empty()
