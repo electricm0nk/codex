@@ -348,7 +348,7 @@ mod tests {
 
     /// E4.2: every row of the approved list ships. For each corpus record the proposal names, the
     /// record's own variant and name resolve to exactly the proposed name, and that name holds no
-    /// placeholder; the slug path (sheet rules) agrees.
+    /// unfilled template; the slug path (sheet rules) agrees.
     #[test]
     fn every_approved_name_ships_for_its_record() {
         let root = crate::support::paths::repo_root();
