@@ -68,3 +68,36 @@ observations per artifact, and every `forward-scope-register.md §1` revisit com
 
 A receipt that lacks any of `closure check`, `RED`, `Does not cover` (and `Looked at` for an MC) fails the
 G-CL greps, and the lead checks it when the card returns (`workflow-instruction.md §2.2`).
+
+- cycle_id: 2026-11-29T22:03:11Z
+  row_or_kind: architecture:truth_up
+  bundle: SD-43
+  branch: d275636dba75e498cfa65952c681b9af926801f9
+  integration_target: origin/develop
+  branch_tip_before: d275636d
+  branch_tip_after: d275636d
+  diff_path_count: 3581
+  docs_touched: []
+  stub_graduations: []
+  stub_regressions: []
+  obsolete_removals: 0
+  cited_path_check: pass
+  relative_link_check: pass
+  evidence_tier_before: (recorded by operator at receipt read time)
+  evidence_tier_after: (recorded by operator at receipt read time)
+  receipt_note: no architecture impact — diff is outside architecture scope
+
+- cycle_id: 2026-11-29T22:10:00Z
+  row_or_kind: architecture:truth_up
+  bundle: SD-43
+  supersedes_note_on: 2026-11-29T22:03:11Z  # the script's own block above mapped 0 docs although 634 paths were in architecture scope
+  branch: tranche-43
+  integration_target: origin/develop
+  docs_touched:
+    - docs/architecture/desktop-app.md  # command count 158 -> 169 (two derivations, 169 = 169); abilities.rs row
+    - docs/architecture/release-pipeline.md  # version stamp 0.22 -> 0.43, bump history, notes-pointer example
+    - docs/architecture/status.md  # command count, Abilities tab, E3.33/E3.34 forwarded
+  claims_critic_refuted: not run (no critic in scripts/architecture_truth_up.py); each new figure re-derived by command instead, 0 refuted
+  cited_path_check: pass
+  relative_link_check: pass
+  receipt_note: hand-mapped; Does not cover — the other 631 in-scope paths (rules-engine.md, persistence.md, pcg-import.md, testing.md floors) were not re-read; their Last-verified lines still name tranche-22
