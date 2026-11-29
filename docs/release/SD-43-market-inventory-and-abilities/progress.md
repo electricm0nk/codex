@@ -69,6 +69,7 @@ Q-22.3 (2026-11-22: rename the Feats tab to Abilities; Feats becomes a sub-tab);
 - E4.G (2026-11-26): names approved, 1 is right
 - Retrospective (2026-11-29): "Ok.  Stay the course.   But I want to point out that we were talking g about being done last Tuesday.   We deafinetly need to talk and records some things in our retrospective.  I feel lime things got out of hand.    Let's finish up and then talk about it when it's done" — E7.2's retrospective records this and leaves a section for the operator conversation, which the lead adds after closure.
 - Promotion (2026-11-29): A — the lead merges `develop` -> `test` as soon as `develop` is green after the SD-43 merge, for this one release only (testers' build). The retrospective talk does not hold up the PR or the merge.
+- E3.33, E3.34 (2026-11-29): document that work for the next stc package - we will address it next time — the lead set both to `forwarded` and wrote `docs/release/SD-44-intake/intake.md` item 1. G-CL exempts `forwarded` only for a card that has a row there.
 - E3.29 (2026-11-27): a — option A: fix all 5 sites in the converter (write scope `crates/codex-ingest/src/pcgen_import/sheet_rule/convert.rs` + a `sheet_rule_convert --write` regeneration).
 
 ### E4.G question (waiting)
