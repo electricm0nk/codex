@@ -51,10 +51,10 @@ Paths are relative to this file (`docs/release/SD-43-market-inventory-and-abilit
 - `../../../retro/sd41-retrospective.md`, `../../../retro/sd40-retrospective.md` — the source of the carried rules
   in `../workflow-instruction.md §12.1`.
 - `../../../retro/sd31-retrospective.md` — the shape the closure retrospective follows.
-- **SD-43's own retrospective — not yet written.** E7.2 writes it under `../../../retro/` from
-  `scripts/retro.py summary --since 2026-11-22 --json` (file name in `../decisions.md §26`) and adds its link to
-  this list in the same commit. This entry deliberately does not spell the file name, so G-CL's
-  `grep -c` for it in this file reads 0 until E7.2 cites it.
+- `../../../retro/sd43-market-inventory-and-abilities-retrospective.md` — **SD-43's own retrospective**, written
+  at E7.2 from `scripts/retro.py summary --since 2026-11-22 --json` (snapshot in
+  `../artifacts/epic_7/E7.2/retro-summary.json`); it records the operator's 2026-11-29 notes and leaves the
+  section "Operator conversation (after closure)" for the lead.
 
 ## The oracle (pinned, never shipped)
 
