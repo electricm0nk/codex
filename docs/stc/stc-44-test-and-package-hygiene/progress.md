@@ -14,7 +14,7 @@ status: planning — no card dispatched
 
 | Epic | Cards | Complete | Status |
 |---|---|---|---|
-| C package and chores | 3 | 1 | C0 complete |
+| C package and chores | 3 | 2 | C0, C1 complete |
 | E0 measure, guards first | 5 | 0 | not started (E0.G is the operator's) |
 | E1 faster test and release process | 9 | 0 | not started |
 | E2 operator samples | 1 | 0 | not started |
@@ -64,6 +64,7 @@ Replies are quoted with their date. A gate reply starts with the card id.
 | Date | Card | Status | SHA | Note |
 |---|---|---|---|---|
 | 2026-11-30 | (authoring) | — | — | Package authored in a planning session. Baselines measured on `e301d33e69`. No card dispatched. |
+| 2026-11-30 | C1 | complete | this commit | SD-43 retrospective corrected (5 text fixes); 5 resolution events; deferrals.open 6 -> 1. Receipt `artifacts/cycle_0/C1_cycle_receipt.md`. |
 
 ## Epic reports
 

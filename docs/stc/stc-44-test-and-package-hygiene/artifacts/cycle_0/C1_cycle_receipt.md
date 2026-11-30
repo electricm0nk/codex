@@ -1,0 +1,24 @@
+# Cycle C1 — cycle_0 / Correct the SD-43 retrospective; resolution events
+
+- **Card ID:** C1   **Model:** sonnet   **RETRO_ACTOR:** stc44-c1
+- **Commit SHA(s):** the commit carrying this file (`git log -1 --format=%H -- docs/stc/stc-44-test-and-package-hygiene/artifacts/cycle_0/C1_cycle_receipt.md`)   **Base SHA:** 403819edb4f36a4013de7d41243bfb92b422ebe1   **Lane / tree:** main / .worktrees/stc44-main
+- **Files touched:** docs/retro/sd43-market-inventory-and-abilities-retrospective.md; docs/retro/events/stc44-c1.jsonl (5 resolution events, the log's own storage); this receipt; kanban.md row; progress.md row. The two package files and the events file are required by the procedure and the retro tool, not by the card text.
+- **FILES YOU OWN closure check:** the retrospective is read by prose only; `git grep -l sd43-market-inventory-and-abilities-retrospective` callers are docs links, none quote the changed lines as data. Retro summary reads docs/retro/events/*.jsonl (new events file is the only registration).
+- **Acceptance criterion (verbatim):** the five text corrections are present; `deferrals.open` equals the number the receipt proves are truly open.
+- **RED (pre-change):** `python3 scripts/retro.py summary --since 2026-11-22 --json` -> deferrals.open = 6, resolved 0; `awk '/21 workflow runs/' <retro> | awk 'END{print NR}'` -> 1 (wanted 0). Matches the lead's RED.
+- **GREEN:** same summary -> open 1, resolved 5, open item 1795839146453-sd43-e3.30-462e96; the 21-runs awk -> 0 (see Figures).
+- **Figures:** run count 20 — `awk '/^- \*\*Run [0-9]*\*\*/' docs/release/SD-43-market-inventory-and-abilities/progress.md | awk 'END{print NR}'`; board 82 complete + 2 forwarded = 84 — `awk -F'|' '$2 ~ /^ (C|E)[0-9]/{gsub(/ /,"",$5); print $5}' <SD-43 kanban> | sort | uniq -c` (the old text summed to 86); `ls -d docs/stc/stc-44-*/ | awk 'END{print NR}'` -> 1.
+- **Row-count command output:** open deferrals 1 of 6 (denominator: deferral events since 2026-11-22).
+- **Timing:** n/a, docs only.
+- **Conservation:** n/a, no tests change.
+- **Build scope verified:** n/a, no code or script change; no cargo run.
+- **Identifier audit:** n/a (no added lines under src crates apps scripts tests tools data); docs only.
+- **Wired-integration four-check audit:** n/a, no code lines added.
+- **Read (instrument and rename cards):** n/a; I read the final edited sections (§1, §3 item 1, §4, Operator conversation).
+- **Movement, four buckets:** closure 5 deferrals (E3.13 via E3.20, SHA 4d1068285f, RED left 1 right 0 -> 5 passed; E3.26/27/28/29 routed to E3.30, which is complete, 344 of 344 sites diagnosed, SHA aae6f60038); the E3.30 deferral stays open (48 sites, E3.33/E3.34, forwarded to SD-45 intake item 1). reclassification 0, reachability 0, measurement-correction 3 (run count, board sum, dead ls).
+- **Rulings and defaults applied:** operator rulings of 2026-11-30 quoted from intake.md item 4; new "code must not name packages" entry placed as item 7 so "point 6" keeps its number.
+- **Does not cover:** I did not re-run the census; closure of the four routed deferrals rests on E3.30's receipt line "344 of 344", not on per-site recount of the 74+1+39+3 sites (117) inside it. The 1 open item is "truly open" by the forwarded status of E3.33/E3.34, not by a re-run.
+- **Status:** complete
+- **Retro events emitted:** 5 resolution
+- **Discovered cards:** none
+- **Next-cycle plan:** C2.

@@ -27,8 +27,10 @@ launch (`git log -1 --format=%ad 314e8c29c5` → 2026-11-22 11:11 -0500, the com
 ## 1. State at writing
 
 - **Board:** 84 card rows (`awk -F'|' '$2 ~ /^ (C|E)[0-9]/' docs/release/SD-43-market-inventory-and-abilities/kanban.md | awk 'END{print NR}'`).
-  81 `complete`, E7.2 (this card) moves to `complete` in the same commit as this file, E7.3 and E7.4 are the
-  closure chain, and **E3.33 and E3.34 are `forwarded`** by the operator's ruling of 2026-11-29 (section 4).
+  82 `complete` (E7.2, this card, E7.3 and E7.4 among them) and **2 `forwarded`** (E3.33 and E3.34, by the operator's
+  ruling of 2026-11-29, section 4): 82 + 2 = 84
+  (`awk -F'|' '$2 ~ /^ (C|E)[0-9]/{gsub(/ /,"",$5); print $5}' docs/release/SD-43-market-inventory-and-abilities/kanban.md | sort | uniq -c`
+  → 82 complete, 2 forwarded; corrected 2026-11-30, the earlier line summed to 86).
 - **Growth:** the package launched with 56 cards (`git show 314e8c29c5:docs/release/SD-43-market-inventory-and-abilities/kanban.md | awk -F'|' '$2 ~ /^ (C|E)[0-9]/' | awk 'END{print NR}'`)
   and closed with 84: 28 added during the run, 23 of them marked `DISCOVERED` in their row
   (`awk -F'|' '$2 ~ /^ (C|E)[0-9]/ && $3 ~ /DISCOVERED/' kanban.md | awk 'END{print NR}'` → 23). By epic
@@ -73,6 +75,8 @@ Tuesday … I feel like things got out of hand."* The log and the board show whe
    closed at 55 of 70 cards (`progress.md` Run 8); each later run finished cards and found more. **Missing
    control:** a scope ruling that multiplies a population should trigger a re-plan with a measured count and a
    date, not a discovery loop.
+   *Note (2026-11-30):* the operator later ruled the growth itself was not the problem ("The scope growth was not the
+   problem"; see "Operator conversation" item 1). The missing control is the re-plan at the 7-day line, not the growth.
 2. **`FILES YOU OWN` was not closed under the change, 24 times.** The prefix says it in capitals and the incident
    still fired 24 times (rule 8: a warning is not a control). The lead's second-call-site grep was text-only; it
    missed DTO producers, boundary types and the ui-smoke spec.
@@ -98,7 +102,7 @@ Tuesday … I feel like things got out of hand."* The log and the board show whe
   that prints both populations. The Class Features DoD (22c) is therefore **not** fully met in SD-43; it is met
   for every site except these 47 (41 + 6).
 - **Forward-scope register §1:** DEF-1 to DEF-4, DEF-6, DEF-7 conditions read 0; DEF-5's condition is met
-  (`ls docs/release/SD-44-*/ | awk 'END{print NR}'` → 1 at writing, the SD-44 intake exists; the feedback round is SD-45 since 2026-11-30); its checker is the operator on
+  (`ls -d docs/stc/stc-44-*/ | awk 'END{print NR}'` → 1, the SD-44 package exists; the feedback round is SD-45 since 2026-11-30); its checker is the operator on
   the alpha after E7.4.
 
 ## 5. The operator's notes (2026-11-29, from `progress.md ## Operator replies`)
@@ -139,7 +143,7 @@ Held 2026-11-30, after PR #427 (develop `9c51a0fbb3`, `alpha-v0.43.169-9c51a0fb`
 2. **The line is a 7-day run.** *"There is a point, however, where too much creep without planning becomes a
    problem. I generally draw the line at a 7 day run. Past that and if nothing else the session is 'dirty'. Too
    much context compression. Token cost starts getting very large. And I lose the ability to do fast testing and
-   iteration."* SD-43 ran 8 calendar days and 21 workflow runs. Control: at planning time, and when a ruling
+   iteration."* SD-43 ran 8 calendar days and 20 workflow runs (`awk '/^- \*\*Run [0-9]*\*\*/' docs/release/SD-43-market-inventory-and-abilities/progress.md | awk 'END{print NR}'` → 20). Control: at planning time, and when a ruling
    multiplies a population (section 7 item 1), a projected run past 7 days stops and is re-planned with the
    operator before dispatch.
 3. **The real concern is the test and release process.** *"what concerned me is that the testing and release
@@ -157,8 +161,13 @@ Held 2026-11-30, after PR #427 (develop `9c51a0fbb3`, `alpha-v0.43.169-9c51a0fb`
    with the purpose. We need to review that inventory for temporary tests that can be pruned, or at least
    archived."*
 6. **Ruling: SD-44 is test work only.** *"SD-44 should be test work only. The other cards that we had kicked to
-   SD-44 should be moved to SD-45."* SD-44's scope is `docs/stc/stc-44-test-and-package-hygiene/intake.md` items 2 and 3; E3.33,
+   SD-44 should be moved to SD-45."* SD-44's scope is `docs/stc/stc-44-test-and-package-hygiene/intake.md` items 2, 3 and 4; E3.33,
    E3.34 and SD-43's feedback round moved to `docs/stc/stc-45-abilities-feedback/intake.md`.
+7. **Ruling: code must not name packages.** *"Our code should not be named for or referencing these in any way.
+   Doing so would be like building your code around the buildnumber - which changes with every build. If something
+   is going to break, i want to know it, i want to fix it. We have done this once before already over the summer but
+   seem to have drifted back."* (`docs/stc/stc-44-test-and-package-hygiene/intake.md` item 4.) Clarified the same day:
+   comments and documentation may still name a package and link its docs.
 
 The lead's own findings for this conversation:
 - The lead did not regenerate the workflow script before runs 18–20, so E3.33 and E3.34 were not dispatched or
