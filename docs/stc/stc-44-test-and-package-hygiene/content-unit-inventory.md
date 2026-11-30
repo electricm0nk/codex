@@ -19,7 +19,7 @@ implementation in the card that uses it.
 
 **Definition.** A test unit is one file that holds tests: (a) a Rust file with a `#[test]` or `#[tokio::test]`
 attribute, in a `tests/` folder or in `src/`; (b) a frontend `*.test.ts`, `*.test.tsx`, `*.test.mjs` or `*.test.js`
-file; (c) a Python `test_*.py` or `*_test.py` file. UI-smoke rows are already inventoried in
+file; (c) a Python `test_*.py` or `*_test.py` file; (d) a shell `test_*.sh`, `test-*.sh`, `*.test.sh` or `*_test.sh` file (kind added by E0.2: the first three kinds missed it). UI-smoke rows are already inventoried in
 `docs/testing/ui-smoke-inventory.md` and are not re-counted here. E0.2 may add a kind this definition misses; if
 it does, it names the kind, its count and its command, and this file is corrected in the same commit.
 
@@ -30,7 +30,8 @@ it does, it names the kind, its count and its command, and this file is correcte
 | … of those, outside `tests/` folders | 422 of 1,041 | `git grep -l -E '#\[test\]' -- '*.rs' \| awk '!/(^\|\/)tests?\//' \| awk 'END{print NR}'` |
 | Frontend test files | 232 | `git ls-files \| awk '/\.test\.(ts\|tsx\|mjs\|js)$/' \| awk 'END{print NR}'` |
 | Python test files | 76 | `git ls-files \| awk -F/ '$NF ~ /^test_.*\.py$\|_test\.py$/' \| awk 'END{print NR}'` |
-| **Planning total** | **1,349** (1,041 + 232 + 76) | the three commands above |
+| Shell test files (added by E0.2) | 15 | `git ls-files \| awk -F/ '$NF ~ /^test[_-].*\.sh$\|\.test\.sh$\|_test\.sh$/' \| awk 'END{print NR}'` |
+| **Planning total** | **1,364** (1,041 + 232 + 76 + 15; was 1,349 before E0.2 added shell) | `python3 scripts/test_inventory.py census \| awk 'END{print NR}'` |
 | `#[test]` attributes (single tests, Rust) | 10,120 | `git grep -h -E '#\[test\]' -- '*.rs' \| awk 'END{print NR}'` |
 | Root-crate test programs | 292 | `ls tests/*.rs \| awk 'END{print NR}'` |
 

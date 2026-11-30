@@ -15,7 +15,7 @@ status: planning — no card dispatched
 | Epic | Cards | Complete | Status |
 |---|---|---|---|
 | C package and chores | 3 | 3 | C0, C1, C2 complete |
-| E0 measure, guards first | 5 | 0 | not started (E0.G is the operator's) |
+| E0 measure, guards first | 5 | 1 | E0.2 complete (E0.G is the operator's) |
 | E1 faster test and release process | 9 | 0 | not started |
 | E2 operator samples | 1 | 0 | not started |
 | E3 evaluate, prune, rename, inventory | 8 | 0 | not started (E3.G is the operator's) |
@@ -66,6 +66,7 @@ Replies are quoted with their date. A gate reply starts with the card id.
 | 2026-11-30 | (authoring) | — | — | Package authored in a planning session. Baselines measured on `e301d33e69`. No card dispatched. |
 | 2026-11-30 | C1 | complete | this commit | SD-43 retrospective corrected (5 text fixes); 5 resolution events; deferrals.open 6 -> 1. Receipt `artifacts/cycle_0/C1_cycle_receipt.md`. |
 | 2026-11-30 | C2 | complete | this commit | 0.44.0 on the version surfaces; pointer = tranche 44 + this package's interim notes; resolver accepts docs/stc/<dir>/release-notes.md. Receipt `artifacts/cycle_0/C2_cycle_receipt.md`. |
+| 2026-11-30 | E0.2 | complete | (see receipt) | `scripts/test_inventory.py census`: 1,364 units; added shell kind (15). |
 
 ## Epic reports
 

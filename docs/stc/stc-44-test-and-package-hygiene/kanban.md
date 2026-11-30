@@ -31,7 +31,7 @@ work. **Cargo:** `no`, `1` (one slot), or `all` (all three slots: a timing run o
 | C1 | Correct the SD-43 retrospective; resolution events | sonnet | complete | C0 | main | no | — | A | `artifacts/cycle_0/C1_cycle_receipt.md` |
 | C2 | Version 0.44.0, release pointer, interim notes | sonnet | complete | C0 | main | no | — | A | `artifacts/cycle_0/C2_cycle_receipt.md` |
 | E0.1 | Timing baseline; cause of the local/CI gap | opus | todo | C0 | speed | all | — | A | |
-| E0.2 | Test census script | sonnet | todo | C0 | tests | no | — | A | |
+| E0.2 | Test census script | sonnet | complete | C0 | tests | no | — | A | `artifacts/epic_0/E0.2_cycle_receipt.md` |
 | E0.3 | Package-name guard, count only | opus | todo | C0 | guard | no | gate | A | |
 | E0.4 | Size the work; run plan with dates and target | opus | todo | E0.1, E0.2, E0.3 | main | no | — | A | |
 | E0.G | Operator accepts the target and the dates | operator | todo | E0.4 | main | no | — | A | |
