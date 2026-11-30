@@ -26,14 +26,14 @@ The Class Features choices SD-43 did not reach (SD-43 E3.33 and E3.34) are now `
 ## 2. Operator sample files moved: 5 tests now skip
 
 - **Raised:** 2026-11-30. During the post-SD-43 cleanup the operator moved `~/sample_pcg/` to `~/workspace/outbox/codex/samples/` and chose to point the tests at the new place.
-- **What breaks:** 5 tests read `$HOME/sample_pcg/` (`git grep -n sample_pcg`). With the folder gone they print `SKIPPED` and pass, so the operator-file import and parity checks no longer run:
+- **What breaks:** 5 tests and 1 script read `$HOME/sample_pcg/` (`git grep -l sample_pcg -- ':!*.md'` prints 6 files; the sixth is `scripts/oracle_harness/pcg_import_parity/run.sh`). With the folder gone they print `SKIPPED` and pass, so the operator-file import and parity checks no longer run:
   - `crates/codex-ingest/tests/pcg_import_diagnosis.rs`
   - `crates/codex-ingest/tests/pcg_import_operator_file.rs`
   - `crates/codex-ingest/tests/pcg_import_parity.rs`
   - `apps/desktop/src-tauri/src/import_operator_file.rs`
   - `apps/desktop/src-tauri/src/pcg_import_parity_desktop.rs`
-- **The change:** read the operator's samples from `$HOME/workspace/outbox/codex/samples/` (one shared helper, not five copies of the path); keep `$CODEX_SD42_PCG` as the override; outputs (`parity/`, `diagnosis/`) stay beside the input. Update the doc comments that name `$HOME/sample_pcg`.
-- **Acceptance:** with the samples present, each of the 5 tests runs (no `SKIPPED` line) and passes; `git grep -n sample_pcg` prints nothing.
+- **The change:** read the operator's samples from `$HOME/workspace/outbox/codex/samples/` (one shared helper, not five copies of the path); keep the override, renamed from `$CODEX_SD42_PCG` to `$CODEX_OPERATOR_PCG` (item 4 forbids a package name in a string literal; corrected 2026-11-30); outputs (`parity/`, `diagnosis/`) stay beside the input. Update the doc comments that name `$HOME/sample_pcg`.
+- **Acceptance:** with the samples present, each of the 5 tests runs (no `SKIPPED` line) and passes; `git grep -n sample_pcg -- ':!*.md'` prints nothing (docs are excluded: this intake names the old path).
 
 ## 3. Test inventory, naming and pruning (the SD-44 core)
 
@@ -57,7 +57,7 @@ The Class Features choices SD-43 did not reach (SD-43 E3.33 and E3.34) are now `
 - **Raised:** 2026-11-30, SD-43 retrospective. The operator chose to move every bundle, closed ones too, to the chassis naming `docs/stc/stc-<##>-<description>/` (global `stc-bundle-authoring` v1.5.1 + `stc-codex-overlay`), and gave the reason: *"Our code should not be named for or referencing these in any way. Doing so would be like building your code around the buildnumber - which changes with every build. If something is going to break, i want to know it, i want to fix it. We have done this once before already over the summer but seem to have drifted back."*
 - **Why it drifted:** the repo-local skill `.claude/skills/stc-authoring/SKILL.md` still says `docs/release/SD-NN-<slug>/` and wins over the global chassis in this repo; nothing fails when code names a package.
 - **Measured 2026-11-30 on `origin/develop` `9c51a0fbb3`** (docs and `*.md` excluded unless stated):
-  - 35 package folders under `docs/release/SD-*` (`ls -d docs/release/SD-* | awk 'END{print NR}'`).
+  - 34 package folders under `docs/release/SD-*` (`ls -d docs/release/SD-* | awk 'END{print NR}'`; re-measured on `e301d33e69`, corrected from 35).
   - `docs/release/` path in 281 files, 536 lines (`git grep -l -E 'docs/release/' -- ':!docs' ':!*.md' | awk 'END{print NR}'`; lines: `git grep -c … | awk -F: '{s+=$NF} END{print s}'`). Top: `src/rules_core` 58, `crates/codex-ingest` 51, `apps/desktop` 35, `.github/workflows` 5.
   - `SD-<n>` in 1,764 source files (`git grep -l -E 'SD-[0-9]+' -- '*.rs' '*.ts' '*.tsx' '*.py' '*.sh' '*.mjs' '*.yml' | awk 'END{print NR}'`); most are comments, not yet split by kind.
   - `sd<n>_`/`sd<n>-` names in 1,020 files, 5,075 lines; `tranche<n>` in 82 files.
