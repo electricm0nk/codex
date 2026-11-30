@@ -451,6 +451,22 @@ function pressKey(key) {
   }
 }
 
+// Print's Save PDF button reads 'Saving…' until the PDF is rendered and written, which on the pegged app takes
+// tens of seconds; a row's own wait and marker budget (12 s) are shorter, so a save waits the label out here.
+// Set by a saving native dialog; the main loop relaunches the app before the next row (see its comment).
+let savedAFile = false;
+
+function waitWhileSaving() {
+  const deadline = Date.now() + 120000;
+  while (Date.now() < deadline) {
+    const { snapshot } = latestSnapshot({ requireFresh: false, timeoutMs: 500 });
+    if (snapshot && !screenContains(snapshot, 'Saving…')) {
+      return;
+    }
+    sleepMs(500);
+  }
+}
+
 // A native file dialog is an X window of its own, so this one step is OS-level input: the command
 // channel only reaches the webview. `relativePath` is from the repo root (an absolute path is kept
 // as given). GTK's chooser takes a typed path after ctrl+L. An open dialog's title starts "Open"; a
@@ -461,7 +477,9 @@ function pressKey(key) {
 function chooseInNativeFileDialog(relativePath) {
   const env = { ...process.env, DISPLAY: `:${driver.displayNum()}` };
   const xdotool = (...args) => spawnSync('xdotool', args, { encoding: 'utf8', env });
-  const deadline = Date.now() + 10000;
+  // After a Save PDF the app's main thread stays at ~100% CPU, so the next dialog maps (and closes) tens of
+  // seconds late; a user's second save works, only slowly (E7.1 r18 hand proof), so these waits are generous.
+  const deadline = Date.now() + 60000;
   let dialog = '';
   while (!dialog && Date.now() < deadline) {
     dialog = xdotool('search', '--onlyvisible', '--name', '^(Open|Save|Create the campaign folder|Add a map)').stdout.trim().split(/\s+/)[0] ?? '';
@@ -502,11 +520,15 @@ function chooseInNativeFileDialog(relativePath) {
       sleepMs(200);
     }
     xdotool('key', 'Return');
-    const closeBy = Date.now() + 3000;
+    const closeBy = Date.now() + (saving ? 45000 : 3000);
     while (stillOpen() && Date.now() < closeBy) {
       sleepMs(250);
     }
     if (!stillOpen()) {
+      if (saving) {
+        waitWhileSaving();
+        savedAFile = true;
+      }
       return;
     }
   }
@@ -921,6 +943,11 @@ function main() {
   process.env.CODEX_UI_PROBE_CMD_FILE = cmdPath;
   USE_XDOTOOL = args.xdotool;
 
+  // Why: the default debug build is so slow the Abilities sub-tabs hang on "Loading" (E3.4, E7.1 incident);
+  // opt-level 2 without debuginfo passes. Set here so every launch and the pcg_import build use one profile.
+  process.env.CARGO_PROFILE_DEV_OPT_LEVEL = '2';
+  process.env.CARGO_PROFILE_DEV_DEBUG = '0';
+
   const outDir = resolve(args.out ?? join(driver.APP_ROOT, 'scripts', 'ui-smoke', '.out', agent));
   mkdirSync(outDir, { recursive: true });
 
@@ -1150,7 +1177,30 @@ function main() {
   let consecutiveStalls = 0;
   let autoRelaunches = 0;
 
+  // Why a relaunch after a save: once a PDF is saved the app's main thread sits at ~100% CPU (retro incident
+  // save-pdf-main-thread-spin, root cause not found), so the next rows' commands go unacknowledged for minutes. A
+  // fresh process on the same isolated data root is what a user gets by reopening the app; no row is skipped.
+  function relaunchAfterSave(afterId) {
+    console.log(`run.mjs: '${afterId}' saved a file; relaunching the app (main thread spins after a save).`);
+    driver.stop();
+    const staleTs = readProbeFile(probePath)?.ts ?? 0;
+    const launchResult = driver.launch(childEnv);
+    const firstProbeTimeoutMs = Number(process.env.RUN_DESKTOP_FIRST_PROBE_TIMEOUT_MS) || 180000;
+    const { snapshot } = launchResult.status === 0 ? pollForFreshProbe(probePath, staleTs, firstProbeTimeoutMs, 250) : {};
+    const problem = snapshot ? liveIsolationProblem() : 'the app did not relaunch with a fresh probe report';
+    if (problem) {
+      console.error(`run.mjs: relaunch after save failed -- ${problem}. Stopping.`);
+      driver.stop();
+      process.exitCode = 2;
+      return false;
+    }
+    lastSeenTs = snapshot.ts ?? 0;
+    sleepMs(1500); // same cold-launch settle as the initial launch.
+    return true;
+  }
+
   for (const row of rows) {
+    savedAFile = false;
     let result = executeRow(row);
 
     if (looksLikeChannelStall(result)) {
@@ -1213,6 +1263,10 @@ function main() {
     console.log(`${marker}  ${result.id}${result.reason ? `  -- ${result.reason}` : ''}`);
 
     writeResults(outDir, results);
+
+    if (savedAFile && row !== rows[rows.length - 1] && !relaunchAfterSave(row.id)) {
+      return;
+    }
   }
 
   // Fallback clipboard extraction is only reachable when the probe file

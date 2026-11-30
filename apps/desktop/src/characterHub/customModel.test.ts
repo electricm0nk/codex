@@ -12,6 +12,7 @@ import {
   NO_OVERRIDES,
   OVERRIDE_TOGGLES,
   withOverride,
+  withRestText,
   customProblems,
   customSummaryLines,
   grantTargetLabel,
@@ -26,6 +27,7 @@ import {
   sheetSwimSpeed,
   sheetFlySpeed,
   withCustomSkillPoints,
+  withFavoredSkillRanks,
   type CharacterCustom,
   type CustomRecord,
 } from './customModel';
@@ -47,6 +49,10 @@ function verifiesTheSheetNumbersFollowTheGrants() {
   assertEqual(withCustomHitPoints(null, custom), null, 'an unknown total stays unknown');
   assertEqual(withCustomSkillPoints(8, custom), 11, 'the skill pool includes the grant');
   assertEqual(withCustomSkillPoints(null, custom), null, 'an unknown pool stays unknown');
+  const favored = [{ id: 'favored_class.skill_ranks', value: 1, detail: '' }];
+  assertEqual(withFavoredSkillRanks(8, favored), 9, 'the skill pool adds the engine favored class rank');
+  assertEqual(withFavoredSkillRanks(8, []), 8, 'no favored class row adds nothing');
+  assertEqual(withFavoredSkillRanks(null, favored), null, 'an unknown pool stays unknown');
   assertEqual(withCustomHitPoints(20, EMPTY_CUSTOM), 20, 'no grants, no change');
   assertEqual(withCustomSkillPoints(3, withGrants(grant('x', 'skill_points', -9))), 0, 'the pool never goes below zero');
 }
@@ -161,10 +167,12 @@ function verifiesTheMarketCannotSellACustomItem() {
   assertEqual(sellableCopies([copy('item:longsword'), copy('custom:a')]).map((row) => row.itemId).join(), 'item:longsword', 'the custom row is off the Sell list');
 }
 
-function verifiesTheOverridesGroupHoldsTheBackendsNineFlags() {
-  assertEqual(OVERRIDE_TOGGLES.length, 9, 'nine toggles');
-  assertEqual(new Set(OVERRIDE_TOGGLES.map((toggle) => toggle.key)).size, 9, 'each flag once');
+function verifiesTheOverridesGroupHoldsTheBackendsElevenFlags() {
+  assertEqual(OVERRIDE_TOGGLES.length, 12, 'twelve toggles');
+  assertEqual(new Set(OVERRIDE_TOGGLES.map((toggle) => toggle.key)).size, 12, 'each flag once');
   assertEqual(OVERRIDE_TOGGLES.find((toggle) => toggle.key === 'ignoreContainerCapacity')?.label, 'Ignore container capacity limits', 'decisions.md §32 (b)');
+  assertEqual(OVERRIDE_TOGGLES.find((toggle) => toggle.key === 'ignoreAbilityBudget')?.label, 'Ignore the ability budget', 'SD-43 E3.10');
+  assertEqual(OVERRIDE_TOGGLES.find((toggle) => toggle.key === 'abilitiesWithoutPrerequisites')?.label, 'Abilities without prerequisites', 'SD-43 E3.10');
   assertEqual(customOverrides(EMPTY_CUSTOM).ignoreContainerCapacity, false, 'off for data saved before it');
   assertEqual(OVERRIDE_TOGGLES.map((toggle) => toggle.key).sort().join(), Object.keys(NO_OVERRIDES).sort().join(), 'every flag has its toggle');
   assertEqual(customOverrides(EMPTY_CUSTOM).ignoreSlotLimits, false, 'data saved before the flags reads all off');
@@ -175,6 +183,16 @@ function verifiesTheOverridesGroupHoldsTheBackendsNineFlags() {
   assertEqual(customIsEmpty(on), true, 'a flag alone prints no Custom page');
 }
 
+function verifiesTheRestTextOverrideSavesAndClears() {
+  const set = withRestText(EMPTY_CUSTOM, 'X');
+  assertEqual(JSON.stringify(set).includes('"restText":"X"'), true, 'saving rest text X writes restText: "X"');
+  const cleared = withRestText(set, '  ');
+  assertEqual('restText' in cleared, false, 'clearing removes the field so the table rows return');
+  assertEqual(customProblems(withRestText(EMPTY_CUSTOM, 'x'.repeat(10_001))).length, 1, 'over-long rest text is a named problem');
+  assertEqual(customProblems(withRestText(EMPTY_CUSTOM, 'x'.repeat(10_000))).length, 0, 'the limit itself is allowed');
+}
+
+verifiesTheRestTextOverrideSavesAndClears();
 verifiesGrantTotalsSumPerTarget();
 verifiesTheSheetNumbersFollowTheGrants();
 verifiesBlankEntriesAreNamedProblemsNotSilentlyDropped();
@@ -186,6 +204,6 @@ verifiesTheBonusProblemsMatchTheBackend();
 verifiesTheTwoTotalsTheSheetHoldsTakeTheEngineRow();
 verifiesSwimAndFlyReadTheEngineRows();
 verifiesTheMarketCannotSellACustomItem();
-verifiesTheOverridesGroupHoldsTheBackendsNineFlags();
+verifiesTheOverridesGroupHoldsTheBackendsElevenFlags();
 verifiesTheCreatedItemFieldsMatchTheBackend();
 console.log('customModel.test.ts: all assertions passed');

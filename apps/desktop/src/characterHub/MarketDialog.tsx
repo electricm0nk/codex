@@ -1,13 +1,23 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { gpToCopper } from '../boundary/characterMoney';
-import type { HeldEquipmentCopyDto } from '../boundary/listHeldEquipment';
+import type { CopyKeyDto, HeldEquipmentCopyDto } from '../boundary/listHeldEquipment';
 import type { MarketCategory } from '../boundary/listMarket';
 import type { CustomEquipmentBuild } from '../boundary/purchaseCustomEquipment';
 import { BuyCustomDialog } from './BuyCustomDialog';
 import { CreateItemDialog, type CreateItemFields } from './CreateItemDialog';
+import { ItemStats, type ItemStatsDto } from './GearDetail';
 import { wornLabel } from './gearScreenModel';
-import { filterItemPickerEntries, formatMarketPrice, MARKET_ROW_LIMIT, marketPriceGp, marketShownRows } from './itemPickerFilter';
+import {
+  filterItemPickerEntries,
+  formatMarketPrice,
+  MARKET_ROW_PX,
+  marketFilterColumns,
+  marketPriceGp,
+  marketShownRows,
+  marketWindow,
+  type MarketFilterColumnView,
+} from './itemPickerFilter';
 import {
   affordable,
   buyNegotiateGp,
@@ -42,7 +52,7 @@ export const MARKET_CATEGORIES: ReadonlyArray<{ value: MarketCategory; label: st
 ];
 
 /** A held stack the Sell list shows; a Pathfinder stack also says its pieces. */
-export type MarketHeldCopy = HeldEquipmentCopyDto & { quantity?: number; baseQuantity?: number };
+export type MarketHeldCopy = HeldEquipmentCopyDto & { quantity?: number; baseQuantity?: number; copies?: CopyKeyDto[] };
 
 /** Quantity (bundles to buy, pieces to sell) and the agreed total, when the player negotiated one. */
 export interface MarketDeal {
@@ -88,6 +98,37 @@ export interface MarketDealsProps {
   onCancelNegotiation: () => void;
 }
 
+/** What the whole held stack sells for under `mode`: the engine's sell rule (`sellNegotiateGp`), `null` without a listed price. */
+export function sellValueGp(row: MarketTableRow | null, copy: MarketHeldCopy, mode: PriceMode): number | null {
+  return row ? sellNegotiateGp(marketPriceGp(row, copy.bonus), copy.quantity ?? 1, copy.baseQuantity ?? 1, mode) : null;
+}
+
+/** A legacy `item:longsword` id and the Market's `Longsword (Base)` key name one record. */
+const recordName = (id: string) => id.replace(/^item:/, '').replace(/ \(base\)$/i, '').replace(/[_\s]+/g, ' ').toLowerCase();
+
+/** The held copy's own Market row among `rows`, named as the Market names it (a custom name is not). */
+export function rowOfHeldCopy(rows: MarketTableRow[], copy: MarketHeldCopy): MarketTableRow | null {
+  const legacy = copy.itemId.startsWith('item:');
+  return (
+    rows.find(
+      (row) =>
+        (row.key === copy.itemId || (legacy && recordName(row.key) === recordName(copy.itemId))) &&
+        (copy.bonus === 0 ? row.name : row.variants.find((variant) => variant.bonus === copy.bonus)?.name) === copy.name,
+    ) ?? null
+  );
+}
+
+/** `loaded` plus every category's list not yet in it, so a held copy finds its row whatever tab is open. */
+export async function loadHeldLists(
+  loadRows: (category: MarketCategory) => Promise<MarketTableRow[]>,
+  categories: ReadonlyArray<{ value: MarketCategory }>,
+  loaded: Partial<Record<MarketCategory, MarketTableRow[]>>,
+): Promise<Partial<Record<MarketCategory, MarketTableRow[]>>> {
+  const missing = categories.map((entry) => entry.value).filter((value) => !loaded[value]);
+  const lists = await Promise.all(missing.map((value) => loadRows(value).catch(() => undefined)));
+  return Object.fromEntries([...Object.entries(loaded), ...missing.flatMap((value, at) => (lists[at] ? [[value, lists[at]]] : []))]);
+}
+
 export interface MarketDialogViewProps {
   category: MarketCategory;
   onCategory: (category: MarketCategory) => void;
@@ -111,6 +152,8 @@ export interface MarketDialogViewProps {
   /** What the character holds, one row per stack; `null` until it has loaded. */
   inventory: MarketHeldCopy[] | null;
   onSell: (copy: MarketHeldCopy) => void;
+  /** The gp one held stack sells for under the live price option; `null` is no price. Absent, the row has no value cell. */
+  sellValue?: (copy: MarketHeldCopy) => number | null;
   priceMode: PriceMode;
   onPriceModeChange: (mode: PriceMode) => void;
   /** A buy or sale is in flight: a second click must not charge twice. */
@@ -127,6 +170,16 @@ export interface MarketDialogViewProps {
   onBuyCustom?: () => void;
   /** Opens Create; absent, there is no Create. */
   onCreate?: () => void;
+  /** The engine's stats for the highlighted row at the chosen `+N` (`decisions.md §13`); absent or `null`, the box shows the prose alone. */
+  stats?: ItemStatsDto | null;
+  /** Why the stats could not be read. */
+  statsError?: string | null;
+  /** How many rows the current category holds before search and filters (the header's second N). */
+  totalRows?: number;
+  /** The filter column (`marketFilters.ts`); absent or empty, there is none. */
+  filterColumns?: MarketFilterColumnView[];
+  /** Picks a column's value; `null` is All. */
+  onFilter?: (column: string, value: string | null) => void;
 }
 
 function weightLabel(row: MarketTableRow): string {
@@ -137,10 +190,23 @@ function slotLabel(row: MarketTableRow): string {
   return row.slot && row.slot !== 'none' ? wornLabel(row.slot) : '—';
 }
 
+// Fixed widths so the windowed rows keep one height; Item takes the rest.
+const SORT_COLUMN_WIDTH: Record<MarketSortColumn, string | undefined> = { item: undefined, price: '6.5rem', weight: '5rem', slot: '6.5rem' };
+
 /** The dialog's face, without state or portal, so a test can render it. */
 export function MarketDialogView(props: MarketDialogViewProps) {
   const selected = props.rows.find((row) => row.key === props.selectedKey) ?? null;
-  const shown = marketShownRows(props.rows) as MarketTableRow[];
+  // The windowed list: only the rows in view (and a few either side) are mounted; spacers keep the scroll height.
+  const scroller = useRef<HTMLDivElement>(null);
+  const [view, setView] = useState({ scrollTop: 0, height: 600 });
+  const measure = () => scroller.current && setView({ scrollTop: scroller.current.scrollTop, height: scroller.current.clientHeight });
+  useEffect(() => {
+    if (scroller.current) scroller.current.scrollTop = 0;
+    measure();
+  }, [props.category, props.rows.length]);
+  const { start, end } = marketWindow(props.rows.length, view.scrollTop, view.height);
+  const shown = props.rows.slice(start, end);
+  const columns = props.onFilter ? props.filterColumns ?? [] : [];
   const price = selected ? marketPriceGp(selected, props.bonus) : null;
   const deals = props.deals;
   const quantity = deals ? parseQuantity(deals.quantity) : 1;
@@ -236,26 +302,59 @@ export function MarketDialogView(props: MarketDialogViewProps) {
       </div>
 
       <div data-testid="market-body" style={{ display: 'flex', flex: 1, minHeight: 0 }}>
+        {columns.length > 0 ? (
+          <aside aria-label="Filters" style={{ borderRight: '1px solid var(--color-border)', flex: '0 0 11rem', minHeight: 0, overflowY: 'auto', padding: '0.5rem 0.6rem' }}>
+            {columns.map((col) => (
+              <div key={col.label} role="group" aria-label={`Filter by ${col.label}`} style={{ marginBottom: '0.75rem' }}>
+                <h3 style={{ fontSize: '0.75rem', letterSpacing: '0.04em', margin: '0.25rem 0 0.3rem', textTransform: 'uppercase' }}>{col.label}</h3>
+                {[{ label: 'All', value: null as string | null, count: col.total }, ...col.options.map((option) => ({ ...option, value: option.label as string | null }))].map((choice) => {
+                  const pressed = choice.value === col.chosen;
+                  return (
+                    <button
+                      key={choice.label}
+                      type="button"
+                      aria-pressed={pressed}
+                      onClick={() => props.onFilter?.(col.label, choice.value)}
+                      style={{
+                        background: pressed ? 'var(--color-surface-2)' : 'none',
+                        border: 'none',
+                        borderLeft: pressed ? '3px solid var(--color-accent)' : '3px solid transparent',
+                        color: pressed ? 'var(--color-accent)' : 'var(--color-text)',
+                        cursor: 'pointer',
+                        display: 'block',
+                        fontSize: '0.8rem',
+                        fontWeight: pressed ? 700 : 400,
+                        padding: '0.15rem 0.4rem',
+                        textAlign: 'left',
+                        width: '100%',
+                      }}
+                    >{`${choice.label} (${choice.count.toLocaleString('en-US')})`}</button>
+                  );
+                })}
+              </div>
+            ))}
+          </aside>
+        ) : null}
         <div style={{ display: 'flex', flex: '2 1 480px', flexDirection: 'column', minHeight: 0 }}>
-          <div style={{ flex: 1, minHeight: 0, overflowY: 'auto' }}>
+          {!props.loading && !props.loadError ? (
+            <p style={{ color: 'var(--color-text-muted)', fontSize: '0.75rem', margin: 0, padding: '0.35rem 0.75rem' }}>
+              <span data-testid="market-count">{`${props.rows.length.toLocaleString('en-US')} of ${(props.totalRows ?? props.rows.length).toLocaleString('en-US')}`}</span> items
+            </p>
+          ) : null}
+          <div ref={scroller} onScroll={measure} style={{ flex: 1, minHeight: 0, overflowY: 'auto' }}>
             {props.loadError ? <p role="alert" style={{ color: 'var(--color-error, #c0392b)', fontSize: '0.85rem', padding: '1rem' }}>{props.loadError}</p> : null}
             {props.loading ? <p style={{ color: 'var(--color-text-muted)', fontSize: '0.85rem', padding: '1rem' }}>Loading…</p> : null}
             {!props.loading && !props.loadError && props.rows.length === 0 ? (
               <p style={{ color: 'var(--color-text-faint)', fontSize: '0.85rem', padding: '1rem', textAlign: 'center' }}>No matches.</p>
             ) : null}
-            {shown.length < props.rows.length ? (
-              <p style={{ color: 'var(--color-text-muted)', fontSize: '0.75rem', margin: 0, padding: '0.5rem 0.75rem' }}>
-                Showing the first {MARKET_ROW_LIMIT} of {props.rows.length.toLocaleString('en-US')}. Search to narrow the list.
-              </p>
-            ) : null}
-            <table data-testid="market-table" style={{ borderCollapse: 'collapse', fontSize: '0.85rem', width: '100%' }}>
+            <table data-testid="market-table" style={{ borderCollapse: 'collapse', fontSize: '0.85rem', tableLayout: 'fixed', width: '100%' }}>
               <thead>
                 <tr>
                   {MARKET_SORT_COLUMNS.map(({ column, label }) => {
                     const sorted = props.sort?.column === column;
                     const arrow = sorted ? (props.sort?.direction === 'asc' ? ' ▲' : ' ▼') : '';
                     return (
-                      <th key={column} style={cell} aria-sort={sorted ? (props.sort?.direction === 'asc' ? 'ascending' : 'descending') : 'none'}>
+                      <th key={column} style={{ ...cell, width: SORT_COLUMN_WIDTH[column] }} aria-sort={sorted ? (props.sort?.direction === 'asc' ? 'ascending' : 'descending') : 'none'}>
                         {props.onSort ? (
                           <button
                             type="button"
@@ -275,38 +374,49 @@ export function MarketDialogView(props: MarketDialogViewProps) {
                 </tr>
               </thead>
               <tbody>
-                {shown.map((row, index) => {
+                {start > 0 ? <tr aria-hidden="true" style={{ height: start * MARKET_ROW_PX }} /> : null}
+                {shown.map((row, offset) => {
+                  const index = start + offset;
                   const active = row.key === props.selectedKey;
                   return (
-                    <tr key={`${row.key}::${index}`} aria-selected={active} onClick={() => props.onSelectRow(row.key)} style={{ background: active ? 'var(--color-surface-2)' : 'none', cursor: 'pointer' }}>
-                      <td style={cell}>
+                    <tr key={`${row.key}::${index}`} aria-selected={active} onClick={() => props.onSelectRow(row.key)} style={{ background: active ? 'var(--color-surface-2)' : 'none', cursor: 'pointer', height: MARKET_ROW_PX }}>
+                      <td style={{ ...cell, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                         <button
                           type="button"
                           aria-pressed={active}
+                          title={row.name}
                           onClick={(event) => {
                             event.stopPropagation();
                             props.onSelectRow(row.key);
                           }}
-                          style={{ background: 'none', border: 'none', color: active ? 'var(--color-accent)' : 'var(--color-text)', cursor: 'pointer', fontWeight: 700, padding: 0, textAlign: 'left' }}
+                          style={{ background: 'none', border: 'none', color: active ? 'var(--color-accent)' : 'var(--color-text)', cursor: 'pointer', fontWeight: 700, maxWidth: '100%', overflow: 'hidden', padding: 0, textAlign: 'left', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
                         >
                           {row.name}
                         </button>
                       </td>
-                      <td style={cell}>{formatMarketPrice(row.priceGp, props.currency)}</td>
-                      <td style={cell}>{weightLabel(row)}</td>
-                      <td style={cell}>{slotLabel(row)}</td>
+                      <td style={{ ...cell, whiteSpace: 'nowrap' }}>{formatMarketPrice(row.priceGp, props.currency)}</td>
+                      <td style={{ ...cell, whiteSpace: 'nowrap' }}>{weightLabel(row)}</td>
+                      <td style={{ ...cell, whiteSpace: 'nowrap' }}>{slotLabel(row)}</td>
                     </tr>
                   );
                 })}
+                {end < props.rows.length ? <tr aria-hidden="true" style={{ height: (props.rows.length - end) * MARKET_ROW_PX }} /> : null}
               </tbody>
             </table>
           </div>
           <div
             data-testid="market-description"
             aria-label="Description"
-            style={{ borderTop: '1px solid var(--color-border)', fontSize: '0.8rem', maxHeight: '9rem', minHeight: '4rem', overflowY: 'auto', padding: '0.5rem 0.75rem', whiteSpace: 'pre-wrap' }}
+            style={{ borderTop: '1px solid var(--color-border)', fontSize: '0.8rem', maxHeight: '18rem', minHeight: '4rem', overflowY: 'auto', padding: '0.5rem 0.75rem', whiteSpace: 'pre-wrap' }}
           >
-            {selected ? (selected.description ?? selected.detail ?? '') || 'No description.' : 'Pick an item to read its description.'}
+            {selected && props.statsError ? <p role="alert" style={{ color: 'var(--color-error, #c0392b)', margin: '0 0 0.3rem' }}>{props.statsError}</p> : null}
+            {selected && props.stats ? (
+              <ItemStats stats={props.stats} slot={selected.slot ?? 'none'} />
+            ) : selected ? (
+              (selected.description ?? selected.detail ?? '') || 'No description.'
+            ) : (
+              'Pick an item to read its description.'
+            )}
           </div>
         </div>
 
@@ -324,6 +434,14 @@ export function MarketDialogView(props: MarketDialogViewProps) {
                       </button>
                     </td>
                     <td style={cell}>{copy.quantity !== undefined && copy.quantity > 1 ? `×${copy.quantity}` : ''}</td>
+                    {props.sellValue ? (
+                      <td data-testid="market-sell-value" style={{ ...cell, whiteSpace: 'nowrap' }}>
+                        {props.priceMode === 'cashless' ? '\u2014' : (() => {
+                          const gp = props.sellValue(copy);
+                          return gp === null ? '\u2014' : formatMarketPrice(gp, props.currency);
+                        })()}
+                      </td>
+                    ) : null}
                     {deals ? (
                       <td style={cell}>
                         <button type="button" disabled={props.busy} onClick={() => deals.onNegotiateSell(copy)} style={smallButton}>
@@ -449,6 +567,8 @@ export function MarketDialog(props: {
   takesDeals?: boolean;
   onBuyCustom?: (build: CustomEquipmentBuild, quantity: number, negotiatedGp?: number) => Promise<MarketOutcome>;
   onCreate?: (fields: CreateItemFields) => Promise<MarketOutcome>;
+  /** Reads the engine's stats for a row at a `+N`; absent (a system shell), the box shows the prose alone. */
+  describeEntry?: (row: MarketTableRow, bonus: number) => Promise<ItemStatsDto>;
   priceMode: PriceMode;
   onPriceModeChange: (mode: PriceMode) => void;
   error: string | null;
@@ -461,6 +581,7 @@ export function MarketDialog(props: {
   const [search, setSearch] = useState('');
   const [sort, setSort] = useState<{ column: MarketSortColumn; direction: SortDirection }>({ column: 'item', direction: 'asc' });
   const [onlyAffordable, setOnlyAffordable] = useState(false);
+  const [chosen, setChosen] = useState<Record<string, string | null>>({});
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
   const [bonus, setBonus] = useState(0);
   const [quantity, setQuantity] = useState('1');
@@ -469,6 +590,7 @@ export function MarketDialog(props: {
   const [subDialog, setSubDialog] = useState<'buyCustom' | 'create' | null>(null);
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState<string | null>(null);
+  const [stats, setStats] = useState<{ key: string; bonus: number; stats: ItemStatsDto | null; error: string | null } | null>(null);
   // Synchronous: two clicks in one frame both see `busy` false in state.
   const inFlight = useRef(false);
 
@@ -496,6 +618,20 @@ export function MarketDialog(props: {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [category, rows]);
+
+  // Held copies are priced from their own lists, whichever tab is open; a list that fails here shows its dash.
+  useEffect(() => {
+    let current = true;
+    void loadHeldLists(props.loadRows, props.categories ?? MARKET_CATEGORIES, {}).then((all) => {
+      if (current) {
+        setLoaded((held) => ({ ...all, ...held }));
+      }
+    });
+    return () => {
+      current = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   function reloadInventory() {
     return props
@@ -557,10 +693,29 @@ export function MarketDialog(props: {
     return failure;
   }
 
+  const describedRow = selectedKey ? (rows ?? []).find((row) => row.key === selectedKey) ?? null : null;
+  useEffect(() => {
+    if (!props.describeEntry || !describedRow) {
+      return;
+    }
+    let current = true;
+    const key = describedRow.key;
+    props
+      .describeEntry(describedRow, bonus)
+      .then((next) => current && setStats({ key, bonus, stats: next, error: null }))
+      .catch((cause: unknown) => current && setStats({ key, bonus, stats: null, error: cause instanceof Error ? cause.message : 'Failed to read the stats.' }));
+    return () => {
+      current = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [describedRow, bonus]);
+  // Only the answer for the row and `+N` on screen; a slower earlier answer never shows.
+  const shownStats = stats && stats.key === selectedKey && stats.bonus === bonus ? stats : null;
+
   const searched = filterItemPickerEntries(rows ?? [], search) as MarketTableRow[];
   const funds = gpToCopper(props.balance);
-  const filtered = onlyAffordable ? searched.filter((row) => affordable(row, 0, props.priceMode, funds)) : searched;
-  const table = sortEntries(filtered, sort.column, sort.direction);
+  const narrowed = onlyAffordable ? searched.filter((row) => affordable(row, 0, props.priceMode, funds)) : searched;
+  const table = sortEntries(marketShownRows(narrowed, category, chosen), sort.column, sort.direction);
   const selectedRow = table.find((candidate) => candidate.key === selectedKey) ?? null;
   const count = parseQuantity(quantity);
   const deal = (negotiated?: string): MarketDeal => {
@@ -569,10 +724,7 @@ export function MarketDialog(props: {
   };
   const sellPieces = (copy: MarketHeldCopy) => Math.min(count, copy.quantity ?? 1);
   /** The held copy's own Market row, when it is loaded and named as the Market names it (a custom name is not). */
-  const rowOfCopy = (copy: MarketHeldCopy) =>
-    Object.values(loaded)
-      .flat()
-      .find((row) => row !== undefined && row.key === copy.itemId && (copy.bonus === 0 ? row.name : row.variants.find((variant) => variant.bonus === copy.bonus)?.name) === copy.name) ?? null;
+  const rowOfCopy = (copy: MarketHeldCopy) => rowOfHeldCopy(Object.values(loaded).flat().filter((row) => row !== undefined), copy);
 
   const deals: MarketDealsProps | undefined = props.takesDeals
     ? {
@@ -619,6 +771,7 @@ export function MarketDialog(props: {
         category={category}
         onCategory={(next) => {
           setCategory(next);
+          setChosen({});
           setSelectedKey(null);
           setBonus(0);
           setNegotiation(null);
@@ -652,6 +805,7 @@ export function MarketDialog(props: {
           void act(() => props.onBuy(selectedRow, bonus, deals ? { quantity: count } : undefined));
         }}
         inventory={inventory}
+        sellValue={(copy) => sellValueGp(rowOfCopy(copy), copy, props.priceMode)}
         onSell={(copy) => void act(() => props.onSell(copy, deals ? { quantity: sellPieces(copy) } : undefined))}
         priceMode={props.priceMode}
         onPriceModeChange={props.onPriceModeChange}
@@ -666,6 +820,11 @@ export function MarketDialog(props: {
         deals={deals}
         onBuyCustom={props.onBuyCustom ? () => setSubDialog('buyCustom') : undefined}
         onCreate={props.onCreate ? () => setSubDialog('create') : undefined}
+        stats={shownStats?.stats ?? null}
+        statsError={shownStats?.error ?? null}
+        totalRows={rows?.length}
+        filterColumns={marketFilterColumns(category, narrowed, chosen)}
+        onFilter={(column, value) => setChosen((held) => ({ ...held, [column]: value }))}
       />
       {subDialog === 'buyCustom' && selectedRow && props.onBuyCustom ? (
         <BuyCustomDialog

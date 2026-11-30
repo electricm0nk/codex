@@ -65,9 +65,16 @@ export interface CharacterCustom {
   devices: CustomRecord[];
   /** Conditions the character is under (`'Shaken'`); empty means the sheet shows `Normal`. */
   conditions: string[];
-  /** What the GM lets this character do without qualifying; the backend sends all nine. */
+  /** What the GM lets this character do without qualifying; the backend sends all eleven. */
   overrides?: CustomOverrides;
+  /** The GM's own rest and recovery words; set, they print instead of the rest table's rows. Absent: the table prints. */
+  restText?: string;
+  /** The House Rule HP-at-level-up method (E6.3); absent: the rules' default, nothing stored. */
+  hpMethod?: HpMethod;
 }
+
+/** The backend's `HpMethod`: how a level gained after the first takes its hit points. */
+export type HpMethod = 'userRolled' | 'random' | 'randomHalfFloor' | 'average' | 'averageRoundUp' | 'maximum' | 'percentage';
 
 /** The backend's `Overrides`: each flag is read by the command enforcing that rule. */
 export interface CustomOverrides {
@@ -80,6 +87,9 @@ export interface CustomOverrides {
   ignoreAlignmentRestrictions: boolean;
   ignoreEncumbrance: boolean;
   ignoreContainerCapacity: boolean;
+  abilitiesWithoutPrerequisites: boolean;
+  ignoreAbilityBudget: boolean;
+  ambidextrous: boolean;
 }
 
 export const NO_OVERRIDES: CustomOverrides = {
@@ -92,9 +102,12 @@ export const NO_OVERRIDES: CustomOverrides = {
   ignoreAlignmentRestrictions: false,
   ignoreEncumbrance: false,
   ignoreContainerCapacity: false,
+  abilitiesWithoutPrerequisites: false,
+  ignoreAbilityBudget: false,
+  ambidextrous: false,
 };
 
-/** The Custom tab's Overrides group, one checkbox each. */
+/** Every flag's label, read by the override tag; the Custom tab shows those House Rules do not own (`CUSTOM_TAB_TOGGLES`). */
 export const OVERRIDE_TOGGLES: ReadonlyArray<{ key: keyof CustomOverrides; label: string }> = [
   { key: 'featsWithoutPrerequisites', label: 'Feats without prerequisites' },
   { key: 'weaponsWithoutProficiency', label: 'Weapons without proficiency' },
@@ -105,6 +118,9 @@ export const OVERRIDE_TOGGLES: ReadonlyArray<{ key: keyof CustomOverrides; label
   { key: 'ignoreAlignmentRestrictions', label: 'Ignore alignment restrictions' },
   { key: 'ignoreEncumbrance', label: 'Ignore encumbrance' },
   { key: 'ignoreContainerCapacity', label: 'Ignore container capacity limits' },
+  { key: 'abilitiesWithoutPrerequisites', label: 'Abilities without prerequisites' },
+  { key: 'ignoreAbilityBudget', label: 'Ignore the ability budget' },
+  { key: 'ambidextrous', label: 'Ambidextrous' },
 ];
 
 /** The character's flags, all off for data saved before they existed. */
@@ -114,6 +130,12 @@ export function customOverrides(custom: CharacterCustom): CustomOverrides {
 
 export function withOverride(custom: CharacterCustom, key: keyof CustomOverrides, on: boolean): CharacterCustom {
   return { ...custom, overrides: { ...customOverrides(custom), [key]: on } };
+}
+
+/** Sets the rest text override; blank removes the field so the table's rows return. */
+export function withRestText(custom: CharacterCustom, text: string): CharacterCustom {
+  const { restText: _dropped, ...rest } = custom;
+  return text.trim() === '' ? rest : { ...rest, restText: text };
 }
 
 export const EMPTY_CUSTOM: CharacterCustom = { grants: [], feats: [], equipment: [], spells: [], devices: [], conditions: [] };
@@ -283,6 +305,14 @@ export function withCustomSkillPoints(total: number | null, custom: CharacterCus
   return total === null ? null : Math.max(0, total + grantTotals(custom).skillPoints);
 }
 
+/**
+ * The skill point pool with the engine's favored class skill ranks (`favored_class.skill_ranks`, SD-43 E3.8:
+ * the engine counts them; this only places its row on the pool). An unknown pool stays unknown.
+ */
+export function withFavoredSkillRanks(total: number | null, explanations: readonly ExplanationDto[]): number | null {
+  return total === null ? null : total + (engineRowValue(explanations, 'favored_class.skill_ranks') ?? 0);
+}
+
 export function customIsEmpty(custom: CharacterCustom): boolean {
   return (
     custom.grants.length === 0 &&
@@ -303,6 +333,9 @@ export function customProblems(custom: CharacterCustom): string[] {
     if (!Number.isInteger(grant.value) || Math.abs(grant.value) > MAX_GRANT_VALUE) {
       problems.push(`The grant "${grant.label || 'unnamed'}" must be a whole number from -${MAX_GRANT_VALUE} to ${MAX_GRANT_VALUE}.`);
     }
+  }
+  if (custom.restText !== undefined && custom.restText.length > MAX_DESCRIPTION) {
+    problems.push(`The rest and recovery text is over ${MAX_DESCRIPTION} characters.`);
   }
   for (const { kind, singular } of CUSTOM_RECORD_KINDS) {
     for (const record of custom[kind]) {

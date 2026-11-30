@@ -31,6 +31,13 @@ Run in this order, after SD-42 is merged:
 - **Display:** plain text. No calculations: do not compute hit points healed or any other number.
 - **Override:** the player can override this text in the custom rules menu.
 - **Placement (operator, 2026-11-18):** the printout, under the bio page.
+- **Adjustment (operator, 2026-11-22):** also show a copy of the same rest and recovery text in the app,
+  on the character screen's **Biography** tab, under the biography text. Same text, same order as the
+  printed sheet. It reads from the same source as the printout, with the same player override. It is
+  not a second copy of the rules.
+  - Code to start from (read, not run): `CharacterSheet.tsx` ~4531, the `Biography` tab (`FreeTextTab`).
+  - Check before building: the Biography text area is one large field that saves on blur. The rest text
+    is read-only and must not be saved into the biography text.
 
 ## 3. ENHANCEMENT: new House Rules menu, per character and per game system
 
@@ -298,3 +305,367 @@ Run in this order, after SD-42 is merged:
 - **Open questions for the operator:** (1) replace the browser handoff, or keep both? (2) how the key
   gets into release builds, and what dev builds do without it (my pick: the Send button is disabled
   with a stated reason, not a fake success); (3) attach diagnostics, and which.
+
+## 14. ENHANCEMENT: Update menu layout — channel selector inside the top block, more padding in the text blocks
+
+- **Reported:** 2026-11-22 (operator).
+- **Ask 1:** the channel selector is a drop-down that sits above the body of the Update menu. Move it
+  into the body of the top block, right next to the `Channel:` label.
+- **Ask 2:** the text blocks have a large margin at the top and on both sides. Release notes wrap in odd
+  places because of it. Give the text more room (reduce the margin, widen the text area).
+- **Code to start from (read from the file list, not yet traced):** `apps/desktop/src/update/ChannelSelector.tsx`,
+  `CheckPanel.tsx`, `installedPanel.tsx`, `lastCheckPanel.tsx`, `Ui.tsx`.
+- **Check before building:** the release-notes text is the test case. Look at a long note at the app's
+  narrowest window and confirm lines wrap at word boundaries.
+
+## 15. ENHANCEMENT: bug report and enhancement screens — direct GitHub stays preferred, an Anonymous selector chooses the API path
+
+- **Reported:** 2026-11-22 (operator). Answers item 13's open question (1): keep both paths.
+- **Ask:**
+  - Direct submit to GitHub stays the preferred channel.
+  - Add a selector on the bug report and enhancement screens: **Anonymous**.
+  - Anonymous off: submit directly to GitHub (today's browser handoff).
+  - Anonymous on: submit through the codex-web report API from item 13. The user needs no GitHub account.
+  - Anonymous on also shows a **Handle** field. Handle is optional, never required. It lets a reporter say who we can thank.
+- **Code to start from (not yet traced):** `apps/desktop/src/feedback/` (`submissionState.ts`, `controlledDefectPayload.ts`).
+- **Rulings (operator, 2026-11-22):**
+  - Screens: the bug report and enhancement screens.
+  - Handle goes in the report `body` as the first line. No API change.
+  - GitHub unavailable: show a message. The user turns Anonymous on themselves. No silent fallback.
+
+## 16. CLEANUP + DECISION: the Options → Developer screen
+
+- **Reported:** 2026-11-22 (operator).
+- **Ask 1:** clear out the **Notes** section. It is old history. Today it shows one line from the backend:
+  `"Real GE-08 authoring workbench snapshot from headless substrate."` (`authoring_workbench.rs:480`,
+  shown at `apps/desktop/src/App.tsx` ~1033, fed by `loadTesterWorkbenchSurface.ts` `notes:`).
+- **Ask 2 (question):** is the screen still worth having?
+- **What I found (read, not run):**
+  - The tab is `developer` in `SettingsModal.tsx`. Its body is inline in `App.tsx` (~893–1045).
+  - It shows: Build, Platform, Backend version + commit, Feature check, Data source, Backend feature
+    check, Diagnostics, Blocked calculations, Explanations, Sources, Update & platform support,
+    Feedback evidence, Notes.
+  - The same `surface` object feeds the **bug** and **enhancement** composers. Those need it. The
+    loader must stay even if the screen goes.
+  - Most of the rest of the screen is GE-08 era workbench output. A player cannot act on it.
+  - Backend version + commit is the one part that is useful in a bug report.
+- **Options:**
+  1. Remove Notes only. Smallest change.
+  2. Slim the screen to build, platform, backend version + commit, update status, and the evidence
+     panel. Remove the GE-08 sections. **My pick.** Keeps what a bug report needs.
+  3. Remove the Developer tab. Show the version + commit line inside the bug and enhancement screens.
+- **Check before building:** grep `surface.notes` and each removed section for other readers; check
+  `FeedbackEvidencePanel` does not depend on a section that goes.
+- **Ruling (operator, 2026-11-22): option 2.** Slim the screen. Keep: build, platform, backend version +
+  commit, update status, and the Feedback evidence panel. Remove: Feature check, Data source,
+  Backend feature check, Diagnostics, Blocked calculations, Explanations, Sources, fallback notice,
+  Notes. The loader stays because the bug and enhancement composers use it.
+
+## 17. ENHANCEMENT: character screen — the top bar stays fixed while the page scrolls
+
+- **Reported:** 2026-11-22 (operator).
+- **Ask:** on the character screen, the top bar holds the menu, the close button, and the character name
+  and class, then a line under it. Keep that bar floating at the top. Scrolling moves only what is
+  below the line.
+- **Addition (operator, 2026-11-22):** the left rail (Character Details) and the right column (abilities
+  and skills) also stay fixed. Only the central pane scrolls. The page itself does not scroll.
+- **Ruling (operator, 2026-11-22):** same behavior on the Starfinder and Cyberpunk sheets. The top bar
+  and the layout stay static on every game system.
+- **Code to start from (read, not run):** `apps/desktop/src/characterHub/CharacterSheet.tsx` ~4553. The bar
+  is a plain `div` with `borderBottom: 2px solid var(--color-accent)`. The sheet wrapper uses
+  `marginTop: -3rem` and `width: 100vw` to escape the page padding. That wrapper may break a plain
+  `position: sticky`, and the bar needs an opaque background so content does not show through.
+- **Check before building:**
+  - The other sheets have their own bars: `StarfinderCharacterSheet.tsx`, `CyberpunkCharacterSheet.tsx`.
+    Prefer one shared layout piece over three copies.
+  - The side columns can be taller than a short window (the skills list is long). Decide whether each
+    side column scrolls on its own when it does not fit. My pick: yes, each side scrolls inside its own
+    column, so nothing is cut off.
+  - The App's own ☰ menu is `fixed` at the top right on screens without a menu (`App.tsx`). Confirm it
+    does not overlap the sticky bar.
+  - Dialogs and the progression drawer sit above the bar (z-index).
+
+## 18. BUG + CORRECTION: the character sheet's "Open <campaign>" button errors, and the big banner went on the wrong screen
+
+- **Reported:** 2026-11-22 (operator).
+- **Ask 1 (correction):** the button to enlarge is the **Open <campaign name>** button on the character
+  screen (under Skills). It should fill that space. SD-42 put the large gradient banner on the Campaign
+  Manager screen instead (`CampaignManagerScreen.tsx` `OpenCampaignBanner`, commit `cd33e7d82d`).
+  Whether the Manager keeps its banner is an open question (below).
+- **Ask 2 (bug):** clicking that button shows
+  `Failed opening a campaign folder: 234b13c1-d676-4731-ac8c-b93c7a8161fe is not an absolute folder path`.
+- **Cause (read from the code, not yet run):**
+  - `CharacterSheet.tsx` ~4425 calls `props.onOpenCampaign(membership.campaignId)`. That value is the
+    campaign's UUID.
+  - The handler in `CharacterHubPage.tsx` ~310 names its argument `campaignDir`, and the backend
+    `open_campaign_folder` (`campaign_folder.rs` `require_absolute`) accepts only an absolute path.
+  - Since SD-42 a campaign is its folder, so the id-to-path step is missing. The membership record
+    probably holds the path (`campaignDir`, seen in `CampaignMembershipDialog.tsx`).
+- **Why tests missed it (state in the plan):** check whether a test clicks this button end to end. A test
+  that passes a fake path to the handler would not catch an id passed in.
+- **Fix shape:** pass the folder path (or resolve id to path in one place), add a failing test first
+  that clicks the button with a real membership row, and enlarge the button to fill its space using the
+  same `ActionBanner` look.
+- **Rulings (operator, 2026-11-22):**
+  - The Campaign Manager screen keeps its banner, but smaller. It does not need to be so large.
+  - A character in several campaigns gets one full-width button per campaign, stacked.
+
+## 19. CLEANUP: move "Corpus Ingest Diagnostic" off the main screen and into Options → Developer
+
+- **Reported:** 2026-11-22 (operator).
+- **Ask:** the main (landing) screen carries a **Corpus Ingest Diagnostic** entry. It is a developer
+  tool. Move it to the Developer tab (item 16).
+- **Code to start from (read, not run):**
+  - Entry point: `LandingScreen.tsx` prop `onCorpusIngestDiagnostic`; wired in `CharacterHubPage.tsx`
+    ~136 (`setMode('corpusIngestDiagnostic')`), screen at ~181.
+  - Panel: `characterHub/CorpusIngestDiagnosticPanel.tsx` (117 lines). It takes `onClose` and runs as a
+    full screen today.
+  - Developer tab: inline in `App.tsx` ~893 (`SettingsModal` panel `developer`).
+- **Check before building:**
+  - The panel is a full screen with its own Close. Inside the Options dialog it should render as a
+    section with no Close button. Decide: embed it in the Developer tab, or keep the screen and put a
+    button on the tab that opens it. My pick: embed it as a section.
+  - Remove the landing-screen entry and the `corpusIngestDiagnostic` mode in `CharacterHubPage.tsx`,
+    with no dead code left behind. Grep for other callers and tests first.
+  - The panel states its data is the real ingested corpus status (not fixture data). Keep that true.
+- **Depends on:** item 16 (the slimmed Developer tab). Build them in the same cycle so the tab is only
+  reshaped once.
+
+## 20. BUG: Market names show an unfilled `[NAME]` placeholder — every item needs a proper name
+
+- **Reported:** 2026-11-22 (operator). Example: the Market lists `[NAME] Giant-hide`; only the description
+  says it is the Hill Giant-hide.
+- **Cause (read from the data):** the PCGen source name carries a `[NAME]` placeholder that PCGen fills
+  in per variant. The record's `data.name` keeps the raw text (`OUTPUTNAME` token: `[NAME] Giant-hide`).
+  The variant is in `data.key` (`Giant Hide (Hill)`).
+- **Scan done (2026-11-22):** `data/corpus/*/equipment/*.json`, field `data.name`, pattern
+  `[`, `]`, `%` or the word `NAME`. Re-derive with:
+  `python3 - <<'PY'` loop over `glob('data/corpus/*/equipment/*.json')`, load, read `d['data']['name']`,
+  match `re.search(r'[\[\]%]|\bNAME\b', name)`.
+  - **3,805** equipment records scanned. **111** have a placeholder name. **18** distinct patterns.
+  - By book: Advanced Player's Guide 60, Ultimate Psionics 50, Ultimate Combat 1. Same loop, counted by `f.split('/')[2]`.
+  - Other patterns: `Skin of the [NAME]`, `Psionatrix of [NAME]`, `Setting Stone of [NAME]`,
+    `Companion Stone of [NAME]`, `Greater/Lesser/True Psicrown of [the] [NAME]`, `Psionic Restraint,
+    [NAME]`, `Meld Stone of the [NAME]`, `Ioun Stone, [NAME]`.
+- **What this scan does NOT cover:** other record kinds (spells, feats, class features), the `label` and
+  `OUTPUTNAME` fields, the `_settled` and `rules_tables` copies, the desktop bundle copy
+  (`apps/desktop/src-tauri/resources/corpus_bundle/`), and names with other placeholder shapes. A clean
+  result on this one pattern does not prove every name is proper.
+- **Ask:** scan for these, and give every item a proper name. The Market (and the Inventory panel, item
+  12) must show `Hill Giant-hide`, not `[NAME] Giant-hide`.
+- **Fix shape (to decide at planning):** derive the display name from the variant (`key`) in one place
+  that every screen reads, rather than editing 111 generated records by hand. Corpus files are
+  generated, and a regeneration would undo hand edits. Add a test that fails on any equipment display
+  name still containing `[`, `]`, or `NAME`, so a new book cannot reintroduce it.
+- **Ruling (operator, 2026-11-22), question 1:** I propose names from the book text; the operator
+  approves the list before it ships. Read from a one-word reply ("1"): confirm if that was not the intent.
+- **Ruling (operator, 2026-11-22):** the "no placeholder in a display name" test covers all item kinds,
+  one test.
+
+## 21. BUG: "Show Progression" is cut off at the bottom of the character screen on a shorter display
+
+- **Reported:** 2026-11-22 (operator). On the operator's screen the button is slightly cut off by the
+  bottom edge (the OS dock bar). The full-screen window has a few fewer pixel rows than the layout
+  assumes.
+- **Ask:** the layout must fit the real window height, not an assumed one. The button shows in full.
+- **Code to start from (read, not run):** the button is in `apps/desktop/src/characterHub/CharacterSheet.tsx`
+  ~4370 (`progressionButtonRef`), inside a panel `div` that sits in normal page flow. The window size is
+  set by the Tauri window config (`apps/desktop/src-tauri/tauri.conf.json`, not yet read).
+- **Link to item 17:** item 17 fixes the side columns in place. That change must size the columns to the
+  real viewport height, with the bottom padding the button needs. Do 17 and 21 in one cycle, so the
+  layout is built once. Fixing 21 alone would be undone by 17.
+- **Check before building:**
+  - Reproduce at a short window height (about 40 px less than the current full-screen). Do not guess the
+    dock bar's height. Use the viewport (`100dvh`), not a fixed pixel number.
+  - Look for other bottom-edge controls on the same screen with the same fault.
+  - Test with the window at the smallest size the app allows.
+
+## 22. GAP: class-chosen abilities (ninja tricks, rogue talents, rage powers, …) and favored class bonuses are not in the UI
+
+- **Reported:** 2026-11-22 (operator). Question: was this accounted for anywhere?
+- **Answer (read from the code, not run):** only in part. No SD-43 item covered it until now.
+  - **Option pools (ninja tricks and the like):** the sheet has a read-only reference list in
+    `CharacterSheet.tsx` `POOL_REFERENCE_SECTIONS` (~1798). It lists "Available Rogue Talents" and
+    "Available Rage Powers". Its own note says it shows every member "whether or not this build has
+    selected one". It is a menu, not a picker, and it does not record what the character chose.
+  - Only two pools are registered: **Rogue Talent** and **Rage Power**. **Ninja Trick is not
+    registered**, though the corpus holds it (`data/corpus/ultimate_campaign/ability/ninja_trick.json`).
+    The same is probably true for other class pools (not yet counted).
+  - **Favored class bonus:** no native UI at all. `grep -i favored` over `apps/desktop/src` finds no
+    sheet code. The only support is the PCGen import (`pcg_import/map.rs`), which carries an imported
+    character's favored class bonus as hit points and skill ranks (`favored_hit_points`,
+    `favored_skill_ranks`) into the custom grants.
+- **Ask:** let a player see and set these on the sheet: the class's chosen abilities (ninja tricks,
+  rogue talents, rage powers, and every other class pool the books define), and the favored class
+  choice with its per-level bonus.
+- **Scope check needed before planning (do not guess):**
+  - Count every class that has a chosen-ability pool in the corpus, and which of those are registered.
+    Derive it with a loop over `data/corpus/*/ability/*.json` and the `REGISTERED_POOL_GROUPS` list
+    in `rules_core` (`class_feature_pool_catalog`). Not yet run.
+  - Check what the memory note "choice-picker Path A" left as canonical-default seeding, so a picker
+    does not duplicate it.
+  - Sheet doctrine: print the rule, do not simulate. A chosen ability shows its rule text. Only
+    numbers that feed a sheet total get computed. Favored class hit points and skill ranks do feed
+    totals (HP, skills), so those are computed; the pool text is printed.
+- **Rulings (operator, 2026-11-22):**
+  - It must be in both the UI and the printout.
+  - UI: a new **Abilities** tab next to **Feats** (working name; the operator may rename it).
+  - Delivery: a **strawman** in SD-43, then iterate on it in the next SD. The operator wrote "SD23" and
+    "SD24"; read as SD-43 and SD-44 (SD-23 is an old, closed bundle). Confirm.
+  - The three earlier picks stand as the plan unless the operator says otherwise: a real picker per
+    pool saved on the character; core favored class bonus (hit point or skill rank) first, race
+    alternates second; generic, registry-driven, not one lane per class.
+- **How PCGen does it (read from the pinned oracle at `7f81800`; read-only, nothing copied):**
+  - The Abilities tab is `code/src/java/pcgen/gui2/tabs/AbilitiesInfoTab.java` with a chooser,
+    `AbilityChooserTab.java`. It shows one section per **ability category**, grouped by category type.
+  - A category is declared in data. Example (`ultimate_combat/uc_abilitycategories.lst:34`):
+    `ABILITYCATEGORY:Ninja Trick  VISIBLE:QUALIFY  EDITABLE:YES  EDITPOOL:YES  FRACTIONALPOOL:NO
+    CATEGORY:Special Ability  TYPE:Ninjatrick`. `EDITPOOL:YES` is the player-set pool of picks. It
+    appears only once the character qualifies (`VISIBLE:QUALIFY`).
+  - Each ninja trick is a `CATEGORY:Special Ability` record with its own `TYPE` and prerequisites
+    (`PREABILITY`), for example `Silent Kill` requires a Slayer Talent or Ninja Trick `Assassinate`.
+  - So the pattern is: category with a pool size, a list of eligible records with prerequisites, a
+    "chosen N of M" count, and a picker.
+- **Strawman scope for SD-43 (proposal, to be shaped at planning):**
+  - Abilities tab: one section per pool (Ninja Trick, Rogue Talent, Rage Power, then the rest of the
+    registry), each showing "chosen N of M", the chosen items with rule text, and an Add / Remove picker
+    that checks prerequisites.
+  - A favored class section: pick the favored class, then hit point or skill rank per level.
+  - Printout: the chosen abilities and the favored class bonus, as text under the same headings.
+  - Out of the strawman, left for the next SD: race-specific favored class alternates, retraining,
+    advanced and master tricks that replace earlier picks, and layout polish.
+- **Not yet checked (state in the plan):** how many pools the corpus defines versus the two registered;
+  whether the engine already holds prerequisites for pool members; how the pool size per level is
+  modeled in our engine. Each needs a command, not a guess.
+
+### 22a. Closer look at PCGen's Abilities tab: what it has that we do not carry (operator, 2026-11-22: "a lot in there which we have not carried over")
+
+Read from the pinned oracle (`7f81800`): `gui2/tabs/AbilitiesInfoTab.java` (319 lines),
+`AbilityChooserTab.java` (788), `ability/AbilityTreeTableModel.java`, `AbilityTreeViews.java`,
+`CategoryTableModel.java`. Read-only. Compared with our `FeatsTab` (`CharacterSheet.tsx` ~2343, props
+read only, not run).
+
+| # | PCGen feature | Where in PCGen | Ours (read, not run) |
+|---|---|---|---|
+| 1 | A **category table**: Category / **Total** / **Remaining** picks, one row per category | `CategoryTableModel` | feat budget badge only; no per-pool table |
+| 2 | Categories grouped into **tabs by category type**, shown only once the character has them (a "Gained" filter on the category bar) | `AbilitiesInfoTab` `AbilityTabsModel` | one Feats tab |
+| 3 | **Available** pane (filtered tree) beside a **Selected** pane (tree) | `AbilityChooserTab` | one picker plus a list |
+| 4 | Available pane has several **tree views**: Name, Type, Source, Prerequisite | `AbilityTreeViews` | to verify |
+| 5 | Available columns: Type, **Multiples**, **Stacks**, Description, **Cost**, Source | `AvailableAbilityTreeViewModel` | to verify |
+| 6 | **Search** box and a **Qualified** filter; unqualified rows drawn differently | `SearchFilterPanel`, `qFilterButton` | to verify |
+| 7 | **Info pane** for the highlighted ability (description, prerequisites, benefit) | `InfoPane`, `InfoHandler` | to verify |
+| 8 | Selected pane has a **Choices** column (the target picked, for example the weapon) | `AbilityTreeTableModel` | feat targets shown; other pools none |
+| 9 | **Add Selected / Remove Selected**; double-click adds; the buttons are disabled with a tooltip when the category is not editable (granted automatically) | `AddAction`, `RemoveAction` | add/remove for feats only |
+| 10 | Pool rules in data: **EDITPOOL** (the player may change the pool by hand), **FRACTIONALPOOL**, ability **Cost**, **VISIBLE:QUALIFY** | `uc_abilitycategories.lst` | none for pools |
+| 11 | Auto-granted abilities appear in the same list as chosen ones, not removable | category `EDITABLE:NO` | to verify |
+
+- **Scale (derived, not yet interpreted):**
+  `grep -rh '^ABILITYCATEGORY:' --include=*.lst ~/workspace/repos/pcgen/data/pathfinder | wc -l` → 2616 lines,
+  2430 distinct names. Most are tiny pools (for example one per spell word and level, or +2/+4 stat
+  bumps), so this is NOT the number of tabs. Count only the visible, player-editable categories before
+  quoting a scope number.
+- **What this look did not cover:** the Summary and Skills tabs; the feat choose-dialogs (`CHOOSE:`
+  flows that ask which weapon or skill); how PCGen prints abilities on its sheet; the Starfinder and
+  other game-system data (only `data/pathfinder` was counted). Rows marked "to verify" are unread
+  parts of our `FeatsTab`.
+- **Next step (proposal):** before the strawman is fixed, one read-only pass lists, for the visible and
+  editable categories only: name, pool source, member count, and whether our engine holds the pool.
+  That list, not the 2616 lines, is the scope.
+
+### 22b. Operator correction (2026-11-22): the seven PCGen sub-tabs are the scope, not the code-side category table
+
+The operator does not see a "category table" on screen. 22a describes PCGen's code; read it as
+background. What the operator sees in PCGen's Feats and Abilities tab is **seven sub-tabs**, each with
+its own set of selectable options:
+
+1. **Feats**  2. **Racial Abilities**  3. **Traits**  4. **Archetype**  5. **Background**
+6. **Class Features**  7. **Misc**
+
+- **Ruling (operator):** the **Class Features selections are missing** from our UI and must be added.
+  The UI must track **what can be selected** and **what is selected**, for each sub-tab.
+- **Ruling (operator):** "PCGen's Feats and Abilities tab is a big missing gap in our UI." The new
+  Abilities tab (item 22) is modeled on those seven sub-tabs. This replaces the earlier idea of one
+  section per pool as the organizing frame. Pools (ninja tricks, rogue talents, rage powers) sit under
+  **Class Features**.
+- **Where ours stands (read from `CharacterSheet.tsx`, not run; `SHEET_TABS` is Weapons, Defense, Gear,
+  Spells, Pets, Feats, Actions, Custom, Biography, Notes):**
+
+| PCGen sub-tab | Ours today |
+|---|---|
+| Feats | `FeatsTab`: pick and remove feats, with a feat budget badge |
+| Racial Abilities | `RacialTraitsSection` (~1689); whether its alternates are selectable is unread |
+| Traits | a Traits section inside `FeatsTab` (add and remove) |
+| Archetype | no selectable UI found (grep for archetype and background in the sheet found none) |
+| Background | none found |
+| Class Features | read-only descriptions (`ClassFeatureDescriptionReferenceSection`) and a reference menu for two pools; nothing selectable or recorded |
+| Misc | unknown |
+
+- **Not verified:** that PCGen's seven sub-tabs map to specific category types in the data (the first
+  grep of `TYPE:` values on `ABILITYCATEGORY` lines did not show such a mapping). The operator's
+  on-screen view is the authority until a read of the PCGen UI strings or a screenshot settles it.
+- **Open questions for the operator:**
+  - (1) **Ruled (operator, 2026-11-22): all seven sub-tabs in SD-43**, as a first working version.
+    "I'm sure we will need to do adjustments in SD-44 once I get to put my hands on something."
+    Plan the work so SD-43 delivers all seven (what can be selected, what is selected, saved on the
+    character, on the printout), and SD-44 is a feedback round, not unfinished scope. Where the engine
+    does not yet hold a sub-tab's data, SD-43 still ships the tab with that gap shown on screen, and the
+    gap is listed in the plan. A gap is never hidden and never faked. No stub shipped as done.
+- **Ruling (operator, 2026-11-22): grants and qualification are enforced, as feats are today.** Every
+  sub-tab must:
+  - track **what is granted at each level** (how many picks the character has earned, from which source:
+    class level, race, archetype, background);
+  - **refuse a pick the character has not been granted** (no picks left in that pool at this level);
+  - **refuse a pick the character does not qualify for** (prerequisites not met), and say why;
+  - show the remaining picks per pool, so the player sees what can still be chosen.
+  - **Model to copy (read, not run):** feats. `FeatsTab` takes the engine's `feats.budget.*` rows (the
+    badge and the Add control follow them) and an `admitted` list for what the character holds under an
+    override. The same shape applies to every sub-tab: the engine owns the budget and the
+    prerequisite check, the UI renders them. The UI never re-derives a grant or a prerequisite.
+  - **Override:** feats allow an override, shown with flags. Whether other sub-tabs get the same
+    override path is a question for planning. My pick: yes, same mechanism, so the player can always
+    record what their GM allowed.
+  - **Not yet checked (needs a command, not a guess):** which of the seven sub-tabs already have an
+    engine budget and a prerequisite check, and which need engine work first. Engine gaps are SD-43
+    work, not a reason to ship an unchecked picker.
+  - (2) A screenshot of the PCGen tab, saved in the repo's intake folder, would remove guessing about
+    Misc and the layout. Optional.
+
+### 22c. Operator ruling (2026-11-22): scope is EVERY class-chosen ability, not the examples
+
+"I gave ninja trick as an example of missing UI abilities. There are others like barbarian rage powers
+and the like. Make sure the scope is sufficiently broad to cover all of the class abilities like the
+example I gave but not limited to those examples."
+
+- Ninja tricks and rage powers are examples only. The Class Features sub-tab covers every choice a
+  class (or archetype) grants the player: talents, tricks, powers, discoveries, hexes, arcana,
+  revelations, mercies, bloodlines, domains, schools, mysteries, orders, and every other shape the
+  books define. The list in this sentence is also only examples.
+- The proof is a count, not a list: E0.1 enumerates every class-granted choice in the corpus by
+  mechanism, and E3.MC must show every one of them reachable in the UI (selectable and recorded) or
+  named as a discovered card. "Not reachable" is a number to close, never an exemption.
+- Check at E0.1: whether choices that are not modeled as a catalog "pool" today (for example a
+  bloodline or domain picked at level 1) are in the 1,913-group count or outside it. Not yet checked.
+
+## 23. RELEASE: the minor version follows the SD number — SD-43 ships as 0.43
+
+- **Reported:** 2026-11-22 (operator): "jump our minor version to 0.43… it's getting hard to remember to
+  translate the numbers." SD-43 is built on `tranche-23`; the abilities strawman is iterated in SD-44.
+- **Rule from now on:** the minor version equals the SD number. SD-43 = `0.43.x`, SD-44 = `0.44.x`.
+  This replaces the old "minor = tranche number" rule (`0.22.x` was tranche 22 / SD-42).
+- **What changes (read from the repo, not yet changed):**
+  - Version files at `0.22.0`: `apps/desktop/package.json`, `apps/desktop/src-tauri/Cargo.toml`,
+    `apps/desktop/src-tauri/tauri.conf.json`, plus `Cargo.lock`. SD-42's decisions name 14 surfaces plus
+    `current-release.json` (`docs/release/SD-42-*/decisions.md §2`). Use that list, re-derived by command.
+  - The publish stamp: `.github/workflows/publish-tester-release.yml:125`,
+    `VERSION="0.22.${GITHUB_RUN_NUMBER}"`. It becomes `0.43.`; its comment block gets a new line.
+  - Test fixtures that print `0.22.x` (`scripts/release/__tests__/`) only need updating if a test reads
+    the repo version. Check, do not assume.
+- **Rule kept:** all version surfaces move in ONE commit, at the cut. Not now: it is the first
+  code-bearing cycle of SD-43's package, with its own receipt.
+- **Why it is safe for installed apps (to verify):** `0.43.x` is higher than `0.22.x`, so the updater
+  sees it as an upgrade. Check the update comparison code treats the minor number numerically, and that
+  the signed manifest and channel index accept the new prefix. Not yet run.
+- **DONE 2026-11-22 (operator ruled: yes, SD-43; rename and bump):** branch renamed `tranche-43`; version moved to `0.43.0` in commit `147a3f71eb` (3 version files, the `codex-desktop` Cargo.lock entry, the publish stamp, 9 version-pinning test files). Not done: `docs/release/current-release.json` (no SD-43 notes yet), and the Cargo.lock check (`cargo metadata --offline --locked` could not run: no offline registry cache).
+- **(Superseded) question:** the branch was named `tranche-23`. To remove the translation too,
+  rename it `tranche-43` (not pushed yet, so free to do). Docs and tooling mostly say `tranche-N`.
+  My pick: rename to `tranche-43` before the first push.

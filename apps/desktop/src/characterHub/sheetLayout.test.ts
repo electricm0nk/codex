@@ -104,7 +104,8 @@ function verifiesTheSheetRendersEveryRegionFromTheRegistry() {
 function verifiesTheRailHeadingAndTheProgressionButton() {
   const source = readFileSync(new URL('./CharacterSheet.tsx', import.meta.url), 'utf8');
   assert(!/>\s*Progression\s*</.test(source), 'the left rail no longer carries a "Progression" heading');
-  const rail = source.slice(source.indexOf('className="sheet-left"'), source.indexOf('className="sheet-mid"'));
+  // The rail is SheetFrame's left slot (SD-43 E2.1).
+  const rail = source.slice(source.indexOf('left={'), source.indexOf('centre={'));
   assert(/>\s*Character Details\s*</.test(rail), 'the left-rail heading reads Character Details');
   assert(source.includes('Show Progression'), 'the rail offers Show Progression');
   assert(source.includes("dispatchProgressionDrawer({ type: 'open' })"), 'Show Progression opens its drawer; it is not a dead button');
@@ -156,7 +157,9 @@ function verifiesThePrintVocabularyIsTheScreens() {
   const sources: Record<NonNullable<VocabularyEntry['ui']>, Set<string>> = {
     SheetBoxId: new Set(SHEET_LAYOUT.map((box) => box.id)),
     SquareBoxId: new Set(SQUARE_BLOCK_LAYOUT.map((box) => box.id)),
-    SHEET_TABS: new Set(SHEET_TABS.map((tab) => tab.toLowerCase())),
+    // SD-43 E3.1 (Q-22.3): Abilities is a container tab (its id would collide with the ability-score box and it
+    // prints no block of its own); its Feats sub-tab is the screen surface the print's `feats` block names.
+    SHEET_TABS: new Set([...SHEET_TABS.filter((tab) => tab !== 'Abilities'), 'Feats'].map((tab) => tab.toLowerCase())),
   };
   for (const [id, entry] of Object.entries(vocabulary)) {
     if (entry.ui === null) {

@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Codex",
-  "version": "0.22.0",
+  "version": "0.43.0",
   "identifier": "io.electricm0nk.codex",
   "build": {
     "beforeDevCommand": "npm run dev",
@@ -46,6 +46,7 @@
       "../../../data/class_feature_grants/": "data/class_feature_grants/",
       "../../../data/converted/record_vars.json": "data/converted/record_vars.json",
       "../../../data/equipment_types.json": "data/equipment_types.json",
+      "../../../data/rest_and_recovery.json": "data/rest_and_recovery.json",
       "../../../tests/fixtures/rules_core/pf1_human_fighter_level1_ge06_deterministic_input.txt": "tests/fixtures/rules_core/pf1_human_fighter_level1_ge06_deterministic_input.txt",
       "../../../tests/fixtures/rules_core/multiclass_census_panel.json": "tests/fixtures/rules_core/multiclass_census_panel.json"
     },
