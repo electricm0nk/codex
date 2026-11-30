@@ -71,6 +71,7 @@ Q-22.3 (2026-11-22: rename the Feats tab to Abilities; Feats becomes a sub-tab);
 - Promotion (2026-11-29): A — the lead merges `develop` -> `test` as soon as `develop` is green after the SD-43 merge, for this one release only (testers' build). The retrospective talk does not hold up the PR or the merge.
 - E3.33, E3.34 (2026-11-29): document that work for the next stc package - we will address it next time — the lead set both to `forwarded` and wrote `docs/release/SD-44-intake/intake.md` item 1. G-CL exempts `forwarded` only for a card that has a row there.
 - E3.29 (2026-11-27): a — option A: fix all 5 sites in the converter (write scope `crates/codex-ingest/src/pcgen_import/sheet_rule/convert.rs` + a `sheet_rule_convert --write` regeneration).
+- SD-44 scope (2026-11-30): "SD-44 should be test work only. The other cards that we had kicked to SD-44 should be moved to SD-45." — the lead moved E3.33/E3.34 (and SD-43's feedback round) to `docs/release/SD-45-intake/intake.md` and repointed the G-CL forwarded check to it; SD-44 intake keeps items 2 and 3 (test work).
 
 ### E4.G question (waiting)
 

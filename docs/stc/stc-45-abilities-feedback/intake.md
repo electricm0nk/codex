@@ -1,11 +1,12 @@
-# SD-44 intake
+# STC-45 intake (SD-45)
 
-Opened 2026-11-29 by the operator. Items are listed in the order the operator raised them.
-The full SD-44 package is authored from this list when SD-43 closes.
+Opened 2026-11-30 by the operator: *"SD-44 should be test work only. The other cards that we had kicked to SD-44 should be moved to SD-45."*
+Items are listed in the order the operator raised them. The full SD-45 package is authored from this list when SD-44 closes.
+SD-45 is also the operator's feedback round on SD-43 (SD-43 ruling 22b-1), which SD-43's docs named SD-44 until 2026-11-30.
 
 ## 1. Class Features choices SD-43 did not reach (forwarded from SD-43 E3.33 and E3.34)
 
-- **Raised:** 2026-11-29. The operator ruled: "document that work for the next stc package - we will address it next time".
+- **Raised:** 2026-11-29 (SD-44 intake item 1); moved here 2026-11-30. The operator ruled: "document that work for the next stc package - we will address it next time".
 - **Where it came from:** the SD-43 E3.30 census found these cards on 2026-11-28 (commit `82d2b3292b`). They were never dispatched in SD-43. On the SD-43 board they read `forwarded`.
 - **Full card text:** `docs/release/SD-43-market-inventory-and-abilities/epic-breakdown.md` sections `### E3.33` and `### E3.34`. The kanban rows are in the same package's `kanban.md`.
 - **The census that prints both populations:**
@@ -26,3 +27,8 @@ The gates by cause:
 - unmeetable oracle gate: 1 site.
 
 Acceptance (from SD-43): the census prints no `unreachable` row that this card owns.
+
+## 2. SD-43's forward-scope register and feedback round
+
+- **Raised:** 2026-11-22 (SD-43 ruling 22b-1, "SD-44 is a feedback round, not unfinished scope"); moved from SD-44 to SD-45 on 2026-11-30.
+- **What:** the operator's hands-on feedback on every SD-43 screen, and the planned deferrals DEF-1 to DEF-7 in `docs/release/SD-43-market-inventory-and-abilities/forward-scope-register.md`, each with its condition, checker and revisit command. SD-45's scoping session runs those revisit commands.
