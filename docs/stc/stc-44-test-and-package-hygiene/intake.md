@@ -1,13 +1,27 @@
-# SD-44 intake
+# STC-44 intake (SD-44)
 
 Opened 2026-11-29 by the operator. Items are listed in the order the operator raised them.
 The full SD-44 package is authored from this list when SD-43 closes.
 
-**Scope (operator, 2026-11-30): SD-44 is test work only.** *"SD-44 should be test work only. The other cards that we had kicked to SD-44 should be moved to SD-45."* Feature work and SD-43's feedback round are SD-45 (`../SD-45-intake/intake.md`).
+**Scope (operator, 2026-11-30): SD-44 is test work only.** *"SD-44 should be test work only. The other cards that we had kicked to SD-44 should be moved to SD-45."* Feature work and SD-43's feedback round are SD-45 (`../../stc/stc-45-abilities-feedback/intake.md`).
+
+**Folder:** this package is the first one built to the STC standard: `docs/stc/stc-44-test-and-package-hygiene/` (global `stc-bundle-authoring` chassis + `stc-codex-overlay`), not `docs/release/SD-NN-*`. The full chassis files are authored here from this intake.
+
+## Retrospective inputs (SD-43, binding on this package)
+
+The SD-43 retrospective is `docs/retro/sd43-market-inventory-and-abilities-retrospective.md`. Its section "Operator conversation (after closure)" (2026-11-30) is the source of this package's scope. What it binds here:
+
+1. **SD-44 is test work only** (items 2, 3, 4 below). Feature work and SD-43's feedback round are STC-45: `docs/stc/stc-45-abilities-feedback/intake.md`.
+2. **The 7-day run line.** A run past about 7 days makes the session "dirty" (context compression, token cost, slow iteration). Size the work with measured counts before launch; split into back-to-back runs if one would pass 7 days. Operator quota window: about 10 days from 2026-11-30.
+3. **The test and release process grows every release** and needs a review for orphans and rules that keep it fast (item 3).
+4. **Tests are named for their function**, never for the package that made them; a test inventory with a purpose per test is a standing requirement (item 3).
+5. **Code does not name or read packages**; only comments and docs may (item 4).
+6. Process changes the retrospective proposes (section 7 there): re-plan with a date when a ruling multiplies a population; generate `FILES YOU OWN` by script; census acceptance exits non-zero while rows print; long suites run as resumable shards; a release-build look in every screen MC.
+7. A check that is always red and always bypassed is a warning, not a control: PR #428's "Verify promotion evidence (test)" (item 3d).
 
 ## 1. (Moved to SD-45 on 2026-11-30)
 
-The Class Features choices SD-43 did not reach (SD-43 E3.33 and E3.34) are now `docs/release/SD-45-intake/intake.md` item 1, by the operator's ruling that SD-44 is test work only.
+The Class Features choices SD-43 did not reach (SD-43 E3.33 and E3.34) are now `docs/stc/stc-45-abilities-feedback/intake.md` item 1, by the operator's ruling that SD-44 is test work only.
 
 ## 2. Operator sample files moved: 5 tests now skip
 

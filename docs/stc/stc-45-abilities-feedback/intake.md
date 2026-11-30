@@ -1,4 +1,4 @@
-# SD-45 intake
+# STC-45 intake (SD-45)
 
 Opened 2026-11-30 by the operator: *"SD-44 should be test work only. The other cards that we had kicked to SD-44 should be moved to SD-45."*
 Items are listed in the order the operator raised them. The full SD-45 package is authored from this list when SD-44 closes.

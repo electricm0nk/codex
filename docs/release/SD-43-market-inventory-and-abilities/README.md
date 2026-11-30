@@ -53,7 +53,7 @@ version; SD-45 is the operator's feedback round on it (SD-44 until 2026-11-30, w
 | Target version | `0.43.0`, already landed in `147a3f71eb` (14 files: `git show --name-only --format= 147a3f71eb \| awk 'NF' \| awk 'END{print NR}'` → 14). `docs/release/current-release.json` still names tranche 22 — C1 moves it (`decisions.md §2`) |
 | Published build | `0.43.<run>` (`.github/workflows/publish-tester-release.yml:129` `VERSION="0.43.${GITHUB_RUN_NUMBER}"`) |
 | Predecessor | SD-42 (`../SD-42-pcgen-import-and-campaign-folder/`), merged as PR #413 |
-| Successor | SD-44 is test work only (operator, 2026-11-30); SD-45 is the operator's feedback round on SD-43 (intake 22b-1) and holds the forwarded cards (`../SD-45-intake/intake.md`) |
+| Successor | SD-44 is test work only (operator, 2026-11-30); SD-45 is the operator's feedback round on SD-43 (intake 22b-1) and holds the forwarded cards (`../../stc/stc-45-abilities-feedback/intake.md`) |
 | Dispatch mechanism | `Workflow` tool, invoked from a live session (`workflow-instruction.md §2`) |
 | Cadence | N/A |
 | Closure gate | every card `complete` → retrospective written and cited → worktree/branch sweep → release notes → architecture truth-up → **graphify last** → **PR `tranche-43 → develop` last**; the lead merges when green and watches the develop publish to green (`decisions.md §26`) |

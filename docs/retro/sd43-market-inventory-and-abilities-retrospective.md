@@ -93,7 +93,7 @@ Tuesday … I feel like things got out of hand."* The log and the board show whe
 - **E3.33** (42 class-granted choice sites lost to the converted data: PI redaction 35, converter 7; E3.31 later
   made 1 converter site reachable, so the row reads 41) and **E3.34** (6 pool sites behind a gate no character
   can meet) are `forwarded`, by the operator's ruling of 2026-11-29: *"document that work for the next stc package
-  - we will address it next time"*. They are `docs/release/SD-45-intake/intake.md` item 1 (SD-44 until the operator made SD-44 test work only on
+  - we will address it next time"*. They are `docs/stc/stc-45-abilities-feedback/intake.md` item 1 (SD-44 until the operator made SD-44 test work only on
   2026-11-30), with the census command
   that prints both populations. The Class Features DoD (22c) is therefore **not** fully met in SD-43; it is met
   for every site except these 47 (41 + 6).
@@ -151,14 +151,14 @@ Held 2026-11-30, after PR #427 (develop `9c51a0fbb3`, `alpha-v0.43.169-9c51a0fb`
 4. **Tests are named for their function, not for who made them.** *"I've noticed that there are tons of tests
    named for the SD in which they were born. That is an extremely poor naming standard - we should be naming tests
    for their function, not by what or whom created them."* Measured: 309 of 689 test files are named `sdNN_*`
-   (command in `docs/release/SD-44-intake/intake.md` item 3; awk and Python agree).
+   (command in `docs/stc/stc-44-test-and-package-hygiene/intake.md` item 3; awk and Python agree).
 5. **A test inventory is a standing requirement.** *"we need to maintain an inventory of tests and that we should
    treat that inventory with a requirement that we maintain going forward. Tests need to be added to that inventory
    with the purpose. We need to review that inventory for temporary tests that can be pruned, or at least
    archived."*
 6. **Ruling: SD-44 is test work only.** *"SD-44 should be test work only. The other cards that we had kicked to
-   SD-44 should be moved to SD-45."* SD-44's scope is `docs/release/SD-44-intake/intake.md` items 2 and 3; E3.33,
-   E3.34 and SD-43's feedback round moved to `docs/release/SD-45-intake/intake.md`.
+   SD-44 should be moved to SD-45."* SD-44's scope is `docs/stc/stc-44-test-and-package-hygiene/intake.md` items 2 and 3; E3.33,
+   E3.34 and SD-43's feedback round moved to `docs/stc/stc-45-abilities-feedback/intake.md`.
 
 The lead's own findings for this conversation:
 - The lead did not regenerate the workflow script before runs 18–20, so E3.33 and E3.34 were not dispatched or
