@@ -29,7 +29,7 @@ work. **Cargo:** `no`, `1` (one slot), or `all` (all three slots: a timing run o
 |---|---|---|---|---|---|---|---|---|---|
 | C0 | Package launch: placeholder gate, push branch, write the script | lead | complete | — | main | no | — | A | `artifacts/cycle_0/C0_cycle_receipt.md` |
 | C1 | Correct the SD-43 retrospective; resolution events | sonnet | complete | C0 | main | no | — | A | `artifacts/cycle_0/C1_cycle_receipt.md` |
-| C2 | Version 0.44.0, release pointer, interim notes | sonnet | todo | C0 | main | no | — | A | |
+| C2 | Version 0.44.0, release pointer, interim notes | sonnet | complete | C0 | main | no | — | A | `artifacts/cycle_0/C2_cycle_receipt.md` |
 | E0.1 | Timing baseline; cause of the local/CI gap | opus | todo | C0 | speed | all | — | A | |
 | E0.2 | Test census script | sonnet | todo | C0 | tests | no | — | A | |
 | E0.3 | Package-name guard, count only | opus | todo | C0 | guard | no | gate | A | |

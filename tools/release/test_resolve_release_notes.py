@@ -99,6 +99,12 @@ class ResolveReleaseNotesTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("docs/release/<spec-dir>/release-notes.md", result.stderr)
 
+    def test_a_stc_package_notes_path_is_accepted(self) -> None:
+        path = "docs/stc/stc-99-example/release-notes.md"
+        result = _run(_make_repo(notes_path=path))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout.strip(), path)
+
     def test_stdout_carries_only_the_path_so_workflows_can_capture_it(self) -> None:
         result = _run(_make_repo())
         self.assertEqual(len(result.stdout.strip().splitlines()), 1)

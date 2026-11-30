@@ -7,7 +7,7 @@ pointer `docs/release/current-release.json`:
     {"tranche": 16, "notes_path": "docs/release/SD-36-consolidation/release-notes.md"}
 
 Fails (exit 2, reason on stderr) when the pointer is missing, names a file that is absent, empty
-or still a closure placeholder, sits outside `docs/release/<spec-dir>/release-notes.md`, or
+or still a closure placeholder, sits outside `docs/release/<spec-dir>/` or `docs/stc/<package-dir>/` `release-notes.md`, or
 disagrees with the tranche of `apps/desktop/package.json` (`0.<tranche>.<build>`). Only the path
 goes to stdout so the workflow can capture it.
 """
@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import NoReturn
 
 POINTER = "docs/release/current-release.json"
-NOTES_PATH_PATTERN = re.compile(r"^docs/release/[^/]+/release-notes\.md$")
+NOTES_PATH_PATTERN = re.compile(r"^docs/(release|stc)/[^/]+/release-notes\.md$")
 PLACEHOLDER_MARKERS = ("Populated at closure", "Pre-population placeholder")
 
 
@@ -51,7 +51,7 @@ def resolve(repo_root: Path) -> str:
         )
 
     if not NOTES_PATH_PATTERN.match(notes_path):
-        _fail(f"notes_path {notes_path!r} must be docs/release/<spec-dir>/release-notes.md")
+        _fail(f"notes_path {notes_path!r} must be docs/release/<spec-dir>/release-notes.md or docs/stc/<package-dir>/release-notes.md")
     notes_file = repo_root / notes_path
     if not notes_file.is_file():
         _fail(f"release notes file does not exist: {notes_path}")
