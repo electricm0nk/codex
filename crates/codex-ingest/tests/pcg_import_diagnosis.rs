@@ -4,8 +4,9 @@
 //!
 //! Proof set (`decisions.md §3` Q3, Q7): PCGen's seven samples under
 //! `$PCGEN_REPO_DIR/code/testsuite/PCGfiles` (tables and `summary.json` under the package's
-//! `artifacts/epic_1/E1.1/`), and the operator's file at `$CODEX_SD42_PCG` (else the one `.pcg` in
-//! `$HOME/sample_pcg/`), whose table and summary stay beside it in `diagnosis/` (`decisions.md §10`).
+//! `artifacts/epic_1/E1.1/`), and the operator's file at `$CODEX_OPERATOR_PCG` (else the one `.pcg` in
+//! `$HOME/workspace/outbox/codex/samples/`; `common/operator_samples.rs`), whose table and summary
+//! stay beside it in `diagnosis/` (`decisions.md §10`).
 //!
 //! **Does not cover:** the desktop's `import_pcg_json` (the app crate is not linked here, so the
 //! Default-set migration and the app's own slot read are retyped: `codex_slot` is
@@ -16,6 +17,9 @@ use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::sync::OnceLock;
+
+#[path = "common/operator_samples.rs"]
+mod operator_samples;
 
 use codex::rules_core::body_slots::{BodySlot, slot_conflict, worn_slot};
 use codex::rules_core::character_input::{
@@ -72,24 +76,6 @@ fn oracle_files() -> PathBuf {
         _ => PathBuf::from(std::env::var("HOME").expect("HOME")).join("workspace/repos/pcgen"),
     };
     repo.join("code/testsuite/PCGfiles")
-}
-
-/// The operator's file: `$CODEX_SD42_PCG`, else the one `.pcg` in `$HOME/sample_pcg/`. No name is
-/// written here, so the repo never carries it (`decisions.md §10`).
-fn operator_file() -> PathBuf {
-    if let Ok(path) = std::env::var("CODEX_SD42_PCG").map(PathBuf::from)
-        && !path.as_os_str().is_empty()
-    {
-        return path;
-    }
-    let dir = PathBuf::from(std::env::var("HOME").expect("HOME")).join("sample_pcg");
-    std::fs::read_dir(&dir)
-        .into_iter()
-        .flatten()
-        .flatten()
-        .map(|entry| entry.path())
-        .find(|path| path.extension().is_some_and(|ext| ext == "pcg"))
-        .unwrap_or_else(|| dir.join("<operator>.pcg"))
 }
 
 /// Runs the built sidecar binary, exactly as the app does, and reads its JSON back.
@@ -447,7 +433,7 @@ fn diagnosis_tables_for_the_proof_set() {
     println!("samples (lines, copies_emitted): {shown:?}");
 
     // The operator's file: table and summary stay local; only counts are printed.
-    let operator = operator_file();
+    let operator = operator_samples::operator_pcg();
     if !operator.is_file() {
         println!("SKIPPED: operator .pcg absent at {} (decisions.md §10)", operator.display());
     } else {

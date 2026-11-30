@@ -25822,6 +25822,12 @@ mod import_writes_equipment_sets;
 #[path = "mirror_two_master.rs"]
 mod mirror_two_master;
 
+/// Where the operator's sample `.pcg` is found: the root workspace's test helper, shared by path
+/// because this crate is a separate cargo workspace and cannot see `crates/codex-ingest/tests/`.
+#[cfg(test)]
+#[path = "../../../../crates/codex-ingest/tests/common/operator_samples.rs"]
+mod operator_samples;
+
 /// The local proof run's app path on the operator's file (SD-42 E4.5); skips loudly when absent.
 #[cfg(test)]
 #[path = "import_operator_file.rs"]

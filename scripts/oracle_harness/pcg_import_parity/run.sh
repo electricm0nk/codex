@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # SD-42 E1.7 (decisions.md §9): PCGen's own export of each import-proof file, through the REAL PCGen
 # engine at the pinned oracle. Writes exports/<sample>.txt for PCGen's 7 sample characters
-# ($PCGEN_REPO_DIR/code/testsuite/PCGfiles); with --operator, the operator's file ($CODEX_SD42_PCG)
-# to $HOME/sample_pcg/parity/<stem>.txt, never into the repo (decisions.md §10).
+# ($PCGEN_REPO_DIR/code/testsuite/PCGfiles); with --operator, the operator's file ($CODEX_OPERATOR_PCG)
+# to $HOME/workspace/outbox/codex/samples/parity/<stem>.txt, never into the repo (decisions.md §10).
 # The template is the game mode's totals template (sheet-totals.txt.ftl less its prose lines, or
 # sf_parity.txt.ftl) followed by pcg-gear.txt.ftl. A companion file (sf_mechanic_drone) is exported
 # alone; Codex refuses it by name (§21 Q-A), and the test reads only its class line.
@@ -32,11 +32,13 @@ export_one() { # <pcg> <out>
 }
 
 if [ "${1:-}" = --operator ]; then
-  # $CODEX_SD42_PCG, else the one .pcg in $HOME/sample_pcg (no name is written here).
-  pcg="${CODEX_SD42_PCG:-$(find "$HOME/sample_pcg" -maxdepth 1 -name '*.pcg' -print -quit 2>/dev/null)}"
-  [ -n "$pcg" ] && [ -f "$pcg" ] || { echo "SKIPPED: operator .pcg absent at ${pcg:-$HOME/sample_pcg/*.pcg} (decisions.md §10)"; exit 0; }
-  mkdir -p "$HOME/sample_pcg/parity"
-  export_one "$pcg" "$HOME/sample_pcg/parity/$(basename "$pcg" .pcg).txt"
+  # $CODEX_OPERATOR_PCG, else the one .pcg in the samples folder (no name is written here); the export
+  # stays beside it, where crates/codex-ingest/tests/common/operator_samples.rs reads it.
+  samples="$HOME/workspace/outbox/codex/samples"
+  pcg="${CODEX_OPERATOR_PCG:-$(find "$samples" -maxdepth 1 -name '*.pcg' -print -quit 2>/dev/null)}"
+  [ -n "$pcg" ] && [ -f "$pcg" ] || { echo "SKIPPED: operator .pcg absent at ${pcg:-$samples/*.pcg} (decisions.md §10)"; exit 0; }
+  mkdir -p "$samples/parity"
+  export_one "$pcg" "$samples/parity/$(basename "$pcg" .pcg).txt"
   exit 0
 fi
 samples=("$@")
