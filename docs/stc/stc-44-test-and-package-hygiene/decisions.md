@@ -1,0 +1,147 @@
+---
+canonical: true
+owner: operator
+bundle_id: STC-44
+slug: test-and-package-hygiene
+canonical_branch: tranche-44
+target_version: 0.44.0
+artifact_type: decisions
+date: 2026-11-30
+status: planning — every operator ruling is quoted; the author's defaults are marked DEFAULT and listed in §12
+---
+
+# STC-44 Decisions
+
+Each section says who decided: **OPERATOR** (quoted, dated), **STANDING** (a rule already in force), or
+**DEFAULT** (the author's choice, used unless the operator overrules it; §12 lists every one).
+
+## §1 — Package location, branch, board, version (STANDING; DEFAULT on the board)
+
+- Folder: `docs/stc/stc-44-test-and-package-hygiene/` (chassis naming; `intake.md` "Folder").
+- Branch: `tranche-44`, cut from `origin/develop` `e301d33e69`.
+- Board: the local file `./kanban.md`. DEFAULT: no Hermes board (SD-43 precedent: "The Hermes board is retired").
+- Version: `0.44.0` in the repo; the publish stamps `0.44.<run>` (minor follows the package number, SD-43 item 23).
+
+## §2 — Scope (OPERATOR, 2026-11-30)
+
+- *"SD-44 should be test work only. The other cards that we had kicked to SD-44 should be moved to SD-45."*
+- *"It's already fairly broad, so don't add anything extra related to new features or defects that have already
+  been discussed."*
+- *"The one increase in scope I'm interested in is finding ways to streamline our testing and release process
+  while we are working on the scope that has already been defined."*
+
+## §3 — Run model (OPERATOR, 2026-11-30)
+
+*"Claude runs local."* One `Workflow` script, invoked from a live session on this VM. No cloud sessions. No agent
+team.
+
+## §4 — Test VMs, the operator's desktop, host changes (OPERATOR, 2026-11-30: deferred)
+
+*"let's defer the conversation about vms and focus on the software updates this time around."* And: *"my personal
+desktop is probably significantly faster than the proxmox host. I would want to make sure that we sandbox
+whatever we do there if we went that direction."* Recorded as planned deferrals DEF-1 to DEF-3
+(`forward-scope-register.md §4`). No card in STC-44 changes the Proxmox host, creates a VM, or touches the
+desktop. `jobs = 6` in `.cargo/config.toml` does not change.
+
+## §5 — Measure before changing (DEFAULT; `AGENTS.md` rules 7 and 9)
+
+No speed change lands before E0.1's baseline. Each E1 change is kept only if E0.1's instrument shows the suite is
+faster with it; a change that is not faster is reverted and the receipt says so. The cause of the local/CI gap
+(`scope-draft.md §2`) is found before E1 starts.
+
+## §6 — Every test gets a verdict (OPERATOR, 2026-11-30; STANDING memory 2026-11-29)
+
+*"some of them might be obsolete. We need to do more than just rename them, we need to evaluate their utility as
+well."* Standing rule: a test is named for its role; a test with no job is deleted.
+
+Verdicts, one per test unit (`content-unit-inventory.md §1` defines the unit):
+
+| Verdict | Meaning | Evidence the row must carry |
+|---|---|---|
+| KEEP | It checks a behaviour the product must keep | The behaviour, in one sentence, by function |
+| MERGE | It checks the same thing as another kept test | The other test's path and name, and the assertion they share |
+| SLOW | KEEP, but too slow for the default run | Its measured run time and the command |
+| DELETE | Its job is done or it cannot fail | One of: (a) a one-off parity, migration, census or repro whose result is recorded elsewhere — name where; (b) it always prints `SKIPPED` and the input cannot return; (c) it cannot fail — shown by reasoning on the assertion or by a mutation; (d) what it checks no longer exists |
+
+A verdict never changes what a kept test checks.
+
+## §7 — Who approves a delete (OPERATOR, 2026-11-30)
+
+Asked: the operator approves the DELETE list once, or the lead deletes without approval. Answer: *"1: a. i
+approve."* Gate **E3.G**: the lead presents `artifacts/epic_3/delete-list.md`; the operator replies; only approved
+rows are deleted. KEEP, MERGE and SLOW need no approval.
+
+## §8 — The release-notes pointer is the one exception to "tools do not read a package" (DEFAULT D-1; OPERATOR on where the pointer lives, 2026-11-30)
+
+Item 4 forbids scripts and workflows that read a file under `docs/release/` or `docs/stc/`. The release tools must
+find the current release notes. DEFAULT: `docs/release/current-release.json` is the single pointer; it holds the
+notes path as data. Release tools read the pointer and the one file it names. The guard allows that one pointer
+file and no other package path.
+
+OPERATOR, 2026-11-30: *"i believe the ultimate goal is to have the current-release.json file landing in the
+docs/stc folder though instead of release. I understand though that this is the last epic in the list."* So the
+pointer **ends at `docs/stc/current-release.json`**. Until E4.4 it stays at `docs/release/current-release.json`
+(C2 updates it there). E4.4 moves it with `git mv` in the same commit as the tools and workflows that read it.
+After E4.4 the guard's one allowed file is `docs/stc/current-release.json`.
+
+## §9 — What the guard counts (OPERATOR, 2026-11-30, `intake.md` item 4; DEFAULT on the edges)
+
+OPERATOR: *"I do NOT want tests, function names, or anything beyond comments and documentation to use this."*
+
+- Counted: a package name (`SD-<n>`, `sd<n>_`, `sd<n>-`, `stc-<n>`, `tranche-<n>`, `tranche<n>`) or a package path
+  (`docs/release/`, `docs/stc/`) in a file name, folder name, test name, function, type or module name, string
+  literal, fixture, data file, script or workflow.
+- Not counted: comments; `*.md`; everything under `docs/`; `docs/release/current-release.json` (§8).
+- DEFAULT (D-5): a git branch name is not a file and is not counted. A workflow that names the branch pattern
+  `tranche-*` to trigger on it is counted and is rewritten to a pattern that holds no number. `tranche-3-ci.yml` is
+  renamed by function.
+- DEFAULT: retro event files (`docs/retro/events/*.jsonl`) are under `docs/` and are not counted; `RETRO_ACTOR`
+  values in this package's dispatch prefix are run-time values, not code.
+
+## §10 — Which folders move (DEFAULT D-4)
+
+Only `docs/release/SD-*` moves (34 folders, `ls -d docs/release/SD-* | awk 'END{print NR}'`). The new name is
+`docs/stc/stc-<NN>-<the old slug>`. Two folders carry number 43 (`SD-43-intake`,
+`SD-43-market-inventory-and-abilities`); both move under their own slug. `GE-*`, `tranche-17-ui`, `v0.6`, `v0.7`,
+`v0.8`, `template`, `README.md`, `corpus-work-channels.md` and `update-signing-key-runbook.md` stay in `docs/release/`.
+`current-release.json` moves to `docs/stc/` (§8, operator).
+
+## §11 — The 7-day line and the two runs (OPERATOR, 2026-11-30; DEFAULT on the split)
+
+OPERATOR: *"I generally draw the line at a 7 day run."* DEFAULT: Run A = C, E0, E1, E2, E3; Run B = E4, E5, from
+a clean session. E0.4 projects each run's length from measured per-unit cost. A projection past 7 days stops
+dispatch and goes to the operator (gate E0.G). A ruling during a run that multiplies a population triggers the
+same stop.
+
+## §12 — Defaults, each with what settles it
+
+| ID | Default | The alternative not taken | Settled by |
+|---|---|---|---|
+| D-1 | §8: one pointer file is the exception | Move release notes out of the package folders | the operator, any time before E4.1. **Where the pointer lives is settled** (operator, 2026-11-30): `docs/stc/current-release.json`, moved by E4.4 |
+| D-2 | §7: operator approves the DELETE list | — | **settled** (operator, 2026-11-30) |
+| D-3 | The wall-time target is set at E0.4 and accepted at E0.G | A target written now, before the baseline | the operator at E0.G |
+| D-4 | §10: only `SD-*` folders move | Move every folder in `docs/release/` | the operator, before E4.4 |
+| D-5 | §9: branch names are not counted | Rename the branch scheme | the operator, before E4.1 |
+| D-6 | The SD-43 retrospective's process changes: shards, census exit code, the re-plan rule and the `FILES YOU OWN` script are in; the release-build look is not applicable (no screen card) | Leave all five to a later package | the operator, before launch |
+| D-7 | A docs link checker is **built** in E4.4: the intake asks to "run the docs link check", and no such check exists (`git grep -l -i 'link.check\|linkcheck\|check_links\|check-links' -- scripts tools .github` prints nothing) | Fix links without a checker | the operator, before E4.4 |
+| D-8 | The persistent verify build folder (E1.3) is the one named exception to `AGENTS.md` "delete your `CARGO_TARGET_DIR` when you finish"; E1.3 writes the exception into `AGENTS.md` | Keep cold builds | the operator, before E1.3 |
+| D-9 | Graphify runs last at closure, never with `--force` (standing memory) | Skip it, as SD-43 did by ruling | the operator, before E5.3 |
+
+## §13 — Standing rules that bind every card
+
+`AGENTS.md` (all of it); TDD with the failing line quoted; one writer per tree; at most 3 cargo processes on the
+box; never `git stash`; every figure with its command and denominator; the PCGen oracle only through
+`scripts/fetch-pcgen-oracle.sh`; the lead merges `tranche-44 → develop` when green and the operator gates `test`
+and `main`.
+
+## §14 — Corrections to the intake from repo evidence (2026-11-30, tree `e301d33e69`)
+
+| Intake said | Repo shows | Command | Effect |
+|---|---|---|---|
+| 5 tests read `sample_pcg` | 6 files: 5 tests and `scripts/oracle_harness/pcg_import_parity/run.sh` | `git grep -l sample_pcg -- ':!*.md'` | E2.1 owns all 6; intake corrected |
+| keep `$CODEX_SD42_PCG` | the name breaks item 4 | `git grep -l CODEX_SD42_PCG -- ':!*.md'` | renamed `$CODEX_OPERATOR_PCG`; intake corrected |
+| acceptance: `git grep -n sample_pcg` prints nothing | the intake itself holds the word | `git grep -l sample_pcg` | the check excludes `*.md`; intake corrected |
+| 35 package folders | 34 | `ls -d docs/release/SD-* \| awk 'END{print NR}'` | intake corrected |
+| 689 test files is the test population | It is only files under `tests/` folders. 1,041 Rust files hold a test attribute (619 in `tests/` folders, 422 outside); 232 frontend `*.test.*` files are all outside `tests/` folders | `content-unit-inventory.md §1` | the test unit is redefined; E0.2 measures it |
+| "run the docs link check" | no docs link check exists | D-7's command | E4.4 builds one |
+| retro input 7 → "item 3d" | item 3d does not name the promotion check | `intake.md` item 3 | E1.7 owns it |

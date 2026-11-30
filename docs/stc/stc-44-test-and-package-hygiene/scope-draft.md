@@ -8,7 +8,7 @@ board: codex-tranche-44
 target_version: 0.44.0
 artifact_type: scope-draft
 date: 2026-11-30
-status: planning — AWAITING OPERATOR SIGN-OFF. The other package files are written after sign-off. The author's defaults are marked DEFAULT in §5.
+status: planning — scope accepted by the operator 2026-11-30 ("i approve"; delete approval = option A). The author's remaining defaults are marked DEFAULT in §5 and listed in decisions.md §12.
 ---
 
 # STC-44 Scope Draft — Test and Package Hygiene
@@ -69,7 +69,7 @@ re-measured here.
 | **E3. Evaluate, inventory, rename, merge and prune the tests** | (1) **Evaluate every test** and give it one verdict: KEEP, MERGE (into another test that checks the same thing), SLOW (move to a named opt-in tier), or DELETE (its job is done: one-off parity, migration, census or repro). Each verdict carries its evidence. (2) The operator approves the DELETE list once (gate E3.G, DEFAULT D-2). (3) Rename by function, by script. (4) Group the 292 root test programs into a few programs. (5) The inventory, one row per test file and per in-`src` test module, with purpose, verdict and run cost; `scripts/verify.sh` fails on a test that is not in it. (6) Census tests exit non-zero while any row prints | item 3a, 3b, 3c; the operator's "evaluate their utility" |
 | **E4. Code does not name or read packages** | (1) Turn the guard into a ratchet: the count may only go down. (2) Rename and decouple what it finds; comments stay. (3) Move the 34 `SD-*` folders to `docs/stc/stc-NN-<description>/` with `git mv`; fix links; run the docs link check. (4) Remove the repo-local `stc-authoring` skill or make it defer to the global chassis and overlay | item 4 |
 | **E5. Closure** | Final acceptance; the before/after timing table; retrospective; architecture docs; graphify last; PR `tranche-44` → `develop`, merged by the lead when green | chassis |
-| **C1 (chore)** | Correct the SD-43 retrospective: run count (20, not 21), the board count, the dead `ls docs/release/SD-44-*/` command, a note in §3 item 1 that points to the operator's later ruling, the missing "code must not name packages" ruling; emit resolution events for deferrals that are closed | review of 2026-11-30 |
+| **C (chores)** | C0: launch. C2: version `0.44.0` and the release pointer. C1: correct the SD-43 retrospective: run count (20, not 21), the board count, the dead `ls docs/release/SD-44-*/` command, a note in §3 item 1 that points to the operator's later ruling, the missing "code must not name packages" ruling; emit resolution events for deferrals that are closed | review of 2026-11-30 |
 
 Order: E0 → E1 → E3 → E4 → E5. E2 and C1 run beside E1. E1 comes before E3 and E4 so that the two large changes
 verify on the faster suite.
@@ -103,8 +103,8 @@ features or already-discussed defects.
 
 | ID | Question | DEFAULT (used unless the operator says otherwise) |
 |---|---|---|
-| D-1 | Item 4 forbids tools that read a package path, but the release tools must find the release notes | One exception: `docs/release/current-release.json` is the single pointer to the current package's notes. Release tools read the pointer and nothing else. The guard allows that one file and no other |
-| D-2 | Who approves deleting a test | The operator approves the DELETE list once, as one gate (E3.G), with the evidence for each row. KEEP, MERGE and SLOW need no approval |
+| D-1 | Item 4 forbids tools that read a package path, but the release tools must find the release notes | One exception: `current-release.json` is the single pointer to the current package's notes. Release tools read the pointer and nothing else. The guard allows that one file and no other. **Operator, 2026-11-30:** the pointer ends at `docs/stc/current-release.json`; E4 moves it there from `docs/release/` |
+| D-2 | Who approves deleting a test | **Settled (operator, 2026-11-30: "1: a. i approve"):** the operator approves the DELETE list once, as one gate (E3.G), with the evidence for each row. KEEP, MERGE and SLOW need no approval |
 | D-3 | The wall-time target for row 2 | Set at the end of E0, with a number and a date, and accepted by the operator before E1 starts |
 | D-4 | `docs/release/` folders that are not `SD-*` | They stay. Only `SD-*` folders move |
 | D-5 | `tranche-<n>` in branch names and in `.github/workflows` file names | The guard counts it in code, tests and names. A git branch name is not a file and is not counted. `tranche-3-ci.yml` is renamed by function |

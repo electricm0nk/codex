@@ -1,0 +1,67 @@
+---
+canonical: true
+bundle_id: STC-44
+slug: test-and-package-hygiene
+canonical_branch: tranche-44
+target_version: 0.44.0
+date: 2026-11-30
+board: local-file ./kanban.md
+status: planning — every card `todo` at authoring
+---
+
+# STC-44 Kanban
+
+One row per card of `epic-breakdown.md`. The dispatched agent that closes a card edits that card's row in its own
+closing commit; a row moves to `complete` only with its receipt path and commit SHA in the last column.
+
+**Status vocabulary:** `todo` · `in-progress` · `complete` · `partial` (blocks closure) · `blocked-escalated` (an
+operator ruling is needed; pauses the card and its dependants; blocks closure) · `declined` (premise refuted or a
+dependency is not complete; re-dispatched after the lead's correction).
+
+**Column order is load-bearing:** the closure scan reads ID as awk field `$2`, Tier as `$4`, Status as `$5`.
+**`Depends on` is load-bearing:** the script dispatches a card only when every dependency is `complete`.
+**Tier** is the `model` the script sets (`opus`, `sonnet`, `haiku`); `lead` and `operator` are never dispatched as
+work. **Cargo:** `no`, `1` (one slot), or `all` (all three slots: a timing run or a full sweep on a quiet box).
+**Gate:** `gate` = the card writes `scripts/verify.sh` or `.github/workflows/pr-tests.yml` and holds the single
+`gate` token.
+
+| ID | Card | Tier | Status | Depends on | Lane | Cargo | Gate | Run | Receipt / SHA |
+|---|---|---|---|---|---|---|---|---|---|
+| C0 | Package launch: placeholder gate, push branch, write the script | lead | todo | — | main | no | — | A | |
+| C1 | Correct the SD-43 retrospective; resolution events | sonnet | todo | C0 | main | no | — | A | |
+| C2 | Version 0.44.0, release pointer, interim notes | sonnet | todo | C0 | main | no | — | A | |
+| E0.1 | Timing baseline; cause of the local/CI gap | opus | todo | C0 | speed | all | — | A | |
+| E0.2 | Test census script | sonnet | todo | C0 | tests | no | — | A | |
+| E0.3 | Package-name guard, count only | opus | todo | C0 | guard | no | gate | A | |
+| E0.4 | Size the work; run plan with dates and target | opus | todo | E0.1, E0.2, E0.3 | main | no | — | A | |
+| E0.G | Operator accepts the target and the dates | operator | todo | E0.4 | main | no | — | A | |
+| E1.1 | Shared compile cache (sccache) | opus | todo | E0.G | speed | all | — | A | |
+| E1.2 | Faster linker (mold) | opus | todo | E1.1 | speed | all | — | A | |
+| E1.3 | Release check does not start cold | opus | todo | E1.2 | speed | all | gate | A | |
+| E1.4 | cargo-nextest trial | opus | todo | E1.3 | speed | all | gate | A | |
+| E1.5 | Re-run only failures; resumable shards | opus | todo | E1.4 | speed | 1 | gate | A | |
+| E1.6 | PR check: two jobs; docs-only skip | opus | todo | E0.G | ci | no | gate | A | |
+| E1.7 | Promotion-evidence check fixed or removed | opus | todo | E1.6 | ci | no | — | A | |
+| E1.8 | FILES YOU OWN by script | sonnet | todo | E1.7 | ci | no | — | A | |
+| E1.MC | Epic 1 merge check; timing after | opus | todo | E1.5, E1.8 | speed | all | — | A | |
+| E2.1 | Operator samples: helper, new folder, neutral variable | opus | todo | C0 | tests | 1 | — | A | |
+| E3.1 | A verdict for every test unit | opus | todo | E1.MC, E2.1, E0.2 | tests | 1 | — | A | |
+| E3.2 | Challenge DELETE and MERGE; write the delete list | opus | todo | E3.1 | tests | no | — | A | |
+| E3.G | Operator approves the delete list | operator | todo | E3.2 | tests | no | — | A | |
+| E3.3 | Apply DELETE, MERGE, SLOW | opus | todo | E3.G | tests | 1 | gate | A | |
+| E3.4 | Rename by function; group root test programs | opus | todo | E3.3 | tests | 1 | — | A | |
+| E3.5 | Census tests fail while rows print | sonnet | todo | E3.4 | tests | 1 | — | A | |
+| E3.6 | Test inventory and its check | opus | todo | E3.5 | tests | no | gate | A | |
+| E3.MC | Epic 3 merge check; Run A report | opus | todo | E3.6, C1, C2 | tests | all | — | A | |
+| E4.1 | Guard becomes a ratchet | opus | todo | E3.MC | guard | no | gate | B | |
+| E4.2 | Code and tests stop reading package files | opus | todo | E4.1 | guard | 1 | — | B | |
+| E4.3 | Rename what the guard finds | opus | todo | E4.2 | guard | 1 | — | B | |
+| E4.4 | Move the 34 folders; docs link check | opus | todo | E4.3 | guard | no | gate | B | |
+| E4.5 | Fix the rule source | sonnet | todo | E4.4 | guard | no | — | B | |
+| E4.MC | Epic 4 merge check | opus | todo | E4.5 | guard | all | — | B | |
+| E5.1 | Final acceptance, retrospective, sweep | opus | todo | E4.MC | main | all | — | B | |
+| E5.2 | Release notes, pointer, architecture docs | opus | todo | E5.1 | main | no | — | B | |
+| E5.3 | Graphify, PR, merge, watch the publish | sonnet | todo | E5.2 | main | no | — | B | |
+
+Counts: `awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'` → 35.
+Not complete: `awk -F'|' '$2 ~ /^ (C|E)[0-9]/ && $5 !~ /^ complete *$/' kanban.md | awk 'END{print NR}'`.
