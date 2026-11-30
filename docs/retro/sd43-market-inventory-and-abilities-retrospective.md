@@ -93,11 +93,12 @@ Tuesday … I feel like things got out of hand."* The log and the board show whe
 - **E3.33** (42 class-granted choice sites lost to the converted data: PI redaction 35, converter 7; E3.31 later
   made 1 converter site reachable, so the row reads 41) and **E3.34** (6 pool sites behind a gate no character
   can meet) are `forwarded`, by the operator's ruling of 2026-11-29: *"document that work for the next stc package
-  - we will address it next time"*. They are `docs/release/SD-44-intake/intake.md` item 1, with the census command
+  - we will address it next time"*. They are `docs/release/SD-45-intake/intake.md` item 1 (SD-44 until the operator made SD-44 test work only on
+  2026-11-30), with the census command
   that prints both populations. The Class Features DoD (22c) is therefore **not** fully met in SD-43; it is met
   for every site except these 47 (41 + 6).
 - **Forward-scope register §1:** DEF-1 to DEF-4, DEF-6, DEF-7 conditions read 0; DEF-5's condition is met
-  (`ls docs/release/SD-44-*/ | awk 'END{print NR}'` → 1, the SD-44 intake exists); its checker is the operator on
+  (`ls docs/release/SD-44-*/ | awk 'END{print NR}'` → 1 at writing, the SD-44 intake exists; the feedback round is SD-45 since 2026-11-30); its checker is the operator on
   the alpha after E7.4.
 
 ## 5. The operator's notes (2026-11-29, from `progress.md ## Operator replies`)
@@ -119,7 +120,7 @@ on a fresh profile), Elowen Ashgrave's Abilities tab and all seven sub-tabs rend
 "Loading class features…" at 1 s and its lists by the next look (≤ 4 s); no sub-tab stayed on Loading. The
 debug-build hang is not reproduced in the release build; it was not diagnosed (see the receipt's "Does not cover").
 
-## 7. Changes proposed for SD-44 (mechanisms, not warnings)
+## 7. Changes proposed (mechanisms, not warnings)
 
 1. A population-changing ruling re-plans: the lead runs the census, writes the card list **and a date**, and the
    operator accepts the date before dispatch resumes.
@@ -131,4 +132,43 @@ debug-build hang is not reproduced in the release build; it was not diagnosed (s
 
 ## Operator conversation (after closure)
 
-(Left for the lead to fill after the closure conversation with the operator.)
+Held 2026-11-30, after PR #427 (develop `9c51a0fbb3`, `alpha-v0.43.169-9c51a0fb`) and PR #428 (test `7ec9f650d3`,
+`beta-v0.43.170-7ec9f650`). The operator's points, in their words where quoted:
+
+1. **The scope growth was not the problem.** *"The scope of the deliverable dictated that the work get done."*
+2. **The line is a 7-day run.** *"There is a point, however, where too much creep without planning becomes a
+   problem. I generally draw the line at a 7 day run. Past that and if nothing else the session is 'dirty'. Too
+   much context compression. Token cost starts getting very large. And I lose the ability to do fast testing and
+   iteration."* SD-43 ran 8 calendar days and 21 workflow runs. Control: at planning time, and when a ruling
+   multiplies a population (section 7 item 1), a projected run past 7 days stops and is re-planned with the
+   operator before dispatch.
+3. **The real concern is the test and release process.** *"what concerned me is that the testing and release
+   process seems to be growing quite a bit with every release. I'm concerned that this test and release process
+   is in need of a review for orphans and streamlining rules to keep things moving expeditiously."* (One spelling
+   corrected.) Evidence: E7.2 changed no code and still ran the root suite (8,423 s) and then the desktop suite
+   (6,808 s), about 4 h 15 min (`artifacts/epic_7/E7.2_cycle_receipt.md`); the PR check "Test (PR into develop)"
+   took 1 h 31 min on PR #427 (`gh pr checks` at E7.4).
+4. **Tests are named for their function, not for who made them.** *"I've noticed that there are tons of tests
+   named for the SD in which they were born. That is an extremely poor naming standard - we should be naming tests
+   for their function, not by what or whom created them."* Measured: 309 of 689 test files are named `sdNN_*`
+   (command in `docs/release/SD-44-intake/intake.md` item 3; awk and Python agree).
+5. **A test inventory is a standing requirement.** *"we need to maintain an inventory of tests and that we should
+   treat that inventory with a requirement that we maintain going forward. Tests need to be added to that inventory
+   with the purpose. We need to review that inventory for temporary tests that can be pruned, or at least
+   archived."*
+6. **Ruling: SD-44 is test work only.** *"SD-44 should be test work only. The other cards that we had kicked to
+   SD-44 should be moved to SD-45."* SD-44's scope is `docs/release/SD-44-intake/intake.md` items 2 and 3; E3.33,
+   E3.34 and SD-43's feedback round moved to `docs/release/SD-45-intake/intake.md`.
+
+The lead's own findings for this conversation:
+- The lead did not regenerate the workflow script before runs 18–20, so E3.33 and E3.34 were not dispatched or
+  seen in those runs; a verify stage reported E7.1 "unverified" on a receipt-field format, and the lead accepted
+  E7.1 on the targeted 5 of 5 rows.
+- The E7.1 UI-smoke suite was restarted in full after one failed row, until the operator ordered only the failed
+  rows re-run (run 19: 5 of 5 green).
+- After closure the lead cleaned up what the bundle left behind: about 137,000 top-level `/tmp` entries (about
+  14 GB), the 55 GB SD-43 cargo target, and dead host cron jobs. A daily `/tmp` cleanup job now runs on the Hermes
+  host (trantor.lab `docs/runbooks/hermes-tmp-cleanup.md`), so this does not depend on anyone remembering.
+- PR #428's "Verify promotion evidence (test)" check failed on missing PR-body keys, as it did on #425, and was
+  merged past because it is not required. A check that is always red and always bypassed is a warning, not a
+  control; it needs fixing or removing (candidate for SD-44 item 3d).

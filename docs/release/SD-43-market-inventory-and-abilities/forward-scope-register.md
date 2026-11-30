@@ -14,8 +14,8 @@ status: planning — planned capability deferrals only; nothing in the Definitio
 **The rule.** This file holds only **planned capability deferrals**: scope that was **not** in SD-43's Definition
 of Done (`scope-draft.md §3`) when the bundle was scoped, each with the three fields
 `../../governance/deferral-revisit-doctrine.md` requires — the **condition** that would make it worth building,
-**who or what checks it** (and when), and the **cost accepted** meanwhile. The successor is **SD-44, the operator's
-feedback round on SD-43** (ruling 22b-1, 2026-11-22: *"SD-44 is a feedback round, not unfinished scope"*).
+**who or what checks it** (and when), and the **cost accepted** meanwhile. The successor is **SD-45, the operator's
+feedback round on SD-43** (SD-44 until 2026-11-30, when the operator made SD-44 test work only) (ruling 22b-1, 2026-11-22: *"SD-44 is a feedback round, not unfinished scope"*).
 
 **What can never be here.** A card in `kanban.md`, or any part of a DoD row, that the run did not finish. That is a
 blocker: cleared, or escalated to the operator and paused (`../../governance/blocker-closure-doctrine.md`). No
@@ -23,7 +23,7 @@ cycle may add a row to this file; only the operator moves scope into it. The tes
 scope in the Definition of Done at launch?* If yes, it is a blocker, not a row.
 
 Every revisit command below is run once at E7.2's final-acceptance scan (output pasted in the E7.2 receipt) and
-again by SD-44's scoping session when it inherits this register.
+again by SD-45's scoping session when it inherits this register.
 
 ## 1. Planned capability deferrals
 

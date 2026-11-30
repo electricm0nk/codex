@@ -38,7 +38,7 @@ what is selected, the picks granted per level, enforcing grants and prerequisite
 enforced today, and printed); **then** the rest (campaign folder relocation, rest-and-recovery text, House
 Rules, custom item exchange, report API with an Anonymous selector, Update menu layout, the Developer tab, a
 fixed sheet layout, the campaign button, placeholder item names). SD-43 delivers every item as a working first
-version; SD-44 is the operator's feedback round on it, not a home for unfinished SD-43 scope
+version; SD-45 is the operator's feedback round on it (SD-44 until 2026-11-30, when the operator made SD-44 test work only), not a home for unfinished SD-43 scope
 (`decisions.md §3`, ruling 22b-1).
 
 ## 1. Bundle snapshot
@@ -53,7 +53,7 @@ version; SD-44 is the operator's feedback round on it, not a home for unfinished
 | Target version | `0.43.0`, already landed in `147a3f71eb` (14 files: `git show --name-only --format= 147a3f71eb \| awk 'NF' \| awk 'END{print NR}'` → 14). `docs/release/current-release.json` still names tranche 22 — C1 moves it (`decisions.md §2`) |
 | Published build | `0.43.<run>` (`.github/workflows/publish-tester-release.yml:129` `VERSION="0.43.${GITHUB_RUN_NUMBER}"`) |
 | Predecessor | SD-42 (`../SD-42-pcgen-import-and-campaign-folder/`), merged as PR #413 |
-| Successor | SD-44, the operator's feedback round on SD-43 (intake 22b-1) |
+| Successor | SD-44 is test work only (operator, 2026-11-30); SD-45 is the operator's feedback round on SD-43 (intake 22b-1) and holds the forwarded cards (`../SD-45-intake/intake.md`) |
 | Dispatch mechanism | `Workflow` tool, invoked from a live session (`workflow-instruction.md §2`) |
 | Cadence | N/A |
 | Closure gate | every card `complete` → retrospective written and cited → worktree/branch sweep → release notes → architecture truth-up → **graphify last** → **PR `tranche-43 → develop` last**; the lead merges when green and watches the develop publish to green (`decisions.md §26`) |
@@ -75,7 +75,7 @@ version; SD-44 is the operator's feedback round on it, not a home for unfinished
 | `acceptance-and-verification.md` | gates; ruling → card → acceptance traceability | back half |
 | `risks-and-open-questions.md` | ranked risks with controls; mirrors `decisions.md §30` | back half |
 | `content-unit-inventory.md` | every figure with its command | back half |
-| `forward-scope-register.md` | planned capability deferrals to SD-44 (condition, checker, accepted cost) and the real exclusions | back half |
+| `forward-scope-register.md` | planned capability deferrals to SD-45 (SD-44 until 2026-11-30) (condition, checker, accepted cost) and the real exclusions | back half |
 | `receipts.md` | §1 closure-script YAML receipts (E7.3, E7.4 append); §2 the per-cycle receipt schema | back half |
 | `artifacts/`, `artifacts/README.md` | per-epic receipts and census output | back half; populated per cycle |
 | `references/`, `references/README.md` | doctrine, skills, sibling bundles, retrospectives | back half |

@@ -21,7 +21,7 @@ selling, the drop target, double-click, filters and the list cap), added a sell 
 modes, and gave every system one Market button. It renamed the Feats tab to Abilities and put Class Features,
 Racial Abilities, Traits, Archetype, Favored Class Bonus, Background and Misc beside Feats, each with
 engine-checked pools, prerequisites and refusal reasons. The board has 84 cards; 80 are `complete`, two
-(E3.33, E3.34) are `forwarded` to SD-44 by operator ruling, and E7.3 and E7.4 are this file and the PR (R-1).
+(E3.33, E3.34) are `forwarded` to SD-45 by operator ruling (SD-44 until 2026-11-30), and E7.3 and E7.4 are this file and the PR (R-1).
 
 ## User-Visible Changes
 
@@ -84,9 +84,9 @@ engine-checked pools, prerequisites and refusal reasons. The board has 84 cards;
 
 ## Known Issues
 
-- **Forwarded to SD-44 by operator ruling (2026-11-29).** E3.33: 42 class-granted choice sites lost to the
+- **Forwarded by operator ruling (2026-11-29), now to SD-45 (2026-11-30).** E3.33: 42 class-granted choice sites lost to the
   converted data (PI redaction 35, converter 7). E3.34: 6 pool sites whose gate no character can meet in the
-  engine. They are listed in `docs/release/SD-44-intake/intake.md` item 1; the census prints them.
+  engine. They are listed in `docs/release/SD-45-intake/intake.md` item 1; the census prints them.
 - **Class Features blocks the UI for about 2 s** on first open in the release build (observed, not diagnosed).
 - **The debug build's black-webview hang** was not diagnosed.
 - **Not tested:** the system `.deb` install path (`dpkg -i`), macOS and Windows installers, an upgrade from an
