@@ -14,7 +14,7 @@ status: planning — no card dispatched
 
 | Epic | Cards | Complete | Status |
 |---|---|---|---|
-| C package and chores | 3 | 0 | not started |
+| C package and chores | 3 | 1 | C0 complete |
 | E0 measure, guards first | 5 | 0 | not started (E0.G is the operator's) |
 | E1 faster test and release process | 9 | 0 | not started |
 | E2 operator samples | 1 | 0 | not started |
@@ -33,6 +33,16 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`. The 
 ## Dispatch log
 
 (One RED per dispatched card: the acceptance command on the pre-change tree, its exit code and failing line.)
+
+Run 1 (2026-11-30, tree `9be51d2992`):
+
+- C1: `python3 scripts/retro.py summary --since 2026-11-22 --json` → `deferrals.open` = 6 (at least the E3.13 Bloodline one is closed); `awk '/21 workflow runs/' docs/retro/sd43-market-inventory-and-abilities-retrospective.md | awk 'END{print NR}'` → 1.
+- C2: `node -p "require('./apps/desktop/package.json').version"` → `0.43.0` (wanted `0.44.0`).
+- E0.1: `test -s artifacts/epic_0/timing-baseline.json` → exit 1 (file absent).
+- E0.2: `python3 scripts/test_inventory.py census` → exit 2, `can't open file … scripts/test_inventory.py`.
+- E0.3: `bash scripts/verify.sh --only package-name-guard-selftest` → exit 2, `unknown stage: package-name-guard-selftest`.
+- E2.1: `git grep -n sample_pcg -- ':!*.md' | awk 'END{print NR}'` → 21 (wanted 0); `git grep -n CODEX_SD42_PCG -- ':!*.md' | awk 'END{print NR}'` → 18 (wanted 0).
+- E0.4: `test -s artifacts/epic_0/run-plan.md` → exit 1 (file absent).
 
 ## Operator replies
 
