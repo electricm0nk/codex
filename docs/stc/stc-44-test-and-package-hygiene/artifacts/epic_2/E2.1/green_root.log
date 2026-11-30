@@ -1,0 +1,41 @@
+   Compiling codex-ingest v0.1.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc44-tests/crates/codex-ingest)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.31s
+     Running tests/pcg_import_diagnosis.rs (/home/ubuntu/cargo-target/stc44-tests/debug/deps/pcg_import_diagnosis-1e27dd6784512d53)
+
+running 2 tests
+test default_output_dir_is_outside_the_repo ... ok
+test diagnosis_tables_for_the_proof_set has been running for over 60 seconds
+samples (lines, copies_emitted): {"pf_Cleric": (Number(20), Number(47)), "pf_Paladin": (Number(29), Number(41)), "pf_Rogue": (Number(41), Number(56)), "pf_goldielocks": (Number(4), Number(0)), "sf_mechanic": (Number(22), Number(20)), "sf_soldier": (Number(4), Number(4))}
+operator file counts: {"added_rows_naming_longsword":0,"class_ids":["class:swashbuckler","class:gunslinger"],"copies_emitted":213,"copies_emitted_from_quantity_0_lines":0,"custom":4,"custom_equipment_records":4,"custom_named_lines":23,"custom_named_lines_mapped_to_another_key":23,"data_fields_not_read":{"ALTEQMOD":1,"NAME":36,"SPROP":17},"equipment_selection_rows":87,"game_mode":"Pathfinder_RPG","lines":89,"lines_capped_below_file_quantity":0,"lines_emitting_more_than_one_row":21,"lines_with_eqmods_not_applied":11,"lines_worn_in_codex":22,"lines_worn_in_pcgen":24,"mapped":85,"mapped_keys_without_sheet_record":1,"max_copies_from_one_line":84,"quantity_0_lines":1,"quantity_in_file":217,"unmapped_classes":0,"unmapped_race":false,"verdict":"computes","warnings_by_kind":{"other":7},"worn_copies_in_slot_conflict":1}
+test diagnosis_tables_for_the_proof_set ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 99.57s
+
+     Running tests/pcg_import_operator_file.rs (/home/ubuntu/cargo-target/stc44-tests/debug/deps/pcg_import_operator_file-97e2b373b1a8cfdf)
+
+running 1 test
+operator: EQUIPNAME lines 89, zero 1, held 88, stacks 90, pieces 217, stacked 217
+operator: customised lines 38, NAME fields 36, custom names 29, names shown 29, NAME = BASEITEM 7 (held as their record 7), SPROP lines 17, SPROP lines whose stack carries properties 17
+operator: largest stack 84 pieces, Inside depth 2
+operator: warnings 7, capped 0
+test pcg_import_operator_file_counts ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 19.06s
+
+     Running tests/pcg_import_parity.rs (/home/ubuntu/cargo-target/stc44-tests/debug/deps/pcg_import_parity-4d7d5dc24d1e4df3)
+
+running 1 test
+pf_Cleric: fields compared 73, equal 33, explained 40
+pf_Paladin: fields compared 90, equal 42, explained 48
+pf_Rogue: fields compared 107, equal 57, explained 50
+pf_goldielocks: fields compared 112, equal 19, explained 93
+sf_mechanic: fields compared 74, equal 70, explained 4
+sf_mechanic_drone: fields compared 1, equal 0, explained 1
+sf_soldier: fields compared 54, equal 51, explained 3
+operator: fields compared 159, equal 102, explained 57
+pcg_import_parity: 7 of 7 samples compared
+test pcg_import_parity_every_difference_is_equal_or_explained ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 23.71s
+
+exit 0

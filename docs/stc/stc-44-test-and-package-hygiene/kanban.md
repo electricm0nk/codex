@@ -44,7 +44,7 @@ work. **Cargo:** `no`, `1` (one slot), or `all` (all three slots: a timing run o
 | E1.7 | Promotion-evidence check fixed or removed | opus | todo | E1.6 | ci | no | — | A | |
 | E1.8 | FILES YOU OWN by script | sonnet | todo | E1.7 | ci | no | — | A | |
 | E1.MC | Epic 1 merge check; timing after | opus | todo | E1.5, E1.8 | speed | all | — | A | |
-| E2.1 | Operator samples: helper, new folder, neutral variable | opus | todo | C0 | tests | 1 | — | A | |
+| E2.1 | Operator samples: helper, new folder, neutral variable | opus | complete | C0 | tests | 1 | — | A | `artifacts/epic_2/E2.1_cycle_receipt.md` / `c15bae01a4` |
 | E3.1 | A verdict for every test unit | opus | todo | E1.MC, E2.1, E0.2 | tests | 1 | — | A | |
 | E3.2 | Challenge DELETE and MERGE; write the delete list | opus | todo | E3.1 | tests | no | — | A | |
 | E3.G | Operator approves the delete list | operator | todo | E3.2 | tests | no | — | A | |

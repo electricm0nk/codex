@@ -15,9 +15,9 @@ status: planning — no card dispatched
 | Epic | Cards | Complete | Status |
 |---|---|---|---|
 | C package and chores | 3 | 3 | C0, C1, C2 complete |
-| E0 measure, guards first | 5 | 1 | E0.2 complete (E0.G is the operator's) |
+| E0 measure, guards first | 5 | 2 | E0.2, E0.3 complete (E0.G is the operator's) |
 | E1 faster test and release process | 9 | 0 | not started |
-| E2 operator samples | 1 | 0 | not started |
+| E2 operator samples | 1 | 1 | E2.1 complete |
 | E3 evaluate, prune, rename, inventory | 8 | 0 | not started (E3.G is the operator's) |
 | E4 code does not name packages | 6 | 0 | not started (Run B) |
 | E5 closure | 3 | 0 | not started (Run B) |
@@ -68,6 +68,7 @@ Replies are quoted with their date. A gate reply starts with the card id.
 | 2026-11-30 | C2 | complete | this commit | 0.44.0 on the version surfaces; pointer = tranche 44 + this package's interim notes; resolver accepts docs/stc/<dir>/release-notes.md. Receipt `artifacts/cycle_0/C2_cycle_receipt.md`. |
 | 2026-11-30 | E0.2 | complete | (see receipt) | `scripts/test_inventory.py census`: 1,364 units; added shell kind (15). |
 | 2026-11-30 | E0.3 | complete | `e18a58d6c6` | Package-name guard (count only) and its verify stage `package-name-guard-selftest` (17 cases). First count on `e18a58d6c6`: 4,381 counted (file/folder 577, test/function 35, other identifier 251, string/data 3,346, path read 172); 11,329 comment hits not counted. `python3 scripts/package_name_guard.py`. Hand check 60/60 (seed 45) after the seed-44 check found 6/30 misclassified `#`/HTML comments and they were fixed. Receipt `artifacts/epic_0/E0.3_cycle_receipt.md`. |
+| 2026-11-30 | E2.1 | complete | `c15bae01a4` | The 5 operator-file tests and `run.sh --operator` read `$HOME/workspace/outbox/codex/samples/` through one helper (`crates/codex-ingest/tests/common/operator_samples.rs`, included by `#[path]` in both workspaces); override `$CODEX_OPERATOR_PCG`. 0 `SKIPPED`; root 4 passed, desktop 7 passed. Old-token greps 22 -> 2 and 19 -> 4, every remainder under `docs/` (retro logs, a closed bundle's script, `workflow.js`); 0 with `':!docs/'` — acceptance command correction logged. Receipt `artifacts/epic_2/E2.1_cycle_receipt.md`. |
 
 ## Epic reports
 
