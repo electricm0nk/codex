@@ -26,3 +26,15 @@ The gates by cause:
 - unmeetable oracle gate: 1 site.
 
 Acceptance (from SD-43): the census prints no `unreachable` row that this card owns.
+
+## 2. Operator sample files moved: 5 tests now skip
+
+- **Raised:** 2026-11-30. During the post-SD-43 cleanup the operator moved `~/sample_pcg/` to `~/workspace/outbox/codex/samples/` and chose to point the tests at the new place.
+- **What breaks:** 5 tests read `$HOME/sample_pcg/` (`git grep -n sample_pcg`). With the folder gone they print `SKIPPED` and pass, so the operator-file import and parity checks no longer run:
+  - `crates/codex-ingest/tests/pcg_import_diagnosis.rs`
+  - `crates/codex-ingest/tests/pcg_import_operator_file.rs`
+  - `crates/codex-ingest/tests/pcg_import_parity.rs`
+  - `apps/desktop/src-tauri/src/import_operator_file.rs`
+  - `apps/desktop/src-tauri/src/pcg_import_parity_desktop.rs`
+- **The change:** read the operator's samples from `$HOME/workspace/outbox/codex/samples/` (one shared helper, not five copies of the path); keep `$CODEX_SD42_PCG` as the override; outputs (`parity/`, `diagnosis/`) stay beside the input. Update the doc comments that name `$HOME/sample_pcg`.
+- **Acceptance:** with the samples present, each of the 5 tests runs (no `SKIPPED` line) and passes; `git grep -n sample_pcg` prints nothing.
