@@ -4,7 +4,6 @@ import {
   loadTesterWorkbenchSurfaceRuntime,
 } from './testerWorkbench/loadTesterWorkbenchSurfaceRuntime';
 import type { TesterWorkbenchSurface } from './testerWorkbench/loadTesterWorkbenchSurface';
-import { createReferenceListKey } from './referenceListKey';
 import {
   assembleFeedbackEvidence,
   captureAutoEvidence,
@@ -23,10 +22,9 @@ import {
   submitEnhancementRequest,
   type EnhancementRequestSubmissionOutcome,
 } from './testerWorkbench/feedback/enhancement';
-import {
-  runBrowserHandoff,
-  type BrowserHandoffOutcome,
-} from './feedback/browserHandoff';
+import { type BrowserHandoffOutcome } from './feedback/browserHandoff';
+import { routeReport, type ReportRouteOutcome } from './feedback/reportRoute';
+import { loadReportAvailability, type ReportAvailability } from './boundary/sendReport';
 import { CharacterHubPage } from './characterHub/CharacterHubPage';
 import { UpdateUi } from './update/Ui';
 import {
@@ -36,6 +34,7 @@ import {
   type MountTimeState,
 } from './update/controllerAdapter';
 import type { UpdateControllerDeps } from './update/updateModel';
+import { CorpusIngestDiagnosticPanel } from './characterHub/CorpusIngestDiagnosticPanel';
 import { SettingsModal, type SettingsTab } from './settings/SettingsModal';
 import { APP_SHELL_STYLE } from './layout/screenLayout';
 import { AppMenu, AppMenuHostContext, type AppMenuHost } from './layout/AppMenu';
@@ -67,18 +66,6 @@ function derivePlatformLabel(): string {
   return rawPlatform;
 }
 
-function toneColor(tone: 'info' | 'warning' | 'error'): string {
-  if (tone === 'error') {
-    return 'var(--color-error)';
-  }
-
-  if (tone === 'warning') {
-    return 'var(--color-warn)';
-  }
-
-  return 'var(--color-accent)';
-}
-
 function AppCard(props: { label: string; value: string; detail?: string }) {
   return (
     <div
@@ -95,29 +82,6 @@ function AppCard(props: { label: string; value: string; detail?: string }) {
       <p style={{ color: 'var(--color-text)', fontSize: '1rem', fontWeight: 700, margin: '0.35rem 0 0' }}>{props.value}</p>
       {props.detail ? <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.875rem', margin: '0.4rem 0 0' }}>{props.detail}</p> : null}
     </div>
-  );
-}
-
-function EvidenceList(props: {
-  emptyMessage: string;
-  items: Array<{ label: string; detail: string; machineRef: string }>;
-}) {
-  if (!props.items.length) {
-    return <p style={{ color: 'var(--color-text-secondary)', margin: 0 }}>{props.emptyMessage}</p>;
-  }
-
-  return (
-    <ul style={{ margin: 0, paddingLeft: '1.2rem' }}>
-      {props.items.map((reference, index) => (
-        // GE08 refs can share label and machineRef while differing in detail,
-        // so the list index keeps sibling keys unique.
-        <li key={createReferenceListKey(reference.label, `${reference.machineRef}#${index}`)} style={{ marginBottom: '0.6rem' }}>
-          <strong>{reference.label}</strong>
-          <div style={{ color: 'var(--color-text-secondary)', marginTop: '0.2rem' }}>{reference.detail}</div>
-          <code style={{ color: 'var(--color-text-secondary)', fontSize: '0.8rem' }}>{reference.machineRef}</code>
-        </li>
-      ))}
-    </ul>
   );
 }
 
@@ -232,7 +196,11 @@ function outcomeTone(status: BugReportSubmissionOutcome['status']): string {
  * opened in the tester's browser" — never that an issue was submitted. Every
  * outcome keeps the governed draft copyable so no evidence is lost.
  */
-function BrowserHandoffResultPanel(props: { handoff: BrowserHandoffOutcome; copyablePayload: string }) {
+function BrowserHandoffResultPanel(props: {
+  handoff: BrowserHandoffOutcome;
+  copyablePayload: string;
+  githubUnavailable: string | null;
+}) {
   const [copied, setCopied] = useState(false);
   const confirmed = props.handoff.ui.status === 'confirmed';
   const tone = confirmed ? 'var(--color-accent)' : 'var(--color-warn)';
@@ -276,6 +244,11 @@ function BrowserHandoffResultPanel(props: { handoff: BrowserHandoffOutcome; copy
         </>
       ) : (
         <>
+          {props.githubUnavailable ? (
+            <p style={{ color: 'var(--color-warn)', fontWeight: 700, lineHeight: 1.6, margin: '0.45rem 0 0' }}>
+              {props.githubUnavailable}
+            </p>
+          ) : null}
           <p style={{ color: 'var(--color-warn)', lineHeight: 1.6, margin: '0.45rem 0 0' }}>
             The prefilled GitHub issue form could not be opened
             {props.handoff.ui.reason ? ` (${props.handoff.ui.reason})` : ''}. Nothing was filed and
@@ -314,6 +287,73 @@ function BrowserHandoffResultPanel(props: { handoff: BrowserHandoffOutcome; copy
   );
 }
 
+/** Anonymous on: whether this build can send (it needs the build-stamped key) and why not. */
+function useAnonymousAvailability(anonymous: boolean): ReportAvailability | null {
+  const [availability, setAvailability] = useState<ReportAvailability | null>(null);
+  useEffect(() => {
+    if (!anonymous) {
+      setAvailability(null);
+      return;
+    }
+    let live = true;
+    loadReportAvailability()
+      .then((value) => live && setAvailability(value))
+      .catch((cause: unknown) =>
+        live && setAvailability({ available: false, reason: cause instanceof Error ? cause.message : String(cause) }),
+      );
+    return () => {
+      live = false;
+    };
+  }, [anonymous]);
+  return availability;
+}
+
+/** The Anonymous selector and the optional Handle, shared by the bug and enhancement screens. */
+function AnonymousReportControls(props: {
+  anonymous: boolean;
+  onAnonymousChange: (value: boolean) => void;
+  handle: string;
+  onHandleChange: (value: string) => void;
+  availability: ReportAvailability | null;
+}) {
+  return (
+    <div style={{ backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: 12, marginTop: '1rem', padding: '0.9rem 1rem' }}>
+      <label style={{ alignItems: 'center', display: 'flex', fontWeight: 700, gap: '0.5rem' }}>
+        <input type="checkbox" checked={props.anonymous} onChange={(event) => props.onAnonymousChange(event.target.checked)} />
+        Anonymous
+      </label>
+      <p style={{ color: 'var(--color-text-secondary)', lineHeight: 1.6, margin: '0.45rem 0 0' }}>
+        {props.anonymous
+          ? 'Sent for review through the Campaign Codex report service — no GitHub account needed.'
+          : 'Opens a prefilled GitHub issue form in your browser (needs a GitHub account).'}
+      </p>
+      {props.anonymous ? (
+        <label style={{ display: 'block', marginTop: '0.9rem' }}>
+          <span style={{ color: 'var(--color-text-secondary)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase' }}>
+            Handle (optional — shown as the first line of the report)
+          </span>
+          <input type="text" value={props.handle} onChange={(event) => props.onHandleChange(event.target.value)} style={bugFieldStyle()} />
+        </label>
+      ) : null}
+      {props.anonymous && props.availability && !props.availability.available ? (
+        <p style={{ color: 'var(--color-warn)', lineHeight: 1.6, margin: '0.45rem 0 0' }}>
+          Send is disabled: {props.availability.reason ?? 'anonymous reports are not available in this build.'}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+function AnonymousReportResultPanel(props: { sent: boolean; message: string }) {
+  const tone = props.sent ? 'var(--color-accent)' : 'var(--color-warn)';
+  return (
+    <div style={{ backgroundColor: 'var(--color-surface)', border: `1px solid ${tone}`, borderRadius: 12, marginTop: '1rem', padding: '0.9rem 1rem' }}>
+      <p style={{ color: tone, fontWeight: 700, margin: 0 }}>Anonymous report: {props.sent ? 'sent for review' : 'not sent'}</p>
+      <p style={{ color: 'var(--color-text-secondary)', lineHeight: 1.6, margin: '0.45rem 0 0' }}>{props.message}</p>
+    </div>
+  );
+}
+
 function BugReportComposer(props: { surface: TesterWorkbenchSurface }) {
   const [title, setTitle] = useState('');
   const [observedBehavior, setObservedBehavior] = useState('');
@@ -323,6 +363,10 @@ function BugReportComposer(props: { surface: TesterWorkbenchSurface }) {
   const [handoff, setHandoff] = useState<BrowserHandoffOutcome | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [anonymous, setAnonymous] = useState(false);
+  const [reporterHandle, setReporterHandle] = useState('');
+  const [routed, setRouted] = useState<ReportRouteOutcome | null>(null);
+  const availability = useAnonymousAvailability(anonymous);
 
   const composed = useMemo(() => {
     const payload = assembleFeedbackEvidence({
@@ -332,6 +376,8 @@ function BugReportComposer(props: { surface: TesterWorkbenchSurface }) {
     });
     return composeBugReport({ title, payload });
   }, [props.surface, title, observedBehavior, expectedBehavior, reproductionSteps]);
+  // Anonymous on in a build without the report key: Send is disabled with the stated reason.
+  const sendBlocked = anonymous && availability !== null && !availability.available;
 
   // Submittable drafts go through the governed browser handoff (F4):
   // the Rust boundary builds + validates a prefilled GitHub issue URL and
@@ -344,9 +390,12 @@ function BugReportComposer(props: { surface: TesterWorkbenchSurface }) {
     try {
       if (composed.submittable) {
         setOutcome(null);
-        setHandoff(await runBrowserHandoff(composed.draft));
+        const result = await routeReport({ kind: 'bug', anonymous, handle: reporterHandle, draft: composed.draft });
+        setRouted(result);
+        setHandoff(result.route === 'browser' ? result.handoff : null);
       } else {
         setHandoff(null);
+        setRouted(null);
         setOutcome(await submitBugReport({ composed, transport: null }));
       }
     } finally {
@@ -416,6 +465,14 @@ function BugReportComposer(props: { surface: TesterWorkbenchSurface }) {
         <p style={{ color: 'var(--color-text-secondary)', lineHeight: 1.6, margin: '0.45rem 0 0' }}>{REDACTION_POLICY_NOTICE}</p>
       </div>
 
+      <AnonymousReportControls
+        anonymous={anonymous}
+        onAnonymousChange={setAnonymous}
+        handle={reporterHandle}
+        onHandleChange={setReporterHandle}
+        availability={availability}
+      />
+
       {composed.problems.length ? (
         <div style={{ backgroundColor: 'var(--color-warn-bg)', border: '1px solid var(--color-warn-border)', borderRadius: 12, marginTop: '1rem', padding: '0.9rem 1rem' }}>
           <p style={{ color: 'var(--color-warn)', fontWeight: 700, margin: 0 }}>Still required before this report can be submitted</p>
@@ -430,19 +487,21 @@ function BugReportComposer(props: { surface: TesterWorkbenchSurface }) {
       <button
         type="button"
         onClick={onPrepareSubmission}
-        disabled={submitting}
+        disabled={submitting || (composed.submittable && sendBlocked)}
         style={{
-          backgroundColor: composed.submittable ? 'var(--color-accent)' : 'var(--color-text-muted)',
+          backgroundColor: composed.submittable && !sendBlocked ? 'var(--color-accent)' : 'var(--color-text-muted)',
           border: 'none',
           borderRadius: 8,
           color: 'var(--color-on-accent)',
-          cursor: submitting ? 'wait' : 'pointer',
+          cursor: submitting ? 'wait' : composed.submittable && sendBlocked ? 'not-allowed' : 'pointer',
           fontWeight: 700,
           marginTop: '1rem',
           padding: '0.6rem 1rem',
         }}
       >
-        {composed.submittable ? 'Open prefilled GitHub issue form' : 'Preserve bug draft (not yet submittable)'}
+        {composed.submittable
+          ? anonymous ? 'Send for review (Anonymous)' : 'Open prefilled GitHub issue form'
+          : 'Preserve bug draft (not yet submittable)'}
       </button>
 
       <h3 style={{ marginBottom: '0.4rem', marginTop: '1.25rem' }}>Composed issue preview</h3>
@@ -515,8 +574,10 @@ function BugReportComposer(props: { surface: TesterWorkbenchSurface }) {
         <BrowserHandoffResultPanel
           handoff={handoff}
           copyablePayload={renderCopyableBugPayload(composed.draft)}
+          githubUnavailable={routed?.route === 'browser' ? routed.githubUnavailable : null}
         />
       ) : null}
+      {routed?.route === 'api' ? <AnonymousReportResultPanel sent={routed.sent} message={routed.message} /> : null}
     </section>
   );
 }
@@ -531,6 +592,10 @@ function EnhancementRequestComposer(props: { surface: TesterWorkbenchSurface }) 
   const [handoff, setHandoff] = useState<BrowserHandoffOutcome | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [anonymous, setAnonymous] = useState(false);
+  const [reporterHandle, setReporterHandle] = useState('');
+  const [routed, setRouted] = useState<ReportRouteOutcome | null>(null);
+  const availability = useAnonymousAvailability(anonymous);
 
   const composed = useMemo(() => {
     const payload = assembleFeedbackEvidence({
@@ -540,6 +605,8 @@ function EnhancementRequestComposer(props: { surface: TesterWorkbenchSurface }) 
     });
     return composeEnhancementRequest({ title, payload });
   }, [props.surface, title, testerGoal, currentFriction, requestedCapability, affectedSurface]);
+  // Anonymous on in a build without the report key: Send is disabled with the stated reason.
+  const sendBlocked = anonymous && availability !== null && !availability.available;
 
   // Submittable drafts go through the governed browser handoff (F4):
   // the Rust boundary builds + validates a prefilled GitHub issue URL and
@@ -552,9 +619,12 @@ function EnhancementRequestComposer(props: { surface: TesterWorkbenchSurface }) 
     try {
       if (composed.submittable) {
         setOutcome(null);
-        setHandoff(await runBrowserHandoff(composed.draft));
+        const result = await routeReport({ kind: 'enhancement', anonymous, handle: reporterHandle, draft: composed.draft });
+        setRouted(result);
+        setHandoff(result.route === 'browser' ? result.handoff : null);
       } else {
         setHandoff(null);
+        setRouted(null);
         setOutcome(await submitEnhancementRequest({ composed, transport: null }));
       }
     } finally {
@@ -632,6 +702,14 @@ function EnhancementRequestComposer(props: { surface: TesterWorkbenchSurface }) 
         <p style={{ color: 'var(--color-text-secondary)', lineHeight: 1.6, margin: '0.45rem 0 0' }}>{REDACTION_POLICY_NOTICE}</p>
       </div>
 
+      <AnonymousReportControls
+        anonymous={anonymous}
+        onAnonymousChange={setAnonymous}
+        handle={reporterHandle}
+        onHandleChange={setReporterHandle}
+        availability={availability}
+      />
+
       {composed.problems.length ? (
         <div style={{ backgroundColor: 'var(--color-warn-bg)', border: '1px solid var(--color-warn-border)', borderRadius: 12, marginTop: '1rem', padding: '0.9rem 1rem' }}>
           <p style={{ color: 'var(--color-warn)', fontWeight: 700, margin: 0 }}>Still required before this request can be submitted</p>
@@ -646,20 +724,20 @@ function EnhancementRequestComposer(props: { surface: TesterWorkbenchSurface }) 
       <button
         type="button"
         onClick={onPrepareSubmission}
-        disabled={submitting}
+        disabled={submitting || (composed.submittable && sendBlocked)}
         style={{
-          backgroundColor: composed.submittable ? 'var(--color-accent)' : 'var(--color-text-muted)',
+          backgroundColor: composed.submittable && !sendBlocked ? 'var(--color-accent)' : 'var(--color-text-muted)',
           border: 'none',
           borderRadius: 8,
           color: 'var(--color-on-accent)',
-          cursor: submitting ? 'wait' : 'pointer',
+          cursor: submitting ? 'wait' : composed.submittable && sendBlocked ? 'not-allowed' : 'pointer',
           fontWeight: 700,
           marginTop: '1rem',
           padding: '0.6rem 1rem',
         }}
       >
         {composed.submittable
-          ? 'Open prefilled GitHub issue form'
+          ? anonymous ? 'Send for review (Anonymous)' : 'Open prefilled GitHub issue form'
           : 'Preserve enhancement draft (not yet submittable)'}
       </button>
 
@@ -733,8 +811,10 @@ function EnhancementRequestComposer(props: { surface: TesterWorkbenchSurface }) 
         <BrowserHandoffResultPanel
           handoff={handoff}
           copyablePayload={renderCopyableEnhancementPayload(composed.draft)}
+          githubUnavailable={routed?.route === 'browser' ? routed.githubUnavailable : null}
         />
       ) : null}
+      {routed?.route === 'api' ? <AnonymousReportResultPanel sent={routed.sent} message={routed.message} /> : null}
     </section>
   );
 }
@@ -803,6 +883,54 @@ function UpdateSection() {
           : undefined
       }
     />
+  );
+}
+
+/** Options > Developer (operator 16 + 19): build / platform / backend / update status, the feedback evidence, and the corpus ingest diagnostic. */
+export function DeveloperPanel(props: { surface: TesterWorkbenchSurface | null; error: string | null }) {
+  const { surface, error } = props;
+  return (
+    <>
+      <header>
+        <p style={{ color: 'var(--color-text-muted)', fontSize: '0.875rem', letterSpacing: '0.08em', margin: 0, textTransform: 'uppercase' }}>
+          {surface?.surfaceLabel ?? 'Developer diagnostics'}
+        </p>
+        <h1 style={{ marginBottom: '0.5rem' }}>{surface?.headline ?? 'Connecting to the app backend…'}</h1>
+        <p style={{ color: 'var(--color-text-secondary)', lineHeight: 1.6, marginBottom: 0 }}>
+          {surface?.lead ?? 'Loading backend diagnostics.'}
+        </p>
+      </header>
+
+      {error ? (
+        <section style={{ backgroundColor: 'var(--color-error-bg)', border: '1px solid var(--color-error-border)', borderRadius: 12, marginTop: '1.5rem', padding: '1rem 1.25rem' }}>
+          <h2 style={{ color: 'var(--color-error)', marginTop: 0 }}>Failed to load diagnostics</h2>
+          <p style={{ color: 'var(--color-error)', marginBottom: 0, whiteSpace: 'pre-wrap' }}>{error}</p>
+        </section>
+      ) : null}
+
+      {surface ? (
+        <>
+          <section style={{ display: 'grid', gap: '0.9rem', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', marginTop: '2rem' }}>
+            <AppCard label="Build" value={surface.status.build.label} detail={surface.status.update.label} />
+            <AppCard label="Platform" value={surface.platformLabel} detail={surface.status.support.currentPlatformSupportLabel} />
+            <AppCard
+              label="Backend"
+              value={surface.backendHealth?.reachable ? `v${surface.backendHealth.version} · ${surface.backendHealth.gitCommit}` : 'Unreachable'}
+              detail={
+                surface.backendHealth?.reachable
+                  ? 'Rust backend version and the commit this build was compiled from.'
+                  : surface.backendHealth?.unavailableNotice ?? 'Backend health has not been checked yet.'
+              }
+            />
+            <AppCard label="Update status" value={surface.status.update.label} detail={`${surface.status.channel.testerFacingLabel} build on ${surface.status.support.currentPlatformSupportLabel}`} />
+          </section>
+
+          <FeedbackEvidencePanel surface={surface} />
+        </>
+      ) : null}
+
+      <CorpusIngestDiagnosticPanel />
+    </>
   );
 }
 
@@ -890,160 +1018,7 @@ export default function App() {
           ) : (
             <p style={{ color: 'var(--color-text-muted)', margin: 0 }}>Workbench data is unavailable, so an enhancement request cannot be composed right now.</p>
           ),
-          developer: (
-            <>
-          <header>
-            <p style={{ color: 'var(--color-text-muted)', fontSize: '0.875rem', letterSpacing: '0.08em', margin: 0, textTransform: 'uppercase' }}>
-              {surface?.surfaceLabel ?? 'Developer diagnostics'}
-            </p>
-            <h1 style={{ marginBottom: '0.5rem' }}>{surface?.headline ?? 'Connecting to the app backend…'}</h1>
-            <p style={{ color: 'var(--color-text-secondary)', lineHeight: 1.6, marginBottom: 0 }}>
-              {surface?.lead ?? 'Loading backend diagnostics.'}
-            </p>
-          </header>
-
-          {error ? (
-        <section style={{ backgroundColor: 'var(--color-error-bg)', border: '1px solid var(--color-error-border)', borderRadius: 12, marginTop: '1.5rem', padding: '1rem 1.25rem' }}>
-          <h2 style={{ color: 'var(--color-error)', marginTop: 0 }}>Failed to load diagnostics</h2>
-          <p style={{ color: 'var(--color-error)', marginBottom: 0, whiteSpace: 'pre-wrap' }}>{error}</p>
-        </section>
-      ) : null}
-
-      {surface ? (
-        <>
-          <section style={{ display: 'grid', gap: '0.9rem', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', marginTop: '2rem' }}>
-            <AppCard label="Build" value={surface.status.build.label} detail={surface.status.update.label} />
-            <AppCard label="Platform" value={surface.platformLabel} detail={surface.status.support.currentPlatformSupportLabel} />
-            <AppCard
-              label="Backend"
-              value={surface.backendHealth?.reachable ? `v${surface.backendHealth.version} · ${surface.backendHealth.gitCommit}` : 'Unreachable'}
-              detail={
-                surface.backendHealth?.reachable
-                  ? 'Rust backend version and the commit this build was compiled from.'
-                  : surface.backendHealth?.unavailableNotice ?? 'Backend health has not been checked yet.'
-              }
-            />
-            <AppCard label="Feature check" value={surface.workflowName} detail={surface.workflowState} />
-            <AppCard label="Data source" value={surface.dataTruthLabel} detail="Live backend data when reachable, clearly-labeled fallback data when it isn't." />
-          </section>
-
-          <p style={{ color: 'var(--color-text-muted)', fontSize: '0.8rem', lineHeight: 1.6, marginTop: '0.75rem' }}>
-            There is no database in this app. Rule content (races, classes, spells, equipment) is built directly
-            into this version of the app; your saved characters are stored as local files on this device.
-          </p>
-
-          {surface.fallbackNotice ? (
-            <section style={{ backgroundColor: 'var(--color-warn-bg)', border: '1px solid var(--color-warn-border)', borderRadius: 12, marginTop: '1.5rem', padding: '1rem 1.25rem' }}>
-              <h2 style={{ color: 'var(--color-warn)', marginTop: 0 }}>Showing fallback data</h2>
-              <p style={{ color: 'var(--color-warn)', marginBottom: 0 }}>{surface.fallbackNotice}</p>
-            </section>
-          ) : null}
-
-          {surface.summaryRows.length ? (
-            <section style={{ border: '1px solid var(--color-border)', borderRadius: 12, marginTop: '1.5rem', padding: '1.25rem' }}>
-              <h2 style={{ marginTop: 0 }}>Backend feature check</h2>
-              <p style={{ color: 'var(--color-text-secondary)', lineHeight: 1.6 }}>{surface.boundedScopeNotice}</p>
-              <div style={{ display: 'grid', gap: '0.75rem', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', marginTop: '1rem' }}>
-                {surface.summaryRows.map((row) => (
-                  <AppCard key={row.label} label={row.label} value={row.value} />
-                ))}
-              </div>
-            </section>
-          ) : null}
-
-          <section style={{ border: '1px solid var(--color-border)', borderRadius: 12, marginTop: '1.5rem', padding: '1.25rem' }}>
-            <h2 style={{ marginTop: 0 }}>Diagnostics</h2>
-            <p style={{ color: 'var(--color-text-secondary)', lineHeight: 1.6 }}>{surface.feedbackStatusNotice}</p>
-
-            <div style={{ display: 'grid', gap: '0.75rem', marginTop: '1rem' }}>
-              {surface.diagnostics.length ? (
-                surface.diagnostics.map((diagnostic, index) => (
-                  <div
-                    key={`${diagnostic.classLabel}-${index}`}
-                    style={{
-                      backgroundColor: 'var(--color-surface)',
-                      border: '1px solid var(--color-border)',
-                      borderRadius: 12,
-                      padding: '0.9rem 1rem',
-                    }}
-                  >
-                    <p style={{ color: toneColor(diagnostic.severity), fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.08em', margin: 0, textTransform: 'uppercase' }}>
-                      {diagnostic.severityLabel} · {diagnostic.classLabel}
-                    </p>
-                    <p style={{ margin: '0.45rem 0 0' }}>{diagnostic.message}</p>
-                    {diagnostic.subjectRef ? (
-                      <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.875rem', margin: '0.45rem 0 0' }}>
-                        Subject reference: <code>{diagnostic.subjectRef}</code>
-                      </p>
-                    ) : null}
-                    {diagnostic.claimBlocking ? (
-                      <p style={{ color: 'var(--color-warn)', fontSize: '0.875rem', margin: '0.45rem 0 0' }}>
-                        This diagnostic blocks at least one claim in the bounded snapshot.
-                      </p>
-                    ) : null}
-                  </div>
-                ))
-              ) : (
-                <p style={{ color: 'var(--color-text-secondary)', margin: 0 }}>No diagnostics for this check.</p>
-              )}
-            </div>
-
-            <div style={{ display: 'grid', gap: '1rem', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', marginTop: '1rem' }}>
-              <div>
-                <h3 style={{ marginBottom: '0.5rem' }}>Blocked calculations</h3>
-                <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.875rem', lineHeight: 1.5, marginTop: 0 }}>
-                  Things this check tried to compute but couldn't — distinct from features that are simply out of scope for this check.
-                </p>
-                {surface.blockedClaims.length ? (
-                  <ul style={{ margin: 0, paddingLeft: '1.2rem' }}>
-                    {surface.blockedClaims.map((claim) => (
-                      <li key={claim} style={{ marginBottom: '0.45rem' }}>{claim}</li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p style={{ color: 'var(--color-text-secondary)', margin: 0 }}>Nothing was blocked in this check.</p>
-                )}
-              </div>
-              <div>
-                <h3 style={{ marginBottom: '0.5rem' }}>Explanations</h3>
-                <EvidenceList emptyMessage="No explanations for this check." items={surface.explanationRefs} />
-              </div>
-              <div>
-                <h3 style={{ marginBottom: '0.5rem' }}>Sources</h3>
-                <EvidenceList emptyMessage="No sources for this check." items={surface.provenanceRefs} />
-              </div>
-            </div>
-          </section>
-
-          <section style={{ border: '1px solid var(--color-border)', borderRadius: 12, marginTop: '1.5rem', padding: '1.25rem' }}>
-            <h2 style={{ marginTop: 0 }}>Update &amp; platform support</h2>
-            <div style={{ display: 'grid', gap: '0.9rem', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
-              <AppCard label="Build track" value={surface.status.channel.testerFacingLabel} detail={surface.status.channel.detail} />
-              <AppCard label="Platform support" value={surface.status.support.tierMatrixLabel} detail={surface.status.support.currentPlatformSupportLabel} />
-              <AppCard label="Update status" value={surface.status.update.label} detail={`${surface.status.channel.testerFacingLabel} build on ${surface.status.support.currentPlatformSupportLabel}`} />
-            </div>
-            <p style={{ color: 'var(--color-text-secondary)', lineHeight: 1.6, marginBottom: '0.75rem', marginTop: '1rem' }}>
-              {surface.status.support.platformSupportDetail}
-            </p>
-            <p style={{ color: 'var(--color-text-secondary)', lineHeight: 1.6, marginBottom: 0 }}>{surface.status.update.detail}</p>
-          </section>
-
-          <FeedbackEvidencePanel surface={surface} />
-
-          {surface.notes.length ? (
-            <section style={{ border: '1px solid var(--color-border)', borderRadius: 12, marginTop: '1.5rem', padding: '1.25rem' }}>
-              <h2 style={{ marginTop: 0 }}>Notes</h2>
-              <ul style={{ marginBottom: 0, paddingLeft: '1.2rem' }}>
-                {surface.notes.map((note) => (
-                  <li key={note} style={{ marginBottom: '0.45rem' }}>{note}</li>
-                ))}
-              </ul>
-            </section>
-          ) : null}
-            </>
-          ) : null}
-            </>
-          ),
+          developer: <DeveloperPanel surface={surface} error={error} />,
         }}
       />
     </main>

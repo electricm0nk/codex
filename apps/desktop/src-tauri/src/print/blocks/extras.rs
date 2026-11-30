@@ -46,6 +46,8 @@ pub fn custom(sources: &SheetSources) -> SheetBlock {
         (flags.ignore_feat_budget, crate::character_ledger::OverrideFlag::IgnoreFeatBudget),
         (flags.ignore_alignment_restrictions, crate::character_ledger::OverrideFlag::IgnoreAlignmentRestrictions),
         (flags.ignore_encumbrance, crate::character_ledger::OverrideFlag::IgnoreEncumbrance),
+        (flags.abilities_without_prerequisites, crate::character_ledger::OverrideFlag::AbilitiesWithoutPrerequisites),
+        (flags.ignore_ability_budget, crate::character_ledger::OverrideFlag::IgnoreAbilityBudget),
     ]
     .into_iter()
     .filter(|(set, _)| *set)
@@ -54,6 +56,10 @@ pub fn custom(sources: &SheetSources) -> SheetBlock {
     // SD-41 `decisions.md §32`: no admitted record stands behind it, so it is no `OverrideFlag`.
     if flags.ignore_container_capacity {
         on.push("Override: Ignore container capacity limits".to_owned());
+    }
+    // SD-43 E6.4: a house rule that moves the off-hand attack row, no admitted record.
+    if flags.ambidextrous {
+        on.push("Override: Ambidextrous".to_owned());
     }
     if !on.is_empty() {
         rows.push(SheetRow::new("Overrides on", Vec::<String>::new()).with_notes(on));

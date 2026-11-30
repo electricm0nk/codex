@@ -556,6 +556,14 @@ pub fn build_equipment_catalog() -> EquipmentCatalogResponse {
         .chain(equipment_gap_tables::equipment_gap_rows().map(map_gap_entry))
         .collect::<Vec<_>>();
 
+    // The approved name for a record whose own name is an unfilled template; a `(Base)` row keeps its
+    // name, which `market_name` and `hidden_from_market` read.
+    for entry in &mut entries {
+        if !entry.name.ends_with(" (Base)") {
+            entry.name = codex::rules_core::display_name::display_name(&entry.key, &entry.name);
+        }
+    }
+
     let mut types_error = None;
     match codex::rules_core::equipment_types::equipment_types() {
         Ok(types) => {
@@ -706,7 +714,7 @@ const AMMUNITION_TAGS: &[&str] = &["Ammunition", "Ammo", "Stack"];
 /// is on one list. A shield outranks a weapon (a shield with a bash stays a shield), as in
 /// [`codex::rules_core::body_slots`]. A row whose tags name no kind, including an arms row with no
 /// tags at all, is `Gear`: it stays buyable and never lands in a list it may not belong in.
-fn market_category_of(entry: &EquipmentCatalogEntryDto) -> Option<MarketCategory> {
+pub(crate) fn market_category_of(entry: &EquipmentCatalogEntryDto) -> Option<MarketCategory> {
     if entry.category == "Equipmods" {
         return None;
     }
@@ -745,7 +753,7 @@ fn hidden_from_market(entry: &EquipmentCatalogEntryDto) -> bool {
 /// The name a Market row shows. On a derived row the catalog's `name` is its base (`Arrows (20)`
 /// reads `Arrow (Base)`), which would describe another item.
 fn market_name(entry: &EquipmentCatalogEntryDto) -> String {
-    if entry.name.ends_with(" (Base)") { entry.key.clone() } else { entry.name.clone() }
+    if entry.name.ends_with(" (Base)") { entry.key.clone() } else { codex::rules_core::display_name::display_name(&entry.key, &entry.name) }
 }
 
 /// The `+1`…`+5` a row is offered at. Only arms and armor with a price take one, and never a named
@@ -816,22 +824,29 @@ fn market_from_catalog(catalog: &EquipmentCatalogResponse, filter: &MarketFilter
         .filter(|entry| seen.insert(entry.key.as_str()))
         .filter(|entry| !hidden_from_market(entry) && market_category_of(entry) == Some(filter.category))
         .filter(|entry| filter.book.as_ref().is_none_or(|book| &entry.book == book))
-        .filter_map(|entry| {
-            let mut entry = entry.clone();
-            entry.name = market_name(&entry);
-            if needle.as_ref().is_some_and(|n| !entry.name.to_lowercase().contains(n.as_str())) {
-                return None;
-            }
-            let variants = market_variants(&entry, &entry.name);
-            Some(MarketEntryDto { entry, variants })
-        })
+        .map(market_row)
+        .filter(|row| needle.as_ref().is_none_or(|n| row.entry.name.to_lowercase().contains(n.as_str())))
         .collect();
     MarketResponse { entries, types_error: None }
 }
 
+/// A catalog row as the Market shows it: its shown name and the `+N` it is sold at.
+fn market_row(entry: &EquipmentCatalogEntryDto) -> MarketEntryDto {
+    let mut entry = entry.clone();
+    entry.name = market_name(&entry);
+    let variants = market_variants(&entry, &entry.name);
+    MarketEntryDto { entry, variants }
+}
+
+/// The Market row `key` names (the first of that key, as the lists and the buy read it); `None`
+/// when the Market does not offer it.
+pub(crate) fn market_entry(key: &str) -> Option<MarketEntryDto> {
+    catalog_row(key).filter(|entry| !hidden_from_market(entry) && market_category_of(entry).is_some()).map(market_row)
+}
+
 /// The catalog, built once: a Market dialog asks again on every tab and every search, the build
 /// reads every converted record, and nothing it reads changes while the app runs.
-fn built_catalog() -> &'static EquipmentCatalogResponse {
+pub(crate) fn built_catalog() -> &'static EquipmentCatalogResponse {
     static BUILT: std::sync::OnceLock<EquipmentCatalogResponse> = std::sync::OnceLock::new();
     BUILT.get_or_init(build_equipment_catalog)
 }
@@ -2688,5 +2703,15 @@ mod tests {
         assert_eq!(wire["variants"][0]["modifierKey"], "Special Ability ~ +1 ~ Weapon");
         let filter: MarketFilter = serde_json::from_value(serde_json::json!({ "category": "magicItem" })).unwrap();
         assert_eq!(filter.category, MarketCategory::MagicItem);
+    }
+
+    /// E4.2: the Equipment Catalog screen reads the same catalog as the Market, so an approved name
+    /// shows there too, not only on a Market row.
+    #[test]
+    fn the_catalog_shows_an_approved_name_not_the_unfilled_template() {
+        let catalog = build_equipment_catalog();
+        let hill = catalog.entries.iter().find(|e| e.key == "Giant Hide (Hill)").expect("the Hill giant-hide record is in the catalog");
+        assert_eq!(hill.name, "Hill Giant-hide");
+        assert!(catalog.entries.iter().all(|e| !codex::rules_core::display_name::holds_placeholder(&e.name) || e.name.ends_with(" (Base)")));
     }
 }

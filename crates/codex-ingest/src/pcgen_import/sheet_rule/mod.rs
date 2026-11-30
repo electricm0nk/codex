@@ -503,6 +503,12 @@ fn is_codex_placeholder_key(key: &str) -> bool {
     key.starts_with(CODEX_PLACEHOLDER_KEY_PREFIX)
 }
 
+/// A corpus key that is the record's own codex id. The book segment may differ: the `beastiary`
+/// corpus directory converts as book `bestiary` (`walk_corpus`).
+fn is_own_codex_id(key: &str, id: &str) -> bool {
+    key.split_once(':').is_some_and(|(_, rest)| Some(rest) == id.split_once(':').map(|(_, r)| r))
+}
+
 /// The KEY (upper-cased) the record's own base row declares in the pinned tree -- its `KEY:`
 /// token, else its name field ([`closure::row_identity`]) -- or `None` when the record has no
 /// row there or the row is not a record declaration (plain or `.COPY=`).
@@ -548,6 +554,7 @@ pub fn build_index(tree: &PinnedTree, records: Vec<RecordRef>) -> (CorpusIndex, 
     let mut placeholder_declared: Vec<((String, String), RuleId)> = Vec::new();
     let mut placeholder_declared_name: Vec<((String, String), RuleId)> = Vec::new();
     let mut row_declared_category: Vec<((String, String), RuleId, bool)> = Vec::new();
+    let mut codex_id_declared: Vec<((String, String), RuleId)> = Vec::new();
     for r in &records {
         let closure = if r.rel_path.is_empty() {
             Closure::default()
@@ -595,6 +602,23 @@ pub fn build_index(tree: &PinnedTree, records: Vec<RecordRef>) -> (CorpusIndex, 
             && declared != key_u
         {
             placeholder_declared.push(((cat_u.clone(), declared), r.id.clone()));
+        }
+        // SD-43 E3.25: a record whose corpus key is its own codex id
+        // (`ultimate_psionics:monster_ability:xeph_burst`) is named by others by its row's own
+        // CATEGORY + KEY (`Special Ability|Xeph ~ Burst`, `up_abilities_race.lst:337`). Indexed
+        // last (below), only where nothing else answers the pair.
+        if is_own_codex_id(&r.key, &r.id)
+            && let Some(declared) = declared_row_key(tree, r)
+            && declared != key_u
+        {
+            let cat = if cat_u.is_empty() {
+                tree.file_index(&r.rel_path).map(|i| closure::row_identity(tree.row_text(RowRef { file: i, line: r.line })).category).unwrap_or_default()
+            } else {
+                cat_u.clone()
+            };
+            if !cat.is_empty() {
+                codex_id_declared.push(((cat, declared), r.id.clone()));
+            }
         }
         // SD-37 E3.5: the name twin of F3b2, Starfinder only. A record the PI screen renamed
         // (`Driftborn`, `KEY:Gnome ~ Driftborn`) is named by other records' prerequisites by its
@@ -755,6 +779,26 @@ pub fn build_index(tree: &PinnedTree, records: Vec<RecordRef>) -> (CorpusIndex, 
             index.index_defects.entry("row-declared-category-shared".into()).or_default().push(format!("{}|{}: {}", pair.0, pair.1, ids.into_iter().collect::<Vec<_>>().join(", ")));
         }
     }
+    // SD-43 E3.25: the codex-id-keyed records' row CATEGORY + KEY, under the F3b2 rule, after
+    // every other claim so a pair that resolved before keeps its target.
+    let mut claimed_codex: BTreeSet<(String, String)> = BTreeSet::new();
+    for (pair, id) in codex_id_declared {
+        if index.mod_fragments.contains_key(&pair) {
+            continue;
+        }
+        match index.by_cat_key.get(&pair) {
+            None => {
+                claimed_codex.insert(pair.clone());
+                index.by_cat_key.insert(pair, id);
+            }
+            Some(existing) if *existing != id && claimed_codex.contains(&pair) => {
+                let existing = existing.clone();
+                push_candidates(&mut index.cat_key_candidates, &pair, &existing, &id);
+                index.ambiguous_cat_key.insert(pair);
+            }
+            Some(_) => {}
+        }
+    }
     // SD-36 F3b2b: the standing supersession ruling, applied to every ambiguous pair.
     let by_id: BTreeMap<&str, &RecordRef> = records.iter().map(|r| (r.id.as_str(), r)).collect();
     index.reprint_newest_key = reprint::newest_printings(tree, &by_id, &index.cat_key_candidates);
@@ -882,6 +926,9 @@ pub struct Run {
     pub tokens: TokenCensus,
     pub defects: BTreeMap<String, Vec<String>>,
     pub report: Report,
+    /// SD-43 E3.14: pool -> member filter, for the granted pools whose grants carry no `offers`
+    /// (`pool_link::pool_member_filters`); written as `_pool_members.json` when not empty.
+    pub pool_members: BTreeMap<String, pool_link::PoolMembers>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
@@ -1533,7 +1580,8 @@ pub fn run(tree: &PinnedTree, index: &CorpusIndex, closures: &[Closure]) -> Run 
     report.rules_written = files.values().map(|v| v.len()).sum();
     report.var_tables = vars.len();
     report.refused_by_token_type = refused.by_token_type.clone();
-    Run { files, vars, var_names, refused, tokens: census, defects, report }
+    let pool_members = pool_link::pool_member_filters(&pool_link::category_declarations(tree), |parent, key| ctx::resolve_rule_in(tree, index, parent, key), &files);
+    Run { files, vars, var_names, refused, tokens: census, defects, report, pool_members }
 }
 
 // ---- output -----------------------------------------------------------------------------------
@@ -1607,6 +1655,9 @@ pub fn render(run: &Run) -> BTreeMap<String, Vec<u8>> {
         out.insert(format!("_defects/{kind}.json"), json_colon_escaped(lines));
     }
     out.insert("_report.json".into(), json_colon_escaped(&run.report));
+    if !run.pool_members.is_empty() {
+        out.insert("_pool_members.json".into(), json_colon_escaped(&run.pool_members));
+    }
     out
 }
 
@@ -1791,6 +1842,7 @@ mod check_tests {
             tokens: TokenCensus::default(),
             defects: BTreeMap::new(),
             report: Report::default(),
+            pool_members: BTreeMap::new(),
         };
         // Never created, never written to -- `read_output` treats a missing directory as empty,
         // exactly like a fresh checkout before the first `sheet_rule_convert` run.
@@ -1938,7 +1990,8 @@ mod term_level_refusal_gate {
             }
         }
         // Re-derive with: `python3 -c "import json; tokens=json.load(open('data/sheet_rules/_tokens.json')); refused={e['id'] for e in json.load(open('data/sheet_rules/_refused.json'))['entries']}; degraded=[e for e in tokens['entries'] if e.get('degradations') and e['id'] not in refused]; print(len(degraded))"` for record count, and the loop above (without `numbered.truncate`) for the line count.
-        assert_eq!(degraded.len(), 424, "degraded-record count moved -- re-derive and update this pin (command in the doc comment)");
+        // 424 -> 422 (SD-43 E3.29): Blood God Disciple ~ Rage Power and Plant Master ~ Plant Focus read their repaired pool lines.
+        assert_eq!(degraded.len(), 422, "degraded-record count moved -- re-derive and update this pin (command in the doc comment)");
         let numbered_count = numbered.len();
         still_refused.truncate(10);
         missing.truncate(10);
@@ -1950,7 +2003,9 @@ mod term_level_refusal_gate {
         // each, Hellknight Signifer, Red Mantis Assassin (both printings) and Cyphermage
         // (`inner_sea_magic`) +1 each. Their degradation (`BONUS:[redacted PI]`, a redacted
         // DEFINE) is unchanged.
-        assert_eq!(numbered_count, 636, "numbered-lines-inside-a-degraded-record count moved (CONV-05 baseline) -- re-derive and update this pin, or investigate if it jumped unexpectedly: sample {numbered:?}");
+        // 636 -> 635 (SD-43 E3.29, operator ruling A): Plant Master ~ Plant Focus is no longer degraded (its glued
+        // `-1PRECLASS` is split), so its `plant_master_plant_focus` pool line leaves this count.
+        assert_eq!(numbered_count, 635, "numbered-lines-inside-a-degraded-record count moved (CONV-05 baseline) -- re-derive and update this pin, or investigate if it jumped unexpectedly: sample {numbered:?}");
     }
 
     /// The report's own sums: a degraded record is a CONVERTED record, and the per-shape
@@ -2197,5 +2252,21 @@ mod term_level_refusal_gate {
              VISIBLE:NO still print (hidden copy rows in the corpus: {hidden_copies}; not held by \
              the package under their own id: {not_in_package}). First offenders: {printing:?}"
         );
+    }
+}
+
+#[cfg(test)]
+mod codex_id_row_key_tests {
+    use super::*;
+
+    /// UP p.23, `up_abilities_race.lst:341`: Xeph Explorer is gated `PREABILITY` on `Xeph ~ Burst`
+    /// (`KEY:Xeph ~ Burst`, `:337`), whose corpus `data.key` is its codex id. The gate resolves to
+    /// that record, never a `MissingRule` the engine reads as never met.
+    #[test]
+    fn a_row_key_names_the_codex_id_keyed_record() {
+        let (converted, _) = convert_one(&repo_root(), "ultimate_psionics:monster_ability:xeph_explorer").expect("Xeph Explorer converts");
+        let json = serde_json::to_string(&converted.rules).expect("rules serialize");
+        assert!(!json.contains("\"name\":\"Xeph ~ Burst\""), "Xeph ~ Burst is still a MissingRule: {json}");
+        assert!(json.contains("\"Rule\":\"ultimate_psionics:monster_ability:xeph_burst\""), "the gate names xeph_burst: {json}");
     }
 }

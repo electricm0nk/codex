@@ -1,0 +1,134 @@
+---
+canonical: true
+owner: sd43-e7.2
+purpose: SD-43 (Campaign Codex: Market, inventory and the Abilities tab) retrospective, grounded in the retro log, the package's progress log and its receipts, written at E7.2.
+date: 2026-11-29
+bundle: SD-43
+branch: tranche-43
+---
+
+# SD-43 retrospective
+
+SD-43 shipped the one-column gear list with container contents, the Market (buy, sell window, filters, counts,
+stats, container sale), the fixed sheet layout on all systems, the House Rules menu, custom-item export/import,
+the report API with Anonymous + Handle, the Update menu and Developer tab, the campaign-folder relocation, approved
+display names, and the Abilities tab with seven sub-tabs whose grants and prerequisites the engine enforces and the
+sheet prints. Every number below carries the command that produced it. Numbers from the retro log come from
+
+```
+python3 scripts/retro.py summary --since 2026-11-22 --json
+```
+
+whose output at writing is kept in
+`docs/release/SD-43-market-inventory-and-abilities/artifacts/epic_7/E7.2/retro-summary.json` (`generated_at`
+`2026-11-29T17:15:41Z`; the log keeps growing, so a later re-run reads higher). The window starts at the package's
+launch (`git log -1 --format=%ad 314e8c29c5` → 2026-11-22 11:11 -0500, the commit that created `kanban.md`).
+
+## 1. State at writing
+
+- **Board:** 84 card rows (`awk -F'|' '$2 ~ /^ (C|E)[0-9]/' docs/release/SD-43-market-inventory-and-abilities/kanban.md | awk 'END{print NR}'`).
+  81 `complete`, E7.2 (this card) moves to `complete` in the same commit as this file, E7.3 and E7.4 are the
+  closure chain, and **E3.33 and E3.34 are `forwarded`** by the operator's ruling of 2026-11-29 (section 4).
+- **Growth:** the package launched with 56 cards (`git show 314e8c29c5:docs/release/SD-43-market-inventory-and-abilities/kanban.md | awk -F'|' '$2 ~ /^ (C|E)[0-9]/' | awk 'END{print NR}'`)
+  and closed with 84: 28 added during the run, 23 of them marked `DISCOVERED` in their row
+  (`awk -F'|' '$2 ~ /^ (C|E)[0-9]/ && $3 ~ /DISCOVERED/' kanban.md | awk 'END{print NR}'` → 23). By epic
+  (same awk, split on `.`, at `314e8c29c5` vs HEAD): E1 12 → 16, E2 6 → 7, **E3 12 → 35**; every other epic unchanged.
+  The Abilities epic alone took 23 of the 28 added cards.
+- **Time:** 8 calendar days, 2026-11-22 to 2026-11-29, 20 workflow runs (`grep -c '^- \*\*Run [0-9]*\*\*' progress.md` → 20).
+  Commits per day on the branch (`git log --format=%ad --date=short origin/develop..HEAD | sort | uniq -c`):
+  124, 76, 33, 29, 25, 21, 14, 13. 335 non-merge commits since `origin/develop`, 321 of them with `sd43` in the
+  subject (`git log --no-merges --format=%s origin/develop..HEAD | awk '/sd43/' | awk 'END{print NR}'`).
+
+## 2. What the log says
+
+From `retro-summary.json` (193 events, 0 invalid lines, 67 shards):
+
+| Type | Count | Note |
+|---|---|---|
+| incident | 65 | 883 minutes recorded as lost (`incidents.time_lost_minutes`) |
+| verification | 62 | 3 failed runs, all `declared-pi-audit` (fail rate 0.0484) |
+| correction | 49 | one subject repeats 3 times: "SD-43 dispatch prefix (THE ORACLE rule)" |
+| rework | 10 | |
+| deferral | 6 | all 6 still read `open` in the log (section 3) |
+| near_miss | 1 | the push one-liner that hid a rebase conflict (E1.MC) |
+
+**Recurring incidents** (`incidents.recurring`): `files-you-own-not-closed` **24**, `fence-exit` 3,
+`fence-exit-boundary-type` 3, `fence-exit-ui-smoke-spec` 3, `spec-row-stale-after-ui-move` 2,
+`gear-sell-first-click-no-window` 2, `dod-clause-without-owner-card` 2, `run-desktop-black-webview` 2.
+
+**Who was wrong** (`corrections.by_corrector`/`by_subject`): the most-corrected artifacts are our own dispatch
+material — the dispatch prefix, the lead's pre-dispatch REDs, card rows and `FILES YOU OWN` lists — not code.
+The lead logged 9 corrections against itself. This is the same finding as tranche/7 and SD-42 (AGENTS.md rule 9).
+
+## 3. What went wrong
+
+The operator's verdict on 2026-11-29 (quoted in full in section 5): *"we were talking about being done last
+Tuesday … I feel like things got out of hand."* The log and the board show where.
+
+1. **The Abilities scope was measured, then grown card by card instead of re-scoped.** Intake 22c (ruling
+   2026-11-22, `c9994e01bd`) changed the Class Features target from "the examples" to "every class- or
+   archetype-granted choice". The package kept its 12 E3 cards and let the census discover the rest: E3 grew to 35
+   over 7 days, in steps of 1–7 cards per run (G-CL's count line in `acceptance-and-verification.md` lists each
+   step: 56 → 57 → 58 → … → 82 → 84). On Tuesday 2026-11-24, the day the operator expected to be done, run 8
+   closed at 55 of 70 cards (`progress.md` Run 8); each later run finished cards and found more. **Missing
+   control:** a scope ruling that multiplies a population should trigger a re-plan with a measured count and a
+   date, not a discovery loop.
+2. **`FILES YOU OWN` was not closed under the change, 24 times.** The prefix says it in capitals and the incident
+   still fired 24 times (rule 8: a warning is not a control). The lead's second-call-site grep was text-only; it
+   missed DTO producers, boundary types and the ui-smoke spec.
+3. **The census as the acceptance instrument kept moving.** E3.26, E3.27, E3.28, E3.29 and E3.30 each deferred
+   census rows to a later card's cause in `UNREACHABLE_CARDS`; the census passing while still printing a card's
+   rows made two lead REDs invalid (E3.26, E3.28 declined). Six deferrals are still `open` in the log; E3.13's
+   Bloodline one was closed by E3.20's work (`artifacts/epic_3/E3.20_cycle_receipt.md`) but never got a
+   resolution event, so the log over-reads open deferrals by at least 1.
+4. **Long single-agent runs died on infrastructure.** Run 15 lost two agents to an expired login (work saved as a
+   patch by the lead); the E7.1 UI-smoke suite (238 rows, about 3 hours) was run whole twice and the second run
+   overwrote the first run's log (Run 18), until the operator ordered only failed rows re-run.
+5. **The debug build is too slow to look at.** `run-desktop-black-webview` (first paint ~230 s on a fresh root in
+   the debug build) cost two cards their look, and the operator saw the debug build peg the CPU on the Abilities
+   sub-tabs. E7.2 checked the **release** build (section 6): it does not hang.
+
+## 4. What did not close
+
+- **E3.33** (42 class-granted choice sites lost to the converted data: PI redaction 35, converter 7; E3.31 later
+  made 1 converter site reachable, so the row reads 41) and **E3.34** (6 pool sites behind a gate no character
+  can meet) are `forwarded`, by the operator's ruling of 2026-11-29: *"document that work for the next stc package
+  - we will address it next time"*. They are `docs/release/SD-44-intake/intake.md` item 1, with the census command
+  that prints both populations. The Class Features DoD (22c) is therefore **not** fully met in SD-43; it is met
+  for every site except these 47 (41 + 6).
+- **Forward-scope register §1:** DEF-1 to DEF-4, DEF-6, DEF-7 conditions read 0; DEF-5's condition is met
+  (`ls docs/release/SD-44-*/ | awk 'END{print NR}'` → 1, the SD-44 intake exists); its checker is the operator on
+  the alpha after E7.4.
+
+## 5. The operator's notes (2026-11-29, from `progress.md ## Operator replies`)
+
+- Retrospective: *"Ok.  Stay the course.   But I want to point out that we were talking g about being done last
+  Tuesday.   We deafinetly need to talk and records some things in our retrospective.  I feel lime things got out
+  of hand.    Let's finish up and then talk about it when it's done"* (verbatim, typos kept).
+- Promotion: *A* — the lead merges `develop` → `test` as soon as `develop` is green after the SD-43 merge, for this
+  one release only (testers' build). The retrospective talk does not hold up the PR or the merge.
+- E3.33, E3.34: *"document that work for the next stc package - we will address it next time"*.
+- UI smoke (lead note to E7.2): do not run the UI-smoke suite again in E7.2; E7.1's receipt is the UI evidence.
+
+## 6. Closure evidence (E7.2)
+
+The final-acceptance scan, the release-artifact checks and the release-build look are in
+`docs/release/SD-43-market-inventory-and-abilities/artifacts/epic_7/E7.2_cycle_receipt.md`. The release-build
+Abilities check the operator asked for: on a locally built 0.43.1 release (`.deb` extracted and AppImage, each
+on a fresh profile), Elowen Ashgrave's Abilities tab and all seven sub-tabs rendered; Class Features showed
+"Loading class features…" at 1 s and its lists by the next look (≤ 4 s); no sub-tab stayed on Loading. The
+debug-build hang is not reproduced in the release build; it was not diagnosed (see the receipt's "Does not cover").
+
+## 7. Changes proposed for SD-44 (mechanisms, not warnings)
+
+1. A population-changing ruling re-plans: the lead runs the census, writes the card list **and a date**, and the
+   operator accepts the date before dispatch resumes.
+2. `FILES YOU OWN` is generated by a script (callers, DTO producers, boundary types, spec rows), not typed.
+3. A census-driven card's acceptance is "its rows print 0", tested by a command that exits non-zero while any row
+   prints — never a census that passes while printing.
+4. Long suites run as resumable shards with a results skeleton, never one 3-hour process.
+5. A release-profile look is part of every screen MC, since the debug build is not what testers run.
+
+## Operator conversation (after closure)
+
+(Left for the lead to fill after the closure conversation with the operator.)

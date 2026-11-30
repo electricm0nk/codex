@@ -1020,6 +1020,24 @@ fn feat_budget_rows(input: &CharacterInput, base: &PilotBaseChassisComputation) 
     feat_budget_for(input, base).map_or_else(|_| Vec::new(), |budget| map_explanations_dto(&budget.explanation_rows()))
 }
 
+/// `abilities.budget.<subtab>.*` rows for every Abilities sub-tab with an engine budget (SD-43 E3.2).
+/// An unreadable package serves none, as [`feat_budget_rows`] does. Read at the current level only
+/// (SD-43 E3.4): the sub-tab's own list names the level each Class Features pick opened at.
+pub(crate) fn ability_budget_rows(input: &CharacterInput) -> Vec<ExplanationDto> {
+    use codex::rules_core::ability_budget::{ability_budget_now, SubTab};
+    sheet_rule_package().as_ref().map_or_else(
+        |_| Vec::new(),
+        // Favored Class's rows need the character's Custom grants (`abilities::imported_favored_bonuses`); its sub-tab serves them.
+        |package| {
+            SubTab::ALL
+                .iter()
+                .filter(|subtab| **subtab != SubTab::FavoredClass)
+                .flat_map(|subtab| map_explanations_dto(&ability_budget_now(package, input, *subtab).explanation_rows()))
+                .collect()
+        },
+    )
+}
+
 /// The character levels that grant a feat, for the level lists (the sheet's Progression, Create's
 /// per-level lines, the Level Up dialog's question of whether to ask for a feat).
 #[tauri::command]
@@ -1810,7 +1828,7 @@ pub const SAVED_CHARACTER_MUTATION_OPERATIONS: [SavedCharacterMutationOpDescript
 /// Refusing rather than dropping matters: a silently-ignored selection is
 /// exactly the failure `unresolved_spell_ids` / `unresolved_equipment_item_ids`
 /// were both added to stop.
-fn resolve_alternate_trait_choices(
+pub(crate) fn resolve_alternate_trait_choices(
     race_id: &str,
     selected_alternate_trait_keys: &[String],
 ) -> Result<Vec<SelectedChoice>, Vec<DiagnosticDto>> {
@@ -3078,6 +3096,7 @@ fn load_saved_character_and_weapon_copies_at_root(root: &Path) -> Result<(LoadSa
     let mut explanations = map_explanations_dto(&corpus_receipt.base.explanations);
     explanations.extend(sheet_skill_trait_modifier_rows(&sheet_input));
     explanations.extend(feat_budget_rows(&sheet_input, &corpus_receipt.base));
+    explanations.extend(ability_budget_rows(&sheet_input));
     budget_from_the_saved_intelligence(&mut explanations, &saved_input, &sheet_input);
     // In hand, then carried, then the Unarmed row (`decisions.md §9, §22`); its attack rows beside.
     // A carried weapon's rows as if wielded in the main hand (`decisions.md §9`); a row in hand wins.
@@ -3159,6 +3178,8 @@ fn load_saved_character_and_weapon_copies_at_root(root: &Path) -> Result<(LoadSa
         })
         .collect();
     push_weapon_attack_enhancement(&mut sheet, &size_penalties);
+    let weapon_copies: Vec<Option<CopyKey>> = breakdowns.iter().map(|breakdown| breakdown.copy.clone()).collect();
+    push_two_weapon_attack_rows(&mut sheet, &weapon_copies, &held_rows, &envelope.character_input, custom.overrides.ambidextrous);
     push_hit_points_and_speed_rows(root, &envelope.character_input, constitution_modifier, &mut sheet.explanations);
     sheet.fly_maneuverability = push_swim_and_fly_rows(&envelope.character_input, &mut sheet.explanations);
     sheet.resistances = resistances_for(&envelope.character_input, &sheet);
@@ -3282,6 +3303,63 @@ fn push_weapon_attack_enhancement(sheet: &mut LoadSavedCharacterResponse, size_p
         }
     }
     sheet.explanations.extend(extra);
+}
+
+/// SD-43 E6.4: with a weapon in each hand, the two-weapon attacks (CRB Table 8-7), each its weapon's
+/// own attack row plus its hand's penalty from `pilot_compute::two_weapon_attack_penalties` (a light
+/// off-hand weapon, Two-Weapon Fighting, the Ambidextrous house rule that removes the off-hand
+/// penalty): `combat.weapon_attack_bonus.two_weapon_main_hand` and `..._off_hand`. Each weapon's own
+/// row stays its single attack (PCGen's `TOTALHIT`); the print lists the two as lines of their own.
+/// Runs after [`push_weapon_attack_enhancement`].
+fn push_two_weapon_attack_rows(
+    sheet: &mut LoadSavedCharacterResponse,
+    copies: &[Option<CopyKey>],
+    held: &[HeldEquipmentCopyDto],
+    input: &CharacterInput,
+    ambidextrous: bool,
+) {
+    use codex::rules_core::damage_total::weapon_feat_damage_row_id;
+    use codex::rules_core::pilot_compute::{holds_two_weapon_fighting, two_weapon_attack_penalties};
+    const ATTACK: &str = "combat.weapon_attack_bonus.";
+    let hand = |index: usize| {
+        let weapon = &sheet.weapon_damage[index];
+        let copy = copies.get(index)?.as_ref()?;
+        let row = held.iter().find(|row| row.copies.first() == Some(copy) && row.active_state == ActiveStateDto::EquippedActive)?;
+        (weapon.in_hand && !weapon.unarmed).then_some(row.slot)
+    };
+    // The weapon's attack row: its copy's own when it has one, else its kind's.
+    let attack_row = |index: usize| {
+        let weapon = &sheet.weapon_damage[index];
+        let key = weapon.weapon_record_key.as_deref()?;
+        let kind = weapon_feat_damage_row_id(key).replacen("combat.weapon_damage_bonus.", ATTACK, 1);
+        let id = weapon.copy_row.as_deref().map_or(kind, |copy_row| format!("{ATTACK}{copy_row}"));
+        sheet.explanations.iter().find(|row| row.id == id).map(|row| (key.to_owned(), row.value))
+    };
+    let weapons = 0..sheet.weapon_damage.len();
+    let (Some(main), Some(off)) = (
+        weapons.clone().find(|index| hand(*index) == Some(BodySlot::WieldMain)),
+        weapons.clone().find(|index| hand(*index) == Some(BodySlot::WieldOff)),
+    ) else {
+        return;
+    };
+    let (Some((main_key, main_value)), Some((off_key, off_value))) = (attack_row(main), attack_row(off)) else { return };
+    let light = sheet.weapon_damage[off].wield_category.as_deref() == Some("Light");
+    let feat = holds_two_weapon_fighting(input);
+    let (primary, penalty) = two_weapon_attack_penalties(light, feat, ambidextrous);
+    let terms = format!(
+        "CRB Table 8-7{}{}{}",
+        if light { ", a light off-hand weapon" } else { "" },
+        if feat { ", Two-Weapon Fighting" } else { "" },
+        if ambidextrous { ", Ambidextrous house rule: no off-hand penalty" } else { "" },
+    );
+    for (hand, key, value, penalty) in [("main", main_key, main_value, primary), ("off", off_key, off_value, penalty)] {
+        let total = value + penalty;
+        sheet.explanations.push(ExplanationDto {
+            id: format!("{ATTACK}two_weapon_{hand}_hand"),
+            value: total,
+            detail: format!("Two-weapon fighting, {hand} hand ({key}): its attack ({value:+}) + two-weapon penalty ({penalty:+}; {terms}) = {total:+}."),
+        });
+    }
 }
 
 /// An attack row's words with `terms` added, before the carried row's closing note when it has one
@@ -3435,6 +3513,15 @@ fn push_hit_points_and_speed_rows(root: &Path, input: &CharacterInput, constitut
     let speed = land_speed_row(&input.chosen.race_id, item_row("custom_item.speed"), item_row("custom_item.speed_percent"));
     explanations.extend(hit_points);
     explanations.extend(speed);
+    let (hit_points, skill_ranks) = codex::rules_core::ability_budget::favored_class_bonus_taken(input);
+    let favored = codex::rules_core::ability_budget::favored_class(input).unwrap_or("none");
+    for (id, value, what) in [("favored_class.hit_points", hit_points, "hit point"), ("favored_class.skill_ranks", skill_ranks, "skill rank")] {
+        explanations.push(ExplanationDto {
+            id: id.to_owned(),
+            value: i16::try_from(value).unwrap_or(i16::MAX),
+            detail: format!("Favored class bonus (Core Rulebook p.31): +1 {what} for each level of the favored class ({favored}) spent so"),
+        });
+    }
 }
 
 /// Every held class level's hit points, plus Toughness and a bonded Toad familiar (the engine's
@@ -3459,6 +3546,7 @@ fn max_hit_points_row(root: &Path, input: &CharacterInput, constitution_modifier
     let hit_dice: u8 = input.chosen.class_levels.iter().fold(0, |sum, held| sum.saturating_add(held.level));
     let feats = feat_effects::hp_bonus_from_feats(&input.chosen.selected_feats, hit_dice);
     let familiar = codex::rules_core::pilot_compute::character_familiar_hp_bonus(input);
+    let favored = i16::try_from(codex::rules_core::ability_budget::favored_class_bonus_taken(input).0).unwrap_or(0);
     let mut detail = format!(
         "{} (the full die at the first level, the die's average after it, a saved roll as saved; Constitution {constitution_modifier:+} per level, at least 1)",
         terms.join("; ")
@@ -3469,13 +3557,16 @@ fn max_hit_points_row(root: &Path, input: &CharacterInput, constitution_modifier
     if familiar != 0 {
         detail.push_str(&format!("; familiar {familiar:+} (a bonded Toad)"));
     }
+    if favored != 0 {
+        detail.push_str(&format!("; favored class bonus {favored:+}"));
+    }
     if grants != 0 {
         detail.push_str(&format!("; GM grants {grants:+}"));
     }
     if worn != 0 {
         detail.push_str(&format!("; worn items {worn:+}"));
     }
-    Some(ExplanationDto { id: "hit_points.max".to_owned(), value: total + feats + familiar + grants + worn, detail })
+    Some(ExplanationDto { id: "hit_points.max".to_owned(), value: total + feats + familiar + favored + grants + worn, detail })
 }
 
 /// The held classes' hit points and one term per class for the row's detail; `None` with no class
@@ -3680,6 +3771,10 @@ pub struct LevelUpCharacterRequest {
     /// existing skill allocations untouched.
     #[serde(default)]
     pub skill_allocations: Option<Vec<SkillAllocationDto>>,
+    /// The player's number for the House Rule HP methods that need one: the die result (User
+    /// Rolled) or a percentage of the die maximum (Percentage). Ignored by the other methods.
+    #[serde(default)]
+    pub hit_point_entry: Option<u8>,
     pub saved_at: String,
 }
 
@@ -3710,13 +3805,69 @@ pub fn level_up_character(
             })
             .collect()
     });
-    level_up_character_at_root(
+    level_up_character_with_hit_points_at_root(
         &root,
         &request.class_id,
         additional_choices,
         skill_allocations,
+        request.hit_point_entry,
         &request.saved_at,
+        roll_die,
     )
+}
+
+/// One roll of a `die`, 1 to `die`.
+// shortcut: std's OS-seeded RandomState hasher as the die (no rand crate); upgrade if more code needs randomness.
+fn roll_die(die: u8) -> u8 {
+    use std::hash::BuildHasher;
+    let noise = std::collections::hash_map::RandomState::new().hash_one(std::time::SystemTime::now());
+    (noise % u64::from(die.max(1))) as u8 + 1
+}
+
+/// `level_up_character_at_root` under the character's House Rule HP method (`decisions.md §11`):
+/// with none set, exactly that. With one set, the gained level's die result is worked out first
+/// (a bad or missing player number refuses the level-up, nothing changed), then stored once in
+/// `hit_points.json` after the level-up saves, so regenerating the sheet never re-rolls it (Q-3.3).
+/// Levels held before the first stored result keep what the sheet gave them: the first character
+/// level the full die, every other the rules' average.
+pub(crate) fn level_up_character_with_hit_points_at_root(
+    root: &Path,
+    class_id: &str,
+    additional_choices: Vec<SelectedChoice>,
+    skill_allocations: Option<Vec<SkillAllocation>>,
+    hit_point_entry: Option<u8>,
+    saved_at: &str,
+    roll: impl FnOnce(u8) -> u8,
+) -> Result<CreateCharacterResponse, String> {
+    let Some(method) = custom_or_empty(root).hp_method else {
+        return level_up_character_at_root(root, class_id, additional_choices, skill_allocations, saved_at);
+    };
+    let held = SavedCharacterStore::load(root).map_err(|err| err.message)?.character_input.chosen.class_levels;
+    let mut levels = load_character_hit_points_at_root(root)?.levels;
+    let first_stored = levels.is_empty();
+    for (index, class) in held.iter().enumerate() {
+        let Some(die) = class_hit_points_die(&class.class_id) else {
+            return Ok(invalid_hit_points(format!("{} has no known hit die, so its hit points cannot be recorded", class.class_id)));
+        };
+        let have = levels.iter().filter(|level| level.class_id == class.class_id).count();
+        for n in have..usize::from(class.level) {
+            let value = if first_stored && index == 0 && n == 0 { die } else { codex::rules_core::durability::average_hit_die_value(die) as u8 };
+            levels.push(HitPointLevelDto { class_id: class.class_id.clone(), value });
+        }
+    }
+    let Some(die) = class_hit_points_die(class_id) else {
+        return Ok(invalid_hit_points(format!("{class_id} has no known hit die, so its hit points cannot be recorded")));
+    };
+    let value = match method.level_up_result(die, hit_point_entry, roll) {
+        Ok(value) => value,
+        Err(message) => return Ok(invalid_hit_points(message)),
+    };
+    levels.push(HitPointLevelDto { class_id: class_id.to_owned(), value });
+    let response = level_up_character_at_root(root, class_id, additional_choices, skill_allocations, saved_at)?;
+    if matches!(response, CreateCharacterResponse::Saved { .. }) {
+        save_character_hit_points_at_root(root, &levels)?;
+    }
+    Ok(response)
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -5278,12 +5429,9 @@ pub(crate) fn class_alignment_gate_at_root(root: &Path, class_id: &str) -> Resul
 // compute is discarded exactly like an add that does — the on-disk character
 // is never left holding a stale computed value.
 //
-// Deliberately NOT built here: post-creation alternate racial trait removal.
-// Alternate racial traits have no post-creation *add* path either
-// (`selected_alternate_trait_keys` is a `create_character` field, resolved
-// once by `resolve_alternate_trait_choices`); adding only the remove half
-// would give the sheet a one-way door in the other direction. See this
-// module's `read_alternate_trait_keys`.
+// Alternate racial traits are added and removed after creation on the Abilities
+// tab's Racial Abilities sub-tab (`abilities.rs`), validated by the same
+// `resolve_alternate_trait_choices` the creation path uses.
 
 /// Removes one held copy of `feat_id` from `chosen.selected_feats`, plus the
 /// chooser target that copy recorded.
@@ -5658,11 +5806,22 @@ pub(crate) fn sell_held_pieces_at_root(
             None => format!("'{item_id}' cannot be removed: this character does not carry it"),
         });
     };
+    let sold = selection_copy_keys(held).swap_remove(index);
+    sell_copy_pieces_at_root(root, &sold, saved_at, mode, deal)
+}
+
+/// [`sell_held_pieces_at_root`] of the copy `copy` names, the one the player clicked (SD-43 E1.12).
+pub(crate) fn sell_copy_pieces_at_root(root: &Path, copy: &CopyKey, saved_at: &str, mode: PriceMode, deal: Deal) -> Result<CreateCharacterResponse, String> {
+    let envelope = SavedCharacterStore::load(root).map_err(|err| err.message)?;
+    let held = &envelope.character_input.chosen.equipment_selections;
+    let Some(index) = selection_copy_keys(held).iter().position(|key| key == copy) else {
+        return Err(format!("'{}' cannot be removed: this character does not hold that copy", copy.map_key()));
+    };
+    let offers = if held[index].applied_modifiers.is_empty() { Vec::new() } else { copy_offers(&held[index].item_id) };
     let sold_bonus = copy_bonus(&held[index], &offers);
     let cost_gp = copy_price_gp(&held[index].item_id, sold_bonus, &offers);
-    let sold = selection_copy_keys(held).swap_remove(index);
 
-    let taken = take_pieces_at_root(root, &sold, deal.quantity, deal.quantity.is_none(), saved_at)?;
+    let taken = take_pieces_at_root(root, copy, deal.quantity, deal.quantity.is_none(), true, saved_at)?;
     if let CreateCharacterResponse::Saved { .. } = &taken.response {
         let listed = codex::rules_core::encumbrance::copy_listed_copper(cost_gp, taken.cost_override_copper, taken.pieces, taken.bundle_pieces).unwrap_or(0);
         let refund = match (mode, deal.negotiated_copper) {
@@ -5708,9 +5867,10 @@ fn split_stack(stack: &[&HeldEquipmentCopyDto], wanted: u32) -> (Vec<CopyKey>, O
 
 /// Takes `quantity` pieces (absent: all) of the stack `copy` is in, from `copy` on (`line_only`:
 /// `copy`'s own line alone), for no money: whole lines leave the saved input and every set (what
-/// they held becomes Carried), and a line taken in part keeps the rest. An unknown copy, a created
+/// they held becomes Carried; `left_behind_stay`: Not Carried in a set where the line was itself left
+/// behind, `decisions.md §12`), and a line taken in part keeps the rest. An unknown copy, a created
 /// item, or more pieces than the stack holds is an error.
-fn take_pieces_at_root(root: &Path, copy: &CopyKey, quantity: Option<u32>, line_only: bool, saved_at: &str) -> Result<TakenPieces, String> {
+fn take_pieces_at_root(root: &Path, copy: &CopyKey, quantity: Option<u32>, line_only: bool, left_behind_stay: bool, saved_at: &str) -> Result<TakenPieces, String> {
     let envelope = SavedCharacterStore::load(root).map_err(|err| err.message)?;
     let input = &envelope.character_input;
     let (rows, mut sets) = synced_rows_and_sets(root, input)?;
@@ -5739,6 +5899,16 @@ fn take_pieces_at_root(root: &Path, copy: &CopyKey, quantity: Option<u32>, line_
         if let Some((from, kept, _)) = split {
             sets.copies.entry(from.map_key()).or_default().quantity = Some(kept);
         }
+        if left_behind_stay {
+            for set in &mut sets.sets {
+                let left_behind: Vec<CopyKey> = whole.iter().filter(|line| equipment_sets::project(set, std::slice::from_ref(*line))[0] == ActiveState::Absent).cloned().collect();
+                for entry in &mut set.locations {
+                    if matches!(&entry.location, Location::Inside { container } if left_behind.contains(container)) {
+                        entry.location = Location::NotCarried;
+                    }
+                }
+            }
+        }
         save_sets(root, &sets)?;
         // Highest ordinal first, so each removal renumbers only copies still held.
         whole.sort_by_key(|copy| std::cmp::Reverse(copy.ordinal));
@@ -5752,7 +5922,7 @@ fn take_pieces_at_root(root: &Path, copy: &CopyKey, quantity: Option<u32>, line_
 /// Discards `quantity` pieces (absent: the whole stack) of the stack `copy` is in, for no money
 /// (`decisions.md §27`); see [`take_pieces_at_root`].
 pub(crate) fn discard_equipment_copy_at_root(root: &Path, copy: &CopyKey, quantity: Option<u32>, saved_at: &str) -> Result<CreateCharacterResponse, String> {
-    take_pieces_at_root(root, copy, quantity, false, saved_at).map(|taken| taken.response)
+    take_pieces_at_root(root, copy, quantity, false, false, saved_at).map(|taken| taken.response)
 }
 
 /// Names one copy (`decisions.md §24` (b)): kept in the sets file's copies map, shown wherever the
@@ -7044,6 +7214,10 @@ pub struct RemoveEquipmentSelectionRequest {
     /// (`decisions.md §26`).
     #[serde(default)]
     pub negotiated_price_copper: Option<u64>,
+    /// The copy the row stands for (its `copies[0]`); named, it is the one sold, and `bonus` and
+    /// `from_state` are not read.
+    #[serde(default)]
+    pub copy: Option<CopyKey>,
 }
 
 /// Loads the saved character, drops one carried copy of the requested item
@@ -7057,9 +7231,17 @@ pub fn remove_equipment_selection(
     request: RemoveEquipmentSelectionRequest,
 ) -> Result<CreateCharacterResponse, String> {
     let root = resolve_character_root(&app, &request.character_id)?;
+    sell_requested_copy_at_root(&root, &request)
+}
+
+/// [`remove_equipment_selection`] on the character saved at `root`.
+pub(crate) fn sell_requested_copy_at_root(root: &Path, request: &RemoveEquipmentSelectionRequest) -> Result<CreateCharacterResponse, String> {
     let named = CopyNamed { bonus: request.bonus, from_state: request.from_state.map(Into::into) };
     let deal = Deal { bonus: None, quantity: request.quantity, negotiated_copper: request.negotiated_price_copper };
-    sell_held_pieces_at_root(&root, &request.item_id, &request.saved_at, request.price_mode, named, deal)
+    match &request.copy {
+        Some(copy) => sell_copy_pieces_at_root(root, copy, &request.saved_at, request.price_mode, deal),
+        None => sell_held_pieces_at_root(root, &request.item_id, &request.saved_at, request.price_mode, named, deal),
+    }
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -7172,13 +7354,77 @@ pub(crate) fn describe_held_equipment_at_root(root: &Path, copy: &CopyKey) -> Re
     let armor = selection_copy_keys(selections)
         .iter()
         .position(|key| row.copies.contains(key))
-        .and_then(|index| codex::rules_core::equipment_effects::compute_equipment_effects(std::slice::from_ref(&selections[index]), corpus).per_item.into_iter().next())
+        .and_then(|index| armor_stats(&codex::rules_core::equipment_effects::compute_equipment_effects(std::slice::from_ref(&selections[index]), corpus)));
+    Ok(HeldEquipmentDetailDto { entry, weapon, armor, container: container_stats(record), copy: row })
+}
+
+/// The one item's armor stats in `effects`, when it states any.
+fn armor_stats(effects: &codex::rules_core::equipment_effects::EquipmentEffects) -> Option<ResolvedEquipmentEffectDto> {
+    effects
+        .per_item
+        .first()
         .filter(|effect| effect.armor_class_bonus.is_some() || effect.max_dex.is_some() || effect.armor_check_penalty.is_some() || effect.spell_failure.is_some())
-        .map(|effect| map_resolved_equipment_effect_dto(&effect));
-    let container = record
+        .map(map_resolved_equipment_effect_dto)
+}
+
+fn container_stats(record: Option<&codex::rules_core::equipment_record::CorpusEquipmentRecord>) -> Option<ContainerStatsDto> {
+    record
         .filter(|record| record.is_container())
-        .map(|record| ContainerStatsDto { capacity: record.capacity().into(), contents_weight_pct: record.contents_weight_pct });
-    Ok(HeldEquipmentDetailDto { entry, weapon, armor, container, copy: row })
+        .map(|record| ContainerStatsDto { capacity: record.capacity().into(), contents_weight_pct: record.contents_weight_pct })
+}
+
+/// Everything the Market's description box states of one row (SD-43 `decisions.md §13`): the same
+/// record, weapon row, armor stats and container facts as [`HeldEquipmentDetailDto`], for an item
+/// not held, at the `+N` the buyer picked. `null` where the record states none, never 0.
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MarketEntryDetailDto {
+    /// The row as the Market lists it; at a `+N`, that variant's name and price.
+    pub entry: crate::equipment_catalog::EquipmentCatalogEntryDto,
+    pub weapon: Option<WeaponDamageDto>,
+    pub armor: Option<ResolvedEquipmentEffectDto>,
+    pub container: Option<ContainerStatsDto>,
+}
+
+/// Describes the Market row `item_id` at `bonus` (0 is the plain item) as if this character held it
+/// in hand: the engine's weapon row and armor stats for a selection of that one item, the way the
+/// sheet computes a held one. Formats nothing and sums nothing.
+pub(crate) fn describe_market_entry_at_root(root: &Path, item_id: &str, bonus: u8) -> Result<MarketEntryDetailDto, String> {
+    let row = crate::equipment_catalog::market_entry(item_id).ok_or_else(|| format!("'{item_id}' is not on the Market"))?;
+    let mut entry = row.entry;
+    let mut applied_modifiers = Vec::new();
+    if bonus > 0 {
+        let variant = row.variants.into_iter().find(|variant| variant.bonus == bonus).ok_or_else(|| format!("'{item_id}' is not sold at +{bonus}"))?;
+        entry.name = variant.name;
+        entry.cost_gp = Some(variant.price_gp);
+        applied_modifiers.push(variant.modifier_key);
+    }
+    let selection = EquipmentSelection { item_id: item_id.to_owned(), equipped_or_active: true, active_state: ActiveState::EquippedActive, applied_modifiers };
+    let corpus = corpus_fixture_bundle();
+    let effects = codex::rules_core::equipment_effects::compute_equipment_effects(std::slice::from_ref(&selection), corpus);
+    // The character's own input, holding only this item: the weapon row reads its feats, not its gear.
+    let mut input = SavedCharacterStore::load(root).map_err(|err| err.message)?.character_input;
+    input.chosen.equipment_selections = vec![selection];
+    let weapon = map_weapon_damage_dto(&codex::rules_core::damage_total::resolve_weapon_damage_breakdown(&input, corpus, &effects, 0)).into_iter().next();
+    let container = container_stats(codex::rules_core::equipment_resolver::equipment_converted_resolve(item_id, corpus));
+    Ok(MarketEntryDetailDto { entry, weapon, armor: armor_stats(&effects), container })
+}
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct DescribeMarketEntryRequest {
+    pub character_id: String,
+    pub item_id: String,
+    /// The chosen `+N`; 0 is the plain item.
+    #[serde(default)]
+    pub bonus: u8,
+}
+
+/// The Market's description box for one row; see [`describe_market_entry_at_root`].
+#[tauri::command]
+pub fn describe_market_entry(app: tauri::AppHandle, request: DescribeMarketEntryRequest) -> Result<MarketEntryDetailDto, String> {
+    let root = resolve_character_root(&app, &request.character_id)?;
+    describe_market_entry_at_root(&root, &request.item_id, request.bonus)
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -7188,8 +7434,9 @@ pub struct DescribeHeldEquipmentRequest {
     pub copy: CopyKey,
 }
 
-/// The gear detail panel's data for one held copy; see [`describe_held_equipment_at_root`].
-#[tauri::command]
+/// The gear detail panel's data for one held copy; see [`describe_held_equipment_at_root`]. Recomputes
+/// the sheet, so it stays off the main thread (SD-43 E1.15: the Sell window could not paint).
+#[tauri::command(async)]
 pub fn describe_held_equipment(app: tauri::AppHandle, request: DescribeHeldEquipmentRequest) -> Result<HeldEquipmentDetailDto, String> {
     let root = resolve_character_root(&app, &request.character_id)?;
     describe_held_equipment_at_root(&root, &request.copy)
@@ -8033,6 +8280,22 @@ pub struct ChosenCharacterStateDto {
     pub selected_traits: Vec<String>,
     #[serde(default)]
     pub spells_selected: Vec<SpellSelectionImportDto>,
+    /// SD-43 E3.2: `ChosenCharacterState.ability_selections`. `#[serde(default)]` so an export
+    /// written before the field imports unchanged.
+    #[serde(default)]
+    pub ability_selections: Vec<AbilitySelectionDto>,
+}
+
+/// One `codex::rules_core::character_input::AbilitySelection` on the export/import wire.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AbilitySelectionDto {
+    pub subtab: String,
+    pub pool: String,
+    pub record_key: String,
+    pub level: u8,
+    #[serde(default)]
+    pub target: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -8151,6 +8414,18 @@ fn character_input_from_dto(dto: CharacterInputDto, fresh_character_id: &str) ->
             // backend-only slice, mirroring how `applied_modifiers` just
             // above is also not yet carried through the import DTO.
             class_ability_activations: Vec::new(),
+            ability_selections: dto
+                .chosen
+                .ability_selections
+                .into_iter()
+                .map(|pick| codex::rules_core::character_input::AbilitySelection {
+                    subtab: pick.subtab,
+                    pool: pick.pool,
+                    record_key: pick.record_key,
+                    level: pick.level,
+                    target: pick.target,
+                })
+                .collect(),
         },
         selection_provenance: Vec::new(),
     }
@@ -8223,6 +8498,18 @@ fn character_input_to_dto(input: &CharacterInput) -> CharacterInputDto {
                     spell_id: spell.spell_id.clone(),
                     source_class_id: spell.source_class_id.clone(),
                     acquisition_mode: spell.acquisition_mode.into(),
+                })
+                .collect(),
+            ability_selections: input
+                .chosen
+                .ability_selections
+                .iter()
+                .map(|pick| AbilitySelectionDto {
+                    subtab: pick.subtab.clone(),
+                    pool: pick.pool.clone(),
+                    record_key: pick.record_key.clone(),
+                    level: pick.level,
+                    target: pick.target.clone(),
                 })
                 .collect(),
         },
@@ -8529,7 +8816,7 @@ fn place_pcg_create_items(file: &mut serde_json::Value, sets: &EquipmentSets) {
 /// pieces, so the Default migration never runs on an import) and the envelope's game system.
 /// `root` is a fresh character's: anything short of a whole saved character removes it, so a
 /// refused or failed import leaves nothing to list.
-fn import_pcg_json(
+pub(crate) fn import_pcg_json(
     contents: &str,
     root: &Path,
     fresh_character_id: &str,
@@ -9183,6 +9470,16 @@ mod tests {
     use super::*;
     use codex::rules_core::pilot_compute::HeadlessReceiptStatus;
     use std::collections::BTreeSet;
+
+    // SD-43 E1.15: a sync Tauri 2 command runs on the main thread; this one recomputes the sheet, so
+    // the Gear Sell window could not paint until it returned.
+    #[test]
+    fn describe_held_equipment_runs_off_the_main_thread() {
+        let source = include_str!("character_hub.rs");
+        let at = source.find("\npub fn describe_held_equipment(").expect("describe_held_equipment is declared");
+        let attr = source[..at].lines().last().expect("a line precedes the declaration");
+        assert_eq!(attr, "#[tauri::command(async)]", "describe_held_equipment must be an async (thread-pool) command");
+    }
 
     // ----- SD-36 Epic E desktop-P1-01: character_id path-traversal validation -----
 
@@ -11294,6 +11591,10 @@ mod tests {
             devices: vec![record("d1", "Rod of Small Mercies")],
             conditions: Vec::new(),
             overrides: Default::default(),
+            // SD-43 E2.4: the rest and recovery override round-trips with the rest.
+            rest_text: Some("A night at the inn restores every hit point.".to_owned()),
+            // SD-43 E6.3: the House Rule HP method round-trips too.
+            hp_method: Some(crate::character_custom::HpMethod::RandomHalfFloor),
         };
         save_character_custom_at_root(&root, &custom, "2026-07-21T01:00:00Z").expect("save");
         assert_eq!(saved_scores(&root), before, "no ability grant, so no score change");
@@ -12989,8 +13290,9 @@ mod tests {
         ledger_migration_edit(&root, |input| input.chosen.selected_feats = saved.iter().map(|feat| (*feat).to_owned()).collect());
         let ledger = list_progression_ledger_at_root(&root).expect("lists");
         let apart: Vec<&str> = ledger.without_level.feats.iter().map(|feat| feat.name.as_str()).collect();
-        assert_eq!(apart, ["Great Fortitude"]);
-        assert!(ledger.levels.iter().all(|level| level.unspent.feats == 0), "an over-budget character has no open slot: {ledger:?}");
+        assert_eq!(apart, ["Iron Will", "Great Fortitude"], "the Wizard's bonus feat takes neither (E3.18)");
+        let open: Vec<(u8, i64)> = ledger.levels.iter().map(|level| (level.character_level, level.unspent.feats)).filter(|(_, feats)| *feats > 0).collect();
+        assert_eq!(open, [(5, 1)], "only the Wizard's restricted bonus slot at 5 is open; no saved feat fits it: {ledger:?}");
         let listed = ledger.levels.iter().map(|level| level.taken.feats.len()).sum::<usize>() + apart.len();
         assert_eq!(listed, saved.len(), "every feat is kept (R9)");
 
@@ -13220,8 +13522,9 @@ mod tests {
         let saved = ["feat:power_attack", "feat:dodge", "feat:weapon_focus", "feat:toughness", "feat:endurance", "feat:iron_will", "feat:great_fortitude"];
         ledger_migration_edit(&root, |input| input.chosen.selected_feats = saved.iter().map(|feat| (*feat).to_owned()).collect());
         let rows = ledger_migration_rows(&root);
-        // Wizard 5, human: two at 1, one at 3, one at 5, and the Wizard's bonus feat at 5, whose record
-        // states no restriction (E1.1's receipt). Weapon Focus takes no slot (it is the posture's).
+        // Wizard 5, human: two at 1, one at 3, one at 5, and the Wizard's bonus feat at 5, which takes a metamagic
+        // or item creation feat or Spell Mastery (Core Rulebook, Wizard; its member filter, E3.18), so neither
+        // Iron Will nor Great Fortitude fits it. Weapon Focus takes no slot (it is the posture's).
         assert_eq!(
             ledger_migration_levels(&rows, LedgerKind::Feat),
             ledger_migration_named(&[
@@ -13230,13 +13533,13 @@ mod tests {
                 ("feat:weapon_focus", Some(1)),
                 ("feat:toughness", Some(3)),
                 ("feat:endurance", Some(5)),
-                ("feat:iron_will", Some(5)),
+                ("feat:iron_will", None),
                 ("feat:great_fortitude", None),
             ]),
         );
         let input = SavedCharacterStore::load(&root).unwrap().character_input;
         let budget = feat_budget_for(&input, &compute_pilot_base_chassis(&input)).unwrap();
-        assert_eq!(budget.over_by(), 1, "the row with no level is the feat the badge counts");
+        assert_eq!(budget.over_by(), 2, "the rows with no level are the feats the badge counts");
         std::fs::remove_dir_all(&dir).ok();
     }
 
@@ -19435,6 +19738,66 @@ mod tests {
         std::fs::remove_dir_all(&root).ok();
     }
 
+    /// SD-43 E6.4 (`decisions.md §11`): a Dagger worn beside the Longsword is in the off hand, and the
+    /// off-hand attack row is the Dagger's attack plus the light off-hand penalty (CRB Table 8-7: -8);
+    /// the Ambidextrous house rule removes the off-hand penalty, leaving the primary hand's -4. The
+    /// main-hand row takes -4 either way; each weapon's own row stays its single attack.
+    #[test]
+    fn ambidextrous_house_rule_removes_the_off_hand_penalty_from_the_off_hand_attack_row() {
+        let attack = |root: &Path, row: &str| {
+            let id = format!("combat.weapon_attack_bonus.{row}");
+            let sheet = load_saved_character_at_root(root).expect("load");
+            sheet.explanations.iter().find(|row| row.id == id).unwrap_or_else(|| panic!("no {id}")).clone()
+        };
+        let root = slot_conflict_character("ambidextrous-off-hand", &["Dagger (Base)"]);
+        let (dagger, longsword) = (attack(&root, "dagger").value, attack(&root, "longsword").value);
+        assert!(load_saved_character_at_root(&root).unwrap().explanations.iter().all(|row| !row.id.contains("two_weapon")), "one weapon: no two-weapon rows");
+        assert_worn(&slot_conflict_wear(&root, "Dagger (Base)"));
+        let off = attack(&root, "two_weapon_off_hand");
+        assert_eq!(off.value, dagger - 8, "the off hand takes the light off-hand penalty: {}", off.detail);
+        assert_eq!(attack(&root, "two_weapon_main_hand").value, longsword - 4);
+        assert_eq!((attack(&root, "dagger").value, attack(&root, "longsword").value), (dagger, longsword), "single attacks unchanged");
+
+        let mut custom = load_character_custom_at_root(&root).expect("custom");
+        custom.overrides.ambidextrous = true;
+        save_character_custom_at_root(&root, &custom, "2026-11-26T00:00:00Z").expect("save");
+        let ambidextrous = attack(&root, "two_weapon_off_hand");
+        assert_eq!(ambidextrous.value, dagger - 4, "no off-hand penalty, the primary hand's -4: {}", ambidextrous.detail);
+        assert!(ambidextrous.detail.contains("Ambidextrous"), "{}", ambidextrous.detail);
+        assert_eq!(attack(&root, "two_weapon_main_hand").value, longsword - 4);
+        // The print's Weapons block lists the two as lines of their own, at the engine's values.
+        let request = crate::print::PrintRequest { paper: crate::print::Paper::A4, sections: Some(crate::print::PrintSections::FIRST_TIME), campaigns: Vec::new() };
+        let document = crate::print::sheet_document_at_root(&root, &request).expect("the document builds");
+        let weapons = document.blocks.iter().find(|block| block.id == "weapons").expect("the Weapons block");
+        let printed: Vec<(String, Vec<String>)> = weapons.rows.iter().map(|row| (row.label.clone(), row.values.clone())).collect();
+        eprintln!("E6.4 printed Weapons lines: {printed:?}");
+        let line = |label: &str| printed.iter().find(|(held, _)| held == label).map(|(_, values)| values[0].clone());
+        assert_eq!(line("Attack bonus (two weapon off hand)"), Some(format!("{:+}", dagger - 4)), "{printed:?}");
+        assert_eq!(line("Attack bonus (two weapon main hand)"), Some(format!("{:+}", longsword - 4)), "{printed:?}");
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// SD-43 E6.4: two Daggers, the Longsword stowed, Two-Weapon Fighting: -2 in each hand, the house
+    /// rule or not; each Dagger's own row stays its single attack.
+    #[test]
+    fn ambidextrous_two_daggers_with_two_weapon_fighting_take_minus_2_each() {
+        let root = slot_conflict_character("ambidextrous-two-daggers", &["Dagger (Base)", "Dagger (Base)"]);
+        set_equipment_active_state_at_root(&root, "item:longsword", ActiveState::SelectedInactive, "2026-11-26T00:00:00Z").expect("stow");
+        let mut envelope = SavedCharacterStore::load(&root).unwrap();
+        envelope.character_input.chosen.selected_feats.push("Two-Weapon Fighting".to_owned());
+        SavedCharacterStore::save(&envelope, &root).unwrap();
+        let value = |sheet: &LoadSavedCharacterResponse, row: &str| {
+            sheet.explanations.iter().find(|held| held.id == format!("combat.weapon_attack_bonus.{row}")).map(|held| held.value)
+        };
+        let dagger = value(&load_saved_character_at_root(&root).unwrap(), "dagger").expect("a Dagger row");
+        assert_worn(&slot_conflict_wear(&root, "Dagger (Base)"));
+        assert_worn(&slot_conflict_wear(&root, "Dagger (Base)"));
+        let sheet = load_saved_character_at_root(&root).unwrap();
+        assert_eq!(value(&sheet, "dagger"), Some(dagger), "the single attack");
+        assert_eq!((value(&sheet, "two_weapon_main_hand"), value(&sheet, "two_weapon_off_hand")), (Some(dagger - 2), Some(dagger - 2)));
+        std::fs::remove_dir_all(&root).ok();
+    }
+
     /// A Longsword in the main hand refuses them until it is stowed
     /// (`no_required_gear_a_bought_greatsword_goes_in_hand_once_the_longsword_is_stowed`);
     /// `slot_conflict_the_check_over_slots_alone` holds the rest.
@@ -19892,8 +20255,9 @@ mod tests {
             .explanations
             .iter()
             .map(|e| e.id.as_str())
-            // `skill.total.knowledge_*` (E8.7) holds "ledge" too, and is no talent's record.
-            .filter(|id| !id.starts_with("skill.total.") && (id.contains("talent") || id.contains("ledge")))
+            // `skill.total.knowledge_*` (E8.7) holds "ledge" too, and is no talent's record; nor is the Class
+            // Features pool budget (`abilities.budget.class_features.rogue_talent.*`, SD-43 E3.4).
+            .filter(|id| !id.starts_with("skill.total.") && !id.starts_with("abilities.budget.") && (id.contains("talent") || id.contains("ledge")))
             .collect();
         assert_eq!(talent_records, vec!["class_chassis.rogue.talent_choice"], "recognition only, value 0");
         assert_eq!(
@@ -21255,6 +21619,102 @@ mod tests {
         std::fs::remove_dir_all(&root).ok();
     }
 
+    // ----- House rule: HP at level-up (SD-43 decisions.md §11) -----
+
+    fn hp_method_fighter_1(label: &str, method: Option<crate::character_custom::HpMethod>) -> PathBuf {
+        let root = tempdir(label);
+        SavedCharacterStore::save(&level_up_test_envelope("race:human", 1), &root).expect("seed save");
+        let custom = crate::character_custom::CharacterCustomDto { hp_method: method, ..Default::default() };
+        crate::character_custom::save_character_custom_at_root(&root, &custom, "2026-11-26T00:00:00Z").expect("the house rule saves");
+        root
+    }
+
+    fn hp_method_level_up(root: &Path, entry: Option<u8>, roll: u8) -> CreateCharacterResponse {
+        level_up_character_with_hit_points_at_root(root, FIGHTER_CLASS_ID, Vec::new(), None, entry, "2026-11-26T00:00:01Z", |_| roll).expect("level up")
+    }
+
+    fn hp_method_sheet_max(root: &Path) -> i16 {
+        load_saved_character_at_root(root).expect("the sheet loads").explanations.iter().find(|row| row.id == "hit_points.max").expect("hit_points.max").value
+    }
+
+    /// Each of the seven methods on a Fighter (d10) going to level 2: level 1 stays the maximum, level
+    /// 2 is the method's result, stored in `hit_points.json`, and the sheet's total follows it. With no
+    /// method set, level 2 is the rules' average (6) and nothing is written.
+    #[test]
+    fn hp_method_each_of_the_seven_on_a_d10_at_level_2() {
+        use crate::character_custom::HpMethod;
+        let off = hp_method_fighter_1("hp-method-off", None);
+        assert!(matches!(hp_method_level_up(&off, None, 1), CreateCharacterResponse::Saved { .. }));
+        assert!(!off.join("hit_points.json").exists(), "no house rule: nothing stored");
+        let average_total = hp_method_sheet_max(&off);
+        std::fs::remove_dir_all(&off).ok();
+
+        let cases = [
+            (HpMethod::UserRolled, Some(7), 1, 7),
+            (HpMethod::Random, None, 3, 3),
+            (HpMethod::RandomHalfFloor, None, 2, 5),
+            (HpMethod::Average, None, 1, 5),
+            (HpMethod::AverageRoundUp, None, 1, 6),
+            (HpMethod::Maximum, None, 1, 10),
+            (HpMethod::Percentage, Some(75), 1, 7),
+        ];
+        for (method, entry, roll, expected) in cases {
+            let root = hp_method_fighter_1(&format!("hp-method-{method:?}"), Some(method));
+            let response = hp_method_level_up(&root, entry, roll);
+            assert!(matches!(response, CreateCharacterResponse::Saved { .. }), "{method:?}: {response:?}");
+            let stored = load_character_hit_points_at_root(&root).unwrap().levels;
+            assert_eq!(stored, vec![hp_level(FIGHTER_CLASS_ID, 10), hp_level(FIGHTER_CLASS_ID, expected)], "{method:?}: level 1 maximum, level 2 the method's");
+            assert_eq!(hp_method_sheet_max(&root), average_total - 6 + i16::from(expected), "{method:?}: the sheet's total follows the stored result");
+            std::fs::remove_dir_all(&root).ok();
+        }
+    }
+
+    /// A method that needs the player's number refuses a level-up without one, and nothing changes.
+    #[test]
+    fn hp_method_user_rolled_without_a_result_is_refused_and_nothing_is_saved() {
+        let root = hp_method_fighter_1("hp-method-refused", Some(crate::character_custom::HpMethod::UserRolled));
+        let CreateCharacterResponse::Blocked { diagnostics } = hp_method_level_up(&root, None, 1) else { panic!("refused") };
+        assert!(diagnostics.iter().any(|d| d.id == "hit_points.invalid"), "{diagnostics:?}");
+        assert_eq!(SavedCharacterStore::load(&root).unwrap().character_input.chosen.class_levels[0].level, 1, "still level 1");
+        assert!(!root.join("hit_points.json").exists());
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// Q-3.3: a rolled result is stored once; regenerating the sheet never re-rolls it, and changing
+    /// the method later leaves it alone while the next level takes the new method.
+    #[test]
+    fn hp_method_regeneration_keeps_the_stored_result() {
+        use crate::character_custom::{CharacterCustomDto, HpMethod};
+        let root = hp_method_fighter_1("hp-method-kept", Some(HpMethod::Random));
+        hp_method_level_up(&root, None, 9);
+        let total = hp_method_sheet_max(&root);
+        assert_eq!(hp_method_sheet_max(&root), total, "a second regeneration reads the same total");
+        let custom = CharacterCustomDto { hp_method: Some(HpMethod::Maximum), ..Default::default() };
+        crate::character_custom::save_character_custom_at_root(&root, &custom, "2026-11-26T00:00:02Z").unwrap();
+        assert_eq!(hp_method_sheet_max(&root), total, "changing the method does not touch level 2");
+        hp_method_level_up(&root, None, 1);
+        let stored = load_character_hit_points_at_root(&root).unwrap().levels;
+        assert_eq!(stored.iter().map(|level| level.value).collect::<Vec<_>>(), vec![10, 9, 10], "level 2 kept its 9, level 3 takes Maximum");
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// A character that gained levels before the house rule was set: those levels keep what the sheet
+    /// gave them (the rules' average) when the first method result is stored.
+    #[test]
+    fn hp_method_levels_before_the_rule_keep_the_rules_average() {
+        let root = tempdir("hp-method-backfill");
+        SavedCharacterStore::save(&level_up_test_envelope("race:human", 2), &root).expect("seed save");
+        let before = hp_method_sheet_max(&root);
+        let custom = crate::character_custom::CharacterCustomDto { hp_method: Some(crate::character_custom::HpMethod::Maximum), ..Default::default() };
+        crate::character_custom::save_character_custom_at_root(&root, &custom, "2026-11-26T00:00:00Z").unwrap();
+        hp_method_level_up(&root, None, 1);
+        let stored = load_character_hit_points_at_root(&root).unwrap().levels;
+        assert_eq!(stored.iter().map(|level| level.value).collect::<Vec<_>>(), vec![10, 6, 10]);
+        let constitution = (before - 10 - 6) / 2; // Fighter 2 before: (10 + Con) + (6 + Con)
+        assert_eq!(hp_method_sheet_max(&root) - before, 10 + constitution, "levels 1-2 unchanged, level 3 adds the maximum");
+        std::fs::remove_dir_all(&root).ok();
+    }
+
     // ----- `delete_character` (Criterion 22) -----
 
     #[test]
@@ -21763,13 +22223,16 @@ mod tests {
         let response = load_saved_character_at_root(&root).expect("saved rogue should load");
         let engine = compute_pilot_with_corpus(&input, corpus_fixture_bundle());
 
-        // The load appends the feat budget's rows, the sheet's Hit Points and Speed (E8.6), one
+        // The load appends the feat and ability budgets' rows, the sheet's Hit Points and Speed (E8.6), one
         // total per Skills panel row (E8.7) and one damage total per weapon in hand (SD-40 E2.14),
         // the ranged attack and a skill's trait/racial/class-feature row (SD-42 E4.17: this Rogue's
         // Trapfinding), which are not the chassis's records.
         let sheet_totals = ["hit_points.max", "speed.land", "combat.baseline_ranged_attack_bonus"];
         let (appended, chassis): (Vec<_>, Vec<_>) = response.explanations.iter().partition(|row| {
             row.id.starts_with("feats.budget.")
+                || row.id.starts_with("abilities.budget.")
+                // SD-43 E3.8: the favored class bonus the sheet's hit points and skill pool add.
+                || row.id.starts_with("favored_class.")
                 || row.id.starts_with("skill.total.")
                 || row.id.starts_with("skill.trait_modifier.")
                 || row.id.starts_with("combat.weapon_damage_total.")
@@ -21780,6 +22243,11 @@ mod tests {
         assert_eq!(damage_totals, response.weapon_damage.iter().filter(|weapon| weapon.base_dice.is_some()).count(), "one damage total per weapon");
         let budget: Vec<_> = appended.iter().filter(|row| row.id.starts_with("feats.budget.")).collect();
         assert_eq!(budget.len(), 6, "level and racial pools, three rows each: {budget:?}");
+        let abilities = appended.iter().filter(|row| row.id.starts_with("abilities.budget.traits.")).count();
+        assert_eq!(abilities, 6, "the Traits sub-tab's traits and drawbacks pools, three rows each (SD-43 E3.2)");
+        // SD-43 E3.4: a Rogue 11's talents, one at 2nd level and every 2 levels thereafter (Core Rulebook, Rogue).
+        let talents = appended.iter().find(|row| row.id == "abilities.budget.class_features.rogue_talent.granted").map(|row| row.value);
+        assert_eq!(talents, Some(5), "the Class Features sub-tab's rogue talent pool");
         let skill_totals = appended.iter().filter(|row| row.id.starts_with("skill.total.")).count();
         assert_eq!(skill_totals, 35, "one total per Skills panel row");
         for id in sheet_totals {
@@ -22651,6 +23119,174 @@ mod tests {
         assert_eq!((std::fs::read(&file).unwrap(), held_selections(&root)), before, "a refusal writes nothing");
         let unknown = move_equipment_copy_at_root(&root, &sets_key("Backpack", 3), Location::NotCarried, None, MOVED_AT).expect_err("no fourth backpack");
         assert!(unknown.contains("does not hold"), "{unknown}");
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// Sells the first held `item_id` whole under Standard (half its price) and returns the copper
+    /// it paid.
+    fn sell_container_standard(root: &Path, item_id: &str) -> u64 {
+        let start = load_character_money_at_root(root).unwrap().total_copper;
+        saved_ok(sell_held_pieces_at_root(root, item_id, MOVED_AT, PriceMode::Standard, CopyNamed::default(), Deal::default()));
+        load_character_money_at_root(root).unwrap().total_copper - start
+    }
+
+    /// Item 12 (`decisions.md §12`): an empty Backpack sells for half its 2 gp and takes its 2 lb
+    /// off the load; nothing else moves.
+    #[test]
+    fn sell_container_empty() {
+        let root = sets_root("sell-container-empty", &[("Backpack", ActiveState::SelectedInactive), ("item:dagger", ActiveState::SelectedInactive)]);
+        let before = worn_vs_carried_weight(&root);
+        assert_eq!(sell_container_standard(&root, "Backpack"), 100);
+        assert!(stacks_of(&root, "Backpack").is_empty());
+        assert_eq!(worn_vs_carried_weight(&root), before - fixture_weight("Backpack"));
+        assert_eq!(active_location(&root, &sets_key("item:dagger", 0)), Location::Carried);
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// SD-43 E1.12 (E0.4 `gear-repro.md` §12.2): two Sacks Carried, the second holding a Bedroll;
+    /// the Sell request names the second by its copy key, so the second goes and its Bedroll is
+    /// Carried, and the first, with its own name, stays.
+    #[test]
+    fn sell_names_the_copy() {
+        let root = sets_root(
+            "sell-names-the-copy",
+            &[("Sack", ActiveState::SelectedInactive), ("Sack", ActiveState::SelectedInactive), ("Bedroll", ActiveState::SelectedInactive)],
+        );
+        rename_equipment_copy_at_root(&root, &sets_key("Sack", 0), "Kept Sack").unwrap();
+        move_saved(&root, &sets_key("Bedroll", 0), Location::Inside { container: sets_key("Sack", 1) }, None);
+        let request: RemoveEquipmentSelectionRequest = serde_json::from_value(serde_json::json!({
+            "characterId": "c", "itemId": "Sack", "savedAt": MOVED_AT, "priceMode": "cashless", "bonus": 0,
+            "fromState": "SelectedInactive", "copy": { "itemId": "Sack", "bonus": 0, "ordinal": 1 },
+        }))
+        .unwrap();
+        saved_ok(sell_requested_copy_at_root(&root, &request));
+        let names: Vec<String> = stacks_of(&root, "Sack").into_iter().map(|row| row.name).collect();
+        assert_eq!(names, vec!["Kept Sack".to_owned()], "the first Sack, with its name, stays");
+        assert_eq!(active_location(&root, &sets_key("Bedroll", 0)), Location::Carried, "the sold Sack's Bedroll is Carried");
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// Backpack ⊃ {Sack ⊃ Bedroll, Rope, Dagger}: selling the Backpack pays for it alone; the
+    /// loose Rope and Dagger and the Sack are Carried, and the load is only the Backpack lighter.
+    #[test]
+    fn sell_container_loose_contents_become_carried() {
+        let root = sets_root(
+            "sell-container-loose",
+            &[
+                ("Backpack", ActiveState::SelectedInactive),
+                ("Sack", ActiveState::SelectedInactive),
+                ("Bedroll", ActiveState::SelectedInactive),
+                ("Rope (50 ft.)", ActiveState::SelectedInactive),
+                ("item:dagger", ActiveState::SelectedInactive),
+            ],
+        );
+        let (pack, sack) = (sets_key("Backpack", 0), sets_key("Sack", 0));
+        for loose in [sack.clone(), sets_key("Rope (50 ft.)", 0), sets_key("item:dagger", 0)] {
+            move_saved(&root, &loose, Location::Inside { container: pack.clone() }, None);
+        }
+        move_saved(&root, &sets_key("Bedroll", 0), Location::Inside { container: sack.clone() }, None);
+        let before = worn_vs_carried_weight(&root);
+        assert_eq!(sell_container_standard(&root, "Backpack"), 100, "half the Backpack's 2 gp, nothing for its contents");
+        assert!(stacks_of(&root, "Backpack").is_empty());
+        for loose in [&sack, &sets_key("Rope (50 ft.)", 0), &sets_key("item:dagger", 0)] {
+            assert_eq!(active_location(&root, loose), Location::Carried, "{loose:?}");
+        }
+        assert_eq!(active_location(&root, &sets_key("Bedroll", 0)), Location::Inside { container: sack });
+        assert_eq!(worn_vs_carried_weight(&root), before - fixture_weight("Backpack"));
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// Backpack ⊃ Sack ⊃ Pouch (Belt) ⊃ Dagger: selling the Backpack frees the Sack only; the
+    /// Pouch stays in the Sack and the Dagger in the Pouch.
+    #[test]
+    fn sell_container_nested_keeps_its_own() {
+        const POUCH: &str = "Pouch (Belt)";
+        let root = sets_root(
+            "sell-container-nested",
+            &[
+                ("Backpack", ActiveState::SelectedInactive),
+                ("Sack", ActiveState::SelectedInactive),
+                (POUCH, ActiveState::SelectedInactive),
+                ("item:dagger", ActiveState::SelectedInactive),
+            ],
+        );
+        let (pack, sack, pouch) = (sets_key("Backpack", 0), sets_key("Sack", 0), sets_key(POUCH, 0));
+        move_saved(&root, &sack, Location::Inside { container: pack.clone() }, None);
+        move_saved(&root, &pouch, Location::Inside { container: sack.clone() }, None);
+        move_saved(&root, &sets_key("item:dagger", 0), Location::Inside { container: pouch.clone() }, None);
+        assert_eq!(sell_container_standard(&root, "Backpack"), 100);
+        assert_eq!(active_location(&root, &sack), Location::Carried);
+        assert_eq!(active_location(&root, &pouch), Location::Inside { container: sack });
+        assert_eq!(active_location(&root, &sets_key("item:dagger", 0)), Location::Inside { container: pouch });
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// Bag of Holding (Type I) ⊃ Backpack ⊃ Rope: the Bag's contents weigh nothing, so selling the
+    /// Backpack puts the Rope on the load (Carried), not back in the Bag.
+    #[test]
+    fn sell_container_in_a_bag_of_holding() {
+        const BAG: &str = "Bag of Holding (Type I)";
+        const ROPE: &str = "Rope (50 ft.)";
+        let root = sets_root("sell-container-bag", &[(BAG, ActiveState::SelectedInactive), ("Backpack", ActiveState::SelectedInactive), (ROPE, ActiveState::SelectedInactive)]);
+        let pack = sets_key("Backpack", 0);
+        move_saved(&root, &pack, Location::Inside { container: sets_key(BAG, 0) }, None);
+        move_saved(&root, &sets_key(ROPE, 0), Location::Inside { container: pack }, None);
+        let before = worn_vs_carried_weight(&root);
+        assert_eq!(sell_container_standard(&root, "Backpack"), 100);
+        assert_eq!(active_location(&root, &sets_key(ROPE, 0)), Location::Carried);
+        assert_eq!(worn_vs_carried_weight(&root), before + fixture_weight(ROPE), "the Rope leaves the Bag for the load");
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// A Pouch (Belt) worn (it takes no slot) holding a Dagger: sold, the Dagger is Carried and the load is
+    /// only the Pouch lighter (the Dagger weighed on the load before and after).
+    #[test]
+    fn sell_container_worn_belt_pouch_and_encumbrance() {
+        const POUCH: &str = "Pouch (Belt)";
+        let root = sets_root("sell-container-pouch", &[(POUCH, ActiveState::SelectedInactive), ("item:dagger", ActiveState::SelectedInactive)]);
+        let pouch = sets_key(POUCH, 0);
+        move_saved(&root, &pouch, Location::Equipped, None);
+        move_saved(&root, &sets_key("item:dagger", 0), Location::Inside { container: pouch }, None);
+        let before = worn_vs_carried_weight(&root);
+        assert_eq!(sell_container_standard(&root, POUCH), 50, "half the pouch's 1 gp");
+        assert_eq!(active_location(&root, &sets_key("item:dagger", 0)), Location::Carried);
+        assert_eq!(worn_vs_carried_weight(&root), before - fixture_weight(POUCH));
+        let dagger: Vec<ActiveState> = held_selections(&root).iter().filter(|s| s.item_id == "item:dagger").map(|s| s.active_state).collect();
+        assert_eq!(dagger, vec![ActiveState::SelectedInactive]);
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// `decisions.md §12` default: contents of a sold container that were Not Carried stay Not
+    /// Carried — a Not Carried Sack's Bedroll, and a Sack inside a Not Carried Backpack's Rope.
+    #[test]
+    fn sell_container_not_carried_contents_stay_not_carried() {
+        const ROPE: &str = "Rope (50 ft.)";
+        let root = sets_root(
+            "sell-container-not-carried",
+            &[
+                ("Sack", ActiveState::SelectedInactive),
+                ("Bedroll", ActiveState::SelectedInactive),
+                ("Backpack", ActiveState::SelectedInactive),
+                ("Sack", ActiveState::SelectedInactive),
+                (ROPE, ActiveState::SelectedInactive),
+            ],
+        );
+        let (left_sack, pack, packed_sack) = (sets_key("Sack", 0), sets_key("Backpack", 0), sets_key("Sack", 1));
+        move_saved(&root, &left_sack, Location::NotCarried, None);
+        move_saved(&root, &sets_key("Bedroll", 0), Location::Inside { container: left_sack }, None);
+        move_saved(&root, &pack, Location::NotCarried, None);
+        move_saved(&root, &packed_sack, Location::Inside { container: pack.clone() }, None);
+        move_saved(&root, &sets_key(ROPE, 0), Location::Inside { container: packed_sack }, None);
+        let before = worn_vs_carried_weight(&root);
+        assert_eq!(sell_container_standard(&root, "Sack"), 5, "half the Sack's 1 sp");
+        assert_eq!(active_location(&root, &sets_key("Bedroll", 0)), Location::NotCarried);
+        // The packed Sack was ordinal 1; with Sack 0 sold it is Sack 0 now.
+        assert_eq!(sell_container_standard(&root, "Sack"), 5);
+        assert_eq!(active_location(&root, &sets_key(ROPE, 0)), Location::NotCarried);
+        let states: Vec<ActiveState> = held_selections(&root).iter().filter(|s| s.item_id == "Bedroll" || s.item_id == ROPE).map(|s| s.active_state).collect();
+        assert_eq!(states, vec![ActiveState::Absent, ActiveState::Absent]);
+        assert_eq!(worn_vs_carried_weight(&root), before, "nothing left behind reaches the load");
+        assert_eq!(active_location(&root, &pack), Location::NotCarried);
         std::fs::remove_dir_all(&root).ok();
     }
 
@@ -23816,6 +24452,97 @@ mod tests {
         let missing = describe_held_equipment_at_root(&root, &sets_key("Sack", 3));
         std::fs::remove_dir_all(&root).ok();
         assert!(missing.unwrap_err().contains("does not hold"));
+    }
+
+    // ----- SD-43 E1.9: stats in the Market's description box (`decisions.md §13`) -----
+
+    fn market_rows(category: crate::equipment_catalog::MarketCategory) -> Vec<crate::equipment_catalog::MarketEntryDto> {
+        crate::equipment_catalog::list_market(crate::equipment_catalog::MarketFilter { category, name_contains: None, book: None }).entries
+    }
+
+    /// The Market row shown as `name`, as the dialog lists it.
+    fn market_key(category: crate::equipment_catalog::MarketCategory, name: &str) -> String {
+        market_rows(category).into_iter().find(|row| row.entry.name == name).unwrap_or_else(|| panic!("the Market lists {name}")).entry.key
+    }
+
+    /// A Bastard Sword on the Market states its die and its critical, as the sheet's row would.
+    #[test]
+    fn describe_market_bastard_sword_states_damage_and_critical() {
+        let root = sets_root("describe-market-bastard", &[]);
+        let key = market_key(crate::equipment_catalog::MarketCategory::Weapon, "Sword (Bastard)");
+        let detail = describe_market_entry_at_root(&root, &key, 0).expect("the sword is on the Market");
+        std::fs::remove_dir_all(&root).ok();
+        let weapon = detail.weapon.as_ref().expect("a bastard sword has weapon stats");
+        let dice = weapon.base_dice.expect("the record's die");
+        assert_eq!((dice.count, dice.die_size, weapon.critical_threat_range, weapon.critical_multiplier), (1, 10, Some([19, 20]), Some(2)));
+        assert!(detail.armor.is_none() && detail.container.is_none(), "{detail:?}");
+    }
+
+    /// Full Plate states its armor bonus, max Dex, check penalty and spell failure; at `+2` the
+    /// name, price and enhancement follow the chosen bonus.
+    #[test]
+    fn describe_market_full_plate_states_armor_stats_and_follows_the_bonus() {
+        let root = sets_root("describe-market-full-plate", &[]);
+        let key = market_key(crate::equipment_catalog::MarketCategory::Armor, "Full Plate");
+        let plain = describe_market_entry_at_root(&root, &key, 0).expect("full plate is on the Market");
+        let plus_two = describe_market_entry_at_root(&root, &key, 2).expect("full plate is sold at +2");
+        let refused = describe_market_entry_at_root(&root, &key, 9);
+        std::fs::remove_dir_all(&root).ok();
+        let armor = plain.armor.as_ref().expect("armor stats");
+        assert_eq!((armor.armor_class_bonus, armor.max_dex, armor.armor_check_penalty, armor.spell_failure), (Some(9), Some(1), Some(-6), Some(35.0)));
+        assert!(plain.weapon.is_none(), "{:?}", plain.weapon);
+        assert_eq!(plus_two.entry.name, "+2 Full Plate");
+        let listed = market_rows(crate::equipment_catalog::MarketCategory::Armor).into_iter().find(|row| row.entry.key == key).unwrap().variants;
+        assert_eq!(plus_two.entry.cost_gp, listed.iter().find(|variant| variant.bonus == 2).map(|variant| variant.price_gp), "the +2 row's price, as the Market lists it");
+        assert_eq!(plus_two.entry.cost_gp, Some(5650.0), "1,500 gp + 150 gp masterwork + 4,000 gp for +2");
+        assert_eq!(plus_two.armor.as_ref().and_then(|armor| armor.armor_class_enhancement), Some(2));
+        assert!(refused.unwrap_err().contains("+9"));
+    }
+
+    /// Proof width (`decisions.md §13`): one row of every category and every `TYPE` shape the
+    /// Market lists, described; per stat, how many state none (the box's `—`). Printed for the
+    /// receipt. A row the Market sells at `+N` must state the number the `+N` adds to.
+    #[test]
+    fn describe_market_samples_every_category_and_type_shape() {
+        use crate::equipment_catalog::MarketCategory;
+        let root = sets_root("describe-market-sample", &[]);
+        const STATS: [&str; 12] = ["cost", "weight", "description", "damage", "critical", "range", "wield", "ac", "max dex", "acp", "asf", "capacity"];
+        println!("| category | shapes | {} |", STATS.join(" | "));
+        println!("|---|---|{}", "---|".repeat(STATS.len()));
+        let mut described = 0;
+        for category in [MarketCategory::Weapon, MarketCategory::Armor, MarketCategory::Shield, MarketCategory::Gear, MarketCategory::MagicItem] {
+            let mut seen = std::collections::BTreeSet::new();
+            let mut dashes = [0usize; 12];
+            for row in market_rows(category).into_iter().filter(|row| seen.insert(row.entry.types.join("."))) {
+                let detail = describe_market_entry_at_root(&root, &row.entry.key, 0).unwrap_or_else(|err| panic!("{}: {err}", row.entry.key));
+                let (weapon, armor) = (detail.weapon.as_ref(), detail.armor.as_ref());
+                let absent = [
+                    detail.entry.cost_gp.is_none(),
+                    detail.entry.weight_lbs.is_none(),
+                    detail.entry.description.is_none(),
+                    weapon.is_none_or(|w| w.base_dice.is_none()),
+                    weapon.is_none_or(|w| w.critical_threat_range.is_none() && w.critical_multiplier.is_none()),
+                    weapon.is_none_or(|w| w.range_increment.is_none()),
+                    weapon.is_none_or(|w| w.wield_category.is_none()),
+                    armor.is_none_or(|a| a.armor_class_bonus.is_none()),
+                    armor.is_none_or(|a| a.max_dex.is_none()),
+                    armor.is_none_or(|a| a.armor_check_penalty.is_none()),
+                    armor.is_none_or(|a| a.spell_failure.is_none()),
+                    detail.container.is_none(),
+                ];
+                for (count, missing) in dashes.iter_mut().zip(absent) {
+                    *count += usize::from(missing);
+                }
+                if !row.variants.is_empty() {
+                    let reaches = if category == MarketCategory::Weapon { !absent[3] } else { !absent[7] };
+                    assert!(reaches, "{} is sold at +N but states no number it adds to: {detail:?}", row.entry.key);
+                }
+                described += 1;
+            }
+            println!("| {category:?} | {} | {} |", seen.len(), dashes.map(|n| n.to_string()).join(" | "));
+        }
+        std::fs::remove_dir_all(&root).ok();
+        assert!(described > 50, "every shape described: {described}");
     }
 }
 

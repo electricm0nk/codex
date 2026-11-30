@@ -7,13 +7,21 @@ import { moveEquipmentCopy } from '../boundary/moveEquipmentCopy';
 import { renameEquipmentCopy } from '../boundary/renameEquipmentCopy';
 import { CustomizeCopyDialog, renameRequest, type CustomizeTarget } from './CustomizeCopyDialog';
 import { GearDetail } from './GearDetail';
+import { listMarket } from '../boundary/listMarket';
+import { MARKET_CATEGORIES, rowOfHeldCopy } from './MarketDialog';
+import { mapMarketTableRows } from './marketModel';
+import { SellDialog } from './SellDialog';
+import { sellBundleGp } from './sellDialogModel';
 import type { EquipmentSetsSummaryDto } from '../boundary/loadSavedCharacterDetail';
 import { OverrideTag } from './OverrideTag';
 import {
-  containerTables,
   copyId,
+  doubleClickTarget,
   DRAG_FORMAT,
   dropTarget,
+  ROW_CONTROLS,
+  rowActivates,
+  insideZoneId,
   filterGearRows,
   gearScreenModel,
   menuKeyStep,
@@ -28,9 +36,11 @@ import {
 } from './gearScreenModel';
 
 const DROP_SELL_DISCARD_CAPTION =
-  'Drop keeps the item and marks it Not Carried; Sell returns money under the pricing above; Discard removes it for nothing.';
+  'Drop keeps the item and marks it Not Carried; Sell opens the sell window (Market Rate, Build or Negotiate); Discard removes it for nothing.';
 
 const panel: CSSProperties = { border: '1px solid var(--color-border)', borderRadius: 6, minWidth: 0, padding: '0.5rem 0.75rem' };
+/** A container's light box (today's panel border, tighter); nested boxes sit inside the parent's. */
+const box: CSSProperties = { ...panel, margin: '0.25rem 0', padding: '0.1rem 0.5rem' };
 const rowStyle: CSSProperties = { alignItems: 'center', borderBottom: '1px solid var(--color-border)', display: 'flex', flexWrap: 'wrap', gap: '0.4rem', justifyContent: 'space-between', padding: '0.25rem 0' };
 const quiet: CSSProperties = { color: 'var(--color-text-faint)', fontSize: '0.75rem' };
 const danger: CSSProperties = { color: 'var(--color-danger, #c0392b)', fontSize: '0.8rem', margin: '0 0 0.25rem' };
@@ -70,9 +80,12 @@ export interface GearPanelsProps {
   busy: boolean;
   /** The backend's refusal of the last change, word for word. */
   refusal: string | null;
-  onMove: (row: GearRow, location: LocationDto, quantity?: number) => void;
+  /** `swapOut` (a double-click on a full slot): that row goes to Carried first, in the same write. */
+  onMove: (row: GearRow, location: LocationDto, quantity?: number, swapOut?: { row: GearRow; quantity?: number }) => void;
   onDrop: (row: GearRow, quantity?: number) => void;
   onSell: (row: GearRow, quantity?: number, negotiatedGp?: number) => void;
+  /** The sell window's bundle price for a row (`sellBundleGp`); `null` when none is listed. */
+  loadSellPrice: (row: GearRow) => Promise<number | null>;
   onDiscard: (row: GearRow, quantity?: number) => void;
   onSets: GearSetActions;
   /** Customize's Save: names `copy` `text` (blank restores the record's name). */
@@ -169,12 +182,11 @@ function MoveToMenu(props: { model: GearModel; row: GearRow; busy: boolean; onCh
   );
 }
 
-/** The inline "how many?" (and Sell's Negotiate, Discard's confirm) under a row. */
-function PendingForm(props: { pending: Pending; busy: boolean; onConfirm: (quantity?: number, negotiatedGp?: number) => void; onCancel: () => void }) {
+/** The inline "how many?" (and Discard's confirm) under a row; Sell has its own window. */
+function PendingForm(props: { pending: Pending; busy: boolean; onConfirm: (quantity?: number) => void; onCancel: () => void }) {
   const held = props.pending.row.held;
   const prompt = quantityPrompt(held);
   const [count, setCount] = useState(String(held.quantity));
-  const [negotiated, setNegotiated] = useState('');
   const [error, setError] = useState<string | null>(null);
   const verb = { move: `Move to ${props.pending.targetLabel ?? ''}`.trim(), drop: 'Drop', sell: 'Sell', discard: 'Discard' }[props.pending.kind];
   const confirm = () => {
@@ -183,12 +195,7 @@ function PendingForm(props: { pending: Pending; busy: boolean; onConfirm: (quant
       setError(quantity);
       return;
     }
-    const gp = negotiated.trim() === '' ? undefined : Number(negotiated);
-    if (gp !== undefined && !(Number.isFinite(gp) && gp >= 0)) {
-      setError('Enter the agreed total in gp, or leave it blank for the pricing above.');
-      return;
-    }
-    props.onConfirm(quantity, gp);
+    props.onConfirm(quantity);
   };
   return (
     <div role="group" aria-label={`${verb} ${props.pending.row.label}`} style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', padding: '0.25rem 0 0.4rem 1rem' }}>
@@ -198,12 +205,6 @@ function PendingForm(props: { pending: Pending; busy: boolean; onConfirm: (quant
           How many?{' '}
           <input type="number" min={prompt.min} max={prompt.max} step={1} value={count} onChange={(event) => setCount(event.target.value)} style={input} />
           {` of ${prompt.max}`}
-        </label>
-      ) : null}
-      {props.pending.kind === 'sell' ? (
-        <label style={{ fontSize: '0.75rem' }}>
-          Negotiate (gp, blank = the pricing above){' '}
-          <input type="number" min={0} step="any" value={negotiated} onChange={(event) => setNegotiated(event.target.value)} style={input} />
         </label>
       ) : null}
       <button type="button" disabled={props.busy} onClick={confirm} style={button}>
@@ -300,7 +301,7 @@ function SetPicker(props: { sets: EquipmentSetsSummaryDto; busy: boolean; action
   );
 }
 
-/** The gear screen's two panels: every row with its buttons on the left, where it is on the right. */
+/** The gear screen: one column under the equipment set, a section per location, each row with its buttons on its line (SD-43 E1.2). */
 export function GearPanels(props: GearPanelsProps) {
   const [filter, setFilter] = useState<GearFilter>('all');
   const [pending, setPending] = useState<(Pending & { at: string }) | null>(null);
@@ -343,7 +344,7 @@ export function GearPanels(props: GearPanelsProps) {
     }
   };
   const formAt = (at: string) =>
-    pending && pending.at === at ? <PendingForm key={`${pending.kind}-${at}`} pending={pending} busy={props.busy} onConfirm={confirm} onCancel={() => setPending(null)} /> : null;
+    pending && pending.kind !== 'sell' && pending.at === at ? <PendingForm key={`${pending.kind}-${at}`} pending={pending} busy={props.busy} onConfirm={confirm} onCancel={() => setPending(null)} /> : null;
   // Drag (`decisions.md §14`, SD-g): HTML5 only. `dragover` cannot read the drag data, so the dragged
   // row's id is kept here too; the drop itself reads the data.
   const dragging = useRef('');
@@ -359,12 +360,15 @@ export function GearPanels(props: GearPanelsProps) {
       dragging.current = '';
     },
   });
-  const dropZone = (targetId: string, at: string): HTMLAttributes<HTMLDivElement> => ({
+  // A container box (`swallow`) swallows every drop over it, so a refused or same-container drop never falls through to an outer box or section.
+  const dropZone = (targetId: string, at: string, swallow = false): HTMLAttributes<HTMLDivElement> => ({
     onDragOver: (event: DragEvent<HTMLDivElement>) => {
       if (dropTarget({ getData: (format) => (format === DRAG_FORMAT ? dragging.current : '') }, targetId, model)) {
         event.preventDefault();
         event.stopPropagation();
         event.dataTransfer.dropEffect = 'move';
+      } else if (swallow) {
+        event.stopPropagation();
       }
     },
     onDrop: (event: DragEvent<HTMLDivElement>) => {
@@ -381,70 +385,101 @@ export function GearPanels(props: GearPanelsProps) {
   });
   const tag = (row: GearRow) => (row.held.override ? <OverrideTag flag={row.held.override} /> : null);
   // A row is selected by a click on it, not on one of its buttons, menus or forms.
-  const selectable = (row: GearRow) => ({
+  // Double-click or Enter on a row (SD-43 E1.4): the Move to write, to the slot or to Carried; a slot-less row says why.
+  const [note, setNote] = useState<{ at: string; text: string } | null>(null);
+  const activate = (row: GearRow, at: string) => (event: MouseEvent<HTMLElement> | KeyboardEvent<HTMLElement>) => {
+    if (props.busy || !rowActivates(event)) {
+      return;
+    }
+    event.preventDefault();
+    const target = doubleClickTarget(model, row);
+    if ('reason' in target) {
+      setNote({ at, text: target.reason });
+      return;
+    }
+    setNote(null);
+    props.onMove(row, target.location, target.quantity, target.swapOut);
+  };
+  const selectable = (row: GearRow, at: string) => ({
     'aria-selected': props.selectedId === row.id,
+    tabIndex: 0,
     onClick: (event: MouseEvent<HTMLElement>) => {
-      if (!(event.target as HTMLElement).closest('button, input, select, label, [role="menu"], [role="group"]')) {
+      if (!(event.target as HTMLElement).closest(ROW_CONTROLS)) {
         props.onSelect?.(row);
       }
     },
+    onDoubleClick: activate(row, at),
+    onKeyDown: activate(row, at),
   });
 
-  const treeItem = (item: GearTreeItem, depth: number) => {
-    const at = `tree:${copyId(item.copy)}`;
+  // One held row with its buttons on its line (operator 5-a); a container's capacity and Customize read the copy it stands for.
+  const gearRow = (item: GearTreeItem, at: string) => {
+    const row = item.row;
     return (
-      <div key={at}>
-        <div {...dragSource(item.row)} {...(item.row.isContainer ? dropZone(`inside-${copyId(item.copy)}`, at) : {})} style={{ ...rowStyle, paddingLeft: `${depth * 1}rem` }}>
-          <span>
-            {item.row.label}
-            {tag(item.row)}
-            {item.capacityLabel ? <span style={{ ...quiet, marginLeft: '0.5rem' }}>{item.capacityLabel}</span> : null}
-            {item.overrideTag ? <OverrideTag flag="ignoreContainerCapacity" /> : null}
+      <div {...dragSource(row)} style={rowStyle}>
+        <span>
+          {row.label}
+          {tag(row)}
+          <span style={{ ...quiet, marginLeft: '0.5rem' }}>
+            {`${row.weightLabel} · ${row.locationLabel}`}
+            {item.capacityLabel ? ` · ${item.capacityLabel}` : ''}
           </span>
-          <MoveToMenu model={model} row={item.row} busy={props.busy} onChoose={(location, label) => run({ kind: 'move', row: item.row, location, targetLabel: label }, at)} />
-        </div>
-        {formAt(at)}
-        {item.children.map((child) => treeItem(child, depth + 1))}
+          {item.overrideTag ? <OverrideTag flag="ignoreContainerCapacity" /> : null}
+          {(row.held.properties ?? []).map((property) => (
+            <span key={property} data-testid="gear-property" style={{ ...quiet, display: 'block' }}>
+              {property}
+            </span>
+          ))}
+        </span>
+        <span style={{ display: 'flex', flexShrink: 0, gap: '0.3rem' }}>
+          {customize(row, item.copy, row.label, `gear-row-customize-${row.id}`)}
+          <MoveToMenu model={model} row={row} busy={props.busy} onChoose={(location, label) => run({ kind: 'move', row, location, targetLabel: label }, at)} />
+          {row.held.location.kind !== 'notCarried' ? (
+            <button type="button" data-testid="gear-drop" aria-label={`Drop ${row.label}`} disabled={props.busy} onClick={() => run({ kind: 'drop', row }, at)} style={button}>
+              Drop
+            </button>
+          ) : null}
+          {row.held.itemId.startsWith('custom:') ? null : (
+            <button type="button" data-testid="gear-sell" aria-label={`Sell ${row.label}`} disabled={props.busy} onClick={() => run({ kind: 'sell', row }, at)} style={button}>
+              Sell
+            </button>
+          )}
+          <button type="button" data-testid="gear-discard" aria-label={`Discard ${row.label}`} disabled={props.busy} onClick={() => run({ kind: 'discard', row }, at)} style={button}>
+            Discard
+          </button>
+        </span>
       </div>
     );
   };
-
-  // One held row with its buttons: the top-level list and every container table render the same row.
-  const gearRow = (row: GearRow, at: string) => (
-    <div {...dragSource(row)} {...(row.isContainer ? dropZone(`inside-${row.id}`, at) : {})} style={rowStyle}>
-      <span>
-        {row.label}
-        {tag(row)}
-        <span style={{ ...quiet, marginLeft: '0.5rem' }}>
-          {`${row.weightLabel} · ${row.locationLabel}`}
-          {row.capacityLabel ? ` · ${row.capacityLabel}` : ''}
-        </span>
-        {(row.held.properties ?? []).map((property) => (
-          <span key={property} data-testid="gear-property" style={{ ...quiet, display: 'block' }}>
-            {property}
-          </span>
-        ))}
-      </span>
-      <span style={{ display: 'flex', flexShrink: 0, gap: '0.3rem' }}>
-        {customize(row, row.held.copies[0], row.label, `gear-row-customize-${row.id}`)}
-        <MoveToMenu model={model} row={row} busy={props.busy} onChoose={(location, label) => run({ kind: 'move', row, location, targetLabel: label }, at)} />
-        {row.held.location.kind !== 'notCarried' ? (
-          <button type="button" data-testid="gear-drop" aria-label={`Drop ${row.label}`} disabled={props.busy} onClick={() => run({ kind: 'drop', row }, at)} style={button}>
-            Drop
-          </button>
+  // A loose row, or a container's light box holding its own row and, indented, its contents (operator 5-b).
+  const gearItem = (item: GearTreeItem): ReactNode => {
+    const at = `row:${item.row.id}`;
+    const line = (
+      <div data-testid={`gear-row-${item.row.id}`} {...selectable(item.row, at)}>
+        {gearRow(item, at)}
+        {note && note.at === at ? (
+          <p role="status" data-testid="gear-row-note" style={{ ...quiet, margin: '0 0 0.25rem 1rem' }}>
+            {note.text}
+          </p>
         ) : null}
-        {row.held.itemId.startsWith('custom:') ? null : (
-          <button type="button" data-testid="gear-sell" aria-label={`Sell ${row.label}`} disabled={props.busy} onClick={() => run({ kind: 'sell', row }, at)} style={button}>
-            Sell
-          </button>
-        )}
-        <button type="button" data-testid="gear-discard" aria-label={`Discard ${row.label}`} disabled={props.busy} onClick={() => run({ kind: 'discard', row }, at)} style={button}>
-          Discard
-        </button>
-      </span>
-    </div>
-  );
-  const tables = containerTables(model);
+        {formAt(at)}
+      </div>
+    );
+    if (!item.row.isContainer) {
+      return <div key={at}>{line}</div>;
+    }
+    return (
+      <div key={at} data-testid={`gear-container-${copyId(item.copy)}`} {...dropZone(insideZoneId(item.copy), at, true)} style={box}>
+        {line}
+        <div style={{ paddingLeft: '1rem' }}>{item.children.length === 0 ? <p style={{ ...quiet, margin: '0.2rem 0' }}>Empty</p> : item.children.map(gearItem)}</div>
+      </div>
+    );
+  };
+  // The filter narrows each section's top-level rows; a container shows all it holds.
+  const shown = new Set(filterGearRows(model.rows, filter));
+  const sections = model.tree
+    .map((section) => ({ ...section, items: section.items.filter((item) => shown.has(item.row)) }))
+    .filter((section) => filter === 'all' || section.items.length > 0);
 
   return (
     <section aria-label="Gear" className="no-print" style={{ marginBottom: '1.25rem' }}>
@@ -460,96 +495,62 @@ export function GearPanels(props: GearPanelsProps) {
           {props.refusal}
         </p>
       ) : null}
-      <div style={{ display: 'grid', gap: '0.75rem', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))' }}>
-        <div style={panel}>
-          <label style={{ fontSize: '0.8rem' }}>
-            Show{' '}
-            <select data-testid="gear-filter" value={filter} onChange={(event) => setFilter(event.target.value as GearFilter)}>
-              <option value="all">All</option>
-              <option value="equipped">Equipped</option>
-              <option value="notEquipped">Not equipped</option>
-            </select>
-          </label>
-          {model.rows.length === 0 ? <p style={quiet}>Nothing held yet.</p> : null}
-          {filterGearRows(model.rows, filter)
-            .filter((row) => row.held.location.kind !== 'inside')
-            .map((row) => {
-              const at = `row:${row.id}`;
-              return (
-                <div key={at} data-testid={`gear-row-${row.id}`} {...selectable(row)}>
-                  {gearRow(row, at)}
-                  {formAt(at)}
-                </div>
-              );
-            })}
-          {tables.length > 0 ? (
-            <div style={{ display: 'grid', gap: '0.75rem', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', marginTop: '0.5rem' }}>
-              {tables.map((table) => (
-                <table key={copyId(table.copy)} data-testid={`gear-container-${copyId(table.copy)}`} style={{ ...panel, borderCollapse: 'collapse', width: '100%' }}>
-                  <caption style={{ fontSize: '0.8rem', fontWeight: 700, textAlign: 'left' }}>
-                    {table.loadLabel ? `${table.title} · ${table.loadLabel}` : table.title}{' '}
-                    {customize(table.row, table.copy, table.title, `gear-container-customize-${copyId(table.copy)}`)}
-                  </caption>
-                  <tbody>
-                    {table.rows.length === 0 ? (
-                      <tr>
-                        <td style={quiet}>Empty</td>
-                      </tr>
-                    ) : (
-                      table.rows.map((row) => {
-                        const at = `row:${row.id}`;
-                        return (
-                          <tr key={at} data-testid={`gear-row-${row.id}`} {...selectable(row)}>
-                            <td>
-                              {gearRow(row, at)}
-                              {formAt(at)}
-                            </td>
-                          </tr>
-                        );
-                      })
-                    )}
-                  </tbody>
-                </table>
-              ))}
+      <div style={panel}>
+        {model.warnings.map((warning) => (
+          <p key={copyId(warning.copy)} role="alert" data-testid={`gear-over-${copyId(warning.copy)}`} style={danger}>
+            {warning.text}
+          </p>
+        ))}
+        <label style={{ fontSize: '0.8rem' }}>
+          Show{' '}
+          <select data-testid="gear-filter" value={filter} onChange={(event) => setFilter(event.target.value as GearFilter)}>
+            <option value="all">All</option>
+            <option value="equipped">Equipped</option>
+            <option value="notEquipped">Not equipped</option>
+          </select>
+        </label>
+        {model.rows.length === 0 ? <p style={quiet}>Nothing held yet.</p> : null}
+        {sections.map((section) => (
+          <div key={section.id} {...dropZone(section.id, `section:${section.id}`)}>
+            <div data-testid={`gear-location-${section.id}`} style={{ fontSize: '0.8rem', fontWeight: 700, marginTop: '0.4rem' }}>
+              {section.label}
+              {section.places ? <span style={{ ...quiet, fontWeight: 400, marginLeft: '0.4rem' }}>{section.places}</span> : null}
+              {section.location.kind === 'notCarried' ? <span style={{ ...quiet, fontWeight: 400, marginLeft: '0.4rem' }}>Not counted in carried weight</span> : null}
             </div>
-          ) : null}
-          <p style={{ ...quiet, marginTop: '0.5rem' }}>{DROP_SELL_DISCARD_CAPTION}</p>
-          {props.detail}
-          {customizing ? (
-            <CustomizeCopyDialog
-              key={copyId(customizing.copy)}
-              held={customizing.row.held}
-              target={customizing}
-              busy={props.busy}
-              onRename={(copy, text) => {
-                setCustomizing(null);
-                props.onCustomizeName(copy, text);
-              }}
-              onAttach={(target) => {
-                setCustomizing(null);
-                props.onCustomizeModifier({ copy: target.copy, title: target.title });
-              }}
-              onClose={() => setCustomizing(null)}
-            />
-          ) : null}
-        </div>
-        <div style={panel}>
-          {model.warnings.map((warning) => (
-            <p key={copyId(warning.copy)} role="alert" data-testid={`gear-over-${copyId(warning.copy)}`} style={danger}>
-              {warning.text}
-            </p>
-          ))}
-          {model.tree.map((section) => (
-            <div key={section.id} {...dropZone(section.id, `section:${section.id}`)}>
-              <div data-testid={`gear-location-${section.id}`} style={{ fontSize: '0.8rem', fontWeight: 700, marginTop: '0.4rem' }}>
-                {section.label}
-                {section.places ? <span style={{ ...quiet, fontWeight: 400, marginLeft: '0.4rem' }}>{section.places}</span> : null}
-              </div>
-              {formAt(`section:${section.id}`)}
-              {section.items.map((item) => treeItem(item, 1))}
-            </div>
-          ))}
-        </div>
+            {formAt(`section:${section.id}`)}
+            {section.items.map(gearItem)}
+          </div>
+        ))}
+        <p style={{ ...quiet, marginTop: '0.5rem' }}>{DROP_SELL_DISCARD_CAPTION}</p>
+        {props.detail}
+        {pending?.kind === 'sell' ? (
+          <SellDialog
+            key={`sell-${pending.row.id}`}
+            label={pending.row.label}
+            held={pending.row.held}
+            busy={props.busy}
+            loadBundleGp={() => props.loadSellPrice(pending.row)}
+            onConfirm={confirm}
+            onCancel={() => setPending(null)}
+          />
+        ) : null}
+        {customizing ? (
+          <CustomizeCopyDialog
+            key={copyId(customizing.copy)}
+            held={customizing.row.held}
+            target={customizing}
+            busy={props.busy}
+            onRename={(copy, text) => {
+              setCustomizing(null);
+              props.onCustomizeName(copy, text);
+            }}
+            onAttach={(target) => {
+              setCustomizing(null);
+              props.onCustomizeModifier({ copy: target.copy, title: target.title });
+            }}
+            onClose={() => setCustomizing(null)}
+          />
+        ) : null}
       </div>
     </section>
   );
@@ -569,7 +570,7 @@ export interface GearScreenProps {
    * resolves to the refusal, word for word, or null when it saved.
    */
   onChange: (write: (savedAt: string) => Promise<unknown>) => Promise<string | null>;
-  /** Sells pieces of a stack, at the pricing above or the negotiated total; resolves like `onChange`. */
+  /** Sells pieces of a stack for the sell window's gp total (none when no price is listed); resolves like `onChange`. */
   onSell: (held: PlacedEquipmentCopyDto, quantity?: number, negotiatedGp?: number) => Promise<string | null>;
   /** Customize's Attach modifier: opens the Equipmods picker for this copy. */
   onPickModifier: (target: CustomizeTarget) => void;
@@ -671,9 +672,27 @@ export function GearScreen(props: GearScreenProps) {
       sets={props.sets}
       busy={busy}
       refusal={refusal}
-      onMove={(row, location, quantity) => write((savedAt) => moveEquipmentCopy({ characterId, copy: row.held.copies[0], location, quantity, savedAt }))}
+      onMove={(row, location, quantity, swapOut) =>
+        write(async (savedAt) => {
+          if (swapOut) {
+            const out = await moveEquipmentCopy({ characterId, copy: swapOut.row.held.copies[0], location: { kind: 'carried' }, quantity: swapOut.quantity, savedAt });
+            if (out.kind === 'Blocked') {
+              return out;
+            }
+          }
+          return moveEquipmentCopy({ characterId, copy: row.held.copies[0], location, quantity, savedAt });
+        })
+      }
       onDrop={(row, quantity) => write((savedAt) => moveEquipmentCopy({ characterId, copy: row.held.copies[0], location: { kind: 'notCarried' }, quantity, savedAt }))}
       onSell={(row, quantity, negotiatedGp) => act(props.onSell(row.held, quantity, negotiatedGp))}
+      loadSellPrice={async ({ held }) => {
+        // A `+N` copy is priced at the Market's offer, as `copy_price_gp` prices it; a plain one at its record.
+        if (held.bonus > 0 && held.costOverrideCopper === undefined) {
+          const lists = await Promise.all(MARKET_CATEGORIES.map(({ value }) => listMarket({ category: value, nameContains: held.baseName })));
+          return sellBundleGp(held, null, rowOfHeldCopy(lists.flatMap((list) => mapMarketTableRows(list.entries)), held));
+        }
+        return sellBundleGp(held, (await props.describe(held.copies[0])).entry.costGp, null);
+      }}
       onDiscard={(row, quantity) => write((savedAt) => discardEquipmentCopy({ characterId, copy: row.held.copies[0], quantity, savedAt }))}
       onCustomizeName={(copy, text) => write(() => renameEquipmentCopy(renameRequest(characterId, copy, text)))}
       onCustomizeModifier={props.onPickModifier}

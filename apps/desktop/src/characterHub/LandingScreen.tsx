@@ -154,7 +154,7 @@ function RuleSetChip(props: { ruleSet: RuleSet; selected: boolean; onSelect: () 
   );
 }
 
-export function ActionBanner(props: { title: string; art: string; onClick: () => void; disabled?: boolean; disabledHint?: string }) {
+export function ActionBanner(props: { title: string; art: string; onClick: () => void; disabled?: boolean; disabledHint?: string; minHeight?: number }) {
   const disabled = Boolean(props.disabled);
   return (
     <button
@@ -174,7 +174,7 @@ export function ActionBanner(props: { title: string; art: string; onClick: () =>
         display: 'flex',
         filter: disabled ? 'grayscale(0.8)' : 'none',
         justifyContent: 'flex-end',
-        minHeight: 160,
+        minHeight: props.minHeight ?? 160,
         opacity: disabled ? 0.55 : 1,
         overflow: 'hidden',
         padding: '1.1rem 1.4rem',
@@ -271,7 +271,6 @@ export function LandingScreen(props: {
   onBrowseStarfinder: (kind: StarfinderCatalogKind) => void;
   /** Cyberpunk RED's catalogs (SD-38 E6.2), offered instead of the Pathfinder ones when it is selected; `kind` is the MANIFEST kind the screen opens on. */
   onBrowseCyberpunk: (kind: string) => void;
-  onCorpusIngestDiagnostic: () => void;
   onCampaignManager: () => void;
   onDmToolkit: () => void;
 }) {
@@ -371,20 +370,6 @@ export function LandingScreen(props: {
             </button>
           </>
         )}
-        <button
-          type="button"
-          onClick={props.onCorpusIngestDiagnostic}
-          style={{
-            background: 'none',
-            border: 'none',
-            color: 'var(--color-text-muted)',
-            cursor: 'pointer',
-            fontSize: '0.85rem',
-            textDecoration: 'underline',
-          }}
-        >
-          Corpus Ingest Diagnostic
-        </button>
       </div>
     </section>
   );

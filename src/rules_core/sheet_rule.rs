@@ -1142,10 +1142,10 @@ pub fn split_rule_id(id: &str) -> (&str, &str, &str) {
 /// to spaces, title-cased ("order_of_the_rack" -> "Order Of The Rack") -- readable, and traceable
 /// back to the record, unlike an internal `source_file_line` citation.
 pub fn display_label(rule: &SheetRule) -> String {
-    if !rule.label.starts_with(crate::rules_core::codex_neutral_name::NAME_PREFIX) {
-        return rule.label.clone();
-    }
     let (_, _, slug) = split_rule_id(&rule.id);
+    if !rule.label.starts_with(crate::rules_core::codex_neutral_name::NAME_PREFIX) {
+        return crate::rules_core::display_name::display_name_of_slug(slug, &rule.label);
+    }
     title_case_slug(slug)
 }
 
@@ -1553,6 +1553,12 @@ impl CharacterFacts {
         for c in &chosen.selected_choices {
             picks.record_pick(&c.choice_set_id, &c.selection_id);
         }
+        // A pick that names a parameter (E3.26: a class feature's weapon, spell, skill) records it under the record's own choice.
+        for pick in &chosen.ability_selections {
+            if let Some(target) = &pick.target {
+                picks.record_pick(&pick.record_key, target);
+            }
+        }
         CharacterFacts {
             level,
             caster_levels,
@@ -1592,6 +1598,12 @@ impl CharacterFacts {
         let mut picks = CharacterFacts::default();
         for c in &chosen.selected_choices {
             picks.record_pick(&c.choice_set_id, &c.selection_id);
+        }
+        // A pick that names a parameter (E3.26: a class feature's weapon, spell, skill) records it under the record's own choice.
+        for pick in &chosen.ability_selections {
+            if let Some(target) = &pick.target {
+                picks.record_pick(&pick.record_key, target);
+            }
         }
         CharacterFacts {
             level: class_levels.iter().map(|(_, l)| *l).sum(),
@@ -1700,7 +1712,22 @@ impl HeldSeed {
             skills: chosen.skill_allocations.iter().filter(|a| a.ranks > 0).map(|a| id_slug(&a.skill_id)).collect(),
             race_traits: Vec::new(),
             class_features: Vec::new(),
-            rule_ids: Vec::new(),
+            // A saved Class Features, Background or Misc pick (Minor Magic, a corruption) is held outright, so its own
+            // rules reach the sheet (E3.15, E3.17); a saved archetype is carried as its selection id, which `held_set`
+            // resolves to its record (E3.16).
+            rule_ids: chosen
+                .ability_selections
+                .iter()
+                .filter(|pick| ["class_features", "background", "misc"].contains(&pick.subtab.as_str()))
+                .map(|pick| pick.record_key.clone())
+                .chain(
+                    chosen
+                        .selected_choices
+                        .iter()
+                        .filter(|choice| choice.choice_set_id == crate::rules_core::archetype_resolver::ARCHETYPE_CHOICE_ID)
+                        .map(|choice| choice.selection_id.clone()),
+                )
+                .collect(),
         }
     }
 }
@@ -2420,6 +2447,47 @@ pub fn evaluate_expr_from_facts(e: &Expr, facts: &CharacterFacts) -> Rat {
 /// monster holds -- is never held: `applies` says whether THIS character may hold it, not that
 /// it does.
 pub fn held_set(package: &SheetRulePackage, seed: &HeldSeed, facts: &CharacterFacts) -> HeldSet {
+    let held = held_set_skipping(package, seed, facts, &BTreeSet::new());
+    let replaced = replaced_joins(package, seed, facts, &held);
+    if replaced.is_empty() { held } else { held_set_skipping(package, seed, facts, &replaced) }
+}
+
+/// The rules the computation's class-feature explanations join to (`HeldSeed::class_features`) whose converted
+/// record says the held class no longer grants them: every grant from a held granter has a `when` that excludes
+/// (Bravery's `Fighter CF Bravery == 0` once a held archetype replaces it, E3.16). The explanation still prints its
+/// own "superseded" line; the replaced rule's sheet line and note leave.
+fn replaced_joins(package: &SheetRulePackage, seed: &HeldSeed, facts: &CharacterFacts, held: &HeldSet) -> BTreeSet<RuleId> {
+    let seed_classes = package.class_lines_held(&seed.classes);
+    let mut replaced = BTreeSet::new();
+    for (class, explanation_id) in &seed.class_features {
+        let crate::rules_core::sheet_line_join::JoinResult::Matched(id) =
+            crate::rules_core::sheet_line_join::rule_for_explanation(package, class, explanation_id)
+        else {
+            continue;
+        };
+        let Some(rule) = package.rule(&id) else { continue };
+        let ctx = EvalContext { holder_class: Some(class.clone()), ..Default::default() };
+        let ev = Evaluator::new(package, held, facts, ctx);
+        let mut from_held = rule
+            .granted_by
+            .iter()
+            .filter(|grant| match &grant.by {
+                Granter::Rule(g) => held.holds(g),
+                Granter::Class { id: c, at_level } => {
+                    seed_classes.iter().filter(|(held_class, _)| held_class == c).map(|(_, l)| *l).sum::<i64>() >= i64::from(*at_level)
+                }
+                _ => false,
+            })
+            .peekable();
+        if from_held.peek().is_some() && from_held.all(|grant| ev.applies(&grant.when) == Gate::Exclude) {
+            replaced.insert(id);
+        }
+    }
+    replaced
+}
+
+/// [`held_set`], with the class-feature joins in `skip` left out of the seed.
+fn held_set_skipping(package: &SheetRulePackage, seed: &HeldSeed, facts: &CharacterFacts, skip: &BTreeSet<RuleId>) -> HeldSet {
     let mut held = HeldSet::default();
     let add = |held: &mut HeldSet, id: &RuleId, entry: HeldRule| {
         if !held.rules.contains_key(id) {
@@ -2465,13 +2533,15 @@ pub fn held_set(package: &SheetRulePackage, seed: &HeldSeed, facts: &CharacterFa
     for (class, explanation_id) in &seed.class_features {
         if let crate::rules_core::sheet_line_join::JoinResult::Matched(id) =
             crate::rules_core::sheet_line_join::rule_for_explanation(package, class, explanation_id)
+            && !skip.contains(&id)
         {
             add(&mut held, &id, HeldRule { holder_class: Some(class.clone()), ..Default::default() });
         }
     }
+    // A rule id is held as is; an archetype selection id (`archetype:<KEY>`) through its record.
     for id in &seed.rule_ids {
-        if package.rule(id).is_some() {
-            add(&mut held, id, HeldRule::default());
+        if let Some(rule) = crate::rules_core::ability_budget::archetype_record(package, id) {
+            add(&mut held, &rule.id, HeldRule::default());
         }
     }
 
@@ -2590,16 +2660,18 @@ pub fn held_set(package: &SheetRulePackage, seed: &HeldSeed, facts: &CharacterFa
 }
 
 /// SD-36 F4pre: whether `offer`'s option set names `rule` as one of its options -- a principal
-/// rule (no `#` sibling) of the offered pool carrying every offered tag (`Rules`, the PCGen
-/// ability-category member test, `TYPE` matched without case), or a domain (`Domains`). The
-/// set's own `requires` gate is read separately ([`offer_requires`]).
+/// rule (no `#` sibling) of the offered pool carrying any offered tag (`Rules`, `TYPE` matched
+/// without case), or a domain (`Domains`). Any, not all (E3.31): a 2+ tag list is a category's
+/// `TYPE:A.B` (PCGen's `AbilityCategory` member loop takes an ability of either type) or separate
+/// `CHOOSE:...|TYPE=A|TYPE=B` arguments (a union). The set's own `requires` gate is read
+/// separately ([`offer_requires`]).
 pub fn offer_selects(offer: &Choice, rule: &SheetRule) -> bool {
     if rule.id.contains('#') {
         return false;
     }
     match &offer.from {
         OptionSet::Rules { pool, tags, .. } => {
-            &rule.pool == pool && tags.iter().all(|t| rule.tags.iter().any(|o| o.eq_ignore_ascii_case(t)))
+            &rule.pool == pool && (tags.is_empty() || tags.iter().any(|t| rule.tags.iter().any(|o| o.eq_ignore_ascii_case(t))))
         }
         OptionSet::Domains => split_rule_id(&rule.id).1 == "domain",
         _ => false,
@@ -3856,6 +3928,68 @@ mod evaluate_tests {
                 "{rel}: an ungated FactGrant row must serialize byte-for-byte unchanged now that GatedFactGrant exists"
             );
         }
+    }
+
+    /// E3.15: a saved Class Features pick is held by the sheet's own held set, so its rules reach the sheet and the
+    /// print -- not only the Class Features options (`ability_budget`).
+    #[test]
+    fn rogue_minor_magic_pick_is_held_by_the_sheet() {
+        use crate::rules_core::character_input::AbilitySelection;
+        let minor_magic = "core_rulebook:class_feature:rogue_talent_minor_magic";
+        let fixture = crate::rules_core::class_census::load_sweep_fixture().expect("census fixture");
+        let mut input = crate::rules_core::class_seeds::input_for(&fixture, "rogue", 4);
+        input.chosen.ability_selections.push(AbilitySelection {
+            subtab: "class_features".to_owned(),
+            pool: "rogue_talent".to_owned(),
+            record_key: minor_magic.to_owned(),
+            level: 2,
+            target: None,
+        });
+        let base = compute_pilot_base_chassis(&input);
+        let held = held_set(package(), &HeldSeed::from_character(&input, &base), &CharacterFacts::from_character(&input, &base));
+        assert!(held.rules.contains_key(minor_magic), "the sheet holds the saved Minor Magic pick");
+    }
+
+    /// E3.16: a saved archetype (`choice:archetype`, `archetype:<KEY>`) is held by the sheet's own held set, so the
+    /// class feature its record replaces (Two-Handed Fighter replaces Bravery) leaves the sheet and the print.
+    #[test]
+    fn held_archetype_reaches_the_sheet_held_set() {
+        use crate::rules_core::character_input::SelectedChoice;
+        let two_handed = "advanced_players_guide:class_feature:fighter_archetype_two_handed_fighter";
+        let bravery = "core_rulebook:class_feature:fighter_bravery";
+        let fixture = crate::rules_core::class_census::load_sweep_fixture().expect("census fixture");
+        let mut input = crate::rules_core::class_seeds::input_for(&fixture, "fighter", 2);
+        let base = compute_pilot_base_chassis(&input);
+        let held = held_set(package(), &HeldSeed::from_character(&input, &base), &CharacterFacts::from_character(&input, &base));
+        assert!(held.rules.contains_key(bravery), "a Fighter 2 with no archetype holds Bravery");
+        input.chosen.selected_choices.push(SelectedChoice {
+            choice_set_id: "choice:archetype".to_owned(),
+            selection_id: "archetype:Fighter Archetype ~ Two-Handed Fighter".to_owned(),
+        });
+        let base = compute_pilot_base_chassis(&input);
+        let held = held_set(package(), &HeldSeed::from_character(&input, &base), &CharacterFacts::from_character(&input, &base));
+        assert!(held.rules.contains_key(two_handed), "the sheet holds the saved Two-Handed Fighter archetype");
+        assert!(!held.rules.contains_key(bravery), "Two-Handed Fighter replaces Bravery: no Bravery line or note");
+    }
+
+    /// E3.17: a saved Misc pick (Horror Adventures' corruption optional rule) is held by the sheet's own held set, so
+    /// its rules reach the sheet and the print -- not only the Misc options and pools (`ability_budget`).
+    #[test]
+    fn misc_pick_is_held_by_the_sheet() {
+        use crate::rules_core::character_input::AbilitySelection;
+        let corruption = "horror_adventures:ability:rules_use_corruption_standard";
+        let fixture = crate::rules_core::class_census::load_sweep_fixture().expect("census fixture");
+        let mut input = crate::rules_core::class_seeds::input_for(&fixture, "fighter", 1);
+        input.chosen.ability_selections.push(AbilitySelection {
+            subtab: "misc".to_owned(),
+            pool: "optional_rules_systems".to_owned(),
+            record_key: corruption.to_owned(),
+            level: 1,
+            target: None,
+        });
+        let base = compute_pilot_base_chassis(&input);
+        let held = held_set(package(), &HeldSeed::from_character(&input, &base), &CharacterFacts::from_character(&input, &base));
+        assert!(held.rules.contains_key(corruption), "the sheet holds the saved corruption optional rule");
     }
 }
 

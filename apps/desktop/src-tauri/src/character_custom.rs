@@ -140,6 +140,13 @@ pub struct Overrides {
     /// SD-41 `decisions.md §32` (b): no container is flagged over its capacity (the screen and the
     /// print read it off the load response; the load figure stays the engine's).
     pub ignore_container_capacity: bool,
+    /// An Abilities sub-tab pick is admitted although its prerequisites are unmet (`abilities::add_ability_selection_at_root`).
+    pub abilities_without_prerequisites: bool,
+    /// An Abilities sub-tab pick is admitted although its pool has no room left.
+    pub ignore_ability_budget: bool,
+    /// SD-43 House Rule (`decisions.md §11`): the off-hand weapon's two-weapon attack row takes no
+    /// off-hand penalty (`pilot_compute::two_weapon_attack_penalties`), only the primary hand's.
+    pub ambidextrous: bool,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -163,6 +170,54 @@ pub struct CharacterCustomDto {
     /// `#[serde(default)]`: a `custom.json` saved before this field existed has every flag off.
     #[serde(default)]
     pub overrides: Overrides,
+    /// SD-43 E2.4 (`decisions.md §8`, §30 Q-2.2): the GM's own rest and recovery words; set, they
+    /// print instead of the rest table's rows on the Bio page and the Biography tab. Left out: the
+    /// table prints.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub rest_text: Option<String>,
+    /// SD-43 House Rule (`decisions.md §11`): how a level gained after the first takes its hit points.
+    /// Left out (a new character): the rules' default, the die's average rounded up, nothing stored.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub hp_method: Option<HpMethod>,
+}
+
+/// The seven level-up hit point methods (intake item 3). Level 1 always takes the full die (Q-3.1).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum HpMethod {
+    UserRolled,
+    Random,
+    RandomHalfFloor,
+    Average,
+    AverageRoundUp,
+    Maximum,
+    Percentage,
+}
+
+impl HpMethod {
+    /// The die result (before Constitution) a level gained under this method takes on a `die`.
+    /// `entry` is the player's roll (User Rolled) or percentage of the die maximum (Percentage);
+    /// `roll` rolls the die, called only by the two Random methods. Q-3.2: Average and Percentage
+    /// round down, Percentage never below 1.
+    pub fn level_up_result(self, die: u8, entry: Option<u8>, roll: impl FnOnce(u8) -> u8) -> Result<u8, String> {
+        match self {
+            HpMethod::UserRolled => match entry {
+                Some(value) if (1..=die).contains(&value) => Ok(value),
+                Some(value) => Err(format!("the rolled hit points {value} are outside the d{die}")),
+                None => Err(format!("the house rule is User Rolled: enter the d{die} result")),
+            },
+            HpMethod::Random => Ok(roll(die)),
+            HpMethod::RandomHalfFloor => Ok(roll(die).max(die / 2)),
+            HpMethod::Average => Ok(die.div_ceil(2)),
+            HpMethod::AverageRoundUp => Ok(die / 2 + 1),
+            HpMethod::Maximum => Ok(die),
+            HpMethod::Percentage => match entry {
+                Some(percent) if (1..=100).contains(&percent) => Ok(((u16::from(die) * u16::from(percent) / 100) as u8).max(1)),
+                Some(percent) => Err(format!("the percentage {percent} is outside 1 to 100")),
+                None => Err(format!("the house rule is Percentage: enter a percentage of the d{die} maximum")),
+            },
+        }
+    }
 }
 
 /// The targets a custom item's bonus may name (`decisions.md §13`). `ability:<name>` and
@@ -265,6 +320,9 @@ pub(crate) fn validate_custom(custom: &CharacterCustomDto) -> Result<(), String>
     validate_records("equipment", &custom.equipment, &mut seen)?;
     validate_records("spell", &custom.spells, &mut seen)?;
     validate_records("device", &custom.devices, &mut seen)?;
+    if custom.rest_text.as_ref().is_some_and(|text| text.chars().count() > MAX_DESCRIPTION) {
+        return Err(format!("the rest and recovery text is over {MAX_DESCRIPTION} characters"));
+    }
     Ok(())
 }
 
@@ -856,6 +914,108 @@ pub fn create_custom_item(app: tauri::AppHandle, request: CreateCustomItemReques
     create_custom_item_at_root(&root, &request)
 }
 
+/// SD-43 `decisions.md §21`: one exchange file, many custom equipment records, the game system named.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CustomItemsFileDto {
+    pub game_system: String,
+    pub items: Vec<CustomRecordDto>,
+}
+
+/// What an import did: `custom` as saved, and how many items it added and how many same-name items it edited.
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ImportedCustomItemsDto {
+    pub custom: Box<CharacterCustomDto>,
+    pub added: usize,
+    pub edited: usize,
+}
+
+/// The character's game system as an exchange file names it (`GameSystem::id`), routed the way
+/// `load_saved_character_via_envelope` routes the envelope: Pathfinder's `pf1` and the legacy
+/// values are Pathfinder.
+fn character_game_system(root: &Path) -> Result<&'static str, String> {
+    use codex::rules_core::game_system::GameSystem;
+    let envelope = codex::saved_character::local_store::peek_game_system(root).map_err(|err| err.message)?;
+    Ok(GameSystem::from_id(&envelope).unwrap_or(GameSystem::Pathfinder1e).id())
+}
+
+/// Writes the custom equipment `item_ids` names to `path` (its folder made if missing), as carried:
+/// where the item is on this character is not part of the item. Returns how many were written.
+pub(crate) fn export_custom_items_at_root(root: &Path, item_ids: &[String], path: &Path) -> Result<usize, String> {
+    let game_system = character_game_system(root)?.to_owned();
+    let custom = load_character_custom_at_root(root)?;
+    let mut items = Vec::new();
+    for id in item_ids {
+        let record = custom.equipment.iter().find(|record| &record.id == id).ok_or_else(|| format!("'{CUSTOM_ITEM_PREFIX}{id}' cannot be exported: this character does not carry it"))?;
+        items.push(CustomRecordDto { worn: false, left_behind: false, ..record.clone() });
+    }
+    if items.is_empty() {
+        return Err("pick at least one custom item to export".to_owned());
+    }
+    if let Some(parent) = path.parent() {
+        std::fs::create_dir_all(parent).map_err(|err| format!("{}: {err}", parent.display()))?;
+    }
+    let json = serde_json::to_string_pretty(&CustomItemsFileDto { game_system, items: items.clone() }).map_err(|err| format!("failed to serialize custom items: {err}"))?;
+    std::fs::write(path, json).map_err(|err| format!("{}: {err}", path.display()))?;
+    Ok(items.len())
+}
+
+/// Adds the file's items to this character's custom equipment, through the save every custom edit
+/// takes. An item whose name (trimmed, any case) this character already has edits that item, which
+/// keeps its id and where it is; any other is added carried, with a new id, and costs nothing (an
+/// exchange copies an item, it is not a purchase). A file from another game system is refused.
+pub(crate) fn import_custom_items_at_root(root: &Path, path: &Path, saved_at: &str) -> Result<ImportedCustomItemsDto, String> {
+    let text = std::fs::read_to_string(path).map_err(|err| format!("{}: {err}", path.display()))?;
+    let file: CustomItemsFileDto = serde_json::from_str(&text).map_err(|err| format!("{} is not a custom items file: {err}", path.display()))?;
+    let game_system = character_game_system(root)?;
+    if file.game_system != game_system {
+        return Err(format!("{} holds {} custom items; this is a {game_system} character, so nothing was imported", path.display(), file.game_system));
+    }
+    let mut custom = load_character_custom_at_root(root)?;
+    let (mut added, mut edited) = (0, 0);
+    for item in file.items {
+        let same_name = |record: &&mut CustomRecordDto| record.name.trim().eq_ignore_ascii_case(item.name.trim());
+        if let Some(record) = custom.equipment.iter_mut().find(same_name) {
+            *record = CustomRecordDto { id: record.id.clone(), worn: record.worn, left_behind: record.left_behind, ..item };
+            edited += 1;
+        } else {
+            custom.equipment.push(CustomRecordDto { id: uuid::Uuid::new_v4().to_string(), worn: false, left_behind: false, ..item });
+            added += 1;
+        }
+    }
+    save_character_custom_at_root(root, &custom, saved_at)?;
+    Ok(ImportedCustomItemsDto { custom: Box::new(custom), added, edited })
+}
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ExportCustomItemsRequest {
+    pub character_id: String,
+    pub item_ids: Vec<String>,
+    pub path: String,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ImportCustomItemsRequest {
+    pub character_id: String,
+    pub path: String,
+    pub saved_at: String,
+}
+
+#[tauri::command]
+pub fn export_custom_items(app: tauri::AppHandle, request: ExportCustomItemsRequest) -> Result<usize, String> {
+    let root = crate::character_hub::resolve_character_root(&app, &request.character_id)?;
+    export_custom_items_at_root(&root, &request.item_ids, Path::new(&request.path))
+}
+
+#[tauri::command]
+pub fn import_custom_items(app: tauri::AppHandle, request: ImportCustomItemsRequest) -> Result<ImportedCustomItemsDto, String> {
+    let root = crate::character_hub::resolve_character_root(&app, &request.character_id)?;
+    import_custom_items_at_root(&root, Path::new(&request.path), &request.saved_at)
+}
+
 #[derive(Debug, Clone, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct CharacterCustomRequest {
@@ -945,5 +1105,109 @@ mod tests {
             (ac, part(&before, "deflection").0 + 1, part(&before, "misc").0 - 1)
         );
         assert!(misc.1.contains("Curse"), "the part names the item: {}", misc.1);
+    }
+
+    fn seeded(case: &str) -> std::path::PathBuf {
+        let app_data = std::env::temp_dir().join(format!("codex-custom-items-exchange-{case}-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&app_data);
+        std::fs::create_dir_all(&app_data).expect("a temp dir");
+        seed_default_characters_at(&app_data, "0.0.0-test").expect("starter seeding succeeds");
+        app_data
+    }
+
+    fn item(id: &str, name: &str, description: &str) -> CustomRecordDto {
+        CustomRecordDto { id: id.to_owned(), name: name.to_owned(), description: description.to_owned(), weight_lbs: Some(2.0), worn: false, ..Default::default() }
+    }
+
+    /// Item 4: two items exported from Aldric land on Elowen as two; the same file, edited, imported
+    /// again edits them in place (same name) rather than adding a third and fourth.
+    #[test]
+    fn custom_items_exchange_exports_two_and_a_same_name_import_edits() {
+        let app_data = seeded("roundtrip");
+        let characters = app_data.join("characters");
+        let aldric = characters.join("00000000-0000-0000-0000-000000000001");
+        let elowen = characters.join("00000000-0000-0000-0000-000000000002");
+        let custom = CharacterCustomDto { equipment: vec![item("a1", "Lucky Sock", "Smells of luck."), item("a2", "Bent Key", "Opens one door."), item("a3", "Left Here", "")], ..Default::default() };
+        save_character_custom_at_root(&aldric, &custom, "2026-11-22T00:00:00Z").expect("Aldric's items save");
+
+        let file = app_data.join("Custom Items").join("aldric.json");
+        let exported = export_custom_items_at_root(&aldric, &["a1".to_owned(), "a2".to_owned()], &file).expect("export");
+        assert_eq!(exported, 2);
+        let written: CustomItemsFileDto = serde_json::from_str(&std::fs::read_to_string(&file).unwrap()).unwrap();
+        assert_eq!(written.game_system, "pathfinder-1e", "the file names its game system");
+
+        let first = import_custom_items_at_root(&elowen, &file, "2026-11-22T00:00:01Z").expect("import");
+        assert_eq!((first.added, first.edited), (2, 0));
+        let names: Vec<_> = load_character_custom_at_root(&elowen).unwrap().equipment.into_iter().map(|record| record.name).collect();
+        assert_eq!(names, ["Lucky Sock", "Bent Key"]);
+
+        let mut edited = written.clone();
+        edited.items[0].description = "Smells of more luck.".to_owned();
+        std::fs::write(&file, serde_json::to_string(&edited).unwrap()).unwrap();
+        let second = import_custom_items_at_root(&elowen, &file, "2026-11-22T00:00:02Z").expect("re-import");
+        assert_eq!((second.added, second.edited), (0, 2));
+        let after = load_character_custom_at_root(&elowen).unwrap();
+        assert_eq!(after.equipment.len(), 2, "edited, not duplicated");
+        assert_eq!(after.equipment[0].description, "Smells of more luck.");
+        assert_eq!(after, *second.custom);
+        std::fs::remove_dir_all(&app_data).ok();
+    }
+
+    /// House Rules (decisions.md §11): a new character has every rule off, and a rule set on one
+    /// character is saved beside that character only.
+    #[test]
+    fn house_rules_are_off_on_a_new_character_and_set_per_character() {
+        let app_data = seeded("house-rules");
+        let characters = app_data.join("characters");
+        let aldric = characters.join("00000000-0000-0000-0000-000000000001");
+        let elowen = characters.join("00000000-0000-0000-0000-000000000002");
+        assert_eq!(load_character_custom_at_root(&aldric).unwrap().overrides, Overrides::default(), "a new character: every flag off");
+        let on = CharacterCustomDto { overrides: Overrides { ignore_slot_limits: true, ..Default::default() }, ..Default::default() };
+        save_character_custom_at_root(&aldric, &on, "2026-11-26T00:00:00Z").expect("Aldric's rule saves");
+        assert!(load_character_custom_at_root(&aldric).unwrap().overrides.ignore_slot_limits, "A has it on");
+        assert_eq!(load_character_custom_at_root(&elowen).unwrap().overrides, Overrides::default(), "B stays off");
+        std::fs::remove_dir_all(&app_data).ok();
+    }
+
+    /// House rule HP at level-up (decisions.md §11, Q-3.2): each of the seven methods on a d10.
+    #[test]
+    fn hp_method_each_of_the_seven_on_a_d10() {
+        let never = |_: u8| -> u8 { panic!("only the Random methods roll") };
+        assert_eq!(HpMethod::UserRolled.level_up_result(10, Some(7), never), Ok(7), "User Rolled: the player's result");
+        assert_eq!(HpMethod::Random.level_up_result(10, None, |die| { assert_eq!(die, 10); 3 }), Ok(3), "Random: the roll");
+        assert_eq!(HpMethod::RandomHalfFloor.level_up_result(10, None, |_| 2), Ok(5), "Random, 50% floor: a 2 reads 5");
+        assert_eq!(HpMethod::RandomHalfFloor.level_up_result(10, None, |_| 8), Ok(8), "Random, 50% floor: an 8 stays 8");
+        assert_eq!(HpMethod::Average.level_up_result(10, None, never), Ok(5), "Average: 5.5 rounds down");
+        assert_eq!(HpMethod::AverageRoundUp.level_up_result(10, None, never), Ok(6), "Average, round up: 6");
+        assert_eq!(HpMethod::Maximum.level_up_result(10, None, never), Ok(10), "Maximum: the die");
+        assert_eq!(HpMethod::Percentage.level_up_result(10, Some(75), never), Ok(7), "Percentage: 7.5 rounds down");
+        assert_eq!(HpMethod::Percentage.level_up_result(10, Some(1), never), Ok(1), "Percentage: floor of 1");
+        for refused in [(HpMethod::UserRolled, None), (HpMethod::UserRolled, Some(0)), (HpMethod::UserRolled, Some(11)), (HpMethod::Percentage, None), (HpMethod::Percentage, Some(0)), (HpMethod::Percentage, Some(101))] {
+            assert!(refused.0.level_up_result(10, refused.1, never).is_err(), "{refused:?} is refused");
+        }
+    }
+
+    /// Random, 50% floor: whatever the die shows, a d10 never gives below 5.
+    #[test]
+    fn hp_method_random_half_floor_never_below_5_on_a_d10() {
+        for roll in 1..=10 {
+            let result = HpMethod::RandomHalfFloor.level_up_result(10, None, |_| roll).unwrap();
+            assert_eq!(result, roll.max(5), "a roll of {roll}");
+        }
+    }
+
+    /// Q-4.3: a file from another game system is refused with a message, and nothing is written.
+    #[test]
+    fn custom_items_exchange_refuses_a_starfinder_file_into_a_pathfinder_character() {
+        let app_data = seeded("cross-system");
+        let aldric = app_data.join("characters").join("00000000-0000-0000-0000-000000000001");
+        let file = app_data.join("starfinder.json");
+        let starfinder = CustomItemsFileDto { game_system: "starfinder-1e".to_owned(), items: vec![item("s1", "Laser Spoon", "")] };
+        std::fs::write(&file, serde_json::to_string(&starfinder).unwrap()).unwrap();
+        let before = load_character_custom_at_root(&aldric).unwrap();
+        let refusal = import_custom_items_at_root(&aldric, &file, "2026-11-22T00:00:00Z").expect_err("a Starfinder file is refused");
+        assert!(refusal.contains("starfinder-1e") && refusal.contains("pathfinder-1e"), "the message names both systems: {refusal}");
+        assert_eq!(load_character_custom_at_root(&aldric).unwrap(), before, "nothing was imported");
+        std::fs::remove_dir_all(&app_data).ok();
     }
 }

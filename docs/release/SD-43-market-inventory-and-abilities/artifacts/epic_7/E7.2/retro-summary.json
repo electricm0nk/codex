@@ -1,0 +1,648 @@
+{
+  "corrections": {
+    "by_corrector": {
+      "sd43-c1": 1,
+      "sd43-e0.1": 1,
+      "sd43-e0.2": 1,
+      "sd43-e0.4": 1,
+      "sd43-e1.6": 1,
+      "sd43-e1.8": 1,
+      "sd43-e1.mc": 1,
+      "sd43-e2.1": 1,
+      "sd43-e3.12": 2,
+      "sd43-e3.13": 1,
+      "sd43-e3.14": 1,
+      "sd43-e3.16": 1,
+      "sd43-e3.18": 2,
+      "sd43-e3.19": 3,
+      "sd43-e3.20": 1,
+      "sd43-e3.21": 1,
+      "sd43-e3.22": 1,
+      "sd43-e3.23": 2,
+      "sd43-e3.25": 2,
+      "sd43-e3.26": 1,
+      "sd43-e3.29": 1,
+      "sd43-e3.30": 2,
+      "sd43-e3.31": 2,
+      "sd43-e3.5": 1,
+      "sd43-e3.6": 1,
+      "sd43-e3.7": 1,
+      "sd43-e3.8": 1,
+      "sd43-e5.2": 1,
+      "sd43-e6.1": 2,
+      "sd43-e6.4": 1,
+      "sd43-lead": 9,
+      "sd43-sheet": 1
+    },
+    "by_subject": {
+      "E0.1 abilities-census data_gap_list": 1,
+      "E0.1 census": 1,
+      "E0.1 census + E3.12 card": 1,
+      "E1.8 receipt / MarketDialog.tsx rowOfCopy": 1,
+      "E1.8 receipt/test": 1,
+      "E3.12 offer_probe / E3.18 card": 1,
+      "E3.20 card (kanban row + epic-breakdown section, from E3.13 receipt)": 1,
+      "E3.21 self_key_probe.py population (E3.23 card text)": 1,
+      "E3.25 lead RED (progress.md dispatch log)": 1,
+      "E3.31 kanban row / epic-breakdown (multi-tag offer count)": 1,
+      "E3.33 kanban row (site count)": 1,
+      "E3.6 card FILES YOU OWN": 1,
+      "E3.7 brief (archetype_resolver.rs doc: selection_id = bare corpus KEY)": 1,
+      "E3.MC census / E3.29 card row": 1,
+      "SD-43 dispatch prefix (E3.25)": 1,
+      "SD-43 dispatch prefix (THE ORACLE rule)": 3,
+      "SD-43 epic-breakdown E2.1 FILES YOU OWN": 1,
+      "SD-43 intake item 12 / epic-breakdown E1.5": 1,
+      "artifacts/epic_3/E3.18/feat_side.patch (r9 hub hunk)": 1,
+      "decisions.md \u00a711 / E6.4 card": 1,
+      "decisions.md \u00a77 / \u00a730 Q-1.2": 1,
+      "dispatch prefix (E3.30 r15)": 1,
+      "dispatch-prefix": 1,
+      "epic-breakdown.md E1.6 / decisions.md \u00a710": 1,
+      "epic-breakdown.md E3.16 objective": 1,
+      "epic-breakdown.md E3.5 card (failing-test anchor)": 1,
+      "epic-breakdown.md E5.2 FILES YOU OWN": 1,
+      "kanban E3.19 row / E3.12 receipt": 1,
+      "kanban.md E3.30 row": 1,
+      "lead": 1,
+      "lead (E3.22 dispatch prefix)": 1,
+      "lead dispatch / epic-breakdown E6.1 FILES YOU OWN": 1,
+      "lead pre-dispatch RED (progress.md Dispatch log, E3.26)": 1,
+      "progress.md E0.2 dispatch-log RED note": 1,
+      "sd43 dispatch prefix (oracle resolution)": 1,
+      "sd43 epic-breakdown E3.11 acceptance": 1,
+      "sd43 kanban E3.21 Depends cell": 1,
+      "sd43 kanban E3.MC Depends column": 1,
+      "sd43 workflow script RED gate": 1,
+      "sd43-c1-receipt": 1,
+      "sd43-dispatch-prefix": 1,
+      "sd43-e3.19": 1,
+      "sd43-lead": 1,
+      "sd43-lead-dispatch": 1,
+      "sd43-workflow-instruction-2.4": 1,
+      "sd43-workflow-redPrompt": 1,
+      "sd43-workflow-verify-screen-predicate": 1
+    },
+    "by_verification_method": {
+      "C1_cycle_receipt.md Tree and base; git worktree list showed .claude/worktrees/wf_5a8c1aee-909-2": 1,
+      "E0.4 app run: sets-S0.json vs sets-S1.json (Backpack sale) and sets-S1.json vs sets-S2.json + input-S1/S2 (Sack sale removed ordinal 1, clicked ordinal 2) under artifacts/epic_0/gear-repro/stored-rows/": 1,
+      "E3.12 receipt Discovered row (measured then reverted, before ninja.json was written); 55 M + 2 D (arcanist.json, ninja.json) + 2 ?? today": 1,
+      "abilities_census.py re-run: class_feature_pools.no_abilitycategory_in_pathfinder_data == []": 1,
+      "bash scripts/fetch-pcgen-oracle.sh --print-env -> 'fetch-pcgen-oracle.sh: unknown argument: --print-env'": 2,
+      "bash scripts/fetch-pcgen-oracle.sh --print-env -> 'unknown argument'; sed -n 18,31p scripts/fetch-pcgen-oracle.sh (usage)": 1,
+      "bash scripts/fetch-pcgen-oracle.sh --print-env -> 'unknown argument: --print-env'": 1,
+      "bash scripts/fetch-pcgen-oracle.sh --print-env -> 'unknown argument: --print-env'; --check -> 'pcgen-oracle: OK 7f818006e3...'": 1,
+      "bash scripts/fetch-pcgen-oracle.sh --print-env -> 'unknown argument: --print-env'; git -C $PCGEN_REPO_DIR rev-parse HEAD after --check --quiet = PCGEN_ORACLE_SHA": 1,
+      "bash scripts/fetch-pcgen-oracle.sh --print-env -> 'unknown argument: --print-env'; header usage lines 18-31 list --dest/--force/--check/--quiet only": 1,
+      "bash scripts/fetch-pcgen-oracle.sh --print-env -> 'unknown argument: --print-env'; usage block lines 3-32 lists --dest/--force/--check/--quiet only": 1,
+      "bash scripts/fetch-pcgen-oracle.sh --print-env -> unknown argument; source <(bash scripts/fetch-pcgen-oracle.sh --check --quiet) exports PCGEN_REPO_DIR at 7f818006e3": 1,
+      "bash scripts/fetch-pcgen-oracle.sh --print-env; bash scripts/fetch-pcgen-oracle.sh --check": 1,
+      "cargo run --locked -p codex-ingest --bin gen_class_feature_grants && git status --porcelain data/class_feature_grants | awk '{print $1}' | sort | uniq -c; and the new test's 'drifts 80 of 264 files'": 1,
+      "cargo test --lib ability_prereqs_silent_kill (first run panicked: pools {warpriest_blessing, warpriest_channel_energy, warpriest_focus_weapon_choice, warpriest_unarmed_strike}); abilities-census.json pools['Warpriest Bonus Feat'].abilitycategory.displaylocation == Feats": 1,
+      "cargo test --locked --lib held_archetype_reaches_the_sheet_held_set (failed at the no-Bravery assertion after the seed change alone; debug print showed via:None holder_class fighter from seed.class_features)": 1,
+      "cargo test --locked -j 8 --lib ability_budget_class_features_census_every_class_granted_choice_site -- --nocapture --test-threads=8 on CARD_BASE 2ff4c6646f": 1,
+      "cargo test --locked -j 8 --lib member_typed -- --test-threads=8 on pre-change engine": 1,
+      "cargo test abilities_archetype (pre-fix panic: must have at least two colon-segments to round-trip through the fixture grammar)": 1,
+      "cd apps/desktop/src-tauri && cargo test --locked --test market_counts market_counts -- --nocapture -> 1 passed": 1,
+      "cd apps/desktop/src-tauri && cargo test --locked -j 8 --no-fail-fast -- --test-threads=8 -> character_hub.rs:13173 panicked; ProgressionLevelDto character_level 5 unspent feats 1": 1,
+      "census dump on CARD_BASE 4548507f99 (TMPSITE rows, 349 unreachable): no row with index 18": 1,
+      "diff of sorted '|' rows, artifacts/epic_3/E3.30/census_table.md vs artifacts/epic_3/E3.31/census_table.md: converter grant-chain row (1, E3.33) gone, abilitypool reachable 714 -> 715": 1,
+      "focused test ability_budget_class_features_a_base_category_abilityselection_is_a_parameter_pick passes on the pre-change engine (1 passed, 185.78s) and fails when parameter_offer refuses base-category offers (panicked at ability_budget.rs:1659, no row ...impaling_critical_choice.granted)": 1,
+      "gen_workflow.py StopIteration in the sheet-lane topo sort": 1,
+      "git diff --stat origin/tranche-43 -- src (empty); cargo test --bin codex-desktop abilities:: 4 passed": 1,
+      "git log -S E3.33 kanban.md -> 82d2b3292b 2026-11-28; gen_workflow.py cards=84": 1,
+      "git show origin/tranche-43:docs/release/SD-43-market-inventory-and-abilities/kanban.md | grep -c 'must be complete before E3.MC' = 3": 1,
+      "grep -c 'closure check' artifacts/cycle_0/C1_cycle_receipt.md -> 0": 1,
+      "grep -rl '\"label\":\"Standard Bloodline\"' data/sheet_rules (2 records); mutation: restoring first-by-id dedupe fails the E3.20 test at expect('Standard Bloodline is the sorcerer's option')": 1,
+      "grep -rn -i 'two_weapon\\|off_hand' src/rules_core/pilot_compute/combat.rs src/rules_core/pilot_compute_corpus.rs -> no penalty term; damage_total.rs:1117 states no input records a hand": 1,
+      "journal wf_852c65b4-4d7 red:E3.28 exitCode 0, failingLine quotes the domain_count rows": 1,
+      "ls apps/desktop/src/campaign apps/desktop/src/boundary/campaignFolder": 1,
+      "ls apps/desktop/src/characterHub/sheetLayout.ts apps/desktop/src/characterHub/sheetLayout.test.ts": 1,
+      "ls apps/desktop/src/feedback; git grep -n '<BugReportComposer' -- apps/desktop/src": 1,
+      "python3 -I artifacts/epic_0/abilities_census.py --check (exit 0) then json data_gap_list; grep -n Opposition School Choice uc_abilitycategories.lst; grep VikingBonusFeatChoice in $PCGEN_CORPUS_ROOT": 1,
+      "python3 -I docs/release/SD-43-market-inventory-and-abilities/artifacts/epic_3/E3.23/remaining_self_key_hits.py; python3 -I .../E3.23/self_rule_count.py 7082bd4189 7082bd4189": 1,
+      "python3 -I docs/release/SD-43-market-inventory-and-abilities/artifacts/epic_3/E3.23/row_key_misses.py; echo exit=$? -> exit=0": 1,
+      "python3 -I docs/release/SD-43-market-inventory-and-abilities/artifacts/epic_3/E3.8/figures.py (plus an awk count over the same .lst files: 703)": 1,
+      "python3 docs/release/SD-43-market-inventory-and-abilities/artifacts/epic_3/E3.31/multi_tag_offers.py (56, 19) and a per-file jq select over data/sheet_rules/*/*/*.json counted with awk (56, 19)": 1,
+      "python3 predicate comparison over CARDS: old 38 ids incl E0.1,E0.2; new 32 excl both": 1,
+      "run 6 RED: 1 passed; 0 failed; 1493 filtered out": 1,
+      "run 7 E3.11 RED: running 0 tests, 0 passed; 0 failed; 1494 filtered out": 1,
+      "run-desktop E1.MC images 03-market-gear-list.png (both '\u2014' on the Gear list) vs 04-market-weapons.png (Longsword 7.5 gp, Chain Shirt \u2014) vs 05-market-armor.png (both priced)": 1,
+      "run-desktop screenshot E1.8/01-before-fix-dash.png vs 05-sell-value-standard.png": 1,
+      "sd43-diag bisect 953e456b85 vs b07ab78df7: first non-black at 232s vs 228s": 1,
+      "sed -n 113,124p src/campaign/mod.rs (fields: schemaVersion,name,ruleSetId,ruleSetLabel,description,members,createdAt,updatedAt)": 1,
+      "sed -n 5667,5672p apps/desktop/src-tauri/src/character_hub.rs; grep -n 'priceMode,' apps/desktop/src/characterHub/CharacterSheet.tsx": 1
+    },
+    "caught_before": {
+      "implementation": 1
+    },
+    "recent": [
+      {
+        "actor": "sd43-e6.4",
+        "id": "1795709526226-sd43-e6.4-17cd16",
+        "summary": "decisions.md \u00a711 / E6.4 card claimed Ambidextrous removes the off-hand penalty in the engine's existing two-weapon attack rows; actual rules_core had no two-weapon attack penalty anywhere; E6.4 added pilot_compute::two_weapon_attack_penalties (CRB Table 8-7) and the off-hand row in the load",
+        "ts": "2026-11-26T16:12:06Z"
+      },
+      {
+        "actor": "sd43-e3.26",
+        "id": "1795736835208-sd43-e3.26-97fd2a",
+        "summary": "lead pre-dispatch RED (progress.md Dispatch log, E3.26) claimed census command exits 1 on the pre-change tree; actual census exits 0 (test result: ok. 1 passed; 0 failed, 1238.15s): its 11 parameter_choose rows (sum 225) print with card E3.26 because E3.26 is in UNREACHABLE_CARDS; the test fails only once that entry leaves the table",
+        "ts": "2026-11-26T23:47:15Z"
+      },
+      {
+        "actor": "sd43-lead",
+        "id": "1795774468910-sd43-lead-2f6c49",
+        "summary": "sd43-workflow-redPrompt claimed the card's acceptance command exit code is its RED; actual the E3.MC census exits 0 while printing E3.28's 42 unreachable rows",
+        "ts": "2026-11-27T10:14:28Z"
+      },
+      {
+        "actor": "sd43-sheet",
+        "id": "1795791601324-sd43-sheet-b2dd44",
+        "summary": "sd43-dispatch-prefix claimed oracle resolves via: source <(bash scripts/fetch-pcgen-oracle.sh --print-env); actual fetch-pcgen-oracle.sh has no --print-env flag (unknown argument); --check prints the export lines",
+        "ts": "2026-11-27T15:00:01Z"
+      },
+      {
+        "actor": "sd43-e3.29",
+        "id": "1795792950633-sd43-e3.29-f7ad6f",
+        "summary": "E3.MC census / E3.29 card row claimed 19 CHOOSE:ABILITYSELECTION sites of PCGen's base categories (FEAT 9, Internal 8, Special Ability 2) convert to no Class Features pool; actual all 19 converted rules carry their own offer (offers.id == id), which E3.26's parameter_offer already turns into a <slug>_choice Class Features pool; the census routed only parameter_choose/add_token through the parameter path",
+        "ts": "2026-11-27T15:22:30Z"
+      },
+      {
+        "actor": "sd43-e3.30",
+        "id": "1795805771303-sd43-e3.30-e34656",
+        "summary": "recurring prefix error: --print-env",
+        "ts": "2026-11-27T18:56:11Z"
+      },
+      {
+        "actor": "sd43-e3.30",
+        "id": "1795805771441-sd43-e3.30-495e45",
+        "summary": "stale example in the E3.30 card text",
+        "ts": "2026-11-27T18:56:11Z"
+      },
+      {
+        "actor": "sd43-e3.31",
+        "id": "1795853427034-sd43-e3.31-417fb3",
+        "summary": "E3.31 kanban row / epic-breakdown (multi-tag offer count) claimed 55 converted offers carry 2+ tags (19 distinct lists); actual 56 converted offers carry 2+ tags (19 distinct lists)",
+        "ts": "2026-11-28T08:10:27Z"
+      },
+      {
+        "actor": "sd43-e3.31",
+        "id": "1795853427344-sd43-e3.31-259d69",
+        "summary": "E3.33 kanban row (site count) claimed 42 sites (converter 7); actual 41 sites (converter 6) after E3.31: Haunted Implement ~ Trickster Spirit is reachable once the haunt collector offer selects either tag",
+        "ts": "2026-11-28T08:10:27Z"
+      },
+      {
+        "actor": "sd43-lead",
+        "id": "1795969928522-sd43-lead-fa704c",
+        "summary": "sd43-lead claimed workflow script current for runs 18-20 (82 cards); actual kanban had 84 cards since 82d2b3292b; E3.33/E3.34 unseen until E7.2 declined",
+        "ts": "2026-11-29T16:32:08Z"
+      }
+    ],
+    "repeat_subjects": [
+      {
+        "count": 3,
+        "subject": "SD-43 dispatch prefix (THE ORACLE rule)"
+      }
+    ],
+    "total": 49,
+    "with_blast_radius": 6
+  },
+  "deferrals": {
+    "open": 6,
+    "open_items": [
+      {
+        "actor": "sd43-e3.13",
+        "id": "1795523408005-sd43-e3.13-98e7f5",
+        "reason": "observed on screen in E3.13's look; a different pool (E3.4 abilitypool) and ability_prereqs verdict, outside E3.13's DoD",
+        "revisit": "before E3.MC",
+        "ts": "2026-11-24T12:30:08Z",
+        "what": "Bloodline (kind) pool reads 0 of 1 remaining on a Sorcerer with a held bloodline; Standard Bloodline struck 'requires Bloodline'"
+      },
+      {
+        "actor": "sd43-e3.26",
+        "id": "1795741831229-sd43-e3.26-acbb7c",
+        "reason": "both causes are E3.30's by the census's own UNREACHABLE_CARDS table (E3.30: census seeding corrected, then proves it); E3.26's own cause 'parameter_choose: no Class Features pool' is at 0 and its entry left the table",
+        "revisit": "E3.30",
+        "ts": "2026-11-27T01:10:31Z",
+        "what": "74 of E3.26's 225 parameter_choose sites: the Class Features parameter pool exists, but the census cannot seed a class holding the record (no class of the granting record to seed 73; pool not granted to its class at 20 holding the granting record 1)"
+      },
+      {
+        "actor": "sd43-e3.27",
+        "id": "1795772212296-sd43-e3.27-5efcfe",
+        "reason": "the census seeds from the record's owner; E3.30 owns census seeding",
+        "revisit": null,
+        "ts": "2026-11-27T09:36:52Z",
+        "what": "1 add_token site (an ADD:SPELLCASTER list now a parameter pick) the census cannot seed a class for routes to E3.30's existing cause 'no class of the granting record to seed'"
+      },
+      {
+        "actor": "sd43-e3.28",
+        "id": "1795788000233-sd43-e3.28-f227b1",
+        "reason": "the domain pool now exists for every domain count (granted_pool); proving these sites needs the census's seeding, the cause E3.30 already owns",
+        "revisit": null,
+        "ts": "2026-11-27T14:00:00Z",
+        "what": "39 domain_count choice sites the census cannot seed (38 no class or archetype from the record's owner: Forbidden Rites Domain x33, Varisian Pilgrim subdomains x5; 1 pool not granted at 20 without its archetype, Paladin by elimination)"
+      },
+      {
+        "actor": "sd43-e3.29",
+        "id": "1795795384194-sd43-e3.29-8f28f8",
+        "reason": "the sites now have their parameter pool; the census cannot seed a holder class from their owner, which is E3.30's scope",
+        "revisit": null,
+        "ts": "2026-11-27T16:03:04Z",
+        "what": "3 of E3.29's 19 base-category abilityselection sites routed to E3.30's 'no class of the granting record to seed' cause"
+      },
+      {
+        "actor": "sd43-e3.30",
+        "id": "1795839146453-sd43-e3.30-462e96",
+        "reason": "the causes are in the converted data (PI redaction of identifiers, unconverted grantors) or engine gate defects, not the census seeding E3.30 owns",
+        "revisit": "E3.33 and E3.34 complete before E7.2 (G-CL)",
+        "ts": "2026-11-28T04:12:26Z",
+        "what": "48 census sites E3.30 diagnosed but did not close: PI redaction 35 + converter grant chain 7 (E3.33, 42 sites), engine gate 6 (E3.34)"
+      }
+    ],
+    "recent": [
+      {
+        "actor": "sd43-e3.13",
+        "id": "1795523408005-sd43-e3.13-98e7f5",
+        "summary": "deferred Bloodline (kind) pool reads 0 of 1 remaining on a Sorcerer with a held bloodline; Standard Bloodline struck 'requires Bloodline': observed on screen in E3.13's look; a different pool (E3.4 abilitypool) and ability_prereqs verdict, outside E3.13's DoD",
+        "ts": "2026-11-24T12:30:08Z"
+      },
+      {
+        "actor": "sd43-e3.26",
+        "id": "1795741831229-sd43-e3.26-acbb7c",
+        "summary": "deferred 74 of E3.26's 225 parameter_choose sites: the Class Features parameter pool exists, but the census cannot seed a class holding the record (no class of the granting record to seed 73; pool not granted to its class at 20 holding the granting record 1): both causes are E3.30's by the census's own UNREACHABLE_CARDS table (E3.30: census seeding corrected, then proves it); E3.26's own cause 'parameter_choose: no Class Features pool' is at 0 and its entry left the table",
+        "ts": "2026-11-27T01:10:31Z"
+      },
+      {
+        "actor": "sd43-e3.27",
+        "id": "1795772212296-sd43-e3.27-5efcfe",
+        "summary": "deferred 1 add_token site (an ADD:SPELLCASTER list now a parameter pick) the census cannot seed a class for routes to E3.30's existing cause 'no class of the granting record to seed': the census seeds from the record's owner; E3.30 owns census seeding",
+        "ts": "2026-11-27T09:36:52Z"
+      },
+      {
+        "actor": "sd43-e3.28",
+        "id": "1795788000233-sd43-e3.28-f227b1",
+        "summary": "E3.28 routes 39 domain_count sites to E3.30's existing seeding causes",
+        "ts": "2026-11-27T14:00:00Z"
+      },
+      {
+        "actor": "sd43-e3.29",
+        "id": "1795795384194-sd43-e3.29-8f28f8",
+        "summary": "deferred 3 of E3.29's 19 base-category abilityselection sites routed to E3.30's 'no class of the granting record to seed' cause: the sites now have their parameter pool; the census cannot seed a holder class from their owner, which is E3.30's scope",
+        "ts": "2026-11-27T16:03:04Z"
+      },
+      {
+        "actor": "sd43-e3.30",
+        "id": "1795839146453-sd43-e3.30-462e96",
+        "summary": "E3.30 hands 48 sites to discovered cards E3.33/E3.34",
+        "ts": "2026-11-28T04:12:26Z"
+      }
+    ],
+    "resolved": 0,
+    "total": 6
+  },
+  "events": {
+    "by_actor": {
+      "sd43-c1": 2,
+      "sd43-c2": 1,
+      "sd43-campaign": 2,
+      "sd43-diag": 1,
+      "sd43-e0.1": 1,
+      "sd43-e0.2": 1,
+      "sd43-e0.4": 1,
+      "sd43-e1.1": 2,
+      "sd43-e1.10": 2,
+      "sd43-e1.11": 1,
+      "sd43-e1.12": 2,
+      "sd43-e1.15": 3,
+      "sd43-e1.2": 2,
+      "sd43-e1.4": 1,
+      "sd43-e1.6": 3,
+      "sd43-e1.7": 1,
+      "sd43-e1.8": 1,
+      "sd43-e1.mc": 3,
+      "sd43-e2.1": 2,
+      "sd43-e2.3": 2,
+      "sd43-e2.4": 1,
+      "sd43-e2.mc": 2,
+      "sd43-e3.1": 1,
+      "sd43-e3.10": 1,
+      "sd43-e3.11": 2,
+      "sd43-e3.12": 4,
+      "sd43-e3.13": 3,
+      "sd43-e3.14": 1,
+      "sd43-e3.16": 2,
+      "sd43-e3.17": 1,
+      "sd43-e3.18": 5,
+      "sd43-e3.19": 5,
+      "sd43-e3.2": 1,
+      "sd43-e3.20": 2,
+      "sd43-e3.21": 1,
+      "sd43-e3.22": 5,
+      "sd43-e3.23": 2,
+      "sd43-e3.25": 3,
+      "sd43-e3.26": 4,
+      "sd43-e3.27": 4,
+      "sd43-e3.28": 2,
+      "sd43-e3.29": 3,
+      "sd43-e3.3": 1,
+      "sd43-e3.30": 4,
+      "sd43-e3.31": 3,
+      "sd43-e3.4": 2,
+      "sd43-e3.5": 3,
+      "sd43-e3.6": 3,
+      "sd43-e3.7": 3,
+      "sd43-e3.8": 4,
+      "sd43-e3.9": 1,
+      "sd43-e3.mc": 3,
+      "sd43-e4.1": 1,
+      "sd43-e5.1": 1,
+      "sd43-e5.2": 2,
+      "sd43-e5.4": 1,
+      "sd43-e6.1": 3,
+      "sd43-e6.2": 1,
+      "sd43-e6.3": 1,
+      "sd43-e6.4": 3,
+      "sd43-e6.5": 1,
+      "sd43-e7.1": 4,
+      "sd43-gear": 2,
+      "sd43-lead": 10,
+      "sd43-market": 2,
+      "sd43-settings": 1,
+      "sd43-sheet": 44
+    },
+    "by_origin": {
+      "agent": 131,
+      "derived": 62
+    },
+    "by_type": {
+      "correction": 49,
+      "deferral": 6,
+      "incident": 65,
+      "near_miss": 1,
+      "rework": 10,
+      "verification": 62
+    },
+    "total": 193
+  },
+  "generated_at": "2026-11-29T17:15:41Z",
+  "generated_by": "scripts/retro.py summary",
+  "git_join": {
+    "authors": 1,
+    "available": true,
+    "commits": 336,
+    "events_per_commit": 0.5744,
+    "top_authors": [
+      [
+        "Todd Hintzmann",
+        336
+      ]
+    ]
+  },
+  "incidents": {
+    "by_recurrence_key": {
+      "E1.6 live look: first two Sell clicks after a fresh launch opened no window while Customize opened; after a Vite hot reload every Sell click worked; cause not established": 1,
+      "census-artifact-stale": 1,
+      "count-pin-fence-exit": 1,
+      "debug-build-held-set-cost": 1,
+      "dod-clause-without-owner-card": 2,
+      "fence-exit": 3,
+      "fence-exit-boundary-type": 3,
+      "fence-exit-module-registration": 1,
+      "fence-exit-ui-smoke-spec": 3,
+      "files-you-own-not-closed": 24,
+      "gear-sell-first-click-no-window": 2,
+      "graphify-ast-only-loss": 1,
+      "grep-shim-ugrep": 1,
+      "hub-scope-needed": 1,
+      "pi-field-unscreened": 1,
+      "pick-not-held": 1,
+      "pkill-f-self-match": 1,
+      "presence-gate-hid-wrong-member-set": 1,
+      "run-desktop-black-webview": 2,
+      "run-desktop-list-cached-until-relaunch": 1,
+      "save-pdf-main-thread-spin": 1,
+      "screen-card-skipped-look": 1,
+      "sheet-rules-html-entity-residue": 1,
+      "spec-json-stale-marker": 1,
+      "spec-row-stale-after-ui-move": 2,
+      "stale-mtime-restore": 1,
+      "stale-smoke-marker": 1,
+      "ui-smoke-debug-build-too-slow": 1,
+      "ui-smoke-parallel-instances-false-reds": 1,
+      "verify-stage-red": 1,
+      "wrong-base-worktree": 1,
+      "wrong-tree-command": 1
+    },
+    "recent": [
+      {
+        "actor": "sd43-e6.4",
+        "id": "1795709526369-sd43-e6.4-9bb6a8",
+        "summary": "E6.4 FILES YOU OWN (rules_core two-weapon path, character_custom.rs) not closed: also wrote character_hub.rs (hub, held), print/blocks/extras.rs, customModel.ts(+test), houseRulesModel.ts(+test) (detected by git status --porcelain vs card FILES YOU OWN)",
+        "ts": "2026-11-26T16:12:06Z"
+      },
+      {
+        "actor": "sd43-e3.26",
+        "id": "1795741845470-sd43-e3.26-66accd",
+        "summary": "E3.26 wrote 7 files beyond the lead's second-call-site grep (abilities.rs, ability_budget.rs): src/rules_core/sheet_rule.rs (facts read the target), sheet_rule_catalog.rs (option_set_words pub(crate)), apps/desktop/src-tauri/src/character_ledger.rs (selected_ids held id), apps/desktop/src/boundary/abilities.ts (DTO), characterHub/AbilitySubTab.tsx + abilitySubTabModel.ts (+ .test.ts) (the value input and the held label); none is a hub file (detected by the card's own closure check: git grep of selected_ids / format!(pool:record_key) / AbilityOptionDto / onAdd callers)",
+        "ts": "2026-11-27T01:10:45Z"
+      },
+      {
+        "actor": "sd43-e3.27",
+        "id": "1795755350664-sd43-e3.27-2505ca",
+        "summary": "E3.27's fix is in the converter (crates/codex-ingest/src/pcgen_import/sheet_rule/convert.rs ADD arm) and the regenerated data/sheet_rules package (38 rule files + _pool_members.json), outside the lead's second-call-site grep (only src/rules_core/ability_budget.rs) (detected by reading the converted rules of the 30 add_token sites: ADD:ABILITY|<category>|<nature>|<name> was converted as count=<category>, pool=<nature> (offers Rules{pool:normal}))",
+        "ts": "2026-11-27T04:55:50Z"
+      },
+      {
+        "actor": "sd43-e3.27",
+        "id": "1795755350802-sd43-e3.27-79bf26",
+        "summary": "sheet_rule_convert --system starfinder-1e --check exits 1 (verdict=FAIL problems=1: missing on disk: _pool_members.json) on the sheet lane tree; pre-existing since E3.14 5f42b51cd7 wrote _pool_members.json for Pathfinder only (detected by cargo run --locked -p codex-ingest --bin sheet_rule_convert -- --system starfinder-1e --check)",
+        "ts": "2026-11-27T04:55:50Z"
+      },
+      {
+        "actor": "sd43-e3.28",
+        "id": "1795788000363-sd43-e3.28-3f87f5",
+        "summary": "E3.28 FILES YOU OWN missed the desktop abilities.rs consumer",
+        "ts": "2026-11-27T14:00:00Z"
+      },
+      {
+        "actor": "sd43-e3.29",
+        "id": "1795815355630-sd43-e3.29-39d737",
+        "summary": "E3.29 r16 fence exit: the regeneration moved the pinned degraded-record count 424 -> 422 (Blood God Disciple and Plant Master no longer FORMULA:malformed), so crates/codex-ingest/src/pcgen_import/sheet_rule/mod.rs:1993 (outside the granted convert.rs + regen scope) was updated to 422 (detected by jq '[.entries[]|select((.degradations//[])|length>0)]|length' data/sheet_rules/_tokens.json -> 424 at HEAD, 422 after --write; python doc-comment command -> 422)",
+        "ts": "2026-11-27T21:35:55Z"
+      },
+      {
+        "actor": "sd43-e7.1",
+        "id": "1795934865891-sd43-e7.1-552c14",
+        "summary": "ui-smoke on the default debug build (opt-level 0) hung the app on the Abilities sub-tabs (webview and backend pegged, 'Loading' never cleared, later rows stalled with no probe report) and cost about 9 hours of reruns before the cause was isolated; the same rows pass in minutes with CARGO_PROFILE_DEV_OPT_LEVEL=2 (detected by run.mjs reds: 'Loading' still present; ps showed codex-desktop at 98 percent CPU; E3.4 receipt names the same debug-build cost)",
+        "ts": "2026-11-29T06:47:45Z"
+      },
+      {
+        "actor": "sd43-e7.1",
+        "id": "1795934866045-sd43-e7.1-a2bcaf",
+        "summary": "four parallel ui-smoke instances made every post-click wait too short (Sell, Buy, Load): 60 plus false reds, and chunked runs broke rows that consume an earlier row's purchases (no setup link) (detected by the same row passed alone and failed in a chunk; sheet-market-sell sold with 5 s wait)",
+        "ts": "2026-11-29T06:47:46Z"
+      },
+      {
+        "actor": "sd43-e7.1",
+        "id": "1795934866180-sd43-e7.1-971c9a",
+        "summary": "spec rows referencing text and controls changed by E1-E6 (landing marker, Feats tab, Print, Custom flags, gear list text, Market sell/buy text, create Add level) were stale: about 70 reds on the first full run, none caught at the cards that moved the UI (detected by first full ui-smoke run on tranche-43)",
+        "ts": "2026-11-29T06:47:46Z"
+      },
+      {
+        "actor": "sd43-e7.1",
+        "id": "1795954784855-sd43-e7.1-651f96",
+        "summary": "After any real Save PDF the codex-desktop main thread stays at ~100% CPU for minutes (>3 min seen); the next native dialog maps/closes 15-45 s late, so harness 10 s/3 s windows failed three print rows. Cancel of the dialog and the idle app stay at 0%. Not the opener (TMP_NO_OPEN run still spun, no zombie). Root cause not found (no stack tools: perf blocked, ptrace_scope 1, no gdb). (detected by top -b -n1 -p <pid> after sheet-print-sections-first-time vs sheet-print-dialog-opens baseline (0.0))",
+        "ts": "2026-11-29T12:19:44Z"
+      }
+    ],
+    "recurring": [
+      {
+        "count": 24,
+        "recurrence_key": "files-you-own-not-closed"
+      },
+      {
+        "count": 3,
+        "recurrence_key": "fence-exit-ui-smoke-spec"
+      },
+      {
+        "count": 3,
+        "recurrence_key": "fence-exit-boundary-type"
+      },
+      {
+        "count": 3,
+        "recurrence_key": "fence-exit"
+      },
+      {
+        "count": 2,
+        "recurrence_key": "spec-row-stale-after-ui-move"
+      },
+      {
+        "count": 2,
+        "recurrence_key": "gear-sell-first-click-no-window"
+      },
+      {
+        "count": 2,
+        "recurrence_key": "dod-clause-without-owner-card"
+      },
+      {
+        "count": 2,
+        "recurrence_key": "run-desktop-black-webview"
+      }
+    ],
+    "silent": 0,
+    "time_lost_minutes": 883,
+    "total": 65
+  },
+  "log": {
+    "invalid_lines": 0,
+    "path": "/home/ubuntu/workspace/repos/codex/.worktrees/sd43-main/docs/retro/events",
+    "problems": [],
+    "shards": 67
+  },
+  "near_misses": {
+    "by_caught_by": {
+      "reading the push output ('Could not apply 711827736d') and git status showing UU kanban.md/progress.md": 1
+    },
+    "escaped": 0,
+    "recent": [
+      {
+        "actor": "sd43-e1.mc",
+        "id": "1795414166985-sd43-e1.mc-b6d88e",
+        "summary": "\u00a75 push one-liner 'git rebase \u2026 | tail -1 && git push' hid a rebase conflict (pipeline exit = tail's 0) and pushed HEAD mid-rebase (only the first, clean commit); the conflicted receipt commit was resolved and pushed after",
+        "ts": "2026-11-23T06:09:26Z"
+      }
+    ],
+    "total": 1
+  },
+  "rework": {
+    "by_cause": {
+      "FILES YOU OWN named only GearScreen/SellDialog; the defect was a sync Tauri command in character_hub.rs (HUB)": 1,
+      "closure list grepped BASE_HEADINGS/golden headings but not the section block-id lists": 1,
+      "first cut (F3c4b-only push) covered only CATEGORY-less records (2486->2446); second (r.key == r.id in F3b2) missed the beastiary->bestiary id alias (->640) and, joined to F3c4b's claim list, made 1 pair newly ambiguous (dhampir Negative Energy Affinity); final: a separate last-indexed pass under the F3b2 rule": 1,
+      "full desktop run: pcg_import_parity_desktop_pf_rogue and override_a_market_weapon..._owes_the_penalty read a weapon's own row as its single attack (PCGen TOTALHIT)": 1,
+      "login expired mid-run (run 15); uncommitted work in the lane tree": 1,
+      "on-screen look: a mangled GTK path hit the copy path's error branch and exposed the read_dir-error-as-empty shape": 1,
+      "predicate checked evidence not tied to the site's ADD kind": 1,
+      "r2 row said 'one pass, nothing to fix' as its headline; lead verify failed it": 1,
+      "the screen showed 'Armor Training_ALL': the archetype tables spell a whole feature as <Feature>_ALL, which neither the words nor the clash check read": 1,
+      "the two new sheet rows (favored_class.hit_points / .skill_ranks) were not in the test's appended-row partition; the targeted abilities_ run did not exercise it": 1
+    },
+    "recent": [
+      {
+        "actor": "sd43-e6.1",
+        "id": "1795375830386-sd43-e6.1-43e4fe",
+        "summary": "redid relocate_campaign_folder_at: unreadable target treated as empty (read_dir error => not non-empty); fixed to refuse, test added (0o300 dir), mutation-checked: on-screen look: a mangled GTK path hit the copy path's error branch and exposed the read_dir-error-as-empty shape",
+        "ts": "2026-11-22T19:30:30Z"
+      },
+      {
+        "actor": "sd43-e1.2",
+        "id": "1795383794019-sd43-e1.2-5d47bc",
+        "summary": "redid E1.2 receipt Looked-at row rewritten: each PNG path and what it shows, checked clause by clause against the acceptance: r2 row said 'one pass, nothing to fix' as its headline; lead verify failed it",
+        "ts": "2026-11-22T21:43:14Z"
+      },
+      {
+        "actor": "sd43-e3.7",
+        "id": "1795462003844-sd43-e3.7-ebf6cc",
+        "summary": "redid E3.7 replaced-feature matcher (same_feature/feature_words) reworked after the first look: the screen showed 'Armor Training_ALL': the archetype tables spell a whole feature as <Feature>_ALL, which neither the words nor the clash check read",
+        "ts": "2026-11-23T19:26:43Z"
+      },
+      {
+        "actor": "sd43-e3.8",
+        "id": "1795472476569-sd43-e3.8-708481",
+        "summary": "redid character_hub load_saved_character_carries_every_explanation_detail_verbatim partition extended with favored_class.* rows: the two new sheet rows (favored_class.hit_points / .skill_ranks) were not in the test's appended-row partition; the targeted abilities_ run did not exercise it",
+        "ts": "2026-11-23T22:21:16Z"
+      },
+      {
+        "actor": "sd43-e1.15",
+        "id": "1795496359727-sd43-e1.15-9371fe",
+        "summary": "redid E1.15 run 6: fix applied after r5 blocked-escalated on a HUB fence exit: FILES YOU OWN named only GearScreen/SellDialog; the defect was a sync Tauri command in character_hub.rs (HUB)",
+        "ts": "2026-11-24T04:59:19Z"
+      },
+      {
+        "actor": "sd43-e3.11",
+        "id": "1795504196718-sd43-e3.11-9c5025",
+        "summary": "redid two section-list tests (print_pf_blocks_each_section_is_a_list, _starts_a_page_under_its_title) pinned the Abilities and Feats block list; red in the full desktop run, fixed by adding chosenAbilities: closure list grepped BASE_HEADINGS/golden headings but not the section block-id lists",
+        "ts": "2026-11-24T07:09:56Z"
+      },
+      {
+        "actor": "sd43-e3.25",
+        "id": "1795647108691-sd43-e3.25-0188f9",
+        "summary": "redid E3.25 build_index fix redone twice before commit: first cut (F3c4b-only push) covered only CATEGORY-less records (2486->2446); second (r.key == r.id in F3b2) missed the beastiary->bestiary id alias (->640) and, joined to F3c4b's claim list, made 1 pair newly ambiguous (dhampir Negative Energy Affinity); final: a separate last-indexed pass under the F3b2 rule",
+        "ts": "2026-11-25T22:51:48Z"
+      },
+      {
+        "actor": "sd43-e6.4",
+        "id": "1795719578645-sd43-e6.4-4ea0c7",
+        "summary": "redid E6.4 off-hand penalty moved from the off-hand weapon's own attack row to separate two_weapon_{main,off}_hand rows: full desktop run: pcg_import_parity_desktop_pf_rogue and override_a_market_weapon..._owes_the_penalty read a weapon's own row as its single attack (PCGen TOTALHIT)",
+        "ts": "2026-11-26T18:59:38Z"
+      },
+      {
+        "actor": "sd43-e3.27",
+        "id": "1795772217602-sd43-e3.27-54c4a4",
+        "summary": "redid census one_option_add classified by any grant edge, so 7 single ADD:SPELLCASTER vigilante/psionic archetype sites read 'the one ability is held' (12 vs 5); re-keyed by the site's ADD kind and the 33-min census re-run: predicate checked evidence not tied to the site's ADD kind",
+        "ts": "2026-11-27T09:36:57Z"
+      },
+      {
+        "actor": "sd43-e3.30",
+        "id": "1795839146299-sd43-e3.30-a94f5a",
+        "summary": "E3.30 WIP recovered from patch",
+        "ts": "2026-11-28T04:12:26Z"
+      }
+    ],
+    "total": 10
+  },
+  "schema_version": 1,
+  "verification": {
+    "by_failing_stage": {
+      "declared-pi-audit": 3
+    },
+    "fail_rate": 0.0484,
+    "failed_runs": 3,
+    "runs": 62
+  },
+  "window": {
+    "since": "2026-11-22T00:00:00+00:00",
+    "spec": "2026-11-22",
+    "until": null
+  }
+}
