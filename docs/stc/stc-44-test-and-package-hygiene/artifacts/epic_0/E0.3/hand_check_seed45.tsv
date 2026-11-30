@@ -1,0 +1,60 @@
+COUNTED-01	string_or_data	tests/fixtures/rules_core/multiclass_census_panel.json:2353	sd18	"source_file": "tests/sd18_widening/sorcerer_level15.rs",
+COUNTED-02	string_or_data	tests/sd13_ranger_total_spells_per_day.rs:40	sd13	include_str!("fixtures/rules_core/pf1_human_ranger_level4_sd13_deterministic_input.txt");
+COUNTED-03	string_or_data	tests/sd20_contract_level_up_preview.rs:48	sd20	source_package_id: "sd20_contract_level_up_preview_fighter".to_string(),
+COUNTED-04	string_or_data	tests/fixtures/rules_core/multiclass_census_panel.json:1482	sd18	"key": "sd18_widening::multiclass_bard_level16_is_not_promoted_by_this_slice",
+COUNTED-05	string_or_data	crates/codex-ingest/src/pcgen_import/lst_parser/race_ability.rs:198	SD17	slice: "SD17-B-3",
+COUNTED-06	string_or_data	tests/fixtures/rules_core/pf1_human_fighter_level17_sd18_widening_deterministic_input.txt:14	sd18	case_id=pf1-crb-human-fighter-level17-sd18-widening
+COUNTED-07	file_or_folder_name	tests/fixtures/rules_core/pf1_human_wizard_level11_sd18_widening_deterministic_input.txt:0	pf1_human_wizard_level11_sd18_widening_deterministic_input.txt	
+COUNTED-08	string_or_data	apps/desktop/scripts/ui-smoke/spec.json:5616	SD-38	"notes": "SD-38 E7.1 (epic-breakdown.md E7.1: 'Three CPR starters ... are restored by Restore starter characters, open in the real app'). On
+COUNTED-09	string_or_data	crates/codex-ingest/src/bin/gen_book_cache.rs:2613	SD29	classified_by_cycle: "SD29-E5-F2-010",
+COUNTED-10	other_identifier	tests/sd18_widening/wizard_level18.rs:226	sd18	crate::sd18_fighter_neg_control_test!(fighter_does_not_gain_wizard_level18_recognition, "wizard");
+COUNTED-11	string_or_data	apps/desktop/scripts/ui-smoke/spec.json:693	SD-43	"notes": "SD-43 E3.1: the Feats tab is the Abilities tab's Feats sub-tab."
+COUNTED-12	string_or_data	crates/codex-ingest/tests/sd31_e2_ground_truth_agreement.rs:148	SD31	"SD31-W2-INTEGRATE-001 ground-truth agreement (base-row only, all 185 units, \
+COUNTED-13	file_or_folder_name	tests/fixtures/rules_core/pf1_human_barbarian_level7_sd13_deterministic_input.txt:0	pf1_human_barbarian_level7_sd13_deterministic_input.txt	
+COUNTED-14	string_or_data	data/corpus/adventurers_guide/LICENSE.json:4	SD31	"classified_by_cycle": "SD31-W4-INTEGRATE-001",
+COUNTED-15	string_or_data	tests/fixtures/rules_core/pf1_human_monk_level6_sd13_deterministic_input.txt:49	SD-13	provenance=programs/codex/requirements/SD-13-core-class-race-roster-and-level-10-progression-matrix/artifacts/core-roster-and-support-state-
+COUNTED-16	string_or_data	apps/desktop/scripts/ui-smoke/spec.json:6038	SD-40	{"id": "sheet-print-sections-remembered", "screen": "sheet", "steps": [{"op": "click", "target": "Load\nCharacter"}, {"op": "click", "target
+COUNTED-17	string_or_data	apps/desktop/src/update/parseChannelIndex.test.ts:64	SD-16	"tranche_id": "STC-CODEX-SD-16",
+COUNTED-18	string_or_data	data/corpus/inner_sea_combat/LICENSE.json:25	sd27	"screening_method_note": "RECONCILED SD34-AT-34-E6-001, 2026-09-01: gate-lane-a wave-24 diagnosed this book's stated records_processed/recor
+COUNTED-19	string_or_data	tests/fixtures/rules_core/multiclass_census_panel.json:2337	sd18	"key": "sd18_widening::multiclass_sorcerer_level14_is_not_promoted_by_this_slice",
+COUNTED-20	string_or_data	schemas/rules/rules_tables.schema.json:865	SD-35	"description": "One condition gating a feat's bonus, in this crate's own schema.\n\nThe ingest format writes these as `PRE<FAMILY>:<argument
+COUNTED-21	file_or_folder_name	scripts/tests/test_sd32_t9_pi_normalization_and_inheritance.py:0	test_sd32_t9_pi_normalization_and_inheritance.py	
+COUNTED-22	string_or_data	tests/sd14_saved_character_envelope.rs:51	sd14	character_id: "sd14.fixture.pf1-human-fighter-level1".to_owned(),
+COUNTED-23	string_or_data	crates/codex-ingest/src/bin/ingest_apg_race_traits.rs:869	SD-29	it in the picker and refused it at character-save time. SD-29's race-trait extend \
+COUNTED-24	string_or_data	tests/sd13_progression/wizard_level10.rs:53	sd13	include_str!("../fixtures/rules_core/pf1_human_wizard_level10_sd13_deterministic_input.txt");
+COUNTED-25	string_or_data	data/corpus/pathfinder_unchained/_parity/pf_pathfinder_unchained_human_fighter_level1.pcg:39	SD-27	TABNAME:SD-27 E3.x PU Human Fighter L1
+COUNTED-26	string_or_data	apps/desktop/src/characterHub/starfinderLevelUpModel.test.ts:63	SD-37	assertEqual(request.choices?.feats.join(','), 'core:feat:coordinated_shot', 'the feat the level owes, chosen in the dialog (SD-37 E6.5a)');
+COUNTED-27	string_or_data	apps/desktop/scripts/ui-smoke/spec.json:6015	SD-41	{"id": "sheet-custom-item-stowed", "screen": "sheet", "steps": [{"op": "click", "target": "Load\nCharacter"}, {"op": "click", "target": "Ald
+COUNTED-28	string_or_data	scripts/observer/pf1e_dashboard_producer.py:291	SD-29	{"id": "bonus_bestiary", "title": "Bonus Bestiary", "channel": "SD-29"},
+COUNTED-29	string_or_data	tests/fixtures/rules_core/pf1_human_ranger_level18_sd18_fourth_favored_terrain_and_fifth_combat_style_feat_deterministic_input.txt:89	SD-18	provenance=programs/codex/requirements/SD-18-core-rules-breadth/scope-draft.md
+COUNTED-30	string_or_data	tests/fixtures/rules_core/multiclass_census_panel.json:1123	sd13	"source_file": "tests/sd13_progression/sorcerer_level9.rs",
+COMMENT-01	comment	src/rules_core/pilot_compute/class_occult_and_psionic.rs:339	SD-32	// SD-32 T12 Epic 8: generic pass over the OTHER 34 Discoveries
+COMMENT-02	comment	src/rules_core/feat_prereqs/combat.rs:1	SD-20	//! SD-20 Epic 3, second feat category (`scope-draft.md` §1.3 work-unit
+COMMENT-03	comment	apps/desktop/src/operatorTriage/buildOperatorTriageDraft.ts:36	SD-15	/** The eight SD-15 primary triage classes from `triage-class-dictionary.md`. */
+COMMENT-04	comment	src/rules_core/pilot_compute/prestige_class_features_campaign.rs:2183	SD-35	// Provenance (ingest tokens, demoted out of the rendered sheet line -- SD-35 AT-35-E6-003-SWEEP):
+COMMENT-05	comment	apps/desktop/src/characterHub/skillsModel.ts:122	SD-36	* SD-36 F7c: a class skill that holds only because the engine applied a Path-A canonical seed in
+COMMENT-06	comment	apps/desktop/src-tauri/src/character_hub.rs:22436	SD-35	/// **SD-35 AT-35-E5-004's evidence.** The criterion: "a level-3 fixture's option list
+COMMENT-07	comment	src/rules_core/money.rs:32	docs/release/v0.6/risks-and-open-questions.md	//! one (`docs/release/v0.6/risks-and-open-questions.md` item 7). Resolved
+COMMENT-08	comment	src/rules_core/feat_effects.rs:1847	sd27	// `tests/sd27_arg_and_pu_feat_effects.rs`: alone it is not a legal character
+COMMENT-09	comment	src/rules_core/pilot_compute/class_sorcerer_wizard.rs:1281	SD-20	/// `level_up/wizard.rs`'s SD-20 cycle, which performed the identical spot-check
+COMMENT-10	comment	tests/sd13_progression/bard_level2.rs:316	SD13	// milestone and stayed unrecognized. A later SD13-E5 slice
+COMMENT-11	comment	tests/sd22_apg_class_alchemist_resolves.rs:12	SD-17	//! below re-parses that exact line (via the SD-17/SD-22
+COMMENT-12	comment	tests/sd13_progression/bard_level8.rs:1	SD13	//! SD13-E5 Bard level-8 progression grounding proof.
+COMMENT-13	comment	tests/sd18_widening/ranger_level14.rs:284	sd18	// widening (cycle-2026-07-16T3200, tests/sd18_ranger_level19_widening.rs)
+COMMENT-14	comment	tests/sd18_widening/fighter_level15.rs:199	sd18	// tests/sd18_fighter_level16_widening.rs at level 17. This slice keeps only
+COMMENT-15	comment	tests/sd18_widening/sorcerer_level20.rs:69	sd18	//! `tests/sd18_sorcerer_level13_widening.rs`, and
+COMMENT-16	comment	scripts/transcribe_monster_tables.py:106	SD-29	# SD-29 Epic 5 extend, round 6, and the largest REACHABLE book left in the
+COMMENT-17	comment	tests/sd13_wizard_base_attack_and_saves.rs:255	SD13	// and stayed unrecognized. A later SD13-E5 slice
+COMMENT-18	comment	tests/sd22_beastiary1_subset_05_resolves.rs:1	SD-22	//! SD-22 Epic 5 acceptance test — Bestiary 1 monster-block subset 05
+COMMENT-19	comment	apps/desktop/src-tauri/src/race_trait_picker.rs:1227	SD31	// ARG 3 (SD31-E6-F4-006, 2026-08-17) + ISR 1 (`Deep Gillman`,
+COMMENT-20	comment	tests/fixtures/rules_core/pf1_human_fighter_level1_sd13_favored_class_bonus_hp.txt:1	SD13	# SD13-E5 deterministic Human Fighter level 1 fixture, favored-class bonus
+COMMENT-21	comment	src/rules_core/pilot_compute/class_proficiency_sheet_rules.rs:51	SD-36	//! A held pick the converter linked to its pool's one member (SD-36 F1c-3, D6: `offers: Rules`
+COMMENT-22	comment	scripts/denominator_gate.py:118	SD-35	# (`SD-35 workflow-instruction.md §6` step 5) and keeps figure-bearing
+COMMENT-23	comment	src/rules_core/pilot_compute/class_fighter.rs:1259	SD-21	/// or part of a supported Fighter+Wizard multiclass mix (SD-21 E7.30).
+COMMENT-24	comment	crates/codex-ingest/src/pcgen_import/sheet_rule/convert.rs:42	SD-35	/// The token census (SD-35 AT-35-E2-004): every mapping-table row key this record's closure
+COMMENT-25	comment	tests/sd18_widening/paladin_level17.rs:4	sd18	//! hybrid chassis (`tests/sd18_paladin_level16_widening.rs`, the loop's most
+COMMENT-26	comment	apps/desktop/src-tauri/src/character_hub.rs:9845	SD-27	// SD-27: ARG alternate racial traits survive creation, save and load.
+COMMENT-27	comment	scripts/tests/test_reclaim.py:6	tranche-7	finding, `docs/retro/tranche-7-retrospective.md` §4.1):
+COMMENT-28	comment	tests/fixtures/rules_core/pf1_human_ranger_level12_sd18_camouflage_deterministic_input.txt:2	SD18	# Widens the accepted SD18 deterministic PF1 Core Rulebook Human Ranger
+COMMENT-29	comment	tests/sd18_widening/paladin_level12.rs:365	sd18	// tests/sd18_paladin_level17_widening.rs for their own boundaries.)
+COMMENT-30	comment	src/rules_core/pilot_compute/untabled_base_class_features.rs:1547	SD-36	// SD-36 F3b3: the selected-skill check reads class skills from the converted
