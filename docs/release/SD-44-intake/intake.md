@@ -37,3 +37,21 @@ The Class Features choices SD-43 did not reach (SD-43 E3.33 and E3.34) are now `
   - **d. Streamline the release check.** Independent suites run in parallel (3 lanes on this host); a failure re-runs only the failed tests; a docs-only change does not run the full sweep.
 - **Acceptance:** the inventory check exits 0 with every test file listed; 0 test files match the SD-name awk above; the default suite's wall time is measured before and after, with the command.
 - **Related:** item 2 (the operator-sample tests) is test work and stays in SD-44.
+
+## 4. Code must not name or reference the packages; move every package to `docs/stc/`
+
+- **Raised:** 2026-11-30, SD-43 retrospective. The operator chose to move every bundle, closed ones too, to the chassis naming `docs/stc/stc-<##>-<description>/` (global `stc-bundle-authoring` v1.5.1 + `stc-codex-overlay`), and gave the reason: *"Our code should not be named for or referencing these in any way. Doing so would be like building your code around the buildnumber - which changes with every build. If something is going to break, i want to know it, i want to fix it. We have done this once before already over the summer but seem to have drifted back."*
+- **Why it drifted:** the repo-local skill `.claude/skills/stc-authoring/SKILL.md` still says `docs/release/SD-NN-<slug>/` and wins over the global chassis in this repo; nothing fails when code names a package.
+- **Measured 2026-11-30 on `origin/develop` `9c51a0fbb3`** (docs and `*.md` excluded unless stated):
+  - 35 package folders under `docs/release/SD-*` (`ls -d docs/release/SD-* | awk 'END{print NR}'`).
+  - `docs/release/` path in 281 files, 536 lines (`git grep -l -E 'docs/release/' -- ':!docs' ':!*.md' | awk 'END{print NR}'`; lines: `git grep -c … | awk -F: '{s+=$NF} END{print s}'`). Top: `src/rules_core` 58, `crates/codex-ingest` 51, `apps/desktop` 35, `.github/workflows` 5.
+  - `SD-<n>` in 1,764 source files (`git grep -l -E 'SD-[0-9]+' -- '*.rs' '*.ts' '*.tsx' '*.py' '*.sh' '*.mjs' '*.yml' | awk 'END{print NR}'`); most are comments, not yet split by kind.
+  - `sd<n>_`/`sd<n>-` names in 1,020 files, 5,075 lines; `tranche<n>` in 82 files.
+  - 2,065 doc files link `docs/release/` (`git grep -l 'docs/release/' -- docs | awk 'END{print NR}'`).
+- **The work:**
+  - **a. A guard first.** A check in `scripts/verify.sh` (and CI) fails when source, tests, scripts, data or workflows name a package (`SD-<n>`, `sd<n>_`, `stc-<n>`, `tranche-<n>`) or read a path under `docs/release/` or `docs/stc/`. It starts as a count that may only go down, then reaches 0.
+  - **b. Cut the code's ties to package docs.** Tests or code that read a package file (e.g. `src/rules_core/ability_budget.rs` checks card ids against SD-43's `kanban.md`) get the fact they need from a non-package source, or the check goes. Comments say what the code does, not which package added it.
+  - **c. Move every package** from `docs/release/SD-NN-<slug>/` to `docs/stc/stc-NN-<description>/` with `git mv`, fix doc links, and run the docs link check. The release-notes resolver (`tools/release/resolve_release_notes.py`) and `.github/workflows` that read package paths move with it.
+  - **d. Fix the rule source.** Remove the repo-local `stc-authoring` skill or make it defer to the global chassis + overlay, so new packages are created under `docs/stc/`.
+- **Acceptance:** the guard exits 0 with a count of 0; `ls docs/release | awk '/^SD-/' | awk 'END{print NR}'` prints 0; the docs link check passes; full root and desktop suites green.
+- **Size warning (7-day line):** this item alone touches well over 1,000 files. The SD-44 plan must size items 3 and 4 against the operator's 7-day run limit before launch and split if needed.
