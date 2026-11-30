@@ -14,6 +14,7 @@
   test_timing.py diff A.tsv B.tsv
       Tests that run in A and are skipped (ignored) or absent in B, and the reverse.
 """
+from collections import Counter
 import argparse, datetime as dt, json, os, re, shutil, subprocess, sys, tempfile, time
 from pathlib import Path
 
@@ -83,7 +84,11 @@ def parse_log(lines):
               "run": tot("passed") + tot("failed"), "test_lines": len(tests)}
     timed = sorted((x for x in tests if x[3] is not None), key=lambda x: -x[3])[:50]
     slowest = [{"suite": s, "test": n, "status": st, "seconds": sec} for s, n, st, sec in timed]
-    return {"suites": suites, "tests": tests, "counts": counts, "slowest": slowest}
+    by_line = {}
+    for x in tests:
+        by_line[x[2]] = by_line.get(x[2], 0) + 1
+    return {"suites": suites, "tests": tests, "counts": counts, "counts_from_test_lines": by_line,
+            "slowest": slowest}
 
 
 def parse_ci_log(lines):
@@ -133,12 +138,14 @@ def union_seconds(intervals):
 
 
 def skip_diff(a, b):
-    """Keys (suite, test) that run in a and are ignored or absent in b, and the reverse."""
-    ran = lambda rows: {(s, n) for s, n, st, _ in rows if st != "ignored"}
-    seen = lambda rows: {(s, n): st for s, n, st, _ in rows}
-    ra, rb, sa, sb = ran(a), ran(b), seen(a), seen(b)
-    return {"a_only": sorted(k for k in ra if k not in rb and sb.get(k, "absent") in ("ignored", "absent")),
-            "b_only": sorted(k for k in rb if k not in ra and sa.get(k, "absent") in ("ignored", "absent"))}
+    """Test names that run in a more often than in b (skipped as ignored, or absent), and the reverse.
+
+    Keyed on the name and its count, not the suite: a GitHub job log writes cargo's `Running` line (stderr)
+    and the test lines (stdout) as two streams, so a CI test can sit under the neighbouring suite.
+    """
+    ran = lambda rows: Counter(n for _, n, st, _ in rows if st != "ignored")
+    ra, rb = ran(a), ran(b)
+    return {"a_only": sorted((ra - rb).items()), "b_only": sorted((rb - ra).items())}
 
 
 def write_tsv(path, tests):
@@ -235,8 +242,8 @@ def diff(args):
     d = skip_diff(read_tsv(args.a), read_tsv(args.b))
     for side in ("a_only", "b_only"):
         print(f"{side}\t{len(d[side])}")
-        for s, n in d[side]:
-            print(f"{side}\t{s}\t{n}")
+        for n, k in d[side]:
+            print(f"{side}\t{n}\t{k}")
     return 0
 
 

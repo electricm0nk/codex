@@ -48,6 +48,8 @@ class ParseLog(unittest.TestCase):
                          ["unittests src/lib.rs [demo]", "tests/b.rs [b]", "Doc-tests demo"])
         self.assertEqual(r["counts"], {"suites": 3, "passed": 3, "failed": 1, "ignored": 1,
                                        "filtered_out": 4, "run": 4, "test_lines": 5})
+        # the second count, from the per-test lines, agrees with the result lines
+        self.assertEqual(r["counts_from_test_lines"], {"ok": 3, "FAILED": 1, "ignored": 1})
         self.assertAlmostEqual(r["suites"][0]["seconds"], 2.6, places=3)
         self.assertEqual(r["slowest"][0], {"suite": "unittests src/lib.rs [demo]", "test": "a::slow",
                                            "status": "ok", "seconds": 2.2})
@@ -74,11 +76,15 @@ class ParseLog(unittest.TestCase):
 
 class SkipDiff(unittest.TestCase):
     def test_runs_here_but_skipped_or_absent_there(self):
-        a = [("s", "x", "ok", 1.0), ("s", "y", "ok", None), ("s", "z", "ignored", None), ("s", "w", "ok", None)]
-        b = [("s", "x", "ok", None), ("s", "y", "ignored", None), ("s", "z", "ok", None)]
+        a = [("s", "x", "ok", 1.0), ("s", "y", "ok", None), ("s", "z", "ignored", None), ("s", "w", "ok", None),
+             ("s", "v", "ok", None), ("t", "v", "ok", None)]
+        # CI writes `Running` (stderr) and test lines (stdout) as two streams, so a test can be filed under
+        # the neighbouring suite there; the diff keys on the test name and its count, not on the suite.
+        b = [("s", "x", "ok", None), ("s", "y", "ignored", None), ("s", "z", "ok", None),
+             ("u", "v", "ok", None)]
         d = tt.skip_diff(a, b)
-        self.assertEqual(d["a_only"], [("s", "w"), ("s", "y")])
-        self.assertEqual(d["b_only"], [("s", "z")])
+        self.assertEqual(d["a_only"], [("v", 1), ("w", 1), ("y", 1)])
+        self.assertEqual(d["b_only"], [("z", 1)])
 
 
 class RealRun(unittest.TestCase):
