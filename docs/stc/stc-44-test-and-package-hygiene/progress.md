@@ -30,6 +30,8 @@ Re-derive: `awk -F'|' '$2 ~ /^ (C|E)[0-9]/ {gsub(/ /,"",$2); split($2,a,"."); g=
 with parallel lanes is never resumed; a new run starts with `START=<card>`. The script is regenerated from
 `kanban.md` before every run.)
 
+- **Run 1** (2026-11-30): run id `wf_dafd2536-2c6`, script `artifacts/cycle_0/workflow.js` @ `da7c6ff201`, args `runTag` = r1, `done` = C0, `softAfter` = E0.1 after E2.1. Cards in reach: C1, C2, E0.1, E0.2, E0.3, E2.1, E0.4. Expected stop: E0.G (operator wait).
+
 ## Dispatch log
 
 (One RED per dispatched card: the acceptance command on the pre-change tree, its exit code and failing line.)
