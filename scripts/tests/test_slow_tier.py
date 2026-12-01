@@ -1,0 +1,56 @@
+"""The slow test tier runner (scripts/slow_tier.py): the cargo command it builds and the tally that decides it.
+
+    python3 -m unittest -v scripts/tests/test_slow_tier.py
+"""
+import sys, unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import slow_tier  # noqa: E402
+
+LISTED = [
+    {"workspace": "root", "suite": "unittests src/lib.rs [codex]", "test": "a::tests::slow_one", "seconds": "61"},
+    {"workspace": "root", "suite": "tests/b.rs [b]", "test": "slow_two", "seconds": "90"},
+    {"workspace": "desktop", "suite": "unittests src/main.rs [codex_desktop]", "test": "c::slow_three", "seconds": "70"},
+]
+
+
+def log(*tests):
+    out = ["     Running unittests src/lib.rs (target/debug/deps/codex-0123abcd)\n"]
+    out += [f"test {t} ... {r}\n" for s, t, r in tests if s == "lib"]
+    out += ["     Running tests/b.rs (target/debug/deps/b-0123abcd)\n"]
+    out += [f"test {t} ... {r}\n" for s, t, r in tests if s == "b"]
+    return out
+
+
+class Command(unittest.TestCase):
+    def test_root_runs_only_its_listed_names_as_ignored_and_exact(self):
+        cmd = slow_tier.command("root", LISTED)
+        self.assertEqual(cmd[:4], ["cargo", "test", "--locked", "--workspace"])
+        self.assertEqual(cmd[cmd.index("--"):], ["--", "--ignored", "--exact", "a::tests::slow_one", "slow_two"])
+
+    def test_desktop_has_no_workspace_flag(self):
+        cmd = slow_tier.command("desktop", LISTED)
+        self.assertNotIn("--workspace", cmd)
+        self.assertEqual(cmd[-1], "c::slow_three")
+
+
+class Tally(unittest.TestCase):
+    def test_every_listed_test_passing_is_clean(self):
+        problems, passed = slow_tier.tally("root", LISTED, log(("lib", "a::tests::slow_one", "ok"), ("b", "slow_two", "ok")))
+        self.assertEqual((problems, passed), ([], 2))
+
+    def test_a_listed_test_that_did_not_run_is_a_problem(self):
+        problems, passed = slow_tier.tally("root", LISTED, log(("lib", "a::tests::slow_one", "ok")))
+        self.assertEqual(passed, 1)
+        self.assertEqual(problems, ["listed but did not run: tests/b.rs [b] slow_two"])
+
+    def test_a_failure_and_an_unlisted_test_are_problems(self):
+        problems, _ = slow_tier.tally("root", LISTED, log(("lib", "a::tests::slow_one", "FAILED"),
+                                                        ("b", "slow_two", "ok"), ("b", "other", "ok")))
+        self.assertIn("FAILED unittests src/lib.rs [codex] a::tests::slow_one", problems)
+        self.assertIn("ran but is not listed: tests/b.rs [b] other", problems)
+
+
+if __name__ == "__main__":
+    unittest.main()

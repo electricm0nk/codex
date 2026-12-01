@@ -323,6 +323,7 @@ fn a_class_alone_prints_the_class_skill_points_term_the_fold_sums() {
 /// passes the chassis gate at level 1 (the population the line is written for), the Unknown set
 /// is exactly the named list below.
 #[test]
+#[ignore = "slow"]
 fn skill_points_unknown_fires_only_for_a_class_still_lacking_the_row() {
     use codex::rules_core::class_census::census;
     let mut printed = 0usize;

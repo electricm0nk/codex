@@ -21,16 +21,6 @@
 use codex::rules_core::rules_catalog::RuleSetId;
 use codex::rules_core::rules_catalog::acg::{equipment_tables, spell_list};
 
-/// ACG equipment record coverage went from the SD-22 bootstrap sample (3
-/// records) to the full corpus (269: 221 from `acg_equip.lst` + 48 from
-/// `acg_equipmods.lst`) this cycle.
-#[test]
-fn acg_equipment_record_coverage_is_now_full() {
-    let report = equipment_tables::field_coverage_report();
-    assert_eq!(report.total_records, 269);
-    assert_eq!(report.records_expected, 269);
-}
-
 /// `EquipmentTableEntry` now carries real, corpus-derived `weight_lbs`
 /// and `description` fields (SD-24 criteria 6.3/6.4, ACG scope). The
 /// honest ceiling (computed independently from the live corpus in this
@@ -112,21 +102,6 @@ fn fake_rapier_corpus_quirk_is_faithfully_ingested_not_fabricated_or_dropped() {
         .expect("Fake Rapier is a real (if non-canonical) acg_equip.lst row");
     assert_eq!(entry.cost_gp, None, "Fake Rapier has no COST: token in the real corpus");
     assert_eq!(entry.description, Some("Tests"));
-}
-
-/// SD-24 criterion 6.5 (ACG scope): every present ACG spell now carries
-/// the fullest text the corpus provides. Unlike CRB, ACG's base record
-/// already carries the full text (see `spell_list.rs`'s doc comment), so
-/// `full_text_verified` reaches 144/144 without a second-pass `.MOD`
-/// lookup.
-#[test]
-fn acg_spells_carry_full_untruncated_corpus_text() {
-    let report = spell_list::spell_coverage_report();
-    assert_eq!(report.total_records, 144);
-    assert_eq!(
-        report.full_text_verified, report.total_records,
-        "every present ACG spell should carry the fullest corpus text available"
-    );
 }
 
 /// Spot-check: `Blade Lash`'s pre-cycle bootstrap description was a

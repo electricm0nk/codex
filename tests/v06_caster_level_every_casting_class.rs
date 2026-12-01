@@ -157,6 +157,7 @@ fn has(computation: &PilotBaseChassisComputation, id: &str) -> bool {
 /// The headline: caster level equals class level, at every level 1-20, for
 /// every ungated casting class.
 #[test]
+#[ignore = "slow"]
 fn every_casting_class_grounds_its_caster_level_at_every_level() {
     for (class_name, first_casting_level) in EXPECTED {
         let id = caster_level_id(class_name);

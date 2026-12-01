@@ -77,6 +77,7 @@ fn names_level_at_least(a: &Applies, n: i32) -> bool {
 /// (`cr_abilities_class.lst:102`, `Weapon Prof ~ Martial|Weapon Prof ~ Simple` gated only on
 /// `PREVARGTEQ:Fighter_CFP_Level,1` and the archetype-off test).
 #[test]
+#[ignore = "slow"]
 fn fighter_proficiencies_are_ungated_at_level_1() {
     let (package, _) = fighter();
     let t = tiers(package, "fighter", 1);
@@ -88,6 +89,7 @@ fn fighter_proficiencies_are_ungated_at_level_1() {
 /// The Weapon Mastery pool line keeps its own level-20 condition: the fix moves the condition
 /// off the record, never drops it.
 #[test]
+#[ignore = "slow"]
 fn weapon_mastery_stays_gated_at_20() {
     let (package, fresh) = fighter();
     let principal = fresh.iter().find(|r| r.id == "core_rulebook:class_feature:fighter_class").expect("principal rule");
@@ -109,6 +111,7 @@ fn weapon_mastery_stays_gated_at_20() {
 /// Oracle: the three occult classes' `<Class> ~ Weapon and Armor Proficiency` records grant the
 /// Simple tier at level 1; the `BONUS:SPELLCAST` knacks line's `PREMULT` belongs to that line only.
 #[test]
+#[ignore = "slow"]
 fn medium_mesmerist_spiritualist_proficiencies_are_ungated_at_level_1() {
     let (package, _) = overlaid(&[
         "occult_adventures:class_feature:medium_class",

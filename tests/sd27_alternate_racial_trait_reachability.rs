@@ -532,6 +532,7 @@ fn an_unknown_alternate_trait_key_claim_blocks_instead_of_being_dropped() {
 /// panic, and no unknown-key diagnostic. A menu item the engine refuses would
 /// be a dead affordance.
 #[test]
+#[ignore = "slow"]
 fn every_alternate_computes_on_its_own_race_without_an_unknown_key_diagnostic() {
     let corpus = corpus();
     let mut computed = 0usize;

@@ -48,6 +48,7 @@ fn shared_run() -> &'static Run {
 /// is not enough (slug `wizard` collides across records), so this asserts the target rule's own
 /// `provenance.closure_rows` cites the oracle line the reference names.
 #[test]
+#[ignore = "slow"]
 fn a_child_category_reference_resolves_through_its_parent_on_the_real_corpus() {
     let r = shared_run();
     let target_id = "core_rulebook:class_feature:wizard_weapon_and_armor_proficiency";
@@ -87,6 +88,7 @@ fn a_child_category_reference_resolves_through_its_parent_on_the_real_corpus() {
 /// proves the row now enters the closure (RED before the closure.rs fix: the assertion on
 /// `closure_rows` below fails because line 301 is absent).
 #[test]
+#[ignore = "slow"]
 fn wizards_own_level_one_self_grant_now_enters_its_closure() {
     let s = shared();
     let pos = s.index.records.iter().position(|r| r.id == "core_rulebook:class:wizard").expect("core_rulebook:class:wizard is in the population");
@@ -102,6 +104,7 @@ fn wizards_own_level_one_self_grant_now_enters_its_closure() {
 /// named target somewhere in the run, OR an `unresolved-references` defect line naming this
 /// record and that exact `category|target` pair. None may be silently absent from both.
 #[test]
+#[ignore = "slow"]
 fn automatic_grants_are_never_dropped_silently() {
     let s = shared();
     let r = shared_run();
@@ -165,6 +168,7 @@ fn automatic_grants_are_never_dropped_silently() {
 /// (`resolve_holdable_rule`, pinned separately in `prereq.rs`'s own unit tests) can name it as a
 /// distinct defect kind.
 #[test]
+#[ignore = "slow"]
 fn an_ambiguous_parent_retry_target_never_resolves_to_a_first_loaded_guess() {
     let s = shared();
     assert_eq!(

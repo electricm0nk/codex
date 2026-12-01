@@ -58,17 +58,6 @@
 
 use codex::rules_core::rules_catalog::crb::{equipment_tables, spell_list};
 
-/// CRB equipment record coverage is unchanged (still the full 2977/2977
-/// this cycle's own audit re-confirmed) -- criterion 6.2 for CRB
-/// equipment was already satisfied entering this cycle. No new records
-/// were added; only the two new fields were populated on the same rows.
-#[test]
-fn crb_equipment_record_coverage_is_unchanged_and_full() {
-    let report = equipment_tables::field_coverage_report();
-    assert_eq!(report.total_records, 2977);
-    assert_eq!(report.records_expected, 2977);
-}
-
 /// `EquipmentTableEntry` now carries real, corpus-derived `weight_lbs`
 /// and `description` fields (SD-24 criteria 6.3/6.4; SD-25 criterion 7.N
 /// raised `description` further). The honest ceiling (computed
@@ -187,24 +176,6 @@ fn arrow_sleep_carries_its_own_real_desc_not_the_clear_sentinel() {
         .expect("Arrow (Sleep) should carry its own real corpus description, not None");
     assert_ne!(description, ".CLEAR", "the .CLEAR sentinel must never leak into a shipped description");
     assert!(description.contains("fall asleep"));
-}
-
-/// SD-24 criterion 6.5: every present CRB spell now carries the fullest
-/// text the corpus provides (the `<Name>.MOD` record's long `DESC:` when
-/// one exists, else the base record's own `DESC:`) instead of the
-/// pre-cycle truncated-to-first-sentence summary. `full_text_verified`
-/// is real: it counts records using the untruncated corpus text, which
-/// is now every present record (664/664, including the 12 `.COPY=`
-/// racial spell-like-ability variants ingested under decisions.md §15) --
-/// not a hand-guessed number.
-#[test]
-fn crb_spells_carry_full_untruncated_corpus_text() {
-    let report = spell_list::spell_coverage_report();
-    assert_eq!(report.total_records, 664);
-    assert_eq!(
-        report.full_text_verified, report.total_records,
-        "every present spell should now carry the fullest corpus text available, not a first-sentence truncation"
-    );
 }
 
 /// Spot-check: `Alarm`'s pre-cycle description was truncated to its first

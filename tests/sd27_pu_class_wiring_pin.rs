@@ -158,6 +158,7 @@ fn explanation_value(receipt_ids: &[(String, i16)], id: &str) -> i16 {
 /// which case update the literal *and say why in the commit*) or a silent
 /// recomputation, which is the thing §28 is guarding against.
 #[test]
+#[ignore = "slow"]
 fn every_class_chassis_and_hit_point_total_matches_its_pinned_value() {
     let fixture = fixture();
     for (name, level, bab, fort, reflex, will, max_hp) in CHASSIS_PIN {

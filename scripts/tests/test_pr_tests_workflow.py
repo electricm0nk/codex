@@ -56,6 +56,14 @@ class Shape(unittest.TestCase):
             self.assertEqual(JOBS[j]["needs"], "changes")
             self.assertIn("needs.changes.outputs.code == 'true'", JOBS[j]["if"])
 
+    def test_each_job_runs_its_slow_tier_after_its_sweep(self):
+        for job, ws in (("root", "root"), ("desktop", "desktop")):
+            cmds = [s.get("run", "").strip() for s in JOBS[job]["steps"]]
+            tier = f"python3 scripts/slow_tier.py run {ws}"
+            self.assertIn(tier, cmds)
+            sweep = next(i for i, c in enumerate(cmds) if c.startswith("cargo test --locked"))
+            self.assertGreater(cmds.index(tier), sweep)
+
     def test_frontend_steps_stay_in_the_pr_check(self):
         self.assertIn("npm run typecheck", runs("desktop"))
         self.assertIn("npm test", runs("desktop"))

@@ -28,33 +28,19 @@
 
 use codex::rules_core::pilot_compute::compute_pilot_base_chassis;
 mod common;
-use common::{load, explanation};
+use common::load;
 
 const RANGER_FIXTURE: &str =
     include_str!("fixtures/rules_core/pf1_human_ranger_level1_sd13_deterministic_input.txt");
 
-const RANGER_COMBAT_STYLE_LEVEL_GATE_ID: &str = "class_chassis.ranger.level_gate.combat_style";
-const RANGER_COMBAT_STYLE_RETIRED_BLOCKER_ID: &str = "class_feature.ranger.combat_style.unsupported";
-
+// STC-44 E3.3: the level-gate value, detail and retired-blocker assertions this test also made run once,
+// in sd13_ranger_level1_chassis_and_class_feature_separation.rs on the same fixture; the choice-record
+// assertion below is the one only this file makes.
 #[test]
 fn ranger_level1_combat_style_is_grounded_as_a_correct_level_gate_absence_not_a_choice() {
     let input = load(RANGER_FIXTURE);
     let computation = compute_pilot_base_chassis(&input);
 
-    // The retired claim-blocking diagnostic (mistaken level-1/level-2 split
-    // framing) must be gone.
-    assert!(
-        !computation
-            .diagnostics
-            .iter()
-            .any(|d| d.id == RANGER_COMBAT_STYLE_RETIRED_BLOCKER_ID),
-        "the retired combat-style blocker must no longer be emitted: {:?}",
-        computation.diagnostics
-    );
-
-    // No level-1 choice-recognition record was fabricated: PF1 Core Rulebook
-    // grants neither the style choice nor a bonus feat at level 1, so there is
-    // nothing to recognize at this bounded baseline.
     assert!(
         !computation
             .explanations
@@ -63,37 +49,6 @@ fn ranger_level1_combat_style_is_grounded_as_a_correct_level_gate_absence_not_a_
         "no level-1 combat-style CHOICE record may be fabricated -- PF1 grants the style choice \
          together with its first bonus feat at 2nd level, not at 1st: {:?}",
         computation.explanations
-    );
-
-    // The correct grounding is a level-gate ABSENCE record (value 0), mirroring
-    // the Paladin mercy idiom.
-    let combat_style = explanation(&computation, RANGER_COMBAT_STYLE_LEVEL_GATE_ID);
-    assert_eq!(
-        combat_style.value, 0,
-        "combat-style level-gate absence must carry no fabricated mechanical value, got {}",
-        combat_style.value
-    );
-    assert!(
-        combat_style.detail.contains("combat style") || combat_style.detail.contains("Combat Style"),
-        "combat-style level-gate record must name the combat-style feature: {}",
-        combat_style.detail
-    );
-    assert!(
-        combat_style.detail.contains("2nd level"),
-        "combat-style level-gate record must name the 2nd-level PF1 CRB milestone: {}",
-        combat_style.detail
-    );
-    assert!(
-        combat_style.detail.contains("correctly absent"),
-        "combat-style level-gate record must state the correct level-1 absence: {}",
-        combat_style.detail
-    );
-    assert!(
-        !combat_style
-            .detail
-            .contains("is a level-1 decision, but the bonus feat"),
-        "combat-style level-gate record must not resurrect the retired mistaken framing: {}",
-        combat_style.detail
     );
 }
 

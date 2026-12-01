@@ -2263,6 +2263,7 @@ mod codex_id_row_key_tests {
     /// (`KEY:Xeph ~ Burst`, `:337`), whose corpus `data.key` is its codex id. The gate resolves to
     /// that record, never a `MissingRule` the engine reads as never met.
     #[test]
+    #[ignore = "slow"]
     fn a_row_key_names_the_codex_id_keyed_record() {
         let (converted, _) = convert_one(&repo_root(), "ultimate_psionics:monster_ability:xeph_explorer").expect("Xeph Explorer converts");
         let json = serde_json::to_string(&converted.rules).expect("rules serialize");

@@ -243,6 +243,20 @@ class WholeRepo(unittest.TestCase):
         self.assertEqual(report["by_top_folder"], {"scripts": 1, "src": 1, "tests": 2})
         self.assertEqual(report["comment_hits_not_counted"], 1)
 
+    def test_the_archived_tests_folder_is_not_counted(self):
+        before = guard.summarize(guard.scan_repo(self.root))
+        for rel, body in {
+            "archived-tests/tests/@n@old.rs": "fn @n@old() { let _ = \"@N@\"; }\n",
+            "archived-tests/INVENTORY.tsv": "@p@x/y.md\t@N@\n",
+        }.items():
+            p = self.root / fill(rel)
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(fill(body))
+        git(self.root, "add", ".")
+        after = guard.summarize(guard.scan_repo(self.root))
+        self.assertEqual(after["total"], before["total"])
+        self.assertEqual(after["by_class"], before["by_class"])
+
     def test_cli_writes_json_and_exits_zero(self):
         out = Path(self.tmp.name) / "out.json"
         proc = subprocess.run(

@@ -140,6 +140,7 @@ fn import_notes_land_in_bio() {
 }
 
 #[test]
+#[ignore = "slow"]
 fn import_custom_eqmods_are_the_buy_custom_modifiers() {
     let (root, _, _) = import(&fixture("pcg_custom.pcg"), &tempdir("eqmods"), "eqmods");
     let envelope = SavedCharacterStore::load(&root).unwrap();

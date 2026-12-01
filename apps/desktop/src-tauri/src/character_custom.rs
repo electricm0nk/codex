@@ -1077,6 +1077,7 @@ mod tests {
     /// Aldric wearing a custom `+1 Deflection` ring, then also a `-1` untyped curse: each lands in the
     /// AC row and in the part its type names, so the parts still add up to the AC beside them.
     #[test]
+    #[ignore = "slow"]
     fn armor_class_parts_custom_items_land_in_the_row_and_their_part() {
         let app_data = std::env::temp_dir().join(format!("codex-armor-class-parts-custom-{}", std::process::id()));
         std::fs::create_dir_all(&app_data).expect("a temp dir");

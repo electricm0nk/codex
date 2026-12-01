@@ -64,6 +64,7 @@ fn render(root: &Path, paper: Paper) -> Vec<u8> {
 }
 
 #[test]
+#[ignore = "slow"]
 fn print_smoke_aldric_is_a_real_pdf_on_a4_and_letter() {
     let root = seeded_aldric("papers");
     for (paper, expected) in [(Paper::A4, (595.28_f32, 841.89_f32)), (Paper::Letter, (612.0, 792.0))] {
@@ -85,6 +86,7 @@ fn print_smoke_aldric_is_a_real_pdf_on_a4_and_letter() {
 }
 
 #[test]
+#[ignore = "slow"]
 fn print_smoke_two_runs_are_byte_equal() {
     // NR-3: identical input, identical bytes -- bundled fonts, no timestamp, no random id.
     let root = seeded_aldric("determinism");
@@ -99,6 +101,7 @@ fn print_smoke_two_runs_are_byte_equal() {
 }
 
 #[test]
+#[ignore = "slow"]
 fn print_smoke_the_pdf_prints_the_values_the_sheet_holds() {
     // The values come off the same `LoadSavedCharacterResponse` the screen renders; the print path
     // computes none of them (NR-2). Each label is followed by the response's own value.
@@ -166,6 +169,7 @@ fn print_smoke_the_typst_world_holds_only_the_bundled_fonts() {
 }
 
 #[test]
+#[ignore = "slow"]
 fn print_smoke_save_writes_the_rendered_pdf_to_the_chosen_path() {
     let root = seeded_aldric("save");
     let target = std::env::temp_dir().join(format!("codex-print-smoke-{}-aldric.pdf", std::process::id()));
@@ -183,6 +187,7 @@ fn print_smoke_save_writes_the_rendered_pdf_to_the_chosen_path() {
 
 
 #[test]
+#[ignore = "slow"]
 fn print_smoke_print_writes_a_temp_copy_named_for_the_character() {
     // Operator ruling R19: Print makes the PDF and opens it in the system viewer, from a temp file.
     let root = seeded_aldric("print");
@@ -208,6 +213,7 @@ fn hit_points_and_speed(root: &Path) -> (i16, i16) {
 }
 
 #[test]
+#[ignore = "slow"]
 fn print_smoke_hit_points_and_speed_print_the_load_responses_one_value_for_aldric() {
     let root = seeded_aldric("hp-speed");
     let (hit_points, speed) = hit_points_and_speed(&root);
@@ -221,6 +227,7 @@ fn print_smoke_hit_points_and_speed_print_the_load_responses_one_value_for_aldri
 }
 
 #[test]
+#[ignore = "slow"]
 fn print_smoke_hit_points_and_speed_carry_a_gm_grant_and_a_worn_speed_item() {
     use crate::character_custom::{save_character_custom_at_root, CharacterCustomDto, CustomBonusDto, CustomGrantDto, CustomRecordDto};
     use codex::rules_core::body_slots::BodySlot;
@@ -264,6 +271,7 @@ fn print_smoke_hit_points_and_speed_carry_a_gm_grant_and_a_worn_speed_item() {
 /// prints through the page grid on both papers with each option set, and Typst reports no
 /// diagnostic for any of them (SD-40 E1.MC population probe; NR-4).
 #[test]
+#[ignore = "slow"]
 fn print_smoke_every_pf_seed_renders_through_the_grid_with_no_diagnostics() {
     let dir = std::env::temp_dir().join(format!("codex-print-smoke-{}-every-seed", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);

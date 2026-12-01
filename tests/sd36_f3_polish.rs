@@ -171,6 +171,7 @@ fn p5_a_feat_recorded_with_its_option_holds_exactly_that_option_s_records() {
 /// - [`READS_OWN_CLASS_ONLY`]: reads only its own class's levels (a per-class BAB line, a
 ///   companion's own HD, a delta on top of the class's own BAB, or the words only mention a BAB).
 #[test]
+#[ignore = "slow"]
 fn p1_scan_every_class_line_that_speaks_of_a_base_attack_bonus_is_classified() {
     use codex::rules_core::class_census::census;
     use std::collections::{BTreeMap, BTreeSet};

@@ -2492,6 +2492,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn census_id_set_matches_the_published_partition() {
         // F0-check finding 3 (RED first): the F0.1 acceptance row
         // (`epic-f-class-completion.md` §2) names this exact test as the
@@ -2733,6 +2734,7 @@ mod tests {
     // -----------------------------------------------------------------
 
     #[test]
+    #[ignore = "slow"]
     fn sweep_covers_exactly_the_non_prestige_ids() {
         let entries = census();
         let expected: BTreeSet<String> =
@@ -3403,6 +3405,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn every_prestige_class_alone_is_measured_today() {
         // Negative-control measurement (§2's second census column,
         // `alone_status`): every prestige class swept ALONE -- reusing
@@ -3433,6 +3436,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn prestige_alone_is_blocked_with_the_game_rule() {
         // §2: "every prestige class alone must be Blocked with the F2
         // game-rule diagnostic (74 of 74)." Pinned RED until Epic F2b named
@@ -3463,6 +3467,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn build_prestige_row_covers_every_prestige_class_with_a_mix_per_carrier() {
         let entries = census();
         let prestige = prestige_entries(&entries);
@@ -3495,6 +3500,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn f3c_carriers_named_through_at_least_any_and_not_reach_the_engine() {
         // SD-36 F3c. Before F3c these rows had no carrier (`mixes` empty, status
         // "unknown"); the census measured 11 such rows (census-f3c-0.json).
@@ -3669,6 +3675,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn sweep_mix_panel_row_reports_a_real_status_and_dedupes_blocking_ids() {
         // Deliberately does NOT assert a specific class's expected status
         // by guessing: the census sweeps every mix through ONE shared
@@ -3872,6 +3879,7 @@ mod tests {
     /// chassis, `the_seven_hit_die_absent_records_have_no_chassis_at_all`), so they are
     /// asserted absent from the census by id rather than present under `hit_die_absent`.
     #[test]
+    #[ignore = "slow"]
     fn no_computed_class_is_unoffered_without_a_named_reason() {
         let fixture = load_sweep_fixture().expect("shared fixture loads");
         let entries = census();

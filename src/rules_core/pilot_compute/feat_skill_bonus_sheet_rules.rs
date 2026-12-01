@@ -241,6 +241,7 @@ mod tests {
     /// Denominator: the feats the package holds with such a rule. Printed with
     /// `--nocapture`; the counts are pinned so a converter or evaluator change shows here.
     #[test]
+    #[ignore = "slow"]
     fn every_skill_bonus_feat_is_counted() {
         let package = package();
         let mut feats: BTreeMap<String, Vec<String>> = BTreeMap::new();

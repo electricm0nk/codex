@@ -1625,6 +1625,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn armor_class_parts_sum_to_the_armor_class_for_every_seed_and_probe() {
         use crate::character_hub::{
             adjust_character_money_at_root, load_saved_character_at_root, purchase_equipment_priced_at_root, seed_default_characters_at, PriceMode,

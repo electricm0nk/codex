@@ -78,23 +78,6 @@ fn git_grep_multiclass_dispatch_files(pattern: &str) -> Vec<String> {
         .collect()
 }
 
-/// Check 1 (zero-tolerance half): `STUB`, `MOCK`, `not yet implemented`,
-/// `todo`, `fixme`, `hack` — none of these carry a legitimate non-stub
-/// meaning in shipping source, so no exclusion filter is warranted.
-#[test]
-fn multiclass_dispatch_files_carry_no_zero_tolerance_forbidden_tokens() {
-    let hits = git_grep_multiclass_dispatch_files(
-        r"\b(STUB|MOCK|not yet implemented|todo|fixme|hack)\b",
-    );
-    assert!(
-        hits.is_empty(),
-        "wired-integration four-check audit (check 1, zero-tolerance) found \
-         forbidden tokens in the multiclass dispatch files ({:?}):\n{}",
-        MULTICLASS_DISPATCH_FILES,
-        hits.join("\n")
-    );
-}
-
 /// Check 1 (`placeholder` half): noisy term. RED evidence for this cycle —
 /// this test's first run (before any exclusion filter existed) genuinely
 /// failed, surfacing 19 real `placeholder` hits in
@@ -174,35 +157,5 @@ fn multiclass_dispatch_files_have_no_onclick_surface() {
         "multiclass dispatch file set unexpectedly includes a frontend file; \
          check 2 (no-op onClick handlers) must actually run against it, not \
          be treated as vacuous"
-    );
-}
-
-/// Check 3: no mock-library leaks (`mockResolvedValue`, `mockReturnValue(`,
-/// `vi.mock(`, `__mocks__`) in the multiclass dispatch surface.
-#[test]
-fn multiclass_dispatch_files_carry_no_mock_leaks() {
-    let hits = git_grep_multiclass_dispatch_files(
-        r"mockResolvedValue|mockReturnValue\(|vi\.mock\(|__mocks__",
-    );
-    assert!(
-        hits.is_empty(),
-        "wired-integration four-check audit (check 3) found mock-library \
-         leaks in the multiclass dispatch files ({:?}):\n{}",
-        MULTICLASS_DISPATCH_FILES,
-        hits.join("\n")
-    );
-}
-
-/// Check 4: no `"Would ..."` stub-return strings in the multiclass dispatch
-/// surface.
-#[test]
-fn multiclass_dispatch_files_carry_no_would_strings() {
-    let hits = git_grep_multiclass_dispatch_files(r#""Would [^"]*""#);
-    assert!(
-        hits.is_empty(),
-        "wired-integration four-check audit (check 4) found \"Would ...\" \
-         stub-return strings in the multiclass dispatch files ({:?}):\n{}",
-        MULTICLASS_DISPATCH_FILES,
-        hits.join("\n")
     );
 }

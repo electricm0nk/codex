@@ -566,6 +566,7 @@ mod class_weapon_proficiency_tests {
     /// tolerance: a class that gains an answer must leave the record, and a class that loses one
     /// fails here by name.
     #[test]
+    #[ignore = "slow"]
     fn every_census_class_has_a_known_proficiency_answer() {
         use crate::rules_core::class_census::census;
         use crate::rules_core::pilot_compute::class_proficiency_sheet_rules::{

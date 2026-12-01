@@ -19,6 +19,7 @@ fn repo_root() -> PathBuf {
 }
 
 #[test]
+#[ignore = "slow"]
 fn import_operator_file_held_list() {
     let pcg = operator_pcg();
     if !pcg.is_file() {

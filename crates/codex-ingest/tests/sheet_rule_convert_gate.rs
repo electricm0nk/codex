@@ -51,6 +51,7 @@ fn convert_unit(id: &str) -> Converted {
 /// (`mc_abilities_race.lst:95`, a 2nd-level spell -- the level is the record's own setter, not
 /// a hand-derived value).
 #[test]
+#[ignore = "slow"]
 fn racial_sla_dc_converts_to_ten_plus_spell_level_plus_charisma() {
     for (unit, spell_level, base_row) in [
         ("advanced_players_guide:race_trait:racial_sla_ill_omen", 1, "apg_abilities_race.lst:324"),
@@ -81,6 +82,7 @@ fn racial_sla_dc_converts_to_ten_plus_spell_level_plus_charisma() {
 /// corpus record carries a `NdM+K` damage literal, so the modifier form is proven on the die
 /// literal reader alone (see `dice_literal_reads_a_modifier`).
 #[test]
+#[ignore = "slow"]
 fn weapon_converts_to_dice() {
     let c = convert_unit("core_rulebook:equipment:longsword");
     assert!(c.refusals.is_empty(), "refusals: {:?}", c.refusals);
@@ -94,6 +96,7 @@ fn weapon_converts_to_dice() {
 /// (`advanced_players_guide:trait_generic:Trait ~ Magical Knack`: `CHOOSE:NUMCHOICES=1|CLASS|SPELLCASTER`,
 /// a DESC with `%CHOICE`, no bonus token).
 #[test]
+#[ignore = "slow"]
 fn choice_trait_converts_to_text_with_the_choice_bound() {
     let c = convert_unit("advanced_players_guide:trait:trait_magical_knack");
     assert!(c.refusals.is_empty(), "refusals: {:?}", c.refusals);
@@ -242,6 +245,7 @@ fn package_carries_no_source_format_literal() {
 /// among them) with the `dedup_weapon_set_grants` call in `convert_record` commented out, green
 /// with it restored.
 #[test]
+#[ignore = "slow"]
 fn no_rule_carries_two_weapon_set_grants_with_the_same_resolved_member_set() {
     let s = shared();
     let r = run(&s.tree, &s.index, &s.closures);
@@ -278,6 +282,7 @@ fn no_rule_carries_two_weapon_set_grants_with_the_same_resolved_member_set() {
 /// and the siege family) -- every one of the 3 must fold to a single printed phrase via
 /// `describe_prof`, the same public entry point the sheet renderer calls.
 #[test]
+#[ignore = "slow"]
 fn no_fifth_multi_label_weapon_set_family_appears_silently() {
     use codex::rules_core::level_up_option_filter::describe_prof;
     use std::collections::{BTreeMap, BTreeSet};
@@ -350,6 +355,7 @@ fn package_prose_carries_no_upstream_editorial_marker() {
 /// The `--check` gate: the package on disk equals a fresh conversion byte for byte, every
 /// referenced variable has a table, and converted + refused sums to the population.
 #[test]
+#[ignore = "slow"]
 fn package_on_disk_is_fresh_and_clean() {
     let s = shared();
     let r = run(&s.tree, &s.index, &s.closures);
@@ -367,6 +373,7 @@ fn package_on_disk_is_fresh_and_clean() {
 
 /// Two consecutive conversions of the unchanged tree are identical (the `--check` premise).
 #[test]
+#[ignore = "slow"]
 fn conversion_is_deterministic() {
     let s = shared();
     let a = codex_ingest::pcgen_import::sheet_rule::render(&run(&s.tree, &s.index, &s.closures));
@@ -383,6 +390,7 @@ fn conversion_is_deterministic() {
 /// under, so "units carrying it" and "units refused because of this token" are counted from
 /// the closure the converter actually read -- never from a second reading of the corpus.
 #[test]
+#[ignore = "slow"]
 fn token_census_names_the_row_for_every_token_and_the_head_under_each_refusal() {
     // A converted record carries the rows its tokens resolve to and no refusal.
     let c = convert_unit("core_rulebook:equipment:longsword");
@@ -432,6 +440,7 @@ fn token_census_names_the_row_for_every_token_and_the_head_under_each_refusal() 
 /// `data/corpus` record. If either exists, the sheet rule (`decisions.md §1` form 3) says the
 /// record prints those words and the converter must emit them, so the refusal is a defect.
 #[test]
+#[ignore = "slow"]
 fn no_token_less_refusal_still_has_words_to_print() {
     let s = shared();
     let inv_text = std::fs::read_to_string(repo().join("docs/work-inventory.json")).unwrap();
@@ -611,6 +620,7 @@ fn no_converted_prose_carries_the_source_literal_percent_escape() {
 /// range is `(21-n)-20`, not `<n>-20`. The CRB Longsword (`CRITRANGE:2`) really threatens on
 /// 19-20; `cr_equip_arms_armor.lst:167`'s Rapier (`CRITRANGE:3`) really threatens on 18-20.
 #[test]
+#[ignore = "slow"]
 fn critrange_prints_the_real_low_bound_not_the_raw_token_count() {
     let longsword = convert_unit("core_rulebook:equipment:longsword");
     let principal = &longsword.rules[0];
@@ -635,6 +645,7 @@ fn critrange_prints_the_real_low_bound_not_the_raw_token_count() {
 /// (`b1_races.lst:414`) must keep its own descriptive label (mentioning Survival), not the bare
 /// record name "Wolf" -- the label every OTHER line on this same record already keeps correctly.
 #[test]
+#[ignore = "slow"]
 fn multi_line_records_keep_every_lines_own_label() {
     let wolf = convert_unit("bestiary:monster:wolf");
     assert!(wolf.refusals.is_empty(), "refusals: {:?}", wolf.refusals);
@@ -651,6 +662,7 @@ fn multi_line_records_keep_every_lines_own_label() {
 /// by the Wolf at `b1_races.lst:414`) must fold into a real AC line; today it silently becomes
 /// only a variable contribution with no consumer, so no AC line exists at all.
 #[test]
+#[ignore = "slow"]
 fn ac_natural_armor_var_idiom_becomes_an_ac_line() {
     let wolf = convert_unit("bestiary:monster:wolf");
     let ac_line = wolf.rules.iter().find(|r| matches!(&r.target, Some(BonusTarget::Ac)));
@@ -662,6 +674,7 @@ fn ac_natural_armor_var_idiom_becomes_an_ac_line() {
 /// CONV-04: a `.COPY=` equipment record's printed label must be the specific item's own name,
 /// never the generic base-item-type word before `.COPY=`.
 #[test]
+#[ignore = "slow"]
 fn copy_equipment_records_keep_the_specific_items_own_name() {
     for (unit, expected) in [
         ("core_rulebook:equipment:oil_of_darkness", "Oil of Darkness"),
@@ -677,6 +690,7 @@ fn copy_equipment_records_keep_the_specific_items_own_name() {
 /// engine-P2-1: a source `.lst` row doubles the `SPROP:` token key into its own free-text
 /// value (`SPROP:SPROP:On command...`); the doubled echo must not reach player-facing prose.
 #[test]
+#[ignore = "slow"]
 fn sprop_does_not_leak_a_doubled_token_key_into_prose() {
     let c = convert_unit("inner_sea_intrigue:equipment_modifier:special_ability_transformative_greater_melee");
     let special = c.rules[0].prose.iter().find(|s| matches!(s.family, ProseFamily::Special)).expect("a Special prose segment");
@@ -693,6 +707,7 @@ fn sprop_does_not_leak_a_doubled_token_key_into_prose() {
 /// competence bonus (`TEMPBONUS:ANYPC|SKILL|Swim|4|TYPE=Competence`) alongside a SITUATION-shaped
 /// TEMPBONUS the converter can't lower; the +4 Swim bonus must still reach the sheet.
 #[test]
+#[ignore = "slow"]
 fn a_sibling_terms_degradation_does_not_erase_a_convertible_terms_number() {
     let c = convert_unit("advanced_race_guide:equipment:elixir_of_forceful_exhalation");
     assert!(!c.degradations.is_empty(), "the record still carries a genuinely unconvertible term");
@@ -722,6 +737,7 @@ fn stat_block_text(rule: &SheetRule, label: &str) -> Option<String> {
 /// same row DEFINEs at 0 and raises by an unconditional `BONUS:VAR|FighterSkillPoints|2`:
 /// 2 (CRB p.55). A value that is not a literal and not such a variable prints no row.
 #[test]
+#[ignore = "slow"]
 fn a_class_principal_states_its_skill_ranks_per_level() {
     for (unit, want) in [
         ("core_rulebook:class:rogue", "8"),
@@ -746,6 +762,7 @@ fn a_class_principal_states_its_skill_ranks_per_level() {
 /// named for an empty-category hypothesis; its category assertion passed at RED, and the defect
 /// assertion failed -- the mechanism is the key, re-traced before the fix.)
 #[test]
+#[ignore = "slow"]
 fn a_placeholder_keyed_record_is_found_by_the_key_its_row_declares() {
     let s = shared();
     let r = s.index.records.iter().find(|r| r.id == "adventurers_guide:class_feature:aldori_swordlord_adaptive_tactics").expect("unit in inventory");
@@ -768,6 +785,7 @@ fn a_placeholder_keyed_record_is_found_by_the_key_its_row_declares() {
 /// closure is complete under oracle semantics. A name the oracle could read as a built-in term
 /// (`CRITMULT`) keeps its `undefined-variables` closure defect.
 #[test]
+#[ignore = "slow"]
 fn an_undeclared_non_builtin_variable_reads_zero_and_is_not_a_closure_defect() {
     let c = convert_unit("core_rulebook:class_feature:loremaster_secret_lore");
     assert!(c.defects.get("undefined-variables").is_none_or(|l| l.is_empty()), "{:?}", c.defects);
@@ -795,6 +813,7 @@ fn an_undeclared_non_builtin_variable_reads_zero_and_is_not_a_closure_defect() {
 /// `SOURCEDATE:2017-06`), the same object (same KEY, name and category; the older DESC is a
 /// prefix of the newer), so it resolves to the Adventurer's Guide printing.
 #[test]
+#[ignore = "slow"]
 fn a_same_object_reprint_resolves_to_the_newest_printing() {
     let s = shared();
     assert_eq!(s.tree.source_dates.get("inner_sea_magic").map(String::as_str), Some("2011-07"));
@@ -825,6 +844,7 @@ fn a_same_object_reprint_resolves_to_the_newest_printing() {
 /// grants `Psychometabolism Class Skills` (`:222`), the record that states Acrobatics and Heal
 /// (`up_abilities_class.lst:409`).
 #[test]
+#[ignore = "slow"]
 fn a_subclass_choice_converts_with_its_class_skill_grants() {
     use codex_ingest::pcgen_import::sheet_rule::subclass::convert_subclasses;
     let s = shared();
@@ -867,6 +887,7 @@ fn a_subclass_choice_converts_with_its_class_skill_grants() {
 /// keeps the newest printing. Each option's level-1 `ABILITY` grants its school
 /// (`Wizard Class Feature|AUTOMATIC|Evocation School`, `:292`).
 #[test]
+#[ignore = "slow"]
 fn a_wizard_school_subclass_converts_through_the_same_rule() {
     use codex_ingest::pcgen_import::sheet_rule::subclass::convert_subclasses;
     let s = shared();

@@ -1369,6 +1369,7 @@ pub(crate) mod tests {
     /// Every row the Market sells can be sold back, whatever else in the shop shares its name: 10
     /// goods and the Dartgun share one with cyberware, and read as installed.
     #[test]
+    #[ignore = "slow"]
     fn market_shell_every_row_bought_is_on_the_sell_list() {
         let catalog = CprKitCatalog::load(&corpus_root()).unwrap();
         let rows = crate::cpr_catalog::market_rows(&catalog).unwrap();

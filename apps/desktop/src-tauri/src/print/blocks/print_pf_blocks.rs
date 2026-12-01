@@ -122,6 +122,7 @@ fn assert_in_order(text: &str, headings: &[&str]) {
 }
 
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_every_block_heading_prints_in_layout_order() {
     for (tag, id) in [("order-aldric", ALDRIC_ID), ("order-elowen", ELOWEN_ID)] {
         let root = seeded(tag, id);
@@ -155,6 +156,7 @@ fn print_pf_blocks_every_block_heading_prints_in_layout_order() {
 }
 
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_each_option_adds_pages() {
     for (tag, id) in [("pages-aldric", ALDRIC_ID), ("pages-elowen", ELOWEN_ID)] {
         let root = seeded(tag, id);
@@ -176,6 +178,7 @@ fn print_pf_blocks_each_option_adds_pages() {
 }
 
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_the_blocks_print_the_values_the_response_holds() {
     let root = seeded("values-elowen", ELOWEN_ID);
     let loaded = load_saved_character_at_root(&root).expect("Elowen loads");
@@ -229,6 +232,7 @@ fn assert_skill_line(tag: &str, skills: &str, name: &str, total: &str) {
 /// (`skill.total.<skill>`), the value the Skills panel reads. A few totals are also held to the book
 /// (CRB Chapter 4: ranks + the key ability's modifier + 3 for a class skill with a rank).
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_every_ranked_skill_prints_the_load_responses_total() {
     let signed = |n: i16| if n >= 0 { format!("+{n}") } else { n.to_string() };
     let book = [
@@ -273,6 +277,7 @@ fn print_pf_blocks_every_ranked_skill_prints_the_load_responses_total() {
 /// per panel row since E8.7), so the basic sheet does too: an unranked Perception is still a number
 /// the player reads off the sheet.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_every_skills_panel_total_prints_ranked_or_not() {
     let signed = |n: i16| if n >= 0 { format!("+{n}") } else { n.to_string() };
     for (tag, id) in [("all-skills-aldric", ALDRIC_ID), ("all-skills-elowen", ELOWEN_ID), ("all-skills-tomas", TOMAS_ID)] {
@@ -293,6 +298,7 @@ fn print_pf_blocks_every_skills_panel_total_prints_ranked_or_not() {
 /// Details panel's Size and Vision (the race roster's, `deriveRaceTraits`) print on the basic sheet as
 /// the screen shows them.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_money_size_and_vision_print_as_the_sheet_shows_them() {
     let root = seeded("money-size", ALDRIC_ID);
     crate::character_hub::adjust_character_money_at_root(&root, 1_234_567).expect("money adjusts");
@@ -314,6 +320,7 @@ fn print_pf_blocks_money_size_and_vision_print_as_the_sheet_shows_them() {
 }
 
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_show_the_math_prints_every_derivation_and_names_the_rest() {
     for (tag, id) in [("math-aldric", ALDRIC_ID), ("math-elowen", ELOWEN_ID)] {
         let root = seeded(tag, id);
@@ -339,6 +346,7 @@ fn print_pf_blocks_show_the_math_prints_every_derivation_and_names_the_rest() {
 }
 
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_spellbook_prints_each_known_spells_full_text() {
     let root = seeded("spellbook-elowen", ELOWEN_ID);
     let loaded = load_saved_character_at_root(&root).expect("Elowen loads");
@@ -366,6 +374,7 @@ fn print_pf_blocks_spellbook_prints_each_known_spells_full_text() {
 }
 
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_bio_prints_the_bio_and_the_campaigns_description() {
     let root = seeded("bio-aldric", ALDRIC_ID);
     std::fs::write(
@@ -399,6 +408,7 @@ fn print_pf_blocks_page_one_names_the_campaign_without_the_bio_section() {
 }
 
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_an_override_tag_prints_on_what_it_let_in() {
     let root = seeded("override-aldric", ALDRIC_ID);
     let mut custom = load_character_custom_at_root(&root).expect("custom loads");
@@ -441,6 +451,7 @@ fn print_pf_blocks_a_left_behind_item_is_owned_with_no_weight() {
 /// holds every seed's panel rows, which `classFeatureLabelParity.test.ts` holds the panel to and this
 /// test holds the print and the seeds' own load to.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_every_class_features_panel_row_prints_its_label_and_value() {
     let fixture: serde_json::Value =
         serde_json::from_str(include_str!("../golden/class_feature_labels.json")).expect("the label fixture is JSON");
@@ -544,6 +555,7 @@ fn print_pf_blocks_damage_reduction_prints_as_the_defense_tab_shows_it() {
 /// Pathfinder sheet prints, option pages too, carries an id the shared fixture lists, once.
 /// `sheetLayout.test.ts` holds the fixture's UI-sourced ids to the screen's registry and tabs.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_every_pf_block_id_is_in_the_shared_vocabulary() {
     let vocabulary: serde_json::Value =
         serde_json::from_str(include_str!("../golden/block_vocabulary.json")).expect("the vocabulary fixture is JSON");
@@ -687,6 +699,7 @@ type SplitLine<'a> = (&'a str, &'a str, &'a str, &'a str, Vec<String>, Option<&'
 /// row behind it (Show the math), and the AC's seven parts from the engine's rows (E2.12). The
 /// write-in cells print empty: no number is invented for them.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_the_split_combat_blocks_print_the_same_values() {
     use crate::print::model::Derivation;
     for (tag, id) in [("split-aldric", ALDRIC_ID), ("split-elowen", ELOWEN_ID), ("split-tomas", TOMAS_ID)] {
@@ -771,6 +784,7 @@ fn print_pf_blocks_the_split_combat_blocks_print_the_same_values() {
 /// The Abilities look (SD-40 E2.1; E2.10, `decisions.md §23.1` item 3b): six lines, each the score
 /// and the modifier the engine holds, white space beside them (no temp boxes).
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_abilities_print_six_boxes_with_write_in_cells() {
     let root = seeded("abilities-boxes", ALDRIC_ID);
     let loaded = load_saved_character_at_root(&root).expect("Aldric loads");
@@ -806,6 +820,7 @@ fn print_pf_blocks_abilities_print_six_boxes_with_write_in_cells() {
 /// block spans 5 of the 12 columns with the Weapons beside it; on Letter it prints whole on one
 /// page, beside the Weapons, and prints no breakdown captions.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_skills_print_every_panel_row_in_one_column() {
     use crate::print::model::Place;
     let signed = |n: i16| if n >= 0 { format!("+{n}") } else { n.to_string() };
@@ -861,6 +876,7 @@ fn print_pf_blocks_skills_print_every_panel_row_in_one_column() {
 /// per-weapon rows behind that line, never lines of their own; the feat notes under the line; then
 /// two blank lines and an ammunition write-in for the pencil.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_weapons_print_as_one_table() {
     use crate::print::model::Derivation;
     let signed = |n: i16| if n >= 0 { format!("+{n}") } else { n.to_string() };
@@ -950,6 +966,7 @@ fn assert_page_one_whole(tag: &str, document: &crate::print::model::SheetDocumen
 /// square block, abilities, armor class, attack, speed, saves, weapons, skills, languages), each
 /// whole (`assert_page_one_whole`), for the three seeds; with three weapons in hand too.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_page_one_holds_the_step_one_blocks_on_both_papers() {
     for (tag, id) in [("page-one-aldric", ALDRIC_ID), ("page-one-elowen", ELOWEN_ID), ("page-one-tomas", TOMAS_ID)] {
         let root = seeded(tag, id);
@@ -978,6 +995,7 @@ fn print_pf_blocks_page_one_holds_the_step_one_blocks_on_both_papers() {
 /// Ring of Protection +1 bought at the Market (standard price) and worn, so a second weapon line
 /// and a deflection bonus print; Aldric with every skill rank taken away; and Elowen.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_page_one_stays_whole_with_a_bought_weapon_and_ring_with_no_ranks_and_for_elowen() {
     use crate::character_hub::{adjust_character_money_at_root, purchase_equipment_priced_at_root, PriceMode, PurchaseEquipmentResponse};
     use crate::equipment_catalog::{list_market, MarketCategory, MarketFilter};
@@ -1037,6 +1055,7 @@ fn print_pf_blocks_page_one_stays_whole_with_a_bought_weapon_and_ring_with_no_ra
 /// - a continuation opens page 2 (nothing else of page 1 ran over), and all four at once on Letter
 ///   needs one (the rule fires).
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_page_one_lists_continue_on_page_two_and_no_block_leaves() {
     use crate::print::model::{SheetDocument, SheetRow};
     use crate::print::print_golden::{block_anchor, page_one, PAGE_ONE_BLOCKS};
@@ -1183,6 +1202,7 @@ fn page_one_text(root: &Path, paper: Paper, campaigns: Vec<CampaignNote>) -> (cr
 /// Name and Campaign fields, with no title above them; the name prints once on page 1 (the footer
 /// keeps it, §23.6 Q4); the Identity block has left page 1 (for the Bio section, E2.23). Letter and A4.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_page_one_opens_with_the_portrait_and_name_campaign() {
     let root = seeded("header-no-portrait", ALDRIC_ID);
     for paper in [Paper::Letter, Paper::A4] {
@@ -1228,6 +1248,7 @@ fn png_size(png: &[u8]) -> (i64, i64) {
 /// prints nowhere on page 1; an unreadable one never fails the print: the box prints without it
 /// and the render's warnings name the file. Letter and A4.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_page1_portrait_prints_the_stored_image() {
     let root = seeded("page1-portrait", ALDRIC_ID);
     std::fs::write(root.join("portrait.png"), TEST_PORTRAIT_PNG).expect("the portrait saves");
@@ -1254,6 +1275,7 @@ fn print_pf_blocks_page1_portrait_prints_the_stored_image() {
 /// prints the Pathfinder logo (`resources/print/logos/pf1e.png`, the one image in the PDF) and
 /// never the word "portrait". Letter and A4.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_page1_no_portrait_prints_the_system_logo_never_the_word() {
     let root = seeded("page1-no-portrait", ALDRIC_ID);
     let logo = std::fs::read(Path::new(env!("CARGO_MANIFEST_DIR")).join("resources/print/logos/pf1e.png")).unwrap_or_default();
@@ -1272,6 +1294,7 @@ fn print_pf_blocks_page1_no_portrait_prints_the_system_logo_never_the_word() {
 /// E2.5 (`decisions.md §23.1` item 2): the Campaign field prints the names of the campaigns the
 /// request carries, joined by ", "; with none, a blank write-in line under the label, never a dash.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_campaign_prints_names_or_a_blank_line() {
     let root = seeded("header-campaigns", ALDRIC_ID);
     let campaigns = vec![
@@ -1303,6 +1326,7 @@ fn square_text(text: &str) -> &str {
 /// name) and Conditions (the `custom.json` conditions the screen shows, else a write-in). Every
 /// number is the load response's field, formatted.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_square_block_prints_hp_initiative_encumbrance_and_conditions() {
     use super::pounds;
     let root = seeded("square-aldric", ALDRIC_ID);
@@ -1365,6 +1389,7 @@ fn print_pf_blocks_square_block_prints_hp_initiative_encumbrance_and_conditions(
 /// Aldric as seeded holds none; E2.6's initiative fixture (APG trait Veteran of Battle, saved on
 /// Aldric) prints its note in the box under `Initiative`, on Letter page 1.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_square_block_prints_the_engine_notes() {
     use codex::saved_character::local_store::SavedCharacterStore;
     let document_of = |root: &Path| sheet_document_at_root(root, &request(false, false, false)).expect("the document builds");
@@ -1424,6 +1449,7 @@ fn word_count(text: &str, token: &str) -> usize {
 /// the saves their totals, and each weapon line reads `<name> <attack> <damage total> <critical>`
 /// from the engine rows (`combat.weapon_attack_bonus.<weapon>`, `combat.weapon_damage_total.<weapon>`).
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_page_one_prints_totals_only() {
     let signed = |n: i16| if n >= 0 { format!("+{n}") } else { n.to_string() };
     const CAPTIONS: [&str; 8] = ["Temp", "Base", "Str", "Enh.", "Thr.", "Wield", "Dice", "Dmg"];
@@ -1473,6 +1499,7 @@ fn print_pf_blocks_page_one_prints_totals_only() {
 /// all three saves once under `Saves`. A Dwarf (Aldric with his race saved as `race:dwarf`): Hardy's
 /// words (CRB p.21) print once in the box under `Saves`; Bravery (CRB p.55, Will alone) under `Will`.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_save_notes_print_under_the_saves() {
     use codex::saved_character::local_store::SavedCharacterStore;
     let root = seeded("save-notes-dwarf", ALDRIC_ID);
@@ -1522,6 +1549,7 @@ fn page_one_lines(pdf: &[u8]) -> Vec<String> {
 /// cell (the look's `measure`): a probe narrows the column to 3 of the 12 and Knowledge
 /// (Dungeoneering) shortens while Knowledge (Local), which fits, does not.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_skills_print_one_line_each_with_name_and_total() {
     use crate::print::model::Place;
     let signed = |n: i16| if n >= 0 { format!("+{n}") } else { n.to_string() };
@@ -1591,6 +1619,7 @@ fn print_pf_blocks_skills_print_one_line_each_with_name_and_total() {
 /// on Letter and A4, the parts printed on page 1 add up, with 10, to the AC printed beside them;
 /// the sum is made here, in the test, never in the print.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_armor_class_prints_every_part_from_the_engine() {
     use crate::character_hub::{adjust_character_money_at_root, purchase_equipment_priced_at_root, PriceMode, PurchaseEquipmentResponse};
     use crate::equipment_catalog::{list_market, MarketCategory, MarketFilter};
@@ -1656,6 +1685,7 @@ fn print_pf_blocks_armor_class_prints_every_part_from_the_engine() {
 /// comma list with no write-in line (re-pinned by E2.16, `decisions.md §24.3.3`): no bonus-slot
 /// count, whatever the character's Intelligence (Aldric the fighter, Elowen the wizard). Letter and A4.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_languages_print_a_comma_list_and_write_in_lines() {
     for (tag, id) in [("languages-aldric", ALDRIC_ID), ("languages-elowen", ELOWEN_ID)] {
         let root = seeded(tag, id);
@@ -1679,6 +1709,7 @@ fn print_pf_blocks_languages_print_a_comma_list_and_write_in_lines() {
 /// (E2.27) prints every name on page 1 after `Languages`, whole, on Letter and A4: one comma list,
 /// no write-in row, no Typst warning (`render` asserts it).
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_seven_languages_print_whole_under_the_portrait() {
     let root = seeded("languages-seven", ALDRIC_ID);
     let seven = crate::print::print_proof::ALDRIC_SEVEN_LANGUAGES;
@@ -1702,6 +1733,7 @@ fn print_pf_blocks_seven_languages_print_whole_under_the_portrait() {
 /// Weapons, Attack, Saving Throws stacked in one cell; the right column (7–11, one width): Abilities
 /// then Skills. The page-1 text reads in that order and says "Armor Class" once (the AC box's label).
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_page_one_follows_the_round_two_grid() {
     let place = |x: u8, span: u8, under: bool, rows: u8| serde_json::json!({ "x": x, "span": span, "under": under, "row_span": rows });
     let grid = [
@@ -1745,6 +1777,7 @@ fn print_pf_blocks_page_one_follows_the_round_two_grid() {
 /// to the 2×2 reading order (Land, Fly, Swim, then Climb, which
 /// `print_pf_blocks_page1_speed_is_a_2x2_with_climb_dash` covers).
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_speed_prints_land_swim_fly_boxes() {
     use codex::saved_character::local_store::SavedCharacterStore;
     let as_race = |tag: &str, race: &str| {
@@ -1813,6 +1846,7 @@ fn box_words(note: &codex::rules_core::pilot_compute::conditional_notes::Conditi
 /// response): more lines than the box holds, so the rest continue on page 2, each once, and the
 /// Weapons keep page 1.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_conditional_bonuses_box_lists_every_conditional() {
     use crate::character_custom::CharacterCustomDto;
     use codex::rules_core::pilot_compute::conditional_notes::ConditionalNote;
@@ -1943,6 +1977,7 @@ fn print_pf_blocks_conditional_bonuses_box_lists_every_conditional() {
 /// height (the one-note box's) and its 4 blank lines; every note prints once, on page 1 in the box
 /// or at the top of page 2 under `Conditional Bonuses (continued)`; some do continue.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_conditional_bonuses_overflow_continues_on_page_two() {
     use crate::print::model::SheetRow;
     let root = seeded("box-overflow", ALDRIC_ID);
@@ -1992,6 +2027,7 @@ fn print_pf_blocks_conditional_bonuses_overflow_continues_on_page_two() {
 /// whole. Letter and A4: Aldric (none), Aldric's root holding an Ifrit (Fire 5), an Undine (Cold
 /// 5) and a Human Barbarian 7 (DR 1/—), each built through the creation path's input.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_resistances_print_boxes_and_values() {
     use codex::saved_character::local_store::SavedCharacterStore;
     const LABELS: [&str; 8] = ["Acid", "Cold", "Electricity", "Fire", "Sonic", "Damage Reduction", "Spell Resistance", "Immunities"];
@@ -2080,6 +2116,7 @@ fn pages_text(text: &str, title: &str, pages: usize) -> Vec<String> {
 /// each section's blocks are the operator's list, so no page holds blocks of two sections.
 /// Aldric with every option, Letter and A4.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_each_section_starts_a_page_under_its_title() {
     let root = seeded("sections", ALDRIC_ID);
     for paper in [Paper::Letter, Paper::A4] {
@@ -2131,6 +2168,7 @@ fn print_pf_blocks_each_section_starts_a_page_under_its_title() {
 /// title per section asked for, none of them in page 1's run, and page 1's text prints none.
 /// Aldric with no option and with every option, Letter and A4.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_page_one_carries_no_section_title() {
     let root = seeded("page-one-untitled", ALDRIC_ID);
     for paper in [Paper::Letter, Paper::A4] {
@@ -2175,6 +2213,7 @@ fn text_between<'a>(text: &'a str, from: &str, to: &str) -> &'a str {
 /// <spent> of <granted>` per pool, from the engine's `feats.budget.*` rows; then two blank rows.
 /// Aldric (Weapon Focus (longsword)) and Elowen, Letter and A4.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_feats_print_name_target_and_text() {
     for (tag, id) in [("aldric", ALDRIC_ID), ("elowen", ELOWEN_ID)] {
         let root = seeded(&format!("feats-look-{tag}"), id);
@@ -2243,6 +2282,7 @@ fn print_pf_blocks_feats_print_name_target_and_text() {
 /// with its value and condition, in two columns; the Actions block prints the Actions tab's lines as
 /// a table under `Name`, `Kind`, `Value`. Aldric (Fighter), Elowen (Wizard), Letter and A4.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_class_features_print_in_two_columns() {
     use codex::rules_core::pilot_compute::class_chassis_sheet_rules::skill_ranks_per_level_from_package;
     for (tag, id, class_id, name) in [("aldric", ALDRIC_ID, "class:fighter", "Fighter"), ("elowen", ELOWEN_ID, "class:wizard", "Wizard")] {
@@ -2291,6 +2331,7 @@ const INVENTORY_BLOCKS: [&str; 3] = ["defense", "gear", "money"];
 /// its own look, a Weight column and one blank row), then `gear`, then `money`; nothing else is in
 /// it. Aldric with no option and with every option, Letter and A4.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_inventory_starts_on_a_new_page() {
     let root = seeded("inventory-page", ALDRIC_ID);
     for paper in [Paper::Letter, Paper::A4] {
@@ -2406,6 +2447,7 @@ fn load_words(load: &crate::character_hub::ContainerLoadDto) -> String {
 /// the three limits as the engine states them. Aldric with a Dagger and a Ring of Protection +1
 /// bought and worn, his chain shirt Not Carried and his longsword carried, Letter and A4.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_gear_prints_the_active_set_by_location() {
     use crate::character_hub::{adjust_character_money_at_root, list_held_equipment_stacks_at_root, purchase_equipment_priced_at_root, PriceMode, PurchaseEquipmentResponse};
     use crate::equipment_catalog::{list_market, MarketCategory, MarketFilter};
@@ -2489,6 +2531,7 @@ fn print_pf_blocks_gear_prints_the_active_set_by_location() {
 /// `in-2`, which the `gear` look indents), the container's load beside it as the engine states it
 /// ("Holds 10 of 60 lb"). Aldric carries a Backpack holding a Sack holding a Rope (50 ft.).
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_gear_nests_container_contents() {
     let root = seeded("gear-nested", ALDRIC_ID);
     for item in ["Backpack", "Sack", "Rope (50 ft.)"] {
@@ -2523,6 +2566,7 @@ fn print_pf_blocks_gear_nests_container_contents() {
 /// record's beside it, `Camping Gear (Sack)`, its contents still under it; the other Sack prints
 /// as it did. Aldric carries a Backpack and two Sacks, one renamed and holding a Rope (50 ft.).
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_gear_renamed_copy_prints_its_base_name() {
     use codex::saved_character::equipment_sets::CopyKey;
     let root = seeded("gear-renamed", ALDRIC_ID);
@@ -2547,6 +2591,7 @@ fn print_pf_blocks_gear_renamed_copy_prints_its_base_name() {
 /// SD-42 E4.11 (operator STK-1, `decisions.md §27.5`): a Backpack holding four empty Sacks prints
 /// them as one line, `Sack ×4`, not one line per sack. Aldric carries the Backpack and the Sacks.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_gear_stacks_empty_containers_print_one_line() {
     let root = seeded("gear-stacks-sacks", ALDRIC_ID);
     for item in ["Backpack", "Sack", "Sack", "Sack", "Sack"] {
@@ -2565,6 +2610,7 @@ fn print_pf_blocks_gear_stacks_empty_containers_print_one_line() {
 /// SD-42 E4.11: with a Rope (50 ft.) in one of the four Sacks, that Sack prints as its own line
 /// with the rope under it, then `Sack ×3`.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_gear_stacks_a_filled_container_prints_apart() {
     let root = seeded("gear-stacks-filled", ALDRIC_ID);
     for item in ["Backpack", "Sack", "Sack", "Sack", "Sack", "Rope (50 ft.)"] {
@@ -2587,6 +2633,7 @@ fn print_pf_blocks_gear_stacks_a_filled_container_prints_apart() {
 /// when it is; a Not Carried weapon is not on it. Aldric (longsword in hand) carrying a Dagger,
 /// with a Shortbow left Not Carried.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_gear_weapons_in_hand_then_carried_then_unarmed() {
     let root = seeded("gear-weapons-order", ALDRIC_ID);
     hold(&root, "Dagger (Base)", ActiveState::SelectedInactive);
@@ -2614,6 +2661,7 @@ fn print_pf_blocks_gear_weapons_in_hand_then_carried_then_unarmed() {
 /// its line, with "<kind>: <n> carried" when the engine counts any; the others print none; the
 /// global Ammunition row is gone from the look. Aldric carrying a Longbow and three Arrows (20).
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_gear_ammunition_boxes_only_under_projectile_weapons() {
     let root = seeded("gear-ammunition", ALDRIC_ID);
     hold(&root, "Longbow (Base)", ActiveState::SelectedInactive);
@@ -2654,6 +2702,7 @@ fn print_pf_blocks_gear_ammunition_boxes_only_under_projectile_weapons() {
 /// carrying a Dagger written with two properties and a 2d4 die; with `PRINT_PF_BLOCKS_OUT` set the
 /// PDF is kept as `aldric-copy-overrides.pdf`.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_gear_properties() {
     use codex::saved_character::equipment_sets::{self, CopyKey};
     let root = seeded("gear-properties", ALDRIC_ID);
@@ -2686,6 +2735,7 @@ fn print_pf_blocks_gear_properties() {
 /// (an imported "Mourn", base Longsword, `_DAMAGE|2d4`) beside a plain Longsword: each line of the
 /// Weapons block prints its own copy's damage total, read off the engine's per-copy row.
 #[test]
+#[ignore = "slow"]
 fn per_copy_weapon_rows_two_longswords_print_their_own_dice() {
     use codex::saved_character::equipment_sets::{self, CopyKey};
     const SWORD: &str = "Longsword (Base)";
@@ -2719,6 +2769,7 @@ fn per_copy_weapon_rows_two_longswords_print_their_own_dice() {
 /// SD-42 E4.15: a character with one weapon per kind, or two copies that total the same, gets no
 /// per-copy row and no copy key on the wire: every seed, and Aldric holding two plain Daggers.
 #[test]
+#[ignore = "slow"]
 fn per_copy_weapon_rows_one_per_kind_unchanged() {
     let per_copy = |loaded: &crate::character_hub::LoadSavedCharacterResponse| -> Vec<String> {
         let ids = loaded.explanations.iter().filter_map(|row| row.id.strip_prefix("combat.weapon_damage_total.")).filter(|key| key.contains('.')).map(str::to_owned);
@@ -2743,6 +2794,7 @@ fn per_copy_weapon_rows_one_per_kind_unchanged() {
 /// created item prints with the weight it states. Aldric carrying three Arrows (20) and a created
 /// Lucky Charm of 0.5 lb.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_gear_stacks_and_created_items() {
     let root = seeded("gear-stacks", ALDRIC_ID);
     for _ in 0..3 {
@@ -2770,6 +2822,7 @@ fn print_pf_blocks_gear_stacks_and_created_items() {
 /// "Ignore container capacity limits" on, the flag goes and the override prints in the Custom
 /// block's override line as the others do. A created Tiny Box (holds 1 lb) holding a Rope (50 ft.).
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_gear_capacity_override_hides_the_flag() {
     let root = seeded("gear-capacity", ALDRIC_ID);
     hold(&root, "Rope (50 ft.)", ActiveState::SelectedInactive);
@@ -2806,6 +2859,7 @@ fn print_pf_blocks_gear_capacity_override_hides_the_flag() {
 /// under the bow, Camping with its load. A4 and Letter; with `PRINT_PF_BLOCKS_OUT` set the four PDFs
 /// are kept as `<seed>-stocked-<paper>.pdf` for the operator gate.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_gate_stocked_set_prints_by_location() {
     use crate::character_hub::{create_equipment_set_at_root, list_held_equipment_stacks_at_root};
     use codex::saved_character::equipment_sets::Location;
@@ -2858,6 +2912,7 @@ fn print_pf_blocks_gate_stocked_set_prints_by_location() {
 /// E3.2: Money is a block of its own: four coin boxes, PP, GP, SP and CP, each holding the Gear
 /// tab's value (`load_character_money`), then a write-in ledger of four lines. Aldric, Letter and A4.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_money_prints_four_coin_boxes() {
     let root = seeded("money-boxes", ALDRIC_ID);
     crate::character_hub::adjust_character_money_at_root(&root, 1_234_567).expect("money adjusts");
@@ -2896,6 +2951,7 @@ fn print_pf_blocks_money_prints_four_coin_boxes() {
 /// `class_spell.<class>.total_spells_per_day.spell_level_<n>`). Custom and Pets print as compact
 /// tables in looks of their own. Elowen (Wizard 5: Light, Fireball) and Aldric (no spell), Letter and A4.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_spells_print_used_boxes_per_level() {
     let root = seeded("spells-look-elowen", ELOWEN_ID);
     let loaded = load_saved_character_at_root(&root).expect("Elowen loads");
@@ -2985,6 +3041,7 @@ fn print_pf_blocks_spells_print_used_boxes_per_level() {
 /// Each field is the spell rule's own words (its stat-block lines), never re-derived. Elowen's
 /// Fireball and Light, Letter and A4.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_spellbook_prints_card_entries() {
     let root = seeded("spellbook-cards-elowen", ELOWEN_ID);
     let loaded = load_saved_character_at_root(&root).expect("Elowen loads");
@@ -3039,6 +3096,7 @@ const BIO_LABELS: [&str; 13] = ["Alignment", "Deity", "Sex", "Age", "Height", "W
 /// Aldric with a saved bio (Hair left empty), a Biography of two paragraphs and one campaign,
 /// Letter and A4.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_bio_prints_every_detail_then_notes_then_ruled_lines() {
     let root = seeded("bio-page", ALDRIC_ID);
     let bio = CharacterBioDto {
@@ -3114,6 +3172,7 @@ fn print_pf_blocks_bio_prints_every_detail_then_notes_then_ruled_lines() {
 /// as the Bio section's first block, and page 1 and the sections before Bio print none of the
 /// details' labels. Aldric with Bio ticked and with every option, Letter.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_no_identity_block_before_the_bio() {
     let root = seeded("no-identity", ALDRIC_ID);
     for (options, all) in [("bio", false), ("all", true)] {
@@ -3236,6 +3295,7 @@ fn math_pages(document: &crate::print::model::SheetDocument, pdf: &[u8]) -> Stri
 /// dropped at E2.9–E2.11: each line the E2.MC tree printed in a page-1 breakdown cell (the list
 /// above) prints on the math pages, then the derivation lines. Aldric and Elowen, Letter and A4.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_math_pages_print_every_page_one_breakdown() {
     for (tag, id) in [("breakdown-aldric", ALDRIC_ID), ("breakdown-elowen", ELOWEN_ID)] {
         let root = seeded(tag, id);
@@ -3265,6 +3325,7 @@ fn print_pf_blocks_math_pages_print_every_page_one_breakdown() {
 /// typeset alone (its title and blocks, no page 1 and no other section), it prints every breakdown
 /// line and the derivation lines. Aldric and Elowen, Letter.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_math_pages_print_without_the_main_sheet() {
     for (tag, id) in [("math-alone-aldric", ALDRIC_ID), ("math-alone-elowen", ELOWEN_ID)] {
         let root = seeded(tag, id);
@@ -3291,6 +3352,7 @@ fn print_pf_blocks_math_pages_print_without_the_main_sheet() {
 /// level, by the ledger's names. Elowen (Wizard 5) prints five entries, Aldric (Fighter 3) three.
 /// Every option (until E4.1 the section prints with the `all` set only), Letter and A4.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_progression_prints_each_level() {
     for (tag, id, levels) in [("progression-elowen", ELOWEN_ID, 5), ("progression-aldric", ALDRIC_ID, 3)] {
         let root = seeded(tag, id);
@@ -3343,6 +3405,7 @@ fn print_pf_blocks_progression_prints_each_level() {
 /// parts a line from its words and no words print against the captions repeated on the next page.
 /// Elowen's A4 Actions table crosses page 3 to 4 at the Languages trait.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_a_table_line_keeps_its_words_on_its_page() {
     let unspaced = |text: &str| text.chars().filter(|c| !c.is_whitespace()).collect::<String>();
     for (tag, id) in [("aldric", ALDRIC_ID), ("elowen", ELOWEN_ID)] {
@@ -3369,6 +3432,7 @@ fn print_pf_blocks_a_table_line_keeps_its_words_on_its_page() {
 /// the line with no total; `SheetBlock::new` pads every row to one value, so the look must not take
 /// the padded line for a skill line, which prints no words.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_ranks_with_no_panel_total_print_their_words() {
     use crate::print::model::{SheetBlock, SheetRow};
     const WORDS: &str = "Craft (Pottery): 1 ranks, total —";
@@ -3418,6 +3482,7 @@ fn with_notes(root: &Path, notes: &str) {
 /// its title (a page of its own) over its blocks. The eight come in box order. Aldric with a Notes
 /// text, Letter and A4.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_each_section_is_a_list() {
     let root = seeded("section-lists", ALDRIC_ID);
     with_notes(&root, ALDRIC_NOTES);
@@ -3498,6 +3563,7 @@ fn print_pf_blocks_no_section_is_refused() {
 /// unticked (and the first-time default, a request naming only the paper): no `Notes` title
 /// anywhere. An empty Notes field, ticked, prints the title over a page to write on. Letter and A4.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_notes_section_prints_only_when_ticked() {
     let root = seeded("notes-section", ALDRIC_ID);
     with_notes(&root, ALDRIC_NOTES);
@@ -3542,6 +3608,7 @@ const TITLE_BOX_LOOKS: [&str; 9] = ["speed", "square-block", "abilities", "skill
 /// Encumbrance, Abilities, Skills, Weapons, Attack, Saving Throws, Conditional Bonuses,
 /// Resistances); no page-1 look keeps the old underline. Aldric and Elowen, Letter and A4.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_page1_every_section_title_is_a_filled_box() {
     const ELEVEN: [&str; 11] = ["Speed", "Hit Points", "Initiative", "Encumbrance", "Abilities", "Skills", "Weapons", "Attack", "Saving Throws", "Conditional Bonuses", "Resistances"];
     for look in TITLE_BOX_LOOKS {
@@ -3571,6 +3638,7 @@ fn print_pf_blocks_page1_every_section_title_is_a_filled_box() {
 /// SD-41 E4.2 (`decisions.md §34` (2)): Resistances and Conditional Bonuses swap places on page 1:
 /// the Resistances block sits under the Saving Throws, the Conditional Bonuses box under it.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_page1_resistances_precede_conditional_bonuses() {
     let root = seeded("swap-aldric", ALDRIC_ID);
     for paper in [Paper::Letter, Paper::A4] {
@@ -3586,6 +3654,7 @@ fn print_pf_blocks_page1_resistances_precede_conditional_bonuses() {
 /// bonuses the engine states print in it, no ruled write-in line is drawn, and the box keeps its
 /// height (10 lines of 0.4 cm). Aldric (Bravery), Letter and A4.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_page1_conditional_box_has_no_ruled_lines() {
     let (_, source) = crate::print::typst::LOOKS.iter().find(|(name, _)| *name == "conditional-bonuses").expect("the look exists");
     assert!(!source.contains("bottom:"), "no ruled line (a bottom stroke) inside the box");
@@ -3605,6 +3674,7 @@ fn print_pf_blocks_page1_conditional_box_has_no_ruled_lines() {
 /// skill line shaded, the others not. The look states its shade and its line counts
 /// (`skills-look`). Aldric and Elowen, Letter and A4.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_page1_skills_alternate_rows_shaded() {
     for (tag, id) in [("skills-shade-aldric", ALDRIC_ID), ("skills-shade-elowen", ELOWEN_ID)] {
         let root = seeded(tag, id);
@@ -3627,6 +3697,7 @@ fn print_pf_blocks_page1_skills_alternate_rows_shaded() {
 /// carried → Unarmed), and the look prints exactly those lines (`weapons-look`). Aldric and
 /// Elowen, Letter and A4.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_page1_weapons_has_no_blank_rows() {
     let (_, source) = crate::print::typst::LOOKS.iter().find(|(name, _)| *name == "weapons").expect("the look exists");
     assert!(!source.contains("write-line"), "no ruled write-in line in the Weapons look");
@@ -3650,6 +3721,7 @@ fn print_pf_blocks_page1_weapons_has_no_blank_rows() {
 /// Vanara: 20 ft.), else "—" with no row behind it (Aldric, Human), never a made-up value.
 /// Letter and A4.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_page1_speed_is_a_2x2_with_climb_dash() {
     use codex::saved_character::local_store::SavedCharacterStore;
     let vanara = seeded("speed-climb-vanara", ALDRIC_ID);
@@ -3687,6 +3759,7 @@ fn print_pf_blocks_page1_speed_is_a_2x2_with_climb_dash() {
 /// replace, `decisions.md §30` Q-2.2). The expected rows are typed from the books here, not read
 /// back from the table.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_rest_prints_the_wizard_elf_rows_after_the_bio_page_and_the_override_instead() {
     use codex::saved_character::local_store::SavedCharacterStore;
     let root = seeded("rest-wizard-elf", ELOWEN_ID);
@@ -3753,6 +3826,7 @@ fn print_pf_blocks_rest_prints_the_wizard_elf_rows_after_the_bio_page_and_the_ov
 /// tab's order; each pick's name is the sub-tab's own Selected label (`list_ability_options_at_root`).
 /// A Rogue 6 with three rogue talents, favored Rogue and a hit point at level 1.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_chosen_abilities_per_subtab_print_under_each_heading() {
     use crate::abilities::{add_ability_selection_at_root, list_ability_options_at_root};
     let root = seeded("chosen-abilities", ALDRIC_ID);

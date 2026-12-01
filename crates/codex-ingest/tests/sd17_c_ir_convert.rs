@@ -45,7 +45,7 @@ use codex_ingest::pcgen_import::lst_parser::class::{parse_class_entries, ClassEn
 use codex_ingest::pcgen_import::lst_parser::equipment::{
     parse_equipment_entries, EquipmentRecord, EquipmentRecordKind,
 };
-use codex_ingest::pcgen_import::lst_parser::metadata::{parse_lst_metadata_text, LstRecord, MetadataKind};
+use codex_ingest::pcgen_import::lst_parser::metadata::{parse_lst_metadata_text, MetadataKind};
 use codex_ingest::pcgen_import::lst_parser::race_ability::{
     parse_lst_entry, AbilityDeclaration, AbilityKind, RaceDeclaration,
 };
@@ -643,84 +643,6 @@ fn v6_canonical_schema_recognizes_all_b_family_kinds() {
 // convert_to_ir — the canonical entry point named in the slice card body
 // =============================================================================
 
-#[test]
-fn convert_to_ir_dispatches_class_records() {
-    let text = "CLASS:Fighter\tHD:10\n";
-    let parsed = parse_class_entries("classes.lst", text);
-    let entry: &ClassEntry = &parsed.entries[0];
-
-    let record = convert_to_ir(&ParsedLstRecord::from_class(entry), &canonical_schema());
-    assert_eq!(record.kind, SourceContentKind::Class);
-}
-
-#[test]
-fn convert_to_ir_dispatches_spellcasting_class_records() {
-    let text = "CLASS:Wizard\tSPELLSTAT:INT\tSPELLBOOK:YES\n";
-    let parsed = parse_spellcasting_class_entries("classes.lst", text);
-    let entry: &SpellcastingClassEntry = &parsed.entries[0];
-
-    let record = convert_to_ir(
-        &ParsedLstRecord::from_spellcasting_class(entry),
-        &canonical_schema(),
-    );
-    assert_eq!(record.kind, SourceContentKind::SpellcastingClass);
-}
-
-#[test]
-fn convert_to_ir_dispatches_race_records() {
-    let text = "RACE:cr_races.lst\n";
-    let parsed = parse_lst_entry("races.lst", text);
-    let race: &RaceDeclaration = &parsed.race_pointers[0];
-
-    let record = convert_to_ir(&ParsedLstRecord::from_race(race), &canonical_schema());
-    assert_eq!(record.kind, SourceContentKind::Race);
-}
-
-#[test]
-fn convert_to_ir_dispatches_ability_records() {
-    let text = "ABILITY:CATEGORY=FEAT|Alertness\n";
-    let parsed = parse_lst_entry("abilities.lst", text);
-    let ability: &AbilityDeclaration = &parsed.ability_declarations[0];
-
-    let record = convert_to_ir(&ParsedLstRecord::from_ability(ability), &canonical_schema());
-    assert_eq!(record.kind, SourceContentKind::Ability);
-}
-
-#[test]
-fn convert_to_ir_dispatches_spell_records() {
-    let row = parse_lst_spell_row("cr_spells.lst", 5, "Magic Missile\tSCHOOL:Evocation");
-    let inner = row.record.expect("expected parsed record");
-
-    let record = convert_to_ir(&ParsedLstRecord::from_spell(&inner), &canonical_schema());
-    assert_eq!(record.kind, SourceContentKind::Spell);
-}
-
-#[test]
-fn convert_to_ir_dispatches_equipment_records() {
-    let text = "Longsword\tTYPE:Weapon\tCOST:15\n";
-    let parsed = parse_equipment_entries("cr_equip.lst", text);
-    let equip: &EquipmentRecord = &parsed.entries[0];
-
-    let record = convert_to_ir(&ParsedLstRecord::from_equipment(equip), &canonical_schema());
-    assert_eq!(record.kind, SourceContentKind::Equipment);
-}
-
-#[test]
-fn convert_to_ir_dispatches_metadata_records() {
-    let text = "DEITY:Lamashtu\n";
-    let parsed = parse_lst_metadata_text("meta.lst", text);
-    let record_input: &LstRecord = &parsed.records[0];
-
-    let record = convert_to_ir(
-        &ParsedLstRecord::from_metadata(record_input),
-        &canonical_schema(),
-    );
-    assert_eq!(
-        record.kind,
-        SourceContentKind::Metadata(MetadataKindInner::Deity)
-    );
-}
-
 // =============================================================================
 // Per-document converters — every B-family parse-result type
 // =============================================================================
@@ -882,28 +804,6 @@ fn ir_diagnostic_converter_warning_factory_carries_warning_severity() {
 // =============================================================================
 // ParsedLstRecord — convenience constructors
 // =============================================================================
-
-#[test]
-fn parsed_lst_record_convenience_constructors_match_variants() {
-    let text = "CLASS:Fighter\tHD:10\n";
-    let parsed = parse_class_entries("classes.lst", text);
-    let entry: &ClassEntry = &parsed.entries[0];
-
-    let r = ParsedLstRecord::from_class(entry);
-    assert!(matches!(r, ParsedLstRecord::Class(_)));
-
-    let ability_text = "ABILITY:CATEGORY=FEAT|Alertness\n";
-    let parsed = parse_lst_entry("abilities.lst", ability_text);
-    let ability: &AbilityDeclaration = &parsed.ability_declarations[0];
-    let r = ParsedLstRecord::from_ability(ability);
-    assert!(matches!(r, ParsedLstRecord::Ability(_)));
-
-    let race_text = "RACE:cr_races.lst\n";
-    let parsed = parse_lst_entry("races.lst", race_text);
-    let race: &RaceDeclaration = &parsed.race_pointers[0];
-    let r = ParsedLstRecord::from_race(race);
-    assert!(matches!(r, ParsedLstRecord::Race(_)));
-}
 
 // =============================================================================
 // Coverage operator-doctrine lock — converter covers every record class

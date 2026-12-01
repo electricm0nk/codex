@@ -73,6 +73,7 @@ fn sha256_hex(bytes: &[u8]) -> String {
 }
 
 #[test]
+#[ignore = "slow"]
 fn pf_seed_render_hash_renders_every_seed_deterministically() {
     let first_dir = fresh_app_data_dir("a");
     let second_dir = fresh_app_data_dir("b");

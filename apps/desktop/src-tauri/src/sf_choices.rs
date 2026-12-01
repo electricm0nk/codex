@@ -607,6 +607,7 @@ mod tests {
     /// each (EAC, KAC, starting/spent/remaining credits, bulk: 24 of 24) equal E0.4's, and every
     /// sheet total equals the seed's hand-valued input's (`sf_adapter::tests::seeds`, 160 of 160).
     #[test]
+    #[ignore = "slow"]
     fn the_seeds_given_their_loadout_through_the_dialog_have_their_hand_values() {
         let characters = tempdir("sf-choices-seeds");
         let hand = crate::sf_adapter::tests::hand_values();

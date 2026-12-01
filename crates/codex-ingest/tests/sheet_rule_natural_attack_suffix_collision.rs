@@ -90,6 +90,7 @@ fn assert_all_ids_unique(unit: &str, converted: &Converted) {
 }
 
 #[test]
+#[ignore = "slow"]
 fn chimera_two_head_bites_no_longer_collide_on_natural0() {
     let chimera = convert_unit("bestiary:monster:chimera");
     assert_all_ids_unique("chimera", &chimera);
@@ -103,6 +104,7 @@ fn chimera_two_head_bites_no_longer_collide_on_natural0() {
 }
 
 #[test]
+#[ignore = "slow"]
 fn glabrezu_three_way_collision_no_longer_collides_on_natural0() {
     let glabrezu = convert_unit("bestiary:monster:demon_glabrezu");
     assert_all_ids_unique("demon_glabrezu", &glabrezu);

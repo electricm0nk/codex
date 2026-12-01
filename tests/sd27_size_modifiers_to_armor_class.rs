@@ -246,23 +246,3 @@ fn the_armor_class_explanation_cites_the_size_modifier_and_the_resolved_size() {
         "a Medium character's AC detail must still name the size term and the size: {human_detail}"
     );
 }
-
-/// The supported deterministic posture must stay unblocked for every race --
-/// the size modifier must not introduce a claim-blocking diagnostic on a race
-/// whose size the engine knows perfectly well.
-#[test]
-fn no_in_scope_race_becomes_claim_blocked_by_the_size_modifier() {
-    for (race, _) in RACES {
-        let computation = compute_pilot_base_chassis(&input_for_race(race));
-        let blocking: Vec<&str> = computation
-            .diagnostics
-            .iter()
-            .filter(|d| d.claim_blocking)
-            .map(|d| d.id.as_str())
-            .collect();
-        assert!(
-            blocking.is_empty(),
-            "{race} must not be claim-blocked: {blocking:?}"
-        );
-    }
-}

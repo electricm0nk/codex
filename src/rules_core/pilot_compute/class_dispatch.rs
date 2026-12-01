@@ -2402,6 +2402,7 @@ mod apg_canonical_choice_path_a_tests {
     /// narrowing improves exactly the posture it claims to and nothing
     /// else.
     #[test]
+    #[ignore = "slow"]
     fn without_the_canonical_choice_every_original_blocker_still_fires() {
         for (class_id, want) in [
             (

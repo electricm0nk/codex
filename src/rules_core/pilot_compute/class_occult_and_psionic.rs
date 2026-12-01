@@ -4554,6 +4554,7 @@ mod prestige_alone_tests {
     /// rule's own text; `class_chassis.unsupported` is absent (the class IS
     /// known); and no chassis number is emitted (no half sheet).
     #[test]
+    #[ignore = "slow"]
     fn a_prestige_class_alone_states_the_game_rule() {
         let entries = census();
         let fixture = load_sweep_fixture().expect("shared deterministic fixture must load");

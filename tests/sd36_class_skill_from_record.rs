@@ -40,6 +40,7 @@ fn barbarian_gets_the_class_skill_bonus_its_record_grants() {
 /// line carries the class-skill bonus exactly when the record grants the skill. Printed with its
 /// denominator; asserted 0 mismatches.
 #[test]
+#[ignore = "slow"]
 fn every_census_class_prints_the_class_skill_bonus_its_record_grants() {
     let fixture = load_sweep_fixture().expect("fixture");
     let mut checked = 0usize;

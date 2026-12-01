@@ -1,18 +1,23 @@
-//! SD-19 §2.4 spell-school card: Abjuration.
+//! SD-19 §2.4 spell-school cards: all nine schools.
 //!
-//! Proves every real-corpus Abjuration spell in `cr_spells.lst` (73 records,
-//! independently confirmed via `grep -c "SCHOOL:Abjuration"
-//! cr_spells.lst`, and the "Shield of Faith" record independently confirmed
-//! via `grep -n "^Shield of Faith\b" cr_spells.lst` before this test was
-//! written, per the loop instruction's Step 4 corpus-existence check) is (a)
+//! Proves every real-corpus spell of each school in `cr_spells.lst` is (a)
 //! resolvable via `spell_id_resolve`, and (b) present in
-//! `CorpusPilotReceipt.corpus_derived.school_coverage[Abjuration].spells`
-//! after a call to `compute_pilot_with_corpus`.
+//! `CorpusPilotReceipt.corpus_derived.school_coverage[<school>].spells`
+//! after a call to `compute_pilot_with_corpus`. Each school's record count
+//! (`grep -c "SCHOOL:<School>" cr_spells.lst`) and one named record
+//! (`grep -n "^<Spell>\b" cr_spells.lst`) were independently confirmed before
+//! the per-school tests were written, per the loop instruction's Step 4
+//! corpus-existence check.
+//!
+//! STC-44 E3.3 merged the nine per-school files (Abjuration … Universal) into
+//! this one: they held the same two tests, differing only in the school, its
+//! pinned count and its named record, so each test now runs over the `SCHOOLS`
+//! table.
 //!
 //! Reads the real PCGen corpus directly (the per-cycle `CORPUS_ROOT`
 //! pattern from `decisions.md` §6.6, distinct from the slice-ship
 //! `sd19_seam_shapes_correctness` test's checked-in fixtures) rather than
-//! hand-copying 73 fixture files. Skips with a documented `eprintln!` when
+//! hand-copying fixture files. Skips with a documented `eprintln!` when
 //! `CORPUS_ROOT` is unset, matching SD-17-B-4/B-5's skip semantics.
 
 use std::path::PathBuf;
@@ -29,6 +34,19 @@ use codex::rules_core::rules_catalog::crb::spell_list::Pf1SchoolId;
 use codex::rules_core::source_content::{SourcePackageContent, SourceRef};
 use codex::rules_core::spell_resolver::spell_id_resolve;
 
+/// Each school: its `SCHOOL:` token, its id, its pinned record count and one named record.
+const SCHOOLS: &[(&str, Pf1SchoolId, usize, &str)] = &[
+    ("Abjuration", Pf1SchoolId::Abjuration, 73, "Shield of Faith"),
+    ("Conjuration", Pf1SchoolId::Conjuration, 116, "Acid Arrow"),
+    ("Divination", Pf1SchoolId::Divination, 50, "Comprehend Languages"),
+    ("Enchantment", Pf1SchoolId::Enchantment, 60, "Aid"),
+    ("Evocation", Pf1SchoolId::Evocation, 87, "Burning Hands"),
+    ("Illusion", Pf1SchoolId::Illusion, 47, "Blur"),
+    ("Necromancy", Pf1SchoolId::Necromancy, 62, "Animate Dead"),
+    ("Transmutation", Pf1SchoolId::Transmutation, 152, "Air Walk"),
+    ("Universal", Pf1SchoolId::Universal, 5, "Wish"),
+];
+
 fn corpus_root() -> Option<PathBuf> {
     match std::env::var("CORPUS_ROOT") {
         Ok(value) => {
@@ -43,10 +61,10 @@ fn cr_spells_path(root: &std::path::Path) -> PathBuf {
     root.join("pathfinder/paizo/roleplaying_game/core_rulebook/cr_spells.lst")
 }
 
-fn base_input() -> CharacterInput {
+fn base_input(label: &str) -> CharacterInput {
     CharacterInput {
-        case_id: Some("sd19_school_abjuration".to_string()),
-        source_package_id: "sd19_school_abjuration".to_string(),
+        case_id: Some(label.to_string()),
+        source_package_id: label.to_string(),
         chosen: ChosenCharacterState {
             selected_traits: Vec::new(),
             race_id: "human".to_string(),
@@ -74,114 +92,118 @@ fn base_input() -> CharacterInput {
     }
 }
 
-#[test]
-fn abjuration_school_spell_count_matches_real_corpus() {
+/// The `cr_spells.lst` path when `CORPUS_ROOT` holds it; `None` (with the skip printed) otherwise.
+fn cr_spells_or_skip() -> Option<PathBuf> {
     let Some(root) = corpus_root() else {
         eprintln!(
             "CORPUS_ROOT not set or not a directory; skipping (set \
              CORPUS_ROOT=$HOME/workspace/repos/pcgen/data to enable)"
         );
-        return;
+        return None;
     };
     let cr_spells = cr_spells_path(&root);
     if !cr_spells.is_file() {
         eprintln!("canonical cr_spells.lst not present at {}; skipping", cr_spells.display());
-        return;
+        return None;
     }
-
-    let spell_file = parse_lst_spell_file(&cr_spells).expect("cr_spells.lst must parse");
-    let abjuration: Vec<_> = spell_file
-        .records
-        .iter()
-        .filter(|r| r.school.as_deref() == Some("Abjuration"))
-        .collect();
-
-    // Pinned to the real corpus's own count, independently grepped before
-    // this test was written (see module doc comment).
-    assert_eq!(
-        abjuration.len(),
-        73,
-        "expected 73 SCHOOL:Abjuration records in cr_spells.lst"
-    );
-    assert!(
-        abjuration.iter().any(|r| r.name == "Shield of Faith"),
-        "expected 'Shield of Faith' among the resolved Abjuration records"
-    );
+    Some(cr_spells)
 }
 
 #[test]
-fn every_abjuration_spell_resolves_and_reaches_school_coverage() {
-    let Some(root) = corpus_root() else {
-        eprintln!(
-            "CORPUS_ROOT not set or not a directory; skipping (set \
-             CORPUS_ROOT=$HOME/workspace/repos/pcgen/data to enable)"
-        );
+fn every_school_spell_count_matches_real_corpus() {
+    let Some(cr_spells) = cr_spells_or_skip() else {
         return;
     };
-    let cr_spells = cr_spells_path(&root);
-    if !cr_spells.is_file() {
-        eprintln!("canonical cr_spells.lst not present at {}; skipping", cr_spells.display());
-        return;
-    }
-
     let spell_file = parse_lst_spell_file(&cr_spells).expect("cr_spells.lst must parse");
-    let abjuration_records: Vec<_> = spell_file
-        .records
-        .iter()
-        .filter(|r| r.school.as_deref() == Some("Abjuration"))
-        .collect();
-    assert!(!abjuration_records.is_empty(), "corpus-existence check must find Abjuration records");
+    for &(school, _, expected_count, named) in SCHOOLS {
+        let records: Vec<_> = spell_file
+            .records
+            .iter()
+            .filter(|r| r.school.as_deref() == Some(school))
+            .collect();
 
-    let source_ref = SourceRef {
-        source_path: cr_spells.display().to_string(),
-        line: 1,
-    };
-    let mut corpus = SourcePackageContent::empty("sd19_school_abjuration", source_ref);
-    for record in &abjuration_records {
-        corpus.push(convert_spell_record(record));
-    }
-
-    // (a) every Abjuration spell resolves via spell_id_resolve.
-    for record in &abjuration_records {
+        // Pinned to the real corpus's own count, independently grepped before
+        // the per-school test was written (see module doc comment).
+        assert_eq!(
+            records.len(),
+            expected_count,
+            "expected {expected_count} SCHOOL:{school} records in cr_spells.lst"
+        );
         assert!(
-            spell_id_resolve(&record.name, RuleSetId::Crb, &corpus).is_some(),
-            "expected spell_id_resolve to resolve Abjuration spell '{}'",
-            record.name
+            records.iter().any(|r| r.name == named),
+            "expected '{named}' among the resolved {school} records"
         );
     }
-
-    // (b) every Abjuration spell is present in
-    // corpus_derived.school_coverage[Abjuration].spells after a call to
-    // compute_pilot_with_corpus. (c) each selection is tagged with a real
-    // acquisition_mode on the input side.
-    let mut input = base_input();
-    for record in &abjuration_records {
-        input.chosen.spells_selected.push(SpellSelection {
-            spell_id: record.name.clone(),
-            source_class_id: "wizard".to_string(),
-            acquisition_mode: AcquisitionMode::Known,
-        });
-    }
-
-    let receipt = compute_pilot_with_corpus(&input, &corpus);
-    let coverage = receipt
-        .corpus_derived
-        .school_coverage
-        .get(&Pf1SchoolId::Abjuration)
-        .expect("expected an Abjuration entry in corpus_derived.school_coverage");
-
-    let mut expected: Vec<String> = abjuration_records.iter().map(|r| r.name.clone()).collect();
-    expected.sort();
-    assert_eq!(
-        coverage.spells, expected,
-        "expected school_coverage[Abjuration].spells to carry every real-corpus Abjuration spell"
-    );
-
-    // (d) the row's grounding reaches the foundation slice's table store
-    // through the bootstrap "Alarm" cell.
-    assert!(
-        coverage.table_cell.is_some(),
-        "expected school_coverage[Abjuration].table_cell to resolve through the foundation slice's table store"
-    );
 }
 
+#[test]
+fn every_spell_of_every_school_resolves_and_reaches_school_coverage() {
+    let Some(cr_spells) = cr_spells_or_skip() else {
+        return;
+    };
+    let spell_file = parse_lst_spell_file(&cr_spells).expect("cr_spells.lst must parse");
+    for &(school, school_id, _, _) in SCHOOLS {
+        let school_records: Vec<_> = spell_file
+            .records
+            .iter()
+            .filter(|r| r.school.as_deref() == Some(school))
+            .collect();
+        assert!(
+            !school_records.is_empty(),
+            "corpus-existence check must find {school} records"
+        );
+
+        let label = format!("cr_spells_{}", school.to_lowercase());
+        let source_ref = SourceRef {
+            source_path: cr_spells.display().to_string(),
+            line: 1,
+        };
+        let mut corpus = SourcePackageContent::empty(&label, source_ref);
+        for record in &school_records {
+            corpus.push(convert_spell_record(record));
+        }
+
+        // (a) every spell of the school resolves via spell_id_resolve.
+        for record in &school_records {
+            assert!(
+                spell_id_resolve(&record.name, RuleSetId::Crb, &corpus).is_some(),
+                "expected spell_id_resolve to resolve {school} spell '{}'",
+                record.name
+            );
+        }
+
+        // (b) every spell of the school is present in
+        // corpus_derived.school_coverage[school].spells after a call to
+        // compute_pilot_with_corpus. (c) each selection is tagged with a real
+        // acquisition_mode on the input side.
+        let mut input = base_input(&label);
+        for record in &school_records {
+            input.chosen.spells_selected.push(SpellSelection {
+                spell_id: record.name.clone(),
+                source_class_id: "wizard".to_string(),
+                acquisition_mode: AcquisitionMode::Known,
+            });
+        }
+
+        let receipt = compute_pilot_with_corpus(&input, &corpus);
+        let coverage = receipt
+            .corpus_derived
+            .school_coverage
+            .get(&school_id)
+            .unwrap_or_else(|| panic!("expected a {school} entry in corpus_derived.school_coverage"));
+
+        let mut expected: Vec<String> = school_records.iter().map(|r| r.name.clone()).collect();
+        expected.sort();
+        assert_eq!(
+            coverage.spells, expected,
+            "expected school_coverage[{school}].spells to carry every real-corpus {school} spell"
+        );
+
+        // (d) the row's grounding reaches the foundation slice's table store
+        // through the bootstrap table cell.
+        assert!(
+            coverage.table_cell.is_some(),
+            "expected school_coverage[{school}].table_cell to resolve through the foundation slice's table store"
+        );
+    }
+}

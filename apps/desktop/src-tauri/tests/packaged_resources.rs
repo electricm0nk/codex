@@ -66,6 +66,7 @@ fn assert_bundled(root: &Path, relative: &str) {
 }
 
 #[test]
+#[ignore = "slow"]
 fn the_packaged_bundle_carries_everything_the_rules_engine_reads() {
     let root = packaged_root();
     assert!(codex::set_data_root(root.clone()), "data root must install on first call");

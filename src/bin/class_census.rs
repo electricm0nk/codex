@@ -549,6 +549,7 @@ mod tests {
     /// computed`) made `docs/architecture/status.md` print "93 of 135" for
     /// a population of 61.
     #[test]
+    #[ignore = "slow"]
     fn partition_non_prestige_never_folds_in_the_prestige_ids() {
         let entries = census();
         let ids = entries.len();

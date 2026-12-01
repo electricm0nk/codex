@@ -265,6 +265,7 @@ fn census_ids() -> Vec<String> {
 /// reader returns at level 1 and at level 20 is re-derivable from a named oracle row. A class
 /// the reader answers Unknown is listed with its reason (printed; not a re-derivation failure).
 #[test]
+#[ignore = "slow"]
 fn every_census_class_answer_is_rederivable_from_the_oracle() {
     let ids = census_ids();
     assert_eq!(ids.len(), 135, "census-f0.json carries 135 class ids");

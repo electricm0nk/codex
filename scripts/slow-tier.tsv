@@ -1,0 +1,365 @@
+workspace	suite	test	seconds
+root	unittests src/lib.rs [codex]	rules_core::body_slots::tests::slot_of_lists_and_resolves_every_tag_and_book_disagreement	83.022
+root	unittests src/lib.rs [codex]	rules_core::ability_budget::tests::ability_budget_traits_options_carry_qualified_and_the_unmet_reason	112.728
+root	unittests src/lib.rs [codex]	rules_core::ability_budget::tests::ability_budget_misc_an_optional_rule_picked_grants_the_corruption_type_choice	122.044
+root	unittests src/lib.rs [codex]	rules_core::ability_budget::tests::oracle_flame_mystery_lists_revelation_options	123.004
+root	unittests src/lib.rs [codex]	rules_core::ability_budget::tests::ability_budget_class_features_every_member_typed_pool_lists_a_member_to_a_holder_of_its_grant	125.045
+root	unittests src/lib.rs [codex]	rules_core::ability_budget::tests::ability_budget_background_every_character_takes_one_region_of_origin_and_a_second_is_refused	125.311
+root	unittests src/lib.rs [codex]	rules_core::ability_budget::tests::ability_budget_class_features_ninja_2_is_granted_one_ninja_trick_and_ninja_1_none	126.15
+root	unittests src/lib.rs [codex]	rules_core::ability_budget::tests::ability_budget_class_features_inspired_discovery_rogue_talent_is_seeded_up_its_grant_chain	139.344
+root	unittests src/lib.rs [codex]	rules_core::ability_prereqs::tests::ability_prereqs_silent_kill_without_assassinate_is_refused_naming_assassinate	135.654
+root	unittests src/lib.rs [codex]	rules_core::ability_budget::tests::ranger_1_lists_favored_enemy_options	153.057
+root	unittests src/lib.rs [codex]	rules_core::ability_budget::tests::ability_budget_class_features_barbarian_4_rage_power_options_include_powerful_blow	157.519
+root	unittests src/lib.rs [codex]	rules_core::ability_prereqs::tests::ability_prereqs_major_magic_without_minor_magic_is_refused_naming_minor_magic	165.377
+root	unittests src/lib.rs [codex]	rules_core::ability_budget::tests::ability_budget_class_features_rogue_6_is_granted_three_rogue_talents_at_levels_2_4_6	183.315
+root	unittests src/lib.rs [codex]	rules_core::ability_budget::tests::ability_budget_class_features_cleric_1_is_granted_two_domains_one_the_creation_choice	190.255
+root	unittests src/lib.rs [codex]	rules_core::ability_budget::tests::ability_budget_class_features_now_serves_the_same_numbers_without_levels	190.911
+root	unittests src/lib.rs [codex]	rules_core::ability_budget::tests::ability_budget_class_features_barbarian_4_is_granted_two_rage_powers	192.255
+root	unittests src/lib.rs [codex]	rules_core::ability_budget::tests::ability_budget_class_features_minor_magic_takes_its_spell_as_the_picks_target	199.924
+root	unittests src/lib.rs [codex]	rules_core::ability_budget::tests::sorcerer_bloodline_kind_pool_is_filled_by_the_held_bloodline_and_its_kind_qualifies	223.403
+root	unittests src/lib.rs [codex]	rules_core::class_census::tests::build_prestige_row_covers_every_prestige_class_with_a_mix_per_carrier	163.072
+root	unittests src/lib.rs [codex]	rules_core::equipment_resolver::tests::the_two_lookups_agree_on_every_catalog_key_but_the_one_pinned_collision	60.443
+root	unittests src/lib.rs [codex]	rules_core::feat_budget::tests::a_blue_holding_psionic_prodigy_gets_only_unlocked_talent	66.718
+root	unittests src/lib.rs [codex]	rules_core::ability_budget::tests::sorcerer_bloodline_pool_is_granted_one_at_level_one	316.413
+root	unittests src/lib.rs [codex]	rules_core::feat_budget::tests::feat_budget_an_offered_pool_only_takes_what_the_book_lists	66.44
+root	unittests src/lib.rs [codex]	rules_core::ability_budget::tests::ability_budget_class_features_granted_pools_on_e0_1_data_gap_list_render_their_sentence	328.484
+root	unittests src/lib.rs [codex]	rules_core::feat_budget::tests::feat_budget_a_repeated_line_counts_once	117.973
+root	unittests src/lib.rs [codex]	rules_core::display_name::tests::no_display_name_of_any_kind_holds_a_placeholder_the_proposal_does_not_cover	185.737
+root	unittests src/lib.rs [codex]	rules_core::class_census::tests::f3c_carriers_named_through_at_least_any_and_not_reach_the_engine	292.376
+root	unittests src/lib.rs [codex]	rules_core::feat_budget::tests::feat_budget_reads_each_class_pool_from_the_rules_the_class_holds	145.756
+root	unittests src/lib.rs [codex]	rules_core::pilot_compute::class_dispatch::apg_canonical_choice_path_a_tests::without_the_canonical_choice_every_original_blocker_still_fires	79.184
+root	unittests src/lib.rs [codex]	rules_core::feat_budget::tests::feat_budget_an_archetypes_offer_is_read_by_the_same_rule	224.848
+root	unittests src/lib.rs [codex]	rules_core::pilot_compute::class_occult_and_psionic::prestige_alone_tests::a_prestige_class_alone_states_the_game_rule	91.401
+root	unittests src/lib.rs [codex]	rules_core::feat_budget::tests::feat_budget_a_class_that_grants_by_an_offer_has_a_pool	290.434
+root	unittests src/lib.rs [codex]	rules_core::class_census::tests::no_computed_class_is_unoffered_without_a_named_reason	399.141
+root	unittests src/lib.rs [codex]	rules_core::feat_budget::tests::feat_budget_every_member_typed_feat_pool_takes_its_own_list_for_a_holder_of_its_grant	257.266
+root	unittests src/lib.rs [codex]	rules_core::pilot_compute::class_facts_sheet_rules::tests::every_roster_class_prints_only_weapon_records	153.279
+root	unittests src/lib.rs [codex]	rules_core::feat_budget::tests::named_feat_filter_pools_take_only_the_feats_they_name	243.024
+root	unittests src/lib.rs [codex]	rules_core::pilot_compute::feat_skill_bonus_sheet_rules::tests::every_skill_bonus_feat_is_counted	97.935
+root	unittests src/lib.rs [codex]	rules_core::class_census::tests::sweep_mix_panel_row_reports_a_real_status_and_dedupes_blocking_ids	463.871
+root	unittests src/lib.rs [codex]	rules_core::ability_budget::tests::ability_budget_class_features_a_base_category_abilityselection_is_a_parameter_pick	618.902
+root	unittests src/lib.rs [codex]	rules_core::class_census::tests::census_id_set_matches_the_published_partition	548.4
+root	unittests src/lib.rs [codex]	rules_core::class_census::tests::sweep_covers_exactly_the_non_prestige_ids	514.526
+root	unittests src/lib.rs [codex]	rules_core::ability_budget::tests::ability_budget_class_features_census_every_class_owned_pool_yields_a_grant_row_or_is_a_listed_gap	677.877
+root	unittests src/lib.rs [codex]	rules_core::rules_catalog::crb::weapon_tables::class_weapon_proficiency_tests::every_census_class_has_a_known_proficiency_answer	126.581
+root	unittests src/lib.rs [codex]	rules_core::class_census::tests::prestige_alone_is_blocked_with_the_game_rule	655.782
+root	unittests src/lib.rs [codex]	rules_core::class_census::tests::every_prestige_class_alone_is_measured_today	661.171
+root	unittests src/lib.rs [codex]	rules_core::pilot_compute::class_facts_sheet_rules::tests::every_roster_class_answer_is_counted	429.406
+root	unittests src/lib.rs [codex]	rules_core::ability_budget::tests::ability_budget_class_features_census_every_class_granted_choice_site_is_reachable_or_a_named_card	2912.04
+root	unittests src/bin/class_census.rs [class_census]	tests::partition_non_prestige_never_folds_in_the_prestige_ids	851.382
+root	tests/sd27_alternate_racial_trait_reachability.rs [sd27_alternate_racial_trait_reachability]	every_alternate_computes_on_its_own_race_without_an_unknown_key_diagnostic	145.356
+root	tests/sd27_pu_class_wiring_pin.rs [sd27_pu_class_wiring_pin]	every_class_chassis_and_hit_point_total_matches_its_pinned_value	63.526
+root	tests/sd36_class_skill_from_record.rs [sd36_class_skill_from_record]	every_census_class_prints_the_class_skill_bonus_its_record_grants	121.508
+root	tests/sd36_f3_polish.rs [sd36_f3_polish]	p1_scan_every_class_line_that_speaks_of_a_base_attack_bonus_is_classified	201.201
+root	tests/sd36_f4_link_pick_namespace.rs [sd36_f4_link_pick_namespace]	no_linked_pick_over_the_non_prestige_population_comes_from_a_foreign_pool	382.201
+root	tests/sd36_multiclass_any_class.rs [sd36_multiclass_any_class]	skill_points_unknown_fires_only_for_a_class_still_lacking_the_row	97.562
+root	tests/v06_caster_level_every_casting_class.rs [v06_caster_level_every_casting_class]	every_casting_class_grounds_its_caster_level_at_every_level	155.933
+root	unittests src/lib.rs [codex_ingest]	pcgen_import::sheet_rule::codex_id_row_key_tests::a_row_key_names_the_codex_id_keyed_record	273.411
+root	tests/ability_pool_picks.rs [ability_pool_picks]	summoner_class_selection_is_a_converted_choice_with_members	269.174
+root	tests/ability_pool_picks.rs [ability_pool_picks]	a_pool_member_that_does_not_resolve_is_a_named_defect	277.099
+root	tests/class_proficiency_line_gate.rs [class_proficiency_line_gate]	fighter_proficiencies_are_ungated_at_level_1	274.145
+root	tests/class_proficiency_line_gate.rs [class_proficiency_line_gate]	weapon_mastery_stays_gated_at_20	274.498
+root	tests/class_proficiency_line_gate.rs [class_proficiency_line_gate]	medium_mesmerist_spiritualist_proficiencies_are_ungated_at_level_1	824.978
+root	tests/class_weapon_proficiency_via_converter.rs [class_weapon_proficiency_via_converter]	every_census_class_answer_is_rederivable_from_the_oracle	73.855
+root	tests/sheet_rule_convert_gate.rs [sheet_rule_convert_gate]	weapon_converts_to_dice	256.831
+root	tests/sheet_rule_convert_gate.rs [sheet_rule_convert_gate]	a_sibling_terms_degradation_does_not_erase_a_convertible_terms_number	279.135
+root	tests/sheet_rule_convert_gate.rs [sheet_rule_convert_gate]	sprop_does_not_leak_a_doubled_token_key_into_prose	257.713
+root	tests/sheet_rule_convert_gate.rs [sheet_rule_convert_gate]	multi_line_records_keep_every_lines_own_label	263.88
+root	tests/sheet_rule_convert_gate.rs [sheet_rule_convert_gate]	ac_natural_armor_var_idiom_becomes_an_ac_line	279.135
+root	tests/sheet_rule_convert_gate.rs [sheet_rule_convert_gate]	a_placeholder_keyed_record_is_found_by_the_key_its_row_declares	279.138
+root	tests/sheet_rule_convert_gate.rs [sheet_rule_convert_gate]	critrange_prints_the_real_low_bound_not_the_raw_token_count	279.137
+root	tests/sheet_rule_convert_gate.rs [sheet_rule_convert_gate]	an_undeclared_non_builtin_variable_reads_zero_and_is_not_a_closure_defect	279.139
+root	tests/sheet_rule_convert_gate.rs [sheet_rule_convert_gate]	choice_trait_converts_to_text_with_the_choice_bound	279.138
+root	tests/sheet_rule_convert_gate.rs [sheet_rule_convert_gate]	a_same_object_reprint_resolves_to_the_newest_printing	279.142
+root	tests/sheet_rule_convert_gate.rs [sheet_rule_convert_gate]	racial_sla_dc_converts_to_ten_plus_spell_level_plus_charisma	257.763
+root	tests/sheet_rule_convert_gate.rs [sheet_rule_convert_gate]	a_class_principal_states_its_skill_ranks_per_level	279.147
+root	tests/sheet_rule_convert_gate.rs [sheet_rule_convert_gate]	copy_equipment_records_keep_the_specific_items_own_name	279.15
+root	tests/sheet_rule_convert_gate.rs [sheet_rule_convert_gate]	a_subclass_choice_converts_with_its_class_skill_grants	279.174
+root	tests/sheet_rule_convert_gate.rs [sheet_rule_convert_gate]	a_wizard_school_subclass_converts_through_the_same_rule	279.192
+root	tests/sheet_rule_convert_gate.rs [sheet_rule_convert_gate]	no_token_less_refusal_still_has_words_to_print	261.937
+root	tests/sheet_rule_convert_gate.rs [sheet_rule_convert_gate]	no_rule_carries_two_weapon_set_grants_with_the_same_resolved_member_set	426.747
+root	tests/sheet_rule_convert_gate.rs [sheet_rule_convert_gate]	no_fifth_multi_label_weapon_set_family_appears_silently	432.364
+root	tests/sheet_rule_convert_gate.rs [sheet_rule_convert_gate]	token_census_names_the_row_for_every_token_and_the_head_under_each_refusal	440.404
+root	tests/sheet_rule_convert_gate.rs [sheet_rule_convert_gate]	package_on_disk_is_fresh_and_clean	451.885
+root	tests/sheet_rule_convert_gate.rs [sheet_rule_convert_gate]	conversion_is_deterministic	641.784
+root	tests/sheet_rule_gated_fact_grants.rs [sheet_rule_gated_fact_grants]	a_pre_gated_weapon_proficiency_is_not_granted_unconditionally	259.314
+root	tests/sheet_rule_gated_fact_grants.rs [sheet_rule_gated_fact_grants]	an_ungated_weapon_proficiency_still_converts_to_a_plain_fact_grant	259.403
+root	tests/sheet_rule_link_repair.rs [sheet_rule_link_repair]	an_ambiguous_parent_retry_target_never_resolves_to_a_first_loaded_guess	265.135
+root	tests/sheet_rule_link_repair.rs [sheet_rule_link_repair]	wizards_own_level_one_self_grant_now_enters_its_closure	265.136
+root	tests/sheet_rule_link_repair.rs [sheet_rule_link_repair]	automatic_grants_are_never_dropped_silently	433.016
+root	tests/sheet_rule_link_repair.rs [sheet_rule_link_repair]	a_child_category_reference_resolves_through_its_parent_on_the_real_corpus	433.026
+root	tests/sheet_rule_natural_attack_suffix_collision.rs [sheet_rule_natural_attack_suffix_collision]	chimera_two_head_bites_no_longer_collide_on_natural0	264.479
+root	tests/sheet_rule_natural_attack_suffix_collision.rs [sheet_rule_natural_attack_suffix_collision]	glabrezu_three_way_collision_no_longer_collides_on_natural0	264.48
+root	tests/sheet_rule_weapon_selectors.rs [sheet_rule_weapon_selectors]	single_simple_weapon_choice_stays_a_choice	260.555
+root	tests/sheet_rule_weapon_selectors.rs [sheet_rule_weapon_selectors]	type_auto_resolves_through_membership_to_its_five_real_members_not_a_defect	260.566
+root	tests/sheet_rule_weapon_selectors.rs [sheet_rule_weapon_selectors]	samurai_set_members_come_from_the_oracle_rows	260.567
+root	tests/sheet_rule_weapon_selectors.rs [sheet_rule_weapon_selectors]	marksman_conjunction_is_a_list_not_a_joined_word	260.568
+root	tests/sheet_rule_weapon_selectors.rs [sheet_rule_weapon_selectors]	musketeer_keeps_both_its_genuinely_different_firearm_sets	260.664
+root	tests/sheet_rule_weapon_selectors.rs [sheet_rule_weapon_selectors]	picaroon_weapon_proficiency_carries_one_grant_not_three_identical_ones	260.767
+desktop	unittests src/main.rs [codex_desktop]	character_custom::tests::armor_class_parts_custom_items_land_in_the_row_and_their_part	67.333
+desktop	unittests src/main.rs [codex_desktop]	abilities::tests::abilities_favored_class_a_skill_rank_at_level_2_adds_1_to_the_skill_pool	89.553
+desktop	unittests src/main.rs [codex_desktop]	character_hub::starter_seed_tests::seeded_and_created_characters_load_the_engines_effective_scores	64.044
+desktop	unittests src/main.rs [codex_desktop]	character_hub::starter_seed_tests::conditional_notes_reach_the_load_response_of_the_seeds	86.47
+desktop	unittests src/main.rs [codex_desktop]	abilities::tests::abilities_archetype_a_rogue_with_two_archetypes_replacing_trapfinding_is_refused_naming_the_slot	135.864
+desktop	unittests src/main.rs [codex_desktop]	character_hub::starter_seed_tests::feat_budget_rows_of_aldric_reach_the_sheet	89.865
+desktop	unittests src/main.rs [codex_desktop]	character_hub::starter_seed_tests::remaining_lbs_and_known_languages_reach_the_load_response_of_the_seeds	94.972
+desktop	unittests src/main.rs [codex_desktop]	character_hub::import_writes_equipment_sets::import_custom_eqmods_are_the_buy_custom_modifiers	146.414
+desktop	unittests src/main.rs [codex_desktop]	character_hub::starter_seed_tests::speed_modes_reach_the_load_response	100.383
+desktop	unittests src/main.rs [codex_desktop]	abilities::tests::abilities_class_features_a_talent_whose_prerequisite_is_another_talent_is_refused_until_that_talent_is_held	178.719
+desktop	unittests src/main.rs [codex_desktop]	character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_pf_rogue	159.16
+desktop	unittests src/main.rs [codex_desktop]	abilities::tests::abilities_without_prerequisites_admits_an_unqualified_pick_and_flags_it_off_refuses	190.255
+desktop	unittests src/main.rs [codex_desktop]	abilities::tests::abilities_class_features_minor_magic_saves_its_spell_as_the_picks_target	203.197
+desktop	unittests src/main.rs [codex_desktop]	character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_pf_cleric	181.77
+desktop	unittests src/main.rs [codex_desktop]	character_hub::starter_seed_tests::stored_languages_round_trip_and_feed_the_load_response	126.872
+desktop	unittests src/main.rs [codex_desktop]	abilities::tests::ignore_ability_budget_admits_a_pick_past_the_pool_and_flags_it_off_refuses	229.095
+desktop	unittests src/main.rs [codex_desktop]	abilities::tests::abilities_class_features_a_sorcerer_1_holds_one_bloodline_and_a_second_renames_the_creation_choice	233.195
+desktop	unittests src/main.rs [codex_desktop]	character_hub::pf_seed_render_hash::pf_seed_render_hash_renders_every_seed_deterministically	204.289
+desktop	unittests src/main.rs [codex_desktop]	character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_pf_paladin	209.849
+desktop	unittests src/main.rs [codex_desktop]	character_hub::starter_seed_tests::weapon_damage_total_reaches_the_load_response_of_the_seeds	116.051
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::admitted_tag_a_copy_worn_without_proficiency_says_which	60.133
+desktop	unittests src/main.rs [codex_desktop]	abilities::tests::abilities_class_features_a_rogue_4_takes_two_talents_charged_to_levels_2_and_4_then_is_refused	242.259
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::admitted_tag_a_clone_and_a_round_trip_carry_it_and_a_hand_edit_is_held_to_the_character	77.753
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::a_rage_power_and_a_hex_pick_on_level_up_persist_and_ground	105.282
+desktop	unittests src/main.rs [codex_desktop]	character_hub::import_operator_file::import_operator_file_held_list	252.54
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::admitted_tag_a_feat_past_its_prerequisites_says_so_and_a_feat_that_qualifies_does_not	75.525
+desktop	unittests src/main.rs [codex_desktop]	character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_operator_file	259.224
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::admitted_tag_a_spell_saved_under_the_override_says_so_once_and_one_on_the_list_does_not	86.356
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::compose_character_input_reaches_computed_status_for_supported_fighter_levels_1_to_3	69.873
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::all_generic_classes_reach_a_real_chassis_at_character_creation_altitude	113.08
+desktop	unittests src/main.rs [codex_desktop]	character_hub::starter_seed_tests::resistances_reach_the_load_response	260.545
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::create_custom_item_container_holds_and_follows_location	74.674
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::custom_item_bonuses_stack_by_the_engines_rule	80.854
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::ambidextrous_house_rule_removes_the_off_hand_penalty_from_the_off_hand_attack_row	139.641
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::enhancement_rows_a_bought_sword_goes_in_hand_and_counts_there	77.085
+desktop	unittests src/main.rs [codex_desktop]	character_hub::starter_seed_tests::the_create_paths_fixed_ranks_measured_over_the_roster	271.797
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::enhancement_rows_every_weapon_offer_reaches_its_row	76.466
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::buy_custom_enhancement_reaches_attack_and_ac	151.999
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::every_equipmods_row_the_picker_offers_is_recognized_by_the_attach_gate	75.665
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::enhancement_rows_a_shield_counts_only_while_worn	102.57
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::custom_item_bonuses_worn_ac_plus_one_deflection_raises_ac_by_one_and_carried_adds_zero	124.527
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::every_offered_modifier_row_charges_the_price_the_picker_displayed	78.122
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::feat_budget_a_new_character_with_no_picks_is_not_over_budget	116.974
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::ledger_migration_a_wizard_fills_her_spellbook_and_a_spell_she_cannot_cast_has_no_level	71.044
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::equipment_sets_on_load_writes_default_once	150.047
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::ledger_migration_runs_on_the_adapter_load_of_a_pathfinder_character_and_no_other	91.844
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::ledger_migration_elowen_runs_twice_to_the_same_file_and_reads_her_files_without_writing_them	103.372
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::hp_method_each_of_the_seven_on_a_d10_at_level_2	130.54
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::feat_budget_create_form_picks_take_the_place_of_the_seeded_defaults	177.253
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::load_saved_character_carries_a_level_11_rogues_sneak_attack_explanation_across_the_boundary	89.145
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::load_saved_character_carries_every_explanation_detail_verbatim	94.768
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::left_behind_adds_no_weight_and_no_bonus_and_the_item_stays_owned	132.425
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::move_equipment_shield_into_slot_moves_the_ac_row	82.5
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::no_required_gear_a_shield_is_not_the_melee_number	75.854
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::move_equipment_sets_crud_and_last_set_rule	86.198
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::feat_budget_an_elf_swashbuckler_4_takes_its_bonus_feat_and_a_third_noncombat_feat_is_refused	251.212
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::progression_ledger_a_known_table_opens_spell_slots_and_a_book_does_not	65.404
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::progression_ledger_elowen_places_her_spells_and_ranks_and_says_when_an_increase_is_due	60.155
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::race_weapon_proficiency_a_shield_bash_reads_what_the_refusal_reads	77.787
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::race_weapon_proficiency_an_elfs_longsword_reads_no_penalty_and_is_not_refused	88.321
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::race_weapon_proficiency_a_clerics_deity_comes_from_the_bio	103.814
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::progression_ledger_a_character_with_no_file_reads_what_its_load_will_write_and_writes_nothing	135.84
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::level_up_options_name_the_engines_mix_refusal_before_accept	256.811
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::pcg_sidecar_a_file_the_converter_refuses_returns_its_reason	151.643
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::pcg_sidecar_a_file_the_engine_refuses_saves_nothing_and_still_reports	150.448
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::progression_ledger_a_row_with_no_level_or_above_the_character_is_listed_apart_and_never_lost	143.057
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::pcg_sidecar_a_failed_file_write_leaves_no_half_imported_character	168.776
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::pcg_sidecar_a_character_with_no_money_writes_no_money_file	181.794
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::pcg_sidecar_a_built_binary_saves_a_character_that_loads_with_its_bio_money_and_custom_records	190.583
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::weapon_copy_name_market_alias_reads_its_base_records_name	97.967
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::worn_item_applies_attack_a_pale_green_prism_moves_melee_everywhere_it_is_read	72.708
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::worn_item_applies_attack_boots_of_striding_move_speed	73.428
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::worn_item_applies_a_belt_to_the_score_and_what_it_drives_and_not_the_save_file	97.177
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::worn_item_applies_boots_of_elvenkind_to_the_one_skill	67.138
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::worn_item_applies_every_skill_a_loadstone_states_its_multiplier	66.996
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::worn_item_applies_every_skill_a_pale_green_prism_moves_every_row	66.957
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::worn_item_applies_every_skill_a_set_folds_with_a_worn_custom_bonus	71.086
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::worn_item_applies_every_skill_a_set_moves_its_rows_and_folds_on_each	65.547
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::worn_item_applies_attack_a_robe_of_vermin_takes_attack_and_initiative_down	121.31
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::worn_item_applies_a_derived_armor_reads_its_base	131.587
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::worn_item_applies_load_numbers_move_the_load_limits	73.329
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::weapon_copy_name_imported_paladin_names_its_rows_and_print	175.251
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::worn_vs_carried_a_stowed_item_prints_its_words_and_no_bonus	72.344
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::worn_vs_carried_a_stowed_ring_of_protection_adds_nothing_and_worn_adds_one	73.251
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::worn_item_applies_a_stock_type_folds_with_a_worn_custom_bonus	162.947
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::worn_item_applies_the_higher_of_two_bonuses_of_one_type	91.102
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::worn_item_applies_cmd_takes_the_armor_class_bonuses_the_book_names	149.445
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::worn_item_applies_intelligence_moves_the_spell_numbers_and_not_the_skill_budget	117.561
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::worn_item_applies_every_skill_an_unlucky_figurine_takes_all_of_it_down	150.258
+desktop	unittests src/main.rs [codex_desktop]	cpr_adapter::tests::market_shell_every_row_bought_is_on_the_sell_list	62.526
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::worn_item_applies_every_skill_bare_cmb_and_cmd_move_their_rows	156.241
+desktop	unittests src/main.rs [codex_desktop]	equipment_catalog::tests::catalog_weight_agrees_with_the_encumbrance_corpus_read_for_every_resolvable_crb_row	62.065
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::worn_item_applies_attack_a_stock_type_folds_with_a_worn_custom_bonus	243.616
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::worn_vs_carried_aldric_with_armor_stowed_reads_as_aldric_with_no_armor	183.599
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::no_required_gear_every_market_weapon_has_an_attack_row_and_ammunition_none	461.079
+desktop	unittests src/main.rs [codex_desktop]	equipment_catalog::tests::filter_equipment_catalog_combines_name_category_and_book_filters	110.9
+desktop	unittests src/main.rs [codex_desktop]	equipment_catalog::tests::filter_equipment_catalog_matches_name_contains_case_insensitively	112.871
+desktop	unittests src/main.rs [codex_desktop]	equipment_catalog::tests::filter_equipment_catalog_with_no_filter_fields_returns_the_full_catalog	117.946
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_an_override_tag_prints_on_what_it_let_in	78.304
+desktop	unittests src/main.rs [codex_desktop]	pf1_adapter::tests::armor_class_parts_sum_to_the_armor_class_for_every_seed_and_probe	138.086
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::per_copy_weapon_rows_one_per_kind_unchanged	119.319
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_abilities_print_six_boxes_with_write_in_cells	115.853
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_bio_prints_the_bio_and_the_campaigns_description	110.706
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::worn_vs_carried_a_carried_item_moves_no_number_on_the_sheet	343.012
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_conditional_bonuses_overflow_continues_on_page_two	118.406
+desktop	unittests src/main.rs [codex_desktop]	pf_catalog_dump_hash::pf_catalog_dump_hash_renders_every_catalog_deterministically	156.737
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::worn_vs_carried_weight_is_the_same_worn_and_carried_and_is_counted	346.257
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::per_copy_weapon_rows_two_longswords_print_their_own_dice	181.453
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_campaign_prints_names_or_a_blank_line	200.182
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_bio_prints_every_detail_then_notes_then_ruled_lines	220.115
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_gear_capacity_override_hides_the_flag	113.411
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_gear_ammunition_boxes_only_under_projectile_weapons	125.48
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_gear_nests_container_contents	120.021
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_every_ranked_skill_prints_the_load_responses_total	198.383
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_gear_properties	119.657
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_every_pf_block_id_is_in_the_shared_vocabulary	214.056
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_gear_renamed_copy_prints_its_base_name	105.263
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_each_section_starts_a_page_under_its_title	278.402
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_gear_stacks_a_filled_container_prints_apart	109.521
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_gear_stacks_empty_containers_print_one_line	105.965
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_gear_stacks_and_created_items	124.369
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_gear_prints_the_active_set_by_location	226.825
+desktop	unittests src/main.rs [codex_desktop]	equipment_catalog::tests::filter_equipment_catalog_narrows_to_one_book	493.499
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_every_skills_panel_total_prints_ranked_or_not	305.305
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_armor_class_prints_every_part_from_the_engine	433.117
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_gear_weapons_in_hand_then_carried_then_unarmed	125.491
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_money_size_and_vision_print_as_the_sheet_shows_them	73.822
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::feat_budget_no_census_class_is_over_budget_at_birth	1057.526
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_conditional_bonuses_box_lists_every_conditional	476.976
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_a_table_line_keeps_its_words_on_its_page	528.199
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_math_pages_print_without_the_main_sheet	200.072
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_money_prints_four_coin_boxes	204.251
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_every_class_features_panel_row_prints_its_label_and_value	499.187
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_chosen_abilities_per_subtab_print_under_each_heading	581.141
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_class_features_print_in_two_columns	577.363
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_page1_conditional_box_has_no_ruled_lines	201.315
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_no_identity_block_before_the_bio	246.044
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_page1_no_portrait_prints_the_system_logo_never_the_word	198.771
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_page1_resistances_precede_conditional_bonuses	200.518
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_page1_portrait_prints_the_stored_image	261.351
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_feats_print_name_target_and_text	586.778
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_gate_stocked_set_prints_by_location	612.842
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_every_block_heading_prints_in_layout_order	686.519
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_ranks_with_no_panel_total_print_their_words	110.54
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_inventory_starts_on_a_new_page	466.241
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_each_option_adds_pages	751.336
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_page_one_opens_with_the_portrait_and_name_campaign	206.265
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_rest_prints_the_wizard_elf_rows_after_the_bio_page_and_the_override_instead	180.006
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_each_section_is_a_list	834.089
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_languages_print_a_comma_list_and_write_in_lines	575.191
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_page1_speed_is_a_2x2_with_climb_dash	429.927
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_math_pages_print_every_page_one_breakdown	602.426
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_page1_every_section_title_is_a_filled_box	542.224
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_seven_languages_print_whole_under_the_portrait	223.398
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_page_one_carries_no_section_title	467.506
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_page1_skills_alternate_rows_shaded	536.519
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_save_notes_print_under_the_saves	263.677
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_notes_section_prints_only_when_ticked	612.585
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_spellbook_prints_each_known_spells_full_text	181.452
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_page1_weapons_has_no_blank_rows	570.866
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_the_blocks_print_the_values_the_response_holds	122.642
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_page_one_follows_the_round_two_grid	534.963
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_show_the_math_prints_every_derivation_and_names_the_rest	339.325
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_square_block_prints_hp_initiative_encumbrance_and_conditions	223.583
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_square_block_prints_the_engine_notes	245.005
+desktop	unittests src/main.rs [codex_desktop]	print::print_golden::pf1e_a4_spellbook_only	83.418
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_page_one_prints_totals_only	592.831
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_page_one_lists_continue_on_page_two_and_no_block_leaves	657.098
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_spellbook_prints_card_entries	367.469
+desktop	unittests src/main.rs [codex_desktop]	print::print_golden::pf1e_letter_spellbook_only	86.638
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_skills_print_every_panel_row_in_one_column	494.446
+desktop	unittests src/main.rs [codex_desktop]	print::print_smoke::print_smoke_hit_points_and_speed_print_the_load_responses_one_value_for_aldric	71.01
+desktop	unittests src/main.rs [codex_desktop]	print::print_smoke::print_smoke_aldric_is_a_real_pdf_on_a4_and_letter	107.228
+desktop	unittests src/main.rs [codex_desktop]	print::print_golden::pf1e_a4_math	261.194
+desktop	unittests src/main.rs [codex_desktop]	print::print_golden::pf1e_a4_spellbook	260.347
+desktop	unittests src/main.rs [codex_desktop]	print::print_golden::pf1e_a4_none	263.325
+desktop	unittests src/main.rs [codex_desktop]	print::print_smoke::print_smoke_hit_points_and_speed_carry_a_gm_grant_and_a_worn_speed_item	107.934
+desktop	unittests src/main.rs [codex_desktop]	print::print_golden::pf1e_letter_math	255.596
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_spells_print_used_boxes_per_level	469.448
+desktop	unittests src/main.rs [codex_desktop]	print::print_golden::pf1e_letter_none	264.685
+desktop	unittests src/main.rs [codex_desktop]	print::print_smoke::print_smoke_the_pdf_prints_the_values_the_sheet_holds	68.553
+desktop	unittests src/main.rs [codex_desktop]	print::print_golden::pf1e_letter_spellbook	258.627
+desktop	unittests src/main.rs [codex_desktop]	print::print_smoke::print_smoke_save_writes_the_rendered_pdf_to_the_chosen_path	147.002
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_page_one_stays_whole_with_a_bought_weapon_and_ring_with_no_ranks_and_for_elowen	800.523
+desktop	unittests src/main.rs [codex_desktop]	print::print_smoke::print_smoke_print_writes_a_temp_copy_named_for_the_character	192.724
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_skills_print_one_line_each_with_name_and_total	655.63
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_the_split_combat_blocks_print_the_same_values	483.1
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_weapons_print_as_one_table	476.148
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_speed_prints_land_swim_fly_boxes	651.213
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::every_alternate_the_picker_offers_for_a_crb_race_is_one_creation_accepts	2087.062
+desktop	unittests src/main.rs [codex_desktop]	print::print_golden::pf1e_a4_all	396.906
+desktop	unittests src/main.rs [codex_desktop]	print::print_golden::pf1e_letter_all	387.42
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_page_one_holds_the_step_one_blocks_on_both_papers	914.254
+desktop	unittests src/main.rs [codex_desktop]	sf_choices::tests::the_seeds_given_their_loadout_through_the_dialog_have_their_hand_values	100.169
+desktop	unittests src/main.rs [codex_desktop]	sf_level_up::tests::the_seeds_leveled_through_the_level_up_have_their_totals	79.927
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_progression_prints_each_level	863.342
+desktop	unittests src/main.rs [codex_desktop]	print::print_smoke::print_smoke_two_runs_are_byte_equal	219.748
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_resistances_print_boxes_and_values	1172.902
+desktop	unittests src/main.rs [codex_desktop]	print::print_smoke::print_smoke_every_pf_seed_renders_through_the_grid_with_no_diagnostics	1070.838
+desktop	tests/market_counts.rs [market_counts]	equipment_catalog::tests::book_is_serialized_onto_the_wire	72.432
+desktop	tests/market_counts.rs [market_counts]	equipment_catalog::tests::filter_equipment_catalog_with_an_unknown_book_matches_nothing	71.848
+desktop	tests/market_counts.rs [market_counts]	equipment_catalog::tests::catalog_rows_carry_pcgen_type_tags_and_most_item_rows_are_typed	72.455
+desktop	tests/market_counts.rs [market_counts]	equipment_catalog::tests::description_coverage_is_pinned_per_book	72.475
+desktop	tests/market_counts.rs [market_counts]	equipment_catalog::tests::converted_equipment_prose_population	72.49
+desktop	tests/market_counts.rs [market_counts]	equipment_catalog::tests::helmet_dwarven_boulder_reads_as_prose	71.882
+desktop	tests/market_counts.rs [market_counts]	equipment_catalog::tests::every_book_code_is_a_declared_one_and_every_declared_code_is_present	72.54
+desktop	tests/market_counts.rs [market_counts]	equipment_catalog::tests::every_entry_has_a_non_empty_key_name_and_book	72.675
+desktop	tests/market_counts.rs [market_counts]	equipment_catalog::tests::catalog_spans_every_ingested_book_with_their_real_counts	72.802
+desktop	tests/market_counts.rs [market_counts]	equipment_catalog::tests::crb_longsword_base_carries_its_weight_and_its_template_twin_does_not	72.805
+desktop	tests/market_counts.rs [market_counts]	equipment_catalog::tests::keys_do_not_collide_across_books_and_crbs_own_duplicates_are_pinned	72.434
+desktop	tests/market_counts.rs [market_counts]	equipment_catalog::tests::filter_equipment_catalog_matches_category_exactly_across_every_book	73.286
+desktop	tests/market_counts.rs [market_counts]	equipment_catalog::tests::custom_options_names_read_as_words	74.614
+desktop	tests/market_counts.rs [market_counts]	equipment_catalog::tests::enhancement_price_table_reaches_the_wire_in_camel_case	77.073
+desktop	tests/market_counts.rs [market_counts]	equipment_catalog::tests::enhancement_price_table_offers_nothing_on_what_cannot_take_a_bonus	77.986
+desktop	tests/market_counts.rs [market_counts]	equipment_catalog::tests::enhancement_price_table_census_of_rows_with_offers	77.993
+desktop	tests/market_counts.rs [market_counts]	equipment_catalog::tests::enhancement_price_table_prices_all_five_bonuses_for_each_kind	78.085
+desktop	tests/market_counts.rs [market_counts]	equipment_catalog::tests::enhancement_price_table_maps_each_offer_to_a_real_uncharged_eqmod	78.249
+desktop	tests/market_counts.rs [market_counts]	equipment_catalog::tests::catalog_weight_agrees_with_the_encumbrance_corpus_read_for_every_resolvable_crb_row	78.406
+desktop	tests/market_counts.rs [market_counts]	equipment_catalog::tests::catalog_slot_is_set_on_every_entry	98.608
+desktop	tests/market_counts.rs [market_counts]	equipment_catalog::tests::filter_equipment_catalog_combines_name_category_and_book_filters	114.217
+desktop	tests/market_counts.rs [market_counts]	equipment_catalog::tests::filter_equipment_catalog_with_no_filter_fields_returns_the_full_catalog	113.733
+desktop	tests/market_counts.rs [market_counts]	equipment_catalog::tests::filter_equipment_catalog_matches_name_contains_case_insensitively	114.98
+desktop	tests/market_counts.rs [market_counts]	equipment_catalog::tests::filter_equipment_catalog_narrows_to_one_book	355.29
+desktop	tests/market_price_census.rs [market_price_census]	equipment_catalog::tests::description_coverage_is_pinned_per_book	70.924
+desktop	tests/market_price_census.rs [market_price_census]	equipment_catalog::tests::filter_equipment_catalog_matches_category_exactly_across_every_book	70.935
+desktop	tests/market_price_census.rs [market_price_census]	equipment_catalog::tests::helmet_dwarven_boulder_reads_as_prose	70.285
+desktop	tests/market_price_census.rs [market_price_census]	equipment_catalog::tests::book_is_serialized_onto_the_wire	70.942
+desktop	tests/market_price_census.rs [market_price_census]	equipment_catalog::tests::filter_equipment_catalog_with_an_unknown_book_matches_nothing	70.316
+desktop	tests/market_price_census.rs [market_price_census]	equipment_catalog::tests::every_entry_has_a_non_empty_key_name_and_book	70.962
+desktop	tests/market_price_census.rs [market_price_census]	equipment_catalog::tests::crb_longsword_base_carries_its_weight_and_its_template_twin_does_not	71.015
+desktop	tests/market_price_census.rs [market_price_census]	equipment_catalog::tests::keys_do_not_collide_across_books_and_crbs_own_duplicates_are_pinned	70.367
+desktop	tests/market_price_census.rs [market_price_census]	equipment_catalog::tests::catalog_spans_every_ingested_book_with_their_real_counts	71.027
+desktop	tests/market_price_census.rs [market_price_census]	equipment_catalog::tests::converted_equipment_prose_population	71.092
+desktop	tests/market_price_census.rs [market_price_census]	equipment_catalog::tests::catalog_rows_carry_pcgen_type_tags_and_most_item_rows_are_typed	71.184
+desktop	tests/market_price_census.rs [market_price_census]	equipment_catalog::tests::every_book_code_is_a_declared_one_and_every_declared_code_is_present	71.279
+desktop	tests/market_price_census.rs [market_price_census]	equipment_catalog::tests::custom_options_names_read_as_words	73.723
+desktop	tests/market_price_census.rs [market_price_census]	equipment_catalog::tests::enhancement_price_table_reaches_the_wire_in_camel_case	75.399
+desktop	tests/market_price_census.rs [market_price_census]	equipment_catalog::tests::enhancement_price_table_census_of_rows_with_offers	76.43
+desktop	tests/market_price_census.rs [market_price_census]	equipment_catalog::tests::enhancement_price_table_prices_all_five_bonuses_for_each_kind	76.722
+desktop	tests/market_price_census.rs [market_price_census]	equipment_catalog::tests::catalog_weight_agrees_with_the_encumbrance_corpus_read_for_every_resolvable_crb_row	76.739
+desktop	tests/market_price_census.rs [market_price_census]	equipment_catalog::tests::enhancement_price_table_maps_each_offer_to_a_real_uncharged_eqmod	76.81
+desktop	tests/market_price_census.rs [market_price_census]	equipment_catalog::tests::enhancement_price_table_offers_nothing_on_what_cannot_take_a_bonus	76.814
+desktop	tests/market_price_census.rs [market_price_census]	equipment_catalog::tests::catalog_slot_is_set_on_every_entry	96.503
+desktop	tests/market_price_census.rs [market_price_census]	equipment_catalog::tests::filter_equipment_catalog_matches_name_contains_case_insensitively	114.497
+desktop	tests/market_price_census.rs [market_price_census]	equipment_catalog::tests::filter_equipment_catalog_with_no_filter_fields_returns_the_full_catalog	113.972
+desktop	tests/market_price_census.rs [market_price_census]	equipment_catalog::tests::filter_equipment_catalog_combines_name_category_and_book_filters	119.943
+desktop	tests/market_price_census.rs [market_price_census]	equipment_catalog::tests::filter_equipment_catalog_narrows_to_one_book	348.118
+desktop	tests/packaged_resources.rs [packaged_resources]	the_packaged_bundle_carries_everything_the_rules_engine_reads	140.531
+desktop	unittests src/main.rs [codex_desktop]	equipment_catalog::tests::book_is_serialized_onto_the_wire	58.427
+desktop	unittests src/main.rs [codex_desktop]	equipment_catalog::tests::catalog_rows_carry_pcgen_type_tags_and_most_item_rows_are_typed	58.295
+desktop	unittests src/main.rs [codex_desktop]	equipment_catalog::tests::catalog_slot_is_set_on_every_entry	33.049
+desktop	unittests src/main.rs [codex_desktop]	equipment_catalog::tests::catalog_spans_every_ingested_book_with_their_real_counts	58.607
+desktop	unittests src/main.rs [codex_desktop]	equipment_catalog::tests::converted_equipment_prose_population	56.932
+desktop	unittests src/main.rs [codex_desktop]	equipment_catalog::tests::crb_longsword_base_carries_its_weight_and_its_template_twin_does_not	56.858
+desktop	unittests src/main.rs [codex_desktop]	equipment_catalog::tests::custom_options_names_read_as_words	2.21
+desktop	unittests src/main.rs [codex_desktop]	equipment_catalog::tests::description_coverage_is_pinned_per_book	56.283
+desktop	unittests src/main.rs [codex_desktop]	equipment_catalog::tests::enhancement_price_table_census_of_rows_with_offers	5.888
+desktop	unittests src/main.rs [codex_desktop]	equipment_catalog::tests::enhancement_price_table_maps_each_offer_to_a_real_uncharged_eqmod	6.073
+desktop	unittests src/main.rs [codex_desktop]	equipment_catalog::tests::enhancement_price_table_offers_nothing_on_what_cannot_take_a_bonus	6.086
+desktop	unittests src/main.rs [codex_desktop]	equipment_catalog::tests::enhancement_price_table_prices_all_five_bonuses_for_each_kind	5.677
+desktop	unittests src/main.rs [codex_desktop]	equipment_catalog::tests::enhancement_price_table_reaches_the_wire_in_camel_case	4.658
+desktop	unittests src/main.rs [codex_desktop]	equipment_catalog::tests::every_book_code_is_a_declared_one_and_every_declared_code_is_present	53.875
+desktop	unittests src/main.rs [codex_desktop]	equipment_catalog::tests::every_entry_has_a_non_empty_key_name_and_book	53.899
+desktop	unittests src/main.rs [codex_desktop]	equipment_catalog::tests::filter_equipment_catalog_matches_category_exactly_across_every_book	54.314
+desktop	unittests src/main.rs [codex_desktop]	equipment_catalog::tests::filter_equipment_catalog_with_an_unknown_book_matches_nothing	53.446
+desktop	unittests src/main.rs [codex_desktop]	equipment_catalog::tests::helmet_dwarven_boulder_reads_as_prose	55.304
+desktop	unittests src/main.rs [codex_desktop]	equipment_catalog::tests::keys_do_not_collide_across_books_and_crbs_own_duplicates_are_pinned	54.54

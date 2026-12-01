@@ -477,6 +477,7 @@ mod tests {
     /// E3.26: Minor Magic (Core Rulebook, Rogue Talents) takes a 0-level sorcerer/wizard spell; the sub-tab offers the
     /// spells, saves the chosen one as the pick's `target`, lists the pick under it and removes it by it.
     #[test]
+    #[ignore = "slow"]
     fn abilities_class_features_minor_magic_saves_its_spell_as_the_picks_target() {
         const MINOR_MAGIC: &str = "core_rulebook:class_feature:rogue_talent_minor_magic";
         let root = aldric_root("parameter-choice");
@@ -509,6 +510,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn abilities_class_features_a_rogue_4_takes_two_talents_charged_to_levels_2_and_4_then_is_refused() {
         let root = aldric_root("class-features");
         mutate_saved_character_at_root(&root, SAVED_AT, |input| {
@@ -546,6 +548,7 @@ mod tests {
     /// pick: listed as held, the pool full; picking another bloodline renames that creation choice, so the character
     /// never holds two.
     #[test]
+    #[ignore = "slow"]
     fn abilities_class_features_a_sorcerer_1_holds_one_bloodline_and_a_second_renames_the_creation_choice() {
         let root = aldric_root("sorcerer-bloodline");
         let made = mutate_saved_character_at_root(&root, SAVED_AT, |input| {
@@ -657,6 +660,7 @@ mod tests {
     /// Acrobat and Rake (Advanced Player's Guide) both replace trapfinding; a class feature is replaced once.
     /// Pirate (Ultimate Combat) replaces the 2nd-level rogue talent, so the Class Features rogue talent pool shrinks.
     #[test]
+    #[ignore = "slow"]
     fn abilities_archetype_a_rogue_with_two_archetypes_replacing_trapfinding_is_refused_naming_the_slot() {
         let root = aldric_root("archetype");
         mutate_saved_character_at_root(&root, SAVED_AT, |input| {
@@ -707,6 +711,7 @@ mod tests {
 
     /// Major Magic (Core Rulebook): "A rogue must have the minor magic rogue talent ... before selecting this talent."
     #[test]
+    #[ignore = "slow"]
     fn abilities_class_features_a_talent_whose_prerequisite_is_another_talent_is_refused_until_that_talent_is_held() {
         let root = aldric_root("class-feature-prereqs");
         mutate_saved_character_at_root(&root, SAVED_AT, |input| {
@@ -747,6 +752,7 @@ mod tests {
     /// Major Magic needs Minor Magic. `abilities_without_prerequisites` off, refused; on, admitted and flagged; the
     /// flag does not lift the count budget, and removing the pick takes the flag row with it.
     #[test]
+    #[ignore = "slow"]
     fn abilities_without_prerequisites_admits_an_unqualified_pick_and_flags_it_off_refuses() {
         let root = aldric_root("override-prereq");
         mutate_saved_character_at_root(&root, SAVED_AT, |input| {
@@ -771,6 +777,7 @@ mod tests {
 
     /// A Rogue 4 has two talents. `ignore_ability_budget` off, a third is refused; on, it is admitted and flagged.
     #[test]
+    #[ignore = "slow"]
     fn ignore_ability_budget_admits_a_pick_past_the_pool_and_flags_it_off_refuses() {
         let root = aldric_root("override-budget");
         mutate_saved_character_at_root(&root, SAVED_AT, |input| {
@@ -830,6 +837,7 @@ mod tests {
 
     /// The same rule's other option: a skill rank at level 2 is +1 to the skill point pool.
     #[test]
+    #[ignore = "slow"]
     fn abilities_favored_class_a_skill_rank_at_level_2_adds_1_to_the_skill_pool() {
         let root = aldric_root("favored-skill");
         let before = sheet_row(&root, "hit_points.max").expect("Aldric's hit points");

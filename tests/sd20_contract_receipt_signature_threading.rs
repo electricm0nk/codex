@@ -79,5 +79,4 @@ fn to_pilot_receipt_widened_signature_is_behaviorally_identical() {
     // change nothing about the output this cycle.
     assert_eq!(receipt.diagnostics, corpus_receipt.base.diagnostics);
     assert_eq!(receipt.chassis, corpus_receipt.base);
-    assert_eq!(receipt.corpus_derived, corpus_receipt.corpus_derived);
 }

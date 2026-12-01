@@ -115,6 +115,7 @@ fn link_is_the_picks_own(input: &CharacterInput, link: &codex::rules_core::sheet
 /// The population scan: every non-prestige census class at min(5, max level) on the shared
 /// fixture. Every linked pick must come from its own pool or namespace: 0 foreign links.
 #[test]
+#[ignore = "slow"]
 fn no_linked_pick_over_the_non_prestige_population_comes_from_a_foreign_pool() {
     let fixture = load_sweep_fixture().expect("fixture");
     let entries = census();

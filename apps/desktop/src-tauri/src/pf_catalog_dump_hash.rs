@@ -146,6 +146,7 @@ fn sha256_hex(bytes: &[u8]) -> String {
 }
 
 #[test]
+#[ignore = "slow"]
 fn pf_catalog_dump_hash_renders_every_catalog_deterministically() {
     let first = dump();
     let second = dump();

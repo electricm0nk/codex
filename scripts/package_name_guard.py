@@ -13,7 +13,7 @@ Counted classes:
   string_or_data         a string literal, or any data file content (json, yaml, ...)
   package_path_read      a package path outside a comment (the release pointer excepted)
 
-Never counted: comments (kept as class `comment` for the hand check), *.md, docs/.
+Never counted: comments (kept as class `comment` for the hand check), *.md, docs/, archived-tests/.
 
 Count only: always exits 0 unless the scan itself fails. Standard library only.
 
@@ -376,8 +376,11 @@ def scan_text(rel, text):
     return hits
 
 
+ARCHIVE = "archived-tests/"  # retired tests, kept to read, never run or counted
+
+
 def excluded(rel):
-    return rel.startswith("docs/") or rel.endswith(".md")
+    return rel.startswith(("docs/", ARCHIVE)) or rel.endswith(".md")
 
 
 def _git(root, *args):
@@ -402,7 +405,7 @@ def scan_repo(root):
                     seen_folders.add(key)
                     hits.append(Hit(key, 0, FILE_NAME, part))
     candidates = _git(root, "grep", "-l", "-z", "-I", "-i", "-E", PREFILTER,
-                      "--", ".", ":!docs", ":!*.md")
+                      "--", ".", ":!docs", ":!*.md", ":!" + ARCHIVE)
     for rel in candidates:
         text = (root / rel).read_bytes().decode("utf-8", "replace")
         hits.extend(scan_text(rel, text))

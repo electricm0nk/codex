@@ -38,6 +38,21 @@ class Census(unittest.TestCase):
             self.assertEqual(rows["src/c.rs"], "rust-src")  # two attributes, still one unit
             self.assertEqual(rows["crates/x/tests/b.rs"], "rust-tests-dir")
 
+    def test_the_archived_tests_folder_is_not_a_unit(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            for rel, body in {**FIXTURE, "archived-tests/tests/old.rs": "#[test]\nfn t() {}\n",
+                              "archived-tests/scripts/tests/test_old.py": ""}.items():
+                p = root / rel
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text(body)
+            run = lambda *a: subprocess.run(a, cwd=d, check=True, capture_output=True, text=True)
+            run("git", "init", "-q")
+            run("git", "add", "-A")
+            out = run(sys.executable, str(SCRIPT), "census").stdout.splitlines()
+            self.assertEqual(len(out), 11)
+            self.assertFalse([l for l in out if l.startswith("archived-tests/")])
+
 
 if __name__ == "__main__":
     unittest.main()

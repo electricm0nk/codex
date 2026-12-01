@@ -115,6 +115,11 @@ jobs:
       - name: Run core crate tests
         run: cargo test --locked --workspace
 
+      # The `slow` tier (scripts/slow-tier.tsv): tests marked #[ignore = "slow"] skip the local
+      # default run but still run before every merge (STC-44 decisions.md §17). Same profile, no rebuild.
+      - name: Run core slow-tier tests
+        run: python3 scripts/slow_tier.py run root
+
 
   desktop:
     name: Test desktop (shell and frontend)
@@ -174,6 +179,9 @@ jobs:
       - name: Run desktop shell tests
         working-directory: apps/desktop/src-tauri
         run: cargo test --locked
+
+      - name: Run desktop slow-tier tests
+        run: python3 scripts/slow_tier.py run desktop
 
       - uses: actions/setup-node@v6
         with:

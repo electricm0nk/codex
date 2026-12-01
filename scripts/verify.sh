@@ -107,7 +107,7 @@ ONLY_STAGES=()
 # §4.1, 5 of 34) and a ~490-binary root-full build is exactly what tips a box
 # over — it must fail loudly before that build starts, not be discovered by
 # `ld terminated with signal 7 [Bus error]` partway through it.
-ALL_STAGES=(preflight-disk preflight-oracle oracle-pin-selftest producer-selftest doneness-selftest package-name-guard-selftest pi-redaction-selftest provenance-selftest reachability-audit-selftest reachability-audit groundtruth-guard-selftest supersession-gate-selftest shape-coverage-standing-gate-selftest shape-coverage-standing-gate cycle-scope-gate-selftest missing-engine-tables denominator-gate figure-provenance corpus-bundle tauri-resources-tracked pcgen-residue-gate crate-wall token-coverage-selftest token-coverage pi-sweep declared-pi-audit audit-selftest reclaim-selftest driver-selftest corpus-sweep-selftest corpus-trap-audit-selftest root-lib root-full ingest-full desktop corpus-sweep sheet-rules-check sf-sheet-rules-check rules-schema-check corpus-trap-audit supersession-gate frontend-install frontend-test frontend-typecheck clippy class-dump class-census)
+ALL_STAGES=(preflight-disk preflight-oracle oracle-pin-selftest producer-selftest doneness-selftest package-name-guard-selftest pi-redaction-selftest provenance-selftest reachability-audit-selftest reachability-audit groundtruth-guard-selftest supersession-gate-selftest shape-coverage-standing-gate-selftest shape-coverage-standing-gate cycle-scope-gate-selftest missing-engine-tables denominator-gate figure-provenance corpus-bundle tauri-resources-tracked pcgen-residue-gate crate-wall token-coverage-selftest token-coverage pi-sweep declared-pi-audit audit-selftest reclaim-selftest driver-selftest corpus-sweep-selftest corpus-trap-audit-selftest root-lib root-full ingest-full desktop slow corpus-sweep sheet-rules-check sf-sheet-rules-check rules-schema-check corpus-trap-audit supersession-gate frontend-install frontend-test frontend-typecheck clippy class-dump class-census)
 QUICK_STAGES=(preflight-disk preflight-oracle oracle-pin-selftest producer-selftest doneness-selftest package-name-guard-selftest pi-redaction-selftest provenance-selftest reachability-audit-selftest reachability-audit groundtruth-guard-selftest supersession-gate-selftest shape-coverage-standing-gate-selftest shape-coverage-standing-gate cycle-scope-gate-selftest missing-engine-tables denominator-gate figure-provenance corpus-bundle tauri-resources-tracked pcgen-residue-gate crate-wall token-coverage-selftest token-coverage pi-sweep declared-pi-audit audit-selftest reclaim-selftest driver-selftest corpus-sweep-selftest corpus-trap-audit-selftest root-lib frontend-install frontend-test frontend-typecheck class-dump class-census)
 
 usage() {
@@ -132,6 +132,8 @@ while [[ $# -gt 0 ]]; do
                 for q in "${QUICK_STAGES[@]}"; do [[ "$q" == "$stage" ]] && in_quick=yes; done
                 printf '%-20s yes   %s\n' "$stage" "$in_quick"
             done
+            printf '\nslow tier: tests marked #[ignore = "slow"], listed in scripts/slow-tier.tsv; skipped by a plain\n'
+            printf 'cargo test, run by stage `slow` here and by the PR check. Run it alone: python3 scripts/slow_tier.py run\n'
             exit 0 ;;
         -h|--help)      usage; exit 0 ;;
         *)              printf 'verify.sh: unknown argument: %s\n' "$1" >&2; exit 2 ;;
@@ -1816,6 +1818,28 @@ run_desktop() {
 }
 
 # ---------------------------------------------------------------------------
+# Stage: the `slow` tier (STC-44 decisions.md §17)
+#
+# Single tests that took 60 s or more carry #[ignore = "slow"], so root-full,
+# ingest-full and desktop skip them. This stage runs exactly the tests listed in
+# scripts/slow-tier.tsv, in both workspaces, and fails unless every listed test
+# ran and passed and no unlisted test ran (scripts/slow_tier.py tallies it).
+# ---------------------------------------------------------------------------
+
+run_slow() {
+    stage_start "slow — python3 scripts/slow_tier.py run  (repo root and apps/desktop/src-tauri)"
+    local log="$LOG_DIR/slow.log"
+    ( cd "$REPO_ROOT" && exec python3 scripts/slow_tier.py run ) >"$log" 2>&1
+    local status=$?
+    local summary; summary=$(grep -E '^slow tier (root|desktop):' "$log" | tr '\n' ';')
+    if (( status != 0 )); then
+        stage_fail slow "exit $status; ${summary:-no tally} — $log"
+        return
+    fi
+    stage_pass slow "$summary"
+}
+
+# ---------------------------------------------------------------------------
 # Stage: frontend install
 #
 # apps/desktop/scripts/run-tests.mjs spawns each test file through
@@ -2807,6 +2831,7 @@ for stage in "${SELECTED[@]}"; do
         root-full)           run_root_full ;;
         ingest-full)         run_ingest_full ;;
         desktop)             run_desktop ;;
+        slow)                run_slow ;;
         frontend-install)    run_frontend_install ;;
         frontend-test)       run_frontend_test ;;
         frontend-typecheck)  run_frontend_typecheck ;;

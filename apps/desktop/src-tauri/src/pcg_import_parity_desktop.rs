@@ -284,16 +284,19 @@ fn sample(name: &str) {
 }
 
 #[test]
+#[ignore = "slow"]
 fn pcg_import_parity_desktop_pf_cleric() {
     sample("pf_Cleric");
 }
 
 #[test]
+#[ignore = "slow"]
 fn pcg_import_parity_desktop_pf_paladin() {
     sample("pf_Paladin");
 }
 
 #[test]
+#[ignore = "slow"]
 fn pcg_import_parity_desktop_pf_rogue() {
     sample("pf_Rogue");
 }
@@ -313,6 +316,7 @@ fn pcg_import_parity_desktop_ledger_names_only_the_samples() {
 /// The operator's file (`decisions.md §10`): `$CODEX_OPERATOR_PCG`, else the one `.pcg` in
 /// `$HOME/workspace/outbox/codex/samples/`; its export and ledger stay in `parity/` there. Counts only.
 #[test]
+#[ignore = "slow"]
 fn pcg_import_parity_desktop_operator_file() {
     let input = super::operator_samples::operator_samples_dir();
     let pcg = super::operator_samples::operator_pcg();
