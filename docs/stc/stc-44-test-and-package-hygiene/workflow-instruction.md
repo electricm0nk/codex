@@ -27,9 +27,9 @@ status: planning — §1's commands are run by C0 and their output is pasted in 
 ## 0. Bundle at a glance
 
 - **Branch:** `tranche-44`, cut from `origin/develop` @ `e301d33e69`; C0 pushes it.
-- **Board:** the local file `./kanban.md` (35 rows; `awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'`).
+- **Board:** the local file `./kanban.md` (37 rows, 35 at authoring + E1.9, E1.10 discovered by E0.4; `awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'`).
 - **Cadence:** N/A — dispatch is a live `Workflow` session, not a timer loop.
-- **Epics / cards:** 7 (C, E0 – E5) / 35, of which C0 is the lead's and E0.G, E3.G are the operator's.
+- **Epics / cards:** 7 (C, E0 – E5) / 37, of which C0 is the lead's and E0.G, E3.G are the operator's.
 - **First concrete build value:** `0.44.<run>`, `<run>` = the GitHub run number of the first publish after E5.3
   merges (≥ 172: `gh run list -w publish-tester-release.yml -L 1 --json number -q '.[0].number'` → 171 on
   2026-11-30).

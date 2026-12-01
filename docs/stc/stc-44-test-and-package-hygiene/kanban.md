@@ -33,9 +33,11 @@ work. **Cargo:** `no`, `1` (one slot), or `all` (all three slots: a timing run o
 | E0.1 | Timing baseline; cause of the local/CI gap | opus | complete | C0 | speed | all | — | A | `artifacts/epic_0/E0.1_cycle_receipt.md` / `4d5b4497f2` |
 | E0.2 | Test census script | sonnet | complete | C0 | tests | no | — | A | `artifacts/epic_0/E0.2_cycle_receipt.md` |
 | E0.3 | Package-name guard, count only | opus | complete | C0 | guard | no | gate | A | `artifacts/epic_0/E0.3_cycle_receipt.md` / `e18a58d6c6` |
-| E0.4 | Size the work; run plan with dates and target | opus | todo | E0.1, E0.2, E0.3 | main | no | — | A | |
+| E0.4 | Size the work; run plan with dates and target | opus | complete | E0.1, E0.2, E0.3 | main | no | — | A | `artifacts/epic_0/E0.4_cycle_receipt.md` |
 | E0.G | Operator accepts the target and the dates | operator | todo | E0.4 | main | no | — | A | |
-| E1.1 | Shared compile cache (sccache) | opus | todo | E0.G | speed | all | — | A | |
+| E1.9 | Local tests build with CI's test profile (discovered by E0.4) | opus | todo | E0.G | speed | all | — | A | |
+| E1.10 | Desktop build script stops rebuilding in a worktree (discovered by E0.4) | opus | todo | E1.9 | speed | all | — | A | |
+| E1.1 | Shared compile cache (sccache) | opus | todo | E1.10 | speed | all | — | A | |
 | E1.2 | Faster linker (mold) | opus | todo | E1.1 | speed | all | — | A | |
 | E1.3 | Release check does not start cold | opus | todo | E1.2 | speed | all | gate | A | |
 | E1.4 | cargo-nextest trial | opus | todo | E1.3 | speed | all | gate | A | |
@@ -63,5 +65,5 @@ work. **Cargo:** `no`, `1` (one slot), or `all` (all three slots: a timing run o
 | E5.2 | Release notes, pointer, architecture docs | opus | todo | E5.1 | main | no | — | B | |
 | E5.3 | Graphify, PR, merge, watch the publish | sonnet | todo | E5.2 | main | no | — | B | |
 
-Counts: `awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'` → 35.
+Counts: `awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'` → 37 (35 at authoring; E1.9 and E1.10 discovered by E0.4).
 Not complete: `awk -F'|' '$2 ~ /^ (C|E)[0-9]/ && $5 !~ /^ complete *$/' kanban.md | awk 'END{print NR}'`.

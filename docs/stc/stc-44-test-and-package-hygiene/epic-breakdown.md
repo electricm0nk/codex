@@ -6,21 +6,21 @@ slug: test-and-package-hygiene
 canonical_branch: tranche-44
 artifact_type: epic-breakdown
 date: 2026-11-30
-status: planning — 35 cards; every card `todo`
+status: planning — 37 cards (35 at authoring; E1.9 and E1.10 discovered by E0.4)
 ---
 
 # STC-44 Epic Breakdown
 
 ## §0 Parallel / serial map (read this first)
 
-35 cards (`awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'`). `kanban.md` carries the same
+37 cards (`awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'`; 35 at authoring, E1.9 and E1.10 discovered by E0.4). `kanban.md` carries the same
 values per row and is what the script reads.
 
 | Epic | Cards | Parallel? | Tier | Notes |
 |---|---|---|---|---|
 | **C — package and chores** | C0, C1, C2 | C0 first (lead); C1 and C2 yes-after-C0 | lead; sonnet; sonnet | C0 pushes the branch. C1 writes only the SD-43 retrospective and retro events. C2 writes the version files and the pointer |
 | **E0 — measure, guards first** | E0.1, E0.2, E0.3, E0.4, E0.G | E0.1, E0.2, E0.3 yes-after-C0 (three lanes); E0.4 after all three; E0.G after E0.4 | opus; sonnet; opus; opus; operator | E0.1 holds **all three cargo slots** (a timing run needs a quiet box). E0.2 and E0.3 run no cargo. **E0.G is an operator wait** |
-| **E1 — faster test and release process** | E1.1 – E1.8, E1.MC | Lane `speed` serial: E1.1 → E1.2 → E1.3 → E1.4 → E1.5 → E1.MC. Lane `ci` beside it: E1.6 → E1.7 → E1.8 | opus, except E1.8 sonnet; MC opus | yes-after-E0.G. Every `speed` card measures with E0.1's instrument and holds all three cargo slots while it measures. `scripts/verify.sh` and `.github/workflows/pr-tests.yml` each have one writer at a time (token `gate`) |
+| **E1 — faster test and release process** | E1.1 – E1.10, E1.MC | Lane `speed` serial: E1.9 → E1.10 → E1.1 → E1.2 → E1.3 → E1.4 → E1.5 → E1.MC. Lane `ci` beside it: E1.6 → E1.7 → E1.8 | opus, except E1.8 sonnet; MC opus | yes-after-E0.G. Every `speed` card measures with E0.1's instrument and holds all three cargo slots while it measures. `scripts/verify.sh` and `.github/workflows/pr-tests.yml` each have one writer at a time (token `gate`) |
 | **E2 — operator samples** | E2.1 | yes-after-C0, beside E0/E1 (lane `tests`) | opus | cargo: yes, 1 slot; never during a timing run (the semaphore enforces it) |
 | **E3 — evaluate, prune, rename, inventory** | E3.1, E3.2, E3.G, E3.3, E3.4, E3.5, E3.6, E3.MC | **no** — serial, lane `tests`. Inside E3.1 the script fans out read-only shards | opus, except E3.5 sonnet; G operator | yes-after-E1.MC and E2.1. **E3.G is an operator wait.** From E3.3 on, no other lane writes: E3.3 and E3.4 touch test files across the whole repo |
 | **E4 — code does not name packages** | E4.1 – E4.5, E4.MC | **no** — serial, lane `guard` | opus, except E4.5 sonnet | **Run B.** yes-after-E3.MC. E4.3 and E4.4 touch files across the whole repo: single writer |
@@ -104,6 +104,25 @@ The lead writes the question block into `progress.md`. The operator replies in `
 
 Every card: measure before and after with `scripts/test_timing.py`, same command, quiet box. **Keep the change
 only if it is faster; else revert it and say so.** No card changes `jobs = 6`, the Proxmox host, or creates a VM.
+
+### E1.9 — local tests build with CI's test profile (opus; all cargo slots; discovered by E0.4)
+E0.1's cause of the local/CI gap: CI builds tests at opt-level 1 with debuginfo off (`CARGO_PROFILE_TEST_OPT_LEVEL`,
+`CARGO_PROFILE_TEST_DEBUG`, `CARGO_PROFILE_DEV_DEBUG` in `.github/workflows/pr-tests.yml`); locally the same root run
+took 11,813 s at the default profile and 3,458 s with those three set (`artifacts/epic_0/timing-baseline.md`). Set
+the same three values for local builds in a checked-in file (`.cargo/config.toml` `[profile.*]`, both workspaces).
+`jobs = 6` does not change. First in the `speed` lane: every later sweep is then about a third as long
+(`artifacts/epic_0/run-plan.md §6`).
+**Acceptance:** root and desktop timed before (E0.1's JSON) and after with `scripts/test_timing.py`, same command,
+quiet box; tests-run count equal (8,890 root, 1,789 desktop) or each missing test named; the desktop figure at the
+new profile replaces the run plan's estimate.
+
+### E1.10 — the desktop build script stops rebuilding in a worktree (opus; all cargo slots; discovered by E0.4)
+`apps/desktop/src-tauri/build.rs` prints `cargo:rerun-if-changed=../../../.git/HEAD`. In a git worktree `.git` is a
+file, so that path does not exist and cargo re-runs the build script on every `cargo test`: the warm desktop build
+took 54.8 s with 14 link calls (E0.1). Make the watched path resolve in a worktree and in a plain checkout, with
+the same rebuild trigger it has today in a plain checkout.
+**Acceptance:** a second warm `cargo test --no-run` in `apps/desktop/src-tauri`, in a worktree, prints no
+`Compiling codex-desktop` line (count before and after); the build script still re-runs when `HEAD` moves.
 
 ### E1.1 — shared compile cache (opus)
 Install `sccache`; set it as the compiler wrapper for local builds, with a cache folder outside `/tmp` and a size

@@ -38,7 +38,7 @@ code from naming or reading packages, and moves every package folder to `docs/st
 | Slug | `test-and-package-hygiene` |
 | Canonical branch | `tranche-44`, from `origin/develop` `e301d33e69` |
 | Board | `./kanban.md` |
-| Epics / cards | 7 (C, E0 – E5) / 35 (`awk -F'\|' '$2 ~ /^ (C\|E)[0-9]/' kanban.md \| awk 'END{print NR}'`) |
+| Epics / cards | 7 (C, E0 – E5) / 37, 35 at authoring + E1.9, E1.10 discovered by E0.4 (`awk -F'\|' '$2 ~ /^ (C\|E)[0-9]/' kanban.md \| awk 'END{print NR}'`) |
 | Target version | `0.44.0`; the publish stamps `0.44.<run>` |
 | Dispatch mechanism | `Workflow` script from a live local session, `workflow-instruction.md §2` |
 | Cadence | N/A |

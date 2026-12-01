@@ -52,7 +52,7 @@ the gate cannot pass, which is the intended RED.
 
 | Card | Command | Expected |
 |---|---|---|
-| E1.1 – E1.4 | `python3 scripts/test_timing.py` before and after, the same arguments | the after figure is lower, or the change is reverted and the receipt says so |
+| E1.9, E1.10, E1.1 – E1.4 | `python3 scripts/test_timing.py` before and after, the same arguments | the after figure is lower, or the change is reverted and the receipt says so |
 | E1.1 – E1.4, E1.MC | the tests-run count from the timing JSON, before and after | equal, or every missing test is named |
 | E1.3 | the foreign-tree guard's own test | fails on a build folder last used by another tree |
 | E1.4 | `cargo test --doc` still runs in `scripts/verify.sh` and CI | its `test result:` line quoted |
@@ -104,7 +104,7 @@ the gate cannot pass, which is the intended RED.
 
 | Command | Expected |
 |---|---|
-| `awk -F'\|' '$2 ~ /^ (C\|E)[0-9]/' $PKG/kanban.md \| awk 'END{print NR}'` | 35, plus any discovered card added in the same commit as its row |
+| `awk -F'\|' '$2 ~ /^ (C\|E)[0-9]/' $PKG/kanban.md \| awk 'END{print NR}'` | 37 (35 at authoring; E1.9 and E1.10 discovered by E0.4), plus any later discovered card added in the same commit as its row |
 | `awk -F'\|' '$2 ~ /^ (C\|E)[0-9]/ && $5 !~ /^ complete *$/' $PKG/kanban.md \| awk 'END{print NR}'` | 0 at E5.3 (E5.1 exempts E5.1 – E5.3; E5.2 exempts E5.2 – E5.3) |
 | `awk '/^## Open blockers/,0' $PKG/progress.md` | no open entry |
 | root: `cargo test --locked --no-fail-fast`; desktop: the same in `apps/desktop/src-tauri`; frontend: `npm run typecheck && npm test` (or the runner E1.4 adopted, plus `cargo test --doc`) | green at the final commit |
