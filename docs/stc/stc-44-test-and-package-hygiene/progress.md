@@ -59,6 +59,24 @@ Replies are quoted with their date. A gate reply starts with the card id.
   file landing in the docs/stc folder though instead of release. I understand though that this is the last epic
   in the list."*
 
+## Open questions for the operator
+
+**E0.G — accept the wall-time target and the run dates.** Reply in `## Operator replies` with a line starting `E0.G `. No E1 card is dispatched until you do.
+
+Numbers (all from `artifacts/epic_0/run-plan.md`; baseline in `artifacts/epic_0/timing-baseline.md`):
+
+- Today, root + desktop, one full sweep, cold: 15,762.6 s (4.69 h).
+- Proposed target: 5,900 s warm (root <= 4,100 s, desktop <= 1,800 s).
+- Why it is reachable: CI's test profile alone is 84.5 % of the root run-time gap (11,813 s local vs 3,458 s). E1.9 adopts that profile.
+- Dates: Run A 75.76 h = 3.16 days; Run B 1.57 days. Neither passes the 7-day limit (5.59 and 2.49 days without E1.9).
+- Estimates, not measurements: verdict cost per test (117 s, 10x the 11.7 s sample); desktop time at CI's profile.
+
+Options:
+
+1. Accept the target and both runs as written. (Recommended.)
+2. Accept the dates, set a tighter target (name the number); E1 may need more cards.
+3. Accept the target, drop E1.9 (target then misses; Run A 5.59 days, Run B 2.49).
+
 ## Cycle log
 
 | Date | Card | Status | SHA | Note |
