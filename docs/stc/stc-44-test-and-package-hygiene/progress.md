@@ -62,6 +62,8 @@ Replies are quoted with their date. A gate reply starts with the card id.
 - E0.G 2026-12-01: *"i accept the plan with one caviet. i think the cleanup work should come first. there is
   not point optimizing tests that we will end up retiring."* Accepted: target 5,900 s, E1.9 and E1.10, the dates.
   New order: `decisions.md §15`.
+- 2026-12-01, archive not delete: *"instead of deleting, i would prefer to archive them. … create a new
+  archived-tests folder and just move them over there where they can be ignored."* Recorded: `decisions.md §16`.
 
 ## Open questions for the operator
 

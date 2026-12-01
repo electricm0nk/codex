@@ -209,9 +209,13 @@ done, and what still covers the behaviour (or "nothing: the behaviour is gone").
 **Acceptance:** a dated reply in `progress.md ## Operator replies`; rows the operator strikes become KEEP.
 
 ### E3.3 — apply DELETE, MERGE and SLOW (opus)
-Delete the approved rows. Merge each MERGE pair so the shared assertion runs once. Move SLOW tests to the opt-in
+Archive the approved rows; do not delete them (`decisions.md §16`): move each to `archived-tests/<original path>`
+and write its row in `archived-tests/INVENTORY.tsv`. No build, test runner, census or guard reads that folder.
+Merge each MERGE pair so the shared assertion runs once. Move SLOW tests to the opt-in
 tier `slow` (one name, one command to run it, written in the inventory and `scripts/verify.sh --list`).
-**Acceptance:** tests run before − tests deleted − tests merged away − tests moved to `slow` = tests run after,
+**Acceptance:** INVENTORY rows = approved rows = files under `archived-tests/` (three counts, three commands);
+`python3 scripts/package_name_guard.py` and the census give the same count with and without the folder present;
+tests run before − tests archived − tests merged away − tests moved to `slow` = tests run after,
 with the four numbers and their commands; the `slow` tier runs green on its own.
 
 ### E3.4 — rename by function and group the root test programs (opus; script)

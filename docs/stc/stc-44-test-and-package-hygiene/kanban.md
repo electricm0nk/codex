@@ -50,7 +50,7 @@ work. **Cargo:** `no`, `1` (one slot), or `all` (all three slots: a timing run o
 | E3.1 | A verdict for every test unit | opus | todo | E0.G, E2.1, E0.2 | tests | 1 | — | A | |
 | E3.2 | Challenge DELETE and MERGE; write the delete list | opus | todo | E3.1 | tests | no | — | A | |
 | E3.G | Operator approves the delete list | operator | todo | E3.2 | tests | no | — | A | |
-| E3.3 | Apply DELETE, MERGE, SLOW | opus | todo | E3.G, E1.10 | tests | 1 | gate | A | |
+| E3.3 | Apply ARCHIVE (was DELETE), MERGE, SLOW | opus | todo | E3.G, E1.10 | tests | 1 | gate | A | |
 | E3.4 | Rename by function; group root test programs | opus | todo | E3.3 | tests | 1 | — | A | |
 | E3.5 | Census tests fail while rows print | sonnet | todo | E3.4 | tests | 1 | — | A | |
 | E3.6 | Test inventory and its check | opus | todo | E3.5 | tests | no | gate | A | |

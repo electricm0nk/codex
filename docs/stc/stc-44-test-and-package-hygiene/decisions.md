@@ -158,3 +158,23 @@ E1.MC now closes Run A and writes the Run A report (was E3.MC). E4.1 waits for b
 build setting and one build script; they change no test. They run after E3.1, while E3.2 and the E3.G wait hold
 no cargo slot, so they do not delay the clean-up. With them every clean-up sweep costs 1.54 h, not 4.69 h
 (`artifacts/epic_0/run-plan.md §2`). The `ci` lane (E1.6 – E1.8) changes the PR check, not tests, and runs beside.
+
+## §16 — Archive, do not delete (OPERATOR, 2026-12-01)
+
+*"instead of deleting, i would prefer to archive them. let's keep an inventory of our archived tests that we can
+refer back to. We can go back after the dust settles and prune the archive at some point in the future. By
+archive, i mean - create a new archived-tests folder and just move them over there where they can be ignored."*
+
+This replaces the delete in §6 and §7. The verdict name `DELETE` stays in `verdicts.tsv` and `delete-list.md`
+(they are already being written); its action is now **archive**:
+
+- E3.3 moves each approved row to `archived-tests/<original path>` at the repo root with `git mv`. A test that
+  lives inside a source file (a `#[cfg(test)]` block) is cut out and saved as a file at the same mirrored path.
+- `archived-tests/INVENTORY.tsv`, one row per archived unit: original path, archive path, what it checked, why it
+  was archived, what still covers the behaviour (or "nothing"), date, the commit that moved it.
+- Ignored means: no build, no test runner (cargo, the frontend runner, Python discovery), no census, and no
+  package-name guard reads `archived-tests/`. Archived files keep their old names and text.
+- Pruning the archive is planned deferral DEF-4: not in STC-44; the operator opens it later.
+
+**Lead's reading (DEFAULT D-11):** gate E3.G stays. The operator still sees the list once before the tests leave
+the default run. MERGE and SLOW do not change.
