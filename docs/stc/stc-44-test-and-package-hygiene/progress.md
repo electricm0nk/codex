@@ -82,6 +82,19 @@ Options:
 1. Accept the target and both runs as written. (Recommended.)
 2. Accept the dates, set a tighter target (name the number); E1 may need more cards.
 3. Accept the target, drop E1.9 (target then misses; Run A 5.59 days, Run B 2.49).
+**E3.G — approve the archive list (18 tests).** Reply in `## Operator replies` with a line starting `E3.G `. E3.3 does not run until you do.
+
+Numbers (from `artifacts/epic_3/delete-list.md`; the full table with what each test checked and what still covers it is there):
+
+- 18 rows to archive, 40 to merge, 91 slow, 1,220 keep, of 1,369 tests (`awk -F'\t' 'NR>1{c[$3]++} END{for(k in c) print k, c[k]}' artifacts/epic_3/verdicts.tsv`).
+- Per `decisions.md §16`, "delete" means move to `archived-tests/<original path>` with an inventory row; nothing leaves git history.
+- 10 of the 18 have nothing else covering them (their recorded output stands); the other 8 name a covering test (`awk -F"|" '/^\| [0-9]+ \|/{n++; if($6 ~ /^ *Nothing/) z++} END{print z, n}' artifacts/epic_3/delete-list.md` prints `10 18`).
+
+Options:
+
+1. Approve all 18. (Recommended; a second reader already challenged every row and overturned one.)
+2. Approve all but the rows you name (they become KEEP).
+3. Approve none; everything stays and E3.3 only merges and tags slow tests.
 
 ## Cycle log
 
