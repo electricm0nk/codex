@@ -25,6 +25,7 @@ on:
   pull_request:
     branches:
       - develop
+      - ci-probe/base  # probe only: lets a docs-only PR run this file before it is on develop
 
 permissions:
   contents: read
