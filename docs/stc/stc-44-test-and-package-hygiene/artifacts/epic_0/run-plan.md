@@ -1,4 +1,4 @@
-**Run A: 3.16 days projected. Run B: 1.57 days projected. No projection is past 7 days. (If the operator declines E1.9, the same figures are 5.59 and 2.49 days, also under 7.)**
+**Run A: 3.37 days projected. Run B: 1.65 days projected. No projection is past 7 days. (Re-projected 2026-12-01 with E1.9's measured sweep `S1` = 1.80 h; E0.4's figures were 3.16 and 1.57 days at the estimated 1.54 h.) (If the operator declines E1.9, the same figures are 5.59 and 2.49 days, also under 7.)**
 
 # STC-44 run plan (E0.4)
 
@@ -37,7 +37,7 @@ string_or_data, which dominates.
 | Unit | Measured | n | How | Planning value |
 |---|---|---:|---|---|
 | One sweep today, root + desktop, cold, in sequence (`S0`) | 4.69 h | 1 each | E0.1: 461.7 + 11,813.3 + 437.0 + 4,168.9 s | — |
-| One sweep at CI's test profile (`S1`) | 1.57 h | 1 (root), 2 (desktop) | E0.1: 430.6 + 3,457.9 s root (env vars, quiet); desktop **measured by E1.9** 728.8 + 1,049.8 s (`artifacts/epic_1/E1.9/desktop-run2.json`, quiet; run 1: 741.9 + 1,053.1). Replaces the estimate 437.0 + 1,220.3 s: the build is 292 s longer at opt-level 1, the run 170 s shorter. E1.9's own root runs overlapped another lane's cargo and are not used. Totals below still use 1.54 h: each sweep is 0.03 h (121 s) low | 1.57 h |
+| One sweep at CI's test profile (`S1`) | 1.80 h | 1 (root), 2 (desktop) | **Measured by E1.9**, profile from `.cargo/config.toml`, cold, quiet (`pgrep -x cargo` > 1 in 0 of 79 load samples): root 541.2 + 4,164.6 s (`artifacts/epic_1/E1.9/root-run4.json`), desktop 728.8 + 1,049.8 s (`desktop-run2.json`; run 1: 741.9 + 1,053.1). `python3 -c "print((541.17+4164.59+728.753+1049.765)/3600)"` → 1.80. Replaces E0.4's 1.54 h (root from E0.1's env-var run 430.6 + 3,457.9 s; desktop EST 437.0 + 1,220.3 s): the root run is 706.7 s (20.4 %) longer than E0.1's env-var run on the same 8,890 tests (E1.9 receipt). E1.9's three busy root runs are not used | 1.80 h |
 | Card overhead, no cargo | 0.29 h | 1 | E0.3: run handle `403819edb4` 11:27:07 → receipt commit `c7fbe4c5af` 11:44:18 = 1,031 s, the longest of 4 no-cargo cards (C1 91 s, C2 242 s, E0.2 410 s) | 0.29 h |
 | Card overhead, with cargo | 1.80 h | 1 | E0.1: 13:56:13 → 01:53:15 = 43,022 s wall, less its 36,532 s of timed cargo (sum of the 5 local runs) = 6,490 s | 1.80 h |
 | One verdict (read, decide, write the row) | 11.7 s | 3 | 3 rows, seed 44 (`random.Random(44).sample` over the census): 06:56:55Z → 06:57:30Z = 35 s. Rows in `E0.4/verdict-sample.tsv` | **117 s (EST ×10)**: the sample did not chase MERGE partners or SLOW timings |
@@ -51,62 +51,62 @@ a MERGE edit costs 3 verdicts; E3.4 = one before-sweep and 4 waves (test files; 
 one repair wave for grouped tests that interfere, R-8). **EST** inputs: frontend tests 0.25 h; the non-cargo
 stages of `verify.sh` 0.5 h; the link checker 1.0 h; graphify 0.5 h, PR CI 0.75 h, the 3-OS publish 1.0 h.
 
-## 3. The plan, card by card (with E1.9; sweep `S` = `S1` = 1.54 h)
+## 3. The plan, card by card (with E1.9; sweep `S` = `S1` = 1.80 h, measured)
 
 Run A, critical path. The `ci` lane (E1.6 – E1.8, 3 short cards) runs beside the `speed` lane and is shorter.
 
 | Card | Arithmetic | Hours |
 |---|---|---:|
 | E0.4 | this card | 0.50 |
-| E1.9 | 1.80 + S1 (before = E0.1) | 3.34 |
-| E1.10 | 1.80 + 2 × (54.8 + 1,049.8) s, desktop warm before and after (run: E1.9's measured 1,049.8 s, was EST 1,220.3; warm build 54.8 s is E0.1's at the old profile) | 2.41 |
-| E1.1 | 1.80 + 2 × S | 4.88 |
-| E1.2 | 1.80 + 2 × S | 4.88 |
-| E1.3 | 1.80 + 2 × (S + 0.5) | 5.88 |
-| E1.4 | 1.80 + 2 × S | 4.88 |
-| E1.5 | 1.80 + S | 3.34 |
-| E1.MC | 1.80 + S + 0.25 | 3.59 |
+| E1.9 | 1.80 + S1 (before = E0.1) | 3.60 |
+| E1.10 | 1.80 + 2 × (54.8 + 1,049.8) s, desktop warm before and after (run: E1.9's measured 1,049.8 s, was EST 1,220.3; warm build 54.8 s is E0.1's at the old profile) | 2.42 |
+| E1.1 | 1.80 + 2 × S | 5.41 |
+| E1.2 | 1.80 + 2 × S | 5.41 |
+| E1.3 | 1.80 + 2 × (S + 0.5) | 6.41 |
+| E1.4 | 1.80 + 2 × S | 5.41 |
+| E1.5 | 1.80 + S | 3.60 |
+| E1.MC | 1.80 + S + 0.25 | 3.85 |
 | E3.1 | 6 rounds × (0.29 + 40 × 117 s) + 0.29 | 9.78 |
 | E3.2 | 0.29 + 502 × 117 s / 6 | 3.00 |
-| E3.3 | 1.80 + 2 × S + 456 × 3 × 11.7 s | 9.32 |
-| E3.4 | 1.80 + S + 4 × (146 s + S + 0.29) | 10.81 |
-| E3.5 | 1.80 + S | 3.34 |
+| E3.3 | 1.80 + 2 × S + 456 × 3 × 11.7 s | 9.84 |
+| E3.4 | 1.80 + S + 4 × (146 s + S + 0.29) | 12.12 |
+| E3.5 | 1.80 + S | 3.60 |
 | E3.6 | 1.80 + 0.29 | 2.09 |
-| E3.MC | 1.80 + S + 0.25 | 3.59 |
-| **Run A** | sum | **75.76 h = 3.16 days** |
+| E3.MC | 1.80 + S + 0.25 | 3.85 |
+| **Run A** | sum | **80.88 h = 3.37 days** |
 
 Run B.
 
 | Card | Arithmetic | Hours |
 |---|---|---:|
 | E4.1 | 2 × 0.29 | 0.57 |
-| E4.2 | 1.80 + S + 172 × 117 s | 8.92 |
-| E4.3 | 1.80 + 997 × 117 s / 6 + 3 × (146 s + S + 0.29) | 12.79 |
+| E4.2 | 1.80 + S + 172 × 117 s | 9.18 |
+| E4.3 | 1.80 + 997 × 117 s / 6 + 3 × (146 s + S + 0.29) | 13.57 |
 | E4.4 | 1.80 + 2 × 0.29 + 1.0 | 3.38 |
 | E4.5 | 0.29 | 0.29 |
-| E4.MC | 1.80 + S + 0.25 | 3.59 |
-| E5.1 | 1.80 + S + (S + 0.5) | 5.38 |
+| E4.MC | 1.80 + S + 0.25 | 3.85 |
+| E5.1 | 1.80 + S + (S + 0.5) | 5.91 |
 | E5.2 | 0.29 | 0.29 |
 | E5.3 | 0.29 + 0.5 + 0.75 + 1.0 | 2.54 |
-| **Run B** | sum | **37.74 h = 1.57 days** |
+| **Run B** | sum | **39.57 h = 1.65 days** |
 
 **Without E1.9** (the operator declines it, so every sweep stays at `S0` = 4.69 h): Run A 134.07 h = 5.59 days,
 Run B 59.78 h = 2.49 days. Same script, second block of its output.
 
 ## 4. Dates
 
-Run A resumes at the E0.G reply (time `T`). Speed lane: T + 33.30 h. E3.1 and E3.2: + 12.78 h, then the
-E3.G question. After the E3.G reply: + 29.15 h to the end of E3.MC. Run B starts in a clean session after the
-Run A report: + 37.74 h.
+Run A resumes at the E0.G reply (time `T`). Speed lane: T + 36.11 h. E3.1 and E3.2: + 12.78 h, then the
+E3.G question. After the E3.G reply: + 31.50 h to the end of E3.MC. Run B starts in a clean session after the
+Run A report: + 39.57 h.
 
 Example, if E0.G is answered at 2026-12-01 18:00 (−05:00) and E3.G within the hour of its question:
 
 | Milestone | Date (−05:00) |
 |---|---|
-| E1.MC complete | 2026-12-03 03:18 |
-| E3.G question filed | 2026-12-03 16:05 |
-| Run A ends (E3.MC) | 2026-12-04 21:14 |
-| Run B ends (E5.3) | 2026-12-06 10:58 |
+| E1.MC complete | 2026-12-03 06:06 |
+| E3.G question filed | 2026-12-03 18:53 |
+| Run A ends (E3.MC) | 2026-12-05 02:23 |
+| Run B ends (E5.3) | 2026-12-06 17:57 |
 
 Each hour an operator gate waits moves every later date by an hour.
 
@@ -118,18 +118,22 @@ Each hour an operator gate waits moves every later date by an hour.
 | | Baseline, warm (E0.1) | Evidence for the target | Target |
 |---|---:|---|---:|
 | Root | 11,193.7 s (2.3 + 11,191.4) | at CI's profile, cold: 3,888.5 s (430.6 + 3,457.9); +5 % for the run-to-run spread E0.1 saw (622 s, 5 %) = 4,082.9 | 4,100 s |
-| Desktop | 4,568.9 s (54.8 + 4,514.1) | **EST** at CI's profile: 1,657.3 s; +5 % = 1,740.2 | 1,800 s |
+| Desktop | 4,568.9 s (54.8 + 4,514.1) | E0.4 EST at CI's profile: 1,657.3 s; +5 % = 1,740.2. **E1.9 measured, cold:** 1,778.5 s (728.8 + 1,049.8) | 1,800 s |
 | Together | 15,762.6 s | | **5,900 s (37.4 % of the baseline)** |
 
 The target rests on E1.9: E0.1 found that 84.5 % of the root gap is the test profile, which no E1.1 – E1.5
 card changes. The desktop half was an estimate until E1.9 timed it: 728.8 + 1,049.8 s (E1.9 receipt).
+**E1.9's quiet root run at the config profile is 541.2 + 4,164.6 s cold: its run alone is 64.6 s over the root
+target of 4,100 s** (the target took E0.1's env-var run, 3,457.9 s). Warm, the build drops (E0.1: 2.3 s), so the
+warm root is about 4,167 s (EST: E0.1's warm build + E1.9's cold run): E1.1 – E1.5 must take at least 67 s off the
+root run for row 2 to pass. Desktop cold 1,778.5 s is under its 1,800 s.
 
 ## 6. Cards this plan adds (discovered; same commit as this file)
 
 - **E1.9 — local tests build with CI's test profile.** E0.1's cause (opt-level 1, debuginfo off) is in no E1
   card (`technical-design.md §2` "The unknown": E0.4 adds the card). First in the `speed` lane, because every
-  later sweep costs `S1` instead of `S0`: with it, Runs A and B take 80.35 h less (134.07 + 59.78 − 75.76
-  − 37.74), net of the 3.34 h E1.9 itself costs.
+  later sweep costs `S1` instead of `S0`: with it, Runs A and B take 73.40 h less (134.07 + 59.78 − 80.88
+  − 39.57, measured `S1`; E0.4 projected 80.35 h), net of the 3.60 h E1.9 itself costs.
 - **E1.10 — the desktop build script stops rebuilding in a worktree.** E0.1: `apps/desktop/src-tauri/build.rs`
   watches `../../../.git/HEAD`, which does not exist in a worktree, so `codex-desktop` recompiles on every
   `cargo test` (54.8 s warm build, 14 link calls). Second in the `speed` lane.
@@ -143,7 +147,7 @@ Card count 35 → 37. E1.1 now depends on E1.10 (was E0.G), so the speed lane is
 | E3 census | 1,369 | > 2,053 |
 | DELETE + MERGE after E3.1 | 456 | > 684 |
 | Per-verdict cost in E3.1's first shard | 117 s | > 175 s |
-| Sweep `S1` measured by E1.9 | 1.54 h | > 2.31 h |
+| Sweep `S1` measured by E1.9 | 1.54 h (measured 1.80 h: under the trigger) | > 2.31 h |
 | string_or_data files | 997 | > 1,495 |
 | package_path_read hits | 172 | > 258 |
 
@@ -151,7 +155,8 @@ Card count 35 → 37. E1.1 now depends on E1.10 (was E0.G), so the speed lane is
 
 - **Verdict cost** is n = 3, by one agent, shallow: no MERGE partner was read in full and no SLOW time was
   measured. The plan multiplies it by 10 (EST). At the measured 11.7 s, E3.1 is 2.8 h instead of 9.8 h.
-- **Desktop at CI's profile** was not timed (E0.1). `S1` and the desktop target carry that estimate.
+- **Desktop at CI's profile** was not timed by E0.1; E1.9 timed it (desktop 728.8 + 1,049.8 s) and the root at
+  the config profile (541.2 + 4,164.6 s), one quiet cold root run (n = 1; three busy runs read 3,905.8 – 4,398.2 s run).
 - **The rename wave** was applied in a throwaway clone and not built: its verify cost is `S`, not a
   measured build of renamed files. Names were mechanical placeholders (drop `sd<n>`); real names come from
   E3.1's verdict rows.

@@ -8,12 +8,13 @@ root_warm_build, root_warm_run = 2.3, 11191.4            # local-root-warm
 root_ci_build, root_ci_run = 430.6, 3457.9               # local-root-ci-profile-cold
 desk_cold_build, desk_cold_run = 437.0, 4168.9           # local-desktop-cold
 desk_warm_build, desk_warm_run = 54.8, 4514.1            # local-desktop-warm
-# EST: desktop at the CI profile was not timed (E0.1 "Does not cover"); scaled by the root ratio.
-desk_ci_run = desk_cold_run * root_ci_run / root_cold_run
-desk_ci_build = desk_cold_build
+# M: E1.9, profile from .cargo/config.toml, cold, quiet box (artifacts/epic_1/E1.9/root-run4.json, desktop-run2.json).
+# Replaces E0.4's EST (desktop scaled by the root ratio: 437.0 + 1,220.3 s) and E0.1's env-var root run in S1.
+e19_root_build, e19_root_run = 541.17, 4164.59
+desk_ci_build, desk_ci_run = 728.753, 1049.765
 
 S0 = (root_cold_build + root_cold_run + desk_cold_build + desk_cold_run) / H   # one root+desktop sweep today
-S1 = (root_ci_build + root_ci_run + desk_ci_build + desk_ci_run) / H          # the same after E1.9 (desktop part EST)
+S1 = (e19_root_build + e19_root_run + desk_ci_build + desk_ci_run) / H        # the same after E1.9 (measured)
 D1 = 2 * (desk_warm_build + desk_ci_run) / H                                  # E1.10: desktop before+after, warm
 
 # --- M: card overhead, run 1 (git log --format='%h %ad %s' --date=iso origin/tranche-44) ---
@@ -77,7 +78,7 @@ def plan(S):
     return c, b, run_a, sum(b.values()), del_merge, challenge
 
 if __name__ == "__main__":
-    print(f"S0={S0:.2f} h  S1={S1:.2f} h  D1={D1:.2f} h  desk_ci_run(EST)={desk_ci_run:.1f} s")
+    print(f"S0={S0:.2f} h  S1={S1:.2f} h  D1={D1:.2f} h  desk_ci_run(E1.9)={desk_ci_run:.1f} s")
     print(f"OH_NOCARGO={OH_NOCARGO:.2f} h  OH_CARGO={OH_CARGO:.2f} h  (E0.1 cargo {e01_cargo:.1f} s of {e01_wall:.0f} s)")
     print(f"verdict {VERDICT_S:.1f} s measured, {VERDICT_PLAN_S:.0f} s planned; E3.1 shards {shards(CENSUS)}, rounds {rounds(CENSUS)}")
     for name, S in (("WITH E1.9 (plan)", S1), ("WITHOUT E1.9", S0)):
@@ -89,5 +90,6 @@ if __name__ == "__main__":
     warm_base = root_warm_build + root_warm_run + desk_warm_build + desk_warm_run
     print(f"\nwarm baseline root+desktop = {root_warm_build + root_warm_run:.1f} + {desk_warm_build + desk_warm_run:.1f} = {warm_base:.1f} s")
     print(f"root at CI profile (cold) = {root_ci_build + root_ci_run:.1f} s; x1.05 = {(root_ci_build + root_ci_run)*1.05:.1f}")
-    print(f"desktop at CI profile (EST) = {desk_ci_build + desk_ci_run:.1f} s; x1.05 = {(desk_ci_build + desk_ci_run)*1.05:.1f}")
+    print(f"root at the config profile (E1.9, cold) = {e19_root_build + e19_root_run:.1f} s")
+    print(f"desktop at CI profile (E1.9, cold) = {desk_ci_build + desk_ci_run:.1f} s; x1.05 = {(desk_ci_build + desk_ci_run)*1.05:.1f}")
     print(f"target 4100 + 1800 = 5900 s = {5900/warm_base*100:.1f} % of the warm baseline")

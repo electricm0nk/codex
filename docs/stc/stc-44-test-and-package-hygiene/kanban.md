@@ -35,7 +35,7 @@ work. **Cargo:** `no`, `1` (one slot), or `all` (all three slots: a timing run o
 | E0.3 | Package-name guard, count only | opus | complete | C0 | guard | no | gate | A | `artifacts/epic_0/E0.3_cycle_receipt.md` / `e18a58d6c6` |
 | E0.4 | Size the work; run plan with dates and target | opus | complete | E0.1, E0.2, E0.3 | main | no | — | A | `artifacts/epic_0/E0.4_cycle_receipt.md` |
 | E0.G | Operator accepts the target and the dates | operator | complete | E0.4 | main | no | — | A | `progress.md` Operator replies, 2026-12-01 |
-| E1.9 | Local tests build with CI's test profile (discovered by E0.4) | opus | blocked-escalated | E0.G | speed | all | — | A | `artifacts/epic_1/E1.9_cycle_receipt.md`; root after-timing needs a quiet box |
+| E1.9 | Local tests build with CI's test profile (discovered by E0.4) | opus | complete | E0.G | speed | all | — | A | `artifacts/epic_1/E1.9_cycle_receipt.md` (r3: root quiet 541.2 + 4,164.6 s; `S1` 1.80 h) |
 | E1.10 | Desktop build script stops rebuilding in a worktree (discovered by E0.4) | opus | todo | E1.9 | speed | all | — | A | |
 | E1.1 | Shared compile cache (sccache) | opus | todo | E1.10, E3.MC | speed | all | — | A | |
 | E1.2 | Faster linker (mold) | opus | todo | E1.1 | speed | all | — | A | |
