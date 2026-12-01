@@ -110,7 +110,7 @@ ENVIRONMENT (STC-44, binding — every rule here applies to you):
   match the lead's RED in this prompt. Write the failing test, run it, QUOTE the failing line, make the smallest
   change, run the targeted suites. If the RED does not reproduce, return `declined` with the mechanism.
 - CLIPPY before the first commit of any .rs change: `cargo clippy --locked --tests` in each touched workspace.
-- THE ORACLE: only through `source <(bash scripts/fetch-pcgen-oracle.sh --print-env)`; never a literal path.
+- THE ORACLE: only through `eval "$(bash scripts/fetch-pcgen-oracle.sh --check --quiet)"`; never a literal path.
 - AUDITS: the identifier audit and the four-check wired-integration audit (§6 step 5) on added lines, after the
   local commit and before the push.
 - LONG RUNS: anything that may take > 10 min: write a not-run skeleton results file first, then

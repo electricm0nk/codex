@@ -32,6 +32,7 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`. The 
 
 - **Run 1** (2026-11-30): run id `wf_dafd2536-2c6`, script `artifacts/cycle_0/workflow.js` @ `da7c6ff201`, args `runTag` = r1, `done` = C0, `softAfter` = E0.1 after E2.1. Cards in reach: C1, C2, E0.1, E0.2, E0.3, E2.1, E0.4. Expected stop: E0.G (operator wait).
 - **Run 2** (2026-12-01): run id `wf_f83edad5-90f`, script @ `28da7251c7`, args `runTag` = r2, `done` = C0, C1, C2, E0.1 – E0.4, E0.G, E2.1; `softAfter` = E1.9 after E3.1; `shards` = 35 × 40 over `/home/ubuntu/cargo-target/stc44-tests-shards/census.tsv` (1,369 rows). Cards in reach: E3.1, E3.2, E1.9, E1.10, E1.6, E1.7, E1.8. Expected stop: E3.G (operator wait). RED E3.1: `test -s artifacts/epic_3/verdicts.tsv` → exit 1.
+- **Run 3** (2026-12-01): args `runTag` = r3, `only` = E1.9, E1.10. Reason: E1.9 came back `blocked-escalated` — its root after-timing overlapped the `ci` lane's `verify.sh --quick` cargo. No other card runs in this run, so the box is quiet (`pgrep -x cargo` → 0 at launch). The run id is in the next commit.
 
 ## Dispatch log
 
