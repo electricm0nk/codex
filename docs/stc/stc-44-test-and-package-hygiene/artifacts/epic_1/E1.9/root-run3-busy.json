@@ -1,0 +1,4744 @@
+{
+ "source": "local",
+ "suite": "root",
+ "dir": "/home/ubuntu/workspace/repos/codex/.worktrees/stc44-speed",
+ "command": "cargo test --locked --workspace --no-fail-fast",
+ "cargo_processes_before": 0,
+ "target_dir": "/home/ubuntu/cargo-target/stc44-speed/e19-root3",
+ "target_dir_empty_at_start": true,
+ "env_profile": {},
+ "build_seconds": 442.503,
+ "link_invocations": 555,
+ "link_seconds_sum": 142.391,
+ "link_seconds_wall": 105.455,
+ "run_seconds": 3951.618,
+ "exit_code": 0,
+ "log": "/home/ubuntu/cargo-target/stc44-speed-logs/e19-root3/root-config-profile-cold.log",
+ "suites": [
+  {
+   "suite": "unittests src/lib.rs [codex]",
+   "seconds": 666.8097,
+   "passed": 3256,
+   "failed": 0,
+   "ignored": 6,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/class_census.rs [class_census]",
+   "seconds": 227.1522,
+   "passed": 1,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/pi_sweep_rules_tables.rs [pi_sweep_rules_tables]",
+   "seconds": 0.0061,
+   "passed": 0,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/rules_tables_package.rs [rules_tables_package]",
+   "seconds": 0.0046,
+   "passed": 0,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/v06_class_state_dump.rs [v06_class_state_dump]",
+   "seconds": 0.0053,
+   "passed": 0,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/v06_content_state_dump.rs [v06_content_state_dump]",
+   "seconds": 0.0042,
+   "passed": 0,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/character_hub_list_saved_characters.rs [character_hub_list_saved_characters]",
+   "seconds": 0.0076,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/character_input_record.rs [character_input_record]",
+   "seconds": 0.0051,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/cpr_corpus_manifest.rs [cpr_corpus_manifest]",
+   "seconds": 0.0186,
+   "passed": 11,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/derived_evaluator_fixture_check_class_feature.rs [derived_evaluator_fixture_check_class_feature]",
+   "seconds": 0.3634,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/derived_evaluator_fixture_check_class_feature_consumer_quantity.rs [derived_evaluator_fixture_check_class_feature_consumer_quantity]",
+   "seconds": 10.7806,
+   "passed": 2,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/derived_evaluator_fixture_check_companion.rs [derived_evaluator_fixture_check_companion]",
+   "seconds": 0.0639,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/derived_evaluator_fixture_check_companion_save_dc.rs [derived_evaluator_fixture_check_companion_save_dc]",
+   "seconds": 0.071,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/derived_evaluator_fixture_check_monster.rs [derived_evaluator_fixture_check_monster]",
+   "seconds": 0.1308,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/derived_evaluator_fixture_check_monster_sla.rs [derived_evaluator_fixture_check_monster_sla]",
+   "seconds": 0.2005,
+   "passed": 8,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/derived_evaluator_fixture_check_spell_range.rs [derived_evaluator_fixture_check_spell_range]",
+   "seconds": 0.298,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/duergar_invisibility_sla_reaches_a_player_via_monster_codex.rs [duergar_invisibility_sla_reaches_a_player_via_monster_codex]",
+   "seconds": 0.0817,
+   "passed": 7,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/equipment_gap_tables.rs [equipment_gap_tables]",
+   "seconds": 0.145,
+   "passed": 7,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/ge06_failure_classifier.rs [ge06_failure_classifier]",
+   "seconds": 4.3985,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/ge06_pilot_base_computation.rs [ge06_pilot_base_computation]",
+   "seconds": 5.7651,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/ge06_pilot_combat_baseline.rs [ge06_pilot_combat_baseline]",
+   "seconds": 5.7366,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/ge06_pilot_headless_receipt.rs [ge06_pilot_headless_receipt]",
+   "seconds": 4.3043,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/ge06_pilot_input_contract.rs [ge06_pilot_input_contract]",
+   "seconds": 0.0057,
+   "passed": 2,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/ge06_pilot_selected_skill_modifiers.rs [ge06_pilot_selected_skill_modifiers]",
+   "seconds": 4.798,
+   "passed": 8,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/ge06_pilot_total_saves.rs [ge06_pilot_total_saves]",
+   "seconds": 5.6319,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/ge06_pilot_view_model.rs [ge06_pilot_view_model]",
+   "seconds": 4.2564,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/ge08_package_file_lifecycle.rs [ge08_package_file_lifecycle]",
+   "seconds": 0.0089,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/ge08_preview_bridge.rs [ge08_preview_bridge]",
+   "seconds": 0.005,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/ge08_validation_and_diagnostics.rs [ge08_validation_and_diagnostics]",
+   "seconds": 0.0055,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/generator_name_key_screening_static_audit.rs [generator_name_key_screening_static_audit]",
+   "seconds": 0.0133,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/hybrid_diagnostic_grounded_contradiction.rs [hybrid_diagnostic_grounded_contradiction]",
+   "seconds": 5.083,
+   "passed": 2,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/no_baked_manifest_dir_in_production.rs [no_baked_manifest_dir_in_production]",
+   "seconds": 0.0536,
+   "passed": 1,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/no_foreign_home_paths.rs [no_foreign_home_paths]",
+   "seconds": 0.1297,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/package_store_atomic_write.rs [package_store_atomic_write]",
+   "seconds": 0.0093,
+   "passed": 2,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/pi_blacklist_terms_rust_python_agree.rs [pi_blacklist_terms_rust_python_agree]",
+   "seconds": 0.0665,
+   "passed": 1,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/pi_screening_regeneration_round_trip.rs [pi_screening_regeneration_round_trip]",
+   "seconds": 0.1468,
+   "passed": 2,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/pi_table_sweep.rs [pi_table_sweep]",
+   "seconds": 0.6231,
+   "passed": 8,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/rules_catalog_feature_facts_read_the_package.rs [rules_catalog_feature_facts_read_the_package]",
+   "seconds": 0.1067,
+   "passed": 1,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/rules_catalog_reads_the_package.rs [rules_catalog_reads_the_package]",
+   "seconds": 0.1019,
+   "passed": 1,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/rules_tables_citation_burn_down.rs [rules_tables_citation_burn_down]",
+   "seconds": 0.0692,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/saved_character_store_delete.rs [saved_character_store_delete]",
+   "seconds": 0.0116,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_barbarian_level1_chassis_baseline.rs [sd13_barbarian_level1_chassis_baseline]",
+   "seconds": 5.8556,
+   "passed": 11,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_barbarian_rage_power_slots.rs [sd13_barbarian_rage_power_slots]",
+   "seconds": 5.7839,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_bard_base_attack_and_saves.rs [sd13_bard_base_attack_and_saves]",
+   "seconds": 5.0814,
+   "passed": 7,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_bard_bonus_spells.rs [sd13_bard_bonus_spells]",
+   "seconds": 5.4696,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_bard_fascinate_dc.rs [sd13_bard_fascinate_dc]",
+   "seconds": 4.9165,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_bard_level1_spell_baseline.rs [sd13_bard_level1_spell_baseline]",
+   "seconds": 5.6065,
+   "passed": 14,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_bard_spell_level_thresholds.rs [sd13_bard_spell_level_thresholds]",
+   "seconds": 5.5349,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_bard_spell_save_dcs.rs [sd13_bard_spell_save_dcs]",
+   "seconds": 6.6867,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_bard_spells_known_counts.rs [sd13_bard_spells_known_counts]",
+   "seconds": 6.9614,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_bard_spells_per_day_counts.rs [sd13_bard_spells_per_day_counts]",
+   "seconds": 6.5444,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_bard_total_spells_per_day.rs [sd13_bard_total_spells_per_day]",
+   "seconds": 6.8242,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_bard_versatile_performance_slots.rs [sd13_bard_versatile_performance_slots]",
+   "seconds": 6.0585,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_cleric_base_attack_and_saves.rs [sd13_cleric_base_attack_and_saves]",
+   "seconds": 7.0291,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_cleric_domain_powers.rs [sd13_cleric_domain_powers]",
+   "seconds": 7.0396,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_cleric_level1_spell_baseline.rs [sd13_cleric_level1_spell_baseline]",
+   "seconds": 5.87,
+   "passed": 14,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_druid_base_attack_and_saves.rs [sd13_druid_base_attack_and_saves]",
+   "seconds": 5.5563,
+   "passed": 8,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_druid_level1_spell_baseline.rs [sd13_druid_level1_spell_baseline]",
+   "seconds": 5.5379,
+   "passed": 15,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_dwarf_bounded_race_semantics.rs [sd13_dwarf_bounded_race_semantics]",
+   "seconds": 4.3643,
+   "passed": 9,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_elf_race_semantics_recognition.rs [sd13_elf_race_semantics_recognition]",
+   "seconds": 4.6376,
+   "passed": 9,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_fighter_bravery.rs [sd13_fighter_bravery]",
+   "seconds": 6.9952,
+   "passed": 8,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_fighter_favored_class_bonus_choice.rs [sd13_fighter_favored_class_bonus_choice]",
+   "seconds": 6.0384,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_fighter_level1_hit_point_baseline.rs [sd13_fighter_level1_hit_point_baseline]",
+   "seconds": 5.8106,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_fighter_level1_mandatory_milestone_classification.rs [sd13_fighter_level1_mandatory_milestone_classification]",
+   "seconds": 5.8541,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_fighter_prerequisite_invalid_choice_blocking.rs [sd13_fighter_prerequisite_invalid_choice_blocking]",
+   "seconds": 7.0048,
+   "passed": 7,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_gnome_race_semantics_recognition.rs [sd13_gnome_race_semantics_recognition]",
+   "seconds": 4.2782,
+   "passed": 10,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_half_elf_race_semantics_recognition.rs [sd13_half_elf_race_semantics_recognition]",
+   "seconds": 4.1179,
+   "passed": 8,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_half_orc_bounded_race_semantics.rs [sd13_half_orc_bounded_race_semantics]",
+   "seconds": 5.5525,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_half_orc_race_semantics_recognition.rs [sd13_half_orc_race_semantics_recognition]",
+   "seconds": 4.1847,
+   "passed": 8,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_halfling_race_semantics_recognition.rs [sd13_halfling_race_semantics_recognition]",
+   "seconds": 4.1706,
+   "passed": 9,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_human_full_trait_bundle.rs [sd13_human_full_trait_bundle]",
+   "seconds": 7.1179,
+   "passed": 9,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_hybrid_level1_chassis_baseline.rs [sd13_hybrid_level1_chassis_baseline]",
+   "seconds": 5.6816,
+   "passed": 7,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_monk_bonus_feat_choice.rs [sd13_monk_bonus_feat_choice]",
+   "seconds": 6.7655,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_monk_bonus_feats_three_and_four.rs [sd13_monk_bonus_feats_three_and_four]",
+   "seconds": 6.9216,
+   "passed": 7,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_monk_level1_chassis_baseline.rs [sd13_monk_level1_chassis_baseline]",
+   "seconds": 6.8609,
+   "passed": 12,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_monk_second_bonus_feat.rs [sd13_monk_second_bonus_feat]",
+   "seconds": 6.6132,
+   "passed": 7,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_paladin_base_attack_and_saves.rs [sd13_paladin_base_attack_and_saves]",
+   "seconds": 5.2968,
+   "passed": 9,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_paladin_bonus_spells.rs [sd13_paladin_bonus_spells]",
+   "seconds": 5.5428,
+   "passed": 7,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_paladin_level1_chassis_and_spell_burden_separation.rs [sd13_paladin_level1_chassis_and_spell_burden_separation]",
+   "seconds": 7.1661,
+   "passed": 10,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_paladin_level2_lay_on_hands_divine_grace.rs [sd13_paladin_level2_lay_on_hands_divine_grace]",
+   "seconds": 7.3132,
+   "passed": 9,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_paladin_level3_mercy.rs [sd13_paladin_level3_mercy]",
+   "seconds": 5.6568,
+   "passed": 8,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_paladin_mercies_two_and_three.rs [sd13_paladin_mercies_two_and_three]",
+   "seconds": 5.6441,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_paladin_partial_caster_effective_caster_level.rs [sd13_paladin_partial_caster_effective_caster_level]",
+   "seconds": 6.9159,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_paladin_spell_level_thresholds.rs [sd13_paladin_spell_level_thresholds]",
+   "seconds": 5.6019,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_paladin_spell_save_dcs.rs [sd13_paladin_spell_save_dcs]",
+   "seconds": 5.3878,
+   "passed": 7,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_paladin_spells_per_day_counts.rs [sd13_paladin_spells_per_day_counts]",
+   "seconds": 5.4766,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_paladin_total_spells_per_day.rs [sd13_paladin_total_spells_per_day]",
+   "seconds": 5.6996,
+   "passed": 7,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_progression/main.rs [sd13_progression]",
+   "seconds": 6.8359,
+   "passed": 1136,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_race_gnome_bounded_semantics.rs [sd13_race_gnome_bounded_semantics]",
+   "seconds": 3.6024,
+   "passed": 1,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_ranger_base_attack_and_saves.rs [sd13_ranger_base_attack_and_saves]",
+   "seconds": 5.3746,
+   "passed": 8,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_ranger_bonus_spells.rs [sd13_ranger_bonus_spells]",
+   "seconds": 5.5541,
+   "passed": 7,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_ranger_combat_style_level_gate.rs [sd13_ranger_combat_style_level_gate]",
+   "seconds": 4.9045,
+   "passed": 1,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_ranger_favored_terrain_choice.rs [sd13_ranger_favored_terrain_choice]",
+   "seconds": 5.6084,
+   "passed": 7,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_ranger_level1_chassis_and_class_feature_separation.rs [sd13_ranger_level1_chassis_and_class_feature_separation]",
+   "seconds": 7.0344,
+   "passed": 17,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_ranger_second_favored_terrain.rs [sd13_ranger_second_favored_terrain]",
+   "seconds": 5.3279,
+   "passed": 9,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_ranger_spell_burden_classification.rs [sd13_ranger_spell_burden_classification]",
+   "seconds": 6.2823,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_ranger_spell_level_thresholds.rs [sd13_ranger_spell_level_thresholds]",
+   "seconds": 5.4411,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_ranger_spell_save_dcs.rs [sd13_ranger_spell_save_dcs]",
+   "seconds": 5.4964,
+   "passed": 7,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_ranger_spells_per_day_counts.rs [sd13_ranger_spells_per_day_counts]",
+   "seconds": 5.4467,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_ranger_third_favored_enemy.rs [sd13_ranger_third_favored_enemy]",
+   "seconds": 5.4919,
+   "passed": 10,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_ranger_total_spells_per_day.rs [sd13_ranger_total_spells_per_day]",
+   "seconds": 5.3956,
+   "passed": 7,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_rogue_level1_chassis_baseline.rs [sd13_rogue_level1_chassis_baseline]",
+   "seconds": 5.5693,
+   "passed": 11,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_rogue_second_talent.rs [sd13_rogue_second_talent]",
+   "seconds": 5.5103,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_rogue_talent_choice.rs [sd13_rogue_talent_choice]",
+   "seconds": 5.4512,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_rogue_talents_three_through_five.rs [sd13_rogue_talents_three_through_five]",
+   "seconds": 5.5293,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_sorcerer_base_attack_and_saves.rs [sd13_sorcerer_base_attack_and_saves]",
+   "seconds": 6.8656,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_sorcerer_bloodline_class_skill_choice.rs [sd13_sorcerer_bloodline_class_skill_choice]",
+   "seconds": 7.0476,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_sorcerer_bonus_spells.rs [sd13_sorcerer_bonus_spells]",
+   "seconds": 7.1699,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_sorcerer_level1_spell_baseline.rs [sd13_sorcerer_level1_spell_baseline]",
+   "seconds": 7.185,
+   "passed": 15,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_sorcerer_spell_level_thresholds.rs [sd13_sorcerer_spell_level_thresholds]",
+   "seconds": 7.1399,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_sorcerer_spell_save_dcs.rs [sd13_sorcerer_spell_save_dcs]",
+   "seconds": 7.0762,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_sorcerer_spells_known_counts.rs [sd13_sorcerer_spells_known_counts]",
+   "seconds": 7.385,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_sorcerer_spells_per_day_counts.rs [sd13_sorcerer_spells_per_day_counts]",
+   "seconds": 7.5296,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_sorcerer_total_spells_per_day.rs [sd13_sorcerer_total_spells_per_day]",
+   "seconds": 7.0555,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_wizard_base_attack_and_saves.rs [sd13_wizard_base_attack_and_saves]",
+   "seconds": 3.62,
+   "passed": 8,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_wizard_evocation_school_powers.rs [sd13_wizard_evocation_school_powers]",
+   "seconds": 3.6089,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_wizard_level1_prepared_spell_baseline.rs [sd13_wizard_level1_prepared_spell_baseline]",
+   "seconds": 5.9628,
+   "passed": 15,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd13_wizard_spell_save_dcs.rs [sd13_wizard_spell_save_dcs]",
+   "seconds": 4.4547,
+   "passed": 7,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd14_saved_character_envelope.rs [sd14_saved_character_envelope]",
+   "seconds": 0.009,
+   "passed": 13,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd18_barbarian_level11_greater_rage.rs [sd18_barbarian_level11_greater_rage]",
+   "seconds": 6.0829,
+   "passed": 9,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd18_dwarf_defensive_training.rs [sd18_dwarf_defensive_training]",
+   "seconds": 4.3341,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd18_dwarf_greed.rs [sd18_dwarf_greed]",
+   "seconds": 4.2109,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd18_dwarf_hardy.rs [sd18_dwarf_hardy]",
+   "seconds": 4.2416,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd18_dwarf_stability.rs [sd18_dwarf_stability]",
+   "seconds": 4.3588,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd18_dwarf_stonecunning.rs [sd18_dwarf_stonecunning]",
+   "seconds": 4.2881,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd18_elf_elven_immunities.rs [sd18_elf_elven_immunities]",
+   "seconds": 4.3692,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd18_elf_elven_magic.rs [sd18_elf_elven_magic]",
+   "seconds": 4.4346,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd18_elf_keen_senses.rs [sd18_elf_keen_senses]",
+   "seconds": 4.2013,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd18_fighter_level11_armor_training3.rs [sd18_fighter_level11_armor_training3]",
+   "seconds": 5.6936,
+   "passed": 8,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd18_gnome_defensive_training.rs [sd18_gnome_defensive_training]",
+   "seconds": 4.3084,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd18_gnome_hatred.rs [sd18_gnome_hatred]",
+   "seconds": 4.0714,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd18_gnome_illusion_resistance.rs [sd18_gnome_illusion_resistance]",
+   "seconds": 4.1957,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd18_gnome_keen_senses.rs [sd18_gnome_keen_senses]",
+   "seconds": 4.2559,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd18_half_elf_elven_immunities.rs [sd18_half_elf_elven_immunities]",
+   "seconds": 4.5715,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd18_half_elf_keen_senses.rs [sd18_half_elf_keen_senses]",
+   "seconds": 4.2043,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd18_half_orc_intimidating.rs [sd18_half_orc_intimidating]",
+   "seconds": 5.7586,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd18_halfling_fearless.rs [sd18_halfling_fearless]",
+   "seconds": 4.2261,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd18_halfling_keen_senses.rs [sd18_halfling_keen_senses]",
+   "seconds": 4.4333,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd18_halfling_luck.rs [sd18_halfling_luck]",
+   "seconds": 4.3614,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd18_halfling_sure_footed.rs [sd18_halfling_sure_footed]",
+   "seconds": 4.2246,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd18_monk_level11_diamond_body.rs [sd18_monk_level11_diamond_body]",
+   "seconds": 6.8085,
+   "passed": 8,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd18_paladin_level11_aura_of_justice.rs [sd18_paladin_level11_aura_of_justice]",
+   "seconds": 5.5384,
+   "passed": 12,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd18_ranger_level11_quarry.rs [sd18_ranger_level11_quarry]",
+   "seconds": 5.42,
+   "passed": 12,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd18_ranger_level16_improved_evasion.rs [sd18_ranger_level16_improved_evasion]",
+   "seconds": 5.4929,
+   "passed": 11,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd18_ranger_level17_hide_in_plain_sight.rs [sd18_ranger_level17_hide_in_plain_sight]",
+   "seconds": 5.4598,
+   "passed": 11,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd18_rogue_level11_sneak_attack.rs [sd18_rogue_level11_sneak_attack]",
+   "seconds": 5.4038,
+   "passed": 10,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd18_widening/main.rs [sd18_widening]",
+   "seconds": 7.1306,
+   "passed": 891,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd19_feat_catalog.rs [sd19_feat_catalog]",
+   "seconds": 0.0098,
+   "passed": 11,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd19_table_store_foundation.rs [sd19_table_store_foundation]",
+   "seconds": 0.0233,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_contract_boundary_parity.rs [sd20_contract_boundary_parity]",
+   "seconds": 3.6121,
+   "passed": 1,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_contract_cell_map.rs [sd20_contract_cell_map]",
+   "seconds": 3.6117,
+   "passed": 2,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_contract_character_input.rs [sd20_contract_character_input]",
+   "seconds": 0.0071,
+   "passed": 7,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_contract_feat_wiring.rs [sd20_contract_feat_wiring]",
+   "seconds": 3.6927,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_contract_level_up_preview.rs [sd20_contract_level_up_preview]",
+   "seconds": 4.9135,
+   "passed": 2,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_contract_pilot_receipt.rs [sd20_contract_pilot_receipt]",
+   "seconds": 0.0475,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_contract_receipt_signature_threading.rs [sd20_contract_receipt_signature_threading]",
+   "seconds": 0.0593,
+   "passed": 1,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_contract_skill_wiring.rs [sd20_contract_skill_wiring]",
+   "seconds": 4.0909,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_damage_feat_effect.rs [sd20_damage_feat_effect]",
+   "seconds": 0.0082,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_feat_combat.rs [sd20_feat_combat]",
+   "seconds": 0.007,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_feat_general.rs [sd20_feat_general]",
+   "seconds": 0.0083,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_feat_item_creation.rs [sd20_feat_item_creation]",
+   "seconds": 0.0079,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_feat_metamagic.rs [sd20_feat_metamagic]",
+   "seconds": 0.007,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_feat_prereqs_parity.rs [sd20_feat_prereqs_parity]",
+   "seconds": 0.0077,
+   "passed": 1,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_level_up_parity.rs [sd20_level_up_parity]",
+   "seconds": 7.11,
+   "passed": 1,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_levelup_barbarian.rs [sd20_levelup_barbarian]",
+   "seconds": 4.8544,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_levelup_bard.rs [sd20_levelup_bard]",
+   "seconds": 4.9215,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_levelup_cleric.rs [sd20_levelup_cleric]",
+   "seconds": 4.2728,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_levelup_druid.rs [sd20_levelup_druid]",
+   "seconds": 4.9893,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_levelup_fighter.rs [sd20_levelup_fighter]",
+   "seconds": 4.8085,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_levelup_monk.rs [sd20_levelup_monk]",
+   "seconds": 6.8843,
+   "passed": 8,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_levelup_paladin.rs [sd20_levelup_paladin]",
+   "seconds": 4.9054,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_levelup_ranger.rs [sd20_levelup_ranger]",
+   "seconds": 4.8386,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_levelup_rogue.rs [sd20_levelup_rogue]",
+   "seconds": 4.7071,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_levelup_sorcerer.rs [sd20_levelup_sorcerer]",
+   "seconds": 6.9097,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_levelup_wizard.rs [sd20_levelup_wizard]",
+   "seconds": 3.6198,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_skill_allocation_class_skill.rs [sd20_skill_allocation_class_skill]",
+   "seconds": 5.5226,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_skill_allocation_cross_class.rs [sd20_skill_allocation_cross_class]",
+   "seconds": 5.5523,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_skill_allocation_max_rank_cap.rs [sd20_skill_allocation_max_rank_cap]",
+   "seconds": 4.3196,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_skill_allocation_parity.rs [sd20_skill_allocation_parity]",
+   "seconds": 5.5115,
+   "passed": 1,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_skill_allocation_untrained.rs [sd20_skill_allocation_untrained]",
+   "seconds": 5.6071,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd21_epic6b_full_completion_reproducer.rs [sd21_epic6b_full_completion_reproducer]",
+   "seconds": 5.7821,
+   "passed": 1,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd21_multiclass_fighter_wizard_chassis_computes.rs [sd21_multiclass_fighter_wizard_chassis_computes]",
+   "seconds": 7.3106,
+   "passed": 7,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd21_wizard_chassis_computes.rs [sd21_wizard_chassis_computes]",
+   "seconds": 4.8612,
+   "passed": 9,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd21_wizard_prepared_spellbook.rs [sd21_wizard_prepared_spellbook]",
+   "seconds": 3.518,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd22_acg_class_arcanist_resolves.rs [sd22_acg_class_arcanist_resolves]",
+   "seconds": 0.0059,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 1,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd22_acg_class_bloodrager_resolves.rs [sd22_acg_class_bloodrager_resolves]",
+   "seconds": 0.006,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 1,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd22_acg_class_brawler_resolves.rs [sd22_acg_class_brawler_resolves]",
+   "seconds": 0.0062,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 1,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd22_acg_class_hunter_resolves.rs [sd22_acg_class_hunter_resolves]",
+   "seconds": 0.0075,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 1,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd22_acg_class_investigator_resolves.rs [sd22_acg_class_investigator_resolves]",
+   "seconds": 0.0073,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 1,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd22_acg_class_shaman_resolves.rs [sd22_acg_class_shaman_resolves]",
+   "seconds": 0.0064,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 1,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd22_acg_class_skald_resolves.rs [sd22_acg_class_skald_resolves]",
+   "seconds": 0.0061,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 1,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd22_acg_class_slayer_resolves.rs [sd22_acg_class_slayer_resolves]",
+   "seconds": 0.0062,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 1,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd22_acg_class_swashbuckler_resolves.rs [sd22_acg_class_swashbuckler_resolves]",
+   "seconds": 0.0063,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 1,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd22_acg_class_warpriest_resolves.rs [sd22_acg_class_warpriest_resolves]",
+   "seconds": 0.0073,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 2,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd22_acg_equipment_resolves.rs [sd22_acg_equipment_resolves]",
+   "seconds": 0.0077,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 1,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd22_acg_spell_list_resolves.rs [sd22_acg_spell_list_resolves]",
+   "seconds": 0.0069,
+   "passed": 7,
+   "failed": 0,
+   "ignored": 1,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd22_apg_class_alchemist_resolves.rs [sd22_apg_class_alchemist_resolves]",
+   "seconds": 0.0058,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 1,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd22_apg_class_cavalier_resolves.rs [sd22_apg_class_cavalier_resolves]",
+   "seconds": 0.0059,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 1,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd22_apg_class_inquisitor_resolves.rs [sd22_apg_class_inquisitor_resolves]",
+   "seconds": 0.0055,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 1,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd22_apg_class_oracle_resolves.rs [sd22_apg_class_oracle_resolves]",
+   "seconds": 0.0054,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 1,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd22_apg_class_summoner_resolves.rs [sd22_apg_class_summoner_resolves]",
+   "seconds": 0.0053,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 1,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd22_apg_class_witch_resolves.rs [sd22_apg_class_witch_resolves]",
+   "seconds": 0.0082,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 1,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd22_apg_equipment_resolves.rs [sd22_apg_equipment_resolves]",
+   "seconds": 0.0076,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 1,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd22_apg_spell_list_resolves.rs [sd22_apg_spell_list_resolves]",
+   "seconds": 0.0095,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 1,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd22_beastiary1_subset_01_resolves.rs [sd22_beastiary1_subset_01_resolves]",
+   "seconds": 0.0054,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd22_beastiary1_subset_02_resolves.rs [sd22_beastiary1_subset_02_resolves]",
+   "seconds": 0.0072,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd22_beastiary1_subset_03_resolves.rs [sd22_beastiary1_subset_03_resolves]",
+   "seconds": 0.0065,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd22_beastiary1_subset_04_resolves.rs [sd22_beastiary1_subset_04_resolves]",
+   "seconds": 0.0065,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd22_beastiary1_subset_05_resolves.rs [sd22_beastiary1_subset_05_resolves]",
+   "seconds": 0.0064,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd22_beastiary1_subset_06_resolves.rs [sd22_beastiary1_subset_06_resolves]",
+   "seconds": 0.0069,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd22_beastiary1_subset_07_resolves.rs [sd22_beastiary1_subset_07_resolves]",
+   "seconds": 0.0074,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd22_beastiary1_subset_08_resolves.rs [sd22_beastiary1_subset_08_resolves]",
+   "seconds": 0.0072,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd22_dm_toolkit_deterministic.rs [sd22_dm_toolkit_deterministic]",
+   "seconds": 0.005,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd22_dm_toolkit_happy_path_integration.rs [sd22_dm_toolkit_happy_path_integration]",
+   "seconds": 0.0086,
+   "passed": 2,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd24_acg_class_coverage_audit.rs [sd24_acg_class_coverage_audit]",
+   "seconds": 6.8143,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd24_acg_equipment_field_completion.rs [sd24_acg_equipment_field_completion]",
+   "seconds": 0.008,
+   "passed": 9,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd24_apg_class_coverage_audit.rs [sd24_apg_class_coverage_audit]",
+   "seconds": 6.6956,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd24_equipment_coverage_audit.rs [sd24_equipment_coverage_audit]",
+   "seconds": 0.0263,
+   "passed": 9,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd24_equipment_field_completion.rs [sd24_equipment_field_completion]",
+   "seconds": 0.0206,
+   "passed": 8,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd24_identifier_discipline_audit.rs [sd24_identifier_discipline_audit]",
+   "seconds": 0.2877,
+   "passed": 1,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd24_multiclass_deterministic.rs [sd24_multiclass_deterministic]",
+   "seconds": 6.5985,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd24_multiclass_dispatch_audit.rs [sd24_multiclass_dispatch_audit]",
+   "seconds": 0.0757,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd24_multiclass_fighter_lv10.rs [sd24_multiclass_fighter_lv10]",
+   "seconds": 6.4507,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd24_multiclass_fighter_wizard_split.rs [sd24_multiclass_fighter_wizard_split]",
+   "seconds": 5.7678,
+   "passed": 8,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd24_multiclass_integration.rs [sd24_multiclass_integration]",
+   "seconds": 6.7742,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd24_multiclass_wizard_lv10.rs [sd24_multiclass_wizard_lv10]",
+   "seconds": 3.6508,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd24_release_notes_structure.rs [sd24_release_notes_structure]",
+   "seconds": 0.0063,
+   "passed": 2,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd24_wired_integration_audit.rs [sd24_wired_integration_audit]",
+   "seconds": 0.3124,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd24_wizard_level_up_spell_coverage.rs [sd24_wizard_level_up_spell_coverage]",
+   "seconds": 3.7014,
+   "passed": 1,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd25_barbarian_level_up_explanation_filter_audit.rs [sd25_barbarian_level_up_explanation_filter_audit]",
+   "seconds": 4.8504,
+   "passed": 2,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd25_bard_level_up_explanation_coverage.rs [sd25_bard_level_up_explanation_coverage]",
+   "seconds": 4.8425,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd25_cleric_level_up_explanation_coverage.rs [sd25_cleric_level_up_explanation_coverage]",
+   "seconds": 8.8579,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd25_druid_level_up_explanation_filter_audit.rs [sd25_druid_level_up_explanation_filter_audit]",
+   "seconds": 4.8525,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd25_monk_level_up_explanation_filter_audit.rs [sd25_monk_level_up_explanation_filter_audit]",
+   "seconds": 6.9004,
+   "passed": 7,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd25_paladin_level_up_explanation_coverage.rs [sd25_paladin_level_up_explanation_coverage]",
+   "seconds": 4.9385,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd25_ranger_level_up_explanation_coverage.rs [sd25_ranger_level_up_explanation_coverage]",
+   "seconds": 5.3599,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd25_rogue_level_up_explanation_filter_audit.rs [sd25_rogue_level_up_explanation_filter_audit]",
+   "seconds": 5.1609,
+   "passed": 2,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd25_sorcerer_level_up_explanation_coverage.rs [sd25_sorcerer_level_up_explanation_coverage]",
+   "seconds": 8.7019,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd26_cache_core_rulebook.rs [sd26_cache_core_rulebook]",
+   "seconds": 0.4291,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd26_identifier_discipline_audit.rs [sd26_identifier_discipline_audit]",
+   "seconds": 3.9262,
+   "passed": 1,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd27_aasimar_globalvar_gate_closes_the_dead_affordance.rs [sd27_aasimar_globalvar_gate_closes_the_dead_affordance]",
+   "seconds": 0.0866,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd27_ability_automatic_granted_race_traits.rs [sd27_ability_automatic_granted_race_traits]",
+   "seconds": 0.0642,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd27_advanced_race_guide_cache_shape.rs [sd27_advanced_race_guide_cache_shape]",
+   "seconds": 0.0554,
+   "passed": 8,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd27_alternate_racial_trait_reachability.rs [sd27_alternate_racial_trait_reachability]",
+   "seconds": 36.9574,
+   "passed": 15,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd27_apg_delta_spell_rows_resolve_against_their_base.rs [sd27_apg_delta_spell_rows_resolve_against_their_base]",
+   "seconds": 0.0111,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd27_apostrophes_do_not_split_id_slugs.rs [sd27_apostrophes_do_not_split_id_slugs]",
+   "seconds": 5.8552,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd27_arg_and_pu_feat_effects.rs [sd27_arg_and_pu_feat_effects]",
+   "seconds": 6.9446,
+   "passed": 27,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd27_book_license_record_counts.rs [sd27_book_license_record_counts]",
+   "seconds": 2.3849,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd27_crb_race_corpus_pin.rs [sd27_crb_race_corpus_pin]",
+   "seconds": 0.0179,
+   "passed": 9,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd27_equipment_modifier_price_matches_corpus_cost_token.rs [sd27_equipment_modifier_price_matches_corpus_cost_token]",
+   "seconds": 0.058,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd27_feat_effects_reach_both_compute_paths.rs [sd27_feat_effects_reach_both_compute_paths]",
+   "seconds": 0.0351,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd27_flat_footed_armor_class.rs [sd27_flat_footed_armor_class]",
+   "seconds": 5.9691,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd27_known_spells_must_be_on_the_class_spell_list.rs [sd27_known_spells_must_be_on_the_class_spell_list]",
+   "seconds": 3.4913,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd27_license_stripping_shape_v1.rs [sd27_license_stripping_shape_v1]",
+   "seconds": 2.457,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd27_non_crb_spell_level_gate.rs [sd27_non_crb_spell_level_gate]",
+   "seconds": 3.6703,
+   "passed": 7,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd27_pathfinder_unchained_cache_shape.rs [sd27_pathfinder_unchained_cache_shape]",
+   "seconds": 0.0131,
+   "passed": 7,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd27_pu_class_features_reach_by_corpus_key.rs [sd27_pu_class_features_reach_by_corpus_key]",
+   "seconds": 6.7465,
+   "passed": 10,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd27_pu_class_wiring_pin.rs [sd27_pu_class_wiring_pin]",
+   "seconds": 19.9402,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd27_pu_deferred_features_reach_the_character_sheet.rs [sd27_pu_deferred_features_reach_the_character_sheet]",
+   "seconds": 5.9722,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd27_pu_prose_derived_class_features_reach_the_sheet.rs [sd27_pu_prose_derived_class_features_reach_the_sheet]",
+   "seconds": 6.7985,
+   "passed": 20,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd27_race_size_resolution.rs [sd27_race_size_resolution]",
+   "seconds": 0.0889,
+   "passed": 10,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd27_size_modifiers_to_armor_class.rs [sd27_size_modifiers_to_armor_class]",
+   "seconds": 6.6323,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd27_size_modifiers_to_touch_cmb_cmd_and_attack.rs [sd27_size_modifiers_to_touch_cmb_cmd_and_attack]",
+   "seconds": 6.5848,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd27_unchained_monk_unarmed_strike_reaches_the_sheet.rs [sd27_unchained_monk_unarmed_strike_reaches_the_sheet]",
+   "seconds": 8.8577,
+   "passed": 7,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd28_beastiary1_subset_09_resolves.rs [sd28_beastiary1_subset_09_resolves]",
+   "seconds": 0.007,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd29_declared_product_identity_in_shipped_race_traits.rs [sd29_declared_product_identity_in_shipped_race_traits]",
+   "seconds": 0.1076,
+   "passed": 2,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd30_declared_product_identity_in_shipped_class_features.rs [sd30_declared_product_identity_in_shipped_class_features]",
+   "seconds": 1.599,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd31_class_feature_corpus_key_uniqueness.rs [sd31_class_feature_corpus_key_uniqueness]",
+   "seconds": 1.1007,
+   "passed": 2,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd31_crb_variant_spell_rows_resolve_against_their_base.rs [sd31_crb_variant_spell_rows_resolve_against_their_base]",
+   "seconds": 0.0118,
+   "passed": 2,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd31_lst_provenance_repair_is_durable.rs [sd31_lst_provenance_repair_is_durable]",
+   "seconds": 0.9188,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd34_wave51_racial_sla_catalog_matches_the_corpus.rs [sd34_wave51_racial_sla_catalog_matches_the_corpus]",
+   "seconds": 0.0174,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd35_class_feature_catalogs_read_converted_prose.rs [sd35_class_feature_catalogs_read_converted_prose]",
+   "seconds": 4.5895,
+   "passed": 2,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd35_live_side_names_no_ingest_qualifier.rs [sd35_live_side_names_no_ingest_qualifier]",
+   "seconds": 0.012,
+   "passed": 2,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd35_rendered_prose_carries_no_ingest_vocabulary.rs [sd35_rendered_prose_carries_no_ingest_vocabulary]",
+   "seconds": 0.1316,
+   "passed": 1,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd36_bloodline_pick_option.rs [sd36_bloodline_pick_option]",
+   "seconds": 2.241,
+   "passed": 2,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd36_class_skill_from_record.rs [sd36_class_skill_from_record]",
+   "seconds": 32.6854,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd36_f3_polish.rs [sd36_f3_polish]",
+   "seconds": 104.4331,
+   "passed": 7,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd36_f4_link_pick_namespace.rs [sd36_f4_link_pick_namespace]",
+   "seconds": 254.7714,
+   "passed": 7,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd36_f4pre_pool_choices.rs [sd36_f4pre_pool_choices]",
+   "seconds": 7.3901,
+   "passed": 10,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd36_multiclass_any_class.rs [sd36_multiclass_any_class]",
+   "seconds": 32.3506,
+   "passed": 12,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd36_sorcerer_bloodline_record.rs [sd36_sorcerer_bloodline_record]",
+   "seconds": 13.273,
+   "passed": 11,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd49_monk_level20_capstone.rs [sd49_monk_level20_capstone]",
+   "seconds": 6.8129,
+   "passed": 20,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd_governance_stub_registry_divergence.rs [sd_governance_stub_registry_divergence]",
+   "seconds": 0.0066,
+   "passed": 1,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sheet_rule_book_collision_census.rs [sheet_rule_book_collision_census]",
+   "seconds": 1.9208,
+   "passed": 1,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sorcerer_draconic_bloodline_dragon_resistances.rs [sorcerer_draconic_bloodline_dragon_resistances]",
+   "seconds": 6.8038,
+   "passed": 7,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/v06_beastiary1_natural_attack_grounding.rs [v06_beastiary1_natural_attack_grounding]",
+   "seconds": 0.0072,
+   "passed": 8,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/v06_caster_level_every_casting_class.rs [v06_caster_level_every_casting_class]",
+   "seconds": 39.6635,
+   "passed": 8,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/v06_companion_reaches_the_pilot_view_model.rs [v06_companion_reaches_the_pilot_view_model]",
+   "seconds": 5.8534,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/v06_druid_level16_to_20_widening.rs [v06_druid_level16_to_20_widening]",
+   "seconds": 5.2851,
+   "passed": 13,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/v06_durability.rs [v06_durability]",
+   "seconds": 0.0068,
+   "passed": 9,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/v06_equipment_cost_resolution.rs [v06_equipment_cost_resolution]",
+   "seconds": 0.0437,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/v06_hybrid_level1_no_spellcasting_is_computed.rs [v06_hybrid_level1_no_spellcasting_is_computed]",
+   "seconds": 10.1101,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/v06_money_conversion.rs [v06_money_conversion]",
+   "seconds": 0.0073,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/v06_pilot_snapshot_damage_reduction.rs [v06_pilot_snapshot_damage_reduction]",
+   "seconds": 4.7938,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/v06_rogue_ui_reachability.rs [v06_rogue_ui_reachability]",
+   "seconds": 5.5714,
+   "passed": 2,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/v06_selected_skill_class_skill_bonus.rs [v06_selected_skill_class_skill_bonus]",
+   "seconds": 5.7066,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/v06_stale_total_engine_deferral_resweep.rs [v06_stale_total_engine_deferral_resweep]",
+   "seconds": 5.5559,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/v06_wizard_rogue_skill_allocation_grounding.rs [v06_wizard_rogue_skill_allocation_grounding]",
+   "seconds": 5.3286,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/wizard_abjuration_school_powers.rs [wizard_abjuration_school_powers]",
+   "seconds": 3.5233,
+   "passed": 14,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/worn_vs_carried.rs [worn_vs_carried]",
+   "seconds": 7.5092,
+   "passed": 13,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/lib.rs [codex_ingest]",
+   "seconds": 61.8993,
+   "passed": 743,
+   "failed": 0,
+   "ignored": 11,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/bonus_stack_reader.rs [bonus_stack_reader]",
+   "seconds": 0.0052,
+   "passed": 0,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/corpus_literal_sweep.rs [corpus_literal_sweep]",
+   "seconds": 1.2794,
+   "passed": 13,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/declared_pi_shipping_audit.rs [declared_pi_shipping_audit]",
+   "seconds": 0.0112,
+   "passed": 21,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/derived_evaluator_fixture_check.rs [derived_evaluator_fixture_check]",
+   "seconds": 0.0044,
+   "passed": 0,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/enrich_class_raw_tokens.rs [enrich_class_raw_tokens]",
+   "seconds": 0.0047,
+   "passed": 0,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/enrich_companion_raw_tokens.rs [enrich_companion_raw_tokens]",
+   "seconds": 0.0096,
+   "passed": 12,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/enrich_equipment_raw_tokens.rs [enrich_equipment_raw_tokens]",
+   "seconds": 0.0092,
+   "passed": 9,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/enrich_member_typing.rs [enrich_member_typing]",
+   "seconds": 0.004,
+   "passed": 0,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/enrich_monster_ability_raw_tokens.rs [enrich_monster_ability_raw_tokens]",
+   "seconds": 0.0092,
+   "passed": 19,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/enrich_monster_raw_tokens.rs [enrich_monster_raw_tokens]",
+   "seconds": 0.009,
+   "passed": 18,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/enrich_pu_class_feature_mod_closure.rs [enrich_pu_class_feature_mod_closure]",
+   "seconds": 0.0042,
+   "passed": 0,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/enrich_spell_raw_tokens.rs [enrich_spell_raw_tokens]",
+   "seconds": 0.0088,
+   "passed": 12,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/formula_interpreter.rs [formula_interpreter]",
+   "seconds": 0.0042,
+   "passed": 0,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/gen_book_cache.rs [gen_book_cache]",
+   "seconds": 0.0056,
+   "passed": 8,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/gen_cache_acg.rs [gen_cache_acg]",
+   "seconds": 0.0039,
+   "passed": 0,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/gen_cache_apg.rs [gen_cache_apg]",
+   "seconds": 0.004,
+   "passed": 0,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/gen_cache_beastiary.rs [gen_cache_beastiary]",
+   "seconds": 0.0039,
+   "passed": 0,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/gen_cache_class_feature.rs [gen_cache_class_feature]",
+   "seconds": 0.004,
+   "passed": 0,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/gen_cache_equipment_gap.rs [gen_cache_equipment_gap]",
+   "seconds": 0.0046,
+   "passed": 0,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/gen_cache_feat_gap.rs [gen_cache_feat_gap]",
+   "seconds": 0.0048,
+   "passed": 0,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/gen_cache_hand_authored_equipment.rs [gen_cache_hand_authored_equipment]",
+   "seconds": 0.0041,
+   "passed": 0,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/gen_cache_hand_authored_feat_dump.rs [gen_cache_hand_authored_feat_dump]",
+   "seconds": 0.0042,
+   "passed": 0,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/gen_cache_spell_lane_dump.rs [gen_cache_spell_lane_dump]",
+   "seconds": 0.0041,
+   "passed": 0,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/gen_cache_spell_mod_access.rs [gen_cache_spell_mod_access]",
+   "seconds": 0.0049,
+   "passed": 0,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/gen_cache_ultimate_equipment.rs [gen_cache_ultimate_equipment]",
+   "seconds": 0.0047,
+   "passed": 0,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/gen_class_feature_grants.rs [gen_class_feature_grants]",
+   "seconds": 0.004,
+   "passed": 0,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/gen_core_rulebook_cache.rs [gen_core_rulebook_cache]",
+   "seconds": 0.0068,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/gen_desktop_fixture_corpus.rs [gen_desktop_fixture_corpus]",
+   "seconds": 0.006,
+   "passed": 0,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/gen_equipment_gap_tables.rs [gen_equipment_gap_tables]",
+   "seconds": 0.0094,
+   "passed": 31,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/gen_equipment_types.rs [gen_equipment_types]",
+   "seconds": 0.0043,
+   "passed": 0,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/gen_feat_gap_tables.rs [gen_feat_gap_tables]",
+   "seconds": 0.0056,
+   "passed": 9,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/gen_record_vars.rs [gen_record_vars]",
+   "seconds": 0.0046,
+   "passed": 0,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/gen_settled_corpus.rs [gen_settled_corpus]",
+   "seconds": 0.0109,
+   "passed": 0,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/ingest_apg_race_traits.rs [ingest_apg_race_traits]",
+   "seconds": 0.0293,
+   "passed": 8,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/ingest_class_spell_levels_arg.rs [ingest_class_spell_levels_arg]",
+   "seconds": 0.0048,
+   "passed": 0,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/ingest_pu_classes.rs [ingest_pu_classes]",
+   "seconds": 0.0091,
+   "passed": 24,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/ingest_race_traits.rs [ingest_race_traits]",
+   "seconds": 0.0472,
+   "passed": 24,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/ingest_races.rs [ingest_races]",
+   "seconds": 0.0306,
+   "passed": 44,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/ingest_spells.rs [ingest_spells]",
+   "seconds": 0.0089,
+   "passed": 25,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/pcg_import.rs [pcg_import]",
+   "seconds": 0.0054,
+   "passed": 0,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/reconcile_description_pi_stamps.rs [reconcile_description_pi_stamps]",
+   "seconds": 0.0075,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/repair_equipment_copy_citations.rs [repair_equipment_copy_citations]",
+   "seconds": 0.0049,
+   "passed": 0,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/repair_lst_provenance.rs [repair_lst_provenance]",
+   "seconds": 0.0045,
+   "passed": 0,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/repair_spell_citations.rs [repair_spell_citations]",
+   "seconds": 0.0077,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/restamp_wiring_class.rs [restamp_wiring_class]",
+   "seconds": 0.0066,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/settle_equipment_prices.rs [settle_equipment_prices]",
+   "seconds": 0.0059,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/sf_corpus.rs [sf_corpus]",
+   "seconds": 0.0038,
+   "passed": 0,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/sf_formula_census.rs [sf_formula_census]",
+   "seconds": 0.005,
+   "passed": 0,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/sheet_rule_bucket_v_render.rs [sheet_rule_bucket_v_render]",
+   "seconds": 0.0052,
+   "passed": 0,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/sheet_rule_convert.rs [sheet_rule_convert]",
+   "seconds": 0.0059,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/sheet_rule_parity.rs [sheet_rule_parity]",
+   "seconds": 0.0042,
+   "passed": 0,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "unittests src/bin/v06_corpus_trap_report.rs [v06_corpus_trap_report]",
+   "seconds": 0.0059,
+   "passed": 9,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/ability_pool_picks.rs [ability_pool_picks]",
+   "seconds": 56.0459,
+   "passed": 2,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/class_proficiency_line_gate.rs [class_proficiency_line_gate]",
+   "seconds": 168.5192,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/class_records_and_closure_attestation.rs [class_records_and_closure_attestation]",
+   "seconds": 2.2865,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/class_weapon_proficiency_grant_by_type.rs [class_weapon_proficiency_grant_by_type]",
+   "seconds": 3.0092,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/class_weapon_proficiency_via_converter.rs [class_weapon_proficiency_via_converter]",
+   "seconds": 28.3529,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 1,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/derived_evaluator_fixture_check.rs [derived_evaluator_fixture_check]",
+   "seconds": 2.3809,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/derived_evaluator_fixture_check_class_feature_description.rs [derived_evaluator_fixture_check_class_feature_description]",
+   "seconds": 2.3075,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/derived_evaluator_fixture_check_monster_ability.rs [derived_evaluator_fixture_check_monster_ability]",
+   "seconds": 0.1957,
+   "passed": 23,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/equipment_sets_pcg_population.rs [equipment_sets_pcg_population]",
+   "seconds": 12.5078,
+   "passed": 1,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/feat_gap_tables.rs [feat_gap_tables]",
+   "seconds": 0.0512,
+   "passed": 8,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/formula_interpreter_family_fixture_check.rs [formula_interpreter_family_fixture_check]",
+   "seconds": 0.5668,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/ge05_vendored_pcg_fixtures.rs [ge05_vendored_pcg_fixtures]",
+   "seconds": 0.012,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/ge06_selected_parity_dimensions.rs [ge06_selected_parity_dimensions]",
+   "seconds": 5.6622,
+   "passed": 1,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/golden_case_fixture_schema.rs [golden_case_fixture_schema]",
+   "seconds": 0.0063,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/pcc_entry_parse.rs [pcc_entry_parse]",
+   "seconds": 0.0058,
+   "passed": 2,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/pcg_import_custom.rs [pcg_import_custom]",
+   "seconds": 5.3334,
+   "passed": 7,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/pcg_import_diagnosis.rs [pcg_import_diagnosis]",
+   "seconds": 34.5397,
+   "passed": 2,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/pcg_import_notes.rs [pcg_import_notes]",
+   "seconds": 6.34,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/pcg_import_operator_file.rs [pcg_import_operator_file]",
+   "seconds": 7.4032,
+   "passed": 1,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/pcg_import_parity.rs [pcg_import_parity]",
+   "seconds": 9.0173,
+   "passed": 1,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/pcg_import_sf.rs [pcg_import_sf]",
+   "seconds": 1.1965,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/pcg_import_stacks.rs [pcg_import_stacks]",
+   "seconds": 5.7888,
+   "passed": 9,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/pcg_import_unmapped.rs [pcg_import_unmapped]",
+   "seconds": 5.2775,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/pcgen_runner_smoke.rs [pcgen_runner_smoke]",
+   "seconds": 37.5495,
+   "passed": 2,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/rules_core_class_feature_grant_consumer_via_converter.rs [rules_core_class_feature_grant_consumer_via_converter]",
+   "seconds": 2.0529,
+   "passed": 8,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/rules_core_class_feature_pool_catalog_via_converter.rs [rules_core_class_feature_pool_catalog_via_converter]",
+   "seconds": 1.3537,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/rules_core_class_skill_tables_via_converter.rs [rules_core_class_skill_tables_via_converter]",
+   "seconds": 0.0105,
+   "passed": 2,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/rules_core_companion_chassis_via_converter.rs [rules_core_companion_chassis_via_converter]",
+   "seconds": 1.0805,
+   "passed": 1,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/rules_core_damage_total_via_converter.rs [rules_core_damage_total_via_converter]",
+   "seconds": 0.024,
+   "passed": 26,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/rules_core_derived_evaluator_fixture_check_via_converter.rs [rules_core_derived_evaluator_fixture_check_via_converter]",
+   "seconds": 0.0097,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/rules_core_domain_power_via_converter.rs [rules_core_domain_power_via_converter]",
+   "seconds": 0.0056,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/rules_core_encumbrance_via_converter.rs [rules_core_encumbrance_via_converter]",
+   "seconds": 0.0198,
+   "passed": 7,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/rules_core_equipment_effects_arms_armor_via_converter.rs [rules_core_equipment_effects_arms_armor_via_converter]",
+   "seconds": 0.0067,
+   "passed": 13,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/rules_core_equipment_effects_equipmods_via_converter.rs [rules_core_equipment_effects_equipmods_via_converter]",
+   "seconds": 0.0072,
+   "passed": 18,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/rules_core_equipment_effects_general_via_converter.rs [rules_core_equipment_effects_general_via_converter]",
+   "seconds": 0.0068,
+   "passed": 15,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/rules_core_equipment_effects_intelligent_item_via_converter.rs [rules_core_equipment_effects_intelligent_item_via_converter]",
+   "seconds": 0.0064,
+   "passed": 9,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/rules_core_equipment_effects_magic_items_via_converter.rs [rules_core_equipment_effects_magic_items_via_converter]",
+   "seconds": 0.0063,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/rules_core_equipment_effects_via_converter.rs [rules_core_equipment_effects_via_converter]",
+   "seconds": 0.0223,
+   "passed": 25,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/rules_core_equipment_record_via_converter.rs [rules_core_equipment_record_via_converter]",
+   "seconds": 0.6725,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/rules_core_equipment_resolver_via_converter.rs [rules_core_equipment_resolver_via_converter]",
+   "seconds": 0.0209,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/rules_core_feats_all_via_converter.rs [rules_core_feats_all_via_converter]",
+   "seconds": 0.0212,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/rules_core_pi_screening_via_converter.rs [rules_core_pi_screening_via_converter]",
+   "seconds": 0.0056,
+   "passed": 1,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/rules_core_pilot_compute_corpus_via_converter.rs [rules_core_pilot_compute_corpus_via_converter]",
+   "seconds": 6.8959,
+   "passed": 21,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/rules_core_pu_barbarian_features_via_converter.rs [rules_core_pu_barbarian_features_via_converter]",
+   "seconds": 0.0178,
+   "passed": 2,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/rules_core_pu_monk_features_via_converter.rs [rules_core_pu_monk_features_via_converter]",
+   "seconds": 0.0281,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/rules_core_pu_rogue_features_via_converter.rs [rules_core_pu_rogue_features_via_converter]",
+   "seconds": 0.0072,
+   "passed": 2,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/rules_core_race_creation_via_converter.rs [rules_core_race_creation_via_converter]",
+   "seconds": 0.0067,
+   "passed": 8,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/rules_core_race_resolver_via_converter.rs [rules_core_race_resolver_via_converter]",
+   "seconds": 0.0794,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/rules_core_um_feat_tables_via_converter.rs [rules_core_um_feat_tables_via_converter]",
+   "seconds": 0.0078,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/rules_core_weapon_tables_via_converter.rs [rules_core_weapon_tables_via_converter]",
+   "seconds": 0.008,
+   "passed": 1,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/rules_core_wizard_spell_list_via_converter.rs [rules_core_wizard_spell_list_via_converter]",
+   "seconds": 0.011,
+   "passed": 1,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd17_a_include_graph.rs [sd17_a_include_graph]",
+   "seconds": 0.0121,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 1,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd17_b1_martial_class.rs [sd17_b1_martial_class]",
+   "seconds": 0.0083,
+   "passed": 14,
+   "failed": 0,
+   "ignored": 5,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd17_b5_equipment.rs [sd17_b5_equipment]",
+   "seconds": 0.2971,
+   "passed": 25,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd17_b_metadata_kinds.rs [sd17_b_metadata_kinds]",
+   "seconds": 0.0114,
+   "passed": 10,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd17_b_monster_stat_block.rs [sd17_b_monster_stat_block]",
+   "seconds": 0.0054,
+   "passed": 0,
+   "failed": 0,
+   "ignored": 7,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd17_b_races_and_abilities.rs [sd17_b_races_and_abilities]",
+   "seconds": 0.0078,
+   "passed": 16,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd17_b_spellcasting_class.rs [sd17_b_spellcasting_class]",
+   "seconds": 0.0065,
+   "passed": 13,
+   "failed": 0,
+   "ignored": 14,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd17_b_spells.rs [sd17_b_spells]",
+   "seconds": 0.0069,
+   "passed": 13,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd17_c_ir_convert.rs [sd17_c_ir_convert]",
+   "seconds": 0.0166,
+   "passed": 45,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd17_d_record_aggregate.rs [sd17_d_record_aggregate]",
+   "seconds": 0.0091,
+   "passed": 14,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd17_e_source_ir_shape.rs [sd17_e_source_ir_shape]",
+   "seconds": 0.0085,
+   "passed": 14,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd18_preloop_consumer_compose.rs [sd18_preloop_consumer_compose]",
+   "seconds": 6.8919,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd19_equipment_arms_armor.rs [sd19_equipment_arms_armor]",
+   "seconds": 0.0073,
+   "passed": 1,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd19_equipment_equipmods.rs [sd19_equipment_equipmods]",
+   "seconds": 0.0063,
+   "passed": 1,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd19_equipment_general.rs [sd19_equipment_general]",
+   "seconds": 0.0061,
+   "passed": 1,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd19_equipment_magic_items.rs [sd19_equipment_magic_items]",
+   "seconds": 0.006,
+   "passed": 1,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd19_school_abjuration.rs [sd19_school_abjuration]",
+   "seconds": 0.0064,
+   "passed": 2,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd19_school_conjuration.rs [sd19_school_conjuration]",
+   "seconds": 0.0061,
+   "passed": 2,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd19_school_divination.rs [sd19_school_divination]",
+   "seconds": 0.0062,
+   "passed": 2,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd19_school_enchantment.rs [sd19_school_enchantment]",
+   "seconds": 0.0068,
+   "passed": 2,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd19_school_evocation.rs [sd19_school_evocation]",
+   "seconds": 0.006,
+   "passed": 2,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd19_school_illusion.rs [sd19_school_illusion]",
+   "seconds": 0.0058,
+   "passed": 2,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd19_school_necromancy.rs [sd19_school_necromancy]",
+   "seconds": 0.0065,
+   "passed": 2,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd19_school_transmutation.rs [sd19_school_transmutation]",
+   "seconds": 0.006,
+   "passed": 2,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd19_school_universal.rs [sd19_school_universal]",
+   "seconds": 0.0062,
+   "passed": 2,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd19_seam_shapes_correctness.rs [sd19_seam_shapes_correctness]",
+   "seconds": 2.1916,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_contract_damage_wiring.rs [sd20_contract_damage_wiring]",
+   "seconds": 3.5987,
+   "passed": 2,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_contract_equipment_wiring.rs [sd20_contract_equipment_wiring]",
+   "seconds": 3.5953,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_contract_spellbook_wiring.rs [sd20_contract_spellbook_wiring]",
+   "seconds": 3.719,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_damage_aggregate_weapons.rs [sd20_damage_aggregate_weapons]",
+   "seconds": 0.0231,
+   "passed": 2,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_damage_base_dice.rs [sd20_damage_base_dice]",
+   "seconds": 0.0193,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_damage_critical_multiplier.rs [sd20_damage_critical_multiplier]",
+   "seconds": 0.0182,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_damage_critical_threat_range.rs [sd20_damage_critical_threat_range]",
+   "seconds": 0.0198,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_damage_str_modifier.rs [sd20_damage_str_modifier]",
+   "seconds": 0.0206,
+   "passed": 7,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_damage_total_parity.rs [sd20_damage_total_parity]",
+   "seconds": 0.0216,
+   "passed": 1,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_damage_weapon_enhancement.rs [sd20_damage_weapon_enhancement]",
+   "seconds": 0.0189,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_equipment_arms_armor.rs [sd20_equipment_arms_armor]",
+   "seconds": 0.0192,
+   "passed": 2,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_equipment_effects_parity.rs [sd20_equipment_effects_parity]",
+   "seconds": 0.0201,
+   "passed": 1,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_equipment_equipmods.rs [sd20_equipment_equipmods]",
+   "seconds": 0.0252,
+   "passed": 2,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_equipment_general.rs [sd20_equipment_general]",
+   "seconds": 0.0196,
+   "passed": 2,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_equipment_magic_items.rs [sd20_equipment_magic_items]",
+   "seconds": 0.0243,
+   "passed": 2,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_spellbook_abjuration.rs [sd20_spellbook_abjuration]",
+   "seconds": 0.01,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_spellbook_conjuration.rs [sd20_spellbook_conjuration]",
+   "seconds": 0.0129,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_spellbook_divination.rs [sd20_spellbook_divination]",
+   "seconds": 0.0121,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_spellbook_enchantment.rs [sd20_spellbook_enchantment]",
+   "seconds": 0.0127,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_spellbook_evocation.rs [sd20_spellbook_evocation]",
+   "seconds": 0.0128,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_spellbook_illusion.rs [sd20_spellbook_illusion]",
+   "seconds": 0.0136,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_spellbook_necromancy.rs [sd20_spellbook_necromancy]",
+   "seconds": 0.0129,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_spellbook_parity.rs [sd20_spellbook_parity]",
+   "seconds": 0.0101,
+   "passed": 1,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_spellbook_transmutation.rs [sd20_spellbook_transmutation]",
+   "seconds": 0.0124,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_spellbook_universal.rs [sd20_spellbook_universal]",
+   "seconds": 0.0111,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd20_tabletop_readiness_integration.rs [sd20_tabletop_readiness_integration]",
+   "seconds": 6.9452,
+   "passed": 9,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd26_cache_acg.rs [sd26_cache_acg]",
+   "seconds": 0.0366,
+   "passed": 9,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd26_cache_apg.rs [sd26_cache_apg]",
+   "seconds": 0.0748,
+   "passed": 7,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd26_cache_beastiary.rs [sd26_cache_beastiary]",
+   "seconds": 0.1606,
+   "passed": 12,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd26_comparator.rs [sd26_comparator]",
+   "seconds": 5.4819,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd26_normalization.rs [sd26_normalization]",
+   "seconds": 0.0066,
+   "passed": 7,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd26_parity_report.rs [sd26_parity_report]",
+   "seconds": 0.0063,
+   "passed": 10,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd26_pcgen_runner.rs [sd26_pcgen_runner]",
+   "seconds": 35.2858,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd26_pilot_case_verification.rs [sd26_pilot_case_verification]",
+   "seconds": 28.1546,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd27_advanced_race_guide_parity.rs [sd27_advanced_race_guide_parity]",
+   "seconds": 31.4805,
+   "passed": 2,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd27_feat_prerequisite_enforcement.rs [sd27_feat_prerequisite_enforcement]",
+   "seconds": 10.8253,
+   "passed": 9,
+   "failed": 0,
+   "ignored": 3,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd27_pathfinder_unchained_parity.rs [sd27_pathfinder_unchained_parity]",
+   "seconds": 29.8762,
+   "passed": 1,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd27_pu_class_feature_descriptions_carry_the_characters_numbers.rs [sd27_pu_class_feature_descriptions_carry_the_characters_numbers]",
+   "seconds": 13.2406,
+   "passed": 10,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd27_resolved_racial_trait_display_values.rs [sd27_resolved_racial_trait_display_values]",
+   "seconds": 2.2505,
+   "passed": 5,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd31_e2_ground_truth_agreement.rs [sd31_e2_ground_truth_agreement]",
+   "seconds": 0.0048,
+   "passed": 0,
+   "failed": 0,
+   "ignored": 1,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sd35_race_trait_prose_comes_from_the_converted_package.rs [sd35_race_trait_prose_comes_from_the_converted_package]",
+   "seconds": 2.2884,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sf_core_proof.rs [sf_core_proof]",
+   "seconds": 11.8163,
+   "passed": 12,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sf_drone_companion.rs [sf_drone_companion]",
+   "seconds": 0.0373,
+   "passed": 7,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sf_formula_system.rs [sf_formula_system]",
+   "seconds": 0.1508,
+   "passed": 8,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sf_global_default.rs [sf_global_default]",
+   "seconds": 0.0155,
+   "passed": 2,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sf_license_registry.rs [sf_license_registry]",
+   "seconds": 0.0198,
+   "passed": 7,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sf_mapping_table.rs [sf_mapping_table]",
+   "seconds": 0.1416,
+   "passed": 7,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sheet_rule_convert_gate.rs [sheet_rule_convert_gate]",
+   "seconds": 205.52,
+   "passed": 48,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sheet_rule_gated_fact_grants.rs [sheet_rule_gated_fact_grants]",
+   "seconds": 160.0455,
+   "passed": 2,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sheet_rule_link_repair.rs [sheet_rule_link_repair]",
+   "seconds": 180.4933,
+   "passed": 4,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sheet_rule_natural_attack_suffix_collision.rs [sheet_rule_natural_attack_suffix_collision]",
+   "seconds": 69.5288,
+   "passed": 2,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/sheet_rule_weapon_selectors.rs [sheet_rule_weapon_selectors]",
+   "seconds": 65.0001,
+   "passed": 6,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/spell_cross_book_identity.rs [spell_cross_book_identity]",
+   "seconds": 0.0185,
+   "passed": 7,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/table_generators_write_the_data_package.rs [table_generators_write_the_data_package]",
+   "seconds": 0.0254,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/v06_apg_acg_feat_catalog.rs [v06_apg_acg_feat_catalog]",
+   "seconds": 0.0244,
+   "passed": 9,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/v06_corpus_trap_report.rs [v06_corpus_trap_report]",
+   "seconds": 44.6917,
+   "passed": 26,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/v06_encumbrance.rs [v06_encumbrance]",
+   "seconds": 0.0312,
+   "passed": 15,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/v06_wizard_pilot_case_verification.rs [v06_wizard_pilot_case_verification]",
+   "seconds": 36.021,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "Doc-tests codex",
+   "seconds": 6.7319,
+   "passed": 0,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "Doc-tests codex_ingest",
+   "seconds": 1.9931,
+   "passed": 0,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  }
+ ],
+ "counts": {
+  "suites": 490,
+  "passed": 8890,
+  "failed": 0,
+  "ignored": 70,
+  "filtered_out": 0,
+  "run": 8890,
+  "test_lines": 8960
+ },
+ "counts_from_test_lines": {
+  "ok": 8890,
+  "ignored": 70
+ },
+ "slowest": [
+  {
+   "suite": "unittests src/lib.rs [codex]",
+   "test": "rules_core::ability_budget::tests::ability_budget_class_features_census_every_class_granted_choice_site_is_reachable_or_a_named_card",
+   "status": "ok",
+   "seconds": 666.781
+  },
+  {
+   "suite": "tests/sd36_f4_link_pick_namespace.rs [sd36_f4_link_pick_namespace]",
+   "test": "no_linked_pick_over_the_non_prestige_population_comes_from_a_foreign_pool",
+   "status": "ok",
+   "seconds": 254.753
+  },
+  {
+   "suite": "unittests src/bin/class_census.rs [class_census]",
+   "test": "tests::partition_non_prestige_never_folds_in_the_prestige_ids",
+   "status": "ok",
+   "seconds": 227.143
+  },
+  {
+   "suite": "tests/sheet_rule_convert_gate.rs [sheet_rule_convert_gate]",
+   "test": "conversion_is_deterministic",
+   "status": "ok",
+   "seconds": 205.228
+  },
+  {
+   "suite": "tests/sheet_rule_link_repair.rs [sheet_rule_link_repair]",
+   "test": "a_child_category_reference_resolves_through_its_parent_on_the_real_corpus",
+   "status": "ok",
+   "seconds": 180.476
+  },
+  {
+   "suite": "tests/sheet_rule_link_repair.rs [sheet_rule_link_repair]",
+   "test": "automatic_grants_are_never_dropped_silently",
+   "status": "ok",
+   "seconds": 180.469
+  },
+  {
+   "suite": "tests/class_proficiency_line_gate.rs [class_proficiency_line_gate]",
+   "test": "medium_mesmerist_spiritualist_proficiencies_are_ungated_at_level_1",
+   "status": "ok",
+   "seconds": 168.422
+  },
+  {
+   "suite": "tests/sheet_rule_gated_fact_grants.rs [sheet_rule_gated_fact_grants]",
+   "test": "an_ungated_weapon_proficiency_still_converts_to_a_plain_fact_grant",
+   "status": "ok",
+   "seconds": 160.023
+  },
+  {
+   "suite": "tests/sheet_rule_gated_fact_grants.rs [sheet_rule_gated_fact_grants]",
+   "test": "a_pre_gated_weapon_proficiency_is_not_granted_unconditionally",
+   "status": "ok",
+   "seconds": 159.93
+  },
+  {
+   "suite": "unittests src/lib.rs [codex]",
+   "test": "rules_core::class_census::tests::every_prestige_class_alone_is_measured_today",
+   "status": "ok",
+   "seconds": 158.43
+  },
+  {
+   "suite": "unittests src/lib.rs [codex]",
+   "test": "rules_core::class_census::tests::prestige_alone_is_blocked_with_the_game_rule",
+   "status": "ok",
+   "seconds": 157.266
+  },
+  {
+   "suite": "unittests src/lib.rs [codex]",
+   "test": "rules_core::pilot_compute::class_facts_sheet_rules::tests::every_roster_class_answer_is_counted",
+   "status": "ok",
+   "seconds": 133.549
+  },
+  {
+   "suite": "unittests src/lib.rs [codex]",
+   "test": "rules_core::ability_budget::tests::ability_budget_class_features_census_every_class_owned_pool_yields_a_grant_row_or_is_a_listed_gap",
+   "status": "ok",
+   "seconds": 129.489
+  },
+  {
+   "suite": "tests/sheet_rule_link_repair.rs [sheet_rule_link_repair]",
+   "test": "an_ambiguous_parent_retry_target_never_resolves_to_a_first_loaded_guess",
+   "status": "ok",
+   "seconds": 121.326
+  },
+  {
+   "suite": "tests/sheet_rule_link_repair.rs [sheet_rule_link_repair]",
+   "test": "wizards_own_level_one_self_grant_now_enters_its_closure",
+   "status": "ok",
+   "seconds": 121.325
+  },
+  {
+   "suite": "unittests src/lib.rs [codex]",
+   "test": "rules_core::class_census::tests::census_id_set_matches_the_published_partition",
+   "status": "ok",
+   "seconds": 105.529
+  },
+  {
+   "suite": "tests/sd36_f3_polish.rs [sd36_f3_polish]",
+   "test": "p1_scan_every_class_line_that_speaks_of_a_base_attack_bonus_is_classified",
+   "status": "ok",
+   "seconds": 104.425
+  },
+  {
+   "suite": "unittests src/lib.rs [codex]",
+   "test": "rules_core::class_census::tests::sweep_covers_exactly_the_non_prestige_ids",
+   "status": "ok",
+   "seconds": 99.416
+  },
+  {
+   "suite": "tests/sheet_rule_convert_gate.rs [sheet_rule_convert_gate]",
+   "test": "package_on_disk_is_fresh_and_clean",
+   "status": "ok",
+   "seconds": 98.564
+  },
+  {
+   "suite": "unittests src/lib.rs [codex]",
+   "test": "rules_core::ability_budget::tests::ability_budget_class_features_a_base_category_abilityselection_is_a_parameter_pick",
+   "status": "ok",
+   "seconds": 97.825
+  },
+  {
+   "suite": "tests/sheet_rule_convert_gate.rs [sheet_rule_convert_gate]",
+   "test": "token_census_names_the_row_for_every_token_and_the_head_under_each_refusal",
+   "status": "ok",
+   "seconds": 95.005
+  },
+  {
+   "suite": "tests/sheet_rule_convert_gate.rs [sheet_rule_convert_gate]",
+   "test": "no_rule_carries_two_weapon_set_grants_with_the_same_resolved_member_set",
+   "status": "ok",
+   "seconds": 95.002
+  },
+  {
+   "suite": "tests/sheet_rule_convert_gate.rs [sheet_rule_convert_gate]",
+   "test": "no_fifth_multi_label_weapon_set_family_appears_silently",
+   "status": "ok",
+   "seconds": 94.257
+  },
+  {
+   "suite": "unittests src/lib.rs [codex]",
+   "test": "rules_core::class_census::tests::sweep_mix_panel_row_reports_a_real_status_and_dedupes_blocking_ids",
+   "status": "ok",
+   "seconds": 83.158
+  },
+  {
+   "suite": "tests/sheet_rule_natural_attack_suffix_collision.rs [sheet_rule_natural_attack_suffix_collision]",
+   "test": "chimera_two_head_bites_no_longer_collide_on_natural0",
+   "status": "ok",
+   "seconds": 69.52
+  },
+  {
+   "suite": "tests/sheet_rule_natural_attack_suffix_collision.rs [sheet_rule_natural_attack_suffix_collision]",
+   "test": "glabrezu_three_way_collision_no_longer_collides_on_natural0",
+   "status": "ok",
+   "seconds": 69.516
+  },
+  {
+   "suite": "unittests src/lib.rs [codex]",
+   "test": "rules_core::class_census::tests::no_computed_class_is_unoffered_without_a_named_reason",
+   "status": "ok",
+   "seconds": 69.014
+  },
+  {
+   "suite": "tests/sheet_rule_weapon_selectors.rs [sheet_rule_weapon_selectors]",
+   "test": "picaroon_weapon_proficiency_carries_one_grant_not_three_identical_ones",
+   "status": "ok",
+   "seconds": 64.993
+  },
+  {
+   "suite": "tests/sheet_rule_weapon_selectors.rs [sheet_rule_weapon_selectors]",
+   "test": "musketeer_keeps_both_its_genuinely_different_firearm_sets",
+   "status": "ok",
+   "seconds": 64.944
+  },
+  {
+   "suite": "tests/sheet_rule_weapon_selectors.rs [sheet_rule_weapon_selectors]",
+   "test": "marksman_conjunction_is_a_list_not_a_joined_word",
+   "status": "ok",
+   "seconds": 64.914
+  },
+  {
+   "suite": "tests/sheet_rule_weapon_selectors.rs [sheet_rule_weapon_selectors]",
+   "test": "type_auto_resolves_through_membership_to_its_five_real_members_not_a_defect",
+   "status": "ok",
+   "seconds": 64.913
+  },
+  {
+   "suite": "tests/sheet_rule_weapon_selectors.rs [sheet_rule_weapon_selectors]",
+   "test": "samurai_set_members_come_from_the_oracle_rows",
+   "status": "ok",
+   "seconds": 64.913
+  },
+  {
+   "suite": "tests/sheet_rule_weapon_selectors.rs [sheet_rule_weapon_selectors]",
+   "test": "single_simple_weapon_choice_stays_a_choice",
+   "status": "ok",
+   "seconds": 64.91
+  },
+  {
+   "suite": "tests/class_proficiency_line_gate.rs [class_proficiency_line_gate]",
+   "test": "weapon_mastery_stays_gated_at_20",
+   "status": "ok",
+   "seconds": 59.309
+  },
+  {
+   "suite": "tests/class_proficiency_line_gate.rs [class_proficiency_line_gate]",
+   "test": "fighter_proficiencies_are_ungated_at_level_1",
+   "status": "ok",
+   "seconds": 59.128
+  },
+  {
+   "suite": "tests/sheet_rule_convert_gate.rs [sheet_rule_convert_gate]",
+   "test": "a_subclass_choice_converts_with_its_class_skill_grants",
+   "status": "ok",
+   "seconds": 58.056
+  },
+  {
+   "suite": "tests/sheet_rule_convert_gate.rs [sheet_rule_convert_gate]",
+   "test": "a_wizard_school_subclass_converts_through_the_same_rule",
+   "status": "ok",
+   "seconds": 58.056
+  },
+  {
+   "suite": "tests/sheet_rule_convert_gate.rs [sheet_rule_convert_gate]",
+   "test": "a_class_principal_states_its_skill_ranks_per_level",
+   "status": "ok",
+   "seconds": 58.047
+  },
+  {
+   "suite": "tests/sheet_rule_convert_gate.rs [sheet_rule_convert_gate]",
+   "test": "copy_equipment_records_keep_the_specific_items_own_name",
+   "status": "ok",
+   "seconds": 58.044
+  },
+  {
+   "suite": "tests/sheet_rule_convert_gate.rs [sheet_rule_convert_gate]",
+   "test": "a_same_object_reprint_resolves_to_the_newest_printing",
+   "status": "ok",
+   "seconds": 58.043
+  },
+  {
+   "suite": "tests/sheet_rule_convert_gate.rs [sheet_rule_convert_gate]",
+   "test": "critrange_prints_the_real_low_bound_not_the_raw_token_count",
+   "status": "ok",
+   "seconds": 58.041
+  },
+  {
+   "suite": "tests/sheet_rule_convert_gate.rs [sheet_rule_convert_gate]",
+   "test": "a_placeholder_keyed_record_is_found_by_the_key_its_row_declares",
+   "status": "ok",
+   "seconds": 58.039
+  },
+  {
+   "suite": "tests/sheet_rule_convert_gate.rs [sheet_rule_convert_gate]",
+   "test": "choice_trait_converts_to_text_with_the_choice_bound",
+   "status": "ok",
+   "seconds": 58.039
+  },
+  {
+   "suite": "tests/sheet_rule_convert_gate.rs [sheet_rule_convert_gate]",
+   "test": "an_undeclared_non_builtin_variable_reads_zero_and_is_not_a_closure_defect",
+   "status": "ok",
+   "seconds": 58.039
+  },
+  {
+   "suite": "tests/sheet_rule_convert_gate.rs [sheet_rule_convert_gate]",
+   "test": "a_sibling_terms_degradation_does_not_erase_a_convertible_terms_number",
+   "status": "ok",
+   "seconds": 58.037
+  },
+  {
+   "suite": "tests/sheet_rule_convert_gate.rs [sheet_rule_convert_gate]",
+   "test": "ac_natural_armor_var_idiom_becomes_an_ac_line",
+   "status": "ok",
+   "seconds": 58.037
+  },
+  {
+   "suite": "tests/ability_pool_picks.rs [ability_pool_picks]",
+   "test": "a_pool_member_that_does_not_resolve_is_a_named_defect",
+   "status": "ok",
+   "seconds": 55.975
+  },
+  {
+   "suite": "unittests src/lib.rs [codex_ingest]",
+   "test": "pcgen_import::sheet_rule::codex_id_row_key_tests::a_row_key_names_the_codex_id_keyed_record",
+   "status": "ok",
+   "seconds": 55.501
+  },
+  {
+   "suite": "unittests src/lib.rs [codex]",
+   "test": "rules_core::rules_catalog::crb::weapon_tables::class_weapon_proficiency_tests::every_census_class_has_a_known_proficiency_answer",
+   "status": "ok",
+   "seconds": 55.211
+  },
+  {
+   "suite": "unittests src/lib.rs [codex]",
+   "test": "rules_core::feat_budget::tests::feat_budget_a_class_that_grants_by_an_offer_has_a_pool",
+   "status": "ok",
+   "seconds": 54.899
+  }
+ ]
+}

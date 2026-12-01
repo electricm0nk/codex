@@ -37,7 +37,7 @@ string_or_data, which dominates.
 | Unit | Measured | n | How | Planning value |
 |---|---|---:|---|---|
 | One sweep today, root + desktop, cold, in sequence (`S0`) | 4.69 h | 1 each | E0.1: 461.7 + 11,813.3 + 437.0 + 4,168.9 s | — |
-| One sweep at CI's test profile (`S1`) | 1.54 h | 1 (root) | E0.1: 430.6 + 3,457.9 s root; desktop **EST** 437.0 + 1,220.3 s (4,168.9 × 3,457.9 / 11,813.3; desktop at this profile was not timed) | 1.54 h |
+| One sweep at CI's test profile (`S1`) | 1.57 h | 1 (root), 2 (desktop) | E0.1: 430.6 + 3,457.9 s root (env vars, quiet); desktop **measured by E1.9** 728.8 + 1,049.8 s (`artifacts/epic_1/E1.9/desktop-run2.json`, quiet; run 1: 741.9 + 1,053.1). Replaces the estimate 437.0 + 1,220.3 s: the build is 292 s longer at opt-level 1, the run 170 s shorter. E1.9's own root runs overlapped another lane's cargo and are not used. Totals below still use 1.54 h: each sweep is 0.03 h (121 s) low | 1.57 h |
 | Card overhead, no cargo | 0.29 h | 1 | E0.3: run handle `403819edb4` 11:27:07 → receipt commit `c7fbe4c5af` 11:44:18 = 1,031 s, the longest of 4 no-cargo cards (C1 91 s, C2 242 s, E0.2 410 s) | 0.29 h |
 | Card overhead, with cargo | 1.80 h | 1 | E0.1: 13:56:13 → 01:53:15 = 43,022 s wall, less its 36,532 s of timed cargo (sum of the 5 local runs) = 6,490 s | 1.80 h |
 | One verdict (read, decide, write the row) | 11.7 s | 3 | 3 rows, seed 44 (`random.Random(44).sample` over the census): 06:56:55Z → 06:57:30Z = 35 s. Rows in `E0.4/verdict-sample.tsv` | **117 s (EST ×10)**: the sample did not chase MERGE partners or SLOW timings |
@@ -59,7 +59,7 @@ Run A, critical path. The `ci` lane (E1.6 – E1.8, 3 short cards) runs beside t
 |---|---|---:|
 | E0.4 | this card | 0.50 |
 | E1.9 | 1.80 + S1 (before = E0.1) | 3.34 |
-| E1.10 | 1.80 + 2 × (54.8 + 1,220.3) s, desktop warm before and after | 2.51 |
+| E1.10 | 1.80 + 2 × (54.8 + 1,049.8) s, desktop warm before and after (run: E1.9's measured 1,049.8 s, was EST 1,220.3; warm build 54.8 s is E0.1's at the old profile) | 2.41 |
 | E1.1 | 1.80 + 2 × S | 4.88 |
 | E1.2 | 1.80 + 2 × S | 4.88 |
 | E1.3 | 1.80 + 2 × (S + 0.5) | 5.88 |
@@ -122,7 +122,7 @@ Each hour an operator gate waits moves every later date by an hour.
 | Together | 15,762.6 s | | **5,900 s (37.4 % of the baseline)** |
 
 The target rests on E1.9: E0.1 found that 84.5 % of the root gap is the test profile, which no E1.1 – E1.5
-card changes. The desktop half is an estimate until E1.9 times it.
+card changes. The desktop half was an estimate until E1.9 timed it: 728.8 + 1,049.8 s (E1.9 receipt).
 
 ## 6. Cards this plan adds (discovered; same commit as this file)
 
