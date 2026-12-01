@@ -178,3 +178,18 @@ This replaces the delete in §6 and §7. The verdict name `DELETE` stays in `ver
 
 **Lead's reading (DEFAULT D-11):** gate E3.G stays. The operator still sees the list once before the tests leave
 the default run. MERGE and SLOW do not change.
+
+## §17 — SLOW moves single tests, and CI still runs them (DEFAULT D-12, lead, 2026-12-01)
+
+E3.1 gave SLOW to 91 units (`awk -F'\t' '$3=="SLOW"' artifacts/epic_3/verdicts.tsv | awk 'END{print NR}'`). Twelve
+are whole source files with tests inside, among them `apps/desktop/src-tauri/src/print/blocks/print_pf_blocks.rs`,
+`src/rules_core/ability_budget.rs`, `print_golden.rs` and `print_smoke.rs`. Moving a whole unit would take the
+printed sheet's and the ability budget's checks out of the default run. So:
+
+1. E3.3 moves **single test functions**, not units: only a test whose measured time in E0.1's per-test timings
+   (`artifacts/epic_0/E0.1/local-*-cold.tsv.gz`, column 4) is 60 s or more. Every other test of the unit stays.
+2. The `slow` tier is skipped only in the **local default run**. The PR check and the release check
+   (`scripts/verify.sh` full) run it. No test stops running before a merge.
+3. The receipt lists each moved test with its seconds, and the count of tests that stay per unit.
+
+The operator may overrule this.

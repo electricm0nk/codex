@@ -211,7 +211,7 @@ done, and what still covers the behaviour (or "nothing: the behaviour is gone").
 ### E3.3 — apply DELETE, MERGE and SLOW (opus)
 Archive the approved rows; do not delete them (`decisions.md §16`): move each to `archived-tests/<original path>`
 and write its row in `archived-tests/INVENTORY.tsv`. No build, test runner, census or guard reads that folder.
-Merge each MERGE pair so the shared assertion runs once. Move SLOW tests to the opt-in
+Merge each MERGE pair so the shared assertion runs once. Move SLOW tests (single tests of 60 s or more; CI and the release check still run them: `decisions.md §17`) to the opt-in
 tier `slow` (one name, one command to run it, written in the inventory and `scripts/verify.sh --list`).
 **Acceptance:** INVENTORY rows = approved rows = files under `archived-tests/` (three counts, three commands);
 `python3 scripts/package_name_guard.py` and the census give the same count with and without the folder present;
