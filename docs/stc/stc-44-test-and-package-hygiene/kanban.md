@@ -44,7 +44,7 @@ work. **Cargo:** `no`, `1` (one slot), or `all` (all three slots: a timing run o
 | E1.5 | Re-run only failures; resumable shards | opus | todo | E1.4 | speed | 1 | gate | A | |
 | E1.6 | PR check: two jobs; docs-only skip | opus | complete | E0.G | ci | no | gate | A | `artifacts/epic_1/E1.6_cycle_receipt.md` / `aa96d461d4` |
 | E1.7 | Promotion-evidence check fixed or removed | opus | complete | E1.6 | ci | no | — | A | `artifacts/epic_1/E1.7_cycle_receipt.md` / `02fe93b163` |
-| E1.8 | FILES YOU OWN by script | sonnet | todo | E1.7 | ci | no | — | A | |
+| E1.8 | FILES YOU OWN by script | sonnet | complete | E1.7 | ci | no | — | A | `artifacts/epic_1/E1.8_cycle_receipt.md` |
 | E1.MC | Epic 1 merge check; timing after; Run A report | opus | todo | E1.5, E1.8 | speed | all | — | A | |
 | E2.1 | Operator samples: helper, new folder, neutral variable | opus | complete | C0 | tests | 1 | — | A | `artifacts/epic_2/E2.1_cycle_receipt.md` / `c15bae01a4` |
 | E3.1 | A verdict for every test unit | opus | complete | E0.G, E2.1, E0.2 | tests | 1 | — | A | `artifacts/epic_3/E3.1_cycle_receipt.md` |

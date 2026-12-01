@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""Print the files a change to the named producers must reach: `FILES YOU OWN`, closed by script.
+
+  files_you_own.py [--repo DIR] <symbol or path>...
+
+A path names its file stem as the symbol. Every tracked file that mentions a symbol as a whole word
+is listed once, in the first category that fits: ui-smoke spec rows, command/module registrations,
+boundary types, DTO producers (struct literals), tests, other callers, docs (anything under docs/, listed last). Exit 1 if a symbol matches nothing.
+"""
+import argparse, re, subprocess, sys
+from pathlib import Path
+
+CATS = ["ui-smoke", "registrations", "boundary", "producers", "tests", "callers", "docs"]
+# shortcut: text heuristics, not a parser; a producer built through a macro or a type alias is missed.
+LITERAL = r"(?<!struct )(?<!enum )(?<!impl )(?<!for )(?<!trait )\b{s}\s*\{{|\b{s}\s*=\s*\{{|\bas {s}\b"
+
+
+def grep(repo, sym):
+    out = subprocess.run(["git", "-C", repo, "grep", "-nIw", "-e", sym], capture_output=True, text=True).stdout
+    for line in out.splitlines():
+        f, _, rest = line.split(":", 2)
+        yield f, rest
+
+
+def classify(repo, f, lines, sym):
+    if f.startswith("docs/"):
+        return "docs"
+    if "ui-smoke/" in f and f.endswith(".json"):
+        return "ui-smoke"
+    handler = "generate_handler" in Path(repo, f).read_text(errors="ignore")
+    for l in lines:
+        s = l.strip()
+        if re.match(rf"(pub(\(\w+\))? )?mod\s+{re.escape(sym)}\s*;", s) or (handler and re.match(r"[\w:]+,?$", s)):
+            return "registrations"
+    if "/boundary/" in f:
+        return "boundary"
+    if any(re.search(LITERAL.format(s=re.escape(sym)), l) for l in lines):
+        return "producers"
+    if re.search(r"(^|/)(tests?|__tests__)/|[._]test[._]|_test\.|\.test\.", f):
+        return "tests"
+    return "callers"
+
+
+def closure(repo, args):
+    hit = {}  # file -> {symbol: [lines]}
+    for a in args:
+        sym = Path(a).stem if Path(repo, a).exists() else a
+        found = False
+        for f, line in grep(repo, sym):
+            found = True
+            hit.setdefault(f, {}).setdefault(sym, []).append(line)
+        if not found:
+            print(f"no tracked file mentions {sym!r}", file=sys.stderr)
+    # first category by priority wins across all symbols of the file
+    out = {c: [] for c in CATS}
+    for f, by in sorted(hit.items()):
+        cats = [classify(repo, f, ls, s) for s, ls in by.items()]
+        out[min(cats, key=CATS.index)].append(f)
+    return out
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--repo", default=str(Path(__file__).resolve().parents[1]))
+    ap.add_argument("targets", nargs="+")
+    a = ap.parse_args(argv)
+    got = closure(a.repo, a.targets)
+    for c in CATS:
+        print(f"{c} ({len(got[c])})")
+        for f in got[c]:
+            print(f"  {f}")
+    total = sum(len(v) for v in got.values())
+    print(f"total files: {total}")
+    return 0 if total else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
