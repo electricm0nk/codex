@@ -139,7 +139,7 @@ const CARDS = [
   "id": "E1.9",
   "title": "Local tests build with CI's test profile (discovered by E0.4)",
   "tier": "opus",
-  "status": "blocked-escalated",
+  "status": "complete",
   "deps": [
    "E0.G"
   ],
@@ -147,14 +147,14 @@ const CARDS = [
   "cargo": "all",
   "gate": false,
   "phase": "E1 — faster test and release process",
-  "row": "| E1.9 | Local tests build with CI's test profile (discovered by E0.4) | opus | blocked-escalated | E0.G | speed | all | — | A | `artifacts/epic_1/E1.9_cycle_receipt.md`; root after-timing needs a quiet box |",
+  "row": "| E1.9 | Local tests build with CI's test profile (discovered by E0.4) | opus | complete | E0.G | speed | all | — | A | `artifacts/epic_1/E1.9_cycle_receipt.md` (r3: root quiet 541.2 + 4,164.6 s; `S1` 1.80 h) |",
   "section": "### E1.9 — local tests build with CI's test profile (opus; all cargo slots; discovered by E0.4)\nE0.1's cause of the local/CI gap: CI builds tests at opt-level 1 with debuginfo off (`CARGO_PROFILE_TEST_OPT_LEVEL`,\n`CARGO_PROFILE_TEST_DEBUG`, `CARGO_PROFILE_DEV_DEBUG` in `.github/workflows/pr-tests.yml`); locally the same root run\ntook 11,813 s at the default profile and 3,458 s with those three set (`artifacts/epic_0/timing-baseline.md`). Set\nthe same three values for local builds in a checked-in file (`.cargo/config.toml` `[profile.*]`, both workspaces).\n`jobs = 6` does not change. First in the `speed` lane: every later sweep is then about a third as long\n(`artifacts/epic_0/run-plan.md §6`).\n**Acceptance:** root and desktop timed before (E0.1's JSON) and after with `scripts/test_timing.py`, same command,\nquiet box; tests-run count equal (8,890 root, 1,789 desktop) or each missing test named; the desktop figure at the\nnew profile replaces the run plan's estimate."
  },
  {
   "id": "E1.10",
   "title": "Desktop build script stops rebuilding in a worktree (discovered by E0.4)",
   "tier": "opus",
-  "status": "todo",
+  "status": "complete",
   "deps": [
    "E1.9"
   ],
@@ -162,7 +162,7 @@ const CARDS = [
   "cargo": "all",
   "gate": false,
   "phase": "E1 — faster test and release process",
-  "row": "| E1.10 | Desktop build script stops rebuilding in a worktree (discovered by E0.4) | opus | todo | E1.9 | speed | all | — | A | |",
+  "row": "| E1.10 | Desktop build script stops rebuilding in a worktree (discovered by E0.4) | opus | complete | E1.9 | speed | all | — | A | `artifacts/epic_1/E1.10_cycle_receipt.md` (warm desktop `--no-run`: `Compiling codex-desktop` 1 → 0, 52.2 → 10.3 s) |",
   "section": "### E1.10 — the desktop build script stops rebuilding in a worktree (opus; all cargo slots; discovered by E0.4)\n`apps/desktop/src-tauri/build.rs` prints `cargo:rerun-if-changed=../../../.git/HEAD`. In a git worktree `.git` is a\nfile, so that path does not exist and cargo re-runs the build script on every `cargo test`: the warm desktop build\ntook 54.8 s with 14 link calls (E0.1). Make the watched path resolve in a worktree and in a plain checkout, with\nthe same rebuild trigger it has today in a plain checkout.\n**Acceptance:** a second warm `cargo test --no-run` in `apps/desktop/src-tauri`, in a worktree, prints no\n`Compiling codex-desktop` line (count before and after); the build script still re-runs when `HEAD` moves."
  },
  {
@@ -353,7 +353,7 @@ const CARDS = [
   "id": "E3.G",
   "title": "Operator approves the delete list",
   "tier": "operator",
-  "status": "todo",
+  "status": "complete",
   "deps": [
    "E3.2"
   ],
@@ -361,7 +361,7 @@ const CARDS = [
   "cargo": "no",
   "gate": false,
   "phase": "E3 — evaluate, prune, rename, inventory",
-  "row": "| E3.G | Operator approves the delete list | operator | todo | E3.2 | tests | no | — | A | |",
+  "row": "| E3.G | Operator approves the delete list | operator | complete | E3.2 | tests | no | — | A | `progress.md` Operator replies, 2026-12-01: all 18 |",
   "section": "### E3.G — the operator approves the delete list (operator)\n**Acceptance:** a dated reply in `progress.md ## Operator replies`; rows the operator strikes become KEEP."
  },
  {
@@ -378,7 +378,7 @@ const CARDS = [
   "gate": true,
   "phase": "E3 — evaluate, prune, rename, inventory",
   "row": "| E3.3 | Apply ARCHIVE (was DELETE), MERGE, SLOW | opus | todo | E3.G, E1.10 | tests | 1 | gate | A | |",
-  "section": "### E3.3 — apply DELETE, MERGE and SLOW (opus)\nArchive the approved rows; do not delete them (`decisions.md §16`): move each to `archived-tests/<original path>`\nand write its row in `archived-tests/INVENTORY.tsv`. No build, test runner, census or guard reads that folder.\nMerge each MERGE pair so the shared assertion runs once. Move SLOW tests to the opt-in\ntier `slow` (one name, one command to run it, written in the inventory and `scripts/verify.sh --list`).\n**Acceptance:** INVENTORY rows = approved rows = files under `archived-tests/` (three counts, three commands);\n`python3 scripts/package_name_guard.py` and the census give the same count with and without the folder present;\ntests run before − tests archived − tests merged away − tests moved to `slow` = tests run after,\nwith the four numbers and their commands; the `slow` tier runs green on its own."
+  "section": "### E3.3 — apply DELETE, MERGE and SLOW (opus)\nArchive the approved rows; do not delete them (`decisions.md §16`): move each to `archived-tests/<original path>`\nand write its row in `archived-tests/INVENTORY.tsv`. No build, test runner, census or guard reads that folder.\nMerge each MERGE pair so the shared assertion runs once. Move SLOW tests (single tests of 60 s or more; CI and the release check still run them: `decisions.md §17`) to the opt-in\ntier `slow` (one name, one command to run it, written in the inventory and `scripts/verify.sh --list`).\n**Acceptance:** INVENTORY rows = approved rows = files under `archived-tests/` (three counts, three commands);\n`python3 scripts/package_name_guard.py` and the census give the same count with and without the folder present;\ntests run before − tests archived − tests merged away − tests moved to `slow` = tests run after,\nwith the four numbers and their commands; the `slow` tier runs green on its own."
  },
  {
   "id": "E3.4",
