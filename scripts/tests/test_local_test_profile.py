@@ -18,7 +18,9 @@ def ci_profile_env():
     found = {}
     for m in re.finditer(r'^\s*CARGO_PROFILE_(TEST|DEV)_(OPT_LEVEL|DEBUG):\s*"?([^"\s]+)"?\s*$',
                          WORKFLOW.read_text(), re.M):
-        found[(m[1].lower(), m[2].lower().replace("_", "-"))] = m[3]
+        key = (m[1].lower(), m[2].lower().replace("_", "-"))
+        # Every job in the PR check sets the block; they must agree, or there is no one value to match.
+        assert found.setdefault(key, m[3]) == m[3], (key, found[key], m[3])
     return found
 
 
