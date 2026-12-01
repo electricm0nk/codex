@@ -73,6 +73,24 @@ const gatePrompt = (c) => [
   `Do this: in your lane tree, read docs/stc/stc-44-test-and-package-hygiene/progress.md "## Operator replies". If a line that starts with "- ${c.id} " exists, set the kanban row to complete with a short receipt quoting the reply, commit, push, and return status complete. Otherwise write a short, plain question block for the operator under "## Open questions for the operator" in progress.md (create the heading above "## Cycle log" if it is absent): what you need decided, the numbers that matter with the file they come from, at most three options, and the recommended one. Commit, push, and return status waiting.`,
 ].join('\n\n')
 
+// E3.1 fan-out: args.shards = { dir, census, tree, count, size, total }. Shard agents read only and write one
+// file each under dir (outside every git tree), so 6 can run at once with no shared-tree writer.
+const SHARD = { type: 'object', properties: { rows: { type: 'number' }, counts: { type: 'string' }, notes: { type: 'string' } }, required: ['rows'] }
+const pad = (n) => (n < 10 ? '0' : '') + n
+const shardPrompt = (S, i) => {
+  const a = i * S.size + 1
+  const b = Math.min((i + 1) * S.size, S.total)
+  const out = `${S.dir}/verdicts-${pad(i + 1)}.tsv`
+  return [
+    `STC-44 card E3.1, shard ${i + 1} of ${S.count}. You are a READ-ONLY reviewer of test files. Run no cargo, no test, no git write. Edit no file in any git tree. Your only write is ${out}.`,
+    `Read the repo at ${S.tree} (do not change it). Read ${S.tree}/docs/stc/stc-44-test-and-package-hygiene/decisions.md section "§6" (the verdict table and its evidence rules) and the E3.1 section of epic-breakdown.md in the same folder.`,
+    `Your test units: rows ${a} to ${b} of ${S.census} (get them with: awk 'NR>=${a} && NR<=${b}' ${S.census}). Column 1 is the path relative to the repo, column 2 is the kind.`,
+    `For EACH unit read the whole file, then decide ONE verdict: KEEP, MERGE, SLOW or DELETE, by the rules of §6. Be conservative: DELETE only with the exact §6 evidence; when you are not sure, KEEP. For MERGE, open the partner test and name the shared assertion. For SLOW, take the measured time from the per-test timings (gunzip -c ${S.tree}/docs/stc/stc-44-test-and-package-hygiene/artifacts/epic_0/E0.1/local-root-cold.tsv.gz and local-desktop-cold.tsv.gz; columns: test program, test name, result, seconds); if no timing exists for the unit, do not use SLOW.`,
+    `Write ${out}: one line per unit, no header, 8 tab-separated fields, no tab or newline inside a field: path, kind, verdict, evidence, purpose (what behaviour it checks, by function, one sentence), proposed_name (a file name by function, no package or tranche number; same as now if it is already good), merge_partner (path or -), slow_seconds (number or -).`,
+    `Before you return: awk -F'\t' 'NF!=8' ${out} must print nothing, and the line count must equal ${b - a + 1}. Return rows (the line count), counts (verdict totals), notes (anything the lead must know).`,
+  ].join('\n\n')
+}
+
 const byId = {}
 CARDS.forEach((c) => { byId[c.id] = c })
 const settled = {}
@@ -95,7 +113,19 @@ const runCard = async (c) => {
   try {
     log(`dispatch ${c.id} (${c.tier}, lane ${c.lane})`)
     const isGate = c.tier === 'operator'
-    const prompt = isGate ? gatePrompt(c) : workPrompt(c)
+    let extra = ''
+    if (c.id === 'E3.1' && A.shards) {
+      const S = A.shards
+      const pool = makeSemaphore(6)
+      const outs = await parallel(Array.from({ length: S.count }, (_, i) => async () => {
+        const rel = await pool.acquire(1)
+        try { return await agent(shardPrompt(S, i), { model: 'opus', label: `E3.1 shard ${i + 1}/${S.count}`, phase: c.phase, schema: SHARD }) } finally { rel() }
+      }))
+      const got = outs.filter(Boolean).length
+      log(`E3.1 shards returned: ${got} of ${S.count}`)
+      extra = `\n\nSHARDS ALREADY RAN (${got} of ${S.count} returned): the per-shard verdict files are ${S.dir}/verdicts-NN.tsv (8 tab-separated fields: path, kind, verdict, evidence, purpose, proposed_name, merge_partner, slow_seconds), made from ${S.census} (${S.total} rows, shards of ${S.size}). Your job: check each file (8 fields, row count), join them into artifacts/epic_3/verdicts.tsv, compare with the census of your rebased tree, write the missing or broken rows yourself, then meet the card's acceptance. Shard notes: ${outs.filter(Boolean).map((o) => o.notes).filter(Boolean).join(' | ').slice(0, 6000)}`
+    }
+    const prompt = isGate ? gatePrompt(c) : workPrompt(c) + extra
     const model = isGate ? 'sonnet' : c.tier
     const r = await agent(prompt, { model: model, label: `${c.id} ${c.title}`.slice(0, 70), phase: c.phase, schema: RESULT })
     const res = r ? { id: c.id, ...r } : { id: c.id, status: 'partial', summary: 'agent returned nothing' }

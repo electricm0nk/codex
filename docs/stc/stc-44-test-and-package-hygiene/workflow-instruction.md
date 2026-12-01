@@ -313,7 +313,7 @@ C0 runs the gate and pastes the full output in its receipt.
 2. The MC writes the **Epic report** block in `progress.md` (what landed, the timing table so far, retro counts).
 3. Sweep this epic's lane tree only if the lane has no card left.
 4. No PR.
-5. **E3.MC also closes Run A:** it writes the Run A report and the projected length of Run B, re-measured. A
+5. **E1.MC also closes Run A (`decisions.md §15`):** it writes the Run A report and the projected length of Run B, re-measured. A
    projection past 7 days stops before Run B (§12.2).
 
 ## 11. Bundle closure epilogue (fires once, as E5; the order is binding)

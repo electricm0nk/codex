@@ -20,7 +20,7 @@ values per row and is what the script reads.
 |---|---|---|---|---|
 | **C — package and chores** | C0, C1, C2 | C0 first (lead); C1 and C2 yes-after-C0 | lead; sonnet; sonnet | C0 pushes the branch. C1 writes only the SD-43 retrospective and retro events. C2 writes the version files and the pointer |
 | **E0 — measure, guards first** | E0.1, E0.2, E0.3, E0.4, E0.G | E0.1, E0.2, E0.3 yes-after-C0 (three lanes); E0.4 after all three; E0.G after E0.4 | opus; sonnet; opus; opus; operator | E0.1 holds **all three cargo slots** (a timing run needs a quiet box). E0.2 and E0.3 run no cargo. **E0.G is an operator wait** |
-| **E1 — faster test and release process** | E1.1 – E1.10, E1.MC | Lane `speed` serial: E1.9 → E1.10 → E1.1 → E1.2 → E1.3 → E1.4 → E1.5 → E1.MC. Lane `ci` beside it: E1.6 → E1.7 → E1.8 | opus, except E1.8 sonnet; MC opus | yes-after-E0.G. Every `speed` card measures with E0.1's instrument and holds all three cargo slots while it measures. `scripts/verify.sh` and `.github/workflows/pr-tests.yml` each have one writer at a time (token `gate`) |
+| **E1 — faster test and release process** | E1.1 – E1.10, E1.MC | Lane `speed` serial: E1.9 → E1.10 (after E3.1), then after E3.MC (`decisions.md §15`): E1.1 → E1.2 → E1.3 → E1.4 → E1.5 → E1.MC. Lane `ci` beside it: E1.6 → E1.7 → E1.8 | opus, except E1.8 sonnet; MC opus | yes-after-E0.G. Every `speed` card measures with E0.1's instrument and holds all three cargo slots while it measures. `scripts/verify.sh` and `.github/workflows/pr-tests.yml` each have one writer at a time (token `gate`) |
 | **E2 — operator samples** | E2.1 | yes-after-C0, beside E0/E1 (lane `tests`) | opus | cargo: yes, 1 slot; never during a timing run (the semaphore enforces it) |
 | **E3 — evaluate, prune, rename, inventory** | E3.1, E3.2, E3.G, E3.3, E3.4, E3.5, E3.6, E3.MC | **no** — serial, lane `tests`. Inside E3.1 the script fans out read-only shards | opus, except E3.5 sonnet; G operator | yes-after-E1.MC and E2.1. **E3.G is an operator wait.** From E3.3 on, no other lane writes: E3.3 and E3.4 touch test files across the whole repo |
 | **E4 — code does not name packages** | E4.1 – E4.5, E4.MC | **no** — serial, lane `guard` | opus, except E4.5 sonnet | **Run B.** yes-after-E3.MC. E4.3 and E4.4 touch files across the whole repo: single writer |
@@ -174,7 +174,8 @@ file each incident named.
 
 ### E1.MC — Epic 1 merge check (opus; all cargo slots)
 Full root and desktop suites with every kept change, timed. Write `artifacts/epic_1/timing-after.md`: before,
-after, the command, per change. Compare with the target from E0.G.
+after, the command, per change. Compare with the target from E0.G. E1.MC closes Run A (`decisions.md §15`): it
+writes the Run A report in `progress.md` and the projected length of Run B, re-measured.
 **Acceptance:** both suites green; tests-run count is not lower than E0.1's (or each missing test is named);
 the target is met, or the card is `partial` naming what is left by cause.
 
@@ -235,7 +236,7 @@ contributor's rule ("a new test adds its inventory row") is in `AGENTS.md`.
 
 ### E3.MC — Epic 3 merge check (opus; all cargo slots)
 Full root and desktop suites and the frontend tests. DoD rows 7 – 10 by their commands. Timing after Epic 3.
-**Acceptance:** all green; every `test result: FAILED` attributed by name; the Run A report in `progress.md`.
+**Acceptance:** all green; every `test result: FAILED` attributed by name.
 
 ## E4 — code does not name or read packages (Run B)
 

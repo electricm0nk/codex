@@ -58,6 +58,9 @@ Replies are quoted with their date. A gate reply starts with the card id.
 - 2026-11-30, D-1 (where the pointer lives): *"i believe the ultimate goal is to have the current-release.json
   file landing in the docs/stc folder though instead of release. I understand though that this is the last epic
   in the list."*
+- E0.G 2026-12-01: *"i accept the plan with one caviet. i think the cleanup work should come first. there is
+  not point optimizing tests that we will end up retiring."* Accepted: target 5,900 s, E1.9 and E1.10, the dates.
+  New order: `decisions.md §15`.
 
 ## Open questions for the operator
 

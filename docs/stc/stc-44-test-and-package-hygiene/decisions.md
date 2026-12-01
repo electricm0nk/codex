@@ -145,3 +145,16 @@ and `main`.
 | 689 test files is the test population | It is only files under `tests/` folders. 1,041 Rust files hold a test attribute (619 in `tests/` folders, 422 outside); 232 frontend `*.test.*` files are all outside `tests/` folders | `content-unit-inventory.md §1` | the test unit is redefined; E0.2 measures it |
 | "run the docs link check" | no docs link check exists | D-7's command | E4.4 builds one |
 | retro input 7 → "item 3d" | item 3d does not name the promotion check | `intake.md` item 3 | E1.7 owns it |
+
+## §15 — Clean-up before speed work (OPERATOR, 2026-12-01, at E0.G)
+
+*"i accept the plan with one caviet. i think the cleanup work should come first. there is not point optimizing
+tests that we will end up retiring."*
+
+Order of Run A from this ruling: E3.1 → E3.2 → E3.G → E3.3 → … → E3.MC, then E1.1 → … → E1.5 → E1.MC.
+E1.MC now closes Run A and writes the Run A report (was E3.MC). E4.1 waits for both MCs.
+
+**Lead's reading (DEFAULT D-10, the operator may overrule):** E1.9 and E1.10 stay before E3.3. They change one
+build setting and one build script; they change no test. They run after E3.1, while E3.2 and the E3.G wait hold
+no cargo slot, so they do not delay the clean-up. With them every clean-up sweep costs 1.54 h, not 4.69 h
+(`artifacts/epic_0/run-plan.md §2`). The `ci` lane (E1.6 – E1.8) changes the PR check, not tests, and runs beside.

@@ -34,10 +34,10 @@ work. **Cargo:** `no`, `1` (one slot), or `all` (all three slots: a timing run o
 | E0.2 | Test census script | sonnet | complete | C0 | tests | no | — | A | `artifacts/epic_0/E0.2_cycle_receipt.md` |
 | E0.3 | Package-name guard, count only | opus | complete | C0 | guard | no | gate | A | `artifacts/epic_0/E0.3_cycle_receipt.md` / `e18a58d6c6` |
 | E0.4 | Size the work; run plan with dates and target | opus | complete | E0.1, E0.2, E0.3 | main | no | — | A | `artifacts/epic_0/E0.4_cycle_receipt.md` |
-| E0.G | Operator accepts the target and the dates | operator | todo | E0.4 | main | no | — | A | |
+| E0.G | Operator accepts the target and the dates | operator | complete | E0.4 | main | no | — | A | `progress.md` Operator replies, 2026-12-01 |
 | E1.9 | Local tests build with CI's test profile (discovered by E0.4) | opus | todo | E0.G | speed | all | — | A | |
 | E1.10 | Desktop build script stops rebuilding in a worktree (discovered by E0.4) | opus | todo | E1.9 | speed | all | — | A | |
-| E1.1 | Shared compile cache (sccache) | opus | todo | E1.10 | speed | all | — | A | |
+| E1.1 | Shared compile cache (sccache) | opus | todo | E1.10, E3.MC | speed | all | — | A | |
 | E1.2 | Faster linker (mold) | opus | todo | E1.1 | speed | all | — | A | |
 | E1.3 | Release check does not start cold | opus | todo | E1.2 | speed | all | gate | A | |
 | E1.4 | cargo-nextest trial | opus | todo | E1.3 | speed | all | gate | A | |
@@ -45,17 +45,17 @@ work. **Cargo:** `no`, `1` (one slot), or `all` (all three slots: a timing run o
 | E1.6 | PR check: two jobs; docs-only skip | opus | todo | E0.G | ci | no | gate | A | |
 | E1.7 | Promotion-evidence check fixed or removed | opus | todo | E1.6 | ci | no | — | A | |
 | E1.8 | FILES YOU OWN by script | sonnet | todo | E1.7 | ci | no | — | A | |
-| E1.MC | Epic 1 merge check; timing after | opus | todo | E1.5, E1.8 | speed | all | — | A | |
+| E1.MC | Epic 1 merge check; timing after; Run A report | opus | todo | E1.5, E1.8 | speed | all | — | A | |
 | E2.1 | Operator samples: helper, new folder, neutral variable | opus | complete | C0 | tests | 1 | — | A | `artifacts/epic_2/E2.1_cycle_receipt.md` / `c15bae01a4` |
-| E3.1 | A verdict for every test unit | opus | todo | E1.MC, E2.1, E0.2 | tests | 1 | — | A | |
+| E3.1 | A verdict for every test unit | opus | todo | E0.G, E2.1, E0.2 | tests | 1 | — | A | |
 | E3.2 | Challenge DELETE and MERGE; write the delete list | opus | todo | E3.1 | tests | no | — | A | |
 | E3.G | Operator approves the delete list | operator | todo | E3.2 | tests | no | — | A | |
-| E3.3 | Apply DELETE, MERGE, SLOW | opus | todo | E3.G | tests | 1 | gate | A | |
+| E3.3 | Apply DELETE, MERGE, SLOW | opus | todo | E3.G, E1.10 | tests | 1 | gate | A | |
 | E3.4 | Rename by function; group root test programs | opus | todo | E3.3 | tests | 1 | — | A | |
 | E3.5 | Census tests fail while rows print | sonnet | todo | E3.4 | tests | 1 | — | A | |
 | E3.6 | Test inventory and its check | opus | todo | E3.5 | tests | no | gate | A | |
-| E3.MC | Epic 3 merge check; Run A report | opus | todo | E3.6, C1, C2 | tests | all | — | A | |
-| E4.1 | Guard becomes a ratchet | opus | todo | E3.MC | guard | no | gate | B | |
+| E3.MC | Epic 3 merge check | opus | todo | E3.6, C1, C2 | tests | all | — | A | |
+| E4.1 | Guard becomes a ratchet | opus | todo | E3.MC, E1.MC | guard | no | gate | B | |
 | E4.2 | Code and tests stop reading package files | opus | todo | E4.1 | guard | 1 | — | B | |
 | E4.3 | Rename what the guard finds | opus | todo | E4.2 | guard | 1 | — | B | |
 | E4.4 | Move the 34 folders; docs link check | opus | todo | E4.3 | guard | no | gate | B | |

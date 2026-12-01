@@ -32,7 +32,7 @@ const CARDS = [
   "id": "C1",
   "title": "Correct the SD-43 retrospective; resolution events",
   "tier": "sonnet",
-  "status": "todo",
+  "status": "complete",
   "deps": [
    "C0"
   ],
@@ -40,14 +40,14 @@ const CARDS = [
   "cargo": "no",
   "gate": false,
   "phase": "C — package and chores",
-  "row": "| C1 | Correct the SD-43 retrospective; resolution events | sonnet | todo | C0 | main | no | — | A | |",
+  "row": "| C1 | Correct the SD-43 retrospective; resolution events | sonnet | complete | C0 | main | no | — | A | `artifacts/cycle_0/C1_cycle_receipt.md` |",
   "section": "### C1 — correct the SD-43 retrospective (sonnet)\nIn `docs/retro/sd43-market-inventory-and-abilities-retrospective.md`: one run count (20, by\n`awk '/^- \\*\\*Run [0-9]*\\*\\*/' docs/release/SD-43-market-inventory-and-abilities/progress.md | awk 'END{print NR}'`);\na board count that adds up to the 84 rows; replace the dead `ls docs/release/SD-44-*/` command with one that\nworks; add a note under §3 item 1 that points to the operator's later ruling (\"The scope growth was not the\nproblem\"); add the operator's \"code must not name packages\" ruling, quoted from `intake.md` item 4, to the\n\"Operator conversation\" section, and correct point 6 to \"items 2, 3 and 4\". For each deferral the log shows open\n(`python3 scripts/retro.py summary --since 2026-11-22 --json`, `deferrals.open_items`): check it against the\nSD-43 receipts; emit a `resolution` event for each one that is closed; list the ones that are truly open.\n**Acceptance:** the five text corrections are present; `deferrals.open` equals the number the receipt proves are\ntruly open. **Does not touch** any other file."
  },
  {
   "id": "C2",
   "title": "Version 0.44.0, release pointer, interim notes",
   "tier": "sonnet",
-  "status": "todo",
+  "status": "complete",
   "deps": [
    "C0"
   ],
@@ -55,14 +55,14 @@ const CARDS = [
   "cargo": "no",
   "gate": false,
   "phase": "C — package and chores",
-  "row": "| C2 | Version 0.44.0, release pointer, interim notes | sonnet | todo | C0 | main | no | — | A | |",
+  "row": "| C2 | Version 0.44.0, release pointer, interim notes | sonnet | complete | C0 | main | no | — | A | `artifacts/cycle_0/C2_cycle_receipt.md` |",
   "section": "### C2 — version and pointer (sonnet)\nVersion files read `0.44.0`; `docs/release/current-release.json` = tranche 44 and this package's\n`release-notes.md`; an interim `release-notes.md` with the sentinel line `STC-44 INTERIM NOTES`.\n**Acceptance:** `node -p \"require('./apps/desktop/package.json').version\"` → `0.44.0`;\n`python3 tools/release/resolve_release_notes.py --repo-root .` prints this package's notes path;\n`.github/workflows/release-tooling-tests.yml`'s test command passes locally."
  },
  {
   "id": "E0.1",
   "title": "Timing baseline; cause of the local/CI gap",
   "tier": "opus",
-  "status": "todo",
+  "status": "complete",
   "deps": [
    "C0"
   ],
@@ -70,14 +70,14 @@ const CARDS = [
   "cargo": "all",
   "gate": false,
   "phase": "E0 — measure, guards first",
-  "row": "| E0.1 | Timing baseline; cause of the local/CI gap | opus | todo | C0 | speed | all | — | A | |",
+  "row": "| E0.1 | Timing baseline; cause of the local/CI gap | opus | complete | C0 | speed | all | — | A | `artifacts/epic_0/E0.1_cycle_receipt.md` / `4d5b4497f2` |",
   "section": "### E0.1 — timing baseline and the cause of the local/CI gap (opus; all cargo slots)\nBuild `scripts/test_timing.py` (test first): it runs a named suite and writes build time, link time and run time\nseparately, the slowest 50 tests, and the count of tests run, skipped and ignored, to JSON. Run it for root and\ndesktop, cold and warm, on a quiet box (`pgrep -x cargo | awk 'END{print NR}'` → 0 before start). Read the same\nsplit from the CI run's logs. Name the cause of the gap with the measurement that shows it. List every test that\nruns locally and is skipped or absent in CI, and the reverse.\n**Acceptance:** `artifacts/epic_0/timing-baseline.json` and `.md` exist; the `.md` names the cause in one sentence\nwith its two numbers; the skip-difference list has a count and a command. **Does not cover:** it must say which\nsuites it did not time."
  },
  {
   "id": "E0.2",
   "title": "Test census script",
   "tier": "sonnet",
-  "status": "todo",
+  "status": "complete",
   "deps": [
    "C0"
   ],
@@ -85,14 +85,14 @@ const CARDS = [
   "cargo": "no",
   "gate": false,
   "phase": "E0 — measure, guards first",
-  "row": "| E0.2 | Test census script | sonnet | todo | C0 | tests | no | — | A | |",
+  "row": "| E0.2 | Test census script | sonnet | complete | C0 | tests | no | — | A | `artifacts/epic_0/E0.2_cycle_receipt.md` |",
   "section": "### E0.2 — the test census (sonnet; no cargo)\nBuild `scripts/test_inventory.py census` (test first, with a fixture tree): it prints one row per test unit\n(`content-unit-inventory.md §1`). A second implementation (awk) agrees on the count per kind.\n**Acceptance:** `python3 scripts/test_inventory.py census | awk 'END{print NR}'` equals the awk count; the\nper-kind counts are in `artifacts/epic_0/test-census.tsv`; any kind the definition missed is named and\n`content-unit-inventory.md §1` is corrected in the same commit."
  },
  {
   "id": "E0.3",
   "title": "Package-name guard, count only",
   "tier": "opus",
-  "status": "todo",
+  "status": "complete",
   "deps": [
    "C0"
   ],
@@ -100,14 +100,14 @@ const CARDS = [
   "cargo": "no",
   "gate": true,
   "phase": "E0 — measure, guards first",
-  "row": "| E0.3 | Package-name guard, count only | opus | todo | C0 | guard | no | gate | A | |",
+  "row": "| E0.3 | Package-name guard, count only | opus | complete | C0 | guard | no | gate | A | `artifacts/epic_0/E0.3_cycle_receipt.md` / `e18a58d6c6` |",
   "section": "### E0.3 — the package-name guard, count only (opus; no cargo)\nBuild `scripts/package_name_guard.py` (test first, with a fixture per language: a name in a comment is not\ncounted; the same name in an identifier, a string, a file name and a path read is counted) per `decisions.md §9`.\nIt prints the count by class (file or folder name; test or function name; other identifier; string literal or\ndata; package-path read) and by top folder. It does not fail the build yet.\n**Acceptance:** the selftest passes and is a `scripts/verify.sh` stage; `artifacts/epic_0/guard-baseline.json`\nholds the first count; a hand check of 30 random hits and 30 random comment lines agrees with the guard, and the\nreceipt lists the 60."
  },
  {
   "id": "E0.4",
   "title": "Size the work; run plan with dates and target",
   "tier": "opus",
-  "status": "todo",
+  "status": "complete",
   "deps": [
    "E0.1",
    "E0.2",
@@ -117,14 +117,14 @@ const CARDS = [
   "cargo": "no",
   "gate": false,
   "phase": "E0 — measure, guards first",
-  "row": "| E0.4 | Size the work; run plan with dates and target | opus | todo | E0.1, E0.2, E0.3 | main | no | — | A | |",
+  "row": "| E0.4 | Size the work; run plan with dates and target | opus | complete | E0.1, E0.2, E0.3 | main | no | — | A | `artifacts/epic_0/E0.4_cycle_receipt.md` |",
   "section": "### E0.4 — size the work and write the run plan (opus; no cargo)\nFrom E0.1 – E0.3: measure the cost of one unit of each large job (one verdict; one scripted rename wave and its\nverify; one guard class) at n = 1 to 3, then project. Write `artifacts/epic_0/run-plan.md`: the population of\neach of E3 and E4 with its command; hours per unit; projected days for Run A and Run B; the proposed wall-time\ntarget for DoD row 2, as a number.\n**Acceptance:** each projection shows its arithmetic; a projection past 7 days is flagged in the first line."
  },
  {
   "id": "E0.G",
   "title": "Operator accepts the target and the dates",
   "tier": "operator",
-  "status": "todo",
+  "status": "complete",
   "deps": [
    "E0.4"
   ],
@@ -132,12 +132,12 @@ const CARDS = [
   "cargo": "no",
   "gate": false,
   "phase": "E0 — measure, guards first",
-  "row": "| E0.G | Operator accepts the target and the dates | operator | todo | E0.4 | main | no | — | A | |",
+  "row": "| E0.G | Operator accepts the target and the dates | operator | complete | E0.4 | main | no | — | A | `progress.md` Operator replies, 2026-12-01 |",
   "section": "### E0.G — the operator accepts the target and the dates (operator)\nThe lead writes the question block into `progress.md`. The operator replies in `## Operator replies`.\n**Acceptance:** a reply line exists with its date. Until then no E1 card is dispatched."
  },
  {
-  "id": "E1.1",
-  "title": "Shared compile cache (sccache)",
+  "id": "E1.9",
+  "title": "Local tests build with CI's test profile (discovered by E0.4)",
   "tier": "opus",
   "status": "todo",
   "deps": [
@@ -147,7 +147,38 @@ const CARDS = [
   "cargo": "all",
   "gate": false,
   "phase": "E1 — faster test and release process",
-  "row": "| E1.1 | Shared compile cache (sccache) | opus | todo | E0.G | speed | all | — | A | |",
+  "row": "| E1.9 | Local tests build with CI's test profile (discovered by E0.4) | opus | todo | E0.G | speed | all | — | A | |",
+  "section": "### E1.9 — local tests build with CI's test profile (opus; all cargo slots; discovered by E0.4)\nE0.1's cause of the local/CI gap: CI builds tests at opt-level 1 with debuginfo off (`CARGO_PROFILE_TEST_OPT_LEVEL`,\n`CARGO_PROFILE_TEST_DEBUG`, `CARGO_PROFILE_DEV_DEBUG` in `.github/workflows/pr-tests.yml`); locally the same root run\ntook 11,813 s at the default profile and 3,458 s with those three set (`artifacts/epic_0/timing-baseline.md`). Set\nthe same three values for local builds in a checked-in file (`.cargo/config.toml` `[profile.*]`, both workspaces).\n`jobs = 6` does not change. First in the `speed` lane: every later sweep is then about a third as long\n(`artifacts/epic_0/run-plan.md §6`).\n**Acceptance:** root and desktop timed before (E0.1's JSON) and after with `scripts/test_timing.py`, same command,\nquiet box; tests-run count equal (8,890 root, 1,789 desktop) or each missing test named; the desktop figure at the\nnew profile replaces the run plan's estimate."
+ },
+ {
+  "id": "E1.10",
+  "title": "Desktop build script stops rebuilding in a worktree (discovered by E0.4)",
+  "tier": "opus",
+  "status": "todo",
+  "deps": [
+   "E1.9"
+  ],
+  "lane": "speed",
+  "cargo": "all",
+  "gate": false,
+  "phase": "E1 — faster test and release process",
+  "row": "| E1.10 | Desktop build script stops rebuilding in a worktree (discovered by E0.4) | opus | todo | E1.9 | speed | all | — | A | |",
+  "section": "### E1.10 — the desktop build script stops rebuilding in a worktree (opus; all cargo slots; discovered by E0.4)\n`apps/desktop/src-tauri/build.rs` prints `cargo:rerun-if-changed=../../../.git/HEAD`. In a git worktree `.git` is a\nfile, so that path does not exist and cargo re-runs the build script on every `cargo test`: the warm desktop build\ntook 54.8 s with 14 link calls (E0.1). Make the watched path resolve in a worktree and in a plain checkout, with\nthe same rebuild trigger it has today in a plain checkout.\n**Acceptance:** a second warm `cargo test --no-run` in `apps/desktop/src-tauri`, in a worktree, prints no\n`Compiling codex-desktop` line (count before and after); the build script still re-runs when `HEAD` moves."
+ },
+ {
+  "id": "E1.1",
+  "title": "Shared compile cache (sccache)",
+  "tier": "opus",
+  "status": "todo",
+  "deps": [
+   "E1.10",
+   "E3.MC"
+  ],
+  "lane": "speed",
+  "cargo": "all",
+  "gate": false,
+  "phase": "E1 — faster test and release process",
+  "row": "| E1.1 | Shared compile cache (sccache) | opus | todo | E1.10, E3.MC | speed | all | — | A | |",
   "section": "### E1.1 — shared compile cache (opus)\nInstall `sccache`; set it as the compiler wrapper for local builds, with a cache folder outside `/tmp` and a size\ncap. Show that a second worktree with an empty build folder reuses the first one's compiles.\n**Acceptance:** cold-build time in a second tree, before and after, in the receipt; `sccache --show-stats` output."
  },
  {
@@ -257,7 +288,7 @@ const CARDS = [
  },
  {
   "id": "E1.MC",
-  "title": "Epic 1 merge check; timing after",
+  "title": "Epic 1 merge check; timing after; Run A report",
   "tier": "opus",
   "status": "todo",
   "deps": [
@@ -268,14 +299,14 @@ const CARDS = [
   "cargo": "all",
   "gate": false,
   "phase": "E1 — faster test and release process",
-  "row": "| E1.MC | Epic 1 merge check; timing after | opus | todo | E1.5, E1.8 | speed | all | — | A | |",
-  "section": "### E1.MC — Epic 1 merge check (opus; all cargo slots)\nFull root and desktop suites with every kept change, timed. Write `artifacts/epic_1/timing-after.md`: before,\nafter, the command, per change. Compare with the target from E0.G.\n**Acceptance:** both suites green; tests-run count is not lower than E0.1's (or each missing test is named);\nthe target is met, or the card is `partial` naming what is left by cause."
+  "row": "| E1.MC | Epic 1 merge check; timing after; Run A report | opus | todo | E1.5, E1.8 | speed | all | — | A | |",
+  "section": "### E1.MC — Epic 1 merge check (opus; all cargo slots)\nFull root and desktop suites with every kept change, timed. Write `artifacts/epic_1/timing-after.md`: before,\nafter, the command, per change. Compare with the target from E0.G. E1.MC closes Run A (`decisions.md §15`): it\nwrites the Run A report in `progress.md` and the projected length of Run B, re-measured.\n**Acceptance:** both suites green; tests-run count is not lower than E0.1's (or each missing test is named);\nthe target is met, or the card is `partial` naming what is left by cause."
  },
  {
   "id": "E2.1",
   "title": "Operator samples: helper, new folder, neutral variable",
   "tier": "opus",
-  "status": "todo",
+  "status": "complete",
   "deps": [
    "C0"
   ],
@@ -283,7 +314,7 @@ const CARDS = [
   "cargo": "1",
   "gate": false,
   "phase": "E2 — operator samples",
-  "row": "| E2.1 | Operator samples: helper, new folder, neutral variable | opus | todo | C0 | tests | 1 | — | A | |",
+  "row": "| E2.1 | Operator samples: helper, new folder, neutral variable | opus | complete | C0 | tests | 1 | — | A | `artifacts/epic_2/E2.1_cycle_receipt.md` / `c15bae01a4` |",
   "section": "### E2.1 — one helper, the new folder, a neutral variable name (opus)\nThe 5 tests and `scripts/oracle_harness/pcg_import_parity/run.sh` read `$HOME/workspace/outbox/codex/samples/`\nthrough one shared helper per workspace (the root workspace and `apps/desktop/src-tauri` are separate; the\nhelper lives where both can use it, or one per workspace if they cannot share — the receipt says which and why).\n`$CODEX_SD42_PCG` becomes `$CODEX_OPERATOR_PCG`. Outputs stay beside the input. Doc comments updated.\n**Acceptance:** with the samples present, each of the 5 tests prints no `SKIPPED` line and passes (quote the\n`N passed` lines); `git grep -n sample_pcg -- ':!*.md'` and `git grep -n CODEX_SD42_PCG -- ':!*.md'` print nothing."
  },
  {
@@ -292,7 +323,7 @@ const CARDS = [
   "tier": "opus",
   "status": "todo",
   "deps": [
-   "E1.MC",
+   "E0.G",
    "E2.1",
    "E0.2"
   ],
@@ -300,7 +331,7 @@ const CARDS = [
   "cargo": "1",
   "gate": false,
   "phase": "E3 — evaluate, prune, rename, inventory",
-  "row": "| E3.1 | A verdict for every test unit | opus | todo | E1.MC, E2.1, E0.2 | tests | 1 | — | A | |",
+  "row": "| E3.1 | A verdict for every test unit | opus | todo | E0.G, E2.1, E0.2 | tests | 1 | — | A | |",
   "section": "### E3.1 — a verdict for every test unit (opus; read-only shards)\nFor every row of E0.2's census: one verdict with its evidence (`decisions.md §6`), a purpose by function, a\nproposed new name, and for SLOW a measured time. Output `artifacts/epic_3/verdicts.tsv`. The script splits the\ncensus into shards by folder; each shard is one agent; no shard writes outside its own output file.\n**Acceptance:** `awk 'END{print NR}'` of the verdict rows equals the census count; no row has an empty evidence\nfield; verdict totals by kind. A shortfall is `partial` with the remaining rows counted by folder."
  },
  {
@@ -339,13 +370,14 @@ const CARDS = [
   "tier": "opus",
   "status": "todo",
   "deps": [
-   "E3.G"
+   "E3.G",
+   "E1.10"
   ],
   "lane": "tests",
   "cargo": "1",
   "gate": true,
   "phase": "E3 — evaluate, prune, rename, inventory",
-  "row": "| E3.3 | Apply DELETE, MERGE, SLOW | opus | todo | E3.G | tests | 1 | gate | A | |",
+  "row": "| E3.3 | Apply DELETE, MERGE, SLOW | opus | todo | E3.G, E1.10 | tests | 1 | gate | A | |",
   "section": "### E3.3 — apply DELETE, MERGE and SLOW (opus)\nDelete the approved rows. Merge each MERGE pair so the shared assertion runs once. Move SLOW tests to the opt-in\ntier `slow` (one name, one command to run it, written in the inventory and `scripts/verify.sh --list`).\n**Acceptance:** tests run before − tests deleted − tests merged away − tests moved to `slow` = tests run after,\nwith the four numbers and their commands; the `slow` tier runs green on its own."
  },
  {
@@ -395,7 +427,7 @@ const CARDS = [
  },
  {
   "id": "E3.MC",
-  "title": "Epic 3 merge check; Run A report",
+  "title": "Epic 3 merge check",
   "tier": "opus",
   "status": "todo",
   "deps": [
@@ -407,8 +439,8 @@ const CARDS = [
   "cargo": "all",
   "gate": false,
   "phase": "E3 — evaluate, prune, rename, inventory",
-  "row": "| E3.MC | Epic 3 merge check; Run A report | opus | todo | E3.6, C1, C2 | tests | all | — | A | |",
-  "section": "### E3.MC — Epic 3 merge check (opus; all cargo slots)\nFull root and desktop suites and the frontend tests. DoD rows 7 – 10 by their commands. Timing after Epic 3.\n**Acceptance:** all green; every `test result: FAILED` attributed by name; the Run A report in `progress.md`."
+  "row": "| E3.MC | Epic 3 merge check | opus | todo | E3.6, C1, C2 | tests | all | — | A | |",
+  "section": "### E3.MC — Epic 3 merge check (opus; all cargo slots)\nFull root and desktop suites and the frontend tests. DoD rows 7 – 10 by their commands. Timing after Epic 3.\n**Acceptance:** all green; every `test result: FAILED` attributed by name."
  },
  {
   "id": "E4.1",
@@ -416,13 +448,14 @@ const CARDS = [
   "tier": "opus",
   "status": "todo",
   "deps": [
-   "E3.MC"
+   "E3.MC",
+   "E1.MC"
   ],
   "lane": "guard",
   "cargo": "no",
   "gate": true,
   "phase": "E4 — code does not name packages",
-  "row": "| E4.1 | Guard becomes a ratchet | opus | todo | E3.MC | guard | no | gate | B | |",
+  "row": "| E4.1 | Guard becomes a ratchet | opus | todo | E3.MC, E1.MC | guard | no | gate | B | |",
   "section": "### E4.1 — the guard becomes a ratchet (opus)\n`scripts/package_name_guard.py --baseline <file>` fails when any class's count goes up; the baseline file is in\nthe repo; it is a `scripts/verify.sh` stage and a CI step.\n**Acceptance:** its test adds one package name in code and sees a non-zero exit; a comment does not fail it."
  },
  {
@@ -610,6 +643,24 @@ const gatePrompt = (c) => [
   `Do this: in your lane tree, read docs/stc/stc-44-test-and-package-hygiene/progress.md "## Operator replies". If a line that starts with "- ${c.id} " exists, set the kanban row to complete with a short receipt quoting the reply, commit, push, and return status complete. Otherwise write a short, plain question block for the operator under "## Open questions for the operator" in progress.md (create the heading above "## Cycle log" if it is absent): what you need decided, the numbers that matter with the file they come from, at most three options, and the recommended one. Commit, push, and return status waiting.`,
 ].join('\n\n')
 
+// E3.1 fan-out: args.shards = { dir, census, tree, count, size, total }. Shard agents read only and write one
+// file each under dir (outside every git tree), so 6 can run at once with no shared-tree writer.
+const SHARD = { type: 'object', properties: { rows: { type: 'number' }, counts: { type: 'string' }, notes: { type: 'string' } }, required: ['rows'] }
+const pad = (n) => (n < 10 ? '0' : '') + n
+const shardPrompt = (S, i) => {
+  const a = i * S.size + 1
+  const b = Math.min((i + 1) * S.size, S.total)
+  const out = `${S.dir}/verdicts-${pad(i + 1)}.tsv`
+  return [
+    `STC-44 card E3.1, shard ${i + 1} of ${S.count}. You are a READ-ONLY reviewer of test files. Run no cargo, no test, no git write. Edit no file in any git tree. Your only write is ${out}.`,
+    `Read the repo at ${S.tree} (do not change it). Read ${S.tree}/docs/stc/stc-44-test-and-package-hygiene/decisions.md section "§6" (the verdict table and its evidence rules) and the E3.1 section of epic-breakdown.md in the same folder.`,
+    `Your test units: rows ${a} to ${b} of ${S.census} (get them with: awk 'NR>=${a} && NR<=${b}' ${S.census}). Column 1 is the path relative to the repo, column 2 is the kind.`,
+    `For EACH unit read the whole file, then decide ONE verdict: KEEP, MERGE, SLOW or DELETE, by the rules of §6. Be conservative: DELETE only with the exact §6 evidence; when you are not sure, KEEP. For MERGE, open the partner test and name the shared assertion. For SLOW, take the measured time from the per-test timings (gunzip -c ${S.tree}/docs/stc/stc-44-test-and-package-hygiene/artifacts/epic_0/E0.1/local-root-cold.tsv.gz and local-desktop-cold.tsv.gz; columns: test program, test name, result, seconds); if no timing exists for the unit, do not use SLOW.`,
+    `Write ${out}: one line per unit, no header, 8 tab-separated fields, no tab or newline inside a field: path, kind, verdict, evidence, purpose (what behaviour it checks, by function, one sentence), proposed_name (a file name by function, no package or tranche number; same as now if it is already good), merge_partner (path or -), slow_seconds (number or -).`,
+    `Before you return: awk -F'\t' 'NF!=8' ${out} must print nothing, and the line count must equal ${b - a + 1}. Return rows (the line count), counts (verdict totals), notes (anything the lead must know).`,
+  ].join('\n\n')
+}
+
 const byId = {}
 CARDS.forEach((c) => { byId[c.id] = c })
 const settled = {}
@@ -632,7 +683,19 @@ const runCard = async (c) => {
   try {
     log(`dispatch ${c.id} (${c.tier}, lane ${c.lane})`)
     const isGate = c.tier === 'operator'
-    const prompt = isGate ? gatePrompt(c) : workPrompt(c)
+    let extra = ''
+    if (c.id === 'E3.1' && A.shards) {
+      const S = A.shards
+      const pool = makeSemaphore(6)
+      const outs = await parallel(Array.from({ length: S.count }, (_, i) => async () => {
+        const rel = await pool.acquire(1)
+        try { return await agent(shardPrompt(S, i), { model: 'opus', label: `E3.1 shard ${i + 1}/${S.count}`, phase: c.phase, schema: SHARD }) } finally { rel() }
+      }))
+      const got = outs.filter(Boolean).length
+      log(`E3.1 shards returned: ${got} of ${S.count}`)
+      extra = `\n\nSHARDS ALREADY RAN (${got} of ${S.count} returned): the per-shard verdict files are ${S.dir}/verdicts-NN.tsv (8 tab-separated fields: path, kind, verdict, evidence, purpose, proposed_name, merge_partner, slow_seconds), made from ${S.census} (${S.total} rows, shards of ${S.size}). Your job: check each file (8 fields, row count), join them into artifacts/epic_3/verdicts.tsv, compare with the census of your rebased tree, write the missing or broken rows yourself, then meet the card's acceptance. Shard notes: ${outs.filter(Boolean).map((o) => o.notes).filter(Boolean).join(' | ').slice(0, 6000)}`
+    }
+    const prompt = isGate ? gatePrompt(c) : workPrompt(c) + extra
     const model = isGate ? 'sonnet' : c.tier
     const r = await agent(prompt, { model: model, label: `${c.id} ${c.title}`.slice(0, 70), phase: c.phase, schema: RESULT })
     const res = r ? { id: c.id, ...r } : { id: c.id, status: 'partial', summary: 'agent returned nothing' }
