@@ -1,0 +1,26 @@
+#!/bin/bash
+# E0.1 timing driver: five runs, serial, each on a quiet box. Box load sampled every 60 s.
+export PATH="$HOME/.cargo/bin:$PATH"
+T=/home/ubuntu/workspace/repos/codex/.worktrees/stc44-speed
+L=/home/ubuntu/cargo-target/stc44-speed-logs/runs
+B=/home/ubuntu/cargo-target/stc44-speed
+eval "$(bash $T/scripts/fetch-pcgen-oracle.sh --check --quiet)" || { echo ORACLE_OFF_PIN; exit 1; }
+cd $T
+( while true; do echo "$(date -u +%FT%TZ) $(pgrep -x cargo | awk 'END{print NR}')"; sleep 60; done ) > $L/load.log 2>&1 &
+SAMPLER=$!
+quiet() { for i in $(seq 1 240); do n=$(pgrep -x cargo | awk 'END{print NR}'); [ "$n" = 0 ] && return 0; echo "$(date -u +%T) waiting, cargo=$n"; sleep 60; done; return 1; }
+one() { # name suite targetdir [env...]
+  local name=$1 suite=$2 tdir=$3; shift 3
+  quiet || { echo "$name: box never quiet" > $L/$name.status; return; }
+  echo "$(date -u +%FT%TZ) start $name" >> $L/progress
+  env CARGO_TARGET_DIR=$tdir "$@" python3 scripts/test_timing.py run $suite --out $L/$name.json --tests-tsv $L/$name.tsv --log $L/$name.log
+  echo "$name exit=$?" > $L/$name.status
+  echo "$(date -u +%FT%TZ) end $name" >> $L/progress
+}
+one root-cold root $B/root
+one root-warm root $B/root
+one desktop-cold desktop $B/desktop
+one desktop-warm desktop $B/desktop
+one root-ci-profile-cold root $B/root-ci-profile CARGO_PROFILE_TEST_OPT_LEVEL=1 CARGO_PROFILE_TEST_DEBUG=0 CARGO_PROFILE_DEV_DEBUG=0
+kill $SAMPLER
+echo ALL_DONE >> $L/progress

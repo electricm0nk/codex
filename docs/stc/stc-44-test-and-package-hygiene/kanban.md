@@ -30,7 +30,7 @@ work. **Cargo:** `no`, `1` (one slot), or `all` (all three slots: a timing run o
 | C0 | Package launch: placeholder gate, push branch, write the script | lead | complete | — | main | no | — | A | `artifacts/cycle_0/C0_cycle_receipt.md` |
 | C1 | Correct the SD-43 retrospective; resolution events | sonnet | complete | C0 | main | no | — | A | `artifacts/cycle_0/C1_cycle_receipt.md` |
 | C2 | Version 0.44.0, release pointer, interim notes | sonnet | complete | C0 | main | no | — | A | `artifacts/cycle_0/C2_cycle_receipt.md` |
-| E0.1 | Timing baseline; cause of the local/CI gap | opus | todo | C0 | speed | all | — | A | |
+| E0.1 | Timing baseline; cause of the local/CI gap | opus | complete | C0 | speed | all | — | A | `artifacts/epic_0/E0.1_cycle_receipt.md` / `4d5b4497f2` |
 | E0.2 | Test census script | sonnet | complete | C0 | tests | no | — | A | `artifacts/epic_0/E0.2_cycle_receipt.md` |
 | E0.3 | Package-name guard, count only | opus | complete | C0 | guard | no | gate | A | `artifacts/epic_0/E0.3_cycle_receipt.md` / `e18a58d6c6` |
 | E0.4 | Size the work; run plan with dates and target | opus | todo | E0.1, E0.2, E0.3 | main | no | — | A | |
