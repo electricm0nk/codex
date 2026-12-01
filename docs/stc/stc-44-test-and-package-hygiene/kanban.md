@@ -48,7 +48,7 @@ work. **Cargo:** `no`, `1` (one slot), or `all` (all three slots: a timing run o
 | E1.MC | Epic 1 merge check; timing after; Run A report | opus | todo | E1.5, E1.8 | speed | all | — | A | |
 | E2.1 | Operator samples: helper, new folder, neutral variable | opus | complete | C0 | tests | 1 | — | A | `artifacts/epic_2/E2.1_cycle_receipt.md` / `c15bae01a4` |
 | E3.1 | A verdict for every test unit | opus | complete | E0.G, E2.1, E0.2 | tests | 1 | — | A | `artifacts/epic_3/E3.1_cycle_receipt.md` |
-| E3.2 | Challenge DELETE and MERGE; write the delete list | opus | todo | E3.1 | tests | no | — | A | |
+| E3.2 | Challenge DELETE and MERGE; write the delete list | opus | complete | E3.1 | tests | no | — | A | `artifacts/epic_3/E3.2_cycle_receipt.md` |
 | E3.G | Operator approves the delete list | operator | todo | E3.2 | tests | no | — | A | |
 | E3.3 | Apply ARCHIVE (was DELETE), MERGE, SLOW | opus | todo | E3.G, E1.10 | tests | 1 | gate | A | |
 | E3.4 | Rename by function; group root test programs | opus | todo | E3.3 | tests | 1 | — | A | |
