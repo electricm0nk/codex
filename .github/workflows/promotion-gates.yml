@@ -170,7 +170,7 @@ jobs:
           if [ -f "$MANIFEST_FILE" ]; then
             args+=(--manifest-file "$MANIFEST_FILE")
           else
-            echo "::warning::Tranche manifest not present at $MANIFEST_FILE (E1-F1 ship-line; gate proceeds but logs the gap)."
+            echo "::warning::Tranche manifest not present at $MANIFEST_FILE; G_MANIFEST_VALID is not checked."
           fi
           if [ "$LANE" = "beta" ]; then
             if [ -n "${{ steps.refs.outputs.alpha_release_url }}" ]; then
@@ -178,12 +178,9 @@ jobs:
             elif [ -n "${{ steps.refs.outputs.alpha_tag }}" ]; then
               args+=(--alpha-tag "${{ steps.refs.outputs.alpha_tag }}")
             fi
-            # Beta lane: the previous run's ACTIONS workflow URL is the
-            # best stand-in for shell-consumed evidence until the
-            # real shell PR lands (the E6 lane will swap this for a
-            # real shell-consumed evidence URL). Today the gate falls
-            # through with empty shell-consumed evidence, which is
-            # correct: a missing evidence link MUST fail the gate.
+            # Beta lane: shell-consumed alpha evidence is read from the
+            # PR body's shell_consumed_alpha_evidence: line; a body
+            # without it fails the gate.
           else
             if [ -n "${{ steps.refs.outputs.beta_release_url }}" ]; then
               args+=(--beta-release-url "${{ steps.refs.outputs.beta_release_url }}")
@@ -193,13 +190,9 @@ jobs:
               args+=(--provenance-url "provenance.json")
             fi
             # Beta verification evidence + shell-consumed beta evidence
-            # are operator-supplied in the PR body; the checker reads
-            # those from the body keys (G_BETA_VERIFIED +
-            # G_SHELL_CONSUMED_BETA mirror G_SHELL_CONSUMED_ALPHA for
-            # the stable lane but feed from the PR body keys rather
-            # than from a CLI flag). Today the gate falls through with
-            # empty evidence which is correct: a missing evidence link
-            # MUST fail the gate.
+            # are read from the PR body's verification_evidence: and
+            # shell_consumed_beta_evidence: lines; a body without them
+            # fails the gate.
           fi
           python3 scripts/release/check_promotion_evidence.py \
               "${args[@]}" > gate_report.txt 2>&1
@@ -233,7 +226,12 @@ jobs:
             printf '\n```\n'
             if [ "$STATUS" = "blocked" ]; then
               printf '\n### Why this blocks merge\n\n'
-              printf 'Merging this PR would publish an unverified release. Reopen the PR after addressing each FAIL line. The local helpers `scripts/release/promote-alpha-to-beta.sh` and `scripts/release/promote-beta-to-stable.sh` (E6-F1) produce a clean body so this gate can pass.\n'
+              printf 'Merging this PR would publish an unverified release. Edit the PR body to address each FAIL line; the gate re-runs on edit. The body needs one `key: value` line per item:\n\n'
+              if [ "$LANE" = "beta" ]; then
+                printf '```\ntranche_id: ...\nrelease_notes_path: ...\nalpha_release_url: <url>\nverification_evidence: <url>\nshell_consumed_alpha_evidence: <url>\nknown_issues:\n- ...\nalpha-to-beta statement: ...\n```\n'
+              else
+                printf '```\ntranche_id: ...\nrelease_notes_path: ...\nbeta_release_url: <url>\nprovenance_url: <url>\nverification_evidence: <url>\nshell_consumed_beta_evidence: <url>\nknown_issues:\n- ...\nbeta-to-stable statement: ...\n```\n'
+              fi
             fi
           } > comment.md
           echo "Comment body length: $(wc -c < comment.md) bytes"

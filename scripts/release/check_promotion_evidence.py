@@ -180,7 +180,10 @@ def _load_notes(notes_file: str | None) -> tuple[str | None, list[str]]:
 def _load_manifest(manifest_file: str | None) -> tuple[dict | None, list[str]]:
     """Return (manifest_dict, problems)."""
     if not manifest_file:
-        return None, ["tranche manifest file not provided"]
+        # No tranche manifest exists in the repo; the workflow omits the flag
+        # and the local helper (_lib-gates.sh) warns and proceeds. A manifest
+        # that is named but missing or wrong still blocks.
+        return None, []
     path = Path(manifest_file)
     if not path.is_file():
         return None, [f"tranche manifest file not found: {manifest_file}"]
@@ -315,7 +318,9 @@ def _check_manifest(
     requirement so the release-notes path never silently drifts."""
     if manifest is None:
         return GateCheck(
-            "G_MANIFEST_VALID", False, "manifest not provided / not parseable"
+            "G_MANIFEST_VALID",
+            True,
+            "no tranche manifest provided; not checked (same as the local helper)",
         )
     problems: list[str] = []
     tranche_id = str(manifest.get("tranche_id", "")).strip()
@@ -719,6 +724,14 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     return p
 
 
+def _body_value(pr_body: str | None, key: str) -> str | None:
+    """Value of the first ``key: value`` line in the PR body, else None."""
+    if not pr_body:
+        return None
+    m = re.search(rf"(?m)^\s*{re.escape(key)}:\s*(\S.*?)\s*$", pr_body)
+    return m.group(1) if m else None
+
+
 def _render_human(report: GateReport) -> str:
     lines = [
         f"Promotion Gate Check -- lane={report.lane} status={report.status}",
@@ -756,14 +769,27 @@ def main(argv: list[str] | None = None) -> int:
     else:
         release_url = args.beta_release_url or args.release_url
 
+    # The workflow has no source for the evidence links; the PR body carries
+    # them. A flag, when given, wins.
+    shell_key = (
+        "shell_consumed_alpha_evidence" if args.lane == "beta"
+        else "shell_consumed_beta_evidence"
+    )
+    shell_consumed_evidence = args.shell_consumed_evidence or _body_value(
+        pr_body, shell_key
+    )
+    verification_evidence = args.verification_evidence or _body_value(
+        pr_body, "verification_evidence"
+    )
+
     report = evaluate_lane(
         lane=args.lane,
         pr_body=pr_body,
         notes_text=notes_text,
         manifest=manifest,
         release_url=release_url,
-        verification_evidence=args.verification_evidence,
-        shell_consumed_evidence=args.shell_consumed_evidence,
+        verification_evidence=verification_evidence,
+        shell_consumed_evidence=shell_consumed_evidence,
         beta_release_url=args.beta_release_url,
         provenance_url=args.provenance_url,
         alpha_tag=args.alpha_tag,
@@ -1311,6 +1337,119 @@ def _t_merge_loader_problems_replaces_gate() -> None:
     assert merged.status == "blocked"
 
 
+# The CLI tests below call main() with exactly the flags promotion-gates.yml
+# passes: no --manifest-file (none exists in the repo), no
+# --shell-consumed-evidence or --verification-evidence (the workflow has no
+# source for them; the PR body carries them).
+
+_CLI_NOTES = "\n".join(
+    [
+        "## Summary", "x",
+        "## User-Visible Changes", "- x",
+        "## Defects Fixed", "- x",
+        "## Operational Notes", "- x",
+        "## Verification Evidence", "- x",
+        "## Known Issues", "- none",
+        "## Update Eligibility", "- eligible",
+    ]
+)
+
+_CORRECT_BETA_BODY = (
+    f"tranche_id: {TRANCHE_ID}\n"
+    f"release_notes_path: {RELEASE_NOTES_REPO_PATH}\n"
+    "alpha_release_url: https://github.com/x/y/releases/tag/alpha-v0.0.1-abc1234\n"
+    "verification_evidence: https://github.com/x/y/actions/runs/1\n"
+    "shell_consumed_alpha_evidence: https://github.com/x/y/actions/runs/2\n"
+    "known_issues:\n- none\n"
+    "alpha-to-beta statement: develop at abc1234 is promoted to test.\n"
+)
+
+_CORRECT_STABLE_BODY = (
+    f"tranche_id: {TRANCHE_ID}\n"
+    f"release_notes_path: {RELEASE_NOTES_REPO_PATH}\n"
+    "beta_release_url: https://github.com/x/y/releases/tag/beta-v0.0.1-abc1234\n"
+    "provenance_url: https://github.com/x/y/releases/download/beta-v0.0.1-abc1234/provenance.json\n"
+    "verification_evidence: https://github.com/x/y/actions/runs/3\n"
+    "shell_consumed_beta_evidence: https://github.com/x/y/actions/runs/4\n"
+    "known_issues:\n- none\n"
+    "beta-to-stable statement: test at abc1234 is promoted to main.\n"
+)
+
+# The shape of the bodies the gate rejected on the two promotion PRs it was
+# red on: prose, no key lines.
+_PROSE_ONLY_BODY = (
+    "Promote `develop` to `test` for the tester build.\n\n"
+    "- merged into `develop`, its 4 checks green.\n"
+)
+
+
+def _run_cli_as_workflow(tmp, lane: str, body: str) -> tuple[int, list[str]]:
+    import contextlib
+    import io
+
+    notes = Path(tmp) / "notes.md"
+    notes.write_text(_CLI_NOTES, encoding="utf-8")
+    argv = ["--lane", lane, "--pr-body-string", body, "--notes-file", str(notes)]
+    if lane == "beta":
+        argv += ["--release-url", "https://github.com/x/y/releases/tag/alpha-v0.0.1-abc1234"]
+    else:
+        provenance = Path(tmp) / "provenance.json"
+        provenance.write_text("{}", encoding="utf-8")
+        url = "https://github.com/x/y/releases/tag/beta-v0.0.1-abc1234"
+        argv += ["--beta-release-url", url, "--release-url", url,
+                 "--provenance-url", str(provenance)]
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        rc = main(argv)
+    return rc, [l.strip() for l in out.getvalue().splitlines() if "[FAIL]" in l]
+
+
+def _t_cli_beta_correct_body_is_ready(tmp) -> None:
+    rc, failing = _run_cli_as_workflow(tmp, "beta", _CORRECT_BETA_BODY)
+    assert rc == 0, failing
+
+
+def _t_cli_stable_correct_body_is_ready(tmp) -> None:
+    rc, failing = _run_cli_as_workflow(tmp, "stable", _CORRECT_STABLE_BODY)
+    assert rc == 0, failing
+
+
+def _t_cli_beta_prose_body_is_blocked(tmp) -> None:
+    assert _run_cli_as_workflow(tmp, "beta", _PROSE_ONLY_BODY)[0] == 1
+
+
+def _t_cli_beta_body_without_shell_evidence_is_blocked(tmp) -> None:
+    body = "\n".join(
+        l for l in _CORRECT_BETA_BODY.splitlines()
+        if not l.startswith("shell_consumed_alpha_evidence:")
+    )
+    assert _run_cli_as_workflow(tmp, "beta", body)[0] == 1
+
+
+def _t_cli_stable_body_without_statement_is_blocked(tmp) -> None:
+    body = "\n".join(
+        l for l in _CORRECT_STABLE_BODY.splitlines()
+        if not l.startswith("beta-to-stable statement:")
+    )
+    assert _run_cli_as_workflow(tmp, "stable", body)[0] == 1
+
+
+def _t_cli_named_manifest_that_is_missing_is_blocked(tmp) -> None:
+    import contextlib
+    import io
+
+    notes = Path(tmp) / "notes.md"
+    notes.write_text(_CLI_NOTES, encoding="utf-8")
+    with contextlib.redirect_stdout(io.StringIO()):
+        rc = main([
+            "--lane", "beta", "--pr-body-string", _CORRECT_BETA_BODY,
+            "--notes-file", str(notes),
+            "--manifest-file", str(Path(tmp) / "absent.json"),
+            "--release-url", "https://github.com/x/y/releases/tag/alpha-v0.0.1-abc1234",
+        ])
+    assert rc == 1
+
+
 def _run_self_tests() -> int:
     """Built-in RED-GREEN-REFACTOR harness. Returns 0 on green, non-zero
     on red. Tests are deliberately module-private -- they use _t_* names
@@ -1361,7 +1500,16 @@ def _run_self_tests() -> int:
             except Exception as exc:
                 failures.append((fn.__name__, exc))
         # file-based tests take the tmp dir as positional arg
-        for fn in (_t_evidence_file_accept, _t_evidence_file_reject_missing):
+        for fn in (
+            _t_evidence_file_accept,
+            _t_evidence_file_reject_missing,
+            _t_cli_beta_correct_body_is_ready,
+            _t_cli_stable_correct_body_is_ready,
+            _t_cli_beta_prose_body_is_blocked,
+            _t_cli_beta_body_without_shell_evidence_is_blocked,
+            _t_cli_stable_body_without_statement_is_blocked,
+            _t_cli_named_manifest_that_is_missing_is_blocked,
+        ):
             try:
                 fn(td)
             except AssertionError as exc:
