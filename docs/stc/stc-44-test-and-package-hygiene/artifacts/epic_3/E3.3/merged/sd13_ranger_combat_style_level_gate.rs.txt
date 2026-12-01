@@ -34,7 +34,7 @@ const RANGER_FIXTURE: &str =
     include_str!("fixtures/rules_core/pf1_human_ranger_level1_sd13_deterministic_input.txt");
 
 // STC-44 E3.3: the level-gate value, detail and retired-blocker assertions this test also made run once,
-// in sd13_ranger_level1_chassis_and_class_feature_separation.rs on the same fixture; the choice-record
+// in the Ranger level-1 chassis and class-feature separation tests on the same fixture; the choice-record
 // assertion below is the one only this file makes.
 #[test]
 fn ranger_level1_combat_style_is_grounded_as_a_correct_level_gate_absence_not_a_choice() {
