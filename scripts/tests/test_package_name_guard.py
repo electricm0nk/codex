@@ -8,6 +8,7 @@ holds no package name for the guard or the identifier audit to find.
 """
 
 import json
+import re
 import os
 import subprocess
 import sys
@@ -268,6 +269,19 @@ class WholeRepo(unittest.TestCase):
         self.assertEqual(data["total"], 4)
         self.assertIn("does_not_cover", data)
         self.assertIn("total counted: 4", proc.stdout)
+
+
+class FileNames(unittest.TestCase):
+    """The repo's own test and source file names carry no package number (archived-tests/ keeps old names)."""
+
+    def test_no_tracked_source_or_test_file_name_carries_a_package_number(self):
+        repo = HERE.parents[1]
+        files = subprocess.run(["git", "ls-files", "-z"], cwd=repo, capture_output=True, check=True,
+                               text=True).stdout.split("\0")
+        tagged = [f for f in files
+                  if f and not f.startswith("archived-tests/") and re.search(r"\.(rs|py|ts|tsx|mjs)$", f)
+                  and re.search(r"(^|[_-])s" r"d[0-9]+", f.rsplit("/", 1)[-1].lower())]
+        self.assertEqual(tagged, [], f"{len(tagged)} file names carry a package number")
 
 
 if __name__ == "__main__":
