@@ -216,3 +216,17 @@ Rules that follow:
   pushed commit, root and desktop suites, results copied out, every `test result: FAILED` attributed by name.
 - No secret, token or private data goes into the guest. The frontend tests were not run there in the trial.
 - The lead adds the guest steps to the dispatch prefix before Run B starts; not before.
+
+## §19 — No full timing runs for the remaining speed cards (OPERATOR, 2026-12-01)
+
+*"why do we care about the timing runs? We've found a solution that works on what we've tested and could
+extrapolate it would probably carry forward. It sounds like we are burning time and tokens for science that is
+of no use to us in practical terms going forward."* Asked: (1) keep the cards, cut the measuring; (2) drop
+sccache, mold and nextest; (3) keep the plan. Answer: *"1"*.
+
+- E1.1, E1.2, E1.3 measure the build step only (`cargo test --locked --no-run`, before and after). No full suite
+  run. They hold one cargo slot, not all three.
+- E1.4 does one nextest run of each suite and compares with the newest full `cargo test` run on record.
+- E1.MC does the one full run that proves green and gives the final figure.
+- Why: the build is 1,270 s of a 6,484 s run on this VM (E1.9 receipt: 541.2 + 728.8 of 541.2 + 4,164.6 + 728.8
+  + 1,049.8), so the three build cards can save minutes; measuring each with two full runs costs hours.

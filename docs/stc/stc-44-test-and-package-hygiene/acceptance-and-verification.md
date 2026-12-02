@@ -52,8 +52,8 @@ the gate cannot pass, which is the intended RED.
 
 | Card | Command | Expected |
 |---|---|---|
-| E1.9, E1.10, E1.1 – E1.4 | `python3 scripts/test_timing.py` before and after, the same arguments | the after figure is lower, or the change is reverted and the receipt says so |
-| E1.1 – E1.4, E1.MC | the tests-run count from the timing JSON, before and after | equal, or every missing test is named |
+| E1.9, E1.10 | `python3 scripts/test_timing.py` before and after, the same arguments | the after figure is lower, or the change is reverted and the receipt says so |
+| E1.4, E1.MC | the tests-run count from the timing JSON, before and after | equal, or every missing test is named |
 | E1.3 | the foreign-tree guard's own test | fails on a build folder last used by another tree |
 | E1.4 | `cargo test --doc` still runs in `scripts/verify.sh` and CI | its `test result:` line quoted |
 | E1.5 | the wrapper's test: kill a shard, resume | finished shards are not re-run; a seeded failure is re-run alone |

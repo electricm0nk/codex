@@ -175,11 +175,11 @@ const CARDS = [
    "E3.MC"
   ],
   "lane": "speed",
-  "cargo": "all",
+  "cargo": "1",
   "gate": false,
   "phase": "E1 — faster test and release process",
-  "row": "| E1.1 | Shared compile cache (sccache) | opus | todo | E1.10, E3.MC | speed | all | — | A | |",
-  "section": "### E1.1 — shared compile cache (opus)\nInstall `sccache`; set it as the compiler wrapper for local builds, with a cache folder outside `/tmp` and a size\ncap. Show that a second worktree with an empty build folder reuses the first one's compiles.\n**Acceptance:** cold-build time in a second tree, before and after, in the receipt; `sccache --show-stats` output."
+  "row": "| E1.1 | Shared compile cache (sccache) | opus | todo | E1.10, E3.MC | speed | 1 | — | A | |",
+  "section": "### E1.1 — shared compile cache (opus)\nInstall `sccache`; set it as the compiler wrapper for local builds, with a cache folder outside `/tmp` and a size\ncap. Show that a second worktree with an empty build folder reuses the first one's compiles.\n**Acceptance:** cold-build time in a second tree, before and after, in the receipt; `sccache --show-stats` output.\n**Measure (`decisions.md §19`):** the build step only — `cargo test --locked --no-run`, before and after, same\ntree, in both workspaces. Do NOT run a full suite to time this card. Green is proved once, by E1.MC."
  },
  {
   "id": "E1.2",
@@ -190,11 +190,11 @@ const CARDS = [
    "E1.1"
   ],
   "lane": "speed",
-  "cargo": "all",
+  "cargo": "1",
   "gate": false,
   "phase": "E1 — faster test and release process",
-  "row": "| E1.2 | Faster linker (mold) | opus | todo | E1.1 | speed | all | — | A | |",
-  "section": "### E1.2 — faster linker (opus)\nInstall `mold`; set it for the Linux targets in `.cargo/config.toml` and in the Linux CI jobs. macOS and Windows\nbuilds are unchanged (`publish-tester-release.yml` still builds all three).\n**Acceptance:** link time before and after from the timing JSON; both workspaces build and test green."
+  "row": "| E1.2 | Faster linker (mold) | opus | todo | E1.1 | speed | 1 | — | A | |",
+  "section": "### E1.2 — faster linker (opus)\nInstall `mold`; set it for the Linux targets in `.cargo/config.toml` and in the Linux CI jobs. macOS and Windows\nbuilds are unchanged (`publish-tester-release.yml` still builds all three).\n**Acceptance:** link time before and after from the build log; both workspaces build (`--no-run`) with exit 0.\n**Measure (`decisions.md §19`):** the build step only — `cargo test --locked --no-run`, before and after, same\ntree, in both workspaces. Do NOT run a full suite to time this card. Green is proved once, by E1.MC."
  },
  {
   "id": "E1.3",
@@ -205,11 +205,11 @@ const CARDS = [
    "E1.2"
   ],
   "lane": "speed",
-  "cargo": "all",
+  "cargo": "1",
   "gate": true,
   "phase": "E1 — faster test and release process",
-  "row": "| E1.3 | Release check does not start cold | opus | todo | E1.2 | speed | all | gate | A | |",
-  "section": "### E1.3 — the release check does not start cold (opus)\nOne permanent verify worktree and build folder, owned by the release check alone, written into\n`scripts/verify.sh`. Write the exception into `AGENTS.md` \"Concurrency and Measurement\" (`decisions.md` D-8). A\nwrong-tree guard: the check refuses to run if the build folder was last used by another source tree.\n**Acceptance:** a second release check on an unchanged tree, before and after; the guard's test fails on a\nforeign tree."
+  "row": "| E1.3 | Release check does not start cold | opus | todo | E1.2 | speed | 1 | gate | A | |",
+  "section": "### E1.3 — the release check does not start cold (opus)\nOne permanent verify worktree and build folder, owned by the release check alone, written into\n`scripts/verify.sh`. Write the exception into `AGENTS.md` \"Concurrency and Measurement\" (`decisions.md` D-8). A\nwrong-tree guard: the check refuses to run if the build folder was last used by another source tree.\n**Acceptance:** a second release check on an unchanged tree, before and after; the guard's test fails on a\nforeign tree.\n**Measure (`decisions.md §19`):** the build step only — the release check's build step (`--no-run`), before and after, same\ntree, in both workspaces. Do NOT run a full suite to time this card. Green is proved once, by E1.MC."
  },
  {
   "id": "E1.4",
@@ -224,7 +224,7 @@ const CARDS = [
   "gate": true,
   "phase": "E1 — faster test and release process",
   "row": "| E1.4 | cargo-nextest trial | opus | todo | E1.3 | speed | all | gate | A | |",
-  "section": "### E1.4 — `cargo-nextest` trial (opus)\nRun both suites with nextest. Compare time, the count of tests run, and failures against `cargo test`. Doc tests\nstill run (a separate `cargo test --doc` step). Adopt it in `scripts/verify.sh` and CI only if the count of tests\nrun is equal and it is faster; else record the rejection.\n**Acceptance:** tests-run count equal in both runners (two numbers, two commands); the decision and its numbers."
+  "section": "### E1.4 — `cargo-nextest` trial (opus)\nRun both suites with nextest. Compare time, the count of tests run, and failures against `cargo test`. Doc tests\nstill run (a separate `cargo test --doc` step). Adopt it in `scripts/verify.sh` and CI only if the count of tests\nrun is equal and it is faster; else record the rejection.\n**Acceptance:** tests-run count equal in both runners (two numbers, two commands); the decision and its numbers.\n**Measure (`decisions.md §19`):** ONE nextest run of each suite. The `cargo test` side of the comparison is the\nnewest full run already on record for this tree (E3.MC's); do not run `cargo test` again to time it."
  },
  {
   "id": "E1.5",
@@ -300,7 +300,7 @@ const CARDS = [
   "gate": false,
   "phase": "E1 — faster test and release process",
   "row": "| E1.MC | Epic 1 merge check; timing after; Run A report | opus | todo | E1.5, E1.8 | speed | all | — | A | |",
-  "section": "### E1.MC — Epic 1 merge check (opus; all cargo slots)\nFull root and desktop suites with every kept change, timed. Write `artifacts/epic_1/timing-after.md`: before,\nafter, the command, per change. Compare with the target from E0.G. E1.MC closes Run A (`decisions.md §15`): it\nwrites the Run A report in `progress.md` and the projected length of Run B, re-measured.\n**Acceptance:** both suites green; tests-run count is not lower than E0.1's (or each missing test is named);\nthe target is met, or the card is `partial` naming what is left by cause."
+  "section": "### E1.MC — Epic 1 merge check (opus; all cargo slots)\nONE full run of the root and desktop suites with every kept change, timed (the only full run of E1.1 – E1.MC\nbesides E1.4's nextest run; `decisions.md §19`). Write `artifacts/epic_1/timing-after.md`: before,\nafter, the command, per change. Compare with the target from E0.G. E1.MC closes Run A (`decisions.md §15`): it\nwrites the Run A report in `progress.md` and the projected length of Run B, re-measured.\n**Acceptance:** both suites green; tests-run count is not lower than E0.1's (or each missing test is named);\nthe target is met, or the card is `partial` naming what is left by cause."
  },
  {
   "id": "E2.1",

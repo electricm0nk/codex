@@ -68,6 +68,7 @@ Replies are quoted with their date. A gate reply starts with the card id.
   archived-tests folder and just move them over there where they can be ignored."* Recorded: `decisions.md §16`.
 - E3.G 2026-12-01: *"option 1. approve all 18"* — all 18 rows of `artifacts/epic_3/delete-list.md` are approved for archive.
 - 2026-12-01, test guest: *"1"* — finish Run A on this VM; use guest `test-01` from Run B on for green-or-red sweeps. Recorded: `decisions.md §18`.
+- 2026-12-01, timing runs: *"1"* — keep the speed cards, cut the measuring. Recorded: `decisions.md §19`.
 
 ## Open questions for the operator
 

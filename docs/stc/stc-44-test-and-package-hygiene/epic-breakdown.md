@@ -128,11 +128,15 @@ the same rebuild trigger it has today in a plain checkout.
 Install `sccache`; set it as the compiler wrapper for local builds, with a cache folder outside `/tmp` and a size
 cap. Show that a second worktree with an empty build folder reuses the first one's compiles.
 **Acceptance:** cold-build time in a second tree, before and after, in the receipt; `sccache --show-stats` output.
+**Measure (`decisions.md §19`):** the build step only — `cargo test --locked --no-run`, before and after, same
+tree, in both workspaces. Do NOT run a full suite to time this card. Green is proved once, by E1.MC.
 
 ### E1.2 — faster linker (opus)
 Install `mold`; set it for the Linux targets in `.cargo/config.toml` and in the Linux CI jobs. macOS and Windows
 builds are unchanged (`publish-tester-release.yml` still builds all three).
-**Acceptance:** link time before and after from the timing JSON; both workspaces build and test green.
+**Acceptance:** link time before and after from the build log; both workspaces build (`--no-run`) with exit 0.
+**Measure (`decisions.md §19`):** the build step only — `cargo test --locked --no-run`, before and after, same
+tree, in both workspaces. Do NOT run a full suite to time this card. Green is proved once, by E1.MC.
 
 ### E1.3 — the release check does not start cold (opus)
 One permanent verify worktree and build folder, owned by the release check alone, written into
@@ -140,12 +144,16 @@ One permanent verify worktree and build folder, owned by the release check alone
 wrong-tree guard: the check refuses to run if the build folder was last used by another source tree.
 **Acceptance:** a second release check on an unchanged tree, before and after; the guard's test fails on a
 foreign tree.
+**Measure (`decisions.md §19`):** the build step only — the release check's build step (`--no-run`), before and after, same
+tree, in both workspaces. Do NOT run a full suite to time this card. Green is proved once, by E1.MC.
 
 ### E1.4 — `cargo-nextest` trial (opus)
 Run both suites with nextest. Compare time, the count of tests run, and failures against `cargo test`. Doc tests
 still run (a separate `cargo test --doc` step). Adopt it in `scripts/verify.sh` and CI only if the count of tests
 run is equal and it is faster; else record the rejection.
 **Acceptance:** tests-run count equal in both runners (two numbers, two commands); the decision and its numbers.
+**Measure (`decisions.md §19`):** ONE nextest run of each suite. The `cargo test` side of the comparison is the
+newest full run already on record for this tree (E3.MC's); do not run `cargo test` again to time it.
 
 ### E1.5 — re-run only what failed; resumable shards (opus)
 The release check writes a results skeleton first, runs each suite as shards, and can restart from the first
@@ -173,7 +181,8 @@ registrations and ui-smoke spec rows of the named producers (test first, on a fi
 file each incident named.
 
 ### E1.MC — Epic 1 merge check (opus; all cargo slots)
-Full root and desktop suites with every kept change, timed. Write `artifacts/epic_1/timing-after.md`: before,
+ONE full run of the root and desktop suites with every kept change, timed (the only full run of E1.1 – E1.MC
+besides E1.4's nextest run; `decisions.md §19`). Write `artifacts/epic_1/timing-after.md`: before,
 after, the command, per change. Compare with the target from E0.G. E1.MC closes Run A (`decisions.md §15`): it
 writes the Run A report in `progress.md` and the projected length of Run B, re-measured.
 **Acceptance:** both suites green; tests-run count is not lower than E0.1's (or each missing test is named);

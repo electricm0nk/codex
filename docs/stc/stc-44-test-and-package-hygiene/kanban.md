@@ -37,9 +37,9 @@ work. **Cargo:** `no`, `1` (one slot), or `all` (all three slots: a timing run o
 | E0.G | Operator accepts the target and the dates | operator | complete | E0.4 | main | no | — | A | `progress.md` Operator replies, 2026-12-01 |
 | E1.9 | Local tests build with CI's test profile (discovered by E0.4) | opus | complete | E0.G | speed | all | — | A | `artifacts/epic_1/E1.9_cycle_receipt.md` (r3: root quiet 541.2 + 4,164.6 s; `S1` 1.80 h) |
 | E1.10 | Desktop build script stops rebuilding in a worktree (discovered by E0.4) | opus | complete | E1.9 | speed | all | — | A | `artifacts/epic_1/E1.10_cycle_receipt.md` (warm desktop `--no-run`: `Compiling codex-desktop` 1 → 0, 52.2 → 10.3 s) |
-| E1.1 | Shared compile cache (sccache) | opus | todo | E1.10, E3.MC | speed | all | — | A | |
-| E1.2 | Faster linker (mold) | opus | todo | E1.1 | speed | all | — | A | |
-| E1.3 | Release check does not start cold | opus | todo | E1.2 | speed | all | gate | A | |
+| E1.1 | Shared compile cache (sccache) | opus | todo | E1.10, E3.MC | speed | 1 | — | A | |
+| E1.2 | Faster linker (mold) | opus | todo | E1.1 | speed | 1 | — | A | |
+| E1.3 | Release check does not start cold | opus | todo | E1.2 | speed | 1 | gate | A | |
 | E1.4 | cargo-nextest trial | opus | todo | E1.3 | speed | all | gate | A | |
 | E1.5 | Re-run only failures; resumable shards | opus | todo | E1.4 | speed | 1 | gate | A | |
 | E1.6 | PR check: two jobs; docs-only skip | opus | complete | E0.G | ci | no | gate | A | `artifacts/epic_1/E1.6_cycle_receipt.md` / `aa96d461d4` |
