@@ -16,9 +16,9 @@ LISTED = [
 
 
 def log(*tests):
-    out = ["     Running unittests src/lib.rs (target/debug/deps/codex-0123abcd)\n"]
+    out = ["     Running unittests src/lib.rs (target/debug/deps/codex-0123abcd)\n", "running 1 test\n"]
     out += [f"test {t} ... {r}\n" for s, t, r in tests if s == "lib"]
-    out += ["     Running tests/b.rs (target/debug/deps/b-0123abcd)\n"]
+    out += ["     Running tests/b.rs (target/debug/deps/b-0123abcd)\n", "running 2 tests\n"]
     out += [f"test {t} ... {r}\n" for s, t, r in tests if s == "b"]
     return out
 
@@ -50,6 +50,14 @@ class Tally(unittest.TestCase):
                                                         ("b", "slow_two", "ok"), ("b", "other", "ok")))
         self.assertIn("FAILED unittests src/lib.rs [codex] a::tests::slow_one", problems)
         self.assertIn("ran but is not listed: tests/b.rs [b] other", problems)
+
+    def test_a_harness_false_binary_that_ignores_the_filter_is_not_counted(self):
+        # A `harness = false` test binary prints its own `test ... ok` lines and no libtest
+        # `running N tests` header; it runs whatever the filter says, so its lines are not the tier's.
+        lines = log(("lib", "a::tests::slow_one", "ok"), ("b", "slow_two", "ok"))
+        lines += ["     Running tests/own_main.rs (target/debug/deps/own_main-0123abcd)\n",
+                  "test whole_file_check ... ok\n"]
+        self.assertEqual(slow_tier.tally("root", LISTED, lines), ([], 2))
 
 
 if __name__ == "__main__":

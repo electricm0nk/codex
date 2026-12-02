@@ -50,7 +50,7 @@ work. **Cargo:** `no`, `1` (one slot), or `all` (all three slots: a timing run o
 | E3.1 | A verdict for every test unit | opus | complete | E0.G, E2.1, E0.2 | tests | 1 | — | A | `artifacts/epic_3/E3.1_cycle_receipt.md` |
 | E3.2 | Challenge DELETE and MERGE; write the delete list | opus | complete | E3.1 | tests | no | — | A | `artifacts/epic_3/E3.2_cycle_receipt.md` |
 | E3.G | Operator approves the delete list | operator | complete | E3.2 | tests | no | — | A | `progress.md` Operator replies, 2026-12-01: all 18 |
-| E3.3 | Apply ARCHIVE (was DELETE), MERGE, SLOW | opus | todo | E3.G, E1.10 | tests | 1 | gate | A | |
+| E3.3 | Apply ARCHIVE (was DELETE), MERGE, SLOW | opus | complete | E3.G, E1.10 | tests | 1 | gate | A | `artifacts/epic_3/E3.3_cycle_receipt.md` (archived 18 = approved 18; merged 34 of 40 MERGE rows, 6 corrected to KEEP; slow tier 364; root 8890 − 6 − 76 − 97 = 8711, desktop 1789 − 267 = 1522) |
 | E3.4 | Rename by function; group root test programs | opus | todo | E3.3 | tests | 1 | — | A | |
 | E3.5 | Census tests fail while rows print | sonnet | todo | E3.4 | tests | 1 | — | A | |
 | E3.6 | Test inventory and its check | opus | todo | E3.5 | tests | no | gate | A | |

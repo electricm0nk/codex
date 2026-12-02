@@ -1,0 +1,41 @@
+path	partner	outcome	tests_merged_away	what_was_done
+apps/desktop/src/characterHub/MarketButton.test.ts	apps/desktop/src/characterHub/MarketDialog.test.ts	merged	0	removed the `<MarketButton` count == 3 assertion (the partner makes it); the file's unique checks stay
+apps/desktop/src/characterHub/SheetFrameSfCpr.test.ts	apps/desktop/src/characterHub/SheetFrame.test.ts	merged	1 file	its loop moved unchanged into SheetFrame.test.ts as verifiesTheStarfinderAndCyberpunkSheetsRenderInsideTheFrame; file removed
+apps/desktop/src/characterHub/featPickerEligibility.test.ts	apps/desktop/src/characterHub/featPickerHideUnmet.test.ts	kept (verdict corrected)	0	different rows on input (other unavailableReason strings, 3 vs 2 prerequisites): no assertion is shared on the same input
+apps/desktop/src/releaseChecks/buildVersionTriple.test.ts	apps/desktop/src/release/buildVersionTriple.test.ts	merged	1 file	identical function and assertions; file removed
+apps/desktop/src/update/indexSource.test.ts	apps/desktop/src/update/fetch.test.ts	kept (verdict corrected)	0	tests a different function (indexSource.ts channelIndexFetchUrl vs fetch.ts channelIndexUrl); removing it leaves that function untested
+apps/desktop/src/update/nonEligible.test.ts	apps/desktop/src/update/installEnablement.test.ts	kept (verdict corrected)	0	different controller and deps (fixedController + install-kind deps vs eligibilityController + unwired deps)
+crates/codex-ingest/src/pcgen_import/cache_gen/apg.rs	crates/codex-ingest/src/pcgen_import/cache_gen/acg.rs	merged	6	all 6 tests repeat acg.rs on the shared mod.rs helpers; the empty test module removed
+crates/codex-ingest/src/pcgen_import/cache_gen/beastiary1.rs	crates/codex-ingest/src/pcgen_import/cache_gen/acg.rs	merged	5	5 repeats removed; slugify_handles_parens_and_spaces (only test of slugify_or_unnamed) stays
+crates/codex-ingest/tests/sd17_d_record_aggregate.rs	crates/codex-ingest/tests/sd17_c_ir_convert.rs	merged	8	the partner's 7 convert_to_ir_dispatches_* and parsed_lst_record_convenience_constructors_match_variants are subsets of D1/D2 on the same inputs (D1 also checks the payload variant, D2 all 7 constructors): removed from sd17_c; D3, D4, D5 use other entry points and stay
+crates/codex-ingest/tests/sd19_equipment_general.rs	crates/codex-ingest/tests/sd19_equipment_arms_armor.rs	merged	1	same body; arms_armor's test now loops over a BOOKS table (arms_armor 310, general 453, magic_items 1556)
+crates/codex-ingest/tests/sd19_equipment_magic_items.rs	crates/codex-ingest/tests/sd19_equipment_arms_armor.rs	merged	1	as above
+crates/codex-ingest/tests/sd19_school_conjuration.rs	crates/codex-ingest/tests/sd19_school_abjuration.rs	merged	2	the 9 school files' 2 tests run over a SCHOOLS table (school, id, count, named record); 18 tests -> 2
+crates/codex-ingest/tests/sd19_school_divination.rs	crates/codex-ingest/tests/sd19_school_abjuration.rs	merged	2	as above
+crates/codex-ingest/tests/sd19_school_enchantment.rs	crates/codex-ingest/tests/sd19_school_abjuration.rs	merged	2	as above
+crates/codex-ingest/tests/sd19_school_evocation.rs	crates/codex-ingest/tests/sd19_school_abjuration.rs	merged	2	as above
+crates/codex-ingest/tests/sd19_school_illusion.rs	crates/codex-ingest/tests/sd19_school_abjuration.rs	merged	2	as above
+crates/codex-ingest/tests/sd19_school_necromancy.rs	crates/codex-ingest/tests/sd19_school_abjuration.rs	merged	2	as above
+crates/codex-ingest/tests/sd19_school_transmutation.rs	crates/codex-ingest/tests/sd19_school_abjuration.rs	merged	2	as above
+crates/codex-ingest/tests/sd19_school_universal.rs	crates/codex-ingest/tests/sd19_school_abjuration.rs	merged	2	as above
+crates/codex-ingest/tests/sd20_spellbook_conjuration.rs	crates/codex-ingest/tests/sd20_spellbook_abjuration.rs	merged	3	the 3 school-independent copies (save DC formula, bonus slots, no bonus slots) removed; school-specific tests stay
+crates/codex-ingest/tests/sd20_spellbook_divination.rs	crates/codex-ingest/tests/sd20_spellbook_abjuration.rs	merged	3	as above
+crates/codex-ingest/tests/sd20_spellbook_enchantment.rs	crates/codex-ingest/tests/sd20_spellbook_abjuration.rs	merged	3	as above
+crates/codex-ingest/tests/sd20_spellbook_evocation.rs	crates/codex-ingest/tests/sd20_spellbook_abjuration.rs	merged	3	as above
+crates/codex-ingest/tests/sd20_spellbook_illusion.rs	crates/codex-ingest/tests/sd20_spellbook_abjuration.rs	merged	3	as above
+crates/codex-ingest/tests/sd20_spellbook_necromancy.rs	crates/codex-ingest/tests/sd20_spellbook_abjuration.rs	merged	3	as above
+crates/codex-ingest/tests/sd20_spellbook_transmutation.rs	crates/codex-ingest/tests/sd20_spellbook_abjuration.rs	merged	3	as above
+crates/codex-ingest/tests/sd20_spellbook_universal.rs	crates/codex-ingest/tests/sd20_spellbook_abjuration.rs	merged	3	as above (universal's DC case uses a level-5 spell, same formula)
+crates/codex-ingest/tests/sd27_pathfinder_unchained_parity.rs	crates/codex-ingest/tests/sd26_pilot_case_verification.rs	merged	1	same pipeline and same asserted mismatch; file removed
+tests/character_input_record.rs	tests/ge06_pilot_input_contract.rs	kept (verdict corrected)	0	different fixture file (minimal vs ge06 deterministic: CON 13 vs 14, one feat vs three)
+tests/ge06_failure_classifier.rs	tests/ge06_pilot_view_model.rs	merged	3	PilotViewModel::from_receipt takes primary_owner from FailureClassifier; the 3 owner mappings are asserted there on the same fixture; file removed
+tests/ge06_pilot_headless_receipt.rs	tests/ge06_pilot_view_model.rs	merged	2	2 tests removed (view-model tests assert the same values on the same fixture); in the race-seam test the has_explanation, bounded-note and status assertions removed, values 4/1 and detail text stay
+tests/sd13_half_orc_bounded_race_semantics.rs	tests/sd13_half_orc_race_semantics_recognition.rs	kept (verdict corrected)	0	different fixture file (deterministic vs race_semantics_recognition input)
+tests/sd13_paladin_partial_caster_effective_caster_level.rs	tests/sd13_paladin_level1_chassis_and_spell_burden_separation.rs	kept (verdict corrected)	0	its no-leak test checks the effective-caster-level id the partner never checks; its blocker check feeds forbidden-id checks only it makes
+tests/sd13_ranger_combat_style_level_gate.rs	tests/sd13_ranger_level1_chassis_and_class_feature_separation.rs	merged	0	every assertion but the no-choice-record one removed (the partner's two tests make them on the same fixture)
+tests/sd20_contract_receipt_signature_threading.rs	tests/sd20_contract_pilot_receipt.rs	merged	0	the corpus_derived equality assertion removed (partner, same input modulo ids); the chassis == corpus_receipt.base and diagnostics checks stay
+tests/sd24_acg_equipment_field_completion.rs	tests/sd24_equipment_coverage_audit.rs	merged	2	acg_equipment_record_coverage_is_now_full and acg_spells_carry_full_untruncated_corpus_text removed (identical checks in the partner)
+tests/sd24_equipment_field_completion.rs	tests/sd24_equipment_coverage_audit.rs	merged	2	crb_equipment_record_coverage_is_unchanged_and_full and crb_spells_carry_full_untruncated_corpus_text removed
+tests/sd24_identifier_discipline_audit.rs	tests/sd26_identifier_discipline_audit.rs	merged	1	same pattern and assertion over a subset of the partner's paths; file removed
+tests/sd24_multiclass_dispatch_audit.rs	tests/sd24_wired_integration_audit.rs	merged	3	zero-tolerance tokens, mock leaks and Would-strings removed (same regex over a superset of paths); placeholder (stricter buckets) and onClick (a cannot-fail check: DELETE category, not approved) stay
+tests/sd27_size_modifiers_to_armor_class.rs	tests/sd27_size_modifiers_to_touch_cmb_cmd_and_attack.rs	merged	1	no_in_scope_race_becomes_claim_blocked_by_the_size_modifier removed (same body, same race table)

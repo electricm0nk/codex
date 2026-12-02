@@ -35,15 +35,18 @@ def command(ws, listed):
 def tally(ws, listed, log_lines):
     """(problems, passed) of one workspace's run log against the list."""
     want = {(r["suite"], r["test"]) for r in listed if r["workspace"] == ws}
-    seen, failed, suite = set(), [], None
+    seen, failed, suite, libtest = set(), [], None, False
     for raw in log_lines:
         text = ANSI.sub("", raw.rstrip("\n"))
         m = SUITE.match(text)
         if m:
-            suite = suite_name(*m.groups())
+            suite, libtest = suite_name(*m.groups()), False
+            continue
+        if re.match(r"^running \d+ tests?$", text):
+            libtest = True  # a `harness = false` binary prints no header and ignores the filter
             continue
         m = TEST.match(text)
-        if m and suite:
+        if m and suite and libtest:
             key = (suite, m.group(1))
             if m.group(2) == "ok":
                 seen.add(key)
