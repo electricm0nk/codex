@@ -15,10 +15,14 @@ Counted classes:
 
 Never counted: comments (kept as class `comment` for the hand check), *.md, docs/, archived-tests/.
 
-Count only: always exits 0 unless the scan itself fails. Standard library only.
+Without --baseline it counts only and exits 0 unless the scan itself fails. With
+--baseline FILE it is a ratchet: it exits 1 when any counted class rises above the
+`by_class` counts in FILE (a --json report). A fall passes; lower FILE in the same
+commit so the ratchet holds the new floor. Standard library only.
 
 Usage:
   python3 scripts/package_name_guard.py [--root DIR] [--json OUT] [--hits OUT.tsv]
+                                        [--baseline scripts/package_name_guard_baseline.json]
 """
 
 import argparse
@@ -434,6 +438,7 @@ def main(argv=None):
     ap.add_argument("--root", default=str(Path(__file__).resolve().parent.parent))
     ap.add_argument("--json", help="write the summary as JSON here")
     ap.add_argument("--hits", help="write every hit (comments included) as TSV here")
+    ap.add_argument("--baseline", help="fail when any class's count rises above this --json report's by_class")
     args = ap.parse_args(argv)
 
     hits = scan_repo(args.root)
@@ -442,7 +447,8 @@ def main(argv=None):
     report["head"] = head.stdout.strip() if head.returncode == 0 else None
     report["command"] = "python3 scripts/package_name_guard.py --json <out>"
 
-    print("package-name guard (count only; does not fail the build)")
+    print("package-name guard (" + ("ratchet against " + args.baseline if args.baseline else
+                                    "count only; does not fail the build") + ")")
     for c in COUNTED_CLASSES:
         print(f"  {c:24s} {report['by_class'][c]}")
     print("by top folder:")
@@ -461,6 +467,22 @@ def main(argv=None):
             fh.write("path\tline\tclass\tmatch\n")
             for h in sorted(hits, key=lambda h: (h.path, h.line, h.cls)):
                 fh.write(f"{h.path}\t{h.line}\t{h.cls}\t{h.match}\n")
+    if not args.baseline:
+        return 0
+
+    floor = json.loads(Path(args.baseline).read_text())["by_class"]
+    risen = []
+    for c in COUNTED_CLASSES:
+        was, now = floor.get(c, 0), report["by_class"][c]
+        if now != was:
+            print(f"  {c}: {was} -> {now}")
+        if now > was:
+            risen.append(c)
+    if risen:
+        print(f"FAIL: package names rose in {', '.join(risen)}; run with --hits <out.tsv> to list them, "
+              "and remove the name or move it into a comment or a doc")
+        return 1
+    print("PASS: no class rose above the baseline")
     return 0
 
 

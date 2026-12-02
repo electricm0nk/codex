@@ -124,8 +124,8 @@ ARGS=("$@")
 # §4.1, 5 of 34) and a ~490-binary root-full build is exactly what tips a box
 # over — it must fail loudly before that build starts, not be discovered by
 # `ld terminated with signal 7 [Bus error]` partway through it.
-ALL_STAGES=(preflight-disk preflight-oracle oracle-pin-selftest producer-selftest doneness-selftest package-name-guard-selftest test-inventory pi-redaction-selftest provenance-selftest reachability-audit-selftest reachability-audit groundtruth-guard-selftest supersession-gate-selftest shape-coverage-standing-gate-selftest shape-coverage-standing-gate cycle-scope-gate-selftest missing-engine-tables denominator-gate figure-provenance corpus-bundle tauri-resources-tracked pcgen-residue-gate crate-wall token-coverage-selftest token-coverage pi-sweep declared-pi-audit audit-selftest reclaim-selftest driver-selftest corpus-sweep-selftest corpus-trap-audit-selftest root-lib root-full ingest-full desktop slow corpus-sweep sheet-rules-check sf-sheet-rules-check rules-schema-check corpus-trap-audit supersession-gate frontend-install frontend-test frontend-typecheck clippy class-dump class-census)
-QUICK_STAGES=(preflight-disk preflight-oracle oracle-pin-selftest producer-selftest doneness-selftest package-name-guard-selftest test-inventory pi-redaction-selftest provenance-selftest reachability-audit-selftest reachability-audit groundtruth-guard-selftest supersession-gate-selftest shape-coverage-standing-gate-selftest shape-coverage-standing-gate cycle-scope-gate-selftest missing-engine-tables denominator-gate figure-provenance corpus-bundle tauri-resources-tracked pcgen-residue-gate crate-wall token-coverage-selftest token-coverage pi-sweep declared-pi-audit audit-selftest reclaim-selftest driver-selftest corpus-sweep-selftest corpus-trap-audit-selftest root-lib frontend-install frontend-test frontend-typecheck class-dump class-census)
+ALL_STAGES=(preflight-disk preflight-oracle oracle-pin-selftest producer-selftest doneness-selftest package-name-guard-selftest package-name-guard test-inventory pi-redaction-selftest provenance-selftest reachability-audit-selftest reachability-audit groundtruth-guard-selftest supersession-gate-selftest shape-coverage-standing-gate-selftest shape-coverage-standing-gate cycle-scope-gate-selftest missing-engine-tables denominator-gate figure-provenance corpus-bundle tauri-resources-tracked pcgen-residue-gate crate-wall token-coverage-selftest token-coverage pi-sweep declared-pi-audit audit-selftest reclaim-selftest driver-selftest corpus-sweep-selftest corpus-trap-audit-selftest root-lib root-full ingest-full desktop slow corpus-sweep sheet-rules-check sf-sheet-rules-check rules-schema-check corpus-trap-audit supersession-gate frontend-install frontend-test frontend-typecheck clippy class-dump class-census)
+QUICK_STAGES=(preflight-disk preflight-oracle oracle-pin-selftest producer-selftest doneness-selftest package-name-guard-selftest package-name-guard test-inventory pi-redaction-selftest provenance-selftest reachability-audit-selftest reachability-audit groundtruth-guard-selftest supersession-gate-selftest shape-coverage-standing-gate-selftest shape-coverage-standing-gate cycle-scope-gate-selftest missing-engine-tables denominator-gate figure-provenance corpus-bundle tauri-resources-tracked pcgen-residue-gate crate-wall token-coverage-selftest token-coverage pi-sweep declared-pi-audit audit-selftest reclaim-selftest driver-selftest corpus-sweep-selftest corpus-trap-audit-selftest root-lib frontend-install frontend-test frontend-typecheck class-dump class-census)
 
 usage() {
     sed -n '3,48p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
@@ -571,8 +571,7 @@ run_doneness_selftest() {
 # names and package paths in code outside comments and in names
 # (STC-44 E0.3, decisions.md section 9). One fixture per language; a fixture
 # with the name only in a comment must count 0. Python, no build, no network:
-# in BOTH stage sets. The guard itself does not fail the build yet (E4.1 adds
-# the ratchet).
+# in BOTH stage sets. The ratchet itself is the next stage, package-name-guard.
 # ---------------------------------------------------------------------------
 
 run_package_name_guard_selftest() {
@@ -602,6 +601,30 @@ run_package_name_guard_selftest() {
     fi
 
     stage_pass package-name-guard-selftest "$ran cases passed"
+}
+
+# ---------------------------------------------------------------------------
+# Stage: package-name-guard
+#
+# The ratchet (STC-44 E4.1): fails when any class of package names in code
+# rises above scripts/package_name_guard_baseline.json. A fall passes; lower the
+# baseline in the same commit. Python, no build: in BOTH stage sets. The PR
+# check runs the same command (.github/workflows/pr-tests.yml, job changes).
+# ---------------------------------------------------------------------------
+
+run_package_name_guard() {
+    stage_start "package-name-guard — python3 scripts/package_name_guard.py --baseline scripts/package_name_guard_baseline.json"
+    local log="$LOG_DIR/package-name-guard.log"
+
+    ( cd "$REPO_ROOT" && exec python3 scripts/package_name_guard.py \
+        --baseline scripts/package_name_guard_baseline.json ) >"$log" 2>&1
+    local status=$?
+
+    if (( status != 0 )); then
+        stage_fail package-name-guard "$(grep -E '^FAIL|Error' "$log" | head -1) (exit $status) — $log"
+        return
+    fi
+    stage_pass package-name-guard "no class rose above the baseline"
 }
 
 # ---------------------------------------------------------------------------
@@ -2897,6 +2920,7 @@ for stage in "${SELECTED[@]}"; do
         producer-selftest)   run_producer_selftest ;;
         doneness-selftest)   run_doneness_selftest ;;
         package-name-guard-selftest) run_package_name_guard_selftest ;;
+        package-name-guard)  run_package_name_guard ;;
         test-inventory)      run_test_inventory ;;
         pi-redaction-selftest) run_pi_redaction_selftest ;;
         provenance-selftest) run_provenance_selftest ;;

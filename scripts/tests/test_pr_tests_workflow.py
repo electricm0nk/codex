@@ -72,6 +72,11 @@ class Shape(unittest.TestCase):
         self.assertIn("python3 scripts/test_inventory.py check", runs("changes"))
         self.assertNotIn("if", JOBS["changes"])
 
+    def test_every_pr_runs_the_package_name_ratchet_against_the_committed_baseline(self):
+        cmd = "python3 scripts/package_name_guard.py --baseline scripts/package_name_guard_baseline.json"
+        self.assertIn(cmd, runs("changes"))
+        self.assertTrue((REPO / "scripts/package_name_guard_baseline.json").is_file())
+
     def test_report_job_always_runs_and_keeps_the_check_name(self):
         r = JOBS["report"]
         self.assertEqual(r["name"], REPORT_NAME)

@@ -61,6 +61,10 @@ jobs:
       - uses: actions/checkout@v7
       - name: Check the test inventory
         run: python3 scripts/test_inventory.py check
+      # The package-name ratchet: fails when any class of package names in code
+      # rises above the committed baseline (scripts/verify.sh stage package-name-guard).
+      - name: Check package names in code do not rise
+        run: python3 scripts/package_name_guard.py --baseline scripts/package_name_guard_baseline.json
 
   root:
     name: Test root workspace

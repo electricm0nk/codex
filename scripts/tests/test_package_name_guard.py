@@ -270,6 +270,36 @@ class WholeRepo(unittest.TestCase):
         self.assertIn("does_not_cover", data)
         self.assertIn("total counted: 4", proc.stdout)
 
+    # The ratchet: --baseline <file> fails when any counted class rises above the file's by_class.
+    def ratchet(self, rel, body):
+        baseline = Path(self.tmp.name) / "baseline.json"
+        guard_py = str(HERE.parent / "package_name_guard.py")
+        subprocess.run([sys.executable, guard_py, "--root", str(self.root), "--json", str(baseline)],
+                       check=True, capture_output=True)
+        p = self.root / rel
+        if body is None:
+            p.unlink()
+        else:
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(fill(body))
+        git(self.root, "add", "-A")
+        return subprocess.run([sys.executable, guard_py, "--root", str(self.root), "--baseline", str(baseline)],
+                              capture_output=True, text=True)
+
+    def test_ratchet_fails_when_one_package_name_is_added_in_code(self):
+        proc = self.ratchet("src/added.rs", "fn plain() { @n@helper(); }\n")
+        self.assertNotEqual(proc.returncode, 0, proc.stdout)
+        self.assertIn(f"{ID}: 0 -> 1", proc.stdout)
+
+    def test_ratchet_passes_when_the_name_is_added_only_in_a_comment(self):
+        proc = self.ratchet("src/added.rs", "// @N@ and @p@x/y.json\nfn plain() {}\n")
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+
+    def test_ratchet_passes_when_a_count_falls(self):
+        proc = self.ratchet("scripts/read.py", None)
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        self.assertIn(f"{PR}: 1 -> 0", proc.stdout)
+
 
 class FileNames(unittest.TestCase):
     """The repo's own test and source file names carry no package number (archived-tests/ keeps old names)."""
