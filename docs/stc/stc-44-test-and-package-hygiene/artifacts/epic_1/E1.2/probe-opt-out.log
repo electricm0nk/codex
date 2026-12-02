@@ -1,0 +1,11 @@
+$ cargo build --locked -p codex-ingest --bin pcg_import  (config as committed)
+    Finished `dev` profile [unoptimized] target(s) in 1m 32s
+exit 0
+  [     0]  mold 2.42.1 (9b376bc6a9899d4a16b41777de1f013989459fbc; compatible with GNU ld)
+  [    4f]  GCC: (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+
+$ RUSTFLAGS="" cargo build --locked -p codex-ingest --bin pcg_import
+    Finished `dev` profile [unoptimized] target(s) in 37.80s
+exit 0
+  [    8b]  GCC: (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+mold in .comment: 0
