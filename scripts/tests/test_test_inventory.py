@@ -1,4 +1,4 @@
-"""Fixture-tree test for scripts/test_inventory.py census (one row per test unit)."""
+"""Fixture-tree tests for scripts/test_inventory.py: census (one row per test unit) and check (census = inventory)."""
 import subprocess, sys, tempfile, unittest
 from pathlib import Path
 
@@ -52,6 +52,73 @@ class Census(unittest.TestCase):
             out = run(sys.executable, str(SCRIPT), "census").stdout.splitlines()
             self.assertEqual(len(out), 11)
             self.assertFalse([l for l in out if l.startswith("archived-tests/")])
+
+
+HEADER = "path\tkind\tpurpose\tverdict\tevidence\ttier\trun_cost\trenamed_from\n"
+
+
+def tree_with_inventory(d, extra=None, drop_rows=(), extra_rows=()):
+    """A git tree of FIXTURE (+ extra) whose docs/testing/test-inventory.tsv lists every census unit."""
+    root = Path(d)
+    for rel, body in {**FIXTURE, **(extra or {})}.items():
+        p = root / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(body)
+    run = lambda *a: subprocess.run(a, cwd=d, capture_output=True, text=True)
+    run("git", "init", "-q")
+    run("git", "add", "-A")
+    units = [l.split("\t") for l in run(sys.executable, str(SCRIPT), "census").stdout.splitlines()]
+    rows = [f"{p}\t{k}\tchecks {p}\tKEEP\t-\tdefault\t-\t-\n" for p, k in units if p not in drop_rows]
+    rows += [f"{p}\tpython\tchecks {p}\tKEEP\t-\tdefault\t-\t-\n" for p in extra_rows]
+    inv = root / "docs/testing/test-inventory.tsv"
+    inv.parent.mkdir(parents=True, exist_ok=True)
+    inv.write_text(HEADER + "".join(rows))
+    run(sys.executable, str(SCRIPT), "render")
+    return run
+
+
+class Check(unittest.TestCase):
+    def test_every_unit_listed_passes(self):
+        with tempfile.TemporaryDirectory() as d:
+            r = tree_with_inventory(d)(sys.executable, str(SCRIPT), "check")
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            self.assertIn("11 units", r.stdout)
+
+    def test_an_unlisted_test_file_fails(self):
+        with tempfile.TemporaryDirectory() as d:
+            run = tree_with_inventory(d)
+            Path(d, "py/test_new.py").write_text("")
+            run("git", "add", "py/test_new.py")
+            r = run(sys.executable, str(SCRIPT), "check")
+            self.assertNotEqual(r.returncode, 0)
+            self.assertIn("unlisted\tpy/test_new.py", r.stdout)
+
+    def test_a_row_whose_file_is_gone_fails(self):
+        with tempfile.TemporaryDirectory() as d:
+            r = tree_with_inventory(d, extra_rows=["py/test_removed.py"])(sys.executable, str(SCRIPT), "check")
+            self.assertNotEqual(r.returncode, 0)
+            self.assertIn("gone\tpy/test_removed.py", r.stdout)
+
+    def test_a_listed_unit_missing_from_the_inventory_fails(self):
+        with tempfile.TemporaryDirectory() as d:
+            r = tree_with_inventory(d, drop_rows=["src/c.rs"])(sys.executable, str(SCRIPT), "check")
+            self.assertNotEqual(r.returncode, 0)
+            self.assertIn("unlisted\tsrc/c.rs", r.stdout)
+
+    def test_a_page_not_rendered_from_the_rows_fails(self):
+        with tempfile.TemporaryDirectory() as d:
+            run = tree_with_inventory(d)
+            page = Path(d, "docs/testing/test-inventory.md")
+            page.write_text(page.read_text() + "hand edit\n")
+            r = run(sys.executable, str(SCRIPT), "check")
+            self.assertNotEqual(r.returncode, 0)
+            self.assertIn("stale\tdocs/testing/test-inventory.md", r.stdout)
+
+    def test_a_duplicate_row_fails(self):
+        with tempfile.TemporaryDirectory() as d:
+            r = tree_with_inventory(d, extra_rows=["py/test_a.py"])(sys.executable, str(SCRIPT), "check")
+            self.assertNotEqual(r.returncode, 0)
+            self.assertIn("duplicate\tpy/test_a.py", r.stdout)
 
 
 if __name__ == "__main__":

@@ -56,6 +56,11 @@ jobs:
           if [ "$n" -gt 0 ] && [ "$n" -lt 3000 ] && ! grep -qvE '^docs/|\.md$' <<<"$files"; then code=false; fi
           echo "$n changed files; code=$code"
           echo "code=$code" >> "$GITHUB_OUTPUT"
+      # Every test file is a row of docs/testing/test-inventory.tsv. Here, not in
+      # a sweep job, so a docs-only PR that edits the inventory is checked too.
+      - uses: actions/checkout@v7
+      - name: Check the test inventory
+        run: python3 scripts/test_inventory.py check
 
   root:
     name: Test root workspace

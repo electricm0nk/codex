@@ -1,0 +1,69 @@
+test_one_row_per_unit_with_kind (scripts.tests.test_test_inventory.Census.test_one_row_per_unit_with_kind) ... ok
+test_the_archived_tests_folder_is_not_a_unit (scripts.tests.test_test_inventory.Census.test_the_archived_tests_folder_is_not_a_unit) ... ok
+test_a_duplicate_row_fails (scripts.tests.test_test_inventory.Check.test_a_duplicate_row_fails) ... FAIL
+test_a_listed_unit_missing_from_the_inventory_fails (scripts.tests.test_test_inventory.Check.test_a_listed_unit_missing_from_the_inventory_fails) ... FAIL
+test_a_page_not_rendered_from_the_rows_fails (scripts.tests.test_test_inventory.Check.test_a_page_not_rendered_from_the_rows_fails) ... ERROR
+test_a_row_whose_file_is_gone_fails (scripts.tests.test_test_inventory.Check.test_a_row_whose_file_is_gone_fails) ... FAIL
+test_an_unlisted_test_file_fails (scripts.tests.test_test_inventory.Check.test_an_unlisted_test_file_fails) ... FAIL
+test_every_unit_listed_passes (scripts.tests.test_test_inventory.Check.test_every_unit_listed_passes) ... FAIL
+
+======================================================================
+ERROR: test_a_page_not_rendered_from_the_rows_fails (scripts.tests.test_test_inventory.Check.test_a_page_not_rendered_from_the_rows_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/workspace/repos/codex/.worktrees/stc44-tests/scripts/tests/test_test_inventory.py", line 112, in test_a_page_not_rendered_from_the_rows_fails
+    page.write_text(page.read_text() + "hand edit\n")
+                    ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpgco4el9j/docs/testing/test-inventory.md'
+
+======================================================================
+FAIL: test_a_duplicate_row_fails (scripts.tests.test_test_inventory.Check.test_a_duplicate_row_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/workspace/repos/codex/.worktrees/stc44-tests/scripts/tests/test_test_inventory.py", line 121, in test_a_duplicate_row_fails
+    self.assertIn("duplicate\tpy/test_a.py", r.stdout)
+AssertionError: 'duplicate\tpy/test_a.py' not found in ''
+
+======================================================================
+FAIL: test_a_listed_unit_missing_from_the_inventory_fails (scripts.tests.test_test_inventory.Check.test_a_listed_unit_missing_from_the_inventory_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/workspace/repos/codex/.worktrees/stc44-tests/scripts/tests/test_test_inventory.py", line 106, in test_a_listed_unit_missing_from_the_inventory_fails
+    self.assertIn("unlisted\tsrc/c.rs", r.stdout)
+AssertionError: 'unlisted\tsrc/c.rs' not found in ''
+
+======================================================================
+FAIL: test_a_row_whose_file_is_gone_fails (scripts.tests.test_test_inventory.Check.test_a_row_whose_file_is_gone_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/workspace/repos/codex/.worktrees/stc44-tests/scripts/tests/test_test_inventory.py", line 100, in test_a_row_whose_file_is_gone_fails
+    self.assertIn("gone\tpy/test_removed.py", r.stdout)
+AssertionError: 'gone\tpy/test_removed.py' not found in ''
+
+======================================================================
+FAIL: test_an_unlisted_test_file_fails (scripts.tests.test_test_inventory.Check.test_an_unlisted_test_file_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/workspace/repos/codex/.worktrees/stc44-tests/scripts/tests/test_test_inventory.py", line 94, in test_an_unlisted_test_file_fails
+    self.assertIn("unlisted\tpy/test_new.py", r.stdout)
+AssertionError: 'unlisted\tpy/test_new.py' not found in ''
+
+======================================================================
+FAIL: test_every_unit_listed_passes (scripts.tests.test_test_inventory.Check.test_every_unit_listed_passes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/workspace/repos/codex/.worktrees/stc44-tests/scripts/tests/test_test_inventory.py", line 84, in test_every_unit_listed_passes
+    self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+AssertionError: 1 != 0 : usage: test_inventory.py census
+
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.513s
+
+FAILED (failures=5, errors=1)

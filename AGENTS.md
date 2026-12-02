@@ -142,6 +142,15 @@ Full doctrine: `docs/governance/blocker-closure-doctrine.md`. Distinguish a bloc
 *capability deferral* (`docs/governance/deferral-revisit-doctrine.md`) with one test: **was this
 scope in the Definition of Done when the work was scoped?** If yes, it is a blocker.
 
+## Test Inventory
+
+- **A new test adds its inventory row.** Every test file (Rust with `#[test]`, `*.test.{ts,tsx,mjs,js}`,
+  `test_*.py`, `test_*.sh`, …) is a row of `docs/testing/test-inventory.tsv`, with its purpose stated by function.
+  Adding, moving, renaming or archiving a test file changes its row in the same commit; then run
+  `python3 scripts/test_inventory.py render` and `python3 scripts/test_inventory.py check`.
+- The check fails on an unlisted test file, a row whose file is gone, or a stale `test-inventory.md`. It runs in
+  `scripts/verify.sh` (stage `test-inventory`, quick set) and on every PR.
+
 ## Retrospective Logging
 
 When you catch an error, hit an incident, defer work, or redo something, emit a one-line event to the retrospective log via `scripts/retro.py`. The log is append-only and survives the run — git does not.

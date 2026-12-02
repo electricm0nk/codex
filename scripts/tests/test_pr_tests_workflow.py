@@ -68,6 +68,10 @@ class Shape(unittest.TestCase):
         self.assertIn("npm run typecheck", runs("desktop"))
         self.assertIn("npm test", runs("desktop"))
 
+    def test_every_pr_checks_the_test_inventory_before_any_sweep(self):
+        self.assertIn("python3 scripts/test_inventory.py check", runs("changes"))
+        self.assertNotIn("if", JOBS["changes"])
+
     def test_report_job_always_runs_and_keeps_the_check_name(self):
         r = JOBS["report"]
         self.assertEqual(r["name"], REPORT_NAME)
