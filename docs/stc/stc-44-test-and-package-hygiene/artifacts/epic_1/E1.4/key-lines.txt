@@ -1,0 +1,18 @@
+## root.log
+1796215645.362438849     Finished `test` profile [optimized] target(s) in 6m 34s
+1796215646.207616519     Starting 8711 tests across 190 binaries (166 tests skipped)
+1796220209.920383612      Summary [4563.717s] 8711 tests run: 8711 passed (17 slow), 166 skipped
+## desktop.log (first attempt)
+1796220932.639389449     Finished `test` profile [optimized] target(s) in 12m 01s
+1796220957.085937018 error: creating test list failed
+1796220957.088975483 
+1796220957.091213536 Caused by:
+1796220957.094021796   for `codex-desktop::old_save_loads_unchanged`, line 'test old_save_loads_unchanged ... ok' did not end with the string ': test' or ': benchmark'
+1796220957.096645857 full output:
+1796220957.099378178 test old_save_loads_unchanged ... ok
+1796220957.102148735 test old_save_has_no_ability_selections_and_a_new_one_round_trips ... ok
+1796220957.104856294 
+## desktop2.log
+1796220994.699840260     Finished `test` profile [optimized] target(s) in 16.93s
+1796221002.114113173     Starting 1522 tests across 6 binaries (271 tests skipped)
+1796222054.694299331      Summary [1052.580s] 1522 tests run: 1522 passed (105 slow), 271 skipped

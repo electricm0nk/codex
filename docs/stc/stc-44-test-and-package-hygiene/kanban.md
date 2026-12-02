@@ -40,7 +40,7 @@ work. **Cargo:** `no`, `1` (one slot), or `all` (all three slots: a timing run o
 | E1.1 | Shared compile cache (sccache) | opus | complete | E1.10, E3.MC | speed | 1 | — | A | `artifacts/epic_1/E1.1_cycle_receipt.md` (second tree, empty build folder, `cargo test --locked --no-run`: root 266.7 → 185.6 s, desktop 709.3 → 436.7 s; Rust cache hits 467 of 654) |
 | E1.2 | Faster linker (mold) | opus | complete | E1.1 | speed | 1 | — | A | `artifacts/epic_1/E1.2_cycle_receipt.md` (same tree, `--no-run`, link time summed per link: root cold 6.0 → 4.4 s, desktop cold 19.8 → 16.0 s; wall within noise, 272.0 → 261.2 / 708.1 → 711.2 s) |
 | E1.3 | Release check does not start cold | opus | complete | E1.2 | speed | 1 | gate | A | `artifacts/epic_1/E1.3_cycle_receipt.md` / `74956f79d0` (`verify.sh --release`, release tree at the same commit, `--no-run`: root 191.6 → 0.2 s, desktop 542.6 → 19.9 s; foreign build folder refused, exit 2) |
-| E1.4 | cargo-nextest trial | opus | todo | E1.3 | speed | all | gate | A | |
+| E1.4 | cargo-nextest trial | opus | complete | E1.3 | speed | all | gate | A | `artifacts/epic_1/E1.4_cycle_receipt.md` (REJECTED: tests run equal, root 8711 = 8711, desktop 1522 = 1522, 0 failed; run step slower, root 513.9 -> 4563.7 s, desktop 206.4 -> 1052.6 s; nextest cannot list the `harness = false` desktop target; verify.sh and CI unchanged) |
 | E1.5 | Re-run only failures; resumable shards | opus | todo | E1.4 | speed | 1 | gate | A | |
 | E1.6 | PR check: two jobs; docs-only skip | opus | complete | E0.G | ci | no | gate | A | `artifacts/epic_1/E1.6_cycle_receipt.md` / `aa96d461d4` |
 | E1.7 | Promotion-evidence check fixed or removed | opus | complete | E1.6 | ci | no | — | A | `artifacts/epic_1/E1.7_cycle_receipt.md` / `02fe93b163` |
