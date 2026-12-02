@@ -52,7 +52,7 @@ work. **Cargo:** `no`, `1` (one slot), or `all` (all three slots: a timing run o
 | E3.G | Operator approves the delete list | operator | complete | E3.2 | tests | no | — | A | `progress.md` Operator replies, 2026-12-01: all 18 |
 | E3.3 | Apply ARCHIVE (was DELETE), MERGE, SLOW | opus | complete | E3.G, E1.10 | tests | 1 | gate | A | `artifacts/epic_3/E3.3_cycle_receipt.md` (archived 18 = approved 18; merged 34 of 40 MERGE rows, 6 corrected to KEEP; slow tier 364; root 8890 − 6 − 76 − 97 = 8711, desktop 1789 − 267 = 1522) |
 | E3.4 | Rename by function; group root test programs | opus | complete | E3.3 | tests | 1 | — | A | `artifacts/epic_3/E3.4_cycle_receipt.md` (408 map rows; §2 rows 1 (archived excluded) and 2: 297 → 0, 11 → 0; root programs 297 → 16; tests run 8711 = 8711, test-by-test 8877 = 8877; link wall 141.5 → 53.3 s, links 538 → 257) |
-| E3.5 | Census tests fail while rows print | sonnet | todo | E3.4 | tests | 1 | — | A | |
+| E3.5 | Census tests fail while rows print | sonnet | complete | E3.4 | tests | 1 | — | A | `artifacts/epic_3/E3.5_cycle_receipt.md` (2 tests; seeded row fails, 0 rows passes) |
 | E3.6 | Test inventory and its check | opus | todo | E3.5 | tests | no | gate | A | |
 | E3.MC | Epic 3 merge check | opus | todo | E3.6, C1, C2 | tests | all | — | A | |
 | E4.1 | Guard becomes a ratchet | opus | todo | E3.MC, E1.MC | guard | no | gate | B | |

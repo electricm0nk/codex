@@ -517,6 +517,9 @@ fn print_reader_answers_for_the_weapon_proficiency_blocked_classes() {
     let mut known = 0usize;
     let mut trusted = 0usize;
     let mut out = String::new();
+    // Rows the report must not print: an Unknown answer, a dropped weapon grant-by-type, a class
+    // not Known at every level. Printing one fails the test (the report is a census).
+    let mut offenders: Vec<String> = Vec::new();
     for class in &classes {
         for level in [1u8, 20] {
             let answer = class_weapon_proficiency_view(class, level);
@@ -529,8 +532,14 @@ fn print_reader_answers_for_the_weapon_proficiency_blocked_classes() {
                     }
                     format!("Known -- {}", describe_view(view))
                 }
-                ProficiencyAnswer::Unknown { reason } => format!("Unknown -- {reason}"),
+                ProficiencyAnswer::Unknown { reason } => {
+                    offenders.push(format!("{class} level {level}: Unknown -- {reason}"));
+                    format!("Unknown -- {reason}")
+                }
             };
+            if !defects.weapon_grant_by_type.is_empty() {
+                offenders.push(format!("{class} level {level}: dropped grant-by-type {:?}", defects.weapon_grant_by_type));
+            }
             out.push_str(&format!("| {class} | {level} | {verdict} | {} | {} |\n",
                 if defects.weapon_grant_by_type.is_empty() { "none".to_string() } else { defects.weapon_grant_by_type.join("<br>") },
                 defects.unresolved.len()));
@@ -542,6 +551,8 @@ fn print_reader_answers_for_the_weapon_proficiency_blocked_classes() {
         let known_levels: Vec<u8> = (1..=20u8).filter(|l| class_weapon_proficiency_view(class, *l).known().is_some()).collect();
         if known_levels.len() == 20 {
             known_all_levels += 1;
+        } else {
+            offenders.push(format!("{class}: Known at {} of 20 levels", known_levels.len()));
         }
         sweep.push_str(&format!("| {class} | {} of 20 |\n", known_levels.len()));
     }
@@ -559,4 +570,5 @@ fn print_reader_answers_for_the_weapon_proficiency_blocked_classes() {
     println!("|---|---|---|---|---|");
     print!("{out}");
     println!("READER-19-END");
+    assert!(offenders.is_empty(), "{} rows printed above are offenders: {offenders:#?}", offenders.len());
 }

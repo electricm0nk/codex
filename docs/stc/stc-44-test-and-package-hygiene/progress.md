@@ -134,3 +134,4 @@ Options:
 
 An entry here is a request for an operator ruling. It pauses the card and its dependants. It is never a closure
 path.
+| 2026-12-02 | E3.5 | complete | (this commit) | Scan of print-without-assert tests found 2: `print_reader_answers_for_the_weapon_proficiency_blocked_classes` and `market_price_census`; both now fail while an offending row prints (seeded row fails, 0 rows passes). Receipt `artifacts/epic_3/E3.5_cycle_receipt.md`. |

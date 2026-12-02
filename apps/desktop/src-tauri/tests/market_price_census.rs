@@ -187,6 +187,11 @@ fn market_price_census() {
     assert_eq!(cause_of("Adamantine Breastplate"), None);
     assert_eq!(cause_of("Astral Armor"), Some("cost_offset_by_eqmod"));
     assert!(negative.is_empty(), "no Market row is negative after E1.9: {negative:?}");
+    // The census is a gate on its own rows: an unpriced or zero-priced row prints only if `price-unknown.json` lists it.
+    let listed = price_unknown_keys(&root);
+    let unlisted: Vec<&str> =
+        none.iter().chain(&zero).filter_map(|row| row["key"].as_str()).filter(|key| !listed.contains_key(*key)).collect();
+    assert!(unlisted.is_empty(), "{} none/zero rows are not in price-unknown.json: {unlisted:?}", unlisted.len());
 
     let counts = json!({
         "none": none.len(), "zero": zero.len(), "negative": negative.len(),
