@@ -143,6 +143,70 @@ Options:
 - **Retro (Epic 3 actors, since 2026-12-01):** 22 events — correction 9, rework 7, verification 4, incident 2;
   no incident key more than once; deferrals open 0.
 
+### Epic 1 — faster test and release process (E1.MC, 2026-12-02, at `acb5040bf6`)
+
+- **Landed:**
+  - E1.9: the PR check's test profile is now local.
+  - E1.10: the desktop `build.rs` no longer rebuilds in a worktree.
+  - E1.1: sccache via `scripts/compile-cache.sh`.
+  - E1.2: mold.
+  - E1.3: `verify.sh --release` keeps one warm tree and build folder.
+  - E1.5: the release check runs resumable shards.
+  - E1.6: two PR jobs, and a docs-only PR skips both.
+  - E1.7: the promotion-evidence check passes a correct body.
+  - E1.8: `scripts/files_you_own.py`.
+  - E1.4 (cargo-nextest) was rejected, with evidence.
+- **Merge check:** root 8711 passed / 0 failed / 166 ignored; desktop 1522 / 0 / 271 (+2 harness-free); frontend
+  typecheck clean, 230/230; `verify.sh --quick` PASS 38; 0 `test result: FAILED` lines.
+- **Timing (DoD row 2)** is build + run s, warm, quiet, `test_timing.py run`. Root 11,193.7 → **630.8**; desktop
+  4,568.9 → **346.2**; together 15,762.6 → **977.0**, against a target of 5,900. It is **met**, at −93.8 %. Most of
+  the drop is E1.9's profile and E3.3's slow tier. The build cards save minutes on cold and new-tree builds.
+  Per change: `artifacts/epic_1/timing-after.md`.
+- **Tests run against E0.1:** root 8,890 → 8,711 (−6 archived, −76 merged, −97 to `slow`); desktop 1,789 → 1,524
+  (−267 to `slow`, +2 E1.10). Every missing test is named (`timing-after.md`).
+- **Retro (Epic 1 actors, since 2026-12-01):**
+  - 28 events: verification 9, correction 7, incident 5, rework 4, resolution 3. Deferrals open: 0.
+  - Incident keys `timing-run-busy-box` 2 + `timing-on-busy-box` 1 are one failure. `test_timing.py` refuses a busy
+    box at start, and a check for overlap during the run is not built yet (receipt).
+
+### Run A report (E1.MC, 2026-12-02)
+
+- **Cards:** C0 – C2, E0.1 – E0.4, E0.G, E1.1 – E1.10, E1.MC, E2.1, E3.1 – E3.6, E3.G, E3.MC. All are `complete`
+  (`awk -F'|' '$10 ~ / A / && $5 !~ /complete/' kanban.md` → none; Run A rows 28, `awk -F'|' '$10 ~ / A /' kanban.md | awk 'END{print NR}'`).
+- **Length:**
+  - Measured: **49.12 h = 2.05 days wall**, from the run 1 handle `403819edb4` (2026-11-30 11:27:07 −05:00) to the
+    end of E1.MC's last gate (2026-12-02 12:34:31).
+  - That includes the E0.G wait of 6.30 h (nothing ran), so 42.82 h without it. The E3.G wait (6.80 h) overlapped
+    speed-lane work.
+  - Projected (E1.9 re-plan, no gate waits): 80.88 h = 3.37 days.
+  - Command: `python3 -c "from datetime import datetime as D;f='%Y-%m-%d %H:%M:%S';print((D.strptime('2026-12-02 12:34:31',f)-D.strptime('2026-11-30 11:27:07',f)).total_seconds()/3600)"`
+    → 49.12.
+- **Runs:** five.
+  - Run 1 stopped at E0.G.
+  - Run 2 stopped at E3.G.
+  - Run 3 re-timed E1.9 on a quiet box.
+  - Run 4 was stopped by the lead after E3.MC for the §19 texts.
+  - Run 5 ran E1.1 – E1.5 and E1.MC.
+- **Why shorter than projected:**
+  - E3.1 took 0.31 h of wall against 9.78 h projected: 35 shards in parallel, `e6285f6d9d` 08:27:39 → `8cdcbb5ad3`
+    08:46:16.
+  - §19 cut the per-card full timing runs.
+  - The slow tier made each sweep about 4× shorter (E3.MC).
+- **Run B, re-projected: 30.77 h = 1.28 days** (`python3 artifacts/epic_1/E1.MC/projection_run_b.py`; awk over the
+  rows → 30.78). The E1.9 re-plan was 39.57 h. It is under 7 days, so Run B may start.
+  - Re-measured inputs:
+    - sweep in a new lane tree `S_B` = 0.424 h: E1.1's second-tree build with the cache + this card's run steps
+      (it was 1.80 h);
+    - `string_or_data` files 940 (was 997);
+    - `package_path_read` hits 165 (was 172), from `python3 scripts/package_name_guard.py --hits`.
+  - Kept as EST: 117 s per unit (E3.1's agent time per verdict was not measured), and 1.80 h card overhead.
+  - E5.1's slow-inclusive sweep uses E1.9's S1 (1.80 h) as a stand-in.
+- **For the lead before Run B:**
+  - Add the test-guest steps to the prefix (§18).
+  - `ld.mold` on the guest's PATH (E1.2).
+  - Source `scripts/compile-cache.sh` in the prefix (E1.1).
+  - The two stale `verify-baselines.env` values (notes only).
+
 ## Open blockers
 
 (none)
@@ -157,3 +221,4 @@ path.
 | 2026-12-02 | E1.3 (r5) | complete | `74956f79d0` + this commit | `scripts/verify.sh --release`: checks out the caller's committed HEAD in the one permanent tree `.worktrees/release-check` and builds in `$HOME/cargo-target/release-check` (kept; AGENTS.md exception, D-8); refuses a dirty caller tree and a concurrent release check. Every run with `CARGO_TARGET_DIR` set stamps `.source-tree` and refuses (exit 2) a folder last used by another tree (default: all runs, not only the release check). `scripts/tests/test_release_check_build_folder.py` RED 4 failures + 1 error → GREEN 5 OK. Release tree, same commit, `--no-run`: first check (empty folder) → second check: root 191.6 → 0.2 s, desktop 542.6 → 19.9 s (one `codex-desktop` recompile; a third build 8.8 s, 0). `verify.sh --quick` PASS 38. Receipt `artifacts/epic_1/E1.3_cycle_receipt.md`. |
 | 2026-12-02 | E1.4 (r5) | complete | this commit | cargo-nextest 0.9.87 trial, REJECTED. Tests run equal: root `cargo test` 8711 (E3.MC) = `cargo nextest run --workspace` 8711, desktop 1522 = 1522 (166 / 271 skipped both), 0 failed. Run step 8.88x slower at root (513.9 -> 4563.7 s) and 5.10x on desktop (206.4 -> 1052.6 s): one process per test reloads the lib fixtures (mean 12.40 s / 16.52 s per test). Desktop `harness = false` target `old_save_loads_unchanged` breaks the list step (exit 104). `scripts/verify.sh` and CI unchanged; E1.5 wraps `cargo test`. Receipt `artifacts/epic_1/E1.4_cycle_receipt.md`. |
 | 2026-12-02 | E1.5 (r5) | complete | `80b2a11e5e` + this commit | `scripts/cargo_shards.py`: builds once, writes `results.json` with every shard `not-run`, runs one shard per cargo test target (`--lib`, `--bin`, `--test`, `--doc`); on the same commit a re-run skips passed shards (replays their saved output) and re-runs only a failed shard's failed tests (`-- --exact`). `verify.sh --release` routes root-full, ingest-full and desktop through it (state `$CARGO_TARGET_DIR/shards/<stage>`); `count_running` counts distinct `Running` lines. Test on a real fixture crate: killed run resumes without re-running finished shards; seeded failure re-run alone (mutation-proved). Real repo `codex-ingest` via `--release`: killed in shard 61 of 175, resume ran 115 and replayed 60 (logs unchanged), 1828 passed / 174 suites = plain `cargo test` (two counts agree); warm run step 488 -> 513 s (+5.1 %). Root and desktop first sharded by E1.MC. Receipt `artifacts/epic_1/E1.5_cycle_receipt.md`. |
+| 2026-12-02 | E1.MC (r5) | complete | (this commit) | Merge check at `acb5040bf6`, one full run (§19). Warm, quiet (`pgrep -x cargo` 0 before, 0 of 65 samples above 1), sccache + mold + config profile: root 0.9 + 629.9 s, desktop 73.0 + 273.2 s; together 977.0 s against the 5,900 s target, **met** (baseline 15,762.6, −93.8 %). Root 8711 / 0 / 166, desktop 1522 / 0 / 271, frontend 230/230, `verify.sh --quick` PASS 38; 0 `test result: FAILED`. Against E0.1: root −179 = 6 archived + 76 merged + 97 slow; desktop 1,789 − 267 slow + 2 = 1,524, every missing test named (second count by leaf name agrees). Audits: 17 identifier hits, all E3.4-attributed comments; Run 5 diff 0; four-check OK. `timing-after.md`, Epic 1 report and Run A report written; Run A 49.12 h wall (2.05 days, incl. E0.G wait 6.30 h); Run B re-projected 30.77 h = 1.28 days. Receipt `artifacts/epic_1/E1.MC_cycle_receipt.md`. |
