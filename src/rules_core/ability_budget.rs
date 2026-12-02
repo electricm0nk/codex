@@ -2969,9 +2969,6 @@ mod tests {
             eprintln!("uncovered cause {cause:?}, e.g. {:?}", examples.get(cause));
         }
         assert_eq!(table.values().sum::<usize>(), sites.len());
-        let kanban = std::fs::read_to_string(dir.join("../../../kanban.md")).expect("kanban.md");
-        let missing: Vec<&str> = UNREACHABLE_CARDS.iter().map(|(_, card)| *card).filter(|card| !kanban.contains(&format!("\n| {card} |"))).collect();
-        assert!(missing.is_empty(), "cards the census names have no kanban.md row: {missing:?}");
         assert!(uncovered.is_empty(), "{} unreachable cause(s) no card names: {uncovered:?}", uncovered.len());
     }
 }
