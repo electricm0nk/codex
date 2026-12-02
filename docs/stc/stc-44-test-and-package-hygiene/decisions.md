@@ -193,3 +193,26 @@ printed sheet's and the ability budget's checks out of the default run. So:
 3. The receipt lists each moved test with its seconds, and the count of tests that stay per unit.
 
 The operator may overrule this.
+
+## §18 — The test guest is used from Run B on, for green-or-red sweeps only (OPERATOR, 2026-12-01)
+
+The operator built a sandboxed test guest on his workstation (`test-01`: 4 vCPU, 16 GiB, 80 GB; no lab network;
+reached by `ssh -p 2222 ubuntu@10.0.0.8` from this VM only; reset through Semaphore template
+`reset-terminus-guest-test-01`; tools from a gold image). This lifts planned deferral DEF-2 in part.
+
+Trial, one run, commit `c76ea9da33`, cold, 4 build jobs, 2026-12-01 23:50 – 2026-12-02 00:39 UTC: root 216.8 s
+build + 1,470.9 s tests (8,890 ok / 70 ignored / 0 failed); desktop 346.6 s + 918.6 s (1,791 ok / 4 ignored /
+0 failed); together 2,953 s against 6,484 s on this VM (E1.9 receipt). Peak memory 5,140 MB. Raw files:
+`/home/ubuntu/cargo-target/stc44-guest-trial/` (`*.json`, `*.tsv`, `mem.log`, `time-*.txt`). Indicative only: the
+guest gives way to the owner's own work.
+
+Asked: (1) finish Run A here and use the guest from Run B on for sweeps that only check "all green", (2) keep it
+out of this package, (3) change Run 4 now. Answer: *"1"*.
+
+Rules that follow:
+- Run A does not change. Every **timing** figure of this package (E0.1, E1.x, E1.MC, DoD row 2) is measured on
+  this VM only.
+- From Run B on, a sweep whose result is only green or red may run on the guest: reset, public clone of the
+  pushed commit, root and desktop suites, results copied out, every `test result: FAILED` attributed by name.
+- No secret, token or private data goes into the guest. The frontend tests were not run there in the trial.
+- The lead adds the guest steps to the dispatch prefix before Run B starts; not before.
