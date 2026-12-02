@@ -110,7 +110,7 @@ export interface UpdateManifestFile {
   tranche_id: string;
   source_branch: string;
   source_commit: string;
-  release_notes_path: string;
+  release_notes_path?: string;
   release_notes_url: string;
   release_notes_hash: string;
   linux_appimage: LinuxAppImageArtifact;

@@ -27,7 +27,7 @@ on:
       - 'apps/desktop/src/sd16/**'
       - 'apps/desktop/src/sd17/**'
       - 'release-manifest.json'
-      - 'docs/release/**/release-notes.md'
+      - '**/release-notes.md'
       - 'docs/release/current-release.json'
       - 'scripts/tranche/validate-tranche-notes.py'
       - '.github/workflows/publish-tester-release.yml'

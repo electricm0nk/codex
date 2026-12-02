@@ -143,9 +143,7 @@ jobs:
             BASE="HEAD~1"
           fi
           changed="$(git diff --name-only --diff-filter=ACMRT "${BASE}...HEAD" -- \
-            'docs/release/**/manifest.yaml' \
-            'docs/release/**/release-notes.md' \
-            'docs/release/**/tranche-*/manifest.yaml' || true)"
+            '**/release-notes.md' || true)"
           if [ -z "${changed}" ]; then
             echo "manifests_changed=false" >> "$GITHUB_OUTPUT"
             echo "No tranche manifest or release-notes touched in this PR."

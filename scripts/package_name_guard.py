@@ -13,6 +13,8 @@ Counted classes:
   string_or_data         a string literal, or any data file content (json, yaml, ...)
   package_path_read      a package path outside a comment (the release pointer excepted)
 
+Listed by name, never counted: LEGACY_WIRE_VALUES, each with the version that retires it.
+
 Never counted: comments (kept as class `comment` for the hand check), *.md, docs/, archived-tests/.
 
 Without --baseline it counts only and exits 0 unless the scan itself fails. With
@@ -41,10 +43,15 @@ IDENTIFIER = "other_identifier"
 STRING = "string_or_data"
 PATH_READ = "package_path_read"
 COMMENT = "comment"
+LEGACY = "legacy_wire_value"
 COUNTED_CLASSES = (FILE_NAME, FUNCTION, IDENTIFIER, STRING, PATH_READ)
 
 # The one allowed package-path read (decisions.md section 8); E4.4 moves it.
 RELEASE_POINTER = "docs/release/current-release.json"
+
+# Wire values installed apps still require, listed by name, never counted (decisions.md section 20,
+# DEF-5): the update file's old-form notes label, written by the release tool for 0.44 and 0.45.
+LEGACY_WIRE_VALUES = {"docs/release/SD-16/release-notes.md": "retire in 0.46"}
 
 # Superset of the section 9 list: also sd<n> with no separator, camel Sd<n>,
 # tranche/<n>, and the tranche-* branch glob (D-5: a workflow trigger counts).
@@ -354,6 +361,8 @@ def scan_text(rel, text):
         seg = seg_at(m.start())
         if seg and seg[2] == COMMENT:
             hits.append(Hit(rel, line_of(m.start()), COMMENT, m.group()))
+        elif m.group() in LEGACY_WIRE_VALUES:
+            hits.append(Hit(rel, line_of(m.start()), LEGACY, m.group()))
         elif m.group() != RELEASE_POINTER:
             hits.append(Hit(rel, line_of(m.start()), PATH_READ, m.group()))
 
@@ -429,6 +438,10 @@ def summarize(hits):
         "by_top_folder": dict(sorted(Counter(h.top for h in counted).items())),
         "by_class_and_top_folder": {c: dict(sorted(v.items())) for c, v in sorted(by_pair.items())},
         "comment_hits_not_counted": sum(1 for h in hits if h.cls == COMMENT),
+        "legacy_wire_values": [
+            {"value": v, "retire": r,
+             "hits": sorted(f"{h.path}:{h.line}" for h in hits if h.cls == LEGACY and h.match == v)}
+            for v, r in LEGACY_WIRE_VALUES.items()],
         "does_not_cover": DOES_NOT_COVER,
     }
 
@@ -455,6 +468,9 @@ def main(argv=None):
     for top, v in report["by_top_folder"].items():
         print(f"  {top:24s} {v}")
     print(f"comment hits (not counted): {report['comment_hits_not_counted']}")
+    print("legacy wire values (listed, not counted):")
+    for lv in report["legacy_wire_values"]:
+        print(f"  {lv['value']}  {lv['retire']}  ({len(lv['hits'])}: {', '.join(lv['hits'])})")
     print(f"total counted: {report['total']}")
     print("does not cover:")
     for line in DOES_NOT_COVER:

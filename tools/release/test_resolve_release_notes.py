@@ -23,7 +23,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 RESOLVER = REPO_ROOT / "tools" / "release" / "resolve_release_notes.py"
 
 GOOD_NOTES = "# SD-99 Release Notes\n\n## Summary\n\nReal content.\n"
-NOTES_PATH = "docs/release/SD-99-example/release-notes.md"
+NOTES_PATH = "notes/example/release-notes.md"
 
 
 def _make_repo(
@@ -47,9 +47,9 @@ def _make_repo(
     return root
 
 
-def _run(root: Path) -> subprocess.CompletedProcess:
+def _run(root: Path, *extra: str) -> subprocess.CompletedProcess:
     return subprocess.run(
-        [sys.executable, str(RESOLVER), "--repo-root", str(root)],
+        [sys.executable, str(RESOLVER), "--repo-root", str(root), *extra],
         capture_output=True,
         text=True,
     )
@@ -97,13 +97,40 @@ class ResolveReleaseNotesTests(unittest.TestCase):
     def test_path_outside_the_release_layout_is_refused(self) -> None:
         result = _run(_make_repo(notes_path="docs/elsewhere/notes.md"))
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn("docs/release/<spec-dir>/release-notes.md", result.stderr)
+        self.assertIn("<folder>/release-notes.md", result.stderr)
 
-    def test_a_stc_package_notes_path_is_accepted(self) -> None:
-        path = "docs/stc/stc-99-example/release-notes.md"
+    def test_any_folder_the_pointer_names_is_accepted(self) -> None:
+        # The pointer is the one source (decisions.md section 8); no folder is pinned in code.
+        path = "elsewhere/deeper/release-notes.md"
         result = _run(_make_repo(notes_path=path))
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(result.stdout.strip(), path)
+
+    def test_an_absolute_or_parent_path_is_refused(self) -> None:
+        for path in ("/abs/release-notes.md", "../out/release-notes.md", "a/../../release-notes.md"):
+            with self.subTest(path=path):
+                root = _make_repo(notes=None, pointer={"tranche": 16, "notes_path": path})
+                result = _run(root)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("<folder>/release-notes.md", result.stderr)
+
+    def test_channel_manifest_prints_the_pointers_channel_manifest(self) -> None:
+        root = _make_repo(pointer={"tranche": 16, "notes_path": NOTES_PATH, "channel_manifest": "chan/manifest.yaml"})
+        (root / "chan").mkdir()
+        (root / "chan/manifest.yaml").write_text("promotion_branch: develop\n")
+        result = _run(root, "--channel-manifest")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout.strip(), "chan/manifest.yaml")
+
+    def test_channel_manifest_missing_from_the_pointer_or_disk_fails(self) -> None:
+        root = _make_repo()
+        result = _run(root, "--channel-manifest")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("channel_manifest", result.stderr)
+        root = _make_repo(pointer={"tranche": 16, "notes_path": NOTES_PATH, "channel_manifest": "chan/manifest.yaml"})
+        result = _run(root, "--channel-manifest")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("does not exist", result.stderr)
 
     def test_stdout_carries_only_the_path_so_workflows_can_capture_it(self) -> None:
         result = _run(_make_repo())

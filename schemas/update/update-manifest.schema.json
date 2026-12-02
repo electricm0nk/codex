@@ -13,7 +13,6 @@
     "tranche_id",
     "source_branch",
     "source_commit",
-    "release_notes_path",
     "release_notes_url",
     "release_notes_hash",
     "linux_appimage",
@@ -67,8 +66,7 @@
     },
     "release_notes_path": {
       "type": "string",
-      "description": "Repo-relative path to the tranche release-notes.md. Locked to the canonical docs/release/<SD-NN>/release-notes.md path (AV-SCH-6). Relocated 2026-07-20 from programs/codex/requirements/<stc-id>/release-notes.md as part of a repo-wide docs-structure consolidation; manifests published before that date reference the old path and are not retroactively updated.",
-      "pattern": "^docs/release/[^/]+/release-notes\\.md$"
+      "description": "Optional label naming the release notes; nothing reads it. The app fetches the notes from release_notes_url and checks release_notes_hash. Update files of 0.44 and 0.45 still carry the old-form label so that installed 0.43 apps (whose schema requires it) accept them; 0.46 stops writing it (DEF-5)."
     },
     "release_notes_url": {
       "type": "string",

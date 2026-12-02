@@ -69,11 +69,6 @@ from pathlib import Path
 # Constants -- synced with _lib-gates.sh (E6-F1) to avoid drift
 # ---------------------------------------------------------------------------
 
-# Canonical repo-relative release-notes path (release notes live in the
-# spec-domain artifacts directory; the AV-BR-6 body always records this
-# path so reviewers know where to look).
-RELEASE_NOTES_REPO_PATH = "docs/release/SD-16/release-notes.md"
-
 # Tranche identifier (must appear in the manifest AND the PR body).
 TRANCHE_ID = "codex-tranche-2-5"
 
@@ -312,10 +307,10 @@ def _check_release_notes(
 def _check_manifest(
     manifest: dict | None, lane: str
 ) -> GateCheck:
-    """The manifest must exist, parse as JSON, name the tranche id, and
-    point release_notes_path at the canonical location. Used by both
-    beta and stable lanes -- stable inherits the same manifest name
-    requirement so the release-notes path never silently drifts."""
+    """The manifest must parse as JSON, name the tranche id, and carry a
+    release_notes_path (the same rule as the local helper's jq check). The
+    path is not pinned: the notes come from the release pointer, and the
+    gate validates the --notes-file it is given. Used by both lanes."""
     if manifest is None:
         return GateCheck(
             "G_MANIFEST_VALID",
@@ -333,11 +328,6 @@ def _check_manifest(
     release_notes_path = str(manifest.get("release_notes_path", "")).strip()
     if not release_notes_path:
         problems.append("manifest missing release_notes_path")
-    elif release_notes_path != RELEASE_NOTES_REPO_PATH:
-        problems.append(
-            "manifest release_notes_path is "
-            f"{release_notes_path!r}, expected {RELEASE_NOTES_REPO_PATH!r}"
-        )
     if problems:
         return GateCheck(
             "G_MANIFEST_VALID", False, "; ".join(problems)
@@ -346,7 +336,7 @@ def _check_manifest(
         "G_MANIFEST_VALID",
         True,
         f"manifest names tranche_id={TRANCHE_ID} and "
-        f"release_notes_path={RELEASE_NOTES_REPO_PATH}",
+        f"release_notes_path={release_notes_path}",
     )
 
 
@@ -818,6 +808,9 @@ def main(argv: list[str] | None = None) -> int:
 # ---------------------------------------------------------------------------
 
 
+_EXAMPLE_NOTES_PATH = "notes/release-notes.md"
+
+
 def _t_release_notes_pass() -> None:
     notes = "\n".join(
         [
@@ -945,7 +938,7 @@ def _t_release_notes_rejects_channel_field() -> None:
 def _t_manifest_valid() -> None:
     manifest = {
         "tranche_id": TRANCHE_ID,
-        "release_notes_path": RELEASE_NOTES_REPO_PATH,
+        "release_notes_path": _EXAMPLE_NOTES_PATH,
     }
     check = _check_manifest(manifest, "beta")
     assert check.passed, f"expected pass: {check.detail}"
@@ -954,26 +947,23 @@ def _t_manifest_valid() -> None:
 def _t_manifest_wrong_tranche() -> None:
     manifest = {
         "tranche_id": "wrong-tranche",
-        "release_notes_path": RELEASE_NOTES_REPO_PATH,
+        "release_notes_path": _EXAMPLE_NOTES_PATH,
     }
     check = _check_manifest(manifest, "beta")
     assert not check.passed, "expected fail on wrong tranche id"
 
 
-def _t_manifest_wrong_notes_path() -> None:
-    manifest = {
-        "tranche_id": TRANCHE_ID,
-        "release_notes_path": "elsewhere/notes.md",
-    }
+def _t_manifest_missing_notes_path() -> None:
+    manifest = {"tranche_id": TRANCHE_ID}
     check = _check_manifest(manifest, "beta")
-    assert not check.passed, "expected fail on wrong notes path"
+    assert not check.passed, "expected fail on a missing notes path"
+    assert "release_notes_path" in check.detail
 
 
 def _t_pr_body_beta_keys_present() -> None:
     body = (
         "tranche_id: codex-tranche-2-5\n"
-        "release_notes_path: docs/release/"
-        "SD-16/release-notes.md\n"
+        "release_notes_path: notes/release-notes.md\n"
         "alpha_release_url: https://github.com/x/y/releases/tag/alpha%2F0.0.1\n"
         "verification_evidence: https://ci.example/runs/1\n"
         "known_issues:\n- none\n"
@@ -987,8 +977,7 @@ def _t_pr_body_beta_keys_present() -> None:
 def _t_pr_body_beta_keys_missing_alpha_url() -> None:
     body = (
         "tranche_id: codex-tranche-2-5\n"
-        "release_notes_path: docs/release/"
-        "SD-16/release-notes.md\n"
+        "release_notes_path: notes/release-notes.md\n"
         # alpha_release_url intentionally missing.
         "verification_evidence: https://ci.example/runs/1\n"
         "known_issues:\n- none\n"
@@ -1001,8 +990,7 @@ def _t_pr_body_beta_keys_missing_alpha_url() -> None:
 def _t_pr_body_stable_keys_present() -> None:
     body = (
         "tranche_id: codex-tranche-2-5\n"
-        "release_notes_path: docs/release/"
-        "SD-16/release-notes.md\n"
+        "release_notes_path: notes/release-notes.md\n"
         "beta_release_url: https://github.com/x/y/releases/tag/beta%2F0.0.1\n"
         "provenance_url: https://github.com/x/y/releases/download/"
         "beta%2F0.0.1/provenance.json\n"
@@ -1120,12 +1108,11 @@ def _t_lane_evaluation_beta_ready_minimal() -> None:
     )
     manifest = {
         "tranche_id": TRANCHE_ID,
-        "release_notes_path": RELEASE_NOTES_REPO_PATH,
+        "release_notes_path": _EXAMPLE_NOTES_PATH,
     }
     body = (
         "tranche_id: codex-tranche-2-5\n"
-        "release_notes_path: docs/release/"
-        "SD-16/release-notes.md\n"
+        "release_notes_path: notes/release-notes.md\n"
         "alpha_release_url: https://github.com/x/y/releases/tag/"
         "alpha%2F0.0.1\n"
         "verification_evidence: https://ci.example/runs/1\n"
@@ -1164,12 +1151,11 @@ def _t_lane_evaluation_beta_blocked_when_shell_evidence_empty() -> None:
     )
     manifest = {
         "tranche_id": TRANCHE_ID,
-        "release_notes_path": RELEASE_NOTES_REPO_PATH,
+        "release_notes_path": _EXAMPLE_NOTES_PATH,
     }
     body = (
         "tranche_id: codex-tranche-2-5\n"
-        "release_notes_path: docs/release/"
-        "SD-16/release-notes.md\n"
+        "release_notes_path: notes/release-notes.md\n"
         "alpha_release_url: https://github.com/x/y/releases/tag/"
         "alpha%2F0.0.1\n"
         "verification_evidence: https://ci.example/runs/1\n"
@@ -1207,12 +1193,11 @@ def _t_lane_evaluation_stable_ready_minimal() -> None:
     )
     manifest = {
         "tranche_id": TRANCHE_ID,
-        "release_notes_path": RELEASE_NOTES_REPO_PATH,
+        "release_notes_path": _EXAMPLE_NOTES_PATH,
     }
     body = (
         "tranche_id: codex-tranche-2-5\n"
-        "release_notes_path: docs/release/"
-        "SD-16/release-notes.md\n"
+        "release_notes_path: notes/release-notes.md\n"
         "beta_release_url: https://github.com/x/y/releases/tag/"
         "beta%2F0.0.1\n"
         "provenance_url: https://github.com/x/y/releases/download/"
@@ -1255,12 +1240,11 @@ def _t_lane_evaluation_stable_blocked_on_stable_blocker() -> None:
     )
     manifest = {
         "tranche_id": TRANCHE_ID,
-        "release_notes_path": RELEASE_NOTES_REPO_PATH,
+        "release_notes_path": _EXAMPLE_NOTES_PATH,
     }
     body = (
         "tranche_id: codex-tranche-2-5\n"
-        "release_notes_path: docs/release/"
-        "SD-16/release-notes.md\n"
+        "release_notes_path: notes/release-notes.md\n"
         "beta_release_url: https://github.com/x/y/releases/tag/beta%2F0.0.1\n"
         "provenance_url: https://github.com/x/y/releases/download/beta%2F0.0.1/"
         "provenance.json\n"
@@ -1301,12 +1285,11 @@ def _t_merge_loader_problems_replaces_gate() -> None:
     )
     manifest_ok = {
         "tranche_id": TRANCHE_ID,
-        "release_notes_path": RELEASE_NOTES_REPO_PATH,
+        "release_notes_path": _EXAMPLE_NOTES_PATH,
     }
     body_ok = (
         "tranche_id: codex-tranche-2-5\n"
-        "release_notes_path: docs/release/"
-        "SD-16/release-notes.md\n"
+        "release_notes_path: notes/release-notes.md\n"
         "alpha_release_url: https://github.com/x/y/releases/tag/"
         "alpha%2F0.0.1\n"
         "verification_evidence: https://ci.example/runs/1\n"
@@ -1356,7 +1339,7 @@ _CLI_NOTES = "\n".join(
 
 _CORRECT_BETA_BODY = (
     f"tranche_id: {TRANCHE_ID}\n"
-    f"release_notes_path: {RELEASE_NOTES_REPO_PATH}\n"
+    f"release_notes_path: {_EXAMPLE_NOTES_PATH}\n"
     "alpha_release_url: https://github.com/x/y/releases/tag/alpha-v0.0.1-abc1234\n"
     "verification_evidence: https://github.com/x/y/actions/runs/1\n"
     "shell_consumed_alpha_evidence: https://github.com/x/y/actions/runs/2\n"
@@ -1366,7 +1349,7 @@ _CORRECT_BETA_BODY = (
 
 _CORRECT_STABLE_BODY = (
     f"tranche_id: {TRANCHE_ID}\n"
-    f"release_notes_path: {RELEASE_NOTES_REPO_PATH}\n"
+    f"release_notes_path: {_EXAMPLE_NOTES_PATH}\n"
     "beta_release_url: https://github.com/x/y/releases/tag/beta-v0.0.1-abc1234\n"
     "provenance_url: https://github.com/x/y/releases/download/beta-v0.0.1-abc1234/provenance.json\n"
     "verification_evidence: https://github.com/x/y/actions/runs/3\n"
@@ -1466,7 +1449,7 @@ def _run_self_tests() -> int:
         _t_release_notes_rejects_channel_field,
         _t_manifest_valid,
         _t_manifest_wrong_tranche,
-        _t_manifest_wrong_notes_path,
+        _t_manifest_missing_notes_path,
         _t_pr_body_beta_keys_present,
         _t_pr_body_beta_keys_missing_alpha_url,
         _t_pr_body_stable_keys_present,

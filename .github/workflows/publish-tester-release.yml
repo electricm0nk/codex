@@ -1023,11 +1023,15 @@ jobs:
 
       # === Channel-index preparation + push (moved from linux publish job) ===
 
-      - name: Assert channel-index gate preconditions
-        if: success() && github.event_name == 'push' && (github.ref_name == 'develop' || github.ref_name == 'test' || github.ref_name == 'main') && hashFiles('docs/release/SD-16/tranche-*/manifest.yaml') == ''
+      # The tranche manifest comes from the release pointer (its channel_manifest), never from a path in
+      # this workflow. A pointer without one, or a missing file, fails here loudly instead of silently
+      # skipping the channel-index steps (the update-index branch would never move).
+      - name: Resolve the channel manifest from the release pointer
+        id: channel_manifest
+        if: success() && github.event_name == 'push' && (github.ref_name == 'develop' || github.ref_name == 'test' || github.ref_name == 'main')
         run: |
-          echo "::error::channel-index: no tranche manifest matched docs/release/SD-16/tranche-*/manifest.yaml — the channel-index steps would be silently skipped and the update-index branch would never move. Failing loudly instead."
-          exit 1
+          set -euo pipefail
+          echo "path=$(python3 tools/release/resolve_release_notes.py --repo-root . --channel-manifest)" >> "$GITHUB_OUTPUT"
 
       - name: Emit alpha channel index
         env:
@@ -1047,7 +1051,7 @@ jobs:
             --published-at "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 
       - name: Prepare channel index payload
-        if: success() && github.event_name == 'push' && (github.ref_name == 'develop' || github.ref_name == 'test' || github.ref_name == 'main') && hashFiles('docs/release/SD-16/tranche-*/manifest.yaml') != ''
+        if: success() && github.event_name == 'push' && (github.ref_name == 'develop' || github.ref_name == 'test' || github.ref_name == 'main') && steps.channel_manifest.outputs.path != ''
         id: channel_index_prep
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -1055,6 +1059,7 @@ jobs:
           TAG: ${{ steps.resolve.outputs.release_tag }}
           MANIFEST_TAG: ${{ steps.resolve.outputs.manifest_tag }}
           GITHUB_REF_NAME: ${{ github.ref_name }}
+          CHANNEL_MANIFEST: ${{ steps.channel_manifest.outputs.path }}
         run: |
           set -euo pipefail
 
@@ -1064,14 +1069,9 @@ jobs:
           fi
 
           TRANCHE_ID=""
-          FOUND="$(find docs/release/SD-16/tranche-* -maxdepth 2 -name 'manifest.yaml' 2>/dev/null | while read -r f; do
-            PB="$(awk -F': *' '/^promotion_branch:/{gsub(/["'"'"' ]/,"",$2); print $2; exit}' "$f")"
-            if [ "${PB}" = "${GITHUB_REF_NAME}" ]; then
-              echo "$f"
-              exit 0
-            fi
-          done | head -1 || true)"
-          if [ -n "${FOUND:-}" ] && [ -f "${FOUND}" ]; then
+          FOUND="${CHANNEL_MANIFEST:-}"
+          if [ -n "${FOUND}" ] && [ -f "${FOUND}" ] \
+            && [ "$(awk -F': *' '/^promotion_branch:/{gsub(/["'"'"' ]/,"",$2); print $2; exit}' "${FOUND}")" = "${GITHUB_REF_NAME}" ]; then
             TRANCHE_ID="$(awk -F': *' '/^tranche_id:/{gsub(/["'"'"' ]/,"",$2); print $2; exit}' "${FOUND}")"
           fi
           if [ -z "${TRANCHE_ID}" ]; then
@@ -1140,7 +1140,7 @@ jobs:
           echo "channel-index: prepared channels/${CHANNEL}.json (channel=${CHANNEL}, tag=${TAG}, tranche=${TRANCHE_ID}, published_at=${PUBLISHED_AT}, mirror_url=${MIRROR_URL})"
 
       - name: Update channel index on update-index branch
-        if: success() && github.event_name == 'push' && (github.ref_name == 'develop' || github.ref_name == 'test' || github.ref_name == 'main') && hashFiles('docs/release/SD-16/tranche-*/manifest.yaml') != ''
+        if: success() && github.event_name == 'push' && (github.ref_name == 'develop' || github.ref_name == 'test' || github.ref_name == 'main') && steps.channel_manifest.outputs.path != ''
         run: |
           set -euo pipefail
 

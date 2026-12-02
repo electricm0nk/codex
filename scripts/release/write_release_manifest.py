@@ -29,11 +29,13 @@ Doctrine reminders (per the update-manifest contract's §AV rows):
   - AV-SCH-5  manifest-validator cross-check. The schema enforces
               `tranche_id == 'STC-CODEX-SD-16'`; this writer emits
               exactly that value.
-  - AV-SCH-6  release_notes_path is locked to
-              `docs/release/<SD>/release-notes.md` (relocated 2026-07-20
-              from programs/codex/requirements/<SD>/release-notes.md).
-              Writer refuses to emit a manifest whose notes path is
-              outside that prefix.
+  - Notes label (decisions.md section 20, DEF-5; AV-SCH-6 retired).
+              --release-notes-path names the notes file the caller
+              resolved from the release pointer; the writer hashes it.
+              The manifest's `release_notes_path` is a label nothing
+              reads: 0.44 and 0.45 write LEGACY_NOTES_LABEL so installed
+              0.43 apps, whose schema requires the old form, accept the
+              file. 0.46 stops writing it.
 
 Exit codes:
   0   manifest written and JSON-serialised
@@ -60,7 +62,8 @@ SCHEMA_VERSION_WITH_DEB = "1.2.0"
 SCHEMA_VERSION_WITH_NSIS = "1.3.0"
 TRANCHE_ID = "STC-CODEX-SD-16"
 ALLOWED_CHANNELS = ("alpha", "beta", "stable")
-RELEASE_NOTES_PATH_PATTERN = re.compile(r"^docs/release/[^/]+/release-notes\.md$")
+# Retire in 0.46 (DEF-5): then the writer omits the label. The package-name guard lists this string.
+LEGACY_NOTES_LABEL = "docs/release/SD-16/release-notes.md"
 SOURCE_COMMIT_PATTERN = re.compile(r"^[0-9a-f]{40}$")
 TAG_PATTERN = re.compile(r"^(alpha|beta|stable)/.+$")
 LINUX_DEB_OPTIONALS = ("linux_deb_name", "linux_deb_path", "linux_deb_url")
@@ -224,13 +227,6 @@ def _build_manifest(args: argparse.Namespace) -> dict[str, Any]:
     if not args.tag.startswith(f"{args.channel}/"):
         _fail(f"tag prefix {args.tag.split('/', 1)[0]!r} does not equal channel {args.channel!r}")
 
-    # release_notes_path pattern (AV-SCH-6).
-    if not RELEASE_NOTES_PATH_PATTERN.match(args.release_notes_path):
-        _fail(
-            f"release_notes_path {args.release_notes_path!r} does not match "
-            "^docs/release/<SD>/release-notes.md$"
-        )
-
     # source_commit pattern (40 lowercase hex).
     if not SOURCE_COMMIT_PATTERN.match(args.source_commit):
         _fail(f"source_commit must be 40 lowercase hex chars, got {args.source_commit!r}")
@@ -256,7 +252,7 @@ def _build_manifest(args: argparse.Namespace) -> dict[str, Any]:
         "tranche_id": TRANCHE_ID,
         "source_branch": args.source_branch,
         "source_commit": args.source_commit,
-        "release_notes_path": args.release_notes_path,
+        "release_notes_path": LEGACY_NOTES_LABEL,
         "release_notes_url": args.release_notes_url,
         "release_notes_hash": notes_hash,
         "linux_appimage": {

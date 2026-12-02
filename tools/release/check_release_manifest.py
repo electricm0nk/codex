@@ -99,20 +99,26 @@ def _check_notes(notes_text: str, manifest_path: Path) -> list[str]:
     return errors
 
 
-def _coherence_check(repo_root: Path, manifest: dict, manifest_path: Path) -> list[str]:
+def _coherence_check(
+    repo_root: Path, manifest: dict, manifest_path: Path, notes_rel: str | None = None
+) -> list[str]:
+    """notes_rel: the notes to check; defaults to the manifest's release_notes_path. The update-file
+    gate passes the release pointer's notes instead (that file's label is a fixed legacy string)."""
     errors: list[str] = []
     tranche_id = manifest.get("tranche_id", "")
-    notes_rel = manifest.get("release_notes_path", "")
+    if notes_rel is None:
+        notes_rel = manifest.get("release_notes_path", "")
     spec_domain = manifest.get("spec_domain_id")
 
+    # Any relative <folder>/release-notes.md inside the repo; no folder is pinned in code.
     m = re.match(
-        r"^docs/release/(?P<specdir>[^/]+)/release-notes\.md$",
+        r"^(?!/)(?!.*(?:^|/)\.\.(?:/|$))(?P<dir>(?:[^/]+/)*(?P<specdir>[^/]+))/release-notes\.md$",
         notes_rel,
     )
     if not m:
         errors.append(
             f"{manifest_path}: release_notes_path does not match required layout "
-            "(expected docs/release/<spec-dir>/release-notes.md)"
+            "(expected <folder>/release-notes.md)"
         )
         return errors
     spec_dir = m.group("specdir")
@@ -125,7 +131,7 @@ def _coherence_check(repo_root: Path, manifest: dict, manifest_path: Path) -> li
                 f"notes directory '{spec_dir}'"
             )
 
-    sd_dir_abs = repo_root / "docs" / "release" / spec_dir
+    sd_dir_abs = repo_root / m.group("dir")
     if not sd_dir_abs.is_dir():
         errors.append(
             f"{manifest_path}: spec domain directory does not exist on branch: {sd_dir_abs}"

@@ -159,19 +159,16 @@ jobs:
         id: gate
         env:
           LANE: ${{ steps.lane.outputs.lane }}
-          NOTES_FILE: docs/release/SD-16/release-notes.md
-          MANIFEST_FILE: docs/release/SD-16/tranche-manifest.json
         run: |
+          # The notes are the current tranche's, named by the release pointer (never a path here).
+          # No tranche manifest is passed: none has ever existed in the repo, so G_MANIFEST_VALID
+          # reports "not checked" as it always did.
+          NOTES_FILE="$(python3 tools/release/resolve_release_notes.py --repo-root .)" || NOTES_FILE=""
           # The checker exits non-zero when blocked; capture both the
           # stdout report and the rc without tripping set -e.
           set +e
           args=(--lane "$LANE" --pr-body-file pr_body.txt)
           args+=(--notes-file "$NOTES_FILE")
-          if [ -f "$MANIFEST_FILE" ]; then
-            args+=(--manifest-file "$MANIFEST_FILE")
-          else
-            echo "::warning::Tranche manifest not present at $MANIFEST_FILE; G_MANIFEST_VALID is not checked."
-          fi
           if [ "$LANE" = "beta" ]; then
             if [ -n "${{ steps.refs.outputs.alpha_release_url }}" ]; then
               args+=(--release-url "${{ steps.refs.outputs.alpha_release_url }}")

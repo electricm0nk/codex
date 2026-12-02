@@ -25,7 +25,10 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 GATE = REPO_ROOT / "tools" / "release" / "verify_release_consistency.py"
 
 VERSION = "0.16.141"
-NOTES_REL = "docs/release/SD-99-example/release-notes.md"
+# The notes the gate hashes are the ones the release pointer names; the manifest's label is the
+# fixed legacy string (decisions.md section 20), which names no file in these fixtures.
+NOTES_REL = "notes/example/release-notes.md"
+LEGACY_LABEL = "docs/release/SD-16/release-notes.md"
 NOTES = b"## Summary\n\nreal notes\n"
 HAVE_DPKG = shutil.which("dpkg-deb") is not None
 
@@ -72,6 +75,8 @@ def _make(*, app_version=VERSION, tauri_version=VERSION, deb_version=VERSION, no
     notes = root / NOTES_REL
     notes.parent.mkdir(parents=True)
     notes.write_bytes(NOTES)
+    (root / "docs/release").mkdir(parents=True)
+    (root / "docs/release/current-release.json").write_text(json.dumps({"tranche": 16, "notes_path": NOTES_REL}))
     staging = root / "release-staging"
     staging.mkdir()
     deb = staging / f"Codex_{VERSION}_amd64.deb"
@@ -80,7 +85,7 @@ def _make(*, app_version=VERSION, tauri_version=VERSION, deb_version=VERSION, no
     appimage.write_bytes(b"appimage")
     manifest = {
         "version": VERSION,
-        "release_notes_path": NOTES_REL,
+        "release_notes_path": LEGACY_LABEL,
         "release_notes_hash": notes_hash or _sha(NOTES),
         "release_notes_url": "REPLACED",
         "linux_appimage": {"name": appimage_name or appimage.name, "sha256": appimage_sha or _sha(b"appimage"), "size_bytes": 8, "url": "u"},

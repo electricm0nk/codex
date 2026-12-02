@@ -295,6 +295,23 @@ class WholeRepo(unittest.TestCase):
         proc = self.ratchet("src/added.rs", "// @N@ and @p@x/y.json\nfn plain() {}\n")
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
 
+    def test_a_legacy_wire_value_is_listed_with_its_retirement_not_counted(self):
+        # decisions.md section 20: the update file keeps one old-form notes label until 0.46.
+        (legacy, retire), = guard.LEGACY_WIRE_VALUES.items()
+        self.assertEqual(retire, "retire in 0.46")
+        before = guard.summarize(guard.scan_repo(self.root))
+        p = self.root / "scripts" / "label.py"
+        p.write_text(f"LABEL = '{legacy}'\nOTHER = '{fill('@p@x/release-notes.md')}'\n")
+        git(self.root, "add", ".")
+        hits = guard.scan_repo(self.root)
+        after = guard.summarize(hits)
+        self.assertEqual(after["by_class"][PR], before["by_class"][PR] + 1)  # OTHER only
+        self.assertEqual(after["legacy_wire_values"],
+                         [{"value": legacy, "retire": retire, "hits": ["scripts/label.py:1"]}])
+        proc = subprocess.run([sys.executable, str(HERE.parent / "package_name_guard.py"),
+                               "--root", str(self.root)], capture_output=True, text=True)
+        self.assertIn(f"{legacy}  retire in 0.46  (1: scripts/label.py:1)", proc.stdout)
+
     def test_ratchet_passes_when_a_count_falls(self):
         proc = self.ratchet("scripts/read.py", None)
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
