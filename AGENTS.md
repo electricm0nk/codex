@@ -177,6 +177,10 @@ largest incident class of that tranche — 10 of 34 — and nothing caught any o
 - **Delete your `CARGO_TARGET_DIR` when you finish, and check disk before a full sweep.** A full sweep
   needs ~24 G. Never place one under `/tmp`. `ld terminated with signal 7 [Bus error]` and "couldn't
   create a temp dir" are disk exhaustion wearing a compiler bug's clothes.
+  **The one exception:** the release check's own tree and build folder (`.worktrees/release-check`,
+  `$HOME/cargo-target/release-check`), made and used only by `scripts/verify.sh --release`, are kept so
+  the next release check starts warm. No agent points `CARGO_TARGET_DIR` at it, writes in that tree, or
+  prunes either. `verify.sh` refuses any build folder last used by another source tree.
 - **A verification stage red for more than one run is a blocker, not a background condition.** Before
   excusing a failure as environmental, attribute **every** `test result: FAILED` line back to its
   `Running` line and name each suite. "The N known environmental failures" is a bucket, not an

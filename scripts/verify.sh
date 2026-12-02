@@ -45,6 +45,16 @@
 #   scripts/verify.sh --list           # list stages and which set they're in
 #   scripts/verify.sh --show-actuals   # also print measured numbers in baseline format
 #   scripts/verify.sh -j 4             # cargo build parallelism (default 2)
+#   scripts/verify.sh --release        # the release check: full gate at this tree's commit, run in
+#                                      # the one permanent release tree and build folder (warm)
+#
+# BUILD FOLDER GUARD
+# ------------------
+# A run with CARGO_TARGET_DIR set writes this tree's path to `$CARGO_TARGET_DIR/.source-tree` and
+# refuses (exit 2) a folder last used by another tree: cargo would serve that tree's artifacts.
+# `--release` checks out the caller's committed HEAD in `.worktrees/release-check` beside the main
+# checkout (VERIFY_RELEASE_TREE) and builds in `$HOME/cargo-target/release-check`
+# (VERIFY_RELEASE_TARGET_DIR), the one folder AGENTS.md lets outlive its run.
 #
 # RETROSPECTIVE EVENT
 # -------------------
@@ -101,6 +111,8 @@ JOBS=2
 MODE=full
 SHOW_ACTUALS=0
 ONLY_STAGES=()
+RELEASE=0
+ARGS=("$@")
 
 # Stage sets. `quick` is everything that does not build the ~490-binary root
 # sweep or run clippy over the whole tree — on a 4-core box those two dominate.
@@ -120,6 +132,7 @@ while [[ $# -gt 0 ]]; do
     case "$1" in
         --quick)        MODE=quick ;;
         --full)         MODE=full ;;
+        --release)      RELEASE=1 ;;
         --show-actuals) SHOW_ACTUALS=1 ;;
         --only)
             [[ $# -ge 2 ]] || { printf 'verify.sh: --only needs a stage name\n' >&2; exit 2; }
@@ -154,6 +167,45 @@ elif [[ "$MODE" == quick ]]; then
     SELECTED=("${QUICK_STAGES[@]}")
 else
     SELECTED=("${ALL_STAGES[@]}")
+fi
+
+# ---------------------------------------------------------------------------
+# Release check and build folder guard (see BUILD FOLDER GUARD above)
+# ---------------------------------------------------------------------------
+
+refuse() { printf 'verify.sh: %s\n' "$1" >&2; exit 2; }
+HERE=$(cd -- "$REPO_ROOT" && pwd -P)
+
+if (( RELEASE )); then
+    main_checkout=$(dirname -- "$(git -C "$REPO_ROOT" rev-parse --path-format=absolute --git-common-dir)")
+    RELEASE_TREE=${VERIFY_RELEASE_TREE:-$main_checkout/.worktrees/release-check}
+    export CARGO_TARGET_DIR=${VERIFY_RELEASE_TARGET_DIR:-$HOME/cargo-target/release-check}
+    mkdir -p "$CARGO_TARGET_DIR"
+    exec 9>"$CARGO_TARGET_DIR/.release-check.lock"
+    flock -n 9 || refuse "another release check holds $CARGO_TARGET_DIR; wait for it"
+    if [[ "$HERE" != "$(cd -- "$RELEASE_TREE" 2>/dev/null && pwd -P)" ]]; then
+        [[ -z "$(git -C "$REPO_ROOT" status --porcelain)" ]] \
+            || refuse "the release check runs a commit; $REPO_ROOT has uncommitted changes"
+        sha=$(git -C "$REPO_ROOT" rev-parse HEAD)
+        if [[ -d "$RELEASE_TREE" ]]; then
+            [[ -z "$(git -C "$RELEASE_TREE" status --porcelain)" ]] \
+                || refuse "the release tree $RELEASE_TREE has uncommitted changes; nothing but the release check writes there"
+            git -C "$RELEASE_TREE" checkout -q --detach "$sha" || refuse "could not check out $sha in $RELEASE_TREE"
+        else
+            git -C "$REPO_ROOT" worktree add -q --detach "$RELEASE_TREE" "$sha" \
+                || refuse "could not create the release tree $RELEASE_TREE"
+        fi
+        # fd 9 (the lock) stays open across exec; the commit's own verify.sh runs the check.
+        exec bash "$RELEASE_TREE/scripts/verify.sh" "${ARGS[@]}"
+    fi
+fi
+
+if [[ -n "${CARGO_TARGET_DIR:-}" ]]; then
+    stamp="$CARGO_TARGET_DIR/.source-tree"
+    if [[ -f "$stamp" && "$(<"$stamp")" != "$HERE" ]]; then
+        refuse "build folder $CARGO_TARGET_DIR was last used by $(<"$stamp"), not $HERE; give this tree its own CARGO_TARGET_DIR (or delete the folder)"
+    fi
+    mkdir -p "$CARGO_TARGET_DIR" && printf '%s\n' "$HERE" >"$stamp"
 fi
 
 # ---------------------------------------------------------------------------
