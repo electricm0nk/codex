@@ -45,7 +45,7 @@ DELETE) · `evidence` · `tier` (default, slow) · `run cost` (seconds, with the
 
 | Figure | Baseline | Command |
 |---|---|---|
-| SD-named files in `tests/` folders | 309 of 689 | `git ls-files \| awk '/(^\|\/)tests?\// && /\.(rs\|py\|ts\|tsx\|mjs)$/' \| awk -F/ 'tolower($NF) ~ /(^\|[_-])sd[0-9]+/' \| awk 'END{print NR}'` |
+| SD-named files in `tests/` folders | 309 of 689 | `git ls-files \| awk '!/^archived-tests\// && /(^\|\/)tests?\// && /\.(rs\|py\|ts\|tsx\|mjs)$/' \| awk -F/ 'tolower($NF) ~ /(^\|[_-])sd[0-9]+/' \| awk 'END{print NR}'` (E3.4 correction: `!/^archived-tests\//` added — the 4 archived files keep their names by `decisions.md §16`; before E3.3 the folder did not exist, so the baseline is unchanged) |
 | SD-named source files outside `tests/` folders | 11 | `git ls-files \| awk '!/(^\|\/)tests?\// && /\.(rs\|py\|ts\|tsx\|mjs)$/' \| awk -F/ 'tolower($NF) ~ /(^\|[_-])sd[0-9]+/' \| awk 'END{print NR}'` |
 | Rust functions with `sd<n>_` in the name | 19 | `git grep -h -i -E '^\s*(pub )?(async )?fn [a-z0-9_]*sd[0-9]+_' -- '*.rs' \| awk 'END{print NR}'` |
 | Non-doc files holding `sd<n>_` or `sd<n>-` | 1,053 | `git grep -l -i -E 'sd[0-9]+[_-]' -- ':!docs' ':!*.md' \| awk 'END{print NR}'` |

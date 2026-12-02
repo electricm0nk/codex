@@ -45,7 +45,7 @@ The three sources, and the two suite-level counts that pin them
    the "explicit, enumerated list, not a guess" §5's review finding 8
    calls for. Measured by:
 
-       find tests -maxdepth 1 -name '*.rs' -print0 \\
+       find tests -mindepth 1 -maxdepth 2 -name '*.rs' -not -path 'tests/class_level_progression_*' -print0 \\
          | xargs -0 grep -l 'fn multiclass_.*_is_not_promoted_by_this_slice'
 
    13 files today (4 sd13_*, 1 v06_*, 8 sd18_*), each carrying exactly one
@@ -358,12 +358,12 @@ def rows_from_sd13_progression_bespoke(covered_fn_names: set[str]) -> list[dict]
 
 
 def measured_hand_written_top_level_files() -> list[Path]:
-    """`find tests -maxdepth 1 -name '*.rs' | xargs grep -l 'fn
+    """`find tests -mindepth 1 -maxdepth 2 -name '*.rs' -not -path 'tests/class_level_progression_*' | xargs grep -l 'fn
     multiclass_.*_is_not_promoted_by_this_slice'` -- run for real (not
     re-derived) so this list can never silently drift from what the
     committed sync test also greps for."""
     find = subprocess.run(
-        ["find", "tests", "-maxdepth", "1", "-name", "*.rs", "-print0"],
+        ["find", "tests", "-mindepth", "1", "-maxdepth", "2", "-name", "*.rs", "-not", "-path", "tests/class_level_progression_*", "-print0"],
         cwd=REPO_ROOT,
         capture_output=True,
         check=True,
@@ -449,7 +449,7 @@ def render(rows: list[dict]) -> str:
         "denominator_commands": [
             "cargo test --locked --test class_level_progression_11_to_20 -- --list | grep -c multiclass",
             "cargo test --locked --test class_level_progression_2_to_10 -- --list | grep -c multiclass",
-            "find tests -maxdepth 1 -name '*.rs' -print0 | xargs -0 grep -l "
+            "find tests -mindepth 1 -maxdepth 2 -name '*.rs' -not -path 'tests/class_level_progression_*' -print0 | xargs -0 grep -l "
             "'fn multiclass_.*_is_not_promoted_by_this_slice' | wc -l",
         ],
         "row_count": len(rows),

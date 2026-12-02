@@ -3585,7 +3585,7 @@ mod tests {
     /// ```text
     /// git grep -ohE 'multiclass_[a-z0-9_]+_is_not_promoted_by_this_slice' -- tests/class_level_progression_11_to_20/ | sort -u | wc -l
     /// git grep -ohE 'multiclass_[a-z0-9_]+_is_not_promoted_by_this_slice' -- tests/class_level_progression_2_to_10/ | sort -u | wc -l
-    /// find tests -maxdepth 1 -name '*.rs' -print0 | xargs -0 grep -l 'fn multiclass_.*_is_not_promoted_by_this_slice' | wc -l
+    /// find tests -mindepth 1 -maxdepth 2 -name '*.rs' -not -path 'tests/class_level_progression_*' -print0 | xargs -0 grep -l 'fn multiclass_.*_is_not_promoted_by_this_slice' | wc -l
     /// ```
     ///
     /// Measured 2026-09-21: 88 + 84 + 13 = 185 -- `BASELINE_CENSUS_MIX_COMPUTED`'s
@@ -3630,13 +3630,13 @@ mod tests {
             unique.len()
         };
 
-        let sd18_widening_count = unique_identifier_count("tests/class_level_progression_11_to_20/");
-        let sd13_progression_count = unique_identifier_count("tests/class_level_progression_2_to_10/");
+        let upper_levels_count = unique_identifier_count("tests/class_level_progression_11_to_20/");
+        let lower_levels_count = unique_identifier_count("tests/class_level_progression_2_to_10/");
 
         let find_output = Command::new("bash")
             .arg("-c")
             .arg(
-                "find tests -maxdepth 1 -name '*.rs' -print0 \
+                "find tests -mindepth 1 -maxdepth 2 -name '*.rs' -not -path 'tests/class_level_progression_*' -print0 \
                  | xargs -0 grep -l 'fn multiclass_.*_is_not_promoted_by_this_slice' \
                  | wc -l",
             )
@@ -3653,14 +3653,14 @@ mod tests {
             .parse()
             .unwrap_or_else(|e| panic!("hand-written top-level file count was not a number: {e}"));
 
-        let measured = sd18_widening_count + sd13_progression_count + top_level_count;
+        let measured = upper_levels_count + lower_levels_count + top_level_count;
 
         let panel = load_mix_panel().expect("committed mix panel must load and parse cleanly");
         assert_eq!(
             panel.len(),
             measured,
             "mix panel has {} rows but the measured multiclass negative-control test count is \
-             {sd18_widening_count} (class_level_progression_11_to_20) + {sd13_progression_count} (class_level_progression_2_to_10) \
+             {upper_levels_count} (class_level_progression_11_to_20) + {lower_levels_count} (class_level_progression_2_to_10) \
              + {top_level_count} (hand-written top-level files) = {measured} -- re-run \
              `python3 scripts/extract_multiclass_census_panel.py` and commit the result",
             panel.len()

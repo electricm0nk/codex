@@ -4,1270 +4,10 @@
   "denominator_commands": [
     "cargo test --locked --test class_level_progression_11_to_20 -- --list | grep -c multiclass",
     "cargo test --locked --test class_level_progression_2_to_10 -- --list | grep -c multiclass",
-    "find tests -maxdepth 1 -name '*.rs' -print0 | xargs -0 grep -l 'fn multiclass_.*_is_not_promoted_by_this_slice' | wc -l"
+    "find tests -mindepth 1 -maxdepth 2 -name '*.rs' -not -path 'tests/class_level_progression_*' -print0 | xargs -0 grep -l 'fn multiclass_.*_is_not_promoted_by_this_slice' | wc -l"
   ],
   "row_count": 185,
   "rows": [
-    {
-      "key": "class_level_progression_2_to_10::multiclass_barbarian_level10_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/barbarian_level10.rs",
-      "test_fn": "multiclass_barbarian_level10_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "barbarian",
-          10
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_barbarian_level2_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/barbarian_level2.rs",
-      "test_fn": "multiclass_barbarian_level2_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "barbarian",
-          2
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_barbarian_level3_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/barbarian_level3.rs",
-      "test_fn": "multiclass_barbarian_level3_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "barbarian",
-          3
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_barbarian_level4_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/barbarian_level4.rs",
-      "test_fn": "multiclass_barbarian_level4_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "barbarian",
-          4
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_barbarian_level5_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/barbarian_level5.rs",
-      "test_fn": "multiclass_barbarian_level5_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "barbarian",
-          5
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_barbarian_level6_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/barbarian_level6.rs",
-      "test_fn": "multiclass_barbarian_level6_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "barbarian",
-          6
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_barbarian_level7_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/barbarian_level7.rs",
-      "test_fn": "multiclass_barbarian_level7_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "barbarian",
-          7
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_barbarian_level8_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/barbarian_level8.rs",
-      "test_fn": "multiclass_barbarian_level8_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "barbarian",
-          8
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_barbarian_level9_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/barbarian_level9.rs",
-      "test_fn": "multiclass_barbarian_level9_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "barbarian",
-          9
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_bard_level10_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/bard_level10.rs",
-      "test_fn": "multiclass_bard_level10_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "bard",
-          10
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_bard_level2_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/bard_level2.rs",
-      "test_fn": "multiclass_bard_level2_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "bard",
-          2
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_bard_level3_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/bard_level3.rs",
-      "test_fn": "multiclass_bard_level3_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "bard",
-          3
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_bard_level4_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/bard_level4.rs",
-      "test_fn": "multiclass_bard_level4_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "bard",
-          4
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_bard_level5_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/bard_level5.rs",
-      "test_fn": "multiclass_bard_level5_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "bard",
-          5
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_bard_level6_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/bard_level6.rs",
-      "test_fn": "multiclass_bard_level6_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "bard",
-          6
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_bard_level7_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/bard_level7.rs",
-      "test_fn": "multiclass_bard_level7_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "bard",
-          7
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_bard_level8_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/bard_level8.rs",
-      "test_fn": "multiclass_bard_level8_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "bard",
-          8
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_bard_level9_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/bard_level9.rs",
-      "test_fn": "multiclass_bard_level9_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "bard",
-          9
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_cleric_level10_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/cleric_level10.rs",
-      "test_fn": "multiclass_cleric_level10_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "cleric",
-          10
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_cleric_level2_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/cleric_level2.rs",
-      "test_fn": "multiclass_cleric_level2_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "cleric",
-          2
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_cleric_level3_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/cleric_level3.rs",
-      "test_fn": "multiclass_cleric_level3_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "cleric",
-          3
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_cleric_level4_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/cleric_level4.rs",
-      "test_fn": "multiclass_cleric_level4_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "cleric",
-          4
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_cleric_level5_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/cleric_level5.rs",
-      "test_fn": "multiclass_cleric_level5_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "cleric",
-          5
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_cleric_level6_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/cleric_level6.rs",
-      "test_fn": "multiclass_cleric_level6_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "cleric",
-          6
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_cleric_level7_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/cleric_level7.rs",
-      "test_fn": "multiclass_cleric_level7_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "cleric",
-          7
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_cleric_level8_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/cleric_level8.rs",
-      "test_fn": "multiclass_cleric_level8_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "cleric",
-          8
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_cleric_level9_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/cleric_level9.rs",
-      "test_fn": "multiclass_cleric_level9_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "cleric",
-          9
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_druid_level10_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/druid_level10.rs",
-      "test_fn": "multiclass_druid_level10_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "druid",
-          10
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_druid_level2_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/druid_level2.rs",
-      "test_fn": "multiclass_druid_level2_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "druid",
-          2
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_druid_level3_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/druid_level3.rs",
-      "test_fn": "multiclass_druid_level3_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "druid",
-          3
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_druid_level4_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/druid_level4.rs",
-      "test_fn": "multiclass_druid_level4_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "druid",
-          4
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_druid_level5_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/druid_level5.rs",
-      "test_fn": "multiclass_druid_level5_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "druid",
-          5
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_druid_level6_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/druid_level6.rs",
-      "test_fn": "multiclass_druid_level6_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "druid",
-          6
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_druid_level7_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/druid_level7.rs",
-      "test_fn": "multiclass_druid_level7_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "druid",
-          7
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_druid_level8_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/druid_level8.rs",
-      "test_fn": "multiclass_druid_level8_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "druid",
-          8
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_druid_level9_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/druid_level9.rs",
-      "test_fn": "multiclass_druid_level9_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "druid",
-          9
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_monk_level10_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/monk_level10.rs",
-      "test_fn": "multiclass_monk_level10_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "monk",
-          10
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_monk_level2_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/monk_level2.rs",
-      "test_fn": "multiclass_monk_level2_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "monk",
-          2
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_monk_level3_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/monk_level3.rs",
-      "test_fn": "multiclass_monk_level3_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "monk",
-          3
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_monk_level4_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/monk_level4.rs",
-      "test_fn": "multiclass_monk_level4_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "monk",
-          4
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_monk_level5_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/monk_level5.rs",
-      "test_fn": "multiclass_monk_level5_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "monk",
-          5
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_monk_level6_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/monk_level6.rs",
-      "test_fn": "multiclass_monk_level6_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "monk",
-          6
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_monk_level7_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/monk_level7.rs",
-      "test_fn": "multiclass_monk_level7_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "monk",
-          7
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_monk_level8_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/monk_level8.rs",
-      "test_fn": "multiclass_monk_level8_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "monk",
-          8
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_monk_level9_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/monk_level9.rs",
-      "test_fn": "multiclass_monk_level9_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "monk",
-          9
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_paladin_level10_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/paladin_level10.rs",
-      "test_fn": "multiclass_paladin_level10_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "paladin",
-          10
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_paladin_level8_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/paladin_level8.rs",
-      "test_fn": "multiclass_paladin_level8_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "paladin",
-          8
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_paladin_level9_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/paladin_level9.rs",
-      "test_fn": "multiclass_paladin_level9_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "paladin",
-          9
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_ranger_level10_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/ranger_level10.rs",
-      "test_fn": "multiclass_ranger_level10_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "ranger",
-          10
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_ranger_level2_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/ranger_level2.rs",
-      "test_fn": "multiclass_ranger_level2_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "ranger",
-          2
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_ranger_level3_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/ranger_level3.rs",
-      "test_fn": "multiclass_ranger_level3_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "ranger",
-          3
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_ranger_level4_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/ranger_level4.rs",
-      "test_fn": "multiclass_ranger_level4_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "ranger",
-          4
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_ranger_level5_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/ranger_level5.rs",
-      "test_fn": "multiclass_ranger_level5_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "ranger",
-          5
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_ranger_level6_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/ranger_level6.rs",
-      "test_fn": "multiclass_ranger_level6_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "ranger",
-          6
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_ranger_level7_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/ranger_level7.rs",
-      "test_fn": "multiclass_ranger_level7_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "ranger",
-          7
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_ranger_level8_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/ranger_level8.rs",
-      "test_fn": "multiclass_ranger_level8_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "ranger",
-          8
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_ranger_level9_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/ranger_level9.rs",
-      "test_fn": "multiclass_ranger_level9_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "ranger",
-          9
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_rogue_level10_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/rogue_level10.rs",
-      "test_fn": "multiclass_rogue_level10_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "rogue",
-          10
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_rogue_level2_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/rogue_level2.rs",
-      "test_fn": "multiclass_rogue_level2_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "rogue",
-          2
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_rogue_level3_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/rogue_level3.rs",
-      "test_fn": "multiclass_rogue_level3_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "rogue",
-          3
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_rogue_level4_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/rogue_level4.rs",
-      "test_fn": "multiclass_rogue_level4_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "rogue",
-          4
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_rogue_level5_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/rogue_level5.rs",
-      "test_fn": "multiclass_rogue_level5_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "rogue",
-          5
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_rogue_level6_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/rogue_level6.rs",
-      "test_fn": "multiclass_rogue_level6_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "rogue",
-          6
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_rogue_level7_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/rogue_level7.rs",
-      "test_fn": "multiclass_rogue_level7_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "rogue",
-          7
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_rogue_level8_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/rogue_level8.rs",
-      "test_fn": "multiclass_rogue_level8_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "rogue",
-          8
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_rogue_level9_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/rogue_level9.rs",
-      "test_fn": "multiclass_rogue_level9_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "rogue",
-          9
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_sorcerer_level10_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/sorcerer_level10.rs",
-      "test_fn": "multiclass_sorcerer_level10_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "sorcerer",
-          10
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_sorcerer_level2_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/sorcerer_level2.rs",
-      "test_fn": "multiclass_sorcerer_level2_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "sorcerer",
-          2
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_sorcerer_level3_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/sorcerer_level3.rs",
-      "test_fn": "multiclass_sorcerer_level3_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "sorcerer",
-          3
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_sorcerer_level4_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/sorcerer_level4.rs",
-      "test_fn": "multiclass_sorcerer_level4_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "sorcerer",
-          4
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_sorcerer_level5_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/sorcerer_level5.rs",
-      "test_fn": "multiclass_sorcerer_level5_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "sorcerer",
-          5
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_sorcerer_level6_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/sorcerer_level6.rs",
-      "test_fn": "multiclass_sorcerer_level6_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "sorcerer",
-          6
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_sorcerer_level7_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/sorcerer_level7.rs",
-      "test_fn": "multiclass_sorcerer_level7_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "sorcerer",
-          7
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_sorcerer_level8_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/sorcerer_level8.rs",
-      "test_fn": "multiclass_sorcerer_level8_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "sorcerer",
-          8
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_sorcerer_level9_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/sorcerer_level9.rs",
-      "test_fn": "multiclass_sorcerer_level9_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "sorcerer",
-          9
-        ],
-        [
-          "fighter",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_wizard_level10_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/wizard_level10.rs",
-      "test_fn": "multiclass_wizard_level10_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "wizard",
-          10
-        ],
-        [
-          "rogue",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_wizard_level2_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/wizard_level2.rs",
-      "test_fn": "multiclass_wizard_level2_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "wizard",
-          2
-        ],
-        [
-          "rogue",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_wizard_level3_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/wizard_level3.rs",
-      "test_fn": "multiclass_wizard_level3_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "wizard",
-          3
-        ],
-        [
-          "rogue",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_wizard_level4_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/wizard_level4.rs",
-      "test_fn": "multiclass_wizard_level4_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "wizard",
-          4
-        ],
-        [
-          "rogue",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_wizard_level5_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/wizard_level5.rs",
-      "test_fn": "multiclass_wizard_level5_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "wizard",
-          5
-        ],
-        [
-          "rogue",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_wizard_level6_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/wizard_level6.rs",
-      "test_fn": "multiclass_wizard_level6_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "wizard",
-          6
-        ],
-        [
-          "rogue",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_wizard_level7_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/wizard_level7.rs",
-      "test_fn": "multiclass_wizard_level7_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "wizard",
-          7
-        ],
-        [
-          "rogue",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_wizard_level8_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/wizard_level8.rs",
-      "test_fn": "multiclass_wizard_level8_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "wizard",
-          8
-        ],
-        [
-          "rogue",
-          1
-        ]
-      ]
-    },
-    {
-      "key": "class_level_progression_2_to_10::multiclass_wizard_level9_is_not_promoted_by_this_slice",
-      "source_file": "tests/class_level_progression_2_to_10/wizard_level9.rs",
-      "test_fn": "multiclass_wizard_level9_is_not_promoted_by_this_slice",
-      "classes": [
-        [
-          "wizard",
-          9
-        ],
-        [
-          "rogue",
-          1
-        ]
-      ]
-    },
     {
       "key": "class_level_progression_11_to_20::multiclass_barbarian_level12_is_not_promoted_by_this_slice",
       "source_file": "tests/class_level_progression_11_to_20/barbarian_level12.rs",
@@ -2581,6 +1321,1266 @@
         [
           "wizard",
           20
+        ],
+        [
+          "rogue",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_barbarian_level10_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/barbarian_level10.rs",
+      "test_fn": "multiclass_barbarian_level10_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "barbarian",
+          10
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_barbarian_level2_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/barbarian_level2.rs",
+      "test_fn": "multiclass_barbarian_level2_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "barbarian",
+          2
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_barbarian_level3_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/barbarian_level3.rs",
+      "test_fn": "multiclass_barbarian_level3_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "barbarian",
+          3
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_barbarian_level4_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/barbarian_level4.rs",
+      "test_fn": "multiclass_barbarian_level4_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "barbarian",
+          4
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_barbarian_level5_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/barbarian_level5.rs",
+      "test_fn": "multiclass_barbarian_level5_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "barbarian",
+          5
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_barbarian_level6_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/barbarian_level6.rs",
+      "test_fn": "multiclass_barbarian_level6_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "barbarian",
+          6
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_barbarian_level7_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/barbarian_level7.rs",
+      "test_fn": "multiclass_barbarian_level7_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "barbarian",
+          7
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_barbarian_level8_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/barbarian_level8.rs",
+      "test_fn": "multiclass_barbarian_level8_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "barbarian",
+          8
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_barbarian_level9_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/barbarian_level9.rs",
+      "test_fn": "multiclass_barbarian_level9_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "barbarian",
+          9
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_bard_level10_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/bard_level10.rs",
+      "test_fn": "multiclass_bard_level10_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "bard",
+          10
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_bard_level2_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/bard_level2.rs",
+      "test_fn": "multiclass_bard_level2_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "bard",
+          2
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_bard_level3_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/bard_level3.rs",
+      "test_fn": "multiclass_bard_level3_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "bard",
+          3
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_bard_level4_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/bard_level4.rs",
+      "test_fn": "multiclass_bard_level4_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "bard",
+          4
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_bard_level5_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/bard_level5.rs",
+      "test_fn": "multiclass_bard_level5_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "bard",
+          5
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_bard_level6_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/bard_level6.rs",
+      "test_fn": "multiclass_bard_level6_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "bard",
+          6
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_bard_level7_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/bard_level7.rs",
+      "test_fn": "multiclass_bard_level7_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "bard",
+          7
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_bard_level8_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/bard_level8.rs",
+      "test_fn": "multiclass_bard_level8_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "bard",
+          8
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_bard_level9_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/bard_level9.rs",
+      "test_fn": "multiclass_bard_level9_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "bard",
+          9
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_cleric_level10_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/cleric_level10.rs",
+      "test_fn": "multiclass_cleric_level10_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "cleric",
+          10
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_cleric_level2_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/cleric_level2.rs",
+      "test_fn": "multiclass_cleric_level2_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "cleric",
+          2
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_cleric_level3_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/cleric_level3.rs",
+      "test_fn": "multiclass_cleric_level3_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "cleric",
+          3
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_cleric_level4_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/cleric_level4.rs",
+      "test_fn": "multiclass_cleric_level4_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "cleric",
+          4
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_cleric_level5_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/cleric_level5.rs",
+      "test_fn": "multiclass_cleric_level5_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "cleric",
+          5
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_cleric_level6_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/cleric_level6.rs",
+      "test_fn": "multiclass_cleric_level6_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "cleric",
+          6
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_cleric_level7_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/cleric_level7.rs",
+      "test_fn": "multiclass_cleric_level7_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "cleric",
+          7
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_cleric_level8_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/cleric_level8.rs",
+      "test_fn": "multiclass_cleric_level8_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "cleric",
+          8
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_cleric_level9_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/cleric_level9.rs",
+      "test_fn": "multiclass_cleric_level9_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "cleric",
+          9
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_druid_level10_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/druid_level10.rs",
+      "test_fn": "multiclass_druid_level10_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "druid",
+          10
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_druid_level2_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/druid_level2.rs",
+      "test_fn": "multiclass_druid_level2_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "druid",
+          2
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_druid_level3_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/druid_level3.rs",
+      "test_fn": "multiclass_druid_level3_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "druid",
+          3
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_druid_level4_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/druid_level4.rs",
+      "test_fn": "multiclass_druid_level4_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "druid",
+          4
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_druid_level5_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/druid_level5.rs",
+      "test_fn": "multiclass_druid_level5_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "druid",
+          5
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_druid_level6_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/druid_level6.rs",
+      "test_fn": "multiclass_druid_level6_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "druid",
+          6
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_druid_level7_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/druid_level7.rs",
+      "test_fn": "multiclass_druid_level7_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "druid",
+          7
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_druid_level8_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/druid_level8.rs",
+      "test_fn": "multiclass_druid_level8_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "druid",
+          8
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_druid_level9_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/druid_level9.rs",
+      "test_fn": "multiclass_druid_level9_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "druid",
+          9
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_monk_level10_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/monk_level10.rs",
+      "test_fn": "multiclass_monk_level10_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "monk",
+          10
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_monk_level2_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/monk_level2.rs",
+      "test_fn": "multiclass_monk_level2_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "monk",
+          2
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_monk_level3_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/monk_level3.rs",
+      "test_fn": "multiclass_monk_level3_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "monk",
+          3
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_monk_level4_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/monk_level4.rs",
+      "test_fn": "multiclass_monk_level4_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "monk",
+          4
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_monk_level5_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/monk_level5.rs",
+      "test_fn": "multiclass_monk_level5_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "monk",
+          5
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_monk_level6_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/monk_level6.rs",
+      "test_fn": "multiclass_monk_level6_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "monk",
+          6
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_monk_level7_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/monk_level7.rs",
+      "test_fn": "multiclass_monk_level7_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "monk",
+          7
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_monk_level8_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/monk_level8.rs",
+      "test_fn": "multiclass_monk_level8_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "monk",
+          8
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_monk_level9_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/monk_level9.rs",
+      "test_fn": "multiclass_monk_level9_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "monk",
+          9
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_paladin_level10_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/paladin_level10.rs",
+      "test_fn": "multiclass_paladin_level10_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "paladin",
+          10
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_paladin_level8_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/paladin_level8.rs",
+      "test_fn": "multiclass_paladin_level8_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "paladin",
+          8
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_paladin_level9_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/paladin_level9.rs",
+      "test_fn": "multiclass_paladin_level9_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "paladin",
+          9
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_ranger_level10_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/ranger_level10.rs",
+      "test_fn": "multiclass_ranger_level10_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "ranger",
+          10
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_ranger_level2_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/ranger_level2.rs",
+      "test_fn": "multiclass_ranger_level2_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "ranger",
+          2
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_ranger_level3_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/ranger_level3.rs",
+      "test_fn": "multiclass_ranger_level3_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "ranger",
+          3
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_ranger_level4_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/ranger_level4.rs",
+      "test_fn": "multiclass_ranger_level4_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "ranger",
+          4
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_ranger_level5_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/ranger_level5.rs",
+      "test_fn": "multiclass_ranger_level5_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "ranger",
+          5
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_ranger_level6_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/ranger_level6.rs",
+      "test_fn": "multiclass_ranger_level6_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "ranger",
+          6
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_ranger_level7_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/ranger_level7.rs",
+      "test_fn": "multiclass_ranger_level7_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "ranger",
+          7
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_ranger_level8_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/ranger_level8.rs",
+      "test_fn": "multiclass_ranger_level8_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "ranger",
+          8
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_ranger_level9_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/ranger_level9.rs",
+      "test_fn": "multiclass_ranger_level9_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "ranger",
+          9
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_rogue_level10_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/rogue_level10.rs",
+      "test_fn": "multiclass_rogue_level10_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "rogue",
+          10
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_rogue_level2_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/rogue_level2.rs",
+      "test_fn": "multiclass_rogue_level2_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "rogue",
+          2
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_rogue_level3_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/rogue_level3.rs",
+      "test_fn": "multiclass_rogue_level3_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "rogue",
+          3
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_rogue_level4_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/rogue_level4.rs",
+      "test_fn": "multiclass_rogue_level4_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "rogue",
+          4
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_rogue_level5_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/rogue_level5.rs",
+      "test_fn": "multiclass_rogue_level5_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "rogue",
+          5
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_rogue_level6_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/rogue_level6.rs",
+      "test_fn": "multiclass_rogue_level6_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "rogue",
+          6
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_rogue_level7_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/rogue_level7.rs",
+      "test_fn": "multiclass_rogue_level7_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "rogue",
+          7
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_rogue_level8_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/rogue_level8.rs",
+      "test_fn": "multiclass_rogue_level8_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "rogue",
+          8
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_rogue_level9_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/rogue_level9.rs",
+      "test_fn": "multiclass_rogue_level9_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "rogue",
+          9
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_sorcerer_level10_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/sorcerer_level10.rs",
+      "test_fn": "multiclass_sorcerer_level10_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "sorcerer",
+          10
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_sorcerer_level2_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/sorcerer_level2.rs",
+      "test_fn": "multiclass_sorcerer_level2_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "sorcerer",
+          2
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_sorcerer_level3_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/sorcerer_level3.rs",
+      "test_fn": "multiclass_sorcerer_level3_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "sorcerer",
+          3
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_sorcerer_level4_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/sorcerer_level4.rs",
+      "test_fn": "multiclass_sorcerer_level4_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "sorcerer",
+          4
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_sorcerer_level5_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/sorcerer_level5.rs",
+      "test_fn": "multiclass_sorcerer_level5_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "sorcerer",
+          5
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_sorcerer_level6_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/sorcerer_level6.rs",
+      "test_fn": "multiclass_sorcerer_level6_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "sorcerer",
+          6
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_sorcerer_level7_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/sorcerer_level7.rs",
+      "test_fn": "multiclass_sorcerer_level7_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "sorcerer",
+          7
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_sorcerer_level8_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/sorcerer_level8.rs",
+      "test_fn": "multiclass_sorcerer_level8_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "sorcerer",
+          8
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_sorcerer_level9_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/sorcerer_level9.rs",
+      "test_fn": "multiclass_sorcerer_level9_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "sorcerer",
+          9
+        ],
+        [
+          "fighter",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_wizard_level10_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/wizard_level10.rs",
+      "test_fn": "multiclass_wizard_level10_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "wizard",
+          10
+        ],
+        [
+          "rogue",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_wizard_level2_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/wizard_level2.rs",
+      "test_fn": "multiclass_wizard_level2_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "wizard",
+          2
+        ],
+        [
+          "rogue",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_wizard_level3_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/wizard_level3.rs",
+      "test_fn": "multiclass_wizard_level3_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "wizard",
+          3
+        ],
+        [
+          "rogue",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_wizard_level4_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/wizard_level4.rs",
+      "test_fn": "multiclass_wizard_level4_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "wizard",
+          4
+        ],
+        [
+          "rogue",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_wizard_level5_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/wizard_level5.rs",
+      "test_fn": "multiclass_wizard_level5_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "wizard",
+          5
+        ],
+        [
+          "rogue",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_wizard_level6_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/wizard_level6.rs",
+      "test_fn": "multiclass_wizard_level6_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "wizard",
+          6
+        ],
+        [
+          "rogue",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_wizard_level7_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/wizard_level7.rs",
+      "test_fn": "multiclass_wizard_level7_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "wizard",
+          7
+        ],
+        [
+          "rogue",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_wizard_level8_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/wizard_level8.rs",
+      "test_fn": "multiclass_wizard_level8_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "wizard",
+          8
+        ],
+        [
+          "rogue",
+          1
+        ]
+      ]
+    },
+    {
+      "key": "class_level_progression_2_to_10::multiclass_wizard_level9_is_not_promoted_by_this_slice",
+      "source_file": "tests/class_level_progression_2_to_10/wizard_level9.rs",
+      "test_fn": "multiclass_wizard_level9_is_not_promoted_by_this_slice",
+      "classes": [
+        [
+          "wizard",
+          9
         ],
         [
           "rogue",
