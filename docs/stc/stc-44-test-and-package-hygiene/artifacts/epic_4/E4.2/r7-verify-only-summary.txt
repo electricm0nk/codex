@@ -1,0 +1,6 @@
+    PASS  frontend-typecheck  (tsc --noEmit clean)
+    PASS  frontend-test  (230/230 files)
+    PASS  package-name-guard  (no class rose above the baseline)
+    PASS  package-name-guard-selftest  (23 cases passed)
+    PASS  test-inventory  (8 selftest cases; ok: 1342 units = 1342 inventory rows)
+RESULT: PASS

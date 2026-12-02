@@ -1,0 +1,84 @@
+path	line	match	disposition
+.github/workflows/check-release-manifest.yml	30	docs/release/**/release-notes.md	trigger glob -> **/release-notes.md (pointer already a trigger)
+.github/workflows/promotion-gates.yml	162	docs/release/SD-16/release-notes.md	notes from the pointer (resolve_release_notes.py); tranche-manifest.json never existed: not passed (G_MANIFEST_VALID "not checked", as before)
+.github/workflows/promotion-gates.yml	163	docs/release/SD-16/tranche-manifest.json	notes from the pointer (resolve_release_notes.py); tranche-manifest.json never existed: not passed (G_MANIFEST_VALID "not checked", as before)
+.github/workflows/publish-tester-release.yml	1027	docs/release/SD-16/tranche-*/manifest.yaml	channel manifest from the pointer (resolve_release_notes.py --channel-manifest); hashFiles conditions -> the resolve step output
+.github/workflows/publish-tester-release.yml	1029	docs/release/SD-16/tranche-*/manifest.yaml	channel manifest from the pointer (resolve_release_notes.py --channel-manifest); hashFiles conditions -> the resolve step output
+.github/workflows/publish-tester-release.yml	1050	docs/release/SD-16/tranche-*/manifest.yaml	channel manifest from the pointer (resolve_release_notes.py --channel-manifest); hashFiles conditions -> the resolve step output
+.github/workflows/publish-tester-release.yml	1067	docs/release/SD-16/tranche-*	channel manifest from the pointer (resolve_release_notes.py --channel-manifest); hashFiles conditions -> the resolve step output
+.github/workflows/publish-tester-release.yml	1143	docs/release/SD-16/tranche-*/manifest.yaml	channel manifest from the pointer (resolve_release_notes.py --channel-manifest); hashFiles conditions -> the resolve step output
+.github/workflows/tranche-3-ci.yml	146	docs/release/**/manifest.yaml	globs -> **/release-notes.md; manifest.yaml glob dropped (job feeds files to a JSON-only checker; tranche/3 only)
+.github/workflows/tranche-3-ci.yml	147	docs/release/**/release-notes.md	globs -> **/release-notes.md; manifest.yaml glob dropped (job feeds files to a JSON-only checker; tranche/3 only)
+.github/workflows/tranche-3-ci.yml	148	docs/release/**/tranche-*/manifest.yaml	globs -> **/release-notes.md; manifest.yaml glob dropped (job feeds files to a JSON-only checker; tranche/3 only)
+apps/desktop/src/boundary/loadUpdateAction.test.ts	89	docs/release/SD-16/release-notes.md	legacy wire value (update-file label), listed not counted
+apps/desktop/src/release/releaseClosureChecklistDoc.test.ts	21	docs/release/SD-21/release-closure-checklist.md	R1: reads docs/governance/version-bump-checklist.md
+apps/desktop/src/releaseChecks/releaseClosureChecklistDoc.test.ts	22	docs/release/SD-22/release-closure-checklist.md	R1: reads docs/governance/version-bump-checklist.md
+apps/desktop/src/update/controllerAdapter.test.ts	43	docs/release/SD-16/release-notes.md	legacy wire value (update-file label), listed not counted
+apps/desktop/src/update/fetch.test.ts	100	docs/release/SD-16/release-notes.md	legacy wire value (update-file label), listed not counted
+apps/desktop/src/update/parseUpdateManifest.test.ts	27	docs/release/SD-16/release-notes.md	labels: legacy wire value; notes URLs -> develop/release-notes.md
+apps/desktop/src/update/parseUpdateManifest.test.ts	28	docs/release/SD-16/release-notes.md	labels: legacy wire value; notes URLs -> develop/release-notes.md
+apps/desktop/src/update/parseUpdateManifest.test.ts	153	docs/release/SD-16/release-notes.md	labels: legacy wire value; notes URLs -> develop/release-notes.md
+apps/desktop/src/update/parseUpdateManifest.test.ts	195	docs/release/SD-16/release-notes.md	labels: legacy wire value; notes URLs -> develop/release-notes.md
+apps/desktop/src/update/parseUpdateManifest.test.ts	196	docs/release/SD-16/release-notes.md	labels: legacy wire value; notes URLs -> develop/release-notes.md
+apps/desktop/src/update/parseUpdateManifest.test.ts	236	docs/release/SD-16/release-notes.md	labels: legacy wire value; notes URLs -> develop/release-notes.md
+apps/desktop/src/update/parseUpdateManifest.test.ts	237	docs/release/SD-16/release-notes.md	labels: legacy wire value; notes URLs -> develop/release-notes.md
+schemas/update/update-manifest.schema.json	70	docs/release/	R2: label optional, pattern removed
+schemas/update/update-manifest.schema.json	71	docs/release/[^/	R2: label optional, pattern removed
+scripts/release/__tests__/fixtures/manifest-bad-hash.json	9	docs/release/SD-16/release-notes.md	legacy wire value, listed not counted
+scripts/release/__tests__/fixtures/manifest-good.json	9	docs/release/SD-16/release-notes.md	legacy wire value, listed not counted
+scripts/release/__tests__/test-write-release-manifest.test.sh	83	docs/release/SD-16	notes staged at notes/release-notes.md
+scripts/release/__tests__/test-write-release-manifest.test.sh	84	docs/release/SD-16/release-notes.md	notes staged at notes/release-notes.md
+scripts/release/__tests__/test-write-release-manifest.test.sh	128	docs/release/SD-16/release-notes.md	notes staged at notes/release-notes.md
+scripts/release/_lib-gates.sh	10	docs/release/SD-16/release-notes.md	notes from the pointer (current_notes_path); default tranche manifest removed (never existed)
+scripts/release/_lib-gates.sh	12	docs/release/SD-16/tranche-manifest.json	notes from the pointer (current_notes_path); default tranche manifest removed (never existed)
+scripts/release/check_promotion_evidence.py	75	docs/release/SD-16/release-notes.md	fixed-path equality check removed (label must be present, as the shell helper); test fixtures -> notes/release-notes.md
+scripts/release/check_promotion_evidence.py	975	docs/release/	fixed-path equality check removed (label must be present, as the shell helper); test fixtures -> notes/release-notes.md
+scripts/release/check_promotion_evidence.py	990	docs/release/	fixed-path equality check removed (label must be present, as the shell helper); test fixtures -> notes/release-notes.md
+scripts/release/check_promotion_evidence.py	1004	docs/release/	fixed-path equality check removed (label must be present, as the shell helper); test fixtures -> notes/release-notes.md
+scripts/release/check_promotion_evidence.py	1127	docs/release/	fixed-path equality check removed (label must be present, as the shell helper); test fixtures -> notes/release-notes.md
+scripts/release/check_promotion_evidence.py	1171	docs/release/	fixed-path equality check removed (label must be present, as the shell helper); test fixtures -> notes/release-notes.md
+scripts/release/check_promotion_evidence.py	1214	docs/release/	fixed-path equality check removed (label must be present, as the shell helper); test fixtures -> notes/release-notes.md
+scripts/release/check_promotion_evidence.py	1262	docs/release/	fixed-path equality check removed (label must be present, as the shell helper); test fixtures -> notes/release-notes.md
+scripts/release/check_promotion_evidence.py	1308	docs/release/	fixed-path equality check removed (label must be present, as the shell helper); test fixtures -> notes/release-notes.md
+scripts/release/test-promotion-gates.test.sh	172	docs/release/SD-16/release-notes.md	manifest fixture -> notes/release-notes.md; body asserts the notes file the gate read
+scripts/release/test-promotion-gates.test.sh	262	docs/release/SD-16/release-notes.md	manifest fixture -> notes/release-notes.md; body asserts the notes file the gate read
+scripts/release/test-promotion-gates.test.sh	330	docs/release/SD-16/release-notes.md	manifest fixture -> notes/release-notes.md; body asserts the notes file the gate read
+scripts/release/write_release_manifest.py	63	docs/release/[^/	pattern removed; label = LEGACY_NOTES_LABEL (listed)
+scripts/release/write_release_manifest.py	231	docs/release/	pattern removed; label = LEGACY_NOTES_LABEL (listed)
+scripts/tests/test_denominator_gate.py	566	docs/release/SD-33-computed-value-verification/artifacts/**/*_cycle_receipt.md	R1: archived
+scripts/tests/test_denominator_gate.py	567	docs/release/SD-33-computed-value-verification/progress.md	R1: archived
+scripts/tests/test_denominator_gate.py	568	docs/release/SD-33-computed-value-verification/README.md	R1: archived
+scripts/tests/test_denominator_gate.py	569	docs/release/SD-33-computed-value-verification/decisions.md	R1: archived
+scripts/tests/test_denominator_gate.py	570	docs/release/SD-33-computed-value-verification/epic-breakdown.md	R1: archived
+scripts/tests/test_denominator_gate.py	571	docs/release/SD-33-computed-value-verification/release-notes.md	R1: archived
+scripts/tests/test_denominator_gate.py	572	docs/release/SD-33-computed-value-verification/scope-draft.md	R1: archived
+scripts/tests/test_denominator_gate.py	573	docs/release/SD-33-computed-value-verification/kanban.md	R1: archived
+scripts/tests/test_denominator_gate.py	574	docs/release/SD-33-computed-value-verification/THE-BOX.md	R1: archived
+scripts/tests/test_denominator_gate.py	575	docs/release/SD-34-book-completion/artifacts/**/*_cycle_receipt.md	R1: archived
+scripts/tests/test_denominator_gate.py	576	docs/release/SD-34-book-completion/*.md	R1: archived
+scripts/tests/test_denominator_gate.py	579	docs/release/SD-34-book-completion/artifacts/**/*_cycle_receipt.md	R1: archived
+scripts/tests/test_denominator_gate.py	580	docs/release/SD-34-book-completion/*.md	R1: archived
+scripts/tranche/tests/test_validate_tranche_notes.py	75	docs/release/SD-16/release-notes.md	unused helper fixture -> release-notes.md
+tests/fixtures/update/update-manifest.json	9	docs/release/SD-16/release-notes.md	label legacy (listed); URL -> develop/release-notes.md
+tests/fixtures/update/update-manifest.json	10	docs/release/SD-16/release-notes.md	label legacy (listed); URL -> develop/release-notes.md
+tests/fixtures/update/update-manifest.missing-signature-allowed.json	9	docs/release/SD-16/release-notes.md	label legacy (listed); URL -> develop/release-notes.md
+tests/fixtures/update/update-manifest.missing-signature-allowed.json	10	docs/release/SD-16/release-notes.md	label legacy (listed); URL -> develop/release-notes.md
+tools/release/check_release_manifest.py	109	docs/release/(?P	layout pin -> any relative <folder>/release-notes.md; caller may pass the pointer notes
+tools/release/check_release_manifest.py	115	docs/release/	layout pin -> any relative <folder>/release-notes.md; caller may pass the pointer notes
+tools/release/release-manifest.schema.json	17	docs/release/	pattern -> ^[^/].*/release-notes\.md$; descriptions name no package
+tools/release/release-manifest.schema.json	22	docs/release/	pattern -> ^[^/].*/release-notes\.md$; descriptions name no package
+tools/release/release-manifest.schema.json	23	docs/release/.+/release-notes\\.md$	pattern -> ^[^/].*/release-notes\.md$; descriptions name no package
+tools/release/release-manifest.schema.json	32	docs/release/	pattern -> ^[^/].*/release-notes\.md$; descriptions name no package
+tools/release/resolve_release_notes.py	54	docs/release/	folder pin removed: relative <folder>/release-notes.md inside the repo
+tools/release/resolve_release_notes.py	54	docs/stc/	folder pin removed: relative <folder>/release-notes.md inside the repo
+tools/release/test_check_release_manifest.py	68	docs/release/SD-16/release-notes.md	fixture -> notes/example/release-notes.md (spec_domain_id dropped)
+tools/release/test_check_release_manifest_against_dev_schema.py	153	docs/release/sd-16-fixture/release-notes.md	notes via a pointer in the fixture repo; label legacy
+tools/release/test_check_release_manifest_against_dev_schema.py	168	docs/release/sd-16-fixture/release-notes.md	notes via a pointer in the fixture repo; label legacy
+tools/release/test_emit_channel_index.py	37	docs/release/SD-16/release-notes.md	legacy wire value, listed not counted
+tools/release/test_resolve_release_notes.py	26	docs/release/SD-99-example/release-notes.md	example paths -> non-package folders
+tools/release/test_resolve_release_notes.py	100	docs/release/	example paths -> non-package folders
+tools/release/test_resolve_release_notes.py	103	docs/stc/stc-99-example/release-notes.md	example paths -> non-package folders
+tools/release/test_verify_release_consistency.py	28	docs/release/SD-99-example/release-notes.md	notes via a pointer in the fixture repo; label legacy
+tools/release/test_write_release_manifest.py	35	docs/release/SD-99-example/release-notes.md	notes at notes/release-notes.md
+tools/release/test_write_release_manifest.py	57	docs/release/SD-99-example/release-notes.md	notes at notes/release-notes.md
+tools/release/test_write_release_manifest.py	64	docs/release/SD-99-example/release-notes.md	notes at notes/release-notes.md
