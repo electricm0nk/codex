@@ -74,6 +74,8 @@ SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 REPO_ROOT=$(cd -- "$SCRIPT_DIR/.." && pwd)
 DESKTOP_DIR="$REPO_ROOT/apps/desktop"
 TAURI_DIR="$DESKTOP_DIR/src-tauri"
+# Shared compile cache (sccache) for every cargo stage below, when it is installed.
+source "$REPO_ROOT/scripts/compile-cache.sh"
 BASELINES_FILE="$SCRIPT_DIR/verify-baselines.env"
 PIN_FILE="$SCRIPT_DIR/pcgen-oracle-pin.env"
 

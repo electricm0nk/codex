@@ -14,7 +14,7 @@ tier (`scripts/slow-tier.tsv`); `run_cost` is seconds, the sum of the unit's per
 `cargo test` sweep, `-` where no per-test time was measured (every non-Rust unit); `renamed_from` is the unit's
 earlier path, `-` if it kept its name.
 
-1340 units.
+1341 units.
 
 | path | kind | purpose | verdict | evidence | tier | run_cost | renamed_from |
 |---|---|---|---|---|---|---|---|
@@ -571,6 +571,7 @@ earlier path, `-` if it kept its name.
 | scripts/tests/test_close_row17_provisional_defaults.py | python | Checks that the provisional-default closer re-facets only monster abilities and class features named in its tables, clears the provisional marker, is idempotent and writes nothing on dry run. | KEEP | Target scripts/close_row17_provisional_defaults.py exists; no record of a finished one-off run found, so kept | default | - | - |
 | scripts/tests/test_codex_neutral_name.py | python | Checks that the neutral-name generator takes only coordinates, is deterministic, gives distinct names to distinct coordinates, and never carries the original name. | KEEP | Target scripts/codex_neutral_name.py exists | default | - | - |
 | scripts/tests/test_companion_pi_classifier.py | python | The companion PI classifier clears ordinary game words and keeps the undecided Shaitan text flagged. | KEEP | Tests classify_uncertain_content in scripts/sd32_t9_pi_review_companion_monsterability.py (5 consumers); a false positive or a lost Shaitan flag turns it red | default | - | scripts/tests/test_sd32_companion_allowlist_widening.py |
+| scripts/tests/test_compile_cache.py | python | Checks that local cargo builds use the shared compile cache (sccache) when it is installed and build unwrapped when it is not | KEEP | sccache on PATH sets RUSTC_WRAPPER; cache folder outside /tmp with a size cap; no sccache leaves the build unwrapped; caller values win; verify.sh sources it before cargo | default | - | - |
 | scripts/tests/test_completion_atlas.py | python | Checks that the completion atlas puts every unit in exactly one bucket, reports unclassified and overlap units, flags unsupported done evidence and missing clearing mechanisms, and rejects a stale derived_at. | KEEP | Target scripts/completion_atlas.py exists | default | - | - |
 | scripts/tests/test_corpus_literal_sweep.sh | shell | Checks that the corpus literal sweep flags value drift, absent tokens, digest drift, bad lines, missing files and undeclared keys, accepts faithful records, and exits 2 on an empty population. | KEEP | Target crates/codex-ingest/src/bin/corpus_literal_sweep.rs exists; no per-test timing exists for this shell test | default | - | - |
 | scripts/tests/test_corpus_trap_audit_baseline.sh | shell | Checks that the trap-audit baseline comparator passes the registered debt, fails on a wiring-class-mismatch, on drift up or down, on an unregistered defect kind and on an empty or unparseable log. | KEEP | Target scripts/corpus_trap_audit_baseline.py exists | default | - | - |
