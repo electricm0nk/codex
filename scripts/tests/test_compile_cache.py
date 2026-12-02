@@ -1,14 +1,16 @@
 """Local cargo builds go through the shared compile cache (sccache) when it is installed.
 
 scripts/compile-cache.sh is sourced by scripts/verify.sh and by an agent's shell before cargo runs.
-It sets RUSTC_WRAPPER=sccache only when sccache is on PATH, so a box without it (the PR check's
-runner) still builds; the cache folder is outside /tmp and has a size cap.
+It sets RUSTC_WRAPPER to scripts/sccache-rustc.sh only when sccache is on PATH, so a box without it
+(the PR check's runner) still builds; the cache folder is outside /tmp and has a size cap. The wrapper
+drops CARGO_TARGET_DIR, which sccache would hash into every key, so two build folders share entries.
 """
 import os, subprocess, tempfile, unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = ROOT / "scripts/compile-cache.sh"
+WRAPPER = ROOT / "scripts/sccache-rustc.sh"
 VERIFY = ROOT / "scripts/verify.sh"
 NAMES = ("RUSTC_WRAPPER", "SCCACHE_DIR", "SCCACHE_CACHE_SIZE")
 
@@ -26,7 +28,7 @@ class CompileCache(unittest.TestCase):
     def setUp(self):
         self.bin = tempfile.TemporaryDirectory()
         fake = Path(self.bin.name) / "sccache"
-        fake.write_text("#!/bin/sh\n")
+        fake.write_text('#!/bin/sh\necho "args=$*"; echo "target=${CARGO_TARGET_DIR-<unset>}"\n')
         fake.chmod(0o755)
         self.with_sccache = f"{self.bin.name}:/usr/bin:/bin"
 
@@ -35,7 +37,12 @@ class CompileCache(unittest.TestCase):
 
     def test_sccache_on_path_becomes_the_compiler_wrapper(self):
         env = sourced_env(self.with_sccache)
-        self.assertEqual(env["RUSTC_WRAPPER"], "sccache")
+        self.assertEqual(env["RUSTC_WRAPPER"], str(WRAPPER))
+
+    def test_wrapper_hands_rustc_to_sccache_without_the_build_folder(self):
+        out = subprocess.run([str(WRAPPER), "rustc", "--crate-name", "x"], capture_output=True, text=True, check=True,
+                             env={"PATH": self.with_sccache, "CARGO_TARGET_DIR": "/srv/t", "CARGO_PKG_NAME": "x"}).stdout
+        self.assertEqual(out.splitlines(), ["args=rustc --crate-name x", "target=<unset>"])
 
     def test_cache_folder_is_outside_tmp_and_size_is_capped(self):
         env = sourced_env(self.with_sccache)
