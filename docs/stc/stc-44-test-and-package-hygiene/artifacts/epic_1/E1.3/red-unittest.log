@@ -1,0 +1,72 @@
+test_folder_last_used_by_another_tree_is_refused (scripts.tests.test_release_check_build_folder.BuildFolderGuard.test_folder_last_used_by_another_tree_is_refused) ... FAIL
+test_new_folder_runs_and_records_this_tree (scripts.tests.test_release_check_build_folder.BuildFolderGuard.test_new_folder_runs_and_records_this_tree) ... ERROR
+test_second_release_check_at_the_same_time_is_refused (scripts.tests.test_release_check_build_folder.ReleaseCheck.test_second_release_check_at_the_same_time_is_refused) ... FAIL
+test_second_release_check_reuses_the_permanent_tree_and_folder (scripts.tests.test_release_check_build_folder.ReleaseCheck.test_second_release_check_reuses_the_permanent_tree_and_folder) ... FAIL
+test_uncommitted_caller_changes_are_refused (scripts.tests.test_release_check_build_folder.ReleaseCheck.test_uncommitted_caller_changes_are_refused) ... FAIL
+
+======================================================================
+ERROR: test_new_folder_runs_and_records_this_tree (scripts.tests.test_release_check_build_folder.BuildFolderGuard.test_new_folder_runs_and_records_this_tree)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/workspace/repos/codex/.worktrees/stc44-speed/scripts/tests/test_release_check_build_folder.py", line 49, in test_new_folder_runs_and_records_this_tree
+    self.assertEqual((self.folder / ".source-tree").read_text().strip(), str(ROOT.resolve()))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpr2vrp7aw/target/.source-tree'
+
+======================================================================
+FAIL: test_folder_last_used_by_another_tree_is_refused (scripts.tests.test_release_check_build_folder.BuildFolderGuard.test_folder_last_used_by_another_tree_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/workspace/repos/codex/.worktrees/stc44-speed/scripts/tests/test_release_check_build_folder.py", line 41, in test_folder_last_used_by_another_tree_is_refused
+    self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+AssertionError: 0 != 2 : codex verify — mode: --only, jobs: 2
+repo:  /home/ubuntu/workspace/repos/codex/.worktrees/stc44-speed
+logs:  /tmp/tmp_3m6zcsk/logs
+---------------------------------------------------------------
+==> preflight-disk — disk budget check before any build starts
+    repo filesystem (/home/ubuntu/workspace/repos/codex/.worktrees/stc44-speed, mounted at /): 26% used, 1082G available
+    scratch-log filesystem (/tmp/tmp_3m6zcsk/logs, mounted at /): 26% used, 1082G available
+    PASS  preflight-disk  (disk budget OK)
+---------------------------------------------------------------
+SUMMARY
+  passed:  1  preflight-disk
+
+RESULT: PASS
+logs in /tmp/tmp_3m6zcsk/logs
+
+
+======================================================================
+FAIL: test_second_release_check_at_the_same_time_is_refused (scripts.tests.test_release_check_build_folder.ReleaseCheck.test_second_release_check_at_the_same_time_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/workspace/repos/codex/.worktrees/stc44-speed/scripts/tests/test_release_check_build_folder.py", line 105, in test_second_release_check_at_the_same_time_is_refused
+    self.assertIn("another release check", r.stderr)
+AssertionError: 'another release check' not found in 'verify.sh: unknown argument: --release\n'
+
+======================================================================
+FAIL: test_second_release_check_reuses_the_permanent_tree_and_folder (scripts.tests.test_release_check_build_folder.ReleaseCheck.test_second_release_check_reuses_the_permanent_tree_and_folder)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/workspace/repos/codex/.worktrees/stc44-speed/scripts/tests/test_release_check_build_folder.py", line 82, in test_second_release_check_reuses_the_permanent_tree_and_folder
+    self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+AssertionError: 2 != 0 : verify.sh: unknown argument: --release
+
+
+======================================================================
+FAIL: test_uncommitted_caller_changes_are_refused (scripts.tests.test_release_check_build_folder.ReleaseCheck.test_uncommitted_caller_changes_are_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/workspace/repos/codex/.worktrees/stc44-speed/scripts/tests/test_release_check_build_folder.py", line 96, in test_uncommitted_caller_changes_are_refused
+    self.assertIn("uncommitted", r.stderr)
+AssertionError: 'uncommitted' not found in 'verify.sh: unknown argument: --release\n'
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.320s
+
+FAILED (failures=4, errors=1)

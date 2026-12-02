@@ -1,0 +1,19 @@
+$ bash scripts/verify.sh --release --only preflight-disk
+verify.sh: unknown argument: --release
+exit=2
+$ CARGO_TARGET_DIR=<folder stamped by /some/other/tree> bash scripts/verify.sh --only preflight-disk
+codex verify — mode: --only, jobs: 2
+repo:  /home/ubuntu/workspace/repos/codex/.worktrees/stc44-speed
+logs:  /tmp/claude-1000/-home-ubuntu-workspace-repos-codex/69a1e532-f1e2-44ee-b4f9-67c61a869527/scratchpad/vlog
+---------------------------------------------------------------
+==> preflight-disk — disk budget check before any build starts
+    repo filesystem (/home/ubuntu/workspace/repos/codex/.worktrees/stc44-speed, mounted at /): 26% used, 1082G available
+    scratch-log filesystem (/tmp/claude-1000/-home-ubuntu-workspace-repos-codex/69a1e532-f1e2-44ee-b4f9-67c61a869527/scratchpad/vlog, mounted at /): 26% used, 1082G available
+    PASS  preflight-disk  (disk budget OK)
+---------------------------------------------------------------
+SUMMARY
+  passed:  1  preflight-disk
+
+RESULT: PASS
+logs in /tmp/claude-1000/-home-ubuntu-workspace-repos-codex/69a1e532-f1e2-44ee-b4f9-67c61a869527/scratchpad/vlog
+exit=0
