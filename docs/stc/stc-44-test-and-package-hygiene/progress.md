@@ -35,7 +35,8 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`. The 
 - **Run 3** (2026-12-01): args `runTag` = r3, `only` = E1.9, E1.10. Reason: E1.9 came back `blocked-escalated` — its root after-timing overlapped the `ci` lane's `verify.sh --quick` cargo. No other card runs in this run, so the box is quiet (`pgrep -x cargo` → 0 at launch). Run id `wf_88c5ec64-8dd`.
 - **Run 4** (2026-12-01): args `runTag` = r4, `only` = E3.3, E3.4, E3.5, E3.6, E3.MC, E1.1 – E1.5, E1.MC (the rest of Run A; `decisions.md §15`, §16, §17). Expected stop: E1.MC complete = end of Run A. Run B starts from a clean session. Run id `wf_86f27090-1a3`. The lead stopped it on 2026-12-02 after E3.MC was complete (`2f5f01ed2e`), before E1.1 wrote anything, so that the E1 cards run with the `decisions.md §19` texts.
 - **Run 5** (2026-12-02): args `runTag` = r5, `only` = E1.1 – E1.5, E1.MC; script regenerated from the board at `2f5f01ed2e`. Expected stop: E1.MC complete = end of Run A. Run id `wf_e072a932-a1f`. Result: all six cards complete; Run A closed at `5b7a75f9cd`.
-- **Run 6 = Run B** (2026-12-02): args `runTag` = r6, `only` = E4.1 – E4.5, E4.MC, E5.1 – E5.3; script regenerated at `da76bdba75` (prefix sources the compile cache). Started in the lead's same session after a context compaction. Expected stop: E5.3 complete.
+- **Run 6 = Run B** (2026-12-02): args `runTag` = r6, `only` = E4.1 – E4.5, E4.MC, E5.1 – E5.3; script regenerated at `da76bdba75` (prefix sources the compile cache). Started in the lead's same session after a context compaction. Expected stop: E5.3 complete. Run id `wf_17dfcea4-59c`. Result: E4.1 complete; E4.2 `blocked-escalated` on R1 and R2.
+- **Run 7** (2026-12-02): args `runTag` = r7, `only` = E4.2 – E4.5, E4.MC, E5.1 – E5.3, after the operator's rulings (`decisions.md §20`). Expected stop: E5.3 complete.
 - **Guest sweep after Run A** (lead, 2026-12-02, test guest, clean public clone of `5b7a75f9cd`, cold, 4 jobs; `decisions.md §18`): root 8711 passed, 0 failed (build 191.1 s + run 177.7 s); desktop 1522 passed, 0 failed (351.4 + 162.6 s); slow tier `python3 scripts/slow_tier.py run root` → 97 of 97 passed, `run desktop` → 267 of 267 passed (29.2 min for both, from the driver's time stamps); 0 out-of-memory lines. Figures are from `test_timing.py run` JSON and the `slow tier` tally lines on the guest; the guest is not kept, so they cannot be re-read after the next reset. Not covered: frontend tests, `verify.sh`.
 
 ## Dispatch log
@@ -75,6 +76,8 @@ Replies are quoted with their date. A gate reply starts with the card id.
 
 - E4.2 R1 (2026-12-02): *"checkers: archive the checkers of closed packages"* — the lead's option 1: archive (`decisions.md §16`) the checkers and tests whose subject is a closed package's documents; one version-bump checklist outside the packages for the two checklist tests.
 - E4.2 R2 (2026-12-02), part 1: *"change the rule on the release notes."* — the `release_notes_path` pattern in `schemas/update/update-manifest.schema.json` may widen. Part 2 (what path the 0.44.0 update file carries, because installed apps validate with the old pattern compiled in: `apps/desktop/src/update/parseUpdateManifest.ts` line 33) is still open; the operator asked for more detail.
+
+- E4.2 R2 part 2 (2026-12-02): *"let's update the logic so the reliance is gone. Then make a note for requirements ingress that in version .46 we will retire the old label/path. I'll make sure our test community all gets up to .45"* — `decisions.md §20`; `DEF-5`; `docs/stc/stc-46-intake.md`. Both E4.2 blockers are answered; E4.2 is re-dispatched in run 7.
 
 ## Open questions for the operator
 

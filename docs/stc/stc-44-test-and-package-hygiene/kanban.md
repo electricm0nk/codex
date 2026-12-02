@@ -56,7 +56,7 @@ work. **Cargo:** `no`, `1` (one slot), or `all` (all three slots: a timing run o
 | E3.6 | Test inventory and its check | opus | complete | E3.5 | tests | no | gate | A | `artifacts/epic_3/E3.6_cycle_receipt.md` (1340 rows = 1340 units; check exits 0, unlisted file exits 1; stage `test-inventory` in quick set; PR `changes` job; AGENTS.md rule) |
 | E3.MC | Epic 3 merge check | opus | complete | E3.6, C1, C2 | tests | all | — | A | `artifacts/epic_3/E3.MC_cycle_receipt.md` (root 8711 passed / 0 failed / 166 ignored; desktop 1522 / 0 / 271; frontend 230/230; `verify.sh --quick` PASS 38; 0 `test result: FAILED`; root build + run 947.7 s, desktop 925.4 s) |
 | E4.1 | Guard becomes a ratchet | opus | complete | E3.MC, E1.MC | guard | no | gate | B | `artifacts/epic_4/E4.1_cycle_receipt.md` / `a54dfe297b` (floor 258 / 16 / 226 / 2748 / 165 = 3413 in `scripts/package_name_guard_baseline.json`; verify stage `package-name-guard` + PR check step) |
-| E4.2 | Code and tests stop reading package files | opus | blocked-escalated | E4.1 | guard | 1 | — | B | `artifacts/epic_4/E4.2_cycle_receipt.md` / this commit (path reads 165 → 83, floor 258 / 16 / 226 / 2744 / 83; the 83 wait on rulings R1 and R2 in `progress.md` Open blockers) |
+| E4.2 | Code and tests stop reading package files | opus | todo | E4.1 | guard | 1 | — | B | `artifacts/epic_4/E4.2_cycle_receipt.md` / this commit (path reads 165 → 83, floor 258 / 16 / 226 / 2744 / 83; the 83 wait on rulings R1 and R2 in `progress.md` Open blockers) |
 | E4.3 | Rename what the guard finds | opus | todo | E4.2 | guard | 1 | — | B | |
 | E4.4 | Move the 34 folders; docs link check | opus | todo | E4.3 | guard | no | gate | B | |
 | E4.5 | Fix the rule source | sonnet | todo | E4.4 | guard | no | — | B | |

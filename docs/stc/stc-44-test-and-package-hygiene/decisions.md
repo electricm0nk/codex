@@ -232,3 +232,34 @@ sccache, mold and nextest; (3) keep the plan. Answer: *"1"*.
 - E1.MC does the one full run that proves green and gives the final figure.
 - Why: the build is 1,270 s of a 6,484 s run on this VM (E1.9 receipt: 541.2 + 728.8 of 541.2 + 4,164.6 + 728.8
   + 1,049.8), so the three build cards can save minutes; measuring each with two full runs costs hours.
+
+## §20 — E4.2 rulings: the update file's notes label, and checkers of closed packages (OPERATOR, 2026-12-02)
+
+**R1.** *"checkers: archive the checkers of closed packages"*. The checkers and tests whose subject is a closed
+package's documents (`scripts/denominator_gate.py` and its verify stages `denominator-gate` and `figure-provenance`,
+`scripts/tests/test_denominator_gate.py`, `scripts/box_ledger.py` and its test) go to `archived-tests/` or, for a
+script that is not a test, `archived-tests/scripts/`, each with an `INVENTORY.tsv` row (`§16`). The two version-bump
+checklist tests read one checklist document outside the packages. No second exception to `§8`.
+
+**R2.** *"change the rule on the release notes."* and *"let's update the logic so the reliance is gone. Then make a
+note for requirements ingress that in version .46 we will retire the old label/path. I'll make sure our test
+community all gets up to .45"*.
+
+Facts (lead, read from the code): the app never opens `release_notes_path`; it fetches the notes from
+`release_notes_url` and checks `release_notes_hash` (`apps/desktop/src/update/fetch.ts`, `fetchReleaseNotesBody`).
+The field is a label. But each installed app validates the update file with the schema compiled into it
+(`apps/desktop/src/update/parseUpdateManifest.ts`, `manifestAjv.compile`), and that schema requires the label with the
+pattern `^docs/release/[^/]+/release-notes\.md$`.
+
+So:
+1. In 0.44.0 the schema makes `release_notes_path` optional and drops its pattern; the app's parser, types and
+   tests follow. Nothing in the app, the release tools or the workflows depends on the label's value or on a file at
+   that path. The tools find the notes through the pointer (`§8`) only.
+2. The update files of 0.44 and 0.45 still carry the label in the old form, as a fixed legacy string that no tool
+   reads back, so that installed apps (0.43 and older) accept them. The guard lists that one string as a named
+   legacy wire value with its retirement version.
+3. In 0.46 the release tool stops writing the label and the legacy string leaves the guard's list. This is `DEF-5`
+   in `forward-scope-register.md` and `docs/stc/stc-46-intake.md`. The operator brings the test community to 0.45
+   first.
+4. The channel-index input `docs/release/SD-16/tranche-2.5/manifest.yaml` (R2 b): the release tools read its path
+   from the pointer file, not from a path in code (lead default D-14; the operator may overrule).

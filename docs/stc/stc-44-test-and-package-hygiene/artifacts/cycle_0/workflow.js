@@ -446,7 +446,7 @@ const CARDS = [
   "id": "E4.1",
   "title": "Guard becomes a ratchet",
   "tier": "opus",
-  "status": "todo",
+  "status": "complete",
   "deps": [
    "E3.MC",
    "E1.MC"
@@ -455,7 +455,7 @@ const CARDS = [
   "cargo": "no",
   "gate": true,
   "phase": "E4 — code does not name packages",
-  "row": "| E4.1 | Guard becomes a ratchet | opus | todo | E3.MC, E1.MC | guard | no | gate | B | |",
+  "row": "| E4.1 | Guard becomes a ratchet | opus | complete | E3.MC, E1.MC | guard | no | gate | B | `artifacts/epic_4/E4.1_cycle_receipt.md` / `a54dfe297b` (floor 258 / 16 / 226 / 2748 / 165 = 3413 in `scripts/package_name_guard_baseline.json`; verify stage `package-name-guard` + PR check step) |",
   "section": "### E4.1 — the guard becomes a ratchet (opus)\n`scripts/package_name_guard.py --baseline <file>` fails when any class's count goes up; the baseline file is in\nthe repo; it is a `scripts/verify.sh` stage and a CI step.\n**Acceptance:** its test adds one package name in code and sees a non-zero exit; a comment does not fail it."
  },
  {
@@ -470,8 +470,8 @@ const CARDS = [
   "cargo": "1",
   "gate": false,
   "phase": "E4 — code does not name packages",
-  "row": "| E4.2 | Code and tests stop reading package files | opus | todo | E4.1 | guard | 1 | — | B | |",
-  "section": "### E4.2 — code and tests stop reading package files (opus)\nEvery hit of class \"package-path read\" (for example the test in `src/rules_core/ability_budget.rs` that reads\nSD-43's `kanban.md`): the fact comes from a non-package source, or the check goes. The release-notes pointer is\nthe one exception (`decisions.md §8`).\n**Acceptance:** the guard's \"package-path read\" class prints 0 outside the pointer; each removed check is listed\nwith why it had no job."
+  "row": "| E4.2 | Code and tests stop reading package files | opus | todo | E4.1 | guard | 1 | — | B | `artifacts/epic_4/E4.2_cycle_receipt.md` / this commit (path reads 165 → 83, floor 258 / 16 / 226 / 2744 / 83; the 83 wait on rulings R1 and R2 in `progress.md` Open blockers) |",
+  "section": "### E4.2 — code and tests stop reading package files (opus)\nEvery hit of class \"package-path read\" (for example the test in `src/rules_core/ability_budget.rs` that reads\nSD-43's `kanban.md`): the fact comes from a non-package source, or the check goes. The release-notes pointer is\nthe one exception (`decisions.md §8`).\n**Acceptance:** the guard's \"package-path read\" class prints 0 outside the pointer; each removed check is listed\nwith why it had no job.\n\n**Rulings for the 83 that were left (`decisions.md §20`, operator 2026-12-02) — apply them, do not escalate them\nagain:** R1: archive the closed packages' checkers and their tests (`§16` form, INVENTORY rows; remove their verify\nstages), and give the two version-bump checklist tests one checklist document outside the packages. R2: the schema\nmakes `release_notes_path` optional with no pattern; parser, types, fixtures and tests follow (test first); no tool\nor workflow reads a package path for the notes or the channel manifest, only the pointer; the release tool still\nwrites the old-form label as one fixed legacy string (0.44 and 0.45), which the guard lists by name with \"retire in\n0.46\". Prove with a test that an update file WITH the old-form label and one WITHOUT the label both parse in the new\napp, and that the update file the tool writes still passes the OLD schema (`git show origin/develop:schemas/update/update-manifest.schema.json`)."
  },
  {
   "id": "E4.3",

@@ -265,6 +265,15 @@ the one exception (`decisions.md §8`).
 **Acceptance:** the guard's "package-path read" class prints 0 outside the pointer; each removed check is listed
 with why it had no job.
 
+**Rulings for the 83 that were left (`decisions.md §20`, operator 2026-12-02) — apply them, do not escalate them
+again:** R1: archive the closed packages' checkers and their tests (`§16` form, INVENTORY rows; remove their verify
+stages), and give the two version-bump checklist tests one checklist document outside the packages. R2: the schema
+makes `release_notes_path` optional with no pattern; parser, types, fixtures and tests follow (test first); no tool
+or workflow reads a package path for the notes or the channel manifest, only the pointer; the release tool still
+writes the old-form label as one fixed legacy string (0.44 and 0.45), which the guard lists by name with "retire in
+0.46". Prove with a test that an update file WITH the old-form label and one WITHOUT the label both parse in the new
+app, and that the update file the tool writes still passes the OLD schema (`git show origin/develop:schemas/update/update-manifest.schema.json`).
+
 ### E4.3 — rename what the guard finds (opus; script)
 Identifiers, string literals, fixtures, data, script and workflow names by function, by script from a reviewed
 map (`artifacts/epic_4/identifier-map.tsv`). Comments are not edited. Saved-file formats and wire names that
