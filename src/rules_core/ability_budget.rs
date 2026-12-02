@@ -1593,7 +1593,7 @@ mod tests {
     /// Background 22 categories, Misc 219; the engine's category table holds exactly those, less the ones the
     /// generator's PI screen dropped (E3.24: Background 1), which the file counts.
     #[test]
-    fn ability_budget_background_and_misc_categories_are_e0_1s() {
+    fn ability_budget_background_and_misc_categories_match_the_census() {
         let census = census();
         let file: serde_json::Value = serde_json::from_str(include_str!("../../data/ability_categories.json")).expect("parses");
         for (tab, subtab) in [("Background", SubTab::Background), ("Misc", SubTab::Misc)] {
@@ -2032,7 +2032,7 @@ mod tests {
     /// E3.32: each pool on E0.1's data-gap list renders its sentence where a held archetype grants it.
     #[test]
     #[ignore = "slow"]
-    fn ability_budget_class_features_granted_pools_on_e0_1_data_gap_list_render_their_sentence() {
+    fn ability_budget_class_features_granted_pools_on_the_data_gap_list_render_their_sentence() {
         use crate::rules_core::character_input::SelectedChoice;
         let census = census();
         let all = census["data_gap_list"].as_array().expect("gap list");

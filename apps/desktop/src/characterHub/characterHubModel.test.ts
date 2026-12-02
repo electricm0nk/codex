@@ -121,7 +121,7 @@ const HIT_DIE_BY_CLASS_ID: Record<string, number> = {
   // `Monk ~ Unchained HD  HITDIE:10|CLASS=Monk` gives it a d10, against the
   // operator-ruled d8 above. That divergence is the single loudest reason
   // these are separate classes and not aliases, and the assertion that the
-  // pair differs lives in `sd27_pu_class_wiring_pin.rs`.
+  // pair differs lives in `class_chassis_and_hit_points_pin.rs`.
   'class:unchained_barbarian': 12,
   'class:unchained_monk': 10,
   'class:unchained_rogue': 8,

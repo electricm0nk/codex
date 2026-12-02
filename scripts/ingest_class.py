@@ -70,7 +70,7 @@ from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import census_independent as ci  # noqa: E402
-from sd32_t9_pi_review_feat_equipment import (  # noqa: E402
+from pi_review_feat_equipment import (  # noqa: E402
     normalized_term_hit,
 )
 from shape_ledger import BOOK_CORPUS_DIR_ALIASES  # noqa: E402

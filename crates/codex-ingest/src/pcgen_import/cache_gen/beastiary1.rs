@@ -388,7 +388,7 @@ fn generate_monsters(
         // Narrow the provenance claim for any attack whose dice are not
         // transcribed from this monster's own row. Built from the same
         // `natural_attack_provenance` table the shipped Rust tables and
-        // `tests/v06_beastiary1_natural_attack_grounding.rs` use, so the
+        // `tests/corpus_catalogs/bestiary1_natural_attack_provenance.rs` use, so the
         // JSON citation cannot drift from the value it describes.
         let monster_key = format!("beastiary1:monster:{slug}");
         let grounded = natural_attack_provenance::provenance_for(&monster_key);

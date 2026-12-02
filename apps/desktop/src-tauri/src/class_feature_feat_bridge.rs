@@ -282,7 +282,7 @@ mod tests {
     }
 
     #[test]
-    fn slug_matches_v06_work_inventorys_own_algorithm() {
+    fn slug_matches_work_inventorys_own_algorithm() {
         assert_eq!(slug("Golden Legionnaire"), "golden_legionnaire");
         assert_eq!(slug("Swift Aid"), "swift_aid");
     }

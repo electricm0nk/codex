@@ -693,7 +693,7 @@ mod tests {
         let rows = equipment_catalog_rows();
         let count = |book: &str| rows.iter().filter(|row| row.book == book).count();
         // `SD31-E6-F10-002`: 3 rows moved CRB -> B1 (`decisions.md §9`
-        // re-attribution; `tests/equipment_gap_tables.rs`'s own doc comment
+        // re-attribution; `tests/corpus_catalogs/equipment_gap_tables.rs`'s own doc comment
         // has the full story). 3312 - 3 = 3309; 4 + 3 = 7.
         assert_eq!(count(EQUIPMENT_BOOK_CRB), 3309);
         assert_eq!(count(EQUIPMENT_BOOK_APG), 375);
@@ -757,7 +757,7 @@ mod tests {
         // 6,146 hand-authored + 769 corpus gap rows. The +769 is exactly
         // `docs/work-inventory.json`'s `engine-does-not-hold` equipment /
         // equipment_modifier population across the nine already-compiled
-        // books; `tests/equipment_gap_tables.rs` pins the per-book split.
+        // books; `tests/corpus_catalogs/equipment_gap_tables.rs` pins the per-book split.
         // `SD31-E6-F10-003`: the gap lane's own row count grew by 421
         // (769 -> 1,190; 8 further already-compiled books, net of 12
         // declared-PI exclusions AND 2 bare PFS organized-play legality
@@ -788,7 +788,7 @@ mod tests {
         // just unblocked; `ISM` also regained its `ism_equipmods.lst`
         // citations on a stale exclusion, +62; the new `adventurers_guide`
         // book adds +97; the new `ultimate_magic` book adds +0, see
-        // `tests/equipment_gap_tables.rs`), so the total grows by the same
+        // `tests/corpus_catalogs/equipment_gap_tables.rs`), so the total grows by the same
         // 159 (7,866 -> 8,025). Hand-authored count is unchanged.
         //
         // SD-32 T9 onboarding (card 11): re-derived pre-existing red. At

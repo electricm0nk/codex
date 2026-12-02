@@ -29,7 +29,7 @@ import unittest
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import ingest_ability as ia  # noqa: E402
-from sd32_t9_pi_review_feat_equipment import PI_BLACKLIST_TERMS  # noqa: E402
+from pi_review_feat_equipment import PI_BLACKLIST_TERMS  # noqa: E402
 
 # A real blacklisted term, referenced by index only -- never typed literally
 # in this file's source.

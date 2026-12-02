@@ -32,7 +32,7 @@ pub enum AttackSource {
         /// Independent agreeing sources. `§11.5` permits only
         /// `aonprd.com` / `legacy.aonprd.com` / `d20pfsrd.com`; the
         /// grounding bar requires **at least two**, both asserted by
-        /// `tests/v06_beastiary1_natural_attack_grounding.rs`.
+        /// `tests/corpus_catalogs/bestiary1_natural_attack_provenance.rs`.
         #[serde(deserialize_with = "crate::rules_core::rules_data_package::leak_slice")]
         urls: &'static [&'static str],
         /// ISO-8601 date the sources were read.

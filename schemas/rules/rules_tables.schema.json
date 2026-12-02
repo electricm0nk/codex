@@ -139,7 +139,7 @@
                   "type": "string"
                 },
                 "urls": {
-                  "description": "Independent agreeing sources. `§11.5` permits only `aonprd.com` / `legacy.aonprd.com` / `d20pfsrd.com`; the grounding bar requires **at least two**, both asserted by `tests/v06_beastiary1_natural_attack_grounding.rs`.",
+                  "description": "Independent agreeing sources. `§11.5` permits only `aonprd.com` / `legacy.aonprd.com` / `d20pfsrd.com`; the grounding bar requires **at least two**, both asserted by `tests/corpus_catalogs/bestiary1_natural_attack_provenance.rs`.",
                   "items": {
                     "type": "string"
                   },

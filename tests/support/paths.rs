@@ -32,15 +32,15 @@ pub fn repo_root() -> PathBuf {
 
 /// `data/corpus`, joined onto [`repo_root`] — the corpus this build ships,
 /// unconditionally. Replaces four identical `fn corpus_root() -> PathBuf`
-/// copies (`sd27_license_stripping_shape_v1.rs`, `sd29_...`, `sd30_...`,
-/// `sd31_lst_provenance_repair_is_durable.rs`).
+/// copies (`corpus_records_carry_valid_license_fields.rs`, `sd29_...`, `sd30_...`,
+/// `equipment_provenance_narrowing_is_durable.rs`).
 pub fn corpus_root() -> PathBuf {
     repo_root().join("data/corpus")
 }
 
 /// `$CORPUS_ROOT`, if set AND a real directory — `None` otherwise, never
 /// falling back to a computed default the way [`corpus_root`] does.
-/// Replaces `sd19_feat_catalog.rs`'s identical `fn corpus_root() ->
+/// Replaces `crb_feat_catalog_matches_corpus.rs`'s identical `fn corpus_root() ->
 /// Option<PathBuf>` (imported there under that original name via `use
 /// paths::corpus_root_if_set as corpus_root;` so its call sites are
 /// unchanged).

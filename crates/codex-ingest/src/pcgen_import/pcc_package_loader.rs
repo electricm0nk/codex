@@ -16,7 +16,7 @@
 //! converter-side, and this is where converter-side code lives. The composer it
 //! feeds stays in `rules_core`, and is now exactly what its doc says it is.
 //!
-//! Its only consumer is `tests/sd18_preloop_consumer_compose.rs`.
+//! Its only consumer is `tests/corpus_compose_to_pilot_compute.rs`.
 
 use std::path::Path;
 

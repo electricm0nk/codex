@@ -183,7 +183,7 @@ impl WornItemStatedBonuses {
 
 /// The Skills panel's rows in a set a chain names, as `skill:<name>`: `all`, the book's `TYPE` words
 /// (`base`, `knowledge`, `perform`), and a key ability's word. Craft, Perform and Profession are one
-/// row each, whole. `tests/worn_vs_carried.rs` holds each set to the book's own skill records.
+/// row each, whole. `tests/character_records/worn_vs_carried.rs` holds each set to the book's own skill records.
 pub fn skill_set_rows(set: &str) -> Vec<String> {
     let every = || SHEET_SKILL_IDS.iter().map(|id| (*id).to_owned()).chain(["skill:craft", "skill:perform", "skill:profession"].map(str::to_owned));
     let named = |skills: &[&str]| skills.iter().map(|skill| format!("skill:{skill}")).collect::<Vec<_>>();

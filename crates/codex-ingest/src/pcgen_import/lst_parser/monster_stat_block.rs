@@ -264,7 +264,7 @@ fn parse_natural_attacks(value: &str) -> Vec<NaturalAttack> {
 mod tests {
     //! Internal smoke checks against small synthetic rows. The
     //! authoritative real-corpus acceptance surface lives in
-    //! `tests/sd17_b_monster_stat_block.rs`.
+    //! `tests/lst_monster_stat_block_parser.rs`.
     use super::*;
 
     #[test]

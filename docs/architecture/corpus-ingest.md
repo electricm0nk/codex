@@ -282,7 +282,7 @@ The engine modules read the `<kind>.json` files directly (`CprSkillCatalog::load
 resource (`tauri.conf.json`, `data/cyberpunk-red/corpus/`).
 
 Two independent implementations check the corpus against the manifest: `python3 scripts/cpr_manifest_check.py --all` (also `--kinds` and `--selftest`; failure
-codes MISSING, EXTRA, COUNT, NULL_COUNT, BAD_SOURCE, BAD_FILE, SUM, MANIFEST) and the root test `tests/cpr_corpus_manifest.rs`. Both also compare the manifest's
+codes MISSING, EXTRA, COUNT, NULL_COUNT, BAD_SOURCE, BAD_FILE, SUM, MANIFEST) and the root test `tests/corpus_catalogs/cpr_corpus_manifest.rs`. Both also compare the manifest's
 kinds and expected sum with the kind table of the SD-38 content-unit inventory and fail closed on a mismatch. **They do not cover** field values, nested
 sub-table counts or whether a `source_page` is the right page: transcription accuracy beyond the manifest counts rests on a 10% sample compared with page
 images (SD-38 E1.V), not on a gate. Records are not Product-Identity screened (`docs/governance/license-matrix.md`, the Cyberpunk RED row).
@@ -393,7 +393,7 @@ kind, one module per kind:
   row. **This parser is not wired into `ir_converter.rs` or
   `SourceContentPayload`** — there is no `MonsterStatBlockRecord`
   variant on either enum, and its only caller in the repo is the
-  parser's own test suite (`crates/codex-ingest/tests/sd17_b_monster_stat_block.rs`). Its
+  parser's own test suite (`crates/codex-ingest/tests/lst_monster_stat_block_parser.rs`). Its
   output is read and transcribed into the rules-table package (`data/rules_tables/`)
   rather than flowing through the canonical-IR projection path
   automatically (see [rules-data-tables.md](./rules-data-tables.md)'s

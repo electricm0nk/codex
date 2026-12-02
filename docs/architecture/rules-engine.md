@@ -362,7 +362,7 @@ criteria select that no inventory unit stands for (Sorcerer's `CATEGORY:Sorcerer
 `cr_abilities_class.lst:2435`) converts as a `pool_option` rule granted by `Granter::Choice(<chooser>)`
 (`sheet_rule/pool_option.rs`, 274 options over 12 pools). Its `BONUS:VAR` contributions and `ABILITY:`
 edges are what switch a bloodline's lines on: a Draconic pick holds the record, its class skill, arcana,
-bonus spells and powers at the levels CRB p.75 states (`tests/sd36_bloodline_pick_option.rs`).
+bonus spells and powers at the levels CRB p.75 states (`tests/class_levels/sorcerer_bloodline_pick_holds_its_powers.rs`).
 
 A natural-attack helper (SD-36 F3c5): a `CATEGORY:Internal` row whose `TYPE:` carries `NaturalAttack`
 and that no inventory unit stands for (`Bite`, `ce_abilities_race.lst:249`; `Internal` is
@@ -384,7 +384,7 @@ filter offers `Rules { pool: <parent>, tags: <TYPE tags> }` (`Shaman ~ Spirit`, 
 `cr_classes.lst:55`; 47 lines). The held set holds an option recorded under a choice the character holds
 when the choice's option set selects it (`sheet_rule::offer_selects`) and its own gate includes; the
 option is the member record itself, which carries its own grants, so a Battle shaman holds Enemies' Bane
-from 8th and an Air cleric Electricity Resistance from 6th (`tests/sd36_f4pre_pool_choices.rs`).
+from 8th and an Air cleric Electricity Resistance from 6th (`tests/class_levels/domain_and_spirit_picks_hold_their_powers.rs`).
 
 A character's legacy Path-A pick (SD-36 F3c4): `choice:<pool> -> <ns>:<member>` is linked to the
 converted option it names by one rule, `sheet_rule::link_path_a_picks` -- the record whose slug is
@@ -405,9 +405,9 @@ power), and the held set prints each member line from the record at the level it
 30 of 32 bloodlines Computed single-class at every level
 (`artifacts/epic-f/stage-f2-f3/f3c4-bloodline-sweep-after.md`).
 
-Proved by `tests/sd36_multiclass_any_class.rs` (four mixes against hand-worked PF1 values,
+Proved by `tests/class_levels/multiclass_totals_match_hand_worked_sheets.rs` (four mixes against hand-worked PF1 values,
 `docs/release/SD-36-consolidation/artifacts/epic-f/stage-f2-f3/f3b-hand-worked.md`), and for
-Fighter+Wizard by `tests/sd21_multiclass_fighter_wizard_chassis_computes.rs` and the `sd24_multiclass_*`
+Fighter+Wizard by `tests/class_levels/multiclass_fighter_wizard_chassis_computes.rs` and the `sd24_multiclass_*`
 suite. The fractional save rule (+2 per good-save class, floored once) differs from CRB p.30's core rule
 (sum of per-class rounded saves) on some mixes; the hand-worked sheet names where.
 
@@ -1241,9 +1241,9 @@ Tests for this spine live in the repo-root `tests/` directory (integration tests
 API, not `#[cfg(test)]` unit tests inside `rules_core`). Representative files actually opened for
 this document:
 
-- `tests/ge06_pilot_base_computation.rs` — proves `compute_pilot_base_chassis` against the deterministic GE-06 Human Fighter level-1 fixture (`tests/fixtures/rules_core/pf1_human_fighter_level1_ge06_deterministic_input.txt`), asserting ability modifiers and base chassis values only.
-- `crates/codex-ingest/tests/sd20_tabletop_readiness_integration.rs` — the Epic 8 integration-closure test (lives in `codex-ingest`, not the root crate's `tests/`, because building its fixture corpus needs the real converter): runs the full boundary-contract pipeline (`classify_character_input` → `compute_pilot_with_corpus` → `to_pilot_receipt` → `printed_sheet_cell_map`) against a fixture and asserts every defined sheet cell is a real, non-`Blocked` number matching a golden `expected_output`.
-- `tests/sd13_progression/barbarian_level6.rs` (representative of ~400 per-class/per-level widening tests; one module of the single `sd13_progression` binary since SD-35 `AT-35-E1-003` — run it with `cargo test --test sd13_progression barbarian_level6::`) — chassis assertions only; the matrix-row assertion this file used to pair them with was stripped when the support-state matrix was retired (SD-36 D3).
+- `tests/character_records/pilot_ability_modifiers_and_base_chassis.rs` — proves `compute_pilot_base_chassis` against the deterministic GE-06 Human Fighter level-1 fixture (`tests/fixtures/rules_core/pf1_human_fighter_level1_ge06_deterministic_input.txt`), asserting ability modifiers and base chassis values only.
+- `crates/codex-ingest/tests/fighter_level1_printed_sheet_end_to_end.rs` — the Epic 8 integration-closure test (lives in `codex-ingest`, not the root crate's `tests/`, because building its fixture corpus needs the real converter): runs the full boundary-contract pipeline (`classify_character_input` → `compute_pilot_with_corpus` → `to_pilot_receipt` → `printed_sheet_cell_map`) against a fixture and asserts every defined sheet cell is a real, non-`Blocked` number matching a golden `expected_output`.
+- `tests/class_level_progression_2_to_10/barbarian_level6.rs` (representative of ~400 per-class/per-level widening tests; one module of the single `class_level_progression_2_to_10` binary since SD-35 `AT-35-E1-003` — run it with `cargo test --test class_level_progression_2_to_10 barbarian_level6::`) — chassis assertions only; the matrix-row assertion this file used to pair them with was stripped when the support-state matrix was retired (SD-36 D3).
 
 See [testing.md](./testing.md) for the full test-organization convention.
 
@@ -1278,7 +1278,7 @@ See [testing.md](./testing.md) for the full test-organization convention.
 3. Write `explain_<class>_level<N>_<feature>(input, out: &mut PilotBaseChassisComputation)` (or extend the class's existing per-level explainer) following an existing sibling's shape exactly: on the gated path, push a real `ComputationExplanation` with a stable `id` naming the feature (e.g. `"class_feature.rogue.trapfinding"`); on the ungated path, push a `ComputationDiagnostic { claim_blocking: true, .. }` naming exactly what is still unsupported — never a partial or fabricated value.
 4. Wire the new function into `compute_pilot_base_chassis`'s call sequence (`class_shared_core.rs`) in the same relative position as its sibling per-class calls.
 5. If this is the class's *first* grounded chassis content, add its predicate to `has_supported_class_chassis` (`class_shared_core.rs`) — skipping this step is the most common way a class's receipt stays `Blocked` despite real, correct explanation records (see §3's own note on this).
-6. Write the test first (TDD is non-negotiable, `AGENTS.md` rule 1): a `tests/sd<NN>_<class>_<feature>.rs` integration test, or a widening row in the `sd13_progression` binary (`tests/sd13_progression/<class>_level<N>.rs`) if this is a per-level-ceiling widening — see [testing.md](./testing.md).
+6. Write the test first (TDD is non-negotiable, `AGENTS.md` rule 1): a `tests/sd<NN>_<class>_<feature>.rs` integration test, or a widening row in the `class_level_progression_2_to_10` binary (`tests/class_level_progression_2_to_10/<class>_level<N>.rs`) if this is a per-level-ceiling widening — see [testing.md](./testing.md).
 
 ### Add a feat effect
 

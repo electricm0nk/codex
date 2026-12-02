@@ -245,7 +245,7 @@ fn fixture_provenance_matches_the_committed_corpus_records_own_source_block() {
 /// drift out of step with the family Gate 1's ledger already counted this
 /// unit's shape under. Shells out to `python3`, matching this repo's existing
 /// pattern of cross-language fixture consistency checks
-/// (`tests/sd27_pu_prose_derived_class_features_reach_the_sheet.rs` and
+/// (`tests/class_levels/unchained_prose_class_features_show_their_numbers.rs` and
 /// siblings shell out to corpus-walking scripts the same way); skips (not
 /// fails) rather than false-failing when `python3` is unavailable in a given
 /// CI image, since the Rust-side fixture-vs-evaluator checks above are the

@@ -317,7 +317,7 @@ run_preflight_disk() {
 # command when the oracle is absent or off-pin — placed in BOTH stage sets
 # (right after preflight-disk) because a `--quick` run with no
 # `PCGEN_CORPUS_ROOT` set does not fail today: corpus-gated tests print
-# `skipping: no PCGEN_CORPUS_ROOT...` and pass (e.g. `tests/sd17_b5_equipment.rs:501`),
+# `skipping: no PCGEN_CORPUS_ROOT...` and pass (e.g. `tests/lst_equipment_parser.rs:501`),
 # so a corpus-less quick run is a weaker green with nothing saying so.
 # ---------------------------------------------------------------------------
 
@@ -1692,7 +1692,8 @@ run_root_lib() {
 
 expected_test_suites() {
     local dir="${1:-$REPO_ROOT/tests}"
-    find "$dir" -maxdepth 1 -name '*.rs' -printf '%f\n' 2>/dev/null \
+    # a folder with a main.rs is one grouped program too: cargo prints it as `Running tests/<dir>/main.rs`
+    { find "$dir" -maxdepth 1 -name '*.rs' -printf '%f\n'; find "$dir" -mindepth 2 -maxdepth 2 -name main.rs -printf '%P\n'; } 2>/dev/null \
         | sed 's/\.rs$//' | sort
 }
 

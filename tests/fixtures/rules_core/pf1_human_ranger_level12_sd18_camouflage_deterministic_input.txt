@@ -1,7 +1,7 @@
 # SD18 deterministic Human Ranger level 12 Camouflage widening fixture.
 # Widens the accepted SD18 deterministic PF1 Core Rulebook Human Ranger
 # level-1..level-11 hybrid chassis baseline
-# (tests/sd18_ranger_level11_quarry.rs, the SD18 loop's most recent Ranger
+# (tests/class_features/ranger_level11_quarry.rs, the SD18 loop's most recent Ranger
 # ceiling) to Ranger level 12 as chosen input only. It names selections; it
 # does not contain derived, computed, or parity values. It is the level-11
 # fixture with the class level bumped and NO additional chosen selections,

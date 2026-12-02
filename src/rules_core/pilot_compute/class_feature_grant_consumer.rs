@@ -76,8 +76,8 @@
 //!    resulting `class_feature.<class>.corpus_record.*` ids by SHAPE
 //!    (the five `sd13_bard_level4..8_progression` closed-namespace
 //!    allowlists each gained one prefix carve-out; `sd13_wizard_level1_
-//!    prepared_spell_baseline`/`sd13_cleric_level1_spell_baseline`/
-//!    `sd13_sorcerer_level1_spell_baseline`'s `"spell"`-substring catches
+//!    prepared_spell_baseline`/`cleric_level1_class_features_and_spell_blockers`/
+//!    `sorcerer_level1_spell_baseline`'s `"spell"`-substring catches
 //!    each gained the same; `sd13_paladin_level8_progression`'s
 //!    `"resolve"`-substring catch gained an EXACT carve-out for
 //!    `class_feature.paladin.corpus_record.aura_of_resolve` alone, since
@@ -104,7 +104,7 @@
 //!    `"class_chassis.monk."`/`"class_feature.monk."` -- both ALREADY admit
 //!    this module's own `class_feature.<class>.corpus_record.*` id shape by
 //!    prefix (confirmed live by `sd25_druid_level_up_explanation_filter_
-//!    audit.rs`/`sd25_monk_level_up_explanation_filter_audit.rs`, both
+//!    audit.rs`/`monk_level_up_grants_every_new_explanation.rs`, both
 //!    updated this cycle, not weakened, to name the two new flat ids this
 //!    widening introduces -- see their own doc comments). Separately,
 //!    **`v06_work_inventory.rs`'s own `classify()` never reads
@@ -309,7 +309,7 @@ const OPEN_ENDED_CHOICE_POOL_KEYWORDS: [&str; 24] = [
     // Not a `CLASS_FEATURE_POOLS` entry (it is a resource POOL, not a
     // player CHOICE pool), but the identical "a dedicated mechanism
     // already tracks this magnitude, a flat roster fact is both redundant
-    // and collision-prone" shape. Found live: `sd20_levelup_monk.rs::
+    // and collision-prone" shape. Found live: `level_up_grants_monk.rs::
     // monk_level_3_to_4_grants_ki_pool_resource_change_and_slow_fall_
     // keeps_still_mind_unchanged` asserts `"Monk ~ Ki Pool"` (a real,
     // base-class, non-archetype key that survives every OTHER guard in
@@ -347,7 +347,7 @@ fn key_names_an_open_ended_choice_pool(key: &str) -> bool {
 /// direct read of `CharacterInput` and every `compute_*_chassis` function
 /// this module's caller dispatches through), so a character choosing the
 /// Airborne Ambusher archetype cannot be distinguished from a vanilla
-/// Fighter. Without this guard, `sd20_level_up_parity.rs::
+/// Fighter. Without this guard, `level_up_wire_fixture_round_trip.rs::
 /// level_up_fighter_1_to_2_parity_fixture_round_trips_through_the_real_
 /// engine` failed with the proof: a level-1-to-2 Fighter LevelUpPlan
 /// preview for a PLAIN, no-archetype fixture carried 24 EXTRA grants --
@@ -1162,7 +1162,7 @@ pub(super) fn push_generic_class_feature_grant_records(
     // rather than shadow.
     //
     // **Why this guard exists (found live, not anticipated).**
-    // `sd20_contract_level_up_preview.rs::
+    // `level_up_preview_matches_level_up_engine.rs::
     // compute_level_up_preview_carries_real_fighter_level_2_grants` failed:
     // Fighter's own hand-wired `class_feature.fighter.bravery` explanation
     // (the REAL +1 morale-bonus-vs-fear magnitude) and this module's
@@ -1715,7 +1715,7 @@ mod tests {
         // selection model for, so claiming it for every Fighter would be
         // exactly the "claims a specific outcome the character does not
         // have" fabrication this module exists to refuse.
-        // `sd20_level_up_parity.rs::
+        // `level_up_wire_fixture_round_trip.rs::
         // level_up_fighter_1_to_2_parity_fixture_round_trips_through_the_
         // real_engine` failed live before this filter existed, with 24 such
         // archetype-replacement facts all claimed simultaneously for one
@@ -1836,7 +1836,7 @@ mod tests {
         // archetype-qualified key that slugs down to the SAME id segment
         // via `pu_feature_slug`). `key_names_a_base_class_feature`
         // (added AFTER this guard, for the more severe archetype-
-        // fabrication finding `sd20_level_up_parity.rs` caught) already
+        // fabrication finding `level_up_wire_fixture_round_trip.rs` caught) already
         // excludes every archetype-qualified key from
         // `load_raw_grant_facts` before this guard ever runs, which
         // structurally eliminates the SAME population that used to produce
@@ -2095,7 +2095,7 @@ mod tests {
         // before this module ever runs) shares its trailing dot-segment
         // with this module's own `class_feature.fighter.corpus_record.
         // bravery` roster id. Without this guard,
-        // `sd20_contract_level_up_preview.rs::
+        // `level_up_preview_matches_level_up_engine.rs::
         // compute_level_up_preview_carries_real_fighter_level_2_grants`
         // fails live (confirmed: this test was added after that exact
         // failure, not written speculatively).

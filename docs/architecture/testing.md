@@ -18,8 +18,8 @@
 > §"The SD-36 Epic F instruments" (census, structural diff, sabotage parity, status-parity negative
 > controls, ui-smoke). Earlier pass: **2026-09-20 against `tranche/16` (`424e93e93c`)** (SD-36 Epic D truth-up +
 > this cycle's Epic C2 landed state: the `crates/codex-ingest` split (Epic A), the
-> `pilot_compute` submodule split (Epic C1), and the table-driven `tests/sd18_widening`/
-> `tests/sd13_progression` rewrite with vacuity guards and sabotage-parity proof (Epic C2.1/C2.2)
+> `pilot_compute` submodule split (Epic C1), and the table-driven `tests/class_level_progression_11_to_20`/
+> `tests/class_level_progression_2_to_10` rewrite with vacuity guards and sabotage-parity proof (Epic C2.1/C2.2)
 > are all committed and reflected below — both families' `rows.rs` exist and are documented in
 > "Table-driven test families" and in their own section below; fixed a stale internal anchor link
 > to that section left over from the "Epic C2, in progress" → "Epic C2, done" heading rename.
@@ -38,7 +38,7 @@
   `tools/release/test_emit_channel_index.py:106`'s local-import comment, which exists specifically
   so the RED phase (test written, `jsonschema` not yet installed) still collects.
 - **A test name is a claim, not a label.** A `tests/*.rs` file name states the originating slice
-  and the subject (`tests/sd35_class_feature_catalogs_read_converted_prose.rs`); a test function
+  and the subject (`tests/corpus_catalogs/class_feature_catalogs_serve_converted_prose.rs`); a test function
   name states the claim itself as a full sentence
   (`every_record_the_class_feature_catalogs_serve_has_converted_prose`). A reader should learn
   what broke from the failing test's name alone, before opening the file. See
@@ -162,7 +162,7 @@ that it is dev-only.*
   [The corpus bundle](#the-corpus-bundle-and-its-parity-test) below), `spell_catalog.rs`,
   `race_catalog.rs`, `equipment_catalog.rs`, `character_hub.rs`, `update/transaction.rs`,
   `characterHub/appendToCharacter.rs`, `rule_system_adapter.rs`, `pf1_adapter.rs`, and
-  `corpus_ingest_diagnostic.rs`, plus `update/seed.rs` and `update/deb_install.rs` (installed-state seeding and the `.deb` self-update verification, tested through injected `DebSystem`/config-dir seams). Four integration targets sit under `apps/desktop/src-tauri/tests/` (`ls apps/desktop/src-tauri/tests/*.rs | awk 'END{print NR}'` → 4). Because the crate has no lib target, two of them compile the modules they test by `#[path]`: `market_price_census.rs` (the Market price gate: every Market row is priced positive or listed in `data/price_overrides/price-unknown.json` with the sources tried; the included modules' own `#[cfg(test)]` suites build into this binary as well) and `old_save_loads_unchanged.rs` (declared `harness = false` in `Cargo.toml`, so `cfg(test)` is off, the module suites are not compiled a second time, and `main` runs one check: an old save keeps its AC and carried weight when it gains its `Default` set). `every_character_root_writer_mirrors.rs` is a source scan: every function that writes under a character root must call the campaign write-through. The fourth is `apps/desktop/src-tauri/tests/packaged_resources.rs`, an integration test that lays out only what `tauri.conf.json` bundles and asserts the rules engine can build the class roster from it (one `#[test]`, which must keep all its data-root checks because the data root it installs is process-wide), plus a second `#[test]` that the `pcg_import` sidecar and every print asset (fonts, `resources/print/*.typ`, `resources/print/looks/*.typ`) reach every installer (see [desktop-app.md](./desktop-app.md) §How the rules crate finds its data). The root crate gained `tests/no_baked_manifest_dir_in_production.rs` for the same defect class. Recorded floor: `BASELINE_DESKTOP_TESTS=1507` (frontend: `BASELINE_FRONTEND_TEST_FILES=198`) (re-derive: the
+  `corpus_ingest_diagnostic.rs`, plus `update/seed.rs` and `update/deb_install.rs` (installed-state seeding and the `.deb` self-update verification, tested through injected `DebSystem`/config-dir seams). Four integration targets sit under `apps/desktop/src-tauri/tests/` (`ls apps/desktop/src-tauri/tests/*.rs | awk 'END{print NR}'` → 4). Because the crate has no lib target, two of them compile the modules they test by `#[path]`: `market_price_census.rs` (the Market price gate: every Market row is priced positive or listed in `data/price_overrides/price-unknown.json` with the sources tried; the included modules' own `#[cfg(test)]` suites build into this binary as well) and `old_save_loads_unchanged.rs` (declared `harness = false` in `Cargo.toml`, so `cfg(test)` is off, the module suites are not compiled a second time, and `main` runs one check: an old save keeps its AC and carried weight when it gains its `Default` set). `every_character_root_writer_mirrors.rs` is a source scan: every function that writes under a character root must call the campaign write-through. The fourth is `apps/desktop/src-tauri/tests/packaged_resources.rs`, an integration test that lays out only what `tauri.conf.json` bundles and asserts the rules engine can build the class roster from it (one `#[test]`, which must keep all its data-root checks because the data root it installs is process-wide), plus a second `#[test]` that the `pcg_import` sidecar and every print asset (fonts, `resources/print/*.typ`, `resources/print/looks/*.typ`) reach every installer (see [desktop-app.md](./desktop-app.md) §How the rules crate finds its data). The root crate gained `tests/source_audits/no_baked_manifest_dir_in_production.rs` for the same defect class. Recorded floor: `BASELINE_DESKTOP_TESTS=1507` (frontend: `BASELINE_FRONTEND_TEST_FILES=198`) (re-derive: the
   desktop test-count line `scripts/verify.sh`'s `desktop` stage prints).
 
 ```
@@ -237,7 +237,7 @@ a diff there is a defect, not a re-baseline.
 
 Cyberpunk RED has no PCGen oracle, so its correctness rests on three things, none of them an oracle comparison.
 
-- **The corpus manifest check.** `python3 scripts/cpr_manifest_check.py --all` and the root test `tests/cpr_corpus_manifest.rs` are two independent
+- **The corpus manifest check.** `python3 scripts/cpr_manifest_check.py --all` and the root test `tests/corpus_catalogs/cpr_corpus_manifest.rs` are two independent
   implementations of the same checks (every manifest kind exists and holds exactly its `expected` records, every record has a `source_page` `pNNN` in
   `p001`..`p459`, no corpus file is unnamed, the manifest's kinds and expected sum equal the content-unit inventory's kind table). Each fails closed on
   planted corruptions (`--selftest` for the script; plant tests in the Rust twin). The Rust twin runs in `root-full`; the script is run by hand and by
@@ -399,7 +399,7 @@ fold's carry-over of each class's claim-blocking lines (14 of 187 negative contr
 reported with the mechanism that holds the tests, never as proof.
 
 **Status-parity negative controls** (`tests/common/mod.rs::assert_multiclass_status_parity`). The 187
-"multiclass X stays claim-blocked" tests (`sd18_widening`, `sd13_progression`, 43 top-level binaries)
+"multiclass X stays claim-blocked" tests (`class_level_progression_11_to_20`, `class_level_progression_2_to_10`, 43 top-level binaries)
 assert that a mix's receipt status equals the class-alone status and that its claim-blocking set, with
 the fold's `multiclass.<class>.` re-scope stripped, equals the class-alone set; vacuity guard: the mix
 loads at least two classes. Their fixtures are Blocked alone, so asserting `Computed` would fabricate a
@@ -531,7 +531,7 @@ the pinned `corpus_field` appears verbatim on the pinned `upstream_line`; the ex
 re-derive from that field by a reference implementation written IN THE TEST (a third
 implementation, so no two of generator/evaluator/test can share a bug); and the array is
 non-empty with one row per unit, so the file cannot become vacuous. These six files
-(`tests/derived_evaluator_fixture_check_class_feature.rs`,
+(`tests/corpus_catalogs/derived_evaluator_fixture_check_class_feature.rs`,
 `..._class_feature_consumer_quantity.rs`, `..._companion.rs`, `..._companion_save_dc.rs`,
 `..._monster.rs`, `..._monster_sla.rs`, `..._spell_range.rs`) each pull in the shared path helpers
 via `#[path = "support/paths.rs"] mod paths;` (see [Path helpers](#path-helpers-for-tests) below).
@@ -540,8 +540,8 @@ via `#[path = "support/paths.rs"] mod paths;` (see [Path helpers](#path-helpers-
 
 - **Integration tests live flat under `tests/*.rs`** (root `codex` crate) **or
   `crates/codex-ingest/tests/*.rs`** (the PCGen-conversion crate), one behavior per file, named by
-  originating slice — e.g. `tests/ge06_pilot_base_computation.rs`,
-  `crates/codex-ingest/tests/sd20_equipment_effects_parity.rs`,
+  originating slice — e.g. `tests/character_records/pilot_ability_modifiers_and_base_chassis.rs`,
+  `crates/codex-ingest/tests/equipment_effects_golden_fixture.rs`,
   `crates/codex-ingest/tests/golden_case_fixture_schema.rs`. This provenance-naming pattern makes
   it possible to `cargo test --test <name>` (add `-p codex-ingest` for the ingest crate) a single
   slice's behavior in isolation, and to `grep` the test suite by originating SD/GE without any
@@ -553,7 +553,7 @@ via `#[path = "support/paths.rs"] mod paths;` (see [Path helpers](#path-helpers-
 - **A large templated family is ONE binary with a per-row module, not one top-level file per
   row** (SD-35 `AT-35-E1-003`; see below and [conventions.md](./conventions.md)'s naming section).
   `cargo test --locked --no-run` is dominated by the library compile plus one link per binary, so
-  folding 89 separate `tests/sd18_*_widening.rs` files into one `tests/sd18_widening/main.rs` with
+  folding 89 separate `tests/sd18_*_widening.rs` files into one `tests/class_level_progression_11_to_20/main.rs` with
   89 `mod`-declared row files bought a cold-build drop from **188.97 s to 145.89 s** — a 22.8% cut out of 188.97 s —
   measured paired, back-to-back
   (`docs/release/SD-35-corpus-sheet-completion/artifacts/epic-1-tax-cut/build-time.json`).
@@ -561,22 +561,22 @@ via `#[path = "support/paths.rs"] mod paths;` (see [Path helpers](#path-helpers-
   unless the family is genuinely new — one more `tests/<name>.rs` is one more link on every build
   anyone ever runs.
 
-## The `tests/sd18_widening/` and `tests/sd13_progression/` families (Epic C2, done)
+## The `tests/class_level_progression_11_to_20/` and `tests/class_level_progression_2_to_10/` families (Epic C2, done)
 
 These are the two "roster + per-row module" families the tax cut above created, and the ones
 SD-36 Epic C2.1/C2.2 further consolidated by moving their two near-universal shapes to table rows
 (see [Table-driven test families](#table-driven-test-families) below for the general pattern):
 
-- **`tests/sd18_widening/main.rs`** declares a `roster!` macro expanding to one `mod <class>_level<N>;`
+- **`tests/class_level_progression_11_to_20/main.rs`** declares a `roster!` macro expanding to one `mod <class>_level<N>;`
   per row (e.g. `barbarian_level12`, `bard_level11_inspire`) — each still its own file. Run one row:
-  `cargo test --test sd18_widening <class>_level<N>::`. Run one class: `cargo test --test
-  sd18_widening <class>_level`.
-- **`tests/sd13_progression/main.rs`** is the same shape for the SD-13 per-class per-level
+  `cargo test --test class_level_progression_11_to_20 <class>_level<N>::`. Run one class: `cargo test --test
+  class_level_progression_11_to_20 <class>_level`.
+- **`tests/class_level_progression_2_to_10/main.rs`** is the same shape for the SD-13 per-class per-level
   progression proofs (`barbarian_level2` .. `barbarian_level10`, etc.).
 - **As of this verification, both families still have one file per (class, level) row** — the
   per-row `mod` structure itself was never the target of C2.1/C2.2; what moved was the BODY of the
   two near-universal negative-control shapes inside those files, onto `rows.rs` + a macro
-  (`tests/sd18_widening/rows.rs`: 182 rows; `tests/sd13_progression/rows.rs`: 143 rows), while every
+  (`tests/class_level_progression_11_to_20/rows.rs`: 182 rows; `tests/class_level_progression_2_to_10/rows.rs`: 143 rows), while every
   bespoke test kept its own hand-written body in its own file. `cargo test --locked -- --list` is
   byte-identical before and after in both families (saved artifact:
   `docs/release/SD-36-consolidation/receipts.md`'s Epic C2.1/C2.2 evidence section) — the row COUNT
@@ -586,13 +586,13 @@ SD-36 Epic C2.1/C2.2 further consolidated by moving their two near-universal sha
   this pass (receipts.md's "What stayed bespoke" table has the per-shape reasons for the rest).
 - Both families' shared `mod common;` (`tests/common/mod.rs`) provides `load()`/`explanation()`
   helpers hand-extracted from 300+ duplicate copies (SD-34 fable-review finding R10-F2); brought
-  in via `#[path = "../common/mod.rs"] mod common;` from `main.rs`. `tests/sd18_widening/support.rs`
+  in via `#[path = "../common/mod.rs"] mod common;` from `main.rs`. `tests/class_level_progression_11_to_20/support.rs`
   additionally collapses the `load()` + `compute_pilot_base_chassis()` two-line preamble that opened
   816 of that family's 891 tests into one `support::compute(fixture)` call (assert lines untouched).
 
 ## Table-driven test families
 
-The pattern `sd18_widening`/`sd13_progression` (Epic C2.1/C2.2) established for converting a
+The pattern `class_level_progression_11_to_20`/`class_level_progression_2_to_10` (Epic C2.1/C2.2) established for converting a
 large, near-duplicated hand-written test family into table data, without ever rewriting an
 assertion:
 
@@ -603,15 +603,15 @@ assertion:
   assertion the hand-written body used. The macro invocation sits in the SAME file, under the SAME
   module, with the SAME fn name the hand-written test had, so `cargo test -- --list` output never
   changes shape — only where the test BODY's text lives changes. See
-  `tests/sd13_progression/rows.rs`'s `recognition_negative_controls!` / `multiclass_negative_controls!`
-  and their invocation in `tests/sd13_progression/barbarian_level2.rs`, or
-  `tests/sd18_widening/rows.rs`'s `sd18_fighter_neg_control_test!` macro, for worked examples.
+  `tests/class_level_progression_2_to_10/rows.rs`'s `recognition_negative_controls!` / `multiclass_negative_controls!`
+  and their invocation in `tests/class_level_progression_2_to_10/barbarian_level2.rs`, or
+  `tests/class_level_progression_11_to_20/rows.rs`'s `sd18_fighter_neg_control_test!` macro, for worked examples.
   (Design note: a `macro_rules!` cannot iterate a *runtime* `const ROWS: &[Row]` to emit top-level
   items — Rust macros are compile-time/syntactic — so "the rows table" is expressed as the macro's
   own invocation syntax at each call site, one struct-literal-shaped row per test, immediately
   followed by the macro call that turns it into a `#[test]`.)
 - **The support.rs helper pattern.** Separately from row/macro conversion, a family-local
-  `support.rs` (`tests/sd18_widening/support.rs`) collapses a setup preamble every test shares
+  `support.rs` (`tests/class_level_progression_11_to_20/support.rs`) collapses a setup preamble every test shares
   (here, `load(fixture)` + `compute_pilot_base_chassis(&_)`) into one helper fn, leaving every
   test's own assert lines completely untouched — this is a mechanical, scripted substitution
   (`collapse_setup.py`), never a hand-edit, and only ever touches the fixed preamble lines, verified
@@ -636,8 +636,8 @@ assertion:
   after, assert the fixture actually changed, and assert the LOADED character (not just the
   computation's explanations) carries the class id/level the row's `new_sub` claims — see
   `sd18_boundary_neg_control_test!`/`sd18_multiclass_neg_control_test!` in
-  `tests/sd18_widening/rows.rs` and `multiclass_negative_controls!` in
-  `tests/sd13_progression/rows.rs`.
+  `tests/class_level_progression_11_to_20/rows.rs` and `multiclass_negative_controls!` in
+  `tests/class_level_progression_2_to_10/rows.rs`.
 - **How to add a row.** Extract the row's fields (fixture, prefixes/exact-ids, message text,
   `.replace()` strings, whatever the macro's row syntax takes) mechanically from the existing
   test's own source — never hand-type or re-derive a value — and confirm the extracted fields
@@ -661,7 +661,7 @@ assertion:
   # apply a single-line defect in src/, e.g.:
   #   src/rules_core/pilot_compute/class_barbarian.rs:2381
   #   let fortitude_save = level_value / 2 + 2;  ->  + 3;
-  cargo test --locked -j 2 --no-fail-fast --test sd13_progression --test sd18_widening \
+  cargo test --locked -j 2 --no-fail-fast --test class_level_progression_2_to_10 --test class_level_progression_11_to_20 \
     2>&1 | grep '^test .* FAILED$' | sed 's/ \.\.\. FAILED$//' | sort > failed-before.txt
   git apply -R defect.patch   # revert, confirm `git status -- src` is clean
   # ... after the test-file rewrite lands ...
@@ -793,8 +793,8 @@ PCGEN_CORPUS_ROOT=/path/to/pcgen/data cargo test --locked --test <suite-name> --
 *only* the ignored ones.
 
 **Pattern B — plain `#[test]` (no `#[ignore]`), runtime file-existence check with a graceful
-`eprintln!` skip.** Used in `crates/codex-ingest/tests/sd17_b5_equipment.rs` and
-`crates/codex-ingest/tests/sd17_b_metadata_kinds.rs`:
+`eprintln!` skip.** Used in `crates/codex-ingest/tests/lst_equipment_parser.rs` and
+`crates/codex-ingest/tests/lst_metadata_kind_parser.rs`:
 
 ```rust
 #[test]
@@ -812,19 +812,19 @@ fn real_corpus_cr_equip_arms_armor_parses_with_line_numbers_preserved() {
 
 These run under a plain `cargo test --locked -p codex-ingest` with no extra flags — no
 `PCGEN_CORPUS_ROOT` needed; it just self-skips (counted as a pass by `cargo test`) if the corpus
-isn't found. A third variant (`crates/codex-ingest/tests/sd17_b_races_and_abilities.rs`) wraps the
+isn't found. A third variant (`crates/codex-ingest/tests/lst_race_and_ability_parser.rs`) wraps the
 same check in an `Option`-returning `corpus_root()` helper — functionally identical, factored
 differently.
 
 **When adding a new corpus-gated test, match the pattern of the file you're adding to** — most
 `sd17_*`/`sd22_*` files (all now under `crates/codex-ingest/tests/`) use `#[ignore]` (Pattern A);
-`sd17_b5_equipment.rs` / `sd17_b_metadata_kinds.rs` / `sd17_b_races_and_abilities.rs` (same
+`lst_equipment_parser.rs` / `lst_metadata_kind_parser.rs` / `lst_race_and_ability_parser.rs` (same
 directory) use graceful-skip (Pattern B/C). A handful of `src/rules_core`-facing proofs that don't
 touch PCGen conversion at all stay in root `tests/*.rs` and use the same two patterns against
 `tests/support/paths.rs`'s `pcgen_data_root()`. **New corpus-gated tests should prefer the
 graceful-skip variant** (it runs clean with zero extra flags) unless you're adding to a file that
 already uses `#[ignore]`. Both patterns default to `$HOME/workspace/repos/pcgen/data` (resolved via
-`std::env::var("HOME")` at runtime, never a hardcoded literal — see `tests/no_foreign_home_paths.rs`
+`std::env::var("HOME")` at runtime, never a hardcoded literal — see `tests/source_audits/no_foreign_home_paths.rs`
 for why this repo guards against exactly that) when `PCGEN_CORPUS_ROOT` is unset, before failing
 (Pattern A) or skipping (Patterns B/C).
 
@@ -862,7 +862,7 @@ files across crates; it did not move fixture data): `boundary_contract_parity.js
 `damage_total_parity.json`, `equipment_effects_parity.json`, `feat_prereqs_parity.json`,
 `human_fighter_level_1_tabletop.json`, `level_up_parity.json`, `skill_allocation_parity.json`,
 `spellbook_parity.json`. Each is read from disk at test-run time by its own dedicated integration
-test **and** by `crates/codex-ingest/tests/sd20_tabletop_readiness_integration.rs`, which reads
+test **and** by `crates/codex-ingest/tests/fighter_level1_printed_sheet_end_to_end.rs`, which reads
 all eight for one cross-cutting readiness proof — via a hand-rolled JSON parser in every case (no
 `serde_json` dependency in these test files).
 
@@ -871,23 +871,23 @@ all eight for one cross-cutting readiness proof — via a hand-rolled JSON parse
 fixture directory itself did not move, so each side needed a different way back to it):
 
 ```rust
-// tests/sd20_contract_boundary_parity.rs — stayed in the root `codex` crate:
+// tests/character_records/boundary_contract_wire_fixture_round_trip.rs — stayed in the root `codex` crate:
 let mut path = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
 path.push("tests/fixtures/wire/sd20/boundary_contract_parity.json");
 ```
 ```rust
-// crates/codex-ingest/tests/sd20_equipment_effects_parity.rs — moved to codex-ingest,
+// crates/codex-ingest/tests/equipment_effects_golden_fixture.rs — moved to codex-ingest,
 // whose own CARGO_MANIFEST_DIR is two directories short of the fixture:
 let mut path = codex_ingest::repo_root(); // crates/codex-ingest/src/lib.rs: CARGO_MANIFEST_DIR/../.. , canonicalized
 path.push("tests/fixtures/wire/sd20/equipment_effects_parity.json");
 ```
 
-Four dedicated test files stayed at root (`tests/sd20_contract_boundary_parity.rs`,
-`tests/sd20_feat_prereqs_parity.rs`, `tests/sd20_level_up_parity.rs`,
-`tests/sd20_skill_allocation_parity.rs`); four moved to `crates/codex-ingest/tests/`
-(`sd20_damage_total_parity.rs`, `sd20_equipment_effects_parity.rs`, `sd20_spellbook_parity.rs`,
+Four dedicated test files stayed at root (`tests/character_records/boundary_contract_wire_fixture_round_trip.rs`,
+`tests/character_records/feat_prereqs_wire_fixture_round_trip.rs`, `tests/character_records/level_up_wire_fixture_round_trip.rs`,
+`tests/character_records/skill_allocation_wire_fixture_round_trip.rs`); four moved to `crates/codex-ingest/tests/`
+(`weapon_damage_golden_fixture.rs`, `equipment_effects_golden_fixture.rs`, `spellbook_coverage_golden_fixture.rs`,
 and the `human_fighter_level_1_tabletop.json` reader,
-`sd20_tabletop_readiness_integration.rs`) — re-derive the current split with
+`fighter_level1_printed_sheet_end_to_end.rs`) — re-derive the current split with
 `grep -rl '<fixture>.json' tests/*.rs crates/codex-ingest/tests/*.rs` for any fixture before
 assuming its reader's location. These fixtures are consumed exclusively by test code — nothing
 under `src/` or `apps/desktop/src-tauri/src/` reads them.
@@ -923,7 +923,7 @@ you edit a fixture here, both lanes must be re-run and their verdicts must agree
   information.
 - **Don't write a new top-level `tests/<name>.rs` for one more row of an existing templated
   family.** Add a module to that family's roster instead — see
-  [The `tests/sd18_widening/` and `tests/sd13_progression/` families](#the-testssd18_widening-and-testssd13_progression-families-epic-c2-done)
+  [The `tests/class_level_progression_11_to_20/` and `tests/class_level_progression_2_to_10/` families](#the-testssd18_widening-and-testssd13_progression-families-epic-c2-done)
   above.
 - **Don't treat a `#[cfg(test)]`-only helper as dead code you can delete.** Several
   `src/support/paths.rs` functions (`corpus_root_if_set`, `pcgen_corpus_root`, `corpus_subdir`)

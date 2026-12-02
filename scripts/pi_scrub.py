@@ -49,9 +49,9 @@ must import `scrub_name_pi_tokens` from HERE — never re-define it locally.
 home for `PI_BLACKLIST_TERMS`, `canonicalize`, and `normalized_term_hit`** —
 the case-fold + bounded-OCR-confusion + word-boundary blacklist scan that
 `decisions.md §19a` amendment 3b mandates. Before this cycle, three review
-scripts (`sd32_t9_pi_review_companion_monsterability.py`,
-`sd32_t9_pi_review_feat_equipment.py`, `sd32_t9_pi_review_spell.py`) plus
-`sd32_t9_pi_exposure_audit.py` each carried an independent copy of the term
+scripts (`pi_review_companion_monster_ability.py`,
+`pi_review_feat_equipment.py`, `pi_review_spell.py`) plus
+`pi_exposure_audit.py` each carried an independent copy of the term
 list and/or the fold function — a duplication-drift shape identical to the
 one this module's `scrub_name_pi_tokens` was already extracted to fix. All
 four now import from here; none re-defines it.
@@ -71,8 +71,8 @@ PI_MARKER_REDACTED = "redacted"
 # ---------------------------------------------------------------------------
 
 # Script-side copy, byte-identical across the four call sites this module now
-# unifies (verified before the merge: `sd32_t9_pi_exposure_audit.py` and
-# `sd32_t9_pi_review_feat_equipment.py` both asserted `len == 60` over an
+# unifies (verified before the merge: `pi_exposure_audit.py` and
+# `pi_review_feat_equipment.py` both asserted `len == 60` over an
 # identical ordered list). `ogl-pi-blacklist.md §2.3c`: this list used to lag
 # the Rust production constant `src/rules_core/pi_screening.rs::
 # PI_BLACKLIST_TERMS` by one term (`§12b`'s twin-implementation divergence,
@@ -224,7 +224,7 @@ def normalized_term_hit(free_text: str) -> str | None:
     the term side (both un-rn-folded), so the plain-spelling catch this term
     was added for (`ogl-pi-blacklist.md §4`, ACG override) still works.
 
-    See `scripts/tests/test_sd32_t9_pi_normalization_and_inheritance.py` for
+    See `scripts/tests/test_pi_term_normalization_and_copy_inheritance.py` for
     the RED proof (word-boundary guard removed -> "next" false-positives;
     rn->m exemption removed -> "a tight jam" false-positives) and the GREEN
     fix, plus the recorded incident strings (`Cayden CaiLean`, `lrori`)

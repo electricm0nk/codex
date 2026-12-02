@@ -2,7 +2,7 @@
 #
 # Human Fighter level 5 with mid-ability scores, Human bonus feat selected
 # (Dodge), and the deterministic Longsword / Chain Shirt / no-shield
-# posture. Used by tests/sd18_preloop_consumer_compose.rs to verify that
+# posture. Used by tests/corpus_compose_to_pilot_compute.rs to verify that
 # the consumer-side composer accepts a Human Fighter level 5 input and
 # produces a ComposedCharacterInput that reaches pilot_compute.rs without
 # panic. The corpus-side of the composition is constructed in the test

@@ -3379,7 +3379,7 @@ fn sheet_skill_row_ids() -> Vec<String> {
 }
 
 /// The ability that governs a Skills panel row, by the engine's own key-ability sets
-/// (`equipment_effects::skill_set_rows`, held to the book's skill records by `tests/worn_vs_carried.rs`).
+/// (`equipment_effects::skill_set_rows`, held to the book's skill records by `tests/character_records/worn_vs_carried.rs`).
 fn sheet_skill_ability(skill_id: &str, modifiers: codex::rules_core::pilot_compute::AbilityModifiers) -> Option<(&'static str, i16)> {
     use codex::rules_core::equipment_effects::skill_set_rows;
     [
@@ -10762,7 +10762,7 @@ mod tests {
         // grace / mercy were unimplemented while the per-class decomposition
         // dispatched on the same input grounds those burdens for real (or as
         // correct level-1 absences) -- see
-        // `tests/hybrid_diagnostic_grounded_contradiction.rs`.
+        // `tests/character_records/hybrid_diagnostic_grounded_contradiction.rs`.
         //
         // v0.6 alpha swarm (2026-07-28): the remaining hybrid SPELL diagnostic
         // (`class_spell.hybrid.paladin.unsupported`) has now been retired too, so
@@ -10773,7 +10773,7 @@ mod tests {
         // CORRECT computed answer, not a missing one -- and the per-class
         // decomposition already grounds it (effective caster level 0, access
         // ceiling 0, zero prepared spells). See
-        // `tests/v06_hybrid_level1_no_spellcasting_is_computed.rs`.
+        // `tests/class_features/paladin_ranger_spellcasting_starts_at_level_4.rs`.
         assert_eq!(
             claim_blocking_diagnostic_ids("race:human", "class:paladin", 1),
             BTreeSet::new(),
@@ -10797,7 +10797,7 @@ mod tests {
         // tracking were unimplemented while the per-class decomposition
         // dispatched on the same input grounds Track and the Favored Enemy flat
         // surface for real -- see
-        // `tests/hybrid_diagnostic_grounded_contradiction.rs`.
+        // `tests/character_records/hybrid_diagnostic_grounded_contradiction.rs`.
         //
         // v0.6 alpha swarm (2026-07-28): the remaining hybrid SPELL diagnostic
         // (`class_spell.hybrid.ranger.unsupported`) has now been retired too, so
@@ -10806,7 +10806,7 @@ mod tests {
         // (`cr_classes.lst`'s `CLASS:Ranger` block has no `CAST:` row at all
         // before level 4), so a level-1 Ranger's absent spell posture is the
         // CORRECT computed answer, not a missing one. See
-        // `tests/v06_hybrid_level1_no_spellcasting_is_computed.rs`.
+        // `tests/class_features/paladin_ranger_spellcasting_starts_at_level_4.rs`.
         assert_eq!(
             claim_blocking_diagnostic_ids("race:human", "class:ranger", 1),
             BTreeSet::new(),
@@ -17261,7 +17261,7 @@ mod tests {
     }
 
     #[test]
-    fn feat_budget_rows_read_the_book_for_the_classes_e1_mc_refuted() {
+    fn feat_budget_rows_read_the_book_for_the_refuted_classes() {
         let granted = |class: &str, level: u8, pool: &str| {
             let input = compose_character_input(&request_for_class("race:elf", class, level));
             let base = compute_pilot_base_chassis(&input);

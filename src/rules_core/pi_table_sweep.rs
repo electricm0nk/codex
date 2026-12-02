@@ -23,7 +23,7 @@
 //!    A non-empty result is a hard stop for that record.
 //! 2. [`sweep_dir`] + [`reconcile`] — the standing gate over the whole tree,
 //!    run by the `pi_sweep_rules_tables` binary and by
-//!    `tests/pi_table_sweep.rs`, so a leak cannot land through any path,
+//!    `tests/corpus_catalogs/pi_table_sweep.rs`, so a leak cannot land through any path,
 //!    including a hand edit.
 //!
 //! Hits that pre-date the gate and are owned by other bundles live in

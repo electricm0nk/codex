@@ -2003,11 +2003,11 @@ pub fn sweep_prestige(
 // The EXISTING multiclass negative-control tests (§2, "Mix panel"; §5,
 // review finding 8) already pin 185 real (class, level) + (class, level)
 // mixes -- `scripts/extract_multiclass_census_panel.py` extracts every one
-// of them MECHANICALLY from its own source (`tests/sd18_widening/rows.rs`'s
+// of them MECHANICALLY from its own source (`tests/class_level_progression_11_to_20/rows.rs`'s
 // `MULTICLASS_NEG_ROWS`, the hand-written tests inside
-// `tests/sd18_widening/*.rs` that are NOT part of that array,
-// `tests/sd13_progression/rows.rs`'s `multiclass_negative_controls!`
-// invocations, the hand-written tests inside `tests/sd13_progression/*.rs`
+// `tests/class_level_progression_11_to_20/*.rs` that are NOT part of that array,
+// `tests/class_level_progression_2_to_10/rows.rs`'s `multiclass_negative_controls!`
+// invocations, the hand-written tests inside `tests/class_level_progression_2_to_10/*.rs`
 // that don't call that macro, and every hand-written top-level file with
 // its own such test) into the committed
 // `tests/fixtures/rules_core/multiclass_census_panel.json`. This section
@@ -3583,8 +3583,8 @@ mod tests {
     /// Three independent, stated commands, re-derivable by hand:
     ///
     /// ```text
-    /// git grep -ohE 'multiclass_[a-z0-9_]+_is_not_promoted_by_this_slice' -- tests/sd18_widening/ | sort -u | wc -l
-    /// git grep -ohE 'multiclass_[a-z0-9_]+_is_not_promoted_by_this_slice' -- tests/sd13_progression/ | sort -u | wc -l
+    /// git grep -ohE 'multiclass_[a-z0-9_]+_is_not_promoted_by_this_slice' -- tests/class_level_progression_11_to_20/ | sort -u | wc -l
+    /// git grep -ohE 'multiclass_[a-z0-9_]+_is_not_promoted_by_this_slice' -- tests/class_level_progression_2_to_10/ | sort -u | wc -l
     /// find tests -maxdepth 1 -name '*.rs' -print0 | xargs -0 grep -l 'fn multiclass_.*_is_not_promoted_by_this_slice' | wc -l
     /// ```
     ///
@@ -3597,8 +3597,8 @@ mod tests {
     /// AND a hand-written `fn <name>(` definition (the tests in the same
     /// directories that don't call the shared macro), because both shapes
     /// spell the bare identifier as literal text somewhere in the file --
-    /// verified against `cargo test --test sd18_widening -- --list \|
-    /// grep -c multiclass` (88) and `cargo test --test sd13_progression
+    /// verified against `cargo test --test class_level_progression_11_to_20 -- --list \|
+    /// grep -c multiclass` (88) and `cargo test --test class_level_progression_2_to_10
     /// -- --list \| grep -c multiclass` (84) matching byte-for-byte at
     /// authoring time (not re-run here: spawning a nested `cargo test`
     /// from inside `cargo test --lib` would violate this repo's
@@ -3630,8 +3630,8 @@ mod tests {
             unique.len()
         };
 
-        let sd18_widening_count = unique_identifier_count("tests/sd18_widening/");
-        let sd13_progression_count = unique_identifier_count("tests/sd13_progression/");
+        let sd18_widening_count = unique_identifier_count("tests/class_level_progression_11_to_20/");
+        let sd13_progression_count = unique_identifier_count("tests/class_level_progression_2_to_10/");
 
         let find_output = Command::new("bash")
             .arg("-c")
@@ -3660,7 +3660,7 @@ mod tests {
             panel.len(),
             measured,
             "mix panel has {} rows but the measured multiclass negative-control test count is \
-             {sd18_widening_count} (sd18_widening) + {sd13_progression_count} (sd13_progression) \
+             {sd18_widening_count} (class_level_progression_11_to_20) + {sd13_progression_count} (class_level_progression_2_to_10) \
              + {top_level_count} (hand-written top-level files) = {measured} -- re-run \
              `python3 scripts/extract_multiclass_census_panel.py` and commit the result",
             panel.len()

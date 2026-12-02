@@ -499,7 +499,7 @@ fn rust_string(value: &str) -> String {
 
 /// The corpus checkout, from the environment only.
 ///
-/// No default and no tilde expansion: `tests/no_foreign_home_paths.rs` treats
+/// No default and no tilde expansion: `tests/source_audits/no_foreign_home_paths.rs` treats
 /// both an absolute `/home/<someone>` literal and an unexpanded `~` default in
 /// Rust source as failures, and it is right to — a baked-in path is one
 /// machine's truth shipped as everyone's. Same variable

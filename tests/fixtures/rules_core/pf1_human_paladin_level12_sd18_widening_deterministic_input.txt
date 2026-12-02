@@ -1,6 +1,6 @@
 # SD18 deterministic Human Paladin level 12 widening fixture.
 # Widens the accepted SD18 level-11 Aura of Justice fixture
-# (tests/sd18_paladin_level11_aura_of_justice.rs) to level 12 as chosen
+# (tests/class_features/paladin_level11_aura_of_justice.rs) to level 12 as chosen
 # input only. It names selections; it does not contain derived, computed,
 # or parity values. It preserves the accepted Human race-choice seam
 # (ability-bonus and bonus-feat), the deterministic Longsword / Chain Shirt

@@ -880,7 +880,7 @@ mod tests {
     /// `docs/work-inventory.json`: `F1  113  Flat-constant magnitude (bare
     /// literal)`.
     #[test]
-    fn f1_population_matches_the_current_true_formula_bearing_count_not_the_stale_sd32_census() {
+    fn f1_population_matches_the_current_true_formula_bearing_count_not_the_stale_backlog_census() {
         let root = repo_root();
         let report = run_corpus_wide_scan(&root).expect("corpus-wide scan must succeed");
         let f1 = report.families.get("F1").expect("F1 must be present in the report");

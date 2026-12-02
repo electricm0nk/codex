@@ -48,8 +48,62 @@ def regroup(text):
     return text
 
 
+def maps(rows):
+    path_map, stem_map = [], []
+    for r in rows:
+        if r["kind"] == "dir":
+            path_map += [(r["old"] + "/", r["new"] + "/"), (r["old"], r["new"])]
+            stem_map.append((Path(r["old"]).name, Path(r["new"]).name))
+    for r in rows:
+        if r["kind"] == "file":
+            path_map.append((r["old"], r["new"]))
+            so, sn = Path(r["old"]).stem, Path(r["new"]).stem
+            if so != sn and so not in BARE_SKIP:
+                stem_map.append((so, sn))
+    return path_map, stem_map
+
+
+def rewrite_references(rows, path_map, stem_map):
+    """One pass per file: old paths first (longest first), then old stems as whole tokens."""
+    paths, stems = dict(path_map), dict(stem_map)
+    path_rx = re.compile(r"(?<![A-Za-z0-9_\-/])(" + "|".join(map(re.escape, sorted(paths, key=len, reverse=True)))
+                         + r")(?![A-Za-z0-9_\-])")
+    stem_rx = re.compile(r"(?<![A-Za-z0-9_\-])(" + "|".join(map(re.escape, sorted(stems, key=len, reverse=True)))
+                         + r")(?![A-Za-z0-9_])")
+    probe = re.compile("|".join(map(re.escape, set(stems) | {Path(p).stem for p in paths})))
+    own_pkg = {"/".join(Path(r["old"]).parts[:3]) + "/": r for r in rows if r["old"].startswith("docs/release/")}
+    changed = 0
+    for f in git("ls-files", "-z").split("\0"):
+        if not f or f == str(SLOW) or not Path(f).is_file():
+            continue
+        pkg_rows = [r for k, r in own_pkg.items() if f.startswith(k)]
+        if f.startswith(HISTORY) and not pkg_rows:
+            continue
+        try:
+            text = Path(f).read_text()
+        except (UnicodeDecodeError, IsADirectoryError):
+            continue
+        if not probe.search(text):
+            continue
+        if pkg_rows:
+            new = text
+            for r in pkg_rows:
+                new = tok(Path(r["old"]).name).sub(Path(r["new"]).name, new)
+                new = tok(Path(r["old"]).stem).sub(Path(r["new"]).stem, new)
+        else:
+            new = path_rx.sub(lambda m: paths[m.group(1)], text)
+            new = stem_rx.sub(lambda m: stems[m.group(1)], new)
+        if new != text:
+            Path(f).write_text(new)
+            changed += 1
+    print(f"files with references rewritten {changed}")
+
+
 def main():
     rows = list(csv.DictReader(open(MAP), delimiter="\t"))
+    if sys.argv[2:] == ["--references-only"]:  # resume after the move stage (the first run's pass was too slow)
+        rewrite_references(rows, *maps(rows))
+        return
     if git("status", "--porcelain"):
         sys.exit("tree not clean")
     members = defaultdict(list)
@@ -114,40 +168,9 @@ def main():
             line = "\t".join([ws, suite, test, sec])
         out.append(line)
     SLOW.write_text("\n".join(out) + "\n")
-    # references
-    path_rx = [(re.compile(r"(?<![A-Za-z0-9_\-/])" + re.escape(a) + r"(?![A-Za-z0-9_\-])" if not a.endswith("/")
-                           else r"(?<![A-Za-z0-9_\-/])" + re.escape(a)), b) for a, b in
-               sorted(path_map, key=lambda x: -len(x[0]))]
-    # a root program is also cited relative to the repo as `tests/<stem>.rs`; covered by its full old path
-    stem_rx = [(tok(a), b) for a, b in sorted(stem_map, key=lambda x: -len(x[0]))]
-    own_pkg = {str(Path(r["old"]).parts[0:3] and "/".join(Path(r["old"]).parts[:3])) + "/": r for r in rows
-               if r["old"].startswith("docs/release/")}
-    changed = 0
-    for f in git("ls-files", "-z").split("\0"):
-        if not f or f == str(SLOW) or not Path(f).is_file():
-            continue
-        pkg_rows = [r for k, r in own_pkg.items() if f.startswith(k)]
-        if f.startswith(HISTORY) and not pkg_rows:
-            continue
-        try:
-            text = Path(f).read_text()
-        except (UnicodeDecodeError, IsADirectoryError):
-            continue
-        new = text
-        if pkg_rows:
-            for r in pkg_rows:
-                new = tok(Path(r["old"]).name).sub(Path(r["new"]).name, new)
-                new = tok(Path(r["old"]).stem).sub(Path(r["new"]).stem, new)
-        else:
-            for rx, b in path_rx:
-                new = rx.sub(b, new)
-            for rx, b in stem_rx:
-                new = rx.sub(b, new)
-        if new != text:
-            Path(f).write_text(new)
-            changed += 1
+    rewrite_references(rows, path_map, stem_map)
     print(f"moved {sum(r['kind'] in ('file', 'dir') for r in rows)}; functions {len(fn_map)}; "
-          f"areas {len(members)} ({sum(map(len, members.values()))} modules); files with references rewritten {changed}")
+          f"areas {len(members)} ({sum(map(len, members.values()))} modules)")
 
 
 if __name__ == "__main__":

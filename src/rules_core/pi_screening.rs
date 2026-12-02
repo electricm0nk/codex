@@ -205,7 +205,7 @@ pub fn classify_field_sf(field_name: &str, value: &str) -> (License, Option<Stri
 // (found by the `class_feature` lane, closed by the SD-32 integrity-sweep
 // cycle, 2026-08-23): this copy and `pi_scrub.py`'s used to disagree by one
 // term -- `pi_scrub.py`'s copy now carries the same trailing per-book
-// addition this array does, and `tests/pi_blacklist_terms_rust_python_agree.rs`
+// addition this array does, and `tests/source_audits/pi_blacklist_terms_rust_python_agree.rs`
 // fails the build if the two ever diverge again. Every OTHER behaviour (fold
 // table, word-boundary rule, concatenated-match bound) is a byte-identical
 // port.

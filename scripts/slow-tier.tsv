@@ -22,7 +22,7 @@ root	unittests src/lib.rs [codex]	rules_core::equipment_resolver::tests::the_two
 root	unittests src/lib.rs [codex]	rules_core::feat_budget::tests::a_blue_holding_psionic_prodigy_gets_only_unlocked_talent	66.718
 root	unittests src/lib.rs [codex]	rules_core::ability_budget::tests::sorcerer_bloodline_pool_is_granted_one_at_level_one	316.413
 root	unittests src/lib.rs [codex]	rules_core::feat_budget::tests::feat_budget_an_offered_pool_only_takes_what_the_book_lists	66.44
-root	unittests src/lib.rs [codex]	rules_core::ability_budget::tests::ability_budget_class_features_granted_pools_on_e0_1_data_gap_list_render_their_sentence	328.484
+root	unittests src/lib.rs [codex]	rules_core::ability_budget::tests::ability_budget_class_features_granted_pools_on_the_data_gap_list_render_their_sentence	328.484
 root	unittests src/lib.rs [codex]	rules_core::feat_budget::tests::feat_budget_a_repeated_line_counts_once	117.973
 root	unittests src/lib.rs [codex]	rules_core::display_name::tests::no_display_name_of_any_kind_holds_a_placeholder_the_proposal_does_not_cover	185.737
 root	unittests src/lib.rs [codex]	rules_core::class_census::tests::f3c_carriers_named_through_at_least_any_and_not_reach_the_engine	292.376
@@ -47,13 +47,13 @@ root	unittests src/lib.rs [codex]	rules_core::class_census::tests::every_prestig
 root	unittests src/lib.rs [codex]	rules_core::pilot_compute::class_facts_sheet_rules::tests::every_roster_class_answer_is_counted	429.406
 root	unittests src/lib.rs [codex]	rules_core::ability_budget::tests::ability_budget_class_features_census_every_class_granted_choice_site_is_reachable_or_a_named_card	2912.04
 root	unittests src/bin/class_census.rs [class_census]	tests::partition_non_prestige_never_folds_in_the_prestige_ids	851.382
-root	tests/sd27_alternate_racial_trait_reachability.rs [sd27_alternate_racial_trait_reachability]	every_alternate_computes_on_its_own_race_without_an_unknown_key_diagnostic	145.356
-root	tests/sd27_pu_class_wiring_pin.rs [sd27_pu_class_wiring_pin]	every_class_chassis_and_hit_point_total_matches_its_pinned_value	63.526
-root	tests/sd36_class_skill_from_record.rs [sd36_class_skill_from_record]	every_census_class_prints_the_class_skill_bonus_its_record_grants	121.508
-root	tests/sd36_f3_polish.rs [sd36_f3_polish]	p1_scan_every_class_line_that_speaks_of_a_base_attack_bonus_is_classified	201.201
-root	tests/sd36_f4_link_pick_namespace.rs [sd36_f4_link_pick_namespace]	no_linked_pick_over_the_non_prestige_population_comes_from_a_foreign_pool	382.201
-root	tests/sd36_multiclass_any_class.rs [sd36_multiclass_any_class]	skill_points_unknown_fires_only_for_a_class_still_lacking_the_row	97.562
-root	tests/v06_caster_level_every_casting_class.rs [v06_caster_level_every_casting_class]	every_casting_class_grounds_its_caster_level_at_every_level	155.933
+root	tests/race_rules/main.rs [race_rules]	alternate_racial_traits_change_computed_values::every_alternate_computes_on_its_own_race_without_an_unknown_key_diagnostic	145.356
+root	tests/class_levels/main.rs [class_levels]	class_chassis_and_hit_points_pin::every_class_chassis_and_hit_point_total_matches_its_pinned_value	63.526
+root	tests/class_levels/main.rs [class_levels]	class_skill_bonus_follows_class_record::every_census_class_prints_the_class_skill_bonus_its_record_grants	121.508
+root	tests/class_levels/main.rs [class_levels]	multiclass_sheet_line_details::p1_scan_every_class_line_that_speaks_of_a_base_attack_bonus_is_classified	201.201
+root	tests/class_levels/main.rs [class_levels]	choice_pick_links_within_its_namespace::no_linked_pick_over_the_non_prestige_population_comes_from_a_foreign_pool	382.201
+root	tests/class_levels/main.rs [class_levels]	multiclass_totals_match_hand_worked_sheets::skill_points_unknown_fires_only_for_a_class_still_lacking_the_row	97.562
+root	tests/class_levels/main.rs [class_levels]	caster_level_per_casting_class::every_casting_class_grounds_its_caster_level_at_every_level	155.933
 root	unittests src/lib.rs [codex_ingest]	pcgen_import::sheet_rule::codex_id_row_key_tests::a_row_key_names_the_codex_id_keyed_record	273.411
 root	tests/ability_pool_picks.rs [ability_pool_picks]	summoner_class_selection_is_a_converted_choice_with_members	269.174
 root	tests/ability_pool_picks.rs [ability_pool_picks]	a_pool_member_that_does_not_resolve_is_a_named_defect	277.099

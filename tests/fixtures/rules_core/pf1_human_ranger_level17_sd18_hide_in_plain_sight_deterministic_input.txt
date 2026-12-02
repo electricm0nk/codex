@@ -1,7 +1,7 @@
 # SD18 deterministic Human Ranger level 17 Hide in Plain Sight widening
 # fixture.
 # Widens the accepted SD18 deterministic Human Ranger level-1..level-16
-# hybrid chassis (tests/sd18_ranger_level16_improved_evasion.rs, the loop's
+# hybrid chassis (tests/class_features/ranger_level16_improved_evasion.rs, the loop's
 # most recent Ranger ceiling) to Ranger level 17 as chosen input only. It
 # names selections; it does not contain derived, computed, or parity
 # values. It is the level-16 fixture with the class level bumped -- no new

@@ -370,8 +370,8 @@ pub(super) const HALF_ORC_RACE_ID: &str = "race:half-orc";
 /// `combat_size_modifiers` (`race_size_for_race_token`) already applies the
 /// real PF1 AC/attack/CMB/CMD size term to ANY race string it resolves,
 /// unconditionally, inside `compute_combat_baseline` -- proven for Kobold,
-/// Svirfneblin and Goblin by `tests/sd27_size_modifiers_to_armor_class.rs`
-/// and `tests/sd27_size_modifiers_to_touch_cmb_cmd_and_attack.rs` (`RACES`
+/// Svirfneblin and Goblin by `tests/character_records/size_modifiers_on_armor_class.rs`
+/// and `tests/character_records/size_modifiers_on_touch_cmb_cmd_and_attack.rs` (`RACES`
 /// tables in both), and for Grippli by this module's own
 /// `size_only_race_trait_bundle_tests`. What was still missing was
 /// record-level provability: each of these four characters' sheet showed
@@ -491,7 +491,7 @@ mod size_only_race_trait_bundle_tests {
 
     /// The new explanation must not shadow or duplicate `combat_size_modifiers`'s
     /// own real AC number -- the +1 must still land on `defense.baseline_armor_class`
-    /// exactly as `tests/sd27_size_modifiers_to_armor_class.rs` already proves,
+    /// exactly as `tests/character_records/size_modifiers_on_armor_class.rs` already proves,
     /// unaffected by this cycle's own addition.
     #[test]
     fn the_new_explanation_does_not_change_the_real_armor_class_total() {

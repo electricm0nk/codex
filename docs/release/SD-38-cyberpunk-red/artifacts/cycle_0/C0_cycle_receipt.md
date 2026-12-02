@@ -2,7 +2,7 @@
 
 - **Card ID:** C0
 - **Commit SHA:** 1102f34aab (package), a53be2166a (Workflow script), 36d7c51beb (run id in progress.md)
-- **Files touched:** `docs/release/SD-38-cyberpunk-red/**` (16 chassis files, `artifacts/cycle_0/{inventory/*,sd38-workflow.js,gen_sd38_workflow.py}`)
+- **Files touched:** `docs/release/SD-38-cyberpunk-red/**` (16 chassis files, `artifacts/cycle_0/{inventory/*,sd38-workflow.js,gen_workflow.py}`)
 - **Dual-audit result:** not applicable (planning docs only; no `src/`, `apps/`, `crates/`, `scripts/`, `tests/`, `data/` paths): `git show --name-only --format= 1102f34aab a53be2166a 36d7c51beb | grep -vc '^docs/release/SD-38-cyberpunk-red/'` → 0
 - **Acceptance criterion:** The package is committed at `docs/release/SD-38-cyberpunk-red/` with the unattended-mode protocol in its three places.
 - **Figures + their re-derive commands:**

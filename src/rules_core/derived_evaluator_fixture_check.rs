@@ -378,7 +378,7 @@ pub fn run_monster_bar_check(repo_root: &Path) -> BarCheckReport {
         // `name` is the bare `"Grimple"` -- matching on `.name` there is a
         // silent false-negative, not merely a style choice, and it is what
         // `monster_ingested_provenance` in
-        // `tests/derived_evaluator_fixture_check_monster.rs`'s own
+        // `tests/corpus_catalogs/derived_evaluator_fixture_check_monster.rs`'s own
         // independent guarantee-4b check has always assumed.
         let Some(monster) = monster_book.monster_resolve(&fixture.record_key) else {
             failures.insert(

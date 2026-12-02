@@ -8,7 +8,7 @@ pub(crate) use super::*;
 /// module's public API) rather than an inline module — this one is inline
 /// only because `tests/**` is the QA teammate's owned surface for this
 /// swarm; it uses the exact same public entry point
-/// (`compute_pilot_base_chassis`) as `tests/sd21_multiclass_fighter_wizard_chassis_computes.rs`
+/// (`compute_pilot_base_chassis`) as `tests/class_levels/multiclass_fighter_wizard_chassis_computes.rs`
 /// so it is trivially portable into that file's convention once QA reviews
 /// and adopts it into the catalogue. Several sibling files under
 /// `src/rules_core/` (e.g. `composed_input.rs`, `equipment_resolver.rs`)
@@ -40,7 +40,7 @@ mod multiclass_bab_save_stacking_generalization_tests {
 
     /// Builds a length-2 multiclass mix by overriding the Fighter level-1
     /// fixture's single `class_levels` entry, mirroring the existing
-    /// `tests/sd21_multiclass_fighter_wizard_chassis_computes.rs`'s own
+    /// `tests/class_levels/multiclass_fighter_wizard_chassis_computes.rs`'s own
     /// `multiclass_fighter_wizard` helper shape, generalized to any two
     /// class ids.
     fn multiclass(first_class_id: &str, first_level: u8, second_class_id: &str, second_level: u8) -> CharacterInput {

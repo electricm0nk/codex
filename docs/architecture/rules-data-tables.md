@@ -39,7 +39,7 @@ the engine's compute functions read by key.
   `pi-sweep` stage (`src/bin/pi_sweep_rules_tables.rs`) re-screens every file, fails on a stale stamp
   and reconciles hits against `docs/governance/pi-sweep-baseline.tsv`.
 - **Citation text.** A row that cites its corpus source names the file stem and line and carries no
-  list-file extension; `tests/rules_tables_citation_burn_down.rs` fails a package row that carries one.
+  list-file extension; `tests/source_audits/rules_tables_citation_burn_down.rs` fails a package row that carries one.
 - **Normalising.** `cargo run --locked -p codex --bin rules_tables_package -- --check` exits 1 when a file
   is missing, does not load as its row type, is not in canonical form (layout or stale stamp) or is not
   owned by a table; `--write` rewrites every file and deletes unowned ones. `scripts/verify.sh` does not
@@ -193,7 +193,7 @@ Each book's resolver takes a book-scoped ID enum plus a `RuleSetId` and returns 
 (`src/rules_core/rules_catalog/apg/mod.rs`) starts with `if rule_set != RuleSetId::Apg { return None; }`.
 `acg::class_chassis_resolve` and `beastiary1::monster_resolve` follow the same guard-then-dispatch shape, so
 an `ApgClassId::Witch` query under `RuleSetId::Crb` is a defined, tested `None`.
-`tests/sd22_apg_class_witch_resolves.rs` pins both directions, and the `tests/sd22_*_resolves.rs` family
+`tests/class_levels/apg_class_witch_chassis_resolves.rs` pins both directions, and the `tests/sd22_*_resolves.rs` family
 repeats the pattern per class and monster.
 
 ## Rows carry the corpus token, never a computed number
@@ -223,8 +223,8 @@ generator states its category derivation rule (the `TYPE:` facet) and its exclud
 ## Equipment and spell content completeness
 
 Equipment and spell field population is bounded by what the real PCGen corpus carries (weight, description,
-full spell text), not by effort. The per-book counts are asserted by `tests/sd24_equipment_coverage_audit.rs`
-and `tests/sd24_equipment_field_completion.rs`; read those tests rather than a count copied into prose.
+full spell text), not by effort. The per-book counts are asserted by `tests/corpus_catalogs/equipment_and_spell_coverage_report.rs`
+and `tests/corpus_catalogs/crb_equipment_and_spell_field_completion.rs`; read those tests rather than a count copied into prose.
 Record-count coverage (rows ingested at all, independent of field population) reaches its denominator for
 CRB, APG, ACG and Bestiary 1's equipment. See [status.md](./status.md) for the stub and gap ledger.
 
@@ -298,10 +298,10 @@ and writes each record out in the Shape-B on-disk form defined by
 *compute* a value — the value is already known to be correct from the package; the only reason any generator touches the LST corpus at all is to
 recover a real, checkable line-number citation for a value it already has.
 Every book's cache is round-trip-tested by
-`tests/sd26_cache_core_rulebook.rs` (root crate) and
-`crates/codex-ingest/tests/sd26_cache_apg.rs`,
-`crates/codex-ingest/tests/sd26_cache_acg.rs`, and
-`crates/codex-ingest/tests/sd26_cache_beastiary.rs` (moved with the converter in SD-36 Epic A).
+`tests/corpus_catalogs/core_rulebook_corpus_cache_shape.rs` (root crate) and
+`crates/codex-ingest/tests/corpus_cache_advanced_players_guide.rs`,
+`crates/codex-ingest/tests/corpus_cache_advanced_class_guide.rs`, and
+`crates/codex-ingest/tests/corpus_cache_bestiary_1.rs` (moved with the converter in SD-36 Epic A).
 Out-of-scope books
 carry no corpus cache; they are registered instead as `book_stub` future-state
 placeholders under `data/stubs/` (see [status.md](./status.md)).
@@ -328,7 +328,7 @@ eight writers lacked the screening call before this cycle (`fix(ge): screen
 license/pi_field/pi_marker inline in the 5 unscreened writers`,
 commit `f7c709a9`); a differential regeneration round-trip test now guards
 against the same class of loss:
-`tests/pi_screening_regeneration_round_trip.rs`. Every corpus-writing binary
+`tests/corpus_catalogs/pi_screening_regeneration_round_trip.rs`. Every corpus-writing binary
 added since (`grep -rln 'pi_screening::classify_field\|classify_optional_field'
 crates/codex-ingest/src/ | awk 'END{print NR}'` — 27 on 2026-10-07 at `tranche/17`, a Python
 `os.walk` substring twin agreeing; it was 25 at the prior pass — since the same call is also
@@ -444,7 +444,7 @@ Adding book `<xyz>` to the package-backed catalog means:
    `cargo run --locked -p codex --bin rules_tables_package -- --write` and `-- --check`. The new file carries its
    licence/PI stamp and lands under `data/rules_tables/<xyz>/`.
 4. Add a `tests/sd<NN>_<xyz>_<unit>_resolves.rs` acceptance test per unit, asserting `Some` under the new
-   `RuleSetId` and `None` under every existing one (the pattern of `tests/sd22_apg_class_witch_resolves.rs`),
+   `RuleSetId` and `None` under every existing one (the pattern of `tests/class_levels/apg_class_witch_chassis_resolves.rs`),
    and regenerate the golden digests for any new table or lookup. Where the source claim is checkable against the
    real corpus, gate an extra test on `PCGEN_CORPUS_ROOT` with the graceful-skip pattern in
    [corpus-ingest.md](./corpus-ingest.md).

@@ -443,7 +443,7 @@ fn arg_find_citation_line_with_identity(index: &ArgLineIndex<'_>, wanted_key: &s
 /// count) -- correct only when this generator is the sole writer into the
 /// book directory. `ingest_pu_classes.rs` and `ingest_race_traits.rs`
 /// also write real, licence-classified records into the same directories
-/// and never touch `LICENSE.json` (`tests/sd27_book_license_record_counts.rs`'s
+/// and never touch `LICENSE.json` (`tests/corpus_catalogs/corpus_license_counts_match_records_on_disk.rs`'s
 /// own module doc comment documents this as a known, previously-reported
 /// gap). The combined counts that used to be correct on disk (PU 127, ARG
 /// 635) were a ONE-OFF MANUAL edit (`b4504c49`), not a mechanism -- so the
@@ -461,7 +461,7 @@ fn count_on_disk_records(book_dir: &Path) -> usize {
             // `_parity/` (and any similarly `_`-prefixed directory, matching
             // this corpus's existing `_pfs`-style convention for
             // non-content storage) holds test fixtures, not licensed
-            // content records -- `tests/sd27_book_license_record_counts.rs`
+            // content records -- `tests/corpus_catalogs/corpus_license_counts_match_records_on_disk.rs`
             // counts only equipment/feat/race_trait/spell.
             if path.is_dir() {
                 let is_internal = path.file_name().and_then(|f| f.to_str()).is_some_and(|n| n.starts_with('_'));
@@ -744,7 +744,7 @@ fn gen_pathfinder_unchained() {
     // flat-only guard could not see them there, so the very next regen in
     // that same cycle silently re-wrote all 4 back into the flat directory,
     // producing a genuine duplicate corpus key per record
-    // (`sd27_equipment_modifier_price_matches_corpus_cost_token.rs`).
+    // (`equipment_modifier_price_comes_from_its_corpus_cost.rs`).
     // `existing_equipment_record_path` checks BOTH layouts so a regen
     // recognizes an already-relocated record instead of recreating a flat
     // duplicate beside it.
@@ -851,7 +851,7 @@ fn gen_pathfinder_unchained() {
     // ---- LICENSE.json ----
     // Computed once, referenced by both `records_processed` and the note's
     // own prose, so the two can never state two different numbers (exactly
-    // the self-contradiction `tests/sd27_book_license_record_counts.rs`'s
+    // the self-contradiction `tests/corpus_catalogs/corpus_license_counts_match_records_on_disk.rs`'s
     // `the_screening_note_quotes_the_same_count_the_field_states` checks for).
     let records_processed = count_on_disk_records(&out_root);
     let records_redacted = count_on_disk_redactions(&out_root);

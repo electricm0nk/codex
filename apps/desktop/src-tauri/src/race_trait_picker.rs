@@ -1345,7 +1345,7 @@ mod tests {
                 match alternate.source_page.as_deref() {
                     Some(page) if !page.is_empty() => {
                         // Not spelled with the word the wired-integration audit
-                        // scans for: `tests/sd24_wired_integration_audit.rs`
+                        // scans for: `tests/source_audits/shipping_source_has_no_stubs_audit.rs`
                         // greps shipping source for stub markers, and a test
                         // message using that word reads to it as a new,
                         // unreviewed stub. The check is unchanged.
@@ -1445,7 +1445,7 @@ mod tests {
                 "Werewolf-Kin ~ Spell-Like Ability",
             ]),
             // The stand-in spellings are quoted rather than described with the
-            // word `tests/sd24_wired_integration_audit.rs` scans shipping
+            // word `tests/source_audits/shipping_source_has_no_stubs_audit.rs` scans shipping
             // source for -- that audit reads such a word here as a new,
             // unreviewed stub marker. Same reason the `p.xx` check above
             // carries its own note.

@@ -219,9 +219,9 @@ Row-by-row evidence:
   cannot join is named (`multiclass.class_unsupported`,
   `multiclass.save_shape.{degraded,unrecognized,unknown}`); a prestige-only mix
   states `prestige_class.requires_base_class_levels`. Proved by
-  `tests/sd36_multiclass_any_class.rs` (four hand-worked mixes,
+  `tests/class_levels/multiclass_totals_match_hand_worked_sheets.rs` (four hand-worked mixes,
   `artifacts/epic-f/stage-f2-f3/f3b-hand-worked.md`) and
-  `tests/sd21_multiclass_fighter_wizard_chassis_computes.rs`.
+  `tests/class_levels/multiclass_fighter_wizard_chassis_computes.rs`.
 - **Desktop picker (59 of 63 `Computed` non-prestige classes offered)**:
   the Create picker reads `list_class_creation_roster`
   (`apps/desktop/src-tauri/src/character_hub.rs`), which serves
@@ -319,7 +319,7 @@ one duplicate = 38, the correct headline denominator.
 
 | Content kind | Live count | Books served | Evidence |
 |---|---|---|---|
-| Equipment | 8,119 entries | **29** distinct books | `apps/desktop/src-tauri/src/equipment_catalog.rs:440-475` (11 hand-mapped) ∪ `tests/equipment_gap_tables.rs:23-130` (27 non-zero gap-lane books) |
+| Equipment | 8,119 entries | **29** distinct books | `apps/desktop/src-tauri/src/equipment_catalog.rs:440-475` (11 hand-mapped) ∪ `tests/corpus_catalogs/equipment_gap_tables.rs:23-130` (27 non-zero gap-lane books) |
 | Spells | 2,481 entries | **26** distinct books, exhaustive (every `book_entries(BOOK_*)` call is non-zero and the 26 values sum to exactly 2,481, zero remainder) | `apps/desktop/src-tauri/src/spell_catalog.rs:946-974` |
 | Feats | 2,227 entries (1,578 hand-authored + 649 corpus-gap rows) | 23 books | `src/rules_core/rules_catalog/feats_all.rs:601,626` (the `1578` and `2227` assertions) |
 | Monsters | 330 Bestiary-1 creatures (46 hand-modelled + 284 chassis-only) + per-book counts | **22** books, exhaustive (`book_display_name`/`book_wire_code` each have exactly 22 match arms and panic on an unregistered book) | `apps/desktop/src-tauri/src/monster_catalog.rs:216-262` |
@@ -331,7 +331,7 @@ least 8", and "~20"** (each denominator is a count of book codes with a
 non-zero contribution, not an approximation):
 - **Equipment (29)**: 11 hand-mapped book codes (`equipment_catalog.rs:440-475`:
   CRB, APG, ACG, B1, ARG, PU, UI, UE, UM, UPSI, UC) ∪ 27 non-zero gap-lane
-  books (`tests/equipment_gap_tables.rs:23-130`'s `EXPECTED_PER_BOOK`, which
+  books (`tests/corpus_catalogs/equipment_gap_tables.rs:23-130`'s `EXPECTED_PER_BOOK`, which
   lists 28 books and asserts their rows total 1,973 — 27 of the 28 are
   non-zero, UM is 0 there because UM is already hand-mapped: ACG, AG, APG,
   ARG, B1, B2, B3, B4, BB, BOTD2, CRB, HA, ISC, ISG, ISI, ISM, ISR, ISTEM,
@@ -455,7 +455,7 @@ Anyone who needs it can read the superseded commits under `docs/release/SD-29-*`
 | IPC bridge liveness | `load_backend_health` returns the real crate version and compile-time git SHA | [desktop-app.md](./desktop-app.md) |
 | Homebrew authoring workbench | The Guard Stance proof package's validate/persist/preview round trip, read-only bridged to the desktop tester workbench | [homebrew-and-oracle.md](./homebrew-and-oracle.md) |
 | Encounter difficulty / party CR compute | `Encounter::new` and `party_challenge_rating` are real, grounded compute, now reachable through the real DM Toolkit UI (see above — no longer blocked behind a stub screen) | [rules-engine.md](./rules-engine.md) |
-| Multiclass base-chassis dispatch + fold | `compute_multiclass_base_chassis` grounds BAB/save stacking (exact fractions, floored once) for any mix of classes with a chassis and a Good/Poor save source (SD-36 F3b); `multiclass_fold::explain_multiclass_fold` adds the hit-point total, Unknown skill points (named), each class's own lines re-scoped `multiclass.<class>.*`, and prestige entry requirements printed, never enforced — four hand-worked mixes in `tests/sd36_multiclass_any_class.rs` | [rules-engine.md](./rules-engine.md) §"Multiclass base-chassis dispatch" |
+| Multiclass base-chassis dispatch + fold | `compute_multiclass_base_chassis` grounds BAB/save stacking (exact fractions, floored once) for any mix of classes with a chassis and a Good/Poor save source (SD-36 F3b); `multiclass_fold::explain_multiclass_fold` adds the hit-point total, Unknown skill points (named), each class's own lines re-scoped `multiclass.<class>.*`, and prestige entry requirements printed, never enforced — four hand-worked mixes in `tests/class_levels/multiclass_totals_match_hand_worked_sheets.rs` | [rules-engine.md](./rules-engine.md) §"Multiclass base-chassis dispatch" |
 | Repo-resident JSON corpus cache | `data/corpus/<book>/**/*.json` — see [rules-data-tables.md](./rules-data-tables.md) for the current book/file-count figures (not re-derived here); a sanitized runtime mirror of the same data ships in the desktop installer as `resources/corpus_bundle/` (64 MiB, 14,029 JSON files) — see [desktop-app.md](./desktop-app.md) |
 
 ## Known gaps and stubs, by area
@@ -497,7 +497,7 @@ Anyone who needs it can read the superseded commits under `docs/release/SD-29-*`
 |---|---|---|
 | Planned deferrals | A NET Architecture generator, an in-play dice engine, NET-run simulation, vehicle-combat simulation and an NPC/Mook generator are not built; their tables ship print-only (DEF-1 to DEF-5, each with a revisit condition checked at closure) | `docs/release/SD-38-cyberpunk-red/decisions.md` §22 |
 | Licence | Not OGL. The whole text ships in a private single-user build by operator ruling; `LICENSE.json` says `open_game_content` false and `signed_off` true, the licence matrix records a DEVIATION row, and no Product Identity screening is applied. Nothing here is legal clearance; a later bundle can reword `text` fields | `data/cyberpunk-red/corpus/LICENSE.json`, `docs/governance/license-matrix.md` |
-| Transcription accuracy | A hand transcription; E1.V compared a 10% sample of records to page images, and records outside the sample are covered by the manifest counts (record counts, `source_page` shape), not read against the page | `scripts/cpr_manifest_check.py`, `tests/cpr_corpus_manifest.rs` |
+| Transcription accuracy | A hand transcription; E1.V compared a 10% sample of records to page images, and records outside the sample are covered by the manifest counts (record counts, `source_page` shape), not read against the page | `scripts/cpr_manifest_check.py`, `tests/corpus_catalogs/cpr_corpus_manifest.rs` |
 | Role switch price | The book prints no price for the new Role's Rank 1; the engine takes the Role Ability Rank table's Rank 1 price (author default A-1) | `src/rules_core/cpr/improvement.rs` |
 | Pathfinder-typed adapter methods | `chassis_resolve`, `level_up`, `recompute` and `append_to_character` cannot carry a Cyberpunk character and answer with the empty plan or a named refusal | `apps/desktop/src-tauri/src/cpr_adapter.rs` |
 | Platform coverage | The fresh-install acceptance ran the Linux `.deb` and AppImage only; Windows and macOS builds of this bundle were not exercised | `docs/release/SD-38-cyberpunk-red/release-notes.md` §"Does not cover" |

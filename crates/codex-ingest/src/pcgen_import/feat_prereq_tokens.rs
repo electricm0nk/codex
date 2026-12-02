@@ -37,7 +37,7 @@
 //!   `cargo run --bin gen_feat_gap_tables` writes
 //!   `feat_gap_prereq_tokens.rs` and `rules_catalog::feat_gap_tables.rs` in
 //!   one pass, and all 601 relocated rows came back unchanged;
-//! * `tests/sd27_feat_prerequisite_enforcement.rs::
+//! * `tests/feat_prerequisite_enforcement.rs::
 //!   the_gathered_arg_and_pu_prerequisites_match_the_live_corpus` re-derives
 //!   ARG's 187 and PU's 17 records straight from `arg_feats.lst` /
 //!   `pu_feats.lst` and compares them to [`joined_catalog_tokens`];

@@ -1162,14 +1162,14 @@ fn redact_concatenated_blacklist_tokens(tokens: &mut [RawToken]) -> bool {
 /// Never mutates the input; returns `(scrubbed_tokens, any_redacted)`.
 // `decisions.md §24b`-2, this cycle's own live finding: the shared
 // `pi_screening::PI_BLACKLIST_TERMS` (57 terms) is stale against
-// `scripts/sd32_t9_pi_review_feat_equipment.py`'s actively-amended 60-term
+// `scripts/pi_review_feat_equipment.py`'s actively-amended 60-term
 // SD-32 T9 list -- `ingest_ability.py`'s own module doc comment already
 // names this exact gap ("rather than forking a fourth copy of the stale
 // 57-term substring scan"). Found live: `adventurers_guide/
 // ag_abilities_class.lst:889`'s `ABILITY:...TYPE=MagaambyaSpellAccess` and
 // `:1086`'s `KEY:...Aldori...` both survived the shared list unredacted.
 // Widening the SHARED constant was tried and reverted this cycle: it makes
-// `tests/pi_table_sweep.rs`'s corpus-wide gate newly fail against
+// `tests/corpus_catalogs/pi_table_sweep.rs`'s corpus-wide gate newly fail against
 // `feat_gap_tables.rs`'s own already-shipped, out-of-this-cycle's-scope
 // "Aldori"/"Magaambya" prose (a pre-existing, unrelated leak this cycle
 // does not own fixing). This LOCAL supplement is scoped to exactly the
@@ -2891,7 +2891,7 @@ mod tests {
     /// `corpus_class_names` parameter is actually wired, not merely
     /// accepted.
     #[test]
-    fn generate_writes_the_corpus_declared_undispatched_owner_for_the_t2a_t12_overlap() {
+    fn generate_writes_the_corpus_declared_undispatched_owner_for_a_category_label_overlap() {
         let tmp = std::env::temp_dir().join(format!("cf-generate-corpusclass-{}", std::process::id()));
         let corpus_root = tmp.join("corpus_root");
         let grants_root = tmp.join("grants_root");

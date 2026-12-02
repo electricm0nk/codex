@@ -21,7 +21,7 @@ the new reality; it is never appended to with a changelog entry.
 ## Provenance note (the one place history is acknowledged)
 
 Modules, tests, and directories across this repo carry `sdNN`/`geNN`
-prefixes (e.g. `tests/sd25_sorcerer_level_up_explanation_coverage.rs`,
+prefixes (e.g. `tests/class_levels/sorcerer_level_up_grants_every_new_explanation.rs`,
 `docs/retro/events/sd31-transcribe.jsonl`). A 2026-08-10 sweep (`feat(sd29): function-based naming
 sweep`) removed `sdNN`/`geNN` prefixes from directory and source-file names, so the still-current
 examples are test/log filenames, not directories — e.g. the former apps/desktop/src/sd16/

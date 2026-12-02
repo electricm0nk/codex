@@ -111,8 +111,8 @@ run_case 'path tag in grand-epic file'     1 apps/desktop/src-tauri/src/ge08_wor
 # comment or string literal citing a REAL tests/... file by name is a
 # test-traceability grounding, not an identifier carrying a bundle tag.
 run_case 'tests/ citation in doc comment'  0 src/gen.rs               '/// Grounded by tests/sd13_fighter_level9_level10_progression.rs.'
-run_case 'tests/ citation string literal'  0 src/gen.rs               'const T: &str = "tests/ge06_pilot_input_contract.rs";'
-run_case 'tests/ path is not a path tag'   0 tests/sd13_progression.rs 'fn t() {}'
+run_case 'tests/ citation string literal'  0 src/gen.rs               'const T: &str = "tests/character_records/pilot_input_contract.rs";'
+run_case 'tests/ path is not a path tag'   0 tests/class_level_progression_2_to_10.rs 'fn t() {}'
 
 # --- Removals: deleting a tagged identifier is the CURE, not the disease. ----
 # The script's own header says it "flags bundle identifiers newly introduced by

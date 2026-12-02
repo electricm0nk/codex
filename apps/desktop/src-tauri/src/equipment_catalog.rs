@@ -1650,7 +1650,7 @@ mod tests {
         let response = build_equipment_catalog();
 
         // `SD31-E6-F10-002`: 3 corpus-gap rows re-attributed CRB -> B1
-        // (`decisions.md §9`, `tests/equipment_gap_tables.rs` has the full
+        // (`decisions.md §9`, `tests/corpus_catalogs/equipment_gap_tables.rs` has the full
         // story). 3312 - 3 = 3309; 4 + 3 = 7. Catalog total is unchanged.
         assert_eq!(count_by_book(&response, "CRB"), 3309);
         assert_eq!(count_by_book(&response, "APG"), 375);
@@ -1708,7 +1708,7 @@ mod tests {
         assert_eq!(count_by_book(&response, "OA"), 119);
         assert_eq!(count_by_book(&response, "HA"), 117);
         // SD-32 `decisions.md §24` (re-derived this cycle, `t9-onboarding-
-        // unowned-reds`, against `tests/equipment_gap_tables.rs`'s own
+        // unowned-reds`, against `tests/corpus_catalogs/equipment_gap_tables.rs`'s own
         // already-correct `EXPECTED_PER_BOOK`, which independently agrees):
         // a declared-PI/blacklisted-name row is no longer excluded from
         // this book whole -- it is INCLUDED under a Codex-generated
@@ -1719,7 +1719,7 @@ mod tests {
         // `B2`/`B3`: 7/8, not 8/9 -- each net of 1 bare PFS organized-play
         // legality OVERLAY row (`is_non_record_line`'s `PFSNotLegal`
         // extension) that was shipping as a spurious second catalog entry;
-        // see `tests/equipment_gap_tables.rs`'s own `EXPECTED_PER_BOOK` for
+        // see `tests/corpus_catalogs/equipment_gap_tables.rs`'s own `EXPECTED_PER_BOOK` for
         // the full citation.
         assert_eq!(count_by_book(&response, "B2"), 7);
         assert_eq!(count_by_book(&response, "B3"), 8);
@@ -1732,10 +1732,10 @@ mod tests {
         // because their real corpus text hit `screen_generated_table`'s
         // whole-file blacklist hard stop. Reachable now that a per-record
         // `blacklist_hit` pre-filter excludes/redacts only the individual
-        // offending rows; see `tests/equipment_gap_tables.rs`'s own
+        // offending rows; see `tests/corpus_catalogs/equipment_gap_tables.rs`'s own
         // `EXPECTED_PER_BOOK` for the full citation.
         // SD-32 `decisions.md §24` (re-derived this cycle against
-        // `tests/equipment_gap_tables.rs`'s own already-correct
+        // `tests/corpus_catalogs/equipment_gap_tables.rs`'s own already-correct
         // `EXPECTED_PER_BOOK`, which independently agrees): each book's
         // declared-PI/blacklist name exclusions are no longer excluded
         // whole -- they are INCLUDED under a Codex-generated neutral name.
@@ -1749,7 +1749,7 @@ mod tests {
         assert_eq!(count_by_book(&response, "ISI"), 42);
         assert_eq!(count_by_book(&response, "BOTD2"), 6);
         // SD-32 T9 onboarding (card 11), `decisions.md §19` PI sign-off --
-        // two more already-compiled books; see `tests/equipment_gap_tables.rs`
+        // two more already-compiled books; see `tests/corpus_catalogs/equipment_gap_tables.rs`
         // `EXPECTED_PER_BOOK` for the full citation.
         assert_eq!(count_by_book(&response, "ISTEM"), 43);
         // SD-32 T9 residual (`decisions.md §20`): 6 -> 68.
@@ -1757,7 +1757,7 @@ mod tests {
         // (nor `"ISTEM"` above) at all -- the corpus gap lane's own config
         // table already generated these rows, but the cache writer silently
         // dropped every one before it reached `data/corpus/`. Fixed; see
-        // `tests/equipment_gap_tables.rs`'s own `EXPECTED_PER_BOOK` for the
+        // `tests/corpus_catalogs/equipment_gap_tables.rs`'s own `EXPECTED_PER_BOOK` for the
         // full citation, including the separately-recovered
         // `ism_equipmods.lst` (+62) that raises this to 68.
         assert_eq!(count_by_book(&response, "ISM"), 68);
@@ -1767,7 +1767,7 @@ mod tests {
         // population. 97 -> 115 (+18, its declared-PI exclusions are no
         // longer excluded whole under `§24`) -> 116 (+1, `ag_equipmods.lst`
         // was absent from `AG`'s `BOOK_INPUTS`, recovering one real
-        // `equipment_modifier` object). `tests/equipment_gap_tables.rs`'s
+        // `equipment_modifier` object). `tests/corpus_catalogs/equipment_gap_tables.rs`'s
         // own already-correct `EXPECTED_PER_BOOK` independently agrees.
         assert_eq!(count_by_book(&response, "AG"), 116);
         // SD-32 desktop count re-sweep: `beginner_box` (`BB`) was ingested
@@ -1786,7 +1786,7 @@ mod tests {
         // to `response.entries.len()` itself, run via `cd apps/desktop/
         // src-tauri && cargo test --locked --bin codex-desktop
         // equipment_catalog -- --nocapture` with a temporary per-book
-        // dump, matching `tests/equipment_gap_tables.rs`'s independently-
+        // dump, matching `tests/corpus_catalogs/equipment_gap_tables.rs`'s independently-
         // derived `EXPECTED_PER_BOOK` sum): 8025 -> 8100 (+75 = the 9
         // `decisions.md §24` neutral-name-inclusion deltas above -- ISR +1,
         // ISWG +7, B4 +3, ISG +25, MYTHIC +3, ISC +7, ISI +8, BOTD2 +1,

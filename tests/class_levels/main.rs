@@ -1,0 +1,69 @@
+//! Integration tests for level-up grants and explanations, multiclass totals, the Advanced Player's Guide, Advanced Class Guide and Pathfinder Unchained class chassis, capstones.
+//!
+//! One test program instead of one per file: each module below was its own `tests/*.rs` program and
+//! keeps its tests and assertions unchanged. Run one module: `cargo test --test class_levels <module>::`.
+
+#[path = "../common/mod.rs"]
+mod common;
+
+mod acg_class_arcanist_chassis_resolves;
+mod acg_class_bloodrager_chassis_resolves;
+mod acg_class_brawler_chassis_resolves;
+mod acg_class_hunter_chassis_resolves;
+mod acg_class_investigator_chassis_resolves;
+mod acg_class_shaman_chassis_resolves;
+mod acg_class_skald_chassis_resolves;
+mod acg_class_slayer_chassis_resolves;
+mod acg_class_swashbuckler_chassis_resolves;
+mod acg_class_warpriest_chassis_resolves;
+mod apg_class_alchemist_chassis_resolves;
+mod apg_class_cavalier_chassis_resolves;
+mod apg_class_inquisitor_chassis_resolves;
+mod apg_class_oracle_chassis_resolves;
+mod apg_class_summoner_chassis_resolves;
+mod apg_class_witch_chassis_resolves;
+mod barbarian_level_up_grants_every_new_explanation;
+mod bard_level_up_grants_every_new_explanation;
+mod caster_level_per_casting_class;
+mod choice_pick_links_within_its_namespace;
+mod class_chassis_and_hit_points_pin;
+mod class_skill_bonus_follows_class_record;
+mod cleric_level_up_grants_every_new_explanation;
+mod domain_and_spirit_picks_hold_their_powers;
+mod druid_level_16_to_20_chassis;
+mod druid_level_up_grants_every_new_explanation;
+mod fighter_first_multiclass_walk_to_level_10;
+mod fighter_wizard_split_keeps_both_classes_features;
+mod level_up_grants_barbarian;
+mod level_up_grants_bard;
+mod level_up_grants_cleric;
+mod level_up_grants_druid;
+mod level_up_grants_fighter;
+mod level_up_grants_monk;
+mod level_up_grants_paladin;
+mod level_up_grants_ranger;
+mod level_up_grants_rogue;
+mod level_up_grants_sorcerer;
+mod level_up_grants_wizard;
+mod monk_capstone_features_level_12_to_20;
+mod monk_level_up_grants_every_new_explanation;
+mod multiclass_chassis_matches_ingested_class_tables;
+mod multiclass_chassis_matches_pf1_formulas_level_1_to_10;
+mod multiclass_fighter_wizard_chassis_computes;
+mod multiclass_sheet_line_details;
+mod multiclass_totals_match_hand_worked_sheets;
+mod paladin_effective_caster_level;
+mod paladin_level_up_grants_every_new_explanation;
+mod ranger_level_up_grants_every_new_explanation;
+mod rogue_level_up_grants_every_new_explanation;
+mod sorcerer_bloodline_pick_holds_its_powers;
+mod sorcerer_bloodline_prints_from_record;
+mod sorcerer_level_up_grants_every_new_explanation;
+mod unchained_deferred_features_notice_reaches_the_sheet;
+mod unchained_monk_unarmed_strike_damage;
+mod unchained_prose_class_features_show_their_numbers;
+mod wizard_chassis_computes;
+mod wizard_first_multiclass_walk_to_level_10;
+mod wizard_level3_full_build_reaches_computed;
+mod wizard_level_up_grants_spells_per_day_facts;
+mod wizard_prepared_spellbook;

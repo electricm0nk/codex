@@ -248,7 +248,7 @@ fn enrich_one(path: &Path, data_root: &Path) -> Outcome {
     // `SD31-E6-F6-001`: when the cited line is ITSELF a `.COPY=` declaration,
     // fold in the base record's own tokens too -- otherwise `raw_tokens`
     // (this exact field) is the ONLY provenance surface
-    // `sd27_equipment_modifier_price_matches_corpus_cost_token.rs` and other
+    // `equipment_modifier_price_comes_from_its_corpus_cost.rs` and other
     // callers check, and a genuinely inherited, corpus-real `cost_gp`/
     // `weight_lbs`/`description` (`gen_equipment_gap_tables.rs`'s own `.COPY=`
     // inheritance) would read as fabricated -- a real value with no token to

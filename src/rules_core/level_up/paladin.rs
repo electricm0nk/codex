@@ -96,7 +96,7 @@
 //! silently dropped from the `LevelUpPlan` on the 0 -> 1 (initial class
 //! entry) transition — the exact Wizard SD-24 / Bard SD-25-7.6 bug shape.
 //! This audit cycle adds `PALADIN_HYBRID_BASELINE_RECOGNITION_ID` to close
-//! that gap; see `tests/sd25_paladin_level_up_explanation_coverage.rs`.
+//! that gap; see `tests/class_levels/paladin_level_up_grants_every_new_explanation.rs`.
 //! The two ids this bundle's own intake row (`progress.md` §`##
 //! DISCOVERED`, register A6) suspected instead
 //! (`class_spell.paladin.partial_caster.unsupported`,

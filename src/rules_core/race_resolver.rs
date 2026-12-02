@@ -250,7 +250,7 @@ impl RaceTraitRecord {
     /// then absent rather than guessed, which leaves its slot dropped and reported exactly as
     /// before.
     ///
-    /// `tests/sd35_race_trait_prose_comes_from_the_converted_package.rs` renders every racial
+    /// `tests/racial_trait_prose_from_converted_package.rs` renders every racial
     /// trait in the corpus both ways and asserts byte-identical text.
     /// The converted rule this corpus record became — **its own book's**, never another's.
     ///
@@ -1102,7 +1102,7 @@ impl RaceCorpus {
 /// `decisions.md §24` prescribes for exactly this situation: a small
 /// hand-modelled pure function whose values were verified against the corpus,
 /// pinned by a test that re-derives them from the real on-disk records
-/// (`tests/sd27_race_size_resolution.rs`). If the corpus and this table ever
+/// (`tests/race_rules/race_size_resolution.rs`). If the corpus and this table ever
 /// disagree, that test fails and names the race.
 ///
 /// # Where each value comes from
@@ -1376,7 +1376,7 @@ pub fn race_size_for_race_token(race_id: &str) -> Option<SizeCategory> {
 /// function whose values were verified against the corpus and are pinned by a
 /// test that re-derives them from the real on-disk records — here
 /// [`the_alternate_trait_flag_table_matches_the_corpus_for_every_alternate`]
-/// and `tests/sd27_alternate_racial_trait_reachability.rs`. If the corpus and
+/// and `tests/race_rules/alternate_racial_traits_change_computed_values.rs`. If the corpus and
 /// this table ever disagree, that test fails and names the trait.
 ///
 /// # What the values are
@@ -2082,7 +2082,7 @@ pub fn replace_flags_fired_by(selected_alternate_keys: &[String]) -> Vec<&'stati
 /// The single predicate every hand-modelled standard-trait record gates on.
 /// `flag` is the standard row's own `!PREFACT:1,ABILITIES,<flag>=True`
 /// payload — i.e. `RaceTraitCacheData::suppressed_by_flag`, which
-/// `tests/sd27_alternate_racial_trait_reachability.rs` pins against the corpus
+/// `tests/race_rules/alternate_racial_traits_change_computed_values.rs` pins against the corpus
 /// for every gate the engine declares.
 pub fn alternate_traits_fire_flag(selected_alternate_keys: &[String], flag: &str) -> bool {
     selected_alternate_keys.iter().any(|key| {
@@ -3006,7 +3006,7 @@ mod tests {
     /// refused every one of them on `inert_flags`. `src/bin/ingest_races.rs`
     /// now reads the globalvar gate wherever the trait row declares none, and
     /// cross-checks the two sources on the 166 rows where both speak
-    /// (`tests/sd27_aasimar_globalvar_gate_closes_the_dead_affordance.rs`).
+    /// (`tests/race_rules/alternate_racial_traits_are_never_inert.rs`).
     ///
     /// **One flag remains, and it is a different defect.**
     /// `Duergar_ReplaceSLAInvisibility` is declared by the corpus — its row's

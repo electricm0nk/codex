@@ -1,6 +1,6 @@
 # SD18 deterministic Human Rogue level 12 widening fixture.
 # Widens the accepted SD18 deterministic Human Rogue pilot from the bounded
-# level-11 ceiling (tests/sd18_rogue_level11_sneak_attack.rs) to level 12 as
+# level-11 ceiling (tests/class_features/rogue_level11_sneak_attack.rs) to level 12 as
 # chosen input only. It names selections; it does not contain derived,
 # computed, or parity values. It preserves the accepted Human race-choice
 # seam and the deterministic ability/feat/skill posture from the level-11

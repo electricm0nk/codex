@@ -187,7 +187,7 @@ passed through it."*
   stop for that record per `SD-29 decisions.md §37.3` / `AT-29-003a`.
 - `src/bin/pi_sweep_rules_tables.rs` is the standing sweep, wired as the `pi-sweep` stage of
   `scripts/verify.sh` (in **both** the full and `--quick` sets) and asserted by
-  `tests/pi_table_sweep.rs` on every `cargo test`.
+  `tests/corpus_catalogs/pi_table_sweep.rs` on every `cargo test`.
 - `docs/governance/pi-sweep-baseline.tsv` carries the pre-existing hits with an explicit
   `real-leak`/`false-positive` disposition. The gate fails on any hit the baseline does not
   account for **and** on any baseline row the tree no longer carries, so the file cannot decay

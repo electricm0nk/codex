@@ -141,7 +141,7 @@ field.
 > OCR-confusion table — folding it produces a false NEGATIVE on the Cayden
 > CaiLean incident itself (confirmed by direct test).
 
-Implemented in `scripts/sd32_t9_pi_review_feat_equipment.py` (`normalized_term_hit`) and `scripts/sd32_t9_pi_exposure_audit.py`'s sibling review scripts; tested in `scripts/tests/test_sd32_t9_pi_normalization_and_inheritance.py`.
+Implemented in `scripts/pi_review_feat_equipment.py` (`normalized_term_hit`) and `scripts/pi_exposure_audit.py`'s sibling review scripts; tested in `scripts/tests/test_pi_term_normalization_and_copy_inheritance.py`.
 
 ### 2.3b `.COPY=`/`.MOD` inheritance rule (`SD-32 decisions.md §19a` amendment 3c, 2026-08-23)
 
@@ -151,11 +151,11 @@ Implemented in `scripts/sd32_t9_pi_review_feat_equipment.py` (`normalized_term_h
 > (enhancement, price, name) — it is not new content. Resolve by
 > same-file base-key lookup against the base's own declaration.
 
-Resolves 5 units (`Gelugon Plate`, `Hellknight Half-Plate Barding`, `Hellknight Leather Barding`, `Hellknight Plate Barding`, `Maiden's Panoply` — all `adventurers_guide` equipment) from `clear` to `blocked`. Implemented in `scripts/sd32_t9_pi_review_feat_equipment.py` (`build_key_pi_index`/`find_base_item_pi`); tested in `scripts/tests/test_sd32_t9_pi_normalization_and_inheritance.py`.
+Resolves 5 units (`Gelugon Plate`, `Hellknight Half-Plate Barding`, `Hellknight Leather Barding`, `Hellknight Plate Barding`, `Maiden's Panoply` — all `adventurers_guide` equipment) from `clear` to `blocked`. Implemented in `scripts/pi_review_feat_equipment.py` (`build_key_pi_index`/`find_base_item_pi`); tested in `scripts/tests/test_pi_term_normalization_and_copy_inheritance.py`.
 
 ### 2.3c Term-list additions (`SD-32 decisions.md §19a` amendment 3d, 2026-08-23)
 
-`Aldori` (underlies the already-blocked "Aldori Dueling Sword", found via a feat prerequisite citation) and `Magaambya`/`Magaambyan` (a Golarion institution name, same shape as the existing place/nation terms) are added to the term list, bringing the review-script copies to 60 terms (`scripts/sd32_t9_pi_review_feat_equipment.py`; see `scripts/tests/test_sd32_t9_pi_normalization_and_inheritance.py`). Left undecided by the reviewing lane because the terms appear in mechanical `PREABILITY` prerequisite fields rather than a record's own name or flavour — the operator has now made that call (`SD-32 decisions.md §19a`): the citing record redacts too. **`src/rules_core/pi_screening.rs::PI_BLACKLIST_TERMS`** (production, 57 terms, asserted at `pi_screening.rs` line ~261) is not yet updated to 60 — that change belongs to the T9 onboarding cycle that actually transcribes corpus data under this amended blacklist, since bumping the production term list triggers cache regeneration across every already-shipped book, which is out of scope for this read-only sign-off-application cycle.
+`Aldori` (underlies the already-blocked "Aldori Dueling Sword", found via a feat prerequisite citation) and `Magaambya`/`Magaambyan` (a Golarion institution name, same shape as the existing place/nation terms) are added to the term list, bringing the review-script copies to 60 terms (`scripts/pi_review_feat_equipment.py`; see `scripts/tests/test_pi_term_normalization_and_copy_inheritance.py`). Left undecided by the reviewing lane because the terms appear in mechanical `PREABILITY` prerequisite fields rather than a record's own name or flavour — the operator has now made that call (`SD-32 decisions.md §19a`): the citing record redacts too. **`src/rules_core/pi_screening.rs::PI_BLACKLIST_TERMS`** (production, 57 terms, asserted at `pi_screening.rs` line ~261) is not yet updated to 60 — that change belongs to the T9 onboarding cycle that actually transcribes corpus data under this amended blacklist, since bumping the production term list triggers cache regeneration across every already-shipped book, which is out of scope for this read-only sign-off-application cycle.
 
 ## 3. Redistribution posture (feeds the per-book `LICENSE.json`)
 
@@ -336,7 +336,7 @@ first retro-fit cycle, E2.0.6, is what actually writes
   schema this blacklist's classifications feed.
 - `docs/release/SD-27-future-state-book-content-ingestion/forward-scope-register.md §1.4`
   — the initial blacklist's origin.
-- `tests/sd27_license_stripping_shape_v1.rs` — the dual-audit gate proving
+- `tests/corpus_catalogs/corpus_records_carry_valid_license_fields.rs` — the dual-audit gate proving
   the schema (not yet the per-book data) is sound.
 
 ## 7. Starfinder 1e PI term set (SD-37 E0.2, 2026-10-02) — NOT operator-signed
@@ -349,7 +349,7 @@ Pathfinder list only. This section is in force for SD-37's converter as the safe
 screens a value against `PI_BLACKLIST_TERMS` (61, unchanged) **∪** `SF_PI_TERMS` with the same
 case-sensitive substring rule and redaction contract as `classify_field`. The SF set is a separate
 array so the Pathfinder list, its Python twin (`scripts/pi_scrub.py`,
-`tests/pi_blacklist_terms_rust_python_agree.rs`) and the Pipeline B sweep baseline
+`tests/source_audits/pi_blacklist_terms_rust_python_agree.rs`) and the Pipeline B sweep baseline
 (`docs/governance/pi-sweep-baseline.tsv`) do not move. Re-derive the counts:
 `cargo test --locked -j 8 --lib rules_core::pi_screening -- --test-threads=8`
 (`the_sf_term_set_is_41_terms_disjoint_from_the_pathfinder_list`).

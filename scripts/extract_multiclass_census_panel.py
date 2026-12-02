@@ -18,26 +18,26 @@ asserted." This script is that measurement.
 
 The three sources, and the two suite-level counts that pin them
 ------------------------------------------------------------------
-1. `tests/sd18_widening/rows.rs`'s `MULTICLASS_NEG_ROWS` array (64 rows,
+1. `tests/class_level_progression_11_to_20/rows.rs`'s `MULTICLASS_NEG_ROWS` array (64 rows,
    `sd18_multiclass_neg_control_test!`-driven) PLUS the hand-written
    `multiclass_<class>_level<N>_is_not_promoted_by_this_slice` tests that
-   live directly in `tests/sd18_widening/*.rs` files but are NOT part of
+   live directly in `tests/class_level_progression_11_to_20/*.rs` files but are NOT part of
    that array (24 today: Fighter levels 12-20, Wizard levels 11-20 --
    these widen into a genuinely SUPPORTED Fighter/Rogue or Wizard/Rogue
    multiclass mix per the v0.6 swarm update, so their own body now asserts
    Computed, not Blocked -- still a real multiclass mix input, so still a
    census row). Together this is exactly what
-   `cargo test --locked --test sd18_widening -- --list | grep -c multiclass`
+   `cargo test --locked --test class_level_progression_11_to_20 -- --list | grep -c multiclass`
    measures (88, verified: no non-negative-control test name contains the
    substring "multiclass" in this suite).
-2. `tests/sd13_progression/rows.rs`'s `multiclass_negative_controls!` macro,
-   invoked once per file across `tests/sd13_progression/*.rs` (59 today),
+2. `tests/class_level_progression_2_to_10/rows.rs`'s `multiclass_negative_controls!` macro,
+   invoked once per file across `tests/class_level_progression_2_to_10/*.rs` (59 today),
    PLUS the files in the same directory that inline the identical
    `.replace(...)` shape directly in a hand-written fn instead of calling
    the shared macro (25 today -- mostly Druid/Wizard files with bespoke
    extra assertions, e.g. the animal-companion stat block). Together this
    is exactly what
-   `cargo test --locked --test sd13_progression -- --list | grep -c multiclass`
+   `cargo test --locked --test class_level_progression_2_to_10 -- --list | grep -c multiclass`
    measures (84, verified: no non-negative-control test name contains the
    substring "multiclass" in this suite either).
 3. Every hand-written file OUTSIDE both of the above directories that
@@ -75,7 +75,7 @@ Every one of the 185 tests either:
       `class_level=` line (read from its own `include_str!`-referenced
       fixture file) supplies `(<c1>, <n1>)` -- exactly 1 of 185, Ranger's
       `multiclass_ranger_is_not_promoted_by_this_slice`
-      (`tests/sd13_ranger_level1_chassis_and_class_feature_separation.rs`).
+      (`tests/class_features/ranger_level1_class_features.rs`).
 
 Both shapes are read MECHANICALLY here -- never retyped -- via regexes over
 the actual source text, never re-derived from this docstring's own prose.
@@ -191,9 +191,9 @@ def rows_from_sd18_multiclass_neg_rows() -> list[dict]:
     happens to follow). So the real fn name is read from each macro
     invocation call site (`crate::sd18_multiclass_neg_control_test!($fn_name,
     "$module", $fixture)`, `rows.rs`'s own macro signature) across
-    `tests/sd18_widening/*.rs`, keyed by `$module` back to its
+    `tests/class_level_progression_11_to_20/*.rs`, keyed by `$module` back to its
     `MULTICLASS_NEG_ROWS` row -- never re-derived from the row key alone."""
-    rows_path = REPO_ROOT / "tests/sd18_widening/rows.rs"
+    rows_path = REPO_ROOT / "tests/class_level_progression_11_to_20/rows.rs"
     rows_text = rows_path.read_text()
     start = rows_text.index("pub const MULTICLASS_NEG_ROWS")
     end = rows_text.index("\n];", start)
@@ -219,7 +219,7 @@ def rows_from_sd18_multiclass_neg_rows() -> list[dict]:
     )
     rows: list[dict] = []
     seen_keys: set[str] = set()
-    for source_file in sorted((REPO_ROOT / "tests/sd18_widening").glob("*.rs")):
+    for source_file in sorted((REPO_ROOT / "tests/class_level_progression_11_to_20").glob("*.rs")):
         if source_file.name == "rows.rs":
             continue
         text = source_file.read_text()
@@ -229,7 +229,7 @@ def rows_from_sd18_multiclass_neg_rows() -> list[dict]:
                 raise ExtractionError(f"{source_file}: invocation names module {key!r}, absent from MULTICLASS_NEG_ROWS")
             rows.append(
                 {
-                    "key": f"sd18_widening::{fn_name}",
+                    "key": f"class_level_progression_11_to_20::{fn_name}",
                     "source_file": str(source_file.relative_to(REPO_ROOT)),
                     "test_fn": fn_name,
                     "classes": new_sub_by_key[key],
@@ -291,7 +291,7 @@ def rows_from_hand_written_fns_in_dir(dir_path: Path, dir_label: str, exclude_fi
 
 def rows_from_sd13_progression_macro() -> list[dict]:
     """Every `multiclass_negative_controls!` macro invocation across
-    `tests/sd13_progression/*.rs` (the macro itself lives in
+    `tests/class_level_progression_2_to_10/*.rs` (the macro itself lives in
     `rows.rs`, but is invoked per-file, not data-tabled -- see
     `rows.rs`'s own design note)."""
     invocation_re = re.compile(
@@ -301,7 +301,7 @@ def rows_from_sd13_progression_macro() -> list[dict]:
     )
     rows = []
     covered_fn_names: set[str] = set()
-    for source_file in sorted((REPO_ROOT / "tests/sd13_progression").glob("*.rs")):
+    for source_file in sorted((REPO_ROOT / "tests/class_level_progression_2_to_10").glob("*.rs")):
         if source_file.name == "rows.rs":
             continue
         text = source_file.read_text()
@@ -312,7 +312,7 @@ def rows_from_sd13_progression_macro() -> list[dict]:
                 raise ExtractionError(f"{source_file}:{fn_name}: macro $to yielded {pairs}, expected exactly 2 pairs")
             rows.append(
                 {
-                    "key": f"sd13_progression::{fn_name}",
+                    "key": f"class_level_progression_2_to_10::{fn_name}",
                     "source_file": str(source_file.relative_to(REPO_ROOT)),
                     "test_fn": fn_name,
                     "classes": pairs,
@@ -323,12 +323,12 @@ def rows_from_sd13_progression_macro() -> list[dict]:
 
 
 def rows_from_sd13_progression_bespoke(covered_fn_names: set[str]) -> list[dict]:
-    """The `tests/sd13_progression/*.rs` files whose multiclass negative
+    """The `tests/class_level_progression_2_to_10/*.rs` files whose multiclass negative
     control is a hand-written fn (not a `multiclass_negative_controls!`
     invocation) -- same shape `rows_from_hand_written_fns_in_dir` reads
     elsewhere, filtered to skip fns the macro pass above already covered."""
     rows = []
-    for source_file in sorted((REPO_ROOT / "tests/sd13_progression").glob("*.rs")):
+    for source_file in sorted((REPO_ROOT / "tests/class_level_progression_2_to_10").glob("*.rs")):
         if source_file.name == "rows.rs":
             continue
         text = source_file.read_text()
@@ -348,7 +348,7 @@ def rows_from_sd13_progression_bespoke(covered_fn_names: set[str]) -> list[dict]
                 raise ExtractionError(f"{source_file}:{fn_name}: extracted {pairs}, expected exactly 2 pairs")
             rows.append(
                 {
-                    "key": f"sd13_progression::{fn_name}",
+                    "key": f"class_level_progression_2_to_10::{fn_name}",
                     "source_file": str(source_file.relative_to(REPO_ROOT)),
                     "test_fn": fn_name,
                     "classes": pairs,
@@ -386,7 +386,7 @@ def build_panel() -> list[dict]:
     rows.extend(rows_from_sd18_multiclass_neg_rows())
     rows.extend(
         rows_from_hand_written_fns_in_dir(
-            REPO_ROOT / "tests/sd18_widening", "sd18_widening", exclude_files={"rows.rs"}
+            REPO_ROOT / "tests/class_level_progression_11_to_20", "class_level_progression_11_to_20", exclude_files={"rows.rs"}
         )
     )
     macro_rows, covered_fn_names = rows_from_sd13_progression_macro()
@@ -447,8 +447,8 @@ def render(rows: list[dict]) -> str:
             "mechanically from its source, never retyped."
         ),
         "denominator_commands": [
-            "cargo test --locked --test sd18_widening -- --list | grep -c multiclass",
-            "cargo test --locked --test sd13_progression -- --list | grep -c multiclass",
+            "cargo test --locked --test class_level_progression_11_to_20 -- --list | grep -c multiclass",
+            "cargo test --locked --test class_level_progression_2_to_10 -- --list | grep -c multiclass",
             "find tests -maxdepth 1 -name '*.rs' -print0 | xargs -0 grep -l "
             "'fn multiclass_.*_is_not_promoted_by_this_slice' | wc -l",
         ],

@@ -282,7 +282,7 @@ without a live PCGen invocation.
 
 ### The pilot-case verification (Criterion 2.5)
 
-`crates/codex-ingest/tests/sd26_pilot_case_verification.rs` drives the whole harness end to end
+`crates/codex-ingest/tests/fighter_pilot_pcgen_parity.rs` drives the whole harness end to end
 against a real `.pcg` build:
 `full_pipeline_runs_end_to_end_and_finds_two_genuine_skill_mismatches` runs the
 PCGen runner, normalizes, and compares — and the two skill mismatches it finds
@@ -434,13 +434,13 @@ are both direct applications of it).
 Tests are split by crate, not inline in these modules — and the split follows the crate wall
 exactly, which is a useful sanity check that nothing crossed it by accident. `oracle_validation/`'s
 tests moved with the module to `crates/codex-ingest/tests/` (SD-36 Epic A): `golden_case_fixture_schema.rs`
-covers `golden_fixture.rs`; `ge06_selected_parity_dimensions.rs` covers `selected_parity_dimensions.rs`;
-`sd26_comparator.rs` covers `comparator.rs`; `sd26_normalization.rs` covers `normalization.rs`;
-`sd26_parity_report.rs` covers `parity_report.rs`; `sd26_pcgen_runner.rs` covers `pcgen_runner.rs`
-(including a real end-to-end PCGen-engine invocation); `sd26_pilot_case_verification.rs` drives the
+covers `golden_fixture.rs`; `selected_parity_dimensions.rs` covers `selected_parity_dimensions.rs`;
+`oracle_dimension_comparator.rs` covers `comparator.rs`; `oracle_output_normalization.rs` covers `normalization.rs`;
+`oracle_parity_report_render.rs` covers `parity_report.rs`; `pcgen_runner_wrapper.rs` covers `pcgen_runner.rs`
+(including a real end-to-end PCGen-engine invocation); `fighter_pilot_pcgen_parity.rs` drives the
 full comparator harness against a real `.pcg` build. `homebrew_authoring/`, unaffected by the crate
-move, keeps its tests at the repo-root `tests/` directory: `tests/ge08_preview_bridge.rs`,
-`tests/ge08_package_file_lifecycle.rs`, and `tests/ge08_validation_and_diagnostics.rs`, with fixture
+move, keeps its tests at the repo-root `tests/` directory: `tests/character_records/homebrew_preview_bridge.rs`,
+`tests/character_records/homebrew_package_store_lifecycle.rs`, and `tests/character_records/homebrew_package_validation.rs`, with fixture
 data under `tests/fixtures/authoring_workbench/`. See [testing.md](./testing.md) for the repo's
 test-layout conventions generally.
 

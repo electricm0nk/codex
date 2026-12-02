@@ -139,8 +139,8 @@ class LiveDenominatorCrossCheckTests(unittest.TestCase):
     have been run at least once when the panel was authored/last changed."""
 
     def test_panel_row_count_matches_the_measured_denominator(self):
-        sd18_count = _cargo_list_multiclass_count("sd18_widening")
-        sd13_count = _cargo_list_multiclass_count("sd13_progression")
+        sd18_count = _cargo_list_multiclass_count("class_level_progression_11_to_20")
+        sd13_count = _cargo_list_multiclass_count("class_level_progression_2_to_10")
         top_level_files = EX.measured_hand_written_top_level_files()
         for path in top_level_files:
             n = len(EX.FN_DEF_RE.findall(path.read_text()))
@@ -152,7 +152,7 @@ class LiveDenominatorCrossCheckTests(unittest.TestCase):
             len(rows),
             expected,
             f"panel has {len(rows)} rows; measured denominator is "
-            f"{sd18_count} (sd18_widening) + {sd13_count} (sd13_progression) + "
+            f"{sd18_count} (class_level_progression_11_to_20) + {sd13_count} (class_level_progression_2_to_10) + "
             f"{len(top_level_files)} (hand-written top-level files) = {expected}",
         )
         self.assertEqual(len(rows), len({r['key'] for r in rows}), "panel keys must be unique")

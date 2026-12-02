@@ -344,7 +344,7 @@ pub(crate) fn member_base_attack_bonus(
 /// classes give adds to it (the fold's total BAB minus this class's own). Monk's Flurry of Blows
 /// (CRB p.57): "the monk's base attack bonus from monk levels is equal to her monk level", and
 /// BAB from other classes adds. Classification of every class line that speaks of a base attack
-/// bonus: `tests/sd36_f3_polish.rs::p1_scan_every_class_line_that_speaks_of_a_base_attack_bonus_is_classified`.
+/// bonus: `tests/class_levels/multiclass_sheet_line_details.rs::p1_scan_every_class_line_that_speaks_of_a_base_attack_bonus_is_classified`.
 pub(crate) const LINES_READING_CHARACTER_BAB: &[&str] = &["class_chassis.monk.flurry_of_blows_attack_bonus"];
 
 /// `explanation` (a [`LINES_READING_CHARACTER_BAB`] line from a class's isolated run) with the

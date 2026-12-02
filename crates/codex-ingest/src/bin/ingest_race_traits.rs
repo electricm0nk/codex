@@ -1541,7 +1541,7 @@ fn parse_row(line_number: u32, line: &str) -> Option<TraitRow> {
 /// what actually ships: if a token were ever dropped on the way into a record,
 /// screening the line would report a declaration the shipped file does not
 /// carry, and the corpus-level gate
-/// (`tests/sd29_declared_product_identity_in_shipped_race_traits.rs`) reads the
+/// (`tests/race_rules/race_trait_declared_product_identity_is_withheld.rs`) reads the
 /// shipped file. Both ends therefore read the same bytes.
 fn declared_product_identity_of(row: &TraitRow) -> pi_screening::DeclaredProductIdentity {
     pi_screening::declared_product_identity(
@@ -3037,7 +3037,7 @@ mod tests {
     }
 
     #[test]
-    fn in_scope_roster_is_exactly_the_34_races_sd31_e6_f4_006_names() {
+    fn in_scope_roster_is_exactly_the_34_named_races() {
         // Widened 18 -> 24 by SD-31 Epic 1-F2 (2026-08-15), 24 -> 30 by
         // SD-31-E6-F4-003 (2026-08-16), then 30 -> 34 by SD31-E6-F4-006
         // (2026-08-17: `ingest_races.rs`'s SD31-E6-F4-004 standard-tier

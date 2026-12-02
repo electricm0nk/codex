@@ -1079,7 +1079,7 @@ mod tests {
     /// record is now served and this test asserts the thing actually at stake: **no marker on
     /// the sheet.** The corpus-wide form of the same assertion, over both catalogs and all
     /// 5,000-odd served records, is
-    /// `tests/sd35_class_feature_catalogs_read_converted_prose.rs`.
+    /// `tests/corpus_catalogs/class_feature_catalogs_serve_converted_prose.rs`.
     #[test]
     fn a_record_whose_corpus_row_carries_a_stub_marker_is_served_without_one() {
         let entries = load_pool_catalog(&repo_root());

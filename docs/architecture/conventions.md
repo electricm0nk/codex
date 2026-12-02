@@ -23,7 +23,7 @@ prose, if you're unsure whether a rule still holds.
 | Desktop shell crate | `codex-desktop` under `apps/desktop/src-tauri`, path-deps on `codex`; `codex-ingest` only as a `[dev-dependencies]` | `apps/desktop/src-tauri/Cargo.toml` |
 | Rules-engine module split | one `mod.rs` per family, `pub use self::{...}` re-exporting every submodule so call sites never change | `src/rules_core/pilot_compute/mod.rs` |
 | Rust fn families | `compute_*`, `explain_*`/`explain_*_seam`, `load_*`, `build_*`, `list_*`, `supported_*_level` | `compute_total_saves`, `explain_dwarf_race_seam`, `load_character_input_fixture`, `build_pilot_headless_receipt` |
-| Root integration test file | `<origin>_<full-sentence-claim>.rs`, flat under `tests/` | `tests/sd35_class_feature_catalogs_read_converted_prose.rs` |
+| Root integration test file | `<origin>_<full-sentence-claim>.rs`, flat under `tests/` | `tests/corpus_catalogs/class_feature_catalogs_serve_converted_prose.rs` |
 | Test fn name | the claim itself, as a sentence, snake_case | `every_record_the_class_feature_catalogs_serve_has_converted_prose` |
 | Corpus/rule id | `<book>:<kind>:<slug>`, opaque, slugged from source names | `crb:class:fighter`, `apg:feat:power_attack` |
 | Tauri command | `snake_case` fn name, `#[tauri::command]` | `add_equipment_selection` (`character_hub.rs`) |
@@ -82,7 +82,7 @@ copy of `PathBuf::from(env!("CARGO_MANIFEST_DIR"))`.**
 
 **A table-driven test family's row data lives in a family-local `rows.rs`; a shared per-test setup
 helper lives in a family-local `support.rs`** — both named exactly that, one per family directory
-(`tests/sd18_widening/rows.rs` + `tests/sd18_widening/support.rs`, `tests/sd13_progression/rows.rs`),
+(`tests/class_level_progression_11_to_20/rows.rs` + `tests/class_level_progression_11_to_20/support.rs`, `tests/class_level_progression_2_to_10/rows.rs`),
 never merged into `main.rs` or duplicated per file. See [testing.md](./testing.md) §"Table-driven
 test families" for the pattern these two file names hold (SD-36 Epic C2.1/C2.2).
 
@@ -137,17 +137,17 @@ its own `load_*` function first.
 Covered in full in [testing.md](./testing.md) §Test conventions; the naming rule specifically:
 
 - **A `tests/*.rs` file name is a claim about originating slice**, `<origin>_<subject>.rs` — e.g.
-  `tests/sd35_class_feature_catalogs_read_converted_prose.rs`,
-  `tests/derived_evaluator_fixture_check_monster_sla.rs`. `<origin>` is the `sdNN`/`geNN`/`atNN`
+  `tests/corpus_catalogs/class_feature_catalogs_serve_converted_prose.rs`,
+  `tests/corpus_catalogs/derived_evaluator_fixture_check_monster_sla.rs`. `<origin>` is the `sdNN`/`geNN`/`atNN`
   bundle prefix, or a bare descriptive name for cross-cutting audits with no single origin
   (`no_foreign_home_paths.rs`, `pi_table_sweep.rs`).
 - **A test *function* name is the claim itself, written as a full sentence in snake_case**, not an
   abbreviation of it: `every_record_the_class_feature_catalogs_serve_has_converted_prose`,
   `no_record_the_class_feature_catalogs_serve_prints_a_stub_marker`
-  (`tests/sd35_class_feature_catalogs_read_converted_prose.rs`). A reader should be able to tell
+  (`tests/corpus_catalogs/class_feature_catalogs_serve_converted_prose.rs`). A reader should be able to tell
   what broke from `cargo test`'s failure line alone, without opening the file.
 - **A large templated family becomes one binary with a roster, not one file per case.**
-  `tests/sd18_widening/main.rs`'s `roster!` macro declares one `mod <class>_level<N>;` per row,
+  `tests/class_level_progression_11_to_20/main.rs`'s `roster!` macro declares one `mod <class>_level<N>;` per row,
   each still its own file with its own `#[test]` fns (unchanged from before the fold) — the fold
   is the one binary/one link, not a rewrite of the individual case files. See
   [testing.md](./testing.md)'s tax-cut section for why this matters at build-time scale.
@@ -278,7 +278,7 @@ in only one namespace is invisible to whichever consumer reads the other one.
 
 | Doctrine | One-line rule | Enforced by |
 |---|---|---|
-| No-stub / Wired Integration | Shipping code paths do what they claim; a deliberate stub names the exact missing piece in its own return value. | `docs/governance/no-stub-mvp-doctrine.md`; `wired-integration-discipline` skill; `tests/sd24_wired_integration_audit.rs` |
+| No-stub / Wired Integration | Shipping code paths do what they claim; a deliberate stub names the exact missing piece in its own return value. | `docs/governance/no-stub-mvp-doctrine.md`; `wired-integration-discipline` skill; `tests/source_audits/shipping_source_has_no_stubs_audit.rs` |
 | PCGen wall | Nothing under `src/rules_core`, `apps/desktop/**`, or other `LIVE_ROOT`s carries `raw_tokens`, `PRE...:`, `%LIST...`, or other PCGen token syntax; the converter/oracle live only in `crates/codex-ingest`. | `python3 scripts/pcgen_residue_gate.py --check`; `crate-wall` verify stage |
 | Print-the-rule, not simulate | The sheet-rule engine renders the FINAL number, dice expression, or the rule's own words a player writes on a paper sheet — it does not run a game-state simulation or model consumer-by-consumer deltas. | `src/rules_core/sheet_rule.rs`'s module doc; `sheet-rules-check` verify stage |
 | Generated artifacts are not hand-edited | A file a script produces (`docs/work-inventory.json`, the corpus bundle under `apps/desktop/src-tauri/resources/corpus_bundle/`) is only ever changed by re-running its generator, never by direct edit — a hand-edit invalidates the regeneration proof. | Each generator's own `--check` mode; `corpus-bundle` verify stage |
@@ -425,8 +425,8 @@ a parallel type just to match an illustrative signature literally.
 
 Two patterns coexist, both now under `crates/codex-ingest/tests/` (moved there by SD-36 Epic A):
 `#[ignore]`-attributed hard-skip (majority of `sd22_*_resolves.rs`) and plain-`#[test]`
-runtime-existence-check with `eprintln!` graceful skip (`sd17_b5_equipment.rs`,
-`sd17_b_races_and_abilities.rs`'s `corpus_root()` helper). **New corpus-gated tests should
+runtime-existence-check with `eprintln!` graceful skip (`lst_equipment_parser.rs`,
+`lst_race_and_ability_parser.rs`'s `corpus_root()` helper). **New corpus-gated tests should
 prefer the graceful-skip variant** — it runs clean under a plain `cargo test --locked` with no
 extra flags — unless you are adding to a file that already uses `#[ignore]`, in which case match
 that file's existing pattern. Full detail in [testing.md](./testing.md) §"Corpus-gated tests."
@@ -434,7 +434,7 @@ that file's existing pattern. Full detail in [testing.md](./testing.md) §"Corpu
 ### Provenance naming (`sdNN`/`geNN` prefixes)
 
 Module and test file names carry the originating spec-domain/grand-epic bundle as a prefix
-(`authoring_workbench.rs`, `tests/sd25_sorcerer_level_up_explanation_coverage.rs`) — one behavior
+(`authoring_workbench.rs`, `tests/class_levels/sorcerer_level_up_grants_every_new_explanation.rs`) — one behavior
 per file. These prefixes are proper nouns naming provenance, not documentation of current function
 (see [README.md](./README.md)'s provenance note). **When adding a new test or module born from a
 specific bundle**: prefix it the same way so `grep`-by-origin keeps working, and write the file to

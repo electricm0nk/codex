@@ -190,7 +190,7 @@ pub(crate) fn record(class_id_str: &str) -> Option<&'static ClassChassis> {
 /// other unrecognized class id already produces).
 pub(crate) fn resolve(class_id_str: &str, level: u8) -> Option<GenericChassisRow> {
     // Only a real `"class:<slug>"` id. A bare slug (`"wizard"`) is not a class
-    // id any other dispatch arm accepts either (`sd20_contract_pilot_receipt`
+    // id any other dispatch arm accepts either (`pilot_receipt_preserves_chassis_and_diagnostics`
     // relies on bare `"wizard"` being unsupported); before SD-36 Epic F2a no
     // bare slug collided with this population, but `core_rulebook`'s base
     // classes would.

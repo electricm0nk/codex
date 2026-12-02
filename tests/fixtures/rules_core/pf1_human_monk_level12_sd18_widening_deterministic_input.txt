@@ -1,6 +1,6 @@
 # SD18 deterministic Human Monk level 12 widening fixture.
 # Widens the accepted SD18 deterministic PF1 Core Rulebook Human Monk
-# level-1..level-11 martial chassis baseline (tests/sd18_monk_level11_diamond_body.rs)
+# level-1..level-11 martial chassis baseline (tests/class_features/monk_level11_diamond_body.rs)
 # to level 12 as chosen input only. It names selections; it does not contain
 # derived, computed, or parity values. It preserves the accepted Human
 # race-choice seam (ability-bonus and bonus-feat) and the deterministic

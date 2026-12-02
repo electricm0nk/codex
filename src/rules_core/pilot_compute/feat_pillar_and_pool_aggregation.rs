@@ -2352,7 +2352,7 @@ pub(super) fn ground_arg_and_pu_feat_facts(
 /// false when it was written: an apostrophe took the `else` arm, so
 /// `Scavenger's Eye` produced `scavenger_s_eye` and the sheet read
 /// "Scavenger S Eye". [`is_intraword_punctuation`] now swallows it, and
-/// `tests/sd27_apostrophes_do_not_split_id_slugs.rs` pins the corrected id
+/// `tests/race_rules/apostrophes_do_not_split_explanation_ids.rs` pins the corrected id
 /// against the live pipeline so the doc comment and the behaviour cannot
 /// disagree again.
 pub(super) fn slugify_id_segment(name: &str) -> String {

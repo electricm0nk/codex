@@ -65,7 +65,7 @@
 //! count is in `data/corpus/advanced_race_guide/LICENSE.json` (649 records as
 //! of SD-29 Epic 7 round 9, which added the book's 14 companion records to the
 //! 635 it carried before; the artifact states the number and
-//! `tests/sd27_book_license_record_counts.rs` derives it from the files on
+//! `tests/corpus_catalogs/corpus_license_counts_match_records_on_disk.rs` derives it from the files on
 //! disk, so neither this comment nor that field is the source of truth), and
 //! every one of
 //! ARG's 153 *alternate* traits reaches the player through
@@ -81,7 +81,7 @@
 //! `resolve_race_alternate_selection`'s applied rows, which
 //! AlternateTraitPicker.tsx renders — the menu is still `Default | Alternate`,
 //! and it was never the only surface. See `reach_gate::race_traits_reach` and
-//! `tests/sd27_ability_automatic_granted_race_traits.rs`.
+//! `tests/race_rules/race_traits_granted_by_an_alternate_appear_only_when_chosen.rs`.
 //!
 //! **Sketch-only boundary (per `cycles/5_1.md`):** exactly four fields —
 //! `book_id`, `status`, `last_ingested_at`, `content_kind_counts`. SD-26

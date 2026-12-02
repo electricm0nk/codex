@@ -56,7 +56,7 @@ impl Pf1SchoolId {
 /// SD-24 Epic 6 criterion 6.1 — spell field-coverage audit row. Every
 /// field is computed from `SPELL_LIST`'s real content or a documented
 /// corpus record count (never a hand-guessed or invented number). See
-/// `tests/sd24_equipment_coverage_audit.rs` for the standing regression
+/// `tests/corpus_catalogs/equipment_and_spell_coverage_report.rs` for the standing regression
 /// coverage.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpellFieldCoverage {

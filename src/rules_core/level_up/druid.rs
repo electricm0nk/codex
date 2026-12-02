@@ -25,7 +25,7 @@
 //! formula — verified independently against two primary PF1 sources
 //! (d20pfsrd and legacy.aonprd.com, cross-checked against the level 4/5
 //! base-attack values to disambiguate the BAB fraction before any code
-//! was written; see `tests/sd13_druid_base_attack_and_saves.rs` and
+//! was written; see `tests/class_features/druid_base_attack_and_saves.rs` and
 //! `tests/sd18_druid_level15_widening.rs`) — good Fortitude
 //! (`classlevel/2+2`), poor Reflex (`classlevel/3`), good Will
 //! (`classlevel/2+2`), the same save shape as PF1's Cleric.
@@ -115,7 +115,7 @@ const DRUID_CAPSTONE_LEVEL: u8 = 20;
 /// exact SD-24 Wizard bug shape: a later-landing real grounding whose
 /// prefix was never added to this module's own filter, silently dropping
 /// real level-rising facts from every Druid `LevelUpPlan`. Caught by
-/// `tests/sd25_druid_level_up_explanation_filter_audit.rs`'s
+/// `tests/class_levels/druid_level_up_grants_every_new_explanation.rs`'s
 /// `every_real_druid_explanation_id_survives_the_level_up_filter_except_the_documented_recognition_exclusion`.
 fn is_druid_pillar_id(id: &str) -> bool {
     id.starts_with("class_chassis.druid.")

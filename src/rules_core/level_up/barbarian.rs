@@ -71,7 +71,7 @@
 //! Barbarian is a non-caster in the PF1 Core Rulebook, so unlike Wizard,
 //! Sorcerer, Bard, Cleric, Druid, Paladin, and Ranger, there is no spell
 //! grounding to have ever landed a third prefix behind an unwidened
-//! filter. `tests/sd25_barbarian_level_up_explanation_filter_audit.rs`
+//! filter. `tests/class_levels/barbarian_level_up_grants_every_new_explanation.rs`
 //! proves this two ways: (1) every `barbarian`-containing explanation id
 //! from `compute_pilot_base_chassis`, swept across all 20 supported
 //! levels, is asserted to start with one of the two admitted prefixes;

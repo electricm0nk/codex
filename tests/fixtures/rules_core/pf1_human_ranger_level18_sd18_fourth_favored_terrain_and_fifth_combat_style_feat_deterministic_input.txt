@@ -1,7 +1,7 @@
 # SD18 deterministic Human Ranger level 18 fourth-favored-terrain and
 # fifth-combat-style-bonus-feat widening fixture.
 # Widens the accepted SD18 deterministic Human Ranger level-1..level-17
-# hybrid chassis (tests/sd18_ranger_level17_hide_in_plain_sight.rs, the
+# hybrid chassis (tests/class_features/ranger_level17_hide_in_plain_sight.rs, the
 # loop's most recent Ranger ceiling) to Ranger level 18 as chosen input
 # only. It names selections; it does not contain derived, computed, or
 # parity values. It is the level-17 fixture with the class level bumped

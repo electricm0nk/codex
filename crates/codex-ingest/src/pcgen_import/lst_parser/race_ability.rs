@@ -550,7 +550,7 @@ fn split_trailing_modifiers(input: &str) -> (String, Vec<String>) {
 #[cfg(test)]
 mod tests {
     //! Internal smoke checks. The authoritative acceptance surface lives
-    //! in `tests/sd17_b_races_and_abilities.rs`; these are quick guard
+    //! in `tests/lst_race_and_ability_parser.rs`; these are quick guard
     //! tests for the helper functions themselves.
     use super::*;
 

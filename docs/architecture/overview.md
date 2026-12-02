@@ -303,7 +303,7 @@ flowchart TD
     UI -.campaign screens (campaign_folder.rs).-> CAMP
 
     subgraph side["other side surfaces, not on the hot compute path"]
-        COMP["composed_input.rs: compose() -> ComposedCharacterInput\n(no production caller; exercised by its own tests\nand codex-ingest's sd18_preloop_consumer_compose.rs)"]
+        COMP["composed_input.rs: compose() -> ComposedCharacterInput\n(no production caller; exercised by its own tests\nand codex-ingest's corpus_compose_to_pilot_compute.rs)"]
         HB["homebrew_authoring/: PackageStore, PreviewBridge"]
         OV["codex-ingest crate's oracle_validation/:\nGoldenCaseFixture, SelectedParityDimensions,\ncomparator/normalization/parity_report/pcgen_runner"]
     end
@@ -315,7 +315,7 @@ production path, inside `pilot_compute_corpus.rs::compute_pilot_with_corpus`
 (called directly by `apps/desktop/src-tauri/src/character_hub.rs`).
 `composed_input.rs::compose` joins the same two inputs into a
 `ComposedCharacterInput`, but it has no production caller — it is exercised
-only by its own tests and `crates/codex-ingest/tests/sd18_preloop_consumer_compose.rs`,
+only by its own tests and `crates/codex-ingest/tests/corpus_compose_to_pilot_compute.rs`,
 which is why it is drawn as a side surface. See [rules-engine.md](./rules-engine.md)
 §"The compute spine, end to end" for the full layer breakdown this diagram
 compresses. `homebrew_authoring/` and `oracle_validation/` are also side

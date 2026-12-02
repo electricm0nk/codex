@@ -75,7 +75,7 @@ mod corpus_aware_posture_widening_tests {
 
     /// SD-27 `decisions.md §28` defect 1, pinned on **this** path specifically.
     ///
-    /// `tests/sd27_size_modifiers_to_armor_class.rs` pins the same fix on the
+    /// `tests/character_records/size_modifiers_on_armor_class.rs` pins the same fix on the
     /// hardcoded `pilot_compute::compute_combat_baseline`. This one matters
     /// independently, and arguably more: `compute_combat_baseline_from_corpus`
     /// is what `resolve_unified_pilot_snapshot` / `create_character` gate on,
@@ -155,7 +155,7 @@ mod corpus_aware_posture_widening_tests {
     /// CMB, CMD and the melee attack bonus**, pinned on the path the shipped
     /// sheet reads.
     ///
-    /// `tests/sd27_size_modifiers_to_touch_cmb_cmd_and_attack.rs` pins the same
+    /// `tests/character_records/size_modifiers_on_touch_cmb_cmd_and_attack.rs` pins the same
     /// four on the hardcoded `pilot_compute::compute_combat_baseline`. This one
     /// matters for the same reason its Armor Class sibling above does: this is
     /// the function `resolve_unified_pilot_snapshot` gates on, so it produces
@@ -1049,7 +1049,7 @@ Longsword\tKEY:Longsword (Base)\tTYPE:Weapon.Melee.Martial\tCOST:15\tWT:4\tCRITM
     }
 
     /// Real verbatim tokens for a Chain Shirt, matching
-    /// `tests/sd20_contract_equipment_wiring.rs`'s own fixture exactly
+    /// `tests/pilot_receipt_equipment_effects.rs`'s own fixture exactly
     /// (`ACCHECK:-2`) -- same real corpus record, reused rather than
     /// re-derived.
     const CHAIN_SHIRT_FIXTURE_TEXT: &str = "Chain Shirt\tKEY:Chain Shirt (Base)\tTYPE:Armor.Light\tCOST:100\tWT:25\tACCHECK:-2\tMAXDEX:4\tSPELLFAILURE:20\tBONUS:COMBAT|AC|4|TYPE=Armor|PREVAREQ:DisableArmorBonus,0\n";

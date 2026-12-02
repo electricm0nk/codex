@@ -13,7 +13,7 @@
 //!
 //! The kinds were enumerated by command over all 690 catalog records'
 //! gathered tokens rather than guessed -- see
-//! `tests/sd27_feat_prerequisite_enforcement.rs`, which re-derives the
+//! `tests/feat_prerequisite_enforcement.rs`, which re-derives the
 //! census from the live tables and fails if a kind appears that no arm
 //! below names.
 //!

@@ -141,8 +141,8 @@
 //! ## Output location: `data/class_feature_grants/`, NOT `data/corpus/`
 //!
 //! Confirmed by wave 21's own history: `data/corpus/` is a CLOSED set of
-//! Shape B v1 records (`tests/sd27_license_stripping_shape_v1.rs`,
-//! `tests/sd26_cache_core_rulebook.rs`), and an array-of-facts file broke
+//! Shape B v1 records (`tests/corpus_catalogs/corpus_records_carry_valid_license_fields.rs`,
+//! `tests/corpus_catalogs/core_rulebook_corpus_cache_shape.rs`), and an array-of-facts file broke
 //! both on the first full-suite run when tried there. This module's output
 //! lives under `data/class_feature_grants/<book>/<class-slug>.json`
 //! instead, a sibling tree, never touched by either gate.
