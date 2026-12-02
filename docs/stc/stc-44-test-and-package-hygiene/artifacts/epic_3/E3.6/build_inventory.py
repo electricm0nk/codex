@@ -113,15 +113,17 @@ def resolve(suite, test, crate_dirs, units):
         bases = ["src/"] if target in ("src/lib.rs", "src/main.rs") else [target[:-3] + "/"]
     else:
         target, bases = head, [head.rsplit("/", 1)[0] + "/" if head.endswith("/main.rs") else head[:-3] + "/"]
+        bases.append("src/")  # an integration test that `#[path]`-includes a source module runs that module's tests
     hits = set()
     for d in crate_dirs:
+        # deepest module that is a file wins; segs[j:i] with j > 0 is a `#[path]`-included module (a::b in b.rs)
         found = None
         for i in range(len(segs), 0, -1):
-            for base in bases:
-                stem = d + base + "/".join(segs[:i])
-                for cand in (stem + ".rs", stem + "/mod.rs"):
-                    if cand in units:
-                        found = cand
+            for j in range(i):
+                for base in bases:
+                    stem = d + base + "/".join(segs[j:i])
+                    found = next((c for c in (stem + ".rs", stem + "/mod.rs") if c in units), None)
+                    if found:
                         break
                 if found:
                     break

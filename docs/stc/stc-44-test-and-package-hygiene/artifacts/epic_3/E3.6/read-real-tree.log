@@ -1,0 +1,7 @@
+$ python3 scripts/test_inventory.py check   # real tree
+ok: 1340 units = 1340 inventory rows
+exit=0
+$ (with scripts/tests/test_probe_unlisted.py added, intent-to-add) python3 scripts/test_inventory.py check
+unlisted	scripts/tests/test_probe_unlisted.py
+FAIL: 1 problems; a new test file adds its row to docs/testing/test-inventory.tsv, then `test_inventory.py render`
+exit=1
