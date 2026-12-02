@@ -368,7 +368,7 @@ const CARDS = [
   "id": "E3.3",
   "title": "Apply ARCHIVE (was DELETE), MERGE, SLOW",
   "tier": "opus",
-  "status": "todo",
+  "status": "complete",
   "deps": [
    "E3.G",
    "E1.10"
@@ -377,14 +377,14 @@ const CARDS = [
   "cargo": "1",
   "gate": true,
   "phase": "E3 — evaluate, prune, rename, inventory",
-  "row": "| E3.3 | Apply ARCHIVE (was DELETE), MERGE, SLOW | opus | todo | E3.G, E1.10 | tests | 1 | gate | A | |",
+  "row": "| E3.3 | Apply ARCHIVE (was DELETE), MERGE, SLOW | opus | complete | E3.G, E1.10 | tests | 1 | gate | A | `artifacts/epic_3/E3.3_cycle_receipt.md` (archived 18 = approved 18; merged 34 of 40 MERGE rows, 6 corrected to KEEP; slow tier 364; root 8890 − 6 − 76 − 97 = 8711, desktop 1789 − 267 = 1522) |",
   "section": "### E3.3 — apply DELETE, MERGE and SLOW (opus)\nArchive the approved rows; do not delete them (`decisions.md §16`): move each to `archived-tests/<original path>`\nand write its row in `archived-tests/INVENTORY.tsv`. No build, test runner, census or guard reads that folder.\nMerge each MERGE pair so the shared assertion runs once. Move SLOW tests (single tests of 60 s or more; CI and the release check still run them: `decisions.md §17`) to the opt-in\ntier `slow` (one name, one command to run it, written in the inventory and `scripts/verify.sh --list`).\n**Acceptance:** INVENTORY rows = approved rows = files under `archived-tests/` (three counts, three commands);\n`python3 scripts/package_name_guard.py` and the census give the same count with and without the folder present;\ntests run before − tests archived − tests merged away − tests moved to `slow` = tests run after,\nwith the four numbers and their commands; the `slow` tier runs green on its own."
  },
  {
   "id": "E3.4",
   "title": "Rename by function; group root test programs",
   "tier": "opus",
-  "status": "todo",
+  "status": "complete",
   "deps": [
    "E3.3"
   ],
@@ -392,14 +392,14 @@ const CARDS = [
   "cargo": "1",
   "gate": false,
   "phase": "E3 — evaluate, prune, rename, inventory",
-  "row": "| E3.4 | Rename by function; group root test programs | opus | todo | E3.3 | tests | 1 | — | A | |",
+  "row": "| E3.4 | Rename by function; group root test programs | opus | complete | E3.3 | tests | 1 | — | A | `artifacts/epic_3/E3.4_cycle_receipt.md` (408 map rows; §2 rows 1 (archived excluded) and 2: 297 → 0, 11 → 0; root programs 297 → 16; tests run 8711 = 8711, test-by-test 8877 = 8877; link wall 141.5 → 53.3 s, links 538 → 257) |",
   "section": "### E3.4 — rename by function and group the root test programs (opus; script)\nFrom `verdicts.tsv`, write `artifacts/epic_3/rename-map.tsv` and apply it with a script (`git mv` plus the module\nand path edits): test files, in-`src` test modules and test function names carry no SD, epic, card, tranche or\nagent. Group the root-crate test files into a few programs by function area; the number and the areas come from\nE0.1's link-time data.\n**Acceptance:** both awk commands of `content-unit-inventory.md §2` rows 1 and 2 print 0; the count of tests run\nis unchanged by this card; link time before and after."
  },
  {
   "id": "E3.5",
   "title": "Census tests fail while rows print",
   "tier": "sonnet",
-  "status": "todo",
+  "status": "complete",
   "deps": [
    "E3.4"
   ],
@@ -407,14 +407,14 @@ const CARDS = [
   "cargo": "1",
   "gate": false,
   "phase": "E3 — evaluate, prune, rename, inventory",
-  "row": "| E3.5 | Census tests fail while rows print | sonnet | todo | E3.4 | tests | 1 | — | A | |",
+  "row": "| E3.5 | Census tests fail while rows print | sonnet | complete | E3.4 | tests | 1 | — | A | `artifacts/epic_3/E3.5_cycle_receipt.md` (2 tests; seeded row fails, 0 rows passes) |",
   "section": "### E3.5 — a census test fails while rows print (sonnet)\nEach kept census-style test exits non-zero while any row of its population prints; none passes while printing.\n**Acceptance:** for each such test, a seeded row makes it fail (the failing line quoted), and it passes at 0 rows."
  },
  {
   "id": "E3.6",
   "title": "Test inventory and its check",
   "tier": "opus",
-  "status": "todo",
+  "status": "complete",
   "deps": [
    "E3.5"
   ],
@@ -422,14 +422,14 @@ const CARDS = [
   "cargo": "no",
   "gate": true,
   "phase": "E3 — evaluate, prune, rename, inventory",
-  "row": "| E3.6 | Test inventory and its check | opus | todo | E3.5 | tests | no | gate | A | |",
+  "row": "| E3.6 | Test inventory and its check | opus | complete | E3.5 | tests | no | gate | A | `artifacts/epic_3/E3.6_cycle_receipt.md` (1340 rows = 1340 units; check exits 0, unlisted file exits 1; stage `test-inventory` in quick set; PR `changes` job; AGENTS.md rule) |",
   "section": "### E3.6 — the inventory and its check (opus)\n`docs/testing/test-inventory.md`, generated from `docs/testing/test-inventory.tsv` (the per-unit tuple of\n`content-unit-inventory.md §1`). `python3 scripts/test_inventory.py check` exits non-zero on a test unit that is\nnot in the inventory, or an inventory row whose file is gone. It is a `scripts/verify.sh` stage, in the quick set,\nand runs in CI.\n**Acceptance:** the check exits 0; its own test adds an unlisted test file and sees a non-zero exit; a\ncontributor's rule (\"a new test adds its inventory row\") is in `AGENTS.md`."
  },
  {
   "id": "E3.MC",
   "title": "Epic 3 merge check",
   "tier": "opus",
-  "status": "todo",
+  "status": "complete",
   "deps": [
    "E3.6",
    "C1",
@@ -439,7 +439,7 @@ const CARDS = [
   "cargo": "all",
   "gate": false,
   "phase": "E3 — evaluate, prune, rename, inventory",
-  "row": "| E3.MC | Epic 3 merge check | opus | todo | E3.6, C1, C2 | tests | all | — | A | |",
+  "row": "| E3.MC | Epic 3 merge check | opus | complete | E3.6, C1, C2 | tests | all | — | A | `artifacts/epic_3/E3.MC_cycle_receipt.md` (root 8711 passed / 0 failed / 166 ignored; desktop 1522 / 0 / 271; frontend 230/230; `verify.sh --quick` PASS 38; 0 `test result: FAILED`; root build + run 947.7 s, desktop 925.4 s) |",
   "section": "### E3.MC — Epic 3 merge check (opus; all cargo slots)\nFull root and desktop suites and the frontend tests. DoD rows 7 – 10 by their commands. Timing after Epic 3.\n**Acceptance:** all green; every `test result: FAILED` attributed by name."
  },
  {
