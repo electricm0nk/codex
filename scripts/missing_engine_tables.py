@@ -60,10 +60,7 @@ import sys
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INVENTORY_PATH = os.path.join(REPO_ROOT, "docs", "work-inventory.json")
-ARTIFACT_PATH = os.path.join(
-    REPO_ROOT, "docs", "release", "SD-34-book-completion", "artifacts", "epic-1-atlas",
-    "missing-engine-tables.json",
-)
+ARTIFACT_PATH = os.path.join(REPO_ROOT, "data", "ledgers", "missing-engine-tables.json")
 # The generator this cited (`src/bin/v06_work_inventory.rs`) was retired by
 # SD-36 D3; this string is now a historical citation, not a live file path.
 _ENGINE_SRC = "src/bin/v06_work_inventory.rs (retired, SD-36 D3)"

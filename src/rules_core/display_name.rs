@@ -239,7 +239,7 @@ mod tests {
     use std::collections::BTreeSet;
     use std::path::{Path, PathBuf};
 
-    const PROPOSAL: &str = "docs/release/SD-43-market-inventory-and-abilities/artifacts/epic_4/proposed-names.md";
+    const PROPOSAL: &str = "tests/fixtures/display_names/proposed-names.md";
 
     fn json_files(dir: &Path, out: &mut Vec<PathBuf>) {
         let Ok(entries) = std::fs::read_dir(dir) else { return };

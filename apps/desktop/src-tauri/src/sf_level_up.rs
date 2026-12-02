@@ -617,7 +617,7 @@ pub(crate) mod tests {
 
     use crate::sf_creation::tests::{seed_requests, tempdir};
 
-    const SEED_BUILDS: &str = "docs/release/SD-37-starfinder-1e/artifacts/epic_0/seed-builds.md";
+    const SEED_BUILDS: &str = "tests/fixtures/starfinder/seed-builds.md";
     /// The totals a level changes that no seed's gear or feat touches: compared with the seed's
     /// own hand-valued input (`sf_adapter::tests::seeds`, 160 of 160 = `seed-hand-values.md`, E4.6).
     const LEVEL_ROWS: [&str; 13] = [

@@ -77,12 +77,7 @@ DETERMINISTIC_FIXTURE = os.path.join(
     REPO, "tests", "fixtures", "rules_core", "pf1_human_fighter_level1_ge06_deterministic_input.txt"
 )
 DETERMINISTIC_PCG = os.path.join(
-    REPO,
-    "docs",
-    "release",
-    "GE-05-oracle-validation-and-parity-harness",
-    "artifacts",
-    "pf1-crb-human-fighter-level1-provisional-ge05-e1-f2.pcg",
+    REPO, "tests", "fixtures", "pilot_pcg", "pf1-crb-human-fighter-level1-provisional-ge05-e1-f2.pcg"
 )
 
 # ---------------------------------------------------------------------------

@@ -442,7 +442,7 @@ mod tests {
     #[test]
     fn table_is_a_transcription_of_the_json() {
         let path = crate::repo_root().join(
-            "docs/release/SD-35-corpus-sheet-completion/artifacts/epic-2-sheet-rule/token-mapping/mapping-table.v1.json",
+            "data/token_mapping/mapping-table.v1.json",
         );
         let text = std::fs::read_to_string(&path).expect("mapping-table.v1.json is readable");
         let json: serde_json::Value = serde_json::from_str(&text).unwrap();

@@ -148,7 +148,7 @@ fn table_book(rel: &Path) -> Option<String> {
 /// The Market price census's record side (SD-41 E1.8's cause classifier, moved here by E1.15 so the
 /// desktop census reads no ingest token, `decisions.md §17`): per corpus equipment key, its
 /// records, the converter cause its first record shows and its eqmods' cost kinds.
-const PRICE_CAUSES: &str = "docs/release/SD-41-gear-and-equipment-sets/artifacts/epic_1/E1.8/corpus-price-causes.json";
+const PRICE_CAUSES: &str = "tests/fixtures/market/corpus-price-causes.json";
 
 fn census_tokens<'a>(data: &'a Value, name: &str) -> Vec<&'a str> {
     data["raw_tokens"]

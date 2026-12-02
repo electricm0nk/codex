@@ -31,7 +31,7 @@ use std::path::PathBuf;
 
 /// Repo-relative home of the GE-05 build's own artifacts, mirroring the
 /// `docs/release/<bundle>/artifacts/` convention every other bundle uses.
-const GE05_ARTIFACTS_DIR: &str = "docs/release/GE-05-oracle-validation-and-parity-harness/artifacts";
+const GE05_ARTIFACTS_DIR: &str = "tests/fixtures/pilot_pcg";
 
 const FIGHTER_PCG_FILE: &str = "pf1-crb-human-fighter-level1-provisional-ge05-e1-f2.pcg";
 const WIZARD_PCG_FILE: &str = "pf1-crb-human-wizard-level1-v06-alpha-swarm.pcg";

@@ -72,12 +72,9 @@ _pi_allowlist_spec.loader.exec_module(pi_substring_allowlist)
 # Paths
 # ---------------------------------------------------------------------------
 
-DEFAULT_STATUS = os.path.expanduser("~/workspace/repos/codex/docs/release/v0.6/SWARM_STATUS.md")
-DEFAULT_RISKS_DOC = os.path.expanduser("~/workspace/repos/codex/docs/release/v0.6/risks-and-open-questions.md")
 # Authoritative per-class state source (see observer.py's
 # parse_class_report_table doc comment for why this takes priority over
 # SWARM_STATUS.md's own prose-scraping heuristics).
-DEFAULT_REPORT = os.path.expanduser("~/workspace/repos/codex/docs/release/v0.6/SWARM_REPORT.md")
 DEFAULT_USAGE_CACHE = os.path.expanduser("~/swarm-observer/.usage-cache.txt")
 DEFAULT_STUBS_REGISTRY = os.path.expanduser("~/workspace/repos/codex/docs/governance/wired-integration-stubs-registry.md")
 # PF1E_JSON_PATH is the toolchain-wide override (the orchestrator helper reads
@@ -5102,9 +5099,9 @@ def build_unit_shards(doc_path: str = WORK_INVENTORY_FULL_DOC,
 def main() -> int:
     import argparse
     p = argparse.ArgumentParser(description="PF1e dashboard JSON producer.")
-    p.add_argument("--status", default=os.environ.get("SWARM_STATUS", DEFAULT_STATUS))
-    p.add_argument("--risks-doc", default=os.environ.get("SWARM_RISKS_DOC", DEFAULT_RISKS_DOC))
-    p.add_argument("--report", default=os.environ.get("SWARM_REPORT", DEFAULT_REPORT))
+    p.add_argument("--status", default=os.environ.get("SWARM_STATUS"), required="SWARM_STATUS" not in os.environ)
+    p.add_argument("--risks-doc", default=os.environ.get("SWARM_RISKS_DOC"), required="SWARM_RISKS_DOC" not in os.environ)
+    p.add_argument("--report", default=os.environ.get("SWARM_REPORT"), required="SWARM_REPORT" not in os.environ)
     p.add_argument("--usage-cache", default=os.environ.get("SWARM_USAGE_CACHE", DEFAULT_USAGE_CACHE))
     p.add_argument("--out", default=os.environ.get("PF1E_JSON_OUT", DEFAULT_OUT))
     args = p.parse_args()

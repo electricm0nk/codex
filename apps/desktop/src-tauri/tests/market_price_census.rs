@@ -58,7 +58,7 @@ fn repo_root() -> PathBuf {
 /// eqmods' cost kinds. The classifier reads the converted record's ingest tokens, so it lives
 /// tool side (`decisions.md §17`); this test reads only its verdicts.
 fn corpus_price_causes(root: &Path) -> HashMap<String, Value> {
-    let path = root.join("docs/release/SD-41-gear-and-equipment-sets/artifacts/epic_1/E1.8/corpus-price-causes.json");
+    let path = root.join("tests/fixtures/market/corpus-price-causes.json");
     let text = std::fs::read_to_string(&path).unwrap_or_else(|e| {
         panic!("{}: {e}; run `cargo run --locked -p codex-ingest --bin settle_equipment_prices` from the repo root", path.display())
     });
@@ -221,7 +221,8 @@ fn market_price_census() {
         "zero": zero,
         "negative": negative,
     });
-    let out = root.join("docs/release/SD-41-gear-and-equipment-sets/artifacts/epic_1/E1.8/market-prices.json");
+    // The report is a run output, not a fixture: it goes to the build folder, never into the repo.
+    let out = Path::new(env!("CARGO_TARGET_TMPDIR")).join("market-prices.json");
     std::fs::create_dir_all(out.parent().unwrap()).unwrap();
     std::fs::write(&out, serde_json::to_string_pretty(&report).unwrap() + "\n").unwrap();
     println!("market rows {market_rows:?}");

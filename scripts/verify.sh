@@ -2754,14 +2754,14 @@ run_supersession_gate() {
     stage_start "supersession-gate — python3 scripts/supersession_register_gate.py"
     local log="$LOG_DIR/supersession-gate.log"
     local script="$REPO_ROOT/scripts/supersession_register_gate.py"
-    local register="$REPO_ROOT/docs/release/SD-31-corpus-closure-grind/artifacts/SUPERSESSION-REGISTER.json"
+    local register="$REPO_ROOT/data/supersession-register.json"
 
     if [[ ! -f "$script" ]]; then
         stage_fail supersession-gate "script missing at scripts/supersession_register_gate.py"
         return
     fi
     if [[ ! -f "$register" ]]; then
-        stage_fail supersession-gate "register missing at docs/release/SD-31-corpus-closure-grind/artifacts/SUPERSESSION-REGISTER.json"
+        stage_fail supersession-gate "register missing at data/supersession-register.json"
         return
     fi
 

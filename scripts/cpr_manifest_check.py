@@ -43,9 +43,7 @@ import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CORPUS = os.path.join(ROOT, "data", "cyberpunk-red", "corpus")
-CUI = os.path.join(
-    ROOT, "docs", "release", "SD-38-cyberpunk-red", "content-unit-inventory.md"
-)
+CUI = os.path.join(ROOT, "tests", "fixtures", "cpr", "content-unit-inventory.md")
 NON_KIND_FILES = {"MANIFEST.json", "LICENSE.json"}
 PAGE_RE = re.compile(r"^p(\d{3})$")
 MAX_PAGE = 459

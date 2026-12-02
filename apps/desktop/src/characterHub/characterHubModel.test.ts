@@ -59,7 +59,7 @@ const ROSTER: RaceOption[] = [
  */
 const CENSUS_PATH = join(
   resolve(dirname(fileURLToPath(import.meta.url)), '../../../..'),
-  'docs/release/SD-36-consolidation/artifacts/epic-f/census-f4a.json'
+  'tests/fixtures/class_census/desktop-roster-census.json'
 );
 const FULLY_COMPUTED_CLASS_IDS: string[] = (() => {
   const census = JSON.parse(readFileSync(CENSUS_PATH, 'utf8')) as {

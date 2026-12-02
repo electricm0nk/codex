@@ -441,7 +441,7 @@ def render(rows: list[dict]) -> str:
     document = {
         "generated_by": "scripts/extract_multiclass_census_panel.py",
         "source_of_truth": (
-            "docs/release/SD-36-consolidation/epic-f-class-completion.md §2 (F0), "
+            "the class-completion epic (epic-f-class-completion.md §2 (F0)), "
             "review finding 8 (§5) -- every row is one EXISTING multiclass "
             "negative-control test's own (class, level) input pair, extracted "
             "mechanically from its source, never retyped."

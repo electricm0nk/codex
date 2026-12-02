@@ -34,4 +34,4 @@ choice=choice:wizard_opposed_schools:school:necromancy
 choice=choice:wizard_opposed_schools:school:transmutation
 choice=choice:human_bonus_feat:feat:dodge
 choice=choice:human_ability_bonus:ability:intelligence
-provenance=docs/release/SD-24-beta-readiness-and-multiclass/epic-breakdown.md#criterion-5.1
+provenance=beta-readiness-and-multiclass/epic-breakdown.md#criterion-5.1

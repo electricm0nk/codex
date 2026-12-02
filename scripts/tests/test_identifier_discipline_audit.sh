@@ -148,7 +148,7 @@ remove_case 'renaming a tagged const away is clean' 0 src/gen.rs \
   'const GE06_BASE_ARMOR_CLASS: i16 = 16;' 'const BASE_ARMOR_CLASS: i16 = 16;'
 # Doc-style bundle slugs are the normal way source comments cite this bundle's
 # release package; flagging them would make the gate unusable.
-run_case 'doc slug SD-29 in a comment'     0 src/gen.rs               '// See docs/release/SD-29-corpus-wide-catch-up-lanes/decisions.md'
+run_case 'doc slug SD-29 in a comment'     0 src/gen.rs               '// See the SD-29-corpus-wide-catch-up-lanes package decisions.md'
 run_case 'doc slug SD-29 possessive'       0 src/gen.rs               "// assigned to SD-29's bundle by epic-breakdown.md"
 run_case 'tests are out of scope'          0 src/__tests__/x.rs       'pub fn sd29_fixture() {}'
 # Epic-label citations in doc comments. 777 of these live in shipping source

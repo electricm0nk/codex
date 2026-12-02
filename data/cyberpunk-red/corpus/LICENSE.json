@@ -7,12 +7,12 @@
     "sha256": "7ca9058f8eb10584edabb58dae60b5c23a0d90673f967cc84a22f32330e240ea",
     "in_git": false
   },
-  "generated_by": "hand transcription from the source PDF (docs/release/SD-38-cyberpunk-red/, Epic E1); no PCGen data exists for this system",
+  "generated_by": "hand transcription from the source PDF (the Cyberpunk RED package, Epic E1); no PCGen data exists for this system",
   "license_declaration": {
     "open_game_content": false,
     "policy": "R. Talsorian Homebrew Content Policy",
     "operator_ruling": "ship whole text, private single-user build, 2026-10-13",
-    "deviation": "DEVIATION from the OGL-built licence posture of docs/governance/license-matrix.md: the whole book text (names, tables, rule text, descriptions) ships unredacted (docs/release/SD-38-cyberpunk-red/decisions.md section 4)"
+    "deviation": "DEVIATION from the OGL-built licence posture of docs/governance/license-matrix.md: the whole book text (names, tables, rule text, descriptions) ships unredacted (the Cyberpunk RED package's decisions.md section 4)"
   },
   "operator_sign_off": {
     "note": "Operator ruling 2026-10-13, verbatim: \"license - do the whole thing for now. We can back stuff out or reword it later if need be. For now, i'm the only person even using the app.\" Revisit: a later bundle rewrites text fields page by page (every record carries source_page) and flips this flag.",

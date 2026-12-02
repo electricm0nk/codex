@@ -1,6 +1,6 @@
 {
   "generated_by": "scripts/extract_multiclass_census_panel.py",
-  "source_of_truth": "docs/release/SD-36-consolidation/epic-f-class-completion.md \u00a72 (F0), review finding 8 (\u00a75) -- every row is one EXISTING multiclass negative-control test's own (class, level) input pair, extracted mechanically from its source, never retyped.",
+  "source_of_truth": "the class-completion epic (epic-f-class-completion.md \u00a72 (F0)), review finding 8 (\u00a75) -- every row is one EXISTING multiclass negative-control test's own (class, level) input pair, extracted mechanically from its source, never retyped.",
   "denominator_commands": [
     "cargo test --locked --test class_level_progression_11_to_20 -- --list | grep -c multiclass",
     "cargo test --locked --test class_level_progression_2_to_10 -- --list | grep -c multiclass",

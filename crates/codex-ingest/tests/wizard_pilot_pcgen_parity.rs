@@ -92,8 +92,7 @@ const PILOT_LEGACY_ROUTE: &str =
 /// `tests/pilot_pcg_fixtures_integrity.rs` for the provenance and integrity
 /// proof.
 const PILOT_PCG_FIXTURE_PATH: &str =
-    "docs/release/GE-05-oracle-validation-and-parity-harness/artifacts/\
-     pf1-crb-human-wizard-level1-v06-alpha-swarm.pcg";
+    "tests/fixtures/pilot_pcg/pf1-crb-human-wizard-level1-v06-alpha-swarm.pcg";
 
 /// sha256 of the vendored fixture as committed. Pinned so a silently
 /// swapped or regenerated `.pcg` fails loudly here instead of quietly

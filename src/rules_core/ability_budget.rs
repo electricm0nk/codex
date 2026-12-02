@@ -1763,7 +1763,7 @@ mod tests {
     /// E0.1's census of class-feature pools (`artifacts/epic_0/abilities-census.json`).
     fn census() -> serde_json::Value {
         let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-            .join("docs/release/SD-43-market-inventory-and-abilities/artifacts/epic_0/abilities-census.json");
+            .join("tests/fixtures/abilities/abilities-census.json");
         serde_json::from_str(&std::fs::read_to_string(path).expect("E0.1 census")).expect("census JSON")
     }
 
@@ -2612,9 +2612,9 @@ mod tests {
         use crate::saved_character::local_store::SavedCharacterStore;
         use crate::saved_character::{SavedCharacterEnvelope, SavedCharacterRevisionKind, CURRENT_SAVED_CHARACTER_SCHEMA_VERSION};
         use std::collections::BTreeSet;
-        let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("docs/release/SD-43-market-inventory-and-abilities/artifacts/epic_3/E3.MC");
+        let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/abilities");
         let sites: Vec<serde_json::Value> =
-            serde_json::from_str(&std::fs::read_to_string(dir.join("choice_sites.json")).expect("choice sites")).expect("choice sites JSON");
+            serde_json::from_str(&std::fs::read_to_string(dir.join("choice-sites.json")).expect("choice sites")).expect("choice sites JSON");
         let census = census();
         assert_eq!(sites.len() as u64, census["class_granted_choices"]["total"].as_u64().expect("E0.1 total"), "E0.1's site count");
         let gaps: Vec<&str> = census["data_gap_list"].as_array().expect("gap list").iter().filter_map(|gap| gap["pool"].as_str()).collect();

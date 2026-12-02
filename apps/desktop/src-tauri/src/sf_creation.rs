@@ -826,7 +826,7 @@ pub(crate) mod tests {
     use crate::rule_system_adapter::RuleSystemAdapter;
     use crate::sf_adapter::StarfinderAdapter;
 
-    const SEED_BUILDS: &str = "docs/release/SD-37-starfinder-1e/artifacts/epic_0/seed-builds.md";
+    const SEED_BUILDS: &str = "tests/fixtures/starfinder/seed-builds.md";
 
     fn package() -> &'static SheetRulePackage {
         sf_adapter::package().expect("the Starfinder package loads")

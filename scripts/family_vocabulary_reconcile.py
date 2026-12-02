@@ -121,7 +121,7 @@ MT_FAMILIES = {
     "F10": {"mt_label": "Level-threshold step-count (sum of level>=N indicator terms)", "mt_count": 7},
 }
 MT_TOTAL_PRIMARY_PARTITION = 4948
-MT_SOURCE = "docs/release/SD-31-corpus-closure-grind/artifacts/MEASURE-TWICE.md §3"
+MT_SOURCE = "the corpus-closure package's MEASURE-TWICE.md §3"
 
 
 def canonical_family_table(ledger: dict) -> list[dict]:

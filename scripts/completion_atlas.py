@@ -69,10 +69,7 @@ import sys
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INVENTORY_PATH = os.path.join(REPO_ROOT, "docs", "work-inventory.json")
-ARTIFACT_PATH = os.path.join(
-    REPO_ROOT, "docs", "release", "SD-34-book-completion", "artifacts", "epic-1-atlas",
-    "completion-atlas.json",
-)
+ARTIFACT_PATH = os.path.join(REPO_ROOT, "data", "ledgers", "completion-atlas.json")
 
 # --- bucket A: "no engine table for this kind" -----------------------------
 _A_MARKER = "has_no_engine_table"

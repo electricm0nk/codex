@@ -125,9 +125,9 @@ import completion_atlas as _atlas  # noqa: E402  (the partition is the atlas's, 
 
 INVENTORY_PATH = os.path.join(REPO_ROOT, "docs", "work-inventory.json")
 PACKAGE_DIR = os.path.join(REPO_ROOT, "data", "sheet_rules")
-BUNDLE_DIR = os.path.join(REPO_ROOT, "docs", "release", "SD-35-corpus-sheet-completion")
-TABLE_PATH = os.path.join(BUNDLE_DIR, "artifacts", "epic-2-sheet-rule", "token-mapping", "mapping-table.v1.json")
-OUT_PATH = os.path.join(BUNDLE_DIR, "artifacts", "epic-2-sheet-rule", "token-coverage.json")
+TOKEN_MAPPING_DIR = os.path.join(REPO_ROOT, "data", "token_mapping")
+TABLE_PATH = os.path.join(TOKEN_MAPPING_DIR, "mapping-table.v1.json")
+OUT_PATH = os.path.join(TOKEN_MAPPING_DIR, "token-coverage.json")
 
 TOKEN_LESS = "token-less"
 SCHEMA = "token-coverage.v1"
@@ -411,8 +411,7 @@ def derive(inventory, census, refused, report, table, package_dir=None):
     return ledger, check
 
 
-SF_CENSUS_PATH = os.path.join(REPO_ROOT, "docs", "release", "SD-37-starfinder-1e", "artifacts", "epic_3",
-                              "formula-system", "sf-formula-census.json")
+SF_CENSUS_PATH = os.path.join(REPO_ROOT, "tests", "fixtures", "starfinder", "formula-census.json")
 SF_TOKEN_HEADS = ("MODIFY:", "MODIFYOTHER:")
 SF_OUTSIDE_REASON = ("not in a registered book: its file is outside every .pcc in "
                      "system_books::BOOK_PCCS (the licence exclusions, EXCLUDED_BOOK_PCCS)")

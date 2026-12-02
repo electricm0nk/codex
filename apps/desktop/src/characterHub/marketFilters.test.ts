@@ -6,7 +6,7 @@ import { assert, assertEqual } from '../testSupport/asserts';
 import { applyMarketFilters, filterOptions, filterValuesOf, MARKET_FILTERS, OTHER, type FilterEntry } from './marketFilters';
 
 // E0.2's per-list shown rows, written by `cargo test --test market_counts` from `list_market`.
-const artifacts = join(dirname(fileURLToPath(import.meta.url)), '../../../../docs/release/SD-43-market-inventory-and-abilities/artifacts/epic_0');
+const artifacts = join(dirname(fileURLToPath(import.meta.url)), '../../../../tests/fixtures/market');
 type Row = FilterEntry & { list: string; key: string };
 const rows: Row[] = readFileSync(join(artifacts, 'market-rows.jsonl'), 'utf8')
   .split('\n')

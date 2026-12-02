@@ -1482,7 +1482,7 @@ mod untabled_class_chassis_gate_tests {
     /// class ids that still answer Unknown, each with a named mechanism there.
     fn non_prestige_reader_remainder() -> Vec<String> {
         const REMAINDER: &str = include_str!(
-            "../../../docs/release/SD-36-consolidation/artifacts/epic-f/reader-remainder.md"
+            "../../../tests/fixtures/class_census/reader-remainder.md"
         );
         REMAINDER
             .lines()

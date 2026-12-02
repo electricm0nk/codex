@@ -186,8 +186,7 @@ const PILOT_LEGACY_ROUTE: &str =
 /// proof, and `docs/release/GE-05-oracle-validation-and-parity-harness/artifacts/README.md`
 /// for the recorded provenance.
 const PILOT_PCG_FIXTURE_PATH: &str =
-    "docs/release/GE-05-oracle-validation-and-parity-harness/artifacts/\
-     pf1-crb-human-fighter-level1-provisional-ge05-e1-f2.pcg";
+    "tests/fixtures/pilot_pcg/pf1-crb-human-fighter-level1-provisional-ge05-e1-f2.pcg";
 
 /// sha256 of the vendored fixture as committed. Pinned so a silently
 /// swapped or regenerated `.pcg` fails loudly here instead of quietly

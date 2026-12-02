@@ -341,7 +341,7 @@ mod tests {
 
     /// The features the converted records grant each seed at its level, derived by
     /// `E5.1_seed_features.py` (an independent walk over the package JSON).
-    const FEATURE_FIXTURE: &str = "docs/release/SD-37-starfinder-1e/artifacts/epic_5/E5.1-seed-features.md";
+    const FEATURE_FIXTURE: &str = "tests/fixtures/starfinder/seed-features.md";
 
     /// The record kinds a feature line has (`E5.1_seed_features.py`'s population).
     const FEATURE_KINDS: [&str; 6] = ["race", "class", "ability", "feat", "pool_option", "template"];
@@ -467,7 +467,7 @@ mod tests {
     /// `**Spells known**` tables. Feats: the first cell, its parenthetical dropped, of every row
     /// whose "When" cell is not a class feature. Spells: `(spell level, name)` for every name in
     /// the spells and connection-spell cells, parentheticals dropped.
-    const SEED_BUILDS: &str = "docs/release/SD-37-starfinder-1e/artifacts/epic_0/seed-builds.md";
+    const SEED_BUILDS: &str = "tests/fixtures/starfinder/seed-builds.md";
 
     type SeedPicks = BTreeMap<String, (BTreeSet<String>, BTreeSet<(i64, String)>)>;
 

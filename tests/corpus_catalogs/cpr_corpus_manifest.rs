@@ -297,7 +297,7 @@ fn every_manifest_kind_is_pinned_and_the_corpus_matches_it() {
     let errs = run(
         &root.join("data/cyberpunk-red/corpus/MANIFEST.json"),
         &root.join("data/cyberpunk-red/corpus"),
-        &root.join("docs/release/SD-38-cyberpunk-red/content-unit-inventory.md"),
+        &root.join("tests/fixtures/cpr/content-unit-inventory.md"),
         None,
     );
     assert!(

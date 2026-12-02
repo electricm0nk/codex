@@ -368,7 +368,7 @@ mod sf_seed {
     use crate::rules_core::game_system::GameSystem;
     use std::collections::BTreeMap;
 
-    const HAND_VALUES: &str = "docs/release/SD-37-starfinder-1e/artifacts/epic_0/seed-hand-values.md";
+    const HAND_VALUES: &str = "tests/fixtures/starfinder/seed-hand-values.md";
 
     /// `(seed, build)` -- `seed-builds.md` §1–§4 (final scores after race, theme and the 5th-level
     /// increase).

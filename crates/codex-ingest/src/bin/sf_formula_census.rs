@@ -17,7 +17,7 @@ use codex::rules_core::game_system::GameSystem;
 use codex_ingest::pcgen_import::sheet_rule::closure;
 use codex_ingest::pcgen_import::sheet_rule::formula_system::{census_json, read_formula_system, render_census};
 
-const DEFAULT_OUT: &str = "docs/release/SD-37-starfinder-1e/artifacts/epic_3/formula-system/sf-formula-census.json";
+const DEFAULT_OUT: &str = "tests/fixtures/starfinder/formula-census.json";
 
 fn main() -> ExitCode {
     let mut check = false;

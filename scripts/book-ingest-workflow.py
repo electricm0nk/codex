@@ -72,7 +72,8 @@ DEFAULT_PCGEN_ROOT = str(
     pathlib.Path.home() / "workspace/repos/pcgen/data/pathfinder/paizo/roleplaying_game"
 )
 
-BUNDLE_DIR = "docs/release/SD-27-future-state-book-content-ingestion"
+# The package folder the receipts live in: named by the caller, never hardcoded here.
+BUNDLE_DIR = os.environ.get("BUNDLE_DIR", "")
 
 # The 2 in-scope books. Operator-pinned to match the dashboard's SD-27
 # workchannel ("SD-27 (ARG + PU)"); Adventurer's Guide is SD-30's, not SD-27's.
@@ -168,6 +169,8 @@ def item_id(book_id: str, stage: str) -> str:
 def receipt_path(book_id: str, stage: str) -> str:
     """Per-cycle receipt path. Epic 3 owns parity; Epic 2 owns the rest."""
     epic = "epic_3" if stage == "parity" else "epic_2"
+    if not BUNDLE_DIR:
+        sys.exit("set BUNDLE_DIR to the package folder that holds the receipts")
     return f"{BUNDLE_DIR}/artifacts/{epic}/{book_id}_{stage}-cycle_receipt.md"
 
 

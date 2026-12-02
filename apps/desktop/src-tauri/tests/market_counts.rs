@@ -142,7 +142,7 @@ fn market_counts() {
     assert_eq!(shown["Shields"], 31);
     println!("Magic {} Gear {} Weapons {} Armor {} Shields {}", shown["Magic"], shown["Gear"], shown["Weapons"], shown["Armor"], shown["Shields"]);
 
-    let out = repo_root().join("docs/release/SD-43-market-inventory-and-abilities/artifacts/epic_0/market-counts.json");
+    let out = repo_root().join("tests/fixtures/market/market-counts.json");
     std::fs::create_dir_all(out.parent().unwrap()).unwrap();
     let doc = json!({
         "source": "built_catalog() via tests/market_counts.rs",

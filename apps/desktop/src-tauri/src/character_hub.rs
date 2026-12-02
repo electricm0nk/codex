@@ -21120,7 +21120,7 @@ mod tests {
     fn census_in_desktop_roster_ids() -> BTreeSet<String> {
         let path = crate::authoring_workbench::codex_repo_root()
             .expect("repo root")
-            .join("docs/release/SD-36-consolidation/artifacts/epic-f/census-f4a.json");
+            .join("tests/fixtures/class_census/desktop-roster-census.json");
         let raw = std::fs::read_to_string(&path).unwrap_or_else(|e| panic!("{}: {e}", path.display()));
         let census: serde_json::Value = serde_json::from_str(&raw).expect("census JSON parses");
         let mut ids = BTreeSet::new();
@@ -21221,7 +21221,7 @@ mod tests {
     fn f4c_wire_artifact(name: &str) -> std::path::PathBuf {
         crate::authoring_workbench::codex_repo_root()
             .expect("repo root")
-            .join("docs/release/SD-36-consolidation/artifacts/epic-f/stage-f4-f5")
+            .join("tests/fixtures/desktop_wire")
             .join(name)
     }
 
@@ -21260,7 +21260,7 @@ mod tests {
         assert_eq!(bonuses.skills.get("sense_motive"), Some(&2));
         let path = crate::authoring_workbench::codex_repo_root()
             .expect("repo root")
-            .join("docs/release/SD-36-consolidation/artifacts/epic-f/stage-f6/f6b-feat-skill-bonus-wire.json");
+            .join("tests/fixtures/desktop_wire/feat-skill-bonus-wire.json");
         let live = serde_json::to_string_pretty(&serde_json::to_value(&bonuses).expect("json")).expect("serialize") + "\n";
         if std::env::var_os("CODEX_WRITE_F6B_WIRE").is_some() {
             std::fs::write(&path, &live).unwrap_or_else(|e| panic!("{}: {e}", path.display()));
@@ -21345,9 +21345,9 @@ mod tests {
         eprintln!("withheld prestige with a stated hit die: {prestige_with_die} of {prestige}");
         assert!(prestige_with_die > 0, "no prestige class stated a hit die");
 
-        assert_or_write_wire("f4c-class-roster-wire.json", &serde_json::to_value(&roster).expect("roster json"));
+        assert_or_write_wire("class-roster-wire.json", &serde_json::to_value(&roster).expect("roster json"));
         let fighter6 = build_level_up_class_options(&fighter_at(6)).expect("options");
-        assert_or_write_wire("f4c-level-up-fighter6-wire.json", &serde_json::to_value(&fighter6).expect("options json"));
+        assert_or_write_wire("level-up-fighter6-wire.json", &serde_json::to_value(&fighter6).expect("options json"));
     }
 
     #[test]
@@ -25638,7 +25638,7 @@ mod starter_seed_tests {
 
         let path = crate::authoring_workbench::codex_repo_root()
             .expect("repo root")
-            .join("docs/release/SD-36-consolidation/artifacts/epic-f/stage-f6/f6e-starter-seed-list-wire.json");
+            .join("tests/fixtures/desktop_wire/starter-seed-list-wire.json");
         if std::env::var_os("CODEX_WRITE_F6E_WIRE").is_some() {
             std::fs::write(&path, &live).unwrap_or_else(|e| panic!("{}: {e}", path.display()));
             return;

@@ -575,7 +575,7 @@ mod class_weapon_proficiency_tests {
         use std::collections::BTreeMap;
 
         const REMAINDER: &str = include_str!(
-            "../../../../docs/release/SD-36-consolidation/artifacts/epic-f/reader-remainder.md"
+            "../../../../tests/fixtures/class_census/reader-remainder.md"
         );
         let recorded: BTreeMap<String, ()> = REMAINDER
             .lines()

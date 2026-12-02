@@ -51,8 +51,7 @@ ARCHITECTURE_RELEVANT_PATH_PATTERNS = [
     re.compile(r"^scripts/tranche/"),
     re.compile(r"^tools/release/"),
     re.compile(r"^\.github/workflows/"),
-    re.compile(r"^docs/release/"),
-    re.compile(r"^docs/architecture/"),
+    re.compile(r"^docs/architecture/"),  # package folders (planning docs) are not architecture
     re.compile(r"^tests/"),
 ]
 
@@ -60,7 +59,6 @@ ARCHITECTURE_RELEVANT_PATH_PATTERNS = [
 # but they get the "no architecture impact" receipt if they're the only diff).
 NON_ARCHITECTURE_PATTERNS = [
     re.compile(r"^docs/doctrine-external/"),
-    re.compile(r"^docs/release/template/"),
 ]
 
 

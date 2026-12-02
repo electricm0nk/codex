@@ -53,8 +53,7 @@ IGNORE_FIELD_PREFIXES = ("SOURCE", "COST", "OUTPUTNAME", "KEY", "NAMEISPI")
 
 DEFAULT_REGISTER = os.path.join(
     os.path.dirname(os.path.abspath(__file__)), "..",
-    "docs", "release", "SD-31-corpus-closure-grind", "artifacts",
-    "SUPERSESSION-REGISTER.json",
+    "data", "supersession-register.json",
 )
 
 

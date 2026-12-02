@@ -1,5 +1,5 @@
 {
-  "source": "Hand-transcribed from docs/release/SD-38-cyberpunk-red/artifacts/cycle_0/inventory/roles.md §2 (sheet-visible computed values) and §1h (Lawman Backup table, p159-p160), never from data/cyberpunk-red/corpus/. Each array holds the value at Role Ability Rank 1, 2, ..., 10. Every Role starts at Rank 4 (p143-p144). Rank-band prose (venues, Reach, Grease, housing, Motorpool vehicles) is printed, not computed, and is absent here.",
+  "source": "Hand-transcribed from the Cyberpunk RED package's artifacts/cycle_0/inventory/roles.md §2 (sheet-visible computed values) and §1h (Lawman Backup table, p159-p160), never from data/cyberpunk-red/corpus/. Each array holds the value at Role Ability Rank 1, 2, ..., 10. Every Role starts at Rank 4 (p143-p144). Rank-band prose (venues, Reach, Grease, housing, Motorpool vehicles) is printed, not computed, and is absent here.",
   "rank_min": 1,
   "rank_max": 10,
   "roles": [

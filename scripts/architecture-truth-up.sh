@@ -4,17 +4,17 @@
 # architecture truth-up gate (scripts/architecture_truth_up.py).
 #
 # The vendored Python gate requires --bundle and --receipts-md. This wrapper
-# supplies the SD-27 defaults so the bundle's cited verification command
-# (`bash scripts/architecture-truth-up.sh`) is runnable with no arguments,
-# which is the form acceptance-and-verification.md §2.6 asserts.
+# supplies --bundle and --receipts-md from the environment; the caller names
+# the package folder (BUNDLE_DIR), so no package path is hardcoded here.
 #
 # Usage:
-#   bash scripts/architecture-truth-up.sh                 # SD-27 defaults
+#   BUNDLE_DIR=<package folder> bash scripts/architecture-truth-up.sh
 #   bash scripts/architecture-truth-up.sh --dry-run       # no edits/appends
 #   BUNDLE=SD-28 bash scripts/architecture-truth-up.sh    # another bundle
 #
 # Environment:
 #   BUNDLE              — bundle ID (default: SD-27)
+#   BUNDLE_DIR          — the package folder (required unless RECEIPTS_MD is set)
 #   RECEIPTS_MD         — append-only receipts ledger for the bundle
 #   INTEGRATION_TARGET  — branch to diff against (default: develop)
 #
@@ -25,8 +25,8 @@ set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 BUNDLE="${BUNDLE:-SD-27}"
-BUNDLE_DIR="${BUNDLE_DIR:-docs/release/SD-27-future-state-book-content-ingestion}"
-RECEIPTS_MD="${RECEIPTS_MD:-${REPO_ROOT}/${BUNDLE_DIR}/artifacts/receipts.md}"
+# The ledger lives in a package folder the caller names (BUNDLE_DIR or RECEIPTS_MD); no package path is hardcoded.
+RECEIPTS_MD="${RECEIPTS_MD:-${REPO_ROOT}/${BUNDLE_DIR:?set BUNDLE_DIR (the package folder) or RECEIPTS_MD}/artifacts/receipts.md}"
 INTEGRATION_TARGET="${INTEGRATION_TARGET:-develop}"
 
 # The gate appends to the ledger; create it on first run rather than failing.

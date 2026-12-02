@@ -14,8 +14,9 @@ __pycache__/
 # Operator-supplied licensed corpus content (Paizo/PcGen EULA)
 # The stubs at docs/release/SD-NN/artifacts/corpus/{apg,acg,beastiary1,…}/
 # ship to origin; the operator-supplied/ subdirectory is excluded.
-docs/release/SD-*/artifacts/corpus/operator-supplied/**
-!docs/release/SD-*/artifacts/corpus/operator-supplied/README.md
+# Any package folder (the pattern names no package path, so the folder move keeps it working).
+**/artifacts/corpus/operator-supplied/**
+!**/artifacts/corpus/operator-supplied/README.md
 
 # Wrangler CLI local cache (created by `wrangler pages deploy` etc.)
 # Do not ship; the deploy state is rebuilt on each run.

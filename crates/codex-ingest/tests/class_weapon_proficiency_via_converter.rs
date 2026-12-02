@@ -248,7 +248,7 @@ fn every_static_row_equals_the_reader_answer() {
 }
 
 fn census_ids() -> Vec<String> {
-    let path = codex_ingest::repo_root().join("docs/release/SD-36-consolidation/artifacts/epic-f/census-f0.json");
+    let path = codex_ingest::repo_root().join("tests/fixtures/class_census/weapon-proficiency-census.json");
     let text = std::fs::read_to_string(&path).unwrap_or_else(|e| panic!("{}: {e}", path.display()));
     let json: serde_json::Value = serde_json::from_str(&text).expect("census json parses");
     let expected = json["ids"].as_u64().expect("census carries an `ids` count") as usize;
@@ -467,7 +467,7 @@ fn closure_defects(class: &str, level: u8) -> ClosureDefects {
 /// The classes the F0 census reports Blocked ONLY on `combat.baseline_weapon_proficiency_unknown`
 /// -- derived from the census artifact, never hand-typed.
 fn census_blocked_only_on_weapon_proficiency() -> Vec<String> {
-    let path = codex_ingest::repo_root().join("docs/release/SD-36-consolidation/artifacts/epic-f/census-f0.json");
+    let path = codex_ingest::repo_root().join("tests/fixtures/class_census/weapon-proficiency-census.json");
     let json: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(&path).expect("census readable")).expect("census parses");
     json["classes"]
         .as_array()
