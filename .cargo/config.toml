@@ -39,3 +39,9 @@ debug = 0
 
 [profile.dev]
 debug = 0
+
+# Link Linux builds with mold (needs `ld.mold` on PATH and gcc 12.1+; macOS and Windows unchanged).
+# The Linux CI jobs install it; the ubuntu:22.04 release containers (gcc 11) set RUSTFLAGS="", which
+# makes cargo skip this table. scripts/tests/test_fast_linker.py checks both.
+[target.x86_64-unknown-linux-gnu]
+rustflags = ["-C", "link-arg=-fuse-ld=mold"]

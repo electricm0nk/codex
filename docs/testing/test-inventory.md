@@ -14,7 +14,7 @@ tier (`scripts/slow-tier.tsv`); `run_cost` is seconds, the sum of the unit's per
 `cargo test` sweep, `-` where no per-test time was measured (every non-Rust unit); `renamed_from` is the unit's
 earlier path, `-` if it kept its name.
 
-1341 units.
+1342 units.
 
 | path | kind | purpose | verdict | evidence | tier | run_cost | renamed_from |
 |---|---|---|---|---|---|---|---|
@@ -586,6 +586,7 @@ earlier path, `-` if it kept its name.
 | scripts/tests/test_doneness.py | python | Checks that the extracted doneness verdict equals the dashboard producer's verdict for every wiring class, status and kind combination. | KEEP | Both scripts/observer/doneness.py and pf1e_dashboard_producer.py exist; run by verify.sh stage doneness-selftest | default | - | - |
 | scripts/tests/test_extract_multiclass_census_panel.py | python | Checks that the multiclass panel extractor dedupes class-level pairs, finds function bodies past format-string braces, and parses the replace and format fixture shapes. | KEEP | Target scripts/extract_multiclass_census_panel.py exists | default | - | - |
 | scripts/tests/test_family_vocabulary_reconcile.py | python | Checks that the family vocabulary table is read live from the shape ledger, maps every family to its counterpart, and counts bare-identifier formula references as resolved only when a producer exists. | KEEP | Targets scripts/family_vocabulary_reconcile.py and shape_ledger.py exist | default | - | - |
+| scripts/tests/test_fast_linker.py | python | Checks that Linux builds link with mold, locally and in every Linux CI job that runs cargo, and that macOS and Windows builds do not | KEEP | config sets -fuse-ld=mold for the x86_64 Linux target only; each Linux cargo job installs mold or (ubuntu:22.04 container) sets empty RUSTFLAGS; macOS and Windows jobs unchanged | default | - | - |
 | scripts/tests/test_fetch_pcgen_oracle.sh | shell | Checks that the oracle fetch script fetches the pinned sparse cone, is idempotent, and fails --check on an absent, off-pin, dirty, non-git or cone-incomplete checkout. | KEEP | Target scripts/fetch-pcgen-oracle.sh exists; run by verify.sh stage oracle-pin-selftest | default | - | - |
 | scripts/tests/test_files_you_own.py | python | Checks that scripts/files_you_own.py lists every caller, registration and test of a named producer | KEEP | fixture repo categories; unknown symbol fails; three past incident files are listed | default | - | - |
 | scripts/tests/test_gen_class_status_table.py | python | Checks that the class status table generator groups classes by family, states every figure with the right denominator, splices only the marked block, and fails --check on drift. | KEEP | Target scripts/gen_class_status_table.py exists | default | - | - |

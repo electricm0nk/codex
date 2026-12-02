@@ -73,7 +73,8 @@ jobs:
             libwebkit2gtk-4.1-dev \
             libappindicator3-dev \
             librsvg2-dev \
-            patchelf
+            patchelf \
+            mold
 
       # Fetches the pinned PCGen oracle checkout so `cargo test` has a real
       # corpus to read. Without this step, CI runs 35050389421 ("Publish

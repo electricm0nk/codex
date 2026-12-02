@@ -28,6 +28,9 @@ jobs:
       image: ubuntu:22.04
     env:
       APPIMAGE_EXTRACT_AND_RUN: 1
+      # Empty RUSTFLAGS makes cargo skip .cargo/config.toml's mold flag: this image's gcc 11 has no
+      # -fuse-ld=mold, so release builds keep the system linker.
+      RUSTFLAGS: ""
     steps:
       - name: Install Linux build dependencies
         env:
