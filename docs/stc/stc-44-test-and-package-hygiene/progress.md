@@ -73,6 +73,9 @@ Replies are quoted with their date. A gate reply starts with the card id.
 - 2026-12-01, test guest: *"1"* — finish Run A on this VM; use guest `test-01` from Run B on for green-or-red sweeps. Recorded: `decisions.md §18`.
 - 2026-12-01, timing runs: *"1"* — keep the speed cards, cut the measuring. Recorded: `decisions.md §19`.
 
+- E4.2 R1 (2026-12-02): *"checkers: archive the checkers of closed packages"* — the lead's option 1: archive (`decisions.md §16`) the checkers and tests whose subject is a closed package's documents; one version-bump checklist outside the packages for the two checklist tests.
+- E4.2 R2 (2026-12-02), part 1: *"change the rule on the release notes."* — the `release_notes_path` pattern in `schemas/update/update-manifest.schema.json` may widen. Part 2 (what path the 0.44.0 update file carries, because installed apps validate with the old pattern compiled in: `apps/desktop/src/update/parseUpdateManifest.ts` line 33) is still open; the operator asked for more detail.
+
 ## Open questions for the operator
 
 **E0.G — accept the wall-time target and the run dates.** Reply in `## Operator replies` with a line starting `E0.G `. No E1 card is dispatched until you do.
