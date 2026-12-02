@@ -128,6 +128,20 @@ Options:
 
 (Each MC writes its block here.)
 
+### Epic 3 — evaluate, prune, rename, inventory (E3.MC, 2026-12-02, at `24780a3d5d`)
+
+- **Landed:** a verdict for all 1,369 census units (E3.1); 18 approved rows archived, 34 MERGE done (6 corrected to
+  KEEP), 364 slow instances in the `slow` tier (E3.3); 408-row rename map, root programs 297 → 16, §2 rows 1 and 2
+  → 0 (E3.4); census tests fail while rows print (E3.5); `docs/testing/test-inventory.tsv` 1340 = census, checked
+  in `verify.sh --quick` and every PR (E3.6).
+- **Merge check:** root 8711 passed / 0 failed / 166 ignored; desktop 1522 / 0 / 271 (+2 harness-free checks);
+  frontend typecheck clean, 230/230; `verify.sh --quick` PASS 38; 0 `test result: FAILED` lines.
+- **Timing so far** (build + run s, cold, `test_timing.py run`): root E0.1 12,275.0 → E1.9 4,705.8 → E3.MC 947.7;
+  desktop E0.1 4,605.9 → E1.9 1,778.6 → E3.MC 925.4. Most of the run-time drop is the slow tier moving out of the
+  default run (not measured here). Sources: `artifacts/epic_3/E3.MC/timing-{root,desktop}.json`.
+- **Retro (Epic 3 actors, since 2026-12-01):** 22 events — correction 9, rework 7, verification 4, incident 2;
+  no incident key more than once; deferrals open 0.
+
 ## Open blockers
 
 (none)
@@ -136,3 +150,4 @@ An entry here is a request for an operator ruling. It pauses the card and its de
 path.
 | 2026-12-02 | E3.5 | complete | (this commit) | Scan of print-without-assert tests found 2: `print_reader_answers_for_the_weapon_proficiency_blocked_classes` and `market_price_census`; both now fail while an offending row prints (seeded row fails, 0 rows passes). Receipt `artifacts/epic_3/E3.5_cycle_receipt.md`. |
 | 2026-12-02 | E3.6 | complete | `d8acc87f83` + this commit | `docs/testing/test-inventory.tsv` 1340 rows = census 1340 (KEEP 1231, SLOW 91, MERGE 18; run_cost for 1012 of 1018 Rust units, attribution second-checked: 10296 of 10677 timed tests by fn name, rest macro-made), `.md` rendered from it. `scripts/test_inventory.py check` exits 0; unlisted file, gone row, duplicate or stale page exit 1. Stage `test-inventory` in both verify sets (`--quick` PASS 38); PR check runs it in the always-run `changes` job. AGENTS.md § Test Inventory. Fence exit: `pr-tests.yml` + its test (retro incident). Receipt `artifacts/epic_3/E3.6_cycle_receipt.md`. |
+| 2026-12-02 | E3.MC | complete | (this commit) | Merge check at `24780a3d5d`: root 8711 passed, 0 failed, 166 ignored (192 result lines); desktop 1522 / 0 / 271; frontend typecheck 0, `npm test` 230/230; `verify.sh --quick` PASS 38. 0 `test result: FAILED`. DoD rows 7–10 re-run: verdicts 1369 = census, 0 empty evidence; 18 archived = approved; slow tier 364 marked; inventory check 1340 = 1340, stage listed; §2 rows 0 and 0. Timing: root build 433.8 + run 513.9 s (cold), desktop 719.0 + 206.4 s. Audits: 17 identifier hits, all comments (E3.4-attributed); four-check OK. Epic 3 report written. Receipt `artifacts/epic_3/E3.MC_cycle_receipt.md`. |
