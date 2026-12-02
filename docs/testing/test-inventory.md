@@ -14,7 +14,7 @@ tier (`scripts/slow-tier.tsv`); `run_cost` is seconds, the sum of the unit's per
 `cargo test` sweep, `-` where no per-test time was measured (every non-Rust unit); `renamed_from` is the unit's
 earlier path, `-` if it kept its name.
 
-1343 units.
+1344 units.
 
 | path | kind | purpose | verdict | evidence | tier | run_cost | renamed_from |
 |---|---|---|---|---|---|---|---|
@@ -1361,3 +1361,4 @@ earlier path, `-` if it kept its name.
 | tools/release/test_resolve_release_notes.py | python | Checks that the release notes resolver prints the notes path named by current-release.json only when its tranche matches the app version and the notes are real, in an allowed layout. | KEEP | resolve_release_notes.py is live in publish-tester-release.yml, check-release-manifest.yml and release-tooling-tests.yml; 10 tests cover tranche-vs-version agreement, missing pointer or notes, placeholder and empty notes, layout and stc package paths, single-line stdout; no E0.1 timing row | default | - | - |
 | tools/release/test_verify_release_consistency.py | python | Checks that the release consistency gate fails when the manifest disagrees with the staged deb, AppImage or Windows installer, the stamped version files or the release notes bytes, and passes a consistent release. | KEEP | verify_release_consistency.py is live in publish-tester-release.yml; 16 tests, each a shipped or near-shipped defect (unstamped binary, deb version and hash, AppImage hash and name, Windows NSIS hash/size/name/staging, notes hash and fetched notes URL); class skips without dpkg-deb but the tool is installable so it is not (b); no E0.1 timing row | default | - | - |
 | tools/release/test_write_release_manifest.py | python | Checks that the release manifest writer emits deb and Windows installer blocks with the staged files' real hash and size, picks the matching schema version, validates against the update manifest schema, and rejects incomplete flags. | KEEP | tests scripts/release/write_release_manifest.py (live in publish-tester-release.yml), not a file in tools/release; 11 tests pin linux_deb and windows_nsis blocks with real hash and size, schema 1.1.0/1.2.0/1.3.0 selection, jsonschema validation and partial-flag rejection; no E0.1 timing row | default | - | - |
+| scripts/tests/test_cargo_shards.py | python | Checks that a cargo test suite run as resumable shards resumes a killed run without re-running finished shards and re-runs only the failed tests of a failed shard | KEEP | a real cargo crate: a run killed inside its third shard resumes and runs neither of the two finished shards again; a seeded failing test is the only test run on the next run; another command starts fresh | default | - | - |

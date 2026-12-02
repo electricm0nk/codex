@@ -54,7 +54,10 @@
 # refuses (exit 2) a folder last used by another tree: cargo would serve that tree's artifacts.
 # `--release` checks out the caller's committed HEAD in `.worktrees/release-check` beside the main
 # checkout (VERIFY_RELEASE_TREE) and builds in `$HOME/cargo-target/release-check`
-# (VERIFY_RELEASE_TARGET_DIR), the one folder AGENTS.md lets outlive its run.
+# (VERIFY_RELEASE_TARGET_DIR), the one folder AGENTS.md lets outlive its run. There its root-full,
+# ingest-full and desktop suites run as resumable shards (scripts/cargo_shards.py, state in
+# `$CARGO_TARGET_DIR/shards/<stage>`): a release check stopped midway, run again on the same commit,
+# skips the shards that passed and re-runs only the tests that failed.
 #
 # RETROSPECTIVE EVENT
 # -------------------
@@ -267,10 +270,20 @@ count_matching() {
     fi
 }
 
-# Counts the test binaries cargo actually executed.
+# Counts the test binaries cargo actually executed: distinct `Running` lines, since a shard re-run of failed
+# tests (release check) prints its binary's line again.
 count_running() {
-    local n; n=$(count_matching '^[[:space:]]*Running ' "$1")
-    printf '%s' "${n:-0}"
+    awk '/^[[:space:]]*Running / && !seen[$0]++ { n++ } END { print n + 0 }' "$1" 2>/dev/null || printf '0'
+}
+
+# Runs `cargo test <args>` in <dir>, output to <log>. The release check runs it as resumable shards.
+cargo_suite() {
+    local log="$1" dir="$2" stage="$3"; shift 3
+    if (( RELEASE )); then
+        ( cd "$dir" && exec python3 "$REPO_ROOT/scripts/cargo_shards.py" --state "$CARGO_TARGET_DIR/shards/$stage" -- "$@" ) >"$log" 2>&1
+    else
+        ( cd "$dir" && exec cargo test "$@" ) >"$log" 2>&1
+    fi
 }
 
 # Enforces a FLOOR. Passing when actual >= baseline; notes a stale baseline
@@ -1799,7 +1812,7 @@ run_root_full() {
     stage_start "root-full — cargo test --locked --no-fail-fast -j $JOBS  (repo root)"
     say "    building ~490 test binaries; this is the slow one"
     local log="$LOG_DIR/root-full.log"
-    ( cd "$REPO_ROOT" && exec cargo test --locked --no-fail-fast -j "$JOBS" ) >"$log" 2>&1
+    cargo_suite "$log" "$REPO_ROOT" root-full --locked --no-fail-fast -j "$JOBS"
     local status=$?
 
     local passed binaries
@@ -1847,7 +1860,7 @@ run_root_full() {
 run_ingest_full() {
     stage_start "ingest-full — cargo test --locked --no-fail-fast -p codex-ingest -j $JOBS  (repo root)"
     local log="$LOG_DIR/ingest-full.log"
-    ( cd "$REPO_ROOT" && exec cargo test --locked --no-fail-fast -p codex-ingest -j "$JOBS" ) >"$log" 2>&1
+    cargo_suite "$log" "$REPO_ROOT" ingest-full --locked --no-fail-fast -p codex-ingest -j "$JOBS"
     local status=$?
 
     local passed binaries
@@ -1890,7 +1903,7 @@ run_ingest_full() {
 run_desktop() {
     stage_start "desktop — cargo test --locked -j $JOBS  (apps/desktop/src-tauri)"
     local log="$LOG_DIR/desktop.log"
-    ( cd "$TAURI_DIR" && exec cargo test --locked -j "$JOBS" ) >"$log" 2>&1
+    cargo_suite "$log" "$TAURI_DIR" desktop --locked -j "$JOBS"
     local status=$?
 
     if (( status != 0 )); then
