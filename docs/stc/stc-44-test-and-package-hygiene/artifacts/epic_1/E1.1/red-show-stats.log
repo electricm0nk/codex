@@ -1,0 +1,2 @@
+/bin/bash: line 1: sccache: command not found
+exit=127

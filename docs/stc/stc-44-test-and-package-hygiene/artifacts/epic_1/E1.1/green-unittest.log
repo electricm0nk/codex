@@ -1,0 +1,11 @@
+test_cache_folder_is_outside_tmp_and_size_is_capped (scripts.tests.test_compile_cache.CompileCache.test_cache_folder_is_outside_tmp_and_size_is_capped) ... ok
+test_caller_settings_win (scripts.tests.test_compile_cache.CompileCache.test_caller_settings_win) ... ok
+test_no_sccache_on_path_leaves_the_build_unwrapped (scripts.tests.test_compile_cache.CompileCache.test_no_sccache_on_path_leaves_the_build_unwrapped) ... ok
+test_sccache_on_path_becomes_the_compiler_wrapper (scripts.tests.test_compile_cache.CompileCache.test_sccache_on_path_becomes_the_compiler_wrapper) ... ok
+test_verify_sources_it_before_the_first_cargo_stage (scripts.tests.test_compile_cache.CompileCache.test_verify_sources_it_before_the_first_cargo_stage) ... ok
+test_wrapper_hands_rustc_to_sccache_without_the_build_folder (scripts.tests.test_compile_cache.CompileCache.test_wrapper_hands_rustc_to_sccache_without_the_build_folder) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.031s
+
+OK

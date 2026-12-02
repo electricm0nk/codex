@@ -1,0 +1,42 @@
+   Compiling proc-macro2 v1.0.106
+   Compiling quote v1.0.46
+   Compiling unicode-ident v1.0.24
+   Compiling version_check v0.9.5
+   Compiling typenum v1.20.1
+   Compiling serde_core v1.0.228
+   Compiling zmij v1.0.23
+   Compiling serde v1.0.228
+   Compiling generic-array v0.14.7
+   Compiling serde_json v1.0.150
+   Compiling memchr v2.8.3
+   Compiling itoa v1.0.18
+   Compiling cfg-if v1.0.4
+   Compiling cpufeatures v0.2.17
+   Compiling schemars v0.8.22
+   Compiling dyn-clone v1.0.20
+   Compiling syn v2.0.119
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling digest v0.10.7
+   Compiling sha2 v0.10.9
+   Compiling serde_derive_internals v0.29.1
+   Compiling serde_derive v1.0.228
+   Compiling schemars_derive v0.8.22
+   Compiling codex v0.1.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc44-speed)
+    Finished `test` profile [optimized] target(s) in 3m 14s
+  Executable unittests src/lib.rs (/home/ubuntu/cargo-target/stc44-speed/debug/deps/codex-b63d3f1d10a568ed)
+  Executable unittests src/bin/class_census.rs (/home/ubuntu/cargo-target/stc44-speed/debug/deps/class_census-d776dca30248d85c)
+  Executable unittests src/bin/pi_sweep_rules_tables.rs (/home/ubuntu/cargo-target/stc44-speed/debug/deps/pi_sweep_rules_tables-99f9aa62a989f66a)
+  Executable unittests src/bin/rules_tables_package.rs (/home/ubuntu/cargo-target/stc44-speed/debug/deps/rules_tables_package-0ad0c3869f2fd2a9)
+  Executable unittests src/bin/v06_class_state_dump.rs (/home/ubuntu/cargo-target/stc44-speed/debug/deps/v06_class_state_dump-2d3ae33213eb0ae1)
+  Executable unittests src/bin/v06_content_state_dump.rs (/home/ubuntu/cargo-target/stc44-speed/debug/deps/v06_content_state_dump-7a025b7e6fe7a076)
+  Executable tests/character_records/main.rs (/home/ubuntu/cargo-target/stc44-speed/debug/deps/character_records-15f2e44ec9f117a6)
+  Executable tests/class_features/main.rs (/home/ubuntu/cargo-target/stc44-speed/debug/deps/class_features-9e8166a12d0b62b4)
+  Executable tests/class_level_progression_11_to_20/main.rs (/home/ubuntu/cargo-target/stc44-speed/debug/deps/class_level_progression_11_to_20-d7f43fa9df0b77bb)
+  Executable tests/class_level_progression_2_to_10/main.rs (/home/ubuntu/cargo-target/stc44-speed/debug/deps/class_level_progression_2_to_10-26380e5618990730)
+  Executable tests/class_levels/main.rs (/home/ubuntu/cargo-target/stc44-speed/debug/deps/class_levels-ed44c28246fa9e4f)
+  Executable tests/corpus_catalogs/main.rs (/home/ubuntu/cargo-target/stc44-speed/debug/deps/corpus_catalogs-eba751958232d167)
+  Executable tests/race_rules/main.rs (/home/ubuntu/cargo-target/stc44-speed/debug/deps/race_rules-a6750f687de3060e)
+  Executable tests/rules_catalog_feature_facts_read_the_package.rs (/home/ubuntu/cargo-target/stc44-speed/debug/deps/rules_catalog_feature_facts_read_the_package-61fec011a064ad70)
+  Executable tests/rules_catalog_reads_the_package.rs (/home/ubuntu/cargo-target/stc44-speed/debug/deps/rules_catalog_reads_the_package-fce57962af3d8a23)
+  Executable tests/source_audits/main.rs (/home/ubuntu/cargo-target/stc44-speed/debug/deps/source_audits-cd86dc0ff6a4a619)
