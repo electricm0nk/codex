@@ -15,10 +15,10 @@ status: planning — no card dispatched
 | Epic | Cards | Complete | Status |
 |---|---|---|---|
 | C package and chores | 3 | 3 | C0, C1, C2 complete |
-| E0 measure, guards first | 5 | 4 | E0.1 – E0.4 complete; E0.G (operator) open |
-| E1 faster test and release process | 11 | 0 | not started (E1.9, E1.10 discovered by E0.4) |
+| E0 measure, guards first | 5 | 5 | complete |
+| E1 faster test and release process | 11 | 11 | complete (E1.MC at `5b7a75f9cd`; Run A closed) |
 | E2 operator samples | 1 | 1 | E2.1 complete |
-| E3 evaluate, prune, rename, inventory | 8 | 0 | not started (E3.G is the operator's) |
+| E3 evaluate, prune, rename, inventory | 8 | 8 | complete (E3.MC at `2f5f01ed2e`) |
 | E4 code does not name packages | 6 | 0 | not started (Run B) |
 | E5 closure | 3 | 0 | not started (Run B) |
 

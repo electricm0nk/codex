@@ -217,6 +217,8 @@ Rules that follow:
 - No secret, token or private data goes into the guest. The frontend tests were not run there in the trial.
 - The lead adds the guest steps to the dispatch prefix before Run B starts; not before.
 
+**Update 2026-12-02 (lead default D-13; the operator may overrule).** The lead runs the guest sweeps, not a dispatched agent: one after Run A (commit `5b7a75f9cd`: root, desktop and the `slow` tier), and one at E4.MC and at E5.1. Reason: after Run A a warm sweep on this VM takes 977.0 s (`artifacts/epic_1/timing-after.md`), so the guest is a clean-clone check, not a speed aid; and the reset reads a lab credential that no agent prompt should carry. The guest needs `ld.mold` (E1.2); the lead's driver script installs it from the public release, sha256 checked. The scripts are outside the repo (`/home/ubuntu/stc44-guest/`), because they name lab hosts.
+
 ## §19 — No full timing runs for the remaining speed cards (OPERATOR, 2026-12-01)
 
 *"why do we care about the timing runs? We've found a solution that works on what we've tested and could

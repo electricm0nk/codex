@@ -83,6 +83,8 @@ ENVIRONMENT (STC-44, binding — every rule here applies to you):
 - export CARGO_TARGET_DIR=/home/ubuntu/cargo-target/stc44-<lane>   # one per lane per source tree; NEVER under
   /tmp; never shared across trees. (After E1.3 lands, the release check alone uses the permanent verify folder
   that card defines; no lane uses it.)
+- source scripts/compile-cache.sh   # after the export above: the shared compile cache (E1.1). `ld.mold` must be
+  on PATH (E1.2; it is in ~/.cargo/bin on this box).
 - DISK FIRST: `df -h /` before any build; a full sweep needs ~24 G free; if less, stop and report.
 - AT MOST 3 CARGO PROCESSES on the box: before any cargo command, `pgrep -x cargo | awk 'END{print NR}'` must
   print < 3 (process NAME, never `pgrep -f`); else poll every 60 s inside this turn, up to 40 min.

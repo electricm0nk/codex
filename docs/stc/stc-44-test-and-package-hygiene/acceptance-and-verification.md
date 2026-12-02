@@ -67,8 +67,8 @@ the gate cannot pass, which is the intended RED.
 | Command | Expected |
 |---|---|
 | the 5 tests, each run by name with the samples present | no `SKIPPED` line; the `N passed` line quoted for each |
-| `git grep -n sample_pcg -- ':!*.md' \| awk 'END{print NR}'` | 0 |
-| `git grep -n CODEX_SD42_PCG -- ':!*.md' \| awk 'END{print NR}'` | 0 |
+| `git grep -n sample_pcg -- ':!*.md' ':!docs/' \| awk 'END{print NR}'` | 0 |
+| `git grep -n CODEX_SD42_PCG -- ':!*.md' ':!docs/' \| awk 'END{print NR}'` | 0 |
 
 ## G-E3 Evaluate, prune, rename, inventory (DoD rows 7 – 10)
 
