@@ -522,7 +522,7 @@ Anyone who needs it can read the superseded commits under `docs/release/SD-29-*`
 | Item | Status | Where (re-verified) |
 |---|---|---|
 | No concurrency guard on publish | `publish-tester-release.yml` still declares no `concurrency:` block; two rapid pushes to `develop` can run two concurrent `finalize` jobs, each pushing to the shared `update-index` branch. | `.github/workflows/publish-tester-release.yml` |
-| No tranche/16-scoped CI workflow | `tranche-3-ci.yml` remains the only tranche-specific workflow, scoped to `tranche/3` only. No `tranche-16-ci.yml` or equivalent exists. | `.github/workflows/` (only `tranche-3-ci.yml` matches `tranche*`) |
+| No tranche-scoped CI workflow | The one tranche-specific workflow (`tranche-3-ci.yml`) lost its closed-branch triggers and is now `full-test-lane.yml`, run on demand (STC-44 D-19). No `tranche-<n>-ci.yml` exists. | `.github/workflows/` (no file matches `tranche*`) |
 | `check-release-manifest.yml`'s stale path globs | Two of six `paths:` globs (`apps/desktop/src/sd16/**`, `apps/desktop/src/sd17/**`) resolve to nothing in this checkout; the other four were fixed since the last pass. | [release-pipeline.md](./release-pipeline.md) §"Promotion gates chain" item 5 |
 
 This doc is the first one every SD closure re-checks — a stub graduating to

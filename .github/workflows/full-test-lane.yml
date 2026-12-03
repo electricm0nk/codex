@@ -1,56 +1,23 @@
 name: Tranche 3 CI
 
-# Tranche 3 (tranche/3): slice PR guard, doctrinally aligned to
-# gov-tranche-branch-governance.
-#
-# Doctrine:
-#   - All slice branches target tranche/3, NEVER develop (the devops/tranche-branch-
-#     governance refusal).
-#   - Slice PRs into tranche/3 must contain a tranche manifest entry referencing
-#     docs/release/<GE-or-SD> and a release-notes lane (or carry
-#     an explicit skip-reason).
-#   - On every push to tranche/3 itself, run the test + typecheck lanes that
-#     the publish lane relies on, so a tranche branch that fails the basic gates
-#     cannot become the develop PR base.
-#
-# Companion refusals enforced by separate workflows:
-#   - allow-only-tranche-3-slice-base.yml (slice-PR base must be tranche/3)
-#   - allow-only-develop-into-test.yml (already in repo, do not modify)
+# Full test lane, run on demand: core and desktop cargo tests, frontend typecheck and tests, and the
+# release-notes coverage check. Its push and pull_request triggers named a closed tranche branch and were
+# removed (STC-44 decisions.md section 21 D-19); that branch's ruleset is archived under
+# docs/governance/branch-rulesets-archive/. The workflow and job names are kept: required checks are
+# named by them.
 
 on:
-  pull_request:
-    branches:
-      - tranche/3
-  push:
-    branches:
-      - tranche/3
+  workflow_dispatch:
 
 permissions:
   contents: read
   pull-requests: read
 
 concurrency:
-  group: tranche-3-${{ github.ref }}
+  group: full-test-lane-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  slice-tranche-base-guard:
-    name: Slice PR base must be tranche/3
-    runs-on: ubuntu-latest
-    if: github.event_name == 'pull_request'
-    steps:
-      - name: Verify base ref
-        env:
-          BASE: ${{ github.base_ref }}
-        run: |
-          set -euo pipefail
-          if [ "${BASE}" != "tranche/3" ]; then
-            echo "::error::Slice PRs for Tranche 3 must target tranche/3 (got ${BASE})."
-            echo "       Per gov-tranche-branch-governance, the tranche branch is the collection layer."
-            exit 1
-          fi
-          echo "Slice PR base ref OK: ${BASE}"
-
   desktop-typecheck-and-test:
     name: Desktop typecheck + unit tests
     runs-on: ubuntu-latest
