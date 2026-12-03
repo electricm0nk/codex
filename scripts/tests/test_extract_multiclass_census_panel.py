@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Regression test for `scripts/extract_multiclass_census_panel.py`.
 
-SD-36 Epic F, batch F0, step F0d (`docs/release/SD-36-consolidation/
+SD-36 Epic F, batch F0, step F0d (`docs/stc/stc-36-consolidation/
 epic-f-class-completion.md` §2/§5). Covers the extractor's pure parsing
 helpers against synthetic Rust-shaped text (so a future edit to the real
 test suites cannot silently make this regression test vacuous), plus an
 end-to-end run against the real repo that cross-checks the extracted panel
 against the two independently measured `cargo test -- --list` counts and
 the explicit hand-written-file enumeration -- the same three-source
-denominator `docs/release/SD-36-consolidation/epic-f-class-completion.md`
+denominator `docs/stc/stc-36-consolidation/epic-f-class-completion.md`
 §5's review finding 8 calls for.
 """
 
@@ -139,20 +139,20 @@ class LiveDenominatorCrossCheckTests(unittest.TestCase):
     have been run at least once when the panel was authored/last changed."""
 
     def test_panel_row_count_matches_the_measured_denominator(self):
-        sd18_count = _cargo_list_multiclass_count("sd18_widening")
-        sd13_count = _cargo_list_multiclass_count("sd13_progression")
+        upper_levels_count = _cargo_list_multiclass_count("class_level_progression_11_to_20")
+        lower_levels_count = _cargo_list_multiclass_count("class_level_progression_2_to_10")
         top_level_files = EX.measured_hand_written_top_level_files()
         for path in top_level_files:
             n = len(EX.FN_DEF_RE.findall(path.read_text()))
             self.assertEqual(n, 1, f"{path}: expected exactly 1 multiclass negative-control fn, found {n}")
 
-        expected = sd18_count + sd13_count + len(top_level_files)
+        expected = upper_levels_count + lower_levels_count + len(top_level_files)
         rows = EX.build_panel()
         self.assertEqual(
             len(rows),
             expected,
             f"panel has {len(rows)} rows; measured denominator is "
-            f"{sd18_count} (sd18_widening) + {sd13_count} (sd13_progression) + "
+            f"{upper_levels_count} (class_level_progression_11_to_20) + {lower_levels_count} (class_level_progression_2_to_10) + "
             f"{len(top_level_files)} (hand-written top-level files) = {expected}",
         )
         self.assertEqual(len(rows), len({r['key'] for r in rows}), "panel keys must be unique")

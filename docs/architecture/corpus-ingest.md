@@ -177,12 +177,12 @@ runs the same `-p`-qualified form):
 
 ### Converter mechanisms added by SD-36 Epic F
 
-Epic F (class completion, `docs/release/SD-36-consolidation/epic-f-class-completion.md`) changed the
+Epic F (class completion, `docs/stc/stc-36-consolidation/epic-f-class-completion.md`) changed the
 converter inside the bundle, each change one mechanical rule over the pinned oracle, never a per-class
 case, and each landed under the structural-diff protocol ([testing.md](./testing.md) §"Structural
 diff"): records stay 49,450, every field delta is a pinned class, planted mutations fail. Unresolved
 references fell **11,925 -> 6,252** (`python3 -c "import json;print(len(json.load(open('data/sheet_rules/_defects/unresolved-references.json'))))"`);
-by mechanism (`python3 docs/release/SD-36-consolidation/artifacts/epic-f/scripts/unres2.py`): A 4,456 -> 0,
+by mechanism (`python3 docs/stc/stc-36-consolidation/artifacts/epic-f/scripts/unres2.py`): A 4,456 -> 0,
 B 63 -> 63, D 3,033 -> 2,646, E 3,565 -> 2,764, F 808 -> 779. The mechanisms, in landing order:
 
 | mechanism | rule | where | measured |
@@ -206,11 +206,11 @@ B 63 -> 63, D 3,033 -> 2,646, E 3,565 -> 2,764, F 808 -> 779. The mechanisms, in
 | pool choices (F4pre) | `BONUS:ABILITYPOOL` into a `TYPE`-filtered child category and `BONUS:DOMAIN\|NUMBER` convert as a choice on the pick | `pool_link.rs` (`link_pool_choices`) | 1,686 picks and 47 lines |
 | prose formulas (F7b) | a PCGen formula span inside a printed prose string (spell/power text, a stat-block line) converts through the same formula-to-`Expr` path every `%N` argument uses, and prints through the typed piece printers (`DiceCount`/`Dice`/`Slot`); a line whose condition names a record outside the converted inventory decides `Never` and is not printed; a spell/power text's `[`/`]` formula-delimiter brackets print as the book's `(`/`)` once the formula inside is lowered | `prose.rs` (`lower_prose_formulas`, `decide_out_of_inventory`) | measured on the tranche/16 package before conversion: 2,361 formulas in 2,317 strings on 1,997 records (`f7b-receipt.md` §2); structural-diff pins 2,317 (rule id, field) deltas on 2,308 records, 0 unexplained; residue-gate formula-shape class 2,361 hits on 1,997 shipped files -> 0 (`verdict=PASS`); 315 out-of-inventory lines suppressed (274 spells, 25 equipment, 5 feats, 5 class features, 2 equipment modifiers, 2 abilities, 1 race trait), 37 more print with their condition sentence dropped |
 
-Each row's receipt is under `docs/release/SD-36-consolidation/artifacts/epic-f/` (`stage-f1c/`,
+Each row's receipt is under `docs/stc/stc-36-consolidation/artifacts/epic-f/` (`stage-f1c/`,
 `stage-f2-f3/f3b2-converter-receipt.md`, `f3b2b-receipt.md`, `f3c3-receipt.md`, `f3c4b-receipt.md`,
 `f3c5-receipt.md`, `stage-f4-f5/f4pre-receipt.md`, `stage-f7/f7b-receipt.md`). What the converter still
 leaves open is named by mechanism in
-`docs/release/SD-36-consolidation/forward-scope-register.md` (FS-10..FS-28).
+`docs/stc/stc-36-consolidation/forward-scope-register.md` (FS-10..FS-28).
 
 `scripts/token_coverage.py --check` is the companion instrument: it names the remainder **by
 token type** and checks the type counts sum to the record count, so "the rest" can never be a
@@ -246,16 +246,16 @@ from `codex::rules_core::game_system::GameSystem::package_roots`.
   its `.pcc` entry file (`BOOK_PCCS`) and reads exactly the `.lst` that file includes. A book whose licence-matrix
   row says exclude is absent from `BOOK_PCCS` and named in `EXCLUDED_BOOK_PCCS`; `resolve_book_includes` refuses any
   include that reaches one (the core book's nested `_society` directory, the Starfinder Society guide, and the
-  Infinite Space theme PCC; `docs/governance/license-matrix.md`, `docs/release/SD-37-starfinder-1e/decisions.md §6`).
+  Infinite Space theme PCC; `docs/governance/license-matrix.md`, `docs/stc/stc-37-starfinder-1e/decisions.md §6`).
 - **A second formula engine.** Starfinder's data uses PCGen's newer variable engine: `MODIFY:` / `MODIFYOTHER:`
   tokens, `VARIABLE:` files' `GLOBAL:`/`LOCAL:`/`CHANNEL:` declarations, `DATACONTROL:` functions and dynamic scopes,
   `DYNAMIC:` objects and `DATATABLE:` tables. `crates/codex-ingest/src/pcgen_import/sheet_rule/formula_system.rs` reads it into the same
-  `SheetRule` schema (SF has 1,954 `MODIFY*` tokens against Pathfinder's 35, `docs/release/SD-37-starfinder-1e/content-unit-inventory.md` F-9).
+  `SheetRule` schema (SF has 1,954 `MODIFY*` tokens against Pathfinder's 35, `docs/stc/stc-37-starfinder-1e/content-unit-inventory.md` F-9).
 - **Overloaded fields are mapped, not assumed.** `crates/codex-ingest/src/pcgen_import/sheet_rule/sf_mapping.rs` holds `SF_MAPPING_TABLE`: PCGen's
   Starfinder data reuses Pathfinder field names with other meanings (`BONUS:HP|ALTHP` is Stamina, `BONUS:COMBAT|AC`
   feeds EAC and KAC separately, `FACT:KeyAbilityScore` can be a choice), so each sheet field names the oracle tokens
   that feed it, with the SRD rule and a PCGen run observation per row.
-- **Gate.** Every converter change runs the structural-diff protocol (`docs/release/SD-36-consolidation/artifacts/epic-f/scripts/structural_diff.py`):
+- **Gate.** Every converter change runs the structural-diff protocol (`docs/stc/stc-36-consolidation/artifacts/epic-f/scripts/structural_diff.py`):
   pinned delta classes, planted mutations that must fail, Pathfinder's 49,450 records unmoved,
   `sheet_rule_convert --check` exit 0 and `python3 scripts/pcgen_residue_gate.py --check --closure` exit 0. The
   `sf-sheet-rules-check` stage of `scripts/verify.sh` re-checks the Starfinder package.
@@ -282,7 +282,7 @@ The engine modules read the `<kind>.json` files directly (`CprSkillCatalog::load
 resource (`tauri.conf.json`, `data/cyberpunk-red/corpus/`).
 
 Two independent implementations check the corpus against the manifest: `python3 scripts/cpr_manifest_check.py --all` (also `--kinds` and `--selftest`; failure
-codes MISSING, EXTRA, COUNT, NULL_COUNT, BAD_SOURCE, BAD_FILE, SUM, MANIFEST) and the root test `tests/cpr_corpus_manifest.rs`. Both also compare the manifest's
+codes MISSING, EXTRA, COUNT, NULL_COUNT, BAD_SOURCE, BAD_FILE, SUM, MANIFEST) and the root test `tests/corpus_catalogs/cpr_corpus_manifest.rs`. Both also compare the manifest's
 kinds and expected sum with the kind table of the SD-38 content-unit inventory and fail closed on a mismatch. **They do not cover** field values, nested
 sub-table counts or whether a `source_page` is the right page: transcription accuracy beyond the manifest counts rests on a 10% sample compared with page
 images (SD-38 E1.V), not on a gate. Records are not Product-Identity screened (`docs/governance/license-matrix.md`, the Cyberpunk RED row).
@@ -393,7 +393,7 @@ kind, one module per kind:
   row. **This parser is not wired into `ir_converter.rs` or
   `SourceContentPayload`** — there is no `MonsterStatBlockRecord`
   variant on either enum, and its only caller in the repo is the
-  parser's own test suite (`crates/codex-ingest/tests/sd17_b_monster_stat_block.rs`). Its
+  parser's own test suite (`crates/codex-ingest/tests/lst_monster_stat_block_parser.rs`). Its
   output is read and transcribed into the rules-table package (`data/rules_tables/`)
   rather than flowing through the canonical-IR projection path
   automatically (see [rules-data-tables.md](./rules-data-tables.md)'s

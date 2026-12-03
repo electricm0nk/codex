@@ -5,8 +5,8 @@ purpose: SD-36 retrospective, grounded in scripts/retro.py's event log and in re
 date: 2026-09-20
 updated: 2026-09-26 (Epic F addendum, SD-36 F5a)
 board: 465,469 src lines / 419 root test binaries at the tranche/15 cut -> see the figures table below for the current, mid-closure state
-bundle: docs/release/SD-36-consolidation/
-cited_from: docs/release/SD-36-consolidation/references/README.md
+bundle: docs/stc/stc-36-consolidation/
+cited_from: docs/stc/stc-36-consolidation/references/README.md
 ---
 
 # SD-36 retrospective — the consolidation bundle
@@ -261,7 +261,7 @@ bundle's):
   engine. Corrected via `cargo run --locked --bin v06_class_state_dump` and the one-time
   `tests/zz_class_census.rs` registry-merge instrument: 31 fully-tabled classes reach `Computed`
   at every level 1-20, and 42 of 135 distinct class ids reach `Computed` corpus-wide — see
-  `docs/release/SD-36-consolidation/receipts.md` § "Docs capability-truth pass (2026-09-20)" and
+  `docs/stc/stc-36-consolidation/receipts.md` § "Docs capability-truth pass (2026-09-20)" and
   `status.md`'s class-coverage table, the source of truth for these figures.
 - **Incident `1789930020421-sd31-transcribe-16d652`**: a prior cycle's guarded `graphify
   cluster-only` exit 1 (dedup-collapse guard, non-blocking per the 2026-07-20 policy) was
@@ -295,7 +295,7 @@ thing" finding SD-35's retrospective already named, reproduced in a much smaller
 Two corrections stand out as belonging to *this* document's own drafting process, not to an epic
 that already closed:
 
-1. `docs/release/SD-36-consolidation/epic-breakdown.md` C2.1/C2.2's acceptance command
+1. `docs/stc/stc-36-consolidation/epic-breakdown.md` C2.1/C2.2's acceptance command
    (`cargo test --locked -- --list | grep sd18_widening | wc -l` → claimed "2,219 entries") does
    not reproduce: the literal command returns **0**, because `--list` output lines are
    `module::path::test_name: test`, never the binary name `sd18_widening` as a matchable
@@ -377,7 +377,7 @@ should read this deferral before opening the PR, not after hitting the conflict 
 
 - **Epic status tracking (`kanban.md`) drifted from git reality.** At the time this retrospective
   was written, `kanban.md` still listed Epic B as `open`, `0` cycles — despite Epic B being fully
-  committed and closed (7 rounds, a 46/46 `verify.sh` PASS, `docs/release/SD-36-consolidation/
+  committed and closed (7 rounds, a 46/46 `verify.sh` PASS, `docs/stc/stc-36-consolidation/
   receipts/epic-b_receipt.md`) before Epic A's own work (gated on B) even began. `progress.md`'s
   summary table shows the same gap. This is the same "board labels can be uniformly wrong" finding
   a prior bundle already named — corrected in this pass (see `kanban.md`/`progress.md`), but it
@@ -404,7 +404,7 @@ should read this deferral before opening the PR, not after hitting the conflict 
 Epic F was scoped in by the operator on 2026-09-21 ("close the class gaps INSIDE SD-36 before PR #393
 merges", `decisions.md` §11) and ran F0 → F1/F1b → F1c → F2 → F3 (F3a–F3d, F3b2/F3b2b/F3b3, F3c–F3c5,
 F3p) → F4pre → F4 → F5a. Outcome, measured (`cargo run --locked -j 8 --bin class_census -- --json <path>`,
-`docs/release/SD-36-consolidation/artifacts/epic-f/stage-f4-f5/census-f5.json`): 137 class ids;
+`docs/stc/stc-36-consolidation/artifacts/epic-f/stage-f4-f5/census-f5.json`): 137 class ids;
 non-prestige 63 of 63 `Computed` at every level (the baseline was 42 of 135 overall); prestige 74 of 74
 Blocked alone and 68 of 74 `Computed` in a carrier mix (0 before); mix panel 185 of 185; desktop roster
 31 -> 59; unresolved references 11,925 -> 6,252; records 49,450 unmoved. Every figure with its command:
@@ -430,7 +430,7 @@ worktree (the resumed agent read its diff, kept what was right, finished and re-
 only the prompts of agents that had not run, so cached steps did not replay. What changed: every
 dispatch since carries a MEMORY GUARD — one `cargo` process at a time, `-j 8`, `-- --test-threads=8`,
 `free -g` before a long run, re-create the scratch directory — and anything a receipt cites is copied
-into `docs/release/SD-36-consolidation/artifacts/` because scratch does not survive a crash
+into `docs/stc/stc-36-consolidation/artifacts/` because scratch does not survive a crash
 (`workflow-instruction.md` §0). This session crashed once more, before F5a started (2026-09-26): the
 tree was clean, F4 was committed and pushed (`git status` empty, branch up to date with
 `origin/tranche/16`), no cargo process was left running, so the restart lost nothing and re-ran F5a

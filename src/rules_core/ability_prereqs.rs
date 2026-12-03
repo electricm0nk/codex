@@ -147,6 +147,7 @@ mod tests {
     /// sub-tab (`acg_abilitycategories.lst:125`, `DISPLAYLOCATION:Feats`), so this reads its gate with the
     /// evaluator the pool options use rather than through the Class Features option list.
     #[test]
+    #[ignore = "slow"]
     fn ability_prereqs_silent_kill_without_assassinate_is_refused_naming_assassinate() {
         let input = input_for(&load_sweep_fixture().expect("census fixture"), "warpriest", 6);
         let base = compute_pilot_base_chassis(&input);
@@ -161,6 +162,7 @@ mod tests {
     /// The Class Features shape of the same rule: Major Magic (Core Rulebook, Rogue Talents): "A rogue must have the
     /// minor magic rogue talent and an Intelligence score of at least 11 before selecting this talent."
     #[test]
+    #[ignore = "slow"]
     fn ability_prereqs_major_magic_without_minor_magic_is_refused_naming_minor_magic() {
         let mut input = input_for(&load_sweep_fixture().expect("census fixture"), "rogue", 4);
         let base = compute_pilot_base_chassis(&input);

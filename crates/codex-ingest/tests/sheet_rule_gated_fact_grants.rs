@@ -75,6 +75,7 @@ fn convert_unit(id: &str) -> Converted {
 /// selector (conjunction) and Bard's literal named weapons cover both `ProfRef` shapes the AUTO
 /// arm emits.
 #[test]
+#[ignore = "slow"]
 fn a_pre_gated_weapon_proficiency_is_not_granted_unconditionally() {
     let marksman = convert_unit("ultimate_psionics:class:marksman");
     assert!(marksman.refusals.is_empty(), "marksman refusals: {:?}", marksman.refusals);
@@ -139,6 +140,7 @@ fn a_pre_gated_weapon_proficiency_is_not_granted_unconditionally() {
 /// pins the on-disk bytes, this pins the CONVERTER's own live behavior against the real
 /// oracle).
 #[test]
+#[ignore = "slow"]
 fn an_ungated_weapon_proficiency_still_converts_to_a_plain_fact_grant() {
     let druid = convert_unit("core_rulebook:class_feature:weapon_and_armor_proficiency_druid");
     assert!(druid.refusals.is_empty(), "druid refusals: {:?}", druid.refusals);

@@ -1,10 +1,10 @@
 //! Whole-character parity of the import against the PCGen engine (SD-42 `decisions.md §9`, E1.7).
 //!
 //! Each proof file -- PCGen's 7 sample characters (`$PCGEN_REPO_DIR/code/testsuite/PCGfiles`) and,
-//! on the operator's machine, the operator's file (`$CODEX_SD42_PCG`) -- is rendered twice: by the
+//! on the operator's machine, the operator's file (`$CODEX_OPERATOR_PCG`) -- is rendered twice: by the
 //! REAL PCGen engine at the pinned oracle (`scripts/oracle_harness/pcg_import_parity/run.sh`; the
 //! samples' exports are committed under `exports/`, the operator's stay under
-//! `$HOME/sample_pcg/parity/`), and by Codex: `pcg_import::convert`, then, for Starfinder,
+//! `$HOME/workspace/outbox/codex/samples/parity/`), and by Codex: `pcg_import::convert`, then, for Starfinder,
 //! the engine the sidecar links (the root crate's `sf_*` modules, `map::starfinder_build`). Every
 //! field is compared: classes and levels, race, the six ability scores, HP (and Stamina, Resolve),
 //! the saves, AC (EAC, KAC), initiative, base, melee and ranged attack, every skill total, every
@@ -41,6 +41,9 @@ use codex::saved_character::equipment_sets::{CopyKey, Location, location_of};
 use codex_ingest::pcg_import::catalog::{Catalog, fold};
 use codex_ingest::pcg_import::map::{character_input_of, convert, record_base_quantity, starfinder_build};
 use codex_ingest::pcg_import::parse::parse;
+
+#[path = "common/operator_samples.rs"]
+mod operator_samples;
 use codex_ingest::pcg_import::wire::ImportFile;
 
 const SAMPLES: [&str; 7] = ["pf_Cleric", "pf_Paladin", "pf_Rogue", "pf_goldielocks", "sf_mechanic", "sf_mechanic_drone", "sf_soldier"];
@@ -516,21 +519,12 @@ fn pcg_import_parity_every_difference_is_equal_or_explained() {
 }
 
 /// The operator's file (`decisions.md §10`): its export and its ledger stay under
-/// `$HOME/sample_pcg/parity/`; the build is called `operator` so no name is printed.
+/// `$HOME/workspace/outbox/codex/samples/parity/`; the build is called `operator` so no name is printed.
 fn operator_file(failures: &mut Vec<String>) {
-    // `$CODEX_SD42_PCG`, else the one `.pcg` in `$HOME/sample_pcg/` (`pcg_import_diagnosis.rs`): no
-    // name is written here, so the repo never carries it.
-    let input = PathBuf::from(std::env::var("HOME").expect("HOME")).join("sample_pcg");
-    let pcg = match std::env::var("CODEX_SD42_PCG") {
-        Ok(path) if !path.is_empty() => PathBuf::from(path),
-        _ => std::fs::read_dir(&input)
-            .into_iter()
-            .flatten()
-            .flatten()
-            .map(|entry| entry.path())
-            .find(|path| path.extension().is_some_and(|ext| ext == "pcg"))
-            .unwrap_or_else(|| input.join("<operator>.pcg")),
-    };
+    // `$CODEX_OPERATOR_PCG`, else the one `.pcg` in the samples folder (`common/operator_samples.rs`):
+    // no name is written here, so the repo never carries it.
+    let input = operator_samples::operator_samples_dir();
+    let pcg = operator_samples::operator_pcg();
     let Ok(bytes) = std::fs::read(&pcg) else {
         println!("SKIPPED: operator .pcg absent at {} (decisions.md §10)", pcg.display());
         return;

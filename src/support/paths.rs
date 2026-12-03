@@ -1,6 +1,6 @@
 //! Shared filesystem-path helpers.
 //!
-//! SD-36 Epic C1 (`docs/release/SD-36-consolidation/technical-design.md` §3,
+//! SD-36 Epic C1 (`docs/stc/stc-36-consolidation/technical-design.md` §3,
 //! `epic-breakdown.md` C1.3): before this module existed, `repo_root`
 //! was defined byte-identically in six places under `src/rules_core/`
 //! (`class_feature_pool_catalog.rs`, `pilot_compute/class_chassis_sheet_rules.rs`,

@@ -69,11 +69,6 @@ from pathlib import Path
 # Constants -- synced with _lib-gates.sh (E6-F1) to avoid drift
 # ---------------------------------------------------------------------------
 
-# Canonical repo-relative release-notes path (release notes live in the
-# spec-domain artifacts directory; the AV-BR-6 body always records this
-# path so reviewers know where to look).
-RELEASE_NOTES_REPO_PATH = "docs/release/SD-16/release-notes.md"
-
 # Tranche identifier (must appear in the manifest AND the PR body).
 TRANCHE_ID = "codex-tranche-2-5"
 
@@ -180,7 +175,10 @@ def _load_notes(notes_file: str | None) -> tuple[str | None, list[str]]:
 def _load_manifest(manifest_file: str | None) -> tuple[dict | None, list[str]]:
     """Return (manifest_dict, problems)."""
     if not manifest_file:
-        return None, ["tranche manifest file not provided"]
+        # No tranche manifest exists in the repo; the workflow omits the flag
+        # and the local helper (_lib-gates.sh) warns and proceeds. A manifest
+        # that is named but missing or wrong still blocks.
+        return None, []
     path = Path(manifest_file)
     if not path.is_file():
         return None, [f"tranche manifest file not found: {manifest_file}"]
@@ -309,13 +307,15 @@ def _check_release_notes(
 def _check_manifest(
     manifest: dict | None, lane: str
 ) -> GateCheck:
-    """The manifest must exist, parse as JSON, name the tranche id, and
-    point release_notes_path at the canonical location. Used by both
-    beta and stable lanes -- stable inherits the same manifest name
-    requirement so the release-notes path never silently drifts."""
+    """The manifest must parse as JSON, name the tranche id, and carry a
+    release_notes_path (the same rule as the local helper's jq check). The
+    path is not pinned: the notes come from the release pointer, and the
+    gate validates the --notes-file it is given. Used by both lanes."""
     if manifest is None:
         return GateCheck(
-            "G_MANIFEST_VALID", False, "manifest not provided / not parseable"
+            "G_MANIFEST_VALID",
+            True,
+            "no tranche manifest provided; not checked (same as the local helper)",
         )
     problems: list[str] = []
     tranche_id = str(manifest.get("tranche_id", "")).strip()
@@ -328,11 +328,6 @@ def _check_manifest(
     release_notes_path = str(manifest.get("release_notes_path", "")).strip()
     if not release_notes_path:
         problems.append("manifest missing release_notes_path")
-    elif release_notes_path != RELEASE_NOTES_REPO_PATH:
-        problems.append(
-            "manifest release_notes_path is "
-            f"{release_notes_path!r}, expected {RELEASE_NOTES_REPO_PATH!r}"
-        )
     if problems:
         return GateCheck(
             "G_MANIFEST_VALID", False, "; ".join(problems)
@@ -341,7 +336,7 @@ def _check_manifest(
         "G_MANIFEST_VALID",
         True,
         f"manifest names tranche_id={TRANCHE_ID} and "
-        f"release_notes_path={RELEASE_NOTES_REPO_PATH}",
+        f"release_notes_path={release_notes_path}",
     )
 
 
@@ -681,7 +676,7 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="check_promotion_evidence",
         description=(
-            "CI-side evidence validator for the SD-16 promotion gates. "
+            "CI-side evidence validator for the promotion gates. "
             "Reads the PR body, release notes, tranche manifest, and "
             "release/shell evidence, then emits an evidence-rich JSON "
             "report plus a final STATUS=ready|blocked line."
@@ -717,6 +712,14 @@ def _build_arg_parser() -> argparse.ArgumentParser:
         help="Emit only JSON on stdout (no human-readable render).",
     )
     return p
+
+
+def _body_value(pr_body: str | None, key: str) -> str | None:
+    """Value of the first ``key: value`` line in the PR body, else None."""
+    if not pr_body:
+        return None
+    m = re.search(rf"(?m)^\s*{re.escape(key)}:\s*(\S.*?)\s*$", pr_body)
+    return m.group(1) if m else None
 
 
 def _render_human(report: GateReport) -> str:
@@ -756,14 +759,27 @@ def main(argv: list[str] | None = None) -> int:
     else:
         release_url = args.beta_release_url or args.release_url
 
+    # The workflow has no source for the evidence links; the PR body carries
+    # them. A flag, when given, wins.
+    shell_key = (
+        "shell_consumed_alpha_evidence" if args.lane == "beta"
+        else "shell_consumed_beta_evidence"
+    )
+    shell_consumed_evidence = args.shell_consumed_evidence or _body_value(
+        pr_body, shell_key
+    )
+    verification_evidence = args.verification_evidence or _body_value(
+        pr_body, "verification_evidence"
+    )
+
     report = evaluate_lane(
         lane=args.lane,
         pr_body=pr_body,
         notes_text=notes_text,
         manifest=manifest,
         release_url=release_url,
-        verification_evidence=args.verification_evidence,
-        shell_consumed_evidence=args.shell_consumed_evidence,
+        verification_evidence=verification_evidence,
+        shell_consumed_evidence=shell_consumed_evidence,
         beta_release_url=args.beta_release_url,
         provenance_url=args.provenance_url,
         alpha_tag=args.alpha_tag,
@@ -790,6 +806,9 @@ def main(argv: list[str] | None = None) -> int:
 # ---------------------------------------------------------------------------
 # Self-tests (built-in RED-GREEN-REFACTOR harness)
 # ---------------------------------------------------------------------------
+
+
+_EXAMPLE_NOTES_PATH = "notes/release-notes.md"
 
 
 def _t_release_notes_pass() -> None:
@@ -919,7 +938,7 @@ def _t_release_notes_rejects_channel_field() -> None:
 def _t_manifest_valid() -> None:
     manifest = {
         "tranche_id": TRANCHE_ID,
-        "release_notes_path": RELEASE_NOTES_REPO_PATH,
+        "release_notes_path": _EXAMPLE_NOTES_PATH,
     }
     check = _check_manifest(manifest, "beta")
     assert check.passed, f"expected pass: {check.detail}"
@@ -928,26 +947,23 @@ def _t_manifest_valid() -> None:
 def _t_manifest_wrong_tranche() -> None:
     manifest = {
         "tranche_id": "wrong-tranche",
-        "release_notes_path": RELEASE_NOTES_REPO_PATH,
+        "release_notes_path": _EXAMPLE_NOTES_PATH,
     }
     check = _check_manifest(manifest, "beta")
     assert not check.passed, "expected fail on wrong tranche id"
 
 
-def _t_manifest_wrong_notes_path() -> None:
-    manifest = {
-        "tranche_id": TRANCHE_ID,
-        "release_notes_path": "elsewhere/notes.md",
-    }
+def _t_manifest_missing_notes_path() -> None:
+    manifest = {"tranche_id": TRANCHE_ID}
     check = _check_manifest(manifest, "beta")
-    assert not check.passed, "expected fail on wrong notes path"
+    assert not check.passed, "expected fail on a missing notes path"
+    assert "release_notes_path" in check.detail
 
 
 def _t_pr_body_beta_keys_present() -> None:
     body = (
         "tranche_id: codex-tranche-2-5\n"
-        "release_notes_path: docs/release/"
-        "SD-16/release-notes.md\n"
+        "release_notes_path: notes/release-notes.md\n"
         "alpha_release_url: https://github.com/x/y/releases/tag/alpha%2F0.0.1\n"
         "verification_evidence: https://ci.example/runs/1\n"
         "known_issues:\n- none\n"
@@ -961,8 +977,7 @@ def _t_pr_body_beta_keys_present() -> None:
 def _t_pr_body_beta_keys_missing_alpha_url() -> None:
     body = (
         "tranche_id: codex-tranche-2-5\n"
-        "release_notes_path: docs/release/"
-        "SD-16/release-notes.md\n"
+        "release_notes_path: notes/release-notes.md\n"
         # alpha_release_url intentionally missing.
         "verification_evidence: https://ci.example/runs/1\n"
         "known_issues:\n- none\n"
@@ -975,8 +990,7 @@ def _t_pr_body_beta_keys_missing_alpha_url() -> None:
 def _t_pr_body_stable_keys_present() -> None:
     body = (
         "tranche_id: codex-tranche-2-5\n"
-        "release_notes_path: docs/release/"
-        "SD-16/release-notes.md\n"
+        "release_notes_path: notes/release-notes.md\n"
         "beta_release_url: https://github.com/x/y/releases/tag/beta%2F0.0.1\n"
         "provenance_url: https://github.com/x/y/releases/download/"
         "beta%2F0.0.1/provenance.json\n"
@@ -1094,12 +1108,11 @@ def _t_lane_evaluation_beta_ready_minimal() -> None:
     )
     manifest = {
         "tranche_id": TRANCHE_ID,
-        "release_notes_path": RELEASE_NOTES_REPO_PATH,
+        "release_notes_path": _EXAMPLE_NOTES_PATH,
     }
     body = (
         "tranche_id: codex-tranche-2-5\n"
-        "release_notes_path: docs/release/"
-        "SD-16/release-notes.md\n"
+        "release_notes_path: notes/release-notes.md\n"
         "alpha_release_url: https://github.com/x/y/releases/tag/"
         "alpha%2F0.0.1\n"
         "verification_evidence: https://ci.example/runs/1\n"
@@ -1138,12 +1151,11 @@ def _t_lane_evaluation_beta_blocked_when_shell_evidence_empty() -> None:
     )
     manifest = {
         "tranche_id": TRANCHE_ID,
-        "release_notes_path": RELEASE_NOTES_REPO_PATH,
+        "release_notes_path": _EXAMPLE_NOTES_PATH,
     }
     body = (
         "tranche_id: codex-tranche-2-5\n"
-        "release_notes_path: docs/release/"
-        "SD-16/release-notes.md\n"
+        "release_notes_path: notes/release-notes.md\n"
         "alpha_release_url: https://github.com/x/y/releases/tag/"
         "alpha%2F0.0.1\n"
         "verification_evidence: https://ci.example/runs/1\n"
@@ -1181,12 +1193,11 @@ def _t_lane_evaluation_stable_ready_minimal() -> None:
     )
     manifest = {
         "tranche_id": TRANCHE_ID,
-        "release_notes_path": RELEASE_NOTES_REPO_PATH,
+        "release_notes_path": _EXAMPLE_NOTES_PATH,
     }
     body = (
         "tranche_id: codex-tranche-2-5\n"
-        "release_notes_path: docs/release/"
-        "SD-16/release-notes.md\n"
+        "release_notes_path: notes/release-notes.md\n"
         "beta_release_url: https://github.com/x/y/releases/tag/"
         "beta%2F0.0.1\n"
         "provenance_url: https://github.com/x/y/releases/download/"
@@ -1229,12 +1240,11 @@ def _t_lane_evaluation_stable_blocked_on_stable_blocker() -> None:
     )
     manifest = {
         "tranche_id": TRANCHE_ID,
-        "release_notes_path": RELEASE_NOTES_REPO_PATH,
+        "release_notes_path": _EXAMPLE_NOTES_PATH,
     }
     body = (
         "tranche_id: codex-tranche-2-5\n"
-        "release_notes_path: docs/release/"
-        "SD-16/release-notes.md\n"
+        "release_notes_path: notes/release-notes.md\n"
         "beta_release_url: https://github.com/x/y/releases/tag/beta%2F0.0.1\n"
         "provenance_url: https://github.com/x/y/releases/download/beta%2F0.0.1/"
         "provenance.json\n"
@@ -1275,12 +1285,11 @@ def _t_merge_loader_problems_replaces_gate() -> None:
     )
     manifest_ok = {
         "tranche_id": TRANCHE_ID,
-        "release_notes_path": RELEASE_NOTES_REPO_PATH,
+        "release_notes_path": _EXAMPLE_NOTES_PATH,
     }
     body_ok = (
         "tranche_id: codex-tranche-2-5\n"
-        "release_notes_path: docs/release/"
-        "SD-16/release-notes.md\n"
+        "release_notes_path: notes/release-notes.md\n"
         "alpha_release_url: https://github.com/x/y/releases/tag/"
         "alpha%2F0.0.1\n"
         "verification_evidence: https://ci.example/runs/1\n"
@@ -1311,6 +1320,119 @@ def _t_merge_loader_problems_replaces_gate() -> None:
     assert merged.status == "blocked"
 
 
+# The CLI tests below call main() with exactly the flags promotion-gates.yml
+# passes: no --manifest-file (none exists in the repo), no
+# --shell-consumed-evidence or --verification-evidence (the workflow has no
+# source for them; the PR body carries them).
+
+_CLI_NOTES = "\n".join(
+    [
+        "## Summary", "x",
+        "## User-Visible Changes", "- x",
+        "## Defects Fixed", "- x",
+        "## Operational Notes", "- x",
+        "## Verification Evidence", "- x",
+        "## Known Issues", "- none",
+        "## Update Eligibility", "- eligible",
+    ]
+)
+
+_CORRECT_BETA_BODY = (
+    f"tranche_id: {TRANCHE_ID}\n"
+    f"release_notes_path: {_EXAMPLE_NOTES_PATH}\n"
+    "alpha_release_url: https://github.com/x/y/releases/tag/alpha-v0.0.1-abc1234\n"
+    "verification_evidence: https://github.com/x/y/actions/runs/1\n"
+    "shell_consumed_alpha_evidence: https://github.com/x/y/actions/runs/2\n"
+    "known_issues:\n- none\n"
+    "alpha-to-beta statement: develop at abc1234 is promoted to test.\n"
+)
+
+_CORRECT_STABLE_BODY = (
+    f"tranche_id: {TRANCHE_ID}\n"
+    f"release_notes_path: {_EXAMPLE_NOTES_PATH}\n"
+    "beta_release_url: https://github.com/x/y/releases/tag/beta-v0.0.1-abc1234\n"
+    "provenance_url: https://github.com/x/y/releases/download/beta-v0.0.1-abc1234/provenance.json\n"
+    "verification_evidence: https://github.com/x/y/actions/runs/3\n"
+    "shell_consumed_beta_evidence: https://github.com/x/y/actions/runs/4\n"
+    "known_issues:\n- none\n"
+    "beta-to-stable statement: test at abc1234 is promoted to main.\n"
+)
+
+# The shape of the bodies the gate rejected on the two promotion PRs it was
+# red on: prose, no key lines.
+_PROSE_ONLY_BODY = (
+    "Promote `develop` to `test` for the tester build.\n\n"
+    "- merged into `develop`, its 4 checks green.\n"
+)
+
+
+def _run_cli_as_workflow(tmp, lane: str, body: str) -> tuple[int, list[str]]:
+    import contextlib
+    import io
+
+    notes = Path(tmp) / "notes.md"
+    notes.write_text(_CLI_NOTES, encoding="utf-8")
+    argv = ["--lane", lane, "--pr-body-string", body, "--notes-file", str(notes)]
+    if lane == "beta":
+        argv += ["--release-url", "https://github.com/x/y/releases/tag/alpha-v0.0.1-abc1234"]
+    else:
+        provenance = Path(tmp) / "provenance.json"
+        provenance.write_text("{}", encoding="utf-8")
+        url = "https://github.com/x/y/releases/tag/beta-v0.0.1-abc1234"
+        argv += ["--beta-release-url", url, "--release-url", url,
+                 "--provenance-url", str(provenance)]
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        rc = main(argv)
+    return rc, [l.strip() for l in out.getvalue().splitlines() if "[FAIL]" in l]
+
+
+def _t_cli_beta_correct_body_is_ready(tmp) -> None:
+    rc, failing = _run_cli_as_workflow(tmp, "beta", _CORRECT_BETA_BODY)
+    assert rc == 0, failing
+
+
+def _t_cli_stable_correct_body_is_ready(tmp) -> None:
+    rc, failing = _run_cli_as_workflow(tmp, "stable", _CORRECT_STABLE_BODY)
+    assert rc == 0, failing
+
+
+def _t_cli_beta_prose_body_is_blocked(tmp) -> None:
+    assert _run_cli_as_workflow(tmp, "beta", _PROSE_ONLY_BODY)[0] == 1
+
+
+def _t_cli_beta_body_without_shell_evidence_is_blocked(tmp) -> None:
+    body = "\n".join(
+        l for l in _CORRECT_BETA_BODY.splitlines()
+        if not l.startswith("shell_consumed_alpha_evidence:")
+    )
+    assert _run_cli_as_workflow(tmp, "beta", body)[0] == 1
+
+
+def _t_cli_stable_body_without_statement_is_blocked(tmp) -> None:
+    body = "\n".join(
+        l for l in _CORRECT_STABLE_BODY.splitlines()
+        if not l.startswith("beta-to-stable statement:")
+    )
+    assert _run_cli_as_workflow(tmp, "stable", body)[0] == 1
+
+
+def _t_cli_named_manifest_that_is_missing_is_blocked(tmp) -> None:
+    import contextlib
+    import io
+
+    notes = Path(tmp) / "notes.md"
+    notes.write_text(_CLI_NOTES, encoding="utf-8")
+    with contextlib.redirect_stdout(io.StringIO()):
+        rc = main([
+            "--lane", "beta", "--pr-body-string", _CORRECT_BETA_BODY,
+            "--notes-file", str(notes),
+            "--manifest-file", str(Path(tmp) / "absent.json"),
+            "--release-url", "https://github.com/x/y/releases/tag/alpha-v0.0.1-abc1234",
+        ])
+    assert rc == 1
+
+
 def _run_self_tests() -> int:
     """Built-in RED-GREEN-REFACTOR harness. Returns 0 on green, non-zero
     on red. Tests are deliberately module-private -- they use _t_* names
@@ -1327,7 +1449,7 @@ def _run_self_tests() -> int:
         _t_release_notes_rejects_channel_field,
         _t_manifest_valid,
         _t_manifest_wrong_tranche,
-        _t_manifest_wrong_notes_path,
+        _t_manifest_missing_notes_path,
         _t_pr_body_beta_keys_present,
         _t_pr_body_beta_keys_missing_alpha_url,
         _t_pr_body_stable_keys_present,
@@ -1361,7 +1483,16 @@ def _run_self_tests() -> int:
             except Exception as exc:
                 failures.append((fn.__name__, exc))
         # file-based tests take the tmp dir as positional arg
-        for fn in (_t_evidence_file_accept, _t_evidence_file_reject_missing):
+        for fn in (
+            _t_evidence_file_accept,
+            _t_evidence_file_reject_missing,
+            _t_cli_beta_correct_body_is_ready,
+            _t_cli_stable_correct_body_is_ready,
+            _t_cli_beta_prose_body_is_blocked,
+            _t_cli_beta_body_without_shell_evidence_is_blocked,
+            _t_cli_stable_body_without_statement_is_blocked,
+            _t_cli_named_manifest_that_is_missing_is_blocked,
+        ):
             try:
                 fn(td)
             except AssertionError as exc:

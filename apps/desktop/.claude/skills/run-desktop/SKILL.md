@@ -174,7 +174,7 @@ summary, before relying on it):**
   the old pattern matched nothing at all). Covered by
   `scripts/tests/test_run_desktop_driver.sh` cases 1-2 and by the
   `driver-selftest` stage of `scripts/verify.sh`. See
-  `docs/release/SD-29-corpus-wide-catch-up-lanes/decisions.md` Decision 43.
+  `docs/stc/stc-29-corpus-wide-catch-up-lanes/decisions.md` Decision 43.
 
 **Practical rule:** pick a short, stable, role-named value —
 `RUN_DESKTOP_AGENT=frontend`, `RUN_DESKTOP_AGENT=qa`, or the dispatched

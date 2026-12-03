@@ -845,7 +845,7 @@ mod tests {
     /// They stay `Unrecognized` (and so stay Blocked in a mix, F3b) rather
     /// than folding as good or poor; correcting them is a source-data
     /// question, not a classifier one. See
-    /// `docs/release/SD-36-consolidation/artifacts/epic-f/stage-f2-f3/f3a-save-shapes.md`.
+    /// `docs/stc/stc-36-consolidation/artifacts/epic-f/stage-f2-f3/f3a-save-shapes.md`.
     const NAMED_UNRECOGNIZED_SAVES: [(&str, usize); 14] = [
         ("adventurers_guide:class:mammoth_rider", 0), // (classlevel+2)/2
         ("inner_sea_combat:class:pure_legion_enforcer", 0), // classlevel+3/2

@@ -2,7 +2,7 @@
 //! `VARIABLE:` declarations (`GLOBAL:`/`LOCAL:`/`CHANNEL:`), the `DATACONTROL:` functions and
 //! dynamic scopes, the `DYNAMIC:` objects and the `DATATABLE:` tables.
 //!
-//! `docs/release/SD-37-starfinder-1e/epic-breakdown.md` E3.2: every SF `MODIFY*` token (CUI F-9:
+//! `docs/stc/stc-37-starfinder-1e/epic-breakdown.md` E3.2: every SF `MODIFY*` token (CUI F-9:
 //! 1,954 over all 10 PCC data trees) is mapped or refused by name. These tests read the pinned
 //! oracle through `closure::corpus_root()` and skip, loudly, when the checkout is absent, like
 //! every other corpus test in this crate.
@@ -224,7 +224,7 @@ fn the_committed_census_is_fresh() {
     let Some(root) = corpus_root() else { return };
     let r = read_formula_system(GameSystem::Starfinder1e, &root).expect("SF formula system reads");
     let fresh = render_census(&census_json(&r));
-    let path = repo_root().join("docs/release/SD-37-starfinder-1e/artifacts/epic_3/formula-system/sf-formula-census.json");
+    let path = repo_root().join("tests/fixtures/starfinder/formula-census.json");
     let committed = std::fs::read_to_string(&path).unwrap_or_default();
     assert!(
         committed == fresh,

@@ -525,7 +525,7 @@ mod tests {
         assert_eq!((facts.damage_override.clone(), facts.weight_override_lbs, facts.cost_override_copper), (None, None, None));
         assert!(facts.properties.is_empty());
         assert_eq!(serde_json::to_value(&facts).expect("json"), serde_json::json!({}));
-        let read: CopyFacts = serde_json::from_str(r#"{"quantity": 3}"#).expect("an SD-41 entry reads");
+        let read: CopyFacts = serde_json::from_str(r#"{"quantity": 3}"#).expect("an older entry reads");
         assert_eq!(read, CopyFacts { quantity: Some(3), ..CopyFacts::default() });
         let full = CopyFacts {
             name: Some("Mourn".to_owned()),
@@ -597,7 +597,7 @@ mod tests {
         let sets = load(&root).expect("reads").expect("present");
         assert!(sets.copies.values().all(|facts| facts.damage_override.is_none() && facts.properties.is_empty()));
         save(&root, &sets).expect("saves");
-        assert_eq!(std::fs::read_to_string(root.join(EQUIPMENT_SETS_FILE)).expect("file"), old, "load + save leaves an SD-41 file byte-identical");
+        assert_eq!(std::fs::read_to_string(root.join(EQUIPMENT_SETS_FILE)).expect("file"), old, "load + save leaves an older-format file byte-identical");
         std::fs::remove_dir_all(&root).ok();
     }
 
@@ -737,9 +737,9 @@ mod tests {
             }
             inputs += 1;
         }
-        let saved = SavedCharacterStore::load(&fixtures.join("sd14/pf1_human_fighter_level1_saved_character")).expect("saved root");
+        let saved = SavedCharacterStore::load(&fixtures.join("saved_characters/pf1_human_fighter_level1_saved_character")).expect("saved root");
         for slot in [BodySlot::None, BodySlot::Armor] {
-            copies += assert_round_trip("sd14 saved root", &saved.character_input.chosen.equipment_selections, slot);
+            copies += assert_round_trip("older saved root", &saved.character_input.chosen.equipment_selections, slot);
         }
         inputs += 1;
         println!("equipment_sets_default_from_seed_round_trips: {inputs} inputs, {} copy checks, states {states:?}", copies);

@@ -248,7 +248,7 @@ fn enrich_one(path: &Path, data_root: &Path) -> Outcome {
     // `SD31-E6-F6-001`: when the cited line is ITSELF a `.COPY=` declaration,
     // fold in the base record's own tokens too -- otherwise `raw_tokens`
     // (this exact field) is the ONLY provenance surface
-    // `sd27_equipment_modifier_price_matches_corpus_cost_token.rs` and other
+    // `equipment_modifier_price_comes_from_its_corpus_cost.rs` and other
     // callers check, and a genuinely inherited, corpus-real `cost_gp`/
     // `weight_lbs`/`description` (`gen_equipment_gap_tables.rs`'s own `.COPY=`
     // inheritance) would read as fabricated -- a real value with no token to
@@ -297,7 +297,7 @@ fn enrich_one(path: &Path, data_root: &Path) -> Outcome {
     // 139 of 391 `.MOD`-targeted equipment/equipment_modifier records across
     // 9 books carry an EQMOD or BONUS reference their citation's closure
     // never captured before this fix
-    // (`docs/release/SD-33-computed-value-verification/artifacts/epic-5-reverification/corpus-extraction-fix.oracle-results.json`).
+    // (`docs/stc/stc-33-computed-value-verification/artifacts/epic-5-reverification/corpus-extraction-fix.oracle-results.json`).
     let mod_target = format!("{record_key}.MOD");
     let mod_record = parsed
         .entries

@@ -1,4 +1,4 @@
-# Corpus-trap baseline for tests/v06_corpus_trap_report.rs's four
+# Corpus-trap baseline for tests/corpus_trap_report_matches_baseline.rs's four
 # corpus-invariant tests over `data/corpus/**` (audit_ingested_cache).
 #
 # Format: trap_id<TAB>count<TAB>note
@@ -27,7 +27,7 @@
 # celebrate quietly; update the row deliberately when it happens).
 #
 # Derived 2026-09-01 by
-# `cargo test --locked --test v06_corpus_trap_report <test_name> -- --nocapture 2>&1 | grep -c "Finding {"`,
+# `cargo test --locked --test corpus_trap_report_matches_baseline <test_name> -- --nocapture 2>&1 | grep -c "Finding {"`,
 # one command per row, re-confirming wave-24/26's own identical figures
 # exactly (`artifacts/epic-6-closure/AT-34-E6-001_gate-lane-a_wave26_cycle_receipt.md`).
 shared-name-distinct-records	249	no_two_ingested_records_share_a_record_key — SD-33 inherited debt, trap 3/5 collision shape

@@ -72,12 +72,9 @@ _pi_allowlist_spec.loader.exec_module(pi_substring_allowlist)
 # Paths
 # ---------------------------------------------------------------------------
 
-DEFAULT_STATUS = os.path.expanduser("~/workspace/repos/codex/docs/release/v0.6/SWARM_STATUS.md")
-DEFAULT_RISKS_DOC = os.path.expanduser("~/workspace/repos/codex/docs/release/v0.6/risks-and-open-questions.md")
 # Authoritative per-class state source (see observer.py's
 # parse_class_report_table doc comment for why this takes priority over
 # SWARM_STATUS.md's own prose-scraping heuristics).
-DEFAULT_REPORT = os.path.expanduser("~/workspace/repos/codex/docs/release/v0.6/SWARM_REPORT.md")
 DEFAULT_USAGE_CACHE = os.path.expanduser("~/swarm-observer/.usage-cache.txt")
 DEFAULT_STUBS_REGISTRY = os.path.expanduser("~/workspace/repos/codex/docs/governance/wired-integration-stubs-registry.md")
 # PF1E_JSON_PATH is the toolchain-wide override (the orchestrator helper reads
@@ -280,25 +277,25 @@ FUTURE_STATE_BOOKS = [
     # previously-unenumerated, unattributable rows visible for the first
     # time -- see that constant's own doc comment for the re-derive command.)
     {"id": "core_essentials", "title": "Core Essentials", "channel": ""},
-    {"id": "advanced_race_guide", "title": "Advanced Race Guide", "channel": "SD-27"},
-    {"id": "pathfinder_unchained", "title": "Pathfinder Unchained", "channel": "SD-27"},
-    {"id": "adventurers_guide", "title": "Adventurer's Guide", "channel": "SD-30"},
-    {"id": "bestiary_2", "title": "Bestiary 2", "channel": "SD-29"},
-    {"id": "bestiary_3", "title": "Bestiary 3", "channel": "SD-29"},
-    {"id": "bestiary_4", "title": "Bestiary 4", "channel": "SD-29"},
-    {"id": "bestiary_5", "title": "Bestiary 5", "channel": "SD-29"},
-    {"id": "bestiary_6", "title": "Bestiary 6", "channel": "SD-29"},
-    {"id": "bonus_bestiary", "title": "Bonus Bestiary", "channel": "SD-29"},
-    {"id": "horror_adventures", "title": "Horror Adventures", "channel": "SD-30"},
-    {"id": "monster_codex", "title": "Monster Codex", "channel": "SD-29"},
-    {"id": "mythic_adventures", "title": "Mythic Adventures", "channel": "SD-30"},
-    {"id": "occult_adventures", "title": "Occult Adventures", "channel": "SD-30"},
-    {"id": "ultimate_campaign", "title": "Ultimate Campaign", "channel": "SD-28"},
-    {"id": "ultimate_combat", "title": "Ultimate Combat", "channel": "SD-28"},
-    {"id": "ultimate_equipment", "title": "Ultimate Equipment", "channel": "SD-28"},
-    {"id": "ultimate_intrigue", "title": "Ultimate Intrigue", "channel": "SD-28"},
-    {"id": "ultimate_magic", "title": "Ultimate Magic", "channel": "SD-28"},
-    {"id": "ultimate_wilderness", "title": "Ultimate Wilderness", "channel": "SD-28"},
+    {"id": "advanced_race_guide", "title": "Advanced Race Guide", "channel": "arg-pu"},
+    {"id": "pathfinder_unchained", "title": "Pathfinder Unchained", "channel": "arg-pu"},
+    {"id": "adventurers_guide", "title": "Adventurer's Guide", "channel": "adventure"},
+    {"id": "bestiary_2", "title": "Bestiary 2", "channel": "bestiary"},
+    {"id": "bestiary_3", "title": "Bestiary 3", "channel": "bestiary"},
+    {"id": "bestiary_4", "title": "Bestiary 4", "channel": "bestiary"},
+    {"id": "bestiary_5", "title": "Bestiary 5", "channel": "bestiary"},
+    {"id": "bestiary_6", "title": "Bestiary 6", "channel": "bestiary"},
+    {"id": "bonus_bestiary", "title": "Bonus Bestiary", "channel": "bestiary"},
+    {"id": "horror_adventures", "title": "Horror Adventures", "channel": "adventure"},
+    {"id": "monster_codex", "title": "Monster Codex", "channel": "bestiary"},
+    {"id": "mythic_adventures", "title": "Mythic Adventures", "channel": "adventure"},
+    {"id": "occult_adventures", "title": "Occult Adventures", "channel": "adventure"},
+    {"id": "ultimate_campaign", "title": "Ultimate Campaign", "channel": "ultimate"},
+    {"id": "ultimate_combat", "title": "Ultimate Combat", "channel": "ultimate"},
+    {"id": "ultimate_equipment", "title": "Ultimate Equipment", "channel": "ultimate"},
+    {"id": "ultimate_intrigue", "title": "Ultimate Intrigue", "channel": "ultimate"},
+    {"id": "ultimate_magic", "title": "Ultimate Magic", "channel": "ultimate"},
+    {"id": "ultimate_wilderness", "title": "Ultimate Wilderness", "channel": "ultimate"},
 ]
 
 
@@ -392,20 +389,22 @@ def discover_workchannels(status_text: str) -> list:
     """
     channels = [
         {"id": "v0.6", "label": "v0.6 alpha", "kind": "active"},
-        {"id": "SD-27", "label": "SD-27 (ARG + PU)", "kind": "active"},
-        {"id": "SD-28", "label": "SD-28 (Ultimate)", "kind": "deferred"},
-        {"id": "SD-29", "label": "SD-29 (Bestiary)", "kind": "deferred"},
-        {"id": "SD-30", "label": "SD-30 (Adventure+)", "kind": "deferred"},
+        {"id": "arg-pu", "label": "ARG + PU", "kind": "active"},
+        {"id": "ultimate", "label": "Ultimate", "kind": "deferred"},
+        {"id": "bestiary", "label": "Bestiary", "kind": "deferred"},
+        {"id": "adventure", "label": "Adventure+", "kind": "deferred"},
     ]
     # Auto-discover: any SD-N mentioned in the lead's prose becomes a
     # workchannel. Order is the order of first appearance. SD-20/21/24/26
     # are closed prior-tranche work-efforts; they don't get surfaced.
-    DROPPED_WORKCHANNELS = {"SD-20", "SD-21", "SD-24", "SD-26"}
-    seen = {"v0.6", "SD-27", "SD-28", "SD-29", "SD-30"}
+    # By bundle number: closed work-efforts, and the four the built-in channels above already show.
+    DROPPED_WORKCHANNELS = {20, 21, 24, 26}
+    BUILT_IN_WORKCHANNELS = {27, 28, 29, 30}
+    seen = set()
     if status_text:
         for m in SD_N_RE.finditer(status_text):
             cid = m.group(0)
-            if cid in DROPPED_WORKCHANNELS:
+            if int(cid.split("-")[1]) in DROPPED_WORKCHANNELS | BUILT_IN_WORKCHANNELS:
                 continue
             if cid not in seen:
                 # Infer kind from id shape: bare "SD-N" is planning, "SD-N+" is deferred.
@@ -1135,15 +1134,15 @@ def work_inventory_panel(inventory: dict | None, wiring: dict | None = None) -> 
                 "2026-08-10, when the operator reversed it -- it is not "
                 "redundant, Core Rulebook's races are .MOD patches over "
                 "core_essentials's own base definitions, not a duplicate of them. "
-                "As of SD31-ATTRIB-001 (2026-08-16) core_essentials-sourced units "
+                "As of (2026-08-16) core_essentials-sourced units "
                 "attribute to their TRUE book wherever provable one record deep; "
                 "operator ruling §16 (2026-08-19, wave 16) then ordered every "
                 "remaining residual -- content no single in-scope book could be "
                 "shown to own -- DELETED as a hallucination until it appears in "
                 "print, rather than merely flagged. The `core_essentials` row is "
-                "now 0 units, down from 1,610 (SD31-D9-DISSOLVE-001, 2026-08-16, "
+                "now 0 units, down from 1,610 (2026-08-16, "
                 "fixed the 516-unit re-attributable population OPEN-ISSUES.md row "
-                "94 had left open) then 128 (SD31-ATTRIB-001) then 0 (ruling §16, "
+                "94 had left open) then 128 then 0 (ruling §16, "
                 "wave 16 -- 12 re-attributed to their true book, 116 deleted), "
                 "which discharges decisions.md §9's condition: the label no "
                 "longer appears in `docs/work-inventory.json.books` at all. See "
@@ -1797,7 +1796,7 @@ def build_pf1e_dashboard(
         # is out of scope for this fix. `items` below is still the raw
         # corpus roster (a legitimate "what PCGen ships" display), kept for
         # that purpose only -- it no longer feeds `status`.
-        channel_launched = b["channel"] in ("SD-27", "SD-28", "SD-29", "SD-30")
+        channel_launched = b["channel"] in ("arg-pu", "ultimate", "bestiary", "adventure")
         items = _book_item_roster(b["id"], top_n=5, pi_screen=pi_screen) if channel_launched else {"equipment": [], "feats": [], "spells": []}
         if not channel_launched:
             status = "unassigned"
@@ -1981,7 +1980,7 @@ def _expand_races(races: list) -> tuple:
 
     Per-race channel assignment:
     - CRB Core 7: channel = "v0.6" (existing in-scope breadth)
-    - ARG Featured 28 + ARG Uncommon 2: channel = "SD-27" (operator-pinned)
+    - ARG Featured 28 + ARG Uncommon 2: channel = "arg-pu" (operator-pinned)
     """
     crb_races = []
     for r in races:
@@ -2051,7 +2050,7 @@ def _expand_races(races: list) -> tuple:
     # zero reads as decided rather than forgotten.
     arg_race_note = {
         "book": "advanced_race_guide",
-        "channel": "SD-27",
+        "channel": "arg-pu",
         "declared_races": 0,
         "ruling": "decisions.md §25",
         "note": (
@@ -2544,9 +2543,9 @@ def _prestige_classes(pi_screen: "_PiScreen | None" = None) -> list:
     # variants, not new base chassis, but the dashboard surfaces them as
     # prestige-class-style items so the operator sees them in the panel.
     pu_variants = [
-        ("unchained_rogue", "Unchained Rogue", "Pathfinder Unchained", "SD-27"),
-        ("unchained_monk", "Unchained Monk", "Pathfinder Unchained", "SD-27"),
-        ("unchained_summoner", "Unchained Summoner", "Pathfinder Unchained", "SD-27"),
+        ("unchained_rogue", "Unchained Rogue", "Pathfinder Unchained", "arg-pu"),
+        ("unchained_monk", "Unchained Monk", "Pathfinder Unchained", "arg-pu"),
+        ("unchained_summoner", "Unchained Summoner", "Pathfinder Unchained", "arg-pu"),
     ]
 
     # Adventurer's Guide (SD-30) prestige classes. Extracted from
@@ -2555,27 +2554,27 @@ def _prestige_classes(pi_screen: "_PiScreen | None" = None) -> list:
     ag_path = os.path.join(_PCGEN_ROOT, "adventurers_guide", "ag_classes.lst")
     ag_names = _parse_lst_first_field(ag_path, book_id="adventurers_guide", pi_screen=pi_screen)
     ag_names = [n for n in ag_names if n and n != "Wizard"]
-    ag_variants = [(n, n, "Adventurer's Guide", "SD-30") for n in ag_names]
+    ag_variants = [(n, n, "Adventurer's Guide", "adventure") for n in ag_names]
 
     # Ultimate-line prestige classes (SD-28).
     # Format: (id, name, book, channel)
     ultimate_prestige = [
-        ("arcane_archer", "Arcane Archer", "Ultimate Combat", "SD-28"),
-        ("arcane_trickster", "Arcane Trickster", "Ultimate Magic", "SD-28"),
-        ("assassin", "Assassin", "Ultimate Intrigue", "SD-28"),
-        ("dragon_fury", "Dragon Fury", "Ultimate Combat", "SD-28"),
-        ("duelist", "Duelist", "Ultimate Combat", "SD-28"),
-        ("eldritch_knight", "Eldritch Knight", "Ultimate Magic", "SD-28"),
-        ("hierophant", "Hierophant", "Ultimate Magic", "SD-28"),
-        ("horizon_walker", "Horizon Walker", "Ultimate Wilderness", "SD-28"),
-        ("loremaster", "Loremaster", "Ultimate Magic", "SD-28"),
-        ("mystic_theurge", "Mystic Theurge", "Ultimate Magic", "SD-28"),
-        ("nature_friend", "Nature Friend", "Ultimate Wilderness", "SD-28"),
-        ("rage_prophet", "Rage Prophet", "Ultimate Wilderness", "SD-28"),
-        ("stalwart_defender", "Stalwart Defender", "Ultimate Combat", "SD-28"),
-        ("trickster", "Trickster", "Ultimate Intrigue", "SD-28"),
-        ("warpriest", "Warpriest (UC)", "Ultimate Combat", "SD-28"),
-        ("winter_witch", "Winter Witch", "Ultimate Wilderness", "SD-28"),
+        ("arcane_archer", "Arcane Archer", "Ultimate Combat", "ultimate"),
+        ("arcane_trickster", "Arcane Trickster", "Ultimate Magic", "ultimate"),
+        ("assassin", "Assassin", "Ultimate Intrigue", "ultimate"),
+        ("dragon_fury", "Dragon Fury", "Ultimate Combat", "ultimate"),
+        ("duelist", "Duelist", "Ultimate Combat", "ultimate"),
+        ("eldritch_knight", "Eldritch Knight", "Ultimate Magic", "ultimate"),
+        ("hierophant", "Hierophant", "Ultimate Magic", "ultimate"),
+        ("horizon_walker", "Horizon Walker", "Ultimate Wilderness", "ultimate"),
+        ("loremaster", "Loremaster", "Ultimate Magic", "ultimate"),
+        ("mystic_theurge", "Mystic Theurge", "Ultimate Magic", "ultimate"),
+        ("nature_friend", "Nature Friend", "Ultimate Wilderness", "ultimate"),
+        ("rage_prophet", "Rage Prophet", "Ultimate Wilderness", "ultimate"),
+        ("stalwart_defender", "Stalwart Defender", "Ultimate Combat", "ultimate"),
+        ("trickster", "Trickster", "Ultimate Intrigue", "ultimate"),
+        ("warpriest", "Warpriest (UC)", "Ultimate Combat", "ultimate"),
+        ("winter_witch", "Winter Witch", "Ultimate Wilderness", "ultimate"),
     ]
 
     out = []
@@ -2614,7 +2613,7 @@ def _seed_manifests() -> dict:
 
     The producer seeds manifest ENTRY STRUCTURES only — it does not write
     items. The lead owns the v0.6_class_breadth manifest; the orchestrator
-    owns sd27_book_pre_build.
+    owns arg_pu_book_pre_build.
     """
     return {
         "v0.6_class_breadth": {
@@ -2626,37 +2625,37 @@ def _seed_manifests() -> dict:
             "stats": {"pending": 0, "in_progress": 0, "complete": 0, "blocked": 0, "failed": 0},
             "items": [],
         },
-        "sd27_book_pre_build": {
-            "manifest_id": "sd27_book_pre_build",
-            "workchannel": "SD-27",
+        "arg_pu_book_pre_build": {
+            "manifest_id": "arg_pu_book_pre_build",
+            "workchannel": "arg-pu",
             "scope": "Advanced Race Guide + Pathfinder Unchained (2 books; 4 stages per book: license prep, pre-build, verify, parity)",
             "schema_version": 2,
             "managed_by": "orchestrator",
             "stats": {"pending": 0, "in_progress": 0, "complete": 0, "blocked": 0, "failed": 0},
             "items": [],
         },
-        "sd28_book_pre_build": {
-            "manifest_id": "sd28_book_pre_build",
-            "workchannel": "SD-28",
-            "scope": "All 6 Ultimate books (Ultimate Campaign, Ultimate Combat, Ultimate Equipment, Ultimate Intrigue, Ultimate Magic, Ultimate Wilderness); operator-gated on SD-27 closing cleanly",
+        "ultimate_book_pre_build": {
+            "manifest_id": "ultimate_book_pre_build",
+            "workchannel": "ultimate",
+            "scope": "All 6 Ultimate books (Ultimate Campaign, Ultimate Combat, Ultimate Equipment, Ultimate Intrigue, Ultimate Magic, Ultimate Wilderness); operator-gated on the ARG + PU channel closing cleanly",
             "schema_version": 2,
             "managed_by": "orchestrator",
             "stats": {"pending": 0, "in_progress": 0, "complete": 0, "blocked": 0, "failed": 0},
             "items": [],
         },
-        "sd29_book_pre_build": {
-            "manifest_id": "sd29_book_pre_build",
-            "workchannel": "SD-29",
-            "scope": "Remaining 5 Bestiary books (Bestiary 2-6) + Bonus Bestiary + Monster Codex (7 books total); operator-gated on SD-28 closing cleanly",
+        "bestiary_book_pre_build": {
+            "manifest_id": "bestiary_book_pre_build",
+            "workchannel": "bestiary",
+            "scope": "Remaining 5 Bestiary books (Bestiary 2-6) + Bonus Bestiary + Monster Codex (7 books total); operator-gated on the Ultimate channel closing cleanly",
             "schema_version": 2,
             "managed_by": "orchestrator",
             "stats": {"pending": 0, "in_progress": 0, "complete": 0, "blocked": 0, "failed": 0},
             "items": [],
         },
-        "sd30_book_pre_build": {
-            "manifest_id": "sd30_book_pre_build",
-            "workchannel": "SD-30",
-            "scope": "Adventurer's Guide + Mythic Adventures + Occult Adventures + Horror Adventures (4 books total); operator-gated on SD-29 closing cleanly",
+        "adventure_book_pre_build": {
+            "manifest_id": "adventure_book_pre_build",
+            "workchannel": "adventure",
+            "scope": "Adventurer's Guide + Mythic Adventures + Occult Adventures + Horror Adventures (4 books total); operator-gated on the Bestiary channel closing cleanly",
             "schema_version": 2,
             "managed_by": "orchestrator",
             "stats": {"pending": 0, "in_progress": 0, "complete": 0, "blocked": 0, "failed": 0},
@@ -3851,7 +3850,7 @@ DONENESS_MEANING = {
         "evaluator-vs-fixture compare -- carried in the record as `status` "
         "`literal-verified`/`fixture-verified`. Ordinary `ingested-magnitude`/"
         "`grounded`/`text-complete` evidence on a `static`/`derived` unit does "
-        "NOT clear this bar and stays `held` (SD-32 decisions.md §2, operator "
+        "NOT clear this bar and stays `held` (decisions.md §2, operator "
         "directive 2026-08-13)."
     ),
     DONENESS_HELD: (
@@ -3861,7 +3860,7 @@ DONENESS_MEANING = {
         "particular unit has not yet been swept/checked and found to pass (it "
         "carries ordinary `ingested-magnitude`/`grounded`/`text-complete` "
         "evidence rather than `literal-verified`/`fixture-verified`). A unit "
-        "that HAS cleared its check reads `done`, not `held` (SD-32 "
+        "that HAS cleared its check reads `done`, not `held` ("
         "decisions.md §2, operator directive 2026-08-13). For `ambiguous` and "
         "`display` (specifically `display`+`grounded`, where a real consumer "
         "delta contradicts the no-magnitude classification) the bar is not even "
@@ -3871,8 +3870,8 @@ DONENESS_MEANING = {
         "that kind has no consumer-delta probe at all, so its bar can never "
         "be confirmed reachable by an instrument that exists. As done as the "
         "current instruments can prove, and deliberately not counted as done "
-        "(SD-29 decisions.md §46.4). `NO_GROUNDING_PROBE` is empty as of "
-        "SD30-E0-F2 (2026-08-14) -- `spell` and `companion`, the two kinds it "
+        ". `NO_GROUNDING_PROBE` is empty as of "
+        "(2026-08-14) -- `spell` and `companion`, the two kinds it "
         "used to name, both have a landed probe reaching a nonzero `grounded` "
         "count under `computed` (46 and 416 respectively, re-derived that "
         "cycle), so this clause is currently vacuous by construction, not "
@@ -3884,7 +3883,7 @@ DONENESS_MEANING = {
         "reachable with an instrument that exists. Dominated by `computed` units "
         "holding their numbers with no consumer delta yet observed. Would never "
         "be assigned to a `kind` listed in `NO_GROUNDING_PROBE` -- currently "
-        "empty (SD30-E0-F2, 2026-08-14; see that constant's declaration) -- "
+        "empty (2026-08-14, see that constant's declaration) -- "
         "since for such a kind no instrument that could reach the bar would "
         "exist at all."
     ),
@@ -4389,7 +4388,7 @@ def compute_wiring_class_summary(doc_path: str = WORK_INVENTORY_FULL_DOC,
     # "every rung renders including zero" rule GE-09 applies elsewhere).
     all_kinds_seen: set[str] = set()
     # SD-32 Epic 2 T8 (`decisions.md §11`; D13,
-    # `docs/release/SD-31-corpus-closure-grind/todo/defects.md`): the
+    # `docs/stc/stc-31-corpus-closure-grind/todo/defects.md`): the
     # `wiring_class`-vs-`status` classifier blind spot. The determinator's
     # single-row `no_magnitude_token` heuristic stamps a unit `display`
     # without ever considering that `status == "grounded"` is itself real,
@@ -5102,9 +5101,9 @@ def build_unit_shards(doc_path: str = WORK_INVENTORY_FULL_DOC,
 def main() -> int:
     import argparse
     p = argparse.ArgumentParser(description="PF1e dashboard JSON producer.")
-    p.add_argument("--status", default=os.environ.get("SWARM_STATUS", DEFAULT_STATUS))
-    p.add_argument("--risks-doc", default=os.environ.get("SWARM_RISKS_DOC", DEFAULT_RISKS_DOC))
-    p.add_argument("--report", default=os.environ.get("SWARM_REPORT", DEFAULT_REPORT))
+    p.add_argument("--status", default=os.environ.get("SWARM_STATUS"), required="SWARM_STATUS" not in os.environ)
+    p.add_argument("--risks-doc", default=os.environ.get("SWARM_RISKS_DOC"), required="SWARM_RISKS_DOC" not in os.environ)
+    p.add_argument("--report", default=os.environ.get("SWARM_REPORT"), required="SWARM_REPORT" not in os.environ)
     p.add_argument("--usage-cache", default=os.environ.get("SWARM_USAGE_CACHE", DEFAULT_USAGE_CACHE))
     p.add_argument("--out", default=os.environ.get("PF1E_JSON_OUT", DEFAULT_OUT))
     args = p.parse_args()

@@ -4,12 +4,15 @@
 #
 # Requires: bash, gh, jq, grep, awk, sed. No third-party dependencies.
 
-# Canonical repo-relative release-notes path. The PR body always records this
-# doctrine path (AV-BR-6); RELEASE_NOTES_PATH only overrides which file the
-# validator reads (used by the headless test fixtures).
-RELEASE_NOTES_REPO_PATH="docs/release/SD-16/release-notes.md"
 TRANCHE_ID="codex-tranche-2-5"
-DEFAULT_TRANCHE_MANIFEST_PATH="docs/release/SD-16/tranche-manifest.json"
+LIB_GATES_REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+
+# The current tranche's release notes, repo-relative, as the release pointer names them (never a
+# path in code). Empty when the pointer does not resolve, which fails G_NOTES_VALIDATED. The PR body
+# records the path the gate read (AV-BR-6); RELEASE_NOTES_PATH overrides it (the headless test).
+current_notes_path() {
+  python3 "$LIB_GATES_REPO_ROOT/tools/release/resolve_release_notes.py" --repo-root "$LIB_GATES_REPO_ROOT" 2>/dev/null || true
+}
 
 # Required release-notes section headers, in doctrine order.
 REQUIRED_NOTE_SECTIONS=(
@@ -119,7 +122,7 @@ is_valid_evidence() { # <url-or-path>
 emit_pr_body() { # <release-url-key> <release-url> <verification-evidence> <notes-file>
   cat << EOF
 tranche_id: ${TRANCHE_ID}
-release_notes_path: ${RELEASE_NOTES_REPO_PATH}
+release_notes_path: $4
 $1: $2
 verification_evidence: $3
 known_issues:

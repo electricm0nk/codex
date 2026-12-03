@@ -57,7 +57,7 @@
 //! and rendered as a row of empty columns. `apg::spell_list` now resolves
 //! every one against its CRB base, pinned record-by-record against the
 //! live CRB table by
-//! `tests/sd27_apg_delta_spell_rows_resolve_against_their_base.rs`.
+//! `tests/corpus_catalogs/copied_spell_rows_inherit_their_base_spell_fields.rs`.
 //!
 //! The remainder are real corpus absences, not unresolved deltas: mostly
 //! Summoner eidolon-only spells that PF1 grants automatically and so never
@@ -1083,7 +1083,7 @@ mod tests {
         assert_eq!(entries.len(), 2481, "the served row count is the registry's, unchanged by this swap");
         assert!(
             described >= 2410,
-            "the converted package served {described} of {} descriptions; the floor SD-35 \
+            "the converted package served {described} of {} descriptions; the floor \
              AT-35-E6-003 cycle 6 recorded is 2410",
             entries.len()
         );
@@ -1274,7 +1274,7 @@ mod tests {
                 .as_deref()
                 .is_some_and(|text| text.contains("breathe water")),
             // Phrased without the word this repo's wired-integration audit
-            // treats as a stub marker (tests/sd24_wired_integration_audit.rs):
+            // treats as a stub marker (tests/source_audits/shipping_source_has_no_stubs_audit.rs):
             // the assertion is that the record's shipped description arrives
             // verbatim.
             "the ARG record must carry its real corpus description verbatim"
@@ -1351,7 +1351,7 @@ mod tests {
         );
         assert!(
             description.contains("contained within you for up to caster level rounds"),
-            "SD-35 `AT-35-E6-003` cycle 6: the term is no longer DROPPED -- the converted \
+            "The term is no longer DROPPED -- the converted \
              record prints the rule's own words where the catalog screen has no character to \
              settle the number (`decisions.md §1` form 3): {description}"
         );

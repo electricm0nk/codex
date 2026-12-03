@@ -465,7 +465,7 @@ pub(super) const MONK_IMPROVED_GRAPPLE_BONUS: i16 = 2;
 /// count first rises. A face size with no count beside it is ambiguous on the
 /// sheet — `10` alone does not distinguish 1d10 from 2d10 — so this path emits
 /// both from level 1. The Core Rulebook path is deliberately left exactly as
-/// it is; `tests/sd27_unchained_monk_unarmed_strike_reaches_the_sheet.rs`'s
+/// it is; `tests/class_levels/unchained_monk_unarmed_strike_damage.rs`'s
 /// `the_core_rulebook_monk_is_byte_identical` is the guard on that.
 pub(super) fn ground_unchained_monk_unarmed_strike_damage(
     level: u8,

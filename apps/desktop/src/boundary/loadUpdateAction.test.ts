@@ -328,7 +328,7 @@ async function testNoRuntimeReturnsCheckFailed() {
   }
   assertEqual(
     result.reason,
-    'Desktop runtime boundary is unavailable, so governed SD-12 release truth cannot be proven from this context.',
+    'Desktop runtime boundary is unavailable, so governed release truth cannot be proven from this context.',
     'no runtime reason is verbatim'
   );
 }

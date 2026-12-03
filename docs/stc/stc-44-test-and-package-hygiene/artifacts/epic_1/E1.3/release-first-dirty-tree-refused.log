@@ -1,0 +1,2 @@
+verify.sh: the release check runs a commit; /home/ubuntu/workspace/repos/codex/.worktrees/stc44-speed has uncommitted changes
+release-first exit=2

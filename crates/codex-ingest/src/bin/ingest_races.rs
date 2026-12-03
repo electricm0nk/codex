@@ -1,5 +1,5 @@
 //! Race-chassis + standard-racial-trait ingestion for SD-27
-//! (`docs/release/SD-27-future-state-book-content-ingestion/decisions.md`
+//! (`docs/stc/stc-27-future-state-book-content-ingestion/decisions.md`
 //! §25, §26).
 //!
 //! Run with:

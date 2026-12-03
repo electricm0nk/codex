@@ -1,5 +1,5 @@
 """Unit tests for `scripts/token_coverage.py` -- SD-35 `AT-35-E2-004`
-(`docs/release/SD-35-corpus-sheet-completion/epic-breakdown.md`), enforcing
+(`docs/stc/stc-35-corpus-sheet-completion/epic-breakdown.md`), enforcing
 `decisions.md` §8 (every figure states its denominator) and `§9` L9 (sum the
 piles, always): the remainder is named by token type, and the token sums are
 checked.

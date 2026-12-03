@@ -67,7 +67,7 @@
 //! Alchemist-roster correction), this cycle follows the verified rulebook
 //! math rather than bending the formula to match an unverified fixture
 //! table entry; see `tests` below (`encounter_of_4_level_3_pcs_vs_4_cr_3_monsters_is_deadly_per_grounded_pf1_math`)
-//! and `docs/release/SD-22/progress.md`'s cycle log for this cycle, which
+//! and `docs/stc/stc-22/progress.md`'s cycle log for this cycle, which
 //! flags the discrepancy for criterion 20's dedicated deterministic-test
 //! cycle to reconcile (recompute against a second independent source, or
 //! correct `corpus-source-inventory.md` §4.1's case-2 entry).
@@ -98,7 +98,7 @@ impl CharacterSnapshot {
 /// `corpus-source-inventory.md` §3.1: AC, HP, saves, attacks, etc.) is a
 /// distinct, not-yet-landed type — Epic 5 is still blocked on its own
 /// parser gap (`b1_races.lst`'s unprefixed bare-row records; see
-/// `docs/release/SD-22/progress.md`'s `## Open blockers`). This module does
+/// `docs/stc/stc-22/progress.md`'s `## Open blockers`). This module does
 /// not depend on that unshipped type; a later cycle (criterion 21, the
 /// happy-path integration test) is where the two get reconciled once Epic 5
 /// lands.

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The token-coverage ledger -- SD-35 `AT-35-E2-004`
-(`docs/release/SD-35-corpus-sheet-completion/epic-breakdown.md`), enforcing
+(`docs/stc/stc-35-corpus-sheet-completion/epic-breakdown.md`), enforcing
 `decisions.md` §8 (every figure states its denominator) and `§9` L9 (sum the
 piles, always). From this cycle on the remainder is named by token type.
 
@@ -45,7 +45,7 @@ nothing here special-cases an empty refusal set.
 
 What it writes
 --------------
-    docs/release/SD-35-corpus-sheet-completion/artifacts/epic-2-sheet-rule/token-coverage.json
+    docs/stc/stc-35-corpus-sheet-completion/artifacts/epic-2-sheet-rule/token-coverage.json
 
 re-derived whole, byte-identical for identical inputs (no timestamp, no HEAD
 sha). Per token type: `carrying` (all statuses) / `carrying_non_done`,
@@ -125,9 +125,9 @@ import completion_atlas as _atlas  # noqa: E402  (the partition is the atlas's, 
 
 INVENTORY_PATH = os.path.join(REPO_ROOT, "docs", "work-inventory.json")
 PACKAGE_DIR = os.path.join(REPO_ROOT, "data", "sheet_rules")
-BUNDLE_DIR = os.path.join(REPO_ROOT, "docs", "release", "SD-35-corpus-sheet-completion")
-TABLE_PATH = os.path.join(BUNDLE_DIR, "artifacts", "epic-2-sheet-rule", "token-mapping", "mapping-table.v1.json")
-OUT_PATH = os.path.join(BUNDLE_DIR, "artifacts", "epic-2-sheet-rule", "token-coverage.json")
+TOKEN_MAPPING_DIR = os.path.join(REPO_ROOT, "data", "token_mapping")
+TABLE_PATH = os.path.join(TOKEN_MAPPING_DIR, "mapping-table.v1.json")
+OUT_PATH = os.path.join(TOKEN_MAPPING_DIR, "token-coverage.json")
 
 TOKEN_LESS = "token-less"
 SCHEMA = "token-coverage.v1"
@@ -411,8 +411,7 @@ def derive(inventory, census, refused, report, table, package_dir=None):
     return ledger, check
 
 
-SF_CENSUS_PATH = os.path.join(REPO_ROOT, "docs", "release", "SD-37-starfinder-1e", "artifacts", "epic_3",
-                              "formula-system", "sf-formula-census.json")
+SF_CENSUS_PATH = os.path.join(REPO_ROOT, "tests", "fixtures", "starfinder", "formula-census.json")
 SF_TOKEN_HEADS = ("MODIFY:", "MODIFYOTHER:")
 SF_OUTSIDE_REASON = ("not in a registered book: its file is outside every .pcc in "
                      "system_books::BOOK_PCCS (the licence exclusions, EXCLUDED_BOOK_PCCS)")
@@ -520,7 +519,7 @@ def main(argv=None):
     parser.add_argument("--package", default=PACKAGE_DIR)
     parser.add_argument("--table", default=TABLE_PATH)
     parser.add_argument("--out", default=OUT_PATH)
-    parser.add_argument("--sf-formula", action="store_true", help="the Starfinder formula-system ledger (SD-37 E3.2)")
+    parser.add_argument("--sf-formula", action="store_true", help="the Starfinder formula-system ledger")
     parser.add_argument("--sf-census", default=SF_CENSUS_PATH)
     parser.add_argument("--sf-root", default=None, help="PCGen data/ root (default $PCGEN_CORPUS_ROOT, else $PCGEN_REPO_DIR/data)")
     args = parser.parse_args(argv)

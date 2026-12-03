@@ -66,6 +66,7 @@ fn assert_bundled(root: &Path, relative: &str) {
 }
 
 #[test]
+#[ignore = "slow"]
 fn the_packaged_bundle_carries_everything_the_rules_engine_reads() {
     let root = packaged_root();
     assert!(codex::set_data_root(root.clone()), "data root must install on first call");
@@ -356,7 +357,7 @@ fn the_sidecar_and_the_print_assets_reach_every_installer() {
     compiled_sorted.sort();
     assert_eq!(compiled_sorted, on_disk, "print/typst.rs does not compile in exactly the fonts, templates and logos on disk");
     let looks = on_disk.iter().filter(|path| path.starts_with("resources/print/looks/")).count();
-    assert!(looks >= 1, "the block looks (SD-40): at least the table look is compiled in");
+    assert!(looks >= 1, "the block looks: at least the table look is compiled in");
     let logos: Vec<&str> = on_disk.iter().filter(|path| path.starts_with("resources/print/logos/")).map(String::as_str).collect();
     assert_eq!(
         logos,

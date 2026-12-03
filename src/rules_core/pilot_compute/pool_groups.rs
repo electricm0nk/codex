@@ -21,7 +21,7 @@ mod orphan_feat_producer_consumer_tests {
     );
 
     const WIZARD_LEVEL_1_FIXTURE: &str = include_str!(
-        "../../../tests/fixtures/rules_core/pf1_human_wizard_level1_sd13_deterministic_input.txt"
+        "../../../tests/fixtures/rules_core/pf1_human_wizard_level1_deterministic_input.txt"
     );
 
     fn fighter() -> CharacterInput {

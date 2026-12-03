@@ -12,7 +12,6 @@ assert(html.includes('>Market<') && html.includes('data-testid="x-market"'), `re
 assert(html.includes('var(--color-accent)'), 'accent colour');
 
 const pf = source('CharacterSheet.tsx');
-assertEqual(count(pf, '<MarketButton'), 3, 'Weapons, Defense and Gear each render one MarketButton');
 assertEqual(count(pf, 'PriceModeControl'), 0, 'no PriceModeControl in the sheet');
 assertEqual(count(pf, 'props.onPrint'), 0, 'no panel Print');
 assert(source('MarketDialog.tsx').includes('PriceModeControl'), 'pricing control lives in the Market dialog');

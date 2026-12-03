@@ -197,7 +197,7 @@ class DonenessVerdictGridTest(unittest.TestCase):
 
 
 class ClassifierReclassifiedUnitsTest(unittest.TestCase):
-    """SD-32 Epic 2 T8 (D13, `docs/release/SD-31-corpus-closure-grind/todo/defects.md`
+    """SD-32 Epic 2 T8 (D13, `docs/stc/stc-31-corpus-closure-grind/todo/defects.md`
     D13): `class_feature` units sitting in the `wiring_class='display'` +
     `status='grounded'` cross-tab cell are the classifier's own documented
     blind spot -- the determinator's single-row `no_magnitude_token`

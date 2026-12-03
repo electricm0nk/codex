@@ -1,5 +1,5 @@
 //! `StarfinderAdapter` — the Starfinder 1e `RuleSystemAdapter` (SD-37 E4.6,
-//! `docs/release/SD-37-starfinder-1e/epic-breakdown.md` Epic E4).
+//! `docs/stc/stc-37-starfinder-1e/epic-breakdown.md` Epic E4).
 //!
 //! # The id
 //!
@@ -1045,10 +1045,10 @@ pub(crate) mod tests {
 
     /// The SRD hand-value files the seed fixtures read (E0.4, E4.2, E4.4, E4.5).
     const HAND_VALUE_FILES: [&str; 4] = [
-        "docs/release/SD-37-starfinder-1e/artifacts/epic_0/seed-hand-values.md",
-        "docs/release/SD-37-starfinder-1e/artifacts/epic_4/E4.2-initiative-hand-values.md",
-        "docs/release/SD-37-starfinder-1e/artifacts/epic_4/E4.4-spell-dc-hand-values.md",
-        "docs/release/SD-37-starfinder-1e/artifacts/epic_4/E4.5-loadout-hand-values.md",
+        "tests/fixtures/starfinder/seed-hand-values.md",
+        "tests/fixtures/starfinder/initiative-hand-values.md",
+        "tests/fixtures/starfinder/spell-dc-hand-values.md",
+        "tests/fixtures/starfinder/loadout-hand-values.md",
     ];
 
     fn repo_root() -> PathBuf {

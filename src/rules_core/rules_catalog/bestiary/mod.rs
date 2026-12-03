@@ -174,15 +174,15 @@ mod tests {
     /// catalog.
     #[test]
     fn no_creature_is_served_by_both_bestiary_1_tables() {
-        let sd22: Vec<String> = beastiary1::MonsterId::ALL
+        let other_table: Vec<String> = beastiary1::MonsterId::ALL
             .iter()
             .filter_map(|&id| beastiary1::monster_resolve(id, RuleSetId::Bestiary1))
             .map(|block| block.name)
             .collect();
-        assert_eq!(sd22.len(), 46, "the other table's roster is 46 stat blocks");
+        assert_eq!(other_table.len(), 46, "the other table's roster is 46 stat blocks");
         for block in monsters() {
             assert!(
-                !sd22.iter().any(|name| name == block.name),
+                !other_table.iter().any(|name| name == block.name),
                 "{} is served by rules_catalog::beastiary1 as well as by this chassis",
                 block.key
             );

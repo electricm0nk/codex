@@ -303,7 +303,7 @@ flowchart TD
     UI -.campaign screens (campaign_folder.rs).-> CAMP
 
     subgraph side["other side surfaces, not on the hot compute path"]
-        COMP["composed_input.rs: compose() -> ComposedCharacterInput\n(no production caller; exercised by its own tests\nand codex-ingest's sd18_preloop_consumer_compose.rs)"]
+        COMP["composed_input.rs: compose() -> ComposedCharacterInput\n(no production caller; exercised by its own tests\nand codex-ingest's corpus_compose_to_pilot_compute.rs)"]
         HB["homebrew_authoring/: PackageStore, PreviewBridge"]
         OV["codex-ingest crate's oracle_validation/:\nGoldenCaseFixture, SelectedParityDimensions,\ncomparator/normalization/parity_report/pcgen_runner"]
     end
@@ -315,7 +315,7 @@ production path, inside `pilot_compute_corpus.rs::compute_pilot_with_corpus`
 (called directly by `apps/desktop/src-tauri/src/character_hub.rs`).
 `composed_input.rs::compose` joins the same two inputs into a
 `ComposedCharacterInput`, but it has no production caller — it is exercised
-only by its own tests and `crates/codex-ingest/tests/sd18_preloop_consumer_compose.rs`,
+only by its own tests and `crates/codex-ingest/tests/corpus_compose_to_pilot_compute.rs`,
 which is why it is drawn as a side surface. See [rules-engine.md](./rules-engine.md)
 §"The compute spine, end to end" for the full layer breakdown this diagram
 compresses. `homebrew_authoring/` and `oracle_validation/` are also side
@@ -377,11 +377,11 @@ not structure, and are not listed below):
 | `data/` | Committed data: `data/rules_tables/<table id>.json` (the Pathfinder rules-table package, 281 files; normalised by `rules_tables_package`), `data/starfinder-1e/sheet_rules/` and `data/starfinder-1e/corpus/` (the Starfinder 1e converted package, generated), `data/cyberpunk-red/corpus/` (the Cyberpunk RED hand-transcribed corpus: `MANIFEST.json`, `LICENSE.json` and one `<kind>.json` per record kind; not generated), `data/corpus/<book>/**/*.json` (the JSON corpus cache, one dir per book, each carrying a `_settled/<kind>.json` pre-resolved bundle where applicable), `data/sheet_rules/<book>/<kind>/<key>.json` (the SD-35 sheet-rule schema, plus `_vars/`, `_defects/`, `_report.json`), `data/stubs/<book>.json` (future-state placeholders for out-of-scope books), `data/class_feature_grants/`, `data/converted/`. Converter and corpus-cache output is never hand-edited | [rules-data-tables.md](./rules-data-tables.md), [corpus-ingest.md](./corpus-ingest.md), [status.md](./status.md) |
 | `tests/` | Root-crate integration suite: one behavior per file, named by originating slice (`sd*`, `ge*`, `pcc_*`, `golden_case_*`); `tests/fixtures/`, `tests/support/` | [testing.md](./testing.md) |
 | `schemas/` | `schemas/update/` (JSON Schemas for the update manifest and channel index the release pipeline validates against), `schemas/rules/` (`sheet_rule.schema.json`, `var_table.schema.json`, `rules_tables.schema.json`, generated and checked by the `rules-schema-check` stage) | [release-pipeline.md](./release-pipeline.md), [rules-data-tables.md](./rules-data-tables.md) |
-| `scripts/` | Everything that is not a Cargo target or an npm script: `verify.sh` (the verification gate), `denominator_gate.py`/`pcgen_residue_gate.py`/`token_coverage.py` (the standing gates), `release/`, `tranche/`, one-shot per-bundle census/ingest/classify scripts (most are named after the bundle that wrote them and are historical, not living infrastructure) | [testing.md](./testing.md), [release-pipeline.md](./release-pipeline.md) |
+| `scripts/` | Everything that is not a Cargo target or an npm script: `verify.sh` (the verification gate), `package_name_guard.py`/`test_inventory.py`/`pcgen_residue_gate.py`/`token_coverage.py` (the standing gates), `release/`, `tranche/`, one-shot per-bundle census/ingest/classify scripts (most are named after the bundle that wrote them and are historical, not living infrastructure) | [testing.md](./testing.md), [release-pipeline.md](./release-pipeline.md) |
 | `tools/` | `ci/` (branch-promotion guard + its test), `release/` (legacy manifest validators consumed by CI) | [release-pipeline.md](./release-pipeline.md) |
 | `.github/workflows/` | CI: publish, branch-promotion guards, promotion-evidence gate, release-manifest check | [release-pipeline.md](./release-pipeline.md) |
 | `docs/architecture/` | This living-documentation set — current-state system truth | this doc set |
-| `docs/release/<bundle>/` | Per-bundle planning/execution package (scope, decisions, epic breakdown, receipts, retro) — historical/in-flight narrative, not architecture | outside this doc set (see [README.md](./README.md)) |
+| `docs/stc/<bundle>/` | Per-bundle planning/execution package (scope, decisions, epic breakdown, receipts, retro) — historical/in-flight narrative, not architecture | outside this doc set (see [README.md](./README.md)) |
 | `docs/governance/` | Standing doctrine: no-stub-mvp, blocker-closure, licensing/PI rules | referenced throughout this doc set |
 | `docs/retro/` | The append-only retrospective event log (`scripts/retro.py`) and per-bundle retrospective write-ups | [testing.md](./testing.md), [getting-started.md](./getting-started.md) |
 | `artifacts/` | A small number of legacy oracle-parity reports and cost notes, kept for citation, not a living directory anything writes to routinely | [homebrew-and-oracle.md](./homebrew-and-oracle.md) |

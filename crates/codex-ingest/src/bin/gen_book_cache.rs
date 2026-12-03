@@ -1,5 +1,5 @@
 //! SD-27 Cycle E2.1/E2.2 -- the shared per-book codegen tool
-//! `docs/release/SD-27-future-state-book-content-ingestion/
+//! `docs/stc/stc-27-future-state-book-content-ingestion/
 //! technical-design.md §2.2`/§3 names: it reads an already-completed
 //! `rules_catalog::<book>/` module's compiled state and serializes it to
 //! `data/corpus/<book>/{content_kind}/<id>.json` as Shape B v1
@@ -443,7 +443,7 @@ fn arg_find_citation_line_with_identity(index: &ArgLineIndex<'_>, wanted_key: &s
 /// count) -- correct only when this generator is the sole writer into the
 /// book directory. `ingest_pu_classes.rs` and `ingest_race_traits.rs`
 /// also write real, licence-classified records into the same directories
-/// and never touch `LICENSE.json` (`tests/sd27_book_license_record_counts.rs`'s
+/// and never touch `LICENSE.json` (`tests/corpus_catalogs/corpus_license_counts_match_records_on_disk.rs`'s
 /// own module doc comment documents this as a known, previously-reported
 /// gap). The combined counts that used to be correct on disk (PU 127, ARG
 /// 635) were a ONE-OFF MANUAL edit (`b4504c49`), not a mechanism -- so the
@@ -461,7 +461,7 @@ fn count_on_disk_records(book_dir: &Path) -> usize {
             // `_parity/` (and any similarly `_`-prefixed directory, matching
             // this corpus's existing `_pfs`-style convention for
             // non-content storage) holds test fixtures, not licensed
-            // content records -- `tests/sd27_book_license_record_counts.rs`
+            // content records -- `tests/corpus_catalogs/corpus_license_counts_match_records_on_disk.rs`
             // counts only equipment/feat/race_trait/spell.
             if path.is_dir() {
                 let is_internal = path.file_name().and_then(|f| f.to_str()).is_some_and(|n| n.starts_with('_'));
@@ -744,7 +744,7 @@ fn gen_pathfinder_unchained() {
     // flat-only guard could not see them there, so the very next regen in
     // that same cycle silently re-wrote all 4 back into the flat directory,
     // producing a genuine duplicate corpus key per record
-    // (`sd27_equipment_modifier_price_matches_corpus_cost_token.rs`).
+    // (`equipment_modifier_price_comes_from_its_corpus_cost.rs`).
     // `existing_equipment_record_path` checks BOTH layouts so a regen
     // recognizes an already-relocated record instead of recreating a flat
     // duplicate beside it.
@@ -832,7 +832,7 @@ fn gen_pathfinder_unchained() {
         );
     }
 
-    println!("SD-27 E2.2 pathfinder_unchained cache generation report");
+    println!("pathfinder_unchained cache generation report");
     println!(
         "  feats written: {feat_written} / {}",
         pathfinder_unchained::feat_tables::feat_tables().len()
@@ -851,7 +851,7 @@ fn gen_pathfinder_unchained() {
     // ---- LICENSE.json ----
     // Computed once, referenced by both `records_processed` and the note's
     // own prose, so the two can never state two different numbers (exactly
-    // the self-contradiction `tests/sd27_book_license_record_counts.rs`'s
+    // the self-contradiction `tests/corpus_catalogs/corpus_license_counts_match_records_on_disk.rs`'s
     // `the_screening_note_quotes_the_same_count_the_field_states` checks for).
     let records_processed = count_on_disk_records(&out_root);
     let records_redacted = count_on_disk_redactions(&out_root);
@@ -875,7 +875,6 @@ fn gen_pathfinder_unchained() {
         ),
         "redistribution_posture": "ogl-notice-attached",
         "classified_at": ingested_at,
-        "classified_by_cycle": "E2.2",
         "records_processed": records_processed,
         "records_redacted": records_redacted,
         "operator_sign_off": {
@@ -1258,7 +1257,6 @@ fn gen_advanced_race_guide() {
         ),
         "redistribution_posture": "ogl-notice-attached",
         "classified_at": ingested_at,
-        "classified_by_cycle": "E2.1",
         "records_processed": records_processed,
         "records_redacted": records_redacted,
         "operator_sign_off": {
@@ -1271,7 +1269,7 @@ fn gen_advanced_race_guide() {
     fs::write(&license_path, serde_json::to_string_pretty(&license_json).unwrap() + "\n")
         .unwrap_or_else(|e| panic!("failed to write {license_path:?}: {e}"));
 
-    println!("SD-27 E2.1 advanced_race_guide cache generation report");
+    println!("advanced_race_guide cache generation report");
     println!("  spells written: {spell_written} / {}", advanced_race_guide::spell_list::SPELL_LIST.len());
     if !spell_unattributed.is_empty() {
         println!("  spells UNATTRIBUTED: {spell_unattributed:?}");
@@ -1700,13 +1698,12 @@ fn gen_monster_book(spec: &MonsterBookSpec) {
         .and_then(|v| v.as_str())
         .map(str::to_owned);
     let this_pass = format!(
-        "PASS -- {} (monster lane), {ingested_at}: every field of the {} records this run wrote ({monster_written} monsters + {ability_written} monster abilities) was screened against the bounded, documented term list in docs/governance/ogl-pi-blacklist.md, zero hits. A hit is a hard stop in this generator, not a warning. records_processed is {records_processed}: the real on-disk count for this book across every kind any lane has ingested, which for a book ingested by more than one lane is larger than this run's own output. This is NOT an exhaustive human legal review; it is a bounded substring scan and does not prove the absence of PI beyond what that scan can see.",
-        spec.classified_by_cycle,
+        "PASS -- (monster lane), {ingested_at}: every field of the {} records this run wrote ({monster_written} monsters + {ability_written} monster abilities) was screened against the bounded, documented term list in docs/governance/ogl-pi-blacklist.md, zero hits. A hit is a hard stop in this generator, not a warning. records_processed is {records_processed}: the real on-disk count for this book across every kind any lane has ingested, which for a book ingested by more than one lane is larger than this run's own output. This is NOT an exhaustive human legal review; it is a bounded substring scan and does not prove the absence of PI beyond what that scan can see.",
         monster_written + ability_written
     );
     let screening_method_note = compose_screening_note(
         prior_note,
-        &format!("PASS -- {} (monster lane)", spec.classified_by_cycle),
+        "PASS -- (monster lane)",
         this_pass,
     );
     let license_json = serde_json::json!({
@@ -1726,7 +1723,6 @@ fn gen_monster_book(spec: &MonsterBookSpec) {
         "screening_method_note": screening_method_note,
         "redistribution_posture": "ogl-notice-attached",
         "classified_at": ingested_at,
-        "classified_by_cycle": spec.classified_by_cycle,
         "records_processed": records_processed,
         "records_redacted": records_redacted,
         "operator_sign_off": {
@@ -2034,8 +2030,7 @@ fn gen_companion_book(spec: &CompanionBookSpec) {
         .and_then(|v| v.as_str())
         .map(str::to_owned);
     let this_pass = format!(
-        "PASS -- {} (companion lane), {ingested_at}: every field of the {} records this run wrote ({creature_written} companion creatures + {ability_written} companion abilities) was screened against the bounded, documented term list in docs/governance/ogl-pi-blacklist.md, zero hits. A hit is a hard stop in this generator, not a warning. records_processed is {records_processed}: the real on-disk count for this book across every kind any lane has ingested, which for a book ingested by more than one lane is larger than this run's own output. This is NOT an exhaustive human legal review; it is a bounded substring scan and does not prove the absence of PI beyond what that scan can see.",
-        spec.classified_by_cycle,
+        "PASS -- (companion lane), {ingested_at}: every field of the {} records this run wrote ({creature_written} companion creatures + {ability_written} companion abilities) was screened against the bounded, documented term list in docs/governance/ogl-pi-blacklist.md, zero hits. A hit is a hard stop in this generator, not a warning. records_processed is {records_processed}: the real on-disk count for this book across every kind any lane has ingested, which for a book ingested by more than one lane is larger than this run's own output. This is NOT an exhaustive human legal review; it is a bounded substring scan and does not prove the absence of PI beyond what that scan can see.",
         creature_written + ability_written
     );
     // Idempotent and append-only; see `compose_screening_note`, which this lane
@@ -2043,7 +2038,7 @@ fn gen_companion_book(spec: &CompanionBookSpec) {
     // needed the identical logic.
     let screening_method_note = compose_screening_note(
         prior_note,
-        &format!("PASS -- {} (companion lane)", spec.classified_by_cycle),
+        "PASS -- (companion lane)",
         this_pass,
     );
     let license_json = serde_json::json!({
@@ -2063,7 +2058,6 @@ fn gen_companion_book(spec: &CompanionBookSpec) {
         "screening_method_note": screening_method_note,
         "redistribution_posture": "ogl-notice-attached",
         "classified_at": ingested_at,
-        "classified_by_cycle": spec.classified_by_cycle,
         "records_processed": records_processed,
         "records_redacted": records_redacted,
         "operator_sign_off": {
@@ -2097,7 +2091,6 @@ struct CompanionBookSpec {
     abilities_lsts: &'static [&'static str],
     open_game_content: &'static str,
     product_identity_source: &'static str,
-    classified_by_cycle: &'static str,
 }
 
 const COMPANION_BOOK_SPECS: &[CompanionBookSpec] = &[
@@ -2108,7 +2101,6 @@ const COMPANION_BOOK_SPECS: &[CompanionBookSpec] = &[
         abilities_lsts: &["isc_abilities_companion.lst"],
         open_game_content: "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's own inner_sea_combat.pcc carries a live COPYRIGHT block plus a real OGL.txt",
         product_identity_source: "Paizo Pathfinder Campaign Setting: Inner Sea Combat, OGL §15 Product Identity section",
-        classified_by_cycle: "SD29-E7-F1-002",
     },
     CompanionBookSpec {
         corpus_book: "monster_codex",
@@ -2117,7 +2109,6 @@ const COMPANION_BOOK_SPECS: &[CompanionBookSpec] = &[
         abilities_lsts: &["mc_abilities_companion.lst"],
         open_game_content: "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's own _monster_codex.pcc carries a live COPYRIGHT block plus a real OGL.txt",
         product_identity_source: "Paizo Pathfinder Roleplaying Game: Monster Codex, OGL §15 Product Identity section",
-        classified_by_cycle: "SD29-E7-F1-002",
     },
     CompanionBookSpec {
         corpus_book: "inner_sea_intrigue",
@@ -2126,7 +2117,6 @@ const COMPANION_BOOK_SPECS: &[CompanionBookSpec] = &[
         abilities_lsts: &["isi_abilities_race_companion.lst"],
         open_game_content: "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's own inner_sea_intrigue.pcc carries a live COPYRIGHT block plus a real OGL.txt",
         product_identity_source: "Paizo Pathfinder Campaign Setting: Inner Sea Intrigue, OGL §15 Product Identity section",
-        classified_by_cycle: "SD29-E7-F1-002",
     },
     CompanionBookSpec {
         corpus_book: "horror_adventures",
@@ -2135,7 +2125,6 @@ const COMPANION_BOOK_SPECS: &[CompanionBookSpec] = &[
         abilities_lsts: &["ha_abilities_companion.lst"],
         open_game_content: "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's own horror_adventures.pcc carries a live COPYRIGHT block plus a real OGL.txt",
         product_identity_source: "Paizo Pathfinder Roleplaying Game: Horror Adventures, OGL §15 Product Identity section",
-        classified_by_cycle: "SD29-E7-F1-002",
     },
     // SD-29 Epic 7 round 2 (`SD29-E7-F2-003`). Bestiary 5 and Bestiary 6 carry
     // ZERO monsters -- B5's pcc `CAMPAIGN` line says "Only Player Options
@@ -2161,7 +2150,6 @@ const COMPANION_BOOK_SPECS: &[CompanionBookSpec] = &[
         abilities_lsts: &["b5_abilities_companion.lst"],
         open_game_content: "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's own _bestiary_5.pcc carries a live COPYRIGHT block plus a real OGL.txt",
         product_identity_source: "Paizo Pathfinder Roleplaying Game: Bestiary 5, OGL §15 Product Identity section",
-        classified_by_cycle: "SD29-E7-F2-003",
     },
     CompanionBookSpec {
         corpus_book: "bestiary_6",
@@ -2170,7 +2158,6 @@ const COMPANION_BOOK_SPECS: &[CompanionBookSpec] = &[
         abilities_lsts: &["b6_abilities_companion.lst"],
         open_game_content: "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's own _bestiary_6.pcc carries a live COPYRIGHT block plus a real OGL.txt",
         product_identity_source: "Paizo Pathfinder Roleplaying Game: Bestiary 6, OGL §15 Product Identity section",
-        classified_by_cycle: "SD29-E7-F2-003",
     },
     // The lane's first FAMILIAR book: `*_races_familiar.lst` rather than
     // `*_races_companion.lst`, which is why the spec names the files rather
@@ -2182,7 +2169,6 @@ const COMPANION_BOOK_SPECS: &[CompanionBookSpec] = &[
         abilities_lsts: &["b2_abilities_familiar_race.lst"],
         open_game_content: "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's own bestiary_2.pcc carries a live COPYRIGHT block plus a real OGL.txt",
         product_identity_source: "Paizo Pathfinder Roleplaying Game: Bestiary 2, OGL §15 Product Identity section",
-        classified_by_cycle: "SD29-E7-F2-003",
     },
     // SD-29 Epic 7 round 3 (`SD29-E7-F2-004`). Bestiary 1. `corpus_book` is
     // `beastiary` because it names the `data/corpus/` directory this generator
@@ -2212,7 +2198,6 @@ const COMPANION_BOOK_SPECS: &[CompanionBookSpec] = &[
         ],
         open_game_content: "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's own bestiary.pcc carries a live COPYRIGHT block plus a real OGL.txt",
         product_identity_source: "Paizo Pathfinder Roleplaying Game: Bestiary, OGL §15 Product Identity section",
-        classified_by_cycle: "SD29-E7-F2-004",
     },
     // SD-29 Epic 7 round 4 (`SD29-E7-F2-005`). Bestiary 3, and the FIRST book
     // with two files per shape -- which is what widened both fields from a
@@ -2230,7 +2215,6 @@ const COMPANION_BOOK_SPECS: &[CompanionBookSpec] = &[
         abilities_lsts: &["b3_abilities_companion.lst", "b3_abilities_familiar.lst"],
         open_game_content: "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's own bestiary_3.pcc carries a live COPYRIGHT block plus a real OGL.txt",
         product_identity_source: "Paizo Pathfinder Roleplaying Game: Bestiary 3, OGL §15 Product Identity section",
-        classified_by_cycle: "SD29-E7-F2-005",
     },
     // SD-29 Epic 7 round 5 (`SD29-E7-F2-006`). Bestiary 4, and the first book
     // with THREE ability-shape files: `b4_abilities_race_ce_companion.lst` sits
@@ -2248,7 +2232,6 @@ const COMPANION_BOOK_SPECS: &[CompanionBookSpec] = &[
         abilities_lsts: &["b4_abilities_companion.lst", "b4_abilities_race_ce_companion.lst"],
         open_game_content: "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's own _bestiary_4.pcc carries a live COPYRIGHT block plus a real OGL.txt",
         product_identity_source: "Paizo Pathfinder Roleplaying Game: Bestiary 4, OGL §15 Product Identity section",
-        classified_by_cycle: "SD29-E7-F2-006",
     },
     // SD-29 Epic 7 round 6 (`SD29-E7-F2-007`). Ultimate Wilderness, the largest
     // companion block in the corpus — 169 creature rows, more than every
@@ -2269,7 +2252,6 @@ const COMPANION_BOOK_SPECS: &[CompanionBookSpec] = &[
         abilities_lsts: &["uw_abilities_companion.lst"],
         open_game_content: "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's own _ultimate_wilderness.pcc carries a live COPYRIGHT block plus a real OGL.txt",
         product_identity_source: "Paizo Pathfinder Roleplaying Game: Ultimate Wilderness, OGL §15 Product Identity section",
-        classified_by_cycle: "SD29-E7-F2-007",
     },
     // SD-29 Epic 7 round 8. Core Rulebook.
     //
@@ -2292,7 +2274,6 @@ const COMPANION_BOOK_SPECS: &[CompanionBookSpec] = &[
         abilities_lsts: &["cr_abilities_companion.lst"],
         open_game_content: "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's own core_rulebook.pcc carries a live COPYRIGHT block plus a real OGL.txt",
         product_identity_source: "Paizo Pathfinder Roleplaying Game Core Rulebook, OGL §15 Product Identity section",
-        classified_by_cycle: "SD29-E7-F2-009",
     },
     // SD-29 Epic 7 round 9 (`SD29-E7-F2-010`) — the lane's final pass, four
     // books at once.
@@ -2322,7 +2303,6 @@ const COMPANION_BOOK_SPECS: &[CompanionBookSpec] = &[
         ],
         open_game_content: "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's own ultimate_magic.pcc carries a live COPYRIGHT block plus a real OGL.txt",
         product_identity_source: "Paizo Pathfinder Roleplaying Game Ultimate Magic, OGL §15 Product Identity section",
-        classified_by_cycle: "SD29-E7-F2-010",
     },
     CompanionBookSpec {
         corpus_book: "advanced_race_guide",
@@ -2331,7 +2311,6 @@ const COMPANION_BOOK_SPECS: &[CompanionBookSpec] = &[
         abilities_lsts: &["arg_abilities_companion.lst"],
         open_game_content: "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's own advanced_race_guide.pcc carries a live COPYRIGHT block plus a real OGL.txt",
         product_identity_source: "Paizo Pathfinder Roleplaying Game Advanced Race Guide, OGL §15 Product Identity section",
-        classified_by_cycle: "SD29-E7-F2-010",
     },
     // `ce_races_familiar_apg.lst` declares `SOURCELONG:Advanced Player's Guide`
     // for the block its 8 transcribed rows sit in (`SD31-CE-COMPANION-001`).
@@ -2345,7 +2324,6 @@ const COMPANION_BOOK_SPECS: &[CompanionBookSpec] = &[
         abilities_lsts: &["apg_abilities_companion.lst"],
         open_game_content: "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's own advanced_players_guide.pcc carries a live COPYRIGHT block plus a real OGL.txt",
         product_identity_source: "Paizo Pathfinder Roleplaying Game Advanced Player's Guide, OGL §15 Product Identity section",
-        classified_by_cycle: "SD29-E7-F2-010",
     },
     // The only one of the four under `campaign_setting/` rather than
     // `roleplaying_game/`, and the only registered book whose companion and
@@ -2357,7 +2335,6 @@ const COMPANION_BOOK_SPECS: &[CompanionBookSpec] = &[
         abilities_lsts: &["botd1_abilities_companion.lst"],
         open_game_content: "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's own book_of_the_damned_volume_1.pcc carries a live COPYRIGHT block plus a real OGL.txt",
         product_identity_source: "Paizo Pathfinder Campaign Setting: Book of the Damned, Volume 1 — Princes of Darkness, OGL §15 Product Identity section",
-        classified_by_cycle: "SD29-E7-F2-010",
     },
 ];
 
@@ -2423,7 +2400,6 @@ struct MonsterBookSpec {
     abilities_lsts: &'static [&'static str],
     open_game_content: &'static str,
     product_identity_source: &'static str,
-    classified_by_cycle: &'static str,
 }
 
 const MONSTER_BOOK_SPECS: &[MonsterBookSpec] = &[
@@ -2434,7 +2410,6 @@ const MONSTER_BOOK_SPECS: &[MonsterBookSpec] = &[
         abilities_lsts: &["bb_abilities_race.lst"],
         open_game_content: "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's own bonus_bestiary.pcc declares ISOGL:YES and carries a live COPYRIGHT block plus a real OGL.txt",
         product_identity_source: "Paizo Pathfinder Roleplaying Game: Bonus Bestiary, OGL §15 Product Identity section",
-        classified_by_cycle: "SD29-E5-F1-001",
     },
     MonsterBookSpec {
         corpus_book: "monster_codex",
@@ -2443,7 +2418,6 @@ const MONSTER_BOOK_SPECS: &[MonsterBookSpec] = &[
         abilities_lsts: &["mc_abilities_race.lst"],
         open_game_content: "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's own _monster_codex.pcc carries a live COPYRIGHT block plus a real OGL.txt",
         product_identity_source: "Paizo Pathfinder Roleplaying Game: Monster Codex, OGL §15 Product Identity section",
-        classified_by_cycle: "SD29-E5-F2-002",
     },
     MonsterBookSpec {
         corpus_book: "book_of_the_damned_volume_1",
@@ -2452,7 +2426,6 @@ const MONSTER_BOOK_SPECS: &[MonsterBookSpec] = &[
         abilities_lsts: &["botd1_abilities_race.lst"],
         open_game_content: "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's own book_of_the_damned_volume_1.pcc declares ISOGL:YES and carries a live COPYRIGHT block plus a real OGL.txt",
         product_identity_source: "Paizo Pathfinder Campaign Setting: Princes of Darkness, Book of the Damned Volume 1, OGL §15 Product Identity section",
-        classified_by_cycle: "SD29-E5-F2-003",
     },
     MonsterBookSpec {
         corpus_book: "book_of_the_damned_volume_2",
@@ -2461,7 +2434,6 @@ const MONSTER_BOOK_SPECS: &[MonsterBookSpec] = &[
         abilities_lsts: &["botd2_abilities_race.lst"],
         open_game_content: "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's own _book_of_the_damned_volume_2.pcc declares ISOGL:YES and carries a live COPYRIGHT block plus a real OGL.txt",
         product_identity_source: "Paizo Pathfinder Campaign Setting: Lords of Chaos, Book of the Damned Volume 2, OGL §15 Product Identity section",
-        classified_by_cycle: "SD29-E5-F2-003",
     },
     MonsterBookSpec {
         corpus_book: "inner_sea_world_guide",
@@ -2470,7 +2442,6 @@ const MONSTER_BOOK_SPECS: &[MonsterBookSpec] = &[
         abilities_lsts: &["iswg_abilities_race.lst"],
         open_game_content: "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's own inner_sea_world_guide.pcc carries a live COPYRIGHT block plus a real OGL.txt",
         product_identity_source: "Paizo Pathfinder Campaign Setting: Inner Sea World Guide, OGL §15 Product Identity section",
-        classified_by_cycle: "SD29-E5-F2-004",
     },
     MonsterBookSpec {
         corpus_book: "bestiary_2",
@@ -2484,8 +2455,7 @@ const MONSTER_BOOK_SPECS: &[MonsterBookSpec] = &[
         // the file does not exist under.
         abilities_lsts: &["b2_abilities_race.lst", "ce_abilities_race.lst"],
         open_game_content: "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's own bestiary_2.pcc carries a live COPYRIGHT block plus a real OGL.txt. `ce_abilities_race.lst`'s own provenance is `core_essentials`'s -- see that book's own MonsterBookSpec entry -- verified identical (same PCGen `_core_essentials.pcc` OGL declaration governs every file it loads).",
-        product_identity_source: "Paizo Pathfinder Roleplaying Game: Bestiary 2, OGL §15 Product Identity section; the 92 `ce_abilities_race.lst`-origin rows are screened by this generator's own PI_BLACKLIST_TERMS scan on every emitted value exactly like every other row (no NAMEISPI:YES hits found, `SD31-E6-F9-005`)",
-        classified_by_cycle: "SD29-E5-F2-005",
+        product_identity_source: "Paizo Pathfinder Roleplaying Game: Bestiary 2, OGL §15 Product Identity section; the 92 `ce_abilities_race.lst`-origin rows are screened by this generator's own PI_BLACKLIST_TERMS scan on every emitted value exactly like every other row (no NAMEISPI:YES hits found)",
     },
     MonsterBookSpec {
         corpus_book: "bestiary_3",
@@ -2517,7 +2487,6 @@ const MONSTER_BOOK_SPECS: &[MonsterBookSpec] = &[
         abilities_lsts: &["b3_abilities_race.lst", "vishkanya_abilities_race.lst", "ce_abilities_race.lst"],
         open_game_content: "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's own bestiary_3.pcc declares ISOGL:YES and carries a live COPYRIGHT block plus a real OGL.txt. `vishkanya_abilities_race.lst`'s own provenance is `core_essentials`'s -- verified identical (same PCGen `_race.pcc` OGL declaration governs it).",
         product_identity_source: "Paizo Pathfinder Roleplaying Game: Bestiary 3, OGL §15 Product Identity section",
-        classified_by_cycle: "SD29-E5-F2-006",
     },
     // SD-29 Epic 5 extend, round 6. The `.pcc` name carries a LEADING
     // UNDERSCORE (`_bestiary_4.pcc`) where B1/B2/B3's do not -- the naming split
@@ -2553,7 +2522,6 @@ const MONSTER_BOOK_SPECS: &[MonsterBookSpec] = &[
         ],
         open_game_content: "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's own _bestiary_4.pcc declares ISOGL:YES and carries a live COPYRIGHT block plus a real OGL.txt. `b4_abilities_races_ce.lst` is loaded by the SAME `_bestiary_4.pcc`/`_bestiary_4_for_players.pcc` (line 59, `ABILITY:` token, no gate) so the same OGL declaration governs it.",
         product_identity_source: "Paizo Pathfinder Roleplaying Game: Bestiary 4, OGL §15 Product Identity section; 14 monster rows additionally declare NAMEISPI:YES per-record and are dropped by the screen",
-        classified_by_cycle: "SD29-E5-F2-007",
     },
     // SD-29 Epic 5 extend, round 7. The first `campaign_setting/` bestiary in
     // this registry. Provenance verified against the file rather than copied
@@ -2565,7 +2533,6 @@ const MONSTER_BOOK_SPECS: &[MonsterBookSpec] = &[
         abilities_lsts: &["isb_abilities_race.lst"],
         open_game_content: "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's own inner_sea_bestiary.pcc declares ISOGL:YES at line 23, carries 4 COPYRIGHT lines and a real 6,739-byte OGL.txt",
         product_identity_source: "Paizo Pathfinder Campaign Setting: Inner Sea Bestiary, OGL §15 Product Identity section; 7 ability rows carry a blacklisted proper name in their namespace, and the 2 monster rows that NAME them are dropped with them",
-        classified_by_cycle: "SD29-E5-F2-008",
     },
     // SD-29 Epic 5 extend, round 8. Bestiary 1's complement -- `decisions.md
     // §58.3`. `corpus_book` is the `data/corpus/` spelling `beastiary`, which is
@@ -2586,8 +2553,7 @@ const MONSTER_BOOK_SPECS: &[MonsterBookSpec] = &[
         // the full mechanism.
         abilities_lsts: &["b1_abilities_race.lst", "ce_abilities_race.lst"],
         open_game_content: "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's own bestiary.pcc carries a live COPYRIGHT block plus a real OGL.txt. `ce_abilities_race.lst`'s own provenance is `core_essentials`'s -- see that book's own MonsterBookSpec entry -- verified identical (same PCGen `_core_essentials.pcc` OGL declaration governs every file it loads).",
-        product_identity_source: "Paizo Pathfinder Roleplaying Game: Bestiary, OGL §15 Product Identity section; zero rows of either .lst declare NAMEISPI:YES, which is what the blacklist's per-record predicate predicts for a roleplaying_game/ bestiary. The 76 `ce_abilities_race.lst`-origin rows are screened by this generator's own PI_BLACKLIST_TERMS scan on every emitted value exactly like every other row (no NAMEISPI:YES hits found, `SD31-E6-F9-005`)",
-        classified_by_cycle: "SD29-E5-F2-009",
+        product_identity_source: "Paizo Pathfinder Roleplaying Game: Bestiary, OGL §15 Product Identity section; zero rows of either .lst declare NAMEISPI:YES, which is what the blacklist's per-record predicate predicts for a roleplaying_game/ bestiary. The 76 `ce_abilities_race.lst`-origin rows are screened by this generator's own PI_BLACKLIST_TERMS scan on every emitted value exactly like every other row (no NAMEISPI:YES hits found)",
     },
     // SD-29 Epic 5 extend, round 9. The first book in this registry that needs
     // BOTH list fields to be plural, and the first whose files are not all at
@@ -2610,7 +2576,6 @@ const MONSTER_BOOK_SPECS: &[MonsterBookSpec] = &[
         abilities_lsts: &["isg_abilities_races.lst", "isg_abilities_races_b4.lst"],
         open_game_content: "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's own _inner_sea_gods.pcc declares ISOGL:YES at line 17, carries 18 COPYRIGHT lines and a real 9,547-byte OGL.txt",
         product_identity_source: "Paizo Pathfinder Campaign Setting: Inner Sea Gods, OGL §15 Product Identity section; zero rows of any of the four .lst files declare NAMEISPI:YES, and the 5 ability rows the screen drops are dropped for a blacklisted deity name in an emitted value",
-        classified_by_cycle: "SD29-E5-F2-010",
     },
     // SD-29 Epic 5 extend, round 10. Ultimate Psionics -- the first NON-PAIZO
     // book in this table, and the first whose `RuleSetId` was already compiled
@@ -2631,7 +2596,6 @@ const MONSTER_BOOK_SPECS: &[MonsterBookSpec] = &[
         abilities_lsts: &["up_abilities_race.lst"],
         open_game_content: "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's own ultimate_psionics.pcc declares ISOGL:YES at line 21, carries 29 COPYRIGHT lines and a real 10,418-byte OGL.txt",
         product_identity_source: "Dreamscarred Press Ultimate Psionics, OGL §15 Product Identity section; zero rows of either .lst declare NAMEISPI:YES, and the classifier's Product Identity screen returns 0 -- which is what the blacklist's per-record predicate predicts for a book whose creatures are generic psionic species rather than named personae",
-        classified_by_cycle: "SD29-E5-F2-011",
     },
     // SD-29 Epic 5 extend, FINAL round. Horror Adventures -- the last book in
     // this lane with any workable unit, at 3 monster rows and 6 owned ability
@@ -2667,7 +2631,6 @@ const MONSTER_BOOK_SPECS: &[MonsterBookSpec] = &[
         abilities_lsts: &["ha_abilities_race.lst"],
         open_game_content: "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's own _horror_adventures.pcc declares ISOGL:YES at line 26, carries 19 COPYRIGHT lines and a real 9,924-byte OGL.txt",
         product_identity_source: "Paizo Pathfinder Roleplaying Game: Horror Adventures, OGL §15 Product Identity section; zero rows of either .lst declare NAMEISPI:YES, and the classifier's Product Identity screen returns 0 -- which is what the blacklist's per-record predicate predicts for three generic hive-insect species rather than named personae",
-        classified_by_cycle: "SD29-E5-F2-012",
     },
     // `decisions.md §20` no_record-to-zero, round 3. Five zero-monster books
     // `decisions.md §17a`'s re-derive found unregistered
@@ -2689,7 +2652,6 @@ const MONSTER_BOOK_SPECS: &[MonsterBookSpec] = &[
         abilities_lsts: &["uw_abilities_race.lst"],
         open_game_content: "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's own _ultimate_wilderness.pcc declares ISOGL:YES at line 27, carries 16 COPYRIGHT lines and a real 9,214-byte OGL.txt",
         product_identity_source: "Paizo Pathfinder Roleplaying Game: Ultimate Wilderness, OGL §15 Product Identity section; the abilities file's own screen runs per-record on every emitted value",
-        classified_by_cycle: "SD32-T9-NORECORD-R3",
     },
     MonsterBookSpec {
         corpus_book: "ultimate_intrigue",
@@ -2698,7 +2660,6 @@ const MONSTER_BOOK_SPECS: &[MonsterBookSpec] = &[
         abilities_lsts: &["ui_abilities_race_pu.lst"],
         open_game_content: "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's own _ultimate_intrigue.pcc declares ISOGL:YES at line 18, carries 18 COPYRIGHT lines and a real 9,728-byte OGL.txt",
         product_identity_source: "Paizo Pathfinder Roleplaying Game: Ultimate Intrigue, OGL §15 Product Identity section; zero rows of the abilities file declare NAMEISPI:YES",
-        classified_by_cycle: "SD32-T9-NORECORD-R3",
     },
     MonsterBookSpec {
         corpus_book: "ultimate_magic",
@@ -2707,7 +2668,6 @@ const MONSTER_BOOK_SPECS: &[MonsterBookSpec] = &[
         abilities_lsts: &["um_abilities_race.lst"],
         open_game_content: "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's own _ultimate_magic.pcc declares ISOGL:YES at line 19, carries 29 COPYRIGHT lines and a real 10,158-byte OGL.txt",
         product_identity_source: "Paizo Pathfinder Roleplaying Game: Ultimate Magic, OGL §15 Product Identity section; zero rows of the abilities file declare NAMEISPI:YES",
-        classified_by_cycle: "SD32-T9-NORECORD-R3",
     },
     // `ce_abilities_race.lst` -- one owner-less row (`Universal Monster Rule ~
     // Ferocity`) physically lives under `core_essentials`'s own directory,
@@ -2722,7 +2682,6 @@ const MONSTER_BOOK_SPECS: &[MonsterBookSpec] = &[
         abilities_lsts: &["b6_abilities_race.lst", "ce_abilities_race.lst"],
         open_game_content: "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's own _bestiary_6.pcc declares ISOGL:YES at line 23, carries 23 COPYRIGHT lines and a real 10,687-byte OGL.txt. `ce_abilities_race.lst`'s own provenance is `core_essentials`'s -- see that book's own MonsterBookSpec entry -- verified identical (same PCGen `_core_essentials.pcc` OGL declaration governs every file it loads).",
         product_identity_source: "Paizo Pathfinder Roleplaying Game: Bestiary 6, OGL §15 Product Identity section; zero rows of the abilities file declare NAMEISPI:YES",
-        classified_by_cycle: "SD32-T9-NORECORD-R3",
     },
     // `b5_abilities_race_oa.lst` -- `_bestiary_5.pcc:66` loads
     // `support/b5_abilities_race_oa.lst|PRECAMPAIGN:1,Occult Adventures`: this
@@ -2744,7 +2703,6 @@ const MONSTER_BOOK_SPECS: &[MonsterBookSpec] = &[
         abilities_lsts: &["b5_abilities_race.lst", "ce_abilities_race.lst", "b5_abilities_race_oa.lst"],
         open_game_content: "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's own _bestiary_5.pcc declares ISOGL:YES at line 25, carries 8 COPYRIGHT lines and a real 7,806-byte OGL.txt. `ce_abilities_race.lst`'s own provenance is `core_essentials`'s (see that book's own entry); `b5_abilities_race_oa.lst` is loaded by the same `_bestiary_5.pcc` (ABILITY line, no PRECAMPAIGN gate on that token).",
         product_identity_source: "Paizo Pathfinder Roleplaying Game: Bestiary 5, OGL §15 Product Identity section; zero rows of the abilities files declare NAMEISPI:YES. One owned row (`Traits Output ~ Sahkil`, `b5_abilities_race.lst:96`) is a multi-DESC: shape `parse_desc` refuses rather than mistranscribes -- real per-record work, not shipped by this cycle.",
-        classified_by_cycle: "SD32-T9-NORECORD-R3",
     },
     // `decisions.md §20` no_record-to-zero, round 4. Reached via
     // `gen_pathfinder_unchained`'s own call to `gen_monster_book` (this
@@ -2760,7 +2718,6 @@ const MONSTER_BOOK_SPECS: &[MonsterBookSpec] = &[
         abilities_lsts: &["pu_abilities_race.lst"],
         open_game_content: "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's own _pathfinder_unchained.pcc declares ISOGL:YES at line 19 and carries 7 COPYRIGHT lines and a real 7,429-byte OGL.txt",
         product_identity_source: "Paizo Pathfinder Roleplaying Game: Pathfinder Unchained, OGL §15 Product Identity section; zero rows of the abilities file declare NAMEISPI:YES",
-        classified_by_cycle: "SD32-T9-NORECORD-R4",
     },
     // `decisions.md §20` no_record-to-zero, round 4. Reached via
     // `gen_advanced_race_guide`'s own call to `gen_monster_book`, the same
@@ -2773,7 +2730,6 @@ const MONSTER_BOOK_SPECS: &[MonsterBookSpec] = &[
         abilities_lsts: &["arg_abilities_race.lst"],
         open_game_content: "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's own advanced_race_guide.pcc declares ISOGL:YES at line 20 and carries 11 COPYRIGHT lines and a real OGL.txt",
         product_identity_source: "Paizo Pathfinder Roleplaying Game: Advanced Race Guide, OGL §15 Product Identity section; zero rows of the abilities file declare NAMEISPI:YES",
-        classified_by_cycle: "SD32-T9-NORECORD-R4",
     },
     // `decisions.md §20` no_record-to-zero, round 5. This book carries no
     // hand-rolled `gen_book_cache.rs` function (its `spell` family is
@@ -2789,7 +2745,6 @@ const MONSTER_BOOK_SPECS: &[MonsterBookSpec] = &[
         abilities_lsts: &["ma_abilities_race.lst"],
         open_game_content: "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's own _mythic_adventures.pcc declares ISOGL:YES and carries a live COPYRIGHT block plus a real OGL.txt",
         product_identity_source: "Paizo Pathfinder Roleplaying Game: Mythic Adventures, OGL §15 Product Identity section; zero rows of the abilities file declare NAMEISPI:YES or DESCISPI:YES",
-        classified_by_cycle: "SD32-T9-NORECORD-R5",
     },
     // `decisions.md §27b` -- EVERYTHING. Overturns the disposition this
     // file's own comment above (near `horror_adventures`) recorded: "occult_
@@ -2813,7 +2768,6 @@ const MONSTER_BOOK_SPECS: &[MonsterBookSpec] = &[
         abilities_lsts: &["oa_abilities_race.lst", "oa_abilities_race_b3.lst"],
         open_game_content: "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's own _occult_adventures.pcc carries a live COPYRIGHT block plus a real OGL.txt",
         product_identity_source: "Paizo Pathfinder Roleplaying Game: Occult Adventures, OGL §15 Product Identity section; zero rows of either abilities file declare NAMEISPI:YES or DESCISPI:YES",
-        classified_by_cycle: "SD32-DECISION-27B-CARVEOUT-CLOSURE",
     },
 ];
 

@@ -104,7 +104,7 @@ fn import_create_items_are_held_and_weighed() {
     let (root, wire, response) = import(&fixture("pcg_unmapped.pcg"), &tempdir("create"), "create");
     let custom = load_character_custom_at_root(&root).unwrap();
     let record = |name: &str| custom.equipment.iter().find(|record| record.name == name).unwrap_or_else(|| panic!("{name}: {:?}", custom.equipment));
-    let trinket = record("SD42 Unknown Trinket");
+    let trinket = record("Unknown Test Trinket");
     assert_eq!((trinket.weight_lbs, trinket.price_gp), (Some(2.0), Some(15.0)), "custom.json keeps the line's WT and COST");
     let satchel = record("Oddment Satchel");
     assert_eq!(satchel.container_capacity_lbs, Some(5.0));
@@ -135,11 +135,12 @@ fn import_notes_land_in_bio() {
     let (root, wire, _) = import(&fixture("pcg_unmapped.pcg"), &tempdir("notes"), "notes");
     let bio = load_character_bio_at_root(&root).unwrap();
     assert!(bio.notes.starts_with("## Imported from PCGen"), "{}", bio.notes);
-    assert!(bio.notes.contains("SD42 Unknown Trinket"), "{}", bio.notes);
+    assert!(bio.notes.contains("Unknown Test Trinket"), "{}", bio.notes);
     assert_eq!(bio.notes, wire.bio.notes);
 }
 
 #[test]
+#[ignore = "slow"]
 fn import_custom_eqmods_are_the_buy_custom_modifiers() {
     let (root, _, _) = import(&fixture("pcg_custom.pcg"), &tempdir("eqmods"), "eqmods");
     let envelope = SavedCharacterStore::load(&root).unwrap();

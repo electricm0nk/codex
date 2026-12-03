@@ -1,5 +1,5 @@
 """Parses PCGen BatchExporter output in the `KEY=VALUE`-per-line shape
-emitted by `docs/release/SD-33-computed-value-verification/artifacts/epic-2-oracle-harness/computed-values.txt.ftl`
+emitted by `docs/stc/stc-33-computed-value-verification/artifacts/epic-2-oracle-harness/computed-values.txt.ftl`
 (`AT-33-E2-002`). This is the harness's one read path for real oracle
 export bytes -- kept in its own module and its own test class
 (`OracleExportParsingTest` in `scripts/tests/test_oracle_harness.py`) so the

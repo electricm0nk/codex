@@ -1,0 +1,13 @@
+path:line	old name	proposed name or action	note
+crates/codex-ingest/src/bin/ingest_race_traits.rs:3040	in_scope_roster_is_exactly_the_34_races_sd31_e6_f4_006_names	in_scope_roster_is_exactly_the_34_named_races	rename
+crates/codex-ingest/src/pcgen_import/formula_interpreter_corpus_wide.rs:883	f1_population_matches_the_current_true_formula_bearing_count_not_the_stale_sd32_census	f1_population_matches_the_current_formula_bearing_count	rename
+crates/codex-ingest/tests/sd17_b1_martial_class.rs:267	reports_malformed_class_lines_with_malformed_sd17_b1_diagnostic	reports_malformed_martial_class_lines_with_a_malformed_diagnostic	rename; the diagnostic id string is string_or_data and may be a wire name (E4.3 checks)
+crates/codex-ingest/tests/sd17_b_races_and_abilities.rs:386	hand_build_malformed_races_and_abilities_produces_malformed_sd17_b3_diagnostic	malformed_races_and_abilities_produce_a_malformed_diagnostic	rename; same note
+crates/codex-ingest/tests/sd17_b_spellcasting_class.rs:447	reports_malformed_class_lines_with_malformed_sd17_b2_diagnostic	reports_malformed_spellcasting_class_lines_with_a_malformed_diagnostic	rename; same note
+crates/codex-ingest/tests/sd17_c_ir_convert.rs:854	ir_diagnostic_converter_error_factory_carries_sd17_c_slice_tag	ir_converter_error_carries_its_slice_tag	rename; the tag value is string_or_data
+scripts/extract_multiclass_census_panel.py:184	rows_from_sd18_multiclass_neg_rows	rows_from_multiclass_negative_controls	rename; callers in the same file
+scripts/extract_multiclass_census_panel.py:292	rows_from_sd13_progression_macro	rows_from_progression_macro	rename
+scripts/extract_multiclass_census_panel.py:325	rows_from_sd13_progression_bespoke	rows_from_progression_bespoke	rename
+scripts/tests/test_denominator_gate.py:327-704	13 tests naming sd34 / sd35 (test_sd34_bundle_dir_is_the_real_package_folder … test_provenance_default_still_excludes_sd33)	E4.2 first: each reads a package folder (package_path_read); a test that only checks a package folder has no job once no tool reads packages — a DELETE row for E3.G, not a rename	needs the operator's E3.G approval
+tests/sd14_saved_character_envelope.rs:66-380	13 tests `sd14_*`	drop the `sd14_` prefix (e.g. `round_trip_save_and_load_preserves_envelope_and_character_input`)	rename; file renamed by E3.4
+tests/sd14_saved_character_envelope.rs:417	sd19_round_trip_save_and_load_preserves_spells_selected	round_trip_save_and_load_preserves_spells_selected	rename

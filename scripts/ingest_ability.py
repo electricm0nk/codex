@@ -17,7 +17,7 @@ units whose physical file lives there), then searching that directory for a
 file named `source_file`. No book is named in this file's own source; adding
 a 29th book costs nothing here. Verified against the current 28-book/102-file
 population before this cycle built anything:
-`docs/release/SD-32-compute-library-and-cause-closure/artifacts/gate-0-census-closure/17-ability-ingest-receipt.md`
+`docs/stc/stc-32-compute-library-and-cause-closure/artifacts/gate-0-census-closure/17-ability-ingest-receipt.md`
 records the resolution check.
 
 **Nothing is computed.** Every emitted `raw_tokens` entry is a verbatim
@@ -30,7 +30,7 @@ generator and `decisions.md §15/§19`'s standing rule:
 
 1. The row's own declaration (`NAMEISPI:YES`/`DESCISPI:YES`).
 2. The amended, word-boundary, OCR-normalized 60-term blacklist scan
-   (`scripts/sd32_t9_pi_review_feat_equipment.py`'s own `normalized_term_hit`
+   (`scripts/pi_review_feat_equipment.py`'s own `normalized_term_hit`
    -- imported, not re-typed, so this cycle's ingest inherits the exact
    correction `decisions.md §19a` approved rather than forking a fourth copy
    of the stale 57-term substring scan `src/rules_core/pi_screening.rs` still
@@ -90,7 +90,7 @@ import sys
 from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from sd32_t9_pi_review_feat_equipment import (  # noqa: E402
+from pi_review_feat_equipment import (  # noqa: E402
     PI_BLACKLIST_TERMS,
     extract_free_text,
     normalized_term_hit,

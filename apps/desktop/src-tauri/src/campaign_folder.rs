@@ -1434,7 +1434,7 @@ mod tests {
         let campaign = create_campaign_folder_at(&root.join("app-a"), &create_request(&root, "Runelords")).unwrap();
         let campaign_dir = PathBuf::from(&campaign.campaign_dir);
         let app_a = root.join("app-a");
-        let fixture = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../tests/fixtures/sd14/pf1_human_fighter_level1_saved_character");
+        let fixture = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../tests/fixtures/saved_characters/pf1_human_fighter_level1_saved_character");
         let mut envelope = codex::saved_character::local_store::SavedCharacterStore::load(&fixture).expect("fixture loads");
         envelope.character_id = "char-1".to_owned();
         envelope.display_label = "Aldric".to_owned();

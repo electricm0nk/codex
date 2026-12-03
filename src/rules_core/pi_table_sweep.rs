@@ -23,7 +23,7 @@
 //!    A non-empty result is a hard stop for that record.
 //! 2. [`sweep_dir`] + [`reconcile`] — the standing gate over the whole tree,
 //!    run by the `pi_sweep_rules_tables` binary and by
-//!    `tests/pi_table_sweep.rs`, so a leak cannot land through any path,
+//!    `tests/corpus_catalogs/pi_table_sweep.rs`, so a leak cannot land through any path,
 //!    including a hand edit.
 //!
 //! Hits that pre-date the gate and are owned by other bundles live in
@@ -113,7 +113,7 @@ pub fn sweep_text(file: &str, text: &str) -> Vec<PiSweepHit> {
 
 /// The lane-facing screen: call this on generated table text **before** writing
 /// it into `rules_tables/`. A non-empty return is a hard stop for the record
-/// per `docs/release/SD-29-corpus-wide-catch-up-lanes/decisions.md §37.3` —
+/// per `docs/stc/stc-29-corpus-wide-catch-up-lanes/decisions.md §37.3` —
 /// the caller records the hits in its cycle receipt and does not write.
 pub fn screen_generated_table(file: &str, generated: &str) -> Vec<PiSweepHit> {
     sweep_text(file, generated)

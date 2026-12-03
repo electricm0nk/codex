@@ -23,7 +23,7 @@
 //!  - **carrying capacity** (`load_capacity_ratio`), and
 //!  - **PF1's Table 8-1 size modifiers** (`armor_class_size_modifier`,
 //!    `special_size_modifier`, `stealth_size_modifier`), added by SD-27 for
-//!    the defect recorded at `docs/release/SD-27-.../decisions.md §28`: no
+//!    the defect recorded at `docs/stc/stc-27-future-state-book-content-ingestion-.../decisions.md §28`: no
 //!    race had a size modifier to AC, touch AC, CMB or CMD, so a Small
 //!    character's sheet showed a Medium character's arithmetic.
 //!

@@ -3666,7 +3666,7 @@ mod raging_climber_and_swimmer_tests {
         let (climb, swim) = climb_and_swim(&input);
         // Fighter's own golden Climb/Swim total (rank 1 + Strength +4 +
         // class-skill bonus +3 + Chain Shirt ACP -2 = 6, matching
-        // ge06_pilot_selected_skill_modifiers.rs's own golden value) must be
+        // pilot_selected_skill_modifiers.rs's own golden value) must be
         // unaffected by a stray Barbarian/Skald rage activation.
         assert_eq!(climb, 6, "a Fighter's Climb total must never be inflated by a spoofed rage activation");
         assert_eq!(swim, 6, "a Fighter's Swim total must never be inflated by a spoofed rage activation");

@@ -22,7 +22,7 @@
 //! Concretely, this reuses the existing, already-established construction:
 //!
 //! 1. Load `tests/fixtures/rules_core/pf1_human_fighter_level1_ge06_deterministic_input.txt`
-//!    — the same shared fixture `tests/v06_rogue_ui_reachability.rs` already
+//!    — the same shared fixture `tests/character_records/rogue_on_starting_loadout_computes.rs` already
 //!    uses for exactly this purpose, and which that test verified is
 //!    byte-for-byte the shape `compose_character_input` produces (race,
 //!    ability scores, feats, skill allocations, equipment selections).

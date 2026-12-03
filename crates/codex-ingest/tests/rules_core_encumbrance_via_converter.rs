@@ -159,7 +159,7 @@ Horn of Valhalla (Brass)\tKEY:Horn of Valhalla (Brass)\tTYPE:Magic.Wondrous.Inst
         }
     }
 
-    /// Real verbatim rows mirroring `tests/sd20_equipment_arms_armor.rs`'s
+    /// Real verbatim rows mirroring `tests/equipment_effects_arms_armor.rs`'s
     /// own fixture (same three CRB records, same `WT:` values) -- kept
     /// in-module rather than shared so this file has no dependency on
     /// `tests/**`, which this task does not own.

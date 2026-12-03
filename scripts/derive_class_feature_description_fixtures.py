@@ -486,7 +486,7 @@ TOKEN_FAMILY = (
 DERIVATION = (
     "Every TARGETS record's raw upstream .lst row is re-read directly and its BONUS:VAR chain "
     "resolved by this script's own from-scratch fixed-point evaluator (resolve_chain / "
-    "evaluate_formula), seeded with the class's own level variable at each sample level and (SD-31 "
+    "evaluate_formula), seeded with the class's own level variable at each sample level and ("
     "wave 27) each TARGETS row's own fixed, assumed ability_modifier_inputs -- empty for the 12 "
     "wave-26 level-only targets, one bare ability abbreviation for the 3 wave-27 targets. "
     "expected.value_at_level pins the fully-resolved integer the DESC: token's %1 argument "

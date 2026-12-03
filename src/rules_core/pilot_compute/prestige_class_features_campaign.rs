@@ -5362,7 +5362,7 @@ pub(super) fn non_stacking_resource_feat_bonus(selected_feats: &[String], feat_k
 /// generic chassis diagnostics (`class_chassis.unsupported`,
 /// `combat.baseline_unsupported`, `defense.total_save.unsupported`,
 /// `skill.selected_modifier.unsupported`) still claim-block this input
-/// (including `tests/ge06_pilot_total_saves.rs::unsupported_chassis_blocks_total_saves`,
+/// (including `tests/character_records/pilot_total_saves.rs::unsupported_chassis_blocks_total_saves`,
 /// which keeps passing unmodified since no `defense.total_save.*` explanation
 /// is ever computed here); this seam keeps that blocked posture but makes the
 /// Rogue chassis identity and its grounded pillars legible on the runtime
@@ -6061,7 +6061,7 @@ pub(super) fn push_generic_pool_choice_magnitude(
                      {target} = {value}. Resolved generically -- not a hand-picked, per-member \
                      function -- through resolve_pcgen_var_chain's real PCGen formula evaluator, \
                      seeded with this character's real class level and real ability modifiers \
-                     (SD-32 T12 Epic 8, decisions.md §17 generic pool-choice magnitude resolver)."
+ (decisions.md §17 generic pool-choice magnitude resolver)."
                 ),
             });
         }
@@ -6144,7 +6144,7 @@ pub(super) fn push_generic_pool_group_selection_magnitude(
                      function -- through resolve_pcgen_var_chain's real PCGen formula evaluator, \
                      seeded with this character's real class level and real ability modifiers, \
                      after resolving the recorded {choice_set_id} -> {selection_id} selection to \
-                     its real corpus group {group} (SD-32 T12 Epic 8, decisions.md §17 generic \
+                     its real corpus group {group} (decisions.md §17 generic \
                      pool-group-selection magnitude resolver)."
                 ),
             });

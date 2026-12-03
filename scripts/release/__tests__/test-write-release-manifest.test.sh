@@ -80,8 +80,8 @@ test_writer_emits_valid_manifest() {
   trap "rm -rf '${tmpdir}'" EXIT
 
   # Stage a fake release-notes.md so the writer can compute the hash.
-  mkdir -p "${tmpdir}/docs/release/SD-16"
-  cat > "${tmpdir}/docs/release/SD-16/release-notes.md" <<'NOTES_EOF'
+  mkdir -p "${tmpdir}/notes"
+  cat > "${tmpdir}/notes/release-notes.md" <<'NOTES_EOF'
 ## Summary
 
 - _placeholder._
@@ -125,7 +125,7 @@ NOTES_EOF
     --version "0.0.0" \
     --source-branch "develop" \
     --source-commit "0000000000000000000000000000000000000000" \
-    --release-notes-path "docs/release/SD-16/release-notes.md" \
+    --release-notes-path "notes/release-notes.md" \
     --appimage-name "codex_0.0.0_amd64.AppImage" \
     --appimage-path "${tmpdir}/release-staging/codex_0.0.0_amd64.AppImage" \
     --appimage-url "https://github.com/electricm0nk/codex/releases/download/alpha-v0.0.0-deadbeef/codex_0.0.0_amd64.AppImage" \
@@ -149,12 +149,12 @@ NOTES_EOF
 }
 
 main() {
-  echo "SD16-E4-F3b: bash self-test starting"
+  echo "Bash self-test starting"
   test_scripts_and_fixtures_exist
   test_good_fixture_validates
   test_bad_hash_fixture_rejected
   test_writer_emits_valid_manifest
-  echo "SD16-E4-F3b: bash self-test PASS"
+  echo "Bash self-test PASS"
 }
 
 main "$@"

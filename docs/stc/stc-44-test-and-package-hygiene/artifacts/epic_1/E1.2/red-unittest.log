@@ -1,0 +1,71 @@
+test_config_links_linux_with_mold (scripts.tests.test_fast_linker.FastLinker.test_config_links_linux_with_mold) ... FAIL
+test_every_linux_cargo_job_installs_mold_or_opts_out (scripts.tests.test_fast_linker.FastLinker.test_every_linux_cargo_job_installs_mold_or_opts_out) ... 
+  test_every_linux_cargo_job_installs_mold_or_opts_out (scripts.tests.test_fast_linker.FastLinker.test_every_linux_cargo_job_installs_mold_or_opts_out) (workflow='linux-build-check.yml', job='linux-build-check') ... FAIL
+  test_every_linux_cargo_job_installs_mold_or_opts_out (scripts.tests.test_fast_linker.FastLinker.test_every_linux_cargo_job_installs_mold_or_opts_out) (workflow='pr-tests.yml', job='root') ... FAIL
+  test_every_linux_cargo_job_installs_mold_or_opts_out (scripts.tests.test_fast_linker.FastLinker.test_every_linux_cargo_job_installs_mold_or_opts_out) (workflow='pr-tests.yml', job='desktop') ... FAIL
+  test_every_linux_cargo_job_installs_mold_or_opts_out (scripts.tests.test_fast_linker.FastLinker.test_every_linux_cargo_job_installs_mold_or_opts_out) (workflow='publish-tester-release.yml', job='test') ... FAIL
+  test_every_linux_cargo_job_installs_mold_or_opts_out (scripts.tests.test_fast_linker.FastLinker.test_every_linux_cargo_job_installs_mold_or_opts_out) (workflow='publish-tester-release.yml', job='publish-tester-release') ... FAIL
+  test_every_linux_cargo_job_installs_mold_or_opts_out (scripts.tests.test_fast_linker.FastLinker.test_every_linux_cargo_job_installs_mold_or_opts_out) (workflow='tranche-3-ci.yml', job='desktop-typecheck-and-test') ... FAIL
+test_macos_and_windows_jobs_unchanged (scripts.tests.test_fast_linker.FastLinker.test_macos_and_windows_jobs_unchanged) ... ok
+test_mold_is_set_for_the_linux_target_only (scripts.tests.test_fast_linker.FastLinker.test_mold_is_set_for_the_linux_target_only) ... ok
+
+======================================================================
+FAIL: test_config_links_linux_with_mold (scripts.tests.test_fast_linker.FastLinker.test_config_links_linux_with_mold)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/workspace/repos/codex/.worktrees/stc44-speed/scripts/tests/test_fast_linker.py", line 38, in test_config_links_linux_with_mold
+    self.assertIn(MOLD, target.get(LINUX, {}).get("rustflags", []))
+AssertionError: 'link-arg=-fuse-ld=mold' not found in []
+
+======================================================================
+FAIL: test_every_linux_cargo_job_installs_mold_or_opts_out (scripts.tests.test_fast_linker.FastLinker.test_every_linux_cargo_job_installs_mold_or_opts_out) (workflow='linux-build-check.yml', job='linux-build-check')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/workspace/repos/codex/.worktrees/stc44-speed/scripts/tests/test_fast_linker.py", line 55, in test_every_linux_cargo_job_installs_mold_or_opts_out
+    self.assertEqual((job.get("env") or {}).get("RUSTFLAGS"), "")
+AssertionError: None != ''
+
+======================================================================
+FAIL: test_every_linux_cargo_job_installs_mold_or_opts_out (scripts.tests.test_fast_linker.FastLinker.test_every_linux_cargo_job_installs_mold_or_opts_out) (workflow='pr-tests.yml', job='root')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/workspace/repos/codex/.worktrees/stc44-speed/scripts/tests/test_fast_linker.py", line 57, in test_every_linux_cargo_job_installs_mold_or_opts_out
+    self.assertRegex(runs, INSTALLS_MOLD)
+AssertionError: Regex didn't match: 'apt-get install[^\\n]*(\\\\\\n[^\\n]*)*\\bmold\\b' not found in 'sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost "$AGENT_TOOLSDIRECTORY/CodeQL" || true\ndf -h /\n\n\nsudo apt-get update -y\nsudo apt-get install -y \\\n  libwebkit2gtk-4.1-dev \\\n  libappindicator3-dev \\\n  librsvg2-dev \\\n  patchelf\n\n\n\nscripts/fetch-pcgen-oracle.sh --dest "$HOME/workspace/repos/pcgen" --quiet\necho "PCGEN_REPO_DIR=$HOME/workspace/repos/pcgen" >> "$GITHUB_ENV"\necho "PCGEN_CORPUS_ROOT=$HOME/workspace/repos/pcgen/data" >> "$GITHUB_ENV"\n\ncargo test --locked --workspace\npython3 scripts/slow_tier.py run root'
+
+======================================================================
+FAIL: test_every_linux_cargo_job_installs_mold_or_opts_out (scripts.tests.test_fast_linker.FastLinker.test_every_linux_cargo_job_installs_mold_or_opts_out) (workflow='pr-tests.yml', job='desktop')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/workspace/repos/codex/.worktrees/stc44-speed/scripts/tests/test_fast_linker.py", line 57, in test_every_linux_cargo_job_installs_mold_or_opts_out
+    self.assertRegex(runs, INSTALLS_MOLD)
+AssertionError: Regex didn't match: 'apt-get install[^\\n]*(\\\\\\n[^\\n]*)*\\bmold\\b' not found in 'sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost "$AGENT_TOOLSDIRECTORY/CodeQL" || true\ndf -h /\n\n\nsudo apt-get update -y\nsudo apt-get install -y \\\n  libwebkit2gtk-4.1-dev \\\n  libappindicator3-dev \\\n  librsvg2-dev \\\n  patchelf\n\n\n\nscripts/fetch-pcgen-oracle.sh --dest "$HOME/workspace/repos/pcgen" --quiet\necho "PCGEN_REPO_DIR=$HOME/workspace/repos/pcgen" >> "$GITHUB_ENV"\necho "PCGEN_CORPUS_ROOT=$HOME/workspace/repos/pcgen/data" >> "$GITHUB_ENV"\n\ncargo test --locked\npython3 scripts/slow_tier.py run desktop\n\nnpm ci\nnpm run typecheck\nnpm test'
+
+======================================================================
+FAIL: test_every_linux_cargo_job_installs_mold_or_opts_out (scripts.tests.test_fast_linker.FastLinker.test_every_linux_cargo_job_installs_mold_or_opts_out) (workflow='publish-tester-release.yml', job='test')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/workspace/repos/codex/.worktrees/stc44-speed/scripts/tests/test_fast_linker.py", line 57, in test_every_linux_cargo_job_installs_mold_or_opts_out
+    self.assertRegex(runs, INSTALLS_MOLD)
+AssertionError: Regex didn't match: 'apt-get install[^\\n]*(\\\\\\n[^\\n]*)*\\bmold\\b' not found in 'sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost "$AGENT_TOOLSDIRECTORY/CodeQL" || true\ndf -h /\n\n\nsudo apt-get update -y\nsudo apt-get install -y \\\n  libwebkit2gtk-4.1-dev \\\n  libappindicator3-dev \\\n  librsvg2-dev \\\n  patchelf\n\n\n\nscripts/fetch-pcgen-oracle.sh --dest "$HOME/workspace/repos/pcgen" --quiet\necho "PCGEN_REPO_DIR=$HOME/workspace/repos/pcgen" >> "$GITHUB_ENV"\necho "PCGEN_CORPUS_ROOT=$HOME/workspace/repos/pcgen/data" >> "$GITHUB_ENV"\n\ncargo test --locked --workspace\nnode scripts/gen-corpus-bundle.mjs\ncargo test --locked\n\nnpm ci\nnpm run typecheck\nnpm test'
+
+======================================================================
+FAIL: test_every_linux_cargo_job_installs_mold_or_opts_out (scripts.tests.test_fast_linker.FastLinker.test_every_linux_cargo_job_installs_mold_or_opts_out) (workflow='publish-tester-release.yml', job='publish-tester-release')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/workspace/repos/codex/.worktrees/stc44-speed/scripts/tests/test_fast_linker.py", line 55, in test_every_linux_cargo_job_installs_mold_or_opts_out
+    self.assertEqual((job.get("env") or {}).get("RUSTFLAGS"), "")
+AssertionError: None != ''
+
+======================================================================
+FAIL: test_every_linux_cargo_job_installs_mold_or_opts_out (scripts.tests.test_fast_linker.FastLinker.test_every_linux_cargo_job_installs_mold_or_opts_out) (workflow='tranche-3-ci.yml', job='desktop-typecheck-and-test')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/workspace/repos/codex/.worktrees/stc44-speed/scripts/tests/test_fast_linker.py", line 57, in test_every_linux_cargo_job_installs_mold_or_opts_out
+    self.assertRegex(runs, INSTALLS_MOLD)
+AssertionError: Regex didn't match: 'apt-get install[^\\n]*(\\\\\\n[^\\n]*)*\\bmold\\b' not found in '\n\n\nsudo apt-get update -y\nsudo apt-get install -y \\\n  libwebkit2gtk-4.1-dev \\\n  libappindicator3-dev \\\n  librsvg2-dev \\\n  patchelf\n\nscripts/fetch-pcgen-oracle.sh --dest "$HOME/workspace/repos/pcgen" --quiet\necho "PCGEN_REPO_DIR=$HOME/workspace/repos/pcgen" >> "$GITHUB_ENV"\necho "PCGEN_CORPUS_ROOT=$HOME/workspace/repos/pcgen/data" >> "$GITHUB_ENV"\n\ncargo test --locked --workspace\nnode scripts/gen-corpus-bundle.mjs\ncargo test --locked\n\nnpm ci\nnpm run typecheck\nnpm test'
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.328s
+
+FAILED (failures=7)

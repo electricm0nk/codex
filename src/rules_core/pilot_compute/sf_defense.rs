@@ -416,10 +416,10 @@ pub(crate) mod seed_support {
     use super::*;
     use crate::rules_core::corpus_loader::live_sheet_rules_for;
 
-    pub const HAND_VALUES: &str = "docs/release/SD-37-starfinder-1e/artifacts/epic_0/seed-hand-values.md";
-    pub const INITIATIVE_HAND_VALUES: &str = "docs/release/SD-37-starfinder-1e/artifacts/epic_4/E4.2-initiative-hand-values.md";
-    pub const SPELL_DC_HAND_VALUES: &str = "docs/release/SD-37-starfinder-1e/artifacts/epic_4/E4.4-spell-dc-hand-values.md";
-    pub const LOADOUT_HAND_VALUES: &str = "docs/release/SD-37-starfinder-1e/artifacts/epic_4/E4.5-loadout-hand-values.md";
+    pub const HAND_VALUES: &str = "tests/fixtures/starfinder/seed-hand-values.md";
+    pub const INITIATIVE_HAND_VALUES: &str = "tests/fixtures/starfinder/initiative-hand-values.md";
+    pub const SPELL_DC_HAND_VALUES: &str = "tests/fixtures/starfinder/spell-dc-hand-values.md";
+    pub const LOADOUT_HAND_VALUES: &str = "tests/fixtures/starfinder/loadout-hand-values.md";
 
     pub fn package() -> &'static SheetRulePackage {
         live_sheet_rules_for(GameSystem::Starfinder1e).expect("the Starfinder package loads (data/starfinder-1e/sheet_rules)")

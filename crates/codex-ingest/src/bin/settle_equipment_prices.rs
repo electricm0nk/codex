@@ -1,5 +1,5 @@
 //! Settles equipment prices into the converted corpus and the Market's tables (SD-41 E1.9,
-//! `docs/release/SD-41-gear-and-equipment-sets/decisions.md §26`).
+//! `docs/stc/stc-41-gear-and-equipment-sets/decisions.md §26`).
 //!
 //! The operator: "fix the converter so prices derive as PCGen's data defines them; prices still
 //! missing come from d20pfsrd.com into ONE checked-in list with the page URL per item". So, for
@@ -148,7 +148,7 @@ fn table_book(rel: &Path) -> Option<String> {
 /// The Market price census's record side (SD-41 E1.8's cause classifier, moved here by E1.15 so the
 /// desktop census reads no ingest token, `decisions.md §17`): per corpus equipment key, its
 /// records, the converter cause its first record shows and its eqmods' cost kinds.
-const PRICE_CAUSES: &str = "docs/release/SD-41-gear-and-equipment-sets/artifacts/epic_1/E1.8/corpus-price-causes.json";
+const PRICE_CAUSES: &str = "tests/fixtures/market/corpus-price-causes.json";
 
 fn census_tokens<'a>(data: &'a Value, name: &str) -> Vec<&'a str> {
     data["raw_tokens"]

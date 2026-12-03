@@ -2,7 +2,7 @@
 
 Actor `closure-derived`. Card `apply-derived-check`. Branch `tranche/9`, base `9fec7f14`.
 
-Filed here rather than in `docs/release/SD-30-class-feature-archetype-bundle/progress.md`
+Filed here rather than in `docs/stc/stc-30-class-feature-archetype-bundle/progress.md`
 because the sibling agent `sd30-refresh` holds that package concurrently. That package's
 docs are untouched by this run.
 
@@ -64,7 +64,7 @@ can carry the fact "this unit's evaluator-vs-fixture check passed". So passing t
 is *necessary but not sufficient*, and the missing half is a `done` rung in a table that
 lives outside this repo.
 
-This repo already knew. `docs/release/SD-32-instrument-coverage-and-consumer-wiring/artifacts/derive-movable-mass.py`
+This repo already knew. `docs/stc/stc-32-instrument-coverage-and-consumer-wiring/artifacts/derive-movable-mass.py`
 labels its largest bucket, 6,619 units, in its own words:
 
 ```
@@ -204,7 +204,7 @@ The verdict table transcribed here reproduces the live dashboard exactly, and re
 a known-truth movement independently:
 
 ```
-python3 docs/release/SD-32-instrument-coverage-and-consumer-wiring/artifacts/derive-movable-mass.py
+python3 docs/stc/stc-32-instrument-coverage-and-consumer-wiring/artifacts/derive-movable-mass.py
 #   re-derived: {'done': 3464, 'held': 9455, 'in-progress': 716,
 #                'not-started': 21303, 'unmeasurable': 3547, 'deferred': 36}
 #   dashboard : {'done': 3464, 'held': 9455, ...}

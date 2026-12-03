@@ -100,7 +100,7 @@ pub(crate) struct GenericChassisRow {
 /// converted record actually came from (book-precedence deduplicated, see
 /// [`generic_class_records`]), its converted level ceiling, and its
 /// converted `tags`. SD-36 Epic F0a
-/// (`docs/release/SD-36-consolidation/epic-f-class-completion.md` §2): the
+/// (`docs/stc/stc-36-consolidation/epic-f-class-completion.md` §2): the
 /// permanent class-census instrument (`rules_core::class_census`) merges
 /// this list with every other class registry the engine reads, the same
 /// shape [`crb_untabled_class_chassis::covered_classes`](super::crb_untabled_class_chassis::covered_classes)
@@ -190,7 +190,7 @@ pub(crate) fn record(class_id_str: &str) -> Option<&'static ClassChassis> {
 /// other unrecognized class id already produces).
 pub(crate) fn resolve(class_id_str: &str, level: u8) -> Option<GenericChassisRow> {
     // Only a real `"class:<slug>"` id. A bare slug (`"wizard"`) is not a class
-    // id any other dispatch arm accepts either (`sd20_contract_pilot_receipt`
+    // id any other dispatch arm accepts either (`pilot_receipt_preserves_chassis_and_diagnostics`
     // relies on bare `"wizard"` being unsupported); before SD-36 Epic F2a no
     // bare slug collided with this population, but `core_rulebook`'s base
     // classes would.

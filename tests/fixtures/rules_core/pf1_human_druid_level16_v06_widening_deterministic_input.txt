@@ -1,7 +1,7 @@
 # v0.6 deterministic Human Druid level 16 progression fixture.
 # Widens the accepted deterministic PF1 Core Rulebook Human Druid
 # level-1..level-15 prepared divine spell-bearing baseline
-# (tests/fixtures/rules_core/pf1_human_druid_level15_sd18_widening_deterministic_input.txt)
+# (tests/fixtures/rules_core/pf1_human_druid_level15_widening_deterministic_input.txt)
 # to level 16 as chosen input only. It names selections; it does not
 # contain derived, computed, or parity values. It preserves the accepted
 # Human race-choice seam (ability-bonus and bonus-feat), the deterministic
@@ -53,4 +53,3 @@ feat=feat:dodge
 choice=choice:druid_nature_bond:bond:animal_companion
 choice=choice:human_bonus_feat:feat:dodge
 choice=choice:human_ability_bonus:ability:wisdom
-provenance=programs/codex/requirements/SD-18-core-rules-breadth/scope-draft.md

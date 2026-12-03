@@ -75,6 +75,18 @@ function verifiesThePathfinderSheetRendersInsideTheFrame() {
   assert(left.includes("renderSheetRegion('leftRail')"), 'the rail (with Show Progression) is the left column');
 }
 
+function verifiesTheStarfinderAndCyberpunkSheetsRenderInsideTheFrame() {
+  // SD-43 E2.2: the Starfinder and Cyberpunk RED sheets render inside the shared frame (SheetFrame),
+  // not a page-flow <section> that scrolls the whole window. No DOM on this box: pin the source.
+  // STC-44 E3.3 moved these checks here from SheetFrameSfCpr.test.ts.
+  for (const file of ['StarfinderCharacterSheet.tsx', 'CyberpunkCharacterSheet.tsx']) {
+    const source = readFileSync(new URL(`./${file}`, import.meta.url), 'utf8');
+    assert(source.includes("import { SheetFrame } from './SheetFrame'"), `${file} imports SheetFrame`);
+    assert(source.includes('<SheetFrame'), `${file} renders inside SheetFrame`);
+    assert(!source.includes("marginTop: '1.5rem' }}>\n      <div style={{ alignItems"), `${file} no longer opens a page-flow section`);
+  }
+}
+
 function verifiesShowProgressionStaysInView() {
   // Item 21: the button showed cut off under the dock. The rail now scrolls inside itself (Q-17.1), and the
   // button's box sticks to the rail's bottom edge, so it shows in full at any window height.
@@ -90,4 +102,5 @@ verifiesOnlyTheThreeColumnsScroll();
 verifiesTheBarIsOpaqueAndBelowEveryDialog();
 verifiesTheMarkupPlacesEachSlot();
 verifiesThePathfinderSheetRendersInsideTheFrame();
+verifiesTheStarfinderAndCyberpunkSheetsRenderInsideTheFrame();
 console.log('SheetFrame.test.ts: all assertions passed');

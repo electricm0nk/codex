@@ -1,0 +1,6 @@
+  - HTML: script code is read as data (string_or_data), not split into identifiers and strings
+  - txt/tsv/csv/lst/pcg: '#' opens a comment only at line start; a format with another comment mark is all data
+  test_or_function_name: 16 -> 3
+  other_identifier: 226 -> 205
+  string_or_data: 2744 -> 2714
+PASS: no class rose above the baseline

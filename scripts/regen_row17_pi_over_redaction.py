@@ -66,7 +66,7 @@ sys.path.insert(0, os.path.join(REPO_ROOT, "scripts"))
 
 from ingest_ability import corpus_root, read_row, row_tokens  # noqa: E402
 from ingest_generic_kind import declared_pi, desc_value  # noqa: E402
-from sd32_t9_pi_review_feat_equipment import (  # noqa: E402
+from pi_review_feat_equipment import (  # noqa: E402
     extract_free_text,
     normalized_term_hit,
 )

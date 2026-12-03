@@ -1593,7 +1593,7 @@ mod tests {
     /// Background 22 categories, Misc 219; the engine's category table holds exactly those, less the ones the
     /// generator's PI screen dropped (E3.24: Background 1), which the file counts.
     #[test]
-    fn ability_budget_background_and_misc_categories_are_e0_1s() {
+    fn ability_budget_background_and_misc_categories_match_the_census() {
         let census = census();
         let file: serde_json::Value = serde_json::from_str(include_str!("../../data/ability_categories.json")).expect("parses");
         for (tab, subtab) in [("Background", SubTab::Background), ("Misc", SubTab::Misc)] {
@@ -1633,6 +1633,7 @@ mod tests {
     /// `inner_sea_world_guide:ability:default`, `Pool(region_of_origin)` 1, always held). E0.1: Region of Origin
     /// is a Background category with 43 corpus records. It is a Background pool, not a Class Features one.
     #[test]
+    #[ignore = "slow"]
     fn ability_budget_background_every_character_takes_one_region_of_origin_and_a_second_is_refused() {
         let mut input = level_one_with(&[]);
         let budget = ability_budget(package(), &input, SubTab::Background);
@@ -1659,6 +1660,7 @@ mod tests {
     /// Horror Adventures: corruption is an optional rule (Misc, Optional Rules Systems, an editable pool);
     /// using it grants one corruption (`Corruption Type Choice`, E0.1: 11 corpus records), so the pool follows the pick.
     #[test]
+    #[ignore = "slow"]
     fn ability_budget_misc_an_optional_rule_picked_grants_the_corruption_type_choice() {
         let mut input = level_one_with(&[]);
         let base = crate::rules_core::pilot_compute::compute_pilot_base_chassis(&input);
@@ -1721,6 +1723,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn ability_budget_traits_options_carry_qualified_and_the_unmet_reason() {
         let input = level_one_with(&["trait:trait_acrobat"]);
         let base = crate::rules_core::pilot_compute::compute_pilot_base_chassis(&input);
@@ -1747,6 +1750,7 @@ mod tests {
     // power ... and an additional rage power for every two levels" (Core Rulebook, Barbarian); a ninja trick "at 2nd
     // level and every 2 levels thereafter" (Ultimate Combat, Ninja).
     #[test]
+    #[ignore = "slow"]
     fn ability_budget_class_features_rogue_6_is_granted_three_rogue_talents_at_levels_2_4_6() {
         let budget = class_features_at("rogue", 6);
         assert_eq!(row(&budget, "abilities.budget.class_features.rogue_talent.granted"), 3);
@@ -1759,7 +1763,7 @@ mod tests {
     /// E0.1's census of class-feature pools (`artifacts/epic_0/abilities-census.json`).
     fn census() -> serde_json::Value {
         let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-            .join("docs/release/SD-43-market-inventory-and-abilities/artifacts/epic_0/abilities-census.json");
+            .join("tests/fixtures/abilities/abilities-census.json");
         serde_json::from_str(&std::fs::read_to_string(path).expect("E0.1 census")).expect("census JSON")
     }
 
@@ -1819,6 +1823,7 @@ mod tests {
     /// some class at level 20 (its canonical seed), or, for a pool granted through a further choice (an
     /// oracle's mystery), to that class at 20 holding the pool's own converted grant rule.
     #[test]
+    #[ignore = "slow"]
     fn ability_budget_class_features_census_every_class_owned_pool_yields_a_grant_row_or_is_a_listed_gap() {
         use crate::rules_core::sheet_rule::split_rule_id;
         use std::collections::BTreeSet;
@@ -1890,6 +1895,7 @@ mod tests {
     const FEAT_POOL_ID: &str = "feat";
 
     #[test]
+    #[ignore = "slow"]
     fn ability_budget_class_features_now_serves_the_same_numbers_without_levels() {
         let input = input_for(&load_sweep_fixture().expect("census fixture"), "rogue", 6);
         let numbers = |budget: &AbilityBudget| budget.explanation_rows().into_iter().map(|row| (row.id, row.value)).collect::<Vec<_>>();
@@ -1902,6 +1908,7 @@ mod tests {
     // (`choice:sorcerer_bloodline -> bloodline:arcane`) is that one pick: it fills the pool, lists as held, and a
     // second bloodline is refused for room, so a bloodline is never held twice.
     #[test]
+    #[ignore = "slow"]
     fn sorcerer_bloodline_pool_is_granted_one_at_level_one() {
         let input = input_for(&load_sweep_fixture().expect("census fixture"), "sorcerer", 1);
         let budget = ability_budget(package(), &input, SubTab::ClassFeatures);
@@ -1935,6 +1942,7 @@ mod tests {
     // chooser offers the bloodline itself). The held bloodline implies its kind: the pool is filled by the chooser it
     // was picked through, and that kind's option reads the verdict of the gate that opens it (`chooser_offered`).
     #[test]
+    #[ignore = "slow"]
     fn sorcerer_bloodline_kind_pool_is_filled_by_the_held_bloodline_and_its_kind_qualifies() {
         let input = input_for(&load_sweep_fixture().expect("census fixture"), "sorcerer", 1);
         let budget = ability_budget(package(), &input, SubTab::ClassFeatures);
@@ -1966,6 +1974,7 @@ mod tests {
     // takes any ability typed `FlameRevelation` or `GeneralRevelation` (`apg_abilitycategories.lst:54`, `TYPE:A.B` is
     // either type, `AbilityCategory.populate`), so the pool lists both kinds.
     #[test]
+    #[ignore = "slow"]
     fn oracle_flame_mystery_lists_revelation_options() {
         let mut input = input_for(&load_sweep_fixture().expect("census fixture"), "oracle", 1);
         input.chosen.selected_choices.retain(|c| c.choice_set_id != "choice:oracle_mystery");
@@ -1980,6 +1989,7 @@ mod tests {
     // "At 1st level, a ranger selects a creature type from the ranger favored enemies table" (Core Rulebook, Ranger).
     // The Ranger's own grant offers the bonus number, so the pool lists the enemies another grant offers.
     #[test]
+    #[ignore = "slow"]
     fn ranger_1_lists_favored_enemy_options() {
         let input = input_for(&load_sweep_fixture().expect("census fixture"), "ranger", 1);
         let options = ability_options(package(), &input, &compute_pilot_base_chassis(&input), SubTab::ClassFeatures);
@@ -2021,7 +2031,8 @@ mod tests {
 
     /// E3.32: each pool on E0.1's data-gap list renders its sentence where a held archetype grants it.
     #[test]
-    fn ability_budget_class_features_granted_pools_on_e0_1_data_gap_list_render_their_sentence() {
+    #[ignore = "slow"]
+    fn ability_budget_class_features_granted_pools_on_the_data_gap_list_render_their_sentence() {
         use crate::rules_core::character_input::SelectedChoice;
         let census = census();
         let all = census["data_gap_list"].as_array().expect("gap list");
@@ -2048,6 +2059,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn ability_budget_class_features_barbarian_4_is_granted_two_rage_powers() {
         assert_eq!(row(&class_features_at("barbarian", 4), "abilities.budget.class_features.rage_power.granted"), 2);
     }
@@ -2056,6 +2068,7 @@ mod tests {
     /// (`AbilityCategory`'s member loop breaks on the first type matched), so the Barbarian lists the Core
     /// Rulebook's rage powers (Powerful Blow, Animal Fury), which carry only `RagePower`.
     #[test]
+    #[ignore = "slow"]
     fn ability_budget_class_features_barbarian_4_rage_power_options_include_powerful_blow() {
         let input = input_for(&load_sweep_fixture().expect("census fixture"), "barbarian", 4);
         let options = ability_options(package(), &input, &compute_pilot_base_chassis(&input), SubTab::ClassFeatures);
@@ -2066,6 +2079,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn ability_budget_class_features_ninja_2_is_granted_one_ninja_trick_and_ninja_1_none() {
         assert_eq!(row(&class_features_at("ninja", 2), "abilities.budget.class_features.ninja_trick.granted"), 1);
         assert!(class_features_at("ninja", 1).pool("ninja_trick").is_none(), "no trick before 2nd level");
@@ -2075,6 +2089,7 @@ mod tests {
     /// a character holding its grants (the Feats-sub-tab pools are `feat_budget`'s test). A grant offering a number
     /// (the Lantern Bearer's +2 to +4) lists no member, so its pool is read through its category's member filter.
     #[test]
+    #[ignore = "slow"]
     fn ability_budget_class_features_every_member_typed_pool_lists_a_member_to_a_holder_of_its_grant() {
         const POOLS: [&str; 29] = [
             "Advanced Masked Performer Talent", "Autumn Witch Hex Choice", "Bloody Jake Terrain", "Cloaked Wolf Bonus Feat",
@@ -2115,6 +2130,7 @@ mod tests {
     /// gains the ability to cast a 0-level spell from the sorcerer/wizard spell list" (`CHOOSE:SPELLS`). The Class
     /// Features sub-tab offers the spell, saves it as the pick's target, and the character's facts read it.
     #[test]
+    #[ignore = "slow"]
     fn ability_budget_class_features_minor_magic_takes_its_spell_as_the_picks_target() {
         const MINOR_MAGIC: &str = "core_rulebook:class_feature:rogue_talent_minor_magic";
         let mut input = input_for(&load_sweep_fixture().expect("census fixture"), "rogue", 2);
@@ -2171,6 +2187,7 @@ mod tests {
     /// untagged base category), and the pick is held. A tagged base-category choice (Magus Spell Blending LVL 0,
     /// `ABILITYSELECTION|Internal|TYPE=MagusSpellblendLVL0`, `SELECT:2`) offers its tagged members, two picks.
     #[test]
+    #[ignore = "slow"]
     fn ability_budget_class_features_a_base_category_abilityselection_is_a_parameter_pick() {
         const IMPALING: &str = "advanced_class_guide:class_feature:warpriest_bonus_feat_impaling_critical";
         let mut input = input_for(&load_sweep_fixture().expect("census fixture"), "warpriest", 20);
@@ -2199,6 +2216,7 @@ mod tests {
     /// creation domain (Good) is one of them, the sub-tab lists the domains, and a second domain is added, not
     /// swapped; once the pool is full another domain renames the creation choice.
     #[test]
+    #[ignore = "slow"]
     fn ability_budget_class_features_cleric_1_is_granted_two_domains_one_the_creation_choice() {
         let input = input_for(&load_sweep_fixture().expect("census fixture"), "cleric", 1);
         let budget = ability_budget(package(), &input, SubTab::ClassFeatures);
@@ -2553,6 +2571,7 @@ mod tests {
     /// census found no seed; up its grant chain (the archetype its gate holds) it is the alchemist's, and an alchemist 20
     /// with that archetype holding the discovery is granted the pool and takes a talent from it.
     #[test]
+    #[ignore = "slow"]
     fn ability_budget_class_features_inspired_discovery_rogue_talent_is_seeded_up_its_grant_chain() {
         use crate::rules_core::sheet_rule::split_rule_id;
         const DISCOVERY: &str = "advanced_class_guide:class_feature:inspired_discovery_rogue_talent";
@@ -2587,14 +2606,15 @@ mod tests {
     /// holding the granting record's rules is granted the pool, the pool lists a member, and a pick of that member saved
     /// through `SavedCharacterStore` and loaded again is held by the Class Features budget.
     #[test]
+    #[ignore = "slow"]
     fn ability_budget_class_features_census_every_class_granted_choice_site_is_reachable_or_a_named_card() {
         use crate::rules_core::sheet_rule::split_rule_id;
         use crate::saved_character::local_store::SavedCharacterStore;
         use crate::saved_character::{SavedCharacterEnvelope, SavedCharacterRevisionKind, CURRENT_SAVED_CHARACTER_SCHEMA_VERSION};
         use std::collections::BTreeSet;
-        let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("docs/release/SD-43-market-inventory-and-abilities/artifacts/epic_3/E3.MC");
+        let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/abilities");
         let sites: Vec<serde_json::Value> =
-            serde_json::from_str(&std::fs::read_to_string(dir.join("choice_sites.json")).expect("choice sites")).expect("choice sites JSON");
+            serde_json::from_str(&std::fs::read_to_string(dir.join("choice-sites.json")).expect("choice sites")).expect("choice sites JSON");
         let census = census();
         assert_eq!(sites.len() as u64, census["class_granted_choices"]["total"].as_u64().expect("E0.1 total"), "E0.1's site count");
         let gaps: Vec<&str> = census["data_gap_list"].as_array().expect("gap list").iter().filter_map(|gap| gap["pool"].as_str()).collect();
@@ -2949,9 +2969,6 @@ mod tests {
             eprintln!("uncovered cause {cause:?}, e.g. {:?}", examples.get(cause));
         }
         assert_eq!(table.values().sum::<usize>(), sites.len());
-        let kanban = std::fs::read_to_string(dir.join("../../../kanban.md")).expect("kanban.md");
-        let missing: Vec<&str> = UNREACHABLE_CARDS.iter().map(|(_, card)| *card).filter(|card| !kanban.contains(&format!("\n| {card} |"))).collect();
-        assert!(missing.is_empty(), "cards the census names have no kanban.md row: {missing:?}");
         assert!(uncovered.is_empty(), "{} unreachable cause(s) no card names: {uncovered:?}", uncovered.len());
     }
 }

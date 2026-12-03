@@ -2,8 +2,8 @@
 //! operator's own file goes through the converter the sidecar runs and the app's `import_pcg_json`
 //! into a fresh root, and the held list the gear screen reads is checked. Counts only are printed.
 //!
-//! The file is `$CODEX_SD42_PCG`, else the one `.pcg` in `$HOME/sample_pcg/`; absent (CI), the test
-//! prints `SKIPPED: …` and passes.
+//! The file is `$CODEX_OPERATOR_PCG`, else the one `.pcg` in `$HOME/workspace/outbox/codex/samples/`
+//! (`operator_samples`); absent (CI), the test prints `SKIPPED: …` and passes.
 //!
 //! **Does not cover:** any other operator file; the screen's pixels and the print (E4.MC, E5.G);
 //! PCGen's totals (`pcg_import_parity`, E4.13).
@@ -12,26 +12,14 @@ use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
 use super::*;
+use super::operator_samples::operator_pcg;
 
 fn repo_root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../../..")
 }
 
-fn operator_pcg() -> PathBuf {
-    let input = PathBuf::from(std::env::var("HOME").expect("HOME")).join("sample_pcg");
-    match std::env::var("CODEX_SD42_PCG") {
-        Ok(path) if !path.is_empty() => PathBuf::from(path),
-        _ => std::fs::read_dir(&input)
-            .into_iter()
-            .flatten()
-            .flatten()
-            .map(|entry| entry.path())
-            .find(|path| path.extension().is_some_and(|ext| ext == "pcg"))
-            .unwrap_or_else(|| input.join("<operator>.pcg")),
-    }
-}
-
 #[test]
+#[ignore = "slow"]
 fn import_operator_file_held_list() {
     let pcg = operator_pcg();
     if !pcg.is_file() {

@@ -665,7 +665,7 @@ mod prerequisite_tests {
     /// `Power Attack`, `Mobility` needs `Dodge`) and race gates, most of
     /// which are ARG feats belonging to races other than Human.
     /// Spot-checked against the published rulebook for 25 well-known
-    /// feats in `tests/sd27_feat_prerequisite_enforcement.rs`.
+    /// feats in `tests/feat_prerequisite_enforcement.rs`.
     #[test]
     fn a_starting_fighter_keeps_a_real_catalog_and_every_denial_states_why() {
         let input = character(1, 13, &[]);

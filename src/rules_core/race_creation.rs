@@ -17,7 +17,7 @@
 //! crb::race_tables::RaceId) — the original seven-variant CRB enum — while
 //! the product had long since moved to the corpus-driven
 //! [`RaceCorpus`](crate::rules_core::race_resolver::RaceCorpus). The gap is
-//! recorded three times over in `docs/release/SD-31-corpus-closure-grind/
+//! recorded three times over in `docs/stc/stc-31-corpus-closure-grind/
 //! artifacts/OPEN-ISSUES.md` (rows 170, 207, 226), each naming this exact
 //! remedy: point the classifier at the mechanism the product really uses.
 //!

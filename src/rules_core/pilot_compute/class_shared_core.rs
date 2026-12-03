@@ -2136,7 +2136,7 @@ pub fn compute_pilot_base_chassis(input: &CharacterInput) -> PilotBaseChassisCom
     // `class_feature.fighter.bravery` explanation well after
     // `compute_class_chassis` already returned). An EARLIER call site inside
     // `compute_class_chassis` itself was tried first and found live-broken:
-    // `sd20_contract_level_up_preview.rs::
+    // `level_up_preview_matches_level_up_engine.rs::
     // compute_level_up_preview_carries_real_fighter_level_2_grants` failed,
     // because at that earlier point `explain_fighter_class_features` had not
     // run yet, so this module's own already-computed-slug collision guard
@@ -2451,7 +2451,7 @@ pub(super) const DWARF_RACE_ID: &str = "race:dwarf";
 /// records' `suppressed_by_flag`). `decisions.md §26`: a standard trait applies
 /// **iff** no selected alternate has set its flag, so these are the exact
 /// strings that decide whether each record below is emitted.
-/// `tests/sd27_alternate_racial_trait_reachability.rs` pins every one of them
+/// `tests/race_rules/alternate_racial_traits_change_computed_values.rs` pins every one of them
 /// against the on-disk corpus, so a renamed flag is a failing test rather than
 /// a record that silently stops swapping.
 pub(super) const DWARF_REPLACE_VISION_FLAG: &str = "Dwarf_ReplaceVision";
@@ -2603,7 +2603,7 @@ pub(super) const HALF_ELF_ABILITY_BONUS_CHOICE_ID: &str = "choice:half_elf_abili
 /// Derived by scanning every ARG alternate's declared bonus chains
 /// (`pcgen_import::ingest_record::bonus_chain_qualifiers`) against the
 /// engine's computed-total surface, not asserted —
-/// `tests/sd27_alternate_racial_trait_reachability.rs` re-runs that scan and
+/// `tests/race_rules/alternate_racial_traits_change_computed_values.rs` re-runs that scan and
 /// pins the whole set of eleven.
 ///
 /// **It stacks, unlike the ten skill bonuses.** The corpus chain carries no
@@ -2621,7 +2621,7 @@ pub(super) const HALF_ELF_ABILITY_BONUS_CHOICE_ID: &str = "choice:half_elf_abili
 /// # This list is a measurement, not a selection
 ///
 /// The sibling of [`ALTERNATE_TRAIT_SELECTED_SKILL_BONUSES`], and derived the
-/// same way: `tests/sd27_alternate_racial_trait_reachability.rs` rescans every
+/// same way: `tests/race_rules/alternate_racial_traits_change_computed_values.rs` rescans every
 /// alternate's declared bonus chains
 /// (`pcgen_import::ingest_record::bonus_chain_qualifiers`) against the
 /// engine's computed-total surface
@@ -2892,7 +2892,7 @@ pub(super) fn nagaji_hypnotic_gaze_dc(charisma_modifier: i16) -> i16 {
 
 // -------------------------------------------------------------------------------------------
 // SD31-W26-RACETRAIT-001 — the race-trait FORMULA compute seam, folded into SD-33 per
-// `docs/release/SD-31-corpus-closure-grind/artifacts/OPEN-ISSUES.md` row 365's remediation
+// `docs/stc/stc-31-corpus-closure-grind/artifacts/OPEN-ISSUES.md` row 365's remediation
 // path (a): the seam + fixtures are real, correct, reusable work (reviewer-confirmed); only
 // the race-level `FORMULA_RACE_TRAIT_RACES` doneness-credit const from the original branch was
 // the gaming vector, and it is deliberately NOT ported here — this seam is wired unconditionally
@@ -3243,7 +3243,7 @@ pub(super) fn ground_selected_companion_or_default(
 /// in this engine already has, and the key survives verbatim after the first
 /// colon (the corpus keys contain no colon of their own, verified across all
 /// 156 ingested records by
-/// `tests/sd27_alternate_racial_trait_reachability.rs`).
+/// `tests/race_rules/alternate_racial_traits_change_computed_values.rs`).
 pub const RACE_ALTERNATE_TRAIT_SELECTION_PREFIX: &str = "race_trait:";
 
 /// Wraps a corpus alternate-racial-trait key into the persisted selection id.
@@ -3327,7 +3327,7 @@ pub(super) fn replaced_by_alternate_trait(input: &CharacterInput, flag: &str) ->
 ///
 /// # This list is a measurement, not a selection
 ///
-/// `tests/sd27_alternate_racial_trait_reachability.rs` re-derives it by
+/// `tests/race_rules/alternate_racial_traits_change_computed_values.rs` re-derives it by
 /// scanning all 153 alternates' declared bonus chains
 /// (`pcgen_import::ingest_record::bonus_chain_qualifiers`) against the engine's own
 /// computed-total surface, and fails if the two disagree in either direction.
@@ -3777,14 +3777,14 @@ pub(super) fn race_display_label(race_id: &str) -> String {
 /// in this file, each with an existing `tests/*.rs` file asserting that
 /// class's own base-attack/base-save stay claim-blocked / not integrated
 /// into the generic `class_chassis.base_attack_bonus` pillar (e.g.
-/// `tests/sd13_rogue_level1_chassis_baseline.rs`'s own doc comment: "not
+/// `tests/class_features/rogue_level1_chassis.rs`'s own doc comment: "not
 /// wired into compute_fighter_chassis, compute_total_saves, or
 /// compute_combat_baseline"). Widening `table_class_id` to all 11 in one
 /// step broke ~60 of those pre-existing negative-control assertions across
 /// ~15 QA-owned test files in this task's own RED/GREEN loop -- confirmed
 /// by running `cargo test --test '*' --no-fail-fast` before scoping back
 /// down to a narrower allowlist. Rogue's own equivalent standalone tests
-/// (`sd13_rogue_level1_chassis_baseline.rs`) still broke by that narrower
+/// (`rogue_level1_chassis.rs`) still broke by that narrower
 /// change and were flagged to `qa` directly rather than silently pushed;
 /// widening the other classes is one class (and one coordinated test
 /// update) at a time (`class-multiclass-breadth-scoping.md`, risks item 8).

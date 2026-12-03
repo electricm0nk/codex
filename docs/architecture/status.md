@@ -3,11 +3,11 @@
 > Scope: what is real, working product surface today across the whole repo, and what is stubbed, partially wired, or deferred — superseding the root README's "Current state" section.
 > Last verified: **2026-11-29 against `tranche-43` (SD-43 E7.3)** for the Tauri command count (169) and the Abilities tab (seven sub-tabs on one engine budget module, `src/rules_core/ability_budget.rs`; E3.33 and E3.34, 42 and 6 class-granted sites, are forwarded to SD-44). Earlier pass: **2026-11-20 against `tranche-22` (`fc465cddd1`, SD-42 E5.3)**: the Tauri command count is 158 (35 added, the five `campaign_drive.rs` commands removed), the Campaign manager row (a campaign folder), the `.pcg` import row, the Markdown editor and Linux release rows, and the `drive_*` and conflict-merge gap rows. Earlier pass: **2026-11-16 against `tranche-21` (`be27ecc83d`, SD-41 E5.3)**: the Tauri command count is 128 (12 added, none removed), the Market and held equipment row (gear screen, equipment sets, containers, Buy Custom, Create, prices), the Printed sheet row (Inventory by location, page-1 changes, logos), the campaign write-through row and the `drive_list_campaigns` gap row. Earlier pass: **2026-11-14 against `tranche-20` (`2fd74a5c15`, SD-40 E5.4)**: the Tauri command count is 116 (the two hit-point tracking commands removed), the Printed sheet row (Pathfinder grid layout, 30 looks, eight sections) and the Character Hub row (no HP tracking; Languages, Biography and Notes). Earlier pass: **2026-11-07 against `tranche-19` (`e5c7415d7f`)**: the Tauri command count is 118 and the Real today table gains the printed-PDF, Market and `.pcg` import rows (`apps/desktop/src-tauri/src/print/`, `main.rs` `generate_handler!`). Earlier pass: **2026-10-15 against `tranche-18` (`9d23977679`, SD-38 closure truth-up)**: Cyberpunk RED rows added (Posture, Real today,
 > Known gaps); the Tauri command count was 103; the Cyberpunk corpus, licence and ui-smoke figures are release-notes `R-n` figures (R-4 to R-7), re-derived by
-> `python3 -I docs/release/SD-38-cyberpunk-red/artifacts/epic_7/E7.8_check.py --plant` (run on this tree, see the SD-38 `receipts.md`), and the starter row counts are the SD-38 E7.1 receipt's.
+> `python3 -I docs/stc/stc-38-cyberpunk-red/artifacts/epic_7/E7.8_check.py --plant` (run on this tree, see the SD-38 `receipts.md`), and the starter row counts are the SD-38 E7.1 receipt's.
 > Claims critic (SD-38 E7.9 part 2, 2026-10-15): the command-count arithmetic and the Starfinder ui-smoke figure below were corrected. Earlier: **2026-10-07 against `tranche/17` (`b99c3d4b02`, SD-37 closure truth-up)**: Starfinder 1e rows added
 > (Posture, Real today, Known gaps); the Pathfinder rules tables are a data package, so the table evidence cells
 > below point at `src/rules_core/rules_catalog/`; the Tauri command count is 86. Starfinder figures are the release
-> notes' `R-n` figures, re-derived by `python3 docs/release/SD-37-starfinder-1e/artifacts/epic_7/E7.6_check.py --plant`
+> notes' `R-n` figures, re-derived by `python3 docs/stc/stc-37-starfinder-1e/artifacts/epic_7/E7.6_check.py --plant`
 > (`RESULT PASS 20 figures` on this tree). Pathfinder class-census, roster and catalog figures were not re-derived this
 > pass and are the SD-36 Epic F closure values; the PF seed render hashes are unmoved (R-7).
 > Maintenance: pre-PR truth-up cycle per [README.md](./README.md) §Maintenance contract — fires before every PR via the architecture-truth-up skill
@@ -24,7 +24,7 @@ store are real, tested, and exercised end to end by `cargo test --locked`
 and `npm test`.
 
 **Classes, corpus-wide** (`cargo run --locked -j 8 --bin class_census -- --json <path>`,
-2026-09-26, `docs/release/SD-36-consolidation/artifacts/epic-f/stage-f4-f5/census-f5.json`):
+2026-09-26, `docs/stc/stc-36-consolidation/artifacts/epic-f/stage-f4-f5/census-f5.json`):
 the census merges every engine registry into **137** distinct class ids. **Every
 one of the 63 non-prestige ids reaches a fully `Computed` receipt at every
 level of its own sweep (63 of 63, 0 blocked)** — the classes of the Core
@@ -61,7 +61,7 @@ operator ruling (census `roster_offered=59`). Prestige classes are offered at
 level-up with their entry requirements printed met/unmet, never blocked. The desktop app ships a real, end-to-end character-creation,
 leveling, equipment, spellcasting, DM-toolkit, encounter-builder, and
 campaign-manager surface, independently verified by 76 automated UI-smoke
-rows: 66 of the first 69 green (`docs/release/SD-36-consolidation/artifacts/ui-smoke/final/RECEIPT.md`,
+rows: 66 of the first 69 green (`docs/stc/stc-36-consolidation/artifacts/ui-smoke/final/RECEIPT.md`,
 dated 2026-09-18; the other 3 are native OS file dialogs outside
 browser-automation's reach, not feature gaps) and the 7 Epic F4 class-roster
 and prestige level-up rows 7 of 7 green, with 4 of 4 regression rows
@@ -73,7 +73,7 @@ and prestige level-up rows 7 of 7 green, with 4 of 4 regression rows
 → `8582 8582 0 30`, release-notes R-5). Every sheet total comes from the `sf_*` readers over the records the character
 holds, checked against **160** SRD hand values for four seeds (Soldier 3, Mystic 5, Technomancer 5, Envoy 3; R-12) and
 against a real PCGen oracle run of 14 characters plus one drone: 782 oracle fields compared, 36 differ, 36 explained,
-0 unexplained (`sf_oracle_parity`, receipt `docs/release/SD-37-starfinder-1e/artifacts/epic_7/E7.1_cycle_receipt.md`;
+0 unexplained (`sf_oracle_parity`, receipt `docs/stc/stc-37-starfinder-1e/artifacts/epic_7/E7.1_cycle_receipt.md`;
 the 36 and the 1,413 engine fields the oracle exports no value for are re-derived as R-13). Starfinder has **no
 class census**: the Pathfinder census above says nothing about it, and the Starfinder denominators are the roster of
 four seeds and ten level-1 class builds, not every class at every level.
@@ -140,7 +140,7 @@ output, so this table can never again silently drift from what the engine
 actually measures.
 
 <!-- class-census:begin -->
-**Generated table — do not hand-edit this region.** Produced by `python3 scripts/gen_class_status_table.py` from a fresh `cargo run --locked -j 2 --bin class_census -- --json /tmp/census.json` sweep (`class_census`'s own `source_of_truth`: `codex::rules_core::pilot_compute::build_pilot_headless_receipt`). Re-derive and check for drift with `python3 scripts/gen_class_status_table.py --check` (also run as part of `scripts/verify.sh`'s `class-census` stage). Where this generated table disagrees with an earlier hand-written version of this section, the census wins — see the F0e commit body (`feat(sd36,epic-f0e): status.md class table generated from the census; F0 closed`) for what changed and why.
+**Generated table — do not hand-edit this region.** Produced by `python3 scripts/gen_class_status_table.py` from a fresh `cargo run --locked -j 2 --bin class_census -- --json /tmp/census.json` sweep (`class_census`'s own `source_of_truth`: `codex::rules_core::pilot_compute::build_pilot_headless_receipt`). Re-derive and check for drift with `python3 scripts/gen_class_status_table.py --check` (also run as part of `scripts/verify.sh`'s `class-census` stage). Where this generated table disagrees with an earlier hand-written version of this section, the census wins — see the F0e commit body (subject `status.md class table generated from the census; F0 closed`) for what changed and why.
 
 **Headline numbers** (each states its own denominator and the exact census JSON field it is read from; re-derive with `cargo run --locked -j 2 --bin class_census -- --json /tmp/census.json`, which also prints these same numbers to stdout as `ids=... computed=... blocked=...` / `prestige_swept=... prestige_alone_blocked=... prestige_mix_computed=...` / `mix_panel_swept=... mix_panel_computed=... mix_panel_blocked=...`):
 
@@ -193,7 +193,7 @@ Row-by-row evidence:
   `class_proficiency_sheet_rules::class_weapon_proficiency_view`; the
   census-wide remainder (3 of the 95 classes it walks, 0 non-prestige + 3
   prestige: diabolist, exalted, rivethun_emissary) is named with a mechanism per class in
-  `docs/release/SD-36-consolidation/artifacts/epic-f/reader-remainder.md`,
+  `docs/stc/stc-36-consolidation/artifacts/epic-f/reader-remainder.md`,
   pinned by `weapon_tables::every_census_class_has_a_known_proficiency_answer`.
 - **Prestige (74 ingested of 131 named; all 74 with a converted chassis row
   dispatched since SD-36 Epic F2a -- 56 before it, the CRB/APG 18 not; 0 of 74
@@ -219,9 +219,9 @@ Row-by-row evidence:
   cannot join is named (`multiclass.class_unsupported`,
   `multiclass.save_shape.{degraded,unrecognized,unknown}`); a prestige-only mix
   states `prestige_class.requires_base_class_levels`. Proved by
-  `tests/sd36_multiclass_any_class.rs` (four hand-worked mixes,
+  `tests/class_levels/multiclass_totals_match_hand_worked_sheets.rs` (four hand-worked mixes,
   `artifacts/epic-f/stage-f2-f3/f3b-hand-worked.md`) and
-  `tests/sd21_multiclass_fighter_wizard_chassis_computes.rs`.
+  `tests/class_levels/multiclass_fighter_wizard_chassis_computes.rs`.
 - **Desktop picker (59 of 63 `Computed` non-prestige classes offered)**:
   the Create picker reads `list_class_creation_roster`
   (`apps/desktop/src-tauri/src/character_hub.rs`), which serves
@@ -319,7 +319,7 @@ one duplicate = 38, the correct headline denominator.
 
 | Content kind | Live count | Books served | Evidence |
 |---|---|---|---|
-| Equipment | 8,119 entries | **29** distinct books | `apps/desktop/src-tauri/src/equipment_catalog.rs:440-475` (11 hand-mapped) ∪ `tests/equipment_gap_tables.rs:23-130` (27 non-zero gap-lane books) |
+| Equipment | 8,119 entries | **29** distinct books | `apps/desktop/src-tauri/src/equipment_catalog.rs:440-475` (11 hand-mapped) ∪ `tests/corpus_catalogs/equipment_gap_tables.rs:23-130` (27 non-zero gap-lane books) |
 | Spells | 2,481 entries | **26** distinct books, exhaustive (every `book_entries(BOOK_*)` call is non-zero and the 26 values sum to exactly 2,481, zero remainder) | `apps/desktop/src-tauri/src/spell_catalog.rs:946-974` |
 | Feats | 2,227 entries (1,578 hand-authored + 649 corpus-gap rows) | 23 books | `src/rules_core/rules_catalog/feats_all.rs:601,626` (the `1578` and `2227` assertions) |
 | Monsters | 330 Bestiary-1 creatures (46 hand-modelled + 284 chassis-only) + per-book counts | **22** books, exhaustive (`book_display_name`/`book_wire_code` each have exactly 22 match arms and panic on an unregistered book) | `apps/desktop/src-tauri/src/monster_catalog.rs:216-262` |
@@ -331,7 +331,7 @@ least 8", and "~20"** (each denominator is a count of book codes with a
 non-zero contribution, not an approximation):
 - **Equipment (29)**: 11 hand-mapped book codes (`equipment_catalog.rs:440-475`:
   CRB, APG, ACG, B1, ARG, PU, UI, UE, UM, UPSI, UC) ∪ 27 non-zero gap-lane
-  books (`tests/equipment_gap_tables.rs:23-130`'s `EXPECTED_PER_BOOK`, which
+  books (`tests/corpus_catalogs/equipment_gap_tables.rs:23-130`'s `EXPECTED_PER_BOOK`, which
   lists 28 books and asserts their rows total 1,973 — 27 of the 28 are
   non-zero, UM is 0 there because UM is already hand-mapped: ACG, AG, APG,
   ARG, B1, B2, B3, B4, BB, BOTD2, CRB, HA, ISC, ISG, ISI, ISM, ISR, ISTEM,
@@ -407,7 +407,7 @@ $ python3 -c "import json;print(json.load(open('site/status-data.json'))['overal
 The snapshot, its per-book detail under `site/status-data/`, and the public `campaign-codex.org` site
 that renders it now live in `electricm0nk/codex-web` (moved out of this repo with codex `800b09749b`;
 this repo no longer gates the file). **This is a statement about
-the corpus reaching a rendered sheet line under the sheet rule** (`docs/release/SD-35-corpus-sheet-completion/decisions.md
+the corpus reaching a rendered sheet line under the sheet rule** (`docs/stc/stc-35-corpus-sheet-completion/decisions.md
 §1`: a record is done when it renders a line a player could write — one final number, dice in final
 form, or the rule's own words; "the engine cannot model X" is a number to report, not an exemption).
 **It is not the same measurement as the Posture section's class/level `Computed`-receipt matrix
@@ -421,8 +421,8 @@ measure different things and must not be conflated.
 
 The detailed wave-by-wave history of how this number was reached (SD-29 through SD-33, dozens of
 integration cycles) is retired along with the instrument that produced it; it is not reproduced here.
-Anyone who needs it can read the superseded commits under `docs/release/SD-29-*` through
-`docs/release/SD-33-*` and `docs/retro/`.
+Anyone who needs it can read the superseded commits under `docs/stc/stc-29-*` through
+`docs/stc/stc-33-*` and `docs/retro/`.
 
 ## Real today
 
@@ -455,7 +455,7 @@ Anyone who needs it can read the superseded commits under `docs/release/SD-29-*`
 | IPC bridge liveness | `load_backend_health` returns the real crate version and compile-time git SHA | [desktop-app.md](./desktop-app.md) |
 | Homebrew authoring workbench | The Guard Stance proof package's validate/persist/preview round trip, read-only bridged to the desktop tester workbench | [homebrew-and-oracle.md](./homebrew-and-oracle.md) |
 | Encounter difficulty / party CR compute | `Encounter::new` and `party_challenge_rating` are real, grounded compute, now reachable through the real DM Toolkit UI (see above — no longer blocked behind a stub screen) | [rules-engine.md](./rules-engine.md) |
-| Multiclass base-chassis dispatch + fold | `compute_multiclass_base_chassis` grounds BAB/save stacking (exact fractions, floored once) for any mix of classes with a chassis and a Good/Poor save source (SD-36 F3b); `multiclass_fold::explain_multiclass_fold` adds the hit-point total, Unknown skill points (named), each class's own lines re-scoped `multiclass.<class>.*`, and prestige entry requirements printed, never enforced — four hand-worked mixes in `tests/sd36_multiclass_any_class.rs` | [rules-engine.md](./rules-engine.md) §"Multiclass base-chassis dispatch" |
+| Multiclass base-chassis dispatch + fold | `compute_multiclass_base_chassis` grounds BAB/save stacking (exact fractions, floored once) for any mix of classes with a chassis and a Good/Poor save source (SD-36 F3b); `multiclass_fold::explain_multiclass_fold` adds the hit-point total, Unknown skill points (named), each class's own lines re-scoped `multiclass.<class>.*`, and prestige entry requirements printed, never enforced — four hand-worked mixes in `tests/class_levels/multiclass_totals_match_hand_worked_sheets.rs` | [rules-engine.md](./rules-engine.md) §"Multiclass base-chassis dispatch" |
 | Repo-resident JSON corpus cache | `data/corpus/<book>/**/*.json` — see [rules-data-tables.md](./rules-data-tables.md) for the current book/file-count figures (not re-derived here); a sanitized runtime mirror of the same data ships in the desktop installer as `resources/corpus_bundle/` (64 MiB, 14,029 JSON files) — see [desktop-app.md](./desktop-app.md) |
 
 ## Known gaps and stubs, by area
@@ -470,11 +470,11 @@ Anyone who needs it can read the superseded commits under `docs/release/SD-29-*`
 | Character-sheet bio fields | Persisted, not session-local — corrected since the last pass. `update_character_bio`/`load_character_bio` round-trip through `bio.json`. | [persistence.md](./persistence.md) |
 | DM Toolkit UI | Real, not a stub — corrected since the last pass. See "Corrections" above. | [desktop-app.md](./desktop-app.md) |
 | Skill allocation / level-up dialog acceptance | Real, persisted mutations — corrected since the last pass. | [desktop-app.md](./desktop-app.md) |
-| Hit points on the 59-class roster | **Closed by SD-36 F6b** (`docs/release/SD-36-consolidation/artifacts/epic-f/stage-f6/f6b-receipt.md`): **0 of 59** offered classes print HP `Unknown` (was 5 of 59: monk and four Unchained). One rule, `pilot_compute::hit_die_source`: the source that computes a class's hit points (bespoke class module first, then the converted record, a class-selection class reading its base class line) is the die the roster serves and the sheet prints; Monk prints d8 (FS-23 sheet side). Denominator/command: `classRoster.test.ts` (`0 of 59 roster classes: HP Unknown`); census `roster_offered=59`, 0 `hit_die_absent`. | `src/rules_core/pilot_compute/hit_die_source.rs`; `apps/desktop/src/characterHub/classRoster.ts` |
-| Class skills on the 59-class roster | **Hand table deleted by SD-36 F6a** (`docs/release/SD-36-consolidation/artifacts/epic-f/stage-f6/f6a-receipt.md`): the Skills panel reads class skills from the engine (`list_class_facts`, `class_facts_sheet_rules.rs`) — **50 of 59** roster classes answered at every level (was 12 of 59 from a 12-row hand table). Remainder **9 of 59**, one mechanism, printed `Class skills Unknown for <Class> (<reason>)` with no +3: the ACG classes arcanist, brawler, hunter, investigator, shaman, skald, slayer, swashbuckler, warpriest, whose `Class\|<Class>` grant is an unresolved reference in the converted package — a converter step. Feat skill bonuses fold from the record (F6b: 40 of 43 skill-bonus feats, Alertness included). Command: `cargo test --locked -j 8 --lib class_facts_sheet_rules -- --test-threads=8` (`every_roster_class_answer_is_counted`). Re-confirmed unchanged by SD-36 F7c (`class_skill` scan, `f7c-receipt.md` §(a)); F7 also removed one non-skill id from the list served (Samurai's `samurai_mount`), 0 of 148 converted class-skill lists now name a non-skill id. | `src/rules_core/pilot_compute/class_facts_sheet_rules.rs`; `apps/desktop/src/characterHub/skillsModel.ts` |
-| Multiclass mix: 4 Unchained base classes | **Named by SD-36 F6c, unchanged by F7** (`docs/release/SD-36-consolidation/forward-scope-register.md` FS-27): Unchained Barbarian, Monk, Rogue and Summoner can be taken alone but refuse `multiclass.save_shape.unknown` when added into a mix — the mix gate's save-shape reader checks only the CRB class table and a converted chassis record, not the bespoke `pathfinder_unchained::class_chassis` module these four use. Level Up shows the blocker; Accept is disabled. | `src/rules_core/pilot_compute/multiclass_fold.rs`; `src/rules_core/rules_catalog/pathfinder_unchained/class_chassis.rs` |
+| Hit points on the 59-class roster | **Closed by SD-36 F6b** (`docs/stc/stc-36-consolidation/artifacts/epic-f/stage-f6/f6b-receipt.md`): **0 of 59** offered classes print HP `Unknown` (was 5 of 59: monk and four Unchained). One rule, `pilot_compute::hit_die_source`: the source that computes a class's hit points (bespoke class module first, then the converted record, a class-selection class reading its base class line) is the die the roster serves and the sheet prints; Monk prints d8 (FS-23 sheet side). Denominator/command: `classRoster.test.ts` (`0 of 59 roster classes: HP Unknown`); census `roster_offered=59`, 0 `hit_die_absent`. | `src/rules_core/pilot_compute/hit_die_source.rs`; `apps/desktop/src/characterHub/classRoster.ts` |
+| Class skills on the 59-class roster | **Hand table deleted by SD-36 F6a** (`docs/stc/stc-36-consolidation/artifacts/epic-f/stage-f6/f6a-receipt.md`): the Skills panel reads class skills from the engine (`list_class_facts`, `class_facts_sheet_rules.rs`) — **50 of 59** roster classes answered at every level (was 12 of 59 from a 12-row hand table). Remainder **9 of 59**, one mechanism, printed `Class skills Unknown for <Class> (<reason>)` with no +3: the ACG classes arcanist, brawler, hunter, investigator, shaman, skald, slayer, swashbuckler, warpriest, whose `Class\|<Class>` grant is an unresolved reference in the converted package — a converter step. Feat skill bonuses fold from the record (F6b: 40 of 43 skill-bonus feats, Alertness included). Command: `cargo test --locked -j 8 --lib class_facts_sheet_rules -- --test-threads=8` (`every_roster_class_answer_is_counted`). Re-confirmed unchanged by SD-36 F7c (`class_skill` scan, `f7c-receipt.md` §(a)); F7 also removed one non-skill id from the list served (Samurai's `samurai_mount`), 0 of 148 converted class-skill lists now name a non-skill id. | `src/rules_core/pilot_compute/class_facts_sheet_rules.rs`; `apps/desktop/src/characterHub/skillsModel.ts` |
+| Multiclass mix: 4 Unchained base classes | **Named by SD-36 F6c, unchanged by F7** (`docs/stc/stc-36-consolidation/forward-scope-register.md` FS-27): Unchained Barbarian, Monk, Rogue and Summoner can be taken alone but refuse `multiclass.save_shape.unknown` when added into a mix — the mix gate's save-shape reader checks only the CRB class table and a converted chassis record, not the bespoke `pathfinder_unchained::class_chassis` module these four use. Level Up shows the blocker; Accept is disabled. | `src/rules_core/pilot_compute/multiclass_fold.rs`; `src/rules_core/rules_catalog/pathfinder_unchained/class_chassis.rs` |
 | Reference-library catalog: `Chosen` field summaries | **Named by SD-36 F6c, unchanged by F7** (`forward-scope-register.md` FS-28): 33 catalog field summaries (`sheet_rule_catalog::fact_words`/`weapon_words`) print a `Chosen` grant's raw record id, not its label — these describers take no `SheetRulePackage` to resolve one against, unlike the sheet/Level-Up printer fixed in F6c/F7c. Not a sheet or Level Up line. | `src/rules_core/sheet_rule_catalog.rs` |
-| Caster level and Martial weapon tier | **Closed by SD-36 F6a** (`docs/release/SD-36-consolidation/artifacts/epic-f/stage-f6/f6a-receipt.md`): hand-kept desktop class tables **0** (was 3: `MARTIAL_WEAPON_CLASSES`, `CASTER_CLASSES`, `CLASS_SKILLS`, all deleted). Weapon proficiency and caster level come from the engine (`list_class_facts`): **59 of 59** roster classes answered at every level for each (37 cast at some level, 22 cast nothing). The only per-class desktop rows left are `CLASS_OPTIONS_FALLBACK` (31 rows), read only when the roster command fails, with the failure printed. | `src/rules_core/pilot_compute/class_facts_sheet_rules.rs`; `apps/desktop/src/characterHub/classFactsModel.ts` |
+| Caster level and Martial weapon tier | **Closed by SD-36 F6a** (`docs/stc/stc-36-consolidation/artifacts/epic-f/stage-f6/f6a-receipt.md`): hand-kept desktop class tables **0** (was 3: `MARTIAL_WEAPON_CLASSES`, `CASTER_CLASSES`, `CLASS_SKILLS`, all deleted). Weapon proficiency and caster level come from the engine (`list_class_facts`): **59 of 59** roster classes answered at every level for each (37 cast at some level, 22 cast nothing). The only per-class desktop rows left are `CLASS_OPTIONS_FALLBACK` (31 rows), read only when the roster command fails, with the failure printed. | `src/rules_core/pilot_compute/class_facts_sheet_rules.rs`; `apps/desktop/src/characterHub/classFactsModel.ts` |
 | Class labels on list screens | `LoadCharacterScreen` and the campaign sheets call `formatHeldClasses` without subscribing to the class catalog: they show the id-derived label until the catalog first loads (on the first Create form or sheet mount), then the served label (SD-36 F4c receipt §6). | `apps/desktop/src/characterHub/` |
 | Campaign conflict merge | `campaign.json` conflicts are detected (`.codex/nonce`) and resolved local-wins with the other copy kept under `.codex/conflicts/<timestamp>/`; a stand-in's changes go back to the master by hand (Codex shows the diff, never merges); no file watcher refreshes an open campaign screen. | [persistence.md](./persistence.md) §"Conflict detection" |
 
@@ -482,12 +482,12 @@ Anyone who needs it can read the superseded commits under `docs/release/SD-29-*`
 
 | Item | Status | Where |
 |---|---|---|
-| Drone totals | A Mechanic's drone prints its **terms** only. The oracle's drone totals (EAC/KAC, initiative, saves, attacks, two skills) have no engine total, and PCGen's drone skill totals look wrong against the SRD. Whether drone totals are sheet totals is an operator ruling, not decided. Drone modifications past level 1 are not covered | `apps/desktop/src-tauri/src/sf_drone_print.rs`; `docs/release/SD-37-starfinder-1e/release-notes.md` §Known Issues |
+| Drone totals | A Mechanic's drone prints its **terms** only. The oracle's drone totals (EAC/KAC, initiative, saves, attacks, two skills) have no engine total, and PCGen's drone skill totals look wrong against the SRD. Whether drone totals are sheet totals is an operator ruling, not decided. Drone modifications past level 1 are not covered | `apps/desktop/src-tauri/src/sf_drone_print.rs`; `docs/stc/stc-37-starfinder-1e/release-notes.md` §Known Issues |
 | Multiclass | Taking a level in a second class is refused by the engine's `sf_chassis.multiclass_key_ability` (`REFUSED_MULTICLASS_KEY_ABILITY`); the E6.5 receipt records it as not covered | `src/rules_core/pilot_compute/sf_chassis.rs`; `apps/desktop/src-tauri/src/sf_level_up.rs` |
 | Attack-bonus reads in printed prose | `sf_defense::held` leaves the base-attack fact at 0 for every reader but `sf_attack`, so a printed line computed from BAB reads 0 (the Soldier's Deadly Aim line prints "an additional 0"; E7.1 receipt). The sheet's attack totals use `sf_attack` and are unaffected | `src/rules_core/pilot_compute/sf_defense.rs`, `sf_attack.rs` |
 | Feat counts | Printed, not enforced | `apps/desktop/src-tauri/src/sf_choices.rs` |
 | Degraded records | 30 of 8,582 converted records carry a degraded token, each named by token type in `_report.json` | `data/starfinder-1e/sheet_rules/_report.json` |
-| Starship | Planned capability deferral, not built; its revisit condition was checked at closure (`decisions.md §17`) | `docs/release/SD-37-starfinder-1e/forward-scope-register.md` |
+| Starship | Planned capability deferral, not built; its revisit condition was checked at closure (`decisions.md §17`) | `docs/stc/stc-37-starfinder-1e/forward-scope-register.md` |
 | Licence sign-off | Every Starfinder licence-matrix row has `operator_sign_off` false (11 rows, R-16); only the operator signs | `docs/governance/license-matrix.md` |
 | Render-hash harness | None for Starfinder; the four seeds are checked by tests (R-12), not by hash. The three Pathfinder seeds (Aldric, Elowen, Tomas) have render hashes, byte-identical between the SD-38 base and head (SD-38 release-notes R-12, R-13) | `apps/desktop/src-tauri/src/pf_seed_render_hash.rs` |
 
@@ -495,14 +495,14 @@ Anyone who needs it can read the superseded commits under `docs/release/SD-29-*`
 
 | Item | Status | Where |
 |---|---|---|
-| Planned deferrals | A NET Architecture generator, an in-play dice engine, NET-run simulation, vehicle-combat simulation and an NPC/Mook generator are not built; their tables ship print-only (DEF-1 to DEF-5, each with a revisit condition checked at closure) | `docs/release/SD-38-cyberpunk-red/decisions.md` §22 |
+| Planned deferrals | A NET Architecture generator, an in-play dice engine, NET-run simulation, vehicle-combat simulation and an NPC/Mook generator are not built; their tables ship print-only (DEF-1 to DEF-5, each with a revisit condition checked at closure) | `docs/stc/stc-38-cyberpunk-red/decisions.md` §22 |
 | Licence | Not OGL. The whole text ships in a private single-user build by operator ruling; `LICENSE.json` says `open_game_content` false and `signed_off` true, the licence matrix records a DEVIATION row, and no Product Identity screening is applied. Nothing here is legal clearance; a later bundle can reword `text` fields | `data/cyberpunk-red/corpus/LICENSE.json`, `docs/governance/license-matrix.md` |
-| Transcription accuracy | A hand transcription; E1.V compared a 10% sample of records to page images, and records outside the sample are covered by the manifest counts (record counts, `source_page` shape), not read against the page | `scripts/cpr_manifest_check.py`, `tests/cpr_corpus_manifest.rs` |
+| Transcription accuracy | A hand transcription; E1.V compared a 10% sample of records to page images, and records outside the sample are covered by the manifest counts (record counts, `source_page` shape), not read against the page | `scripts/cpr_manifest_check.py`, `tests/corpus_catalogs/cpr_corpus_manifest.rs` |
 | Role switch price | The book prints no price for the new Role's Rank 1; the engine takes the Role Ability Rank table's Rank 1 price (author default A-1) | `src/rules_core/cpr/improvement.rs` |
 | Pathfinder-typed adapter methods | `chassis_resolve`, `level_up`, `recompute` and `append_to_character` cannot carry a Cyberpunk character and answer with the empty plan or a named refusal | `apps/desktop/src-tauri/src/cpr_adapter.rs` |
-| Platform coverage | The fresh-install acceptance ran the Linux `.deb` and AppImage only; Windows and macOS builds of this bundle were not exercised | `docs/release/SD-38-cyberpunk-red/release-notes.md` §"Does not cover" |
+| Platform coverage | The fresh-install acceptance ran the Linux `.deb` and AppImage only; Windows and macOS builds of this bundle were not exercised | `docs/stc/stc-38-cyberpunk-red/release-notes.md` §"Does not cover" |
 | Pathfinder ui-smoke rows | The full `npm run ui-smoke` was not run at closure; 9 of the first 40 rows were red at E4.7 (Pathfinder create and equipment-catalog rows changed by tranche-17-ui before the cut), and no card owns the row rewrite (quoted from the release notes' Known Issues) | `apps/desktop/scripts/ui-smoke/spec.json` |
-| Render-hash harness | None for Cyberpunk RED; the three starters are checked by tests and the no-engine cross-check, not by hash | `docs/release/SD-38-cyberpunk-red/artifacts/epic_7/cpr-seed-builds.md` |
+| Render-hash harness | None for Cyberpunk RED; the three starters are checked by tests and the no-engine cross-check, not by hash | `docs/stc/stc-38-cyberpunk-red/artifacts/epic_7/cpr-seed-builds.md` |
 
 ### Core engine: compute coverage and proof surfaces
 
@@ -522,7 +522,7 @@ Anyone who needs it can read the superseded commits under `docs/release/SD-29-*`
 | Item | Status | Where (re-verified) |
 |---|---|---|
 | No concurrency guard on publish | `publish-tester-release.yml` still declares no `concurrency:` block; two rapid pushes to `develop` can run two concurrent `finalize` jobs, each pushing to the shared `update-index` branch. | `.github/workflows/publish-tester-release.yml` |
-| No tranche/16-scoped CI workflow | `tranche-3-ci.yml` remains the only tranche-specific workflow, scoped to `tranche/3` only. No `tranche-16-ci.yml` or equivalent exists. | `.github/workflows/` (only `tranche-3-ci.yml` matches `tranche*`) |
+| No tranche-scoped CI workflow | The one tranche-specific workflow (`tranche-3-ci.yml`) lost its closed-branch triggers and is now `full-test-lane.yml`, run on demand (STC-44 D-19). No `tranche-<n>-ci.yml` exists. | `.github/workflows/` (no file matches `tranche*`) |
 | `check-release-manifest.yml`'s stale path globs | Two of six `paths:` globs (`apps/desktop/src/sd16/**`, `apps/desktop/src/sd17/**`) resolve to nothing in this checkout; the other four were fixed since the last pass. | [release-pipeline.md](./release-pipeline.md) §"Promotion gates chain" item 5 |
 
 This doc is the first one every SD closure re-checks — a stub graduating to

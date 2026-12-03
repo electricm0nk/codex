@@ -776,18 +776,18 @@ mod tests {
         assert_eq!(
             keys.len(),
             421,
-            "ARG's 421 ingested race-trait keys (156 -> 201 by SD-31 Epic 1-F2, 2026-08-15; \
-             201 -> 259 by SD-31-E6-F4-002's own 6-race chassis batch; 259 -> 283 by \
-             SD-31-E6-F4-003's own 24-record alternate-trait batch for those same 6 races, \
-             both 2026-08-16; 283 -> 321 by SD31-E6-F4-004's own 4-race chassis batch \
-             (Gillman/Nagaji/Vanara/Vishkanya), 2026-08-17; 321 -> 332 by SD31-E6-F4-006's \
-             own 11-record alternate-trait batch for those same 4 races, 2026-08-17; \
-             332 -> 350 by SD31-E6-F4-007's own 2-race chassis batch (Changeling/Samsaran), \
+            "ARG's 421 ingested race-trait keys (156 -> 201 by the 2026-08-15 race batch, 2026-08-15; \
+ 201 -> 259 by ARG's own 6-race chassis batch; 259 -> 283 by \
+ ARG's own 24-record alternate-trait batch for those same 6 races, \
+ both 2026-08-16; 283 -> 321 by ARG's own 4-race chassis batch \
+ (Gillman/Nagaji/Vanara/Vishkanya), 2026-08-17; 321 -> 332 by \
+             ARG's own 11-record alternate-trait batch for those same 4 races, 2026-08-17; \
+ 332 -> 350 by ARG's own 2-race chassis batch (Changeling/Samsaran), \
              2026-08-17, closing arg_races.lst's full 37-row playable-race roster -- every \
              one of those 149 new keys is `<NewRace> ~ ...` and shares no key with any of \
              APG's 7 CRB-race rows, so this discriminator's own behavior is unaffected; \
-             350 -> 414 by the Core Essentials removal, 2026-08-18; 414 -> 421 by SD-32 \
-             card-11 T2b lane, 2026-08-23, decisions.md §16 item 2: the 7 `Human ~ Adoptive \
+             350 -> 414 by the Core Essentials removal, 2026-08-18; 414 -> 421 by the race-onboarding \
+             lane, 2026-08-23, decisions.md §16 item 2: the 7 `Human ~ Adoptive \
              Parentage` CHOOSE-pool members (bare keys `Drow`/`Dwarf`/`Elf`/`Gnome`/`Grippli`/ \
              `Halfling`/`Orc`) -- verified against the pinned oracle to share none of those \
              keys with any `apg_abilities_race.lst` row, so this discriminator is unaffected \
@@ -866,8 +866,8 @@ mod tests {
             "1 committed APG race_trait record: `Half-Orc ~ Plagueborn`. It was withheld under \
              decisions.md §39, blocked on race_resolver.rs's ALTERNATE_TRAIT_REPLACE_FLAGS table \
              (§36 instance 15) -- shipping the record without that table row would have offered \
-             it in the picker and refused it at character-save time. SD-29's race-trait extend \
-             lane landed both halves together (SD-29 decisions.md §44.3), so the assertion moves \
+             it in the picker and refused it at character-save time. The race-trait extend \
+ lane landed both halves together, so the assertion moves \
              from 'deliberately 0' to 'exactly the 1 real record'"
         );
     }

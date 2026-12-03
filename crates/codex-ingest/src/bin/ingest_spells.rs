@@ -16,7 +16,7 @@
 //! **The `pi_screen` finding (the highest-stakes part of this collapse).**
 //! The seven binaries' `pi_screen` bodies hashed to THREE distinct byte
 //! sequences. Diffed with whitespace/comments normalized away
-//! (`docs/release/SD-32-compute-library-and-cause-closure/artifacts/
+//! (`docs/stc/stc-32-compute-library-and-cause-closure/artifacts/
 //! gate-0-census-closure/17-pi-screen-drift-diff.py
 //! 6ae4a364b1e42ace9e25df047a2de70bdf4c4948` -- re-run at any time, reads
 //! the deleted binaries via `git show`), all three are

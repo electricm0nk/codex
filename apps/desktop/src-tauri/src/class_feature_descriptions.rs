@@ -291,7 +291,7 @@ mod tests {
     }
 
     #[test]
-    fn slug_matches_v06_work_inventorys_own_algorithm() {
+    fn slug_matches_work_inventorys_own_algorithm() {
         assert_eq!(slug("Sneak Attack"), "sneak_attack");
         assert_eq!(slug("Unchained Summoner"), "unchained_summoner");
         assert_eq!(slug("Rogue"), "rogue");

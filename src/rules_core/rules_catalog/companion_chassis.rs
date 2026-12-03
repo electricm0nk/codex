@@ -76,7 +76,7 @@ impl CompanionAbilityFacet {
 /// The ingest format writes these pipe-joined (`Special Ability|AUTOMATIC|
 /// Undead Traits|PREVAREQ:NoTypeTraits,0`). The first three elements were
 /// already this crate's own vocabulary -- a category, a grant mode, a feature
-/// name -- so SD-35 `AT-35-E6-003-SWEEP` cycle 9 split them into fields rather
+/// name -- so the ingest-vocabulary sweep (cycle 9) split them into fields rather
 /// than reinterpreting them, and moved the optional guard tail into
 /// [`Self::conditions`].
 #[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
@@ -253,8 +253,7 @@ pub struct CompanionClassRecord {
     /// shape: visible rather than lost. A bare level-advancement row (key
     /// `"1"`) carries exactly one of these and nothing else.
     ///
-    /// Split into [`CompanionAbilityGrant`]'s fields by SD-35
-    /// `AT-35-E6-003-SWEEP` cycle 9; the payload was a pipe-joined string, and
+    /// Split into [`CompanionAbilityGrant`]'s fields by the ingest-vocabulary sweep (cycle 9); the payload was a pipe-joined string, and
     /// three rows appended an ingest guard to it.
     #[serde(deserialize_with = "crate::rules_core::rules_data_package::leak_slice")]
     pub ability_grants: &'static [CompanionAbilityGrant],
@@ -291,8 +290,7 @@ pub struct CompanionDescriptionVariant {
     /// schema. Empty is a real state: a row carrying one ungated token plus
     /// several gated ones states the ungated one unconditionally.
     ///
-    /// These were the ingest `PRE<FAMILY>:` strings verbatim until SD-35
-    /// `AT-35-E6-003-SWEEP` cycle 9 converted them (`decisions.md` §11). The
+    /// These were the ingest `PRE<FAMILY>:` strings verbatim until the ingest-vocabulary sweep (cycle 9) converted them (`decisions.md` §11). The
     /// verbatim tails are kept converter-side in
     /// `pcgen_import::companion_pcgen_guards`, whose round-trip test rebuilds
     /// each one from the fields here and proves nothing was lost.
@@ -349,7 +347,7 @@ pub struct CompanionRecord {
     /// Ability names this row cites that this book does not define.
     ///
     /// **Names only.** Three CRB creature rows appended a guard to the grant
-    /// that cites the ability, and before SD-35 `AT-35-E6-003-SWEEP` cycle 13
+    /// that cites the ability, and before the ingest-vocabulary sweep (cycle 13)
     /// that guard rode in this slice as if it were a fourth ability name --
     /// which is what `apps/desktop/src-tauri/src/companion_catalog.rs` served
     /// it as. The guards now live in
@@ -376,8 +374,7 @@ pub struct CompanionRecord {
 ///
 /// The ingest format appends the guard to the grant token that cites the
 /// ability (`Special Ability|AUTOMATIC|<ability>|!PRE<FAMILY>:<argument>`), and
-/// the transcriber split it off as if it were another ability name. SD-35
-/// `AT-35-E6-003-SWEEP` cycle 13 gave it its own field and cycle 7's
+/// the transcriber split it off as if it were another ability name. the ingest-vocabulary sweep (cycle 13) gave it its own field and cycle 7's
 /// [`EffectCondition`] schema, the same conversion cycle 9 applied to
 /// [`CompanionAbilityGrant::conditions`]. The verbatim pre-conversion arrays are
 /// the round-trip oracle in `pcgen_import::companion_pcgen_guards`.
@@ -411,8 +408,7 @@ pub struct NaturalAttackDamageBonus {
     ///
     /// The formula half **only**. Three registered rows appended an ingest
     /// guard to this field (`max(0,(STR/2))|PREVARLT:MasterLevel,7`), which
-    /// this field's own promise above never covered; SD-35
-    /// `AT-35-E6-003-SWEEP` cycle 9 split those into [`Self::conditions`].
+    /// this field's own promise above never covered; the ingest-vocabulary sweep (cycle 9) split those into [`Self::conditions`].
     pub formula: &'static str,
     /// The conditions gating this bonus, in this crate's own schema. Empty
     /// when the row stated it unconditionally, which is all but three of them.
@@ -735,7 +731,7 @@ mod tests {
              `SpecialQuality`, deliberately not corrected into the facet \
              (`decisions.md §61.4`) -- the 11 `ce_*_familiar_*` rows (10 now \
              Bestiary 1's, 1 now Ultimate Magic's, re-attributed by \
-             `SD31-CE-COMPANION-001`), Core \
+ ), Core \
              Rulebook's single `TYPE:NaturalAttack.…` row (round 8, `§65.2`), \
              round 9's three: Advanced Race Guide's two \
              `TYPE:RaceAbility.SpecialAbility` rows and the Advanced Player's \

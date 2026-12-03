@@ -50,7 +50,7 @@ while [ $# -gt 0 ]; do
   shift $(($# > 1 ? 2 : 1))
 done
 
-NOTES_FILE="${RELEASE_NOTES_PATH:-$RELEASE_NOTES_REPO_PATH}"
+NOTES_FILE="${RELEASE_NOTES_PATH:-$(current_notes_path)}"
 
 # G_BETA_RELEASE_EXISTS -- a published (non-draft) beta release for the
 # test candidate must exist.

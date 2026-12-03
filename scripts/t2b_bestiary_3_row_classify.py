@@ -37,12 +37,13 @@ cross-referencing each unit's `type_facet` and `corpus_key` against:
 Run: python3 scripts/t2b_bestiary_3_row_classify.py
 """
 import json
+import os
 import re
 
 WORK_INVENTORY = "docs/work-inventory.json"
-ORACLE_BOOK = (
-    "docs/release/SD-32-compute-library-and-cause-closure/artifacts/corpus/"
-    "operator-supplied/pcgen/data/pathfinder/paizo/roleplaying_game/bestiary_3"
+# The pinned PCGen oracle (`eval "$(bash scripts/fetch-pcgen-oracle.sh --check --quiet)"` sets it).
+ORACLE_BOOK = os.path.join(
+    os.environ.get("PCGEN_CORPUS_ROOT", ""), "pathfinder/paizo/roleplaying_game/bestiary_3"
 )
 
 

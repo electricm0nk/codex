@@ -53,7 +53,7 @@ The desktop app lives at `apps/desktop/` and is a React 18 + Tauri 2 application
 - **src-tauri is a thin IPC shell over the root crate**: `apps/desktop/src-tauri/Cargo.toml` declares `codex = { path = "../../.." }` by relative path, not a published version. Other dependencies: `serde`, `serde_json`, `sha2`, `base64`, `tauri`, `tauri-plugin-opener`, `tauri-plugin-dialog`. `ureq` (blocking HTTP, rustls only — no OpenSSL link dependency) is the one HTTP client; it exists for the `.deb` self-update download (see [update-and-feedback.md](./update-and-feedback.md)).
 - **npm scripts** (`apps/desktop/package.json`): `dev` → `vite`; `typecheck` → `tsc --noEmit`; `test` → `node scripts/run-tests.mjs`; `build` → `node ../../scripts/gen-corpus-bundle.mjs && vite build` (the corpus bundle is regenerated on every frontend build, not hand-maintained); `tauri:check` → `cargo check --manifest-path src-tauri/Cargo.toml`. Frontend dependencies: `@tauri-apps/api`, `@tauri-apps/plugin-dialog`, `ajv`, `react`, `react-dom`; dev dependencies include `@tauri-apps/cli`, `vite`, `typescript`, `tsx`.
 - **`tsconfig.json`** targets ES2020, `moduleResolution: "Bundler"`, `resolveJsonModule`. Its `include` list additively pulls in `../../schemas/update/*.json` and `../../tests/fixtures/update/**/*.json` from the repo root, which is how `update/loadSchemas.ts` imports the canonical JSON Schema documents as typed modules.
-- **Git-sha embedding**: `apps/desktop/src-tauri/build.rs` runs `git rev-parse --short=12 HEAD` at compile time into `CODEX_GIT_SHA`, falling back to `"unknown"` outside a git checkout, and emits `cargo:rerun-if-changed=../../../.git/HEAD` so any commit in the repo invalidates the cached build. `load_backend_health` reads this via `env!("CODEX_GIT_SHA")` alongside Tauri's `app.package_info().version` (the stamped version from `tauri.conf.json`). It does not use `CARGO_PKG_VERSION`: the release stamp does not touch `Cargo.toml`, so that value stays `0.<tranche>.0` in every published build.
+- **Git-sha embedding**: `apps/desktop/src-tauri/build.rs` runs `git rev-parse --short=12 HEAD` at compile time into `CODEX_GIT_SHA`, falling back to `"unknown"` outside a git checkout, and emits `cargo:rerun-if-changed=<HEAD>`, where `<HEAD>` is the absolute path `git rev-parse --git-path HEAD` gives (`build_git_head.rs`; `<repo>/.git/HEAD` in a plain checkout, `<repo>/.git/worktrees/<name>/HEAD` in a git worktree), so the build script re-runs when HEAD moves (checkout, switch, detached commit). A commit on a branch moves the branch ref, not HEAD, and does not re-run it. A watched path that does not exist would re-run it, and recompile the crate, on every build (`apps/desktop/src-tauri/tests/build_script_git_head.rs`). `load_backend_health` reads this via `env!("CODEX_GIT_SHA")` alongside Tauri's `app.package_info().version` (the stamped version from `tauri.conf.json`). It does not use `CARGO_PKG_VERSION`: the release stamp does not touch `Cargo.toml`, so that value stays `0.<tranche>.0` in every published build.
 
 ## The `CharacterHubPage` Mode machine
 
@@ -272,7 +272,7 @@ app-data dir and runs `seed_default_characters_at(app_data_dir, app_version)` ov
   written), marker or not — a player's edits survive a lost marker.
 - **Tests.** `character_hub::starter_seed_tests` (20 tests; count: `cargo test --locked -p codex-desktop --bins starter_seed_tests -- --list | grep -c ": test"`, run from `apps/desktop/src-tauri`, includes the list-wire pin); the Load list the frontend
   test reads is the pinned artifact
-  `docs/release/SD-36-consolidation/artifacts/epic-f/stage-f6/f6e-starter-seed-list-wire.json`
+  `docs/stc/stc-36-consolidation/artifacts/epic-f/stage-f6/f6e-starter-seed-list-wire.json`
   (`CODEX_WRITE_F6E_WIRE=1` rewrites it). ui-smoke rows `load-seed-list-both`, `load-restore-starter-characters` and
   `load-seed-wizard-fireball` prove the three seeds and the restore button in the real app against an isolated app-data root.
 - **Known limit, by mechanism.** `compose_character_input` applies one fixed starter loadout to every
@@ -317,7 +317,7 @@ directory (falling back to a source-tree path for tests), and everything else an
 
 `main.rs`'s `.setup()` calls `codex::set_data_root(authoring_workbench::codex_repo_root()?)` right after `set_app_resource_dir`, before anything touches the engine; `repo_root()` returns that root when installed and the checkout otherwise (tests, bins, `cargo tauri dev`). It is a process-wide `OnceLock`: first call wins. Two controls keep it honest:
 
-- `tests/no_baked_manifest_dir_in_production.rs` (root crate) fails if production code, before a file's first `#[cfg(test)]`, reads `CARGO_MANIFEST_DIR` outside `support/paths.rs`. It does not see a baked path built another way or a production read placed after a file's first `#[cfg(test)]` module.
+- `tests/source_audits/no_baked_manifest_dir_in_production.rs` (root crate) fails if production code, before a file's first `#[cfg(test)]`, reads `CARGO_MANIFEST_DIR` outside `support/paths.rs`. It does not see a baked path built another way or a production read placed after a file's first `#[cfg(test)]` module.
 - `apps/desktop/src-tauri/tests/packaged_resources.rs` reads `tauri.conf.json`, lays out **only** what `bundle.resources` lists (symlinks, nothing else) as the resource root, installs it with `set_data_root`, asserts every path the engine joins onto its root exists there (`FIXTURE_RELATIVE_PATH`, `MIX_PANEL_RELATIVE_PATH`, `RECORD_VARS_PATH`, `data/sheet_rules`, `data/class_feature_grants`, `data/corpus`, `data/cyberpunk-red/corpus`), and builds the class roster (more than the 31-class fallback), the sweep fixture, the mix panel and the sheet-rule package from it. It is one `#[test]` in its own process because the root is process-wide.
 
 A new file the engine reads at runtime therefore needs three things at once: the read through `repo_root()`, a `bundle.resources` entry in `tauri.conf.json`, and an assertion in `packaged_resources.rs`. The print fonts (`resources/fonts/*.ttf`) and Typst templates (`resources/print/*.typ` and the looks in `resources/print/looks/*.typ`) are the exception: `print/typst.rs` compiles them into the binary (`include_bytes!`, `include_str!`), so they have no `bundle.resources` entry, and `packaged_resources.rs` asserts that every face and template on disk is compiled in. The `pcg_import` sidecar is bundled as `bundle.externalBin` through `tauri.sidecar.json` (see [pcg-import.md](./pcg-import.md)).
@@ -579,8 +579,9 @@ component.
 submission, both covered in [update-and-feedback.md](./update-and-feedback.md).
 
 **`release/`, `releaseChecks/`** — tests-only directories (only `*.test.ts` files, no implementation
-module): `release/` holds `buildVersionTriple.test.ts` and `releaseClosureChecklistDoc.test.ts`;
-`releaseChecks/` holds re-anchored copies of both plus `buildLabelFixtureFreshness.test.ts`. See
+module): `release/` holds `buildVersionTriple.test.ts`, `releaseClosureChecklistDoc.test.ts` and `windowConfig.test.ts`;
+`releaseChecks/` holds a re-anchored `releaseClosureChecklistDoc.test.ts` and `buildLabelFixtureFreshness.test.ts`
+(its `buildVersionTriple.test.ts` duplicate was merged into `release/`'s in STC-44 E3.3). See
 [release-pipeline.md](./release-pipeline.md).
 
 **`settings/`** — the settings modal and its panels. `SettingsModal.tsx` defines `SettingsTab =
@@ -708,7 +709,7 @@ The window opens maximized (`tauri.conf.json`) and the Create screen uses the wh
 - **Print** (`PrintDialog.tsx`, `boundary/saveSheetPdf.ts`, `print/`): the sheet's "Print" opens a dialog with the paper (A4 or US Letter, starting from Settings, Print) and eight section checkboxes in box order (Primary, Abilities and Feats, Inventory, Spellbook, Bio, Progression, Math, Notes), remembered per character by `settings/printSections.ts`; Starfinder and Cyberpunk RED read Primary, Spellbook, Bio and Math. The dialog sends the character's campaigns with every print. **Save PDF** asks where with the native save-as dialog; **Print** has the backend write the same PDF to a temp file and open it in the system PDF viewer. Rust makes the PDF (`save_sheet_pdf`, `print_sheet_pdf`); there is no `@media print` path and no `window.print()`.
 
 Class facts come from the engine, not desktop tables (SD-36 F6a/F6b,
-`docs/release/SD-36-consolidation/artifacts/epic-f/stage-f6/`): `list_class_facts`
+`docs/stc/stc-36-consolidation/artifacts/epic-f/stage-f6/`): `list_class_facts`
 (`class_facts_sheet_rules.rs`) serves each held class's weapon proficiency, caster level and class
 skills; `classFactsModel.ts` folds them for the Weapons tab, the Caster Level box and the Skills panel.
 Answered at every level on the 59 offered classes (`every_roster_class_answer_is_counted`): weapon
@@ -720,7 +721,7 @@ converted record), so 0 of 59 print HP `Unknown`. Hand-kept class tables in `app
 read only when the roster command fails, with the failure printed. Feat skill bonuses (Alertness and
 39 more of 43) fold from the feat record into the skill totals.
 
-**F7 sheet-visible fixes** (`docs/release/SD-36-consolidation/artifacts/epic-f/stage-f7/`): the
+**F7 sheet-visible fixes** (`docs/stc/stc-36-consolidation/artifacts/epic-f/stage-f7/`): the
 Weapons tab's "Also proficient with" line filters to weapon records only — PCGen pseudo-weapons
 (Flurry of Blows, Spells (Ray)/(Touch), Splash Weapon, Unarmed Strike, Grapple) print on 0 of 8
 sampled app characters (were shown on several NPC/monk/samurai-style classes). A class-skill list
@@ -736,7 +737,7 @@ roster base class, or add any census prestige class. Prestige classes are always
 prints its entry requirements met/unmet/situational (by label, not raw choice id: 0 of 286 requirement lines carry a raw id, re-confirmed unchanged by SD-36 F7c) and never blocks the choice (SD-36 Epic F §9). An option the multiclass gate refuses (`level_up_mix_blocker`) is shown disabled with the gate's named reason, listed under "Cannot be taken (N)", and Accept stays disabled for it (SD-36 F6c: on a Human Fighter 6, 123 of 133 options compute, 10 are refused with the blocker shown — the 6 FS-15 prestige classes and the 4 Unchained base classes, FS-27).
 UI evidence: ui-smoke rows `create-character-{samurai,magus,warrior,kineticist,inquisitor-generic}`
 and `level-up-fighter6-into-arcane-archer[-accept]`, 7 of 7 green
-(`docs/release/SD-36-consolidation/artifacts/ui-smoke/f4/results.json`). See
+(`docs/stc/stc-36-consolidation/artifacts/ui-smoke/f4/results.json`). See
 [status.md](./status.md) §"Class/level compute coverage — corpus-wide" for the full class table —
 not restated here.
 

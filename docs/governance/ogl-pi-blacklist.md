@@ -10,10 +10,10 @@ last_reviewed_at: 2026-08-23
 canonical_source: docs/governance/ogl-pi-blacklist.md (this file)
 related_artifacts:
   - src/rules_core/shape_b_v1.rs (the schema this blacklist feeds)
-  - docs/release/SD-27-future-state-book-content-ingestion/decisions.md §17 (license-stripping doctrine)
-  - docs/release/SD-27-future-state-book-content-ingestion/forward-scope-register.md §1.4 (initial blacklist source)
-  - docs/release/SD-32-compute-library-and-cause-closure/decisions.md §19 (2026-08-23 operator sign-off: amendments 3a-3d approved, §19b/§19c rulings)
-  - docs/release/SD-32-compute-library-and-cause-closure/artifacts/gate-3-closure-invariant/t9-pi-signoff-package.md (the review this sign-off acts on)
+  - docs/stc/stc-27-future-state-book-content-ingestion/decisions.md §17 (license-stripping doctrine)
+  - docs/stc/stc-27-future-state-book-content-ingestion/forward-scope-register.md §1.4 (initial blacklist source)
+  - docs/stc/stc-32-compute-library-and-cause-closure/decisions.md §19 (2026-08-23 operator sign-off: amendments 3a-3d approved, §19b/§19c rulings)
+  - docs/stc/stc-32-compute-library-and-cause-closure/artifacts/gate-3-closure-invariant/t9-pi-signoff-package.md (the review this sign-off acts on)
 date: 2026-07-27
 sign_off_date: 2026-08-23
 ---
@@ -123,7 +123,7 @@ field.
 | `description` (PCGen `DESC:`/`SPECIALS:`/`SA:`/`BENEFIT:` free-text tags) | `companion`-kind ability rows | Summoner-eidolon-evolution, animal-companion-trick, and familiar-archetype rules text. Reviewed corpus-wide (443 originally-uncertain rows, full read): entirely generic game mechanic in every row inspected — no deity/place/NPC content found. Presumptively OGL under §1(d)/(e)'s mechanic exclusion. 360 of the 443 nonetheless remain `still_undecidable` here, not because content was found, but because the classifier could not positively rule out a lowercase creature-species reference or an unlisted capitalized token in each one — see §4.2 for what closes this. |
 | `description` (same tags) | `monster_ability`-kind rows | Special-ability text routinely embeds the *owning creature's own name* (via `KEY:<Creature> ~ <Ability>` and/or the DESC prose itself, e.g. "a jinushigami wields..."). Requires per-record judgment tied to the referenced creature's own PI status, not the ability row's content in isolation — if the named creature is not part of the SRD's declared-Open monster list, the ability row carries the same PI exposure as the creature name. See `SD-32 decisions.md §19b` — the operator has ruled that the row's own declaration governs (no declaration = not PI by association alone); the 954 previously-undecidable units this row named are `clear` under that ruling. |
 
-**Added by `SD-32 decisions.md §19a` amendment 3a (2026-08-23, operator-approved).** Verbatim source: `docs/release/SD-32-compute-library-and-cause-closure/artifacts/gate-3-closure-invariant/t9-pi-signoff-package.md §3a`. Both `companion` and `monster_ability` had *no* field-classification entry at all before this amendment, which is why 802 of T9's original 1,344 uncertain units had nowhere to look.
+**Added by `SD-32 decisions.md §19a` amendment 3a (2026-08-23, operator-approved).** Verbatim source: `docs/stc/stc-32-compute-library-and-cause-closure/artifacts/gate-3-closure-invariant/t9-pi-signoff-package.md §3a`. Both `companion` and `monster_ability` had *no* field-classification entry at all before this amendment, which is why 802 of T9's original 1,344 uncertain units had nowhere to look.
 
 ### 2.3a Normalization rule for the term-list scan (all six kinds; `SD-32 decisions.md §19a` amendment 3b, 2026-08-23)
 
@@ -141,7 +141,7 @@ field.
 > OCR-confusion table — folding it produces a false NEGATIVE on the Cayden
 > CaiLean incident itself (confirmed by direct test).
 
-Implemented in `scripts/sd32_t9_pi_review_feat_equipment.py` (`normalized_term_hit`) and `scripts/sd32_t9_pi_exposure_audit.py`'s sibling review scripts; tested in `scripts/tests/test_sd32_t9_pi_normalization_and_inheritance.py`.
+Implemented in `scripts/pi_review_feat_equipment.py` (`normalized_term_hit`) and `scripts/pi_exposure_audit.py`'s sibling review scripts; tested in `scripts/tests/test_pi_term_normalization_and_copy_inheritance.py`.
 
 ### 2.3b `.COPY=`/`.MOD` inheritance rule (`SD-32 decisions.md §19a` amendment 3c, 2026-08-23)
 
@@ -151,11 +151,11 @@ Implemented in `scripts/sd32_t9_pi_review_feat_equipment.py` (`normalized_term_h
 > (enhancement, price, name) — it is not new content. Resolve by
 > same-file base-key lookup against the base's own declaration.
 
-Resolves 5 units (`Gelugon Plate`, `Hellknight Half-Plate Barding`, `Hellknight Leather Barding`, `Hellknight Plate Barding`, `Maiden's Panoply` — all `adventurers_guide` equipment) from `clear` to `blocked`. Implemented in `scripts/sd32_t9_pi_review_feat_equipment.py` (`build_key_pi_index`/`find_base_item_pi`); tested in `scripts/tests/test_sd32_t9_pi_normalization_and_inheritance.py`.
+Resolves 5 units (`Gelugon Plate`, `Hellknight Half-Plate Barding`, `Hellknight Leather Barding`, `Hellknight Plate Barding`, `Maiden's Panoply` — all `adventurers_guide` equipment) from `clear` to `blocked`. Implemented in `scripts/pi_review_feat_equipment.py` (`build_key_pi_index`/`find_base_item_pi`); tested in `scripts/tests/test_pi_term_normalization_and_copy_inheritance.py`.
 
 ### 2.3c Term-list additions (`SD-32 decisions.md §19a` amendment 3d, 2026-08-23)
 
-`Aldori` (underlies the already-blocked "Aldori Dueling Sword", found via a feat prerequisite citation) and `Magaambya`/`Magaambyan` (a Golarion institution name, same shape as the existing place/nation terms) are added to the term list, bringing the review-script copies to 60 terms (`scripts/sd32_t9_pi_review_feat_equipment.py`; see `scripts/tests/test_sd32_t9_pi_normalization_and_inheritance.py`). Left undecided by the reviewing lane because the terms appear in mechanical `PREABILITY` prerequisite fields rather than a record's own name or flavour — the operator has now made that call (`SD-32 decisions.md §19a`): the citing record redacts too. **`src/rules_core/pi_screening.rs::PI_BLACKLIST_TERMS`** (production, 57 terms, asserted at `pi_screening.rs` line ~261) is not yet updated to 60 — that change belongs to the T9 onboarding cycle that actually transcribes corpus data under this amended blacklist, since bumping the production term list triggers cache regeneration across every already-shipped book, which is out of scope for this read-only sign-off-application cycle.
+`Aldori` (underlies the already-blocked "Aldori Dueling Sword", found via a feat prerequisite citation) and `Magaambya`/`Magaambyan` (a Golarion institution name, same shape as the existing place/nation terms) are added to the term list, bringing the review-script copies to 60 terms (`scripts/pi_review_feat_equipment.py`; see `scripts/tests/test_pi_term_normalization_and_copy_inheritance.py`). Left undecided by the reviewing lane because the terms appear in mechanical `PREABILITY` prerequisite fields rather than a record's own name or flavour — the operator has now made that call (`SD-32 decisions.md §19a`): the citing record redacts too. **`src/rules_core/pi_screening.rs::PI_BLACKLIST_TERMS`** (production, 57 terms, asserted at `pi_screening.rs` line ~261) is not yet updated to 60 — that change belongs to the T9 onboarding cycle that actually transcribes corpus data under this amended blacklist, since bumping the production term list triggers cache regeneration across every already-shipped book, which is out of scope for this read-only sign-off-application cycle.
 
 ## 3. Redistribution posture (feeds the per-book `LICENSE.json`)
 
@@ -330,26 +330,26 @@ first retro-fit cycle, E2.0.6, is what actually writes
 
 ## 6. Cross-references
 
-- `docs/release/SD-27-future-state-book-content-ingestion/decisions.md §17`
+- `docs/stc/stc-27-future-state-book-content-ingestion/decisions.md §17`
   — the license-stripping doctrine this document implements.
 - `src/rules_core/shape_b_v1.rs` — the `License`/`pi_field`/`pi_marker`
   schema this blacklist's classifications feed.
-- `docs/release/SD-27-future-state-book-content-ingestion/forward-scope-register.md §1.4`
+- `docs/stc/stc-27-future-state-book-content-ingestion/forward-scope-register.md §1.4`
   — the initial blacklist's origin.
-- `tests/sd27_license_stripping_shape_v1.rs` — the dual-audit gate proving
+- `tests/corpus_catalogs/corpus_records_carry_valid_license_fields.rs` — the dual-audit gate proving
   the schema (not yet the per-book data) is sound.
 
 ## 7. Starfinder 1e PI term set (SD-37 E0.2, 2026-10-02) — NOT operator-signed
 
 **Status: draft, `operator_sign_off: false`.** The sign-off at the top of this file covers the
 Pathfinder list only. This section is in force for SD-37's converter as the safe default
-(`docs/release/SD-37-starfinder-1e/decisions.md §6`, §12.1 SD-a), pending operator review.
+(`docs/stc/stc-37-starfinder-1e/decisions.md §6`, §12.1 SD-a), pending operator review.
 
 **Code.** `src/rules_core/pi_screening.rs::SF_PI_TERMS` (41 terms) and `classify_field_sf`, which
 screens a value against `PI_BLACKLIST_TERMS` (61, unchanged) **∪** `SF_PI_TERMS` with the same
 case-sensitive substring rule and redaction contract as `classify_field`. The SF set is a separate
 array so the Pathfinder list, its Python twin (`scripts/pi_scrub.py`,
-`tests/pi_blacklist_terms_rust_python_agree.rs`) and the Pipeline B sweep baseline
+`tests/source_audits/pi_blacklist_terms_rust_python_agree.rs`) and the Pipeline B sweep baseline
 (`docs/governance/pi-sweep-baseline.tsv`) do not move. Re-derive the counts:
 `cargo test --locked -j 8 --lib rules_core::pi_screening -- --test-threads=8`
 (`the_sf_term_set_is_41_terms_disjoint_from_the_pathfinder_list`).
@@ -367,7 +367,7 @@ pinned oracle at `$PCGEN_CORPUS_ROOT/starfinder/paizo/starfinder_society_rules/O
 
 **The 41 terms**, with hits in the 8 in-scope books (F-6 rows, 12,718; a hit = the row contains
 the term, case-sensitive). Command:
-`python3 docs/release/SD-37-starfinder-1e/artifacts/epic_0/sf_pi_term_hits.py "<comma-joined terms>"`
+`python3 docs/stc/stc-37-starfinder-1e/artifacts/epic_0/sf_pi_term_hits.py "<comma-joined terms>"`
 → `artifacts/epic_0/E0.2_sf_pi_term_hits.txt`.
 
 | group | terms (row hits) |

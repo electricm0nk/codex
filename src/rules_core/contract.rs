@@ -5,7 +5,7 @@
 //! API surface every other SD-20 epic produces into: the `CharacterInput`
 //! shapes the engine accepts, the `PilotReceipt` shape it returns, and
 //! the printed-sheet cell map the GUI renders from. This module is the
-//! contract's code-level home; `docs/release/SD-20/boundary-contract.md` is its
+//! contract's code-level home; `docs/stc/stc-20/boundary-contract.md` is its
 //! prose artifact.
 //!
 //! This is Epic 1's first cycle (`CharacterInput` types land first, per
@@ -428,7 +428,7 @@ pub fn to_pilot_receipt(
 /// with `PilotReceipt` (and `to_pilot_receipt`) rather than being
 /// embedded in it. This cycle adds no `PilotReceipt` field and no
 /// `printed_sheet_cell_map` cell -- see
-/// `tests/sd20_contract_level_up_preview.rs` for the parity proof
+/// `tests/character_records/level_up_preview_matches_level_up_engine.rs` for the parity proof
 /// against calling `compute_level_up_grants` directly.
 pub fn compute_level_up_preview(
     character: &CharacterInput,
@@ -513,7 +513,7 @@ pub fn encumbrance_size_for_race(race_id: &str) -> (SizeCategory, Option<Computa
 /// `class_chassis.unsupported` un-fired), so `printed_sheet_cell_map` must
 /// check whichever ids are actually relevant to each specific cell's
 /// computation, not just this one uniformly for every chassis-dependent
-/// cell (see `tests/sd20_tabletop_readiness_integration.rs`'s Finding 2,
+/// cell (see `tests/fighter_level1_printed_sheet_end_to_end.rs`'s Finding 2,
 /// which originally pinned this gap as a regression test).
 const CLASS_CHASSIS_UNSUPPORTED_DIAGNOSTIC_ID: &str = "class_chassis.unsupported";
 

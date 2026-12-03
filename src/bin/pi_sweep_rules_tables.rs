@@ -12,7 +12,7 @@
 //!
 //! Run by `scripts/verify.sh --only pi-sweep` and by every kind lane before
 //! its first content commit; the lane pastes this output into its cycle
-//! receipt per `docs/release/SD-29-corpus-wide-catch-up-lanes/decisions.md
+//! receipt per `docs/stc/stc-29-corpus-wide-catch-up-lanes/decisions.md
 //! §37.3` / acceptance criterion AT-29-003a. A lane generating a table in
 //! process calls `pi_table_sweep::screen_generated_table` instead, before the
 //! write — this binary is the standing check that nothing landed by any other

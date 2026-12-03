@@ -247,7 +247,7 @@ const KNOWN_OCR_FOLD_FALSE_POSITIVES: &[&str] = &[
 
 /// Every string reachable under `value` (dicts/lists walked recursively),
 /// paired with a dotted field-path for reporting — mirrors
-/// `scripts/sd32_t9_corpus_wide_pi_rescan.py::iter_strings` exactly, so the
+/// `scripts/corpus_wide_pi_rescan.py::iter_strings` exactly, so the
 /// Rust gate and the Python re-derivation this cycle ran agree on what
 /// "every shipped field" means.
 fn iter_strings<'a>(value: &'a Value, path: String, out: &mut Vec<(String, &'a str)>) {

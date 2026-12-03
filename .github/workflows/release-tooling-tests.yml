@@ -9,7 +9,7 @@ on:
       - 'tools/release/**'
       - 'scripts/release/**'
       - 'schemas/update/**'
-      - 'docs/release/current-release.json'
+      - 'docs/stc/current-release.json'
       - '.github/workflows/publish-tester-release.yml'
       - '.github/workflows/release-tooling-tests.yml'
   push:
@@ -18,7 +18,7 @@ on:
       - 'tools/release/**'
       - 'scripts/release/**'
       - 'schemas/update/**'
-      - 'docs/release/current-release.json'
+      - 'docs/stc/current-release.json'
       - '.github/workflows/publish-tester-release.yml'
 
 permissions:
@@ -30,6 +30,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          # test_write_release_manifest.py reads the installed apps' schema from a pinned commit.
+          fetch-depth: 0
 
       - name: Install test dependencies
         run: python3 -m pip install --quiet --no-cache-dir jsonschema==4.21.1 pytest

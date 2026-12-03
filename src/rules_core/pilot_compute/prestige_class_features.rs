@@ -2301,7 +2301,7 @@ mod wave48_registered_prestige_magnitude_formulas_tests {
     }
 
     #[test]
-    fn none_of_the_wave48_ids_leak_onto_an_unrelated_class() {
+    fn none_of_these_prestige_ids_leak_onto_an_unrelated_class() {
         let mut fighter = character("class:fighter", 10);
         fighter.chosen.selected_choices.push(SelectedChoice {
             choice_set_id: TWILIGHT_TALON_TATTOO_LEVEL_2_CHOICE_ID.to_owned(),

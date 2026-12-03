@@ -27,6 +27,11 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 SHIM = REPO_ROOT / "tools" / "release" / "check_release_manifest_against_dev_schema.py"
 COHERENCE_CHECK_MODULE = REPO_ROOT / "tools" / "release" / "check_release_manifest.py"
 MANIFEST_SCHEMA = REPO_ROOT / "schemas" / "update" / "update-manifest.schema.json"
+RESOLVER = REPO_ROOT / "tools" / "release" / "resolve_release_notes.py"
+# The notes the coherence check reads come from the release pointer, never from the update file's label.
+NOTES_REL = "notes/example/release-notes.md"
+# The fixed old-form label 0.44 and 0.45 write (decisions.md section 20); nothing reads it.
+LEGACY_LABEL = "docs/release/SD-16/release-notes.md"
 
 REQUIRED_NOTES_SECTIONS = [
     "Summary",
@@ -44,8 +49,8 @@ def _valid_release_notes() -> str:
     return "\n\n".join(blocks) + "\n"
 
 
-def _dev_manifest(release_notes_path: str) -> dict:
-    return {
+def _dev_manifest(release_notes_path: str | None) -> dict:
+    manifest = {
         "schema_version": "1.0.0",
         "channel": "alpha",
         "version": "0.0.0",
@@ -82,6 +87,9 @@ def _dev_manifest(release_notes_path: str) -> dict:
         },
         "signature": None,
     }
+    if release_notes_path is None:
+        del manifest["release_notes_path"]
+    return manifest
 
 
 class TmpRepo(unittest.TestCase):
@@ -99,6 +107,10 @@ class TmpRepo(unittest.TestCase):
         (tools_target / "check_release_manifest.py").write_bytes(
             COHERENCE_CHECK_MODULE.read_bytes()
         )
+        (tools_target / "resolve_release_notes.py").write_bytes(RESOLVER.read_bytes())
+        pointer = self.workdir / "docs" / "stc" / "current-release.json"
+        pointer.parent.mkdir(parents=True)
+        pointer.write_text(json.dumps({"tranche": 0, "notes_path": NOTES_REL}))
 
         schema_target = self.workdir / "schemas" / "update"
         schema_target.mkdir(parents=True, exist_ok=True)
@@ -150,11 +162,10 @@ class TmpRepo(unittest.TestCase):
 
 class CheckReleaseManifestAgainstDevSchemaTests(TmpRepo):
     def test_dev_schema_manifest_passes(self):
-        notes_rel = "docs/release/sd-16-fixture/release-notes.md"
-        notes_path = self.workdir / notes_rel
+        notes_path = self.workdir / NOTES_REL
         self._write(notes_path, _valid_release_notes())
 
-        manifest_payload = _dev_manifest(notes_rel)
+        manifest_payload = _dev_manifest(LEGACY_LABEL)
         manifest_path = self.workdir / "update-manifest.json"
         self._write(manifest_path, json.dumps(manifest_payload))
 
@@ -164,15 +175,22 @@ class CheckReleaseManifestAgainstDevSchemaTests(TmpRepo):
         self.assertEqual(res.returncode, 0, msg=res.stderr or res.stdout)
         self.assertIn("PASS", res.stdout)
 
-    def test_missing_release_notes_file_fails(self):
-        notes_rel = "docs/release/sd-16-fixture/release-notes.md"
-        # Spec-domain directory exists on disk, but the release-notes file
-        # itself is never written or committed.
-        (self.workdir / "docs" / "release" / "sd-16-fixture").mkdir(
-            parents=True, exist_ok=True
-        )
+    def test_a_manifest_without_the_label_passes(self):
+        notes_path = self.workdir / NOTES_REL
+        self._write(notes_path, _valid_release_notes())
+        manifest_path = self.workdir / "update-manifest.json"
+        self._write(manifest_path, json.dumps(_dev_manifest(None)))
+        self._commit(notes_path, manifest_path)
 
-        manifest_payload = _dev_manifest(notes_rel)
+        res = self._run_shim(manifest_path)
+        self.assertEqual(res.returncode, 0, msg=res.stderr or res.stdout)
+
+    def test_missing_release_notes_file_fails(self):
+        # The folder the pointer names exists on disk, but the release-notes file
+        # itself is never written or committed.
+        (self.workdir / NOTES_REL).parent.mkdir(parents=True, exist_ok=True)
+
+        manifest_payload = _dev_manifest(LEGACY_LABEL)
         manifest_path = self.workdir / "update-manifest.json"
         self._write(manifest_path, json.dumps(manifest_payload))
         self._commit(manifest_path)

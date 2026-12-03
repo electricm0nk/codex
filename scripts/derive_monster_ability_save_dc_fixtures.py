@@ -521,7 +521,7 @@ def main():
         "DESC (save-DC argument, full-formula shape) x MONSTERCLASS (racial HD)"
     )
     doc["monster_ability_formula_derivation"] = (
-        "The SECOND sub-seam (SD31-W16-MONSTER-ABILITY-001), for rows where the DC %N argument "
+        "The SECOND sub-seam, for rows where the DC %N argument "
         "is not a summed literal but the FULL Universal Monster Rule formula written out, "
         "symbolic in the racial-HD term -- `10+(HD/2)+<STAT>` or `10+(TL/2)+<STAT>`, coefficient "
         "and divisor literal. Unlike monster_ability_entries, the ability row states no summed "

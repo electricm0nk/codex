@@ -1,6 +1,6 @@
 //! The converter's equipment-price derivation, shared by `settle_equipment_prices` (which writes
 //! a settled `cost_gp`) and `corpus_literal_sweep` (which re-derives it to prove the written value
-//! is the converter's and not a hand edit). SD-41 E1.9 / E5.1, `docs/release/SD-41-gear-and-equipment-sets/decisions.md §26`.
+//! is the converter's and not a hand edit). SD-41 E1.9 / E5.1, `docs/stc/stc-41-gear-and-equipment-sets/decisions.md §26`.
 //!
 //! One derivation, two readers: a price the sweep cannot find as a flat `COST:` token in the cited
 //! row's closure is accepted only when [`PriceContext::converter_price`] reproduces it from the

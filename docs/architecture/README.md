@@ -20,9 +20,10 @@ the new reality; it is never appended to with a changelog entry.
 
 ## Provenance note (the one place history is acknowledged)
 
-Modules, tests, and directories across this repo carry `sdNN`/`geNN`
-prefixes (e.g. `tests/sd25_sorcerer_level_up_explanation_coverage.rs`,
-`docs/retro/events/sd31-transcribe.jsonl`). A 2026-08-10 sweep (`feat(sd29): function-based naming
+Code, tests and directories no longer carry `sdNN`/`geNN` package prefixes: STC-44 renamed what
+remained, and `scripts/package_name_guard.py` keeps the count at 0 (see
+[conventions.md](./conventions.md) §"Provenance naming"). Logs and planning documents still may
+(`docs/retro/events/sd31-transcribe.jsonl`). A 2026-08-10 sweep (`feat(sd29): function-based naming
 sweep`) removed `sdNN`/`geNN` prefixes from directory and source-file names, so the still-current
 examples are test/log filenames, not directories — e.g. the former apps/desktop/src/sd16/
 frontend directory is now `apps/desktop/src/feedback/` and `apps/desktop/src/update/`, un-prefixed.
@@ -32,7 +33,7 @@ are **proper nouns**, not documentation of what the code currently does.
 This doc set describes function, not the bundle that produced it; treat a
 `sdNN`/`geNN` prefix the way you'd treat a person's name, not a status flag.
 Release-bundle narratives, closure receipts, and tranche-level decisions live
-under `docs/release/`, not here.
+under `docs/stc/stc-<nn>-<slug>/`, not here.
 
 ## Index
 
@@ -105,7 +106,7 @@ jump straight to the doc(s) for what you're actually doing:
 
 **Update-on-PR procedure.** Before **any** PR that opens against the integration target (`develop` for closure; intra-tranche for hotfix or partial-promotion PRs):
 
-1. Run `git diff <target>...HEAD --stat -- src crates apps schemas scripts tools .github docs/release docs/architecture` to see everything that changed since the integration target. Every PR is preceded by a truth-up cycle, regardless of whether the diff has architecture impact — empty updates still write a receipt as the audit trail.
+1. Run `git diff <target>...HEAD --stat -- src crates apps schemas scripts tools .github docs/stc docs/architecture` to see everything that changed since the integration target. Every PR is preceded by a truth-up cycle, regardless of whether the diff has architecture impact — empty updates still write a receipt as the audit trail.
 2. Map each changed path to a doc using the index table's "Source dirs" column above.
 3. Update every doc whose source dirs were touched — edit the affected statement in place; remove obsolete statements rather than appending "as of SD-NN" phrasing.
 4. Always re-check [status.md](./status.md) — stub graduations (a stub becoming real, tested behavior) and regressions (real behavior reverting to stub) are the most common change this doc set needs to reflect, and they are easy to miss if you only diff the doc that first named the stub.

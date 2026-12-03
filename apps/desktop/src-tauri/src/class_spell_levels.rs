@@ -526,7 +526,7 @@ mod tests {
         assert_eq!(
             gaps,
             Vec::<(&str, usize)>::new(),
-            "SD31-E6-F2-004 chained ultimate_combat::spell_list into the catalog, and the \
+            "chained ultimate_combat::spell_list into the catalog, and the \
              remaining 20-entry Bloodrager gap this test used to pin was exactly that book's \
              remainder (see this test's own doc comment) -- it closes to zero, not shrinks"
         );

@@ -7,7 +7,7 @@
 > Pathfinder rules tables, now a data package read through `src/rules_core/rules_catalog/` (the compiled `rules_tables`
 > module no longer exists; see [rules-data-tables.md](./rules-data-tables.md)). Pathfinder compute behaviour is unchanged
 > by SD-37: the Aldric and Elowen seed render hashes are equal before and after
-> (`awk '/^pf-seed-render (aldric|elowen) /{print $2, substr($3,8,8)}' docs/release/SD-37-starfinder-1e/artifacts/epic_7/E7.2_logs/pf_hash.log`
+> (`awk '/^pf-seed-render (aldric|elowen) /{print $2, substr($3,8,8)}' docs/stc/stc-37-starfinder-1e/artifacts/epic_7/E7.2_logs/pf_hash.log`
 > → `aldric 1d830682`, `elowen 8d1a711c`). The SD-36 Epic F figures in §3d were not re-derived this pass; they are
 > the Epic F closure values (class census `63 of 63`, `68 of 74`, `185 of 185`). No module under `src/rules_core/`
 > reads a PCGen token (`python3 scripts/pcgen_residue_gate.py --check --closure`).
@@ -362,7 +362,7 @@ criteria select that no inventory unit stands for (Sorcerer's `CATEGORY:Sorcerer
 `cr_abilities_class.lst:2435`) converts as a `pool_option` rule granted by `Granter::Choice(<chooser>)`
 (`sheet_rule/pool_option.rs`, 274 options over 12 pools). Its `BONUS:VAR` contributions and `ABILITY:`
 edges are what switch a bloodline's lines on: a Draconic pick holds the record, its class skill, arcana,
-bonus spells and powers at the levels CRB p.75 states (`tests/sd36_bloodline_pick_option.rs`).
+bonus spells and powers at the levels CRB p.75 states (`tests/class_levels/sorcerer_bloodline_pick_holds_its_powers.rs`).
 
 A natural-attack helper (SD-36 F3c5): a `CATEGORY:Internal` row whose `TYPE:` carries `NaturalAttack`
 and that no inventory unit stands for (`Bite`, `ce_abilities_race.lst:249`; `Internal` is
@@ -384,7 +384,7 @@ filter offers `Rules { pool: <parent>, tags: <TYPE tags> }` (`Shaman ~ Spirit`, 
 `cr_classes.lst:55`; 47 lines). The held set holds an option recorded under a choice the character holds
 when the choice's option set selects it (`sheet_rule::offer_selects`) and its own gate includes; the
 option is the member record itself, which carries its own grants, so a Battle shaman holds Enemies' Bane
-from 8th and an Air cleric Electricity Resistance from 6th (`tests/sd36_f4pre_pool_choices.rs`).
+from 8th and an Air cleric Electricity Resistance from 6th (`tests/class_levels/domain_and_spirit_picks_hold_their_powers.rs`).
 
 A character's legacy Path-A pick (SD-36 F3c4): `choice:<pool> -> <ns>:<member>` is linked to the
 converted option it names by one rule, `sheet_rule::link_path_a_picks` -- the record whose slug is
@@ -405,9 +405,9 @@ power), and the held set prints each member line from the record at the level it
 30 of 32 bloodlines Computed single-class at every level
 (`artifacts/epic-f/stage-f2-f3/f3c4-bloodline-sweep-after.md`).
 
-Proved by `tests/sd36_multiclass_any_class.rs` (four mixes against hand-worked PF1 values,
-`docs/release/SD-36-consolidation/artifacts/epic-f/stage-f2-f3/f3b-hand-worked.md`), and for
-Fighter+Wizard by `tests/sd21_multiclass_fighter_wizard_chassis_computes.rs` and the `sd24_multiclass_*`
+Proved by `tests/class_levels/multiclass_totals_match_hand_worked_sheets.rs` (four mixes against hand-worked PF1 values,
+`docs/stc/stc-36-consolidation/artifacts/epic-f/stage-f2-f3/f3b-hand-worked.md`), and for
+Fighter+Wizard by `tests/class_levels/multiclass_fighter_wizard_chassis_computes.rs` and the `sd24_multiclass_*`
 suite. The fractional save rule (+2 per good-save class, floored once) differs from CRB p.30's core rule
 (sum of per-class rounded saves) on some mixes; the hand-worked sheet names where.
 
@@ -448,7 +448,7 @@ does not count — see [Pitfalls](#pitfalls) below).
 **Every function cataloged in the table above is a hand-written, bespoke Rust closed-form
 expression, independently derived and verified against the corpus per feature.** That was a pinned
 rule (`SD-27 decisions.md §24.1`, "No formula interpreter") until `OPERATOR-RULINGS-2026-08-21.md`
-§20 overturned it for this package (folded into `docs/release/SD-31-corpus-closure-grind/decisions.md`
+§20 overturned it for this package (folded into `docs/stc/stc-31-corpus-closure-grind/decisions.md`
 as Decision 20): PCGen's own `BONUS:`/`DEFINE:` LST tokens already encode this arithmetic, and
 hand-transcribing it into a bespoke Rust function per feature was the direct cause of this program's
 per-unit throughput cost. Two new submodules, both under `src/rules_core/pilot_compute/`, exist as of
@@ -610,7 +610,7 @@ for the retired history.
 harness for `formula_interpreter.rs` above (SD-32 Gate 2, `AT-32-G2-004`) — it runs every
 formula-bearing F1..F9 corpus unit through the interpreter and reports agreement/refusal, distinct
 from `formula_reproduction_harness.rs`'s narrower 22-function proof set. Before SD-33 it sourced its
-population from SD-32's own frozen, committed `docs/release/SD-32-compute-library-and-cause-closure/artifacts/gate-1-shape-closure/ledger.json`
+population from SD-32's own frozen, committed `docs/stc/stc-32-compute-library-and-cause-closure/artifacts/gate-1-shape-closure/ledger.json`
 — a snapshot dated 2026-08-14 that had gone stale two ways: the module's own scan logic, unchanged,
 produced a different population (11,338 rows) when re-run against that same frozen file than the
 file's own committed figure (4,798) recorded, because the code that could walk the full census
@@ -620,7 +620,7 @@ landed after the artifact was frozen; and the frozen ledger itself no longer mat
 `scripts/shape_ledger.py` Python classifier SD-32 used (never re-implemented in Rust — the PF1e
 family-vocabulary regex rules stay single-sourced in Python) via a scratch output path, then reads
 the rows back. `AT-33-E3-004` runs the corpus-wide scan with `--corpus-wide --output` pointed at
-`docs/release/SD-33-computed-value-verification/artifacts/epic-3-engine-coverage/formula_interpreter.corpus-wide.json`
+`docs/stc/stc-33-computed-value-verification/artifacts/epic-3-engine-coverage/formula_interpreter.corpus-wide.json`
 — the binary's own default output path is SD-32's closed `gate-2-engines/` evidence file and is
 never overwritten; `--output` is always passed explicitly.
 
@@ -645,7 +645,7 @@ with any weapon pick the character's recorded choice decides) only when the clas
 defects — and `Unknown { reason }` otherwise, never a fabricated set. The reader reproduces 42 of 42
 static rows at level 1; of the 95 classes it walks, 92 are Known at every level and 3 prestige classes
 stay Unknown by named mechanism (`every_census_class_has_a_known_proficiency_answer`,
-`docs/release/SD-36-consolidation/artifacts/epic-f/reader-remainder.md`). The weapon union over a mix is
+`docs/stc/stc-36-consolidation/artifacts/epic-f/reader-remainder.md`). The weapon union over a mix is
 decidable by any one granting class.
 
 **One verdict past the class lists.** `character_weapon_proficiency` is what every attack row, the Melee
@@ -673,7 +673,7 @@ dispatch and fold" above.
 No class is named; the population is whatever `CLASS_FAMILY_BOOKS` holds (F2a appended the CRB and APG,
 so the resolver pin `every_conventional_class_in_class_family_books_resolves` measures 122 distinct
 slugs, was 78). Census before/after (`cargo run --locked -j 8 --bin class_census -- --json <path>`,
-`docs/release/SD-36-consolidation/artifacts/epic-f/stage-f2-f3/f2a-census-before-after.md`): no existing
+`docs/stc/stc-36-consolidation/artifacts/epic-f/stage-f2-f3/f2a-census-before-after.md`): no existing
 id moved; `ids` 135 -> 137 and `computed` 61 -> 63 of 63 non-prestige, the +2 being the APG
 Ex-Antipaladin/Ex-Inquisitor records the widened book list brought in.
 
@@ -1241,9 +1241,9 @@ Tests for this spine live in the repo-root `tests/` directory (integration tests
 API, not `#[cfg(test)]` unit tests inside `rules_core`). Representative files actually opened for
 this document:
 
-- `tests/ge06_pilot_base_computation.rs` — proves `compute_pilot_base_chassis` against the deterministic GE-06 Human Fighter level-1 fixture (`tests/fixtures/rules_core/pf1_human_fighter_level1_ge06_deterministic_input.txt`), asserting ability modifiers and base chassis values only.
-- `crates/codex-ingest/tests/sd20_tabletop_readiness_integration.rs` — the Epic 8 integration-closure test (lives in `codex-ingest`, not the root crate's `tests/`, because building its fixture corpus needs the real converter): runs the full boundary-contract pipeline (`classify_character_input` → `compute_pilot_with_corpus` → `to_pilot_receipt` → `printed_sheet_cell_map`) against a fixture and asserts every defined sheet cell is a real, non-`Blocked` number matching a golden `expected_output`.
-- `tests/sd13_progression/barbarian_level6.rs` (representative of ~400 per-class/per-level widening tests; one module of the single `sd13_progression` binary since SD-35 `AT-35-E1-003` — run it with `cargo test --test sd13_progression barbarian_level6::`) — chassis assertions only; the matrix-row assertion this file used to pair them with was stripped when the support-state matrix was retired (SD-36 D3).
+- `tests/character_records/pilot_ability_modifiers_and_base_chassis.rs` — proves `compute_pilot_base_chassis` against the deterministic GE-06 Human Fighter level-1 fixture (`tests/fixtures/rules_core/pf1_human_fighter_level1_ge06_deterministic_input.txt`), asserting ability modifiers and base chassis values only.
+- `crates/codex-ingest/tests/fighter_level1_printed_sheet_end_to_end.rs` — the Epic 8 integration-closure test (lives in `codex-ingest`, not the root crate's `tests/`, because building its fixture corpus needs the real converter): runs the full boundary-contract pipeline (`classify_character_input` → `compute_pilot_with_corpus` → `to_pilot_receipt` → `printed_sheet_cell_map`) against a fixture and asserts every defined sheet cell is a real, non-`Blocked` number matching a golden `expected_output`.
+- `tests/class_level_progression_2_to_10/barbarian_level6.rs` (representative of ~400 per-class/per-level widening tests; one module of the single `class_level_progression_2_to_10` binary since SD-35 `AT-35-E1-003` — run it with `cargo test --test class_level_progression_2_to_10 barbarian_level6::`) — chassis assertions only; the matrix-row assertion this file used to pair them with was stripped when the support-state matrix was retired (SD-36 D3).
 
 See [testing.md](./testing.md) for the full test-organization convention.
 
@@ -1278,7 +1278,7 @@ See [testing.md](./testing.md) for the full test-organization convention.
 3. Write `explain_<class>_level<N>_<feature>(input, out: &mut PilotBaseChassisComputation)` (or extend the class's existing per-level explainer) following an existing sibling's shape exactly: on the gated path, push a real `ComputationExplanation` with a stable `id` naming the feature (e.g. `"class_feature.rogue.trapfinding"`); on the ungated path, push a `ComputationDiagnostic { claim_blocking: true, .. }` naming exactly what is still unsupported — never a partial or fabricated value.
 4. Wire the new function into `compute_pilot_base_chassis`'s call sequence (`class_shared_core.rs`) in the same relative position as its sibling per-class calls.
 5. If this is the class's *first* grounded chassis content, add its predicate to `has_supported_class_chassis` (`class_shared_core.rs`) — skipping this step is the most common way a class's receipt stays `Blocked` despite real, correct explanation records (see §3's own note on this).
-6. Write the test first (TDD is non-negotiable, `AGENTS.md` rule 1): a `tests/sd<NN>_<class>_<feature>.rs` integration test, or a widening row in the `sd13_progression` binary (`tests/sd13_progression/<class>_level<N>.rs`) if this is a per-level-ceiling widening — see [testing.md](./testing.md).
+6. Write the test first (TDD is non-negotiable, `AGENTS.md` rule 1): a `tests/sd<NN>_<class>_<feature>.rs` integration test, or a widening row in the `class_level_progression_2_to_10` binary (`tests/class_level_progression_2_to_10/<class>_level<N>.rs`) if this is a per-level-ceiling widening — see [testing.md](./testing.md).
 
 ### Add a feat effect
 

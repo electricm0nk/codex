@@ -50,4 +50,4 @@ If you have been provided an updated authoritative governance bundle (or this is
 
 ## Recorded
 
-Created 2026-07-19 during the `docs/release/` tree seed (operator directive 2026-07-18 "seed `/docs` with historical records"; Epic 9 doctrine addition 2026-07-19). Resolves broken `../doctrine-external/` relative links that the upstream-mirrored files in `docs/release/SD-21/` and `docs/release/SD-22/` carry after sed-rewriting `~/workspace/governance/` → `../doctrine-external/`.
+Created 2026-07-19 during the `docs/release/` tree seed (operator directive 2026-07-18 "seed `/docs` with historical records"; Epic 9 doctrine addition 2026-07-19). Resolves broken `../doctrine-external/` relative links that the upstream-mirrored files in `docs/stc/stc-21/` and `docs/stc/stc-22/` carry after sed-rewriting `~/workspace/governance/` → `../doctrine-external/`.

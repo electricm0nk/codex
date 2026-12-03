@@ -1,0 +1,16 @@
+  artifacts/epic_0/E0.3/hits.tsv: 27
+  artifacts/epic_1/E1.3/files-you-own.txt: 1
+  artifacts/epic_1/E1.7_cycle_receipt.md: 1
+  artifacts/epic_4/E4.2/before-path-reads.tsv: 27
+  artifacts/epic_4/E4.2/path-read-dispositions.tsv: 27
+  artifacts/epic_4/E4.2/r7-guard-after.txt: 1
+  artifacts/epic_4/E4.2/r7-path-read-dispositions.tsv: 27
+  artifacts/epic_4/E4.2/remaining-path-reads.tsv: 27
+  artifacts/epic_4/E4.2_cycle_receipt.md: 4
+  artifacts/epic_4/E4.3/guard-after-wave1.txt: 1
+  artifacts/epic_4/E4.3/guard-after.txt: 1
+  artifacts/epic_4/E4.3/guard-before.txt: 1
+  artifacts/epic_4/E4.3/red.txt: 1
+  artifacts/epic_4/E4.3/wave2/guard-hits.tsv: 19
+  progress.md: 1
+legacy label spelled by name: 166

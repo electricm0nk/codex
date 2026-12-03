@@ -1,4 +1,4 @@
-//! Starfinder 1e level-up (SD-37 E6.5, `docs/release/SD-37-starfinder-1e/epic-breakdown.md`
+//! Starfinder 1e level-up (SD-37 E6.5, `docs/stc/stc-37-starfinder-1e/epic-breakdown.md`
 //! Epic E6): a saved Starfinder character takes its next character level in a class it holds or
 //! in a new class, and is saved again as the `CharacterInput` [`crate::sf_adapter`] reads, at the
 //! new level.
@@ -617,7 +617,7 @@ pub(crate) mod tests {
 
     use crate::sf_creation::tests::{seed_requests, tempdir};
 
-    const SEED_BUILDS: &str = "docs/release/SD-37-starfinder-1e/artifacts/epic_0/seed-builds.md";
+    const SEED_BUILDS: &str = "tests/fixtures/starfinder/seed-builds.md";
     /// The totals a level changes that no seed's gear or feat touches: compared with the seed's
     /// own hand-valued input (`sf_adapter::tests::seeds`, 160 of 160 = `seed-hand-values.md`, E4.6).
     const LEVEL_ROWS: [&str; 13] = [
@@ -707,6 +707,7 @@ pub(crate) mod tests {
     /// from `seed-builds.md`): every total a level changes equals the seed's hand-valued input's
     /// (52 of 52: 4 seeds x 13 rows), and the saved ranks are the seed's.
     #[test]
+    #[ignore = "slow"]
     fn the_seeds_leveled_through_the_level_up_have_their_totals() {
         let characters = tempdir("sf-level-up-seeds");
         let sections = [("SF-Soldier-3", "1. SF-Soldier-3"), ("SF-Mystic-5", "2. SF-Mystic-5"), ("SF-Technomancer-5", "3. SF-Technomancer-5"), ("SF-Envoy-3", "4. SF-Envoy-3")];

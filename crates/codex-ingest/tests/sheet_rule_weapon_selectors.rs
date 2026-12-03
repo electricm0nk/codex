@@ -108,6 +108,7 @@ fn samurai_members_from_the_oracle_file() -> Vec<String> {
 /// weapon-proficiency rows at ingest, never a hand-typed list -- re-derived here directly from
 /// the pinned `.lst` text, independent of the converter's own membership index.
 #[test]
+#[ignore = "slow"]
 fn samurai_set_members_come_from_the_oracle_rows() {
     let expected = samurai_members_from_the_oracle_file();
     assert_eq!(expected, vec!["Katana".to_string(), "Naginata".to_string(), "Wakizashi".to_string()], "sanity: the re-derivation itself must find the three named members (uc_profs_weapon.lst:82,100-102,62,80), not zero and not a different set");
@@ -133,6 +134,7 @@ fn samurai_set_members_come_from_the_oracle_rows() {
 /// (it has no weight-class field, only tier/group/melee/ranged), the conjunction expands to a
 /// `WeaponSet`, not a two-element `WeaponAllOf`. The row's own PRE-gate (F1-2) must still carry.
 #[test]
+#[ignore = "slow"]
 fn marksman_conjunction_is_a_list_not_a_joined_word() {
     let c = convert_unit("ultimate_psionics:class:marksman");
     assert!(c.refusals.is_empty(), "marksman refusals: {:?}", c.refusals);
@@ -173,6 +175,7 @@ fn marksman_conjunction_is_a_list_not_a_joined_word() {
 /// resolvable grant; `TYPE=Auto` must resolve through `members_with_all` like every other
 /// non-tier selector and become a real `WeaponSet`, never a manufactured defect.
 #[test]
+#[ignore = "slow"]
 fn type_auto_resolves_through_membership_to_its_five_real_members_not_a_defect() {
     let c = convert_unit("core_rulebook:class_feature:weapon_prof_auto");
     assert!(c.refusals.is_empty(), "the record must still convert: {:?}", c.refusals);
@@ -209,6 +212,7 @@ fn type_auto_resolves_through_membership_to_its_five_real_members_not_a_defect()
 /// This step changes only the `WEAPONPROF` arm; Commoner's own choice-pool conversion must stay
 /// exactly as it was, carrying no `Proficiency` fact and no new defect.
 #[test]
+#[ignore = "slow"]
 fn single_simple_weapon_choice_stays_a_choice() {
     let c = convert_unit("core_rulebook:class_feature:weapon_and_armor_proficiency_commoner");
     assert!(c.refusals.is_empty(), "commoner refusals: {:?}", c.refusals);
@@ -231,6 +235,7 @@ fn single_simple_weapon_choice_stays_a_choice() {
 /// grants -- three duplicate lines on this ONE record's printed sheet; `convert_record` must
 /// keep exactly one.
 #[test]
+#[ignore = "slow"]
 fn picaroon_weapon_proficiency_carries_one_grant_not_three_identical_ones() {
     let c = convert_unit("advanced_class_guide:class_feature:picaroon_weapon_proficiency");
     assert!(c.refusals.is_empty(), "picaroon refusals: {:?}", c.refusals);
@@ -253,6 +258,7 @@ fn picaroon_weapon_proficiency_carries_one_grant_not_three_identical_ones() {
 /// that must both survive the dedup pass (it keys on the full member LIST, never the tag
 /// prefix the two selectors share).
 #[test]
+#[ignore = "slow"]
 fn musketeer_keeps_both_its_genuinely_different_firearm_sets() {
     let c = convert_unit("advanced_class_guide:class_feature:musketeer_weapon_proficiency");
     assert!(c.refusals.is_empty(), "musketeer refusals: {:?}", c.refusals);

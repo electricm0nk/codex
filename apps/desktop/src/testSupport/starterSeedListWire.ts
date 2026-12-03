@@ -17,7 +17,7 @@ const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../../..'
 
 export const STARTER_SEED_LIST_WIRE_PATH = join(
   REPO_ROOT,
-  'docs/release/SD-36-consolidation/artifacts/epic-f/stage-f6/f6e-starter-seed-list-wire.json'
+  'tests/fixtures/desktop_wire/starter-seed-list-wire.json'
 );
 
 export function starterSeedListWire(): ListSavedCharactersResponse {

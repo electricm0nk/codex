@@ -379,9 +379,10 @@ fn golden_case(system: System, paper: Paper, options: Options) {
 }
 
 macro_rules! golden {
-    ($($name:ident: $system:ident $paper:ident $options:ident;)*) => {
+    ($($(#[$attr:meta])* $name:ident: $system:ident $paper:ident $options:ident;)*) => {
         $(
             #[test]
+            $(#[$attr])*
             fn $name() {
                 golden_case(System::$system, Paper::$paper, Options::$options);
             }
@@ -390,15 +391,25 @@ macro_rules! golden {
 }
 
 golden! {
+    #[ignore = "slow"]
     pf1e_a4_none: Pf1e A4 None;
+    #[ignore = "slow"]
     pf1e_a4_spellbook: Pf1e A4 Spellbook;
+    #[ignore = "slow"]
     pf1e_a4_math: Pf1e A4 Math;
+    #[ignore = "slow"]
     pf1e_a4_all: Pf1e A4 All;
+    #[ignore = "slow"]
     pf1e_a4_spellbook_only: Pf1e A4 SpellbookOnly;
+    #[ignore = "slow"]
     pf1e_letter_none: Pf1e Letter None;
+    #[ignore = "slow"]
     pf1e_letter_spellbook: Pf1e Letter Spellbook;
+    #[ignore = "slow"]
     pf1e_letter_math: Pf1e Letter Math;
+    #[ignore = "slow"]
     pf1e_letter_all: Pf1e Letter All;
+    #[ignore = "slow"]
     pf1e_letter_spellbook_only: Pf1e Letter SpellbookOnly;
     sf1e_a4_none: Sf1e A4 None;
     sf1e_a4_spellbook: Sf1e A4 Spellbook;

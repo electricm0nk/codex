@@ -95,7 +95,7 @@ use crate::rules_core::sheet_rule::{evaluate_expr_from_facts, Ability, Character
 /// (`SpellLVL` -> [`RacialSlaChassis::spell_level`], `DCMod` -> `CHA`, from
 /// `BONUS:VAR|RacialSLA_<S>_DCMod|CHA|TYPE=Base`). Verified byte-for-byte
 /// against all 115 corpus records by
-/// `tests/sd34_wave51_racial_sla_catalog_matches_the_corpus.rs`.
+/// `tests/race_rules/racial_sla_catalog_matches_corpus.rs`.
 pub const RACIAL_SLA_SAVE_DC_FORMULA: &str = "10+SpellLVL+CHA";
 
 /// The upstream `.lst` file every [`RACIAL_SLA_CATALOG`] entry is transcribed
@@ -828,7 +828,7 @@ pub static RACIAL_SLA_CATALOG: &[RacialSlaChassis] = &[
 fn racial_sla_fixture_input() -> CharacterInput {
     CharacterInput {
         case_id: None,
-        source_package_id: "sd34_wave51_racial_sla_fixture".to_owned(),
+        source_package_id: "racial_sla_fixture".to_owned(),
         chosen: ChosenCharacterState {
             race_id: "race:human".to_owned(),
             class_levels: vec![CharacterClassLevel {
@@ -867,7 +867,7 @@ const RACIAL_SLA_FIXTURE_CHARISMA_MODIFIER: i64 = 2;
 ///
 /// SD-35 `AT-35-E6-001` (`decisions.md` §11). [`RACIAL_SLA_SAVE_DC_FORMULA`] is retained as the
 /// converter/oracle-side transcription every corpus record was verified byte-for-byte against
-/// (`tests/sd34_wave51_racial_sla_catalog_matches_the_corpus.rs`); this function is its
+/// (`tests/race_rules/racial_sla_catalog_matches_corpus.rs`); this function is its
 /// conversion, and it is what the live side evaluates. The two must state the same arithmetic --
 /// `racial_sla_save_dc_expr_states_the_transcribed_formula` below pins that.
 pub fn racial_sla_save_dc_expr(spell_level: i64) -> Expr {

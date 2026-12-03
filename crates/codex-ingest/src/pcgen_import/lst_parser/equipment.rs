@@ -813,7 +813,7 @@ impl EquipmentParseResult {
 #[cfg(test)]
 mod tests {
     //! Internal sanity tests for the bonus-token builder. These mirror
-    //! the external `tests/sd17_b5_equipment.rs` acceptance tests but
+    //! the external `tests/lst_equipment_parser.rs` acceptance tests but
     //! stay in-module so refactors of the bonus parser don't accidentally
     //! lose coverage.
 

@@ -1,6 +1,6 @@
 //! Market count reconciliation (SD-43 E0.2, Q-11.1): every row of the built catalog is either
 //! shown on one Market list or dropped for a named reason, and shown + dropped = source per list.
-//! Writes `docs/release/SD-43-market-inventory-and-abilities/artifacts/epic_0/market-counts.json`.
+//! Writes `docs/stc/stc-43-market-inventory-and-abilities/artifacts/epic_0/market-counts.json`.
 //!
 //! The crate has no lib target, so the catalog modules are compiled in by path (as
 //! `market_price_census.rs` does); the shown side is the app's own `list_market`. Their own
@@ -142,7 +142,7 @@ fn market_counts() {
     assert_eq!(shown["Shields"], 31);
     println!("Magic {} Gear {} Weapons {} Armor {} Shields {}", shown["Magic"], shown["Gear"], shown["Weapons"], shown["Armor"], shown["Shields"]);
 
-    let out = repo_root().join("docs/release/SD-43-market-inventory-and-abilities/artifacts/epic_0/market-counts.json");
+    let out = repo_root().join("tests/fixtures/market/market-counts.json");
     std::fs::create_dir_all(out.parent().unwrap()).unwrap();
     let doc = json!({
         "source": "built_catalog() via tests/market_counts.rs",

@@ -1,0 +1,397 @@
+{
+ "source": "local",
+ "suite": "desktop",
+ "dir": "/home/ubuntu/workspace/repos/codex/.worktrees/stc44-guard/apps/desktop/src-tauri",
+ "command": "cargo test --locked --no-fail-fast",
+ "cargo_processes_before": 0,
+ "target_dir": "/home/ubuntu/cargo-target/stc44-guard",
+ "target_dir_empty_at_start": false,
+ "env_profile": {},
+ "build_seconds": 546.235,
+ "link_invocations": 146,
+ "link_seconds_sum": 18.639,
+ "link_seconds_wall": 17.522,
+ "run_seconds": 195.724,
+ "exit_code": 0,
+ "log": "/home/ubuntu/cargo-target/stc44-guard-logs/e4mc/desktop.log",
+ "suites": [
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "seconds": 120.1709,
+   "passed": 1287,
+   "failed": 0,
+   "ignored": 220,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/build_script_git_head.rs [build_script_git_head]",
+   "seconds": 0.0172,
+   "passed": 2,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/every_character_root_writer_mirrors.rs [every_character_root_writer_mirrors]",
+   "seconds": 0.034,
+   "passed": 1,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/market_counts.rs [market_counts]",
+   "seconds": 18.089,
+   "passed": 114,
+   "failed": 0,
+   "ignored": 25,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/market_price_census.rs [market_price_census]",
+   "seconds": 20.4431,
+   "passed": 116,
+   "failed": 0,
+   "ignored": 25,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/old_save_loads_unchanged.rs [old_save_loads_unchanged]",
+   "seconds": 15.1058,
+   "passed": 0,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": false
+  },
+  {
+   "suite": "tests/packaged_resources.rs [packaged_resources]",
+   "seconds": 0.0095,
+   "passed": 2,
+   "failed": 0,
+   "ignored": 1,
+   "filtered_out": 0,
+   "has_result": true
+  }
+ ],
+ "counts": {
+  "suites": 7,
+  "passed": 1522,
+  "failed": 0,
+  "ignored": 271,
+  "filtered_out": 0,
+  "run": 1522,
+  "test_lines": 1795
+ },
+ "counts_from_test_lines": {
+  "ignored": 271,
+  "ok": 1524
+ },
+ "slowest": [
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "character_hub::tests::list_class_creation_roster_offers_exactly_the_census_roster",
+   "status": "ok",
+   "seconds": 72.564
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "character_hub::tests::list_level_up_class_options_advances_a_held_prestige_class_to_its_own_max_and_keeps_the_cap",
+   "status": "ok",
+   "seconds": 63.101
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "character_hub::tests::list_class_roster_wire_carries_hit_die_and_skill_ranks_for_every_census_class",
+   "status": "ok",
+   "seconds": 62.887
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "character_hub::tests::list_level_up_class_options_offers_prestige_with_printed_requirements",
+   "status": "ok",
+   "seconds": 62.587
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "class_facts::tests::roster_class_skills_hold_only_skills_and_canonical_picks_are_marked",
+   "status": "ok",
+   "seconds": 42.772
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "class_facts::tests::class_facts_wire_for_every_roster_class_matches_the_committed_artifact",
+   "status": "ok",
+   "seconds": 39.483
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "character_hub::tests::buy_custom_size_large_longsword_prices_weighs_and_rolls",
+   "status": "ok",
+   "seconds": 29.548
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "character_hub::tests::buy_custom_size_small_longsword_weighs_half",
+   "status": "ok",
+   "seconds": 27.071
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "character_hub::tests::a_previously_refused_arg_modifier_attaches_and_is_charged_its_real_corpus_cost",
+   "status": "ok",
+   "seconds": 26.816
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "character_hub::tests::a_previously_refused_arg_modifier_blocks_on_price_when_unaffordable",
+   "status": "ok",
+   "seconds": 26.376
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "character_hub::tests::a_previously_refused_pu_modifier_attaches_free_because_its_corpus_row_has_no_cost_token",
+   "status": "ok",
+   "seconds": 26.367
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "character_hub::tests::buy_custom_prices_from_the_rules",
+   "status": "ok",
+   "seconds": 24.413
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "equipment_catalog::tests::no_catalog_serves_a_description_carrying_raw_pcgen_syntax",
+   "status": "ok",
+   "seconds": 22.79
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "character_hub::tests::attach_modifier_to_copy_targets_that_copy_not_the_first_selection",
+   "status": "ok",
+   "seconds": 22.624
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "character_hub::tests::buy_custom_name_and_container_base",
+   "status": "ok",
+   "seconds": 22.229
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "equipment_catalog::tests::pu_rows_arrive_with_an_honest_absent_weight",
+   "status": "ok",
+   "seconds": 22.161
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "equipment_catalog::tests::pu_rows_are_all_equipmods_with_an_honest_absent_cost",
+   "status": "ok",
+   "seconds": 22.152
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "equipment_catalog::tests::the_raw_percent_escape_stops_at_the_catalog_boundary",
+   "status": "ok",
+   "seconds": 21.872
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "equipment_catalog::tests::per_book_category_counts_are_pinned",
+   "status": "ok",
+   "seconds": 21.707
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "equipment_catalog::tests::the_catalog_shows_an_approved_name_not_the_unfilled_template",
+   "status": "ok",
+   "seconds": 21.654
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "character_hub::tests::attach_equipment_modifier_at_root_attaches_a_real_enhancement_for_free_when_cost_is_unknown",
+   "status": "ok",
+   "seconds": 20.926
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "character_hub::tests::attach_equipment_modifier_at_root_blocks_a_known_cost_modifier_when_unaffordable",
+   "status": "ok",
+   "seconds": 20.813
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "character_hub::tests::attach_equipment_modifier_at_root_charges_a_modifier_with_a_known_cost",
+   "status": "ok",
+   "seconds": 20.483
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "character_hub::tests::attach_equipment_modifier_at_root_resolves_a_special_ability",
+   "status": "ok",
+   "seconds": 20.345
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "character_hub::tests::attach_modifier_to_copy_absent_keeps_todays_behaviour",
+   "status": "ok",
+   "seconds": 19.822
+  },
+  {
+   "suite": "tests/market_price_census.rs [market_price_census]",
+   "test": "equipment_catalog::tests::market_category_filter_narrows_by_name_and_book_and_shows_a_readable_name",
+   "status": "ok",
+   "seconds": 19.091
+  },
+  {
+   "suite": "tests/market_price_census.rs [market_price_census]",
+   "test": "equipment_catalog::tests::market_category_filter_files_every_row_once_and_loses_only_the_named_hides",
+   "status": "ok",
+   "seconds": 18.887
+  },
+  {
+   "suite": "tests/market_price_census.rs [market_price_census]",
+   "test": "equipment_catalog::tests::market_hides_retirement_rows",
+   "status": "ok",
+   "seconds": 18.858
+  },
+  {
+   "suite": "tests/market_price_census.rs [market_price_census]",
+   "test": "equipment_catalog::tests::market_category_filter_shows_the_price_a_purchase_charges",
+   "status": "ok",
+   "seconds": 18.728
+  },
+  {
+   "suite": "tests/market_price_census.rs [market_price_census]",
+   "test": "equipment_catalog::tests::market_category_filter_files_the_named_records",
+   "status": "ok",
+   "seconds": 18.516
+  },
+  {
+   "suite": "tests/market_price_census.rs [market_price_census]",
+   "test": "market_prices_are_positive_or_listed",
+   "status": "ok",
+   "seconds": 18.37
+  },
+  {
+   "suite": "tests/market_counts.rs [market_counts]",
+   "test": "equipment_catalog::tests::market_category_filter_narrows_by_name_and_book_and_shows_a_readable_name",
+   "status": "ok",
+   "seconds": 18.078
+  },
+  {
+   "suite": "tests/market_price_census.rs [market_price_census]",
+   "test": "equipment_catalog::tests::no_catalog_serves_a_description_carrying_raw_pcgen_syntax",
+   "status": "ok",
+   "seconds": 18.021
+  },
+  {
+   "suite": "tests/market_counts.rs [market_counts]",
+   "test": "equipment_catalog::tests::market_category_filter_files_every_row_once_and_loses_only_the_named_hides",
+   "status": "ok",
+   "seconds": 17.937
+  },
+  {
+   "suite": "tests/market_counts.rs [market_counts]",
+   "test": "equipment_catalog::tests::market_category_filter_shows_the_price_a_purchase_charges",
+   "status": "ok",
+   "seconds": 17.915
+  },
+  {
+   "suite": "tests/market_counts.rs [market_counts]",
+   "test": "equipment_catalog::tests::market_hides_retirement_rows",
+   "status": "ok",
+   "seconds": 17.882
+  },
+  {
+   "suite": "tests/market_counts.rs [market_counts]",
+   "test": "equipment_catalog::tests::market_category_filter_files_the_named_records",
+   "status": "ok",
+   "seconds": 17.699
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "character_hub::tests::buy_custom_size_offers_small_and_large_on_arms_and_armor",
+   "status": "ok",
+   "seconds": 17.542
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "character_hub::tests::buy_custom_unpriced_eqmod_needs_negotiate",
+   "status": "ok",
+   "seconds": 17.515
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "character_hub::tests::describe_market_samples_every_category_and_type_shape",
+   "status": "ok",
+   "seconds": 17.378
+  },
+  {
+   "suite": "tests/market_price_census.rs [market_price_census]",
+   "test": "equipment_catalog::tests::market_category_filter_armor_holds_no_ammunition_weapon_or_rod_record",
+   "status": "ok",
+   "seconds": 17.324
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "abilities::tests::abilities_background_one_region_of_origin_then_refused_and_misc_lists_the_gm_awards",
+   "status": "ok",
+   "seconds": 17.228
+  },
+  {
+   "suite": "tests/market_price_census.rs [market_price_census]",
+   "test": "equipment_catalog::tests::market_category_filter_refuses_to_guess_without_type_data",
+   "status": "ok",
+   "seconds": 17.162
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "abilities::tests::abilities_favored_class_a_fighter_3_takes_a_hit_point_at_levels_1_to_3_and_the_sheet_adds_3",
+   "status": "ok",
+   "seconds": 17.086
+  },
+  {
+   "suite": "tests/market_counts.rs [market_counts]",
+   "test": "equipment_catalog::tests::the_catalog_shows_an_approved_name_not_the_unfilled_template",
+   "status": "ok",
+   "seconds": 16.939
+  },
+  {
+   "suite": "tests/market_counts.rs [market_counts]",
+   "test": "equipment_catalog::tests::market_category_filter_armor_holds_no_ammunition_weapon_or_rod_record",
+   "status": "ok",
+   "seconds": 16.839
+  },
+  {
+   "suite": "tests/market_price_census.rs [market_price_census]",
+   "test": "market_price_census",
+   "status": "ok",
+   "seconds": 16.836
+  },
+  {
+   "suite": "tests/market_price_census.rs [market_price_census]",
+   "test": "equipment_catalog::tests::the_raw_percent_escape_stops_at_the_catalog_boundary",
+   "status": "ok",
+   "seconds": 16.721
+  },
+  {
+   "suite": "tests/market_price_census.rs [market_price_census]",
+   "test": "equipment_catalog::tests::the_catalog_shows_an_approved_name_not_the_unfilled_template",
+   "status": "ok",
+   "seconds": 16.703
+  },
+  {
+   "suite": "tests/market_price_census.rs [market_price_census]",
+   "test": "equipment_catalog::tests::pu_rows_arrive_with_an_honest_absent_weight",
+   "status": "ok",
+   "seconds": 16.7
+  }
+ ]
+}

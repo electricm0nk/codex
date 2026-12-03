@@ -1,0 +1,1 @@
+       Dirty codex-desktop v0.44.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc44-speed/apps/desktop/src-tauri): the file `../../../.git/HEAD` is missing

@@ -57,11 +57,11 @@ function verifiesCombatPanelsAreOwnTitledBoxes() {
 
   const attack = AttackPanel({ baseAttackBonus: 1, melee: 4, ranged: 3, cmb: 4, cmd: 15 }) as Element;
   assertEqual(attack.props.title, 'Attack', 'Attack box title');
-  assertEqual(tileLabels(attack).join('|'), 'BAB|Melee|Ranged|CMB|CMD', 'Attack tiles: Ranged beside Melee (SD-42 E4.20)');
+  assertEqual(tileLabels(attack).join('|'), 'BAB|Melee|Ranged|CMB|CMD', 'Attack tiles: Ranged beside Melee');
 
   const speed = SpeedPanel({ land: '30 ft.', swim: '—', fly: '60 ft. (average)' }) as Element;
   assertEqual(speed.props.title, 'Speed', 'Speed box title');
-  assertEqual(tileLabels(speed).join('|'), 'Land|Swim|Fly', 'Speed tiles: Land, Swim, Fly (SD-40 E2.24)');
+  assertEqual(tileLabels(speed).join('|'), 'Land|Swim|Fly', 'Speed tiles: Land, Swim, Fly');
   assertEqual(childrenOf(childrenOf(speed)[0]).map((tile) => String(tile.props.value)).join('|'), '30 ft.|—|60 ft. (average)', 'each tile shows the value it is given');
 
   const saves = SavingThrowsPanel({ saves: { fortitude: 4, reflex: 1, will: -1 }, conditionalBonuses: ['Will: Bravery: +1 vs. fear'] }) as Element;

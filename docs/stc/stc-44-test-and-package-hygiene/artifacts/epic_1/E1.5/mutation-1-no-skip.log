@@ -1,0 +1,53 @@
+.FF
+======================================================================
+FAIL: test_killed_run_resumes_without_rerunning_finished_shards (scripts.tests.test_cargo_shards.TestShards.test_killed_run_resumes_without_rerunning_finished_shards)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/workspace/repos/codex/.worktrees/stc44-speed/scripts/tests/test_cargo_shards.py", line 89, in test_killed_run_resumes_without_rerunning_finished_shards
+    self.assertEqual(sorted(self.marks()), ["a_ok", "b_ok", "b_ok", "c_ok", "c_seeded", "lib_ok"])
+AssertionError: Lists differ: ['a_ok', 'a_ok', 'b_ok', 'b_ok', 'c_ok', 'c_seeded', 'lib_ok', 'lib_ok'] != ['a_ok', 'b_ok', 'b_ok', 'c_ok', 'c_seeded', 'lib_ok']
+
+First differing element 1:
+'a_ok'
+'b_ok'
+
+First list contains 2 additional elements.
+First extra element 6:
+'lib_ok'
+
+- ['a_ok', 'a_ok', 'b_ok', 'b_ok', 'c_ok', 'c_seeded', 'lib_ok', 'lib_ok']
+?          --------                                    ----------
+
++ ['a_ok', 'b_ok', 'b_ok', 'c_ok', 'c_seeded', 'lib_ok']
+
+======================================================================
+FAIL: test_seeded_failure_is_rerun_alone (scripts.tests.test_cargo_shards.TestShards.test_seeded_failure_is_rerun_alone)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/workspace/repos/codex/.worktrees/stc44-speed/scripts/tests/test_cargo_shards.py", line 106, in test_seeded_failure_is_rerun_alone
+    self.assertEqual(sorted(self.marks()), sorted(first + ["c_seeded"]))
+AssertionError: Lists differ: ['a_ok', 'a_ok', 'b_ok', 'b_ok', 'c_ok', 'c_seeded'[28 chars]_ok'] != ['a_ok', 'b_ok', 'c_ok', 'c_seeded', 'c_seeded', 'lib_ok']
+
+First differing element 1:
+'a_ok'
+'b_ok'
+
+First list contains 3 additional elements.
+First extra element 6:
+'c_seeded'
+
++ ['a_ok', 'b_ok', 'c_ok', 'c_seeded', 'c_seeded', 'lib_ok']
+- ['a_ok',
+-  'a_ok',
+-  'b_ok',
+-  'b_ok',
+-  'c_ok',
+-  'c_seeded',
+-  'c_seeded',
+-  'lib_ok',
+-  'lib_ok']
+
+----------------------------------------------------------------------
+Ran 3 tests in 4.038s
+
+FAILED (failures=2)

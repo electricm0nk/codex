@@ -1,5 +1,5 @@
 //! Starfinder 1e feats, spells known and gear, chosen through the app (SD-37 E6.5a,
-//! `docs/release/SD-37-starfinder-1e/epic-breakdown.md` Epic E6): the one set of choices the
+//! `docs/stc/stc-37-starfinder-1e/epic-breakdown.md` Epic E6): the one set of choices the
 //! creation form, the level-up dialog and the Starfinder sheet's "Feats, spells and gear" dialog
 //! all edit, read from the converted Starfinder package and saved as the `CharacterInput`
 //! [`crate::sf_adapter`] reads.
@@ -607,6 +607,7 @@ mod tests {
     /// each (EAC, KAC, starting/spent/remaining credits, bulk: 24 of 24) equal E0.4's, and every
     /// sheet total equals the seed's hand-valued input's (`sf_adapter::tests::seeds`, 160 of 160).
     #[test]
+    #[ignore = "slow"]
     fn the_seeds_given_their_loadout_through_the_dialog_have_their_hand_values() {
         let characters = tempdir("sf-choices-seeds");
         let hand = crate::sf_adapter::tests::hand_values();

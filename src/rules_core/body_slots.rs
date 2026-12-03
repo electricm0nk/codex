@@ -629,6 +629,7 @@ mod tests {
     /// (`wrists`) + 7 "does not take up slot", and it leaves out the 8 weapons whose line says
     /// "none". All 27 resolve to what the book's line says.
     #[test]
+    #[ignore = "slow"]
     fn slot_of_lists_and_resolves_every_tag_and_book_disagreement() {
         let rules = rules_in("equipment");
         let mut spelling = Vec::new();

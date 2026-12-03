@@ -15,7 +15,7 @@ Architecture truth-up — pre-PR gate that updates docs/architecture/ to match t
 Usage:
     python3 architecture_truth_up.py \
         --integration-target develop \
-        --receipts-md docs/release/SD-NN/receipts.md \
+        --receipts-md docs/stc/stc-NN/receipts.md \
         --bundle SD-NN
 
 Pairs with skill `architecture-truth-up`. The script is the load-bearing entry point
@@ -51,8 +51,7 @@ ARCHITECTURE_RELEVANT_PATH_PATTERNS = [
     re.compile(r"^scripts/tranche/"),
     re.compile(r"^tools/release/"),
     re.compile(r"^\.github/workflows/"),
-    re.compile(r"^docs/release/"),
-    re.compile(r"^docs/architecture/"),
+    re.compile(r"^docs/architecture/"),  # package folders (planning docs) are not architecture
     re.compile(r"^tests/"),
 ]
 
@@ -60,7 +59,6 @@ ARCHITECTURE_RELEVANT_PATH_PATTERNS = [
 # but they get the "no architecture impact" receipt if they're the only diff).
 NON_ARCHITECTURE_PATTERNS = [
     re.compile(r"^docs/doctrine-external/"),
-    re.compile(r"^docs/release/template/"),
 ]
 
 

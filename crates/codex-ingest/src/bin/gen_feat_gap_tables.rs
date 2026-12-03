@@ -80,7 +80,7 @@ const PREREQ_OUTPUT_RELATIVE_PATH: &str = "crates/codex-ingest/src/pcgen_import/
 /// The module doc and imports of `PREREQ_OUTPUT_RELATIVE_PATH`, verbatim.
 const PREREQ_FILE_HEADER: &str = "\
 //! The `PRE`-family prerequisite tokens the corpus **feat gap rows** carry,\n\
-//! relocated off the live side — SD-35 `AT-35-E6-003-SWEEP` cycle 3,\n\
+//! relocated off the live side — the ingest-vocabulary sweep (cycle 3),\n\
 //! enforcing `decisions.md` §11. See\n\
 //! [`crate::pcgen_import::feat_prereq_tokens`] for why these moved, how a row\n\
 //! is addressed, and every lookup and gate over them.\n\
@@ -499,7 +499,7 @@ fn rust_string(value: &str) -> String {
 
 /// The corpus checkout, from the environment only.
 ///
-/// No default and no tilde expansion: `tests/no_foreign_home_paths.rs` treats
+/// No default and no tilde expansion: `tests/source_audits/no_foreign_home_paths.rs` treats
 /// both an absolute `/home/<someone>` literal and an unexpanded `~` default in
 /// Rust source as failures, and it is right to — a baked-in path is one
 /// machine's truth shipped as everyone's. Same variable

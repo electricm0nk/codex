@@ -300,7 +300,7 @@ function describeSpellLevelClause(entry: ResolvedSpellEntry): string | null {
  * wizard list in any ingested book — Cleric-only, Druid-only, Bard-only,
  * Alchemist-only spells no wizard can ever learn — and every one of them
  * was accepted and persisted under `class:wizard`. Numbers re-derived from
- * the shipped tables by `tests/sd27_known_spells_must_be_on_the_class_spell_list.rs`,
+ * the shipped tables by `tests/corpus_catalogs/known_wizard_spells_must_be_on_the_wizard_list.rs`,
  * not quoted from memory.
  *
  * ## What is filtered, and what deliberately is not

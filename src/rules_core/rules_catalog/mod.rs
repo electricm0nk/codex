@@ -1,4 +1,4 @@
-//! The package-backed rules catalog (SD-37 E4a.2, `docs/release/SD-37-starfinder-1e/decisions.md §19`).
+//! The package-backed rules catalog (SD-37 E4a.2, `docs/stc/stc-37-starfinder-1e/decisions.md §19`).
 //!
 //! Every importer of the Pathfinder rules tables reads them through this module, which mirrors
 //! the module tree of `rules_tables`. A table is loaded from the data package
@@ -18,7 +18,7 @@
 //! - the compiled module's own `#[cfg(test)]` suites, which now run against the package.
 //!
 //! The mirror was generated from `rules_tables` by
-//! `docs/release/SD-37-starfinder-1e/artifacts/epic_4a/E4a.2_gen_catalog/gen_catalog.py` (E4a.2)
+//! `docs/stc/stc-37-starfinder-1e/artifacts/epic_4a/E4a.2_gen_catalog/gen_catalog.py` (E4a.2)
 //! and completed by `artifacts/epic_4a/E4a.4_tools/inline_reexports.py` (E4a.4); both read the
 //! compiled module, so neither runs any more. This module is the source now. `golden_tests`
 //! holds the digest of every table, view and lookup as the compiled module last answered it.

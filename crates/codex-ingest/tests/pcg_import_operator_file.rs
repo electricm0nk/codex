@@ -1,7 +1,7 @@
 //! The local proof run on the operator's own file (SD-42 `decisions.md §10`, E4.5; OPERATOR Q3, Q9).
 //!
-//! The file lives only on the operator's machine: `$CODEX_SD42_PCG`, else the one `.pcg` in
-//! `$HOME/sample_pcg/` (`pcg_import_diagnosis.rs`). Absent, the test prints `SKIPPED: …` and passes
+//! The file lives only on the operator's machine: `$CODEX_OPERATOR_PCG`, else the one `.pcg` in
+//! `$HOME/workspace/outbox/codex/samples/` (`common/operator_samples.rs`). Absent, the test prints `SKIPPED: …` and passes
 //! (CI never has it). Present, it converts the file as the sidecar does and asserts, printing counts
 //! only (no line of the file is printed): every held line is in at least one stack and the pieces are
 //! conserved (`decisions.md §20`, E1.2: one stack per place a line is in), every custom `NAME=` is the
@@ -21,22 +21,12 @@ use codex_ingest::pcg_import::catalog::Catalog;
 use codex_ingest::pcg_import::map::{convert, equipment_corpus, record_base_quantity};
 use codex_ingest::pcg_import::parse::parse;
 
+#[path = "common/operator_samples.rs"]
+mod operator_samples;
+use operator_samples::operator_pcg;
+
 fn repo_root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../..")
-}
-
-fn operator_pcg() -> PathBuf {
-    let input = PathBuf::from(std::env::var("HOME").expect("HOME")).join("sample_pcg");
-    match std::env::var("CODEX_SD42_PCG") {
-        Ok(path) if !path.is_empty() => PathBuf::from(path),
-        _ => std::fs::read_dir(&input)
-            .into_iter()
-            .flatten()
-            .flatten()
-            .map(|entry| entry.path())
-            .find(|path| path.extension().is_some_and(|ext| ext == "pcg"))
-            .unwrap_or_else(|| input.join("<operator>.pcg")),
-    }
 }
 
 /// `CUSTOMIZATION:[…|DATA:K=V$K=V…]` → the `(K, V)` pairs.

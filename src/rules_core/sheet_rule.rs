@@ -91,7 +91,7 @@ pub struct SheetRule {
     /// What holding it does to the fact set.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub grants: Vec<Effect>,
-    /// On a CLASS principal only (SD-36 F1c-3, defect D4; `epic-f-class-completion.md` §3.4):
+    /// On a CLASS principal only (defect D4):
     /// the converter attests the class's grant closure complete -- every rule the class line
     /// reaches through `Granter::Class` / `Granter::Rule` edges (a class-selection class's base
     /// class line included) converted with ZERO closure defects (unresolved reference, ambiguous
@@ -100,7 +100,7 @@ pub struct SheetRule {
     /// a reader may answer a known EMPTY set only when this is true.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub closure_complete: bool,
-    /// On a record principal only (SD-36 F1c-4, defect D7): the converter attests that EVERY
+    /// On a record principal only (defect D7): the converter attests that EVERY
     /// character holds this record unconditionally -- a global ability the oracle grants from an
     /// object every character holds (PCGen gives every character every `STAT:` and `SAVE:` row,
     /// `PlayerCharacter.java:572-573`; the Pathfinder Strength row carries
@@ -173,7 +173,7 @@ pub enum ProsePiece {
     ChoiceName(ChoiceId),
     /// `"1d6+"` with a modifier stays dice.
     Dice { dice: String, modifier: Option<Expr> },
-    /// SD-36 F7b: dice whose NUMBER is a formula the source wrote into the words
+    /// Dice whose NUMBER is a formula the source wrote into the words
     /// (`(min(10,CASTERLEVEL))d6`, the Fireball damage): `count` dice of `sides` sides. The sheet
     /// prints `5d6` for a caster level 5 character; with no character the catalog prints the
     /// rule's words ("1d6 per caster level (maximum 10d6)").
@@ -516,8 +516,7 @@ pub enum ProfRef {
     Chosen(ChoiceId),
     /// A conjunctive weapon selector (PCGen's `TYPE=Martial.Ranged`) whose every tag the live
     /// `WeaponTableEntry` can answer directly -- a tier (`proficiency`) AND/OR a reach
-    /// (`is_melee`/`is_ranged`). SD-36 Epic F1-3 (`epic-f-class-completion.md` §3.2/§3.3): today's
-    /// converter joined a conjunction into one lossy word (`"Light.Martial"`); this is the list
+    /// (`is_melee`/`is_ranged`). The earlier converter joined a conjunction into one lossy word (`"Light.Martial"`); this is the list
     /// instead. A conjunct carrying a tag the table cannot answer (e.g. `Light`, `Thrown`) is
     /// never put here -- it becomes a [`ProfRef::WeaponSet`] instead, expanded at ingest.
     WeaponAllOf(Vec<Tag>),
@@ -527,7 +526,7 @@ pub enum ProfRef {
     /// carry it, never its own record), or a conjunction containing an unanswerable tag
     /// (`Light.Martial`). `members` is the literal weapon name list, resolved AT INGEST from the
     /// oracle's own weapon-proficiency rows (its base row plus every `.MOD` row naming it) --
-    /// never hand-typed (SD-36 Epic F1-3, review finding 15). `label` is the selector's own tag
+    /// never hand-typed (review finding 15). `label` is the selector's own tag
     /// text, kept for display; matching at read time is against `members`, never `label`.
     WeaponSet { label: Tag, members: Vec<String> },
 }
@@ -589,8 +588,7 @@ pub enum Effect {
     FactDeclare { name: String, value: String },
     /// A fact grant that is conditional on `when` -- the PRE-gate a PCGen `AUTO:WEAPONPROF`
     /// (etc.) row carries on the individual fact, distinct from `Grant.when` (which gates
-    /// whether the character may hold the whole RULE, not one fact inside it; SD-36 Epic F1-2,
-    /// review finding 1). Added as a new variant, never a field on `FactGrant`, so every
+    /// whether the character may hold the whole RULE, not one fact inside it; review finding 1). Added as a new variant, never a field on `FactGrant`, so every
     /// existing converted `{"FactGrant": ...}` row (ungated: the common case) still
     /// deserializes byte-for-byte unchanged -- the future population diff this enables stays
     /// small (`ungated_fact_grants_deserialize_unchanged`). `resolve_gated_fact_grant` is the
@@ -599,7 +597,7 @@ pub enum Effect {
     /// never approximated as granted.
     GatedFactGrant { fact: Fact, when: Applies },
     /// On a CLASS principal only: this class is a selection taken on the named base class, so
-    /// every level in it IS a level in the base class (SD-36 F1c-3, defect D3). PCGen declares no
+    /// every level in it IS a level in the base class (defect D3). PCGen declares no
     /// `CLASS:` object for such a class -- Pathfinder Unchained's four are `CATEGORY:CLASS`
     /// abilities in the base class's `<Base> Class Selection` pool (`pu_abilities_class.lst`) --
     /// so the character's class line is the base class's, with the selection held on it. The
@@ -623,7 +621,7 @@ pub enum Fact {
     CompanionSlots { role: String, count: Expr },
     /// The fact the player chose on this rule (a language, a proficiency) is granted.
     Chosen(ChoiceId),
-    /// The character has this natural attack (SD-36 F3c5). A PCGen `CATEGORY:Internal` helper
+    /// The character has this natural attack. A PCGen `CATEGORY:Internal` helper
     /// row (`Bite`, `ce_abilities_race.lst:249`) whose whole object -- its own row, its `.MOD`
     /// rows, the size helpers it grants and their templates -- carries nothing but one natural
     /// attack's bookkeeping (`DEFINE`, `BONUS:VAR`, `BONUS:WEAPONPROF=<the attack>`, `PRE*`,
@@ -671,12 +669,12 @@ pub struct Provenance {
     /// `"pfs"` when the record's own base row sits in an organized-play overlay file.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub overlay: Option<String>,
-    /// SD-36 F3b2b: variable names this record's formulas read that no row of the pinned oracle
+    /// Variable names this record's formulas read that no row of the pinned oracle
     /// tree declares and that are not oracle built-in terms. The oracle evaluates each as 0, so
     /// the converter wrote `Const(0)` for it; the names are kept here so the reading is visible.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub undeclared_in_pinned_tree: Vec<String>,
-    /// SD-36 F6c: on a class record whose slug another book's class record also states, the
+    /// On a class record whose slug another book's class record also states, the
     /// converter's supersession reading (`decisions.md` §12) -- the one place publication order
     /// and the one-object proof exist (`codex-ingest` `sheet_rule::reprint`); the runtime package
     /// carries neither otherwise. Absent on every other record.
@@ -684,7 +682,7 @@ pub struct Provenance {
     pub printing: Option<Printing>,
 }
 
-/// SD-36 F6c: one printing of an object several books state, as the converter reads it.
+/// One printing of an object several books state, as the converter reads it.
 #[cfg_attr(test, derive(schemars::JsonSchema))]
 #[derive(Debug, Clone, PartialEq, Eq, Default, Serialize, Deserialize)]
 pub struct Printing {
@@ -3048,9 +3046,9 @@ mod evaluate_tests {
     /// The live package, loaded once per test process from `data/sheet_rules/`.
     ///
     /// SD-36 Epic F1 rule-gap investigation
-    /// (`docs/release/SD-36-consolidation/artifacts/epic-f/stage4/rule-gap-receipt.md`),
+    /// (`docs/stc/stc-36-consolidation/artifacts/epic-f/stage4/rule-gap-receipt.md`),
     /// closed by stage 5's population run
-    /// (`docs/release/SD-36-consolidation/artifacts/epic-f/stage5/population-receipt.md`):
+    /// (`docs/stc/stc-36-consolidation/artifacts/epic-f/stage5/population-receipt.md`):
     /// the `NATURALATTACKS` suffix-collision fix in
     /// `crates/codex-ingest/src/pcgen_import/sheet_rule/convert.rs` is now baked into the
     /// TRACKED `data/sheet_rules/` (stage 5's `sheet_rule_convert -- --write` regen), so the

@@ -99,7 +99,7 @@
 //! Rogue is a non-caster in the PF1 Core Rulebook, so unlike Wizard,
 //! Sorcerer, Bard, Cleric, Druid, Paladin, and Ranger, there is no spell
 //! grounding to have ever landed a third prefix behind an unwidened
-//! filter. `tests/sd25_rogue_level_up_explanation_filter_audit.rs` proves
+//! filter. `tests/class_levels/rogue_level_up_grants_every_new_explanation.rs` proves
 //! this two ways: (1) every `rogue`-containing explanation id from
 //! `compute_pilot_base_chassis`, swept across all 20 supported levels, is
 //! asserted to start with one of the two admitted prefixes; (2) every
@@ -115,7 +115,7 @@
 //! being reverted — proof the audit test is load-bearing, not a
 //! rubber-stamp. **No code change to this module's filter was needed or
 //! made**; this is a real, verified negative finding, not a skipped
-//! check. See `docs/release/SD-25-ui-evaluation-defect-closure/artifacts/epic_7/rogue-residue-audit-cycle_receipt.md`.
+//! check. See `docs/stc/stc-25-ui-evaluation-defect-closure/artifacts/epic_7/rogue-residue-audit-cycle_receipt.md`.
 
 use crate::rules_core::character_input::{CharacterClassLevel, CharacterInput};
 use crate::rules_core::level_up::{Grant, GrantEffect, LevelUpPlan};

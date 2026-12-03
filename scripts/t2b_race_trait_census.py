@@ -2,7 +2,7 @@
 """SD-32 card 11 lane T2b census — book-by-book breakdown of the 2,472 open
 race_trait units, re-derived fresh (no doc-quoted list) against
 docs/work-inventory.json and apps/desktop/src-tauri/src/race_catalog.rs's
-RACE_CORPUS_BOOKS. See docs/release/SD-32-compute-library-and-cause-closure/
+RACE_CORPUS_BOOKS. See docs/stc/stc-32-compute-library-and-cause-closure/
 artifacts/gate-3-closure-invariant/card11-t2b-census-census.md for the full
 memo this script backs.
 """

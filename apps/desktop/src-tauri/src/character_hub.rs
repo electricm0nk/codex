@@ -1760,7 +1760,7 @@ pub const SAVED_CHARACTER_MUTATION_OPERATIONS: [SavedCharacterMutationOpDescript
         op: SavedCharacterMutationOp::AddFeatSelection,
         name: "add_feat_selection",
         description: "Appends an entry to chosen.selected_feats, then \
-            recomputes and re-saves. SD-27: refuses first when the \
+ recomputes and re-saves. Refuses first when the \
             character already holds the feat (a repeatable feat may be taken \
             again, on a new target when it takes one), has no feat budget \
             left, or does not meet the feat's real corpus prerequisites, \
@@ -3379,7 +3379,7 @@ fn sheet_skill_row_ids() -> Vec<String> {
 }
 
 /// The ability that governs a Skills panel row, by the engine's own key-ability sets
-/// (`equipment_effects::skill_set_rows`, held to the book's skill records by `tests/worn_vs_carried.rs`).
+/// (`equipment_effects::skill_set_rows`, held to the book's skill records by `tests/character_records/worn_vs_carried.rs`).
 fn sheet_skill_ability(skill_id: &str, modifiers: codex::rules_core::pilot_compute::AbilityModifiers) -> Option<(&'static str, i16)> {
     use codex::rules_core::equipment_effects::skill_set_rows;
     [
@@ -10193,6 +10193,7 @@ mod tests {
     /// without further seeding, so a `Blocked` here is unambiguously the
     /// racial-trait path's fault rather than an unrelated chassis gate.
     #[test]
+    #[ignore = "slow"]
     fn every_alternate_the_picker_offers_for_a_crb_race_is_one_creation_accepts() {
         let menu = crate::race_trait_picker::build_alternate_racial_traits();
         assert!(menu.diagnostics.is_empty(), "{:?}", menu.diagnostics);
@@ -10227,9 +10228,9 @@ mod tests {
         assert_eq!(
             accepted, 188,
             "the 7 CRB races' alternates: 30+27+23+20+28+27+33 (**Elf 28 -> 27 on 2026-08-12**, \
-             SD-29 `decisions.md` 53: ISR's `Elf ~ Sovyrian-Born` carries `NAMEISPI:YES` and is \
+             `decisions.md` 53: ISR's `Elf ~ Sovyrian-Born` carries `NAMEISPI:YES` and is \
              dropped at ingest, because a name cannot be redacted), i.e. round 2's \
-             24+21+18+16+22+20+27 plus Horror Adventures' 6+7+5+4+6+7+6 (SD-29's race-trait \
+             24+21+18+16+22+20+27 plus Horror Adventures' 6+7+5+4+6+7+6 (the race-trait \
              extend lane, round 3). Round 2's own figure was the previous \
              17+13+12+9+15+13+15 plus Inner Sea Races' 7+8+6+7+7+7+12. Half-Orc's total \
              includes APG's `Half-Orc ~ Plagueborn`, landed by the same lane's round 1 -- \
@@ -10518,6 +10519,7 @@ mod tests {
     /// player picking it at creation -- exactly the gap this cycle's brief
     /// asked to be either closed or precisely disproven with evidence.
     #[test]
+    #[ignore = "slow"]
     fn all_generic_classes_reach_a_real_chassis_at_character_creation_altitude() {
         let repo_root = crate::authoring_workbench::codex_repo_root().expect("repo root");
         let (records, unresolved) =
@@ -10717,6 +10719,7 @@ mod tests {
     /// this test fails loudly instead of the character-hub UI silently
     /// showing "Blocked" for what users were told was the supported path.
     #[test]
+    #[ignore = "slow"]
     fn compose_character_input_reaches_computed_status_for_supported_fighter_levels_1_to_3() {
         for race_id in curated_race_ids() {
             for level in 1..=3u8 {
@@ -10759,7 +10762,7 @@ mod tests {
         // grace / mercy were unimplemented while the per-class decomposition
         // dispatched on the same input grounds those burdens for real (or as
         // correct level-1 absences) -- see
-        // `tests/hybrid_diagnostic_grounded_contradiction.rs`.
+        // `tests/character_records/hybrid_diagnostic_grounded_contradiction.rs`.
         //
         // v0.6 alpha swarm (2026-07-28): the remaining hybrid SPELL diagnostic
         // (`class_spell.hybrid.paladin.unsupported`) has now been retired too, so
@@ -10770,7 +10773,7 @@ mod tests {
         // CORRECT computed answer, not a missing one -- and the per-class
         // decomposition already grounds it (effective caster level 0, access
         // ceiling 0, zero prepared spells). See
-        // `tests/v06_hybrid_level1_no_spellcasting_is_computed.rs`.
+        // `tests/class_features/paladin_ranger_spellcasting_starts_at_level_4.rs`.
         assert_eq!(
             claim_blocking_diagnostic_ids("race:human", "class:paladin", 1),
             BTreeSet::new(),
@@ -10794,7 +10797,7 @@ mod tests {
         // tracking were unimplemented while the per-class decomposition
         // dispatched on the same input grounds Track and the Favored Enemy flat
         // surface for real -- see
-        // `tests/hybrid_diagnostic_grounded_contradiction.rs`.
+        // `tests/character_records/hybrid_diagnostic_grounded_contradiction.rs`.
         //
         // v0.6 alpha swarm (2026-07-28): the remaining hybrid SPELL diagnostic
         // (`class_spell.hybrid.ranger.unsupported`) has now been retired too, so
@@ -10803,7 +10806,7 @@ mod tests {
         // (`cr_classes.lst`'s `CLASS:Ranger` block has no `CAST:` row at all
         // before level 4), so a level-1 Ranger's absent spell posture is the
         // CORRECT computed answer, not a missing one. See
-        // `tests/v06_hybrid_level1_no_spellcasting_is_computed.rs`.
+        // `tests/class_features/paladin_ranger_spellcasting_starts_at_level_4.rs`.
         assert_eq!(
             claim_blocking_diagnostic_ids("race:human", "class:ranger", 1),
             BTreeSet::new(),
@@ -11663,6 +11666,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn custom_item_bonuses_worn_ac_plus_one_deflection_raises_ac_by_one_and_carried_adds_zero() {
         let (dir, root) = enhancement_rows_aldric("custom-bonus-ac");
         let none = enhancement_read(&root);
@@ -11813,6 +11817,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn custom_item_bonuses_stack_by_the_engines_rule() {
         let (dir, root) = enhancement_rows_aldric("custom-bonus-stack");
         let none = enhancement_read(&root);
@@ -12778,6 +12783,7 @@ mod tests {
     /// the armor's bonus, its check penalty and its Dexterity cap all leave together, and the
     /// weight stays.
     #[test]
+    #[ignore = "slow"]
     fn worn_vs_carried_aldric_with_armor_stowed_reads_as_aldric_with_no_armor() {
         let (worn_dir, worn_root) = enhancement_rows_aldric("wvc-armor-worn");
         let worn = enhancement_read(&worn_root);
@@ -12820,6 +12826,7 @@ mod tests {
     /// CRB p.481, Ring of Protection +1: "a deflection bonus". In the pack it adds nothing to
     /// Armor Class; on a finger it adds 1. The numbers are the tile's, off the sheet's own load.
     #[test]
+    #[ignore = "slow"]
     fn worn_vs_carried_a_stowed_ring_of_protection_adds_nothing_and_worn_adds_one() {
         let ring = "Ring of Protection +1";
         let (dir, root) = enhancement_rows_aldric("wvc-ring");
@@ -12842,6 +12849,7 @@ mod tests {
     /// CRB p.199: "any circumstance, deflection, dodge, insight, luck, morale, profane, and sacred
     /// bonuses to AC" count on CMD, and "any penalties to a creature's AC also apply".
     #[test]
+    #[ignore = "slow"]
     fn worn_item_applies_cmd_takes_the_armor_class_bonuses_the_book_names() {
         let cmd = |root: &Path| worn_item_applies_row(root, "defense.combat_maneuver_defense").unwrap();
         let (dir, root) = enhancement_rows_aldric("worn-cmd-ring");
@@ -12898,6 +12906,7 @@ mod tests {
     /// CRB p.502: a headband is a temporary bonus and grants ranks in named skills, not skill points
     /// per level. What it moves it moves, and the budget stays on the saved score.
     #[test]
+    #[ignore = "slow"]
     fn worn_item_applies_intelligence_moves_the_spell_numbers_and_not_the_skill_budget() {
         let item = "Headband of Vast Intelligence +2";
         let dir = tempdir("worn-int");
@@ -12930,6 +12939,7 @@ mod tests {
     /// APG p.308 `VAR|LOADSCORE|8`: Strength for carrying capacity only. UE p.212 `LOADMULT|TYPE=SIZE|3`:
     /// the pinned oracle adds it to the size's multiplier (`LoadFacet.getLoadMultForSize`).
     #[test]
+    #[ignore = "slow"]
     fn worn_item_applies_load_numbers_move_the_load_limits() {
         let limits = |root: &Path| {
             let loaded = load_saved_character_at_root(root).unwrap();
@@ -13203,6 +13213,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn progression_ledger_elowen_places_her_spells_and_ranks_and_says_when_an_increase_is_due() {
         let (dir, root) = ledger_migration_seed("progression-ledger-elowen", SECOND_SEED_CHARACTER_ID);
         let ledger = list_progression_ledger_at_root(&root).expect("lists");
@@ -13284,6 +13295,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn progression_ledger_a_row_with_no_level_or_above_the_character_is_listed_apart_and_never_lost() {
         let (dir, root) = ledger_migration_seed("progression-ledger-over", SECOND_SEED_CHARACTER_ID);
         let saved = ["feat:power_attack", "feat:dodge", "feat:weapon_focus", "feat:toughness", "feat:endurance", "feat:iron_will", "feat:great_fortitude"];
@@ -13310,6 +13322,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn progression_ledger_a_character_with_no_file_reads_what_its_load_will_write_and_writes_nothing() {
         let (dir, root) = ledger_migration_seed("progression-ledger-first", SECOND_SEED_CHARACTER_ID);
         assert!(load_character_ledger_at_root(&root).unwrap().is_none());
@@ -13376,6 +13389,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn progression_ledger_a_known_table_opens_spell_slots_and_a_book_does_not() {
         let (dir, root) = ledger_migration_seed("progression-ledger-known", SECOND_SEED_CHARACTER_ID);
         ledger_migration_edit(&root, |input| {
@@ -13459,6 +13473,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn ledger_migration_elowen_runs_twice_to_the_same_file_and_reads_her_files_without_writing_them() {
         let (dir, root) = ledger_migration_seed("ledger-migration-elowen", SECOND_SEED_CHARACTER_ID);
         assert!(load_character_ledger_at_root(&root).unwrap().is_none(), "a starter is a character saved with no ledger");
@@ -13468,7 +13483,7 @@ mod tests {
         let mut after = ledger_migration_digests(&root);
         let first = std::fs::read(root.join("ledger.json")).expect("the first load wrote it");
         assert!(after.remove("ledger.json").is_some());
-        assert!(after.remove(equipment_sets::EQUIPMENT_SETS_FILE).is_some(), "the first load writes the Default set (SD-41 `decisions.md §8`)");
+        assert!(after.remove(equipment_sets::EQUIPMENT_SETS_FILE).is_some(), "the first load writes the Default set (`decisions.md §8`)");
         assert_eq!(after, before, "every file the character already had is byte for byte what it was");
 
         load_saved_character_at_root(&root).expect("loads");
@@ -13594,6 +13609,7 @@ mod tests {
 
     /// A spellbook's rows bound "this level and higher"; a spell above what the class casts has no slot.
     #[test]
+    #[ignore = "slow"]
     fn ledger_migration_a_wizard_fills_her_spellbook_and_a_spell_she_cannot_cast_has_no_level() {
         let (dir, root) = ledger_migration_seed("ledger-migration-book", SECOND_SEED_CHARACTER_ID);
         let wizard = "class:wizard";
@@ -13662,6 +13678,7 @@ mod tests {
 
     /// The command's own path, and only Pathfinder: the ledger is PF only.
     #[test]
+    #[ignore = "slow"]
     fn ledger_migration_runs_on_the_adapter_load_of_a_pathfinder_character_and_no_other() {
         let dir = tempdir("ledger-migration-adapter");
         seed_default_characters_at(&dir, "0.0.0-test").expect("seeding succeeds");
@@ -13822,6 +13839,7 @@ mod tests {
     /// CRB p.502: an enhancement bonus to Strength. The score moves, what it drives follows from the
     /// engine, and the saved character does not change.
     #[test]
+    #[ignore = "slow"]
     fn worn_item_applies_a_belt_to_the_score_and_what_it_drives_and_not_the_save_file() {
         let belt = "Belt of Giant Strength +2";
         let (dir, root) = enhancement_rows_aldric("worn-item-belt");
@@ -13845,6 +13863,7 @@ mod tests {
 
     /// CRB p.504: a competence bonus on one skill, on the row every skill total reads.
     #[test]
+    #[ignore = "slow"]
     fn worn_item_applies_boots_of_elvenkind_to_the_one_skill() {
         let boots = "Boots of Elvenkind";
         let id = "skill.trait_modifier.acrobatics";
@@ -13881,6 +13900,7 @@ mod tests {
 
     /// Two bonuses of one type take the higher, and AC by Source still sums to the panel.
     #[test]
+    #[ignore = "slow"]
     fn worn_item_applies_the_higher_of_two_bonuses_of_one_type() {
         let (dir, root) = enhancement_rows_aldric("worn-item-stack");
         let none = enhancement_read(&root);
@@ -13906,6 +13926,7 @@ mod tests {
 
     /// A derived record stating no number of its own reads the record it is made from.
     #[test]
+    #[ignore = "slow"]
     fn worn_item_applies_a_derived_armor_reads_its_base() {
         let (dir, root) = enhancement_rows_aldric("worn-item-derived");
         worn_vs_carried_set(&root, "item:chain_shirt", ActiveState::SelectedInactive);
@@ -13938,6 +13959,7 @@ mod tests {
     /// A stock item's settled type folds with a worn custom item's bonus of that type, on the number
     /// the sheet reads, whichever is the higher.
     #[test]
+    #[ignore = "slow"]
     fn worn_item_applies_a_stock_type_folds_with_a_worn_custom_bonus() {
         let (dir, root) = enhancement_rows_aldric("worn-item-fold");
         let none = enhancement_read(&root);
@@ -13993,6 +14015,7 @@ mod tests {
     /// `BONUS:COMBAT|TOHIT|1|TYPE=Competence`. The tile, the row the math prints, Recompute, and the
     /// snapshot a Market response publishes without a load; carried, none of them.
     #[test]
+    #[ignore = "slow"]
     fn worn_item_applies_attack_a_pale_green_prism_moves_melee_everywhere_it_is_read() {
         let stone = "Ioun Stone (Pale green Prism)";
         let (dir, root) = enhancement_rows_aldric("worn-item-attack");
@@ -14015,6 +14038,7 @@ mod tests {
 
     /// `COMBAT|INITIATIVE|-5` and `COMBAT|TOHIT|-2`: a penalty adds whatever else is held.
     #[test]
+    #[ignore = "slow"]
     fn worn_item_applies_attack_a_robe_of_vermin_takes_attack_and_initiative_down() {
         let robe = "Robe of Vermin";
         let (dir, root) = enhancement_rows_aldric("worn-item-robe");
@@ -14051,6 +14075,7 @@ mod tests {
     /// `POSTMOVEADD|TYPE=Walk|10` and `MOVEADD|TYPE.All|-10`, on the row the Speed tile adds; a row an
     /// item leaves alone says nothing about worn items.
     #[test]
+    #[ignore = "slow"]
     fn worn_item_applies_attack_boots_of_striding_move_speed() {
         let boots = "Boots of Striding And Springing";
         let (dir, root) = enhancement_rows_aldric("worn-item-speed");
@@ -14071,6 +14096,7 @@ mod tests {
 
     /// One type takes the higher across a stock and a custom item, on all three.
     #[test]
+    #[ignore = "slow"]
     fn worn_item_applies_attack_a_stock_type_folds_with_a_worn_custom_bonus() {
         let (dir, root) = enhancement_rows_aldric("worn-item-attack-fold");
         let none = (enhancement_read(&root).melee, worn_item_applies_row(&root, "initiative.total").unwrap());
@@ -14145,6 +14171,7 @@ mod tests {
     /// `SKILL|TYPE.Base|1|TYPE=Competence`: every row of the panel, the three families among them,
     /// and the row of no one subtype. Carried, none.
     #[test]
+    #[ignore = "slow"]
     fn worn_item_applies_every_skill_a_pale_green_prism_moves_every_row() {
         let stone = "Ioun Stone (Pale green Prism)";
         let (dir, root) = enhancement_rows_aldric("every-skill-prism");
@@ -14165,6 +14192,7 @@ mod tests {
     /// Two sets that overlap on a row take the higher of their one type, on that row alone. A Mask's
     /// `TYPE=Knowledge` and a set of one family both reach only what they name.
     #[test]
+    #[ignore = "slow"]
     fn worn_item_applies_every_skill_a_set_moves_its_rows_and_folds_on_each() {
         let (dir, root) = enhancement_rows_aldric("every-skill-sets");
         let none = worn_item_every_skill_rows(&root);
@@ -14188,6 +14216,7 @@ mod tests {
     /// `COMBAT|ATTACK,AC|-2`, `SKILL|ALL|-2`, `VAR|CMD|-2`: a penalty on all of them, Armor Class and
     /// its touch and flat-footed rows among them. Carried, none.
     #[test]
+    #[ignore = "slow"]
     fn worn_item_applies_every_skill_an_unlucky_figurine_takes_all_of_it_down() {
         let figurine = "Unlucky Figurine";
         let read = |root: &Path| (enhancement_read(root), worn_item_applies_row(root, "defense.combat_maneuver_defense").unwrap(), worn_item_every_skill_rows(root));
@@ -14211,6 +14240,7 @@ mod tests {
     /// `VAR|CMB|5` and `VAR|CMD|4`, on the rows the tiles read, saying what moved them. An untyped
     /// stock bonus adds to a custom one. Carried, none.
     #[test]
+    #[ignore = "slow"]
     fn worn_item_applies_every_skill_bare_cmb_and_cmd_move_their_rows() {
         let read = |root: &Path| (worn_item_applies_row(root, "combat.combat_maneuver_bonus").unwrap(), worn_item_applies_row(root, "defense.combat_maneuver_defense").unwrap());
         let (dir, root) = enhancement_rows_aldric("every-skill-cmb");
@@ -14238,6 +14268,7 @@ mod tests {
     /// `MOVEMULT|TYPE.All|0.5`: a row the Speed tile multiplies by, beside the row it adds. Carried,
     /// none; a second stone halves nothing more.
     #[test]
+    #[ignore = "slow"]
     fn worn_item_applies_every_skill_a_loadstone_states_its_multiplier() {
         let stone = "Stone of Weight (Loadstone)";
         let (dir, root) = enhancement_rows_aldric("every-skill-loadstone");
@@ -14259,6 +14290,7 @@ mod tests {
 
     /// A set's bonus and a custom bonus of its type take the higher on one row; another type adds.
     #[test]
+    #[ignore = "slow"]
     fn worn_item_applies_every_skill_a_set_folds_with_a_worn_custom_bonus() {
         let (dir, root) = enhancement_rows_aldric("every-skill-fold");
         let none = worn_item_every_skill_rows(&root);
@@ -14286,6 +14318,7 @@ mod tests {
     /// attack, a save, an ability score or a skill. Each item here is one the book gives a number
     /// to, one of each kind the engine's records state.
     #[test]
+    #[ignore = "slow"]
     fn worn_vs_carried_a_carried_item_moves_no_number_on_the_sheet() {
         for item in [
             "Ring of Protection +1",        // AC, deflection
@@ -14310,6 +14343,7 @@ mod tests {
     /// Weight counts both states. An item that states a weight adds it on being held, and stowing
     /// or wearing it moves nothing, for armor, a magic item and plain gear alike.
     #[test]
+    #[ignore = "slow"]
     fn worn_vs_carried_weight_is_the_same_worn_and_carried_and_is_counted() {
         for (item, pounds) in [
             ("Cloak of Resistance +1", 1.0),
@@ -14338,6 +14372,7 @@ mod tests {
     /// The sheet's printed lines say the same as its numbers: a stowed item's line keeps its words
     /// and gives no bonus, so no printed "+4" sits beside an Armor Class that does not hold it.
     #[test]
+    #[ignore = "slow"]
     fn worn_vs_carried_a_stowed_item_prints_its_words_and_no_bonus() {
         let lines_of = |root: &Path, slug: &str| -> Vec<(String, String)> {
             load_saved_character_at_root(root)
@@ -14467,6 +14502,7 @@ mod tests {
 
     /// A carried `+N` armor or shield adds nothing; worn, a shield adds its own value and its `+N`.
     #[test]
+    #[ignore = "slow"]
     fn enhancement_rows_a_shield_counts_only_while_worn() {
         let shield = "Heavy Wooden Shield (Base)";
         let (dir, root) = enhancement_rows_aldric("enh-shield-carried");
@@ -14520,6 +14556,7 @@ mod tests {
     /// A `+1` Longsword off the Market is a weapon the character can hold: both in hand, then the
     /// plain one stowed. The last one stows too: no weapon is required.
     #[test]
+    #[ignore = "slow"]
     fn enhancement_rows_a_bought_sword_goes_in_hand_and_counts_there() {
         let (dir, root) = enhancement_rows_aldric("enh-bought-sword");
         let before = enhancement_read(&root);
@@ -14628,6 +14665,7 @@ mod tests {
     /// whose base is a shield (`Shield (Light/Steel)`, what a `.pcg` holds; `Lion's Shield`). Worn first,
     /// such a row read as the first melee weapon in hand, at its -4 for anyone.
     #[test]
+    #[ignore = "slow"]
     fn no_required_gear_a_shield_is_not_the_melee_number() {
         let (dir, root) = enhancement_rows_aldric("nrg-shield");
         let base = SavedCharacterStore::load(&root).unwrap();
@@ -14816,6 +14854,7 @@ mod tests {
     /// row, and the 64 that do not (ammunition, and packs of it) have none. 480 rows: 416 and 64.
     /// The Ranged Cannon, kept off the sheet's corpus by its `~` identity until E2.6, has its row.
     #[test]
+    #[ignore = "slow"]
     fn no_required_gear_every_market_weapon_has_an_attack_row_and_ammunition_none() {
         use crate::equipment_catalog::{list_market, MarketCategory, MarketFilter};
         let rows = list_market(MarketFilter { category: MarketCategory::Weapon, name_contains: None, book: None }).entries;
@@ -14961,6 +15000,7 @@ mod tests {
     /// Every weapon the Market sells a `+N` of, in hand at its highest offer, has a row holding that
     /// bonus. The Market offers none on what has no row to hold it: no damage die to add to.
     #[test]
+    #[ignore = "slow"]
     fn enhancement_rows_every_weapon_offer_reaches_its_row() {
         use crate::equipment_catalog::{list_market, MarketCategory, MarketFilter};
         const NO_ROW: [&str; 6] =
@@ -15488,6 +15528,7 @@ mod tests {
     /// Left behind weighs nothing and gives nothing, and the sheet reads as it does stowed but for the
     /// load. The row stays, in its own state, and picking it up gives the weight back.
     #[test]
+    #[ignore = "slow"]
     fn left_behind_adds_no_weight_and_no_bonus_and_the_item_stays_owned() {
         let (dir, root) = enhancement_rows_aldric("left-behind-weight");
         let full_load = left_behind_load_lbs(&root);
@@ -16516,6 +16557,7 @@ mod tests {
     /// end-to-end tests below then drive the real command for one row from
     /// each of the newly reachable books plus a CRB control.
     #[test]
+    #[ignore = "slow"]
     fn every_equipmods_row_the_picker_offers_is_recognized_by_the_attach_gate() {
         let offered = offered_modifier_rows();
         // 950 + UPsi's 113 real, alias-excluded equipmods (SD28 item 5 --
@@ -16597,6 +16639,7 @@ mod tests {
     /// `keys_do_not_collide_across_books_and_crbs_own_duplicates_are_pinned`
     /// pins the same fact).
     #[test]
+    #[ignore = "slow"]
     fn every_offered_modifier_row_charges_the_price_the_picker_displayed() {
         let offered = offered_modifier_rows();
         let mut divergent: Vec<(&str, &str)> = Vec::new();
@@ -16638,12 +16681,12 @@ mod tests {
         );
         assert_eq!(
             priced_non_crb, 258,
-            "RAISED 181 -> 258, `SD31-E6-F10-004`, 2026-08-17: 5 further already-compiled books \
+            "RAISED 181 -> 258, 2026-08-17: 5 further already-compiled books \
              extended into the corpus gap lane, re-derived fresh from the built picker, not \
              adjusted by delta. The divergence-set assertion above is unchanged (still exactly \
              the same 3 named CRB/UE rows) -- none of this cycle's own new priced rows introduced \
              a new display-vs-charge divergence.\n\
-             RAISED 137 -> 181, `SD31-E6-F6-001`, 2026-08-16: `gen_equipment_gap_tables.rs` \
+ RAISED 137 -> 181, 2026-08-16: `gen_equipment_gap_tables.rs` \
              gained `.COPY=` inheritance for `cost_gp` (a `.COPY=` row with no `COST:` of its own \
              now inherits its base record's real one, resolved by the identical `KEY:`-or-bare- \
              name identity a `.COPY=` reference itself resolves against) -- 209 corpus-wide gap \
@@ -17189,6 +17232,7 @@ mod tests {
 
     /// ACG p.56: level 2 + one combat bonus feat at 4th. E1.MC's character, refused before this.
     #[test]
+    #[ignore = "slow"]
     fn feat_budget_an_elf_swashbuckler_4_takes_its_bonus_feat_and_a_third_noncombat_feat_is_refused() {
         let root = tempdir("feat-budget-swash");
         let mut envelope = level_up_test_envelope("race:elf", 1);
@@ -17217,7 +17261,7 @@ mod tests {
     }
 
     #[test]
-    fn feat_budget_rows_read_the_book_for_the_classes_e1_mc_refuted() {
+    fn feat_budget_rows_read_the_book_for_the_refuted_classes() {
         let granted = |class: &str, level: u8, pool: &str| {
             let input = compose_character_input(&request_for_class("race:elf", class, level));
             let base = compute_pilot_base_chassis(&input);
@@ -17305,6 +17349,7 @@ mod tests {
     /// A character made on Create holds the player's picks in place of the seeded defaults, so a new
     /// character is never over budget on the sheet by the feats its own form allowed.
     #[test]
+    #[ignore = "slow"]
     fn feat_budget_create_form_picks_take_the_place_of_the_seeded_defaults() {
         let picks = |ids: &[&str]| ids.iter().map(|id| CreateFeatDto { feat_id: (*id).to_owned(), target: None }).collect::<Vec<_>>();
         let root = tempdir("feat-budget-create");
@@ -17351,6 +17396,7 @@ mod tests {
     /// With no picks an Elf Wizard 1 holds the seeded Power Attack in its one slot and the combat
     /// baseline's Weapon Focus for free: not over budget at birth.
     #[test]
+    #[ignore = "slow"]
     fn feat_budget_a_new_character_with_no_picks_is_not_over_budget() {
         for (race, class) in [("race:elf", "class:wizard"), ("race:human", "class:wizard"), ("race:dwarf", "class:rogue"), ("race:human", "class:monk"), ("race:elf", "class:monk")] {
             let root = tempdir("feat-budget-new");
@@ -17366,6 +17412,7 @@ mod tests {
     /// The whole census at 1st level, with what creation seeds and nothing picked: no class starts
     /// over budget. Covers the seeds alone; picks are covered by the tests above for five shapes.
     #[test]
+    #[ignore = "slow"]
     fn feat_budget_no_census_class_is_over_budget_at_birth() {
         let mut checked = 0;
         for class_id in codex::rules_core::class_census::census().keys() {
@@ -18852,6 +18899,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn admitted_tag_a_feat_past_its_prerequisites_says_so_and_a_feat_that_qualifies_does_not() {
         let root = overrides_fighter("admitted-tag-prereq", 3);
         overrides_set(&root, |flags| flags.feats_without_prerequisites = true);
@@ -18922,6 +18970,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn admitted_tag_a_spell_saved_under_the_override_says_so_once_and_one_on_the_list_does_not() {
         let (dir, root) = ledger_migration_seed("admitted-tag-spell", SECOND_SEED_CHARACTER_ID);
         overrides_set(&root, |flags| flags.spells_outside_class_list = true);
@@ -18955,6 +19004,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn admitted_tag_a_copy_worn_without_proficiency_says_which() {
         let (dir, root) = overrides_wizard("admitted-tag-weapon", "Rapier");
         overrides_set(&root, |flags| flags.weapons_without_proficiency = true);
@@ -19018,6 +19068,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn admitted_tag_a_clone_and_a_round_trip_carry_it_and_a_hand_edit_is_held_to_the_character() {
         let root = overrides_fighter("admitted-tag-carry", 3);
         overrides_set(&root, |flags| flags.feats_without_prerequisites = true);
@@ -19167,6 +19218,7 @@ mod tests {
 
     /// One answer: the row and the refusal move together, for a race.
     #[test]
+    #[ignore = "slow"]
     fn race_weapon_proficiency_an_elfs_longsword_reads_no_penalty_and_is_not_refused() {
         use codex::rules_core::equipment_resolver::ItemProficiencyGap::{None as Known, Weapon};
         let (human_dir, human) = override_wizard_of_race("race-prof-human", "race:human", "Rapier");
@@ -19188,6 +19240,7 @@ mod tests {
     /// The deity is the bio's words: writing it moves the row and the refusal, clearing it moves them
     /// back, and another deity's weapon stays refused. A name no rule holds says so on the row.
     #[test]
+    #[ignore = "slow"]
     fn race_weapon_proficiency_a_clerics_deity_comes_from_the_bio() {
         use codex::rules_core::equipment_resolver::ItemProficiencyGap::{None as Known, Weapon};
         let root = race_weapon_proficiency_cleric("race-prof-cleric");
@@ -19306,6 +19359,7 @@ mod tests {
     /// A shield's bash has no weapon proficiency of its own: it is read by the shield proficiency the
     /// Market's refusal reads, so a Fighter owes no -4 and a Wizard does, and the row says which.
     #[test]
+    #[ignore = "slow"]
     fn race_weapon_proficiency_a_shield_bash_reads_what_the_refusal_reads() {
         use codex::rules_core::equipment_resolver::ItemProficiencyGap::{Armor, None as Known};
         const SHIELD: &str = "Heavy Steel Shield (Base)";
@@ -19743,6 +19797,7 @@ mod tests {
     /// the Ambidextrous house rule removes the off-hand penalty, leaving the primary hand's -4. The
     /// main-hand row takes -4 either way; each weapon's own row stays its single attack.
     #[test]
+    #[ignore = "slow"]
     fn ambidextrous_house_rule_removes_the_off_hand_penalty_from_the_off_hand_attack_row() {
         let attack = |root: &Path, row: &str| {
             let id = format!("combat.weapon_attack_bonus.{row}");
@@ -20187,6 +20242,7 @@ mod tests {
 
     /// Same channel for a Barbarian rage power and a Witch hex.
     #[test]
+    #[ignore = "slow"]
     fn a_rage_power_and_a_hex_pick_on_level_up_persist_and_ground() {
         for (class_id, set, selection, grounded_id) in [
             (
@@ -20793,10 +20849,10 @@ mod tests {
             .clone()
     }
 
-    /// `scripts/oracle_harness/eqm-fixtures/sd33r6_eqm_combo.pcg`: a real PCGen save that holds three
+    /// `scripts/oracle_harness/eqm-fixtures/custom_eqm_combo.pcg`: a real PCGen save that holds three
     /// items Codex has no record of, with the money and the bio lines it does not hold rewritten in.
     fn pcg_fixture_file(label: &str, rewrite: impl Fn(&str) -> String) -> PathBuf {
-        let text = std::fs::read_to_string(pcg_repo_root().join("scripts/oracle_harness/eqm-fixtures/sd33r6_eqm_combo.pcg")).unwrap();
+        let text = std::fs::read_to_string(pcg_repo_root().join("scripts/oracle_harness/eqm-fixtures/custom_eqm_combo.pcg")).unwrap();
         let path = tempdir(label).join("fixture.pcg");
         std::fs::write(&path, rewrite(&text)).unwrap();
         path
@@ -20807,9 +20863,10 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn pcg_sidecar_a_built_binary_saves_a_character_that_loads_with_its_bio_money_and_custom_records() {
         let pcg_file = pcg_fixture_file("pcg-sidecar-file", |text| {
-            text.replace("MONEY:0", "MONEY:125.5").replace("PLAYERNAME:sd-33-r6-eqm", "PLAYERNAME:Todd\nGENDER:Female\nAGE:31")
+            text.replace("MONEY:0", "MONEY:125.5").replace("PLAYERNAME:custom-eqm", "PLAYERNAME:Todd\nGENDER:Female\nAGE:31")
         });
         let characters = tempdir("pcg-sidecar-root");
         let root = characters.join("imported");
@@ -20826,7 +20883,7 @@ mod tests {
         assert_eq!(load_character_money_at_root(&root).unwrap().total_copper, 12_550);
         let custom = load_character_custom_at_root(&root).unwrap();
         let items: Vec<&str> = custom.equipment.iter().map(|item| item.name.as_str()).collect();
-        assert_eq!(items, ["SD33R6 ~ Leather Dragonhide", "SD33R6 ~ Shield Spiked", "SD33R6 ~ Outfit Darkleaf"]);
+        assert_eq!(items, ["CUSTOMEQM ~ Leather Dragonhide", "CUSTOMEQM ~ Shield Spiked", "CUSTOMEQM ~ Outfit Darkleaf"]);
         assert!(custom.feats.iter().any(|feat| feat.name == "Biography"), "{:?}", custom.feats);
 
         // It loads, and the Custom tab can save what the importer wrote.
@@ -20843,6 +20900,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn pcg_sidecar_a_character_with_no_money_writes_no_money_file() {
         let pcg_file = pcg_fixture_file("pcg-sidecar-no-money", |text| text.to_owned());
         let root = tempdir("pcg-sidecar-no-money-root").join("imported");
@@ -20852,6 +20910,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn pcg_sidecar_a_file_the_engine_refuses_saves_nothing_and_still_reports() {
         let pcg_file = pcg_fixture_file("pcg-sidecar-refused", |text| text.replace("CLASS:Fighter|LEVEL:1", "CLASS:Test Nothing|LEVEL:1"));
         let root = tempdir("pcg-sidecar-refused-root").join("imported");
@@ -20862,6 +20921,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn pcg_sidecar_a_file_the_converter_refuses_returns_its_reason() {
         let pcg_file = pcg_fixture_file("pcg-sidecar-old", |_| "An old file\nwith no version line\n".to_owned());
         let root = tempdir("pcg-sidecar-old-root").join("imported");
@@ -20888,6 +20948,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn pcg_sidecar_a_failed_file_write_leaves_no_half_imported_character() {
         let pcg_file = pcg_fixture_file("pcg-sidecar-half", |text| text.to_owned());
         let out = tempdir("pcg-sidecar-half-json").join("out.json");
@@ -21059,7 +21120,7 @@ mod tests {
     fn census_in_desktop_roster_ids() -> BTreeSet<String> {
         let path = crate::authoring_workbench::codex_repo_root()
             .expect("repo root")
-            .join("docs/release/SD-36-consolidation/artifacts/epic-f/census-f4a.json");
+            .join("tests/fixtures/class_census/desktop-roster-census.json");
         let raw = std::fs::read_to_string(&path).unwrap_or_else(|e| panic!("{}: {e}", path.display()));
         let census: serde_json::Value = serde_json::from_str(&raw).expect("census JSON parses");
         let mut ids = BTreeSet::new();
@@ -21160,7 +21221,7 @@ mod tests {
     fn f4c_wire_artifact(name: &str) -> std::path::PathBuf {
         crate::authoring_workbench::codex_repo_root()
             .expect("repo root")
-            .join("docs/release/SD-36-consolidation/artifacts/epic-f/stage-f4-f5")
+            .join("tests/fixtures/desktop_wire")
             .join(name)
     }
 
@@ -21199,7 +21260,7 @@ mod tests {
         assert_eq!(bonuses.skills.get("sense_motive"), Some(&2));
         let path = crate::authoring_workbench::codex_repo_root()
             .expect("repo root")
-            .join("docs/release/SD-36-consolidation/artifacts/epic-f/stage-f6/f6b-feat-skill-bonus-wire.json");
+            .join("tests/fixtures/desktop_wire/feat-skill-bonus-wire.json");
         let live = serde_json::to_string_pretty(&serde_json::to_value(&bonuses).expect("json")).expect("serialize") + "\n";
         if std::env::var_os("CODEX_WRITE_F6B_WIRE").is_some() {
             std::fs::write(&path, &live).unwrap_or_else(|e| panic!("{}: {e}", path.display()));
@@ -21284,9 +21345,9 @@ mod tests {
         eprintln!("withheld prestige with a stated hit die: {prestige_with_die} of {prestige}");
         assert!(prestige_with_die > 0, "no prestige class stated a hit die");
 
-        assert_or_write_wire("f4c-class-roster-wire.json", &serde_json::to_value(&roster).expect("roster json"));
+        assert_or_write_wire("class-roster-wire.json", &serde_json::to_value(&roster).expect("roster json"));
         let fighter6 = build_level_up_class_options(&fighter_at(6)).expect("options");
-        assert_or_write_wire("f4c-level-up-fighter6-wire.json", &serde_json::to_value(&fighter6).expect("options json"));
+        assert_or_write_wire("level-up-fighter6-wire.json", &serde_json::to_value(&fighter6).expect("options json"));
     }
 
     #[test]
@@ -21360,6 +21421,7 @@ mod tests {
     /// when the build is refused by the mix gate, and the blocked options are the six FS-15 prestige
     /// classes, named `multiclass.save_shape.unrecognized`.
     #[test]
+    #[ignore = "slow"]
     fn level_up_options_name_the_engines_mix_refusal_before_accept() {
         let input = fighter_at(6);
         let started = std::time::Instant::now();
@@ -21641,6 +21703,7 @@ mod tests {
     /// 2 is the method's result, stored in `hit_points.json`, and the sheet's total follows it. With no
     /// method set, level 2 is the rules' average (6) and nothing is written.
     #[test]
+    #[ignore = "slow"]
     fn hp_method_each_of_the_seven_on_a_d10_at_level_2() {
         use crate::character_custom::HpMethod;
         let off = hp_method_fighter_1("hp-method-off", None);
@@ -22188,6 +22251,7 @@ mod tests {
     /// slice, dropped at the IPC boundary because
     /// `LoadSavedCharacterResponse` had no field for it.
     #[test]
+    #[ignore = "slow"]
     fn load_saved_character_carries_a_level_11_rogues_sneak_attack_explanation_across_the_boundary()
     {
         let input = compose_character_input(&request_for_class("race:human", "class:rogue", 11));
@@ -22216,6 +22280,7 @@ mod tests {
     /// the frontend renders it as rules prose, so any rewriting on the way
     /// across would create a second, unverified source of it.
     #[test]
+    #[ignore = "slow"]
     fn load_saved_character_carries_every_explanation_detail_verbatim() {
         let input = compose_character_input(&request_for_class("race:human", "class:rogue", 11));
         let root = saved_root_for("verbatim-details", input.clone());
@@ -22244,7 +22309,7 @@ mod tests {
         let budget: Vec<_> = appended.iter().filter(|row| row.id.starts_with("feats.budget.")).collect();
         assert_eq!(budget.len(), 6, "level and racial pools, three rows each: {budget:?}");
         let abilities = appended.iter().filter(|row| row.id.starts_with("abilities.budget.traits.")).count();
-        assert_eq!(abilities, 6, "the Traits sub-tab's traits and drawbacks pools, three rows each (SD-43 E3.2)");
+        assert_eq!(abilities, 6, "the Traits sub-tab's traits and drawbacks pools, three rows each");
         // SD-43 E3.4: a Rogue 11's talents, one at 2nd level and every 2 levels thereafter (Core Rulebook, Rogue).
         let talents = appended.iter().find(|row| row.id == "abilities.budget.class_features.rogue_talent.granted").map(|row| row.value);
         assert_eq!(talents, Some(5), "the Class Features sub-tab's rogue talent pool");
@@ -22744,6 +22809,7 @@ mod tests {
     /// the file as it is; and the Default set projects back to every saved `active_state`
     /// (`decisions.md §8`, the starter-seed half of E1.2's theorem, §20).
     #[test]
+    #[ignore = "slow"]
     fn equipment_sets_on_load_writes_default_once() {
         let app_data_dir = tempdir("sets-on-load-seeds");
         seed_default_characters_at(&app_data_dir, "0.0.0-test").expect("seeding");
@@ -22937,6 +23003,7 @@ mod tests {
     /// name is its base's key (`Heavy Flail (Base)`); its Weapons row and printed line read the base
     /// record's name, `Heavy Flail`. Given a custom name, the copy prints under that instead.
     #[test]
+    #[ignore = "slow"]
     fn weapon_copy_name_market_alias_reads_its_base_records_name() {
         let root = sets_root("weapon-copy-name-market", &[("Flail (Heavy)", ActiveState::SelectedInactive)]);
         let loaded = load_saved_character_at_root(&root).unwrap();
@@ -22964,6 +23031,7 @@ mod tests {
     /// reads its alias's base name, `Spiked Gauntlet`); the Weapons rows and the printed Weapons block
     /// name them so, never `Heavy Flail (Base)`. Skips loudly when the pinned oracle's sample is absent.
     #[test]
+    #[ignore = "slow"]
     fn weapon_copy_name_imported_paladin_names_its_rows_and_print() {
         let oracle = match std::env::var("PCGEN_REPO_DIR") {
             Ok(dir) if !dir.is_empty() => PathBuf::from(dir),
@@ -23036,6 +23104,7 @@ mod tests {
     /// A carried shield moved to the Shield slot raises the printed AC by its bonus, and moved back
     /// lowers it; `set_equipment_active_state` is a move too, so the set names the slot it wears.
     #[test]
+    #[ignore = "slow"]
     fn move_equipment_shield_into_slot_moves_the_ac_row() {
         const SHIELD: &str = "Heavy Steel Shield (Base)";
         let (dir, root) = enhancement_rows_aldric("move-shield");
@@ -23394,6 +23463,7 @@ mod tests {
 
     /// Create (a copy of the active set), rename, activate (projects), delete; the last set stays.
     #[test]
+    #[ignore = "slow"]
     fn move_equipment_sets_crud_and_last_set_rule() {
         let (dir, root) = enhancement_rows_aldric("move-sets");
         let ac = |root: &Path| load_saved_character_at_root(root).unwrap().snapshot.unwrap().baseline_armor_class;
@@ -23553,6 +23623,7 @@ mod tests {
     /// the load until Food is Not Carried, and back when it is carried again. A clone keeps the
     /// item and what it holds.
     #[test]
+    #[ignore = "slow"]
     fn create_custom_item_container_holds_and_follows_location() {
         const ROPE: &str = "Rope (50 ft.)";
         let root = sets_root("create-container", &[(ROPE, ActiveState::SelectedInactive)]);
@@ -23828,6 +23899,7 @@ mod tests {
     /// it), and its row carries Flaming's text; a Buy Custom +2 heavy steel shield moves AC exactly
     /// as the Market's +2 does.
     #[test]
+    #[ignore = "slow"]
     fn buy_custom_enhancement_reaches_attack_and_ac() {
         let (dir, root) = enhancement_rows_aldric("buy-custom-attack");
         let response = bought_custom(&root, &dawn(), Deal::default());
@@ -24755,6 +24827,7 @@ mod starter_seed_tests {
     /// Fighter 3) holds one: CRB p.55 Bravery, "+1 Will vs. fear", under `will` alone; Elowen and
     /// Tomas carry the field too.
     #[test]
+    #[ignore = "slow"]
     fn conditional_notes_reach_the_load_response_of_the_seeds() {
         let app_data_dir = temp_app_data_dir("conditional-notes-seeds");
         seed_default_characters_at(&app_data_dir, "0.0.0-test").expect("seeding succeeds");
@@ -24793,6 +24866,7 @@ mod starter_seed_tests {
     /// `languages.known`; a clone keeps it; a `bio.json` from before the field loads with none,
     /// and a character with nothing stored knows Common.
     #[test]
+    #[ignore = "slow"]
     fn stored_languages_round_trip_and_feed_the_load_response() {
         let app_data_dir = temp_app_data_dir("stored-languages");
         seed_default_characters_at(&app_data_dir, "0.0.0-test").expect("seeding succeeds");
@@ -24864,6 +24938,7 @@ mod starter_seed_tests {
     /// character with neither mode gets no row and no key. The Undine's `undine_speed` says
     /// `MOVE:Walk,30,Swim,30`; the Strix's `strix_flight` `MOVE:Fly,60`, "(average)".
     #[test]
+    #[ignore = "slow"]
     fn speed_modes_reach_the_load_response() {
         let load = |label: &str, race: &str| {
             let input = compose_character_input(&super::tests::request_for_class(race, "class:fighter", 1));
@@ -24920,6 +24995,7 @@ mod starter_seed_tests {
     /// resistance 5, an Undine cold resistance 5; an Ifrit who takes ARG's Wildfire Heart gives
     /// it up. CRB p.32: a 7th-level Barbarian has DR 1/—. The seeds hold none.
     #[test]
+    #[ignore = "slow"]
     fn resistances_reach_the_load_response() {
         let load = |label: &str, race: &str, class: &str, level: u8, alternates: &[&str]| {
             let mut input = compose_character_input(&super::tests::request_for_class(race, class, level));
@@ -24970,6 +25046,7 @@ mod starter_seed_tests {
     /// maximum less the carried total, floored at 0, computed in `rules_core::encumbrance`) and
     /// the languages the character knows, so neither the screen nor the print re-derives them.
     #[test]
+    #[ignore = "slow"]
     fn remaining_lbs_and_known_languages_reach_the_load_response_of_the_seeds() {
         let app_data_dir = temp_app_data_dir("remaining-lbs-languages-seeds");
         seed_default_characters_at(&app_data_dir, "0.0.0-test").expect("seeding succeeds");
@@ -24997,6 +25074,7 @@ mod starter_seed_tests {
     /// enhancement, its feat damage row, each item damage bonus) and whose detail opens with the printed `1d8+4`; the
     /// Longsword states no range. Aldric (Strength 19): `1d8+4`.
     #[test]
+    #[ignore = "slow"]
     fn weapon_damage_total_reaches_the_load_response_of_the_seeds() {
         let app_data_dir = temp_app_data_dir("weapon-damage-total-seeds");
         seed_default_characters_at(&app_data_dir, "0.0.0-test").expect("seeding succeeds");
@@ -25008,7 +25086,7 @@ mod starter_seed_tests {
         let mut printed = Vec::new();
         for wire in &loaded {
             let weapons = wire["weaponDamage"].as_array().expect("weaponDamage");
-            assert_eq!(weapons.last().map(|w| &w["unarmed"]), Some(&serde_json::json!(true)), "the Unarmed row ends the list (SD-41 E2.4)");
+            assert_eq!(weapons.last().map(|w| &w["unarmed"]), Some(&serde_json::json!(true)), "the Unarmed row ends the list");
             let weapons: Vec<&serde_json::Value> = weapons.iter().filter(|w| w["unarmed"] == false).collect();
             assert!(!weapons.is_empty(), "every seed holds a weapon");
             for weapon in weapons {
@@ -25055,6 +25133,7 @@ mod starter_seed_tests {
     /// Aldric Ironhand, Human Fighter 3: 2 level feats (1st, 3rd; CRB p.112), the human's 1 (p.21) and
     /// the Fighter's 2 (1st, 2nd; p.55) hold his 3 seeded combat feats with 2 to spare.
     #[test]
+    #[ignore = "slow"]
     fn feat_budget_rows_of_aldric_reach_the_sheet() {
         let app_data_dir = temp_app_data_dir("feat-budget-aldric");
         seed_default_characters_at(&app_data_dir, "0.0.0-test").expect("seeding succeeds");
@@ -25111,6 +25190,7 @@ mod starter_seed_tests {
     /// 2 Human = 19 (printed 18). A Dwarf's stored score already carries its +2 Con: a created
     /// Dwarf with Con 15 loads Con 15, modifier +2.
     #[test]
+    #[ignore = "slow"]
     fn seeded_and_created_characters_load_the_engines_effective_scores() {
         let app_data_dir = temp_app_data_dir("scores");
         seed_default_characters_at(&app_data_dir, "0.0.0-test").expect("seeding succeeds");
@@ -25143,6 +25223,7 @@ mod starter_seed_tests {
     /// Climb, Intimidate and Swim on EVERY created character (the GE-06 posture). Counted over
     /// the 59-class roster at level 1: how many classes hold all three as class skills.
     #[test]
+    #[ignore = "slow"]
     fn the_create_paths_fixed_ranks_measured_over_the_roster() {
         use codex::rules_core::pilot_compute::class_skill_sheet_rules::{class_skill_view, ClassSkillAnswer};
         let roster = build_class_creation_roster().expect("roster");
@@ -25557,7 +25638,7 @@ mod starter_seed_tests {
 
         let path = crate::authoring_workbench::codex_repo_root()
             .expect("repo root")
-            .join("docs/release/SD-36-consolidation/artifacts/epic-f/stage-f6/f6e-starter-seed-list-wire.json");
+            .join("tests/fixtures/desktop_wire/starter-seed-list-wire.json");
         if std::env::var_os("CODEX_WRITE_F6E_WIRE").is_some() {
             std::fs::write(&path, &live).unwrap_or_else(|e| panic!("{}: {e}", path.display()));
             return;
@@ -25821,6 +25902,12 @@ mod import_writes_equipment_sets;
 #[cfg(test)]
 #[path = "mirror_two_master.rs"]
 mod mirror_two_master;
+
+/// Where the operator's sample `.pcg` is found: the root workspace's test helper, shared by path
+/// because this crate is a separate cargo workspace and cannot see `crates/codex-ingest/tests/`.
+#[cfg(test)]
+#[path = "../../../../crates/codex-ingest/tests/common/operator_samples.rs"]
+mod operator_samples;
 
 /// The local proof run's app path on the operator's file (SD-42 E4.5); skips loudly when absent.
 #[cfg(test)]

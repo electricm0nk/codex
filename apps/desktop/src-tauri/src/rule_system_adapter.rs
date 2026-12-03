@@ -650,7 +650,7 @@ pub(crate) mod tests {
         std::fs::remove_dir_all(&characters_root).ok();
     }
 
-    /// SF-Soldier-3 (`docs/release/SD-37-starfinder-1e/artifacts/epic_0/seed-builds.md`
+    /// SF-Soldier-3 (`docs/stc/stc-37-starfinder-1e/artifacts/epic_0/seed-builds.md`
     /// §1) as a saved `CharacterInput`: race, class and the FINAL ability scores; the theme
     /// and the human's `+2 Racial Stat Bonus` pick as held records; the worn Defiance Series
     /// armour and the carried gear as equipment; skill ranks; the stat-bonus choice and the
