@@ -35,7 +35,7 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
 | Run | Started | Script | Cards (`only`) | Workflow run id |
 |---|---|---|---|---|
 | r1 | 2026-12-03 | `artifacts/cycle_0/workflow.js` (generated at the C0 commit) | runs A and B and E6.1: 56 dispatched cards; 22 shards (`artifacts/cycle_0/run1_shards.json`) | `wf_95e266ca-b50` (task `wiztt9s5i`); script at `093d0279ce` |
-| r2 | 2026-12-03 | `artifacts/cycle_0/workflow.js`, regenerated (it reads the board at each wave, E0.3; tokens are also lock folders across runs) | the two lanes r1 stopped: editor (E5.3 – E5.MC) and spells (E8.2 – E8.MC, E8.7 – E8.9): 14 cards. r1 is still live in the other six lanes; r1 never dispatches a card of these two lanes again (its script holds a stopped card's dependants back) | (written when the tool returns it) |
+| r2 | 2026-12-03 | `artifacts/cycle_0/workflow.js`, regenerated (it reads the board at each wave, E0.3; tokens are also lock folders across runs) | the two lanes r1 stopped: editor (E5.3 – E5.MC) and spells (E8.2 – E8.MC, E8.7 – E8.9): 14 cards. r1 is still live in the other six lanes; r1 never dispatches a card of these two lanes again (its script holds a stopped card's dependants back) | `wf_de6368e9-447` (task `wlxfk8t7d`); script at `b4509f374c` |
 
 **Lead's choices for the run script (C0 receipt, "Rulings and defaults applied"):** in-run re-dispatch of a
 `partial` or `declined` card, up to 2 more agents; a proven "already true" decline is closed by the next agent;
