@@ -1,4 +1,5 @@
 workspace	suite	test	seconds
+root	unittests src/lib.rs [codex]	rules_core::pilot_compute::multiclass_fold::tests::every_census_class_at_levels_1_to_20_is_asked_whether_it_joins_a_two_class_mix	1.29
 root	unittests src/lib.rs [codex]	rules_core::body_slots::tests::slot_of_lists_and_resolves_every_tag_and_book_disagreement	83.022
 root	unittests src/lib.rs [codex]	rules_core::ability_budget::tests::ability_budget_traits_options_carry_qualified_and_the_unmet_reason	112.728
 root	unittests src/lib.rs [codex]	rules_core::ability_budget::tests::ability_budget_misc_an_optional_rule_picked_grants_the_corruption_type_choice	122.044
