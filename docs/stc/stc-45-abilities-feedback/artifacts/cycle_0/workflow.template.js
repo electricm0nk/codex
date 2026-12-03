@@ -9,9 +9,9 @@ export const meta = {
 // args: { runTag: string,
 //         done: [card ids already complete],
 //         only: [card ids] | undefined,            // the cards this run may dispatch
-//         reds: { cardId: { cmd, exit, line } },   // the lead's RED; exit 0 refuses the dispatch
+//         reds: { cardId: { cmd, exit, line } },   // the lead's RED; exit 0 refuses the dispatch. Default: reds.json, written in by the generator
 //         notes: { cardId: text },                 // the lead's correction for a card dispatched again
-//         shards: { cardId: { dir, tree, model, items: [{ label, slice }] } },
+//         shards: { cardId: { dir, tree, model, items: [{ label, slice }] } },  // default: the file named by `gen_workflow.py --shards`
 //         retries: number }                        // extra attempts for partial | declined (default 2)
 const CARDS = /*CARDS*/
 const PREFIX = /*PREFIX*/
@@ -20,9 +20,9 @@ const RECEIPT = /*RECEIPT*/
 
 const A = args || {}
 const DONE = new Set(A.done || [])
-const REDS = A.reds || {}
+const REDS = A.reds || /*REDS*/
 const NOTES = A.notes || {}
-const SHARDS = A.shards || {}
+const SHARDS = A.shards || /*SHARDS*/
 const ONLY = A.only ? new Set(A.only) : null
 const RUN = A.runTag || 'r0'
 const RETRIES = A.retries === undefined ? 2 : A.retries

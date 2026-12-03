@@ -18,9 +18,9 @@ export const meta = {
 // args: { runTag: string,
 //         done: [card ids already complete],
 //         only: [card ids] | undefined,            // the cards this run may dispatch
-//         reds: { cardId: { cmd, exit, line } },   // the lead's RED; exit 0 refuses the dispatch
+//         reds: { cardId: { cmd, exit, line } },   // the lead's RED; exit 0 refuses the dispatch. Default: reds.json, written in by the generator
 //         notes: { cardId: text },                 // the lead's correction for a card dispatched again
-//         shards: { cardId: { dir, tree, model, items: [{ label, slice }] } },
+//         shards: { cardId: { dir, tree, model, items: [{ label, slice }] } },  // default: the file named by `gen_workflow.py --shards`
 //         retries: number }                        // extra attempts for partial | declined (default 2)
 const CARDS = [
  {
@@ -1508,9 +1508,421 @@ const RECEIPT = " (every dispatched card)\n\n**Path:** `artifacts/<epic>/<card-i
 
 const A = args || {}
 const DONE = new Set(A.done || [])
-const REDS = A.reds || {}
+const REDS = A.reds || {
+ "C1": {
+  "cmd": "test \"$(node -p \"require('./apps/desktop/package.json').version\")\" = 0.45.0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E0.1": {
+  "cmd": "test -f scripts/wait_for.py",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E0.2": {
+  "cmd": "grep -q '\"busy\"' scripts/test_timing.py",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E0.3": {
+  "cmd": "grep -qi 'dry' docs/stc/stc-45-abilities-feedback/artifacts/cycle_0/workflow.template.js",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E0.4": {
+  "cmd": "test -f docs/stc/stc-45-abilities-feedback/artifacts/epic_0/E0.4_cycle_receipt.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E0.5": {
+  "cmd": "test -f scripts/book_census.py",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E0.6": {
+  "cmd": "test -f docs/stc/stc-45-abilities-feedback/artifacts/epic_0/class-spell-lists.tsv",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E0.7": {
+  "cmd": "test -f docs/stc/stc-45-abilities-feedback/artifacts/epic_0/multiclass-members.tsv",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E0.8": {
+  "cmd": "test -f docs/stc/stc-45-abilities-feedback/artifacts/epic_0/pcg-line-routing.tsv",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E0.9": {
+  "cmd": "test -f docs/stc/stc-45-abilities-feedback/artifacts/epic_0/equipment-names.tsv",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E0.10": {
+  "cmd": "test -f docs/stc/stc-45-abilities-feedback/artifacts/epic_0/class-feature-census.txt",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E0.P": {
+  "cmd": "test -f docs/stc/stc-45-abilities-feedback/artifacts/epic_0/run-plan.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E0.MC": {
+  "cmd": "! awk -F'|' '$2 ~ /^ E0\\.([0-9]+|P) / && $5 !~ /complete/' docs/stc/stc-45-abilities-feedback/kanban.md | grep -q .",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E1.1": {
+  "cmd": "grep -q 'MISFIRE' scripts/oracle_harness/sheet-totals.txt.ftl && ls tests/fixtures/pcg_characters/*/*.pdf",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E1.2": {
+  "cmd": "test -f tests/fixtures/pcg_characters/difference-count.txt",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E1.3": {
+  "cmd": "test -f scripts/oracle_harness/check_builds.py",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E1.4": {
+  "cmd": "ls tests/fixtures/pcg_characters/*/*.pcg",
+  "exit": 2,
+  "line": "ls: cannot access 'tests/fixtures/pcg_characters/*/*.pcg': No such file or directory"
+ },
+ "E1.5": {
+  "cmd": "test -d tests/fixtures/pcg_characters/drizzt_dourden",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E1.6": {
+  "cmd": "git grep -q CODEX_SAMPLE_DIR -- crates apps src",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E1.7": {
+  "cmd": "test -f docs/stc/stc-45-abilities-feedback/artifacts/epic_1/difference-table.tsv",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E1.MC": {
+  "cmd": "! awk -F'|' '$2 ~ /^ E1\\.[0-9]+ / && $5 !~ /complete/' docs/stc/stc-45-abilities-feedback/kanban.md | grep -q .",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E2.1": {
+  "cmd": "git grep -q neutral_key -- src/bin/enrich_class_raw_tokens.rs crates/codex-ingest/src/pcgen_import/member_typing.rs",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E2.2": {
+  "cmd": "! git grep -q 'PI redaction' -- src/rules_core/ability_budget.rs",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E2.3": {
+  "cmd": "! git grep -q 'converter:' -- src/rules_core/ability_budget.rs",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E2.4": {
+  "cmd": "! git grep -q UNREACHABLE_CARDS -- src",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E2.5": {
+  "cmd": "git grep -q 'feat_budget' -- apps/desktop/src/characterHub/customModel.ts",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E2.6": {
+  "cmd": "git grep -q 'copy_from_spellbook\\|CopyFromSpellbook' -- apps/desktop/src-tauri/src",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E2.7": {
+  "cmd": "git grep -q 'GM granted after the big fight' -- apps/desktop/src-tauri/src",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E2.8": {
+  "cmd": "test \"$(git grep -n -i 'ignoreFeatBudget\\|ignoreAbilityBudget' -- apps src crates | awk '!/legacy/' | awk 'END{print NR}')\" = 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E2.9": {
+  "cmd": "git grep -qi 'stack' -- crates/codex-ingest/src/sheet_rule/convert.rs",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E2.10": {
+  "cmd": "git grep -q 'x2' -- apps/desktop/src/characterHub/abilitySubTabModel.test.ts",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E2.MC": {
+  "cmd": "! awk -F'|' '$2 ~ /^ E2\\.[0-9]+ / && $5 !~ /complete/' docs/stc/stc-45-abilities-feedback/kanban.md | grep -q .",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E3.1": {
+  "cmd": "git grep -qi 'empty first?' -- apps/desktop/src",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E3.2": {
+  "cmd": "test -f docs/stc/stc-45-abilities-feedback/artifacts/epic_3/E3.2_cycle_receipt.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E3.3": {
+  "cmd": "git grep -qi 'iterative' -- apps/desktop/src/characterHub/weaponsTabModel.ts src/rules_core/pilot_compute_corpus.rs",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E3.4": {
+  "cmd": "git grep -qi 'dex' -- src/rules_core/pilot_compute/damage_total.rs",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E3.5": {
+  "cmd": "test -f docs/stc/stc-45-abilities-feedback/artifacts/epic_3/E3.5_cycle_receipt.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E3.6": {
+  "cmd": "git grep -qi '\"capacity\"' -- data/sheet_rules/ultimate_combat/equipment/rifle_pepperbox.json",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E3.7": {
+  "cmd": "git grep -qi 'misfire' -- apps/desktop/src/characterHub/weaponsTabModel.ts",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E3.8": {
+  "cmd": "git grep -qi 'misfire' -- apps/desktop/src-tauri/src/print/blocks/gear.rs",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E3.MC": {
+  "cmd": "! awk -F'|' '$2 ~ /^ E3\\.[0-9]+ / && $5 !~ /complete/' docs/stc/stc-45-abilities-feedback/kanban.md | grep -q .",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E5.1": {
+  "cmd": "git grep -q mdxeditor -- apps/desktop/package.json",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E5.2": {
+  "cmd": "git grep -qi mdxeditor -- apps/desktop/src/editor",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E5.3": {
+  "cmd": "git grep -qi mdxeditor -- apps/desktop/src/campaign/tabs",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E5.4": {
+  "cmd": "test \"$(grep -rIl '<textarea' apps/desktop/src --include=*.tsx | grep -v '\\.test\\.' | awk 'END{print NR}')\" = 1",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E5.5": {
+  "cmd": "test \"$(grep -rlE \"from ['\\\"](@codemirror|@lezer|marked)\" apps/desktop/src | awk 'END{print NR}')\" = 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E5.6": {
+  "cmd": "git grep -qi 'markdown' -- apps/desktop/src-tauri/src/print/blocks/notes.rs apps/desktop/src-tauri/src/print/blocks/bio_notes.rs",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E5.MC": {
+  "cmd": "! awk -F'|' '$2 ~ /^ E5\\.[0-9]+ / && $5 !~ /complete/' docs/stc/stc-45-abilities-feedback/kanban.md | grep -q .",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E6.1": {
+  "cmd": "test -f docs/stc/stc-45-abilities-feedback/artifacts/epic_6/sf-choice-census.tsv",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E8.1": {
+  "cmd": "test -f docs/stc/stc-45-abilities-feedback/artifacts/epic_8/spell-surface-census.tsv",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E8.2": {
+  "cmd": "git grep -qi 'school' -- apps/desktop/src/characterHub/spellDialogModel.ts",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E8.3": {
+  "cmd": "git grep -qi 'component' -- apps/desktop/src/characterHub/spellsTabModel.ts",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E8.4": {
+  "cmd": "git grep -qi 'not castable yet' -- apps/desktop/src",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E8.5": {
+  "cmd": "test -f docs/stc/stc-45-abilities-feedback/artifacts/epic_8/E8.5_cycle_receipt.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E8.6": {
+  "cmd": "git grep -qi 'tick\\|checkbox' -- apps/desktop/src-tauri/src/print/blocks/spells.rs",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E8.MC": {
+  "cmd": "! awk -F'|' '$2 ~ /^ E8\\.[0-9]+ / && $5 !~ /complete/' docs/stc/stc-45-abilities-feedback/kanban.md | grep -q .",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ }
+}
 const NOTES = A.notes || {}
-const SHARDS = A.shards || {}
+const SHARDS = A.shards || {
+ "E0.5": {
+  "dir": "/home/ubuntu/cargo-target/stc45-shards/E0.5",
+  "tree": "/home/ubuntu/workspace/repos/codex/.worktrees/tranche-45",
+  "model": "opus",
+  "items": [
+   {
+    "label": "roleplaying_game",
+    "slice": "Every folder with a .pcc under $PCGEN_CORPUS_ROOT/pathfinder/paizo/roleplaying_game, and the .pcc files directly under paizo/. For each: the folder of ours it maps to (data/sheet_rules/<book>, data/rules_tables/<book>; read BOOK_DIRS in scripts/supersession_register_gate.py; map by the table, not by name) or none; the rows PCGen has per kind (equipment, feats, spells, classes, races, class features: count the data lines of the .lst files the .pcc names, per kind) and the records we hold per kind."
+   },
+   {
+    "label": "player_companion A-L",
+    "slice": "The first half (by sorted name) of the folders under $PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion that hold a .pcc, sorted by name. Same columns as the card's output. scripts/census_independent.py leaves this line out on purpose (_exclusion_reason): say what a census must do differently for it."
+   },
+   {
+    "label": "player_companion M-Z",
+    "slice": "The second half (by sorted name) of the folders under $PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion that hold a .pcc, sorted by name. Same columns as the card's output. Find Adventurer's Armory 2 and Melee Tactics Toolbox and give their per-kind counts."
+   },
+   {
+    "label": "adventure_path",
+    "slice": "Every folder with a .pcc under $PCGEN_CORPUS_ROOT/pathfinder/paizo/adventure_path. Same columns."
+   },
+   {
+    "label": "campaign_setting + cards",
+    "slice": "Every folder with a .pcc under $PCGEN_CORPUS_ROOT/pathfinder/paizo/campaign_setting and paizo/gamemastery_cards. Same columns. Our inner_sea_* folders map here: check each maps to exactly one PCGen folder."
+   },
+   {
+    "label": "other publishers",
+    "slice": "Every folder with a .pcc under $PCGEN_CORPUS_ROOT/pathfinder that is NOT under paizo/. Same columns; publisher in column 1. Our ultimate_psionics folder maps here."
+   }
+  ]
+ },
+ "E0.6": {
+  "dir": "/home/ubuntu/cargo-target/stc45-shards/E0.6",
+  "tree": "/home/ubuntu/workspace/repos/codex/.worktrees/tranche-45",
+  "model": "opus",
+  "items": [
+   {
+    "label": "core arcane: bard, sorcerer, wizard",
+    "slice": "Classes Bard, Sorcerer, Wizard (and Skald, which reads the Bard list). For each: how PCGen's spell CLASSES: lines name the class in every book of the pinned data, the count of (class, spell) pairs per book, and the spells our engine accepts (the *_SPELL_LIST table under src/rules_core/rules_catalog/, class_spell_levels::class_spell_level, and the class's unmet_*_known_spell_conditions rule). Find the six spells the card names for Bard."
+   },
+   {
+    "label": "core divine: cleric, druid, paladin, ranger",
+    "slice": "Classes Cleric, Druid, Paladin, Ranger. Same questions. Domain spells are not class-list spells: say how PCGen marks them (DOMAINS:) so the census does not mix them."
+   },
+   {
+    "label": "APG and ACG tables",
+    "slice": "Classes Alchemist, Inquisitor, Witch, Bloodrager, Hunter, Shaman (each has a *_SPELL_LIST table). Same questions."
+   },
+   {
+    "label": "casters with no table",
+    "slice": "Every OTHER spellcasting class in our data (list them from data/sheet_rules/*/class/ and say how you decided a class casts spells): Magus, Summoner, Oracle, Antipaladin, Arcanist, Warpriest, Investigator, Medium, Mesmerist, Occultist, Psychic, Spiritualist, and any more you find. For each: where our engine gets its accepted spells (class_spell_level or another place), and how PCGen names it on CLASSES: lines."
+   }
+  ]
+ },
+ "E0.7": {
+  "dir": "/home/ubuntu/cargo-target/stc45-shards/E0.7",
+  "tree": "/home/ubuntu/workspace/repos/codex/.worktrees/tranche-45",
+  "model": "opus",
+  "items": [
+   {
+    "label": "the rejection reasons",
+    "slice": "Read multiclass_fold::multiclass_mix_rejections and is_supported_multiclass_mix and every caller. For each of the five reasons the card names: the exact condition that raises it, and which data makes a class hit it. Say how a slow-tier test is marked in this repo (find an existing one in src/rules_core/) and how it would list every class we hold."
+   },
+   {
+    "label": "the class list",
+    "slice": "List every class we hold (data/sheet_rules/*/class/, and the engine's own class tables), with its kind (base, hybrid, prestige, alternate, NPC, mythic, psionic) and the file that proves it. Say which of them the fold's code names directly. Skald and Shifter must be in the list."
+   }
+  ]
+ },
+ "E0.8": {
+  "dir": "/home/ubuntu/cargo-target/stc45-shards/E0.8",
+  "tree": "/home/ubuntu/workspace/repos/codex/.worktrees/tranche-45",
+  "model": "opus",
+  "items": [
+   {
+    "label": "PCGen's own test characters",
+    "slice": "The .pcg files under $PCGEN_REPO_DIR/code/testsuite/PCGfiles and $PCGEN_REPO_DIR/characters (if present): every line kind (the tag before the first ':'), its count, and the number of files that hold it. Say which files are Pathfinder (pf_) and Starfinder (sf_)."
+   },
+   {
+    "label": "the local samples: kinds and counts only",
+    "slice": "The .pcg files under $HOME/workspace/outbox/codex/samples (read them with awk only): every line kind and its total count and file count. NOTHING else from those files may be in your output: no name, no text, no file name."
+   },
+   {
+    "label": "where the importer sends each kind",
+    "slice": "Read crates/codex-ingest/src/pcg_import/map.rs (MAPPING and every function it routes to) and wire.rs. For every line kind MAPPING names: today's target (which wire field or custom record), and the app field that holds that kind of thing (CharacterBioDto and the saved files under apps/desktop/src-tauri/src). Give a first verdict per kind: right, custom-wrong, dropped, custom-right. LANGUAGE, CHARACTERBIO, DESC, NOTE must be rows."
+   }
+  ]
+ },
+ "E0.9": {
+  "dir": "/home/ubuntu/cargo-target/stc45-shards/E0.9",
+  "tree": "/home/ubuntu/workspace/repos/codex/.worktrees/tranche-45",
+  "model": "opus",
+  "items": [
+   {
+    "label": "names: armour, shields, weapons",
+    "slice": "Read equipment_resolver::equipment_catalog_rows and find where each row's name comes from. For the arms and armour tables under data/rules_tables/*/ and the equipment records under data/sheet_rules/*/equipment/: rows whose name is not the PCGen name of the same key (the 'Light Wooden Shield (Base)' kind). Give the rule that finds them, the count, and 10 examples with the PCGen line."
+   },
+   {
+    "label": "names: magic items, potions, wondrous",
+    "slice": "Same question for magic items, potions, scrolls, wands, rings, wondrous items (the 'Potion' kind: many records with the one name). Give the rule, the count per table, and 10 examples with the PCGen line."
+   },
+   {
+    "label": "the matcher",
+    "slice": "Read crates/codex-ingest/src/pcg_import/catalog.rs (equipment_key, fold) and map.rs read_item. Take the equipment lines of PCGen's own Pathfinder test characters ($PCGEN_REPO_DIR/code/testsuite/PCGfiles/pf_*.pcg): for each, does the matcher's key match a catalog row, and if not, is the item in the pinned data and in which book. Find Spider-silk Bodysuit, Estoc and the Mulberry Pentacle ioun stone in the pinned data and name their book."
+   }
+  ]
+ },
+ "E8.1": {
+  "dir": "/home/ubuntu/cargo-target/stc45-shards/E8.1",
+  "tree": "/home/ubuntu/workspace/repos/codex/.worktrees/tranche-45",
+  "model": "opus",
+  "items": [
+   {
+    "label": "class kinds A",
+    "slice": "Spellcasting classes of the Core Rulebook and the Advanced Player's Guide in our data. For each: its kind (spellbook; knows; prepares from the list; other) with the PCGen data line that says so (SPELLBOOK:YES, MEMORIZE:, KNOWN:, CAST:), and the per-level number a spellbook class gives."
+   },
+   {
+    "label": "class kinds B",
+    "slice": "Every other spellcasting class in our data (ACG, Ultimate Magic, Ultimate Combat, Occult Adventures, psionics, the rest). Same columns."
+   },
+   {
+    "label": "what the four surfaces show",
+    "slice": "Read apps/desktop/src/characterHub/spellsTabModel.ts, spellsPerDayModel.ts, spellDialogModel.ts, addSpellAffordanceModel.ts, their views, and apps/desktop/src-tauri/src/print/blocks/spells.rs. For each item of decisions.md §11a's list: shown or not, per surface, with file:line. Say whether any screen lets the player choose the day's spells."
+   },
+   {
+    "label": "spell fields and item spells",
+    "slice": "Over every spell record we hold: the count with component codes, with a school, and without each. Over every equipment record: those that let the user cast a spell, with the spell and uses per day or 'not stated in the data'. Give where the pinned data states each (COMPS:, SCHOOL:, and the item's SPROP or spell-like lines)."
+   }
+  ]
+ }
+}
 const ONLY = A.only ? new Set(A.only) : null
 const RUN = A.runTag || 'r0'
 const RETRIES = A.retries === undefined ? 2 : A.retries

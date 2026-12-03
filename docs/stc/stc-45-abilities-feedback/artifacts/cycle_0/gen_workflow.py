@@ -2,7 +2,9 @@
 """Generate workflow.js from kanban.md, epic-breakdown.md, workflow-instruction.md and receipts.md.
 
 Run from the repo root before EVERY run (workflow-instruction.md §2.2):
-    python3 -I docs/stc/stc-45-abilities-feedback/artifacts/cycle_0/gen_workflow.py
+    python3 -I docs/stc/stc-45-abilities-feedback/artifacts/cycle_0/gen_workflow.py [--shards <file in cycle_0>]
+The lead's REDs (reds.json, from run_reds.py) and the named shard file are written into the script,
+because a script cannot read a file.
 Self-check: every board row has an epic-breakdown section, a known tier, lane and cargo value,
 and the printed card count is the board's row count.
 """
@@ -89,13 +91,18 @@ def main():
     receipt = receipt.split("<!-- end of schema -->", 1)[0]
     tmpl = (PKG / "artifacts/cycle_0/workflow.template.js").read_text()
     phases = ",\n".join(f"    {{ title: {json.dumps(t)} }}" for t in PHASES.values())
+    here = PKG / "artifacts/cycle_0"
+    reds = json.loads((here / "reds.json").read_text()) if (here / "reds.json").exists() else {}
+    shards = json.loads((here / sys.argv[sys.argv.index("--shards") + 1]).read_text()) if "--shards" in sys.argv else {}
     js = (tmpl.replace("/*PHASES*/", phases)
+              .replace("/*REDS*/", json.dumps(reds, indent=1))
+              .replace("/*SHARDS*/", json.dumps(shards, indent=1, ensure_ascii=False))
               .replace("/*CARDS*/", json.dumps(cs, indent=1, ensure_ascii=False))
               .replace("/*PREFIX*/", json.dumps(prefix))
               .replace("/*PROCEDURE*/", json.dumps(proc))
               .replace("/*RECEIPT*/", json.dumps(receipt)))
     OUT.write_text(js)
-    print(f"wrote {OUT}: {len(cs)} cards")
+    print(f"wrote {OUT}: {len(cs)} cards, {len(reds)} REDs, {sum(len(v['items']) for v in shards.values())} shards")
 
 
 if __name__ == "__main__":
