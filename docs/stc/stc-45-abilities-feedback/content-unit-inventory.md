@@ -1,0 +1,103 @@
+---
+canonical: true
+owner: operator
+bundle_id: STC-45
+slug: abilities-feedback
+canonical_branch: tranche-45
+target_version: 0.45.0
+artifact_type: content-unit-inventory
+date: 2026-12-03
+status: planning — baselines measured or quoted 2026-12-03 on `dbf1b52b66`; Epic 0 re-measures each one
+---
+
+# STC-45 Content-Unit Inventory
+
+This file says what STC-45 counts, and the baseline of each count. A count without its command is not in this
+file, or it is marked **estimate**. Every count is taken with `awk` or Python (never `grep -o`). A count that
+moves a baseline is confirmed by a second implementation in the card that uses it.
+
+## §1 The choice site (E2.1 – E2.4)
+
+**Definition.** One place where a class gives the player a choice at a level, as listed by the class-feature
+census (`src/rules_core/ability_budget.rs:2608-2973`, fixture `tests/fixtures/abilities/choice-sites.json`).
+
+| Unit kind | Baseline | Command |
+|---|---|---|
+| Sites the converted data cannot reach (`PI redaction:` 35, `converter:` 7) | 42 — **quoted** from SD-43 E3.30, 2026-11-28; not re-run | `cargo test --locked -j 8 --lib ability_budget_class_features_census_every_class_granted_choice_site -- --ignored --nocapture 2>&1 \| awk '/unreachable/' \| awk -F'cause: ' '{split($2,a,":"); c[a[1]]++} END{for(k in c) print c[k], k}'` (E0.10 fixes the exact awk to the output's real shape) |
+| Sites behind an engine gate | 6 — quoted, same source | the same |
+
+## §2 The counted thing a character has (E2.5 – E2.8)
+
+| Unit kind | Baseline | Command |
+|---|---|---|
+| Override flags | 10 | `awk '/pub enum OverrideFlag/,/^}/' apps/desktop/src-tauri/src/character_ledger.rs \| grep -c ','` |
+| Count switches to remove | 2 | `git grep -c 'IgnoreFeatBudget\|IgnoreAbilityBudget' -- apps/desktop/src-tauri/src/character_ledger.rs` |
+| Custom grant target kinds | 3 | read at `apps/desktop/src-tauri/src/character_custom.rs:302-310` |
+| Counts to police (feats, pool picks, spells known, skill points; not a spellbook) | 4 | `technical-design.md §2.1` |
+| Classes with a spells-known rule | not measured | `grep -rn "unmet_.*_known_spell_conditions\b" src/rules_core/pilot_compute \| grep "fn " \| awk 'END{print NR}'` |
+
+## §3 The test character and the difference (E1, E4.13)
+
+**Definition.** A test character is one folder of `tests/fixtures/pcg_characters/` with a `.pcg`, a value
+export and a PDF. A difference is one (character, value) pair where PCGen's export and our sheet do not agree
+and no `ruled` entry covers it.
+
+| Unit kind | Baseline | Command |
+|---|---|---|
+| Committed test characters | 0 | `ls tests/fixtures/pcg_characters/*/*.pcg 2>/dev/null \| awk 'END{print NR}'` |
+| Pathfinder 1e classes we hold (one build each) | not measured | E1.3: `ls data/sheet_rules/*/class/ \| awk '/\.json$/' \| sort -u \| awk 'END{print NR}'` (E1.3 confirms the folder name and removes prestige and NPC classes by a named rule) |
+| Differences | not measured; Aonghus alone: 28 explained rows + 7 seen defects | E1.7: the row count of `artifacts/epic_1/difference-table.tsv` |
+| Local sample files (never committed) | 2 + 36 | `ls ~/workspace/outbox/codex/samples/*.pcg \| wc -l`; `find ~/workspace/outbox/codex/samples/github -name '*.pcg' \| awk 'END{print NR}'` |
+| Body slots each character fills | 16 | `awk '/pub enum BodySlot/,/^}/' src/rules_core/body_slots.rs \| awk '/^    [A-Z][A-Za-z]*,/' \| awk 'END{print NR}'` (not run today; the 16 names are in `intake.md` 5e) |
+
+## §4 The book (E0.5, E4.10, E4.11)
+
+**Definition.** One PCGen folder with a `.pcc` under `$PCGEN_CORPUS_ROOT/pathfinder/`, mapped to at most one of
+our folders by `scripts/supersession_register_gate.py` `BOOK_DIRS`.
+
+| Unit kind | Baseline | Command |
+|---|---|---|
+| Our book folders | 37 | `ls -d data/sheet_rules/*/ \| grep -v '/_' \| awk 'END{print NR}'` |
+| PCGen Paizo folders we lack, by folder name | 263 — **estimate** (name match, not the mapping table) | `intake.md` item 7; replaced by E0.5 |
+| Their share of PCGen's Paizo data lines | 36,948 of 130,493 (≈ 28%) — **estimate**, same method | the same |
+| Books STC-45 brings in | 2 + what E1.4 names | `awk -F'\t' '$NF=="needed-by-test-set"' artifacts/epic_0/book-census.tsv \| awk 'END{print NR}'` (*new*) |
+| Places a new book changes | about 20, not proven complete | `technical-design.md §4.3`; E4.10's checker |
+
+## §5 Spell lists, class mixes, lines, names (E0.6 – E0.9)
+
+| Unit kind | Baseline | Command |
+|---|---|---|
+| Hard-coded class spell lists | 12 | `grep -n '_SPELL_LIST:' src/rules_core/rules_catalog/*/*_spell_list.rs \| awk 'END{print NR}'` |
+| (class, spell) pairs PCGen has and we lack | not measured; at least 6 (Olaf) | E0.6 |
+| (class, level) pairs a mix rejects | not measured | E0.7 |
+| `.pcg` line kinds sent to Custom wrongly | not measured; at least 4 | E0.8 |
+| Equipment rows with a wrong name | not measured; at least 2 kinds | E0.9 list (a) |
+| `.pcg` items not matched | not measured; at least 3 | E0.9 list (b) |
+
+## §6 The text field (E5)
+
+| Unit kind | Baseline | Command |
+|---|---|---|
+| Users of the CodeMirror editor | 4 | `grep -rIl MarkdownEditor apps/desktop/src \| grep -v 'test\|editor/' \| awk 'END{print NR}'` |
+| Non-test files with a plain `<textarea` | 7 (6 change; `App.tsx` stays) | `grep -rIl '<textarea' apps/desktop/src --include=*.tsx \| grep -v '\.test\.' \| awk 'END{print NR}'` |
+| Files that import CodeMirror, Lezer or `marked` | 10 | `grep -rlE "from ['\"](@codemirror\|@lezer\|marked)" apps/desktop/src \| awk 'END{print NR}'` |
+
+## §7 The choice in the other two games (E6)
+
+Not measured. E6.1 and E6.6 write the censuses; their verdict counts become this section's rows.
+
+## §7a Spells (E8)
+
+| Unit kind | Baseline | Command |
+|---|---|---|
+| Spellcasting classes by kind | not measured | E8.1 |
+| Spell records without component codes | not measured | E8.1 |
+| Equipment records that give a spell | not measured | E8.1 |
+
+## §8 Whole-repo figures
+
+| Unit kind | Baseline | Command |
+|---|---|---|
+| UI smoke rows | 238 | `python3 -c "import json;print(len(json.load(open('apps/desktop/scripts/ui-smoke/spec.json'))['rows']))"` |
+| The six baseline values | stale | `bash scripts/verify.sh --show-actuals` (E0.4) |
+| Cards | 85 | `awk -F'\|' '$2 ~ /^ (C\|E)[0-9]/' kanban.md \| awk 'END{print NR}'` |

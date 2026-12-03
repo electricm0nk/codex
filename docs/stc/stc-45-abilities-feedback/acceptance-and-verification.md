@@ -1,0 +1,166 @@
+---
+canonical: true
+owner: operator
+bundle_id: STC-45
+slug: abilities-feedback
+canonical_branch: tranche-45
+artifact_type: acceptance-and-verification
+date: 2026-12-03
+status: planning
+---
+
+# STC-45 Acceptance and Verification
+
+Each gate lists the command that proves it. Commands run from the repo root of the card's tree. A count is taken
+with `awk` or Python, never `grep -o`. A script or test marked *new* does not exist until its card builds it;
+until then the gate cannot pass, which is the intended RED. Each card's own acceptance is in `epic-breakdown.md`;
+this file holds the gate of each epic and the trace from intake to card.
+
+`PKG=docs/stc/stc-45-abilities-feedback`
+`CENSUS='cargo test --locked -j 8 --lib ability_budget_class_features_census_every_class_granted_choice_site -- --ignored --nocapture'`
+
+## G-W Every code-bearing card
+
+- TDD: the receipt quotes the failing line before the change and the `N passed` line after.
+- The identifier audit and the four-check wired-integration audit on added lines (`workflow-instruction.md §6`
+  step 5): `OK_NO_BUNDLE_TAGS`, `OK_NO_TOKENS`, `OK_NO_NOOP_HANDLERS`, `OK_NO_MOCK_LEAKS`, `OK_NO_WOULD_STRINGS`.
+- A test filter that matches 0 tests is a fail.
+- The receipt has the rows `closure check`, `RED`, `Does not cover`.
+- `python3 scripts/package_name_guard.py --baseline scripts/package_name_guard_baseline.json` exits 0.
+- `python3 scripts/test_inventory.py check` exits 0.
+
+## G-W5 Every card that adds or changes a record under `data/` (the 5th audit)
+
+Every changed value that matches a term of `src/rules_core/pi_screening.rs` `PI_BLACKLIST_TERMS` has
+`license: "PI"` or `"PI-REDACTED"` and `pi_marker: "redacted"`. Proof:
+`cargo run --locked -p codex-ingest --bin declared_pi_shipping_audit` and
+`bash scripts/verify.sh --only pi-sweep --only declared-pi-audit` exit 0, and the receipt pastes both tails.
+Drizzt's starter seed is the one named exception (`decisions.md §10`).
+
+## G-C Package and chores
+
+| Card | Command | Expected |
+|---|---|---|
+| C0 | `git ls-remote --heads origin tranche-45 \| awk 'END{print NR}'` | 1 |
+| C0 | the placeholder gate, `workflow-instruction.md §9` | every match is class (a) or (b) |
+| C0 | `python3 -I $PKG/artifacts/cycle_0/gen_workflow.py` | `85 cards` (or the board's count after a discovery) |
+| C1 | `node -p "require('./apps/desktop/package.json').version"` | `0.45.0` |
+| C1 | `python3 tools/release/resolve_release_notes.py --repo-root .` | `$PKG/release-notes.md` |
+
+## G-E0 Instruments and censuses (DoD row 15)
+
+| Card | Command | Expected |
+|---|---|---|
+| E0.1 | `python3 -m pytest scripts/tests/test_wait_for.py -q` (*new*) | passes |
+| E0.2 | `python3 -m pytest scripts/tests/test_test_timing.py -q` | passes, with the busy test |
+| E0.3 | `awk '/agent\(/ && !/model:/' $PKG/artifacts/cycle_0/workflow.js` | prints nothing |
+| E0.4 | `bash scripts/verify.sh --show-actuals` | no differing line for the six names |
+| E0.5 | `python3 scripts/book_census.py --check` (*new*) | exit 0 |
+| E0.6 – E0.9 | `test -s $PKG/artifacts/epic_0/<file>.tsv` for the four census files, and each census's `--check` | exit 0 |
+| E0.10 | `$CENSUS` | `1 passed`; the counts by cause are in `content-unit-inventory.md §1` |
+| E0.P | `test -s $PKG/artifacts/epic_0/run-plan.md` | four projections |
+
+## G-E1 The test set and the comparison
+
+| Check | Command | Expected |
+|---|---|---|
+| One build per class | `python3 scripts/oracle_harness/check_builds.py` (*new*) | exit 0 |
+| A file per build | `ls tests/fixtures/pcg_characters/*/*.pcg \| awk 'END{print NR}'` | the row count of `builds.tsv` |
+| An export and a PDF per file | `for d in tests/fixtures/pcg_characters/*/; do ls "$d"*.values.txt "$d"*.pdf >/dev/null \|\| echo "$d"; done` | prints nothing |
+| The comparison runs | `cargo test --locked -p codex-ingest --test pcg_import_parity`; `cd apps/desktop/src-tauri && cargo test --locked pcg_import_parity_desktop` | pass at the committed count |
+| It can fail | the injected-difference test of E1.2 | fails and names the value |
+| No `fixable` | `awk -F'\t' '$5=="fixable"' <the ledger files> \| awk 'END{print NR}'` | 0 |
+| The table is whole | row count of `$PKG/artifacts/epic_1/difference-table.tsv` | equals the printed difference count |
+| No sample in the repo | `git ls-files \| awk '/outbox\|samples\/github/' \| awk 'END{print NR}'` | 0 |
+
+## G-E2 Counts, adds and picks (DoD rows 1 – 4)
+
+| Check | Command | Expected |
+|---|---|---|
+| No unreachable site | `$CENSUS 2>&1 \| awk '/unreachable/' \| awk 'END{print NR}'` | 0 |
+| The cards table is gone | `git grep -n UNREACHABLE_CARDS -- src \| awk 'END{print NR}'` | 0 |
+| The switches are gone | `git grep -n -i 'ignoreFeatBudget\|ignoreAbilityBudget' -- apps src crates \| awk 'END{print NR}'` | only the lines of the old-file reader, listed in E2.8's receipt |
+| Old files load | E2.8's old-file test | passes |
+| Each count is refused in the backend | the tests of E2.5, E2.6 | pass |
+| The note prints | the `print_pf_blocks` test of E2.7 | passes for six targets |
+| A pick twice | the tests of E2.9, E2.10; the UI smoke row | pass |
+
+## G-E3 Gear and weapons (DoD rows 5, 6)
+
+The tests of E3.1 to E3.8. UI smoke rows: the Discard question; the three attacks and band 2 of the rifle.
+The lead reads the printed weapon block of the Swashbuckler/Gunslinger build and quotes it in E3.MC's receipt.
+
+## G-E4 The import (DoD rows 7 – 12)
+
+| Check | Command | Expected |
+|---|---|---|
+| Differences | `cat tests/fixtures/pcg_characters/difference-count.txt` | `0` |
+| Committed set imports clean | the import test over the set prints the count of "Import Errors" lines | 0 |
+| Local samples | `CODEX_SAMPLE_DIR=$HOME/workspace/outbox/codex/samples` + E1.6's test | 38 files saved; each error line maps to a `complete` card or an STC-46 book, by a table in E4.MC's receipt |
+| Class lists | E0.6's census `--check` | 0 `absent` rows for books we hold |
+| Class mixes | E0.7's census | 0 rejections |
+| Fields | E0.8's census `--check` | 0 `custom-wrong` rows |
+| Names and matching | E0.9's census `--check` | 0 rows in list (a); 0 `in our data, not matched` rows in list (b) |
+| The two books | `python3 scripts/book_onboarding_check.py adventurers_armory_2 melee_tactics_toolbox` (*new*; the folder names are E4.11's) | exit 0 |
+| Drizzt | the starter-seed test; `list_starter_seed_errors` returns none | passes |
+| The report | E4.5's tests | pass |
+
+## G-E5 One editor (DoD row 13)
+
+| Check | Command | Expected |
+|---|---|---|
+| No CodeMirror | `grep -rlE "from ['\"](@codemirror\|@lezer\|marked)" apps/desktop/src \| awk 'END{print NR}'` | 0 |
+| Out of the package file | `awk '/@codemirror\|@lezer\|"marked"/' apps/desktop/package.json \| awk 'END{print NR}'` | 0 |
+| Plain text boxes | `grep -rIl '<textarea' apps/desktop/src --include=*.tsx \| grep -v '\.test\.'` | `App.tsx` only |
+| Frontend | `cd apps/desktop && npm run typecheck && npm test` | pass |
+| Print | E5.6's print test | passes |
+
+## G-E6 Starfinder and Cyberpunk RED (DoD row 14)
+
+Both census tests print 0 gap rows and exit 0. UI smoke rows: open the Starfinder Abilities tab and pick; raise a
+Cyberpunk RED Rank that gives a choice.
+
+## G-E8 Spells (DoD rows 17, 18)
+
+| Check | Command | Expected |
+|---|---|---|
+| The census | E8.1's test | 0 gap rows |
+| Filters | `spellDialogModel.test.ts`; the UI smoke row | pass |
+| Sections and codes | `spellsTabModel.test.ts`; the UI smoke row | pass |
+| A spellbook has no cap; spells known do | the wizard and sorcerer tests of E2.6 and E8.4 | pass |
+| Item spells | E8.5's test | passes |
+| The printed page | the three `print_pf_blocks` tests; the lead's reading of three printed pages | pass; quoted |
+
+## G-CL Closure (DoD row 16)
+
+| Check | Command | Expected |
+|---|---|---|
+| Every card complete | `awk -F'\|' '$2 ~ /^ (C\|E)[0-9]/ && $5 !~ /^ complete *$/' $PKG/kanban.md \| awk 'END{print NR}'` | 0 before E7.1 other than the E7 rows |
+| Card count | `awk -F'\|' '$2 ~ /^ (C\|E)[0-9]/' $PKG/kanban.md \| awk 'END{print NR}'` | 85 + the discovered cards, each named in `epic-breakdown.md §0` |
+| The widest verify | `bash scripts/verify.sh --release` | green; every `test result: FAILED` attributed by name |
+| UI smoke | `cd apps/desktop && node scripts/ui-smoke/run.mjs` for the rows this package adds | pass |
+| Doc links | `python3 scripts/check_doc_links.py` | exit 0 |
+| Clean tree | `git status --porcelain \| awk 'END{print NR}'` | 0 |
+
+## Traceability
+
+| Intake item | DoD rows | Cards |
+|---|---|---|
+| 1 Unreachable sites | 1 | E0.10, E2.1 – E2.4 |
+| 2a Counts and adds | 2, 3 | E2.5 – E2.8 |
+| 2b Replace-a-pick | — (ruled out) | `forward-scope-register.md` P-5 |
+| 2c Starfinder, Cyberpunk RED | 14 | E6.1 – E6.9 |
+| 2d Repeatable picks | 4 | E2.9, E2.10 |
+| 2e Layout polish | — (parked) | P-1, P-2 |
+| 2f, 2g Containers | 5 | E3.1, E3.2 |
+| 3 Process changes | 15 | E0.1 – E0.4 |
+| 4 Editor | 13 | E5.1 – E5.6 |
+| 5a – 5c Import never fails; report | 8, 9 | E4.1 – E4.5 |
+| 5d, 5e Test set | 7, 8 | E1.3, E1.4, E1.6 |
+| 5f Drizzt | 12 | E1.5, E4.12 |
+| 6a – 6c Agreement with PCGen | 7 | E1.1, E1.2, E1.7, E4.13 |
+| 6d Weapons | 6 | E3.3 – E3.8 |
+| 7a Fields | 10 | E0.8, E4.6 |
+| 7b Items | 7, 11 | E0.9, E4.7 – E4.9 |
+| 7c Censuses; the two books | 11 | E0.5, E4.10, E4.11 |
+| 8 Spells | 2, 17, 18 | E2.6, E8.1 – E8.6 |

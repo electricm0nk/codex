@@ -1,0 +1,229 @@
+---
+canonical: true
+owner: operator
+bundle_id: STC-45
+slug: abilities-feedback
+canonical_branch: tranche-45
+artifact_type: decisions
+date: 2026-12-03
+status: planning — §1 to §11 are operator rulings (quoted); §12 holds the author's defaults; §14 corrects the intake
+---
+
+# STC-45 Decisions
+
+A ruling is quoted in the operator's own words. A default is the author's choice and the operator may overrule
+it. `intake.md` holds the full conversation; this file holds what binds a card.
+
+## §1 — Both groups of unreachable choice sites are in scope (OPERATOR, 2026-12-03)
+
+The 42 sites the converted data cannot reach and the 6 sites behind a gate no character can meet. The operator
+reviewed both ("i understand 1b … sounds good"). Cards: E2.1 to E2.4.
+
+## §2 — No retraining, no replace-a-pick (OPERATOR, 2026-12-03)
+
+> "Let's just police the number of things a character can have instead of trying to manage retraining. Be it
+> feats or skill points or spells. you get to X at your current level, just don't let them exceed the maximum
+> unless we have the corresponding override enabled. If they want to remove one and add something else back -
+> fine."
+
+> "def-2: 1. same as def-1. player manual process"
+
+The app counts at the current level. A player who retrains removes one thing and adds another by hand. Neither
+action is built. Cards: E2.6 (the counts that are not yet policed in the backend).
+
+## §3 — The override is an add on the Custom tab, with a note (OPERATOR, 2026-12-03)
+
+> "let's just do the add instead of ignore. The ignores that we want are about prerequisites and qualificatiosn.
+> And you should be able to add multiple add's. Let's include with all of those a note field that shows up in
+> the math sheet. So you can give yourself, for example, +1 feat. note: gm granted after defeating the big bad
+> guy."
+
+- `IgnoreFeatBudget` and `IgnoreAbilityBudget` are removed (E2.8).
+- The prerequisite and qualification switches stay: `FeatsWithoutPrerequisites`,
+  `AbilitiesWithoutPrerequisites`, `WeaponsWithoutProficiency`, `ArmorWithoutProficiency`,
+  `SpellsOutsideClassList`, `IgnoreAlignmentRestrictions`.
+- `SpellsOutsideClassList` admits a spell that is not on the class list. It does not admit a spell above the
+  count (E2.6; today it does, `apps/desktop/src-tauri/src/pf1_adapter.rs:1508-1510`).
+- Many adds are allowed. Each has an amount and a note. The note prints on the math sheet (E2.7).
+
+## §4 — Starfinder gets the tab; Cyberpunk RED gets an investigation; the lead proves both (OPERATOR, 2026-12-03)
+
+> "get it setup for starfinder. do investigation for something similar missing in cyberpunk and address if you
+> find something. I probably won't do detailed cyberpunk testing until we are much closer to workable in
+> pathfinder. same for starfinder - I'll be relying on you to connect the dots using our lessons learned."
+
+Each gap the census finds is a card (E6). Proof is a census that exits non-zero while a gap prints, engine tests,
+and UI smoke rows. No card waits on the operator's hands.
+
+## §5 — A pick can be taken more than once (OPERATOR, 2026-12-03)
+
+> "some things you can pick twice and this should be accounted for. Ie: favor class bonus, or extra panache
+> points, etc"
+
+PCGen marks these `MULT:YES`, and `STACK` says whether the effect adds. Cards: E2.9, E2.10.
+
+## §6 — Containers (OPERATOR, 2026-12-03)
+
+- Drop keeps the contents inside the container.
+- Discard of a filled container: *"prompt the user with an 'Empty first Y/N?' dialogue"*. Yes: the contents go to
+  Carried, then the container is discarded. No: the container and its contents are discarded.
+- An emptied container: *"merge back"* into its stack.
+
+Cards: E3.1, E3.2.
+
+## §7 — The seven process changes are all kept (OPERATOR, 2026-12-03: "1")
+
+The five changes of `../../retro/test-and-package-hygiene-retrospective.md §6`, the two of its §8 (sample timing;
+the wait helper), and the six stale baseline values. Cards: E0.1 to E0.4; rules in `workflow-instruction.md §12.2`.
+
+## §8 — MDXEditor everywhere (OPERATOR, 2026-12-03)
+
+> "I want to bring in mdxeditor so that users can make use of a wysiwyg experience to update/create/edit the
+> markdown that lives under the hood."
+
+> "everywhere you put codemirror, let's replace with mdxeditor. replace all."
+
+One editor. The stored value stays Markdown text. The campaign tabs keep wikilinks, image drop, autosave, the
+read-only size limit and the byte round trip.
+
+**The field list (E5.3, E5.4):**
+
+| Field | File |
+|---|---|
+| Adventure log, party resources, wiki pages, map notes | `apps/desktop/src/campaign/tabs/{AdventureLogTab,PartyResourcesTab,WikiTab,MapsTab}.tsx` |
+| Biography, Notes | `apps/desktop/src/characterHub/CharacterSheet.tsx` (`FreeTextTab`) |
+| Campaign description | `apps/desktop/src/campaign/{CreateCampaignScreen,EditCampaignScreen}.tsx` |
+| Custom record description; rest text | `apps/desktop/src/characterHub/CustomDialog.tsx` |
+| Item description | `CreateItemDialog.tsx` |
+| DM toolkit notes | `DmToolkitScreen.tsx` |
+
+Not in the list: the bug report form in `App.tsx` (D-8). The printed sheet renders the Markdown (E5.6).
+
+## §9 — The import (OPERATOR, 2026-12-03)
+
+> "these errors need to be far and few between. We need to be able to deal with it. Let's add something to notes
+> that says "Import Errors" the clearly lists what failed to import - AND create an issue automatically in
+> github after prompting the user to approve reporting the import issue."
+
+> "we have already made a reporting tool that uses the codex-web site as a proxy for doing reports without a
+> github account - use that."
+
+> "there is no such thing as an unsupported mix. 3. - not in the repo."
+
+- An import does not fail for a file PCGen loads (E4.4; how: D-1).
+- The notes get an "Import Errors" section (E4.4).
+- The report goes through `send_report` after the user approves it (E4.5).
+- Every class mix computes (E4.2).
+- The operator's sample files stay out of the repo (E1.6 reads them through an environment variable).
+
+## §10 — Our own test set, and Drizzt (OPERATOR, 2026-12-03)
+
+> "let's build our own set. one for each character class. randomize the level between level 1 and level 20.
+> include at last a half a dozen multi-class characters. Try to find on the internet some common buildouts for
+> each of these classes that use real equipment. … We need to employ specialized armors, armor, and equipment -
+> especially making use of slots on every single test character"
+
+> "I also want Drizzt Do'Urden. Let's make that in pcgen, do the import, and leave that as a starter character
+> going forward."
+
+> "people have been posting builds of Drizzt for 20 years. I'm not worried about including him as content in our
+> app. Let's bend the rules on this one. I especially want to pursue this because there will certainly be some
+> things that we need to employ customized rules and overrides in order to get correct."
+
+> "we better have the drow race because one of my testers is playing a drow."
+
+- Drizzt is **one named exception** to the Product Identity rule, by this ruling. E4.12 writes it in
+  `../../governance/ogl-pi-blacklist.md`. It is not a precedent for a second name. No book or novel text is copied.
+- The set has a drow character. The fetched files (no licence) are never committed.
+
+## §11 — The sheet agrees with PCGen; weapons show their numbers; the books (OPERATOR, 2026-12-03)
+
+> "build a pdf that shows all the completed values and compare the finished result on the pdf versus the
+> resultant import. Do this with all the test characters that we generate."
+
+> "i don't want this to get lost in the shuffle with weapons - it isn't showing the to-hit bonus. nor do i see
+> range bands - ie: rifle has a to-hit of X at range 1, Y at range band 2, Z at range band 3."
+
+> "Notes was printed in custom. Bio was printed in custom. Language was printed in custom."
+
+> "We should already have all of them in, anything missing is a huge bug"
+
+- Every value the sheet prints is compared with PCGen for every committed character; the difference count goes
+  to 0 (E1.2, E4.13).
+- The Weapons tab and the printed sheet show the total to-hit, each iterative attack and the range bands (E3).
+- The split (operator, "1"): STC-45 brings in Adventurer's Armory 2, Melee Tactics Toolbox and any book a test
+  character needs, and runs the censuses. Every other Paizo Pathfinder 1e book and every other publisher is
+  STC-46 (`../stc-46-intake.md` items 3 and 4). Pathfinder 1e only.
+
+## §11a — Spells: two kinds of caster (OPERATOR, 2026-12-03)
+
+The full ruling is quoted in `intake.md` item 8. In short:
+
+- **A spellbook is not capped.** *"The wizard may also add spells from another spellbook, including spells the
+  wizard is not qualified to cast yet."* This overrules the earlier plan to refuse a spell above the spellbook
+  size.
+- **Spells known are capped**, with a Custom tab add for special cases. *"Unlike wizard types, we need to cap
+  what they are able to learn at each level and include a custom override for special situations."*
+- **No screen for the day's spells.** *"there is no need to provide an interface for selecting each days spells
+  in the ui."* The printed page has the number per level and tick boxes.
+- The add-spell window filters by level, school and domain. The Spells tab has one section per spell level.
+  Each spell shows its component codes: *"the user might have their hands tied or be gagged"*.
+- A spell an item gives is listed in an Items section of the Spells tab and printed on the spell page with tick
+  boxes for its uses per day.
+
+Cards: E2.6 (the cap and the add), E8.1 – E8.6.
+
+## §12 — Defaults, each with what settles it
+
+| ID | Default | The alternative not taken | Settled by |
+|---|---|---|---|
+| D-1 | The import leaves out the element the engine refuses, lists it, and tries again | Save a character that does not compute. Not taken: `load_saved_character_and_weapon_copies_at_root`, `recompute_character_at_root` and `mutate_saved_character_gated_at_root` assume every saved character computes | the operator, at any time before E4.4 |
+| D-2 | A saved character with a removed switch on loads; its picks stay; the sheet shows it over the maximum | Add the missing amount as a grant on load. Not taken: it writes a note the player did not write | the operator, before E2.8 |
+| D-3 | `IgnoreSlotLimits` and `IgnoreEncumbrance` stay | Turn them into adds | the operator, before E2.8 |
+| D-4 | The test reads PCGen's text export; a PDF is kept beside it | Read numbers out of the PDF. Not taken: a PDF read can be wrong in silence | E1.1's receipt |
+| D-5 | Each `codex-rule` row is put to the operator once at E1.7; until the reply it counts as a difference | Keep them as passes | the operator's reply |
+| D-6 | The report holds error lines and versions only; the user sees the exact text; one report per import; cut with "and N more" under 8 KB | Send the file. Not taken: it holds the player's own text | the operator, before E4.5 |
+| D-7 | Drizzt: the 3rd edition printing, converted to Pathfinder 1e by the nearest class and feat of the same name | A fan Pathfinder build | the operator, before E1.5 |
+| D-8 | The bug report form keeps plain text boxes | The editor there too | the operator, before E5.4 |
+| D-9 | AA2's record under a third-party copyright line is left out and named in the book's licence file | Bring it in | the operator, before E4.11 |
+| D-10 | The Starfinder count override is an add of the Pathfinder shape | A switch | the operator, before E6.4 |
+| D-11 | Cyberpunk RED Lifepath and STATs are creation facts, not gaps | Make them editable | the operator, before E6.6 |
+| D-12 | No planned operator stop | A stop after Run A | the 7-day rule and the 1.5 rule (`workflow-instruction.md §12.2`) |
+| D-13 | Discard's question has a Cancel | Yes and No only | the operator, before E3.1 |
+| D-14 | Only an identical container joins a stack (same record, same name, same state) | Join by record only | the operator, before E3.2 |
+| D-15 | Levels come from a seeded generator, and the seed is in `builds.tsv` | A new roll per run. Not taken: a test must repeat | E1.3's receipt |
+| D-17 | "without a need to show divinity" = the Spells tab does not group or label spells as arcane or divine | A divine/arcane split | the operator, before E8.3 |
+| D-18 | A prepared caster with no spellbook (Cleric, Druid) is shown as the Wizard kind without a spellbook: per-day numbers and tick boxes, no cap | Cap them | the operator, before E8.4 |
+| D-19 | Tick boxes: one box per spell per day at each level, printed in a row beside the level | A box beside each spell | the operator, at the first printed page |
+| D-16 | Iterative attacks print the rule (base attack bonus steps). Haste, two-weapon and natural attacks are built only if the difference table names them | Build all | E1.7's table |
+
+## §13 — Standing rules that bind this package
+
+- The corpus is never regenerated; `data/` is edited in place by a script from a committed map file (STC-44 D-15, D-22).
+- No new file, test, function, string or data value names a package or reads a path under `docs/stc/` (`scripts/package_name_guard.py`).
+- The PCGen oracle is read only through `$PCGEN_REPO_DIR` and `$PCGEN_CORPUS_ROOT`.
+- PCGen code and data are never in a live path of the app.
+- Every number the player reads is an engine explanation row; the frontend does not re-derive a rules number.
+- Print the rule; do not simulate play.
+- The lead merges `tranche-45 → develop`; the operator gates `develop → test` and `test → main`.
+
+## §14 — Corrections to the intake, from the reference pass (LEAD, 2026-12-03)
+
+Four read-only agents checked the intake against the code at `dbf1b52b66`. Nothing was run. `intake.md` is
+corrected in the same commit as this file.
+
+| Intake said | What the code shows | Where |
+|---|---|---|
+| The census test checks the SD-43 kanban rows | That check was removed (commit `c5b690718e`). Only the three strings of `UNREACHABLE_CARDS` name cards | `src/rules_core/ability_budget.rs:2596-2600` |
+| Olaf's 9 worn items are their own defect | The message shows only together with another refusal (here the Skald spells). Not confirmed by a run; E4.3 proves it | `apps/desktop/src-tauri/src/pf1_adapter.rs:813-821` |
+| The six Skald spells are in our per-book spell lists, so the fix is a lookup | Those rows carry no class. They cannot say the Bard gets the spell. The class lists must be built (E0.6, E4.1) | `data/rules_tables/*/spell_list/SPELL_LIST.json` |
+| The Darkwood Buckler is an import name problem | Our record's `name` is "Light Wooden Shield (Base)". It is a wrong data row (E4.7) | `data/rules_tables/crb` arms and armour table |
+| Potions lose their name in the import | Our record's `name` is "Potion" (E4.7) | the magic items table |
+| The ioun stones are in our data and not matched | The Pink Rhomboid should match by reading. The Mulberry Pentacle is not in our data at all | `grep -rli mulberry data/sheet_rules` prints nothing |
+| Weapons need their numbers shown | The total to-hit is computed and printed, and not on the tab. Iterative attacks do not exist. Dexterity to damage does not exist. Keen is not found | `apps/desktop/src/characterHub/weaponsTabModel.ts:40-75`; `src/rules_core/pilot_compute/damage_total.rs:417` |
+| The importer is `pcgen_import/` | It is `crates/codex-ingest/src/pcg_import/` | — |
+| 38 book folders | 37; the 38th entry is the marker file `GENERATED` | `ls -d data/sheet_rules/*/ \| grep -v '/_' \| awk 'END{print NR}'` |
+| Two books come in by running the ingest | The pipeline's population is the frozen `docs/work-inventory.json`; its producer is deleted; Player Companion has no licence row (E4.10) | `docs/work-inventory.FROZEN.md`; `docs/governance/license-matrix.md` |
+| Removing the two switches is a deletion | A saved `ledger.json` holds the flag by name and would stop loading (E2.8) | `apps/desktop/src-tauri/src/character_ledger.rs:114`, `:152-153` |
+| Intake 2a: police the spellbook size | Overruled by the operator the same day: a spellbook has no cap (§11a). `book_limit` stays a display number at most | `apps/desktop/src-tauri/src/character_ledger.rs:296-297` |
+| The grant's reason prints | It prints in the Custom block, not on the math sheet (E2.7) | `apps/desktop/src-tauri/src/print/blocks/extras.rs:32`; `math.rs:11-31` |

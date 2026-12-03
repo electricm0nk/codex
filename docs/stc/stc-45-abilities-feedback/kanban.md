@@ -1,0 +1,114 @@
+---
+canonical: true
+bundle_id: STC-45
+slug: abilities-feedback
+canonical_branch: tranche-45
+target_version: 0.45.0
+date: 2026-12-03
+board: local-file ./kanban.md
+status: planning — every card `todo` at authoring
+---
+
+# STC-45 Kanban
+
+One row per card of `epic-breakdown.md`. The dispatched agent that closes a card edits that card's row in its own
+closing commit; a row moves to `complete` only with its receipt path and commit SHA in the last column.
+
+**Status vocabulary:** `todo` · `in-progress` · `complete` · `partial` (blocks closure) · `blocked-escalated` (an
+operator ruling is needed; pauses the card and its dependants; blocks closure) · `declined` (premise refuted or a
+dependency is not complete; re-dispatched after the lead's correction).
+
+**Column order is load-bearing:** the closure scan reads ID as awk field `$2`, Tier as `$4`, Status as `$5`.
+**`Depends on` is load-bearing:** the script dispatches a card only when every dependency is `complete`.
+**Tier** is the `model` the script sets (`opus`, `sonnet`); `lead` is never dispatched as work.
+**Cargo:** `no`, `1` (one slot), or `all` (all three slots). **Gate:** the tokens the card holds, of `gate`
+(`scripts/verify.sh`, `scripts/verify-baselines.env`, `.github/workflows/**`), `hub` (`character_hub.rs`),
+`sheet` (`CharacterSheet.tsx`); `—` = none.
+
+| ID | Card | Tier | Status | Depends on | Lane | Cargo | Gate | Run | Receipt / SHA |
+|---|---|---|---|---|---|---|---|---|---|
+| C0 | Launch: pre-launch list, placeholder gate, the run script | lead | todo | — | main | no | — | A | |
+| C1 | Version 0.45.0, the release pointer, interim notes | sonnet | todo | C0 | main | no | — | A | |
+| E0.1 | The wait helper | sonnet | todo | C0 | main | no | — | A | |
+| E0.2 | The busy mark in timing | sonnet | todo | E0.1 | main | no | — | A | |
+| E0.3 | The run script reads the board; closure list first; receipt scope | opus | todo | E0.2 | main | no | — | A | |
+| E0.4 | The six stale baseline values | sonnet | todo | E0.3 | main | all | gate | A | |
+| E0.5 | The book census | opus | todo | C0 | import | no | — | A | |
+| E0.6 | The class spell list census | opus | todo | C0 | engine | no | — | A | |
+| E0.7 | The multiclass member census | opus | todo | E0.6 | engine | 1 | — | A | |
+| E0.8 | The `.pcg` line census | opus | todo | E0.5 | import | no | — | A | |
+| E0.9 | The equipment name census | opus | todo | E0.8 | import | no | — | A | |
+| E0.10 | Re-run the class-feature census; the table of counted things | opus | todo | E0.7 | engine | 1 | — | A | |
+| E0.P | The run plan | opus | todo | E0.4, E0.9, E0.10 | main | no | — | A | |
+| E0.MC | Merge check for Epic 0 | opus | todo | E0.P | main | all | — | A | |
+| E1.1 | PCGen exports every printed value; a PDF per character | opus | todo | C0 | tests | no | — | A | |
+| E1.2 | The comparison compares every value and only goes down | opus | todo | E1.1 | tests | 1 | — | A | |
+| E1.3 | The builds: one per class, real play, slots filled | opus | todo | E1.2 | tests | no | — | A | |
+| E1.4 | Make the characters in PCGen | opus | todo | E1.3 | tests | no | — | A | |
+| E1.5 | Drizzt Do'Urden in PCGen | opus | todo | E1.4 | tests | no | — | A | |
+| E1.6 | The local samples check | opus | todo | E1.5 | tests | 1 | — | A | |
+| E1.7 | The baseline difference table | opus | todo | E1.6, E0.9 | tests | 1 | — | A | |
+| E1.MC | Merge check for Epic 1; closes Run A | opus | todo | E1.7, E0.MC | tests | all | — | A | |
+| E2.1 | A redacted identifier keeps a neutral name | opus | todo | E1.MC | engine | 1 | — | B | |
+| E2.2 | The converter and the readers accept the neutral name | opus | todo | E2.1 | engine | 1 | — | B | |
+| E2.3 | The seven converter sites | opus | todo | E2.2 | engine | 1 | — | B | |
+| E2.4 | The six engine-gate sites | opus | todo | E2.3 | engine | 1 | — | B | |
+| E2.5 | Custom tab adds for feats and ability pools | opus | todo | E2.4 | engine | 1 | hub | B | |
+| E2.6 | Spells and skill points are policed in the backend | opus | todo | E2.5 | engine | 1 | hub | B | |
+| E2.7 | The note prints on the math sheet | opus | todo | E2.6 | engine | 1 | — | B | |
+| E2.8 | Remove the two count switches; old files load | opus | todo | E2.7 | engine | 1 | hub, sheet | B | |
+| E2.9 | A repeatable pick counts once per copy | opus | todo | E2.8 | engine | 1 | — | B | |
+| E2.10 | A repeatable pick shows its count | opus | todo | E2.9 | engine | 1 | — | B | |
+| E2.MC | Merge check for Epic 2 | opus | todo | E2.10 | engine | all | — | B | |
+| E3.1 | Drop keeps contents; Discard asks | opus | todo | E1.MC | gear | 1 | hub | B | |
+| E3.2 | An emptied container joins its stack | opus | todo | E3.1 | gear | 1 | hub | B | |
+| E3.3 | Iterative attacks | opus | todo | E3.2 | gear | 1 | — | B | |
+| E3.4 | The damage ability can change | opus | todo | E3.3 | gear | 1 | — | B | |
+| E3.5 | The critical range | opus | todo | E3.4 | gear | 1 | — | B | |
+| E3.6 | Range bands and firearm lines | opus | todo | E3.5 | gear | 1 | — | B | |
+| E3.7 | The Weapons tab shows them | opus | todo | E3.6 | gear | no | sheet | B | |
+| E3.8 | The printed sheet shows them | opus | todo | E3.7 | gear | 1 | — | B | |
+| E3.MC | Merge check for Epic 3 | opus | todo | E3.8 | gear | all | — | B | |
+| E4.1 | Class spell lists from every book | opus | todo | E2.MC, E3.MC | import | 1 | — | C | |
+| E4.2 | Every class mix | opus | todo | E4.1 | import | 1 | — | C | |
+| E4.3 | The worn-items refusal | opus | todo | E4.2 | import | 1 | — | C | |
+| E4.4 | The import leaves out what the engine refuses, and lists it | opus | todo | E4.3 | import | 1 | hub | C | |
+| E4.5 | The report prompt | opus | todo | E4.4 | import | 1 | — | C | |
+| E4.6 | Languages, biography and notes in their own fields | opus | todo | E4.5 | import | 1 | — | C | |
+| E4.7 | Wrong record names | opus | todo | E4.6 | import | 1 | — | C | |
+| E4.8 | Item matching | opus | todo | E4.7 | import | 1 | — | C | |
+| E4.9 | A player's own item keeps its numbers | opus | todo | E4.8 | import | 1 | — | C | |
+| E4.10 | The path for a new Pathfinder book | opus | todo | E4.9 | import | 1 | — | C | |
+| E4.11 | Adventurer's Armory 2 and Melee Tactics Toolbox | opus | todo | E4.10 | import | 1 | — | C | |
+| E4.12 | Drizzt is a starter character | opus | todo | E4.11 | import | 1 | hub | C | |
+| E4.13 | Clear the difference table | opus | todo | E4.12 | import | 1 | — | C | |
+| E4.MC | Merge check for Epic 4 | opus | todo | E4.13 | import | all | — | C | |
+| E5.1 | The editor and its round trip | opus | todo | E1.MC | editor | no | — | B | |
+| E5.2 | Wikilinks, image drop, autosave, the limit | opus | todo | E5.1 | editor | no | — | B | |
+| E5.3 | The campaign tabs use it | opus | todo | E5.2 | editor | no | — | B | |
+| E5.4 | The text boxes use it | opus | todo | E5.3 | editor | no | sheet | B | |
+| E5.5 | CodeMirror leaves | opus | todo | E5.4 | editor | no | — | B | |
+| E5.6 | The printed sheet renders Markdown | opus | todo | E5.5 | editor | 1 | — | B | |
+| E5.MC | Merge check for Epic 5 | opus | todo | E5.6 | editor | all | — | B | |
+| E6.1 | The Starfinder choice census | opus | todo | E2.MC | systems | 1 | — | C | |
+| E6.2 | The ability code takes a game system | opus | todo | E6.1 | systems | 1 | — | C | |
+| E6.3 | The Starfinder Abilities tab | opus | todo | E6.2 | systems | no | — | C | |
+| E6.4 | Starfinder picks can be made and changed, with gates and counts | opus | todo | E6.3 | systems | 1 | — | C | |
+| E6.5 | Starfinder skill ranks | opus | todo | E6.4 | systems | 1 | — | C | |
+| E6.6 | The Cyberpunk RED choice census | opus | todo | E6.5 | systems | 1 | — | C | |
+| E6.7 | Role sub-choices are loaded, printed and asked for | opus | todo | E6.6 | systems | 1 | — | C | |
+| E6.8 | Cyberware can be removed | opus | todo | E6.7 | systems | 1 | — | C | |
+| E6.9 | The deck and housing are saved | opus | todo | E6.8 | systems | 1 | — | C | |
+| E6.MC | Merge check for Epic 6 | opus | todo | E6.9 | systems | all | — | C | |
+| E8.1 | What the spell surfaces show today | opus | todo | E1.MC | spells | 1 | — | B | |
+| E8.2 | The add-spell window filters | opus | todo | E8.1 | spells | no | — | B | |
+| E8.3 | The Spells tab: a section per level, component codes | opus | todo | E8.2 | spells | no | sheet | B | |
+| E8.4 | Spellbook casters: per-day numbers, a spell not yet castable | opus | todo | E8.3, E2.6 | spells | 1 | — | B | |
+| E8.5 | Item spells | opus | todo | E8.4 | spells | 1 | — | B | |
+| E8.6 | The printed spell page | opus | todo | E8.5 | spells | 1 | — | B | |
+| E8.MC | Merge check for Epic 8 | opus | todo | E8.6 | spells | all | — | B | |
+| E7.1 | Final acceptance, retrospective, sweep | opus | todo | E4.MC, E5.MC, E6.MC, E8.MC | main | all | gate | D | |
+| E7.2 | Release notes and the pointer | opus | todo | E7.1 | main | no | — | D | |
+| E7.3 | Architecture docs | opus | todo | E7.2 | main | no | — | D | |
+| E7.4 | Graphify, last | opus | todo | E7.3 | main | no | — | D | |
+| E7.5 | The PR, the merge, the publish | opus | todo | E7.4 | main | no | — | D | |

@@ -347,3 +347,64 @@ Read from the Aonghus file's `EQUIPNAME:` lines and our data, 2026-12-03 at `acc
   - **In STC-45:** every item of this intake; the two books the testers' characters need (Adventurer's Armory 2, Melee Tactics Toolbox), plus any other book a test character of 5e or 5f needs; and **both censuses of 7c**, because the equipment census is what sizes the book work.
   - **In STC-46:** every other Paizo Pathfinder 1e book we lack. It is written into `docs/stc/stc-46-intake.md` as item 3. This is a planned split of a ruling made today, ruled by the operator before the scope is frozen; it is not a blocker pushed forward. The ruling "anything missing is a huge bug" stands and STC-46 carries it.
 - **Q-7.2: RULED 2026-12-03.** The operator: *"put the extra publishers in stc-46."* The Pathfinder 1e data of the publishers other than Paizo goes to STC-46 (`docs/stc/stc-46-intake.md` item 4). Not in STC-45.
+
+## 8. Spells: two kinds of caster, the printed spell page, filters, item spells (operator, 2026-12-03)
+
+The operator, in full:
+
+> "with regard to the overrides and spells. There are some problems. There are two types of casters in
+> pathfinder. You have your Wizard type, that uses a spellbook. And you have your Sorcerer type that knows the
+> spells. A wizard must choose exactly which spells to study from his/her spellbook each day. Every level the
+> wizard type get's additional spells to add to the spellbook. The wizard may also add spells from another
+> spellbook, including spells the wizard is not qualified to cast yet. In our spellbook for wizard, we should
+> stipulate how many spells of each level the user may cast each day. On the printout, just provide some tick
+> boxes that lets the user denote what they are using that day with a pencil, there is no need to provide an
+> interface for selecting each days spells in the ui. When adding a spell, we need to provide more filters - the
+> domain and the level to help narrow things down. Now with a sorcerer, those types know a spell and can cast
+> anything they know up to the limit per day. They may learn extra spells, although they can choose to forget
+> spells and learn different ones - we have already discussed this player managed mechanic. We need to provide a
+> space on the printout for that simply shows the number of spells of each level known each day and some boxes
+> to tick as they use them. Like with the wizard, we need to show schools of magic and levels as filters. Unlike
+> wizard types, we need to cap what they are able to learn at each level and include a custom override for
+> special situations. There are also situations where a magic item might let a person 'cast' a spell - maybe
+> flying boots as an example. We should print those rules on the spellbook page (and note the spell under and
+> items section in the ui and provide ticks for the number of times per day it may be used. the rest of the ui
+> needs to divide the level 0, 1, 2, etc into their own sections (without a need to show divinity) Spells also
+> needs to show the codes for how they are cast - pcgen shows a V for vocal as an example. This is necessary
+> because the user might have their hands tied or be gagged which prevents the spell from being cast."
+
+What this rules:
+
+- **8a. Spellbook casters (the Wizard kind).** The spellbook has **no cap**. It may hold a spell the character
+  cannot cast yet. The app states how many spells of each level the character may cast each day. The app has
+  **no screen for choosing the day's spells**; the printed page has tick boxes.
+- **8b. Casters who know spells (the Sorcerer kind).** The spells known at each level are **capped**. The
+  override is a Custom tab add, with a note (item 2a). The printed page shows the number per level and tick
+  boxes for use.
+- **8c. The add-spell window** filters by level and by school (and by domain where a class has domains).
+- **8d. Item spells.** A magic item that lets the wearer cast a spell: the Spells tab has an Items section with
+  the spell and its uses per day; the printed spell page prints the rule and tick boxes.
+- **8e. The Spells tab** has one section per spell level (0, 1, 2, …).
+- **8f. Component codes** (V, S, M, …) show for each spell on the tab and the printed page.
+
+**This corrects item 2a:** a wizard's spellbook is not a count to police. Only the Sorcerer kind is capped.
+
+What exists today (read 2026-12-03, not run): a Spells tab (`apps/desktop/src/characterHub/spellsTabModel.ts`,
+which holds `school`), a per-day model (`spellsPerDayModel.ts`), an add-spell window (`spellDialogModel.ts`), a
+printed spells block and a spellbook block with spell cards that already have a "Components" field
+(`apps/desktop/src-tauri/src/print/blocks/spells.rs:93`, `:194`, `:199`). What each shows against 8a – 8f is
+not yet measured; card E8.1 measures it.
+
+**Open (lead default until the operator says otherwise):** "without a need to show divinity" is read as: the
+tab does not group or label spells as arcane or divine. Classes that are neither kind (prepared divine casters
+such as the Cleric, who prepare from the whole class list) are treated as the Wizard kind for the printed page:
+per-day numbers and tick boxes, no cap, no spellbook.
+
+## 9. Corrections from the reference pass (lead, 2026-12-03)
+
+Four read-only agents checked items 1 to 7 against the code at `dbf1b52b66`. Twelve statements above are
+corrected. The table is `decisions.md §14`; where this file and that table differ, the table is right. The
+largest: iterative attacks and Dexterity to damage do not exist in the engine; the Darkwood Buckler and the
+potions are wrong rows in our data, not import errors; one ioun stone is truly absent; the per-book spell lists
+carry no class; the book pipeline cannot take a new book today; this file's "38 book folders" is 37.
+
