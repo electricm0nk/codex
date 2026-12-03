@@ -19,7 +19,7 @@ status: planning
 | P-2 | `tranche-45` is on origin | `git ls-remote --heads origin tranche-45 \| awk 'END{print NR}'` → 1 | 1 |
 | P-3 | The operator's samples are present, outside the repo | `ls "$HOME/workspace/outbox/codex/samples/"*.pcg \| awk 'END{print NR}'` ≥ 2 | 2 |
 | P-4 | The oracle is on its pin, and has PCGen's test characters | `bash scripts/fetch-pcgen-oracle.sh --check`; `eval "$(bash scripts/fetch-pcgen-oracle.sh --check --quiet)" && ls "$PCGEN_REPO_DIR/code/testsuite/PCGfiles" \| awk 'END{print NR}'` ≥ 1 | not run today |
-| P-5 | PCGen runs on this box (Java) | `bash scripts/pcgen-run-character.sh --help` exits 0; `java -version` | not run today |
+| P-5 | PCGen runs on this box (Java) | `bash scripts/pcgen-run-character.sh -h` exits 0; `java -version` | not run today |
 | P-6 | Disk ≥ 24 G free | `df -h /` | 1.1 T free |
 | P-7 | No other writer | `git worktree list`; `git status --porcelain` in the lead's tree | checked at C0 |
 | P-8 | `gh` is logged in | `gh auth status` | checked at C0 |

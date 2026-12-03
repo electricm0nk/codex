@@ -1,0 +1,282 @@
+{
+ "C1": {
+  "cmd": "test \"$(node -p \"require('./apps/desktop/package.json').version\")\" = 0.45.0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E0.1": {
+  "cmd": "test -f scripts/wait_for.py",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E0.2": {
+  "cmd": "grep -q '\"busy\"' scripts/test_timing.py",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E0.3": {
+  "cmd": "grep -qi 'dry' docs/stc/stc-45-abilities-feedback/artifacts/cycle_0/workflow.template.js",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E0.4": {
+  "cmd": "test -f docs/stc/stc-45-abilities-feedback/artifacts/epic_0/E0.4_cycle_receipt.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E0.5": {
+  "cmd": "test -f scripts/book_census.py",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E0.6": {
+  "cmd": "test -f docs/stc/stc-45-abilities-feedback/artifacts/epic_0/class-spell-lists.tsv",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E0.7": {
+  "cmd": "test -f docs/stc/stc-45-abilities-feedback/artifacts/epic_0/multiclass-members.tsv",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E0.8": {
+  "cmd": "test -f docs/stc/stc-45-abilities-feedback/artifacts/epic_0/pcg-line-routing.tsv",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E0.9": {
+  "cmd": "test -f docs/stc/stc-45-abilities-feedback/artifacts/epic_0/equipment-names.tsv",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E0.10": {
+  "cmd": "test -f docs/stc/stc-45-abilities-feedback/artifacts/epic_0/class-feature-census.txt",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E0.P": {
+  "cmd": "test -f docs/stc/stc-45-abilities-feedback/artifacts/epic_0/run-plan.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E0.MC": {
+  "cmd": "! awk -F'|' '$2 ~ /^ E0\\.([0-9]+|P) / && $5 !~ /complete/' docs/stc/stc-45-abilities-feedback/kanban.md | grep -q .",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E1.1": {
+  "cmd": "grep -q 'MISFIRE' scripts/oracle_harness/sheet-totals.txt.ftl && ls tests/fixtures/pcg_characters/*/*.pdf",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E1.2": {
+  "cmd": "test -f tests/fixtures/pcg_characters/difference-count.txt",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E1.3": {
+  "cmd": "test -f scripts/oracle_harness/check_builds.py",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E1.4": {
+  "cmd": "ls tests/fixtures/pcg_characters/*/*.pcg",
+  "exit": 2,
+  "line": "ls: cannot access 'tests/fixtures/pcg_characters/*/*.pcg': No such file or directory"
+ },
+ "E1.5": {
+  "cmd": "test -d tests/fixtures/pcg_characters/drizzt_dourden",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E1.6": {
+  "cmd": "git grep -q CODEX_SAMPLE_DIR -- crates apps src",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E1.7": {
+  "cmd": "test -f docs/stc/stc-45-abilities-feedback/artifacts/epic_1/difference-table.tsv",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E1.MC": {
+  "cmd": "! awk -F'|' '$2 ~ /^ E1\\.[0-9]+ / && $5 !~ /complete/' docs/stc/stc-45-abilities-feedback/kanban.md | grep -q .",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E2.1": {
+  "cmd": "git grep -q neutral_key -- src/bin/enrich_class_raw_tokens.rs crates/codex-ingest/src/pcgen_import/member_typing.rs",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E2.2": {
+  "cmd": "! git grep -q 'PI redaction' -- src/rules_core/ability_budget.rs",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E2.3": {
+  "cmd": "! git grep -q 'converter:' -- src/rules_core/ability_budget.rs",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E2.4": {
+  "cmd": "! git grep -q UNREACHABLE_CARDS -- src",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E2.5": {
+  "cmd": "git grep -q 'feat_budget' -- apps/desktop/src/characterHub/customModel.ts",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E2.6": {
+  "cmd": "git grep -q 'copy_from_spellbook\\|CopyFromSpellbook' -- apps/desktop/src-tauri/src",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E2.7": {
+  "cmd": "git grep -q 'GM granted after the big fight' -- apps/desktop/src-tauri/src",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E2.8": {
+  "cmd": "test \"$(git grep -n -i 'ignoreFeatBudget\\|ignoreAbilityBudget' -- apps src crates | awk '!/legacy/' | awk 'END{print NR}')\" = 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E2.9": {
+  "cmd": "git grep -qi 'stack' -- crates/codex-ingest/src/sheet_rule/convert.rs",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E2.10": {
+  "cmd": "git grep -q 'x2' -- apps/desktop/src/characterHub/abilitySubTabModel.test.ts",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E2.MC": {
+  "cmd": "! awk -F'|' '$2 ~ /^ E2\\.[0-9]+ / && $5 !~ /complete/' docs/stc/stc-45-abilities-feedback/kanban.md | grep -q .",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E3.1": {
+  "cmd": "git grep -qi 'empty first?' -- apps/desktop/src",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E3.2": {
+  "cmd": "test -f docs/stc/stc-45-abilities-feedback/artifacts/epic_3/E3.2_cycle_receipt.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E3.3": {
+  "cmd": "git grep -qi 'iterative' -- apps/desktop/src/characterHub/weaponsTabModel.ts src/rules_core/pilot_compute_corpus.rs",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E3.4": {
+  "cmd": "git grep -qi 'dex' -- src/rules_core/pilot_compute/damage_total.rs",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E3.5": {
+  "cmd": "test -f docs/stc/stc-45-abilities-feedback/artifacts/epic_3/E3.5_cycle_receipt.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E3.6": {
+  "cmd": "git grep -qi '\"capacity\"' -- data/sheet_rules/ultimate_combat/equipment/rifle_pepperbox.json",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E3.7": {
+  "cmd": "git grep -qi 'misfire' -- apps/desktop/src/characterHub/weaponsTabModel.ts",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E3.8": {
+  "cmd": "git grep -qi 'misfire' -- apps/desktop/src-tauri/src/print/blocks/gear.rs",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E3.MC": {
+  "cmd": "! awk -F'|' '$2 ~ /^ E3\\.[0-9]+ / && $5 !~ /complete/' docs/stc/stc-45-abilities-feedback/kanban.md | grep -q .",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E5.1": {
+  "cmd": "git grep -q mdxeditor -- apps/desktop/package.json",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E5.2": {
+  "cmd": "git grep -qi mdxeditor -- apps/desktop/src/editor",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E5.3": {
+  "cmd": "git grep -qi mdxeditor -- apps/desktop/src/campaign/tabs",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E5.4": {
+  "cmd": "test \"$(grep -rIl '<textarea' apps/desktop/src --include=*.tsx | grep -v '\\.test\\.' | awk 'END{print NR}')\" = 1",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E5.5": {
+  "cmd": "test \"$(grep -rlE \"from ['\\\"](@codemirror|@lezer|marked)\" apps/desktop/src | awk 'END{print NR}')\" = 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E5.6": {
+  "cmd": "git grep -qi 'markdown' -- apps/desktop/src-tauri/src/print/blocks/notes.rs apps/desktop/src-tauri/src/print/blocks/bio_notes.rs",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E5.MC": {
+  "cmd": "! awk -F'|' '$2 ~ /^ E5\\.[0-9]+ / && $5 !~ /complete/' docs/stc/stc-45-abilities-feedback/kanban.md | grep -q .",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E6.1": {
+  "cmd": "test -f docs/stc/stc-45-abilities-feedback/artifacts/epic_6/sf-choice-census.tsv",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E8.1": {
+  "cmd": "test -f docs/stc/stc-45-abilities-feedback/artifacts/epic_8/spell-surface-census.tsv",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E8.2": {
+  "cmd": "git grep -qi 'school' -- apps/desktop/src/characterHub/spellDialogModel.ts",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E8.3": {
+  "cmd": "git grep -qi 'component' -- apps/desktop/src/characterHub/spellsTabModel.ts",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E8.4": {
+  "cmd": "git grep -qi 'not castable yet' -- apps/desktop/src",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E8.5": {
+  "cmd": "test -f docs/stc/stc-45-abilities-feedback/artifacts/epic_8/E8.5_cycle_receipt.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E8.6": {
+  "cmd": "git grep -qi 'tick\\|checkbox' -- apps/desktop/src-tauri/src/print/blocks/spells.rs",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E8.MC": {
+  "cmd": "! awk -F'|' '$2 ~ /^ E8\\.[0-9]+ / && $5 !~ /complete/' docs/stc/stc-45-abilities-feedback/kanban.md | grep -q .",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ }
+}
