@@ -87,15 +87,13 @@ pub struct EquipmentTableEntry {
     pub name: &'static str,
     /// Cost in gold pieces from the corpus `COST:` token. `f64` because
     /// real corpus costs are frequently fractional (e.g. `0.05` for an
-    /// arrow); `None` when the token is absent or non-numeric (SD-24
-    /// criterion 6.2 audited this: every `None` here is a genuine
+    /// arrow); `None` when the token is absent or non-numeric (the field-completion audit checked this: every `None` here is a genuine
     /// corpus absence -- a `(Base)` template record with no independent
     /// price, or an equipment-modifier whose cost is a formula over the
     /// base item's own cost/charges/caster level rather than a fixed
     /// number -- never a missing-data gap).
     pub cost_gp: Option<f64>,
-    /// Weight in pounds from the corpus `WT:` token (SD-24 criterion
-    /// 6.3). `None` when the corpus genuinely carries no `WT:` token for
+    /// Weight in pounds from the corpus `WT:` token (field completion). `None` when the corpus genuinely carries no `WT:` token for
     /// this record -- true for every `cr_equipmods` record (equipment
     /// *modifiers* have no independent physical weight of their own; they
     /// modify the base item's weight/cost, matching the same "where
@@ -103,22 +101,18 @@ pub struct EquipmentTableEntry {
     /// smaller number of `(Base)`-template rows in the other three
     /// categories. Never a fabricated value.
     pub weight_lbs: Option<f64>,
-    /// Full description (SD-24 criterion 6.4; ceiling raised by SD-25
-    /// criterion 7.N), PCGen entity-decoded (`&nl;` -> newline,
+    /// Full description (field completion; ceiling raised by the web second-source pass), PCGen entity-decoded (`&nl;` -> newline,
     /// `&lbracket;`/`&rbracket;` -> `[`/`]`, `&pipe;` -> `|`), sourced from
     /// one of three places, each traceable and none fabricated:
-    /// 1. The record's own corpus `DESC:` token (the original SD-24
-    ///    source; includes 67 `cr_equip_arms_armor` records using the
-    ///    corpus's `DESC:.CLEAR`-then-`DESC:<real text>` convention -- SD-25
-    ///    criterion 7.N fixed an SD-24 codegen bug that had captured only
+    /// 1. The record's own corpus `DESC:` token (the original source; includes 67 `cr_equip_arms_armor` records using the
+    ///    corpus's `DESC:.CLEAR`-then-`DESC:<real text>` convention -- the web second-source pass fixed a codegen bug that had captured only
     ///    the `.CLEAR` sentinel and dropped the real text after it).
-    /// 2. A same-table `.COPY=` inheritance (SD-25 criterion 7.N, register
-    ///    A11): a record with no `DESC:` token of its own whose corpus row
+    /// 2. A same-table `.COPY=` inheritance (register A11): a record with no `DESC:` token of its own whose corpus row
     ///    is a `.COPY=`-derived variant of another already-ingested record
     ///    inherits that record's description, matching the LST's own
     ///    declared data-inheritance convention (117 records: 98 in
     ///    `arms_armor.rs`, 19 in `general.rs`).
-    /// 3. A cited d20pfsrd.com second source (SD-25 criterion 7.N; 83
+    /// 3. A cited d20pfsrd.com second source (83
     ///    `cr_equipmods` records for confidently identity-matched named
     ///    special materials/special abilities the corpus's `EQUIPMOD` rows
     ///    never carried a `DESC:` token for at all) -- see the cycle

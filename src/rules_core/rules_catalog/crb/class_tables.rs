@@ -9,8 +9,7 @@
 )]
 
 /// `pub(crate)` (rather than private) so
-/// `pilot_compute::untabled_base_class_chassis` (SD-32 Epic 3's
-/// 20-real-base-classes-without-tables cycle) can reuse this exact
+/// `pilot_compute::untabled_base_class_chassis` (the 20-real-base-classes-without-tables work) can reuse this exact
 /// classification and the two formula functions below rather than
 /// re-declaring a second, independently-maintained copy of either.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
@@ -57,7 +56,7 @@ pub(crate) struct ClassMeta {
     pub(crate) max_supported_level: u8,
     pub(crate) bab: BabProgression,
     pub(crate) good_saves: GoodSaves,
-    /// Hit die size (SD-13/v0.6 alpha swarm durability calc), from the same
+    /// Hit die size (the v0.6 alpha swarm durability calc), from the same
     /// `cr_classes` `HD:` token every other field in this table already
     /// cites -- e.g. `CLASS:Fighter HD:10` at line 139 (the same line this
     /// table's own save-formula doc comments already cite for Fighter).

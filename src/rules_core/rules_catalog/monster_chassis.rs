@@ -283,8 +283,7 @@ pub struct MonsterStatBlock {
     /// per ability (`companion_chassis::StatAdjustment`, reused rather than
     /// duplicated — the two chassis kinds parse the identical PCGen token).
     ///
-    /// **An adjustment, never a score** (SD31-E6-F1-002, `OPEN-ISSUES.md` row
-    /// 26). PCGen computes a monster's actual ability scores at runtime from a
+    /// **An adjustment, never a score** (`OPEN-ISSUES.md` row 26). PCGen computes a monster's actual ability scores at runtime from a
     /// base template plus these tokens plus whatever the row's other `BONUS:`
     /// fields add, and this ingest does not compute the result — exactly as
     /// [`Self::monster_class`] carries the hit-dice token without computing hit
@@ -316,14 +315,12 @@ pub struct MonsterStatBlock {
     /// `derived_evaluator_fixture_check` reads this field before applying PF1's
     /// Spell-Like Abilities universal monster rule, so a monster with no
     /// spell-like abilities at all is never served a caster level it has no
-    /// use for (SD31-E6-F1-002, `OPEN-ISSUES.md` row 44).
+    /// use for (`OPEN-ISSUES.md` row 44).
     pub has_spell_like_abilities: bool,
     /// The row's `BONUS:VAR|SLA_CL|<value>` trailing value, verbatim, when
     /// [`Self::has_spell_like_abilities`] is `true`; `None` otherwise.
     ///
-    /// **Load-bearing, not decorative** (SD31-E6-F9-003, `OPEN-ISSUES.md` row
-    /// 44's own follow-on, already forecast in `progress.md`'s
-    /// `SD31-E6-F11-002` receipt as "a follow-on within THIS seam"). PF1's
+    /// **Load-bearing, not decorative** (`OPEN-ISSUES.md` row 44's own follow-on). PF1's
     /// Universal Monster Rule states a spell-like ability's caster level
     /// "equal[s] its Hit Dice" **unless otherwise noted**, and the corpus
     /// routinely notes otherwise: `BONUS:VAR|SLA_CL|HD` and

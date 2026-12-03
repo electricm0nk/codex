@@ -9,8 +9,7 @@
 )]
 
 /// Where a single natural attack's `damage_dice` value actually came
-/// from. Mirrors the two `SD-26 decisions.md §11.2` discriminated-union
-/// kinds that apply to this data; the other three kinds
+/// from. Mirrors the two provenance discriminated-union kinds that apply to this data; the other three kinds
 /// (`lst_inherited_copy`, `lst_corrected_ingest`, `same_book_fallback`)
 /// have no instance here.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, serde::Deserialize)]

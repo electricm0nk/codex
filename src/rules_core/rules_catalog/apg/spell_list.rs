@@ -10,8 +10,7 @@
 
 use crate::rules_core::rules_catalog::RuleSetId;
 /// The 8 canonical PF1 arcane/divine spell schools that appear in the
-/// real `apg_spells` corpus (widened from the SD-22 bootstrap's
-/// 3-school subset to the full set actually present — see
+/// real `apg_spells` corpus (widened from the bootstrap's 3-school subset to the full set actually present — see
 /// `rules_catalog::crb::spell_list::Pf1SchoolId` for CRB's own, separately
 /// maintained copy of this enum).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, serde::Serialize, serde::Deserialize)]

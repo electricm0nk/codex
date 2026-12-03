@@ -88,7 +88,7 @@
       "type": "object"
     },
     "AttackSource": {
-      "description": "Where a single natural attack's `damage_dice` value actually came from. Mirrors the two `SD-26 decisions.md §11.2` discriminated-union kinds that apply to this data; the other three kinds (`lst_inherited_copy`, `lst_corrected_ingest`, `same_book_fallback`) have no instance here.",
+      "description": "Where a single natural attack's `damage_dice` value actually came from. Mirrors the two provenance discriminated-union kinds that apply to this data; the other three kinds (`lst_inherited_copy`, `lst_corrected_ingest`, `same_book_fallback`) have no instance here.",
       "oneOf": [
         {
           "additionalProperties": false,
@@ -162,7 +162,7 @@
       ]
     },
     "BabProgression": {
-      "description": "`pub(crate)` (rather than private) so `pilot_compute::untabled_base_class_chassis` (SD-32 Epic 3's 20-real-base-classes-without-tables cycle) can reuse this exact classification and the two formula functions below rather than re-declaring a second, independently-maintained copy of either.",
+      "description": "`pub(crate)` (rather than private) so `pilot_compute::untabled_base_class_chassis` (the 20-real-base-classes-without-tables work) can reuse this exact classification and the two formula functions below rather than re-declaring a second, independently-maintained copy of either.",
       "enum": [
         "Full",
         "ThreeQuarter",
@@ -248,7 +248,7 @@
           "$ref": "#/definitions/GoodSaves"
         },
         "hit_die": {
-          "description": "Hit die size (SD-13/v0.6 alpha swarm durability calc), from the same `cr_classes` `HD:` token every other field in this table already cites -- e.g. `CLASS:Fighter HD:10` at line 139 (the same line this table's own save-formula doc comments already cite for Fighter).\n\n**One row is deliberately NOT a transcription of its `HD:` token:** Monk is `8` here against the corpus's `HD:10`, per the operator's 2026-07-29 ruling (risks item 91). See the comment block on the Monk row below before changing it -- it is a documented corpus-defect override, not an uncorrected drift.",
+          "description": "Hit die size (the v0.6 alpha swarm durability calc), from the same `cr_classes` `HD:` token every other field in this table already cites -- e.g. `CLASS:Fighter HD:10` at line 139 (the same line this table's own save-formula doc comments already cite for Fighter).\n\n**One row is deliberately NOT a transcription of its `HD:` token:** Monk is `8` here against the corpus's `HD:10`, per the operator's 2026-07-29 ruling (risks item 91). See the comment block on the Monk row below before changing it -- it is a documented corpus-defect override, not an uncorrected drift.",
           "format": "uint8",
           "minimum": 0.0,
           "type": "integer"
@@ -311,7 +311,7 @@
           "type": "string"
         },
         "skills": {
-          "description": "The record's class-skill entries, in the corpus's own order, one per pipe-split `CSKILL:` element. Never expanded — expansion is a SEPARATE concern (`skill_allocation.rs`'s consumer work), not this table's own \"does the engine hold this record's content\" question.\n\nSD-35 `AT-35-E6-003-SWEEP` cycle 7: these used to ship as the literal token strings, so a family wildcard sat here as the ingest spelling `\"TYPE=Craft\"` and `decisions.md` §11 counted it on the live side. The distinction the wildcard carries is real and load-bearing, so it is typed rather than dropped — see [`ClassSkillEntry`]. The corpus verification test below still compares this field against the live record's own `CSKILL:` token, rebuilt element for element, so the typing is proved lossless by the same check that proved the transcription.",
+          "description": "The record's class-skill entries, in the corpus's own order, one per pipe-split `CSKILL:` element. Never expanded — expansion is a SEPARATE concern (`skill_allocation.rs`'s consumer work), not this table's own \"does the engine hold this record's content\" question.\n\nthe ingest-vocabulary sweep (cycle 7): these used to ship as the literal token strings, so a family wildcard sat here as the ingest spelling `\"TYPE=Craft\"` and `decisions.md` §11 counted it on the live side. The distinction the wildcard carries is real and load-bearing, so it is typed rather than dropped — see [`ClassSkillEntry`]. The corpus verification test below still compares this field against the live record's own `CSKILL:` token, rebuilt element for element, so the typing is proved lossless by the same check that proved the transcription.",
           "items": {
             "$ref": "#/definitions/ClassSkillEntry"
           },
@@ -413,7 +413,7 @@
       ]
     },
     "CompanionAbilityGrant": {
-      "description": "One `BONUS:WEAPONPROF=<attack>|DAMAGE|<formula>` token from a creature row — the extra damage that row states for one of its named attacks.\n\n**The token, verbatim; never a computed number.** Same discipline [`StatAdjustment`] and [`CompanionRecord::monster_class`] already state, and the same one `monster_chassis::MonsterStatBlock::sla_cl_token` states for the monster lane's own derived seam: this chassis transcribes what the row says, and `derived_evaluator_fixture_check::parse_companion_strength_damage` interprets it. The dominant corpus spelling is `max(0,(STR/2))` — PCGen's encoding of PF1's \"a creature with only one natural attack adds 1½ × its Strength BONUS to damage\" rule (CRB p.182): the base attack already applies the full modifier, this token adds the other half, and `max(0,…)` is why a Strength PENALTY is never multiplied.\n\nOne `ABILITY:` grant a companion class row states.\n\nThe ingest format writes these pipe-joined (`Special Ability|AUTOMATIC| Undead Traits|PREVAREQ:NoTypeTraits,0`). The first three elements were already this crate's own vocabulary -- a category, a grant mode, a feature name -- so SD-35 `AT-35-E6-003-SWEEP` cycle 9 split them into fields rather than reinterpreting them, and moved the optional guard tail into [`Self::conditions`].",
+      "description": "One `BONUS:WEAPONPROF=<attack>|DAMAGE|<formula>` token from a creature row — the extra damage that row states for one of its named attacks.\n\n**The token, verbatim; never a computed number.** Same discipline [`StatAdjustment`] and [`CompanionRecord::monster_class`] already state, and the same one `monster_chassis::MonsterStatBlock::sla_cl_token` states for the monster lane's own derived seam: this chassis transcribes what the row says, and `derived_evaluator_fixture_check::parse_companion_strength_damage` interprets it. The dominant corpus spelling is `max(0,(STR/2))` — PCGen's encoding of PF1's \"a creature with only one natural attack adds 1½ × its Strength BONUS to damage\" rule (CRB p.182): the base attack already applies the full modifier, this token adds the other half, and `max(0,…)` is why a Strength PENALTY is never multiplied.\n\nOne `ABILITY:` grant a companion class row states.\n\nThe ingest format writes these pipe-joined (`Special Ability|AUTOMATIC| Undead Traits|PREVAREQ:NoTypeTraits,0`). The first three elements were already this crate's own vocabulary -- a category, a grant mode, a feature name -- so the ingest-vocabulary sweep (cycle 9) split them into fields rather than reinterpreting them, and moved the optional guard tail into [`Self::conditions`].",
       "properties": {
         "conditions": {
           "description": "The conditions gating the grant. Empty on all but three registered rows.",
@@ -592,7 +592,7 @@
       "description": "One `*_classes_companion` row (`AT-34-E3-001`'s `companion_absent_from_<book>_companion_tables` mechanism, `decisions.md §17`): the PCGen monster CLASS a creature row's `MONSTERCLASS:` token names, or (for the bare-numbered `###Block: Level Advancement` lines this same file also carries, e.g. `um_classes_companion:13`) a single per-level ability grant this chassis's own tokenizer treats as its own row — `v06_work_inventory::enumerate_file`'s directive screen only skips a first field shaped `TOKEN:` (all-caps/digits before a colon); a bare `1` has no colon, so it is never a directive and becomes a record in its own right rather than folding into the `CLASS:` row above it.\n\nA hit-dice progression: not a creature (no `SIZE:`/`MOVE:`/natural attacks) and not an ability (no `DESC:`) — distinct from both [`CompanionRecord`] and [`CompanionAbilityRecord`], and deliberately not squeezed into either. `scripts/transcribe_companion_tables.py`'s own `decisions.md §65.1` screen named this shape and DROPPED it for three rounds precisely because forcing it into `CompanionRecord` would emit a card whose every modelled field is empty — this is that declared, later new record type, built and verified against its own three real corpus-wide consumers (`core_rulebook` 2, `ultimate_magic` 3, `book_of_the_damned_ volume_1` 2 — 7 rows, all seven now held). Registering it computes nothing: `hit_dice`/`max_level` are carried verbatim, never fed into a BAB, save or hit-point formula, the same discipline `CompanionRecord:: monster_class`'s own doc states for the creature side of this identical PCGen shape. It only proves the engine HOLDS the row — bucket B to bucket M/D/V is a different mechanism's job (`decisions.md §2a`).",
       "properties": {
         "ability_grants": {
-          "description": "Every `ABILITY:` token's payload, in row order -- the same discipline [`CompanionAbilityRecord::type_segments`] states for an unmodelled shape: visible rather than lost. A bare level-advancement row (key `\"1\"`) carries exactly one of these and nothing else.\n\nSplit into [`CompanionAbilityGrant`]'s fields by SD-35 `AT-35-E6-003-SWEEP` cycle 9; the payload was a pipe-joined string, and three rows appended an ingest guard to it.",
+          "description": "Every `ABILITY:` token's payload, in row order -- the same discipline [`CompanionAbilityRecord::type_segments`] states for an unmodelled shape: visible rather than lost. A bare level-advancement row (key `\"1\"`) carries exactly one of these and nothing else.\n\nSplit into [`CompanionAbilityGrant`]'s fields by the ingest-vocabulary sweep (cycle 9); the payload was a pipe-joined string, and three rows appended an ingest guard to it.",
           "items": {
             "$ref": "#/definitions/CompanionAbilityGrant"
           },
@@ -669,7 +669,7 @@
       "description": "One conditional `DESC:` token of an ability row that carries several.\n\nPCGen rows may state their rules text more than once, each token gated on a different `PRE…` predicate, and the reader is meant to see the text whose gate its character meets. Ultimate Wilderness is the first companion book where this occurs at scale — 22 of its ability rows carry between 2 and 9 `DESC:` tokens (`decisions.md §61.1`) — and it is the shape [`parse_desc`](../../../../scripts/transcribe_companion_tables.py) previously refused outright rather than resolve by position.\n\n**Nothing here is evaluated.** The condition tokens are carried verbatim from the row and rendered into prose on the wire; this chassis has no character to evaluate them against, and picking one variant would be the same lie as picking one by position.",
       "properties": {
         "conditions": {
-          "description": "Every condition gating this token, in row order, in this crate's own schema. Empty is a real state: a row carrying one ungated token plus several gated ones states the ungated one unconditionally.\n\nThese were the ingest `PRE<FAMILY>:` strings verbatim until SD-35 `AT-35-E6-003-SWEEP` cycle 9 converted them (`decisions.md` §11). The verbatim tails are kept converter-side in `pcgen_import::companion_pcgen_guards`, whose round-trip test rebuilds each one from the fields here and proves nothing was lost.",
+          "description": "Every condition gating this token, in row order, in this crate's own schema. Empty is a real state: a row carrying one ungated token plus several gated ones states the ungated one unconditionally.\n\nThese were the ingest `PRE<FAMILY>:` strings verbatim until the ingest-vocabulary sweep (cycle 9) converted them (`decisions.md` §11). The verbatim tails are kept converter-side in `pcgen_import::companion_pcgen_guards`, whose round-trip test rebuilds each one from the fields here and proves nothing was lost.",
           "items": {
             "$ref": "#/definitions/EffectCondition"
           },
@@ -712,7 +712,7 @@
           "type": "array"
         },
         "external_ability_refs": {
-          "description": "Ability names this row cites that this book does not define.\n\n**Names only.** Three CRB creature rows appended a guard to the grant that cites the ability, and before SD-35 `AT-35-E6-003-SWEEP` cycle 13 that guard rode in this slice as if it were a fourth ability name -- which is what `apps/desktop/src-tauri/src/companion_catalog.rs` served it as. The guards now live in [`Self::external_ability_ref_conditions`], typed.",
+          "description": "Ability names this row cites that this book does not define.\n\n**Names only.** Three CRB creature rows appended a guard to the grant that cites the ability, and before the ingest-vocabulary sweep (cycle 13) that guard rode in this slice as if it were a fourth ability name -- which is what `apps/desktop/src-tauri/src/companion_catalog.rs` served it as. The guards now live in [`Self::external_ability_ref_conditions`], typed.",
           "items": {
             "type": "string"
           },
@@ -862,7 +862,7 @@
       "type": "object"
     },
     "EffectCondition": {
-      "description": "One condition gating a feat's bonus, in this crate's own schema.\n\nThe ingest format writes these as `PRE<FAMILY>:<argument>` tokens (negated with a leading `!`). SD-35 `AT-35-E6-003-SWEEP` cycle 7 converted them: `family` is the family name with the format's prefix removed, `items` is the argument comma-split exactly as the record wrote it, and `alternatives` carries the sub-conditions the `MULT` family nests. Nothing was re-interpreted on the way in -- no count was inferred, no comparison operator was parsed out of the family name -- because inventing structure nothing reads would be a fabrication. What the round-trip oracle in `pcgen_import::feat_effect_conditions` guarantees is only that the conversion is lossless.",
+      "description": "One condition gating a feat's bonus, in this crate's own schema.\n\nThe ingest format writes these as `PRE<FAMILY>:<argument>` tokens (negated with a leading `!`). the ingest-vocabulary sweep (cycle 7) converted them: `family` is the family name with the format's prefix removed, `items` is the argument comma-split exactly as the record wrote it, and `alternatives` carries the sub-conditions the `MULT` family nests. Nothing was re-interpreted on the way in -- no count was inferred, no comparison operator was parsed out of the family name -- because inventing structure nothing reads would be a fabrication. What the round-trip oracle in `pcgen_import::feat_effect_conditions` guarantees is only that the conversion is lossless.",
       "properties": {
         "alternatives": {
           "description": "Sub-conditions, for the `MULT` family which nests them. Empty for every other family.",
@@ -1002,7 +1002,7 @@
       "type": "object"
     },
     "ExternalAbilityRefCondition": {
-      "description": "One guarded entry of [`CompanionRecord::external_ability_refs`].\n\nThe ingest format appends the guard to the grant token that cites the ability (`Special Ability|AUTOMATIC|<ability>|!PRE<FAMILY>:<argument>`), and the transcriber split it off as if it were another ability name. SD-35 `AT-35-E6-003-SWEEP` cycle 13 gave it its own field and cycle 7's [`EffectCondition`] schema, the same conversion cycle 9 applied to [`CompanionAbilityGrant::conditions`]. The verbatim pre-conversion arrays are the round-trip oracle in `pcgen_import::companion_pcgen_guards`.",
+      "description": "One guarded entry of [`CompanionRecord::external_ability_refs`].\n\nThe ingest format appends the guard to the grant token that cites the ability (`Special Ability|AUTOMATIC|<ability>|!PRE<FAMILY>:<argument>`), and the transcriber split it off as if it were another ability name. the ingest-vocabulary sweep (cycle 13) gave it its own field and cycle 7's [`EffectCondition`] schema, the same conversion cycle 9 applied to [`CompanionAbilityGrant::conditions`]. The verbatim pre-conversion arrays are the round-trip oracle in `pcgen_import::companion_pcgen_guards`.",
       "properties": {
         "ability": {
           "description": "The entry of [`CompanionRecord::external_ability_refs`] this gates, verbatim. Held closed against that slice by `every_external_ability_ref_condition_names_a_ref_the_row_carries`.",
@@ -1440,7 +1440,7 @@
           "type": "array"
         },
         "formula": {
-          "description": "The token's trailing formula half, verbatim: `\"max(0,(STR/2))\"`, `\"STR\"`, `\"-STR\"`, `\"5\"`, … Never normalised — `max(0,(STR/2))` and `max(0,STR/2)` are two real corpus spellings and both ship as written.\n\nThe formula half **only**. Three registered rows appended an ingest guard to this field (`max(0,(STR/2))|PREVARLT:MasterLevel,7`), which this field's own promise above never covered; SD-35 `AT-35-E6-003-SWEEP` cycle 9 split those into [`Self::conditions`].",
+          "description": "The token's trailing formula half, verbatim: `\"max(0,(STR/2))\"`, `\"STR\"`, `\"-STR\"`, `\"5\"`, … Never normalised — `max(0,(STR/2))` and `max(0,STR/2)` are two real corpus spellings and both ship as written.\n\nThe formula half **only**. Three registered rows appended an ingest guard to this field (`max(0,(STR/2))|PREVARLT:MasterLevel,7`), which this field's own promise above never covered; the ingest-vocabulary sweep (cycle 9) split those into [`Self::conditions`].",
           "type": "string"
         }
       },
@@ -2228,7 +2228,7 @@
           ]
         },
         "description": {
-          "description": "Descriptive text for this record (SD-24 criterion 6.4, ACG scope). Sourced from the corpus `SPROP:` (\"Special Property\") token — `acg_equip`/`acg_equipmods` carry no `DESC:` token anywhere, unlike CRB's equipment files, so `SPROP:` is the closest real per-item prose ACG's corpus provides. When a record has more than one `SPROP:` entry they are joined with `\"; \"`. A trailing `|<conditional-tag>` qualifier (e.g. `|PRECLASS:1,Slayer=1`) is stripped before storage — verified by inspection that every real `|`-suffixed `SPROP:` in this corpus follows the `<prose>|<directive>` shape, never real item text after the pipe. `None` only when the corpus record has no `SPROP:` token at all (rare — see `EquipmentFieldCoverage`'s per-category ceiling). Never fabricated.",
+          "description": "Descriptive text for this record (field completion, ACG scope). Sourced from the corpus `SPROP:` (\"Special Property\") token — `acg_equip`/`acg_equipmods` carry no `DESC:` token anywhere, unlike CRB's equipment files, so `SPROP:` is the closest real per-item prose ACG's corpus provides. When a record has more than one `SPROP:` entry they are joined with `\"; \"`. A trailing `|<conditional-tag>` qualifier (e.g. `|PRECLASS:1,Slayer=1`) is stripped before storage — verified by inspection that every real `|`-suffixed `SPROP:` in this corpus follows the `<prose>|<directive>` shape, never real item text after the pipe. `None` only when the corpus record has no `SPROP:` token at all (rare — see `EquipmentFieldCoverage`'s per-category ceiling). Never fabricated.",
           "type": [
             "string",
             "null"
@@ -2242,7 +2242,7 @@
           "type": "string"
         },
         "weight_lbs": {
-          "description": "Weight in pounds from the corpus `WT:` token (SD-24 criterion 6.3, ACG scope). `None` when the corpus genuinely carries no `WT:` token for this record — true for every `acg_equipmods` record (equipment *modifiers* have no independent physical weight of their own, matching the same finding CRB's own `Equipmods` category already established) and for a smaller number of General/Magic Items rows. Never a fabricated value.",
+          "description": "Weight in pounds from the corpus `WT:` token (field completion, ACG scope). `None` when the corpus genuinely carries no `WT:` token for this record — true for every `acg_equipmods` record (equipment *modifiers* have no independent physical weight of their own, matching the same finding CRB's own `Equipmods` category already established) and for a smaller number of General/Magic Items rows. Never a fabricated value.",
           "format": "double",
           "type": [
             "number",
@@ -2258,7 +2258,7 @@
       "type": "object"
     },
     "acg__spell_list__Pf1SchoolId": {
-      "description": "The full 9-school PF1 spell-school enum (SD-24 criterion 6.2 widened this from the 4-school bootstrap subset — `Universal` does not appear in `acg_spells` today but is included for parity with `rules_catalog::crb::spell_list::Pf1SchoolId`, which this mirrors).",
+      "description": "The full 9-school PF1 spell-school enum (field completion widened this from the 4-school bootstrap subset — `Universal` does not appear in `acg_spells` today but is included for parity with `rules_catalog::crb::spell_list::Pf1SchoolId`, which this mirrors).",
       "enum": [
         "Abjuration",
         "Conjuration",
@@ -2275,7 +2275,7 @@
     "acg__spell_list__SpellListEntry": {
       "properties": {
         "description": {
-          "description": "Full corpus spell text (SD-24 criterion 6.5) -- see this module's doc comment for why ACG's base record already carries the full text, unlike CRB.",
+          "description": "Full corpus spell text (field completion) -- see this module's doc comment for why ACG's base record already carries the full text, unlike CRB.",
           "type": "string"
         },
         "key": {
@@ -2361,7 +2361,7 @@
       "type": "string"
     },
     "advanced_race_guide__feats__FeatEffectBonus": {
-      "description": "One `BONUS:` token lifted from a feat's corpus record, captured as a flat pipe-delimited qualifier list. Mirrors `rules_catalog::crb::feats::FeatEffectBonus` exactly.\n\nSD-35 `AT-35-E6-003-SWEEP` cycle 7 split the ingest tail off the qualifier list here too; the condition types are shared with the CRB catalog rather than re-declared, so one round-trip oracle covers all four catalogs.",
+      "description": "One `BONUS:` token lifted from a feat's corpus record, captured as a flat pipe-delimited qualifier list. Mirrors `rules_catalog::crb::feats::FeatEffectBonus` exactly.\n\nthe ingest-vocabulary sweep (cycle 7) split the ingest tail off the qualifier list here too; the condition types are shared with the CRB catalog rather than re-declared, so one round-trip oracle covers all four catalogs.",
       "properties": {
         "bonus_type": {
           "description": "The stacking-type label, if the record named one. Mirrors `rules_catalog::crb::feats::FeatEffectBonus.bonus_type`.",
@@ -2392,7 +2392,7 @@
               "type": "null"
             }
           ],
-          "description": "What the character's own choice supplies to this bonus. Mirrors `rules_catalog::crb::feats::FeatEffectBonus.selection`; SD-35 `AT-35-E6-003-SWEEP` cycle 12."
+          "description": "What the character's own choice supplies to this bonus. Mirrors `rules_catalog::crb::feats::FeatEffectBonus.selection`; the ingest-vocabulary sweep (cycle 12)."
         }
       },
       "required": [
@@ -2596,7 +2596,7 @@
           ]
         },
         "description": {
-          "description": "Prose description. `None` for 7 of the 338 records today (real, honest gaps — see `equipment_data`'s doc comment): the LST corpus itself still carries zero `DESC:` tokens on any equipment row, but SD-25 criterion 7.N's web second-source pass (register A16 / SD-24 Open Blocker #2) identity-matched and sourced 331/338 from `legacy.aonprd.com`/`aonprd.com`/`d20pfsrd.com` (see this cycle's receipt for the full citation table).",
+          "description": "Prose description. `None` for 7 of the 338 records today (real, honest gaps — see `equipment_data`'s doc comment): the LST corpus itself still carries zero `DESC:` tokens on any equipment row, but the web second-source pass (register A16) identity-matched and sourced 331/338 from `legacy.aonprd.com`/`aonprd.com`/`d20pfsrd.com` (see this cycle's receipt for the full citation table).",
           "type": [
             "string",
             "null"
@@ -2626,7 +2626,7 @@
       "type": "object"
     },
     "apg__spell_list__Pf1SchoolId": {
-      "description": "The 8 canonical PF1 arcane/divine spell schools that appear in the real `apg_spells` corpus (widened from the SD-22 bootstrap's 3-school subset to the full set actually present — see `rules_catalog::crb::spell_list::Pf1SchoolId` for CRB's own, separately maintained copy of this enum).",
+      "description": "The 8 canonical PF1 arcane/divine spell schools that appear in the real `apg_spells` corpus (widened from the bootstrap's 3-school subset to the full set actually present — see `rules_catalog::crb::spell_list::Pf1SchoolId` for CRB's own, separately maintained copy of this enum).",
       "enum": [
         "Abjuration",
         "Conjuration",
@@ -3145,7 +3145,7 @@
           "$ref": "#/definitions/crb__equipment_tables__EquipmentCategory"
         },
         "cost_gp": {
-          "description": "Cost in gold pieces from the corpus `COST:` token. `f64` because real corpus costs are frequently fractional (e.g. `0.05` for an arrow); `None` when the token is absent or non-numeric (SD-24 criterion 6.2 audited this: every `None` here is a genuine corpus absence -- a `(Base)` template record with no independent price, or an equipment-modifier whose cost is a formula over the base item's own cost/charges/caster level rather than a fixed number -- never a missing-data gap).",
+          "description": "Cost in gold pieces from the corpus `COST:` token. `f64` because real corpus costs are frequently fractional (e.g. `0.05` for an arrow); `None` when the token is absent or non-numeric (the field-completion audit checked this: every `None` here is a genuine corpus absence -- a `(Base)` template record with no independent price, or an equipment-modifier whose cost is a formula over the base item's own cost/charges/caster level rather than a fixed number -- never a missing-data gap).",
           "format": "double",
           "type": [
             "number",
@@ -3153,7 +3153,7 @@
           ]
         },
         "description": {
-          "description": "Full description (SD-24 criterion 6.4; ceiling raised by SD-25 criterion 7.N), PCGen entity-decoded (`&nl;` -> newline, `&lbracket;`/`&rbracket;` -> `[`/`]`, `&pipe;` -> `|`), sourced from one of three places, each traceable and none fabricated: 1. The record's own corpus `DESC:` token (the original SD-24 source; includes 67 `cr_equip_arms_armor` records using the corpus's `DESC:.CLEAR`-then-`DESC:<real text>` convention -- SD-25 criterion 7.N fixed an SD-24 codegen bug that had captured only the `.CLEAR` sentinel and dropped the real text after it). 2. A same-table `.COPY=` inheritance (SD-25 criterion 7.N, register A11): a record with no `DESC:` token of its own whose corpus row is a `.COPY=`-derived variant of another already-ingested record inherits that record's description, matching the LST's own declared data-inheritance convention (117 records: 98 in `arms_armor.rs`, 19 in `general.rs`). 3. A cited d20pfsrd.com second source (SD-25 criterion 7.N; 83 `cr_equipmods` records for confidently identity-matched named special materials/special abilities the corpus's `EQUIPMOD` rows never carried a `DESC:` token for at all) -- see the cycle receipt for the per-entry source URL.\n\n`None` when none of the above apply -- this is common for `cr_equip_general`/`cr_equip_arms_armor` template rows whose own base record also has no description to inherit, and for `cr_equipmods`'s generic bookkeeping categories (body-slot markers, per-value cost-formula rows) that name no real rules concept a second source could describe. No description is ever fabricated to fill this gap; the residual `None` rate is the honest ceiling documented in `EquipmentFieldCoverage` and `equipment-coverage-matrix.md`.",
+          "description": "Full description (field completion; ceiling raised by the web second-source pass), PCGen entity-decoded (`&nl;` -> newline, `&lbracket;`/`&rbracket;` -> `[`/`]`, `&pipe;` -> `|`), sourced from one of three places, each traceable and none fabricated: 1. The record's own corpus `DESC:` token (the original source; includes 67 `cr_equip_arms_armor` records using the corpus's `DESC:.CLEAR`-then-`DESC:<real text>` convention -- the web second-source pass fixed a codegen bug that had captured only the `.CLEAR` sentinel and dropped the real text after it). 2. A same-table `.COPY=` inheritance (register A11): a record with no `DESC:` token of its own whose corpus row is a `.COPY=`-derived variant of another already-ingested record inherits that record's description, matching the LST's own declared data-inheritance convention (117 records: 98 in `arms_armor.rs`, 19 in `general.rs`). 3. A cited d20pfsrd.com second source (83 `cr_equipmods` records for confidently identity-matched named special materials/special abilities the corpus's `EQUIPMOD` rows never carried a `DESC:` token for at all) -- see the cycle receipt for the per-entry source URL.\n\n`None` when none of the above apply -- this is common for `cr_equip_general`/`cr_equip_arms_armor` template rows whose own base record also has no description to inherit, and for `cr_equipmods`'s generic bookkeeping categories (body-slot markers, per-value cost-formula rows) that name no real rules concept a second source could describe. No description is ever fabricated to fill this gap; the residual `None` rate is the honest ceiling documented in `EquipmentFieldCoverage` and `equipment-coverage-matrix.md`.",
           "type": [
             "string",
             "null"
@@ -3167,7 +3167,7 @@
           "type": "string"
         },
         "weight_lbs": {
-          "description": "Weight in pounds from the corpus `WT:` token (SD-24 criterion 6.3). `None` when the corpus genuinely carries no `WT:` token for this record -- true for every `cr_equipmods` record (equipment *modifiers* have no independent physical weight of their own; they modify the base item's weight/cost, matching the same \"where applicable\" carve-out `decisions.md §5` grants cost) and for a smaller number of `(Base)`-template rows in the other three categories. Never a fabricated value.",
+          "description": "Weight in pounds from the corpus `WT:` token (field completion). `None` when the corpus genuinely carries no `WT:` token for this record -- true for every `cr_equipmods` record (equipment *modifiers* have no independent physical weight of their own; they modify the base item's weight/cost, matching the same \"where applicable\" carve-out `decisions.md §5` grants cost) and for a smaller number of `(Base)`-template rows in the other three categories. Never a fabricated value.",
           "format": "double",
           "type": [
             "number",
@@ -3228,7 +3228,7 @@
           "type": "array"
         },
         "qualifiers": {
-          "description": "Pipe-delimited segments of the raw `BONUS:` token, verbatim, in source order. A token `BONUS:SAVE|Fortitude|2` yields `[\"SAVE\", \"Fortitude\", \"2\"]`; a token `BONUS:COMBAT|AC|1|TYPE=Dodge` yields `[\"COMBAT\", \"AC\", \"1\", \"TYPE=Dodge\"]`. Element 0 is the PCGen bonus category (`SKILL`, `VAR`, `COMBAT`, `SAVE`, `DC`, `ABILITYPOOL`, `MOVEADD`, `HP`, or the corpus's own `WEAPONPROF=%LIST`-shaped category on e.g. Weapon Focus); further elements are the target and the value/formula expression. None of these are re-parsed or evaluated here -- this table stores what the corpus says, not a resolved game-mechanical delta.\n\n**The trailing qualifiers are no longer here.** SD-35 `AT-35-E6-003-SWEEP` cycle 7 moved the stacking label into `bonus_type` and every guard into `conditions`, in this crate's own schema, because the ingest spellings of both are the format's vocabulary and `decisions.md` §11 keeps that off the live side. The verbatim tails are kept converter-side in `pcgen_import::feat_effect_conditions`, whose round-trip test rebuilds each one from the fields below and proves nothing was lost.",
+          "description": "Pipe-delimited segments of the raw `BONUS:` token, verbatim, in source order. A token `BONUS:SAVE|Fortitude|2` yields `[\"SAVE\", \"Fortitude\", \"2\"]`; a token `BONUS:COMBAT|AC|1|TYPE=Dodge` yields `[\"COMBAT\", \"AC\", \"1\", \"TYPE=Dodge\"]`. Element 0 is the PCGen bonus category (`SKILL`, `VAR`, `COMBAT`, `SAVE`, `DC`, `ABILITYPOOL`, `MOVEADD`, `HP`, or the corpus's own `WEAPONPROF=%LIST`-shaped category on e.g. Weapon Focus); further elements are the target and the value/formula expression. None of these are re-parsed or evaluated here -- this table stores what the corpus says, not a resolved game-mechanical delta.\n\n**The trailing qualifiers are no longer here.** the ingest-vocabulary sweep (cycle 7) moved the stacking label into `bonus_type` and every guard into `conditions`, in this crate's own schema, because the ingest spellings of both are the format's vocabulary and `decisions.md` §11 keeps that off the live side. The verbatim tails are kept converter-side in `pcgen_import::feat_effect_conditions`, whose round-trip test rebuilds each one from the fields below and proves nothing was lost.",
           "items": {
             "type": "string"
           },
@@ -3243,7 +3243,7 @@
               "type": "null"
             }
           ],
-          "description": "What the character's own choice supplies to this bonus, when it supplies anything. `None` -- the overwhelming majority -- when every slot of `qualifiers` is fixed by the record.\n\n**The selection slot is no longer in `qualifiers`.** SD-35 `AT-35-E6-003-SWEEP` cycle 12 removed it, for the same reason cycle 7 removed the stacking label and the guards: the ingest spellings (`WEAPONPROF=%LIST` in the category slot, `%LIST` / `SCHOOL.%LIST` in the target slot, `var(\"SKILLRANK=%LIST\")` / `count(\"ABILITIES\",\"TYPE=FavoredClassBonus\")` in the value slot) are the format's vocabulary for \"whatever the player picked\", and `decisions.md` §11 keeps that off the live side. The verbatim pre-conversion qualifier list is kept converter-side in `pcgen_import::feat_effect_selections`, whose round-trip test rebuilds each one from this field and proves nothing was lost."
+          "description": "What the character's own choice supplies to this bonus, when it supplies anything. `None` -- the overwhelming majority -- when every slot of `qualifiers` is fixed by the record.\n\n**The selection slot is no longer in `qualifiers`.** the ingest-vocabulary sweep (cycle 12) removed it, for the same reason cycle 7 removed the stacking label and the guards: the ingest spellings (`WEAPONPROF=%LIST` in the category slot, `%LIST` / `SCHOOL.%LIST` in the target slot, `var(\"SKILLRANK=%LIST\")` / `count(\"ABILITIES\",\"TYPE=FavoredClassBonus\")` in the value slot) are the format's vocabulary for \"whatever the player picked\", and `decisions.md` §11 keeps that off the live side. The verbatim pre-conversion qualifier list is kept converter-side in `pcgen_import::feat_effect_selections`, whose round-trip test rebuilds each one from this field and proves nothing was lost."
         }
       },
       "required": [
@@ -3265,7 +3265,7 @@
           ]
         },
         "effect": {
-          "description": "Every `BONUS:` token the corpus record carries, verbatim, in source order. `None` when the record has no `BONUS:` token at all (104 of this catalog's 185 records -- e.g. every `ItemCreation` feat, whose real mechanical effect is a crafting-rule paragraph, not a numeric bonus). `Some(&[])` never occurs: an empty slice would be indistinguishable from \"no data gathered yet\", so absence is always `None`, mirroring `description`'s own `None`-when-absent rule and `EquipmentTableEntry.cost_gp`'s convention it already follows.\n\nDeliberately not collapsed into one flat numeric field the way `EquipmentStatEffect.armor_class_bonus` is. Real `cr_feats` `BONUS:` tokens are frequently PCGen formula expressions over runtime state -- e.g. Power Attack's damage bonus is `BONUS:VAR|PowerAttackDamageModifier|PowerAttackDamageBase*floor(PowerAttackModifier)`, which depends on `BAB` (base attack bonus) -- not a static literal the way an equipment item's `BONUS:COMBAT|AC|2|TYPE=Armor` is. Forcing every feat's effect into a single resolved integer here would fabricate a number the corpus does not give as a constant; resolving these formulas against real character state is a future cycle's job (SD-20 Epic 6's `feat_effect` damage-class criterion), not this table's.",
+          "description": "Every `BONUS:` token the corpus record carries, verbatim, in source order. `None` when the record has no `BONUS:` token at all (104 of this catalog's 185 records -- e.g. every `ItemCreation` feat, whose real mechanical effect is a crafting-rule paragraph, not a numeric bonus). `Some(&[])` never occurs: an empty slice would be indistinguishable from \"no data gathered yet\", so absence is always `None`, mirroring `description`'s own `None`-when-absent rule and `EquipmentTableEntry.cost_gp`'s convention it already follows.\n\nDeliberately not collapsed into one flat numeric field the way `EquipmentStatEffect.armor_class_bonus` is. Real `cr_feats` `BONUS:` tokens are frequently PCGen formula expressions over runtime state -- e.g. Power Attack's damage bonus is `BONUS:VAR|PowerAttackDamageModifier|PowerAttackDamageBase*floor(PowerAttackModifier)`, which depends on `BAB` (base attack bonus) -- not a static literal the way an equipment item's `BONUS:COMBAT|AC|2|TYPE=Armor` is. Forcing every feat's effect into a single resolved integer here would fabricate a number the corpus does not give as a constant; resolving these formulas against real character state is a future cycle's job (the `feat_effect` damage-class criterion), not this table's.",
           "items": {
             "$ref": "#/definitions/crb__feats__FeatEffectBonus"
           },
@@ -3827,7 +3827,7 @@
           "type": "array"
         },
         "has_spell_like_abilities": {
-          "description": "Whether the row carries a `BONUS:VAR|SLA_CL|<...>` token — PCGen's encoding of PF1's Spell-Like Abilities universal monster rule (caster level = Hit Dice, or an arithmetic wrapper of it).\n\n**Not** the more general `SPELLS:` token, deliberately: Linnorm (Crag) (`b1_races:269`) carries `BONUS:VAR|SLA_CL|HD` and its spell-like effects (`True Seeing ~ Constant`) reach the row only through an `ABILITY:` cross-reference, with no `SPELLS:` token anywhere on the line — gating on `SPELLS:` answered `false` for one of this seam's own already-committed fixtures (TDD red/green anchor, `run_monster_bar_check_clears_every_committed_monster_fixture`).\n\nA presence check only — never a count or a list of the spells themselves, which this ingest does not capture. Exists so a consumer can tell a monster with no spell-like abilities at all from one whose `SLA_CL` token simply was not parsed into anything else on this struct, which is the same \"absence must be honest\" reasoning `external_ability_refs` already carries for named abilities this book does not define. `spell_like_ability_caster_level` in `derived_evaluator_fixture_check` reads this field before applying PF1's Spell-Like Abilities universal monster rule, so a monster with no spell-like abilities at all is never served a caster level it has no use for (SD31-E6-F1-002, `OPEN-ISSUES.md` row 44).",
+          "description": "Whether the row carries a `BONUS:VAR|SLA_CL|<...>` token — PCGen's encoding of PF1's Spell-Like Abilities universal monster rule (caster level = Hit Dice, or an arithmetic wrapper of it).\n\n**Not** the more general `SPELLS:` token, deliberately: Linnorm (Crag) (`b1_races:269`) carries `BONUS:VAR|SLA_CL|HD` and its spell-like effects (`True Seeing ~ Constant`) reach the row only through an `ABILITY:` cross-reference, with no `SPELLS:` token anywhere on the line — gating on `SPELLS:` answered `false` for one of this seam's own already-committed fixtures (TDD red/green anchor, `run_monster_bar_check_clears_every_committed_monster_fixture`).\n\nA presence check only — never a count or a list of the spells themselves, which this ingest does not capture. Exists so a consumer can tell a monster with no spell-like abilities at all from one whose `SLA_CL` token simply was not parsed into anything else on this struct, which is the same \"absence must be honest\" reasoning `external_ability_refs` already carries for named abilities this book does not define. `spell_like_ability_caster_level` in `derived_evaluator_fixture_check` reads this field before applying PF1's Spell-Like Abilities universal monster rule, so a monster with no spell-like abilities at all is never served a caster level it has no use for (`OPEN-ISSUES.md` row 44).",
           "type": "boolean"
         },
         "key": {
@@ -3868,7 +3868,7 @@
           ]
         },
         "sla_cl_token": {
-          "description": "The row's `BONUS:VAR|SLA_CL|<value>` trailing value, verbatim, when [`Self::has_spell_like_abilities`] is `true`; `None` otherwise.\n\n**Load-bearing, not decorative** (SD31-E6-F9-003, `OPEN-ISSUES.md` row 44's own follow-on, already forecast in `progress.md`'s `SD31-E6-F11-002` receipt as \"a follow-on within THIS seam\"). PF1's Universal Monster Rule states a spell-like ability's caster level \"equal[s] its Hit Dice\" **unless otherwise noted**, and the corpus routinely notes otherwise: `BONUS:VAR|SLA_CL|HD` and `BONUS:VAR|SLA_CL|max(TL,1)` (PCGen's own two equivalent spellings of \"apply the generic rule\") coexist, record by record, with a bare literal override — Couatl (`b1_races:74`) carries `BONUS:VAR|SLA_CL|9` while its own `MONSTERCLASS:Couatl Outsider:12` states 12 Hit Dice; Demon (Glabrezu) (`b1_races:95`) carries `BONUS:VAR|SLA_CL|14` against 12 HD. Neither is a defect — both are the corpus correctly stating the printed stat block's actual SLA caster level, which sometimes differs from HD exactly as the rule's own \"unless otherwise noted\" clause anticipates. Before this field existed, `spell_like_ability_caster_level` had no way to see the override and always applied the generic HD rule, which is silently WRONG for every monster whose row carries one (re-derived corpus-wide this cycle: the majority of the registry's own already-shipped, `has_spell_like_abilities`-true monsters carry an override, not the bare `HD`/`max(TL,1)` spelling — verified sampling every derived- grounded `monster` unit's own corpus row, not assumed from the shape of the 7 already-committed fixtures, all of which happen to be the bare-`HD` case and so never surfaced the gap).",
+          "description": "The row's `BONUS:VAR|SLA_CL|<value>` trailing value, verbatim, when [`Self::has_spell_like_abilities`] is `true`; `None` otherwise.\n\n**Load-bearing, not decorative** (`OPEN-ISSUES.md` row 44's own follow-on). PF1's Universal Monster Rule states a spell-like ability's caster level \"equal[s] its Hit Dice\" **unless otherwise noted**, and the corpus routinely notes otherwise: `BONUS:VAR|SLA_CL|HD` and `BONUS:VAR|SLA_CL|max(TL,1)` (PCGen's own two equivalent spellings of \"apply the generic rule\") coexist, record by record, with a bare literal override — Couatl (`b1_races:74`) carries `BONUS:VAR|SLA_CL|9` while its own `MONSTERCLASS:Couatl Outsider:12` states 12 Hit Dice; Demon (Glabrezu) (`b1_races:95`) carries `BONUS:VAR|SLA_CL|14` against 12 HD. Neither is a defect — both are the corpus correctly stating the printed stat block's actual SLA caster level, which sometimes differs from HD exactly as the rule's own \"unless otherwise noted\" clause anticipates. Before this field existed, `spell_like_ability_caster_level` had no way to see the override and always applied the generic HD rule, which is silently WRONG for every monster whose row carries one (re-derived corpus-wide this cycle: the majority of the registry's own already-shipped, `has_spell_like_abilities`-true monsters carry an override, not the bare `HD`/`max(TL,1)` spelling — verified sampling every derived- grounded `monster` unit's own corpus row, not assumed from the shape of the 7 already-committed fixtures, all of which happen to be the bare-`HD` case and so never surfaced the gap).",
           "type": [
             "string",
             "null"
@@ -3904,7 +3904,7 @@
           "type": "array"
         },
         "stat_adjustments": {
-          "description": "Every `BONUS:STAT|<abbrev-list>|<amount>` token on the row, one record per ability (`companion_chassis::StatAdjustment`, reused rather than duplicated — the two chassis kinds parse the identical PCGen token).\n\n**An adjustment, never a score** (SD31-E6-F1-002, `OPEN-ISSUES.md` row 26). PCGen computes a monster's actual ability scores at runtime from a base template plus these tokens plus whatever the row's other `BONUS:` fields add, and this ingest does not compute the result — exactly as [`Self::monster_class`] carries the hit-dice token without computing hit points. A token whose amount is not a literal integer (a formula, e.g. `BONUS:STAT|STR|MutagenicMaulerMutagenStatBonus`) is **skipped**, not guessed: there is no formula interpreter here, and a wrong number in an ability column is worse than an absent one.",
+          "description": "Every `BONUS:STAT|<abbrev-list>|<amount>` token on the row, one record per ability (`companion_chassis::StatAdjustment`, reused rather than duplicated — the two chassis kinds parse the identical PCGen token).\n\n**An adjustment, never a score** (`OPEN-ISSUES.md` row 26). PCGen computes a monster's actual ability scores at runtime from a base template plus these tokens plus whatever the row's other `BONUS:` fields add, and this ingest does not compute the result — exactly as [`Self::monster_class`] carries the hit-dice token without computing hit points. A token whose amount is not a literal integer (a formula, e.g. `BONUS:STAT|STR|MutagenicMaulerMutagenStatBonus`) is **skipped**, not guessed: there is no formula interpreter here, and a wrong number in an ability column is worse than an absent one.",
           "items": {
             "$ref": "#/definitions/StatAdjustment"
           },
