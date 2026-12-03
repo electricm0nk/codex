@@ -1,0 +1,86 @@
+[
+  {
+    "id": "campaign-party-resources-edit",
+    "status": "green",
+    "screenshot": "/home/ubuntu/workspace/repos/codex/.worktrees/stc45-editor/docs/stc/stc-45-abilities-feedback/artifacts/epic_5/e5.3/smoke/campaign-party-resources-edit.png",
+    "rendered_excerpt": "☰ Menu\n✕\nResources Campaign — Pathfinder 1e\nHelp\nCHARACTERS (0)\n\nNo characters yet. A character joins from its sheet's Campaign dialog, which copies it into this folder's Characters/.\n\nParty Resources\nAdventure Log\nMaps\nWiki\nSaved\n\n\n\nParagraph\n\n\n\n\n\nParty Resources\n\nWhat the party holds in common. Edit this file freely; Codex never moves anything from it to a character.\n\n\t\t\t\t\t\n\nItem\nQty\nValue (gp)\n",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-editor-KBExbY/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [],
+      "deleted": [],
+      "leftover": [],
+      "errors": {}
+    }
+  },
+  {
+    "id": "campaign-adventure-log-plus",
+    "status": "green",
+    "screenshot": "/home/ubuntu/workspace/repos/codex/.worktrees/stc45-editor/docs/stc/stc-45-abilities-feedback/artifacts/epic_5/e5.3/smoke/campaign-adventure-log-plus.png",
+    "rendered_excerpt": "☰ Menu\n✕\nLog Campaign — Pathfinder 1e\nHelp\nCHARACTERS (0)\n\nNo characters yet. A character joins from its sheet's Campaign dialog, which copies it into this folder's Characters/.\n\nParty Resources\nAdventure Log\nMaps\nWiki\n+\nSession\tIn-game date\tAuthor\tTitle\n2026-12-03\t\tSmoke DM\tThe Sunken Road\n\n\n\nBlock type\n\n\n\n\n\n\n\nThe files in /tmp/codex-ui-smoke-stc45-editor-KBExbY/data/Log Campaign. Open the folder",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-editor-KBExbY/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [],
+      "deleted": [],
+      "leftover": [],
+      "errors": {}
+    }
+  },
+  {
+    "id": "campaign-map-pin",
+    "status": "red",
+    "screenshot": "/home/ubuntu/workspace/repos/codex/.worktrees/stc45-editor/docs/stc/stc-45-abilities-feedback/artifacts/epic_5/e5.3/smoke/campaign-map-pin.FAILED.png",
+    "rendered_excerpt": "",
+    "reason": "target not found: 'Create campaign (no element named 'Create campaign')' at row step 10/28 (click \"Create campaign\")",
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-editor-KBExbY/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [],
+      "deleted": [],
+      "leftover": [],
+      "errors": {}
+    }
+  },
+  {
+    "id": "campaign-wiki-page-and-backlink",
+    "status": "green",
+    "screenshot": "/home/ubuntu/workspace/repos/codex/.worktrees/stc45-editor/docs/stc/stc-45-abilities-feedback/artifacts/epic_5/e5.3/smoke/campaign-wiki-page-and-backlink.png",
+    "rendered_excerpt": "☰ Menu\n✕\nWiki Campaign — Pathfinder 1e\nHelp\nCHARACTERS (0)\n\nNo characters yet. A character joins from its sheet's Campaign dialog, which copies it into this folder's Characters/.\n\nParty Resources\nAdventure Log\nMaps\nWiki\nSearch\n+ Page\n+ Folder\nRename\nDelete\n▸ Wiki/ (0)\n▸ Factions/ (0)\n▸ Items/ (0)\n▸ NPCs/ (0)\n▸ Places/ (1)\nHarbor District\nWiki/Places/Harbor District.md\n\n\n\n\nBlock type\n\n\n\n\n\nHarbor Di",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-editor-KBExbY/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [],
+      "deleted": [],
+      "leftover": [],
+      "errors": {}
+    }
+  },
+  {
+    "id": "campaign-wiki-search",
+    "status": "green",
+    "screenshot": "/home/ubuntu/workspace/repos/codex/.worktrees/stc45-editor/docs/stc/stc-45-abilities-feedback/artifacts/epic_5/e5.3/smoke/campaign-wiki-search.png",
+    "rendered_excerpt": "☰ Menu\n✕\nSearch Campaign — Pathfinder 1e\nHelp\nCHARACTERS (0)\n\nNo characters yet. A character joins from its sheet's Campaign dialog, which copies it into this folder's Characters/.\n\nParty Resources\nAdventure Log\nMaps\nWiki\nSearch\nMoonwell ShrineWiki/Moonwell Shrine.md — title\n--- title: \"Moonwell Shrine\" type: \"Wiki\" tags: [] --- # Moonwell Shrine\n+ Page\n+ Folder\nRename\nDelete\n▸ Wiki/ (1)\nMoonwell ",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-editor-KBExbY/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [],
+      "deleted": [],
+      "leftover": [],
+      "errors": {}
+    }
+  },
+  {
+    "id": "campaign-wiki-page-type-save-reopen",
+    "status": "green",
+    "screenshot": "/home/ubuntu/workspace/repos/codex/.worktrees/stc45-editor/docs/stc/stc-45-abilities-feedback/artifacts/epic_5/e5.3/smoke/campaign-wiki-page-type-save-reopen.png",
+    "rendered_excerpt": "☰ Menu\n✕\nTyping Campaign — Pathfinder 1e\nHelp\nCHARACTERS (0)\n\nNo characters yet. A character joins from its sheet's Campaign dialog, which copies it into this folder's Characters/.\n\nParty Resources\nAdventure Log\nMaps\nWiki\nSearch\n+ Page\n+ Folder\nRename\nDelete\n▸ Wiki/ (1)\nLantern Quay\n▸ Factions/ (0)\n▸ Items/ (0)\n▸ NPCs/ (0)\n▸ Places/ (0)\nWiki/Lantern Quay.md\n\n\n\n\nBlock type\n\n\n\n\n\nLantern Quay\n\nThe fe",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-editor-KBExbY/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [],
+      "deleted": [],
+      "leftover": [],
+      "errors": {}
+    }
+  }
+]

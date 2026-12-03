@@ -86,7 +86,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E4.MC | Merge check for Epic 4 | fable | todo | E4.13 | import | all | — | C | |
 | E5.1 | The editor and its round trip | opus | complete | C0 | editor | no | — | B | `artifacts/epic_5/E5.1_cycle_receipt.md` / `8a7cd448fa` |
 | E5.2 | Wikilinks, image drop, autosave, the limit | opus | complete | E5.1 | editor | no | — | B | `artifacts/epic_5/E5.2_cycle_receipt.md` / `02c88dad8e` |
-| E5.3 | The campaign tabs use it | opus | todo | E5.2 | editor | 1 | — | B | `artifacts/epic_5/E5.3_cycle_receipt.md` / `3d330e24a7` (UI smoke rows not run: needs a cargo slot) |
+| E5.3 | The campaign tabs use it | opus | complete | E5.2 | editor | 1 | — | B | `artifacts/epic_5/E5.3_cycle_receipt.md` / `3d330e24a7`, `1d3b5d0cdb` |
 | E5.4 | The text boxes use it | opus | todo | E5.3 | editor | 1 | sheet | B | |
 | E5.5 | CodeMirror leaves | opus | todo | E5.4 | editor | no | — | B | |
 | E5.6 | The printed sheet renders Markdown | opus | todo | E5.5 | editor | 1 | — | B | |
