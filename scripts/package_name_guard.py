@@ -86,8 +86,9 @@ C_EXT = {".rs": "rust", ".ts": "js", ".tsx": "js", ".js": "js", ".jsx": "js",
          ".mjs": "js", ".cjs": "js", ".typ": "c", ".css": "c", ".c": "c",
          ".h": "c", ".go": "c", ".java": "c"}
 HASH_EXT = {".py": "py", ".sh": "sh", ".bash": "sh", ".yml": "hashdata",
-            ".yaml": "hashdata", ".toml": "hashdata", ".ftl": "hashdata",
+            ".yaml": "hashdata", ".toml": "hashdata",
             ".env": "hashdata", ".cfg": "hashdata", ".ini": "hashdata"}
+FTL_EXT = ".ftl"  # FreeMarker template: `<#-- ... -->` is a comment, the rest is output text (data)
 LINEHASH_EXT = {".txt", ".tsv", ".csv", ".lst", ".pcg"}  # '#' opens a comment only at line start
 HASH_NAMES = {".gitignore", ".gitattributes", ".dockerignore", "Dockerfile", "Makefile"}
 CODE_LANGS = {"rust", "js", "c", "py", "sh"}
@@ -123,6 +124,8 @@ def language(rel, text):
     ext = ("." + name.rsplit(".", 1)[-1]) if "." in name.lstrip(".") else ""
     if ext in C_EXT:
         return C_EXT[ext]
+    if ext == FTL_EXT:
+        return "ftl"
     if ext in HASH_EXT:
         return HASH_EXT[ext]
     if name in HASH_NAMES:
@@ -328,6 +331,7 @@ def lex_hashdata(text):
 
 
 LINEHASH_COMMENT = re.compile(r"^[ \t]*#[^\n]*", re.M)
+FTL_COMMENT = re.compile(r"<#--.*?-->", re.S)
 HTML_COMMENT = re.compile(r"<!--.*?-->|/\*.*?\*/|(?:^|(?<=[ \t]))//[^\n]*", re.S | re.M)
 
 
@@ -340,6 +344,8 @@ def lex(text, lang):
         return lex_pattern(text, LINEHASH_COMMENT)
     if lang == "html":
         return lex_pattern(text, HTML_COMMENT)
+    if lang == "ftl":
+        return lex_pattern(text, FTL_COMMENT)
     if lang in ("rust", "js", "c"):
         return lex_c(text, lang)
     if lang == "py":

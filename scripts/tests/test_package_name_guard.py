@@ -170,6 +170,10 @@ class PerLanguage(unittest.TestCase):
         # A JS '...' or "..." string never crosses a line end, so JSX prose cannot open one.
         self.assertEqual(counts("apps/a.tsx", TSX_APOSTROPHE), {})
 
+    def test_a_freemarker_comment_is_a_comment_and_its_output_text_still_counts(self):
+        text = "<#ftl encoding=\"UTF-8\" >\n<#-- @N@ header\n     still @N@ comment -->\nNAME=@N@ ${pc.name}\n"
+        self.assertEqual(counts("scripts/x.txt.ftl", text), {ST: 1})
+
     def test_line_comment_data(self):
         self.assertEqual(counts("tests/fixtures/a_input.txt", TXT), {ST: 1, PR: 1})
 
