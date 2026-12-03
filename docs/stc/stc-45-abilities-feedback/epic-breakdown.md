@@ -125,7 +125,8 @@ For every line kind in PCGen's own test characters and in the local samples (rea
 never copied), list where `crates/codex-ingest/src/pcg_import/map.rs` `MAPPING` sends it and which app field
 holds that kind of thing. Output: `artifacts/epic_0/pcg-line-routing.tsv`: line kind, count, today's target, the
 right target, verdict (`right`, `custom-wrong`, `dropped`, `custom-right`).
-**Acceptance:** `LANGUAGE`, `CHARACTERBIO`, `DESC`, `NOTE` are rows with verdict `custom-wrong`; the receipt
+**Acceptance:** `LANGUAGE`, `CHARACTERBIO`, `CHARACTERDESC`, `NOTE` are rows with verdict `custom-wrong` (E0.8 corrected
+`DESC`: no `.pcg` line starts `DESC:`; it is a tag on `ABILITY` lines, and PCGen's description line is `CHARACTERDESC`); the receipt
 states the file count it read and that no sample content is in the output (kinds and counts only).
 
 ### E0.9 — the equipment name census (opus; no cargo)
