@@ -126,7 +126,7 @@ Each is a cheap check of the pre-change tree, not the card's full acceptance com
 |---|---|---|---|---|
 | C0 | 2026-12-03 | complete | `ae2e264204` | `artifacts/cycle_0/C0_cycle_receipt.md` |
 | C1 | 2026-12-03 | complete | (this commit) | `artifacts/cycle_0/C1_cycle_receipt.md` |
-| E1.1 | 2026-12-03 | complete | `1728533a0b` | `artifacts/epic_1/E1.1_cycle_receipt.md` |
+| E1.1 | 2026-12-03 | complete | `d5f4415be2` | `artifacts/epic_1/E1.1_cycle_receipt.md` |
 
 ## Discovered
 

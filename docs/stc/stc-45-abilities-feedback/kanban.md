@@ -41,7 +41,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E0.10 | Re-run the class-feature census; the table of counted things | opus | todo | E0.7 | engine | 1 | — | A | |
 | E0.P | The run plan | opus | todo | E0.4, E0.9, E0.10 | main | no | — | A | |
 | E0.MC | Merge check for Epic 0 | fable | todo | E0.P | main | all | — | A | |
-| E1.1 | PCGen exports every printed value; a PDF per character | opus | complete | C0 | tests | no | — | A | `artifacts/epic_1/E1.1_cycle_receipt.md` / `1728533a0b` |
+| E1.1 | PCGen exports every printed value; a PDF per character | opus | complete | C0 | tests | no | — | A | `artifacts/epic_1/E1.1_cycle_receipt.md` / `d5f4415be2` |
 | E1.2 | The comparison compares every value and only goes down | fable | todo | E1.1 | tests | 1 | — | A | |
 | E1.3 | The builds: one per class, real play, slots filled | opus | todo | E1.2 | tests | no | — | A | |
 | E1.4 | Make the characters in PCGen | opus | todo | E1.3 | tests | no | — | A | |
