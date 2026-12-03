@@ -28,7 +28,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | ID | Card | Tier | Status | Depends on | Lane | Cargo | Gate | Run | Receipt / SHA |
 |---|---|---|---|---|---|---|---|---|---|
 | C0 | Launch: pre-launch list, placeholder gate, the run script | lead | complete | — | main | no | — | A | `artifacts/cycle_0/C0_cycle_receipt.md` / `ae2e264204` |
-| C1 | Version 0.45.0, the release pointer, interim notes | sonnet | todo | C0 | main | no | — | A | |
+| C1 | Version 0.45.0, the release pointer, interim notes | sonnet | complete | C0 | main | no | — | A | `artifacts/cycle_0/C1_cycle_receipt.md` |
 | E0.1 | The wait helper | sonnet | todo | C0 | main | no | — | A | |
 | E0.2 | The busy mark in timing | sonnet | todo | E0.1 | main | no | — | A | |
 | E0.3 | The run script reads the board; closure list first; receipt scope | opus | todo | E0.2 | main | no | — | A | |

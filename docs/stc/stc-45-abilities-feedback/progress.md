@@ -125,6 +125,7 @@ Each is a cheap check of the pre-change tree, not the card's full acceptance com
 | Card | Date | Status | SHA | Receipt |
 |---|---|---|---|---|
 | C0 | 2026-12-03 | complete | `ae2e264204` | `artifacts/cycle_0/C0_cycle_receipt.md` |
+| C1 | 2026-12-03 | complete | (this commit) | `artifacts/cycle_0/C1_cycle_receipt.md` |
 
 ## Discovered
 
