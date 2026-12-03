@@ -23,8 +23,10 @@ census (`src/rules_core/ability_budget.rs:2608-2973`, fixture `tests/fixtures/ab
 
 | Unit kind | Baseline | Command |
 |---|---|---|
-| Sites the converted data cannot reach (`PI redaction:` 35, `converter:` 7) | 42 — **quoted** from SD-43 E3.30, 2026-11-28; not re-run | `cargo test --locked -j 8 --lib ability_budget_class_features_census_every_class_granted_choice_site -- --ignored --nocapture 2>&1 \| awk '/unreachable/' \| awk -F'cause: ' '{split($2,a,":"); c[a[1]]++} END{for(k in c) print c[k], k}'` (E0.10 fixes the exact awk to the output's real shape) |
-| Sites behind an engine gate | 6 — quoted, same source | the same |
+| Choice sites the census lists | 1329 — measured by E0.10 on `7ba799db56`, 2026-12-03 | `awk -F' [\|] ' '/^\| /{t+=$4} END{print t}' artifacts/epic_0/class-feature-census.txt` (the census output; re-made by `cargo test --locked -j 8 --lib ability_budget_class_features_census_every_class_granted_choice_site -- --ignored --nocapture`) |
+| Sites by state | reachable 1001, own sub-tab 224, unreachable 47, removes picks 30, granted (one option) 24, data gap 2, granted (its class's domains) 1 — of 1329 | `awk -F' [\|] ' '/^\| /{s[$2]+=$4} END{for(k in s) print s[k], k}' artifacts/epic_0/class-feature-census.txt` |
+| Sites the converted data cannot reach (`PI redaction:` 35, `converter:` 6) | 41 of 1329 — measured by E0.10 (was 42 quoted from SD-43 E3.30 with `converter:` 7; corrected) | `awk -F' [\|] ' '$2=="unreachable"{split($3,a,":"); c[a[1]]+=$4} END{for(k in c) print c[k], k}' artifacts/epic_0/class-feature-census.txt` (a second count in Python agrees: E0.10 receipt) |
+| Sites behind an engine gate (`engine gate:`) | 6 of 1329 — measured by E0.10; unchanged | the same |
 
 ## §2 The counted thing a character has (E2.5 – E2.8)
 
