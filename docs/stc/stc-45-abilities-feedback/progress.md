@@ -134,3 +134,4 @@ Each is a cheap check of the pre-change tree, not the card's full acceptance com
 ## Open blockers
 
 (none)
+| E0.1 | 2026-12-03 | complete | (this commit) | `artifacts/epic_0/E0.1_cycle_receipt.md` |

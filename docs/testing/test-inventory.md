@@ -14,7 +14,7 @@ tier (`scripts/slow-tier.tsv`); `run_cost` is seconds, the sum of the unit's per
 `cargo test` sweep, `-` where no per-test time was measured (every non-Rust unit); `renamed_from` is the unit's
 earlier path, `-` if it kept its name.
 
-1343 units.
+1344 units.
 
 | path | kind | purpose | verdict | evidence | tier | run_cost | renamed_from |
 |---|---|---|---|---|---|---|---|
@@ -633,6 +633,7 @@ earlier path, `-` if it kept its name.
 | scripts/tests/test_token_coverage.py | python | The token coverage ledger counts units per token type, and its check fails on double counts, uncovered units, mismatched refusals, stale ledgers and broken rule files. | KEEP | Tests scripts/token_coverage.py, the token-coverage stage in scripts/verify.sh; red-green plants for each check | default | - | - |
 | scripts/tests/test_transcribe_monster_tables.py | python | The monster table transcriber finds book files, keeps old tables on failure, follows bundle rows, ships PI rows renamed or redacted, resolves facets and joins multi-DESC text. | KEEP | Tests live scripts/transcribe_monster_tables.py (28 consumers) | default | - | - |
 | scripts/tests/test_transcribers_write_the_data_package.py | python | The companion and monster transcribers write typed guards and rules words into the rules-tables data package and write nothing on a refused transcription. | KEEP | Tests live transcribe_companion_tables.py and transcribe_monster_tables.py package writes | default | - | - |
+| scripts/tests/test_wait_for.py | python | The wait helper refuses a pid, file or gh run that does not exist (exit 2, 'does not exist'), refuses a missing or zero time limit, returns 0 when the pid exits / the file stops growing / the run completes, and exits 3 printing the state when the limit is reached. | KEEP | Self-test of scripts/wait_for.py | default | - | - |
 | scripts/tranche/tests/test_validate_tranche_notes.py | python | The release-notes validator passes a complete manifest and fails on missing or empty sections, wrong order, unknown channel, mismatched id or a notes path outside the manifest dir. | KEEP | Tests live scripts/tranche/validate-tranche-notes.py (5 consumers) through its CLI | default | - | - |
 | src/bin/class_census.rs | rust-src | Checks that the class-census CLI's computed and blocked counts partition exactly the non-prestige classes it swept, never the full census. | SLOW | KEEP-worthy, too slow for the default run: its 1 test (tests::partition_non_prestige_never_folds_in_the_prestige_ids) measured 851.382 s; it sweeps every non-prestige class through the engine; command: gunzip -c docs/stc/stc-44-test-and-package-hygiene/artifacts/epic_0/E0.1/local-root-cold.tsv.gz \| awk -F'\t' '$1 ~ /src\/bin\/class_census/' | default+slow 1 | 851.4 | - |
 | src/campaign/adventure_log.rs | rust-src | Checks Adventure Log entry creation, ordering, listing of unreadable entries and single-key frontmatter edits in a campaign folder. | KEEP | Behaviour the product keeps: Adventure Log entries are created with frontmatter, sorted by session start, listed even with missing frontmatter, and edited one key at a time without rewriting hand edits; 5 tests, 0.06 s. | default | 0.1 | - |
