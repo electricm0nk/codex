@@ -17,6 +17,63 @@ sys.path.insert(0, "scripts")
 import package_name_guard as guard  # noqa: E402
 
 COUNTED = set(guard.COUNTED_CLASSES)
+# --- D-15 prose rules: drop the package token and the card id, keep the rest of the sentence ---
+PK=r"(?:SD-?\d+|sd-?\d+|[Tt]ranche-\d+(?:-[a-z]+)?)"
+PKRE=re.compile(r"(?<![A-Za-z0-9])"+PK+r"(?![0-9])",re.I)
+DOC=r"(?:`?[\w./-]+\.md`?(?: ?(?:§|row |rows )[\w.'§ \-/]*)?|§[\w.'\-]+(?: [A-Z]+-?\d+)?)"
+
+def lead_cut(v):
+    """v starts with a package token: drop the citation prefix up to the first depth-0 ': ' or '. '."""
+    depth=0; i=0
+    while i<len(v):
+        c=v[i]
+        if c=='(': depth+=1
+        elif c==')': depth=max(0,depth-1)
+        elif depth==0 and v.startswith(': ',i): return v[i+2:]
+        elif depth==0 and v.startswith('. ',i) and not re.match(r'.*\b(?:E\d+|§\d+)$', v[:i]): return v[i+2:]
+        elif depth==0 and v.startswith('. ',i): return v[i+2:]
+        i+=1
+    return None
+
+def clean_paren(m):
+    inner=m.group(1)
+    if not PKRE.search(inner): return m.group(0)
+    # "(SD-43: x)" -> "(x)"
+    inner2=re.sub(r"^"+PK+r"(?:[ -]E[\w.]+)*(?: ?\([^()]*\))?: ","",inner)
+    if inner2!=inner and not PKRE.search(inner2): return " ("+inner2+")"
+    parts=[p.strip() for p in re.split(r'(?:[;,]| and | \+ )\s*',inner) if p.strip()]
+    keep=[p for p in parts if not PKRE.search(p) and not re.fullmatch(DOC,p) and not re.fullmatch(r"(?:E\d[\w.]*|R\d+|OPERATOR [A-Z0-9 +-]+|operator rulings? [R\d, ]+)",p)]
+    return " ("+", ".join(keep)+")" if keep else ""
+
+def strip(v):
+    o=v
+    if re.match(PK,v,re.I):
+        c=lead_cut(v)
+        if c is not None and c:
+            v=c[0].upper()+c[1:]
+    v=re.sub(r" ?\(((?:[^()]|\([^()]*\))*)\)",clean_paren,v)
+    v=re.sub(r"(?<=[.;)] )"+PK+r"(?:[ -]E[\w.]+)*(?: \([^()]*\))?: (\w)",lambda m:m.group(1).upper(),v)
+    v=re.sub(r"(?<=[;,] )(?:rewritten|re-?run|re-?checked|moved|added|extended|widened|updated) (?:by |in )?"+PK+r"(?:[ -]E[\w.]+)*",lambda m:m.group(0).split()[0],v)
+    v=re.sub(r" (?:in|by) "+PK+r"(?=[.,;])","",v)
+    v=re.sub(r"\b(since|until|before|after) "+PK+r"(?: E[\w.]+)? (?=[a-z])",r"\1 then ",v)
+    v=re.sub(r"  +"," ",v)
+    return v
+
+
+JSON_STR = re.compile(r'"((?:[^"\\]|\\.)*)"')
+
+
+def rewrite_json_strings(text):
+    """Every JSON string on the line that is prose (holds a space) and names a package."""
+    return JSON_STR.sub(lambda m: '"' + strip(m.group(1)) + '"'
+                        if " " in m.group(1) and PKRE.search(m.group(1)) else m.group(0), text)
+
+
+def rule_json_prose(path, text):
+    new = rewrite_json_strings(text)
+    return new, new != text and not guard.NAME_RE.search(new)
+
+
 PROVENANCE_PKG = re.compile(r"^provenance=programs/codex/requirements/\S*$")
 
 
@@ -38,6 +95,7 @@ def rule_p(path, text):
 
 RULES = {
     "P": (lambda p: p.startswith("tests/fixtures/"), rule_p),
+    "U": (lambda p: p == "apps/desktop/scripts/ui-smoke/spec.json", rule_json_prose),
 }
 
 
