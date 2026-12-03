@@ -84,7 +84,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E4.13 | Clear the difference table | opus | todo | E4.12 | import | 1 | — | C | |
 | E4.MC | Merge check for Epic 4 | fable | todo | E4.13 | import | all | — | C | |
 | E5.1 | The editor and its round trip | opus | complete | C0 | editor | no | — | B | `artifacts/epic_5/E5.1_cycle_receipt.md` / `8a7cd448fa` |
-| E5.2 | Wikilinks, image drop, autosave, the limit | opus | todo | E5.1 | editor | no | — | B | |
+| E5.2 | Wikilinks, image drop, autosave, the limit | opus | complete | E5.1 | editor | no | — | B | `artifacts/epic_5/E5.2_cycle_receipt.md` / `02c88dad8e` |
 | E5.3 | The campaign tabs use it | opus | todo | E5.2 | editor | no | — | B | |
 | E5.4 | The text boxes use it | opus | todo | E5.3 | editor | no | sheet | B | |
 | E5.5 | CodeMirror leaves | opus | todo | E5.4 | editor | no | — | B | |
