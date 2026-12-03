@@ -210,3 +210,4 @@ Open now: (none)
 | E3.2 | 2026-12-03 | declined | `7a04e095a6` | `artifacts/epic_3/E3.2_cycle_receipt.md` |
 | E3.2 | 2026-12-03 | complete (attempt 2: already true, standing ruling) | `7a04e095a6` | `artifacts/epic_3/E3.2_cycle_receipt.md` |
 | E0.P | 2026-12-03 | complete | `a64da29eaf` | `artifacts/epic_0/E0.P_cycle_receipt.md` |
+| E3.3 | 2026-12-03 | complete | `1187538a91` | `artifacts/epic_3/E3.3_cycle_receipt.md` |

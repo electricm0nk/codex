@@ -13,7 +13,7 @@ status: planning — 85 cards at authoring
 
 ## §0 Parallel / serial map (read this first)
 
-85 cards at authoring, 89 with the discovered E8.7, E8.8, E8.10 (first numbered E8.9) and C2 (the lead, from the relayed ruling of `decisions.md §11d`) (`awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'`). `kanban.md` carries the same values
+85 cards at authoring, 90 with the discovered E8.7, E8.8, E8.10 (first numbered E8.9) and C2 (the lead, from the relayed ruling of `decisions.md §11d`) and E3.9 (found by E3.3) (`awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'`). `kanban.md` carries the same values
 per row and is what the script reads.
 
 | Epic | Cards | Parallel? | Tier | Notes |
@@ -22,7 +22,7 @@ per row and is what the script reads.
 | **E0 — instruments and censuses first** | E0.1 – E0.10, E0.P, E0.MC | yes-after-C0: lane `main` (E0.1 → E0.2 → E0.3 → E0.4), lane `import` (E0.5 → E0.8 → E0.9), lane `engine` (E0.6 → E0.7 → E0.10); then E0.P, E0.MC | sonnet for E0.1, E0.2, E0.4; opus for the rest | The censuses run no build except E0.7 and E0.10 (1 cargo slot each). E0.4 holds all three slots and the `gate` token |
 | **E1 — the import test set and the comparison** | E1.1 – E1.7, E1.MC | lane `tests`, serial; starts after C0, beside E0 | opus | E1.4 and E1.5 run PCGen (Java, not cargo; about 45 s per file). E1.7 writes the population E4.13 clears. **Run A ends at E1.MC** |
 | **E2 — counts, adds and picks** | E2.1 – E2.10, E2.MC | lane `engine`, serial; yes-after-E1.MC, beside E3 and E5 | opus | Three chains in one lane because all touch `ability_budget.rs` and `abilities.rs`: sites (E2.1 → E2.4), adds (E2.5 → E2.8), repeats (E2.9 → E2.10). Cards that touch a hot file hold its token |
-| **E3 — gear and weapons** | E3.1 – E3.8, E3.MC | lane `gear`, serial; yes-after-E1.MC | opus | E3.3 – E3.6 are engine cards under `src/rules_core/`; E3.7 and E3.8 show the numbers. E3.1, E3.2 hold `hub` |
+| **E3 — gear and weapons** | E3.1 – E3.9, E3.MC | lane `gear`, serial; yes-after-E1.MC | opus | E3.3 – E3.6 are engine cards under `src/rules_core/`; E3.7 and E3.8 show the numbers. E3.1, E3.2, E3.9 hold `hub`. E3.9 was found by E3.3 (discovered) and runs after E3.6, before E3.7 |
 | **E5 — one editor** | E5.1 – E5.6, E5.MC | lane `editor`, serial; yes-after-E1.MC | opus | Frontend only until E5.6 (print). E5.4 holds `sheet` |
 | **E8 — spells** | E8.1 – E8.9, E8.MC | lane `spells`, serial; yes-after-E1.MC; E8.4 also waits for E2.6 | opus | E8.3 holds `sheet`. E8.6 writes `print/blocks/spells.rs`; no other card does. E8.7 – E8.9 were found by E8.1 (discovered); E8.7 and E8.8 write engine code under `src/rules_core/pilot_compute/`, beside lane `engine` |
 | **E4 — the import** | E4.1 – E4.13, E4.MC | lane `import`, serial; yes-after-E2.MC and E3.MC | opus | **E4.13 is a population card:** one discovered card per mechanism of E1.7's table. **Run C** |
@@ -384,6 +384,15 @@ the band table, the firearm lines. Every number is an engine explanation row, ne
 band table and the firearm lines.
 **Acceptance:** `print_pf_blocks` test; the lead reads the printed PDF of Aonghus's shape (the committed
 Swashbuckler/Gunslinger build) and quotes the weapon block.
+
+### E3.9 — a weapon's +N and copy rows reach each iterative attack (opus; cargo 1; hub) — discovered by E3.3
+E3.3's rows `combat.weapon_iterative_attack.<weapon>.<n>` hold the engine's attack total less 5 per step. The desktop
+adds a weapon's `+N` or masterwork bonus and a mis-sized copy's penalty to `combat.weapon_attack_bonus.<weapon>` only,
+and files a copy's own `combat.weapon_attack_bonus.<copy_row>` (`push_weapon_attack_enhancement`, `character_hub.rs`).
+Add the same terms to each iterative row of the weapon, and file a copy's iterative rows beside its copy row, so
+attack 1 always equals the attack row the tab and the print read. E3.7 and E3.8 read these rows.
+**Acceptance:** a desktop test: a `+1` weapon at base attack +11 reads three iterative rows, the first equal to its
+attack row, each 5 apart; a second copy with another `+N` reads its own three.
 
 ### E3.MC — merge check for Epic 3 (fable; cargo all)
 **Acceptance:** G-E3; DoD rows 5 and 6.

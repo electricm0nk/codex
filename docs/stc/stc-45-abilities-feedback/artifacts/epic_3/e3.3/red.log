@@ -1,0 +1,10 @@
+$ git grep -qi 'iterative' -- apps/desktop/src/characterHub/weaponsTabModel.ts src/rules_core/pilot_compute_corpus.rs; echo "exit=$?"
+exit=1
+$ cargo test --locked --lib iterative_attack_row_tests   (test written, production code unchanged)
+assertion `left == right` failed: base attack +1: []
+  left: 0
+ right: 1
+assertion `left == right` failed: three attacks, 5 apart
+  left: []
+ right: [15, 10, 5]
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 3263 filtered out; finished in 7.82s

@@ -63,11 +63,12 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E2.MC | Merge check for Epic 2 | fable | todo | E2.10 | engine | all | — | B | |
 | E3.1 | Drop keeps contents; Discard asks | opus | complete | C0 | gear | 1 | hub | B | `artifacts/epic_3/E3.1_cycle_receipt.md` / `580d1d9ddc` |
 | E3.2 | An emptied container joins its stack | opus | complete | E3.1 | gear | 1 | hub | B | `artifacts/epic_3/E3.2_cycle_receipt.md` / `7a04e095a6` (already true: the test passes on the unchanged code) |
-| E3.3 | Iterative attacks | opus | todo | E3.2 | gear | 1 | — | B | |
+| E3.3 | Iterative attacks | opus | complete | E3.2 | gear | 1 | — | B | `artifacts/epic_3/E3.3_cycle_receipt.md` / `1187538a91` (discovered E3.9: the desktop `+N` on each iterative row) |
 | E3.4 | The damage ability can change | opus | todo | E3.3 | gear | 1 | — | B | |
 | E3.5 | The critical range | opus | todo | E3.4 | gear | 1 | — | B | |
 | E3.6 | Range bands and firearm lines | opus | todo | E3.5 | gear | 1 | — | B | |
-| E3.7 | The Weapons tab shows them | opus | todo | E3.6 | gear | 1 | sheet | B | |
+| E3.9 | A weapon's +N and copy rows reach each iterative attack | opus | todo | E3.6 | gear | 1 | hub | B | |
+| E3.7 | The Weapons tab shows them | opus | todo | E3.9 | gear | 1 | sheet | B | |
 | E3.8 | The printed sheet shows them | opus | todo | E3.7 | gear | 1 | — | B | |
 | E3.MC | Merge check for Epic 3 | fable | todo | E3.8 | gear | all | — | B | |
 | E4.1 | Class spell lists from every book | opus | todo | E2.MC, E3.MC | import | 1 | — | C | |
