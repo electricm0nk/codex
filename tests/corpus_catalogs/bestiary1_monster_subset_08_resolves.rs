@@ -4,7 +4,7 @@
 //! works, and the cross-book resolution invariant holds).
 //!
 //! **Subset 08** (documented in full in
-//! `docs/release/SD-22/artifacts/beastiary1/subset_08_cycle_receipt.md`):
+//! `docs/stc/stc-22/artifacts/beastiary1/subset_08_cycle_receipt.md`):
 //! continues CR 3 alphabetically after subset 07's "Derro". Before
 //! writing any GREEN code, this cycle independently re-enumerated every
 //! real, non-`#`-commented, non-`.MOD`/`.COPY=` CR:3 monster stat-block

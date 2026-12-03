@@ -542,7 +542,7 @@ class TestFigureProvenanceDefaultScope(unittest.TestCase):
 
 
 class TestDefaultGlobsWidenedToSD35(unittest.TestCase):
-    """`AT-35-E1-004` (`docs/release/SD-35-corpus-sheet-completion/
+    """`AT-35-E1-004` (`docs/stc/stc-35-corpus-sheet-completion/
     epic-breakdown.md`): both default scopes -- `DEFAULT_GLOBS` for
     `--check` and `PROVENANCE_DEFAULT_GLOBS` for `--check-provenance` --
     widen to SD-35's own package, and **nothing already scanned stops
@@ -563,21 +563,21 @@ class TestDefaultGlobsWidenedToSD35(unittest.TestCase):
     # -- the criterion's own invariant, "nothing already scanned stops
     # being scanned". Relative to REPO_ROOT.
     PRE_WIDENING_DEFAULT_GLOBS = (
-        "docs/release/SD-33-computed-value-verification/artifacts/**/*_cycle_receipt.md",
-        "docs/release/SD-33-computed-value-verification/progress.md",
-        "docs/release/SD-33-computed-value-verification/README.md",
-        "docs/release/SD-33-computed-value-verification/decisions.md",
-        "docs/release/SD-33-computed-value-verification/epic-breakdown.md",
-        "docs/release/SD-33-computed-value-verification/release-notes.md",
-        "docs/release/SD-33-computed-value-verification/scope-draft.md",
-        "docs/release/SD-33-computed-value-verification/kanban.md",
-        "docs/release/SD-33-computed-value-verification/THE-BOX.md",
-        "docs/release/SD-34-book-completion/artifacts/**/*_cycle_receipt.md",
-        "docs/release/SD-34-book-completion/*.md",
+        "docs/stc/stc-33-computed-value-verification/artifacts/**/*_cycle_receipt.md",
+        "docs/stc/stc-33-computed-value-verification/progress.md",
+        "docs/stc/stc-33-computed-value-verification/README.md",
+        "docs/stc/stc-33-computed-value-verification/decisions.md",
+        "docs/stc/stc-33-computed-value-verification/epic-breakdown.md",
+        "docs/stc/stc-33-computed-value-verification/release-notes.md",
+        "docs/stc/stc-33-computed-value-verification/scope-draft.md",
+        "docs/stc/stc-33-computed-value-verification/kanban.md",
+        "docs/stc/stc-33-computed-value-verification/THE-BOX.md",
+        "docs/stc/stc-34-book-completion/artifacts/**/*_cycle_receipt.md",
+        "docs/stc/stc-34-book-completion/*.md",
     )
     PRE_WIDENING_PROVENANCE_GLOBS = (
-        "docs/release/SD-34-book-completion/artifacts/**/*_cycle_receipt.md",
-        "docs/release/SD-34-book-completion/*.md",
+        "docs/stc/stc-34-book-completion/artifacts/**/*_cycle_receipt.md",
+        "docs/stc/stc-34-book-completion/*.md",
     )
 
     def _real_sd35_md(self):
@@ -703,8 +703,8 @@ class TestDefaultGlobsWidenedToSD35(unittest.TestCase):
 
     def test_provenance_default_still_excludes_sd33(self):
         # Measured, not assumed: `python3 scripts/denominator_gate.py
-        # --check-provenance 'docs/release/SD-33-computed-value-verification/
-        # artifacts/**/*_cycle_receipt.md' 'docs/release/SD-33-computed-
+        # --check-provenance 'docs/stc/stc-33-computed-value-verification/
+        # artifacts/**/*_cycle_receipt.md' 'docs/stc/stc-33-computed-
         # value-verification/*.md'` at `d1b5738658` (2026-09-08) reports
         # `files_checked=78 figures_examined=137 violations=44` -- SD-33's
         # receipts predate the Figures-section discipline and no bundle

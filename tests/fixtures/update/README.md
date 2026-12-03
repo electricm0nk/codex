@@ -5,7 +5,7 @@ Python release-tooling lane (via `python -m jsonschema -i`) and the
 TypeScript shell-parser lane (via `parseChannelIndex.ts` /
 `parseUpdateManifest.ts`). The single source-of-truth for the fixture
 contract is the F3b slice of the SD-16 bundle (F1 closure, F2 execution
-handoff; the bundle's repo-local surface lives at `docs/release/SD-16/`,
+handoff; the bundle's repo-local surface lives at `docs/stc/stc-16/`,
 relocated 2026-07-20 from `programs/codex/requirements/`).
 
 ## Files and AV mapping

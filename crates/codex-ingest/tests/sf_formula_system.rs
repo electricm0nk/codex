@@ -2,7 +2,7 @@
 //! `VARIABLE:` declarations (`GLOBAL:`/`LOCAL:`/`CHANNEL:`), the `DATACONTROL:` functions and
 //! dynamic scopes, the `DYNAMIC:` objects and the `DATATABLE:` tables.
 //!
-//! `docs/release/SD-37-starfinder-1e/epic-breakdown.md` E3.2: every SF `MODIFY*` token (CUI F-9:
+//! `docs/stc/stc-37-starfinder-1e/epic-breakdown.md` E3.2: every SF `MODIFY*` token (CUI F-9:
 //! 1,954 over all 10 PCC data trees) is mapped or refused by name. These tests read the pinned
 //! oracle through `closure::corpus_root()` and skip, loudly, when the checkout is absent, like
 //! every other corpus test in this crate.

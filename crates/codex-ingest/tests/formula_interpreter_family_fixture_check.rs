@@ -11,7 +11,7 @@
 //! one real corpus `BONUS`/`DEFINE` formula sample per family, each transcribed
 //! from the pinned PCGen oracle's raw `.lst` bytes at authoring time (see the
 //! fixture's own `"derivation"` field and the cycle receipt at
-//! `docs/release/SD-32-compute-library-and-cause-closure/artifacts/gate-2-engines/001_cycle_receipt.md`
+//! `docs/stc/stc-32-compute-library-and-cause-closure/artifacts/gate-2-engines/001_cycle_receipt.md`
 //! for the exact `sha256sum`/`sed` commands run against the oracle checkout).
 //! `expected` values are hand-derived from each formula's own arithmetic by a
 //! human reading the formula text — never by running the evaluator and copying

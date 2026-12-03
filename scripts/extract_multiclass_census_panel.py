@@ -3,7 +3,7 @@
 
 Why this exists
 ----------------
-SD-36 Epic F, batch F0, step F0d (`docs/release/SD-36-consolidation/
+SD-36 Epic F, batch F0, step F0d (`docs/stc/stc-36-consolidation/
 epic-f-class-completion.md` §2, "Mix panel"; §5, review finding 8's "Fix
 (adopted)"). The permanent class census (`src/rules_core/class_census.rs`)
 needs a mix panel: every EXISTING multiclass negative-control test's own

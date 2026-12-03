@@ -18,7 +18,7 @@
 //! This cycle lands the next five alphabetically: **Rat Swarm** (line
 //! 334), **Sahuagin** (line 345), **Shark** (line 360), **Shocker
 //! Lizard** (line 362), **Skum** (line 366). See
-//! `docs/release/SD-22/artifacts/beastiary1/subset_05_cycle_receipt.md`
+//! `docs/stc/stc-22/artifacts/beastiary1/subset_05_cycle_receipt.md`
 //! for the full grounding and the new `corpus-source-inventory.md` §3.1
 //! row this cycle adds for subset 5.
 

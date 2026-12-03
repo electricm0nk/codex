@@ -136,7 +136,7 @@ pub fn archetype_claiming_slot_entry(
 }
 
 /// **The chooser-interaction primitive** (SD31-E4-F2-001, design recorded at
-/// `docs/release/SD-31-corpus-closure-grind/artifacts/SD31-E3-F3-001-chooser-primitive-design.md`).
+/// `docs/stc/stc-31-corpus-closure-grind/artifacts/SD31-E3-F3-001-chooser-primitive-design.md`).
 ///
 /// `archetype_claims_slot` answers "has an archetype swapped this named slot
 /// out?" -- a question with exactly one fixed computation behind it once the

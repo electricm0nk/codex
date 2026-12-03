@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Card 11 T12 census — re-derive script.
 
-T12 (`docs/release/SD-32-compute-library-and-cause-closure/decisions.md §13`):
+T12 (`docs/stc/stc-32-compute-library-and-cause-closure/decisions.md §13`):
 "2,453 `class_feature`s belonging to classes the engine does not model."
 
 This script:

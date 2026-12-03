@@ -1,6 +1,6 @@
 //! `class_census` -- the permanent, corpus-wide class-census CLI.
 //!
-//! SD-36 Epic F (`docs/release/SD-36-consolidation/epic-f-class-completion.md`
+//! SD-36 Epic F (`docs/stc/stc-36-consolidation/epic-f-class-completion.md`
 //! §2), batch F0, step F0b. F0a (`src/rules_core/class_census.rs`'s
 //! `census()`) merged the nine raw registries into one map of every distinct
 //! class id the engine knows about (135 today, per the partition
@@ -33,7 +33,7 @@
 //! `carrier: []`, `entry_gate: "unknown"`, `status: "Unknown"`, and
 //! `carrier_unknown_reason` naming the gate, rather than a carrier the
 //! gate's own text forbids. See
-//! `docs/release/SD-36-consolidation/artifacts/epic-f/census-f0c.json` for a
+//! `docs/stc/stc-36-consolidation/artifacts/epic-f/census-f0c.json` for a
 //! committed sample.
 //!
 //! F0d (`epic-f-class-completion.md` §2 "Mix panel", §5 review finding 8)
@@ -49,9 +49,9 @@
 //! (`mix_panel_blocking_histogram` in the JSON; every row's blocking ids
 //! are already deduplicated per row before the histogram counts rows, not
 //! raw occurrences). See
-//! `docs/release/SD-36-consolidation/artifacts/epic-f/census-f0d.json` for
+//! `docs/stc/stc-36-consolidation/artifacts/epic-f/census-f0d.json` for
 //! a committed sample and
-//! `docs/release/SD-36-consolidation/artifacts/epic-f/mix-panel-histogram.md`
+//! `docs/stc/stc-36-consolidation/artifacts/epic-f/mix-panel-histogram.md`
 //! for the human-readable top-blockers writeup.
 //!
 //! # Modes

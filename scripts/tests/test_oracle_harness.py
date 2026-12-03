@@ -9,7 +9,7 @@ Fixture discipline (`epic-breakdown.md` AT-33-E2-003, `stc-authoring`): a
 fixture's expected value is transcribed from bytes the harness's own read
 path does NOT touch. Every literal `oracle=...` value below was read by eye
 from the real, committed BatchExporter output
-(`docs/release/SD-33-computed-value-verification/artifacts/epic-2-oracle-harness/pf1_fighter_l1.computed.txt`,
+(`docs/stc/stc-33-computed-value-verification/artifacts/epic-2-oracle-harness/pf1_fighter_l1.computed.txt`,
 AT-33-E2-002) and typed as a Python literal here -- this test file never
 opens that file at run time, and `oracle_export.parse_oracle_export` (the
 harness's actual read path for that file, exercised separately below in

@@ -24,7 +24,7 @@ Failures (each printed as `<CODE> <kind-or-file>: <detail>`):
   MANIFEST       the manifest itself is unreadable or malformed
 
 The sum check is always run: it parses the kind table in
-docs/release/SD-38-cyberpunk-red/content-unit-inventory.md section 3 and
+docs/stc/stc-38-cyberpunk-red/content-unit-inventory.md section 3 and
 compares kind names and the sum of the leading integer of each Expected cell
 with the manifest. It fails closed on a missing kind, an extra kind or a
 mismatch.

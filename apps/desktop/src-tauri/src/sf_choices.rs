@@ -1,5 +1,5 @@
 //! Starfinder 1e feats, spells known and gear, chosen through the app (SD-37 E6.5a,
-//! `docs/release/SD-37-starfinder-1e/epic-breakdown.md` Epic E6): the one set of choices the
+//! `docs/stc/stc-37-starfinder-1e/epic-breakdown.md` Epic E6): the one set of choices the
 //! creation form, the level-up dialog and the Starfinder sheet's "Feats, spells and gear" dialog
 //! all edit, read from the converted Starfinder package and saved as the `CharacterInput`
 //! [`crate::sf_adapter`] reads.

@@ -35,7 +35,7 @@
 //! fixture-check it against, and most of their source books are exactly
 //! the "28 books-without-ruleset" `AT-32-E3-001` names as Epic 4's own
 //! precondition. The 77 figure is corrected in
-//! `docs/release/SD-32-compute-library-and-cause-closure/artifacts/gate-0-census-closure/`'s
+//! `docs/stc/stc-32-compute-library-and-cause-closure/artifacts/gate-0-census-closure/`'s
 //! cycle receipt for this card, via a logged `scripts/retro.py correction`.
 //!
 //! **62 -> 74, a REAL script-bug fix (SD-34 wave 44, 2026-09-05).** The

@@ -229,7 +229,7 @@ fn multiclass_rogue_level9_is_not_promoted_by_this_slice() {
             .iter()
             .any(|e| (e.id.starts_with("class_chassis.rogue.")
                 || e.id.starts_with("class_feature.rogue."))
-                // SD-34 wave 34 lane A (`docs/release/SD-34-book-completion/artifacts/
+                // SD-34 wave 34 lane A (`docs/stc/stc-34-book-completion/artifacts/
                 // bucket-d-mining/wave34_laneA_weapon_and_armor_proficiency_cycle_
                 // receipt.md`): Rogue's own Weapon and Armor Proficiency identity
                 // grant is now genuinely grounded as a level-independent, always-on

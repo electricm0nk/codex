@@ -1,7 +1,7 @@
 //! Row tables + macros for near-universal negative-control shapes shared
 //! across many (class, level) modules in the class_level_progression_11_to_20 family.
 //!
-//! SD-36 Epic C2 (`docs/release/SD-36-consolidation/epic-breakdown.md`
+//! SD-36 Epic C2 (`docs/stc/stc-36-consolidation/epic-breakdown.md`
 //! C2.1/C2.2, technical-design.md "Pass C2"): each per-class-per-level
 //! module keeps being its own `mod` (declared from `main.rs`'s `roster!`),
 //! so `cargo test --test class_level_progression_11_to_20 -- --list` keeps emitting the exact

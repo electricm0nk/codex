@@ -1,4 +1,4 @@
-//! SD-36 Epic F3b (`docs/release/SD-36-consolidation/epic-f-class-completion.md` §5):
+//! SD-36 Epic F3b (`docs/stc/stc-36-consolidation/epic-f-class-completion.md` §5):
 //! the multiclass gate and fold for EVERY class with a chassis -- one mechanical rule,
 //! no class named.
 //!

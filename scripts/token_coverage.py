@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The token-coverage ledger -- SD-35 `AT-35-E2-004`
-(`docs/release/SD-35-corpus-sheet-completion/epic-breakdown.md`), enforcing
+(`docs/stc/stc-35-corpus-sheet-completion/epic-breakdown.md`), enforcing
 `decisions.md` §8 (every figure states its denominator) and `§9` L9 (sum the
 piles, always). From this cycle on the remainder is named by token type.
 
@@ -45,7 +45,7 @@ nothing here special-cases an empty refusal set.
 
 What it writes
 --------------
-    docs/release/SD-35-corpus-sheet-completion/artifacts/epic-2-sheet-rule/token-coverage.json
+    docs/stc/stc-35-corpus-sheet-completion/artifacts/epic-2-sheet-rule/token-coverage.json
 
 re-derived whole, byte-identical for identical inputs (no timestamp, no HEAD
 sha). Per token type: `carrying` (all statuses) / `carrying_non_done`,

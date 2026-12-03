@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Baseline gate for `scripts/verify.sh`'s `class-census` stage.
 
-SD-36 Epic F (`docs/release/SD-36-consolidation/epic-f-class-completion.md`
+SD-36 Epic F (`docs/stc/stc-36-consolidation/epic-f-class-completion.md`
 §2). §2 declares FOUR baselines and says the stage "fails if any count
 falls below its baseline": `BASELINE_CENSUS_IDS`, `BASELINE_CENSUS_COMPUTED`,
 `BASELINE_CENSUS_MIX_COMPUTED`, `BASELINE_CENSUS_PRESTIGE_ALONE_BLOCKED`.

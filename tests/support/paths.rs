@@ -1,6 +1,6 @@
 //! Shared filesystem-path helpers for integration tests.
 //!
-//! SD-36 Epic C2 (`docs/release/SD-36-consolidation/epic-breakdown.md` C2.3,
+//! SD-36 Epic C2 (`docs/stc/stc-36-consolidation/epic-breakdown.md` C2.3,
 //! `technical-design.md` §4): before this module existed, `repo_root()` was
 //! defined byte-identically in 17 `tests/*.rs` files, `pcgen_data_root()` in
 //! 6 more, `corpus_root()` (or its `CORPUS_ROOT`-env-gated `Option` variant)

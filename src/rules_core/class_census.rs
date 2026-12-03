@@ -2133,7 +2133,7 @@ pub fn sweep_mix_panel(fixture: &CharacterInput, panel: &[MixPanelRow]) -> Vec<M
 }
 
 /// Histogram of claim-blocking diagnostic ids across the whole panel --
-/// `docs/release/SD-36-consolidation/artifacts/epic-f/mix-panel-histogram.md`'s
+/// `docs/stc/stc-36-consolidation/artifacts/epic-f/mix-panel-histogram.md`'s
 /// own source of truth. Counts ROWS a diagnostic id blocks, not raw
 /// occurrences (each row's own id list is already deduplicated by
 /// [`sweep_mix_panel_row`]).
@@ -2725,7 +2725,7 @@ mod tests {
     }
 
     // -----------------------------------------------------------------
-    // F0b RED-first tests (docs/release/SD-36-consolidation/
+    // F0b RED-first tests (docs/stc/stc-36-consolidation/
     // epic-f-class-completion.md §2): the sweep itself and the
     // determinism of `--sheet-dump`'s output. Both fail to compile before
     // `sweep_non_prestige`/`sheet_dump_text` exist, which is this
@@ -2883,7 +2883,7 @@ mod tests {
     }
 
     // -----------------------------------------------------------------
-    // F0c RED-first tests (docs/release/SD-36-consolidation/
+    // F0c RED-first tests (docs/stc/stc-36-consolidation/
     // epic-f-class-completion.md §2, review finding 14): the deterministic
     // prestige carrier build. Both `determine_carriers`/`carrier_assignment`
     // fail to compile before this batch's code exists, the same established
@@ -3550,7 +3550,7 @@ mod tests {
     }
 
     // -----------------------------------------------------------------
-    // F0d tests (docs/release/SD-36-consolidation/epic-f-class-completion.md
+    // F0d tests (docs/stc/stc-36-consolidation/epic-f-class-completion.md
     // §2 "Mix panel", §5 review finding 8): the multiclass mix panel, its
     // sweep, and the grep-measured sync check on its own size.
     // -----------------------------------------------------------------
@@ -3698,7 +3698,7 @@ mod tests {
         // shared fixture: all 11 classes this panel exercises (barbarian,
         // bard, cleric, druid, fighter, monk, paladin, ranger, rogue,
         // sorcerer, wizard) are already in F0b's own measured 42-of-61
-        // Computed-alone set (`docs/release/SD-36-consolidation/artifacts/
+        // Computed-alone set (`docs/stc/stc-36-consolidation/artifacts/
         // epic-f/census-f0b.json`), so pairing any two of them recognizes
         // both halves' bounded progression correctly without introducing
         // a NEW claim-blocking diagnostic -- a real, wired, engine-derived

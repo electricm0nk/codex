@@ -37,7 +37,7 @@ import sys
 TEMPLATES_MODE = sys.argv[1] if len(sys.argv) > 1 else "on"
 
 ORACLE_ROOT = (
-    "docs/release/SD-32-compute-library-and-cause-closure/artifacts/corpus/"
+    "docs/stc/stc-32-compute-library-and-cause-closure/artifacts/corpus/"
     "operator-supplied/pcgen/data/pathfinder"
 )
 

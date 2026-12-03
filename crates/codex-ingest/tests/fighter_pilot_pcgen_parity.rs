@@ -20,7 +20,7 @@
 //! bundled substitute `code/testsuite/PCGfiles/pf_Paladin.pcg` instead —
 //! proving the pipeline was wired end to end without fabricating parity (see
 //! this file's git history and
-//! `docs/release/SD-26-ingest-strategy-and-rule-system-plumbing/artifacts/epic_2/pilot_case_oracle_checked-cycle_receipt.md`).
+//! `docs/stc/stc-26-ingest-strategy-and-rule-system-plumbing/artifacts/epic_2/pilot_case_oracle_checked-cycle_receipt.md`).
 //!
 //! A real, near-complete precursor `.pcg` was subsequently located in the
 //! GE-05 artifact tree and is now vendored into this repository at
@@ -33,7 +33,7 @@
 //! renamed its `CHARACTERNAME` to the pilot's own `case_id` so the
 //! `character.identity` dimension carries a genuine same-character signal
 //! rather than an arbitrary display name. Full details:
-//! `docs/release/SD-26-ingest-strategy-and-rule-system-plumbing/artifacts/epic_2/pilot_case_oracle_checked-followup-cycle_receipt.md`.
+//! `docs/stc/stc-26-ingest-strategy-and-rule-system-plumbing/artifacts/epic_2/pilot_case_oracle_checked-followup-cycle_receipt.md`.
 //!
 //! ## CG-03 ability-modifier fix cycle (this file's current state)
 //! A prior cycle found the result above and diagnosed it: Codex's

@@ -1,9 +1,9 @@
-//! SD-36 Epic F3b (`docs/release/SD-36-consolidation/epic-f-class-completion.md` §5,
+//! SD-36 Epic F3b (`docs/stc/stc-36-consolidation/epic-f-class-completion.md` §5,
 //! acceptance F3.4 + this RED file): the multiclass gate and fold generalised to every
 //! class with a chassis.
 //!
 //! Every expected number below comes from the hand-worked PF1 sheet
-//! `docs/release/SD-36-consolidation/artifacts/epic-f/stage-f2-f3/f3b-hand-worked.md`
+//! `docs/stc/stc-36-consolidation/artifacts/epic-f/stage-f2-f3/f3b-hand-worked.md`
 //! (written before this file first ran; book citations there). Presence is not
 //! correctness: each mix asserts BAB, base and total saves, and HP totals, not just
 //! `Computed`.

@@ -4,7 +4,7 @@
 //! works, and the cross-book resolution invariant holds).
 //!
 //! **CR-band move for subset 07** (documented in full in
-//! `docs/release/SD-22/artifacts/beastiary1/subset_07_cycle_receipt.md`):
+//! `docs/stc/stc-22/artifacts/beastiary1/subset_07_cycle_receipt.md`):
 //! CR 1 and CR 2 are both fully exhausted after subset 06 (no unused,
 //! non-parenthetical, standalone monster names remain in either band —
 //! see `monster_subset_06.rs`'s header), so subset 07 moves to CR 3.

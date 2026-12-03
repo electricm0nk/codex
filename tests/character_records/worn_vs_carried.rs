@@ -1,5 +1,5 @@
 //! Only `EquippedActive` items feed a number; both `EquippedActive` and `SelectedInactive` weigh
-//! (`docs/release/SD-39-ui-print-corrections/decisions.md §9`). One test per engine consumer, each
+//! (`docs/stc/stc-39-ui-print-corrections/decisions.md §9`). One test per engine consumer, each
 //! on the real Core Rulebook records. The sheet a player reads is proved over the desktop's own
 //! load in `apps/desktop/src-tauri/src/character_hub.rs`, same filter.
 

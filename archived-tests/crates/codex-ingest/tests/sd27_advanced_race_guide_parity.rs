@@ -1,6 +1,6 @@
 //! SD-27 Cycle E3.1 — Advanced Race Guide PCGen parity baseline.
 //!
-//! Per `docs/release/SD-27-future-state-book-content-ingestion/loop-instruction.md`
+//! Per `docs/stc/stc-27-future-state-book-content-ingestion/loop-instruction.md`
 //! section 3.4 (E3.x — Per-book parity baseline cycle), mirrors SD-26's own
 //! CRB Human Fighter level 1 pilot pattern
 //! (`tests/sd26_pilot_case_verification.rs`,
@@ -39,7 +39,7 @@
 //! file partition (`loop-instruction.md §6`). It uses `render_parity_report`
 //! (an in-memory string render, no I/O) instead of `write_parity_report`,
 //! and the cycle's own receipt
-//! (`docs/release/SD-27-future-state-book-content-ingestion/artifacts/epic_3/advanced_race_guide_parity-cycle_receipt.md`)
+//! (`docs/stc/stc-27-future-state-book-content-ingestion/artifacts/epic_3/advanced_race_guide_parity-cycle_receipt.md`)
 //! embeds that rendered table directly.
 
 use codex_ingest::oracle_validation::comparator::compare;
@@ -122,7 +122,7 @@ choice=choice:level_1_character_feat:feat:power_attack
 choice=choice:human_bonus_feat:feat:dodge
 choice=choice:fighter_bonus_feat:feat:weapon_focus:weapon:longsword
 choice=choice:human_ability_bonus:ability:strength
-provenance=docs/release/SD-27-future-state-book-content-ingestion/loop-instruction.md#341-e31-advanced-race-guide-pre-build\n";
+provenance=docs/stc/stc-27-future-state-book-content-ingestion/loop-instruction.md#341-e31-advanced-race-guide-pre-build\n";
 
 const PILOT_CASE_ID: &str = "pf1-arg-human-fighter-level1";
 const PILOT_SOURCE_PACKAGE_ID: &str = "pf1.advanced_race_guide";

@@ -175,7 +175,7 @@ the Engineering −2 for working without an engineering kit.
 ## Row count
 
 ```bash
-f=docs/release/SD-37-starfinder-1e/artifacts/epic_0/seed-hand-values.md
+f=docs/stc/stc-37-starfinder-1e/artifacts/epic_0/seed-hand-values.md
 awk -F'|' '/^\| *SF-/{n[$2]++} END{for(s in n) print s, n[s]}' "$f" | sort
 ```
 
@@ -209,7 +209,7 @@ Reviewer: a separate Opus agent (E0.4 reviewer step, `RETRO_ACTOR=sd37-e0-4`), 2
 
 **Result: 126 rows reviewed, 126 `agree`, 0 `disagree`. No correction was needed in this file or in
 `seed-builds.md`.** Re-run (from the repo root):
-`python3 docs/release/SD-37-starfinder-1e/artifacts/epic_0/E0.4_review_derive.py --table` →
+`python3 docs/stc/stc-37-starfinder-1e/artifacts/epic_0/E0.4_review_derive.py --table` →
 exit 0, stderr `reviewed=126 transcribed=126 derived=126 disagree=0`.
 
 Count the table (rows start `| R`, so the `| SF-` acceptance counts above are unchanged):

@@ -86,7 +86,7 @@ fn wiring_class_from_str(s: &str) -> WiringClass {
 #[ignore = "requires a local PCGen corpus checkout; set PCGEN_CORPUS_ROOT=/path/to/pcgen/data"]
 fn genuinely_evidenced_ground_truth_units_agree_with_the_fixed_engine() {
     let sample_path = codex_ingest::repo_root().join(
-        "docs/release/SD-31-corpus-closure-grind/artifacts/SD31-E2-F1-ground-truth-sample-v1.json",
+        "docs/stc/stc-31-corpus-closure-grind/artifacts/SD31-E2-F1-ground-truth-sample-v1.json",
     );
     let sample_text = std::fs::read_to_string(&sample_path)
         .unwrap_or_else(|err| panic!("failed to read {}: {err}", sample_path.display()));

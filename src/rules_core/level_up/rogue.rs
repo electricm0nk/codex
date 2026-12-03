@@ -115,7 +115,7 @@
 //! being reverted — proof the audit test is load-bearing, not a
 //! rubber-stamp. **No code change to this module's filter was needed or
 //! made**; this is a real, verified negative finding, not a skipped
-//! check. See `docs/release/SD-25-ui-evaluation-defect-closure/artifacts/epic_7/rogue-residue-audit-cycle_receipt.md`.
+//! check. See `docs/stc/stc-25-ui-evaluation-defect-closure/artifacts/epic_7/rogue-residue-audit-cycle_receipt.md`.
 
 use crate::rules_core::character_input::{CharacterClassLevel, CharacterInput};
 use crate::rules_core::level_up::{Grant, GrantEffect, LevelUpPlan};

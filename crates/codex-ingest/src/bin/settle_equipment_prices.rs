@@ -1,5 +1,5 @@
 //! Settles equipment prices into the converted corpus and the Market's tables (SD-41 E1.9,
-//! `docs/release/SD-41-gear-and-equipment-sets/decisions.md §26`).
+//! `docs/stc/stc-41-gear-and-equipment-sets/decisions.md §26`).
 //!
 //! The operator: "fix the converter so prices derive as PCGen's data defines them; prices still
 //! missing come from d20pfsrd.com into ONE checked-in list with the page URL per item". So, for

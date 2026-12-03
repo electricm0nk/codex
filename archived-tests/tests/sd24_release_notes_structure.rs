@@ -1,10 +1,10 @@
 /// SD-24 Criterion 8.3 — Release notes structure validation
 ///
-/// Verifies that docs/release/SD-24-beta-readiness-and-multiclass/release-notes.md
+/// Verifies that docs/stc/stc-24-beta-readiness-and-multiclass/release-notes.md
 /// contains all required sections per the REQUIRED_NOTES_SECTIONS specification.
 #[test]
 fn release_notes_has_all_required_sections() {
-    let release_notes_path = "docs/release/SD-24-beta-readiness-and-multiclass/release-notes.md";
+    let release_notes_path = "docs/stc/stc-24-beta-readiness-and-multiclass/release-notes.md";
 
     let content = std::fs::read_to_string(release_notes_path)
         .expect("release-notes.md should exist");
@@ -39,7 +39,7 @@ fn release_notes_has_all_required_sections() {
 /// Verify release notes mentions each epic
 #[test]
 fn release_notes_covers_all_epics() {
-    let release_notes_path = "docs/release/SD-24-beta-readiness-and-multiclass/release-notes.md";
+    let release_notes_path = "docs/stc/stc-24-beta-readiness-and-multiclass/release-notes.md";
 
     let content = std::fs::read_to_string(release_notes_path)
         .expect("release-notes.md should exist");

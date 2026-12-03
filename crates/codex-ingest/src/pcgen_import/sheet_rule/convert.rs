@@ -2311,7 +2311,7 @@ fn convert_token(ctx: &mut RecordCtx, acc: &mut Acc, out: &mut Converted, key: &
         "NATURALATTACKS" => {
             // Row NATURALATTACKS: one Dice line per entry (name, count, die).
             //
-            // SD-36 Epic F1 rule-gap investigation (`docs/release/SD-36-consolidation/
+            // SD-36 Epic F1 rule-gap investigation (`docs/stc/stc-36-consolidation/
             // artifacts/epic-f/stage4/rule-gap-receipt.md`): the suffix used to be
             // `format!("natural{i}")` where `i` is this ONE token occurrence's own
             // `v.split('|')` position, reset to 0 every time this arm runs. A record whose

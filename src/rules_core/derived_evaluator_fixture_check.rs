@@ -193,7 +193,7 @@ pub fn run_equipment_bar_check(repo_root: &Path) -> BarCheckReport {
 /// `SPELLS:Innate|...|CASTERLEVEL=(max(TL,1))|...` line the row carries.
 ///
 /// This repo's monster ingest does not carry a dedicated Hit Dice field
-/// (`completeness: "chassis_only"`, `docs/release/SD-31-corpus-closure-
+/// (`completeness: "chassis_only"`, `docs/stc/stc-31-corpus-closure-
 /// grind/artifacts/SD31-E6-F11-001-held-cell-map.md`) -- but the SAME
 /// integer is already captured as the trailing segment of the
 /// `MONSTERCLASS:<type>:<HD>` token every monster row carries

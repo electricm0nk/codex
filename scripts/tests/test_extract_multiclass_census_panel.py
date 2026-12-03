@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Regression test for `scripts/extract_multiclass_census_panel.py`.
 
-SD-36 Epic F, batch F0, step F0d (`docs/release/SD-36-consolidation/
+SD-36 Epic F, batch F0, step F0d (`docs/stc/stc-36-consolidation/
 epic-f-class-completion.md` §2/§5). Covers the extractor's pure parsing
 helpers against synthetic Rust-shaped text (so a future edit to the real
 test suites cannot silently make this regression test vacuous), plus an
 end-to-end run against the real repo that cross-checks the extracted panel
 against the two independently measured `cargo test -- --list` counts and
 the explicit hand-written-file enumeration -- the same three-source
-denominator `docs/release/SD-36-consolidation/epic-f-class-completion.md`
+denominator `docs/stc/stc-36-consolidation/epic-f-class-completion.md`
 §5's review finding 8 calls for.
 """
 

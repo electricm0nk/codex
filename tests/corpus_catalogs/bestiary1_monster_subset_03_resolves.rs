@@ -25,7 +25,7 @@
 //! the same file, picking the first five alphabetically: **Bat Swarm**
 //! (line 41), **Boar** (line 49), **Boggard** (line 51), **Bugbear**
 //! (line 52), **Cave Fisher** (line 59). See
-//! `docs/release/SD-22/artifacts/beastiary1/subset_03_cycle_receipt.md`
+//! `docs/stc/stc-22/artifacts/beastiary1/subset_03_cycle_receipt.md`
 //! for the full grounding and the new `corpus-source-inventory.md` §3.1
 //! row this cycle adds for subset 3.
 

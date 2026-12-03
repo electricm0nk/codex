@@ -392,7 +392,7 @@ mod tests {
     /// inherited claim of a 161/81 excluded/non-excluded split against this
     /// mechanism's 242-unit `core_rulebook` population did NOT match a
     /// direct query against the live corpus (218 excluded / 24
-    /// non-excluded, re-derived by `docs/release/SD-34-book-completion/
+    /// non-excluded, re-derived by `docs/stc/stc-34-book-completion/
     /// artifacts/epic-3-core-rulebook/AT-34-E3-001_class_feature_owner_matched_cycle_receipt_9.md`).
     /// This test proves that split mechanically, reusing this file's own
     /// sibling test's exact gate-walk (so it can never independently drift

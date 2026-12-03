@@ -1,5 +1,5 @@
 //! The mapping table, TRANSCRIBED from
-//! `docs/release/SD-35-corpus-sheet-completion/artifacts/epic-2-sheet-rule/token-mapping/mapping-table.v1.json`
+//! `docs/stc/stc-35-corpus-sheet-completion/artifacts/epic-2-sheet-rule/token-mapping/mapping-table.v1.json`
 //! (249 rows, `decisions.md` §15). Every `token_type` string below is the JSON row's
 //! `token_type` verbatim so `tests::table_is_a_transcription_of_the_json` can prove the
 //! transcription is complete in both directions. A mapping that is not in this table is a table

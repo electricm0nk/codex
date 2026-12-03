@@ -436,7 +436,7 @@ fn load_raw_grant_facts() -> Vec<RawGrantFact> {
 /// disagreeing pairs are dropped rather than resolved by picking one side.
 ///
 /// **T7/D12 -- shallow, single-hop `granted_via_archetype` traversal
-/// (`docs/release/SD-31-corpus-closure-grind/`, tracked-defects list
+/// (`docs/stc/stc-31-corpus-closure-grind/`, tracked-defects list
 /// `defects.md`, item D12).**
 /// `granted_via_archetype` (`load_raw_grant_facts`'s own filter, above) reads
 /// only the ONE row that carries the `ABILITY:` grant token's OWN `CATEGORY`
@@ -771,7 +771,7 @@ pub(crate) fn class_feature_record_tokens() -> &'static BTreeMap<String, ClassFe
 //
 // Nothing here parses a formula, names a source token, or decides which source row wins. The
 // corpus-wide before/after comparison over every record and every level 1..=20 is in
-// `docs/release/SD-35-corpus-sheet-completion/artifacts/epic-6-pcgen-exit/
+// `docs/stc/stc-35-corpus-sheet-completion/artifacts/epic-6-pcgen-exit/
 // AT-35-E6-001_cycle4_varchain-{before,after}.json`, re-derivable with
 // `AT35_E6_VARCHAIN_DUMP=<path> cargo test --locked --lib -j 6 -- --ignored
 // class_feature_grant_consumer::tests::dump_the_whole_var_chain_population`.
@@ -1789,8 +1789,8 @@ mod tests {
         }
     }
 
-    /// T7/D12 (`docs/release/SD-31-corpus-closure-grind/`, tracked-defects list
-    /// `defects.md`, item D12; `docs/release/SD-32-compute-library-and-cause-closure` card 11):
+    /// T7/D12 (`docs/stc/stc-31-corpus-closure-grind/`, tracked-defects list
+    /// `defects.md`, item D12; `docs/stc/stc-32-compute-library-and-cause-closure` card 11):
     /// `("gunslinger", "Gunslinger ~ Gun Training")` is the one live,
     /// reproducible D12 pair with NO cross-book level conflict at all (the
     /// other three named pairs are already caught by

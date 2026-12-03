@@ -1,6 +1,6 @@
 //! SD13-E5 progression family — table-driven rows for the two near-universal
 //! negative-control shapes found by the Epic C2.1/C2.2 survey
-//! (docs/release/SD-36-consolidation/epic-breakdown.md,
+//! (docs/stc/stc-36-consolidation/epic-breakdown.md,
 //! `/tmp/.../scratchpad/sd36/c2/c2sd13_survey*-out.txt`):
 //!
 //!   1. `recognition_negative_controls!` — "fighter (and, for Paladin,
@@ -28,7 +28,7 @@
 //! Design note on "`const ROWS: &[Row]`": a `macro_rules!` cannot generate a
 //! set of top-level `#[test] fn` items by iterating a *runtime* `const`
 //! array — Rust macros are compile-time/syntactic. The "rows table" the
-//! design doc (`docs/release/SD-36-consolidation/technical-design.md` §
+//! design doc (`docs/stc/stc-36-consolidation/technical-design.md` §
 //! "Pass C2") describes is expressed instead as the macro's own invocation
 //! syntax at each per-file call site: one row per test, in the same
 //! struct-literal shape a `const ROWS: &[Row]` would hold, immediately

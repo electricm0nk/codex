@@ -17,7 +17,7 @@
 //! This cycle lands the next five alphabetically: **Choker** (line 70),
 //! **Crocodile** (line 83), **Dark Creeper** (line 89), **Iron Cobra**
 //! (line 249), **Morlock** (line 297). See
-//! `docs/release/SD-22/artifacts/beastiary1/subset_04_cycle_receipt.md`
+//! `docs/stc/stc-22/artifacts/beastiary1/subset_04_cycle_receipt.md`
 //! for the full grounding and the new `corpus-source-inventory.md` §3.1
 //! row this cycle adds for subset 4.
 

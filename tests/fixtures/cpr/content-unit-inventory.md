@@ -29,7 +29,7 @@ unchanged.
 ```bash
 P=$HOME/workspace/inbox/cyberpunk-red/pages      # 459 per-page text files, outside the git tree
 PDF=$HOME/workspace/inbox/cyberpunk-red/cpr-corebook-v122.pdf
-INV=docs/release/SD-38-cyberpunk-red/artifacts/cycle_0/inventory
+INV=docs/stc/stc-38-cyberpunk-red/artifacts/cycle_0/inventory
 ```
 
 Commands that count page lines run with `cd "$P"` first. Commands that count inventory rows run from

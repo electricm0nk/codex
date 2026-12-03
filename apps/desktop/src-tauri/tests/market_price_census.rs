@@ -1,6 +1,6 @@
 //! Price census of the Market (SD-41 E1.8, `decisions.md §26`): every row `list_market` serves
 //! whose price is missing, zero or negative, by book and category, each with the converter cause
-//! that left it so. Writes `docs/release/SD-41-gear-and-equipment-sets/artifacts/epic_1/E1.8/
+//! that left it so. Writes `docs/stc/stc-41-gear-and-equipment-sets/artifacts/epic_1/E1.8/
 //! market-prices.json`; E1.9 fixes the converter classes, E1.11 looks up what is left.
 //!
 //! This crate is a binary with no lib target, so the catalog modules are compiled into this test

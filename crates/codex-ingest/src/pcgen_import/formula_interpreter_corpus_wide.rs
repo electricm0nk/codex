@@ -8,7 +8,7 @@
 //! **11,652** formula-bearing F1..F9 units had never been run through this
 //! engine. Root cause (`artifacts/epic-3-engine-coverage/coverage-gap-
 //! rootcause.md`), established by execution, not assumption: this module
-//! previously sourced its population from `docs/release/SD-32-compute-
+//! previously sourced its population from `docs/stc/stc-32-compute-
 //! library-and-cause-closure/artifacts/gate-1-shape-closure/ledger.json` —
 //! SD-32's own frozen, committed Gate 1 artifact, dated 2026-08-14. Two
 //! independent staleness layers compounded:
@@ -543,7 +543,7 @@ mod tests {
         assert_eq!(report.total_population, subset.len());
     }
 
-    /// AT-33-E3-002's own RED→GREEN proof. `docs/release/SD-32-.../
+    /// AT-33-E3-002's own RED→GREEN proof. `docs/stc/stc-32-compute-library-and-cause-closure-.../
     /// artifacts/gate-1-shape-closure/ledger.json` is SD-32's frozen Gate 1
     /// census, taken 2026-08-14 against a corpus/inventory state that has
     /// since moved (`decisions.md §6`'s revisit-condition class: content
@@ -818,7 +818,7 @@ mod tests {
     /// post-regen `docs/work-inventory.json`: F1 = 5155 exactly.
     ///
     /// **5,155 -> 5,124, a REAL movement (SD-34 wave 49, 2026-09-06/07).**
-    /// The wave's own receipt (`docs/release/SD-34-book-completion/artifacts/
+    /// The wave's own receipt (`docs/stc/stc-34-book-completion/artifacts/
     /// bucket-d-mining/wave49_registered_prestige_magnitude_formulas_cycle_
     /// receipt.md`) originally claimed this pin unchanged ("touches no
     /// corpus data, so no drift is expected") -- that claim was WRONG, caught

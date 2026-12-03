@@ -17,7 +17,7 @@ Result: 1 passed; `census classes: 137; with a static row: 42; walked by the rea
 every level: 92; Unknown: 3`.
 
 Per-class evidence is re-derived from the committed package, read-only, with
-`python3 docs/release/SD-36-consolidation/artifacts/epic-f/scripts/closure_defects.py <slug>...`
+`python3 docs/stc/stc-36-consolidation/artifacts/epic-f/scripts/closure_defects.py <slug>...`
 (the same walk as `attest.rs`; it prints each closure-defect row attributed to a record in the
 class's closure). Run over the 3 classes below it lists 3 rows, all `unresolved-references` -- see
 the count table under Mechanisms. Run over the 4 classes of the F3b2b table it listed 4 rows; F3c5
@@ -123,7 +123,7 @@ the F1c-3 table it listed 45 rows; F3b2 closed 33 of them.
 - Evidence for each mechanism: the converted package's own `granted_by` edges and
   `data/sheet_rules/_defects/*.json` restricted to the class's closure (test-side and converter-side
   only; live code never reads `_defects/`). Re-derive with
-  `python3 docs/release/SD-36-consolidation/artifacts/epic-f/scripts/closure_defects.py <slug>...`
+  `python3 docs/stc/stc-36-consolidation/artifacts/epic-f/scripts/closure_defects.py <slug>...`
   (same walk as `attest.rs`; committed with this regeneration -- the earlier scratch copy was lost).
 
 ## Mechanisms

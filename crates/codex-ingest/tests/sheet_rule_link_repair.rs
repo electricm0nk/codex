@@ -1,4 +1,4 @@
-//! SD-36 Epic F1-1 -- resolver repair (`docs/release/SD-36-consolidation/epic-f-class-completion.md`
+//! SD-36 Epic F1-1 -- resolver repair (`docs/stc/stc-36-consolidation/epic-f-class-completion.md`
 //! §0.2/§0.3/§3.1 items 1-2). These are the live-corpus, whole-tree-in-memory tests the fast
 //! synthetic-tree unit tests in `ctx.rs`/`closure.rs` can't stand in for: they prove the fix
 //! against the REAL pinned oracle and the REAL `docs/work-inventory.json` population, never

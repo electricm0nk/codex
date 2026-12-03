@@ -5,7 +5,7 @@ reconciliation`, `decisions.md` §12a).
 Why this exists
 ----------------
 `scripts/shape_ledger.py` shipped eleven families (F0-F10) as the Gate 1
-deliverable. SD-31's own `docs/release/SD-31-corpus-closure-grind/artifacts/
+deliverable. SD-31's own `docs/stc/stc-31-corpus-closure-grind/artifacts/
 MEASURE-TWICE.md` §3 independently hand-measured a *different* ten-family
 vocabulary, with different counts, over a different population (the 4,948
 formula-bearing "primary partition" of the 24,914 not-done units -- MT never
@@ -102,7 +102,7 @@ import coverage_ledger as CL  # noqa: E402
 # identity, not by position (MT's table order is not the same as
 # shape_ledger.py's priority order). Every one of these ten labels appears,
 # word-for-word or as the canonical label's clear subset, in
-# `docs/release/SD-31-corpus-closure-grind/artifacts/MEASURE-TWICE.md` §3's
+# `docs/stc/stc-31-corpus-closure-grind/artifacts/MEASURE-TWICE.md` §3's
 # table -- re-check by reading that table directly if this ever needs
 # re-verifying; it is intentionally hand-transcribed once here (not parsed
 # from the .md file) because MT is prose/markdown, not machine-readable,

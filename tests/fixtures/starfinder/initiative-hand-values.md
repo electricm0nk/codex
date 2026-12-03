@@ -35,7 +35,7 @@ Dex modifier alone.
 | SF-Envoy-3 | Initiative | +1 | https://www.aonsrd.com/Rules.aspx?ID=96 (Initiative); seed-builds.md §4 (Dex 13) — Dex mod +1 |
 
 Row count (from the repo root):
-`awk -F'|' '/^\| *SF-/{n++} END{print n+0}' docs/release/SD-37-starfinder-1e/artifacts/epic_4/E4.2-initiative-hand-values.md`
+`awk -F'|' '/^\| *SF-/{n++} END{print n+0}' docs/stc/stc-37-starfinder-1e/artifacts/epic_4/E4.2-initiative-hand-values.md`
 → `4`.
 
 ## Review

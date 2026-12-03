@@ -562,7 +562,7 @@ mod class_weapon_proficiency_tests {
     /// `class_census::census()` with no static row, at every level `1..=max_level`, and collects
     /// each class the reader still answers Unknown, with its reason. The test passes only when that
     /// set equals the enumerated remainder recorded, with a mechanism per class, in
-    /// `docs/release/SD-36-consolidation/artifacts/epic-f/reader-remainder.md` -- no silent
+    /// `docs/stc/stc-36-consolidation/artifacts/epic-f/reader-remainder.md` -- no silent
     /// tolerance: a class that gains an answer must leave the record, and a class that loses one
     /// fails here by name.
     #[test]

@@ -10,7 +10,7 @@
 //! # Authoritative contract
 //!
 //! The authoritative specification is
-//! `docs/release/SD-17/artifacts/canonical-source-ir-contract-2026-07-12.md`.
+//! `docs/stc/stc-17/artifacts/canonical-source-ir-contract-2026-07-12.md`.
 //! Every field, lossy mapping, and intentional non-translation
 //! listed in that document is reflected here. If this
 //! implementation and the contract disagree, the contract wins;
@@ -469,7 +469,7 @@ pub enum SourceContentDiagnosticKind {
     /// surface them.
     PartialTranslation,
     /// SD-36 Epic F1 rule-gap investigation
-    /// (`docs/release/SD-36-consolidation/artifacts/epic-f/stage4/rule-gap-receipt.md`):
+    /// (`docs/stc/stc-36-consolidation/artifacts/epic-f/stage4/rule-gap-receipt.md`):
     /// two rule files (or two entries in one file) minted the SAME `RuleId`. The package's
     /// `BTreeMap<RuleId, SheetRule>` keeps only the later write; the earlier rule for that id
     /// is entirely absent from the live package -- never a partial or lossy projection of it,

@@ -18,7 +18,7 @@
 //! Moving this code changed nothing about what it computes:
 //! `v06_class_state_dump`'s own JSON output is byte-identical before and
 //! after this move except for the `generated_at` timestamp (see
-//! `docs/release/SD-36-consolidation/artifacts/epic-f/` for the two saved
+//! `docs/stc/stc-36-consolidation/artifacts/epic-f/` for the two saved
 //! dumps this was verified against).
 
 use crate::rules_core::character_input::{

@@ -1425,7 +1425,7 @@ PYEOF
 # Stage: pcgen-residue-gate
 #
 # Runs `scripts/pcgen_residue_gate.py --check` -- `AT-35-E1-005`
-# (`docs/release/SD-35-corpus-sheet-completion/epic-breakdown.md`), enforcing
+# (`docs/stc/stc-35-corpus-sheet-completion/epic-breakdown.md`), enforcing
 # SD-35 `decisions.md` §11: PCGen is a converter input and a test oracle,
 # never live code. The script greps the LIVE side (`src/rules_core` minus
 # `cache_gen/`, `src/saved_character`, `src/campaign`, `src/homebrew_authoring`,
@@ -2119,7 +2119,7 @@ run_pi_sweep() {
     local log="$LOG_DIR/pi-sweep.log"
 
     # The provenance gate for kind-lane ingestion
-    # (docs/release/SD-29-corpus-wide-catch-up-lanes/decisions.md §37.3,
+    # (docs/stc/stc-29-corpus-wide-catch-up-lanes/decisions.md §37.3,
     # AT-29-003a). Cheap — reads ~137 source files, builds one small bin — so
     # it runs in `quick` too: a lane must not be able to land a PI leak in a
     # generated table on a fast loop and discover it only on a full sweep.
@@ -2467,7 +2467,7 @@ run_rules_schema_check() {
 # Stage: sheet-rules-check
 #
 # Runs `cargo run --locked -p codex-ingest --bin sheet_rule_convert -- --check` -- `AT-35-E2-001`
-# (`docs/release/SD-35-corpus-sheet-completion/epic-breakdown.md`): the generated
+# (`docs/stc/stc-35-corpus-sheet-completion/epic-breakdown.md`): the generated
 # `data/sheet_rules/` package equals a fresh conversion of every
 # `docs/work-inventory.json` unit byte for byte, carries no source-format
 # literal (`BONUS:`, `DEFINE:`, `PRE<X>:`, `%CHOICE`, `CL=`, `TYPE=`, `%<n>`),
@@ -2495,7 +2495,7 @@ run_sheet_rule_convert_check() {
 # ---------------------------------------------------------------------------
 # Stage: sf-sheet-rules-check
 #
-# SD-37 E3.4 (`docs/release/SD-37-starfinder-1e/epic-breakdown.md` E3.4): the Starfinder
+# SD-37 E3.4 (`docs/stc/stc-37-starfinder-1e/epic-breakdown.md` E3.4): the Starfinder
 # package and corpus are fresh. Runs, from the repo root,
 #   cargo run --locked -p codex-ingest --bin sheet_rule_convert -- --system starfinder-1e --check
 #   cargo run --locked -p codex-ingest --bin sf_corpus -- --check
@@ -2577,7 +2577,7 @@ run_corpus_trap_audit_selftest() {
 # Stage: corpus-trap-audit
 #
 # Runs `v06_corpus_trap_report --audit --json` -- `AT-34-E1-007`
-# (`docs/release/SD-34-book-completion/epic-breakdown.md`), closing a gap
+# (`docs/stc/stc-34-book-completion/epic-breakdown.md`), closing a gap
 # `forward-scope-register.md` C1.8 carried unclosed through SD-31, SD-32,
 # and SD-33: this cross-checks every already-ingested `data/corpus/**`
 # record's `wiring_class` and citation against a fresh re-derivation from
@@ -2680,7 +2680,7 @@ run_corpus_trap_audit() {
 # Stage: supersession-gate
 #
 # Runs `scripts/supersession_register_gate.py` against the committed
-# `docs/release/SD-31-corpus-closure-grind/artifacts/SUPERSESSION-REGISTER.json`
+# `docs/stc/stc-31-corpus-closure-grind/artifacts/SUPERSESSION-REGISTER.json`
 # (SD31-D10-REGISTER-001, `decisions.md` Decision 10 + its amendment). For
 # every `objects[]` entry it RE-DERIVES both sides' raw `.lst` row from the
 # pinned oracle (never trusts the register's own cached copy) and refuses

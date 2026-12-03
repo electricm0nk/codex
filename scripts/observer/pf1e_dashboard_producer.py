@@ -4388,7 +4388,7 @@ def compute_wiring_class_summary(doc_path: str = WORK_INVENTORY_FULL_DOC,
     # "every rung renders including zero" rule GE-09 applies elsewhere).
     all_kinds_seen: set[str] = set()
     # SD-32 Epic 2 T8 (`decisions.md §11`; D13,
-    # `docs/release/SD-31-corpus-closure-grind/todo/defects.md`): the
+    # `docs/stc/stc-31-corpus-closure-grind/todo/defects.md`): the
     # `wiring_class`-vs-`status` classifier blind spot. The determinator's
     # single-row `no_magnitude_token` heuristic stamps a unit `display`
     # without ever considering that `status == "grounded"` is itself real,

@@ -6,9 +6,9 @@
 //! ACG content and "Slayer" — omitted from that same header text — is).
 //!
 //! This is the standing regression test behind
-//! `docs/release/SD-24-beta-readiness-and-multiclass/artifacts/epic_4/per-class-coverage-matrix.md`'s
+//! `docs/stc/stc-24-beta-readiness-and-multiclass/artifacts/epic_4/per-class-coverage-matrix.md`'s
 //! ACG section and the ten per-class
-//! `docs/release/SD-24-beta-readiness-and-multiclass/artifacts/epic_4/acg_<class>_coverage.md`
+//! `docs/stc/stc-24-beta-readiness-and-multiclass/artifacts/epic_4/acg_<class>_coverage.md`
 //! receipts: it makes the audit's numeric claims (chassis rows wired,
 //! named-feature count, live pilot-compute integration) executable and
 //! checked on every run, rather than a one-off hand count that could

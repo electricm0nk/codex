@@ -297,7 +297,7 @@ fn enrich_one(path: &Path, data_root: &Path) -> Outcome {
     // 139 of 391 `.MOD`-targeted equipment/equipment_modifier records across
     // 9 books carry an EQMOD or BONUS reference their citation's closure
     // never captured before this fix
-    // (`docs/release/SD-33-computed-value-verification/artifacts/epic-5-reverification/corpus-extraction-fix.oracle-results.json`).
+    // (`docs/stc/stc-33-computed-value-verification/artifacts/epic-5-reverification/corpus-extraction-fix.oracle-results.json`).
     let mod_target = format!("{record_key}.MOD");
     let mod_record = parsed
         .entries

@@ -17,7 +17,7 @@ units whose physical file lives there), then searching that directory for a
 file named `source_file`. No book is named in this file's own source; adding
 a 29th book costs nothing here. Verified against the current 28-book/102-file
 population before this cycle built anything:
-`docs/release/SD-32-compute-library-and-cause-closure/artifacts/gate-0-census-closure/17-ability-ingest-receipt.md`
+`docs/stc/stc-32-compute-library-and-cause-closure/artifacts/gate-0-census-closure/17-ability-ingest-receipt.md`
 records the resolution check.
 
 **Nothing is computed.** Every emitted `raw_tokens` entry is a verbatim

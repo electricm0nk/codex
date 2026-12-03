@@ -22,7 +22,7 @@
 //! sample-monster prose) and found five real, CR-1, fully-populated
 //! monster stat-block rows: Ghoul (line 200), Gnoll (line 212), Goblin
 //! Dog (line 213), Lizardfolk (line 276), Wolf (line 414) — see
-//! `docs/release/SD-22/artifacts/beastiary1/subset_01_cycle_receipt.md`
+//! `docs/stc/stc-22/artifacts/beastiary1/subset_01_cycle_receipt.md`
 //! for the full grounding. Subset 01 ships this corrected five-monster
 //! roster, in the file's own alphabetical order (matching
 //! `corpus-source-inventory.md` §3's own "alphabetical by monster name

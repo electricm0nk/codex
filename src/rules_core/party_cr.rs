@@ -56,7 +56,7 @@
 //! verified rulebook math (`3.0`) rather than bending the formula to match
 //! an unverified fixture-table entry. See `tests` below
 //! (`party_cr_of_4_level_3_pcs_is_3_per_grounded_pf1_apl_rule`) and
-//! `docs/release/SD-22/progress.md`'s cycle log for this cycle, which flags
+//! `docs/stc/stc-22/progress.md`'s cycle log for this cycle, which flags
 //! the discrepancy for criterion 20's dedicated deterministic-test cycle (or
 //! an operator/doc-correction pass) to reconcile.
 

@@ -1,4 +1,4 @@
-//! SD-37 E7.1: Starfinder oracle parity (`docs/release/SD-37-starfinder-1e/epic-breakdown.md` E7.1).
+//! SD-37 E7.1: Starfinder oracle parity (`docs/stc/stc-37-starfinder-1e/epic-breakdown.md` E7.1).
 //!
 //! The roster is the four SD-37 seeds, a level-1 build of each of the 10 Starfinder player classes
 //! (the Mechanic 1 is E5.4's parity build, with its drone) -- 14 characters and one drone. Each is

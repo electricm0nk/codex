@@ -5,7 +5,7 @@ examined by some named GROUP.
 
 Why this exists
 ----------------
-`docs/release/SD-31-corpus-closure-grind/artifacts/THE-BOX.md` (wave 28,
+`docs/stc/stc-31-corpus-closure-grind/artifacts/THE-BOX.md` (wave 28,
 addended wave 29) found 295 not-done units that NO census lane had examined
 at all, and a separate 1,212 examined by two lanes redundantly. Both facts
 were discovered by hand, days after the census that should have caught them

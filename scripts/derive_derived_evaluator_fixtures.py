@@ -8,7 +8,7 @@ derived-evaluator-fixtures.json`, the fixture the evaluator-vs-fixture check
 WHY THE PROVENANCE RULE MATTERS
 -------------------------------
 The former `SD-32-instrument-coverage-and-consumer-wiring/epic-breakdown.md` E6-F1 (absorbed into
-`docs/release/SD-30-class-feature-archetype-bundle/`, package deleted per `decisions.md §50`; text
+`docs/stc/stc-30-class-feature-archetype-bundle/`, package deleted per `decisions.md §50`; text
 retrievable from git history at commit `b88b18fa3700125f992e67b0ae29e1d5b70de3c0`):
 "A fixture generated from the evaluator's own output is worthless."
 This repo has a live finding of exactly that shape (SD-29 Epic 10 F3 /

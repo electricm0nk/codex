@@ -2,7 +2,7 @@
 """Generate `docs/architecture/status.md`'s class-coverage table from the
 `class_census` bin's own measured JSON.
 
-SD-36 Epic F (`docs/release/SD-36-consolidation/epic-f-class-completion.md`
+SD-36 Epic F (`docs/stc/stc-36-consolidation/epic-f-class-completion.md`
 §2), batch F0, step F0e. F0a-d built the permanent census instrument
 (`src/rules_core/class_census.rs`, `src/bin/class_census.rs`) and the
 `class-census` verify stage; the "Class/level compute coverage —

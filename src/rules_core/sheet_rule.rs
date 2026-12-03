@@ -3046,9 +3046,9 @@ mod evaluate_tests {
     /// The live package, loaded once per test process from `data/sheet_rules/`.
     ///
     /// SD-36 Epic F1 rule-gap investigation
-    /// (`docs/release/SD-36-consolidation/artifacts/epic-f/stage4/rule-gap-receipt.md`),
+    /// (`docs/stc/stc-36-consolidation/artifacts/epic-f/stage4/rule-gap-receipt.md`),
     /// closed by stage 5's population run
-    /// (`docs/release/SD-36-consolidation/artifacts/epic-f/stage5/population-receipt.md`):
+    /// (`docs/stc/stc-36-consolidation/artifacts/epic-f/stage5/population-receipt.md`):
     /// the `NATURALATTACKS` suffix-collision fix in
     /// `crates/codex-ingest/src/pcgen_import/sheet_rule/convert.rs` is now baked into the
     /// TRACKED `data/sheet_rules/` (stage 5's `sheet_rule_convert -- --write` regen), so the

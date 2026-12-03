@@ -3,7 +3,7 @@
 
 Why this exists
 ---------------
-`docs/release/SD-29-corpus-wide-catch-up-lanes/decisions.md` §44.4 established that
+`docs/stc/stc-29-corpus-wide-catch-up-lanes/decisions.md` §44.4 established that
 the lane's denominator (every ``race_trait``-kinded unit in ``docs/work-inventory.json``)
 is not its workload: a racial trait whose race has no chassis is unreachable by
 construction, because ``RaceCorpus::resolve`` returns ``None`` without one. Rounds 1

@@ -100,7 +100,7 @@ pub(crate) struct GenericChassisRow {
 /// converted record actually came from (book-precedence deduplicated, see
 /// [`generic_class_records`]), its converted level ceiling, and its
 /// converted `tags`. SD-36 Epic F0a
-/// (`docs/release/SD-36-consolidation/epic-f-class-completion.md` §2): the
+/// (`docs/stc/stc-36-consolidation/epic-f-class-completion.md` §2): the
 /// permanent class-census instrument (`rules_core::class_census`) merges
 /// this list with every other class registry the engine reads, the same
 /// shape [`crb_untabled_class_chassis::covered_classes`](super::crb_untabled_class_chassis::covered_classes)

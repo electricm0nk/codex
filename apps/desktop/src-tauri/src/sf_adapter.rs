@@ -1,5 +1,5 @@
 //! `StarfinderAdapter` — the Starfinder 1e `RuleSystemAdapter` (SD-37 E4.6,
-//! `docs/release/SD-37-starfinder-1e/epic-breakdown.md` Epic E4).
+//! `docs/stc/stc-37-starfinder-1e/epic-breakdown.md` Epic E4).
 //!
 //! # The id
 //!

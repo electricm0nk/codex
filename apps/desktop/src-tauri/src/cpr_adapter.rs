@@ -288,7 +288,7 @@ pub fn sell_cyberpunk_market(app: tauri::AppHandle, request: MarketShellRequest)
 /// file and the creation request that builds it through the Create screen's own path
 /// (`cpr_creation::create_at_root`). Every die is fixed by the request's seed or pick, so a
 /// restore rebuilds the same character byte for byte. The full builds, with the arithmetic of
-/// every number they put on the sheet, are `docs/release/SD-38-cyberpunk-red/artifacts/epic_7/cpr-seed-builds.md`.
+/// every number they put on the sheet, are `docs/stc/stc-38-cyberpunk-red/artifacts/epic_7/cpr-seed-builds.md`.
 ///
 /// **Jax Moreno**, Streetrat Solo: Solo template row 3 (p. 75), the printed skill list, Combat
 /// Awareness 4 split Initiative Reaction 2 / Threat Detection 2 (p. 147), the fixed Solo kit

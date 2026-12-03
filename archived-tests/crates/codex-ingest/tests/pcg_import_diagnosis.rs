@@ -45,7 +45,7 @@ fn repo_root() -> PathBuf {
 }
 
 fn committed_dir() -> PathBuf {
-    repo_root().join("docs/release/SD-42-pcgen-import-and-campaign-folder/artifacts/epic_1/E1.1")
+    repo_root().join("docs/stc/stc-42-pcgen-import-and-campaign-folder/artifacts/epic_1/E1.1")
 }
 
 /// E1.1's committed tables are frozen evidence: a run writes them only when `PCG_DIAGNOSIS_REFRESH=1`,

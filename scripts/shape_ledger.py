@@ -6,7 +6,7 @@ false 100% coverage.
 
 Why this exists
 ----------------
-SD-31 wave 31 (`docs/release/SD-31-corpus-closure-grind/artifacts/MEASURE-TWICE.md`
+SD-31 wave 31 (`docs/stc/stc-31-corpus-closure-grind/artifacts/MEASURE-TWICE.md`
 §3) hand-measured the corpus's compute-shape families and found the ceiling
 on what a compute library buys: 3,201 of 24,914 not-done units (12.8%),
 because the single largest family -- 1,747 flat-literal-constant units --

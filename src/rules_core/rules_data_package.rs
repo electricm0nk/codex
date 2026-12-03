@@ -1,5 +1,5 @@
 //! The `rules_tables` **data package**: format, loader, schema and licence/PI stamp (SD-37 E4a.1,
-//! `docs/release/SD-37-starfinder-1e/decisions.md §19`, safe default SD-e).
+//! `docs/stc/stc-37-starfinder-1e/decisions.md §19`, safe default SD-e).
 //!
 //! # Format
 //!

@@ -15,7 +15,7 @@ Architecture truth-up — pre-PR gate that updates docs/architecture/ to match t
 Usage:
     python3 architecture_truth_up.py \
         --integration-target develop \
-        --receipts-md docs/release/SD-NN/receipts.md \
+        --receipts-md docs/stc/stc-NN/receipts.md \
         --bundle SD-NN
 
 Pairs with skill `architecture-truth-up`. The script is the load-bearing entry point

@@ -1,4 +1,4 @@
-//! SD-36 Epic F3 polish (`docs/release/SD-36-consolidation/artifacts/epic-f/stage-f4-f5/
+//! SD-36 Epic F3 polish (`docs/stc/stc-36-consolidation/artifacts/epic-f/stage-f4-f5/
 //! f2f3-polish.json`, P1-P5; receipt `f3p-receipt.md` in the same directory).
 //!
 //! Hand-worked from the book first (CRB page cited on each test). Every expected number is PF1's,

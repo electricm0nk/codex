@@ -44,7 +44,7 @@ impl EquipmentCategory {
 /// field is computed from `equipment_tables()`'s real content or a
 /// documented corpus record count (never a hand-guessed or invented
 /// number). See `tests/corpus_catalogs/equipment_and_spell_coverage_report.rs` for the standing
-/// regression coverage and `docs/release/SD-24-beta-readiness-and-multiclass/artifacts/epic_6/equipment-coverage-matrix.md`
+/// regression coverage and `docs/stc/stc-24-beta-readiness-and-multiclass/artifacts/epic_6/equipment-coverage-matrix.md`
 /// for the narrative writeup.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct EquipmentFieldCoverage {

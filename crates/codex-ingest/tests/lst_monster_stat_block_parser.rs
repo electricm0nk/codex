@@ -18,7 +18,7 @@
 //! `pathfinder/paizo/roleplaying_game/bestiary/b1_races.lst`, not from
 //! memory): Ghoul (line 200), Gnoll (line 212), Goblin Dog (line 213),
 //! Lizardfolk (line 276), Wolf (line 414) — see
-//! `docs/release/SD-22/artifacts/beastiary1/subset_01_cycle_receipt.md`
+//! `docs/stc/stc-22/artifacts/beastiary1/subset_01_cycle_receipt.md`
 //! for the roster-correction note (the operator-pinned "Goblin, Kobold,
 //! Orc, Skeleton, Zombie" sample list in `corpus-source-inventory.md`
 //! §3.1 does not correspond to real standalone CR-1 monster stat-block
@@ -105,7 +105,7 @@ fn parses_real_cr_1_monster_records_from_b1_races_lst() {
 }
 
 /// Grounding test for subset 02's roster (see
-/// `docs/release/SD-22/artifacts/beastiary1/subset_02_cycle_receipt.md`).
+/// `docs/stc/stc-22/artifacts/beastiary1/subset_02_cycle_receipt.md`).
 /// No parser widening was needed for subset 02 — every field these five
 /// monsters use already falls inside `monster_stat_block`'s existing
 /// recognition surface — but this test proves that against the real
@@ -170,7 +170,7 @@ fn parses_real_subset_02_cr_1_monster_records_from_b1_races_lst() {
 }
 
 /// Grounding test for subset 03's roster (see
-/// `docs/release/SD-22/artifacts/beastiary1/subset_03_cycle_receipt.md`).
+/// `docs/stc/stc-22/artifacts/beastiary1/subset_03_cycle_receipt.md`).
 /// Subset 03 moves to CR 2 (CR 1 is exhausted after subsets 01+02 leave
 /// only Squid/Troglodyte, too few for a five-monster subset). No parser
 /// widening was needed — every field these five monsters use already
@@ -241,7 +241,7 @@ fn parses_real_subset_03_cr_2_monster_records_from_b1_races_lst() {
 }
 
 /// Grounding test for subset 04's roster (see
-/// `docs/release/SD-22/artifacts/beastiary1/subset_04_cycle_receipt.md`).
+/// `docs/stc/stc-22/artifacts/beastiary1/subset_04_cycle_receipt.md`).
 /// Subset 04 continues CR 2, alphabetically after subset 03's "Cave
 /// Fisher". No parser widening was needed — every field these five
 /// monsters use already falls inside `monster_stat_block`'s existing
@@ -304,7 +304,7 @@ fn parses_real_subset_04_cr_2_monster_records_from_b1_races_lst() {
 }
 
 /// Grounding test for subset 05's roster (see
-/// `docs/release/SD-22/artifacts/beastiary1/subset_05_cycle_receipt.md`).
+/// `docs/stc/stc-22/artifacts/beastiary1/subset_05_cycle_receipt.md`).
 /// Subset 05 continues CR 2, alphabetically after subset 04's "Morlock".
 /// No parser widening was needed. This subset introduces two new shapes
 /// not previously exercised: Shark's row has no `Walk` pair in its
@@ -382,7 +382,7 @@ fn parses_real_subset_05_cr_2_monster_records_from_b1_races_lst() {
 }
 
 /// Grounding test for subset 06's roster (see
-/// `docs/release/SD-22/artifacts/beastiary1/subset_06_cycle_receipt.md`).
+/// `docs/stc/stc-22/artifacts/beastiary1/subset_06_cycle_receipt.md`).
 /// Subset 06 is a band-exhaustion cleanup subset: the last two unused
 /// non-parenthetical CR-1 names (Squid, Troglodyte) plus the last four
 /// unused non-parenthetical CR-2 names (Vargouille, Wolverine, Worg,

@@ -153,7 +153,7 @@ pub const SPELL_BOOK_UMWP: &str = "UMWP";
 /// book's units are structurally `engine-does-not-hold` no matter how much ingest
 /// work runs against them) closed for one real book rather than only
 /// analyzed. See `src/bin/ingest_ultimate_magic_spells.rs` for the ingest
-/// path and `docs/release/SD-31-corpus-closure-grind/progress.md`'s
+/// path and `docs/stc/stc-31-corpus-closure-grind/progress.md`'s
 /// `SD31-E6-F2-002` receipt for the remaining books this cycle did not
 /// reach.
 ///

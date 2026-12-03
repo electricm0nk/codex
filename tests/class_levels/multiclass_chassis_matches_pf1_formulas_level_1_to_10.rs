@@ -30,7 +30,7 @@
 //!   already exercise at their own single endpoints).
 //!
 //! Per-cycle input/output is captured in
-//! `docs/release/SD-24-beta-readiness-and-multiclass/artifacts/epic_5/multiclass-fixture.md`.
+//! `docs/stc/stc-24-beta-readiness-and-multiclass/artifacts/epic_5/multiclass-fixture.md`.
 
 use codex::rules_core::character_input::{CharacterClassLevel, CharacterInput};
 use codex::rules_core::pilot_compute::{PilotBaseChassisComputation, compute_pilot_base_chassis};

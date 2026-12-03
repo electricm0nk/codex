@@ -23,7 +23,7 @@
 //! register A15) raised the `description` ceiling from 1821/2977 (61.2%)
 //! to 2021/2977 (67.9%) via three real, non-fabricated sources -- full
 //! accounting in the cycle receipt
-//! (`docs/release/SD-25-ui-evaluation-defect-closure/artifacts/epic_7/corpus-intake-crb-description_cycle_receipt.md`):
+//! (`docs/stc/stc-25-ui-evaluation-defect-closure/artifacts/epic_7/corpus-intake-crb-description_cycle_receipt.md`):
 //!
 //! 1. **Ingestion bug fix** (no web source; 67 records): 67
 //!    `cr_equip_arms_armor.lst` rows carry the corpus's

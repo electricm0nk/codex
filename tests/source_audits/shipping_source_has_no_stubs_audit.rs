@@ -27,7 +27,7 @@
 //!   "a placeholder value" (a sentinel/default), neither of which is the
 //!   forbidden pattern the doctrine targets (an unfinished-work marker
 //!   shipping as if it were real behavior). Manual per-hit review this cycle
-//!   (`docs/release/SD-24-beta-readiness-and-multiclass/artifacts/epic_3/wired-integration-audit.md`)
+//!   (`docs/stc/stc-24-beta-readiness-and-multiclass/artifacts/epic_3/wired-integration-audit.md`)
 //!   classified every repo-wide `placeholder` hit into exactly three
 //!   buckets, encoded below as the test's three exclusion filters.
 //!
@@ -50,7 +50,7 @@
 //! granted scope does not cover (what a "headless-core-backed" pilot shell
 //! snapshot even means, with what input contract) — recorded as a Wired
 //! Integration Cleanup candidate in
-//! `docs/release/SD-24-beta-readiness-and-multiclass/risks-and-open-questions.md`
+//! `docs/stc/stc-24-beta-readiness-and-multiclass/risks-and-open-questions.md`
 //! §5 Deferrals rather than silently excluded. The three marker substrings
 //! below (`scaffold-placeholder`, `loadPilotShellSnapshot`,
 //! `"Future slices should replace this placeholder"`) are the *only*

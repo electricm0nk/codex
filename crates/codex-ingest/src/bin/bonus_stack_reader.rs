@@ -2,7 +2,7 @@
 //! `codex_ingest::pcgen_import::bonus_stack_reader` (kanban card 8,
 //! `gate-2-corpus-wide-runs`, AT-32-G2-004).
 //!
-//! `card 7`'s cycle (`docs/release/SD-32-.../artifacts/gate-2-engines/007_cycle_receipt.md`)
+//! `card 7`'s cycle (`docs/stc/stc-32-compute-library-and-cause-closure-.../artifacts/gate-2-engines/007_cycle_receipt.md`)
 //! generalised the library module to `resolve_producer_chain_corpus_wide` / a data-driven,
 //! multi-record producer-chain resolver, but explicitly left "no `--bin bonus_stack_reader`
 //! target exists yet" as open scope for this card. This binary is that target.

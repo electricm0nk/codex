@@ -1,7 +1,7 @@
 //! SD-26 Epic 3 Criterion 3.1 -- one-off codegen tool that dumps the
 //! *already-completed* `rules_catalog::crb` module state into the
 //! `data/corpus/core_rulebook/` JSON cache (Shape B, per
-//! `docs/release/SD-26-ingest-strategy-and-rule-system-plumbing/decisions.md`
+//! `docs/stc/stc-26-ingest-strategy-and-rule-system-plumbing/decisions.md`
 //! §7/§11).
 //!
 //! **This binary is a generation-time tool, not shipped runtime code.** It

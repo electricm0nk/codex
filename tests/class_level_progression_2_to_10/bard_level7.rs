@@ -323,7 +323,7 @@ fn bard_level7_gains_no_new_bard_namespaced_explanation_id() {
         // real "Special"-column class feature this test's own known-id list never
         // listed.
         "class_feature.bard.suggestion_dc",
-        // SD-34 wave 34 lane A (`docs/release/SD-34-book-completion/artifacts/
+        // SD-34 wave 34 lane A (`docs/stc/stc-34-book-completion/artifacts/
         // bucket-d-mining/wave34_laneA_weapon_and_armor_proficiency_cycle_
         // receipt.md`): Weapon and Armor Proficiency is now genuinely grounded
         // as a level-independent, always-on +0 identity record (true since

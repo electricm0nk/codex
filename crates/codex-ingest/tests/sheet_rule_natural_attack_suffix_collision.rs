@@ -1,5 +1,5 @@
 //! SD-36 Epic F1 rule-gap investigation (`epic-f-class-completion.md`, Review log; receipt
-//! at `docs/release/SD-36-consolidation/artifacts/epic-f/stage4/rule-gap-receipt.md`) --
+//! at `docs/stc/stc-36-consolidation/artifacts/epic-f/stage4/rule-gap-receipt.md`) --
 //! `_report.json`'s `rules_written` (71,862) read 369 more rules than
 //! `rules_core::corpus_loader::load_sheet_rules` actually loads into the live package
 //! (71,493). A script over the tracked `data/sheet_rules/` (the same directory this repo's

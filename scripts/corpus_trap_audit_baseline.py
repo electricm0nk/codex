@@ -4,7 +4,7 @@ registered inherited-debt baseline.
 
 Why this exists as a separate, testable comparator rather than an inline
 `defects == 0` check in `scripts/verify.sh`
-(`docs/release/SD-34-book-completion/decisions.md` §13):
+(`docs/stc/stc-34-book-completion/decisions.md` §13):
 
   * §13 rules that the four trap kinds SD-33 registered as out-of-DoD debt
     (`forward-scope-register.md` D1.1) **stay registered, not absorbed** —
@@ -45,7 +45,7 @@ import sys
 # absorbed — by SD-34 `decisions.md` §13.
 #
 # Pinned 2026-08-27 at `tranche/14`, from the live audit re-run recorded in
-# `docs/release/SD-34-book-completion/artifacts/epic-1-atlas/AT-34-E1-007_cycle_receipt.md`.
+# `docs/stc/stc-34-book-completion/artifacts/epic-1-atlas/AT-34-E1-007_cycle_receipt.md`.
 # Re-derive:
 #   cargo run --locked --bin v06_corpus_trap_report -- --audit --json | tail -1 \
 #     | python3 -c "import json,sys,collections; \

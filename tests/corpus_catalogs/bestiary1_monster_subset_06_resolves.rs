@@ -5,7 +5,7 @@
 //!
 //! **Band-exhaustion cleanup subset, not a straight CR-band continuation**
 //! (documented in full in
-//! `docs/release/SD-22/artifacts/beastiary1/subset_06_cycle_receipt.md`):
+//! `docs/stc/stc-22/artifacts/beastiary1/subset_06_cycle_receipt.md`):
 //! before writing any GREEN code, this cycle independently re-enumerated
 //! every real, non-`#`-commented, non-`.MOD`/`.COPY=` CR:1 and CR:2
 //! monster stat-block row in `b1_races.lst` directly against the live

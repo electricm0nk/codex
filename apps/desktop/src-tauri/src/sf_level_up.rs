@@ -1,4 +1,4 @@
-//! Starfinder 1e level-up (SD-37 E6.5, `docs/release/SD-37-starfinder-1e/epic-breakdown.md`
+//! Starfinder 1e level-up (SD-37 E6.5, `docs/stc/stc-37-starfinder-1e/epic-breakdown.md`
 //! Epic E6): a saved Starfinder character takes its next character level in a class it holds or
 //! in a new class, and is saved again as the `CharacterInput` [`crate::sf_adapter`] reads, at the
 //! new level.

@@ -115,7 +115,7 @@ fn every_newly_reachable_record_is_priced_by_its_own_corpus_cost_token() {
     let mut checked_absent = 0usize;
     let mut checked_cited = 0usize;
     // A record PCGen leaves without a price may carry one cited from d20pfsrd with its page URL
-    // (`docs/release/SD-41-gear-and-equipment-sets/decisions.md §26` (1), `§30`): that price is
+    // (`docs/stc/stc-41-gear-and-equipment-sets/decisions.md §26` (1), `§30`): that price is
     // sourced, not fabricated, and must be exactly the cited figure.
     let cited: BTreeMap<String, f64> = serde_json::from_str::<Vec<serde_json::Value>>(
         &fs::read_to_string("data/price_overrides/d20pfsrd-prices.json").expect("the cited price list exists"),

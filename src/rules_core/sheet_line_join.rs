@@ -1,4 +1,4 @@
-//! SD-36 Epic F1b, R2 (`docs/release/SD-36-consolidation/epic-f-class-completion.md` §3b.2,
+//! SD-36 Epic F1b, R2 (`docs/stc/stc-36-consolidation/epic-f-class-completion.md` §3b.2,
 //! review finding 2 -- CONFIRMED, original spec verified broken): the mechanical join from a
 //! bespoke `pilot_compute` class-feature FACET id (`class_feature.acg.brawler.knockout_dc`) to
 //! the converted `data/sheet_rules/**/class_feature/*.json` RULE the facet is really talking

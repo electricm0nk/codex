@@ -1,5 +1,5 @@
 //! SD-27 Cycle E2.1/E2.2 -- the shared per-book codegen tool
-//! `docs/release/SD-27-future-state-book-content-ingestion/
+//! `docs/stc/stc-27-future-state-book-content-ingestion/
 //! technical-design.md §2.2`/§3 names: it reads an already-completed
 //! `rules_catalog::<book>/` module's compiled state and serializes it to
 //! `data/corpus/<book>/{content_kind}/<id>.json` as Shape B v1

@@ -2892,7 +2892,7 @@ pub(super) fn nagaji_hypnotic_gaze_dc(charisma_modifier: i16) -> i16 {
 
 // -------------------------------------------------------------------------------------------
 // SD31-W26-RACETRAIT-001 — the race-trait FORMULA compute seam, folded into SD-33 per
-// `docs/release/SD-31-corpus-closure-grind/artifacts/OPEN-ISSUES.md` row 365's remediation
+// `docs/stc/stc-31-corpus-closure-grind/artifacts/OPEN-ISSUES.md` row 365's remediation
 // path (a): the seam + fixtures are real, correct, reusable work (reviewer-confirmed); only
 // the race-level `FORMULA_RACE_TRAIT_RACES` doneness-credit const from the original branch was
 // the gaming vector, and it is deliberately NOT ported here — this seam is wired unconditionally

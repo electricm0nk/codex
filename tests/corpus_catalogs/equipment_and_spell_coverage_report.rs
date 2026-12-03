@@ -5,7 +5,7 @@
 //! `technical-design.md §4.1`.
 //!
 //! This is the standing regression test behind
-//! `docs/release/SD-24-beta-readiness-and-multiclass/artifacts/epic_6/equipment-coverage-matrix.md`:
+//! `docs/stc/stc-24-beta-readiness-and-multiclass/artifacts/epic_6/equipment-coverage-matrix.md`:
 //! it makes the audit's numeric claims (record coverage vs. the real
 //! PCGen corpus, field presence) executable and checked on every run,
 //! rather than a one-off hand count that could silently drift from the

@@ -422,7 +422,7 @@ mod tests {
     /// The population the two rules read, counted over the whole converted package: rules with a
     /// situational gate per target list (rule 1), and gathered Aspect prose entries (rule 2).
     /// The same figures as the replan census, a second implementation
-    /// (`python3 -I docs/release/SD-40-pf-sheet-design/artifacts/epic_2/replan-r1/census.py`:
+    /// (`python3 -I docs/stc/stc-40-pf-sheet-design/artifacts/epic_2/replan-r1/census.py`:
     /// Hp 15, Initiative 10, Fortitude 52, Reflex 58, Will 78, Ac 178; SaveBonus 407,
     /// AllSaveBonus 3, Save Bonus 2, WillSaveBonus 3, RefSaveBonus 2, ModifyAC 6). A converter
     /// change that moves the population shows here. SD-40 E2.19: + the 22 CombatBonus entries

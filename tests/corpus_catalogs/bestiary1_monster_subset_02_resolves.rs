@@ -33,7 +33,7 @@
 //! directly-transcribable CR-1 stat-block rows in alphabetical order:
 //! **Darkmantle** (line 91), **Horse** (line 235), **Hyena** (line 242),
 //! **Octopus** (line 314), **Spider Swarm** (line 379). See
-//! `docs/release/SD-22/artifacts/beastiary1/subset_02_cycle_receipt.md`
+//! `docs/stc/stc-22/artifacts/beastiary1/subset_02_cycle_receipt.md`
 //! for the full grounding and the corrected `corpus-source-inventory.md`
 //! §3.1 row.
 

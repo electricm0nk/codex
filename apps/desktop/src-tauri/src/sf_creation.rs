@@ -1,4 +1,4 @@
-//! Starfinder 1e character creation (SD-37 E6.2, `docs/release/SD-37-starfinder-1e/epic-breakdown.md`
+//! Starfinder 1e character creation (SD-37 E6.2, `docs/stc/stc-37-starfinder-1e/epic-breakdown.md`
 //! Epic E6): race -> theme -> class -> point buy, read from the converted Starfinder package
 //! (`data/starfinder-1e/sheet_rules`) and saved as the `CharacterInput` [`crate::sf_adapter`] reads.
 //!

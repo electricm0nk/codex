@@ -4,7 +4,7 @@ cannot over-reach -- specifically that a group whose members grant
 predicate to adjacency (the rule Decision 17 rejected), then revert."
 
 Run:
-    python3 docs/release/SD-32-compute-library-and-cause-closure/artifacts/gate-0-census-closure/21-duplicate-chooser-picker-class-collapse_test.py
+    python3 docs/stc/stc-32-compute-library-and-cause-closure/artifacts/gate-0-census-closure/21-duplicate-chooser-picker-class-collapse_test.py
 """
 from __future__ import annotations
 

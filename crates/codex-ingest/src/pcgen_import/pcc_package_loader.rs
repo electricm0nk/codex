@@ -1,7 +1,7 @@
 //! PCC -> parse -> IR convenience loader for the SD-18 pre-loop composer.
 //!
 //! **Why this module is here (SD-35 `AT-35-E6-003-RULED` cycle 3,
-//! `docs/release/SD-35-corpus-sheet-completion/decisions.md` §11 and §19).**
+//! `docs/stc/stc-35-corpus-sheet-completion/decisions.md` §11 and §19).**
 //! `rules_core::composed_input`'s own module doc states the composer "does no
 //! parsing, no include resolution, no IR conversion of its own". That was true
 //! of [`codex::rules_core::composed_input::compose`] and false of the

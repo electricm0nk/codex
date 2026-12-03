@@ -663,7 +663,7 @@ fn true_class_by_key(grants_root: &Path, book: &str) -> BTreeMap<String, String>
 // that prefix is a category-label OPTION POOL ("Rage Power", "Domain",
 // "Mystery", ...) rather than a class's own name: T2a's own name for this
 // shape ("`data.class` read from the wrong place"). `MEASURE-TWICE.md`
-// (`docs/release/SD-31-corpus-closure-grind/artifacts/`) measured 8,243
+// (`docs/stc/stc-31-corpus-closure-grind/artifacts/`) measured 8,243
 // such records; this cycle's own re-derivation (cycle receipt) found the
 // corpus-wide non-dispatched population had already shrunk to 5,678 by the
 // time this cycle ran (the wave-22/23 `true_class_by_key` fix landing in

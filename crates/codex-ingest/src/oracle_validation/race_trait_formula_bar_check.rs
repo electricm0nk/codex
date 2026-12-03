@@ -21,7 +21,7 @@ use codex::rules_core::pilot_compute::UNDINE_RACE_TRAIT_FORMULAS;
 
 // -------------------------------------------------------------------------------------------
 // Folded into SD-33 from `worktree-wf_be4660f2-72a-3` (2026-08-26) per
-// `docs/release/SD-31-corpus-closure-grind/artifacts/OPEN-ISSUES.md` row 365's remediation
+// `docs/stc/stc-31-corpus-closure-grind/artifacts/OPEN-ISSUES.md` row 365's remediation
 // path (a). The seam + fixtures below are unchanged from the branch (reviewer-confirmed sound);
 // the branch's race-level `FORMULA_RACE_TRAIT_RACES` doneness-credit const was NOT folded — see
 // `src/rules_core/pilot_compute/mod.rs`'s own fold-note next to `explain_undine_formula_race_trait`.

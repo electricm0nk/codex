@@ -26,9 +26,9 @@
 //! parse-result containers into `SourceContentDiagnostic`s.
 //!
 //! The authoritative specification is
-//! `docs/release/SD-17/artifacts/canonical-ir-contract-2026-07-12.md` (Slice C,
+//! `docs/stc/stc-17/artifacts/canonical-ir-contract-2026-07-12.md` (Slice C,
 //! IR-conversion surface); the source-IR shape is authoritative at
-//! `docs/release/SD-17/artifacts/canonical-source-ir-contract-2026-07-12.md`
+//! `docs/stc/stc-17/artifacts/canonical-source-ir-contract-2026-07-12.md`
 //! (Slice E, canonical envelope).
 //!
 //! ## Public API (post-Slice-E)

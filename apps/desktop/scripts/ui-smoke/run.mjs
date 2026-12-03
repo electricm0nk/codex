@@ -647,7 +647,7 @@ function resetToLanding(maxAttempts = 6) {
       // cancel control every attempt, not only as a last resort once
       // nothing else is recognized (the previous behavior, which is what
       // let a still-open SettingsModal block every row after it for the
-      // rest of a run -- see docs/release/SD-36-consolidation/artifacts/
+      // rest of a run -- see docs/stc/stc-36-consolidation/artifacts/
       // ui-smoke/final/RECEIPT.md's "4 blocked" rows).
       //
       // `pressKey` can throw (a `key` command that never gets acknowledged

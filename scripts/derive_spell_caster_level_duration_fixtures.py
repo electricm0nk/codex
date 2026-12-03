@@ -219,7 +219,7 @@ def main() -> int:
         # (e.g. "acg_spells.lst"); the real repo-relative path is
         # `pathfinder/paizo/roleplaying_game/<book>/<source_file>`, matching
         # every corpus record's own `source.path` shape re-derived elsewhere
-        # in this package (see `docs/release/SD-31-corpus-closure-grind/
+        # in this package (see `docs/stc/stc-31-corpus-closure-grind/
         # decisions.md` Decision 9's own `core_essentials` census for the
         # same convention).
         rel_path = f"pathfinder/paizo/roleplaying_game/{book}/{source_file}"

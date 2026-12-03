@@ -5,7 +5,7 @@ Re-derive command (from repo root, worktree base pinned to decisions.md §13's
 commit or later, PCGEN_CORPUS_ROOT pointed at the repo-local oracle slot):
 
     cargo build --locked --release --bin v06_work_inventory
-    PCGEN_CORPUS_ROOT=<repo>/docs/release/SD-32-compute-library-and-cause-closure/artifacts/corpus/operator-supplied/pcgen/data \
+    PCGEN_CORPUS_ROOT=<repo>/docs/stc/stc-32-compute-library-and-cause-closure/artifacts/corpus/operator-supplied/pcgen/data \
         <target>/release/v06_work_inventory --stdout-only > fresh_inventory.json
     python3 scripts/onboarding_backlog_census.py fresh_inventory.json
 

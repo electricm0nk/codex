@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Fail closed on a percentage stated without its denominator in the same
-construct -- `AT-33-E1-004` (`docs/release/SD-33-computed-value-verification/
+construct -- `AT-33-E1-004` (`docs/stc/stc-33-computed-value-verification/
 epic-breakdown.md`), enforcing `decisions.md` §2.
 
 Why this exists
@@ -63,7 +63,7 @@ quoting it" starts with "state it next to a number").
 Scope
 -----
 The target set is **this bundle's own** generated evidence --
-`docs/release/SD-33-computed-value-verification/artifacts/**/*_cycle_receipt.md`
+`docs/stc/stc-33-computed-value-verification/artifacts/**/*_cycle_receipt.md`
 plus `progress.md` -- **and, as of `AT-33-E1-004`'s scope-widening remediation
 (wave 3), this bundle's headline package documents**: `README.md`,
 `decisions.md`, `epic-breakdown.md`, `release-notes.md`, `scope-draft.md`,
@@ -92,7 +92,7 @@ reads) for its own receipts -- the same per-bundle-hardcoded-path shape
 
 Widened twice since: `AT-34-E1-006` added SD-34's package (its receipts
 under `artifacts/**` plus every root `.md`), and `AT-35-E1-004`
-(`docs/release/SD-35-corpus-sheet-completion/epic-breakdown.md`) added
+(`docs/stc/stc-35-corpus-sheet-completion/epic-breakdown.md`) added
 SD-35's package (every root `.md` plus every `.md` under `artifacts/**`
 -- SD-35's receipts are named `<criterion>_cycle<N>_receipt.md` and its
 figure-bearing evidence includes non-receipt artifacts, so the receipt
@@ -550,7 +550,7 @@ def run_check(patterns, out=sys.stdout):
 # enforces is scoped to "this package" by its own title
 # (`AT-34-E1-006 — every figure in this package carries its re-derive
 # command`); (2) `workflow-instruction.md`'s own boundary forbids writing
-# to `docs/release/SD-33-computed-value-verification/` at all in this
+# to `docs/stc/stc-33-computed-value-verification/` at all in this
 # bundle, so a default that could ever need SD-33 receipts fixed to pass
 # would create an unfixable red the moment SD-33's older, differently
 # shaped receipts (numbered-list figures, not `- **`/`##`-bounded

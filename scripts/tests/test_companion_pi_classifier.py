@@ -42,7 +42,7 @@ _spec.loader.exec_module(cm)
 class CompanionAllowlistWideningTest(unittest.TestCase):
     """Sample of the 217 skip-list's own free text -- one per flagged
     category, taken verbatim from
-    `docs/release/SD-32-compute-library-and-cause-closure/artifacts/gate-3-closure-invariant/epic-2-companion-ingest_cycle-1_cycle_receipt_pi-skipped.json`."""
+    `docs/stc/stc-32-compute-library-and-cause-closure/artifacts/gate-3-closure-invariant/epic-2-companion-ingest_cycle-1_cycle_receipt_pi-skipped.json`."""
 
     def assert_now_clear(self, free_text: str) -> None:
         bucket, reason = cm.classify_uncertain_content(free_text)
