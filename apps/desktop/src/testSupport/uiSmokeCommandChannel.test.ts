@@ -142,10 +142,20 @@ async function verifiesTypeIntoAContentEditable() {
   for (const name of ['HTMLInputElement', 'HTMLTextAreaElement', 'HTMLSelectElement']) g[name] ??= class {};
   const inserted: unknown[][] = [];
   const editable = { isContentEditable: true, getAttribute: (attr: string) => (attr === 'aria-label' ? 'editable markdown' : null), textContent: '' };
-  g.document = { activeElement: editable, execCommand: (...args: unknown[]) => (inserted.push(args), true) };
+  const caret: string[] = [];
+  g.document = {
+    activeElement: editable,
+    getSelection: () => ({
+      selectAllChildren: (el: unknown) => caret.push(el === editable ? 'select editor' : 'select other'),
+      collapseToEnd: () => caret.push('collapse to end'),
+    }),
+    execCommand: (...args: unknown[]) => (caret.push('insert'), inserted.push(args), true),
+  };
   const typed = await executeCommand({ id: 't1', op: 'type', text: 'A typed line' });
   assertEqual(typed.ok, true, `type into a focused contenteditable succeeds (got '${typed.error}')`);
   assertEqual(JSON.stringify(inserted), JSON.stringify([['insertText', false, 'A typed line']]), 'the text is inserted as one insertText edit');
+  // The probe's click has no coordinates, so the caret would sit at the start and the line would join the page's heading.
+  assertEqual(caret.join(', '), 'select editor, collapse to end, insert', 'the caret moves to the end of the editor before the text goes in');
   g.document = { activeElement: { isContentEditable: false }, execCommand: () => true };
   const refused = await executeCommand({ id: 't2', op: 'type', text: 'x' });
   assertEqual(refused.ok, false, 'type with nothing editable focused is refused');
@@ -155,7 +165,7 @@ async function verifiesTypeIntoAContentEditable() {
 verifiesDeleteCharacterCommand()
   .then(() => console.log('  ok - deleteCharacter command refuses a missing id and reports a boundary failure'))
   .then(verifiesTypeIntoAContentEditable)
-  .then(() => console.log('  ok - type inserts text into a focused contenteditable and refuses an unfocused page'))
+  .then(() => console.log('  ok - type inserts text at the end of a focused contenteditable and refuses an unfocused page'))
   .catch((cause: unknown) => {
     console.error(`  FAIL - command channel: ${cause instanceof Error ? cause.message : String(cause)}`);
     process.exit(1);

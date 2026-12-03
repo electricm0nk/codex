@@ -388,6 +388,10 @@ function executeCommand(cmd: UiProbeCommand): UiProbeLastCommand | Promise<UiPro
         // A rich-text editor (MDXEditor's contenteditable): the browser's own insertText edit at the caret,
         // which the editor takes as typing.
         if ((active as HTMLElement | null)?.isContentEditable) {
+          // The probe's click has no coordinates; put the caret at the end, where a click below the text would.
+          const selection = document.getSelection();
+          selection?.selectAllChildren(active!);
+          selection?.collapseToEnd();
           const inserted = document.execCommand('insertText', false, cmd.text ?? '');
           return inserted ? { id: cmd.id, ok: true, matchedName: nameOf(active!) } : { id: cmd.id, ok: false, error: 'the focused editor refused the text' };
         }

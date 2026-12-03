@@ -27,3 +27,21 @@
   background: var(--color-accent);
   color: var(--color-on-accent);
 }
+
+/* MDXEditor ships a light palette (dark text), unreadable on the app's dark surface; its base tokens take the app's
+   theme tokens, so the editor follows dark and light mode. Two classes outrank MDXEditor's own one-class root rule. */
+.markdown-editor .markdown-editor__source {
+  --basePageBg: var(--color-surface);
+  --baseBase: var(--color-surface);
+  --baseBgSubtle: var(--color-surface-2);
+  --baseBg: var(--color-surface-2);
+  --baseBgHover: var(--color-border);
+  --baseBgActive: var(--color-border);
+  --baseLine: var(--color-border);
+  --baseBorder: var(--color-border);
+  --baseBorderHover: var(--color-text-faint);
+  --baseSolid: var(--color-text-faint);
+  --baseSolidHover: var(--color-text-muted);
+  --baseText: var(--color-text-secondary);
+  --baseTextContrast: var(--color-text);
+}
