@@ -139,7 +139,19 @@ Each is a cheap check of the pre-change tree, not the card's full acceptance com
 
 ## Open blockers
 
-(none)
+- **E8.2 — the domain filter (2 of 6 E8.2 census rows), both add-spell windows.** Needs, all three:
+  1. **A cargo slot** (1) for the spells lane: the change is Rust and must build, pass clippy and run its tests.
+  2. **Write scope** for `src/rules_core/spell_resolver.rs` (`SpellCatalogRow` gains the record's domain levels),
+     the generated per-book spell tables that row is read from and their generator
+     (`crates/codex-ingest/src/bin/ingest_spells.rs`; the tables carry no domain data today, so this is a
+     re-emit of generated Rust, not a corpus regeneration), and `apps/desktop/src-tauri/src/spell_catalog.rs`
+     (`SpellCatalogEntryDto`).
+  3. **A ruling on scope:** decisions.md §11 says "filters by level, school and domain"; the card says "domain (for a
+     class that has domains)", but no domain picker exists, so a character's domains are unknown. Options: (a) for a
+     class that has domains, the Domain drop-down lists every domain the offered records name; (b) wait for a domain
+     picker (a new card). No §12 default covers it.
+  Tried: attempt 1 finished level + school; attempt 2 (no cargo slot) confirmed the data is absent from
+  `SpellCatalogRow` and stopped. E8.3 and later spells-lane cards wait on this.
 | E0.1 | 2026-12-03 | complete | (this commit) | `artifacts/epic_0/E0.1_cycle_receipt.md` |
 | E0.2 | 2026-12-03 | complete | (this commit) | `artifacts/epic_0/E0.2_cycle_receipt.md` |
 | E0.5 | 2026-12-03 | complete | `7c190587e6` | `artifacts/epic_0/E0.5_cycle_receipt.md` |
@@ -152,3 +164,4 @@ Each is a cheap check of the pre-change tree, not the card's full acceptance com
 | E5.3 | 2026-12-03 | blocked-escalated | `3d330e24a7` | `artifacts/epic_5/E5.3_cycle_receipt.md` |
 | E8.1 | 2026-12-03 | complete | `2464d2e0ad` | `artifacts/epic_8/E8.1_cycle_receipt.md` |
 | E8.2 | 2026-12-03 | partial | `7b63811fa5` | `artifacts/epic_8/E8.2_cycle_receipt.md` |
+| E8.2 (attempt 2) | 2026-12-03 | blocked-escalated | `7b63811fa5` | `artifacts/epic_8/E8.2_cycle_receipt.md` |
