@@ -224,7 +224,7 @@ fn sorcerer_level_7_was_later_widened_into_the_supported_tranche() {
     let computation = compute_pilot_base_chassis(&input);
     assert!(
         has_explanation(&computation, "class_chassis.sorcerer.base_attack_bonus"),
-        "level-7 Sorcerer is supported since the SD13-E5 level-7 slice: {:?}",
+        "level-7 Sorcerer is supported since the level-7 slice: {:?}",
         computation.explanations
     );
     assert!(

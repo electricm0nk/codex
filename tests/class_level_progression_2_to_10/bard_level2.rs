@@ -329,7 +329,7 @@ fn bard_level_3_was_later_widened_into_the_supported_tranche() {
             .any(|e| e.id.starts_with("class_chassis.bard.")
                 || e.id == "class_chassis.spell_baseline.bard"
                 || e.id == WELL_VERSED_ID),
-        "level-3 Bard is supported since the SD13-E5 level-3 slice: {:?}",
+        "level-3 Bard is supported since the level-3 slice: {:?}",
         computation.explanations
     );
 }
@@ -355,7 +355,7 @@ fn bard_level_4_was_later_widened_into_the_supported_tranche() {
             .any(|e| e.id.starts_with("class_chassis.bard.")
                 || e.id == "class_chassis.spell_baseline.bard"
                 || e.id == WELL_VERSED_ID),
-        "level-4 Bard is supported since the SD13-E5 level-4 slice: {:?}",
+        "level-4 Bard is supported since the level-4 slice: {:?}",
         computation.explanations
     );
 }

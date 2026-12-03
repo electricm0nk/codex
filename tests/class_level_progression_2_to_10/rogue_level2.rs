@@ -243,7 +243,7 @@ fn rogue_level_3_was_later_widened_into_the_supported_tranche() {
     let computation = compute_pilot_base_chassis(&input);
     assert!(
         has_explanation(&computation, "class_chassis.rogue.base_attack_bonus"),
-        "level-3 Rogue is supported since the SD13-E5 level-3 slice: {:?}",
+        "level-3 Rogue is supported since the level-3 slice: {:?}",
         computation.explanations
     );
     assert!(
@@ -269,7 +269,7 @@ fn rogue_level_4_was_later_widened_into_the_supported_tranche() {
     let computation = compute_pilot_base_chassis(&input);
     assert!(
         has_explanation(&computation, "class_chassis.rogue.base_attack_bonus"),
-        "level-4 Rogue is supported since the SD13-E5 level-4 slice: {:?}",
+        "level-4 Rogue is supported since the level-4 slice: {:?}",
         computation.explanations
     );
     assert!(

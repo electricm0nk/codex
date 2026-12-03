@@ -321,8 +321,8 @@ fn no_offered_alternate_racial_trait_can_ever_be_refused_for_an_inert_flag() {
          Adventures' 41 \
          + Core Essentials' 16 heritages, selectable alternates (SD-29 decisions.md §44, §45, \
          §47, §49) + SD-31 Epic 1-F2's 48 Bestiary 2 batch (ARG's 42 + Inner Sea Races' 6, \
-         2026-08-15) + SD-31-E6-F4-003's 19 (2026-08-16, ARG's own 6-race chassis batch) + \
-         SD31-E6-F4-006's 8 (2026-08-17, ARG's own follow-on 4-race chassis batch) + SD-33 \
+ 2026-08-15) + 19 (2026-08-16, ARG's own 6-race chassis batch) + \
+ 8 (2026-08-17, ARG's own follow-on 4-race chassis batch) + SD-33 \
          Epic 6's 45 folded Skinwalker heritage records (2026-08-26: 9 kin selectors + their \
          36 replacement rows, all `TraitRole::Alternate`; none is offered with an inert flag \
          -- `race_resolver.rs`'s `ALTERNATE_TRAIT_REPLACE_FLAGS` `Skinwalker` section names \
@@ -381,10 +381,10 @@ fn the_two_gate_sources_agree_wherever_both_speak() {
         "rows whose own !PREFACT declares the gate (166 -> 223: SD-31 Epic 1-F2's 57 new \
          standard rows, 2026-08-15, all of which declare their own !PREFACT; 223 -> 232: the \
          Skinwalker follow-on batch's 9 standard rows, all of which also declare their own \
-         !PREFACT; 232 -> 290: SD-31-E6-F4-002's Advanced Race Guide batch of 58 standard \
-         rows, 2026-08-16, same shape, all self-gated; 290 -> 328: SD31-E6-F4-004's \
+ !PREFACT; 232 -> 290: Advanced Race Guide batch of 58 standard \
+ rows, 2026-08-16, same shape, all self-gated; 290 -> 328: \
          Advanced Race Guide follow-on batch of 38 standard rows, 2026-08-17, same shape, \
-         all self-gated; 328 -> 346: SD31-E6-F4-007's Advanced Race Guide follow-on batch of \
+ all self-gated; 328 -> 346: Advanced Race Guide follow-on batch of \
          18 standard rows (Changeling, Samsaran), 2026-08-17, closing arg_races.lst's full \
          37-row playable-race roster, same shape, all self-gated -- including Samsaran's \
          `Shards of the Past`, whose own row carries `!PREFACT:1,ABILITIES,Samsaran_\

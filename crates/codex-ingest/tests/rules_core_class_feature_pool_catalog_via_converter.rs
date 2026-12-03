@@ -571,7 +571,7 @@ mod tests {
         assert_eq!(null_desc, 0, "non-excluded, zero-description internal-bookkeeping (bucket B, OPEN question, left untouched)");
         assert_eq!(real_desc_refused, 0, "non-excluded, real-description, correctly refused by an existing safety gate (needs real engine wiring, not this cycle's scope)");
         assert_eq!(excluded + null_desc + real_desc_refused, mechanism_units.len() as u32);
-        assert_eq!(null_desc + real_desc_refused, 0, "this lane's own owned population (24 before SD-35 AT-35-E2-005's pass)");
+        assert_eq!(null_desc + real_desc_refused, 0, "this lane's own owned population (24 before AT-35-E2-005's pass)");
     }
 
     fn repo_root() -> PathBuf {

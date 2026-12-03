@@ -1966,7 +1966,7 @@ mod tests {
             );
             assert!(
                 !explanations.is_empty(),
-                "{class} was wholesale-excluded before SD-34 decisions.md §18; the live merged \
+                "{class} was wholesale-excluded before decisions.md §18; the live merged \
                  data resolves at least one unambiguous fact for it, so the widened, \
                  citation-based gate must now emit for it: got zero explanations"
             );

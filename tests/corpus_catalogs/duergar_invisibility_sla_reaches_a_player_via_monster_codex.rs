@@ -273,7 +273,7 @@ fn the_monster_codex_race_trait_records_are_the_in_scope_ones() {
         ]),
         "Monster Codex's in-scope racial traits are Duergar's 2, Goblin's 3, and (SD-32 \
          card-11 T2b lane, 2026-08-23) Ratfolk's 6. Ratfolk gained a real chassis in \
-         `ingest_races.rs`'s SD-31-E6-F4-002 batch (2026-08-16); this test's own prior \
+ `ingest_races.rs`'s batch (2026-08-16); this test's own prior \
          wording -- 'Ratfolk has no ingested race chassis' -- had gone stale against that \
          landing. `Standard Goblin` (mc_abilities_race.lst:30) stays absent: no `DESC:`, \
          `BONUS:` or `ABILITY:` token at all, so there is nothing to transcribe."

@@ -910,7 +910,7 @@ mod tests {
         assert_eq!(
             hand_modelled.len(),
             46,
-            "Bestiary 1's SD-22 roster is 46 stat blocks (subsets 01-09, SD28-E16); if the \
+            "Bestiary 1's SD-22 roster is 46 stat blocks (subsets 01-09); if the \
              roster grew, re-derive this from the corpus rather than relaxing it"
         );
         assert_eq!(

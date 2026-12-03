@@ -645,10 +645,10 @@ mod tests {
              (§49) + SD-31 Epic 1-F2's 6 Bestiary 2 races' 48 (ARG's 42 + Inner Sea Races' 6 \
              actually-Alternate rows; re-derived by role, not by the raw per-book row counts \
              `ingest_race_traits` prints, which also include that batch's 8 `Unclassified` rows \
-             -- ARG 3, Inner Sea Races 5) + SD-31-E6-F4-003's 19 (2026-08-16, ARG's own 6-race \
+ -- ARG 3, Inner Sea Races 5) + 19 (2026-08-16, ARG's own 6-race \
              chassis batch's real alternate-trait rows, minus Strix's Wing-Clipped-granted \
              Flight and Suli's Energy-Strike-granted Earthfoot/Firehand/Icewalk/Shockshield, \
-             which are `FlagGranted` not `Alternate`) + SD31-E6-F4-006's 8 (2026-08-17, ARG's \
+ which are `FlagGranted` not `Alternate`) + 8 (2026-08-17, ARG's \
              own follow-on 4-race chassis batch's real alternate-trait rows) + SD-33 Epic 6's \
              45 folded Skinwalker heritage records (2026-08-26: 9 kin selectors + their 36 \
              replacement rows, all `TraitRole::Alternate` because each carries its own \

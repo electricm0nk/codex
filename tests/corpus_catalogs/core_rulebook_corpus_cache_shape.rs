@@ -333,7 +333,7 @@ fn equipment_cache_deduplicates_equipmods_and_covers_the_other_three_categories(
         "equipment cache should have exactly one record per real EquipmentTableEntry, with \
          equipmods.rs's known duplicate-`key` shell records (decisions.md §11.6) collapsed to \
          one record per unique key rather than silently duplicated into the cache, PLUS the \
-         SD31-E6-F5-002 equipment_gap_tables residue (see this test's own comment above)"
+ equipment_gap_tables residue (see this test's own comment above)"
     );
 
     // Every equipmods record's `key` in the cache must be a real, distinct
@@ -459,7 +459,7 @@ fn provenance_kind_distribution_matches_decisions_md_11_2_within_the_dedup_recon
     assert_eq!(
         web_sourced_in_source_field, 0,
         "{web_sourced_in_source_field} CRB record(s) carry web_second_source in `source` itself \
-         -- the SD31-E6-F5-005 narrowing has been reverted, almost certainly by re-running \
+ -- the narrowing has been reverted, almost certainly by re-running \
          gen_core_rulebook_cache, which still emits the pre-repair shape"
     );
 }

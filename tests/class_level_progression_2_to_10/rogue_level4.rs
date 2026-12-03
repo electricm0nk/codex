@@ -284,7 +284,7 @@ fn rogue_level_5_was_later_widened_into_the_supported_tranche() {
     let computation = compute_pilot_base_chassis(&input);
     assert!(
         has_explanation(&computation, "class_chassis.rogue.base_attack_bonus"),
-        "level-5 Rogue is supported since the SD13-E5 level-5 slice: {:?}",
+        "level-5 Rogue is supported since the level-5 slice: {:?}",
         computation.explanations
     );
     assert!(

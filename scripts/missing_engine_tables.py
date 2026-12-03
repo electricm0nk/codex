@@ -63,7 +63,7 @@ INVENTORY_PATH = os.path.join(REPO_ROOT, "docs", "work-inventory.json")
 ARTIFACT_PATH = os.path.join(REPO_ROOT, "data", "ledgers", "missing-engine-tables.json")
 # The generator this cited (`src/bin/v06_work_inventory.rs`) was retired by
 # SD-36 D3; this string is now a historical citation, not a live file path.
-_ENGINE_SRC = "src/bin/v06_work_inventory.rs (retired, SD-36 D3)"
+_ENGINE_SRC = "src/bin/v06_work_inventory.rs (retired, D3)"
 _A_MARKER = "has_no_engine_table"
 
 # The `engine_does_not_hold(...)` call site that used to emit each kind's

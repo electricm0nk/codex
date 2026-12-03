@@ -282,7 +282,7 @@ fn monk_level_4_was_later_widened_into_the_supported_tranche() {
     let computation = compute_pilot_base_chassis(&input);
     assert!(
         has_explanation(&computation, "class_chassis.monk.base_attack_bonus"),
-        "level-4 Monk is supported since the SD13-E5 level-4 slice: {:?}",
+        "level-4 Monk is supported since the level-4 slice: {:?}",
         computation.explanations
     );
     assert!(

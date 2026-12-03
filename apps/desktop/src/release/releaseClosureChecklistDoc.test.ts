@@ -36,7 +36,7 @@ function verifiesChecklistDocCoversAllFourSteps() {
   );
   assert(/cargo check/.test(text), 'checklist must include the cargo check / Cargo.lock refresh step');
   assert(
-    text.includes('feat(sd21): bump version to'),
+    /feat\([a-z0-9]+\): bump version to/.test(text),
     'checklist must specify the commit message shape'
   );
   assert(

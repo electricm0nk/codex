@@ -625,13 +625,13 @@ mod tests {
         assert_eq!(
             total, 2227,
             "1578 hand-authored + 649 corpus gap rows: the original 325 \
-             (SD31-E6-F8-001's 83: 1 CRB, 15 core_essentials, 48 ARG, 12 UM, 3 UI, \
-             2 UC, 1 UPsi, 1 UW; SD31-E6-F8-002's 242: 61 Ha, 50 Isr, 68 Oa, 31 Iswg, \
+ (83: 1 CRB, 15 core_essentials, 48 ARG, 12 UM, 3 UI, \
+ 2 UC, 1 UPsi, 1 UW; 242: 61 Ha, 50 Isr, 68 Oa, 31 Iswg, \
              32 MonsterCodex) + 199 more from Mythic Adventures' first-ever compiled \
-             rule set (SD31-E6-F2-007, `ma_feats`'s non-`.MOD` declarations -- \
-             SD31-W10-INTEGRATE-001 excluded 159 VISIBLE:EXPORT display-plumbing \
+ rule set (`ma_feats`'s non-`.MOD` declarations -- \
+ excluded 159 VISIBLE:EXPORT display-plumbing \
              twins from the original 358) + 7 more from two more already-compiled \
-             books (SD31-E6-F8-003: inner_sea_intrigue 6 + book_of_the_damned_volume_2 1) \
+ books (inner_sea_intrigue 6 + book_of_the_damned_volume_2 1) \
              + 9 more from Inner Sea Taverns' first-ever compiled rule set \
              (SD-32 Gate 0 book-onboarding precondition, `gate-0-book-onboarding-\
              precondition`, AT-32-G0-003, `istav_feats`'s non-`.MOD` declarations) \

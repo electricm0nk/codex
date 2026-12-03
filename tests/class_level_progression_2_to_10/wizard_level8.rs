@@ -260,7 +260,7 @@ fn wizard_level_9_was_later_widened_into_the_supported_tranche() {
             .iter()
             .any(|e| e.id.starts_with("class_chassis.wizard.")),
         "level-9 Wizard is now recognized by the later level-9 widening slice \
-         (tests/sd13_wizard_level9_progression.rs carries its proof): {:?}",
+: {:?}",
         computation.explanations
     );
 }

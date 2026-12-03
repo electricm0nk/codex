@@ -209,7 +209,7 @@ fn ranger_level_4_was_later_widened_into_the_supported_tranche() {
     let computation = compute_pilot_base_chassis(&input);
     assert!(
         has_explanation(&computation, FAVORED_TERRAIN_BONUS_ID),
-        "level-4 Ranger keeps the Favored Terrain explanation grounded since the SD13-E5 level-4 \
+        "level-4 Ranger keeps the Favored Terrain explanation grounded since the level-4 \
          slice: {:?}",
         computation.explanations
     );

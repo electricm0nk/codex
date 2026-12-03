@@ -277,7 +277,7 @@ fn equipment_source(file: &CorpusFile, index: &LineIndex<'_>, entry: &EquipmentT
             record_key: entry.key.to_string(),
             original_ingest_defect:
                 "same-line 'DESC:.CLEAR' sentinel followed by a real DESC: token on the same corpus row; \
-                 an earlier codegen pass captured only the .CLEAR sentinel (SD-25 criterion 7.N fix)"
+ an earlier codegen pass captured only the .CLEAR sentinel (fix)"
                     .to_string(),
         });
     }

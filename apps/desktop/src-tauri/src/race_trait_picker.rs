@@ -1151,9 +1151,9 @@ mod tests {
             39,
             "39 in-scope races: decisions.md §25.3's original 18 + SD-31 Epic 1-F2's \
              Bestiary 2 batch of 6 (2026-08-15) + the Skinwalker follow-on batch's 1 + \
-             SD-31-E6-F4-002's Advanced Race Guide batch of 6 (2026-08-16: Catfolk, Kitsune, \
-             Ratfolk, Strix, Suli, Wayang) + SD31-E6-F4-004's Advanced Race Guide follow-on \
-             batch of 4 (2026-08-17: Gillman, Nagaji, Vanara, Vishkanya) + SD31-E6-F4-007's \
+ Advanced Race Guide batch of 6 (2026-08-16: Catfolk, Kitsune, \
+ Ratfolk, Strix, Suli, Wayang) + Advanced Race Guide follow-on \
+ batch of 4 (2026-08-17: Gillman, Nagaji, Vanara, Vishkanya) + \
              Advanced Race Guide follow-on batch of 2 (2026-08-17: Changeling, Samsaran -- \
              closing `arg_races.lst`'s full 37-row playable-race roster) + SD-31 wave-24's \
              Rougarou (Bestiary 6, 2026-08-20, chassis + 8 standard-tier traits, no ARG \
@@ -1173,9 +1173,9 @@ mod tests {
              + Core Essentials' 16 heritages (§49, round 4; the book's other 48 records \
              are the replacement rows those heritages grant and are never menu rows) \
              + SD-31 Epic 1-F2's Bestiary 2 batch of 48 (ARG's 42 + Inner Sea Races' 6, \
-             2026-08-15) + SD-31-E6-F4-003's 19 (2026-08-16, ARG's own 6-race chassis batch's \
+ 2026-08-15) + 19 (2026-08-16, ARG's own 6-race chassis batch's \
              real alternate-trait rows, minus Strix's Wing-Clipped-granted Flight and Suli's \
-             Energy-Strike-granted Earthfoot/Firehand/Icewalk/Shockshield) + SD31-E6-F4-006's 8 \
+ Energy-Strike-granted Earthfoot/Firehand/Icewalk/Shockshield) + 8 \
              (2026-08-17, ARG's own follow-on 4-race chassis batch's real alternate-trait rows) \
              + SD-33 Epic 6's 45 folded Skinwalker heritage records (2026-08-26: 9 kin \
              selectors + their 36 replacement rows, ALL `TraitRole::Alternate` -- unlike Core \
@@ -1586,12 +1586,12 @@ mod tests {
         assert_eq!(
             checked, 415,
             "153 ARG + 8 Monster Codex (4 original + SD-32 card-11 T2b's 4 Ratfolk \
-             alternates, 2026-08-23) + 1 APG (SD-29 decisions.md §43) + 76 Inner Sea Races \
+ alternates, 2026-08-23) + 1 APG + 76 Inner Sea Races \
              (67, §45, + 9 from a sibling SD-32 card-11 T2b lane's stale-regen fix, \
              2026-08-22) + 41 Horror Adventures (§47) + 16 Core Essentials heritages (§49) + \
              48 SD-31 Epic 1-F2 Bestiary 2 batch (ARG's 42 + Inner Sea Races' 6, 2026-08-15) + \
-             19 SD-31-E6-F4-003 (2026-08-16, ARG's own 6-race chassis batch) + 8 \
-             SD31-E6-F4-006 (2026-08-17, ARG's own follow-on 4-race chassis batch) + 45 \
+ 19 (2026-08-16, ARG's own 6-race chassis batch) + 8 \
+ (2026-08-17, ARG's own follow-on 4-race chassis batch) + 45 \
              SD-33 Epic 6 (2026-08-26, folded Skinwalker heritage records: 9 kin selectors + \
              their 36 replacement rows)"
         );

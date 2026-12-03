@@ -232,7 +232,7 @@ fn ranger_level_10_was_later_widened_into_the_supported_tranche() {
             .iter()
             .any(|e| e.id.starts_with("class_chassis.ranger.")),
         "level-10 Ranger is now recognized by the later level-10 widening slice \
-         (tests/sd13_ranger_level10_progression.rs carries its proof): {:?}",
+: {:?}",
         computation.explanations
     );
 }

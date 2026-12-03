@@ -513,7 +513,7 @@ fn druid_level_8_was_later_widened_into_the_supported_tranche() {
             .iter()
             .any(|e| e.id.starts_with("class_chassis.druid.")),
         "level-8 Druid is now recognized by the later level-8 widening slice \
-         (tests/sd13_druid_level8_progression.rs carries its proof): {:?}",
+: {:?}",
         computation.explanations
     );
 }

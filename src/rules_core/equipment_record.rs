@@ -539,7 +539,7 @@ mod container_tests {
         assert_eq!(
             (contains.len(), count(&contains, "lb"), count(&contains, "unlim"), count(&contains, "unstated"), count(&contains, "other")),
             (210, 132, 78, 0, 0),
-            "CONTAINS records by first field, behind the weight flag (SD-42 E4.7: the 49 `*` records were unstated)"
+            "CONTAINS records by first field, behind the weight flag (the 49 `*` records were unstated)"
         );
 
         // The settled containers: Container-typed, not a weapon (no DAMAGE, no Weapon type word).

@@ -179,7 +179,7 @@ fn every_catalog_row_off_the_wizard_list_is_refused() {
          book-onboarding precondition (`gate-0-book-onboarding-precondition`, AT-32-G0-003) \
          added inner_sea_faiths/inner_sea_magic/inner_sea_temples' 57 spells (2 + 34 + 21), \
          none of which are on any wizard list in any ingested book either (re-derived); \
-         `ea2a72dd64` (SD-32 `decisions.md §24` PI-name-blocked spell close, 2026-08-23) then \
+ `ea2a72dd64` (`decisions.md §24` PI-name-blocked spell close, 2026-08-23) then \
          added 14 more Codex-generated-neutral-name spells across `inner_sea_gods` (4), \
          `adventurers_guide` (4), `inner_sea_faiths` (1) and `inner_sea_magic` (5) -- re-derived \
          per-book via `git show a50b7da04c:<path> | grep -c 'SpellListEntry {{'` against the \

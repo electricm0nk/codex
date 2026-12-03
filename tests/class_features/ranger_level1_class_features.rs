@@ -621,7 +621,7 @@ fn ranger_level4_was_later_widened_into_the_supported_tranche() {
     ] {
         assert!(
             has_explanation(&computation, id),
-            "level-4 ranger is supported since the SD13-E5 level-4 slice and must gain the \
+            "level-4 ranger is supported since the level-4 slice and must gain the \
              per-pillar record '{id}'"
         );
     }

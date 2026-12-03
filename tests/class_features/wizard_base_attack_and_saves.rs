@@ -211,12 +211,12 @@ fn wizard_level_2_was_later_widened_into_the_supported_tranche() {
     let computation = compute_pilot_base_chassis(&input);
     assert!(
         has_explanation(&computation, BASE_ATTACK_ID),
-        "level-2 Wizard is supported since the SD13-E5 level-2 slice: {:?}",
+        "level-2 Wizard is supported since the level-2 slice: {:?}",
         computation.explanations
     );
     assert!(
         has_explanation(&computation, BASE_SAVE_FORTITUDE_ID),
-        "level-2 Wizard is supported since the SD13-E5 level-2 slice: {:?}",
+        "level-2 Wizard is supported since the level-2 slice: {:?}",
         computation.explanations
     );
     assert!(has_explanation(&computation, BASE_SAVE_REFLEX_ID));
@@ -239,7 +239,7 @@ fn wizard_level_3_was_later_widened_into_the_supported_tranche() {
     let computation = compute_pilot_base_chassis(&input);
     assert!(
         has_explanation(&computation, BASE_ATTACK_ID),
-        "level-3 Wizard is supported since the SD13-E5 level-3 slice: {:?}",
+        "level-3 Wizard is supported since the level-3 slice: {:?}",
         computation.explanations
     );
     assert!(has_explanation(&computation, BASE_SAVE_FORTITUDE_ID));
@@ -263,7 +263,7 @@ fn wizard_level_4_was_later_widened_into_the_supported_tranche() {
     let computation = compute_pilot_base_chassis(&input);
     assert!(
         has_explanation(&computation, BASE_ATTACK_ID),
-        "level-4 Wizard is supported since the SD13-E5 level-4 slice: {:?}",
+        "level-4 Wizard is supported since the level-4 slice: {:?}",
         computation.explanations
     );
     assert!(has_explanation(&computation, BASE_SAVE_FORTITUDE_ID));
@@ -285,7 +285,7 @@ fn wizard_level_5_was_later_widened_into_the_supported_tranche() {
     let computation = compute_pilot_base_chassis(&input);
     assert!(
         has_explanation(&computation, BASE_ATTACK_ID),
-        "level-5 Wizard is supported since the SD13-E5 level-5 slice: {:?}",
+        "level-5 Wizard is supported since the level-5 slice: {:?}",
         computation.explanations
     );
     assert!(has_explanation(&computation, BASE_SAVE_FORTITUDE_ID));

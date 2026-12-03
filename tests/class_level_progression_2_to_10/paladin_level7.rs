@@ -349,7 +349,7 @@ fn paladin_level_8_was_later_widened_into_the_supported_tranche() {
             .iter()
             .any(|e| e.id.starts_with("class_chassis.paladin.")),
         "level-8 Paladin is now recognized by the later level-8 widening slice \
-         (tests/sd13_paladin_level8_progression.rs carries its proof): {:?}",
+: {:?}",
         computation.explanations
     );
 }

@@ -328,7 +328,7 @@ fn ranger_level_4_was_later_widened_into_the_supported_tranche() {
             .explanations
             .iter()
             .any(|e| e.id.starts_with("class_chassis.ranger.")),
-        "level-4 Ranger is supported since the SD13-E5 level-4 slice: {:?}",
+        "level-4 Ranger is supported since the level-4 slice: {:?}",
         computation.explanations
     );
 }

@@ -215,7 +215,7 @@ fn the_expected_table_covers_all_eighteen_races_and_matches_the_on_disk_chassis_
         "39 in-scope races: CRB 7 + Bestiary 1's 11 + Bestiary 2's 7 (the original 6, SD-31 \
          Epic 1-F2, plus Dhampir, SD-32 card-11 T2b lane, 2026-08-23) + \
          Bestiary 5's 1 (Skinwalker follow-on batch) + Advanced Race Guide's 12 \
-         (SD-31-E6-F4-002, 2026-08-16 + SD31-E6-F4-004 + SD31-E6-F4-007, both 2026-08-17) -- \
+ (2026-08-16, both 2026-08-17) -- \
          the full `arg_races.lst` 37-row playable-race roster, closed -- plus Bestiary 6's 1 \
          (Rougarou, SD-31 wave-24, 2026-08-20, missing from this file's own local `all_books()` \
          root list until this cycle -- see that function's doc comment)"
@@ -361,7 +361,7 @@ fn goblin_kobold_and_svirfneblin_are_small_not_a_defaulted_medium() {
         small,
         vec!["Gnome", "Halfling", "Goblin", "Kobold", "Svirfneblin", "Grippli", "Ratfolk", "Wayang"],
         "Grippli added by SD-31 Epic 1-F2 (2026-08-15); Ratfolk and Wayang added by \
-         SD-31-E6-F4-002's Advanced Race Guide batch (2026-08-16)"
+ Advanced Race Guide batch (2026-08-16)"
     );
 }
 

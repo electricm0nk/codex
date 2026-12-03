@@ -113,11 +113,11 @@ fn the_narrowed_provenance_population_is_exactly_what_the_repair_left() {
     }
     assert!(
         drift.is_empty(),
-        "the SD31-E6-F5-005 provenance narrowing has drifted. If a cache generator was re-run, \
+        "the provenance narrowing has drifted. If a cache generator was re-run, \
          it REVERTED the repair -- `cache_gen::apg::generate_equipment` and \
          `gen_core_rulebook_cache::equipment_source` both still emit the pre-repair \
          `web_second_source` shape and neither knows the `description_source` key \
-         (SD31-W14-INTEGRATE-001, OPEN-ISSUES). Re-run \
+ (OPEN-ISSUES). Re-run \
          `cargo run --locked --bin repair_lst_provenance` before restating these numbers, and \
          do not restate them to match a regeneration.\n  {}",
         drift.join("\n  ")

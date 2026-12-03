@@ -1865,7 +1865,7 @@ fn print_pf_blocks_conditional_bonuses_box_lists_every_conditional() {
         let block = document.blocks.iter().find(|block| block.id == "conditionalBonuses").unwrap_or_else(|| panic!("the conditionalBonuses block: {:?}", document.blocks.iter().map(|b| b.id).collect::<Vec<_>>()));
         assert_eq!((block.heading.as_str(), block.look.name()), ("Conditional Bonuses", "conditional-bonuses"), "the box's heading and look");
         let at = document.blocks.iter().position(|b| b.id == "conditionalBonuses").expect("placed");
-        assert_eq!(document.blocks[at - 1].id, "resistances", "the box sits under the Resistances (SD-41 `decisions.md §34` (2))");
+        assert_eq!(document.blocks[at - 1].id, "resistances", "the box sits under the Resistances (`decisions.md §34` (2))");
         assert_eq!((block.place.x, block.place.span, block.place.under), (0, 7, true), "in the left column");
         block.rows.iter().map(|row| format!("{}: {}", row.label, row.values.join(" "))).collect()
     };
@@ -2061,7 +2061,7 @@ fn print_pf_blocks_resistances_print_boxes_and_values() {
             let at = document.blocks.iter().position(|block| block.id == "resistances").unwrap_or_else(|| panic!("{tag}: the resistances block: {:?}", document.blocks.iter().map(|b| b.id).collect::<Vec<_>>()));
             let block = &document.blocks[at];
             assert_eq!((block.heading.as_str(), block.look.name()), ("Resistances", "resistances"), "{tag}: heading and look");
-            assert_eq!(document.blocks[at - 1].id, "saves", "{tag}: under the Saving Throws (SD-41 `decisions.md §34` (2))");
+            assert_eq!(document.blocks[at - 1].id, "saves", "{tag}: under the Saving Throws (`decisions.md §34` (2))");
             assert_eq!((block.place.x, block.place.span, block.place.under), (0, 7, true), "{tag}: in the left column");
             let rows: Vec<(&str, &str)> = block.rows.iter().map(|row| (row.label.as_str(), row.values[0].as_str())).collect();
             let want: Vec<(&str, &str)> = LABELS.iter().map(|label| (*label, filled.iter().find(|(l, _)| l == label).map_or("", |(_, v)| *v))).collect();

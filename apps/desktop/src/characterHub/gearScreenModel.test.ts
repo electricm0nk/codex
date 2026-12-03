@@ -301,7 +301,7 @@ const NEST_LOADS: ContainerLoadDto[] = [
 const nest = gearScreenModel(NEST, { perItem: [], containerLoads: NEST_LOADS });
 const tables = boxes(nest);
 assertEqual(tables.length, 3, 'tables: backpack + the filled pouch + the stack of three');
-assertEqual(tables.map((table) => table.title).join(' | '), 'Backpack | Pouch, Belt | Pouch, Belt ×3', 'tables: titled as the right panel names them, no #N (SD-43 E1.1)');
+assertEqual(tables.map((table) => table.title).join(' | '), 'Backpack | Pouch, Belt | Pouch, Belt ×3', 'tables: titled as the right panel names them, no #N');
 assertEqual(tables.map((table) => table.rows.length).join(','), '3,1,0', 'tables: direct contents per row');
 assertEqual(tables[0].rows.map((candidate) => candidate.label).join(', '), 'Chalk, Pouch, Belt, Pouch, Belt ×3', 'tables: the backpack holds the chalk, then the filled pouch and the pouch stack');
 assertEqual(tables[1].rows[0].label, 'Whetstone', 'tables: pouch #1 holds the whetstone');

@@ -402,7 +402,7 @@ fn bard_level_5_was_later_widened_into_the_supported_tranche() {
             .explanations
             .iter()
             .any(|e| e.id == "class_chassis.bard.base_attack_bonus"),
-        "level-5 Bard is supported since the SD13-E5 level-5 slice: {:?}",
+        "level-5 Bard is supported since the level-5 slice: {:?}",
         computation.explanations
     );
     assert!(

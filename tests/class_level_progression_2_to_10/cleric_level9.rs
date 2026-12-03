@@ -235,7 +235,7 @@ fn cleric_level_10_was_later_widened_into_the_supported_tranche() {
             .iter()
             .any(|e| e.id.starts_with("class_chassis.cleric.")),
         "level-10 Cleric is now recognized by the later level-10 widening slice \
-         (tests/sd13_cleric_level10_progression.rs carries its proof): {:?}",
+: {:?}",
         computation.explanations
     );
 }

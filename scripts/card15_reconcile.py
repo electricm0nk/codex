@@ -140,7 +140,7 @@ def main(argv: list[str] | None = None) -> int:
         "abilities_familiar_companion_routing_fixed": {
             "units": 97,
             "still_counted_in_total_this_run": False,
-            "proof": "SD-32 card 15-ability: 6 in-scope "
+            "proof": "6 in-scope "
             "`*_abilities_familiar*.lst` files (b2/b3/pfs_b2/ce x3) were "
             "falling into census's `row_dependent` branch even though "
             "`src/bin/v06_work_inventory.rs`'s `file_kind` already routes "
@@ -461,7 +461,7 @@ def main(argv: list[str] | None = None) -> int:
         "ability_landed_this_cycle": {
             "units": 4824,
             "census_raw_count": 5028,
-            "note": "SD-32 card 15-ability: `Kind::Ability` landed through "
+            "note": "`Kind::Ability` landed through "
             "the census's own row_dependent branch (content/gateway test "
             "ported from 15-card-15-ability-category-memo.md into "
             "_ABILITY_CONTENT_RE) plus a row-level CATEGORY:FEAT redirect "

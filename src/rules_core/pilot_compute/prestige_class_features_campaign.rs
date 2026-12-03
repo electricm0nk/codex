@@ -6061,7 +6061,7 @@ pub(super) fn push_generic_pool_choice_magnitude(
                      {target} = {value}. Resolved generically -- not a hand-picked, per-member \
                      function -- through resolve_pcgen_var_chain's real PCGen formula evaluator, \
                      seeded with this character's real class level and real ability modifiers \
-                     (SD-32 T12 Epic 8, decisions.md §17 generic pool-choice magnitude resolver)."
+ (decisions.md §17 generic pool-choice magnitude resolver)."
                 ),
             });
         }

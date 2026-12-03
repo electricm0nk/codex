@@ -190,7 +190,7 @@ fn level_6_fighter_was_later_widened_into_the_supported_tranche() {
 
     assert!(
         !computation.diagnostics.iter().any(|d| d.claim_blocking),
-        "level-6 Fighter is supported since the SD13-E3 level-6 slice: {:?}",
+        "level-6 Fighter is supported since the level-6 slice: {:?}",
         computation.diagnostics
     );
     assert!(

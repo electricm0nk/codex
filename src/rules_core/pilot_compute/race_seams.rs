@@ -1850,7 +1850,7 @@ pub(super) fn explain_human_pilot_race_seam(
     diagnostics.push(ComputationDiagnostic {
         id: "race.human.bounded_semantics".to_owned(),
         message: "Human race semantics are grounded for the deterministic pilot's named \
-                  ability-bonus and bonus-feat selections, and the SD13-E6-F3a trait bundle \
+ ability-bonus and bonus-feat selections, and the trait bundle \
                   (size, speed, senses, extra skill ranks) is classified explicitly; the \
                   remaining PF1 Standard Human racial trait surface (alternate Human racial \
                   traits, variant Humans, half-Human heritages, and any ruleset-level effects \

@@ -149,12 +149,12 @@ NOTES_EOF
 }
 
 main() {
-  echo "SD16-E4-F3b: bash self-test starting"
+  echo "Bash self-test starting"
   test_scripts_and_fixtures_exist
   test_good_fixture_validates
   test_bad_hash_fixture_rejected
   test_writer_emits_valid_manifest
-  echo "SD16-E4-F3b: bash self-test PASS"
+  echo "Bash self-test PASS"
 }
 
 main "$@"

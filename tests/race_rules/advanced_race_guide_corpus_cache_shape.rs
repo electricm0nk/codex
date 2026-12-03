@@ -99,7 +99,7 @@ fn assert_shape_b_v1_record(path: &Path, record: &Value) {
     assert_eq!(
         population,
         Some("in_scope"),
-        "{}: population must be in_scope -- ARG is one of the 2 SD-27 future-state books whose per-book cycle flips it from future_state (SD-26 stub) to in_scope (SD-27 pre-build), per technical-design.md §2",
+        "{}: population must be in_scope -- ARG is one of the 2 SD-27 future-state books whose per-book cycle flips it from future_state (stub) to in_scope (pre-build), per technical-design.md §2",
         path.display()
     );
 
@@ -183,7 +183,7 @@ fn equipment_cache_has_all_200_real_records_across_4_categories() {
     // (residue the hand-authored table this file's own generator reads
     // never held) into this same directory -- 200 + 15 = 215
     // (`git diff --stat 89846f5c9 ca261b3d7 -- data/corpus/advanced_race_guide/`).
-    assert_eq!(records.len(), 215, "real, de-duplicated ARG equipment record count across arg_equip_arms_armor.lst (28) + arg_equip_general.lst (79) + arg_equip_magic_items.lst (78) + arg_equipmods.lst (15), PLUS 15 SD31-E6-F5-002 equipment_gap_tables records");
+    assert_eq!(records.len(), 215, "real, de-duplicated ARG equipment record count across arg_equip_arms_armor.lst (28) + arg_equip_general.lst (79) + arg_equip_magic_items.lst (78) + arg_equipmods.lst (15), PLUS 15 equipment_gap_tables records");
 
     let mut by_category: std::collections::HashMap<String, u32> = std::collections::HashMap::new();
     let mut slugs: std::collections::HashMap<String, BTreeSet<String>> = std::collections::HashMap::new();

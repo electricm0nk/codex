@@ -442,8 +442,8 @@ fn bard_level_8_was_later_widened_into_the_supported_tranche() {
                 || e.id == WELL_VERSED_ID
                 || e.id == INSPIRE_COMPETENCE_ID
                 || e.id == LORE_MASTER_ID),
-        "level-8 Bard is now recognized by a later SD13-E5 slice \
-         (tests/sd13_bard_level8_progression.rs): {:?}",
+        "level-8 Bard is now recognized by a later slice \
+: {:?}",
         computation.explanations
     );
 }

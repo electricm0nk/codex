@@ -1859,7 +1859,7 @@ pub(super) fn push_oracle_other_features_deferred_diagnostic(
              pillar, its known-spell posture, Life Mystery's own Healing Hands, and the Clouded \
              Vision, Lame, Wasting, and Deaf Curses, and at least one revelation each from the \
              Bone, Flame, Life, Lore, Nature and Battle Mysteries (Battle's own Battlecry \
-             grounded SD31-E4-F2-001, wired through the new chooser_option_selected \
+ grounded wired through the new chooser_option_selected \
              primitive): Haunted (a genuine no-op -- zero \
              numeric tokens in the corpus), Tongues (an 8-language chooser with no magnitude), \
              Orisons (the `CAST:0,3` at-will 0-level set -- the known-spell grounding covers \

@@ -541,12 +541,12 @@ fn barbarian_level_2_was_later_widened_into_the_supported_tranche() {
     let computation = compute_pilot_base_chassis(&input);
     assert!(
         has_explanation(&computation, "class_chassis.barbarian.bounded_progression"),
-        "level-2 Barbarian is supported since the SD13-E5 level-2 slice: {:?}",
+        "level-2 Barbarian is supported since the level-2 slice: {:?}",
         computation.explanations
     );
     assert!(
         has_explanation(&computation, "class_chassis.barbarian.base_attack_bonus"),
-        "level-2 Barbarian is supported since the SD13-E5 level-2 slice: {:?}",
+        "level-2 Barbarian is supported since the level-2 slice: {:?}",
         computation.explanations
     );
     // (v0.6 alpha swarm, risks item 8) No named Barbarian pillar diagnostic

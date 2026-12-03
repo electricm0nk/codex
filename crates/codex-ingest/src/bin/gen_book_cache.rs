@@ -2484,7 +2484,7 @@ const MONSTER_BOOK_SPECS: &[MonsterBookSpec] = &[
         // the file does not exist under.
         abilities_lsts: &["b2_abilities_race.lst", "ce_abilities_race.lst"],
         open_game_content: "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's own bestiary_2.pcc carries a live COPYRIGHT block plus a real OGL.txt. `ce_abilities_race.lst`'s own provenance is `core_essentials`'s -- see that book's own MonsterBookSpec entry -- verified identical (same PCGen `_core_essentials.pcc` OGL declaration governs every file it loads).",
-        product_identity_source: "Paizo Pathfinder Roleplaying Game: Bestiary 2, OGL §15 Product Identity section; the 92 `ce_abilities_race.lst`-origin rows are screened by this generator's own PI_BLACKLIST_TERMS scan on every emitted value exactly like every other row (no NAMEISPI:YES hits found, `SD31-E6-F9-005`)",
+        product_identity_source: "Paizo Pathfinder Roleplaying Game: Bestiary 2, OGL §15 Product Identity section; the 92 `ce_abilities_race.lst`-origin rows are screened by this generator's own PI_BLACKLIST_TERMS scan on every emitted value exactly like every other row (no NAMEISPI:YES hits found)",
         classified_by_cycle: "SD29-E5-F2-005",
     },
     MonsterBookSpec {
@@ -2586,7 +2586,7 @@ const MONSTER_BOOK_SPECS: &[MonsterBookSpec] = &[
         // the full mechanism.
         abilities_lsts: &["b1_abilities_race.lst", "ce_abilities_race.lst"],
         open_game_content: "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's own bestiary.pcc carries a live COPYRIGHT block plus a real OGL.txt. `ce_abilities_race.lst`'s own provenance is `core_essentials`'s -- see that book's own MonsterBookSpec entry -- verified identical (same PCGen `_core_essentials.pcc` OGL declaration governs every file it loads).",
-        product_identity_source: "Paizo Pathfinder Roleplaying Game: Bestiary, OGL §15 Product Identity section; zero rows of either .lst declare NAMEISPI:YES, which is what the blacklist's per-record predicate predicts for a roleplaying_game/ bestiary. The 76 `ce_abilities_race.lst`-origin rows are screened by this generator's own PI_BLACKLIST_TERMS scan on every emitted value exactly like every other row (no NAMEISPI:YES hits found, `SD31-E6-F9-005`)",
+        product_identity_source: "Paizo Pathfinder Roleplaying Game: Bestiary, OGL §15 Product Identity section; zero rows of either .lst declare NAMEISPI:YES, which is what the blacklist's per-record predicate predicts for a roleplaying_game/ bestiary. The 76 `ce_abilities_race.lst`-origin rows are screened by this generator's own PI_BLACKLIST_TERMS scan on every emitted value exactly like every other row (no NAMEISPI:YES hits found)",
         classified_by_cycle: "SD29-E5-F2-009",
     },
     // SD-29 Epic 5 extend, round 9. The first book in this registry that needs

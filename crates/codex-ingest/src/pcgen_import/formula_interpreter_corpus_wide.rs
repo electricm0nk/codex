@@ -890,16 +890,16 @@ mod tests {
              2026-09-08 via `python3 scripts/shape_ledger.py --inventory docs/work-inventory.json \
              --corpus-root data/corpus`, run AFTER the last commit that writes \
              `docs/work-inventory.json` -- see this test's own doc comment), not the prior \
-             cycle's own true-at-the-time 135 (SD-35 AT-35-E3-001's term-level refusal cycle), \
+ cycle's own true-at-the-time 135 (AT-35-E3-001's term-level refusal cycle), \
              not the cycle-before-that's own true-at-the-time 239 (SD-35 AT-35-E2-005's \
              corpus-wide pass), not the \
-             cycle-before-that's own true-at-the-time 5,124 (SD-34 wave 49 closure-cycle), not the \
+ cycle-before-that's own true-at-the-time 5,124 (closure-cycle), not the \
              cycle-before-that's own true-at-the-time 5,155 (SD-34 wave 47/48 closure-cycles, unchanged \
              through wave 48's own zero-F1 closure), not the cycle-before-that's own \
-             true-at-the-time 5,193 (SD-34 wave 46 closure-cycle), not the \
+ true-at-the-time 5,193 (closure-cycle), not the \
              cycle-before-that's own true-at-the-time 5,196 (SD-34 waves 44/45 closure-cycles, \
              unchanged through wave 45's own zero-F1 closure), not the cycle-before-that's own \
-             true-at-the-time 5,206 (SD-34 wave 43 closure-cycle), not the \
+ true-at-the-time 5,206 (closure-cycle), not the \
              cycle-before-that's own true-at-the-time 5,207 (SD-34 wave 39 \
              closure-cycle -- Lane A closed \
              its 20 assigned units into DONE, a real share of them F1-shaped, so F1's not-done \

@@ -269,7 +269,7 @@ fn cleric_level_3_was_later_widened_into_the_supported_tranche() {
             .iter()
             .any(|e| e.id.starts_with("class_chassis.cleric.")
                 || e.id == "class_chassis.spell_baseline.cleric"),
-        "level-3 Cleric is supported since the SD13-E5 level-3 slice: {:?}",
+        "level-3 Cleric is supported since the level-3 slice: {:?}",
         computation.explanations
     );
 }
@@ -288,8 +288,8 @@ fn cleric_level_4_was_later_widened_into_the_supported_tranche() {
             .explanations
             .iter()
             .any(|e| e.id == "class_chassis.spell_baseline.cleric"),
-        "level-4 Cleric is now supported by a later SD13-E5 slice \
-         (tests/sd13_cleric_level4_progression.rs): {:?}",
+        "level-4 Cleric is now supported by a later slice \
+: {:?}",
         computation.explanations
     );
 }

@@ -162,7 +162,7 @@ fn the_gap_lane_carries_one_row_per_previously_engine_does_not_hold_unit() {
     );
     assert_eq!(
         total, 1973,
-        "1973 = 1954 + 19 (SD-32 `sd32-beginner-box-ingest`, `decisions.md §27b`: `beginner_box` \
+        "1973 = 1954 + 19 (SD-32, `decisions.md §27b`: `beginner_box` \
          had no BOOK_INPUT entry at all -- see EXPECTED_PER_BOOK's `BB` entry above). \
          1954 = 1953 + 1 (SD-32 T9 onboarding card 11 group C, `decisions.md §20` residual: \
          `ag_equipmods.lst` was absent from adventurers_guide's BOOK_INPUTS, so its one real \
@@ -176,7 +176,7 @@ fn the_gap_lane_carries_one_row_per_previously_engine_does_not_hold_unit() {
          its recovered ism_equipmods.lst citations raise ISM 6 -> 68 (+62), the new AG book \
          adds 97, the new UM book adds 0). 1720 = 1671 + 49 (2 books, SD-32 T9 onboarding \
          card 11: inner_sea_temples 43 + inner_sea_magic 6) = 1190 + 481 new (5 books, \
-         `SD31-E6-F10-004`) - 35 declared-PI exclusions - 9 blacklist name/key exclusions \
+) - 35 declared-PI exclusions - 9 blacklist name/key exclusions \
          (both net of redactions, which keep the record)"
     );
 }

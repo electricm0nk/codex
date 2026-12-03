@@ -276,7 +276,7 @@ fn wizard_level_5_was_later_widened_into_the_supported_tranche() {
             .iter()
             .any(|e| e.id.starts_with("class_chassis.wizard.")
                 || e.id == "class_chassis.spell_baseline.wizard"),
-        "level-5 Wizard is supported since the SD13-E5 level-5 slice: {:?}",
+        "level-5 Wizard is supported since the level-5 slice: {:?}",
         computation.explanations
     );
 }

@@ -519,7 +519,7 @@ def main(argv=None):
     parser.add_argument("--package", default=PACKAGE_DIR)
     parser.add_argument("--table", default=TABLE_PATH)
     parser.add_argument("--out", default=OUT_PATH)
-    parser.add_argument("--sf-formula", action="store_true", help="the Starfinder formula-system ledger (SD-37 E3.2)")
+    parser.add_argument("--sf-formula", action="store_true", help="the Starfinder formula-system ledger")
     parser.add_argument("--sf-census", default=SF_CENSUS_PATH)
     parser.add_argument("--sf-root", default=None, help="PCGen data/ root (default $PCGEN_CORPUS_ROOT, else $PCGEN_REPO_DIR/data)")
     args = parser.parse_args(argv)

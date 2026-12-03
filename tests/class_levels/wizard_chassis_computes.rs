@@ -327,7 +327,7 @@ fn multiclass_inputs_are_now_dispatch_supported_by_epic_7() {
     assert!(
         !has_diagnostic(&computation, "class_chassis.unsupported"),
         "a Wizard 3 / Fighter 1 multiclass mix is now a dispatch-supported chassis \
-         (SD-21 E7.28): {:?}",
+: {:?}",
         computation.diagnostics
     );
     // Wizard 3 (Half BAB): 3/2 = 1. Fighter 1 (Full BAB): 1. Summed: 2.

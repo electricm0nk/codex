@@ -212,12 +212,12 @@ fn sorcerer_level_2_was_later_widened_into_the_supported_tranche() {
     let computation = compute_pilot_base_chassis(&input);
     assert!(
         has_explanation(&computation, BASE_ATTACK_ID),
-        "level-2 Sorcerer is supported since the SD13-E5 level-2 slice: {:?}",
+        "level-2 Sorcerer is supported since the level-2 slice: {:?}",
         computation.explanations
     );
     assert!(
         has_explanation(&computation, BASE_SAVE_FORTITUDE_ID),
-        "level-2 Sorcerer is supported since the SD13-E5 level-2 slice: {:?}",
+        "level-2 Sorcerer is supported since the level-2 slice: {:?}",
         computation.explanations
     );
     assert!(has_explanation(&computation, BASE_SAVE_REFLEX_ID));

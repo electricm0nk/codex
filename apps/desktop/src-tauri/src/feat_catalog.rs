@@ -609,7 +609,7 @@ mod tests {
                 );
             }
         }
-        assert_eq!(total, 649, "the feat gap lane is 649 rows (SD31-E6-F8-001's 83 + SD31-E6-F8-002's 242 + SD31-E6-F2-007's 199 Mythic Adventures rows -- SD31-W10-INTEGRATE-001 excluded 159 VISIBLE:EXPORT display-plumbing twins from the original 358 -- + SD31-E6-F8-003's 7 + SD-32 Gate 0 book-onboarding precondition's 9 inner_sea_taverns rows + SD-32 T9 onboarding's (card 11) 109: inner_sea_combat 23 + inner_sea_gods 86)");
+        assert_eq!(total, 649, "the feat gap lane is 649 rows (83, 242, 199 Mythic Adventures rows -- excluded 159 VISIBLE:EXPORT display-plumbing twins from the original 358 --, Gate 0 book-onboarding precondition's 9 inner_sea_taverns rows, onboarding's (card 11) 109: inner_sea_combat 23, inner_sea_gods 86)");
     }
 
     #[test]
@@ -623,10 +623,10 @@ mod tests {
              + 0 Iswg + 0 MonsterCodex + 0 Mythic + 0 Isi + 0 Botd2 + 0 InnerSeaTaverns \
              + 0 Isc + 0 Isg) \
              + 649 corpus gap rows \
-             (SD31-E6-F8-001's original 83 + SD31-E6-F8-002's 242: 61 Ha, 50 Isr, 68 Oa, \
-             31 Iswg, 32 MonsterCodex + SD31-E6-F2-007's 199 Mythic Adventures rows -- \
-             SD31-W10-INTEGRATE-001 excluded 159 VISIBLE:EXPORT display-plumbing twins \
-             from the original 358 -- + SD31-E6-F8-003's 7: inner_sea_intrigue 6, \
+ (original 83 + 242: 61 Ha, 50 Isr, 68 Oa, \
+ 31 Iswg, 32 MonsterCodex + 199 Mythic Adventures rows -- \
+ excluded 159 VISIBLE:EXPORT display-plumbing twins \
+ from the original 358 -- + 7: inner_sea_intrigue 6, \
              book_of_the_damned_volume_2 1 + SD-32 Gate 0 book-onboarding \
              precondition's 9 inner_sea_taverns rows, this book's FIRST \
              compiled rule set of any kind + SD-32 T9 onboarding's (card 11) 109: \
@@ -668,7 +668,7 @@ mod tests {
         // `SD31-E6-F2-007` -- Mythic Adventures' first compiled rule set of
         // any kind; every served entry is a gap row (`ma_feats.lst`'s 358
         // non-`.MOD` declarations).
-        assert_eq!(by_source("Mythic"), 199, "0 + 199 (SD31-W10-INTEGRATE-001: 358 - 159 VISIBLE:EXPORT twins)");
+        assert_eq!(by_source("Mythic"), 199, "0 + 199 (358 - 159 VISIBLE:EXPORT twins)");
         // `SD31-E6-F8-003` -- two more books already compiled for another
         // kind that had no feat table at all before this cycle; every one
         // of their served entries is a gap row.

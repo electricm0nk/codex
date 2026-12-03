@@ -340,7 +340,7 @@ fn bard_level_4_was_later_widened_into_the_supported_tranche() {
                 || e.id == "class_chassis.spell_baseline.bard"
                 || e.id == WELL_VERSED_ID
                 || e.id == INSPIRE_COMPETENCE_ID),
-        "level-4 Bard is supported since the SD13-E5 level-4 slice: {:?}",
+        "level-4 Bard is supported since the level-4 slice: {:?}",
         computation.explanations
     );
 }

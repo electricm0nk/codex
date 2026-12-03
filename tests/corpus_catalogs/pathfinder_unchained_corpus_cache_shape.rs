@@ -85,7 +85,7 @@ fn assert_shape_b_v1_record(path: &Path, record: &Value) {
     assert_eq!(
         obj.get("population").and_then(Value::as_str),
         Some("in_scope"),
-        "{}: population must be in_scope (PU is one of SD-27's 2 in-scope future-state books)",
+        "{}: population must be in_scope (PU is one of 2 in-scope future-state books)",
         path.display()
     );
 

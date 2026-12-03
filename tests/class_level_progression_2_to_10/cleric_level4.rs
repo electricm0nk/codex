@@ -303,7 +303,7 @@ fn cleric_level_5_was_later_widened_into_the_supported_tranche() {
             .explanations
             .iter()
             .any(|e| e.id == "class_chassis.spell_baseline.cleric"),
-        "level-5 Cleric is supported since the SD13-E5 level-5 slice: {:?}",
+        "level-5 Cleric is supported since the level-5 slice: {:?}",
         computation.explanations
     );
     assert!(

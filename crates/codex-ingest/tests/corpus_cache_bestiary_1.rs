@@ -197,7 +197,7 @@ fn the_directory_holds_both_tables_records() {
 #[test]
 fn monster_cache_has_all_46_real_monsters_with_chassis_data() {
     let records = load_hand_modelled_monsters();
-    assert_eq!(records.len(), 46, "expected exactly the 46 real, corrected-roster Bestiary 1 monsters (MonsterId::ALL, decisions.md §11.6, raised from 41 by SD28-E16 subset 09)");
+    assert_eq!(records.len(), 46, "expected exactly the 46 real, corrected-roster Bestiary 1 monsters (MonsterId::ALL, raised from 41 by subset 09)");
 
     let mut seen_names = HashSet::new();
     let mut slugs = BTreeSet::new();

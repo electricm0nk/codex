@@ -188,7 +188,7 @@ fn zero_named_class_features_are_wired_for_any_acg_class_except_all_ten_now_that
         }
         assert_eq!(
             row.named_features_wired, 0,
-            "{:?}: named_features_wired should be 0 (documented SD-24 Epic 4 finding); \
+            "{:?}: named_features_wired should be 0 (documented finding); \
              if this now fails, a real feature landed -- update this canary and the \
              per-class coverage artifact together",
             row.class_id

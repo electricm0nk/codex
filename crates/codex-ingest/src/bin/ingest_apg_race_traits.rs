@@ -777,12 +777,12 @@ mod tests {
             keys.len(),
             421,
             "ARG's 421 ingested race-trait keys (156 -> 201 by SD-31 Epic 1-F2, 2026-08-15; \
-             201 -> 259 by SD-31-E6-F4-002's own 6-race chassis batch; 259 -> 283 by \
-             SD-31-E6-F4-003's own 24-record alternate-trait batch for those same 6 races, \
-             both 2026-08-16; 283 -> 321 by SD31-E6-F4-004's own 4-race chassis batch \
-             (Gillman/Nagaji/Vanara/Vishkanya), 2026-08-17; 321 -> 332 by SD31-E6-F4-006's \
+ 201 -> 259 by own 6-race chassis batch; 259 -> 283 by \
+ own 24-record alternate-trait batch for those same 6 races, \
+ both 2026-08-16; 283 -> 321 by own 4-race chassis batch \
+ (Gillman/Nagaji/Vanara/Vishkanya), 2026-08-17; 321 -> 332 by \
              own 11-record alternate-trait batch for those same 4 races, 2026-08-17; \
-             332 -> 350 by SD31-E6-F4-007's own 2-race chassis batch (Changeling/Samsaran), \
+ 332 -> 350 by own 2-race chassis batch (Changeling/Samsaran), \
              2026-08-17, closing arg_races.lst's full 37-row playable-race roster -- every \
              one of those 149 new keys is `<NewRace> ~ ...` and shares no key with any of \
              APG's 7 CRB-race rows, so this discriminator's own behavior is unaffected; \
@@ -867,7 +867,7 @@ mod tests {
              decisions.md §39, blocked on race_resolver.rs's ALTERNATE_TRAIT_REPLACE_FLAGS table \
              (§36 instance 15) -- shipping the record without that table row would have offered \
              it in the picker and refused it at character-save time. SD-29's race-trait extend \
-             lane landed both halves together (SD-29 decisions.md §44.3), so the assertion moves \
+ lane landed both halves together, so the assertion moves \
              from 'deliberately 0' to 'exactly the 1 real record'"
         );
     }

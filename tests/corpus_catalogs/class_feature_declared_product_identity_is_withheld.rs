@@ -130,7 +130,7 @@ fn shipped_class_feature_records() -> Vec<(PathBuf, serde_json::Value)> {
         "no shipped class_feature records found under {root:?} — either every class_feature \
          directory vanished (a corpus-drift regression this suite must catch, not pass through \
          silently) or the walk itself is broken; a suite that finds zero records here proves \
-         nothing about the corpus, per SD30-E3-F4's acceptance criteria"
+ nothing about the corpus, per acceptance criteria"
     );
     out
 }

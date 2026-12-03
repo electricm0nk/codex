@@ -735,7 +735,7 @@ mod tests {
              `SpecialQuality`, deliberately not corrected into the facet \
              (`decisions.md §61.4`) -- the 11 `ce_*_familiar_*` rows (10 now \
              Bestiary 1's, 1 now Ultimate Magic's, re-attributed by \
-             `SD31-CE-COMPANION-001`), Core \
+ ), Core \
              Rulebook's single `TYPE:NaturalAttack.…` row (round 8, `§65.2`), \
              round 9's three: Advanced Race Guide's two \
              `TYPE:RaceAbility.SpecialAbility` rows and the Advanced Player's \

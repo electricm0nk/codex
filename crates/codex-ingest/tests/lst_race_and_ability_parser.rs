@@ -405,7 +405,7 @@ fn hand_build_malformed_races_and_abilities_produces_a_malformed_diagnostic() {
     for diag in &result.diagnostics {
         assert!(
             diag.message.contains("SD17-B-3") || diag.kind_is_malformed_race_or_ability(),
-            "diagnostic must classify as SD17-B-3, got {:?}",
+            "diagnostic must classify as got {:?}",
             diag
         );
         assert!(diag.line_number >= 1);

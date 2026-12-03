@@ -54,7 +54,7 @@ export async function loadUpdateAction(
   } catch (cause: unknown) {
     return {
       kind: 'check-failed',
-      reason: `SD-11 update-action command failed: ${formatError(cause)}`,
+      reason: `${formatError(cause)}`,
       buildLabel: request.buildLabel,
       version: request.buildVersion,
     };

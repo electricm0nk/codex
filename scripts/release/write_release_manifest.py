@@ -352,39 +352,39 @@ def main(argv: list[str]) -> int:
         "--windows-msi-name",
         required=False,
         dest="windows_msi_name",
-        help="SD16-F-WINDOWS: file name of the Windows MSI artifact. Must be supplied together with --windows-msi-path and --windows-msi-url; partial sets are rejected.",
+        help="File name of the Windows MSI artifact. Must be supplied together with --windows-msi-path and --windows-msi-url; partial sets are rejected.",
     )
     parser.add_argument(
         "--windows-msi-path",
         required=False,
         dest="windows_msi_path",
         type=Path,
-        help="SD16-F-WINDOWS: path to the staged Windows MSI artifact on disk (used to compute sha256 + size).",
+        help="Path to the staged Windows MSI artifact on disk (used to compute sha256 + size).",
     )
     parser.add_argument(
         "--windows-msi-url",
         required=False,
         dest="windows_msi_url",
-        help="SD16-F-WINDOWS: canonical URL where the Windows MSI can be fetched.",
+        help="Canonical URL where the Windows MSI can be fetched.",
     )
     parser.add_argument(
         "--macos-dmg-name",
         required=False,
         dest="macos_dmg_name",
-        help="SD16-F-WINDOWS: file name of the macOS DMG artifact. Must be supplied together with --macos-dmg-path and --macos-dmg-url; partial sets are rejected.",
+        help="File name of the macOS DMG artifact. Must be supplied together with --macos-dmg-path and --macos-dmg-url; partial sets are rejected.",
     )
     parser.add_argument(
         "--macos-dmg-path",
         required=False,
         dest="macos_dmg_path",
         type=Path,
-        help="SD16-F-WINDOWS: path to the staged macOS DMG artifact on disk (used to compute sha256 + size).",
+        help="Path to the staged macOS DMG artifact on disk (used to compute sha256 + size).",
     )
     parser.add_argument(
         "--macos-dmg-url",
         required=False,
         dest="macos_dmg_url",
-        help="SD16-F-WINDOWS: canonical URL where the macOS DMG can be fetched.",
+        help="Canonical URL where the macOS DMG can be fetched.",
     )
     parser.add_argument("--output", required=True, type=Path, help="Destination path for update-manifest.json.")
     args = parser.parse_args(argv)

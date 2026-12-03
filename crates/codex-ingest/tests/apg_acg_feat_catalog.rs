@@ -378,7 +378,7 @@ fn the_aggregate_catalog_spans_every_ingested_book() {
     assert_eq!(entries_for(RuleSetId::Isg), 86); // 0 + 86
 
     let total: usize = books.iter().map(|b| b.entries.len()).sum();
-    assert_eq!(total, 2227, "186 CRB + 172 APG + 129 ACG + 235 ARG + 17 PU + 23 UCA + 107 UI + 136 UW + 263 UC + 156 UM + 222 UPsi + 15 Ce + 61 Ha + 50 Isr + 68 Oa + 31 Iswg + 32 MonsterCodex + 199 Mythic + 6 Isi + 1 Botd2 + 9 InnerSeaTaverns + 23 Isc + 86 Isg = 1578 hand-authored + 649 corpus gap rows (SD31-E6-F8-001's 83 + SD31-E6-F8-002's 242 + SD31-E6-F2-007's 199, after SD31-W10-INTEGRATE-001 excluded 159 VISIBLE:EXPORT twins from the raw 358 + SD31-E6-F8-003's 7 + SD-32 Gate 0 book-onboarding precondition's 9 + SD-32 T9 onboarding's (card 11) 109)");
+    assert_eq!(total, 2227, "186 CRB + 172 APG + 129 ACG + 235 ARG + 17 PU + 23 UCA + 107 UI + 136 UW + 263 UC + 156 UM + 222 UPsi + 15 Ce + 61 Ha + 50 Isr + 68 Oa + 31 Iswg + 32 MonsterCodex + 199 Mythic + 6 Isi + 1 Botd2 + 9 InnerSeaTaverns + 23 Isc + 86 Isg = 1578 hand-authored + 649 corpus gap rows (83, 242, 199, after excluded 159 VISIBLE:EXPORT twins from the raw 358, Gate 0 book-onboarding precondition's 9, onboarding's (card 11) 109)");
 }
 
 #[test]

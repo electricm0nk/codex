@@ -361,7 +361,7 @@ fn barbarian_level_6_was_later_widened_into_the_supported_tranche() {
     let computation = compute_pilot_base_chassis(&input);
     assert!(
         has_explanation(&computation, "class_chassis.barbarian.base_attack_bonus"),
-        "level-6 Barbarian is supported since the SD13-E5 level-6 slice: {:?}",
+        "level-6 Barbarian is supported since the level-6 slice: {:?}",
         computation.explanations
     );
     assert!(

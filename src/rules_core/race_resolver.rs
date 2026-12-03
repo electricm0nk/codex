@@ -2248,8 +2248,8 @@ mod tests {
              standard traits only -- its own heritage/subrace file stays deferred, same \
              precedent as Skinwalker below) + Bestiary 5's 1 \
              (Skinwalker, chassis + standard tier only) + Advanced Race Guide's 12 \
-             (SD-31-E6-F4-002, 2026-08-16: Catfolk, Kitsune, Ratfolk, Strix, Suli, Wayang; \
-             SD31-E6-F4-004, 2026-08-17: Gillman, Nagaji, Vanara, Vishkanya; SD31-E6-F4-007, \
+ (2026-08-16: Catfolk, Kitsune, Ratfolk, Strix, Suli, Wayang; \
+ 2026-08-17: Gillman, Nagaji, Vanara, Vishkanya; \
              2026-08-17: Changeling, Samsaran -- the full `arg_races.lst` 37-row playable-race \
              roster, closed) + Bestiary 6's 1 (Rougarou, SD-31 wave-24, 2026-08-20, chassis + \
              standard tier only)"
@@ -2736,7 +2736,7 @@ mod tests {
              Magic` each name Golarion Product Identity in their prose and are correctly \
              redacted; Bestiary 2's other two ISR alternates (`Oread ~ Isolated`, `Sylph ~ \
              Secretive`) do not and are not. \
-             **Was 12 + 8 = 20 until 2026-08-12** (SD-29 `decisions.md §53`), when the ingest \
+ **Was 12 + 8 = 20 until 2026-08-12** (`decisions.md §53`), when the ingest \
              path learned to read PCGen's own per-record declaration `DESCISPI:YES` alongside \
              the 55-term blacklist. The blacklist had caught 18 of the 26 declared rows by \
              coincidence -- their prose happens to name a Golarion place the list knows -- and \
@@ -2944,14 +2944,14 @@ mod tests {
              + the 48 replacement rows they grant) + SD-31 Epic 1-F2's 113 (57 standard \
              + 42 ARG alternates + 3 ARG grant-linked rows + 6 Inner Sea Races alternates \
              + 5 Inner Sea Races grant-linked/positive-gate rows, 2026-08-15) + the \
-             Skinwalker follow-on batch's 9 standard-tier rows + SD-31-E6-F4-002's \
+ Skinwalker follow-on batch's 9 standard-tier rows + \
              Advanced Race Guide batch of 58 standard-tier rows (2026-08-16: Catfolk, \
-             Kitsune, Ratfolk, Strix, Suli, Wayang; 637 -> 695) + SD-31-E6-F4-003's own \
+ Kitsune, Ratfolk, Strix, Suli, Wayang; 637 -> 695) + own \
              24-record alternate-trait batch for those same 6 races (2026-08-16: 695 -> 719) \
-             + SD31-E6-F4-004's Advanced Race Guide follow-on batch of 38 standard-tier \
+ + Advanced Race Guide follow-on batch of 38 standard-tier \
              rows (2026-08-17: Gillman, Nagaji, Vanara, Vishkanya; 719 -> 757) + \
-             SD31-E6-F4-006's own 11-record alternate-trait batch for those same 4 races \
-             (2026-08-17: 8 alternates + 3 grant-linked rows; 757 -> 768) + SD31-E6-F4-007's \
+ own 11-record alternate-trait batch for those same 4 races \
+ (2026-08-17: 8 alternates + 3 grant-linked rows; 757 -> 768) + \
              Advanced Race Guide follow-on batch of 18 standard-tier rows (2026-08-17: \
              Changeling 9, Samsaran 9; 768 -> 786), closing `arg_races.lst`'s full 37-row \
              playable-race roster -- no new alternate-trait batch, neither race has any ARG \
@@ -2966,7 +2966,7 @@ mod tests {
              Grippli, Halfling, Orc; `decisions.md §16` item 2, 2026-08-23; 824 -> 831) \
              + `decisions.md §25` cycle 2's 14 Adopted-Race selector records (Unclassified: \
              bestiary_2 7, bestiary_3 5, bestiary_5 1, bestiary_6 1; 2026-08-23; 831 -> 845) \
-             + SD-33 Epic 6's fold of SD31-E6-F4-005's lost wave-11 Skinwalker heritage lane \
+ + SD-33 Epic 6's fold of lost wave-11 Skinwalker heritage lane \
              (2026-08-26): 45 Alternate (9 kin selectors + their 36 replacement rows) + 20 \
              Unclassified (the shared `Change Shape (<Option>)` component records the kin \
              `Change Shape` rows TYPE-pool-reference; see the `Alternate`/`Unclassified` \
@@ -3230,10 +3230,10 @@ mod tests {
              counted here) + \
              41 Horror Adventures + \
              48 SD-31 Epic 1-F2 Bestiary 2 batch (ARG's 42 + Inner Sea Races' 6, 2026-08-15) + \
-             SD-31-E6-F4-003's 19 (2026-08-16, ARG's own 6-race chassis batch's alternates, \
+ 19 (2026-08-16, ARG's own 6-race chassis batch's alternates, \
              minus Strix's Wing-Clipped-granted Flight and Suli's Energy-Strike-granted \
              Earthfoot/Firehand/Icewalk/Shockshield -- those 5 are `FlagGranted`, never \
-             offered by the picker) + SD31-E6-F4-006's 8 (2026-08-17, ARG's own follow-on \
+ offered by the picker) + 8 (2026-08-17, ARG's own follow-on \
              4-race batch's alternates -- Gillman 3, Nagaji 1, Vanara 2, Vishkanya 2). \
              **282, not 283, since 2026-08-12** (SD-29 \
              `decisions.md` 53): Inner Sea Races' \
@@ -3320,9 +3320,9 @@ mod tests {
             RACE_SIZES.len(),
             39,
             "18 original + SD-31 Epic 1-F2's Bestiary 2 batch of 6 + the Skinwalker follow-on \
-             batch + SD-31-E6-F4-002's Advanced Race Guide batch of 6 (2026-08-16) + \
-             SD31-E6-F4-004's Advanced Race Guide follow-on batch of 4 (2026-08-17) + \
-             SD31-E6-F4-007's Advanced Race Guide follow-on batch of 2 (2026-08-17: \
+ batch + Advanced Race Guide batch of 6 (2026-08-16) + \
+ Advanced Race Guide follow-on batch of 4 (2026-08-17) + \
+ Advanced Race Guide follow-on batch of 2 (2026-08-17: \
              Changeling, Samsaran), closing `arg_races.lst`'s full 37-row roster + SD-31 \
              wave-24's Rougarou (Bestiary 6, 2026-08-20) + SD-32 card-11 T2b lane's Dhampir \
              (Bestiary 2, 2026-08-23)"
@@ -3370,8 +3370,8 @@ mod tests {
              a sibling SD-32 card-11 T2b lane's stale-regen fix, 2026-08-22) + \
              41 Horror Adventures + \
              48 SD-31 Epic 1-F2 Bestiary 2 batch (ARG's 42 + Inner Sea Races' 6) + \
-             SD-31-E6-F4-003's 19 (2026-08-16, ARG's own 6-race chassis batch) + \
-             SD31-E6-F4-006's 8 (2026-08-17, ARG's own follow-on 4-race chassis batch) \
+ 19 (2026-08-16, ARG's own 6-race chassis batch) + \
+ 8 (2026-08-17, ARG's own follow-on 4-race chassis batch) \
              selectable alternates + SD-33 Epic 6's 45 folded Skinwalker heritage records \
              (2026-08-26: 9 kin selectors + their 36 replacement rows -- see the table's own \
              `Skinwalker` section comment for why all 45, not just the 9, are `Alternate` here)"

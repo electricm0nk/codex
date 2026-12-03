@@ -1351,7 +1351,7 @@ mod tests {
         );
         assert!(
             description.contains("contained within you for up to caster level rounds"),
-            "SD-35 `AT-35-E6-003` cycle 6: the term is no longer DROPPED -- the converted \
+            "The term is no longer DROPPED -- the converted \
              record prints the rule's own words where the catalog screen has no character to \
              settle the number (`decisions.md §1` form 3): {description}"
         );

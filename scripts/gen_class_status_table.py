@@ -259,7 +259,7 @@ def render_block(doc):
         "`scripts/verify.sh`'s `class-census` stage). Where this generated table "
         "disagrees with an earlier hand-written version of this section, the "
         "census wins — see the F0e commit body "
-        "(`feat(sd36,epic-f0e): status.md class table generated from the census; "
+        "(`feat (epic-f0e): status.md class table generated from the census; "
         "F0 closed`) for what changed and why.",
         "",
         "**Headline numbers** (each states its own denominator and the exact "

@@ -1760,7 +1760,7 @@ pub const SAVED_CHARACTER_MUTATION_OPERATIONS: [SavedCharacterMutationOpDescript
         op: SavedCharacterMutationOp::AddFeatSelection,
         name: "add_feat_selection",
         description: "Appends an entry to chosen.selected_feats, then \
-            recomputes and re-saves. SD-27: refuses first when the \
+ recomputes and re-saves. Refuses first when the \
             character already holds the feat (a repeatable feat may be taken \
             again, on a new target when it takes one), has no feat budget \
             left, or does not meet the feat's real corpus prerequisites, \
@@ -13483,7 +13483,7 @@ mod tests {
         let mut after = ledger_migration_digests(&root);
         let first = std::fs::read(root.join("ledger.json")).expect("the first load wrote it");
         assert!(after.remove("ledger.json").is_some());
-        assert!(after.remove(equipment_sets::EQUIPMENT_SETS_FILE).is_some(), "the first load writes the Default set (SD-41 `decisions.md §8`)");
+        assert!(after.remove(equipment_sets::EQUIPMENT_SETS_FILE).is_some(), "the first load writes the Default set (`decisions.md §8`)");
         assert_eq!(after, before, "every file the character already had is byte for byte what it was");
 
         load_saved_character_at_root(&root).expect("loads");
@@ -16681,12 +16681,12 @@ mod tests {
         );
         assert_eq!(
             priced_non_crb, 258,
-            "RAISED 181 -> 258, `SD31-E6-F10-004`, 2026-08-17: 5 further already-compiled books \
+            "RAISED 181 -> 258,, 2026-08-17: 5 further already-compiled books \
              extended into the corpus gap lane, re-derived fresh from the built picker, not \
              adjusted by delta. The divergence-set assertion above is unchanged (still exactly \
              the same 3 named CRB/UE rows) -- none of this cycle's own new priced rows introduced \
              a new display-vs-charge divergence.\n\
-             RAISED 137 -> 181, `SD31-E6-F6-001`, 2026-08-16: `gen_equipment_gap_tables.rs` \
+ RAISED 137 -> 181,, 2026-08-16: `gen_equipment_gap_tables.rs` \
              gained `.COPY=` inheritance for `cost_gp` (a `.COPY=` row with no `COST:` of its own \
              now inherits its base record's real one, resolved by the identical `KEY:`-or-bare- \
              name identity a `.COPY=` reference itself resolves against) -- 209 corpus-wide gap \
@@ -22309,7 +22309,7 @@ mod tests {
         let budget: Vec<_> = appended.iter().filter(|row| row.id.starts_with("feats.budget.")).collect();
         assert_eq!(budget.len(), 6, "level and racial pools, three rows each: {budget:?}");
         let abilities = appended.iter().filter(|row| row.id.starts_with("abilities.budget.traits.")).count();
-        assert_eq!(abilities, 6, "the Traits sub-tab's traits and drawbacks pools, three rows each (SD-43 E3.2)");
+        assert_eq!(abilities, 6, "the Traits sub-tab's traits and drawbacks pools, three rows each");
         // SD-43 E3.4: a Rogue 11's talents, one at 2nd level and every 2 levels thereafter (Core Rulebook, Rogue).
         let talents = appended.iter().find(|row| row.id == "abilities.budget.class_features.rogue_talent.granted").map(|row| row.value);
         assert_eq!(talents, Some(5), "the Class Features sub-tab's rogue talent pool");
@@ -25086,7 +25086,7 @@ mod starter_seed_tests {
         let mut printed = Vec::new();
         for wire in &loaded {
             let weapons = wire["weaponDamage"].as_array().expect("weaponDamage");
-            assert_eq!(weapons.last().map(|w| &w["unarmed"]), Some(&serde_json::json!(true)), "the Unarmed row ends the list (SD-41 E2.4)");
+            assert_eq!(weapons.last().map(|w| &w["unarmed"]), Some(&serde_json::json!(true)), "the Unarmed row ends the list");
             let weapons: Vec<&serde_json::Value> = weapons.iter().filter(|w| w["unarmed"] == false).collect();
             assert!(!weapons.is_empty(), "every seed holds a weapon");
             for weapon in weapons {

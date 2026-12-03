@@ -320,12 +320,12 @@ fn paladin_level_5_was_later_widened_into_the_supported_tranche() {
     let computation = compute_pilot_base_chassis(&input);
     assert!(
         has_explanation(&computation, BASE_ATTACK_ID),
-        "level-5 Paladin is supported since the SD13-E5 level-5 slice: {:?}",
+        "level-5 Paladin is supported since the level-5 slice: {:?}",
         computation.explanations
     );
     assert!(
         has_explanation(&computation, CHANNEL_POSITIVE_ENERGY_DICE_ID),
-        "level-5 Paladin's channel positive energy dice count is supported since the SD13-E5 \
+        "level-5 Paladin's channel positive energy dice count is supported since the \
          level-5 slice: {:?}",
         computation.explanations
     );

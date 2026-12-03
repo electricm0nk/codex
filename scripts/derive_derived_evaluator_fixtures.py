@@ -238,8 +238,7 @@ def own_document_fields(entries):
             "ingest the engine actually evaluates, and therefore the artifact "
             "this fixture must stay independent of. `docs/work-inventory.json` "
             "is read for unit identity and source-line provenance only. This "
-            "fixture is committed before the check that consumes it is written "
-            "(SD-32 E6-F1)."
+            "fixture is committed before the check that consumes it is written."
         ),
         "entries": entries,
     }
