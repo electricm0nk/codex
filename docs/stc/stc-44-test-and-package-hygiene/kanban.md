@@ -61,7 +61,7 @@ work. **Cargo:** `no`, `1` (one slot), or `all` (all three slots: a timing run o
 | E4.4 | Move the 34 folders; docs link check | opus | complete | E4.3 | guard | no | gate | B | `artifacts/epic_4/E4.4_cycle_receipt.md` / `3ba267ca5b` (folders 34 → 0; pointer at `docs/stc/current-release.json`; doc links 15 → 0, `scripts/check_doc_links.py` in verify; package audit 3000 → 0; verify --quick 39 passed; discovered E4.4a) |
 | E4.4a | Code comments name the moved folders (discovered by E4.4) | sonnet | complete | E4.4 | guard | all | — | B | `artifacts/epic_4/E4.4a_cycle_receipt.md` (comment-path lines 326 → 0; guard 0; root 6883, desktop 1522, frontend 230 files green) |
 | E4.5 | Fix the rule source | sonnet | complete | E4.4 | guard | no | — | B | `artifacts/epic_4/E4.5_cycle_receipt.md` (acceptance grep 7 → 0; stale local skill replaced by pointer to global chassis and overlay) |
-| E4.MC | Epic 4 merge check | opus | todo | E4.5, E4.4a | guard | all | — | B | |
+| E4.MC | Epic 4 merge check | opus | partial | E4.5, E4.4a | guard | all | — | B | `artifacts/epic_4/E4.MC_cycle_receipt.md` (r10: guard 0, folder count 0, link check 0, typecheck 0; root, desktop, npm test, verify --quick not finished) |
 | E5.1 | Final acceptance, retrospective, sweep | opus | todo | E4.MC | main | all | — | B | |
 | E5.2 | Release notes, pointer, architecture docs | opus | todo | E5.1 | main | no | — | B | |
 | E5.3 | Graphify, PR, merge, watch the publish | sonnet | todo | E5.2 | main | no | — | B | |
