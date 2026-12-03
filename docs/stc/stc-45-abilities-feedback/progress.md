@@ -146,4 +146,4 @@ Each is a cheap check of the pre-change tree, not the card's full acceptance com
 | E5.1 | 2026-12-03 | complete | `8a7cd448fa` | `artifacts/epic_5/E5.1_cycle_receipt.md` |
 | E0.9 | 2026-12-03 | complete | `b843a0e4d7` | `artifacts/epic_0/E0.9_cycle_receipt.md` |
 | E5.2 | 2026-12-03 | complete | `02c88dad8e` | `artifacts/epic_5/E5.2_cycle_receipt.md` |
-| E5.3 | 2026-12-03 | blocked-escalated | `d65afdd682` | `artifacts/epic_5/E5.3_cycle_receipt.md` |
+| E5.3 | 2026-12-03 | blocked-escalated | `3d330e24a7` | `artifacts/epic_5/E5.3_cycle_receipt.md` |
