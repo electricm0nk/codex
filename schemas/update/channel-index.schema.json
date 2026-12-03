@@ -56,8 +56,7 @@
     },
     "tranche_id": {
       "type": "string",
-      "description": "Identifier of the tranche that produced this release. Locked to STC-CODEX-SD-16 for the duration of this contract.",
-      "const": "STC-CODEX-SD-16"
+      "description": "Identifier of the release line that produced this release. Any string; the release tool writes one fixed legacy value that installed apps accept (retire in 0.46)."
     },
     "signature": {
       "description": "Reserved signature field. Cryptographic signing is deferred for Tranche 2.5 (AV-SCH-3); null is accepted, a populated object is reserved for a future contract bump.",

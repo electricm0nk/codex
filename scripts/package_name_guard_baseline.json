@@ -1,10 +1,10 @@
 {
-  "total": 1787,
+  "total": 1784,
   "by_class": {
     "file_or_folder_name": 3,
     "test_or_function_name": 0,
     "other_identifier": 2,
-    "string_or_data": 1782,
+    "string_or_data": 1779,
     "package_path_read": 0
   },
   "by_top_folder": {
@@ -12,7 +12,7 @@
     "apps": 383,
     "crates": 165,
     "data": 301,
-    "schemas": 50,
+    "schemas": 47,
     "scripts": 162,
     "src": 99,
     "tests": 582,
@@ -30,7 +30,7 @@
       "apps": 381,
       "crates": 165,
       "data": 301,
-      "schemas": 50,
+      "schemas": 47,
       "scripts": 162,
       "src": 99,
       "tests": 582,
@@ -52,10 +52,10 @@
         "apps/desktop/src/update/parseUpdateManifest.test.ts:251",
         "apps/desktop/src/update/parseUpdateManifest.test.ts:29",
         "scripts/package_name_guard.py:56",
-        "scripts/package_name_guard_baseline.json:44",
+        "scripts/package_name_guard_baseline.json:43",
         "scripts/release/__tests__/fixtures/manifest-bad-hash.json:9",
         "scripts/release/__tests__/fixtures/manifest-good.json:9",
-        "scripts/release/write_release_manifest.py:66",
+        "scripts/release/write_release_manifest.py:67",
         "tests/fixtures/update/update-manifest.json:9",
         "tests/fixtures/update/update-manifest.missing-signature-allowed.json:9",
         "tools/release/test_check_release_manifest_against_dev_schema.py:34",
@@ -91,14 +91,11 @@
         "apps/desktop/src/update/parseUpdateManifest.test.ts:248",
         "apps/desktop/src/update/parseUpdateManifest.test.ts:26",
         "apps/desktop/src/update/parseUpdateManifest.test.ts:65",
-        "schemas/update/channel-index.schema.json:59",
-        "schemas/update/channel-index.schema.json:60",
-        "schemas/update/update-manifest.schema.json:53",
-        "schemas/update/update-manifest.schema.json:54",
         "scripts/package_name_guard.py:57",
+        "scripts/package_name_guard_baseline.json:68",
         "scripts/release/__tests__/fixtures/manifest-bad-hash.json:6",
         "scripts/release/__tests__/fixtures/manifest-good.json:6",
-        "scripts/release/write_release_manifest.py:63",
+        "scripts/release/write_release_manifest.py:64",
         "tests/fixtures/update/alpha.full-manifest.json:9",
         "tests/fixtures/update/alpha.json:9",
         "tests/fixtures/update/beta.json:9",
@@ -110,7 +107,8 @@
         "tools/release/check_release_manifest.py:149",
         "tools/release/test_check_release_manifest_against_dev_schema.py:58",
         "tools/release/test_emit_channel_index.py:112",
-        "tools/release/test_emit_channel_index.py:34"
+        "tools/release/test_emit_channel_index.py:34",
+        "tools/release/test_write_release_manifest.py:133"
       ]
     },
     {
@@ -120,6 +118,7 @@
         "apps/desktop/src/feedback/controlledDefectPayload.test.ts:22",
         "apps/desktop/src/update/fetch.test.ts:186",
         "scripts/package_name_guard.py:58",
+        "scripts/package_name_guard_baseline.json:117",
         "scripts/release/_lib-gates.sh:7",
         "scripts/release/check_promotion_evidence.py:1114",
         "scripts/release/check_promotion_evidence.py:1157",
@@ -141,7 +140,8 @@
       "retire": "retire in 0.46",
       "hits": [
         ".github/workflows/__fixtures__/channel-index.sample.json:8",
-        "scripts/package_name_guard.py:59"
+        "scripts/package_name_guard.py:59",
+        "scripts/package_name_guard_baseline.json:140"
       ]
     },
     {
@@ -150,6 +150,7 @@
       "hits": [
         "apps/desktop/src-tauri/src/browser_handoff.rs:267",
         "scripts/package_name_guard.py:60",
+        "scripts/package_name_guard_baseline.json:148",
         "scripts/tranche/tests/test_validate_tranche_notes.py:177",
         "scripts/tranche/tests/test_validate_tranche_notes.py:205",
         "scripts/tranche/tests/test_validate_tranche_notes.py:245",
@@ -166,7 +167,8 @@
         "apps/desktop/src/feedback/controlledDefectPayload.test.ts:61",
         "apps/desktop/src/feedback/controlledDefectPayload.test.ts:61",
         "apps/desktop/src/feedback/controlledDefectPayload.ts:47",
-        "scripts/package_name_guard.py:61"
+        "scripts/package_name_guard.py:61",
+        "scripts/package_name_guard_baseline.json:163"
       ]
     }
   ],
@@ -182,6 +184,6 @@
     "HTML: script code is read as data (string_or_data), not split into identifiers and strings",
     "txt/tsv/csv/lst/pcg: '#' opens a comment only at line start; a format with another comment mark is all data"
   ],
-  "head": "dfe161ffb669a0bc1b5b1a9756acf3f92e2ad947",
+  "head": "9e2b0eb1d6766c4a8b0d8cfa86f4ffc3416b2868",
   "command": "python3 scripts/package_name_guard.py --json <out>"
 }

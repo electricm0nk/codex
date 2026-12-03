@@ -60,6 +60,7 @@ SCHEMA_VERSION = "1.1.0"
 SCHEMA_VERSION_WITH_DEB = "1.2.0"
 # Admits windows_nsis + eligibility.windows_install; used only when a Windows NSIS installer is staged.
 SCHEMA_VERSION_WITH_NSIS = "1.3.0"
+# Retire in 0.46 (DEF-5): installed apps check this id; the schemas accept any string since 0.44.
 TRANCHE_ID = "STC-CODEX-SD-16"
 ALLOWED_CHANNELS = ("alpha", "beta", "stable")
 # Retire in 0.46 (DEF-5): then the writer omits the label. The package-name guard lists this string.
