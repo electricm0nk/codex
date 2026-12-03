@@ -96,7 +96,7 @@ The lead reads the printed weapon block of the Swashbuckler/Gunslinger build and
 |---|---|---|
 | Differences | `cat tests/fixtures/pcg_characters/difference-count.txt` | `0` |
 | Committed set imports clean | the import test over the set prints the count of "Import Errors" lines | 0 |
-| Local samples | `CODEX_SAMPLE_DIR=$HOME/workspace/outbox/codex/samples` + E1.6's test | 38 files saved; each error line maps to a `complete` card or an STC-46 book, by a table in E4.MC's receipt |
+| Local samples | `CODEX_SAMPLE_DIR=$HOME/workspace/outbox/codex/samples` + E1.6's test | 38 files saved; each error line maps to a `complete` card or an STC-47 book, by a table in E4.MC's receipt |
 | Class lists | E0.6's census `--check` | 0 `absent` rows for books we hold |
 | Class mixes | E0.7's census | 0 rejections |
 | Fields | E0.8's census `--check` | 0 `custom-wrong` rows |

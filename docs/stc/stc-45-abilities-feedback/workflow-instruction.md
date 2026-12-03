@@ -362,7 +362,7 @@ C0 runs the gate and pastes the full output in its receipt.
 2. **Retrospective (E7.1).** `python3 scripts/retro.py summary --since 2026-12-03 --json` → write
    `docs/retro/abilities-feedback-retrospective.md` (raw tally, what the data says, what worked, what did not,
    changes for the next bundle, not covered). It holds the difference count at E1.7 and at closure, per
-   mechanism, and E0.5's book census totals for STC-46. **Cite it from `references/README.md` in the same commit.**
+   mechanism, and E0.5's book census totals for STC-47. **Cite it from `references/README.md` in the same commit.**
 3. **Sweep (E7.1).** Every `stc45-*` worktree and `stc45/*` branch except `stc45-main`; their
    `CARGO_TARGET_DIR`s; found vs removed counts; never `test`, `update-index`, a `locked` tree, another bundle's
    tree, or the release check's tree and build folder.

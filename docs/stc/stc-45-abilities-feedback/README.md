@@ -75,7 +75,7 @@ brings the choice screens to Starfinder and Cyberpunk RED.
 
 - Predecessor: `../stc-44-test-and-package-hygiene/`. The package this one is feedback on:
   `../stc-43-market-inventory-and-abilities/`.
-- Successor intake: `../stc-46-intake.md`.
+- Successor intakes: `../stc-47-intake.md` (the Pathfinder books); `../stc-46-intake.md` (the legacy wire values).
 - Conduct: `../../../AGENTS.md`, `../../../CLAUDE.md`.
 - Doctrine: `../../governance/blocker-closure-doctrine.md`, `../../governance/deferral-revisit-doctrine.md`,
   `../../governance/no-stub-mvp-doctrine.md`, `../../governance/ogl-pi-blacklist.md`.
@@ -84,7 +84,8 @@ brings the choice screens to Starfinder and Cyberpunk RED.
 
 ## 4. Relationship to other packages
 
-No other package is live. STC-46 has an intake only; it takes the books STC-45 does not bring in, sized by
+STC-46 (Solaris Arcanum, branch `tranche-46`) is live beside this package and writes no file a lane here owns;
+its app wiring waits for `tranche-45` to merge. STC-47 has an intake only; it takes the books STC-45 does not bring in, sized by
 E0.5's census. This package ships on `tranche-45`.
 
 ## 5. Build version target

@@ -345,8 +345,8 @@ Read from the Aonghus file's `EQUIPNAME:` lines and our data, 2026-12-03 at `acc
   - **What this means for the size estimate above:** the cost per book is mostly fixed, so many small books still cost run time; but the content to bring in is about a quarter of what PCGen holds, not four fifths. The hours stay an estimate until the first book is measured.
 - **Q-7.3: RULED 2026-12-03, the package is split.** The lead asked how to size STC-45; the operator: *"1"* (the split).
   - **In STC-45:** every item of this intake; the two books the testers' characters need (Adventurer's Armory 2, Melee Tactics Toolbox), plus any other book a test character of 5e or 5f needs; and **both censuses of 7c**, because the equipment census is what sizes the book work.
-  - **In STC-46:** every other Paizo Pathfinder 1e book we lack. It is written into `docs/stc/stc-46-intake.md` as item 3. This is a planned split of a ruling made today, ruled by the operator before the scope is frozen; it is not a blocker pushed forward. The ruling "anything missing is a huge bug" stands and STC-46 carries it.
-- **Q-7.2: RULED 2026-12-03.** The operator: *"put the extra publishers in stc-46."* The Pathfinder 1e data of the publishers other than Paizo goes to STC-46 (`docs/stc/stc-46-intake.md` item 4). Not in STC-45.
+  - **In STC-47** (first ruled as STC-46; moved by `decisions.md §11d`): every other Paizo Pathfinder 1e book we lack. It is written into `docs/stc/stc-47-intake.md` as item 1. This is a planned split of a ruling made today, ruled by the operator before the scope is frozen; it is not a blocker pushed forward. The ruling "anything missing is a huge bug" stands and STC-47 carries it.
+- **Q-7.2: RULED 2026-12-03.** The operator: *"put the extra publishers in stc-46."* The Pathfinder 1e data of the publishers other than Paizo goes to STC-47 (`docs/stc/stc-47-intake.md` item 2; moved from STC-46 by `decisions.md §11d`). Not in STC-45.
 
 ## 8. Spells: two kinds of caster, the printed spell page, filters, item spells (operator, 2026-12-03)
 

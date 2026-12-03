@@ -32,7 +32,7 @@ two real PCGen characters. Eight intake items:
 6. An imported sheet agrees with PCGen on every value it prints. Weapons show to-hit, iterative attacks and
    range bands.
 7. The import puts each thing in its own field; items match our records; the two books the testers need come
-   in; two censuses size the rest (which is STC-46).
+   in; two censuses size the rest (which is STC-47).
 
 8. Spells: a spellbook has a capped "add" way and an uncapped "copy" way; spells known are capped; the printed spell page has per-day numbers and tick
    boxes; the add-spell window filters by level, school and domain; the Spells tab has a section per level and
@@ -107,7 +107,7 @@ STC-45 is done when every row holds on `tranche-45` and every card is `complete`
 | 5 | Drop keeps a container's contents inside it; Discard of a filled container asks "Empty first?" with Yes, No and Cancel; an emptied container joins its identical stack | E3.MC |
 | 6 | Every weapon shows its total to-hit and each iterative attack on the tab and the printed sheet; every ranged and thrown weapon shows its range bands; a firearm shows its touch bands, misfire and capacity | E3.MC |
 | 7 | **The comparison's difference count is 0** for every character of the committed set, with every printed value compared. A rule difference is allowed only as a named entry the operator ruled on | E4.MC |
-| 8 | Every file of the committed set imports with an empty "Import Errors" section. For the local samples (Olaf, Aonghus, the 36 fetched files), the import succeeds and every listed error has a card that is `complete` or names a book that is STC-46's | E4.MC |
+| 8 | Every file of the committed set imports with an empty "Import Errors" section. For the local samples (Olaf, Aonghus, the 36 fetched files), the import succeeds and every listed error has a card that is `complete` or names a book that is STC-47's | E4.MC |
 | 9 | No import ends in "Import failed" for a file PCGen itself loads. What is left out is listed under "Import Errors" in the notes, one line per thing; the user can approve one report through `send_report`; a build with no key says so | E4.5 |
 | 10 | Languages, biography and notes from a `.pcg` land in `bio.json`'s own fields; no "Languages" or "Biography" custom feat is made | E4.6 |
 | 11 | Adventurer's Armory 2 and Melee Tactics Toolbox are in our data with a licence classification; the Spider-silk Bodysuit and the Estoc resolve; the book census is committed with its per-book counts | E4.11, E0.5 |
@@ -159,8 +159,8 @@ it at a time. This is a control, not a warning.
 ## 7. Non-goals
 
 - Retraining and a replace-a-pick action (ruled out, `decisions.md §2`).
-- Every Paizo Pathfinder 1e book beyond what the test characters need, and every other publisher: STC-46
-  (`../stc-46-intake.md` items 3 and 4). STC-45 runs the census that sizes them.
+- Every Paizo Pathfinder 1e book beyond what the test characters need, and every other publisher: STC-47
+  (`../stc-47-intake.md` items 1 and 2; `decisions.md §11d`). STC-45 runs the census that sizes them.
 - Tree views, the Stacks and Cost columns, and layout polish: parked by the operator until the hands-on round
   (`forward-scope-register.md §4`).
 - Starfinder and Cyberpunk RED features beyond the choice gaps of item 2c.

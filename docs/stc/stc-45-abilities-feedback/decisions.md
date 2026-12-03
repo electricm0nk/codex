@@ -153,7 +153,7 @@ Not in the list: the bug report form in `App.tsx` (D-8). The printed sheet rende
 - The Weapons tab and the printed sheet show the total to-hit, each iterative attack and the range bands (E3).
 - The split (operator, "1"): STC-45 brings in Adventurer's Armory 2, Melee Tactics Toolbox and any book a test
   character needs, and runs the censuses. Every other Paizo Pathfinder 1e book and every other publisher is
-  STC-46 (`../stc-46-intake.md` items 3 and 4). Pathfinder 1e only.
+  STC-47 (`../stc-47-intake.md` items 1 and 2; retargeted from STC-46 by §11d). Pathfinder 1e only.
 
 ## §11a — Spells: two kinds of caster (OPERATOR, 2026-12-03)
 
@@ -193,6 +193,17 @@ Cards: E2.6 (the cap and the add), E8.1 – E8.6.
 - **Cost accepted:** E3's weapon fixes start before E1's test characters exist, so those cards prove themselves
   with their own tests first and meet the comparison later, in E4.13.
 - The 7-day rule and the 1.5 rule stay.
+
+## §11d — The Pathfinder books go to STC-47; STC-46 is Solaris Arcanum only (OPERATOR, 2026-12-03, relayed)
+
+> "I want to bump all pathfinder related content to STC-47. STC-46 should be pure Solaris Arcanum."
+
+The operator said this in session codex-a5, which relayed it to the lead; the lead did not hear it directly.
+Every Pathfinder pointer of this package that named STC-46 now names STC-47: the other Paizo Pathfinder 1e
+books and the other publishers (`../stc-47-intake.md` items 1 and 2, moved from `../stc-46-intake.md` items 3
+and 4). The legacy wire values stay in `../stc-46-intake.md` items 1 and 2 until the operator says otherwise.
+Nothing in this package's Definition of Done changes: only the name of the package that takes the planned
+deferrals P-3 and P-4. An earlier quote that says "stc-46" is kept as the operator said it.
 
 ## §11c — Fable for the lead, the merge checks and the hard cards (OPERATOR, 2026-12-03: "let's go with 2")
 
