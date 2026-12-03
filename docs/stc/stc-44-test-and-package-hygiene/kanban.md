@@ -62,7 +62,7 @@ work. **Cargo:** `no`, `1` (one slot), or `all` (all three slots: a timing run o
 | E4.4a | Code comments name the moved folders (discovered by E4.4) | sonnet | complete | E4.4 | guard | all | — | B | `artifacts/epic_4/E4.4a_cycle_receipt.md` (comment-path lines 326 → 0; guard 0; root 6883, desktop 1522, frontend 230 files green) |
 | E4.5 | Fix the rule source | sonnet | complete | E4.4 | guard | no | — | B | `artifacts/epic_4/E4.5_cycle_receipt.md` (acceptance grep 7 → 0; stale local skill replaced by pointer to global chassis and overlay) |
 | E4.MC | Epic 4 merge check | opus | complete | E4.5, E4.4a | guard | all | — | B | `artifacts/epic_4/E4.MC_cycle_receipt.md` (guard 0, folders 0, links 0; root --workspace 8711, desktop 1522, frontend 230/230, verify --quick 39 passed; 0 FAILED lines; guard lane swept) |
-| E5.1 | Final acceptance, retrospective, sweep | opus | todo | E4.MC | main | all | — | B | |
+| E5.1 | Final acceptance, retrospective, sweep | opus | complete | E4.MC | main | all | — | B | `artifacts/epic_5/E5.1_cycle_receipt.md` |
 | E5.2 | Release notes, pointer, architecture docs | opus | todo | E5.1 | main | no | — | B | |
 | E5.3 | Graphify, PR, merge, watch the publish | sonnet | todo | E5.2 | main | no | — | B | |
 

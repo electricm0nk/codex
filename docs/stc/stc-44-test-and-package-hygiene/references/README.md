@@ -14,4 +14,4 @@
 | `../../../../scripts/verify.sh` | the single verification command; four new stages land in it |
 | `../../../../.cargo/config.toml` | why `jobs = 6` (the Proxmox page-cache stop); not changed by this package |
 | global skills `stc-bundle-authoring` (chassis) + `stc-codex-overlay` | the STC standard this package follows; the repo-local `.claude/skills/stc-authoring` still says `docs/release/S[D]-NN` (E4.5) |
-| the retrospective for this package | written by E5.1 at `docs/retro/test-and-package-hygiene-retrospective.md` and cited here in the same commit |
+| [`../../../retro/test-and-package-hygiene-retrospective.md`](../../../retro/test-and-package-hygiene-retrospective.md) | this package's retrospective (E5.1, 2026-12-03): raw tally, the before/after timing table with every command, the figures DEF-1 to DEF-3 wait for, changes for the next bundle |
