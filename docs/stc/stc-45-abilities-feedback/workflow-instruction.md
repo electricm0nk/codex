@@ -169,9 +169,13 @@ that the kanban row holds a real SHA that is an ancestor of `origin/tranche-45`,
 command and its scope, and that `artifacts/<epic>/<card-id>/files_you_own.txt` exists and was written before the
 card's first commit.
 
-**The script reads the board at every step** (E0.3; STC-44 retrospective §6 item 4). Until E0.3 lands, the lead
-regenerates the script before every run and checks its card count against the board:
-`awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'`.
+**The script reads the board at every step** (E0.3; STC-44 retrospective §6 item 4). Before each dispatch wave
+(the start, and each time a running card returns) one `sonnet` agent runs `gen_workflow.py --board-json --ref
+origin/tranche-45` and returns the board's rows as JSON; the script checks them (schema, ids, tier, lane, cargo,
+dependencies) and dispatches from that answer, not from a list written at generation time. Only the card sections
+are written in at generation; a row added later (or a section edited later) tells its agent to read its section
+itself. Proof: `node artifacts/cycle_0/dry_run.mjs` (from the repo root) adds a row after generation and dispatches
+it in a dry run (`args.dryRun`). The lead still regenerates the script before every run (REDs, shards, sections).
 
 ### 2.3 Retrospective event logging
 
@@ -182,10 +186,11 @@ regenerates the script before every run and checks its card count against the bo
 
 Load the `workflow-authoring` skill first. Plain JavaScript. A script has no file access, so the card table (id,
 lane, deps, tier, cargo, gate, run, phase) is written into the script from `kanban.md` by a generator the lead
-keeps at `artifacts/cycle_0/gen_workflow.py`, and every agent re-checks its dependencies in `kanban.md`.
+keeps at `artifacts/cycle_0/gen_workflow.py` (since E0.3 the rows are read from the board at run time, §2.2),
+and every agent re-checks its dependencies in `kanban.md`.
 
 1. `export const meta = { name: 'abilities-feedback', description, phases }`, one phase per §3 row.
-2. Each card awaits its dependencies' promises, then the cargo semaphore (1 or all 3 slots), then the `gate`
+2. Each card is dispatched once the board shows every dependency `complete` (or it returned complete in this run), then takes the cargo semaphore (1 or all 3 slots), then the `gate`
    token. Lanes are serial chains; lanes run concurrently. No `isolation: 'worktree'` (SD-43 run 1: the sandbox
    refuses git on a named lane tree); the lane tree of the prefix is the isolation.
 3. **Every `agent()` sets `model`** from the Tier column, on the same line as `agent(`. Check:
@@ -388,7 +393,7 @@ C0 runs the gate and pastes the full output in its receipt.
 | Rule | Statement | Checked by |
 |---|---|---|
 | Merge checks are on the top tier | every `*.MC` row's Tier is `fable` | `awk -F'\|' '$2 ~ /MC/ && $4 !~ /fable/' kanban.md` prints nothing |
-| The script reads the board | dispatch only when every `Depends on` is `complete` | the prefix; the script's dependency promises |
+| The script reads the board | dispatch only when every `Depends on` is `complete` | the prefix; the script's board read before each wave (E0.3) |
 | Never resume a parallel script | new run with `START=<card>` | `progress.md ## Run handle` |
 | Zero tests is a fail | receipts quote the `N passed` line | MC review |
 | RED before dispatch | exit 0 refuses dispatch | `progress.md ## Dispatch log` holds one RED per dispatched card |

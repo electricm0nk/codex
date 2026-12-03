@@ -137,3 +137,4 @@ Each is a cheap check of the pre-change tree, not the card's full acceptance com
 | E0.1 | 2026-12-03 | complete | (this commit) | `artifacts/epic_0/E0.1_cycle_receipt.md` |
 | E0.2 | 2026-12-03 | complete | (this commit) | `artifacts/epic_0/E0.2_cycle_receipt.md` |
 | E0.5 | 2026-12-03 | complete | `7c190587e6` | `artifacts/epic_0/E0.5_cycle_receipt.md` |
+| E0.3 | 2026-12-03 | complete | (this commit) | `artifacts/epic_0/E0.3_cycle_receipt.md` |

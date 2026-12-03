@@ -7,10 +7,17 @@ The lead's REDs (reds.json, from run_reds.py) and the named shard file are writt
 because a script cannot read a file.
 Self-check: every board row has an epic-breakdown section, a known tier, lane and cargo value,
 and the printed card count is the board's row count.
+
+The board, read at run time (E0.3): the script asks one agent, before each dispatch wave, to run
+    git show origin/tranche-45:<this file> | python3 -I - --board-json --ref origin/tranche-45
+and dispatches from the rows it prints. `--pkg DIR` reads kanban.md and epic-breakdown.md from DIR instead
+(the dry run, dry_run.mjs). The same row checks as generation apply; a bad board exits non-zero.
 """
+import hashlib
 import json
 import pathlib
 import re
+import subprocess
 import sys
 
 PKG = pathlib.Path("docs/stc/stc-45-abilities-feedback")
@@ -35,9 +42,23 @@ TOKENS = {"gate", "hub", "sheet"}
 DATA_CARDS = {"E2.1", "E3.6", "E4.1", "E4.7", "E4.11", "E8.3", "E8.5"}
 
 
+def read_pkg(name):
+    """A package file from the tree, from `--pkg DIR`, or from a git ref given by `--ref REF`."""
+    if "--ref" in sys.argv:
+        ref = sys.argv[sys.argv.index("--ref") + 1]
+        return subprocess.run(["git", "show", f"{ref}:{PKG / name}"], check=True, capture_output=True, text=True).stdout
+    if "--pkg" in sys.argv:
+        return (pathlib.Path(sys.argv[sys.argv.index("--pkg") + 1]) / name).read_text()
+    return (PKG / name).read_text()
+
+
+def sha(text):
+    return hashlib.sha1(text.encode()).hexdigest()[:12]
+
+
 def cards():
     out = []
-    for line in (PKG / "kanban.md").read_text().splitlines():
+    for line in read_pkg("kanban.md").splitlines():
         if not re.match(r"\| (C|E)[0-9]", line):
             continue
         c = [x.strip() for x in line.split("|")]
@@ -57,7 +78,7 @@ def cards():
 
 
 def sections():
-    text = (PKG / "epic-breakdown.md").read_text()
+    text = read_pkg("epic-breakdown.md")
     sec = {}
     for p in re.split(r"^### ", text, flags=re.M)[1:]:
         cid = p.split(" ", 1)[0]
@@ -72,7 +93,7 @@ def instruction_blocks():
     return prefix, proc
 
 
-def main():
+def checked_board():
     cs = cards()
     sec = sections()
     ids = {c["id"] for c in cs}
@@ -83,7 +104,15 @@ def main():
     if unknown:
         sys.exit(f"dependencies that are not board rows: {unknown}")
     for c in cs:
-        c["section"] = sec[c["id"]]
+        c["section_sha"] = sha(sec[c["id"]])
+    return cs, sec
+
+
+def main():
+    cs, sec = checked_board()
+    if "--board-json" in sys.argv:
+        print(json.dumps({"rows": cs}, ensure_ascii=False))
+        return
     prefix, proc = instruction_blocks()
     receipt = (PKG / "receipts.md").read_text().split("## 2. Per-cycle receipt", 1)[1]
     if "<!-- end of schema -->" not in receipt:
@@ -97,12 +126,12 @@ def main():
     js = (tmpl.replace("/*PHASES*/", phases)
               .replace("/*REDS*/", json.dumps(reds, indent=1))
               .replace("/*SHARDS*/", json.dumps(shards, indent=1, ensure_ascii=False))
-              .replace("/*CARDS*/", json.dumps(cs, indent=1, ensure_ascii=False))
+              .replace("/*SECTIONS*/", json.dumps({c["id"]: {"sha": c["section_sha"], "text": sec[c["id"]]} for c in cs}, indent=1, ensure_ascii=False))
               .replace("/*PREFIX*/", json.dumps(prefix))
               .replace("/*PROCEDURE*/", json.dumps(proc))
               .replace("/*RECEIPT*/", json.dumps(receipt)))
     OUT.write_text(js)
-    print(f"wrote {OUT}: {len(cs)} cards, {len(reds)} REDs, {sum(len(v['items']) for v in shards.values())} shards")
+    print(f"wrote {OUT}: {len(cs)} cards (sections only; the rows are read from the board at run time), {len(reds)} REDs, {sum(len(v['items']) for v in shards.values())} shards")
 
 
 if __name__ == "__main__":

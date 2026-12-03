@@ -31,7 +31,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | C1 | Version 0.45.0, the release pointer, interim notes | sonnet | complete | C0 | main | no | — | A | `artifacts/cycle_0/C1_cycle_receipt.md` |
 | E0.1 | The wait helper | sonnet | complete | C0 | main | no | — | A | `artifacts/epic_0/E0.1_cycle_receipt.md` |
 | E0.2 | The busy mark in timing | sonnet | complete | E0.1 | main | no | — | A | `artifacts/epic_0/E0.2_cycle_receipt.md` |
-| E0.3 | The run script reads the board; closure list first; receipt scope | opus | todo | E0.2 | main | no | — | A | |
+| E0.3 | The run script reads the board; closure list first; receipt scope | opus | complete | E0.2 | main | no | — | A | `artifacts/epic_0/E0.3_cycle_receipt.md` |
 | E0.4 | The six stale baseline values | sonnet | todo | E0.3 | main | all | gate | A | |
 | E0.5 | The book census | opus | complete | C0 | import | no | — | A | `artifacts/epic_0/E0.5_cycle_receipt.md` / `7c190587e6` |
 | E0.6 | The class spell list census | opus | todo | C0 | engine | no | — | A | |

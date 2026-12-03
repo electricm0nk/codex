@@ -12,8 +12,12 @@ export const meta = {
 //         reds: { cardId: { cmd, exit, line } },   // the lead's RED; exit 0 refuses the dispatch. Default: reds.json, written in by the generator
 //         notes: { cardId: text },                 // the lead's correction for a card dispatched again
 //         shards: { cardId: { dir, tree, model, items: [{ label, slice }] } },  // default: the file named by `gen_workflow.py --shards`
-//         retries: number }                        // extra attempts for partial | declined (default 2)
-const CARDS = /*CARDS*/
+//         retries: number,                         // extra attempts for partial | declined (default 2)
+//         dryRun: boolean }                        // read the board and log each dispatch; call no work agent
+// The board is read at run time (E0.3): before each dispatch wave one sonnet agent returns kanban.md's rows from
+// origin/tranche-45 as JSON, and the wave is dispatched from that answer. Only the card sections are written in
+// at generation; a row added later, or a section edited later, tells its agent to read the section itself.
+const SECTIONS = /*SECTIONS*/
 const PREFIX = /*PREFIX*/
 const PROCEDURE = /*PROCEDURE*/
 const RECEIPT = /*RECEIPT*/
@@ -26,6 +30,7 @@ const SHARDS = A.shards || /*SHARDS*/
 const ONLY = A.only ? new Set(A.only) : null
 const RUN = A.runTag || 'r0'
 const RETRIES = A.retries === undefined ? 2 : A.retries
+const DRY = !!A.dryRun
 const PKG = 'docs/stc/stc-45-abilities-feedback'
 
 const RESULT = {
@@ -69,11 +74,17 @@ const redText = (c) => {
     : '(none recorded — run the acceptance command on the pre-change tree and quote its failing line)'
 }
 
+const sectionText = (c) => {
+  const s = SECTIONS[c.id]
+  if (s && s.sha === c.section_sha) return s.text
+  return `(${s ? 'Your section changed' : 'Your row was added to the board'} after this script was generated. Before anything else, read the section headed \`### ${c.id} \` in ${PKG}/epic-breakdown.md on origin/tranche-45; it is your card.)`
+}
+
 const workPrompt = (c, extra) => [
   bind(c),
   `YOUR CARD: ${c.id} — ${c.title}. Lane: ${c.lane}. Run tag: ${RUN}. Tokens you hold for this whole turn: ${c.tokens.length ? c.tokens.join(', ') : 'none'}${c.data ? '; you are the only writer in data/' : ''}. Cargo slots you hold: ${c.cargo === 'all' ? 'all 3' : c.cargo === '1' ? '1' : 'none (run no cargo command)'}.`,
   `YOUR KANBAN ROW (${PKG}/kanban.md):\n${c.row}`,
-  `YOUR CARD'S SECTION (epic-breakdown.md):\n${c.section}`,
+  `YOUR CARD'S SECTION (epic-breakdown.md):\n${sectionText(c)}`,
   `THE LEAD'S RED (pre-change tree; reproduce it before you change anything):\n${redText(c)}`,
   NOTES[c.id] ? `THE LEAD'S NOTE FOR THIS DISPATCH (it corrects the brief; it wins over the card text where they differ):\n${NOTES[c.id]}` : '',
   extra || '',
@@ -93,7 +104,7 @@ const shardPrompt = (c, S, i) => {
     `STC-45 card ${c.id} (${c.title}), shard ${i + 1} of ${S.items.length}: ${S.items[i].label}. You are a READ-ONLY scout. Run no cargo, no test, no git write. Edit no file in any git tree. Your only write is ${out} (mkdir -p ${S.dir} first).`,
     `Read the repo at ${S.tree} (do not change it). The PCGen oracle: only through eval "$(bash scripts/fetch-pcgen-oracle.sh --check --quiet)" run in ${S.tree}; it sets PCGEN_REPO_DIR and PCGEN_CORPUS_ROOT. Never write a literal oracle path into your file.`,
     `SAMPLES: files under $HOME/workspace/outbox/codex/samples are private. If your slice reads them, your file holds kinds and counts only: never a character name, a line of text, or a file name from there.`,
-    `THE CARD (its owner will do the card after the shards; you prepare one slice of its population):\n${c.section}`,
+    `THE CARD (its owner will do the card after the shards; you prepare one slice of its population):\n${sectionText(c)}`,
     `YOUR SLICE:\n${S.items[i].slice}`,
     `Write ${out}: (1) a tab-separated table of your slice's rows in the shape the card's output file needs, as far as your slice goes; (2) under it, each count with the exact command that made it and what it is a count of; (3) surprises: anything that makes the card's premise wrong; (4) what you did NOT look at. Count with awk or Python, never grep -o.`,
     `Return file (the path you wrote), rows (the table's row count), notes (at most 10 lines the card owner must know).`,
@@ -111,20 +122,67 @@ const runShards = async (c) => {
   return `SHARDS ALREADY RAN (${got.length} of ${S.items.length} returned). Read-only scouts each prepared one slice of your population; their files are ${S.dir}/shard-NN.md (${S.items.map((it, i) => `${pad(i + 1)} = ${it.label}`).join('; ')}). They are leads, NOT evidence: your script or test must produce every row and every count itself, and you name each place where a shard was wrong. A slice whose shard did not return is yours to do. Do not commit the shard files. Shard notes: ${got.map((o) => o.notes).filter(Boolean).join(' | ').slice(0, 6000)}`
 }
 
-const byId = {}
-CARDS.forEach((c) => { byId[c.id] = c })
-const settled = {}
-const resolvers = {}
-CARDS.forEach((c) => { settled[c.id] = new Promise((r) => { resolvers[c.id] = r }) })
+// The board agent (E0.3). Its answer is checked here as well as by the schema; a bad answer stops the run.
+const TIERS = ['lead', 'fable', 'opus', 'sonnet']
+const LANES = ['main', 'tests', 'engine', 'gear', 'import', 'editor', 'systems', 'spells']
+const ROW = {
+  type: 'object',
+  properties: {
+    id: { type: 'string' }, title: { type: 'string' }, tier: { type: 'string', enum: TIERS }, status: { type: 'string' },
+    deps: { type: 'array', items: { type: 'string' } }, lane: { type: 'string', enum: LANES },
+    cargo: { type: 'string', enum: ['no', '1', 'all'] }, tokens: { type: 'array', items: { type: 'string', enum: ['gate', 'hub', 'sheet'] } },
+    data: { type: 'boolean' }, run: { type: 'string' }, phase: { type: 'string' }, row: { type: 'string' }, section_sha: { type: 'string' },
+  },
+  required: ['id', 'title', 'tier', 'status', 'deps', 'lane', 'cargo', 'tokens', 'data', 'phase', 'row', 'section_sha'],
+}
+const BOARD = { type: 'object', properties: { rows: { type: 'array', items: ROW } }, required: ['rows'] }
+const boardPrompt = (wave) => [
+  `STC-45 run ${RUN}, dispatch wave ${wave}: read the board. You are READ-ONLY: no edit, no commit, no cargo. Run exactly:`,
+  `cd /home/ubuntu/workspace/repos/codex && git fetch origin tranche-45 && git show origin/tranche-45:${PKG}/artifacts/cycle_0/gen_workflow.py | python3 -I - --board-json --ref origin/tranche-45`,
+  `It prints one JSON object {"rows": [...]}. Return that object exactly as printed: every row, every field, no row added, dropped, merged or reordered, no value changed. If the command exits non-zero, return {"rows": []} and nothing else.`,
+].join('\n\n')
+const checkBoard = (b) => {
+  const rows = b && Array.isArray(b.rows) ? b.rows : []
+  if (!rows.length) return 'the board agent returned no rows'
+  const ids = new Set(rows.map((r) => r.id))
+  if (ids.size !== rows.length) return 'a card id appears twice'
+  for (const r of rows) {
+    // The fields must agree with the raw row they were parsed from (a transcription slip is caught here).
+    const cell = r.row.split('|').map((x) => x.trim())
+    const deps = cell[5] === '—' ? [] : cell[5].split(',').map((x) => x.trim())
+    if (!/^(C|E)[0-9]/.test(r.id) || cell[1] !== r.id || cell[3] !== r.tier || cell[4] !== r.status || cell[6] !== r.lane ||
+        cell[7] !== r.cargo || deps.join(',') !== r.deps.join(',')) return `row ${r.id}: its fields do not match its row`
+    if (!TIERS.includes(r.tier) || !LANES.includes(r.lane) || !['no', '1', 'all'].includes(r.cargo)) return `row ${r.id}: tier/lane/cargo ${r.tier}/${r.lane}/${r.cargo}`
+    const unknown = r.deps.filter((d) => !ids.has(d))
+    if (unknown.length) return `row ${r.id}: dependencies that are not board rows: ${unknown.join(', ')}`
+  }
+  return ''
+}
+const readBoard = async (wave) => {
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    const b = await agent(boardPrompt(wave), { model: 'sonnet', label: `board read, wave ${wave}`, phase: 'C — package and chores', schema: BOARD })
+    const bad = checkBoard(b)
+    if (!bad) return b.rows
+    log(`board read, wave ${wave}, attempt ${attempt}: ${bad}`)
+  }
+  return null
+}
+
+// Why a board row is not dispatched now ('' = dispatch it). `done` counts the board's status and this run's results.
+const holdReason = (c, done) => {
+  if (done(c.id)) return 'complete'
+  if (c.tier === 'lead') return 'lead card: done by the lead, not dispatched'
+  if (ONLY && !ONLY.has(c.id)) return 'not in this run'
+  if (REDS[c.id] && REDS[c.id].exit === 0) return 'refused: the recorded RED exited 0 (the lead checks whether the premise is already true)'
+  const short = c.deps.filter((d) => !done(d))
+  return short.length ? `waits on ${short.join(', ')}` : ''
+}
 
 const runCard = async (c) => {
-  if (DONE.has(c.id) || c.status === 'complete') return { id: c.id, status: 'complete', summary: 'already complete' }
-  if (c.tier === 'lead') return { id: c.id, status: 'not-dispatched', summary: 'lead card: done by the lead, not dispatched' }
-  if (ONLY && !ONLY.has(c.id)) return { id: c.id, status: 'not-in-run', summary: 'not in this run' }
-  if (REDS[c.id] && REDS[c.id].exit === 0) return { id: c.id, status: 'not-dispatched', summary: 'refused: the recorded RED exited 0 (the lead checks whether the premise is already true)' }
-  const deps = await Promise.all(c.deps.map((d) => settled[d]))
-  const short = deps.filter((r) => r.status !== 'complete')
-  if (short.length) return { id: c.id, status: 'not-dispatched', summary: `waits on ${short.map((r) => r.id).join(', ')}` }
+  if (DRY) {
+    log(`DRY dispatch ${c.id} (${c.tier}, lane ${c.lane}, deps ${c.deps.join(', ') || 'none'}; section ${SECTIONS[c.id] ? (SECTIONS[c.id].sha === c.section_sha ? 'written in' : 'changed: the agent reads it') : 'added after generation: the agent reads it'}; prompt ${workPrompt(c, '').length} chars)`)
+    return { id: c.id, status: 'complete', summary: 'dry run' }
+  }
   // Shards read only: they run before the card takes its lane, so the lane's earlier card is not held up.
   const shardNote = await runShards(c)
   const releases = []
@@ -151,16 +209,45 @@ const runCard = async (c) => {
   }
 }
 
-const results = await parallel(CARDS.map((c) => () =>
-  runCard(c).catch((e) => ({ id: c.id, status: 'partial', summary: `script error: ${e && e.message}` }))
-    .then((r) => { resolvers[c.id](r); return r })))
+// Waves: read the board, dispatch every row that is ready, and read the board again as soon as ANY running card
+// returns (not when the whole wave has returned: a barrier would hold a lane's next card behind a slow card of
+// another lane). A card is dispatched at most once per run (its retries are inside runCard); a card that did not
+// return complete holds its dependants back for the rest of the run (§2.4 item 5).
+const all = []
+const attempted = new Set()
+const doneInRun = new Set()
+const running = new Map()
+let board = []
+let stop = ''
+for (let wave = 1; ; wave++) {
+  const rows = await readBoard(wave)
+  if (!rows) { stop = `wave ${wave}: the board could not be read; nothing more is dispatched (running cards are awaited)`; log(stop); break }
+  board = rows
+  const status = {}
+  rows.forEach((r) => { status[r.id] = r.status })
+  const done = (id) => DONE.has(id) || doneInRun.has(id) || status[id] === 'complete'
+  const ready = rows.filter((c) => !attempted.has(c.id) && !holdReason(c, done))
+  log(`wave ${wave}: the board has ${rows.length} rows; dispatching ${ready.length}: ${ready.map((c) => c.id).join(', ') || 'none'}; running ${running.size}`)
+  ready.forEach((c) => {
+    attempted.add(c.id)
+    running.set(c.id, runCard(c).catch((e) => ({ id: c.id, status: 'partial', summary: `script error: ${e && e.message}` })))
+  })
+  if (!running.size) break
+  const r = await Promise.race(running.values())
+  running.delete(r.id)
+  all.push(r)
+  if (r.status === 'complete') doneInRun.add(r.id)
+}
+for (const r of await Promise.all(running.values())) { all.push(r); if (r.status === 'complete') doneInRun.add(r.id) }
 
-const all = results.filter(Boolean)
+const finalDone = (id) => DONE.has(id) || doneInRun.has(id) || board.some((r) => r.id === id && r.status === 'complete')
 return {
   runTag: RUN,
-  cards: CARDS.length,
-  complete: all.filter((r) => r.status === 'complete' && r.summary !== 'already complete').map((r) => r.id),
+  dryRun: DRY,
+  cards: board.length,
+  boardStop: stop,
+  complete: all.filter((r) => r.status === 'complete').map((r) => r.id),
   stopped: all.filter((r) => ['partial', 'blocked-escalated', 'declined'].includes(r.status)),
-  notDispatched: all.filter((r) => r.status === 'not-dispatched').map((r) => `${r.id}: ${r.summary}`),
-  detail: all.filter((r) => !['not-dispatched', 'not-in-run'].includes(r.status) && r.summary !== 'already complete'),
+  notDispatched: board.filter((c) => !attempted.has(c.id) && !finalDone(c.id) && !(ONLY && !ONLY.has(c.id))).map((c) => `${c.id}: ${holdReason(c, finalDone) || 'not reached'}`),
+  detail: all,
 }

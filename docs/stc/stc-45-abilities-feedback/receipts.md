@@ -36,14 +36,14 @@ Each block is appended **under the heading `## 3. Appended blocks`**, never insi
 - **Acceptance criterion (verbatim from epic-breakdown.md):** <text>
 - **RED (pre-change command, exit code, failing line quoted; equals the lead's dispatch-log RED):** <text>
 - **GREEN (same command, output, `N passed` line):** <text>
-- **Figures:** <value> — <text: predicate and denominator> — <command> — <scope: `--workspace`, a crate, or a path> (a second implementation when it moves a baseline)
+- **Figures:** <value> — <text: predicate and denominator> — <the exact command> — <scope: `--workspace` or not; if not, the crate, package or path it ran on> (a second implementation when it moves a baseline)
 - **Row-count command output:** <the literal output of the count run on this card's own artifact>
 - **Timing (when the card states one):** value / command / cold or warm / `busy` from the JSON
 - **Tests added, with their inventory rows:** <paths>
 - **Saved-shape check (a card that changes a saved file):** <the old-file test and its `N passed` line>
 - **Licence step (a card that writes `data/`):** <the 5th audit's two tails>
 - **Samples:** no sample file, name or text is in this receipt or the commit — <the check command>
-- **Build scope verified:** root | apps/desktop/src-tauri | frontend | scripts — with the log path and the SHA it ran at; every `test result: FAILED` attributed to its `Running` line by name
+- **Build scope verified:** root | apps/desktop/src-tauri | frontend | scripts — the exact command run in each, and its scope (`--workspace` or not; if not, the crate, package or path) — with the log path and the SHA it ran at; every `test result: FAILED` attributed to its `Running` line by name
 - **Identifier audit:** OK_NO_BUNDLE_TAGS | <list, each attributed to its commit>
 - **Wired-integration four-check audit:** OK_NO_TOKENS · OK_NO_NOOP_HANDLERS · OK_NO_MOCK_LEAKS · OK_NO_WOULD_STRINGS, or the hits; raw output pasted below
 - **Read (screen, print, census, data and import cards):** <what was run and read; the random-sample command>

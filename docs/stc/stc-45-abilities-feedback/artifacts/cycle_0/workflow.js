@@ -21,1490 +21,356 @@ export const meta = {
 //         reds: { cardId: { cmd, exit, line } },   // the lead's RED; exit 0 refuses the dispatch. Default: reds.json, written in by the generator
 //         notes: { cardId: text },                 // the lead's correction for a card dispatched again
 //         shards: { cardId: { dir, tree, model, items: [{ label, slice }] } },  // default: the file named by `gen_workflow.py --shards`
-//         retries: number }                        // extra attempts for partial | declined (default 2)
-const CARDS = [
- {
-  "id": "C0",
-  "title": "Launch: pre-launch list, placeholder gate, the run script",
-  "tier": "lead",
-  "status": "complete",
-  "deps": [],
-  "lane": "main",
-  "cargo": "no",
-  "tokens": [],
-  "data": false,
-  "run": "A",
-  "phase": "C — package and chores",
-  "row": "| C0 | Launch: pre-launch list, placeholder gate, the run script | lead | complete | — | main | no | — | A | `artifacts/cycle_0/C0_cycle_receipt.md` / `ae2e264204` |",
-  "section": "### C0 — launch (lead)\nRun `workflow-instruction.md §1` and paste each output. Run the placeholder gate (§9). Copy\n`../stc-44-test-and-package-hygiene/artifacts/cycle_0/gen_workflow.py` and `workflow.template.js` to\n`artifacts/cycle_0/`, set the package path, the nine phases and the three tokens, and generate `workflow.js`.\nRecord every `decisions.md §12` default the operator overruled.\n**Acceptance:** `python3 -I docs/stc/stc-45-abilities-feedback/artifacts/cycle_0/gen_workflow.py` prints\n`85 cards`; `awk '/agent\\(/ && !/model:/' docs/stc/stc-45-abilities-feedback/artifacts/cycle_0/workflow.js`\nprints nothing."
- },
- {
-  "id": "C1",
-  "title": "Version 0.45.0, the release pointer, interim notes",
-  "tier": "sonnet",
-  "status": "todo",
-  "deps": [
-   "C0"
-  ],
-  "lane": "main",
-  "cargo": "no",
-  "tokens": [],
-  "data": false,
-  "run": "A",
-  "phase": "C — package and chores",
-  "row": "| C1 | Version 0.45.0, the release pointer, interim notes | sonnet | todo | C0 | main | no | — | A | |",
-  "section": "### C1 — version and pointer (sonnet; no cargo)\nSet `0.45.0` in `apps/desktop/package.json`, `apps/desktop/src-tauri/tauri.conf.json`,\n`apps/desktop/src-tauri/Cargo.toml` and the lock files those change. Point `docs/stc/current-release.json` at this\npackage's `release-notes.md` (`\"tranche\": 45`). Replace `release-notes.md` with interim notes that hold the\nsentinel `STC-45 INTERIM NOTES`.\n**Acceptance:** `node -p \"require('./apps/desktop/package.json').version\"` → `0.45.0`;\n`python3 tools/release/resolve_release_notes.py --repo-root .` → this package's `release-notes.md`."
- },
- {
-  "id": "E0.1",
-  "title": "The wait helper",
-  "tier": "sonnet",
-  "status": "todo",
-  "deps": [
-   "C0"
-  ],
-  "lane": "main",
-  "cargo": "no",
-  "tokens": [],
-  "data": false,
-  "run": "A",
-  "phase": "E0 — instruments and censuses",
-  "row": "| E0.1 | The wait helper | sonnet | todo | C0 | main | no | — | A | |",
-  "section": "### E0.1 — the wait helper (sonnet; no cargo)\nNew `scripts/wait_for.py` and `scripts/tests/test_wait_for.py` (test first). It waits on one of: a pid, a file\nthat grows, a `gh` run id. It **refuses to start** when the watched thing does not exist. It **always** has a time\nlimit. At the limit it prints the state and exits 3. Add the test's inventory row.\n**Acceptance:** `python3 -m pytest scripts/tests/test_wait_for.py -q` passes; `python3 scripts/wait_for.py --pid 999999 --limit 5; echo $?` → non-zero at once, with \"does not exist\"."
- },
- {
-  "id": "E0.2",
-  "title": "The busy mark in timing",
-  "tier": "sonnet",
-  "status": "todo",
-  "deps": [
-   "E0.1"
-  ],
-  "lane": "main",
-  "cargo": "no",
-  "tokens": [],
-  "data": false,
-  "run": "A",
-  "phase": "E0 — instruments and censuses",
-  "row": "| E0.2 | The busy mark in timing | sonnet | todo | E0.1 | main | no | — | A | |",
-  "section": "### E0.2 — the busy mark in timing (sonnet; no cargo)\n`scripts/test_timing.py` samples `pgrep -x cargo` during the run (today only before, `:166`, `:219`) and writes\n`\"busy\": true` in the JSON when a sample is above 1. Test in `scripts/tests/test_test_timing.py`.\n**Acceptance:** the new test fails before the change and passes after; the JSON of a run on a quiet box holds `\"busy\": false`."
- },
- {
-  "id": "E0.3",
-  "title": "The run script reads the board; closure list first; receipt scope",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E0.2"
-  ],
-  "lane": "main",
-  "cargo": "no",
-  "tokens": [],
-  "data": false,
-  "run": "A",
-  "phase": "E0 — instruments and censuses",
-  "row": "| E0.3 | The run script reads the board; closure list first; receipt scope | opus | todo | E0.2 | main | no | — | A | |",
-  "section": "### E0.3 — the run script reads the board; the closure list runs first; the receipt names its scope (opus; no cargo)\nThree mechanisms from the STC-44 retrospective (§6 items 1, 4, 5):\n(a) `artifacts/cycle_0/workflow.template.js`: before each dispatch wave the script calls one `sonnet` agent that\nreturns the board's rows as JSON (schema-checked), and dispatches from that answer, not from a list written at\ngeneration time. (b) The dispatch prefix runs `python3 scripts/files_you_own.py <the card's symbols>` before the\nagent's first write and saves the output to `artifacts/<epic>/<card-id>/files_you_own.txt`; the card's\n`epic-breakdown.md` section names the symbols on a `Symbols:` line. (c) `receipts.md §2`: the `Figures` line and\nthe `Build scope verified` line each carry the command and its scope (`--workspace` or not).\n**Acceptance:** a board row added after generation is dispatched in a dry run (the receipt shows the dry-run log);\n`awk '/agent\\(/ && !/model:/' artifacts/cycle_0/workflow.js` prints nothing; `grep -c 'files_you_own.py' workflow-instruction.md` ≥ 2."
- },
- {
-  "id": "E0.4",
-  "title": "The six stale baseline values",
-  "tier": "sonnet",
-  "status": "todo",
-  "deps": [
-   "E0.3"
-  ],
-  "lane": "main",
-  "cargo": "all",
-  "tokens": [
-   "gate"
-  ],
-  "data": false,
-  "run": "A",
-  "phase": "E0 — instruments and censuses",
-  "row": "| E0.4 | The six stale baseline values | sonnet | todo | E0.3 | main | all | gate | A | |",
-  "section": "### E0.4 — the six stale baseline values (sonnet; cargo all; gate)\n`scripts/verify-baselines.env` holds six values that are behind the measured ones (STC-44 `artifacts/epic_5/E5.1_cycle_receipt.md`:\n`ROOT_LIB_TESTS`, `ROOT_FULL_TESTS`, `INGEST_FULL_TESTS`, `INGEST_TEST_BINARIES`, `DESKTOP_TESTS`,\n`FRONTEND_TEST_FILES`). Re-measure with `bash scripts/verify.sh --show-actuals`; write the measured values; a\nsecond count (awk over the test logs) agrees for each.\n**Acceptance:** `bash scripts/verify.sh --show-actuals` prints no line where the baseline differs from the actual for those six names."
- },
- {
-  "id": "E0.5",
-  "title": "The book census",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "C0"
-  ],
-  "lane": "import",
-  "cargo": "no",
-  "tokens": [],
-  "data": false,
-  "run": "A",
-  "phase": "E0 — instruments and censuses",
-  "row": "| E0.5 | The book census | opus | todo | C0 | import | no | — | A | |",
-  "section": "### E0.5 — the book census (opus; no cargo)\nNew `scripts/book_census.py` (+ test, on a fixture tree), based on `scripts/census_independent.py`, which today\nleaves out `paizo/player_companion` and adventure paths on purpose (`_exclusion_reason`, `:303-330`). It walks\nevery folder with a `.pcc` under `$PCGEN_CORPUS_ROOT/pathfinder/`, maps each to our folder through a **mapping\ntable** (`scripts/supersession_register_gate.py` `BOOK_DIRS`; not by name), and counts per kind (equipment,\nfeats, spells, classes, races, class features) the rows PCGen has and the records we hold. Output:\n`artifacts/epic_0/book-census.tsv`, one row per PCGen book: publisher, line, folder, mapped folder or `none`,\nrows per kind, held per kind. It names the books that each committed test character needs (filled by E1.4).\n**Acceptance:** `python3 scripts/book_census.py --check` exits 0; the row count equals\n`find \"$PCGEN_CORPUS_ROOT/pathfinder\" -name '*.pcc' | awk 'END{print NR}'` or the difference is named; our 37\nbook folders each map to exactly one row."
- },
- {
-  "id": "E0.6",
-  "title": "The class spell list census",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "C0"
-  ],
-  "lane": "engine",
-  "cargo": "no",
-  "tokens": [],
-  "data": false,
-  "run": "A",
-  "phase": "E0 — instruments and censuses",
-  "row": "| E0.6 | The class spell list census | opus | todo | C0 | engine | no | — | A | |",
-  "section": "### E0.6 — the class spell list census (opus; no cargo)\nFor every spellcasting class in our data, list the spells PCGen gives the class (from the pinned data's spell\n`CLASSES:` lines, every book) and the spells our engine accepts for it (the 12 `*_SPELL_LIST` tables,\n`class_spell_levels::class_spell_level`, and each class's `unmet_*_known_spell_conditions` rule). Output:\n`artifacts/epic_0/class-spell-lists.tsv`, one row per (class, spell): PCGen level, our level or `absent`, the\nbook. The per-book `SPELL_LIST.json` rows carry no class, so they cannot answer this; the census says which\nsource can.\n**Acceptance:** the six Olaf spells (Allegro, Blistering Invective, Chord of Shards, Compel Hostility, Masterwork\nTransformation, Tap Inner Beauty) are rows with a Bard level from PCGen and `absent` on our side; the file has a\ncount line per class with its command."
- },
- {
-  "id": "E0.7",
-  "title": "The multiclass member census",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E0.6"
-  ],
-  "lane": "engine",
-  "cargo": "1",
-  "tokens": [],
-  "data": false,
-  "run": "A",
-  "phase": "E0 — instruments and censuses",
-  "row": "| E0.7 | The multiclass member census | opus | todo | E0.6 | engine | 1 | — | A | |",
-  "section": "### E0.7 — the multiclass member census (opus; cargo 1)\nA slow-tier test that asks `multiclass_fold::multiclass_mix_rejections` about every class we hold, at each level\n1 to 20, as one member of a two-class mix, and prints each rejection with its reason\n(`MULTICLASS_CLASS_UNSUPPORTED`, `SAVE_SHAPE_UNKNOWN`, `SAVE_SHAPE_DEGRADED`, `SAVE_SHAPE_UNRECOGNIZED`,\n`PRESTIGE_REQUIRES_BASE_CLASS_LEVELS`). Output: `artifacts/epic_0/multiclass-members.tsv`.\n**Acceptance:** the test runs and prints a count per reason; Skald and Shifter rows are present; the total number\nof (class, level) pairs is printed with the count of classes it used.\nSymbols: `multiclass_mix_rejections`, `is_supported_multiclass_mix`."
- },
- {
-  "id": "E0.8",
-  "title": "The `.pcg` line census",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E0.5"
-  ],
-  "lane": "import",
-  "cargo": "no",
-  "tokens": [],
-  "data": false,
-  "run": "A",
-  "phase": "E0 — instruments and censuses",
-  "row": "| E0.8 | The `.pcg` line census | opus | todo | E0.5 | import | no | — | A | |",
-  "section": "### E0.8 — the `.pcg` line census (opus; no cargo)\nFor every line kind in PCGen's own test characters and in the local samples (read through `CODEX_SAMPLE_DIR`,\nnever copied), list where `crates/codex-ingest/src/pcg_import/map.rs` `MAPPING` sends it and which app field\nholds that kind of thing. Output: `artifacts/epic_0/pcg-line-routing.tsv`: line kind, count, today's target, the\nright target, verdict (`right`, `custom-wrong`, `dropped`, `custom-right`).\n**Acceptance:** `LANGUAGE`, `CHARACTERBIO`, `DESC`, `NOTE` are rows with verdict `custom-wrong`; the receipt\nstates the file count it read and that no sample content is in the output (kinds and counts only)."
- },
- {
-  "id": "E0.9",
-  "title": "The equipment name census",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E0.8"
-  ],
-  "lane": "import",
-  "cargo": "no",
-  "tokens": [],
-  "data": false,
-  "run": "A",
-  "phase": "E0 — instruments and censuses",
-  "row": "| E0.9 | The equipment name census | opus | todo | E0.8 | import | no | — | A | |",
-  "section": "### E0.9 — the equipment name census (opus; no cargo)\nTwo lists over every equipment row the catalog serves (`equipment_resolver::equipment_catalog_rows`):\n(a) rows whose `name` is not the PCGen name of the same key (the \"Potion\" and \"Light Wooden Shield (Base)\" kind);\n(b) for every equipment line in the `.pcg` files of E0.8, whether `catalog.rs` `equipment_key` matches it, and if\nnot, whether the item is in the pinned PCGen data and in which book. Output:\n`artifacts/epic_0/equipment-names.tsv` and `equipment-unmatched.tsv`.\n**Acceptance:** `Potion of Cure Light Wounds` and `Darkwood Buckler` are rows of list (a); `Spider-silk Bodysuit`,\n`Estoc` and the Mulberry Pentacle ioun stone are rows of list (b) with their book; each list has a count line."
- },
- {
-  "id": "E0.10",
-  "title": "Re-run the class-feature census; the table of counted things",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E0.7"
-  ],
-  "lane": "engine",
-  "cargo": "1",
-  "tokens": [],
-  "data": false,
-  "run": "A",
-  "phase": "E0 — instruments and censuses",
-  "row": "| E0.10 | Re-run the class-feature census; the table of counted things | opus | todo | E0.7 | engine | 1 | — | A | |",
-  "section": "### E0.10 — re-run the class-feature census; the table of counted things (opus; cargo 1)\nRun the census and commit its output as `artifacts/epic_0/class-feature-census.txt`. Correct\n`content-unit-inventory.md` where a baseline moved, with a `scripts/retro.py correction` per moved figure.\n**Acceptance:** `cargo test --locked -j 8 --lib ability_budget_class_features_census_every_class_granted_choice_site -- --ignored --nocapture`\nquotes `1 passed`; the unreachable rows are counted by cause with `awk`, and the counts are in\n`content-unit-inventory.md §1`."
- },
- {
-  "id": "E0.P",
-  "title": "The run plan",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E0.4",
-   "E0.9",
-   "E0.10"
-  ],
-  "lane": "main",
-  "cargo": "no",
-  "tokens": [],
-  "data": false,
-  "run": "A",
-  "phase": "E0 — instruments and censuses",
-  "row": "| E0.P | The run plan | opus | todo | E0.4, E0.9, E0.10 | main | no | — | A | |",
-  "section": "### E0.P — the run plan (opus; no cargo)\nWrite `artifacts/epic_0/run-plan.md`: for each of runs A to D, the cards, the measured cost of one unit (one\nPCGen export, one import comparison, one book, one full suite), and the projected length. A projection past\n7 days stops the launch of that run (`workflow-instruction.md §12.2`).\n**Acceptance:** every figure in the plan has its command; the four projections are present."
- },
- {
-  "id": "E0.MC",
-  "title": "Merge check for Epic 0",
-  "tier": "fable",
-  "status": "todo",
-  "deps": [
-   "E0.P"
-  ],
-  "lane": "main",
-  "cargo": "all",
-  "tokens": [],
-  "data": false,
-  "run": "A",
-  "phase": "E0 — instruments and censuses",
-  "row": "| E0.MC | Merge check for Epic 0 | fable | todo | E0.P | main | all | — | A | |",
-  "section": "### E0.MC — merge check for Epic 0 (fable; cargo all)\n`workflow-instruction.md §10`. Re-run each census `--check`. DoD row 15: the seven process changes each exist with a test or a schema field.\n**Acceptance:** G-E0 in `acceptance-and-verification.md`."
- },
- {
-  "id": "E1.1",
-  "title": "PCGen exports every printed value; a PDF per character",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "C0"
-  ],
-  "lane": "tests",
-  "cargo": "no",
-  "tokens": [],
-  "data": false,
-  "run": "A",
-  "phase": "E1 — test set and comparison",
-  "row": "| E1.1 | PCGen exports every printed value; a PDF per character | opus | todo | C0 | tests | no | — | A | |",
-  "section": "### E1.1 — PCGen exports every printed value (opus; no cargo)\nExtend `scripts/oracle_harness/sheet-totals.txt.ftl` (weapon lines at `:86-93`; no range token today) and\n`pcg-gear.txt.ftl` so the export holds, for every weapon: name, each attack of the full attack, damage, critical\nrange and multiplier, range increment, and for firearms misfire and capacity; and every other value our printed\nsheet shows (AC with its parts, saves, skills, spells per day, DCs, speed, carried weight). Add a PDF: one run of\n`scripts/pcgen-run-character.sh` with PCGen's own PDF sheet per character, kept beside the text export.\n**Acceptance:** for PCGen's four Pathfinder test characters the export holds a `RANGE` line per ranged weapon and\none attack value per iterative attack; `file <character>.pdf` says PDF for each. The receipt lists every value\nthe printed sheet shows that PCGen cannot export, by name."
- },
- {
-  "id": "E1.2",
-  "title": "The comparison compares every value and only goes down",
-  "tier": "fable",
-  "status": "todo",
-  "deps": [
-   "E1.1"
-  ],
-  "lane": "tests",
-  "cargo": "1",
-  "tokens": [],
-  "data": false,
-  "run": "A",
-  "phase": "E1 — test set and comparison",
-  "row": "| E1.2 | The comparison compares every value and only goes down | fable | todo | E1.1 | tests | 1 | — | A | |",
-  "section": "### E1.2 — the comparison compares every value and only goes down (fable; cargo 1)\n`crates/codex-ingest/tests/pcg_import_parity.rs` and `apps/desktop/src-tauri/src/pcg_import_parity_desktop.rs`:\ncompare every exported value (today: first attack number only, `number()` `:77-89`; a weapon Codex lacks is\ndropped, desktop `:184`). A value Codex does not have is a difference, not a skip. The ledger keeps one allowed\nreason only: `ruled` (a rule difference the operator ruled on, with the ruling's section). `fixable` no longer\npasses. The test fails when the difference count is above the committed number in\n`tests/fixtures/pcg_characters/difference-count.txt`, and that number is never raised by a card.\n**Acceptance:** with the count file set to the measured number the two tests pass; with one extra injected\ndifference they fail and name it; `awk` over the ledger finds no `fixable` row.\nSymbols: `PF_DESKTOP_TOTALS`, `pcg_import_parity`."
- },
- {
-  "id": "E1.3",
-  "title": "The builds: one per class, real play, slots filled",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E1.2"
-  ],
-  "lane": "tests",
-  "cargo": "no",
-  "tokens": [],
-  "data": false,
-  "run": "A",
-  "phase": "E1 — test set and comparison",
-  "row": "| E1.3 | The builds: one per class, real play, slots filled | opus | todo | E1.2 | tests | no | — | A | |",
-  "section": "### E1.3 — the builds (opus; no cargo)\n`tests/fixtures/pcg_characters/builds.tsv`: one build per Pathfinder 1e class we hold (the class list from\n`data/sheet_rules/*/class/`), each from a build that people really play, with its source link; level from a\nseeded generator (`--seed` recorded; range 1 to 20); at least 6 multiclass builds, one of them Skald/Shifter; one\ndrow; containers in at least 3; every one of the 16 `BodySlot`s filled on every character at level 3 or above;\nmagic or special-material armour and weapons, not plain starting gear. No text is copied from a build page: the\nrow holds class, level, race, feats, gear names and the link.\n**Acceptance:** `python3 scripts/oracle_harness/check_builds.py` (*new*, with a test) exits 0: one row per class,\n≥ 6 multiclass, ≥ 1 drow, the slot rule, a link per row."
- },
- {
-  "id": "E1.4",
-  "title": "Make the characters in PCGen",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E1.3"
-  ],
-  "lane": "tests",
-  "cargo": "no",
-  "tokens": [],
-  "data": false,
-  "run": "A",
-  "phase": "E1 — test set and comparison",
-  "row": "| E1.4 | Make the characters in PCGen | opus | todo | E1.3 | tests | no | — | A | |",
-  "section": "### E1.4 — make the characters in PCGen (opus; no cargo)\nA generator in `scripts/oracle_harness/` (the pattern of `charbuild_remainder_generate.py` `write_pcg`) turns each\n`builds.tsv` row into a `.pcg`, loads it in the pinned PCGen, and commits the `.pcg`, its value export and its\nPDF under `tests/fixtures/pcg_characters/<slug>/`. A build PCGen refuses is fixed in the row, not left out.\nFill E0.5's \"books a test character needs\" column.\n**Acceptance:** `ls tests/fixtures/pcg_characters/*/*.pcg | awk 'END{print NR}'` equals the row count of\n`builds.tsv`; PCGen's export for each has no error line; the licence of every file is ours (made by our script)."
- },
- {
-  "id": "E1.5",
-  "title": "Drizzt Do'Urden in PCGen",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E1.4"
-  ],
-  "lane": "tests",
-  "cargo": "no",
-  "tokens": [],
-  "data": false,
-  "run": "A",
-  "phase": "E1 — test set and comparison",
-  "row": "| E1.5 | Drizzt Do'Urden in PCGen | opus | todo | E1.4 | tests | no | — | A | |",
-  "section": "### E1.5 — Drizzt Do'Urden in PCGen (opus; no cargo)\nBuild him from the 3rd edition printing, converted to Pathfinder 1e (`decisions.md §10`, D-7): class levels, the\ntwo scimitars, the armour, the figurine. Where Pathfinder has no such thing, the build row says so; E4.12 adds it\nthrough the Custom tab. Commit `tests/fixtures/pcg_characters/drizzt_dourden/` with the `.pcg`, the export, the\nPDF and `conversion-notes.md` (each choice, one line; no copied text).\n**Acceptance:** PCGen loads the file with no error line; `conversion-notes.md` has one line per choice."
- },
- {
-  "id": "E1.6",
-  "title": "The local samples check",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E1.5"
-  ],
-  "lane": "tests",
-  "cargo": "1",
-  "tokens": [],
-  "data": false,
-  "run": "A",
-  "phase": "E1 — test set and comparison",
-  "row": "| E1.6 | The local samples check | opus | todo | E1.5 | tests | 1 | — | A | |",
-  "section": "### E1.6 — the local samples check (opus; cargo 1)\nOne test per workspace that reads `CODEX_SAMPLE_DIR` (unset = skipped and **said so in the output**, never a\nsilent pass) and imports every `.pcg` under it, printing per file: saved or not, and each \"Import Errors\" line.\nA small `.pcg` we write ourselves, with the Skald/Shifter shape, is the committed fixture for the same path.\nNo sample file, name or content enters the repo or a receipt; receipts carry counts.\n**Acceptance:** with `CODEX_SAMPLE_DIR=$HOME/workspace/outbox/codex/samples` the test prints 38 file results;\nwithout it the output holds `skipped: CODEX_SAMPLE_DIR is not set`."
- },
- {
-  "id": "E1.7",
-  "title": "The baseline difference table",
-  "tier": "fable",
-  "status": "todo",
-  "deps": [
-   "E1.6",
-   "E0.9"
-  ],
-  "lane": "tests",
-  "cargo": "1",
-  "tokens": [],
-  "data": false,
-  "run": "A",
-  "phase": "E1 — test set and comparison",
-  "row": "| E1.7 | The baseline difference table | fable | todo | E1.6, E0.9 | tests | 1 | — | A | |",
-  "section": "### E1.7 — the baseline difference table (fable; cargo 1)\nRun E1.2's comparison over every committed character and write\n`artifacts/epic_1/difference-table.tsv`: character, value, PCGen, Codex, mechanism (one short name per cause).\nGroup by mechanism with counts. Each mechanism with no card becomes a card under E4.13 (added to the board in\nthis commit). Put each `codex-rule` row to the operator once, with the rule quoted, in `progress.md ## Operator\nquestions`; until a reply, the row counts as a difference.\n**Acceptance:** the table's row count equals the comparison's printed difference count; every row has a\nmechanism; every mechanism names a card id that is a row of `kanban.md`."
- },
- {
-  "id": "E1.MC",
-  "title": "Merge check for Epic 1; closes Run A",
-  "tier": "fable",
-  "status": "todo",
-  "deps": [
-   "E1.7",
-   "E0.MC"
-  ],
-  "lane": "tests",
-  "cargo": "all",
-  "tokens": [],
-  "data": false,
-  "run": "A",
-  "phase": "E1 — test set and comparison",
-  "row": "| E1.MC | Merge check for Epic 1; closes Run A | fable | todo | E1.7, E0.MC | tests | all | — | A | |",
-  "section": "### E1.MC — merge check for Epic 1; closes Run A (fable; cargo all)\n`workflow-instruction.md §10`, and the Run A report with the re-measured projections of runs B and C.\n**Acceptance:** G-E1."
- },
- {
-  "id": "E2.1",
-  "title": "A redacted identifier keeps a neutral name",
-  "tier": "fable",
-  "status": "todo",
-  "deps": [
-   "E0.10"
-  ],
-  "lane": "engine",
-  "cargo": "1",
-  "tokens": [],
-  "data": true,
-  "run": "B",
-  "phase": "E2 — counts, adds, picks",
-  "row": "| E2.1 | A redacted identifier keeps a neutral name | fable | todo | E0.10 | engine | 1 | — | B | |",
-  "section": "### E2.1 — a redacted identifier keeps a neutral name (fable; cargo 1)\nToday the whole token value becomes `[redacted PI]` (`enrich_class_raw_tokens.rs:86-96` `screen_field_value`;\n`cache_gen/enrich_raw_tokens_shared.rs:129`; `cache_gen/class_feature.rs:1138`, `:1180`;\n`pcgen_import/member_typing.rs:224`). Change the redaction so that only the Product Identity word is replaced by\nits neutral key (`codex_neutral_name::neutral_key`, the existing precedent), in the four value shapes the census\nnames: a `<Class>LVL` counter, a pool category name, a type tag, a record name. Edit the data in place by script\nfrom a map file; never regenerate the corpus (`decisions.md §13`).\n**Acceptance:** the PI guards still pass (`cargo run --locked -p codex-ingest --bin declared_pi_shipping_audit`;\n`bash scripts/verify.sh --only pi-sweep --only declared-pi-audit`); no blacklist term appears in a changed value\n(the 5th audit, `acceptance-and-verification.md` G-W5).\nSymbols: `screen_field_value`, `scrub_name_pi_tokens`, `redact_concatenated_blacklist_tokens`, `screen_member_tags`, `neutral_key`."
- },
- {
-  "id": "E2.2",
-  "title": "The converter and the readers accept the neutral name",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E2.1"
-  ],
-  "lane": "engine",
-  "cargo": "1",
-  "tokens": [],
-  "data": false,
-  "run": "B",
-  "phase": "E2 — counts, adds, picks",
-  "row": "| E2.2 | The converter and the readers accept the neutral name | opus | todo | E2.1 | engine | 1 | — | B | |",
-  "section": "### E2.2 — the converter and the readers accept the neutral name (opus; cargo 1)\n`sheet_rule/table.rs:349` and `convert.rs:1486`, `:1497` refuse a redacted token. With E2.1 the token is a\nneutral name: convert it. Update the readers: `class_feature_vars.rs:340`, `pool_pick.rs:160`, the census causes\n(`ability_budget.rs:2333`, `:2752`, `:2756`, `:2904`), `sheet_rule_convert_gate.rs:431`, `:487`, `:550`.\n**Acceptance:** the census prints 0 rows with cause `PI redaction:` (35 at baseline)."
- },
- {
-  "id": "E2.3",
-  "title": "The seven converter sites",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E2.2"
-  ],
-  "lane": "engine",
-  "cargo": "1",
-  "tokens": [],
-  "data": false,
-  "run": "B",
-  "phase": "E2 — counts, adds, picks",
-  "row": "| E2.3 | The seven converter sites | opus | todo | E2.2 | engine | 1 | — | B | |",
-  "section": "### E2.3 — the seven converter sites (opus; cargo 1)\nSix sites whose grantor is not converted, and the one chain that reaches no class (\"Haunted Implement ~ Trickster\nSpirit\"). Each is converted, or shown with its source line to be unreachable in PCGen too, in which case it\nleaves the census population with that proof in the fixture.\n**Acceptance:** the census prints 0 rows with cause `converter:`."
- },
- {
-  "id": "E2.4",
-  "title": "The six engine-gate sites",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E2.3"
-  ],
-  "lane": "engine",
-  "cargo": "1",
-  "tokens": [],
-  "data": false,
-  "run": "B",
-  "phase": "E2 — counts, adds, picks",
-  "row": "| E2.4 | The six engine-gate sites | opus | todo | E2.3 | engine | 1 | — | B | |",
-  "section": "### E2.4 — the six engine-gate sites (opus; cargo 1)\nEach gate that no character can meet is fixed in the engine (the variable is declared and contributed), named by\n`converted_gate_cause` (`ability_budget.rs:2303`).\n**Acceptance:** the census prints 0 `unreachable` rows; `UNREACHABLE_CARDS` (`:2596-2600`) is removed with its\ndoc comment (`:2297-2302`)."
- },
- {
-  "id": "E2.5",
-  "title": "Custom tab adds for feats and ability pools",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E2.4"
-  ],
-  "lane": "engine",
-  "cargo": "1",
-  "tokens": [
-   "hub"
-  ],
-  "data": false,
-  "run": "B",
-  "phase": "E2 — counts, adds, picks",
-  "row": "| E2.5 | Custom tab adds for feats and ability pools | opus | todo | E2.4 | engine | 1 | hub | B | |",
-  "section": "### E2.5 — Custom tab adds for feats and ability pools (opus; cargo 1; hub)\nNew grant targets in `validate_custom` (`character_custom.rs:293-327`) and `GRANT_TARGETS` (`customModel.ts:159-163`):\na feat (`feat_budget`), and an ability pool pick by sub-tab. Many rows are allowed; each has an amount and a\nnote. The amount feeds `feat_budget_for` (`character_hub.rs:951`; callers `:5357`, `:1020`, `:2108`;\n`character_ledger.rs:373`, `:764`) and `budget_at_root` (`abilities.rs:151`) and `ability_budget_now`\n(`character_hub.rs:1035`), the way `imported_favored_bonuses` (`abilities.rs:143-147`) already feeds a grant\ninto a budget.\n**Acceptance:** a test adds one feat past the budget and is refused; adds a `+1 feat` grant; the same add is\nadmitted with no override flag; removing the grant shows the character one over its maximum.\nSymbols: `validate_custom`, `feat_budget_for`, `budget_at_root`, `GRANT_TARGETS`."
- },
- {
-  "id": "E2.6",
-  "title": "Spells and skill points are policed in the backend",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E2.5"
-  ],
-  "lane": "engine",
-  "cargo": "1",
-  "tokens": [
-   "hub"
-  ],
-  "data": false,
-  "run": "B",
-  "phase": "E2 — counts, adds, picks",
-  "row": "| E2.6 | Spells and skill points are policed in the backend | opus | todo | E2.5 | engine | 1 | hub | B | |",
-  "section": "### E2.6 — spells and skill points are policed in the backend (opus; cargo 1; hub)\n(a) Spells: for a caster who **knows** spells (the Sorcerer kind), a spell above the known count at its level is\nrefused. A **spellbook has two ways in** (`decisions.md §11a`). \"Add to spellbook\" is refused above the class's\nper-level number (`book_limit`, `character_ledger.rs:297`; no refusal today) and for a spell level the\ncharacter cannot cast now. \"Copy from a spellbook\" is never refused for count or level; the spell must be on\nthe class list. Each saved spell records its way in, and a file saved before this card reads as \"add\". The `spellsOutsideClassList` switch no longer admits a spell above the known count\n(`pf1_adapter.rs:1508-1510`). A Custom add `+N spells known at level L` raises the count. (b) Skill points: the `skill_points` grant is applied in the\nbackend, not only in `customModel.ts:286`, `:304`; a save with more ranks than the total is refused.\n**Acceptance:** tests for each class from `grep -rn \"unmet_.*_known_spell_conditions\\b\" src/rules_core/pilot_compute | grep \"fn \"`\none over is refused; with the add it is admitted; with only `spellsOutsideClassList` on it is still refused.\nWizard tests: \"add\" one above the per-level number is refused; \"add\" a spell level not yet castable is\nrefused; \"copy\" admits both, and 50 spells of one level; a character saved before this card loads."
- },
- {
-  "id": "E2.7",
-  "title": "The note prints on the math sheet",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E2.6"
-  ],
-  "lane": "engine",
-  "cargo": "1",
-  "tokens": [],
-  "data": false,
-  "run": "B",
-  "phase": "E2 — counts, adds, picks",
-  "row": "| E2.7 | The note prints on the math sheet | opus | todo | E2.6 | engine | 1 | — | B | |",
-  "section": "### E2.7 — the note prints on the math sheet (opus; cargo 1)\n`print/blocks/math.rs:11-31` prints `row.derivation` only. Each grant's amount and note become part of the\nderivation of the number they change (feat count, pool count, spells known, skill points, hit points, ability\nscore).\n**Acceptance:** `print_pf_blocks` test: a grant with the note \"GM granted after the big fight\" prints that text\non the math sheet row of the number it changed, for all six targets."
- },
- {
-  "id": "E2.8",
-  "title": "Remove the two count switches; old files load",
-  "tier": "fable",
-  "status": "todo",
-  "deps": [
-   "E2.7"
-  ],
-  "lane": "engine",
-  "cargo": "1",
-  "tokens": [
-   "hub",
-   "sheet"
-  ],
-  "data": false,
-  "run": "B",
-  "phase": "E2 — counts, adds, picks",
-  "row": "| E2.8 | Remove the two count switches; old files load | fable | todo | E2.7 | engine | 1 | hub, sheet | B | |",
-  "section": "### E2.8 — remove the two count switches; old files load (fable; cargo 1; hub; sheet)\nRemove `IgnoreFeatBudget` and `IgnoreAbilityBudget` from every file in `technical-design.md §2.3`'s list (enum\n`character_ledger.rs:114`, `:118`; fields `character_custom.rs:137`, `:146`; refusals `character_hub.rs:5357-5362`,\n`abilities.rs:295-300`, `:339`, `:360`; print `blocks/mod.rs:104`, `:108`, `extras.rs:46`, `:50`; the TS files).\n**A saved `ledger.json` that holds `\"override\":\"ignoreFeatBudget\"` must load:** the reader maps the two old\nvalues to \"no override\" (D-2), with a test that loads a file written before this card.\n**Acceptance:** `git grep -n -i 'ignoreFeatBudget\\|ignoreAbilityBudget' -- apps src crates | awk '!/legacy/' | awk 'END{print NR}'`\n→ 0 outside the one reader; the old-file test passes; `customModel.test.ts` counts 10 toggles.\nSymbols: `OverrideFlag`, `Overrides`, `OVERRIDE_TOGGLES`, `withBudgetOverride`, `ignoreBudget`."
- },
- {
-  "id": "E2.9",
-  "title": "A repeatable pick counts once per copy",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E2.8"
-  ],
-  "lane": "engine",
-  "cargo": "1",
-  "tokens": [],
-  "data": false,
-  "run": "B",
-  "phase": "E2 — counts, adds, picks",
-  "row": "| E2.9 | A repeatable pick counts once per copy | opus | todo | E2.8 | engine | 1 | — | B | |",
-  "section": "### E2.9 — a repeatable pick counts once per copy (opus; cargo 1)\n`MULT:YES` sets `repeatable` (`convert.rs:2114`); `STACK` is dropped (`:2115`). Keep `STACK`. Where the rule\nstacks, the effect counts once per copy: today `HeldSet.rules` is a map by rule id (`sheet_rule.rs:1747`), so a\nsecond copy collapses. A census lists every `MULT:YES` record in the pinned data and whether ours carries the\nmark.\n**Acceptance:** a test takes the favored-class bonus hit point twice and reads +2; takes a `MULT:YES`,\n`STACK:NO` pick twice with two different choices and reads both; the census prints 0 records where PCGen says\n`MULT:YES` and ours is not repeatable."
- },
- {
-  "id": "E2.10",
-  "title": "A repeatable pick shows its count",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E2.9"
-  ],
-  "lane": "engine",
-  "cargo": "1",
-  "tokens": [],
-  "data": false,
-  "run": "B",
-  "phase": "E2 — counts, adds, picks",
-  "row": "| E2.10 | A repeatable pick shows its count | opus | todo | E2.9 | engine | 1 | — | B | |",
-  "section": "### E2.10 — a repeatable pick shows its count (opus; cargo 1)\n`abilitySubTabModel.ts:101` makes one row per id and `AbilitySubTab.tsx:180` uses `key={row.id}` (two copies get\nthe same key). Show one row with \"x2\" and an add and a remove; the printed sheet\n(`print/blocks/abilities.rs:31-45`) prints the count.\n**Acceptance:** the model test and the print test show `x2`; a UI smoke row takes a pick twice and reads `x2`."
- },
- {
-  "id": "E2.MC",
-  "title": "Merge check for Epic 2",
-  "tier": "fable",
-  "status": "todo",
-  "deps": [
-   "E2.10"
-  ],
-  "lane": "engine",
-  "cargo": "all",
-  "tokens": [],
-  "data": false,
-  "run": "B",
-  "phase": "E2 — counts, adds, picks",
-  "row": "| E2.MC | Merge check for Epic 2 | fable | todo | E2.10 | engine | all | — | B | |",
-  "section": "### E2.MC — merge check for Epic 2 (fable; cargo all)\n**Acceptance:** G-E2; DoD rows 1 to 4."
- },
- {
-  "id": "E3.1",
-  "title": "Drop keeps contents; Discard asks",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "C0"
-  ],
-  "lane": "gear",
-  "cargo": "1",
-  "tokens": [
-   "hub"
-  ],
-  "data": false,
-  "run": "B",
-  "phase": "E3 — gear and weapons",
-  "row": "| E3.1 | Drop keeps contents; Discard asks | opus | todo | C0 | gear | 1 | hub | B | |",
-  "section": "### E3.1 — Drop keeps contents; Discard asks (opus; cargo 1; hub)\nA test proves Drop (`move_equipment_copy_at_root`, `character_hub.rs:6761`, to `NotCarried`) keeps the contents\ninside. Discard of a filled container (`discard_equipment_copy_at_root`, `:5924`) asks \"Empty first?\": Yes moves\nthe contents to Carried (today's behaviour), No discards all (new: `left_behind_stay` has no such path), Cancel\ndoes nothing. The question uses the inline confirm of `GearScreen.tsx:186`.\n**Acceptance:** three backend tests (Yes, No, Cancel) and one for Drop; a UI smoke row for the question.\nSymbols: `discard_equipment_copy_at_root`, `take_pieces_at_root`, `forget_copy_in_sets`."
- },
- {
-  "id": "E3.2",
-  "title": "An emptied container joins its stack",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E3.1"
-  ],
-  "lane": "gear",
-  "cargo": "1",
-  "tokens": [
-   "hub"
-  ],
-  "data": false,
-  "run": "B",
-  "phase": "E3 — gear and weapons",
-  "row": "| E3.2 | An emptied container joins its stack | opus | todo | E3.1 | gear | 1 | hub | B | |",
-  "section": "### E3.2 — an emptied container joins its stack (opus; cargo 1; hub)\nA test: two identical sacks, fill one, empty it; `list_held_equipment_stacks_at_root` (`:6034`) returns one row\nof 2. If the test passes on the pre-change tree, the card is `declined` with that proof and the lead closes it\nas already true (`same_stack` `:6690`, `holds_anything` `:6059`).\n**Acceptance:** the test passes; a sack with a different name or state stays its own row."
- },
- {
-  "id": "E3.3",
-  "title": "Iterative attacks",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E3.2"
-  ],
-  "lane": "gear",
-  "cargo": "1",
-  "tokens": [],
-  "data": false,
-  "run": "B",
-  "phase": "E3 — gear and weapons",
-  "row": "| E3.3 | Iterative attacks | opus | todo | E3.2 | gear | 1 | — | B | |",
-  "section": "### E3.3 — iterative attacks (opus; cargo 1)\nThe engine has no iterative attack (reference pass, `decisions.md §14`). Add explanation rows for each attack of\nthe full attack from base attack bonus (+6/+1, +11/+6/+1, +16/+11/+6/+1), for table weapons\n(`ground_per_weapon_combat_totals`, `feat_pillar_and_pool_aggregation.rs:2904`) and corpus weapons\n(`corpus_weapon_attack_rows`, `pilot_compute_corpus.rs:811`). Print the rule; do not simulate a round\n(haste, two-weapon and natural attacks are named in \"Does not cover\" unless E1.7 lists them).\n**Acceptance:** Aonghus's first weapon reads three attacks, 5 apart; a base attack bonus of +5 reads one."
- },
- {
-  "id": "E3.4",
-  "title": "The damage ability can change",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E3.3"
-  ],
-  "lane": "gear",
-  "cargo": "1",
-  "tokens": [],
-  "data": false,
-  "run": "B",
-  "phase": "E3 — gear and weapons",
-  "row": "| E3.4 | The damage ability can change | opus | todo | E3.3 | gear | 1 | — | B | |",
-  "section": "### E3.4 — the damage ability can change (opus; cargo 1)\n`str_damage_modifier_for` (`damage_total.rs:417`) uses Strength only. A census lists every feat and class feature\nin our data that changes the damage or attack ability (Slashing Grace, Fencing Grace, Dervish Dance, Starry\nGrace, Agile property, Swashbuckler and Gunslinger Dexterity to damage, two-handed 1.5 times, off-hand half).\nEach is a rule row the engine applies with its explanation.\n**Acceptance:** the census is committed with its count; a test per row; Aonghus's Mourn reads `2d4+8`."
- },
- {
-  "id": "E3.5",
-  "title": "The critical range",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E3.4"
-  ],
-  "lane": "gear",
-  "cargo": "1",
-  "tokens": [],
-  "data": false,
-  "run": "B",
-  "phase": "E3 — gear and weapons",
-  "row": "| E3.5 | The critical range | opus | todo | E3.4 | gear | 1 | — | B | |",
-  "section": "### E3.5 — the critical range (opus; cargo 1)\nImproved Critical applies to table weapons only (`:3114-3129`); keen is not found. Apply both to every weapon\nrecord, and never both at once.\n**Acceptance:** Mourn reads `17-20 x2` on the tab and the printed sheet."
- },
- {
-  "id": "E3.6",
-  "title": "Range bands and firearm lines",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E3.5"
-  ],
-  "lane": "gear",
-  "cargo": "1",
-  "tokens": [],
-  "data": true,
-  "run": "B",
-  "phase": "E3 — gear and weapons",
-  "row": "| E3.6 | Range bands and firearm lines | opus | todo | E3.5 | gear | 1 | — | B | |",
-  "section": "### E3.6 — range bands and firearm lines (opus; cargo 1)\n`weapon_range_increment` (`damage_total.rs:1172`) exists. Add: the band table (−2 per increment; thrown 5\nincrements, projectile 10), and for firearms the touch-AC bands (first increment for early firearms), misfire and\ncapacity as data fields (today misfire is prose in `Special`, and capacity is absent; e.g.\n`data/sheet_rules/ultimate_combat/equipment/rifle_pepperbox.json`), filled from the pinned data by script.\nFirearm attack terms the difference table names (Gunslinger gun training) are rows here.\n**Acceptance:** every record with the `Firearm` tag has misfire and capacity or is named in the receipt with its\nPCGen line; the rifle reads `+18/+13/+8` at band 1 and 2 less per band."
- },
- {
-  "id": "E3.7",
-  "title": "The Weapons tab shows them",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E3.6"
-  ],
-  "lane": "gear",
-  "cargo": "no",
-  "tokens": [
-   "sheet"
-  ],
-  "data": false,
-  "run": "B",
-  "phase": "E3 — gear and weapons",
-  "row": "| E3.7 | The Weapons tab shows them | opus | todo | E3.6 | gear | no | sheet | B | |",
-  "section": "### E3.7 — the Weapons tab shows them (opus; no cargo; sheet)\n`WeaponRow` (`weaponsTabModel.ts:40-75`) gains the total to-hit, each iterative attack, the range increment and\nthe band table, the firearm lines. Every number is an engine explanation row, never re-derived in TypeScript.\n**Acceptance:** `weaponsTabModel.test.ts`; a UI smoke row reads the three attacks and band 2 of the rifle."
- },
- {
-  "id": "E3.8",
-  "title": "The printed sheet shows them",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E3.7"
-  ],
-  "lane": "gear",
-  "cargo": "1",
-  "tokens": [],
-  "data": false,
-  "run": "B",
-  "phase": "E3 — gear and weapons",
-  "row": "| E3.8 | The printed sheet shows them | opus | todo | E3.7 | gear | 1 | — | B | |",
-  "section": "### E3.8 — the printed sheet shows them (opus; cargo 1)\n`weapons()` in `print/blocks/gear.rs:102` prints one attack and the increment. Print each iterative attack, the\nband table and the firearm lines.\n**Acceptance:** `print_pf_blocks` test; the lead reads the printed PDF of Aonghus's shape (the committed\nSwashbuckler/Gunslinger build) and quotes the weapon block."
- },
- {
-  "id": "E3.MC",
-  "title": "Merge check for Epic 3",
-  "tier": "fable",
-  "status": "todo",
-  "deps": [
-   "E3.8"
-  ],
-  "lane": "gear",
-  "cargo": "all",
-  "tokens": [],
-  "data": false,
-  "run": "B",
-  "phase": "E3 — gear and weapons",
-  "row": "| E3.MC | Merge check for Epic 3 | fable | todo | E3.8 | gear | all | — | B | |",
-  "section": "### E3.MC — merge check for Epic 3 (fable; cargo all)\n**Acceptance:** G-E3; DoD rows 5 and 6."
- },
- {
-  "id": "E4.1",
-  "title": "Class spell lists from every book",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E2.MC",
-   "E3.MC"
-  ],
-  "lane": "import",
-  "cargo": "1",
-  "tokens": [],
-  "data": true,
-  "run": "C",
-  "phase": "E4 — the import",
-  "row": "| E4.1 | Class spell lists from every book | opus | todo | E2.MC, E3.MC | import | 1 | — | C | |",
-  "section": "### E4.1 — class spell lists from every book (opus; cargo 1)\nFrom E0.6: every class's spell list becomes complete across the books we hold. Skald reads the Bard list plus the\nlater books (`unmet_skald_known_spell_conditions`, `class_bard_skald.rs:1966`, reads `bard_spell_level` only).\nThe lists are data under `data/rules_tables/`, filled by script from the pinned data, with the licence step.\n**Acceptance:** E0.6's census prints 0 `absent` rows for books we hold; the six Olaf spells are accepted."
- },
- {
-  "id": "E4.2",
-  "title": "Every class mix",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E4.1"
-  ],
-  "lane": "import",
-  "cargo": "1",
-  "tokens": [],
-  "data": false,
-  "run": "C",
-  "phase": "E4 — the import",
-  "row": "| E4.2 | Every class mix | opus | todo | E4.1 | import | 1 | — | C | |",
-  "section": "### E4.2 — every class mix (opus; cargo 1)\nFrom E0.7: each rejection reason is cleared for every class and level. *\"There is no such thing as an\nunsupported mix\"* (operator).\n**Acceptance:** E0.7's census prints 0 rejections; `is_supported_multiclass_mix` has no caller that refuses, or\nis removed."
- },
- {
-  "id": "E4.3",
-  "title": "The worn-items refusal",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E4.2"
-  ],
-  "lane": "import",
-  "cargo": "1",
-  "tokens": [],
-  "data": false,
-  "run": "C",
-  "phase": "E4 — the import",
-  "row": "| E4.3 | The worn-items refusal | opus | todo | E4.2 | import | 1 | — | C | |",
-  "section": "### E4.3 — the worn-items refusal (opus; cargo 1)\n`worn_items_this_path_cannot_read` (`feat_pillar_and_pool_aggregation.rs:3234-3249`) reaches the user only\ntogether with another refusal (`pf1_adapter.rs:813-821`). Prove that with a test; then make the headless\ndiagnostics that the corpus path supersedes not reach the user at all.\n**Acceptance:** an import with worn magic items and one other refusal lists the other refusal and no\n\"this path holds no numbers\" line."
- },
- {
-  "id": "E4.4",
-  "title": "The import leaves out what the engine refuses, and lists it",
-  "tier": "fable",
-  "status": "todo",
-  "deps": [
-   "E4.3"
-  ],
-  "lane": "import",
-  "cargo": "1",
-  "tokens": [
-   "hub"
-  ],
-  "data": false,
-  "run": "C",
-  "phase": "E4 — the import",
-  "row": "| E4.4 | The import leaves out what the engine refuses, and lists it | fable | todo | E4.3 | import | 1 | hub | C | |",
-  "section": "### E4.4 — the import leaves out what the engine refuses, and lists it (fable; cargo 1; hub)\nD-1. `import_pcg_json` (`character_hub.rs:8819-8851`) removes the character folder unless the result is `Saved`\n(`:8847`). New: when `resolve_unified_pilot_snapshot` returns claim-blocking diagnostics, the import removes the\nnamed element (a spell, an item, a feat, a class feature pick) from the request, records it, and tries again,\nuntil the character computes. A class level is never removed: a class the engine cannot compute is E4.2's\ndefect. The record becomes an `## Import Errors` section in `bio.notes` (beside `notes_block`, `map.rs:1048`),\none line per thing: what, why, in plain words. `LoadCharacterScreen.tsx:424` shows \"Imported with N errors\" and\nopens the sheet.\n**Acceptance:** the committed Skald/Shifter fixture with one invented spell imports, saves, and the notes hold\none line for that spell; a file PCGen itself loads never ends in `Import failed` across the committed set and\n`CODEX_SAMPLE_DIR`.\nSymbols: `import_pcg_json`, `import_character_from_json`, `resolve_unified_pilot_snapshot`, `blockedMessageFromDiagnostics`."
- },
- {
-  "id": "E4.5",
-  "title": "The report prompt",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E4.4"
-  ],
-  "lane": "import",
-  "cargo": "1",
-  "tokens": [],
-  "data": false,
-  "run": "C",
-  "phase": "E4 — the import",
-  "row": "| E4.5 | The report prompt | opus | todo | E4.4 | import | 1 | — | C | |",
-  "section": "### E4.5 — the report prompt (opus; cargo 1)\nAfter an import with errors, one prompt shows the exact text to send and asks. Yes calls `send_report`\n(`report_api.rs:151`; `routeReport`, `feedback/reportRoute.ts:29`). The body holds the error lines and the app\nand PCGen versions; never the character's name, biography, notes or the file (D-6). The body stays under\n`MAX_BODY_BYTES`: a longer list is cut with \"and N more\". Each outcome (`Sent`, `Unavailable`, `Rejected`,\n`NoNetwork`, `TimedOut`) is shown as what it is; a build with no key says reports are not available.\n**Acceptance:** a test builds the body for 500 errors and it is under 8,192 bytes; a test proves the name and\nnotes are absent; a UI smoke row declines and nothing is sent."
- },
- {
-  "id": "E4.6",
-  "title": "Languages, biography and notes in their own fields",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E4.5"
-  ],
-  "lane": "import",
-  "cargo": "1",
-  "tokens": [],
-  "data": false,
-  "run": "C",
-  "phase": "E4 — the import",
-  "row": "| E4.6 | Languages, biography and notes in their own fields | opus | todo | E4.5 | import | 1 | — | C | |",
-  "section": "### E4.6 — languages, biography and notes in their own fields (opus; cargo 1)\n`BioWire` (`wire.rs:119-131`) gains `languages` and `biography`; `map.rs` `MAPPING` (`:73`, `:84-106`) and\n`close_biography` (`:1470-1483`) stop making the \"Languages\" and \"Biography\" custom feats; `CharacterBioDto`\n(`character_hub.rs:7889-7918`) already has the fields. Every `custom-wrong` row of E0.8 is fixed here.\n**Acceptance:** E0.8's census prints 0 `custom-wrong` rows; an import test reads the languages on the sheet."
- },
- {
-  "id": "E4.7",
-  "title": "Wrong record names",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E4.6"
-  ],
-  "lane": "import",
-  "cargo": "1",
-  "tokens": [],
-  "data": true,
-  "run": "C",
-  "phase": "E4 — the import",
-  "row": "| E4.7 | Wrong record names | opus | todo | E4.6 | import | 1 | — | C | |",
-  "section": "### E4.7 — wrong record names (opus; cargo 1)\nFrom E0.9 list (a): fix each row's `name` in place by script from a map file (the two known: every potion whose\nname is \"Potion\"; `Darkwood Buckler` named \"Light Wooden Shield (Base)\").\n**Acceptance:** E0.9 list (a) prints 0 rows; the imported potions read \"Potion of Cure Moderate Wounds\" x2 and\n\"Potion of Cure Light Wounds\" x4."
- },
- {
-  "id": "E4.8",
-  "title": "Item matching",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E4.7"
-  ],
-  "lane": "import",
-  "cargo": "1",
-  "tokens": [],
-  "data": false,
-  "run": "C",
-  "phase": "E4 — the import",
-  "row": "| E4.8 | Item matching | opus | todo | E4.7 | import | 1 | — | C | |",
-  "section": "### E4.8 — item matching (opus; cargo 1)\nFrom E0.9 list (b): every `.pcg` item that is in our data under another name form matches\n(`catalog.rs:200` `equipment_key`, `:46` `fold`; `map.rs:852-890` `read_item`): PCGen's `Name (Variant)` forms,\ncustomised items by their base and their added properties.\n**Acceptance:** list (b) prints 0 rows of kind `in our data, not matched`."
- },
- {
-  "id": "E4.9",
-  "title": "A player's own item keeps its numbers",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E4.8"
-  ],
-  "lane": "import",
-  "cargo": "1",
-  "tokens": [],
-  "data": false,
-  "run": "C",
-  "phase": "E4 — the import",
-  "row": "| E4.9 | A player's own item keeps its numbers | opus | todo | E4.8 | import | 1 | — | C | |",
-  "section": "### E4.9 — a player's own item keeps its numbers (opus; cargo 1)\n`custom_item` (`map.rs:1126-1140`) writes text only. An item PCGen holds that our data lacks, or that the player\nmade, keeps its armour bonus, check penalty, weight, damage and slot as custom bonus rows the engine reads\n(`character_custom.rs:581-597`), and is listed under \"Import Errors\" as \"not in our books: kept as your own item\".\n**Acceptance:** an invented armour with +3 armour bonus imports and the Defense tab's \"AC by source\" has its row."
- },
- {
-  "id": "E4.10",
-  "title": "The path for a new Pathfinder book",
-  "tier": "fable",
-  "status": "todo",
-  "deps": [
-   "E4.9"
-  ],
-  "lane": "import",
-  "cargo": "1",
-  "tokens": [],
-  "data": false,
-  "run": "C",
-  "phase": "E4 — the import",
-  "row": "| E4.10 | The path for a new Pathfinder book | fable | todo | E4.9 | import | 1 | — | C | |",
-  "section": "### E4.10 — the path for a new Pathfinder book (fable; cargo 1)\nThe pipeline cannot take a book today (`decisions.md §14`). Build the smallest path: an inventory producer for\nbooks outside the frozen `docs/work-inventory.json` (the Starfinder producer is the model); the closure reads\nbook folders from one table, not `EXTRA_BOOK_DIRS` plus hand lists; a Player Companion row in\n`docs/governance/license-matrix.md` and a §4 override in `docs/governance/ogl-pi-blacklist.md`. Write the list\nof files a new book changes (`technical-design.md §4.3`) as a checker, `scripts/book_onboarding_check.py`.\n**Acceptance:** `python3 scripts/book_onboarding_check.py <book>` (*new*, with a test) prints, for a book not yet\nin, every pinned place it is missing from and exits 1."
- },
- {
-  "id": "E4.11",
-  "title": "Adventurer's Armory 2 and Melee Tactics Toolbox",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E4.10"
-  ],
-  "lane": "import",
-  "cargo": "1",
-  "tokens": [],
-  "data": true,
-  "run": "C",
-  "phase": "E4 — the import",
-  "row": "| E4.11 | Adventurer's Armory 2 and Melee Tactics Toolbox | opus | todo | E4.10 | import | 1 | — | C | |",
-  "section": "### E4.11 — Adventurer's Armory 2 and Melee Tactics Toolbox (opus; cargo 1)\nBring both in through E4.10's path, with the licence step and the 5th audit, and any other book E1.4 says a test\ncharacter needs. AA2's third-party line: D-9.\n**Acceptance:** `python3 scripts/book_onboarding_check.py` exits 0 for each; the Spider-silk Bodysuit and the\nEstoc import as catalog items and the bodysuit's armour bonus is in the AC; every pinned count the book moves is\nupdated with its command."
- },
- {
-  "id": "E4.12",
-  "title": "Drizzt is a starter character",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E4.11"
-  ],
-  "lane": "import",
-  "cargo": "1",
-  "tokens": [
-   "hub"
-  ],
-  "data": false,
-  "run": "C",
-  "phase": "E4 — the import",
-  "row": "| E4.12 | Drizzt is a starter character | opus | todo | E4.11 | import | 1 | hub | C | |",
-  "section": "### E4.12 — Drizzt is a starter character (opus; cargo 1; hub)\nImport E1.5's file. What does not come through is added with the Custom tab and the overrides, each with its\nnote. Add a `StarterSeed` (`starter_seeds()`, `character_hub.rs:2661`); a seed that does not compute is refused\n(`:2884-2886`). Write the exception in `docs/governance/ogl-pi-blacklist.md`: one name, by the operator's ruling\nof 2026-12-03, no copied text, not a precedent.\n**Acceptance:** `restore_starter_characters` restores him; the receipt lists each custom entry and override with\nits note; the comparison for his file has 0 differences outside those entries."
- },
- {
-  "id": "E4.13",
-  "title": "Clear the difference table",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E4.12"
-  ],
-  "lane": "import",
-  "cargo": "1",
-  "tokens": [],
-  "data": false,
-  "run": "C",
-  "phase": "E4 — the import",
-  "row": "| E4.13 | Clear the difference table | opus | todo | E4.12 | import | 1 | — | C | |",
-  "section": "### E4.13 — clear the difference table (opus; cargo 1)\nThe population is `artifacts/epic_1/difference-table.tsv`. E1.7 added one card per mechanism (E4.13a, b, …).\nThis card is `complete` when every one of those is, and the committed number in `difference-count.txt` is 0.\nKnown mechanisms at authoring: the armour bonus of an unresolved item (E4.9, E4.11), names (E4.7), damage\nability (E3.4), critical range (E3.5), iterative attacks (E3.3), firearm attack (E3.6).\n**Acceptance:** `cat tests/fixtures/pcg_characters/difference-count.txt` → `0`; the two comparison tests pass."
- },
- {
-  "id": "E4.MC",
-  "title": "Merge check for Epic 4",
-  "tier": "fable",
-  "status": "todo",
-  "deps": [
-   "E4.13"
-  ],
-  "lane": "import",
-  "cargo": "all",
-  "tokens": [],
-  "data": false,
-  "run": "C",
-  "phase": "E4 — the import",
-  "row": "| E4.MC | Merge check for Epic 4 | fable | todo | E4.13 | import | all | — | C | |",
-  "section": "### E4.MC — merge check for Epic 4 (fable; cargo all)\n**Acceptance:** G-E4; DoD rows 7 to 12."
- },
- {
-  "id": "E5.1",
-  "title": "The editor and its round trip",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "C0"
-  ],
-  "lane": "editor",
-  "cargo": "no",
-  "tokens": [],
-  "data": false,
-  "run": "B",
-  "phase": "E5 — one editor",
-  "row": "| E5.1 | The editor and its round trip | opus | todo | C0 | editor | no | — | B | |",
-  "section": "### E5.1 — the editor and its round trip (opus; no cargo)\nAdd `@mdxeditor/editor` (a named dependency the operator asked for). One component, `apps/desktop/src/editor/`,\nwith the same props as `MarkdownEditor.tsx`. First test: the byte round trip of `roundTrip.ts` over\n`editor/fixtures/` — a file opened and saved with no edit is byte-identical. If MDXEditor rewrites a fixture,\nthe card finds the setting that stops it or names the shape, and the lead puts the choice to the operator.\n**Acceptance:** the round-trip test passes for every fixture, or the receipt lists each shape that changes."
- },
- {
-  "id": "E5.2",
-  "title": "Wikilinks, image drop, autosave, the limit",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E5.1"
-  ],
-  "lane": "editor",
-  "cargo": "no",
-  "tokens": [],
-  "data": false,
-  "run": "B",
-  "phase": "E5 — one editor",
-  "row": "| E5.2 | Wikilinks, image drop, autosave, the limit | opus | todo | E5.1 | editor | no | — | B | |",
-  "section": "### E5.2 — wikilinks, image drop, autosave, the limit (opus; no cargo)\nCarry `wikilinks.ts`, `imageDrop.ts`, `autosave.ts` and the `MAX_EDITABLE_BYTES` read-only rule into the new\ncomponent. Their seven test files keep what they assert.\n**Acceptance:** the seven tests pass against the new component; tests before = tests after."
- },
- {
-  "id": "E5.3",
-  "title": "The campaign tabs use it",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E5.2"
-  ],
-  "lane": "editor",
-  "cargo": "no",
-  "tokens": [],
-  "data": false,
-  "run": "B",
-  "phase": "E5 — one editor",
-  "row": "| E5.3 | The campaign tabs use it | opus | todo | E5.2 | editor | no | — | B | |",
-  "section": "### E5.3 — the campaign tabs use it (opus; no cargo)\n`AdventureLogTab.tsx:122`, `PartyResourcesTab.tsx:59`, `WikiTab.tsx:266`, `MapsTab.tsx:341`.\n**Acceptance:** the UI smoke rows of the four tabs pass; a new row types in the Wiki tab, saves, reopens."
- },
- {
-  "id": "E5.4",
-  "title": "The text boxes use it",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E5.3"
-  ],
-  "lane": "editor",
-  "cargo": "no",
-  "tokens": [
-   "sheet"
-  ],
-  "data": false,
-  "run": "B",
-  "phase": "E5 — one editor",
-  "row": "| E5.4 | The text boxes use it | opus | todo | E5.3 | editor | no | sheet | B | |",
-  "section": "### E5.4 — the text boxes use it (opus; no cargo; sheet)\nThe field list of `decisions.md §8`: Biography and Notes (`CharacterSheet.tsx:627` `FreeTextTab`), the campaign\ndescription (`CreateCampaignScreen.tsx:144`, `EditCampaignScreen.tsx:208`), the custom record description and\nrest text (`CustomDialog.tsx:136`, `:176`), the item description (`CreateItemDialog.tsx:69`), the DM toolkit\nnotes (`DmToolkitScreen.tsx:422`, `:430`). Not the bug report form (D-8). The stored value stays Markdown text\nin the same field.\n**Acceptance:** `grep -rIl '<textarea' apps/desktop/src --include=*.tsx | grep -v '\\.test\\.'` lists `App.tsx`\nonly; a UI smoke row writes a heading and a list in Notes and reads them back."
- },
- {
-  "id": "E5.5",
-  "title": "CodeMirror leaves",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E5.4"
-  ],
-  "lane": "editor",
-  "cargo": "no",
-  "tokens": [],
-  "data": false,
-  "run": "B",
-  "phase": "E5 — one editor",
-  "row": "| E5.5 | CodeMirror leaves | opus | todo | E5.4 | editor | no | — | B | |",
-  "section": "### E5.5 — CodeMirror leaves (opus; no cargo)\nDelete `MarkdownEditor.tsx`, `Toolbar.tsx`, `livePreview.ts`, `readingView.ts` and what only they use; remove\n`@codemirror/*`, `@lezer/*`, `marked` from `apps/desktop/package.json` and the lock file.\n**Acceptance:** `grep -rlE \"from ['\\\"](@codemirror|@lezer|marked)\" apps/desktop/src | awk 'END{print NR}'` → 0;\n`npm run typecheck && npm test` pass; the bundle size before and after is in the receipt with its command."
- },
- {
-  "id": "E5.6",
-  "title": "The printed sheet renders Markdown",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E5.5"
-  ],
-  "lane": "editor",
-  "cargo": "1",
-  "tokens": [],
-  "data": false,
-  "run": "B",
-  "phase": "E5 — one editor",
-  "row": "| E5.6 | The printed sheet renders Markdown | opus | todo | E5.5 | editor | 1 | — | B | |",
-  "section": "### E5.6 — the printed sheet renders Markdown (opus; cargo 1)\nBiography and notes print as raw lines (`print/blocks/core.rs:60-62`, `notes.rs:9`, `bio_notes.rs:33`). Convert\nheadings, bold, italic, lists and links to Typst content (Typst `=0.15.1`); anything else prints as plain text.\nNever pass user text to Typst as code.\n**Acceptance:** a print test: `**bold**` prints bold with no asterisks; a line `#import \"x\"` prints as those\ncharacters; the \"Import Errors\" section prints as a list."
- },
- {
-  "id": "E5.MC",
-  "title": "Merge check for Epic 5",
-  "tier": "fable",
-  "status": "todo",
-  "deps": [
-   "E5.6"
-  ],
-  "lane": "editor",
-  "cargo": "all",
-  "tokens": [],
-  "data": false,
-  "run": "B",
-  "phase": "E5 — one editor",
-  "row": "| E5.MC | Merge check for Epic 5 | fable | todo | E5.6 | editor | all | — | B | |",
-  "section": "### E5.MC — merge check for Epic 5 (fable; cargo all)\n**Acceptance:** G-E5; DoD row 13."
- },
- {
-  "id": "E6.1",
-  "title": "The Starfinder choice census",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "C0"
-  ],
-  "lane": "systems",
-  "cargo": "1",
-  "tokens": [],
-  "data": false,
-  "run": "C",
-  "phase": "E6 — Starfinder, Cyberpunk RED",
-  "row": "| E6.1 | The Starfinder choice census | opus | todo | C0 | systems | 1 | — | C | |",
-  "section": "### E6.1 — the Starfinder choice census (opus; cargo 1)\nA test that lists every choice a Starfinder class, theme, race or archetype gives at each level, and for each:\ncan the player pick it on the sheet, change it, and is its gate and count enforced. Known gaps at authoring\n(`intake.md` 2c; confirmed at `sf_level_up.rs:331-342`, `sf_choices.rs:362-364`, `sf_creation.rs:407-423`,\n`:465`, `:533-536`). Output: `artifacts/epic_6/sf-choice-census.tsv`.\n**Acceptance:** the test prints a count per verdict; each gap names a card of E6.2 to E6.5 or a discovered one."
- },
- {
-  "id": "E6.2",
-  "title": "The ability code takes a game system",
-  "tier": "fable",
-  "status": "todo",
-  "deps": [
-   "E6.1",
-   "E2.MC"
-  ],
-  "lane": "systems",
-  "cargo": "1",
-  "tokens": [],
-  "data": false,
-  "run": "C",
-  "phase": "E6 — Starfinder, Cyberpunk RED",
-  "row": "| E6.2 | The ability code takes a game system | fable | todo | E6.1, E2.MC | systems | 1 | — | C | |",
-  "section": "### E6.2 — the ability code takes a game system (fable; cargo 1)\n`abilities.rs` is Pathfinder-only (`package()` `:162-163`, helpers `:59-129`) and `ability_budget` builds on\n`compute_pilot_base_chassis`. Give it a game-system parameter and the Starfinder base and facts. No Pathfinder\nnumber moves.\n**Acceptance:** every Pathfinder ability test passes unchanged; a Starfinder character's budget is read through\nthe same command."
- },
- {
-  "id": "E6.3",
-  "title": "The Starfinder Abilities tab",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E6.2"
-  ],
-  "lane": "systems",
-  "cargo": "no",
-  "tokens": [],
-  "data": false,
-  "run": "C",
-  "phase": "E6 — Starfinder, Cyberpunk RED",
-  "row": "| E6.3 | The Starfinder Abilities tab | opus | todo | E6.2 | systems | no | — | C | |",
-  "section": "### E6.3 — the Starfinder Abilities tab (opus; no cargo)\n`StarfinderCharacterSheet.tsx` has a button row (`:80-93`), no tab bar. Mount the existing `AbilitiesTab`\n(`AbilitiesTab.tsx`, `AbilitySubTab.tsx`) with the Starfinder sub-tabs the census names.\n**Acceptance:** a UI smoke row opens the tab on a Starfinder character and picks one ability."
- },
- {
-  "id": "E6.4",
-  "title": "Starfinder picks can be made and changed, with gates and counts",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E6.3"
-  ],
-  "lane": "systems",
-  "cargo": "1",
-  "tokens": [],
-  "data": false,
-  "run": "C",
-  "phase": "E6 — Starfinder, Cyberpunk RED",
-  "row": "| E6.4 | Starfinder picks can be made and changed, with gates and counts | opus | todo | E6.3 | systems | 1 | — | C | |",
-  "section": "### E6.4 — Starfinder picks can be made and changed, with gates and counts (opus; cargo 1)\nEvery census row \"cannot pick\" or \"cannot change\" (exploits, drone mods, and the rest) is fixed; gates and\ncounts are enforced in the backend; the count add has the Pathfinder shape (D-10).\n**Acceptance:** the census prints 0 rows of those two verdicts."
- },
- {
-  "id": "E6.5",
-  "title": "Starfinder skill ranks",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E6.4"
-  ],
-  "lane": "systems",
-  "cargo": "1",
-  "tokens": [],
-  "data": false,
-  "run": "C",
-  "phase": "E6 — Starfinder, Cyberpunk RED",
-  "row": "| E6.5 | Starfinder skill ranks | opus | todo | E6.4 | systems | 1 | — | C | |",
-  "section": "### E6.5 — Starfinder skill ranks (opus; cargo 1)\nRanks are policed at the current level's maximum in the backend, and editable on the sheet.\n**Acceptance:** a test refuses one rank too many; the census row for skill ranks is `ok`."
- },
- {
-  "id": "E6.6",
-  "title": "The Cyberpunk RED choice census",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E6.5"
-  ],
-  "lane": "systems",
-  "cargo": "1",
-  "tokens": [],
-  "data": false,
-  "run": "C",
-  "phase": "E6 — Starfinder, Cyberpunk RED",
-  "row": "| E6.6 | The Cyberpunk RED choice census | opus | todo | E6.5 | systems | 1 | — | C | |",
-  "section": "### E6.6 — the Cyberpunk RED choice census (opus; cargo 1)\nThe same census for roles, role abilities and their sub-choices, cyberware, the deck, housing. Known gaps:\n`save_role_choices` (`cpr_creation.rs:1353`) is saved and never loaded outside tests, nor printed;\n`CprPurchase` (`cpr_improve.rs:77-94`) has no sub-choice; cyberware installs only; the deck screen computes and\ndoes not save; housing is read (`cpr/sheet.rs:714-724`) and never set. Lifepath and STATs are creation facts\n(D-11). Output: `artifacts/epic_6/cpr-choice-census.tsv`.\n**Acceptance:** a count per verdict; each gap names a card."
- },
- {
-  "id": "E6.7",
-  "title": "Role sub-choices are loaded, printed and asked for",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E6.6"
-  ],
-  "lane": "systems",
-  "cargo": "1",
-  "tokens": [],
-  "data": false,
-  "run": "C",
-  "phase": "E6 — Starfinder, Cyberpunk RED",
-  "row": "| E6.7 | Role sub-choices are loaded, printed and asked for | opus | todo | E6.6 | systems | 1 | — | C | |",
-  "section": "### E6.7 — role sub-choices are loaded, printed and asked for (opus; cargo 1)\n**Acceptance:** a saved sub-choice shows on the sheet and in `cpr_sheet_print.rs`; raising a Rank that gives a\nchoice asks for it."
- },
- {
-  "id": "E6.8",
-  "title": "Cyberware can be removed",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E6.7"
-  ],
-  "lane": "systems",
-  "cargo": "1",
-  "tokens": [],
-  "data": false,
-  "run": "C",
-  "phase": "E6 — Starfinder, Cyberpunk RED",
-  "row": "| E6.8 | Cyberware can be removed | opus | todo | E6.7 | systems | 1 | — | C | |",
-  "section": "### E6.8 — cyberware can be removed (opus; cargo 1)\n**Acceptance:** remove restores the Humanity rule the book states, with its explanation row; a test for each\ndirection."
- },
- {
-  "id": "E6.9",
-  "title": "The deck and housing are saved",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E6.8"
-  ],
-  "lane": "systems",
-  "cargo": "1",
-  "tokens": [],
-  "data": false,
-  "run": "C",
-  "phase": "E6 — Starfinder, Cyberpunk RED",
-  "row": "| E6.9 | The deck and housing are saved | opus | todo | E6.8 | systems | 1 | — | C | |",
-  "section": "### E6.9 — the deck and housing are saved (opus; cargo 1)\n**Acceptance:** a deck built on `CyberpunkDeckScreen.tsx` is on the saved character after a reload; housing can\nbe set and the sheet reads it."
- },
- {
-  "id": "E6.MC",
-  "title": "Merge check for Epic 6",
-  "tier": "fable",
-  "status": "todo",
-  "deps": [
-   "E6.9"
-  ],
-  "lane": "systems",
-  "cargo": "all",
-  "tokens": [],
-  "data": false,
-  "run": "C",
-  "phase": "E6 — Starfinder, Cyberpunk RED",
-  "row": "| E6.MC | Merge check for Epic 6 | fable | todo | E6.9 | systems | all | — | C | |",
-  "section": "### E6.MC — merge check for Epic 6 (fable; cargo all)\n**Acceptance:** G-E6; DoD row 14."
- },
- {
-  "id": "E8.1",
-  "title": "What the spell surfaces show today",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "C0"
-  ],
-  "lane": "spells",
-  "cargo": "1",
-  "tokens": [],
-  "data": false,
-  "run": "B",
-  "phase": "E8 — spells",
-  "row": "| E8.1 | What the spell surfaces show today | opus | todo | C0 | spells | 1 | — | B | |",
-  "section": "### E8.1 — what the spell surfaces show today (opus; cargo 1)\nA census, as a test: for every spellcasting class we hold, its kind (`spellbook`: has the add and the copy way, with the per-level number the class gives; `knows`;\n`prepares from the list`; `other`: extracts, psionics), each with the book line that says so, and for each of the tab (`spellsTabModel.ts`), the per-day model\n(`spellsPerDayModel.ts`), the add-spell window (`spellDialogModel.ts`) and the print blocks\n(`print/blocks/spells.rs:93` `spells`, `:199` `spellbook`): what it shows of `decisions.md §11a`'s list. A\nsecond list: every spell record and whether it holds component codes and a school; every equipment record that\nlets its user cast a spell, with the spell and the uses per day, or `not stated in the data`. Output:\n`artifacts/epic_8/spell-surface-census.tsv`, `spell-fields.tsv`, `item-spells.tsv`.\n**Acceptance:** a count per class kind; a count of spell records without component codes; a count of item-spell\nrecords; each gap names a card of E8.2 to E8.6 or a discovered one."
- },
- {
-  "id": "E8.2",
-  "title": "The add-spell window filters",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E8.1"
-  ],
-  "lane": "spells",
-  "cargo": "no",
-  "tokens": [],
-  "data": false,
-  "run": "B",
-  "phase": "E8 — spells",
-  "row": "| E8.2 | The add-spell window filters | opus | todo | E8.1 | spells | no | — | B | |",
-  "section": "### E8.2 — the add-spell window filters (opus; no cargo)\nFilters for spell level, school, and domain (for a class that has domains). The filter values come from the\nspell records, not a list in TypeScript.\n**Acceptance:** `spellDialogModel.test.ts`: level 2 + Evocation lists only those; a UI smoke row sets both\nfilters and reads the first row.\nSymbols: `spellDialogModel`, `resolveAddSpellAffordance`."
- },
- {
-  "id": "E8.3",
-  "title": "The Spells tab: a section per level, component codes",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E8.2"
-  ],
-  "lane": "spells",
-  "cargo": "no",
-  "tokens": [
-   "sheet"
-  ],
-  "data": true,
-  "run": "B",
-  "phase": "E8 — spells",
-  "row": "| E8.3 | The Spells tab: a section per level, component codes | opus | todo | E8.2 | spells | no | sheet | B | |",
-  "section": "### E8.3 — the Spells tab: a section per level, component codes (opus; no cargo; sheet)\nOne section per spell level (0, 1, 2, …), each with its heading and, for a caster who knows spells, \"known N of\nM\". Each spell shows its component codes (V, S, M, F, DF and the rest the data holds). No arcane or divine\ngrouping (D-17). Every spell record without codes (E8.1) gets them from the pinned data by script, with the\nlicence step.\n**Acceptance:** `spellsTabModel.test.ts`; E8.1's count of spell records without component codes is 0, or each is\nnamed with its PCGen line; a UI smoke row reads a level heading and one spell's codes."
- },
- {
-  "id": "E8.4",
-  "title": "Spellbook casters: two buttons, per-day numbers, a spell not yet castable",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E8.3",
-   "E2.6"
-  ],
-  "lane": "spells",
-  "cargo": "1",
-  "tokens": [],
-  "data": false,
-  "run": "B",
-  "phase": "E8 — spells",
-  "row": "| E8.4 | Spellbook casters: two buttons, per-day numbers, a spell not yet castable | opus | todo | E8.3, E2.6 | spells | 1 | — | B | |",
-  "section": "### E8.4 — spellbook casters: two buttons, per-day numbers, a spell not yet castable (opus; cargo 1)\nFor every class E8.1 calls `spellbook`: two actions on the Spells tab, \"Add to spellbook\" (shows \"N of M\nleft at this level\") and \"Copy from a spellbook\" (no count). Each spell row shows its way in.\nThe Spells tab states, for each spell level, how many spells the character may cast each day (the engine's\n`total_spells_per_day` rows; `per_day_id`, `print/blocks/spells.rs:64`). A spell in the spellbook of a level the\ncharacter cannot cast yet is shown and marked \"not castable yet\". No screen for choosing the day's spells is\nadded; if one exists, the census of E8.1 names it and the operator rules on it.\n**Acceptance:** a wizard test: the tab model holds a per-day number for every castable level; a copied level-5\nspell on a level-3 wizard is in the spellbook and marked; a UI smoke row uses each button once; the same test\nfor one other `spellbook` class of E8.1."
- },
- {
-  "id": "E8.5",
-  "title": "Item spells",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E8.4"
-  ],
-  "lane": "spells",
-  "cargo": "1",
-  "tokens": [],
-  "data": true,
-  "run": "B",
-  "phase": "E8 — spells",
-  "row": "| E8.5 | Item spells | opus | todo | E8.4 | spells | 1 | — | B | |",
-  "section": "### E8.5 — item spells (opus; cargo 1)\nFrom E8.1's `item-spells.tsv`: an item the character wears or holds that gives a spell adds a row to an Items\nsection of the Spells tab: the item, the spell, the uses per day. The row is an engine explanation row. An item\nwhose data does not state the uses is listed in the receipt with its PCGen line and fixed in the data by script.\n**Acceptance:** a test equips one such item and reads its row; unequipping removes it; the receipt names the\ncount of item-spell records that state their uses, out of the census total."
- },
- {
-  "id": "E8.6",
-  "title": "The printed spell page",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E8.5"
-  ],
-  "lane": "spells",
-  "cargo": "1",
-  "tokens": [],
-  "data": false,
-  "run": "B",
-  "phase": "E8 — spells",
-  "row": "| E8.6 | The printed spell page | opus | todo | E8.5 | spells | 1 | — | B | |",
-  "section": "### E8.6 — the printed spell page (opus; cargo 1)\n`print/blocks/spells.rs`: per spell level, the number per day and that many tick boxes (D-19); for a caster who\nknows spells, the number known; each spell with its component codes; a part \"Spells from items\" with each item's\nrule and one tick box per daily use. Print the rule; the page does not track use.\n**Acceptance:** `print_pf_blocks` tests for a wizard, a sorcerer and a character with an item spell; the lead\nreads the three printed pages and quotes the level-1 line of each."
- },
- {
-  "id": "E8.MC",
-  "title": "Merge check for Epic 8",
-  "tier": "fable",
-  "status": "todo",
-  "deps": [
-   "E8.6"
-  ],
-  "lane": "spells",
-  "cargo": "all",
-  "tokens": [],
-  "data": false,
-  "run": "B",
-  "phase": "E8 — spells",
-  "row": "| E8.MC | Merge check for Epic 8 | fable | todo | E8.6 | spells | all | — | B | |",
-  "section": "### E8.MC — merge check for Epic 8 (fable; cargo all)\n**Acceptance:** G-E8; DoD rows 17 and 18."
- },
- {
-  "id": "E7.1",
-  "title": "Final acceptance, retrospective, sweep",
-  "tier": "fable",
-  "status": "todo",
-  "deps": [
-   "E4.MC",
-   "E5.MC",
-   "E6.MC",
-   "E8.MC"
-  ],
-  "lane": "main",
-  "cargo": "all",
-  "tokens": [
-   "gate"
-  ],
-  "data": false,
-  "run": "D",
-  "phase": "E7 — closure",
-  "row": "| E7.1 | Final acceptance, retrospective, sweep | fable | todo | E4.MC, E5.MC, E6.MC, E8.MC | main | all | gate | D | |",
-  "section": "### E7.1 — final acceptance, retrospective, sweep (fable; cargo all; gate)\n`workflow-instruction.md §11` steps 1 to 3.\n**Acceptance:** G-CL."
- },
- {
-  "id": "E7.2",
-  "title": "Release notes and the pointer",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E7.1"
-  ],
-  "lane": "main",
-  "cargo": "no",
-  "tokens": [],
-  "data": false,
-  "run": "D",
-  "phase": "E7 — closure",
-  "row": "| E7.2 | Release notes and the pointer | opus | todo | E7.1 | main | no | — | D | |",
-  "section": "### E7.2 — release notes and the pointer (opus; no cargo)\n§11 step 4. **Acceptance:** the sentinel is gone; the notes validator passes."
- },
- {
-  "id": "E7.3",
-  "title": "Architecture docs",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E7.2"
-  ],
-  "lane": "main",
-  "cargo": "no",
-  "tokens": [],
-  "data": false,
-  "run": "D",
-  "phase": "E7 — closure",
-  "row": "| E7.3 | Architecture docs | opus | todo | E7.2 | main | no | — | D | |",
-  "section": "### E7.3 — architecture docs (opus; no cargo)\n§11 step 5. **Acceptance:** the truth-up receipt is in `receipts.md §1`; the claims critic found no false line."
- },
- {
-  "id": "E7.4",
-  "title": "Graphify, last",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E7.3"
-  ],
-  "lane": "main",
-  "cargo": "no",
-  "tokens": [],
-  "data": false,
-  "run": "D",
-  "phase": "E7 — closure",
-  "row": "| E7.4 | Graphify, last | opus | todo | E7.3 | main | no | — | D | |",
-  "section": "### E7.4 — graphify, last (opus; no cargo)\n§11 step 6. **Acceptance:** the graphify receipt holds the indexed SHA = `origin/tranche-45`."
- },
- {
-  "id": "E7.5",
-  "title": "The PR, the merge, the publish",
-  "tier": "opus",
-  "status": "todo",
-  "deps": [
-   "E7.4"
-  ],
-  "lane": "main",
-  "cargo": "no",
-  "tokens": [],
-  "data": false,
-  "run": "D",
-  "phase": "E7 — closure",
-  "row": "| E7.5 | The PR, the merge, the publish | opus | todo | E7.4 | main | no | — | D | |",
-  "section": "### E7.5 — the PR, the merge, the publish (opus; no cargo)\n§11 steps 7 and 8. **Acceptance:** `publish-tester-release.yml` on `develop` is green on three systems."
+//         retries: number,                         // extra attempts for partial | declined (default 2)
+//         dryRun: boolean }                        // read the board and log each dispatch; call no work agent
+// The board is read at run time (E0.3): before each dispatch wave one sonnet agent returns kanban.md's rows from
+// origin/tranche-45 as JSON, and the wave is dispatched from that answer. Only the card sections are written in
+// at generation; a row added later, or a section edited later, tells its agent to read the section itself.
+const SECTIONS = {
+ "C0": {
+  "sha": "2f7070b302cc",
+  "text": "### C0 — launch (lead)\nRun `workflow-instruction.md §1` and paste each output. Run the placeholder gate (§9). Copy\n`../stc-44-test-and-package-hygiene/artifacts/cycle_0/gen_workflow.py` and `workflow.template.js` to\n`artifacts/cycle_0/`, set the package path, the nine phases and the three tokens, and generate `workflow.js`.\nRecord every `decisions.md §12` default the operator overruled.\n**Acceptance:** `python3 -I docs/stc/stc-45-abilities-feedback/artifacts/cycle_0/gen_workflow.py` prints\n`85 cards`; `awk '/agent\\(/ && !/model:/' docs/stc/stc-45-abilities-feedback/artifacts/cycle_0/workflow.js`\nprints nothing."
+ },
+ "C1": {
+  "sha": "6ba2cf8b6d9d",
+  "text": "### C1 — version and pointer (sonnet; no cargo)\nSet `0.45.0` in `apps/desktop/package.json`, `apps/desktop/src-tauri/tauri.conf.json`,\n`apps/desktop/src-tauri/Cargo.toml` and the lock files those change. Point `docs/stc/current-release.json` at this\npackage's `release-notes.md` (`\"tranche\": 45`). Replace `release-notes.md` with interim notes that hold the\nsentinel `STC-45 INTERIM NOTES`.\n**Acceptance:** `node -p \"require('./apps/desktop/package.json').version\"` → `0.45.0`;\n`python3 tools/release/resolve_release_notes.py --repo-root .` → this package's `release-notes.md`."
+ },
+ "E0.1": {
+  "sha": "9450d1db3119",
+  "text": "### E0.1 — the wait helper (sonnet; no cargo)\nNew `scripts/wait_for.py` and `scripts/tests/test_wait_for.py` (test first). It waits on one of: a pid, a file\nthat grows, a `gh` run id. It **refuses to start** when the watched thing does not exist. It **always** has a time\nlimit. At the limit it prints the state and exits 3. Add the test's inventory row.\n**Acceptance:** `python3 -m pytest scripts/tests/test_wait_for.py -q` passes; `python3 scripts/wait_for.py --pid 999999 --limit 5; echo $?` → non-zero at once, with \"does not exist\"."
+ },
+ "E0.2": {
+  "sha": "6afc9c0701d2",
+  "text": "### E0.2 — the busy mark in timing (sonnet; no cargo)\n`scripts/test_timing.py` samples `pgrep -x cargo` during the run (today only before, `:166`, `:219`) and writes\n`\"busy\": true` in the JSON when a sample is above 1. Test in `scripts/tests/test_test_timing.py`.\n**Acceptance:** the new test fails before the change and passes after; the JSON of a run on a quiet box holds `\"busy\": false`."
+ },
+ "E0.3": {
+  "sha": "f1b050f22d30",
+  "text": "### E0.3 — the run script reads the board; the closure list runs first; the receipt names its scope (opus; no cargo)\nThree mechanisms from the STC-44 retrospective (§6 items 1, 4, 5):\n(a) `artifacts/cycle_0/workflow.template.js`: before each dispatch wave the script calls one `sonnet` agent that\nreturns the board's rows as JSON (schema-checked), and dispatches from that answer, not from a list written at\ngeneration time. (b) The dispatch prefix runs `python3 scripts/files_you_own.py <the card's symbols>` before the\nagent's first write and saves the output to `artifacts/<epic>/<card-id>/files_you_own.txt`; the card's\n`epic-breakdown.md` section names the symbols on a `Symbols:` line. (c) `receipts.md §2`: the `Figures` line and\nthe `Build scope verified` line each carry the command and its scope (`--workspace` or not).\n**Acceptance:** a board row added after generation is dispatched in a dry run (the receipt shows the dry-run log);\n`awk '/agent\\(/ && !/model:/' artifacts/cycle_0/workflow.js` prints nothing; `grep -c 'files_you_own.py' workflow-instruction.md` ≥ 2."
+ },
+ "E0.4": {
+  "sha": "8aefef2d4cd0",
+  "text": "### E0.4 — the six stale baseline values (sonnet; cargo all; gate)\n`scripts/verify-baselines.env` holds six values that are behind the measured ones (STC-44 `artifacts/epic_5/E5.1_cycle_receipt.md`:\n`ROOT_LIB_TESTS`, `ROOT_FULL_TESTS`, `INGEST_FULL_TESTS`, `INGEST_TEST_BINARIES`, `DESKTOP_TESTS`,\n`FRONTEND_TEST_FILES`). Re-measure with `bash scripts/verify.sh --show-actuals`; write the measured values; a\nsecond count (awk over the test logs) agrees for each.\n**Acceptance:** `bash scripts/verify.sh --show-actuals` prints no line where the baseline differs from the actual for those six names."
+ },
+ "E0.5": {
+  "sha": "08780f0df6f3",
+  "text": "### E0.5 — the book census (opus; no cargo)\nNew `scripts/book_census.py` (+ test, on a fixture tree), based on `scripts/census_independent.py`, which today\nleaves out `paizo/player_companion` and adventure paths on purpose (`_exclusion_reason`, `:303-330`). It walks\nevery folder with a `.pcc` under `$PCGEN_CORPUS_ROOT/pathfinder/`, maps each to our folder through a **mapping\ntable** (`scripts/supersession_register_gate.py` `BOOK_DIRS`; not by name), and counts per kind (equipment,\nfeats, spells, classes, races, class features) the rows PCGen has and the records we hold. Output:\n`artifacts/epic_0/book-census.tsv`, one row per PCGen book: publisher, line, folder, mapped folder or `none`,\nrows per kind, held per kind. It names the books that each committed test character needs (filled by E1.4).\n**Acceptance:** `python3 scripts/book_census.py --check` exits 0; the row count equals\n`find \"$PCGEN_CORPUS_ROOT/pathfinder\" -name '*.pcc' | awk 'END{print NR}'` or the difference is named; our 37\nbook folders each map to exactly one row."
+ },
+ "E0.6": {
+  "sha": "b3a378bd849b",
+  "text": "### E0.6 — the class spell list census (opus; no cargo)\nFor every spellcasting class in our data, list the spells PCGen gives the class (from the pinned data's spell\n`CLASSES:` lines, every book) and the spells our engine accepts for it (the 12 `*_SPELL_LIST` tables,\n`class_spell_levels::class_spell_level`, and each class's `unmet_*_known_spell_conditions` rule). Output:\n`artifacts/epic_0/class-spell-lists.tsv`, one row per (class, spell): PCGen level, our level or `absent`, the\nbook. The per-book `SPELL_LIST.json` rows carry no class, so they cannot answer this; the census says which\nsource can.\n**Acceptance:** the six Olaf spells (Allegro, Blistering Invective, Chord of Shards, Compel Hostility, Masterwork\nTransformation, Tap Inner Beauty) are rows with a Bard level from PCGen and `absent` on our side; the file has a\ncount line per class with its command."
+ },
+ "E0.7": {
+  "sha": "2cdd139725fc",
+  "text": "### E0.7 — the multiclass member census (opus; cargo 1)\nA slow-tier test that asks `multiclass_fold::multiclass_mix_rejections` about every class we hold, at each level\n1 to 20, as one member of a two-class mix, and prints each rejection with its reason\n(`MULTICLASS_CLASS_UNSUPPORTED`, `SAVE_SHAPE_UNKNOWN`, `SAVE_SHAPE_DEGRADED`, `SAVE_SHAPE_UNRECOGNIZED`,\n`PRESTIGE_REQUIRES_BASE_CLASS_LEVELS`). Output: `artifacts/epic_0/multiclass-members.tsv`.\n**Acceptance:** the test runs and prints a count per reason; Skald and Shifter rows are present; the total number\nof (class, level) pairs is printed with the count of classes it used.\nSymbols: `multiclass_mix_rejections`, `is_supported_multiclass_mix`."
+ },
+ "E0.8": {
+  "sha": "00bba0549de1",
+  "text": "### E0.8 — the `.pcg` line census (opus; no cargo)\nFor every line kind in PCGen's own test characters and in the local samples (read through `CODEX_SAMPLE_DIR`,\nnever copied), list where `crates/codex-ingest/src/pcg_import/map.rs` `MAPPING` sends it and which app field\nholds that kind of thing. Output: `artifacts/epic_0/pcg-line-routing.tsv`: line kind, count, today's target, the\nright target, verdict (`right`, `custom-wrong`, `dropped`, `custom-right`).\n**Acceptance:** `LANGUAGE`, `CHARACTERBIO`, `DESC`, `NOTE` are rows with verdict `custom-wrong`; the receipt\nstates the file count it read and that no sample content is in the output (kinds and counts only)."
+ },
+ "E0.9": {
+  "sha": "cc58bb4bedc1",
+  "text": "### E0.9 — the equipment name census (opus; no cargo)\nTwo lists over every equipment row the catalog serves (`equipment_resolver::equipment_catalog_rows`):\n(a) rows whose `name` is not the PCGen name of the same key (the \"Potion\" and \"Light Wooden Shield (Base)\" kind);\n(b) for every equipment line in the `.pcg` files of E0.8, whether `catalog.rs` `equipment_key` matches it, and if\nnot, whether the item is in the pinned PCGen data and in which book. Output:\n`artifacts/epic_0/equipment-names.tsv` and `equipment-unmatched.tsv`.\n**Acceptance:** `Potion of Cure Light Wounds` and `Darkwood Buckler` are rows of list (a); `Spider-silk Bodysuit`,\n`Estoc` and the Mulberry Pentacle ioun stone are rows of list (b) with their book; each list has a count line."
+ },
+ "E0.10": {
+  "sha": "1e16666de6bb",
+  "text": "### E0.10 — re-run the class-feature census; the table of counted things (opus; cargo 1)\nRun the census and commit its output as `artifacts/epic_0/class-feature-census.txt`. Correct\n`content-unit-inventory.md` where a baseline moved, with a `scripts/retro.py correction` per moved figure.\n**Acceptance:** `cargo test --locked -j 8 --lib ability_budget_class_features_census_every_class_granted_choice_site -- --ignored --nocapture`\nquotes `1 passed`; the unreachable rows are counted by cause with `awk`, and the counts are in\n`content-unit-inventory.md §1`."
+ },
+ "E0.P": {
+  "sha": "a70674b4111d",
+  "text": "### E0.P — the run plan (opus; no cargo)\nWrite `artifacts/epic_0/run-plan.md`: for each of runs A to D, the cards, the measured cost of one unit (one\nPCGen export, one import comparison, one book, one full suite), and the projected length. A projection past\n7 days stops the launch of that run (`workflow-instruction.md §12.2`).\n**Acceptance:** every figure in the plan has its command; the four projections are present."
+ },
+ "E0.MC": {
+  "sha": "4c65f3c17a77",
+  "text": "### E0.MC — merge check for Epic 0 (fable; cargo all)\n`workflow-instruction.md §10`. Re-run each census `--check`. DoD row 15: the seven process changes each exist with a test or a schema field.\n**Acceptance:** G-E0 in `acceptance-and-verification.md`."
+ },
+ "E1.1": {
+  "sha": "4b21a46129df",
+  "text": "### E1.1 — PCGen exports every printed value (opus; no cargo)\nExtend `scripts/oracle_harness/sheet-totals.txt.ftl` (weapon lines at `:86-93`; no range token today) and\n`pcg-gear.txt.ftl` so the export holds, for every weapon: name, each attack of the full attack, damage, critical\nrange and multiplier, range increment, and for firearms misfire and capacity; and every other value our printed\nsheet shows (AC with its parts, saves, skills, spells per day, DCs, speed, carried weight). Add a PDF: one run of\n`scripts/pcgen-run-character.sh` with PCGen's own PDF sheet per character, kept beside the text export.\n**Acceptance:** for PCGen's four Pathfinder test characters the export holds a `RANGE` line per ranged weapon and\none attack value per iterative attack; `file <character>.pdf` says PDF for each. The receipt lists every value\nthe printed sheet shows that PCGen cannot export, by name."
+ },
+ "E1.2": {
+  "sha": "88ae36702e11",
+  "text": "### E1.2 — the comparison compares every value and only goes down (fable; cargo 1)\n`crates/codex-ingest/tests/pcg_import_parity.rs` and `apps/desktop/src-tauri/src/pcg_import_parity_desktop.rs`:\ncompare every exported value (today: first attack number only, `number()` `:77-89`; a weapon Codex lacks is\ndropped, desktop `:184`). A value Codex does not have is a difference, not a skip. The ledger keeps one allowed\nreason only: `ruled` (a rule difference the operator ruled on, with the ruling's section). `fixable` no longer\npasses. The test fails when the difference count is above the committed number in\n`tests/fixtures/pcg_characters/difference-count.txt`, and that number is never raised by a card.\n**Acceptance:** with the count file set to the measured number the two tests pass; with one extra injected\ndifference they fail and name it; `awk` over the ledger finds no `fixable` row.\nSymbols: `PF_DESKTOP_TOTALS`, `pcg_import_parity`."
+ },
+ "E1.3": {
+  "sha": "09671bcdd73f",
+  "text": "### E1.3 — the builds (opus; no cargo)\n`tests/fixtures/pcg_characters/builds.tsv`: one build per Pathfinder 1e class we hold (the class list from\n`data/sheet_rules/*/class/`), each from a build that people really play, with its source link; level from a\nseeded generator (`--seed` recorded; range 1 to 20); at least 6 multiclass builds, one of them Skald/Shifter; one\ndrow; containers in at least 3; every one of the 16 `BodySlot`s filled on every character at level 3 or above;\nmagic or special-material armour and weapons, not plain starting gear. No text is copied from a build page: the\nrow holds class, level, race, feats, gear names and the link.\n**Acceptance:** `python3 scripts/oracle_harness/check_builds.py` (*new*, with a test) exits 0: one row per class,\n≥ 6 multiclass, ≥ 1 drow, the slot rule, a link per row."
+ },
+ "E1.4": {
+  "sha": "59f3c06d52fb",
+  "text": "### E1.4 — make the characters in PCGen (opus; no cargo)\nA generator in `scripts/oracle_harness/` (the pattern of `charbuild_remainder_generate.py` `write_pcg`) turns each\n`builds.tsv` row into a `.pcg`, loads it in the pinned PCGen, and commits the `.pcg`, its value export and its\nPDF under `tests/fixtures/pcg_characters/<slug>/`. A build PCGen refuses is fixed in the row, not left out.\nFill E0.5's \"books a test character needs\" column.\n**Acceptance:** `ls tests/fixtures/pcg_characters/*/*.pcg | awk 'END{print NR}'` equals the row count of\n`builds.tsv`; PCGen's export for each has no error line; the licence of every file is ours (made by our script)."
+ },
+ "E1.5": {
+  "sha": "8767a57075b1",
+  "text": "### E1.5 — Drizzt Do'Urden in PCGen (opus; no cargo)\nBuild him from the 3rd edition printing, converted to Pathfinder 1e (`decisions.md §10`, D-7): class levels, the\ntwo scimitars, the armour, the figurine. Where Pathfinder has no such thing, the build row says so; E4.12 adds it\nthrough the Custom tab. Commit `tests/fixtures/pcg_characters/drizzt_dourden/` with the `.pcg`, the export, the\nPDF and `conversion-notes.md` (each choice, one line; no copied text).\n**Acceptance:** PCGen loads the file with no error line; `conversion-notes.md` has one line per choice."
+ },
+ "E1.6": {
+  "sha": "014fccafc70c",
+  "text": "### E1.6 — the local samples check (opus; cargo 1)\nOne test per workspace that reads `CODEX_SAMPLE_DIR` (unset = skipped and **said so in the output**, never a\nsilent pass) and imports every `.pcg` under it, printing per file: saved or not, and each \"Import Errors\" line.\nA small `.pcg` we write ourselves, with the Skald/Shifter shape, is the committed fixture for the same path.\nNo sample file, name or content enters the repo or a receipt; receipts carry counts.\n**Acceptance:** with `CODEX_SAMPLE_DIR=$HOME/workspace/outbox/codex/samples` the test prints 38 file results;\nwithout it the output holds `skipped: CODEX_SAMPLE_DIR is not set`."
+ },
+ "E1.7": {
+  "sha": "f26879129e61",
+  "text": "### E1.7 — the baseline difference table (fable; cargo 1)\nRun E1.2's comparison over every committed character and write\n`artifacts/epic_1/difference-table.tsv`: character, value, PCGen, Codex, mechanism (one short name per cause).\nGroup by mechanism with counts. Each mechanism with no card becomes a card under E4.13 (added to the board in\nthis commit). Put each `codex-rule` row to the operator once, with the rule quoted, in `progress.md ## Operator\nquestions`; until a reply, the row counts as a difference.\n**Acceptance:** the table's row count equals the comparison's printed difference count; every row has a\nmechanism; every mechanism names a card id that is a row of `kanban.md`."
+ },
+ "E1.MC": {
+  "sha": "0ce440573927",
+  "text": "### E1.MC — merge check for Epic 1; closes Run A (fable; cargo all)\n`workflow-instruction.md §10`, and the Run A report with the re-measured projections of runs B and C.\n**Acceptance:** G-E1."
+ },
+ "E2.1": {
+  "sha": "a500caeb6578",
+  "text": "### E2.1 — a redacted identifier keeps a neutral name (fable; cargo 1)\nToday the whole token value becomes `[redacted PI]` (`enrich_class_raw_tokens.rs:86-96` `screen_field_value`;\n`cache_gen/enrich_raw_tokens_shared.rs:129`; `cache_gen/class_feature.rs:1138`, `:1180`;\n`pcgen_import/member_typing.rs:224`). Change the redaction so that only the Product Identity word is replaced by\nits neutral key (`codex_neutral_name::neutral_key`, the existing precedent), in the four value shapes the census\nnames: a `<Class>LVL` counter, a pool category name, a type tag, a record name. Edit the data in place by script\nfrom a map file; never regenerate the corpus (`decisions.md §13`).\n**Acceptance:** the PI guards still pass (`cargo run --locked -p codex-ingest --bin declared_pi_shipping_audit`;\n`bash scripts/verify.sh --only pi-sweep --only declared-pi-audit`); no blacklist term appears in a changed value\n(the 5th audit, `acceptance-and-verification.md` G-W5).\nSymbols: `screen_field_value`, `scrub_name_pi_tokens`, `redact_concatenated_blacklist_tokens`, `screen_member_tags`, `neutral_key`."
+ },
+ "E2.2": {
+  "sha": "63ec17de8b0c",
+  "text": "### E2.2 — the converter and the readers accept the neutral name (opus; cargo 1)\n`sheet_rule/table.rs:349` and `convert.rs:1486`, `:1497` refuse a redacted token. With E2.1 the token is a\nneutral name: convert it. Update the readers: `class_feature_vars.rs:340`, `pool_pick.rs:160`, the census causes\n(`ability_budget.rs:2333`, `:2752`, `:2756`, `:2904`), `sheet_rule_convert_gate.rs:431`, `:487`, `:550`.\n**Acceptance:** the census prints 0 rows with cause `PI redaction:` (35 at baseline)."
+ },
+ "E2.3": {
+  "sha": "7151d496a385",
+  "text": "### E2.3 — the seven converter sites (opus; cargo 1)\nSix sites whose grantor is not converted, and the one chain that reaches no class (\"Haunted Implement ~ Trickster\nSpirit\"). Each is converted, or shown with its source line to be unreachable in PCGen too, in which case it\nleaves the census population with that proof in the fixture.\n**Acceptance:** the census prints 0 rows with cause `converter:`."
+ },
+ "E2.4": {
+  "sha": "fee8ced466bd",
+  "text": "### E2.4 — the six engine-gate sites (opus; cargo 1)\nEach gate that no character can meet is fixed in the engine (the variable is declared and contributed), named by\n`converted_gate_cause` (`ability_budget.rs:2303`).\n**Acceptance:** the census prints 0 `unreachable` rows; `UNREACHABLE_CARDS` (`:2596-2600`) is removed with its\ndoc comment (`:2297-2302`)."
+ },
+ "E2.5": {
+  "sha": "b8aebb8959f8",
+  "text": "### E2.5 — Custom tab adds for feats and ability pools (opus; cargo 1; hub)\nNew grant targets in `validate_custom` (`character_custom.rs:293-327`) and `GRANT_TARGETS` (`customModel.ts:159-163`):\na feat (`feat_budget`), and an ability pool pick by sub-tab. Many rows are allowed; each has an amount and a\nnote. The amount feeds `feat_budget_for` (`character_hub.rs:951`; callers `:5357`, `:1020`, `:2108`;\n`character_ledger.rs:373`, `:764`) and `budget_at_root` (`abilities.rs:151`) and `ability_budget_now`\n(`character_hub.rs:1035`), the way `imported_favored_bonuses` (`abilities.rs:143-147`) already feeds a grant\ninto a budget.\n**Acceptance:** a test adds one feat past the budget and is refused; adds a `+1 feat` grant; the same add is\nadmitted with no override flag; removing the grant shows the character one over its maximum.\nSymbols: `validate_custom`, `feat_budget_for`, `budget_at_root`, `GRANT_TARGETS`."
+ },
+ "E2.6": {
+  "sha": "0a400b84a819",
+  "text": "### E2.6 — spells and skill points are policed in the backend (opus; cargo 1; hub)\n(a) Spells: for a caster who **knows** spells (the Sorcerer kind), a spell above the known count at its level is\nrefused. A **spellbook has two ways in** (`decisions.md §11a`). \"Add to spellbook\" is refused above the class's\nper-level number (`book_limit`, `character_ledger.rs:297`; no refusal today) and for a spell level the\ncharacter cannot cast now. \"Copy from a spellbook\" is never refused for count or level; the spell must be on\nthe class list. Each saved spell records its way in, and a file saved before this card reads as \"add\". The `spellsOutsideClassList` switch no longer admits a spell above the known count\n(`pf1_adapter.rs:1508-1510`). A Custom add `+N spells known at level L` raises the count. (b) Skill points: the `skill_points` grant is applied in the\nbackend, not only in `customModel.ts:286`, `:304`; a save with more ranks than the total is refused.\n**Acceptance:** tests for each class from `grep -rn \"unmet_.*_known_spell_conditions\\b\" src/rules_core/pilot_compute | grep \"fn \"`\none over is refused; with the add it is admitted; with only `spellsOutsideClassList` on it is still refused.\nWizard tests: \"add\" one above the per-level number is refused; \"add\" a spell level not yet castable is\nrefused; \"copy\" admits both, and 50 spells of one level; a character saved before this card loads."
+ },
+ "E2.7": {
+  "sha": "a1ac9fb6ee05",
+  "text": "### E2.7 — the note prints on the math sheet (opus; cargo 1)\n`print/blocks/math.rs:11-31` prints `row.derivation` only. Each grant's amount and note become part of the\nderivation of the number they change (feat count, pool count, spells known, skill points, hit points, ability\nscore).\n**Acceptance:** `print_pf_blocks` test: a grant with the note \"GM granted after the big fight\" prints that text\non the math sheet row of the number it changed, for all six targets."
+ },
+ "E2.8": {
+  "sha": "84f19ac078a8",
+  "text": "### E2.8 — remove the two count switches; old files load (fable; cargo 1; hub; sheet)\nRemove `IgnoreFeatBudget` and `IgnoreAbilityBudget` from every file in `technical-design.md §2.3`'s list (enum\n`character_ledger.rs:114`, `:118`; fields `character_custom.rs:137`, `:146`; refusals `character_hub.rs:5357-5362`,\n`abilities.rs:295-300`, `:339`, `:360`; print `blocks/mod.rs:104`, `:108`, `extras.rs:46`, `:50`; the TS files).\n**A saved `ledger.json` that holds `\"override\":\"ignoreFeatBudget\"` must load:** the reader maps the two old\nvalues to \"no override\" (D-2), with a test that loads a file written before this card.\n**Acceptance:** `git grep -n -i 'ignoreFeatBudget\\|ignoreAbilityBudget' -- apps src crates | awk '!/legacy/' | awk 'END{print NR}'`\n→ 0 outside the one reader; the old-file test passes; `customModel.test.ts` counts 10 toggles.\nSymbols: `OverrideFlag`, `Overrides`, `OVERRIDE_TOGGLES`, `withBudgetOverride`, `ignoreBudget`."
+ },
+ "E2.9": {
+  "sha": "a65488d065da",
+  "text": "### E2.9 — a repeatable pick counts once per copy (opus; cargo 1)\n`MULT:YES` sets `repeatable` (`convert.rs:2114`); `STACK` is dropped (`:2115`). Keep `STACK`. Where the rule\nstacks, the effect counts once per copy: today `HeldSet.rules` is a map by rule id (`sheet_rule.rs:1747`), so a\nsecond copy collapses. A census lists every `MULT:YES` record in the pinned data and whether ours carries the\nmark.\n**Acceptance:** a test takes the favored-class bonus hit point twice and reads +2; takes a `MULT:YES`,\n`STACK:NO` pick twice with two different choices and reads both; the census prints 0 records where PCGen says\n`MULT:YES` and ours is not repeatable."
+ },
+ "E2.10": {
+  "sha": "3d45db2d9674",
+  "text": "### E2.10 — a repeatable pick shows its count (opus; cargo 1)\n`abilitySubTabModel.ts:101` makes one row per id and `AbilitySubTab.tsx:180` uses `key={row.id}` (two copies get\nthe same key). Show one row with \"x2\" and an add and a remove; the printed sheet\n(`print/blocks/abilities.rs:31-45`) prints the count.\n**Acceptance:** the model test and the print test show `x2`; a UI smoke row takes a pick twice and reads `x2`."
+ },
+ "E2.MC": {
+  "sha": "627844f36438",
+  "text": "### E2.MC — merge check for Epic 2 (fable; cargo all)\n**Acceptance:** G-E2; DoD rows 1 to 4."
+ },
+ "E3.1": {
+  "sha": "bac4ab075f81",
+  "text": "### E3.1 — Drop keeps contents; Discard asks (opus; cargo 1; hub)\nA test proves Drop (`move_equipment_copy_at_root`, `character_hub.rs:6761`, to `NotCarried`) keeps the contents\ninside. Discard of a filled container (`discard_equipment_copy_at_root`, `:5924`) asks \"Empty first?\": Yes moves\nthe contents to Carried (today's behaviour), No discards all (new: `left_behind_stay` has no such path), Cancel\ndoes nothing. The question uses the inline confirm of `GearScreen.tsx:186`.\n**Acceptance:** three backend tests (Yes, No, Cancel) and one for Drop; a UI smoke row for the question.\nSymbols: `discard_equipment_copy_at_root`, `take_pieces_at_root`, `forget_copy_in_sets`."
+ },
+ "E3.2": {
+  "sha": "5cae98d56906",
+  "text": "### E3.2 — an emptied container joins its stack (opus; cargo 1; hub)\nA test: two identical sacks, fill one, empty it; `list_held_equipment_stacks_at_root` (`:6034`) returns one row\nof 2. If the test passes on the pre-change tree, the card is `declined` with that proof and the lead closes it\nas already true (`same_stack` `:6690`, `holds_anything` `:6059`).\n**Acceptance:** the test passes; a sack with a different name or state stays its own row."
+ },
+ "E3.3": {
+  "sha": "9df01647a656",
+  "text": "### E3.3 — iterative attacks (opus; cargo 1)\nThe engine has no iterative attack (reference pass, `decisions.md §14`). Add explanation rows for each attack of\nthe full attack from base attack bonus (+6/+1, +11/+6/+1, +16/+11/+6/+1), for table weapons\n(`ground_per_weapon_combat_totals`, `feat_pillar_and_pool_aggregation.rs:2904`) and corpus weapons\n(`corpus_weapon_attack_rows`, `pilot_compute_corpus.rs:811`). Print the rule; do not simulate a round\n(haste, two-weapon and natural attacks are named in \"Does not cover\" unless E1.7 lists them).\n**Acceptance:** Aonghus's first weapon reads three attacks, 5 apart; a base attack bonus of +5 reads one."
+ },
+ "E3.4": {
+  "sha": "ef96bdd78638",
+  "text": "### E3.4 — the damage ability can change (opus; cargo 1)\n`str_damage_modifier_for` (`damage_total.rs:417`) uses Strength only. A census lists every feat and class feature\nin our data that changes the damage or attack ability (Slashing Grace, Fencing Grace, Dervish Dance, Starry\nGrace, Agile property, Swashbuckler and Gunslinger Dexterity to damage, two-handed 1.5 times, off-hand half).\nEach is a rule row the engine applies with its explanation.\n**Acceptance:** the census is committed with its count; a test per row; Aonghus's Mourn reads `2d4+8`."
+ },
+ "E3.5": {
+  "sha": "0e2957ff1a41",
+  "text": "### E3.5 — the critical range (opus; cargo 1)\nImproved Critical applies to table weapons only (`:3114-3129`); keen is not found. Apply both to every weapon\nrecord, and never both at once.\n**Acceptance:** Mourn reads `17-20 x2` on the tab and the printed sheet."
+ },
+ "E3.6": {
+  "sha": "918da2fd10a2",
+  "text": "### E3.6 — range bands and firearm lines (opus; cargo 1)\n`weapon_range_increment` (`damage_total.rs:1172`) exists. Add: the band table (−2 per increment; thrown 5\nincrements, projectile 10), and for firearms the touch-AC bands (first increment for early firearms), misfire and\ncapacity as data fields (today misfire is prose in `Special`, and capacity is absent; e.g.\n`data/sheet_rules/ultimate_combat/equipment/rifle_pepperbox.json`), filled from the pinned data by script.\nFirearm attack terms the difference table names (Gunslinger gun training) are rows here.\n**Acceptance:** every record with the `Firearm` tag has misfire and capacity or is named in the receipt with its\nPCGen line; the rifle reads `+18/+13/+8` at band 1 and 2 less per band."
+ },
+ "E3.7": {
+  "sha": "04fdaae40d43",
+  "text": "### E3.7 — the Weapons tab shows them (opus; no cargo; sheet)\n`WeaponRow` (`weaponsTabModel.ts:40-75`) gains the total to-hit, each iterative attack, the range increment and\nthe band table, the firearm lines. Every number is an engine explanation row, never re-derived in TypeScript.\n**Acceptance:** `weaponsTabModel.test.ts`; a UI smoke row reads the three attacks and band 2 of the rifle."
+ },
+ "E3.8": {
+  "sha": "a31cd1673ea6",
+  "text": "### E3.8 — the printed sheet shows them (opus; cargo 1)\n`weapons()` in `print/blocks/gear.rs:102` prints one attack and the increment. Print each iterative attack, the\nband table and the firearm lines.\n**Acceptance:** `print_pf_blocks` test; the lead reads the printed PDF of Aonghus's shape (the committed\nSwashbuckler/Gunslinger build) and quotes the weapon block."
+ },
+ "E3.MC": {
+  "sha": "6aee1f9450ff",
+  "text": "### E3.MC — merge check for Epic 3 (fable; cargo all)\n**Acceptance:** G-E3; DoD rows 5 and 6."
+ },
+ "E4.1": {
+  "sha": "6fec071a94e3",
+  "text": "### E4.1 — class spell lists from every book (opus; cargo 1)\nFrom E0.6: every class's spell list becomes complete across the books we hold. Skald reads the Bard list plus the\nlater books (`unmet_skald_known_spell_conditions`, `class_bard_skald.rs:1966`, reads `bard_spell_level` only).\nThe lists are data under `data/rules_tables/`, filled by script from the pinned data, with the licence step.\n**Acceptance:** E0.6's census prints 0 `absent` rows for books we hold; the six Olaf spells are accepted."
+ },
+ "E4.2": {
+  "sha": "23d1594662b9",
+  "text": "### E4.2 — every class mix (opus; cargo 1)\nFrom E0.7: each rejection reason is cleared for every class and level. *\"There is no such thing as an\nunsupported mix\"* (operator).\n**Acceptance:** E0.7's census prints 0 rejections; `is_supported_multiclass_mix` has no caller that refuses, or\nis removed."
+ },
+ "E4.3": {
+  "sha": "e358775f9594",
+  "text": "### E4.3 — the worn-items refusal (opus; cargo 1)\n`worn_items_this_path_cannot_read` (`feat_pillar_and_pool_aggregation.rs:3234-3249`) reaches the user only\ntogether with another refusal (`pf1_adapter.rs:813-821`). Prove that with a test; then make the headless\ndiagnostics that the corpus path supersedes not reach the user at all.\n**Acceptance:** an import with worn magic items and one other refusal lists the other refusal and no\n\"this path holds no numbers\" line."
+ },
+ "E4.4": {
+  "sha": "aa785c861c62",
+  "text": "### E4.4 — the import leaves out what the engine refuses, and lists it (fable; cargo 1; hub)\nD-1. `import_pcg_json` (`character_hub.rs:8819-8851`) removes the character folder unless the result is `Saved`\n(`:8847`). New: when `resolve_unified_pilot_snapshot` returns claim-blocking diagnostics, the import removes the\nnamed element (a spell, an item, a feat, a class feature pick) from the request, records it, and tries again,\nuntil the character computes. A class level is never removed: a class the engine cannot compute is E4.2's\ndefect. The record becomes an `## Import Errors` section in `bio.notes` (beside `notes_block`, `map.rs:1048`),\none line per thing: what, why, in plain words. `LoadCharacterScreen.tsx:424` shows \"Imported with N errors\" and\nopens the sheet.\n**Acceptance:** the committed Skald/Shifter fixture with one invented spell imports, saves, and the notes hold\none line for that spell; a file PCGen itself loads never ends in `Import failed` across the committed set and\n`CODEX_SAMPLE_DIR`.\nSymbols: `import_pcg_json`, `import_character_from_json`, `resolve_unified_pilot_snapshot`, `blockedMessageFromDiagnostics`."
+ },
+ "E4.5": {
+  "sha": "8baac110227f",
+  "text": "### E4.5 — the report prompt (opus; cargo 1)\nAfter an import with errors, one prompt shows the exact text to send and asks. Yes calls `send_report`\n(`report_api.rs:151`; `routeReport`, `feedback/reportRoute.ts:29`). The body holds the error lines and the app\nand PCGen versions; never the character's name, biography, notes or the file (D-6). The body stays under\n`MAX_BODY_BYTES`: a longer list is cut with \"and N more\". Each outcome (`Sent`, `Unavailable`, `Rejected`,\n`NoNetwork`, `TimedOut`) is shown as what it is; a build with no key says reports are not available.\n**Acceptance:** a test builds the body for 500 errors and it is under 8,192 bytes; a test proves the name and\nnotes are absent; a UI smoke row declines and nothing is sent."
+ },
+ "E4.6": {
+  "sha": "3aeed90df517",
+  "text": "### E4.6 — languages, biography and notes in their own fields (opus; cargo 1)\n`BioWire` (`wire.rs:119-131`) gains `languages` and `biography`; `map.rs` `MAPPING` (`:73`, `:84-106`) and\n`close_biography` (`:1470-1483`) stop making the \"Languages\" and \"Biography\" custom feats; `CharacterBioDto`\n(`character_hub.rs:7889-7918`) already has the fields. Every `custom-wrong` row of E0.8 is fixed here.\n**Acceptance:** E0.8's census prints 0 `custom-wrong` rows; an import test reads the languages on the sheet."
+ },
+ "E4.7": {
+  "sha": "a1644f35e7cc",
+  "text": "### E4.7 — wrong record names (opus; cargo 1)\nFrom E0.9 list (a): fix each row's `name` in place by script from a map file (the two known: every potion whose\nname is \"Potion\"; `Darkwood Buckler` named \"Light Wooden Shield (Base)\").\n**Acceptance:** E0.9 list (a) prints 0 rows; the imported potions read \"Potion of Cure Moderate Wounds\" x2 and\n\"Potion of Cure Light Wounds\" x4."
+ },
+ "E4.8": {
+  "sha": "09844585b910",
+  "text": "### E4.8 — item matching (opus; cargo 1)\nFrom E0.9 list (b): every `.pcg` item that is in our data under another name form matches\n(`catalog.rs:200` `equipment_key`, `:46` `fold`; `map.rs:852-890` `read_item`): PCGen's `Name (Variant)` forms,\ncustomised items by their base and their added properties.\n**Acceptance:** list (b) prints 0 rows of kind `in our data, not matched`."
+ },
+ "E4.9": {
+  "sha": "a26134d4a34f",
+  "text": "### E4.9 — a player's own item keeps its numbers (opus; cargo 1)\n`custom_item` (`map.rs:1126-1140`) writes text only. An item PCGen holds that our data lacks, or that the player\nmade, keeps its armour bonus, check penalty, weight, damage and slot as custom bonus rows the engine reads\n(`character_custom.rs:581-597`), and is listed under \"Import Errors\" as \"not in our books: kept as your own item\".\n**Acceptance:** an invented armour with +3 armour bonus imports and the Defense tab's \"AC by source\" has its row."
+ },
+ "E4.10": {
+  "sha": "cf1a9ad8a42f",
+  "text": "### E4.10 — the path for a new Pathfinder book (fable; cargo 1)\nThe pipeline cannot take a book today (`decisions.md §14`). Build the smallest path: an inventory producer for\nbooks outside the frozen `docs/work-inventory.json` (the Starfinder producer is the model); the closure reads\nbook folders from one table, not `EXTRA_BOOK_DIRS` plus hand lists; a Player Companion row in\n`docs/governance/license-matrix.md` and a §4 override in `docs/governance/ogl-pi-blacklist.md`. Write the list\nof files a new book changes (`technical-design.md §4.3`) as a checker, `scripts/book_onboarding_check.py`.\n**Acceptance:** `python3 scripts/book_onboarding_check.py <book>` (*new*, with a test) prints, for a book not yet\nin, every pinned place it is missing from and exits 1."
+ },
+ "E4.11": {
+  "sha": "7730258ba807",
+  "text": "### E4.11 — Adventurer's Armory 2 and Melee Tactics Toolbox (opus; cargo 1)\nBring both in through E4.10's path, with the licence step and the 5th audit, and any other book E1.4 says a test\ncharacter needs. AA2's third-party line: D-9.\n**Acceptance:** `python3 scripts/book_onboarding_check.py` exits 0 for each; the Spider-silk Bodysuit and the\nEstoc import as catalog items and the bodysuit's armour bonus is in the AC; every pinned count the book moves is\nupdated with its command."
+ },
+ "E4.12": {
+  "sha": "3d609df95e2e",
+  "text": "### E4.12 — Drizzt is a starter character (opus; cargo 1; hub)\nImport E1.5's file. What does not come through is added with the Custom tab and the overrides, each with its\nnote. Add a `StarterSeed` (`starter_seeds()`, `character_hub.rs:2661`); a seed that does not compute is refused\n(`:2884-2886`). Write the exception in `docs/governance/ogl-pi-blacklist.md`: one name, by the operator's ruling\nof 2026-12-03, no copied text, not a precedent.\n**Acceptance:** `restore_starter_characters` restores him; the receipt lists each custom entry and override with\nits note; the comparison for his file has 0 differences outside those entries."
+ },
+ "E4.13": {
+  "sha": "643227ba11c5",
+  "text": "### E4.13 — clear the difference table (opus; cargo 1)\nThe population is `artifacts/epic_1/difference-table.tsv`. E1.7 added one card per mechanism (E4.13a, b, …).\nThis card is `complete` when every one of those is, and the committed number in `difference-count.txt` is 0.\nKnown mechanisms at authoring: the armour bonus of an unresolved item (E4.9, E4.11), names (E4.7), damage\nability (E3.4), critical range (E3.5), iterative attacks (E3.3), firearm attack (E3.6).\n**Acceptance:** `cat tests/fixtures/pcg_characters/difference-count.txt` → `0`; the two comparison tests pass."
+ },
+ "E4.MC": {
+  "sha": "4a0c68d5346f",
+  "text": "### E4.MC — merge check for Epic 4 (fable; cargo all)\n**Acceptance:** G-E4; DoD rows 7 to 12."
+ },
+ "E5.1": {
+  "sha": "48c89598a99b",
+  "text": "### E5.1 — the editor and its round trip (opus; no cargo)\nAdd `@mdxeditor/editor` (a named dependency the operator asked for). One component, `apps/desktop/src/editor/`,\nwith the same props as `MarkdownEditor.tsx`. First test: the byte round trip of `roundTrip.ts` over\n`editor/fixtures/` — a file opened and saved with no edit is byte-identical. If MDXEditor rewrites a fixture,\nthe card finds the setting that stops it or names the shape, and the lead puts the choice to the operator.\n**Acceptance:** the round-trip test passes for every fixture, or the receipt lists each shape that changes."
+ },
+ "E5.2": {
+  "sha": "0e34356e4f41",
+  "text": "### E5.2 — wikilinks, image drop, autosave, the limit (opus; no cargo)\nCarry `wikilinks.ts`, `imageDrop.ts`, `autosave.ts` and the `MAX_EDITABLE_BYTES` read-only rule into the new\ncomponent. Their seven test files keep what they assert.\n**Acceptance:** the seven tests pass against the new component; tests before = tests after."
+ },
+ "E5.3": {
+  "sha": "93cb39dbd933",
+  "text": "### E5.3 — the campaign tabs use it (opus; no cargo)\n`AdventureLogTab.tsx:122`, `PartyResourcesTab.tsx:59`, `WikiTab.tsx:266`, `MapsTab.tsx:341`.\n**Acceptance:** the UI smoke rows of the four tabs pass; a new row types in the Wiki tab, saves, reopens."
+ },
+ "E5.4": {
+  "sha": "70b0e0c1c41d",
+  "text": "### E5.4 — the text boxes use it (opus; no cargo; sheet)\nThe field list of `decisions.md §8`: Biography and Notes (`CharacterSheet.tsx:627` `FreeTextTab`), the campaign\ndescription (`CreateCampaignScreen.tsx:144`, `EditCampaignScreen.tsx:208`), the custom record description and\nrest text (`CustomDialog.tsx:136`, `:176`), the item description (`CreateItemDialog.tsx:69`), the DM toolkit\nnotes (`DmToolkitScreen.tsx:422`, `:430`). Not the bug report form (D-8). The stored value stays Markdown text\nin the same field.\n**Acceptance:** `grep -rIl '<textarea' apps/desktop/src --include=*.tsx | grep -v '\\.test\\.'` lists `App.tsx`\nonly; a UI smoke row writes a heading and a list in Notes and reads them back."
+ },
+ "E5.5": {
+  "sha": "7f47e801a16d",
+  "text": "### E5.5 — CodeMirror leaves (opus; no cargo)\nDelete `MarkdownEditor.tsx`, `Toolbar.tsx`, `livePreview.ts`, `readingView.ts` and what only they use; remove\n`@codemirror/*`, `@lezer/*`, `marked` from `apps/desktop/package.json` and the lock file.\n**Acceptance:** `grep -rlE \"from ['\\\"](@codemirror|@lezer|marked)\" apps/desktop/src | awk 'END{print NR}'` → 0;\n`npm run typecheck && npm test` pass; the bundle size before and after is in the receipt with its command."
+ },
+ "E5.6": {
+  "sha": "440b9e1f7501",
+  "text": "### E5.6 — the printed sheet renders Markdown (opus; cargo 1)\nBiography and notes print as raw lines (`print/blocks/core.rs:60-62`, `notes.rs:9`, `bio_notes.rs:33`). Convert\nheadings, bold, italic, lists and links to Typst content (Typst `=0.15.1`); anything else prints as plain text.\nNever pass user text to Typst as code.\n**Acceptance:** a print test: `**bold**` prints bold with no asterisks; a line `#import \"x\"` prints as those\ncharacters; the \"Import Errors\" section prints as a list."
+ },
+ "E5.MC": {
+  "sha": "ef4f9f4112c3",
+  "text": "### E5.MC — merge check for Epic 5 (fable; cargo all)\n**Acceptance:** G-E5; DoD row 13."
+ },
+ "E6.1": {
+  "sha": "6f0293ad96ac",
+  "text": "### E6.1 — the Starfinder choice census (opus; cargo 1)\nA test that lists every choice a Starfinder class, theme, race or archetype gives at each level, and for each:\ncan the player pick it on the sheet, change it, and is its gate and count enforced. Known gaps at authoring\n(`intake.md` 2c; confirmed at `sf_level_up.rs:331-342`, `sf_choices.rs:362-364`, `sf_creation.rs:407-423`,\n`:465`, `:533-536`). Output: `artifacts/epic_6/sf-choice-census.tsv`.\n**Acceptance:** the test prints a count per verdict; each gap names a card of E6.2 to E6.5 or a discovered one."
+ },
+ "E6.2": {
+  "sha": "4e3ba95d28e4",
+  "text": "### E6.2 — the ability code takes a game system (fable; cargo 1)\n`abilities.rs` is Pathfinder-only (`package()` `:162-163`, helpers `:59-129`) and `ability_budget` builds on\n`compute_pilot_base_chassis`. Give it a game-system parameter and the Starfinder base and facts. No Pathfinder\nnumber moves.\n**Acceptance:** every Pathfinder ability test passes unchanged; a Starfinder character's budget is read through\nthe same command."
+ },
+ "E6.3": {
+  "sha": "d87775425b8c",
+  "text": "### E6.3 — the Starfinder Abilities tab (opus; no cargo)\n`StarfinderCharacterSheet.tsx` has a button row (`:80-93`), no tab bar. Mount the existing `AbilitiesTab`\n(`AbilitiesTab.tsx`, `AbilitySubTab.tsx`) with the Starfinder sub-tabs the census names.\n**Acceptance:** a UI smoke row opens the tab on a Starfinder character and picks one ability."
+ },
+ "E6.4": {
+  "sha": "42fa887b11ea",
+  "text": "### E6.4 — Starfinder picks can be made and changed, with gates and counts (opus; cargo 1)\nEvery census row \"cannot pick\" or \"cannot change\" (exploits, drone mods, and the rest) is fixed; gates and\ncounts are enforced in the backend; the count add has the Pathfinder shape (D-10).\n**Acceptance:** the census prints 0 rows of those two verdicts."
+ },
+ "E6.5": {
+  "sha": "fe326fd77260",
+  "text": "### E6.5 — Starfinder skill ranks (opus; cargo 1)\nRanks are policed at the current level's maximum in the backend, and editable on the sheet.\n**Acceptance:** a test refuses one rank too many; the census row for skill ranks is `ok`."
+ },
+ "E6.6": {
+  "sha": "f20ed29fd95f",
+  "text": "### E6.6 — the Cyberpunk RED choice census (opus; cargo 1)\nThe same census for roles, role abilities and their sub-choices, cyberware, the deck, housing. Known gaps:\n`save_role_choices` (`cpr_creation.rs:1353`) is saved and never loaded outside tests, nor printed;\n`CprPurchase` (`cpr_improve.rs:77-94`) has no sub-choice; cyberware installs only; the deck screen computes and\ndoes not save; housing is read (`cpr/sheet.rs:714-724`) and never set. Lifepath and STATs are creation facts\n(D-11). Output: `artifacts/epic_6/cpr-choice-census.tsv`.\n**Acceptance:** a count per verdict; each gap names a card."
+ },
+ "E6.7": {
+  "sha": "3f166fed6cc9",
+  "text": "### E6.7 — role sub-choices are loaded, printed and asked for (opus; cargo 1)\n**Acceptance:** a saved sub-choice shows on the sheet and in `cpr_sheet_print.rs`; raising a Rank that gives a\nchoice asks for it."
+ },
+ "E6.8": {
+  "sha": "4d226f27411c",
+  "text": "### E6.8 — cyberware can be removed (opus; cargo 1)\n**Acceptance:** remove restores the Humanity rule the book states, with its explanation row; a test for each\ndirection."
+ },
+ "E6.9": {
+  "sha": "f3161cd89433",
+  "text": "### E6.9 — the deck and housing are saved (opus; cargo 1)\n**Acceptance:** a deck built on `CyberpunkDeckScreen.tsx` is on the saved character after a reload; housing can\nbe set and the sheet reads it."
+ },
+ "E6.MC": {
+  "sha": "ddf43a5a8204",
+  "text": "### E6.MC — merge check for Epic 6 (fable; cargo all)\n**Acceptance:** G-E6; DoD row 14."
+ },
+ "E8.1": {
+  "sha": "d4c5b31b43c5",
+  "text": "### E8.1 — what the spell surfaces show today (opus; cargo 1)\nA census, as a test: for every spellcasting class we hold, its kind (`spellbook`: has the add and the copy way, with the per-level number the class gives; `knows`;\n`prepares from the list`; `other`: extracts, psionics), each with the book line that says so, and for each of the tab (`spellsTabModel.ts`), the per-day model\n(`spellsPerDayModel.ts`), the add-spell window (`spellDialogModel.ts`) and the print blocks\n(`print/blocks/spells.rs:93` `spells`, `:199` `spellbook`): what it shows of `decisions.md §11a`'s list. A\nsecond list: every spell record and whether it holds component codes and a school; every equipment record that\nlets its user cast a spell, with the spell and the uses per day, or `not stated in the data`. Output:\n`artifacts/epic_8/spell-surface-census.tsv`, `spell-fields.tsv`, `item-spells.tsv`.\n**Acceptance:** a count per class kind; a count of spell records without component codes; a count of item-spell\nrecords; each gap names a card of E8.2 to E8.6 or a discovered one."
+ },
+ "E8.2": {
+  "sha": "4b177c2289df",
+  "text": "### E8.2 — the add-spell window filters (opus; no cargo)\nFilters for spell level, school, and domain (for a class that has domains). The filter values come from the\nspell records, not a list in TypeScript.\n**Acceptance:** `spellDialogModel.test.ts`: level 2 + Evocation lists only those; a UI smoke row sets both\nfilters and reads the first row.\nSymbols: `spellDialogModel`, `resolveAddSpellAffordance`."
+ },
+ "E8.3": {
+  "sha": "675ba0bbaf02",
+  "text": "### E8.3 — the Spells tab: a section per level, component codes (opus; no cargo; sheet)\nOne section per spell level (0, 1, 2, …), each with its heading and, for a caster who knows spells, \"known N of\nM\". Each spell shows its component codes (V, S, M, F, DF and the rest the data holds). No arcane or divine\ngrouping (D-17). Every spell record without codes (E8.1) gets them from the pinned data by script, with the\nlicence step.\n**Acceptance:** `spellsTabModel.test.ts`; E8.1's count of spell records without component codes is 0, or each is\nnamed with its PCGen line; a UI smoke row reads a level heading and one spell's codes."
+ },
+ "E8.4": {
+  "sha": "c344b89ae59b",
+  "text": "### E8.4 — spellbook casters: two buttons, per-day numbers, a spell not yet castable (opus; cargo 1)\nFor every class E8.1 calls `spellbook`: two actions on the Spells tab, \"Add to spellbook\" (shows \"N of M\nleft at this level\") and \"Copy from a spellbook\" (no count). Each spell row shows its way in.\nThe Spells tab states, for each spell level, how many spells the character may cast each day (the engine's\n`total_spells_per_day` rows; `per_day_id`, `print/blocks/spells.rs:64`). A spell in the spellbook of a level the\ncharacter cannot cast yet is shown and marked \"not castable yet\". No screen for choosing the day's spells is\nadded; if one exists, the census of E8.1 names it and the operator rules on it.\n**Acceptance:** a wizard test: the tab model holds a per-day number for every castable level; a copied level-5\nspell on a level-3 wizard is in the spellbook and marked; a UI smoke row uses each button once; the same test\nfor one other `spellbook` class of E8.1."
+ },
+ "E8.5": {
+  "sha": "8733955806de",
+  "text": "### E8.5 — item spells (opus; cargo 1)\nFrom E8.1's `item-spells.tsv`: an item the character wears or holds that gives a spell adds a row to an Items\nsection of the Spells tab: the item, the spell, the uses per day. The row is an engine explanation row. An item\nwhose data does not state the uses is listed in the receipt with its PCGen line and fixed in the data by script.\n**Acceptance:** a test equips one such item and reads its row; unequipping removes it; the receipt names the\ncount of item-spell records that state their uses, out of the census total."
+ },
+ "E8.6": {
+  "sha": "8ccbb97b2ead",
+  "text": "### E8.6 — the printed spell page (opus; cargo 1)\n`print/blocks/spells.rs`: per spell level, the number per day and that many tick boxes (D-19); for a caster who\nknows spells, the number known; each spell with its component codes; a part \"Spells from items\" with each item's\nrule and one tick box per daily use. Print the rule; the page does not track use.\n**Acceptance:** `print_pf_blocks` tests for a wizard, a sorcerer and a character with an item spell; the lead\nreads the three printed pages and quotes the level-1 line of each."
+ },
+ "E8.MC": {
+  "sha": "85a453a367f9",
+  "text": "### E8.MC — merge check for Epic 8 (fable; cargo all)\n**Acceptance:** G-E8; DoD rows 17 and 18."
+ },
+ "E7.1": {
+  "sha": "cb02ec093944",
+  "text": "### E7.1 — final acceptance, retrospective, sweep (fable; cargo all; gate)\n`workflow-instruction.md §11` steps 1 to 3.\n**Acceptance:** G-CL."
+ },
+ "E7.2": {
+  "sha": "de9ea03fa051",
+  "text": "### E7.2 — release notes and the pointer (opus; no cargo)\n§11 step 4. **Acceptance:** the sentinel is gone; the notes validator passes."
+ },
+ "E7.3": {
+  "sha": "f41f68fd00af",
+  "text": "### E7.3 — architecture docs (opus; no cargo)\n§11 step 5. **Acceptance:** the truth-up receipt is in `receipts.md §1`; the claims critic found no false line."
+ },
+ "E7.4": {
+  "sha": "8839c1137365",
+  "text": "### E7.4 — graphify, last (opus; no cargo)\n§11 step 6. **Acceptance:** the graphify receipt holds the indexed SHA = `origin/tranche-45`."
+ },
+ "E7.5": {
+  "sha": "5936276e4d41",
+  "text": "### E7.5 — the PR, the merge, the publish (opus; no cargo)\n§11 steps 7 and 8. **Acceptance:** `publish-tester-release.yml` on `develop` is green on three systems."
  }
-]
+}
 const PREFIX = "ENVIRONMENT (STC-45, binding \u2014 every rule here applies to you):\n- export PATH=\"$HOME/.cargo/bin:$PATH\"\n- export RETRO_ACTOR=stc45-<card-id>\n- PACKAGE=docs/stc/stc-45-abilities-feedback\n- ONE WRITER PER TREE. Your lane's tree is /home/ubuntu/workspace/repos/codex/.worktrees/stc45-<lane>\n  (lanes: main, tests, engine, gear, import, editor, systems, spells). If it does not exist, make it from the PUSHED branch:\n      git -C /home/ubuntu/workspace/repos/codex fetch origin tranche-45\n      git -C /home/ubuntu/workspace/repos/codex worktree add -b stc45/<lane> \\\n          /home/ubuntu/workspace/repos/codex/.worktrees/stc45-<lane> origin/tranche-45\n  Start EVERY command with `cd <your tree> &&`. Never write in /home/ubuntu/workspace/repos/codex itself or in\n  another lane's tree.\n- export CARGO_TARGET_DIR=/home/ubuntu/cargo-target/stc45-<lane>   # one per lane per source tree; NEVER under\n  /tmp; never shared across trees; never $HOME/cargo-target/release-check (the release check's own).\n- source scripts/compile-cache.sh   # after the export above: the shared compile cache. `ld.mold` must be on PATH.\n- DISK FIRST: `df -h /` before any build; a full sweep needs ~24 G free; if less, stop and report.\n- AT MOST 3 CARGO PROCESSES on the box: before any cargo command, `pgrep -x cargo | awk 'END{print NR}'` must\n  print < 3 (process NAME, never `pgrep -f`); else poll every 60 s inside this turn, up to 40 min.\n  A TIMING is taken on a sample (one crate or one test program), on a quiet box, and its JSON says `busy`.\n- NEVER `git stash`. NEVER `git add -A` (stage explicit paths). NEVER force-push.\n  `git status --porcelain` before EVERY write; if it lists a file you did not modify, stop and report.\n- TWO CARGO WORKSPACES: the repo root (src/, crates/) and apps/desktop/src-tauri are separate. A test filter\n  that matches 0 tests is a FAIL; quote the `N passed` line.\n- SOFTWARE ONLY: you do not change `jobs = 6`, the Proxmox host, a VM, or anything outside this repo.\n- HOT FILES: you edit apps/desktop/src-tauri/src/character_hub.rs only if your kanban row's Gate column says\n  `hub`, and apps/desktop/src/characterHub/CharacterSheet.tsx only if it says `sheet`. Otherwise return `declined`.\n- SAMPLES STAY OUT: the files under $HOME/workspace/outbox/codex/samples are read only through CODEX_SAMPLE_DIR.\n  You never copy one, name a character from one, or quote one in the repo or a receipt. Receipts carry counts.\n- DATA IS EDITED IN PLACE: you never regenerate the corpus. A change to more than 20 files, or to any file under\n  data/, is applied by a script from a map file you commit under $PACKAGE/artifacts/; never by hand edits.\n- LICENCE STEP: every record you add or change under data/ carries license, pi_field, pi_marker; the book has a\n  LICENSE.json; you run the 5th audit ($PACKAGE/acceptance-and-verification.md G-W5).\n- SAVED CHARACTERS LOAD: if you change a saved shape, add a test that loads a file written before your change.\n- ENGINE ROWS ONLY: a rules number shown on a tab or a printed sheet is an engine explanation row. You do not\n  derive one in TypeScript or in a print block. PRINT THE RULE; do not simulate play.\n- A TEST ADDS ITS INVENTORY ROW: docs/testing/test-inventory.tsv, then `python3 scripts/test_inventory.py render`\n  and `check`. A test is named by what it checks.\n- NAMES: no new file, test, function, type, module, string, fixture, data value or script names a package (SD-n,\n  sdN_, stc-n, tranche-n) or reads a path under docs/stc/. Comments and docs may.\n  `python3 scripts/package_name_guard.py --baseline scripts/package_name_guard_baseline.json` must exit 0.\n- FILES YOU OWN IS CLOSED: before your first write, run\n      python3 scripts/files_you_own.py <the symbols on your card's `Symbols:` line, or the paths it names> \\\n          | tee $PACKAGE/artifacts/<epic>/<card-id>/files_you_own.txt\n  and `graphify query \"<symbol>\"` from /home/ubuntu/workspace/repos/codex (read-only) for callers the script does\n  not list. A file you write that is outside that list is a fence exit you name in the receipt and log as\n  `scripts/retro.py incident`.\n- WAITS: a wait on a pid, a file or a run uses `python3 scripts/wait_for.py` (after E0.1 lands). It refuses a\n  thing that does not exist and always has a limit.\n- DEPENDENCIES: read $PACKAGE/kanban.md; if any `Depends on` of your row is not `complete`, return `declined`\n  naming it. Do no work.\n- TDD: run the card's acceptance command on the pre-change tree first; it must fail for the stated reason and\n  match the lead's RED in this prompt. Write the failing test, run it, QUOTE the failing line, make the smallest\n  change, run the targeted suites. If the RED does not reproduce, return `declined` with the mechanism.\n- CLIPPY before the first commit of any .rs change: `cargo clippy --locked --tests` in each touched workspace.\n- THE ORACLE: only through `eval \"$(bash scripts/fetch-pcgen-oracle.sh --check --quiet)\"`; never a literal path.\n- AUDITS: the identifier audit and the four-check wired-integration audit (\u00a76 step 5) on added lines, after the\n  local commit and before the push.\n- LONG RUNS: anything that may take > 10 min: write a not-run skeleton results file first, then\n  `nohup <cmd> > <log> 2>&1 & echo $! > <pidfile>` and poll inside this turn.\n- RECEIPTS: every figure carries the command that produced it and its denominator; count with awk or Python,\n  never `grep -o`; two implementations when a figure moves a baseline. State what your proof does NOT cover.\n- RETRO: emit `scripts/retro.py correction|incident|deferral|rework|resolution` the moment it happens; a\n  correction needs --verified-by.\n- AUTONOMOUS: no AskUserQuestion. A taste question takes decisions.md \u00a712's default and is logged. If only an\n  operator ruling can clear your blocker, return `blocked-escalated` naming the exact ruling, write scope or\n  precondition needed. Never defer DoD scope to a later package.\n- You get exactly ONE turn. Wait for slow work inside it. Commit and push before ending the turn, even for a\n  partial result.\n- FIRST COMMAND (wrong-base control):\n  cd /home/ubuntu/workspace/repos/codex/.worktrees/stc45-<lane> && test -d docs && test -d scripts \\\n    && test -f docs/stc/stc-45-abilities-feedback/kanban.md \\\n    && [ \"$(git rev-parse --show-toplevel)\" != /home/ubuntu/workspace/repos/codex ] \\\n    && git merge-base --is-ancestor dbf1b52b66 HEAD \\\n    || { echo 'WRONG BASE'; exit 1; }\n"
 const PROCEDURE = "## 6. Per-cycle procedure (runs inside the dispatched agent \u2014 \u00a72.2)\n\n**Environment rules, binding in every step:** the \u00a72.1 prefix verbatim.\n\n1. **Base check (a control):** the prefix's first command; then \u00a75's fetch + rebase; `CARD_BASE=$(git rev-parse HEAD)`.\n2. **Disk and load:** `df -h /`; the cargo wait; claim `CARGO_TARGET_DIR`.\n3. **RED:** run the card's acceptance command on the pre-change tree; it must fail for the stated reason and match\n   the lead's RED. Then write the failing test; run it; quote the failing line.\n4. **GREEN:** the smallest change; run the targeted suites; clippy before the first commit of any `.rs` change.\n5. **Commit locally** (explicit paths), then the dual audit on **added lines**:\n   ```bash\n   BASE_BRANCH=$(git merge-base HEAD origin/develop)\n   # Identifier audit\n   git diff --unified=0 \"${BASE_BRANCH}...HEAD\" -- src crates apps scripts tests tools data ':!**/__tests__/**' ':!**/*.test.*' \\\n     | awk '/^\\+/ && !/^\\+\\+\\+/' | grep -nE '\\b(sd[0-9]+_|SD[0-9]+_|Sd[0-9]+|t_[0-9a-f]{8,})' || echo 'OK_NO_BUNDLE_TAGS'\n   # Wired-integration four-check audit (docs/governance/no-stub-mvp-doctrine.md \u00a7\"Per-cycle audit\")\n   git diff --unified=0 \"${BASE_BRANCH}...HEAD\" -- 'apps/desktop/**/*.ts*' 'apps/desktop/src-tauri/**/*.rs' 'src/**/*.rs' 'crates/**/*.rs' ':!**/__tests__/**' ':!**/*.test.ts' ':!**/*.test.rs' \\\n     | awk '/^\\+/ && !/^\\+\\+\\+/' | grep -nE '\\b(STUB|MOCK|placeholder|not yet implemented|todo|fixme|hack)\\b' || echo OK_NO_TOKENS\n   git diff --unified=0 \"${BASE_BRANCH}...HEAD\" -- 'apps/desktop/**/*.tsx' 'apps/desktop/**/*.jsx' \\\n     | awk '/^\\+/ && !/^\\+\\+\\+/' | grep -nE 'onClick=\\{\\s*\\(\\)\\s*=>\\s*\\{\\s*\\}\\s*\\}|onClick=\\{undefined|onDoubleClick=\\{\\s*\\(\\)\\s*=>\\s*\\{\\s*\\}\\s*\\}|onDrop=\\{\\s*\\(\\)\\s*=>\\s*\\{\\s*\\}\\s*\\}' || echo OK_NO_NOOP_HANDLERS\n   git diff --unified=0 \"${BASE_BRANCH}...HEAD\" -- 'apps/desktop/**/*.ts' 'apps/desktop/**/*.tsx' 'apps/desktop/**/*.jsx' 'apps/desktop/**/*.rs' ':!**/__tests__/**' ':!**/*.test.*' \\\n     | awk '/^\\+/ && !/^\\+\\+\\+/' | grep -nE 'mockResolvedValue|mockReturnValue\\(|vi\\.mock\\(|__mocks__' || echo OK_NO_MOCK_LEAKS\n   git diff --unified=0 \"${BASE_BRANCH}...HEAD\" -- 'apps/desktop/**/*.ts' 'apps/desktop/**/*.tsx' 'src/**/*.rs' \\\n     | awk '/^\\+/ && !/^\\+\\+\\+/' | grep -nE '\"Would [^\"]*\"' || echo OK_NO_WOULD_STRINGS\n   ```\n   A rename card moves existing lines, and git may show moved lines as added. A hit on a moved, unchanged line is\n   attributed to its original commit (`git log -S`) and is not a new violation; the receipt says so per hit.\n   A single-token violation is fixed by a new commit and the audit re-run. A real stub, mock or \"Would \u2026\" string\n   in shipping code is non-self-healable (\u00a78).\n6. **Look at your own output.** A screen card: run the app with the `run-desktop` skill, do the action, and quote\n   what the screen says; add or update the UI smoke row (`apps/desktop/scripts/ui-smoke/spec.json`, then\n   `node scripts/ui-smoke/render-inventory.mjs`). A print card: make the PDF and read the block you changed. A\n   census card: run it on the real repo and on its failing fixture, and read both outputs. A data card: read 20\n   changed records end to end, chosen at random by a command the receipt quotes. An import card: import the\n   committed fixture and read the sheet.\n7. **Verify once at the widest scope the change reaches.** A root change: the root suite **and** the desktop\n   workspace. A desktop change: the desktop suite. A frontend change: `cd apps/desktop && npm run typecheck && npm\n   test`. A script change: its own tests and `bash scripts/verify.sh --quick`. Every MC runs all of them, holding\n   all three cargo slots. **Attribute every `test result: FAILED` to its `Running` line** by name. Do not repeat a\n   clean gate.\n8. **Receipt** to `artifacts/<epic>/<card-id>_cycle_receipt.md` (\u00a77). Update the card's `kanban.md` row and append a\n   `progress.md` cycle-log row **in the same commit**. A discovered card is added to `kanban.md`,\n   `epic-breakdown.md \u00a70` and the count in `acceptance-and-verification.md` G-CL in that same commit. Unfiltered\n   `git status --porcelain` prints nothing afterwards. Push via \u00a75.\n   Delete nothing of another lane. When your lane has no card left, delete your `CARGO_TARGET_DIR`.\n9. **Report:** status (`complete | partial | blocked-escalated | declined`), SHA, receipt path, audit results,\n   RED \u2192 GREEN lines, what you read, discoveries, next card.\n\n"
-const RECEIPT = " (every dispatched card)\n\n**Path:** `artifacts/<epic>/<card-id>_cycle_receipt.md`, where `<epic>` is `cycle_0` for C0, C1 and `epic_0` \u2026\n`epic_8` for E0 \u2013 E8. Evidence beside it under `artifacts/<epic>/<card-id>/` (logs, JSON, map files).\n\n**Schema** (every field present; \"n/a\" with a reason where a field does not apply):\n\n```markdown\n# Cycle <card-id> \u2014 <epic> / <text>\n\n- **Card ID:** <card-id>   **Model:** opus | sonnet   **RETRO_ACTOR:** stc45-<card-id>\n- **Commit SHA(s):** <sha>   **Base SHA:** <sha>   **Lane / tree:** <lane> / <path>\n- **Files touched:** <list>, or for a population card the map file and its row count\n- **FILES YOU OWN closure check:** <callers, registrations, second call sites listed before the first write>\n- **Acceptance criterion (verbatim from epic-breakdown.md):** <text>\n- **RED (pre-change command, exit code, failing line quoted; equals the lead's dispatch-log RED):** <text>\n- **GREEN (same command, output, `N passed` line):** <text>\n- **Figures:** <value> \u2014 <text: predicate and denominator> \u2014 <command> \u2014 <scope: `--workspace`, a crate, or a path> (a second implementation when it moves a baseline)\n- **Row-count command output:** <the literal output of the count run on this card's own artifact>\n- **Timing (when the card states one):** value / command / cold or warm / `busy` from the JSON\n- **Tests added, with their inventory rows:** <paths>\n- **Saved-shape check (a card that changes a saved file):** <the old-file test and its `N passed` line>\n- **Licence step (a card that writes `data/`):** <the 5th audit's two tails>\n- **Samples:** no sample file, name or text is in this receipt or the commit \u2014 <the check command>\n- **Build scope verified:** root | apps/desktop/src-tauri | frontend | scripts \u2014 with the log path and the SHA it ran at; every `test result: FAILED` attributed to its `Running` line by name\n- **Identifier audit:** OK_NO_BUNDLE_TAGS | <list, each attributed to its commit>\n- **Wired-integration four-check audit:** OK_NO_TOKENS \u00b7 OK_NO_NOOP_HANDLERS \u00b7 OK_NO_MOCK_LEAKS \u00b7 OK_NO_WOULD_STRINGS, or the hits; raw output pasted below\n- **Read (screen, print, census, data and import cards):** <what was run and read; the random-sample command>\n- **Movement, four buckets:** closure / reclassification / reachability / measurement-correction\n- **Rulings and defaults applied:** <decisions.md section or D-id, and the alternative not taken>\n- **Does not cover:** <the shapes this proof does not exercise, with the population and its denominator>\n- **Status:** complete | partial | blocked-escalated | declined\n- **Remainder (partial only):** <every remaining item by sub-cause; the populations sum to the total>\n- **Retro events emitted:** <types and counts, or \"none\">\n- **Discovered cards:** <ids added to kanban.md + epic-breakdown.md \u00a70 + the G-CL count, same commit>\n- **Next-cycle plan:** <text>\n```\n\n**MC receipts add:** the epic's retro summary, the lane sweep's found and removed counts, the timing table so far,\nand the four-check audit over the whole epic's diff. A receipt that applies an operator reply quotes it\nverbatim with its date.\n\nA receipt that lacks any of `closure check`, `RED`, `Does not cover` fails the lead's check when the card returns\n(`workflow-instruction.md \u00a72.2`).\n\n"
+const RECEIPT = " (every dispatched card)\n\n**Path:** `artifacts/<epic>/<card-id>_cycle_receipt.md`, where `<epic>` is `cycle_0` for C0, C1 and `epic_0` \u2026\n`epic_8` for E0 \u2013 E8. Evidence beside it under `artifacts/<epic>/<card-id>/` (logs, JSON, map files).\n\n**Schema** (every field present; \"n/a\" with a reason where a field does not apply):\n\n```markdown\n# Cycle <card-id> \u2014 <epic> / <text>\n\n- **Card ID:** <card-id>   **Model:** opus | sonnet   **RETRO_ACTOR:** stc45-<card-id>\n- **Commit SHA(s):** <sha>   **Base SHA:** <sha>   **Lane / tree:** <lane> / <path>\n- **Files touched:** <list>, or for a population card the map file and its row count\n- **FILES YOU OWN closure check:** <callers, registrations, second call sites listed before the first write>\n- **Acceptance criterion (verbatim from epic-breakdown.md):** <text>\n- **RED (pre-change command, exit code, failing line quoted; equals the lead's dispatch-log RED):** <text>\n- **GREEN (same command, output, `N passed` line):** <text>\n- **Figures:** <value> \u2014 <text: predicate and denominator> \u2014 <the exact command> \u2014 <scope: `--workspace` or not; if not, the crate, package or path it ran on> (a second implementation when it moves a baseline)\n- **Row-count command output:** <the literal output of the count run on this card's own artifact>\n- **Timing (when the card states one):** value / command / cold or warm / `busy` from the JSON\n- **Tests added, with their inventory rows:** <paths>\n- **Saved-shape check (a card that changes a saved file):** <the old-file test and its `N passed` line>\n- **Licence step (a card that writes `data/`):** <the 5th audit's two tails>\n- **Samples:** no sample file, name or text is in this receipt or the commit \u2014 <the check command>\n- **Build scope verified:** root | apps/desktop/src-tauri | frontend | scripts \u2014 the exact command run in each, and its scope (`--workspace` or not; if not, the crate, package or path) \u2014 with the log path and the SHA it ran at; every `test result: FAILED` attributed to its `Running` line by name\n- **Identifier audit:** OK_NO_BUNDLE_TAGS | <list, each attributed to its commit>\n- **Wired-integration four-check audit:** OK_NO_TOKENS \u00b7 OK_NO_NOOP_HANDLERS \u00b7 OK_NO_MOCK_LEAKS \u00b7 OK_NO_WOULD_STRINGS, or the hits; raw output pasted below\n- **Read (screen, print, census, data and import cards):** <what was run and read; the random-sample command>\n- **Movement, four buckets:** closure / reclassification / reachability / measurement-correction\n- **Rulings and defaults applied:** <decisions.md section or D-id, and the alternative not taken>\n- **Does not cover:** <the shapes this proof does not exercise, with the population and its denominator>\n- **Status:** complete | partial | blocked-escalated | declined\n- **Remainder (partial only):** <every remaining item by sub-cause; the populations sum to the total>\n- **Retro events emitted:** <types and counts, or \"none\">\n- **Discovered cards:** <ids added to kanban.md + epic-breakdown.md \u00a70 + the G-CL count, same commit>\n- **Next-cycle plan:** <text>\n```\n\n**MC receipts add:** the epic's retro summary, the lane sweep's found and removed counts, the timing table so far,\nand the four-check audit over the whole epic's diff. A receipt that applies an operator reply quotes it\nverbatim with its date.\n\nA receipt that lacks any of `closure check`, `RED`, `Does not cover` fails the lead's check when the card returns\n(`workflow-instruction.md \u00a72.2`).\n\n"
 
 const A = args || {}
 const DONE = new Set(A.done || [])
@@ -1926,6 +792,7 @@ const SHARDS = A.shards || {
 const ONLY = A.only ? new Set(A.only) : null
 const RUN = A.runTag || 'r0'
 const RETRIES = A.retries === undefined ? 2 : A.retries
+const DRY = !!A.dryRun
 const PKG = 'docs/stc/stc-45-abilities-feedback'
 
 const RESULT = {
@@ -1969,11 +836,17 @@ const redText = (c) => {
     : '(none recorded — run the acceptance command on the pre-change tree and quote its failing line)'
 }
 
+const sectionText = (c) => {
+  const s = SECTIONS[c.id]
+  if (s && s.sha === c.section_sha) return s.text
+  return `(${s ? 'Your section changed' : 'Your row was added to the board'} after this script was generated. Before anything else, read the section headed \`### ${c.id} \` in ${PKG}/epic-breakdown.md on origin/tranche-45; it is your card.)`
+}
+
 const workPrompt = (c, extra) => [
   bind(c),
   `YOUR CARD: ${c.id} — ${c.title}. Lane: ${c.lane}. Run tag: ${RUN}. Tokens you hold for this whole turn: ${c.tokens.length ? c.tokens.join(', ') : 'none'}${c.data ? '; you are the only writer in data/' : ''}. Cargo slots you hold: ${c.cargo === 'all' ? 'all 3' : c.cargo === '1' ? '1' : 'none (run no cargo command)'}.`,
   `YOUR KANBAN ROW (${PKG}/kanban.md):\n${c.row}`,
-  `YOUR CARD'S SECTION (epic-breakdown.md):\n${c.section}`,
+  `YOUR CARD'S SECTION (epic-breakdown.md):\n${sectionText(c)}`,
   `THE LEAD'S RED (pre-change tree; reproduce it before you change anything):\n${redText(c)}`,
   NOTES[c.id] ? `THE LEAD'S NOTE FOR THIS DISPATCH (it corrects the brief; it wins over the card text where they differ):\n${NOTES[c.id]}` : '',
   extra || '',
@@ -1993,7 +866,7 @@ const shardPrompt = (c, S, i) => {
     `STC-45 card ${c.id} (${c.title}), shard ${i + 1} of ${S.items.length}: ${S.items[i].label}. You are a READ-ONLY scout. Run no cargo, no test, no git write. Edit no file in any git tree. Your only write is ${out} (mkdir -p ${S.dir} first).`,
     `Read the repo at ${S.tree} (do not change it). The PCGen oracle: only through eval "$(bash scripts/fetch-pcgen-oracle.sh --check --quiet)" run in ${S.tree}; it sets PCGEN_REPO_DIR and PCGEN_CORPUS_ROOT. Never write a literal oracle path into your file.`,
     `SAMPLES: files under $HOME/workspace/outbox/codex/samples are private. If your slice reads them, your file holds kinds and counts only: never a character name, a line of text, or a file name from there.`,
-    `THE CARD (its owner will do the card after the shards; you prepare one slice of its population):\n${c.section}`,
+    `THE CARD (its owner will do the card after the shards; you prepare one slice of its population):\n${sectionText(c)}`,
     `YOUR SLICE:\n${S.items[i].slice}`,
     `Write ${out}: (1) a tab-separated table of your slice's rows in the shape the card's output file needs, as far as your slice goes; (2) under it, each count with the exact command that made it and what it is a count of; (3) surprises: anything that makes the card's premise wrong; (4) what you did NOT look at. Count with awk or Python, never grep -o.`,
     `Return file (the path you wrote), rows (the table's row count), notes (at most 10 lines the card owner must know).`,
@@ -2011,20 +884,67 @@ const runShards = async (c) => {
   return `SHARDS ALREADY RAN (${got.length} of ${S.items.length} returned). Read-only scouts each prepared one slice of your population; their files are ${S.dir}/shard-NN.md (${S.items.map((it, i) => `${pad(i + 1)} = ${it.label}`).join('; ')}). They are leads, NOT evidence: your script or test must produce every row and every count itself, and you name each place where a shard was wrong. A slice whose shard did not return is yours to do. Do not commit the shard files. Shard notes: ${got.map((o) => o.notes).filter(Boolean).join(' | ').slice(0, 6000)}`
 }
 
-const byId = {}
-CARDS.forEach((c) => { byId[c.id] = c })
-const settled = {}
-const resolvers = {}
-CARDS.forEach((c) => { settled[c.id] = new Promise((r) => { resolvers[c.id] = r }) })
+// The board agent (E0.3). Its answer is checked here as well as by the schema; a bad answer stops the run.
+const TIERS = ['lead', 'fable', 'opus', 'sonnet']
+const LANES = ['main', 'tests', 'engine', 'gear', 'import', 'editor', 'systems', 'spells']
+const ROW = {
+  type: 'object',
+  properties: {
+    id: { type: 'string' }, title: { type: 'string' }, tier: { type: 'string', enum: TIERS }, status: { type: 'string' },
+    deps: { type: 'array', items: { type: 'string' } }, lane: { type: 'string', enum: LANES },
+    cargo: { type: 'string', enum: ['no', '1', 'all'] }, tokens: { type: 'array', items: { type: 'string', enum: ['gate', 'hub', 'sheet'] } },
+    data: { type: 'boolean' }, run: { type: 'string' }, phase: { type: 'string' }, row: { type: 'string' }, section_sha: { type: 'string' },
+  },
+  required: ['id', 'title', 'tier', 'status', 'deps', 'lane', 'cargo', 'tokens', 'data', 'phase', 'row', 'section_sha'],
+}
+const BOARD = { type: 'object', properties: { rows: { type: 'array', items: ROW } }, required: ['rows'] }
+const boardPrompt = (wave) => [
+  `STC-45 run ${RUN}, dispatch wave ${wave}: read the board. You are READ-ONLY: no edit, no commit, no cargo. Run exactly:`,
+  `cd /home/ubuntu/workspace/repos/codex && git fetch origin tranche-45 && git show origin/tranche-45:${PKG}/artifacts/cycle_0/gen_workflow.py | python3 -I - --board-json --ref origin/tranche-45`,
+  `It prints one JSON object {"rows": [...]}. Return that object exactly as printed: every row, every field, no row added, dropped, merged or reordered, no value changed. If the command exits non-zero, return {"rows": []} and nothing else.`,
+].join('\n\n')
+const checkBoard = (b) => {
+  const rows = b && Array.isArray(b.rows) ? b.rows : []
+  if (!rows.length) return 'the board agent returned no rows'
+  const ids = new Set(rows.map((r) => r.id))
+  if (ids.size !== rows.length) return 'a card id appears twice'
+  for (const r of rows) {
+    // The fields must agree with the raw row they were parsed from (a transcription slip is caught here).
+    const cell = r.row.split('|').map((x) => x.trim())
+    const deps = cell[5] === '—' ? [] : cell[5].split(',').map((x) => x.trim())
+    if (!/^(C|E)[0-9]/.test(r.id) || cell[1] !== r.id || cell[3] !== r.tier || cell[4] !== r.status || cell[6] !== r.lane ||
+        cell[7] !== r.cargo || deps.join(',') !== r.deps.join(',')) return `row ${r.id}: its fields do not match its row`
+    if (!TIERS.includes(r.tier) || !LANES.includes(r.lane) || !['no', '1', 'all'].includes(r.cargo)) return `row ${r.id}: tier/lane/cargo ${r.tier}/${r.lane}/${r.cargo}`
+    const unknown = r.deps.filter((d) => !ids.has(d))
+    if (unknown.length) return `row ${r.id}: dependencies that are not board rows: ${unknown.join(', ')}`
+  }
+  return ''
+}
+const readBoard = async (wave) => {
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    const b = await agent(boardPrompt(wave), { model: 'sonnet', label: `board read, wave ${wave}`, phase: 'C — package and chores', schema: BOARD })
+    const bad = checkBoard(b)
+    if (!bad) return b.rows
+    log(`board read, wave ${wave}, attempt ${attempt}: ${bad}`)
+  }
+  return null
+}
+
+// Why a board row is not dispatched now ('' = dispatch it). `done` counts the board's status and this run's results.
+const holdReason = (c, done) => {
+  if (done(c.id)) return 'complete'
+  if (c.tier === 'lead') return 'lead card: done by the lead, not dispatched'
+  if (ONLY && !ONLY.has(c.id)) return 'not in this run'
+  if (REDS[c.id] && REDS[c.id].exit === 0) return 'refused: the recorded RED exited 0 (the lead checks whether the premise is already true)'
+  const short = c.deps.filter((d) => !done(d))
+  return short.length ? `waits on ${short.join(', ')}` : ''
+}
 
 const runCard = async (c) => {
-  if (DONE.has(c.id) || c.status === 'complete') return { id: c.id, status: 'complete', summary: 'already complete' }
-  if (c.tier === 'lead') return { id: c.id, status: 'not-dispatched', summary: 'lead card: done by the lead, not dispatched' }
-  if (ONLY && !ONLY.has(c.id)) return { id: c.id, status: 'not-in-run', summary: 'not in this run' }
-  if (REDS[c.id] && REDS[c.id].exit === 0) return { id: c.id, status: 'not-dispatched', summary: 'refused: the recorded RED exited 0 (the lead checks whether the premise is already true)' }
-  const deps = await Promise.all(c.deps.map((d) => settled[d]))
-  const short = deps.filter((r) => r.status !== 'complete')
-  if (short.length) return { id: c.id, status: 'not-dispatched', summary: `waits on ${short.map((r) => r.id).join(', ')}` }
+  if (DRY) {
+    log(`DRY dispatch ${c.id} (${c.tier}, lane ${c.lane}, deps ${c.deps.join(', ') || 'none'}; section ${SECTIONS[c.id] ? (SECTIONS[c.id].sha === c.section_sha ? 'written in' : 'changed: the agent reads it') : 'added after generation: the agent reads it'}; prompt ${workPrompt(c, '').length} chars)`)
+    return { id: c.id, status: 'complete', summary: 'dry run' }
+  }
   // Shards read only: they run before the card takes its lane, so the lane's earlier card is not held up.
   const shardNote = await runShards(c)
   const releases = []
@@ -2051,16 +971,45 @@ const runCard = async (c) => {
   }
 }
 
-const results = await parallel(CARDS.map((c) => () =>
-  runCard(c).catch((e) => ({ id: c.id, status: 'partial', summary: `script error: ${e && e.message}` }))
-    .then((r) => { resolvers[c.id](r); return r })))
+// Waves: read the board, dispatch every row that is ready, and read the board again as soon as ANY running card
+// returns (not when the whole wave has returned: a barrier would hold a lane's next card behind a slow card of
+// another lane). A card is dispatched at most once per run (its retries are inside runCard); a card that did not
+// return complete holds its dependants back for the rest of the run (§2.4 item 5).
+const all = []
+const attempted = new Set()
+const doneInRun = new Set()
+const running = new Map()
+let board = []
+let stop = ''
+for (let wave = 1; ; wave++) {
+  const rows = await readBoard(wave)
+  if (!rows) { stop = `wave ${wave}: the board could not be read; nothing more is dispatched (running cards are awaited)`; log(stop); break }
+  board = rows
+  const status = {}
+  rows.forEach((r) => { status[r.id] = r.status })
+  const done = (id) => DONE.has(id) || doneInRun.has(id) || status[id] === 'complete'
+  const ready = rows.filter((c) => !attempted.has(c.id) && !holdReason(c, done))
+  log(`wave ${wave}: the board has ${rows.length} rows; dispatching ${ready.length}: ${ready.map((c) => c.id).join(', ') || 'none'}; running ${running.size}`)
+  ready.forEach((c) => {
+    attempted.add(c.id)
+    running.set(c.id, runCard(c).catch((e) => ({ id: c.id, status: 'partial', summary: `script error: ${e && e.message}` })))
+  })
+  if (!running.size) break
+  const r = await Promise.race(running.values())
+  running.delete(r.id)
+  all.push(r)
+  if (r.status === 'complete') doneInRun.add(r.id)
+}
+for (const r of await Promise.all(running.values())) { all.push(r); if (r.status === 'complete') doneInRun.add(r.id) }
 
-const all = results.filter(Boolean)
+const finalDone = (id) => DONE.has(id) || doneInRun.has(id) || board.some((r) => r.id === id && r.status === 'complete')
 return {
   runTag: RUN,
-  cards: CARDS.length,
-  complete: all.filter((r) => r.status === 'complete' && r.summary !== 'already complete').map((r) => r.id),
+  dryRun: DRY,
+  cards: board.length,
+  boardStop: stop,
+  complete: all.filter((r) => r.status === 'complete').map((r) => r.id),
   stopped: all.filter((r) => ['partial', 'blocked-escalated', 'declined'].includes(r.status)),
-  notDispatched: all.filter((r) => r.status === 'not-dispatched').map((r) => `${r.id}: ${r.summary}`),
-  detail: all.filter((r) => !['not-dispatched', 'not-in-run'].includes(r.status) && r.summary !== 'already complete'),
+  notDispatched: board.filter((c) => !attempted.has(c.id) && !finalDone(c.id) && !(ONLY && !ONLY.has(c.id))).map((c) => `${c.id}: ${holdReason(c, finalDone) || 'not reached'}`),
+  detail: all,
 }
