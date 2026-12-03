@@ -1,11 +1,11 @@
 {
   "channel": "alpha",
-  "manifest_url": "https://raw.githubusercontent.com/electricm0nk/codex/update-index/manifests/alpha/v0.44.172-5041141e/update-manifest.json",
-  "publication_timestamp": "2026-12-03T12:48:53Z",
-  "release_url": "https://github.com/electricm0nk/codex/releases/tag/alpha-v0.44.172-5041141e",
+  "manifest_url": "https://raw.githubusercontent.com/electricm0nk/codex/update-index/manifests/alpha/v0.44.173-6dd7a64d/update-manifest.json",
+  "publication_timestamp": "2026-12-03T13:46:22Z",
+  "release_url": "https://github.com/electricm0nk/codex/releases/tag/alpha-v0.44.173-6dd7a64d",
   "schema_version": "1.0.0",
   "signature": null,
-  "tag": "alpha/v0.44.172-5041141e",
+  "tag": "alpha/v0.44.173-6dd7a64d",
   "tranche_id": "STC-CODEX-SD-16",
-  "version": "0.44.172"
+  "version": "0.44.173"
 }
