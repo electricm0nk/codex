@@ -33,6 +33,97 @@ Acceptance (from SD-43): the census prints no `unreachable` row that this card o
 - **Raised:** 2026-11-22 (SD-43 ruling 22b-1, "SD-44 is a feedback round, not unfinished scope"); moved from SD-44 to SD-45 on 2026-11-30.
 - **What:** the operator's hands-on feedback on every SD-43 screen, and the planned deferrals DEF-1 to DEF-7 in `docs/stc/stc-43-market-inventory-and-abilities/forward-scope-register.md`, each with its condition, checker and revisit command. SD-45's scoping session runs those revisit commands.
 
+### 2a. DEF-1 (Retraining): RULED 2026-12-03, not built; the app polices the count instead
+
+- **The operator:** *"i don't want to get to fancy. Let's just police the number of things a character can have instead of trying to manage retraining. Be it feats or skill points or spells. you get to X at your current level, just don't let them exceed the maximum unless we have the corresponding override enabled. If they want to remove one and add something else back - fine. The retraining mechanic, while it should be respected, is getting a little too deep into 'rules lawyering' at the cost of code and interface complexity."*
+- **Ruling:** no retraining mechanic and no "swap" action. DEF-1 closes as "will not build"; it is not carried to a later package.
+- **The rule that stands in its place:** at the character's current level, each counted thing (feats, skill points, spells, and the like) has a maximum. The app does not let the character exceed it, unless the override for that thing is on. Remove one and add another is always allowed.
+- **What the app has today** (read 2026-12-03 at `dbf1b52b66`; the override flags are the `OverrideFlag` enum in `apps/desktop/src-tauri/src/character_ledger.rs`):
+
+  | Counted thing | Maximum policed | Override for the count |
+  |---|---|---|
+  | Feats | yes (`src/rules_core/feat_budget.rs`, the refusal at `character_hub.rs` near `admit(OverrideFlag::IgnoreFeatBudget)`) | yes: `IgnoreFeatBudget` |
+  | Ability picks (class features, talents and the like) | yes (`src/rules_core/ability_budget.rs`) | yes: `IgnoreAbilityBudget` (`apps/desktop/src-tauri/src/abilities.rs`) |
+  | Skill points | yes in the dialog: the `+` button is off at the point budget and at the max rank (`SkillAllocationDialog.tsx`, `disabled={ranks >= max \|\| budget < 1}`); the create form refuses a build that is over | no flag. The Custom tab can add skill points (`withCustomSkillPoints`), which raises the maximum instead |
+  | Spells known / spellbook size | the limits exist (`known_limit`, `book_limit` in `character_ledger.rs`). **Not confirmed:** that `add_spell_selection` refuses a spell above the limit | no flag for the count. `SpellsOutsideClassList` is about which spell, not how many |
+
+- **RULED 2026-12-03, how the override works.** The operator: *"i would prefer that the custom tab allow a person to add a skill point or add a feat, etc (singular) instead of just completely ignoring the limits"*.
+  - The override is an **added amount on the Custom tab**, one counted thing at a time: +1 feat, +1 skill point, +1 spell known, +1 ability pick. The maximum rises by that amount and the app still polices the new maximum.
+  - It is not a switch that turns the limit off.
+- **What the Custom tab has today:** a grant with a target of `ability:<name>`, `hit_points` or `skill_points` (`apps/desktop/src-tauri/src/character_custom.rs`, the check that prints "use ability:<name>, hit_points or skill_points"). So skill points already follow the ruling. Feats, ability picks and spells do not: they have no grant target.
+- **Candidate cards:**
+  1. Custom tab grant targets for the feat budget, the ability pick budget (per pool) and the spells known / spellbook count.
+  2. Confirm or build the refusal of a spell above the known / spellbook limit.
+- **Q-2a.1: RULED 2026-12-03.** The operator: *"let's just do the add instead of ignore. The ignores that we want are about prerequisites and qualificatiosn. And you should be able to add multiple add's. Let's include with all of those a note field that shows up in the math sheet. So you can give yourself, for example, +1 feat. note: gm granted after defeating the big bad guy."*
+  - **The count switches go away:** `IgnoreFeatBudget` and `IgnoreAbilityBudget` are removed. The added amount takes their place.
+  - **The switches that stay** are about prerequisites and qualifications: `FeatsWithoutPrerequisites`, `AbilitiesWithoutPrerequisites`, `WeaponsWithoutProficiency`, `ArmorWithoutProficiency`, `SpellsOutsideClassList`, `IgnoreAlignmentRestrictions`. Lead's reading, not ruled: `IgnoreSlotLimits` and `IgnoreEncumbrance` are neither a count of picks nor a prerequisite; they stay as they are unless the operator rules.
+  - **More than one add:** a character can hold many adds, also many for the same thing (two rows of +1 feat). Each is its own row.
+  - **Each add has a note**, and the note prints on the math sheet next to the amount it adds. Example: `+1 feat`, note `gm granted after defeating the big bad guy`.
+  - **Today:** a Custom tab grant already has a free-text `reason` field (`CustomGrantDto` in `character_custom.rs`). Not confirmed: that the math sheet (`apps/desktop/src-tauri/src/print/blocks/math.rs`) prints it.
+- **Candidate cards, after this ruling:**
+  1. Custom tab adds for the feat budget, the ability pick budget (per pool) and the spells known / spellbook count; many rows allowed.
+  2. The note of every add (the new ones, and today's ability score, hit point and skill point adds) prints on the math sheet.
+  3. Remove `IgnoreFeatBudget` and `IgnoreAbilityBudget` (the switch, the print tag, the saved field), with a rule for saved characters that have one on. Lead default: the picks stay, and the sheet shows the character as over the maximum until the player adds the amount or removes a pick.
+  4. Confirm or build the refusal of a spell above the known / spellbook limit.
+
+### 2b. DEF-2 (Replace-a-pick): RULED 2026-12-03, not built
+
+- **The operator:** *"def-2: 1. same as def-1. player manual process"*.
+- **Ruling:** no replace action for tiered tricks. The player removes the lower trick and adds the higher one by hand; the app polices the count (section 2a). DEF-2 closes as "will not build"; it is not carried to a later package.
+
+### 2c. DEF-3 (Abilities tab for Starfinder and Cyberpunk RED): RULED 2026-12-03, in scope
+
+- **The operator:** *"2. get it setup for starfinder. do investigation for something similar missing in cyberpunk and address if you find something. I probably won't do detailed cyberpunk testing until we are much closer to workable in pathfinder. same for starfinder - I'll be relying on you to connect the dots using our lessons learned."*
+- **Starfinder:** build the Abilities tab on the Starfinder sheet, with the same rules as Pathfinder's: the pick lists a class gives, the count policed at the current level, the Custom tab add as the override (section 2a).
+- **Cyberpunk RED:** an investigation card first: which choices does a Cyberpunk RED character have (Role Ability picks, and the like) that the player cannot make or change in the app today. Each one found becomes a card in this package, not a deferral.
+- **Verification rests on the lead, not on operator hands-on testing.** The operator does not test Starfinder or Cyberpunk RED in detail in this round. So each of these cards needs a proof that does not need the operator: a census of every class-granted choice site for the game (the shape of Pathfinder's `ability_budget_class_features_census_every_class_granted_choice_site`), an oracle comparison where an oracle exists, and a UI smoke row.
+- **Lessons from SD-43 that these cards carry:** the census comes before the build and names every site; a site the converted data cannot reach is a card with a cause, never an exemption (SD-43 E3.33 / E3.34, item 1 above); a number is not wired until it moves on the sheet the player reads.
+
+- **First investigation, 2026-12-03** (a read-only agent read the code and data at `dbf1b52b66`; no test was run and the lead has not re-derived the rows, so each is a candidate until the package's census confirms it).
+  - **Starfinder, candidate cards:**
+    1. A class-feature pick is offered only in the creation form and the level-up dialog. After that it cannot be added, changed or filled; a pick skipped once is not offered again (`sf_level_up.rs` near line 332, `sf_choices.rs` near line 364). This is the Abilities tab's job.
+    2. Operative exploits cannot be picked at all: the options are in the data, but the pool has no chooser record, so the sheet prints only a "chosen on the sheet" line (`sf_creation.rs` near line 533).
+    3. Drone chassis, skill units, feats and mods cannot be picked: the data has them, and the slot finder walks only the master's rules (`sf_creation.rs` near line 407).
+    4. An option list does not apply the option's own level or prerequisite gate (`sf_creation.rs` near line 465).
+    5. Pool counts are not policed as a maximum (Soldier combat feats, operative exploits). Section 2a's rule applies.
+    6. Creation saves no 1st-level skill ranks, and skill ranks cannot be edited after level-up (`sf_creation.rs` near line 365).
+    7. The Starfinder data has the same pool shape the Pathfinder census reads (a rule that targets a `Pool` with a count, `granted_by` a class at a level, and `offers`), in `data/starfinder-1e/sheet_rules/<book>/ability/`, `pool_option/` and `_pool_members.json`. So a Starfinder census can be built. The Pathfinder backend (`abilities.rs`) and census (`class_census.rs`) read the Pathfinder package only.
+  - **Cyberpunk RED, candidate cards:**
+    1. The Role Ability sub-choices (Solo Combat Awareness points, Tech specialty ranks, Medtech points and drugs, Nomad motorpool picks, Exec team members) are made at creation only. They are saved to `cpr_role_choices.txt`; the sheet does not print them, and the Improve dialog does not ask for the points or picks a higher Rank gives.
+    2. A Role taken later through Improve gets Rank 1 with no sub-choices.
+    3. Cyberware can be installed and never removed.
+    4. The cyberdeck, its programs and hardware cannot change after creation: the Market does not sell them and the deck screen saves nothing.
+    5. Housing cannot be set at all; Lifepath and STATs cannot be changed after creation (lead's reading: Lifepath and STATs are creation facts, not gaps, unless the operator rules).
+
+### 2d. DEF-4 (PCGen Abilities-tab extras): one requirement named 2026-12-03
+
+- **The operator:** *"the one comment here is that some things you can pick twice and this should be accounted for. Ie: favor class bonus, or extra panache points, etc"*.
+- **Requirement:** a pick the rules let a character take more than once can be taken more than once. Each copy uses one pick of the count, the sheet shows how many times it is held, and its effect counts once per copy where the rule says it stacks (two "extra panache" picks give the panache of two).
+- **What the app has today:** the engine knows a repeatable record (PCGen `MULT:YES`): `AbilityBudget::repeatable` in `src/rules_core/ability_budget.rs`. It is true for the favored class bonus pool, and for a record marked repeatable on three sub-tabs: Class Features, Background, Misc. On the other sub-tabs a second copy is refused as already held.
+- **Not confirmed (candidate cards if false):** (1) that every `MULT:YES` record in the converted data carries the repeatable mark; (2) that the sub-tabs outside those three have no repeatable record; (3) that the tab and the printed sheet show the number of copies; (4) that a stacking effect is counted once per copy on the sheet (the worked case: an extra-panache pick taken twice).
+- **The other DEF-4 extras** (tree views, the Stacks and Cost columns): **parked by the operator 2026-12-03**, together with DEF-5 (layout polish): *"the tree views and columns i think are deferred until i go through the ui - i might add those back in later slong with def-5. let's come back to that later."* The operator rules after the hands-on round. `EDITPOOL` (change a pool's size by hand) is answered by the Custom tab add of section 2a. `FRACTIONALPOOL`: not named by the operator; lead's reading: not in STC-45.
+
+### 2e. DEF-5 (Layout polish): open, waits for the operator's hands-on round
+
+- No items yet. The operator adds layout items, and rules on the DEF-4 tree views and columns, after using the SD-43 screens.
+
+### 2f. DEF-6 (Drop and Discard of a container with contents): RULED 2026-12-03, in scope (answers SD-43 Q-12.1)
+
+- **The operator:** *"1 - with a twist. If you discard something with contents, prompt the user with an "Empty first Y/N?" dialogue"*.
+- **Drop:** the container goes to Not Carried and its contents go with it, still inside it (nested containers too).
+- **Discard of a container that holds something:** the app asks "Empty first? Y/N".
+  - **Y:** the contents move out to Carried, as Sell does today (SD-43 E1.5: a nested container keeps its own contents); then the container is discarded.
+  - **N:** the container and everything in it are discarded.
+- **Discard of an empty container:** no question.
+- **Lead defaults, not ruled:** the question has a way to cancel, which discards nothing; the acceptance cases are the ones SD-43 E1.5 used for Sell (empty, nested, inside a Bag of Holding, worn, and the carried weight after).
+- **Not confirmed:** what Drop and Discard do to the contents today (`discard_equipment_copy_at_root` in `character_hub.rs`; SD-43 `decisions.md §12` read it and did not run it). The card's first step reads and tests that.
+
+### 2g. DEF-7 (An emptied container re-merges into its stack): RULED 2026-12-03, in scope (answers SD-43 Q-5.2)
+
+- **The operator:** *"1. merge back"*.
+- **Ruling:** when a container is emptied, it joins the stack of identical containers again. Three sacks, one filled and then emptied, read `Sack x3`, not `Sack x2` and `Sack`.
+- **Lead default, not ruled:** it merges only with a stack it is identical to: the same item, the same place (Carried, Not Carried, or inside the same container), and no difference of its own (a custom name, weight or cost, or an equipped state).
+
 ## 3. Process changes from the STC-44 retrospective
 
 - **Raised:** 2026-12-03 (`docs/retro/test-and-package-hygiene-retrospective.md` §6 and §8).
@@ -43,3 +134,112 @@ Acceptance (from SD-43): the census prints no `unreachable` row that this card o
   another cargo starts during it; (5) the run script reads `kanban.md` at each step, so a discovered card is
   seen; (6) a receipt's suite figure names its command and scope; (7) the six stale advisory values in
   `scripts/verify-baselines.env` are updated.
+- **Confirmed 2026-12-03:** the operator reviewed the seven at the STC-45 intake and keeps all seven as they are.
+
+## 4. A WYSIWYG Markdown editor (MDXEditor) for the text box fields
+
+- **Raised:** 2026-12-03 by the operator: *"In our text box fields like the bio, notes, and campaign manager - I want to bring in mdxeditor so that users can make use of a wysiwyg experience to update/create/edit the markdown that lives under the hood."*
+- **What:** the user edits formatted text and sees the result as they type (WYSIWYG). The stored value stays Markdown.
+- **Fields the operator named:** the character bio, the character notes, the campaign manager. "like" means the list is not closed; the scoping session makes the full list.
+- **What the repo has today** (each line carries its command, run 2026-12-03 at `dbf1b52b66`):
+  - MDXEditor is not a dependency: `grep -c -i mdxeditor apps/desktop/package.json` prints `0`.
+  - The campaign tabs already have a Markdown editor built on CodeMirror (`apps/desktop/src/editor/MarkdownEditor.tsx`, SD decisions §18), with live preview, a toolbar, `[[wikilinks]]`, image drop and autosave. Its four users: `grep -rIl MarkdownEditor apps/desktop/src | grep -v "test\|editor/"` prints `AdventureLogTab.tsx`, `WikiTab.tsx`, `PartyResourcesTab.tsx`, `MapsTab.tsx`.
+  - Plain `<textarea>` fields are in 7 non-test files: `grep -rIl "<textarea" apps/desktop/src --include=*.tsx | grep -v test`.
+- **Open questions for the scoping session:**
+  - Q-4.1: **RULED 2026-12-03**, the operator: *"everywhere you put codemirror, let's replace with mdxeditor. replace all."* MDXEditor replaces the CodeMirror editor on the campaign tabs and goes into the plain text boxes. The app has one editor. The `@codemirror/*` and `@lezer/markdown` dependencies leave `apps/desktop/package.json` when no file imports them. The replacement keeps what the CodeMirror editor does today: `[[wikilinks]]` with completion and open-on-click, image drop into `Attachments/`, autosave, the read-only limit (`MAX_EDITABLE_BYTES`), and the byte round trip (`editor/roundTrip.ts`).
+  - Q-4.2: the closed list of fields.
+  - Q-4.3: the printed sheet. Bio and notes print on paper; the print path must render the Markdown these fields now hold.
+
+## 5. A PCGen import fails for a real character (Olaf, a Skald)
+
+- **Raised:** 2026-12-03 by the operator: *"we have some problems with imports. here is an example from trying to import a pcgen file for the olaf character"*, with the app's message. The message starts `Import failed:` and names three refusals.
+- **The file:** `~/workspace/outbox/codex/samples/Olaf Dazzlespark Boddason.pcg` (the operator, 2026-12-03). It is outside the repo. PCGen `6.08.00 RC8`. Its class lines: `grep -a "^CLASS:" "<file>"` prints `Skald|LEVEL:8` and `Shifter|LEVEL:1`; `grep -a -c "^SPELLNAME:"` prints 18 and `grep -a -c "^EQUIPNAME:"` prints 71. A second sample, `Aonghus Macleod.pcg`, is in the same folder.
+- **Olaf is a multiclass character (Skald 8 / Shifter 1). RULED 2026-12-03**, the operator: *"there is no such thing as an unsupported mix."* Every mix of classes a player can build is supported. The engine has a gate that can refuse one: `is_supported_multiclass_mix` in `src/rules_core/pilot_compute/class_occult_and_psionic.rs`, which passes only when `multiclass_fold::multiclass_mix_rejections` is empty (since SD-36 F3b it admits every class "with a chassis"). The only rule the game itself has here stays: a prestige class cannot be a character's first class. **Candidate card:** a census of every class against `multiclass_mix_rejections`; each class it can reject is a card with the cause, and Skald 8 / Shifter 1 is the first named case. Not confirmed: that this mix is rejected today.
+- **Q-5.3: RULED 2026-12-03**, the operator: *"3. - not in the repo."* The Olaf file stays out of the repo. **Lead defaults, not ruled:** the Olaf run is a check on this machine that reads the path from an environment variable and fails, not skips, when the variable is set and the file is absent; because a check that only runs here proves nothing in CI, each of 5a, 5b and the mix census also has a test on a small PCGen file we write ourselves (no personal content, in the repo) that has the same shapes: a worn magic armor, a shield, a ring, a container, a Skald spell from a later book, two classes.
+
+### 5a. Worn items the import path "holds no numbers for" (9 items; the message prints the list twice)
+
+- **The message:** `<item> is worn, and this path holds no numbers for it`, for: Light Steel Shield (Base), Backpack (Masterwork), Bag of Holding (Type II), Celestial Armor, Outfit (Cold-Weather), Helmet, Muleback Cords, Pouch (Belt), Ring of Protection +2. It is printed once under "baseline combat totals" and once under "selected skill modifiers".
+- **Where it comes from:** `worn_items_this_path_cannot_read` in `src/rules_core/pilot_compute/feat_pillar_and_pool_aggregation.rs`. Its own comment says this path has no corpus: it knows the Chain Shirt and the weapon table and nothing of any other armor or a shield, and that "the corpus path, which the sheet reads, resolves them".
+- **So the defect is:** the import is refused by a path that knows less than the sheet does. A backpack, a belt pouch and a cold-weather outfit have no combat number at all, and they block the import too.
+- **Requirement:** a PCGen character that wears items the sheet can read imports. The import is judged by what the sheet's own path can resolve.
+
+### 5b. Six Skald spells refused as "not on the real PF1 Bard spell list"
+
+- **The spells:** Allegro, Blistering Invective, Chord of Shards, Compel Hostility, Masterwork Transformation, Tap Inner Beauty.
+- **Where it comes from:** `unmet_skald_known_spell_conditions` in `src/rules_core/pilot_compute/class_bard_skald.rs`, which reads the Rust list `bard_spell_list::BARD_SPELL_LIST`.
+- **Evidence the list is short, not the character wrong:** all six are in the repo's own spell-list data for later books. For each name, `grep -rl "<name>" data/rules_tables/*/spell_list/SPELL_LIST.json` prints: Allegro, Chord of Shards, Masterwork Transformation → `ultimate_magic`; Blistering Invective, Compel Hostility → `ultimate_combat`; Tap Inner Beauty → `inner_sea_gods`. Not confirmed: that each file lists the spell for the Bard.
+- **Requirement:** a class's spell list is every book's list the app holds, not one book's. Lead's reading: the same shape is likely for every class with a Rust spell list, so the card starts with a census of every class list against the data, not with these six spells.
+
+### 5c. The import is all or nothing, and the message is not readable
+
+- **What happens:** one refusal fails the whole import. The message is one paragraph with no line breaks; it lists the supported classes in full and repeats the item list.
+- **Requirement (lead's reading, the operator rules):** the import brings the character in, and names what it could not place, one line per thing, in plain words. This is section 2a's rule and the Custom tab applied to import: a paper sheet with a named gap is of more use than no sheet.
+- **Q-5.1: RULED 2026-12-03.** The operator: *"these errors need to be far and few between. We need to be able to deal with it. Let's add something to notes that says "Import Errors" the clearly lists what failed to import - AND create an issue automatically in github after prompting the user to approve reporting the import issue."*
+  - **The import does not fail on a thing it cannot place.** The character comes in.
+  - **"Import Errors" in the character's notes:** a section with that heading that lists each thing that did not import, one line per thing, in plain words (the item or spell, and why).
+  - **A GitHub issue for the import problem:** the app asks the user to approve the report first. With a yes, the issue is made; with a no, nothing leaves the machine.
+  - **"Far and few between":** 5a and 5b are fixed at the cause, so a real character seldom reaches this path. The notes section and the report are for what is left, not a stand-in for the fix.
+- **Q-5.2: RULED 2026-12-03.** The operator: *"2. we have already made a reporting tool that uses the codex-web site as a proxy for doing reports without a github account - use that."* The lead's question was wrong: the service it called new work exists.
+  - **The tool:** `apps/desktop/src-tauri/src/report_api.rs` (`send_report`; the web side calls it through `apps/desktop/src/boundary/sendReport.ts`). It sends `POST https://campaign-codex.org/api/report` from Rust with the `x-codex-key` header; the user needs no GitHub account. A report has a `kind` (`bug` or `enhancement`), a `title` and a `body`.
+  - **The import report uses it as it is:** after the user approves, the app sends one `bug` report through `send_report`. No new service, no browser hand-off.
+- **Limits the cards must respect** (from `report_api.rs`):
+  - the body is under 8 KB (`MAX_BODY_BYTES`). A long list of failed things is cut to fit, with a line that says how many more there are; the full list is always in the notes' "Import Errors" section.
+  - a build without `CODEX_REPORT_KEY` (any build that is not a release build) cannot send. The dialog then says so with the tool's own reason; the "Import Errors" notes section is written either way.
+  - the outcomes no network, timed out and rejected are shown to the user as they are; none reads as sent.
+- **Lead defaults, not ruled:** the issue is public, so its body carries the failed item and spell names, the class and level, the app version and the PCGen version, and never the character's name, bio, notes or the file itself; the approval dialog shows the exact text before it is sent; one report per import, not one per failed thing.
+
+### 5d. More PCGen character files for import tests
+
+- **Raised:** 2026-12-03 by the operator: *"can you scour the internet to find more pcg files that we could use for import testing? are there any files in the pcgen repo itself that were used for testing there?"*
+- **PCGen's own test files: yes, and we already hold them.** The pinned oracle checkout (`scripts/pcgen-oracle-pin.env`, sparse path `code/testsuite/PCGfiles`) has 42 `.pcg` files there (`find "$PCGEN_REPO_DIR/code/testsuite/PCGfiles" -name "*.pcg" | awk 'END{print NR}'`). By the `GAMEMODE:` line of each: 23 are 3.5e, 11 are 3e, 2 are Modern, 1 is a test mode, and only **4 are Pathfinder** (`pf_Cleric` Cleric 3, `pf_Paladin` Paladin 6, `pf_Rogue` Rogue 12, `pf_goldielocks` a dragon) and **3 are Starfinder** (`sf_mechanic` Mechanic 20, `sf_mechanic_drone`, `sf_soldier` Soldier 10). Our tests already read this folder (`grep -rIl "testsuite/PCGfiles" --include=*.rs .` prints 7 files). None of the 4 is a multiclass character, a class from a later book, or a character with worn magic items of Olaf's kind (lead's reading from the class lines; the gear was not read).
+- **Public files on GitHub** (GitHub code search through `gh api search/code`, 7 queries on `extension:pcg` with `GAMEMODE:Pathfinder_RPG`, `GAMEMODE:Pathfinder`, `GAMEMODE:Starfinder` and four class names, 2026-12-03; code search does not index every repo, so this is a floor): 19 files that are players' own characters, in 6 repos.
+
+  | Repo | Files | Licence | Last push |
+  |---|---|---|---|
+  | `bernerbrau/pathfinder-characters` | 6 | none | 2020-05-22 |
+  | `tympaniplayer/PathfinderCharacters` | 5 | none | 2014-12-02 |
+  | `sloboda/wadagen` (`tests/Testdata/party_l1/`) | 4 | not a standard one | 2013-04-21 |
+  | `andrewmains12/D_D` | 2 | none | 2026-04-28 |
+  | `skylarhiebert/pcgen-homebrew` | 1 | none | 2018-09-21 |
+  | `SpiderManAPV/customPCGen` | 1 | LGPL-2.1 | 2018-05-10 |
+
+  Nothing was downloaded. Their classes, levels and PCGen versions are not read yet.
+- **The web outside GitHub:** three searches found no pack of Pathfinder `.pcg` files. Paizo's pregenerated characters are PDFs. Forum threads share single files only.
+- **The limit:** a repo with no licence gives no right to copy its files, and these are other people's characters. So, like Olaf (Q-5.3), they can be fetched to this machine for a local run and cannot be committed to our public repo.
+- **A third source, ours to make:** PCGen itself can build characters, and the repo already drives it (`crates/codex-ingest/tests/pcgen_runner_wrapper.rs`, `scripts/oracle_harness/eqm-fixtures/*.pcg`). Files we build are ours to commit, and we choose the shapes: one per class, the multiclass mixes, the worn-item kinds.
+- **Fetched 2026-12-03**, the operator: *"grab all the ones you can find and stick them in that same local samples folder"*. 36 files are in `~/workspace/outbox/codex/samples/github/<owner>__<repo>/<path in the repo>` (`find ~/workspace/outbox/codex/samples/github -name "*.pcg" | awk 'END{print NR}'` prints 36). They are outside the repo and stay there. Read from each file's `GAMEMODE:`, `VERSION:` and `CLASS:` lines:
+  - **20 are players' own characters**, all Pathfinder: the 19 above and `chrisdolan/pcgen-android`'s `Hrig-5.17.pcg` (Barbarian 14). Classes: Fighter, Rogue, Paladin, Cleric, Wizard, Barbarian, Druid, one animal companion, one familiar, one file with no class line. One has two classes: `kiki.pcg`, Rogue 5 / Shadowdancer 2 (a prestige class). PCGen versions run from 5.16.4 to 6.08.00 RC8.
+  - **16 are copies of PCGen's own test characters** from older forks (`PCGen/gmgen`, `PCGen/pcgen-deprecated`, `pcgen-reorg/pcgen`, `aroni125/pcgen-svn`). 3 are byte-for-byte the files in our pinned checkout; the others are the same characters saved by older PCGen versions.
+  - **What this set does not hold:** a class from a book after the core rulebook, or a mix of two base classes. Olaf stays the only sample of both. So the set tests old file versions and core classes; it does not test what broke for Olaf.
+- **Q-5.4: RULED 2026-12-03.** The operator: *"yes, let's build our own set. one for each character class. randomize the level between level 1 and level 20. include at last a half a dozen multi-class characters. Try to find on the internet some common buildouts for each of these classes that use real equipment. A bunch of level 1 characters using regular leather armor will not expost problems. We need to employ specialized armors, armor, and equipment - especially making use of slots on every single test character"*
+
+### 5e. Our own import test set, built with PCGen and committed
+
+- **One character for each character class** the app offers for Pathfinder. The closed class list is derived by a command when the card is written, not typed by hand.
+- **Level:** random from 1 to 20 for each character. Lead default: the random seed is fixed and written in the generator, so the set is the same on every build; and the levels are checked to cover low, middle and high (a draw of twenty level-2 characters is drawn again).
+- **At least six multiclass characters.** Lead default: they cover two base classes, three classes, a base class with a prestige class, a caster with a non-caster, and two casters; Skald with Shifter (Olaf's mix) is one of them.
+- **Builds come from real play.** For each class, a common build found on the internet (a build guide or a posted character), with its real feats and its real equipment. The source link of each build is recorded next to the character.
+- **Equipment is the point of the set.** No character is a level-1 character in plain leather armor. Each one wears and carries what a real character of its level has:
+  - special and magic armor and shields (a named armor such as Celestial Armor, a special material such as mithral or dragonhide, an enhancement bonus, an armor special ability);
+  - magic and masterwork weapons, with special abilities and materials;
+  - **every test character uses its body slots.** The engine's slots are `Armor, Shield, Belt, Body, Chest, Eyes, Feet, Hands, Head, Headband, Neck, Ring, Shoulders, Wrist, WieldMain, WieldOff` (`BodySlot` in `src/rules_core/body_slots.rs`). Lead default: a character of level 8 or higher fills every slot its build can use, a lower one fills what its wealth by level buys, and across the set each slot is filled by at least three different items;
+  - containers with contents (a backpack, a belt pouch, a bag of holding) and gear with no combat number (an outfit, cords), because those are the shapes that failed for Olaf (5a).
+- **How the files are made:** the repo already writes `.pcg` text and has PCGen load and export it (`scripts/oracle_harness/charbuild_remainder_generate.py`, `sf_parity_builds.py`, `pcg_import_parity/run.sh`). The set uses that way, so PCGen itself has accepted each file and its export is the oracle the import is compared with.
+- **What the set proves, and what it does not** (AGENTS.md rule 7): it proves the import for the classes, mixes, items and slots it holds. It does not cover archetypes, races beyond those the builds use, or an item no build wears, unless a build is chosen for that. The card states the items and archetypes the set leaves out, by count and command.
+- **Acceptance:** every file of the set imports with an empty "Import Errors" section, and the imported sheet agrees with PCGen's export of the same file. A file that does not is a card with its cause, not an exemption.
+
+### 5f. Drizzt Do'Urden: built in PCGen, imported, and kept as a starter character
+
+- **Raised:** 2026-12-03 by the operator: *"and a cherry on top: I also want Drizzt Do'Urden. Let's make that in pcgen, do the import, and leave that as a starter character going forward."*
+- **What:** build the character in PCGen, bring it in through the import of item 5, and add it to the starter characters the app ships (`restore_starter_characters`; `apps/desktop/src/characterHub/starterCharactersModel.ts`, `boundary/restoreStarterCharacters.ts`).
+- **Why it is a good test:** the published character is a three-class mix (lead's memory of the 3rd-edition printing, not checked: Fighter 10 / Barbarian 1 / Ranger 5) with two named magic scimitars wielded together, magic armor, and filled body slots. It tests the mix ruling (item 5), two-weapon fighting, and the slot rules of 5e in one character.
+- **The open point, which the operator rules:** Drizzt Do'Urden is a character that Wizards of the Coast owns. The name, his story, his panther Guenhwyvar, and the names of his scimitars (Twinkle, Icingdeath) are that company's Product Identity; they are not Open Game Content. This repo is public and the app is given to testers, and the repo's own rule is to strip Product Identity names from what ships (`docs/governance/ogl-pi-blacklist.md`; item 1a of this intake is that rule at work). A shipped starter character with this name is the same kind of name we remove from the data.
+- **Q-5.5: RULED 2026-12-03, (b): he ships under his own name.** The operator: *"people have been posting builds of Drizzt for 20 years. I'm not worried about including him as content in our app. Let's bend the rules on this one. I especially want to pursue this because there will certainly be some things that we need to employ customized rules and overrides in order to get correct."*
+  - **This is one exception that the operator grants, not a change of the rule.** The Product Identity rule stays for the data and for every other name. The lead stated the risk on 2026-12-03 and the operator accepted it.
+  - **The exception is written down where the rule lives:** a dated entry in `docs/governance/ogl-pi-blacklist.md` (the operator owns that file) that names this one character, what it covers (his name, the names of his companion and his two scimitars, on this one starter character), and who granted it. If a licence gate or test reads the starter characters, it gets this one named entry; the gate is not turned off.
+  - **What stays out:** no text copied from a book or a novel (his story, a stat block's wording). The bio is our own short words.
+- **His second purpose, from the same ruling:** he is the proof case for the custom rules and overrides. Where the Pathfinder rules and the app cannot make him correct, the build uses the Custom tab: the adds with notes of section 2a, custom items for his scimitars and armor, and the prerequisite switches. **Each such use is listed in the card's receipt** with its note, so the list is also the record of what the app could not do by its own rules. A thing that should have worked by the rules and did not becomes a card, not a custom entry.
+- **Acceptance:** the PCGen file is built and kept; the import brings him in with an empty "Import Errors" section, or with errors that each have a card; he is in the starter characters and "Restore starter characters" restores him; his printed sheet agrees with PCGen's export, except for the listed custom entries.
+- **The drow race is required**, the operator, 2026-12-03: *"yes, we better have the drow race because one of my testers is playing a drow."* The app holds it: `ls data/sheet_rules/*/race | grep -i drow` prints `drow.json` and `drow_noble.json` (Advanced Race Guide), and `apps/desktop/src/characterHub/raceRoster.ts` names drow in its roster. Not confirmed: that a drow character creates, imports and prints with every racial trait correct (darkvision, light blindness, spell resistance, spell-like abilities, weapon familiarity). **Candidate card:** a drow character is one of the test set of 5e and its sheet is compared with PCGen's export, because a tester plays one.
+- **Also to settle in scoping:** which printing the build follows (he is a D&D character; the Pathfinder build is our conversion).
