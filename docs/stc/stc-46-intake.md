@@ -22,3 +22,12 @@ Items for the requirements intake of the 0.46 package. The operator opens the pa
    (118 folders, none held) and the Adventure Path line (46, none held) are the bulk. The scope is set from
    STC-45's census, not from these estimates. Pathfinder 1e only: no Starfinder, no D&D 3.0 or 3.5. The other
    publishers in PCGen's Pathfinder data are a separate question (`stc-45` Q-7.2).
+
+4. **The other publishers' Pathfinder 1e books.** Operator ruling of 2026-12-03 (`stc-45-abilities-feedback/intake.md`
+   Q-7.2: *"put the extra publishers in stc-46"*). The pinned PCGen data has 16 folders next to `paizo`
+   (`ls "$PCGEN_REPO_DIR/data/pathfinder" | grep -v paizo`): 4 Winds Fantasy Gaming, Alluria Publishing, Ascension
+   Games, Dreamscarred Press, Everyman Gaming, homebrew, Kobold Press, Legendary Games, Minotaur Games, pcgen,
+   PFSRD Publishing, Rite Publishing, Storm Bunny Studios, Super Genius Games, Total Party Kill Games, Tripod
+   Machine. To settle when the package is scoped: which of these our data already holds; whether `homebrew` and
+   `pcgen` are books at all; and each publisher's licence, which is not Paizo's (the Dreamscarred Press licence
+   gate and `docs/governance/third-party-tier-licensing-survey.md` apply before any of them ships).
