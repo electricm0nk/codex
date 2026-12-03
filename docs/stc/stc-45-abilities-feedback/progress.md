@@ -34,7 +34,7 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
 
 | Run | Started | Script | Cards (`only`) | Workflow run id |
 |---|---|---|---|---|
-| r1 | 2026-12-03 | `artifacts/cycle_0/workflow.js` (generated at the C0 commit) | runs A and B and E6.1: 56 dispatched cards; 22 shards (`artifacts/cycle_0/run1_shards.json`) | (written in the next commit, when the tool returns it) |
+| r1 | 2026-12-03 | `artifacts/cycle_0/workflow.js` (generated at the C0 commit) | runs A and B and E6.1: 56 dispatched cards; 22 shards (`artifacts/cycle_0/run1_shards.json`) | `wf_95e266ca-b50` (task `wiztt9s5i`); script at `093d0279ce` |
 
 **Lead's choices for the run script (C0 receipt, "Rulings and defaults applied"):** in-run re-dispatch of a
 `partial` or `declined` card, up to 2 more agents; a proven "already true" decline is closed by the next agent;
