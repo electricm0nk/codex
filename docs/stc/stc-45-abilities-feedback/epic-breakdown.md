@@ -137,6 +137,10 @@ not, whether the item is in the pinned PCGen data and in which book. Output:
 `artifacts/epic_0/equipment-names.tsv` and `equipment-unmatched.tsv`.
 **Acceptance:** `Potion of Cure Light Wounds` and `Darkwood Buckler` are rows of list (a); `Spider-silk Bodysuit`,
 `Estoc` and the Mulberry Pentacle ioun stone are rows of list (b) with their book; each list has a count line.
+*Corrected in E0.9:* the one E0.8 line that holds an estoc carries a player's own name on BASEITEM
+`Longsword (Base)` (the estoc is named only in its SPROP text), so `equipment_key` matches it to the base row: it is
+the `Longsword (Base)` row of status `matched to a base record`, and the estoc's book (Melee Tactics Toolbox) is in
+the receipt. The Mulberry Pentacle line is the `- Cracked` stone (Seekers of Secrets).
 
 ### E0.10 — re-run the class-feature census; the table of counted things (opus; cargo 1)
 Run the census and commit its output as `artifacts/epic_0/class-feature-census.txt`. Correct
