@@ -108,7 +108,7 @@ class TmpRepo(unittest.TestCase):
             COHERENCE_CHECK_MODULE.read_bytes()
         )
         (tools_target / "resolve_release_notes.py").write_bytes(RESOLVER.read_bytes())
-        pointer = self.workdir / "docs" / "release" / "current-release.json"
+        pointer = self.workdir / "docs" / "stc" / "current-release.json"
         pointer.parent.mkdir(parents=True)
         pointer.write_text(json.dumps({"tranche": 0, "notes_path": NOTES_REL}))
 

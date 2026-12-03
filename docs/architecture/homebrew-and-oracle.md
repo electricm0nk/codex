@@ -389,7 +389,7 @@ like every other `AT-33-E5-*` "ours" probe did (each paired one population shape
 of the engine's real compute path it read to produce the `ours` half of a `run.py` comparison).
 **All 11 of these probe bins, including `e5_ac_isolator`, are deleted** (`84760e4326`, "delete 11
 dead SD-33 remediation probe bins") — they were one-time-use, their `results.json` evidence is
-already committed under `docs/release/SD-33-computed-value-verification/artifacts/`, and stale
+already committed under `docs/stc/stc-33-computed-value-verification/artifacts/`, and stale
 compiled copies of some may still sit in an untracked `target/debug/` from before the deletion (not
 a sign the source still exists — `git log --diff-filter=D -- '*_ours.rs'` is the re-derive command).
 A future corpus-wide comparison run writes new, purpose-built probes rather than resurrecting these.

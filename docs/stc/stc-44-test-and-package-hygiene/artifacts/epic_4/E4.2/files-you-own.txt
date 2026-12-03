@@ -36,19 +36,19 @@ callers (24)
   src/rules_core/pilot_compute/sf_defense.rs
 docs (16)
   docs/architecture/corpus-ingest.md
-  docs/release/SD-25-ui-evaluation-defect-closure/scripts/workflow-dispatch.sh
-  docs/release/SD-26-ingest-strategy-and-rule-system-plumbing/scripts/workflow-dispatch.sh
-  docs/release/SD-32-compute-library-and-cause-closure/artifacts/gate-3-closure-invariant/epic-2-cause-closure_cycle-2_t8_cycle_receipt.md
-  docs/release/SD-33-computed-value-verification/artifacts/epic-1-instruments/AT-33-E1-004-scope-widening_cycle_receipt.md
-  docs/release/SD-34-book-completion/artifacts/epic-1-atlas/AT-34-E1-006_cycle_receipt.md
-  docs/release/SD-34-book-completion/artifacts/epic-1-atlas/AT-34-E1-006_re-verification_receipt.md
-  docs/release/SD-34-book-completion/artifacts/fable-review/R10.json
-  docs/release/SD-34-book-completion/decisions.md
-  docs/release/SD-34-book-completion/epic-breakdown.md
-  docs/release/SD-35-corpus-sheet-completion/artifacts/epic-1-tax-cut/AT-35-E1-004_cycle1_receipt.md
-  docs/release/SD-35-corpus-sheet-completion/artifacts/epic-1-tax-cut/AT-35-E1-004_cycle2_receipt.md
-  docs/release/SD-35-corpus-sheet-completion/epic-breakdown.md
-  docs/release/SD-35-corpus-sheet-completion/workflow-instruction.md
-  docs/release/SD-37-starfinder-1e/artifacts/epic_3/E3.3_cycle_receipt.md
+  docs/stc/stc-25-ui-evaluation-defect-closure/scripts/workflow-dispatch.sh
+  docs/stc/stc-26-ingest-strategy-and-rule-system-plumbing/scripts/workflow-dispatch.sh
+  docs/stc/stc-32-compute-library-and-cause-closure/artifacts/gate-3-closure-invariant/epic-2-cause-closure_cycle-2_t8_cycle_receipt.md
+  docs/stc/stc-33-computed-value-verification/artifacts/epic-1-instruments/AT-33-E1-004-scope-widening_cycle_receipt.md
+  docs/stc/stc-34-book-completion/artifacts/epic-1-atlas/AT-34-E1-006_cycle_receipt.md
+  docs/stc/stc-34-book-completion/artifacts/epic-1-atlas/AT-34-E1-006_re-verification_receipt.md
+  docs/stc/stc-34-book-completion/artifacts/fable-review/R10.json
+  docs/stc/stc-34-book-completion/decisions.md
+  docs/stc/stc-34-book-completion/epic-breakdown.md
+  docs/stc/stc-35-corpus-sheet-completion/artifacts/epic-1-tax-cut/AT-35-E1-004_cycle1_receipt.md
+  docs/stc/stc-35-corpus-sheet-completion/artifacts/epic-1-tax-cut/AT-35-E1-004_cycle2_receipt.md
+  docs/stc/stc-35-corpus-sheet-completion/epic-breakdown.md
+  docs/stc/stc-35-corpus-sheet-completion/workflow-instruction.md
+  docs/stc/stc-37-starfinder-1e/artifacts/epic_3/E3.3_cycle_receipt.md
   docs/retro/events/at-35-e1-004.jsonl
 total files: 46

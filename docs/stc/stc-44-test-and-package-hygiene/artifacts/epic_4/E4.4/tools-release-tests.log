@@ -1,0 +1,46 @@
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.291s
+
+OK
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+NO TESTS RAN
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 2.599s
+
+OK
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.920s
+
+OK
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.971s
+
+OK
+.............
+----------------------------------------------------------------------
+Ran 13 tests in 1.361s
+
+OK
+../usr/lib/python3.12/unittest/case.py:589: ResourceWarning: unclosed <socket.socket fd=3, family=2, type=1, proto=0, laddr=('127.0.0.1', 39879)>
+  if method() is not None:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.........../usr/lib/python3.12/unittest/case.py:589: ResourceWarning: unclosed <socket.socket fd=3, family=2, type=1, proto=0, laddr=('127.0.0.1', 40585)>
+  if method() is not None:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+...
+----------------------------------------------------------------------
+Ran 16 tests in 3.762s
+
+OK
+...............
+----------------------------------------------------------------------
+Ran 15 tests in 1.967s
+
+OK

@@ -3,7 +3,7 @@
 One fixture per language. Each fixture puts the same package name in a comment
 (never counted) and in code: an identifier, a string, a function or test name
 and a package-path read (counted). The fixtures never spell a package name
-literally: `@N@`, `@n@`, `@p@` and `@g@` are replaced at run time, so this file
+literally: `@N@`, `@n@`, `@p@`, `@s@` and `@g@` are replaced at run time, so this file
 holds no package name for the guard or the identifier audit to find.
 """
 
@@ -24,6 +24,7 @@ import package_name_guard as guard  # noqa: E402
 NAME = "S" + "D-7"          # the upper-case form with a dash
 IDENT = "s" + "d7_"         # the identifier prefix form
 PATH = "docs/" + "release/"  # a package path
+STC = "docs/" + "stc/"      # the package root the release pointer lives in (decisions.md section 8)
 GLOB = "tran" + "che-*"     # a branch glob a workflow triggers on
 
 FN = guard.FUNCTION
@@ -35,7 +36,7 @@ FILE = guard.FILE_NAME
 
 def fill(text):
     return (text.replace("@N@", NAME).replace("@n@", IDENT)
-            .replace("@p@", PATH).replace("@g@", GLOB))
+            .replace("@p@", PATH).replace("@s@", STC).replace("@g@", GLOB))
 
 
 def counts(rel, text):
@@ -58,7 +59,7 @@ fn @n@check() {
     let t = '"';
     @n@helper();
     let q = "@p@@N@-a/b.json";
-    let ok = "@p@current-release.json";
+    let ok = "@s@current-release.json";
 }
 fn f<'a>(v: &'a str) -> &'a str { "@N@" }
 '''
@@ -210,6 +211,11 @@ class PerLanguage(unittest.TestCase):
     def test_toml(self):
         self.assertEqual(counts("crates/x/Cargo.toml", TOML), {ST: 1, PR: 1})
 
+    def test_only_the_moved_release_pointer_is_allowed(self):
+        self.assertEqual(guard.RELEASE_POINTER, fill("@s@current-release.json"))
+        self.assertEqual(counts("src/p.rs", 'let a = "@s@current-release.json";\n'), {})
+        self.assertEqual(counts("src/p.rs", 'let a = "@p@current-release.json";\n'), {PR: 1})
+
     def test_comment_hits_are_kept_but_not_counted(self):
         hits = guard.scan_text("src/a.rs", fill(RUST))
         self.assertEqual(sum(1 for h in hits if h.cls == guard.COMMENT), 6)
@@ -242,7 +248,7 @@ class WholeRepo(unittest.TestCase):
             "tests/@N@-folder/b.rs": "fn b() { let _ = \"@N@\"; }\n",
             "docs/@N@/x.rs": "fn @n@skipped() {}\n",
             "notes/@n@x.md": "@N@ in markdown\n",
-            "src/ptr.rs": "const P: &str = \"@p@current-release.json\";\n",
+            "src/ptr.rs": "const P: &str = \"@s@current-release.json\";\n",
             "scripts/read.py": "open('@p@x/y.json')\n",
         }
         for rel, body in files.items():

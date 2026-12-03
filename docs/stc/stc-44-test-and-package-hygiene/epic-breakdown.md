@@ -44,8 +44,8 @@ is in `artifacts/cycle_0/C0_cycle_receipt.md`.
 
 ### C1 — correct the SD-43 retrospective (sonnet)
 In `docs/retro/sd43-market-inventory-and-abilities-retrospective.md`: one run count (20, by
-`awk '/^- \*\*Run [0-9]*\*\*/' docs/release/SD-43-market-inventory-and-abilities/progress.md | awk 'END{print NR}'`);
-a board count that adds up to the 84 rows; replace the dead `ls docs/release/SD-44-*/` command with one that
+`awk '/^- \*\*Run [0-9]*\*\*/' docs/stc/stc-43-market-inventory-and-abilities/progress.md | awk 'END{print NR}'`);
+a board count that adds up to the 84 rows; replace the dead `ls docs/stc/stc-44-*/` command with one that
 works; add a note under §3 item 1 that points to the operator's later ruling ("The scope growth was not the
 problem"); add the operator's "code must not name packages" ruling, quoted from `intake.md` item 4, to the
 "Operator conversation" section, and correct point 6 to "items 2, 3 and 4". For each deferral the log shows open
@@ -299,7 +299,7 @@ counted); root, desktop and frontend suites green; `verify.sh --quick` green end
 first, return `partial` with the remainder by sub-cause.
 
 ### E4.4 — move the 34 folders and check every link (opus; script)
-`git mv docs/release/SD-NN-<slug> docs/stc/stc-NN-<slug>` from `artifacts/epic_4/folder-map.tsv`; fix every link
+`git mv docs/release/S[D]-NN-<slug> docs/stc/stc-NN-<slug>` from `artifacts/epic_4/folder-map.tsv`; fix every link
 and path in docs, `AGENTS.md`, skills, `tools/release/`, `.github/workflows/` and this package. Move the pointer
 `docs/release/current-release.json` to `docs/stc/current-release.json` (`decisions.md §8`, operator) in the same
 commit as every tool and workflow that reads it (`git grep -l 'current-release.json'` lists them); set the guard's
@@ -307,15 +307,15 @@ one allowed file to the new path. Build
 `scripts/check_doc_links.py` (test first): every relative link in `docs/**/*.md` resolves. Add it to
 `scripts/verify.sh`.
 **Acceptance:** `ls docs/release | awk '/^SD-/' | awk 'END{print NR}'` → 0; the link check exits 0; the overlay's
-audit `grep -rn "docs/release/SD-" docs/stc/stc-44-test-and-package-hygiene/ | awk 'END{print NR}'` → 0;
+audit `grep -rn "docs/release/S[D]-" docs/stc/stc-44-test-and-package-hygiene/ | awk 'END{print NR}'` → 0;
 `python3 tools/release/resolve_release_notes.py --repo-root .` still prints the notes path;
 `test -f docs/stc/current-release.json && ! test -e docs/release/current-release.json && echo POINTER_MOVED` →
 `POINTER_MOVED`; `git grep -n 'docs/release/current-release.json' -- ':!docs' ':!*.md' | awk 'END{print NR}'` → 0.
 
 ### E4.5 — fix the rule source (sonnet)
 The repo-local `.claude/skills/stc-authoring/SKILL.md` defers to the global chassis and overlay, or is removed;
-`docs/governance/` templates that say `docs/release/SD-NN` say `docs/stc/stc-NN-<description>`.
-**Acceptance:** `git grep -n 'docs/release/SD-' -- .claude docs/governance | awk 'END{print NR}'` → 0, or each
+`docs/governance/` templates that say `docs/release/S[D]-NN` say `docs/stc/stc-NN-<description>`.
+**Acceptance:** `git grep -n 'docs/release/S[D]-' -- .claude docs/governance | awk 'END{print NR}'` → 0, or each
 remaining line is a dated historical note.
 
 ### E4.MC — Epic 4 merge check (opus; all cargo slots)

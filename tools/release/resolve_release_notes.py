@@ -2,9 +2,9 @@
 """Resolve the release notes the publish workflow ships.
 
 Prints the repo-relative path of the current tranche's release notes, taken from the committed
-pointer `docs/release/current-release.json`:
+pointer `docs/stc/current-release.json`:
 
-    {"tranche": 16, "notes_path": "docs/release/SD-36-consolidation/release-notes.md"}
+    {"tranche": 16, "notes_path": "docs/stc/stc-36-consolidation/release-notes.md"}
 
 Fails (exit 2, reason on stderr) when the pointer is missing, names a file that is absent, empty
 or still a closure placeholder, is not a relative `<folder>/release-notes.md` path inside the repo, or
@@ -25,7 +25,7 @@ import sys
 from pathlib import Path
 from typing import NoReturn
 
-POINTER = "docs/release/current-release.json"
+POINTER = "docs/stc/current-release.json"
 NOTES_PATH_PATTERN = re.compile(r"^(?!/)(?!.*(?:^|/)\.\.(?:/|$))[^/]+(?:/[^/]+)*/release-notes\.md$")
 PLACEHOLDER_MARKERS = ("Populated at closure", "Pre-population placeholder")
 

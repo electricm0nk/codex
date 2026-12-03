@@ -61,7 +61,7 @@ is not known; E0.4 sizes it.
 
 | Figure | Baseline | Command |
 |---|---|---|
-| `SD-*` folders under `docs/release/` | 34 | `ls -d docs/release/SD-* \| awk 'END{print NR}'` |
+| `SD-*` folders under `docs/release/` | 34 | `ls -d docs/release/S[D]-* \| awk 'END{print NR}'` |
 | Numbers used by two folders | 1 (number 43) | `ls docs/release \| awk '/^SD-/' \| awk -F- '{print $2}' \| sort -n \| uniq -c \| awk '$1>1'` |
 | Doc files that link `docs/release/` | 2,069 | `git grep -l 'docs/release/' -- docs \| awk 'END{print NR}'` |
 

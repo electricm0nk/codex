@@ -98,11 +98,11 @@ OVERRIDE = {
     "scripts/sd32_t9_pi_review_companion_monsterability.py": "pi_review_companion_monster_ability.py",
     "scripts/sd32_t9_pi_review_feat_equipment.py": "pi_review_feat_equipment.py",
     "scripts/sd32_t9_pi_review_spell.py": "pi_review_spell.py",
-    "docs/release/SD-31-corpus-closure-grind/artifacts/sd31-e6-f1-002-ability-scaling-check.py":
+    "docs/stc/stc-31-corpus-closure-grind/artifacts/sd31-e6-f1-002-ability-scaling-check.py":
         "ability-scaling-check.py",
-    "docs/release/SD-31-corpus-closure-grind/artifacts/sd31-e6-f7-002-write-copy-spell-cache.py":
+    "docs/stc/stc-31-corpus-closure-grind/artifacts/sd31-e6-f7-002-write-copy-spell-cache.py":
         "write-copy-spell-cache.py",
-    "docs/release/SD-38-cyberpunk-red/artifacts/cycle_0/gen_sd38_workflow.py": "gen_workflow.py",
+    "docs/stc/stc-38-cyberpunk-red/artifacts/cycle_0/gen_sd38_workflow.py": "gen_workflow.py",
 }
 
 # 4. Rust functions (path::old -> new). Paths are pre-move; the apply script follows the file's own row.

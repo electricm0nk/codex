@@ -18,25 +18,25 @@ callers (7)
 docs (28)
   docs/architecture/glossary.md
   docs/architecture/persistence.md
-  docs/release/SD-36-consolidation/artifacts/epic-f/stage4/desktop-print-paths.md
-  docs/release/SD-42-pcgen-import-and-campaign-folder/artifacts/epic_2/E2.5_cycle_receipt.md
-  docs/release/SD-42-pcgen-import-and-campaign-folder/artifacts/epic_2/E2.MC_cycle_receipt.md
-  docs/release/SD-42-pcgen-import-and-campaign-folder/artifacts/epic_5/E5.3_cycle_receipt.md
-  docs/release/SD-42-pcgen-import-and-campaign-folder/progress.md
-  docs/release/SD-43-market-inventory-and-abilities/artifacts/cycle_0/sd43-workflow.js
-  docs/release/SD-43-market-inventory-and-abilities/artifacts/epic_3/E3.13_cycle_receipt.md
-  docs/release/SD-43-market-inventory-and-abilities/artifacts/epic_3/E3.1_cycle_receipt.md
-  docs/release/SD-43-market-inventory-and-abilities/artifacts/epic_3/E3.20_cycle_receipt.md
-  docs/release/SD-43-market-inventory-and-abilities/artifacts/epic_3/E3.28_cycle_receipt.md
-  docs/release/SD-43-market-inventory-and-abilities/artifacts/epic_3/E3.3_cycle_receipt.md
-  docs/release/SD-43-market-inventory-and-abilities/artifacts/epic_5/E5.1_cycle_receipt.md
-  docs/release/SD-43-market-inventory-and-abilities/artifacts/epic_6/E6.1_cycle_receipt.md
-  docs/release/SD-43-market-inventory-and-abilities/artifacts/epic_6/E6.5_cycle_receipt.md
-  docs/release/SD-43-market-inventory-and-abilities/artifacts/epic_6/E6.MC_cycle_receipt.md
-  docs/release/SD-43-market-inventory-and-abilities/decisions.md
-  docs/release/SD-43-market-inventory-and-abilities/epic-breakdown.md
-  docs/release/SD-43-market-inventory-and-abilities/progress.md
-  docs/release/SD-43-market-inventory-and-abilities/technical-design.md
+  docs/stc/stc-36-consolidation/artifacts/epic-f/stage4/desktop-print-paths.md
+  docs/stc/stc-42-pcgen-import-and-campaign-folder/artifacts/epic_2/E2.5_cycle_receipt.md
+  docs/stc/stc-42-pcgen-import-and-campaign-folder/artifacts/epic_2/E2.MC_cycle_receipt.md
+  docs/stc/stc-42-pcgen-import-and-campaign-folder/artifacts/epic_5/E5.3_cycle_receipt.md
+  docs/stc/stc-42-pcgen-import-and-campaign-folder/progress.md
+  docs/stc/stc-43-market-inventory-and-abilities/artifacts/cycle_0/sd43-workflow.js
+  docs/stc/stc-43-market-inventory-and-abilities/artifacts/epic_3/E3.13_cycle_receipt.md
+  docs/stc/stc-43-market-inventory-and-abilities/artifacts/epic_3/E3.1_cycle_receipt.md
+  docs/stc/stc-43-market-inventory-and-abilities/artifacts/epic_3/E3.20_cycle_receipt.md
+  docs/stc/stc-43-market-inventory-and-abilities/artifacts/epic_3/E3.28_cycle_receipt.md
+  docs/stc/stc-43-market-inventory-and-abilities/artifacts/epic_3/E3.3_cycle_receipt.md
+  docs/stc/stc-43-market-inventory-and-abilities/artifacts/epic_5/E5.1_cycle_receipt.md
+  docs/stc/stc-43-market-inventory-and-abilities/artifacts/epic_6/E6.1_cycle_receipt.md
+  docs/stc/stc-43-market-inventory-and-abilities/artifacts/epic_6/E6.5_cycle_receipt.md
+  docs/stc/stc-43-market-inventory-and-abilities/artifacts/epic_6/E6.MC_cycle_receipt.md
+  docs/stc/stc-43-market-inventory-and-abilities/decisions.md
+  docs/stc/stc-43-market-inventory-and-abilities/epic-breakdown.md
+  docs/stc/stc-43-market-inventory-and-abilities/progress.md
+  docs/stc/stc-43-market-inventory-and-abilities/technical-design.md
   docs/release/tranche-17-ui/brief-1-fixes.md
   docs/retro/events/sd43-e3.20.jsonl
   docs/retro/events/sd43-e3.28.jsonl

@@ -75,8 +75,8 @@ def _make(*, app_version=VERSION, tauri_version=VERSION, deb_version=VERSION, no
     notes = root / NOTES_REL
     notes.parent.mkdir(parents=True)
     notes.write_bytes(NOTES)
-    (root / "docs/release").mkdir(parents=True)
-    (root / "docs/release/current-release.json").write_text(json.dumps({"tranche": 16, "notes_path": NOTES_REL}))
+    (root / "docs/stc").mkdir(parents=True)
+    (root / "docs/stc/current-release.json").write_text(json.dumps({"tranche": 16, "notes_path": NOTES_REL}))
     staging = root / "release-staging"
     staging.mkdir()
     deb = staging / f"Codex_{VERSION}_amd64.deb"

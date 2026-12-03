@@ -26,7 +26,7 @@ totals.** E0.G and E3.G each add their own wait to Run A.
 | … other_identifier | 251 hits · 13 tokens · 107 files | same |
 | … string_or_data | 3,340 hits · 71 tokens · 997 files | same |
 | … package_path_read | 172 hits · 84 paths · 93 files | same |
-| E4.4 folders to move | 34 | `ls -d docs/release/SD-* \| awk 'END{print NR}'` |
+| E4.4 folders to move | 34 | `ls -d docs/release/S[D]-* \| awk 'END{print NR}'` |
 
 Overlap: E3.4 renames the 309 + 11 files first, so E4.3's file_or_folder_name population is what is left of
 577 after E3.4. That number is known only after E3.4. This plan does not subtract it: E4.3 is sized on

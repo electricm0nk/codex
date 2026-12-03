@@ -166,7 +166,7 @@ suite green and still: the binary said 0.16.0 while the manifest said 0.16.140, 
 checklist is `docs/release/template/template.md §6 step 1a`; the points a bundle author must carry into
 `acceptance-and-verification.md` and `workflow-instruction.md` are:
 
-- **Tranche bump and notes pointer are one change.** `docs/release/current-release.json` names the notes the
+- **Tranche bump and notes pointer are one change.** `docs/stc/current-release.json` names the notes the
   publish workflow ships and must agree with the app's tranche (`0.<tranche>.<build>`).
   `tools/release/resolve_release_notes.py` enforces it; never write a notes path literal into a workflow.
 - **The build number is part of the app version** (`<major>.<tranche>.<build>`), stamped before build and

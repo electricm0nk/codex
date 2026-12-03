@@ -272,7 +272,7 @@ app-data dir and runs `seed_default_characters_at(app_data_dir, app_version)` ov
   written), marker or not — a player's edits survive a lost marker.
 - **Tests.** `character_hub::starter_seed_tests` (20 tests; count: `cargo test --locked -p codex-desktop --bins starter_seed_tests -- --list | grep -c ": test"`, run from `apps/desktop/src-tauri`, includes the list-wire pin); the Load list the frontend
   test reads is the pinned artifact
-  `docs/release/SD-36-consolidation/artifacts/epic-f/stage-f6/f6e-starter-seed-list-wire.json`
+  `docs/stc/stc-36-consolidation/artifacts/epic-f/stage-f6/f6e-starter-seed-list-wire.json`
   (`CODEX_WRITE_F6E_WIRE=1` rewrites it). ui-smoke rows `load-seed-list-both`, `load-restore-starter-characters` and
   `load-seed-wizard-fireball` prove the three seeds and the restore button in the real app against an isolated app-data root.
 - **Known limit, by mechanism.** `compose_character_input` applies one fixed starter loadout to every
@@ -708,7 +708,7 @@ The window opens maximized (`tauri.conf.json`) and the Create screen uses the wh
 - **Print** (`PrintDialog.tsx`, `boundary/saveSheetPdf.ts`, `print/`): the sheet's "Print" opens a dialog with the paper (A4 or US Letter, starting from Settings, Print) and eight section checkboxes in box order (Primary, Abilities and Feats, Inventory, Spellbook, Bio, Progression, Math, Notes), remembered per character by `settings/printSections.ts`; Starfinder and Cyberpunk RED read Primary, Spellbook, Bio and Math. The dialog sends the character's campaigns with every print. **Save PDF** asks where with the native save-as dialog; **Print** has the backend write the same PDF to a temp file and open it in the system PDF viewer. Rust makes the PDF (`save_sheet_pdf`, `print_sheet_pdf`); there is no `@media print` path and no `window.print()`.
 
 Class facts come from the engine, not desktop tables (SD-36 F6a/F6b,
-`docs/release/SD-36-consolidation/artifacts/epic-f/stage-f6/`): `list_class_facts`
+`docs/stc/stc-36-consolidation/artifacts/epic-f/stage-f6/`): `list_class_facts`
 (`class_facts_sheet_rules.rs`) serves each held class's weapon proficiency, caster level and class
 skills; `classFactsModel.ts` folds them for the Weapons tab, the Caster Level box and the Skills panel.
 Answered at every level on the 59 offered classes (`every_roster_class_answer_is_counted`): weapon
@@ -720,7 +720,7 @@ converted record), so 0 of 59 print HP `Unknown`. Hand-kept class tables in `app
 read only when the roster command fails, with the failure printed. Feat skill bonuses (Alertness and
 39 more of 43) fold from the feat record into the skill totals.
 
-**F7 sheet-visible fixes** (`docs/release/SD-36-consolidation/artifacts/epic-f/stage-f7/`): the
+**F7 sheet-visible fixes** (`docs/stc/stc-36-consolidation/artifacts/epic-f/stage-f7/`): the
 Weapons tab's "Also proficient with" line filters to weapon records only — PCGen pseudo-weapons
 (Flurry of Blows, Spells (Ray)/(Touch), Splash Weapon, Unarmed Strike, Grapple) print on 0 of 8
 sampled app characters (were shown on several NPC/monk/samurai-style classes). A class-skill list
@@ -736,7 +736,7 @@ roster base class, or add any census prestige class. Prestige classes are always
 prints its entry requirements met/unmet/situational (by label, not raw choice id: 0 of 286 requirement lines carry a raw id, re-confirmed unchanged by SD-36 F7c) and never blocks the choice (SD-36 Epic F §9). An option the multiclass gate refuses (`level_up_mix_blocker`) is shown disabled with the gate's named reason, listed under "Cannot be taken (N)", and Accept stays disabled for it (SD-36 F6c: on a Human Fighter 6, 123 of 133 options compute, 10 are refused with the blocker shown — the 6 FS-15 prestige classes and the 4 Unchained base classes, FS-27).
 UI evidence: ui-smoke rows `create-character-{samurai,magus,warrior,kineticist,inquisitor-generic}`
 and `level-up-fighter6-into-arcane-archer[-accept]`, 7 of 7 green
-(`docs/release/SD-36-consolidation/artifacts/ui-smoke/f4/results.json`). See
+(`docs/stc/stc-36-consolidation/artifacts/ui-smoke/f4/results.json`). See
 [status.md](./status.md) §"Class/level compute coverage — corpus-wide" for the full class table —
 not restated here.
 

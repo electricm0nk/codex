@@ -2,7 +2,7 @@
 
 **Status:** gate document, operator-authorized 2026-08-10, ahead of the move from
 book-scoped to kind-scoped ingestion packages. Territory: `docs/governance/` only —
-does not touch `docs/release/SD-29-*`/`SD-30-*` or `corpus-work-channels.md`.
+does not touch `docs/stc/stc-29-*`/`SD-30-*` or `corpus-work-channels.md`.
 
 **This matrix inherits `docs/governance/ogl-pi-blacklist.md`'s own stated limit and
 must not be read past it.** That module's 54-term blacklist (`pi_screening.rs`) is
@@ -224,11 +224,11 @@ The twelfth, `starfinder/paizo/master_loader.pcc` (`BOOKTYPE:MultiSet`, the only
 **Nothing below is legal clearance.** The same limit as the Pathfinder table above applies. Every
 row's `operator_sign_off` is **false**: only the operator signs. A book is ingested only if its row
 says `include`. Where E0.2 could not settle a book's licence or PI status, it is excluded under the
-safe default (`docs/release/SD-37-starfinder-1e/decisions.md §6`, §12.1 SD-a).
+safe default (`docs/stc/stc-37-starfinder-1e/decisions.md §6`, §12.1 SD-a).
 
 **Evidence command** (every column except the last three is printed by it):
-`python3 docs/release/SD-37-starfinder-1e/artifacts/epic_0/sf_licence_evidence.py` → output committed
-at `docs/release/SD-37-starfinder-1e/artifacts/epic_0/E0.2_licence_evidence.tsv`. Rows = the F-6
+`python3 docs/stc/stc-37-starfinder-1e/artifacts/epic_0/sf_licence_evidence.py` → output committed
+at `docs/stc/stc-37-starfinder-1e/artifacts/epic_0/E0.2_licence_evidence.tsv`. Rows = the F-6
 predicate (`content-unit-inventory.md §1`); the 11 rows sum to 12,947 = F-6 total (the script
 prints `TOTAL_ROWS 12947`), in-scope 12,718 + excluded 229.
 
@@ -277,7 +277,7 @@ cycle for its 37 rows (`decisions.md §6`). SSRGG and `_society` stay out unless
 ## Cyberpunk RED (SD-38 E0.2, 2026-10-13)
 
 **Scope.** One row: the Cyberpunk RED Core Rulebook, the only book SD-38 ingests. It is not a PCGen
-dataset (no PCGen data exists for this system, `docs/release/SD-38-cyberpunk-red/decisions.md §23`),
+dataset (no PCGen data exists for this system, `docs/stc/stc-38-cyberpunk-red/decisions.md §23`),
 so the PCC, `ISOGL`, `INFOTEXT` and `COPYRIGHT:` columns read from the book itself, not from a `.pcc`.
 The per-book licence file is `data/cyberpunk-red/corpus/LICENSE.json`.
 
@@ -286,7 +286,7 @@ Cyberpunk RED is not OGL; R. Talsorian's Homebrew Content Policy applies. On the
 of 2026-10-13 (verbatim: *"license - do the whole thing for now. We can back stuff out or reword it
 later if need be. For now, i'm the only person even using the app."*), the whole book text — names,
 tables, rule text, descriptions — ships in a private single-user build, unredacted and unscreened
-(`docs/release/SD-38-cyberpunk-red/decisions.md §3`, §4). **Nothing below is legal clearance.**
+(`docs/stc/stc-38-cyberpunk-red/decisions.md §3`, §4). **Nothing below is legal clearance.**
 
 **Evidence commands:** `sha256sum cpr-corebook-v122.pdf` → `7ca9058f8eb1…e240ea`;
 `sed -n 31,33p $P/p003.txt` (the book's own copyright block; `$P` = the SD-38 source pages directory,
@@ -299,4 +299,4 @@ never committed).
 **Revisit:** if the operator backs the ruling out ("we can back stuff out or reword it later"), a
 later bundle rewrites `text` fields page by page (every record carries `source_page`), keeps names
 and numbers, and flips `operator_sign_off` in both this row and `LICENSE.json`
-(`docs/release/SD-38-cyberpunk-red/decisions.md §4`; `forward-scope-register.md`).
+(`docs/stc/stc-38-cyberpunk-red/decisions.md §4`; `forward-scope-register.md`).

@@ -7,7 +7,7 @@
 - **Acceptance criterion (verbatim):** the five text corrections are present; `deferrals.open` equals the number the receipt proves are truly open.
 - **RED (pre-change):** `python3 scripts/retro.py summary --since 2026-11-22 --json` -> deferrals.open = 6, resolved 0; `awk '/21 workflow runs/' <retro> | awk 'END{print NR}'` -> 1 (wanted 0). Matches the lead's RED.
 - **GREEN:** same summary -> open 1, resolved 5, open item 1795839146453-sd43-e3.30-462e96; the 21-runs awk -> 0 (see Figures).
-- **Figures:** run count 20 — `awk '/^- \*\*Run [0-9]*\*\*/' docs/release/SD-43-market-inventory-and-abilities/progress.md | awk 'END{print NR}'`; board 82 complete + 2 forwarded = 84 — `awk -F'|' '$2 ~ /^ (C|E)[0-9]/{gsub(/ /,"",$5); print $5}' <SD-43 kanban> | sort | uniq -c` (the old text summed to 86); `ls -d docs/stc/stc-44-*/ | awk 'END{print NR}'` -> 1.
+- **Figures:** run count 20 — `awk '/^- \*\*Run [0-9]*\*\*/' docs/stc/stc-43-market-inventory-and-abilities/progress.md | awk 'END{print NR}'`; board 82 complete + 2 forwarded = 84 — `awk -F'|' '$2 ~ /^ (C|E)[0-9]/{gsub(/ /,"",$5); print $5}' <SD-43 kanban> | sort | uniq -c` (the old text summed to 86); `ls -d docs/stc/stc-44-*/ | awk 'END{print NR}'` -> 1.
 - **Row-count command output:** open deferrals 1 of 6 (denominator: deferral events since 2026-11-22).
 - **Timing:** n/a, docs only.
 - **Conservation:** n/a, no tests change.

@@ -46,8 +46,8 @@ COMMENT = "comment"
 LEGACY = "legacy_wire_value"
 COUNTED_CLASSES = (FILE_NAME, FUNCTION, IDENTIFIER, STRING, PATH_READ)
 
-# The one allowed package-path read (decisions.md section 8); E4.4 moves it.
-RELEASE_POINTER = "docs/release/current-release.json"
+# The one allowed package-path read (decisions.md section 8), moved to docs/stc/ by E4.4.
+RELEASE_POINTER = "docs/stc/current-release.json"
 
 # Wire values installed apps or published evidence still carry, listed by name, never counted (DEF-5):
 # the update file's old-form notes label (decisions.md section 20), its release id (section 21 D-16), and

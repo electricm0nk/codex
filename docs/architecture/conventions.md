@@ -31,7 +31,7 @@ prose, if you're unsure whether a rule still holds.
 | React screen/panel | `*Screen.tsx` (routed views), `*Panel.tsx` (composed sub-views), colocated `*.test.ts` | `classCatalog/ClassCatalogScreen.tsx`, `*Panel.tsx` |
 | CSS theme token | `--color-<role>` (semantic) mirrored under a theme-scoped `--wasp-color-<role>` alias | `--color-surface`, `--wasp-color-surface` (`apps/desktop/src/theme.css`) |
 | Script | verb-first, hyphenated shell/`.mjs`, underscored Python module | `scripts/gen-corpus-bundle.mjs`, `scripts/denominator_gate.py` |
-| Release package dir | `docs/release/SD-N-<slug>/` with the fixed chassis file set | `docs/release/SD-36-consolidation/` |
+| Release package dir | `docs/release/SD-N-<slug>/` with the fixed chassis file set | `docs/stc/stc-36-consolidation/` |
 | Release/tranche branch | `tranche/N` | `tranche/16` |
 | Ad-hoc work branch | `<type>/<slug>` | `fix/trait-choice-set-id-roundtrip` |
 | Commit subject | `<type>(sdNN[,epic-x]): <what, present tense>` | `refactor(sd36,epic-c1): split pilot_compute into submodules` |
@@ -224,7 +224,7 @@ in only one namespace is invisible to whichever consumer reads the other one.
   epic), `technical-design.md` (architectural rationale), `decisions.md` (operator ADRs),
   `workflow-instruction.md` (per-cycle dispatch procedure), `kanban.md` (epic status board),
   `progress.md`, `receipts.md` (cycle/graphify receipts), `release-notes.md`,
-  `artifacts/<epic-slug>/` (per-epic working evidence). See `docs/release/SD-36-consolidation/`
+  `artifacts/<epic-slug>/` (per-epic working evidence). See `docs/stc/stc-36-consolidation/`
   for a live example of the full set.
 - **`docs/architecture/*.md`** describes current-state function only — see
   [README.md](./README.md)'s Maintenance contract for the update-on-PR procedure and the rule

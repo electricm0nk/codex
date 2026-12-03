@@ -7,7 +7,7 @@
 > Pathfinder rules tables, now a data package read through `src/rules_core/rules_catalog/` (the compiled `rules_tables`
 > module no longer exists; see [rules-data-tables.md](./rules-data-tables.md)). Pathfinder compute behaviour is unchanged
 > by SD-37: the Aldric and Elowen seed render hashes are equal before and after
-> (`awk '/^pf-seed-render (aldric|elowen) /{print $2, substr($3,8,8)}' docs/release/SD-37-starfinder-1e/artifacts/epic_7/E7.2_logs/pf_hash.log`
+> (`awk '/^pf-seed-render (aldric|elowen) /{print $2, substr($3,8,8)}' docs/stc/stc-37-starfinder-1e/artifacts/epic_7/E7.2_logs/pf_hash.log`
 > → `aldric 1d830682`, `elowen 8d1a711c`). The SD-36 Epic F figures in §3d were not re-derived this pass; they are
 > the Epic F closure values (class census `63 of 63`, `68 of 74`, `185 of 185`). No module under `src/rules_core/`
 > reads a PCGen token (`python3 scripts/pcgen_residue_gate.py --check --closure`).
@@ -406,7 +406,7 @@ power), and the held set prints each member line from the record at the level it
 (`artifacts/epic-f/stage-f2-f3/f3c4-bloodline-sweep-after.md`).
 
 Proved by `tests/class_levels/multiclass_totals_match_hand_worked_sheets.rs` (four mixes against hand-worked PF1 values,
-`docs/release/SD-36-consolidation/artifacts/epic-f/stage-f2-f3/f3b-hand-worked.md`), and for
+`docs/stc/stc-36-consolidation/artifacts/epic-f/stage-f2-f3/f3b-hand-worked.md`), and for
 Fighter+Wizard by `tests/class_levels/multiclass_fighter_wizard_chassis_computes.rs` and the `sd24_multiclass_*`
 suite. The fractional save rule (+2 per good-save class, floored once) differs from CRB p.30's core rule
 (sum of per-class rounded saves) on some mixes; the hand-worked sheet names where.
@@ -448,7 +448,7 @@ does not count — see [Pitfalls](#pitfalls) below).
 **Every function cataloged in the table above is a hand-written, bespoke Rust closed-form
 expression, independently derived and verified against the corpus per feature.** That was a pinned
 rule (`SD-27 decisions.md §24.1`, "No formula interpreter") until `OPERATOR-RULINGS-2026-08-21.md`
-§20 overturned it for this package (folded into `docs/release/SD-31-corpus-closure-grind/decisions.md`
+§20 overturned it for this package (folded into `docs/stc/stc-31-corpus-closure-grind/decisions.md`
 as Decision 20): PCGen's own `BONUS:`/`DEFINE:` LST tokens already encode this arithmetic, and
 hand-transcribing it into a bespoke Rust function per feature was the direct cause of this program's
 per-unit throughput cost. Two new submodules, both under `src/rules_core/pilot_compute/`, exist as of
@@ -610,7 +610,7 @@ for the retired history.
 harness for `formula_interpreter.rs` above (SD-32 Gate 2, `AT-32-G2-004`) — it runs every
 formula-bearing F1..F9 corpus unit through the interpreter and reports agreement/refusal, distinct
 from `formula_reproduction_harness.rs`'s narrower 22-function proof set. Before SD-33 it sourced its
-population from SD-32's own frozen, committed `docs/release/SD-32-compute-library-and-cause-closure/artifacts/gate-1-shape-closure/ledger.json`
+population from SD-32's own frozen, committed `docs/stc/stc-32-compute-library-and-cause-closure/artifacts/gate-1-shape-closure/ledger.json`
 — a snapshot dated 2026-08-14 that had gone stale two ways: the module's own scan logic, unchanged,
 produced a different population (11,338 rows) when re-run against that same frozen file than the
 file's own committed figure (4,798) recorded, because the code that could walk the full census
@@ -620,7 +620,7 @@ landed after the artifact was frozen; and the frozen ledger itself no longer mat
 `scripts/shape_ledger.py` Python classifier SD-32 used (never re-implemented in Rust — the PF1e
 family-vocabulary regex rules stay single-sourced in Python) via a scratch output path, then reads
 the rows back. `AT-33-E3-004` runs the corpus-wide scan with `--corpus-wide --output` pointed at
-`docs/release/SD-33-computed-value-verification/artifacts/epic-3-engine-coverage/formula_interpreter.corpus-wide.json`
+`docs/stc/stc-33-computed-value-verification/artifacts/epic-3-engine-coverage/formula_interpreter.corpus-wide.json`
 — the binary's own default output path is SD-32's closed `gate-2-engines/` evidence file and is
 never overwritten; `--output` is always passed explicitly.
 
@@ -645,7 +645,7 @@ with any weapon pick the character's recorded choice decides) only when the clas
 defects — and `Unknown { reason }` otherwise, never a fabricated set. The reader reproduces 42 of 42
 static rows at level 1; of the 95 classes it walks, 92 are Known at every level and 3 prestige classes
 stay Unknown by named mechanism (`every_census_class_has_a_known_proficiency_answer`,
-`docs/release/SD-36-consolidation/artifacts/epic-f/reader-remainder.md`). The weapon union over a mix is
+`docs/stc/stc-36-consolidation/artifacts/epic-f/reader-remainder.md`). The weapon union over a mix is
 decidable by any one granting class.
 
 **One verdict past the class lists.** `character_weapon_proficiency` is what every attack row, the Melee
@@ -673,7 +673,7 @@ dispatch and fold" above.
 No class is named; the population is whatever `CLASS_FAMILY_BOOKS` holds (F2a appended the CRB and APG,
 so the resolver pin `every_conventional_class_in_class_family_books_resolves` measures 122 distinct
 slugs, was 78). Census before/after (`cargo run --locked -j 8 --bin class_census -- --json <path>`,
-`docs/release/SD-36-consolidation/artifacts/epic-f/stage-f2-f3/f2a-census-before-after.md`): no existing
+`docs/stc/stc-36-consolidation/artifacts/epic-f/stage-f2-f3/f2a-census-before-after.md`): no existing
 id moved; `ids` 135 -> 137 and `computed` 61 -> 63 of 63 non-prestige, the +2 being the APG
 Ex-Antipaladin/Ex-Inquisitor records the widened book list brought in.
 

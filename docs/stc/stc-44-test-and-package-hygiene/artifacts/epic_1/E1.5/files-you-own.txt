@@ -7,10 +7,10 @@ callers (2)
   scripts/verify-baselines.env
   scripts/verify.sh
 docs (6)
-  docs/release/SD-30-class-feature-archetype-bundle/progress.md
-  docs/release/SD-34-book-completion/artifacts/epic-6-closure/AT-34-E6-001_gate-lane-a_wave30_cycle_receipt.md
-  docs/release/SD-34-book-completion/artifacts/fable-review/findings-all.json
-  docs/release/SD-35-corpus-sheet-completion/artifacts/epic-1-tax-cut/AT-35-E1-003_cycle1_receipt.md
-  docs/release/SD-35-corpus-sheet-completion/artifacts/epic-5-residues/AT-35-E5-001_cycle1_receipt.md
+  docs/stc/stc-30-class-feature-archetype-bundle/progress.md
+  docs/stc/stc-34-book-completion/artifacts/epic-6-closure/AT-34-E6-001_gate-lane-a_wave30_cycle_receipt.md
+  docs/stc/stc-34-book-completion/artifacts/fable-review/findings-all.json
+  docs/stc/stc-35-corpus-sheet-completion/artifacts/epic-1-tax-cut/AT-35-E1-003_cycle1_receipt.md
+  docs/stc/stc-35-corpus-sheet-completion/artifacts/epic-5-residues/AT-35-E5-001_cycle1_receipt.md
   docs/retro/events/sd31-transcribe.jsonl
 total files: 8

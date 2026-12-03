@@ -43,7 +43,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
         with:
-          # Need docs/release/... to read the canonical release notes
+          # Need docs/stc/... to read the canonical release notes
           # (relocated 2026-07-20) + programs/codex/requirements/... for
           # the tranche manifest. pull_request_target already grants
           # read access to PR-head refs.

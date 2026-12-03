@@ -124,8 +124,8 @@ ARGS=("$@")
 # §4.1, 5 of 34) and a ~490-binary root-full build is exactly what tips a box
 # over — it must fail loudly before that build starts, not be discovered by
 # `ld terminated with signal 7 [Bus error]` partway through it.
-ALL_STAGES=(preflight-disk preflight-oracle oracle-pin-selftest producer-selftest doneness-selftest package-name-guard-selftest package-name-guard test-inventory pi-redaction-selftest provenance-selftest reachability-audit-selftest reachability-audit groundtruth-guard-selftest supersession-gate-selftest shape-coverage-standing-gate-selftest shape-coverage-standing-gate cycle-scope-gate-selftest missing-engine-tables corpus-bundle tauri-resources-tracked pcgen-residue-gate crate-wall token-coverage-selftest token-coverage pi-sweep declared-pi-audit audit-selftest reclaim-selftest driver-selftest corpus-sweep-selftest corpus-trap-audit-selftest root-lib root-full ingest-full desktop slow corpus-sweep sheet-rules-check sf-sheet-rules-check rules-schema-check corpus-trap-audit supersession-gate frontend-install frontend-test frontend-typecheck clippy class-dump class-census)
-QUICK_STAGES=(preflight-disk preflight-oracle oracle-pin-selftest producer-selftest doneness-selftest package-name-guard-selftest package-name-guard test-inventory pi-redaction-selftest provenance-selftest reachability-audit-selftest reachability-audit groundtruth-guard-selftest supersession-gate-selftest shape-coverage-standing-gate-selftest shape-coverage-standing-gate cycle-scope-gate-selftest missing-engine-tables corpus-bundle tauri-resources-tracked pcgen-residue-gate crate-wall token-coverage-selftest token-coverage pi-sweep declared-pi-audit audit-selftest reclaim-selftest driver-selftest corpus-sweep-selftest corpus-trap-audit-selftest root-lib frontend-install frontend-test frontend-typecheck class-dump class-census)
+ALL_STAGES=(preflight-disk preflight-oracle oracle-pin-selftest producer-selftest doneness-selftest package-name-guard-selftest package-name-guard doc-links-selftest doc-links test-inventory pi-redaction-selftest provenance-selftest reachability-audit-selftest reachability-audit groundtruth-guard-selftest supersession-gate-selftest shape-coverage-standing-gate-selftest shape-coverage-standing-gate cycle-scope-gate-selftest missing-engine-tables corpus-bundle tauri-resources-tracked pcgen-residue-gate crate-wall token-coverage-selftest token-coverage pi-sweep declared-pi-audit audit-selftest reclaim-selftest driver-selftest corpus-sweep-selftest corpus-trap-audit-selftest root-lib root-full ingest-full desktop slow corpus-sweep sheet-rules-check sf-sheet-rules-check rules-schema-check corpus-trap-audit supersession-gate frontend-install frontend-test frontend-typecheck clippy class-dump class-census)
+QUICK_STAGES=(preflight-disk preflight-oracle oracle-pin-selftest producer-selftest doneness-selftest package-name-guard-selftest package-name-guard doc-links-selftest doc-links test-inventory pi-redaction-selftest provenance-selftest reachability-audit-selftest reachability-audit groundtruth-guard-selftest supersession-gate-selftest shape-coverage-standing-gate-selftest shape-coverage-standing-gate cycle-scope-gate-selftest missing-engine-tables corpus-bundle tauri-resources-tracked pcgen-residue-gate crate-wall token-coverage-selftest token-coverage pi-sweep declared-pi-audit audit-selftest reclaim-selftest driver-selftest corpus-sweep-selftest corpus-trap-audit-selftest root-lib frontend-install frontend-test frontend-typecheck class-dump class-census)
 
 usage() {
     sed -n '3,48p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
@@ -626,6 +626,49 @@ run_package_name_guard() {
         return
     fi
     stage_pass package-name-guard "no class rose above the baseline"
+}
+
+# ---------------------------------------------------------------------------
+# Stage: doc-links-selftest, doc-links
+#
+# Every relative link in a tracked docs/**/*.md resolves to a tracked file or
+# folder (scripts/check_doc_links.py, STC-44 E4.4). The selftest runs first;
+# then the check on this tree. Python, no build, no network: in BOTH stage sets.
+# ---------------------------------------------------------------------------
+
+run_doc_links_selftest() {
+    stage_start "doc-links-selftest — python3 -m unittest scripts/tests/test_check_doc_links.py"
+    local log="$LOG_DIR/doc-links-selftest.log"
+
+    ( cd "$REPO_ROOT" && exec python3 -m unittest -v scripts/tests/test_check_doc_links.py ) >"$log" 2>&1
+    local status=$?
+
+    local ran
+    ran=$(sed -n 's/^Ran \([0-9]*\) tests\? in .*$/\1/p' "$log" | tail -1)
+
+    if (( status != 0 )); then
+        stage_fail doc-links-selftest "self-test exit $status${ran:+; ran $ran} — $log"
+        return
+    fi
+    if [[ -z "$ran" || "$ran" -eq 0 ]]; then
+        stage_fail doc-links-selftest "0 cases ran — the self-test asserts nothing — $log"
+        return
+    fi
+    stage_pass doc-links-selftest "$ran cases passed"
+}
+
+run_doc_links() {
+    stage_start "doc-links — python3 scripts/check_doc_links.py"
+    local log="$LOG_DIR/doc-links.log"
+
+    ( cd "$REPO_ROOT" && exec python3 scripts/check_doc_links.py --repo-root . ) >"$log" 2>&1
+    local status=$?
+
+    if (( status != 0 )); then
+        stage_fail doc-links "$(tail -1 "$log"); first: $(head -1 "$log") (exit $status) — $log"
+        return
+    fi
+    stage_pass doc-links "$(tail -1 "$log")"
 }
 
 # ---------------------------------------------------------------------------
@@ -2821,6 +2864,8 @@ for stage in "${SELECTED[@]}"; do
         doneness-selftest)   run_doneness_selftest ;;
         package-name-guard-selftest) run_package_name_guard_selftest ;;
         package-name-guard)  run_package_name_guard ;;
+        doc-links-selftest)  run_doc_links_selftest ;;
+        doc-links)           run_doc_links ;;
         test-inventory)      run_test_inventory ;;
         pi-redaction-selftest) run_pi_redaction_selftest ;;
         provenance-selftest) run_provenance_selftest ;;

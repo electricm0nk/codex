@@ -26,7 +26,7 @@ on:
       - 'apps/desktop/src/operatorTriage/**'
       - 'release-manifest.json'
       - '**/release-notes.md'
-      - 'docs/release/current-release.json'
+      - 'docs/stc/current-release.json'
       - 'scripts/tranche/validate-tranche-notes.py'
       - '.github/workflows/publish-tester-release.yml'
       - '.github/workflows/check-release-manifest.yml'

@@ -98,7 +98,7 @@ the gate cannot pass, which is the intended RED.
 | E4.4 | `python3 scripts/check_doc_links.py; echo $?` (*new*) | 0 |
 | E4.4 | `test -f docs/stc/current-release.json && ! test -e docs/release/current-release.json && echo POINTER_MOVED` | `POINTER_MOVED` |
 | E4.4 | `python3 tools/release/resolve_release_notes.py --repo-root .` | this package's notes path under `docs/stc/` |
-| E4.5 | `git grep -n 'docs/release/SD-' -- .claude docs/governance \| awk 'END{print NR}'` | 0, or each line is a dated historical note |
+| E4.5 | `git grep -n 'docs/release/S[D]-' -- .claude docs/governance \| awk 'END{print NR}'` | 0, or each line is a dated historical note |
 
 ## G-CL Closure (DoD rows 13 – 14; E5)
 

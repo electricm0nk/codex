@@ -13,5 +13,5 @@
 | `../../../../AGENTS.md` | conduct; "Concurrency and Measurement" (E1.3 and E3.6 each add one rule to it) |
 | `../../../../scripts/verify.sh` | the single verification command; four new stages land in it |
 | `../../../../.cargo/config.toml` | why `jobs = 6` (the Proxmox page-cache stop); not changed by this package |
-| global skills `stc-bundle-authoring` (chassis) + `stc-codex-overlay` | the STC standard this package follows; the repo-local `.claude/skills/stc-authoring` still says `docs/release/SD-NN` (E4.5) |
+| global skills `stc-bundle-authoring` (chassis) + `stc-codex-overlay` | the STC standard this package follows; the repo-local `.claude/skills/stc-authoring` still says `docs/release/S[D]-NN` (E4.5) |
 | the retrospective for this package | written by E5.1 at `docs/retro/test-and-package-hygiene-retrospective.md` and cited here in the same commit |

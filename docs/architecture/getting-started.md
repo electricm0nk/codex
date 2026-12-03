@@ -344,7 +344,7 @@ operating under one.
 - `docs/release/<bundle>/` — one folder per bundle: `scope-draft.md`, `decisions.md`,
   `epic-breakdown.md` (acceptance commands per criterion), `workflow-instruction.md` (dispatch
   procedure for that bundle), `progress.md`, `receipts.md`, `release-notes.md` (a
-  regex-locked CI/schema contract; which bundle's notes ship is set by `docs/release/current-release.json` — see [release-pipeline.md](./release-pipeline.md)). This is
+  regex-locked CI/schema contract; which bundle's notes ship is set by `docs/stc/current-release.json` — see [release-pipeline.md](./release-pipeline.md)). This is
   planning/execution narrative, not architecture — [overview.md](./overview.md) and its siblings
   describe what the code does *now*, independent of which bundle built it.
 

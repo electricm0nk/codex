@@ -1,8 +1,8 @@
 # Release closure checklist: build version bump
 
 One checklist for every release, kept outside the release packages. It merges the two package
-copies it replaces (`docs/release/SD-21/release-closure-checklist.md` and
-`docs/release/SD-22/release-closure-checklist.md`, which stay as history); the two
+copies it replaces (`docs/stc/stc-21/release-closure-checklist.md` and
+`docs/stc/stc-22/release-closure-checklist.md`, which stay as history); the two
 `releaseClosureChecklistDoc.test.ts` tests read this file (STC-44 `decisions.md §20`, R1).
 
 This is the canonical, four-step process for stamping a new build version

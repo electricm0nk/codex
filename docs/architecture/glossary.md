@@ -279,8 +279,8 @@ A letter naming WHY a converted reference did not resolve, so a remainder is nam
 "the rest": A child category with a converted target, B child category with an unconverted target,
 D plain category with a converted target the resolver still misses, E target in a book not
 ingested, F target found nowhere; G/H/N name closure-defect causes in the proficiency reader's
-remainder. Re-derive with `docs/release/SD-36-consolidation/artifacts/epic-f/scripts/unres2.py`;
-open rows are in `docs/release/SD-36-consolidation/forward-scope-register.md`.
+remainder. Re-derive with `docs/stc/stc-36-consolidation/artifacts/epic-f/scripts/unres2.py`;
+open rows are in `docs/stc/stc-36-consolidation/forward-scope-register.md`.
 
 ## Oracle
 
@@ -314,7 +314,7 @@ call sites (`pilot_compute::...`) did not change. See [rules-engine.md](./rules-
 A **presence gate** checks that something exists or was attempted (a field is non-null, a stage
 ran); a **correctness gate** checks the value itself is right. "Every gate this program has built
 so far checks presence... a wrong computed number looks exactly like a right one"
-(`docs/release/SD-33-computed-value-verification/README.md`) — the distinction this program built
+(`docs/stc/stc-33-computed-value-verification/README.md`) — the distinction this program built
 `denominator-gate`/`figure-provenance` and the derived-evaluator fixture seam to close. See
 [testing.md](./testing.md).
 
@@ -356,7 +356,7 @@ Three distinct senses, disambiguated by context:
 
 ## Release-notes pointer
 
-`docs/release/current-release.json` (`{"tranche": N, "notes_path": "docs/release/<spec-dir>/release-notes.md"}`): the only thing that tells the publish workflow which notes to ship. `tools/release/resolve_release_notes.py` reads it and fails when it disagrees with the app's tranche or names placeholder notes. See [release-pipeline.md](./release-pipeline.md) §How the release notes are chosen.
+`docs/stc/current-release.json` (`{"tranche": N, "notes_path": "docs/release/<spec-dir>/release-notes.md"}`): the only thing that tells the publish workflow which notes to ship. `tools/release/resolve_release_notes.py` reads it and fails when it disagrees with the app's tranche or names placeholder notes. See [release-pipeline.md](./release-pipeline.md) §How the release notes are chosen.
 
 ## Residue gate
 
@@ -437,7 +437,7 @@ special abilities and override flag are one row with a piece `quantity`
 
 The assertion the multiclass negative controls make since SD-36 F3d: a mix's receipt status equals
 the class-alone status, and its claim-blocking set (re-scope stripped) equals the class-alone set.
-See [testing.md](./testing.md) and `docs/release/SD-36-consolidation/decisions.md` §14.2.
+See [testing.md](./testing.md) and `docs/stc/stc-36-consolidation/decisions.md` §14.2.
 
 ## STC package
 
@@ -454,7 +454,7 @@ for this chassis shape, not as an expansion this doc can confirm.
 The gate every converter change passes: regenerate the sheet-rule package into a scratch directory,
 diff it against the committed package field by field, and require every delta to fall in a pinned
 delta class, with records unmoved and planted mutations failing
-(`docs/release/SD-36-consolidation/artifacts/epic-f/scripts/structural_diff.py`). See
+(`docs/stc/stc-36-consolidation/artifacts/epic-f/scripts/structural_diff.py`). See
 [testing.md](./testing.md).
 
 ## Tranche

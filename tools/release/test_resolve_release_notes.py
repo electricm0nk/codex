@@ -4,7 +4,7 @@ Tests for tools/release/resolve_release_notes.py.
 
 The publish workflow used to hardcode `docs/release/v0.7/release-notes.md`, so every release
 shipped a stale tranche's notes. The resolver replaces that literal with a committed pointer
-(`docs/release/current-release.json`) and refuses a pointer that disagrees with the app version
+(`docs/stc/current-release.json`) and refuses a pointer that disagrees with the app version
 or names placeholder notes.
 
 Run: python3 -m pytest tools/release/test_resolve_release_notes.py -v
@@ -36,10 +36,10 @@ def _make_repo(
     root = Path(tempfile.mkdtemp(prefix="resolve-notes-"))
     (root / "apps/desktop").mkdir(parents=True)
     (root / "apps/desktop/package.json").write_text(json.dumps({"version": version}))
-    (root / "docs/release").mkdir(parents=True)
+    (root / "docs/stc").mkdir(parents=True)
     if pointer is None:
         pointer = {"tranche": 16, "notes_path": notes_path}
-    (root / "docs/release/current-release.json").write_text(json.dumps(pointer))
+    (root / "docs/stc/current-release.json").write_text(json.dumps(pointer))
     if notes is not None:
         target = root / notes_path
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -73,7 +73,7 @@ class ResolveReleaseNotesTests(unittest.TestCase):
 
     def test_missing_pointer_fails(self) -> None:
         root = _make_repo()
-        (root / "docs/release/current-release.json").unlink()
+        (root / "docs/stc/current-release.json").unlink()
         result = _run(root)
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("current-release.json", result.stderr)

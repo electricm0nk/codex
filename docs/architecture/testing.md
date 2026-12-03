@@ -9,7 +9,7 @@
 > ui-smoke spec size and the Cyberpunk RED gates below. Earlier: **2026-10-07 against `tranche/17` (`b99c3d4b02`, SD-37 closure truth-up)** for §"The three crates" counts,
 > §"`scripts/verify.sh`" stage counts, the Starfinder gates and the ui-smoke spec size, each re-derived by the command beside
 > it. The test-count floors are the E7.2 full-run values recorded in `scripts/verify-baselines.env` (a full `verify.sh` run
-> was not repeated this pass; logs in `docs/release/SD-37-starfinder-1e/artifacts/epic_7/E7.2_logs/`). The SD-36 receipt
+> was not repeated this pass; logs in `docs/stc/stc-37-starfinder-1e/artifacts/epic_7/E7.2_logs/`). The SD-36 receipt
 > history in §"The ui-smoke harness" and the Epic F instruments section were last verified 2026-09-29 against `tranche/16`.
 > Also verified: **2026-10-07 against branch `tranche-16-ui` (base `develop` @ `157873a67e`)** for the release-tooling, packaged-resources and baked-path rows added to §"Standalone scripts" and the `codex-desktop` paragraph (the other counts below are as of the pass that follows). Earlier pass: **2026-09-29 against `tranche/16` (`165cc205e7`)** for §"The ui-smoke harness" (86-row
 > spec, the F6/F7 receipt dirs, and the F6d isolated-app-data-root rule; figures from
@@ -202,7 +202,7 @@ prints `PASS <file>` / `FAIL <file>` per file and a `<n>/<total> test files pass
 | `python3 tools/release/test_emit_channel_index.py` | `tools/release/emit_channel_index.py`. `unittest`, 3 test methods; one does a local `import jsonschema` scoped inside the test function so the module collects without `jsonschema` installed during RED. |
 | `bash scripts/release/test-promotion-gates.test.sh` | `promote-alpha-to-beta.sh`/`promote-beta-to-stable.sh` against a stubbed `gh`; asserts every gate fails/passes correctly and neither script ever calls `gh pr create`. |
 | `bash scripts/release/__tests__/test-write-release-manifest.test.sh` | `write_release_manifest.py` + `validate_manifest.py` round-trip. |
-| `python3 -m pytest tools/release -q` | The four release-gate tools plus the existing suites: `test_resolve_release_notes.py` (pointer vs app tranche, placeholder/empty/missing notes), `test_assert_version_stamp.py` (stamped files unpacked at the repo root), `test_write_release_manifest.py` (`linux_deb` block, schema 1.2.0, partial triples rejected), `test_verify_release_consistency.py` (builds real `.deb`s with `dpkg-deb`; serves notes from a local HTTP server to prove an HTML page fails the hash check). Needs `jsonschema` and `pytest` (CI installs both). Run from `release-tooling-tests.yml` on any change to the tooling, `schemas/update/**`, `docs/release/current-release.json` or the publish workflow. Not part of `scripts/verify.sh`. |
+| `python3 -m pytest tools/release -q` | The four release-gate tools plus the existing suites: `test_resolve_release_notes.py` (pointer vs app tranche, placeholder/empty/missing notes), `test_assert_version_stamp.py` (stamped files unpacked at the repo root), `test_write_release_manifest.py` (`linux_deb` block, schema 1.2.0, partial triples rejected), `test_verify_release_consistency.py` (builds real `.deb`s with `dpkg-deb`; serves notes from a local HTTP server to prove an HTML page fails the hash check). Needs `jsonschema` and `pytest` (CI installs both). Run from `release-tooling-tests.yml` on any change to the tooling, `schemas/update/**`, `docs/stc/current-release.json` or the publish workflow. Not part of `scripts/verify.sh`. |
 | `python3 scripts/tranche/tests/test_validate_tranche_notes.py` | `scripts/tranche/validate-tranche-notes.py`. `unittest`, 9 test methods. |
 | `bash tools/ci/test_branch_promotion_guard.sh` | `tools/ci/branch-promotion-guard.sh`'s `verify_promotion_source` — the exact function the `allow-only-*` GitHub Actions workflows execute at PR time. **Moved here from the `sd16-e5-f1` test directory by SD-36 Epic C2.4** — update any script or CI reference still pointing at the old path. |
 | `python3 scripts/release/check_promotion_evidence.py --self-test` | The promotion-evidence gate's own built-in RED-GREEN harness; also the first step `promotion-gates.yml` runs on every PR. |
@@ -244,7 +244,7 @@ Cyberpunk RED has no PCGen oracle, so its correctness rests on three things, non
   the SD-38 cards, not by a `verify.sh` stage. **Not covered:** field values, nested sub-table counts, the correctness of a `source_page`.
 - **Hand-derived engine values.** `src/rules_core/cpr/` modules pin book values as test constants and `tests/fixtures/cpr/` holds page-pinned fixtures
   (`hp_table_p080.json`, `role_cyberware_p118.json`, `role_rank_values.json`, `sample_sheet_p121.json`, `streetrat_skills_p087.json`).
-- **A no-engine cross-check of the starters.** `docs/release/SD-38-cyberpunk-red/artifacts/epic_7/E7.1/crosscheck.py` re-derives every number on the three
+- **A no-engine cross-check of the starters.** `docs/stc/stc-38-cyberpunk-red/artifacts/epic_7/E7.1/crosscheck.py` re-derives every number on the three
   starter sheets from the book's formulas and the corpus with no engine code and a planted wrong value is rejected.
 
 The packaged-app gate is `apps/desktop/src-tauri/tests/packaged_resources.rs`, which also lays out `data/cyberpunk-red/corpus` from `bundle.resources` and
@@ -374,14 +374,14 @@ in the carrier mix its own converted entry gate selects; and the multiclass mix 
 `ids=... computed=... blocked=...` and writes per-class JSON (blocking diagnostics per level,
 `roster_reason`, `entry_gate`). 2026-09-26: `ids=137 computed=63 blocked=0`, `prestige_alone_blocked=74
 prestige_mix_computed=68`, `mix_panel_computed=185` of 185, `roster_offered=59`
-(`docs/release/SD-36-consolidation/artifacts/epic-f/stage-f4-f5/census-f5.json`; a debug build runs about
+(`docs/stc/stc-36-consolidation/artifacts/epic-f/stage-f4-f5/census-f5.json`; a debug build runs about
 half an hour single-threaded). `--sheet-dump <dir> --only <class>` renders the sheet lines of one build for
 a before/after diff. status.md's class table is generated from it
 (`python3 scripts/gen_class_status_table.py [--check] [--json <census.json>]`), and the desktop's class
 roster is served from it (`class_census::class_creation_roster`), pinned by
 `no_computed_class_is_unoffered_without_a_named_reason`.
 
-**The structural diff** (`docs/release/SD-36-consolidation/artifacts/epic-f/scripts/structural_diff.py
+**The structural diff** (`docs/stc/stc-36-consolidation/artifacts/epic-f/scripts/structural_diff.py
 <scratch_dir> [--baseline data/sheet_rules]`). Every converter change inside Epic F was accepted only
 under this protocol: regenerate into a scratch directory, diff it against the read-only committed
 package field by field, and require every delta to belong to a pinned delta class
@@ -410,7 +410,7 @@ manual, 21 of them Starfinder and 29 Cyberpunk RED (`python3 -c "import json;d=j
 `npm run ui-smoke` against one launched app; `results.json` is written as a `not-run` skeleton first, so a
 killed run keeps its denominator. `docs/testing/ui-smoke-inventory.md` is generated by
 `render-inventory.mjs` (`npm run ui-smoke:doc`). Receipts live under
-`docs/release/SD-36-consolidation/artifacts/ui-smoke/` (`final/`: 66 of 69 green, 3 manual, 2026-09-18;
+`docs/stc/stc-36-consolidation/artifacts/ui-smoke/` (`final/`: 66 of 69 green, 3 manual, 2026-09-18;
 `f4/`: the 7 class-roster and prestige level-up rows 7 of 7 green, regression 4 of 4, 2026-09-26;
 `f6/`: SD-36 Epic F6, F6a/F6c/seed rows plus a full-spec merge-readiness run, 2026-09-27; `f7/`: SD-36
 Epic F7, F7c rows plus a full-spec merge-readiness run 82 of 86 green, 0 red, 1 blocked (one
@@ -556,7 +556,7 @@ via `#[path = "support/paths.rs"] mod paths;` (see [Path helpers](#path-helpers-
   folding 89 separate `tests/sd18_*_widening.rs` files into one `tests/class_level_progression_11_to_20/main.rs` with
   89 `mod`-declared row files bought a cold-build drop from **188.97 s to 145.89 s** — a 22.8% cut out of 188.97 s —
   measured paired, back-to-back
-  (`docs/release/SD-35-corpus-sheet-completion/artifacts/epic-1-tax-cut/build-time.json`).
+  (`docs/stc/stc-35-corpus-sheet-completion/artifacts/epic-1-tax-cut/build-time.json`).
   **Write a new integration test into an existing family binary, not a new top-level file**,
   unless the family is genuinely new — one more `tests/<name>.rs` is one more link on every build
   anyone ever runs.
@@ -579,7 +579,7 @@ SD-36 Epic C2.1/C2.2 further consolidated by moving their two near-universal sha
   (`tests/class_level_progression_11_to_20/rows.rs`: 182 rows; `tests/class_level_progression_2_to_10/rows.rs`: 143 rows), while every
   bespoke test kept its own hand-written body in its own file. `cargo test --locked -- --list` is
   byte-identical before and after in both families (saved artifact:
-  `docs/release/SD-36-consolidation/receipts.md`'s Epic C2.1/C2.2 evidence section) — the row COUNT
+  `docs/stc/stc-36-consolidation/receipts.md`'s Epic C2.1/C2.2 evidence section) — the row COUNT
   the macro expands to matches the entry TEXT exactly, which is the actual proof obligation, not
   merely a matching total. The design doc's ~75,000→~26,000, all-tests-converted estimate did not
   fully land: only the two shapes with a clean, mechanically-verified 1:1 extraction were converted
@@ -623,7 +623,7 @@ assertion:
   re-typed, or "cleaned up" code. A body that doesn't match the shape's template exactly (a helper-fn
   call, an in-expression comment, a different assert count, a flipped assertion polarity) is left
   bespoke, not forced into the template and not guessed at — see either family's "what stayed
-  bespoke" accounting (`docs/release/SD-36-consolidation/receipts.md`) for what this excluded and
+  bespoke" accounting (`docs/stc/stc-36-consolidation/receipts.md`) for what this excluded and
   why. No test is ever deleted, merged, renamed, `#[ignore]`d, or made vacuous by this kind of pass;
   the emitted test list stays byte-identical.
 - **Vacuity guards.** Every fixture-mutating macro asserts the substitution happened and the loaded
@@ -669,7 +669,7 @@ assertion:
   diff failed-before.txt failed-after.txt   # must be empty
   ```
   Full results for this repo's own C2.1/C2.2 pass:
-  `docs/release/SD-36-consolidation/receipts.md`'s Epic C2.1/C2.2 evidence section and this
+  `docs/stc/stc-36-consolidation/receipts.md`'s Epic C2.1/C2.2 evidence section and this
   cycle's `baseline.md`. Note (sabotage 4, the vacuity-guard follow-up): the first three sabotages
   above all sit in per-class chassis magnitude formulas and never touch the multiclass gate, so
   none of them could ever trip a `multiclass_*_is_not_promoted_by_this_slice` test — a defect

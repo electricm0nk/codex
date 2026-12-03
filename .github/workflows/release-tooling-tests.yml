@@ -9,7 +9,7 @@ on:
       - 'tools/release/**'
       - 'scripts/release/**'
       - 'schemas/update/**'
-      - 'docs/release/current-release.json'
+      - 'docs/stc/current-release.json'
       - '.github/workflows/publish-tester-release.yml'
       - '.github/workflows/release-tooling-tests.yml'
   push:
@@ -18,7 +18,7 @@ on:
       - 'tools/release/**'
       - 'scripts/release/**'
       - 'schemas/update/**'
-      - 'docs/release/current-release.json'
+      - 'docs/stc/current-release.json'
       - '.github/workflows/publish-tester-release.yml'
 
 permissions:

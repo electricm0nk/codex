@@ -43,7 +43,7 @@ Every count is re-run by Epic 0 before launch; this table is the planning figure
 | Rust files outside `tests/` folders that hold `#[test]` | 422 | `git grep -l -E '#\[test\]' -- '*.rs' \| awk '!/(^\|\/)tests?\//' \| awk 'END{print NR}'` |
 | Root-crate test files, each built as its own program | 292 | `ls tests/*.rs \| awk 'END{print NR}'` |
 | Files that read `sample_pcg` (docs excluded) | 6 | `git grep -l sample_pcg -- ':!*.md' \| awk 'END{print NR}'` |
-| Package folders under `docs/release/SD-*` | 34 | `ls -d docs/release/SD-* \| awk 'END{print NR}'` |
+| Package folders under `docs/release/S[D]-*` | 34 | `ls -d docs/release/S[D]-* \| awk 'END{print NR}'` |
 | Build parallelism | 6 of 24 CPUs | `awk '/^jobs/' .cargo/config.toml`; `nproc` |
 | Local release check, root then desktop | 8,423 s + 6,808 s | SD-43 `artifacts/epic_7/E7.2_cycle_receipt.md` |
 | The same two suites on GitHub's hosted runner | 2,290 s + 1,662 s | `gh api repos/{owner}/{repo}/actions/runs/46324317256/jobs` (PR test on `tranche-43`), step durations |
@@ -69,7 +69,7 @@ re-measured here.
 | **E3. Evaluate, inventory, rename, merge and prune the tests** | (1) **Evaluate every test** and give it one verdict: KEEP, MERGE (into another test that checks the same thing), SLOW (move to a named opt-in tier), or DELETE (its job is done: one-off parity, migration, census or repro). Each verdict carries its evidence. (2) The operator approves the DELETE list once (gate E3.G, DEFAULT D-2). (3) Rename by function, by script. (4) Group the 292 root test programs into a few programs. (5) The inventory, one row per test file and per in-`src` test module, with purpose, verdict and run cost; `scripts/verify.sh` fails on a test that is not in it. (6) Census tests exit non-zero while any row prints | item 3a, 3b, 3c; the operator's "evaluate their utility" |
 | **E4. Code does not name or read packages** | (1) Turn the guard into a ratchet: the count may only go down. (2) Rename and decouple what it finds; comments stay. (3) Move the 34 `SD-*` folders to `docs/stc/stc-NN-<description>/` with `git mv`; fix links; run the docs link check. (4) Remove the repo-local `stc-authoring` skill or make it defer to the global chassis and overlay | item 4 |
 | **E5. Closure** | Final acceptance; the before/after timing table; retrospective; architecture docs; graphify last; PR `tranche-44` → `develop`, merged by the lead when green | chassis |
-| **C (chores)** | C0: launch. C2: version `0.44.0` and the release pointer. C1: correct the SD-43 retrospective: run count (20, not 21), the board count, the dead `ls docs/release/SD-44-*/` command, a note in §3 item 1 that points to the operator's later ruling, the missing "code must not name packages" ruling; emit resolution events for deferrals that are closed | review of 2026-11-30 |
+| **C (chores)** | C0: launch. C2: version `0.44.0` and the release pointer. C1: correct the SD-43 retrospective: run count (20, not 21), the board count, the dead `ls docs/stc/stc-44-*/` command, a note in §3 item 1 that points to the operator's later ruling, the missing "code must not name packages" ruling; emit resolution events for deferrals that are closed | review of 2026-11-30 |
 
 Order: E0 → E1 → E3 → E4 → E5. E2 and C1 run beside E1. E1 comes before E3 and E4 so that the two large changes
 verify on the faster suite.

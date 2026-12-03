@@ -100,7 +100,7 @@ OPERATOR: *"I do NOT want tests, function names, or anything beyond comments and
 
 ## §10 — Which folders move (DEFAULT D-4)
 
-Only `docs/release/SD-*` moves (34 folders, `ls -d docs/release/SD-* | awk 'END{print NR}'`). The new name is
+Only `docs/release/S[D]-*` moves (34 folders, `ls -d docs/release/S[D]-* | awk 'END{print NR}'`). The new name is
 `docs/stc/stc-<NN>-<the old slug>`. Two folders carry number 43 (`SD-43-intake`,
 `SD-43-market-inventory-and-abilities`); both move under their own slug. `GE-*`, `tranche-17-ui`, `v0.6`, `v0.7`,
 `v0.8`, `template`, `README.md`, `corpus-work-channels.md` and `update-signing-key-runbook.md` stay in `docs/release/`.
@@ -141,7 +141,7 @@ and `main`.
 | 5 tests read `sample_pcg` | 6 files: 5 tests and `scripts/oracle_harness/pcg_import_parity/run.sh` | `git grep -l sample_pcg -- ':!*.md'` | E2.1 owns all 6; intake corrected |
 | keep `$CODEX_SD42_PCG` | the name breaks item 4 | `git grep -l CODEX_SD42_PCG -- ':!*.md'` | renamed `$CODEX_OPERATOR_PCG`; intake corrected |
 | acceptance: `git grep -n sample_pcg` prints nothing | the intake itself holds the word | `git grep -l sample_pcg` | the check excludes `*.md`; intake corrected |
-| 35 package folders | 34 | `ls -d docs/release/SD-* \| awk 'END{print NR}'` | intake corrected |
+| 35 package folders | 34 | `ls -d docs/release/S[D]-* \| awk 'END{print NR}'` | intake corrected |
 | 689 test files is the test population | It is only files under `tests/` folders. 1,041 Rust files hold a test attribute (619 in `tests/` folders, 422 outside); 232 frontend `*.test.*` files are all outside `tests/` folders | `content-unit-inventory.md §1` | the test unit is redefined; E0.2 measures it |
 | "run the docs link check" | no docs link check exists | D-7's command | E4.4 builds one |
 | retro input 7 → "item 3d" | item 3d does not name the promotion check | `intake.md` item 3 | E1.7 owns it |
@@ -261,7 +261,7 @@ So:
 3. In 0.46 the release tool stops writing the label and the legacy string leaves the guard's list. This is `DEF-5`
    in `forward-scope-register.md` and `docs/stc/stc-46-intake.md`. The operator brings the test community to 0.45
    first.
-4. The channel-index input `docs/release/SD-16/tranche-2.5/manifest.yaml` (R2 b): the release tools read its path
+4. The channel-index input `docs/stc/stc-16/tranche-2.5/manifest.yaml` (R2 b): the release tools read its path
    from the pointer file, not from a path in code (lead default D-14; the operator may overrule).
 
 ## §21 — E4.3 remainder: lead defaults D-15 to D-20 (LEAD, 2026-12-02; the operator may overrule each)

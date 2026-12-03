@@ -84,7 +84,7 @@ E0.2 test-census.tsv  →  E3.1 verdicts.tsv  →  E3.2 delete-list.md  →  E3.
 - **Names users already hold.** A saved character file, a wire name or an update-contract field that contains a
   package name is not renamed by a card. It is listed and escalated (E4.3). Canonical schemas are the wire
   contract (standing memory).
-- **Folder map:** `docs/release/SD-NN-<slug>` → `docs/stc/stc-NN-<slug>`, 34 rows, written to
+- **Folder map:** `docs/release/S[D]-NN-<slug>` → `docs/stc/stc-NN-<slug>`, 34 rows, written to
   `artifacts/epic_4/folder-map.tsv` and applied by script with `git mv` so history follows.
 
 ## 5. What this design does not cover

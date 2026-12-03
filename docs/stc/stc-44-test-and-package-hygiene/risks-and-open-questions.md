@@ -25,7 +25,7 @@ status: planning
 | R-8 | **Grouped tests interfere** (shared global state, environment variables, the working directory) | 292 programs become a few | E3.4 runs each group and gives a conflicting test a lock or its own program; the receipt lists them |
 | R-9 | **Whole-repo cards collide with another writer** | E3.3 – E4.4 touch files everywhere | Serial lanes; nothing else is dispatched while they run; the prefix's `git status` rule; P-6 |
 | R-10 | **Timing numbers are noise** | Another cargo process on the box; a cold or warm cache | Timing cards hold all three cargo slots, check `pgrep -x cargo` is 0, and state cold or warm with each number |
-| R-11 | **This package's own links break in E4.4** | It cites `docs/release/SD-43-…` paths, which are real until E4.4 moves them | E4.4's acceptance greps this folder; the link check |
+| R-11 | **This package's own links break in E4.4** | It cites `docs/stc/stc-43-…` paths, which are real until E4.4 moves them | E4.4's acceptance greps this folder; the link check |
 
 ## 2. Open questions → defaults taken (mirror of `decisions.md §12`)
 

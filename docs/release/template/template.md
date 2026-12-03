@@ -16,13 +16,13 @@ date: <ISO-8601>
 
 > ## ⚠️  OPERATING METHOD — REQUIRED FOR THIS BUNDLE  ⚠️
 >
-> **This bundle is operated via a `Workflow`-tool script, invoked from a live session — NOT `/loop /batch` and NOT a one-shot task.** `/loop /batch` cannot run unattended (`/batch` requires a human to type it per invocation). For how to actually **create** that script — phase structure, tiering, worked skeleton — see `workflow-instruction.md §2.4`. The full per-cycle procedure, orchestration mode, concurrency map, dual-audit gate, retro-event-logging discipline, and epic/bundle closure steps live in `workflow-instruction.md`'s body, authored from `../../governance/workflow-instruction-template.md`. The scope-draft ([`./scope-draft.md`](./scope-draft.md)) is the canonical handoff *what*; the workflow-instruction is the *how*.
+> **This bundle is operated via a `Workflow`-tool script, invoked from a live session — NOT `/loop /batch` and NOT a one-shot task.** `/loop /batch` cannot run unattended (`/batch` requires a human to type it per invocation). For how to actually **create** that script — phase structure, tiering, worked skeleton — see `workflow-instruction.md §2.4`. The full per-cycle procedure, orchestration mode, concurrency map, dual-audit gate, retro-event-logging discipline, and epic/bundle closure steps live in `workflow-instruction.md`'s body, authored from `../../governance/workflow-instruction-template.md`. The scope-draft (`./scope-draft.md`) is the canonical handoff *what*; the workflow-instruction is the *how*.
 
 This folder is the canonical surface for SD-NN. Everything the bundle needs is in this folder and the in-repo doc tree (sibling release folders, `../../doctrine-external/`, `../../architecture/`). The operator's workspace is referenced only at initial-package construction time; once the package lands here, the harness reads the repo-local copy and the workspace copy is no longer consulted.
 
 ## 0. Preamble
 
-The bundle's intent, scope, and acceptance-evidence obligations live in [`scope-draft.md`](./scope-draft.md). The per-cycle launch form, eligibility checks, and self-heal mechanics live in [`workflow-instruction.md`](./workflow-instruction.md). This README is the index.
+The bundle's intent, scope, and acceptance-evidence obligations live in `scope-draft.md`. The per-cycle launch form, eligibility checks, and self-heal mechanics live in `workflow-instruction.md`. This README is the index.
 
 ## 1. Bundle snapshot
 
@@ -111,7 +111,7 @@ sub-step fires regardless of diff content:
    - **Version and notes move together.** The tranche bump (`0.<tranche>.0` in
      `apps/desktop/package.json`, `apps/desktop/src-tauri/tauri.conf.json`, `apps/desktop/src-tauri/Cargo.toml`
      and the stamp job's `VERSION="0.<tranche>.${GITHUB_RUN_NUMBER}"` literal) and
-     `docs/release/current-release.json` (`tranche` + `notes_path` → this bundle's `release-notes.md`)
+     `docs/stc/current-release.json` (`tranche` + `notes_path` → this bundle's `release-notes.md`)
      land in the same commit. Check: `python3 tools/release/resolve_release_notes.py --repo-root .` prints this
      bundle's notes path (it fails on a tranche mismatch, a missing file, or the "Populated at closure"
      placeholder).

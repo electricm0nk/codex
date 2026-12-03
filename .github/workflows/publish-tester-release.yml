@@ -343,7 +343,7 @@ jobs:
         working-directory: apps/desktop
         run: npm ci
 
-      # The notes path comes from docs/release/current-release.json (checked against the app's
+      # The notes path comes from docs/stc/current-release.json (checked against the app's
       # tranche and for closure placeholders), never from a literal in this workflow.
       - name: Resolve and validate tranche release notes
         id: notes
@@ -923,7 +923,7 @@ jobs:
             EXTRA_ARGS+=(--macos-dmg-url "${BASE}/${DMG}")
           fi
 
-          # Same notes the linux job resolved: the repo file named by docs/release/current-release.json.
+          # Same notes the linux job resolved: the repo file named by docs/stc/current-release.json.
           # The writer hashes that file; the app fetches it back from the commit-pinned raw URL and
           # compares, so the URL must serve exactly those bytes (not the release HTML page).
           NOTES_PATH="$(python3 tools/release/resolve_release_notes.py --repo-root .)"

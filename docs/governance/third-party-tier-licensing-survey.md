@@ -11,8 +11,8 @@ canonical_source: docs/governance/third-party-tier-licensing-survey.md (this fil
 related_artifacts:
   - docs/governance/license-matrix.md (the corollary — Pathfinder 1e corpus license matrix, 37 books)
   - docs/governance/ogl-pi-blacklist.md (the license-stripping doctrine for in-scope Pathfinder books)
-  - docs/release/SD-28-ultimate-book-content-ingestion/decisions.md §18 (Dreamscarred Press third-party inclusion precedent; the worked example for this survey's shape)
-  - docs/release/SD-28-ultimate-book-content-ingestion/forward-scope-register.md (the C2.x register where out-of-scope third-party tiers land)
+  - docs/stc/stc-28-ultimate-book-content-ingestion/decisions.md §18 (Dreamscarred Press third-party inclusion precedent; the worked example for this survey's shape)
+  - docs/stc/stc-28-ultimate-book-content-ingestion/forward-scope-register.md (the C2.x register where out-of-scope third-party tiers land)
 date: 2026-08-15
 ---
 

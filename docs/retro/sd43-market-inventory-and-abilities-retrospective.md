@@ -20,18 +20,18 @@ python3 scripts/retro.py summary --since 2026-11-22 --json
 ```
 
 whose output at writing is kept in
-`docs/release/SD-43-market-inventory-and-abilities/artifacts/epic_7/E7.2/retro-summary.json` (`generated_at`
+`docs/stc/stc-43-market-inventory-and-abilities/artifacts/epic_7/E7.2/retro-summary.json` (`generated_at`
 `2026-11-29T17:15:41Z`; the log keeps growing, so a later re-run reads higher). The window starts at the package's
 launch (`git log -1 --format=%ad 314e8c29c5` → 2026-11-22 11:11 -0500, the commit that created `kanban.md`).
 
 ## 1. State at writing
 
-- **Board:** 84 card rows (`awk -F'|' '$2 ~ /^ (C|E)[0-9]/' docs/release/SD-43-market-inventory-and-abilities/kanban.md | awk 'END{print NR}'`).
+- **Board:** 84 card rows (`awk -F'|' '$2 ~ /^ (C|E)[0-9]/' docs/stc/stc-43-market-inventory-and-abilities/kanban.md | awk 'END{print NR}'`).
   82 `complete` (E7.2, this card, E7.3 and E7.4 among them) and **2 `forwarded`** (E3.33 and E3.34, by the operator's
   ruling of 2026-11-29, section 4): 82 + 2 = 84
-  (`awk -F'|' '$2 ~ /^ (C|E)[0-9]/{gsub(/ /,"",$5); print $5}' docs/release/SD-43-market-inventory-and-abilities/kanban.md | sort | uniq -c`
+  (`awk -F'|' '$2 ~ /^ (C|E)[0-9]/{gsub(/ /,"",$5); print $5}' docs/stc/stc-43-market-inventory-and-abilities/kanban.md | sort | uniq -c`
   → 82 complete, 2 forwarded; corrected 2026-11-30, the earlier line summed to 86).
-- **Growth:** the package launched with 56 cards (`git show 314e8c29c5:docs/release/SD-43-market-inventory-and-abilities/kanban.md | awk -F'|' '$2 ~ /^ (C|E)[0-9]/' | awk 'END{print NR}'`)
+- **Growth:** the package launched with 56 cards (`git show 314e8c29c5:docs/stc/stc-43-market-inventory-and-abilities/kanban.md | awk -F'|' '$2 ~ /^ (C|E)[0-9]/' | awk 'END{print NR}'`)
   and closed with 84: 28 added during the run, 23 of them marked `DISCOVERED` in their row
   (`awk -F'|' '$2 ~ /^ (C|E)[0-9]/ && $3 ~ /DISCOVERED/' kanban.md | awk 'END{print NR}'` → 23). By epic
   (same awk, split on `.`, at `314e8c29c5` vs HEAD): E1 12 → 16, E2 6 → 7, **E3 12 → 35**; every other epic unchanged.
@@ -118,7 +118,7 @@ Tuesday … I feel like things got out of hand."* The log and the board show whe
 ## 6. Closure evidence (E7.2)
 
 The final-acceptance scan, the release-artifact checks and the release-build look are in
-`docs/release/SD-43-market-inventory-and-abilities/artifacts/epic_7/E7.2_cycle_receipt.md`. The release-build
+`docs/stc/stc-43-market-inventory-and-abilities/artifacts/epic_7/E7.2_cycle_receipt.md`. The release-build
 Abilities check the operator asked for: on a locally built 0.43.1 release (`.deb` extracted and AppImage, each
 on a fresh profile), Elowen Ashgrave's Abilities tab and all seven sub-tabs rendered; Class Features showed
 "Loading class features…" at 1 s and its lists by the next look (≤ 4 s); no sub-tab stayed on Loading. The
@@ -143,7 +143,7 @@ Held 2026-11-30, after PR #427 (develop `9c51a0fbb3`, `alpha-v0.43.169-9c51a0fb`
 2. **The line is a 7-day run.** *"There is a point, however, where too much creep without planning becomes a
    problem. I generally draw the line at a 7 day run. Past that and if nothing else the session is 'dirty'. Too
    much context compression. Token cost starts getting very large. And I lose the ability to do fast testing and
-   iteration."* SD-43 ran 8 calendar days and 20 workflow runs (`awk '/^- \*\*Run [0-9]*\*\*/' docs/release/SD-43-market-inventory-and-abilities/progress.md | awk 'END{print NR}'` → 20). Control: at planning time, and when a ruling
+   iteration."* SD-43 ran 8 calendar days and 20 workflow runs (`awk '/^- \*\*Run [0-9]*\*\*/' docs/stc/stc-43-market-inventory-and-abilities/progress.md | awk 'END{print NR}'` → 20). Control: at planning time, and when a ruling
    multiplies a population (section 7 item 1), a projected run past 7 days stops and is re-planned with the
    operator before dispatch.
 3. **The real concern is the test and release process.** *"what concerned me is that the testing and release

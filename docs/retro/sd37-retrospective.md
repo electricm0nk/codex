@@ -18,7 +18,7 @@ python3 scripts/retro.py summary --since 2026-10-02 --json
 ```
 
 and its output at the time of writing is kept in
-`docs/release/SD-37-starfinder-1e/artifacts/epic_7/E7.4_logs/retro-summary.json` (generated
+`docs/stc/stc-37-starfinder-1e/artifacts/epic_7/E7.4_logs/retro-summary.json` (generated
 `2026-10-07T18:01:14Z`; the log keeps growing, so a re-run later will read higher).
 
 **State at writing.** 51 of 57 `kanban.md` rows `complete`; the six that are not are E7.4 (this card) to
