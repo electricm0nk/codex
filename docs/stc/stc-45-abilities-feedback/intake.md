@@ -327,4 +327,20 @@ Read from the Aonghus file's `EQUIPNAME:` lines and our data, 2026-12-03 at `acc
   - **Size (an estimate from the lead's notes of the SD-36 book ingestion, about 1.5 to 2 hours a book, most of it fixed cost per book):** 181 books at that rate is some 270 to 360 hours of run time, which is past the 7-day run limit, so this is planned as its own epic with a generic pass over all books (not one lane per book) and a per-book cost measured on the first book before the rest are dispatched.
   - **Order inside the epic (lead default):** the books the test characters and the operator's testers need first (Adventurer's Armory 2, Melee Tactics Toolbox), then the rest by the count of records each holds.
   - **What every new book brings with it** (SD-27's rule, unchanged): the licence strip of Product Identity names, and the per-book count files.
+- **The game system, confirmed 2026-12-03.** The operator: *"Let me also make sure that we are talking about pathfinder 1e books. not starfinder and other game systems. Not older versions of D&D 3.0, etc. I'm shocked that the number is so high"*. Yes: every figure in this item is from `$PCGEN_REPO_DIR/data/pathfinder/paizo`, which is PCGen's Pathfinder 1st edition data from Paizo. Starfinder is a different folder (`data/starfinder`); D&D 3.0 and 3.5 data are not in our pinned checkout at all (`PCGEN_ORACLE_SPARSE_PATHS` in `scripts/pcgen-oracle-pin.env`).
+- **A second measure, by size, which explains the high number.** Every folder under `paizo/` that holds a `.pcc`, with the count of data lines in its `.lst` files (a line that is not a comment, not blank and not a `SOURCE` line; a stand-in for records, not a record count) and "have" when a folder of the same name is in `data/sheet_rules`:
+
+  | Paizo line | Have: folders | Have: lines | Lack: folders | Lack: lines |
+  |---|---|---|---|---|
+  | Roleplaying Game (the hardcover rulebooks) | 24 | 83,930 | 64 | 9,450 |
+  | Campaign Setting | 12 | 9,615 | 33 | 4,540 |
+  | Player Companion | 0 | 0 | 118 | 18,828 |
+  | Adventure Path | 0 | 0 | 46 | 4,126 |
+  | other | 0 | 0 | 2 | 4 |
+  | **all** | **36** | **93,545** | **263** | **36,948** |
+
+  - **By folders we lack most; by content we hold most:** 93,545 of 130,493 lines, about 72%. The 263 folders we lack hold about 28%, and 165 of them have fewer than 100 lines each (`awk -F'\t' '$3=="lack" && $4<100'` on the per-folder table). The hardcover rulebooks, which are the large books, are in.
+  - **The largest folders we lack:** `core_essentials` (5,143 lines; lead's reading, not checked: a PCGen bundle that repeats core content, so it may not be a real gap), `adventurers_armory_2` (1,066), `blood_of_the_beast` (949), `pathfinder_society_field_guide` (808), `seekers_of_secrets` (658).
+  - **Why 263 here and 181 above:** the first measure counted distinct folder names; this one counts every folder, and some names repeat under more than one line. Both match by name only. The Roleplaying Game line's 64 "lack" folders are suspect for the same reason (a hardcover of ours may be split into several PCGen folders). The census of 7c settles it.
+  - **What this means for the size estimate above:** the cost per book is mostly fixed, so many small books still cost run time; but the content to bring in is about a quarter of what PCGen holds, not four fifths. The hours stay an estimate until the first book is measured.
 - **Q-7.2 (operator):** the other publishers. The pinned PCGen data also has 16 folders that are not Paizo (`ls "$PCGEN_REPO_DIR/data/pathfinder"`: Dreamscarred Press, Kobold Press, Legendary Games, Rite Publishing and others). The ruling says Paizo. Lead default: not in STC-45, except what is already in our data.
