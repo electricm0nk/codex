@@ -25,4 +25,3 @@ skill=skill:stealth:1
 choice=choice:rogue_talent_6:talent:combat_trick
 choice=choice:human_bonus_feat:feat:dodge
 choice=choice:human_ability_bonus:ability:dexterity
-provenance=programs/codex/requirements/SD-18-core-rules-breadth/artifacts/core-roster-and-support-state-matrix.md

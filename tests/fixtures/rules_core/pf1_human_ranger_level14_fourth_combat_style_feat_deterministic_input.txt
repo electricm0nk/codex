@@ -64,4 +64,3 @@ choice=choice:ranger_favored_terrain_3:terrain:swamp
 choice=choice:ranger_favored_terrain_bonus_increase_target_2:terrain:first
 choice=choice:ranger_hunters_bond:form:bond
 choice=choice:ranger_quarry_target:enemy:humanoid_orc
-provenance=programs/codex/requirements/SD-18-core-rules-breadth/scope-draft.md

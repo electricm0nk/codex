@@ -24,4 +24,3 @@ ability=intelligence:10
 ability=wisdom:10
 ability=charisma:8
 choice=choice:half_orc_ability_bonus:ability:strength
-provenance=programs/codex/requirements/SD-13-core-class-race-roster-and-level-10-progression-matrix/artifacts/core-roster-and-support-state-matrix.md

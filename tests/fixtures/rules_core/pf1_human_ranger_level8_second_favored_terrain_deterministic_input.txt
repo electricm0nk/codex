@@ -51,4 +51,3 @@ choice=choice:ranger_favored_terrain:terrain:forest
 choice=choice:ranger_favored_terrain_2:terrain:mountain
 choice=choice:ranger_favored_terrain_bonus_increase_target:terrain:first
 choice=choice:ranger_hunters_bond:form:bond
-provenance=programs/codex/requirements/SD-13-core-class-race-roster-and-level-10-progression-matrix/artifacts/core-roster-and-support-state-matrix.md

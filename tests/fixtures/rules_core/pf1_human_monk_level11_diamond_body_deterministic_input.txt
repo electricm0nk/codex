@@ -33,4 +33,3 @@ equipment=item:shield:absent
 choice=choice:monk_bonus_feat:feat:deflect_arrows
 choice=choice:human_bonus_feat:feat:dodge
 choice=choice:human_ability_bonus:ability:wisdom
-provenance=programs/codex/requirements/SD-13-core-class-race-roster-and-level-10-progression-matrix/artifacts/core-roster-and-support-state-matrix.md

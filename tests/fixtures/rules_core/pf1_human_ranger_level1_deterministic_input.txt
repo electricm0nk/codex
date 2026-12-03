@@ -32,4 +32,3 @@ choice=choice:level_1_character_feat:feat:power_attack
 choice=choice:human_bonus_feat:feat:dodge
 choice=choice:human_ability_bonus:ability:strength
 choice=choice:ranger_favored_enemy:enemy:humanoid_orc
-provenance=programs/codex/requirements/SD-13-core-class-race-roster-and-level-10-progression-matrix/artifacts/sd13-e3-r5-paladin-and-ranger-hybrid-chassis-baseline-execution-handoff-2026-07-01.md

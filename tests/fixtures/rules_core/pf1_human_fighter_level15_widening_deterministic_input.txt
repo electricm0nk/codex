@@ -49,4 +49,3 @@ choice=choice:fighter_bonus_feat_12:feat:weapon_specialization
 choice=choice:fighter_weapon_training_group_3:group:polearms
 choice=choice:fighter_bonus_feat_14:feat:greater_weapon_specialization
 choice=choice:human_ability_bonus:ability:strength
-provenance=programs/codex/requirements/SD-18-core-rules-breadth/artifacts/core-roster-and-support-state-matrix.md

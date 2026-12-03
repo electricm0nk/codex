@@ -38,4 +38,3 @@ feat=feat:dodge
 choice=choice:druid_nature_bond:bond:animal_companion
 choice=choice:human_bonus_feat:feat:dodge
 choice=choice:human_ability_bonus:ability:wisdom
-provenance=programs/codex/requirements/SD-18-core-rules-breadth/scope-draft.md

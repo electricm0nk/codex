@@ -39,4 +39,3 @@ equipment=item:shield:absent
 choice=choice:level_1_character_feat:feat:power_attack
 choice=choice:human_bonus_feat:feat:dodge
 choice=choice:human_ability_bonus:ability:strength
-provenance=programs/codex/requirements/SD-18-core-rules-breadth/artifacts/core-roster-and-support-state-matrix.md
