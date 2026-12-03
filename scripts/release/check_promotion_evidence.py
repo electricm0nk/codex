@@ -676,7 +676,7 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="check_promotion_evidence",
         description=(
-            "CI-side evidence validator for the SD-16 promotion gates. "
+            "CI-side evidence validator for the promotion gates. "
             "Reads the PR body, release notes, tranche manifest, and "
             "release/shell evidence, then emits an evidence-rich JSON "
             "report plus a final STATUS=ready|blocked line."

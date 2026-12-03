@@ -633,7 +633,7 @@ mod tests {
              twins from the original 358) + 7 more from two more already-compiled \
  books (inner_sea_intrigue 6 + book_of_the_damned_volume_2 1) \
              + 9 more from Inner Sea Taverns' first-ever compiled rule set \
-             (SD-32 Gate 0 book-onboarding precondition, `gate-0-book-onboarding-\
+             (the Gate 0 book-onboarding precondition, `gate-0-book-onboarding-\
              precondition`, AT-32-G0-003, `istav_feats`'s non-`.MOD` declarations) \
              + 109 more from T9 onboarding (card 11, `decisions.md §19` PI sign-off): \
              `Isc` 23 (inner_sea_combat, isc_abilities_feat, 1 NAMEISPI:YES record \

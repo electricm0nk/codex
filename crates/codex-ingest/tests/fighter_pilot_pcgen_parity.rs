@@ -260,7 +260,7 @@ fn gradle_wrapper_runnable_check_requires_executable_gradlew() {
     // Pins the shared engine guard (tests/common/mod.rs): each missing piece is refused in order,
     // and only the full set plus `java` on PATH counts as runnable.
     let temp = std::env::temp_dir().join(format!(
-        "sd26-pilot-case-verification-{}-{}",
+        "pilot-case-verification-{}-{}",
         std::process::id(),
         std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
@@ -337,7 +337,7 @@ fn gradle_wrapper_runnable_check_requires_executable_gradlew() {
 #[test]
 fn sparse_cone_gradlew_plus_template_is_not_a_runnable_engine() {
     let temp = std::env::temp_dir().join(format!(
-        "sd26-sparse-cone-shape-{}-{}",
+        "sparse-cone-shape-{}-{}",
         std::process::id(),
         std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)

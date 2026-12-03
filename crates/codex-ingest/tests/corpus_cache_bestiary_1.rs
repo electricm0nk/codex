@@ -173,11 +173,11 @@ fn the_directory_holds_both_tables_records() {
     let hand_modelled = load_hand_modelled_monsters();
     let chassis: Vec<_> =
         all.iter().filter(|(_, v)| v["data"].get("key").is_some()).collect();
-    assert_eq!(hand_modelled.len(), 46, "the SD-22 hand-modelled roster");
+    assert_eq!(hand_modelled.len(), 46, "the hand-modelled roster");
     assert_eq!(
         chassis.len(),
         280,
-        concat!("the SD-29 round 8 chassis complement -- see rules_tables", "::bestiary")
+        concat!("the round 8 chassis complement -- see rules_tables", "::bestiary")
     );
     assert_eq!(
         all.len(),
@@ -524,7 +524,7 @@ fn equipment_cache_has_exactly_the_real_4_records_at_the_real_100_percent_ceilin
     assert_eq!(
         records.len(),
         4,
-        "real Bestiary 1 equipment record count across b1_equip_general.lst (1) + b1_equip_arms_armor.lst (2) + b1_equip_magic_items.lst (1) — decisions.md §11.4's own correction: NOT the ~7 a prior SD-25 estimate assumed"
+        "real Bestiary 1 equipment record count across b1_equip_general.lst (1) + b1_equip_arms_armor.lst (2) + b1_equip_magic_items.lst (1) — decisions.md §11.4's own correction: NOT the ~7 a prior estimate assumed"
     );
 
     let mut has_description = 0;

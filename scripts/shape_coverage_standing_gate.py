@@ -207,15 +207,7 @@ PIN_FILE = os.path.join(REPO_ROOT, "scripts", "pcgen-oracle-pin.env")
 NO_RECORD_BUDGET_COUNT = 21521
 NO_RECORD_BUDGET_POPULATION = 36028
 
-BUDGET_PROVENANCE_PATH = os.path.join(
-    REPO_ROOT,
-    "docs",
-    "release",
-    "SD-32-compute-library-and-cause-closure",
-    "artifacts",
-    "gate-3-closure-invariant",
-    "no_record_budget_provenance.jsonl",
-)
+BUDGET_PROVENANCE_PATH = os.path.join(REPO_ROOT, "data", "ledgers", "no_record_budget_provenance.jsonl")
 
 
 def read_budget_provenance(path: str = BUDGET_PROVENANCE_PATH) -> list[dict]:

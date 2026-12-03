@@ -96,7 +96,7 @@ fn fixture() -> CharacterInput {
 fn receipt_for(class_token: &str) -> codex::rules_core::pilot_compute::PilotHeadlessReceipt {
     let mut input = fixture();
     input.case_id =
-        Some(format!("sd27_pu_deferred_features.{class_token}.level{LEVEL}"));
+        Some(format!("pu_deferred_features.{class_token}.level{LEVEL}"));
     input.chosen.class_levels = vec![CharacterClassLevel {
         class_id: format!("class:{class_token}"),
         level: LEVEL,

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SD-27 workflow driver — dispatch state + reporting for the book pre-build cycles.
+"""Book-ingest workflow driver — dispatch state + reporting for the book pre-build cycles.
 
 This is the bundle's runnable orchestration surface. It does NOT replace the
 in-harness `Workflow` tool that actually dispatches cycle bodies (see
@@ -60,8 +60,8 @@ import sys
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 
-MANIFEST_ID = "sd27_book_pre_build"
-WORKCHANNEL = "SD-27"
+MANIFEST_ID = "arg_pu_book_pre_build"
+WORKCHANNEL = "arg-pu"
 
 DEFAULT_JSON_PATH = "/home/todd/hermes-home/swarm-observer/PF1e-dashboard.json"
 DEFAULT_HELPER_DIR = (
@@ -150,12 +150,12 @@ def _load_helper():
 
 
 def _die(msg: str, code: int = 2) -> "NoReturn":  # noqa: F821
-    print(f"[sd27-workflow] FATAL: {msg}", file=sys.stderr)
+    print(f"[book-ingest-workflow] FATAL: {msg}", file=sys.stderr)
     raise SystemExit(code)
 
 
 def _log(msg: str) -> None:
-    print(f"[sd27-workflow] {msg}")
+    print(f"[book-ingest-workflow] {msg}")
 
 
 # ---------------------------------------------------------------------------
@@ -163,7 +163,7 @@ def _log(msg: str) -> None:
 # ---------------------------------------------------------------------------
 
 def item_id(book_id: str, stage: str) -> str:
-    return f"sd27.{book_id}.{stage}"
+    return f"book-ingest.{book_id}.{stage}"
 
 
 def receipt_path(book_id: str, stage: str) -> str:
@@ -297,11 +297,11 @@ def cmd_preflight(args) -> int:
     for line in ok:
         _log(f"OK   {line}")
     for line in problems:
-        print(f"[sd27-workflow] FAIL {line}", file=sys.stderr)
+        print(f"[book-ingest-workflow] FAIL {line}", file=sys.stderr)
 
     if problems:
         print(
-            f"\n[sd27-workflow] preflight FAILED: {len(problems)} problem(s).",
+            f"\n[book-ingest-workflow] preflight FAILED: {len(problems)} problem(s).",
             file=sys.stderr,
         )
         return 1
@@ -326,7 +326,7 @@ def cmd_seed(args) -> int:
     if in_flight and not args.force:
         for it in in_flight:
             print(
-                f"[sd27-workflow] FAIL {it['id']} is {it['status']!r}",
+                f"[book-ingest-workflow] FAIL {it['id']} is {it['status']!r}",
                 file=sys.stderr,
             )
         _die(
@@ -442,7 +442,7 @@ COMMANDS = {
 
 def main() -> int:
     ap = argparse.ArgumentParser(
-        description="SD-27 workflow driver — manifest state + dashboard reporting.",
+        description="Book-ingest workflow driver — manifest state + dashboard reporting.",
     )
     sub = ap.add_subparsers(dest="command", required=True)
 

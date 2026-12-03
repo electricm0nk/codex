@@ -419,7 +419,7 @@ pub(super) fn explain_size_only_race_trait_bundle(
              `TEMPLATE:SIZE_S`). This is a bounded recognition record naming the {race_label} \
              size category; it performs no arithmetic of its own (+0) so it does not \
              double-count the real PF1 Small-size effect (+1 AC, +1 attack rolls, -1 CMB/CMD, \
-             and +4 Stealth). SD-27 (decisions.md §28 defect 1) wired the AC/attack/CMB/CMD \
+             and +4 Stealth). The race-seam fix (decisions.md §28 defect 1) wired the AC/attack/CMB/CMD \
              portion into this engine's general combat baseline (`combat_size_modifiers`, keyed \
              off `race_size_for_race_token`, which resolves {race_label} to Small \
              unconditionally): any {race_label} character who reaches \
@@ -1725,7 +1725,7 @@ mod race_ability_modifier_parity_tests {
             assert!(
                 !detail.contains("no size-modifier term exists anywhere"),
                 "the stale claim that no size-modifier term exists in this engine must be \
-                 gone now that SD-27 wired one: {detail}"
+                 gone now that one is wired: {detail}"
             );
             assert!(
                 detail.contains("+1 AC") && detail.contains("Stealth"),
@@ -2498,7 +2498,7 @@ pub(super) fn explain_gnome_race_seam(
              (cr_races.lst race:gnome SIZE:SMALL). This is a bounded recognition record naming \
              the Gnome size category on the deterministic pilot seam; it performs no arithmetic \
              of its own (+0) so it does not double-count the real PF1 Small-size effect (+1 AC, \
-             +1 attack rolls, -1 CMB/CMD, and +4 Stealth). SD-27 (decisions.md §28 defect 1) \
+             +1 attack rolls, -1 CMB/CMD, and +4 Stealth). The race-seam fix (decisions.md §28 defect 1) \
              wired the AC/attack/CMB/CMD portion into this engine's general combat baseline \
              (`combat_size_modifiers`, keyed off `race_size_for_race_token`): any Gnome \
              character who reaches `compute_combat_baseline`'s supported posture gets the real \
@@ -2816,7 +2816,7 @@ pub(super) fn explain_halfling_race_seam(
              bounded recognition record naming the Halfling size category on the deterministic \
              pilot seam; it performs no arithmetic of its own (+0) so it does not double-count \
              the real PF1 Small-size effect (+1 AC, +1 attack rolls, -1 CMB/CMD, and +4 \
-             Stealth). SD-27 (decisions.md §28 defect 1) wired the AC/attack/CMB/CMD portion \
+             Stealth). The race-seam fix (decisions.md §28 defect 1) wired the AC/attack/CMB/CMD portion \
              into this engine's general combat baseline (`combat_size_modifiers`, keyed off \
              `race_size_for_race_token`): any Halfling character who reaches \
              `compute_combat_baseline`'s supported posture gets the real +1 AC/attack and \

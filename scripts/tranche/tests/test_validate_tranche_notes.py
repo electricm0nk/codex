@@ -95,7 +95,7 @@ class _Workspace:
         channel: str = "alpha",
         promotion_branch: str = "develop",
         notes_subdir: str | None = None,
-        spec_dir: str = "SD-16-feedback-loop-and-self-update-hardening",
+        spec_dir: str = "feedback-loop-and-self-update-hardening",
     ) -> Path:
         # Spec-domain directory layout: programs/codex/requirements/<spec_dir>/tranche-<id>/manifest.yaml
         mdir = (
@@ -173,7 +173,7 @@ class ManifestValidationTest(unittest.TestCase):
                 / "programs"
                 / "codex"
                 / "requirements"
-                / "SD-16-feedback-loop-and-self-update-hardening"
+                / "feedback-loop-and-self-update-hardening"
                 / "tranche-2.5"
             )
             _write_release_notes(spec_dir / "release-notes.md", bad_body)
@@ -201,7 +201,7 @@ class ManifestValidationTest(unittest.TestCase):
                 / "programs"
                 / "codex"
                 / "requirements"
-                / "SD-16-feedback-loop-and-self-update-hardening"
+                / "feedback-loop-and-self-update-hardening"
                 / "tranche-2.5"
             )
             _write_release_notes(spec_dir / "release-notes.md", bad_body)
@@ -241,7 +241,7 @@ class ManifestValidationTest(unittest.TestCase):
                 / "programs"
                 / "codex"
                 / "requirements"
-                / "SD-16-feedback-loop-and-self-update-hardening"
+                / "feedback-loop-and-self-update-hardening"
                 / "tranche-2.5"
             )
             bad_dir.mkdir(parents=True, exist_ok=True)
@@ -318,7 +318,7 @@ class ManifestValidationTest(unittest.TestCase):
                 / "programs"
                 / "codex"
                 / "requirements"
-                / "SD-16-feedback-loop-and-self-update-hardening"
+                / "feedback-loop-and-self-update-hardening"
                 / "tranche-2.5"
             )
             _write_release_notes(spec_dir / "release-notes.md", bad_body)

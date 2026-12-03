@@ -236,7 +236,7 @@ fn regenerate_census_rows_uncached(repo_root: &Path) -> Result<Vec<LedgerRow>, S
     let inventory = repo_root.join("docs/work-inventory.json");
     let corpus_root = repo_root.join("data/corpus");
     let scratch_output = std::env::temp_dir()
-        .join(format!("sd33-e3-shape-ledger-fresh-{}.json", std::process::id()));
+        .join(format!("shape-ledger-fresh-{}.json", std::process::id()));
 
     let output = Command::new("python3")
         .arg(&script)
@@ -891,25 +891,25 @@ mod tests {
              --corpus-root data/corpus`, run AFTER the last commit that writes \
              `docs/work-inventory.json` -- see this test's own doc comment), not the prior \
  cycle's own true-at-the-time 135 (AT-35-E3-001's term-level refusal cycle), \
-             not the cycle-before-that's own true-at-the-time 239 (SD-35 AT-35-E2-005's \
+             not the cycle-before-that's own true-at-the-time 239 (the AT-35-E2-005 \
              corpus-wide pass), not the \
  cycle-before-that's own true-at-the-time 5,124 (closure-cycle), not the \
-             cycle-before-that's own true-at-the-time 5,155 (SD-34 wave 47/48 closure-cycles, unchanged \
+             cycle-before-that's own true-at-the-time 5,155 (wave 47/48 closure-cycles, unchanged \
              through wave 48's own zero-F1 closure), not the cycle-before-that's own \
  true-at-the-time 5,193 (closure-cycle), not the \
-             cycle-before-that's own true-at-the-time 5,196 (SD-34 waves 44/45 closure-cycles, \
+             cycle-before-that's own true-at-the-time 5,196 (waves 44/45 closure-cycles, \
              unchanged through wave 45's own zero-F1 closure), not the cycle-before-that's own \
  true-at-the-time 5,206 (closure-cycle), not the \
-             cycle-before-that's own true-at-the-time 5,207 (SD-34 wave 39 \
+             cycle-before-that's own true-at-the-time 5,207 (wave 39 \
              closure-cycle -- Lane A closed \
              its 20 assigned units into DONE, a real share of them F1-shaped, so F1's not-done \
              population fell 5,217 -> 5,207, a genuine closure movement, not a re-pin of a wrong \
-             prior count), not the cycle-before-that's own true-at-the-time 5,231 (SD-34 wave 38 \
+             prior count), not the cycle-before-that's own true-at-the-time 5,231 (wave 38 \
              closure-cycle -- Lane A + Lane C closed units into DONE, a real share of them \
              F1-shaped, so F1's not-done population fell 5,231 -> 5,217, a genuine closure \
              movement, not a re-pin of a wrong prior count), not the cycle-before-that's own \
              true-at-the-time 5,400 (wave 22's \
-             oracle-verdict restamp -- `decisions.md §19` -- booked SD-33's already-computed \
+             oracle-verdict restamp -- `decisions.md §19` -- booked the already-computed \
              `oracle-agree`/`oracle-unverifiable` verdicts for thousands of bucket-V units once \
              `58b4f837cc` taught the doneness table the two new statuses; a real share of the \
              newly-DONE units were F1-shaped, so F1's not-done population fell 5,400 -> 5,231, \
@@ -918,8 +918,8 @@ mod tests {
              5,563 re-pin (a bad re-derivation, not a stale one -- see this test's own doc \
              comment and the `AT-34-E3-001-class_feature_owner_matched-cycle` retro correction), \
              not the stale 6,257 pin, not the pre-fold 6,260/6,278, not the pre-regen 6,308 this \
-             test pinned on 2026-08-24, and not SD-32's frozen 2026-08-14 census (6,032) — \
-             AT-33-E3-002 / AT-33-E6-001 / AT-34-E3-001 / SD-34 wave 22/23/38/39/43/44/46 gate \
+             test pinned on 2026-08-24, and not the frozen 2026-08-14 census (6,032) — \
+             AT-33-E3-002 / AT-33-E6-001 / AT-34-E3-001 / wave 22/23/38/39/43/44/46 gate \
              remediation"
         );
     }

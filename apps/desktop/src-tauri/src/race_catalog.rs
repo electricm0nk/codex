@@ -638,18 +638,18 @@ mod tests {
         assert_eq!(
             alternates, 415,
             "alternate racial traits loaded but contributing no catalog row: ARG's 153 + Monster \
-             Codex's 8 (SD-29 decisions.md §43's original 4 + SD-32 card-11 T2b lane's 4 Ratfolk \
+             Codex's 8 (decisions.md §43's original 4 + the race-onboarding lane's 4 Ratfolk \
              alternates, 2026-08-23) + APG's 1 (`Half-Orc ~ Plagueborn`) + Inner Sea \
-             Races' 77 (68, §45, + 9 from a sibling SD-32 card-11 T2b lane's stale-regen fix, \
+             Races' 77 (68, §45, + 9 from a sibling lane's stale-regen fix, \
              2026-08-22) + Horror Adventures' 41 (§47) + Core Essentials' 16 heritages \
-             (§49) + SD-31 Epic 1-F2's 6 Bestiary 2 races' 48 (ARG's 42 + Inner Sea Races' 6 \
+             (§49) + the 2026-08-15 race batch's 6 Bestiary 2 races' 48 (ARG's 42 + Inner Sea Races' 6 \
              actually-Alternate rows; re-derived by role, not by the raw per-book row counts \
              `ingest_race_traits` prints, which also include that batch's 8 `Unclassified` rows \
  -- ARG 3, Inner Sea Races 5) + 19 (2026-08-16, ARG's own 6-race \
              chassis batch's real alternate-trait rows, minus Strix's Wing-Clipped-granted \
              Flight and Suli's Energy-Strike-granted Earthfoot/Firehand/Icewalk/Shockshield, \
  which are `FlagGranted` not `Alternate`) + 8 (2026-08-17, ARG's \
-             own follow-on 4-race chassis batch's real alternate-trait rows) + SD-33 Epic 6's \
+             own follow-on 4-race chassis batch's real alternate-trait rows) + the \
              45 folded Skinwalker heritage records (2026-08-26: 9 kin selectors + their 36 \
              replacement rows, all `TraitRole::Alternate` because each carries its own \
              `FACT:Skinwalker_Replace<Trait>|True`; see `race_resolver.rs`'s \

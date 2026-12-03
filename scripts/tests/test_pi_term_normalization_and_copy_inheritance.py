@@ -52,7 +52,7 @@ _scrub_spec.loader.exec_module(pi_scrub)
 
 class Scratch:
     def __init__(self, name: str):
-        self.root = pathlib.Path(tempfile.gettempdir()) / f"codex_sd32_t9_pi_test_{name}"
+        self.root = pathlib.Path(tempfile.gettempdir()) / f"codex_pi_term_test_{name}"
         shutil.rmtree(self.root, ignore_errors=True)
         self.root.mkdir(parents=True)
 

@@ -97,7 +97,7 @@ fn fighter_with_rank_1_skills() -> CharacterInput {
 #[test]
 fn pilot_receipt_skills_field_matches_a_direct_allocate_skill_ranks_call() {
     let input = fighter_with_rank_1_skills();
-    let corpus = empty_corpus("sd20_contract_skill_wiring_parity");
+    let corpus = empty_corpus("contract_skill_wiring_parity");
 
     let corpus_receipt = compute_pilot_with_corpus(&input, &corpus);
     let receipt = to_pilot_receipt(&corpus_receipt, &input, &corpus);
@@ -153,7 +153,7 @@ fn skill_cells_are_never_blocked_by_the_old_chassis_single_posture_diagnostic() 
         applied_modifiers: Vec::new(),
     });
 
-    let corpus = empty_corpus("sd20_contract_skill_wiring_deviation");
+    let corpus = empty_corpus("contract_skill_wiring_deviation");
     let corpus_receipt = compute_pilot_with_corpus(&input, &corpus);
     let receipt = to_pilot_receipt(&corpus_receipt, &input, &corpus);
 
@@ -244,7 +244,7 @@ fn new_diplomacy_and_disable_device_cells_exist_and_source_from_skill_totals() {
         ranks: 1,
     });
 
-    let corpus = empty_corpus("sd20_contract_skill_wiring_new_cells");
+    let corpus = empty_corpus("contract_skill_wiring_new_cells");
     let corpus_receipt = compute_pilot_with_corpus(&input, &corpus);
     let receipt = to_pilot_receipt(&corpus_receipt, &input, &corpus);
     let direct = allocate_skill_ranks(&input);
@@ -301,7 +301,7 @@ fn a_skill_never_allocated_at_all_renders_blocked_not_a_fabricated_zero() {
          loop as totals, so a never-allocated skill has no fallback there either"
     );
 
-    let corpus = empty_corpus("sd20_contract_skill_wiring_absent");
+    let corpus = empty_corpus("contract_skill_wiring_absent");
     let corpus_receipt = compute_pilot_with_corpus(&input, &corpus);
     let receipt = to_pilot_receipt(&corpus_receipt, &input, &corpus);
     let cells = printed_sheet_cell_map(&receipt);

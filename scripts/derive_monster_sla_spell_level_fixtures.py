@@ -405,7 +405,7 @@ def main():
         "PF1 Universal Monster Rules, Spell-Like Abilities: a spell-like ability's save DC is "
         "10 + the spell's level + the creature's ability modifier. The modifier is NEVER "
         "resolved -- a monster's ability SCORES are not a corpus-stated fact in this repo "
-        " and inventing one would be fabrication. expected.spell_level and "
+        "and inventing one would be fabrication. expected.spell_level and "
         "expected.ability restate the FORMULA's own parameters, matching the DURATION/RANGE "
         "seams' posture."
     )

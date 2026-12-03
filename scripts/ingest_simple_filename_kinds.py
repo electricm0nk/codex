@@ -506,7 +506,7 @@ def main(argv: list[str] | None = None) -> int:
                 "record_key": out_key,
             },
             "wiring_class": "display",
-            "wiring_class_signals": ["display:sd32_simple_filename_kind_ingest"],
+            "wiring_class_signals": ["display:simple_filename_kind_ingest"],
             "license": license_val,
             "pi_field": pi_field,
             "pi_marker": pi_marker,

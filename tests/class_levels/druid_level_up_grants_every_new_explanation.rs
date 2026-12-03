@@ -254,7 +254,7 @@ fn every_real_druid_explanation_id_survives_the_level_up_filter_except_the_docum
         silently_dropped.is_empty(),
         "druid.rs's explanation-id filter (is_druid_pillar_id) silently drops real, grounded \
          pilot_compute.rs explanation ids from every LevelUpPlan across the full level 1..=15 \
-         sweep -- this is exactly the SD-24 Wizard bug shape (a later-landing real grounding \
+         sweep -- this is exactly the Wizard bug shape (a later-landing real grounding \
          whose prefix was never added to the class module's own filter). Missing ids: \
          {silently_dropped:?}. Full real-id set: {real_ids:?}. Full granted-id set: {granted_ids:?}"
     );

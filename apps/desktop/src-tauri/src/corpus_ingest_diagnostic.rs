@@ -1333,7 +1333,7 @@ mod tests {
         // reader has to infer from an absence.
         assert!(
             !arg_book.content_kind_counts.contains_key("race_traits"),
-            "ARG's 283 racial-trait records (156 -> 201 by SD-31 Epic 1-F2, 2026-08-15; \
+            "ARG's 283 racial-trait records (156 -> 201 by the 2026-08-15 race batch, 2026-08-15; \
  201 -> 259; 259 -> 283, both 2026-08-16) \
              are corpus-JSON-only; see the module doc for why they are accounted for in \
              LICENSE.json rather than here"
@@ -1636,7 +1636,7 @@ mod tests {
             Some(12),
             "ARG's own 12-race total: the 6-race batch (Catfolk, Kitsune, Ratfolk, Strix, \
  Suli, Wayang; 2026-08-16) -- ARG no longer declares zero races \
- of its own (superseding `decisions.md §25.2`'s premise) -- plus \
+ of its own (superseding `decisions.md §25.2`'s premise) -- plus the \
              4-race follow-on (Gillman, Nagaji, Vanara, Vishkanya; 2026-08-17) plus \
  2-race follow-on (Changeling, Samsaran; 2026-08-17), closing \
              `arg_races.lst`'s full 37-row playable-race roster"
@@ -1647,7 +1647,7 @@ mod tests {
             "Bestiary 2's seven races: the original six (2026-08-15) -- the \
              first race batch this panel has reported since Bestiary 1's, and proof the \
              `diagnostic_book_id(\"B2\")` mapping this batch added actually attaches the \
- count to the right book row -- plus Dhampir (lane, 2026-08-23)"
+ count to the right book row -- plus Dhampir (the race-onboarding lane, 2026-08-23)"
         );
     }
 
@@ -1673,7 +1673,7 @@ mod tests {
         assert_eq!(
             panel_total, 39,
             "39 in-scope races today: CRB's 7 plus Bestiary 1's 11 plus Bestiary 2's 7 (the \
-             original 6, SD-31 Epic 1-F2, 2026-08-15, plus Dhampir, SD-32 card-11 T2b lane, \
+             original 6, the 2026-08-15 race batch, 2026-08-15, plus Dhampir, the race-onboarding lane, \
              2026-08-23) plus Bestiary 5's 1 (Skinwalker follow-on batch, \
  2026-08-15) plus Advanced Race Guide's 12 (2026-08-16: Catfolk, \
  Kitsune, Ratfolk, Strix, Suli, Wayang; 2026-08-17: Gillman, \

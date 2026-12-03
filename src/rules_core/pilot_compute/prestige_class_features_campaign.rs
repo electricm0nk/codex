@@ -6144,7 +6144,7 @@ pub(super) fn push_generic_pool_group_selection_magnitude(
                      function -- through resolve_pcgen_var_chain's real PCGen formula evaluator, \
                      seeded with this character's real class level and real ability modifiers, \
                      after resolving the recorded {choice_set_id} -> {selection_id} selection to \
-                     its real corpus group {group} (SD-32 T12 Epic 8, decisions.md §17 generic \
+                     its real corpus group {group} (decisions.md §17 generic \
                      pool-group-selection magnitude resolver)."
                 ),
             });

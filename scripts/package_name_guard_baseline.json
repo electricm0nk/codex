@@ -1,33 +1,15 @@
 {
-  "total": 517,
+  "total": 0,
   "by_class": {
     "file_or_folder_name": 0,
     "test_or_function_name": 0,
     "other_identifier": 0,
-    "string_or_data": 517,
+    "string_or_data": 0,
     "package_path_read": 0
   },
-  "by_top_folder": {
-    "apps": 79,
-    "crates": 89,
-    "data": 27,
-    "scripts": 138,
-    "src": 61,
-    "tests": 121,
-    "tools": 2
-  },
-  "by_class_and_top_folder": {
-    "string_or_data": {
-      "apps": 79,
-      "crates": 89,
-      "data": 27,
-      "scripts": 138,
-      "src": 61,
-      "tests": 121,
-      "tools": 2
-    }
-  },
-  "comment_hits_not_counted": 10294,
+  "by_top_folder": {},
+  "by_class_and_top_folder": {},
+  "comment_hits_not_counted": 10298,
   "legacy_wire_values": [
     {
       "value": "docs/release/SD-16/release-notes.md",
@@ -174,6 +156,6 @@
     "HTML: script code is read as data (string_or_data), not split into identifiers and strings",
     "txt/tsv/csv/lst/pcg: '#' opens a comment only at line start; a format with another comment mark is all data"
   ],
-  "head": "cf94c9e8207521dd30f6b9c6caca1e27acd202e8",
+  "head": "6a28a3606d072ce6f495a87e767620121e287064",
   "command": "python3 scripts/package_name_guard.py --json <out>"
 }

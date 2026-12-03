@@ -154,6 +154,7 @@ SCALARS_WORD = ("BAB", "HD", "STR", "DEX", "CON", "INT", "WIS", "CHA", "TL",
 # also asserted directly, immediately below.
 HELD_STATUSES = (
     "ingested-magnitude", "grounded", "text-complete", "fixture-verified",
+    "oracle-agree", "oracle-unverifiable",
 )
 assert "fixture-verified" in HELD_STATUSES, (
     "fixture-verified must stay in HELD_STATUSES -- its absence is silently "

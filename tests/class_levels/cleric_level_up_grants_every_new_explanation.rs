@@ -131,7 +131,7 @@ fn every_changed_cleric_explanation_produces_a_grant() {
             assert!(
                 has_matching_grant,
                 "cleric level {from_level} -> {to_level}: explanation '{}' changed from {:?} to \
-                 {} but no matching Grant was found in the LevelUpPlan (the exact Wizard SD-24 \
+                 {} but no matching Grant was found in the LevelUpPlan (the exact Wizard \
                  bug shape -- a real grounded fact silently dropped by the explanation-id \
                  filter). Grants present: {:#?}",
                 to_explanation.id, from_value, to_explanation.value, plan.automatic_features

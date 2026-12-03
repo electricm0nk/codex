@@ -239,7 +239,7 @@ impl IRDiagnostic {
             raw_line: raw_line.into(),
             severity: IRDiagnosticSeverity::Error,
             code,
-            source_kind: "SD17-C",
+            source_kind: "ir-converter",
             message: message.into(),
         }
     }
@@ -259,7 +259,7 @@ impl IRDiagnostic {
             raw_line: raw_line.into(),
             severity: IRDiagnosticSeverity::Warning,
             code,
-            source_kind: "SD17-C",
+            source_kind: "ir-converter",
             message: message.into(),
         }
     }
@@ -1738,7 +1738,7 @@ fn forward_class_diagnostics(
             raw_line: d.raw_line.clone(),
             severity: IRDiagnosticSeverity::Warning,
             code: "IR_FORWARDED_B1",
-            source_kind: "SD17-B-1",
+            source_kind: "lst-class",
             message: d.message.clone(),
         })
         .collect()
@@ -1764,7 +1764,7 @@ fn forward_spellcasting_class_diagnostics(
             raw_line: d.raw_line.clone(),
             severity: IRDiagnosticSeverity::Warning,
             code: "IR_FORWARDED_B2",
-            source_kind: "SD17-B-2",
+            source_kind: "lst-spellcasting-class",
             message: d.message.clone(),
         })
         .collect()
@@ -1797,7 +1797,7 @@ fn forward_spell_container_diagnostics(
             raw_line: d.raw_line.clone(),
             severity: IRDiagnosticSeverity::Warning,
             code: "IR_FORWARDED_B4",
-            source_kind: "SD17-B-4",
+            source_kind: "lst-spell",
             message: d.message.clone(),
         })
         .collect()
@@ -1813,7 +1813,7 @@ fn forward_metadata_record_diagnostics(record: &LstRecord, source_path: &str) ->
             raw_line: record.raw_line.clone(),
             severity: IRDiagnosticSeverity::Warning,
             code: "IR_FORWARDED_B6",
-            source_kind: "SD17-B-6",
+            source_kind: "lst-metadata",
             message: d.message.clone(),
         })
         .collect()
@@ -1833,7 +1833,7 @@ fn forward_equipment_diagnostics(
             raw_line: d.raw_line.clone(),
             severity: IRDiagnosticSeverity::Warning,
             code: "IR_FORWARDED_B5",
-            source_kind: "SD17-B-5",
+            source_kind: "lst-equipment",
             message: d.message.clone(),
         });
     }
@@ -1851,7 +1851,7 @@ fn forward_equipment_diagnostics(
                 raw_line: d.raw_line.clone(),
                 severity: IRDiagnosticSeverity::Warning,
                 code: "IR_FORWARDED_B5",
-                source_kind: "SD17-B-5",
+                source_kind: "lst-equipment",
                 message: d.message.clone(),
             });
         }
@@ -2265,7 +2265,7 @@ mod tests {
             raw_line: "raw".to_string(),
             severity: IRDiagnosticSeverity::Warning,
             code: "IR_FORWARDED_B5",
-            source_kind: "SD17-B-5",
+            source_kind: "lst-equipment",
             message: "msg".to_string(),
         };
         let canonical = d.to_canonical();
@@ -2294,7 +2294,7 @@ mod tests {
             raw_line: String::new(),
             severity: IRDiagnosticSeverity::Warning,
             code: "IR_FORWARDED_B1",
-            source_kind: "SD17-B-1",
+            source_kind: "lst-class",
             message: "container-wide".to_string(),
         };
         let canonical = d.to_canonical();

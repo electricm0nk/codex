@@ -71,7 +71,7 @@ impl TestCorpus {
             .expect("system clock should be after unix epoch")
             .as_nanos();
         let root = std::env::temp_dir().join(format!(
-            "codex_sd18_preloop_{}_{}_{}",
+            "codex_compose_preloop_{}_{}_{}",
             name,
             std::process::id(),
             nonce

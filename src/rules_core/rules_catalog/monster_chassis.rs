@@ -920,7 +920,7 @@ mod tests {
              per-record against the pinned oracle rather than asserted, and it is the reason the \
              count assert above stays fixed at 3806 while this digest alone moves. Re-derived \
              live from this test's own failing run at HEAD (`f76242cc69`, already merged to \
-             `origin/tranche/12` — this cycle only updates the stale ratchet pin left behind), \
+             the then-current release branch — this cycle only updates the stale ratchet pin left behind), \
              never guessed, per `decisions.md §17a`."
         );
     }

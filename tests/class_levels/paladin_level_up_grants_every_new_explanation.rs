@@ -86,8 +86,8 @@ const HYBRID_FEATURE_UNSUPPORTED_DIAGNOSTIC_ID: &str = "class_feature.hybrid.pal
 /// this file's 0 -> 1 transition exercises.
 fn paladin_at_level(level: u8) -> CharacterInput {
     CharacterInput {
-        case_id: Some("sd25_paladin_residue_audit".to_string()),
-        source_package_id: "sd25_paladin_residue_audit".to_string(),
+        case_id: Some("paladin_residue_audit".to_string()),
+        source_package_id: "paladin_residue_audit".to_string(),
         chosen: ChosenCharacterState {
             selected_traits: Vec::new(),
             race_id: "race:human".to_string(),
@@ -214,7 +214,7 @@ fn every_changed_paladin_explanation_produces_a_grant() {
                     || is_documented_newly_introduced_pool_gap,
                 "paladin level {from_level} -> {to_level}: explanation '{}' changed from {:?} \
                  to {} but no matching Grant/ResourcePoolDelta was found in the LevelUpPlan (the \
-                 exact Wizard SD-24 bug shape -- a real grounded fact silently dropped by the \
+                 exact Wizard bug shape -- a real grounded fact silently dropped by the \
                  explanation-id filter). Grants present: {:#?}; pool deltas: {:#?}",
                 to_explanation.id,
                 from_value,

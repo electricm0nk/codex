@@ -110,7 +110,7 @@ fn fixture() -> CharacterInput {
 
 fn explanations(race_id: &str, class_token: &str, level: u8) -> Vec<ComputationExplanation> {
     let mut input = fixture();
-    input.case_id = Some(format!("sd27_unchained_monk_unarmed.{race_id}.{class_token}.{level}"));
+    input.case_id = Some(format!("unchained_monk_unarmed.{race_id}.{class_token}.{level}"));
     input.chosen.race_id = race_id.to_owned();
     input.chosen.class_levels =
         vec![CharacterClassLevel { class_id: format!("class:{class_token}"), level }];

@@ -106,7 +106,7 @@ fn fixture() -> CharacterInput {
 
 fn explanations_for(class_token: &str, level: u8) -> Vec<ComputationExplanation> {
     let mut input = fixture();
-    input.case_id = Some(format!("sd27_pu_prose_derived.{class_token}.level{level}"));
+    input.case_id = Some(format!("pu_prose_derived.{class_token}.level{level}"));
     input.chosen.class_levels = vec![CharacterClassLevel {
         class_id: format!("class:{class_token}"),
         level,

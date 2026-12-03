@@ -92,7 +92,7 @@ fn fixture() -> CharacterInput {
 
 fn summoner_rows(level: u8) -> Vec<ComputationExplanation> {
     let mut input = fixture();
-    input.case_id = Some(format!("sd27_apostrophe.summoner.{level}"));
+    input.case_id = Some(format!("apostrophe.summoner.{level}"));
     input.chosen.class_levels = vec![CharacterClassLevel {
         class_id: "class:unchained_summoner".to_owned(),
         level,
@@ -102,7 +102,7 @@ fn summoner_rows(level: u8) -> Vec<ComputationExplanation> {
 
 fn arg_feat_rows() -> Vec<ComputationExplanation> {
     let mut input = fixture();
-    input.case_id = Some("sd27_apostrophe.arg_feats".to_owned());
+    input.case_id = Some("apostrophe.arg_feats".to_owned());
     input.chosen.selected_feats =
         ARG_FEATS_REACHING_THE_SLUGGER.iter().map(|feat| (*feat).to_owned()).collect();
     build_pilot_headless_receipt(&input).computation.explanations

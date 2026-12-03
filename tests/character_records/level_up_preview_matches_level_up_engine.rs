@@ -44,8 +44,8 @@ use codex::rules_core::level_up::compute_level_up_grants;
 /// the same grant set that test pins.
 fn base_fighter_input() -> CharacterInput {
     CharacterInput {
-        case_id: Some("sd20_contract_level_up_preview_fighter".to_string()),
-        source_package_id: "sd20_contract_level_up_preview_fighter".to_string(),
+        case_id: Some("contract_level_up_preview_fighter".to_string()),
+        source_package_id: "contract_level_up_preview_fighter".to_string(),
         chosen: ChosenCharacterState {
             selected_traits: Vec::new(),
             race_id: "race:human".to_string(),

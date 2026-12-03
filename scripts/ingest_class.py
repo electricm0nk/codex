@@ -262,7 +262,7 @@ def main(argv: list[str] | None = None) -> int:
                 "record_key": corpus_key,
             },
             "wiring_class": "display",
-            "wiring_class_signals": ["display:sd32_class_ingest"],
+            "wiring_class_signals": ["display:class_ingest"],
             "license": "OGL",
             "pi_field": None,
             "pi_marker": None,

@@ -338,7 +338,7 @@ fn ground_or_block_gunslinger_class_features(
         id: "class_feature.uc.gunslinger.other_features_deferred.unsupported".to_owned(),
         message: "Gunslinger now grounds its base-attack-bonus/base-save chassis pillar, Grit \
              (points and limit), Nimble's dodge bonus, Gun Training's count, and Gunslinger \
- Initiative's flat bonus -- own new wiring, with Grit/Nimble/Gun \
+ Initiative's flat bonus -- its own new wiring, with Grit/Nimble/Gun \
              Training additionally wired through the real archetype_claiming_slot_entry \
              supersession primitive against 2 of Gunslinger's 4 real archetypes (Pistolero, \
              Mysterious Stranger). What stays deferred, honestly: (1) Gunsmith (the starting \
@@ -728,7 +728,7 @@ fn ground_or_block_ninja_class_features(
     diagnostics.push(ComputationDiagnostic {
         id: "class_feature.uc.ninja.other_features_deferred.unsupported".to_owned(),
         message: "Ninja now grounds Sneak Attack's dice, Ki Pool's size, Ninja Trick's count, \
- No Trace's bonus, and Uncanny Dodge/Improved Uncanny Dodge -- own \
+ No Trace's bonus, and Uncanny Dodge/Improved Uncanny Dodge -- its own \
              new wiring, with Uncanny Dodge/Improved Uncanny Dodge additionally wired through \
              the real archetype_claiming_slot_entry supersession primitive against Ninja's one \
              real archetype (Scout). What stays deferred, honestly: (1) Poison Use, Light \
@@ -1010,7 +1010,7 @@ fn ground_or_block_samurai_class_features(
     diagnostics.push(ComputationDiagnostic {
         id: "class_feature.uc.samurai.other_features_deferred.unsupported".to_owned(),
         message: "Samurai now grounds Challenge's uses/day and damage bonus, Resolve's \
- uses/day, and Bonus Feat's count -- own new wiring. No \
+ uses/day, and Bonus Feat's count -- its own new wiring. No \
              archetype-supersession branch exists because Samurai has zero real archetype \
              content in this package's 23-book IN-SCOPE set (re-verified this cycle: a \
              full-oracle-tree grep for \"Samurai Archetype\" actually returns 17 hits across \

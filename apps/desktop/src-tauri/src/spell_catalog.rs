@@ -1083,7 +1083,7 @@ mod tests {
         assert_eq!(entries.len(), 2481, "the served row count is the registry's, unchanged by this swap");
         assert!(
             described >= 2410,
-            "the converted package served {described} of {} descriptions; the floor SD-35 \
+            "the converted package served {described} of {} descriptions; the floor \
              AT-35-E6-003 cycle 6 recorded is 2410",
             entries.len()
         );

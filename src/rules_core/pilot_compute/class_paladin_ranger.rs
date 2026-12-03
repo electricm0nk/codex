@@ -3177,7 +3177,7 @@ pub(super) fn explain_ranger_level1_chassis_and_class_feature_separation(
                          options at the 14th-level tier (verified independently against three \
                          sources dedicated to the combat-style feat lists themselves; later \
                          sourcebooks such as the Advanced Player's Guide are the ones that add \
-                         named 14th-level options, outside SD-18's Core-Rulebook-only scope). \
+                         named 14th-level options, outside the Core-Rulebook-only scope). \
                          This is therefore an OPEN-ENDED recognition record of the choice slot \
                          only (mirroring the Favored Terrain/Quarry idiom, not the \
                          closed-restricted-list idiom used for feats 1-3): no restricted-list \
@@ -3219,7 +3219,7 @@ pub(super) fn explain_ranger_level1_chassis_and_class_feature_separation(
                          at the 18th-level tier (verified independently against three sources \
                          dedicated to the combat-style feat lists themselves; later sourcebooks \
                          such as the Advanced Player's Guide are the ones that add named \
-                         18th-level options, outside SD-18's Core-Rulebook-only scope). This is \
+                         18th-level options, outside the Core-Rulebook-only scope). This is \
                          therefore an OPEN-ENDED recognition record of the choice slot only \
                          (mirroring the Favored Terrain/Quarry idiom, not the \
                          closed-restricted-list idiom used for feats 1-3): no restricted-list \

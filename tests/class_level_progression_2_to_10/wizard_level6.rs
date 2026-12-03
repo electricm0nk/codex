@@ -272,7 +272,7 @@ fn wizard_level_7_was_later_widened_into_the_supported_tranche() {
             .iter()
             .any(|e| e.id == "class_chassis.wizard.base_attack_bonus"),
         "level-7 Wizard was later widened into the supported tranche by \
-         tests/sd13_wizard_level7_progression.rs — the negative-control coverage for level 8 now \
+         the wizard level-7 progression test — the negative-control coverage for level 8 now \
          lives there: {:?}",
         computation.explanations
     );

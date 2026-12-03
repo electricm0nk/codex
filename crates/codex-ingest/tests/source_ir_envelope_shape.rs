@@ -407,7 +407,7 @@ fn v3_malformed_record_produces_error_diagnostic_naming_the_kind() {
         "expected at least one forwarded diagnostic"
     );
     let d = &forwarded[0];
-    assert_eq!(d.source_kind, "SD17-B-6");
+    assert_eq!(d.source_kind, "lst-metadata");
     assert_eq!(d.code, "IR_FORWARDED_B6");
     assert_eq!(
         d.severity,

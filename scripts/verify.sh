@@ -361,7 +361,8 @@ run_preflight_disk() {
             "$PREFLIGHT_DISK_MAX_PERCENT" "$PREFLIGHT_DISK_MIN_FREE_GB"
         printf '    A full sweep builds ~490 test binaries and needs real headroom; this is\n'
         printf '    exactly the condition that produced "ld terminated with signal 7 [Bus\n'
-        printf '    error]" and aborted builds in this repo before (tranche-7-retrospective\n'
+        printf '    error]" and aborted builds in this repo before (the tranche 7 retrospective
+'
         printf '    §4.1). Reclaim space before re-running:\n'
         printf '        scripts/reclaim.sh --apply\n'
         printf '    (dry-run first with no flags to see what it would remove). Override the\n'
@@ -1316,7 +1317,7 @@ def tracked(rel):
                          capture_output=True, text=True, check=False)
     return out.returncode == 0
 
-# SD-39 E9.1 (`decisions.md §25`): the `.pcg` import sidecar is an `externalBin` named only in
+# `decisions.md §25`: the `.pcg` import sidecar is an `externalBin` named only in
 # `tauri.sidecar.json` (passed at bundling), and each name is a binary codex-ingest builds from a
 # tracked source. A clean clone without the config or the source ships no importer.
 sidecar_path = os.path.join(tauri_dir, "tauri.sidecar.json")
@@ -1340,7 +1341,7 @@ for entry in external_bins:
         problems.append(f"sidecar {entry} has no tracked binary source {src}")
 print(f"sidecar_external_bins={len(external_bins)}")
 
-# SD-39 E9.1 (`decisions.md §25`): the print fonts and templates are compiled in with
+# `decisions.md §25`: the print fonts and templates are compiled in with
 # include_bytes!/include_str! (`print/typst.rs`), not bundled as resources, so a clean clone
 # compiles only when each named file is tracked.
 typst_rs = os.path.join(tauri_dir, "src/print/typst.rs")

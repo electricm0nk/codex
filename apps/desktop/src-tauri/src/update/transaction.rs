@@ -1124,7 +1124,7 @@ mod tests {
     use std::path::PathBuf;
 
     fn tempdir(label: &str) -> PathBuf {
-        let dir = std::env::temp_dir().join(format!("sd16-e7-f3a-{label}-{}", std::process::id(),));
+        let dir = std::env::temp_dir().join(format!("update-txn-{label}-{}", std::process::id(),));
         let _ = fs::remove_dir_all(&dir);
         fs::create_dir_all(&dir).expect("create tempdir");
         dir
@@ -1508,7 +1508,7 @@ mod preserve_previous_tests {
 
     fn tempdir(label: &str) -> std::path::PathBuf {
         let dir =
-            std::env::temp_dir().join(format!("sd16-preserve-{label}-{}", std::process::id()));
+            std::env::temp_dir().join(format!("update-preserve-{label}-{}", std::process::id()));
         let _ = fs::remove_dir_all(&dir);
         fs::create_dir_all(&dir).expect("create tempdir");
         dir
@@ -1562,7 +1562,7 @@ mod verify_relaunch_artifact_tests {
     use super::*;
 
     fn tempdir(label: &str) -> std::path::PathBuf {
-        let dir = std::env::temp_dir().join(format!("sd16-verify-{label}-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("update-verify-{label}-{}", std::process::id()));
         let _ = fs::remove_dir_all(&dir);
         fs::create_dir_all(&dir).expect("create tempdir");
         dir
@@ -2683,7 +2683,7 @@ mod rollback_retention_tests {
 
     fn tempdir(label: &str) -> std::path::PathBuf {
         let dir =
-            std::env::temp_dir().join(format!("sd16-e7-f3b-{label}-{}", std::process::id()));
+            std::env::temp_dir().join(format!("update-txn-rollback-{label}-{}", std::process::id()));
         let _ = fs::remove_dir_all(&dir);
         fs::create_dir_all(&dir).expect("create tempdir");
         dir

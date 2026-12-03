@@ -184,7 +184,7 @@ fn write_parity_report_writes_the_named_file_to_the_given_directory() {
     let rules = default_normalization_rules();
 
     let scratch_dir = std::env::temp_dir().join(format!(
-        "codex-sd26-parity-report-test-{}-{}",
+        "codex-parity-report-test-{}-{}",
         std::process::id(),
         std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)

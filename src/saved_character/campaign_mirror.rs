@@ -518,7 +518,7 @@ mod tests {
         let campaign = tempdir("rename-campaign");
         let old = campaign.join("characters").join("aldric-char-old");
         fs::create_dir_all(&old).unwrap();
-        fs::write(old.join("envelope.txt"), "an SD-41 copy").unwrap();
+        fs::write(old.join("envelope.txt"), "an older copy").unwrap();
         let root = character_root("rename");
 
         let warnings = mirror(&root, "Aldric", "char-1", &[membership(&campaign, true)]);
@@ -526,7 +526,7 @@ mod tests {
         assert!(warnings.is_empty(), "{warnings:?}");
         let names: Vec<String> = fs::read_dir(&campaign).unwrap().map(|e| e.unwrap().file_name().to_string_lossy().into_owned()).collect();
         assert_eq!(names, vec![BACKUP_DIR.to_owned()], "characters/ is renamed, not kept beside Characters/");
-        assert_eq!(fs::read_to_string(campaign.join(BACKUP_DIR).join("aldric-char-old").join("envelope.txt")).unwrap(), "an SD-41 copy", "the old copy moves with it");
+        assert_eq!(fs::read_to_string(campaign.join(BACKUP_DIR).join("aldric-char-old").join("envelope.txt")).unwrap(), "an older copy", "the old copy moves with it");
         assert!(backup(&campaign).join("bio.json").is_file());
     }
 
@@ -615,6 +615,6 @@ mod tests {
         assert_eq!(fs::read_dir(&campaign).unwrap().count(), 0, "a stand-in writes no backup");
         assert_eq!(load_memberships(&root).unwrap(), vec![stand_in], "and its membership is unchanged");
         let old: Membership = serde_json::from_str(r#"{"campaignId":"c","campaignName":"N","campaignDir":"/x","active":true}"#).unwrap();
-        assert!(!old.stand_in && old.last_backup_counter.is_none(), "an SD-41 campaigns.json still reads");
+        assert!(!old.stand_in && old.last_backup_counter.is_none(), "an older campaigns.json still reads");
     }
 }

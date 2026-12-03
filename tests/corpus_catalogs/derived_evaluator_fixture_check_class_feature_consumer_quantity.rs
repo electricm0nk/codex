@@ -102,7 +102,7 @@ fn base_input() -> CharacterInput {
 /// no such explanation at that level.
 fn engine_value(class_id: &str, level: u8, explanation_id: &str) -> Option<i16> {
     let mut input = base_input();
-    input.case_id = Some(format!("sd31_w15_quantity.{class_id}.level{level}"));
+    input.case_id = Some(format!("consumer_quantity.{class_id}.level{level}"));
     input.chosen.class_levels =
         vec![CharacterClassLevel { class_id: class_id.to_owned(), level }];
     build_pilot_headless_receipt(&input)

@@ -53,7 +53,7 @@ fn write_temp_lst(contents: &str) -> PathBuf {
         .expect("system clock should be after unix epoch")
         .as_nanos();
     let path = std::env::temp_dir().join(format!(
-        "codex_sd17_b4_spells_{}_{}.lst",
+        "codex_spells_{}_{}.lst",
         std::process::id(),
         nonce
     ));

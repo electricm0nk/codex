@@ -59,7 +59,7 @@ impl TestCorpus {
             .expect("system clock should be after unix epoch")
             .as_nanos();
         let root = std::env::temp_dir().join(format!(
-            "codex_sd17_b2_spellcasting_class_{}_{}_{}",
+            "codex_spellcasting_class_{}_{}_{}",
             name,
             std::process::id(),
             nonce

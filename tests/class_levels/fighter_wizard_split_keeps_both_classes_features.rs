@@ -146,7 +146,7 @@ fn fighter4_wizard1_split_fighter_class_features_are_unaffected_regression() {
             .iter()
             .any(|e| e.id == "class_feature.fighter.bravery"),
         "Fighter 4's Bravery must still surface inside the mix (regression \
-         check on SD-21 E7.30): {:?}",
+         check on E7.30): {:?}",
         computation.explanations
     );
 }

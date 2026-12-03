@@ -394,12 +394,12 @@ function verifiesTheRecordsAreReallyOnDiskAndCarryThirtyRaces() {
     loadTraits().length,
     605,
     'race trait records across all three books (CRB 76 + B1 108 + ARG 421; ARG 156 -> 201 by ' +
-      'SD-31 Epic 1-F2, 2026-08-15, 201 -> 259 by own 6-race chassis batch, ' +
-      '259 -> 283 by own 24-record alternate-trait batch for those same 6 ' +
-      'races, both 2026-08-16, 283 -> 321 by own 4-race chassis batch ' +
-      '(38 standard-tier records), 2026-08-17, 321 -> 332 by own 11-record ' +
+      'the 2026-08-15 race batch, 2026-08-15, 201 -> 259 by ARG\'s own 6-race chassis batch, ' +
+      '259 -> 283 by ARG\'s own 24-record alternate-trait batch for those same 6 ' +
+      'races, both 2026-08-16, 283 -> 321 by ARG\'s own 4-race chassis batch ' +
+      '(38 standard-tier records), 2026-08-17, 321 -> 332 by ARG\'s own 11-record ' +
       'alternate-trait batch for the same 4 races, 2026-08-17, 332 -> 350 by ' +
-      'own 2-race chassis batch (18 standard-tier records: Changeling, Samsaran), 2026-08-17, ' +
+      'ARG\'s own 2-race chassis batch (18 standard-tier records: Changeling, Samsaran), 2026-08-17, ' +
       'closing arg_races.lst\'s full 37-row playable-race roster -- this test only loads ' +
       'CRB/B1/ARG, so Bestiary 2/5\'s new chassis is out of its scope, but ARG\'s own growth ' +
       'still moves this total; 350 -> 414 by the Core Essentials removal, 2026-08-18 ' +
@@ -408,7 +408,7 @@ function verifiesTheRecordsAreReallyOnDiskAndCarryThirtyRaces() {
       'data/corpus/core_essentials/race_trait/, which this test never loaded; 414 -> 421 by ' +
       'The 7 ' +
       '`Human ~ Adoptive Parentage` CHOOSE-pool members, Drow/Dwarf/Elf/Gnome/Grippli/' +
-      'Halfling/Orc; 596 -> 605 by SD-34 AT-34-E3-001\'s race_trait_absent_from_race_traits ' +
+      'Halfling/Orc; 596 -> 605 by the AT-34-E3-001 race_trait_absent_from_race_traits ' +
       'mechanism, 2026-08-27 (`ae25d75d7d`): 9 new core_rulebook rows -- 7 ' +
       '`Adopted Race ~ <Race>` selectors (Dwarf/Elf/Gnome/Half-Elf/Half-Orc/Halfling/Human) ' +
       'plus 2 `Human Ethnicity ~ None`/`~ Unknown` placeholder rows, a fifth row shape the ' +
@@ -416,7 +416,7 @@ function verifiesTheRecordsAreReallyOnDiskAndCarryThirtyRaces() {
   );
   const standard = loadStandardTraits();
   assertEqual(standard.length, 184, 'standard racial trait records (CRB 76 + B1 108; CRB 67 -> 76 by ' +
-    'SD-34 AT-34-E3-001\'s race_trait_absent_from_race_traits mechanism, 2026-08-27 (`ae25d75d7d`), ' +
+    'the AT-34-E3-001 race_trait_absent_from_race_traits mechanism, 2026-08-27 (`ae25d75d7d`), ' +
     'see loadTraits() assertion above for the 9-record breakdown)');
   const defaults = standard.filter((t) => t.is_racial_default);
   // 173, not 184: eleven standard-tier records carry no `<Race> Racial

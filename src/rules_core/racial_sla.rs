@@ -828,7 +828,7 @@ pub static RACIAL_SLA_CATALOG: &[RacialSlaChassis] = &[
 fn racial_sla_fixture_input() -> CharacterInput {
     CharacterInput {
         case_id: None,
-        source_package_id: "sd34_wave51_racial_sla_fixture".to_owned(),
+        source_package_id: "racial_sla_fixture".to_owned(),
         chosen: ChosenCharacterState {
             race_id: "race:human".to_owned(),
             class_levels: vec![CharacterClassLevel {

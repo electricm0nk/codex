@@ -755,7 +755,7 @@ fn tabletop_readiness_fighter_level_1_chassis_composes_via_printed_sheet_cell_ma
         assert_eq!(
             item.derived_stats,
             DerivedEquipmentStats::default(),
-            "corpus_derived.equipped_items[].derived_stats is still SD-19's unpopulated \
+            "corpus_derived.equipped_items[].derived_stats is still the unpopulated \
              bounded-baseline default for every item -- Epic 5's real per-item stats are not \
              wired into the receipt (Finding 1)"
         );

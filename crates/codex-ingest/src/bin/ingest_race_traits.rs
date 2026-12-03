@@ -2933,40 +2933,40 @@ mod tests {
              `selector_only` `BookSource` the identical shape `bestiary_2`/`_3`/`_5`/`_6` already \
              use) = 810. \
              The prior total, 734: \
-             569 (see below) + 165 across the four SD-32 `decisions.md §25` cycle-2 \
+             569 (see below) + 165 across the four `decisions.md §25` cycle-2 \
              `selector_only` books (bestiary_2 76, bestiary_3 5, bestiary_5 75, bestiary_6 9 -- \
              see the per-book map's own comment: each figure is 14's worth of this binary's own \
              new Adopted-Race selector records (7+5+1+1) PLUS 86 pre-existing `ingest_races.rs` \
              standard-trait records this binary shares the directory with but never writes, PLUS \
-             SD-33 Epic 6's 65 Skinwalker heritage records folded into bestiary_5 (10 -> 75, \
+             the 65 Skinwalker heritage records folded into bestiary_5 (10 -> 75, \
              see that book's own comment above -- the fold moves only this total, not ARG's \
              below, whose own count is unrelated `advanced_race_guide` content)) \
              = 734. \
-             421 ARG (of which 7 are SD-32 card-11 T2b's Adoptive Parentage CHOOSE-pool \
+             421 ARG (of which 7 are the race-onboarding lane's Adoptive Parentage CHOOSE-pool \
              members, 2026-08-23, and 414 are the rest -- 114 are `ingest_races.rs`'s own standard-tier batches: \
  58 from Catfolk/Kitsune/Ratfolk/Strix/Suli/Wayang, plus 38 \
  from Gillman/Nagaji/Vanara/Vishkanya, plus 18 from Changeling/\
- Samsaran, -- closing arg_races.lst's full 37-row playable-race \
+ Samsaran -- closing arg_races.lst's full 37-row playable-race \
              roster; the remaining 236 are this binary's own alternate-tier batches, \
              unchanged this cycle (neither Changeling nor Samsaran has real ARG \
              alternate-trait content): 201 pre-existing + 24 for the first \
  6-race batch, 2026-08-16, plus 11 for the second 4-race \
  follow-on batch, 2026-08-17) + \
-             11 Monster Codex (5 pre-existing + 6 for SD-32 card-11 T2b's Ratfolk batch, \
+             11 Monster Codex (5 pre-existing + 6 for the race-onboarding lane's Ratfolk batch, \
              2026-08-23: Cheek Pouches/Cleanliness/Lab Rat/Surface Sprinter plus its own \
              2 replacement rows -- see `IN_SCOPE_RACES` doc comment) + 94 Inner Sea Races \
-             (SD-32 card 11 T2b, 82->94: a stale regen, not new content -- see the \
+             (the race-onboarding lane, 82->94: a stale regen, not new content -- see the \
              per-book table's comment above) + \
              43 Horror Adventures + 64 Core \
-             Essentials heritage records (ARG/ISR moved from 156/71 by SD-31 Epic 1-F2, \
-             2026-08-15). Advanced Player's Guide was investigated (SD-31 Epic 6-F4,
+             Essentials heritage records (ARG/ISR moved from 156/71 by the 2026-08-15 race batch, \
+             2026-08-15). Advanced Player's Guide was investigated (the APG race investigation,
              2026-08-15) and deliberately NOT added as a `BookSource` -- see this file's \
              `BOOK_SOURCES` doc comment: 49 of its 50 in-scope rows are already ingested, \
              byte-mechanically-identical, via `advanced_race_guide`'s own reprint of them. \
              This total sits alongside the per-book map above and must move with it; round \
              3 moved the map first and this pin caught the omission, round 4 did the same, \
              the companion lane hit it a third time in one cycle, batch four a fourth, and \
- a fifth, a sixth, SD-32 card-11 T2b a seventh -- \
+ a fifth, a sixth, the race-onboarding lane a seventh -- \
              fixing one assertion reveals the next one below it, which is the whole reason \
              the test states both"
         );
@@ -3055,15 +3055,15 @@ mod tests {
         assert_eq!(unique.len(), 34, "roster must not repeat a race");
         // The 6 Bestiary 2 races Epic 1-F2 added must actually be present.
         for added in ["Fetchling", "Grippli", "Ifrit", "Oread", "Sylph", "Undine"] {
-            assert!(unique.contains(added), "{added} is SD-31 Epic 1-F2's batch and must be in scope");
+            assert!(unique.contains(added), "{added} is in the 2026-08-15 race batch and must be in scope");
         }
         // The 6 ARG-native races SD-31-E6-F4-003 added must actually be present.
         for added in ["Catfolk", "Kitsune", "Ratfolk", "Strix", "Suli", "Wayang"] {
-            assert!(unique.contains(added), "{added} is batch and must be in scope");
+            assert!(unique.contains(added), "{added} is in its race batch and must be in scope");
         }
         // The 4 ARG-follow-on races this cycle added must actually be present.
         for added in ["Gillman", "Nagaji", "Vanara", "Vishkanya"] {
-            assert!(unique.contains(added), "{added} is batch and must be in scope");
+            assert!(unique.contains(added), "{added} is in its race batch and must be in scope");
         }
         // Still-out-of-scope races (`decisions.md §25.3`'s original deferral,
         // minus the 16 these three batches moved into scope) must not have

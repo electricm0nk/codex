@@ -1138,7 +1138,7 @@ pub(super) fn ground_or_block_inquisitor_domain_power(
              Glory, Undead Subdomain, Construct Subdomain) remains entirely unproven and is \
              still not claimed anywhere -- selecting one keeps this diagnostic claim-blocking \
  (Path A canonical narrowing, 2026-07-29, widened wave 25, widened again \
-             SD-31 wave 26, widened again SD-34 wave 37, widened again SD-34 wave 38, \
+             wave 26, widened again wave 37, widened again wave 38, \
              mirroring Cleric's own domain-power seam)",
             domain = spec.domain_display_name,
             power = spec.granted_power_name,

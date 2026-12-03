@@ -2002,7 +2002,7 @@ mod tests {
     #[test]
     fn mutation_proof_a_fabricated_key_is_never_treated_as_citation_backed() {
         // RED: plant a key that cannot possibly exist in the real corpus.
-        let fabricated_key = "SD-34 Mutation Probe ~ Not A Real Corpus Record";
+        let fabricated_key = "Mutation Probe ~ Not A Real Corpus Record";
         assert!(
             !descriptions_or_resolved_for_test(fabricated_key, 1),
             "the citation gate incorrectly accepted a fabricated key with no corpus record -- \

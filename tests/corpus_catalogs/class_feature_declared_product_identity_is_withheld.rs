@@ -210,7 +210,7 @@ fn no_shipped_class_feature_record_publishes_a_name_the_corpus_declares_product_
     assert!(
         offenders.is_empty(),
         "a record whose row declares NAMEISPI:YES must ship EITHER not at all OR correctly renamed \
-         through the `decisions.md §24` Codex-generated-neutral-name mechanism (SD-32 operator ruling, \
+         through the `decisions.md §24` Codex-generated-neutral-name mechanism (operator ruling, \
          2026-08-23, naming `class_feature` explicitly) — these shipped with neither: {offenders:#?}"
     );
 }

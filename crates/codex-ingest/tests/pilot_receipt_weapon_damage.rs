@@ -79,8 +79,8 @@ fn corpus_with_fighter_gear() -> SourcePackageContent<'static> {
 
 fn base_fighter_input(equipment_selections: Vec<EquipmentSelection>) -> CharacterInput {
     CharacterInput {
-        case_id: Some("sd20_contract_damage_wiring_fighter".to_string()),
-        source_package_id: "sd20_contract_damage_wiring_fighter".to_string(),
+        case_id: Some("contract_damage_wiring_fighter".to_string()),
+        source_package_id: "contract_damage_wiring_fighter".to_string(),
         chosen: ChosenCharacterState {
             selected_traits: Vec::new(),
             race_id: "human".to_string(),

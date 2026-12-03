@@ -173,9 +173,9 @@ fn every_catalog_row_off_the_wizard_list_is_refused() {
     assert_eq!(
         off_list.len(),
         1369 + 45 + 57 + 14,
-        "this many of them are on no wizard list in any ingested book -- SD-31 wave-29 \
+        "this many of them are on no wizard list in any ingested book -- wave 29 \
          (`lane5-book-onboard` lane) added `adventurers_guide`'s 45 spells, none of which are \
-         on any wizard list in any ingested book (re-derived, not assumed); SD-32 Gate 0 \
+         on any wizard list in any ingested book (re-derived, not assumed); the Gate 0 book-onboarding pass \
          book-onboarding precondition (`gate-0-book-onboarding-precondition`, AT-32-G0-003) \
          added inner_sea_faiths/inner_sea_magic/inner_sea_temples' 57 spells (2 + 34 + 21), \
          none of which are on any wizard list in any ingested book either (re-derived); \

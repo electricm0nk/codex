@@ -213,7 +213,7 @@ AUTORESIZEGEAR:Y
 # Character Bio
 CHARACTERNAME:{stem(b["build"])}
 TABNAME:{stem(b["build"])}
-PLAYERNAME:SD-37 E7.1
+PLAYERNAME:sf-parity
 
 # Character Attributes
 {stats}
@@ -284,7 +284,7 @@ ALLOWDEBT:N
 AUTORESIZEGEAR:Y
 CHARACTERNAME:sf_mechanic_1_drone
 TABNAME:sf_mechanic_1_drone
-PLAYERNAME:SD-37 E7.1
+PLAYERNAME:sf-parity
 STAT:STR|SCORE:6
 STAT:DEX|SCORE:16
 STAT:CON|SCORE:10

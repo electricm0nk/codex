@@ -162,19 +162,19 @@ fn the_gap_lane_carries_one_row_per_previously_engine_does_not_hold_unit() {
     );
     assert_eq!(
         total, 1973,
-        "1973 = 1954 + 19 (SD-32, `decisions.md §27b`: `beginner_box` \
+        "1973 = 1954 + 19 (`decisions.md §27b`: `beginner_box` \
          had no BOOK_INPUT entry at all -- see EXPECTED_PER_BOOK's `BB` entry above). \
-         1954 = 1953 + 1 (SD-32 T9 onboarding card 11 group C, `decisions.md §20` residual: \
+         1954 = 1953 + 1 (the book-onboarding pass, group C, `decisions.md §20` residual: \
          `ag_equipmods.lst` was absent from adventurers_guide's BOOK_INPUTS, so its one real \
          equipment_modifier object was never read; AG 115 -> 116, see EXPECTED_PER_BOOK above). \
-         1953 = 1879 + 74 (SD-32 `decisions.md §24`: a declared-PI or blacklisted-name row is \
+         1953 = 1879 + 74 (`decisions.md §24`: a declared-PI or blacklisted-name row is \
          no longer excluded from this table whole -- it is INCLUDED under a Codex-generated \
          neutral name/key, `name_pi_citation` carrying its real citation forward so `cache_gen::\
          equipment_gap` can still resolve it; 65 declared + 9 blacklist across 10 books: UE +1, \
          ISR +1, ISWG +7, B4 +3, ISG +25, MYTHIC +3, ISC +7, ISI +8, BOTD2 +1, AG +18). \
-         1879 = 1720 + 159 new (SD-32 T9 residual, `decisions.md §20`: ISM's routing fix + \
+         1879 = 1720 + 159 new (the book-onboarding residual, `decisions.md §20`: ISM's routing fix + \
          its recovered ism_equipmods.lst citations raise ISM 6 -> 68 (+62), the new AG book \
-         adds 97, the new UM book adds 0). 1720 = 1671 + 49 (2 books, SD-32 T9 onboarding \
+         adds 97, the new UM book adds 0). 1720 = 1671 + 49 (2 books, the book-onboarding pass \
          card 11: inner_sea_temples 43 + inner_sea_magic 6) = 1190 + 481 new (5 books, \
 ) - 35 declared-PI exclusions - 9 blacklist name/key exclusions \
          (both net of redactions, which keep the record)"

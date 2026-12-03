@@ -99,7 +99,7 @@ fn assert_shape_b_v1_record(path: &Path, record: &Value) {
     assert_eq!(
         population,
         Some("in_scope"),
-        "{}: population must be in_scope -- ARG is one of the 2 SD-27 future-state books whose per-book cycle flips it from future_state (stub) to in_scope (pre-build), per technical-design.md §2",
+        "{}: population must be in_scope -- ARG is one of the 2 future-state books whose per-book cycle flips it from future_state (stub) to in_scope (pre-build), per technical-design.md §2",
         path.display()
     );
 

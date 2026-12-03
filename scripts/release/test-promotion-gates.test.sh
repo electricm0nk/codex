@@ -113,7 +113,7 @@ write_notes() { # <path> <known-issues-body...>
   shift
   {
     cat << 'HEAD'
-# Release Notes: SD-16 Fixture
+# Release Notes: Fixture
 
 ## Summary
 

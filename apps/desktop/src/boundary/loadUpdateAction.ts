@@ -29,7 +29,7 @@ export async function loadUpdateAction(
     return {
       kind: 'check-failed',
       reason:
-        'Desktop runtime boundary is unavailable, so governed SD-12 release truth cannot be proven from this context.',
+        'Desktop runtime boundary is unavailable, so governed release truth cannot be proven from this context.',
       buildLabel: request.buildLabel,
       version: request.buildVersion,
     };
@@ -54,7 +54,7 @@ export async function loadUpdateAction(
   } catch (cause: unknown) {
     return {
       kind: 'check-failed',
-      reason: `${formatError(cause)}`,
+      reason: `Update-action command failed: ${formatError(cause)}`,
       buildLabel: request.buildLabel,
       version: request.buildVersion,
     };

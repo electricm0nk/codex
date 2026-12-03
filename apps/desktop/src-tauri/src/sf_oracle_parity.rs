@@ -524,7 +524,7 @@ pub(crate) mod tests {
     /// the computation (`SF_PARITY_NOT_IN_ORACLE_WRITE=1` rewrites it).
     #[test]
     fn sf_oracle_parity_the_not_in_oracle_list_is_current() {
-        let mut text = String::from("# SD-37 E7.1: engine fields the oracle exports no value for (build \\t field). Written by\n# SF_PARITY_NOT_IN_ORACLE_WRITE=1 cargo test --bin codex-desktop sf_oracle_parity_the_not_in_oracle_list_is_current\n");
+        let mut text = String::from("# Engine fields the oracle exports no value for (build \\t field). Written by\n# SF_PARITY_NOT_IN_ORACLE_WRITE=1 cargo test --bin codex-desktop sf_oracle_parity_the_not_in_oracle_list_is_current\n");
         for c in compare() {
             for f in &c.engine_only {
                 text.push_str(&format!("{}\t{f}\n", c.build));

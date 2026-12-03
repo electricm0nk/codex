@@ -523,7 +523,7 @@ fn druid_level_7_was_later_widened_into_the_supported_tranche() {
             .iter()
             .any(|e| e.id == "class_chassis.druid.base_attack_bonus"),
         "level-7 Druid was later widened into the supported tranche by \
-         tests/sd13_druid_level7_progression.rs — the negative-control coverage for level 8 now \
+         the druid level-7 progression test — the negative-control coverage for level 8 now \
          lives there: {:?}",
         computation.explanations
     );

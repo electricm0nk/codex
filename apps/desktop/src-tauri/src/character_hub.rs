@@ -10228,9 +10228,9 @@ mod tests {
         assert_eq!(
             accepted, 188,
             "the 7 CRB races' alternates: 30+27+23+20+28+27+33 (**Elf 28 -> 27 on 2026-08-12**, \
-             SD-29 `decisions.md` 53: ISR's `Elf ~ Sovyrian-Born` carries `NAMEISPI:YES` and is \
+             `decisions.md` 53: ISR's `Elf ~ Sovyrian-Born` carries `NAMEISPI:YES` and is \
              dropped at ingest, because a name cannot be redacted), i.e. round 2's \
-             24+21+18+16+22+20+27 plus Horror Adventures' 6+7+5+4+6+7+6 (SD-29's race-trait \
+             24+21+18+16+22+20+27 plus Horror Adventures' 6+7+5+4+6+7+6 (the race-trait \
              extend lane, round 3). Round 2's own figure was the previous \
              17+13+12+9+15+13+15 plus Inner Sea Races' 7+8+6+7+7+7+12. Half-Orc's total \
              includes APG's `Half-Orc ~ Plagueborn`, landed by the same lane's round 1 -- \
@@ -16681,12 +16681,12 @@ mod tests {
         );
         assert_eq!(
             priced_non_crb, 258,
-            "RAISED 181 -> 258,, 2026-08-17: 5 further already-compiled books \
+            "RAISED 181 -> 258, 2026-08-17: 5 further already-compiled books \
              extended into the corpus gap lane, re-derived fresh from the built picker, not \
              adjusted by delta. The divergence-set assertion above is unchanged (still exactly \
              the same 3 named CRB/UE rows) -- none of this cycle's own new priced rows introduced \
              a new display-vs-charge divergence.\n\
- RAISED 137 -> 181,, 2026-08-16: `gen_equipment_gap_tables.rs` \
+ RAISED 137 -> 181, 2026-08-16: `gen_equipment_gap_tables.rs` \
              gained `.COPY=` inheritance for `cost_gp` (a `.COPY=` row with no `COST:` of its own \
              now inherits its base record's real one, resolved by the identical `KEY:`-or-bare- \
              name identity a `.COPY=` reference itself resolves against) -- 209 corpus-wide gap \

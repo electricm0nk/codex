@@ -84,8 +84,8 @@ fn human_barbarian_input(level: u8) -> CharacterInput {
         .collect();
 
     CharacterInput {
-        case_id: Some("sd25_barbarian_residue_audit".to_string()),
-        source_package_id: "sd25_barbarian_residue_audit".to_string(),
+        case_id: Some("barbarian_residue_audit".to_string()),
+        source_package_id: "barbarian_residue_audit".to_string(),
         chosen: ChosenCharacterState {
             selected_traits: Vec::new(),
             race_id: "race:human".to_string(),

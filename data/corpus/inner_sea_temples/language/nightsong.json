@@ -25,7 +25,7 @@
   },
   "wiring_class": "display",
   "wiring_class_signals": [
-    "display:sd32_simple_filename_kind_ingest"
+    "display:simple_filename_kind_ingest"
   ],
   "license": "PI-REDACTED",
   "pi_field": "raw_tokens",

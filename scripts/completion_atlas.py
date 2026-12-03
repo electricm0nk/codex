@@ -142,7 +142,7 @@ BUCKET_DEFINITIONS = {
     },
     "V": {
         "meaning": "verified by proxy, never by the oracle",
-        "clears": "the SD-33 oracle harness (scripts/oracle_harness/)",
+        "clears": "the oracle harness (scripts/oracle_harness/)",
         "evidence_source": "src/bin/v06_work_inventory.rs (status in {literal-verified, fixture-verified})",
     },
     "U": {

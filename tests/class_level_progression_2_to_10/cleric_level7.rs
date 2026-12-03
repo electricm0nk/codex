@@ -282,7 +282,7 @@ fn cleric_level_8_was_later_widened_into_the_supported_tranche() {
     assert!(
         has_explanation(&computation, "class_chassis.spell_baseline.cleric"),
         "level-8 Cleric was widened into the supported tranche by a later slice; the \
-         full level-8 coverage now lives in tests/sd13_cleric_level8_progression.rs: {:?}",
+         full level-8 coverage now lives in the cleric level-8 progression test: {:?}",
         computation.explanations
     );
 }

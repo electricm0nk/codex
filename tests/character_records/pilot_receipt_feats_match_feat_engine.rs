@@ -68,8 +68,8 @@ fn empty_corpus(name: &str) -> SourcePackageContent<'static> {
 /// `feat_tables()`, alongside real catalog names like `Dodge`).
 fn fighter_with_real_and_garbage_feats() -> CharacterInput {
     CharacterInput {
-        case_id: Some("sd20_contract_feat_wiring_fighter".to_string()),
-        source_package_id: "sd20_contract_feat_wiring_fighter".to_string(),
+        case_id: Some("contract_feat_wiring_fighter".to_string()),
+        source_package_id: "contract_feat_wiring_fighter".to_string(),
         chosen: ChosenCharacterState {
             selected_traits: Vec::new(),
             race_id: "human".to_string(),
@@ -115,7 +115,7 @@ fn resolve_via_catalog(feat_id: &str) -> Option<FeatCategory> {
 #[test]
 fn pilot_receipt_feats_field_matches_direct_evaluate_and_compute_calls_for_real_feats() {
     let input = fighter_with_real_and_garbage_feats();
-    let corpus = empty_corpus("sd20_contract_feat_wiring_fighter");
+    let corpus = empty_corpus("contract_feat_wiring_fighter");
 
     let corpus_receipt = compute_pilot_with_corpus(&input, &corpus);
     let receipt = to_pilot_receipt(&corpus_receipt, &input, &corpus);
@@ -180,7 +180,7 @@ fn pilot_receipt_feats_field_matches_direct_evaluate_and_compute_calls_for_real_
 #[test]
 fn unrecognized_feat_id_is_honestly_skipped_not_fabricated() {
     let input = fighter_with_real_and_garbage_feats();
-    let corpus = empty_corpus("sd20_contract_feat_wiring_fighter_garbage");
+    let corpus = empty_corpus("contract_feat_wiring_fighter_garbage");
 
     let corpus_receipt = compute_pilot_with_corpus(&input, &corpus);
     let receipt = to_pilot_receipt(&corpus_receipt, &input, &corpus);
@@ -208,7 +208,7 @@ fn feat_wiring_adds_no_new_printed_sheet_cells() {
     // / FeatEffects don't reduce to a single sheet number, so this cycle
     // lands zero new cells -- receipt.feats stays reachable directly.
     let input = fighter_with_real_and_garbage_feats();
-    let corpus = empty_corpus("sd20_contract_feat_wiring_no_cells");
+    let corpus = empty_corpus("contract_feat_wiring_no_cells");
 
     let corpus_receipt = compute_pilot_with_corpus(&input, &corpus);
     let receipt = to_pilot_receipt(&corpus_receipt, &input, &corpus);

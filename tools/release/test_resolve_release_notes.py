@@ -22,7 +22,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[2]
 RESOLVER = REPO_ROOT / "tools" / "release" / "resolve_release_notes.py"
 
-GOOD_NOTES = "# SD-99 Release Notes\n\n## Summary\n\nReal content.\n"
+GOOD_NOTES = "# Release Notes 0.99\n\n## Summary\n\nReal content.\n"
 NOTES_PATH = "notes/example/release-notes.md"
 
 

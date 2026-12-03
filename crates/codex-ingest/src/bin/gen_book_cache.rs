@@ -832,7 +832,7 @@ fn gen_pathfinder_unchained() {
         );
     }
 
-    println!("SD-27 E2.2 pathfinder_unchained cache generation report");
+    println!("pathfinder_unchained cache generation report");
     println!(
         "  feats written: {feat_written} / {}",
         pathfinder_unchained::feat_tables::feat_tables().len()
@@ -1269,7 +1269,7 @@ fn gen_advanced_race_guide() {
     fs::write(&license_path, serde_json::to_string_pretty(&license_json).unwrap() + "\n")
         .unwrap_or_else(|e| panic!("failed to write {license_path:?}: {e}"));
 
-    println!("SD-27 E2.1 advanced_race_guide cache generation report");
+    println!("advanced_race_guide cache generation report");
     println!("  spells written: {spell_written} / {}", advanced_race_guide::spell_list::SPELL_LIST.len());
     if !spell_unattributed.is_empty() {
         println!("  spells UNATTRIBUTED: {spell_unattributed:?}");

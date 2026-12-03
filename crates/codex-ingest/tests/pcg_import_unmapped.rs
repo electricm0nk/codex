@@ -62,7 +62,7 @@ fn location(copy: &CopyKey) -> Location {
 
 #[test]
 fn unmapped_item_is_a_create_item_at_its_location() {
-    let trinket = record("SD42 Unknown Trinket");
+    let trinket = record("Unknown Test Trinket");
     assert_eq!((trinket.weight_lbs, trinket.price_gp, trinket.container_capacity_lbs), (Some(2.0), Some(15.0), None));
     assert!(!trinket.stats.iter().any(|stat| stat.label == "Worn" || stat.label == "Carried"), "no text-only place: {:?}", trinket.stats);
     let copy = the_copy(&format!("custom:{}", trinket.id));
@@ -70,7 +70,7 @@ fn unmapped_item_is_a_create_item_at_its_location() {
     // In no entry of the file's set: outside the set, PCGen's Not Carried (`decisions.md §20`, E1.10).
     assert_eq!(location(&copy), Location::NotCarried);
     assert!(
-        fixture().report.warnings.iter().any(|warning| warning == "SD42 Unknown Trinket: no Codex record for SD42 Unknown Trinket"),
+        fixture().report.warnings.iter().any(|warning| warning == "Unknown Test Trinket: no Codex record for Unknown Test Trinket"),
         "{:?}",
         fixture().report.warnings
     );

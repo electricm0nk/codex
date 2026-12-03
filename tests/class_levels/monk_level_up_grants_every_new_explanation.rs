@@ -271,7 +271,7 @@ fn every_real_monk_explanation_id_survives_the_level_up_filter_except_the_docume
         silently_dropped.is_empty(),
         "monk.rs's explanation-id filter (is_monk_pillar_id) silently drops real, grounded \
          pilot_compute.rs explanation ids from every LevelUpPlan across the full level 1..=12 \
-         sweep -- this is exactly the SD-24 Wizard bug shape (a later-landing real grounding \
+         sweep -- this is exactly the Wizard bug shape (a later-landing real grounding \
          whose prefix was never added to the class module's own filter). Missing ids: \
          {silently_dropped:?}. Full real-id set: {real_ids:?}. Full surfaced-id set: \
          {surfaced_ids:?}"
@@ -372,7 +372,7 @@ fn the_ac_bonus_id_now_legitimately_surfaces_the_level_4_plus_dodge_progression(
     assert!(
         surfaced_ids.contains(AC_BONUS_ID),
         "the AC Bonus id now genuinely changes with level and must surface via the level-up \
-         filter (this is the exact SD-24 Wizard bug shape -- a real, later-landing grounding \
+         filter (this is the exact Wizard bug shape -- a real, later-landing grounding \
          whose value-change the filter must not silently drop): {surfaced_ids:?}"
     );
 

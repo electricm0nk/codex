@@ -128,7 +128,7 @@ pub(super) fn push_generic_pool_group_selection_description_magnitude(
                      through the real PCGen formula interpreter applied DIRECTLY to this member's \
                      own `%N`-substituted description argument text, after \
                      resolving the recorded {choice_set_id} -> {selection_id} selection to its real \
-                     corpus group {group} (SD-32 T12 Epic 8 row 18 cycle 15, decisions.md §17 \
+                     corpus group {group} (decisions.md §17 \
                      generic pool-group-selection description resolver)."
                 ),
             });

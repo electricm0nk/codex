@@ -80,7 +80,7 @@ const PREREQ_OUTPUT_RELATIVE_PATH: &str = "crates/codex-ingest/src/pcgen_import/
 /// The module doc and imports of `PREREQ_OUTPUT_RELATIVE_PATH`, verbatim.
 const PREREQ_FILE_HEADER: &str = "\
 //! The `PRE`-family prerequisite tokens the corpus **feat gap rows** carry,\n\
-//! relocated off the live side — SD-35 `AT-35-E6-003-SWEEP` cycle 3,\n\
+//! relocated off the live side — the ingest-vocabulary sweep (cycle 3),\n\
 //! enforcing `decisions.md` §11. See\n\
 //! [`crate::pcgen_import::feat_prereq_tokens`] for why these moved, how a row\n\
 //! is addressed, and every lookup and gate over them.\n\

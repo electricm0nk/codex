@@ -163,7 +163,7 @@ fn old_save_has_no_ability_selections_and_a_new_one_round_trips() {
 
 fn old_save_loads_unchanged() {
     let root = old_save_root();
-    assert!(!root.join(equipment_sets::EQUIPMENT_SETS_FILE).exists(), "the fixture is a pre-SD-41 root");
+    assert!(!root.join(equipment_sets::EQUIPMENT_SETS_FILE).exists(), "the fixture is a pre-equipment-sets root");
 
     let sheet = character_hub::load_saved_character_at_root(&root).expect("the old save loads");
 

@@ -74,7 +74,7 @@ impl TestCorpus {
             .expect("system clock should be after unix epoch")
             .as_nanos();
         let root = std::env::temp_dir().join(format!(
-            "codex_sd17_c_ir_convert_{}_{}_{}",
+            "codex_ir_convert_{}_{}_{}",
             name,
             std::process::id(),
             nonce
@@ -140,7 +140,7 @@ CLASS:Fighter\tHD:10\tPROFICIENCY:Armor,Weapon
     assert_eq!(record.source_ref.line, entry.header_line_number as u32);
 
     // Source-slice tag from the kind.
-    assert_eq!(record.kind.source_slice(), "SD17-B-1");
+    assert_eq!(record.kind.source_slice(), "lst-class");
 }
 
 #[test]
@@ -166,7 +166,7 @@ CLASS:Cleric\tSPELLSTAT:WIS\tMEMORIZE:YES
         }
         _ => panic!("expected IrContentPayload::SpellcastingClass variant"),
     }
-    assert_eq!(record.kind.source_slice(), "SD17-B-2");
+    assert_eq!(record.kind.source_slice(), "lst-spellcasting-class");
 }
 
 #[test]
@@ -186,7 +186,7 @@ fn v1_round_trip_race_declaration_projection_carries_b3_payload() {
         }
         _ => panic!("expected IrContentPayload::Race variant"),
     }
-    assert_eq!(record.kind.source_slice(), "SD17-B-3");
+    assert_eq!(record.kind.source_slice(), "lst-race-ability");
 }
 
 #[test]
@@ -234,7 +234,7 @@ fn v1_round_trip_spell_record_projection_carries_b4_payload() {
         _ => panic!("expected IrContentPayload::Spell variant"),
     }
     assert_eq!(record.source_ref.line, 7);
-    assert_eq!(record.kind.source_slice(), "SD17-B-4");
+    assert_eq!(record.kind.source_slice(), "lst-spell");
 }
 
 #[test]
@@ -259,7 +259,7 @@ fn v1_round_trip_equipment_record_projection_carries_b5_payload() {
         }
         _ => panic!("expected IrContentPayload::Equipment variant"),
     }
-    assert_eq!(record.kind.source_slice(), "SD17-B-5");
+    assert_eq!(record.kind.source_slice(), "lst-equipment");
 }
 
 #[test]
@@ -289,7 +289,7 @@ TEMPLATE:Lycanthrope
             }
             _ => panic!("record {} expected IrContentPayload::Metadata", i),
         }
-        assert_eq!(record.kind.source_slice(), "SD17-B-6");
+        assert_eq!(record.kind.source_slice(), "lst-metadata");
     }
 }
 
@@ -310,7 +310,7 @@ fn v2_metadata_diagnostic_is_forwarded_as_ir_diagnostic_warning() {
 
     assert_eq!(diagnostics.len(), 1);
     let d = &diagnostics[0];
-    assert_eq!(d.source_kind, "SD17-B-6");
+    assert_eq!(d.source_kind, "lst-metadata");
     assert_eq!(d.code, "IR_FORWARDED_B6");
     assert_eq!(d.severity, IRDiagnosticSeverity::Warning);
     assert_eq!(d.line_number, Some(1));
@@ -342,7 +342,7 @@ fn v2_equipment_diagnostic_on_record_is_forwarded() {
         let (record, diagnostics) = &converted[0];
         assert_eq!(record.kind, SourceContentKind::Equipment);
         for d in diagnostics {
-            assert_eq!(d.source_kind, "SD17-B-5");
+            assert_eq!(d.source_kind, "lst-equipment");
             assert_eq!(d.code, "IR_FORWARDED_B5");
             assert_eq!(d.severity, IRDiagnosticSeverity::Warning);
         }
@@ -389,7 +389,7 @@ fn v2_equipment_record_level_diagnostic_is_forwarded_with_b5_slice_tag() {
     let (_, diagnostics) = &converted[0];
     assert!(!diagnostics.is_empty());
     let d = &diagnostics[0];
-    assert_eq!(d.source_kind, "SD17-B-5");
+    assert_eq!(d.source_kind, "lst-equipment");
     assert_eq!(d.code, "IR_FORWARDED_B5");
     assert_eq!(d.severity, IRDiagnosticSeverity::Warning);
 
@@ -410,7 +410,7 @@ fn v2_class_diagnostics_are_forwarded_with_b1_slice_tag() {
     if !converted.is_empty() {
         let (_, diagnostics) = &converted[0];
         for d in diagnostics {
-            assert_eq!(d.source_kind, "SD17-B-1");
+            assert_eq!(d.source_kind, "lst-class");
             assert_eq!(d.code, "IR_FORWARDED_B1");
         }
     }
@@ -441,7 +441,7 @@ fn v3_malformed_metadata_diagnostic_surfaces_in_ir_pipeline() {
     );
     let d = &malformed_diags[0];
     assert!(d.message.contains("DEITY"));
-    assert_eq!(d.source_kind, "SD17-B-6");
+    assert_eq!(d.source_kind, "lst-metadata");
 
     match malformed_record.payload {
         IrContentPayload::Metadata(p) => assert_eq!(p.name, ""),
@@ -781,7 +781,7 @@ fn ir_diagnostic_converter_error_factory_carries_its_slice_tag() {
         "IR_MALFORMED_C17",
         "manual test message",
     );
-    assert_eq!(d.source_kind, "SD17-C");
+    assert_eq!(d.source_kind, "ir-converter");
     assert_eq!(d.code, "IR_MALFORMED_C17");
     assert_eq!(d.severity, IRDiagnosticSeverity::Error);
     assert_eq!(d.line_number, Some(7));

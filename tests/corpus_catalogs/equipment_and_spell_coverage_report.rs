@@ -126,7 +126,7 @@ fn apg_equipment_gained_weight_field_and_is_fully_record_ingested() {
     assert_eq!(report.has_weight, 319, "319/338 real records carry a WT: token");
     assert_eq!(
         report.has_description, 331,
-        "SD-25 criterion 7.N's web second-source pass (register A16 / Open Blocker #2) \
+        "the web second-source pass (register A16) \
          identity-matched and sourced 331/338 descriptions from legacy.aonprd.com/aonprd.com/ \
          d20pfsrd.com -- if this regresses, the sourced descriptions were lost; if it exceeds \
          331 without a matching receipt update, verify the new value is genuinely sourced, not \
@@ -300,12 +300,12 @@ fn apg_spell_list_is_fully_record_ingested_with_majority_full_text_coverage() {
     );
     assert_eq!(
         apg_report.has_description, 297,
-        "297/297 records have a sourced description (was 285 until SD-27's cross-book \
+        "297/297 records have a sourced description (was 285 until the cross-book \
  `.COPY=` resolution; 281 before the apg-spell-text pass)"
     );
     assert_eq!(
         apg_report.full_text_verified, 296,
-        "296/297 records carry full SRD/PRD text (284 until SD-27's cross-book `.COPY=` \
+        "296/297 records carry full SRD/PRD text (284 until the cross-book `.COPY=` \
  resolution; 261 before the apg-spell-text pass -- if this now \
          regresses, that pass's ingest-bug fixes and web second-source sourcing were lost; \
          if it exceeds 296 without a matching receipt update, verify the new value is \

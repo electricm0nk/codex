@@ -25,7 +25,7 @@ set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
-BUNDLE="${BUNDLE:-SD-27}"
+BUNDLE="${BUNDLE:-$(basename "${BUNDLE_DIR:-unnamed}")}"
 # The ledger lives in a package folder the caller names (BUNDLE_DIR or RECEIPTS_MD); no package path is hardcoded.
 RECEIPTS_MD="${RECEIPTS_MD:-${REPO_ROOT}/${BUNDLE_DIR:?set BUNDLE_DIR (the package folder) or RECEIPTS_MD}/artifacts/receipts.md}"
 INTEGRATION_TARGET="${INTEGRATION_TARGET:-develop}"

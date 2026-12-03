@@ -34,7 +34,7 @@ fn all_six_apg_classes_have_full_chassis_row_coverage() {
         assert_eq!(
             row.chassis_rows_wired, row.chassis_rows_expected,
             "{:?}: chassis rows wired ({}) should equal chassis rows expected ({}) -- \
-             SD-22 Epic 3 already ground the full BAB/save chassis for every APG class",
+             the class chassis work already ground the full BAB/save chassis for every APG class",
             row.class_id, row.chassis_rows_wired, row.chassis_rows_expected
         );
         assert_eq!(

@@ -627,9 +627,9 @@ mod tests {
  31 Iswg, 32 MonsterCodex + 199 Mythic Adventures rows -- \
  excluded 159 VISIBLE:EXPORT display-plumbing twins \
  from the original 358 -- + 7: inner_sea_intrigue 6, \
-             book_of_the_damned_volume_2 1 + SD-32 Gate 0 book-onboarding \
+             book_of_the_damned_volume_2 1 + the Gate 0 book-onboarding \
              precondition's 9 inner_sea_taverns rows, this book's FIRST \
-             compiled rule set of any kind + SD-32 T9 onboarding's (card 11) 109: \
+             compiled rule set of any kind + the book-onboarding pass's 109: \
              inner_sea_combat 23, inner_sea_gods 86, `decisions.md §19` PI sign-off). \
              Each per-source count below is that book's hand-authored figure \
              plus its gap rows; the rows themselves are asserted by key in \

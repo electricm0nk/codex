@@ -333,7 +333,7 @@ fn barbarian_level_4_was_later_widened_into_the_supported_tranche() {
             .iter()
             .any(|e| e.id.starts_with("class_chassis.barbarian.")),
         "level-4 Barbarian was later widened into the supported tranche by \
-         tests/sd13_barbarian_level4_progression.rs and must now gain bounded barbarian chassis \
+         the barbarian level-4 progression test and must now gain bounded barbarian chassis \
          explanations: {:?}",
         computation.explanations
     );

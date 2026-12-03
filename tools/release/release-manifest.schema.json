@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://github.com/electricm0nk/codex/tools/release/release-manifest.schema.json",
   "title": "Codex Release Manifest",
-  "description": "Bound manifest that the publish lane must carry. SD-16 / Tranche 2.x doctrine requires both tranche_id and release_notes_path to be present, structurally valid, and consistent before any tester-channel publication can succeed. The publish workflow must refuse to attach a release whose manifest does not satisfy this schema.",
+  "description": "Bound manifest that the publish lane must carry. The release doctrine requires both tranche_id and release_notes_path to be present, structurally valid, and consistent before any tester-channel publication can succeed. The publish workflow must refuse to attach a release whose manifest does not satisfy this schema.",
   "type": "object",
   "required": ["schema_version", "tranche_id", "release_notes_path", "channel", "platform_artifacts"],
   "additionalProperties": false,

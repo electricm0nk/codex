@@ -150,7 +150,7 @@ fn every_aasimar_alternate_really_replaces_a_standard_trait() {
         alternates.len(),
         17,
         "ARG's nine Aasimar alternates + Inner Sea Races' two (`Aasimar ~ Crusading Magic`, \
-         `Aasimar ~ Lost Promise`) + Core Essentials' six heritages (SD-29 decisions.md §49, \
+         `Aasimar ~ Lost Promise`) + Core Essentials' six heritages (decisions.md §49, \
          round 4). Aasimar's nine racial DEFAULTS above did not move and must not: ISR, HA and \
          CE contribute alternates only, no chassis"
     );
@@ -315,15 +315,15 @@ fn no_offered_alternate_racial_trait_can_ever_be_refused_for_an_inert_flag() {
     }
     assert_eq!(
         checked, 415,
-        "ARG's 153 + Monster Codex's 8 (4 original + SD-32 card-11 T2b's 4 Ratfolk \
+        "ARG's 153 + Monster Codex's 8 (4 original + the race-onboarding lane's 4 Ratfolk \
          alternates, 2026-08-23) + APG's 1 + Inner Sea Races' 76 (67 pre-existing + 9 from \
-         a sibling SD-32 card-11 T2b lane's stale-regen fix, 2026-08-22) + Horror \
+         a sibling lane's stale-regen fix, 2026-08-22) + Horror \
          Adventures' 41 \
-         + Core Essentials' 16 heritages, selectable alternates (SD-29 decisions.md §44, §45, \
-         §47, §49) + SD-31 Epic 1-F2's 48 Bestiary 2 batch (ARG's 42 + Inner Sea Races' 6, \
+         + Core Essentials' 16 heritages, selectable alternates (decisions.md §44, §45, \
+         §47, §49) + the 2026-08-15 race batch's 48 Bestiary 2 batch (ARG's 42 + Inner Sea Races' 6, \
  2026-08-15) + 19 (2026-08-16, ARG's own 6-race chassis batch) + \
- 8 (2026-08-17, ARG's own follow-on 4-race chassis batch) + SD-33 \
-         Epic 6's 45 folded Skinwalker heritage records (2026-08-26: 9 kin selectors + their \
+ 8 (2026-08-17, ARG's own follow-on 4-race chassis batch) + the \
+         45 folded Skinwalker heritage records (2026-08-26: 9 kin selectors + their \
          36 replacement rows, all `TraitRole::Alternate`; none is offered with an inert flag \
          -- `race_resolver.rs`'s `ALTERNATE_TRAIT_REPLACE_FLAGS` `Skinwalker` section names \
          the real flags every one of the 45 sets). The \
@@ -378,7 +378,7 @@ fn the_two_gate_sources_agree_wherever_both_speak() {
     assert_eq!(
         from_row,
         366,
-        "rows whose own !PREFACT declares the gate (166 -> 223: SD-31 Epic 1-F2's 57 new \
+        "rows whose own !PREFACT declares the gate (166 -> 223: the 2026-08-15 race batch's 57 new \
          standard rows, 2026-08-15, all of which declare their own !PREFACT; 223 -> 232: the \
          Skinwalker follow-on batch's 9 standard rows, all of which also declare their own \
  !PREFACT; 232 -> 290: Advanced Race Guide batch of 58 standard \
@@ -390,9 +390,9 @@ fn the_two_gate_sources_agree_wherever_both_speak() {
          `Shards of the Past`, whose own row carries `!PREFACT:1,ABILITIES,Samsaran_\
          ReplaceShardsOfThePast=True` even though its SECOND gate statement in the globalvar \
          file is a `BONUS:ABILITYPOOL` grant rather than an `ABILITY:` one -- see \
-         `ingest_races.rs`'s `globalvar_prevareq_flags`; 346 -> 354: SD-31 wave-24's \
+         `ingest_races.rs`'s `globalvar_prevareq_flags`; 346 -> 354: the Rougarou batch's \
          Rougarou (Bestiary 6, 2026-08-20), 8 standard rows, same shape, all self-gated; \
-         354 -> 366: SD-32 card-11 T2b lane's Dhampir (Bestiary 2, 2026-08-23), 12 standard \
+         354 -> 366: the race-onboarding lane's Dhampir (Bestiary 2, 2026-08-23), 12 standard \
          rows, same shape, all self-gated)"
     );
     assert_eq!(from_globalvar, 9, "Aasimar's nine, whose only declaration is the globalvar file");

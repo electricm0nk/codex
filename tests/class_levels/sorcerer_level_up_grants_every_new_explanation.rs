@@ -87,8 +87,8 @@ const ARCANE_BOND_UNSUPPORTED_DIAGNOSTIC_ID: &str =
 /// bloodline-choice recognition pillars at all.
 fn sorcerer_at_level(level: u8) -> CharacterInput {
     CharacterInput {
-        case_id: Some("sd25_sorcerer_residue_audit".to_string()),
-        source_package_id: "sd25_sorcerer_residue_audit".to_string(),
+        case_id: Some("sorcerer_residue_audit".to_string()),
+        source_package_id: "sorcerer_residue_audit".to_string(),
         chosen: ChosenCharacterState {
             selected_traits: Vec::new(),
             race_id: "race:human".to_string(),
@@ -199,7 +199,7 @@ fn every_changed_sorcerer_explanation_produces_a_grant() {
             assert!(
                 has_matching_grant,
                 "sorcerer level {from_level} -> {to_level}: explanation '{}' changed from {:?} to \
-                 {} but no matching Grant was found in the LevelUpPlan (the exact Wizard SD-24 \
+                 {} but no matching Grant was found in the LevelUpPlan (the exact Wizard \
                  bug shape -- a real grounded fact silently dropped by the explanation-id \
                  filter). Grants present: {:#?}",
                 to_explanation.id, from_value, to_explanation.value, plan.automatic_features

@@ -178,7 +178,7 @@ def hms(seconds):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--since", default="2026-08-27",
-                    help="ignore waves that started before this date (default: cut)")
+                    help="ignore waves that started before this date (default: the package cut date)")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
 

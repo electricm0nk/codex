@@ -91,7 +91,7 @@ fn equipment_weight_and_description_are_populated_to_the_corpus_honest_ceiling()
     assert_eq!(
         report.has_description,
         135 + 245 + 1556 + 85,
-        "description should be at the SD-25 criterion 7.N honest ceiling: 2021/2977 (67.9%)"
+        "description should be at the web second-source honest ceiling: 2021/2977 (67.9%)"
     );
     // has_weight/has_description are real, not fabricated: neither can
     // exceed total_records, and equipmods contributes ~0 weight (modifiers

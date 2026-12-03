@@ -394,7 +394,7 @@ fn hand_build_malformed_races_and_abilities_produces_a_malformed_diagnostic() {
         RACES:    \n\
         ABILITY:|\n";
 
-    let result = parse_lst_entry("malformed_sd17_b3.lst", input);
+    let result = parse_lst_entry("malformed_race_ability.lst", input);
 
     assert!(result.race_pointers.is_empty());
     assert!(result.ability_declarations.is_empty());
@@ -404,8 +404,8 @@ fn hand_build_malformed_races_and_abilities_produces_a_malformed_diagnostic() {
     // diagnostic carries the SD-17-B-3 tag.
     for diag in &result.diagnostics {
         assert!(
-            diag.message.contains("SD17-B-3") || diag.kind_is_malformed_race_or_ability(),
-            "diagnostic must classify as got {:?}",
+            diag.message.contains("lst-race-ability") || diag.kind_is_malformed_race_or_ability(),
+            "diagnostic must classify as a race/ability diagnostic, got {:?}",
             diag
         );
         assert!(diag.line_number >= 1);

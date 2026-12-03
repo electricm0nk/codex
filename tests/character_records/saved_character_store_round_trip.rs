@@ -64,7 +64,7 @@ fn pilot_envelope() -> SavedCharacterEnvelope {
 #[test]
 fn round_trip_save_and_load_preserves_envelope_and_character_input() {
     let envelope = pilot_envelope();
-    let root = fresh_temp_dir("sd14-round-trip");
+    let root = fresh_temp_dir("store-round-trip");
 
     SavedCharacterStore::save(&envelope, &root).expect("save should succeed");
 
@@ -154,7 +154,7 @@ fn fixture_round_trip_matches_constructed_pilot_envelope() {
 
 #[test]
 fn missing_envelope_file_fails_honestly() {
-    let root = fresh_temp_dir("sd14-missing-envelope");
+    let root = fresh_temp_dir("store-missing-envelope");
     fs::write(
         root.join("authoritative_character_input.txt"),
         include_str!(
@@ -175,7 +175,7 @@ fn missing_envelope_file_fails_honestly() {
 
 #[test]
 fn missing_character_input_file_fails_honestly() {
-    let root = fresh_temp_dir("sd14-missing-character-input");
+    let root = fresh_temp_dir("store-missing-character-input");
     fs::write(
         root.join("envelope.txt"),
         include_str!("../fixtures/saved_characters/pf1_human_fighter_level1_saved_character/envelope.txt"),
@@ -194,16 +194,16 @@ fn missing_character_input_file_fails_honestly() {
 
 #[test]
 fn envelope_missing_character_id_fails_honestly() {
-    let root = fresh_temp_dir("sd14-missing-character-id");
+    let root = fresh_temp_dir("store-missing-character-id");
     fs::write(
         root.join("envelope.txt"),
-        "revision_id = sd14.test.rev.1\n\
+        "revision_id = store.test.rev.1\n\
          revision_kind = authoritative\n\
          saved_at = 2026-06-30T00:00:00Z\n\
          schema_version = 1\n\
          app_or_runtime_version = codex-dev\n\
          content_or_rules_provenance = pf1.core_rulebook\n\
-         latest_authoritative_revision_ref = sd14.test.rev.1\n\
+         latest_authoritative_revision_ref = store.test.rev.1\n\
          display_label = Test Character\n",
     )
     .expect("should be able to write envelope file");
@@ -227,16 +227,16 @@ fn envelope_missing_character_id_fails_honestly() {
 
 #[test]
 fn envelope_missing_revision_id_fails_honestly() {
-    let root = fresh_temp_dir("sd14-missing-revision-id");
+    let root = fresh_temp_dir("store-missing-revision-id");
     fs::write(
         root.join("envelope.txt"),
-        "character_id = sd14.test\n\
+        "character_id = store.test\n\
          revision_kind = authoritative\n\
          saved_at = 2026-06-30T00:00:00Z\n\
          schema_version = 1\n\
          app_or_runtime_version = codex-dev\n\
          content_or_rules_provenance = pf1.core_rulebook\n\
-         latest_authoritative_revision_ref = sd14.test.rev.1\n\
+         latest_authoritative_revision_ref = store.test.rev.1\n\
          display_label = Test Character\n",
     )
     .expect("should be able to write envelope file");
@@ -267,7 +267,7 @@ fn save_rejects_selected_choice_that_cannot_round_trip() {
     // rendered as `rule_choice={choice_set_id}|{selection_id}`. A choice that neither
     // line can carry would save fine and then reload as a *different* choice (or fail
     // to load at all). Save must refuse it.
-    let root = fresh_temp_dir("sd14-choice-grammar");
+    let root = fresh_temp_dir("store-choice-grammar");
 
     // A three-segment choice set once lost a segment on reload
     // (("choice:fighter:bonus_feat", "feat:dodge") came back as
@@ -288,7 +288,7 @@ fn save_rejects_selected_choice_that_cannot_round_trip() {
         "the three-segment choice must reload unchanged, never as a different choice"
     );
     std::fs::remove_dir_all(&root).ok();
-    let root = fresh_temp_dir("sd14-choice-grammar");
+    let root = fresh_temp_dir("store-choice-grammar");
 
     // An id carrying the rule_choice= separator cannot round-trip: refused.
     let mut envelope = pilot_envelope();
@@ -330,7 +330,7 @@ fn save_rejects_selected_choice_that_cannot_round_trip() {
 fn save_and_load_preserves_game_system_field() {
     let mut envelope = pilot_envelope();
     envelope.game_system = "pf1".to_owned();
-    let root = fresh_temp_dir("sd14-game-system-round-trip");
+    let root = fresh_temp_dir("store-game-system-round-trip");
 
     SavedCharacterStore::save(&envelope, &root).expect("save should succeed");
     let reloaded = SavedCharacterStore::load(&root).expect("load should succeed");
@@ -355,7 +355,7 @@ fn legacy_schema_version_1_fixture_without_game_system_defaults_to_pf1() {
 
 #[test]
 fn save_rejects_newline_in_game_system() {
-    let root = fresh_temp_dir("sd14-game-system-newline");
+    let root = fresh_temp_dir("store-game-system-newline");
 
     let mut envelope = pilot_envelope();
     envelope.game_system = "pf1\nrace_id=race:orc".to_owned();
@@ -380,7 +380,7 @@ fn save_rejects_newlines_in_character_input_payload_strings() {
     // envelope.txt metadata is already newline-checked; the character-input payload
     // must be too, otherwise one field value can inject arbitrary key=value lines
     // (e.g. a feat id that overrides race_id on reload).
-    let root = fresh_temp_dir("sd14-newline-injection");
+    let root = fresh_temp_dir("store-newline-injection");
 
     let mut envelope = pilot_envelope();
     envelope
@@ -429,7 +429,7 @@ fn round_trip_save_and_load_preserves_spells_selected() {
             acquisition_mode: AcquisitionMode::Prepared,
         },
     ];
-    let root = fresh_temp_dir("sd19-spells-selected-round-trip");
+    let root = fresh_temp_dir("spells-selected-round-trip");
 
     SavedCharacterStore::save(&envelope, &root).expect("save should succeed");
     let reloaded = SavedCharacterStore::load(&root).expect("load should succeed");

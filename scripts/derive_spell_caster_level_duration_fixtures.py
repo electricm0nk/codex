@@ -149,12 +149,12 @@ def main() -> int:
         help=(
             "merge the derived entries into tests/fixtures/rules_core/"
             "derived-evaluator-fixtures.json's `spell_entries` in place, "
-            "instead of printing them for a caller to paste. Added SD-31 "
+            "instead of printing them for a caller to paste. Added "
             "wave 20, mirroring the sibling RANGE generator's own `--write` "
             "(`derive_spell_range_fixtures.py`) -- this family previously had "
             "no guarded merge path of its own, only stdout for a caller to "
             "hand-paste, which is how a generated fixture stops being "
-            "re-derivable (SD-30 loop-instruction.md, \"generated, never "
+            "re-derivable (loop instruction, \"generated, never "
             "hand-maintained\")."
         ),
     )

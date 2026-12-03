@@ -117,8 +117,8 @@ fn wizard_with_shield_prepared() -> (CharacterInput, SourcePackageContent<'stati
 /// A level-1 Fighter with no spells at all.
 fn fighter_with_no_spells() -> CharacterInput {
     CharacterInput {
-        case_id: Some("sd20_contract_spellbook_wiring_fighter".to_string()),
-        source_package_id: "sd20_contract_spellbook_wiring_fighter".to_string(),
+        case_id: Some("contract_spellbook_wiring_fighter".to_string()),
+        source_package_id: "contract_spellbook_wiring_fighter".to_string(),
         chosen: ChosenCharacterState {
             selected_traits: Vec::new(),
             race_id: "human".to_string(),
@@ -193,7 +193,7 @@ fn spell_save_dc_cell_exists_and_sources_from_spellbook_spell_save_dc() {
 #[test]
 fn fighter_with_no_spells_produces_an_honestly_empty_spellbook_and_zero_spellbook_cells() {
     let input = fighter_with_no_spells();
-    let corpus = empty_corpus("sd20_contract_spellbook_wiring_fighter");
+    let corpus = empty_corpus("contract_spellbook_wiring_fighter");
 
     let corpus_receipt = compute_pilot_with_corpus(&input, &corpus);
     let receipt = to_pilot_receipt(&corpus_receipt, &input, &corpus);
