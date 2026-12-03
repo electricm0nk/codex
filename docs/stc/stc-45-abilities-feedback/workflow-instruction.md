@@ -55,9 +55,10 @@ status: planning — §1's commands are run by C0 and their output is pasted in 
 
 - **Dispatch:** the in-harness `Workflow` tool, from a live session. `kanban.md` is the source of truth for lane,
   dependency, tier, cargo and gate token.
-- **Tiering** (`~/.claude/CLAUDE.md`): **Opus 5.5 (`opus`)** for implementation, judgment and every merge check;
+- **Tiering** (`decisions.md §11c`): **Fable (`fable`)** for the lead's session, every merge check, E7.1 and the
+  seven cards where a quiet mistake costs most; **Opus 5.5 (`opus`)** for the other implementation cards;
   **Sonnet 5.5 (`sonnet`)** for the well-specified mechanical cards the Tier column names; no Haiku card in this
-  bundle (every card may wait on a build). The model is **never omitted** (§2.4 check). Every `*.MC` is `opus`.
+  bundle (every card may wait on a build). The model is **never omitted** (§2.4 check). Every `*.MC` is `fable`.
 - **Concurrency:** eight lanes (`main`, `tests`, `engine`, `gear`, `import`, `editor`, `systems`, `spells`), each serial
   inside, each in its own worktree with its own `CARGO_TARGET_DIR`. Script-held controls, not warnings:
   - **cargo semaphore = 3.** A card with Cargo `1` takes one slot. A card with Cargo `all` takes all three.
@@ -386,7 +387,7 @@ C0 runs the gate and pastes the full output in its receipt.
 
 | Rule | Statement | Checked by |
 |---|---|---|
-| Merge checks stay on Opus | every `*.MC` row's Tier is `opus` | `awk -F'\|' '$2 ~ /MC/ && $4 !~ /opus/' kanban.md` prints nothing |
+| Merge checks are on the top tier | every `*.MC` row's Tier is `fable` | `awk -F'\|' '$2 ~ /MC/ && $4 !~ /fable/' kanban.md` prints nothing |
 | The script reads the board | dispatch only when every `Depends on` is `complete` | the prefix; the script's dependency promises |
 | Never resume a parallel script | new run with `START=<card>` | `progress.md ## Run handle` |
 | Zero tests is a fail | receipts quote the `N passed` line | MC review |

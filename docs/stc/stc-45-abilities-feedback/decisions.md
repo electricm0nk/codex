@@ -194,6 +194,14 @@ Cards: E2.6 (the cap and the add), E8.1 – E8.6.
   with their own tests first and meet the comparison later, in E4.13.
 - The 7-day rule and the 1.5 rule stay.
 
+## §11c — Fable for the lead, the merge checks and the hard cards (OPERATOR, 2026-12-03: "let's go with 2")
+
+For this package only. The lead's session runs on Fable. The Tier column says `fable` for 16 cards
+(`awk -F'|' '$4 ~ /fable/' kanban.md | awk 'END{print NR}'`): the eight merge checks, E7.1, and E1.2, E1.7,
+E2.1, E2.8, E4.4, E4.10, E6.2. Every other dispatched card is `opus` or `sonnet`. The reason: the weekly quota
+is use-it-or-lose-it before 2026-12-09, and these are the cards where a quiet mistake costs most. When a usage
+limit stops a run, the lead starts a new run from the board; it never resumes a run that had parallel lanes.
+
 ## §12 — Defaults, each with what settles it
 
 | ID | Default | The alternative not taken | Settled by |

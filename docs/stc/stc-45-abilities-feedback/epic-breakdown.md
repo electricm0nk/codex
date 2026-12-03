@@ -150,7 +150,7 @@ PCGen export, one import comparison, one book, one full suite), and the projecte
 7 days stops the launch of that run (`workflow-instruction.md §12.2`).
 **Acceptance:** every figure in the plan has its command; the four projections are present.
 
-### E0.MC — merge check for Epic 0 (opus; cargo all)
+### E0.MC — merge check for Epic 0 (fable; cargo all)
 `workflow-instruction.md §10`. Re-run each census `--check`. DoD row 15: the seven process changes each exist with a test or a schema field.
 **Acceptance:** G-E0 in `acceptance-and-verification.md`.
 
@@ -166,7 +166,7 @@ sheet shows (AC with its parts, saves, skills, spells per day, DCs, speed, carri
 one attack value per iterative attack; `file <character>.pdf` says PDF for each. The receipt lists every value
 the printed sheet shows that PCGen cannot export, by name.
 
-### E1.2 — the comparison compares every value and only goes down (opus; cargo 1)
+### E1.2 — the comparison compares every value and only goes down (fable; cargo 1)
 `crates/codex-ingest/tests/pcg_import_parity.rs` and `apps/desktop/src-tauri/src/pcg_import_parity_desktop.rs`:
 compare every exported value (today: first attack number only, `number()` `:77-89`; a weapon Codex lacks is
 dropped, desktop `:184`). A value Codex does not have is a difference, not a skip. The ledger keeps one allowed
@@ -210,7 +210,7 @@ No sample file, name or content enters the repo or a receipt; receipts carry cou
 **Acceptance:** with `CODEX_SAMPLE_DIR=$HOME/workspace/outbox/codex/samples` the test prints 38 file results;
 without it the output holds `skipped: CODEX_SAMPLE_DIR is not set`.
 
-### E1.7 — the baseline difference table (opus; cargo 1)
+### E1.7 — the baseline difference table (fable; cargo 1)
 Run E1.2's comparison over every committed character and write
 `artifacts/epic_1/difference-table.tsv`: character, value, PCGen, Codex, mechanism (one short name per cause).
 Group by mechanism with counts. Each mechanism with no card becomes a card under E4.13 (added to the board in
@@ -219,13 +219,13 @@ questions`; until a reply, the row counts as a difference.
 **Acceptance:** the table's row count equals the comparison's printed difference count; every row has a
 mechanism; every mechanism names a card id that is a row of `kanban.md`.
 
-### E1.MC — merge check for Epic 1; closes Run A (opus; cargo all)
+### E1.MC — merge check for Epic 1; closes Run A (fable; cargo all)
 `workflow-instruction.md §10`, and the Run A report with the re-measured projections of runs B and C.
 **Acceptance:** G-E1.
 
 ## Epic 2 — counts, adds and picks
 
-### E2.1 — a redacted identifier keeps a neutral name (opus; cargo 1)
+### E2.1 — a redacted identifier keeps a neutral name (fable; cargo 1)
 Today the whole token value becomes `[redacted PI]` (`enrich_class_raw_tokens.rs:86-96` `screen_field_value`;
 `cache_gen/enrich_raw_tokens_shared.rs:129`; `cache_gen/class_feature.rs:1138`, `:1180`;
 `pcgen_import/member_typing.rs:224`). Change the redaction so that only the Product Identity word is replaced by
@@ -286,7 +286,7 @@ score).
 **Acceptance:** `print_pf_blocks` test: a grant with the note "GM granted after the big fight" prints that text
 on the math sheet row of the number it changed, for all six targets.
 
-### E2.8 — remove the two count switches; old files load (opus; cargo 1; hub; sheet)
+### E2.8 — remove the two count switches; old files load (fable; cargo 1; hub; sheet)
 Remove `IgnoreFeatBudget` and `IgnoreAbilityBudget` from every file in `technical-design.md §2.3`'s list (enum
 `character_ledger.rs:114`, `:118`; fields `character_custom.rs:137`, `:146`; refusals `character_hub.rs:5357-5362`,
 `abilities.rs:295-300`, `:339`, `:360`; print `blocks/mod.rs:104`, `:108`, `extras.rs:46`, `:50`; the TS files).
@@ -311,7 +311,7 @@ the same key). Show one row with "x2" and an add and a remove; the printed sheet
 (`print/blocks/abilities.rs:31-45`) prints the count.
 **Acceptance:** the model test and the print test show `x2`; a UI smoke row takes a pick twice and reads `x2`.
 
-### E2.MC — merge check for Epic 2 (opus; cargo all)
+### E2.MC — merge check for Epic 2 (fable; cargo all)
 **Acceptance:** G-E2; DoD rows 1 to 4.
 
 ## Epic 3 — gear and weapons
@@ -370,7 +370,7 @@ band table and the firearm lines.
 **Acceptance:** `print_pf_blocks` test; the lead reads the printed PDF of Aonghus's shape (the committed
 Swashbuckler/Gunslinger build) and quotes the weapon block.
 
-### E3.MC — merge check for Epic 3 (opus; cargo all)
+### E3.MC — merge check for Epic 3 (fable; cargo all)
 **Acceptance:** G-E3; DoD rows 5 and 6.
 
 ## Epic 4 — the import
@@ -394,7 +394,7 @@ diagnostics that the corpus path supersedes not reach the user at all.
 **Acceptance:** an import with worn magic items and one other refusal lists the other refusal and no
 "this path holds no numbers" line.
 
-### E4.4 — the import leaves out what the engine refuses, and lists it (opus; cargo 1; hub)
+### E4.4 — the import leaves out what the engine refuses, and lists it (fable; cargo 1; hub)
 D-1. `import_pcg_json` (`character_hub.rs:8819-8851`) removes the character folder unless the result is `Saved`
 (`:8847`). New: when `resolve_unified_pilot_snapshot` returns claim-blocking diagnostics, the import removes the
 named element (a spell, an item, a feat, a class feature pick) from the request, records it, and tries again,
@@ -440,7 +440,7 @@ made, keeps its armour bonus, check penalty, weight, damage and slot as custom b
 (`character_custom.rs:581-597`), and is listed under "Import Errors" as "not in our books: kept as your own item".
 **Acceptance:** an invented armour with +3 armour bonus imports and the Defense tab's "AC by source" has its row.
 
-### E4.10 — the path for a new Pathfinder book (opus; cargo 1)
+### E4.10 — the path for a new Pathfinder book (fable; cargo 1)
 The pipeline cannot take a book today (`decisions.md §14`). Build the smallest path: an inventory producer for
 books outside the frozen `docs/work-inventory.json` (the Starfinder producer is the model); the closure reads
 book folders from one table, not `EXTRA_BOOK_DIRS` plus hand lists; a Player Companion row in
@@ -471,7 +471,7 @@ Known mechanisms at authoring: the armour bonus of an unresolved item (E4.9, E4.
 ability (E3.4), critical range (E3.5), iterative attacks (E3.3), firearm attack (E3.6).
 **Acceptance:** `cat tests/fixtures/pcg_characters/difference-count.txt` → `0`; the two comparison tests pass.
 
-### E4.MC — merge check for Epic 4 (opus; cargo all)
+### E4.MC — merge check for Epic 4 (fable; cargo all)
 **Acceptance:** G-E4; DoD rows 7 to 12.
 
 ## Epic 5 — one editor
@@ -514,7 +514,7 @@ Never pass user text to Typst as code.
 **Acceptance:** a print test: `**bold**` prints bold with no asterisks; a line `#import "x"` prints as those
 characters; the "Import Errors" section prints as a list.
 
-### E5.MC — merge check for Epic 5 (opus; cargo all)
+### E5.MC — merge check for Epic 5 (fable; cargo all)
 **Acceptance:** G-E5; DoD row 13.
 
 ## Epic 6 — Starfinder and Cyberpunk RED
@@ -526,7 +526,7 @@ can the player pick it on the sheet, change it, and is its gate and count enforc
 `:465`, `:533-536`). Output: `artifacts/epic_6/sf-choice-census.tsv`.
 **Acceptance:** the test prints a count per verdict; each gap names a card of E6.2 to E6.5 or a discovered one.
 
-### E6.2 — the ability code takes a game system (opus; cargo 1)
+### E6.2 — the ability code takes a game system (fable; cargo 1)
 `abilities.rs` is Pathfinder-only (`package()` `:162-163`, helpers `:59-129`) and `ability_budget` builds on
 `compute_pilot_base_chassis`. Give it a game-system parameter and the Starfinder base and facts. No Pathfinder
 number moves.
@@ -567,7 +567,7 @@ direction.
 **Acceptance:** a deck built on `CyberpunkDeckScreen.tsx` is on the saved character after a reload; housing can
 be set and the sheet reads it.
 
-### E6.MC — merge check for Epic 6 (opus; cargo all)
+### E6.MC — merge check for Epic 6 (fable; cargo all)
 **Acceptance:** G-E6; DoD row 14.
 
 ## Epic 8 — spells
@@ -623,12 +623,12 @@ rule and one tick box per daily use. Print the rule; the page does not track use
 **Acceptance:** `print_pf_blocks` tests for a wizard, a sorcerer and a character with an item spell; the lead
 reads the three printed pages and quotes the level-1 line of each.
 
-### E8.MC — merge check for Epic 8 (opus; cargo all)
+### E8.MC — merge check for Epic 8 (fable; cargo all)
 **Acceptance:** G-E8; DoD rows 17 and 18.
 
 ## Epic 7 — closure
 
-### E7.1 — final acceptance, retrospective, sweep (opus; cargo all; gate)
+### E7.1 — final acceptance, retrospective, sweep (fable; cargo all; gate)
 `workflow-instruction.md §11` steps 1 to 3.
 **Acceptance:** G-CL.
 
