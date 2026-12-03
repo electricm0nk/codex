@@ -87,10 +87,10 @@ surface	tab		no screen for the day's spells	apps/desktop/src/characterHub/Charac
 surface	per_day		spells per day for each level	apps/desktop/src/characterHub/spellsPerDayModel.ts: present /_per_day/ -> found	n/a	shows	-	-
 surface	print_spells		spells per day for each level	apps/desktop/src-tauri/src/print/blocks/spells.rs: present /fn per_day_id/ -> found	n/a	shows	-	-
 surface	print_spells		tick boxes: one per spell per day at each level	apps/desktop/src-tauri/resources/print/looks/spells.typ: present /#let used-box/ -> found	n/a	shows	-	-
-surface	add_window_create		the add window filters by spell level	apps/desktop/src/characterHub/spellDialogModel.ts: present /[Ll]evelFilter|filterBy[Ll]evel/ -> not found	n/a	does not show	grouped by class and level; no filter	E8.2
-surface	add_window_sheet		the add window filters by spell level	apps/desktop/src/characterHub/itemPickerFilter.ts: present /[Ll]evelFilter|filterBy[Ll]evel/ -> not found	n/a	does not show	free-text search over name and detail only	E8.2
-surface	add_window_create		the add window filters by school	apps/desktop/src/characterHub/spellDialogModel.ts: present /[Ss]choolFilter|filterBy[Ss]chool/ -> not found	n/a	does not show	no school on an item	E8.2
-surface	add_window_sheet		the add window filters by school	apps/desktop/src/characterHub/itemPickerFilter.ts: present /[Ss]choolFilter|filterBy[Ss]chool/ -> not found	n/a	does not show	school only in the detail text a search can match	E8.2
+surface	add_window_create		the add window filters by spell level	apps/desktop/src/characterHub/spellDialogModel.ts: present /facets: spellFacets\(quota\.spellLevel/ -> found	n/a	shows	-	-
+surface	add_window_sheet		the add window filters by spell level	apps/desktop/src/characterHub/spellsTabModel.ts: present /facets: spellFacets\(classLevel/ -> found	n/a	shows	-	-
+surface	add_window_create		the add window filters by school	apps/desktop/src/characterHub/spellDialogModel.ts: present /spellFacets\(quota\.spellLevel, byKey\.get\(listed\.key\)\?\.school/ -> found	n/a	shows	-	-
+surface	add_window_sheet		the add window filters by school	apps/desktop/src/characterHub/spellsTabModel.ts: present /spellFacets\(classLevel, entry\.school\)/ -> found	n/a	shows	-	-
 surface	add_window_create		the add window filters by domain	apps/desktop/src/characterHub/spellDialogModel.ts: present /[Dd]omain/ -> not found	n/a	does not show	no domain	E8.2
 surface	add_window_sheet		the add window filters by domain	apps/desktop/src/characterHub/itemPickerFilter.ts: present /[Dd]omain/ -> not found	n/a	does not show	no domain	E8.2
 surface	tab		the Spells tab has one section per spell level	apps/desktop/src/characterHub/spellsTabModel.ts: present /bySpellLevel|spellLevelSections|sectionsByLevel/ -> not found	n/a	does not show	one flat list in saved order	E8.3
