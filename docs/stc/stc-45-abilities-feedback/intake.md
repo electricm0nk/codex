@@ -243,3 +243,40 @@ Acceptance (from SD-43): the census prints no `unreachable` row that this card o
 - **Acceptance:** the PCGen file is built and kept; the import brings him in with an empty "Import Errors" section, or with errors that each have a card; he is in the starter characters and "Restore starter characters" restores him; his printed sheet agrees with PCGen's export, except for the listed custom entries.
 - **The drow race is required**, the operator, 2026-12-03: *"yes, we better have the drow race because one of my testers is playing a drow."* The app holds it: `ls data/sheet_rules/*/race | grep -i drow` prints `drow.json` and `drow_noble.json` (Advanced Race Guide), and `apps/desktop/src/characterHub/raceRoster.ts` names drow in its roster. Not confirmed: that a drow character creates, imports and prints with every racial trait correct (darkvision, light blindness, spell resistance, spell-like abilities, weapon familiarity). **Candidate card:** a drow character is one of the test set of 5e and its sheet is compared with PCGen's export, because a tester plays one.
 - **Also to settle in scoping:** which printing the build follows (he is a D&D character; the Pathfinder build is our conversion).
+
+## 6. An imported character is wrong on the sheet (Aonghus, Swashbuckler 10 / Gunslinger 1)
+
+- **Raised:** 2026-12-03 by the operator, after an import of `~/workspace/outbox/codex/samples/Aonghus Macleod.pcg`: *"potions cmae in as postion, you need to look into the description/fine print to see that is' cure serious wounds, light wounds, etc. Spidersilk body suit doesn't show up on the defense screen. Damage in weapons is not calculated correctly, for instance - slashing grace feat lets you use dexterity bonus instead of strength - it should be a +8. The to-hit isn't listed. There are 3 attacks at Aonghus's level, each attack has a different to-hit. The Crit range on mourn is incorrect. The Darkwood Buckler came through as a Light Wooden Shield on the weapons tab. I'm not sure what the pcgen file looks like on the inside, but if necessary - build a pdf that shows all the completed values and compare the finished result on the pdf versus the resultant import. Do this with all the test characters that we generate."*
+- **The import worked and the sheet is wrong.** This is a different defect from item 5 (the import refused): nothing told the operator; they found each one by eye.
+
+### 6a. The seven defects the operator named
+
+PCGen's own values for this character are in `~/workspace/outbox/codex/samples/parity/Aonghus Macleod.txt` (PCGen's export, made by `scripts/oracle_harness/pcg_import_parity/run.sh --operator`).
+
+| # | What the operator saw | What PCGen says | Lead's first reading of the cause (read, not run) |
+|---|---|---|---|
+| 1 | A potion's name is only "Potion"; the spell is in the fine print | `pcg.gear.18=Potion of Cure Moderate Wounds` qty 2, `pcg.gear.19=Potion of Cure Light Wounds` qty 4 | the import keeps the base item's name and drops the name PCGen gives the made item |
+| 2 | The Spidersilk Bodysuit is not on the defense screen | `AC.ARMOR=3`, `AC.TOTAL=24` | the worn armor's bonus does not reach Armor Class |
+| 3 | Mourn's damage bonus is wrong; Slashing Grace gives Dexterity to damage; it should be +8 | `WEAPON.0.DAMAGE=2d4+8` | the feat's "Dexterity instead of Strength" is not applied to the damage of the chosen weapon |
+| 4 | No to-hit is listed | `WEAPON.0.TOTALHIT=+20/+15/+10` | the weapons tab prints no attack bonus for the weapon |
+| 5 | Three attacks, each with its own to-hit, are not shown | the same line: `+20/+15/+10` | the iterative attacks of a high base attack bonus are not printed |
+| 6 | Mourn's critical range is wrong | `WEAPON.0.CRIT=17-20`, `WEAPON.0.MULT=2` | a wider range (keen, or Improved Critical) is not applied to the weapon's base range |
+| 7 | The Darkwood Buckler is "Light Wooden Shield" on the weapons tab | `WEAPON.1.NAME=*Darkwood Buckler` | the import maps the item to a table row of another shield and takes that row's name |
+
+Not confirmed: each cause. Each card starts with a failing test on this file.
+
+### 6b. A comparison already exists, and it let all seven through
+
+- **The instrument:** SD-42 E1.7 built it. `scripts/oracle_harness/pcg_import_parity/run.sh` has PCGen export a file's finished values; `crates/codex-ingest/tests/pcg_import_parity.rs` compares them with the import. For Aonghus the result is `~/workspace/outbox/codex/samples/parity/explained_desktop.tsv`.
+- **What it holds for Aonghus:** 28 rows of difference (`awk -F'\t' 'NR>1{c[$5]++} END{for(k in c) print c[k], k}' explained_desktop.tsv` prints `20 fixable` and `8 codex-rule`). Its first row is defect 2: `ac  24  19  fixable`.
+- **Two faults of the instrument, which are this item's real subject:**
+  1. **A known difference is written down and the gate stays green.** 20 rows say "fixable" and were not fixed. A list of explained differences is a warning, not a control (AGENTS.md rule 8).
+  2. **It is too narrow.** `grep -i "mourn\|buckler\|crit\|damage" explained_desktop.tsv` prints nothing: it does not compare a weapon's damage, its critical range, its iterative attacks, or an item's name. So defects 1 and 3 to 7 were never looked at (AGENTS.md rule 7).
+
+### 6c. Requirement: compare every finished value, for every test character
+
+- **Every test character** (the set of 5e, Drizzt of 5f, and the local samples: Olaf, Aonghus, the fetched files) has its imported sheet compared with PCGen's finished values.
+- **Every value the sheet prints is compared:** each ability score and modifier, hit points, each Armor Class figure and its parts, saves, base attack bonus, CMB and CMD, initiative, speed, each skill total, and for each weapon its name, each attack's to-hit, its damage, its critical range and multiplier; each item's name, quantity and place; each spell known and prepared, per day counts and DCs; each feat and class feature by name.
+- **A difference fails the test.** There is no "explained" file that passes. A real rule difference between Codex and PCGen is allowed only as a named entry that the operator rules on, with the rule quoted; the lead's default for the 8 `codex-rule` rows is that each is put to the operator once.
+- **The form of PCGen's values.** The operator: "if necessary - build a pdf". Lead default: PCGen's value export (the text the harness already makes) is what the test reads, because a machine can compare it exactly; PCGen's PDF sheet of each character is also made and kept next to it, for a person to read beside our printed sheet.
+- **Candidate cards:** the seven of 6a; the 20 `fixable` rows of the existing file (those not among the seven); the wider comparison; the fail-on-difference gate.
