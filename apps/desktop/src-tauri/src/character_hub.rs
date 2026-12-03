@@ -23259,6 +23259,32 @@ mod tests {
         std::fs::remove_dir_all(&root).ok();
     }
 
+    /// STC-45 `decisions.md §6`, D-14: two identical Sacks, one filled and then emptied, are one
+    /// row of 2 again; a renamed Sack and a Not Carried Sack each stay their own row.
+    #[test]
+    fn emptied_container_joins_its_stack() {
+        let sack = ("Sack", ActiveState::SelectedInactive);
+        let root = sets_root("emptied-container-joins-stack", &[sack, sack, sack, sack, ("Bedroll", ActiveState::SelectedInactive)]);
+        let rows = |root: &Path| -> Vec<(String, Location, u32)> {
+            stacks_of(root, "Sack").into_iter().map(|row| (row.name, row.location, row.quantity)).collect()
+        };
+        rename_equipment_copy_at_root(&root, &sets_key("Sack", 2), "Kept Sack").unwrap();
+        // One piece only: a move of a whole stack takes every copy in it.
+        move_saved(&root, &sets_key("Sack", 3), Location::NotCarried, Some(1));
+        let plain_carried = list_held_equipment_at_root(&root).unwrap().into_iter().filter(|row| row.item_id == "Sack" && row.name == "Sack" && row.location == Location::Carried).map(|row| row.copies[0].clone()).collect::<Vec<_>>();
+        assert_eq!(plain_carried.len(), 2, "two identical Carried Sacks: {plain_carried:?}");
+        let bedroll = sets_key("Bedroll", 0);
+        move_saved(&root, &bedroll, Location::Inside { container: plain_carried[1].clone() }, None);
+        let carried_sacks = |root: &Path| rows(root).into_iter().filter(|(name, location, _)| name == "Sack" && *location == Location::Carried).map(|row| row.2).collect::<Vec<_>>();
+        assert_eq!(carried_sacks(&root), [1, 1], "the filled Sack is its own row: {:?}", rows(&root));
+        move_saved(&root, &bedroll, Location::Carried, None);
+        assert_eq!(carried_sacks(&root), [2], "the emptied Sack joins its twin, one row of 2: {:?}", rows(&root));
+        let mut apart: Vec<(String, Location, u32)> = rows(&root).into_iter().filter(|(name, location, _)| name != "Sack" || *location != Location::Carried).collect();
+        apart.sort_by(|a, b| a.0.cmp(&b.0));
+        assert_eq!(apart, [("Kept Sack".to_owned(), Location::Carried, 1), ("Sack".to_owned(), Location::NotCarried, 1)], "a different name or state stays its own row");
+        std::fs::remove_dir_all(&root).ok();
+    }
+
     /// Backpack ⊃ {Sack ⊃ Bedroll, Rope, Dagger}: selling the Backpack pays for it alone; the
     /// loose Rope and Dagger and the Sack are Carried, and the load is only the Backpack lighter.
     #[test]
