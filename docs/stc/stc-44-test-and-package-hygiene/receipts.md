@@ -79,3 +79,38 @@ A receipt that lacks any of `closure check`, `RED`, `Does not cover` fails the l
   evidence_tier_before: (recorded by operator at receipt read time)
   evidence_tier_after: (recorded by operator at receipt read time)
   receipt_note: no architecture impact — diff is outside architecture scope
+
+- cycle_id: 2026-12-03T10:47:35Z
+  row_or_kind: architecture:truth_up
+  bundle: STC-44
+  branch: c65ae41de0bb11f57a1aecfed41209799321c6c9
+  integration_target: develop
+  branch_tip_before: c65ae41d
+  branch_tip_after: c65ae41d
+  diff_path_count: 10989
+  docs_touched: []
+  stub_graduations: []
+  stub_regressions: []
+  obsolete_removals: 0
+  cited_path_check: pass
+  relative_link_check: pass
+  evidence_tier_before: (recorded by operator at receipt read time)
+  evidence_tier_after: (recorded by operator at receipt read time)
+  receipt_note: no architecture impact — diff is outside architecture scope
+
+- cycle_id: 2026-12-03-E5.2-hand-map
+  row_or_kind: architecture:truth_up (hand-mapped; the script mapped 0 docs, `workflow-instruction.md §11` step 5)
+  bundle: STC-44
+  branch: tranche-44
+  integration_target: develop (`e301d33e69`)
+  source: `git -c diff.renameLimit=20000 diff --name-status origin/develop...HEAD` → 9957 rows; counts by status and area in `artifacts/epic_5/E5.2/name-status-summary.txt`
+  mapping (changed area → doc, by status and first path segment from that file):
+    - `.cargo/config.toml` (test profile, mold), `scripts/compile-cache.sh`, `scripts/slow_tier.py`, `scripts/slow-tier.tsv`, `scripts/test_inventory.py`, `scripts/test_timing.py`, `scripts/package_name_guard.py`, `scripts/check_doc_links.py`, `scripts/verify.sh`, `.github/workflows/pr-tests.yml`, `archived-tests/`, `tests/` (730 renames into role-named groups), `docs/testing/` → testing.md
+    - `docs/release/SD-*` → `docs/stc/stc-*` (7970 renames, 34 folders) → conventions.md, glossary.md, getting-started.md, overview.md, README.md
+    - `schemas/update/*`, `scripts/release/write_release_manifest.py`, `.github/workflows/check-release-manifest.yml`, `apps/desktop/src/releaseChecks/` → release-pipeline.md, desktop-app.md
+    - `archived-tests/scripts/box_ledger.py`, `denominator_gate.py` → homebrew-and-oracle.md, conventions.md, glossary.md, testing.md
+    - `src/`, `crates/codex-ingest/`, `data/`, `apps/desktop/` identifier and comment renames (E4.3, E4.4a) → no statement changed; the script's cited-path check passes over every architecture doc
+  docs_touched: [testing.md, conventions.md, glossary.md, getting-started.md, overview.md, README.md, release-pipeline.md, desktop-app.md, homebrew-and-oracle.md]
+  cited_path_check: pass (script receipt 2 above; re-run by `--dry-run` after this block)
+  relative_link_check: pass; `python3 scripts/check_doc_links.py` → 0 broken relative links
+  claims_critic: Opus (E5.2 agent) over every added line; each path, count and behaviour re-read from the file or command named in the E5.2 cycle receipt

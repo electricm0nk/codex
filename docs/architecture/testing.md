@@ -343,6 +343,16 @@ warm; `verify.sh` refuses a build folder last used by another source tree (`AGEN
   profile, for both workspaces; `scripts/tests/test_local_test_profile.py` fails if the two drift. At the default
   profile the root run took 11,813 s on this VM against 3,458 s with it (STC-44 E0.1,
   `docs/stc/stc-44-test-and-package-hygiene/artifacts/epic_0/timing-baseline.md`).
+- **Build speed.** `source scripts/compile-cache.sh` (sourced by `verify.sh`) routes rustc through sccache when it
+  is installed, a compile cache shared by every worktree and build folder on the box; it does not cache workspace
+  crates across worktrees or speed up linking or test runs. Linux builds link with mold
+  (`.cargo/config.toml` `[target.x86_64-unknown-linux-gnu]`; `scripts/tests/test_fast_linker.py` checks it).
+- **PR check.** `.github/workflows/pr-tests.yml` classifies the changed files, then runs `Test root workspace`
+  and `Test desktop (shell and frontend)` in parallel, each with its slow tier (`scripts/slow_tier.py run root|desktop`);
+  a PR whose every file is under `docs/` or ends in `.md` skips both. `scripts/test_inventory.py check` and
+  `scripts/package_name_guard.py --baseline scripts/package_name_guard_baseline.json` run on every PR, docs-only
+  included (in the classify job). The `Test (PR into develop)` report job passes when both test jobs passed (code PR)
+  or were both skipped (docs-only PR).
 - **Slow tier.** A test that takes too long for the default run is marked `#[ignore = "slow"]` and listed in
   `scripts/slow-tier.tsv` (workspace, suite, test, measured seconds). A plain `cargo test` skips it; `verify.sh`
   stage `slow` and the PR check run it; `python3 scripts/slow_tier.py run` runs it alone. 97 root and 267 desktop
