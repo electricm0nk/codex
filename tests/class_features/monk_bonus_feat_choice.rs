@@ -27,12 +27,12 @@ use crate::common;
 use common::{load, explanation};
 
 const MONK_FIXTURE_DEFLECT_ARROWS: &str =
-    include_str!("../fixtures/rules_core/pf1_human_monk_level1_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_monk_level1_deterministic_input.txt");
 const MONK_FIXTURE_COMBAT_REFLEXES: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_monk_level1_sd13_bonus_feat_combat_reflexes.txt"
+    "../fixtures/rules_core/pf1_human_monk_level1_bonus_feat_combat_reflexes.txt"
 );
 const MONK_FIXTURE_UNRECOGNIZED_CHOICE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_monk_level1_sd13_bonus_feat_unrecognized.txt"
+    "../fixtures/rules_core/pf1_human_monk_level1_bonus_feat_unrecognized.txt"
 );
 
 fn claim_blocking<'a>(

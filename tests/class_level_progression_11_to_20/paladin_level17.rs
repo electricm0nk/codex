@@ -77,11 +77,11 @@ use codex::rules_core::pilot_compute::PilotBaseChassisComputation;
 use crate::common::{explanation, has_explanation};
 
 const PALADIN_LEVEL16_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_paladin_level16_sd18_widening_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_paladin_level16_widening_deterministic_input.txt"
 );
 
 const PALADIN_LEVEL17_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_paladin_level17_sd18_widening_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_paladin_level17_widening_deterministic_input.txt"
 );
 
 
@@ -429,11 +429,11 @@ fn paladin_level16_truth_is_unchanged_by_this_slice() {
 
 // ----- Negative control: the paladin path must not leak onto other classes -----
 
-crate::sd18_fighter_neg_control_test!(fighter_does_not_gain_paladin_level17_recognition, "paladin");
+crate::fighter_neg_control_test!(fighter_does_not_gain_paladin_level17_recognition, "paladin");
 
 // ----- Negative control: multiclass Paladin is not promoted -----
 
-crate::sd18_multiclass_neg_control_test!(multiclass_paladin_level17_is_not_promoted_by_this_slice, "paladin_level17", PALADIN_LEVEL17_FIXTURE);
+crate::multiclass_neg_control_test!(multiclass_paladin_level17_is_not_promoted_by_this_slice, "paladin_level17", PALADIN_LEVEL17_FIXTURE);
 
 // ----- Control plane: the matrix note names the level-17 widening -----
 

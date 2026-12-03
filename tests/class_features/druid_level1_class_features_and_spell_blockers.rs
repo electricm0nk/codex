@@ -62,7 +62,7 @@ use crate::common;
 use common::{load, explanation, has_explanation};
 
 const DRUID_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_druid_level1_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_druid_level1_deterministic_input.txt");
 
 const RECOGNITION_ID: &str = "class_chassis.spell_baseline.druid";
 const WILD_EMPATHY_ID: &str = "class_chassis.druid.wild_empathy";

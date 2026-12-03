@@ -31,7 +31,7 @@ use crate::common;
 use common::load;
 
 const SORCERER_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_sorcerer_level1_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_sorcerer_level1_deterministic_input.txt");
 
 const CLASS_SKILL_CHOICE_EXPLANATION_ID: &str = "class_chassis.sorcerer.bloodline_class_skill_choice";
 const ARCANE_BOND_BLOCKER_ID: &str =

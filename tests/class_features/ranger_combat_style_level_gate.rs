@@ -31,7 +31,7 @@ use crate::common;
 use common::load;
 
 const RANGER_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_ranger_level1_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_ranger_level1_deterministic_input.txt");
 
 // STC-44 E3.3: the level-gate value, detail and retired-blocker assertions this test also made run once,
 // in the Ranger level-1 chassis and class-feature separation tests on the same fixture; the choice-record

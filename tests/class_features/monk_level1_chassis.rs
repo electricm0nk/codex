@@ -41,7 +41,7 @@ use crate::common;
 use common::{load, explanation, has_explanation};
 
 const MONK_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_monk_level1_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_monk_level1_deterministic_input.txt");
 
 fn claim_blocking<'a>(
     computation: &'a PilotBaseChassisComputation,
@@ -388,7 +388,7 @@ fn fighter_barbarian_paladin_ranger_do_not_gain_monk_recognition() {
     );
 
     let barbarian = load(include_str!(
-        "../fixtures/rules_core/pf1_human_barbarian_level1_sd13_deterministic_input.txt"
+        "../fixtures/rules_core/pf1_human_barbarian_level1_deterministic_input.txt"
     ));
     let barbarian_computation = compute_pilot_base_chassis(&barbarian);
     assert!(
@@ -404,7 +404,7 @@ fn fighter_barbarian_paladin_ranger_do_not_gain_monk_recognition() {
     );
 
     let paladin = load(include_str!(
-        "../fixtures/rules_core/pf1_human_paladin_level1_sd13_deterministic_input.txt"
+        "../fixtures/rules_core/pf1_human_paladin_level1_deterministic_input.txt"
     ));
     let paladin_computation = compute_pilot_base_chassis(&paladin);
     assert!(
@@ -413,7 +413,7 @@ fn fighter_barbarian_paladin_ranger_do_not_gain_monk_recognition() {
     );
 
     let ranger = load(include_str!(
-        "../fixtures/rules_core/pf1_human_ranger_level1_sd13_deterministic_input.txt"
+        "../fixtures/rules_core/pf1_human_ranger_level1_deterministic_input.txt"
     ));
     let ranger_computation = compute_pilot_base_chassis(&ranger);
     assert!(

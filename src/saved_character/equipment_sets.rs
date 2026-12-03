@@ -737,7 +737,7 @@ mod tests {
             }
             inputs += 1;
         }
-        let saved = SavedCharacterStore::load(&fixtures.join("sd14/pf1_human_fighter_level1_saved_character")).expect("saved root");
+        let saved = SavedCharacterStore::load(&fixtures.join("saved_characters/pf1_human_fighter_level1_saved_character")).expect("saved root");
         for slot in [BodySlot::None, BodySlot::Armor] {
             copies += assert_round_trip("sd14 saved root", &saved.character_input.chosen.equipment_selections, slot);
         }

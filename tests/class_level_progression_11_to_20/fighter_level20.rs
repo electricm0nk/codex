@@ -62,11 +62,11 @@
 use crate::common::explanation;
 
 const FIGHTER_LEVEL19_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_fighter_level19_sd18_widening_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_fighter_level19_widening_deterministic_input.txt"
 );
 
 const FIGHTER_LEVEL20_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_fighter_level20_sd18_widening_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_fighter_level20_widening_deterministic_input.txt"
 );
 
 // ----- Base attack bonus and good Fortitude genuinely rise at level 20; poor saves stay unchanged -----

@@ -33,7 +33,7 @@ use crate::common;
 use common::{load, explanation, has_explanation};
 
 const CLERIC_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_cleric_level1_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_cleric_level1_deterministic_input.txt");
 
 const BASE_ATTACK_ID: &str = "class_chassis.cleric.base_attack_bonus";
 const BASE_SAVE_FORTITUDE_ID: &str = "class_chassis.cleric.base_save.fortitude";

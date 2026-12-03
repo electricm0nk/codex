@@ -62,11 +62,11 @@
 use crate::common::explanation;
 
 const PALADIN_LEVEL11_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_paladin_level11_sd18_aura_of_justice_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_paladin_level11_aura_of_justice_deterministic_input.txt"
 );
 
 const PALADIN_LEVEL12_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_paladin_level12_sd18_widening_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_paladin_level12_widening_deterministic_input.txt"
 );
 
 
@@ -364,15 +364,15 @@ fn paladin_level11_truth_is_unchanged_by_this_slice() {
 // tests/sd18_paladin_level16_widening.rs, and
 // tests/sd18_paladin_level17_widening.rs for their own boundaries.)
 
-crate::sd18_boundary_neg_control_test!(paladin_level_21_is_not_promoted_by_this_slice, "paladin_level12", PALADIN_LEVEL12_FIXTURE);
+crate::boundary_neg_control_test!(paladin_level_21_is_not_promoted_by_this_slice, "paladin_level12", PALADIN_LEVEL12_FIXTURE);
 
 // ----- Negative control: the paladin path must not leak onto other classes -----
 
-crate::sd18_fighter_neg_control_test!(fighter_does_not_gain_paladin_level12_recognition, "paladin");
+crate::fighter_neg_control_test!(fighter_does_not_gain_paladin_level12_recognition, "paladin");
 
 // ----- Negative control: multiclass Paladin is not promoted -----
 
-crate::sd18_multiclass_neg_control_test!(multiclass_paladin_level12_is_not_promoted_by_this_slice, "paladin_level12", PALADIN_LEVEL12_FIXTURE);
+crate::multiclass_neg_control_test!(multiclass_paladin_level12_is_not_promoted_by_this_slice, "paladin_level12", PALADIN_LEVEL12_FIXTURE);
 
 // ----- Control plane: the matrix note names the level-12 widening -----
 

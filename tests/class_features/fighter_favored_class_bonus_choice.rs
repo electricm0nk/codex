@@ -30,12 +30,12 @@ use crate::common;
 use common::load;
 
 const FIXTURE_HP: &str =
-    include_str!("../fixtures/rules_core/pf1_human_fighter_level1_sd13_favored_class_bonus_hp.txt");
+    include_str!("../fixtures/rules_core/pf1_human_fighter_level1_favored_class_bonus_hp.txt");
 const FIXTURE_SKILL_RANK: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_fighter_level1_sd13_favored_class_bonus_skill_rank.txt"
+    "../fixtures/rules_core/pf1_human_fighter_level1_favored_class_bonus_skill_rank.txt"
 );
 const FIXTURE_UNRECOGNIZED: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_fighter_level1_sd13_favored_class_bonus_unrecognized.txt"
+    "../fixtures/rules_core/pf1_human_fighter_level1_favored_class_bonus_unrecognized.txt"
 );
 const FIXTURE_ABSENT: &str =
     include_str!("../fixtures/rules_core/pf1_human_fighter_level1_ge06_deterministic_input.txt");

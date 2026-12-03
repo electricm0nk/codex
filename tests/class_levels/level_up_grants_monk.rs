@@ -4,7 +4,7 @@
 //!
 //! Uses the identical Human Monk STR 13 / DEX 16 / CON 13 / INT 8 / WIS
 //! 17 / CHA 10 deterministic fixture posture already established by
-//! `tests/fixtures/rules_core/pf1_human_monk_level1_sd13_deterministic_input.txt`
+//! `tests/fixtures/rules_core/pf1_human_monk_level1_deterministic_input.txt`
 //! (the exact input shape `pilot_compute.rs`'s `explain_monk_level1_chassis`
 //! requires to fire at all) — race_id `"race:human"`, no `selected_choices`
 //! (so no bonus-feat-choice explanations fire and cannot spuriously affect

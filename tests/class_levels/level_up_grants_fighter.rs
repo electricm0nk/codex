@@ -75,7 +75,7 @@ fn human_fighter_input(level: u8) -> CharacterInput {
             skill_allocations: Vec::new(),
             equipment_selections: Vec::new(),
             // Mirrors the canonical choices already proven by
-            // `tests/fixtures/rules_core/pf1_human_fighter_level20_sd18_widening_deterministic_input.txt`
+            // `tests/fixtures/rules_core/pf1_human_fighter_level20_widening_deterministic_input.txt`
             // (every fighter bonus-feat and weapon-training-group slot
             // through level 20), so every explanation seam this module
             // reads is exercised, not just the level-2 subset — the

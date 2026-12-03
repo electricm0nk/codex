@@ -9,7 +9,7 @@
 //! WIS 12 / CHA 10 deterministic fixture posture
 //! `tests/class_features/wizard_level1_prepared_caster_baseline.rs` already
 //! established
-//! (`tests/fixtures/rules_core/pf1_human_wizard_level1_sd13_deterministic_input.txt`),
+//! (`tests/fixtures/rules_core/pf1_human_wizard_level1_deterministic_input.txt`),
 //! with the canonical arcane school specialization choice
 //! (`choice:wizard_school_specialization -> school:evocation`) and its
 //! two opposed schools (`choice:wizard_opposed_schools ->

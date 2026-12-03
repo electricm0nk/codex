@@ -19,7 +19,7 @@ asserted." This script is that measurement.
 The three sources, and the two suite-level counts that pin them
 ------------------------------------------------------------------
 1. `tests/class_level_progression_11_to_20/rows.rs`'s `MULTICLASS_NEG_ROWS` array (64 rows,
-   `sd18_multiclass_neg_control_test!`-driven) PLUS the hand-written
+   `multiclass_neg_control_test!`-driven) PLUS the hand-written
    `multiclass_<class>_level<N>_is_not_promoted_by_this_slice` tests that
    live directly in `tests/class_level_progression_11_to_20/*.rs` files but are NOT part of
    that array (24 today: Fighter levels 12-20, Wizard levels 11-20 --
@@ -181,7 +181,7 @@ def resolve_include_str_pairs(source_file: Path, const_name: str) -> list[tuple[
     return pairs
 
 
-def rows_from_sd18_multiclass_neg_rows() -> list[dict]:
+def rows_from_multiclass_neg_rows() -> list[dict]:
     """`MULTICLASS_NEG_ROWS`' own row keys never equal the generated test's
     fn name in every case (`"bard_level11_inspire"`'s row is invoked as
     `multiclass_bard_level11_is_not_promoted_by_this_slice`, not
@@ -189,7 +189,7 @@ def rows_from_sd18_multiclass_neg_rows() -> list[dict]:
     caught only by cross-checking against the real `cargo test -- --list`
     output, not assumed from the naming convention every other row
     happens to follow). So the real fn name is read from each macro
-    invocation call site (`crate::sd18_multiclass_neg_control_test!($fn_name,
+    invocation call site (`crate::multiclass_neg_control_test!($fn_name,
     "$module", $fixture)`, `rows.rs`'s own macro signature) across
     `tests/class_level_progression_11_to_20/*.rs`, keyed by `$module` back to its
     `MULTICLASS_NEG_ROWS` row -- never re-derived from the row key alone."""
@@ -215,7 +215,7 @@ def rows_from_sd18_multiclass_neg_rows() -> list[dict]:
         raise ExtractionError(f"{rows_path}: measured {len(new_sub_by_key)} MULTICLASS_NEG_ROWS rows, expected 64")
 
     invocation_re = re.compile(
-        r'sd18_multiclass_neg_control_test!\(\s*(\w+)\s*,\s*"([a-z0-9_]+)"\s*,\s*\w+\s*\)'
+        r'multiclass_neg_control_test!\(\s*(\w+)\s*,\s*"([a-z0-9_]+)"\s*,\s*\w+\s*\)'
     )
     rows: list[dict] = []
     seen_keys: set[str] = set()
@@ -241,7 +241,7 @@ def rows_from_sd18_multiclass_neg_rows() -> list[dict]:
     if missing:
         raise ExtractionError(f"MULTICLASS_NEG_ROWS keys with no invocation site found: {sorted(missing)}")
     if len(rows) != 64:
-        raise ExtractionError(f"measured {len(rows)} sd18_multiclass_neg_control_test! invocations, expected 64")
+        raise ExtractionError(f"measured {len(rows)} multiclass_neg_control_test! invocations, expected 64")
     return rows
 
 
@@ -289,7 +289,7 @@ def rows_from_hand_written_fns_in_dir(dir_path: Path, dir_label: str, exclude_fi
     return rows
 
 
-def rows_from_sd13_progression_macro() -> list[dict]:
+def rows_from_progression_macro() -> list[dict]:
     """Every `multiclass_negative_controls!` macro invocation across
     `tests/class_level_progression_2_to_10/*.rs` (the macro itself lives in
     `rows.rs`, but is invoked per-file, not data-tabled -- see
@@ -322,7 +322,7 @@ def rows_from_sd13_progression_macro() -> list[dict]:
     return rows, covered_fn_names
 
 
-def rows_from_sd13_progression_bespoke(covered_fn_names: set[str]) -> list[dict]:
+def rows_from_progression_bespoke(covered_fn_names: set[str]) -> list[dict]:
     """The `tests/class_level_progression_2_to_10/*.rs` files whose multiclass negative
     control is a hand-written fn (not a `multiclass_negative_controls!`
     invocation) -- same shape `rows_from_hand_written_fns_in_dir` reads
@@ -383,15 +383,15 @@ def measured_hand_written_top_level_files() -> list[Path]:
 
 def build_panel() -> list[dict]:
     rows: list[dict] = []
-    rows.extend(rows_from_sd18_multiclass_neg_rows())
+    rows.extend(rows_from_multiclass_neg_rows())
     rows.extend(
         rows_from_hand_written_fns_in_dir(
             REPO_ROOT / "tests/class_level_progression_11_to_20", "class_level_progression_11_to_20", exclude_files={"rows.rs"}
         )
     )
-    macro_rows, covered_fn_names = rows_from_sd13_progression_macro()
+    macro_rows, covered_fn_names = rows_from_progression_macro()
     rows.extend(macro_rows)
-    rows.extend(rows_from_sd13_progression_bespoke(covered_fn_names))
+    rows.extend(rows_from_progression_bespoke(covered_fn_names))
 
     top_level_files = measured_hand_written_top_level_files()
     for source_file in top_level_files:

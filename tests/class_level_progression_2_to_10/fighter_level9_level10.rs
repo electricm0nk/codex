@@ -28,11 +28,11 @@ use codex::rules_core::pilot_view_model::PilotViewModel;
 use crate::common::{load, explanation, has_explanation};
 
 const LEVEL_9_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_fighter_level9_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_fighter_level9_deterministic_input.txt");
 const LEVEL_10_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_fighter_level10_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_fighter_level10_deterministic_input.txt");
 const LEVEL_8_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_fighter_level8_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_fighter_level8_deterministic_input.txt");
 
 // ----- Milestone: level 9 is no longer blanket-blocked and carries Weapon Training 2 -----
 

@@ -17,11 +17,11 @@
 //! ingestion format criterion 5.1/5.2's own fixtures use) are driven end to
 //! end through the real compute pipeline:
 //!
-//! - `pf1_human_fighter9_wizard1_sd24_multiclass_lv10_input.txt` (Fighter 9 /
+//! - `pf1_human_fighter9_wizard1_multiclass_lv10_input.txt` (Fighter 9 /
 //!   Wizard 1)
-//! - `pf1_human_wizard9_fighter1_sd24_multiclass_lv10_input.txt` (Wizard 9 /
+//! - `pf1_human_wizard9_fighter1_multiclass_lv10_input.txt` (Wizard 9 /
 //!   Fighter 1)
-//! - `pf1_human_fighter4_wizard1_sd24_multiclass_split_input.txt` (Fighter 4 /
+//! - `pf1_human_fighter4_wizard1_multiclass_split_input.txt` (Fighter 4 /
 //!   Wizard 1, the split-transition point)
 //!
 //! Base attack bonus is summed directly from each class's own
@@ -42,13 +42,13 @@ use crate::common;
 use common::load;
 
 const FIGHTER9_WIZARD1_LV10_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_fighter9_wizard1_sd24_multiclass_lv10_input.txt"
+    "../fixtures/rules_core/pf1_human_fighter9_wizard1_multiclass_lv10_input.txt"
 );
 const WIZARD9_FIGHTER1_LV10_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_wizard9_fighter1_sd24_multiclass_lv10_input.txt"
+    "../fixtures/rules_core/pf1_human_wizard9_fighter1_multiclass_lv10_input.txt"
 );
 const FIGHTER4_WIZARD1_SPLIT_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_fighter4_wizard1_sd24_multiclass_split_input.txt"
+    "../fixtures/rules_core/pf1_human_fighter4_wizard1_multiclass_split_input.txt"
 );
 
 /// This class-id string's `class_tables::ClassId`, per the fixed Fighter+

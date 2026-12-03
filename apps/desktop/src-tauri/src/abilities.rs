@@ -436,7 +436,7 @@ mod tests {
 
     /// Aldric Ironhand (Human Fighter 3, no traits), copied from the old-save fixture.
     fn aldric_root(label: &str) -> std::path::PathBuf {
-        let fixture = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/sd41-old-save");
+        let fixture = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/old-save");
         let root = std::env::temp_dir().join(format!("codex-abilities-{label}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
         std::fs::create_dir_all(&root).expect("temp root");

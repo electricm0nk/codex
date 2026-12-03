@@ -47,11 +47,11 @@
 use crate::common::explanation;
 
 const FIGHTER_LEVEL11_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_fighter_level11_sd18_armor_training3_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_fighter_level11_armor_training3_deterministic_input.txt"
 );
 
 const FIGHTER_LEVEL12_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_fighter_level12_sd18_widening_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_fighter_level12_widening_deterministic_input.txt"
 );
 
 // ----- Base attack bonus and base saves genuinely rise at level 12 -----

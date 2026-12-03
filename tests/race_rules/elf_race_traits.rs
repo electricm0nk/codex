@@ -27,12 +27,12 @@ use crate::common;
 use common::{load, explanation, has_explanation};
 
 const ELF_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_elf_fighter_level1_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_elf_fighter_level1_deterministic_input.txt");
 const FIGHTER_FIXTURE: &str = include_str!(
     "../fixtures/rules_core/pf1_human_fighter_level1_ge06_deterministic_input.txt"
 );
 const DWARF_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_dwarf_fighter_level1_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_dwarf_fighter_level1_deterministic_input.txt");
 
 const BUNDLE_IDS: &[&str] = &[
     "race.elf.trait_bundle.ability_modifiers",

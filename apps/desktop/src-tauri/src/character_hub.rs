@@ -20849,10 +20849,10 @@ mod tests {
             .clone()
     }
 
-    /// `scripts/oracle_harness/eqm-fixtures/sd33r6_eqm_combo.pcg`: a real PCGen save that holds three
+    /// `scripts/oracle_harness/eqm-fixtures/custom_eqm_combo.pcg`: a real PCGen save that holds three
     /// items Codex has no record of, with the money and the bio lines it does not hold rewritten in.
     fn pcg_fixture_file(label: &str, rewrite: impl Fn(&str) -> String) -> PathBuf {
-        let text = std::fs::read_to_string(pcg_repo_root().join("scripts/oracle_harness/eqm-fixtures/sd33r6_eqm_combo.pcg")).unwrap();
+        let text = std::fs::read_to_string(pcg_repo_root().join("scripts/oracle_harness/eqm-fixtures/custom_eqm_combo.pcg")).unwrap();
         let path = tempdir(label).join("fixture.pcg");
         std::fs::write(&path, rewrite(&text)).unwrap();
         path
@@ -20866,7 +20866,7 @@ mod tests {
     #[ignore = "slow"]
     fn pcg_sidecar_a_built_binary_saves_a_character_that_loads_with_its_bio_money_and_custom_records() {
         let pcg_file = pcg_fixture_file("pcg-sidecar-file", |text| {
-            text.replace("MONEY:0", "MONEY:125.5").replace("PLAYERNAME:sd-33-r6-eqm", "PLAYERNAME:Todd\nGENDER:Female\nAGE:31")
+            text.replace("MONEY:0", "MONEY:125.5").replace("PLAYERNAME:custom-eqm", "PLAYERNAME:Todd\nGENDER:Female\nAGE:31")
         });
         let characters = tempdir("pcg-sidecar-root");
         let root = characters.join("imported");
@@ -20883,7 +20883,7 @@ mod tests {
         assert_eq!(load_character_money_at_root(&root).unwrap().total_copper, 12_550);
         let custom = load_character_custom_at_root(&root).unwrap();
         let items: Vec<&str> = custom.equipment.iter().map(|item| item.name.as_str()).collect();
-        assert_eq!(items, ["SD33R6 ~ Leather Dragonhide", "SD33R6 ~ Shield Spiked", "SD33R6 ~ Outfit Darkleaf"]);
+        assert_eq!(items, ["CUSTOMEQM ~ Leather Dragonhide", "CUSTOMEQM ~ Shield Spiked", "CUSTOMEQM ~ Outfit Darkleaf"]);
         assert!(custom.feats.iter().any(|feat| feat.name == "Biography"), "{:?}", custom.feats);
 
         // It loads, and the Custom tab can save what the importer wrote.

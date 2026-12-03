@@ -32,7 +32,7 @@ use codex::rules_core::contract::compute_level_up_preview;
 use codex::rules_core::level_up::compute_level_up_grants;
 
 /// Mirrors the Fighter tabletop fixture's `input` section
-/// (`tests/fixtures/wire/sd20/human_fighter_level_1_tabletop.json`,
+/// (`tests/fixtures/wire/parity/human_fighter_level_1_tabletop.json`,
 /// consumed via `character_input_from_fixture` in
 /// `tests/fighter_level1_printed_sheet_end_to_end.rs`): a Human Fighter,
 /// `class_levels`/`ability_scores` byte-identical to the fixture, plus

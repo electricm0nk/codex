@@ -25,7 +25,7 @@ use crate::common;
 use common::load;
 
 const FIGHTER9_WIZARD1_LV10_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_fighter9_wizard1_sd24_multiclass_lv10_input.txt"
+    "../fixtures/rules_core/pf1_human_fighter9_wizard1_multiclass_lv10_input.txt"
 );
 
 /// A solo Fighter clone of the level-10 mix fixture's own `chosen` state, at

@@ -35,7 +35,7 @@ use crate::common;
 use common::{load, explanation, has_explanation};
 
 const CLERIC_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_cleric_level1_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_cleric_level1_deterministic_input.txt");
 
 const TOUCH_OF_GOOD_BONUS_ID: &str = "class_feature.domain.good_touch_of_good_bonus";
 const TOUCH_OF_GOOD_USES_PER_DAY_ID: &str =

@@ -43,9 +43,9 @@ use crate::common;
 use common::load;
 
 const PALADIN_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_paladin_level1_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_paladin_level1_deterministic_input.txt");
 const RANGER_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_ranger_level1_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_ranger_level1_deterministic_input.txt");
 
 fn explanation<'a>(
     computation: &'a PilotBaseChassisComputation,

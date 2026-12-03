@@ -1,6 +1,6 @@
 //! SD-20 Epic 4 (skill-rank allocation engine) wire-fixture parity test.
 //!
-//! Reads `tests/fixtures/wire/sd20/skill_allocation_parity.json` and
+//! Reads `tests/fixtures/wire/parity/skill_allocation_parity.json` and
 //! asserts the real `skill_allocation::allocate_skill_ranks` seam's output
 //! matches the fixture's `expected_output` exactly. See
 //! `tests/spellbook_coverage_golden_fixture.rs`'s module doc comment (and the
@@ -237,7 +237,7 @@ fn parse_json(input: &str) -> Json {
 
 fn load_fixture() -> Json {
     let mut path = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
-    path.push("tests/fixtures/wire/sd20/skill_allocation_parity.json");
+    path.push("tests/fixtures/wire/parity/skill_allocation_parity.json");
     let raw = fs::read_to_string(&path).unwrap_or_else(|err| panic!("failed to read fixture at {path:?}: {err}"));
     parse_json(&raw)
 }

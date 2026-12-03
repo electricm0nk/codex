@@ -61,10 +61,10 @@ use crate::common::{load, explanation, has_explanation};
 use crate::rows::{recognition_negative_controls};
 
 const DRUID_LEVEL4_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_druid_level4_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_druid_level4_deterministic_input.txt");
 
 const DRUID_LEVEL5_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_druid_level5_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_druid_level5_deterministic_input.txt");
 
 const FIGHTER_FIXTURE: &str = include_str!(
     "../fixtures/rules_core/pf1_human_fighter_level1_ge06_deterministic_input.txt"

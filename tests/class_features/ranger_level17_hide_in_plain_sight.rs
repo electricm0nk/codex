@@ -101,11 +101,11 @@ use crate::common;
 use common::{load, explanation};
 
 const RANGER_LEVEL16_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_ranger_level16_sd18_improved_evasion_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_ranger_level16_improved_evasion_deterministic_input.txt"
 );
 
 const RANGER_LEVEL17_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_ranger_level17_sd18_hide_in_plain_sight_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_ranger_level17_hide_in_plain_sight_deterministic_input.txt"
 );
 
 const FIGHTER_FIXTURE: &str = include_str!(

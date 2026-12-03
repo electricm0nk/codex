@@ -74,7 +74,7 @@ fn human_ranger_input(level: u8) -> CharacterInput {
             skill_allocations: Vec::new(),
             equipment_selections: Vec::new(),
             // Mirrors the canonical choices already proven by
-            // `tests/fixtures/rules_core/pf1_human_ranger_level20_sd18_fifth_favored_enemy_and_master_hunter_deterministic_input.txt`
+            // `tests/fixtures/rules_core/pf1_human_ranger_level20_fifth_favored_enemy_and_master_hunter_deterministic_input.txt`
             // (every ranger favored-enemy/favored-terrain/combat-style/
             // hunter's-bond/quarry slot through level 20), so every
             // explanation seam this module reads is exercised, not just

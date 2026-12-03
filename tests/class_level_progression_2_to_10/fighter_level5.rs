@@ -29,9 +29,9 @@ use codex::rules_core::pilot_view_model::PilotViewModel;
 use crate::common::{load, explanation, has_explanation};
 
 const LEVEL_5_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_fighter_level5_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_fighter_level5_deterministic_input.txt");
 const LEVEL_4_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_fighter_level4_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_fighter_level4_deterministic_input.txt");
 
 // ----- Milestone: level 5 is no longer blanket-blocked -----
 

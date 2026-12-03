@@ -487,7 +487,7 @@ mod tests {
         let campaign = tempdir("replace-campaign");
         let root = tempdir("replace-root").join("characters").join("char-replace");
         fs::create_dir_all(&root).unwrap();
-        let fixture = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/sd14/pf1_human_fighter_level1_saved_character");
+        let fixture = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/saved_characters/pf1_human_fighter_level1_saved_character");
         let mut envelope = SavedCharacterStore::load(&fixture).expect("fixture loads");
         envelope.character_id = "char-replace".to_owned();
         envelope.display_label = "Aldric".to_owned();

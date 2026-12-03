@@ -605,7 +605,7 @@ assertion:
   changes shape — only where the test BODY's text lives changes. See
   `tests/class_level_progression_2_to_10/rows.rs`'s `recognition_negative_controls!` / `multiclass_negative_controls!`
   and their invocation in `tests/class_level_progression_2_to_10/barbarian_level2.rs`, or
-  `tests/class_level_progression_11_to_20/rows.rs`'s `sd18_fighter_neg_control_test!` macro, for worked examples.
+  `tests/class_level_progression_11_to_20/rows.rs`'s `fighter_neg_control_test!` macro, for worked examples.
   (Design note: a `macro_rules!` cannot iterate a *runtime* `const ROWS: &[Row]` to emit top-level
   items — Rust macros are compile-time/syntactic — so "the rows table" is expressed as the macro's
   own invocation syntax at each call site, one struct-literal-shaped row per test, immediately
@@ -635,7 +635,7 @@ assertion:
   guard: before the replace, assert the fixture contains `old_sub` the expected number of times;
   after, assert the fixture actually changed, and assert the LOADED character (not just the
   computation's explanations) carries the class id/level the row's `new_sub` claims — see
-  `sd18_boundary_neg_control_test!`/`sd18_multiclass_neg_control_test!` in
+  `boundary_neg_control_test!`/`multiclass_neg_control_test!` in
   `tests/class_level_progression_11_to_20/rows.rs` and `multiclass_negative_controls!` in
   `tests/class_level_progression_2_to_10/rows.rs`.
 - **How to add a row.** Extract the row's fields (fixture, prefixes/exact-ids, message text,
@@ -744,13 +744,13 @@ Grammar rules, read directly off the parser:
 - **Unknown keys are a diagnostic, not a silent ignore** — see
   [conventions.md](./conventions.md)'s "Diagnostics and errors" section.
 - **Naming convention**: `pf1_<race>_<class>_level<N>_<slice>_deterministic_input.txt`, e.g.
-  `tests/fixtures/rules_core/pf1_dwarf_fighter_level1_sd13_deterministic_input.txt`.
+  `tests/fixtures/rules_core/pf1_dwarf_fighter_level1_deterministic_input.txt`.
 
 ### How to add a new deterministic-input fixture (worked example)
 
 1. Copy the closest existing fixture for your race/class combination as a starting point rather
    than writing one from scratch — e.g. start from
-   `tests/fixtures/rules_core/pf1_dwarf_fighter_level1_sd13_deterministic_input.txt` for a new
+   `tests/fixtures/rules_core/pf1_dwarf_fighter_level1_deterministic_input.txt` for a new
    Fighter-chassis fixture.
 2. Set `case_id`, `source_package_id`, `race_id`, `class_level`, the six `ability=` lines, and a
    `provenance=` line pointing at the requirement doc that justifies the numbers.
@@ -857,7 +857,7 @@ Three shared modules under `apps/desktop/src/testSupport/` back the `*.test.ts` 
 
 ## Wire fixtures (`tests/fixtures/wire/`)
 
-All eight files still live under root `tests/fixtures/wire/sd20/` (SD-36 Epic A moved test `.rs`
+All eight files still live under root `tests/fixtures/wire/parity/` (SD-36 Epic A moved test `.rs`
 files across crates; it did not move fixture data): `boundary_contract_parity.json`,
 `damage_total_parity.json`, `equipment_effects_parity.json`, `feat_prereqs_parity.json`,
 `human_fighter_level_1_tabletop.json`, `level_up_parity.json`, `skill_allocation_parity.json`,
@@ -873,13 +873,13 @@ fixture directory itself did not move, so each side needed a different way back 
 ```rust
 // tests/character_records/boundary_contract_wire_fixture_round_trip.rs — stayed in the root `codex` crate:
 let mut path = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
-path.push("tests/fixtures/wire/sd20/boundary_contract_parity.json");
+path.push("tests/fixtures/wire/parity/boundary_contract_parity.json");
 ```
 ```rust
 // crates/codex-ingest/tests/equipment_effects_golden_fixture.rs — moved to codex-ingest,
 // whose own CARGO_MANIFEST_DIR is two directories short of the fixture:
 let mut path = codex_ingest::repo_root(); // crates/codex-ingest/src/lib.rs: CARGO_MANIFEST_DIR/../.. , canonicalized
-path.push("tests/fixtures/wire/sd20/equipment_effects_parity.json");
+path.push("tests/fixtures/wire/parity/equipment_effects_parity.json");
 ```
 
 Four dedicated test files stayed at root (`tests/character_records/boundary_contract_wire_fixture_round_trip.rs`,

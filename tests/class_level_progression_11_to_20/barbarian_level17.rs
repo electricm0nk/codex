@@ -56,11 +56,11 @@
 use crate::common::explanation;
 
 const BARBARIAN_LEVEL16_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_barbarian_level16_sd18_widening_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_barbarian_level16_widening_deterministic_input.txt"
 );
 
 const BARBARIAN_LEVEL17_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_barbarian_level17_sd18_widening_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_barbarian_level17_widening_deterministic_input.txt"
 );
 
 
@@ -298,11 +298,11 @@ fn barbarian_level16_truth_is_unchanged_by_this_slice() {
 
 // ----- Negative control: the barbarian path must not leak onto other classes -----
 
-crate::sd18_fighter_neg_control_test!(fighter_does_not_gain_barbarian_level17_recognition, "barbarian");
+crate::fighter_neg_control_test!(fighter_does_not_gain_barbarian_level17_recognition, "barbarian");
 
 // ----- Negative control: multiclass Barbarian is not promoted -----
 
-crate::sd18_multiclass_neg_control_test!(multiclass_barbarian_level17_is_not_promoted_by_this_slice, "barbarian_level17", BARBARIAN_LEVEL17_FIXTURE);
+crate::multiclass_neg_control_test!(multiclass_barbarian_level17_is_not_promoted_by_this_slice, "barbarian_level17", BARBARIAN_LEVEL17_FIXTURE);
 
 // ----- Control plane: the matrix note names the level-17 widening -----
 

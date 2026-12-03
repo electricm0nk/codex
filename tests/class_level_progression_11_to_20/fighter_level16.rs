@@ -41,11 +41,11 @@
 use crate::common::explanation;
 
 const FIGHTER_LEVEL15_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_fighter_level15_sd18_widening_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_fighter_level15_widening_deterministic_input.txt"
 );
 
 const FIGHTER_LEVEL16_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_fighter_level16_sd18_widening_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_fighter_level16_widening_deterministic_input.txt"
 );
 
 // ----- Base attack bonus and good Fortitude genuinely rise; poor Reflex/Will stay at level 16 -----

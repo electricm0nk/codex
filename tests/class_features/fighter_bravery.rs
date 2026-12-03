@@ -17,15 +17,15 @@ use common::{load, explanation, has_explanation};
 const LEVEL_1_FIXTURE: &str =
     include_str!("../fixtures/rules_core/pf1_human_fighter_level1_ge06_deterministic_input.txt");
 const LEVEL_2_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_fighter_level2_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_fighter_level2_deterministic_input.txt");
 const LEVEL_5_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_fighter_level5_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_fighter_level5_deterministic_input.txt");
 const LEVEL_6_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_fighter_level6_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_fighter_level6_deterministic_input.txt");
 const LEVEL_9_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_fighter_level9_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_fighter_level9_deterministic_input.txt");
 const LEVEL_10_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_fighter_level10_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_fighter_level10_deterministic_input.txt");
 
 const BRAVERY_ID: &str = "class_feature.fighter.bravery";
 

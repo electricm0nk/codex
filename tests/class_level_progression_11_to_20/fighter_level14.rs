@@ -46,11 +46,11 @@
 use crate::common::explanation;
 
 const FIGHTER_LEVEL13_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_fighter_level13_sd18_widening_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_fighter_level13_widening_deterministic_input.txt"
 );
 
 const FIGHTER_LEVEL14_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_fighter_level14_sd18_widening_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_fighter_level14_widening_deterministic_input.txt"
 );
 
 // ----- Base attack bonus and good Fortitude genuinely rise; poor saves stay at level 14 -----

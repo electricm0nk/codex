@@ -7,7 +7,7 @@
 //! matches the published CRB table at level N+1 for the character's class.
 //! Uses the identical deterministic Human Druid fixture posture the
 //! SD13/SD18 Druid proof suite already established
-//! (`tests/fixtures/rules_core/pf1_human_druid_level1_sd13_deterministic_input.txt`
+//! (`tests/fixtures/rules_core/pf1_human_druid_level1_deterministic_input.txt`
 //! / `..._level15_sd18_widening_deterministic_input.txt`: race_id
 //! `"race:human"`, ability scores Str 10 / Dex 14 / Con 13 / Int 8 / Wis 17
 //! / Cha 12 — the exact input shape `pilot_compute.rs`'s

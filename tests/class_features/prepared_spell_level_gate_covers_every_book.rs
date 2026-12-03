@@ -24,7 +24,7 @@ use codex::rules_core::character_input::{
 use codex::rules_core::pilot_compute::compute_pilot_base_chassis;
 
 const WIZARD_LEVEL_3_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_wizard_level3_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_wizard_level3_deterministic_input.txt");
 
 /// The eight out-of-CRB spells the verify agent added to a live Wizard 1
 /// and watched persist. Every one is Wizard spell level 9.

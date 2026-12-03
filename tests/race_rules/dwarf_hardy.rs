@@ -28,7 +28,7 @@ use crate::common;
 use common::{load, explanation};
 
 const DWARF_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_dwarf_fighter_level1_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_dwarf_fighter_level1_deterministic_input.txt");
 
 const HARDY_ID: &str = "race.dwarf.trait_bundle.hardy";
 

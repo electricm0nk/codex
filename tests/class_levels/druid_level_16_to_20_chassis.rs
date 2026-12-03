@@ -58,7 +58,7 @@ use crate::common;
 use common::load;
 
 const DRUID_LEVEL15_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_druid_level15_sd18_widening_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_druid_level15_widening_deterministic_input.txt"
 );
 
 const DRUID_LEVEL16_FIXTURE: &str = include_str!(

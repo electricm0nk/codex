@@ -6,7 +6,7 @@
 //! Uses the identical Human Sorcerer, STR 8 / DEX 14 / CON 13 / INT 10 /
 //! WIS 12 / CHA 17 deterministic fixture posture
 //! `tests/class_features/sorcerer_level1_spell_baseline.rs` already established
-//! (`tests/fixtures/rules_core/pf1_human_sorcerer_level1_sd13_deterministic_input.txt`),
+//! (`tests/fixtures/rules_core/pf1_human_sorcerer_level1_deterministic_input.txt`),
 //! with the canonical Arcane bloodline selection
 //! (`choice:sorcerer_bloodline -> bloodline:arcane`) and its class-skill
 //! choice (`choice:sorcerer_bloodline_class_skill -> knowledge:arcana`) —

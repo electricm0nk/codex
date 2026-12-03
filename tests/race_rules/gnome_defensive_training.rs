@@ -30,7 +30,7 @@ use crate::common;
 use common::{load, explanation};
 
 const GNOME_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_gnome_fighter_level1_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_gnome_fighter_level1_deterministic_input.txt");
 
 const DEFENSIVE_TRAINING_ID: &str = "race.gnome.trait_bundle.defensive_training";
 

@@ -72,11 +72,11 @@
 use crate::common::explanation;
 
 const CLERIC_LEVEL19_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_cleric_level19_sd18_widening_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_cleric_level19_widening_deterministic_input.txt"
 );
 
 const CLERIC_LEVEL20_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_cleric_level20_sd18_widening_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_cleric_level20_widening_deterministic_input.txt"
 );
 
 
@@ -249,15 +249,15 @@ fn cleric_level19_truth_is_unchanged_by_this_slice() {
 // ----- Negative control: level 21 stays unrecognized by this slice (implementation-gate -----
 // ----- check only; PF1 has no 21st character level) -----
 
-crate::sd18_boundary_neg_control_test!(cleric_level_21_is_not_promoted_by_this_slice, "cleric_level20", CLERIC_LEVEL20_FIXTURE);
+crate::boundary_neg_control_test!(cleric_level_21_is_not_promoted_by_this_slice, "cleric_level20", CLERIC_LEVEL20_FIXTURE);
 
 // ----- Negative control: the cleric path must not leak onto other classes -----
 
-crate::sd18_fighter_neg_control_test!(fighter_does_not_gain_cleric_level20_recognition, "cleric");
+crate::fighter_neg_control_test!(fighter_does_not_gain_cleric_level20_recognition, "cleric");
 
 // ----- Negative control: multiclass Cleric is not promoted -----
 
-crate::sd18_multiclass_neg_control_test!(multiclass_cleric_level20_is_not_promoted_by_this_slice, "cleric_level20", CLERIC_LEVEL20_FIXTURE);
+crate::multiclass_neg_control_test!(multiclass_cleric_level20_is_not_promoted_by_this_slice, "cleric_level20", CLERIC_LEVEL20_FIXTURE);
 
 // ----- Control plane: the matrix note names the level-20 widening -----
 

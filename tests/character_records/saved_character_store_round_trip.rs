@@ -16,7 +16,7 @@ use std::time::{SystemTime, UNIX_EPOCH};
 use crate::paths;
 
 fn fixture_root() -> PathBuf {
-    paths::fixture_root("sd14/pf1_human_fighter_level1_saved_character")
+    paths::fixture_root("saved_characters/pf1_human_fighter_level1_saved_character")
 }
 
 fn fresh_temp_dir(label: &str) -> PathBuf {
@@ -31,7 +31,7 @@ fn fresh_temp_dir(label: &str) -> PathBuf {
 
 fn pilot_character_input() -> codex::rules_core::character_input::CharacterInput {
     let fixture_text = include_str!(
-        "../fixtures/sd14/pf1_human_fighter_level1_saved_character/authoritative_character_input.txt"
+        "../fixtures/saved_characters/pf1_human_fighter_level1_saved_character/authoritative_character_input.txt"
     );
     let result = load_character_input_fixture(fixture_text);
     assert!(
@@ -47,15 +47,15 @@ fn pilot_character_input() -> codex::rules_core::character_input::CharacterInput
 fn pilot_envelope() -> SavedCharacterEnvelope {
     let character_input = pilot_character_input();
     SavedCharacterEnvelope {
-        character_id: "sd14.fixture.pf1-human-fighter-level1".to_owned(),
-        revision_id: "sd14.fixture.pf1-human-fighter-level1.rev.1".to_owned(),
+        character_id: "fixture.pf1-human-fighter-level1".to_owned(),
+        revision_id: "fixture.pf1-human-fighter-level1.rev.1".to_owned(),
         revision_kind: SavedCharacterRevisionKind::Authoritative,
         saved_at: "2026-06-30T00:00:00Z".to_owned(),
         schema_version: 1,
         app_or_runtime_version: "codex-dev".to_owned(),
         content_or_rules_provenance: "pf1.core_rulebook".to_owned(),
         game_system: "pf1".to_owned(),
-        latest_authoritative_revision_ref: "sd14.fixture.pf1-human-fighter-level1.rev.1".to_owned(),
+        latest_authoritative_revision_ref: "fixture.pf1-human-fighter-level1.rev.1".to_owned(),
         display_label: "PF1 Human Fighter Level 1".to_owned(),
         character_input,
     }
@@ -98,11 +98,11 @@ fn checked_in_fixture_loads_as_bounded_envelope_shape() {
 
     assert_eq!(
         envelope.character_id,
-        "sd14.fixture.pf1-human-fighter-level1"
+        "fixture.pf1-human-fighter-level1"
     );
     assert_eq!(
         envelope.revision_id,
-        "sd14.fixture.pf1-human-fighter-level1.rev.1"
+        "fixture.pf1-human-fighter-level1.rev.1"
     );
     assert_eq!(
         envelope.revision_kind,
@@ -158,7 +158,7 @@ fn missing_envelope_file_fails_honestly() {
     fs::write(
         root.join("authoritative_character_input.txt"),
         include_str!(
-            "../fixtures/sd14/pf1_human_fighter_level1_saved_character/authoritative_character_input.txt"
+            "../fixtures/saved_characters/pf1_human_fighter_level1_saved_character/authoritative_character_input.txt"
         ),
     )
     .expect("should be able to write fixture file");
@@ -178,7 +178,7 @@ fn missing_character_input_file_fails_honestly() {
     let root = fresh_temp_dir("sd14-missing-character-input");
     fs::write(
         root.join("envelope.txt"),
-        include_str!("../fixtures/sd14/pf1_human_fighter_level1_saved_character/envelope.txt"),
+        include_str!("../fixtures/saved_characters/pf1_human_fighter_level1_saved_character/envelope.txt"),
     )
     .expect("should be able to write fixture file");
 
@@ -210,7 +210,7 @@ fn envelope_missing_character_id_fails_honestly() {
     fs::write(
         root.join("authoritative_character_input.txt"),
         include_str!(
-            "../fixtures/sd14/pf1_human_fighter_level1_saved_character/authoritative_character_input.txt"
+            "../fixtures/saved_characters/pf1_human_fighter_level1_saved_character/authoritative_character_input.txt"
         ),
     )
     .expect("should be able to write character input file");
@@ -243,7 +243,7 @@ fn envelope_missing_revision_id_fails_honestly() {
     fs::write(
         root.join("authoritative_character_input.txt"),
         include_str!(
-            "../fixtures/sd14/pf1_human_fighter_level1_saved_character/authoritative_character_input.txt"
+            "../fixtures/saved_characters/pf1_human_fighter_level1_saved_character/authoritative_character_input.txt"
         ),
     )
     .expect("should be able to write character input file");

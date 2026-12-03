@@ -38,13 +38,13 @@ use codex::rules_core::pilot_compute::{
 use codex::rules_core::pilot_view_model::PilotViewModel;
 
 const BARBARIAN_LEVEL6_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_barbarian_level6_sd13_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_barbarian_level6_deterministic_input.txt"
 );
 const BARBARIAN_LEVEL7_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_barbarian_level7_sd13_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_barbarian_level7_deterministic_input.txt"
 );
 const BARBARIAN_LEVEL12_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_barbarian_level12_sd18_widening_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_barbarian_level12_widening_deterministic_input.txt"
 );
 
 fn damage_reduction_for(fixture: &str) -> Option<i16> {

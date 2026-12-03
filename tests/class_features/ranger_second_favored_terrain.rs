@@ -45,10 +45,10 @@ use crate::common;
 use common::{load, explanation, has_explanation};
 
 const RANGER_LEVEL8_BASELINE_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_ranger_level8_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_ranger_level8_deterministic_input.txt");
 
 const RANGER_SECOND_TERRAIN_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_ranger_level8_sd13_second_favored_terrain_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_ranger_level8_second_favored_terrain_deterministic_input.txt"
 );
 
 const FIGHTER_FIXTURE: &str = include_str!(

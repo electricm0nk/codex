@@ -87,11 +87,11 @@ use codex::rules_core::pilot_compute::PilotBaseChassisComputation;
 use crate::common::{explanation, has_explanation};
 
 const RANGER_LEVEL12_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_ranger_level12_sd18_camouflage_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_ranger_level12_camouflage_deterministic_input.txt"
 );
 
 const RANGER_LEVEL13_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_ranger_level13_sd18_third_favored_terrain_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_ranger_level13_third_favored_terrain_deterministic_input.txt"
 );
 
 
@@ -399,15 +399,15 @@ fn ranger_level12_truth_is_unchanged_by_this_slice() {
 // moves once more to level 21 (a pure implementation-gate check, since PF1
 // has no 21st character level).
 
-crate::sd18_boundary_neg_control_test!(ranger_level_21_is_not_promoted_by_this_slice, "ranger_level13", RANGER_LEVEL13_FIXTURE);
+crate::boundary_neg_control_test!(ranger_level_21_is_not_promoted_by_this_slice, "ranger_level13", RANGER_LEVEL13_FIXTURE);
 
 // ----- Negative control: the ranger path must not leak onto other classes -----
 
-crate::sd18_fighter_neg_control_test!(fighter_does_not_gain_ranger_level13_recognition, "ranger");
+crate::fighter_neg_control_test!(fighter_does_not_gain_ranger_level13_recognition, "ranger");
 
 // ----- Negative control: multiclass Ranger is not promoted -----
 
-crate::sd18_multiclass_neg_control_test!(multiclass_ranger_level13_is_not_promoted_by_this_slice, "ranger_level13", RANGER_LEVEL13_FIXTURE);
+crate::multiclass_neg_control_test!(multiclass_ranger_level13_is_not_promoted_by_this_slice, "ranger_level13", RANGER_LEVEL13_FIXTURE);
 
 // ----- Control plane: the matrix note names the level-13 widening -----
 

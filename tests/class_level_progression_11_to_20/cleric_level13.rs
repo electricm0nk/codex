@@ -50,11 +50,11 @@
 use crate::common::explanation;
 
 const CLERIC_LEVEL12_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_cleric_level12_sd18_widening_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_cleric_level12_widening_deterministic_input.txt"
 );
 
 const CLERIC_LEVEL13_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_cleric_level13_sd18_widening_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_cleric_level13_widening_deterministic_input.txt"
 );
 
 
@@ -228,15 +228,15 @@ fn cleric_level12_truth_is_unchanged_by_this_slice() {
 // applied to tests/sd18_ranger_level13_widening.rs when
 // MAX_SUPPORTED_RANGER_LEVEL widened from 13 to 14.)
 
-crate::sd18_boundary_neg_control_test!(cleric_level_21_is_not_promoted_by_this_slice, "cleric_level13", CLERIC_LEVEL13_FIXTURE);
+crate::boundary_neg_control_test!(cleric_level_21_is_not_promoted_by_this_slice, "cleric_level13", CLERIC_LEVEL13_FIXTURE);
 
 // ----- Negative control: the cleric path must not leak onto other classes -----
 
-crate::sd18_fighter_neg_control_test!(fighter_does_not_gain_cleric_level13_recognition, "cleric");
+crate::fighter_neg_control_test!(fighter_does_not_gain_cleric_level13_recognition, "cleric");
 
 // ----- Negative control: multiclass Cleric is not promoted -----
 
-crate::sd18_multiclass_neg_control_test!(multiclass_cleric_level13_is_not_promoted_by_this_slice, "cleric_level13", CLERIC_LEVEL13_FIXTURE);
+crate::multiclass_neg_control_test!(multiclass_cleric_level13_is_not_promoted_by_this_slice, "cleric_level13", CLERIC_LEVEL13_FIXTURE);
 
 // ----- Control plane: the matrix note names the level-13 widening -----
 

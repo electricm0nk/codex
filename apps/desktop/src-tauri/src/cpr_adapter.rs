@@ -1147,7 +1147,7 @@ pub(crate) mod tests {
 
         let pf_root = characters_root.join("pf");
         let pf_fixture = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-            .join("../../../tests/fixtures/sd14/pf1_human_fighter_level1_saved_character");
+            .join("../../../tests/fixtures/saved_characters/pf1_human_fighter_level1_saved_character");
         let pf = codex::saved_character::local_store::SavedCharacterStore::load(&pf_fixture).expect("the PF fixture loads");
         codex::saved_character::local_store::SavedCharacterStore::save(&pf, &pf_root).expect("saves");
         assert!(adapter.load_saved_character(&pf_root).is_err_and(|e| e.contains("not 'cyberpunk-red'")));

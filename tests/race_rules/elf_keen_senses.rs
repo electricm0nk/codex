@@ -28,7 +28,7 @@ use crate::common;
 use common::{load, explanation};
 
 const ELF_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_elf_fighter_level1_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_elf_fighter_level1_deterministic_input.txt");
 
 const KEEN_SENSES_ID: &str = "race.elf.trait_bundle.keen_senses";
 

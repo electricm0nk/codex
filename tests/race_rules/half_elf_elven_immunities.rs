@@ -43,7 +43,7 @@ use crate::common;
 use common::{load, explanation};
 
 const HALF_ELF_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_half_elf_fighter_level1_sd13_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_half_elf_fighter_level1_deterministic_input.txt"
 );
 
 const ELVEN_IMMUNITIES_ID: &str = "race.half_elf.trait_bundle.elven_immunities";
@@ -119,7 +119,7 @@ fn human_input_does_not_surface_half_elf_elven_immunities_record() {
 #[test]
 fn elf_input_does_not_surface_half_elf_elven_immunities_record() {
     let fixture = include_str!(
-        "../fixtures/rules_core/pf1_elf_fighter_level1_sd13_deterministic_input.txt"
+        "../fixtures/rules_core/pf1_elf_fighter_level1_deterministic_input.txt"
     );
     let input = load(fixture);
     let computation = compute_pilot_base_chassis(&input);

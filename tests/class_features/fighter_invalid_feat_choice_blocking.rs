@@ -28,9 +28,9 @@ use common::load;
 const LEVEL_1_FIXTURE: &str =
     include_str!("../fixtures/rules_core/pf1_human_fighter_level1_ge06_deterministic_input.txt");
 const LEVEL_2_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_fighter_level2_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_fighter_level2_deterministic_input.txt");
 const LEVEL_3_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_fighter_level3_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_fighter_level3_deterministic_input.txt");
 
 /// Return the claim-blocking diagnostics that name the non-canonical feat-choice seam.
 fn feat_choice_blocks(

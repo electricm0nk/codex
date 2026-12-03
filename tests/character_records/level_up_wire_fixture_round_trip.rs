@@ -1,6 +1,6 @@
 //! SD-20 Epic 7 (Level Up grant model) wire-fixture parity test.
 //!
-//! Reads `tests/fixtures/wire/sd20/level_up_parity.json` and asserts the
+//! Reads `tests/fixtures/wire/parity/level_up_parity.json` and asserts the
 //! real `level_up::compute_level_up_grants` seam's output matches the
 //! fixture's `expected_output` exactly, on the fields that matter (grant
 //! name fragment, source-table provenance, and effect value -- see the
@@ -229,7 +229,7 @@ fn parse_json(input: &str) -> Json {
 
 fn load_fixture() -> Json {
     let mut path = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
-    path.push("tests/fixtures/wire/sd20/level_up_parity.json");
+    path.push("tests/fixtures/wire/parity/level_up_parity.json");
     let raw = fs::read_to_string(&path).unwrap_or_else(|err| panic!("failed to read fixture at {path:?}: {err}"));
     parse_json(&raw)
 }

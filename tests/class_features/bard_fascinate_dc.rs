@@ -31,7 +31,7 @@ use crate::common;
 use common::{load, explanation};
 
 const BARD_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_bard_level1_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_bard_level1_deterministic_input.txt");
 
 const FASCINATE_DC_ID: &str = "class_chassis.bard.fascinate_dc";
 const FASCINATE_AFFECTED_CREATURES_ID: &str = "class_chassis.bard.fascinate_affected_creatures";

@@ -25,9 +25,9 @@ use crate::common;
 use common::{load, explanation, has_explanation};
 
 const PALADIN_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_paladin_level1_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_paladin_level1_deterministic_input.txt");
 const RANGER_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_ranger_level1_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_ranger_level1_deterministic_input.txt");
 
 // (A `claim_blocking` helper used to live here. Both blanket hybrid burden
 // diagnostics this file pinned have since been retired -- the class-feature one

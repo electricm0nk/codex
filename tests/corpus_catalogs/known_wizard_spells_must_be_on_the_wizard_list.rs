@@ -60,7 +60,7 @@ use crate::common;
 use common::load;
 
 const WIZARD_LEVEL_3_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_wizard_level3_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_wizard_level3_deterministic_input.txt");
 
 /// The exact diagnostic id `unmet_wizard_spellbook_conditions`'s unmet list
 /// is reported under (both diagnostics carry the same joined list; this is

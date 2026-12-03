@@ -33,7 +33,7 @@ const HALF_ORC_SUBJECT_ID: &str = "race:half-orc";
 #[test]
 fn half_orc_fighter_pilot_emits_bounded_semantics_diagnostic_not_generic_unverified() {
     const HALF_ORC_FIGHTER_FIXTURE: &str = include_str!(
-        "../fixtures/rules_core/pf1_half_orc_fighter_level1_sd13_deterministic_input.txt"
+        "../fixtures/rules_core/pf1_half_orc_fighter_level1_deterministic_input.txt"
     );
 
     let loaded = load_character_input_fixture(HALF_ORC_FIGHTER_FIXTURE);
@@ -91,7 +91,7 @@ fn half_orc_fighter_pilot_emits_bounded_semantics_diagnostic_not_generic_unverif
 #[test]
 fn half_orc_fighter_pilot_does_not_emit_human_race_explanations() {
     const HALF_ORC_FIGHTER_FIXTURE: &str = include_str!(
-        "../fixtures/rules_core/pf1_half_orc_fighter_level1_sd13_deterministic_input.txt"
+        "../fixtures/rules_core/pf1_half_orc_fighter_level1_deterministic_input.txt"
     );
 
     let loaded = load_character_input_fixture(HALF_ORC_FIGHTER_FIXTURE);
@@ -118,7 +118,7 @@ fn half_orc_fighter_pilot_receipt_remains_computed_with_only_race_gap() {
     use codex::rules_core::pilot_compute::{HeadlessReceiptStatus, build_pilot_headless_receipt};
 
     const HALF_ORC_FIGHTER_FIXTURE: &str = include_str!(
-        "../fixtures/rules_core/pf1_half_orc_fighter_level1_sd13_deterministic_input.txt"
+        "../fixtures/rules_core/pf1_half_orc_fighter_level1_deterministic_input.txt"
     );
 
     let loaded = load_character_input_fixture(HALF_ORC_FIGHTER_FIXTURE);

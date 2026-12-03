@@ -43,10 +43,10 @@ use crate::common;
 use common::load;
 
 const MONK_LEVEL2_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_monk_level2_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_monk_level2_deterministic_input.txt");
 
 const MONK_SECOND_FEAT_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_monk_level2_sd13_second_bonus_feat_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_monk_level2_second_bonus_feat_deterministic_input.txt"
 );
 
 const FIGHTER_FIXTURE: &str = include_str!(

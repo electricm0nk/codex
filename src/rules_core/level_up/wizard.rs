@@ -35,7 +35,7 @@
 //! granted), the arcane school specialization choice recognition (gated
 //! on the canonical deterministic Evocation-specialist / Necromancy-and-
 //! Transmutation-opposed selection, exactly as
-//! `tests/fixtures/rules_core/pf1_human_wizard_level1_sd13_deterministic_input.txt`
+//! `tests/fixtures/rules_core/pf1_human_wizard_level1_deterministic_input.txt`
 //! already establishes), the specialist bonus spell slot flat count
 //! ladder, and the two Evocation school powers' flat magnitudes (Intense
 //! Spells' bonus damage, Force Missile's uses-per-day pool) — are

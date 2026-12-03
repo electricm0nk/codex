@@ -38,7 +38,7 @@ use crate::common;
 use common::load;
 
 const FIGHTER4_WIZARD1_SPLIT_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_fighter4_wizard1_sd24_multiclass_split_input.txt"
+    "../fixtures/rules_core/pf1_human_fighter4_wizard1_multiclass_split_input.txt"
 );
 
 // ----- Pillar 1: base chassis (BAB / save) stacking at the split level -----

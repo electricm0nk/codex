@@ -29,7 +29,7 @@ use crate::common;
 use common::{load, explanation};
 
 const HALFLING_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_halfling_fighter_level1_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_halfling_fighter_level1_deterministic_input.txt");
 
 const KEEN_SENSES_ID: &str = "race.halfling.trait_bundle.keen_senses";
 

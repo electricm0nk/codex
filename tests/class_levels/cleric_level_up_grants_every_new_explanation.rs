@@ -67,7 +67,7 @@ use crate::common;
 use common::load;
 
 const CLERIC_LEVEL1_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_cleric_level1_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_cleric_level1_deterministic_input.txt");
 
 const CLERIC_RECOGNITION_ID: &str = "class_chassis.spell_baseline.cleric";
 const CLERIC_EXPLANATION_PREFIX: &str = "class_chassis.cleric.";

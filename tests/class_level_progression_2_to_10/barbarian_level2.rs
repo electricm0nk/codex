@@ -61,15 +61,15 @@ use crate::common::{load, explanation};
 use crate::rows::{multiclass_negative_controls, recognition_negative_controls};
 
 const BARBARIAN_LEVEL1_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_barbarian_level1_sd13_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_barbarian_level1_deterministic_input.txt"
 );
 
 const BARBARIAN_LEVEL2_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_barbarian_level2_sd13_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_barbarian_level2_deterministic_input.txt"
 );
 
 const BARBARIAN_LEVEL1_LOW_CONSTITUTION_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_barbarian_level1_low_constitution_sd13_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_barbarian_level1_low_constitution_deterministic_input.txt"
 );
 
 const FIGHTER_FIXTURE: &str = include_str!(

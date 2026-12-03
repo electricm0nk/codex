@@ -67,7 +67,7 @@ use crate::common;
 use common::{load, explanation, has_explanation};
 
 const WIZARD_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_wizard_level1_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_wizard_level1_deterministic_input.txt");
 
 const RECOGNITION_ID: &str = "class_chassis.spell_baseline.wizard";
 const SCRIBE_SCROLL_EXPLANATION_ID: &str = "class_chassis.wizard.scribe_scroll";

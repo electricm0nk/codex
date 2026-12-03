@@ -20,7 +20,7 @@
 //! ## Acceptance scope
 //!
 //! The deterministic chosen-state fixture is loaded from
-//! `tests/fixtures/rules_core/pf1_human_fighter_level5_sd18_preloop_deterministic_input.txt`.
+//! `tests/fixtures/rules_core/pf1_human_fighter_level5_preloop_deterministic_input.txt`.
 //! The synthetic corpus is built in `/tmp` via the
 //! `TestCorpus::new` helper, mirroring the SD-17 test pattern.
 //!
@@ -54,7 +54,7 @@ use codex::rules_core::pilot_compute::compute_pilot_base_chassis;
 use codex::rules_core::source_content::{SourceRef, SourceContentKind};
 
 const DETERMINISTIC_FIXTURE: &str =
-    include_str!("../../../tests/fixtures/rules_core/pf1_human_fighter_level5_sd18_preloop_deterministic_input.txt");
+    include_str!("../../../tests/fixtures/rules_core/pf1_human_fighter_level5_preloop_deterministic_input.txt");
 
 // =============================================================================
 // TestCorpus — synthetic on-disk PCC + LST corpus

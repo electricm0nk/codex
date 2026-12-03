@@ -45,10 +45,10 @@ use crate::common;
 use common::{load, explanation};
 
 const BARBARIAN_LEVEL10_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_barbarian_level10_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_barbarian_level10_deterministic_input.txt");
 
 const BARBARIAN_LEVEL11_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_barbarian_level11_sd18_greater_rage_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_barbarian_level11_greater_rage_deterministic_input.txt"
 );
 
 const FIGHTER_FIXTURE: &str = include_str!(

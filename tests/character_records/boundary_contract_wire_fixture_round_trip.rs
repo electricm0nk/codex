@@ -3,7 +3,7 @@
 //!
 //! Per `SD-20-rules-engine-completeness-loop-instruction.md` Step 5 and
 //! `technical-design.md` §1.2, wire-fixture parity tests are golden JSON
-//! files at `tests/fixtures/wire/sd20/<criterion>.json` shaped as
+//! files at `tests/fixtures/wire/parity/<criterion>.json` shaped as
 //! `{ "name", "input", "expected_output", "expected_diagnostics" }`. This
 //! is Epic 1's fourth and final work-unit (after `CharacterInput` types,
 //! `PilotReceipt` types, and the printed-sheet cell map): the first parity
@@ -17,7 +17,7 @@
 //! This crate has no `serde`/`serde_json` dependency (`Cargo.toml` has an
 //! empty `[dependencies]` table), and adding one is out of this cycle's
 //! file-touch partition (Epic 1 cycles touch `src/rules_core/contract.rs`,
-//! `docs/release/SD-20/boundary-contract.md`, and `tests/fixtures/wire/sd20/*.json`
+//! `docs/release/SD-20/boundary-contract.md`, and `tests/fixtures/wire/parity/*.json`
 //! plus `tests/sd20_<criterion>.rs` only — not `Cargo.toml`). So this test
 //! file carries a small self-contained JSON reader (object/array/string/
 //! number/bool/null) built on `std` alone, used only to parse this
@@ -261,7 +261,7 @@ fn parse_json(input: &str) -> Json {
 
 fn load_fixture() -> Json {
     let mut path = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
-    path.push("tests/fixtures/wire/sd20/boundary_contract_parity.json");
+    path.push("tests/fixtures/wire/parity/boundary_contract_parity.json");
     let raw = fs::read_to_string(&path)
         .unwrap_or_else(|err| panic!("failed to read fixture at {path:?}: {err}"));
     parse_json(&raw)

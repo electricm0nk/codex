@@ -51,11 +51,11 @@ use crate::common;
 use common::{load, explanation};
 
 const MONK_LEVEL12_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_monk_level12_sd18_widening_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_monk_level12_widening_deterministic_input.txt"
 );
 
 const MONK_LEVEL20_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_monk_level20_sd49_capstone_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_monk_level20_capstone_deterministic_input.txt"
 );
 
 const FIGHTER_FIXTURE: &str = include_str!(
@@ -315,7 +315,7 @@ fn monk_level19_perfect_self_is_correctly_absent() {
 #[test]
 fn monk_level11_stays_below_every_capstone_gate() {
     let level_11_fixture = include_str!(
-        "../fixtures/rules_core/pf1_human_monk_level11_sd18_diamond_body_deterministic_input.txt"
+        "../fixtures/rules_core/pf1_human_monk_level11_diamond_body_deterministic_input.txt"
     );
     let input = load(level_11_fixture);
     let computation = compute_pilot_base_chassis(&input);

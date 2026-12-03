@@ -38,10 +38,10 @@ use crate::common;
 use common::load;
 
 const FIGHTER9_WIZARD1_LV10_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_fighter9_wizard1_sd24_multiclass_lv10_input.txt"
+    "../fixtures/rules_core/pf1_human_fighter9_wizard1_multiclass_lv10_input.txt"
 );
 const WIZARD9_FIGHTER1_LV10_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_wizard9_fighter1_sd24_multiclass_lv10_input.txt"
+    "../fixtures/rules_core/pf1_human_wizard9_fighter1_multiclass_lv10_input.txt"
 );
 
 /// A solo clone of `base`'s own posture (feats/choices/abilities), at a

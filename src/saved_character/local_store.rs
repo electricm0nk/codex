@@ -984,7 +984,7 @@ mod tests {
 
     fn pf_fixture_root() -> std::path::PathBuf {
         std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-            .join("tests/fixtures/sd14/pf1_human_fighter_level1_saved_character")
+            .join("tests/fixtures/saved_characters/pf1_human_fighter_level1_saved_character")
     }
 
     /// A characters root holding one Pathfinder character and one Cyberpunk RED directory
@@ -1033,15 +1033,15 @@ mod tests {
         let pf = SavedCharacterStore::load(&pf_fixture_root()).expect("the PF fixture loads");
         assert_eq!(
             render_envelope(&pf),
-            "character_id = sd14.fixture.pf1-human-fighter-level1\n\
-             revision_id = sd14.fixture.pf1-human-fighter-level1.rev.1\n\
+            "character_id = fixture.pf1-human-fighter-level1\n\
+             revision_id = fixture.pf1-human-fighter-level1.rev.1\n\
              revision_kind = authoritative\n\
              saved_at = 2026-06-30T00:00:00Z\n\
              schema_version = 1\n\
              app_or_runtime_version = codex-dev\n\
              content_or_rules_provenance = pf1.core_rulebook\n\
              game_system = pf1\n\
-             latest_authoritative_revision_ref = sd14.fixture.pf1-human-fighter-level1.rev.1\n\
+             latest_authoritative_revision_ref = fixture.pf1-human-fighter-level1.rev.1\n\
              display_label = PF1 Human Fighter Level 1\n"
         );
     }

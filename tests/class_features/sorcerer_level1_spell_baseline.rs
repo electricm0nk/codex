@@ -51,7 +51,7 @@ use crate::common;
 use common::{load, explanation, has_explanation};
 
 const SORCERER_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_sorcerer_level1_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_sorcerer_level1_deterministic_input.txt");
 
 const RECOGNITION_ID: &str = "class_chassis.spell_baseline.sorcerer";
 const ESCHEW_MATERIALS_EXPLANATION_ID: &str = "class_chassis.sorcerer.eschew_materials";

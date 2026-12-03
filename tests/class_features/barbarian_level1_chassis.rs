@@ -49,11 +49,11 @@ use crate::common;
 use common::{load, explanation, has_explanation};
 
 const BARBARIAN_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_barbarian_level1_sd13_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_barbarian_level1_deterministic_input.txt"
 );
 
 const BARBARIAN_LOW_CONSTITUTION_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_barbarian_level1_low_constitution_sd13_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_barbarian_level1_low_constitution_deterministic_input.txt"
 );
 
 fn claim_blocking<'a>(
@@ -448,7 +448,7 @@ fn fighter_paladin_ranger_do_not_gain_barbarian_recognition() {
 
     // Paladin must stay a blocked hybrid baseline, never a barbarian baseline.
     let paladin = load(include_str!(
-        "../fixtures/rules_core/pf1_human_paladin_level1_sd13_deterministic_input.txt"
+        "../fixtures/rules_core/pf1_human_paladin_level1_deterministic_input.txt"
     ));
     let paladin_computation = compute_pilot_base_chassis(&paladin);
     assert!(
@@ -475,7 +475,7 @@ fn fighter_paladin_ranger_do_not_gain_barbarian_recognition() {
 
     // Ranger must stay a blocked hybrid baseline, never a barbarian baseline.
     let ranger = load(include_str!(
-        "../fixtures/rules_core/pf1_human_ranger_level1_sd13_deterministic_input.txt"
+        "../fixtures/rules_core/pf1_human_ranger_level1_deterministic_input.txt"
     ));
     let ranger_computation = compute_pilot_base_chassis(&ranger);
     assert!(

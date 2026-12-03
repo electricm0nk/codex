@@ -37,19 +37,19 @@ use crate::common;
 use common::{load, explanation};
 
 const PALADIN_LEVEL3_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_paladin_level3_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_paladin_level3_deterministic_input.txt");
 const PALADIN_LEVEL4_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_paladin_level4_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_paladin_level4_deterministic_input.txt");
 const PALADIN_LEVEL5_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_paladin_level5_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_paladin_level5_deterministic_input.txt");
 const PALADIN_LEVEL7_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_paladin_level7_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_paladin_level7_deterministic_input.txt");
 const PALADIN_LEVEL8_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_paladin_level8_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_paladin_level8_deterministic_input.txt");
 const PALADIN_LEVEL9_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_paladin_level9_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_paladin_level9_deterministic_input.txt");
 const PALADIN_LEVEL10_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_paladin_level10_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_paladin_level10_deterministic_input.txt");
 
 const FIGHTER_FIXTURE: &str = include_str!(
     "../fixtures/rules_core/pf1_human_fighter_level1_ge06_deterministic_input.txt"

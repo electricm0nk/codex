@@ -28,10 +28,10 @@ use crate::common;
 use common::load;
 
 const ROGUE_LEVEL4_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_rogue_level4_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_rogue_level4_deterministic_input.txt");
 
 const ROGUE_SECOND_TALENT_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_rogue_level4_sd13_second_talent_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_rogue_level4_second_talent_deterministic_input.txt"
 );
 
 const FIGHTER_FIXTURE: &str = include_str!(

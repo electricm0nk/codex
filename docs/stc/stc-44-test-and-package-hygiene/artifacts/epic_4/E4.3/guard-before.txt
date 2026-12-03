@@ -1,0 +1,31 @@
+package-name guard (count only; does not fail the build)
+  file_or_folder_name      258
+  test_or_function_name    3
+  other_identifier         205
+  string_or_data           2714
+  package_path_read        0
+by top folder:
+  .github                  44
+  apps                     459
+  crates                   189
+  data                     301
+  schemas                  54
+  scripts                  255
+  src                      116
+  tests                    1754
+  tools                    8
+comment hits (not counted): 10396
+legacy wire values (listed, not counted):
+  docs/release/SD-16/release-notes.md  retire in 0.46  (19: apps/desktop/src/boundary/loadUpdateAction.test.ts:89, apps/desktop/src/update/controllerAdapter.test.ts:43, apps/desktop/src/update/fetch.test.ts:100, apps/desktop/src/update/parseUpdateManifest.test.ts:155, apps/desktop/src/update/parseUpdateManifest.test.ts:172, apps/desktop/src/update/parseUpdateManifest.test.ts:210, apps/desktop/src/update/parseUpdateManifest.test.ts:251, apps/desktop/src/update/parseUpdateManifest.test.ts:29, scripts/package_name_guard.py:54, scripts/package_name_guard_baseline.json:52, scripts/release/__tests__/fixtures/manifest-bad-hash.json:9, scripts/release/__tests__/fixtures/manifest-good.json:9, scripts/release/write_release_manifest.py:66, tests/fixtures/update/update-manifest.json:9, tests/fixtures/update/update-manifest.missing-signature-allowed.json:9, tools/release/test_check_release_manifest_against_dev_schema.py:34, tools/release/test_emit_channel_index.py:37, tools/release/test_verify_release_consistency.py:31, tools/release/test_write_release_manifest.py:106)
+total counted: 3180
+does not cover:
+  - a package referenced another way (a card id alone, a date, a bundle title)
+  - JS regex literals and template ${...} nesting: a template is one string
+  - JSX text between tags is read as code (other_identifier), not as a string
+  - Python docstrings are recognised by shape (a bare triple-quoted statement), not by AST
+  - shell: $'...' strings and nested command substitution quoting
+  - YAML/TOML multi-line quoted scalars: a quote closes at end of line
+  - binary files (git grep -I) and untracked files
+  - extensions outside the C-style, hash-comment and data maps are read as data
+  - HTML: script code is read as data (string_or_data), not split into identifiers and strings
+  - txt/tsv/csv/lst/pcg: '#' opens a comment only at line start; a format with another comment mark is all data

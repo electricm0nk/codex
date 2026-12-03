@@ -54,10 +54,10 @@ use crate::common::{load, explanation};
 use crate::rows::{multiclass_negative_controls, recognition_negative_controls};
 
 const BARD_LEVEL2_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_bard_level2_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_bard_level2_deterministic_input.txt");
 
 const BARD_LEVEL3_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_bard_level3_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_bard_level3_deterministic_input.txt");
 
 const FIGHTER_FIXTURE: &str =
     include_str!("../fixtures/rules_core/pf1_human_fighter_level1_ge06_deterministic_input.txt");

@@ -34,16 +34,16 @@ use crate::common;
 use common::load;
 
 const SORCERER_LEVEL1_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_sorcerer_level1_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_sorcerer_level1_deterministic_input.txt");
 const SORCERER_LEVEL3_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_sorcerer_level3_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_sorcerer_level3_deterministic_input.txt");
 const SORCERER_LEVEL9_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_sorcerer_level9_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_sorcerer_level9_deterministic_input.txt");
 const SORCERER_LEVEL15_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_sorcerer_level15_sd18_widening_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_sorcerer_level15_widening_deterministic_input.txt"
 );
 const SORCERER_LEVEL20_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_sorcerer_level20_sd18_widening_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_sorcerer_level20_widening_deterministic_input.txt"
 );
 
 const NATURAL_ARMOR_EXPLANATION_ID: &str =

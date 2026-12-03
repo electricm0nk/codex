@@ -1589,16 +1589,16 @@ mod race_ability_modifier_parity_tests {
     use crate::rules_core::character_input::{load_character_input_fixture, CharacterInput};
 
     const ELF_FIXTURE: &str = include_str!(
-        "../../../tests/fixtures/rules_core/pf1_elf_fighter_level1_sd13_deterministic_input.txt"
+        "../../../tests/fixtures/rules_core/pf1_elf_fighter_level1_deterministic_input.txt"
     );
     const DWARF_FIXTURE: &str = include_str!(
-        "../../../tests/fixtures/rules_core/pf1_dwarf_fighter_level1_sd13_deterministic_input.txt"
+        "../../../tests/fixtures/rules_core/pf1_dwarf_fighter_level1_deterministic_input.txt"
     );
     const GNOME_FIXTURE: &str = include_str!(
-        "../../../tests/fixtures/rules_core/pf1_gnome_fighter_level1_sd13_race_semantics_recognition_input.txt"
+        "../../../tests/fixtures/rules_core/pf1_gnome_fighter_level1_race_semantics_recognition_input.txt"
     );
     const HALFLING_FIXTURE: &str = include_str!(
-        "../../../tests/fixtures/rules_core/pf1_halfling_fighter_level1_sd13_deterministic_input.txt"
+        "../../../tests/fixtures/rules_core/pf1_halfling_fighter_level1_deterministic_input.txt"
     );
 
     fn load(fixture: &str) -> CharacterInput {

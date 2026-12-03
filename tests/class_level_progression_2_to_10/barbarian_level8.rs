@@ -77,11 +77,11 @@ use crate::common::{load, explanation};
 use crate::rows::{multiclass_negative_controls, recognition_negative_controls};
 
 const BARBARIAN_LEVEL7_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_barbarian_level7_sd13_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_barbarian_level7_deterministic_input.txt"
 );
 
 const BARBARIAN_LEVEL8_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_barbarian_level8_sd13_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_barbarian_level8_deterministic_input.txt"
 );
 
 const FIGHTER_FIXTURE: &str = include_str!(

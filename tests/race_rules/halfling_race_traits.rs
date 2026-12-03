@@ -30,7 +30,7 @@ use crate::common;
 use common::{load, explanation, has_explanation};
 
 const HALFLING_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_halfling_fighter_level1_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_halfling_fighter_level1_deterministic_input.txt");
 const FIGHTER_FIXTURE: &str = include_str!(
     "../fixtures/rules_core/pf1_human_fighter_level1_ge06_deterministic_input.txt"
 );

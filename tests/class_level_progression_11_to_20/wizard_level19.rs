@@ -76,11 +76,11 @@
 use crate::common::explanation;
 
 const WIZARD_LEVEL18_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_wizard_level18_sd18_widening_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_wizard_level18_widening_deterministic_input.txt"
 );
 
 const WIZARD_LEVEL19_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_wizard_level19_sd18_widening_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_wizard_level19_widening_deterministic_input.txt"
 );
 
 
@@ -235,7 +235,7 @@ fn wizard_level18_truth_is_unchanged_by_this_slice() {
 
 // ----- Negative control: the wizard path must not leak onto other classes -----
 
-crate::sd18_fighter_neg_control_test!(fighter_does_not_gain_wizard_level19_recognition, "wizard");
+crate::fighter_neg_control_test!(fighter_does_not_gain_wizard_level19_recognition, "wizard");
 
 // ----- Negative control: multiclass Wizard is not promoted -----
 

@@ -58,7 +58,7 @@ use crate::common;
 use common::{load, explanation, has_explanation};
 
 const BARD_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_bard_level1_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_bard_level1_deterministic_input.txt");
 
 const RECOGNITION_ID: &str = "class_chassis.spell_baseline.bard";
 const BARDIC_KNOWLEDGE_ID: &str = "class_chassis.bard.bardic_knowledge";
@@ -568,7 +568,7 @@ fn fighter_sorcerer_and_rogue_do_not_gain_bard_recognition() {
 
     // The accepted Sorcerer baseline must stay a Sorcerer baseline, never a Bard baseline.
     let sorcerer = load(include_str!(
-        "../fixtures/rules_core/pf1_human_sorcerer_level1_sd13_deterministic_input.txt"
+        "../fixtures/rules_core/pf1_human_sorcerer_level1_deterministic_input.txt"
     ));
     let sorcerer_computation = compute_pilot_base_chassis(&sorcerer);
     assert!(

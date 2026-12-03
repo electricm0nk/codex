@@ -34,10 +34,10 @@ use crate::common;
 use common::load;
 
 const PALADIN_LEVEL10_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_paladin_level10_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_paladin_level10_deterministic_input.txt");
 
 const PALADIN_THREE_MERCIES_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_paladin_level10_sd13_three_mercies_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_paladin_level10_three_mercies_deterministic_input.txt"
 );
 
 const FIGHTER_FIXTURE: &str = include_str!(

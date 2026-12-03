@@ -5,7 +5,7 @@
 //! `SD-20-rules-engine-completeness-loop-instruction.md`'s "What
 //! tabletop-readiness closure actually means for SD-20" §3 ("Epic 8
 //! closed: the canonical tabletop scenario fixture
-//! (`tests/fixtures/wire/sd20/human_fighter_level_1_tabletop.json`)
+//! (`tests/fixtures/wire/parity/human_fighter_level_1_tabletop.json`)
 //! lands; the integration test (`tests/fighter_level1_printed_sheet_end_to_end.rs`)
 //! passes; the engine produces a `PilotReceipt` whose every displayed
 //! sheet cell matches the table cells referenced by `TableCellRef`s").
@@ -111,7 +111,7 @@
 //! `Number(0)` — a fabricated zero presented as a real computed value —
 //! instead of `Blocked`. This was not a new bug introduced by this cycle:
 //! it was already visible in the existing, already-landed
-//! `tests/fixtures/wire/sd20/boundary_contract_parity.json` fixture,
+//! `tests/fixtures/wire/parity/boundary_contract_parity.json` fixture,
 //! whose `expected_diagnostics` names both `combat.baseline_unsupported`
 //! and `skill.selected_modifier.unsupported` as claim-blocking while its
 //! `expected_output.cells` originally showed `sheet.armor_class` /
@@ -192,7 +192,7 @@
 //! one for boundary contract, one each for spellbook / feat prereqs /
 //! skill ranks / equipment effects / damage total / Level Up grants /
 //! integration closure." At Epic 8's original closure only one such
-//! fixture existed on disk. As of this cycle, `tests/fixtures/wire/sd20/`
+//! fixture existed on disk. As of this cycle, `tests/fixtures/wire/parity/`
 //! holds all 8: `boundary_contract_parity.json`,
 //! `human_fighter_level_1_tabletop.json` (this file's own fixture),
 //! `spellbook_parity.json`, `feat_prereqs_parity.json`,
@@ -455,7 +455,7 @@ fn parse_json(input: &str) -> Json {
 
 fn load_fixture() -> Json {
     let mut path = codex_ingest::repo_root();
-    path.push("tests/fixtures/wire/sd20/human_fighter_level_1_tabletop.json");
+    path.push("tests/fixtures/wire/parity/human_fighter_level_1_tabletop.json");
     let raw = fs::read_to_string(&path)
         .unwrap_or_else(|err| panic!("failed to read fixture at {path:?}: {err}"));
     parse_json(&raw)

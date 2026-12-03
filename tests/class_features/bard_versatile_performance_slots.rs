@@ -36,10 +36,10 @@ use crate::common;
 use common::load;
 
 const BARD_LEVEL10_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_bard_level10_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_bard_level10_deterministic_input.txt");
 
 const BARD_THREE_VP_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_bard_level10_sd13_three_versatile_performances_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_bard_level10_three_versatile_performances_deterministic_input.txt"
 );
 
 const FIGHTER_FIXTURE: &str = include_str!(

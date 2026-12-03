@@ -1,6 +1,6 @@
 //! SD-20 Epic 6 (damage-total engine) wire-fixture parity test.
 //!
-//! Reads `tests/fixtures/wire/sd20/damage_total_parity.json` and asserts
+//! Reads `tests/fixtures/wire/parity/damage_total_parity.json` and asserts
 //! the real `damage_total::{resolve_base_damage_dice,
 //! resolve_str_damage_modifier, resolve_critical_threat_range,
 //! resolve_critical_multiplier}` seams' output matches the fixture's
@@ -236,7 +236,7 @@ fn parse_json(input: &str) -> Json {
 
 fn load_fixture() -> Json {
     let mut path = codex_ingest::repo_root();
-    path.push("tests/fixtures/wire/sd20/damage_total_parity.json");
+    path.push("tests/fixtures/wire/parity/damage_total_parity.json");
     let raw = fs::read_to_string(&path).unwrap_or_else(|err| panic!("failed to read fixture at {path:?}: {err}"));
     parse_json(&raw)
 }

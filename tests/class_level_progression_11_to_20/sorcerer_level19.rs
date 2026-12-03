@@ -80,11 +80,11 @@ use codex::rules_core::pilot_compute::PilotBaseChassisComputation;
 use crate::common::explanation;
 
 const SORCERER_LEVEL18_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_sorcerer_level18_sd18_widening_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_sorcerer_level18_widening_deterministic_input.txt"
 );
 
 const SORCERER_LEVEL19_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_sorcerer_level19_sd18_widening_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_sorcerer_level19_widening_deterministic_input.txt"
 );
 
 
@@ -387,11 +387,11 @@ fn sorcerer_level18_truth_is_unchanged_by_this_slice() {
 
 // ----- Negative control: the sorcerer path must not leak onto other classes -----
 
-crate::sd18_fighter_neg_control_test!(fighter_does_not_gain_sorcerer_level19_recognition, "sorcerer");
+crate::fighter_neg_control_test!(fighter_does_not_gain_sorcerer_level19_recognition, "sorcerer");
 
 // ----- Negative control: multiclass Sorcerer is not promoted -----
 
-crate::sd18_multiclass_neg_control_test!(multiclass_sorcerer_level19_is_not_promoted_by_this_slice, "sorcerer_level19", SORCERER_LEVEL19_FIXTURE);
+crate::multiclass_neg_control_test!(multiclass_sorcerer_level19_is_not_promoted_by_this_slice, "sorcerer_level19", SORCERER_LEVEL19_FIXTURE);
 
 // ----- Control plane: the matrix note names the level-19 widening -----
 

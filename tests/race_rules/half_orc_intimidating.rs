@@ -28,7 +28,7 @@ use crate::common;
 use common::{load, explanation};
 
 const HALF_ORC_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_half_orc_fighter_level1_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_half_orc_fighter_level1_deterministic_input.txt");
 
 const INTIMIDATING_ID: &str = "race.half_orc.trait_bundle.intimidating";
 

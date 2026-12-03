@@ -61,11 +61,11 @@
 use crate::common::explanation;
 
 const WIZARD_LEVEL12_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_wizard_level12_sd18_widening_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_wizard_level12_widening_deterministic_input.txt"
 );
 
 const WIZARD_LEVEL13_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_wizard_level13_sd18_widening_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_wizard_level13_widening_deterministic_input.txt"
 );
 
 
@@ -223,11 +223,11 @@ fn wizard_level12_truth_is_unchanged_by_this_slice() {
 // widening tests. PF1 has no 21st character level; this is a pure
 // implementation-gate check only.)
 
-crate::sd18_boundary_neg_control_test!(wizard_level_21_is_not_promoted_by_this_slice, "wizard_level13", WIZARD_LEVEL13_FIXTURE);
+crate::boundary_neg_control_test!(wizard_level_21_is_not_promoted_by_this_slice, "wizard_level13", WIZARD_LEVEL13_FIXTURE);
 
 // ----- Negative control: the wizard path must not leak onto other classes -----
 
-crate::sd18_fighter_neg_control_test!(fighter_does_not_gain_wizard_level13_recognition, "wizard");
+crate::fighter_neg_control_test!(fighter_does_not_gain_wizard_level13_recognition, "wizard");
 
 // ----- Negative control: multiclass Wizard is not promoted -----
 

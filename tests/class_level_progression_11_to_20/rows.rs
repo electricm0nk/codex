@@ -74,7 +74,7 @@ pub fn find_fighter_neg_row(class: &str) -> FighterNegRow {
 /// (previously spelled out per-file) pulled from `FIGHTER_NEG_ROWS` by
 /// class name instead.
 #[macro_export]
-macro_rules! sd18_fighter_neg_control_test {
+macro_rules! fighter_neg_control_test {
     ($fn_name:ident, $class:expr) => {
         #[test]
         fn $fn_name() {
@@ -227,7 +227,7 @@ pub fn parse_class_level_lines(text: &str) -> Vec<(String, u8)> {
 /// substitution actually fired and that the LOADED character carries the
 /// level the row claims, before the original assert runs.
 #[macro_export]
-macro_rules! sd18_boundary_neg_control_test {
+macro_rules! boundary_neg_control_test {
     ($fn_name:ident, $module:expr, $fixture:expr) => {
         #[test]
         fn $fn_name() {
@@ -369,7 +369,7 @@ pub fn find_multiclass_row(module: &str) -> MulticlassNegControlRow {
 }
 
 /// SD-36 Epic C2 vacuity-guard addendum (operator ruling 2026-09-20, see
-/// `sd18_boundary_neg_control_test!`'s doc comment for the finding this
+/// `boundary_neg_control_test!`'s doc comment for the finding this
 /// answers): this is the shape the original 64-row defect lived in.
 /// Beyond proving the substitution fired, this macro additionally proves
 /// the mutated fixture has exactly two `class_level=` lines and that the
@@ -378,7 +378,7 @@ pub fn find_multiclass_row(module: &str) -> MulticlassNegControlRow {
 /// (a literal backslash-n collapses both lines into one, so this count
 /// comes out 1, not 2).
 #[macro_export]
-macro_rules! sd18_multiclass_neg_control_test {
+macro_rules! multiclass_neg_control_test {
     ($fn_name:ident, $module:expr, $fixture:expr) => {
         #[test]
         fn $fn_name() {

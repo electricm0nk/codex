@@ -56,11 +56,11 @@
 use crate::common::explanation;
 
 const MONK_LEVEL11_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_monk_level11_sd18_diamond_body_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_monk_level11_diamond_body_deterministic_input.txt"
 );
 
 const MONK_LEVEL12_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_monk_level12_sd18_widening_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_monk_level12_widening_deterministic_input.txt"
 );
 
 
@@ -290,11 +290,11 @@ fn monk_level_13_was_later_widened_into_the_supported_tranche() {
 
 // ----- Negative control: the monk path must not leak onto other classes -----
 
-crate::sd18_fighter_neg_control_test!(fighter_does_not_gain_monk_level12_recognition, "monk");
+crate::fighter_neg_control_test!(fighter_does_not_gain_monk_level12_recognition, "monk");
 
 // ----- Negative control: multiclass Monk is not promoted -----
 
-crate::sd18_multiclass_neg_control_test!(multiclass_monk_level12_is_not_promoted_by_this_slice, "monk_level12", MONK_LEVEL12_FIXTURE);
+crate::multiclass_neg_control_test!(multiclass_monk_level12_is_not_promoted_by_this_slice, "monk_level12", MONK_LEVEL12_FIXTURE);
 
 // ----- Control plane: the matrix note names the level-12 widening -----
 

@@ -12,7 +12,7 @@
 //!     produces for the same input/corpus -- the wiring composes the
 //!     engine's real output, it does not reinterpret or duplicate it.
 //!     Exercised with a real caster (a level-1 Wizard with `Shield`
-//!     prepared), the same scenario `tests/fixtures/wire/sd20/
+//!     prepared), the same scenario `tests/fixtures/wire/parity/
 //!     spellbook_parity.json` uses, so the parity assertion is not
 //!     vacuously true over an empty `SpellbookCoverage`.
 //! (b) **Honest emptiness, promoted to the wired path**: a Fighter with
@@ -61,7 +61,7 @@ fn empty_corpus(name: &str) -> SourcePackageContent<'static> {
 }
 
 /// A level-1 Wizard with `Shield` prepared -- the same scenario
-/// `tests/fixtures/wire/sd20/spellbook_parity.json` uses, built directly
+/// `tests/fixtures/wire/parity/spellbook_parity.json` uses, built directly
 /// in Rust (per this cycle's brief: "reuse spellbook_parity.json's
 /// scenario or build a similar one").
 fn wizard_with_shield_prepared() -> (CharacterInput, SourcePackageContent<'static>) {

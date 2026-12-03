@@ -45,11 +45,11 @@
 use crate::common::explanation;
 
 const BARBARIAN_LEVEL11_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_barbarian_level11_sd18_greater_rage_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_barbarian_level11_greater_rage_deterministic_input.txt"
 );
 
 const BARBARIAN_LEVEL12_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_barbarian_level12_sd18_widening_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_barbarian_level12_widening_deterministic_input.txt"
 );
 
 
@@ -233,15 +233,15 @@ fn barbarian_level11_truth_is_unchanged_by_this_slice() {
 // 14, mirroring exactly how each earlier per-level Barbarian cycle moved
 // this same negative control's boundary up by one level.
 
-crate::sd18_boundary_neg_control_test!(barbarian_level_21_is_not_promoted_by_this_slice, "barbarian_level12", BARBARIAN_LEVEL12_FIXTURE);
+crate::boundary_neg_control_test!(barbarian_level_21_is_not_promoted_by_this_slice, "barbarian_level12", BARBARIAN_LEVEL12_FIXTURE);
 
 // ----- Negative control: the barbarian path must not leak onto other classes -----
 
-crate::sd18_fighter_neg_control_test!(fighter_does_not_gain_barbarian_level12_recognition, "barbarian");
+crate::fighter_neg_control_test!(fighter_does_not_gain_barbarian_level12_recognition, "barbarian");
 
 // ----- Negative control: multiclass Barbarian is not promoted -----
 
-crate::sd18_multiclass_neg_control_test!(multiclass_barbarian_level12_is_not_promoted_by_this_slice, "barbarian_level12", BARBARIAN_LEVEL12_FIXTURE);
+crate::multiclass_neg_control_test!(multiclass_barbarian_level12_is_not_promoted_by_this_slice, "barbarian_level12", BARBARIAN_LEVEL12_FIXTURE);
 
 // ----- Control plane: the matrix note names the level-12 widening -----
 

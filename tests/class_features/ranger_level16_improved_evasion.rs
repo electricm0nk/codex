@@ -97,11 +97,11 @@ use crate::common;
 use common::{load, explanation, has_explanation};
 
 const RANGER_LEVEL15_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_ranger_level15_sd18_fourth_favored_enemy_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_ranger_level15_fourth_favored_enemy_deterministic_input.txt"
 );
 
 const RANGER_LEVEL16_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_ranger_level16_sd18_improved_evasion_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_ranger_level16_improved_evasion_deterministic_input.txt"
 );
 
 const FIGHTER_FIXTURE: &str = include_str!(

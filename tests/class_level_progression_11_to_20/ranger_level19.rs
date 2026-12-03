@@ -106,11 +106,11 @@ use codex::rules_core::pilot_compute::PilotBaseChassisComputation;
 use crate::common::{explanation, has_explanation};
 
 const RANGER_LEVEL18_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_ranger_level18_sd18_fourth_favored_terrain_and_fifth_combat_style_feat_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_ranger_level18_fourth_favored_terrain_and_fifth_combat_style_feat_deterministic_input.txt"
 );
 
 const RANGER_LEVEL19_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_ranger_level19_sd18_improved_quarry_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_ranger_level19_improved_quarry_deterministic_input.txt"
 );
 
 
@@ -315,11 +315,11 @@ fn ranger_level18_truth_is_unchanged_by_this_slice() {
 
 // ----- Negative control: the ranger path must not leak onto other classes -----
 
-crate::sd18_fighter_neg_control_test!(fighter_does_not_gain_ranger_level19_recognition, "ranger");
+crate::fighter_neg_control_test!(fighter_does_not_gain_ranger_level19_recognition, "ranger");
 
 // ----- Negative control: multiclass Ranger is not promoted -----
 
-crate::sd18_multiclass_neg_control_test!(multiclass_ranger_level19_is_not_promoted_by_this_slice, "ranger_level19", RANGER_LEVEL19_FIXTURE);
+crate::multiclass_neg_control_test!(multiclass_ranger_level19_is_not_promoted_by_this_slice, "ranger_level19", RANGER_LEVEL19_FIXTURE);
 
 // ----- Control plane: the matrix note names the level-19 widening -----
 

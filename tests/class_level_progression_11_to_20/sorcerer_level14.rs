@@ -81,11 +81,11 @@ use codex::rules_core::pilot_compute::PilotBaseChassisComputation;
 use crate::common::explanation;
 
 const SORCERER_LEVEL13_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_sorcerer_level13_sd18_widening_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_sorcerer_level13_widening_deterministic_input.txt"
 );
 
 const SORCERER_LEVEL14_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_sorcerer_level14_sd18_widening_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_sorcerer_level14_widening_deterministic_input.txt"
 );
 
 
@@ -380,15 +380,15 @@ fn sorcerer_level13_truth_is_unchanged_by_this_slice() {
 // (tests/sd18_sorcerer_level20_widening.rs), so this boundary moved to 21
 // (which does not exist in PF1).
 
-crate::sd18_boundary_neg_control_test!(sorcerer_level_21_is_not_promoted_by_this_slice, "sorcerer_level14", SORCERER_LEVEL14_FIXTURE);
+crate::boundary_neg_control_test!(sorcerer_level_21_is_not_promoted_by_this_slice, "sorcerer_level14", SORCERER_LEVEL14_FIXTURE);
 
 // ----- Negative control: the sorcerer path must not leak onto other classes -----
 
-crate::sd18_fighter_neg_control_test!(fighter_does_not_gain_sorcerer_level14_recognition, "sorcerer");
+crate::fighter_neg_control_test!(fighter_does_not_gain_sorcerer_level14_recognition, "sorcerer");
 
 // ----- Negative control: multiclass Sorcerer is not promoted -----
 
-crate::sd18_multiclass_neg_control_test!(multiclass_sorcerer_level14_is_not_promoted_by_this_slice, "sorcerer_level14", SORCERER_LEVEL14_FIXTURE);
+crate::multiclass_neg_control_test!(multiclass_sorcerer_level14_is_not_promoted_by_this_slice, "sorcerer_level14", SORCERER_LEVEL14_FIXTURE);
 
 // ----- Control plane: the matrix note names the level-14 widening -----
 

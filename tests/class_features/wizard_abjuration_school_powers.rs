@@ -65,7 +65,7 @@ const LEVEL11_FIXTURE: &str =
 const LEVEL20_FIXTURE: &str =
     include_str!("../fixtures/rules_core/pf1_human_wizard_level20_abjuration_school_input.txt");
 const EVOCATION_LEVEL1_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_wizard_level1_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_wizard_level1_deterministic_input.txt");
 
 const RESISTANCE_ID: &str = "class_feature.school.abjuration.resistance";
 const PROTECTIVE_WARD_USES_PER_DAY_ID: &str =

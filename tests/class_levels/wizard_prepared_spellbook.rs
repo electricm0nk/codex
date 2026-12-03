@@ -32,7 +32,7 @@ use crate::common;
 use common::{load, explanation};
 
 const WIZARD_LEVEL_3_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_wizard_level3_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_wizard_level3_deterministic_input.txt");
 
 fn has_diagnostic(computation: &PilotBaseChassisComputation, id: &str) -> bool {
     computation.diagnostics.iter().any(|d| d.id == id)

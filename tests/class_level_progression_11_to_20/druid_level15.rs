@@ -47,11 +47,11 @@ use codex::rules_core::pilot_compute::{
 use crate::common::explanation;
 
 const DRUID_LEVEL14_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_druid_level14_sd18_widening_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_druid_level14_widening_deterministic_input.txt"
 );
 
 const DRUID_LEVEL15_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_druid_level15_sd18_widening_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_druid_level15_widening_deterministic_input.txt"
 );
 
 
@@ -577,7 +577,7 @@ fn druid_level_21_is_not_promoted_by_this_slice() {
 
 // ----- Negative control: the druid path must not leak onto other classes -----
 
-crate::sd18_fighter_neg_control_test!(fighter_does_not_gain_druid_level15_recognition, "druid");
+crate::fighter_neg_control_test!(fighter_does_not_gain_druid_level15_recognition, "druid");
 
 // ----- Negative control: multiclass Druid is not promoted -----
 

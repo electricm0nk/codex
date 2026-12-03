@@ -56,21 +56,21 @@ const EQUIPMENT_FIXTURES: &[(&str, &str)] = &[
 
 fn fixture_text(name: &str) -> &'static str {
     match name {
-        "abjuration" => include_str!("../../../tests/fixtures/rules_core/sd19_seam_crb_spell_abjuration.txt"),
-        "conjuration" => include_str!("../../../tests/fixtures/rules_core/sd19_seam_crb_spell_conjuration.txt"),
-        "divination" => include_str!("../../../tests/fixtures/rules_core/sd19_seam_crb_spell_divination.txt"),
-        "enchantment" => include_str!("../../../tests/fixtures/rules_core/sd19_seam_crb_spell_enchantment.txt"),
-        "evocation" => include_str!("../../../tests/fixtures/rules_core/sd19_seam_crb_spell_evocation.txt"),
-        "illusion" => include_str!("../../../tests/fixtures/rules_core/sd19_seam_crb_spell_illusion.txt"),
-        "necromancy" => include_str!("../../../tests/fixtures/rules_core/sd19_seam_crb_spell_necromancy.txt"),
+        "abjuration" => include_str!("../../../tests/fixtures/rules_core/seam_crb_spell_abjuration.txt"),
+        "conjuration" => include_str!("../../../tests/fixtures/rules_core/seam_crb_spell_conjuration.txt"),
+        "divination" => include_str!("../../../tests/fixtures/rules_core/seam_crb_spell_divination.txt"),
+        "enchantment" => include_str!("../../../tests/fixtures/rules_core/seam_crb_spell_enchantment.txt"),
+        "evocation" => include_str!("../../../tests/fixtures/rules_core/seam_crb_spell_evocation.txt"),
+        "illusion" => include_str!("../../../tests/fixtures/rules_core/seam_crb_spell_illusion.txt"),
+        "necromancy" => include_str!("../../../tests/fixtures/rules_core/seam_crb_spell_necromancy.txt"),
         "transmutation" => {
-            include_str!("../../../tests/fixtures/rules_core/sd19_seam_crb_spell_transmutation.txt")
+            include_str!("../../../tests/fixtures/rules_core/seam_crb_spell_transmutation.txt")
         }
-        "universal" => include_str!("../../../tests/fixtures/rules_core/sd19_seam_crb_spell_universal.txt"),
-        "arms_armor" => include_str!("../../../tests/fixtures/rules_core/sd19_seam_crb_equip_arms_armor.txt"),
-        "general" => include_str!("../../../tests/fixtures/rules_core/sd19_seam_crb_equip_general.txt"),
-        "magic_items" => include_str!("../../../tests/fixtures/rules_core/sd19_seam_crb_equip_magic_items.txt"),
-        "equipmods" => include_str!("../../../tests/fixtures/rules_core/sd19_seam_crb_equip_equipmods.txt"),
+        "universal" => include_str!("../../../tests/fixtures/rules_core/seam_crb_spell_universal.txt"),
+        "arms_armor" => include_str!("../../../tests/fixtures/rules_core/seam_crb_equip_arms_armor.txt"),
+        "general" => include_str!("../../../tests/fixtures/rules_core/seam_crb_equip_general.txt"),
+        "magic_items" => include_str!("../../../tests/fixtures/rules_core/seam_crb_equip_magic_items.txt"),
+        "equipmods" => include_str!("../../../tests/fixtures/rules_core/seam_crb_equip_equipmods.txt"),
         other => panic!("no fixture registered for '{other}'"),
     }
 }
@@ -85,14 +85,14 @@ fn record_line(fixture: &str) -> &str {
 
 fn build_corpus() -> SourcePackageContent<'static> {
     let source_ref = SourceRef {
-        source_path: "sd19_seam_crb_fixtures".to_string(),
+        source_path: "seam_crb_fixtures".to_string(),
         line: 1,
     };
     let mut corpus = SourcePackageContent::empty("spell_equipment_resolvers_and_corpus_pilot", source_ref);
 
     for (school, _) in SPELL_FIXTURES {
         let line = record_line(fixture_text(school));
-        let parsed = parse_lst_spell_row("sd19_seam_crb_fixtures", 1, line);
+        let parsed = parse_lst_spell_row("seam_crb_fixtures", 1, line);
         let record = parsed
             .record
             .unwrap_or_else(|| panic!("spell fixture '{school}' failed to parse: {line}"));
@@ -106,7 +106,7 @@ fn build_corpus() -> SourcePackageContent<'static> {
 
     for (category, _) in EQUIPMENT_FIXTURES {
         let line = record_line(fixture_text(category));
-        let result = parse_equipment_entries("sd19_seam_crb_fixtures", line);
+        let result = parse_equipment_entries("seam_crb_fixtures", line);
         assert!(
             !result.entries.is_empty(),
             "equipment fixture '{category}' failed to parse: {line}"

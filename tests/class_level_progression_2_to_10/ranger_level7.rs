@@ -56,7 +56,7 @@ use crate::common::{load, explanation, has_explanation};
 use crate::rows::{multiclass_negative_controls, recognition_negative_controls};
 
 const RANGER_LEVEL7_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_ranger_level7_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_ranger_level7_deterministic_input.txt");
 
 const FIGHTER_FIXTURE: &str = include_str!(
     "../fixtures/rules_core/pf1_human_fighter_level1_ge06_deterministic_input.txt"

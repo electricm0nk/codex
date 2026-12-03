@@ -139,7 +139,7 @@ export interface OperatorInput {
   outcomeState: string;
   adjacentAuthorityReferences: string[];
   supportStateContext?: string | null;
-  sd14PersistenceMigrationContext?: string | null;
+  persistenceMigrationContext?: string | null;
 
   // Claim statement (schema section 5, operator-added parts)
   claimSummary?: string | null;
@@ -216,7 +216,7 @@ export interface WorkflowAndAuthorityContext {
   outcomeStateInput: string | null;
   adjacentAuthorityReferences: string[];
   supportStateContext: string | null;
-  sd14PersistenceMigrationContext: string | null;
+  persistenceMigrationContext: string | null;
 }
 
 export interface ClaimStatement {
@@ -355,7 +355,7 @@ export function buildOperatorTriageDraft(
       outcomeStateInput,
       adjacentAuthorityReferences,
       supportStateContext: blankToNull(operator.supportStateContext),
-      sd14PersistenceMigrationContext: blankToNull(operator.sd14PersistenceMigrationContext),
+      persistenceMigrationContext: blankToNull(operator.persistenceMigrationContext),
     },
     claimStatement: {
       observedBehavior: fieldValue(evidence, 'observedBehavior'),
@@ -501,9 +501,9 @@ function buildPartitions(
     ),
     operatorEntry('supportStateContext', 'Support-state context', blankToNull(operator.supportStateContext)),
     operatorEntry(
-      'sd14PersistenceMigrationContext',
-      'SD-14 persistence/migration context',
-      blankToNull(operator.sd14PersistenceMigrationContext)
+      'persistenceMigrationContext',
+      'Persistence/migration context',
+      blankToNull(operator.persistenceMigrationContext)
     ),
     operatorEntry('operatorProvenanceHandle', 'Operator provenance handle', blankToNull(operator.operatorProvenanceHandle)),
     operatorEntry('commitOrBuildIdentity', 'Commit or build identity', blankToNull(operator.commitOrBuildIdentity)),
@@ -634,7 +634,7 @@ function renderTextDraft(
     }`
   );
   lines.push(`Support-state context: ${render(draft.workflowAndAuthorityContext.supportStateContext)}`);
-  lines.push(`SD-14 persistence/migration context: ${render(draft.workflowAndAuthorityContext.sd14PersistenceMigrationContext)}`);
+  lines.push(`Persistence/migration context: ${render(draft.workflowAndAuthorityContext.persistenceMigrationContext)}`);
   lines.push('');
 
   lines.push('== Claim statement ==');

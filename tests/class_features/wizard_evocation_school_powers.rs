@@ -45,7 +45,7 @@ use crate::common;
 use common::{load, explanation, has_explanation};
 
 const WIZARD_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_wizard_level1_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_wizard_level1_deterministic_input.txt");
 
 const INTENSE_SPELLS_BONUS_DAMAGE_ID: &str = "class_chassis.wizard.intense_bonus_damage";
 const FORCE_MISSILE_USES_PER_DAY_ID: &str = "class_chassis.wizard.force_missile_uses_per_day";

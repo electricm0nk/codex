@@ -43,15 +43,15 @@ use crate::common;
 use common::load;
 
 const BARD_LEVEL1_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_bard_level1_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_bard_level1_deterministic_input.txt");
 const BARD_LEVEL4_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_bard_level4_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_bard_level4_deterministic_input.txt");
 const BARD_LEVEL6_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_bard_level6_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_bard_level6_deterministic_input.txt");
 const BARD_LEVEL7_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_bard_level7_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_bard_level7_deterministic_input.txt");
 const BARD_LEVEL10_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_bard_level10_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_bard_level10_deterministic_input.txt");
 
 const FIGHTER_FIXTURE: &str = include_str!(
     "../fixtures/rules_core/pf1_human_fighter_level1_ge06_deterministic_input.txt"

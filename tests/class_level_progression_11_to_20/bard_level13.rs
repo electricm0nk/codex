@@ -48,11 +48,11 @@
 use crate::common::explanation;
 
 const BARD_LEVEL12_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_bard_level12_sd18_widening_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_bard_level12_widening_deterministic_input.txt"
 );
 
 const BARD_LEVEL13_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_bard_level13_sd18_widening_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_bard_level13_widening_deterministic_input.txt"
 );
 
 
@@ -249,15 +249,15 @@ fn bard_level12_truth_is_unchanged_by_this_slice() {
 // to 21 (a pure implementation-gate check, since PF1 has no 21st character
 // level) by the SD18 bard-level20-widening cycle.)
 
-crate::sd18_boundary_neg_control_test!(bard_level_21_is_not_promoted_by_this_slice, "bard_level13", BARD_LEVEL13_FIXTURE);
+crate::boundary_neg_control_test!(bard_level_21_is_not_promoted_by_this_slice, "bard_level13", BARD_LEVEL13_FIXTURE);
 
 // ----- Negative control: the bard path must not leak onto other classes -----
 
-crate::sd18_fighter_neg_control_test!(fighter_does_not_gain_bard_level13_recognition, "bard");
+crate::fighter_neg_control_test!(fighter_does_not_gain_bard_level13_recognition, "bard");
 
 // ----- Negative control: multiclass Bard is not promoted -----
 
-crate::sd18_multiclass_neg_control_test!(multiclass_bard_level13_is_not_promoted_by_this_slice, "bard_level13", BARD_LEVEL13_FIXTURE);
+crate::multiclass_neg_control_test!(multiclass_bard_level13_is_not_promoted_by_this_slice, "bard_level13", BARD_LEVEL13_FIXTURE);
 
 // ----- Control plane: the matrix note names the level-13 widening -----
 

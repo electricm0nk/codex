@@ -34,15 +34,15 @@ use crate::common;
 use common::load;
 
 const SORCERER_LEVEL1_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_sorcerer_level1_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_sorcerer_level1_deterministic_input.txt");
 const SORCERER_LEVEL4_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_sorcerer_level4_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_sorcerer_level4_deterministic_input.txt");
 const SORCERER_LEVEL6_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_sorcerer_level6_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_sorcerer_level6_deterministic_input.txt");
 const SORCERER_LEVEL8_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_sorcerer_level8_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_sorcerer_level8_deterministic_input.txt");
 const SORCERER_LEVEL10_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_sorcerer_level10_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_sorcerer_level10_deterministic_input.txt");
 
 const FIGHTER_FIXTURE: &str = include_str!(
     "../fixtures/rules_core/pf1_human_fighter_level1_ge06_deterministic_input.txt"

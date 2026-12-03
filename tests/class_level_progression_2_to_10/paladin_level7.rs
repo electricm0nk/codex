@@ -84,13 +84,13 @@ use codex::rules_core::pilot_compute::compute_pilot_base_chassis;
 use crate::common::{load, explanation, has_explanation};
 
 const PALADIN_LEVEL6_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_paladin_level6_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_paladin_level6_deterministic_input.txt");
 
 const PALADIN_LEVEL7_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_paladin_level7_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_paladin_level7_deterministic_input.txt");
 
 const RANGER_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_ranger_level1_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_ranger_level1_deterministic_input.txt");
 
 const FIGHTER_FIXTURE: &str =
     include_str!("../fixtures/rules_core/pf1_human_fighter_level1_ge06_deterministic_input.txt");

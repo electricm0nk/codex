@@ -112,11 +112,11 @@ use codex::rules_core::pilot_compute::PilotBaseChassisComputation;
 use crate::common::{explanation, has_explanation};
 
 const RANGER_LEVEL19_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_ranger_level19_sd18_improved_quarry_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_ranger_level19_improved_quarry_deterministic_input.txt"
 );
 
 const RANGER_LEVEL20_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_ranger_level20_sd18_fifth_favored_enemy_and_master_hunter_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_ranger_level20_fifth_favored_enemy_and_master_hunter_deterministic_input.txt"
 );
 
 
@@ -408,11 +408,11 @@ fn ranger_level19_truth_is_unchanged_by_this_slice() {
 
 // ----- Negative control: level 21 stays unrecognized by this slice -----
 
-crate::sd18_boundary_neg_control_test!(ranger_level_21_is_not_promoted_by_this_slice, "ranger_level20", RANGER_LEVEL20_FIXTURE);
+crate::boundary_neg_control_test!(ranger_level_21_is_not_promoted_by_this_slice, "ranger_level20", RANGER_LEVEL20_FIXTURE);
 
 // ----- Negative control: the ranger path must not leak onto other classes -----
 
-crate::sd18_fighter_neg_control_test!(fighter_does_not_gain_ranger_level20_recognition, "ranger");
+crate::fighter_neg_control_test!(fighter_does_not_gain_ranger_level20_recognition, "ranger");
 
 // ----- Control plane: the matrix note names the level-20 widening -----
 

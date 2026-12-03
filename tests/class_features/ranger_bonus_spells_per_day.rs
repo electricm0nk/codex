@@ -36,11 +36,11 @@ use crate::common;
 use common::load;
 
 const RANGER_LEVEL3_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_ranger_level3_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_ranger_level3_deterministic_input.txt");
 const RANGER_LEVEL4_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_ranger_level4_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_ranger_level4_deterministic_input.txt");
 const RANGER_LEVEL10_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_ranger_level10_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_ranger_level10_deterministic_input.txt");
 
 const FIGHTER_FIXTURE: &str = include_str!(
     "../fixtures/rules_core/pf1_human_fighter_level1_ge06_deterministic_input.txt"

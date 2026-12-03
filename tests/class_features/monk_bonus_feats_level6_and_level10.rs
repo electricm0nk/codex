@@ -38,10 +38,10 @@ use crate::common;
 use common::load;
 
 const MONK_LEVEL10_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_monk_level10_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_monk_level10_deterministic_input.txt");
 
 const MONK_FOUR_FEATS_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_monk_level10_sd13_four_bonus_feats_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_monk_level10_four_bonus_feats_deterministic_input.txt"
 );
 
 const FIGHTER_FIXTURE: &str = include_str!(

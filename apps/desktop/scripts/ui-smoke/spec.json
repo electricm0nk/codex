@@ -1091,11 +1091,11 @@
         { "op": "click", "target": "Load\nCharacter" },
         { "op": "click", "target": "Import" },
         { "op": "click", "target": "PCGen file" },
-        { "op": "nativeFile", "text": "scripts/oracle_harness/eqm-fixtures/sd33r6_eqm_combo.pcg" },
+        { "op": "nativeFile", "text": "scripts/oracle_harness/eqm-fixtures/custom_eqm_combo.pcg" },
         { "op": "wait", "ms": 30000 }
       ],
-      "marker": "Import report: sd33r6_eqm_combo.pcg",
-      "expect": ["Imported \"E5R6 eqm combo\".", "Import report: sd33r6_eqm_combo.pcg", "Game mode: Pathfinder_RPG", "SD33R6 ~ Leather Dragonhide", "Human Fighter 1"],
+      "marker": "Import report: custom_eqm_combo.pcg",
+      "expect": ["Imported \"E5R6 eqm combo\".", "Import report: custom_eqm_combo.pcg", "Game mode: Pathfinder_RPG", "CUSTOMEQM ~ Leather Dragonhide", "Human Fighter 1"],
       "notes": "SD-39 E7.2: Import, PCGen file, a real fixture through the real native dialog and the real pcg_import (the row builds it). Human Fighter 1 is the list row, which no starter reads, so the row is red unless the list holds the character. A debug conversion takes about 13 s (E7.1 receipt, one file)."
     },
     {
@@ -1110,7 +1110,7 @@
         { "op": "wait", "ms": 1000 }
       ],
       "marker": "E5R6 eqm combo",
-      "expect": ["E5R6 eqm combo", "SD33R6 ~ Leather Dragonhide", "Biography"],
+      "expect": ["E5R6 eqm combo", "CUSTOMEQM ~ Leather Dragonhide", "Biography"],
       "allowGlobalForbid": ["failure"],
       "notes": "SD-39 E7.2: the imported character opens on its sheet, and its custom.json reached the Custom tab."
     },

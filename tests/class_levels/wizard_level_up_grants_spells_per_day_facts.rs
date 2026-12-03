@@ -38,7 +38,7 @@ use crate::common;
 use common::load;
 
 const WIZARD_LEVEL_3_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_wizard_level3_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_wizard_level3_deterministic_input.txt");
 
 fn wizard_spell(spell_id: &str, mode: AcquisitionMode) -> SpellSelection {
     SpellSelection {

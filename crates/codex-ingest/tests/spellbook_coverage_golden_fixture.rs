@@ -1,6 +1,6 @@
 //! SD-20 Epic 2 (spellbook engine) wire-fixture parity test.
 //!
-//! Reads `tests/fixtures/wire/sd20/spellbook_parity.json` and asserts the
+//! Reads `tests/fixtures/wire/parity/spellbook_parity.json` and asserts the
 //! real `spellbook::compute_spellbook_coverage` seam's output matches the
 //! fixture's `expected_output` exactly, on the fields that matter. This is
 //! one of the "at least 8 wire-fixture parity JSON fixtures" the loop
@@ -241,7 +241,7 @@ fn parse_json(input: &str) -> Json {
 
 fn load_fixture() -> Json {
     let mut path = codex_ingest::repo_root();
-    path.push("tests/fixtures/wire/sd20/spellbook_parity.json");
+    path.push("tests/fixtures/wire/parity/spellbook_parity.json");
     let raw = fs::read_to_string(&path).unwrap_or_else(|err| panic!("failed to read fixture at {path:?}: {err}"));
     parse_json(&raw)
 }

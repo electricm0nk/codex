@@ -49,11 +49,11 @@
 use crate::common::explanation;
 
 const ROGUE_LEVEL11_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_rogue_level11_sd18_sneak_attack_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_rogue_level11_sneak_attack_deterministic_input.txt"
 );
 
 const ROGUE_LEVEL12_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_rogue_level12_sd18_widening_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_rogue_level12_widening_deterministic_input.txt"
 );
 
 
@@ -287,11 +287,11 @@ fn rogue_level_21_stays_claim_blocked() {
 
 // ----- Negative control: the rogue path must not leak onto other classes -----
 
-crate::sd18_fighter_neg_control_test!(fighter_does_not_gain_rogue_level12_recognition, "rogue");
+crate::fighter_neg_control_test!(fighter_does_not_gain_rogue_level12_recognition, "rogue");
 
 // ----- Negative control: multiclass Rogue is not promoted -----
 
-crate::sd18_multiclass_neg_control_test!(multiclass_rogue_level12_is_not_promoted_by_this_slice, "rogue_level12", ROGUE_LEVEL12_FIXTURE);
+crate::multiclass_neg_control_test!(multiclass_rogue_level12_is_not_promoted_by_this_slice, "rogue_level12", ROGUE_LEVEL12_FIXTURE);
 
 // ----- Control plane: the matrix note names the level-12 widening -----
 

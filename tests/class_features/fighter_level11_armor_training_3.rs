@@ -52,10 +52,10 @@ use crate::common;
 use common::{load, explanation};
 
 const FIGHTER_LEVEL10_FIXTURE: &str =
-    include_str!("../fixtures/rules_core/pf1_human_fighter_level10_sd13_deterministic_input.txt");
+    include_str!("../fixtures/rules_core/pf1_human_fighter_level10_deterministic_input.txt");
 
 const FIGHTER_LEVEL11_FIXTURE: &str = include_str!(
-    "../fixtures/rules_core/pf1_human_fighter_level11_sd18_armor_training3_deterministic_input.txt"
+    "../fixtures/rules_core/pf1_human_fighter_level11_armor_training3_deterministic_input.txt"
 );
 
 // ----- Base attack bonus genuinely rises; base saves carry over unchanged -----
