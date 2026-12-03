@@ -172,7 +172,7 @@ The publish workflow no longer names a notes file. `docs/stc/current-release.jso
 
 No schema pins the notes to a folder (STC-44 `decisions.md` §20 R2):
 
-- `schemas/update/update-manifest.schema.json` — `release_notes_path` is optional, with no pattern: a label nothing reads. The app fetches the notes from `release_notes_url` and checks `release_notes_hash`. `scripts/release/write_release_manifest.py` still writes the fixed `LEGACY_NOTES_LABEL` (`docs/release/SD-16/release-notes.md`) in 0.44 and 0.45 so that installed 0.43 apps, whose schema requires the old pattern, accept the file; 0.46 stops writing it (`DEF-5`).
+- `schemas/update/update-manifest.schema.json` — `release_notes_path` is optional, with no pattern: a label nothing reads. The app fetches the notes from `release_notes_url` and checks `release_notes_hash`. `scripts/release/write_release_manifest.py` still writes the fixed `LEGACY_NOTES_LABEL` (an old-form path into the SD-16 folder under docs/release, which no longer exists) in 0.44 and 0.45 so that installed 0.43 apps, whose schema requires the old pattern, accept the file; 0.46 stops writing it (`DEF-5`).
 - `tools/release/release-manifest.schema.json` — `"pattern": "^[^/].*/release-notes\\.md$"`: any relative `<folder>/release-notes.md`.
 
 The seven required release-notes section headers are asserted in `tools/release/check_release_manifest.py`'s `REQUIRED_NOTES_SECTIONS`:

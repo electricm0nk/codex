@@ -61,3 +61,21 @@ verbatim with its date.
 
 A receipt that lacks any of `closure check`, `RED`, `Does not cover` fails the lead's check when the card returns
 (`workflow-instruction.md §2.2`).
+
+- cycle_id: 2026-12-03T10:47:23Z
+  row_or_kind: architecture:truth_up
+  bundle: STC-44
+  branch: 08e2677437782d8acc64a8b48968890ebf04a51d
+  integration_target: develop
+  branch_tip_before: 08e26774
+  branch_tip_after: 08e26774
+  diff_path_count: 10989
+  docs_touched: []
+  stub_graduations: []
+  stub_regressions: []
+  obsolete_removals: 0
+  cited_path_check: fail
+  relative_link_check: pass
+  evidence_tier_before: (recorded by operator at receipt read time)
+  evidence_tier_after: (recorded by operator at receipt read time)
+  receipt_note: no architecture impact — diff is outside architecture scope
