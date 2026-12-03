@@ -9,13 +9,14 @@
       Run = wall time of the command itself; each test binary runs with libtest's --report-time
       (RUSTC_BOOTSTRAP=1 set for the test process only, through the cargo runner) so every test has a time.
       Refuses to start when another cargo process is running, unless --allow-busy.
+      The JSON holds "busy": true when cargo was running at the start or a sample (every 1 s) saw a second cargo.
   test_timing.py ci JOB.log --out-dir D
       Splits a GitHub Actions job log of pr-tests.yml into root and desktop; writes ci-<suite>.json and .tsv.
   test_timing.py diff A.tsv B.tsv
       Tests that run in A and are skipped (ignored) or absent in B, and the reverse.
 """
 from collections import Counter
-import argparse, datetime as dt, json, os, re, shutil, subprocess, sys, tempfile, time
+import argparse, datetime as dt, json, os, re, shutil, subprocess, sys, tempfile, threading, time
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -166,6 +167,24 @@ def cargo_count():
     return len(subprocess.run(["pgrep", "-x", "cargo"], capture_output=True, text=True).stdout.split())
 
 
+class CargoSampler(threading.Thread):
+    """Samples the cargo process count while a run goes; finish() says whether any sample was above 1
+    (1 is the run's own cargo)."""
+
+    def __init__(self, interval=1.0):
+        super().__init__(daemon=True)
+        self.interval, self.peak, self._stop_evt = interval, 0, threading.Event()
+
+    def run(self):
+        while not self._stop_evt.wait(self.interval):
+            self.peak = max(self.peak, cargo_count())
+
+    def finish(self):
+        self._stop_evt.set()
+        self.join()
+        return self.peak > 1
+
+
 def stream(cmd, cwd, env, log):
     """Run cmd, writing every output line to log with an ISO timestamp; return (exit code, lines)."""
     lines = []
@@ -203,6 +222,8 @@ def run(args):
                CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUNNER=str(shim / "runner"))
     cmd = ["cargo", "test"] + ([] if args.no_locked else ["--locked"]) + extra + ["--no-fail-fast"]
     log_path = Path(args.log) if args.log else Path(args.out).with_suffix(".log")
+    sampler = CargoSampler()
+    sampler.start()
     try:
         with open(log_path, "w") as log:
             t0 = time.time()
@@ -213,10 +234,11 @@ def run(args):
         spans = [tuple(map(float, l.split())) for l in links.read_text().splitlines()] if links.exists() else []
     finally:
         shutil.rmtree(shim, ignore_errors=True)
+        busy_during = sampler.finish()
     r = parse_log(lines)
     tests = r.pop("tests")
     r = {"source": "local", "suite": args.suite, "dir": str(workdir), "command": " ".join(cmd),
-         "cargo_processes_before": busy, "target_dir": str(target), "target_dir_empty_at_start": cold,
+         "cargo_processes_before": busy, "busy": bool(busy) or busy_during, "target_dir": str(target), "target_dir_empty_at_start": cold,
          "env_profile": {k: v for k, v in os.environ.items() if k.startswith("CARGO_PROFILE_")},
          "build_seconds": round(t1 - t0, 3), "link_invocations": len(spans),
          "link_seconds_sum": round(sum(b - a for a, b in spans), 3),
