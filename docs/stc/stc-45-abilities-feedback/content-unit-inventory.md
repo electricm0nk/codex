@@ -84,7 +84,20 @@ our folders by `scripts/supersession_register_gate.py` `BOOK_DIRS`.
 
 ## §7 The choice in the other two games (E6)
 
-Not measured. E6.1 and E6.6 write the censuses; their verdict counts become this section's rows.
+E6.1 and E6.6 write the censuses; their verdict counts become this section's rows.
+
+| Starfinder choice sites (E6.1, `artifacts/epic_6/sf-choice-census.tsv`, 292 rows) | Count | Command |
+|---|---|---|
+| cannot pick | 161 | `awk -F'\t' 'NR>1{n[$9]++} END{for(k in n) print n[k], k}' artifacts/epic_6/sf-choice-census.tsv` |
+| cannot change | 90 | same |
+| count not enforced | 5 | same |
+| granted (a pool line that holds its chooser record) | 5 | same |
+| creation fact (the class key ability) | 1 | same |
+| not a class, theme, race or archetype choice (feat, item) | 30 | same |
+| ok | 0 | same |
+| option rows whose gate is not enforced (hidden under `cannot change`) | 30 | `awk -F'\t' 'NR>1 && $7=="no"' artifacts/epic_6/sf-choice-census.tsv \| awk 'END{print NR}'` |
+
+Cyberpunk RED: not measured until E6.6.
 
 ## §7a Spells (E8)
 

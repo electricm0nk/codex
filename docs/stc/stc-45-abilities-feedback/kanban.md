@@ -90,7 +90,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E5.5 | CodeMirror leaves | opus | todo | E5.4 | editor | no | — | B | |
 | E5.6 | The printed sheet renders Markdown | opus | todo | E5.5 | editor | 1 | — | B | |
 | E5.MC | Merge check for Epic 5 | fable | todo | E5.6 | editor | all | — | B | |
-| E6.1 | The Starfinder choice census | opus | todo | C0 | systems | 1 | — | C | |
+| E6.1 | The Starfinder choice census | opus | complete | C0 | systems | 1 | — | C | `artifacts/epic_6/E6.1_cycle_receipt.md` / `6a9e3adce6` |
 | E6.2 | The ability code takes a game system | fable | todo | E6.1, E2.MC | systems | 1 | — | C | |
 | E6.3 | The Starfinder Abilities tab | opus | todo | E6.2 | systems | no | — | C | |
 | E6.4 | Starfinder picks can be made and changed, with gates and counts | opus | todo | E6.3 | systems | 1 | — | C | |
