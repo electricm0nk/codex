@@ -39,7 +39,7 @@ moves scope into this file.
 |---|---|
 | The five changes of the STC-44 retrospective §6 and the two of §8 | E0.1 – E0.3; `workflow-instruction.md §12.2` |
 | The six stale baseline values | E0.4 |
-| The legacy wire values that 0.46 retires (D-16, D-20) | not here: `../stc-46-intake.md` items 1 and 2 |
+| The legacy wire values that 0.47 retires (STC-44 D-16, D-20; first ruled as 0.46, moved by `decisions.md §11d`) | not here: `../stc-47-intake.md` items 3 and 4 |
 
 ## 3. What came in new on 2026-12-03
 
@@ -56,6 +56,7 @@ the Definition of Done.
 | P-4 | Pathfinder 1e books of other publishers | operator: *"put the extra publishers in stc-46"*; now STC-47 (`decisions.md §11d`) | the same | the same; a licence check per publisher | the same |
 | P-5 | Retraining and replace-a-pick as actions | `decisions.md §2`: ruled out, not postponed | the operator asks | the next scoping session | the player removes and adds by hand |
 | P-6 | Haste, two-weapon fighting and natural attacks in the iterative attack lines, **unless** E1.7's difference table names them (then they are cards, not rows here) | D-16; print the rule, do not simulate | a committed test character shows the difference | E1.7 | the printed full attack shows the base attack steps only |
+| P-7 | Psionic powers on the spell surfaces (discovered by E8.1: 14 psionic classes) | not in the DoD at launch: `decisions.md §11a` and DoD rows 17, 18 name spells; lead default D-21 | the operator asks, or a tester plays a psionic class | `awk -F'\t' '$1=="class" && $9=="E8.9"' artifacts/epic_8/spell-surface-census.tsv \| awk 'END{print NR}'` > 0 at the next scoping session | a psionic class's powers are not on the Spells tab or the spell page |
 
 ## 5. Considered and not deferred
 

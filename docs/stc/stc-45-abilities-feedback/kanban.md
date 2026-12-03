@@ -29,9 +29,10 @@ dependency is not complete; re-dispatched after the lead's correction).
 |---|---|---|---|---|---|---|---|---|---|
 | C0 | Launch: pre-launch list, placeholder gate, the run script | lead | complete | — | main | no | — | A | `artifacts/cycle_0/C0_cycle_receipt.md` / `ae2e264204` |
 | C1 | Version 0.45.0, the release pointer, interim notes | sonnet | complete | C0 | main | no | — | A | `artifacts/cycle_0/C1_cycle_receipt.md` |
-| E0.1 | The wait helper | sonnet | complete | C0 | main | no | — | A | `artifacts/epic_0/E0.1_cycle_receipt.md` |
-| E0.2 | The busy mark in timing | sonnet | complete | E0.1 | main | no | — | A | `artifacts/epic_0/E0.2_cycle_receipt.md` |
-| E0.3 | The run script reads the board; closure list first; receipt scope | opus | complete | E0.2 | main | no | — | A | `artifacts/epic_0/E0.3_cycle_receipt.md` |
+| C2 | The "retire in 0.46" markers say 0.47 | sonnet | todo | E0.MC | main | no | — | A | |
+| E0.1 | The wait helper | sonnet | complete | C0 | main | no | — | A | `artifacts/epic_0/E0.1_cycle_receipt.md` / `d9e82cd30b` |
+| E0.2 | The busy mark in timing | sonnet | complete | E0.1 | main | no | — | A | `artifacts/epic_0/E0.2_cycle_receipt.md` / `413934bd06` |
+| E0.3 | The run script reads the board; closure list first; receipt scope | opus | complete | E0.2 | main | no | — | A | `artifacts/epic_0/E0.3_cycle_receipt.md` / `b615b62e45` |
 | E0.4 | The six stale baseline values | sonnet | todo | E0.3 | main | all | gate | A | |
 | E0.5 | The book census | opus | complete | C0 | import | no | — | A | `artifacts/epic_0/E0.5_cycle_receipt.md` / `7c190587e6` |
 | E0.6 | The class spell list census | opus | complete | C0 | engine | no | — | A | `artifacts/epic_0/E0.6_cycle_receipt.md` / `499deb4a8b` |
@@ -56,7 +57,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E2.5 | Custom tab adds for feats and ability pools | opus | todo | E2.4 | engine | 1 | hub | B | |
 | E2.6 | Spells and skill points are policed in the backend | opus | todo | E2.5 | engine | 1 | hub | B | |
 | E2.7 | The note prints on the math sheet | opus | todo | E2.6 | engine | 1 | — | B | |
-| E2.8 | Remove the two count switches; old files load | fable | todo | E2.7 | engine | 1 | hub, sheet | B | |
+| E2.8 | Remove the two count switches; old files load | fable | todo | E2.7, E5.4, E8.3 | engine | 1 | hub, sheet | B | |
 | E2.9 | A repeatable pick counts once per copy | opus | todo | E2.8 | engine | 1 | — | B | |
 | E2.10 | A repeatable pick shows its count | opus | todo | E2.9 | engine | 1 | — | B | |
 | E2.MC | Merge check for Epic 2 | fable | todo | E2.10 | engine | all | — | B | |
@@ -66,7 +67,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E3.4 | The damage ability can change | opus | todo | E3.3 | gear | 1 | — | B | |
 | E3.5 | The critical range | opus | todo | E3.4 | gear | 1 | — | B | |
 | E3.6 | Range bands and firearm lines | opus | todo | E3.5 | gear | 1 | — | B | |
-| E3.7 | The Weapons tab shows them | opus | todo | E3.6 | gear | no | sheet | B | |
+| E3.7 | The Weapons tab shows them | opus | todo | E3.6 | gear | 1 | sheet | B | |
 | E3.8 | The printed sheet shows them | opus | todo | E3.7 | gear | 1 | — | B | |
 | E3.MC | Merge check for Epic 3 | fable | todo | E3.8 | gear | all | — | B | |
 | E4.1 | Class spell lists from every book | opus | todo | E2.MC, E3.MC | import | 1 | — | C | |
@@ -85,14 +86,14 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E4.MC | Merge check for Epic 4 | fable | todo | E4.13 | import | all | — | C | |
 | E5.1 | The editor and its round trip | opus | complete | C0 | editor | no | — | B | `artifacts/epic_5/E5.1_cycle_receipt.md` / `8a7cd448fa` |
 | E5.2 | Wikilinks, image drop, autosave, the limit | opus | complete | E5.1 | editor | no | — | B | `artifacts/epic_5/E5.2_cycle_receipt.md` / `02c88dad8e` |
-| E5.3 | The campaign tabs use it | opus | blocked-escalated | E5.2 | editor | no | — | B | `artifacts/epic_5/E5.3_cycle_receipt.md` / `3d330e24a7` (UI smoke rows not run: needs a cargo slot) |
-| E5.4 | The text boxes use it | opus | todo | E5.3 | editor | no | sheet | B | |
+| E5.3 | The campaign tabs use it | opus | todo | E5.2 | editor | 1 | — | B | `artifacts/epic_5/E5.3_cycle_receipt.md` / `3d330e24a7` (UI smoke rows not run: needs a cargo slot) |
+| E5.4 | The text boxes use it | opus | todo | E5.3 | editor | 1 | sheet | B | |
 | E5.5 | CodeMirror leaves | opus | todo | E5.4 | editor | no | — | B | |
 | E5.6 | The printed sheet renders Markdown | opus | todo | E5.5 | editor | 1 | — | B | |
 | E5.MC | Merge check for Epic 5 | fable | todo | E5.6 | editor | all | — | B | |
 | E6.1 | The Starfinder choice census | opus | complete | C0 | systems | 1 | — | C | `artifacts/epic_6/E6.1_cycle_receipt.md` / `6a9e3adce6` |
 | E6.2 | The ability code takes a game system | fable | todo | E6.1, E2.MC | systems | 1 | — | C | |
-| E6.3 | The Starfinder Abilities tab | opus | todo | E6.2 | systems | no | — | C | |
+| E6.3 | The Starfinder Abilities tab | opus | todo | E6.2 | systems | 1 | — | C | |
 | E6.4 | Starfinder picks can be made and changed, with gates and counts | opus | todo | E6.3 | systems | 1 | — | C | |
 | E6.5 | Starfinder skill ranks | opus | todo | E6.4 | systems | 1 | — | C | |
 | E6.6 | The Cyberpunk RED choice census | opus | todo | E6.5 | systems | 1 | — | C | |
@@ -101,14 +102,14 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E6.9 | The deck and housing are saved | opus | todo | E6.8 | systems | 1 | — | C | |
 | E6.MC | Merge check for Epic 6 | fable | todo | E6.9 | systems | all | — | C | |
 | E8.1 | What the spell surfaces show today | opus | complete | C0 | spells | 1 | — | B | `artifacts/epic_8/E8.1_cycle_receipt.md` / `2464d2e0ad` |
-| E8.2 | The add-spell window filters | opus | blocked-escalated | E8.1 | spells | no | — | B | `artifacts/epic_8/E8.2_cycle_receipt.md` / `7b63811fa5` (level + school done; domain filter needs a cargo slot, Rust write scope and the domain-scope ruling: see progress.md Open blockers) |
-| E8.3 | The Spells tab: a section per level, component codes | opus | todo | E8.2 | spells | no | sheet | B | |
+| E8.2 | The add-spell window filters | opus | todo | E8.1 | spells | 1 | — | B | `artifacts/epic_8/E8.2_cycle_receipt.md` / `7b63811fa5` (level + school done; domain filter needs a cargo slot, Rust write scope and the domain-scope ruling: see progress.md Open blockers) |
+| E8.3 | The Spells tab: a section per level, component codes | opus | todo | E8.2, E2.1, E3.6 | spells | 1 | sheet | B | |
 | E8.4 | Spellbook casters: two buttons, per-day numbers, a spell not yet castable | opus | todo | E8.3, E2.6 | spells | 1 | — | B | |
 | E8.5 | Item spells | opus | todo | E8.4 | spells | 1 | — | B | |
 | E8.6 | The printed spell page | opus | todo | E8.5 | spells | 1 | — | B | |
 | E8.7 | Casting rows the surfaces miss for five held casters | opus | todo | E8.1 | spells | 1 | — | B | |
 | E8.8 | Casting rows for the 17 casters the engine emits none for | opus | todo | E8.1 | spells | 1 | — | B | |
-| E8.9 | Psionic powers on the spell surfaces | opus | todo | E8.1 | spells | 1 | — | B | |
+| E8.9 | Psionic powers on the spell surfaces | opus | todo | E8.8 | spells | 1 | — | B | |
 | E8.MC | Merge check for Epic 8 | fable | todo | E8.6, E8.7, E8.8, E8.9 | spells | all | — | B | |
 | E7.1 | Final acceptance, retrospective, sweep | fable | todo | E4.MC, E5.MC, E6.MC, E8.MC | main | all | gate | D | |
 | E7.2 | Release notes and the pointer | opus | todo | E7.1 | main | no | — | D | |

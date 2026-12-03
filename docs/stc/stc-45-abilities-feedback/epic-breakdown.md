@@ -13,7 +13,7 @@ status: planning — 85 cards at authoring
 
 ## §0 Parallel / serial map (read this first)
 
-85 cards at authoring, 88 with the discovered E8.7 – E8.9 (`awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'`). `kanban.md` carries the same values
+85 cards at authoring, 89 with the discovered E8.7 – E8.9 and C2 (the lead, from the relayed ruling of `decisions.md §11d`) (`awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'`). `kanban.md` carries the same values
 per row and is what the script reads.
 
 | Epic | Cards | Parallel? | Tier | Notes |
@@ -56,6 +56,16 @@ package's `release-notes.md` (`"tranche": 45`). Replace `release-notes.md` with 
 sentinel `STC-45 INTERIM NOTES`.
 **Acceptance:** `node -p "require('./apps/desktop/package.json').version"` → `0.45.0`;
 `python3 tools/release/resolve_release_notes.py --repo-root .` → this package's `release-notes.md`.
+
+### C2 — the "retire in 0.46" markers say 0.47 (sonnet; no cargo) — added by the lead, `decisions.md §11d`
+The operator moved the legacy wire values to version 0.47. Change every live marker: the six `"retire in 0.46"`
+values in `scripts/package_name_guard.py`, the same strings in `scripts/package_name_guard_baseline.json` (re-made by
+the guard's own baseline command, not by hand), `scripts/tests/test_package_name_guard.py` (test first: it must fail
+on 0.46), the three comments in `scripts/release/write_release_manifest.py`, the comment in
+`apps/desktop/src/update/parseUpdateManifest.test.ts`, and the line in `docs/architecture/release-pipeline.md`
+("stay through 0.46 and retire in 0.47"). No behaviour changes. Closed packages keep their text.
+**Acceptance:** `git grep -n -i -E "retire[sd]? in 0\.46|0\.46 (stops|writes)" -- scripts apps src docs/architecture | awk 'END{print NR}'` → 0;
+`python3 -m pytest scripts/tests/test_package_name_guard.py -q` passes; `python3 scripts/package_name_guard.py --baseline scripts/package_name_guard_baseline.json` exits 0.
 
 ## Epic 0 — instruments and censuses first
 

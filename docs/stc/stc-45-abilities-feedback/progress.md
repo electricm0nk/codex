@@ -35,6 +35,7 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
 | Run | Started | Script | Cards (`only`) | Workflow run id |
 |---|---|---|---|---|
 | r1 | 2026-12-03 | `artifacts/cycle_0/workflow.js` (generated at the C0 commit) | runs A and B and E6.1: 56 dispatched cards; 22 shards (`artifacts/cycle_0/run1_shards.json`) | `wf_95e266ca-b50` (task `wiztt9s5i`); script at `093d0279ce` |
+| r2 | 2026-12-03 | `artifacts/cycle_0/workflow.js`, regenerated (it reads the board at each wave, E0.3; tokens are also lock folders across runs) | the two lanes r1 stopped: editor (E5.3 – E5.MC) and spells (E8.2 – E8.MC, E8.7 – E8.9): 14 cards. r1 is still live in the other six lanes; r1 never dispatches a card of these two lanes again (its script holds a stopped card's dependants back) | (written when the tool returns it) |
 
 **Lead's choices for the run script (C0 receipt, "Rulings and defaults applied"):** in-run re-dispatch of a
 `partial` or `declined` card, up to 2 more agents; a proven "already true" decline is closed by the next agent;
@@ -107,16 +108,38 @@ Each is a cheap check of the pre-change tree, not the card's full acceptance com
 | E8.6 | `git grep -qi 'tick\\|checkbox' -- apps/desktop/src-tauri/src/print/blocks/spells.rs` | 1 | (no output: the thing the check looks for is absent) |
 | E8.MC | `! awk -F'\|' '$2 ~ /^ E8\.[0-9]+ / && $5 !~ /complete/' docs/stc/stc-45-abilities-feedback/kanban.md \| grep -q .` | 1 | (no output: the thing the check looks for is absent) |
 
+**Run r2, recorded 2026-12-03 at `7a120b602a` + this commit's board, by `python3 -I artifacts/cycle_0/run_reds.py E5.3 E8.2 E8.7 E8.8 E8.9 C2`.** E5.4 – E5.MC, E8.3 – E8.6 and E8.MC keep their r1 rows above (not yet dispatched in r1; re-run today: still non-zero).
+
+| Card | RED command | Exit | Failing line |
+|---|---|---|---|
+| E5.3 | `! grep -q 'Blocked on a cargo slot' docs/stc/stc-45-abilities-feedback/artifacts/epic_5/E5.3_cycle_receipt.md` | 1 | (no output: the thing the check looks for is absent) |
+| E8.2 | `git grep -qi domain -- apps/desktop/src/characterHub/spellDialogModel.ts` | 1 | (no output: the thing the check looks for is absent) |
+| E8.7 | `test "$(awk -F'\t' '$1=="class" && $9=="E8.7"' docs/stc/stc-45-abilities-feedback/artifacts/epic_8/spell-surface-census.tsv \| awk 'END{print NR}')" = 0` | 1 | (no output: the thing the check looks for is absent) |
+| E8.8 | `test "$(awk -F'\t' '$1=="class" && $9=="E8.8"' docs/stc/stc-45-abilities-feedback/artifacts/epic_8/spell-surface-census.tsv \| awk 'END{print NR}')" = 0` | 1 | (no output: the thing the check looks for is absent) |
+| E8.9 | `test "$(awk -F'\t' '$1=="class" && $9=="E8.9"' docs/stc/stc-45-abilities-feedback/artifacts/epic_8/spell-surface-census.tsv \| awk 'END{print NR}')" = 0` | 1 | (no output: the thing the check looks for is absent) |
+| C2 | `test "$(git grep -n -i 'retire in 0\.46' -- scripts \| awk 'END{print NR}')" = 0` | 1 | (no output: the thing the check looks for is absent) |
+
 ## Operator replies
+
+(Relayed replies are marked: the lead did not hear them directly.)
 
 (One line per reply, dated, quoted. A `decisions.md §12` overrule is written here and in `decisions.md`.)
 
 - 2026-12-03 — scope: "approved."
 - 2026-12-03 — models: "ok, let's go with 2." (`decisions.md §11c`)
+- 2026-12-03 — **relayed** by session codex-a5 (two messages): "I want to bump all pathfinder related content to STC-47. STC-46
+  should be pure Solaris Arcanum." and, to the peer's A/B question on the legacy wire values, "B" (move them to 0.47).
+  Applied: `decisions.md §11d`; `docs/stc/stc-47-intake.md`; card C2.
 - 2026-12-03 — pace: "Let's try to go as wide and quickly as possible." Weekly quota resets on the morning of
   2026-12-09; a one-time reset may be used before 2026-12-10. See `decisions.md §11b`.
 
 ## Operator questions
+
+**None blocks a card.** Three lead defaults the operator may overrule at any time (`decisions.md §12`):
+
+- **D-20 (E8.2):** the Domain filter lists every domain the offered spell records name, for a class that has domains. Not taken: wait for a domain picker.
+- **D-21 (E8.9):** psionic powers are not on the spell surfaces in this package; planned deferral P-7. Not taken: build power surfaces now. Looked up first: `decisions.md §11a` and DoD rows 17, 18 name spells only; E8.1's census counts 14 psionic classes.
+- **D-22 (E8.7, E8.8):** a class with no stated per-level spellbook number keeps the borrowed wizard rule, marked `borrowed`; the bestiary racial-caster classes stay in scope.
 
 (A card that needs a ruling writes its question here: what blocks, what was tried, the exact ruling needed.)
 
@@ -165,3 +188,12 @@ Each is a cheap check of the pre-change tree, not the card's full acceptance com
 | E8.1 | 2026-12-03 | complete | `2464d2e0ad` | `artifacts/epic_8/E8.1_cycle_receipt.md` |
 | E8.2 | 2026-12-03 | partial | `7b63811fa5` | `artifacts/epic_8/E8.2_cycle_receipt.md` |
 | E8.2 (attempt 2) | 2026-12-03 | blocked-escalated | `7b63811fa5` | `artifacts/epic_8/E8.2_cycle_receipt.md` |
+
+**Cleared by the lead, 2026-12-03 (both cards dispatched again in run r2):**
+
+- **E8.2:** (1) the board row now has Cargo `1`; (2) write scope granted in the dispatch note for `src/rules_core/spell_resolver.rs`, the spell tables' generator `crates/codex-ingest/src/bin/ingest_spells.rs` and the tables it re-emits, and `apps/desktop/src-tauri/src/spell_catalog.rs`, each named as a fence exit in the receipt; (3) the scope question takes lead default D-20.
+- **E5.3:** the board row now has Cargo `1`.
+- **The cause of both (a board error, class-wide):** a card whose acceptance is a UI smoke row builds the desktop crate, and six such rows said Cargo `no`. Fixed on the board for E3.7, E5.3, E5.4, E6.3, E8.2, E8.3 (`awk -F'|' '$3 ~ /tab|window|text boxes|Tab/ && $8 ~ /no/' kanban.md` now prints E5.5 only, which has no smoke row). E3.7 is still in run r1 with no slot; it will stop there and is dispatched again with a slot.
+- **Order across the two live runs (board dependencies, so it is held by the script):** E8.3 now also waits for E2.1 and E3.6 (one writer in `data/`); E2.8 now also waits for E5.4 and E8.3 (one holder of `sheet`).
+
+Open now: (none)

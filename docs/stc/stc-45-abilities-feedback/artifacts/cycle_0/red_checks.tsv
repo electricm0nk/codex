@@ -41,16 +41,20 @@ E3.8	git grep -qi 'misfire' -- apps/desktop/src-tauri/src/print/blocks/gear.rs
 E3.MC	! awk -F'|' '$2 ~ /^ E3\.[0-9]+ / && $5 !~ /complete/' docs/stc/stc-45-abilities-feedback/kanban.md | grep -q .
 E5.1	git grep -q mdxeditor -- apps/desktop/package.json
 E5.2	git grep -qi mdxeditor -- apps/desktop/src/editor
-E5.3	git grep -qi mdxeditor -- apps/desktop/src/campaign/tabs
+E5.3	! grep -q 'Blocked on a cargo slot' docs/stc/stc-45-abilities-feedback/artifacts/epic_5/E5.3_cycle_receipt.md
 E5.4	test "$(grep -rIl '<textarea' apps/desktop/src --include=*.tsx | grep -v '\.test\.' | awk 'END{print NR}')" = 1
 E5.5	test "$(grep -rlE "from ['\"](@codemirror|@lezer|marked)" apps/desktop/src | awk 'END{print NR}')" = 0
 E5.6	git grep -qi 'markdown' -- apps/desktop/src-tauri/src/print/blocks/notes.rs apps/desktop/src-tauri/src/print/blocks/bio_notes.rs
 E5.MC	! awk -F'|' '$2 ~ /^ E5\.[0-9]+ / && $5 !~ /complete/' docs/stc/stc-45-abilities-feedback/kanban.md | grep -q .
 E6.1	test -f docs/stc/stc-45-abilities-feedback/artifacts/epic_6/sf-choice-census.tsv
 E8.1	test -f docs/stc/stc-45-abilities-feedback/artifacts/epic_8/spell-surface-census.tsv
-E8.2	git grep -qi 'school' -- apps/desktop/src/characterHub/spellDialogModel.ts
+E8.2	git grep -qi domain -- apps/desktop/src/characterHub/spellDialogModel.ts
 E8.3	git grep -qi 'component' -- apps/desktop/src/characterHub/spellsTabModel.ts
 E8.4	git grep -qi 'not castable yet' -- apps/desktop/src
 E8.5	test -f docs/stc/stc-45-abilities-feedback/artifacts/epic_8/E8.5_cycle_receipt.md
 E8.6	git grep -qi 'tick\|checkbox' -- apps/desktop/src-tauri/src/print/blocks/spells.rs
 E8.MC	! awk -F'|' '$2 ~ /^ E8\.[0-9]+ / && $5 !~ /complete/' docs/stc/stc-45-abilities-feedback/kanban.md | grep -q .
+E8.7	test "$(awk -F'\t' '$1=="class" && $9=="E8.7"' docs/stc/stc-45-abilities-feedback/artifacts/epic_8/spell-surface-census.tsv | awk 'END{print NR}')" = 0
+E8.8	test "$(awk -F'\t' '$1=="class" && $9=="E8.8"' docs/stc/stc-45-abilities-feedback/artifacts/epic_8/spell-surface-census.tsv | awk 'END{print NR}')" = 0
+E8.9	test "$(awk -F'\t' '$1=="class" && $9=="E8.9"' docs/stc/stc-45-abilities-feedback/artifacts/epic_8/spell-surface-census.tsv | awk 'END{print NR}')" = 0
+C2	test "$(git grep -n -i 'retire in 0\.46' -- scripts | awk 'END{print NR}')" = 0

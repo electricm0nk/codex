@@ -3,8 +3,7 @@
 | Reference | Why it matters here |
 |---|---|
 | [`../intake.md`](../intake.md) | The operator's items and rulings, in order, with the measures taken on 2026-12-03 |
-| [`../../stc-47-intake.md`](../../stc-47-intake.md) | The successor for Pathfinder: every other Paizo book, other publishers (`decisions.md §11d`) |
-| [`../../stc-46-intake.md`](../../stc-46-intake.md) | The legacy wire values that 0.46 retires |
+| [`../../stc-47-intake.md`](../../stc-47-intake.md) | The successor: every other Paizo book, other publishers, the legacy wire values that 0.47 retires (`decisions.md §11d`) |
 | [`../../stc-44-test-and-package-hygiene/`](../../stc-44-test-and-package-hygiene/README.md) | The predecessor and the shape model of this package |
 | [`../../stc-43-market-inventory-and-abilities/forward-scope-register.md`](../../stc-43-market-inventory-and-abilities/forward-scope-register.md) | DEF-1 to DEF-7, ruled on in this package |
 | [`../../../retro/test-and-package-hygiene-retrospective.md`](../../../retro/test-and-package-hygiene-retrospective.md) | §6 and §8: the seven process changes |

@@ -136,7 +136,7 @@ Cyberpunk RED Rank that gives a choice.
 | Check | Command | Expected |
 |---|---|---|
 | Every card complete | `awk -F'\|' '$2 ~ /^ (C\|E)[0-9]/ && $5 !~ /^ complete *$/' $PKG/kanban.md \| awk 'END{print NR}'` | 0 before E7.1 other than the E7 rows |
-| Card count | `awk -F'\|' '$2 ~ /^ (C\|E)[0-9]/' $PKG/kanban.md \| awk 'END{print NR}'` | 85 + the discovered cards (3 so far: E8.7 – E8.9), each named in `epic-breakdown.md §0` |
+| Card count | `awk -F'\|' '$2 ~ /^ (C\|E)[0-9]/' $PKG/kanban.md \| awk 'END{print NR}'` | 85 + the added cards (4 so far: E8.7 – E8.9, C2), each named in `epic-breakdown.md §0` |
 | The widest verify | `bash scripts/verify.sh --release` | green; every `test result: FAILED` attributed by name |
 | UI smoke | `cd apps/desktop && node scripts/ui-smoke/run.mjs` for the rows this package adds | pass |
 | Doc links | `python3 scripts/check_doc_links.py` | exit 0 |

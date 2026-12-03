@@ -75,7 +75,7 @@ brings the choice screens to Starfinder and Cyberpunk RED.
 
 - Predecessor: `../stc-44-test-and-package-hygiene/`. The package this one is feedback on:
   `../stc-43-market-inventory-and-abilities/`.
-- Successor intakes: `../stc-47-intake.md` (the Pathfinder books); `../stc-46-intake.md` (the legacy wire values).
+- Successor intake: `../stc-47-intake.md` (the Pathfinder books; the legacy wire values).
 - Conduct: `../../../AGENTS.md`, `../../../CLAUDE.md`.
 - Doctrine: `../../governance/blocker-closure-doctrine.md`, `../../governance/deferral-revisit-doctrine.md`,
   `../../governance/no-stub-mvp-doctrine.md`, `../../governance/ogl-pi-blacklist.md`.

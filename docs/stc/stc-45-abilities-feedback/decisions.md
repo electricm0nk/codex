@@ -201,7 +201,11 @@ Cards: E2.6 (the cap and the add), E8.1 – E8.6.
 The operator said this in session codex-a5, which relayed it to the lead; the lead did not hear it directly.
 Every Pathfinder pointer of this package that named STC-46 now names STC-47: the other Paizo Pathfinder 1e
 books and the other publishers (`../stc-47-intake.md` items 1 and 2, moved from `../stc-46-intake.md` items 3
-and 4). The legacy wire values stay in `../stc-46-intake.md` items 1 and 2 until the operator says otherwise.
+and 4). **Second relayed ruling, the same day:** the peer asked "A. keep them in 0.46 as one chore card, or B. move them
+to 0.47, so 0.46 is Solaris Arcanum only"; the operator answered **"B"**. So the legacy wire values (STC-44
+DEF-5, DEF-5b) are `../stc-47-intake.md` items 3 and 4, `../stc-46-intake.md` is removed, and the live "retire
+in 0.46" markers become "retire in 0.47" (card C2: the strings under `scripts/` and `apps/`, and the line in
+`docs/architecture/release-pipeline.md`, in one commit so the page and the guard agree). The closed STC-44 package keeps its text.
 Nothing in this package's Definition of Done changes: only the name of the package that takes the planned
 deferrals P-3 and P-4. An earlier quote that says "stc-46" is kept as the operator said it.
 
@@ -235,6 +239,9 @@ limit stops a run, the lead starts a new run from the board; it never resumes a 
 | D-17 | "without a need to show divinity" = the Spells tab does not group or label spells as arcane or divine | A divine/arcane split | the operator, before E8.3 |
 | D-18 | A prepared caster with no spellbook (Cleric, Druid) is shown as the Wizard kind without a spellbook: per-day numbers and tick boxes, no cap | Cap them | the operator, before E8.4 |
 | D-19 | Tick boxes: one box per spell per day at each level, printed in a row beside the level | A box beside each spell | the operator, at the first printed page |
+| D-20 | (LEAD, 2026-12-03, E8.2) The Domain filter: for a class that has domains, the drop-down lists every domain the offered spell records name. It does not need the character's own domains (no domain picker exists) | Wait for a domain picker. Not taken: it is a new feature outside `§11a` | the operator, at any time |
+| D-21 | (LEAD, 2026-12-03, E8.9) Psionic powers are not shown on the spell surfaces in this package: `§11a` and DoD rows 17 and 18 name spells. It is planned deferral P-7 | Build power surfaces now | the operator, at any time; `forward-scope-register.md` P-7 |
+| D-22 | (LEAD, 2026-12-03, E8.7, E8.8) Where our data and the pinned data state no per-level spellbook number for a class, the class keeps the borrowed wizard rule and the census marks it `borrowed`. The bestiary racial-caster classes stay in scope | Rule them out of the roster | the operator, at any time |
 | D-16 | Iterative attacks print the rule (base attack bonus steps). Haste, two-weapon and natural attacks are built only if the difference table names them | Build all | E1.7's table |
 
 ## §13 — Standing rules that bind this package

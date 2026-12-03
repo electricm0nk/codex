@@ -1,4 +1,4 @@
-# STC-47 intake (Pathfinder 1e books)
+# STC-47 intake (version 0.47)
 
 Items for the requirements intake of the STC-47 package. The operator opens the package.
 
@@ -24,3 +24,21 @@ operator's earlier wording; the work is STC-47's.
    Machine. To settle when the package is scoped: which of these our data already holds; whether `homebrew` and
    `pcgen` are books at all; and each publisher's licence, which is not Paizo's (the Dreamscarred Press licence
    gate and `docs/governance/third-party-tier-licensing-survey.md` apply before any of them ships).
+
+3. **Retire the `release_notes_path` label in the update file.** Operator ruling of 2026-12-02
+   (`stc-44-test-and-package-hygiene/decisions.md §20`, `forward-scope-register.md` DEF-5). Since 0.44 the app does
+   not need the label. The update files of 0.44 and 0.45 still carry it in the old form
+   (`docs/release/<folder>/release-notes.md`) so that installed apps of 0.43 and older accept them. In 0.47 (first ruled as 0.46): the
+   release tool stops writing the label, the field leaves the schema, and the legacy string leaves the package-name
+   guard's list. Precondition (operator): the test community is on 0.45.
+
+4. **Retire the other legacy wire values kept for installed apps** (lead defaults D-16 and D-20,
+   `stc-44-test-and-package-hygiene/decisions.md §21`, DEF-5b): the `tranche_id` value `STC-CODEX-SD-16` in the update
+   and channel files, the `codex-tranche-2-5` promotion-evidence id, and the GitHub labels `tranche-2.5` and
+   `sd-16-e8` (new labels by function; the old ones stay on closed issues). Same precondition as item 3.
+
+   Items 3 and 4 moved here from `stc-46-intake.md` items 1 and 2 on 2026-12-03: the operator answered "B"
+   (move them to 0.47, so 0.46 is Solaris Arcanum only), relayed from session codex-a5
+   (`stc-45-abilities-feedback/decisions.md §11d`). `stc-46-intake.md` is removed; STC-46's intake is
+   `stc-46-solaris-arcanum/intake.md` on branch `tranche-46`. The "retire in 0.46" strings in the code are
+   retargeted to 0.47 by STC-45 card C2.

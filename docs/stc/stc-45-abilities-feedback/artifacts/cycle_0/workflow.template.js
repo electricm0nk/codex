@@ -80,9 +80,19 @@ const sectionText = (c) => {
   return `(${s ? 'Your section changed' : 'Your row was added to the board'} after this script was generated. Before anything else, read the section headed \`### ${c.id} \` in ${PKG}/epic-breakdown.md on origin/tranche-45; it is your card.)`
 }
 
+// Two runs may be live at once (a stopped lane is started again in a new run). The script's own token locks do not
+// reach across runs, so each token is ALSO a lock folder the agent takes: mkdir is atomic.
+const LOCKS = '/home/ubuntu/cargo-target/stc45-locks'
+const lockLine = (c) => {
+  const names = c.tokens.concat(c.data ? ['data'] : [])
+  if (!names.length) return ''
+  return `TOKENS ACROSS RUNS (a control, not advice): another run may be live. BEFORE your first write, take each of your tokens (${names.join(', ')}) with: mkdir -p ${LOCKS} && mkdir ${LOCKS}/<token>.lock && echo ${c.id} ${RUN} > ${LOCKS}/<token>.lock/holder . If mkdir fails, another card holds it: cat the holder file, poll every 60 s for up to 90 min, then return declined naming the holder. BEFORE you return, in every case, remove your own: rm -r ${LOCKS}/<token>.lock (only one whose holder file names ${c.id}).`
+}
+
 const workPrompt = (c, extra) => [
   bind(c),
   `YOUR CARD: ${c.id} — ${c.title}. Lane: ${c.lane}. Run tag: ${RUN}. Tokens you hold for this whole turn: ${c.tokens.length ? c.tokens.join(', ') : 'none'}${c.data ? '; you are the only writer in data/' : ''}. Cargo slots you hold: ${c.cargo === 'all' ? 'all 3' : c.cargo === '1' ? '1' : 'none (run no cargo command)'}.`,
+  lockLine(c),
   `YOUR KANBAN ROW (${PKG}/kanban.md):\n${c.row}`,
   `YOUR CARD'S SECTION (epic-breakdown.md):\n${sectionText(c)}`,
   `THE LEAD'S RED (pre-change tree; reproduce it before you change anything):\n${redText(c)}`,

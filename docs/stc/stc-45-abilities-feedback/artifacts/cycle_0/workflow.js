@@ -35,6 +35,10 @@ const SECTIONS = {
   "sha": "6ba2cf8b6d9d",
   "text": "### C1 — version and pointer (sonnet; no cargo)\nSet `0.45.0` in `apps/desktop/package.json`, `apps/desktop/src-tauri/tauri.conf.json`,\n`apps/desktop/src-tauri/Cargo.toml` and the lock files those change. Point `docs/stc/current-release.json` at this\npackage's `release-notes.md` (`\"tranche\": 45`). Replace `release-notes.md` with interim notes that hold the\nsentinel `STC-45 INTERIM NOTES`.\n**Acceptance:** `node -p \"require('./apps/desktop/package.json').version\"` → `0.45.0`;\n`python3 tools/release/resolve_release_notes.py --repo-root .` → this package's `release-notes.md`."
  },
+ "C2": {
+  "sha": "833162231c94",
+  "text": "### C2 — the \"retire in 0.46\" markers say 0.47 (sonnet; no cargo) — added by the lead, `decisions.md §11d`\nThe operator moved the legacy wire values to version 0.47. Change every live marker: the six `\"retire in 0.46\"`\nvalues in `scripts/package_name_guard.py`, the same strings in `scripts/package_name_guard_baseline.json` (re-made by\nthe guard's own baseline command, not by hand), `scripts/tests/test_package_name_guard.py` (test first: it must fail\non 0.46), the three comments in `scripts/release/write_release_manifest.py`, the comment in\n`apps/desktop/src/update/parseUpdateManifest.test.ts`, and the line in `docs/architecture/release-pipeline.md`\n(\"stay through 0.46 and retire in 0.47\"). No behaviour changes. Closed packages keep their text.\n**Acceptance:** `git grep -n -i -E \"retire[sd]? in 0\\.46|0\\.46 (stops|writes)\" -- scripts apps src docs/architecture | awk 'END{print NR}'` → 0;\n`python3 -m pytest scripts/tests/test_package_name_guard.py -q` passes; `python3 scripts/package_name_guard.py --baseline scripts/package_name_guard_baseline.json` exits 0."
+ },
  "E0.1": {
   "sha": "9450d1db3119",
   "text": "### E0.1 — the wait helper (sonnet; no cargo)\nNew `scripts/wait_for.py` and `scripts/tests/test_wait_for.py` (test first). It waits on one of: a pid, a file\nthat grows, a `gh` run id. It **refuses to start** when the watched thing does not exist. It **always** has a time\nlimit. At the limit it prints the state and exits 3. Add the test's inventory row.\n**Acceptance:** `python3 -m pytest scripts/tests/test_wait_for.py -q` passes; `python3 scripts/wait_for.py --pid 999999 --limit 5; echo $?` → non-zero at once, with \"does not exist\"."
@@ -64,12 +68,12 @@ const SECTIONS = {
   "text": "### E0.7 — the multiclass member census (opus; cargo 1)\nA slow-tier test that asks `multiclass_fold::multiclass_mix_rejections` about every class we hold, at each level\n1 to 20, as one member of a two-class mix, and prints each rejection with its reason\n(`MULTICLASS_CLASS_UNSUPPORTED`, `SAVE_SHAPE_UNKNOWN`, `SAVE_SHAPE_DEGRADED`, `SAVE_SHAPE_UNRECOGNIZED`,\n`PRESTIGE_REQUIRES_BASE_CLASS_LEVELS`). Output: `artifacts/epic_0/multiclass-members.tsv`.\n**Acceptance:** the test runs and prints a count per reason; Skald and Shifter rows are present; the total number\nof (class, level) pairs is printed with the count of classes it used.\nSymbols: `multiclass_mix_rejections`, `is_supported_multiclass_mix`."
  },
  "E0.8": {
-  "sha": "00bba0549de1",
-  "text": "### E0.8 — the `.pcg` line census (opus; no cargo)\nFor every line kind in PCGen's own test characters and in the local samples (read through `CODEX_SAMPLE_DIR`,\nnever copied), list where `crates/codex-ingest/src/pcg_import/map.rs` `MAPPING` sends it and which app field\nholds that kind of thing. Output: `artifacts/epic_0/pcg-line-routing.tsv`: line kind, count, today's target, the\nright target, verdict (`right`, `custom-wrong`, `dropped`, `custom-right`).\n**Acceptance:** `LANGUAGE`, `CHARACTERBIO`, `DESC`, `NOTE` are rows with verdict `custom-wrong`; the receipt\nstates the file count it read and that no sample content is in the output (kinds and counts only)."
+  "sha": "c0dee8317013",
+  "text": "### E0.8 — the `.pcg` line census (opus; no cargo)\nFor every line kind in PCGen's own test characters and in the local samples (read through `CODEX_SAMPLE_DIR`,\nnever copied), list where `crates/codex-ingest/src/pcg_import/map.rs` `MAPPING` sends it and which app field\nholds that kind of thing. Output: `artifacts/epic_0/pcg-line-routing.tsv`: line kind, count, today's target, the\nright target, verdict (`right`, `custom-wrong`, `dropped`, `custom-right`).\n**Acceptance:** `LANGUAGE`, `CHARACTERBIO`, `CHARACTERDESC`, `NOTE` are rows with verdict `custom-wrong` (E0.8 corrected\n`DESC`: no `.pcg` line starts `DESC:`; it is a tag on `ABILITY` lines, and PCGen's description line is `CHARACTERDESC`); the receipt\nstates the file count it read and that no sample content is in the output (kinds and counts only)."
  },
  "E0.9": {
-  "sha": "cc58bb4bedc1",
-  "text": "### E0.9 — the equipment name census (opus; no cargo)\nTwo lists over every equipment row the catalog serves (`equipment_resolver::equipment_catalog_rows`):\n(a) rows whose `name` is not the PCGen name of the same key (the \"Potion\" and \"Light Wooden Shield (Base)\" kind);\n(b) for every equipment line in the `.pcg` files of E0.8, whether `catalog.rs` `equipment_key` matches it, and if\nnot, whether the item is in the pinned PCGen data and in which book. Output:\n`artifacts/epic_0/equipment-names.tsv` and `equipment-unmatched.tsv`.\n**Acceptance:** `Potion of Cure Light Wounds` and `Darkwood Buckler` are rows of list (a); `Spider-silk Bodysuit`,\n`Estoc` and the Mulberry Pentacle ioun stone are rows of list (b) with their book; each list has a count line."
+  "sha": "5b95ecb17622",
+  "text": "### E0.9 — the equipment name census (opus; no cargo)\nTwo lists over every equipment row the catalog serves (`equipment_resolver::equipment_catalog_rows`):\n(a) rows whose `name` is not the PCGen name of the same key (the \"Potion\" and \"Light Wooden Shield (Base)\" kind);\n(b) for every equipment line in the `.pcg` files of E0.8, whether `catalog.rs` `equipment_key` matches it, and if\nnot, whether the item is in the pinned PCGen data and in which book. Output:\n`artifacts/epic_0/equipment-names.tsv` and `equipment-unmatched.tsv`.\n**Acceptance:** `Potion of Cure Light Wounds` and `Darkwood Buckler` are rows of list (a); `Spider-silk Bodysuit`,\n`Estoc` and the Mulberry Pentacle ioun stone are rows of list (b) with their book; each list has a count line.\n*Corrected in E0.9:* the one E0.8 line that holds an estoc carries a player's own name on BASEITEM\n`Longsword (Base)` (the estoc is named only in its SPROP text), so `equipment_key` matches it to the base row: it is\nthe `Longsword (Base)` row of status `matched to a base record`, and the estoc's book (Melee Tactics Toolbox) is in\nthe receipt. The Mulberry Pentacle line is the `- Cracked` stone (Seekers of Secrets)."
  },
  "E0.10": {
   "sha": "1e16666de6bb",
@@ -343,6 +347,18 @@ const SECTIONS = {
   "sha": "8ccbb97b2ead",
   "text": "### E8.6 — the printed spell page (opus; cargo 1)\n`print/blocks/spells.rs`: per spell level, the number per day and that many tick boxes (D-19); for a caster who\nknows spells, the number known; each spell with its component codes; a part \"Spells from items\" with each item's\nrule and one tick box per daily use. Print the rule; the page does not track use.\n**Acceptance:** `print_pf_blocks` tests for a wizard, a sorcerer and a character with an item spell; the lead\nreads the three printed pages and quotes the level-1 line of each."
  },
+ "E8.7": {
+  "sha": "0c55ce7eb4d1",
+  "text": "### E8.7 — casting rows the surfaces miss for five held casters (opus; cargo 1) — discovered by E8.1\nThe census class rows naming E8.7 (`awk -F'\\t' '$1==\"class\" && $9==\"E8.7\"' artifacts/epic_8/spell-surface-census.tsv`):\nBard and Skald emit no per-day row the surfaces read at level 20 (Bard no spells-known row either), though they do at\n1, 4 and 10; Bloodrager's per-day rows are `spells_per_day`, a shape `PER_DAY_ID` and `per_day_id` do not read;\nArcanist and Witch carry spellbook-size rows whose per-level number (the wizard's) no line of our data or the\noracle states for them (`borrowed_rule` in `ground_spellbook_size`).\n**Acceptance:** the census, re-run (`scripts/spell_surface_census.py --dump-engine` then `--check`), has 0 class rows\nnaming E8.7; for the two book numbers, the rule line is in the data with its source, or the operator rules the\nborrowed rule stands and the census reads that ruling."
+ },
+ "E8.8": {
+  "sha": "f499c9990452",
+  "text": "### E8.8 — casting rows for the 17 casters the engine emits none for (opus; cargo 1) — discovered by E8.1\nThe census class rows naming E8.8: at every sampled level (1, 4, 10, 20, from the first CAST row) the engine\nemits no per-day, spells-known or spellbook-size row for Inquisitor, Oracle, Summoner, Adept, Antipaladin, the six\nOccult Adventures casters, Magus, the vigilante Warlock and Cabalist, and three bestiary racial-caster classes.\nNo Spells tab, per-day, add-window or print surface can show these classes' casting. Split by book if one card\nis too wide; the bestiary classes may be ruled out of the player roster by the operator, with the ruling quoted.\n**Acceptance:** 0 class rows naming E8.8 in the re-run census; a test per class reads its per-day rows at its\nfirst casting level."
+ },
+ "E8.9": {
+  "sha": "23c8781717b7",
+  "text": "### E8.9 — psionic powers on the spell surfaces (opus; cargo 1) — discovered by E8.1\n14 classes are psionic (`FACT:SpellType|Psionic`); 8 emit power-point or powers-known rows at a sampled level, 6 emit none; no\nspell surface reads either. `decisions.md §11a` speaks of spells only, so the first step is the operator's ruling\non whether powers belong on these surfaces; until then this card is `blocked-escalated`, not closed.\n**Acceptance:** the ruling quoted with its date; then either 0 class rows naming E8.9, or the census counts the\npsionic rows as ruled out by that quote."
+ },
  "E8.MC": {
   "sha": "85a453a367f9",
   "text": "### E8.MC — merge check for Epic 8 (fable; cargo all)\n**Acceptance:** G-E8; DoD rows 17 and 18."
@@ -591,7 +607,7 @@ const REDS = A.reds || {
   "line": "(no output: the thing the check looks for is absent)"
  },
  "E5.3": {
-  "cmd": "git grep -qi mdxeditor -- apps/desktop/src/campaign/tabs",
+  "cmd": "! grep -q 'Blocked on a cargo slot' docs/stc/stc-45-abilities-feedback/artifacts/epic_5/E5.3_cycle_receipt.md",
   "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
  },
@@ -626,7 +642,7 @@ const REDS = A.reds || {
   "line": "(no output: the thing the check looks for is absent)"
  },
  "E8.2": {
-  "cmd": "git grep -qi 'school' -- apps/desktop/src/characterHub/spellDialogModel.ts",
+  "cmd": "git grep -qi domain -- apps/desktop/src/characterHub/spellDialogModel.ts",
   "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
  },
@@ -654,141 +670,30 @@ const REDS = A.reds || {
   "cmd": "! awk -F'|' '$2 ~ /^ E8\\.[0-9]+ / && $5 !~ /complete/' docs/stc/stc-45-abilities-feedback/kanban.md | grep -q .",
   "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E8.7": {
+  "cmd": "test \"$(awk -F'\\t' '$1==\"class\" && $9==\"E8.7\"' docs/stc/stc-45-abilities-feedback/artifacts/epic_8/spell-surface-census.tsv | awk 'END{print NR}')\" = 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E8.8": {
+  "cmd": "test \"$(awk -F'\\t' '$1==\"class\" && $9==\"E8.8\"' docs/stc/stc-45-abilities-feedback/artifacts/epic_8/spell-surface-census.tsv | awk 'END{print NR}')\" = 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E8.9": {
+  "cmd": "test \"$(awk -F'\\t' '$1==\"class\" && $9==\"E8.9\"' docs/stc/stc-45-abilities-feedback/artifacts/epic_8/spell-surface-census.tsv | awk 'END{print NR}')\" = 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "C2": {
+  "cmd": "test \"$(git grep -n -i 'retire in 0\\.46' -- scripts | awk 'END{print NR}')\" = 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
  }
 }
 const NOTES = A.notes || {}
-const SHARDS = A.shards || {
- "E0.5": {
-  "dir": "/home/ubuntu/cargo-target/stc45-shards/E0.5",
-  "tree": "/home/ubuntu/workspace/repos/codex/.worktrees/tranche-45",
-  "model": "opus",
-  "items": [
-   {
-    "label": "roleplaying_game",
-    "slice": "Every folder with a .pcc under $PCGEN_CORPUS_ROOT/pathfinder/paizo/roleplaying_game, and the .pcc files directly under paizo/. For each: the folder of ours it maps to (data/sheet_rules/<book>, data/rules_tables/<book>; read BOOK_DIRS in scripts/supersession_register_gate.py; map by the table, not by name) or none; the rows PCGen has per kind (equipment, feats, spells, classes, races, class features: count the data lines of the .lst files the .pcc names, per kind) and the records we hold per kind."
-   },
-   {
-    "label": "player_companion A-L",
-    "slice": "The first half (by sorted name) of the folders under $PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion that hold a .pcc, sorted by name. Same columns as the card's output. scripts/census_independent.py leaves this line out on purpose (_exclusion_reason): say what a census must do differently for it."
-   },
-   {
-    "label": "player_companion M-Z",
-    "slice": "The second half (by sorted name) of the folders under $PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion that hold a .pcc, sorted by name. Same columns as the card's output. Find Adventurer's Armory 2 and Melee Tactics Toolbox and give their per-kind counts."
-   },
-   {
-    "label": "adventure_path",
-    "slice": "Every folder with a .pcc under $PCGEN_CORPUS_ROOT/pathfinder/paizo/adventure_path. Same columns."
-   },
-   {
-    "label": "campaign_setting + cards",
-    "slice": "Every folder with a .pcc under $PCGEN_CORPUS_ROOT/pathfinder/paizo/campaign_setting and paizo/gamemastery_cards. Same columns. Our inner_sea_* folders map here: check each maps to exactly one PCGen folder."
-   },
-   {
-    "label": "other publishers",
-    "slice": "Every folder with a .pcc under $PCGEN_CORPUS_ROOT/pathfinder that is NOT under paizo/. Same columns; publisher in column 1. Our ultimate_psionics folder maps here."
-   }
-  ]
- },
- "E0.6": {
-  "dir": "/home/ubuntu/cargo-target/stc45-shards/E0.6",
-  "tree": "/home/ubuntu/workspace/repos/codex/.worktrees/tranche-45",
-  "model": "opus",
-  "items": [
-   {
-    "label": "core arcane: bard, sorcerer, wizard",
-    "slice": "Classes Bard, Sorcerer, Wizard (and Skald, which reads the Bard list). For each: how PCGen's spell CLASSES: lines name the class in every book of the pinned data, the count of (class, spell) pairs per book, and the spells our engine accepts (the *_SPELL_LIST table under src/rules_core/rules_catalog/, class_spell_levels::class_spell_level, and the class's unmet_*_known_spell_conditions rule). Find the six spells the card names for Bard."
-   },
-   {
-    "label": "core divine: cleric, druid, paladin, ranger",
-    "slice": "Classes Cleric, Druid, Paladin, Ranger. Same questions. Domain spells are not class-list spells: say how PCGen marks them (DOMAINS:) so the census does not mix them."
-   },
-   {
-    "label": "APG and ACG tables",
-    "slice": "Classes Alchemist, Inquisitor, Witch, Bloodrager, Hunter, Shaman (each has a *_SPELL_LIST table). Same questions."
-   },
-   {
-    "label": "casters with no table",
-    "slice": "Every OTHER spellcasting class in our data (list them from data/sheet_rules/*/class/ and say how you decided a class casts spells): Magus, Summoner, Oracle, Antipaladin, Arcanist, Warpriest, Investigator, Medium, Mesmerist, Occultist, Psychic, Spiritualist, and any more you find. For each: where our engine gets its accepted spells (class_spell_level or another place), and how PCGen names it on CLASSES: lines."
-   }
-  ]
- },
- "E0.7": {
-  "dir": "/home/ubuntu/cargo-target/stc45-shards/E0.7",
-  "tree": "/home/ubuntu/workspace/repos/codex/.worktrees/tranche-45",
-  "model": "opus",
-  "items": [
-   {
-    "label": "the rejection reasons",
-    "slice": "Read multiclass_fold::multiclass_mix_rejections and is_supported_multiclass_mix and every caller. For each of the five reasons the card names: the exact condition that raises it, and which data makes a class hit it. Say how a slow-tier test is marked in this repo (find an existing one in src/rules_core/) and how it would list every class we hold."
-   },
-   {
-    "label": "the class list",
-    "slice": "List every class we hold (data/sheet_rules/*/class/, and the engine's own class tables), with its kind (base, hybrid, prestige, alternate, NPC, mythic, psionic) and the file that proves it. Say which of them the fold's code names directly. Skald and Shifter must be in the list."
-   }
-  ]
- },
- "E0.8": {
-  "dir": "/home/ubuntu/cargo-target/stc45-shards/E0.8",
-  "tree": "/home/ubuntu/workspace/repos/codex/.worktrees/tranche-45",
-  "model": "opus",
-  "items": [
-   {
-    "label": "PCGen's own test characters",
-    "slice": "The .pcg files under $PCGEN_REPO_DIR/code/testsuite/PCGfiles and $PCGEN_REPO_DIR/characters (if present): every line kind (the tag before the first ':'), its count, and the number of files that hold it. Say which files are Pathfinder (pf_) and Starfinder (sf_)."
-   },
-   {
-    "label": "the local samples: kinds and counts only",
-    "slice": "The .pcg files under $HOME/workspace/outbox/codex/samples (read them with awk only): every line kind and its total count and file count. NOTHING else from those files may be in your output: no name, no text, no file name."
-   },
-   {
-    "label": "where the importer sends each kind",
-    "slice": "Read crates/codex-ingest/src/pcg_import/map.rs (MAPPING and every function it routes to) and wire.rs. For every line kind MAPPING names: today's target (which wire field or custom record), and the app field that holds that kind of thing (CharacterBioDto and the saved files under apps/desktop/src-tauri/src). Give a first verdict per kind: right, custom-wrong, dropped, custom-right. LANGUAGE, CHARACTERBIO, DESC, NOTE must be rows."
-   }
-  ]
- },
- "E0.9": {
-  "dir": "/home/ubuntu/cargo-target/stc45-shards/E0.9",
-  "tree": "/home/ubuntu/workspace/repos/codex/.worktrees/tranche-45",
-  "model": "opus",
-  "items": [
-   {
-    "label": "names: armour, shields, weapons",
-    "slice": "Read equipment_resolver::equipment_catalog_rows and find where each row's name comes from. For the arms and armour tables under data/rules_tables/*/ and the equipment records under data/sheet_rules/*/equipment/: rows whose name is not the PCGen name of the same key (the 'Light Wooden Shield (Base)' kind). Give the rule that finds them, the count, and 10 examples with the PCGen line."
-   },
-   {
-    "label": "names: magic items, potions, wondrous",
-    "slice": "Same question for magic items, potions, scrolls, wands, rings, wondrous items (the 'Potion' kind: many records with the one name). Give the rule, the count per table, and 10 examples with the PCGen line."
-   },
-   {
-    "label": "the matcher",
-    "slice": "Read crates/codex-ingest/src/pcg_import/catalog.rs (equipment_key, fold) and map.rs read_item. Take the equipment lines of PCGen's own Pathfinder test characters ($PCGEN_REPO_DIR/code/testsuite/PCGfiles/pf_*.pcg): for each, does the matcher's key match a catalog row, and if not, is the item in the pinned data and in which book. Find Spider-silk Bodysuit, Estoc and the Mulberry Pentacle ioun stone in the pinned data and name their book."
-   }
-  ]
- },
- "E8.1": {
-  "dir": "/home/ubuntu/cargo-target/stc45-shards/E8.1",
-  "tree": "/home/ubuntu/workspace/repos/codex/.worktrees/tranche-45",
-  "model": "opus",
-  "items": [
-   {
-    "label": "class kinds A",
-    "slice": "Spellcasting classes of the Core Rulebook and the Advanced Player's Guide in our data. For each: its kind (spellbook; knows; prepares from the list; other) with the PCGen data line that says so (SPELLBOOK:YES, MEMORIZE:, KNOWN:, CAST:), and the per-level number a spellbook class gives."
-   },
-   {
-    "label": "class kinds B",
-    "slice": "Every other spellcasting class in our data (ACG, Ultimate Magic, Ultimate Combat, Occult Adventures, psionics, the rest). Same columns."
-   },
-   {
-    "label": "what the four surfaces show",
-    "slice": "Read apps/desktop/src/characterHub/spellsTabModel.ts, spellsPerDayModel.ts, spellDialogModel.ts, addSpellAffordanceModel.ts, their views, and apps/desktop/src-tauri/src/print/blocks/spells.rs. For each item of decisions.md §11a's list: shown or not, per surface, with file:line. Say whether any screen lets the player choose the day's spells."
-   },
-   {
-    "label": "spell fields and item spells",
-    "slice": "Over every spell record we hold: the count with component codes, with a school, and without each. Over every equipment record: those that let the user cast a spell, with the spell and uses per day or 'not stated in the data'. Give where the pinned data states each (COMPS:, SCHOOL:, and the item's SPROP or spell-like lines)."
-   }
-  ]
- }
-}
+const SHARDS = A.shards || {}
 const ONLY = A.only ? new Set(A.only) : null
 const RUN = A.runTag || 'r0'
 const RETRIES = A.retries === undefined ? 2 : A.retries
@@ -842,9 +747,19 @@ const sectionText = (c) => {
   return `(${s ? 'Your section changed' : 'Your row was added to the board'} after this script was generated. Before anything else, read the section headed \`### ${c.id} \` in ${PKG}/epic-breakdown.md on origin/tranche-45; it is your card.)`
 }
 
+// Two runs may be live at once (a stopped lane is started again in a new run). The script's own token locks do not
+// reach across runs, so each token is ALSO a lock folder the agent takes: mkdir is atomic.
+const LOCKS = '/home/ubuntu/cargo-target/stc45-locks'
+const lockLine = (c) => {
+  const names = c.tokens.concat(c.data ? ['data'] : [])
+  if (!names.length) return ''
+  return `TOKENS ACROSS RUNS (a control, not advice): another run may be live. BEFORE your first write, take each of your tokens (${names.join(', ')}) with: mkdir -p ${LOCKS} && mkdir ${LOCKS}/<token>.lock && echo ${c.id} ${RUN} > ${LOCKS}/<token>.lock/holder . If mkdir fails, another card holds it: cat the holder file, poll every 60 s for up to 90 min, then return declined naming the holder. BEFORE you return, in every case, remove your own: rm -r ${LOCKS}/<token>.lock (only one whose holder file names ${c.id}).`
+}
+
 const workPrompt = (c, extra) => [
   bind(c),
   `YOUR CARD: ${c.id} — ${c.title}. Lane: ${c.lane}. Run tag: ${RUN}. Tokens you hold for this whole turn: ${c.tokens.length ? c.tokens.join(', ') : 'none'}${c.data ? '; you are the only writer in data/' : ''}. Cargo slots you hold: ${c.cargo === 'all' ? 'all 3' : c.cargo === '1' ? '1' : 'none (run no cargo command)'}.`,
+  lockLine(c),
   `YOUR KANBAN ROW (${PKG}/kanban.md):\n${c.row}`,
   `YOUR CARD'S SECTION (epic-breakdown.md):\n${sectionText(c)}`,
   `THE LEAD'S RED (pre-change tree; reproduce it before you change anything):\n${redText(c)}`,

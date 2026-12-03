@@ -215,7 +215,7 @@
   "line": "(no output: the thing the check looks for is absent)"
  },
  "E5.3": {
-  "cmd": "git grep -qi mdxeditor -- apps/desktop/src/campaign/tabs",
+  "cmd": "! grep -q 'Blocked on a cargo slot' docs/stc/stc-45-abilities-feedback/artifacts/epic_5/E5.3_cycle_receipt.md",
   "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
  },
@@ -250,7 +250,7 @@
   "line": "(no output: the thing the check looks for is absent)"
  },
  "E8.2": {
-  "cmd": "git grep -qi 'school' -- apps/desktop/src/characterHub/spellDialogModel.ts",
+  "cmd": "git grep -qi domain -- apps/desktop/src/characterHub/spellDialogModel.ts",
   "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
  },
@@ -276,6 +276,26 @@
  },
  "E8.MC": {
   "cmd": "! awk -F'|' '$2 ~ /^ E8\\.[0-9]+ / && $5 !~ /complete/' docs/stc/stc-45-abilities-feedback/kanban.md | grep -q .",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E8.7": {
+  "cmd": "test \"$(awk -F'\\t' '$1==\"class\" && $9==\"E8.7\"' docs/stc/stc-45-abilities-feedback/artifacts/epic_8/spell-surface-census.tsv | awk 'END{print NR}')\" = 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E8.8": {
+  "cmd": "test \"$(awk -F'\\t' '$1==\"class\" && $9==\"E8.8\"' docs/stc/stc-45-abilities-feedback/artifacts/epic_8/spell-surface-census.tsv | awk 'END{print NR}')\" = 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E8.9": {
+  "cmd": "test \"$(awk -F'\\t' '$1==\"class\" && $9==\"E8.9\"' docs/stc/stc-45-abilities-feedback/artifacts/epic_8/spell-surface-census.tsv | awk 'END{print NR}')\" = 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "C2": {
+  "cmd": "test \"$(git grep -n -i 'retire in 0\\.46' -- scripts | awk 'END{print NR}')\" = 0",
   "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
  }
