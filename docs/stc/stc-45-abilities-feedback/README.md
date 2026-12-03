@@ -84,8 +84,8 @@ brings the choice screens to Starfinder and Cyberpunk RED.
 
 ## 4. Relationship to other packages
 
-STC-46 (Solaris Arcanum, branch `tranche-46`) is live beside this package and writes no file a lane here owns;
-its app wiring waits for `tranche-45` to merge. STC-47 has an intake only; it takes the books STC-45 does not bring in, sized by
+No other package is live in this repo: the Solaris Arcanum package (first numbered STC-46 here) moved to its own
+private repo on 2026-12-03 (`decisions.md §11d`). STC-47 has an intake only; it takes the books STC-45 does not bring in, sized by
 E0.5's census. This package ships on `tranche-45`.
 
 ## 5. Build version target

@@ -39,8 +39,8 @@ operator's earlier wording; the work is STC-47's.
 
    Items 3 and 4 moved here from `stc-46-intake.md` items 1 and 2 on 2026-12-03: the operator answered "B"
    (move them to 0.47, so 0.46 is Solaris Arcanum only), relayed from session codex-a5
-   (`stc-45-abilities-feedback/decisions.md §11d`). `stc-46-intake.md` is removed; STC-46's intake is
-   `stc-46-solaris-arcanum/intake.md` on branch `tranche-46`. The "retire in 0.46" strings in the code are
+   (`stc-45-abilities-feedback/decisions.md §11d`). `stc-46-intake.md` is removed. The Solaris Arcanum package later left this repo: it is STC-01 of
+   the private repo `electricm0nk/codex-solaris-arcanum` (relayed, 2026-12-03); this repo has no `tranche-46` branch. The "retire in 0.46" strings in the code are
    retargeted to 0.47 by STC-45 card C2.
 
 5. **Pathfinder behind its own folder line.** Operator ruling of 2026-12-03, relayed from session codex-a5: *"lets
@@ -52,13 +52,14 @@ operator's earlier wording; the work is STC-47's.
    own folder line where the shared engine allows. First measure, literal path hits only (it misses paths joined in
    pieces and 9 `tauri.conf.json` entries): `data/corpus` 182 code files, `data/sheet_rules` 56, `data/rules_tables`
    15. These three figures are the STC-46 session's; they were not re-run on `tranche-45`. Source and commands:
-   branch `tranche-46`, `docs/stc/stc-46-solaris-arcanum/artifacts/cycle_0/inventory/system-seams.md` sections 4
+   the private repo `electricm0nk/codex-solaris-arcanum`, `docs/stc/stc-01-solaris-arcanum/artifacts/cycle_0/inventory/system-seams.md` sections 4
    and 5. Runs after STC-45 merges, because STC-45 edits the same files.
 
 6. **The app imports third-party rule packs.** Operator ruling of 2026-12-03 (the same relayed quote as item 5). A
    rule system that does not ship with the app arrives as a pack: one file of data, formulas, screen steps and sheet
    layout, no program code. Two import methods: (1) upload one pack file; (2) name a GitHub repo whose release files
-   the app checks at each start. STC-46 defines the pack format and builds the first pack (Solaris Arcanum, in its
-   own repo); this item is the implementation inside the app. Details are settled when STC-47 is scoped. Source:
-   branch `tranche-46`, `docs/stc/stc-46-solaris-arcanum/intake.md` rulings 6, 9, 11, 12 and `scope-draft.md`.
-   Cyberpunk RED as a pack is a candidate that follows it.
+   the app checks at each start. The first pack (Solaris Arcanum) is built in the private repo `electricm0nk/codex-solaris-arcanum` (STC-01 there; content only, no
+   checker, no engine). Its format is a draft; STC-47 settles the format when it builds the app side. This item is
+   the implementation inside the app. Details are settled when STC-47 is scoped. Source:
+   that repo, `docs/stc/stc-01-solaris-arcanum/intake.md` rulings 6, 9, 11, 12 and `scope-draft.md`.
+   Cyberpunk RED as a pack is a candidate that follows it (`electricm0nk/codex-cyberpunk-red`, an empty scaffold today).

@@ -206,6 +206,11 @@ to 0.47, so 0.46 is Solaris Arcanum only"; the operator answered **"B"**. So the
 DEF-5, DEF-5b) are `../stc-47-intake.md` items 3 and 4, `../stc-46-intake.md` is removed, and the live "retire
 in 0.46" markers become "retire in 0.47" (card C2: the strings under `scripts/` and `apps/`, and the line in
 `docs/architecture/release-pipeline.md`, in one commit so the page and the guard agree). The closed STC-44 package keeps its text.
+
+**Later the same day (relayed, for information):** the Solaris Arcanum package left this repo. It is STC-01 of the
+private repo `electricm0nk/codex-solaris-arcanum`, content only. This repo has no `tranche-46` branch and no
+STC-46 package (`git branch -a --list '*tranche-46*' | awk 'END{print NR}'` → 0). Whether the number STC-46 is used
+again here is the operator's call. The app side of rule packs is `../stc-47-intake.md` item 6.
 Nothing in this package's Definition of Done changes: only the name of the package that takes the planned
 deferrals P-3 and P-4. An earlier quote that says "stc-46" is kept as the operator said it.
 
