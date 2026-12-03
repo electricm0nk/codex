@@ -70,7 +70,7 @@ fn unmapped_item_is_a_create_item_at_its_location() {
     // In no entry of the file's set: outside the set, PCGen's Not Carried (`decisions.md §20`, E1.10).
     assert_eq!(location(&copy), Location::NotCarried);
     assert!(
-        fixture().report.warnings.iter().any(|warning| warning == "No Codex record for SD42 Unknown Trinket"),
+        fixture().report.warnings.iter().any(|warning| warning == "SD42 Unknown Trinket: no Codex record for SD42 Unknown Trinket"),
         "{:?}",
         fixture().report.warnings
     );

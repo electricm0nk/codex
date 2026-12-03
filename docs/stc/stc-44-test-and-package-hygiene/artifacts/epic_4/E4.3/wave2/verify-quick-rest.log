@@ -1,0 +1,32 @@
+codex verify — mode: --only, jobs: 2
+repo:  /home/ubuntu/workspace/repos/codex/.worktrees/stc44-guard
+logs:  /tmp/codex-verify-1znNhJ
+---------------------------------------------------------------
+==> root-lib — cargo test --locked --lib -j 2  (repo root)
+    PASS  root-lib  (3209 passed)
+---------------------------------------------------------------
+==> frontend-install — npm ci if node_modules is absent  (apps/desktop)
+    PASS  frontend-install  (node_modules present)
+---------------------------------------------------------------
+==> frontend-test — npm test  (apps/desktop)
+    PASS  frontend-test  (230/230 files)
+---------------------------------------------------------------
+==> frontend-typecheck — npm run typecheck  (apps/desktop)
+    PASS  frontend-typecheck  (tsc --noEmit clean)
+---------------------------------------------------------------
+==> class-dump — cargo run --locked --bin v06_class_state_dump  (repo root)
+    PASS  class-dump  (31/31 computing)
+---------------------------------------------------------------
+==> class-census — cargo run --locked --bin class_census -- --json  (repo root)
+    FAIL  class-census  (status.md class-coverage table drift (exit 1) — /tmp/codex-verify-1znNhJ/class-census-table.log)
+---------------------------------------------------------------
+SUMMARY
+  passed:  5  root-lib frontend-install frontend-test frontend-typecheck class-dump
+  FAILED:  1  class-census
+
+BASELINE NOTES (not failures — update deliberately):
+  - BASELINE_ROOT_LIB_TESTS baseline is stale: 3164 recorded, 3209 measured. Update /home/ubuntu/workspace/repos/codex/.worktrees/stc44-guard/scripts/verify-baselines.env.
+  - BASELINE_FRONTEND_TEST_FILES baseline is stale: 214 recorded, 230 measured. Update /home/ubuntu/workspace/repos/codex/.worktrees/stc44-guard/scripts/verify-baselines.env.
+
+RESULT: FAIL — logs in /tmp/codex-verify-1znNhJ
+verify exit 1
