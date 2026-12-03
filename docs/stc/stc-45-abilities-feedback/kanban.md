@@ -27,7 +27,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 
 | ID | Card | Tier | Status | Depends on | Lane | Cargo | Gate | Run | Receipt / SHA |
 |---|---|---|---|---|---|---|---|---|---|
-| C0 | Launch: pre-launch list, placeholder gate, the run script | lead | complete | — | main | no | — | A | `artifacts/cycle_0/C0_cycle_receipt.md` / the commit that adds it (`git log --diff-filter=A --format=%h -- docs/stc/stc-45-abilities-feedback/artifacts/cycle_0/C0_cycle_receipt.md`) |
+| C0 | Launch: pre-launch list, placeholder gate, the run script | lead | complete | — | main | no | — | A | `artifacts/cycle_0/C0_cycle_receipt.md` / `ae2e264204` |
 | C1 | Version 0.45.0, the release pointer, interim notes | sonnet | todo | C0 | main | no | — | A | |
 | E0.1 | The wait helper | sonnet | todo | C0 | main | no | — | A | |
 | E0.2 | The busy mark in timing | sonnet | todo | E0.1 | main | no | — | A | |

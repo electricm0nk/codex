@@ -1,7 +1,7 @@
 # Cycle C0 — cycle_0 / Launch: pre-launch list, placeholder gate, the run script
 
 - **Card ID:** C0   **Model:** fable (the lead; not dispatched)   **RETRO_ACTOR:** stc45-lead
-- **Commit SHA(s):** this commit   **Base SHA:** 87b4b4ea02   **Lane / tree:** lead / `.worktrees/tranche-45`
+- **Commit SHA(s):** `ae2e264204`   **Base SHA:** 87b4b4ea02   **Lane / tree:** lead / `.worktrees/tranche-45`
 - **Files touched:** `artifacts/cycle_0/{gen_workflow.py,workflow.template.js,workflow.js,red_checks.tsv,run_reds.py,reds.json,run1_shards.json,C0_cycle_receipt.md}`, `kanban.md` (row C0), `progress.md`, `technical-requirements.md` (P-5), `docs/retro/events/stc45-lead.jsonl`
 - **FILES YOU OWN closure check:** package files only. No file under `apps/`, `src/`, `crates/`, `scripts/`, `tests/`, `tools/`, `data/`, `.github/` is touched (`git show --stat HEAD -- apps src crates scripts tests tools data .github` prints nothing). `python3 scripts/test_inventory.py check` → `ok: 1343 units = 1343 inventory rows`; `python3 scripts/package_name_guard.py --baseline scripts/package_name_guard_baseline.json` → exit 0.
 - **Acceptance criterion (verbatim from epic-breakdown.md):** `python3 -I docs/stc/stc-45-abilities-feedback/artifacts/cycle_0/gen_workflow.py` prints `85 cards`; `awk '/agent\(/ && !/model:/' docs/stc/stc-45-abilities-feedback/artifacts/cycle_0/workflow.js` prints nothing.

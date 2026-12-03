@@ -35,7 +35,7 @@ const CARDS = [
   "data": false,
   "run": "A",
   "phase": "C — package and chores",
-  "row": "| C0 | Launch: pre-launch list, placeholder gate, the run script | lead | complete | — | main | no | — | A | `artifacts/cycle_0/C0_cycle_receipt.md` / the commit that adds it (`git log --diff-filter=A --format=%h -- docs/stc/stc-45-abilities-feedback/artifacts/cycle_0/C0_cycle_receipt.md`) |",
+  "row": "| C0 | Launch: pre-launch list, placeholder gate, the run script | lead | complete | — | main | no | — | A | `artifacts/cycle_0/C0_cycle_receipt.md` / `ae2e264204` |",
   "section": "### C0 — launch (lead)\nRun `workflow-instruction.md §1` and paste each output. Run the placeholder gate (§9). Copy\n`../stc-44-test-and-package-hygiene/artifacts/cycle_0/gen_workflow.py` and `workflow.template.js` to\n`artifacts/cycle_0/`, set the package path, the nine phases and the three tokens, and generate `workflow.js`.\nRecord every `decisions.md §12` default the operator overruled.\n**Acceptance:** `python3 -I docs/stc/stc-45-abilities-feedback/artifacts/cycle_0/gen_workflow.py` prints\n`85 cards`; `awk '/agent\\(/ && !/model:/' docs/stc/stc-45-abilities-feedback/artifacts/cycle_0/workflow.js`\nprints nothing."
  },
  {
