@@ -79,7 +79,7 @@ NAME_RE = re.compile(
     r"|(?<=[a-z])Sd\d+"
 )
 PATH_RE = re.compile(r"docs/(?:release|stc)/[^\s\"'`)\]},;<>|]*")
-# A lock file's subresource-integrity hash is base64; `Sd3` can occur in it by chance.
+# A lock file's subresource-integrity hash is base64, which can spell a package name by chance.
 SRI_HASH_RE = re.compile(r"sha(?:256|384|512)-[A-Za-z0-9+/]+=*")
 # Loose superset for the git grep prefilter; NAME_RE/PATH_RE decide.
 PREFILTER = r"sd-?[0-9]|stc-[0-9]|tranche|docs/(release|stc)/"
