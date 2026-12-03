@@ -56,7 +56,10 @@ def strip(v):
     v=re.sub(r"(?<=[;,] )(?:rewritten|re-?run|re-?checked|moved|added|extended|widened|updated) (?:by |in )?"+PK+r"(?:[ -]E[\w.]+)*",lambda m:m.group(0).split()[0],v)
     v=re.sub(r" (?:in|by) "+PK+r"(?=[.,;])","",v)
     v=re.sub(r"\b(since|until|before|after) "+PK+r"(?: E[\w.]+)? (?=[a-z])",r"\1 then ",v)
+    # a card id glued to the package token (SD31-E6-F4-003, SD34-AT-34-E6-001), with its possessive
+    v=re.sub(r"(?:\bthe )?(?<![A-Za-z0-9])(?:SD|sd)-?\d+(?:-[A-Za-z0-9]+)+(?:'s)?,? ?","",v)
     v=re.sub(r"  +"," ",v)
+    v=re.sub(r" ([,;:.)])(?=[\s\"']|$)",r"\1",v)
     return v
 
 
@@ -70,8 +73,12 @@ def rewrite_json_strings(text):
 
 
 def rule_json_prose(path, text):
+    """A row is written when the line holds fewer package names than before (a partial clean counts)."""
     new = rewrite_json_strings(text)
-    return new, new != text and not guard.NAME_RE.search(new)
+    left = len(guard.NAME_RE.findall(new))
+    if left:
+        print(f"PARTIAL {path}: {left} left", file=sys.stderr)
+    return new, len(guard.NAME_RE.findall(new)) < len(guard.NAME_RE.findall(text))
 
 
 PROVENANCE_PKG = re.compile(r"^provenance=programs/codex/requirements/\S*$")
@@ -96,6 +103,7 @@ def rule_p(path, text):
 RULES = {
     "P": (lambda p: p.startswith("tests/fixtures/"), rule_p),
     "U": (lambda p: p == "apps/desktop/scripts/ui-smoke/spec.json", rule_json_prose),
+    "D": (lambda p: p.startswith("data/") and p.endswith(".json"), rule_json_prose),
 }
 
 
