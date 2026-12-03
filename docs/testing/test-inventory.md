@@ -14,7 +14,7 @@ tier (`scripts/slow-tier.tsv`); `run_cost` is seconds, the sum of the unit's per
 `cargo test` sweep, `-` where no per-test time was measured (every non-Rust unit); `renamed_from` is the unit's
 earlier path, `-` if it kept its name.
 
-1344 units.
+1345 units.
 
 | path | kind | purpose | verdict | evidence | tier | run_cost | renamed_from |
 |---|---|---|---|---|---|---|---|
@@ -561,6 +561,7 @@ earlier path, `-` if it kept its name.
 | scripts/test_inventory.py | python | Prints one path and kind row per tracked test unit in the repo. | KEEP | Not a test: the E0.2 census tool, matched by the census test_*.py name rule; its own tests are scripts/tests/test_test_inventory.py | default | - | - |
 | scripts/test_timing.py | python | Times a cargo test suite with build, link and run split and reads the same split from a CI log. | KEEP | Not a test: the E0.1 timing instrument, matched by the census test_*.py name rule; its own tests are scripts/tests/test_test_timing.py | default | - | - |
 | scripts/tests/test_audit_fallback_join_identity.py | python | Checks that the fallback-join audit reports a key_index or cross-book hit with no on-disk record of the same book, kind and key as a mismatch, and reports none for a real one. | KEEP | Target scripts/audit_fallback_join_identity.py exists; mismatch cases assert a desynced index is reported | default | - | - |
+| scripts/tests/test_book_census.py | python | Checks that the book census gives every PCGen book folder with a .pcc one row (mapped to our folder by the mapping table or none) with PCGen units and held records per kind, closes the .pcc accounting, carries the last column forward, and fails on a stale TSV, an unmapped folder of ours or a mapping entry that matches no book. | KEEP | Target scripts/book_census.py exists | default | - | - |
 | scripts/tests/test_bucket_v_parity.py | python | Checks that the oracle parity run finds each unit's pinned row by file and line with an identity check (including .MOD and .COPY rows) and classifies agree, disagree and unverifiable verdicts. | KEEP | Target scripts/oracle_harness/bucket_v_parity.py exists | default | - | - |
 | scripts/tests/test_census_independent.py | python | Checks that the independent census finds book directories by .pcc, classifies scope with zero unexplained, and counts object units by kind with the .MOD, .FORGET, .COPY and ability-content rules. | KEEP | Target scripts/census_independent.py exists | default | - | - |
 | scripts/tests/test_census_prestige_class_entry_requirements.py | python | Checks that the prestige-class entry census keeps the ingested book's entry when a same-named class also exists in a non-ingested book, whatever the directory walk order. | KEEP | Target scripts/census_prestige_class_entry_requirements.py exists | default | - | - |
