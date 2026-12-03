@@ -4,7 +4,7 @@
 > doubles as the "how do I verify my change" runbook and as the reference for how this repo
 > writes a test.
 > Merge pass: **2026-10-07, `tranche/17` merged with `develop` @ `fd68740f60` (PR #396)** (SD-37 E7.9a): `packaged_resources.rs` and `no_baked_manifest_dir_in_production.rs` added below; floors as recorded in `scripts/verify-baselines.env`.
-> Last verified: **2026-11-20 against `tranche-22` (`fc465cddd1`, SD-42 E5.3)** for the test-count floors (re-recorded by SD-42 E5.1 from `verify.sh --full` on `cfa9776b66`: `RESULT: PASS`, root-full 6909 across 300 suites), the `codex-ingest` suite count (135 `tests/*.rs`, 187 binaries), the frontend test-file counts (212 `*.test.ts`, floor 216) and the ui-smoke spec counts (223 rows). Earlier: **2026-11-16 against `tranche-21` (`be27ecc83d`, SD-41 E5.3)** for the test-count floors (re-recorded by SD-41 E5.1 from one `verify.sh --full` run on `34d8e7f593`: 53 stages passed, 0 `test result: FAILED`), the `codex-ingest` suite and bin counts, the desktop `tests/*.rs` targets, the frontend test-file count, the ui-smoke spec counts and the corpus-sweep's price re-derivation. Earlier: **2026-11-14 against `tranche-20` (`2fd74a5c15`, SD-40 E5.4)** for the test-count floors (re-recorded by SD-40 E5.1 from one `verify.sh --full` run on `cc3cc92fde`: 53 stages passed, 0 `test result: FAILED`), the desktop `#[cfg(test)]` file count, `packaged_resources.rs`, the frontend test-file count, the ui-smoke spec counts and §"Print tests" (new). Earlier: **2026-11-07 against `tranche-19` (SD-39 E9.9)** for the test-count floors, file counts and floors line (re-derived from `scripts/verify-baselines.env` and `ls`); earlier: **2026-10-15 against `tranche-18` (`9d23977679`, SD-38 closure truth-up)** for the test-count floors (re-recorded by SD-38 E7.4
+> Last verified: **2026-12-03 against `tranche-44` (STC-44 E5.2)** for §"`scripts/verify.sh`" stage counts and groups (50 stages, 39 quick), §"The slow tier, the test inventory and archived tests" (new), the test-naming rule (by role, no package names) and the removal of the denominator gate; each figure with the command beside it. Test-count floors were not re-recorded this pass (the E5.1 full run's figures are in the STC-44 retrospective). Earlier: **2026-11-20 against `tranche-22` (`fc465cddd1`, SD-42 E5.3)** for the test-count floors (re-recorded by SD-42 E5.1 from `verify.sh --full` on `cfa9776b66`: `RESULT: PASS`, root-full 6909 across 300 suites), the `codex-ingest` suite count (135 `tests/*.rs`, 187 binaries), the frontend test-file counts (212 `*.test.ts`, floor 216) and the ui-smoke spec counts (223 rows). Earlier: **2026-11-16 against `tranche-21` (`be27ecc83d`, SD-41 E5.3)** for the test-count floors (re-recorded by SD-41 E5.1 from one `verify.sh --full` run on `34d8e7f593`: 53 stages passed, 0 `test result: FAILED`), the `codex-ingest` suite and bin counts, the desktop `tests/*.rs` targets, the frontend test-file count, the ui-smoke spec counts and the corpus-sweep's price re-derivation. Earlier: **2026-11-14 against `tranche-20` (`2fd74a5c15`, SD-40 E5.4)** for the test-count floors (re-recorded by SD-40 E5.1 from one `verify.sh --full` run on `cc3cc92fde`: 53 stages passed, 0 `test result: FAILED`), the desktop `#[cfg(test)]` file count, `packaged_resources.rs`, the frontend test-file count, the ui-smoke spec counts and §"Print tests" (new). Earlier: **2026-11-07 against `tranche-19` (SD-39 E9.9)** for the test-count floors, file counts and floors line (re-derived from `scripts/verify-baselines.env` and `ls`); earlier: **2026-10-15 against `tranche-18` (`9d23977679`, SD-38 closure truth-up)** for the test-count floors (re-recorded by SD-38 E7.4
 > from one full `verify.sh` run on `efe5e27a0a`: 53 stages passed, 0 failed), the root test-file count, the frontend test-file counts, the
 > ui-smoke spec size and the Cyberpunk RED gates below. Earlier: **2026-10-07 against `tranche/17` (`b99c3d4b02`, SD-37 closure truth-up)** for §"The three crates" counts,
 > §"`scripts/verify.sh`" stage counts, the Starfinder gates and the ui-smoke spec size, each re-derived by the command beside
@@ -37,13 +37,13 @@
   runs it RED, then implementation, then GREEN, then refactor") and
   `tools/release/test_emit_channel_index.py:106`'s local-import comment, which exists specifically
   so the RED phase (test written, `jsonschema` not yet installed) still collects.
-- **A test name is a claim, not a label.** A `tests/*.rs` file name states the originating slice
-  and the subject (`tests/corpus_catalogs/class_feature_catalogs_serve_converted_prose.rs`); a test function
+- **A test name is a claim, not a label.** A test file name states its subject by function, never the
+  package that wrote it (`tests/corpus_catalogs/class_feature_catalogs_serve_converted_prose.rs`); a test function
   name states the claim itself as a full sentence
   (`every_record_the_class_feature_catalogs_serve_has_converted_prose`). A reader should learn
   what broke from the failing test's name alone, before opening the file. See
   [conventions.md](./conventions.md) §"Test file and function names" for the naming rule and
-  §"Provenance naming" for what the `sdNN`/`geNN` prefix means (and doesn't).
+  §"Provenance naming" for why no new name carries a package (`sdNN`, `stc-NN`, `tranche-N`).
 - **Presence gates are not correctness gates.** A test that asserts a field exists, a file was
   written, or a command exited zero proves *presence*; it does not prove the *value* is right. The
   derived-evaluator fixture seam (below) exists precisely because a `wiring_class: derived` unit
@@ -73,8 +73,9 @@
   green for a batch of changes, the next full run is triggered by the *next* batch, not by
   re-running the same gate on an unchanged tree "to be sure."
 - **Every figure in this file states its denominator and the command that reproduces it.** See
-  [conventions.md](./conventions.md)'s doctrine table, enforced by
-  `python3 scripts/denominator_gate.py --check` / `--check-provenance`.
+  [conventions.md](./conventions.md)'s doctrine table. No stage enforces this any more: the denominator
+  checker read closed packages' documents and was archived to `archived-tests/scripts/` (STC-44
+  `decisions.md` §20 R1); review checks it.
 - **A run that can be cut off pre-fills a not-run row.** A long-running sweep (the corpus-literal
   sweep, a per-book cycle) writes its full row set with a `not_run` disposition before starting,
   so a truncated run is visibly incomplete rather than silently reporting only the rows it reached
@@ -93,6 +94,7 @@
 | `scripts/release/*.py`, `scripts/release/*.sh` | the matching standalone script under [Standalone scripts](#standalone-scripts) |
 | `tools/release/*.py` | the matching `tools/release/test_*.py` |
 | a release-notes/manifest doctrine change | `scripts/tranche/tests/test_validate_tranche_notes.py` and `tools/ci/test_branch_promotion_guard.sh` |
+| you added, moved, renamed or archived a test file | its row in `docs/testing/test-inventory.tsv`, then `python3 scripts/test_inventory.py render` and `python3 scripts/test_inventory.py check` |
 | `data/sheet_rules/**` or the sheet-rule schema | `cargo run --locked -p codex-ingest --bin sheet_rule_convert -- --check` and the shape-rule grep in [The sheet-rule data gates](#the-sheet-rule-data-gates) |
 | `scripts/gen-corpus-bundle.mjs` or what it mirrors | `bash scripts/verify.sh --only corpus-bundle` and `cargo test -p codex-desktop corpus_bundle_parity` |
 
@@ -255,22 +257,24 @@ are compared against the bundle's base commit, and a diff is a defect, not a re-
 
 `scripts/verify.sh` is the single verification command for this repo. `scripts/verify.sh --list`
 (read-only — it only prints and exits, never runs a stage) is the authority on stage membership;
-as of this verification it prints **46** stages in `ALL_STAGES`, **36** of which are also in
-`QUICK_STAGES` (`--quick`); `bash scripts/verify.sh --list | awk 'NR>1{n++; if($3=="yes")q++} END{print n,q}'` → `46 36`. Both counts come straight from that command's own output, not from a
+as of this verification it prints **50** stages in `ALL_STAGES`, **39** of which are also in
+`QUICK_STAGES` (`--quick`); `bash scripts/verify.sh --list | awk 'NR>1 && ($2=="yes"||$2=="no"){n++; if($3=="yes")q++} END{print n,q}'` → `50 39`
+(the stage filter skips the slow-tier note `--list` prints after the table). Both counts come straight from that command's own output, not from a
 count maintained by hand in this doc.
 
 ```mermaid
 flowchart TD
-    A["preflight & self-tests\n(disk, oracle pin, producer,\ndoneness, PI-redaction, provenance)"] --> C
+    A["preflight & self-tests\n(disk, oracle pin, producer,\ndoneness, PI-redaction, provenance)"] --> B
+    B["repo hygiene\n(package-name-guard + selftest,\ndoc-links + selftest,\ntest-inventory)"] --> C
     C["standing audits & self-tests\n(reachability-audit + selftest,\ngroundtruth-guard-selftest,\nsupersession-gate-selftest,\nshape-coverage-standing-gate + selftest,\ncycle-scope-gate-selftest)"] --> D
-    D["data-shape & wall gates\n(missing-engine-tables, denominator-gate,\nfigure-provenance, corpus-bundle,\ntauri-resources-tracked, pcgen-residue-gate,\ncrate-wall, token-coverage + selftest,\npi-sweep, declared-pi-audit)"] --> E
+    D["data-shape & wall gates\n(missing-engine-tables, corpus-bundle,\ntauri-resources-tracked, pcgen-residue-gate,\ncrate-wall, token-coverage + selftest,\npi-sweep, declared-pi-audit)"] --> E
     E["tooling self-tests\n(audit-selftest, reclaim-selftest,\ndriver-selftest, corpus-sweep-selftest,\ncorpus-trap-audit-selftest)"] --> F
-    F["builds & full test suites\n(root-lib, root-full, ingest-full,\ndesktop, corpus-sweep, sheet-rules-check,\nsf-sheet-rules-check, rules-schema-check,\ncorpus-trap-audit, supersession-gate)"] --> G
+    F["builds & full test suites\n(root-lib, root-full, ingest-full,\ndesktop, slow, corpus-sweep, sheet-rules-check,\nsf-sheet-rules-check, rules-schema-check,\ncorpus-trap-audit, supersession-gate)"] --> G
     G["frontend\n(frontend-install, frontend-test,\nfrontend-typecheck)"] --> H
     H["clippy\n(three crates, -D warnings)"] --> I["class-dump"]
 ```
-*`scripts/verify.sh`'s 46 stages, grouped by what they protect, in execution order. `--quick`
-(36 stages) drops the expensive builds group's `root-full`/`ingest-full`/`desktop`/`corpus-sweep`/
+*`scripts/verify.sh`'s 50 stages, grouped by what they protect, in execution order. `--quick`
+(39 stages) drops the expensive builds group's `root-full`/`ingest-full`/`desktop`/`slow`/`corpus-sweep`/
 `sheet-rules-check`/`sf-sheet-rules-check`/`rules-schema-check`/`corpus-trap-audit`/`supersession-gate` rows and `clippy`, keeping every
 Python-or-hash-only gate — see `scripts/verify.sh --list`'s own `full`/`quick` columns for the
 authoritative per-stage membership.*
@@ -282,23 +286,29 @@ What each group actually protects:
    (`scripts/pcgen-oracle-pin.env`) is absent or off-pin. The `*-selftest` stages prove their
    paired gate can actually fail (mutation-style: plant a defect, confirm RED, revert, confirm
    GREEN) before trusting its green as meaningful.
-2. **Standing audits & self-tests** — `reachability-audit`, `groundtruth-guard-selftest`,
+2. **Repo hygiene** — `package-name-guard` (`scripts/package_name_guard.py`: counts package names —
+   `SD-n`, `sdN_`, `stc-n`, `tranche-n` — in code, tests, scripts and data, against the floor in
+   `scripts/package_name_guard_baseline.json`, which may only fall; it reads 0 at STC-44 closure),
+   `doc-links` (`scripts/check_doc_links.py`: no broken relative link in `docs/**/*.md`) and
+   `test-inventory` (`scripts/test_inventory.py check`; see [below](#the-slow-tier-the-test-inventory-and-archived-tests)),
+   each with its selftest where it has one. The guard and the inventory check also run on every PR.
+3. **Standing audits & self-tests** — `reachability-audit`, `groundtruth-guard-selftest`,
    `supersession-gate-selftest`, `shape-coverage-standing-gate` and its selftest,
    `cycle-scope-gate-selftest` — cross-cutting standing invariants (e.g. a race/class record is
    reachable from a live consumer; a superseded printing doesn't silently re-appear as current)
    that don't belong to any one book or feature.
-3. **Data-shape & wall gates** — `denominator-gate`/`figure-provenance` (see
-   [conventions.md](./conventions.md)'s doctrine table); `corpus-bundle` and
+4. **Data-shape & wall gates** — `corpus-bundle` and
    `tauri-resources-tracked` (see [The corpus bundle](#the-corpus-bundle-and-its-parity-test));
    `pcgen-residue-gate` and `crate-wall` (the PCGen-wall doctrine, structurally enforced — `cargo
    tree`, `cargo metadata` dependency-direction check, a manifest `awk` scan, and the residue
    gate itself, all in one stage); `token-coverage`, `pi-sweep`, `declared-pi-audit` (OGL Product
    Identity discipline — see `docs/governance/ogl-pi-blacklist.md`).
-4. **Tooling self-tests** — prove the maintenance scripts themselves (`scripts/reclaim.sh`,
+5. **Tooling self-tests** — prove the maintenance scripts themselves (`scripts/reclaim.sh`,
    the corpus-sweep driver, the corpus-trap audit) still fail on a planted defect before the real
    run below trusts their green.
-5. **Builds & full test suites** — the expensive group: `root-lib`/`root-full` (`codex`),
-   `ingest-full` (`codex-ingest`), `desktop` (`codex-desktop`), `corpus-sweep` (the corpus-literal
+6. **Builds & full test suites** — the expensive group: `root-lib`/`root-full` (`codex`),
+   `ingest-full` (`codex-ingest`), `desktop` (`codex-desktop`), `slow` (the slow tier, both
+   workspaces), `corpus-sweep` (the corpus-literal
    byte-equality sweep — see [corpus-ingest.md](./corpus-ingest.md)), `sheet-rules-check` and `sf-sheet-rules-check` (the Pathfinder and Starfinder sheet-rule packages regenerate as a no-op; see
    [The sheet-rule data gates](#the-sheet-rule-data-gates)), `rules-schema-check` (the published JSON schemas under `schemas/rules/`, including
    `rules_tables.schema.json`, match their generators), `corpus-trap-audit`,
@@ -307,12 +317,12 @@ What each group actually protects:
    `Running tests/<name>.rs` lines the test runner's own log actually produced, failing by name if
    any suite present on disk never ran — a floor on the aggregate pass count cannot catch one
    suite silently dropping out while another appears in the same run.
-6. **Frontend** — `frontend-install` (`npm ci`), `frontend-test` (`npm test`),
+7. **Frontend** — `frontend-install` (`npm ci`), `frontend-test` (`npm test`),
    `frontend-typecheck` (`npm run typecheck`).
-7. **Clippy** — three crates, `-D warnings`, described above.
-8. **`class-dump`** — a structural dump of every compiled class's chassis, used to eyeball a
+8. **Clippy** — three crates, `-D warnings`, described above.
+9. **`class-dump`** — a structural dump of every compiled class's chassis, used to eyeball a
    widening's shape without reading the full engine.
-9. **`class-census`** — `cargo run --locked --bin class_census -- --json` (SD-36 Epic F0), then
+10. **`class-census`** — `cargo run --locked --bin class_census -- --json` (SD-36 Epic F0), then
    `scripts/check_class_census_baselines.py` (five floors in `scripts/verify-baselines.env`:
    `BASELINE_CENSUS_{IDS,COMPUTED,MIX_COMPUTED,PRESTIGE_ALONE_BLOCKED,PRESTIGE_MIX_COMPUTED}`, which
    can only rise) and `scripts/gen_class_status_table.py --check` (status.md's class table matches the
@@ -323,23 +333,49 @@ What each group actually protects:
 on 29 of 33 SD-27-tranche runs, always attributed to the same cause, and that normalized red hid
 two parity suites that never executed for the whole tranche (`docs/retro/events/tranche8-incident-retro.jsonl`).
 
-## The four gates a cycle runs without a build
+**`--release`.** `bash scripts/verify.sh --release` runs the release check in its own kept tree and build folder
+(`.worktrees/release-check`, `$HOME/cargo-target/release-check`), so a second check on an unchanged tree starts
+warm; `verify.sh` refuses a build folder last used by another source tree (`AGENTS.md` §Concurrency and Measurement).
 
-The expensive gate is the full `scripts/verify.sh` run. Four checks that used to surface only
-there are per-cycle, because each is Python-or-hash only and runs in seconds:
+## The slow tier, the test inventory and archived tests
+
+- **Test profile.** `.cargo/config.toml`'s `[profile.test]` (`opt-level = 1`, `debug = 0`) is the PR check's
+  profile, for both workspaces; `scripts/tests/test_local_test_profile.py` fails if the two drift. At the default
+  profile the root run took 11,813 s on this VM against 3,458 s with it (STC-44 E0.1,
+  `docs/stc/stc-44-test-and-package-hygiene/artifacts/epic_0/timing-baseline.md`).
+- **Slow tier.** A test that takes too long for the default run is marked `#[ignore = "slow"]` and listed in
+  `scripts/slow-tier.tsv` (workspace, suite, test, measured seconds). A plain `cargo test` skips it; `verify.sh`
+  stage `slow` and the PR check run it; `python3 scripts/slow_tier.py run` runs it alone. 97 root and 267 desktop
+  tests: `awk -F'\t' 'NR>1{c[$1]++} END{print c["root"], c["desktop"]}' scripts/slow-tier.tsv` → `97 267`.
+- **Test inventory.** Every test file (Rust with `#[test]`, `*.test.{ts,tsx,mjs,js}`, `test_*.py`, `test_*.sh`, …)
+  is a row of `docs/testing/test-inventory.tsv` (`path`, `kind`, `purpose`, `verdict`, `evidence`, `tier`,
+  `run_cost`, `renamed_from`), rendered to `docs/testing/test-inventory.md`. Adding, moving, renaming or archiving
+  a test file changes its row in the same commit. `python3 scripts/test_inventory.py check` fails on an unlisted
+  file, a row whose file is gone, or a stale render (`ok: 1343 units = 1343 inventory rows` at STC-44 closure).
+- **Archived tests.** A test whose subject is gone or whose job another test does is moved to
+  `archived-tests/` (scripts under `archived-tests/scripts/`), never deleted, with a row in
+  `archived-tests/INVENTORY.tsv` (`awk -F'\t' 'NR>1' archived-tests/INVENTORY.tsv | awk 'END{print NR}'` → `22`).
+  Nothing builds or runs them.
+- **Timing.** `python3 scripts/test_timing.py run <suite>` writes build and run seconds as JSON and refuses to
+  start while `pgrep -x cargo` prints anything; it does not notice a build that starts during the run.
+- **Grouped test programs.** Root integration tests live in role-named folders, one binary each
+  (`tests/<group>/main.rs` declaring one `mod` per file), so one build links one binary per group, not one per file.
+
+## The gates a cycle runs without a build
+
+The expensive gate is the full `scripts/verify.sh` run. These checks are per-cycle, because each is
+Python-or-hash only and runs in seconds:
 
 ```
-python3 scripts/pcgen_residue_gate.py --check           # live PCGen surface; monotonic, only goes down
-python3 scripts/token_coverage.py --check                # the remainder, named by token type, counts summing
-python3 scripts/denominator_gate.py --check-provenance   # NOT the same flag as --check
+python3 scripts/pcgen_residue_gate.py --check   # live PCGen surface; monotonic, only goes down
+python3 scripts/token_coverage.py --check        # the remainder, named by token type, counts summing
+python3 scripts/package_name_guard.py            # package names in code; the floor may only fall
+python3 scripts/test_inventory.py check          # every test file has its inventory row
+python3 scripts/check_doc_links.py               # no broken relative link under docs/
 ```
 
-`--check` and `--check-provenance` are **different checks** and neither substitutes for the other:
-`--check` scans for a percentage with no denominator marker on its own line; `--check-provenance`
-enforces that every figure in a "Figures + their re-derive commands" section carries its command
-**on its own line**. **The gate checks that a command is present and resolvable, not that it
-runs** — after adding a figure row, execute its command yourself and confirm it prints the value
-you wrote.
+The denominator and figure-provenance checks are archived (`archived-tests/scripts/denominator_gate.py`);
+after adding a figure row, execute its command yourself and confirm it prints the value you wrote.
 
 ## The sheet-rule data gates
 

@@ -328,7 +328,7 @@ names the bundle the work belongs to (`sd36`, `sd35`); the optional `<scope>` na
 
 **Who merges what.** An operator (human) merges PRs into `develop`, `test`, and `main` — an agent
 session opens the PR and ensures its gates are green, but does not merge it itself unless
-explicitly told to for that specific PR. `docs/release/<bundle>/workflow-instruction.md` (per
+explicitly told to for that specific PR. `docs/stc/<bundle>/workflow-instruction.md` (per
 bundle) is the place a specific bundle's dispatch/approval scope is spelled out in full if you are
 operating under one.
 
@@ -341,10 +341,10 @@ operating under one.
 - `docs/governance/` — standing doctrine this repo enforces mechanically where possible:
   `no-stub-mvp-doctrine.md`, `blocker-closure-doctrine.md`, `book-ingestion-playbook.md`,
   `wired-integration-stubs-registry.md` (the only place a stub exception is recorded).
-- `docs/release/<bundle>/` — one folder per bundle: `scope-draft.md`, `decisions.md`,
+- `docs/stc/<bundle>/` — one folder per bundle: `scope-draft.md`, `decisions.md`,
   `epic-breakdown.md` (acceptance commands per criterion), `workflow-instruction.md` (dispatch
-  procedure for that bundle), `progress.md`, `receipts.md`, `release-notes.md` (a
-  regex-locked CI/schema contract; which bundle's notes ship is set by `docs/stc/current-release.json` — see [release-pipeline.md](./release-pipeline.md)). This is
+  procedure for that bundle), `progress.md`, `receipts.md`, `release-notes.md` (seven
+  required sections, checked by `scripts/tranche/validate-tranche-notes.py`; which bundle's notes ship is set by `docs/stc/current-release.json` — see [release-pipeline.md](./release-pipeline.md)). This is
   planning/execution narrative, not architecture — [overview.md](./overview.md) and its siblings
   describe what the code does *now*, independent of which bundle built it.
 

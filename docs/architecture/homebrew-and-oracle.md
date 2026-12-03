@@ -312,7 +312,7 @@ flowchart TD
     compare["compare.py::compare_unit\n(ours, oracle) -> agree | disagree | unverifiable"]
     run["run.py\n--oracle-export --ours --output"]
     results["results.json\n{unit_id, ours, oracle, verdict}[]"]
-    box["scripts/box_ledger.py\nTHE-BOX.md (see testing.md)"]
+    box["archived-tests/scripts/box_ledger.py\n(archived; THE-BOX.md)"]
 
     pcg --> pcgen --> export --> oracle_export
     ours --> compare
@@ -338,8 +338,8 @@ never silently folded into `agree`.*
   `unverifiable`.
 - **`run.py`**: the CLI entry point (`--oracle-export`, `--ours`, `--output`).
   Writes `{"results": [{"unit_id", "ours", "oracle", "verdict"}, ...]}` — the
-  exact shape `scripts/box_ledger.py::load_oracle_results` reads (see
-  [testing.md](./testing.md) for `box_ledger.py`/`THE-BOX.md`).
+  exact shape `archived-tests/scripts/box_ledger.py::load_oracle_results` read; the ledger was archived
+  in STC-44 because its subject is a closed package's document (`decisions.md` §20 R1).
 - **`campaign_key.py`**: PCGen's own campaign lookup
   (`Globals.getCampaignKeyed`) matches a `.pcg`'s `CAMPAIGN:<name>` line
   against each loaded campaign's `.pcc` `KEY:` token, **not** its

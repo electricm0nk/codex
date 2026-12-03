@@ -30,8 +30,8 @@ prose, if you're unsure whether a rule still holds.
 | TS boundary wrapper | camelCase file + fn, same name as its command, one per command family | `apps/desktop/src/boundary/addEquipmentSelection.ts` |
 | React screen/panel | `*Screen.tsx` (routed views), `*Panel.tsx` (composed sub-views), colocated `*.test.ts` | `classCatalog/ClassCatalogScreen.tsx`, `*Panel.tsx` |
 | CSS theme token | `--color-<role>` (semantic) mirrored under a theme-scoped `--wasp-color-<role>` alias | `--color-surface`, `--wasp-color-surface` (`apps/desktop/src/theme.css`) |
-| Script | verb-first, hyphenated shell/`.mjs`, underscored Python module | `scripts/gen-corpus-bundle.mjs`, `scripts/denominator_gate.py` |
-| Release package dir | `docs/release/SD-N-<slug>/` with the fixed chassis file set | `docs/stc/stc-36-consolidation/` |
+| Script | verb-first, hyphenated shell/`.mjs`, underscored Python module | `scripts/gen-corpus-bundle.mjs`, `scripts/package_name_guard.py` |
+| Release package dir | `docs/stc/stc-<nn>-<slug>/` with the fixed chassis file set | `docs/stc/stc-36-consolidation/` |
 | Release/tranche branch | `tranche/N` | `tranche/16` |
 | Ad-hoc work branch | `<type>/<slug>` | `fix/trait-choice-set-id-roundtrip` |
 | Commit subject | `<type>(sdNN[,epic-x]): <what, present tense>` | `refactor(sd36,epic-c1): split pilot_compute into submodules` |
@@ -136,11 +136,11 @@ its own `load_*` function first.
 
 Covered in full in [testing.md](./testing.md) §Test conventions; the naming rule specifically:
 
-- **A `tests/*.rs` file name is a claim about originating slice**, `<origin>_<subject>.rs` — e.g.
+- **A test file name states its subject by function**, in a role-named group folder — e.g.
   `tests/corpus_catalogs/class_feature_catalogs_serve_converted_prose.rs`,
-  `tests/corpus_catalogs/derived_evaluator_fixture_check_monster_sla.rs`. `<origin>` is the `sdNN`/`geNN`/`atNN`
-  bundle prefix, or a bare descriptive name for cross-cutting audits with no single origin
-  (`no_foreign_home_paths.rs`, `pi_table_sweep.rs`).
+  `tests/corpus_catalogs/derived_evaluator_fixture_check_monster_sla.rs`. It never names the package that
+  wrote it (`sdNN`, `stc-NN`, `tranche-N`); `scripts/package_name_guard.py` counts any that do. Cross-cutting
+  audits take a bare descriptive name (`no_foreign_home_paths.rs`, `pi_table_sweep.rs`).
 - **A test *function* name is the claim itself, written as a full sentence in snake_case**, not an
   abbreviation of it: `every_record_the_class_feature_catalogs_serve_has_converted_prose`,
   `no_record_the_class_feature_catalogs_serve_prints_a_stub_marker`
@@ -200,8 +200,8 @@ in only one namespace is invisible to whichever consumer reads the other one.
 
 - **Shell and Node scripts are hyphenated, verb-first**: `scripts/gen-corpus-bundle.mjs`,
   `scripts/fetch-pcgen-oracle.sh`, `scripts/reclaim.sh`.
-- **Python modules are underscored** (PEP 8): `scripts/denominator_gate.py`,
-  `scripts/pcgen_residue_gate.py`, `scripts/box_ledger.py`.
+- **Python modules are underscored** (PEP 8): `scripts/package_name_guard.py`,
+  `scripts/pcgen_residue_gate.py`, `scripts/test_inventory.py`.
 - **A generator's language follows what its output must run on, not the author's default.**
   `scripts/gen-corpus-bundle.mjs` is Node, not Python, specifically because
   `.github/workflows/publish-tester-release.yml` builds the desktop app on `ubuntu-latest`,
@@ -219,7 +219,8 @@ in only one namespace is invisible to whichever consumer reads the other one.
 
 ### Docs and release-package file names
 
-- **A bundle's canonical surface is `docs/release/SD-N-<slug>/`** with a fixed chassis:
+- **A bundle's canonical surface is `docs/stc/stc-<nn>-<slug>/`** (34 `docs/release/SD-*` folders moved
+  there in STC-44; `docs/release/` keeps only non-bundle folders such as `GE-*` and `template`) with a fixed chassis:
   `README.md` (index), `scope-draft.md` (handoff), `epic-breakdown.md` (acceptance criteria per
   epic), `technical-design.md` (architectural rationale), `decisions.md` (operator ADRs),
   `workflow-instruction.md` (per-cycle dispatch procedure), `kanban.md` (epic status board),
@@ -284,7 +285,7 @@ in only one namespace is invisible to whichever consumer reads the other one.
 | Generated artifacts are not hand-edited | A file a script produces (`docs/work-inventory.json`, the corpus bundle under `apps/desktop/src-tauri/resources/corpus_bundle/`) is only ever changed by re-running its generator, never by direct edit — a hand-edit invalidates the regeneration proof. | Each generator's own `--check` mode; `corpus-bundle` verify stage |
 | Clean tree means unfiltered `git status` empty | "Clean" is the literal, unfiltered output of `git status`, not that output with known-noise lines grepped away. Untracked scratch, retro-log shards, and dispatch scripts all get folded into the commit or removed before calling a tree clean. | Human/agent discipline; checked at every wave/cycle commit |
 | One writer per shared tree | Two agents never hold uncommitted work in the same working tree; `git status --porcelain` before your first write, and stop if it lists a file you didn't touch. | `AGENTS.md` §Concurrency and Measurement |
-| Every figure states its denominator and re-derive command | A percentage or "N of M" claim in a doc or receipt carries, on the same line or in the same construct, the population it's over and (in a "Figures" section) the exact command that reproduces it. | `python3 scripts/denominator_gate.py --check` / `--check-provenance` |
+| Every figure states its denominator and re-derive command | A percentage or "N of M" claim in a doc or receipt carries, on the same line or in the same construct, the population it's over and (in a "Figures" section) the exact command that reproduces it. | Review (the denominator checker is archived: `archived-tests/scripts/denominator_gate.py`) |
 
 ## Idiom catalog
 
@@ -433,13 +434,13 @@ that file's existing pattern. Full detail in [testing.md](./testing.md) §"Corpu
 
 ### Provenance naming (`sdNN`/`geNN` prefixes)
 
-Module and test file names carry the originating spec-domain/grand-epic bundle as a prefix
-(`authoring_workbench.rs`, `tests/class_levels/sorcerer_level_up_grants_every_new_explanation.rs`) — one behavior
-per file. These prefixes are proper nouns naming provenance, not documentation of current function
-(see [README.md](./README.md)'s provenance note). **When adding a new test or module born from a
-specific bundle**: prefix it the same way so `grep`-by-origin keeps working, and write the file to
-prove exactly one behavior. Note the prefix convention is applied to *newly born* files, not
-retroactively frozen: SD-25 criterion 1.1 renamed several already-shipped frontend surfaces whose
+**No new file, test, function, type, module, string, fixture or script names a package** (`SD-n`, `sdN_`,
+`stc-n`, `tranche-n`), and no code reads a path under `docs/release/` or `docs/stc/` (the one exception is the
+release-notes pointer `docs/stc/current-release.json`). Comments and docs may name a package.
+`scripts/package_name_guard.py` counts names in code against a floor that may only fall
+(`verify.sh` stage `package-name-guard`, and the PR check); it reads `total counted: 0` at STC-44 closure. Legacy
+wire values that installed apps still check are listed by name with their retirement version, not counted. The originating bundle, where it
+matters, goes in the file's doc comment. Earlier renames followed the same rule: SD-25 criterion 1.1 renamed several already-shipped frontend surfaces whose
 `sdNN` prefix had become misleading as living identifiers (`sd11/` → `testerWorkbench/`, `sd15/`
 → `operatorTriage/`, `sd22/` → `releaseChecks/`, `sd13_support_state_matrix.rs` →
 `support_state_matrix_bridge.rs`, itself retired entirely by SD-36 D3) — the originating bundle is
@@ -484,8 +485,8 @@ per the README's update-on-PR procedure.
   during SD-31 (and was split further into ~36 submodules by SD-36 Epic C1); the correction
   shipped a full cycle later. Run the cited-path verification one-liner in [README.md](./README.md)
   before treating any citation here as current.
-- **Freezing a provenance prefix as a status flag.** `sdNN`/`geNN` name *who wrote this*, not
-  *what state it's in* — do not read `sd13_*` as "old" or `sd36_*` as "current"; check the code.
+- **Naming a new file after its package.** A package prefix names *who wrote this*, not *what it
+  checks*; the guard counts it. Name the file by function.
 - **Adding a `*Backend` trait "for future flexibility."** This repo has shipped every persistence
   surface as a concrete struct for its entire history; a trait with one implementor is pure
   indirection here, not a convention to follow.
