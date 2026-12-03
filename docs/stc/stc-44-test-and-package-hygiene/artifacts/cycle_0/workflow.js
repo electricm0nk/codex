@@ -477,7 +477,7 @@ const CARDS = [
   "id": "E4.3",
   "title": "Rename what the guard finds",
   "tier": "opus",
-  "status": "partial",
+  "status": "complete",
   "deps": [
    "E4.2"
   ],
@@ -485,14 +485,14 @@ const CARDS = [
   "cargo": "1",
   "gate": false,
   "phase": "E4 — code does not name packages",
-  "row": "| E4.3 | Rename what the guard finds | opus | partial | E4.2 | guard | 1 | — | B | `artifacts/epic_4/E4.3_cycle_receipt.md` (wave 1: 3180 → 1904; r8 wave 2: 1904 → 675, floor 0 / 0 / 2 / 673 / 0; remainder by sub-cause in `E4.3/wave2/remainder.tsv`) |",
+  "row": "| E4.3 | Rename what the guard finds | opus | complete | E4.2 | guard | 1 | — | B | `artifacts/epic_4/E4.3_cycle_receipt.md` (wave 1: 3180 → 1904; r8 wave 2: 1904 → 675; r9 wave 3: 675 → 0, floor 0 / 0 / 0 / 0 / 0; root 8711, desktop 1522, frontend 230/230, verify --quick 37 passed) |",
   "section": "### E4.3 — rename what the guard finds (opus; script)\nIdentifiers, string literals, fixtures, data, script and workflow names by function, by script from a reviewed\nmap (`artifacts/epic_4/identifier-map.tsv`). Comments are not edited. Saved-file formats and wire names that\nusers' files already hold are **not** renamed: any such hit is listed and returned as `blocked-escalated` for a\nruling.\n**Acceptance:** the guard prints 0 for every class except any listed for a ruling; both suites green.\n\n**Wave 2 (`decisions.md §21`, lead defaults D-15 to D-20) — apply them, do not escalate them again.** Work from\n`artifacts/epic_4/E4.3/remainder.tsv`, one sub-cause at a time, each by script from a committed map, with the guard\nfloor lowered in the same commit. Order: guard lexer fix, D-18, D-16, D-20, D-17, D-19, then D-15 (largest). After\neach sub-cause run the targeted suites; at the end both suites, frontend, `verify.sh --quick`. If the turn must end\nbefore all are done, return `partial` with the remainder by sub-cause; the lead re-dispatches.\n\n**Wave 3 (`decisions.md §22`, lead defaults D-21 to D-24) — apply them, do not escalate them again.** Work from\n`artifacts/epic_4/E4.3/wave2/remainder.tsv` (675 rows). Order: W2 (D-17: edit the `///` comments, regenerate\n`schemas/rules/`), M and G (D-23), D1 with `gen_book_cache.rs` (D-22), S1 with a value map (D-21), then S2, D2, F\nand the wave 2 code-string review (D-24), then the pre-existing red Python test. Rules from Run 8's discoveries:\nrun `cargo test --workspace` at the root (a plain `cargo test` skips `crates/*`); before you change a string,\n`git grep` for tests, docs and generators that compare or write the same text; run both full suites after each\nmap shard; run `scripts/verify.sh --quick` under `nohup` and wait for it (it takes more than 10 minutes), and it\nmust end with every stage passed. **Acceptance:** the guard prints 0 for every class (legacy-list values are not\ncounted); root, desktop and frontend suites green; `verify.sh --quick` green end to end. If the turn must end\nfirst, return `partial` with the remainder by sub-cause."
  },
  {
   "id": "E4.4",
   "title": "Move the 34 folders; docs link check",
   "tier": "opus",
-  "status": "todo",
+  "status": "complete",
   "deps": [
    "E4.3"
   ],
@@ -500,14 +500,29 @@ const CARDS = [
   "cargo": "no",
   "gate": true,
   "phase": "E4 — code does not name packages",
-  "row": "| E4.4 | Move the 34 folders; docs link check | opus | todo | E4.3 | guard | no | gate | B | |",
+  "row": "| E4.4 | Move the 34 folders; docs link check | opus | complete | E4.3 | guard | no | gate | B | `artifacts/epic_4/E4.4_cycle_receipt.md` / `3ba267ca5b` (folders 34 → 0; pointer at `docs/stc/current-release.json`; doc links 15 → 0, `scripts/check_doc_links.py` in verify; package audit 3000 → 0; verify --quick 39 passed; discovered E4.4a) |",
   "section": "### E4.4 — move the 34 folders and check every link (opus; script)\n`git mv docs/release/S[D]-NN-<slug> docs/stc/stc-NN-<slug>` from `artifacts/epic_4/folder-map.tsv`; fix every link\nand path in docs, `AGENTS.md`, skills, `tools/release/`, `.github/workflows/` and this package. Move the pointer\n`docs/release/current-release.json` to `docs/stc/current-release.json` (`decisions.md §8`, operator) in the same\ncommit as every tool and workflow that reads it (`git grep -l 'current-release.json'` lists them); set the guard's\none allowed file to the new path. Build\n`scripts/check_doc_links.py` (test first): every relative link in `docs/**/*.md` resolves. Add it to\n`scripts/verify.sh`.\n**Acceptance:** `ls docs/release | awk '/^SD-/' | awk 'END{print NR}'` → 0; the link check exits 0; the overlay's\naudit `grep -rn \"docs/release/S[D]-\" docs/stc/stc-44-test-and-package-hygiene/ | awk 'END{print NR}'` → 0;\n`python3 tools/release/resolve_release_notes.py --repo-root .` still prints the notes path;\n`test -f docs/stc/current-release.json && ! test -e docs/release/current-release.json && echo POINTER_MOVED` →\n`POINTER_MOVED`; `git grep -n 'docs/release/current-release.json' -- ':!docs' ':!*.md' | awk 'END{print NR}'` → 0."
+ },
+ {
+  "id": "E4.4a",
+  "title": "Code comments name the moved folders (discovered by E4.4)",
+  "tier": "sonnet",
+  "status": "todo",
+  "deps": [
+   "E4.4"
+  ],
+  "lane": "guard",
+  "cargo": "all",
+  "gate": false,
+  "phase": "E4 — code does not name packages",
+  "row": "| E4.4a | Code comments name the moved folders (discovered by E4.4) | sonnet | todo | E4.4 | guard | all | — | B | |",
+  "section": "### E4.4a — code comments name the moved folders (sonnet; script; discovered by E4.4)\nE4.4 repointed docs, `AGENTS.md`, the skill, `tools/release/`, the workflows and this package. Comments in code\noutside those surfaces still name the old folders: 332 lines in 205 files (`git grep -n 'docs/release/S[D]-' --\n':!docs' | grep -v 'S[D]-16/release-notes.md' | awk 'END{print NR}'`, at E4.4's commit). Repoint them by script with\nE4.4's map (`artifacts/epic_4/folder-map.tsv`; `E4.4/move_folders.py` holds the rewrite). The update file's legacy\nnotes label (`decisions.md §20`) is a wire value and stays. Comment-only, but it touches `.rs` and `.ts` files, so\nclippy, the root, desktop and frontend suites run once.\n**Acceptance:** the command above → 0; guard 0; root, desktop and frontend green."
  },
  {
   "id": "E4.5",
   "title": "Fix the rule source",
   "tier": "sonnet",
-  "status": "todo",
+  "status": "complete",
   "deps": [
    "E4.4"
   ],
@@ -515,7 +530,7 @@ const CARDS = [
   "cargo": "no",
   "gate": false,
   "phase": "E4 — code does not name packages",
-  "row": "| E4.5 | Fix the rule source | sonnet | todo | E4.4 | guard | no | — | B | |",
+  "row": "| E4.5 | Fix the rule source | sonnet | complete | E4.4 | guard | no | — | B | `artifacts/epic_4/E4.5_cycle_receipt.md` (acceptance grep 7 → 0; stale local skill replaced by pointer to global chassis and overlay) |",
   "section": "### E4.5 — fix the rule source (sonnet)\nThe repo-local `.claude/skills/stc-authoring/SKILL.md` defers to the global chassis and overlay, or is removed;\n`docs/governance/` templates that say `docs/release/S[D]-NN` say `docs/stc/stc-NN-<description>`.\n**Acceptance:** `git grep -n 'docs/release/S[D]-' -- .claude docs/governance | awk 'END{print NR}'` → 0, or each\nremaining line is a dated historical note."
  },
  {
@@ -524,13 +539,14 @@ const CARDS = [
   "tier": "opus",
   "status": "todo",
   "deps": [
-   "E4.5"
+   "E4.5",
+   "E4.4a"
   ],
   "lane": "guard",
   "cargo": "all",
   "gate": false,
   "phase": "E4 — code does not name packages",
-  "row": "| E4.MC | Epic 4 merge check | opus | todo | E4.5 | guard | all | — | B | |",
+  "row": "| E4.MC | Epic 4 merge check | opus | todo | E4.5, E4.4a | guard | all | — | B | |",
   "section": "### E4.MC — Epic 4 merge check (opus; all cargo slots)\nDoD rows 11 – 13 by their commands, at the widest build scope.\n**Acceptance:** guard 0; folder count 0; link check 0; root, desktop and frontend green."
  },
  {
