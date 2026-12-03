@@ -200,7 +200,8 @@ The operator is satisfied with the speed result. Two findings from the operator'
    operator a question. A term is explained the first time it is used.
 4. **A wrong account before the code was read (lead).** The lead said the app reads `docs/release/`; the code
    showed the path is only a label. Read the code, then explain.
-5. **Lead defaults D-15 to D-24** were applied without a stop and reported after. The operator did not object in
-   this conversation; no ruling was made on whether that is the standing way.
+5. **Lead defaults D-15 to D-24** were applied without a stop and reported after. Operator, 2026-12-03: "with reguard to the ten
+   decisions and five changes - i'm good with those." The ten defaults stand, and the five changes of section 6
+   are accepted.
 6. **macOS and Windows builds on `develop`:** considered and declined by the operator (about 30 minutes per
    build is acceptable; the testers use the beta or stable channel). No change.
