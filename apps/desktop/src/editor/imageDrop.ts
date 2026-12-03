@@ -22,7 +22,15 @@ export async function imageLinks(files: File[], save: SaveAttachment): Promise<s
   return links.join('\n');
 }
 
-const hasFiles = (event: DragEvent) => event.dataTransfer?.types.includes('Files') ?? false;
+/** MDXEditor's `imageUploadHandler`: saves one dropped or pasted image and resolves to the path it links. */
+export function imageUploadHandler(save: SaveAttachment): (file: File) => Promise<string> {
+  return async (file) => {
+    if (!isImageFile(file)) throw new Error(`${file.name} is not an image`);
+    return save(file.name, new Uint8Array(await file.arrayBuffer()));
+  };
+}
+
+const hasFiles =(event: DragEvent) => event.dataTransfer?.types.includes('Files') ?? false;
 
 export function imageDrop(save: SaveAttachment, onError: (message: string) => void): Extension {
   return EditorView.domEventHandlers({

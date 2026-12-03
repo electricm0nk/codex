@@ -53,39 +53,7 @@ function throughMdxEditor(markdown: string): string {
 // Each shape MDXEditor rewrites, by fixture, with what it writes back. An edit to such a file saves this shape.
 // Unedited, none is written (MdxMarkdownEditor saves only after an edit).
 const REWRITTEN: Record<string, string> = {
-  // Shape 1: a wikilink's `[[` is escaped to `\\[\\[` (no wikilink node in the plugin list yet).
-  'adventure-log.md': [
-    '---',
-    'campaign: The Sunken Crown',
-    'author: Mira',
-    'posted: 2026-11-16',
-    'session: 2026-11-14/2026-11-16',
-    'in_game_date: 3rd of Rova, 4712',
-    'title: Session 1',
-    '---',
-    '# Session 1',
-    '',
-    'We met at the **Riverside Ferry** and spoke to \\[\\[Old Tam|the ferryman]].',
-    '',
-    '- [x] Found the map',
-    '- [ ] Paid the toll',
-    '',
-    '![](Attachments/ferry.png)',
-  ].join('\n'),
-  'wiki-page.md': [
-    '---',
-    'title: Old Tam',
-    'type: NPC',
-    'tags: []',
-    '---',
-    '# Old Tam',
-    '',
-    '*Ferryman* of the river. See \\[\\[Riverside Ferry#History]].',
-    '',
-    '```text',
-    'HP 12, AC 11',
-    '```',
-  ].join('\n'),
+  // Shape 1 (a wikilink's `[[` escaped to `\\[\\[`) is gone: `wikilinkText` in mdxPlugins.ts writes a link as typed.
   // Shape 2: a block directly under a heading gets a blank line between them.
   'mixed-eol.md': '# Mixed\n\nline two\nline three',
   // Shape 3: a table's delimiter row `|---|` is written `| - |`, and every cell gets one space of padding.
@@ -125,6 +93,14 @@ function main() {
     console.log(`  ok ${name}`);
   }
   for (const name of Object.keys(REWRITTEN)) assertEqual(names.includes(name), true, `${name}: a pinned fixture exists`);
+  // Wikilinks come back as typed beside text that still needs its escapes.
+  for (const line of [
+    '[[Old Tam]] at the start, **[[Bold link]]** and [[Ferry#History|the ferry]] at the end [[Last]]',
+    'A \\[note] and \\*stars\\* beside [[Page]]',
+    '`[[in code]]` and [[Page]]',
+  ]) {
+    assertEqual(throughMdxEditor(line), line, `wikilink line: ${line}`);
+  }
   console.log(`mdxRoundTrip: ${identical}/${names.length} fixtures unchanged through MDXEditor`);
 }
 

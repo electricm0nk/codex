@@ -6,7 +6,7 @@ import { EditorView, keymap } from '@codemirror/view';
 import { defaultKeymap, history, historyKeymap } from '@codemirror/commands';
 import { searchKeymap } from '@codemirror/search';
 import { markdown, markdownLanguage } from '@codemirror/lang-markdown';
-import { decode, encode, type DecodedFile } from './roundTrip';
+import { decode, encode, readOnlyReason as limitReason, type DecodedFile } from './roundTrip';
 import { livePreview, type ResolveImage } from './livePreview';
 import { renderReading } from './readingView';
 import { wikilinks, type OpenLink } from './wikilinks';
@@ -31,9 +31,6 @@ export interface MarkdownEditorProps {
   /** A `[[link]]` was clicked (or Ctrl-Enter'd): its page name, alias and heading dropped. */
   onOpenLink: OpenLink;
 }
-
-/** SD-s: a file this large opens read-only. */
-export const MAX_EDITABLE_BYTES = 2 * 1024 * 1024;
 
 type Status = { kind: 'loading' } | { kind: 'ready'; readOnlyReason?: string } | { kind: 'error'; message: string };
 
@@ -66,7 +63,7 @@ export function MarkdownEditor(props: MarkdownEditorProps) {
           setStatus({ kind: 'error', message: 'This file is not UTF-8 text. Edit it in another editor.' });
           return;
         }
-        if (bytes.length > MAX_EDITABLE_BYTES) readOnlyReason = 'This file is larger than 2 MB. Edit it in another editor.';
+        readOnlyReason = limitReason(bytes.length);
         // Local to this open file, so a write finishing after the file closes still encodes it right.
         let loadedFile: DecodedFile = decoded;
         const editable = readOnlyReason === undefined;

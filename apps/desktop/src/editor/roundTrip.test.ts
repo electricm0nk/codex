@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { EditorState } from '@codemirror/state';
-import { decode, encode } from './roundTrip';
+import { decode, encode, MAX_EDITABLE_BYTES, readOnlyReason } from './roundTrip';
 import { assertEqual } from '../testSupport/asserts';
 
 const fixtureDir = join(dirname(fileURLToPath(import.meta.url)), 'fixtures');
@@ -54,6 +54,10 @@ function main() {
     threw = true;
   }
   assertEqual(threw, true, 'bytes that are not UTF-8 are refused, never rewritten');
+  // The limit: a file over 2 MB opens read-only; one at the limit is editable.
+  assertEqual(MAX_EDITABLE_BYTES, 2 * 1024 * 1024, 'the limit is 2 MB');
+  assertEqual(readOnlyReason(MAX_EDITABLE_BYTES), undefined, 'a file at the limit is editable');
+  assertEqual(readOnlyReason(MAX_EDITABLE_BYTES + 1), 'This file is larger than 2 MB. Edit it in another editor.', 'a larger file is read-only');
   console.log(`roundTrip: ${names.length} fixtures byte-stable`);
 }
 

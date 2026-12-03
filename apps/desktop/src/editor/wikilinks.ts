@@ -4,6 +4,7 @@ import { Prec, type EditorState, type Extension } from '@codemirror/state';
 import { EditorView, keymap, type Command } from '@codemirror/view';
 import { autocompletion, type CompletionContext, type CompletionResult, type CompletionSource } from '@codemirror/autocomplete';
 import { ensureSyntaxTree, syntaxTree } from '@codemirror/language';
+import { $isTextNode, type TextNode } from 'lexical';
 
 export type OpenLink = (target: string) => void;
 
@@ -17,10 +18,33 @@ function inCode(state: EditorState, pos: number): boolean {
   return false;
 }
 
+const OPEN_QUERY = /\[\[([^[\]|#\n]*)$/;
+
+/** The query typed after an open `[[` that ends `textBefore`, else null. Editor-independent. */
+export function wikilinkQuery(textBefore: string): string | null {
+  return OPEN_QUERY.exec(textBefore)?.[1] ?? null;
+}
+
+/** The `[[link]]` covering `offset` in `text`: where it starts and its page (alias and heading dropped). */
+function linkAt(text: string, offset: number): { from: number; page: string | null } | null {
+  for (const match of text.matchAll(/\[\[([^[\]\n]+?)\]\]/g)) {
+    const from = match.index ?? 0;
+    if (offset < from || offset > from + match[0].length) continue;
+    const page = match[1].split('|')[0].split('#')[0].trim();
+    return { from, page: page === '' ? null : page };
+  }
+  return null;
+}
+
+/** The page the `[[link]]` covering `offset` in `text` names; null off a link. Editor-independent. */
+export function wikilinkAt(text: string, offset: number): string | null {
+  return linkAt(text, offset)?.page ?? null;
+}
+
 /** Opens on `[[`, lists every distinct title and stem from `pages()`, inserts `[[Title]]`. */
 export function wikilinkCompletion(pages: () => Promise<string[]>): CompletionSource {
   return async (context: CompletionContext): Promise<CompletionResult | null> => {
-    const before = context.matchBefore(/\[\[[^[\]|#\n]*$/);
+    const before = context.matchBefore(OPEN_QUERY);
     if (!before || inCode(context.state, context.pos)) return null;
     const from = before.from + 2;
     // An existing `]]` right after the cursor is replaced, so the link is never closed twice.
@@ -38,15 +62,21 @@ export function wikilinkCompletion(pages: () => Promise<string[]>): CompletionSo
 /** The page a `[[link]]` at `pos` names, with `|alias` and `#heading` dropped; null off a link or in code. */
 export function linkTargetAt(state: EditorState, pos: number): string | null {
   const line = state.doc.lineAt(pos);
-  for (const match of line.text.matchAll(/\[\[([^[\]\n]+?)\]\]/g)) {
-    const from = line.from + (match.index ?? 0);
-    const to = from + match[0].length;
-    if (pos < from || pos > to) continue;
-    if (inCode(state, from + 2)) return null;
-    const page = match[1].split('|')[0].split('#')[0].trim();
-    return page === '' ? null : page;
+  const hit = linkAt(line.text, pos - line.from);
+  if (hit === null || inCode(state, line.from + hit.from + 2)) return null;
+  return hit.page;
+}
+
+/** In MDXEditor: `node` holds exactly the typed `[[query`; it becomes `[[name]]`, an existing `]]` right after
+ *  it is not doubled, and the cursor lands after the link. Call inside a Lexical update. */
+export function $completeWikilink(node: TextNode, name: string): void {
+  const next = node.getNextSibling();
+  if ($isTextNode(next) && next.getTextContent().startsWith(']]')) {
+    if (next.getTextContentSize() === 2) next.remove();
+    else next.spliceText(0, 2, '');
   }
-  return null;
+  node.setTextContent(`[[${name}]]`);
+  node.selectEnd();
 }
 
 /** Ctrl/Cmd-Enter: opens the link under the cursor, else falls through to the next binding. */

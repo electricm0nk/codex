@@ -1,16 +1,21 @@
 // The campaign-folder Markdown editor on MDXEditor (decisions.md §8): the same props as MarkdownEditor,
-// the same byte round trip (roundTrip.ts). A file is written only after an edit, so opening one never
-// rewrites it; the shapes an edit normalises are pinned in mdxRoundTrip.test.ts.
+// the same byte round trip (roundTrip.ts), autosave with the disk-change check (autosave.ts), image drop into
+// `Attachments/` (imageDrop.ts), `[[wikilinks]]` (mdxWikilinks.tsx) and the read-only limit. A file is written
+// only after an edit, so opening one never rewrites it; the shapes an edit normalises are pinned in
+// mdxRoundTrip.test.ts.
 import { useEffect, useRef, useState } from 'react';
-import { MDXEditor } from '@mdxeditor/editor';
+import { MDXEditor, type MDXEditorMethods } from '@mdxeditor/editor';
 import '@mdxeditor/editor/style.css';
-import { decode, encode, type DecodedFile } from './roundTrip';
-import { MAX_EDITABLE_BYTES, type MarkdownEditorProps } from './MarkdownEditor';
+import { decode, encode, readOnlyReason, type DecodedFile } from './roundTrip';
+import type { MarkdownEditorProps } from './MarkdownEditor';
 import { markdownPlugins, MDX_TO_MARKDOWN_OPTIONS } from './mdxPlugins';
+import { createAutosave, type Autosave, type AutosaveState } from './autosave';
+import { imageUploadHandler } from './imageDrop';
+import { wikilinkPlugin } from './mdxWikilinks';
 
 type Status =
   | { kind: 'loading' }
-  | { kind: 'ready'; file: DecodedFile; readOnlyReason?: string }
+  | { kind: 'ready'; key: string; text: string; readOnlyReason?: string }
   | { kind: 'error'; message: string };
 
 export function MdxMarkdownEditor(props: MarkdownEditorProps) {
@@ -18,87 +23,140 @@ export function MdxMarkdownEditor(props: MarkdownEditorProps) {
   // IO callbacks are read through a ref so a parent's inline closures never re-open the file mid-edit.
   const io = useRef(props);
   io.current = props;
+  const editor = useRef<MDXEditorMethods>(null);
   const [status, setStatus] = useState<Status>({ kind: 'loading' });
-  const [saveError, setSaveError] = useState<string | null>(null);
-  const [saved, setSaved] = useState(false);
-  // The open file and the user's unsaved text; null text = nothing to write.
-  const loaded = useRef<DecodedFile | null>(null);
-  const pending = useRef<string | null>(null);
-
-  const save = async () => {
-    const file = loaded.current;
-    const text = pending.current;
-    if (!file || text === null) return;
-    pending.current = null;
-    const out = encode(text, file);
-    try {
-      await io.current.writeFile(campaignDir, path, out);
-      loaded.current = { ...file, sourceText: text, original: out };
-      setSaveError(null);
-      setSaved(true);
-    } catch (err: unknown) {
-      if (pending.current === null) pending.current = text;
-      setSaveError(`Could not save ${path}: ${String(err)}`);
-    }
-  };
+  const [save, setSave] = useState<AutosaveState>({ kind: 'idle' });
+  const saver = useRef<Autosave | null>(null);
+  // The open file's edit handler; null once it closes, so a late event never reaches the next file.
+  const onEdit = useRef<((markdown: string) => void) | null>(null);
 
   useEffect(() => {
     let cancelled = false;
     setStatus({ kind: 'loading' });
-    setSaved(false);
-    setSaveError(null);
+
     io.current
       .readFile(campaignDir, path)
-      .then(({ bytes }) => {
+      .then(({ bytes, modifiedMs }) => {
         if (cancelled) return;
-        let file: DecodedFile;
+        let decoded: DecodedFile;
         try {
-          file = decode(bytes);
+          decoded = decode(bytes);
         } catch {
           setStatus({ kind: 'error', message: 'This file is not UTF-8 text. Edit it in another editor.' });
           return;
         }
-        loaded.current = file;
-        pending.current = null;
-        const readOnlyReason =
-          bytes.length > MAX_EDITABLE_BYTES ? 'This file is larger than 2 MB. Edit it in another editor.' : undefined;
-        setStatus({ kind: 'ready', file, readOnlyReason });
+        const reason = readOnlyReason(bytes.length);
+        // Local to this open file, so a write finishing after the file closes still encodes it right.
+        let loadedFile: DecodedFile = decoded;
+        let text = decoded.text;
+        if (reason === undefined) {
+          const autosave = (saver.current = createAutosave(
+            {
+              getText: () => text,
+              write: async (out) => {
+                const bytesOut = encode(out, loadedFile);
+                const written = await io.current.writeFile(campaignDir, path, bytesOut);
+                loadedFile = { ...loadedFile, sourceText: out, original: bytesOut };
+                return written.modifiedMs;
+              },
+              stat: async () => (await io.current.statFile(campaignDir, path)).modifiedMs,
+              read: async () => {
+                const file = await io.current.readFile(campaignDir, path);
+                const next = decode(file.bytes);
+                loadedFile = next;
+                return { text: next.text, modifiedMs: file.modifiedMs };
+              },
+              replaceDoc: (next) => {
+                text = next;
+                // setMarkdown raises no onChange, so a reload is not an edit.
+                editor.current?.setMarkdown(next);
+              },
+              onState: (state) => {
+                if (!cancelled) setSave(state);
+              },
+            },
+            modifiedMs,
+          ));
+          onEdit.current = (markdown) => {
+            text = markdown;
+            autosave.changed();
+          };
+        }
+        setStatus({ kind: 'ready', key: `${campaignDir}\u0000${path}`, text: decoded.text, readOnlyReason: reason });
       })
       .catch((err: unknown) => {
         if (!cancelled) setStatus({ kind: 'error', message: `Could not open ${path}: ${String(err)}` });
       });
+
     return () => {
+      // An edit inside the last second is written before the file closes (unless the banner is up).
+      void saver.current?.flush();
+      saver.current?.dispose();
+      saver.current = null;
+      onEdit.current = null;
       cancelled = true;
-      // An edit not yet written is saved before the file closes.
-      void save();
+      setSave({ kind: 'idle' });
     };
-    // `save` reads refs only; re-running on its identity would re-open the file.
   }, [campaignDir, path]);
 
+  const flush = () => void saver.current?.flush();
+  const editable = status.kind === 'ready' && status.readOnlyReason === undefined;
+  const upload = imageUploadHandler((name, bytes) => io.current.saveAttachment(campaignDir, name, bytes));
+
   return (
-    <div className="markdown-editor">
+    <div
+      className="markdown-editor"
+      onKeyDown={(event) => {
+        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's') {
+          event.preventDefault();
+          flush();
+        }
+      }}
+    >
       <div className="markdown-editor__bar">
         {status.kind === 'loading' && <span>Loading {path}…</span>}
         {status.kind === 'error' && <span role="alert">{status.message}</span>}
         {status.kind === 'ready' && status.readOnlyReason && <span role="status">{status.readOnlyReason}</span>}
-        {saved && saveError === null && <span role="status">Saved</span>}
-        {saveError !== null && <span role="alert">{saveError}</span>}
+        {save.kind === 'saved' && <span role="status">Saved</span>}
+        {save.kind === 'error' && <span role="alert">{save.message}</span>}
       </div>
+      {save.kind === 'conflict' && (
+        <div className="markdown-editor__banner" role="alert">
+          Changed on disk. Your edits are not saved while this shows.
+          <button type="button" onClick={() => void saver.current?.reload()}>
+            Reload
+          </button>
+          <button type="button" onClick={() => void saver.current?.keepMine()}>
+            Keep mine
+          </button>
+        </div>
+      )}
       {status.kind === 'ready' && (
         <MDXEditor
-          key={`${campaignDir}\u0000${path}`}
+          key={status.key}
+          ref={editor}
           className="markdown-editor__source"
-          markdown={status.file.text}
-          readOnly={status.readOnlyReason !== undefined}
+          markdown={status.text}
+          readOnly={!editable}
           toMarkdownOptions={MDX_TO_MARKDOWN_OPTIONS}
-          plugins={markdownPlugins((src) => io.current.resolveImage(src))}
+          plugins={[
+            ...markdownPlugins(
+              (src) => io.current.resolveImage(src),
+              editable
+                ? (file) =>
+                    upload(file).catch((err: unknown) => {
+                      setSave({ kind: 'error', message: `Could not add the image: ${err instanceof Error ? err.message : String(err)}` });
+                      throw err;
+                    })
+                : undefined,
+            ),
+            wikilinkPlugin({ pages: () => io.current.pages(), onOpenLink: (target) => io.current.onOpenLink(target) }),
+          ]}
           onChange={(markdown, initialMarkdownNormalize) => {
             // MDXEditor's own normalisation on open is not an edit.
-            if (initialMarkdownNormalize) return;
-            pending.current = markdown;
-            setSaved(false);
+            if (!initialMarkdownNormalize) onEdit.current?.(markdown);
           }}
-          onBlur={() => void save()}
+          onBlur={flush}
         />
       )}
     </div>
