@@ -197,3 +197,4 @@ Each is a cheap check of the pre-change tree, not the card's full acceptance com
 - **Order across the two live runs (board dependencies, so it is held by the script):** E8.3 now also waits for E2.1 and E3.6 (one writer in `data/`); E2.8 now also waits for E5.4 and E8.3 (one holder of `sheet`).
 
 Open now: (none)
+| E0.4 | 2026-12-03 | complete | `(this commit)` | `artifacts/epic_0/E0.4_cycle_receipt.md` |
