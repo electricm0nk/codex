@@ -205,3 +205,4 @@ Open now: (none)
 | E0.4 | 2026-12-03 | complete | `(this commit)` | `artifacts/epic_0/E0.4_cycle_receipt.md` |
 | E3.2 | 2026-12-03 | declined | `7a04e095a6` | `artifacts/epic_3/E3.2_cycle_receipt.md` |
 | E3.2 | 2026-12-03 | complete (attempt 2: already true, standing ruling) | `7a04e095a6` | `artifacts/epic_3/E3.2_cycle_receipt.md` |
+| E0.P | 2026-12-03 | complete | (this commit) | `artifacts/epic_0/E0.P_cycle_receipt.md` |
