@@ -13,7 +13,7 @@ status: planning — 85 cards at authoring
 
 ## §0 Parallel / serial map (read this first)
 
-85 cards at authoring, 89 with the discovered E8.7 – E8.9 and C2 (the lead, from the relayed ruling of `decisions.md §11d`) (`awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'`). `kanban.md` carries the same values
+85 cards at authoring, 89 with the discovered E8.7, E8.8, E8.10 (first numbered E8.9) and C2 (the lead, from the relayed ruling of `decisions.md §11d`) (`awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'`). `kanban.md` carries the same values
 per row and is what the script reads.
 
 | Epic | Cards | Parallel? | Tier | Notes |
@@ -657,12 +657,24 @@ is too wide; the bestiary classes may be ruled out of the player roster by the o
 **Acceptance:** 0 class rows naming E8.8 in the re-run census; a test per class reads its per-day rows at its
 first casting level.
 
-### E8.9 — psionic powers on the spell surfaces (opus; cargo 1) — discovered by E8.1
-14 classes are psionic (`FACT:SpellType|Psionic`); 8 emit power-point or powers-known rows at a sampled level, 6 emit none; no
-spell surface reads either. `decisions.md §11a` speaks of spells only, so the first step is the operator's ruling
-on whether powers belong on these surfaces; until then this card is `blocked-escalated`, not closed.
-**Acceptance:** the ruling quoted with its date; then either 0 class rows naming E8.9, or the census counts the
-psionic rows as ruled out by that quote.
+### E8.10 — psionic powers on the spell surfaces (opus; cargo 1; sheet) — discovered by E8.1 as E8.9; ruled in by the operator
+The operator, 2026-12-03, on the lead's default D-21 (which had deferred this): *"Do not defer politics."* The lead
+reads "politics" as "psionics" (`decisions.md §12` D-21). So powers belong on the spell surfaces, in this package.
+14 classes are psionic (`FACT:SpellType|Psionic`); at E8.1, 8 emit power-point or powers-known rows at a sampled
+level and 6 emit none; no spell surface reads either. Do, for all 14: (a) the engine emits, as explanation rows,
+the power points per day, the powers known (count, and the highest power level) at every level the class
+manifests; (b) the Spells tab shows a psionic class the way `decisions.md §11a` shows a caster who knows spells:
+one section per power level, "known N of M", the cap policed in the backend with the Custom tab add; the heading
+says Powers, and the per-day line is the power point total, not slots; (c) the add window offers the class's
+powers with the level filter (and discipline where the records hold it); (d) the printed spell page prints the
+power point total with a blank track to tick off, the number known per level and each power. Print the rule; no
+screen spends power points. Every number is an engine row. The census (`scripts/spell_surface_census.py`) names
+this card for the psionic rows (it named E8.9; the id changed so that no earlier dispatch note reaches the card).
+If the card is too wide for one turn: finish whole classes, return `partial` with each class left by name.
+**Acceptance:** the re-run census has 0 class rows naming E8.9 or E8.10; a test per psionic class reads its
+power points and powers known at its first manifesting level; one over the known count is refused in the backend;
+a UI smoke row opens the Spells tab of a psion and reads a power level heading; a print test reads the power
+point line.
 
 ### E8.MC — merge check for Epic 8 (fable; cargo all)
 **Acceptance:** G-E8; DoD rows 17 and 18.

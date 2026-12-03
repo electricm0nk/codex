@@ -56,5 +56,5 @@ E8.6	git grep -qi 'tick\|checkbox' -- apps/desktop/src-tauri/src/print/blocks/sp
 E8.MC	! awk -F'|' '$2 ~ /^ E8\.[0-9]+ / && $5 !~ /complete/' docs/stc/stc-45-abilities-feedback/kanban.md | grep -q .
 E8.7	test "$(awk -F'\t' '$1=="class" && $9=="E8.7"' docs/stc/stc-45-abilities-feedback/artifacts/epic_8/spell-surface-census.tsv | awk 'END{print NR}')" = 0
 E8.8	test "$(awk -F'\t' '$1=="class" && $9=="E8.8"' docs/stc/stc-45-abilities-feedback/artifacts/epic_8/spell-surface-census.tsv | awk 'END{print NR}')" = 0
-E8.9	test "$(awk -F'\t' '$1=="class" && $9=="E8.9"' docs/stc/stc-45-abilities-feedback/artifacts/epic_8/spell-surface-census.tsv | awk 'END{print NR}')" = 0
+E8.10	test "$(awk -F'\t' '$1=="class" && ($9=="E8.9" || $9=="E8.10")' docs/stc/stc-45-abilities-feedback/artifacts/epic_8/spell-surface-census.tsv | awk 'END{print NR}')" = 0
 C2	test "$(git grep -n -i 'retire in 0\.46' -- scripts | awk 'END{print NR}')" = 0

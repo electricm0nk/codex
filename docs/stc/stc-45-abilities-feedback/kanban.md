@@ -109,8 +109,8 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E8.6 | The printed spell page | opus | todo | E8.5 | spells | 1 | — | B | |
 | E8.7 | Casting rows the surfaces miss for five held casters | opus | todo | E8.1 | spells | 1 | — | B | |
 | E8.8 | Casting rows for the 17 casters the engine emits none for | opus | todo | E8.1 | spells | 1 | — | B | |
-| E8.9 | Psionic powers on the spell surfaces | opus | todo | E8.8 | spells | 1 | — | B | |
-| E8.MC | Merge check for Epic 8 | fable | todo | E8.6, E8.7, E8.8, E8.9 | spells | all | — | B | |
+| E8.10 | Psionic powers on the spell surfaces (was E8.9) | opus | todo | E8.8, E8.6 | spells | 1 | sheet | B | |
+| E8.MC | Merge check for Epic 8 | fable | todo | E8.6, E8.7, E8.8, E8.10 | spells | all | — | B | |
 | E7.1 | Final acceptance, retrospective, sweep | fable | todo | E4.MC, E5.MC, E6.MC, E8.MC | main | all | gate | D | |
 | E7.2 | Release notes and the pointer | opus | todo | E7.1 | main | no | — | D | |
 | E7.3 | Architecture docs | opus | todo | E7.2 | main | no | — | D | |

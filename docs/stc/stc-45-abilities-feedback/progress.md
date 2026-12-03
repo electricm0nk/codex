@@ -133,6 +133,9 @@ Each is a cheap check of the pre-change tree, not the card's full acceptance com
 - 2026-12-03 — **relayed** by session codex-a5 (third message): "lets drop the pathfinder folder moves into STC-47, also add
   the implementation of the 3rd party import system to that packages ingress (we'll hammer out details there later)".
   Applied: `docs/stc/stc-47-intake.md` items 5 and 6. Nothing in this package changes.
+- 2026-12-03 — the operator, after the lead reported default D-21 (psionic powers deferred as P-7): "Do not defer politics."
+  Read by the lead as "Do not defer psionics". Applied: D-21 overruled; P-7 removed; card E8.9 becomes E8.10 with
+  the build in scope (a new id, so run r2's dispatch note for E8.9, which said to defer, cannot reach it).
 - 2026-12-03 — pace: "Let's try to go as wide and quickly as possible." Weekly quota resets on the morning of
   2026-12-09; a one-time reset may be used before 2026-12-10. See `decisions.md §11b`.
 
@@ -141,7 +144,7 @@ Each is a cheap check of the pre-change tree, not the card's full acceptance com
 **None blocks a card.** Three lead defaults the operator may overrule at any time (`decisions.md §12`):
 
 - **D-20 (E8.2):** the Domain filter lists every domain the offered spell records name, for a class that has domains. Not taken: wait for a domain picker.
-- **D-21 (E8.9):** psionic powers are not on the spell surfaces in this package; planned deferral P-7. Not taken: build power surfaces now. Looked up first: `decisions.md §11a` and DoD rows 17, 18 name spells only; E8.1's census counts 14 psionic classes.
+- **D-21 (E8.9): overruled by the operator** (see Operator replies). Powers are in scope: card E8.10.
 - **D-22 (E8.7, E8.8):** a class with no stated per-level spellbook number keeps the borrowed wizard rule, marked `borrowed`; the bestiary racial-caster classes stay in scope.
 
 (A card that needs a ruling writes its question here: what blocks, what was tried, the exact ruling needed.)

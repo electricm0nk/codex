@@ -289,13 +289,13 @@
   "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
  },
- "E8.9": {
-  "cmd": "test \"$(awk -F'\\t' '$1==\"class\" && $9==\"E8.9\"' docs/stc/stc-45-abilities-feedback/artifacts/epic_8/spell-surface-census.tsv | awk 'END{print NR}')\" = 0",
+ "C2": {
+  "cmd": "test \"$(git grep -n -i 'retire in 0\\.46' -- scripts | awk 'END{print NR}')\" = 0",
   "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
  },
- "C2": {
-  "cmd": "test \"$(git grep -n -i 'retire in 0\\.46' -- scripts | awk 'END{print NR}')\" = 0",
+ "E8.10": {
+  "cmd": "test \"$(awk -F'\\t' '$1==\"class\" && ($9==\"E8.9\" || $9==\"E8.10\")' docs/stc/stc-45-abilities-feedback/artifacts/epic_8/spell-surface-census.tsv | awk 'END{print NR}')\" = 0",
   "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
  }

@@ -355,9 +355,9 @@ const SECTIONS = {
   "sha": "f499c9990452",
   "text": "### E8.8 — casting rows for the 17 casters the engine emits none for (opus; cargo 1) — discovered by E8.1\nThe census class rows naming E8.8: at every sampled level (1, 4, 10, 20, from the first CAST row) the engine\nemits no per-day, spells-known or spellbook-size row for Inquisitor, Oracle, Summoner, Adept, Antipaladin, the six\nOccult Adventures casters, Magus, the vigilante Warlock and Cabalist, and three bestiary racial-caster classes.\nNo Spells tab, per-day, add-window or print surface can show these classes' casting. Split by book if one card\nis too wide; the bestiary classes may be ruled out of the player roster by the operator, with the ruling quoted.\n**Acceptance:** 0 class rows naming E8.8 in the re-run census; a test per class reads its per-day rows at its\nfirst casting level."
  },
- "E8.9": {
-  "sha": "23c8781717b7",
-  "text": "### E8.9 — psionic powers on the spell surfaces (opus; cargo 1) — discovered by E8.1\n14 classes are psionic (`FACT:SpellType|Psionic`); 8 emit power-point or powers-known rows at a sampled level, 6 emit none; no\nspell surface reads either. `decisions.md §11a` speaks of spells only, so the first step is the operator's ruling\non whether powers belong on these surfaces; until then this card is `blocked-escalated`, not closed.\n**Acceptance:** the ruling quoted with its date; then either 0 class rows naming E8.9, or the census counts the\npsionic rows as ruled out by that quote."
+ "E8.10": {
+  "sha": "d3ca98c2ad74",
+  "text": "### E8.10 — psionic powers on the spell surfaces (opus; cargo 1; sheet) — discovered by E8.1 as E8.9; ruled in by the operator\nThe operator, 2026-12-03, on the lead's default D-21 (which had deferred this): *\"Do not defer politics.\"* The lead\nreads \"politics\" as \"psionics\" (`decisions.md §12` D-21). So powers belong on the spell surfaces, in this package.\n14 classes are psionic (`FACT:SpellType|Psionic`); at E8.1, 8 emit power-point or powers-known rows at a sampled\nlevel and 6 emit none; no spell surface reads either. Do, for all 14: (a) the engine emits, as explanation rows,\nthe power points per day, the powers known (count, and the highest power level) at every level the class\nmanifests; (b) the Spells tab shows a psionic class the way `decisions.md §11a` shows a caster who knows spells:\none section per power level, \"known N of M\", the cap policed in the backend with the Custom tab add; the heading\nsays Powers, and the per-day line is the power point total, not slots; (c) the add window offers the class's\npowers with the level filter (and discipline where the records hold it); (d) the printed spell page prints the\npower point total with a blank track to tick off, the number known per level and each power. Print the rule; no\nscreen spends power points. Every number is an engine row. The census (`scripts/spell_surface_census.py`) names\nthis card for the psionic rows (it named E8.9; the id changed so that no earlier dispatch note reaches the card).\nIf the card is too wide for one turn: finish whole classes, return `partial` with each class left by name.\n**Acceptance:** the re-run census has 0 class rows naming E8.9 or E8.10; a test per psionic class reads its\npower points and powers known at its first manifesting level; one over the known count is refused in the backend;\na UI smoke row opens the Spells tab of a psion and reads a power level heading; a print test reads the power\npoint line."
  },
  "E8.MC": {
   "sha": "85a453a367f9",
@@ -681,13 +681,13 @@ const REDS = A.reds || {
   "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
  },
- "E8.9": {
-  "cmd": "test \"$(awk -F'\\t' '$1==\"class\" && $9==\"E8.9\"' docs/stc/stc-45-abilities-feedback/artifacts/epic_8/spell-surface-census.tsv | awk 'END{print NR}')\" = 0",
+ "C2": {
+  "cmd": "test \"$(git grep -n -i 'retire in 0\\.46' -- scripts | awk 'END{print NR}')\" = 0",
   "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
  },
- "C2": {
-  "cmd": "test \"$(git grep -n -i 'retire in 0\\.46' -- scripts | awk 'END{print NR}')\" = 0",
+ "E8.10": {
+  "cmd": "test \"$(awk -F'\\t' '$1==\"class\" && ($9==\"E8.9\" || $9==\"E8.10\")' docs/stc/stc-45-abilities-feedback/artifacts/epic_8/spell-surface-census.tsv | awk 'END{print NR}')\" = 0",
   "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
  }
