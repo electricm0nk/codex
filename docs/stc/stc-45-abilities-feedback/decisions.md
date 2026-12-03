@@ -163,6 +163,10 @@ The full ruling is quoted in `intake.md` item 8. In short:
   - **Add to spellbook:** capped per level by what the class gives; only spell levels the character can cast now.
   - **Copy from a spellbook:** not capped; any spell level on the class list, also one the character cannot cast
     yet. The app makes no Spellcraft check.
+  - **The override, by kind (operator, 2026-12-03):** *"remember the override - copy works for wizard types. but
+    for sorcerer types they need the override."* A spellbook caster has no Custom tab add for spells: "copy" is
+    the way past the cap. A caster who knows spells gets the Custom tab add (`+N spells known at level L`, with
+    its note), built in E2.6.
   - Each saved spell records which way it came in. Other spellbook classes follow the same rule; E8.1 sorts every
     spellcasting class into its kind.
 - **Spells known are capped**, with a Custom tab add for special cases. *"Unlike wizard types, we need to cap
@@ -198,7 +202,6 @@ Cards: E2.6 (the cap and the add), E8.1 – E8.6.
 | D-17 | "without a need to show divinity" = the Spells tab does not group or label spells as arcane or divine | A divine/arcane split | the operator, before E8.3 |
 | D-18 | A prepared caster with no spellbook (Cleric, Druid) is shown as the Wizard kind without a spellbook: per-day numbers and tick boxes, no cap | Cap them | the operator, before E8.4 |
 | D-19 | Tick boxes: one box per spell per day at each level, printed in a row beside the level | A box beside each spell | the operator, at the first printed page |
-| D-20 | The "add to spellbook" cap has no Custom tab add: "copy from a spellbook" is the way past it | An add target for the spellbook | the operator, before E2.6 |
 | D-16 | Iterative attacks print the rule (base attack bonus steps). Haste, two-weapon and natural attacks are built only if the difference table names them | Build all | E1.7's table |
 
 ## §13 — Standing rules that bind this package

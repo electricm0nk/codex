@@ -47,7 +47,7 @@ gave it; a value neither sheet prints.
 | Feats | `feat_budget` (`src/rules_core/feat_budget.rs:377`), via `feat_budget_for` (`hub/character_hub.rs:951`) | yes (`:5357-5362`) | `feat_budget` |
 | Ability pool picks | `ability_budget` (`src/rules_core/ability_budget.rs:277`), via `budget_at_root` (`hub/abilities.rs:151`) | yes (`:295-300`) | `ability_pool:<sub-tab>` |
 | Spells known | each class's `unmet_*_known_spell_conditions` | only for classes with that rule; bypassed by `spellsOutsideClassList` | `spells_known:<class>:<level>` |
-| Spellbook, "add" way | `book_limit` (`hub/character_ledger.rs:297`), and only castable spell levels | no | none (D-20: "copy" is the way past it) |
+| Spellbook, "add" way | `book_limit` (`hub/character_ledger.rs:297`), and only castable spell levels | no | none (`decisions.md §11a`: "copy" is the way past it) |
 | Spellbook, "copy" way | none | no, and it stays so | none |
 | Skill points | the engine's total | frontend only (`ui/characterHub/customModel.ts:286`, `:304`) | `skill_points` (exists) |
 

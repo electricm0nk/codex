@@ -102,5 +102,5 @@ before the retrospective and before the PR, and reports what is short with the c
 
 **Not launch-ready until the operator accepts `scope-draft.md`** (`technical-requirements.md` P-10). Every
 placeholder is resolved or has a named resolution point (`workflow-instruction.md §9`; C0 runs the gate). Open
-defaults the operator may overrule: `decisions.md §12` (D-1 to D-20). Not checked at authoring: P-4 and P-5
+defaults the operator may overrule: `decisions.md §12` (D-1 to D-19). Not checked at authoring: P-4 and P-5
 (the oracle on its pin; PCGen runs on this box).
