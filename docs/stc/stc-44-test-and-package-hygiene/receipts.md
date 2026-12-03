@@ -114,3 +114,17 @@ A receipt that lacks any of `closure check`, `RED`, `Does not cover` fails the l
   cited_path_check: pass (script receipt 2 above; re-run by `--dry-run` after this block)
   relative_link_check: pass; `python3 scripts/check_doc_links.py` → 0 broken relative links
   claims_critic: Opus (E5.2 agent) over every added line; each path, count and behaviour re-read from the file or command named in the E5.2 cycle receipt
+
+- cycle_id: 2026-12-03T10:51:05Z
+  row_or_kind: graphify:update
+  bundle: STC-44
+  branch: e34eaca6cee041dd7bd5f54f7ed4c58dd12b3bb3
+  integration_target: develop
+  branch_tip: e34eaca6
+  graphify_exit_code: 1
+  outcome: failed
+  wall_clock_seconds: 0.2
+  log_path: graphify-out/.truth-up-run-2026-12-03T10:51:05Z.log
+  evidence_tier_before: (recorded by operator at receipt read time)
+  evidence_tier_after: (recorded by operator at receipt read time)
+  receipt_note: graphify exited 1; operator to decide retry-vs-proceed (see log)

@@ -64,7 +64,7 @@ work. **Cargo:** `no`, `1` (one slot), or `all` (all three slots: a timing run o
 | E4.MC | Epic 4 merge check | opus | complete | E4.5, E4.4a | guard | all | — | B | `artifacts/epic_4/E4.MC_cycle_receipt.md` (guard 0, folders 0, links 0; root --workspace 8711, desktop 1522, frontend 230/230, verify --quick 39 passed; 0 FAILED lines; guard lane swept) |
 | E5.1 | Final acceptance, retrospective, sweep | opus | complete | E4.MC | main | all | — | B | `artifacts/epic_5/E5.1_cycle_receipt.md` |
 | E5.2 | Release notes, pointer, architecture docs | opus | complete | E5.1 | main | no | — | B | `artifacts/epic_5/E5.2_cycle_receipt.md` (sentinel 1 → 0; resolver prints the notes path; validator ok; truth-up rc 0 after 1 fail, 0 docs mapped → hand-mapped 9 docs) |
-| E5.3 | Graphify, PR, merge, watch the publish | sonnet | todo | E5.2 | main | no | — | B | |
+| E5.3 | Graphify, PR, merge, watch the publish | sonnet | waiting | E5.2 | main | no | — | B | `artifacts/epic_5/E5.3_cycle_receipt.md` (graphify exit 1 no graph in tree, receipt filed; PR open; lead merges) |
 
 Counts: `awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'` → 38 (35 at authoring; E1.9 and E1.10 discovered by E0.4; E4.4a by E4.4).
 Not complete: `awk -F'|' '$2 ~ /^ (C|E)[0-9]/ && $5 !~ /^ complete *$/' kanban.md | awk 'END{print NR}'`.
