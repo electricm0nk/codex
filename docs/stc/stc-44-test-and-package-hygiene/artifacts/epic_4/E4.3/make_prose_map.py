@@ -20,7 +20,7 @@ COUNTED = set(guard.COUNTED_CLASSES)
 # --- D-15 prose rules: drop the package token and the card id, keep the rest of the sentence ---
 PK=r"(?:SD-?\d+|sd-?\d+|[Tt]ranche-\d+(?:-[a-z]+)?)"
 PKRE=re.compile(r"(?<![A-Za-z0-9])"+PK+r"(?![0-9])",re.I)
-DOC=r"(?:`?[\w./-]+\.md`?(?: ?(?:§|row |rows )[\w.'§ \-/]*)?|§[\w.'\-]+(?: [A-Z]+-?\d+)?)"
+DOC=r"(?:`?[\w./-]+\.md`?(?: ?(?:§|row |rows )[\w.'§\-/]*)?|§[\w.'\-]+(?: [A-Z]+-?\d+)?)"
 
 def lead_cut(v):
     """v starts with a package token: drop the citation prefix up to the first depth-0 ': ' or '. '."""
@@ -35,13 +35,24 @@ def lead_cut(v):
         i+=1
     return None
 
+CARD_WORDS = r"(?:[ -](?:card-?\d+\S*|T\d+\w*|E\d[\w.]*|Epic [\w.-]+|F\d[\w.-]*|wave[- ]\d+(?:/\d+)*|round \d+|criterion [\w.]+|cycle \d+|`[A-Z]+-[\w-]+`))*"
+
+
+def drop_tokens(p):
+    """Remove a package token with its card words (and a possessive) from a phrase."""
+    p = re.sub(r"(?:\bthe )?(?<![A-Za-z0-9/_.])" + PK + r"(?:-[A-Za-z0-9]+)*" + CARD_WORDS + r"(?:\\?'s)?\s*", "", p)
+    return re.sub(r"  +", " ", p).strip()
+
+
 def clean_paren(m):
     inner=m.group(1)
     if not PKRE.search(inner): return m.group(0)
     # "(SD-43: x)" -> "(x)"
-    inner2=re.sub(r"^"+PK+r"(?:[ -]E[\w.]+)*(?: ?\([^()]*\))?: ","",inner)
+    inner2=re.sub(r"^"+PK+r"(?:-[A-Za-z0-9]+)*(?:[ -]E[\w.]+)*(?: ?\([^()]*\))?: ","",inner)
     if inner2!=inner and not PKRE.search(inner2): return " ("+inner2+")"
     parts=[p.strip() for p in re.split(r'(?:[;,]| and | \+ )\s*',inner) if p.strip()]
+    parts=[drop_tokens(p) if PKRE.search(p) else p for p in parts]
+    parts=[p for p in parts if re.search(r"[A-Za-z0-9]{2}", p)]
     keep=[p for p in parts if not PKRE.search(p) and not re.fullmatch(DOC,p) and not re.fullmatch(r"(?:E\d[\w.]*|R\d+|OPERATOR [A-Z0-9 +-]+|operator rulings? [R\d, ]+)",p)]
     return " ("+", ".join(keep)+")" if keep else ""
 
@@ -57,7 +68,11 @@ def strip(v):
     v=re.sub(r" (?:in|by) "+PK+r"(?=[.,;])","",v)
     v=re.sub(r"\b(since|until|before|after) "+PK+r"(?: E[\w.]+)? (?=[a-z])",r"\1 then ",v)
     # a card id glued to the package token (SD31-E6-F4-003, SD34-AT-34-E6-001), with its possessive
-    v=re.sub(r"(?:\bthe )?(?<![A-Za-z0-9])(?:SD|sd)-?\d+(?:-[A-Za-z0-9]+)+(?:'s)?,? ?","",v)
+    G = r"(?<![A-Za-z0-9\[])(?:SD|sd)-?\d+(?:-[A-Za-z0-9]+)+(?![\w\]])"
+    v=re.sub(r"\b(?:by|from|in|per) (?:the )?"+G+r"(?:\\?'s)?(?=[;,)\"]|$)","",v)
+    v=re.sub(r"\b(?:the )?"+G+r"\\?'s ","",v)
+    v=re.sub(G+r",? ?","",v)
+    v=v.replace("`` ", "").replace("``", "")
     v=re.sub(r"  +"," ",v)
     v=re.sub(r" ([,;:.)])(?=[\s\"']|$)",r"\1",v)
     return v
@@ -78,6 +93,41 @@ def rule_json_prose(path, text):
     left = len(guard.NAME_RE.findall(new))
     if left:
         print(f"PARTIAL {path}: {left} left", file=sys.stderr)
+    return new, len(guard.NAME_RE.findall(new)) < len(guard.NAME_RE.findall(text))
+
+
+_SEGS = {}
+
+
+def string_spans_on_line(path, n):
+    """(start, end) column spans of the guard lexer's string segments on line n (1-based)."""
+    if path not in _SEGS:
+        text = Path(path).read_text()
+        lang = guard.language(path, text)
+        starts = [0] + [m.end() for m in re.finditer("\n", text)]
+        _SEGS[path] = (starts, [s for s in guard.lex(text, lang) if s[2] == guard.STRING], len(text))
+    starts, segs, total = _SEGS[path]
+    a = starts[n - 1]
+    b = starts[n] - 1 if n < len(starts) else total
+    return [(max(s, a) - a, min(e, b) - a) for s, e, _k, _f in segs if s < b and e > a]
+
+
+def rule_code_prose(path, text, n):
+    """Prose inside a code string literal (the part on this line) that names a package. A literal
+    with no space on the line is a value, not prose, and is left for a value map."""
+    out, last = [], 0
+    for a, b in string_spans_on_line(path, n):
+        part = text[a:b]
+        out.append(text[last:a])
+        if " " in part and PKRE.search(part):
+            q = re.match(r'^(?:b?r#*"|b?"|[\'"`]{1,3})?', part).group()  # keep the opening quote out of the prose
+            part = q + strip(part[len(q):])
+        out.append(part)
+        last = b
+    out.append(text[last:])
+    new = "".join(out)
+    if guard.NAME_RE.search(new):
+        print(f"PARTIAL {path}:{n}", file=sys.stderr)
     return new, len(guard.NAME_RE.findall(new)) < len(guard.NAME_RE.findall(text))
 
 
@@ -104,6 +154,8 @@ RULES = {
     "P": (lambda p: p.startswith("tests/fixtures/"), rule_p),
     "U": (lambda p: p == "apps/desktop/scripts/ui-smoke/spec.json", rule_json_prose),
     "D": (lambda p: p.startswith("data/") and p.endswith(".json"), rule_json_prose),
+    "S": (lambda p: p.endswith((".rs", ".ts", ".tsx", ".py", ".mjs", ".sh")) and not p.startswith("data/"),
+          rule_code_prose),
 }
 
 
@@ -115,7 +167,7 @@ def main():
         lines = Path(path).read_text().split("\n")
         for n in sorted(nums):
             old = lines[n - 1]
-            new, ok = rule(path, old)
+            new, ok = rule(path, old, n) if rule is rule_code_prose else rule(path, old)
             if not ok:
                 unhandled += 1
                 print(f"UNHANDLED {path}:{n}: {old[:160]}", file=sys.stderr)
