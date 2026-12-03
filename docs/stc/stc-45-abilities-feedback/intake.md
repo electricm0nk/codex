@@ -32,3 +32,14 @@ Acceptance (from SD-43): the census prints no `unreachable` row that this card o
 
 - **Raised:** 2026-11-22 (SD-43 ruling 22b-1, "SD-44 is a feedback round, not unfinished scope"); moved from SD-44 to SD-45 on 2026-11-30.
 - **What:** the operator's hands-on feedback on every SD-43 screen, and the planned deferrals DEF-1 to DEF-7 in `docs/stc/stc-43-market-inventory-and-abilities/forward-scope-register.md`, each with its condition, checker and revisit command. SD-45's scoping session runs those revisit commands.
+
+## 3. Process changes from the STC-44 retrospective
+
+- **Raised:** 2026-12-03 (`docs/retro/test-and-package-hygiene-retrospective.md` §6 and §8).
+- **What:** (1) a wait helper for background jobs: it refuses to start unless the watched pid, run id or file
+  exists, always has a time limit, and at the limit prints the state and returns; (2) tool trials are timed on a
+  sample, with one full baseline at the start and one full run at the end; (3) `scripts/files_you_own.py` runs in
+  the dispatch prefix before the agent's first command; (4) `scripts/test_timing.py` marks a run `busy` when
+  another cargo starts during it; (5) the run script reads `kanban.md` at each step, so a discovered card is
+  seen; (6) a receipt's suite figure names its command and scope; (7) the six stale advisory values in
+  `scripts/verify-baselines.env` are updated.
