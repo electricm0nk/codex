@@ -130,6 +130,9 @@ Each is a cheap check of the pre-change tree, not the card's full acceptance com
 - 2026-12-03 — **relayed** by session codex-a5 (two messages): "I want to bump all pathfinder related content to STC-47. STC-46
   should be pure Solaris Arcanum." and, to the peer's A/B question on the legacy wire values, "B" (move them to 0.47).
   Applied: `decisions.md §11d`; `docs/stc/stc-47-intake.md`; card C2.
+- 2026-12-03 — **relayed** by session codex-a5 (third message): "lets drop the pathfinder folder moves into STC-47, also add
+  the implementation of the 3rd party import system to that packages ingress (we'll hammer out details there later)".
+  Applied: `docs/stc/stc-47-intake.md` items 5 and 6. Nothing in this package changes.
 - 2026-12-03 — pace: "Let's try to go as wide and quickly as possible." Weekly quota resets on the morning of
   2026-12-09; a one-time reset may be used before 2026-12-10. See `decisions.md §11b`.
 
