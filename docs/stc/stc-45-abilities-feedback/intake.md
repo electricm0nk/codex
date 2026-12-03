@@ -292,3 +292,32 @@ Not confirmed: each cause. Each card starts with a failing test on this file.
 - **What the app has today:** `apps/desktop/src/characterHub/weaponsTabModel.ts` holds a weapon's enhancement to attack (`enhancementAttack`) and its critical range, and no total attack bonus and no range field (`grep -n -i "attack\|toHit\|to_hit\|range" weaponsTabModel.ts`). The engine does compute a weapon's attack: SD-42's comparison has a row `weapon.pepperbox_rifle.attack  18  13` (PCGen 18, Codex 13), so the number exists, is wrong for this weapon, and is not shown.
 - **Not in PCGen's export today:** the harness's export has no range increment and no per-band line. The wider comparison of 6c adds the range increment to the template; the per-band values are checked against the rule, since PCGen does not print them.
 - **Candidate cards:** the total to-hit and iterative attacks on the tab and the printed sheet; the range increment and band table; the firearm lines; the rifle's attack of 13 against PCGen's 18.
+
+## 7. The import puts things in Custom that have a home, and items are missing from our data
+
+- **Raised:** 2026-12-03 by the operator, on the Aonghus import: *"I see a lot of things imported into Custom as well. For example: Notes was printed in custom. Bio was printed in custom. Language was printed in custom. And of course the missing records like spidersilk body suit, ioun stones, etc - that tells me we are still missing a lot of items in the database."*
+
+### 7a. Things with a home of their own land in Custom
+
+- **Notes** go to the character's notes field, **the bio** to the bio fields, **languages** to the character's languages. None of them is a custom record.
+- **Requirement:** the import puts each thing PCGen holds in the field the app has for it. Custom is only for a thing that has no field and no record in our data. Lead default: the card starts with a list of every kind of line a `.pcg` file can hold and the app field it goes to, so the three the operator named are not the only ones checked.
+- **Tie to item 4:** bio and notes become Markdown in the MDXEditor fields; PCGen's own line codes (`&nl;`, `&colon;` in the Aonghus file's notes) are turned into plain text and line breaks on the way in.
+
+### 7b. An item that is not matched is one of three different cases
+
+Read from the Aonghus file's `EQUIPNAME:` lines and our data, 2026-12-03 at `acccebcff8`. For a name, `find data/sheet_rules -iname "*<name>*" | wc -l`:
+
+| Case | Example in Aonghus | What is true | What to do |
+|---|---|---|---|
+| **The player's own item** | Mourn, Haggis, Kilt, Fine Scotch (Bottle) | made by the player in PCGen; in no book | Custom is correct. It keeps the player's numbers (Mourn: the estoc's dice, its critical range). |
+| **In our data, not matched** | Ioun stones: `ioun_stone` prints 84 files, yet "Pink Rhomboid Ioun Stone" and "Ioun Stone (Mulberry Pentacle - Cracked)" land in Custom. Darkwood Buckler: prints 1 file (`core_rulebook/equipment/darkwood_buckler.json`), yet it shows as Light Wooden Shield (6a row 7) | the record exists; the import does not find it by PCGen's name | a matching defect in the import, not a data gap |
+| **Not in our data** | Spider-silk Bodysuit: `spidersilk` prints 0. Estoc (Mourn's base weapon): `estoc` prints 0 | the book is not ingested. In the pinned PCGen data the bodysuit is in `paizo/player_companion/adventurers_armory_2` and the estoc in `paizo/player_companion/melee_tactics_toolbox`; neither folder is in `data/sheet_rules` | a data gap: a book to bring in |
+
+- **The operator's reading is right for the third case and too wide for the second:** some "missing" items are in the data and are not found.
+
+### 7c. Requirement: know how much is missing, by a count, before fixing by example
+
+- **A census of equipment:** every equipment record of the pinned PCGen Pathfinder data, by book, against our data: held, or not held. The result names the books that are not ingested and how many items each has. No figure is written here because the census has not run.
+- **A census of the import's matching:** for every item of every test character (5e, Drizzt, Olaf, Aonghus, the fetched files): matched to a record, the player's own, in our data and not matched, or not in our data. The second and third counts are the work.
+- **Candidate cards:** the field routing of 7a; the name matching (ioun stones, PCGen's "base item (variant)" names, special-material items such as the darkwood buckler); ingestion of the books the census names, Adventurer's Armory 2 and Melee Tactics Toolbox first because a tester's character needs them.
+- **Q-7.1 (operator):** how far the book ingestion goes in STC-45. (a) every book the test characters need; (b) every Paizo book PCGen has that we lack; (c) only the two named. Lead default: (a), with the census of (b) run and written down so the size of the rest is known.
