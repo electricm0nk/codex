@@ -100,13 +100,16 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E6.8 | Cyberware can be removed | opus | todo | E6.7 | systems | 1 | — | C | |
 | E6.9 | The deck and housing are saved | opus | todo | E6.8 | systems | 1 | — | C | |
 | E6.MC | Merge check for Epic 6 | fable | todo | E6.9 | systems | all | — | C | |
-| E8.1 | What the spell surfaces show today | opus | todo | C0 | spells | 1 | — | B | |
+| E8.1 | What the spell surfaces show today | opus | complete | C0 | spells | 1 | — | B | `artifacts/epic_8/E8.1_cycle_receipt.md` / `2464d2e0ad` |
 | E8.2 | The add-spell window filters | opus | todo | E8.1 | spells | no | — | B | |
 | E8.3 | The Spells tab: a section per level, component codes | opus | todo | E8.2 | spells | no | sheet | B | |
 | E8.4 | Spellbook casters: two buttons, per-day numbers, a spell not yet castable | opus | todo | E8.3, E2.6 | spells | 1 | — | B | |
 | E8.5 | Item spells | opus | todo | E8.4 | spells | 1 | — | B | |
 | E8.6 | The printed spell page | opus | todo | E8.5 | spells | 1 | — | B | |
-| E8.MC | Merge check for Epic 8 | fable | todo | E8.6 | spells | all | — | B | |
+| E8.7 | Casting rows the surfaces miss for five held casters | opus | todo | E8.1 | spells | 1 | — | B | |
+| E8.8 | Casting rows for the 17 casters the engine emits none for | opus | todo | E8.1 | spells | 1 | — | B | |
+| E8.9 | Psionic powers on the spell surfaces | opus | todo | E8.1 | spells | 1 | — | B | |
+| E8.MC | Merge check for Epic 8 | fable | todo | E8.6, E8.7, E8.8, E8.9 | spells | all | — | B | |
 | E7.1 | Final acceptance, retrospective, sweep | fable | todo | E4.MC, E5.MC, E6.MC, E8.MC | main | all | gate | D | |
 | E7.2 | Release notes and the pointer | opus | todo | E7.1 | main | no | — | D | |
 | E7.3 | Architecture docs | opus | todo | E7.2 | main | no | — | D | |

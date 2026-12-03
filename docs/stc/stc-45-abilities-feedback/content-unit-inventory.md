@@ -103,9 +103,9 @@ Cyberpunk RED: not measured until E6.6.
 
 | Unit kind | Baseline | Command |
 |---|---|---|
-| Spellcasting classes by kind | not measured | E8.1 |
-| Spell records without component codes | not measured | E8.1 |
-| Equipment records that give a spell | not measured | E8.1 |
+| Spellcasting classes by kind (class records whose PCGen class has CAST or KNOWN rows) | 47 of 71 class records with a spell token: knows 17, prepares from the list 8, spellbook 6, other: extracts 2, other: psionics 14; 23 more advance another class, 1 is not a caster (E8.1) | `awk -F'\t' '$1=="class"{c[$4]++} END{for(k in c) print c[k], k}' artifacts/epic_8/spell-surface-census.tsv` |
+| Spell records without component codes | 518 of 2462 base spell records (4734 Pathfinder spell records; the other 2272 are `.MOD`, `.COPY`, commented or line-less records) (E8.1) | `awk -F'\t' 'NR>1 && $3=="base" && $4=="no"' artifacts/epic_8/spell-fields.tsv \| awk 'END{print NR}'` |
+| Equipment records that give a spell | 1351 records, 1614 item-spell rows; 310 rows state uses per day (E8.1) | `awk -F'\t' 'NR>1{r[$2]=1; n++} END{c=0; for(k in r) c++; print c, n}' artifacts/epic_8/item-spells.tsv` |
 
 ## §8 Whole-repo figures
 

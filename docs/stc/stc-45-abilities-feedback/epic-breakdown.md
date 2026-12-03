@@ -13,7 +13,7 @@ status: planning — 85 cards at authoring
 
 ## §0 Parallel / serial map (read this first)
 
-85 cards (`awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'`). `kanban.md` carries the same values
+85 cards at authoring, 88 with the discovered E8.7 – E8.9 (`awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'`). `kanban.md` carries the same values
 per row and is what the script reads.
 
 | Epic | Cards | Parallel? | Tier | Notes |
@@ -24,7 +24,7 @@ per row and is what the script reads.
 | **E2 — counts, adds and picks** | E2.1 – E2.10, E2.MC | lane `engine`, serial; yes-after-E1.MC, beside E3 and E5 | opus | Three chains in one lane because all touch `ability_budget.rs` and `abilities.rs`: sites (E2.1 → E2.4), adds (E2.5 → E2.8), repeats (E2.9 → E2.10). Cards that touch a hot file hold its token |
 | **E3 — gear and weapons** | E3.1 – E3.8, E3.MC | lane `gear`, serial; yes-after-E1.MC | opus | E3.3 – E3.6 are engine cards under `src/rules_core/`; E3.7 and E3.8 show the numbers. E3.1, E3.2 hold `hub` |
 | **E5 — one editor** | E5.1 – E5.6, E5.MC | lane `editor`, serial; yes-after-E1.MC | opus | Frontend only until E5.6 (print). E5.4 holds `sheet` |
-| **E8 — spells** | E8.1 – E8.6, E8.MC | lane `spells`, serial; yes-after-E1.MC; E8.4 also waits for E2.6 | opus | E8.3 holds `sheet`. E8.6 writes `print/blocks/spells.rs`; no other card does |
+| **E8 — spells** | E8.1 – E8.9, E8.MC | lane `spells`, serial; yes-after-E1.MC; E8.4 also waits for E2.6 | opus | E8.3 holds `sheet`. E8.6 writes `print/blocks/spells.rs`; no other card does. E8.7 – E8.9 were found by E8.1 (discovered); E8.7 and E8.8 write engine code under `src/rules_core/pilot_compute/`, beside lane `engine` |
 | **E4 — the import** | E4.1 – E4.13, E4.MC | lane `import`, serial; yes-after-E2.MC and E3.MC | opus | **E4.13 is a population card:** one discovered card per mechanism of E1.7's table. **Run C** |
 | **E6 — Starfinder and Cyberpunk RED** | E6.1 – E6.9, E6.MC | lane `systems`, serial; yes-after-E2.MC, beside E4 | opus | E6.2 changes the shared ability code E2 finished, so it waits for E2.MC |
 | **E7 — closure** | E7.1 – E7.5 | no, lane `main` | opus | The order is binding (`workflow-instruction.md §11`) |
@@ -627,6 +627,32 @@ knows spells, the number known; each spell with its component codes; a part "Spe
 rule and one tick box per daily use. Print the rule; the page does not track use.
 **Acceptance:** `print_pf_blocks` tests for a wizard, a sorcerer and a character with an item spell; the lead
 reads the three printed pages and quotes the level-1 line of each.
+
+### E8.7 — casting rows the surfaces miss for five held casters (opus; cargo 1) — discovered by E8.1
+The census class rows naming E8.7 (`awk -F'\t' '$1=="class" && $9=="E8.7"' artifacts/epic_8/spell-surface-census.tsv`):
+Bard and Skald emit no per-day row the surfaces read at level 20 (Bard no spells-known row either), though they do at
+1, 4 and 10; Bloodrager's per-day rows are `spells_per_day`, a shape `PER_DAY_ID` and `per_day_id` do not read;
+Arcanist and Witch carry spellbook-size rows whose per-level number (the wizard's) no line of our data or the
+oracle states for them (`borrowed_rule` in `ground_spellbook_size`).
+**Acceptance:** the census, re-run (`scripts/spell_surface_census.py --dump-engine` then `--check`), has 0 class rows
+naming E8.7; for the two book numbers, the rule line is in the data with its source, or the operator rules the
+borrowed rule stands and the census reads that ruling.
+
+### E8.8 — casting rows for the 17 casters the engine emits none for (opus; cargo 1) — discovered by E8.1
+The census class rows naming E8.8: at every sampled level (1, 4, 10, 20, from the first CAST row) the engine
+emits no per-day, spells-known or spellbook-size row for Inquisitor, Oracle, Summoner, Adept, Antipaladin, the six
+Occult Adventures casters, Magus, the vigilante Warlock and Cabalist, and three bestiary racial-caster classes.
+No Spells tab, per-day, add-window or print surface can show these classes' casting. Split by book if one card
+is too wide; the bestiary classes may be ruled out of the player roster by the operator, with the ruling quoted.
+**Acceptance:** 0 class rows naming E8.8 in the re-run census; a test per class reads its per-day rows at its
+first casting level.
+
+### E8.9 — psionic powers on the spell surfaces (opus; cargo 1) — discovered by E8.1
+14 classes are psionic (`FACT:SpellType|Psionic`); 8 emit power-point or powers-known rows at a sampled level, 6 emit none; no
+spell surface reads either. `decisions.md §11a` speaks of spells only, so the first step is the operator's ruling
+on whether powers belong on these surfaces; until then this card is `blocked-escalated`, not closed.
+**Acceptance:** the ruling quoted with its date; then either 0 class rows naming E8.9, or the census counts the
+psionic rows as ruled out by that quote.
 
 ### E8.MC — merge check for Epic 8 (fable; cargo all)
 **Acceptance:** G-E8; DoD rows 17 and 18.

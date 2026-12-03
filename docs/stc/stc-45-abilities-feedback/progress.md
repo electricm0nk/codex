@@ -134,6 +134,9 @@ Each is a cheap check of the pre-change tree, not the card's full acceptance com
 
 (Cards found during the run, each with the card that found it.)
 
+- E8.7, E8.8, E8.9 — found by E8.1 (`artifacts/epic_8/E8.1_cycle_receipt.md`): casters whose casting rows the
+  surfaces miss (5), casters the engine emits no casting row for (17), psionic classes (14).
+
 ## Open blockers
 
 (none)
@@ -147,3 +150,4 @@ Each is a cheap check of the pre-change tree, not the card's full acceptance com
 | E0.9 | 2026-12-03 | complete | `b843a0e4d7` | `artifacts/epic_0/E0.9_cycle_receipt.md` |
 | E5.2 | 2026-12-03 | complete | `02c88dad8e` | `artifacts/epic_5/E5.2_cycle_receipt.md` |
 | E5.3 | 2026-12-03 | blocked-escalated | `3d330e24a7` | `artifacts/epic_5/E5.3_cycle_receipt.md` |
+| E8.1 | 2026-12-03 | complete | `2464d2e0ad` | `artifacts/epic_8/E8.1_cycle_receipt.md` |
