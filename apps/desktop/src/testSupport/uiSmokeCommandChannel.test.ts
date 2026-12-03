@@ -133,9 +133,30 @@ async function verifiesDeleteCharacterCommand() {
   assert(/runtime/i.test(noRuntime.error ?? ''), `the answer carries the boundary's error (got '${noRuntime.error}')`);
 }
 
+// `type` into a rich-text editor (the campaign tabs' MDXEditor): the focused element is a contenteditable,
+// not a form control, so the text goes in as the browser's own insertText edit at the caret. A minimal fake
+// DOM stands in: the three form-control classes `executeCommand` checks against, and a document whose
+// focused element is editable.
+async function verifiesTypeIntoAContentEditable() {
+  const g = globalThis as Record<string, unknown>;
+  for (const name of ['HTMLInputElement', 'HTMLTextAreaElement', 'HTMLSelectElement']) g[name] ??= class {};
+  const inserted: unknown[][] = [];
+  const editable = { isContentEditable: true, getAttribute: (attr: string) => (attr === 'aria-label' ? 'editable markdown' : null), textContent: '' };
+  g.document = { activeElement: editable, execCommand: (...args: unknown[]) => (inserted.push(args), true) };
+  const typed = await executeCommand({ id: 't1', op: 'type', text: 'A typed line' });
+  assertEqual(typed.ok, true, `type into a focused contenteditable succeeds (got '${typed.error}')`);
+  assertEqual(JSON.stringify(inserted), JSON.stringify([['insertText', false, 'A typed line']]), 'the text is inserted as one insertText edit');
+  g.document = { activeElement: { isContentEditable: false }, execCommand: () => true };
+  const refused = await executeCommand({ id: 't2', op: 'type', text: 'x' });
+  assertEqual(refused.ok, false, 'type with nothing editable focused is refused');
+  delete g.document;
+}
+
 verifiesDeleteCharacterCommand()
   .then(() => console.log('  ok - deleteCharacter command refuses a missing id and reports a boundary failure'))
+  .then(verifiesTypeIntoAContentEditable)
+  .then(() => console.log('  ok - type inserts text into a focused contenteditable and refuses an unfocused page'))
   .catch((cause: unknown) => {
-    console.error(`  FAIL - deleteCharacter command: ${cause instanceof Error ? cause.message : String(cause)}`);
+    console.error(`  FAIL - command channel: ${cause instanceof Error ? cause.message : String(cause)}`);
     process.exit(1);
   });

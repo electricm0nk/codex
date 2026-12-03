@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent } from 'react';
 import { open } from '@tauri-apps/plugin-dialog';
-import { MarkdownEditor } from '../../editor/MarkdownEditor';
+import { MdxMarkdownEditor } from '../../editor/MdxMarkdownEditor';
 import { campaignImageUrl, readCampaignFile, statCampaignFile, writeCampaignFile } from '../../boundary/campaignFolder/campaignFiles';
 import { newWikiPage, resolveWikiLink } from '../../boundary/campaignFolder/wiki';
 import { saveAttachment } from '../../boundary/campaignFolder/attachments';
@@ -338,7 +338,7 @@ export function MapsTab(props: {
 
           <div style={{ marginTop: '1rem' }}>
             {map.notesExists ? (
-              <MarkdownEditor
+              <MdxMarkdownEditor
                 key={`${map.notes}#${epoch}`}
                 campaignDir={campaignDir}
                 path={map.notes}

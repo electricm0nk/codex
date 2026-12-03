@@ -6,7 +6,6 @@ import { useLexicalComposerContext } from '@lexical/react/LexicalComposerContext
 import { LexicalTypeaheadMenuPlugin, MenuOption, type MenuTextMatch } from '@lexical/react/LexicalTypeaheadMenuPlugin';
 import { $getSelection, $isRangeSelection, $isTextNode, CLICK_COMMAND, COMMAND_PRIORITY_HIGH, KEY_ENTER_COMMAND } from 'lexical';
 import { $completeWikilink, wikilinkAt, wikilinkQuery, type OpenLink } from './wikilinks';
-import './mdxWikilinks.css';
 
 interface WikilinkParams {
   /** Every wiki page title and filename stem, for `[[` completion. */

@@ -4,8 +4,18 @@
 // only after an edit, so opening one never rewrites it; the shapes an edit normalises are pinned in
 // mdxRoundTrip.test.ts.
 import { useEffect, useRef, useState } from 'react';
-import { MDXEditor, type MDXEditorMethods } from '@mdxeditor/editor';
-import '@mdxeditor/editor/style.css';
+import {
+  BlockTypeSelect,
+  BoldItalicUnderlineToggles,
+  CreateLink,
+  InsertFrontmatter,
+  InsertTable,
+  linkDialogPlugin,
+  ListsToggle,
+  MDXEditor,
+  toolbarPlugin,
+  type MDXEditorMethods,
+} from '@mdxeditor/editor';
 import { decode, encode, readOnlyReason, type DecodedFile } from './roundTrip';
 import type { MarkdownEditorProps } from './MarkdownEditor';
 import { markdownPlugins, MDX_TO_MARKDOWN_OPTIONS } from './mdxPlugins';
@@ -151,6 +161,21 @@ export function MdxMarkdownEditor(props: MarkdownEditorProps) {
                 : undefined,
             ),
             wikilinkPlugin({ pages: () => io.current.pages(), onOpenLink: (target) => io.current.onOpenLink(target) }),
+            linkDialogPlugin(),
+            // The formatting the CodeMirror toolbar had (bold, italic, heading, list, link, table), and the
+            // front matter, which the rich view does not show as text.
+            toolbarPlugin({
+              toolbarContents: () => (
+                <>
+                  <BoldItalicUnderlineToggles options={['Bold', 'Italic']} />
+                  <BlockTypeSelect />
+                  <ListsToggle options={['bullet', 'number']} />
+                  <CreateLink />
+                  <InsertTable />
+                  <InsertFrontmatter />
+                </>
+              ),
+            }),
           ]}
           onChange={(markdown, initialMarkdownNormalize) => {
             // MDXEditor's own normalisation on open is not an edit.
