@@ -36,7 +36,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E0.4 | The six stale baseline values | sonnet | complete | E0.3 | main | all | gate | A | `artifacts/epic_0/E0.4_cycle_receipt.md` |
 | E0.5 | The book census | opus | complete | C0 | import | no | — | A | `artifacts/epic_0/E0.5_cycle_receipt.md` / `7c190587e6` |
 | E0.6 | The class spell list census | opus | complete | C0 | engine | no | — | A | `artifacts/epic_0/E0.6_cycle_receipt.md` / `499deb4a8b` |
-| E0.7 | The multiclass member census | opus | todo | E0.6 | engine | 1 | — | A | |
+| E0.7 | The multiclass member census | opus | complete | E0.6 | engine | 1 | — | A | `artifacts/epic_0/E0.7_cycle_receipt.md` / `f65f252dba` |
 | E0.8 | The `.pcg` line census | opus | complete | E0.5 | import | no | — | A | `artifacts/epic_0/E0.8_cycle_receipt.md` / `99115cd8c5` |
 | E0.9 | The equipment name census | opus | complete | E0.8 | import | no | — | A | `artifacts/epic_0/E0.9_cycle_receipt.md` / `b843a0e4d7` |
 | E0.10 | Re-run the class-feature census; the table of counted things | opus | todo | E0.7 | engine | 1 | — | A | |
