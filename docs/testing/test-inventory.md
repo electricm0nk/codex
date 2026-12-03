@@ -14,7 +14,7 @@ tier (`scripts/slow-tier.tsv`); `run_cost` is seconds, the sum of the unit's per
 `cargo test` sweep, `-` where no per-test time was measured (every non-Rust unit); `renamed_from` is the unit's
 earlier path, `-` if it kept its name.
 
-1348 units.
+1349 units.
 
 | path | kind | purpose | verdict | evidence | tier | run_cost | renamed_from |
 |---|---|---|---|---|---|---|---|
@@ -262,6 +262,7 @@ earlier path, `-` if it kept its name.
 | apps/desktop/src/editor/imageDrop.test.ts | frontend | Checks that dropping image files into the editor saves them and inserts Markdown image links. | KEEP | A dropped image is saved and linked as `![](Attachments/name)`, collisions get their own suffixed link, non-images are ignored. | default | - | - |
 | apps/desktop/src/editor/livePreview.test.ts | frontend | Checks the live-preview decoration set the Markdown editor draws for each Markdown construct. | KEEP | Live preview decorates headings, emphasis, code, lists, tasks, wikilinks, images, fences and tables, and leaves the cursor line raw. | default | - | - |
 | apps/desktop/src/editor/readingView.test.ts | frontend | Checks that the reading view renders Markdown safely (XSS escaping and script-URL removal). | KEEP | Reading view renders Markdown and GFM tables while escaping raw HTML and dropping javascript: URLs, including tab/control-char obfuscated ones. | default | - | - |
+| apps/desktop/src/editor/mdxRoundTrip.test.ts | frontend | Checks each note fixture opened in MDXEditor and saved is byte-identical, or pins the exact rewrite. | KEEP | Every fixture goes through the MDXEditor plugin list the editor mounts; 5 of 9 save byte-identical and the 4 rewritten shapes (escaped wikilinks, blank line under a heading, re-written table delimiter rows) are pinned verbatim. | default | - | - |
 | apps/desktop/src/editor/roundTrip.test.ts | frontend | Checks byte-stable decode/encode of note files through the editor. | KEEP | Opening and saving a note is byte-identical across BOM, CRLF, mixed EOL and trailing-newline fixtures, edits keep the file's shape, and non-UTF-8 bytes are refused. | default | - | - |
 | apps/desktop/src/editor/toolbar.test.ts | frontend | Checks the Markdown edits each editor toolbar button makes. | KEEP | Toolbar bold, italic, heading, list, link and table buttons apply and toggle the right Markdown edits and selections. | default | - | - |
 | apps/desktop/src/editor/wikilinks.test.ts | frontend | Checks wikilink autocompletion and link-target resolution in the editor. | KEEP | [[ opens page completion, completion inserts a closed link without doubling ]], and the link target under a click or Ctrl-Enter strips alias and heading. | default | - | - |

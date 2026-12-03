@@ -79,6 +79,8 @@ NAME_RE = re.compile(
     r"|(?<=[a-z])Sd\d+"
 )
 PATH_RE = re.compile(r"docs/(?:release|stc)/[^\s\"'`)\]},;<>|]*")
+# A lock file's subresource-integrity hash is base64; `Sd3` can occur in it by chance.
+SRI_HASH_RE = re.compile(r"sha(?:256|384|512)-[A-Za-z0-9+/]+=*")
 # Loose superset for the git grep prefilter; NAME_RE/PATH_RE decide.
 PREFILTER = r"sd-?[0-9]|stc-[0-9]|tranche|docs/(release|stc)/"
 
@@ -396,9 +398,10 @@ def scan_text(rel, text):
         elif m.group() != RELEASE_POINTER:
             hits.append(Hit(rel, line_of(m.start()), PATH_READ, m.group()))
 
+    hash_spans = [(m.start(), m.end()) for m in SRI_HASH_RE.finditer(text)]
     for m in NAME_RE.finditer(text):
-        if any(a <= m.start() < b for a, b in path_spans + legacy_spans):
-            continue  # part of a path or a legacy value already listed once
+        if any(a <= m.start() < b for a, b in path_spans + legacy_spans + hash_spans):
+            continue  # part of a path, a legacy value already listed once, or an integrity hash
         seg = seg_at(m.start())
         if seg and seg[2] == COMMENT:
             cls = COMMENT

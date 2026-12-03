@@ -211,6 +211,11 @@ class PerLanguage(unittest.TestCase):
     def test_toml(self):
         self.assertEqual(counts("crates/x/Cargo.toml", TOML), {ST: 1, PR: 1})
 
+    def test_a_lock_file_integrity_hash_is_not_a_package_name(self):
+        lock = '{"integrity": "sha512-1prg2gv44sYfpHscP26uLT/ePrh0mlmVwMSoSd3zYKQ92Ab3jPRLzyCnpyOCQLJbK+YdNs4HvMRqMNYdy4pMhA=="}\n'
+        self.assertEqual(counts("apps/desktop/package-lock.json", lock), {})
+        self.assertEqual(counts("apps/desktop/package-lock.json", '{"name": "foo' + 'S' + 'd3"}\n'), {ST: 1})
+
     def test_only_the_moved_release_pointer_is_allowed(self):
         self.assertEqual(guard.RELEASE_POINTER, fill("@s@current-release.json"))
         self.assertEqual(counts("src/p.rs", 'let a = "@s@current-release.json";\n'), {})
