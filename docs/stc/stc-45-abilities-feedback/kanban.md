@@ -62,7 +62,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E2.10 | A repeatable pick shows its count | opus | todo | E2.9 | engine | 1 | — | B | |
 | E2.MC | Merge check for Epic 2 | fable | todo | E2.10 | engine | all | — | B | |
 | E3.1 | Drop keeps contents; Discard asks | opus | complete | C0 | gear | 1 | hub | B | `artifacts/epic_3/E3.1_cycle_receipt.md` / `580d1d9ddc` |
-| E3.2 | An emptied container joins its stack | opus | declined | E3.1 | gear | 1 | hub | B | `artifacts/epic_3/E3.2_cycle_receipt.md` / `7a04e095a6` (already true: the test passes on the unchanged code; the lead closes it) |
+| E3.2 | An emptied container joins its stack | opus | complete | E3.1 | gear | 1 | hub | B | `artifacts/epic_3/E3.2_cycle_receipt.md` / `7a04e095a6` (already true: the test passes on the unchanged code) |
 | E3.3 | Iterative attacks | opus | todo | E3.2 | gear | 1 | — | B | |
 | E3.4 | The damage ability can change | opus | todo | E3.3 | gear | 1 | — | B | |
 | E3.5 | The critical range | opus | todo | E3.4 | gear | 1 | — | B | |
