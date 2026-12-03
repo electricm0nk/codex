@@ -49,7 +49,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E1.6 | The local samples check | opus | todo | E1.5 | tests | 1 | — | A | |
 | E1.7 | The baseline difference table | opus | todo | E1.6, E0.9 | tests | 1 | — | A | |
 | E1.MC | Merge check for Epic 1; closes Run A | opus | todo | E1.7, E0.MC | tests | all | — | A | |
-| E2.1 | A redacted identifier keeps a neutral name | opus | todo | E1.MC | engine | 1 | — | B | |
+| E2.1 | A redacted identifier keeps a neutral name | opus | todo | E0.10 | engine | 1 | — | B | |
 | E2.2 | The converter and the readers accept the neutral name | opus | todo | E2.1 | engine | 1 | — | B | |
 | E2.3 | The seven converter sites | opus | todo | E2.2 | engine | 1 | — | B | |
 | E2.4 | The six engine-gate sites | opus | todo | E2.3 | engine | 1 | — | B | |
@@ -60,7 +60,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E2.9 | A repeatable pick counts once per copy | opus | todo | E2.8 | engine | 1 | — | B | |
 | E2.10 | A repeatable pick shows its count | opus | todo | E2.9 | engine | 1 | — | B | |
 | E2.MC | Merge check for Epic 2 | opus | todo | E2.10 | engine | all | — | B | |
-| E3.1 | Drop keeps contents; Discard asks | opus | todo | E1.MC | gear | 1 | hub | B | |
+| E3.1 | Drop keeps contents; Discard asks | opus | todo | C0 | gear | 1 | hub | B | |
 | E3.2 | An emptied container joins its stack | opus | todo | E3.1 | gear | 1 | hub | B | |
 | E3.3 | Iterative attacks | opus | todo | E3.2 | gear | 1 | — | B | |
 | E3.4 | The damage ability can change | opus | todo | E3.3 | gear | 1 | — | B | |
@@ -83,15 +83,15 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E4.12 | Drizzt is a starter character | opus | todo | E4.11 | import | 1 | hub | C | |
 | E4.13 | Clear the difference table | opus | todo | E4.12 | import | 1 | — | C | |
 | E4.MC | Merge check for Epic 4 | opus | todo | E4.13 | import | all | — | C | |
-| E5.1 | The editor and its round trip | opus | todo | E1.MC | editor | no | — | B | |
+| E5.1 | The editor and its round trip | opus | todo | C0 | editor | no | — | B | |
 | E5.2 | Wikilinks, image drop, autosave, the limit | opus | todo | E5.1 | editor | no | — | B | |
 | E5.3 | The campaign tabs use it | opus | todo | E5.2 | editor | no | — | B | |
 | E5.4 | The text boxes use it | opus | todo | E5.3 | editor | no | sheet | B | |
 | E5.5 | CodeMirror leaves | opus | todo | E5.4 | editor | no | — | B | |
 | E5.6 | The printed sheet renders Markdown | opus | todo | E5.5 | editor | 1 | — | B | |
 | E5.MC | Merge check for Epic 5 | opus | todo | E5.6 | editor | all | — | B | |
-| E6.1 | The Starfinder choice census | opus | todo | E2.MC | systems | 1 | — | C | |
-| E6.2 | The ability code takes a game system | opus | todo | E6.1 | systems | 1 | — | C | |
+| E6.1 | The Starfinder choice census | opus | todo | C0 | systems | 1 | — | C | |
+| E6.2 | The ability code takes a game system | opus | todo | E6.1, E2.MC | systems | 1 | — | C | |
 | E6.3 | The Starfinder Abilities tab | opus | todo | E6.2 | systems | no | — | C | |
 | E6.4 | Starfinder picks can be made and changed, with gates and counts | opus | todo | E6.3 | systems | 1 | — | C | |
 | E6.5 | Starfinder skill ranks | opus | todo | E6.4 | systems | 1 | — | C | |
@@ -100,7 +100,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E6.8 | Cyberware can be removed | opus | todo | E6.7 | systems | 1 | — | C | |
 | E6.9 | The deck and housing are saved | opus | todo | E6.8 | systems | 1 | — | C | |
 | E6.MC | Merge check for Epic 6 | opus | todo | E6.9 | systems | all | — | C | |
-| E8.1 | What the spell surfaces show today | opus | todo | E1.MC | spells | 1 | — | B | |
+| E8.1 | What the spell surfaces show today | opus | todo | C0 | spells | 1 | — | B | |
 | E8.2 | The add-spell window filters | opus | todo | E8.1 | spells | no | — | B | |
 | E8.3 | The Spells tab: a section per level, component codes | opus | todo | E8.2 | spells | no | sheet | B | |
 | E8.4 | Spellbook casters: two buttons, per-day numbers, a spell not yet castable | opus | todo | E8.3, E2.6 | spells | 1 | — | B | |

@@ -180,6 +180,20 @@ The full ruling is quoted in `intake.md` item 8. In short:
 
 Cards: E2.6 (the cap and the add), E8.1 – E8.6.
 
+## §11b — Go wide (OPERATOR, 2026-12-03)
+
+> "approved. … Let's try to go as wide and quickly as possible."
+
+- A lane starts as soon as its own dependencies are `complete`. The run letters (A to D) are report points, not
+  waits. The lead starts the next run in the same session when one returns.
+- For this, five first cards no longer wait for E1.MC: E3.1, E5.1, E8.1 and E6.1 wait for C0 only, and E2.1
+  waits for E0.10. E6.2 still waits for E2.MC. E4 still waits for E2.MC and E3.MC.
+- **What does not widen:** at most 3 cargo processes on the box (the host stops the VM when the guest runs out
+  of memory); one writer per tree; the `gate`, `hub` and `sheet` tokens; one writer in `data/`.
+- **Cost accepted:** E3's weapon fixes start before E1's test characters exist, so those cards prove themselves
+  with their own tests first and meet the comparison later, in E4.13.
+- The 7-day rule and the 1.5 rule stay.
+
 ## §12 — Defaults, each with what settles it
 
 | ID | Default | The alternative not taken | Settled by |

@@ -55,7 +55,7 @@ brings the choice screens to Starfinder and Cyberpunk RED.
 |---|---|---|
 | `intake.md` | The operator's items and rulings, with the day's measures | operator |
 | `forward-scope-register.md` | What came in; the planned deferrals going out (tree views, layout, the other books) | operator |
-| `scope-draft.md` | The *what*: epics, Definition of Done, defaults, the 7-day line | operator (**not yet accepted**) |
+| `scope-draft.md` | The *what*: epics, Definition of Done, defaults, the 7-day line | operator (accepted 2026-12-03) |
 | `decisions.md` | Rulings (quoted), defaults (§12), standing rules (§13), corrections to the intake (§14) | operator |
 | `technical-design.md` | The comparison; counts and adds; weapons; the import path; the book path; the editor | operator |
 | `technical-requirements.md` | Prerequisites, normative requirements, out of scope | operator |
@@ -100,7 +100,7 @@ before the retrospective and before the PR, and reports what is short with the c
 
 ## 7. Launch readiness
 
-**Not launch-ready until the operator accepts `scope-draft.md`** (`technical-requirements.md` P-10). Every
+The operator accepted `scope-draft.md` on 2026-12-03. Every
 placeholder is resolved or has a named resolution point (`workflow-instruction.md §9`; C0 runs the gate). Open
 defaults the operator may overrule: `decisions.md §12` (D-1 to D-19). Not checked at authoring: P-4 and P-5
 (the oracle on its pin; PCGen runs on this box).

@@ -24,7 +24,7 @@ status: planning
 | P-7 | No other writer | `git worktree list`; `git status --porcelain` in the lead's tree | checked at C0 |
 | P-8 | `gh` is logged in | `gh auth status` | checked at C0 |
 | P-9 | The graph is current | `ls -l graphify-out/graph.json` in the main checkout | built 2026-12-03 at `dbf1b52b66` |
-| P-10 | Scope accepted | `scope-draft.md` status line | **not yet**: the operator has not said "approved" |
+| P-10 | Scope accepted | `scope-draft.md` status line | accepted 2026-12-03: "approved" |
 
 ## §2 Normative requirements
 

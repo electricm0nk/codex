@@ -40,6 +40,10 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
 
 (One line per reply, dated, quoted. A `decisions.md §12` overrule is written here and in `decisions.md`.)
 
+- 2026-12-03 — scope: "approved."
+- 2026-12-03 — pace: "Let's try to go as wide and quickly as possible." Weekly quota resets on the morning of
+  2026-12-09; a one-time reset may be used before 2026-12-10. See `decisions.md §11b`.
+
 ## Operator questions
 
 (A card that needs a ruling writes its question here: what blocks, what was tried, the exact ruling needed.)

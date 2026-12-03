@@ -8,7 +8,7 @@ board: local-file ./kanban.md
 target_version: 0.45.0
 artifact_type: scope-draft
 date: 2026-12-03
-status: planning — every item is an operator ruling of 2026-12-03 (quoted in ./intake.md). The author's defaults are marked DEFAULT in §5 and listed in decisions.md §12. The operator has not yet said "approved" for this draft as a whole.
+status: accepted — operator, 2026-12-03: "approved". The author's defaults of §5 stand unless the operator overrules one (decisions.md §12).
 ---
 
 # STC-45 Scope Draft — Abilities Feedback, Import and Editor
