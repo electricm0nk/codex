@@ -60,7 +60,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E2.9 | A repeatable pick counts once per copy | opus | todo | E2.8 | engine | 1 | — | B | |
 | E2.10 | A repeatable pick shows its count | opus | todo | E2.9 | engine | 1 | — | B | |
 | E2.MC | Merge check for Epic 2 | fable | todo | E2.10 | engine | all | — | B | |
-| E3.1 | Drop keeps contents; Discard asks | opus | todo | C0 | gear | 1 | hub | B | |
+| E3.1 | Drop keeps contents; Discard asks | opus | complete | C0 | gear | 1 | hub | B | `artifacts/epic_3/E3.1_cycle_receipt.md` / `580d1d9ddc` |
 | E3.2 | An emptied container joins its stack | opus | todo | E3.1 | gear | 1 | hub | B | |
 | E3.3 | Iterative attacks | opus | todo | E3.2 | gear | 1 | — | B | |
 | E3.4 | The damage ability can change | opus | todo | E3.3 | gear | 1 | — | B | |

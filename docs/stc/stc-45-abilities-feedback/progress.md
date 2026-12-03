@@ -18,7 +18,7 @@ status: running — run 1 (r1) started 2026-12-03
 | E0 instruments and censuses | 12 | 0 | not started |
 | E1 test set and comparison | 8 | 0 | not started |
 | E2 counts, adds and picks | 11 | 0 | not started |
-| E3 gear and weapons | 9 | 0 | not started |
+| E3 gear and weapons | 9 | 1 | E3.1 complete |
 | E4 the import | 14 | 0 | not started |
 | E5 one editor | 7 | 0 | not started |
 | E6 Starfinder and Cyberpunk RED | 10 | 0 | not started |
@@ -128,6 +128,7 @@ Each is a cheap check of the pre-change tree, not the card's full acceptance com
 | C1 | 2026-12-03 | complete | (this commit) | `artifacts/cycle_0/C1_cycle_receipt.md` |
 | E1.1 | 2026-12-03 | complete | `d5f4415be2` | `artifacts/epic_1/E1.1_cycle_receipt.md` |
 | E6.1 | 2026-12-03 | complete | `6a9e3adce6` | `artifacts/epic_6/E6.1_cycle_receipt.md` |
+| E3.1 | 2026-12-03 | complete | `580d1d9ddc` | `artifacts/epic_3/E3.1_cycle_receipt.md` |
 
 ## Discovered
 
