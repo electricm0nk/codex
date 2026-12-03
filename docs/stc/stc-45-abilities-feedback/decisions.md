@@ -159,9 +159,12 @@ Not in the list: the bug report form in `App.tsx` (D-8). The printed sheet rende
 
 The full ruling is quoted in `intake.md` item 8. In short:
 
-- **A spellbook is not capped.** *"The wizard may also add spells from another spellbook, including spells the
-  wizard is not qualified to cast yet."* This overrules the earlier plan to refuse a spell above the spellbook
-  size.
+- **A spellbook has two ways in** (the operator's second message, quoted in `intake.md` 8g):
+  - **Add to spellbook:** capped per level by what the class gives; only spell levels the character can cast now.
+  - **Copy from a spellbook:** not capped; any spell level on the class list, also one the character cannot cast
+    yet. The app makes no Spellcraft check.
+  - Each saved spell records which way it came in. Other spellbook classes follow the same rule; E8.1 sorts every
+    spellcasting class into its kind.
 - **Spells known are capped**, with a Custom tab add for special cases. *"Unlike wizard types, we need to cap
   what they are able to learn at each level and include a custom override for special situations."*
 - **No screen for the day's spells.** *"there is no need to provide an interface for selecting each days spells
@@ -195,6 +198,7 @@ Cards: E2.6 (the cap and the add), E8.1 – E8.6.
 | D-17 | "without a need to show divinity" = the Spells tab does not group or label spells as arcane or divine | A divine/arcane split | the operator, before E8.3 |
 | D-18 | A prepared caster with no spellbook (Cleric, Druid) is shown as the Wizard kind without a spellbook: per-day numbers and tick boxes, no cap | Cap them | the operator, before E8.4 |
 | D-19 | Tick boxes: one box per spell per day at each level, printed in a row beside the level | A box beside each spell | the operator, at the first printed page |
+| D-20 | The "add to spellbook" cap has no Custom tab add: "copy from a spellbook" is the way past it | An add target for the spellbook | the operator, before E2.6 |
 | D-16 | Iterative attacks print the rule (base attack bonus steps). Haste, two-weapon and natural attacks are built only if the difference table names them | Build all | E1.7's table |
 
 ## §13 — Standing rules that bind this package
@@ -225,5 +229,5 @@ corrected in the same commit as this file.
 | 38 book folders | 37; the 38th entry is the marker file `GENERATED` | `ls -d data/sheet_rules/*/ \| grep -v '/_' \| awk 'END{print NR}'` |
 | Two books come in by running the ingest | The pipeline's population is the frozen `docs/work-inventory.json`; its producer is deleted; Player Companion has no licence row (E4.10) | `docs/work-inventory.FROZEN.md`; `docs/governance/license-matrix.md` |
 | Removing the two switches is a deletion | A saved `ledger.json` holds the flag by name and would stop loading (E2.8) | `apps/desktop/src-tauri/src/character_ledger.rs:114`, `:152-153` |
-| Intake 2a: police the spellbook size | Overruled by the operator the same day: a spellbook has no cap (§11a). `book_limit` stays a display number at most | `apps/desktop/src-tauri/src/character_ledger.rs:296-297` |
+| Intake 2a: police the spellbook size | Refined by the operator the same day (§11a): the "add" way is capped by `book_limit`; the "copy" way is not | `apps/desktop/src-tauri/src/character_ledger.rs:296-297` |
 | The grant's reason prints | It prints in the Custom block, not on the math sheet (E2.7) | `apps/desktop/src-tauri/src/print/blocks/extras.rs:32`; `math.rs:11-31` |

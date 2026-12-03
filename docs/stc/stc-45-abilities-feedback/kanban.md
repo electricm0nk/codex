@@ -103,7 +103,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E8.1 | What the spell surfaces show today | opus | todo | E1.MC | spells | 1 | — | B | |
 | E8.2 | The add-spell window filters | opus | todo | E8.1 | spells | no | — | B | |
 | E8.3 | The Spells tab: a section per level, component codes | opus | todo | E8.2 | spells | no | sheet | B | |
-| E8.4 | Spellbook casters: per-day numbers, a spell not yet castable | opus | todo | E8.3, E2.6 | spells | 1 | — | B | |
+| E8.4 | Spellbook casters: two buttons, per-day numbers, a spell not yet castable | opus | todo | E8.3, E2.6 | spells | 1 | — | B | |
 | E8.5 | Item spells | opus | todo | E8.4 | spells | 1 | — | B | |
 | E8.6 | The printed spell page | opus | todo | E8.5 | spells | 1 | — | B | |
 | E8.MC | Merge check for Epic 8 | opus | todo | E8.6 | spells | all | — | B | |

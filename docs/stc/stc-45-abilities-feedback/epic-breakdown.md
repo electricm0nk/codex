@@ -268,15 +268,16 @@ Symbols: `validate_custom`, `feat_budget_for`, `budget_at_root`, `GRANT_TARGETS`
 
 ### E2.6 — spells and skill points are policed in the backend (opus; cargo 1; hub)
 (a) Spells: for a caster who **knows** spells (the Sorcerer kind), a spell above the known count at its level is
-refused. A **spellbook has no cap** (`decisions.md §11a`): a wizard may add any spell on the class list,
-also one of a level the wizard cannot cast yet (`class_wizard_prepared_spellbook.rs:1511` keeps "membership
-only"). The `spellsOutsideClassList` switch no longer admits a spell above the known count
+refused. A **spellbook has two ways in** (`decisions.md §11a`). "Add to spellbook" is refused above the class's
+per-level number (`book_limit`, `character_ledger.rs:297`; no refusal today) and for a spell level the
+character cannot cast now. "Copy from a spellbook" is never refused for count or level; the spell must be on
+the class list. Each saved spell records its way in, and a file saved before this card reads as "add". The `spellsOutsideClassList` switch no longer admits a spell above the known count
 (`pf1_adapter.rs:1508-1510`). A Custom add `+N spells known at level L` raises the count. (b) Skill points: the `skill_points` grant is applied in the
 backend, not only in `customModel.ts:286`, `:304`; a save with more ranks than the total is refused.
 **Acceptance:** tests for each class from `grep -rn "unmet_.*_known_spell_conditions\b" src/rules_core/pilot_compute | grep "fn "`
 one over is refused; with the add it is admitted; with only `spellsOutsideClassList` on it is still refused.
-A wizard test adds a spell of a level the wizard cannot cast yet, and 50 spells of one level, and both are
-admitted.
+Wizard tests: "add" one above the per-level number is refused; "add" a spell level not yet castable is
+refused; "copy" admits both, and 50 spells of one level; a character saved before this card loads.
 
 ### E2.7 — the note prints on the math sheet (opus; cargo 1)
 `print/blocks/math.rs:11-31` prints `row.derivation` only. Each grant's amount and note become part of the
@@ -572,8 +573,8 @@ be set and the sheet reads it.
 ## Epic 8 — spells
 
 ### E8.1 — what the spell surfaces show today (opus; cargo 1)
-A census, as a test: for every spellcasting class we hold, its kind (`spellbook`, `knows`, `prepares from the
-list`, `other`: extracts, psionics), and for each of the tab (`spellsTabModel.ts`), the per-day model
+A census, as a test: for every spellcasting class we hold, its kind (`spellbook`: has the add and the copy way, with the per-level number the class gives; `knows`;
+`prepares from the list`; `other`: extracts, psionics), each with the book line that says so, and for each of the tab (`spellsTabModel.ts`), the per-day model
 (`spellsPerDayModel.ts`), the add-spell window (`spellDialogModel.ts`) and the print blocks
 (`print/blocks/spells.rs:93` `spells`, `:199` `spellbook`): what it shows of `decisions.md §11a`'s list. A
 second list: every spell record and whether it holds component codes and a school; every equipment record that
@@ -597,13 +598,16 @@ licence step.
 **Acceptance:** `spellsTabModel.test.ts`; E8.1's count of spell records without component codes is 0, or each is
 named with its PCGen line; a UI smoke row reads a level heading and one spell's codes.
 
-### E8.4 — spellbook casters: per-day numbers, a spell not yet castable (opus; cargo 1)
+### E8.4 — spellbook casters: two buttons, per-day numbers, a spell not yet castable (opus; cargo 1)
+For every class E8.1 calls `spellbook`: two actions on the Spells tab, "Add to spellbook" (shows "N of M
+left at this level") and "Copy from a spellbook" (no count). Each spell row shows its way in.
 The Spells tab states, for each spell level, how many spells the character may cast each day (the engine's
 `total_spells_per_day` rows; `per_day_id`, `print/blocks/spells.rs:64`). A spell in the spellbook of a level the
 character cannot cast yet is shown and marked "not castable yet". No screen for choosing the day's spells is
 added; if one exists, the census of E8.1 names it and the operator rules on it.
-**Acceptance:** a wizard test: the tab model holds a per-day number for every castable level; a level-5 spell on
-a level-3 wizard is in the spellbook and marked.
+**Acceptance:** a wizard test: the tab model holds a per-day number for every castable level; a copied level-5
+spell on a level-3 wizard is in the spellbook and marked; a UI smoke row uses each button once; the same test
+for one other `spellbook` class of E8.1.
 
 ### E8.5 — item spells (opus; cargo 1)
 From E8.1's `item-spells.tsv`: an item the character wears or holds that gives a spell adds a row to an Items

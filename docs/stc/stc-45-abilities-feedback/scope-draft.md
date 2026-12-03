@@ -34,7 +34,7 @@ two real PCGen characters. Eight intake items:
 7. The import puts each thing in its own field; items match our records; the two books the testers need come
    in; two censuses size the rest (which is STC-46).
 
-8. Spells: a spellbook has no cap and spells known do; the printed spell page has per-day numbers and tick
+8. Spells: a spellbook has a capped "add" way and an uncapped "copy" way; spells known are capped; the printed spell page has per-day numbers and tick
    boxes; the add-spell window filters by level, school and domain; the Spells tab has a section per level and
    shows component codes; a spell an item gives is listed and printed.
 
@@ -101,7 +101,7 @@ STC-45 is done when every row holds on `tranche-45` and every card is `complete`
 | # | Row | Proof |
 |---|---|---|
 | 1 | The class-feature census prints no `unreachable` row; `UNREACHABLE_CARDS` is empty or gone | E2.MC |
-| 2 | Feats, ability pools, skill points and spells known (not a spellbook, which has no cap) each stop at their maximum in the **backend**; a Custom tab add raises that maximum by its amount; many adds are allowed; each add's note prints on the math sheet next to the amount | E2.MC |
+| 2 | Feats, ability pools, skill points and spells known and spells added to a spellbook (not spells copied into one, which have no cap) each stop at their maximum in the **backend**; a Custom tab add raises that maximum by its amount; many adds are allowed; each add's note prints on the math sheet next to the amount | E2.MC |
 | 3 | `IgnoreFeatBudget` and `IgnoreAbilityBudget` are gone from the UI, the print and new saves; a saved character that holds one still loads and shows as over its maximum | E2.8 |
 | 4 | A repeatable pick can be taken more than once, shows its count on the tab and the printed sheet, and its effect counts once per copy where the rule stacks | E2.10 |
 | 5 | Drop keeps a container's contents inside it; Discard of a filled container asks "Empty first?" with Yes, No and Cancel; an emptied container joins its identical stack | E3.MC |

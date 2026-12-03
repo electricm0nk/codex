@@ -387,7 +387,24 @@ What this rules:
 - **8e. The Spells tab** has one section per spell level (0, 1, 2, …).
 - **8f. Component codes** (V, S, M, …) show for each spell on the tab and the printed page.
 
-**This corrects item 2a:** a wizard's spellbook is not a count to police. Only the Sorcerer kind is capped.
+**8g. Two ways into a spellbook (operator, later the same day).**
+
+> "i would suggest that you have two avenues for wizard types (and other classes follow this as well so you need
+> to evaluate which is which on the spellcasters). An add to spellbook option which is capped per level and only
+> allows spells from their current levels, and a copy from spellbook which isnt capped and allows everywhere.
+> The user will handle for themselves spellcraft checks on if they can add something in or not."
+
+- **Add to spellbook:** the spells the class gives at each level. Capped per level. Only spell levels the
+  character can cast now.
+- **Copy from a spellbook:** not capped. Any spell level on the class list. The app makes no Spellcraft check;
+  the player does that at the table.
+- Other classes work the same way (for example the Magus, the Witch's familiar, the Alchemist's formula book).
+  E8.1 sorts every spellcasting class into its kind.
+
+**This refines item 2a and 8a:** a spellbook is capped on the "add" way and not capped on the "copy" way. What
+exists (read, not run): `book_limit` in `apps/desktop/src-tauri/src/character_ledger.rs:297` already holds a
+per-level spellbook number, and each saved spell has a source (`source_class_id`). Nothing refuses a spell above
+`book_limit` today.
 
 What exists today (read 2026-12-03, not run): a Spells tab (`apps/desktop/src/characterHub/spellsTabModel.ts`,
 which holds `school`), a per-day model (`spellsPerDayModel.ts`), an add-spell window (`spellDialogModel.ts`), a

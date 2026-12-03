@@ -30,7 +30,7 @@ chassis and `stc-codex-overlay`).
 STC-45 is the operator's feedback round on SD-43, and what the operator found on 2026-12-03 when two real PCGen
 characters were imported. It makes the app police counts and add to them from the Custom tab; makes a PCGen
 import always arrive and say what it left out; makes an imported sheet agree with PCGen on every printed value;
-shows weapons with their to-hit, iterative attacks and range bands; caps spells known and not a spellbook, and
+shows weapons with their to-hit, iterative attacks and range bands; caps spells known and spells added to a spellbook (not spells copied in), and
 prints a spell page with tick boxes; puts one editor in every text box; and
 brings the choice screens to Starfinder and Cyberpunk RED.
 
@@ -102,5 +102,5 @@ before the retrospective and before the PR, and reports what is short with the c
 
 **Not launch-ready until the operator accepts `scope-draft.md`** (`technical-requirements.md` P-10). Every
 placeholder is resolved or has a named resolution point (`workflow-instruction.md §9`; C0 runs the gate). Open
-defaults the operator may overrule: `decisions.md §12` (D-1 to D-19). Not checked at authoring: P-4 and P-5
+defaults the operator may overrule: `decisions.md §12` (D-1 to D-20). Not checked at authoring: P-4 and P-5
 (the oracle on its pin; PCGen runs on this box).

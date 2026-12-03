@@ -33,7 +33,7 @@ census (`src/rules_core/ability_budget.rs:2608-2973`, fixture `tests/fixtures/ab
 | Override flags | 10 | `awk '/pub enum OverrideFlag/,/^}/' apps/desktop/src-tauri/src/character_ledger.rs \| grep -c ','` |
 | Count switches to remove | 2 | `git grep -c 'IgnoreFeatBudget\|IgnoreAbilityBudget' -- apps/desktop/src-tauri/src/character_ledger.rs` |
 | Custom grant target kinds | 3 | read at `apps/desktop/src-tauri/src/character_custom.rs:302-310` |
-| Counts to police (feats, pool picks, spells known, skill points; not a spellbook) | 4 | `technical-design.md §2.1` |
+| Counts to police (feats, pool picks, spells known, spellbook "add", skill points; not spellbook "copy") | 5 | `technical-design.md §2.1` |
 | Classes with a spells-known rule | not measured | `grep -rn "unmet_.*_known_spell_conditions\b" src/rules_core/pilot_compute \| grep "fn " \| awk 'END{print NR}'` |
 
 ## §3 The test character and the difference (E1, E4.13)

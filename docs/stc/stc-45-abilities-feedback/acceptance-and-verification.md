@@ -127,7 +127,7 @@ Cyberpunk RED Rank that gives a choice.
 | The census | E8.1's test | 0 gap rows |
 | Filters | `spellDialogModel.test.ts`; the UI smoke row | pass |
 | Sections and codes | `spellsTabModel.test.ts`; the UI smoke row | pass |
-| A spellbook has no cap; spells known do | the wizard and sorcerer tests of E2.6 and E8.4 | pass |
+| Spellbook: "add" is capped, "copy" is not; spells known are capped | the wizard and sorcerer tests of E2.6 and E8.4 | pass |
 | Item spells | E8.5's test | passes |
 | The printed page | the three `print_pf_blocks` tests; the lead's reading of three printed pages | pass; quoted |
 
