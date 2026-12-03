@@ -24,8 +24,6 @@ on:
       - 'tools/release/**'
       - 'apps/desktop/src/testerWorkbench/update/**'
       - 'apps/desktop/src/operatorTriage/**'
-      - 'apps/desktop/src/sd16/**'
-      - 'apps/desktop/src/sd17/**'
       - 'release-manifest.json'
       - '**/release-notes.md'
       - 'docs/release/current-release.json'
@@ -107,7 +105,7 @@ jobs:
             const msg = [
               "⚠️ **Release manifest gate failed**",
               "",
-              "One or more release manifests in this PR do not satisfy the SD-16 binding doctrine:",
+              "One or more release manifests in this PR do not satisfy the release-manifest binding rules:",
               "",
               " - `tranche_id` and `release_notes_path` must be present and structurally valid.",
               " - `release_notes_path` must resolve to a real file on the merged branch.",
