@@ -1,7 +1,6 @@
 {
   "book": "beastiary",
   "classified_at": "2026-08-24T00:13:40Z",
-  "classified_by_cycle": "SD29-E5-F2-009",
   "license_declaration": {
     "open_game_content": "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2",
     "product_identity_note": "Per docs/governance/ogl-pi-blacklist.md §2.1's per-book override note: within Bestiary 1 itself, classic SRD monster species names (e.g. \"Ankheg\", \"Dark Creeper\") are presumptively Open Game Content, not Product Identity, matching the original d20 SRD's declaration -- this book's monster `name`/`id` fields are therefore classified OGL, not PI, unlike a non-bestiary context where a named creature could be PI. Named deities, unique NPCs, and unique places would still be Product Identity if present; none were found in this book's free-text `description` fields during this pass.",

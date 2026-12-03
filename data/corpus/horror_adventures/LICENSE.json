@@ -1,7 +1,6 @@
 {
   "book": "horror_adventures",
   "classified_at": "2026-08-23T22:59:13Z",
-  "classified_by_cycle": "SD29-E5-F2-012",
   "license_declaration": {
     "open_game_content": "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's own _horror_adventures.pcc declares ISOGL:YES (line 26) and carries a live COPYRIGHT block (lines 38-56, ending in 'Pathfnder Roleplaying Game Horror Adventures Copyright 2016, Paizo Inc.' — the misspelling is upstream's, reproduced verbatim) plus a real OGL.txt",
     "product_identity_note": "Horror Adventures is a rules supplement (BOOKTYPE:Supplement), not a campaign-setting book: its alternate-racial-trait prose is mechanical rules text with no Golarion nation, deity or ethnicity names in it. 0 of this run's 43 records hit a blacklist term, against 12 of 72 for the campaign-setting book the prior round ingested (inner_sea_races) — the difference is the book class, not a weaker screen; the identical screen ran over every field of every record.",

@@ -1,7 +1,6 @@
 {
   "book": "inner_sea_gods",
   "classified_at": "2026-08-23T22:08:42Z",
-  "classified_by_cycle": "SD29-E5-F2-010",
   "license_declaration": {
     "open_game_content": "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's own _inner_sea_gods.pcc declares ISOGL:YES at line 17, carries 18 COPYRIGHT lines and a real 9,547-byte OGL.txt",
     "product_identity_note": "Named deities, NPCs and unique places are Product Identity; monster stat blocks and their special-ability rules text are Open Game Content.",

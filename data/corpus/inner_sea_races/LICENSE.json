@@ -1,7 +1,6 @@
 {
   "book": "inner_sea_races",
   "classified_at": "2026-08-11T22:08:40Z",
-  "classified_by_cycle": "SD29-E6-F2-003",
   "license_declaration": {
     "open_game_content": "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's own _inner_sea_races.pcc declares ISOGL:YES (line 24) and carries a live COPYRIGHT block (lines 35-50, ending in 'Pathfinder Campaign Setting: Inner Sea Races Copyright 2015, Paizo Inc.') plus a real OGL.txt",
     "product_identity_note": "Named deities, nations, ethnicities and unique places of the Inner Sea region are Product Identity; the racial-trait rules text itself is Open Game Content. This is a campaign-setting book, so PI place and nation names occur inside otherwise-mechanical trait prose far more often than in a rulebook — 18 of this run's 71 records carry one and had their description field redacted rather than shipped. **Restated 2026-08-12, and the two numbers moved for different reasons.** Redactions went 12 -> 18 because the ingest now also honours PCGen's own per-record declaration `DESCISPI:YES`, which this book sets on 16 rows; the 55-term blacklist had caught only some of them, by coincidence rather than by construction. Records went 72 -> 71 because `Elf ~ Sovyrian-Born` carries `NAMEISPI:YES` — the publisher declaring the record NAME to be Product Identity — and a name cannot be redacted, so the row is not redistributed at all.",

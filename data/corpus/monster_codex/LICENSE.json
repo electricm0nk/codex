@@ -1,7 +1,6 @@
 {
   "book": "monster_codex",
   "classified_at": "2026-08-12T18:45:09Z",
-  "classified_by_cycle": "SD29-E7-F1-002",
   "license_declaration": {
     "open_game_content": "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's own _monster_codex.pcc declares ISOGL:YES (line 26) and carries a live COPYRIGHT block (lines 37-43) plus a real OGL.txt",
     "product_identity_note": "Named deities, NPCs and unique places are Product Identity; racial trait rules text is Open Game Content.",

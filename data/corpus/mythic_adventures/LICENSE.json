@@ -1,7 +1,6 @@
 {
   "book": "mythic_adventures",
   "classified_at": "2026-08-23T17:11:45Z",
-  "classified_by_cycle": "SD32-T9-NORECORD-R5",
   "license_declaration": {
     "open_game_content": "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's own _mythic_adventures.pcc declares ISOGL:YES (line 20), carries 4 COPYRIGHT lines and a real OGL.txt",
     "product_identity_note": "Named deities, NPCs, unique places and named artifacts are Product Identity per the book's own OGL Section 15 declaration; equipment MECHANICS (mythic weapon/armor special abilities, mythic equipment tables) are Open Game Content.",

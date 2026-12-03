@@ -1,16 +1,16 @@
 {
-  "total": 620,
+  "total": 517,
   "by_class": {
     "file_or_folder_name": 0,
     "test_or_function_name": 0,
     "other_identifier": 0,
-    "string_or_data": 620,
+    "string_or_data": 517,
     "package_path_read": 0
   },
   "by_top_folder": {
     "apps": 79,
-    "crates": 127,
-    "data": 92,
+    "crates": 89,
+    "data": 27,
     "scripts": 138,
     "src": 61,
     "tests": 121,
@@ -19,8 +19,8 @@
   "by_class_and_top_folder": {
     "string_or_data": {
       "apps": 79,
-      "crates": 127,
-      "data": 92,
+      "crates": 89,
+      "data": 27,
       "scripts": 138,
       "src": 61,
       "tests": 121,
@@ -42,7 +42,7 @@
         "apps/desktop/src/update/parseUpdateManifest.test.ts:251",
         "apps/desktop/src/update/parseUpdateManifest.test.ts:29",
         "scripts/package_name_guard.py:56",
-        "scripts/package_name_guard_baseline.json:38",
+        "scripts/package_name_guard_baseline.json:33",
         "scripts/release/__tests__/fixtures/manifest-bad-hash.json:9",
         "scripts/release/__tests__/fixtures/manifest-good.json:9",
         "scripts/release/write_release_manifest.py:67",
@@ -82,7 +82,7 @@
         "apps/desktop/src/update/parseUpdateManifest.test.ts:26",
         "apps/desktop/src/update/parseUpdateManifest.test.ts:65",
         "scripts/package_name_guard.py:57",
-        "scripts/package_name_guard_baseline.json:63",
+        "scripts/package_name_guard_baseline.json:58",
         "scripts/release/__tests__/fixtures/manifest-bad-hash.json:6",
         "scripts/release/__tests__/fixtures/manifest-good.json:6",
         "scripts/release/write_release_manifest.py:64",
@@ -108,7 +108,7 @@
         "apps/desktop/src/feedback/controlledDefectPayload.test.ts:22",
         "apps/desktop/src/update/fetch.test.ts:186",
         "scripts/package_name_guard.py:58",
-        "scripts/package_name_guard_baseline.json:110",
+        "scripts/package_name_guard_baseline.json:105",
         "scripts/release/_lib-gates.sh:7",
         "scripts/release/check_promotion_evidence.py:1114",
         "scripts/release/check_promotion_evidence.py:1157",
@@ -131,7 +131,7 @@
       "hits": [
         ".github/workflows/__fixtures__/channel-index.sample.json:8",
         "scripts/package_name_guard.py:59",
-        "scripts/package_name_guard_baseline.json:134"
+        "scripts/package_name_guard_baseline.json:129"
       ]
     },
     {
@@ -140,7 +140,7 @@
       "hits": [
         "apps/desktop/src-tauri/src/browser_handoff.rs:267",
         "scripts/package_name_guard.py:60",
-        "scripts/package_name_guard_baseline.json:143",
+        "scripts/package_name_guard_baseline.json:138",
         "scripts/tranche/tests/test_validate_tranche_notes.py:177",
         "scripts/tranche/tests/test_validate_tranche_notes.py:205",
         "scripts/tranche/tests/test_validate_tranche_notes.py:245",
@@ -158,7 +158,7 @@
         "apps/desktop/src/feedback/controlledDefectPayload.test.ts:61",
         "apps/desktop/src/feedback/controlledDefectPayload.ts:47",
         "scripts/package_name_guard.py:61",
-        "scripts/package_name_guard_baseline.json:159"
+        "scripts/package_name_guard_baseline.json:154"
       ]
     }
   ],
@@ -174,6 +174,6 @@
     "HTML: script code is read as data (string_or_data), not split into identifiers and strings",
     "txt/tsv/csv/lst/pcg: '#' opens a comment only at line start; a format with another comment mark is all data"
   ],
-  "head": "f35c34d71f3720dcaf899a0fd2904804f4ee1c86",
+  "head": "cf94c9e8207521dd30f6b9c6caca1e27acd202e8",
   "command": "python3 scripts/package_name_guard.py --json <out>"
 }

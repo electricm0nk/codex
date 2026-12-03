@@ -1,7 +1,6 @@
 {
   "book": "ultimate_psionics",
   "classified_at": "2026-08-23T14:10:45Z",
-  "classified_by_cycle": "SD29-E5-F2-011",
   "license_declaration": {
     "open_game_content": "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's own ultimate_psionics.pcc declares ISOGL:YES at line 21, carries 29 COPYRIGHT lines and a real 10,418-byte OGL.txt",
     "product_identity_note": "Named deities, NPCs and unique places are Product Identity; monster stat blocks and their special-ability rules text are Open Game Content.",

@@ -1,5 +1,4 @@
 {
-  "bundle": "SD-38",
   "schema": 1,
   "source": "the Cyberpunk RED package's content-unit-inventory.md section 3",
   "note": "E1.V pinned every kind (no null): gear 54 / in_starter_table 48 (E1.4 SD-c correction), mooks_grunts 10, encounter 55, beat_chart 64 (E1.8 inventory, CUI 2.8 F-89..F-91). Lanes never edit this file (decisions.md SD-c).",
