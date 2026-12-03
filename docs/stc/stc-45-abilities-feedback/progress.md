@@ -141,3 +141,4 @@ Each is a cheap check of the pre-change tree, not the card's full acceptance com
 | E0.3 | 2026-12-03 | complete | (this commit) | `artifacts/epic_0/E0.3_cycle_receipt.md` |
 | E0.6 | 2026-12-03 | complete | `499deb4a8b` | `artifacts/epic_0/E0.6_cycle_receipt.md` |
 | E0.8 | 2026-12-03 | complete | `99115cd8c5` | `artifacts/epic_0/E0.8_cycle_receipt.md` |
+| E5.1 | 2026-12-03 | complete | `8a7cd448fa` | `artifacts/epic_5/E5.1_cycle_receipt.md` |
