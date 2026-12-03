@@ -637,7 +637,13 @@
       "name_pi_line": null,
       "school": "Transmutation",
       "level": 1,
-      "description": "Your melee touch attack deals 1d6 points of nonlethal cold damage + 1 point per level, and the target is fatigued. The fatigued condition ends when the target recovers from the nonlethal damage. This spell cannot make a creature exhausted even if it is already fatigued. You can use this melee touch attack up to one time per level."
+      "description": "Your melee touch attack deals 1d6 points of nonlethal cold damage + 1 point per level, and the target is fatigued. The fatigued condition ends when the target recovers from the nonlethal damage. This spell cannot make a creature exhausted even if it is already fatigued. You can use this melee touch attack up to one time per level.",
+      "domains": [
+        {
+          "domain": "Arctic",
+          "level": 1
+        }
+      ]
     },
     {
       "key": "Fumbletongue",
@@ -1806,63 +1812,117 @@
       "name_pi_line": null,
       "school": "Transmutation",
       "level": 7,
-      "description": "You change the form of up to (CASTERLEVEL) willing creatures into an aquatic animal of your choice."
+      "description": "You change the form of up to (CASTERLEVEL) willing creatures into an aquatic animal of your choice.",
+      "domains": [
+        {
+          "domain": "Aquatic",
+          "level": 7
+        }
+      ]
     },
     {
       "key": "Animal Shapes (Amphibians Only)",
       "name_pi_line": null,
       "school": "Transmutation",
       "level": 7,
-      "description": "You change the form of up to (CASTERLEVEL) willing creatures into an amphibian of your choice."
+      "description": "You change the form of up to (CASTERLEVEL) willing creatures into an amphibian of your choice.",
+      "domains": [
+        {
+          "domain": "Frog",
+          "level": 7
+        }
+      ]
     },
     {
       "key": "Animal Shapes (Apes and Monkeys Only)",
       "name_pi_line": null,
       "school": "Transmutation",
       "level": 7,
-      "description": "You change the form of up to (CASTERLEVEL) willing creatures into an ape or monkey of your choice."
+      "description": "You change the form of up to (CASTERLEVEL) willing creatures into an ape or monkey of your choice.",
+      "domains": [
+        {
+          "domain": "Monkey",
+          "level": 7
+        }
+      ]
     },
     {
       "key": "Animal Shapes (Birds Only)",
       "name_pi_line": null,
       "school": "Transmutation",
       "level": 7,
-      "description": "You change the form of up to (CASTERLEVEL) willing creatures into a bird of your choice."
+      "description": "You change the form of up to (CASTERLEVEL) willing creatures into a bird of your choice.",
+      "domains": [
+        {
+          "domain": "Eagle",
+          "level": 7
+        }
+      ]
     },
     {
       "key": "Animal Shapes (Canines Only)",
       "name_pi_line": null,
       "school": "Transmutation",
       "level": 7,
-      "description": "You change the form of up to (CASTERLEVEL) willing creatures into a canine of your choice."
+      "description": "You change the form of up to (CASTERLEVEL) willing creatures into a canine of your choice.",
+      "domains": [
+        {
+          "domain": "Wolf",
+          "level": 7
+        }
+      ]
     },
     {
       "key": "Animal Shapes (Reptiles and Snakes Only)",
       "name_pi_line": null,
       "school": "Transmutation",
       "level": 7,
-      "description": "You change the form of up to (CASTERLEVEL) willing creatures into a reptile or snake of your choice."
+      "description": "You change the form of up to (CASTERLEVEL) willing creatures into a reptile or snake of your choice.",
+      "domains": [
+        {
+          "domain": "Serpent",
+          "level": 7
+        }
+      ]
     },
     {
       "key": "Statue (looking like a stalagmite or stalactite)",
       "name_pi_line": null,
       "school": "Transmutation",
       "level": 7,
-      "description": "A statue spell turns the subject to solid stone, along with any garments and equipment worn or carried."
+      "description": "A statue spell turns the subject to solid stone, along with any garments and equipment worn or carried.",
+      "domains": [
+        {
+          "domain": "Cave",
+          "level": 7
+        }
+      ]
     },
     {
       "key": "Summon Nature's Ally V (Dire Ape or Girallon only)",
       "name_pi_line": null,
       "school": "Conjuration",
       "level": 5,
-      "description": "This spell functions like summon nature's ally I, except that you can summon one 5th-level creature, 1d3 4th-level creatures of the same kind, or 1d4+1 lower-level creatures of the same kind."
+      "description": "This spell functions like summon nature's ally I, except that you can summon one 5th-level creature, 1d3 4th-level creatures of the same kind, or 1d4+1 lower-level creatures of the same kind.",
+      "domains": [
+        {
+          "domain": "Monkey",
+          "level": 5
+        }
+      ]
     },
     {
       "key": "Transmute Rock to Mud (loose sand instead of mud)",
       "name_pi_line": null,
       "school": "Transmutation",
       "level": 5,
-      "description": "This spell turns natural, uncut, or unworked rock of any sort into an equal volume of mud."
+      "description": "This spell turns natural, uncut, or unworked rock of any sort into an equal volume of mud.",
+      "domains": [
+        {
+          "domain": "Desert",
+          "level": 5
+        }
+      ]
     },
     {
       "key": "Plane Shift (Plane of Air Only)",

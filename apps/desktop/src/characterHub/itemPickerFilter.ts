@@ -4,7 +4,7 @@ import type { FeatCatalogEntryDto } from '../boundary/listFeats';
 import type { MarketCategory, MarketEntryDto, MarketVariantDto } from '../boundary/listMarket';
 import type { ActiveStateDto } from '../boundary/addEquipmentSelection';
 import { copperToGp } from '../boundary/characterMoney';
-import { spellFacets } from './spellDialogModel';
+import { spellFacets, type SpellFacets } from './spellDialogModel';
 import { EQUIPMENT_CATEGORY_ORDER, equipmentCategoryFor } from './equipmentCategories';
 import { applyMarketFilters, filterOptions, MARKET_FILTERS, OTHER, type FilterEntry } from './marketFilters';
 
@@ -59,8 +59,8 @@ export interface ItemPickerEntry {
    * the picker does show categories.
    */
   group?: string;
-  /** Values the picker's filters read (a spell's `Level` and `School`); see `spellFilterColumns`. */
-  facets?: Readonly<Record<string, string>>;
+  /** Values the picker's filters read (a spell's `Level`, `School` and `Domain`); see `spellFilterColumns`. */
+  facets?: SpellFacets;
 }
 
 /** Friendly labels for `EquipmentCategory` variants — mirrors `EquipmentCatalogScreen`'s own map. */

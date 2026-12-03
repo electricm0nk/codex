@@ -88,6 +88,14 @@ pub struct SpellListEntry {
     /// 6.5); `false` when it is only the base record's short summary, or
     /// when `description` is `None`.
     pub full_text: bool,
+    /// The record's `DOMAINS:` entries (see `crb::spell_list::SpellDomainLevel`). Empty, and
+    /// absent from the package row, for a record with no `DOMAINS:` token.
+    #[serde(
+        default,
+        skip_serializing_if = "<[_]>::is_empty",
+        deserialize_with = "crate::rules_core::rules_data_package::leak_slice"
+    )]
+    pub domains: &'static [crate::rules_core::rules_catalog::crb::spell_list::SpellDomainLevel],
 }
 pub static SPELL_LIST: crate::rules_core::rules_catalog::Table<SpellListEntry> =
     crate::rules_core::rules_catalog::Table::new("apg/spell_list/SPELL_LIST");

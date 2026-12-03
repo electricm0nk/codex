@@ -60,6 +60,18 @@ export interface SpellCatalogEntryDto {
    * a caster level this reference catalog has no character context for.
    */
   range: string | null;
+  /**
+   * Every domain the record's `DOMAINS:` names (a later book's `.MOD` rows included), with the
+   * spell's level in it. Empty for a record with none. The add-spell windows' Domain filter
+   * reads the names.
+   */
+  domains?: SpellDomainLevelDto[];
+}
+
+/** One entry of `SpellCatalogEntryDto.domains`; see `spell_catalog.rs`'s `SpellDomainLevelDto`. */
+export interface SpellDomainLevelDto {
+  domain: string;
+  level: number;
 }
 
 export interface SpellCatalogResponse {

@@ -190,6 +190,9 @@ pub struct SpellCatalogRow {
     /// registry deliberately does not pre-render, so a non-player consumer
     /// (the work inventory) sees the corpus text unaltered.
     pub description: Option<&'static str>,
+    /// Every domain the record's `DOMAINS:` names, with the spell's level in it. Empty for a
+    /// record with none, and for every row of a book whose table carries no `DOMAINS:` record.
+    pub domains: &'static [crb::spell_list::SpellDomainLevel],
 }
 
 /// Every ingested book's spell rows, in the same book order the desktop
@@ -208,6 +211,7 @@ pub fn spell_catalog_rows() -> &'static [SpellCatalogRow] {
             school: Some(format!("{:?}", entry.school)),
             level: Some(entry.level),
             description: Some(entry.description),
+            domains: entry.domains,
         });
         let apg_rows = apg::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
             book: SPELL_BOOK_APG,
@@ -215,6 +219,7 @@ pub fn spell_catalog_rows() -> &'static [SpellCatalogRow] {
             school: entry.school.map(|school| format!("{school:?}")),
             level: entry.level,
             description: entry.description,
+            domains: entry.domains,
         });
         let acg_rows = acg::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
             book: SPELL_BOOK_ACG,
@@ -222,6 +227,7 @@ pub fn spell_catalog_rows() -> &'static [SpellCatalogRow] {
             school: Some(format!("{:?}", entry.school)),
             level: Some(entry.level),
             description: Some(entry.description),
+            domains: entry.domains,
         });
         let arg_rows =
             advanced_race_guide::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
@@ -230,6 +236,7 @@ pub fn spell_catalog_rows() -> &'static [SpellCatalogRow] {
                 school: Some(format!("{:?}", entry.school)),
                 level: Some(entry.level),
                 description: Some(entry.description),
+                domains: &[],
             });
         let ui_rows =
             ultimate_intrigue::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
@@ -238,6 +245,7 @@ pub fn spell_catalog_rows() -> &'static [SpellCatalogRow] {
                 school: Some(format!("{:?}", entry.school)),
                 level: Some(entry.level),
                 description: Some(entry.description),
+                domains: &[],
             });
         let um_rows = ultimate_magic::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
             book: SPELL_BOOK_UM,
@@ -245,6 +253,7 @@ pub fn spell_catalog_rows() -> &'static [SpellCatalogRow] {
             school: entry.school.map(|school| format!("{school:?}")),
             level: entry.level,
             description: entry.description,
+            domains: entry.domains,
         });
         let oa_rows = occult_adventures::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
             book: SPELL_BOOK_OA,
@@ -252,6 +261,7 @@ pub fn spell_catalog_rows() -> &'static [SpellCatalogRow] {
             school: entry.school.map(|school| format!("{school:?}")),
             level: entry.level,
             description: entry.description,
+            domains: &[],
         });
         let uc_rows = ultimate_combat::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
             book: SPELL_BOOK_UC,
@@ -259,6 +269,7 @@ pub fn spell_catalog_rows() -> &'static [SpellCatalogRow] {
             school: entry.school.map(|school| format!("{school:?}")),
             level: entry.level,
             description: entry.description,
+            domains: &[],
         });
         let isg_rows = inner_sea_gods::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
             book: SPELL_BOOK_ISG,
@@ -266,6 +277,7 @@ pub fn spell_catalog_rows() -> &'static [SpellCatalogRow] {
             school: entry.school.map(|school| format!("{school:?}")),
             level: entry.level,
             description: entry.description,
+            domains: &[],
         });
         let uw_rows = ultimate_wilderness::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
             book: SPELL_BOOK_UW,
@@ -273,6 +285,7 @@ pub fn spell_catalog_rows() -> &'static [SpellCatalogRow] {
             school: entry.school.map(|school| format!("{school:?}")),
             level: entry.level,
             description: entry.description,
+            domains: entry.domains,
         });
         let b6_rows = bestiary_6::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
             book: SPELL_BOOK_B6,
@@ -280,6 +293,7 @@ pub fn spell_catalog_rows() -> &'static [SpellCatalogRow] {
             school: entry.school.map(|school| format!("{school:?}")),
             level: entry.level,
             description: entry.description,
+            domains: entry.domains,
         });
         let ag_rows =
             adventurers_guide::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
@@ -288,6 +302,7 @@ pub fn spell_catalog_rows() -> &'static [SpellCatalogRow] {
                 school: entry.school.map(|school| format!("{school:?}")),
                 level: entry.level,
                 description: entry.description,
+                domains: &[],
             });
         let isf_rows =
             inner_sea_faiths::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
@@ -296,6 +311,7 @@ pub fn spell_catalog_rows() -> &'static [SpellCatalogRow] {
                 school: entry.school.map(|school| format!("{school:?}")),
                 level: entry.level,
                 description: entry.description,
+                domains: &[],
             });
         let ism_rows =
             inner_sea_magic::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
@@ -304,6 +320,7 @@ pub fn spell_catalog_rows() -> &'static [SpellCatalogRow] {
                 school: entry.school.map(|school| format!("{school:?}")),
                 level: entry.level,
                 description: entry.description,
+                domains: &[],
             });
         let ha_rows = horror_adventures::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
             book: SPELL_BOOK_HA,
@@ -311,6 +328,7 @@ pub fn spell_catalog_rows() -> &'static [SpellCatalogRow] {
             school: entry.school.map(|school| format!("{school:?}")),
             level: entry.level,
             description: entry.description,
+            domains: &[],
         });
         let istem_rows =
             inner_sea_temples::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
@@ -319,6 +337,7 @@ pub fn spell_catalog_rows() -> &'static [SpellCatalogRow] {
                 school: entry.school.map(|school| format!("{school:?}")),
                 level: entry.level,
                 description: entry.description,
+                domains: &[],
             });
         let b1_rows = bestiary::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
             book: SPELL_BOOK_B1,
@@ -326,6 +345,7 @@ pub fn spell_catalog_rows() -> &'static [SpellCatalogRow] {
             school: entry.school.map(|school| format!("{school:?}")),
             level: entry.level,
             description: entry.description,
+            domains: &[],
         });
         let b4_rows = bestiary_4::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
             book: SPELL_BOOK_B4,
@@ -333,6 +353,7 @@ pub fn spell_catalog_rows() -> &'static [SpellCatalogRow] {
             school: entry.school.map(|school| format!("{school:?}")),
             level: entry.level,
             description: entry.description,
+            domains: &[],
         });
         let botd1_rows =
             book_of_the_damned_volume_1::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
@@ -341,6 +362,7 @@ pub fn spell_catalog_rows() -> &'static [SpellCatalogRow] {
                 school: entry.school.map(|school| format!("{school:?}")),
                 level: entry.level,
                 description: entry.description,
+                domains: &[],
             });
         let botd2_rows =
             book_of_the_damned_volume_2::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
@@ -349,6 +371,7 @@ pub fn spell_catalog_rows() -> &'static [SpellCatalogRow] {
                 school: entry.school.map(|school| format!("{school:?}")),
                 level: entry.level,
                 description: entry.description,
+                domains: &[],
             });
         let isi_rows =
             inner_sea_intrigue::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
@@ -357,6 +380,7 @@ pub fn spell_catalog_rows() -> &'static [SpellCatalogRow] {
                 school: entry.school.map(|school| format!("{school:?}")),
                 level: entry.level,
                 description: entry.description,
+                domains: &[],
             });
         let isr_rows = inner_sea_races::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
             book: SPELL_BOOK_ISR,
@@ -364,6 +388,7 @@ pub fn spell_catalog_rows() -> &'static [SpellCatalogRow] {
             school: entry.school.map(|school| format!("{school:?}")),
             level: entry.level,
             description: entry.description,
+            domains: &[],
         });
         let iswg_rows =
             inner_sea_world_guide::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
@@ -372,6 +397,7 @@ pub fn spell_catalog_rows() -> &'static [SpellCatalogRow] {
                 school: entry.school.map(|school| format!("{school:?}")),
                 level: entry.level,
                 description: entry.description,
+                domains: entry.domains,
             });
         let mc_rows = monster_codex::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
             book: SPELL_BOOK_MC,
@@ -379,6 +405,7 @@ pub fn spell_catalog_rows() -> &'static [SpellCatalogRow] {
             school: entry.school.map(|school| format!("{school:?}")),
             level: entry.level,
             description: entry.description,
+            domains: &[],
         });
         let mythic_rows =
             mythic_adventures::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
@@ -387,6 +414,7 @@ pub fn spell_catalog_rows() -> &'static [SpellCatalogRow] {
                 school: entry.school.map(|school| format!("{school:?}")),
                 level: entry.level,
                 description: entry.description,
+                domains: &[],
             });
         let ue_rows = ultimate_equipment::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
             book: SPELL_BOOK_UE,
@@ -394,6 +422,7 @@ pub fn spell_catalog_rows() -> &'static [SpellCatalogRow] {
             school: entry.school.map(|school| format!("{school:?}")),
             level: entry.level,
             description: entry.description,
+            domains: &[],
         });
         let umwp_rows =
             ultimate_magic_wordsofpower::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
@@ -402,6 +431,7 @@ pub fn spell_catalog_rows() -> &'static [SpellCatalogRow] {
                 school: entry.school.map(|school| format!("{school:?}")),
                 level: entry.level,
                 description: entry.description,
+                domains: &[],
             });
         let chained: Vec<SpellCatalogRow> = crb_rows
             .chain(apg_rows)
@@ -485,6 +515,33 @@ pub fn spell_id_resolve<'a>(
 mod spell_catalog_rows_tests {
     use super::*;
     use crate::rules_core::codex_neutral_name;
+
+    fn domains_of(book: &str, key: &str) -> Vec<(&'static str, u8)> {
+        let row = spell_catalog_rows()
+            .iter()
+            .find(|row| row.book == book && row.key == key)
+            .unwrap_or_else(|| panic!("{book} {key} is not in the catalog"));
+        row.domains.iter().map(|d| (d.domain, d.level)).collect()
+    }
+
+    /// The add-spell windows' Domain filter reads these: every domain a record's `DOMAINS:`
+    /// names, at that domain's level, in the order the oracle states them; a later book's
+    /// `<name>.MOD` row adds its domains to the record it names (APG's subdomains on CRB spells).
+    #[test]
+    fn catalog_rows_carry_the_domains_their_record_names() {
+        assert_eq!(
+            domains_of(SPELL_BOOK_CRB, "Burning Hands"),
+            vec![("Fire", 1), ("Ash Subdomain", 1), ("Smoke Subdomain", 1)]
+        );
+        assert_eq!(domains_of(SPELL_BOOK_CRB, "Alarm"), vec![("Home Subdomain", 1)], "added by an APG .MOD row");
+        assert_eq!(domains_of(SPELL_BOOK_APG, "Moonstruck"), vec![("Rage Subdomain", 6), ("Insanity Subdomain", 4)]);
+        assert_eq!(domains_of(SPELL_BOOK_ACG, "Summon Monster V (fire elementals only)"), vec![("Flame (Spirit)", 5)]);
+        assert_eq!(domains_of(SPELL_BOOK_UM, "Frostbite"), vec![("Arctic", 1)]);
+        assert_eq!(domains_of(SPELL_BOOK_UW, "Animal Growth (Reptiles Only)"), vec![("Scalykind", 5)]);
+        assert_eq!(domains_of(SPELL_BOOK_CRB, "Magic Missile"), vec![], "a record no DOMAINS: names");
+        let with_domains = spell_catalog_rows().iter().filter(|row| !row.domains.is_empty()).count();
+        assert_eq!(with_domains, 368, "served rows naming a domain, each key once");
+    }
 
     /// SD31-E6-F10-001: Inner Sea Gods is the ninth book chained into
     /// `spell_catalog_rows()`. A real, non-empty row set proves the chain

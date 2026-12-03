@@ -90,9 +90,9 @@ surface	print_spells		tick boxes: one per spell per day at each level	apps/deskt
 surface	add_window_create		the add window filters by spell level	apps/desktop/src/characterHub/spellDialogModel.ts: present /facets: spellFacets\(quota\.spellLevel/ -> found	n/a	shows	-	-
 surface	add_window_sheet		the add window filters by spell level	apps/desktop/src/characterHub/spellsTabModel.ts: present /facets: spellFacets\(classLevel/ -> found	n/a	shows	-	-
 surface	add_window_create		the add window filters by school	apps/desktop/src/characterHub/spellDialogModel.ts: present /spellFacets\(quota\.spellLevel, byKey\.get\(listed\.key\)\?\.school/ -> found	n/a	shows	-	-
-surface	add_window_sheet		the add window filters by school	apps/desktop/src/characterHub/spellsTabModel.ts: present /spellFacets\(classLevel, entry\.school\)/ -> found	n/a	shows	-	-
-surface	add_window_create		the add window filters by domain	apps/desktop/src/characterHub/spellDialogModel.ts: present /[Dd]omain/ -> not found	n/a	does not show	no domain	E8.2
-surface	add_window_sheet		the add window filters by domain	apps/desktop/src/characterHub/itemPickerFilter.ts: present /[Dd]omain/ -> not found	n/a	does not show	no domain	E8.2
+surface	add_window_sheet		the add window filters by school	apps/desktop/src/characterHub/spellsTabModel.ts: present /spellFacets\(classLevel, entry\.school[,)]/ -> found	n/a	shows	-	-
+surface	add_window_create		the add window filters by domain	apps/desktop/src/characterHub/spellDialogModel.ts: present /domainsFor\(quota\.classToken, byKey\.get\(listed\.key\)\)/ -> found	n/a	shows	-	-
+surface	add_window_sheet		the add window filters by domain	apps/desktop/src/characterHub/spellsTabModel.ts: present /entry\.school, domainsFor\(/ -> found	n/a	shows	-	-
 surface	tab		the Spells tab has one section per spell level	apps/desktop/src/characterHub/spellsTabModel.ts: present /bySpellLevel|spellLevelSections|sectionsByLevel/ -> not found	n/a	does not show	one flat list in saved order	E8.3
 surface	print_spells		spells grouped by spell level	apps/desktop/src-tauri/src/print/blocks/spells.rs: present /sort_by_key\(\|\(_, level, _\)\|/ -> found	n/a	shows	-	-
 surface	tab		each spell shows its component codes	apps/desktop/src/boundary/loadSpellCatalog.ts: present /\bcomponents\b/ -> not found	n/a	does not show	the spell catalog row has no components field	E8.3

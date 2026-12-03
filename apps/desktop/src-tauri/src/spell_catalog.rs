@@ -176,6 +176,21 @@ pub struct SpellCatalogEntryDto {
     /// depends on a caster level this reference catalog has no character
     /// context for.
     pub range: Option<String>,
+    /// Every domain the record's `DOMAINS:` names, with the spell's level in it (the add-spell
+    /// windows' Domain filter reads the names). Empty for a record with no `DOMAINS:`.
+    pub domains: Vec<SpellDomainLevelDto>,
+}
+
+/// One entry of [`SpellCatalogEntryDto::domains`].
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SpellDomainLevelDto {
+    pub domain: String,
+    pub level: u8,
+}
+
+fn domains_dto(domains: &[crb::spell_list::SpellDomainLevel]) -> Vec<SpellDomainLevelDto> {
+    domains.iter().map(|d| SpellDomainLevelDto { domain: d.domain.to_string(), level: d.level }).collect()
 }
 
 /// `(book corpus dir, record key) -> parsed caster-level-linear DURATION`
@@ -308,6 +323,7 @@ fn map_crb_entry(entry: &crb::spell_list::SpellListEntry) -> SpellCatalogEntryDt
         description: serve_description(BOOK_CRB, entry.key),
         duration: duration_for(BOOK_CRB, entry.key),
         range: range_for(BOOK_CRB, entry.key),
+        domains: domains_dto(entry.domains),
     }
 }
 
@@ -320,6 +336,7 @@ fn map_apg_entry(entry: &apg::spell_list::SpellListEntry) -> SpellCatalogEntryDt
         description: serve_description(BOOK_APG, entry.key),
         duration: duration_for(BOOK_APG, entry.key),
         range: range_for(BOOK_APG, entry.key),
+        domains: domains_dto(entry.domains),
     }
 }
 
@@ -332,6 +349,7 @@ fn map_acg_entry(entry: &acg::spell_list::SpellListEntry) -> SpellCatalogEntryDt
         description: serve_description(BOOK_ACG, entry.key),
         duration: duration_for(BOOK_ACG, entry.key),
         range: range_for(BOOK_ACG, entry.key),
+        domains: domains_dto(entry.domains),
     }
 }
 
@@ -348,6 +366,7 @@ fn map_arg_entry(entry: &advanced_race_guide::spell_list::SpellListEntry) -> Spe
         description: serve_description(BOOK_ARG, entry.key),
         duration: duration_for(BOOK_ARG, entry.key),
         range: range_for(BOOK_ARG, entry.key),
+        domains: Vec::new(),
     }
 }
 
@@ -370,6 +389,7 @@ fn map_um_entry(entry: &ultimate_magic::spell_list::SpellListEntry) -> SpellCata
         description: serve_description(BOOK_UM, entry.key),
         duration: duration_for(BOOK_UM, entry.key),
         range: range_for(BOOK_UM, entry.key),
+        domains: domains_dto(entry.domains),
     }
 }
 
@@ -382,6 +402,7 @@ fn map_ui_entry(entry: &ultimate_intrigue::spell_list::SpellListEntry) -> SpellC
         description: serve_description(BOOK_UI, entry.key),
         duration: duration_for(BOOK_UI, entry.key),
         range: range_for(BOOK_UI, entry.key),
+        domains: Vec::new(),
     }
 }
 
@@ -398,6 +419,7 @@ fn map_oa_entry(entry: &occult_adventures::spell_list::SpellListEntry) -> SpellC
         description: serve_description(BOOK_OA, entry.key),
         duration: duration_for(BOOK_OA, entry.key),
         range: range_for(BOOK_OA, entry.key),
+        domains: Vec::new(),
     }
 }
 
@@ -414,6 +436,7 @@ fn map_uc_entry(entry: &ultimate_combat::spell_list::SpellListEntry) -> SpellCat
         description: serve_description(BOOK_UC, entry.key),
         duration: duration_for(BOOK_UC, entry.key),
         range: range_for(BOOK_UC, entry.key),
+        domains: Vec::new(),
     }
 }
 
@@ -431,6 +454,7 @@ fn map_isg_entry(entry: &inner_sea_gods::spell_list::SpellListEntry) -> SpellCat
         description: serve_description(BOOK_ISG, entry.key),
         duration: duration_for(BOOK_ISG, entry.key),
         range: range_for(BOOK_ISG, entry.key),
+        domains: Vec::new(),
     }
 }
 
@@ -449,6 +473,7 @@ fn map_uw_entry(entry: &ultimate_wilderness::spell_list::SpellListEntry) -> Spel
         description: serve_description(BOOK_UW, entry.key),
         duration: duration_for(BOOK_UW, entry.key),
         range: range_for(BOOK_UW, entry.key),
+        domains: domains_dto(entry.domains),
     }
 }
 
@@ -465,6 +490,7 @@ fn map_ag_entry(entry: &adventurers_guide::spell_list::SpellListEntry) -> SpellC
         description: serve_description(BOOK_AG, entry.key),
         duration: duration_for(BOOK_AG, entry.key),
         range: range_for(BOOK_AG, entry.key),
+        domains: Vec::new(),
     }
 }
 
@@ -483,6 +509,7 @@ fn map_isf_entry(entry: &inner_sea_faiths::spell_list::SpellListEntry) -> SpellC
         description: serve_description(BOOK_ISF, entry.key),
         duration: duration_for(BOOK_ISF, entry.key),
         range: range_for(BOOK_ISF, entry.key),
+        domains: Vec::new(),
     }
 }
 
@@ -498,6 +525,7 @@ fn map_ism_entry(entry: &inner_sea_magic::spell_list::SpellListEntry) -> SpellCa
         description: serve_description(BOOK_ISM, entry.key),
         duration: duration_for(BOOK_ISM, entry.key),
         range: range_for(BOOK_ISM, entry.key),
+        domains: Vec::new(),
     }
 }
 
@@ -513,6 +541,7 @@ fn map_istem_entry(entry: &inner_sea_temples::spell_list::SpellListEntry) -> Spe
         description: serve_description(BOOK_ISTEM, entry.key),
         duration: duration_for(BOOK_ISTEM, entry.key),
         range: range_for(BOOK_ISTEM, entry.key),
+        domains: Vec::new(),
     }
 }
 
@@ -529,6 +558,7 @@ fn map_ha_entry(entry: &horror_adventures::spell_list::SpellListEntry) -> SpellC
         description: serve_description(BOOK_HA, entry.key),
         duration: duration_for(BOOK_HA, entry.key),
         range: range_for(BOOK_HA, entry.key),
+        domains: Vec::new(),
     }
 }
 
@@ -544,6 +574,7 @@ fn map_b1_entry(entry: &bestiary::spell_list::SpellListEntry) -> SpellCatalogEnt
         description: serve_description(BOOK_B1, entry.key),
         duration: duration_for(BOOK_B1, entry.key),
         range: range_for(BOOK_B1, entry.key),
+        domains: Vec::new(),
     }
 }
 fn map_b4_entry(entry: &bestiary_4::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
@@ -555,6 +586,7 @@ fn map_b4_entry(entry: &bestiary_4::spell_list::SpellListEntry) -> SpellCatalogE
         description: serve_description(BOOK_B4, entry.key),
         duration: duration_for(BOOK_B4, entry.key),
         range: range_for(BOOK_B4, entry.key),
+        domains: Vec::new(),
     }
 }
 fn map_botd1_entry(
@@ -568,6 +600,7 @@ fn map_botd1_entry(
         description: serve_description(BOOK_BOTD1, entry.key),
         duration: duration_for(BOOK_BOTD1, entry.key),
         range: range_for(BOOK_BOTD1, entry.key),
+        domains: Vec::new(),
     }
 }
 fn map_botd2_entry(
@@ -581,6 +614,7 @@ fn map_botd2_entry(
         description: serve_description(BOOK_BOTD2, entry.key),
         duration: duration_for(BOOK_BOTD2, entry.key),
         range: range_for(BOOK_BOTD2, entry.key),
+        domains: Vec::new(),
     }
 }
 fn map_isi_entry(entry: &inner_sea_intrigue::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
@@ -592,6 +626,7 @@ fn map_isi_entry(entry: &inner_sea_intrigue::spell_list::SpellListEntry) -> Spel
         description: serve_description(BOOK_ISI, entry.key),
         duration: duration_for(BOOK_ISI, entry.key),
         range: range_for(BOOK_ISI, entry.key),
+        domains: Vec::new(),
     }
 }
 fn map_isr_entry(entry: &inner_sea_races::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
@@ -603,6 +638,7 @@ fn map_isr_entry(entry: &inner_sea_races::spell_list::SpellListEntry) -> SpellCa
         description: serve_description(BOOK_ISR, entry.key),
         duration: duration_for(BOOK_ISR, entry.key),
         range: range_for(BOOK_ISR, entry.key),
+        domains: Vec::new(),
     }
 }
 fn map_iswg_entry(
@@ -616,6 +652,7 @@ fn map_iswg_entry(
         description: serve_description(BOOK_ISWG, entry.key),
         duration: duration_for(BOOK_ISWG, entry.key),
         range: range_for(BOOK_ISWG, entry.key),
+        domains: domains_dto(entry.domains),
     }
 }
 fn map_mc_entry(entry: &monster_codex::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
@@ -627,6 +664,7 @@ fn map_mc_entry(entry: &monster_codex::spell_list::SpellListEntry) -> SpellCatal
         description: serve_description(BOOK_MC, entry.key),
         duration: duration_for(BOOK_MC, entry.key),
         range: range_for(BOOK_MC, entry.key),
+        domains: Vec::new(),
     }
 }
 fn map_mythic_entry(
@@ -640,6 +678,7 @@ fn map_mythic_entry(
         description: serve_description(BOOK_MYTHIC, entry.key),
         duration: duration_for(BOOK_MYTHIC, entry.key),
         range: range_for(BOOK_MYTHIC, entry.key),
+        domains: Vec::new(),
     }
 }
 fn map_ue_entry(entry: &ultimate_equipment::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
@@ -651,6 +690,7 @@ fn map_ue_entry(entry: &ultimate_equipment::spell_list::SpellListEntry) -> Spell
         description: serve_description(BOOK_UE, entry.key),
         duration: duration_for(BOOK_UE, entry.key),
         range: range_for(BOOK_UE, entry.key),
+        domains: Vec::new(),
     }
 }
 fn map_umwp_entry(
@@ -664,6 +704,7 @@ fn map_umwp_entry(
         description: serve_description(BOOK_UMWP, entry.key),
         duration: duration_for(BOOK_UMWP, entry.key),
         range: range_for(BOOK_UMWP, entry.key),
+        domains: Vec::new(),
     }
 }
 
@@ -697,6 +738,7 @@ pub fn build_spell_catalog() -> SpellCatalogResponse {
             description: serve_description(row.book, row.key),
             duration: duration_for(row.book, row.key),
             range: range_for(row.book, row.key),
+            domains: domains_dto(row.domains),
         })
         .collect();
     SpellCatalogResponse { entries }
@@ -778,6 +820,23 @@ mod tests {
     /// the record's short-form description (a line the source shows only when the full text is
     /// off), and a mythic line under the sentence "If requires Fireball from mythic spell (no
     /// record in the corpus)": a condition whose target is outside the converted inventory.
+    /// The add-spell windows' Domain filter reads these names off the served rows.
+    #[test]
+    fn the_catalog_serves_each_spells_domains_with_their_levels() {
+        let entries = build_spell_catalog().entries;
+        let domains_of = |key: &str| {
+            entries
+                .iter()
+                .find(|entry| entry.key == key)
+                .map(|entry| entry.domains.iter().map(|d| (d.domain.as_str(), d.level)).collect::<Vec<_>>())
+                .unwrap_or_else(|| panic!("the catalog serves {key}"))
+        };
+        assert_eq!(domains_of("Fireball"), vec![("Fire", 3), ("Ash Subdomain", 3)]);
+        assert_eq!(domains_of("Frostbite"), vec![("Arctic", 1)]);
+        assert_eq!(domains_of("Magic Missile"), vec![]);
+        assert_eq!(entries.iter().filter(|entry| !entry.domains.is_empty()).count(), 368);
+    }
+
     #[test]
     fn fireball_prints_its_damage_as_prose() {
         let entry = build_spell_catalog()

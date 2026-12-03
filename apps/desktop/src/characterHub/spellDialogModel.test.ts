@@ -245,6 +245,25 @@ function verifiesLevelAndSchoolFiltersListOnlyMatchingSpells() {
   assertEqual(JSON.stringify(spellFilterColumns(unschooled.items).map((column) => column.label)), JSON.stringify(['Level']), 'a spell with no school in the data adds no School value');
 }
 
+function verifiesTheDomainFilterListsTheDomainsTheOfferedSpellsName() {
+  const domains = (...names: string[]) => names.map((domain) => ({ domain, level: 1 }));
+  const records = [
+    spell('Burning Hands', { domains: domains('Fire', 'Ash Subdomain') }),
+    spell('Protection from Evil', { school: 'Abjuration', domains: domains('Good') }),
+    spell('Command', { school: 'Enchantment', domains: [] }),
+  ];
+  const list = { 'Burning Hands': 1, 'Protection from Evil': 1, Command: 1 };
+  const inquisitorKnown = row('class_spell.apg.inquisitor.spells_known.spell_level_1', 3);
+  const dialog = creationSpellDialog(input({ catalog: records, classLevels: [classLevels('class:inquisitor', list)], known: [inquisitorKnown] }));
+  const domainColumn = spellFilterColumns(dialog.items).find((column) => column.label === 'Domain');
+  assertEqual(JSON.stringify(domainColumn?.values), JSON.stringify(['Ash Subdomain', 'Fire', 'Good']), 'the Domain values are the domains the offered records name');
+  assertEqual(filterSpellRows(dialog.items, { Domain: 'Fire' }).map((item) => item.label).join(','), 'Burning Hands', 'Domain Fire lists only the spells in it');
+  assertEqual(filterSpellRows(dialog.items, { Level: '1', Domain: 'Good' }).map((item) => item.label).join(','), 'Protection from Evil', 'Domain combines with Level');
+  const wizardDialog = creationSpellDialog(input({ catalog: records, classLevels: [classLevels('class:wizard', list)], known: [spellbook('1_and_higher', 3)] }));
+  assert(!spellFilterColumns(wizardDialog.items).some((column) => column.label === 'Domain'), 'a class with no domains gets no Domain filter');
+}
+
+verifiesTheDomainFilterListsTheDomainsTheOfferedSpellsName();
 verifiesLevelAndSchoolFiltersListOnlyMatchingSpells();
 verifiesWitchAndArcanistPickFromTheirBooks();
 verifiesHunterSkaldAlchemistAndInvestigatorGetAPicker();

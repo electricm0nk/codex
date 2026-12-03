@@ -783,7 +783,7 @@
       "marker": "Add Spell",
       "expect": ["Magic Missile", "Wizard level 1"],
       "forbid": ["Wizard level 2"],
-      "notes": "The sheet's Add Spell picker (ItemPickerModal, rows from buildSpellPickerOffering) with its Level and School drop-downs (SpellFilterSelects, values read off the offered rows' facets). The Elf Wizard 1 from create-character-fill-and-submit; Level 1 + Evocation must list Magic Missile (a wizard level-1 evocation) and no level-2 row. Leaves the dialog open (resetToLanding's Escape closes it). Not covered: the Create screen's Spells dialog filters (same component, pinned by spellDialogModel.test.ts), and the domain filter (no domain data reaches the desktop)."
+      "notes": "The sheet's Add Spell picker (ItemPickerModal, rows from buildSpellPickerOffering) with its Level and School drop-downs (SpellFilterSelects, values read off the offered rows' facets). The Elf Wizard 1 from create-character-fill-and-submit; Level 1 + Evocation must list Magic Missile (a wizard level-1 evocation) and no level-2 row. Leaves the dialog open (resetToLanding's Escape closes it). Not covered: the Create screen's Spells dialog filters (same component, pinned by spellDialogModel.test.ts), and the Domain filter: a wizard has no domains, so this row shows none; the Domain drop-down (a cleric, druid or inquisitor row, values from the catalog's per-spell domains) is pinned by spellDialogModel.test.ts and spellPickerOffering.test.ts."
     },
     {
       "id": "sheet-action-level-up-dialog",

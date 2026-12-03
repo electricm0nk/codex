@@ -4,7 +4,7 @@ import type { ClassSpellLevelsDto } from '../boundary/loadClassSpellLevels';
 import type { SpellSelectionDto } from '../boundary/loadSavedCharacterDetail';
 import type { AcquisitionModeDto } from '../boundary/addSpellSelection';
 import { mapSpellCatalogEntries, type ItemPickerEntry } from './itemPickerFilter';
-import { spellFacets } from './spellDialogModel';
+import { domainsFor, spellFacets } from './spellDialogModel';
 
 /**
  * Pure logic backing `SpellsTab`: resolving each persisted
@@ -380,7 +380,7 @@ export function buildSpellPickerOffering(
       // corpus row genuinely lacks it (a real `apg_spells.lst` gap).
       detail: [entry.book, entry.school, `${className} level ${classLevel}`]
         .filter((part): part is string => part !== null)
-        .join(' · '),      facets: spellFacets(classLevel, entry.school),
+        .join(' · '),      facets: spellFacets(classLevel, entry.school, domainsFor(sourceClassId.replace(/^class:/, ''), entry)),
     });
   }
 

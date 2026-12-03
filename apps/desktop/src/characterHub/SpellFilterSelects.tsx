@@ -1,4 +1,4 @@
-import { spellFilterColumns } from './spellDialogModel';
+import { spellFilterColumns, type SpellFacets } from './spellDialogModel';
 
 /**
  * The add-spell windows' Level and School drop-downs (the Create screen's Spells dialog and the
@@ -6,7 +6,7 @@ import { spellFilterColumns } from './spellDialogModel';
  * filter values (feats, traits, equipment) render nothing.
  */
 export function SpellFilterSelects(props: {
-  rows: readonly { facets?: Readonly<Record<string, string>> }[];
+  rows: readonly { facets?: SpellFacets }[];
   chosen: Readonly<Record<string, string | null>>;
   onChange: (label: string, value: string | null) => void;
 }) {
