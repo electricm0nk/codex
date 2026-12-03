@@ -19,6 +19,6 @@
     "signed_off": true
   },
   "records_processed": null,
-  "records_processed_note": "null by design: no record file exists when this licence file is written (SD-38 E0.2); the per-kind counts live in MANIFEST.json (E1.0, verified at E1.V), which is the single source for the record count.",
+  "records_processed_note": "null by design: no record file exists when this licence file is written; the per-kind counts live in MANIFEST.json (E1.0, verified at E1.V), which is the single source for the record count.",
   "screening_method_note": "No Product Identity screening is applied: PI is an OGL concept and this book is not OGL. The pi-sweep stage scans src/rules_core/rules_catalog and data/rules_tables only and does not read data/cyberpunk-red/. Nothing here is legal clearance."
 }

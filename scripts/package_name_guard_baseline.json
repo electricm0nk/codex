@@ -1,17 +1,17 @@
 {
-  "total": 1255,
+  "total": 1046,
   "by_class": {
     "file_or_folder_name": 0,
     "test_or_function_name": 0,
     "other_identifier": 2,
-    "string_or_data": 1253,
+    "string_or_data": 1044,
     "package_path_read": 0
   },
   "by_top_folder": {
     ".github": 6,
     "apps": 152,
     "crates": 165,
-    "data": 301,
+    "data": 92,
     "schemas": 47,
     "scripts": 162,
     "src": 99,
@@ -26,7 +26,7 @@
       ".github": 6,
       "apps": 150,
       "crates": 165,
-      "data": 301,
+      "data": 92,
       "schemas": 47,
       "scripts": 162,
       "src": 99,
@@ -181,6 +181,6 @@
     "HTML: script code is read as data (string_or_data), not split into identifiers and strings",
     "txt/tsv/csv/lst/pcg: '#' opens a comment only at line start; a format with another comment mark is all data"
   ],
-  "head": "3aef46a08d64ae2fc345e7df809b628c0f53866e",
+  "head": "8e369f159c733518735d198afdce55e0cfe0fb18",
   "command": "python3 scripts/package_name_guard.py --json <out>"
 }
