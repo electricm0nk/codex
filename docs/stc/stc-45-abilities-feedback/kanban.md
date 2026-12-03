@@ -33,7 +33,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E0.2 | The busy mark in timing | sonnet | complete | E0.1 | main | no | — | A | `artifacts/epic_0/E0.2_cycle_receipt.md` |
 | E0.3 | The run script reads the board; closure list first; receipt scope | opus | todo | E0.2 | main | no | — | A | |
 | E0.4 | The six stale baseline values | sonnet | todo | E0.3 | main | all | gate | A | |
-| E0.5 | The book census | opus | todo | C0 | import | no | — | A | |
+| E0.5 | The book census | opus | complete | C0 | import | no | — | A | `artifacts/epic_0/E0.5_cycle_receipt.md` / `7c190587e6` |
 | E0.6 | The class spell list census | opus | todo | C0 | engine | no | — | A | |
 | E0.7 | The multiclass member census | opus | todo | E0.6 | engine | 1 | — | A | |
 | E0.8 | The `.pcg` line census | opus | todo | E0.5 | import | no | — | A | |
