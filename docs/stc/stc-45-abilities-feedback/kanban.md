@@ -36,7 +36,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E0.5 | The book census | opus | complete | C0 | import | no | — | A | `artifacts/epic_0/E0.5_cycle_receipt.md` / `7c190587e6` |
 | E0.6 | The class spell list census | opus | complete | C0 | engine | no | — | A | `artifacts/epic_0/E0.6_cycle_receipt.md` / `499deb4a8b` |
 | E0.7 | The multiclass member census | opus | todo | E0.6 | engine | 1 | — | A | |
-| E0.8 | The `.pcg` line census | opus | todo | E0.5 | import | no | — | A | |
+| E0.8 | The `.pcg` line census | opus | complete | E0.5 | import | no | — | A | `artifacts/epic_0/E0.8_cycle_receipt.md` / `99115cd8c5` |
 | E0.9 | The equipment name census | opus | todo | E0.8 | import | no | — | A | |
 | E0.10 | Re-run the class-feature census; the table of counted things | opus | todo | E0.7 | engine | 1 | — | A | |
 | E0.P | The run plan | opus | todo | E0.4, E0.9, E0.10 | main | no | — | A | |
