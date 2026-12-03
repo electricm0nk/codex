@@ -3078,6 +3078,7 @@ pub(super) fn ground_per_weapon_combat_totals(
                 weapon.key,
             ),
         });
+        explanations.extend(iterative_attack_rows(&slug, weapon.key, base_attack_bonus, attack_total));
 
         // Damage: the flat feat bonus only. Grounded even at zero, so a
         // weapon with no Specialization reads as an explicit "correctly
@@ -3136,6 +3137,29 @@ pub(super) fn ground_per_weapon_combat_totals(
             ),
         });
     }
+}
+
+/// The full attack's rows (CRB Chapter 8, "Full Attack"): one attack per step of the base attack
+/// bonus (+6/+1, +11/+6/+1, +16/+11/+6/+1), the first at the weapon's attack total and each next 5
+/// lower: `combat.weapon_iterative_attack.<slug>.<n>`. The rule printed, not a round played: haste,
+/// two-weapon fighting and natural attacks are not in these rows.
+pub fn iterative_attack_rows(slug: &str, weapon: &str, base_attack_bonus: i16, attack_total: i16) -> Vec<ComputationExplanation> {
+    let count = (1 + (base_attack_bonus - 1).max(0) / 5).min(4);
+    let steps: Vec<String> = (0..count).map(|step| format!("{:+}", base_attack_bonus - 5 * step)).collect();
+    (0..count)
+        .map(|step| ComputationExplanation {
+            id: format!("combat.weapon_iterative_attack.{slug}.{}", step + 1),
+            value: attack_total - 5 * step,
+            detail: format!(
+                "Attack {} of {count} of a full attack with the {weapon}: base attack bonus \
+                 {base_attack_bonus:+} gives {count} attack(s) at {}; this one is the weapon's \
+                 attack ({attack_total:+}) less {}.",
+                step + 1,
+                steps.join("/"),
+                5 * step
+            ),
+        })
+        .collect()
 }
 
 /// Return the list of unmet conditions for the exact deterministic combat

@@ -35,7 +35,7 @@ use crate::rules_core::pilot_compute::{
     apply_human_ability_bonus, character_is_proficient_with, choice_selection,
     combat_maneuver_bonus, combat_maneuver_defense, compute_pilot_base_chassis,
     equipped_weapon_stat_block, feat_derived_pillar_contributions, per_weapon_combat_rows, fighter_armor_training,
-    fighter_level_in_mix, flat_footed_armor_class, touch_armor_class,
+    fighter_level_in_mix, flat_footed_armor_class, iterative_attack_rows, touch_armor_class,
     attack_ability_modifier_for, has_supported_class_chassis, melee_attack_ability_modifier, normalize_weapon_identity, require_active_state,
     ArmorClassPart, ArmorClassParts, ComputationExplanation, FeatDerivedPillarContributions,
     weapon_focus_bonus_for, weapon_specialization_bonus_for, weapon_training_bonus_for,
@@ -852,6 +852,7 @@ pub fn corpus_weapon_attack_rows(
                 base.base_attack_bonus
             ),
         });
+        rows.extend(iterative_attack_rows(&normalize_weapon_identity(key), key, base.base_attack_bonus, value));
         let damage = weapon_specialization_bonus_for(input, weapon.as_ref().map_or(key, |weapon| weapon.key));
         rows.push(ComputationExplanation {
             id: weapon_feat_damage_row_id(key),
@@ -1224,5 +1225,69 @@ mod sheet_terms_tests {
         assert!(!input.chosen.selected_feats.iter().any(|feat| feat.contains("weapon_focus")), "the fixture holds no Weapon Focus");
         let unmet = compute_combat_baseline_from_corpus(&compute_pilot_base_chassis(&input), &input, &corpus()).err().unwrap_or_default();
         assert!(!unmet.iter().any(|reason| reason.contains("missing selected feat")), "{unmet:?}");
+    }
+}
+
+/// The full attack (CRB Chapter 8, "Full Attack"): one attack per step of the base attack bonus,
+/// each 5 lower, a row per attack beside the weapon's attack row, for a table weapon and a corpus
+/// weapon alike. The rule printed, not a round played: haste, two weapons and natural attacks are
+/// not in these rows.
+#[cfg(test)]
+mod iterative_attack_row_tests {
+    use super::*;
+    use crate::rules_core::character_input::load_character_input_fixture;
+    use crate::rules_core::corpus_loader::{load_equipment_corpus, BookCorpusRoot};
+    use std::path::Path;
+
+    /// A Human Fighter of `level` (base attack = level), Strength 19 (+4), holding `weapon`.
+    fn fighter(level: u8, weapon: &str) -> CharacterInput {
+        let mut input = load_character_input_fixture(&format!(
+            "case_id=case:test\nsource_package_id=core_rulebook\nrace_id=race:human\nclass_level=class:fighter:{level}\n\
+             ability=strength:19\nability=dexterity:13\nability=constitution:14\nability=intelligence:14\n\
+             ability=wisdom:12\nability=charisma:8\n",
+        ))
+        .character_input
+        .expect("the fixture loads");
+        input.chosen.equipment_selections = vec![EquipmentSelection {
+            item_id: weapon.to_owned(),
+            equipped_or_active: true,
+            active_state: ActiveState::EquippedActive,
+            applied_modifiers: Vec::new(),
+        }];
+        input
+    }
+
+    /// Every row of the weapon's full attack, and its attack row's value.
+    fn full_attack(level: u8, weapon: &str, slug: &str) -> (Vec<i16>, i16) {
+        let input = fighter(level, weapon);
+        let base = compute_pilot_base_chassis(&input);
+        assert_eq!(base.base_attack_bonus, i16::from(level), "a Fighter's base attack is its level");
+        let corpus = load_equipment_corpus(&[BookCorpusRoot { book_id: "core_rulebook", dir: Path::new("data/corpus/core_rulebook") }]);
+        let mut rows = per_weapon_combat_rows(&base, &input);
+        rows.extend(corpus_weapon_attack_rows(&base, &input, &corpus));
+        let attack = rows.iter().find(|row| row.id == format!("combat.weapon_attack_bonus.{slug}")).expect("the attack row").value;
+        let prefix = format!("combat.weapon_iterative_attack.{slug}.");
+        let attacks = (1..=rows.len())
+            .map_while(|n| rows.iter().find(|row| row.id == format!("{prefix}{n}")).map(|row| row.value))
+            .collect();
+        (attacks, attack)
+    }
+
+    #[test]
+    fn iterative_attacks_follow_the_base_attack_bonus_for_a_table_weapon() {
+        for (level, count) in [(1, 1), (5, 1), (6, 2), (11, 3), (16, 4), (20, 4)] {
+            let (attacks, attack) = full_attack(level, "Longsword (Base)", "longsword");
+            assert_eq!(attacks.len(), count, "base attack +{level}: {attacks:?}");
+            let expected: Vec<i16> = (0..count).map(|step| attack - 5 * step as i16).collect();
+            assert_eq!(attacks, expected, "base attack +{level}: the first is the attack row, each next 5 lower");
+        }
+    }
+
+    #[test]
+    fn iterative_attacks_follow_the_base_attack_bonus_for_a_corpus_weapon() {
+        let (attacks, attack) = full_attack(11, "Dagger (Adamantine)", "daggeradamantine");
+        assert_eq!(attacks, vec![attack, attack - 5, attack - 10], "three attacks, 5 apart");
+        let (attacks, attack) = full_attack(5, "Dagger (Adamantine)", "daggeradamantine");
+        assert_eq!(attacks, vec![attack], "base attack +5 reads one attack");
     }
 }
