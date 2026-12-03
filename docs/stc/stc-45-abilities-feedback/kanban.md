@@ -103,7 +103,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E6.9 | The deck and housing are saved | opus | todo | E6.8 | systems | 1 | — | C | |
 | E6.MC | Merge check for Epic 6 | fable | todo | E6.9 | systems | all | — | C | |
 | E8.1 | What the spell surfaces show today | opus | complete | C0 | spells | 1 | — | B | `artifacts/epic_8/E8.1_cycle_receipt.md` / `2464d2e0ad` |
-| E8.2 | The add-spell window filters | opus | todo | E8.1 | spells | 1 | — | B | `artifacts/epic_8/E8.2_cycle_receipt.md` / `7b63811fa5` (level + school done; domain filter needs a cargo slot, Rust write scope and the domain-scope ruling: see progress.md Open blockers) |
+| E8.2 | The add-spell window filters | opus | complete | E8.1 | spells | 1 | — | B | `artifacts/epic_8/E8.2_cycle_receipt.md` / `3e3cae5790` (level + school `7b63811fa5`; domain `3e3cae5790`) |
 | E8.3 | The Spells tab: a section per level, component codes | opus | todo | E8.2, E2.1, E3.6 | spells | 1 | sheet | B | |
 | E8.4 | Spellbook casters: two buttons, per-day numbers, a spell not yet castable | opus | todo | E8.3, E2.6 | spells | 1 | — | B | |
 | E8.5 | Item spells | opus | todo | E8.4 | spells | 1 | — | B | |

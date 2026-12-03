@@ -1,0 +1,20 @@
+[
+  {
+    "id": "sheet-add-spell-level-and-school-filters",
+    "status": "green",
+    "screenshot": "/home/ubuntu/workspace/repos/codex/.worktrees/stc45-spells/docs/stc/stc-45-abilities-feedback/artifacts/epic_8/E8.2/smoke/sheet-add-spell-level-and-school-filters.png",
+    "rendered_excerpt": "☰ Menu\n✕\nSmoke Test PC — Wizard 1\nCHARACTER DETAILS\n«\n\nLevel\n1\n+\nCaster Level\n1\nRACE\nElf\nCLASS\nWizard 1\nCHARACTER DETAILS\n\nALIGNMENT\n\nDEITY\n\nSEX\n\nAGE\n\nHEIGHT\n\nWEIGHT\n\nHAIR\n\nEYES\n\nVISION\nLow-light vision\nSIZE\nMedium\nVision and Size are calculated from race and aren't editable — a race this build has no profile for reads \"Unknown\" rather than a guessed value. The other fields save automatically when",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e8-2-EGCA1S/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [
+        "7a5472c2-d618-40ee-9ec4-cc2b9eb29648"
+      ],
+      "deleted": [
+        "7a5472c2-d618-40ee-9ec4-cc2b9eb29648"
+      ],
+      "leftover": [],
+      "errors": {}
+    }
+  }
+]

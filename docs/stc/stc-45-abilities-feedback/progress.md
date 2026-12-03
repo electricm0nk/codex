@@ -198,6 +198,7 @@ Each is a cheap check of the pre-change tree, not the card's full acceptance com
 | E0.7 | 2026-12-03 | complete | `f65f252dba` | `artifacts/epic_0/E0.7_cycle_receipt.md` |
 | E0.10 | 2026-12-03 | complete | `01d3387bd2` | `artifacts/epic_0/E0.10_cycle_receipt.md` |
 | E5.3 (r2) | 2026-12-03 | complete | `1d3b5d0cdb` | `artifacts/epic_5/E5.3_cycle_receipt.md` |
+| E8.2 (attempt 3, r2) | 2026-12-03 | complete | `3e3cae5790` | `artifacts/epic_8/E8.2_cycle_receipt.md` |
 
 **Cleared by the lead, 2026-12-03 (both cards dispatched again in run r2):**
 
