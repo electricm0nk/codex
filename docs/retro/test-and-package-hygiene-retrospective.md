@@ -177,3 +177,30 @@ Each is a mechanism, or says it is not one.
   is not counted.
 - The retro tally is what agents logged. An event nobody wrote is not in it.
 - The final-acceptance gate (E5.1) is recorded in `$PKG/artifacts/epic_5/E5.1_cycle_receipt.md`, not repeated here.
+
+## 8. Operator conversation (2026-12-03)
+
+The operator is satisfied with the speed result. Two findings from the operator's side, and the lead's own.
+
+1. **Too much measurement for the tool trials (operator).** The package went in because the tests took too long.
+   The lead proposed tool changes (sccache, mold) and then timed every test before and after each one. A trial
+   against a sample would have answered "does this tool help" at a fraction of the cost. The operator stopped the
+   full timing runs for E1.1 – E1.3 on 2026-12-01 (`$PKG/decisions.md §19`). Lead's note: the one full baseline
+   (E0.1) found the real cause; the repeated full runs per tool card did not add a decision.
+   **Change:** one full baseline at the start and one full run at the end. Between them, a tool trial is timed on
+   a sample (one crate or one test program), and a full run is made only if the sample cannot decide.
+2. **Watchers that time out or watch the wrong thing (operator; seen in other sessions in the last two weeks
+   too).** The lead starts a wait on a background job; the wait ends early on a time limit or matches the wrong
+   process, file or run; the lead then waits with nothing to wake it until the operator asks. **Change (a
+   mechanism, not built here):** one wait helper that (a) refuses to start unless the watched thing exists (a
+   pid, a run id, a file that is growing), (b) always has a time limit, and (c) at the limit prints the state and
+   returns, so the lead is woken and must look. Until it exists, the lead checks the watched thing once right
+   after the start and never ends a turn on a wait that has no limit.
+3. **Unclear words to the operator (lead).** "Tester", "parser", and "297 programs, 8,711 tests" each cost the
+   operator a question. A term is explained the first time it is used.
+4. **A wrong account before the code was read (lead).** The lead said the app reads `docs/release/`; the code
+   showed the path is only a label. Read the code, then explain.
+5. **Lead defaults D-15 to D-24** were applied without a stop and reported after. The operator did not object in
+   this conversation; no ruling was made on whether that is the standing way.
+6. **macOS and Windows builds on `develop`:** considered and declined by the operator (about 30 minutes per
+   build is acceptable; the testers use the beta or stable channel). No change.
