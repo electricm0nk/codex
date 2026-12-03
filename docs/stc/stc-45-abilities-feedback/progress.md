@@ -192,7 +192,7 @@ Each is a cheap check of the pre-change tree, not the card's full acceptance com
 | E8.2 | 2026-12-03 | partial | `7b63811fa5` | `artifacts/epic_8/E8.2_cycle_receipt.md` |
 | E8.2 (attempt 2) | 2026-12-03 | blocked-escalated | `7b63811fa5` | `artifacts/epic_8/E8.2_cycle_receipt.md` |
 | E0.7 | 2026-12-03 | complete | `f65f252dba` | `artifacts/epic_0/E0.7_cycle_receipt.md` |
-| E0.10 | 2026-12-03 | complete | `421b4888c2` | `artifacts/epic_0/E0.10_cycle_receipt.md` |
+| E0.10 | 2026-12-03 | complete | `01d3387bd2` | `artifacts/epic_0/E0.10_cycle_receipt.md` |
 
 **Cleared by the lead, 2026-12-03 (both cards dispatched again in run r2):**
 
