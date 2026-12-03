@@ -5821,7 +5821,7 @@ pub(crate) fn sell_copy_pieces_at_root(root: &Path, copy: &CopyKey, saved_at: &s
     let sold_bonus = copy_bonus(&held[index], &offers);
     let cost_gp = copy_price_gp(&held[index].item_id, sold_bonus, &offers);
 
-    let taken = take_pieces_at_root(root, copy, deal.quantity, deal.quantity.is_none(), true, saved_at)?;
+    let taken = take_pieces_at_root(root, copy, deal.quantity, deal.quantity.is_none(), true, false, saved_at)?;
     if let CreateCharacterResponse::Saved { .. } = &taken.response {
         let listed = codex::rules_core::encumbrance::copy_listed_copper(cost_gp, taken.cost_override_copper, taken.pieces, taken.bundle_pieces).unwrap_or(0);
         let refund = match (mode, deal.negotiated_copper) {
@@ -5868,9 +5868,10 @@ fn split_stack(stack: &[&HeldEquipmentCopyDto], wanted: u32) -> (Vec<CopyKey>, O
 /// Takes `quantity` pieces (absent: all) of the stack `copy` is in, from `copy` on (`line_only`:
 /// `copy`'s own line alone), for no money: whole lines leave the saved input and every set (what
 /// they held becomes Carried; `left_behind_stay`: Not Carried in a set where the line was itself left
-/// behind, `decisions.md §12`), and a line taken in part keeps the rest. An unknown copy, a created
-/// item, or more pieces than the stack holds is an error.
-fn take_pieces_at_root(root: &Path, copy: &CopyKey, quantity: Option<u32>, line_only: bool, left_behind_stay: bool, saved_at: &str) -> Result<TakenPieces, String> {
+/// behind, `decisions.md §12`; `with_contents`: every stock copy inside a whole line, at any depth, is
+/// taken too), and a line taken in part keeps the rest. An unknown copy, a created item, or more
+/// pieces than the stack holds is an error.
+fn take_pieces_at_root(root: &Path, copy: &CopyKey, quantity: Option<u32>, line_only: bool, left_behind_stay: bool, with_contents: bool, saved_at: &str) -> Result<TakenPieces, String> {
     let envelope = SavedCharacterStore::load(root).map_err(|err| err.message)?;
     let input = &envelope.character_input;
     let (rows, mut sets) = synced_rows_and_sets(root, input)?;
@@ -5886,6 +5887,17 @@ fn take_pieces_at_root(root: &Path, copy: &CopyKey, quantity: Option<u32>, line_
         return Err(format!("cannot remove {wanted} of {}: the stack holds {total}", source.name));
     }
     let (mut whole, split) = split_stack(&stack, wanted);
+    if with_contents {
+        let active = sets.active_set();
+        let inside: Vec<CopyKey> = rows
+            .iter()
+            .filter(|row| !row.item_id.starts_with(CUSTOM_ITEM_PREFIX))
+            .flat_map(|row| row.copies.iter())
+            .filter(|held| whole.iter().any(|holder| is_inside(active, held, holder)))
+            .cloned()
+            .collect();
+        whole.extend(inside);
+    }
     let keys = selection_copy_keys(&input.chosen.equipment_selections);
     let gone: Vec<bool> = keys.iter().map(|key| whole.contains(key)).collect();
     let response = crate::pf1_adapter::mutate_saved_character_at_root(root, saved_at, move |character_input| {
@@ -5920,9 +5932,18 @@ fn take_pieces_at_root(root: &Path, copy: &CopyKey, quantity: Option<u32>, line_
 }
 
 /// Discards `quantity` pieces (absent: the whole stack) of the stack `copy` is in, for no money
-/// (`decisions.md §27`); see [`take_pieces_at_root`].
-pub(crate) fn discard_equipment_copy_at_root(root: &Path, copy: &CopyKey, quantity: Option<u32>, saved_at: &str) -> Result<CreateCharacterResponse, String> {
-    take_pieces_at_root(root, copy, quantity, false, false, saved_at).map(|taken| taken.response)
+/// (`decisions.md §27`); see [`take_pieces_at_root`]. A container that holds something needs
+/// `empty_first`, the answer to "Empty first?" (STC-45 `decisions.md §6`): `true` moves its contents
+/// to Carried, `false` discards them with it; absent, it is refused and nothing changes (Cancel, D-13).
+pub(crate) fn discard_equipment_copy_at_root(root: &Path, copy: &CopyKey, quantity: Option<u32>, empty_first: Option<bool>, saved_at: &str) -> Result<CreateCharacterResponse, String> {
+    if empty_first.is_none() {
+        let envelope = SavedCharacterStore::load(root).map_err(|err| err.message)?;
+        let (rows, _) = synced_rows_and_sets(root, &envelope.character_input)?;
+        if holds_anything(&rows, copy) {
+            return Ok(refusal("equipment.discard_asks_empty_first", format!("'{}' holds something: answer \"Empty first?\" before it is discarded", copy.map_key())));
+        }
+    }
+    take_pieces_at_root(root, copy, quantity, false, false, empty_first == Some(false), saved_at).map(|taken| taken.response)
 }
 
 /// Names one copy (`decisions.md §24` (b)): kept in the sets file's copies map, shown wherever the
@@ -7252,6 +7273,9 @@ pub struct DiscardEquipmentCopyRequest {
     /// Pieces to discard; absent discards the whole stack `copy` is in.
     #[serde(default)]
     pub quantity: Option<u32>,
+    /// The answer to "Empty first?" for a container that holds something; see [`discard_equipment_copy_at_root`].
+    #[serde(default)]
+    pub empty_first: Option<bool>,
     pub saved_at: String,
 }
 
@@ -7260,7 +7284,7 @@ pub struct DiscardEquipmentCopyRequest {
 #[tauri::command]
 pub fn discard_equipment_copy(app: tauri::AppHandle, request: DiscardEquipmentCopyRequest) -> Result<CreateCharacterResponse, String> {
     let root = resolve_character_root(&app, &request.character_id)?;
-    discard_equipment_copy_at_root(&root, &request.copy, request.quantity, &request.saved_at)
+    discard_equipment_copy_at_root(&root, &request.copy, request.quantity, request.empty_first, &request.saved_at)
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -23359,6 +23383,95 @@ mod tests {
         std::fs::remove_dir_all(&root).ok();
     }
 
+    // ----- Drop and Discard of a filled container (STC-45 `decisions.md §6`, D-13) -----
+
+    /// Backpack ⊃ {Sack ⊃ Bedroll, Rope}, and a loose Dagger: the root every Drop/Discard test reads.
+    fn filled_backpack_root(label: &str) -> (PathBuf, CopyKey, CopyKey) {
+        let root = sets_root(
+            label,
+            &[
+                ("Backpack", ActiveState::SelectedInactive),
+                ("Sack", ActiveState::SelectedInactive),
+                ("Bedroll", ActiveState::SelectedInactive),
+                ("Rope (50 ft.)", ActiveState::SelectedInactive),
+                ("item:dagger", ActiveState::SelectedInactive),
+            ],
+        );
+        let (pack, sack) = (sets_key("Backpack", 0), sets_key("Sack", 0));
+        move_saved(&root, &sack, Location::Inside { container: pack.clone() }, None);
+        move_saved(&root, &sets_key("Rope (50 ft.)", 0), Location::Inside { container: pack.clone() }, None);
+        move_saved(&root, &sets_key("Bedroll", 0), Location::Inside { container: sack.clone() }, None);
+        (root, pack, sack)
+    }
+
+    /// The held item ids among the five [`filled_backpack_root`] adds, sorted (the seed holds more).
+    fn held_item_ids(root: &Path) -> Vec<String> {
+        const FIVE: [&str; 5] = ["Backpack", "Sack", "Bedroll", "Rope (50 ft.)", "item:dagger"];
+        let mut ids: Vec<String> = held_selections(root).into_iter().map(|s| s.item_id).filter(|id| FIVE.contains(&id.as_str())).collect();
+        ids.sort();
+        ids
+    }
+
+    /// Drop (a move to Not Carried) keeps a container's contents inside it, nested ones too.
+    #[test]
+    fn drop_container_keeps_its_contents_inside() {
+        let (root, pack, sack) = filled_backpack_root("drop-container-keeps-contents");
+        move_saved(&root, &pack, Location::NotCarried, None);
+        assert_eq!(active_location(&root, &pack), Location::NotCarried);
+        assert_eq!(active_location(&root, &sack), Location::Inside { container: pack.clone() });
+        assert_eq!(active_location(&root, &sets_key("Rope (50 ft.)", 0)), Location::Inside { container: pack });
+        assert_eq!(active_location(&root, &sets_key("Bedroll", 0)), Location::Inside { container: sack });
+        assert_eq!(held_item_ids(&root).len(), 5, "nothing leaves the character");
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// Cancel: a Discard of a filled container with no answer to "Empty first?" is refused and
+    /// changes nothing.
+    #[test]
+    fn discard_filled_container_without_an_answer_changes_nothing() {
+        let (root, pack, sack) = filled_backpack_root("discard-container-cancel");
+        let before = held_item_ids(&root);
+        match discard_equipment_copy_at_root(&root, &pack, None, None, MOVED_AT).unwrap() {
+            CreateCharacterResponse::Blocked { diagnostics } => assert_eq!(diagnostics[0].id, "equipment.discard_asks_empty_first"),
+            other => panic!("expected the question: {other:?}"),
+        }
+        assert_eq!(held_item_ids(&root), before);
+        assert_eq!(active_location(&root, &sack), Location::Inside { container: pack.clone() });
+        assert_eq!(active_location(&root, &sets_key("Bedroll", 0)), Location::Inside { container: sack });
+        // An empty container asks nothing.
+        saved_ok(discard_equipment_copy_at_root(&root, &sets_key("Bedroll", 0), None, None, MOVED_AT));
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// Yes: the contents come out to Carried (a nested Sack keeps its Bedroll), then the Backpack goes.
+    #[test]
+    fn discard_filled_container_empty_first_yes_keeps_the_contents() {
+        let (root, pack, sack) = filled_backpack_root("discard-container-yes");
+        saved_ok(discard_equipment_copy_at_root(&root, &pack, None, Some(true), MOVED_AT));
+        assert_eq!(held_item_ids(&root), ["Bedroll", "Rope (50 ft.)", "Sack", "item:dagger"]);
+        assert_eq!(active_location(&root, &sack), Location::Carried);
+        assert_eq!(active_location(&root, &sets_key("Rope (50 ft.)", 0)), Location::Carried);
+        assert_eq!(active_location(&root, &sets_key("Bedroll", 0)), Location::Inside { container: sack });
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// No: the Backpack and everything in it, at any depth, are discarded; the loose Dagger stays,
+    /// and no set entry or copy fact names a discarded copy.
+    #[test]
+    fn discard_filled_container_empty_first_no_discards_the_contents() {
+        let (root, pack, _) = filled_backpack_root("discard-container-no");
+        let before = worn_vs_carried_weight(&root);
+        saved_ok(discard_equipment_copy_at_root(&root, &pack, None, Some(false), MOVED_AT));
+        assert_eq!(held_item_ids(&root), ["item:dagger"]);
+        let sets = equipment_sets::load(&root).unwrap().unwrap();
+        let named = |id: &str| ["Backpack", "Sack", "Bedroll", "Rope (50 ft.)"].contains(&id);
+        assert!(sets.sets.iter().all(|set| set.locations.iter().all(|entry| !named(&entry.copy.item_id))), "{sets:?}");
+        assert!(sets.copies.keys().all(|key| !["Backpack|", "Sack|", "Bedroll|", "Rope (50 ft.)|"].iter().any(|item| key.starts_with(item))), "{:?}", sets.copies);
+        let gone = ["Backpack", "Sack", "Bedroll", "Rope (50 ft.)"].map(fixture_weight).iter().sum::<f64>();
+        assert!((worn_vs_carried_weight(&root) - (before - gone)).abs() < 1e-9, "the load loses all four");
+        std::fs::remove_dir_all(&root).ok();
+    }
+
     /// Aldric wears his Chain Shirt: Chainmail moved to the Armor slot is refused with the slot
     /// diagnostic, and nothing is saved.
     #[test]
@@ -23802,17 +23915,17 @@ mod tests {
         create_equipment_set_at_root(&root, "Camp", true).unwrap();
         let before = copper(&root);
 
-        let response = discard_equipment_copy_at_root(&root, &arrows, Some(20), MOVED_AT).unwrap();
+        let response = discard_equipment_copy_at_root(&root, &arrows, Some(20), None, MOVED_AT).unwrap();
         assert!(matches!(response, CreateCharacterResponse::Saved { .. }), "{response:?}");
         assert_eq!(stacks_of(&root, FLIGHT_ARROWS)[0].quantity, 40);
-        discard_equipment_copy_at_root(&root, &arrows, None, MOVED_AT).unwrap();
+        discard_equipment_copy_at_root(&root, &arrows, None, None, MOVED_AT).unwrap();
         assert_eq!(copper(&root), before, "a discard refunds nothing");
         assert!(stacks_of(&root, FLIGHT_ARROWS).is_empty());
         assert!(held_selections(&root).iter().all(|s| s.item_id != FLIGHT_ARROWS), "the line is gone");
         let sets = equipment_sets::load(&root).unwrap().unwrap();
         assert!(sets.sets.iter().all(|set| set.locations.iter().all(|entry| entry.copy.item_id != FLIGHT_ARROWS)), "{sets:?}");
         assert!(!sets.copies.contains_key(&arrows.map_key()));
-        assert!(discard_equipment_copy_at_root(&root, &arrows, None, MOVED_AT).is_err(), "nothing left to discard");
+        assert!(discard_equipment_copy_at_root(&root, &arrows, None, None, MOVED_AT).is_err(), "nothing left to discard");
         std::fs::remove_dir_all(&root).ok();
     }
 

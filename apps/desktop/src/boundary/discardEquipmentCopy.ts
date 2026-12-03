@@ -16,6 +16,8 @@ export interface DiscardEquipmentCopyRequest {
   copy: CopyKeyDto;
   /** Pieces to discard; omit for the whole stack. */
   quantity?: number;
+  /** The answer to "Empty first?" for a container that holds something: true moves its contents to Carried, false discards them with it. Omitted, a filled container is refused. */
+  emptyFirst?: boolean;
   savedAt: string;
 }
 
