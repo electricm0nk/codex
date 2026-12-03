@@ -57,7 +57,7 @@ work. **Cargo:** `no`, `1` (one slot), or `all` (all three slots: a timing run o
 | E3.MC | Epic 3 merge check | opus | complete | E3.6, C1, C2 | tests | all | — | A | `artifacts/epic_3/E3.MC_cycle_receipt.md` (root 8711 passed / 0 failed / 166 ignored; desktop 1522 / 0 / 271; frontend 230/230; `verify.sh --quick` PASS 38; 0 `test result: FAILED`; root build + run 947.7 s, desktop 925.4 s) |
 | E4.1 | Guard becomes a ratchet | opus | complete | E3.MC, E1.MC | guard | no | gate | B | `artifacts/epic_4/E4.1_cycle_receipt.md` / `a54dfe297b` (floor 258 / 16 / 226 / 2748 / 165 = 3413 in `scripts/package_name_guard_baseline.json`; verify stage `package-name-guard` + PR check step) |
 | E4.2 | Code and tests stop reading package files | opus | complete | E4.1 | guard | 1 | — | B | `artifacts/epic_4/E4.2_cycle_receipt.md` / `f12a9863a4` (path reads 165 → 83 → 0; floor 258 / 3 / 205 / 2714 / 0; legacy notes label listed, retire in 0.46) |
-| E4.3 | Rename what the guard finds | opus | blocked-escalated | E4.2 | guard | 1 | — | B | `artifacts/epic_4/E4.3_cycle_receipt.md` (wave 1: 3180 → 1904; floor 3 / 0 / 9 / 1892 / 0; R3–R8 in progress.md § Open blockers) |
+| E4.3 | Rename what the guard finds | opus | todo | E4.2 | guard | 1 | — | B | `artifacts/epic_4/E4.3_cycle_receipt.md` (wave 1: 3180 → 1904; floor 3 / 0 / 9 / 1892 / 0; R3–R8 in progress.md § Open blockers) |
 | E4.4 | Move the 34 folders; docs link check | opus | todo | E4.3 | guard | no | gate | B | |
 | E4.5 | Fix the rule source | sonnet | todo | E4.4 | guard | no | — | B | |
 | E4.MC | Epic 4 merge check | opus | todo | E4.5 | guard | all | — | B | |

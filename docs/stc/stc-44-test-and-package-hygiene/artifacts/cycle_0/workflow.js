@@ -462,7 +462,7 @@ const CARDS = [
   "id": "E4.2",
   "title": "Code and tests stop reading package files",
   "tier": "opus",
-  "status": "todo",
+  "status": "complete",
   "deps": [
    "E4.1"
   ],
@@ -470,7 +470,7 @@ const CARDS = [
   "cargo": "1",
   "gate": false,
   "phase": "E4 — code does not name packages",
-  "row": "| E4.2 | Code and tests stop reading package files | opus | todo | E4.1 | guard | 1 | — | B | `artifacts/epic_4/E4.2_cycle_receipt.md` / this commit (path reads 165 → 83, floor 258 / 16 / 226 / 2744 / 83; the 83 wait on rulings R1 and R2 in `progress.md` Open blockers) |",
+  "row": "| E4.2 | Code and tests stop reading package files | opus | complete | E4.1 | guard | 1 | — | B | `artifacts/epic_4/E4.2_cycle_receipt.md` / `f12a9863a4` (path reads 165 → 83 → 0; floor 258 / 3 / 205 / 2714 / 0; legacy notes label listed, retire in 0.46) |",
   "section": "### E4.2 — code and tests stop reading package files (opus)\nEvery hit of class \"package-path read\" (for example the test in `src/rules_core/ability_budget.rs` that reads\nSD-43's `kanban.md`): the fact comes from a non-package source, or the check goes. The release-notes pointer is\nthe one exception (`decisions.md §8`).\n**Acceptance:** the guard's \"package-path read\" class prints 0 outside the pointer; each removed check is listed\nwith why it had no job.\n\n**Rulings for the 83 that were left (`decisions.md §20`, operator 2026-12-02) — apply them, do not escalate them\nagain:** R1: archive the closed packages' checkers and their tests (`§16` form, INVENTORY rows; remove their verify\nstages), and give the two version-bump checklist tests one checklist document outside the packages. R2: the schema\nmakes `release_notes_path` optional with no pattern; parser, types, fixtures and tests follow (test first); no tool\nor workflow reads a package path for the notes or the channel manifest, only the pointer; the release tool still\nwrites the old-form label as one fixed legacy string (0.44 and 0.45), which the guard lists by name with \"retire in\n0.46\". Prove with a test that an update file WITH the old-form label and one WITHOUT the label both parse in the new\napp, and that the update file the tool writes still passes the OLD schema (`git show origin/develop:schemas/update/update-manifest.schema.json`)."
  },
  {
@@ -485,8 +485,8 @@ const CARDS = [
   "cargo": "1",
   "gate": false,
   "phase": "E4 — code does not name packages",
-  "row": "| E4.3 | Rename what the guard finds | opus | todo | E4.2 | guard | 1 | — | B | |",
-  "section": "### E4.3 — rename what the guard finds (opus; script)\nIdentifiers, string literals, fixtures, data, script and workflow names by function, by script from a reviewed\nmap (`artifacts/epic_4/identifier-map.tsv`). Comments are not edited. Saved-file formats and wire names that\nusers' files already hold are **not** renamed: any such hit is listed and returned as `blocked-escalated` for a\nruling.\n**Acceptance:** the guard prints 0 for every class except any listed for a ruling; both suites green."
+  "row": "| E4.3 | Rename what the guard finds | opus | todo | E4.2 | guard | 1 | — | B | `artifacts/epic_4/E4.3_cycle_receipt.md` (wave 1: 3180 → 1904; floor 3 / 0 / 9 / 1892 / 0; R3–R8 in progress.md § Open blockers) |",
+  "section": "### E4.3 — rename what the guard finds (opus; script)\nIdentifiers, string literals, fixtures, data, script and workflow names by function, by script from a reviewed\nmap (`artifacts/epic_4/identifier-map.tsv`). Comments are not edited. Saved-file formats and wire names that\nusers' files already hold are **not** renamed: any such hit is listed and returned as `blocked-escalated` for a\nruling.\n**Acceptance:** the guard prints 0 for every class except any listed for a ruling; both suites green.\n\n**Wave 2 (`decisions.md §21`, lead defaults D-15 to D-20) — apply them, do not escalate them again.** Work from\n`artifacts/epic_4/E4.3/remainder.tsv`, one sub-cause at a time, each by script from a committed map, with the guard\nfloor lowered in the same commit. Order: guard lexer fix, D-18, D-16, D-20, D-17, D-19, then D-15 (largest). After\neach sub-cause run the targeted suites; at the end both suites, frontend, `verify.sh --quick`. If the turn must end\nbefore all are done, return `partial` with the remainder by sub-cause; the lead re-dispatches."
  },
  {
   "id": "E4.4",

@@ -281,6 +281,12 @@ users' files already hold are **not** renamed: any such hit is listed and return
 ruling.
 **Acceptance:** the guard prints 0 for every class except any listed for a ruling; both suites green.
 
+**Wave 2 (`decisions.md §21`, lead defaults D-15 to D-20) — apply them, do not escalate them again.** Work from
+`artifacts/epic_4/E4.3/remainder.tsv`, one sub-cause at a time, each by script from a committed map, with the guard
+floor lowered in the same commit. Order: guard lexer fix, D-18, D-16, D-20, D-17, D-19, then D-15 (largest). After
+each sub-cause run the targeted suites; at the end both suites, frontend, `verify.sh --quick`. If the turn must end
+before all are done, return `partial` with the remainder by sub-cause; the lead re-dispatches.
+
 ### E4.4 — move the 34 folders and check every link (opus; script)
 `git mv docs/release/SD-NN-<slug> docs/stc/stc-NN-<slug>` from `artifacts/epic_4/folder-map.tsv`; fix every link
 and path in docs, `AGENTS.md`, skills, `tools/release/`, `.github/workflows/` and this package. Move the pointer

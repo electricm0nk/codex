@@ -263,3 +263,31 @@ So:
    first.
 4. The channel-index input `docs/release/SD-16/tranche-2.5/manifest.yaml` (R2 b): the release tools read its path
    from the pointer file, not from a path in code (lead default D-14; the operator may overrule).
+
+## §21 — E4.3 remainder: lead defaults D-15 to D-20 (LEAD, 2026-12-02; the operator may overrule each)
+
+The operator's standing rules decide these: code, tests, names and data do not name a package; comments and docs
+may (`intake.md` item 4); a wire value that installed apps check is kept through 0.45 and retired in 0.46 (`§20`).
+Counts: `awk -F'\t' '{c[$NF]++} END{for(k in c) print c[k], k}' artifacts/epic_4/E4.3/remainder.tsv`.
+
+- **D-15 (R8, 1707: prose in code strings 899, `data/` notes 301, fixture `provenance=` 261, ui-smoke 231, other
+  fixture data 15).** Drop the package token and the card id from the sentence; keep the rest of the sentence. Drop
+  a provenance value that only points at a package document; keep one that names a book, a source file or an oracle
+  path. `data/` is edited in place by script, never regenerated (regeneration destroys the post-hoc licence fields).
+  A user-visible message keeps its meaning. By script from a committed map; no hand edits above 20 files.
+- **D-16 (R3, 45: `tranche_id` const `STC-CODEX-SD-16`).** Same as `§20` R2: in 0.44 the schemas drop the `const`
+  (any string), parser and tests follow; the writer keeps the legacy value through 0.45; the guard lists it by name,
+  "retire in 0.46"; a test proves the written files still pass the schemas of `origin/develop`. Joins `DEF-5`.
+- **D-17 (R5, 47: generated rule schemas).** The Rust `///` doc comments that the schema generator copies ARE
+  edited (these comments become data); regenerate the schemas by their generator. No guard exception.
+- **D-18 (R7, 27: detector tests).** The guard skips a named list of files whose test inputs are package names by
+  design (the guard's own selftests and the like); the list is in the guard, each row with its reason; the selftest
+  proves a file outside the list is still counted.
+- **D-19 (R6, 43 + 3 file names).** Ruleset JSON files for closed tranche branches move to
+  `docs/governance/branch-rulesets-archive/` (records; nothing on GitHub changes; `test`, `main`, `develop` and
+  `update-index` rulesets stay). `tranche-3-ci.yml` is renamed by function and its triggers for closed branches are
+  removed; job names do not change (required checks are named by job). Every reference to the old file name is fixed.
+- **D-20 (R4, 29: `codex-tranche-2-5` evidence id; GitHub labels `tranche-2.5`, `sd-16-e8`).** Named legacy wire
+  values, as D-16: installed apps and published evidence carry them. Nothing on GitHub is renamed in this package.
+  The guard lists them, "retire in 0.46". Joins `DEF-5`.
+- **Guard (6).** The lexer stops counting JSDoc and JSX comment lines as identifiers (test first).
