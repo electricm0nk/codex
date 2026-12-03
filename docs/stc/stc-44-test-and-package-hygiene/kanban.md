@@ -58,12 +58,13 @@ work. **Cargo:** `no`, `1` (one slot), or `all` (all three slots: a timing run o
 | E4.1 | Guard becomes a ratchet | opus | complete | E3.MC, E1.MC | guard | no | gate | B | `artifacts/epic_4/E4.1_cycle_receipt.md` / `a54dfe297b` (floor 258 / 16 / 226 / 2748 / 165 = 3413 in `scripts/package_name_guard_baseline.json`; verify stage `package-name-guard` + PR check step) |
 | E4.2 | Code and tests stop reading package files | opus | complete | E4.1 | guard | 1 | — | B | `artifacts/epic_4/E4.2_cycle_receipt.md` / `f12a9863a4` (path reads 165 → 83 → 0; floor 258 / 3 / 205 / 2714 / 0; legacy notes label listed, retire in 0.46) |
 | E4.3 | Rename what the guard finds | opus | complete | E4.2 | guard | 1 | — | B | `artifacts/epic_4/E4.3_cycle_receipt.md` (wave 1: 3180 → 1904; r8 wave 2: 1904 → 675; r9 wave 3: 675 → 0, floor 0 / 0 / 0 / 0 / 0; root 8711, desktop 1522, frontend 230/230, verify --quick 37 passed) |
-| E4.4 | Move the 34 folders; docs link check | opus | todo | E4.3 | guard | no | gate | B | |
+| E4.4 | Move the 34 folders; docs link check | opus | complete | E4.3 | guard | no | gate | B | `artifacts/epic_4/E4.4_cycle_receipt.md` / `3ba267ca5b` (folders 34 → 0; pointer at `docs/stc/current-release.json`; doc links 15 → 0, `scripts/check_doc_links.py` in verify; package audit 3000 → 0; verify --quick 39 passed; discovered E4.4a) |
+| E4.4a | Code comments name the moved folders (discovered by E4.4) | sonnet | todo | E4.4 | guard | all | — | B | |
 | E4.5 | Fix the rule source | sonnet | todo | E4.4 | guard | no | — | B | |
-| E4.MC | Epic 4 merge check | opus | todo | E4.5 | guard | all | — | B | |
+| E4.MC | Epic 4 merge check | opus | todo | E4.5, E4.4a | guard | all | — | B | |
 | E5.1 | Final acceptance, retrospective, sweep | opus | todo | E4.MC | main | all | — | B | |
 | E5.2 | Release notes, pointer, architecture docs | opus | todo | E5.1 | main | no | — | B | |
 | E5.3 | Graphify, PR, merge, watch the publish | sonnet | todo | E5.2 | main | no | — | B | |
 
-Counts: `awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'` → 37 (35 at authoring; E1.9 and E1.10 discovered by E0.4).
+Counts: `awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'` → 38 (35 at authoring; E1.9 and E1.10 discovered by E0.4; E4.4a by E4.4).
 Not complete: `awk -F'|' '$2 ~ /^ (C|E)[0-9]/ && $5 !~ /^ complete *$/' kanban.md | awk 'END{print NR}'`.

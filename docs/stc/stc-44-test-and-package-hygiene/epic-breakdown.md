@@ -13,7 +13,7 @@ status: planning — 37 cards (35 at authoring; E1.9 and E1.10 discovered by E0.
 
 ## §0 Parallel / serial map (read this first)
 
-37 cards (`awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'`; 35 at authoring, E1.9 and E1.10 discovered by E0.4). `kanban.md` carries the same
+38 cards (`awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'`; 35 at authoring, E1.9 and E1.10 discovered by E0.4, E4.4a by E4.4). `kanban.md` carries the same
 values per row and is what the script reads.
 
 | Epic | Cards | Parallel? | Tier | Notes |
@@ -23,7 +23,7 @@ values per row and is what the script reads.
 | **E1 — faster test and release process** | E1.1 – E1.10, E1.MC | Lane `speed` serial: E1.9 → E1.10 (after E3.1), then after E3.MC (`decisions.md §15`): E1.1 → E1.2 → E1.3 → E1.4 → E1.5 → E1.MC. Lane `ci` beside it: E1.6 → E1.7 → E1.8 | opus, except E1.8 sonnet; MC opus | yes-after-E0.G. Every `speed` card measures with E0.1's instrument and holds all three cargo slots while it measures. `scripts/verify.sh` and `.github/workflows/pr-tests.yml` each have one writer at a time (token `gate`) |
 | **E2 — operator samples** | E2.1 | yes-after-C0, beside E0/E1 (lane `tests`) | opus | cargo: yes, 1 slot; never during a timing run (the semaphore enforces it) |
 | **E3 — evaluate, prune, rename, inventory** | E3.1, E3.2, E3.G, E3.3, E3.4, E3.5, E3.6, E3.MC | **no** — serial, lane `tests`. Inside E3.1 the script fans out read-only shards | opus, except E3.5 sonnet; G operator | yes-after-E1.MC and E2.1. **E3.G is an operator wait.** From E3.3 on, no other lane writes: E3.3 and E3.4 touch test files across the whole repo |
-| **E4 — code does not name packages** | E4.1 – E4.5, E4.MC | **no** — serial, lane `guard` | opus, except E4.5 sonnet | **Run B.** yes-after-E3.MC. E4.3 and E4.4 touch files across the whole repo: single writer |
+| **E4 — code does not name packages** | E4.1 – E4.5, E4.4a, E4.MC | **no** — serial, lane `guard` | opus, except E4.4a and E4.5 sonnet | **Run B.** yes-after-E3.MC. E4.3 and E4.4 touch files across the whole repo: single writer |
 | **E5 — closure** | E5.1, E5.2, E5.3 | no (lane `main`) | opus; opus; sonnet | yes-after-E4.MC. The order is binding (`workflow-instruction.md §11`) |
 
 **Cross-bundle.** No other bundle is live (`git worktree list`; `ls docs/stc`). STC-45 has an intake only and
@@ -311,6 +311,15 @@ audit `grep -rn "docs/release/S[D]-" docs/stc/stc-44-test-and-package-hygiene/ |
 `python3 tools/release/resolve_release_notes.py --repo-root .` still prints the notes path;
 `test -f docs/stc/current-release.json && ! test -e docs/release/current-release.json && echo POINTER_MOVED` →
 `POINTER_MOVED`; `git grep -n 'docs/release/current-release.json' -- ':!docs' ':!*.md' | awk 'END{print NR}'` → 0.
+
+### E4.4a — code comments name the moved folders (sonnet; script; discovered by E4.4)
+E4.4 repointed docs, `AGENTS.md`, the skill, `tools/release/`, the workflows and this package. Comments in code
+outside those surfaces still name the old folders: 332 lines in 205 files (`git grep -n 'docs/release/S[D]-' --
+':!docs' | grep -v 'S[D]-16/release-notes.md' | awk 'END{print NR}'`, at E4.4's commit). Repoint them by script with
+E4.4's map (`artifacts/epic_4/folder-map.tsv`; `E4.4/move_folders.py` holds the rewrite). The update file's legacy
+notes label (`decisions.md §20`) is a wire value and stays. Comment-only, but it touches `.rs` and `.ts` files, so
+clippy, the root, desktop and frontend suites run once.
+**Acceptance:** the command above → 0; guard 0; root, desktop and frontend green.
 
 ### E4.5 — fix the rule source (sonnet)
 The repo-local `.claude/skills/stc-authoring/SKILL.md` defers to the global chassis and overlay, or is removed;

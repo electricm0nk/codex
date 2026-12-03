@@ -104,7 +104,7 @@ the gate cannot pass, which is the intended RED.
 
 | Command | Expected |
 |---|---|
-| `awk -F'\|' '$2 ~ /^ (C\|E)[0-9]/' $PKG/kanban.md \| awk 'END{print NR}'` | 37 (35 at authoring; E1.9 and E1.10 discovered by E0.4), plus any later discovered card added in the same commit as its row |
+| `awk -F'\|' '$2 ~ /^ (C\|E)[0-9]/' $PKG/kanban.md \| awk 'END{print NR}'` | 38 (35 at authoring; E1.9 and E1.10 discovered by E0.4; E4.4a by E4.4), plus any later discovered card added in the same commit as its row |
 | `awk -F'\|' '$2 ~ /^ (C\|E)[0-9]/ && $5 !~ /^ complete *$/' $PKG/kanban.md \| awk 'END{print NR}'` | 0 at E5.3 (E5.1 exempts E5.1 – E5.3; E5.2 exempts E5.2 – E5.3) |
 | `awk '/^## Open blockers/,0' $PKG/progress.md` | no open entry |
 | root: `cargo test --locked --no-fail-fast`; desktop: the same in `apps/desktop/src-tauri`; frontend: `npm run typecheck && npm test` (or the runner E1.4 adopted, plus `cargo test --doc`) | green at the final commit |
