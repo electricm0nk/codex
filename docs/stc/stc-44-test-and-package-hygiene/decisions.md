@@ -291,3 +291,25 @@ Counts: `awk -F'\t' '{c[$NF]++} END{for(k in c) print c[k], k}' artifacts/epic_4
   values, as D-16: installed apps and published evidence carry them. Nothing on GitHub is renamed in this package.
   The guard lists them, "retire in 0.46". Joins `DEF-5`.
 - **Guard (6).** The lexer stops counting JSDoc and JSX comment lines as identifiers (test first).
+
+## §22 — E4.3 wave 3: lead defaults D-21 to D-24 (LEAD, 2026-12-02; the operator may overrule each)
+
+Run 8 left 675 hits (`python3 scripts/package_name_guard.py`), by sub-cause in
+`artifacts/epic_4/E4.3/wave2/remainder.tsv`. These defaults follow §20 and §21; they need no new operator ruling.
+
+- **D-21 (S1, 250 value literals).** For each distinct value, find every reader and writer. A value that a user's
+  saved file, an exported file, or a wire file can hold stays unchanged and goes to the guard's legacy list
+  ("retire in 0.46", `forward-scope-register.md` DEF-5b). Every other value (temp-folder names, log tags, test
+  case ids, dashboard-internal ids, source-slice tags that only tests and tools read) is renamed by function
+  from a committed value map, writer and readers in the same commit.
+- **D-22 (D1, 65 data fields whose whole value is a package or card id).** `classified_by_cycle`,
+  `planned_resolution_bundle`, `bundle`: if no shipping code reads the field, remove it from the data and from
+  its generator (`crates/codex-ingest/src/bin/gen_book_cache.rs`) in one commit, data edited in place by script.
+  If a reader needs the field, keep it and replace the value by a function word. Never regenerate the corpus.
+- **D-23 (G, 6; M, 2).** Workflow strings that name closed branches: remove the dead trigger or pattern; nothing
+  on GitHub changes. User-visible text in `App.tsx`: rewrite without the package name.
+- **D-24 (S2 263, D2 27, F 15, and wave 2's code strings).** These rows are edited by hand-reviewed map rows,
+  not by a broad rule. The agent also reads the 334 code-string rows of wave 2 (`E4.3/prose-map.jsonl`,
+  sub-cause S) and repairs any sentence the rule broke.
+- **Pre-existing red:** `scripts/tests/test_derive_derived_evaluator_fixtures.py` (3 failures, found in Run 8) is
+  fixed or archived with its cause named in this card; a red test is not carried forward.

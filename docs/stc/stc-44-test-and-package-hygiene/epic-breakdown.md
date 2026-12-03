@@ -287,6 +287,17 @@ floor lowered in the same commit. Order: guard lexer fix, D-18, D-16, D-20, D-17
 each sub-cause run the targeted suites; at the end both suites, frontend, `verify.sh --quick`. If the turn must end
 before all are done, return `partial` with the remainder by sub-cause; the lead re-dispatches.
 
+**Wave 3 (`decisions.md §22`, lead defaults D-21 to D-24) — apply them, do not escalate them again.** Work from
+`artifacts/epic_4/E4.3/wave2/remainder.tsv` (675 rows). Order: W2 (D-17: edit the `///` comments, regenerate
+`schemas/rules/`), M and G (D-23), D1 with `gen_book_cache.rs` (D-22), S1 with a value map (D-21), then S2, D2, F
+and the wave 2 code-string review (D-24), then the pre-existing red Python test. Rules from Run 8's discoveries:
+run `cargo test --workspace` at the root (a plain `cargo test` skips `crates/*`); before you change a string,
+`git grep` for tests, docs and generators that compare or write the same text; run both full suites after each
+map shard; run `scripts/verify.sh --quick` under `nohup` and wait for it (it takes more than 10 minutes), and it
+must end with every stage passed. **Acceptance:** the guard prints 0 for every class (legacy-list values are not
+counted); root, desktop and frontend suites green; `verify.sh --quick` green end to end. If the turn must end
+first, return `partial` with the remainder by sub-cause.
+
 ### E4.4 — move the 34 folders and check every link (opus; script)
 `git mv docs/release/SD-NN-<slug> docs/stc/stc-NN-<slug>` from `artifacts/epic_4/folder-map.tsv`; fix every link
 and path in docs, `AGENTS.md`, skills, `tools/release/`, `.github/workflows/` and this package. Move the pointer
