@@ -154,7 +154,22 @@ HTML = '''<!-- @N@ html comment -->
 '''
 
 
+TSX_APOSTROPHE = r'''export function A() {
+  return <p>It's the sheet</p>;
+}
+
+/**
+ * @N@ doc comment after JSX text with apostrophes
+ */
+function B() { return 'x'; }
+'''
+
+
 class PerLanguage(unittest.TestCase):
+    def test_an_apostrophe_in_jsx_text_does_not_turn_a_later_doc_comment_into_code(self):
+        # A JS '...' or "..." string never crosses a line end, so JSX prose cannot open one.
+        self.assertEqual(counts("apps/a.tsx", TSX_APOSTROPHE), {})
+
     def test_line_comment_data(self):
         self.assertEqual(counts("tests/fixtures/a_input.txt", TXT), {ST: 1, PR: 1})
 
@@ -297,7 +312,8 @@ class WholeRepo(unittest.TestCase):
 
     def test_a_legacy_wire_value_is_listed_with_its_retirement_not_counted(self):
         # decisions.md section 20: the update file keeps one old-form notes label until 0.46.
-        (legacy, retire), = guard.LEGACY_WIRE_VALUES.items()
+        legacy = next(v for v in guard.LEGACY_WIRE_VALUES if v.startswith("docs/"))
+        retire = guard.LEGACY_WIRE_VALUES[legacy]
         self.assertEqual(retire, "retire in 0.46")
         before = guard.summarize(guard.scan_repo(self.root))
         p = self.root / "scripts" / "label.py"
@@ -306,11 +322,41 @@ class WholeRepo(unittest.TestCase):
         hits = guard.scan_repo(self.root)
         after = guard.summarize(hits)
         self.assertEqual(after["by_class"][PR], before["by_class"][PR] + 1)  # OTHER only
-        self.assertEqual(after["legacy_wire_values"],
+        self.assertEqual([lv for lv in after["legacy_wire_values"] if lv["value"] == legacy],
                          [{"value": legacy, "retire": retire, "hits": ["scripts/label.py:1"]}])
         proc = subprocess.run([sys.executable, str(HERE.parent / "package_name_guard.py"),
                                "--root", str(self.root)], capture_output=True, text=True)
         self.assertIn(f"{legacy}  retire in 0.46  (1: scripts/label.py:1)", proc.stdout)
+
+    def test_legacy_wire_names_are_listed_not_counted(self):
+        # decisions.md section 21 (D-16, D-20): ids and labels installed apps and published evidence carry.
+        names = [v for v in guard.LEGACY_WIRE_VALUES if not v.startswith("docs/")]
+        self.assertTrue(names)
+        before = guard.summarize(guard.scan_repo(self.root))
+        p = self.root / "scripts" / "ids.py"
+        p.write_text("".join(f"V{k} = '{v}'\n" for k, v in enumerate(names)))
+        git(self.root, "add", ".")
+        after = guard.summarize(guard.scan_repo(self.root))
+        self.assertEqual(after["by_class"], before["by_class"])
+        listed = {lv["value"]: lv["hits"] for lv in after["legacy_wire_values"]}
+        for k, v in enumerate(names):
+            self.assertEqual(listed[v], [f"scripts/ids.py:{k + 1}"], v)
+
+    def test_a_listed_detector_input_file_is_skipped_and_the_same_text_elsewhere_counts(self):
+        # decisions.md section 21 (D-18): files whose test inputs are package names by design.
+        self.assertTrue(guard.DETECTOR_INPUTS)
+        for rel, reason in guard.DETECTOR_INPUTS.items():
+            self.assertTrue((HERE.parents[1] / rel).is_file(), rel)
+            self.assertTrue(reason.strip(), rel)
+        listed = next(iter(guard.DETECTOR_INPUTS))
+        before = guard.summarize(guard.scan_repo(self.root))
+        for rel in (listed, "scripts/other_detector_test.sh"):
+            p = self.root / rel
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(fill("x='@N@'\n"))
+        git(self.root, "add", ".")
+        after = guard.summarize(guard.scan_repo(self.root))
+        self.assertEqual(after["by_class"][ST], before["by_class"][ST] + 1)
 
     def test_ratchet_passes_when_a_count_falls(self):
         proc = self.ratchet("scripts/read.py", None)

@@ -49,9 +49,28 @@ COUNTED_CLASSES = (FILE_NAME, FUNCTION, IDENTIFIER, STRING, PATH_READ)
 # The one allowed package-path read (decisions.md section 8); E4.4 moves it.
 RELEASE_POINTER = "docs/release/current-release.json"
 
-# Wire values installed apps still require, listed by name, never counted (decisions.md section 20,
-# DEF-5): the update file's old-form notes label, written by the release tool for 0.44 and 0.45.
-LEGACY_WIRE_VALUES = {"docs/release/SD-16/release-notes.md": "retire in 0.46"}
+# Wire values installed apps or published evidence still carry, listed by name, never counted (DEF-5):
+# the update file's old-form notes label (decisions.md section 20), its release id (section 21 D-16), and
+# the promotion-evidence id and GitHub labels (section 21 D-20).
+LEGACY_WIRE_VALUES = {
+    "docs/release/SD-16/release-notes.md": "retire in 0.46",
+    "STC-CODEX-SD-16": "retire in 0.46",
+    "codex-tranche-2-5": "retire in 0.46",
+    "tranche-2-5": "retire in 0.46",
+    "tranche-2.5": "retire in 0.46",
+    "sd-16-e8": "retire in 0.46",
+}
+_LEGACY_NAMES = sorted((v for v in LEGACY_WIRE_VALUES if not v.startswith("docs/")), key=len, reverse=True)
+LEGACY_NAME_RE = re.compile(r"(?<![A-Za-z0-9_.-])(?:" + "|".join(map(re.escape, _LEGACY_NAMES)) + r")(?![A-Za-z0-9_])")
+
+# Files whose test inputs are package names by design (decisions.md section 21 D-18): skipped whole,
+# each with its reason. Every other file is counted.
+DETECTOR_INPUTS = {
+    "scripts/tests/test_identifier_discipline_audit.sh":
+        "selftest of the identifier audit: each case feeds it a bundle-tagged name it must catch",
+    "apps/desktop/src/feedback/docCommentHygiene.test.ts":
+        "doc-comment hygiene check: its pattern and message name the tag it forbids",
+}
 
 # Superset of the section 9 list: also sd<n> with no separator, camel Sd<n>,
 # tranche/<n>, and the tranche-* branch glob (D-5: a workflow trigger counts).
@@ -181,7 +200,8 @@ def lex_c(text, lang):
             segs.append((i, j, STRING, False))
             i = j
         elif ch == '"' or (lang != "rust" and ch in "'`"):
-            j = _quoted_end(text, i, ch)
+            # a JS/C '...' or "..." string never crosses a line end: JSX prose like `It's` cannot open one
+            j = _quoted_end(text, i, ch, stop_at_newline=lang != "rust" and ch != "`")
             line_start = text.rfind("\n", 0, i) + 1
             title = lang == "js" and bool(JS_TEST_TITLE.search(text[line_start:i]))
             segs.append((i, j, STRING, title))
@@ -356,6 +376,10 @@ def scan_text(rel, text):
 
     hits = []
     path_spans = []
+    legacy_spans = [(m.start(), m.end()) for m in LEGACY_NAME_RE.finditer(text)] if _LEGACY_NAMES else []
+    for a, b in legacy_spans:
+        seg = seg_at(a)
+        hits.append(Hit(rel, line_of(a), COMMENT if seg and seg[2] == COMMENT else LEGACY, text[a:b]))
     for m in PATH_RE.finditer(text):
         path_spans.append((m.start(), m.end()))
         seg = seg_at(m.start())
@@ -367,8 +391,8 @@ def scan_text(rel, text):
             hits.append(Hit(rel, line_of(m.start()), PATH_READ, m.group()))
 
     for m in NAME_RE.finditer(text):
-        if any(a <= m.start() < b for a, b in path_spans):
-            continue  # part of a path already counted once
+        if any(a <= m.start() < b for a, b in path_spans + legacy_spans):
+            continue  # part of a path or a legacy value already listed once
         seg = seg_at(m.start())
         if seg and seg[2] == COMMENT:
             cls = COMMENT
@@ -393,7 +417,7 @@ ARCHIVE = "archived-tests/"  # retired tests, kept to read, never run or counted
 
 
 def excluded(rel):
-    return rel.startswith(("docs/", ARCHIVE)) or rel.endswith(".md")
+    return rel.startswith(("docs/", ARCHIVE)) or rel.endswith(".md") or rel in DETECTOR_INPUTS
 
 
 def _git(root, *args):
@@ -420,6 +444,8 @@ def scan_repo(root):
     candidates = _git(root, "grep", "-l", "-z", "-I", "-i", "-E", PREFILTER,
                       "--", ".", ":!docs", ":!*.md", ":!" + ARCHIVE)
     for rel in candidates:
+        if excluded(rel):
+            continue
         text = (root / rel).read_bytes().decode("utf-8", "replace")
         hits.extend(scan_text(rel, text))
     return hits
