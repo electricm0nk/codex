@@ -43,7 +43,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E0.P | The run plan | opus | complete | E0.4, E0.9, E0.10 | main | no | — | A | `artifacts/epic_0/E0.P_cycle_receipt.md` / `a64da29eaf` |
 | E0.MC | Merge check for Epic 0 | fable | todo | E0.P | main | all | — | A | |
 | E1.1 | PCGen exports every printed value; a PDF per character | opus | complete | C0 | tests | no | — | A | `artifacts/epic_1/E1.1_cycle_receipt.md` / `d5f4415be2` |
-| E1.2 | The comparison compares every value and only goes down | fable | todo | E1.1 | tests | 1 | — | A | |
+| E1.2 | The comparison compares every value and only goes down | fable | complete | E1.1 | tests | 1 | — | A | `artifacts/epic_1/E1.2_cycle_receipt.md` / `6ac463850b` |
 | E1.3 | The builds: one per class, real play, slots filled | opus | todo | E1.2 | tests | no | — | A | |
 | E1.4 | Make the characters in PCGen | opus | todo | E1.3 | tests | no | — | A | |
 | E1.5 | Drizzt Do'Urden in PCGen | opus | todo | E1.4 | tests | no | — | A | |

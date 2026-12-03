@@ -1,0 +1,26 @@
+   Compiling codex v0.1.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-tests)
+   Compiling codex-ingest v0.1.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-tests/crates/codex-ingest)
+    Finished `test` profile [optimized] target(s) in 1m 55s
+     Running tests/pcg_import_parity.rs (/home/ubuntu/cargo-target/stc45-tests/debug/deps/pcg_import_parity-70f0b3017856b7a8)
+
+running 4 tests
+
+thread 'pcg_import_parity_a_committed_ledger_row_that_is_not_ruled_is_refused' (3592608) panicked at crates/codex-ingest/tests/pcg_import_parity.rs:442:17:
+/tmp/codex-parity-ledger-3592600.tsv: the one reason a difference may stand is `ruled`: Explained { build: "a_build", field: "hp", pcgen: "2", codex: "1", why: "fixable", decision: "a card will fix it" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test pcg_import_parity_a_value_codex_lacks_is_a_difference ... ok
+test pcg_import_parity_a_committed_ledger_row_that_is_not_ruled_is_refused - should panic ... ok
+test pcg_import_parity_names_a_difference_the_list_does_not_hold ... ok
+pf_Cleric: fields compared 48, equal 27, ruled 0, differences 21
+pf_Paladin: fields compared 66, equal 36, ruled 0, differences 30
+pf_Rogue: fields compared 96, equal 53, ruled 0, differences 43
+pf_goldielocks: fields compared 58, equal 19, ruled 0, differences 39
+sf_mechanic: fields compared 173, equal 120, ruled 0, differences 53
+sf_mechanic_drone: fields compared 60, equal 0, ruled 0, differences 60
+sf_soldier: fields compared 107, equal 97, ruled 0, differences 10
+SKIPPED: the operator's export is absent under /home/ubuntu/workspace/outbox/codex/samples/parity (run.sh --operator; decisions.md §10)
+pcg_import_parity: 7 of 7 builds compared, 256 differences (committed number, both gates: 1233)
+test pcg_import_parity_every_difference_is_listed_and_the_count_only_goes_down ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 17.00s
+
