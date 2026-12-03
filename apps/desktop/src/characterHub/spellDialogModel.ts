@@ -163,6 +163,7 @@ export function creationSpellDialog(input: SpellDialogInput): SpellDialog {
         description: byKey.get(listed.key)?.description ?? 'No description available.',
         qualified: true,
         group,
+        facets: spellFacets(quota.spellLevel, byKey.get(listed.key)?.school ?? null),
       });
     }
   }
@@ -261,4 +262,33 @@ export function spellQuotaOverruns(dialog: SpellDialog, selected: readonly strin
     return chosen > shared.limit ? [`${shared.label}: ${chosen} chosen, ${shared.limit} allowed`] : [];
   });
   return [...groups, ...pools];
+}
+
+/** The add-spell windows' filters, in the order they are shown. */
+const SPELL_FILTERS = ['Level', 'School'] as const;
+
+/** A spell row's filter values: its level for the class and its record's school (absent when the record has none). */
+export function spellFacets(level: number | null, school: string | null): Record<string, string> {
+  return { ...(level === null ? {} : { Level: String(level) }), ...(school === null ? {} : { School: school }) };
+}
+
+/**
+ * Each filter with the values the rows carry, sorted (levels numerically). The values come from the
+ * spell records, never from a list here; a filter no row has a value for is left out.
+ */
+export function spellFilterColumns(rows: readonly { facets?: Readonly<Record<string, string>> }[]): { label: string; values: string[] }[] {
+  return SPELL_FILTERS.map((label) => ({
+    label,
+    values: [...new Set(rows.flatMap((row) => (row.facets?.[label] === undefined ? [] : [row.facets[label]!])))].sort((a, b) =>
+      a.localeCompare(b, undefined, { numeric: true })
+    ),
+  })).filter((column) => column.values.length > 0);
+}
+
+/** The rows every chosen filter value matches; `null` or absent is All. */
+export function filterSpellRows<T extends { facets?: Readonly<Record<string, string>> }>(
+  rows: readonly T[],
+  chosen: Readonly<Record<string, string | null | undefined>>
+): T[] {
+  return rows.filter((row) => Object.entries(chosen).every(([label, value]) => value == null || row.facets?.[label] === value));
 }

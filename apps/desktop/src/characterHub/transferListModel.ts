@@ -16,6 +16,8 @@ export interface TransferItem {
   group?: string;
   /** Granted by the build (a racial spell-like ability, say): shown in its own column, never moved. */
   innate?: boolean;
+  /** Values the dialog's filters read (a spell's `Level` and `School`); see `spellFilterColumns`. */
+  facets?: Readonly<Record<string, string>>;
 }
 
 /**

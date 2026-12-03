@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { filterSpellRows } from './spellDialogModel';
+import { SpellFilterSelects } from './SpellFilterSelects';
 import {
   availableItems,
   canMoveRight,
@@ -144,8 +146,11 @@ export function TransferListBody(props: {
   onMoveRight: (id: string) => void;
   onMoveLeft: (id: string) => void;
   onQualifiedChange: (qualifiedOnly: boolean) => void;
+  /** The Level and School filters' chosen values (spells only); they narrow the Options columns. */
+  filters?: Readonly<Record<string, string | null>>;
+  onFilterChange?: (label: string, value: string | null) => void;
 }) {
-  const available = availableItems(props.items, props.selected, props.qualifiedOnly);
+  const available = filterSpellRows(availableItems(props.items, props.selected, props.qualifiedOnly), props.filters ?? {});
   const chosen = selectedItems(props.items, props.selected);
   const innate = innateItems(props.items);
   const remaining = remainingSelections(props.limit, props.selected);
@@ -184,6 +189,7 @@ export function TransferListBody(props: {
         ) : (
           <span />
         )}
+        <SpellFilterSelects rows={props.items} chosen={props.filters ?? {}} onChange={(label, value) => props.onFilterChange?.(label, value)} />
         <label style={{ alignItems: 'center', cursor: 'pointer', display: 'flex', fontSize: '0.85rem', gap: '0.4rem' }}>
           <input type="checkbox" checked={props.qualifiedOnly} onChange={(event) => props.onQualifiedChange(event.target.checked)} />
           Qualified
@@ -277,6 +283,7 @@ export function TransferListDialog(props: {
 }) {
   const [focusedId, setFocusedId] = useState<string | null>(null);
   const [qualifiedOnly, setQualifiedOnly] = useState(true);
+  const [filters, setFilters] = useState<Record<string, string | null>>({});
 
   useEffect(() => {
     if (!props.open) {
@@ -284,6 +291,7 @@ export function TransferListDialog(props: {
     }
     setFocusedId(null);
     setQualifiedOnly(true);
+    setFilters({});
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         props.onCancel();
@@ -338,6 +346,8 @@ export function TransferListDialog(props: {
           onMoveRight={(id) => props.onSelectedChange(moveRight(props.items, props.selected, id, props.limit, props.groupLimits, props.sharedLimits))}
           onMoveLeft={(id) => props.onSelectedChange(moveLeft(props.selected, id))}
           onQualifiedChange={setQualifiedOnly}
+          filters={filters}
+          onFilterChange={(label, value) => setFilters((current) => ({ ...current, [label]: value }))}
         />
         <div style={{ display: 'flex', gap: '0.6rem', justifyContent: 'flex-end', marginTop: '0.8rem' }}>
           <button type="button" onClick={props.onCancel} style={{ ...arrowStyle, fontSize: '0.85rem', fontWeight: 600 }}>

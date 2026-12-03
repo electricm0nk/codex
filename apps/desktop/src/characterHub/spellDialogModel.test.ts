@@ -4,7 +4,9 @@ import type { ClassSpellLevelsDto } from '../boundary/loadClassSpellLevels';
 import type { SpellCatalogEntryDto } from '../boundary/loadSpellCatalog';
 import {
   creationSpellDialog,
+  filterSpellRows,
   keepOfferedSpells,
+  spellFilterColumns,
   spellClassTokens,
   spellOptionsKey,
   spellPicksLeft,
@@ -224,6 +226,26 @@ function verifiesWitchAndArcanistPickFromTheirBooks() {
   }
 }
 
+// The add-spell window's filters: Level and School, their values read off the offered spell rows.
+function verifiesLevelAndSchoolFiltersListOnlyMatchingSpells() {
+  const schools = [spell('Light'), spell('Daze', { school: 'Enchantment' }), spell('Magic Missile'), spell('Sleep', { school: 'Enchantment' }), spell('Invisibility', { school: 'Illusion' }), spell('Fireball'), spell('Scorching Ray'), spell('Glitterdust', { school: 'Conjuration' })];
+  const levels = classLevels('class:wizard', { ...arcane, 'Scorching Ray': 2, Glitterdust: 2 });
+  const dialog = creationSpellDialog(
+    input({ catalog: schools, classLevels: [levels], known: [spellbook('0', 2), spellbook('1_and_higher', 14), spellbook('2_and_higher', 6), spellbook('3_and_higher', 2)] })
+  );
+  const columns = spellFilterColumns(dialog.items);
+  assertEqual(JSON.stringify(columns), JSON.stringify([
+    { label: 'Level', values: ['0', '1', '2', '3'] },
+    { label: 'School', values: ['Conjuration', 'Enchantment', 'Evocation', 'Illusion'] },
+  ]), 'the filter values are the levels and schools of the offered spells, no list of its own');
+  const shown = filterSpellRows(dialog.items, { Level: '2', School: 'Evocation' });
+  assertEqual(shown.map((item) => item.label).join(','), 'Scorching Ray', 'level 2 + Evocation lists only those');
+  assertEqual(filterSpellRows(dialog.items, { Level: '2', School: null }).map((item) => item.label).join(','), 'Invisibility,Scorching Ray,Glitterdust', 'All on School keeps every school');
+  const unschooled = creationSpellDialog(input({ catalog: [spell('Light', { school: null })], classLevels: [levels], known: [spellbook('0', 2)] }));
+  assertEqual(JSON.stringify(spellFilterColumns(unschooled.items).map((column) => column.label)), JSON.stringify(['Level']), 'a spell with no school in the data adds no School value');
+}
+
+verifiesLevelAndSchoolFiltersListOnlyMatchingSpells();
 verifiesWitchAndArcanistPickFromTheirBooks();
 verifiesHunterSkaldAlchemistAndInvestigatorGetAPicker();
 verifiesTheReloadKeyChangesWhenALevelIsAdded();

@@ -770,6 +770,22 @@
       "notes": "Same ItemPickerModal, spell-catalog mode; dialog h2 title is 'Add Spell'. Real row, confirmed live 2026-09-17: sheet-open-for-tabs now loads the fresh 'Smoke Test PC' (Elf Wizard 1, created by create-character-fill-and-submit) -- resolveAddSpellAffordance offers 'Add Spell' for a Wizard (listIngested/classNotInCorpus both resolve to Offered), unlike this profile's Human-Fighter seed/legacy characters, which addSpellAffordanceModel.ts would withhold it for."
     },
     {
+      "id": "sheet-add-spell-level-and-school-filters",
+      "screen": "sheet",
+      "setup": ["create-character-render", "create-character-fill-and-submit", "load-character-select-and-open", "sheet-tab-spells"],
+      "steps": [
+        { "op": "click", "target": "Add Spell" },
+        { "op": "wait", "ms": 1000 },
+        { "op": "select", "target": "Level filter", "by": "label", "text": "1" },
+        { "op": "select", "target": "School filter", "by": "label", "text": "Evocation" },
+        { "op": "wait", "ms": 500 }
+      ],
+      "marker": "Add Spell",
+      "expect": ["Magic Missile", "Wizard level 1"],
+      "forbid": ["Wizard level 2"],
+      "notes": "The sheet's Add Spell picker (ItemPickerModal, rows from buildSpellPickerOffering) with its Level and School drop-downs (SpellFilterSelects, values read off the offered rows' facets). The Elf Wizard 1 from create-character-fill-and-submit; Level 1 + Evocation must list Magic Missile (a wizard level-1 evocation) and no level-2 row. Leaves the dialog open (resetToLanding's Escape closes it). Not covered: the Create screen's Spells dialog filters (same component, pinned by spellDialogModel.test.ts), and the domain filter (no domain data reaches the desktop)."
+    },
+    {
       "id": "sheet-action-level-up-dialog",
       "screen": "sheet",
       "setup": ["create-character-render", "create-character-fill-and-submit", "load-character-select-and-open"],

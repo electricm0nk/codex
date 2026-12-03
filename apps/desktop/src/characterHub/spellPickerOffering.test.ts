@@ -1,4 +1,5 @@
 import { buildSpellPickerOffering } from './spellsTabModel';
+import { filterSpellRows, spellFilterColumns } from './spellDialogModel';
 import type { SpellCatalogEntryDto } from '../boundary/loadSpellCatalog';
 import type { ClassSpellLevelsDto } from '../boundary/loadClassSpellLevels';
 import { assert, assertEqual } from '../testSupport/asserts';
@@ -76,6 +77,7 @@ async function main() {
   verifiesAClassWithNoIngestedListIsNotNarrowed();
   verifiesNoRoutedClassIsNotNarrowed();
   verifiesASchoolIsNeverFabricatedForACorpusGapRow();
+  verifiesTheSheetPickerFiltersOnTheClassLevelAndSchool();
 }
 
 function offering(classId: string | null) {
@@ -162,6 +164,24 @@ function verifiesASchoolIsNeverFabricatedForACorpusGapRow() {
     'APG · Wizard level 4',
     'a corpus row with no SCHOOL: token omits the school rather than inventing one, while ' +
       'still carrying the class level the class list does state'
+  );
+}
+
+function verifiesTheSheetPickerFiltersOnTheClassLevelAndSchool() {
+  const rows = offering('class:wizard');
+  assertEqual(
+    JSON.stringify(spellFilterColumns(rows)),
+    JSON.stringify([
+      { label: 'Level', values: ['1', '2', '4', '9'] },
+      { label: 'School', values: ['Conjuration', 'Enchantment', 'Evocation'] },
+    ]),
+    "the filter values are the wizard's own levels and the records' schools"
+  );
+  assertEqual(filterSpellRows(rows, { Level: '2', School: 'Enchantment' }).map((row) => row.key).join(), 'Hideous Laughter', 'level 2 is the class level, not the record minimum of 1');
+  assertEqual(
+    JSON.stringify(spellFilterColumns(offering('class:magus')).map((column) => column.label)),
+    JSON.stringify(['School']),
+    'with no class list there is no class level to filter on, only the school'
   );
 }
 
