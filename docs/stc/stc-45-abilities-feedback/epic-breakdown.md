@@ -13,7 +13,7 @@ status: planning — 85 cards at authoring
 
 ## §0 Parallel / serial map (read this first)
 
-85 cards at authoring, 94 with the added E8.7, E8.8, E8.10 (first numbered E8.9; found by E8.1), E3.9 (found by E3.3), C2 (the lead, `decisions.md §11d`), C3 (the lead, `decisions.md §11e`), C4 and E3.10 (found by E0.MC), and E5.7 (found by E5.6) (`awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'`). `kanban.md` carries the same values
+85 cards at authoring, 97 with the added E8.7, E8.8, E8.10 (first numbered E8.9; found by E8.1), E3.9 (found by E3.3), C2 (the lead, `decisions.md §11d`), C3 (the lead, `decisions.md §11e`), C4 and E3.10 (found by E0.MC), E5.7 (found by E5.6), and E3.11, E3.12, E3.13 (found by E3.4) (`awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'`). `kanban.md` carries the same values
 per row and is what the script reads.
 
 | Epic | Cards | Parallel? | Tier | Notes |
@@ -22,7 +22,7 @@ per row and is what the script reads.
 | **E0 — instruments and censuses first** | E0.1 – E0.10, E0.P, E0.MC | yes-after-C0: lane `main` (E0.1 → E0.2 → E0.3 → E0.4), lane `import` (E0.5 → E0.8 → E0.9), lane `engine` (E0.6 → E0.7 → E0.10); then E0.P, E0.MC | sonnet for E0.1, E0.2, E0.4; opus for the rest | The censuses run no build except E0.7 and E0.10 (1 cargo slot each). E0.4 holds all three slots and the `gate` token |
 | **E1 — the import test set and the comparison** | E1.1 – E1.7, E1.MC | lane `tests`, serial; starts after C0, beside E0 | opus | E1.4 and E1.5 run PCGen (Java, not cargo; about 45 s per file). E1.7 writes the population E4.13 clears. **Run A ends at E1.MC** |
 | **E2 — counts, adds and picks** | E2.1 – E2.10, E2.MC | lane `engine`, serial; yes-after-E1.MC, beside E3 and E5 | opus | Three chains in one lane because all touch `ability_budget.rs` and `abilities.rs`: sites (E2.1 → E2.4), adds (E2.5 → E2.8), repeats (E2.9 → E2.10). Cards that touch a hot file hold its token |
-| **E3 — gear and weapons** | E3.1 – E3.9, E3.MC | lane `gear`, serial; yes-after-E1.MC | opus | E3.3 – E3.6 are engine cards under `src/rules_core/`; E3.7 and E3.8 show the numbers. E3.1, E3.2, E3.9 hold `hub`. E3.9 was found by E3.3 (discovered) and runs after E3.6, before E3.7 |
+| **E3 — gear and weapons** | E3.1 – E3.9, E3.MC | lane `gear`, serial; yes-after-E1.MC | opus | E3.3 – E3.6 are engine cards under `src/rules_core/`; E3.7 and E3.8 show the numbers. E3.1, E3.2, E3.9 hold `hub`. E3.9 was found by E3.3 (discovered) and runs after E3.6, before E3.7. E3.11 – E3.13 were found by E3.4 (the damage-ability census rows no rule applies yet) |
 | **E5 — one editor** | E5.1 – E5.6 (and the added E5.7), E5.MC | lane `editor`, serial; yes-after-E1.MC | opus | Frontend only until E5.6 (print). E5.4 holds `sheet` |
 | **E8 — spells** | E8.1 – E8.9, E8.MC | lane `spells`, serial; yes-after-E1.MC; E8.4 also waits for E2.6 | opus | E8.3 holds `sheet`. E8.6 writes `print/blocks/spells.rs`; no other card does. E8.7 – E8.9 were found by E8.1 (discovered); E8.7 and E8.8 write engine code under `src/rules_core/pilot_compute/`, beside lane `engine` |
 | **E4 — the import** | E4.1 – E4.13, E4.MC | lane `import`, serial; yes-after-E2.MC and E3.MC | opus | **E4.13 is a population card:** one discovered card per mechanism of E1.7's table. **Run C** |
@@ -447,6 +447,36 @@ Add the same terms to each iterative row of the weapon, and file a copy's iterat
 attack 1 always equals the attack row the tab and the print read. E3.7 and E3.8 read these rows.
 **Acceptance:** a desktop test: a `+1` weapon at base attack +11 reads three iterative rows, the first equal to its
 attack row, each 5 apart; a second copy with another `+N` reads its own three.
+
+### E3.11 — the attack ability can change (opus; cargo 1) — found by E3.4
+E3.4's census (`scripts/damage_ability_census.py --check`; `artifacts/epic_3/e3.4/damage-ability-census.tsv`) lists 10
+rules whose disposition is `open: the attack ability of a held weapon` (Swashbuckler Finesse, Champion's Finesse,
+Inspired Finesse, Musketeer Instruction, Two-Weapon Finesse, Classically Trained, Sabre Fighting, Zen Archery,
+Furious Huntress, Replace All with Wisdom), plus Dervish Dance's attack half and Swashbuckler Weapon Training's attack
+half. Apply each in the attack rows (`ground_per_weapon_combat_totals`, `melee_attack_ability_modifier`, the corpus
+path), with its explanation; move each census row's disposition to `applied`. A test per row.
+**Acceptance:** the census reads 0 rows `open: the attack ability`; a swashbuckler 10 with Slashing Grace on a
+masterwork longsword at base attack +11 and Dexterity 22 reads `+20` (Swashbuckler Finesse with Slashing Grace
+puts Dexterity on it; Weapon Training +2; masterwork +1).
+
+### E3.12 — class features, mythic feats and bows change the damage ability (opus; cargo 1) — found by E3.4
+The census's 8 `open: the damage ability of a held weapon through a class feature or mythic feat` rows (Gun Training
+Choice, Musket Training, Pistol Training, Crossbow Training Selection, the Unchained Rogue's Finesse Training and its
+Weapon Choice, Weapon Finesse (Mythic), Guided Hand (Mythic)) and the 3 `open: a bow's Strength to damage` rows
+(Composite Bow Strength Rating, Bowstr, Adaptive). Each needs the class feature's chosen weapon read from the input
+(`ability_selections`) or the bow's rating from its copy. A rule row in `damage_total::DAMAGE_ABILITY_RULES` (or
+beside it) per census row, with its test.
+**Acceptance:** the census reads 0 `open:` damage rows; a gunslinger 5 with Gun Training (pistol) adds Dexterity to
+the pistol's damage; a composite longbow (+2) with Strength +4 adds +2.
+
+### E3.13 — attacks with no weapon row get one (opus; cargo 1; hub) — found by E3.4
+The census's 24 `no weapon row` rules change the ability of an attack the sheet holds no weapon row for: natural
+attacks a character gains (Dragon Bite, Shifter Claw, Prehensile Hair, the animal-lord bites, Gore, Rock Throwing,
+Sleep Spittle, Incorporeal Traits), kinetic blasts (KB Selector, Dark Studies, Emotional Intensity), bombs and
+splash weapons (Bomb, Blackstar Bomb, Throw Anything), Mind Blade Finesse and Focused Offense, Hand of the Acolyte.
+Give each attack a weapon row (its attack and damage engine rows) where a player character can hold it, with the
+census rule applied; name, by mechanism and count, any the input cannot reach.
+**Acceptance:** the census reads 0 `no weapon row` rows, or each remaining one names its mechanism and count.
 
 ### E3.10 — the two slow tests that count a weapon's engine rows follow the iterative attack rows (opus; cargo 1; hub) — found by E0.MC
 The slow tier at `1016d2cd77` (`artifacts/epic_0/e0.mc/verify_slow.log`; desktop 267 of 269): two listed tests are red.

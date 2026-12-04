@@ -291,6 +291,7 @@ Open now: (none)
 | E8.7 | 2026-12-03 | complete | `02894fc3ac` | `artifacts/epic_8/E8.7_cycle_receipt.md` |
 | E8.8 | 2026-12-04 | complete | `0aa4a3672f` | `artifacts/epic_8/E8.8_cycle_receipt.md` |
 | E1.4 | 2026-12-04 | complete (r3: 54 characters with both difference lists regenerated in one commit; count 1233 → 10643; both parity gates green) | `e4005af0de` | `artifacts/epic_1/E1.4_cycle_receipt.md` |
+| E3.4 | 2026-12-04 | partial (census 68 rules: 8 applied, 15 not a weapon roll, 45 open → discovered E3.11, E3.12, E3.13; the swashbuckler Slashing Grace shape reads `2d4+8`) | `2a70c09a11` | `artifacts/epic_3/E3.4_cycle_receipt.md` |
 
 - **E1.4 — the 54 test characters (`81811b172d`, held on `origin/stc45/e1.4-characters`).** The card's acceptance is
   met there (54 of 54 `.pcg` with export and PDF, every load clean), but landing the folders on `tranche-45` turns
