@@ -169,7 +169,8 @@ export function CustomDialog(props: {
                     <button type="button" onClick={() => setDraft({ ...draft, [kind.kind]: draft[kind.kind].filter((_, position) => position !== index) })} style={buttonStyle}>Remove</button>
                   </div>
                   <div style={{ marginTop: '0.4rem' }}>
-                    <MarkdownField label={`Custom ${kind.singular} description`} placeholder="Description" value={record.description} onChange={(text) => setRecord(kind.kind, index, { description: text })} />
+                    <span style={mutedStyle}>Description</span>
+                    <MarkdownField label={`Custom ${kind.singular} description`} value={record.description} onChange={(text) => setRecord(kind.kind, index, { description: text })} />
                   </div>
                   {record.stats.map((stat, statIndex) => (
                     <div key={statIndex} style={{ display: 'flex', gap: '0.4rem', marginTop: '0.4rem' }}>

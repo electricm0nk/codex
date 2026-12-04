@@ -27,7 +27,7 @@ const plugins = [
   }),
 ];
 
-export function MarkdownField(props: { label: string; value: string; onChange: (markdown: string) => void; onBlur?: () => void; placeholder?: string }) {
+export function MarkdownField(props: { label: string; value: string; onChange: (markdown: string) => void; onBlur?: () => void }) {
   const editor = useRef<MDXEditorMethods>(null);
   // The Markdown this field last handed up; a different `value` came from outside (another record, a reset).
   const last = useRef(props.value);
@@ -44,7 +44,6 @@ export function MarkdownField(props: { label: string; value: string; onChange: (
       className="markdown-field"
       contentEditableClassName="markdown-field__text"
       markdown={props.value}
-      placeholder={props.placeholder}
       translation={labelledTranslation(props.label)}
       toMarkdownOptions={MDX_TO_MARKDOWN_OPTIONS}
       plugins={plugins}
