@@ -17,6 +17,7 @@ root	unittests src/lib.rs [codex]	rules_core::ability_budget::tests::ability_bud
 root	unittests src/lib.rs [codex]	rules_core::ability_budget::tests::ability_budget_class_features_now_serves_the_same_numbers_without_levels	190.911
 root	unittests src/lib.rs [codex]	rules_core::ability_budget::tests::ability_budget_class_features_barbarian_4_is_granted_two_rage_powers	192.255
 root	unittests src/lib.rs [codex]	rules_core::ability_budget::tests::ability_budget_class_features_minor_magic_takes_its_spell_as_the_picks_target	199.924
+root	unittests src/lib.rs [codex]	rules_core::ability_budget::tests::ability_budget_class_features_minor_magic_taken_twice_holds_both_spells	14.862
 root	unittests src/lib.rs [codex]	rules_core::ability_budget::tests::sorcerer_bloodline_kind_pool_is_filled_by_the_held_bloodline_and_its_kind_qualifies	223.403
 root	unittests src/lib.rs [codex]	rules_core::class_census::tests::build_prestige_row_covers_every_prestige_class_with_a_mix_per_carrier	163.072
 root	unittests src/lib.rs [codex]	rules_core::equipment_resolver::tests::the_two_lookups_agree_on_every_catalog_key_but_the_one_pinned_collision	60.443
