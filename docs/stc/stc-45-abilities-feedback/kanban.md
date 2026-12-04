@@ -110,7 +110,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E8.5 | Item spells | opus | todo | E8.4 | spells | 1 | — | B | |
 | E8.6 | The printed spell page | opus | todo | E8.5 | spells | 1 | — | B | |
 | E8.7 | Casting rows the surfaces miss for five held casters | opus | complete | E8.1 | spells | 1 | — | B | `artifacts/epic_8/E8.7_cycle_receipt.md` / `02894fc3ac` |
-| E8.8 | Casting rows for the 17 casters the engine emits none for | opus | todo | E8.1 | spells | 1 | — | B | |
+| E8.8 | Casting rows for the 17 casters the engine emits none for | opus | complete | E8.1 | spells | 1 | — | B | `artifacts/epic_8/E8.8_cycle_receipt.md` / `0aa4a3672f` |
 | E8.10 | Psionic powers on the spell surfaces (was E8.9) | opus | todo | E8.8, E8.6 | spells | 1 | sheet | B | |
 | E8.MC | Merge check for Epic 8 | fable | todo | E8.6, E8.7, E8.8, E8.10 | spells | all | — | B | |
 | E7.1 | Final acceptance, retrospective, sweep | fable | todo | E4.MC, E5.MC, E6.MC, E8.MC, C3 | main | all | gate | D | |
