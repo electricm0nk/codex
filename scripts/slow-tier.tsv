@@ -364,3 +364,5 @@ desktop	unittests src/main.rs [codex_desktop]	equipment_catalog::tests::filter_e
 desktop	unittests src/main.rs [codex_desktop]	equipment_catalog::tests::filter_equipment_catalog_with_an_unknown_book_matches_nothing	53.446
 desktop	unittests src/main.rs [codex_desktop]	equipment_catalog::tests::helmet_dwarven_boulder_reads_as_prose	55.304
 desktop	unittests src/main.rs [codex_desktop]	equipment_catalog::tests::keys_do_not_collide_across_books_and_crbs_own_duplicates_are_pinned	54.54
+desktop	unittests src/main.rs [codex_desktop]	sf_creation::tests::choice_census::starfinder_choice_census_every_class_theme_race_and_archetype_choice_has_a_verdict_and_each_gap_a_card	48.31
+desktop	unittests src/main.rs [codex_desktop]	character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_committed_characters	0.0
