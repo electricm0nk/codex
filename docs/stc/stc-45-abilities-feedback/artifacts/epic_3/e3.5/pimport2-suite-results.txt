@@ -1,0 +1,2 @@
+     Running tests/pcg_import_parity.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/pcg_import_parity-3df71496b12713e1)
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 16.75s

@@ -67,7 +67,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E3.2 | An emptied container joins its stack | opus | complete | E3.1 | gear | 1 | hub | B | `artifacts/epic_3/E3.2_cycle_receipt.md` / `7a04e095a6` (already true: the test passes on the unchanged code) |
 | E3.3 | Iterative attacks | opus | complete | E3.2 | gear | 1 | — | B | `artifacts/epic_3/E3.3_cycle_receipt.md` / `1187538a91` (discovered E3.9: the desktop `+N` on each iterative row) |
 | E3.4 | The damage ability can change | opus | complete | E3.3 | gear | 1 | — | B | `artifacts/epic_3/E3.4_cycle_receipt.md` / `9bcdcec998` (attempt 2: census 68 rules: 14 applied, 15 not a weapon roll, 39 not applied — 10 attack (E3.11), 3 bows + 24 no weapon row need `hub`, 2 mythic need an input; ruling asked in progress.md Open blockers) |
-| E3.5 | The critical range | opus | todo | E3.4 | gear | 1 | — | B | |
+| E3.5 | The critical range | opus | complete | E3.4 | gear | 1 | — | B | `artifacts/epic_3/E3.5_cycle_receipt.md` / `d7a3d626ee` (Improved Critical, its Swashbuckler Weapon Training benefit and keen double every weapon's threat range once; 25 differences closed, count 10818 → 10794) |
 | E3.6 | Range bands and firearm lines | opus | todo | E3.5 | gear | 1 | — | B | |
 | E3.9 | A weapon's +N and copy rows reach each iterative attack | opus | todo | E3.6 | gear | 1 | hub | B | |
 | E3.10 | The two slow tests that count a weapon's engine rows follow the iterative attack rows | opus | todo | E3.3 | gear | 1 | hub | B | |
