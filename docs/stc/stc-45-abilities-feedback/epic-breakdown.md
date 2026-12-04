@@ -13,12 +13,12 @@ status: planning — 85 cards at authoring
 
 ## §0 Parallel / serial map (read this first)
 
-85 cards at authoring, 108 on the board (E6.6 – E6.9 deferred by the operator on 2026-12-04, `decisions.md §4`), 112 before that with E2.11 (found by E2.4) and the added E8.7, E8.8, E8.10 (first numbered E8.9; found by E8.1), E3.9 (found by E3.3), C2 (the lead, `decisions.md §11d`), C3 (the lead, `decisions.md §11e`), C4 and E3.10 (found by E0.MC), E5.7 (found by E5.6), E3.11, E3.12, E3.13 (found by E3.4), and E4.13a – E4.13n (14 cards, found by E1.7: one per group of mechanisms of the difference table) (`awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'`). `kanban.md` carries the same values
+85 cards at authoring, 109 on the board with C5 (found by E5.MC) (E6.6 – E6.9 deferred by the operator on 2026-12-04, `decisions.md §4`), 112 before that with E2.11 (found by E2.4) and the added E8.7, E8.8, E8.10 (first numbered E8.9; found by E8.1), E3.9 (found by E3.3), C2 (the lead, `decisions.md §11d`), C3 (the lead, `decisions.md §11e`), C4 and E3.10 (found by E0.MC), E5.7 (found by E5.6), E3.11, E3.12, E3.13 (found by E3.4), and E4.13a – E4.13n (14 cards, found by E1.7: one per group of mechanisms of the difference table) (`awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'`). `kanban.md` carries the same values
 per row and is what the script reads.
 
 | Epic | Cards | Parallel? | Tier | Notes |
 |---|---|---|---|---|
-| **C — package and chores** | C0, C1 (and the added C2 – C4) | C0 first (lead); C1 yes-after-C0 | lead; sonnet | C0 pushes nothing new (the branch is on origin); it runs the pre-launch list and writes the run script. C1 writes the version files and the pointer |
+| **C — package and chores** | C0, C1 (and the added C2 – C5) | C0 first (lead); C1 yes-after-C0 | lead; sonnet | C0 pushes nothing new (the branch is on origin); it runs the pre-launch list and writes the run script. C1 writes the version files and the pointer |
 | **E0 — instruments and censuses first** | E0.1 – E0.10, E0.P, E0.MC | yes-after-C0: lane `main` (E0.1 → E0.2 → E0.3 → E0.4), lane `import` (E0.5 → E0.8 → E0.9), lane `engine` (E0.6 → E0.7 → E0.10); then E0.P, E0.MC | sonnet for E0.1, E0.2, E0.4; opus for the rest | The censuses run no build except E0.7 and E0.10 (1 cargo slot each). E0.4 holds all three slots and the `gate` token |
 | **E1 — the import test set and the comparison** | E1.1 – E1.7, E1.MC | lane `tests`, serial; starts after C0, beside E0 | opus | E1.4 and E1.5 run PCGen (Java, not cargo; about 45 s per file). E1.7 writes the population E4.13 clears. **Run A ends at E1.MC** |
 | **E2 — counts, adds and picks** | E2.1 – E2.10, E2.MC | lane `engine`, serial; yes-after-E1.MC, beside E3 and E5 | opus | Three chains in one lane because all touch `ability_budget.rs` and `abilities.rs`: sites (E2.1 → E2.4), adds (E2.5 → E2.8), repeats (E2.9 → E2.10). Cards that touch a hot file hold its token |
@@ -120,6 +120,20 @@ with no row in `scripts/slow-tier.tsv` and the full gate's `slow` stage then ran
 values or newer ones from this card's own run (`BASELINE NOTES` in `artifacts/epic_0/e0.mc/verify_full.log`).
 **Acceptance:** `cd apps/desktop && npm test` → every file passes; `bash scripts/verify.sh --quick` green with the new
 stage in its list; the new stage fails on a fixture tree that holds an unlisted slow test.
+
+### C5 — the smoke runner fails a row whose native folder pick lands outside the run's data root (opus; cargo 1) — found by E5.MC
+The key `ui-smoke-nativefile-typed-into-app` fired 3 times in Epic 5 (E5.3 twice, E5.4 once;
+`artifacts/epic_5/E5.MC_cycle_receipt.md`): `chooseInNativeFileDialog` in `apps/desktop/scripts/ui-smoke/run.mjs`
+types the folder path, the keys reach the app instead of the GTK chooser, the chooser accepts its default folder, and
+the app makes a campaign folder outside the isolated data root (twice under the home folder in E5.3). The real-store
+fingerprint does not see it: it covers the character store only. Build the control (`AGENTS.md` rule 8), test first in
+`apps/desktop/scripts/ui-smoke/lib/` (inventory row): after a `nativefile` step that picks a folder, the runner reads
+the path the app took (the campaign path the screen shows, through the probe) and, when it is not under the run's
+data root, fails the row with both paths in the reason, removes the folder only if every file in it is newer than
+the run's start, and exits non-zero. Then find why the keys miss the dialog and fix that if one cycle allows; the
+control stays either way. No row's expected text changes.
+**Acceptance:** the new unit test fails before the change and passes after; a run of `campaign-create`,
+`campaign-map-pin` and `campaign-wiki-page-type-save-reopen` is green; `ls -A ~` is equal before and after it.
 
 ## Epic 0 — instruments and censuses first
 

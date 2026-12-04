@@ -14,13 +14,13 @@ status: running — run 1 (r1) started 2026-12-03
 
 | Epic | Cards | Complete | Status |
 |---|---|---|---|
-| C package and chores | 5 | 2 | C0, C1 complete; C4 added by E0.MC |
+| C package and chores | 6 | 3 | C0, C1, C4 complete; C4 added by E0.MC; C5 added by E5.MC (the smoke runner's native folder pick) |
 | E0 instruments and censuses | 12 | 11 | E0.1 – E0.10, E0.P complete; E0.MC attempt 1 `blocked-escalated`, waits on C4 |
 | E1 test set and comparison | 8 | 0 | not started |
 | E2 counts, adds and picks | 11 | 0 | not started |
 | E3 gear and weapons | 11 | 3 | E3.1 – E3.3 complete; E3.10 added by E0.MC (two slow tests red) |
 | E4 the import | 14 | 0 | not started |
-| E5 one editor | 7 | 0 | not started |
+| E5 one editor | 8 | 8 | E5.1 – E5.7 and E5.MC complete (G-E5 5 of 5 rows; DoD row 13) |
 | E6 Starfinder and Cyberpunk RED | 10 | 0 | not started |
 | E7 closure | 5 | 0 | not started |
 | E8 spells | 7 | 0 | not started |
@@ -204,6 +204,7 @@ changes Codex).
 | E2.3 | 2026-12-04 | complete (census `converter:` rows 3 → 0: three sites left out with their oracle proof — two nothing grants as a class grant, one a superseded printing) | `f9d2dcde4f`, (this commit) | `artifacts/epic_2/E2.3_cycle_receipt.md` |
 | E2.4 | 2026-12-04 | blocked-escalated (census unreachable 6 → 4: a held record's own once-only prerequisite no longer closes its pool line, 2 sites; 4 need a ruling or a precondition) | `dc214ddf8c`, (this commit) | `artifacts/epic_2/E2.4_cycle_receipt.md` |
 | E2.4 | 2026-12-04 | blocked-escalated, attempt 2 (census unreachable 4 → 3, printed rule 0 → 9: a pool line gated on a fact the character record does not carry is open and prints its prerequisite; Andoren Falconry is ungranted, not gated) | `3075f3658e`, (this commit) | `artifacts/epic_2/E2.4_cycle_receipt.md` |
+| E5.MC | 2026-12-04 | complete (attempt 2: G-E5 5 of 5 rows; full gate 49 of 51 stages at `3daadb369e`, the 2 reds are another epic's: an unlisted slow test of lane gear, listed here, and E3.10's slow test; 15 of 15 editor smoke rows; card C5 found) | `7afd270e1d`, (this commit) | `artifacts/epic_5/E5.MC_cycle_receipt.md` |
 
 ## Epic reports
 
@@ -231,7 +232,12 @@ card by class) is a planning rule the retrospective itself calls "not a mechanis
 count per kind, `run-plan.md` prices per cargo class) and has no test. The receipt lists each with its command.
 
 **The full gate is not green.** At `8014cb24d7`: 48 of 50 stages pass; `frontend-test` and `slow` fail. Both are in
-`## Open blockers` and have cards (C4, E3.10).
+`
+- C5 — found by E5.MC (`artifacts/epic_5/E5.MC_cycle_receipt.md`): the smoke runner's native folder pick let the
+  typed path reach the app 3 times in Epic 5 and twice made a campaign folder outside the run's data root; no check
+  fails the row.
+
+## Open blockers` and have cards (C4, E3.10).
 
 **Timing table so far** (every row is one sample on a busy box unless it says otherwise; none taken with
 `test_timing.py`, so none has a JSON `busy` field):
@@ -261,6 +267,57 @@ incident 35, verification 30, rework 10, note 3, resolution 3, deferral 1.
   are the fence-exit rule working (each exit is named in a receipt), not a failure that recurs. The lead may overrule.
 - `stage-red-after-version-bump`, 2 (E0.4, E0.MC): the same two frontend tests. Control: card C4 (a).
 - `slow-test-not-listed`, 1 event covering 2 cards (E1.2, E6.1). Control: card C4 (b), a quick-set stage.
+
+### Epic 5 — one editor (written by E5.MC, 2026-12-04; attempt 2, closed)
+
+**What landed (8 of 8 cards; `awk -F'|' '$2 ~ /^ E5\./ && $5 ~ /complete/' kanban.md | awk 'END{print NR}'` → 8).**
+MDXEditor and its byte round trip over the editor fixtures (E5.1); wikilinks, image drop, autosave and the 2 MB
+read-only limit on it (E5.2); the four campaign tabs mount it (E5.3); the eight plain text boxes of `decisions.md §8`
+mount `MarkdownField` (E5.4); the CodeMirror editor and its 11 direct dependencies leave (E5.5); the printed sheet
+renders the Markdown of the Biography, the Notes and the campaign text (E5.6), of the Custom record description and
+of the GM's rest text (E5.7).
+
+**G-E5, re-run by E5.MC at `3daadb369e`: 5 of 5 rows hold.** No CodeMirror import: 0 files. Out of the package
+file: 0 lines. Plain text boxes: `App.tsx` only (the bug report form, D-8). Frontend: `230/230 files`, typecheck
+clean. Print: the two Markdown print tests pass inside the slow tier. The 10 files of the `decisions.md §8` field
+list each mount the editor. 15 of 15 editor smoke rows are green in one run, and no folder was made outside the
+run's data root.
+
+**The full gate is not green, and neither red is Epic 5's.** `bash scripts/verify.sh -j 6 --show-actuals`: 49 of 51
+stages pass. `slow-list-check`: `f69afa4291` (lane gear) landed a test marked slow with no list row; E5.MC added the
+row (`7afd270e1d`) and the stage passes alone. `slow`: desktop 271 of 272;
+`character_hub::tests::load_saved_character_carries_every_explanation_detail_verbatim` (59 against 57), card E3.10,
+still `todo`. Five baseline floors read stale again (`scripts/verify-baselines.env`, under `gate`).
+
+**Timing table so far — Epic 5's rows** (one sample each; none taken with `test_timing.py`, so none has a JSON
+`busy` field; the box state is from `pgrep -x cargo | awk 'END{print NR}'`):
+
+| What | Seconds | Where it comes from | Box |
+|---|---|---|---|
+| Full gate, all 51 stages | 11236 | E5.MC: `artifacts/epic_5/e5.mc/long_run_results.txt`, 1796404774 − 1796393538; warm build folder | busy at the start (1 other cargo process) |
+| Slow tier, the desktop program (222 tests run) | 1787.32 | E5.MC: the `finished in` line of `e5.mc/slow_failure.txt` | busy |
+| The Notes and Biography Markdown print test | 21.13 | E5.6, `finished in` | busy (2 other lanes) |
+| The Custom record and rest text Markdown print test | 38.47 | E5.7, `finished in` | busy (2 cargo processes) |
+| The Improved Critical print test (lane gear's, listed by E5.MC) | 70.69 | E5.MC, `finished in`, warm | 1 cargo process (its own) |
+| Desktop app, cold dev build | 736 | E5.3 (`Finished dev profile … in 12m 16s`) | busy |
+
+**Retro counts for Epic 5's actors** (`stc45-e5.*`; Python `json.loads` over `docs/retro/events/stc45-e5.*.jsonl`,
+taken before this commit's last events): 32 events; incident 22, correction 6, verification 3, rework 1. Whole
+window since 2026-12-03, all actors: `artifacts/epic_5/e5.mc/retro_summary.json`
+(`python3 scripts/retro.py summary --since 2026-12-03 --json`).
+
+**Keys that fired more than once in Epic 5:**
+
+- `files-you-own-fence-exit`, 15: each is a card naming a file it had to write that `files_you_own.py` could not
+  list (new files, the lock file, the smoke runner). The same reading as Epic 0's: the rule working. No new check.
+- `ui-smoke-nativefile-typed-into-app`, 3 (E5.3 twice, E5.4 once; 0 in E5.MC's one run): the typed folder path
+  reaches the app, not the chooser, and twice the app made a campaign folder under the home folder. More than
+  twice, so it gets a check: **card C5**.
+- `slow-test-not-listed`, 2 events over 3 cards in the whole window (E1.2 and E6.1 at E0.MC; `f69afa4291` here).
+  C4 (b) built the quick-set stage, and it caught this one, but only when a full or quick gate next ran: a card
+  that verifies at "the desktop suite" never runs it. **E5.MC chooses not to build the missing half** (the line
+  `python3 scripts/slow_tier.py check` in §6 step 7 for any `.rs` change, or a pre-push hook): the prefix and the
+  run script are the lead's files. Named for the lead in the receipt.
 
 ## Discovered
 

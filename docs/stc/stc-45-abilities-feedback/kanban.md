@@ -32,6 +32,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | C2 | The "retire in 0.46" markers say 0.47 | sonnet | todo | E0.MC | main | no | — | A | |
 | C3 | The test guest is the fast lane: one door for tests, guest first | opus | todo | C2 | main | 1 | gate | A | |
 | C4 | The 0.45 bump reaches the publish stamp, the version test and the label fixtures; the slow list check joins the quick set | sonnet | complete | C1 | main | 1 | gate | A | `artifacts/cycle_0/C4_cycle_receipt.md` |
+| C5 | The smoke runner fails a row whose native folder pick lands outside the run's data root | opus | todo | — | main | 1 | — | B | |
 | E0.1 | The wait helper | sonnet | complete | C0 | main | no | — | A | `artifacts/epic_0/E0.1_cycle_receipt.md` / `d9e82cd30b` |
 | E0.2 | The busy mark in timing | sonnet | complete | E0.1 | main | no | — | A | `artifacts/epic_0/E0.2_cycle_receipt.md` / `413934bd06` |
 | E0.3 | The run script reads the board; closure list first; receipt scope | opus | complete | E0.2 | main | no | — | A | `artifacts/epic_0/E0.3_cycle_receipt.md` / `b615b62e45` |
@@ -113,7 +114,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E5.5 | CodeMirror leaves | opus | complete | E5.4 | editor | no | — | B | `artifacts/epic_5/E5.5_cycle_receipt.md` / `3e98d80335` |
 | E5.6 | The printed sheet renders Markdown | opus | complete | E5.5 | editor | 1 | — | B | `artifacts/epic_5/E5.6_cycle_receipt.md` / `d9e9692913` |
 | E5.7 | The Custom record description and the GM's rest text print their Markdown | opus | complete | E5.6 | editor | 1 | — | B | `artifacts/epic_5/E5.7_cycle_receipt.md` / `32558f6a72` |
-| E5.MC | Merge check for Epic 5 | fable | todo | E5.6, E5.7 | editor | all | — | B | attempt 1 `declined` (E5.7 is `todo`; cleared by E5.7): `artifacts/epic_5/E5.MC_cycle_receipt.md` |
+| E5.MC | Merge check for Epic 5 | fable | complete | E5.6, E5.7 | editor | all | — | B | `artifacts/epic_5/E5.MC_cycle_receipt.md` / `7afd270e1d` (attempt 1 `declined`: E5.7 was `todo`) |
 | E6.1 | The Starfinder choice census | opus | complete | C0 | systems | 1 | — | C | `artifacts/epic_6/E6.1_cycle_receipt.md` / `6a9e3adce6` |
 | E6.2 | The ability code takes a game system | fable | todo | E6.1, E2.MC | systems | 1 | — | C | |
 | E6.3 | The Starfinder Abilities tab | opus | todo | E6.2 | systems | 1 | — | C | |
