@@ -50,7 +50,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E1.4 | Make the characters in PCGen | opus | complete | E1.3 | tests | all | — | A | `artifacts/epic_1/E1.4_cycle_receipt.md` / `e4005af0de` |
 | E1.5 | Drizzt Do'Urden in PCGen | opus | complete | E1.4 | tests | no | — | A | `artifacts/epic_1/E1.5_cycle_receipt.md` / `402a303ac9` |
 | E1.6 | The local samples check | opus | complete | E1.5 | tests | 1 | — | A | `artifacts/epic_1/E1.6_cycle_receipt.md` / `595b5a6fdd` |
-| E1.7 | The baseline difference table | fable | todo | E1.6, E0.9 | tests | 1 | — | A | |
+| E1.7 | The baseline difference table | fable | complete | E1.6, E0.9 | tests | 1 | — | A | `artifacts/epic_1/E1.7_cycle_receipt.md` / `325c0fa0db` |
 | E1.MC | Merge check for Epic 1; closes Run A | fable | todo | E1.7, E0.MC | tests | all | — | A | |
 | E2.1 | A redacted identifier keeps a neutral name | fable | complete | E0.10 | engine | 1 | — | B | `artifacts/epic_2/E2.1_cycle_receipt.md` / `defc4ad53d` |
 | E2.2 | The converter and the readers accept the neutral name | opus | todo | E2.1 | engine | 1 | — | B | |

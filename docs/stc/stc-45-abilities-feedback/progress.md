@@ -353,3 +353,4 @@ Open now: (none)
   **What clears it:** C4 `complete`, then E0.MC again (it re-runs `frontend-test` and the quick set, not the clean
   stages). No operator ruling is needed unless the lead will not grant `gate` to C4.
 | E1.6 | 2026-12-04 | complete (one test per workspace; 38 file results with CODEX_SAMPLE_DIR, 30 saved / 37 converted; unset prints the skip; the Skald/Shifter fixture saves) | `595b5a6fdd` | `artifacts/epic_1/E1.6_cycle_receipt.md` |
+| E1.7 | 2026-12-04 | complete (10818 table rows = the comparison's printed number; 77 mechanisms, 0 rows without one; 23 cards, 14 of them new: E4.13a – E4.13n; 12 operator questions Q-E1.7-1 to -12) | `325c0fa0db` | `artifacts/epic_1/E1.7_cycle_receipt.md` |
