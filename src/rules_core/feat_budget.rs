@@ -21,8 +21,8 @@ use crate::rules_core::character_input::CharacterInput;
 use crate::rules_core::level_up_option_filter::FEAT_POOL;
 use crate::rules_core::pilot_compute::{ComputationExplanation, PilotBaseChassisComputation};
 use crate::rules_core::sheet_rule::{
-    evaluate_applies, evaluate_expr, held_record_gate, held_set, id_slug, offer_selects, sibling_line_gate, split_rule_id, BonusTarget, CharacterFacts,
-    EvalContext, Expr, Granter, HeldSeed, HeldSet, OptionSet, Rat, SheetRule, SheetRulePackage, SheetValue,
+    evaluate_applies, evaluate_expr, held_set, id_slug, offer_selects, pool_line_gate, split_rule_id, BonusTarget, CharacterFacts,
+    EvalContext, Expr, Gate, Granter, HeldSeed, HeldSet, OptionSet, Rat, SheetRule, SheetRulePackage, SheetValue,
 };
 
 /// A feat at every odd character level.
@@ -417,14 +417,15 @@ fn feat_budget_of_seed(package: &SheetRulePackage, input: &CharacterInput, base:
         counted.push(rule);
         let pool = grant.pool;
         let ctx = EvalContext { holder_class: entry.holder_class.clone(), spell_level: entry.spell_level.unwrap_or(0), item_tags: Vec::new() };
-        let gate = if id.contains('#') {
-            sibling_line_gate(package, &held, &facts, rule, ctx.clone())
-        } else {
-            evaluate_applies(&held_record_gate(rule), &held, package, &facts, ctx.clone())
-        };
+        let gate = pool_line_gate(package, &held, &facts, rule, ctx.clone());
         if !gate.includes() {
             continue;
         }
+        // The line's open prerequisite prints beside the choice it grants.
+        let source = match &gate {
+            Gate::Situational(condition) => format!("{} ({condition})", rule.label),
+            _ => rule.label.clone(),
+        };
         let amount = grant_amount(grant.amount, &held, package, &facts, ctx);
         let amount = if amount.den == 0 { 0 } else { amount.num / amount.den };
         let name = if pool != FEAT_POOL {
@@ -443,8 +444,8 @@ fn feat_budget_of_seed(package: &SheetRulePackage, input: &CharacterInput, base:
             sources: Vec::new(),
         });
         row.granted += amount;
-        if !row.sources.contains(&rule.label) {
-            row.sources.push(rule.label.clone());
+        if !row.sources.contains(&source) {
+            row.sources.push(source);
         }
         for list in grant.lists {
             row.admits.get_or_insert_with(Vec::new).extend(admitted_sets(list));

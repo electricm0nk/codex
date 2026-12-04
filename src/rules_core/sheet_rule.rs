@@ -1860,6 +1860,12 @@ impl<'a> Evaluator<'a> {
         let f = self.facts;
         match what {
             Holdable::Alignment(_) => f.alignment.is_none(),
+            // A race no race or monster record is (`PRERACE:1,TYPE=Raptor` converted as `type_raptor`, an eidolon's
+            // form) is another creature's: a companion's, which the character record does not carry.
+            Holdable::Race(id) => {
+                f.race.is_none()
+                    || !["race", "monster"].iter().any(|kind| self.package.rules_of_kind(kind).any(|r| r.id == *id || split_rule_id(&r.id).2 == id.as_str()))
+            }
             Holdable::Deity(_) => f.deity.is_none(),
             Holdable::AlignmentMatchesDeity
             | Holdable::DeityInPantheon(_)
@@ -2993,6 +2999,18 @@ pub fn sibling_line_gate(
         return Gate::Include;
     }
     Evaluator::new(package, held, facts, ctx).printing_undecided().applies(&line_gate(package, rule))
+}
+
+/// The gate of a held rule's pool line (a `BONUS:ABILITYPOOL` grant): a `#` sibling's [`sibling_line_gate`], a
+/// principal's [`held_record_gate`], each with a leaf over a fact the character record does not carry undecided
+/// ([`Evaluator::undecided_leaf`]). Such a line is open to pick and its `Situational` words are the prerequisite the
+/// pool prints beside the choice: the sheet prints the rule (a deity's alignment, a companion's race) rather than
+/// closing the choice as though the character had been checked.
+pub fn pool_line_gate(package: &SheetRulePackage, held: &HeldSet, facts: &CharacterFacts, rule: &SheetRule, ctx: EvalContext) -> Gate {
+    if rule.id.contains('#') {
+        return sibling_line_gate(package, held, facts, rule, ctx);
+    }
+    Evaluator::new(package, held, facts, ctx).printing_undecided().applies(&held_record_gate(rule))
 }
 
 /// A held record's own `applies` read as the gate of its own line: without the record's own
