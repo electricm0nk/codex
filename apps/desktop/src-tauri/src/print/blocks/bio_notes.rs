@@ -30,7 +30,7 @@ pub fn bio_notes(sources: &SheetSources) -> SheetBlock {
         rows.push(SheetRow::new("No campaign lists this character.", Vec::<String>::new()));
     }
     for campaign in &sources.request.campaigns {
-        rows.push(SheetRow::new(format!("Campaign: {}", campaign.name), Vec::<String>::new()).with_notes(campaign.description.split('\n').map(str::to_owned)));
+        rows.push(SheetRow::new(format!("Campaign: {}", campaign.name), Vec::<String>::new()).with_markdown(&campaign.description));
     }
     SheetBlock::new("Bio and Campaign Notes", rows).on_new_page()
 }

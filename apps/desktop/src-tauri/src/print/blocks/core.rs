@@ -34,7 +34,7 @@ pub fn name_campaign(sources: &SheetSources) -> SheetBlock {
 /// under the heading Details: the Details panel's fields as a form (`detail` rows: Alignment …
 /// Eyes from the bio, Size and Vision as the panel shows them, Race, Class and level, Player; an
 /// empty field prints its label over a blank line); then the Biography tab's text and each
-/// campaign's description (`text` rows, a paragraph per line; an
+/// campaign's description (`text` rows, their Markdown as `markdown.rs` reads it; an
 /// empty Biography and no campaign print nothing). The look ends the page with ruled lines.
 pub fn character_details(sources: &SheetSources) -> SheetBlock {
     let summary = &sources.loaded.summary;
@@ -57,7 +57,7 @@ pub fn character_details(sources: &SheetSources) -> SheetBlock {
     ];
     let mut rows: Vec<SheetRow> = details.into_iter().map(|(label, value)| SheetRow::new(label, [value]).of_kind("detail")).collect();
     // The Bio page prints only when its box is ticked (E4.1), so its notes always join its details.
-    let text = |label: &str, body: &str| SheetRow::new(label, Vec::<String>::new()).with_notes(body.lines().map(str::to_owned)).of_kind("text");
+    let text = |label: &str, body: &str| SheetRow::new(label, Vec::<String>::new()).with_markdown(body).of_kind("text");
     if !bio.biography.trim().is_empty() {
         rows.push(text("Biography", &bio.biography));
     }

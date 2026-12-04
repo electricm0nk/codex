@@ -16,6 +16,7 @@ mod core;
 mod extras;
 mod feats;
 mod gear;
+pub(crate) mod markdown;
 mod math;
 mod notes;
 mod progression;

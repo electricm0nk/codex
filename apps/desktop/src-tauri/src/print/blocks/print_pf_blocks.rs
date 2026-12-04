@@ -3602,6 +3602,72 @@ fn print_pf_blocks_notes_section_prints_only_when_ticked() {
     assert!(on_pages[0].trim() == "Notes", "the page holds the title and its ruled lines only: {:?}", on_pages[0]);
 }
 
+/// The characters a PDF prints in a bold face: each bold font's ToUnicode map, read back.
+fn bold_characters(pdf: &[u8]) -> std::collections::BTreeSet<char> {
+    let document = lopdf::Document::load_mem(pdf).expect("the PDF parses");
+    let mut printed = std::collections::BTreeSet::new();
+    for object in document.objects.values() {
+        let Ok(font) = object.as_dict() else { continue };
+        let bold = font.get(b"BaseFont").and_then(|name| name.as_name()).is_ok_and(|name| String::from_utf8_lossy(name).contains("Bold"));
+        let Ok(map) = font.get(b"ToUnicode").and_then(|map| map.as_reference()) else { continue };
+        if !bold {
+            continue;
+        }
+        let stream = document.get_object(map).and_then(|map| map.as_stream()).expect("a ToUnicode map is a stream");
+        let cmap = String::from_utf8_lossy(&stream.decompressed_content().unwrap_or_else(|_| stream.content.clone())).into_owned();
+        // Every `<glyph> <text>` pair: the second hex string is the UTF-16 text the glyph prints.
+        for section in cmap.split("beginbfchar").skip(1) {
+            let body = section.split("endbfchar").next().unwrap_or_default();
+            let hexes: Vec<&str> = body.split(['<', '>']).map(str::trim).filter(|hex| !hex.is_empty()).collect();
+            for pair in hexes.chunks(2).filter(|pair| pair.len() == 2) {
+                let units: Vec<u16> = pair[1].as_bytes().chunks(4).filter_map(|unit| u16::from_str_radix(std::str::from_utf8(unit).ok()?, 16).ok()).collect();
+                printed.extend(char::decode_utf16(units).filter_map(Result::ok));
+            }
+        }
+    }
+    printed
+}
+
+/// The Notes, Biography and campaign text is Markdown (the editor stores Markdown): the sheet
+/// prints it as text, never as Typst code. `**word**` prints the word in bold with no asterisks;
+/// a line `#import "x"` prints those characters; the "Import Errors" heading prints without its
+/// `##` and its lines as a list. Aldric, the Notes section alone and the Bio section, Letter.
+#[test]
+#[ignore = "slow"]
+fn print_pf_blocks_notes_and_biography_print_their_markdown() {
+    const MARKDOWN: &str = "## Import Errors\n\n- Wand of Frost: not in our books\n- Fireball: not on the class list\n\nI am **jinxed** today, *alas*.\n#import \"x\"\nSee [the map](https://example.org/map).";
+    let root = seeded("notes-markdown", ALDRIC_ID);
+    let notes_only = PrintRequest { paper: Paper::Letter, sections: Some(only(Section::Notes)), ..PrintRequest::default() };
+    with_notes(&root, &MARKDOWN.replace("**jinxed**", "jinxed"));
+    let plain_bold = bold_characters(&render(&root, &notes_only));
+    with_notes(&root, MARKDOWN);
+    let pdf = render(&root, &notes_only);
+    if let Ok(out) = std::env::var("PRINT_PF_BLOCKS_OUT") {
+        std::fs::create_dir_all(&out).expect("the output dir is creatable");
+        std::fs::write(Path::new(&out).join("notes-markdown.pdf"), &pdf).expect("the PDF writes");
+    }
+    // The extracted text, its spaces dropped: the extractor spaces a change of face (`alas .`).
+    let squeezed = |text: &str| text.split_whitespace().collect::<String>();
+    let text = pdf_text(&pdf);
+    for raw in ["**", "##", "-Wand", "-Fireball", "*alas*", "[themap]", "(https://"] {
+        assert!(!squeezed(&text).contains(raw), "`{raw}` is Markdown, not printed text: {text}");
+    }
+    for printed in ["Import Errors• Wand of Frost: not in our books", "• Fireball: not on the class list", "I am jinxed today, alas.", "#import \"x\"", "See the map."] {
+        assert!(squeezed(&text).contains(&squeezed(printed)), "`{printed}` prints: {text}");
+    }
+    let added: Vec<char> = bold_characters(&pdf).difference(&plain_bold).copied().collect();
+    assert!(!added.is_empty() && added.iter().all(|letter| "jinxed".contains(*letter)), "the bold word adds its letters to the bold face, and only they: {added:?}");
+
+    let bio = CharacterBioDto { biography: MARKDOWN.to_owned(), ..load_character_bio_at_root(&root).expect("the bio loads") };
+    save_character_bio_at_root(&root, &bio).expect("the bio saves");
+    let bio_only = PrintRequest { paper: Paper::Letter, sections: Some(only(Section::Bio)), campaigns: vec![CampaignNote { name: "Rise".to_owned(), description: "- **Sandpoint**".to_owned() }] };
+    let text = pdf_text(&render(&root, &bio_only));
+    for printed in ["Biography Import Errors • Wand of Frost", "#import \"x\"", "Rise • Sandpoint"] {
+        assert!(squeezed(&text).contains(&squeezed(printed)), "the Bio page prints `{printed}`: {text}");
+    }
+    assert!(!text.contains("**") && !text.contains("##"), "the Bio page prints no Markdown marks: {text}");
+}
+
 /// The page-1 looks whose block titles print in the shared title box (SD-41 `decisions.md §34` (1)):
 /// the 11 sections the operator named, in 9 look files (`square-block` holds Hit Points,
 /// Initiative and Encumbrance, and its Conditions box, in the same style).
