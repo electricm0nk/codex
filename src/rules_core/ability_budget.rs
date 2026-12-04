@@ -400,7 +400,8 @@ fn class_feature_grants_holding(
             _ => rule.label.clone(),
         };
         let amount = grant_amount(amount, &held, package, &facts, ctx);
-        let amount = if amount.den == 0 { 0 } else { amount.num / amount.den };
+        // Each copy of a repeatable record grants its picks (Minor Magic twice: two spells).
+        let amount = if amount.den == 0 { 0 } else { amount.num / amount.den } * held.copies(id);
         let row = pools.entry(pool.to_owned()).or_default();
         row.0 += amount;
         if amount != 0 && !row.1.contains(&source) {
@@ -419,7 +420,7 @@ fn class_feature_grants_holding(
                 item_tags: Vec::new(),
             });
             let amount = grant_amount(&offer.count, &held, package, &facts, ctx);
-            let amount = if amount.den == 0 { 0 } else { amount.num / amount.den };
+            let amount = if amount.den == 0 { 0 } else { amount.num / amount.den } * held.copies(&rule.id);
             let row = pools.entry(pool.to_owned()).or_default();
             row.0 += amount;
             if amount != 0 && !row.1.contains(&rule.label) {
@@ -436,7 +437,7 @@ fn class_feature_grants_holding(
             }
             let ctx = EvalContext { holder_class: entry.holder_class.clone(), spell_level: entry.spell_level.unwrap_or(0), item_tags: Vec::new() };
             let amount = grant_amount(&offer.count, &held, package, &facts, ctx);
-            let amount = if amount.den == 0 { 0 } else { amount.num / amount.den };
+            let amount = if amount.den == 0 { 0 } else { amount.num / amount.den } * held.copies(id);
             let row = pools.entry(parameter_pool(rule)).or_default();
             row.0 += amount;
             let label = display_label(rule);
@@ -2224,6 +2225,71 @@ mod tests {
         assert_eq!(facts.choices.get(MINOR_MAGIC).map(Vec::as_slice), Some(&[("acid_splash".to_owned(), "Acid Splash".to_owned())][..]));
     }
 
+    /// A `MULT:YES`, `STACK:NO` pick taken twice with two different choices: Minor Magic (`cr_abilities_class.lst`,
+    /// `MULT:YES STACK:NO CHOOSE:SPELLS`) as a Rogue 4's two talents, Acid Splash then Light. Each copy grants its
+    /// own spell pick, both spells are held and the character's facts read both; the same spell a third time is
+    /// refused.
+    #[test]
+    #[ignore = "slow"]
+    fn ability_budget_class_features_minor_magic_taken_twice_holds_both_spells() {
+        use crate::rules_core::character_input::AbilitySelection;
+        const MINOR_MAGIC: &str = "core_rulebook:class_feature:rogue_talent_minor_magic";
+        let pool = "rogue_talent_minor_magic_choice";
+        let pick = |pool: &str, level: u8, target: Option<&str>| AbilitySelection {
+            subtab: SubTab::ClassFeatures.id().to_owned(),
+            pool: pool.to_owned(),
+            record_key: MINOR_MAGIC.to_owned(),
+            level,
+            target: target.map(str::to_owned),
+        };
+        let mut input = input_for(&load_sweep_fixture().expect("census fixture"), "rogue", 4);
+        input.chosen.ability_selections =
+            vec![pick("rogue_talent", 2, None), pick(pool, 2, Some("Acid Splash")), pick("rogue_talent", 4, None), pick(pool, 4, Some("Light"))];
+        let budget = ability_budget(package(), &input, SubTab::ClassFeatures);
+        assert_eq!(row(&budget, &format!("abilities.budget.class_features.{pool}.granted")), 2, "each copy grants a spell");
+        assert_eq!(row(&budget, &format!("abilities.budget.class_features.{pool}.remaining")), 0);
+        for spell in ["Acid Splash", "Light"] {
+            let held = format!("{pool}:{MINOR_MAGIC}{TARGET_SEPARATOR}{spell}");
+            assert!(budget.held.iter().any(|pick| pick.id == held), "{held} in {:?}", budget.held);
+            assert!(budget.refusal(package(), &held).is_some(), "{spell} a second time is refused");
+        }
+        let facts = CharacterFacts::from_character(&input, &compute_pilot_base_chassis(&input));
+        let chosen: Vec<&str> = facts.choices.get(MINOR_MAGIC).map(|v| v.iter().map(|(_, name)| name.as_str()).collect()).unwrap_or_default();
+        assert_eq!(chosen, ["Acid Splash", "Light"]);
+    }
+
+    /// The favored class bonus hit point taken twice (a Fighter 2 favoring Fighter, at levels 1 and 2) reads +2;
+    /// the second is not refused as already held.
+    #[test]
+    fn ability_budget_favored_class_the_hit_point_taken_twice_reads_two() {
+        use crate::rules_core::character_input::{AbilitySelection, SelectedChoice};
+        let mut input = level_one_with(&[]);
+        input.chosen.class_levels = vec![CharacterClassLevel { class_id: "class:fighter".to_owned(), level: 2 }];
+        input.chosen.selected_choices.push(SelectedChoice { choice_set_id: FAVORED_CLASS_CHOICE_ID.to_owned(), selection_id: "class:fighter".to_owned() });
+        let pick = |level: u8| AbilitySelection { subtab: "favored_class".to_owned(), pool: FAVORED_BONUS_POOL.to_owned(), record_key: FAVORED_HIT_POINT.to_owned(), level, target: None };
+        input.chosen.ability_selections = vec![pick(1)];
+        let budget = favored_class_budget(package(), &input, 0);
+        assert_eq!(budget.refusal(package(), &format!("{FAVORED_BONUS_POOL}:{FAVORED_HIT_POINT}")), None, "a second hit point may be taken");
+        input.chosen.ability_selections.push(pick(2));
+        assert_eq!(favored_class_bonus_taken(&input), (2, 0));
+    }
+
+    /// Resonant Power ~ Physical Enhancement (Occult Adventures, `oa_abilities_class.lst:1116`): its pool line opens at
+    /// `OccultistTransmutationFocus` 3, and Transmutation Implement Focus (`:1014`, `MULT:YES STACK:YES`) adds 1 per
+    /// copy. An Occultist 20 of the transmutation school holding three copies is granted the pool; one copy is not.
+    #[test]
+    fn ability_budget_class_features_resonant_power_opens_at_three_copies_of_its_implement_focus() {
+        let input = input_for(&load_sweep_fixture().expect("census fixture"), "occultist", 20);
+        let school = "occult_adventures:class_feature:occultist_implement_school_transmutation".to_owned();
+        let focus = "occult_adventures:class_feature:occultist_transmutation_implement_focus".to_owned();
+        let granted = |copies: usize| {
+            let held: Vec<String> = std::iter::once(school.clone()).chain(std::iter::repeat_n(focus.clone(), copies)).collect();
+            class_feature_grants_holding(package(), &input, &held, SubTab::ClassFeatures).get("occultist_physical_enhancement").map_or(0, |(n, _)| *n)
+        };
+        assert_eq!(granted(1), 0, "one copy does not open the line");
+        assert!(granted(3) > 0, "three copies open it");
+    }
+
     /// One named site of E3.27's population: Master Caster (Adventurer's Guide, Aspis Agency Secret,
     /// `ADD:SPELLCASTER|Bard,Inquisitor,Mesmerist`): the agent's spellcasting advances in one of three classes. The
     /// Class Features sub-tab offers the three as the pick's target; a typed language list (`Raven Master ~ Companion
@@ -2643,14 +2709,12 @@ mod tests {
     }
 
     /// The open kanban card that owns each cause a class-granted choice site is not reachable for, by the cause's
-    /// opening words (decisions.md D-25): Resonant Power ~ Physical Enhancement's gate needs three copies of one
-    /// repeatable record (E2.9, a repeatable pick counts once per copy); Vow Monk's gate names `Allow Vows`, a record
-    /// the converter did not convert (E2.11, which removes this table). Companion Andoren Falconry's pool line is open
+    /// opening words (decisions.md D-25): Vow Monk's gate names `Allow Vows`, a record the converter did not convert
+    /// (E2.11, which removes this table). Companion Andoren Falconry's pool line is open
     /// (its gate reads the companion's race) but nothing grants the record: PCGen gives it to the companion by a
     /// Pathfinder `FOLLOWER:` companion modifier, which the converter reads for Starfinder only. It is the only
     /// `no seed` site; E2.4 holds it, blocked on the write scope its receipt names.
     const UNREACHABLE_CARDS: &[(&str, &str)] = &[
-        ("engine gate: the gate is not met with every rule raising its variables held", "E2.9"),
         ("engine gate: the gate names a record the converter did not convert", "E2.11"),
         ("no seed:", "E2.4"),
     ];
@@ -2901,6 +2965,17 @@ mod tests {
                     }
                     if let Some(id) = rules_the_value_raises(&grants, pool).into_iter().find(|id| granted(&[raised.clone(), vec![id.clone()]].concat())) {
                         return Some((input.clone(), [raised, vec![id]].concat()));
+                    }
+                    // Third try: more copies of each repeatable rule the gates read or raise (Resonant Power ~ Physical
+                    // Enhancement opens at three copies of Transmutation Implement Focus).
+                    let mut both: Vec<String> = principals.iter().chain(&raised).cloned().collect();
+                    both.sort();
+                    both.dedup();
+                    let repeatable: Vec<String> = both.iter().filter(|id| package().rule(id).is_some_and(|rule| rule.repeatable)).cloned().collect();
+                    if !repeatable.is_empty()
+                        && let Some(copies) = (1..8).map(|more| both.iter().cloned().chain((0..more).flat_map(|_| repeatable.iter().cloned())).collect::<Vec<_>>()).find(|copies| granted(copies))
+                    {
+                        return Some((input.clone(), copies));
                     }
                     first.get_or_insert((input, principals));
                     None

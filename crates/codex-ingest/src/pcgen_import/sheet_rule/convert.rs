@@ -2112,6 +2112,9 @@ fn convert_token(ctx: &mut RecordCtx, acc: &mut Acc, out: &mut Converted, key: &
             acc.print = matches!(head.as_str(), "YES" | "EXPORT" | "QUALIFY" | "");
         }
         "MULT" => acc.repeatable = v.eq_ignore_ascii_case("YES"),
+        // `STACK` is not carried: the engine counts each held copy of a repeatable record (`HeldSet::copies`), as
+        // PCGen applies every `BONUS` once per association whatever `STACK` says; `STACK:NO` only refuses the same
+        // choice twice, which the pick's own target already refuses.
         "STACK" => {}
         "NAMEISPI" => {
             if v.eq_ignore_ascii_case("YES") {
