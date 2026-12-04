@@ -203,6 +203,19 @@ def casting_classes(root):
             yield f"class:{path.stem}", path.parts[-3], key, source["path"], kind, tokens, cast, known
 
 
+def opens_a_slot(line):
+    """Whether a level row's CAST token gives a daily number: a column above 0-level, or a 0-level count above 0.
+    A lone 0-level column of 0 is cantrips cast at will (the Medium's knacks at levels 1-3)."""
+    columns = next((token[5:].split(",") for token in line.split("\t") if token.startswith("CAST:")), [])
+    return len(columns) > 1 or any(column.strip() not in ("", "0") for column in columns)
+
+
+def slotless_levels(lines, cast, levels):
+    """The levels whose CAST row in force (the last at or below the level) gives no daily number."""
+    in_force = lambda level: max((row for row in cast if row[0] <= level), default=None)
+    return {level for level in levels if (row := in_force(level)) is None or not opens_a_slot(lines[row[1] - 1])}
+
+
 SAMPLE_LEVELS = (1, 4, 10, 20)
 
 
@@ -264,7 +277,9 @@ def class_rows(root, engine):
             if families is None:
                 sys.exit(f"{class_id}: no engine rows; run --dump-engine first")
             engine_text = "; ".join(f"L{level} {seen['status']}: " + ",".join(f"{name}={seen[name]}" for name in ENGINE_FAMILIES) for level, seen in sorted(families.items()))
-            lacking = lambda name: ",".join(str(level) for level, seen in sorted(families.items()) if not seen[name])
+            slotless = slotless_levels(lst_lines(root, path), cast, families)
+            lacking = lambda name: ",".join(str(level) for level, seen in sorted(families.items())
+                                            if not seen[name] and not (name == "per_day" and level in slotless))
             missing = []
             if kind == "other: psionics":
                 missing.append("no spell surface reads a power row")

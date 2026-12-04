@@ -1,0 +1,558 @@
+//! Casting rows for the casters whose own class code grounds none: per-day, spells-known and
+//! spellbook-size rows for Inquisitor, Oracle, Summoner, Antipaladin, Adept, the six Occult
+//! Adventures casters, Magus, the vigilante Warlock and Cabalist, and the bestiary racial casters
+//! (Guardian Naga, Spirit Naga, Sorcerer/Cleric (Arcane)).
+//!
+//! Every number is the class's own level table, transcribed from the pinned PCGen oracle's class
+//! level rows (`CAST:` and `KNOWN:`, each column from spell level 0; file and lines above each
+//! table). A row holds from its class level until the next row, as PCGen reads it. The ids are the
+//! shapes the per-day model, the add-spell windows and the printed spell page read:
+//! `class_spell.<book>.<class>.{base,total}_spells_per_day.spell_level_<n>`,
+//! `....spells_known.spell_level_<n>` and `....spellbook_size.*`.
+
+#[allow(unused_imports)]
+pub(crate) use super::*;
+
+/// One class level row: the class level it starts at, its line in the oracle file, `CAST:` and
+/// `KNOWN:` columns.
+type Row = (u8, u32, &'static [i16], &'static [i16]);
+
+/// A per-day table by class level, the shape [`ground_spellbook_size`] reads.
+type PerDayTable = fn(u8) -> [Option<i16>; 10];
+
+#[derive(Clone, Copy)]
+enum Stat {
+    Intelligence,
+    Wisdom,
+    Charisma,
+}
+
+#[derive(Clone, Copy)]
+enum Known {
+    /// Casts from its whole list, or from a book.
+    None,
+    /// The `KNOWN:` columns.
+    Table,
+    /// Occultist: "Each implement school adds one spell per spell level of that school of magic to
+    /// the occultist's spell list", with `2+((OccultistLVL+2)/4)` schools
+    /// (`oa_abilities_class.lst:983`).
+    PerImplementSchool,
+}
+
+struct TabledCaster {
+    slug: &'static str,
+    /// The book segment of the ids.
+    book: &'static str,
+    name: &'static str,
+    source: &'static str,
+    stat: Stat,
+    known: Known,
+    /// A spellbook class: the wizard's spellbook rule, borrowed (ruling D-22).
+    spellbook: Option<PerDayTable>,
+    rows: &'static [Row],
+}
+
+const CASTERS: &[TabledCaster] = &[
+    caster("antipaladin", "apg", "Antipaladin", "Advanced Player's Guide", Stat::Charisma, Known::None, None, ANTIPALADIN_ROWS),
+    caster("inquisitor", "apg", "Inquisitor", "Advanced Player's Guide", Stat::Wisdom, Known::Table, None, INQUISITOR_ROWS),
+    caster("oracle", "apg", "Oracle", "Advanced Player's Guide", Stat::Charisma, Known::Table, None, ORACLE_ROWS),
+    caster("summoner", "apg", "Summoner", "Advanced Player's Guide", Stat::Charisma, Known::Table, None, SUMMONER_ROWS),
+    caster("guardian_naga", "b1", "Guardian Naga", "Bestiary", Stat::Charisma, Known::Table, None, GUARDIAN_NAGA_ROWS),
+    caster("sorcerer_cleric_arcane", "ce", "Sorcerer/Cleric (Arcane)", "Core Essentials", Stat::Charisma, Known::Table, None, SORCERER_CLERIC_ARCANE_ROWS),
+    caster("spirit_naga", "b1", "Spirit Naga", "Bestiary", Stat::Charisma, Known::Table, None, SPIRIT_NAGA_ROWS),
+    caster("adept", "crb", "Adept", "Core Rulebook", Stat::Wisdom, Known::None, None, ADEPT_ROWS),
+    caster("medium", "oa", "Medium", "Occult Adventures", Stat::Charisma, Known::Table, None, MEDIUM_ROWS),
+    caster("mesmerist", "oa", "Mesmerist", "Occult Adventures", Stat::Charisma, Known::Table, None, MESMERIST_ROWS),
+    caster("occultist", "oa", "Occultist", "Occult Adventures", Stat::Intelligence, Known::PerImplementSchool, None, OCCULTIST_ROWS),
+    caster("psychic", "oa", "Psychic", "Occult Adventures", Stat::Intelligence, Known::Table, None, PSYCHIC_ROWS),
+    caster("psychic_detective", "oa", "Psychic Detective", "Occult Adventures", Stat::Intelligence, Known::Table, None, PSYCHIC_DETECTIVE_ROWS),
+    caster("spiritualist", "oa", "Spiritualist", "Occult Adventures", Stat::Wisdom, Known::Table, None, SPIRITUALIST_ROWS),
+    caster("vcabalist", "ui", "Cabalist", "Ultimate Intrigue", Stat::Intelligence, Known::None, Some(vcabalist_per_day), VCABALIST_ROWS),
+    caster("vwarlock", "ui", "Warlock", "Ultimate Intrigue", Stat::Intelligence, Known::None, Some(vwarlock_per_day), VWARLOCK_ROWS),
+    caster("magus", "um", "Magus", "Ultimate Magic", Stat::Intelligence, Known::None, Some(magus_per_day), MAGUS_ROWS),
+];
+
+#[allow(clippy::too_many_arguments)]
+const fn caster(
+    slug: &'static str,
+    book: &'static str,
+    name: &'static str,
+    source: &'static str,
+    stat: Stat,
+    known: Known,
+    spellbook: Option<PerDayTable>,
+    rows: &'static [Row],
+) -> TabledCaster {
+    TabledCaster { slug, book, name, source, stat, known, spellbook, rows }
+}
+
+fn tabled_caster(class_id: &str) -> Option<&'static TabledCaster> {
+    let slug = class_id.strip_prefix("class:").unwrap_or(class_id);
+    CASTERS.iter().find(|caster| caster.slug == slug)
+}
+
+/// The row in force at `level`: the last one starting at or below it.
+fn row_at(rows: &'static [Row], level: u8) -> Option<&'static Row> {
+    rows.iter().rev().find(|row| row.0 <= level)
+}
+
+fn per_day_array(rows: &'static [Row], level: u8) -> [Option<i16>; 10] {
+    let mut table = [None; 10];
+    if let Some((_, _, cast, _)) = row_at(rows, level) {
+        for (spell_level, count) in cast.iter().enumerate().take(10) {
+            table[spell_level] = Some(*count);
+        }
+    }
+    table
+}
+
+fn magus_per_day(level: u8) -> [Option<i16>; 10] {
+    per_day_array(MAGUS_ROWS, level)
+}
+
+fn vwarlock_per_day(level: u8) -> [Option<i16>; 10] {
+    per_day_array(VWARLOCK_ROWS, level)
+}
+
+fn vcabalist_per_day(level: u8) -> [Option<i16>; 10] {
+    per_day_array(VCABALIST_ROWS, level)
+}
+
+/// Spells known by spell level at `class_level` for a tabled caster with a known rule; `None` for
+/// any other class. Read by [`super::spells_known_table`].
+pub(super) fn tabled_spells_known(class_id: &str, class_level: u8) -> Option<Vec<Option<i16>>> {
+    let caster = tabled_caster(class_id)?;
+    let (_, _, cast, known) = row_at(caster.rows, class_level)?;
+    match caster.known {
+        Known::None => None,
+        Known::Table => Some(known.iter().map(|count| Some(*count)).collect()),
+        Known::PerImplementSchool => Some(vec![Some(implement_schools(class_level)); cast.len()]),
+    }
+}
+
+fn implement_schools(level: u8) -> i16 {
+    2 + (i16::from(level) + 2) / 4
+}
+
+/// Pushes the per-day (base and total), spells-known and spellbook-size rows of every tabled caster
+/// among the character's classes.
+pub(super) fn explain_tabled_caster_spell_rows(
+    input: &CharacterInput,
+    ability_modifiers: &AbilityModifiers,
+    explanations: &mut Vec<ComputationExplanation>,
+) {
+    for class_level in &input.chosen.class_levels {
+        let Some(caster) = tabled_caster(&class_level.class_id) else {
+            continue;
+        };
+        let level = class_level.level;
+        let Some((_, _, cast, _)) = row_at(caster.rows, level) else {
+            continue;
+        };
+        let TabledCaster { slug, book, name, source, .. } = caster;
+        let (stat_name, modifier) = match caster.stat {
+            Stat::Intelligence => ("Intelligence", ability_modifiers.intelligence),
+            Stat::Wisdom => ("Wisdom", ability_modifiers.wisdom),
+            Stat::Charisma => ("Charisma", ability_modifiers.charisma),
+        };
+        let prefix = format!("class_spell.{book}.{slug}");
+        let table = format!("the {source} {name} class table");
+        for (spell_level, base) in cast.iter().enumerate() {
+            // A 0-level column of 0 is cantrips cast at will: no daily number.
+            if spell_level == 0 && *base == 0 {
+                continue;
+            }
+            explanations.push(ComputationExplanation {
+                id: format!("{prefix}.base_spells_per_day.spell_level_{spell_level}"),
+                value: *base,
+                detail: format!("{name} base spells per day at {name} level {level}, spell level {spell_level}: {base}, from {table}"),
+            });
+            let bonus = ability_bonus_spells(modifier, spell_level as i16);
+            explanations.push(ComputationExplanation {
+                id: format!("{prefix}.total_spells_per_day.spell_level_{spell_level}"),
+                value: base + bonus,
+                detail: format!(
+                    "{name} spells per day at {name} level {level}, spell level {spell_level}: {} = {base} from {table} + {bonus} bonus from {stat_name} modifier {modifier} (none for 0-level spells)",
+                    base + bonus
+                ),
+            });
+        }
+        for (spell_level, known) in tabled_spells_known(&class_level.class_id, level).unwrap_or_default().iter().enumerate() {
+            let Some(known) = known else { continue };
+            let rule = match caster.known {
+                Known::PerImplementSchool => format!(
+                    "one per implement school; {known} implement schools at {name} level {level} (2 + (level + 2) / 4, the {source} implements rule)"
+                ),
+                _ => format!("from {table}"),
+            };
+            explanations.push(ComputationExplanation {
+                id: format!("{prefix}.spells_known.spell_level_{spell_level}"),
+                value: *known,
+                detail: format!("{name} spells known at {name} level {level}, spell level {spell_level}: {known}, {rule}"),
+            });
+        }
+        if let Some(per_day) = caster.spellbook {
+            ground_spellbook_size(
+                &format!("{book}.{slug}"),
+                &class_level.class_id,
+                name,
+                level,
+                ability_modifiers.intelligence,
+                per_day,
+                true,
+                explanations,
+            );
+        }
+    }
+}
+
+/// `apg_classes.lst:226-242`.
+const ANTIPALADIN_ROWS: &[Row] = &[
+    (4, 226, &[0, 0], &[]),
+    (5, 227, &[0, 1], &[]),
+    (6, 228, &[0, 1], &[]),
+    (7, 229, &[0, 1, 0], &[]),
+    (8, 230, &[0, 1, 1], &[]),
+    (9, 231, &[0, 2, 1], &[]),
+    (10, 232, &[0, 2, 1, 0], &[]),
+    (11, 233, &[0, 2, 1, 1], &[]),
+    (12, 234, &[0, 2, 2, 1], &[]),
+    (13, 235, &[0, 3, 2, 1, 0], &[]),
+    (14, 236, &[0, 3, 2, 1, 1], &[]),
+    (15, 237, &[0, 3, 2, 2, 1], &[]),
+    (16, 238, &[0, 3, 3, 2, 1], &[]),
+    (17, 239, &[0, 4, 3, 2, 1], &[]),
+    (18, 240, &[0, 4, 3, 2, 2], &[]),
+    (19, 241, &[0, 4, 3, 3, 2], &[]),
+    (20, 242, &[0, 4, 4, 3, 3], &[]),
+];
+/// `apg_classes.lst:65-84`.
+const INQUISITOR_ROWS: &[Row] = &[
+    (1, 65, &[0, 1], &[4, 2]),
+    (2, 66, &[0, 2], &[5, 3]),
+    (3, 67, &[0, 3], &[6, 4]),
+    (4, 68, &[0, 3, 1], &[6, 4, 2]),
+    (5, 69, &[0, 4, 2], &[6, 4, 3]),
+    (6, 70, &[0, 4, 3], &[6, 4, 4]),
+    (7, 71, &[0, 4, 3, 1], &[6, 5, 4, 2]),
+    (8, 72, &[0, 4, 4, 2], &[6, 5, 4, 3]),
+    (9, 73, &[0, 5, 4, 3], &[6, 5, 4, 4]),
+    (10, 74, &[0, 5, 4, 3, 1], &[6, 5, 5, 4, 2]),
+    (11, 75, &[0, 5, 4, 4, 2], &[6, 6, 5, 4, 3]),
+    (12, 76, &[0, 5, 5, 4, 3], &[6, 6, 5, 4, 4]),
+    (13, 77, &[0, 5, 5, 4, 3, 1], &[6, 6, 5, 5, 4, 2]),
+    (14, 78, &[0, 5, 5, 4, 4, 2], &[6, 6, 6, 5, 4, 3]),
+    (15, 79, &[0, 5, 5, 5, 4, 3], &[6, 6, 6, 5, 4, 4]),
+    (16, 80, &[0, 5, 5, 5, 4, 3, 1], &[6, 6, 6, 5, 5, 4, 2]),
+    (17, 81, &[0, 5, 5, 5, 4, 4, 2], &[6, 6, 6, 6, 5, 4, 3]),
+    (18, 82, &[0, 5, 5, 5, 5, 4, 3], &[6, 6, 6, 6, 5, 4, 4]),
+    (19, 83, &[0, 5, 5, 5, 5, 5, 4], &[6, 6, 6, 6, 5, 5, 4]),
+    (20, 84, &[0, 5, 5, 5, 5, 5, 5], &[6, 6, 6, 6, 6, 5, 5]),
+];
+/// `apg_classes.lst:115-134`.
+const ORACLE_ROWS: &[Row] = &[
+    (1, 115, &[0, 3], &[4, 2]),
+    (2, 116, &[0, 4], &[5, 2]),
+    (3, 117, &[0, 5], &[5, 3]),
+    (4, 118, &[0, 6, 3], &[6, 3, 1]),
+    (5, 119, &[0, 6, 4], &[6, 4, 2]),
+    (6, 120, &[0, 6, 5, 3], &[7, 4, 2, 1]),
+    (7, 121, &[0, 6, 6, 4], &[7, 5, 3, 2]),
+    (8, 122, &[0, 6, 6, 5, 3], &[8, 5, 3, 2, 1]),
+    (9, 123, &[0, 6, 6, 6, 4], &[8, 5, 4, 3, 2]),
+    (10, 124, &[0, 6, 6, 6, 5, 3], &[9, 5, 4, 3, 2, 1]),
+    (11, 125, &[0, 6, 6, 6, 6, 4], &[9, 5, 5, 4, 3, 2]),
+    (12, 126, &[0, 6, 6, 6, 6, 5, 3], &[9, 5, 5, 4, 3, 2, 1]),
+    (13, 127, &[0, 6, 6, 6, 6, 6, 4], &[9, 5, 5, 4, 4, 3, 2]),
+    (14, 128, &[0, 6, 6, 6, 6, 6, 5, 3], &[9, 5, 5, 4, 4, 3, 2, 1]),
+    (15, 129, &[0, 6, 6, 6, 6, 6, 6, 4], &[9, 5, 5, 4, 4, 4, 3, 2]),
+    (16, 130, &[0, 6, 6, 6, 6, 6, 6, 5, 3], &[9, 5, 5, 4, 4, 4, 3, 2, 1]),
+    (17, 131, &[0, 6, 6, 6, 6, 6, 6, 6, 4], &[9, 5, 5, 4, 4, 4, 3, 3, 2]),
+    (18, 132, &[0, 6, 6, 6, 6, 6, 6, 6, 5, 3], &[9, 5, 5, 4, 4, 4, 3, 3, 2, 1]),
+    (19, 133, &[0, 6, 6, 6, 6, 6, 6, 6, 6, 4], &[9, 5, 5, 4, 4, 4, 3, 3, 3, 2]),
+    (20, 134, &[0, 6, 6, 6, 6, 6, 6, 6, 6, 6], &[9, 5, 5, 4, 4, 4, 3, 3, 3, 3]),
+];
+/// `apg_classes.lst:149-168`.
+const SUMMONER_ROWS: &[Row] = &[
+    (1, 149, &[0, 1], &[4, 2]),
+    (2, 150, &[0, 2], &[5, 3]),
+    (3, 151, &[0, 3], &[6, 4]),
+    (4, 152, &[0, 3, 1], &[6, 4, 2]),
+    (5, 153, &[0, 4, 2], &[6, 4, 3]),
+    (6, 154, &[0, 4, 3], &[6, 4, 4]),
+    (7, 155, &[0, 4, 3, 1], &[6, 5, 4, 2]),
+    (8, 156, &[0, 4, 4, 2], &[6, 5, 4, 3]),
+    (9, 157, &[0, 5, 4, 3], &[6, 5, 4, 4]),
+    (10, 158, &[0, 5, 4, 3, 1], &[6, 5, 5, 4, 2]),
+    (11, 159, &[0, 5, 4, 4, 2], &[6, 6, 5, 4, 3]),
+    (12, 160, &[0, 5, 5, 4, 3], &[6, 6, 5, 4, 4]),
+    (13, 161, &[0, 5, 5, 4, 3, 1], &[6, 6, 5, 5, 4, 2]),
+    (14, 162, &[0, 5, 5, 4, 4, 2], &[6, 6, 6, 5, 4, 3]),
+    (15, 163, &[0, 5, 5, 5, 4, 3], &[6, 6, 6, 5, 4, 4]),
+    (16, 164, &[0, 5, 5, 5, 4, 3, 1], &[6, 6, 6, 5, 5, 4, 2]),
+    (17, 165, &[0, 5, 5, 5, 4, 4, 2], &[6, 6, 6, 6, 5, 4, 3]),
+    (18, 166, &[0, 5, 5, 5, 5, 4, 3], &[6, 6, 6, 6, 5, 4, 4]),
+    (19, 167, &[0, 5, 5, 5, 5, 5, 4], &[6, 6, 6, 6, 5, 5, 4]),
+    (20, 168, &[0, 5, 5, 5, 5, 5, 5], &[6, 6, 6, 6, 6, 5, 5]),
+];
+/// `b1_classes_race.lst:51-51`.
+const GUARDIAN_NAGA_ROWS: &[Row] = &[
+    (12, 51, &[0, 6, 6, 6, 4], &[8, 5, 4, 3, 2]),
+];
+/// `ce_classes_race.lst:139-158`.
+const SORCERER_CLERIC_ARCANE_ROWS: &[Row] = &[
+    (1, 139, &[5, 3], &[4, 2]),
+    (2, 140, &[6, 4], &[5, 2]),
+    (3, 141, &[6, 5], &[5, 3]),
+    (4, 142, &[6, 6, 3], &[6, 3, 1]),
+    (5, 143, &[6, 6, 4], &[6, 4, 2]),
+    (6, 144, &[6, 6, 5, 3], &[7, 4, 2, 1]),
+    (7, 145, &[6, 6, 6, 4], &[7, 5, 3, 2]),
+    (8, 146, &[6, 6, 6, 5, 3], &[8, 5, 3, 2, 1]),
+    (9, 147, &[6, 6, 6, 6, 4], &[8, 5, 4, 3, 2]),
+    (10, 148, &[6, 6, 6, 6, 5, 3], &[9, 5, 4, 3, 2, 1]),
+    (11, 149, &[6, 6, 6, 6, 6, 4], &[9, 5, 5, 4, 3, 2]),
+    (12, 150, &[6, 6, 6, 6, 6, 5, 3], &[9, 5, 5, 4, 3, 2, 1]),
+    (13, 151, &[6, 6, 6, 6, 6, 6, 4], &[9, 5, 5, 4, 4, 3, 2]),
+    (14, 152, &[6, 6, 6, 6, 6, 6, 5, 3], &[9, 5, 5, 4, 4, 3, 2, 1]),
+    (15, 153, &[6, 6, 6, 6, 6, 6, 6, 4], &[9, 5, 5, 4, 4, 4, 3, 2]),
+    (16, 154, &[6, 6, 6, 6, 6, 6, 6, 5, 3], &[9, 5, 5, 4, 4, 4, 3, 2, 1]),
+    (17, 155, &[6, 6, 6, 6, 6, 6, 6, 6, 4], &[9, 5, 5, 4, 4, 4, 3, 3, 2]),
+    (18, 156, &[6, 6, 6, 6, 6, 6, 6, 6, 5, 3], &[9, 5, 5, 4, 4, 4, 3, 3, 2, 1]),
+    (19, 157, &[6, 6, 6, 6, 6, 6, 6, 6, 6, 4], &[9, 5, 5, 4, 4, 4, 3, 3, 3, 2]),
+    (20, 158, &[6, 6, 6, 6, 6, 6, 6, 6, 6, 6], &[9, 5, 5, 4, 4, 4, 3, 3, 3, 3]),
+];
+/// `b1_classes_race.lst:61-61`.
+const SPIRIT_NAGA_ROWS: &[Row] = &[
+    (10, 61, &[0, 6, 6, 4], &[7, 5, 3, 2]),
+];
+/// `cr_classes.lst:504-523`.
+const ADEPT_ROWS: &[Row] = &[
+    (1, 504, &[3, 1], &[]),
+    (2, 505, &[3, 1], &[]),
+    (3, 506, &[3, 2], &[]),
+    (4, 507, &[3, 2, 0], &[]),
+    (5, 508, &[3, 2, 1], &[]),
+    (6, 509, &[3, 2, 1], &[]),
+    (7, 510, &[3, 3, 2], &[]),
+    (8, 511, &[3, 3, 2, 0], &[]),
+    (9, 512, &[3, 3, 2, 1], &[]),
+    (10, 513, &[3, 3, 2, 1], &[]),
+    (11, 514, &[3, 3, 3, 2], &[]),
+    (12, 515, &[3, 3, 3, 2, 0], &[]),
+    (13, 516, &[3, 3, 3, 2, 1], &[]),
+    (14, 517, &[3, 3, 3, 2, 1], &[]),
+    (15, 518, &[3, 3, 3, 3, 2], &[]),
+    (16, 519, &[3, 3, 3, 3, 2, 0], &[]),
+    (17, 520, &[3, 3, 3, 3, 2, 1], &[]),
+    (18, 521, &[3, 3, 3, 3, 2, 1], &[]),
+    (19, 522, &[3, 3, 3, 3, 3, 2], &[]),
+    (20, 523, &[3, 3, 3, 3, 3, 2], &[]),
+];
+/// `oa_classes.lst:23-42`.
+const MEDIUM_ROWS: &[Row] = &[
+    (1, 23, &[0], &[2]),
+    (2, 24, &[0], &[3]),
+    (3, 25, &[0], &[4]),
+    (4, 26, &[0, 1], &[4, 2]),
+    (5, 27, &[0, 1], &[5, 3]),
+    (6, 28, &[0, 1], &[5, 4]),
+    (7, 29, &[0, 1, 1], &[6, 4, 2]),
+    (8, 30, &[0, 1, 1], &[6, 4, 3]),
+    (9, 31, &[0, 2, 1], &[6, 5, 4]),
+    (10, 32, &[0, 2, 1, 1], &[6, 5, 4, 2]),
+    (11, 33, &[0, 2, 1, 1], &[6, 5, 4, 3]),
+    (12, 34, &[0, 2, 2, 1], &[6, 6, 5, 4]),
+    (13, 35, &[0, 3, 2, 1, 1], &[6, 6, 5, 4, 2]),
+    (14, 36, &[0, 3, 2, 1, 1], &[6, 6, 5, 4, 3]),
+    (15, 37, &[0, 3, 2, 2, 1], &[6, 6, 6, 5, 4]),
+    (16, 38, &[0, 3, 3, 2, 1], &[6, 6, 6, 5, 4]),
+    (17, 39, &[0, 4, 3, 2, 1], &[6, 6, 6, 5, 4]),
+    (18, 40, &[0, 4, 3, 2, 2], &[6, 6, 6, 6, 5]),
+    (19, 41, &[0, 4, 3, 3, 2], &[6, 6, 6, 6, 5]),
+    (20, 42, &[0, 4, 4, 3, 2], &[6, 6, 6, 6, 5]),
+];
+/// `oa_classes.lst:53-72`.
+const MESMERIST_ROWS: &[Row] = &[
+    (1, 53, &[0, 1], &[4, 2]),
+    (2, 54, &[0, 2], &[5, 3]),
+    (3, 55, &[0, 3], &[6, 4]),
+    (4, 56, &[0, 3, 1], &[6, 4, 2]),
+    (5, 57, &[0, 4, 2], &[6, 4, 3]),
+    (6, 58, &[0, 4, 3], &[6, 4, 4]),
+    (7, 59, &[0, 4, 3, 1], &[6, 5, 4, 2]),
+    (8, 60, &[0, 4, 4, 2], &[6, 5, 4, 3]),
+    (9, 61, &[0, 5, 4, 3], &[6, 5, 4, 4]),
+    (10, 62, &[0, 5, 4, 3, 1], &[6, 5, 5, 4, 2]),
+    (11, 63, &[0, 5, 4, 4, 2], &[6, 6, 5, 4, 3]),
+    (12, 64, &[0, 5, 5, 4, 3], &[6, 6, 5, 4, 4]),
+    (13, 65, &[0, 5, 5, 4, 3, 1], &[6, 6, 5, 5, 4, 2]),
+    (14, 66, &[0, 5, 5, 4, 4, 2], &[6, 6, 6, 5, 4, 3]),
+    (15, 67, &[0, 5, 5, 5, 4, 3], &[6, 6, 6, 5, 4, 4]),
+    (16, 68, &[0, 5, 5, 5, 4, 3, 1], &[6, 6, 6, 5, 5, 4, 2]),
+    (17, 69, &[0, 5, 5, 5, 4, 4, 2], &[6, 6, 6, 6, 5, 4, 3]),
+    (18, 70, &[0, 5, 5, 5, 5, 4, 3], &[6, 6, 6, 6, 5, 4, 4]),
+    (19, 71, &[0, 5, 5, 5, 5, 5, 4], &[6, 6, 6, 6, 5, 5, 4]),
+    (20, 72, &[0, 5, 5, 5, 5, 5, 5], &[6, 6, 6, 6, 6, 5, 5]),
+];
+/// `oa_classes.lst:85-104`.
+const OCCULTIST_ROWS: &[Row] = &[
+    (1, 85, &[0, 1], &[]),
+    (2, 86, &[0, 2], &[]),
+    (3, 87, &[0, 3], &[]),
+    (4, 88, &[0, 3, 1], &[]),
+    (5, 89, &[0, 4, 2], &[]),
+    (6, 90, &[0, 4, 3], &[]),
+    (7, 91, &[0, 4, 3, 1], &[]),
+    (8, 92, &[0, 4, 4, 2], &[]),
+    (9, 93, &[0, 5, 4, 3], &[]),
+    (10, 94, &[0, 5, 4, 3, 1], &[]),
+    (11, 95, &[0, 5, 4, 4, 2], &[]),
+    (12, 96, &[0, 5, 5, 4, 3], &[]),
+    (13, 97, &[0, 5, 5, 4, 3, 1], &[]),
+    (14, 98, &[0, 5, 5, 4, 4, 2], &[]),
+    (15, 99, &[0, 5, 5, 5, 4, 3], &[]),
+    (16, 100, &[0, 5, 5, 5, 4, 3, 1], &[]),
+    (17, 101, &[0, 5, 5, 5, 4, 4, 2], &[]),
+    (18, 102, &[0, 5, 5, 5, 5, 4, 3], &[]),
+    (19, 103, &[0, 5, 5, 5, 5, 5, 4], &[]),
+    (20, 104, &[0, 5, 5, 5, 5, 5, 5], &[]),
+];
+/// `oa_classes.lst:118-137`.
+const PSYCHIC_ROWS: &[Row] = &[
+    (1, 118, &[0, 3], &[4, 2]),
+    (2, 119, &[0, 4], &[5, 2]),
+    (3, 120, &[0, 5], &[5, 3]),
+    (4, 121, &[0, 6, 3], &[6, 3, 1]),
+    (5, 122, &[0, 6, 4], &[6, 4, 2]),
+    (6, 123, &[0, 6, 5, 3], &[7, 4, 2, 1]),
+    (7, 124, &[0, 6, 6, 4], &[7, 5, 3, 2]),
+    (8, 125, &[0, 6, 6, 5, 3], &[8, 5, 3, 2, 1]),
+    (9, 126, &[0, 6, 6, 6, 4], &[8, 5, 4, 3, 2]),
+    (10, 127, &[0, 6, 6, 6, 5, 3], &[9, 5, 4, 3, 2, 1]),
+    (11, 128, &[0, 6, 6, 6, 6, 4], &[9, 5, 5, 4, 3, 2]),
+    (12, 129, &[0, 6, 6, 6, 6, 5, 3], &[9, 5, 5, 4, 3, 2, 1]),
+    (13, 130, &[0, 6, 6, 6, 6, 6, 4], &[9, 5, 5, 4, 4, 3, 2]),
+    (14, 131, &[0, 6, 6, 6, 6, 6, 5, 3], &[9, 5, 5, 4, 4, 3, 2, 1]),
+    (15, 132, &[0, 6, 6, 6, 6, 6, 6, 4], &[9, 5, 5, 4, 4, 4, 3, 2]),
+    (16, 133, &[0, 6, 6, 6, 6, 6, 6, 5, 3], &[9, 5, 5, 4, 4, 4, 3, 2, 1]),
+    (17, 134, &[0, 6, 6, 6, 6, 6, 6, 6, 4], &[9, 5, 5, 4, 4, 4, 3, 3, 2]),
+    (18, 135, &[0, 6, 6, 6, 6, 6, 6, 6, 5, 3], &[9, 5, 5, 4, 4, 4, 3, 3, 2, 1]),
+    (19, 136, &[0, 6, 6, 6, 6, 6, 6, 6, 6, 4], &[9, 5, 5, 4, 4, 4, 3, 3, 3, 2]),
+    (20, 137, &[0, 6, 6, 6, 6, 6, 6, 6, 6, 6], &[9, 5, 5, 4, 4, 4, 3, 3, 3, 3]),
+];
+/// `oa_classes.lst:195-214`.
+const PSYCHIC_DETECTIVE_ROWS: &[Row] = &[
+    (1, 195, &[0, 1], &[4, 2]),
+    (2, 196, &[0, 2], &[5, 3]),
+    (3, 197, &[0, 3], &[6, 4]),
+    (4, 198, &[0, 3, 1], &[6, 4, 2]),
+    (5, 199, &[0, 4, 2], &[6, 4, 3]),
+    (6, 200, &[0, 4, 3], &[6, 4, 4]),
+    (7, 201, &[0, 4, 3, 1], &[6, 5, 4, 2]),
+    (8, 202, &[0, 4, 4, 2], &[6, 5, 4, 3]),
+    (9, 203, &[0, 5, 4, 3], &[6, 5, 4, 4]),
+    (10, 204, &[0, 5, 4, 3, 1], &[6, 5, 5, 4, 2]),
+    (11, 205, &[0, 5, 4, 4, 2], &[6, 6, 5, 4, 3]),
+    (12, 206, &[0, 5, 5, 4, 3], &[6, 6, 5, 4, 4]),
+    (13, 207, &[0, 5, 5, 4, 3, 1], &[6, 6, 5, 5, 4, 2]),
+    (14, 208, &[0, 5, 5, 4, 4, 2], &[6, 6, 6, 5, 4, 3]),
+    (15, 209, &[0, 5, 5, 5, 4, 3], &[6, 6, 6, 5, 4, 4]),
+    (16, 210, &[0, 5, 5, 5, 4, 3, 1], &[6, 6, 6, 5, 5, 4, 2]),
+    (17, 211, &[0, 5, 5, 5, 4, 4, 2], &[6, 6, 6, 6, 5, 4, 3]),
+    (18, 212, &[0, 5, 5, 5, 5, 4, 3], &[6, 6, 6, 6, 5, 4, 4]),
+    (19, 213, &[0, 5, 5, 5, 5, 5, 4], &[6, 6, 6, 6, 5, 5, 4]),
+    (20, 214, &[0, 5, 5, 5, 5, 5, 5], &[6, 6, 6, 6, 6, 5, 5]),
+];
+/// `oa_classes.lst:151-170`.
+const SPIRITUALIST_ROWS: &[Row] = &[
+    (1, 151, &[0, 1], &[4, 2]),
+    (2, 152, &[0, 2], &[5, 3]),
+    (3, 153, &[0, 3], &[6, 4]),
+    (4, 154, &[0, 3, 1], &[6, 4, 2]),
+    (5, 155, &[0, 4, 2], &[6, 4, 3]),
+    (6, 156, &[0, 4, 3], &[6, 4, 4]),
+    (7, 157, &[0, 4, 3, 1], &[6, 5, 4, 2]),
+    (8, 158, &[0, 4, 4, 2], &[6, 5, 4, 3]),
+    (9, 159, &[0, 5, 4, 3], &[6, 5, 4, 4]),
+    (10, 160, &[0, 5, 4, 3, 1], &[6, 5, 5, 4, 2]),
+    (11, 161, &[0, 5, 4, 4, 2], &[6, 6, 5, 4, 3]),
+    (12, 162, &[0, 5, 5, 4, 3], &[6, 6, 5, 4, 4]),
+    (13, 163, &[0, 5, 5, 4, 3, 1], &[6, 6, 5, 5, 4, 2]),
+    (14, 164, &[0, 5, 5, 4, 4, 2], &[6, 6, 6, 5, 4, 3]),
+    (15, 165, &[0, 5, 5, 5, 4, 3], &[6, 6, 6, 5, 4, 4]),
+    (16, 166, &[0, 5, 5, 5, 4, 3, 1], &[6, 6, 6, 5, 5, 4, 2]),
+    (17, 167, &[0, 5, 5, 5, 4, 4, 2], &[6, 6, 6, 6, 5, 4, 3]),
+    (18, 168, &[0, 5, 5, 5, 5, 4, 3], &[6, 6, 6, 6, 5, 4, 4]),
+    (19, 169, &[0, 5, 5, 5, 5, 5, 4], &[6, 6, 6, 6, 5, 5, 4]),
+    (20, 170, &[0, 5, 5, 5, 5, 5, 5], &[6, 6, 6, 6, 6, 5, 5]),
+];
+/// `ui_classes.lst:47-66`.
+const VCABALIST_ROWS: &[Row] = &[
+    (1, 47, &[3, 1], &[]),
+    (2, 48, &[4, 2], &[]),
+    (3, 49, &[4, 3], &[]),
+    (4, 50, &[4, 3, 1], &[]),
+    (5, 51, &[4, 4, 2], &[]),
+    (6, 52, &[5, 4, 3], &[]),
+    (7, 53, &[5, 4, 3, 1], &[]),
+    (8, 54, &[5, 4, 4, 2], &[]),
+    (9, 55, &[5, 5, 4, 3], &[]),
+    (10, 56, &[5, 5, 4, 3, 1], &[]),
+    (11, 57, &[5, 5, 4, 4, 2], &[]),
+    (12, 58, &[5, 5, 5, 4, 3], &[]),
+    (13, 59, &[5, 5, 5, 4, 3, 1], &[]),
+    (14, 60, &[5, 5, 5, 4, 4, 2], &[]),
+    (15, 61, &[5, 5, 5, 5, 4, 3], &[]),
+    (16, 62, &[5, 5, 5, 5, 4, 3, 1], &[]),
+    (17, 63, &[5, 5, 5, 5, 4, 4, 2], &[]),
+    (18, 64, &[5, 5, 5, 5, 5, 4, 3], &[]),
+    (19, 65, &[5, 5, 5, 5, 5, 5, 4], &[]),
+    (20, 66, &[5, 5, 5, 5, 5, 5, 5], &[]),
+];
+/// `ui_classes.lst:20-39`.
+const VWARLOCK_ROWS: &[Row] = &[
+    (1, 20, &[3, 1], &[]),
+    (2, 21, &[4, 2], &[]),
+    (3, 22, &[4, 3], &[]),
+    (4, 23, &[4, 3, 1], &[]),
+    (5, 24, &[4, 4, 2], &[]),
+    (6, 25, &[5, 4, 3], &[]),
+    (7, 26, &[5, 4, 3, 1], &[]),
+    (8, 27, &[5, 4, 4, 2], &[]),
+    (9, 28, &[5, 5, 4, 3], &[]),
+    (10, 29, &[5, 5, 4, 3, 1], &[]),
+    (11, 30, &[5, 5, 4, 4, 2], &[]),
+    (12, 31, &[5, 5, 5, 4, 3], &[]),
+    (13, 32, &[5, 5, 5, 4, 3, 1], &[]),
+    (14, 33, &[5, 5, 5, 4, 4, 2], &[]),
+    (15, 34, &[5, 5, 5, 5, 4, 3], &[]),
+    (16, 35, &[5, 5, 5, 5, 4, 3, 1], &[]),
+    (17, 36, &[5, 5, 5, 5, 4, 4, 2], &[]),
+    (18, 37, &[5, 5, 5, 5, 5, 4, 3], &[]),
+    (19, 38, &[5, 5, 5, 5, 5, 5, 4], &[]),
+    (20, 39, &[5, 5, 5, 5, 5, 5, 5], &[]),
+];
+/// `um_classes.lst:15-34`.
+const MAGUS_ROWS: &[Row] = &[
+    (1, 15, &[3, 1], &[]),
+    (2, 16, &[4, 2], &[]),
+    (3, 17, &[4, 3], &[]),
+    (4, 18, &[4, 3, 1], &[]),
+    (5, 19, &[4, 4, 2], &[]),
+    (6, 20, &[5, 4, 3], &[]),
+    (7, 21, &[5, 4, 3, 1], &[]),
+    (8, 22, &[5, 4, 4, 2], &[]),
+    (9, 23, &[5, 5, 4, 3], &[]),
+    (10, 24, &[5, 5, 4, 3, 1], &[]),
+    (11, 25, &[5, 5, 4, 4, 2], &[]),
+    (12, 26, &[5, 5, 5, 4, 3], &[]),
+    (13, 27, &[5, 5, 5, 4, 3, 1], &[]),
+    (14, 28, &[5, 5, 5, 4, 4, 2], &[]),
+    (15, 29, &[5, 5, 5, 5, 4, 3], &[]),
+    (16, 30, &[5, 5, 5, 5, 4, 3, 1], &[]),
+    (17, 31, &[5, 5, 5, 5, 4, 4, 2], &[]),
+    (18, 32, &[5, 5, 5, 5, 5, 4, 3], &[]),
+    (19, 33, &[5, 5, 5, 5, 5, 5, 4], &[]),
+    (20, 34, &[5, 5, 5, 5, 5, 5, 5], &[]),
+];

@@ -25,6 +25,7 @@ mod apg_class_witch_chassis_resolves;
 mod barbarian_level_up_grants_every_new_explanation;
 mod bard_level_up_grants_every_new_explanation;
 mod caster_level_per_casting_class;
+mod casting_rows_for_tabled_casters;
 mod choice_pick_links_within_its_namespace;
 mod class_chassis_and_hit_points_pin;
 mod class_skill_bonus_follows_class_record;

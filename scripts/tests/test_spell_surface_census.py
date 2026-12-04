@@ -53,6 +53,17 @@ class Levels(unittest.TestCase):
         self.assertEqual(C.sample_levels([(4, 9), (5, 10)], []), [4, 10, 20])
         self.assertEqual(C.sample_levels([], [(1, 3)]), [1, 4, 10, 20])
 
+    def test_a_cast_row_opens_a_slot_unless_it_is_only_cantrips_at_will(self):
+        self.assertTrue(C.opens_a_slot("4\tCAST:0,0"))  # a 1st-level column, even of 0 (bonus spells fill it)
+        self.assertTrue(C.opens_a_slot("1\tCAST:3,1"))
+        self.assertTrue(C.opens_a_slot("1\tCAST:5"))
+        self.assertFalse(C.opens_a_slot("1\tCAST:0\tKNOWN:2"))
+
+    def test_a_level_without_a_slot_needs_no_per_day_row(self):
+        lines = ["CLASS:Medium\tHD:8", "1\tCAST:0\tKNOWN:2", "4\tCAST:0,1\tKNOWN:4,2"]
+        _, cast, _ = C.class_stanza(lines, "Medium")
+        self.assertEqual(C.slotless_levels(lines, cast, [1, 4, 10, 20]), {1})
+
 
 class BookNumber(unittest.TestCase):
     def test_a_stated_line_is_the_book_number_and_an_unstated_one_reads_the_borrowed_ruling(self):
