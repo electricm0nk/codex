@@ -229,8 +229,9 @@ deferrals P-3 and P-4. An earlier quote that says "stc-46" is kept as the operat
 - This lifts `scope-draft.md §7`'s "Test VMs" non-goal for this one use. Host changes and the operator's desktop
   stay out of scope.
 - **Lead defaults the operator may overrule:** (1) the guest keeps its build cache between runs and is wiped only
-  before a merge check and at E7.1; (2) the wipe uses the old `token` method (the owner's other session asked for
-  that until the webhook is proven); (3) it switches on for cards dispatched after C3 lands; a card that is
+  before a merge check and at E7.1; (2) the wipe uses the webhook reset (changed 2026-12-04: this session proved it at 03:35:03Z, the reset ran in
+  50 s; the owner's other session then relayed "switch to the webhook... Stop using the `token` field", and the
+  lab runbook's Reset paragraph records the same procedure; the `token` method is not used); (3) it switches on for cards dispatched after C3 lands; a card that is
   running finishes the old way.
 - Why it was not used before: no script in the repo knew the guest; STC-44 used it by hand
   (`../stc-44-test-and-package-hygiene/decisions.md §18`).

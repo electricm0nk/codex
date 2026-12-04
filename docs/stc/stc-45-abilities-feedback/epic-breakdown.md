@@ -78,9 +78,12 @@ runs the command there, and brings back the log and a result file (host, SHA, co
 guest is held or does not answer in 20 s, the same command runs here under the 3-cargo limit, and the result file
 says `host: local` with the reason. Either way the caller gets the real exit code.
 (b) **The guest keeps its build cache between runs.** It is wiped only when the caller passes `--clean` (the merge
-checks and E7.1 do). The wipe uses the existing reset with the `token` method (the secrets are read from Vault at
-run time and are never printed, logged or written to a file in the repo; the webhook method is not used until the
-operator says so). The guest's address and the Vault path come from the environment or a config file outside the
+checks and E7.1 do). The wipe uses the webhook reset (`decisions.md §11e`): read the Vault entry fresh, strip whitespace from `url`,
+`POST {}` to it with the header named by `header` set to `integration_token`. The answer is 204 in every case: a
+response header `X-Semaphore-Task-Id` means the reset started; without it the script stops and reports (no retry
+loop). Then it waits for the guest's SSH host key to change and removes the old key from `known_hosts` before it
+logs in. It does not reset while a `Deploy terminus KVM host` run is in progress. The secrets are read at run
+time and are never printed, logged or written to a file in the repo; the `token` field is not used. The guest's address and the Vault path come from the environment or a config file outside the
 repo's code paths, never a literal in a script.
 (c) **It is the default, by mechanism.** `scripts/verify.sh` goes through the door unless `--local` is given. The
 dispatch prefix (`workflow-instruction.md §2.1`) tells every agent to run its tests through the door. The run
