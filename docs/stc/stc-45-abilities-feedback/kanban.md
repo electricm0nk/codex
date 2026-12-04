@@ -89,7 +89,21 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E4.10 | The path for a new Pathfinder book | fable | todo | E4.9 | import | 1 | — | C | |
 | E4.11 | Adventurer's Armory 2 and Melee Tactics Toolbox | opus | todo | E4.10 | import | 1 | — | C | |
 | E4.12 | Drizzt is a starter character | opus | todo | E4.11 | import | 1 | hub | C | |
-| E4.13 | Clear the difference table | opus | todo | E4.12 | import | 1 | — | C | |
+| E4.13a | The comparison reads the engine rows it skips (656 rows of the table) | opus | todo | E4.12 | import | 1 | — | C | |
+| E4.13b | A skill's parts are engine rows (4268 rows of the table) | opus | todo | E4.13a | import | 1 | — | C | |
+| E4.13c | The parts of the totals are engine rows (638 rows of the table) | opus | todo | E4.13b | import | 1 | — | C | |
+| E4.13d | Armour and shield lines, the check penalty and the speed in armour (658 rows of the table) | opus | todo | E4.13c | import | 1 | — | C | |
+| E4.13e | Weights and the load (1305 rows of the table) | opus | todo | E4.13d | import | 1 | — | C | |
+| E4.13f | A weapon row names the item (686 rows of the table) | opus | todo | E4.13e | import | 1 | — | C | |
+| E4.13g | Special abilities and granted feats the sheet lacks (488 rows of the table) | opus | todo | E4.13f | import | 1 | — | C | |
+| E4.13h | Casting numbers with no engine row (360 rows of the table) | opus | todo | E4.13g | import | 1 | — | C | |
+| E4.13i | Races: Tiefling, Aasimar, darkvision, spell-like abilities (178 rows of the table) | opus | todo | E4.13h | import | 1 | — | C | |
+| E4.13j | Worn items the totals miss (76 rows of the table) | opus | todo | E4.13i | import | 1 | — | C | |
+| E4.13k | Class numbers (49 rows of the table) | opus | todo | E4.13j | import | 1 | — | C | |
+| E4.13l | The two refused files (441 rows of the table) | opus | todo | E4.13k | import | 1 | — | C | |
+| E4.13m | Starfinder names, bulk and credits (30 rows of the table) | opus | todo | E4.13l | import | 1 | — | C | |
+| E4.13n | The operator's rulings on the rule differences (112 rows of the table) | opus | todo | E4.13m | import | 1 | — | C | |
+| E4.13 | Clear the difference table | opus | todo | E4.13n | import | 1 | — | C | |
 | E4.MC | Merge check for Epic 4 | fable | todo | E4.13 | import | all | — | C | |
 | E5.1 | The editor and its round trip | opus | complete | C0 | editor | no | — | B | `artifacts/epic_5/E5.1_cycle_receipt.md` / `8a7cd448fa` |
 | E5.2 | Wikilinks, image drop, autosave, the limit | opus | complete | E5.1 | editor | no | — | B | `artifacts/epic_5/E5.2_cycle_receipt.md` / `02c88dad8e` |

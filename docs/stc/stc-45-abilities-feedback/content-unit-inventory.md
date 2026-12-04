@@ -48,7 +48,7 @@ and no `ruled` entry covers it.
 |---|---|---|
 | Committed test characters | 0 | `ls tests/fixtures/pcg_characters/*/*.pcg 2>/dev/null \| awk 'END{print NR}'` |
 | Pathfinder 1e classes we hold (one build each) | not measured | E1.3: `ls data/sheet_rules/*/class/ \| awk '/\.json$/' \| sort -u \| awk 'END{print NR}'` (E1.3 confirms the folder name and removes prestige and NPC classes by a named rule) |
-| Differences | not measured; Aonghus alone: 28 explained rows + 7 seen defects | E1.7: the row count of `artifacts/epic_1/difference-table.tsv` |
+| Differences | 10818 rows, 77 mechanisms, 23 cards over 62 compared files (E1.7, `python3 scripts/oracle_harness/check_difference_table.py artifacts/epic_1/difference-table.tsv --lists tests/fixtures/pcg_characters --mechanisms artifacts/epic_1/e1.7/mechanisms.tsv --board kanban.md`, paths from the package folder and the repo root); at authoring: not measured, Aonghus alone 28 explained rows + 7 seen defects | E1.7: the row count of `artifacts/epic_1/difference-table.tsv` |
 | Local sample files (never committed) | 2 + 36 | `ls ~/workspace/outbox/codex/samples/*.pcg \| wc -l`; `find ~/workspace/outbox/codex/samples/github -name '*.pcg' \| awk 'END{print NR}'` |
 | Body slots each character fills | 16 | `awk '/pub enum BodySlot/,/^}/' src/rules_core/body_slots.rs \| awk '/^    [A-Z][A-Za-z]*,/' \| awk 'END{print NR}'` (not run today; the 16 names are in `intake.md` 5e) |
 

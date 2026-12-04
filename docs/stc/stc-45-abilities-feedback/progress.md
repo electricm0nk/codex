@@ -153,6 +153,29 @@ Each is a cheap check of the pre-change tree, not the card's full acceptance com
 
 (A card that needs a ruling writes its question here: what blocks, what was tried, the exact ruling needed.)
 
+### E1.7 — the rule differences, put once (D-5, Q-4; card E4.13n applies the replies)
+
+Each row below is a difference today and stays one until a reply (`decisions.md §12` D-5). **None blocks a card
+before E4.13n.** The rows are in `artifacts/epic_1/difference-table.tsv` under the mechanism named; the rule is
+quoted from the ledger row E1.2 removed (`artifacts/epic_1/e1.2/ledger-rows-removed.tsv`). The ruling needed for
+each: **"Codex's rule stands"** (the lead then writes a `ruled` row naming your reply) or **"match PCGen"** (a card
+changes Codex).
+
+| Q | Mechanism | Rows | The rule, quoted | What PCGen prints |
+|---|---|---|---|---|
+| Q-E1.7-1 | `baseline-attack-figure` | 90 (53 builds) | "Codex's melee figure (combat.baseline_melee_attack_bonus) is the attack of the melee weapon in hand, its enhancement and finesse included" | "PCGen's ATTACK.MELEE is base attack + Strength + size with no weapon", and it prints every iterative attack (`20/15/10`) where Codex's figure is one number; the ranged figure differs the same way |
+| Q-E1.7-2 | `domain-slot-counted-apart` | 2 (pf_Cleric) | "the Cleric's domain slot is its own row (class_chassis.cleric.domain_spell_slot)" | "PCGen's per day is 3+1, counted here as 4" |
+| Q-E1.7-3 | `one-skill-per-craft-perform-profession` | 4 (pf_Paladin, pf_Rogue) | "Codex holds one Craft, one Perform and one Profession skill (skill.total.craft, .perform, .profession)" | "PCGen keeps one per specialty" (Perform (Dance), Profession (Merchant), Craft (Traps), Profession (Cook)) |
+| Q-E1.7-4 | `carried-weapon-attack-as-if-wielded` | 1 (pf_Cleric) | "the crossbow is carried, and Codex's carried row is the attack as if wielded, a light crossbow in both hands" | its Light Crossbow line carries "the one-handed firing penalty" (−2) |
+| Q-E1.7-5 | `two-weapon-penalty-not-in-the-weapon-row` | 5 (pf_Rogue 2; investigator, unchained_rogue, vigilante 1 each) | "Codex's weapon attack row is one attack with that weapon" (the two-weapon numbers are Codex's own rows `combat.weapon_attack_bonus.two_weapon_main_hand` / `_off_hand`) | "PCGen's TOTALHIT for a weapon in each hand carries the two-weapon penalty" (−2 with the feat, −4 without). The three new builds are named by the same signature (a weapon in each hand, PCGen lower by 4); E1.7 did not read their PCGen lines |
+| Q-E1.7-6 | `item-outside-the-equipment-set` | 1 (pf_Paladin) | "Codex keeps every line (decisions.md §7, Q5) and holds them Not Carried, PCGen's own meaning of outside the set" | "three Gauntlet lines … are in no EQUIPSET entry; PCGen's export lists only the set's entries" |
+| Q-E1.7-7 | `custom-name-cut-at-120-characters` | 2 (sf_mechanic) | "a custom record's name is at most 120 characters …, so the Create item's name is cut" | the item's whole name (a computer with 13 named modules) |
+| Q-E1.7-8 | `pcgen-omits-the-armour-check-penalty` | 3 (sf_soldier) | "Codex applies the armor check penalty" | "PCGen's own ACCHECK exports -5 … yet its skill EXPLAIN carries no armor term" (the ledger called this `oracle-departs`: PCGen is the one off the rule) |
+| Q-E1.7-9 | `pcgen-omits-a-worn-item-skill-bonus` | 2 (sf_mechanic) | "Codex applies the record's +2" (the worn Aeon Stone's insight bonus to Perception and Sense Motive) | "PCGen's own total omits it in place" (`oracle-departs`) |
+| Q-E1.7-10 | `pcgen-lists-a-both-hands-item-twice` | 1 (pf_Paladin) | "the .pcg holds 1 piece (EQUIPNAME QUANTITY:1.0, one EQUIPSET Both Hands entry), as Codex does" | "PCGen's EQ.MERGELOC lists an item held in Both Hands once per hand" (quantity 2; `oracle-departs`) |
+| Q-E1.7-11 | `trait-number-held-by-no-record` | 1 (pf_Paladin) | "the .pcg names the trait only, its number is PCGen's data, which never enters live code (decisions.md §22)" | initiative +2 from the Chance Savior campaign trait |
+| Q-E1.7-12 | `monster-character-refused`, `drone-file-refused` | 381 + 60 | SD-42 `decisions.md §21` Q-A, a default taken and never ruled: "a drone file is a companion; import the mechanic"; "pf_goldielocks is a Great Wyrm gold dragon: Codex holds no Dragon class and no monster race as a player character" | every value of the two files. The ruling needed: **drop the two files from the compared set**, or **keep them and rule their rows**, or **make them import** (card E4.13l waits for it) |
+
 ## Cycle log
 
 | Card | Date | Status | SHA | Receipt |

@@ -13,7 +13,7 @@ status: planning — 85 cards at authoring
 
 ## §0 Parallel / serial map (read this first)
 
-85 cards at authoring, 97 with the added E8.7, E8.8, E8.10 (first numbered E8.9; found by E8.1), E3.9 (found by E3.3), C2 (the lead, `decisions.md §11d`), C3 (the lead, `decisions.md §11e`), C4 and E3.10 (found by E0.MC), E5.7 (found by E5.6), and E3.11, E3.12, E3.13 (found by E3.4) (`awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'`). `kanban.md` carries the same values
+85 cards at authoring, 111 with the added E8.7, E8.8, E8.10 (first numbered E8.9; found by E8.1), E3.9 (found by E3.3), C2 (the lead, `decisions.md §11d`), C3 (the lead, `decisions.md §11e`), C4 and E3.10 (found by E0.MC), E5.7 (found by E5.6), E3.11, E3.12, E3.13 (found by E3.4), and E4.13a – E4.13n (14 cards, found by E1.7: one per group of mechanisms of the difference table) (`awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'`). `kanban.md` carries the same values
 per row and is what the script reads.
 
 | Epic | Cards | Parallel? | Tier | Notes |
@@ -25,7 +25,7 @@ per row and is what the script reads.
 | **E3 — gear and weapons** | E3.1 – E3.9, E3.MC | lane `gear`, serial; yes-after-E1.MC | opus | E3.3 – E3.6 are engine cards under `src/rules_core/`; E3.7 and E3.8 show the numbers. E3.1, E3.2, E3.9 hold `hub`. E3.9 was found by E3.3 (discovered) and runs after E3.6, before E3.7. E3.11 – E3.13 were found by E3.4 (the damage-ability census rows no rule applies yet) |
 | **E5 — one editor** | E5.1 – E5.6 (and the added E5.7), E5.MC | lane `editor`, serial; yes-after-E1.MC | opus | Frontend only until E5.6 (print). E5.4 holds `sheet` |
 | **E8 — spells** | E8.1 – E8.9, E8.MC | lane `spells`, serial; yes-after-E1.MC; E8.4 also waits for E2.6 | opus | E8.3 holds `sheet`. E8.6 writes `print/blocks/spells.rs`; no other card does. E8.7 – E8.9 were found by E8.1 (discovered); E8.7 and E8.8 write engine code under `src/rules_core/pilot_compute/`, beside lane `engine` |
-| **E4 — the import** | E4.1 – E4.13, E4.MC | lane `import`, serial; yes-after-E2.MC and E3.MC | opus | **E4.13 is a population card:** one discovered card per mechanism of E1.7's table. **Run C** |
+| **E4 — the import** | E4.1 – E4.13, E4.MC | lane `import`, serial; yes-after-E2.MC and E3.MC | opus | **E4.13 is a population card:** E1.7's table has 77 mechanisms; 63 of them had no card and are the 14 cards E4.13a – E4.13n (`artifacts/epic_1/e1.7/mechanisms.tsv` names the card of each), serial after E4.12, before E4.13. **Run C** |
 | **E6 — Starfinder and Cyberpunk RED** | E6.1 – E6.9, E6.MC | lane `systems`, serial; yes-after-E2.MC, beside E4 | opus | E6.2 changes the shared ability code E2 finished, so it waits for E2.MC |
 | **E7 — closure** | E7.1 – E7.5 | no, lane `main` | opus | The order is binding (`workflow-instruction.md §11`) |
 
@@ -595,6 +595,76 @@ This card is `complete` when every one of those is, and the committed number in 
 Known mechanisms at authoring: the armour bonus of an unresolved item (E4.9, E4.11), names (E4.7), damage
 ability (E3.4), critical range (E3.5), iterative attacks (E3.3), firearm attack (E3.6).
 **Acceptance:** `cat tests/fixtures/pcg_characters/difference-count.txt` → `0`; the two comparison tests pass.
+
+### E4.13a — the comparison reads the engine rows it skips (opus; cargo 1) — found by E1.7
+The comparison's view (`codex_view`, `pcg_import_parity_desktop.rs`) reads a fixed list of engine rows. Read also: a special ability's row (`class_feature.*`, `race.*`, `multiclass.*`), the casting rows E8.7 and E8.8 added (`class_spell.<class>.total_spells_per_day`, `total_extracts_per_day`, `spell_save_dc`, `spells_known`, `class_chassis.<class>.caster_level`), the race's senses row, E3.3's `combat.weapon_iterative_attack.<weapon>.<n>`, a damage reduction row. Key PCGen's `Knowledge (Untrained)` line and a dodge bonus the way Codex holds them; skip a feat line with no name. A row then read that differs is a new named row of the list, not a pass.
+**Population:** the 656 rows of `artifacts/epic_1/difference-table.tsv` whose mechanism names this card in `artifacts/epic_1/e1.7/mechanisms.tsv` (`awk -F'\t' 'NR==FNR{c[$1]=$2;next} c[$5]=="E4.13a"' artifacts/epic_1/e1.7/mechanisms.tsv artifacts/epic_1/difference-table.tsv | awk 'END{print NR}'`).
+**Acceptance:** no row of either committed difference list is one of those rows, or each that remains is covered by a `ruled` row; `difference-count.txt` is lowered by the rows removed; the two comparison tests pass.
+
+### E4.13b — a skill's parts are engine rows (opus; cargo 1) — found by E1.7
+PCGen exports each skill's ranks, ability modifier, misc bonus and armour-check flag; the engine emits `skill.total.<skill>` only. Emit the parts as explanation rows (the ranks are in `skill_allocations` today) and read them in the comparison.
+**Population:** the 4268 rows of `artifacts/epic_1/difference-table.tsv` whose mechanism names this card in `artifacts/epic_1/e1.7/mechanisms.tsv` (`awk -F'\t' 'NR==FNR{c[$1]=$2;next} c[$5]=="E4.13b"' artifacts/epic_1/e1.7/mechanisms.tsv artifacts/epic_1/difference-table.tsv | awk 'END{print NR}'`).
+**Acceptance:** no row of either committed difference list is one of those rows, or each that remains is covered by a `ruled` row; `difference-count.txt` is lowered by the rows removed; the two comparison tests pass.
+
+### E4.13c — the parts of the totals are engine rows (opus; cargo 1) — found by E1.7
+`ac.base`, `ac.dodge`, the misc part of each save, of the melee and ranged attack and of initiative, the character level and the spell resistance are engine rows the comparison reads.
+**Population:** the 638 rows of `artifacts/epic_1/difference-table.tsv` whose mechanism names this card in `artifacts/epic_1/e1.7/mechanisms.tsv` (`awk -F'\t' 'NR==FNR{c[$1]=$2;next} c[$5]=="E4.13c"' artifacts/epic_1/e1.7/mechanisms.tsv artifacts/epic_1/difference-table.tsv | awk 'END{print NR}'`).
+**Acceptance:** no row of either committed difference list is one of those rows, or each that remains is covered by a `ruled` row; `difference-count.txt` is lowered by the rows removed; the two comparison tests pass.
+
+### E4.13d — armour and shield lines, the check penalty and the speed in armour (opus; cargo 1) — found by E1.7
+The worn armour's and shield's lines (total AC, check penalty, max Dex, spell failure) and the character's own three are engine rows. The check penalty the skills take equals PCGen's `ACCHECK` for mithral, darkwood, masterwork and buckler items (16 builds differ by a constant). Armour and load slow the walk speed (10 builds).
+**Population:** the 658 rows of `artifacts/epic_1/difference-table.tsv` whose mechanism names this card in `artifacts/epic_1/e1.7/mechanisms.tsv` (`awk -F'\t' 'NR==FNR{c[$1]=$2;next} c[$5]=="E4.13d"' artifacts/epic_1/e1.7/mechanisms.tsv artifacts/epic_1/difference-table.tsv | awk 'END{print NR}'`).
+**Acceptance:** no row of either committed difference list is one of those rows, or each that remains is covered by a `ruled` row; `difference-count.txt` is lowered by the rows removed; the two comparison tests pass.
+
+### E4.13e — weights and the load (opus; cargo 1) — found by E1.7
+The carried weight, the load band and the three limits are engine rows; the import comparison reads a gear line's weight on the Codex side (today it reads none, so every line differs).
+**Population:** the 1305 rows of `artifacts/epic_1/difference-table.tsv` whose mechanism names this card in `artifacts/epic_1/e1.7/mechanisms.tsv` (`awk -F'\t' 'NR==FNR{c[$1]=$2;next} c[$5]=="E4.13e"' artifacts/epic_1/e1.7/mechanisms.tsv artifacts/epic_1/difference-table.tsv | awk 'END{print NR}'`).
+**Acceptance:** no row of either committed difference list is one of those rows, or each that remains is covered by a `ruled` row; `difference-count.txt` is lowered by the rows removed; the two comparison tests pass.
+
+### E4.13f — a weapon row names the item (opus; cargo 1) — found by E1.7
+Codex's weapon rows name the base weapon; PCGen's line names the item (`Cold Iron Dagger`, `Keen Rapier`). The row names the item the character holds, so the two match, and the base damage, category and multiplier are rows. The druid build's hand conflict (PCGen prints N/A) is fixed in the build; the one unattributed attack row is attributed first.
+**Population:** the 686 rows of `artifacts/epic_1/difference-table.tsv` whose mechanism names this card in `artifacts/epic_1/e1.7/mechanisms.tsv` (`awk -F'\t' 'NR==FNR{c[$1]=$2;next} c[$5]=="E4.13f"' artifacts/epic_1/e1.7/mechanisms.tsv artifacts/epic_1/difference-table.tsv | awk 'END{print NR}'`).
+**Acceptance:** no row of either committed difference list is one of those rows, or each that remains is covered by a `ruled` row; `difference-count.txt` is lowered by the rows removed; the two comparison tests pass.
+
+### E4.13g — special abilities and granted feats the sheet lacks (opus; cargo 1) — found by E1.7
+PCGen lists a special ability no engine row names, a proficiency or bonus feat a class grants, and damage reduction from armour; the import lists feats under another name. Attribute by name form first (a mismatch reads as absent), then emit a row per ability the character has.
+**Population:** the 488 rows of `artifacts/epic_1/difference-table.tsv` whose mechanism names this card in `artifacts/epic_1/e1.7/mechanisms.tsv` (`awk -F'\t' 'NR==FNR{c[$1]=$2;next} c[$5]=="E4.13g"' artifacts/epic_1/e1.7/mechanisms.tsv artifacts/epic_1/difference-table.tsv | awk 'END{print NR}'`).
+**Acceptance:** no row of either committed difference list is one of those rows, or each that remains is covered by a `ruled` row; `difference-count.txt` is lowered by the rows removed; the two comparison tests pass.
+
+### E4.13h — casting numbers with no engine row (opus; cargo 1) — found by E1.7
+Spells per day for the spontaneous casters, the save DC per level, spells known, concentration, and a chosen spell's own caster level, DC and uses are engine rows; the import holds the class spells PCGen holds (a wizard's cantrips, an inquisitor's detect spells).
+**Population:** the 360 rows of `artifacts/epic_1/difference-table.tsv` whose mechanism names this card in `artifacts/epic_1/e1.7/mechanisms.tsv` (`awk -F'\t' 'NR==FNR{c[$1]=$2;next} c[$5]=="E4.13h"' artifacts/epic_1/e1.7/mechanisms.tsv artifacts/epic_1/difference-table.tsv | awk 'END{print NR}'`).
+**Acceptance:** no row of either committed difference list is one of those rows, or each that remains is covered by a `ruled` row; `difference-count.txt` is lowered by the rows removed; the two comparison tests pass.
+
+### E4.13i — races: Tiefling, Aasimar, darkvision, spell-like abilities (opus; cargo 1) — found by E1.7
+PCGen's export of the four Tiefling and Aasimar builds shows no racial ability modifiers or skill bonuses, and Codex applies them: find which side is wrong (the build's book set, or our record) and fix that side. Darkvision for the non-core races and the racial spell-like abilities are engine rows, and the import holds them.
+**Population:** the 178 rows of `artifacts/epic_1/difference-table.tsv` whose mechanism names this card in `artifacts/epic_1/e1.7/mechanisms.tsv` (`awk -F'\t' 'NR==FNR{c[$1]=$2;next} c[$5]=="E4.13i"' artifacts/epic_1/e1.7/mechanisms.tsv artifacts/epic_1/difference-table.tsv | awk 'END{print NR}'`).
+**Acceptance:** no row of either committed difference list is one of those rows, or each that remains is covered by a `ruled` row; `difference-count.txt` is lowered by the rows removed; the two comparison tests pass.
+
+### E4.13j — worn items the totals miss (opus; cargo 1) — found by E1.7
+A worn item's skill bonus (Bracers of Falcon's Aim, 19 builds), natural armour stacking, an item's granted skill ranks, and the AC misc, Dexterity and CMD rows whose cause E1.7 did not establish: attribute each first, then fix.
+**Population:** the 76 rows of `artifacts/epic_1/difference-table.tsv` whose mechanism names this card in `artifacts/epic_1/e1.7/mechanisms.tsv` (`awk -F'\t' 'NR==FNR{c[$1]=$2;next} c[$5]=="E4.13j"' artifacts/epic_1/e1.7/mechanisms.tsv artifacts/epic_1/difference-table.tsv | awk 'END{print NR}'`).
+**Acceptance:** no row of either committed difference list is one of those rows, or each that remains is covered by a `ruled` row; `difference-count.txt` is lowered by the rows removed; the two comparison tests pass.
+
+### E4.13k — class numbers (opus; cargo 1) — found by E1.7
+Multiclass base saves, the Unchained Monk's base attack and Will, the antipaladin's Charisma to saves, Uncanny Dodge in flat-footed AC, Fast Movement, the dragon disciple's ability boost, Psionic Body's hit points.
+**Population:** the 49 rows of `artifacts/epic_1/difference-table.tsv` whose mechanism names this card in `artifacts/epic_1/e1.7/mechanisms.tsv` (`awk -F'\t' 'NR==FNR{c[$1]=$2;next} c[$5]=="E4.13k"' artifacts/epic_1/e1.7/mechanisms.tsv artifacts/epic_1/difference-table.tsv | awk 'END{print NR}'`).
+**Acceptance:** no row of either committed difference list is one of those rows, or each that remains is covered by a `ruled` row; `difference-count.txt` is lowered by the rows removed; the two comparison tests pass.
+
+### E4.13l — the two refused files (opus; cargo 1) — found by E1.7
+`pf_goldielocks` (a monster) and `sf_mechanic_drone` (a companion) are refused, so every exported value differs. After E4.4 the import leaves out what the engine refuses and lists it; what remains needs the operator's ruling (drop the two files from the set, or a `ruled` row), put in `progress.md ## Operator questions`.
+**Population:** the 441 rows of `artifacts/epic_1/difference-table.tsv` whose mechanism names this card in `artifacts/epic_1/e1.7/mechanisms.tsv` (`awk -F'\t' 'NR==FNR{c[$1]=$2;next} c[$5]=="E4.13l"' artifacts/epic_1/e1.7/mechanisms.tsv artifacts/epic_1/difference-table.tsv | awk 'END{print NR}'`).
+**Acceptance:** no row of either committed difference list is one of those rows, or each that remains is covered by a `ruled` row; `difference-count.txt` is lowered by the rows removed; the two comparison tests pass.
+
+### E4.13m — starfinder names, bulk and credits (opus; cargo 1) — found by E1.7
+Class features, racial traits and theme benefits compare by the name with its choice on both sides; the mechanic's bulk and credits spent agree.
+**Population:** the 30 rows of `artifacts/epic_1/difference-table.tsv` whose mechanism names this card in `artifacts/epic_1/e1.7/mechanisms.tsv` (`awk -F'\t' 'NR==FNR{c[$1]=$2;next} c[$5]=="E4.13m"' artifacts/epic_1/e1.7/mechanisms.tsv artifacts/epic_1/difference-table.tsv | awk 'END{print NR}'`).
+**Acceptance:** no row of either committed difference list is one of those rows, or each that remains is covered by a `ruled` row; `difference-count.txt` is lowered by the rows removed; the two comparison tests pass.
+
+### E4.13n — the operator's rulings on the rule differences (opus; cargo 1) — found by E1.7
+Seven `codex-rule` rules, three `oracle-departs` rules and one trait number were put to the operator by E1.7 (`progress.md ## Operator questions`, Q-E1.7-1 to Q-E1.7-11). Apply each reply: a `ruled` row in `explained.tsv` / `explained_desktop.tsv` naming the reply's section, or the fix the reply asks for. No reply, no row: the difference stands and this card is `blocked-escalated`.
+**Population:** the 112 rows of `artifacts/epic_1/difference-table.tsv` whose mechanism names this card in `artifacts/epic_1/e1.7/mechanisms.tsv` (`awk -F'\t' 'NR==FNR{c[$1]=$2;next} c[$5]=="E4.13n"' artifacts/epic_1/e1.7/mechanisms.tsv artifacts/epic_1/difference-table.tsv | awk 'END{print NR}'`).
+**Acceptance:** no row of either committed difference list is one of those rows, or each that remains is covered by a `ruled` row; `difference-count.txt` is lowered by the rows removed; the two comparison tests pass.
 
 ### E4.MC — merge check for Epic 4 (fable; cargo all)
 **Acceptance:** G-E4; DoD rows 7 to 12.
