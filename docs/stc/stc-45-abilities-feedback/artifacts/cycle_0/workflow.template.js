@@ -141,9 +141,9 @@ const ROW = {
     id: { type: 'string' }, title: { type: 'string' }, tier: { type: 'string', enum: TIERS }, status: { type: 'string' },
     deps: { type: 'array', items: { type: 'string' } }, lane: { type: 'string', enum: LANES },
     cargo: { type: 'string', enum: ['no', '1', 'all'] }, tokens: { type: 'array', items: { type: 'string', enum: ['gate', 'hub', 'sheet'] } },
-    data: { type: 'boolean' }, run: { type: 'string' }, phase: { type: 'string' }, row: { type: 'string' }, section_sha: { type: 'string' },
+    data: { type: 'boolean' }, run: { type: 'string' }, phase: { type: 'string' }, row: { type: 'string' }, section_sha: { type: 'string' }, ck: { type: 'string' },
   },
-  required: ['id', 'title', 'tier', 'status', 'deps', 'lane', 'cargo', 'tokens', 'data', 'phase', 'row', 'section_sha'],
+  required: ['id', 'title', 'tier', 'status', 'deps', 'lane', 'cargo', 'tokens', 'data', 'phase', 'row', 'section_sha', 'ck'],
 }
 const BOARD = { type: 'object', properties: { rows: { type: 'array', items: ROW } }, required: ['rows'] }
 const boardPrompt = (wave) => [
@@ -160,8 +160,12 @@ const checkBoard = (b) => {
     // The fields must agree with the raw row they were parsed from (a transcription slip is caught here).
     const cell = r.row.split('|').map((x) => x.trim())
     const deps = cell[5] === '—' ? [] : cell[5].split(',').map((x) => x.trim())
-    if (!/^(C|E)[0-9]/.test(r.id) || cell[1] !== r.id || cell[3] !== r.tier || cell[4] !== r.status || cell[6] !== r.lane ||
-        cell[7] !== r.cargo || deps.join(',') !== r.deps.join(',')) return `row ${r.id}: its fields do not match its row`
+    const rowOk = cell[1] === r.id && cell[3] === r.tier && cell[4] === r.status && cell[6] === r.lane && cell[7] === r.cargo && deps.join(',') === r.deps.join(',')
+    // The fields must agree with the raw row OR with the generator's own sum of them: one slipped copy does not stop the run, two do.
+    const key = [r.id, r.tier, r.status, r.deps.join(','), r.lane, r.cargo].join('|')
+    let sum = 0
+    for (let i = 0; i < key.length; i++) sum = (sum + key.charCodeAt(i) * (i + 1)) % 1000003
+    if (!/^(C|E)[0-9]/.test(r.id) || (!rowOk && String(sum) !== r.ck)) return `row ${r.id}: its fields match neither its row nor its sum`
     if (!TIERS.includes(r.tier) || !LANES.includes(r.lane) || !['no', '1', 'all'].includes(r.cargo)) return `row ${r.id}: tier/lane/cargo ${r.tier}/${r.lane}/${r.cargo}`
     const unknown = r.deps.filter((d) => !ids.has(d))
     if (unknown.length) return `row ${r.id}: dependencies that are not board rows: ${unknown.join(', ')}`
@@ -169,7 +173,7 @@ const checkBoard = (b) => {
   return ''
 }
 const readBoard = async (wave) => {
-  for (let attempt = 1; attempt <= 2; attempt++) {
+  for (let attempt = 1; attempt <= 4; attempt++) {
     const b = await agent(boardPrompt(wave), { model: 'sonnet', label: `board read, wave ${wave}`, phase: 'C — package and chores', schema: BOARD })
     const bad = checkBoard(b)
     if (!bad) return b.rows

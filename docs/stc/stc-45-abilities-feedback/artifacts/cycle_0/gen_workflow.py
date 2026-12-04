@@ -68,7 +68,11 @@ def cards():
         bad = (c[3] not in TIERS, c[6] not in LANES, c[7] not in {"no", "1", "all"}, set(tokens) - TOKENS)
         if any(bad):
             sys.exit(f"bad board row {cid}: tier/lane/cargo/gate = {c[3]}/{c[6]}/{c[7]}/{c[8]}")
+        # A second copy of the fields the run acts on: the board agent copies 91 rows by hand, and a slip in the
+        # raw row alone must not stop a run (it did, twice: r2 and r3 stopped at wave 2 on row E7.4).
+        key = "|".join([cid, c[3], c[4], "" if c[5] == "—" else ",".join(d.strip() for d in c[5].split(",")), c[6], c[7]])
         out.append({
+            "ck": str(sum(ord(ch) * (i + 1) for i, ch in enumerate(key)) % 1000003),
             "id": cid, "title": c[2], "tier": c[3], "status": c[4],
             "deps": [] if c[5] == "—" else [d.strip() for d in c[5].split(",")],
             "lane": c[6], "cargo": c[7], "tokens": tokens, "data": cid in DATA_CARDS or bool(re.match(r"E4\.13.", cid)),
