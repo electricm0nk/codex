@@ -37,6 +37,9 @@ mod authoring_workbench;
 mod corpus_bundle_parity_test;
 #[cfg(test)]
 mod pf_catalog_dump_hash;
+/// The local samples check, app half: every `.pcg` under `$CODEX_SAMPLE_DIR` imported and saved.
+#[cfg(test)]
+mod pcg_sample_dir_import;
 mod companion_catalog;
 mod companion_pool_catalog;
 mod intelligent_item_catalog;

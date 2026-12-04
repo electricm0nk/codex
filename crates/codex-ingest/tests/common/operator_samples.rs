@@ -16,6 +16,26 @@ pub fn operator_samples_dir() -> PathBuf {
     PathBuf::from(std::env::var("HOME").expect("HOME")).join("workspace/outbox/codex/samples")
 }
 
+/// Every `.pcg` under `$CODEX_SAMPLE_DIR` (any depth), sorted; `None` when the variable is unset or empty.
+/// A set variable naming a folder that holds no `.pcg` panics: a check that reads nothing must not pass.
+pub fn sample_dir_pcgs() -> Option<Vec<PathBuf>> {
+    let dir = PathBuf::from(std::env::var("CODEX_SAMPLE_DIR").ok().filter(|dir| !dir.is_empty())?);
+    let mut files = Vec::new();
+    let mut folders = vec![dir.clone()];
+    while let Some(folder) = folders.pop() {
+        for path in std::fs::read_dir(&folder).unwrap_or_else(|err| panic!("{}: {err}", folder.display())).flatten().map(|entry| entry.path()) {
+            if path.is_dir() {
+                folders.push(path);
+            } else if path.extension().is_some_and(|ext| ext == "pcg") {
+                files.push(path);
+            }
+        }
+    }
+    files.sort();
+    assert!(!files.is_empty(), "CODEX_SAMPLE_DIR={} holds no .pcg", dir.display());
+    Some(files)
+}
+
 /// `$CODEX_OPERATOR_PCG`, else the `.pcg` in [`operator_samples_dir`] (of several, the first by name
 /// that has an export, else the first by name); with neither, a
 /// `<operator>.pcg` path there that does not exist, so the caller prints `SKIPPED` and passes (CI).
