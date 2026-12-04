@@ -368,3 +368,4 @@ desktop	unittests src/main.rs [codex_desktop]	equipment_catalog::tests::keys_do_
 desktop	unittests src/main.rs [codex_desktop]	sf_creation::tests::choice_census::starfinder_choice_census_every_class_theme_race_and_archetype_choice_has_a_verdict_and_each_gap_a_card	48.31
 desktop	unittests src/main.rs [codex_desktop]	character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_committed_characters	0.0
 desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_custom_record_and_rest_override_print_their_markdown	38.47
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_weapon_line_prints_the_range_improved_critical_doubles	70.69
