@@ -162,6 +162,7 @@ Each is a cheap check of the pre-change tree, not the card's full acceptance com
 | E3.1 | 2026-12-03 | complete | `580d1d9ddc` | `artifacts/epic_3/E3.1_cycle_receipt.md` |
 | E1.2 | 2026-12-03 | complete | `6ac463850b` | `artifacts/epic_1/E1.2_cycle_receipt.md` |
 | E1.3 | 2026-12-03 | complete | `741153427b` | `artifacts/epic_1/E1.3_cycle_receipt.md` |
+| E1.4 | 2026-12-03 | blocked-escalated | `81811b172d` (on `stc45/e1.4-characters`) | `artifacts/epic_1/E1.4_cycle_receipt.md` |
 
 ## Discovered
 
@@ -216,3 +217,10 @@ Open now: (none)
 | E3.2 | 2026-12-03 | complete (attempt 2: already true, standing ruling) | `7a04e095a6` | `artifacts/epic_3/E3.2_cycle_receipt.md` |
 | E0.P | 2026-12-03 | complete | `a64da29eaf` | `artifacts/epic_0/E0.P_cycle_receipt.md` |
 | E3.3 | 2026-12-03 | complete | `1187538a91` | `artifacts/epic_3/E3.3_cycle_receipt.md` |
+
+- **E1.4 — the 54 test characters (`81811b172d`, held on `origin/stc45/e1.4-characters`).** The card's acceptance is
+  met there (54 of 54 `.pcg` with export and PDF, every load clean), but landing the folders on `tranche-45` turns
+  both parity gates red (`pcg_import_parity`, `pcg_import_parity_desktop`: every new difference is unlisted and the
+  total passes `difference-count.txt`). Needs **one cargo slot per workspace** for the tests lane to cherry-pick the
+  commit, regenerate `differences-import.tsv` / `differences-sheet.tsv` with `PCG_PARITY_OUT`, raise
+  `difference-count.txt`, and push in one commit (receipt, Remainder). E1.5 waits on it.
