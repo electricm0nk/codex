@@ -330,7 +330,7 @@ Open now: (none)
 | E1.4 | 2026-12-04 | complete (r3: 54 characters with both difference lists regenerated in one commit; count 1233 → 10643; both parity gates green) | `e4005af0de` | `artifacts/epic_1/E1.4_cycle_receipt.md` |
 | E3.4 | 2026-12-04 | partial (census 68 rules: 8 applied, 15 not a weapon roll, 45 open → discovered E3.11, E3.12, E3.13; the swashbuckler Slashing Grace shape reads `2d4+8`) | `2a70c09a11` | `artifacts/epic_3/E3.4_cycle_receipt.md` |
 | E3.4 (attempt 2) | 2026-12-04 | blocked-escalated (Gun, Pistol, Musket, Crossbow and Finesse Training applied: census 14 applied; 39 left need gate `hub` (27), an input (2) or E3.11 (10)) | `9bcdcec998` | `artifacts/epic_3/E3.4_cycle_receipt.md` |
-| E3.5 | 2026-12-04 | complete (the weapon row's critical and every weapon's threat range row: Improved Critical, Swashbuckler Weapon Training's Improved Critical, keen, one doubling; desktop gate 25 differences closed, 1 reclassified to E4.13g, count 10818 → 10794; root 8755 / desktop 1537 passed) | `d7a3d626ee` | `artifacts/epic_3/E3.5_cycle_receipt.md` |
+| E3.5 | 2026-12-04 | complete (the weapon row's critical and every weapon's threat range row: Improved Critical, Swashbuckler Weapon Training's Improved Critical, keen, one doubling; desktop gate 25 differences closed, 1 reclassified to E4.13g, count 10818 → 10794; root 8755 / desktop 1537 passed) | `f69afa4291` (`d7a3d626ee` before the push rebase onto `325318e329`) | `artifacts/epic_3/E3.5_cycle_receipt.md` |
 
 - **E1.4 — the 54 test characters (`81811b172d`, held on `origin/stc45/e1.4-characters`).** The card's acceptance is
   met there (54 of 54 `.pcg` with export and PDF, every load clean), but landing the folders on `tranche-45` turns
