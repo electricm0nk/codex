@@ -221,6 +221,7 @@ Open now: (none)
 | E3.3 | 2026-12-03 | complete | `1187538a91` | `artifacts/epic_3/E3.3_cycle_receipt.md` |
 | E8.7 | 2026-12-03 | complete | `02894fc3ac` | `artifacts/epic_8/E8.7_cycle_receipt.md` |
 | E8.8 | 2026-12-04 | complete | `0aa4a3672f` | `artifacts/epic_8/E8.8_cycle_receipt.md` |
+| E1.4 | 2026-12-04 | complete (r3: 54 characters with both difference lists regenerated in one commit; count 1233 → 10643; both parity gates green) | `e4005af0de` | `artifacts/epic_1/E1.4_cycle_receipt.md` |
 
 - **E1.4 — the 54 test characters (`81811b172d`, held on `origin/stc45/e1.4-characters`).** The card's acceptance is
   met there (54 of 54 `.pcg` with export and PDF, every load clean), but landing the folders on `tranche-45` turns
@@ -230,3 +231,5 @@ Open now: (none)
   `difference-count.txt`, and push in one commit (receipt, Remainder). E1.5 waits on it.
 
 **Cleared by the lead, 2026-12-04 (E1.4 is dispatched again in the next run):** the board row now has Cargo `all` (both workspaces build for the two parity gates). The brief for the next attempt: cherry-pick `81811b172d` from `origin/stc45/e1.4-characters`, regenerate `differences-import.tsv` and `differences-sheet.tsv` with `PCG_PARITY_OUT`, raise `difference-count.txt`, push in one commit. Cause: a board error of the same class as E5.3 and E8.2 (a card that changes a gate's input had Cargo `no`).
+
+**Closed, 2026-12-04 (r3):** `e4005af0de` lands the 54 characters with `differences-import.tsv` (1376 rows), `differences-sheet.tsv` (9267 rows) and `difference-count.txt` (10643) in one commit; `pcg_import_parity` 4 passed, `pcg_import_parity_desktop --include-ignored` 9 passed (receipt, GREEN r3).
