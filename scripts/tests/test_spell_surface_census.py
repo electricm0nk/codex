@@ -54,6 +54,15 @@ class Levels(unittest.TestCase):
         self.assertEqual(C.sample_levels([], [(1, 3)]), [1, 4, 10, 20])
 
 
+class BookNumber(unittest.TestCase):
+    def test_a_stated_line_is_the_book_number_and_an_unstated_one_reads_the_borrowed_ruling(self):
+        stated = {"wizard": "two per level (line)"}
+        self.assertEqual(C.book_number_of("spellbook", "Wizard", stated), "two per level (line)")
+        self.assertEqual(C.book_number_of("spellbook", "Witch", stated), C.BORROWED_BOOK_RULE)
+        self.assertIn("D-22", C.BORROWED_BOOK_RULE)
+        self.assertEqual(C.book_number_of("knows", "Bard", stated), "n/a")
+
+
 class Check(unittest.TestCase):
     def tables(self, card="E8.4"):
         return {name: [["x"] * (len(header) - 2) + ["a gap", card]] for name, header in C.HEADERS.items()}

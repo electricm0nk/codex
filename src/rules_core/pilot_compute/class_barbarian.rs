@@ -1747,7 +1747,7 @@ pub(super) fn ground_bloodrager_spell_tables(
             continue;
         }
         explanations.push(ComputationExplanation {
-            id: format!("class_spell.acg.bloodrager.spells_per_day.spell_level_{spell_level}"),
+            id: format!("class_spell.acg.bloodrager.base_spells_per_day.spell_level_{spell_level}"),
             value: *slots,
             detail: format!(
                 "Bloodrager level {level} spells per day at spell level {spell_level}: {slots}, \

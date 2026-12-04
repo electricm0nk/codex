@@ -59,6 +59,7 @@ mod rogue_level_up_grants_every_new_explanation;
 mod sorcerer_bloodline_pick_holds_its_powers;
 mod sorcerer_bloodline_prints_from_record;
 mod sorcerer_level_up_grants_every_new_explanation;
+mod spontaneous_casting_rows_through_level_20;
 mod unchained_deferred_features_notice_reaches_the_sheet;
 mod unchained_monk_unarmed_strike_damage;
 mod unchained_prose_class_features_show_their_numbers;

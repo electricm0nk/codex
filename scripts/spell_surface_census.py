@@ -34,13 +34,17 @@ REPO = Path(__file__).resolve().parent.parent
 ORACLE = "$PCGEN_CORPUS_ROOT/"
 
 # Cards that close a class gap, found by this census (the surface rows name the ruling's own cards).
-CARD_ROWS_MISSED = "E8.7"  # a caster with some casting rows: rows missing at a level, in a shape no surface reads, or a book number the data does not state
+CARD_ROWS_MISSED = "E8.7"  # a caster with some casting rows: rows missing at a level or in a shape no surface reads
 CARD_NO_ROWS = "E8.8"  # a caster the engine emits no casting row for at any sampled level
 CARD_PSIONICS = "E8.9"  # psionic powers on the spell surfaces
 
 # Alchemist and Investigator brew extracts; their PCGen class carries SPELLBOOK:YES like a wizard's, so no token
 # tells them apart. Their book number is the "one new formula" line `per_level_lines` finds for each.
 EXTRACT_CASTERS = {"Alchemist", "Investigator"}
+
+# Ruling D-22: a spellbook class whose own per-level number no line of our data or the oracle states keeps the
+# wizard's rule the engine borrows for it (`borrowed_rule` in `ground_spellbook_size`); that is no gap.
+BORROWED_BOOK_RULE = "borrowed: the wizard's two new spells per level; no line of our data or the oracle states this class's own (ruling D-22)"
 
 PER_LEVEL = re.compile(r"At each new (\w[\w ]*?) level, (?:he|she) gains (one|two|three) new (spells?|formula)[^.]*\.")
 
@@ -174,6 +178,13 @@ def per_level_lines(root):
     return found
 
 
+def book_number_of(kind, key, per_level):
+    """The spellbook number per level a class's own line states, the borrowed ruling, or n/a for a non-book kind."""
+    if kind not in ("spellbook", "other: extracts"):
+        return "n/a"
+    return per_level.get(key.lower(), BORROWED_BOOK_RULE)
+
+
 def class_records():
     for path in sorted(glob.glob(str(REPO / "data/corpus/*/class/*.json"))):
         record = json.loads(Path(path).read_text())
@@ -245,9 +256,7 @@ def class_rows(root, engine):
         shown.append(f"CAST rows {len(cast)}" + (f" from level {cast[0][0]} @{cast[0][1]}" if cast else ""))
         shown.append(f"KNOWN rows {len(known)}" + (f" from level {known[0][0]} @{known[0][1]}" if known else ""))
         evidence = f"{ORACLE}{path} CLASS:{key} :: " + "; ".join(shown)
-        book_number = "n/a"
-        if kind in ("spellbook", "other: extracts"):
-            book_number = per_level.get(key.lower(), "not stated in the data")
+        book_number = book_number_of(kind, key, per_level)
         families = engine.get(class_id)
         if kind in ("advances another class", "not a caster"):
             engine_text, gap, card = "not run", "-", "-"
@@ -267,8 +276,6 @@ def class_rows(root, engine):
                     missing.append(f"no spells-known rows at level {lacking('known')}")
                 if kind in ("spellbook", "other: extracts") and lacking("book"):
                     missing.append(f"no spellbook-size rows at level {lacking('book')}")
-                if book_number == "not stated in the data":
-                    missing.append("the book number per level is not stated in the data")
             gap = "; ".join(missing) or "-"
             none = not any(seen[name] for seen in families.values() for name in ("per_day", "per_day_unread", "known", "book"))
             card = "-" if not missing else CARD_PSIONICS if kind == "other: psionics" else CARD_NO_ROWS if none else CARD_ROWS_MISSED
