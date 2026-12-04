@@ -2021,7 +2021,7 @@ pub(super) fn unmet_skald_known_spell_conditions(input: &CharacterInput, skald_l
         if *count == 0 {
             continue;
         }
-        let cap = known_table[index].unwrap_or(0);
+        let cap = known_table[index].unwrap_or(0) + granted_spells_known(input, SKALD_CLASS_ID, index);
         if *count > cap {
             unmet.push(format!(
                 "spell level {index} over-known: {count} distinct spells known but only {cap} \
@@ -3516,7 +3516,7 @@ pub(super) fn unmet_bard_known_spell_conditions(input: &CharacterInput, bard_lev
         if *count == 0 {
             continue;
         }
-        let cap = known_table[index].unwrap_or(0);
+        let cap = known_table[index].unwrap_or(0) + granted_spells_known(input, BARD_CLASS_ID, index);
         if *count > cap {
             unmet.push(format!(
                 "spell level {index} over-known: {count} distinct spells known but only {cap} \

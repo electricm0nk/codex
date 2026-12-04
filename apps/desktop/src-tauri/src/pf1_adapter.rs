@@ -79,7 +79,9 @@ use crate::character_hub::{
     map_summary_dto, summarize_envelope, CreateCharacterRequest, CreateCharacterResponse, DiagnosticDto,
     ListSavedCharactersResponse, LoadSavedCharacterResponse, HUMAN_RACE_ID, SOURCE_PACKAGE_ID,
 };
-use crate::character_ledger::{ledger_after_change_at_root, write_character_ledger_at_root, AdmittedRecordDto};
+use crate::character_ledger::{
+    ledger_after_change_at_root, record_spell_copied_at_root, skill_point_total, spellbook_add_refusal_at_root, write_character_ledger_at_root, AdmittedRecordDto, SpellWayIn,
+};
 use crate::characterHub::appendToCharacter::{
     append_to_character_at_root, AppendToCharacterResponse, ItemToAppendDto,
 };
@@ -1468,11 +1470,54 @@ pub(crate) fn add_spell_selection_at_root(
     acquisition_mode: AcquisitionMode,
     saved_at: &str,
 ) -> Result<CreateCharacterResponse, String> {
-    add_spell_under_overrides_at_root(root, spell_id, source_class_id, |source| {
+    add_spell_selection_by_way_at_root(root, spell_id, source_class_id, acquisition_mode, SpellWayIn::Add, saved_at)
+}
+
+/// [`add_spell_selection_at_root`] for a spell that goes into a spellbook by `way_in`.
+pub(crate) fn add_spell_selection_by_way_at_root(
+    root: &Path,
+    spell_id: &str,
+    source_class_id: &str,
+    acquisition_mode: AcquisitionMode,
+    way_in: SpellWayIn,
+    saved_at: &str,
+) -> Result<CreateCharacterResponse, String> {
+    let learned = acquisition_mode == AcquisitionMode::Known;
+    add_spell_by_way_at_root(root, spell_id, source_class_id, learned, way_in, |source| {
         mutate_saved_character_at_root(root, saved_at, |character_input| {
             apply_add_spell_selection(character_input, spell_id, source, acquisition_mode);
         })
     })
+}
+
+/// The spellbook's two ways in (`decisions.md §11a` of the abilities package) around the class-list
+/// gate, for a spell learned (`learned`: known, or written into a spellbook). The "add" way is
+/// refused past the class's per-level number and at a level the character cannot cast yet; the
+/// "copy" way is not, and its row in the ledger says so once the save has written it. A caster who
+/// knows spells is held to its count by the engine's known-spell rule, either way.
+fn add_spell_by_way_at_root(
+    root: &Path,
+    spell_id: &str,
+    source_class_id: &str,
+    learned: bool,
+    way_in: SpellWayIn,
+    add: impl Fn(&str) -> Result<CreateCharacterResponse, String>,
+) -> Result<CreateCharacterResponse, String> {
+    let refused = |id: &str, message: String| CreateCharacterResponse::Blocked { diagnostics: vec![DiagnosticDto { id: id.to_owned(), message, claim_blocking: true }] };
+    if learned && way_in == SpellWayIn::Add {
+        let input = SavedCharacterStore::load(root).map_err(|err| err.message)?.character_input;
+        if let Some((id, message)) = spellbook_add_refusal_at_root(root, &input, source_class_id, spell_id)? {
+            return Ok(refused(id, message));
+        }
+    }
+    let response = add_spell_under_overrides_at_root(root, spell_id, source_class_id, add)?;
+    if learned && way_in == SpellWayIn::Copy && matches!(response, CreateCharacterResponse::Saved { .. }) {
+        let held_as = SavedCharacterStore::load(root).map_err(|err| err.message)?.character_input.chosen.spells_selected;
+        // A copy the class-list switch let in is held under the override's source, not the class's.
+        let source = if held_as.iter().any(|spell| spell.spell_id == spell_id && spell.source_class_id == source_class_id) { source_class_id } else { OVERRIDE_SPELL_SOURCE };
+        record_spell_copied_at_root(root, source, spell_id)?;
+    }
+    Ok(response)
 }
 
 /// The `source_class_id` of a spell the `spells_outside_class_list` override let in. It belongs to no
@@ -1493,9 +1538,10 @@ fn spell_outside_class_list(class_id: &str, spell_id: &str) -> Option<String> {
 }
 
 /// The spell add path's gate. Flag off, a spell outside the class's list is refused here for every
-/// class, where the engine only checks the classes with a known-spell rule. Flag on, the same spell,
-/// or one the engine's rules for that class refuse (a level the class has no slot for), is saved
-/// under [`OVERRIDE_SPELL_SOURCE`]; `add` does the save for a given source class.
+/// class, where the engine only checks the classes with a known-spell rule. Flag on, the same spell
+/// is saved under [`OVERRIDE_SPELL_SOURCE`]; a spell on the list is saved as the class's own, and the
+/// engine's rules for that class (the known count) still refuse it: the flag is about the list, not
+/// the count. `add` does the save for a given source class.
 fn add_spell_under_overrides_at_root(
     root: &Path,
     spell_id: &str,
@@ -1508,12 +1554,8 @@ fn add_spell_under_overrides_at_root(
         (false, Some(message)) => Ok(CreateCharacterResponse::Blocked {
             diagnostics: vec![DiagnosticDto { id: "spell.outside_class_list".to_owned(), message, claim_blocking: true }],
         }),
-        (false, None) => add(source_class_id),
+        (_, None) => add(source_class_id),
         (true, Some(_)) => add(OVERRIDE_SPELL_SOURCE),
-        (true, None) => match add(source_class_id)? {
-            CreateCharacterResponse::Blocked { .. } => add(OVERRIDE_SPELL_SOURCE),
-            saved => Ok(saved),
-        },
     }
 }
 
@@ -1558,7 +1600,18 @@ pub(crate) fn record_and_prepare_spell_selection_at_root(
     source_class_id: &str,
     saved_at: &str,
 ) -> Result<CreateCharacterResponse, String> {
-    add_spell_under_overrides_at_root(root, spell_id, source_class_id, |source| {
+    record_and_prepare_spell_selection_by_way_at_root(root, spell_id, source_class_id, SpellWayIn::Add, saved_at)
+}
+
+/// [`record_and_prepare_spell_selection_at_root`] for a spell that goes into the spellbook by `way_in`.
+pub(crate) fn record_and_prepare_spell_selection_by_way_at_root(
+    root: &Path,
+    spell_id: &str,
+    source_class_id: &str,
+    way_in: SpellWayIn,
+    saved_at: &str,
+) -> Result<CreateCharacterResponse, String> {
+    add_spell_by_way_at_root(root, spell_id, source_class_id, true, way_in, |source| {
         mutate_saved_character_at_root(root, saved_at, |character_input| {
             apply_record_and_prepare_spell_selection(character_input, spell_id, source);
         })
@@ -1585,6 +1638,18 @@ pub(crate) fn set_skill_allocations_at_root(
     skill_allocations: Vec<SkillAllocation>,
     saved_at: &str,
 ) -> Result<CreateCharacterResponse, String> {
+    let input = SavedCharacterStore::load(root).map_err(|err| err.message)?.character_input;
+    let custom = crate::character_custom::load_character_custom_at_root(root)?;
+    let ranks: i64 = skill_allocations.iter().map(|allocation| i64::from(allocation.ranks)).sum();
+    if let Some(total) = skill_point_total(&input, &custom).filter(|total| ranks > *total) {
+        return Ok(CreateCharacterResponse::Blocked {
+            diagnostics: vec![DiagnosticDto {
+                id: "skill.points_over_total".to_owned(),
+                message: format!("{ranks} skill ranks are more than the {total} skill points this character has; a skill_points grant on the Custom tab adds more"),
+                claim_blocking: true,
+            }],
+        });
+    }
     mutate_saved_character_at_root(root, saved_at, |character_input| {
         apply_set_skill_allocations(character_input, skill_allocations);
     })
@@ -3975,18 +4040,20 @@ mod tests {
     fn add_spell_selection_accepts_a_known_wizard_spell_above_the_castable_level() {
         let root = seeded_wizard_root("pf1-adapter-wizard-scribe", "wizard-known-scribe");
 
-        let response = add_spell_selection_at_root(
+        // The "copy" way: the "add" way refuses a level not yet castable (`spell.not_castable_yet`).
+        let response = add_spell_selection_by_way_at_root(
             &root,
             "Tsunami",
             WIZARD_CLASS_ID,
             AcquisitionMode::Known,
+            SpellWayIn::Copy,
             "2026-07-31T01:00:00Z",
         )
         .expect("record call should not error");
 
         assert!(
             matches!(response, CreateCharacterResponse::Saved { .. }),
-            "scribing a 9th-level wizard spell into a Wizard 1's spellbook is legal PF1 and \
+            "copying a 9th-level wizard spell into a Wizard 1's spellbook is legal PF1 and \
              must not be refused: {response:?}"
         );
 

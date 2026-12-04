@@ -65,6 +65,7 @@ function verifiesBlankEntriesAreNamedProblemsNotSilentlyDropped() {
   assertEqual(customProblems(withGrants({ ...grant('g', 'ability:wisdom', 99) })).length, 1, 'a grant over the limit is a problem');
   assertEqual(customProblems(withGrants({ ...grant('g', 'feat_budget', 0) })).length, 1, 'a count add below +1 is a problem');
   assertEqual(customProblems(withGrants({ ...grant('g', 'ability_pool:traits', 2) })).length, 0, 'a +2 trait picks add is fine');
+  assertEqual(customProblems(withGrants({ ...grant('g', 'spells_known:sorcerer:1', 0) })).length, 1, 'a spells known add below +1 is a problem');
   const stat = { ...newRecord('e1'), name: 'Thing', stats: [{ label: '', value: '1d8' }] };
   assertEqual(customProblems({ ...EMPTY_CUSTOM, equipment: [stat] }).length, 1, 'a stat line with no label is a problem');
 }
@@ -75,6 +76,8 @@ function verifiesLabelsAndSummaries() {
   assertEqual(grantTargetLabel('skill_points'), 'Skill points', 'skill points');
   assertEqual(grantTargetLabel('feat_budget'), 'Feats (count)', 'the feat count add');
   assertEqual(grantTargetLabel('ability_pool:class_features'), 'Class feature picks (count)', 'an ability pool add, by sub-tab');
+  assertEqual(grantTargetLabel('spells_known:sorcerer:1'), 'Sorcerer spells known, level 1 (count)', 'a spells known add, by class and spell level');
+  assertEqual(grantTargetLabel('spells_known:bloodrager:0'), 'spells_known:bloodrager:0', 'a Bloodrager knows no 0-level spells');
   assertEqual(customIsEmpty(EMPTY_CUSTOM), true, 'empty is empty');
   assertEqual(EMPTY_CUSTOM.conditions.length, 0, 'a new character has no conditions (the sheet shows Normal)');
   const custom: CharacterCustom = {

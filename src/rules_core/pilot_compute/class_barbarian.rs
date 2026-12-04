@@ -1648,7 +1648,7 @@ pub(super) fn unmet_bloodrager_known_spell_conditions(input: &CharacterInput, le
         if *count == 0 {
             continue;
         }
-        let cap = known_table[index];
+        let cap = known_table[index] + granted_spells_known(input, BLOODRAGER_CLASS_ID, index + 1);
         if *count > cap {
             unmet.push(format!(
                 "spell level {} over-known: {count} distinct spells known but only {cap} slots \

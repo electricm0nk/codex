@@ -21,7 +21,7 @@ use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
-use crate::character_custom::{load_character_custom_at_root, CharacterCustomDto, CUSTOM_ITEM_PREFIX};
+use crate::character_custom::{load_character_custom_at_root, skill_point_grants, CharacterCustomDto, CUSTOM_ITEM_PREFIX};
 use crate::character_hub::{feat_budget_for, load_character_hit_points_at_root, sheet_lines_for, SheetLineDto};
 use crate::feat_catalog::build_feat_catalog;
 use crate::pf1_adapter::OVERRIDE_SPELL_SOURCE;
@@ -100,6 +100,26 @@ pub struct LedgerEntryDto {
     /// The level was worked out afterwards, not recorded when the choice was made.
     #[serde(default)]
     pub assigned_on_upgrade: bool,
+    /// How a spell came into a spellbook. A row saved before this was recorded reads as `Add`.
+    #[serde(default, skip_serializing_if = "SpellWayIn::is_add")]
+    pub way_in: SpellWayIn,
+}
+
+/// The two ways a spell goes into a spellbook (`decisions.md §11a` of the abilities package): "add"
+/// is the class's own new spells, capped per level and only at a level the character casts now;
+/// "copy" is from a found spellbook or scroll, with no cap and at any level on the class list.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum SpellWayIn {
+    #[default]
+    Add,
+    Copy,
+}
+
+impl SpellWayIn {
+    fn is_add(&self) -> bool {
+        *self == Self::Add
+    }
 }
 
 /// The `Overrides` flag a record came in under, in the words `custom.json` saves it by.
@@ -397,7 +417,7 @@ fn rows_of_a_character_with_no_ledger(input: &CharacterInput, custom: &Character
                     u8::try_from(increases * 4).ok().filter(|at| *at <= level)
                 }
             };
-            LedgerEntryDto { kind: held.kind, id: held.id, target: held.target, taken_at_level, assigned_on_upgrade: true }
+            LedgerEntryDto { kind: held.kind, id: held.id, target: held.target, taken_at_level, assigned_on_upgrade: true, way_in: SpellWayIn::Add }
         })
         .collect();
     Ok(CharacterLedgerDto { entries, admitted: Vec::new() })
@@ -447,6 +467,7 @@ fn in_step(ledger: &CharacterLedgerDto, held: &[Held], level: u8) -> CharacterLe
         target: thing.target.clone(),
         taken_at_level: Some(level),
         assigned_on_upgrade: false,
+        way_in: SpellWayIn::Add,
     });
     CharacterLedgerDto { entries: kept.chain(stamped).collect(), admitted: ledger.admitted.clone() }
 }
@@ -550,6 +571,83 @@ fn next_ledger(
 pub(crate) fn ledger_after_change_at_root(root: &Path, before: &CharacterInput, after: &CharacterInput, admitted: Vec<AdmittedRecordDto>) -> Result<Option<CharacterLedgerDto>, String> {
     let custom = load_character_custom_at_root(root)?;
     next_ledger(root, || rows_of_a_character_with_no_ledger(before, &custom), &held_by(before, &custom), after, &custom, admitted)
+}
+
+/// Why the "add" way cannot put `spell_id` into `class_id`'s spellbook now: a refusal id and its
+/// words, or `None`. Only a class whose engine rows state a spellbook size has a book; a spell off
+/// the class's list is the class-list rule's, and one already in the book is not a new entry. The
+/// count is of the spells that came in by "add": a copied spell takes no room (`decisions.md §11a`).
+pub(crate) fn spellbook_add_refusal_at_root(root: &Path, input: &CharacterInput, class_id: &str, spell_id: &str) -> Result<Option<(&'static str, String)>, String> {
+    let known_of_class = |spell: &&codex::rules_core::character_input::SpellSelection| {
+        spell.source_class_id == class_id && spell.acquisition_mode == codex::rules_core::character_input::AcquisitionMode::Known
+    };
+    let Some(spell_level) = spell_level_for_class(class_id, spell_id) else { return Ok(None) };
+    if input.chosen.spells_selected.iter().filter(known_of_class).any(|spell| spell.spell_id.eq_ignore_ascii_case(spell_id)) {
+        return Ok(None);
+    }
+    let now_input = input_at_level(input, character_level(input));
+    let base = compute_pilot_base_chassis(&now_input);
+    let Some(now) = SpellSlots::of(std::slice::from_ref(&now_input), std::slice::from_ref(&base)).levels.pop() else { return Ok(None) };
+    if !now.book_limit.keys().any(|(id, _)| id == class_id) {
+        return Ok(None);
+    }
+    let name = class_id.strip_prefix("class:").unwrap_or(class_id);
+    if !now.can_cast.contains(&(class_id.to_owned(), spell_level)) {
+        return Ok(Some((
+            "spell.not_castable_yet",
+            format!("a {name} cannot cast level {spell_level} spells yet, so '{spell_id}' cannot be added to the spellbook; it can be copied from a spellbook or scroll"),
+        )));
+    }
+    let copied: Vec<String> = load_character_ledger_at_root(root)?
+        .map(|ledger| {
+            ledger.entries.into_iter().filter(|row| row.kind == LedgerKind::Spell && row.way_in == SpellWayIn::Copy && row.target.as_deref() == Some(class_id)).map(|row| row.id).collect()
+        })
+        .unwrap_or_default();
+    let mut added: Vec<u8> = Vec::new();
+    let mut seen = BTreeSet::new();
+    for spell in input.chosen.spells_selected.iter().filter(known_of_class) {
+        if seen.insert(spell.spell_id.to_ascii_lowercase()) && !copied.iter().any(|id| id.eq_ignore_ascii_case(&spell.spell_id)) {
+            added.extend(spell_level_for_class(class_id, &spell.spell_id));
+        }
+    }
+    let bounds: Vec<u8> = if spell_level == 0 { vec![0] } else { (1..=spell_level).collect() };
+    for bound in bounds {
+        let Some(limit) = now.book_limit.get(&(class_id.to_owned(), bound)) else { continue };
+        let held = added.iter().filter(|level| if bound == 0 { **level == 0 } else { **level >= bound }).count() as i64;
+        if held >= *limit {
+            let levels = if bound == 0 { "cantrips".to_owned() } else { format!("spells of level {bound} and higher") };
+            return Ok(Some((
+                "spell.spellbook_add_limit",
+                format!("the {name}'s spellbook holds the {limit} {levels} the class adds by now; '{spell_id}' can be copied from a spellbook or scroll instead"),
+            )));
+        }
+    }
+    Ok(None)
+}
+
+/// Records that the spellbook row of `spell_id` for `class_id` came in by "copy". Called after the
+/// save that put it there, which wrote its row.
+pub(crate) fn record_spell_copied_at_root(root: &Path, class_id: &str, spell_id: &str) -> Result<(), String> {
+    let mut ledger = load_character_ledger_at_root(root)?.ok_or_else(|| format!("'{spell_id}' was saved, but the ledger that records its way in is missing"))?;
+    let row = ledger
+        .entries
+        .iter_mut()
+        .rev()
+        .find(|row| row.kind == LedgerKind::Spell && row.id.eq_ignore_ascii_case(spell_id) && row.target.as_deref() == Some(class_id))
+        .ok_or_else(|| format!("'{spell_id}' was saved, but the ledger has no row to record its way in"))?;
+    row.way_in = SpellWayIn::Copy;
+    write_character_ledger_at_root(root, &ledger)
+}
+
+/// The skill points the character has to spend: the engine's class total, a Human's extra rank a
+/// level, the favored class ranks taken and the Custom tab's `skill_points` grants. `None` when a
+/// held class states no skill ranks per level: an unknown total refuses nothing.
+pub(crate) fn skill_point_total(input: &CharacterInput, custom: &CharacterCustomDto) -> Option<i64> {
+    let base = compute_pilot_base_chassis(&input_at_level(input, character_level(input)));
+    let class = explanation_value(&base, "class_chassis.skill_points").or_else(|| explanation_value(&base, "multiclass.skill_points"))?;
+    let human = explanation_value(&base, "race.human.trait_bundle.extra_skill_ranks").unwrap_or(0) * i64::from(character_level(input));
+    let (_, favored) = codex::rules_core::ability_budget::favored_class_bonus_taken(input);
+    Some(class + human + favored + skill_point_grants(custom))
 }
 
 /// [`ledger_after_change_at_root`] for a new character: everything it holds was taken at its level.

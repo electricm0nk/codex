@@ -5122,6 +5122,10 @@ pub struct AddSpellSelectionRequest {
     pub spell_id: String,
     pub source_class_id: String,
     pub acquisition_mode: AcquisitionModeDto,
+    /// How a known spell goes into a spellbook: "add" (the default, and what a caller that predates
+    /// it sends) or "copy".
+    #[serde(default)]
+    pub way_in: crate::character_ledger::SpellWayIn,
     pub saved_at: String,
 }
 
@@ -5134,11 +5138,12 @@ pub fn add_spell_selection(
     request: AddSpellSelectionRequest,
 ) -> Result<CreateCharacterResponse, String> {
     let root = resolve_character_root(&app, &request.character_id)?;
-    add_spell_selection_at_root(
+    crate::pf1_adapter::add_spell_selection_by_way_at_root(
         &root,
         &request.spell_id,
         &request.source_class_id,
         request.acquisition_mode.into(),
+        request.way_in,
         &request.saved_at,
     )
 }
@@ -5149,6 +5154,9 @@ pub struct RecordAndPrepareSpellSelectionRequest {
     pub character_id: String,
     pub spell_id: String,
     pub source_class_id: String,
+    /// As [`AddSpellSelectionRequest::way_in`].
+    #[serde(default)]
+    pub way_in: crate::character_ledger::SpellWayIn,
     pub saved_at: String,
 }
 
@@ -5174,10 +5182,11 @@ pub fn record_and_prepare_spell_selection(
     request: RecordAndPrepareSpellSelectionRequest,
 ) -> Result<CreateCharacterResponse, String> {
     let root = resolve_character_root(&app, &request.character_id)?;
-    record_and_prepare_spell_selection_at_root(
+    crate::pf1_adapter::record_and_prepare_spell_selection_by_way_at_root(
         &root,
         &request.spell_id,
         &request.source_class_id,
+        request.way_in,
         &request.saved_at,
     )
 }
@@ -11646,6 +11655,8 @@ mod tests {
             (CharacterCustomDto { grants: vec![grant("g1", "ability:wisdom", 99)], ..Default::default() }, "value"),
             (CharacterCustomDto { grants: vec![grant("g1", "ability_pool:archetype", 1)], ..Default::default() }, "target"),
             (CharacterCustomDto { grants: vec![grant("g1", "feat_budget", -1)], ..Default::default() }, "at least 1"),
+            (CharacterCustomDto { grants: vec![grant("g1", "spells_known:sorcerer:10", 1)], ..Default::default() }, "target"),
+            (CharacterCustomDto { grants: vec![grant("g1", "spells_known:sorcerer:1", 0)], ..Default::default() }, "at least 1"),
             (CharacterCustomDto { grants: vec![grant("g1", "hit_points", 1), grant("g1", "hit_points", 2)], ..Default::default() }, "duplicate"),
             (CharacterCustomDto { equipment: vec![CustomRecordDto { stats: vec![CustomStatDto { label: String::new(), value: "x".to_owned() }], ..record("e1", "Thing") }], ..Default::default() }, "stat"),
             (CharacterCustomDto { spells: vec![CustomRecordDto { description: "x".repeat(10_001), ..record("s1", "Long") }], ..Default::default() }, "description"),
@@ -13114,6 +13125,8 @@ mod tests {
         let root = ledger_stamp_new_fighter("ledger-removes");
         ledger_stamp_saved(add_feat_selection_at_root(&root, "feat:toughness", None, LEDGER_AT).unwrap());
         ledger_stamp_saved(add_spell_selection_at_root(&root, "Mage Armor", "class:wizard", AcquisitionMode::Known, LEDGER_AT).unwrap());
+        // Four ranks on a Human Fighter 1's three skill points: a grant pays for the fourth.
+        count_grant(&root, "skill_points", 1);
         ledger_stamp_saved(set_skill_allocations_at_root(&root, ledger_stamp_ranks(1), LEDGER_AT).unwrap());
         ledger_stamp_saved(level_up_character_at_root(&root, FIGHTER_CLASS_ID, Vec::new(), Some(ledger_stamp_ranks(2)), LEDGER_AT).unwrap());
         let two_grants = CharacterCustomDto { grants: vec![grant("boon", "ability:wisdom", 2), grant("curse", "ability:strength", -2)], ..Default::default() };
@@ -18204,6 +18217,8 @@ mod tests {
             (skills.climb, skills.intimidate, skills.swim)
         };
         let (climb, intimidate, swim) = read(&root);
+        // 14 ranks on a Human Fighter 1's 3 skill points: grants pay for the other 11.
+        count_grant(&root, "skill_points", 11);
 
         let response = set_skill_allocations_at_root(
             &root,
@@ -18875,6 +18890,168 @@ mod tests {
         save_character_custom_at_root(&root, &custom, OVERRIDES_AT).expect("removing the grant saves");
         let error = add_feat_selection_enforcing_prerequisites_at_root(&root, "Endurance", None, OVERRIDES_AT).expect_err("over the maximum");
         assert!(error.contains("over its feat budget by 1"), "{error}");
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// A Human `class_id` of `level` with every score 16, so no spell level is shut by a low casting score.
+    fn known_caster(label: &str, class_id: &str, level: u8) -> PathBuf {
+        let root = tempdir(label);
+        let mut request = request_for_class("race:human", class_id, level);
+        request.ability_scores = AbilityScoresDto { strength: 16, dexterity: 16, constitution: 16, intelligence: 16, wisdom: 16, charisma: 16 };
+        let mut envelope = level_up_test_envelope("race:human", 1);
+        envelope.character_input = compose_character_input(&request);
+        SavedCharacterStore::save(&envelope, &root).expect("save");
+        root
+    }
+
+    fn held_spells(root: &Path, spell_id: &str) -> Vec<(String, AcquisitionMode)> {
+        let input = SavedCharacterStore::load(root).unwrap().character_input;
+        input.chosen.spells_selected.into_iter().filter(|spell| spell.spell_id == spell_id).map(|spell| (spell.source_class_id, spell.acquisition_mode)).collect()
+    }
+
+    /// `class_id`'s spells of `spell_level` the character does not hold yet, in list order.
+    fn unheld_class_spells(root: &Path, class_id: &str, spell_level: u8) -> Vec<String> {
+        use codex::rules_core::rules_catalog::{
+            acg::bloodrager_spell_list::BLOODRAGER_SPELL_LIST, apg::inquisitor_spell_list::INQUISITOR_SPELL_LIST, class_spell_levels::class_spell_list_entries,
+            crb::{bard_spell_list::BARD_SPELL_LIST, cleric_spell_list::CLERIC_SPELL_LIST, sorcerer_spell_list::SORCERER_SPELL_LIST},
+        };
+        // The engine's own list for each class with a known-spell rule (the hub's class list holds spells
+        // some of these do not, and lacks some classes): a Skald casts from the Bard's, an Oracle from the
+        // Cleric's. Any other class reads the hub's list.
+        let entries: Vec<(&str, u8)> = match class_id {
+            "class:sorcerer" => SORCERER_SPELL_LIST.iter().copied().collect(),
+            "class:bard" | "class:skald" => BARD_SPELL_LIST.iter().copied().collect(),
+            "class:oracle" => CLERIC_SPELL_LIST.iter().copied().collect(),
+            "class:inquisitor" => INQUISITOR_SPELL_LIST.iter().copied().collect(),
+            "class:bloodrager" => BLOODRAGER_SPELL_LIST.iter().copied().collect(),
+            _ => class_spell_list_entries(class_id).unwrap_or_else(|| panic!("{class_id} has a list")),
+        };
+        let mut spells: Vec<String> = entries.into_iter().filter(|(_, level)| *level == spell_level).map(|(spell, _)| spell.to_owned()).collect();
+        spells.sort();
+        spells.dedup();
+        spells.retain(|spell| held_spells(root, spell).is_empty());
+        spells
+    }
+
+    /// Adds `class_id`'s spells of `spell_level` as known, the "add" way, until one is refused: that spell and the refusal.
+    fn add_until_refused(root: &Path, class_id: &str, spell_level: u8) -> (String, Vec<DiagnosticDto>) {
+        for spell in unheld_class_spells(root, class_id, spell_level) {
+            match add_spell_selection_at_root(root, &spell, class_id, AcquisitionMode::Known, OVERRIDES_AT).unwrap() {
+                CreateCharacterResponse::Saved { .. } => continue,
+                // The hub's class list has spells the engine's own list for the class does not: the list's question, not the count's.
+                CreateCharacterResponse::Blocked { diagnostics } if !diagnostics.iter().any(|d| d.message.contains("over-known")) && diagnostics.iter().any(|d| d.message.contains("is not on the real PF1")) => continue,
+                CreateCharacterResponse::Blocked { diagnostics } => return (spell, diagnostics),
+            }
+        }
+        panic!("{class_id}: every spell of level {spell_level} was admitted");
+    }
+
+    fn count_grant(root: &Path, target: &str, value: i32) {
+        let mut custom = load_character_custom_at_root(root).unwrap();
+        custom.grants.push(crate::character_custom::CustomGrantDto {
+            id: format!("grant-{}", custom.grants.len()),
+            label: "Boon".to_owned(),
+            target: target.to_owned(),
+            value,
+            reason: "GM granted after the big fight".to_owned(),
+        });
+        save_character_custom_at_root(root, &custom, OVERRIDES_AT).expect("the grant saves");
+    }
+
+    #[test]
+    fn a_spell_past_the_known_count_is_refused_for_every_known_caster_the_class_list_switch_does_not_lift_it_and_a_spells_known_grant_does() {
+        // The classes of `grep -rn "unmet_.*_known_spell_conditions\b" src/rules_core/pilot_compute | grep "fn "`.
+        for (class, level) in [("sorcerer", 1), ("bard", 1), ("skald", 1), ("oracle", 1), ("inquisitor", 1), ("hunter", 1), ("bloodrager", 4)] {
+            let class_id = format!("class:{class}");
+            let root = known_caster(&format!("known-cap-{class}"), &class_id, level);
+            let (spell, diagnostics) = add_until_refused(&root, &class_id, 1);
+            assert!(diagnostics.iter().any(|d| d.message.contains("over-known")), "{class}: one over is refused by the count: {diagnostics:?}");
+            assert!(held_spells(&root, &spell).is_empty(), "{class}: nothing saved");
+
+            overrides_set(&root, |flags| flags.spells_outside_class_list = true);
+            let response = add_spell_selection_at_root(&root, &spell, &class_id, AcquisitionMode::Known, OVERRIDES_AT).unwrap();
+            assert!(matches!(response, CreateCharacterResponse::Blocked { .. }), "{class}: the class-list switch does not admit a spell past the count: {response:?}");
+            assert!(held_spells(&root, &spell).is_empty(), "{class}: still nothing saved");
+
+            count_grant(&root, &format!("spells_known:{class}:1"), 1);
+            assert_worn(&add_spell_selection_at_root(&root, &spell, &class_id, AcquisitionMode::Known, OVERRIDES_AT).unwrap());
+            assert_eq!(held_spells(&root, &spell), vec![(class_id.clone(), AcquisitionMode::Known)], "{class}: held as the class's own known spell");
+            std::fs::remove_dir_all(&root).ok();
+        }
+    }
+
+    #[test]
+    fn a_spellbook_add_past_the_per_level_number_is_refused_and_a_copy_of_it_is_admitted_and_recorded() {
+        use crate::character_ledger::SpellWayIn;
+        let (dir, root) = ledger_migration_seed("spellbook-add-cap", SECOND_SEED_CHARACTER_ID);
+        let (spell, diagnostics) = add_until_refused(&root, "class:wizard", 3);
+        assert_eq!(diagnostics.iter().map(|d| d.id.as_str()).collect::<Vec<_>>(), ["spell.spellbook_add_limit"], "{diagnostics:?}");
+        assert!(held_spells(&root, &spell).is_empty());
+
+        assert_worn(&crate::pf1_adapter::add_spell_selection_by_way_at_root(&root, &spell, "class:wizard", AcquisitionMode::Known, SpellWayIn::Copy, OVERRIDES_AT).unwrap());
+        assert_eq!(held_spells(&root, &spell), vec![("class:wizard".to_owned(), AcquisitionMode::Known)]);
+        let ledger = load_character_ledger_at_root(&root).unwrap().expect("a ledger");
+        let way_of = |id: &str| ledger.entries.iter().find(|row| row.id == id).map(|row| row.way_in);
+        assert_eq!(way_of(&spell), Some(SpellWayIn::Copy), "the copy records its way in");
+        let added = ledger.entries.iter().find(|row| row.kind == crate::character_ledger::LedgerKind::Spell && row.id != spell).expect("an added spell");
+        assert_eq!(added.way_in, SpellWayIn::Add);
+        std::fs::remove_dir_all(&dir).ok();
+    }
+
+    #[test]
+    fn a_spellbook_add_of_a_spell_level_not_yet_castable_is_refused_and_a_copy_of_it_is_admitted() {
+        use crate::character_ledger::SpellWayIn;
+        let (dir, root) = ledger_migration_seed("spellbook-add-level", SECOND_SEED_CHARACTER_ID);
+        let spell = unheld_class_spells(&root, "class:wizard", 4).remove(0);
+        let response = add_spell_selection_at_root(&root, &spell, "class:wizard", AcquisitionMode::Known, OVERRIDES_AT).unwrap();
+        overrides_refused(&response, "spell.not_castable_yet");
+        assert_worn(&crate::pf1_adapter::add_spell_selection_by_way_at_root(&root, &spell, "class:wizard", AcquisitionMode::Known, SpellWayIn::Copy, OVERRIDES_AT).unwrap());
+        assert_eq!(held_spells(&root, &spell), vec![("class:wizard".to_owned(), AcquisitionMode::Known)]);
+        std::fs::remove_dir_all(&dir).ok();
+    }
+
+    #[test]
+    fn a_spellbook_copy_admits_fifty_spells_of_one_level() {
+        use crate::character_ledger::SpellWayIn;
+        let (dir, root) = ledger_migration_seed("spellbook-copy-fifty", SECOND_SEED_CHARACTER_ID);
+        let spells = unheld_class_spells(&root, "class:wizard", 1);
+        assert!(spells.len() >= 50, "{} unheld 1st-level wizard spells", spells.len());
+        for spell in &spells[..50] {
+            assert_worn(&crate::pf1_adapter::add_spell_selection_by_way_at_root(&root, spell, "class:wizard", AcquisitionMode::Known, SpellWayIn::Copy, OVERRIDES_AT).unwrap());
+        }
+        let held = spells[..50].iter().filter(|spell| !held_spells(&root, spell).is_empty()).count();
+        assert_eq!(held, 50);
+        std::fs::remove_dir_all(&dir).ok();
+    }
+
+    #[test]
+    fn a_ledger_saved_before_spells_recorded_their_way_in_loads_and_reads_each_spell_as_added() {
+        use crate::character_ledger::SpellWayIn;
+        let (dir, root) = ledger_migration_seed("spellbook-old-ledger", SECOND_SEED_CHARACTER_ID);
+        let spell = SavedCharacterStore::load(&root).unwrap().character_input.chosen.spells_selected[0].clone();
+        let old = format!(
+            r#"{{"entries":[{{"kind":"spell","id":"{}","target":"{}","taken_at_level":1,"assigned_on_upgrade":false}}]}}"#,
+            spell.spell_id, spell.source_class_id
+        );
+        std::fs::write(root.join("ledger.json"), old).unwrap();
+        let ledger = load_character_ledger_at_root(&root).unwrap().expect("the old ledger loads");
+        assert_eq!(ledger.entries[0].way_in, SpellWayIn::Add);
+        load_saved_character_at_root(&root).expect("the character loads");
+        std::fs::remove_dir_all(&dir).ok();
+    }
+
+    #[test]
+    fn a_skill_save_past_the_skill_point_total_is_refused_until_a_skill_points_grant_admits_it() {
+        // Human Fighter 1, Int 10: 2 ranks + Int 0 + 1 Human = 3.
+        let root = overrides_fighter("skill-points-total", 1);
+        let ranks = |count: usize| {
+            ["skill:climb", "skill:swim", "skill:intimidate", "skill:ride"][..count].iter().map(|skill| SkillAllocation { skill_id: (*skill).to_owned(), ranks: 1 }).collect::<Vec<_>>()
+        };
+        assert_worn(&set_skill_allocations_at_root(&root, ranks(3), OVERRIDES_AT).unwrap());
+        overrides_refused(&set_skill_allocations_at_root(&root, ranks(4), OVERRIDES_AT).unwrap(), "skill.points_over_total");
+        assert_eq!(SavedCharacterStore::load(&root).unwrap().character_input.chosen.skill_allocations.len(), 3);
+        count_grant(&root, "skill_points", 1);
+        assert_worn(&set_skill_allocations_at_root(&root, ranks(4), OVERRIDES_AT).unwrap());
         std::fs::remove_dir_all(&root).ok();
     }
 

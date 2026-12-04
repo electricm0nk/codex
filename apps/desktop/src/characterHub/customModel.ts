@@ -156,6 +156,17 @@ const MAX_DESCRIPTION = 10_000;
 
 const titleCase = (word: string): string => word.charAt(0).toUpperCase() + word.slice(1);
 
+/** The casters who know spells (the backend's known-spell rule), and the spell levels each learns. */
+const KNOWN_SPELL_CLASSES: ReadonlyArray<readonly [string, number, number]> = [
+  ['sorcerer', 0, 9],
+  ['oracle', 0, 9],
+  ['bard', 0, 6],
+  ['skald', 0, 6],
+  ['inquisitor', 0, 6],
+  ['hunter', 0, 6],
+  ['bloodrager', 1, 4],
+];
+
 export const GRANT_TARGETS: ReadonlyArray<{ value: string; label: string }> = [
   ...ABILITY_NAMES.map((name) => ({ value: `ability:${name}`, label: `${titleCase(name)} score` })),
   { value: 'hit_points', label: 'Hit points' },
@@ -165,10 +176,16 @@ export const GRANT_TARGETS: ReadonlyArray<{ value: string; label: string }> = [
   { value: 'ability_pool:class_features', label: 'Class feature picks (count)' },
   { value: 'ability_pool:background', label: 'Background picks (count)' },
   { value: 'ability_pool:misc', label: 'Misc picks (count)' },
+  ...KNOWN_SPELL_CLASSES.flatMap(([name, lowest, highest]) =>
+    Array.from({ length: highest - lowest + 1 }, (_, index) => ({
+      value: `spells_known:${name}:${lowest + index}`,
+      label: `${titleCase(name)} spells known, level ${lowest + index} (count)`,
+    })),
+  ),
 ];
 
 /** The grant targets that raise a count's maximum; the backend refuses one below +1. */
-const isCountTarget = (target: string): boolean => target === 'feat_budget' || target.startsWith('ability_pool:');
+const isCountTarget = (target: string): boolean => target === 'feat_budget' || target.startsWith('ability_pool:') || target.startsWith('spells_known:');
 
 /** The backend's `bonus_target_is_known`, as the form offers it. */
 export const BONUS_TARGETS: ReadonlyArray<{ value: string; label: string }> = [
