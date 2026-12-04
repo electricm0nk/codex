@@ -3,3 +3,6 @@ multiclass exit=0 t=1796362007
 class_feature_census exit=0 t=1796362836
 verify_full exit=1 t=1796368884
 DONE
+not run: verify_slow
+slow started sha=1016d2cd77 t=1796369489
+verify_slow exit=1 t=1796373502
