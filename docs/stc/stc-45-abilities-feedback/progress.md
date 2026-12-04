@@ -199,6 +199,7 @@ changes Codex).
 | E1.5 | 2026-12-04 | complete (Drizzt made in PCGen, loads clean; lists gain his rows only: import +7, sheet +168, count 10643 → 10818; desktop gate now collects every build's failures) | `402a303ac9` | `artifacts/epic_1/E1.5_cycle_receipt.md` |
 | E5.7 | 2026-12-04 | complete | `32558f6a72` | `artifacts/epic_5/E5.7_cycle_receipt.md` |
 | E2.2 | 2026-12-04 | complete | `78e67832eb`, (this commit) | `artifacts/epic_2/E2.2_cycle_receipt.md` |
+| E2.3 | 2026-12-04 | complete (census `converter:` rows 3 → 0: three sites left out with their oracle proof — two nothing grants as a class grant, one a superseded printing) | `f9d2dcde4f`, (this commit) | `artifacts/epic_2/E2.3_cycle_receipt.md` |
 
 ## Epic reports
 
