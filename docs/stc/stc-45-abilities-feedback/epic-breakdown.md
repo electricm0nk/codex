@@ -85,6 +85,11 @@ loop). Then it waits for the guest's SSH host key to change and removes the old 
 logs in. It does not reset while a `Deploy terminus KVM host` run is in progress. The secrets are read at run
 time and are never printed, logged or written to a file in the repo; the `token` field is not used. The guest's address and the Vault path come from the environment or a config file outside the
 repo's code paths, never a literal in a script.
+(b2) **Two guests (`decisions.md §11e`, 2026-12-04).** `test-01` (ssh port 2222, reset field `url`) and `test-02`
+(port 2223, reset field `url2`) are both fast lanes. The door has one lock per guest and takes the first free
+guest; when both are held or do not answer it runs local at once (it never waits for a guest). The run script gets
+one slot per guest (slots four and five). `--usage` counts runs per guest. Results are copied back to this box;
+no lab credential is put on a guest.
 (c) **It is the default, by mechanism.** `scripts/verify.sh` goes through the door unless `--local` is given. The
 dispatch prefix (`workflow-instruction.md §2.1`) tells every agent to run its tests through the door. The run
 script (`artifacts/cycle_0/workflow.template.js`) gets a fourth slot, `guest`: a card that holds `cargo: all` takes

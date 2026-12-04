@@ -234,6 +234,16 @@ deferrals P-3 and P-4. An earlier quote that says "stc-46" is kept as the operat
   lab runbook's Reset paragraph records the same procedure; the operator then confirmed to the lead directly, 2026-12-04: "switch is authorized"; the `token` method is
   not used); (3) it switches on for cards dispatched after C3 lands; a card that is
   running finishes the old way.
+- **Two guests, 2026-12-04 (relayed by the owner's other session, which quoted the operator):** "make sure that
+  the availability of those two test machines are now to be considered doctrine for it's run and all future runs.
+  They are to be considered 'fast lanes, both' not the only lanes. If they are busy or unavailable, local lanes can
+  be utilized." So: `test-01` (ssh port 2222, reset field `url`) and `test-02` (ssh port 2223, reset field `url2`)
+  are both fast lanes; one header secret serves both resets. A test run tries a free guest first and goes local when
+  both are held or do not answer; a run never waits for a guest. The lead checked `test-02` on 2026-12-04
+  (`ssh -p 2223 ubuntu@10.0.0.8 'nproc; free -g; rustc --version; node --version'`: 4, 15, 1.96.0, v22.23.5).
+  Guest rules: nothing is kept on a guest (results are copied back); no lab credential goes on a guest; one holder
+  per guest (C3's lock, one per guest); no ask for more size. C3 carries the mechanism, so later packages get it
+  from `scripts/run_tests.sh`, not from this file.
 - Why it was not used before: no script in the repo knew the guest; STC-44 used it by hand
   (`../stc-44-test-and-package-hygiene/decisions.md §18`).
 
