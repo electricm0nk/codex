@@ -533,5 +533,15 @@
   "cmd": "! git grep -q UNREACHABLE_CARDS -- src",
   "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
+ },
+ "C5": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_c/C5_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_c/C5_cycle_receipt.md: No such file or directory"
+ },
+ "E2.12": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_2/E2.12_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_2/E2.12_cycle_receipt.md: No such file or directory"
  }
 }

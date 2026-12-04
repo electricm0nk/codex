@@ -60,12 +60,12 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E2.5 | Custom tab adds for feats and ability pools | opus | complete | E2.4 | engine | 1 | hub | B | `artifacts/epic_2/E2.5_cycle_receipt.md` / `7b3c55582a` |
 | E2.6 | Spells and skill points are policed in the backend | opus | complete | E2.5 | engine | 1 | hub | B | `artifacts/epic_2/E2.6_cycle_receipt.md` / `aa5cf53aa7` |
 | E2.7 | The note prints on the math sheet | opus | complete | E2.6 | engine | 1 | — | B | `artifacts/epic_2/E2.7_cycle_receipt.md` / `b76e7f495e` |
-| E2.8 | Remove the two count switches; old files load | fable | todo | E2.7, E5.4, E8.3 | engine | 1 | hub, sheet | B | |
-| E2.9 | A repeatable pick counts once per copy | opus | todo | E2.8 | engine | 1 | — | B | |
+| E2.8 | Remove the two count switches; old files load | fable | todo | E2.12, E5.4, E8.3 | engine | 1 | hub, sheet | B | |
+| E2.9 | A repeatable pick counts once per copy | opus | todo | E2.7 | engine | 1 | — | B | |
 | E2.10 | A repeatable pick shows its count | opus | todo | E2.9 | engine | 1 | — | B | |
 | E2.11 | The Monk's vow gate is converted; the unreachable-card list leaves | opus | todo | E2.10 | engine | 1 | — | B | |
 | E2.12 | The known count for the ten casters no engine rule polices | opus | todo | E2.11 | engine | 1 | — | B | |
-| E2.MC | Merge check for Epic 2 | fable | todo | E2.12 | engine | all | — | B | |
+| E2.MC | Merge check for Epic 2 | fable | todo | E2.8 | engine | all | — | B | |
 | E3.1 | Drop keeps contents; Discard asks | opus | complete | C0 | gear | 1 | hub | B | `artifacts/epic_3/E3.1_cycle_receipt.md` / `580d1d9ddc` |
 | E3.2 | An emptied container joins its stack | opus | complete | E3.1 | gear | 1 | hub | B | `artifacts/epic_3/E3.2_cycle_receipt.md` / `7a04e095a6` (already true: the test passes on the unchanged code) |
 | E3.3 | Iterative attacks | opus | complete | E3.2 | gear | 1 | — | B | `artifacts/epic_3/E3.3_cycle_receipt.md` / `1187538a91` (discovered E3.9: the desktop `+N` on each iterative row) |

@@ -47,6 +47,10 @@ const SECTIONS = {
   "sha": "ca5c6b04f7cf",
   "text": "### C4 — the 0.45 bump reaches every version surface; the slow list check joins the quick set (sonnet; cargo 1; gate) — found by E0.MC\nTwo reds of the full gate at `8014cb24d7` (`artifacts/epic_0/E0.MC_cycle_receipt.md`), both needing the `gate` token.\n(a) **The version bump C1 left half done, in ONE commit** (the rule in `apps/desktop/src/release/buildVersionTriple.test.ts`):\n`.github/workflows/publish-tester-release.yml` stamps `VERSION=\"0.45.${GITHUB_RUN_NUMBER}\"` (it says `0.44.` today, so a\ntester build would be numbered 0.44); the anchor in `buildVersionTriple.test.ts` says `0.45.`; the seven files of\n`FIXTURE_FILES` in `apps/desktop/src/releaseChecks/buildLabelFixtureFreshness.test.ts` carry `Codex 0.45.0-test`\n(re-grep `0\\.44` under `apps/desktop/src`; 12 lines in 8 files at `8014cb24d7`).\n(b) **A slow test with no list row cannot land.** `scripts/verify.sh` gets a quick-set stage that runs\n`python3 scripts/slow_tier.py check` (no cargo), with its self-test row; two cards added an `#[ignore = \"slow\"]` test\nwith no row in `scripts/slow-tier.tsv` and the full gate's `slow` stage then ran nothing.\n(c) `scripts/verify-baselines.env`: the five floors the same run printed as stale are set to that run's measured\nvalues or newer ones from this card's own run (`BASELINE NOTES` in `artifacts/epic_0/e0.mc/verify_full.log`).\n**Acceptance:** `cd apps/desktop && npm test` → every file passes; `bash scripts/verify.sh --quick` green with the new\nstage in its list; the new stage fails on a fixture tree that holds an unlisted slow test."
  },
+ "C5": {
+  "sha": "b55ba9b09365",
+  "text": "### C5 — the smoke runner fails a row whose native folder pick lands outside the run's data root (opus; cargo 1) — found by E5.MC\nThe key `ui-smoke-nativefile-typed-into-app` fired 3 times in Epic 5 (E5.3 twice, E5.4 once;\n`artifacts/epic_5/E5.MC_cycle_receipt.md`): `chooseInNativeFileDialog` in `apps/desktop/scripts/ui-smoke/run.mjs`\ntypes the folder path, the keys reach the app instead of the GTK chooser, the chooser accepts its default folder, and\nthe app makes a campaign folder outside the isolated data root (twice under the home folder in E5.3). The real-store\nfingerprint does not see it: it covers the character store only. Build the control (`AGENTS.md` rule 8), test first in\n`apps/desktop/scripts/ui-smoke/lib/` (inventory row): after a `nativefile` step that picks a folder, the runner reads\nthe path the app took (the campaign path the screen shows, through the probe) and, when it is not under the run's\ndata root, fails the row with both paths in the reason, removes the folder only if every file in it is newer than\nthe run's start, and exits non-zero. Then find why the keys miss the dialog and fix that if one cycle allows; the\ncontrol stays either way. No row's expected text changes.\n**Acceptance:** the new unit test fails before the change and passes after; a run of `campaign-create`,\n`campaign-map-pin` and `campaign-wiki-page-type-save-reopen` is green; `ls -A ~` is equal before and after it."
+ },
  "E0.1": {
   "sha": "9450d1db3119",
   "text": "### E0.1 — the wait helper (sonnet; no cargo)\nNew `scripts/wait_for.py` and `scripts/tests/test_wait_for.py` (test first). It waits on one of: a pid, a file\nthat grows, a `gh` run id. It **refuses to start** when the watched thing does not exist. It **always** has a time\nlimit. At the limit it prints the state and exits 3. Add the test's inventory row.\n**Acceptance:** `python3 -m pytest scripts/tests/test_wait_for.py -q` passes; `python3 scripts/wait_for.py --pid 999999 --limit 5; echo $?` → non-zero at once, with \"does not exist\"."
@@ -170,6 +174,10 @@ const SECTIONS = {
  "E2.11": {
   "sha": "b10eca743d27",
   "text": "### E2.11 — the Monk's vow gate is converted; the unreachable-card list leaves (opus; cargo 1; writes `data/`) — found by E2.4\n`Allow Vows` is a bare `CATEGORY:Internal` row that `CLASS:Monk.MOD` grants with `ABILITY:Internal|AUTOMATIC`; the\nconverter does not convert it (`data/sheet_rules/_defects/unresolved-references.json` names it), so the Vow Monk\ngate is a `MissingRule`. Change the converter (`crates/codex-ingest/src/pcgen_import/sheet_rule/`) to convert a bare\nInternal record that an AUTOMATIC grant names, and edit `data/sheet_rules` in place by script (never regenerate the\ncorpus), with the licence step. Count how many of the unresolved references are this shape, with the command.\n**Added by the lead, 2026-12-04 (D-26):** also convert the Pathfinder `FOLLOWER:` companion modifier rows\n(`crates/codex-ingest/src/pcgen_import/sheet_rule/companion_mod.rs` reads them for Starfinder only), so that\nCompanion Andoren Falconry has a grant; count the Pathfinder rows with the command. The census entry `no seed:` that\nstill names `E2.4` is this card's.\n**Acceptance:** a test shows a Monk with Ultimate Magic can pick a vow; the census prints 0 `unreachable` rows;\n`UNREACHABLE_CARDS` and its doc comment are removed."
+ },
+ "E2.12": {
+  "sha": "61ffa0f99b2b",
+  "text": "### E2.12 — the known count for the ten casters no engine rule polices (opus; cargo 1) — discovered by E2.6\nE2.6 raised and policed the known count of the 7 classes with an engine rule\n(`grep -rn \"unmet_.*_known_spell_conditions\\b\" src/rules_core/pilot_compute | grep \"fn \"`). Ten more classes state a\nspells-known table in `class_casting_tables.rs` (`Known::Table` or `Known::PerImplementSchool`) and no rule refuses a\nspell past it: summoner, guardian_naga, sorcerer_cleric_arcane, spirit_naga, medium, mesmerist, occultist, psychic,\npsychic_detective, spiritualist (`grep -o 'caster(\"[a-z_]*\",[^;]*Known::[A-Za-z]*' src/rules_core/pilot_compute/class_casting_tables.rs | sed -E 's/caster\\(\"([a-z_]*)\".*Known::([A-Za-z]*)/\\1 \\2/' | awk '$2!=\"None\" && $1!~/^(sorcerer|bard|skald|oracle|inquisitor|hunter|bloodrager)$/' | awk 'END{print NR}'` → 10).\nNone of them has a hub class list (`class_spell_list_entries` returns `None`), so no spell of theirs has a level to\ncount. A rule needs the class's list (E0.6's `artifacts/epic_0/class-spell-lists.tsv`) and the known table, and reads\n`granted_spells_known` as the seven do.\n**Acceptance:** for each of the ten (or the bestiary three ruled out of the roster by the operator, quoted), one\nspell over its known count is refused; with a `spells_known:<class>:<level>` grant it is admitted; with only\n`spellsOutsideClassList` on it is still refused. The Custom tab's `GRANT_TARGETS` lists the class."
  },
  "E2.MC": {
   "sha": "627844f36438",
@@ -440,8 +448,8 @@ const SECTIONS = {
   "text": "### E8.MC — merge check for Epic 8 (fable; cargo all)\n**Acceptance:** G-E8; DoD rows 17 and 18."
  },
  "E7.1": {
-  "sha": "cb02ec093944",
-  "text": "### E7.1 — final acceptance, retrospective, sweep (fable; cargo all; gate)\n`workflow-instruction.md §11` steps 1 to 3.\n**Acceptance:** G-CL."
+  "sha": "d2135dfa36c2",
+  "text": "### E7.1 — final acceptance, retrospective, sweep (fable; cargo all; gate)\n`workflow-instruction.md §11` steps 1 to 3. It holds `gate`: it writes to `scripts/verify-baselines.env` the six values its final\nfull run measures (the run's last re-measure; G-E0 row E0.4, found by E0.MC), and quotes a run with no `stale` note for them.\n**Acceptance:** G-CL."
  },
  "E7.2": {
   "sha": "de9ea03fa051",
@@ -1001,6 +1009,16 @@ const REDS = A.reds || {
   "cmd": "! git grep -q UNREACHABLE_CARDS -- src",
   "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
+ },
+ "C5": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_c/C5_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_c/C5_cycle_receipt.md: No such file or directory"
+ },
+ "E2.12": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_2/E2.12_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_2/E2.12_cycle_receipt.md: No such file or directory"
  }
 }
 const NOTES = A.notes || {}
