@@ -318,3 +318,4 @@ Open now: (none)
      C4 (c).
   **What clears it:** C4 `complete`, then E0.MC again (it re-runs `frontend-test` and the quick set, not the clean
   stages). No operator ruling is needed unless the lead will not grant `gate` to C4.
+| E1.6 | 2026-12-04 | complete (one test per workspace; 38 file results with CODEX_SAMPLE_DIR, 30 saved / 37 converted; unset prints the skip; the Skald/Shifter fixture saves) | `595b5a6fdd` | `artifacts/epic_1/E1.6_cycle_receipt.md` |
