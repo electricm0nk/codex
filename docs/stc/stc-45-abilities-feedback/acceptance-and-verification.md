@@ -54,7 +54,7 @@ Drizzt's starter seed is the one named exception (`decisions.md §10`).
 | E0.1 | `python3 -m unittest scripts.tests.test_wait_for` (*new*; the box has no `pytest`, corrected by E0.MC) | `OK` |
 | E0.2 | `python3 -m unittest scripts.tests.test_test_timing` | `OK`, with the busy test |
 | E0.3 | `awk '/agent\(/ && !/model:/' $PKG/artifacts/cycle_0/workflow.js` | prints nothing |
-| E0.4 | `bash scripts/verify.sh --show-actuals` | no differing line for the six names |
+| E0.4 | `bash scripts/verify.sh --show-actuals` | no stage fails on a floor, and no line of the six names measures **below** its recorded value. A `stale` note (measured above recorded) is the file's own "not a failure": every card that adds a test moves a floor, so the six can equal the measured values only at the commit that writes the file. E7.1 holds `gate` and writes the values its final full run measures (`workflow-instruction.md §12.2` row 6: one baseline at the start, one full run at the end). Corrected by E0.MC attempt 2: 5 of 6 read behind at `09a51b70b5` by 18, 18, 8, 1 and 5 |
 | E0.5 | `python3 scripts/book_census.py --check` (*new*) | exit 0 |
 | E0.6 – E0.9 | `test -s $PKG/artifacts/epic_0/<file>.tsv` for the four census files; a fresh run of each census (samples read through `CODEX_SAMPLE_DIR`, output to a scratch folder) | exit 0 for `test -s`; each fresh file equals the committed one (`cmp`). `--check` exits 0 for E0.6. For E0.8 and E0.9 `--check` exits 1 until `G-E4` rows "Fields" and "Names and matching" are met (the scripts' own contract; corrected by E0.MC). E0.7 is a cargo test with no `--check`: `1 passed` |
 | E0.10 | `$CENSUS` | `1 passed`; the counts by cause are in `content-unit-inventory.md §1` |

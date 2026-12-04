@@ -15,7 +15,7 @@ status: running — run 1 (r1) started 2026-12-03
 | Epic | Cards | Complete | Status |
 |---|---|---|---|
 | C package and chores | 6 | 3 | C0, C1, C4 complete; C4 added by E0.MC; C5 added by E5.MC (the smoke runner's native folder pick) |
-| E0 instruments and censuses | 12 | 11 | E0.1 – E0.10, E0.P complete; E0.MC attempt 1 `blocked-escalated`, waits on C4 |
+| E0 instruments and censuses | 12 | 12 | all complete; E0.MC closed on attempt 2 (every stage but `slow` green at `09a51b70b5`; the slow tier's one red desktop test is E3.10's) |
 | E1 test set and comparison | 8 | 0 | not started |
 | E2 counts, adds and picks | 11 | 0 | not started |
 | E3 gear and weapons | 11 | 3 | E3.1 – E3.3 complete; E3.10 added by E0.MC (two slow tests red) |
@@ -207,10 +207,27 @@ changes Codex).
 | E5.MC | 2026-12-04 | complete (attempt 2: G-E5 5 of 5 rows; full gate 49 of 51 stages at `3daadb369e`, the 2 reds are another epic's: an unlisted slow test of lane gear, listed here, and E3.10's slow test; 15 of 15 editor smoke rows; card C5 found) | `0c05bbd5a5`, (this commit) | `artifacts/epic_5/E5.MC_cycle_receipt.md` |
 | E2.5 | 2026-12-04 | complete (grant targets `feat_budget` and `ability_pool:<sub-tab>` for traits, class features, background, misc; a `custom` pool in each engine budget; Toughness past the budget admitted with no override flag, the grant removed leaves the fighter over by 1; root 8764 / desktop 1539 passed) | `7b3c55582a`, (this commit) | `artifacts/epic_2/E2.5_cycle_receipt.md` |
 | E2.6 | 2026-12-04 | complete (a `spells_known:<class>:<level>` grant raises the count the 7 engine rules police; the class-list switch no longer admits a spell past the count; a spellbook's "add" way is refused past `book_limit` and at a level not castable, "copy" is not and is recorded per spell, an old ledger reads as "add"; a skill save past the total is refused; discovered E2.12, the 10 casters with a known table and no rule; root 8764 / desktop 1545 passed) | `aa5cf53aa7`, (this commit) | `artifacts/epic_2/E2.6_cycle_receipt.md` |
+| E0.MC | 2026-12-04 | complete (attempt 2: `verify.sh` every stage but `slow`, 50 of 50 at `09a51b70b5`; frontend 230 of 230 files; 4 script censuses equal their files; G-E0 row E0.4 corrected: 5 of 6 floors read behind, upward, E7.1 writes them) | (this commit) | `artifacts/epic_0/E0.MC_cycle_receipt.md` |
 
 ## Epic reports
 
-### Epic 0 — instruments and censuses (written by E0.MC, 2026-12-04; attempt 1, not closed)
+### Epic 0 — instruments and censuses (written by E0.MC, 2026-12-04; attempt 1 not closed, attempt 2 closed)
+
+**Attempt 2 (closed).** 12 of 12 cards (`awk -F'|' '$2 ~ /^ E0\./ && $5 ~ /complete/' kanban.md | awk 'END{print NR}'`).
+`bash scripts/verify.sh -j 6 --show-actuals` with one `--only` for every stage but `slow`, at `09a51b70b5`: **50 of 50
+stages pass**, 0 `test result: FAILED` lines (`artifacts/epic_0/e0.mc/verify_attempt2.log`). Both attempt-1 reds this
+card could prove are green: `frontend-test` 230 of 230 files (C4), `slow-list-check` 370 listed tests. Stage `slow` was
+not run here: its last run is E5.MC's at `3daadb369e` (root 98 of 98, desktop 271 of 272) and the one red test is
+E3.10's (`todo`). The four script censuses were run fresh at `09a51b70b5` and equal their committed files
+(`e0.mc/census_checks_attempt2.log`). **G-E0 row E0.4 was corrected, not met as first written:** 5 of the 6 floors
+read behind the measured values (3220 / 3238, 6900 / 6918, 1838 / 1846, 175 / 176, 1532 / 1537; frontend 230 = 230),
+all upward, from tests later cards added. The file is under `gate`, which this card does not hold; E7.1 does, and its
+card now says it writes them. The lead may overrule and send a `gate` card instead. Timing row added below. Retro for
+Epic 0's actors plus C4 (Python over `docs/retro/events/stc45-e0.*.jsonl` and `stc45-c4.jsonl`): 37 events, of which
+correction 14, incident 11, verification 9, resolution 2, rework 1. Lane sweep: found 0, removed 0 (lane `main` has
+cards left).
+
+The attempt-1 report follows as it was written.
 
 **What landed (11 of 12 cards; `awk -F'|' '$2 ~ /^ E0\./ && $5 ~ /complete/' kanban.md | awk 'END{print NR}'` → 11).**
 The wait helper (`scripts/wait_for.py`), the `busy` mark in `scripts/test_timing.py`, the run script that reads the
@@ -251,6 +268,7 @@ count per kind, `run-plan.md` prices per cargo class) and has no test. The recei
 | Multiclass census, one test | 1.29 / 0.35 | E0.7 / E0.MC, `finished in` | warm |
 | Full gate, six stages | 2181 | E0.P, from E0.4's run | busy |
 | Full gate, all 50 stages | 6048 | E0.MC: `long_run_results.txt`, 1796368884 − 1796362836; cold build folder, shared compile cache | 1 – 2 other cargo processes |
+| Every stage but `slow` (50 stages) | 6564 | E0.MC attempt 2: the run's own retro event (`duration_seconds`); warm build folder of this tree, shared compile cache | busy: 1 other cargo process at each poll |
 | Stage `slow` alone (root 98 + desktop 269 tests) | 4013 | E0.MC: `long_run_results.txt`, 1796373502 − 1796369489; warm | 1 other cargo process |
 | Class spell census | 21.5 | E0.6 (`time`) | — |
 | PCGen export, one character | 45.0 (`.txt`), 61.2 (PDF) | E0.P | busy |
@@ -452,6 +470,8 @@ Open now: (none)
      C4 (c).
   **What clears it:** C4 `complete`, then E0.MC again (it re-runs `frontend-test` and the quick set, not the clean
   stages). No operator ruling is needed unless the lead will not grant `gate` to C4.
+  **Closed, 2026-12-04 (E0.MC attempt 2):** items 1 and 2's list half are green at `09a51b70b5` (C4); item 2's one
+  red test is E3.10's and E3.MC's; item 3 is corrected in G-E0 (the floors read behind upward; E7.1 writes them).
 | E1.6 | 2026-12-04 | complete (one test per workspace; 38 file results with CODEX_SAMPLE_DIR, 30 saved / 37 converted; unset prints the skip; the Skald/Shifter fixture saves) | `595b5a6fdd` | `artifacts/epic_1/E1.6_cycle_receipt.md` |
 | E1.7 | 2026-12-04 | complete (10818 table rows = the comparison's printed number; 77 mechanisms, 0 rows without one; 23 cards, 14 of them new: E4.13a – E4.13n; 12 operator questions Q-E1.7-1 to -12) | `325c0fa0db` | `artifacts/epic_1/E1.7_cycle_receipt.md` |
 

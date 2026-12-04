@@ -923,7 +923,8 @@ point line.
 ## Epic 7 — closure
 
 ### E7.1 — final acceptance, retrospective, sweep (fable; cargo all; gate)
-`workflow-instruction.md §11` steps 1 to 3.
+`workflow-instruction.md §11` steps 1 to 3. It holds `gate`: it writes to `scripts/verify-baselines.env` the six values its final
+full run measures (the run's last re-measure; G-E0 row E0.4, found by E0.MC), and quotes a run with no `stale` note for them.
 **Acceptance:** G-CL.
 
 ### E7.2 — release notes and the pointer (opus; no cargo)

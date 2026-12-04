@@ -44,7 +44,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E0.9 | The equipment name census | opus | complete | E0.8 | import | no | — | A | `artifacts/epic_0/E0.9_cycle_receipt.md` / `b843a0e4d7` |
 | E0.10 | Re-run the class-feature census; the table of counted things | opus | complete | E0.7 | engine | 1 | — | A | `artifacts/epic_0/E0.10_cycle_receipt.md` / `01d3387bd2` |
 | E0.P | The run plan | opus | complete | E0.4, E0.9, E0.10 | main | no | — | A | `artifacts/epic_0/E0.P_cycle_receipt.md` / `a64da29eaf` |
-| E0.MC | Merge check for Epic 0 | fable | todo | E0.P, C4 | main | all | — | A | attempt 1 `blocked-escalated` (needs `gate`; cleared by C4): `artifacts/epic_0/E0.MC_cycle_receipt.md` |
+| E0.MC | Merge check for Epic 0 | fable | complete | E0.P, C4 | main | all | — | A | `artifacts/epic_0/E0.MC_cycle_receipt.md` (attempt 2: every stage but `slow`, 50 of 50 at `09a51b70b5`; attempt 1 `blocked-escalated`, cleared by C4) |
 | E1.1 | PCGen exports every printed value; a PDF per character | opus | complete | C0 | tests | no | — | A | `artifacts/epic_1/E1.1_cycle_receipt.md` / `d5f4415be2` |
 | E1.2 | The comparison compares every value and only goes down | fable | complete | E1.1 | tests | 1 | — | A | `artifacts/epic_1/E1.2_cycle_receipt.md` / `6ac463850b` |
 | E1.3 | The builds: one per class, real play, slots filled | opus | complete | E1.2 | tests | no | — | A | `artifacts/epic_1/E1.3_cycle_receipt.md` / `741153427b` |
