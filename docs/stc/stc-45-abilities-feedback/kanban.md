@@ -30,6 +30,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | C0 | Launch: pre-launch list, placeholder gate, the run script | lead | complete | — | main | no | — | A | `artifacts/cycle_0/C0_cycle_receipt.md` / `ae2e264204` |
 | C1 | Version 0.45.0, the release pointer, interim notes | sonnet | complete | C0 | main | no | — | A | `artifacts/cycle_0/C1_cycle_receipt.md` |
 | C2 | The "retire in 0.46" markers say 0.47 | sonnet | todo | E0.MC | main | no | — | A | |
+| C3 | The test guest is the fast lane: one door for tests, guest first | opus | todo | C2 | main | 1 | gate | A | |
 | E0.1 | The wait helper | sonnet | complete | C0 | main | no | — | A | `artifacts/epic_0/E0.1_cycle_receipt.md` / `d9e82cd30b` |
 | E0.2 | The busy mark in timing | sonnet | complete | E0.1 | main | no | — | A | `artifacts/epic_0/E0.2_cycle_receipt.md` / `413934bd06` |
 | E0.3 | The run script reads the board; closure list first; receipt scope | opus | complete | E0.2 | main | no | — | A | `artifacts/epic_0/E0.3_cycle_receipt.md` / `b615b62e45` |
@@ -112,7 +113,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E8.8 | Casting rows for the 17 casters the engine emits none for | opus | todo | E8.1 | spells | 1 | — | B | |
 | E8.10 | Psionic powers on the spell surfaces (was E8.9) | opus | todo | E8.8, E8.6 | spells | 1 | sheet | B | |
 | E8.MC | Merge check for Epic 8 | fable | todo | E8.6, E8.7, E8.8, E8.10 | spells | all | — | B | |
-| E7.1 | Final acceptance, retrospective, sweep | fable | todo | E4.MC, E5.MC, E6.MC, E8.MC | main | all | gate | D | |
+| E7.1 | Final acceptance, retrospective, sweep | fable | todo | E4.MC, E5.MC, E6.MC, E8.MC, C3 | main | all | gate | D | |
 | E7.2 | Release notes and the pointer | opus | todo | E7.1 | main | no | — | D | |
 | E7.3 | Architecture docs | opus | todo | E7.2 | main | no | — | D | |
 | E7.4 | Graphify, last | opus | todo | E7.3 | main | no | — | D | |

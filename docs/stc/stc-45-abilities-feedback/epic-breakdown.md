@@ -13,7 +13,7 @@ status: planning — 85 cards at authoring
 
 ## §0 Parallel / serial map (read this first)
 
-85 cards at authoring, 90 with the discovered E8.7, E8.8, E8.10 (first numbered E8.9) and C2 (the lead, from the relayed ruling of `decisions.md §11d`) and E3.9 (found by E3.3) (`awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'`). `kanban.md` carries the same values
+85 cards at authoring, 90 with the discovered E8.7, E8.8, E8.10 (first numbered E8.9), C2 and C3; 90 in all (the lead, from the relayed ruling of `decisions.md §11d`) and E3.9 (found by E3.3) (`awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'`). `kanban.md` carries the same values
 per row and is what the script reads.
 
 | Epic | Cards | Parallel? | Tier | Notes |
@@ -66,6 +66,37 @@ on 0.46), the three comments in `scripts/release/write_release_manifest.py`, the
 ("stay through 0.46 and retire in 0.47"). No behaviour changes. Closed packages keep their text.
 **Acceptance:** `git grep -n -i -E "retire[sd]? in 0\.46|0\.46 (stops|writes)" -- scripts apps src docs/architecture | awk 'END{print NR}'` → 0;
 `python3 -m pytest scripts/tests/test_package_name_guard.py -q` passes; `python3 scripts/package_name_guard.py --baseline scripts/package_name_guard_baseline.json` exits 0.
+
+### C3 — the test guest is the fast lane (opus; cargo 1; gate) — added by the lead, `decisions.md §11e`
+The operator: the guest `test-01` is **a** place where tests run, the fast lane, not the only lane; and it must be
+used by default, not by memory. Build the mechanism:
+(a) **One door.** New `scripts/run_tests.sh` (+ `scripts/tests/` test, test first; inventory row). It takes a test
+command (a `cargo test …`, `npm test`, a `scripts/verify.sh` mode, a UI smoke run) and the tree it runs for. It
+tries the guest first: it takes the guest lock (one run at a time; `mkdir` lock on this box with the holder and
+a start time; a lock older than its limit is reported, never stolen in silence), syncs the pushed SHA to the guest,
+runs the command there, and brings back the log and a result file (host, SHA, command, exit code, seconds). If the
+guest is held or does not answer in 20 s, the same command runs here under the 3-cargo limit, and the result file
+says `host: local` with the reason. Either way the caller gets the real exit code.
+(b) **The guest keeps its build cache between runs.** It is wiped only when the caller passes `--clean` (the merge
+checks and E7.1 do). The wipe uses the existing reset with the `token` method (the secrets are read from Vault at
+run time and are never printed, logged or written to a file in the repo; the webhook method is not used until the
+operator says so). The guest's address and the Vault path come from the environment or a config file outside the
+repo's code paths, never a literal in a script.
+(c) **It is the default, by mechanism.** `scripts/verify.sh` goes through the door unless `--local` is given. The
+dispatch prefix (`workflow-instruction.md §2.1`) tells every agent to run its tests through the door. The run
+script (`artifacts/cycle_0/workflow.template.js`) gets a fourth slot, `guest`: a card that holds `cargo: all` takes
+the guest slot instead of all three local slots when the guest answers, so the lanes here keep going during a
+merge check. `receipts.md §2` "Build scope verified" names the host.
+(d) **Use is counted.** `scripts/run_tests.sh --usage` prints, from the result files, runs on the guest / runs
+local / local-by-reason, with the time range. A run that went local while the guest lock was free is a defect the
+count shows (`local: guest free` must be 0).
+Measure first and put it in the receipt: the guest's vCPU and RAM (`nproc`, `free -g` over ssh), and one sample
+timing (one crate's tests) on the guest and here, on a quiet box. Do not run a full sweep as the proof.
+**Acceptance:** the script's tests pass (a fake guest that answers; one that is held; one that is down); a real
+run of one crate's tests goes to the guest and its result file says `host: guest` with the pushed SHA; with the
+guest lock held the same run goes local and says why; `scripts/run_tests.sh --usage` prints the three counts;
+`bash scripts/verify.sh --quick` goes through the door; no token, URL alias or task object is in any log or in the
+commit (`git show --stat` and a grep the receipt quotes).
 
 ## Epic 0 — instruments and censuses first
 
