@@ -168,6 +168,7 @@ Each is a cheap check of the pre-change tree, not the card's full acceptance com
 | E2.1 | 2026-12-04 | complete | `defc4ad53d` | `artifacts/epic_2/E2.1_cycle_receipt.md` |
 | E5.4 | 2026-12-04 | complete | `09a2404679`, `a8d7c9e8ba` | `artifacts/epic_5/E5.4_cycle_receipt.md` |
 | E5.5 | 2026-12-04 | complete | `3e98d80335` | `artifacts/epic_5/E5.5_cycle_receipt.md` |
+| E5.6 | 2026-12-04 | complete | `d9e9692913` | `artifacts/epic_5/E5.6_cycle_receipt.md` |
 | E0.MC | 2026-12-04 | blocked-escalated | (this commit) | `artifacts/epic_0/E0.MC_cycle_receipt.md` |
 
 ## Epic reports
@@ -236,6 +237,8 @@ incident 35, verification 30, rework 10, note 3, resolution 3, deferral 1.
 - C4, E3.10 — found by E0.MC (`artifacts/epic_0/E0.MC_cycle_receipt.md`): the full gate's two red stages. C4: the
   0.45 bump did not reach the publish stamp, the version test or the 7 label fixtures, and nothing in the quick set
   checks the slow list (2 unlisted slow tests). E3.10: 2 of 269 listed desktop slow tests are red.
+- E5.7 — found by E5.6 (`artifacts/epic_5/E5.6_cycle_receipt.md`): two more Markdown boxes (E5.4) print raw on the
+  sheet: the Custom record description (`extras.rs`) and the GM's rest text (`rest.rs`).
 
 ## Open blockers
 

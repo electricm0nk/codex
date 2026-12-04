@@ -93,7 +93,8 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E5.3 | The campaign tabs use it | opus | complete | E5.2 | editor | 1 | — | B | `artifacts/epic_5/E5.3_cycle_receipt.md` / `3d330e24a7`, `1d3b5d0cdb` |
 | E5.4 | The text boxes use it | opus | complete | E5.3 | editor | 1 | sheet | B | `artifacts/epic_5/E5.4_cycle_receipt.md` / `09a2404679`, `a8d7c9e8ba` |
 | E5.5 | CodeMirror leaves | opus | complete | E5.4 | editor | no | — | B | `artifacts/epic_5/E5.5_cycle_receipt.md` / `3e98d80335` |
-| E5.6 | The printed sheet renders Markdown | opus | todo | E5.5 | editor | 1 | — | B | |
+| E5.6 | The printed sheet renders Markdown | opus | complete | E5.5 | editor | 1 | — | B | `artifacts/epic_5/E5.6_cycle_receipt.md` / `d9e9692913` |
+| E5.7 | The Custom record description and the GM's rest text print their Markdown | opus | todo | E5.6 | editor | 1 | — | B | |
 | E5.MC | Merge check for Epic 5 | fable | todo | E5.6 | editor | all | — | B | |
 | E6.1 | The Starfinder choice census | opus | complete | C0 | systems | 1 | — | C | `artifacts/epic_6/E6.1_cycle_receipt.md` / `6a9e3adce6` |
 | E6.2 | The ability code takes a game system | fable | todo | E6.1, E2.MC | systems | 1 | — | C | |

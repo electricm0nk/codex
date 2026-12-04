@@ -295,6 +295,7 @@ desktop	unittests src/main.rs [codex_desktop]	sf_level_up::tests::the_seeds_leve
 desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_progression_prints_each_level	863.342
 desktop	unittests src/main.rs [codex_desktop]	print::print_smoke::print_smoke_two_runs_are_byte_equal	219.748
 desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_resistances_print_boxes_and_values	1172.902
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_notes_and_biography_print_their_markdown	21.13
 desktop	unittests src/main.rs [codex_desktop]	print::print_smoke::print_smoke_every_pf_seed_renders_through_the_grid_with_no_diagnostics	1070.838
 desktop	tests/market_counts.rs [market_counts]	equipment_catalog::tests::book_is_serialized_onto_the_wire	72.432
 desktop	tests/market_counts.rs [market_counts]	equipment_catalog::tests::filter_equipment_catalog_with_an_unknown_book_matches_nothing	71.848
