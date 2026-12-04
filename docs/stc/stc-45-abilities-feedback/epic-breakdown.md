@@ -13,7 +13,7 @@ status: planning — 85 cards at authoring
 
 ## §0 Parallel / serial map (read this first)
 
-85 cards at authoring, 111 with the added E8.7, E8.8, E8.10 (first numbered E8.9; found by E8.1), E3.9 (found by E3.3), C2 (the lead, `decisions.md §11d`), C3 (the lead, `decisions.md §11e`), C4 and E3.10 (found by E0.MC), E5.7 (found by E5.6), E3.11, E3.12, E3.13 (found by E3.4), and E4.13a – E4.13n (14 cards, found by E1.7: one per group of mechanisms of the difference table) (`awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'`). `kanban.md` carries the same values
+85 cards at authoring, 112 with E2.11 (found by E2.4) and the added E8.7, E8.8, E8.10 (first numbered E8.9; found by E8.1), E3.9 (found by E3.3), C2 (the lead, `decisions.md §11d`), C3 (the lead, `decisions.md §11e`), C4 and E3.10 (found by E0.MC), E5.7 (found by E5.6), E3.11, E3.12, E3.13 (found by E3.4), and E4.13a – E4.13n (14 cards, found by E1.7: one per group of mechanisms of the difference table) (`awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'`). `kanban.md` carries the same values
 per row and is what the script reads.
 
 | Epic | Cards | Parallel? | Tier | Notes |
@@ -323,6 +323,14 @@ Each gate that no character can meet is fixed in the engine (the variable is dec
 `converted_gate_cause` (`ability_budget.rs:2303`).
 **Acceptance:** the census prints 0 `unreachable` rows; `UNREACHABLE_CARDS` (`:2596-2600`) is removed with its
 doc comment (`:2297-2302`).
+**Amended by the lead, 2026-12-04 (`decisions.md §12` D-25), after attempt 1 closed 2 of 6 sites:** E2.4 closes when
+(1) the two sites whose gate reads a fact the character does not carry (Divine Hunter ~ Otherworldly Companion: the
+deity's and the character's alignment; Companion Andoren Falconry: the companion's race) are open to pick, their
+prerequisite prints as a rule beside the choice, and the census counts them in a state named `printed rule` with the
+fact named (a general rule in the engine for a gate on an uncarried fact, not two special cases); (2)
+`UNREACHABLE_CARDS` names no site as `E2.4`: Resonant Power ~ Physical Enhancement is named `E2.9` and Vow Monk is
+named `E2.11`; (3) the census passes with 2 `unreachable` rows, each with an open card. The list and its doc comment
+leave with E2.11.
 
 ### E2.5 — Custom tab adds for feats and ability pools (opus; cargo 1; hub)
 New grant targets in `validate_custom` (`character_custom.rs:293-327`) and `GRANT_TARGETS` (`customModel.ts:159-163`):
@@ -374,11 +382,23 @@ mark.
 `STACK:NO` pick twice with two different choices and reads both; the census prints 0 records where PCGen says
 `MULT:YES` and ours is not repeatable.
 
+**Added by the lead, 2026-12-04 (D-25):** the census site Resonant Power ~ Physical Enhancement (its gate needs three
+copies of Transmutation Implement Focus) reads `reachable`, and its `E2.9` entry leaves `UNREACHABLE_CARDS`.
+
 ### E2.10 — a repeatable pick shows its count (opus; cargo 1)
 `abilitySubTabModel.ts:101` makes one row per id and `AbilitySubTab.tsx:180` uses `key={row.id}` (two copies get
 the same key). Show one row with "x2" and an add and a remove; the printed sheet
 (`print/blocks/abilities.rs:31-45`) prints the count.
 **Acceptance:** the model test and the print test show `x2`; a UI smoke row takes a pick twice and reads `x2`.
+
+### E2.11 — the Monk's vow gate is converted; the unreachable-card list leaves (opus; cargo 1; writes `data/`) — found by E2.4
+`Allow Vows` is a bare `CATEGORY:Internal` row that `CLASS:Monk.MOD` grants with `ABILITY:Internal|AUTOMATIC`; the
+converter does not convert it (`data/sheet_rules/_defects/unresolved-references.json` names it), so the Vow Monk
+gate is a `MissingRule`. Change the converter (`crates/codex-ingest/src/pcgen_import/sheet_rule/`) to convert a bare
+Internal record that an AUTOMATIC grant names, and edit `data/sheet_rules` in place by script (never regenerate the
+corpus), with the licence step. Count how many of the unresolved references are this shape, with the command.
+**Acceptance:** a test shows a Monk with Ultimate Magic can pick a vow; the census prints 0 `unreachable` rows;
+`UNREACHABLE_CARDS` and its doc comment are removed.
 
 ### E2.MC — merge check for Epic 2 (fable; cargo all)
 **Acceptance:** G-E2; DoD rows 1 to 4.

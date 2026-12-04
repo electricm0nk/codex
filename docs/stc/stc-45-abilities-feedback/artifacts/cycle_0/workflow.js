@@ -140,8 +140,8 @@ const SECTIONS = {
   "text": "### E2.3 — the seven converter sites (opus; cargo 1)\nSix sites whose grantor is not converted, and the one chain that reaches no class (\"Haunted Implement ~ Trickster\nSpirit\"). Each is converted, or shown with its source line to be unreachable in PCGen too, in which case it\nleaves the census population with that proof in the fixture.\n**Acceptance:** the census prints 0 rows with cause `converter:`."
  },
  "E2.4": {
-  "sha": "fee8ced466bd",
-  "text": "### E2.4 — the six engine-gate sites (opus; cargo 1)\nEach gate that no character can meet is fixed in the engine (the variable is declared and contributed), named by\n`converted_gate_cause` (`ability_budget.rs:2303`).\n**Acceptance:** the census prints 0 `unreachable` rows; `UNREACHABLE_CARDS` (`:2596-2600`) is removed with its\ndoc comment (`:2297-2302`)."
+  "sha": "f1f90c7f7460",
+  "text": "### E2.4 — the six engine-gate sites (opus; cargo 1)\nEach gate that no character can meet is fixed in the engine (the variable is declared and contributed), named by\n`converted_gate_cause` (`ability_budget.rs:2303`).\n**Acceptance:** the census prints 0 `unreachable` rows; `UNREACHABLE_CARDS` (`:2596-2600`) is removed with its\ndoc comment (`:2297-2302`).\n**Amended by the lead, 2026-12-04 (`decisions.md §12` D-25), after attempt 1 closed 2 of 6 sites:** E2.4 closes when\n(1) the two sites whose gate reads a fact the character does not carry (Divine Hunter ~ Otherworldly Companion: the\ndeity's and the character's alignment; Companion Andoren Falconry: the companion's race) are open to pick, their\nprerequisite prints as a rule beside the choice, and the census counts them in a state named `printed rule` with the\nfact named (a general rule in the engine for a gate on an uncarried fact, not two special cases); (2)\n`UNREACHABLE_CARDS` names no site as `E2.4`: Resonant Power ~ Physical Enhancement is named `E2.9` and Vow Monk is\nnamed `E2.11`; (3) the census passes with 2 `unreachable` rows, each with an open card. The list and its doc comment\nleave with E2.11."
  },
  "E2.5": {
   "sha": "b8aebb8959f8",
@@ -160,12 +160,16 @@ const SECTIONS = {
   "text": "### E2.8 — remove the two count switches; old files load (fable; cargo 1; hub; sheet)\nRemove `IgnoreFeatBudget` and `IgnoreAbilityBudget` from every file in `technical-design.md §2.3`'s list (enum\n`character_ledger.rs:114`, `:118`; fields `character_custom.rs:137`, `:146`; refusals `character_hub.rs:5357-5362`,\n`abilities.rs:295-300`, `:339`, `:360`; print `blocks/mod.rs:104`, `:108`, `extras.rs:46`, `:50`; the TS files).\n**A saved `ledger.json` that holds `\"override\":\"ignoreFeatBudget\"` must load:** the reader maps the two old\nvalues to \"no override\" (D-2), with a test that loads a file written before this card.\n**Acceptance:** `git grep -n -i 'ignoreFeatBudget\\|ignoreAbilityBudget' -- apps src crates | awk '!/legacy/' | awk 'END{print NR}'`\n→ 0 outside the one reader; the old-file test passes; `customModel.test.ts` counts 10 toggles.\nSymbols: `OverrideFlag`, `Overrides`, `OVERRIDE_TOGGLES`, `withBudgetOverride`, `ignoreBudget`."
  },
  "E2.9": {
-  "sha": "a65488d065da",
-  "text": "### E2.9 — a repeatable pick counts once per copy (opus; cargo 1)\n`MULT:YES` sets `repeatable` (`convert.rs:2114`); `STACK` is dropped (`:2115`). Keep `STACK`. Where the rule\nstacks, the effect counts once per copy: today `HeldSet.rules` is a map by rule id (`sheet_rule.rs:1747`), so a\nsecond copy collapses. A census lists every `MULT:YES` record in the pinned data and whether ours carries the\nmark.\n**Acceptance:** a test takes the favored-class bonus hit point twice and reads +2; takes a `MULT:YES`,\n`STACK:NO` pick twice with two different choices and reads both; the census prints 0 records where PCGen says\n`MULT:YES` and ours is not repeatable."
+  "sha": "891a7aa143cf",
+  "text": "### E2.9 — a repeatable pick counts once per copy (opus; cargo 1)\n`MULT:YES` sets `repeatable` (`convert.rs:2114`); `STACK` is dropped (`:2115`). Keep `STACK`. Where the rule\nstacks, the effect counts once per copy: today `HeldSet.rules` is a map by rule id (`sheet_rule.rs:1747`), so a\nsecond copy collapses. A census lists every `MULT:YES` record in the pinned data and whether ours carries the\nmark.\n**Acceptance:** a test takes the favored-class bonus hit point twice and reads +2; takes a `MULT:YES`,\n`STACK:NO` pick twice with two different choices and reads both; the census prints 0 records where PCGen says\n`MULT:YES` and ours is not repeatable.\n\n**Added by the lead, 2026-12-04 (D-25):** the census site Resonant Power ~ Physical Enhancement (its gate needs three\ncopies of Transmutation Implement Focus) reads `reachable`, and its `E2.9` entry leaves `UNREACHABLE_CARDS`."
  },
  "E2.10": {
   "sha": "3d45db2d9674",
   "text": "### E2.10 — a repeatable pick shows its count (opus; cargo 1)\n`abilitySubTabModel.ts:101` makes one row per id and `AbilitySubTab.tsx:180` uses `key={row.id}` (two copies get\nthe same key). Show one row with \"x2\" and an add and a remove; the printed sheet\n(`print/blocks/abilities.rs:31-45`) prints the count.\n**Acceptance:** the model test and the print test show `x2`; a UI smoke row takes a pick twice and reads `x2`."
+ },
+ "E2.11": {
+  "sha": "dadbd6c87ff8",
+  "text": "### E2.11 — the Monk's vow gate is converted; the unreachable-card list leaves (opus; cargo 1; writes `data/`) — found by E2.4\n`Allow Vows` is a bare `CATEGORY:Internal` row that `CLASS:Monk.MOD` grants with `ABILITY:Internal|AUTOMATIC`; the\nconverter does not convert it (`data/sheet_rules/_defects/unresolved-references.json` names it), so the Vow Monk\ngate is a `MissingRule`. Change the converter (`crates/codex-ingest/src/pcgen_import/sheet_rule/`) to convert a bare\nInternal record that an AUTOMATIC grant names, and edit `data/sheet_rules` in place by script (never regenerate the\ncorpus), with the licence step. Count how many of the unresolved references are this shape, with the command.\n**Acceptance:** a test shows a Monk with Ultimate Magic can pick a vow; the census prints 0 `unreachable` rows;\n`UNREACHABLE_CARDS` and its doc comment are removed."
  },
  "E2.MC": {
   "sha": "627844f36438",
@@ -600,7 +604,7 @@ const REDS = A.reds || {
   "line": "(no output: the thing the check looks for is absent)"
  },
  "E2.4": {
-  "cmd": "! git grep -q UNREACHABLE_CARDS -- src",
+  "cmd": "! git grep -q '\"E2.4\"' -- src/rules_core/ability_budget.rs",
   "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
  },
@@ -1028,6 +1032,11 @@ const REDS = A.reds || {
   "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_7/E7.5_cycle_receipt.md",
   "exit": 2,
   "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_7/E7.5_cycle_receipt.md: No such file or directory"
+ },
+ "E2.11": {
+  "cmd": "! git grep -q UNREACHABLE_CARDS -- src",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
  }
 }
 const NOTES = A.notes || {}

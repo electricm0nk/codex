@@ -22,7 +22,7 @@ E1.MC	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/a
 E2.1	git grep -q neutral_key -- src/bin/enrich_class_raw_tokens.rs crates/codex-ingest/src/pcgen_import/member_typing.rs
 E2.2	! git grep -q 'PI redaction' -- src/rules_core/ability_budget.rs
 E2.3	! git grep -q 'converter:' -- src/rules_core/ability_budget.rs
-E2.4	! git grep -q UNREACHABLE_CARDS -- src
+E2.4	! git grep -q '"E2.4"' -- src/rules_core/ability_budget.rs
 E2.5	git grep -q 'feat_budget' -- apps/desktop/src/characterHub/customModel.ts
 E2.6	git grep -q 'copy_from_spellbook\|CopyFromSpellbook' -- apps/desktop/src-tauri/src
 E2.7	git grep -q 'GM granted after the big fight' -- apps/desktop/src-tauri/src
@@ -108,3 +108,4 @@ E7.2	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/ar
 E7.3	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_7/E7.3_cycle_receipt.md
 E7.4	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_7/E7.4_cycle_receipt.md
 E7.5	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_7/E7.5_cycle_receipt.md
+E2.11	! git grep -q UNREACHABLE_CARDS -- src

@@ -273,6 +273,7 @@ incident 35, verification 30, rework 10, note 3, resolution 3, deferral 1.
 
 ## Open blockers
 
+- **Cleared by the lead, 2026-12-04 (D-25):** site 1 → E2.9; site 2 → new card E2.11; sites 3 and 4 → printed rule. E2.4 runs again (attempt 2, run r6).
 - **E2.4 — the six engine-gate sites (attempt 1, `dc214ddf8c`).** 2 of 6 closed in the engine (a held record's own
   `!PREABILITY:<itself>` no longer closes its pool line). The census still prints 4 `unreachable` rows, named `E2.4`
   in `UNREACHABLE_CARDS`. None is a variable that lacks a declarer or a contribution (the card's premise). **Rulings

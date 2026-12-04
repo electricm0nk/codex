@@ -120,7 +120,7 @@
   "line": "(no output: the thing the check looks for is absent)"
  },
  "E2.4": {
-  "cmd": "! git grep -q UNREACHABLE_CARDS -- src",
+  "cmd": "! git grep -q '\"E2.4\"' -- src/rules_core/ability_budget.rs",
   "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
  },
@@ -548,5 +548,10 @@
   "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_7/E7.5_cycle_receipt.md",
   "exit": 2,
   "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_7/E7.5_cycle_receipt.md: No such file or directory"
+ },
+ "E2.11": {
+  "cmd": "! git grep -q UNREACHABLE_CARDS -- src",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
  }
 }
