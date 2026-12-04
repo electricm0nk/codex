@@ -73,7 +73,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E3.5 | The critical range | opus | complete | E3.4 | gear | 1 | — | B | `artifacts/epic_3/E3.5_cycle_receipt.md` / `f69afa4291` (Improved Critical, its Swashbuckler Weapon Training benefit and keen double every weapon's threat range once; 25 differences closed, count 10818 → 10794) |
 | E3.6 | Range bands and firearm lines | opus | todo | E3.5 | gear | 1 | — | B | |
 | E3.9 | A weapon's +N and copy rows reach each iterative attack | opus | todo | E3.6 | gear | 1 | hub | B | |
-| E3.10 | The two slow tests that count a weapon's engine rows follow the iterative attack rows | opus | complete | E3.3 | gear | 1 | hub | B | `artifacts/epic_3/E3.10_cycle_receipt.md` / `0c74b5189d` (the print test was already green: `f69afa4291`) |
+| E3.10 | The two slow tests that count a weapon's engine rows follow the iterative attack rows | opus | complete | E3.3 | gear | 1 | hub | B | `artifacts/epic_3/E3.10_cycle_receipt.md` / `85a0fe2281` (`0c74b5189d` before the push rebase; the print test was already green: `f69afa4291`) |
 | E3.11 | The attack ability can change | opus | todo | E3.4 | gear | 1 | — | B | |
 | E3.12 | Class features, mythic feats and bows change the damage ability | opus | todo | E3.11 | gear | 1 | hub | B | |
 | E3.13 | Attacks with no weapon row get one | opus | todo | E3.12 | gear | 1 | hub | B | |
