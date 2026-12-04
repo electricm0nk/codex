@@ -14,11 +14,11 @@ status: running — run 1 (r1) started 2026-12-03
 
 | Epic | Cards | Complete | Status |
 |---|---|---|---|
-| C package and chores | 2 | 1 | C0 complete |
-| E0 instruments and censuses | 12 | 0 | not started |
+| C package and chores | 5 | 2 | C0, C1 complete; C4 added by E0.MC |
+| E0 instruments and censuses | 12 | 11 | E0.1 – E0.10, E0.P complete; E0.MC attempt 1 `blocked-escalated`, waits on C4 |
 | E1 test set and comparison | 8 | 0 | not started |
 | E2 counts, adds and picks | 11 | 0 | not started |
-| E3 gear and weapons | 9 | 2 | E3.1 complete; E3.2 complete (already true, test `7a04e095a6`) |
+| E3 gear and weapons | 11 | 3 | E3.1 – E3.3 complete; E3.10 added by E0.MC (two slow tests red) |
 | E4 the import | 14 | 0 | not started |
 | E5 one editor | 7 | 0 | not started |
 | E6 Starfinder and Cyberpunk RED | 10 | 0 | not started |
@@ -168,6 +168,64 @@ Each is a cheap check of the pre-change tree, not the card's full acceptance com
 | E2.1 | 2026-12-04 | complete | `defc4ad53d` | `artifacts/epic_2/E2.1_cycle_receipt.md` |
 | E5.4 | 2026-12-04 | complete | `09a2404679`, `a8d7c9e8ba` | `artifacts/epic_5/E5.4_cycle_receipt.md` |
 | E5.5 | 2026-12-04 | complete | `3e98d80335` | `artifacts/epic_5/E5.5_cycle_receipt.md` |
+| E0.MC | 2026-12-04 | blocked-escalated | (this commit) | `artifacts/epic_0/E0.MC_cycle_receipt.md` |
+
+## Epic reports
+
+### Epic 0 — instruments and censuses (written by E0.MC, 2026-12-04; attempt 1, not closed)
+
+**What landed (11 of 12 cards; `awk -F'|' '$2 ~ /^ E0\./ && $5 ~ /complete/' kanban.md | awk 'END{print NR}'` → 11).**
+The wait helper (`scripts/wait_for.py`), the `busy` mark in `scripts/test_timing.py`, the run script that reads the
+board at each wave with the closure list in its prefix, six baseline values, five censuses with their committed files
+(`book-census.tsv`, `class-spell-lists.tsv`, `multiclass-members.tsv`, `pcg-line-routing.tsv`, `equipment-names.tsv`
++ `equipment-unmatched.tsv`), the class-feature census re-run, and `run-plan.md`.
+
+**Censuses re-run by E0.MC at `8014cb24d7`** (`artifacts/epic_0/e0.mc/census_checks.log`; the cargo ones in the receipt):
+
+| Census | Fresh run against the committed file | `--check` |
+|---|---|---|
+| Books | equal (186 rows) | exit 0 |
+| Class spell lists | `current` (61733 rows) | exit 0 |
+| Multiclass members | `cmp` equal; `1 passed` | no `--check` (a cargo test) |
+| `.pcg` lines | `cmp` equal (89 rows) | exit 1: 11 `custom-wrong` rows, owned by G-E4 "Fields" |
+| Equipment names | `cmp` equal, both files | exit 1: 1780 list (a) rows and 1 list (b) row, owned by G-E4 "Names and matching" |
+| Class features | 1329 sites, the same counts by state; 6 of 1329 sites carry a different PI sub-cause since E2.1 | `1 passed` |
+
+**The seven process changes (DoD row 15): 7 of 7 exist; 6 of 7 with a test or a schema field.** Change 3 (price a
+card by class) is a planning rule the retrospective itself calls "not a mechanism"; it is applied (the censuses
+count per kind, `run-plan.md` prices per cargo class) and has no test. The receipt lists each with its command.
+
+**The full gate is not green.** At `8014cb24d7`: 48 of 50 stages pass; `frontend-test` and `slow` fail. Both are in
+`## Open blockers` and have cards (C4, E3.10).
+
+**Timing table so far** (every row is one sample on a busy box unless it says otherwise; none taken with
+`test_timing.py`, so none has a JSON `busy` field):
+
+| What | Seconds | Where it comes from | Box |
+|---|---|---|---|
+| Class-feature census, one test | 1405.44 | E0.10, the test's `finished in` line | busy (2 other lanes, an orphan copy) |
+| Class-feature census, one test | 829.15 | E0.MC, the test's `finished in` line | 1 other cargo process |
+| Multiclass census, one test | 1.29 / 0.35 | E0.7 / E0.MC, `finished in` | warm |
+| Full gate, six stages | 2181 | E0.P, from E0.4's run | busy |
+| Full gate, all 50 stages | 6048 | E0.MC: `long_run_results.txt`, 1796368884 − 1796362836; cold build folder, shared compile cache | 1 – 2 other cargo processes |
+| Stage `slow` alone (root 98 + desktop 269 tests) | 4013 | E0.MC: `long_run_results.txt`, 1796373502 − 1796369489; warm | 1 other cargo process |
+| Class spell census | 21.5 | E0.6 (`time`) | — |
+| PCGen export, one character | 45.0 (`.txt`), 61.2 (PDF) | E0.P | busy |
+
+**Retro counts for Epic 0's actors before E0.MC** (`stc45-e0.*`; Python over `docs/retro/events/stc45-e0.*.jsonl`,
+19 events): correction 10, incident 6, verification 2, rework 1. E0.MC adds correction 3, incident 4.
+Whole window since 2026-12-03, all actors (`python3 scripts/retro.py summary --since 2026-12-03 --json`, saved as
+`artifacts/epic_0/e0.mc/retro_summary.json`, taken before E0.MC's own events): 123 events; correction 41,
+incident 35, verification 30, rework 10, note 3, resolution 3, deferral 1.
+
+**Keys that fired more than once:**
+
+- The fence-exit family, 9 events under three keys (`files-you-own-fence-exit` 4, `fence-exit-new-file` 3 of which 2
+  are Epic 0's, `fence-exit-new-test-file` 2). Each is a card logging a new file it had to create, which
+  `files_you_own.py` cannot list before the file exists. **E0.MC chooses not to build a check for it:** these events
+  are the fence-exit rule working (each exit is named in a receipt), not a failure that recurs. The lead may overrule.
+- `stage-red-after-version-bump`, 2 (E0.4, E0.MC): the same two frontend tests. Control: card C4 (a).
+- `slow-test-not-listed`, 1 event covering 2 cards (E1.2, E6.1). Control: card C4 (b), a quick-set stage.
 
 ## Discovered
 
@@ -175,6 +233,9 @@ Each is a cheap check of the pre-change tree, not the card's full acceptance com
 
 - E8.7, E8.8, E8.9 — found by E8.1 (`artifacts/epic_8/E8.1_cycle_receipt.md`): casters whose casting rows the
   surfaces miss (5), casters the engine emits no casting row for (17), psionic classes (14).
+- C4, E3.10 — found by E0.MC (`artifacts/epic_0/E0.MC_cycle_receipt.md`): the full gate's two red stages. C4: the
+  0.45 bump did not reach the publish stamp, the version test or the 7 label fixtures, and nothing in the quick set
+  checks the slow list (2 unlisted slow tests). E3.10: 2 of 269 listed desktop slow tests are red.
 
 ## Open blockers
 
@@ -236,3 +297,18 @@ Open now: (none)
 **Cleared by the lead, 2026-12-04 (E1.4 is dispatched again in the next run):** the board row now has Cargo `all` (both workspaces build for the two parity gates). The brief for the next attempt: cherry-pick `81811b172d` from `origin/stc45/e1.4-characters`, regenerate `differences-import.tsv` and `differences-sheet.tsv` with `PCG_PARITY_OUT`, raise `difference-count.txt`, push in one commit. Cause: a board error of the same class as E5.3 and E8.2 (a card that changes a gate's input had Cargo `no`).
 
 **Closed, 2026-12-04 (r3):** `e4005af0de` lands the 54 characters with `differences-import.tsv` (1376 rows), `differences-sheet.tsv` (9267 rows) and `difference-count.txt` (10643) in one commit; `pcg_import_parity` 4 passed, `pcg_import_parity_desktop --include-ignored` 9 passed (receipt, GREEN r3).
+
+- **E0.MC — the merge check of Epic 0 cannot close (filed 2026-12-04).** The G-E0 rows hold except E0.4's (below);
+  the full gate at `8014cb24d7` has two red stages and neither is in this card's write scope.
+  1. **`frontend-test` (229 of 231 files; red for the second full run, first at E0.4).** Needs the **`gate` token**:
+     the fix is one commit that sets `VERSION="0.45.${GITHUB_RUN_NUMBER}"` in
+     `.github/workflows/publish-tester-release.yml:129`, the `0.45.` anchor in
+     `apps/desktop/src/release/buildVersionTriple.test.ts:79`, and `Codex 0.45.0-test` in the 7 fixture files. E0.MC
+     holds no token. Prepared as **card C4**; E0.MC now depends on it.
+  2. **`slow` (root 98 of 98; desktop 267 of 269 at `1016d2cd77`).** The two red tests pin weapon row counts in
+     `character_hub.rs` (token `hub`) and the print block: **card E3.10**, gear lane; E3.MC now depends on it.
+  3. G-E0 row E0.4 (`--show-actuals`, no differing line for the six names): 5 floors read stale (tests added since
+     E0.4) and the sixth is not printed while `frontend-test` is red. `scripts/verify-baselines.env` is under `gate`:
+     C4 (c).
+  **What clears it:** C4 `complete`, then E0.MC again (it re-runs `frontend-test` and the quick set, not the clean
+  stages). No operator ruling is needed unless the lead will not grant `gate` to C4.

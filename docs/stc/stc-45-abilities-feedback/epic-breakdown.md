@@ -13,12 +13,12 @@ status: planning — 85 cards at authoring
 
 ## §0 Parallel / serial map (read this first)
 
-85 cards at authoring, 91 with the added E8.7, E8.8, E8.10 (first numbered E8.9; found by E8.1), E3.9 (found by E3.3), C2 (the lead, `decisions.md §11d`) and C3 (the lead, `decisions.md §11e`) (`awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'`). `kanban.md` carries the same values
+85 cards at authoring, 93 with the added E8.7, E8.8, E8.10 (first numbered E8.9; found by E8.1), E3.9 (found by E3.3), C2 (the lead, `decisions.md §11d`), C3 (the lead, `decisions.md §11e`), and C4 and E3.10 (found by E0.MC) (`awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'`). `kanban.md` carries the same values
 per row and is what the script reads.
 
 | Epic | Cards | Parallel? | Tier | Notes |
 |---|---|---|---|---|
-| **C — package and chores** | C0, C1 | C0 first (lead); C1 yes-after-C0 | lead; sonnet | C0 pushes nothing new (the branch is on origin); it runs the pre-launch list and writes the run script. C1 writes the version files and the pointer |
+| **C — package and chores** | C0, C1 (and the added C2 – C4) | C0 first (lead); C1 yes-after-C0 | lead; sonnet | C0 pushes nothing new (the branch is on origin); it runs the pre-launch list and writes the run script. C1 writes the version files and the pointer |
 | **E0 — instruments and censuses first** | E0.1 – E0.10, E0.P, E0.MC | yes-after-C0: lane `main` (E0.1 → E0.2 → E0.3 → E0.4), lane `import` (E0.5 → E0.8 → E0.9), lane `engine` (E0.6 → E0.7 → E0.10); then E0.P, E0.MC | sonnet for E0.1, E0.2, E0.4; opus for the rest | The censuses run no build except E0.7 and E0.10 (1 cargo slot each). E0.4 holds all three slots and the `gate` token |
 | **E1 — the import test set and the comparison** | E1.1 – E1.7, E1.MC | lane `tests`, serial; starts after C0, beside E0 | opus | E1.4 and E1.5 run PCGen (Java, not cargo; about 45 s per file). E1.7 writes the population E4.13 clears. **Run A ends at E1.MC** |
 | **E2 — counts, adds and picks** | E2.1 – E2.10, E2.MC | lane `engine`, serial; yes-after-E1.MC, beside E3 and E5 | opus | Three chains in one lane because all touch `ability_budget.rs` and `abilities.rs`: sites (E2.1 → E2.4), adds (E2.5 → E2.8), repeats (E2.9 → E2.10). Cards that touch a hot file hold its token |
@@ -105,6 +105,21 @@ run of one crate's tests goes to the guest and its result file says `host: guest
 guest lock held the same run goes local and says why; `scripts/run_tests.sh --usage` prints the three counts;
 `bash scripts/verify.sh --quick` goes through the door; no token, URL alias or task object is in any log or in the
 commit (`git show --stat` and a grep the receipt quotes).
+
+### C4 — the 0.45 bump reaches every version surface; the slow list check joins the quick set (sonnet; cargo 1; gate) — found by E0.MC
+Two reds of the full gate at `8014cb24d7` (`artifacts/epic_0/E0.MC_cycle_receipt.md`), both needing the `gate` token.
+(a) **The version bump C1 left half done, in ONE commit** (the rule in `apps/desktop/src/release/buildVersionTriple.test.ts`):
+`.github/workflows/publish-tester-release.yml` stamps `VERSION="0.45.${GITHUB_RUN_NUMBER}"` (it says `0.44.` today, so a
+tester build would be numbered 0.44); the anchor in `buildVersionTriple.test.ts` says `0.45.`; the seven files of
+`FIXTURE_FILES` in `apps/desktop/src/releaseChecks/buildLabelFixtureFreshness.test.ts` carry `Codex 0.45.0-test`
+(re-grep `0\.44` under `apps/desktop/src`; 12 lines in 8 files at `8014cb24d7`).
+(b) **A slow test with no list row cannot land.** `scripts/verify.sh` gets a quick-set stage that runs
+`python3 scripts/slow_tier.py check` (no cargo), with its self-test row; two cards added an `#[ignore = "slow"]` test
+with no row in `scripts/slow-tier.tsv` and the full gate's `slow` stage then ran nothing.
+(c) `scripts/verify-baselines.env`: the five floors the same run printed as stale are set to that run's measured
+values or newer ones from this card's own run (`BASELINE NOTES` in `artifacts/epic_0/e0.mc/verify_full.log`).
+**Acceptance:** `cd apps/desktop && npm test` → every file passes; `bash scripts/verify.sh --quick` green with the new
+stage in its list; the new stage fails on a fixture tree that holds an unlisted slow test.
 
 ## Epic 0 — instruments and censuses first
 
@@ -432,6 +447,17 @@ Add the same terms to each iterative row of the weapon, and file a copy's iterat
 attack 1 always equals the attack row the tab and the print read. E3.7 and E3.8 read these rows.
 **Acceptance:** a desktop test: a `+1` weapon at base attack +11 reads three iterative rows, the first equal to its
 attack row, each 5 apart; a second copy with another `+N` reads its own three.
+
+### E3.10 — the two slow tests that count a weapon's engine rows follow the iterative attack rows (opus; cargo 1; hub) — found by E0.MC
+The slow tier at `1016d2cd77` (`artifacts/epic_0/e0.mc/verify_slow.log`; desktop 267 of 269): two listed tests are red.
+`character_hub::tests::load_saved_character_carries_every_explanation_detail_verbatim` reads 59 explanation rows where
+it pins 57; `print::blocks::print_pf_blocks::print_pf_blocks_weapons_print_as_one_table` reads 10 rows whose id starts
+`combat.weapon_` where it pins four per weapon in hand (8). E3.3's iterative attack rows (`1187538a91`) carry that id
+prefix; that the two extra rows are those is inferred from the prefix and the count, not bisected. Decide per test
+whether the pin moves or the row id does, RED first on `python3 scripts/slow_tier.py run desktop` (or the two names with
+`--ignored --exact`). A slow test is skipped by a plain `cargo test`: every later gear card that adds a
+`combat.weapon_` row runs these two names.
+**Acceptance:** `python3 scripts/slow_tier.py run desktop` → `slow tier desktop: N of N listed tests passed`.
 
 ### E3.MC — merge check for Epic 3 (fable; cargo all)
 **Acceptance:** G-E3; DoD rows 5 and 6.

@@ -31,6 +31,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | C1 | Version 0.45.0, the release pointer, interim notes | sonnet | complete | C0 | main | no | — | A | `artifacts/cycle_0/C1_cycle_receipt.md` |
 | C2 | The "retire in 0.46" markers say 0.47 | sonnet | todo | E0.MC | main | no | — | A | |
 | C3 | The test guest is the fast lane: one door for tests, guest first | opus | todo | C2 | main | 1 | gate | A | |
+| C4 | The 0.45 bump reaches the publish stamp, the version test and the label fixtures; the slow list check joins the quick set | sonnet | todo | C1 | main | 1 | gate | A | |
 | E0.1 | The wait helper | sonnet | complete | C0 | main | no | — | A | `artifacts/epic_0/E0.1_cycle_receipt.md` / `d9e82cd30b` |
 | E0.2 | The busy mark in timing | sonnet | complete | E0.1 | main | no | — | A | `artifacts/epic_0/E0.2_cycle_receipt.md` / `413934bd06` |
 | E0.3 | The run script reads the board; closure list first; receipt scope | opus | complete | E0.2 | main | no | — | A | `artifacts/epic_0/E0.3_cycle_receipt.md` / `b615b62e45` |
@@ -42,7 +43,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E0.9 | The equipment name census | opus | complete | E0.8 | import | no | — | A | `artifacts/epic_0/E0.9_cycle_receipt.md` / `b843a0e4d7` |
 | E0.10 | Re-run the class-feature census; the table of counted things | opus | complete | E0.7 | engine | 1 | — | A | `artifacts/epic_0/E0.10_cycle_receipt.md` / `01d3387bd2` |
 | E0.P | The run plan | opus | complete | E0.4, E0.9, E0.10 | main | no | — | A | `artifacts/epic_0/E0.P_cycle_receipt.md` / `a64da29eaf` |
-| E0.MC | Merge check for Epic 0 | fable | todo | E0.P | main | all | — | A | |
+| E0.MC | Merge check for Epic 0 | fable | todo | E0.P, C4 | main | all | — | A | attempt 1 `blocked-escalated` (needs `gate`; cleared by C4): `artifacts/epic_0/E0.MC_cycle_receipt.md` |
 | E1.1 | PCGen exports every printed value; a PDF per character | opus | complete | C0 | tests | no | — | A | `artifacts/epic_1/E1.1_cycle_receipt.md` / `d5f4415be2` |
 | E1.2 | The comparison compares every value and only goes down | fable | complete | E1.1 | tests | 1 | — | A | `artifacts/epic_1/E1.2_cycle_receipt.md` / `6ac463850b` |
 | E1.3 | The builds: one per class, real play, slots filled | opus | complete | E1.2 | tests | no | — | A | `artifacts/epic_1/E1.3_cycle_receipt.md` / `741153427b` |
@@ -69,9 +70,10 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E3.5 | The critical range | opus | todo | E3.4 | gear | 1 | — | B | |
 | E3.6 | Range bands and firearm lines | opus | todo | E3.5 | gear | 1 | — | B | |
 | E3.9 | A weapon's +N and copy rows reach each iterative attack | opus | todo | E3.6 | gear | 1 | hub | B | |
+| E3.10 | The two slow tests that count a weapon's engine rows follow the iterative attack rows | opus | todo | E3.3 | gear | 1 | hub | B | |
 | E3.7 | The Weapons tab shows them | opus | todo | E3.9 | gear | 1 | sheet | B | |
 | E3.8 | The printed sheet shows them | opus | todo | E3.7 | gear | 1 | — | B | |
-| E3.MC | Merge check for Epic 3 | fable | todo | E3.8 | gear | all | — | B | |
+| E3.MC | Merge check for Epic 3 | fable | todo | E3.8, E3.10 | gear | all | — | B | |
 | E4.1 | Class spell lists from every book | opus | todo | E2.MC, E3.MC | import | 1 | — | C | |
 | E4.2 | Every class mix | opus | todo | E4.1 | import | 1 | — | C | |
 | E4.3 | The worn-items refusal | opus | todo | E4.2 | import | 1 | — | C | |
