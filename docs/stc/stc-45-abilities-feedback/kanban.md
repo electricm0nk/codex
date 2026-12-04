@@ -59,7 +59,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E2.4 | The six engine-gate sites | opus | complete | E2.3 | engine | 1 | — | B | `artifacts/epic_2/E2.4_cycle_receipt.md` / `dc214ddf8c`, `3075f3658e`; closed by the lead on 5 of 6 sites (`decisions.md §12` D-26); Andoren Falconry goes to E2.11 |
 | E2.5 | Custom tab adds for feats and ability pools | opus | complete | E2.4 | engine | 1 | hub | B | `artifacts/epic_2/E2.5_cycle_receipt.md` / `7b3c55582a` |
 | E2.6 | Spells and skill points are policed in the backend | opus | complete | E2.5 | engine | 1 | hub | B | `artifacts/epic_2/E2.6_cycle_receipt.md` / `aa5cf53aa7` |
-| E2.7 | The note prints on the math sheet | opus | complete | E2.6 | engine | 1 | — | B | `artifacts/epic_2/E2.7_cycle_receipt.md` / `ba835fb521` |
+| E2.7 | The note prints on the math sheet | opus | complete | E2.6 | engine | 1 | — | B | `artifacts/epic_2/E2.7_cycle_receipt.md` / `b76e7f495e` |
 | E2.8 | Remove the two count switches; old files load | fable | todo | E2.7, E5.4, E8.3 | engine | 1 | hub, sheet | B | |
 | E2.9 | A repeatable pick counts once per copy | opus | todo | E2.8 | engine | 1 | — | B | |
 | E2.10 | A repeatable pick shows its count | opus | todo | E2.9 | engine | 1 | — | B | |
