@@ -395,25 +395,9 @@ const SECTIONS = {
   "sha": "fe326fd77260",
   "text": "### E6.5 — Starfinder skill ranks (opus; cargo 1)\nRanks are policed at the current level's maximum in the backend, and editable on the sheet.\n**Acceptance:** a test refuses one rank too many; the census row for skill ranks is `ok`."
  },
- "E6.6": {
-  "sha": "f20ed29fd95f",
-  "text": "### E6.6 — the Cyberpunk RED choice census (opus; cargo 1)\nThe same census for roles, role abilities and their sub-choices, cyberware, the deck, housing. Known gaps:\n`save_role_choices` (`cpr_creation.rs:1353`) is saved and never loaded outside tests, nor printed;\n`CprPurchase` (`cpr_improve.rs:77-94`) has no sub-choice; cyberware installs only; the deck screen computes and\ndoes not save; housing is read (`cpr/sheet.rs:714-724`) and never set. Lifepath and STATs are creation facts\n(D-11). Output: `artifacts/epic_6/cpr-choice-census.tsv`.\n**Acceptance:** a count per verdict; each gap names a card."
- },
- "E6.7": {
-  "sha": "3f166fed6cc9",
-  "text": "### E6.7 — role sub-choices are loaded, printed and asked for (opus; cargo 1)\n**Acceptance:** a saved sub-choice shows on the sheet and in `cpr_sheet_print.rs`; raising a Rank that gives a\nchoice asks for it."
- },
- "E6.8": {
-  "sha": "4d226f27411c",
-  "text": "### E6.8 — cyberware can be removed (opus; cargo 1)\n**Acceptance:** remove restores the Humanity rule the book states, with its explanation row; a test for each\ndirection."
- },
- "E6.9": {
-  "sha": "f3161cd89433",
-  "text": "### E6.9 — the deck and housing are saved (opus; cargo 1)\n**Acceptance:** a deck built on `CyberpunkDeckScreen.tsx` is on the saved character after a reload; housing can\nbe set and the sheet reads it."
- },
  "E6.MC": {
-  "sha": "ddf43a5a8204",
-  "text": "### E6.MC — merge check for Epic 6 (fable; cargo all)\n**Acceptance:** G-E6; DoD row 14."
+  "sha": "ad74d3f1b2b3",
+  "text": "### E6.MC — merge check for Epic 6 (fable; cargo all)\n**Acceptance:** G-E6; DoD row 14 (Starfinder only since 2026-12-04)."
  },
  "E8.1": {
   "sha": "d4c5b31b43c5",
@@ -982,26 +966,6 @@ const REDS = A.reds || {
   "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_6/E6.5_cycle_receipt.md",
   "exit": 2,
   "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_6/E6.5_cycle_receipt.md: No such file or directory"
- },
- "E6.6": {
-  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_6/E6.6_cycle_receipt.md",
-  "exit": 2,
-  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_6/E6.6_cycle_receipt.md: No such file or directory"
- },
- "E6.7": {
-  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_6/E6.7_cycle_receipt.md",
-  "exit": 2,
-  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_6/E6.7_cycle_receipt.md: No such file or directory"
- },
- "E6.8": {
-  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_6/E6.8_cycle_receipt.md",
-  "exit": 2,
-  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_6/E6.8_cycle_receipt.md: No such file or directory"
- },
- "E6.9": {
-  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_6/E6.9_cycle_receipt.md",
-  "exit": 2,
-  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_6/E6.9_cycle_receipt.md: No such file or directory"
  },
  "E6.MC": {
   "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_6/E6.MC_cycle_receipt.md",

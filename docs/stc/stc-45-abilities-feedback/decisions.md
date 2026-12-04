@@ -52,6 +52,10 @@ action is built. Cards: E2.6 (the counts that are not yet policed in the backend
 > find something. I probably won't do detailed cyberpunk testing until we are much closer to workable in
 > pathfinder. same for starfinder - I'll be relying on you to connect the dots using our lessons learned."
 
+**Changed by the operator, 2026-12-04:** "E6 - let's defer cyberpunk red.  keep on with starfinder." The Cyberpunk RED cards (E6.6 – E6.9) leave this package and its
+Definition of Done (row 14 is Starfinder only). They are `forward-scope-register.md` P-7 and `../stc-47-intake.md`
+item 7. E6.1 – E6.5 and E6.MC stay.
+
 Each gap the census finds is a card (E6). Proof is a census that exits non-zero while a gap prints, engine tests,
 and UI smoke rows. No card waits on the operator's hands.
 

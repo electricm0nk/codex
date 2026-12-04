@@ -99,7 +99,7 @@ E6.1 and E6.6 write the censuses; their verdict counts become this section's row
 | ok | 0 | same |
 | option rows whose gate is not enforced (hidden under `cannot change`) | 30 | `awk -F'\t' 'NR>1 && $7=="no"' artifacts/epic_6/sf-choice-census.tsv \| awk 'END{print NR}'` |
 
-Cyberpunk RED: not measured until E6.6.
+Cyberpunk RED: not measured; deferred by the operator on 2026-12-04 (`forward-scope-register.md` P-7).
 
 ## §7a Spells (E8)
 

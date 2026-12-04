@@ -400,6 +400,8 @@ Open now: (none)
 - **E3.4:** ruling (a), lead default D-23 (`decisions.md §12`): the row is `complete` on its 29 settled rules; E3.11, E3.12 (now gate `hub`; mythic rows in scope) and E3.13 own the other 39 and E3.MC waits for them.
 - **E0.MC:** C4 (gate) and E3.10 (hub) are dispatched in run r5; E0.MC follows C4 in the main lane. The merge checks' RED was the card's own dependency gate and could not fail when the card was ready (E0.MC receipt); it is now `grep -q '^- \*\*Status:\*\* complete' <the receipt>` for every merge check.
 
+**OPERATOR RULING, 2026-12-04:** "E6 - let's defer cyberpunk red.  keep on with starfinder." E6.6 – E6.9 left the board (108 cards); E6.MC depends on E6.5; DoD row 14 is Starfinder only; P-7 and `../stc-47-intake.md` item 7 hold the work.
+
 **OPERATOR REPLY, 2026-12-04:** "1.  go one with all 14". Option 1 is taken: all 14 E4.13 cards stay in this package. The hold on Run C is lifted (D-24 closed). E4.13n (112 rule rows) and E4.13l (two refused files) still wait on the operator when they are reached.
 
 **ANSWERED (see the reply above). OPERATOR QUESTION, filed 2026-12-04 (the 1.5 rule, `workflow-instruction.md §12.2`):** E1.7's table makes E4.13 fourteen cards (77 mechanisms, 9945 rows; plan figure 0 cards, 6 named mechanisms). Re-measured: Run C 38.5 h at least; 7 days is passed at 108 cards (`artifacts/epic_0/run-plan.md §0`). Options: (1) go on with all 14 in this package [the lead's pick]; (2) go on, but cap Run C and move the largest cards to STC-47; (3) stop and re-plan together. Run C (E4.*, E6.2 on) is held until the reply; Runs A and B go on (D-24). Also waiting on the operator inside Run C: E4.13n (112 rule rows, D-5) and E4.13l (the two refused files).

@@ -13,7 +13,7 @@ status: planning — 85 cards at authoring
 
 ## §0 Parallel / serial map (read this first)
 
-85 cards at authoring, 112 with E2.11 (found by E2.4) and the added E8.7, E8.8, E8.10 (first numbered E8.9; found by E8.1), E3.9 (found by E3.3), C2 (the lead, `decisions.md §11d`), C3 (the lead, `decisions.md §11e`), C4 and E3.10 (found by E0.MC), E5.7 (found by E5.6), E3.11, E3.12, E3.13 (found by E3.4), and E4.13a – E4.13n (14 cards, found by E1.7: one per group of mechanisms of the difference table) (`awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'`). `kanban.md` carries the same values
+85 cards at authoring, 108 on the board (E6.6 – E6.9 deferred by the operator on 2026-12-04, `decisions.md §4`), 112 before that with E2.11 (found by E2.4) and the added E8.7, E8.8, E8.10 (first numbered E8.9; found by E8.1), E3.9 (found by E3.3), C2 (the lead, `decisions.md §11d`), C3 (the lead, `decisions.md §11e`), C4 and E3.10 (found by E0.MC), E5.7 (found by E5.6), E3.11, E3.12, E3.13 (found by E3.4), and E4.13a – E4.13n (14 cards, found by E1.7: one per group of mechanisms of the difference table) (`awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'`). `kanban.md` carries the same values
 per row and is what the script reads.
 
 | Epic | Cards | Parallel? | Tier | Notes |
@@ -26,7 +26,7 @@ per row and is what the script reads.
 | **E5 — one editor** | E5.1 – E5.6 (and the added E5.7), E5.MC | lane `editor`, serial; yes-after-E1.MC | opus | Frontend only until E5.6 (print). E5.4 holds `sheet` |
 | **E8 — spells** | E8.1 – E8.9, E8.MC | lane `spells`, serial; yes-after-E1.MC; E8.4 also waits for E2.6 | opus | E8.3 holds `sheet`. E8.6 writes `print/blocks/spells.rs`; no other card does. E8.7 – E8.9 were found by E8.1 (discovered); E8.7 and E8.8 write engine code under `src/rules_core/pilot_compute/`, beside lane `engine` |
 | **E4 — the import** | E4.1 – E4.13, E4.MC | lane `import`, serial; yes-after-E2.MC and E3.MC | opus | **E4.13 is a population card:** E1.7's table has 77 mechanisms; 63 of them had no card and are the 14 cards E4.13a – E4.13n (`artifacts/epic_1/e1.7/mechanisms.tsv` names the card of each), serial after E4.12, before E4.13. **Run C** |
-| **E6 — Starfinder and Cyberpunk RED** | E6.1 – E6.9, E6.MC | lane `systems`, serial; yes-after-E2.MC, beside E4 | opus | E6.2 changes the shared ability code E2 finished, so it waits for E2.MC |
+| **E6 — Starfinder and Cyberpunk RED** | E6.1 – E6.5, E6.MC (E6.6 – E6.9 deferred by the operator, 2026-12-04) | lane `systems`, serial; yes-after-E2.MC, beside E4 | opus | E6.2 changes the shared ability code E2 finished, so it waits for E2.MC |
 | **E7 — closure** | E7.1 – E7.5 | no, lane `main` | opus | The order is binding (`workflow-instruction.md §11`) |
 
 **Tokens (script-held, one holder at a time):** `gate` = `scripts/verify.sh`, `scripts/verify-baselines.env`,
@@ -776,7 +776,7 @@ counts are enforced in the backend; the count add has the Pathfinder shape (D-10
 Ranks are policed at the current level's maximum in the backend, and editable on the sheet.
 **Acceptance:** a test refuses one rank too many; the census row for skill ranks is `ok`.
 
-### E6.6 — the Cyberpunk RED choice census (opus; cargo 1)
+### E6.6 — the Cyberpunk RED choice census (opus; cargo 1) — DEFERRED by the operator, 2026-12-04; not on the board; `forward-scope-register.md` P-7
 The same census for roles, role abilities and their sub-choices, cyberware, the deck, housing. Known gaps:
 `save_role_choices` (`cpr_creation.rs:1353`) is saved and never loaded outside tests, nor printed;
 `CprPurchase` (`cpr_improve.rs:77-94`) has no sub-choice; cyberware installs only; the deck screen computes and
@@ -784,20 +784,20 @@ does not save; housing is read (`cpr/sheet.rs:714-724`) and never set. Lifepath 
 (D-11). Output: `artifacts/epic_6/cpr-choice-census.tsv`.
 **Acceptance:** a count per verdict; each gap names a card.
 
-### E6.7 — role sub-choices are loaded, printed and asked for (opus; cargo 1)
+### E6.7 — role sub-choices are loaded, printed and asked for (opus; cargo 1) — DEFERRED by the operator, 2026-12-04; not on the board; `forward-scope-register.md` P-7
 **Acceptance:** a saved sub-choice shows on the sheet and in `cpr_sheet_print.rs`; raising a Rank that gives a
 choice asks for it.
 
-### E6.8 — cyberware can be removed (opus; cargo 1)
+### E6.8 — cyberware can be removed (opus; cargo 1) — DEFERRED by the operator, 2026-12-04; not on the board; `forward-scope-register.md` P-7
 **Acceptance:** remove restores the Humanity rule the book states, with its explanation row; a test for each
 direction.
 
-### E6.9 — the deck and housing are saved (opus; cargo 1)
+### E6.9 — the deck and housing are saved (opus; cargo 1) — DEFERRED by the operator, 2026-12-04; not on the board; `forward-scope-register.md` P-7
 **Acceptance:** a deck built on `CyberpunkDeckScreen.tsx` is on the saved character after a reload; housing can
 be set and the sheet reads it.
 
 ### E6.MC — merge check for Epic 6 (fable; cargo all)
-**Acceptance:** G-E6; DoD row 14.
+**Acceptance:** G-E6; DoD row 14 (Starfinder only since 2026-12-04).
 
 ## Epic 8 — spells
 

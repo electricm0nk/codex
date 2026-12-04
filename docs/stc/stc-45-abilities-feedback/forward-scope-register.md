@@ -56,12 +56,13 @@ the Definition of Done.
 | P-4 | Pathfinder 1e books of other publishers | operator: *"put the extra publishers in stc-46"*; now STC-47 (`decisions.md §11d`) | the same | the same; a licence check per publisher | the same |
 | P-5 | Retraining and replace-a-pick as actions | `decisions.md §2`: ruled out, not postponed | the operator asks | the next scoping session | the player removes and adds by hand |
 | P-6 | Haste, two-weapon fighting and natural attacks in the iterative attack lines, **unless** E1.7's difference table names them (then they are cards, not rows here) | D-16; print the rule, do not simulate | a committed test character shows the difference | E1.7 | the printed full attack shows the base attack steps only |
+| P-7 | The Cyberpunk RED choice gaps: the census, role sub-choices loaded, printed and asked for, cyberware removal, the deck and housing saved (cards E6.6 – E6.9 of this package, as written in `epic-breakdown.md`) | operator, 2026-12-04: *E6 - let's defer cyberpunk red.  keep on with starfinder.* | STC-47 is scoped: `grep -c 'Cyberpunk RED choice gaps' docs/stc/stc-47-intake.md` ≥ 1 (true today) | STC-47's scoping session | a saved role sub-choice is not shown or printed; cyberware cannot be removed; a built deck and housing are not saved |
 
 ## 5. Considered and not deferred
 
 - **A book a committed test character needs** is in the DoD (row 11), whatever its line.
 - **A difference the comparison finds** is in the DoD (row 7). It is a card under E4.13, never a row here.
-- **A Starfinder or Cyberpunk RED gap the census finds** is in the DoD (row 14).
+- **A Starfinder gap the census finds** is in the DoD (row 14). A Cyberpunk RED gap is P-7 since 2026-12-04.
 - **A value PCGen cannot export** is named in E1.1's receipt and compared by another route in E1.2 (the PDF read
   by the lead, with the page quoted). It is not dropped.
 

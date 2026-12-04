@@ -119,11 +119,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E6.3 | The Starfinder Abilities tab | opus | todo | E6.2 | systems | 1 | — | C | |
 | E6.4 | Starfinder picks can be made and changed, with gates and counts | opus | todo | E6.3 | systems | 1 | — | C | |
 | E6.5 | Starfinder skill ranks | opus | todo | E6.4 | systems | 1 | — | C | |
-| E6.6 | The Cyberpunk RED choice census | opus | todo | E6.5 | systems | 1 | — | C | |
-| E6.7 | Role sub-choices are loaded, printed and asked for | opus | todo | E6.6 | systems | 1 | — | C | |
-| E6.8 | Cyberware can be removed | opus | todo | E6.7 | systems | 1 | — | C | |
-| E6.9 | The deck and housing are saved | opus | todo | E6.8 | systems | 1 | — | C | |
-| E6.MC | Merge check for Epic 6 | fable | todo | E6.9 | systems | all | — | C | |
+| E6.MC | Merge check for Epic 6 | fable | todo | E6.5 | systems | all | — | C | |
 | E8.1 | What the spell surfaces show today | opus | complete | C0 | spells | 1 | — | B | `artifacts/epic_8/E8.1_cycle_receipt.md` / `2464d2e0ad` |
 | E8.2 | The add-spell window filters | opus | complete | E8.1 | spells | 1 | — | B | `artifacts/epic_8/E8.2_cycle_receipt.md` / `3e3cae5790` (level + school `7b63811fa5`; domain `3e3cae5790`) |
 | E8.3 | The Spells tab: a section per level, component codes | opus | todo | E8.2, E2.1, E3.6 | spells | 1 | sheet | B | |

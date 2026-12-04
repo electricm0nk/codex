@@ -117,8 +117,8 @@ The lead reads the printed weapon block of the Swashbuckler/Gunslinger build and
 
 ## G-E6 Starfinder and Cyberpunk RED (DoD row 14)
 
-Both census tests print 0 gap rows and exit 0. UI smoke rows: open the Starfinder Abilities tab and pick; raise a
-Cyberpunk RED Rank that gives a choice.
+The Starfinder census test prints 0 gap rows and exits 0. UI smoke row: open the Starfinder Abilities tab and pick.
+(The Cyberpunk RED census and its smoke row were deferred by the operator on 2026-12-04, `decisions.md §4`.)
 
 ## G-E8 Spells (DoD rows 17, 18)
 
@@ -136,7 +136,7 @@ Cyberpunk RED Rank that gives a choice.
 | Check | Command | Expected |
 |---|---|---|
 | Every card complete | `awk -F'\|' '$2 ~ /^ (C\|E)[0-9]/ && $5 !~ /^ complete *$/' $PKG/kanban.md \| awk 'END{print NR}'` | 0 before E7.1 other than the E7 rows |
-| Card count | `awk -F'\|' '$2 ~ /^ (C\|E)[0-9]/' $PKG/kanban.md \| awk 'END{print NR}'` | 85 + the added cards (26 so far: E8.7, E8.8, E8.10 (first numbered E8.9), E3.9, C2, C3, C4, E3.10, E5.7, E3.11, E3.12, E3.13, E4.13a – E4.13n), each named in `epic-breakdown.md §0` |
+| Card count | `awk -F'\|' '$2 ~ /^ (C\|E)[0-9]/' $PKG/kanban.md \| awk 'END{print NR}'` | 85 + the added cards (26 so far: E8.7, E8.8, E8.10 (first numbered E8.9), E3.9, C2, C3, C4, E3.10, E5.7, E3.11, E3.12, E3.13, E4.13a – E4.13n; E2.11 was added and E6.6 – E6.9 left on 2026-12-04, so the count is 108), each named in `epic-breakdown.md §0` |
 | The widest verify | `bash scripts/verify.sh --release` | green; every `test result: FAILED` attributed by name |
 | UI smoke | `cd apps/desktop && node scripts/ui-smoke/run.mjs` for the rows this package adds | pass |
 | Doc links | `python3 scripts/check_doc_links.py` | exit 0 |
@@ -149,7 +149,7 @@ Cyberpunk RED Rank that gives a choice.
 | 1 Unreachable sites | 1 | E0.10, E2.1 – E2.4 |
 | 2a Counts and adds | 2, 3 | E2.5 – E2.8 |
 | 2b Replace-a-pick | — (ruled out) | `forward-scope-register.md` P-5 |
-| 2c Starfinder, Cyberpunk RED | 14 | E6.1 – E6.9 |
+| 2c Starfinder (Cyberpunk RED deferred 2026-12-04, `forward-scope-register.md` P-7) | 14 | E6.1 – E6.5 |
 | 2d Repeatable picks | 4 | E2.9, E2.10 |
 | 2e Layout polish | — (parked) | P-1, P-2 |
 | 2f, 2g Containers | 5 | E3.1, E3.2 |

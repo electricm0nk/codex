@@ -63,3 +63,8 @@ operator's earlier wording; the work is STC-47's.
    the implementation inside the app. Details are settled when STC-47 is scoped. Source:
    that repo, `docs/stc/stc-01-solaris-arcanum/intake.md` rulings 6, 9, 11, 12 and `scope-draft.md`.
    Cyberpunk RED as a pack is a candidate that follows it (`electricm0nk/codex-cyberpunk-red`, an empty scaffold today).
+
+7. **The Cyberpunk RED choice gaps.** Operator ruling of 2026-12-04 in STC-45: *E6 - let's defer cyberpunk red.  keep on with starfinder.* Four cards moved
+   here as written (`stc-45-abilities-feedback/epic-breakdown.md`, E6.6 – E6.9): a census of every choice a role,
+   role ability, cyberware, the deck and housing give; role sub-choices loaded, printed and asked for; cyberware can
+   be removed; the deck and housing are saved. Known gaps at STC-45 authoring are listed in card E6.6. Not measured.
