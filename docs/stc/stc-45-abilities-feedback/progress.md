@@ -167,6 +167,7 @@ Each is a cheap check of the pre-change tree, not the card's full acceptance com
 | E1.4 | 2026-12-03 | blocked-escalated | `81811b172d` (on `stc45/e1.4-characters`) | `artifacts/epic_1/E1.4_cycle_receipt.md` |
 | E2.1 | 2026-12-04 | complete | `defc4ad53d` | `artifacts/epic_2/E2.1_cycle_receipt.md` |
 | E5.4 | 2026-12-04 | complete | `09a2404679`, `a8d7c9e8ba` | `artifacts/epic_5/E5.4_cycle_receipt.md` |
+| E5.5 | 2026-12-04 | complete | `3e98d80335` | `artifacts/epic_5/E5.5_cycle_receipt.md` |
 
 ## Discovered
 
