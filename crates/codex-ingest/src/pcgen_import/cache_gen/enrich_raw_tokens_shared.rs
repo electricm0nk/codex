@@ -132,6 +132,10 @@ pub fn screen_field_value(key: &str, value: &str, declared_description: bool) ->
     }
     let (license, ..) = codex::rules_core::pi_screening::classify_field(key, value);
     if license == License::PiRedacted {
+        // An identifier keeps a neutral name: only the term is replaced. Prose is redacted whole.
+        if codex::rules_core::pi_screening::keeps_neutral_name(key) {
+            return (codex::rules_core::pi_screening::replace_terms_with_neutral_key(value), true);
+        }
         return (REDACTED_PI_MARKER.to_string(), true);
     }
     (value.to_string(), false)

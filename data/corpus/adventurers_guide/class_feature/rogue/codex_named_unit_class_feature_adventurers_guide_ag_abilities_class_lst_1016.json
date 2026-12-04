@@ -14,7 +14,7 @@
       },
       {
         "key": "KEY",
-        "value": "[redacted PI]"
+        "value": "Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1016)"
       },
       {
         "key": "CATEGORY",
@@ -42,23 +42,23 @@
       },
       {
         "key": "PREMULT",
-        "value": "[redacted PI]"
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1016)],[!PREFACT:1,ABILITIES,Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1016)_Trapfinding=True,Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1016)_UncannyDodge=True,Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1016)_RogueTalent4=True,Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1016)_ImprovedUncannyDodge=True]"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1016) ~ Bellflower Crop|PRECLASS:1,Rogue=1"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1016) ~ Poison Use|PRECLASS:1,Rogue=1"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1016) ~ Grafting|PRECLASS:1,Rogue=4"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1016) ~ Irrigation|PRECLASS:1,Rogue=8"
       },
       {
         "key": "FACT",

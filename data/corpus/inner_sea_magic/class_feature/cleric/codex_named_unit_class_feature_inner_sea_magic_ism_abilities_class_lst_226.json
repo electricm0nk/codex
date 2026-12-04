@@ -10,7 +10,7 @@
     "raw_tokens": [
       {
         "key": "KEY",
-        "value": "[redacted PI]"
+        "value": "Codex-Named Unit (class_feature_inner_sea_magic_ism_abilities_class_lst_226)"
       },
       {
         "key": "CATEGORY",
@@ -18,7 +18,7 @@
       },
       {
         "key": "TYPE",
-        "value": "[redacted PI]"
+        "value": "Codex-Named Unit (class_feature_inner_sea_magic_ism_abilities_class_lst_226)"
       },
       {
         "key": "DEFINE",
@@ -42,7 +42,7 @@
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_magic_ism_abilities_class_lst_226) ~ Liberty's Blessing|PREVARGTEQ:DomainLiberationAbilityTriggerLVL,1"
       },
       {
         "key": "ABILITY",

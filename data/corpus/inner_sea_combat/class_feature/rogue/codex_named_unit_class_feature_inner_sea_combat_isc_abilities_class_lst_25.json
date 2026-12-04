@@ -10,7 +10,7 @@
     "raw_tokens": [
       {
         "key": "KEY",
-        "value": "[redacted PI]"
+        "value": "Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_25)"
       },
       {
         "key": "NAMEISPI",
@@ -30,7 +30,7 @@
       },
       {
         "key": "PREMULT",
-        "value": "[redacted PI]"
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_25)],[!PREABILITY:1,CATEGORY=Archetype,TYPE.RogueTrapSense,TYPE.RogueUncannyDodge]"
       },
       {
         "key": "DESC",
@@ -38,11 +38,11 @@
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Rogue Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_25) ~ Sophisticated Stealth|PRECLASS:1,Rogue=3"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Rogue Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_25) ~ Misdirection|PRECLASS:1,Rogue=4"
       },
       {
         "key": "COST",

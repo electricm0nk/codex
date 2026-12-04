@@ -8,7 +8,7 @@
     "raw_tokens": [
       {
         "key": "KEY",
-        "value": "[redacted PI]"
+        "value": "Codex-Named Unit (ability_inner_sea_magic_ism_abilities_other_lst_36)"
       },
       {
         "key": "NAMEISPI",
@@ -24,7 +24,7 @@
       },
       {
         "key": "DEFINE",
-        "value": "[redacted PI]"
+        "value": "codex_named_unit_ability_inner_sea_magic_ism_abilities_other_lst_36Fame|0"
       },
       {
         "key": "DEFINE",
@@ -32,7 +32,7 @@
       },
       {
         "key": "DEFINE",
-        "value": "[redacted PI]"
+        "value": "codex_named_unit_ability_inner_sea_magic_ism_abilities_other_lst_36Fame|0"
       },
       {
         "key": "DESCISPI",
@@ -44,19 +44,19 @@
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (ability_inner_sea_magic_ism_abilities_other_lst_36) Specific Rewards"
       },
       {
         "key": "BONUS",
-        "value": "[redacted PI]"
+        "value": "ABILITYPOOL|Codex-Named Unit (ability_inner_sea_magic_ism_abilities_other_lst_36) Reward|codex_named_unit_ability_inner_sea_magic_ism_abilities_other_lst_36Fame"
       },
       {
         "key": "BONUS",
-        "value": "[redacted PI]"
+        "value": "VAR|codex_named_unit_ability_inner_sea_magic_ism_abilities_other_lst_36Fame|codex_named_unit_ability_inner_sea_magic_ism_abilities_other_lst_36Fame|TYPE=MagicSchool"
       },
       {
         "key": "BONUS",
-        "value": "[redacted PI]"
+        "value": "VAR|GenericSchoolFame|codex_named_unit_ability_inner_sea_magic_ism_abilities_other_lst_36Fame|TYPE=MagicSchool"
       },
       {
         "key": "SOURCEPAGE",

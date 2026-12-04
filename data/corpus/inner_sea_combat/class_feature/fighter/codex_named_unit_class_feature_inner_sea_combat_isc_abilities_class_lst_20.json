@@ -10,7 +10,7 @@
     "raw_tokens": [
       {
         "key": "KEY",
-        "value": "[redacted PI]"
+        "value": "Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_20)"
       },
       {
         "key": "CATEGORY",
@@ -26,7 +26,7 @@
       },
       {
         "key": "PREMULT",
-        "value": "[redacted PI]"
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_20)],[!PREABILITY:1,CATEGORY=Archetype,TYPE.FighterBravery,TYPE.FighterBonusFeat4,TYPE.FighterBonusFeat8,TYPE.FighterBonusFeat12,TYPE.FighterBonusFeat16]"
       },
       {
         "key": "DESC",
@@ -34,27 +34,27 @@
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Fighter Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_20) ~ Bonus Feats|PRECLASS:1,Fighter=1"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Fighter Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_20) ~ Well-Paid Loyalty|PRECLASS:1,Fighter=2"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Fighter Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_20) ~ Blackjacket Tactics|PRECLASS:1,Fighter=4"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Fighter Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_20) ~ Amateurs!|PRECLASS:1,Fighter=8"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Fighter Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_20) ~ Superior Tactics|PRECLASS:1,Fighter=12"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Fighter Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_20) ~ Esprit de Corps|PRECLASS:1,Fighter=16"
       },
       {
         "key": "COST",

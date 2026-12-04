@@ -14,7 +14,7 @@
       },
       {
         "key": "KEY",
-        "value": "[redacted PI]"
+        "value": "Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1098)"
       },
       {
         "key": "CATEGORY",
@@ -42,27 +42,27 @@
       },
       {
         "key": "PREMULT",
-        "value": "[redacted PI]"
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1098)],[!PREFACT:1,ABILITIES,Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1098)_DualIdentity=True,Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1098)_VigilanteSpecialization=True,Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1098)_SocialTalent1=True,Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1098)_VigilanteTalent2=True]"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1098) ~ Rebellious Identity|PRECLASS:1,Vigilante=1"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1098) ~ Bellflower Crop|PRECLASS:1,Vigilante=1"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1098) ~ Crop Vigilance|PRECLASS:1,Vigilante=1"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1098) ~ Obsequious|PRECLASS:1,Vigilante=1"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1098) ~ Tend the Garden|PRECLASS:1,Vigilante=2"
       },
       {
         "key": "FACT",

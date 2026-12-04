@@ -16,8 +16,8 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 
-use codex::rules_core::pi_screening::classify_field;
-use codex::rules_core::shape_b_v1::{License, REDACTED_PI_MARKER};
+use codex::rules_core::pi_screening::{classify_field, replace_terms_with_neutral_key};
+use codex::rules_core::shape_b_v1::License;
 use serde_json::Value;
 
 /// Corpus kinds PCGen loads from ability and feat files: the records a category can select.
@@ -219,13 +219,14 @@ pub fn record_identity(doc: &Value, kind: &str) -> Option<(String, String, BTree
     Some((category, key, carried))
 }
 
-/// `tags` with every tag carrying a PI blacklist term (`pi_screening::classify_field`, the screen the
-/// sibling enrichment tools apply) replaced by [`REDACTED_PI_MARKER`], deduplicated in order.
+/// `tags` with the PI blacklist term in a tag (`pi_screening::classify_field`, the screen the sibling
+/// enrichment tools apply) replaced by its neutral key, so a pool's offer and its members still
+/// carry the same tag; the redaction marker where the term cannot be placed. Deduplicated in order.
 pub fn screen_member_tags(tags: Vec<String>) -> Vec<String> {
     let mut out = Vec::new();
     for tag in tags {
         let (license, ..) = classify_field(MEMBER_TYPES_FIELD, &tag);
-        let tag = if license == License::PiRedacted { REDACTED_PI_MARKER.to_string() } else { tag };
+        let tag = if license == License::PiRedacted { replace_terms_with_neutral_key(&tag) } else { tag };
         push_unique(&mut out, &[tag]);
     }
     out
@@ -255,6 +256,7 @@ pub fn with_member_types(text: &str, tags: &[String]) -> Option<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use codex::rules_core::shape_b_v1::REDACTED_PI_MARKER;
 
     #[test]
     fn a_mod_row_in_another_book_adds_its_type_to_the_base_record() {
@@ -292,9 +294,13 @@ mod tests {
     }
 
     #[test]
-    fn a_member_tag_carrying_a_blacklist_term_is_screened_to_the_marker() {
-        let tags = screen_member_tags(vec!["MagaambyaReward".into(), "Stare".into(), "LamashtuTeratomaType".into()]);
-        assert_eq!(tags, vec![REDACTED_PI_MARKER.to_string(), "Stare".to_string()], "screened tags dedupe to one marker");
+    fn a_member_tag_carrying_a_blacklist_term_keeps_a_neutral_name() {
+        let tags = screen_member_tags(vec!["MagaambyaReward".into(), "Stare".into(), "MagaambyaReward".into(), "LamashtuTeratomaType".into()]);
+        assert_eq!(tags.len(), 3, "the same tag twice is one tag: {tags:?}");
+        assert_eq!(tags[1], "Stare");
+        assert!(tags[0].starts_with("codex_named_unit_term_") && tags[0].ends_with("Reward"), "{tags:?}");
+        assert!(tags[2].starts_with("codex_named_unit_term_") && tags[2].ends_with("TeratomaType"), "{tags:?}");
+        assert!(tags.iter().all(|tag| classify_field(MEMBER_TYPES_FIELD, tag).0 == License::Ogl));
     }
 
     /// E3.22: no `member_types` tag written to the corpus carries a live blacklist term (the screen

@@ -50,7 +50,8 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use codex::rules_core::pi_screening::{blacklist_term_hit_including_concatenated, classify_field};
+use codex::rules_core::codex_neutral_name::identifier_of;
+use codex::rules_core::pi_screening::{blacklist_term_hit_including_concatenated, classify_field, keeps_neutral_name, replace_terms_with_neutral_key};
 
 use codex::rules_core::shape_b_v1::{License, REDACTED_PI_MARKER};
 
@@ -588,7 +589,10 @@ pub fn compare_tokens(
         // still reported (see
         // `a_codex_generated_name_record_still_catches_a_non_self_referential_drifted_token`).
         if record.codex_generated_name
-            && record.identities.iter().any(|identity| !identity.is_empty() && token.value.contains(identity.as_str()))
+            && record.identities.iter().any(|identity| {
+                // The neutral name as words, or joined into an identifier (`<neutral identifier>LVL`).
+                !identity.is_empty() && (token.value.contains(identity.as_str()) || token.value.contains(&identifier_of(identity)))
+            })
         {
             tally.codex_generated_name_tokens_exempted += 1;
             tally.codex_generated_name_records_exempted.insert(record.record_path.clone());
@@ -615,7 +619,16 @@ pub fn compare_tokens(
             });
             continue;
         }
-        if !closure.contains(&joined) {
+        // A redacted identifier keeps a neutral name: the shipped value is the corpus row's own
+        // same-key value with only its blacklist term replaced by the term's neutral key.
+        // Re-derived from the row on every run, never taken from the record's word.
+        let neutral_named = || {
+            keeps_neutral_name(&token.key)
+                && closure.iter().any(|field| {
+                    field.split_once(':').is_some_and(|(key, raw_value)| key == token.key && raw_value != token.value && replace_terms_with_neutral_key(raw_value) == token.value)
+                })
+        };
+        if !closure.contains(&joined) && !neutral_named() {
             findings.push(Finding::TokenNotInClosure {
                 record: record.record_path.clone(),
                 token: joined,
@@ -1191,6 +1204,37 @@ mod tests {
              real byte-match, not an exemption"
         );
         assert_eq!(tally.codex_generated_name_records_exempted.len(), 1);
+    }
+
+    /// A token whose blacklist term was replaced by the term's neutral key is the row's own value,
+    /// re-derived; a token that only looks like one (another suffix, or a prose key) is a finding.
+    #[test]
+    fn a_token_whose_term_was_replaced_by_its_neutral_key_is_exempt_only_when_the_row_re_derives_it() {
+        let term = codex::rules_core::pi_screening::PI_BLACKLIST_TERMS[54];
+        let key = codex::rules_core::pi_screening::term_neutral_key(54);
+        let define = format!("{key}StudentLVL|0");
+        let drifted = format!("VAR|{key}StudentLVL|2");
+        let desc = format!("A student of {key}.");
+        let rec = record(&[("DEFINE", define.as_str()), ("BONUS", drifted.as_str()), ("DESC", desc.as_str())]);
+        let row = format!("Thing\tDEFINE:{term}StudentLVL|0\tBONUS:VAR|{term}StudentLVL|1\tDESC:A student of {term}.");
+        let mut tally = SweepTally::default();
+        let findings = compare_tokens(&rec, &closure_of(&[row.as_str()], &rec.identities), &BTreeSet::new(), &mut tally);
+        let tokens: Vec<String> = findings.iter().map(|f| match f { Finding::TokenNotInClosure { token, .. } => token.clone(), other => format!("{other:?}") }).collect();
+        assert_eq!(tokens, vec![format!("BONUS:{drifted}"), format!("DESC:{desc}")]);
+    }
+
+    /// The record's own neutral name joined into an identifier (`<neutral identifier>LVL`) is the
+    /// same self-reference as the neutral name written as words.
+    #[test]
+    fn a_counter_named_by_the_records_own_neutral_identifier_is_exempt() {
+        let mut rec = record(&[("DEFINE", "codex_named_unit_class_x_1LVL|0"), ("BONUS", "VAR|SomeOtherLVL|1")]);
+        rec.codex_generated_name = true;
+        rec.identities = ["Codex-Named Unit (class_x_1)".to_string()].into_iter().collect();
+        let rows = ["Thing\tDEFINE:TheRealNameLVL|0\tBONUS:VAR|TheRealNameLVL|1"];
+        let mut tally = SweepTally::default();
+        let findings = compare_tokens(&rec, &closure_of(&rows, &rec.identities), &BTreeSet::new(), &mut tally);
+        assert_eq!(findings.len(), 1, "the unrelated drifted token is still a finding: {findings:?}");
+        assert_eq!(tally.codex_generated_name_tokens_exempted, 1);
     }
 
     /// Narrowness proof for the fourth exemption: a token on a

@@ -74,6 +74,11 @@ const KNOWN_UNRESOLVED_BOOK_COLLISIONS: &[(&str, &str)] = &[
     ("equipment", "ring_of_the_sophisticate"),
     ("equipment", "slippers_of_the_triton"),
     ("equipment", "stonemist_cloak"),
+    // Surfaced when the feat's redacted tokens kept a neutral name (both printings read
+    // "requirement withheld" before, so they looked the same): the Inner Sea World Guide printing
+    // carries a +2 line the Adventurer's Guide reprint states as words. `find()` picks
+    // `adventurers_guide`, the newer printing.
+    ("feat", "aldori_dueling_mastery"),
     ("feat", "deepsight"),
     ("feat", "distance_thrower"),
     ("feat", "improved_stonecunning"),

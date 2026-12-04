@@ -14,7 +14,7 @@
       },
       {
         "key": "KEY",
-        "value": "[redacted PI]"
+        "value": "Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1176)"
       },
       {
         "key": "CATEGORY",
@@ -22,7 +22,7 @@
       },
       {
         "key": "TYPE",
-        "value": "[redacted PI]"
+        "value": "Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1176).SpecialQuality"
       },
       {
         "key": "SOURCEPAGE",
@@ -38,23 +38,23 @@
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1176) Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1176) ~ Bonus Spells|PRECLASS:1,Psychic=1"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1176) Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1176) ~ Agitating Cognizance|PRECLASS:1,Psychic=1"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1176) Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1176) ~ Metamorphosis|PRECLASS:1,Psychic=1"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1176) Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1176) ~ Spirit Channeling|PRECLASS:1,Psychic=5"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1176) Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1176) ~ Greater Channeling|PRECLASS:1,Psychic=13"
       }
     ]
   },

@@ -10,7 +10,7 @@
     "raw_tokens": [
       {
         "key": "KEY",
-        "value": "[redacted PI]"
+        "value": "Codex-Named Unit (class_feature_inner_sea_magic_ism_abilities_class_lst_208)"
       },
       {
         "key": "CATEGORY",
@@ -22,11 +22,11 @@
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_magic_ism_abilities_class_lst_208) Yes Domain|PREMULT:1,[PREDEITYDOMAIN:1,Community,Liberation,Luck,Travel,Weather,Exploration Subdomain,Fate Subdomain,Freedom Subdomain,Seasons Subdomain,Trade Subdomain],[PREMULT:2,[PREDEITYDOMAIN:1,Chaos],[PREALIGN:CG,CN,CE]]"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_magic_ism_abilities_class_lst_208) No Domain|!PREABILITY:1,CATEGORY=Special Ability,Codex-Named Unit (class_feature_inner_sea_magic_ism_abilities_class_lst_208) Yes Domain"
       }
     ]
   },

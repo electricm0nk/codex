@@ -8,7 +8,7 @@
     "raw_tokens": [
       {
         "key": "KEY",
-        "value": "[redacted PI]"
+        "value": "Codex-Named Unit (ability_inner_sea_gods_isg_abilities_faith_lst_169)"
       },
       {
         "key": "NAMEISPI",
@@ -36,7 +36,7 @@
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Strength Surge|PREMULT:2,[PREMULT:1,[PREVARGTEQ:DeificBoonLVL,16],[PREVARGTEQ:ExaltedBoonLVL,6]],[!PREDOMAIN:1,Strength]"
       },
       {
         "key": "BONUS",
