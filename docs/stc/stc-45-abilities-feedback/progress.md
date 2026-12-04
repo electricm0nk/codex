@@ -170,6 +170,7 @@ Each is a cheap check of the pre-change tree, not the card's full acceptance com
 | E5.5 | 2026-12-04 | complete | `3e98d80335` | `artifacts/epic_5/E5.5_cycle_receipt.md` |
 | E5.6 | 2026-12-04 | complete | `d9e9692913` | `artifacts/epic_5/E5.6_cycle_receipt.md` |
 | E0.MC | 2026-12-04 | blocked-escalated | (this commit) | `artifacts/epic_0/E0.MC_cycle_receipt.md` |
+| E5.MC | 2026-12-04 | declined (attempt 1: E5.7 is `todo`) | (this commit) | `artifacts/epic_5/E5.MC_cycle_receipt.md` |
 
 ## Epic reports
 
