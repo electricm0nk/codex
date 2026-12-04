@@ -129,7 +129,7 @@ DISPOSITION = {
     "Slashing Grace": APPLIED_DAMAGE,
     "Fencing Grace": APPLIED_DAMAGE,
     "Starry Grace": APPLIED_DAMAGE,
-    "Dervish Dance": APPLIED_DAMAGE,
+    "Dervish Dance": APPLIED_DAMAGE + "; its attack half is " + OPEN_ATTACK,
     "Agile": APPLIED_DAMAGE,
     "Weapon Finesse": "applied: the attack rows (feat_effects::holds_weapon_finesse)",
     "Two-handed: 1.5 times Strength": "applied: damage_total::str_damage_modifier_for (WIELD:TwoHanded)",
