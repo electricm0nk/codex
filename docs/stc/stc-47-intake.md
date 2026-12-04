@@ -67,4 +67,4 @@ operator's earlier wording; the work is STC-47's.
 7. **The Cyberpunk RED choice gaps.** Operator ruling of 2026-12-04 in STC-45: *E6 - let's defer cyberpunk red.  keep on with starfinder.* Four cards moved
    here as written (`stc-45-abilities-feedback/epic-breakdown.md`, E6.6 – E6.9): a census of every choice a role,
    role ability, cyberware, the deck and housing give; role sub-choices loaded, printed and asked for; cyberware can
-   be removed; the deck and housing are saved. Known gaps at STC-45 authoring are listed in card E6.6. Not measured.
+   be removed; the deck and housing are saved. Known gaps at STC-45 authoring are listed in card E6.6. Not measured. **Moved again, 2026-12-04:** the operator: *"the cyberpunk work is moving to a new repo.  There is already an agent running on isolating that logic.  you can send over those cards for it to work on"*. The lead sent the four cards to that session (`session_01REZ5D3bqZ2jnMpzBvtHJof`) the same day; delivery is not confirmed read. The lead reads "a new repo" as `electricm0nk/codex-cyberpunk-red` (not stated by the operator). The work is not STC-47's.
