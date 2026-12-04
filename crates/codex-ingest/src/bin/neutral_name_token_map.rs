@@ -15,6 +15,11 @@
 //! `cargo run --locked -p codex-ingest --bin neutral_name_token_map -- build > <map.tsv>` and
 //! `cargo run --locked -p codex-ingest --bin neutral_name_token_map -- apply <map.tsv>`.
 //! A map row is `record path`, `token index`, `token key`, `new value`, tab-separated.
+//!
+//! `correct <map.tsv>` rewrites a token `build` already wrote whose neutral name is the wrong
+//! record's (a group's shared type tag spelled with each member's own neutral name, a word of the
+//! name that is not Product Identity replaced with it). A row is `record path`, `token index`,
+//! `token key`, `value it holds`, `new value`; a row whose token does not hold that value is refused.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
@@ -277,6 +282,62 @@ fn apply(repo: &Path, map: &Path) {
     }
 }
 
+/// `text` with the value of raw token `index` (key `key`, holding `old`) set to `new`; every other
+/// byte is kept. The token's value line is the `index`-th `"value":` line after `"raw_tokens"`.
+/// `None` when the token does not hold `old`, or the edit changes anything else.
+fn with_corrected_token(text: &str, index: usize, key: &str, old: &str, new: &str) -> Option<String> {
+    let doc: Value = serde_json::from_str(text).ok()?;
+    let token = &doc["data"]["raw_tokens"][index];
+    if token["key"] != key || token["value"] != old {
+        return None;
+    }
+    let line = format!("\"value\": {}", serde_json::to_string(old).ok()?);
+    let (mut in_tokens, mut nth, mut out) = (false, 0usize, String::with_capacity(text.len()));
+    for l in text.split_inclusive('\n') {
+        in_tokens |= l.trim_start().starts_with("\"raw_tokens\"");
+        if in_tokens && l.trim_start().starts_with("\"value\": ") {
+            nth += 1;
+            if nth == index + 1 {
+                if l.trim().trim_end_matches(',') != line {
+                    return None;
+                }
+                out.push_str(&l.replacen(&line, &format!("\"value\": {}", serde_json::to_string(new).ok()?), 1));
+                continue;
+            }
+        }
+        out.push_str(l);
+    }
+    let after: Value = serde_json::from_str(&out).ok()?;
+    let (before, now) = (doc["data"]["raw_tokens"].as_array()?, after["data"]["raw_tokens"].as_array()?);
+    let others_kept = before.len() == now.len() && before.iter().zip(now).enumerate().all(|(i, (b, a))| i == index || b == a);
+    (others_kept && now[index]["value"] == new).then_some(out)
+}
+
+fn correct(repo: &Path, map: &Path) {
+    let (mut tokens, mut refused) = (0usize, Vec::new());
+    for line in fs::read_to_string(map).unwrap_or_else(|e| panic!("read {map:?}: {e}")).lines() {
+        let fields: Vec<&str> = line.splitn(5, '\t').collect();
+        let [record, index, key, old, new] = fields[..] else { panic!("not a correction row: {line}") };
+        assert!(any_term_hit(new).is_none(), "{record}[{index}]: the corrected value carries a blacklist term");
+        let path = repo.join(record);
+        let text = fs::read_to_string(&path).unwrap_or_else(|e| panic!("read {path:?}: {e}"));
+        match with_corrected_token(&text, index.parse().expect("token index"), key, old, new) {
+            Some(out) => {
+                fs::write(&path, out).unwrap_or_else(|e| panic!("write {path:?}: {e}"));
+                tokens += 1;
+            }
+            None => refused.push(format!("{record}[{index}]")),
+        }
+    }
+    eprintln!("tokens corrected={tokens} refused={}", refused.len());
+    for row in &refused {
+        eprintln!("refused: {row}");
+    }
+    if !refused.is_empty() {
+        std::process::exit(1);
+    }
+}
+
 fn main() {
     let repo = codex_ingest::repo_root();
     let args: Vec<String> = std::env::args().skip(1).collect();
@@ -286,8 +347,9 @@ fn main() {
             build(&repo, &oracle);
         }
         ["apply", map] => apply(&repo, Path::new(map)),
+        ["correct", map] => correct(&repo, Path::new(map)),
         _ => {
-            eprintln!("usage: neutral_name_token_map build | apply <map.tsv>");
+            eprintln!("usage: neutral_name_token_map build | apply <map.tsv> | correct <map.tsv>");
             std::process::exit(2);
         }
     }
@@ -305,6 +367,15 @@ mod tests {
         let new = with_tokens(RECORD, &rows).expect("the record's marker lines stand for its tokens");
         assert_eq!(new, RECORD.replacen("\"value\": \"[redacted PI]\"\n      },\n      {\n        \"key\": \"TYPE\"", "\"value\": \"codex_named_unit_class_x_1LVL|0\"\n      },\n      {\n        \"key\": \"TYPE\"", 1));
         assert_eq!(new.matches(REDACTED_PI_MARKER).count(), 3, "the description, DESC and TYPE keep the marker");
+    }
+
+    #[test]
+    fn correcting_a_token_changes_that_tokens_line_and_no_other_byte() {
+        let record = RECORD.replace("\"key\": \"TYPE\",\n        \"value\": \"[redacted PI]\"", "\"key\": \"TYPE\",\n        \"value\": \"codex_named_unit_x_1\"");
+        let new = with_corrected_token(&record, 2, "TYPE", "codex_named_unit_x_1", "codex_named_unit_x_9Domain").expect("the token holds the value the row names");
+        assert_eq!(new, record.replace("\"codex_named_unit_x_1\"", "\"codex_named_unit_x_9Domain\""));
+        assert_eq!(with_corrected_token(&record, 2, "TYPE", "something else", "x"), None, "a token that does not hold the row's value is refused");
+        assert_eq!(with_corrected_token(&record, 1, "TYPE", "codex_named_unit_x_1", "x"), None, "a row naming another key is refused");
     }
 
     #[test]

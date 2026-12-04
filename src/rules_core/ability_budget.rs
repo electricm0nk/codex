@@ -2295,8 +2295,8 @@ mod tests {
 
     /// Why no seed can be granted a pool whose grant line is `rule` (E3.30's diagnosis), when the cause is in the converted
     /// data rather than the census's seed, by the kanban card that owns it:
-    /// - E3.33: a variable the line reads has no declarer and no contribution (the PI-named class's own `DEFINE:` /
-    ///   `BONUS:VAR` of its `<Class>LVL` was redacted with the class's name: Golden Legionnaire's Legion Feats);
+    /// - a variable the line reads has no declarer and no contribution (before E2.2, a PI-named class's own
+    ///   `<Class>LVL` read under its source name while the class declared it under its neutral name);
     /// - E3.34: the line's gate is the record's own once-only prerequisite (`!PREABILITY:<itself>` read as the grant's
     ///   gate: a held record never meets it), names a record the converter did not convert (`Allow Vows`), or reads a
     ///   fact the character record does not carry (alignment, a deity's alignment, a companion's race).
@@ -2330,7 +2330,7 @@ mod tests {
             package().vars.get(var).filter(|table| table.declared_by.is_empty() && table.contributions.is_empty()).map(|table| table.label.clone())
         });
         if let Some(label) = unraised {
-            return Some(format!("PI redaction: the variable {label} has no declarer or contribution (its PI-named class's own line was redacted)"));
+            return Some(format!("engine gate: the variable {label} has no declarer or contribution"));
         }
         if let Some((_, _, missing)) = gate.iter().find(|(negated, kind, _)| !negated && kind == "MissingRule") {
             return Some(format!("engine gate: the gate names a record the converter did not convert ({missing})"));
@@ -2594,7 +2594,6 @@ mod tests {
     /// The kanban cards that own each cause a class-granted choice site is not reachable for (E3.MC, intake §22c), by
     /// the cause's opening words.
     const UNREACHABLE_CARDS: &[(&str, &str)] = &[
-        ("PI redaction:", "E3.33"),
         ("converter:", "E3.33"),
         ("engine gate:", "E3.34"),
     ];
@@ -2746,16 +2745,6 @@ mod tests {
                         last = unreachable(cause);
                         continue;
                     }
-                    // A record whose type tag was redacted as product identity (`[redacted PI]`) is selected by no
-                    // pool's offer: nothing above it in the data names it.
-                    if rules.iter().any(|rule| rule.tags.iter().any(|tag| tag.contains("redacted PI"))) {
-                        last = unreachable("PI redaction: the record's type tag is redacted, so no pool offer selects it".to_owned());
-                        continue;
-                    }
-                    if site["owner"].as_str().is_some_and(|owner| owner.starts_with("Codex-Named Unit (")) {
-                        last = unreachable("PI redaction: the record is PI-named and no converted grant or offer reaches it".to_owned());
-                        continue;
-                    }
                     // Nothing in the converted data grants the record or offers it (its oracle grantor is a record the
                     // converter did not convert or redacted: a Hellknight order's favored weapon).
                     let ungranted = rules.iter().all(|rule| {
@@ -2898,12 +2887,6 @@ mod tests {
                 // The first value the corpus lists, else a value the player writes in.
                 let target = parameter.as_ref().map(|(_, choice)| choice.values.first().cloned().unwrap_or_else(|| "Written in".to_owned()));
                 let Some(member) = member else {
-                    // The pool's category name was redacted with its PI-named granting record (`Hellknight Order`), so the
-                    // converter's member filter (keyed by the category's own name) is not keyed to it.
-                    if pool.starts_with("codex_named_unit_") {
-                        last = unreachable("PI redaction: the pool's category name is redacted, so its member filter is keyed to another name".to_owned());
-                        continue;
-                    }
                     last = unreachable("the pool is granted but lists no member".to_owned());
                     continue;
                 };

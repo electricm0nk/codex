@@ -238,6 +238,52 @@ pub fn category_declarations(tree: &PinnedTree) -> CategoryDeclarations {
     out.into_iter().filter_map(|(k, v)| v.map(|v| (k, v))).collect()
 }
 
+/// A category named after a record whose name is product identity (`<name>` or `<name> Focus`) is
+/// granted in the shipped data under that record's neutral identifier where its name stood:
+/// each such declaration also answers that spelling. `renamed` is (neutral identifier, slug of the
+/// name the record's source row declares).
+pub fn alias_renamed_category_names(decls: &mut CategoryDeclarations, renamed: impl IntoIterator<Item = (String, String)>) {
+    for (neutral, source) in renamed {
+        let aliases: Vec<(String, CategoryDeclaration)> = decls
+            .range(source.clone()..)
+            .take_while(|(slug, _)| slug.starts_with(&source))
+            .filter(|(slug, _)| slug.len() == source.len() || slug[source.len()..].starts_with('_'))
+            .map(|(slug, decl)| (format!("{neutral}{}", &slug[source.len()..]), decl.clone()))
+            .collect();
+        for (alias, decl) in aliases {
+            decls.entry(alias).or_insert(decl);
+        }
+    }
+}
+
+/// A category tag that joins a renamed record's source name into one word (`<Name>Domain`) is
+/// shipped on the category's members with the record's neutral identifier where the name stood: each
+/// such tag is also answered in that spelling. `renamed` maps a joined source name (upper, letters and
+/// digits) to the record's neutral identifier; a name shorter than six letters is never read inside
+/// a tag, and a name is read only as whole words of the tag (it starts at a capital and the next
+/// letter, if any, is a capital).
+pub fn neutralize_category_tags(decls: &mut CategoryDeclarations, renamed: &BTreeMap<String, String>) {
+    for (_, tags, _) in decls.values_mut() {
+        let mut neutral: Vec<String> = Vec::new();
+        for tag in tags.iter() {
+            let upper = tag.to_ascii_uppercase();
+            let bytes = tag.as_bytes();
+            let whole_words = |at: usize, len: usize| {
+                (at == 0 || bytes[at].is_ascii_uppercase()) && bytes.get(at + len).is_none_or(|next| !next.is_ascii_lowercase())
+            };
+            for (name, identifier) in renamed.iter().filter(|(name, _)| name.len() >= 6) {
+                if let Some(at) = upper.find(name.as_str()).filter(|at| whole_words(*at, name.len())) {
+                    let spelled = format!("{}{identifier}{}", &tag[..at], &tag[at + name.len()..]);
+                    if !tags.contains(&spelled) && !neutral.contains(&spelled) {
+                        neutral.push(spelled);
+                    }
+                }
+            }
+        }
+        tags.extend(neutral);
+    }
+}
+
 /// SD-43 E3.14: the member filter of every pool a converted rule grants (a positive `Pool` target) whose
 /// grants carry no `offers` of records -- a `TYPE:A.B` category (either type) or an `ABILITYLIST:` one, which the
 /// single-`Rules` offer [`link_pool_choices`] writes cannot express. `resolve(parent, key)` names the
@@ -337,6 +383,41 @@ pub fn withhold_class_granted_domain_counts(files: &mut BTreeMap<String, Vec<She
 mod tests {
     use super::*;
     use codex::rules_core::sheet_rule::{BonusTarget, Subject};
+
+    /// A category named after a record whose name is product identity (`Pathfinders Past Focus`) is
+    /// granted, in the shipped data, under that record's neutral key (`Codex-Named Unit (<coordinates>)
+    /// Focus`): the declaration answers the neutral spelling too. A category whose name only begins
+    /// with the same letters (`Pathfinders Pasta`) is not the record's.
+    /// A member of `Varisian Pilgrim Domain Choice` ships its `VarisianPilgrimDomain` tag with the
+    /// archetype's neutral identifier where the archetype's name stood; the category's member filter
+    /// answers both spellings, and a tag naming no renamed record is left as it is.
+    #[test]
+    fn a_category_tag_joining_a_renamed_records_name_also_answers_its_neutral_spelling() {
+        let mut decls: CategoryDeclarations = [
+            ("pilgrim_domain_choice".to_string(), ("Special Ability".to_string(), vec!["VarisianPilgrimDomain".to_string()], Vec::new())),
+            ("other".to_string(), ("Special Ability".to_string(), vec!["Domain".to_string()], Vec::new())),
+        ]
+        .into_iter()
+        .collect();
+        let renamed: BTreeMap<String, String> = [("VARISIANPILGRIM".to_string(), "codex_named_unit_class_feature_x_lst_187".to_string())].into_iter().collect();
+        neutralize_category_tags(&mut decls, &renamed);
+        assert_eq!(decls["pilgrim_domain_choice"].1, vec!["VarisianPilgrimDomain".to_string(), "codex_named_unit_class_feature_x_lst_187Domain".to_string()]);
+        assert_eq!(decls["other"].1, vec!["Domain".to_string()]);
+        let mut inside_a_word: CategoryDeclarations =
+            [("revelation".to_string(), ("Special Ability".to_string(), vec!["GeneralRevelation".to_string()], Vec::new()))].into_iter().collect();
+        neutralize_category_tags(&mut inside_a_word, &[("GENERALR".to_string(), "codex_named_unit_x_1".to_string())].into_iter().collect());
+        assert_eq!(inside_a_word["revelation"].1, vec!["GeneralRevelation".to_string()], "a name is never read inside a word of the tag");
+    }
+
+    #[test]
+    fn a_category_named_after_a_renamed_record_answers_its_neutral_spelling() {
+        let decl: CategoryDeclaration = ("Special Ability".into(), vec!["Focus".into()], Vec::new());
+        let mut decls: CategoryDeclarations =
+            [("pathfinders_past_focus".to_string(), decl.clone()), ("pathfinders_pasta".to_string(), decl.clone())].into_iter().collect();
+        alias_renamed_category_names(&mut decls, [("codex_named_unit_class_feature_x_lst_1041".to_string(), "pathfinders_past".to_string())]);
+        assert_eq!(decls.get("codex_named_unit_class_feature_x_lst_1041_focus"), Some(&decl));
+        assert_eq!(decls.len(), 3, "only the record's own category is aliased: {decls:?}");
+    }
 
     fn rule(id: &str, pool: &str, tags: &[&str], value: SheetValue, target: Option<BonusTarget>) -> SheetRule {
         SheetRule {

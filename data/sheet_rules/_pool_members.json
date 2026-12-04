@@ -472,7 +472,8 @@
   "aspis_agent_bonus_feat": {
     "member_pool": "feat",
     "any_tags": [
-      "AspisAgentBonusFeat"
+      "AspisAgentBonusFeat",
+      "codex_named_unit_class_adventurers_guide_ag_classes_lst_61BonusFeat"
     ],
     "rules": [
       "ultimate_magic\u003afeat\u003askill_focus_intimidate"
@@ -602,6 +603,111 @@
     "member_pool": "internal",
     "any_tags": [
       "ClockworkSpyTinkering"
+    ],
+    "rules": []
+  },
+  "codex_named_unit_ability_inner_sea_gods_isg_abilities_faith_lst_541_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "NorgorberAspectChoice",
+      "codex_named_unit_ability_inner_sea_gods_isg_abilities_faith_lst_541Choice"
+    ],
+    "rules": []
+  },
+  "codex_named_unit_ability_inner_sea_world_guide_iswg_abilities_lst_20_clan": {
+    "member_pool": "background",
+    "any_tags": [
+      "ShoantiClan"
+    ],
+    "rules": []
+  },
+  "codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_1041_focus": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "PathfindersPastFocus",
+      "codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_1041Focus"
+    ],
+    "rules": []
+  },
+  "codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_601": {
+    "member_pool": "feat",
+    "any_tags": [],
+    "rules": [
+      "core_rulebook\u003afeat\u003aspell_mastery"
+    ]
+  },
+  "codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_6_bonus_feat": {
+    "member_pool": "feat",
+    "any_tags": [
+      "AldoriSwordlordFeatChoice",
+      "codex_named_unit_class_adventurers_guide_ag_classes_lst_3FeatChoice"
+    ],
+    "rules": []
+  },
+  "codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_846": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "HKOrder"
+    ],
+    "rules": []
+  },
+  "codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_910_domain": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "StormDreamerDomain"
+    ],
+    "rules": []
+  },
+  "codex_named_unit_class_feature_inner_sea_magic_ism_abilities_class_lst_160_famous_region": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "DivaFamous"
+    ],
+    "rules": []
+  },
+  "codex_named_unit_class_feature_inner_sea_magic_ism_abilities_class_lst_210_domain_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "VarisianPilgrimDomain",
+      "codex_named_unit_class_feature_inner_sea_magic_ism_abilities_class_lst_187Domain"
+    ],
+    "rules": []
+  },
+  "codex_named_unit_class_feature_ultimate_wilderness_uw_abilities_class_lst_635": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "RangerTrap",
+      "codex_named_unit_class_feature_ultimate_wilderness_uw_abilities_class_lst_635"
+    ],
+    "rules": []
+  },
+  "codex_named_unit_feat_adventurers_guide_ag_feats_lst_37_training": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "GrayMaidenInitiateTraining",
+      "codex_named_unit_feat_adventurers_guide_ag_feats_lst_37Training"
+    ],
+    "rules": []
+  },
+  "codex_named_unit_feat_inner_sea_world_guide_iswg_feats_lst_30": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "HermeanBlood",
+      "codex_named_unit_feat_inner_sea_world_guide_iswg_feats_lst_30"
+    ],
+    "rules": []
+  },
+  "codex_named_unit_feat_inner_sea_world_guide_iswg_feats_lst_43_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "VarisianTattoo"
+    ],
+    "rules": []
+  },
+  "codex_named_unit_trait_inner_sea_gods_isg_abilities_lst_145": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "Arcane Depth"
     ],
     "rules": []
   },
@@ -1044,7 +1150,8 @@
   "lantern_bearer_favored_enemy": {
     "member_pool": "special_ability",
     "any_tags": [
-      "LanternBearerFavoredEnemy"
+      "LanternBearerFavoredEnemy",
+      "codex_named_unit_class_adventurers_guide_ag_classes_lst_213FavoredEnemy"
     ],
     "rules": []
   },
@@ -1106,7 +1213,8 @@
     "member_pool": "feat",
     "any_tags": [
       "Teamwork",
-      "MendevianPriest"
+      "MendevianPriest",
+      "codex_named_unit_class_feature_inner_sea_magic_ism_abilities_class_lst_186"
     ],
     "rules": []
   },
