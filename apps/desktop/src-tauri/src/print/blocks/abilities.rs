@@ -33,15 +33,28 @@ pub(crate) fn chosen_abilities_at_root(root: &Path) -> Result<Vec<ChosenAbilitie
         .iter()
         .map(|&(subtab, heading)| {
             let listed = crate::abilities::list_ability_options_at_root(root, subtab)?;
-            let picks = listed
-                .selected
-                .iter()
-                .map(|held| match listed.options.iter().find(|option| &option.id == held) {
-                    Some(option) => (option.label.clone(), option.description.clone()),
-                    None => (held.clone(), None),
-                })
-                .collect();
-            Ok(ChosenAbilities { heading, picks })
+            Ok(ChosenAbilities { heading, picks: held_picks(&listed) })
+        })
+        .collect()
+}
+
+/// Each held pick once, at its first place, by its Selected name and rule text; a repeatable pick held more than
+/// once carries its count the way the sub-tab's Selected row does (`Minor Magic x2`).
+fn held_picks(listed: &crate::abilities::AbilityOptionsDto) -> Vec<(String, Option<String>)> {
+    let mut held: Vec<(&String, usize)> = Vec::new();
+    for id in &listed.selected {
+        match held.iter_mut().find(|(seen, _)| *seen == id) {
+            Some((_, copies)) => *copies += 1,
+            None => held.push((id, 1)),
+        }
+    }
+    held.into_iter()
+        .map(|(id, copies)| {
+            let (name, text) = match listed.options.iter().find(|option| &option.id == id) {
+                Some(option) => (option.label.clone(), option.description.clone()),
+                None => (id.clone(), None),
+            };
+            (if copies > 1 { format!("{name} x{copies}") } else { name }, text)
         })
         .collect()
 }
@@ -85,4 +98,44 @@ pub fn chosen_abilities(sources: &SheetSources) -> SheetBlock {
         rows.push(SheetRow::new("No ability is chosen on the Abilities tab.", Vec::<String>::new()));
     }
     SheetBlock::new("Chosen Abilities", rows)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::held_picks;
+    use crate::abilities::{AbilityOptionDto, AbilityOptionsDto};
+
+    fn option(id: &str, label: &str, text: &str) -> AbilityOptionDto {
+        AbilityOptionDto {
+            id: id.to_owned(),
+            label: label.to_owned(),
+            pool: "rogue_talent".to_owned(),
+            category: None,
+            qualified: true,
+            unmet: Vec::new(),
+            description: Some(text.to_owned()),
+            replaces: None,
+            parameter: None,
+            repeatable: false,
+        }
+    }
+
+    /// A repeatable pick held twice prints once with its count (`Minor Magic x2`), at its first place in the held
+    /// order; a pick held once prints its name alone; an id the engine does not list prints as itself.
+    #[test]
+    fn print_chosen_abilities_a_pick_held_twice_prints_once_with_x2() {
+        let listed = AbilityOptionsDto {
+            budget: Vec::new(),
+            options: vec![option("rogue_talent:minor_magic", "Minor Magic", "A cantrip."), option("rogue_talent:fast_stealth", "Fast Stealth", "Full speed.")],
+            selected: vec!["rogue_talent:minor_magic".to_owned(), "rogue_talent:fast_stealth".to_owned(), "rogue_talent:minor_magic".to_owned(), "gone".to_owned()],
+        };
+        assert_eq!(
+            held_picks(&listed),
+            [
+                ("Minor Magic x2".to_owned(), Some("A cantrip.".to_owned())),
+                ("Fast Stealth".to_owned(), Some("Full speed.".to_owned())),
+                ("gone".to_owned(), None),
+            ]
+        );
+    }
 }

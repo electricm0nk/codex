@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useState } from 'react';
 import type { AdmittedRecordDto, OverrideFlagDto } from '../boundary/loadSavedCharacterDetail';
 import { OverrideTag, flagsOf } from './OverrideTag';
 import { listAbilityOptions, TARGET_SEPARATOR, type AbilityOptionsDto, type AbilitySubTabId } from '../boundary/abilities';
-import { buildAbilitySubTabModel, formatPoolLine, type AbilitySubTabModel } from './abilitySubTabModel';
+import { buildAbilitySubTabModel, formatHeldPick, formatPoolLine, type AbilitySubTabModel } from './abilitySubTabModel';
 
 /** What a sub-tab knows about one option beyond the engine's list: prose, a grants line, choices. */
 export interface AbilityOptionInfo {
@@ -179,14 +179,19 @@ export function AbilitySubTabView(props: {
             return (
               <div key={row.id} style={{ alignItems: 'baseline', borderBottom: '1px solid var(--color-border)', display: 'flex', gap: '0.6rem', justifyContent: 'space-between', padding: '0.5rem 0' }}>
                 <div style={{ flex: 1 }}>
-                  <span style={{ fontWeight: 700 }}>{row.label}</span>
+                  <span style={{ fontWeight: 700 }}>{formatHeldPick(row)}</span>
                   {row.category ? <span style={{ color: 'var(--color-text-muted)', fontSize: '0.72rem', marginLeft: '0.5rem' }}>{row.category}</span> : null}
                   {(props.flagsOfPick?.(row.id) ?? []).map((flag) => (
                     <OverrideTag key={flag} flag={flag} />
                   ))}
                   {info?.grants ? <p style={muted}>{info.grants}</p> : null}
                 </div>
-                <button type="button" disabled={props.busy} onClick={() => props.onRemove(row.id)} style={{ flexShrink: 0 }}>
+                {row.copies > 1 || row.addBlockedBy === null ? (
+                  <button type="button" aria-label={`Add another ${row.label}`} disabled={props.busy || row.addBlockedBy !== null} title={row.addBlockedBy ?? undefined} onClick={() => props.onAdd(row.id, null)} style={{ flexShrink: 0 }}>
+                    Add another
+                  </button>
+                ) : null}
+                <button type="button" aria-label={`Remove one ${row.label}`} disabled={props.busy} onClick={() => props.onRemove(row.id)} style={{ flexShrink: 0 }}>
                   Remove
                 </button>
               </div>

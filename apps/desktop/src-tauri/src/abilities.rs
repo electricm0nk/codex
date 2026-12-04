@@ -100,6 +100,7 @@ fn racial_options(input: &CharacterInput) -> Result<(Vec<AbilityOptionDto>, Vec<
                 description: Some(alternate.description.clone()).filter(|d| !d.trim().is_empty()),
                 replaces: None,
                 parameter: None,
+                repeatable: false,
             }
         })
         .collect();
@@ -189,6 +190,9 @@ pub struct AbilityOptionDto {
     /// The parameter a pick of it names (E3.26: a class feature's weapon, spell, skill); Add sends it as
     /// `<id>|<value>`. `None` when it takes none.
     pub parameter: Option<ParameterChoiceDto>,
+    /// The engine takes this pick more than once (PCGen `MULT:YES`, `AbilityBudget::repeatable`): the Selected
+    /// row offers one more copy and reads its count. Favored class bonuses are not: each is its own level's row.
+    pub repeatable: bool,
 }
 
 /// A class feature's parameter choice (E3.26): the offer's words and the values the corpus lists; no values means
@@ -212,6 +216,7 @@ impl From<AbilityOption> for AbilityOptionDto {
             description: option.description,
             replaces: None,
             parameter: option.parameter.map(|parameter| ParameterChoiceDto { words: parameter.words, values: parameter.values }),
+            repeatable: false,
         }
     }
 }
@@ -245,6 +250,11 @@ pub(crate) fn list_ability_options_at_root(root: &Path, subtab: &str) -> Result<
     let mut selected = selected_ids(&input, subtab);
     let mut options: Vec<AbilityOptionDto> = ability_options(package, &input, &base, subtab).into_iter().map(AbilityOptionDto::from).collect();
     let budget = budget_at_root(root, package, &input, subtab);
+    if subtab != SubTab::FavoredClass {
+        for option in &mut options {
+            option.repeatable = budget.repeatable(package, &option.id);
+        }
+    }
     // A bloodline chosen at creation is its Class Features pool's pick (E3.13); another member replaces it once the
     // pool is full (a cleric's second domain takes room beside the first, E3.28).
     if subtab == SubTab::ClassFeatures {
@@ -539,6 +549,41 @@ mod tests {
         remove_ability_selection_at_root(&root, "class_features", &held, SAVED_AT).expect("remove");
         let picks = SavedCharacterStore::load(&root).expect("reload").character_input.chosen.ability_selections;
         assert!(!picks.iter().any(|p| p.target.is_some()), "{picks:?}");
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// A repeatable talent (Minor Magic, PCGen `MULT:YES`) is served `repeatable`, a talent that is not (Fast Stealth)
+    /// is not; a Rogue 4 holds Minor Magic twice, the Chosen Abilities print reads `Minor Magic x2`, and Remove takes
+    /// one copy away.
+    #[test]
+    #[ignore = "slow"]
+    fn abilities_class_features_a_repeatable_talent_taken_twice_is_served_repeatable_and_prints_x2() {
+        const MINOR_MAGIC: &str = "rogue_talent:core_rulebook:class_feature:rogue_talent_minor_magic";
+        const FAST_STEALTH: &str = "rogue_talent:core_rulebook:class_feature:rogue_talent_fast_stealth";
+        let root = aldric_root("repeatable-twice");
+        mutate_saved_character_at_root(&root, SAVED_AT, |input| {
+            input.chosen.class_levels =
+                vec![codex::rules_core::character_input::CharacterClassLevel { class_id: "class:rogue".to_owned(), level: 4 }];
+        })
+        .expect("make Aldric a Rogue 4");
+        let listed = list_ability_options_at_root(&root, "class_features").expect("options");
+        let repeatable = |id: &str| listed.options.iter().find(|o| o.id == id).unwrap_or_else(|| panic!("no {id}")).repeatable;
+        assert!(repeatable(MINOR_MAGIC), "Minor Magic is MULT:YES");
+        assert!(!repeatable(FAST_STEALTH), "Fast Stealth is not");
+
+        add_ability_selection_at_root(&root, "class_features", MINOR_MAGIC, SAVED_AT).expect("Minor Magic");
+        add_ability_selection_at_root(&root, "class_features", MINOR_MAGIC, SAVED_AT).expect("Minor Magic again");
+        let held = list_ability_options_at_root(&root, "class_features").expect("options").selected;
+        assert_eq!(held.iter().filter(|id| *id == MINOR_MAGIC).count(), 2, "{held:?}");
+        let chosen = crate::print::blocks::chosen_abilities_at_root(&root).expect("chosen abilities");
+        let features = chosen.iter().find(|c| c.heading == "Class Features").expect("Class Features");
+        let names: Vec<&str> = features.picks.iter().map(|(name, _)| name.as_str()).collect();
+        assert_eq!(names, ["Minor Magic x2"], "one printed row with its count");
+
+        remove_ability_selection_at_root(&root, "class_features", MINOR_MAGIC, SAVED_AT).expect("remove one");
+        let chosen = crate::print::blocks::chosen_abilities_at_root(&root).expect("chosen abilities");
+        let features = chosen.iter().find(|c| c.heading == "Class Features").expect("Class Features");
+        assert_eq!(features.picks.iter().map(|(name, _)| name.as_str()).collect::<Vec<_>>(), ["Minor Magic"], "one copy left");
         std::fs::remove_dir_all(&root).ok();
     }
 

@@ -35,6 +35,15 @@ export interface AbilitySelectedRow {
   label: string;
   pool: string | null;
   category: string | null;
+  /** How many times the held list carries this pick: a repeatable record (PCGen `MULT:YES`) taken twice reads `x2`. */
+  copies: number;
+  /** Why the row's Add (one more copy) is disabled, in the engine's or the pool's words; `null` when it is live. */
+  addBlockedBy: string | null;
+}
+
+/** A held row's name with its copies: `Minor Magic x2`; one copy prints the name alone. */
+export function formatHeldPick(row: AbilitySelectedRow): string {
+  return row.copies > 1 ? `${row.label} x${row.copies}` : row.label;
 }
 
 export interface AbilitySubTabModel {
@@ -85,30 +94,39 @@ export function buildAbilitySubTabModel(input: {
   // The Custom tab's `ability_pool:<subtab>` grants (the engine's `custom` pool): a full pool still takes this many picks.
   const customRoom = pools.get('custom')?.remaining ?? 0;
   const held = new Set(input.selectedIds);
+  const blockedBy = (option: AbilityOptionDto): string | null => {
+    const pool = pools.get(option.pool);
+    return !option.qualified && input.allowUnqualified !== true
+      ? option.unmet.join('; ') || 'The engine marks this option unqualified.'
+      : pool !== undefined && pool.remaining <= 0 && customRoom <= 0 && input.ignoreBudget !== true && !option.replaces
+        ? `No room in the ${option.pool} pool: ${pool.spent} of ${pool.granted} spent, ${pool.remaining} remaining.`
+        : null;
+  };
+  const notRepeatable = (label: string) => `The engine does not mark ${label} repeatable.`;
   const query = input.search.trim().toLowerCase();
   const available = input.options
     .filter((option) => !held.has(option.id))
     .filter((option) => !input.qualifiedOnly || option.qualified)
     .filter((option) => query === '' || option.label.toLowerCase().includes(query))
     .map((option): AbilityAvailableRow => {
-      const pool = pools.get(option.pool);
-      const addBlockedBy = !option.qualified && input.allowUnqualified !== true
-        ? option.unmet.join('; ') || 'The engine marks this option unqualified.'
-        : pool !== undefined && pool.remaining <= 0 && customRoom <= 0 && input.ignoreBudget !== true && !option.replaces
-          ? `No room in the ${option.pool} pool: ${pool.spent} of ${pool.granted} spent, ${pool.remaining} remaining.`
-          : null;
+      const addBlockedBy = blockedBy(option);
       return { id: option.id, label: option.label, pool: option.pool, category: option.category, qualified: option.qualified, unmet: option.unmet, description: option.description ?? null, addBlockedBy, parameter: option.parameter ?? null };
     });
 
-  const selected = input.selectedIds.map((id): AbilitySelectedRow => {
+  // A repeatable pick held twice is one row with its copies (the held list carries its id once per copy).
+  const copies = new Map<string, number>();
+  for (const id of input.selectedIds) copies.set(id, (copies.get(id) ?? 0) + 1);
+  const selected = [...copies].map(([id, count]): AbilitySelectedRow => {
     const option = input.options.find((candidate) => candidate.id === id);
     if (option === undefined && id.includes(TARGET_SEPARATOR)) {
       // A pick naming a parameter (E3.26) is held as `<option id>|<value>`.
       const at = id.indexOf(TARGET_SEPARATOR);
       const base = input.options.find((candidate) => candidate.id === id.slice(0, at));
-      if (base !== undefined) return { id, label: `${base.label} (${id.slice(at + 1)})`, pool: base.pool, category: base.category };
+      if (base !== undefined) return { id, label: `${base.label} (${id.slice(at + 1)})`, pool: base.pool, category: base.category, copies: count, addBlockedBy: notRepeatable(base.label) };
     }
-    return { id, label: option?.label ?? id, pool: option?.pool ?? null, category: option?.category ?? null };
+    const label = option?.label ?? id;
+    const addBlockedBy = option?.repeatable === true ? blockedBy(option) : notRepeatable(label);
+    return { id, label, pool: option?.pool ?? null, category: option?.category ?? null, copies: count, addBlockedBy };
   });
 
   return { pools: [...pools.values()], available, selected };

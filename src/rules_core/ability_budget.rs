@@ -283,7 +283,7 @@ impl AbilityBudget {
 
 impl AbilityBudget {
     /// Whether the record an option names may be taken more than once (PCGen `MULT:YES`).
-    fn repeatable(&self, package: &SheetRulePackage, option_id: &str) -> bool {
+    pub fn repeatable(&self, package: &SheetRulePackage, option_id: &str) -> bool {
         (self.subtab == SubTab::FavoredClass && option_id.starts_with(FAVORED_BONUS_POOL))
             || matches!(self.subtab, SubTab::ClassFeatures | SubTab::Background | SubTab::Misc)
             && option_id.split_once(':').and_then(|(_, record)| package.rule(record)).is_some_and(|rule| rule.repeatable)

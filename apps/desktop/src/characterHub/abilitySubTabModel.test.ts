@@ -198,3 +198,44 @@ console.log('abilitySubTabModel tests passed');
   assertEqual(row(lifted, 'trait:trait_ambitious'), null, 'on: an unqualified option can be added');
   assertEqual(row(lifted, 'trait:trait_axe_to_grind'), null, 'on: a full pool does not block Add');
 }
+
+// A repeatable pick (PCGen `MULT:YES`, the engine's `repeatable`) held twice is one Selected row reading `x2`, with an
+// Add that takes one more copy and a Remove that takes one away; a pick the engine does not mark repeatable has no Add.
+{
+  const twice: AbilityOptionDto = { ...option('rogue_talent:core_rulebook:class_feature:rogue_talent_minor_magic', 'Minor Magic', 'rogue_talent'), repeatable: true };
+  const once = option('rogue_talent:core_rulebook:class_feature:rogue_talent_fast_stealth', 'Fast Stealth', 'rogue_talent');
+  const talentBudget = [
+    { id: 'abilities.budget.class_features.rogue_talent.granted', value: 3 },
+    { id: 'abilities.budget.class_features.rogue_talent.spent', value: 3 },
+    { id: 'abilities.budget.class_features.rogue_talent.remaining', value: 0 },
+  ];
+  const repeated = buildAbilitySubTabModel({ subtab: 'class_features', budget: talentBudget, options: [twice, once], selectedIds: [twice.id, once.id, twice.id], search: '', qualifiedOnly: false });
+  assertEqual(repeated.selected.map((row) => `${row.label}:${row.copies}`).join(), 'Minor Magic:2,Fast Stealth:1', 'one row per held pick, its copies counted');
+  assertEqual(repeated.selected[0].addBlockedBy, 'No room in the rogue_talent pool: 3 of 3 spent, 0 remaining.', 'a full pool blocks the copy Add, naming its rows');
+  assertEqual(repeated.selected[1].addBlockedBy, 'The engine does not mark Fast Stealth repeatable.', 'a pick that is not repeatable has no copy Add');
+  const roomy = buildAbilitySubTabModel({ subtab: 'class_features', budget: [], options: [twice], selectedIds: [twice.id, twice.id], search: '', qualifiedOnly: false });
+  assertEqual(roomy.selected[0].addBlockedBy, null, 'with room, the copy Add is live');
+  const view = createElement(AbilitySubTabView, {
+    title: 'Class Features',
+    model: roomy,
+    search: '',
+    qualifiedOnly: false,
+    focusedId: null,
+    info: () => null,
+    busy: false,
+    error: null,
+    onSearch: () => undefined,
+    onQualifiedOnly: () => undefined,
+    onFocus: () => undefined,
+    onAdd: () => undefined,
+    onRemove: () => undefined,
+  });
+  const repeatedHtml = renderToStaticMarkup(view);
+  assert(repeatedHtml.includes('Minor Magic x2'), `the held row reads x2: ${repeatedHtml}`);
+  assert(repeatedHtml.includes('aria-label="Add another Minor Magic"'), 'the held row carries an Add');
+  assert(repeatedHtml.includes('aria-label="Remove one Minor Magic"'), 'the held row carries a Remove');
+  const onceHtml = renderToStaticMarkup(
+    createElement(AbilitySubTabView, { title: 'Class Features', model: repeated, search: '', qualifiedOnly: false, focusedId: null, info: () => null, busy: false, error: null, onSearch: () => undefined, onQualifiedOnly: () => undefined, onFocus: () => undefined, onAdd: () => undefined, onRemove: () => undefined }),
+  );
+  assert(!onceHtml.includes('Fast Stealth x1') && !onceHtml.includes('aria-label="Add another Fast Stealth"'), 'a single, non-repeatable pick shows no count and no copy Add');
+}

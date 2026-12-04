@@ -29,6 +29,8 @@ export interface AbilityOptionDto {
    * values the corpus lists; no values means the player writes it in. Add sends `<id>|<value>`.
    */
   parameter?: ParameterChoiceDto | null;
+  /** The engine takes this pick more than once (PCGen `MULT:YES`): the Selected row offers one more copy. */
+  repeatable?: boolean;
 }
 
 export interface ParameterChoiceDto {

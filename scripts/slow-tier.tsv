@@ -370,3 +370,4 @@ desktop	unittests src/main.rs [codex_desktop]	sf_creation::tests::choice_census:
 desktop	unittests src/main.rs [codex_desktop]	character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_committed_characters	0.0
 desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_custom_record_and_rest_override_print_their_markdown	38.47
 desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_weapon_line_prints_the_range_improved_critical_doubles	70.69
+desktop	unittests src/main.rs [codex_desktop]	abilities::tests::abilities_class_features_a_repeatable_talent_taken_twice_is_served_repeatable_and_prints_x2	65.632
