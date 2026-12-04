@@ -13,7 +13,7 @@ fn record_row(kind: &str, record: &CustomRecordDto) -> SheetRow {
     SheetRow::new(format!("{kind}: {}", record.name), Vec::<String>::new())
         .with_notes(stats)
         .with_notes(bonuses)
-        .with_notes(record.description.split('\n').map(str::to_owned))
+        .with_markdown(&record.description)
 }
 
 fn signed_i32(value: i32) -> String {

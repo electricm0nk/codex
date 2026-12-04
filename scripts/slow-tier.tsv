@@ -367,3 +367,4 @@ desktop	unittests src/main.rs [codex_desktop]	equipment_catalog::tests::helmet_d
 desktop	unittests src/main.rs [codex_desktop]	equipment_catalog::tests::keys_do_not_collide_across_books_and_crbs_own_duplicates_are_pinned	54.54
 desktop	unittests src/main.rs [codex_desktop]	sf_creation::tests::choice_census::starfinder_choice_census_every_class_theme_race_and_archetype_choice_has_a_verdict_and_each_gap_a_card	48.31
 desktop	unittests src/main.rs [codex_desktop]	character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_committed_characters	0.0
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_custom_record_and_rest_override_print_their_markdown	38.47

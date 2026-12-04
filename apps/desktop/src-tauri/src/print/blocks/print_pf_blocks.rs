@@ -3668,6 +3668,49 @@ fn print_pf_blocks_notes_and_biography_print_their_markdown() {
     assert!(!text.contains("**") && !text.contains("##"), "the Bio page prints no Markdown marks: {text}");
 }
 
+/// A Custom record's description and the GM's rest and recovery text are Markdown too (the Custom
+/// dialog's Markdown boxes): `**QXJZ**` in a Custom feat's description prints bold with no
+/// asterisks, `- a` prints as a list item, and a rest override's `## Short rest` prints without its
+/// `##`. Aldric, the Feats section alone and the Bio section, Letter.
+#[test]
+#[ignore = "slow"]
+fn print_pf_blocks_custom_record_and_rest_override_print_their_markdown() {
+    let root = seeded("custom-rest-markdown", ALDRIC_ID);
+    let feats_only = PrintRequest { paper: Paper::Letter, sections: Some(only(Section::Feats)), ..PrintRequest::default() };
+    let with_record = |description: &str| {
+        let record = crate::character_custom::CustomRecordDto { id: "vow".to_owned(), name: "Vow of Iron".to_owned(), description: description.to_owned(), ..Default::default() };
+        let custom = crate::character_custom::CharacterCustomDto { feats: vec![record], ..load_character_custom_at_root(&root).unwrap_or_default() };
+        save_character_custom_at_root(&root, &custom, AT).expect("the record saves");
+    };
+    const DESCRIPTION: &str = "I keep it **QXJZ** always.\n- a";
+    with_record(&DESCRIPTION.replace("**QXJZ**", "QXJZ"));
+    let plain_bold = bold_characters(&render(&root, &feats_only));
+    with_record(DESCRIPTION);
+    let document = sheet_document_at_root(&root, &feats_only).expect("the document builds");
+    let custom = document.blocks.iter().find(|block| block.id == "custom").expect("the Custom block");
+    let row = custom.rows.iter().find(|row| row.label == "Feat: Vow of Iron").unwrap_or_else(|| panic!("the record's row: {:?}", custom.rows));
+    assert_eq!(row.markdown.iter().map(|line| line.kind).collect::<Vec<_>>(), ["paragraph", "item"], "the description is the row's Markdown: {row:?}");
+    let pdf = render(&root, &feats_only);
+    if let Ok(out) = std::env::var("PRINT_PF_BLOCKS_OUT") {
+        std::fs::create_dir_all(&out).expect("the output dir is creatable");
+        std::fs::write(Path::new(&out).join("custom-markdown.pdf"), &pdf).expect("the PDF writes");
+    }
+    let squeezed = |text: &str| text.split_whitespace().collect::<String>();
+    let text = squeezed(&pdf_text(&pdf));
+    assert!(text.contains("Feat:VowofIronIkeepitQXJZalways.•a"), "the description prints as text, its item as a list item: {text}");
+    assert!(!text.contains("**") && !text.contains("-a"), "no Markdown mark prints: {text}");
+    let added: Vec<char> = bold_characters(&pdf).difference(&plain_bold).copied().collect();
+    assert!(!added.is_empty() && added.iter().all(|letter| "QXJZ".contains(*letter)), "the bold word adds its letters to the bold face, and only they: {added:?}");
+
+    let custom = crate::character_custom::CharacterCustomDto { rest_text: Some("## Short rest\nSleep 8 hours.".to_owned()), ..load_character_custom_at_root(&root).expect("the custom loads") };
+    save_character_custom_at_root(&root, &custom, AT).expect("the override saves");
+    let bio_only = PrintRequest { paper: Paper::Letter, sections: Some(only(Section::Bio)), ..PrintRequest::default() };
+    let text = pdf_text(&render(&root, &bio_only));
+    let rest = &text[text.find("Rest and Recovery").unwrap_or_else(|| panic!("the rest block prints: {text}"))..];
+    assert!(squeezed(rest).contains("ShortrestSleep8hours."), "the override prints: {rest}");
+    assert!(!rest.contains("##"), "the heading prints without its `##`: {rest}");
+}
+
 /// The page-1 looks whose block titles print in the shared title box (SD-41 `decisions.md §34` (1)):
 /// the 11 sections the operator named, in 9 look files (`square-block` holds Hit Points,
 /// Initiative and Encumbrance, and its Conditions box, in the same style).
@@ -3879,8 +3922,9 @@ fn print_pf_blocks_rest_prints_the_wizard_elf_rows_after_the_bio_page_and_the_ov
     save_character_custom_at_root(&root, &custom, AT).expect("the override saves");
     let document = sheet_document_at_root(&root, &printed).expect("the document builds");
     let rest = document.blocks.iter().find(|block| block.id == "restAndRecovery").expect("the rest block");
-    let notes: Vec<&str> = rest.rows.iter().flat_map(|row| row.notes.iter().map(String::as_str)).collect();
-    assert_eq!(notes, house.lines().collect::<Vec<_>>(), "the override replaces the table's text");
+    let words: Vec<String> = rest.rows.iter().flat_map(|row| row.markdown.iter().map(|line| line.spans.iter().map(|span| span.text.as_str()).collect())).collect();
+    assert_eq!(words, house.lines().collect::<Vec<_>>(), "the override replaces the table's text");
+    assert!(rest.rows.iter().all(|row| row.notes.is_empty()), "the override prints as its Markdown only");
     let command = super::rest::rest_text_at_root(&root).expect("the command reads");
     assert_eq!((command.rows.len(), command.override_text.as_deref()), (0, Some(house)), "the command returns the override instead");
     let pdf = render(&root, &printed);
