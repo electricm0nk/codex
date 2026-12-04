@@ -598,6 +598,24 @@ pub fn compare_tokens(
             tally.codex_generated_name_records_exempted.insert(record.record_path.clone());
             continue;
         }
+        // A renamed record's identifier token naming ANOTHER renamed record (its parent, its group)
+        // by that record's neutral name: the corpus row's same-key value with one span replaced by
+        // the neutral name, every other byte equal. Counted with the exemptions above.
+        if record.codex_generated_name
+            && keeps_neutral_name(&token.key)
+            && neutral_name_span(&token.value).is_some_and(|(start, end)| {
+                let (before, after) = (&token.value[..start], &token.value[end..]);
+                closure.iter().any(|field| {
+                    field.split_once(':').is_some_and(|(key, raw)| {
+                        key == token.key && raw.len() > before.len() + after.len() && raw.starts_with(before) && raw.ends_with(after)
+                    })
+                })
+            })
+        {
+            tally.codex_generated_name_tokens_exempted += 1;
+            tally.codex_generated_name_records_exempted.insert(record.record_path.clone());
+            continue;
+        }
         let joined = token.joined();
         if let Some((_, lst_name)) =
             SYNTHESIZED_TOKEN_KEYS.iter().find(|(key, _)| *key == token.key)
@@ -815,6 +833,19 @@ fn parse_transcription(
         weight_lbs,
     }))
 }
+
+/// The byte span of the first neutral name in `value`: a neutral key (`Codex-Named Unit (...)`) or
+/// a record's neutral identifier (`codex_named_unit_` and the letters, digits and underscores after
+/// it). A blacklist term's key is not a record's name (`codex_named_unit_term_`) and is not read.
+fn neutral_name_span(value: &str) -> Option<(usize, usize)> {
+    if let Some(start) = value.find("Codex-Named Unit (") {
+        return value[start..].find(')').map(|close| (start, start + close + 1));
+    }
+    let start = value.find("codex_named_unit_").filter(|start| !value[*start..].starts_with("codex_named_unit_term_"))?;
+    let len = value[start..].bytes().take_while(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || *b == b'_').count();
+    Some((start, start + len))
+}
+
 
 #[cfg(test)]
 mod tests {
@@ -1265,6 +1296,30 @@ mod tests {
              reported, even though the record is §24-renamed"
         );
         assert_eq!(tally.codex_generated_name_tokens_exempted, 1, "only KEY self-referenced");
+    }
+
+    /// A renamed record's type tag that names ANOTHER renamed record (its parent, its group) by that
+    /// record's neutral name is the corpus row's same-key value with one span replaced by the neutral
+    /// name: exempt and counted. A tag whose words around the neutral name differ from the row's is
+    /// still a finding.
+    #[test]
+    fn a_tag_naming_another_renamed_record_by_its_neutral_name_is_exempt_and_counted() {
+        let mut rec = record(&[
+            ("TYPE", "Magus Class Features.Codex-Named Unit (class_feature_x_9)"),
+            ("CATEGORY", "codex_named_unit_class_feature_x_7Domain"),
+            ("DEFINE", "Other codex_named_unit_class_feature_x_7Domain|0"),
+        ]);
+        rec.codex_generated_name = true;
+        rec.identities = ["Codex-Named Unit (class_feature_x_1)".to_string()].into_iter().collect();
+        let rows = ["Thing\tTYPE:Magus Class Features.SomePiName\tCATEGORY:SomePiNameDomain\tDEFINE:Real SomePiNameDomain|0"];
+        let mut tally = SweepTally::default();
+        let findings = compare_tokens(&rec, &closure_of(&rows, &rec.identities), &BTreeSet::new(), &mut tally);
+        assert_eq!(
+            findings,
+            vec![Finding::TokenNotInClosure { record: rec.record_path.clone(), token: "DEFINE:Other codex_named_unit_class_feature_x_7Domain|0".to_string() }],
+            "only the token whose other words drift is reported"
+        );
+        assert_eq!(tally.codex_generated_name_tokens_exempted, 2);
     }
 
     #[test]

@@ -1,0 +1,5 @@
+thread 'pcgen_import::corpus_literal_sweep::tests::a_tag_naming_another_renamed_record_by_its_neutral_name_is_exempt_and_counted' (633845) panicked at crates/codex-ingest/src/pcgen_import/corpus_literal_sweep.rs:1317:9:
+assertion `left == right` failed: only the token whose other words drift is reported
+  left: [TokenNotInClosure { record: "data/corpus/x/equipment/general/thing.json", token: "TYPE:Magus Class Features.Codex-Named Unit (class_feature_x_9)" }, TokenNotInClosure { record: "data/corpus/x/equipment/general/thing.json", token: "CATEGORY:codex_named_unit_class_feature_x_7Domain" }, TokenNotInClosure { record: "data/corpus/x/equipment/general/thing.json", token: "DEFINE:Other codex_named_unit_class_feature_x_7Domain|0" }]
+ right: [TokenNotInClosure { record: "data/corpus/x/equipment/general/thing.json", token: "DEFINE:Other codex_named_unit_class_feature_x_7Domain|0" }]
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 747 filtered out; finished in 0.00s
