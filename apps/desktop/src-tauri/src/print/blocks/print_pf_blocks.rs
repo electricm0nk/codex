@@ -329,7 +329,10 @@ fn print_pf_blocks_show_the_math_prints_every_derivation_and_names_the_rest() {
         let math = document.blocks.iter().find(|block| block.heading == MATH).expect("the math block");
         let printed = document.blocks.iter().filter(|block| block.heading != MATH).flat_map(|block| &block.rows);
         let derived: Vec<_> = printed.filter(|row| row.derivation.is_some()).collect();
-        assert_eq!(math.rows.len(), derived.len(), "{tag}: one math entry per printed value that has one");
+        // Plus one per pooled Abilities sub-tab: its pick count prints on the math sheet only (E2.7).
+        let pooled: std::collections::BTreeSet<&str> =
+            loaded.explanations.iter().filter_map(|row| row.id.strip_prefix("abilities.budget.")?.split('.').next()).collect();
+        assert_eq!(math.rows.len(), derived.len() + pooled.len(), "{tag}: one math entry per printed value that has one, and per pooled sub-tab");
         let missing = derived.iter().filter(|row| row.derivation.as_ref().is_some_and(Vec::is_empty)).count();
         eprintln!("{tag}: {} printed values, {missing} `{NO_DERIVATION}`", derived.len());
         let text = pdf_text(&render(&root, &request(false, true, false)));
@@ -4032,4 +4035,67 @@ fn print_pf_blocks_weapon_line_prints_the_range_improved_critical_doubles() {
     assert!(weapons.rows.iter().any(|row| row.values.contains(&critical)), "the Weapons line prints {critical}: {:?}", weapons.rows);
     let text = pdf_text(&render(&root, &request(false, false, false)));
     assert!(text.contains(&critical), "the printed sheet reads {critical}");
+}
+
+/// A Custom tab grant's note prints on the math sheet row of the number it changed (`decisions.md
+/// §19`): the feat count, an Abilities pool count, spells known, skill points, hit points and an
+/// ability score, each one grant with the same note; the math row of that number prints the note, and
+/// the grant's amount beside it. Aldric (a Fighter) holds five; a 1st-level Sorcerer the spells-known one.
+#[test]
+fn print_pf_blocks_a_grants_note_prints_on_the_math_row_of_the_number_it_changed() {
+    use crate::character_custom::CustomGrantDto;
+    use codex::saved_character::local_store::SavedCharacterStore;
+    const NOTE: &str = "GM granted after the big fight";
+    let grant = |id: &str, target: &str, value: i32| CustomGrantDto { id: id.to_owned(), label: format!("Boon {id}"), target: target.to_owned(), value, reason: NOTE.to_owned() };
+    let with_grants = |root: &Path, grants: Vec<CustomGrantDto>| {
+        let mut custom = load_character_custom_at_root(root).expect("custom loads");
+        custom.grants.extend(grants);
+        save_character_custom_at_root(root, &custom, AT).expect("the grants save");
+    };
+    let fighter = seeded("grant-note-aldric", ALDRIC_ID);
+    with_grants(
+        &fighter,
+        vec![
+            grant("feat", "feat_budget", 1),
+            grant("pool", "ability_pool:traits", 1),
+            grant("skill", "skill_points", 2),
+            grant("hp", "hit_points", 3),
+            grant("str", "ability:strength", 1),
+        ],
+    );
+    let sorcerer = seeded("grant-note-sorcerer", ALDRIC_ID);
+    let mut envelope = SavedCharacterStore::load(&sorcerer).expect("the seed's envelope loads");
+    envelope.character_input.chosen.class_levels = vec![codex::rules_core::character_input::CharacterClassLevel { class_id: "class:sorcerer".to_owned(), level: 1 }];
+    envelope.character_input.chosen.selected_feats.clear();
+    envelope.character_input.chosen.selected_choices.extend(codex::rules_core::class_seeds::canonical_seeds_for("sorcerer", 1).0);
+    SavedCharacterStore::save(&envelope, &sorcerer).expect("the class saves");
+    with_grants(&sorcerer, vec![grant("known", "spells_known:sorcerer:1", 1)]);
+
+    let mut missing: Vec<String> = Vec::new();
+    for (root, target, label, amount) in [
+        (&fighter, "feat count", "Feats · Feat slots", "+1"),
+        (&fighter, "pool count", "Chosen Abilities · Traits picks", "+1"),
+        (&fighter, "skill points", "Class Features · Chassis: Skill Points", "+2"),
+        (&fighter, "hit points", "Hit Points · Max", "+3"),
+        (&fighter, "ability score", "Abilities · Strength", "+1"),
+        (&sorcerer, "spells known", "Spells · Level 1", "+1"),
+    ] {
+        let document = sheet_document_at_root(root, &request(false, true, false)).expect("the document builds");
+        let math = document.blocks.iter().find(|block| block.heading == MATH).expect("the math block");
+        let printed = math.rows.iter().find(|row| row.label == label).and_then(|row| row.notes.iter().find(|note| note.contains(NOTE)));
+        match printed {
+            Some(line) if line.contains(amount) => {}
+            Some(line) => missing.push(format!("{target}: `{label}` prints the note without the amount {amount}: {line}")),
+            None => missing.push(format!("{target}: no math row `{label}` prints the note")),
+        }
+    }
+    assert!(missing.is_empty(), "{} of 6 targets do not print the note: {missing:#?}", missing.len());
+    // On the PDF: the fighter's five rows and the sorcerer's one each print the note.
+    for (root, name, rows) in [(&fighter, "grant-note-fighter-math", 5), (&sorcerer, "grant-note-sorcerer-math", 1)] {
+        let pdf = render(root, &request(false, true, false));
+        keep_pdf(name, &pdf);
+        let text = pdf_text(&pdf);
+        let math = &text[text.rfind(MATH).expect("the math lines print")..];
+        assert!(math.matches(NOTE).count() >= rows, "{name}: the note prints on {rows} math rows at least: {math}");
+    }
 }

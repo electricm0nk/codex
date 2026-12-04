@@ -25,7 +25,7 @@ mod skills;
 mod spells;
 
 pub(crate) use abilities::chosen_abilities_at_root;
-pub use abilities::{chosen_abilities, ChosenAbilities};
+pub use abilities::{chosen_abilities, pick_counts, ChosenAbilities};
 pub use bio_notes::bio_notes;
 pub use core::{abilities, armor_class, attack, character_details, conditional_bonuses, languages, name_campaign, portrait, resistances, saves, speed, square_block};
 pub use extras::{custom, pets};
@@ -75,6 +75,20 @@ impl SheetSources<'_> {
     /// The derivation of a number the row `id` states: that row, or none recorded.
     pub(crate) fn derivation_of(&self, id: &str) -> Vec<Derivation> {
         self.explanation(id).map(derivation).into_iter().collect()
+    }
+
+    /// The Custom tab's grants to `target`, each its amount and note, as steps of the derivation of the
+    /// number it changes: the saved grant as it is, never a sum.
+    pub(crate) fn grant_steps(&self, target: &str) -> Vec<Derivation> {
+        self.custom
+            .grants
+            .iter()
+            .filter(|grant| grant.target == target)
+            .map(|grant| Derivation {
+                source: format!("the Custom tab grant {} {:+}", grant.label, grant.value),
+                detail: if grant.reason.trim().is_empty() { "(no note)".to_owned() } else { grant.reason.trim().to_owned() },
+            })
+            .collect()
     }
 
     /// The override tags on a record of `kind` held by `id`, in the words the sheet's tag prints.

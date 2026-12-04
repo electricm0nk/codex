@@ -179,7 +179,9 @@ fn class_record_rows(sources: &SheetSources) -> Vec<SheetRow> {
             let class = token
                 .and_then(|token| held.iter().find(|(held_token, _)| held_token == token))
                 .map_or("Chassis", |(_, name)| name.as_str());
-            SheetRow::new(format!("{class}: {label}"), [row.value.to_string()]).derived(vec![derivation(row)])
+            // The class's skill points are the part of the total the Custom tab's `skill_points` grants add to.
+            let grants = if row.id == "class_chassis.skill_points" { sources.grant_steps("skill_points") } else { Vec::new() };
+            SheetRow::new(format!("{class}: {label}"), [row.value.to_string()]).derived([vec![derivation(row)], grants].concat())
         })
         .collect()
 }

@@ -118,7 +118,7 @@ pub fn square_block(sources: &SheetSources) -> SheetBlock {
     // area, then the max beside it.
     let mut rows = vec![
         SheetRow::new("Current", [write_in()]),
-        line(sources, "Max", vec![max], "hit_points.max"),
+        SheetRow::new("Max", [max]).derived([sources.derivation_of("hit_points.max"), sources.grant_steps("hit_points")].concat()),
         SheetRow::new("Nonlethal", [write_in()]),
     ];
     rows.extend([
@@ -358,7 +358,7 @@ pub fn abilities(sources: &SheetSources) -> SheetBlock {
     let modifiers = sources.loaded.snapshot.as_ref().map(|s| &s.ability_modifiers);
     let ability = |label: &str, key: &str, score: i16, modifier: Option<i16>| {
         SheetRow::new(label, [score.to_string(), with_sign(modifier)])
-            .derived(sources.derivation_of(&format!("ability_modifier.{key}")))
+            .derived([sources.derivation_of(&format!("ability_modifier.{key}")), sources.grant_steps(&format!("ability:{key}"))].concat())
     };
     SheetBlock::new(
         "Abilities",

@@ -162,8 +162,9 @@ pub fn spells(sources: &SheetSources) -> SheetBlock {
             if per_day.is_some_and(|row| !row.id.contains(".total_")) {
                 line = line.with_notes(["Spells per day: the class table only, bonus spells not included.".to_owned()]);
             }
-            if dc.is_some() || per_day.is_some() {
-                line = line.derived(dc.into_iter().chain(per_day).map(|row| derivation(row)).collect());
+            let grants = sources.grant_steps(&format!("spells_known:{}:{level}", caster.token));
+            if dc.is_some() || per_day.is_some() || !grants.is_empty() {
+                line = line.derived(dc.into_iter().chain(per_day).map(|row| derivation(row)).chain(grants).collect());
             }
             rows.push(line);
         }
