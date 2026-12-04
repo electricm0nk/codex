@@ -51,7 +51,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E1.6 | The local samples check | opus | todo | E1.5 | tests | 1 | — | A | |
 | E1.7 | The baseline difference table | fable | todo | E1.6, E0.9 | tests | 1 | — | A | |
 | E1.MC | Merge check for Epic 1; closes Run A | fable | todo | E1.7, E0.MC | tests | all | — | A | |
-| E2.1 | A redacted identifier keeps a neutral name | fable | todo | E0.10 | engine | 1 | — | B | |
+| E2.1 | A redacted identifier keeps a neutral name | fable | complete | E0.10 | engine | 1 | — | B | `artifacts/epic_2/E2.1_cycle_receipt.md` / `defc4ad53d` |
 | E2.2 | The converter and the readers accept the neutral name | opus | todo | E2.1 | engine | 1 | — | B | |
 | E2.3 | The seven converter sites | opus | todo | E2.2 | engine | 1 | — | B | |
 | E2.4 | The six engine-gate sites | opus | todo | E2.3 | engine | 1 | — | B | |
