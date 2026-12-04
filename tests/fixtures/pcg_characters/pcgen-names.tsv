@@ -1,0 +1,29 @@
+# Our plain names (builds.tsv) -> PCGen's KEY, where PCGen spells it differently. Read by
+# scripts/oracle_harness/make_build_characters.py. kind: CLASS RACE FEAT EQUIPMENT EQUIPMOD, or CHOICE (a feat's
+# or a modifier's chosen thing, e.g. the weapon of Weapon Focus; `bane` is the creature type of a bane weapon).
+kind	ours	pcgen
+EQUIPMENT	heavy wooden shield	Shield (Heavy/Wooden)
+EQUIPMENT	heavy steel shield	Shield (Heavy/Steel)
+EQUIPMENT	light crossbow	Crossbow (Light)
+EQUIPMENT	Spiked gauntlet	Gauntlet (Spiked)
+EQUIPMENT	Silk rope (50 ft.)	Rope (Silk/50 ft)
+EQUIPMENT	composite longbow	Longbow (Composite)
+EQUIPMENT	short sword	Sword (Short)
+EQUIPMENT	Belt pouch	Pouch (Belt)
+EQUIPMENT	Boots of friendly terrain	Boots of Friendly Terrain (Forest)
+EQUIPMENT	Belt of physical might +2	Belt of Physical Might (STR/CON) +2
+EQUIPMENT	Belt of physical might +4	Belt of Physical Might (STR/CON) +4
+EQUIPMENT	+3 celestial armor	Celestial Armor
+CHOICE	Bastard sword	Sword (Bastard)
+CHOICE	Composite longbow	Longbow
+CHOICE	Dwarven waraxe	Waraxe (Dwarven)
+CHOICE	Ray	Spells (Ray)
+CHOICE	bane	Undead
+EQUIPMENT	heavy mace	Mace (Heavy)
+EQUIPMENT	Black powder	Black Powder (Dose)
+EQUIPMENT	bastard sword	Sword (Bastard)
+EQUIPMENT	Drow poison	Poison (Drow Poison)
+EQUIPMENT	dwarven waraxe	Waraxe (Dwarven)
+EQUIPMENT	Trail rations	Rations (Trail/Per Day)
+EQUIPMENT	Firearm bullet	Bullet (Firearm)
+EQUIPMENT	Ink	Ink (1 oz Vial)
