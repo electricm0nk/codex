@@ -776,7 +776,7 @@ pub(super) const UNCHAINED_SUPERSTITION_RAGE_POWER_SELECTION: &str = "superstiti
 /// Chosen feats pass through VERBATIM including duplicates, because
 /// repeatable `STACK:YES MULT:YES` feats are counted by occurrence -- a
 /// whole-list dedup here would silently halve a real bonus.
-pub(super) fn effective_character_feats(input: &CharacterInput) -> Vec<String> {
+pub(crate) fn effective_character_feats(input: &CharacterInput) -> Vec<String> {
     crate::rules_core::feat_effects::effective_feats(
         &input.chosen.selected_feats,
         &class_granted_feats(input),

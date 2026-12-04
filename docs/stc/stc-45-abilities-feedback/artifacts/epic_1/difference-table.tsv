@@ -311,7 +311,6 @@ alchemist	weapon.cold_dagger_iron_thrown.range	10	absent	thrown-weapon-line	shee
 alchemist	weapon.crossbow_light.attack.0	4	5	tiefling-aasimar-ability-modifiers	sheet
 alchemist	weapon.crossbow_light.basedamage	1d8	absent	weapon-line-parts-no-engine-row	sheet
 alchemist	weapon.crossbow_light.category	Simple-Ranged	absent	weapon-line-parts-no-engine-row	sheet
-alchemist	weapon.crossbow_light.crit	19-20	absent	critical-range-no-engine-row	sheet
 alchemist	weapon.crossbow_light.mult	2	absent	weapon-line-parts-no-engine-row	sheet
 alchemist	weapon.crossbow_light.range	80	absent	weapon-range-no-engine-row	sheet
 antipaladin	ability.auraofcowardice	held	absent	special-ability-row-not-read	sheet
@@ -450,7 +449,6 @@ antipaladin	weapon.cold_greatsword_iron.range	0	absent	weapon-row-names-the-base
 antipaladin	weapon.gauntlet_spiked.attack.1	4	absent	iterative-attack-row-not-read	sheet
 antipaladin	weapon.gauntlet_spiked.basedamage	1d4	absent	weapon-line-parts-no-engine-row	sheet
 antipaladin	weapon.gauntlet_spiked.category	Simple-Melee	absent	weapon-line-parts-no-engine-row	sheet
-antipaladin	weapon.gauntlet_spiked.crit	20	absent	critical-range-no-engine-row	sheet
 antipaladin	weapon.gauntlet_spiked.mult	2	absent	weapon-line-parts-no-engine-row	sheet
 antipaladin	weapon.gauntlet_spiked.range	0	absent	weapon-range-no-engine-row	sheet
 arcanist	ability.arcanereservoir	held	absent	special-ability-no-engine-row	sheet
@@ -722,7 +720,6 @@ barbarian	weapon.adamantine_greataxe.range	0	absent	weapon-row-names-the-base-we
 barbarian	weapon.gauntlet_spiked.attack.1	8	absent	iterative-attack-row-not-read	sheet
 barbarian	weapon.gauntlet_spiked.basedamage	1d4	absent	weapon-line-parts-no-engine-row	sheet
 barbarian	weapon.gauntlet_spiked.category	Simple-Melee	absent	weapon-line-parts-no-engine-row	sheet
-barbarian	weapon.gauntlet_spiked.crit	20	absent	critical-range-no-engine-row	sheet
 barbarian	weapon.gauntlet_spiked.mult	2	absent	weapon-line-parts-no-engine-row	sheet
 barbarian	weapon.gauntlet_spiked.range	0	absent	weapon-range-no-engine-row	sheet
 bard	ability.adaptability	held	absent	special-ability-no-engine-row	sheet
@@ -1026,7 +1023,6 @@ bloodrager	weapon.buckler_darkwood.mult	2	absent	shield-as-a-weapon-line	sheet
 bloodrager	weapon.buckler_darkwood.range	0	absent	shield-as-a-weapon-line	sheet
 bloodrager	weapon.gauntlet_spiked.basedamage	1d4	absent	weapon-line-parts-no-engine-row	sheet
 bloodrager	weapon.gauntlet_spiked.category	Simple-Melee	absent	weapon-line-parts-no-engine-row	sheet
-bloodrager	weapon.gauntlet_spiked.crit	20	absent	critical-range-no-engine-row	sheet
 bloodrager	weapon.gauntlet_spiked.mult	2	absent	weapon-line-parts-no-engine-row	sheet
 bloodrager	weapon.gauntlet_spiked.range	0	absent	weapon-range-no-engine-row	sheet
 bloodrager	weapon.greatsword.basedamage	2d6	absent	weapon-line-parts-no-engine-row	sheet
@@ -1428,7 +1424,6 @@ cleric	sr	0	absent	level-and-spell-resistance-no-engine-row	sheet
 cleric	vision	Darkvision (60 ft.)	absent	vision-row-not-read	sheet
 cleric	weapon.heavy_mace.basedamage	1d8	absent	weapon-line-parts-no-engine-row	sheet
 cleric	weapon.heavy_mace.category	Simple-Melee	absent	weapon-line-parts-no-engine-row	sheet
-cleric	weapon.heavy_mace.crit	20	absent	critical-range-no-engine-row	sheet
 cleric	weapon.heavy_mace.mult	2	absent	weapon-line-parts-no-engine-row	sheet
 cleric	weapon.heavy_mace.range	0	absent	weapon-range-no-engine-row	sheet
 cleric	weapon.heavy_shield_steel.attack.0	1	absent	shield-as-a-weapon-line	sheet
@@ -1589,7 +1584,6 @@ cryptic	weapon.cold_dagger_iron_thrown.range	10	absent	thrown-weapon-line	sheet
 cryptic	weapon.crossbow_light.attack.0	7	6	weapon-attack-total	sheet
 cryptic	weapon.crossbow_light.basedamage	1d8	absent	weapon-line-parts-no-engine-row	sheet
 cryptic	weapon.crossbow_light.category	Simple-Ranged	absent	weapon-line-parts-no-engine-row	sheet
-cryptic	weapon.crossbow_light.crit	17-20	absent	critical-range-no-engine-row	sheet
 cryptic	weapon.crossbow_light.mult	2	absent	weapon-line-parts-no-engine-row	sheet
 cryptic	weapon.crossbow_light.range	80	absent	weapon-range-no-engine-row	sheet
 dread	ability.auraoffear	held	absent	special-ability-row-not-read	sheet
@@ -2237,7 +2231,6 @@ fighter	weapon.gauntlet_spiked.attack.1	15	absent	iterative-attack-row-not-read	
 fighter	weapon.gauntlet_spiked.attack.2	10	absent	iterative-attack-row-not-read	sheet
 fighter	weapon.gauntlet_spiked.basedamage	1d4	absent	weapon-line-parts-no-engine-row	sheet
 fighter	weapon.gauntlet_spiked.category	Simple-Melee	absent	weapon-line-parts-no-engine-row	sheet
-fighter	weapon.gauntlet_spiked.crit	20	absent	critical-range-no-engine-row	sheet
 fighter	weapon.gauntlet_spiked.mult	2	absent	weapon-line-parts-no-engine-row	sheet
 fighter	weapon.gauntlet_spiked.range	0	absent	weapon-range-no-engine-row	sheet
 fighter	weapon.glaive_keen.attack.0	25	absent	weapon-row-names-the-base-weapon	sheet
@@ -2397,7 +2390,6 @@ gunslinger	weapon.pistol#2.range	20	absent	second-copy-of-a-weapon	sheet
 gunslinger	weapon.pistol.attack.0	4	9	firearm-attack	sheet
 gunslinger	weapon.pistol.basedamage	1d8	absent	weapon-line-parts-no-engine-row	sheet
 gunslinger	weapon.pistol.category	Exotic-Ranged	absent	weapon-line-parts-no-engine-row	sheet
-gunslinger	weapon.pistol.crit	20	absent	critical-range-no-engine-row	sheet
 gunslinger	weapon.pistol.mult	4	absent	weapon-line-parts-no-engine-row	sheet
 gunslinger	weapon.pistol.range	20	absent	weapon-range-no-engine-row	sheet
 hunter	ability.animalcompanion	held	absent	special-ability-row-not-read	sheet
@@ -3501,7 +3493,6 @@ medium	weapon.gauntlet_spiked.attack.1	11	absent	iterative-attack-row-not-read	s
 medium	weapon.gauntlet_spiked.attack.2	6	absent	iterative-attack-row-not-read	sheet
 medium	weapon.gauntlet_spiked.basedamage	1d4	absent	weapon-line-parts-no-engine-row	sheet
 medium	weapon.gauntlet_spiked.category	Simple-Melee	absent	weapon-line-parts-no-engine-row	sheet
-medium	weapon.gauntlet_spiked.crit	20	absent	critical-range-no-engine-row	sheet
 medium	weapon.gauntlet_spiked.mult	2	absent	weapon-line-parts-no-engine-row	sheet
 medium	weapon.gauntlet_spiked.range	0	absent	weapon-range-no-engine-row	sheet
 medium	weapon.greatsword.attack.1	11	absent	iterative-attack-row-not-read	sheet
@@ -3972,7 +3963,6 @@ ninja	weapon.shuriken.range	10	absent	weapon-range-no-engine-row	sheet
 ninja	weapon.wakizashi.attack.1	8	absent	iterative-attack-no-engine-row	sheet
 ninja	weapon.wakizashi.basedamage	1d6	absent	weapon-line-parts-no-engine-row	sheet
 ninja	weapon.wakizashi.category	Exotic-Melee	absent	weapon-line-parts-no-engine-row	sheet
-ninja	weapon.wakizashi.crit	18-20	absent	critical-range-no-engine-row	sheet
 ninja	weapon.wakizashi.mult	2	absent	weapon-line-parts-no-engine-row	sheet
 ninja	weapon.wakizashi.range	0	absent	weapon-range-no-engine-row	sheet
 occultist	ability.bonusfeat	held	absent	special-ability-no-engine-row	sheet
@@ -4615,7 +4605,6 @@ pf_Cleric	sr	0	absent	level-and-spell-resistance-no-engine-row	sheet
 pf_Cleric	weapon.crossbow_light.attack.0	0	2	carried-weapon-attack-as-if-wielded	sheet
 pf_Cleric	weapon.crossbow_light.basedamage	1d8	absent	weapon-line-parts-no-engine-row	sheet
 pf_Cleric	weapon.crossbow_light.category	Simple-Ranged	absent	weapon-line-parts-no-engine-row	sheet
-pf_Cleric	weapon.crossbow_light.crit	19-20	absent	critical-range-no-engine-row	sheet
 pf_Cleric	weapon.crossbow_light.mult	2	absent	weapon-line-parts-no-engine-row	sheet
 pf_Cleric	weapon.crossbow_light.range	80	absent	weapon-range-no-engine-row	sheet
 pf_Cleric	weapon.light_shield_steel.attack.0	-2	absent	shield-as-a-weapon-line	sheet
@@ -4784,7 +4773,6 @@ pf_Paladin	sr	0	absent	level-and-spell-resistance-no-engine-row	sheet
 pf_Paladin	weapon.1_flask_oil_pint.attack.1	2	absent	iterative-attack-row-not-read	sheet
 pf_Paladin	weapon.1_flask_oil_pint.basedamage	1d6	absent	weapon-line-parts-no-engine-row	sheet
 pf_Paladin	weapon.1_flask_oil_pint.category	Non-Standard-Ranged	absent	weapon-line-parts-no-engine-row	sheet
-pf_Paladin	weapon.1_flask_oil_pint.crit	20	absent	critical-range-no-engine-row	sheet
 pf_Paladin	weapon.1_flask_oil_pint.damage	1d6-4	1d6	weapon-damage-ability	sheet
 pf_Paladin	weapon.1_flask_oil_pint.mult	2	absent	weapon-line-parts-no-engine-row	sheet
 pf_Paladin	weapon.1_flask_oil_pint.range	10	absent	weapon-range-no-engine-row	sheet
@@ -4820,13 +4808,11 @@ pf_Paladin	weapon.dagger_thrown.range	10	absent	thrown-weapon-line	sheet
 pf_Paladin	weapon.flail_heavy.attack.1	7	absent	iterative-attack-row-not-read	sheet
 pf_Paladin	weapon.flail_heavy.basedamage	1d10	absent	weapon-line-parts-no-engine-row	sheet
 pf_Paladin	weapon.flail_heavy.category	Martial-Melee	absent	weapon-line-parts-no-engine-row	sheet
-pf_Paladin	weapon.flail_heavy.crit	19-20	absent	critical-range-no-engine-row	sheet
 pf_Paladin	weapon.flail_heavy.mult	2	absent	weapon-line-parts-no-engine-row	sheet
 pf_Paladin	weapon.flail_heavy.range	0	absent	weapon-range-no-engine-row	sheet
 pf_Paladin	weapon.gauntlet_spiked.attack.1	5	absent	iterative-attack-row-not-read	sheet
 pf_Paladin	weapon.gauntlet_spiked.basedamage	1d4	absent	weapon-line-parts-no-engine-row	sheet
 pf_Paladin	weapon.gauntlet_spiked.category	Simple-Melee	absent	weapon-line-parts-no-engine-row	sheet
-pf_Paladin	weapon.gauntlet_spiked.crit	20	absent	critical-range-no-engine-row	sheet
 pf_Paladin	weapon.gauntlet_spiked.mult	2	absent	weapon-line-parts-no-engine-row	sheet
 pf_Paladin	weapon.gauntlet_spiked.range	0	absent	weapon-range-no-engine-row	sheet
 pf_Paladin	weapon.holy_water.attack.0	7	absent	weapon-with-no-codex-row	sheet
@@ -4869,7 +4855,6 @@ pf_Paladin	weapon.stake_wood#2.range	0	absent	second-copy-of-a-weapon	sheet
 pf_Paladin	weapon.stake_wood.attack.1	5	absent	iterative-attack-row-not-read	sheet
 pf_Paladin	weapon.stake_wood.basedamage	1d4	absent	weapon-line-parts-no-engine-row	sheet
 pf_Paladin	weapon.stake_wood.category	Simple-Both (Melee)	absent	weapon-line-parts-no-engine-row	sheet
-pf_Paladin	weapon.stake_wood.crit	20	absent	critical-range-no-engine-row	sheet
 pf_Paladin	weapon.stake_wood.mult	2	absent	weapon-line-parts-no-engine-row	sheet
 pf_Paladin	weapon.stake_wood.range	0	absent	weapon-range-no-engine-row	sheet
 pf_Rogue	ability.brigand	held	absent	special-ability-no-engine-row	sheet
@@ -5044,7 +5029,6 @@ pf_Rogue	sr	0	absent	level-and-spell-resistance-no-engine-row	sheet
 pf_Rogue	weapon.1_flask_oil_pint.attack.1	9	absent	iterative-attack-row-not-read	sheet
 pf_Rogue	weapon.1_flask_oil_pint.basedamage	1d6	absent	weapon-line-parts-no-engine-row	sheet
 pf_Rogue	weapon.1_flask_oil_pint.category	Non-Standard-Ranged	absent	weapon-line-parts-no-engine-row	sheet
-pf_Rogue	weapon.1_flask_oil_pint.crit	20	absent	critical-range-no-engine-row	sheet
 pf_Rogue	weapon.1_flask_oil_pint.damage	1d6-1	1d6	weapon-damage-ability	sheet
 pf_Rogue	weapon.1_flask_oil_pint.mult	2	absent	weapon-line-parts-no-engine-row	sheet
 pf_Rogue	weapon.1_flask_oil_pint.range	10	absent	weapon-range-no-engine-row	sheet
@@ -6057,7 +6041,6 @@ ranger	weapon.cold_iron_longsword.mult	2	absent	weapon-row-names-the-base-weapon
 ranger	weapon.cold_iron_longsword.range	0	absent	weapon-row-names-the-base-weapon	sheet
 ranger	weapon.composite_longbow.basedamage	1d8	absent	weapon-line-parts-no-engine-row	sheet
 ranger	weapon.composite_longbow.category	Martial-Ranged	absent	weapon-line-parts-no-engine-row	sheet
-ranger	weapon.composite_longbow.crit	20	absent	critical-range-no-engine-row	sheet
 ranger	weapon.composite_longbow.mult	3	absent	weapon-line-parts-no-engine-row	sheet
 ranger	weapon.composite_longbow.range	110	absent	weapon-range-no-engine-row	sheet
 rogue	ability.darkvision	held	absent	special-ability-row-not-read	sheet
@@ -6644,7 +6627,6 @@ shifter	weapon.cold_iron_kukri.mult	2	absent	weapon-row-names-the-base-weapon	sh
 shifter	weapon.cold_iron_kukri.range	0	absent	weapon-row-names-the-base-weapon	sheet
 shifter	weapon.gauntlet_spiked.basedamage	1d4	absent	weapon-line-parts-no-engine-row	sheet
 shifter	weapon.gauntlet_spiked.category	Simple-Melee	absent	weapon-line-parts-no-engine-row	sheet
-shifter	weapon.gauntlet_spiked.crit	20	absent	critical-range-no-engine-row	sheet
 shifter	weapon.gauntlet_spiked.mult	2	absent	weapon-line-parts-no-engine-row	sheet
 shifter	weapon.gauntlet_spiked.range	0	absent	weapon-range-no-engine-row	sheet
 skald	ability.bardicknowledge	held	absent	special-ability-no-engine-row	sheet
@@ -6806,7 +6788,6 @@ skald	weapon.cold_greataxe_iron.range	0	absent	weapon-row-names-the-base-weapon	
 skald	weapon.gauntlet_spiked.attack.1	7	absent	iterative-attack-row-not-read	sheet
 skald	weapon.gauntlet_spiked.basedamage	1d4	absent	weapon-line-parts-no-engine-row	sheet
 skald	weapon.gauntlet_spiked.category	Simple-Melee	absent	weapon-line-parts-no-engine-row	sheet
-skald	weapon.gauntlet_spiked.crit	20	absent	critical-range-no-engine-row	sheet
 skald	weapon.gauntlet_spiked.mult	2	absent	weapon-line-parts-no-engine-row	sheet
 skald	weapon.gauntlet_spiked.range	0	absent	weapon-range-no-engine-row	sheet
 slayer	ability.improvedquarry	held	absent	special-ability-no-engine-row	sheet
@@ -6945,7 +6926,6 @@ slayer	weapon.gauntlet_spiked.attack.2	14	absent	iterative-attack-row-not-read	s
 slayer	weapon.gauntlet_spiked.attack.3	9	absent	iterative-attack-row-not-read	sheet
 slayer	weapon.gauntlet_spiked.basedamage	1d4	absent	weapon-line-parts-no-engine-row	sheet
 slayer	weapon.gauntlet_spiked.category	Simple-Melee	absent	weapon-line-parts-no-engine-row	sheet
-slayer	weapon.gauntlet_spiked.crit	20	absent	critical-range-no-engine-row	sheet
 slayer	weapon.gauntlet_spiked.mult	2	absent	weapon-line-parts-no-engine-row	sheet
 slayer	weapon.gauntlet_spiked.range	0	absent	weapon-range-no-engine-row	sheet
 sorcerer	ability.abilityboost	held	absent	special-ability-no-engine-row	sheet
@@ -7093,7 +7073,6 @@ sorcerer	vision	Darkvision (60 ft.)	absent	vision-row-not-read	sheet
 sorcerer	weapon.gauntlet_spiked.attack.0	9	7	dragon-disciple-ability-boost	sheet
 sorcerer	weapon.gauntlet_spiked.basedamage	1d4	absent	weapon-line-parts-no-engine-row	sheet
 sorcerer	weapon.gauntlet_spiked.category	Simple-Melee	absent	weapon-line-parts-no-engine-row	sheet
-sorcerer	weapon.gauntlet_spiked.crit	20	absent	critical-range-no-engine-row	sheet
 sorcerer	weapon.gauntlet_spiked.damage	1d4+4	1d4+2	dragon-disciple-ability-boost	sheet
 sorcerer	weapon.gauntlet_spiked.mult	2	absent	weapon-line-parts-no-engine-row	sheet
 sorcerer	weapon.gauntlet_spiked.range	0	absent	weapon-range-no-engine-row	sheet
@@ -7863,7 +7842,6 @@ tactician	weapon.cold_dagger_iron_thrown.mult	2	absent	thrown-weapon-line	sheet
 tactician	weapon.cold_dagger_iron_thrown.range	10	absent	thrown-weapon-line	sheet
 tactician	weapon.crossbow_light.basedamage	1d8	absent	weapon-line-parts-no-engine-row	sheet
 tactician	weapon.crossbow_light.category	Simple-Ranged	absent	weapon-line-parts-no-engine-row	sheet
-tactician	weapon.crossbow_light.crit	19-20	absent	critical-range-no-engine-row	sheet
 tactician	weapon.crossbow_light.mult	2	absent	weapon-line-parts-no-engine-row	sheet
 tactician	weapon.crossbow_light.range	80	absent	weapon-range-no-engine-row	sheet
 unchained_barbarian	ability.dangersense	held	absent	special-ability-no-engine-row	sheet
@@ -7992,7 +7970,6 @@ unchained_barbarian	weapon.buckler_darkwood.mult	2	absent	shield-as-a-weapon-lin
 unchained_barbarian	weapon.buckler_darkwood.range	0	absent	shield-as-a-weapon-line	sheet
 unchained_barbarian	weapon.gauntlet_spiked.basedamage	1d4	absent	weapon-line-parts-no-engine-row	sheet
 unchained_barbarian	weapon.gauntlet_spiked.category	Simple-Melee	absent	weapon-line-parts-no-engine-row	sheet
-unchained_barbarian	weapon.gauntlet_spiked.crit	20	absent	critical-range-no-engine-row	sheet
 unchained_barbarian	weapon.gauntlet_spiked.mult	2	absent	weapon-line-parts-no-engine-row	sheet
 unchained_barbarian	weapon.gauntlet_spiked.range	0	absent	weapon-range-no-engine-row	sheet
 unchained_barbarian	weapon.greataxe.basedamage	1d12	absent	weapon-line-parts-no-engine-row	sheet
@@ -8279,7 +8256,6 @@ unchained_rogue	weapon.cold_iron_short_sword.range	0	absent	weapon-row-names-the
 unchained_rogue	weapon.short_sword.attack.0	4	8	two-weapon-penalty-not-in-the-weapon-row	sheet
 unchained_rogue	weapon.short_sword.basedamage	1d6	absent	weapon-line-parts-no-engine-row	sheet
 unchained_rogue	weapon.short_sword.category	Martial-Melee	absent	weapon-line-parts-no-engine-row	sheet
-unchained_rogue	weapon.short_sword.crit	19-20	absent	critical-range-no-engine-row	sheet
 unchained_rogue	weapon.short_sword.mult	2	absent	weapon-line-parts-no-engine-row	sheet
 unchained_rogue	weapon.short_sword.range	0	absent	weapon-range-no-engine-row	sheet
 unchained_summoner	ability.bondsenses	held	absent	special-ability-row-not-read	sheet
@@ -8453,7 +8429,6 @@ unchained_summoner	weapon.cold_dagger_iron_thrown.mult	2	absent	thrown-weapon-li
 unchained_summoner	weapon.cold_dagger_iron_thrown.range	10	absent	thrown-weapon-line	sheet
 unchained_summoner	weapon.crossbow_light.basedamage	1d8	absent	weapon-line-parts-no-engine-row	sheet
 unchained_summoner	weapon.crossbow_light.category	Simple-Ranged	absent	weapon-line-parts-no-engine-row	sheet
-unchained_summoner	weapon.crossbow_light.crit	19-20	absent	critical-range-no-engine-row	sheet
 unchained_summoner	weapon.crossbow_light.mult	2	absent	weapon-line-parts-no-engine-row	sheet
 unchained_summoner	weapon.crossbow_light.range	80	absent	weapon-range-no-engine-row	sheet
 vigilante	ability.bonusfeat	held	absent	special-ability-no-engine-row	sheet
@@ -9640,6 +9615,7 @@ cryptic	gear.falling_feather_of_ring@equipped.weight	0	absent	gear-weight-not-re
 cryptic	gear.gloves_of_reconnaissance@equipped.weight	0	absent	gear-weight-not-read	import
 cryptic	gear.of_surgery_vest@equipped.weight	4	absent	gear-weight-not-read	import
 cryptic	spell.featherfall	held	absent	item-spell-not-imported	import
+cryptic	weapon.crossbow_light.crit	17-20	19-20	class-granted-bonus-feats	sheet
 dread	feat.	held	absent	pcgen-feat-line-with-no-name	import
 dread	feat.armorproficiencylight	held	absent	class-granted-proficiency-feats	import
 dread	feat.martialweaponproficiency	held	absent	class-granted-proficiency-feats	import

@@ -3110,16 +3110,30 @@ pub(super) fn ground_per_weapon_combat_totals(
             ),
         });
 
-        // Threat range: doubled width when Improved Critical names the weapon.
+        // Threat range: doubled width when Improved Critical (or its benefit from Swashbuckler
+        // Weapon Training) reaches the weapon or the copy is keen, once (they do not stack).
         let base_width = weapon.critical_threat_range_width;
-        let improved = improved_critical_targets.iter().any(|name| names_this_weapon(name));
-        let effective_width = if improved { base_width * 2 } else { base_width };
+        let doubled_by = if improved_critical_targets.iter().any(|name| names_this_weapon(name)) {
+            Some("Improved Critical names this weapon")
+        } else if crate::rules_core::damage_total::table_weapon_has_swashbuckler_improved_critical(
+            input,
+            &selection.item_id,
+            weapon.key,
+            &selection.applied_modifiers,
+        ) {
+            Some("Swashbuckler Weapon Training gives the benefit of Improved Critical with this weapon")
+        } else if selection.applied_modifiers.iter().any(|modifier| modifier == crate::rules_core::damage_total::KEEN_MODIFIER) {
+            Some("This weapon is keen")
+        } else {
+            None
+        };
+        let effective_width = if doubled_by.is_some() { base_width * 2 } else { base_width };
         let threat_low = 21_u8.saturating_sub(effective_width);
-        let improved_detail = if improved {
+        let improved_detail = if let Some(source) = doubled_by {
             format!(
-                "Improved Critical names this weapon, doubling the threat range width from \
-                 {base_width} to {effective_width} (a doubled range widens the low end; the high \
-                 end is always 20)."
+                "{source}, doubling the threat range width from {base_width} to {effective_width} \
+                 (a doubled range widens the low end; the high end is always 20; Improved Critical \
+                 and keen do not stack)."
             )
         } else {
             "Improved Critical does not name this weapon, so its threat range is the weapon's \

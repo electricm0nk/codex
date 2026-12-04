@@ -63,7 +63,6 @@ pcgen-omits-a-worn-item-skill-bonus	E4.13n	oracle-departs: PCGen's Starfinder to
 pcgen-lists-a-both-hands-item-twice	E4.13n	oracle-departs: PCGen lists an item held in Both Hands once per hand (quantity 2); the .pcg holds 1 piece, as Codex does	ruling
 trait-number-held-by-no-record	E4.13n	a campaign trait's +2 initiative is PCGen's data and no Codex record holds it (SD-42 decisions.md §22: PCGen's numbers never enter live code); the import keeps the trait as a custom feat	ruling
 weapon-damage-ability	E3.4	a weapon's damage ability term differs: an off-hand weapon's half Strength, a thrown or splash weapon's Strength, a shuriken's	sheet
-critical-range-no-engine-row	E3.5	a weapon the character carries has no combat.weapon_threat_range_low row, so its critical range reads absent	sheet
 weapon-range-no-engine-row	E3.6	a matched weapon's range increment is no engine row	sheet
 thrown-weapon-line	E3.6	PCGen prints a second line for a weapon thrown (its own attack, damage and range); Codex has one row per weapon	sheet
 firearm-attack	E3.6	the gunslinger's pistol attack is 4 in PCGen and 9 in Codex (firearm attack terms)	sheet

@@ -887,8 +887,13 @@ fn print_pf_blocks_weapons_print_as_one_table() {
         let weapons = document.blocks.iter().find(|block| block.id == "weapons").expect("the Weapons block");
         assert_eq!(weapons.look.name(), "weapons", "{tag}: the Weapons print in their own look");
         assert!(!loaded.weapon_damage.is_empty(), "{tag}: the seed holds a weapon in hand");
-        // The four rows behind a weapon's line: attack, damage total (SD-40 E2.14), damage bonus, threat.
-        let per_weapon: Vec<_> = loaded.explanations.iter().filter(|row| row.id.starts_with("combat.weapon_")).collect();
+        // The four rows behind a weapon's line: attack, damage total (SD-40 E2.14), damage bonus, threat
+        // (beside them the full attack's rows, one per attack, which the attack cell prints).
+        let per_weapon: Vec<_> = loaded
+            .explanations
+            .iter()
+            .filter(|row| row.id.starts_with("combat.weapon_") && !row.id.starts_with("combat.weapon_iterative_attack."))
+            .collect();
         assert_eq!(per_weapon.len(), 4 * loaded.weapon_damage.len(), "{tag}: four engine rows per weapon in hand");
         for weapon in &loaded.weapon_damage {
             // The engine keys a weapon's rows by its record's name, letters and digits only.
@@ -3989,4 +3994,42 @@ fn print_pf_blocks_chosen_abilities_per_subtab_print_under_each_heading() {
     let document = sheet_document_at_root(&seed, &printed).expect("the document builds");
     let block = document.blocks.iter().find(|block| block.id == "chosenAbilities").expect("the block prints for every character");
     assert_eq!(block.rows.iter().map(|row| row.label.as_str()).collect::<Vec<_>>(), ["No ability is chosen on the Abilities tab."]);
+}
+
+/// The critical range Improved Critical widens is the one the weapon line prints and the weapons tab
+/// reads (`WeaponDamageDto.criticalThreatRange`): Aldric's weapon, its feat chosen, reads its
+/// doubled range on the load and on the printed Weapons line, the multiplier unchanged.
+#[test]
+#[ignore = "slow"]
+fn print_pf_blocks_weapon_line_prints_the_range_improved_critical_doubles() {
+    use codex::rules_core::character_input::SelectedChoice;
+    use codex::saved_character::local_store::SavedCharacterStore;
+
+    let root = seeded("critical-improved", ALDRIC_ID);
+    let before = load_saved_character_at_root(&root).expect("the seed loads");
+    let weapon = before.weapon_damage.iter().find(|weapon| !weapon.unarmed && weapon.critical_threat_range.is_some()).expect("the seed holds a weapon");
+    let [low, high] = weapon.critical_threat_range.expect("a threat range");
+    let key = weapon.weapon_record_key.clone().expect("the weapon resolves");
+    let name = key.strip_prefix("item:").unwrap_or(&key).trim_end_matches(" (Base)").to_owned();
+
+    let mut envelope = SavedCharacterStore::load(&root).expect("the seed's envelope loads");
+    envelope.character_input.chosen.selected_feats.push("Improved Critical".to_owned());
+    envelope.character_input.chosen.selected_choices.push(SelectedChoice {
+        choice_set_id: "choice:improved_critical_target".to_owned(),
+        selection_id: format!("weapon:{name}"),
+    });
+    SavedCharacterStore::save(&envelope, &root).expect("the character saves");
+
+    let after = load_saved_character_at_root(&root).expect("the character loads");
+    let widened = after.weapon_damage.iter().find(|held| held.weapon_item_id == weapon.weapon_item_id).expect("the same weapon");
+    let doubled = 21 - 2 * (21 - low);
+    assert_eq!(widened.critical_threat_range, Some([doubled, high]), "{name}: Improved Critical doubles {low}-{high}");
+    assert_eq!(widened.critical_multiplier, weapon.critical_multiplier, "the multiplier is unchanged");
+
+    let critical = format!("{doubled}-{high}/x{}", widened.critical_multiplier.expect("a multiplier"));
+    let document = sheet_document_at_root(&root, &request(false, false, false)).expect("the document builds");
+    let weapons = document.blocks.iter().find(|block| block.id == "weapons").expect("the Weapons block");
+    assert!(weapons.rows.iter().any(|row| row.values.contains(&critical)), "the Weapons line prints {critical}: {:?}", weapons.rows);
+    let text = pdf_text(&render(&root, &request(false, false, false)));
+    assert!(text.contains(&critical), "the printed sheet reads {critical}");
 }

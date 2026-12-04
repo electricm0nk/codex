@@ -25,7 +25,7 @@
 use std::collections::BTreeMap;
 
 use crate::rules_core::character_input::{ActiveState, CharacterInput, EquipmentSelection};
-use crate::rules_core::damage_total::{resolve_base_damage_dice, weapon_feat_damage_row_id};
+use crate::rules_core::damage_total::{resolve_base_damage_dice, resolve_critical_multiplier, weapon_critical_threat_range, weapon_feat_damage_row_id};
 use crate::rules_core::encumbrance::{compute_encumbrance, EncumbranceComputation};
 use crate::rules_core::contract::encumbrance_size_for_race;
 use crate::rules_core::equipment_effects::{compute_equipment_effects, stand_in_record, EquipmentEffects};
@@ -863,6 +863,24 @@ pub fn corpus_weapon_attack_rows(
                  total: combat.weapon_damage_total.<weapon> is the total."
             ),
         });
+        // Its threat range row, as a table weapon has (`ground_per_weapon_combat_totals`).
+        let modifiers = equipped.iter().find(|selection| selection.item_id == item.item_id).map_or(&[][..], |s| s.applied_modifiers.as_slice());
+        if let Some((range, doubled_by)) = weapon_critical_threat_range(input, &item.item_id, modifiers, corpus) {
+            let (low, high) = range.critical_threat_range;
+            let multiplier = resolve_critical_multiplier(&item.item_id, corpus).map_or(String::new(), |m| format!("/x{}", m.critical_multiplier));
+            let doubling = doubled_by.map_or_else(
+                || "Neither Improved Critical nor keen applies to it, so its threat range is the record's.".to_owned(),
+                |source| format!("{source} doubles the record's threat range (once: Improved Critical and keen do not stack)."),
+            );
+            rows.push(ComputationExplanation {
+                id: format!("combat.weapon_threat_range_low.{}", normalize_weapon_identity(key)),
+                value: i16::from(low),
+                detail: format!(
+                    "Critical threat range with the equipped {key}: {low}-{high}{multiplier}. {doubling} The value is \
+                     the LOW end of the range."
+                ),
+            });
+        }
     }
     rows
 }

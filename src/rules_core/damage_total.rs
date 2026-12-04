@@ -578,6 +578,87 @@ pub fn resolve_critical_threat_range(
     })
 }
 
+/// The keen weapon special ability (CRB p.469): the corpus's `KEY:` of the modifier that writes
+/// `BONUS:EQMWEAPON|CRITRANGEDOUBLE`.
+pub const KEEN_MODIFIER: &str = "Special Ability ~ Keen ~ Weapon";
+
+/// Whether this modifier id is keen: the id itself, or the record it resolves to.
+fn is_keen(modifier: &str, corpus: &SourcePackageContent) -> bool {
+    modifier == KEEN_MODIFIER
+        || equipment_converted_resolve(modifier, corpus)
+            .is_some_and(|record| record.identity == KEEN_MODIFIER || record.name.eq_ignore_ascii_case("keen"))
+}
+
+/// What doubles this weapon copy's threat range, if anything: Improved Critical naming it (by its
+/// record's or its base item's name), or its benefit from Swashbuckler Weapon Training ("While
+/// wielding such a weapon, she gains the benefit of the Improved Critical feat",
+/// `BONUS:WEAPONPROF=...|CRITRANGEDOUBLE|1`), else keen on the copy (`applied_modifiers`) or on the
+/// record itself (its own `EQMOD:`). PF1 allows one doubling: keen "doesn't stack with any other
+/// effects that expand the threat range of a weapon (such as ... the Improved Critical feat)", so
+/// one source is named and the range is doubled once.
+pub fn threat_range_doubled_by(
+    character: &CharacterInput,
+    record: &CorpusEquipmentRecord,
+    applied_modifiers: &[String],
+    corpus: &SourcePackageContent,
+) -> Option<&'static str> {
+    let names = weapon_names(record);
+    let feats = crate::rules_core::pilot_compute::effective_character_feats(character);
+    let improved = crate::rules_core::feat_effects::improved_critical_targets_from_choices(&feats, &character.chosen.selected_choices)
+        .iter()
+        .any(|target| names.contains(&normalize_weapon_identity(target)));
+    let keen = applied_modifiers.iter().chain(&record.eqmod_references).any(|modifier| is_keen(modifier, corpus));
+    let wield = record.wield_category.or_else(|| base_item_record(record, corpus)?.wield_category);
+    if improved {
+        Some("Improved Critical")
+    } else if swashbuckler_weapon_training_reaching(character, record, applied_modifiers, wield).is_some() {
+        Some("Swashbuckler Weapon Training (the benefit of Improved Critical)")
+    } else if keen {
+        Some("keen")
+    } else {
+        None
+    }
+}
+
+/// Whether Swashbuckler Weapon Training gives a weapon of the CRB table (no corpus record at hand)
+/// the benefit of Improved Critical: the selection's `item_id` and the table's key name it.
+pub(crate) fn table_weapon_has_swashbuckler_improved_critical(
+    character: &CharacterInput,
+    item_id: &str,
+    table_key: &str,
+    applied_modifiers: &[String],
+) -> bool {
+    let record = CorpusEquipmentRecord {
+        identity: item_id.strip_prefix("item:").unwrap_or(item_id).to_owned(),
+        base_item: Some(table_key.to_owned()),
+        ..CorpusEquipmentRecord::default()
+    };
+    swashbuckler_weapon_training_reaching(character, &record, applied_modifiers, None).is_some()
+}
+
+/// A threat range doubled (CRB p.136): twice as many numbers, the high end still 20.
+pub fn doubled_threat_range((low, high): (u8, u8)) -> (u8, u8) {
+    let width = 21_u8.saturating_sub(low);
+    (21_u8.saturating_sub(width * 2).max(1), high)
+}
+
+/// The threat range a weapon copy shows: its record's ([`resolve_critical_threat_range`]), doubled
+/// once when [`threat_range_doubled_by`] names a source, and that source.
+pub fn weapon_critical_threat_range(
+    character: &CharacterInput,
+    weapon_item_id: &str,
+    applied_modifiers: &[String],
+    corpus: &SourcePackageContent,
+) -> Option<(DamageRollCriticalThreatRange, Option<&'static str>)> {
+    let mut range = resolve_critical_threat_range(weapon_item_id, corpus)?;
+    let doubled_by = equipment_converted_resolve(weapon_item_id, corpus)
+        .and_then(|record| threat_range_doubled_by(character, record, applied_modifiers, corpus));
+    if doubled_by.is_some() {
+        range.critical_threat_range = doubled_threat_range(range.critical_threat_range);
+    }
+    Some((range, doubled_by))
+}
+
 /// One resolved weapon's critical-hit damage multiplier, with its corpus
 /// provenance. This is the critical-multiplier slice of the eventual
 /// `DamageRoll` (`technical-design.md` §2.5) — the sixth and final Epic 6
@@ -1298,13 +1379,7 @@ fn damage_rule_effects(
         };
         effects.push(DamageRollFeatEffect { feat_key, damage_bonus: dexterity + step, table_cell: cell(rule.book, rule.source) });
     }
-    let level = class_level(character, SWASHBUCKLER_CLASS_ID);
-    let training = crate::rules_core::pilot_compute::swashbuckler_weapon_training_bonus(level);
-    let tags = weapon_type_tags(record);
-    let one_handed_piercing_melee = matches!(wield, Some(WieldCategory::Light | WieldCategory::OneHanded))
-        && tags.iter().any(|tag| tag == "Melee")
-        && tags.iter().any(|tag| tag == "Piercing");
-    if training > 0 && (one_handed_piercing_melee || rules.iter().any(|rule| rule.counts_as_piercing)) {
+    if let Some(training) = swashbuckler_weapon_training_reaching(character, record, applied_modifiers, wield) {
         effects.push(DamageRollFeatEffect {
             feat_key: "Swashbuckler Weapon Training".to_owned(),
             damage_bonus: training,
@@ -1312,6 +1387,29 @@ fn damage_rule_effects(
         });
     }
     effects
+}
+
+/// Swashbuckler Weapon Training's bonus when it reaches this weapon (`(level - 1) / 4`, from 5th
+/// level): a light or one-handed piercing melee weapon, or one a rule makes count as piercing.
+/// `None` when it does not reach it.
+fn swashbuckler_weapon_training_reaching(
+    character: &CharacterInput,
+    record: &CorpusEquipmentRecord,
+    applied_modifiers: &[String],
+    wield: Option<WieldCategory>,
+) -> Option<i16> {
+    let training = crate::rules_core::pilot_compute::swashbuckler_weapon_training_bonus(class_level(character, SWASHBUCKLER_CLASS_ID));
+    let tags = weapon_type_tags(record);
+    // With no wield category, the record's TYPE words (`Light`, `OneHanded`) say it.
+    let light_or_one_handed = match wield {
+        Some(wield) => matches!(wield, WieldCategory::Light | WieldCategory::OneHanded),
+        None => tags.iter().any(|tag| tag == "Light" || tag == "OneHanded"),
+    };
+    let one_handed_piercing_melee = light_or_one_handed
+        && tags.iter().any(|tag| tag == "Melee")
+        && tags.iter().any(|tag| tag == "Piercing");
+    let counts_as_piercing = || damage_ability_rules_reaching(character, record, applied_modifiers, wield).iter().any(|rule| rule.counts_as_piercing);
+    (training > 0 && (one_handed_piercing_melee || counts_as_piercing())).then_some(training)
 }
 
 /// One breakdown per weapon selection in `state`, in input order.
@@ -1386,7 +1484,8 @@ fn weapon_rows(
                     }
                     enhancement
                 }),
-                critical_threat_range: resolve_critical_threat_range(weapon_item_id, corpus),
+                critical_threat_range: weapon_critical_threat_range(character, weapon_item_id, &selection.applied_modifiers, corpus)
+                    .map(|(range, _)| range),
                 critical_multiplier: resolve_critical_multiplier(weapon_item_id, corpus),
                 feat_effects,
                 in_hand: state == ActiveState::EquippedActive,
@@ -2439,5 +2538,75 @@ mod damage_ability_rule_tests {
         assert_eq!(rapier.value, 6, "{}", rapier.detail);
         assert!(rapier.detail.contains("Finesse Training"), "{}", rapier.detail);
         assert_eq!(total(&rogue("Dagger (Base)"), None).value, 0, "not the chosen weapon");
+    }
+
+    const IMPROVED_CRITICAL_LONGSWORD: [(&str, &str); 1] = [("choice:improved_critical_target", "weapon:Longsword")];
+    const KEEN: &str = "Special Ability ~ Keen ~ Weapon";
+
+    /// The weapon row's critical (the tab's and the printed sheet's), the copy's die written `2d4`.
+    fn critical(input: &CharacterInput) -> (Option<(u8, u8)>, Option<u8>) {
+        let corpus = load_equipment_corpus(&[BookCorpusRoot { book_id: "core_rulebook", dir: Path::new("data/corpus/core_rulebook") }]);
+        let effects = compute_equipment_effects(&input.chosen.equipment_selections, &corpus);
+        let selection = &input.chosen.equipment_selections[0];
+        let copy = copy_keys([(selection.item_id.as_str(), 0)]).remove(0);
+        let weapon = resolve_weapon_damage_breakdown_with_copies(input, &corpus, &effects, 0, &[], &[], &[(copy, "2d4".to_owned())]).remove(0);
+        (weapon.critical_threat_range.map(|range| range.critical_threat_range), weapon.critical_multiplier.map(|m| m.critical_multiplier))
+    }
+
+    /// Improved Critical doubles the threat range of the weapon it names on the weapon row itself:
+    /// a longsword copy reads `17-20` x2; a weapon it does not name keeps its own range.
+    #[test]
+    fn improved_critical_doubles_the_threat_range_of_its_chosen_weapon() {
+        let sword = character(FIGHTER, &["Improved Critical"], &IMPROVED_CRITICAL_LONGSWORD, "Longsword (Base)", &[]);
+        assert_eq!(critical(&sword), (Some((17, 20)), Some(2)));
+        let scimitar = character(FIGHTER, &["Improved Critical"], &IMPROVED_CRITICAL_LONGSWORD, "Scimitar (Base)", &[]);
+        assert_eq!(critical(&scimitar), (Some((18, 20)), Some(2)), "not the chosen weapon");
+    }
+
+    /// Keen doubles the threat range; with Improved Critical as well it is still doubled once.
+    #[test]
+    fn keen_doubles_the_threat_range_and_never_stacks_with_improved_critical() {
+        assert_eq!(critical(&character(FIGHTER, &[], &[], "Longsword (Base)", &[KEEN])), (Some((17, 20)), Some(2)));
+        let both = character(FIGHTER, &["Improved Critical"], &IMPROVED_CRITICAL_LONGSWORD, "Longsword (Base)", &[KEEN]);
+        assert_eq!(critical(&both), (Some((17, 20)), Some(2)), "one doubling, not two");
+    }
+
+    /// Every weapon has a threat range row: a weapon outside the feat table (a variant) as a table
+    /// weapon does, and keen on a table weapon widens its row.
+    #[test]
+    fn every_weapon_has_a_threat_range_row_with_improved_critical_or_keen() {
+        let corpus = load_equipment_corpus(&[BookCorpusRoot { book_id: "core_rulebook", dir: Path::new("data/corpus/core_rulebook") }]);
+        let row = |input: &CharacterInput, weapon: &str| {
+            let base = crate::rules_core::pilot_compute::compute_pilot_base_chassis(input);
+            let mut rows = crate::rules_core::pilot_compute::per_weapon_combat_rows(&base, input);
+            rows.extend(crate::rules_core::pilot_compute_corpus::corpus_weapon_attack_rows(&base, input, &corpus));
+            let id = format!("combat.weapon_threat_range_low.{}", normalize_weapon_identity(weapon));
+            rows.into_iter().find(|row| row.id == id).unwrap_or_else(|| panic!("no {id}"))
+        };
+        let dagger = character(FIGHTER, &["Improved Critical"], &[("choice:improved_critical_target", "weapon:Dagger")], "Dagger (Adamantine)", &[]);
+        let dagger_row = row(&dagger, "Dagger (Adamantine)");
+        assert_eq!(dagger_row.value, 17, "{}", dagger_row.detail);
+        assert!(dagger_row.detail.contains("Improved Critical"), "{}", dagger_row.detail);
+        assert_eq!(row(&character(FIGHTER, &[], &[], "Dagger (Adamantine)", &[]), "Dagger (Adamantine)").value, 19);
+        let keen_sword = row(&character(FIGHTER, &[], &[], "Longsword (Base)", &[KEEN]), "Longsword");
+        assert_eq!(keen_sword.value, 17, "{}", keen_sword.detail);
+    }
+
+    /// Swashbuckler Weapon Training gives the benefit of Improved Critical with the weapons it
+    /// reaches: a Swashbuckler 10's longsword under Slashing Grace (its die written `2d4`) reads
+    /// `17-20` x2 on the weapon row and its threat range row; a Swashbuckler 4 has no training yet; a
+    /// scimitar it does not reach keeps its range.
+    #[test]
+    fn swashbuckler_weapon_training_doubles_the_threat_range_of_the_weapons_it_reaches() {
+        let swashbuckler = character("class:swashbuckler:10", &["Slashing Grace"], &SLASHING_GRACE_LONGSWORD, "Longsword (Base)", &[]);
+        assert_eq!(critical(&swashbuckler), (Some((17, 20)), Some(2)));
+        let base = crate::rules_core::pilot_compute::compute_pilot_base_chassis(&swashbuckler);
+        let rows = crate::rules_core::pilot_compute::per_weapon_combat_rows(&base, &swashbuckler);
+        let threat = rows.iter().find(|row| row.id == "combat.weapon_threat_range_low.longsword").expect("the threat range row");
+        assert_eq!(threat.value, 17, "{}", threat.detail);
+        assert!(threat.detail.contains("Swashbuckler Weapon Training"), "{}", threat.detail);
+        let fourth = character("class:swashbuckler:4", &["Slashing Grace"], &SLASHING_GRACE_LONGSWORD, "Longsword (Base)", &[]);
+        assert_eq!(critical(&fourth), (Some((19, 20)), Some(2)), "no training before 5th level");
+        assert_eq!(critical(&character("class:swashbuckler:10", &[], &[], "Scimitar (Base)", &[])), (Some((18, 20)), Some(2)));
     }
 }
