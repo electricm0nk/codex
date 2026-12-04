@@ -22541,8 +22541,13 @@ mod tests {
                 || row.id.starts_with("skill.trait_modifier.")
                 || row.id.starts_with("combat.weapon_damage_total.")
                 || (row.id.starts_with("combat.weapon_") && row.id.ends_with(".unarmedstrike"))
+                // The Unarmed row's full attack (`combat.weapon_iterative_attack.unarmedstrike.<n>`), appended with it.
+                || row.id.starts_with("combat.weapon_iterative_attack.unarmedstrike.")
                 || sheet_totals.contains(&row.id.as_str())
         });
+        // Base attack +8 (Rogue 11, three-quarters progression): a full attack of two, +8/+3.
+        let unarmed_full_attack = appended.iter().filter(|row| row.id.starts_with("combat.weapon_iterative_attack.unarmedstrike.")).count();
+        assert_eq!(unarmed_full_attack, 2, "the Unarmed row's full attack, one row per attack");
         let damage_totals = appended.iter().filter(|row| row.id.starts_with("combat.weapon_damage_total.")).count();
         assert_eq!(damage_totals, response.weapon_damage.iter().filter(|weapon| weapon.base_dice.is_some()).count(), "one damage total per weapon");
         let budget: Vec<_> = appended.iter().filter(|row| row.id.starts_with("feats.budget.")).collect();
