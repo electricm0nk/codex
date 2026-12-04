@@ -1386,8 +1386,8 @@ fn print_pf_blocks_square_block_prints_hp_initiative_encumbrance_and_conditions(
 /// E2.9, re-pinned by E2.20 (`decisions.md §24.3.4`): the square block prints no notes, no notes
 /// captions and no blank notes lines; the engine's hit point and initiative notes (E2.6's
 /// `conditionalNotes`) print in the Conditional Bonuses box, each `<what>: label: value condition`.
-/// Aldric as seeded holds none; E2.6's initiative fixture (APG trait Veteran of Battle, saved on
-/// Aldric) prints its note in the box under `Initiative`, on Letter page 1.
+/// Aldric as seeded holds none; saved as a 3rd-level gunslinger (Gunslinger Initiative, UC p.11) he
+/// prints that note in the box under `Initiative`, on Letter page 1.
 #[test]
 #[ignore = "slow"]
 fn print_pf_blocks_square_block_prints_the_engine_notes() {
@@ -1407,14 +1407,17 @@ fn print_pf_blocks_square_block_prints_the_engine_notes() {
 
     let veteran = seeded("square-notes-veteran", ALDRIC_ID);
     let mut envelope = SavedCharacterStore::load(&veteran).expect("the seed's envelope loads");
-    envelope.character_input.chosen.selected_traits.push("trait:trait_veteran_of_battle".to_owned());
-    SavedCharacterStore::save(&envelope, &veteran).expect("the trait saves");
+    // A 3rd-level gunslinger: Gunslinger Initiative (UC p.11) is the engine's initiative note. (Veteran
+    // of Battle's +1 is a bonus, not a note, now that its prerequisite is read.)
+    envelope.character_input.chosen.class_levels = vec![codex::rules_core::character_input::CharacterClassLevel { class_id: "class:gunslinger".to_owned(), level: 3 }];
+    envelope.character_input.chosen.selected_choices.extend(codex::rules_core::class_seeds::canonical_seeds_for("gunslinger", 3).0);
+    SavedCharacterStore::save(&envelope, &veteran).expect("the class saves");
     let loaded = load_saved_character_at_root(&veteran).expect("the veteran loads");
     let note = loaded
         .conditional_notes
         .initiative
         .iter()
-        .find(|note| note.rule_id == "advanced_players_guide:trait:trait_veteran_of_battle")
+        .find(|note| note.rule_id == "ultimate_combat:class_feature:gunslinger_gunslinger_initiative")
         .unwrap_or_else(|| panic!("E2.6's initiative fixture lands in `initiative`: {:?}", loaded.conditional_notes));
     let words = format!("{}: {} {}", note.label, note.value, note.condition);
     let document = document_of(&veteran);
@@ -1841,8 +1844,8 @@ fn box_words(note: &codex::rules_core::pilot_compute::conditional_notes::Conditi
 /// blank. Nothing conditional prints anywhere else on page 1: no `Hit point notes`, `Initiative
 /// notes`, `Encumbrance notes`, `Not added to a total`. Letter and A4: Aldric (Bravery), Aldric
 /// saved as an Elf (Elven Immunities, on all three saves, once), and a fixture holding a note of
-/// every kind (Aldric as a Dwarf with the Veteran of Battle trait: Hardy, Bravery, Stability,
-/// Veteran of Battle from the engine; an HP, an AC, a CMB and a skill line added to its load
+/// every kind (Aldric as a Dwarf: Hardy, Bravery, Stability from the engine; an HP, an initiative,
+/// an AC, a CMB and a skill line added to its load
 /// response): more lines than the box holds, so the rest continue on page 2, each once, and the
 /// Weapons keep page 1.
 #[test]
@@ -1920,13 +1923,14 @@ fn print_pf_blocks_conditional_bonuses_box_lists_every_conditional() {
         }
     }
 
-    // Every kind: the engine's Dwarf + Veteran of Battle notes, and an HP, AC, CMB and skill line.
-    let every = as_race("box-every", "race:dwarf", &["trait:trait_veteran_of_battle"]);
+    // Every kind: the engine's Dwarf notes, and an HP, initiative, AC, CMB and skill line.
+    let every = as_race("box-every", "race:dwarf", &[]);
     let mut loaded = load_saved_character_at_root(&every).expect("the dwarf loads");
     let probe = |label: &str, condition: &str| ConditionalNote { label: label.to_owned(), value: "+2".to_owned(), condition: condition.to_owned(), rule_id: format!("probe:{label}") };
     let notes = &mut loaded.conditional_notes;
-    assert!(!notes.initiative.is_empty() && !notes.combat_maneuver_defense.is_empty() && !notes.fortitude.is_empty(), "the engine's notes: {notes:?}");
+    assert!(!notes.combat_maneuver_defense.is_empty() && !notes.fortitude.is_empty(), "the engine's notes: {notes:?}");
     notes.hit_points.push(probe("Probe Toughness", "when the probe says so"));
+    notes.initiative.push(probe("Probe Reflexes", "before the probe acts"));
     notes.armor_class.push(probe("Probe Dodge", "against the probe"));
     notes.combat_maneuver_bonus.push(probe("Probe Grapple", "to grapple the probe"));
     loaded.feat_skill_bonuses.situational.push(FeatSkillNotFolded {

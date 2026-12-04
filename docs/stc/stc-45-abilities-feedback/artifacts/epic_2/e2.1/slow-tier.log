@@ -1,0 +1,10 @@
+slow tier root: 98 of 98 listed tests passed; cargo exit 0
+slow tier desktop: 264 of 267 listed tests passed; cargo exit 101
+  FAILED unittests src/main.rs [codex_desktop] character_hub::import_operator_file::import_operator_file_held_list
+  FAILED unittests src/main.rs [codex_desktop] print::blocks::print_pf_blocks::print_pf_blocks_conditional_bonuses_box_lists_every_conditional
+  FAILED unittests src/main.rs [codex_desktop] print::blocks::print_pf_blocks::print_pf_blocks_square_block_prints_the_engine_notes
+## re-run of the three after the fix (cargo test --locked --bin codex-desktop -- --ignored --exact <3 names>)
+test character_hub::import_operator_file::import_operator_file_held_list ... FAILED
+test print::blocks::print_pf_blocks::print_pf_blocks_square_block_prints_the_engine_notes ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_conditional_bonuses_box_lists_every_conditional ... ok
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 1510 filtered out; finished in 101.03s
