@@ -51,12 +51,12 @@ Drizzt's starter seed is the one named exception (`decisions.md §10`).
 
 | Card | Command | Expected |
 |---|---|---|
-| E0.1 | `python3 -m pytest scripts/tests/test_wait_for.py -q` (*new*) | passes |
-| E0.2 | `python3 -m pytest scripts/tests/test_test_timing.py -q` | passes, with the busy test |
+| E0.1 | `python3 -m unittest scripts.tests.test_wait_for` (*new*; the box has no `pytest`, corrected by E0.MC) | `OK` |
+| E0.2 | `python3 -m unittest scripts.tests.test_test_timing` | `OK`, with the busy test |
 | E0.3 | `awk '/agent\(/ && !/model:/' $PKG/artifacts/cycle_0/workflow.js` | prints nothing |
 | E0.4 | `bash scripts/verify.sh --show-actuals` | no differing line for the six names |
 | E0.5 | `python3 scripts/book_census.py --check` (*new*) | exit 0 |
-| E0.6 – E0.9 | `test -s $PKG/artifacts/epic_0/<file>.tsv` for the four census files, and each census's `--check` | exit 0 |
+| E0.6 – E0.9 | `test -s $PKG/artifacts/epic_0/<file>.tsv` for the four census files; a fresh run of each census (samples read through `CODEX_SAMPLE_DIR`, output to a scratch folder) | exit 0 for `test -s`; each fresh file equals the committed one (`cmp`). `--check` exits 0 for E0.6. For E0.8 and E0.9 `--check` exits 1 until `G-E4` rows "Fields" and "Names and matching" are met (the scripts' own contract; corrected by E0.MC). E0.7 is a cargo test with no `--check`: `1 passed` |
 | E0.10 | `$CENSUS` | `1 passed`; the counts by cause are in `content-unit-inventory.md §1` |
 | E0.P | `test -s $PKG/artifacts/epic_0/run-plan.md` | four projections |
 
