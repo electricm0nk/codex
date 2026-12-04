@@ -164,6 +164,7 @@ it at a time. This is a control, not a warning.
 - Tree views, the Stacks and Cost columns, and layout polish: parked by the operator until the hands-on round
   (`forward-scope-register.md §4`).
 - Starfinder and Cyberpunk RED features beyond the choice gaps of item 2c.
-- Test VMs, the operator's desktop, Proxmox host changes.
+- Test VMs, the operator's desktop, Proxmox host changes. **Lifted in part by the operator on 2026-12-03
+  (`decisions.md §11e`):** the test guest is used as the fast lane for test runs (card C3). The rest stays out.
 - A new report service: the import report uses `send_report` as it is.
 - Committing any operator sample or fetched character file. They stay in `~/workspace/outbox/codex/samples/`.

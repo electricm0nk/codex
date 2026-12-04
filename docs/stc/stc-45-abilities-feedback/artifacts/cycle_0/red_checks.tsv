@@ -58,3 +58,4 @@ E8.7	test "$(awk -F'\t' '$1=="class" && $9=="E8.7"' docs/stc/stc-45-abilities-fe
 E8.8	test "$(awk -F'\t' '$1=="class" && $9=="E8.8"' docs/stc/stc-45-abilities-feedback/artifacts/epic_8/spell-surface-census.tsv | awk 'END{print NR}')" = 0
 E8.10	test "$(awk -F'\t' '$1=="class" && ($9=="E8.9" || $9=="E8.10")' docs/stc/stc-45-abilities-feedback/artifacts/epic_8/spell-surface-census.tsv | awk 'END{print NR}')" = 0
 C2	test "$(git grep -n -i 'retire in 0\.46' -- scripts | awk 'END{print NR}')" = 0
+C3	test -f scripts/run_tests.sh

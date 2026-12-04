@@ -214,6 +214,27 @@ again here is the operator's call. The app side of rule packs is `../stc-47-inta
 Nothing in this package's Definition of Done changes: only the name of the package that takes the planned
 deferrals P-3 and P-4. An earlier quote that says "stc-46" is kept as the operator said it.
 
+## §11e — The test guest is the fast lane (OPERATOR, 2026-12-03)
+
+> "we established this new test vm on faster hardware but are not using it. how do we enforce it's usage?"
+
+> "i don't want to just test the vm for the sake of testing it. I want to ensure that it gets used as the default
+> answer to all tests going forward"
+
+> "i don't want it to be THE place where tests run. I want it to be A place where tests run. It's the fast lane,
+> not the only lane"
+
+- The guest `test-01` is tried first for a test run; this box is the other lane. Card C3 builds the mechanism: one
+  door for tests, guest first, a counted fallback, a fourth slot in the run script.
+- This lifts `scope-draft.md §7`'s "Test VMs" non-goal for this one use. Host changes and the operator's desktop
+  stay out of scope.
+- **Lead defaults the operator may overrule:** (1) the guest keeps its build cache between runs and is wiped only
+  before a merge check and at E7.1; (2) the wipe uses the old `token` method (the owner's other session asked for
+  that until the webhook is proven); (3) it switches on for cards dispatched after C3 lands; a card that is
+  running finishes the old way.
+- Why it was not used before: no script in the repo knew the guest; STC-44 used it by hand
+  (`../stc-44-test-and-package-hygiene/decisions.md §18`).
+
 ## §11c — Fable for the lead, the merge checks and the hard cards (OPERATOR, 2026-12-03: "let's go with 2")
 
 For this package only. The lead's session runs on Fable. The Tier column says `fable` for 16 cards

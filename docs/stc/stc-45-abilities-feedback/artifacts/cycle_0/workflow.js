@@ -698,6 +698,11 @@ const REDS = A.reds || {
   "cmd": "test \"$(awk -F'\\t' '$1==\"class\" && ($9==\"E8.9\" || $9==\"E8.10\")' docs/stc/stc-45-abilities-feedback/artifacts/epic_8/spell-surface-census.tsv | awk 'END{print NR}')\" = 0",
   "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
+ },
+ "C3": {
+  "cmd": "test -f scripts/run_tests.sh",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
  }
 }
 const NOTES = A.notes || {}
