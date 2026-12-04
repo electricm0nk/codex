@@ -200,6 +200,7 @@ changes Codex).
 | E5.7 | 2026-12-04 | complete | `32558f6a72` | `artifacts/epic_5/E5.7_cycle_receipt.md` |
 | E2.2 | 2026-12-04 | complete | `78e67832eb`, (this commit) | `artifacts/epic_2/E2.2_cycle_receipt.md` |
 | E2.3 | 2026-12-04 | complete (census `converter:` rows 3 → 0: three sites left out with their oracle proof — two nothing grants as a class grant, one a superseded printing) | `f9d2dcde4f`, (this commit) | `artifacts/epic_2/E2.3_cycle_receipt.md` |
+| E2.4 | 2026-12-04 | blocked-escalated (census unreachable 6 → 4: a held record's own once-only prerequisite no longer closes its pool line, 2 sites; 4 need a ruling or a precondition) | `dc214ddf8c`, (this commit) | `artifacts/epic_2/E2.4_cycle_receipt.md` |
 
 ## Epic reports
 
@@ -271,6 +272,28 @@ incident 35, verification 30, rework 10, note 3, resolution 3, deferral 1.
   sheet: the Custom record description (`extras.rs`) and the GM's rest text (`rest.rs`).
 
 ## Open blockers
+
+- **E2.4 — the six engine-gate sites (attempt 1, `dc214ddf8c`).** 2 of 6 closed in the engine (a held record's own
+  `!PREABILITY:<itself>` no longer closes its pool line). The census still prints 4 `unreachable` rows, named `E2.4`
+  in `UNREACHABLE_CARDS`. None is a variable that lacks a declarer or a contribution (the card's premise). **Rulings
+  needed, one for each site:**
+  1. **Resonant Power ~ Physical Enhancement.** The gate needs three copies of Transmutation Implement Focus
+     (`MULT:YES STACK:YES`, +1 each). `HeldSet.rules` holds a record once. That is E2.9's mechanism. Ruling: (a) this site
+     goes into E2.9's acceptance and E2.4 does not wait for it; or (b) E2.9 is moved ahead of E2.4 in the engine lane.
+  2. **Vow Monk** (gate `Allow Vows`, a bare `CATEGORY:Internal` row that `CLASS:Monk.MOD` grants; not converted).
+     Needs **write scope** for the converter (`crates/codex-ingest/src/pcgen_import/sheet_rule/`, to convert the
+     bare row and resolve the reference) and an in-place `data/sheet_rules` edit by script: a new record that the
+     Monk class grants, and the Vow Monk gate's `MissingRule` changed to `Rule`, with the licence step. The card
+     grants the engine only.
+  3. **Divine Hunter ~ Otherworldly Companion** (`PREDEITYALIGN` + `PREALIGN`). The character record carries no
+     alignment and no deity, and 0 of 459 deity records carry an alignment. Ruling: (a) a new card in this package:
+     alignment and deity on the character (a saved shape) plus deity alignments in the data; or (b) a gate on a
+     fact the character does not carry is printed as a rule, and the census counts it as `printed rule`
+     (SD-43 E3.34's "or ruled a printed rule").
+  4. **Companion Andoren Falconry** (`PRERACE:1,TYPE=Raptor`, on the animal companion). There is no companion record.
+     The same choice as 3: (a) a companion record with its race (a new card); or (b) the printed-rule ruling.
+  Tried: the engine reading of each gate, and the pinned oracle for each site (receipt "Read"). E2.5 to E2.10 wait,
+  because E2.5 depends on E2.4.
 
 - **E3.4 — the damage ability can change (attempt 2, `9bcdcec998`).** 39 of the census's 68 rules are not applied:
   10 attack ability of a held weapon (E3.11, gate —), 3 a bow's Strength (the copy's `EQMOD BOWSTR|n` is kept as text

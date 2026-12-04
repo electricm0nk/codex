@@ -55,7 +55,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E2.1 | A redacted identifier keeps a neutral name | fable | complete | E0.10 | engine | 1 | — | B | `artifacts/epic_2/E2.1_cycle_receipt.md` / `defc4ad53d` |
 | E2.2 | The converter and the readers accept the neutral name | opus | complete | E2.1 | engine | 1 | — | B | `artifacts/epic_2/E2.2_cycle_receipt.md` / `78e67832eb` + (this commit) |
 | E2.3 | The seven converter sites | opus | complete | E2.2 | engine | 1 | — | B | `artifacts/epic_2/E2.3_cycle_receipt.md` / `f9d2dcde4f` + (this commit) |
-| E2.4 | The six engine-gate sites | opus | todo | E2.3 | engine | 1 | — | B | |
+| E2.4 | The six engine-gate sites | opus | blocked-escalated | E2.3 | engine | 1 | — | B | `artifacts/epic_2/E2.4_cycle_receipt.md` / `dc214ddf8c` + (this commit); census unreachable 6 → 4, rulings in `progress.md` Open blockers |
 | E2.5 | Custom tab adds for feats and ability pools | opus | todo | E2.4 | engine | 1 | hub | B | |
 | E2.6 | Spells and skill points are policed in the backend | opus | todo | E2.5 | engine | 1 | hub | B | |
 | E2.7 | The note prints on the math sheet | opus | todo | E2.6 | engine | 1 | — | B | |
