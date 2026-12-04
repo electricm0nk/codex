@@ -333,5 +333,220 @@
   "cmd": "git grep -qi markdown -- apps/desktop/src-tauri/src/print/blocks/extras.rs apps/desktop/src-tauri/src/print/blocks/rest.rs",
   "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E3.9": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_3/E3.9_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_3/E3.9_cycle_receipt.md: No such file or directory"
+ },
+ "E4.1": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.1_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.1_cycle_receipt.md: No such file or directory"
+ },
+ "E4.2": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.2_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.2_cycle_receipt.md: No such file or directory"
+ },
+ "E4.3": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.3_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.3_cycle_receipt.md: No such file or directory"
+ },
+ "E4.4": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.4_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.4_cycle_receipt.md: No such file or directory"
+ },
+ "E4.5": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.5_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.5_cycle_receipt.md: No such file or directory"
+ },
+ "E4.6": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.6_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.6_cycle_receipt.md: No such file or directory"
+ },
+ "E4.7": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.7_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.7_cycle_receipt.md: No such file or directory"
+ },
+ "E4.8": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.8_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.8_cycle_receipt.md: No such file or directory"
+ },
+ "E4.9": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.9_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.9_cycle_receipt.md: No such file or directory"
+ },
+ "E4.10": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.10_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.10_cycle_receipt.md: No such file or directory"
+ },
+ "E4.11": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.11_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.11_cycle_receipt.md: No such file or directory"
+ },
+ "E4.12": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.12_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.12_cycle_receipt.md: No such file or directory"
+ },
+ "E4.13a": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.13a_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.13a_cycle_receipt.md: No such file or directory"
+ },
+ "E4.13b": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.13b_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.13b_cycle_receipt.md: No such file or directory"
+ },
+ "E4.13c": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.13c_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.13c_cycle_receipt.md: No such file or directory"
+ },
+ "E4.13d": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.13d_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.13d_cycle_receipt.md: No such file or directory"
+ },
+ "E4.13e": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.13e_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.13e_cycle_receipt.md: No such file or directory"
+ },
+ "E4.13f": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.13f_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.13f_cycle_receipt.md: No such file or directory"
+ },
+ "E4.13g": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.13g_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.13g_cycle_receipt.md: No such file or directory"
+ },
+ "E4.13h": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.13h_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.13h_cycle_receipt.md: No such file or directory"
+ },
+ "E4.13i": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.13i_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.13i_cycle_receipt.md: No such file or directory"
+ },
+ "E4.13j": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.13j_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.13j_cycle_receipt.md: No such file or directory"
+ },
+ "E4.13k": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.13k_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.13k_cycle_receipt.md: No such file or directory"
+ },
+ "E4.13l": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.13l_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.13l_cycle_receipt.md: No such file or directory"
+ },
+ "E4.13m": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.13m_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.13m_cycle_receipt.md: No such file or directory"
+ },
+ "E4.13n": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.13n_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.13n_cycle_receipt.md: No such file or directory"
+ },
+ "E4.13": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.13_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.13_cycle_receipt.md: No such file or directory"
+ },
+ "E4.MC": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.MC_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.MC_cycle_receipt.md: No such file or directory"
+ },
+ "E6.2": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_6/E6.2_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_6/E6.2_cycle_receipt.md: No such file or directory"
+ },
+ "E6.3": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_6/E6.3_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_6/E6.3_cycle_receipt.md: No such file or directory"
+ },
+ "E6.4": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_6/E6.4_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_6/E6.4_cycle_receipt.md: No such file or directory"
+ },
+ "E6.5": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_6/E6.5_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_6/E6.5_cycle_receipt.md: No such file or directory"
+ },
+ "E6.6": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_6/E6.6_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_6/E6.6_cycle_receipt.md: No such file or directory"
+ },
+ "E6.7": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_6/E6.7_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_6/E6.7_cycle_receipt.md: No such file or directory"
+ },
+ "E6.8": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_6/E6.8_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_6/E6.8_cycle_receipt.md: No such file or directory"
+ },
+ "E6.9": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_6/E6.9_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_6/E6.9_cycle_receipt.md: No such file or directory"
+ },
+ "E6.MC": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_6/E6.MC_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_6/E6.MC_cycle_receipt.md: No such file or directory"
+ },
+ "E7.1": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_7/E7.1_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_7/E7.1_cycle_receipt.md: No such file or directory"
+ },
+ "E7.2": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_7/E7.2_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_7/E7.2_cycle_receipt.md: No such file or directory"
+ },
+ "E7.3": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_7/E7.3_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_7/E7.3_cycle_receipt.md: No such file or directory"
+ },
+ "E7.4": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_7/E7.4_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_7/E7.4_cycle_receipt.md: No such file or directory"
+ },
+ "E7.5": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_7/E7.5_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_7/E7.5_cycle_receipt.md: No such file or directory"
  }
 }

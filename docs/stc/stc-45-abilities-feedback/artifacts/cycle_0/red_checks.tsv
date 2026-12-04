@@ -65,3 +65,46 @@ E3.11	test "$(awk '/open: the attack ability/' docs/stc/stc-45-abilities-feedbac
 E3.12	test "$(awk '/open: (the damage ability|a bow)/' docs/stc/stc-45-abilities-feedback/artifacts/epic_3/e3.4/damage-ability-census.tsv | awk 'END{print NR}')" = 0
 E3.13	test "$(awk '/no weapon row/' docs/stc/stc-45-abilities-feedback/artifacts/epic_3/e3.4/damage-ability-census.tsv | awk 'END{print NR}')" = 0
 E5.7	git grep -qi markdown -- apps/desktop/src-tauri/src/print/blocks/extras.rs apps/desktop/src-tauri/src/print/blocks/rest.rs
+E3.9	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_3/E3.9_cycle_receipt.md
+E4.1	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.1_cycle_receipt.md
+E4.2	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.2_cycle_receipt.md
+E4.3	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.3_cycle_receipt.md
+E4.4	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.4_cycle_receipt.md
+E4.5	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.5_cycle_receipt.md
+E4.6	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.6_cycle_receipt.md
+E4.7	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.7_cycle_receipt.md
+E4.8	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.8_cycle_receipt.md
+E4.9	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.9_cycle_receipt.md
+E4.10	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.10_cycle_receipt.md
+E4.11	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.11_cycle_receipt.md
+E4.12	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.12_cycle_receipt.md
+E4.13a	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.13a_cycle_receipt.md
+E4.13b	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.13b_cycle_receipt.md
+E4.13c	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.13c_cycle_receipt.md
+E4.13d	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.13d_cycle_receipt.md
+E4.13e	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.13e_cycle_receipt.md
+E4.13f	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.13f_cycle_receipt.md
+E4.13g	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.13g_cycle_receipt.md
+E4.13h	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.13h_cycle_receipt.md
+E4.13i	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.13i_cycle_receipt.md
+E4.13j	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.13j_cycle_receipt.md
+E4.13k	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.13k_cycle_receipt.md
+E4.13l	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.13l_cycle_receipt.md
+E4.13m	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.13m_cycle_receipt.md
+E4.13n	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.13n_cycle_receipt.md
+E4.13	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.13_cycle_receipt.md
+E4.MC	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_4/E4.MC_cycle_receipt.md
+E6.2	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_6/E6.2_cycle_receipt.md
+E6.3	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_6/E6.3_cycle_receipt.md
+E6.4	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_6/E6.4_cycle_receipt.md
+E6.5	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_6/E6.5_cycle_receipt.md
+E6.6	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_6/E6.6_cycle_receipt.md
+E6.7	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_6/E6.7_cycle_receipt.md
+E6.8	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_6/E6.8_cycle_receipt.md
+E6.9	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_6/E6.9_cycle_receipt.md
+E6.MC	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_6/E6.MC_cycle_receipt.md
+E7.1	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_7/E7.1_cycle_receipt.md
+E7.2	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_7/E7.2_cycle_receipt.md
+E7.3	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_7/E7.3_cycle_receipt.md
+E7.4	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_7/E7.4_cycle_receipt.md
+E7.5	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_7/E7.5_cycle_receipt.md
