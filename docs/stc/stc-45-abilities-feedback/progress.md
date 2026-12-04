@@ -217,6 +217,7 @@ Open now: (none)
 | E3.2 | 2026-12-03 | complete (attempt 2: already true, standing ruling) | `7a04e095a6` | `artifacts/epic_3/E3.2_cycle_receipt.md` |
 | E0.P | 2026-12-03 | complete | `a64da29eaf` | `artifacts/epic_0/E0.P_cycle_receipt.md` |
 | E3.3 | 2026-12-03 | complete | `1187538a91` | `artifacts/epic_3/E3.3_cycle_receipt.md` |
+| E8.7 | 2026-12-03 | complete | `02894fc3ac` | `artifacts/epic_8/E8.7_cycle_receipt.md` |
 
 - **E1.4 — the 54 test characters (`81811b172d`, held on `origin/stc45/e1.4-characters`).** The card's acceptance is
   met there (54 of 54 `.pcg` with export and PDF, every load clean), but landing the folders on `tranche-45` turns
