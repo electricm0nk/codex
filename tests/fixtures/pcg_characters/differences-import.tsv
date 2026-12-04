@@ -229,6 +229,13 @@ dread	gear.escape_of_vest@equipped.weight	0	absent
 dread	gear.evasion_of_ring@equipped.weight	0	absent
 dread	gear.fortunate_jingasa_of_soldier_the@equipped.weight	3	absent
 dread	gear.goggles_night_of@equipped.weight	0	absent
+drizzt_dourden	feat.endurance	held	absent
+drizzt_dourden	gear.2_defending_scimitar@equipped.weight	4	absent
+drizzt_dourden	gear.3_frost_scimitar@equipped.weight	4	absent
+drizzt_dourden	gear.4_chainmail_mithral@equipped.weight	20	absent
+drizzt_dourden	spell.dancinglights	held	absent
+drizzt_dourden	spell.darkness	held	absent
+drizzt_dourden	spell.faeriefire	held	absent
 druid	feat.improvedcritical	held	absent
 druid	gear.2_darkwood_heavy_shield_wooden@equipped.weight	5	absent
 druid	gear.3_amulet_armor_natural_of@equipped.weight	0	absent

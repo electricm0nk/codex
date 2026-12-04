@@ -17,6 +17,11 @@ from, plus the books those books require (`PRECAMPAIGN:1,INCLUDES=`).
 A PCGen load that reports a warning or an error ("The following warnings were encountered while loading") fails
 the export: a build PCGen refuses is fixed in builds.tsv or pcgen-names.tsv, never left out.
 Every ability score is 14 (the charbuild_remainder_generate.py pattern); builds.tsv carries none.
+
+A named character taken from a printing is a row of `named-builds.tsv` beside builds.tsv: builds.tsv's columns plus
+`scores` (`STR=13;DEX=18;...`, the .pcg's base scores), `align` (PCGen's key, `CG`) and `custom` (`;`-separated
+things Pathfinder has no record of; they stay out of the .pcg and are added through the app's Custom tab). Its
+folder holds `conversion-notes.md`, one `- <choice>: ...` line per choice (`named_choices`).
 """
 
 import argparse
@@ -35,6 +40,8 @@ import check_builds  # noqa: E402
 
 FIXTURES = os.path.join(REPO, "tests", "fixtures", "pcg_characters")
 NAMES_TSV = os.path.join(FIXTURES, "pcgen-names.tsv")
+NAMED_TSV = os.path.join(FIXTURES, "named-builds.tsv")
+NAMED_COLUMNS = check_builds.COLUMNS + ["scores", "align", "custom"]
 
 # The PCGen books searched, in the order a name found in two books is taken from.
 BOOK_ORDER = [
@@ -252,7 +259,7 @@ _ENH = re.compile(r"^\+(\d)\s+")
 _QTY = re.compile(r"^(.*?)\s+x(\d+)$")
 _STR = re.compile(r"^(.*?)\s+\(\+(\d) Str\)$")
 MATERIALS = ["mithral", "adamantine", "cold iron", "darkwood", "dragonhide"]
-SPECIALS = ["keen", "holy", "flaming", "bane", "glamered", "shadow"]
+SPECIALS = ["keen", "holy", "flaming", "frost", "defending", "bane", "glamered", "shadow"]
 
 
 class Missing(Exception):
@@ -383,6 +390,27 @@ class Resolver:
         return text, line, tok, qty
 
 
+def read_named(path=NAMED_TSV):
+    """the rows of `named-builds.tsv`; none when the file is absent"""
+    if not os.path.isfile(path):
+        return []
+    with open(path, newline="") as f:
+        reader = csv.DictReader([ln for ln in f if not ln.startswith("#")], delimiter="\t")
+        if reader.fieldnames != NAMED_COLUMNS:
+            raise SystemExit(f"{path}: columns {reader.fieldnames} differ from {NAMED_COLUMNS}")
+        return list(reader)
+
+
+def named_choices(row):
+    """every choice a named row makes, each the head of one `conversion-notes.md` line"""
+    out = [f"class {c}" for c, _ in check_builds.parse_classes(row["classes"])]
+    out += [f"race {row['race']}", f"scores {row['scores']}", f"align {row['align']}"]
+    out += [f"feat {x}" for x in row["feats"].split(";") if x]
+    out += [f"{slot} {x}" for slot in check_builds.SLOTS for x in row[slot].split(";") if x]
+    out += [f"custom {x}" for x in row["custom"].split(";") if x]
+    return out
+
+
 # ---------------------------------------------------------------- the .pcg
 
 
@@ -444,8 +472,9 @@ def build_pcg(row, resolver):
     lines += [f"CAMPAIGN:{b}" for b in books]
     lines += ["VERSION:6.09.08.RC1", "GAMEMODE:Pathfinder_RPG", "CHARACTERTYPE:PC", "PURCHASEPOINTS:N",
               "AUTOSPELLS:Y", f"CHARACTERNAME:{row['slug']}", "PLAYERNAME:make_build_characters", ""]
-    lines += [f"STAT:{s}|SCORE:{ABILITY_SCORE}" for s in ("STR", "DEX", "CON", "INT", "WIS", "CHA")]
-    lines += ["ALIGN:TN", f"RACE:{race}", ""] + class_lines + hp_lines
+    scores = dict(p.split("=") for p in row.get("scores", "").split(";") if p)
+    lines += [f"STAT:{s}|SCORE:{scores.get(s, ABILITY_SCORE)}" for s in ("STR", "DEX", "CON", "INT", "WIS", "CHA")]
+    lines += [f"ALIGN:{row.get('align') or 'TN'}", f"RACE:{race}", ""] + class_lines + hp_lines
     lines += ["EXPERIENCE:0", "EXPERIENCETABLE:Medium", ""] + extra + feats + [""]
     lines += [f"EQUIPNAME:{ln}|OUTPUTORDER:{i}|QUANTITY:{q:.1f}" for i, (_, ln, q) in enumerate(equip)]
     lines += ["EQUIPSET:Default Set|ID:0.1|USETEMPMODS:Y"] + sets + ["CALCEQUIPSET:0.1", ""]
@@ -524,6 +553,7 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("action", choices=["write", "export", "books"])
     p.add_argument("--builds", default=os.path.join(FIXTURES, "builds.tsv"))
+    p.add_argument("--named", default=NAMED_TSV, help="the named characters' rows; a missing file adds none")
     p.add_argument("--out", default=FIXTURES)
     p.add_argument("--only", nargs="*")
     p.add_argument("--jobs", type=int, default=4)
@@ -534,6 +564,7 @@ def main(argv=None):
               file=sys.stderr)
         return 2
     _, rows = check_builds.read_builds(a.builds)
+    rows += read_named(a.named)
     if a.only:
         rows = [r for r in rows if r["slug"] in a.only]
     resolver = Resolver(Index(a.pcgen_root), read_names())

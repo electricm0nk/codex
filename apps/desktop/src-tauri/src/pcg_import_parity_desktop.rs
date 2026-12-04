@@ -446,12 +446,22 @@ fn verdict(build: &str, measured: &BTreeSet<String>, listed: &[String]) -> Vec<S
     new.chain(gone).collect()
 }
 
-/// Compares one committed build and holds it to the committed list.
-fn held_to_the_list(build: &str, pcg: &Path, export: &str) {
+/// Compares one committed build and holds it to the committed list: its failures, by name.
+fn held_to_the_list(build: &str, pcg: &Path, export: &str) -> Vec<String> {
     let mut result = gate(build, pcg, export, &ledger(&repo_root().join(HARNESS).join(LEDGER), true));
     println!("{build} (desktop): fields compared {}, equal {}, ruled {}, differences {}", result.fields, result.equal, result.ruled, result.differences.len());
     result.failures.extend(verdict(build, &result.differences, &listed(DIFFERENCES)));
-    assert!(result.failures.is_empty(), "{} failures:\n{}", result.failures.len(), result.failures.join("\n"));
+    result.failures
+}
+
+/// Every build's failures, each build checked even after one fails, so one `PCG_PARITY_OUT` run writes
+/// every build's list.
+fn every_build_failure(builds: impl IntoIterator<Item = String>, mut check: impl FnMut(&str) -> Vec<String>) -> Vec<String> {
+    builds.into_iter().flat_map(|build| check(&build)).collect()
+}
+
+fn assert_no_failure(failures: &[String]) {
+    assert!(failures.is_empty(), "{} failures:\n{}", failures.len(), failures.join("\n"));
 }
 
 fn sample(name: &str) {
@@ -461,7 +471,7 @@ fn sample(name: &str) {
         return;
     }
     let export = std::fs::read_to_string(repo_root().join(HARNESS).join("exports").join(format!("{name}.txt"))).expect("the committed export; run run.sh");
-    held_to_the_list(name, &pcg, &export);
+    assert_no_failure(&held_to_the_list(name, &pcg, &export));
 }
 
 /// Every committed test character: `(folder name, its .pcg, its .values.txt)`.
@@ -507,14 +517,17 @@ fn pcg_import_parity_desktop_pf_goldielocks() {
 #[test]
 #[ignore = "slow"]
 fn pcg_import_parity_desktop_committed_characters() {
-    for (build, pcg, export) in committed_characters() {
-        let export = std::fs::read_to_string(&export).expect("the character's export");
+    let characters: BTreeMap<String, (PathBuf, PathBuf)> = committed_characters().into_iter().map(|(build, pcg, export)| (build, (pcg, export))).collect();
+    let failures = every_build_failure(characters.keys().cloned(), |build| {
+        let (pcg, export) = &characters[build];
+        let export = std::fs::read_to_string(export).expect("the character's export");
         if export.lines().any(|line| line.starts_with("name=")) {
             println!("{build}: a Starfinder character (the sidecar's gate compares it)");
-            continue;
+            return Vec::new();
         }
-        held_to_the_list(&build, &pcg, &export);
-    }
+        held_to_the_list(build, pcg, &export)
+    });
+    assert_no_failure(&failures);
 }
 
 #[test]
@@ -553,6 +566,17 @@ fn pcg_import_parity_desktop_a_value_the_sheet_lacks_is_a_difference_and_is_name
     let injected = BTreeSet::from(["a_build\thp\t2\t1".to_owned(), "a_build\tac\t24\t19".to_owned()]);
     assert_eq!(verdict("a_build", &injected, &listed), ["a difference the committed list does not hold: a_build\tac\t24\t19"]);
     assert!(verdict("a_build", &BTreeSet::new(), &listed)[0].contains("no longer measured"));
+}
+
+#[test]
+fn pcg_import_parity_desktop_every_build_is_compared_before_the_gate_fails() {
+    let mut seen = Vec::new();
+    let failures = every_build_failure(["a", "b", "c"].map(str::to_owned), |build| {
+        seen.push(build.to_owned());
+        if build == "a" { Vec::new() } else { vec![format!("{build}: a difference")] }
+    });
+    assert_eq!(seen, ["a", "b", "c"], "a failing build does not stop the builds after it");
+    assert_eq!(failures, ["b: a difference", "c: a difference"]);
 }
 
 #[test]

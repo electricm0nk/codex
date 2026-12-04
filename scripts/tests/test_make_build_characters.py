@@ -23,7 +23,8 @@ FIXTURES = os.path.join(REPO_ROOT, "tests", "fixtures", "pcg_characters")
 
 
 def _rows():
-    return check_builds.read_builds(os.path.join(FIXTURES, "builds.tsv"))[1]
+    """the drawn set (builds.tsv) and the named characters taken from a printing (named-builds.tsv)"""
+    return check_builds.read_builds(os.path.join(FIXTURES, "builds.tsv"))[1] + M.read_named(M.NAMED_TSV)
 
 
 class CommittedCharacters(unittest.TestCase):
@@ -65,6 +66,32 @@ class CommittedCharacters(unittest.TestCase):
                 with open(os.path.join(out, r["slug"], f"{r['slug']}.pcg")) as a, \
                         open(os.path.join(FIXTURES, r["slug"], f"{r['slug']}.pcg")) as b:
                     self.assertEqual(a.read(), b.read(), r["slug"])
+
+
+class NamedCharacters(unittest.TestCase):
+    """A named character keeps its printing's ability scores and alignment, and every choice of its row has a line
+    in the folder's `conversion-notes.md`; a thing Pathfinder lacks is in the row's `custom` column, not the .pcg."""
+
+    def test_a_named_row_writes_its_scores_and_alignment(self):
+        row = dict(M.read_named(M.NAMED_TSV)[0])
+        with open(os.path.join(FIXTURES, row["slug"], f"{row['slug']}.pcg")) as f:
+            pcg = f.read()
+        for pair in row["scores"].split(";"):
+            stat, score = pair.split("=")
+            self.assertRegex(pcg, rf"(?m)^STAT:{stat}\|SCORE:{score}$", row["slug"])
+        self.assertRegex(pcg, rf"(?m)^ALIGN:{row['align']}$", row["slug"])
+        for custom in [c for c in row["custom"].split(";") if c]:
+            self.assertNotIn(custom, pcg, f"{row['slug']}: {custom} is the Custom tab's, not PCGen's")
+
+    def test_every_choice_of_a_named_row_has_a_conversion_note(self):
+        for row in M.read_named(M.NAMED_TSV):
+            with open(os.path.join(FIXTURES, row["slug"], "conversion-notes.md")) as f:
+                notes = [ln for ln in f.read().splitlines() if ln.startswith("- ")]
+            choices = M.named_choices(row)
+            self.assertGreater(len(choices), 0)
+            for choice in choices:
+                hits = [ln for ln in notes if ln.startswith(f"- {choice}:")]
+                self.assertEqual(len(hits), 1, f"{row['slug']}: one note line for {choice!r}")
 
 
 class LoadCheck(unittest.TestCase):
