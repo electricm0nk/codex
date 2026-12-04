@@ -234,7 +234,7 @@ deferrals P-3 and P-4. An earlier quote that says "stc-46" is kept as the operat
   lab runbook's Reset paragraph records the same procedure; the operator then confirmed to the lead directly, 2026-12-04: "switch is authorized"; the `token` method is
   not used); (3) it switches on for cards dispatched after C3 lands; a card that is
   running finishes the old way.
-- **Two guests, 2026-12-04 (relayed by the owner's other session, which quoted the operator):** "make sure that
+- **Two guests, 2026-12-04 (relayed by the owner's other session, which quoted the operator; the operator confirmed to the lead directly: "the note from the other agent about test-02 is authorized"):** "make sure that
   the availability of those two test machines are now to be considered doctrine for it's run and all future runs.
   They are to be considered 'fast lanes, both' not the only lanes. If they are busy or unavailable, local lanes can
   be utilized." So: `test-01` (ssh port 2222, reset field `url`) and `test-02` (ssh port 2223, reset field `url2`)
