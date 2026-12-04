@@ -147,12 +147,13 @@ pub(crate) fn imported_favored_bonuses(root: &Path) -> i64 {
         .unwrap_or(0)
 }
 
-/// A sub-tab's budget; Favored Class with the imported bonuses spent.
+/// A sub-tab's budget; Favored Class with the imported bonuses spent; with the Custom tab's `ability_pool:<sub-tab>` grants.
 fn budget_at_root(root: &Path, package: &codex::rules_core::sheet_rule::SheetRulePackage, input: &CharacterInput, subtab: SubTab) -> codex::rules_core::ability_budget::AbilityBudget {
-    match subtab {
+    let budget = match subtab {
         SubTab::FavoredClass => favored_class_budget(package, input, imported_favored_bonuses(root)),
         _ => ability_budget(package, input, subtab),
-    }
+    };
+    budget.with_custom_grants(&crate::character_custom::pick_grants(&crate::character_custom::custom_or_empty(root), subtab.id()))
 }
 
 fn subtab_of(id: &str) -> Result<SubTab, String> {
@@ -336,7 +337,8 @@ pub(crate) fn add_ability_selection_at_root(
             let level = budget
                 .pool(pool)
                 .and_then(|pool| pool.next_pick_level())
-                .or_else(|| flags.contains(&OverrideFlag::IgnoreAbilityBudget).then_some(character_level))
+                // A pick a Custom tab grant makes room for lands on the character's level, as an override's does.
+                .or_else(|| (flags.contains(&OverrideFlag::IgnoreAbilityBudget) || budget.custom_room() > 0).then_some(character_level))
                 .ok_or_else(|| format!("The {pool} pool has no grant left to charge '{}' to", option.label))?;
             let pick = AbilitySelection { subtab: subtab.id().to_owned(), pool: pool.to_owned(), record_key: record_key.to_owned(), level, target };
             mutate_saved_character_admitting_at_root(root, saved_at, admit(option_id), |input| input.chosen.ability_selections.push(pick))
@@ -471,6 +473,37 @@ mod tests {
         remove_ability_selection_at_root(&root, "traits", "trait:trait_acrobat", SAVED_AT).expect("remove");
         assert_eq!(held_traits(&root), ["trait:trait_axe_to_grind"]);
         assert!(list_ability_options_at_root(&root, "no_such_subtab").is_err(), "a sub-tab with no engine budget is refused");
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// `decisions.md §3`: a Custom tab add on the Traits sub-tab is one more pick; removing it leaves the sub-tab one over.
+    #[test]
+    fn abilities_a_custom_pick_grant_admits_a_pick_past_the_full_pool_and_removing_it_leaves_one_over() {
+        let root = aldric_root("custom-pick-grant");
+        add_ability_selection_at_root(&root, "traits", "trait:trait_acrobat", SAVED_AT).expect("first trait");
+        add_ability_selection_at_root(&root, "traits", "trait:trait_axe_to_grind", SAVED_AT).expect("a Combat trait");
+        let refusal = add_ability_selection_at_root(&root, "traits", "trait:trait_air_touched", SAVED_AT).expect_err("a third trait");
+        assert!(refusal.contains("traits pool"), "{refusal}");
+
+        let mut custom = crate::character_custom::load_character_custom_at_root(&root).expect("custom");
+        let grant = crate::character_custom::CustomGrantDto {
+            id: "gm-trait".to_owned(),
+            label: "Campaign trait".to_owned(),
+            target: "ability_pool:traits".to_owned(),
+            value: 1,
+            reason: "the GM's campaign gives one".to_owned(),
+        };
+        custom.grants.push(grant);
+        crate::character_custom::save_character_custom_at_root(&root, &custom, SAVED_AT).expect("a +1 pick grant saves");
+        let row = |id: &str| list_ability_options_at_root(&root, "traits").expect("options").budget.into_iter().find(|r| r.id == id).map(|r| r.value);
+        assert_eq!(row("abilities.budget.traits.custom.remaining"), Some(1));
+        add_ability_selection_at_root(&root, "traits", "trait:trait_air_touched", SAVED_AT).expect("the grant makes room");
+        assert!(admitted(&root).is_empty(), "admitted with no override flag");
+        assert_eq!(row("abilities.budget.traits.custom.remaining"), Some(0));
+
+        custom.grants.clear();
+        crate::character_custom::save_character_custom_at_root(&root, &custom, SAVED_AT).expect("removing the grant saves");
+        assert_eq!(row("abilities.budget.traits.traits.remaining"), Some(-1), "one over its maximum");
         std::fs::remove_dir_all(&root).ok();
     }
 
@@ -623,7 +656,7 @@ mod tests {
     fn racial_feat_pool(root: &Path) -> i64 {
         let input = SavedCharacterStore::load(root).expect("reload").character_input;
         let base = compute_pilot_base_chassis(&input);
-        let budget = crate::character_hub::feat_budget_for(&input, &base).expect("feat budget");
+        let budget = crate::character_hub::feat_budget_for(&input, &base, &Default::default()).expect("feat budget");
         budget.pools().iter().find(|pool| pool.id == "racial").map_or(0, |pool| pool.granted)
     }
 

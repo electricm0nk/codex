@@ -370,7 +370,7 @@ fn rows_of_a_character_with_no_ledger(input: &CharacterInput, custom: &Character
     let level = character_level(input);
     let at_levels: Vec<CharacterInput> = (1..=level).map(|at| input_at_level(input, at)).collect();
     let bases: Vec<PilotBaseChassisComputation> = at_levels.iter().map(compute_pilot_base_chassis).collect();
-    let budgets = at_levels.iter().zip(&bases).map(|(at, base)| feat_budget_for(at, base)).collect::<Result<Vec<_>, _>>()?;
+    let budgets = at_levels.iter().zip(&bases).map(|(at, base)| feat_budget_for(at, base, custom)).collect::<Result<Vec<_>, _>>()?;
 
     let mut feats = feat_slot_levels(&input.chosen.selected_feats, &budgets).into_iter();
     let mut spells = SpellSlots::of(&at_levels, &bases);
@@ -754,14 +754,15 @@ fn gained_each_level(totals: impl Iterator<Item = i64>) -> Vec<i64> {
 /// load will write. An unreadable file is an error, not an empty history.
 pub(crate) fn list_progression_ledger_at_root(root: &Path) -> Result<ProgressionLedgerDto, String> {
     let input = SavedCharacterStore::load(root).map_err(|err| err.message)?.character_input;
+    let custom = load_character_custom_at_root(root)?;
     let ledger = match load_character_ledger_at_root(root)? {
         Some(ledger) => ledger,
-        None => rows_of_a_character_with_no_ledger(&input, &load_character_custom_at_root(root)?)?,
+        None => rows_of_a_character_with_no_ledger(&input, &custom)?,
     };
     let level = character_level(&input);
     let at_levels: Vec<CharacterInput> = (1..=level).map(|at| input_at_level(&input, at)).collect();
     let bases: Vec<PilotBaseChassisComputation> = at_levels.iter().map(compute_pilot_base_chassis).collect();
-    let budgets = at_levels.iter().zip(&bases).map(|(at, base)| feat_budget_for(at, base)).collect::<Result<Vec<_>, _>>()?;
+    let budgets = at_levels.iter().zip(&bases).map(|(at, base)| feat_budget_for(at, base, &custom)).collect::<Result<Vec<_>, _>>()?;
 
     let feat_names: Vec<(String, String)> = build_feat_catalog().entries.into_iter().map(|entry| (entry.key, entry.name)).collect();
     let mut result = ProgressionLedgerDto::default();

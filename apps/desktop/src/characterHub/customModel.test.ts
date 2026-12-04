@@ -63,6 +63,8 @@ function verifiesBlankEntriesAreNamedProblemsNotSilentlyDropped() {
   assert(customProblems({ ...EMPTY_CUSTOM, feats: [newRecord('f1')] })[0]!.includes('feat'), 'and says which kind');
   assertEqual(customProblems(withGrants({ ...newGrant('g'), value: 1 })).length, 1, 'a grant with no label is a problem');
   assertEqual(customProblems(withGrants({ ...grant('g', 'ability:wisdom', 99) })).length, 1, 'a grant over the limit is a problem');
+  assertEqual(customProblems(withGrants({ ...grant('g', 'feat_budget', 0) })).length, 1, 'a count add below +1 is a problem');
+  assertEqual(customProblems(withGrants({ ...grant('g', 'ability_pool:traits', 2) })).length, 0, 'a +2 trait picks add is fine');
   const stat = { ...newRecord('e1'), name: 'Thing', stats: [{ label: '', value: '1d8' }] };
   assertEqual(customProblems({ ...EMPTY_CUSTOM, equipment: [stat] }).length, 1, 'a stat line with no label is a problem');
 }
@@ -71,6 +73,8 @@ function verifiesLabelsAndSummaries() {
   assertEqual(grantTargetLabel('ability:wisdom'), 'Wisdom score', 'ability targets read as scores');
   assertEqual(grantTargetLabel('hit_points'), 'Hit points', 'hit points');
   assertEqual(grantTargetLabel('skill_points'), 'Skill points', 'skill points');
+  assertEqual(grantTargetLabel('feat_budget'), 'Feats (count)', 'the feat count add');
+  assertEqual(grantTargetLabel('ability_pool:class_features'), 'Class feature picks (count)', 'an ability pool add, by sub-tab');
   assertEqual(customIsEmpty(EMPTY_CUSTOM), true, 'empty is empty');
   assertEqual(EMPTY_CUSTOM.conditions.length, 0, 'a new character has no conditions (the sheet shows Normal)');
   const custom: CharacterCustom = {

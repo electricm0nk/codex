@@ -947,15 +947,17 @@ pub(crate) fn sheet_lines_for(
     }
 }
 
-/// The character's feat pools, read through the same package and racial traits as its sheet lines.
+/// The character's feat pools, read through the same package and racial traits as its sheet lines, with the
+/// Custom tab's `feat_budget` grants (`custom`; a draft has none).
 pub(crate) fn feat_budget_for(
     input: &CharacterInput,
     base: &PilotBaseChassisComputation,
+    custom: &CharacterCustomDto,
 ) -> Result<codex::rules_core::feat_budget::FeatBudget, String> {
     let package = sheet_rule_package().as_ref().map_err(Clone::clone)?;
     let race_traits: Vec<String> =
         resolve_racial_traits_for_character(input).applied_traits.iter().map(|t| t.key.clone()).collect();
-    Ok(codex::rules_core::feat_budget::feat_budget(package, input, base, &race_traits))
+    Ok(codex::rules_core::feat_budget::feat_budget(package, input, base, &race_traits).with_custom_grants(&crate::character_custom::feat_grants(custom)))
 }
 
 /// Whether a feat's record lets it be taken again (PCGen `MULT:YES`, proved in `body_slots.rs`). A
@@ -1016,14 +1018,14 @@ fn comparable_target(target: &str) -> String {
 
 /// `feats.budget.*` rows for the sheet. An unreadable package serves none: the sheet says so through
 /// `sheet_rules_unavailable_reason`, and the add path refuses with the same reason.
-fn feat_budget_rows(input: &CharacterInput, base: &PilotBaseChassisComputation) -> Vec<ExplanationDto> {
-    feat_budget_for(input, base).map_or_else(|_| Vec::new(), |budget| map_explanations_dto(&budget.explanation_rows()))
+fn feat_budget_rows(input: &CharacterInput, base: &PilotBaseChassisComputation, custom: &CharacterCustomDto) -> Vec<ExplanationDto> {
+    feat_budget_for(input, base, custom).map_or_else(|_| Vec::new(), |budget| map_explanations_dto(&budget.explanation_rows()))
 }
 
 /// `abilities.budget.<subtab>.*` rows for every Abilities sub-tab with an engine budget (SD-43 E3.2).
 /// An unreadable package serves none, as [`feat_budget_rows`] does. Read at the current level only
 /// (SD-43 E3.4): the sub-tab's own list names the level each Class Features pick opened at.
-pub(crate) fn ability_budget_rows(input: &CharacterInput) -> Vec<ExplanationDto> {
+pub(crate) fn ability_budget_rows(input: &CharacterInput, custom: &CharacterCustomDto) -> Vec<ExplanationDto> {
     use codex::rules_core::ability_budget::{ability_budget_now, SubTab};
     sheet_rule_package().as_ref().map_or_else(
         |_| Vec::new(),
@@ -1032,7 +1034,10 @@ pub(crate) fn ability_budget_rows(input: &CharacterInput) -> Vec<ExplanationDto>
             SubTab::ALL
                 .iter()
                 .filter(|subtab| **subtab != SubTab::FavoredClass)
-                .flat_map(|subtab| map_explanations_dto(&ability_budget_now(package, input, *subtab).explanation_rows()))
+                .flat_map(|subtab| {
+                    let grants = crate::character_custom::pick_grants(custom, subtab.id());
+                    map_explanations_dto(&ability_budget_now(package, input, *subtab).with_custom_grants(&grants).explanation_rows())
+                })
                 .collect()
         },
     )
@@ -2105,13 +2110,13 @@ const DISPLACEABLE_SEEDED_FEATS: [(&str, &str); 2] =
 fn seat_picked_feats(input: &mut CharacterInput, feat_policy: FeatPolicy) -> Result<(), Vec<DiagnosticDto>> {
     let unavailable = |message: String| vec![create_diagnostic("create.feat_prereqs_unavailable", message)];
     let base = compute_pilot_base_chassis(input);
-    let mut budget = feat_budget_for(input, &base).map_err(unavailable)?;
+    let mut budget = feat_budget_for(input, &base, &CharacterCustomDto::default()).map_err(unavailable)?;
     for (seeded, slot) in DISPLACEABLE_SEEDED_FEATS {
         if budget.over_by() == 0 {
             break;
         }
         if remove_seeded_feat(input, seeded, slot) {
-            budget = feat_budget_for(input, &base).map_err(unavailable)?;
+            budget = feat_budget_for(input, &base, &CharacterCustomDto::default()).map_err(unavailable)?;
         }
     }
     if feat_policy == FeatPolicy::Enforce && budget.over_by() > 0 {
@@ -2271,7 +2276,7 @@ fn draft_sheet_preview_impl(request: &CreateCharacterRequest) -> Result<DraftShe
     Ok(DraftSheetPreviewDto {
         initiative,
         encumbrance,
-        feat_budget: feat_budget_rows(&input, &receipt.base),
+        feat_budget: feat_budget_rows(&input, &receipt.base, &CharacterCustomDto::default()),
     })
 }
 
@@ -3095,8 +3100,8 @@ fn load_saved_character_and_weapon_copies_at_root(root: &Path) -> Result<(LoadSa
     // `contract::to_pilot_receipt`'s own reasoning for the identical pair.
     let mut explanations = map_explanations_dto(&corpus_receipt.base.explanations);
     explanations.extend(sheet_skill_trait_modifier_rows(&sheet_input));
-    explanations.extend(feat_budget_rows(&sheet_input, &corpus_receipt.base));
-    explanations.extend(ability_budget_rows(&sheet_input));
+    explanations.extend(feat_budget_rows(&sheet_input, &corpus_receipt.base, &custom));
+    explanations.extend(ability_budget_rows(&sheet_input, &custom));
     budget_from_the_saved_intelligence(&mut explanations, &saved_input, &sheet_input);
     // In hand, then carried, then the Unarmed row (`decisions.md §9, §22`); its attack rows beside.
     // A carried weapon's rows as if wielded in the main hand (`decisions.md §9`); a row in hand wins.
@@ -5350,11 +5355,12 @@ pub(crate) fn add_feat_selection_enforcing_prerequisites_at_root(
     if let Some(refusal) = duplicate_feat_refusal(package, &envelope.character_input, feat_id, target) {
         return Err(refusal);
     }
-    let overrides = custom_or_empty(root).overrides;
+    let custom = custom_or_empty(root);
+    let overrides = custom.overrides;
     let base = compute_pilot_base_chassis(&envelope.character_input);
     let mut admitted = Vec::new();
     let mut admit = |flag| admitted.push(AdmittedRecordDto::new(AdmittedKind::Feat, feat_id, flag));
-    if let Some(refusal) = feat_budget_for(&envelope.character_input, &base)?.refusal(package, feat_id) {
+    if let Some(refusal) = feat_budget_for(&envelope.character_input, &base, &custom)?.refusal(package, feat_id) {
         if !overrides.ignore_feat_budget {
             return Err(refusal);
         }
@@ -11638,6 +11644,8 @@ mod tests {
             (CharacterCustomDto { feats: vec![record("f1", "   ")], ..Default::default() }, "name"),
             (CharacterCustomDto { grants: vec![grant("g1", "ability:luck", 1)], ..Default::default() }, "target"),
             (CharacterCustomDto { grants: vec![grant("g1", "ability:wisdom", 99)], ..Default::default() }, "value"),
+            (CharacterCustomDto { grants: vec![grant("g1", "ability_pool:archetype", 1)], ..Default::default() }, "target"),
+            (CharacterCustomDto { grants: vec![grant("g1", "feat_budget", -1)], ..Default::default() }, "at least 1"),
             (CharacterCustomDto { grants: vec![grant("g1", "hit_points", 1), grant("g1", "hit_points", 2)], ..Default::default() }, "duplicate"),
             (CharacterCustomDto { equipment: vec![CustomRecordDto { stats: vec![CustomStatDto { label: String::new(), value: "x".to_owned() }], ..record("e1", "Thing") }], ..Default::default() }, "stat"),
             (CharacterCustomDto { spells: vec![CustomRecordDto { description: "x".repeat(10_001), ..record("s1", "Long") }], ..Default::default() }, "description"),
@@ -13205,7 +13213,7 @@ mod tests {
     /// What the sheet's badge reads: the room left in every pool. The drawer must agree with it.
     fn progression_ledger_budget_room(root: &Path) -> i64 {
         let input = SavedCharacterStore::load(root).unwrap().character_input;
-        let budget = feat_budget_for(&input, &compute_pilot_base_chassis(&input)).unwrap();
+        let budget = feat_budget_for(&input, &compute_pilot_base_chassis(&input), &CharacterCustomDto::default()).unwrap();
         budget.pools().iter().map(|pool| pool.remaining().max(0)).sum()
     }
 
@@ -13577,7 +13585,7 @@ mod tests {
             ]),
         );
         let input = SavedCharacterStore::load(&root).unwrap().character_input;
-        let budget = feat_budget_for(&input, &compute_pilot_base_chassis(&input)).unwrap();
+        let budget = feat_budget_for(&input, &compute_pilot_base_chassis(&input), &CharacterCustomDto::default()).unwrap();
         assert_eq!(budget.over_by(), 2, "the rows with no level are the feats the badge counts");
         std::fs::remove_dir_all(&dir).ok();
     }
@@ -17289,7 +17297,7 @@ mod tests {
         let granted = |class: &str, level: u8, pool: &str| {
             let input = compose_character_input(&request_for_class("race:elf", class, level));
             let base = compute_pilot_base_chassis(&input);
-            feat_budget_for(&input, &base).expect("budget").pool(pool).map(|p| p.granted)
+            feat_budget_for(&input, &base, &CharacterCustomDto::default()).expect("budget").pool(pool).map(|p| p.granted)
         };
         assert_eq!(granted("class:swashbuckler", 3, "swashbuckler_bonus_feats"), None);
         assert_eq!(granted("class:swashbuckler", 20, "swashbuckler_bonus_feats"), Some(5));
@@ -17443,7 +17451,7 @@ mod tests {
             for race in ["race:human", "race:elf"] {
                 let input = compose_character_input(&request_for_class(race, class_id, 1));
                 let base = compute_pilot_base_chassis(&input);
-                let budget = feat_budget_for(&input, &base).expect("budget");
+                let budget = feat_budget_for(&input, &base, &CharacterCustomDto::default()).expect("budget");
                 assert_eq!(budget.over_by(), 0, "{race} {class_id}: {:?} {:?}", input.chosen.selected_feats, budget.pools());
                 checked += 1;
             }
@@ -18837,6 +18845,36 @@ mod tests {
         overrides_set(&root, |flags| flags.ignore_feat_budget = true);
         assert_worn(&add_feat_selection_enforcing_prerequisites_at_root(&root, "Toughness", None, OVERRIDES_AT).expect("admitted"));
         assert!(saved_feats(&root).contains(&"Toughness".to_owned()));
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// `decisions.md §3`: past the maximum the way in is a Custom tab add with a note, not a switch.
+    #[test]
+    fn a_custom_feat_grant_raises_the_feat_maximum_and_removing_it_leaves_the_character_one_over() {
+        let root = overrides_fighter("custom-feat-grant", 1);
+        let error = add_feat_selection_enforcing_prerequisites_at_root(&root, "Toughness", None, OVERRIDES_AT).expect_err("the budget is spent");
+        assert!(error.contains("pool"), "{error}");
+
+        let mut custom = load_character_custom_at_root(&root).unwrap();
+        let boon = crate::character_custom::CustomGrantDto {
+            id: "boon".to_owned(),
+            label: "Boon".to_owned(),
+            target: "feat_budget".to_owned(),
+            value: 1,
+            reason: "granted after defeating the big bad guy".to_owned(),
+        };
+        custom.grants.push(boon);
+        save_character_custom_at_root(&root, &custom, OVERRIDES_AT).expect("a +1 feat grant saves");
+        assert!(!custom.overrides.ignore_feat_budget);
+        assert_worn(&add_feat_selection_enforcing_prerequisites_at_root(&root, "Toughness", None, OVERRIDES_AT).expect("the grant makes room"));
+        assert!(saved_feats(&root).contains(&"Toughness".to_owned()));
+        let input = SavedCharacterStore::load(&root).unwrap().character_input;
+        assert!(crate::character_ledger::admitted_records_at_root(&root, &input).is_empty(), "admitted with no override flag");
+
+        custom.grants.clear();
+        save_character_custom_at_root(&root, &custom, OVERRIDES_AT).expect("removing the grant saves");
+        let error = add_feat_selection_enforcing_prerequisites_at_root(&root, "Endurance", None, OVERRIDES_AT).expect_err("over the maximum");
+        assert!(error.contains("over its feat budget by 1"), "{error}");
         std::fs::remove_dir_all(&root).ok();
     }
 

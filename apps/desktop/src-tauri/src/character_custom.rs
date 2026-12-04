@@ -7,7 +7,8 @@
 //!   ability score itself, the same place a racial adjustment already lives, so AC, saves, attacks,
 //!   skills and hit points all follow from the engine; no second, display-only "twin" is kept.
 //!   Editing or removing a grant applies only the difference. `hit_points` and `skill_points`
-//!   grants are read by the sheet (the hit point total and the skill point pool).
+//!   grants are read by the sheet (the hit point total and the skill point pool). `feat_budget` and
+//!   `ability_pool:<sub-tab>` grants raise a count's maximum; the engine's budget still polices it.
 //! * **Records** are things the rules corpus does not have: a custom feat, piece of equipment,
 //!   spell or magic device, each a name, a description and free-form stat lines. They are listed on
 //!   the sheet and printed.
@@ -60,7 +61,8 @@ const BONUS_TYPES: [&str; 18] = [
 /// The prefix naming a custom item to `set_equipment_active_state`, as `list_held_equipment` lists it.
 pub(crate) const CUSTOM_ITEM_PREFIX: &str = "custom:";
 
-/// One number the GM changed: `target` is `ability:<name>`, `hit_points` or `skill_points`.
+/// One number the GM changed: `target` is `ability:<name>`, `hit_points`, `skill_points`, `feat_budget` (more
+/// feats) or `ability_pool:<sub-tab>` (more picks on an Abilities sub-tab).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct CustomGrantDto {
@@ -301,13 +303,18 @@ pub(crate) fn validate_custom(custom: &CharacterCustomDto) -> Result<(), String>
         }
         let target_ok = match grant.target.strip_prefix("ability:") {
             Some(name) => ABILITIES.contains(&name),
-            None => grant.target == "hit_points" || grant.target == "skill_points",
+            None => ["hit_points", "skill_points", FEAT_GRANT_TARGET].contains(&grant.target.as_str()) || is_pick_grant_target(&grant.target),
         };
         if !target_ok {
             return Err(format!(
-                "the grant {:?} has an unknown target {:?} (use ability:<name>, hit_points or skill_points)",
-                grant.label, grant.target
+                "the grant {:?} has an unknown target {:?} (use ability:<name>, hit_points, skill_points, {FEAT_GRANT_TARGET} or {PICK_GRANT_PREFIX}<{}>)",
+                grant.label,
+                grant.target,
+                PICK_GRANT_SUBTABS.join("|")
             ));
+        }
+        if grant.value < 1 && (grant.target == FEAT_GRANT_TARGET || is_pick_grant_target(&grant.target)) {
+            return Err(format!("the grant {:?} adds {} to a count; an add is at least 1", grant.label, grant.value));
         }
         if grant.value.abs() > MAX_GRANT_VALUE {
             return Err(format!("the grant {:?} has value {}, outside -{MAX_GRANT_VALUE}..={MAX_GRANT_VALUE}", grant.label, grant.value));
@@ -324,6 +331,40 @@ pub(crate) fn validate_custom(custom: &CharacterCustomDto) -> Result<(), String>
         return Err(format!("the rest and recovery text is over {MAX_DESCRIPTION} characters"));
     }
     Ok(())
+}
+
+/// The grant target that adds feats to the feat budget.
+const FEAT_GRANT_TARGET: &str = "feat_budget";
+/// `ability_pool:<sub-tab>`: a grant that adds picks to an Abilities sub-tab's budget.
+const PICK_GRANT_PREFIX: &str = "ability_pool:";
+/// The sub-tabs whose pools count picks a grant can add to. Archetype has no count; Favored Class counts levels.
+const PICK_GRANT_SUBTABS: [&str; 4] = ["traits", "class_features", "background", "misc"];
+
+fn is_pick_grant_target(target: &str) -> bool {
+    target.strip_prefix(PICK_GRANT_PREFIX).is_some_and(|subtab| PICK_GRANT_SUBTABS.contains(&subtab))
+}
+
+/// The grants to one count target, as the engine's budgets take them: the amount and the words its row names.
+fn count_grants(custom: &CharacterCustomDto, target: &str) -> Vec<(i64, String)> {
+    custom
+        .grants
+        .iter()
+        .filter(|grant| grant.target == target)
+        .map(|grant| {
+            let note = if grant.reason.trim().is_empty() { String::new() } else { format!(" ({})", grant.reason.trim()) };
+            (i64::from(grant.value), format!("the Custom tab grant {} +{}{note}", grant.label, grant.value))
+        })
+        .collect()
+}
+
+/// The Custom tab's `feat_budget` grants.
+pub(crate) fn feat_grants(custom: &CharacterCustomDto) -> Vec<(i64, String)> {
+    count_grants(custom, FEAT_GRANT_TARGET)
+}
+
+/// The Custom tab's `ability_pool:<subtab>` grants.
+pub(crate) fn pick_grants(custom: &CharacterCustomDto, subtab: &str) -> Vec<(i64, String)> {
+    count_grants(custom, &format!("{PICK_GRANT_PREFIX}{subtab}"))
 }
 
 /// The total ability-score change the grants make, in `ABILITIES` order.

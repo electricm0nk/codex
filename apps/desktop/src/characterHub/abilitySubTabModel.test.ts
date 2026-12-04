@@ -80,6 +80,16 @@ const roomless = buildAbilitySubTabModel({
   qualifiedOnly: false,
 });
 assertEqual(roomless.available[0].addBlockedBy, 'No room in the traits pool: 2 of 7 spent, 0 remaining.', 'a full pool names its rows');
+// A Custom tab grant (the engine's `custom` pool row with room) keeps Add live on a full pool.
+const granted = buildAbilitySubTabModel({
+  subtab: 'traits',
+  budget: [...budget, { id: 'abilities.budget.traits.custom.remaining', value: 1, detail: 'Granted minus spent in the custom pool' }],
+  options: [option('trait:trait_bastard', 'Bastard', 'traits')],
+  selectedIds: [],
+  search: '',
+  qualifiedOnly: false,
+});
+assertEqual(granted.available[0].addBlockedBy, null, 'a custom grant with room lets a pick past the full pool');
 // An option the engine says replaces the held pick (E3.13: another bloodline renames the creation choice) is live in a full pool.
 const swap = buildAbilitySubTabModel({
   subtab: 'traits',

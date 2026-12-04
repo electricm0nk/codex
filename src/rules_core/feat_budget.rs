@@ -31,6 +31,8 @@ pub const LEVEL_POOL: &str = "level";
 pub const RACIAL_POOL: &str = "racial";
 /// `Pool(feat)` handed out by anything else: an open feat with no list of its own.
 pub const OPEN_BONUS_POOL: &str = "bonus";
+/// The feats the GM's Custom tab grants add: an open pool that fills after every other one.
+pub const CUSTOM_POOL: &str = "custom";
 
 const EXPLANATION_PREFIX: &str = "feats.budget";
 /// The pool a class feature sits in. A feat's own chooser sits in `feat`, a temporary pick in `internal`.
@@ -144,6 +146,24 @@ impl FeatBudget {
         &self.pools
     }
 
+    /// This budget with the Custom tab's feat grants, `(amount, words)` each, as one [`CUSTOM_POOL`];
+    /// the held feats charged again. No grants, no pool.
+    pub fn with_custom_grants(self, grants: &[(i64, String)]) -> FeatBudget {
+        if grants.is_empty() {
+            return self;
+        }
+        let mut pools = self.pools;
+        pools.push(FeatPool {
+            id: CUSTOM_POOL.to_owned(),
+            granted: grants.iter().map(|(amount, _)| amount).sum(),
+            spent: 0,
+            admits: None,
+            named: Vec::new(),
+            sources: grants.iter().map(|(_, words)| words.clone()).collect(),
+        });
+        FeatBudget::settled(pools, self.held)
+    }
+
     pub fn pool(&self, id: &str) -> Option<&FeatPool> {
         self.pools.iter().find(|pool| pool.id == id)
     }
@@ -207,6 +227,7 @@ impl FeatBudget {
 fn fill_rank(pool: &FeatPool) -> u8 {
     match (pool.restricted(), pool.id.as_str()) {
         (true, _) => 0,
+        (false, CUSTOM_POOL) => 5,
         (false, LEVEL_POOL) => 4,
         (false, RACIAL_POOL) => 3,
         (false, OPEN_BONUS_POOL) => 2,
@@ -220,6 +241,7 @@ fn display_rank(pool: &FeatPool) -> u8 {
         LEVEL_POOL => 0,
         RACIAL_POOL => 1,
         OPEN_BONUS_POOL => 2,
+        CUSTOM_POOL => 4,
         _ => 3,
     }
 }

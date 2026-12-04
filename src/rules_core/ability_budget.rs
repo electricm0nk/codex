@@ -85,6 +85,8 @@ const DRAWBACK_LIMIT: i64 = 1;
 /// The trait pool and the drawback pool of the Traits sub-tab.
 pub const TRAITS_POOL: &str = "traits";
 pub const DRAWBACKS_POOL: &str = "drawbacks";
+/// The picks the GM's Custom tab grants a sub-tab: a pick past a full pool spends one.
+pub const CUSTOM_POOL: &str = "custom";
 
 /// An Abilities sub-tab with an engine budget. Feats keep `feat_budget.rs`; each later sub-tab
 /// joins here with its own card (E3.4-E3.9).
@@ -184,6 +186,29 @@ impl AbilityBudget {
         self.pools.iter().find(|pool| pool.id == id)
     }
 
+    /// This sub-tab with the Custom tab's pick grants, `(amount, words)` each, as one [`CUSTOM_POOL`]
+    /// whose spent is what the other pools hold past their grants. No grants, no pool.
+    pub fn with_custom_grants(mut self, grants: &[(i64, String)]) -> AbilityBudget {
+        if grants.is_empty() {
+            return self;
+        }
+        let spilled = self.pools.iter().map(|pool| (pool.spent - pool.granted).max(0)).sum();
+        self.pools.push(AbilityPool {
+            subtab: self.subtab,
+            id: CUSTOM_POOL.to_owned(),
+            granted: grants.iter().map(|(amount, _)| amount).sum(),
+            spent: spilled,
+            sources: grants.iter().map(|(_, words)| (None, words.clone())).collect(),
+            opened: Vec::new(),
+        });
+        self
+    }
+
+    /// The Custom tab picks not yet spent: a full pool still takes this many.
+    pub fn custom_room(&self) -> i64 {
+        self.pool(CUSTOM_POOL).map_or(0, AbilityPool::remaining)
+    }
+
     /// `abilities.budget.<subtab>.<pool>.{granted,spent,remaining}` for every pool.
     pub fn explanation_rows(&self) -> Vec<ComputationExplanation> {
         let row = |pool: &AbilityPool, field: &str, value: i64, detail: String| ComputationExplanation {
@@ -233,6 +258,7 @@ impl AbilityBudget {
         }
         if let Some(pool) = self.pool(pool_id)
             && pool.remaining() <= 0
+            && self.custom_room() <= 0
         {
             return Some(format!(
                 "No room in the {} pool: {} of {} spent (granted by {}).",

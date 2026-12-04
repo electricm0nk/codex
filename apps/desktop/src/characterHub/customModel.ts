@@ -160,7 +160,15 @@ export const GRANT_TARGETS: ReadonlyArray<{ value: string; label: string }> = [
   ...ABILITY_NAMES.map((name) => ({ value: `ability:${name}`, label: `${titleCase(name)} score` })),
   { value: 'hit_points', label: 'Hit points' },
   { value: 'skill_points', label: 'Skill points' },
+  { value: 'feat_budget', label: 'Feats (count)' },
+  { value: 'ability_pool:traits', label: 'Traits picks (count)' },
+  { value: 'ability_pool:class_features', label: 'Class feature picks (count)' },
+  { value: 'ability_pool:background', label: 'Background picks (count)' },
+  { value: 'ability_pool:misc', label: 'Misc picks (count)' },
 ];
+
+/** The grant targets that raise a count's maximum; the backend refuses one below +1. */
+const isCountTarget = (target: string): boolean => target === 'feat_budget' || target.startsWith('ability_pool:');
 
 /** The backend's `bonus_target_is_known`, as the form offers it. */
 export const BONUS_TARGETS: ReadonlyArray<{ value: string; label: string }> = [
@@ -332,6 +340,8 @@ export function customProblems(custom: CharacterCustom): string[] {
     }
     if (!Number.isInteger(grant.value) || Math.abs(grant.value) > MAX_GRANT_VALUE) {
       problems.push(`The grant "${grant.label || 'unnamed'}" must be a whole number from -${MAX_GRANT_VALUE} to ${MAX_GRANT_VALUE}.`);
+    } else if (isCountTarget(grant.target) && grant.value < 1) {
+      problems.push(`The grant "${grant.label || 'unnamed'}" adds to a count, so it must be at least 1.`);
     }
   }
   if (custom.restText !== undefined && custom.restText.length > MAX_DESCRIPTION) {

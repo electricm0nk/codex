@@ -82,6 +82,8 @@ export function buildAbilitySubTabModel(input: {
     pools.set(id, pool);
   }
 
+  // The Custom tab's `ability_pool:<subtab>` grants (the engine's `custom` pool): a full pool still takes this many picks.
+  const customRoom = pools.get('custom')?.remaining ?? 0;
   const held = new Set(input.selectedIds);
   const query = input.search.trim().toLowerCase();
   const available = input.options
@@ -92,7 +94,7 @@ export function buildAbilitySubTabModel(input: {
       const pool = pools.get(option.pool);
       const addBlockedBy = !option.qualified && input.allowUnqualified !== true
         ? option.unmet.join('; ') || 'The engine marks this option unqualified.'
-        : pool !== undefined && pool.remaining <= 0 && input.ignoreBudget !== true && !option.replaces
+        : pool !== undefined && pool.remaining <= 0 && customRoom <= 0 && input.ignoreBudget !== true && !option.replaces
           ? `No room in the ${option.pool} pool: ${pool.spent} of ${pool.granted} spent, ${pool.remaining} remaining.`
           : null;
       return { id: option.id, label: option.label, pool: option.pool, category: option.category, qualified: option.qualified, unmet: option.unmet, description: option.description ?? null, addBlockedBy, parameter: option.parameter ?? null };
