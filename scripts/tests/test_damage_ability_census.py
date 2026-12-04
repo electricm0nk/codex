@@ -69,6 +69,11 @@ class DamageAbilityCensusTest(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIn("Fencing Grace\tfeat_generic\ttoken\tapplied: damage_total::DAMAGE_ABILITY_RULES", out)
 
+    def test_class_feature_damage_rules_name_the_engine_rule_that_applies_them(self):
+        for name in ["Gun Training Choice", "Pistol Training", "Musket Training", "Crossbow Training Selection",
+                     "Weapon Choice", "Finesse Training"]:
+            self.assertTrue(DAC.DISPOSITION[name].startswith(DAC.APPLIED_DAMAGE), name)
+
     def test_check_fails_on_a_rule_with_no_disposition(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = _tree(tmp)

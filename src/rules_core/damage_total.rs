@@ -1016,12 +1016,18 @@ fn copy_bonus(selection: &EquipmentSelection) -> u8 {
         .unwrap_or(0)
 }
 
-/// What holds a [`DamageAbilityRule`]: a feat the character took, or a property on the weapon copy.
+/// What holds a [`DamageAbilityRule`]: a feat the character took, a property on the weapon copy,
+/// a Class Features pick, or a class feature an archetype grants.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum DamageAbilityHolder {
     Feat(&'static str),
     /// The weapon special ability's key, as a copy's `applied_modifiers` holds it.
     WeaponProperty(&'static str),
+    /// A Class Features pick (`ability_selections`) of this converted record; its target names the weapon.
+    ClassFeaturePick(&'static str),
+    /// The feature a held archetype (its converted record id, `archetype_record`) grants from `from_level`
+    /// of `class_id`.
+    ArchetypeFeature { archetype: &'static str, class_id: &'static str, from_level: u8 },
 }
 
 /// Which weapons a [`DamageAbilityRule`] reaches.
@@ -1032,6 +1038,20 @@ pub enum DamageAbilityWeapon {
     Named(&'static str),
     /// The weapon carrying the property.
     Carrying,
+    /// The weapon the [`DamageAbilityHolder::ClassFeaturePick`] names.
+    ChosenByPick,
+    /// A firearm of this wield TYPE word (`OneHanded`: the token's `TYPE.OneHandedFireArm`).
+    Firearm(&'static str),
+}
+
+/// What a [`DamageAbilityRule`] does to the weapon's damage.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum DamageAbilityTerm {
+    /// Dexterity in place of Strength, when the higher (the texts say "can"/"may").
+    DexterityForStrength,
+    /// Dexterity added (`DAMAGE|DEX`); `rising` adds 1 per four class levels past the holder's
+    /// `from_level` (`DEX+max(0,(GunslingerLvl-5)/4)`).
+    DexterityAdded { rising: bool },
 }
 
 /// One rule of the census of what changes the ability a weapon adds to its damage
@@ -1050,6 +1070,7 @@ pub struct DamageAbilityRule {
     /// The rule also makes the weapon a one-handed piercing melee weapon, for the class features
     /// that ask for one (Swashbuckler Weapon Training).
     pub counts_as_piercing: bool,
+    pub term: DamageAbilityTerm,
 }
 
 pub const DAMAGE_ABILITY_RULES: &[DamageAbilityRule] = &[
@@ -1060,6 +1081,7 @@ pub const DAMAGE_ABILITY_RULES: &[DamageAbilityRule] = &[
         weapon: DamageAbilityWeapon::ChosenByFeat,
         one_handed: true,
         counts_as_piercing: true,
+        term: DamageAbilityTerm::DexterityForStrength,
     },
     DamageAbilityRule {
         source: "Fencing Grace",
@@ -1068,6 +1090,7 @@ pub const DAMAGE_ABILITY_RULES: &[DamageAbilityRule] = &[
         weapon: DamageAbilityWeapon::Named("Rapier"),
         one_handed: true,
         counts_as_piercing: false,
+        term: DamageAbilityTerm::DexterityForStrength,
     },
     DamageAbilityRule {
         source: "Starry Grace",
@@ -1076,6 +1099,7 @@ pub const DAMAGE_ABILITY_RULES: &[DamageAbilityRule] = &[
         weapon: DamageAbilityWeapon::Named("Starknife"),
         one_handed: true,
         counts_as_piercing: false,
+        term: DamageAbilityTerm::DexterityForStrength,
     },
     DamageAbilityRule {
         source: "Dervish Dance",
@@ -1084,6 +1108,7 @@ pub const DAMAGE_ABILITY_RULES: &[DamageAbilityRule] = &[
         weapon: DamageAbilityWeapon::Named("Scimitar"),
         one_handed: true,
         counts_as_piercing: true,
+        term: DamageAbilityTerm::DexterityForStrength,
     },
     DamageAbilityRule {
         source: "Agile",
@@ -1092,6 +1117,60 @@ pub const DAMAGE_ABILITY_RULES: &[DamageAbilityRule] = &[
         weapon: DamageAbilityWeapon::Carrying,
         one_handed: false,
         counts_as_piercing: false,
+        term: DamageAbilityTerm::DexterityForStrength,
+    },
+    DamageAbilityRule {
+        source: "Gun Training",
+        book: RuleSetId::Uc,
+        holder: DamageAbilityHolder::ClassFeaturePick("ultimate_combat:class_feature:gunslinger_gun_training_choice"),
+        weapon: DamageAbilityWeapon::ChosenByPick,
+        one_handed: false,
+        counts_as_piercing: false,
+        term: DamageAbilityTerm::DexterityAdded { rising: false },
+    },
+    DamageAbilityRule {
+        source: "Pistol Training",
+        book: RuleSetId::Uc,
+        holder: DamageAbilityHolder::ArchetypeFeature {
+            archetype: "ultimate_combat:class_feature:gunslinger_archetype_pistolero",
+            class_id: "class:gunslinger",
+            from_level: 5,
+        },
+        weapon: DamageAbilityWeapon::Firearm("OneHanded"),
+        one_handed: false,
+        counts_as_piercing: false,
+        term: DamageAbilityTerm::DexterityAdded { rising: true },
+    },
+    DamageAbilityRule {
+        source: "Musket Training",
+        book: RuleSetId::Uc,
+        holder: DamageAbilityHolder::ArchetypeFeature {
+            archetype: "ultimate_combat:class_feature:gunslinger_archetype_musket_master",
+            class_id: "class:gunslinger",
+            from_level: 5,
+        },
+        weapon: DamageAbilityWeapon::Firearm("TwoHanded"),
+        one_handed: false,
+        counts_as_piercing: false,
+        term: DamageAbilityTerm::DexterityAdded { rising: true },
+    },
+    DamageAbilityRule {
+        source: "Crossbow Training",
+        book: RuleSetId::Acg,
+        holder: DamageAbilityHolder::ClassFeaturePick("advanced_class_guide:class_feature:crossbow_training_selection"),
+        weapon: DamageAbilityWeapon::ChosenByPick,
+        one_handed: false,
+        counts_as_piercing: false,
+        term: DamageAbilityTerm::DexterityAdded { rising: false },
+    },
+    DamageAbilityRule {
+        source: "Finesse Training",
+        book: RuleSetId::Pu,
+        holder: DamageAbilityHolder::ClassFeaturePick("pathfinder_unchained:class_feature:unchained_rogue_finesse_training_choice"),
+        weapon: DamageAbilityWeapon::ChosenByPick,
+        one_handed: false,
+        counts_as_piercing: false,
+        term: DamageAbilityTerm::DexterityForStrength,
     },
 ];
 
@@ -1121,13 +1200,19 @@ fn damage_ability_rules_reaching(
     wield: Option<WieldCategory>,
 ) -> Vec<&'static DamageAbilityRule> {
     let names = weapon_names(record);
+    let tags = weapon_type_tags(record);
     let targets = crate::rules_core::feat_effects::chosen_feat_targets(&character.chosen.selected_feats, &character.chosen.selected_choices);
+    let picks = |key: &'static str| character.chosen.ability_selections.iter().filter(move |pick| pick.record_key == key);
     DAMAGE_ABILITY_RULES
         .iter()
         .filter(|rule| !(rule.one_handed && wield == Some(WieldCategory::TwoHanded)))
         .filter(|rule| match rule.holder {
             DamageAbilityHolder::Feat(feat) => crate::rules_core::feat_identity::holds(&character.chosen.selected_feats, feat),
             DamageAbilityHolder::WeaponProperty(key) => applied_modifiers.iter().any(|held| held == key),
+            DamageAbilityHolder::ClassFeaturePick(key) => picks(key).next().is_some(),
+            DamageAbilityHolder::ArchetypeFeature { archetype, class_id, from_level } => {
+                class_level(character, class_id) >= from_level && holds_archetype(character, archetype)
+            }
         })
         .filter(|rule| match rule.weapon {
             DamageAbilityWeapon::Carrying => true,
@@ -1137,8 +1222,33 @@ fn damage_ability_rules_reaching(
                 .filter(|held| crate::rules_core::feat_identity::same(rule.source, &held.feat_id))
                 .flat_map(|held| &held.targets)
                 .any(|target| names.contains(&normalize_weapon_identity(target))),
+            DamageAbilityWeapon::ChosenByPick => match rule.holder {
+                DamageAbilityHolder::ClassFeaturePick(key) => {
+                    picks(key).filter_map(|pick| pick.target.as_deref()).any(|target| names.contains(&normalize_weapon_identity(target)))
+                }
+                _ => false,
+            },
+            DamageAbilityWeapon::Firearm(wield_word) => tags.iter().any(|tag| tag == "Firearm") && tags.iter().any(|tag| tag == wield_word),
         })
         .collect()
+}
+
+/// The character's levels in `class_id`.
+fn class_level(character: &CharacterInput, class_id: &str) -> u8 {
+    character.chosen.class_levels.iter().filter(|class| class.class_id == class_id).map(|class| class.level).sum()
+}
+
+/// Whether a saved archetype (`choice:archetype`) is the converted record `archetype`.
+fn holds_archetype(character: &CharacterInput, archetype: &str) -> bool {
+    use crate::rules_core::archetype_resolver::ARCHETYPE_CHOICE_ID;
+    let Some(package) = crate::rules_core::converted_prose::package() else { return false };
+    character
+        .chosen
+        .selected_choices
+        .iter()
+        .filter(|choice| choice.choice_set_id == ARCHETYPE_CHOICE_ID)
+        .filter_map(|choice| crate::rules_core::ability_budget::archetype_record(package, &choice.selection_id))
+        .any(|rule| rule.id == archetype)
 }
 
 /// The terms the census rules and Swashbuckler Weapon Training add to one weapon's damage, each as
@@ -1165,14 +1275,30 @@ fn damage_rule_effects(
     let dexterity = ability_modifier(apply_human_ability_bonus(character, &mut Vec::new()).dexterity);
     let cell = |book: RuleSetId, row: &str| TableCellRef { rule_set: book, table: "damage_ability_rules".to_owned(), row_key: row.to_owned(), column_key: String::new() };
     let mut effects = Vec::new();
-    if let Some(rule) = rules.first().filter(|_| dexterity > strength) {
+    let swap = rules.iter().find(|rule| rule.term == DamageAbilityTerm::DexterityForStrength);
+    if let Some(rule) = swap.filter(|_| dexterity > strength) {
         effects.push(DamageRollFeatEffect {
             feat_key: format!("{}: Dexterity {dexterity:+} in place of Strength {strength:+}", rule.source),
             damage_bonus: dexterity - strength,
             table_cell: cell(rule.book, rule.source),
         });
     }
-    let level: u8 = character.chosen.class_levels.iter().filter(|class| class.class_id == SWASHBUCKLER_CLASS_ID).map(|class| class.level).sum();
+    for rule in &rules {
+        let DamageAbilityTerm::DexterityAdded { rising } = rule.term else { continue };
+        let step = match rule.holder {
+            DamageAbilityHolder::ArchetypeFeature { class_id, from_level, .. } if rising => {
+                i16::from(class_level(character, class_id).saturating_sub(from_level) / 4)
+            }
+            _ => 0,
+        };
+        let feat_key = if step > 0 {
+            format!("{}: Dexterity {dexterity:+} and {step:+} for its level", rule.source)
+        } else {
+            format!("{}: Dexterity {dexterity:+}", rule.source)
+        };
+        effects.push(DamageRollFeatEffect { feat_key, damage_bonus: dexterity + step, table_cell: cell(rule.book, rule.source) });
+    }
+    let level = class_level(character, SWASHBUCKLER_CLASS_ID);
     let training = crate::rules_core::pilot_compute::swashbuckler_weapon_training_bonus(level);
     let tags = weapon_type_tags(record);
     let one_handed_piercing_melee = matches!(wield, Some(WieldCategory::Light | WieldCategory::OneHanded))
@@ -2161,7 +2287,10 @@ mod damage_ability_rule_tests {
 
     /// The weapon's damage total row as the sheet sums it (feat row 0), with `die` the copy's own.
     fn total(input: &CharacterInput, die: Option<&str>) -> ComputationExplanation {
-        let corpus = load_equipment_corpus(&[BookCorpusRoot { book_id: "core_rulebook", dir: Path::new("data/corpus/core_rulebook") }]);
+        let corpus = load_equipment_corpus(&[
+            BookCorpusRoot { book_id: "core_rulebook", dir: Path::new("data/corpus/core_rulebook") },
+            BookCorpusRoot { book_id: "ultimate_combat", dir: Path::new("data/corpus/ultimate_combat") },
+        ]);
         let effects = compute_equipment_effects(&input.chosen.equipment_selections, &corpus);
         let selection = &input.chosen.equipment_selections[0];
         let copy = copy_keys([(selection.item_id.as_str(), 0)]).remove(0);
@@ -2242,5 +2371,73 @@ mod damage_ability_rule_tests {
         assert_eq!(rapier.value, 2, "a rapier is one-handed piercing: {}", rapier.detail);
         let scimitar = total(&character("class:swashbuckler:10", &[], &[], "Scimitar (Base)", &[]), None);
         assert_eq!(scimitar.value, 0, "a scimitar is slashing: {}", scimitar.detail);
+    }
+
+    /// `character` with one Class Features pick of `record_key` naming `target`.
+    fn with_pick(mut input: CharacterInput, pool: &str, record_key: &str, target: &str) -> CharacterInput {
+        input.chosen.ability_selections.push(crate::rules_core::character_input::AbilitySelection {
+            subtab: "class_features".to_owned(),
+            pool: pool.to_owned(),
+            record_key: record_key.to_owned(),
+            level: 5,
+            target: Some(target.to_owned()),
+        });
+        input
+    }
+
+    const GUN_TRAINING_CHOICE: &str = "ultimate_combat:class_feature:gunslinger_gun_training_choice";
+    const CROSSBOW_TRAINING: &str = "advanced_class_guide:class_feature:crossbow_training_selection";
+    const FINESSE_TRAINING: &str = "pathfinder_unchained:class_feature:unchained_rogue_finesse_training_choice";
+
+    /// Gun Training: Dexterity added to the damage of the firearm the pick names, not another.
+    #[test]
+    fn gun_training_adds_dexterity_to_the_chosen_firearms_damage() {
+        let gunslinger = |item| with_pick(character("class:gunslinger:5", &[], &[], item, &[]), "gun_training_choice", GUN_TRAINING_CHOICE, "Pistol");
+        let pistol = total(&gunslinger("Pistol"), None);
+        assert_eq!(pistol.value, 6, "{}", pistol.detail);
+        assert!(pistol.detail.contains("Gun Training"), "{}", pistol.detail);
+        assert_eq!(total(&gunslinger("Musket"), None).value, 0, "not the chosen firearm");
+    }
+
+    /// Pistol Training (Pistolero, from gunslinger 5): Dexterity, +1 at 9, 13, 17, on a one-handed firearm.
+    #[test]
+    fn pistol_training_adds_dexterity_and_its_step_to_one_handed_firearms() {
+        let pistolero = [("choice:archetype", "archetype:Gunslinger Archetype ~ Pistolero")];
+        let pistol = total(&character("class:gunslinger:9", &[], &pistolero, "Pistol", &[]), None);
+        assert_eq!(pistol.value, 7, "Dexterity +6 and +1 at 9th level: {}", pistol.detail);
+        assert!(pistol.detail.contains("Pistol Training"), "{}", pistol.detail);
+        assert_eq!(total(&character("class:gunslinger:9", &[], &pistolero, "Musket", &[]), None).value, 0, "a musket is two-handed");
+        assert_eq!(total(&character("class:gunslinger:4", &[], &pistolero, "Pistol", &[]), None).value, 0, "from 5th level");
+        assert_eq!(total(&character("class:gunslinger:9", &[], &[], "Pistol", &[]), None).value, 0, "a Pistolero's feature");
+    }
+
+    /// Musket Training (Musket Master, from gunslinger 5): Dexterity on a two-handed firearm.
+    #[test]
+    fn musket_training_adds_dexterity_to_two_handed_firearms() {
+        let musket_master = [("choice:archetype", "ultimate_combat:class_feature:gunslinger_archetype_musket_master")];
+        let musket = total(&character("class:gunslinger:5", &[], &musket_master, "Musket", &[]), None);
+        assert_eq!(musket.value, 6, "{}", musket.detail);
+        assert!(musket.detail.contains("Musket Training"), "{}", musket.detail);
+        assert_eq!(total(&character("class:gunslinger:5", &[], &musket_master, "Pistol", &[]), None).value, 0, "a pistol is one-handed");
+    }
+
+    /// Crossbow Training: Dexterity added to the damage of the crossbow the pick names.
+    #[test]
+    fn crossbow_training_adds_dexterity_to_the_chosen_crossbows_damage() {
+        let bolt_ace = |item| with_pick(character("class:gunslinger:5", &[], &[], item, &[]), "crossbow_training_selection", CROSSBOW_TRAINING, "Crossbow (Light)");
+        let light = total(&bolt_ace("Crossbow (Light)"), None);
+        assert_eq!(light.value, 6, "{}", light.detail);
+        assert!(light.detail.contains("Crossbow Training"), "{}", light.detail);
+        assert_eq!(total(&bolt_ace("Crossbow (Heavy)"), None).value, 0, "not the chosen crossbow");
+    }
+
+    /// Finesse Training (the Unchained Rogue's weapon choice): Dexterity in place of Strength on the chosen weapon.
+    #[test]
+    fn finesse_training_puts_dexterity_in_place_of_strength_on_the_chosen_weapon() {
+        let rogue = |item| with_pick(character("class:unchained_rogue:3", &[], &[], item, &[]), "finesse_training_choice", FINESSE_TRAINING, "Rapier");
+        let rapier = total(&rogue("Rapier (Base)"), None);
+        assert_eq!(rapier.value, 6, "{}", rapier.detail);
+        assert!(rapier.detail.contains("Finesse Training"), "{}", rapier.detail);
+        assert_eq!(total(&rogue("Dagger (Base)"), None).value, 0, "not the chosen weapon");
     }
 }
