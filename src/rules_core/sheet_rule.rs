@@ -2995,6 +2995,23 @@ pub fn sibling_line_gate(
     Evaluator::new(package, held, facts, ctx).printing_undecided().applies(&line_gate(package, rule))
 }
 
+/// A held record's own `applies` read as the gate of its own line: without the record's own
+/// once-only prerequisite (`!PREABILITY:1,<itself>`, converted as "does not hold itself"). PCGen
+/// checks that prerequisite when the record is taken; a held record never meets it again, so
+/// read as a line gate it closes the line for every character who holds the record (Ultimate
+/// Intrigue's Environment Weapon: no terrain pick).
+pub fn held_record_gate(rule: &SheetRule) -> Applies {
+    let base = rule.id.split('#').next().unwrap_or(&rule.id);
+    let itself = |a: &Applies| {
+        matches!(a, Applies::Not(inner) if matches!(&**inner, Applies::Holds { what: Holdable::Rule(id), .. } if id == base))
+    };
+    match &rule.applies {
+        a if itself(a) => Applies::Always,
+        Applies::All(terms) if terms.iter().any(itself) => Applies::all(terms.iter().filter(|t| !itself(t)).cloned().collect()),
+        other => other.clone(),
+    }
+}
+
 /// The gate `render_sheet` decides a `#` sibling's line by: the sibling's `applies` with the
 /// copy of its principal's own holding condition removed. The copy is recognised structurally,
 /// never by record: every decided term of the principal's `applies` (its `All` terms, or the

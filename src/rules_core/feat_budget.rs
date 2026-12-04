@@ -21,7 +21,7 @@ use crate::rules_core::character_input::CharacterInput;
 use crate::rules_core::level_up_option_filter::FEAT_POOL;
 use crate::rules_core::pilot_compute::{ComputationExplanation, PilotBaseChassisComputation};
 use crate::rules_core::sheet_rule::{
-    evaluate_applies, evaluate_expr, held_set, id_slug, offer_selects, sibling_line_gate, split_rule_id, BonusTarget, CharacterFacts,
+    evaluate_applies, evaluate_expr, held_record_gate, held_set, id_slug, offer_selects, sibling_line_gate, split_rule_id, BonusTarget, CharacterFacts,
     EvalContext, Expr, Granter, HeldSeed, HeldSet, OptionSet, Rat, SheetRule, SheetRulePackage, SheetValue,
 };
 
@@ -420,7 +420,7 @@ fn feat_budget_of_seed(package: &SheetRulePackage, input: &CharacterInput, base:
         let gate = if id.contains('#') {
             sibling_line_gate(package, &held, &facts, rule, ctx.clone())
         } else {
-            evaluate_applies(&rule.applies, &held, package, &facts, ctx.clone())
+            evaluate_applies(&held_record_gate(rule), &held, package, &facts, ctx.clone())
         };
         if !gate.includes() {
             continue;

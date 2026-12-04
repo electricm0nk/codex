@@ -67,7 +67,7 @@ use crate::rules_core::ability_prereqs;
 use crate::rules_core::archetype_resolver::{archetype_catalog_entries, archetype_resolve, ARCHETYPE_CHOICE_ID, ARCHETYPE_SELECTION_PREFIX};
 use crate::rules_core::pilot_compute::{compute_pilot_base_chassis, ComputationExplanation, PilotBaseChassisComputation};
 use crate::rules_core::sheet_rule::{
-    chooser_offered, display_label, evaluate_applies, held_set, id_slug, link_path_a_picks, slug, offer_selects, sibling_line_gate, split_rule_id, Applies,
+    chooser_offered, display_label, evaluate_applies, held_record_gate, held_set, id_slug, link_path_a_picks, slug, offer_selects, sibling_line_gate, split_rule_id, Applies,
     BonusTarget, CharacterFacts, Choice, Effect, EvalContext, Expr, Fact, Granter, HeldRule, HeldSeed, Holdable, OptionSet, SheetRule, SheetRulePackage, SheetValue, Subject,
 };
 use crate::rules_core::sheet_rule_catalog::catalog_prose;
@@ -367,7 +367,7 @@ fn class_feature_grants_holding(
         let gate = if id.contains('#') {
             sibling_line_gate(package, &held, &facts, rule, ctx.clone())
         } else {
-            evaluate_applies(&rule.applies, &held, package, &facts, ctx.clone())
+            evaluate_applies(&held_record_gate(rule), &held, package, &facts, ctx.clone())
         };
         if !gate.includes() {
             continue;
@@ -1680,6 +1680,18 @@ mod tests {
         assert!(corruptions >= 10, "{corruptions} corruptions offered");
     }
 
+    /// A record's own once-only prerequisite (`!PREABILITY:1,CATEGORY=Special Ability,<itself>`, converted into its
+    /// gate as "does not hold itself") is checked when the record is taken; once held, it does not close the record's
+    /// own pool line. Ultimate Intrigue, Environment Weapon (`ui_abilities_class.lst`): the vigilante who takes the
+    /// talent picks a terrain (`BONUS:ABILITYPOOL|Environment Weapon Terrain|1+...`).
+    #[test]
+    fn ability_budget_class_features_a_held_record_s_own_once_only_prerequisite_leaves_its_pool_line_open() {
+        const TALENT: &str = "ultimate_intrigue:class_feature:vigilante_talent_environment_weapon";
+        let input = input_for(&load_sweep_fixture().expect("census fixture"), "vigilante", 20);
+        let grants = class_feature_grants_holding(package(), &input, &[TALENT.to_owned()], SubTab::ClassFeatures);
+        assert!(grants.get("environment_weapon_terrain").is_some_and(|(n, _)| *n > 0), "{:?}", grants.get("environment_weapon_terrain"));
+    }
+
     fn level_one_with(traits: &[&str]) -> CharacterInput {
         let mut input = input_for(&load_sweep_fixture().expect("census fixture"), "fighter", 1);
         input.chosen.selected_traits = traits.iter().map(|t| (*t).to_owned()).collect();
@@ -2294,12 +2306,11 @@ mod tests {
     }
 
     /// Why no seed can be granted a pool whose grant line is `rule` (E3.30's diagnosis), when the cause is in the converted
-    /// data rather than the census's seed, by the kanban card that owns it:
+    /// data rather than the census's seed:
     /// - a variable the line reads has no declarer and no contribution (before E2.2, a PI-named class's own
     ///   `<Class>LVL` read under its source name while the class declared it under its neutral name);
-    /// - E3.34: the line's gate is the record's own once-only prerequisite (`!PREABILITY:<itself>` read as the grant's
-    ///   gate: a held record never meets it), names a record the converter did not convert (`Allow Vows`), or reads a
-    ///   fact the character record does not carry (alignment, a deity's alignment, a companion's race).
+    /// - the line's gate names a record the converter did not convert (`Allow Vows`), or reads a fact the character
+    ///   record does not carry (alignment, a deity's alignment, a companion's race).
     fn converted_gate_cause(rule: &SheetRule) -> Option<String> {
         fn walk(value: &serde_json::Value, negated: bool, out: &mut Vec<(bool, String, String)>) {
             match value {
@@ -2321,7 +2332,6 @@ mod tests {
                 _ => {}
             }
         }
-        let base = rule.id.split('#').next().unwrap_or(&rule.id);
         let mut gate = Vec::new();
         walk(&serde_json::to_value(&rule.applies).expect("applies serialize"), false, &mut gate);
         let mut value = Vec::new();
@@ -2334,10 +2344,6 @@ mod tests {
         }
         if let Some((_, _, missing)) = gate.iter().find(|(negated, kind, _)| !negated && kind == "MissingRule") {
             return Some(format!("engine gate: the gate names a record the converter did not convert ({missing})"));
-        }
-        let not_itself = serde_json::json!({"Not": {"Holds": {"what": {"Rule": base}, "count": 1}}}).to_string();
-        if serde_json::to_value(&rule.applies).expect("applies serialize").to_string().contains(&not_itself) {
-            return Some("engine gate: the record's own once-only prerequisite (`!PREABILITY:<itself>`) gates its pool line".to_owned());
         }
         if let Some((_, kind, _)) = gate.iter().find(|(negated, kind, _)| !negated && ["Alignment", "DeityAlignment", "Deity", "Race"].contains(&kind.as_str())) {
             return Some(format!("engine gate: the gate reads a fact the character record does not carry ({kind})"));
@@ -2591,14 +2597,15 @@ mod tests {
         assert!(grants.get("investigator_rogue_talent").is_some_and(|(n, _)| *n > 0), "{:?}", grants.get("investigator_rogue_talent"));
     }
 
-    /// The kanban cards that own each cause a class-granted choice site is not reachable for (E3.MC, intake §22c), by
-    /// the cause's opening words.
-    const UNREACHABLE_CARDS: &[(&str, &str)] = &[("engine gate:", "E3.34")];
+    /// The open kanban card that owns each cause a class-granted choice site is not reachable for, by the cause's
+    /// opening words. E2.4 holds the four `engine gate:` sites its engine change did not close, pending the rulings
+    /// its receipt names; the table leaves with the last of them.
+    const UNREACHABLE_CARDS: &[(&str, &str)] = &[("engine gate:", "E2.4")];
 
     /// Acceptance census (E3.MC, intake §22c): every one of E0.1's class-granted choice sites
     /// (`artifacts/epic_3/E3.MC/choice_sites.json`, written from E0.1's instrument by `choice_sites.py`) is reachable,
     /// sits on its own sub-tab (a feat pool on Feats, the favored class bonus on Favored Class), is on E0.1's data-gap
-    /// list, or is unreachable for a cause a kanban card names. A site PCGen itself cannot reach as a class grant
+    /// list, or is unreachable for a cause an open kanban card names. A site PCGen itself cannot reach as a class grant
     /// (nothing grants it, or a newer printing of it carries the site) is left out of the population in
     /// `choice-sites-left-out.json` with its source lines; the proof is checked against the converted data. Reachable: a character of the record's class at level 20
     /// holding the granting record's rules is granted the pool, the pool lists a member, and a pick of that member saved
@@ -2783,7 +2790,7 @@ mod tests {
                             let gate = if rule.id.contains('#') {
                                 sibling_line_gate(package(), &held, &facts, rule, ctx.clone())
                             } else {
-                                evaluate_applies(&rule.applies, &held, package(), &facts, ctx.clone())
+                                evaluate_applies(&held_record_gate(rule), &held, package(), &facts, ctx.clone())
                             };
                             let amount = grant_amount(amount, &held, package(), &facts, ctx);
                             Some((gate.includes(), if amount.den == 0 { 0 } else { amount.num / amount.den }))
