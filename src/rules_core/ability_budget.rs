@@ -2593,15 +2593,14 @@ mod tests {
 
     /// The kanban cards that own each cause a class-granted choice site is not reachable for (E3.MC, intake §22c), by
     /// the cause's opening words.
-    const UNREACHABLE_CARDS: &[(&str, &str)] = &[
-        ("converter:", "E3.33"),
-        ("engine gate:", "E3.34"),
-    ];
+    const UNREACHABLE_CARDS: &[(&str, &str)] = &[("engine gate:", "E3.34")];
 
     /// Acceptance census (E3.MC, intake §22c): every one of E0.1's class-granted choice sites
     /// (`artifacts/epic_3/E3.MC/choice_sites.json`, written from E0.1's instrument by `choice_sites.py`) is reachable,
     /// sits on its own sub-tab (a feat pool on Feats, the favored class bonus on Favored Class), is on E0.1's data-gap
-    /// list, or is unreachable for a cause a kanban card names. Reachable: a character of the record's class at level 20
+    /// list, or is unreachable for a cause a kanban card names. A site PCGen itself cannot reach as a class grant
+    /// (nothing grants it, or a newer printing of it carries the site) is left out of the population in
+    /// `choice-sites-left-out.json` with its source lines; the proof is checked against the converted data. Reachable: a character of the record's class at level 20
     /// holding the granting record's rules is granted the pool, the pool lists a member, and a pick of that member saved
     /// through `SavedCharacterStore` and loaded again is held by the Class Features budget.
     #[test]
@@ -2614,8 +2613,22 @@ mod tests {
         let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/abilities");
         let sites: Vec<serde_json::Value> =
             serde_json::from_str(&std::fs::read_to_string(dir.join("choice-sites.json")).expect("choice sites")).expect("choice sites JSON");
+        let left_out: Vec<serde_json::Value> =
+            serde_json::from_str(&std::fs::read_to_string(dir.join("choice-sites-left-out.json")).expect("left-out sites")).expect("left-out sites JSON");
         let census = census();
-        assert_eq!(sites.len() as u64, census["class_granted_choices"]["total"].as_u64().expect("E0.1 total"), "E0.1's site count");
+        assert_eq!((sites.len() + left_out.len()) as u64, census["class_granted_choices"]["total"].as_u64().expect("E0.1 total"), "E0.1's site count");
+        // A left-out site's proof still holds: no converted record grants or offers its record, and a superseded
+        // printing's newest printing is granted and is a site of the population.
+        for left in &left_out {
+            for id in left["site"]["rules"].as_array().expect("left-out rules").iter().filter_map(|id| id.as_str()) {
+                let rule = package().rule(id).unwrap_or_else(|| panic!("left-out record {id} is converted"));
+                assert!(rule.granted_by.is_empty() && !offered_by().contains_key(id), "{id} is granted or offered now: return it to the population");
+            }
+            if let Some(newest) = left["newest_printing"].as_str() {
+                assert!(package().rule(newest).is_some_and(|rule| !rule.granted_by.is_empty()), "the newest printing {newest} is granted");
+                assert!(sites.iter().any(|site| site["rules"].as_array().is_some_and(|rules| rules.iter().any(|r| r == newest))), "{newest} is a census site");
+            }
+        }
         let gaps: Vec<&str> = census["data_gap_list"].as_array().expect("gap list").iter().filter_map(|gap| gap["pool"].as_str()).collect();
         let fixture = load_sweep_fixture().expect("census fixture");
         let mut classes: Vec<&str> =
@@ -2745,20 +2758,8 @@ mod tests {
                         last = unreachable(cause);
                         continue;
                     }
-                    // Nothing in the converted data grants the record or offers it (its oracle grantor is a record the
-                    // converter did not convert or redacted: a Hellknight order's favored weapon).
-                    let ungranted = rules.iter().all(|rule| {
-                        let base = rule.id.split('#').next().unwrap_or(&rule.id);
-                        package().rule(base).is_some_and(|r| r.granted_by.is_empty()) && !offered_by().contains_key(base)
-                    });
-                    if ungranted {
-                        last = unreachable("converter: no converted record grants or offers the granting record".to_owned());
-                        continue;
-                    }
-                    // The record is granted, but its chain dead-ends before any class, archetype, feat or variant rule
-                    // (Haunted Implement ~ Trickster Spirit: its implement-school grantors are offered only by the haunt
-                    // collector's two-tag offer, which none of them carries both tags of).
-                    last = unreachable("converter: the record's grant chain reaches no class, archetype, feat or variant rule".to_owned());
+                    // No card owns this cause: a site no seed reaches is converted, or left out with its proof.
+                    last = unreachable("no seed: no class, archetype, feat or variant rule reaches the granting record".to_owned());
                     continue;
                 }
                 // The pool's own grant lines on the granting record, evaluated on a seed holding `principals`: (gate
