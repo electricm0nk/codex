@@ -44,7 +44,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E0.MC | Merge check for Epic 0 | fable | todo | E0.P | main | all | — | A | |
 | E1.1 | PCGen exports every printed value; a PDF per character | opus | complete | C0 | tests | no | — | A | `artifacts/epic_1/E1.1_cycle_receipt.md` / `d5f4415be2` |
 | E1.2 | The comparison compares every value and only goes down | fable | complete | E1.1 | tests | 1 | — | A | `artifacts/epic_1/E1.2_cycle_receipt.md` / `6ac463850b` |
-| E1.3 | The builds: one per class, real play, slots filled | opus | todo | E1.2 | tests | no | — | A | |
+| E1.3 | The builds: one per class, real play, slots filled | opus | complete | E1.2 | tests | no | — | A | `artifacts/epic_1/E1.3_cycle_receipt.md` / `741153427b` |
 | E1.4 | Make the characters in PCGen | opus | todo | E1.3 | tests | no | — | A | |
 | E1.5 | Drizzt Do'Urden in PCGen | opus | todo | E1.4 | tests | no | — | A | |
 | E1.6 | The local samples check | opus | todo | E1.5 | tests | 1 | — | A | |

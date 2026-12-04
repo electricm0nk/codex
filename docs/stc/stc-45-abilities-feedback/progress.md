@@ -159,6 +159,7 @@ Each is a cheap check of the pre-change tree, not the card's full acceptance com
 | E6.1 | 2026-12-03 | complete | `6a9e3adce6` | `artifacts/epic_6/E6.1_cycle_receipt.md` |
 | E3.1 | 2026-12-03 | complete | `580d1d9ddc` | `artifacts/epic_3/E3.1_cycle_receipt.md` |
 | E1.2 | 2026-12-03 | complete | `6ac463850b` | `artifacts/epic_1/E1.2_cycle_receipt.md` |
+| E1.3 | 2026-12-03 | complete | `741153427b` | `artifacts/epic_1/E1.3_cycle_receipt.md` |
 
 ## Discovered
 
