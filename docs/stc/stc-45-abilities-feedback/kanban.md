@@ -48,7 +48,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E1.2 | The comparison compares every value and only goes down | fable | complete | E1.1 | tests | 1 | — | A | `artifacts/epic_1/E1.2_cycle_receipt.md` / `6ac463850b` |
 | E1.3 | The builds: one per class, real play, slots filled | opus | complete | E1.2 | tests | no | — | A | `artifacts/epic_1/E1.3_cycle_receipt.md` / `741153427b` |
 | E1.4 | Make the characters in PCGen | opus | complete | E1.3 | tests | all | — | A | `artifacts/epic_1/E1.4_cycle_receipt.md` / `e4005af0de` |
-| E1.5 | Drizzt Do'Urden in PCGen | opus | todo | E1.4 | tests | no | — | A | |
+| E1.5 | Drizzt Do'Urden in PCGen | opus | complete | E1.4 | tests | no | — | A | `artifacts/epic_1/E1.5_cycle_receipt.md` / `402a303ac9` |
 | E1.6 | The local samples check | opus | todo | E1.5 | tests | 1 | — | A | |
 | E1.7 | The baseline difference table | fable | todo | E1.6, E0.9 | tests | 1 | — | A | |
 | E1.MC | Merge check for Epic 1; closes Run A | fable | todo | E1.7, E0.MC | tests | all | — | A | |

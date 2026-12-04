@@ -1,0 +1,731 @@
+warning: unused import: `add_feat_selection_at_root`
+    --> src/character_hub.rs:1398:38
+     |
+1398 |     add_equipment_selection_at_root, add_feat_selection_at_root, add_spell_selection_at_root,
+     |                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `PathBuf`
+  --> src/characterHub/recomputeCharacter.rs:26:23
+   |
+26 | use std::path::{Path, PathBuf};
+   |                       ^^^^^^^
+
+warning: enum `SavedCharacterMutationOp` is never used
+    --> src/character_hub.rs:1694:10
+     |
+1694 | pub enum SavedCharacterMutationOp {
+     |          ^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: struct `SavedCharacterMutationOpDescriptor` is never constructed
+    --> src/character_hub.rs:1705:12
+     |
+1705 | pub struct SavedCharacterMutationOpDescriptor {
+     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `SAVED_CHARACTER_MUTATION_OPERATIONS` is never used
+    --> src/character_hub.rs:1729:11
+     |
+1729 | pub const SAVED_CHARACTER_MUTATION_OPERATIONS: [SavedCharacterMutationOpDescriptor; 6] = [
+     |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `seed_default_characters_at` is never used
+    --> src/character_hub.rs:2777:15
+     |
+2777 | pub(crate) fn seed_default_characters_at(
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `purchase_equipment_at_root` is never used
+    --> src/character_hub.rs:4223:15
+     |
+4223 | pub(crate) fn purchase_equipment_at_root(
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `purchase_equipment_priced_at_root` is never used
+    --> src/character_hub.rs:4391:15
+     |
+4391 | pub(crate) fn purchase_equipment_priced_at_root(
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `attach_equipment_modifier_at_root` is never used
+    --> src/character_hub.rs:4893:15
+     |
+4893 | pub(crate) fn attach_equipment_modifier_at_root(
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `apply_remove_equipment_selection` is never used
+    --> src/character_hub.rs:5692:15
+     |
+5692 | pub(crate) fn apply_remove_equipment_selection(
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `remove_equipment_selection_at_root` is never used
+    --> src/character_hub.rs:5707:15
+     |
+5707 | pub(crate) fn remove_equipment_selection_at_root(
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `remove_equipment_selection_priced_at_root` is never used
+    --> src/character_hub.rs:5733:15
+     |
+5733 | pub(crate) fn remove_equipment_selection_priced_at_root(
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `sell_equipment_copy_at_root` is never used
+    --> src/character_hub.rs:5757:15
+     |
+5757 | pub(crate) fn sell_equipment_copy_at_root(
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `set_equipment_copy_state_at_root` is never used
+    --> src/character_hub.rs:6546:15
+     |
+6546 | pub(crate) fn set_equipment_copy_state_at_root(
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: fields `slug` and `max_level` are never read
+   --> src/class_catalog_generic.rs:131:9
+    |
+120 | pub struct GenericClassRecord {
+    |            ------------------ fields in this struct
+...
+131 |     pub slug: String,
+    |         ^^^^
+132 |     pub max_level: u8,
+    |         ^^^^^^^^^
+
+warning: function `live_on_disk_record_count` is never used
+   --> src/corpus_ingest_diagnostic.rs:723:4
+    |
+723 | fn live_on_disk_record_count(book_corpus_dir: &Path) -> u32 {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `equipment_catalog_books` is never used
+  --> src/equipment_catalog.rs:96:8
+   |
+96 | pub fn equipment_catalog_books() -> Vec<&'static str> {
+   |        ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `feat_description_by_exact_name` is never used
+   --> src/feat_catalog.rs:291:8
+    |
+291 | pub fn feat_description_by_exact_name(name: &str) -> Option<String> {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `load_record_rows` is never used
+   --> src/intelligent_item_catalog.rs:378:4
+    |
+378 | fn load_record_rows(repo_root: &Path) -> Vec<RecordRow> {
+    |    ^^^^^^^^^^^^^^^^
+
+warning: function `add_feat_selection_at_root` is never used
+    --> src/pf1_adapter.rs:1434:15
+     |
+1434 | pub(crate) fn add_feat_selection_at_root(
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `repo_root` is never used
+   --> src/reference_library_catalog.rs:130:4
+    |
+130 | fn repo_root() -> PathBuf {
+    |    ^^^^^^^^^
+
+warning: struct `ClassLevelDelta` is never constructed
+  --> src/rule_system_adapter.rs:64:12
+   |
+64 | pub struct ClassLevelDelta {
+   |            ^^^^^^^^^^^^^^^
+
+warning: methods `rule_system_id`, `chassis_resolve`, and `level_up` are never used
+  --> src/rule_system_adapter.rs:77:8
+   |
+72 | pub trait RuleSystemAdapter {
+   |           ----------------- methods in this trait
+...
+77 |     fn rule_system_id(&self) -> &'static str;
+   |        ^^^^^^^^^^^^^^
+...
+83 |     fn chassis_resolve(&self, input: &CharacterInput) -> PilotBaseChassisComputation;
+   |        ^^^^^^^^^^^^^^^
+...
+88 |     fn level_up(&self, character: &CharacterInput, deltas: &[ClassLevelDelta]) -> LevelUpPlan;
+   |        ^^^^^^^^
+
+warning: associated constant `ALL` is never used
+  --> src/sf_catalog.rs:49:15
+   |
+48 | impl SfCatalogKind {
+   | ------------------ associated constant in this implementation
+49 |     pub const ALL: [SfCatalogKind; 6] = [
+   |               ^^^
+
+warning: constant `BOOK_CRB` is never used
+  --> src/spell_catalog.rs:92:7
+   |
+92 | const BOOK_CRB: &str = "CRB";
+   |       ^^^^^^^^
+
+warning: constant `BOOK_APG` is never used
+  --> src/spell_catalog.rs:93:7
+   |
+93 | const BOOK_APG: &str = "APG";
+   |       ^^^^^^^^
+
+warning: constant `BOOK_ACG` is never used
+  --> src/spell_catalog.rs:94:7
+   |
+94 | const BOOK_ACG: &str = "ACG";
+   |       ^^^^^^^^
+
+warning: constant `BOOK_ARG` is never used
+  --> src/spell_catalog.rs:95:7
+   |
+95 | const BOOK_ARG: &str = "ARG";
+   |       ^^^^^^^^
+
+warning: constant `BOOK_UI` is never used
+  --> src/spell_catalog.rs:96:7
+   |
+96 | const BOOK_UI: &str = "UI";
+   |       ^^^^^^^
+
+warning: constant `BOOK_UM` is never used
+  --> src/spell_catalog.rs:97:7
+   |
+97 | const BOOK_UM: &str = "UM";
+   |       ^^^^^^^
+
+warning: constant `BOOK_OA` is never used
+  --> src/spell_catalog.rs:98:7
+   |
+98 | const BOOK_OA: &str = "OA";
+   |       ^^^^^^^
+
+warning: constant `BOOK_UC` is never used
+  --> src/spell_catalog.rs:99:7
+   |
+99 | const BOOK_UC: &str = "UC";
+   |       ^^^^^^^
+
+warning: constant `BOOK_ISG` is never used
+   --> src/spell_catalog.rs:100:7
+    |
+100 | const BOOK_ISG: &str = "ISG";
+    |       ^^^^^^^^
+
+warning: constant `BOOK_UW` is never used
+   --> src/spell_catalog.rs:101:7
+    |
+101 | const BOOK_UW: &str = "UW";
+    |       ^^^^^^^
+
+warning: constant `BOOK_AG` is never used
+   --> src/spell_catalog.rs:104:7
+    |
+104 | const BOOK_AG: &str = "AG";
+    |       ^^^^^^^
+
+warning: constant `BOOK_ISF` is never used
+   --> src/spell_catalog.rs:108:7
+    |
+108 | const BOOK_ISF: &str = "ISF";
+    |       ^^^^^^^^
+
+warning: constant `BOOK_ISM` is never used
+   --> src/spell_catalog.rs:112:7
+    |
+112 | const BOOK_ISM: &str = "ISM";
+    |       ^^^^^^^^
+
+warning: constant `BOOK_ISTEM` is never used
+   --> src/spell_catalog.rs:116:7
+    |
+116 | const BOOK_ISTEM: &str = "ISTEM";
+    |       ^^^^^^^^^^
+
+warning: constant `BOOK_HA` is never used
+   --> src/spell_catalog.rs:120:7
+    |
+120 | const BOOK_HA: &str = "HA";
+    |       ^^^^^^^
+
+warning: constant `BOOK_B1` is never used
+   --> src/spell_catalog.rs:124:7
+    |
+124 | const BOOK_B1: &str = "B1";
+    |       ^^^^^^^
+
+warning: constant `BOOK_B4` is never used
+   --> src/spell_catalog.rs:125:7
+    |
+125 | const BOOK_B4: &str = "B4";
+    |       ^^^^^^^
+
+warning: constant `BOOK_BOTD1` is never used
+   --> src/spell_catalog.rs:126:7
+    |
+126 | const BOOK_BOTD1: &str = "BOTD1";
+    |       ^^^^^^^^^^
+
+warning: constant `BOOK_BOTD2` is never used
+   --> src/spell_catalog.rs:127:7
+    |
+127 | const BOOK_BOTD2: &str = "BOTD2";
+    |       ^^^^^^^^^^
+
+warning: constant `BOOK_ISI` is never used
+   --> src/spell_catalog.rs:128:7
+    |
+128 | const BOOK_ISI: &str = "ISI";
+    |       ^^^^^^^^
+
+warning: constant `BOOK_ISR` is never used
+   --> src/spell_catalog.rs:129:7
+    |
+129 | const BOOK_ISR: &str = "ISR";
+    |       ^^^^^^^^
+
+warning: constant `BOOK_ISWG` is never used
+   --> src/spell_catalog.rs:130:7
+    |
+130 | const BOOK_ISWG: &str = "ISWG";
+    |       ^^^^^^^^^
+
+warning: constant `BOOK_MC` is never used
+   --> src/spell_catalog.rs:131:7
+    |
+131 | const BOOK_MC: &str = "MC";
+    |       ^^^^^^^
+
+warning: constant `BOOK_MYTHIC` is never used
+   --> src/spell_catalog.rs:132:7
+    |
+132 | const BOOK_MYTHIC: &str = "MYTHIC";
+    |       ^^^^^^^^^^^
+
+warning: constant `BOOK_UE` is never used
+   --> src/spell_catalog.rs:133:7
+    |
+133 | const BOOK_UE: &str = "UE";
+    |       ^^^^^^^
+
+warning: constant `BOOK_UMWP` is never used
+   --> src/spell_catalog.rs:134:7
+    |
+134 | const BOOK_UMWP: &str = "UMWP";
+    |       ^^^^^^^^^
+
+warning: function `map_crb_entry` is never used
+   --> src/spell_catalog.rs:317:4
+    |
+317 | fn map_crb_entry(entry: &crb::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^^
+
+warning: function `map_apg_entry` is never used
+   --> src/spell_catalog.rs:330:4
+    |
+330 | fn map_apg_entry(entry: &apg::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^^
+
+warning: function `map_acg_entry` is never used
+   --> src/spell_catalog.rs:343:4
+    |
+343 | fn map_acg_entry(entry: &acg::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^^
+
+warning: function `map_arg_entry` is never used
+   --> src/spell_catalog.rs:360:4
+    |
+360 | fn map_arg_entry(entry: &advanced_race_guide::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^^
+
+warning: function `map_um_entry` is never used
+   --> src/spell_catalog.rs:383:4
+    |
+383 | fn map_um_entry(entry: &ultimate_magic::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^
+
+warning: function `map_ui_entry` is never used
+   --> src/spell_catalog.rs:396:4
+    |
+396 | fn map_ui_entry(entry: &ultimate_intrigue::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^
+
+warning: function `map_oa_entry` is never used
+   --> src/spell_catalog.rs:413:4
+    |
+413 | fn map_oa_entry(entry: &occult_adventures::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^
+
+warning: function `map_uc_entry` is never used
+   --> src/spell_catalog.rs:430:4
+    |
+430 | fn map_uc_entry(entry: &ultimate_combat::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^
+
+warning: function `map_isg_entry` is never used
+   --> src/spell_catalog.rs:448:4
+    |
+448 | fn map_isg_entry(entry: &inner_sea_gods::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^^
+
+warning: function `map_uw_entry` is never used
+   --> src/spell_catalog.rs:467:4
+    |
+467 | fn map_uw_entry(entry: &ultimate_wilderness::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^
+
+warning: function `map_ag_entry` is never used
+   --> src/spell_catalog.rs:484:4
+    |
+484 | fn map_ag_entry(entry: &adventurers_guide::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^
+
+warning: function `map_isf_entry` is never used
+   --> src/spell_catalog.rs:503:4
+    |
+503 | fn map_isf_entry(entry: &inner_sea_faiths::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^^
+
+warning: function `map_ism_entry` is never used
+   --> src/spell_catalog.rs:519:4
+    |
+519 | fn map_ism_entry(entry: &inner_sea_magic::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^^
+
+warning: function `map_istem_entry` is never used
+   --> src/spell_catalog.rs:535:4
+    |
+535 | fn map_istem_entry(entry: &inner_sea_temples::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^^^^
+
+warning: function `map_ha_entry` is never used
+   --> src/spell_catalog.rs:552:4
+    |
+552 | fn map_ha_entry(entry: &horror_adventures::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^
+
+warning: function `map_b1_entry` is never used
+   --> src/spell_catalog.rs:568:4
+    |
+568 | fn map_b1_entry(entry: &bestiary::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^
+
+warning: function `map_b4_entry` is never used
+   --> src/spell_catalog.rs:580:4
+    |
+580 | fn map_b4_entry(entry: &bestiary_4::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^
+
+warning: function `map_botd1_entry` is never used
+   --> src/spell_catalog.rs:592:4
+    |
+592 | fn map_botd1_entry(
+    |    ^^^^^^^^^^^^^^^
+
+warning: function `map_botd2_entry` is never used
+   --> src/spell_catalog.rs:606:4
+    |
+606 | fn map_botd2_entry(
+    |    ^^^^^^^^^^^^^^^
+
+warning: function `map_isi_entry` is never used
+   --> src/spell_catalog.rs:620:4
+    |
+620 | fn map_isi_entry(entry: &inner_sea_intrigue::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^^
+
+warning: function `map_isr_entry` is never used
+   --> src/spell_catalog.rs:632:4
+    |
+632 | fn map_isr_entry(entry: &inner_sea_races::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^^
+
+warning: function `map_iswg_entry` is never used
+   --> src/spell_catalog.rs:644:4
+    |
+644 | fn map_iswg_entry(
+    |    ^^^^^^^^^^^^^^
+
+warning: function `map_mc_entry` is never used
+   --> src/spell_catalog.rs:658:4
+    |
+658 | fn map_mc_entry(entry: &monster_codex::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^
+
+warning: function `map_mythic_entry` is never used
+   --> src/spell_catalog.rs:670:4
+    |
+670 | fn map_mythic_entry(
+    |    ^^^^^^^^^^^^^^^^
+
+warning: function `map_ue_entry` is never used
+   --> src/spell_catalog.rs:684:4
+    |
+684 | fn map_ue_entry(entry: &ultimate_equipment::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^
+
+warning: function `map_umwp_entry` is never used
+   --> src/spell_catalog.rs:696:4
+    |
+696 | fn map_umwp_entry(
+    |    ^^^^^^^^^^^^^^
+
+warning: `codex-desktop` (bin "codex-desktop") generated 76 warnings (run `cargo fix --bin "codex-desktop" -p codex-desktop` to apply 2 suggestions)
+   Compiling codex-desktop v0.45.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-tests/apps/desktop/src-tauri)
+    Finished `test` profile [optimized] target(s) in 1m 03s
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc45-tests/debug/deps/codex_desktop-5323960f1caf3bfc)
+
+running 10 tests
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_every_build_is_compared_before_the_gate_fails ... ok
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_operator_file ... ok
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_a_committed_ledger_row_that_is_not_ruled_is_refused - should panic ... ok
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_a_value_the_sheet_lacks_is_a_difference_and_is_named ... ok
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_the_lists_hold_the_committed_number_and_name_known_builds ... ok
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_pf_goldielocks ... ok
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_pf_rogue ... ok
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_pf_cleric ... ok
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_pf_paladin ... ok
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_committed_characters has been running for over 60 seconds
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_committed_characters ... FAILED
+
+failures:
+
+---- character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_committed_characters stdout ----
+aegis (desktop): fields compared 197, equal 52, ruled 0, differences 145
+alchemist (desktop): fields compared 200, equal 30, ruled 0, differences 170
+antipaladin (desktop): fields compared 190, equal 51, ruled 0, differences 139
+arcanist (desktop): fields compared 188, equal 53, ruled 0, differences 135
+barbarian (desktop): fields compared 184, equal 47, ruled 0, differences 137
+bard (desktop): fields compared 223, equal 49, ruled 0, differences 174
+bloodrager (desktop): fields compared 184, equal 50, ruled 0, differences 134
+brawler (desktop): fields compared 178, equal 47, ruled 0, differences 131
+cavalier (desktop): fields compared 190, equal 50, ruled 0, differences 140
+cleric (desktop): fields compared 189, equal 55, ruled 0, differences 134
+cryptic (desktop): fields compared 201, equal 47, ruled 0, differences 154
+dread (desktop): fields compared 197, equal 27, ruled 0, differences 170
+drizzt_dourden (desktop): fields compared 201, equal 33, ruled 0, differences 168
+druid (desktop): fields compared 240, equal 51, ruled 0, differences 189
+fighter (desktop): fields compared 182, equal 52, ruled 0, differences 130
+gunslinger (desktop): fields compared 195, equal 44, ruled 0, differences 151
+hunter (desktop): fields compared 214, equal 52, ruled 0, differences 162
+inquisitor (desktop): fields compared 225, equal 51, ruled 0, differences 174
+investigator (desktop): fields compared 210, equal 48, ruled 0, differences 162
+kineticist (desktop): fields compared 201, equal 38, ruled 0, differences 163
+magus (desktop): fields compared 189, equal 42, ruled 0, differences 147
+marksman (desktop): fields compared 193, equal 52, ruled 0, differences 141
+medium (desktop): fields compared 217, equal 56, ruled 0, differences 161
+mesmerist (desktop): fields compared 234, equal 51, ruled 0, differences 183
+monk (desktop): fields compared 191, equal 43, ruled 0, differences 148
+ninja (desktop): fields compared 189, equal 55, ruled 0, differences 134
+occultist (desktop): fields compared 196, equal 47, ruled 0, differences 149
+oracle (desktop): fields compared 200, equal 31, ruled 0, differences 169
+paladin (desktop): fields compared 225, equal 37, ruled 0, differences 188
+psion (desktop): fields compared 223, equal 54, ruled 0, differences 169
+psychic (desktop): fields compared 186, equal 54, ruled 0, differences 132
+psychic_warrior (desktop): fields compared 223, equal 41, ruled 0, differences 182
+ranger (desktop): fields compared 175, equal 56, ruled 0, differences 119
+rogue (desktop): fields compared 211, equal 47, ruled 0, differences 164
+samurai (desktop): fields compared 192, equal 50, ruled 0, differences 142
+shaman (desktop): fields compared 191, equal 49, ruled 0, differences 142
+shifter (desktop): fields compared 185, equal 46, ruled 0, differences 139
+skald (desktop): fields compared 210, equal 48, ruled 0, differences 162
+slayer (desktop): fields compared 191, equal 52, ruled 0, differences 139
+sorcerer (desktop): fields compared 193, equal 38, ruled 0, differences 155
+soulknife (desktop): fields compared 179, equal 42, ruled 0, differences 137
+spiritualist (desktop): fields compared 208, equal 51, ruled 0, differences 157
+summoner (desktop): fields compared 200, equal 41, ruled 0, differences 159
+swashbuckler (desktop): fields compared 211, equal 47, ruled 0, differences 164
+tactician (desktop): fields compared 195, equal 49, ruled 0, differences 146
+unchained_barbarian (desktop): fields compared 183, equal 50, ruled 0, differences 133
+unchained_monk (desktop): fields compared 183, equal 45, ruled 0, differences 138
+unchained_rogue (desktop): fields compared 191, equal 46, ruled 0, differences 145
+unchained_summoner (desktop): fields compared 223, equal 49, ruled 0, differences 174
+vigilante (desktop): fields compared 188, equal 52, ruled 0, differences 136
+vitalist (desktop): fields compared 197, equal 49, ruled 0, differences 148
+warpriest (desktop): fields compared 231, equal 38, ruled 0, differences 193
+wilder (desktop): fields compared 201, equal 47, ruled 0, differences 154
+witch (desktop): fields compared 201, equal 49, ruled 0, differences 152
+wizard (desktop): fields compared 241, equal 46, ruled 0, differences 195
+
+thread 'character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_committed_characters' (3854763) panicked at src/pcg_import_parity_desktop.rs:464:5:
+168 failures:
+a difference the committed list does not hold: drizzt_dourden	ability.armortraining	held	absent
+a difference the committed list does not hold: drizzt_dourden	ability.barbarianuncannydodgetracker	held	absent
+a difference the committed list does not hold: drizzt_dourden	ability.bonusfeats	held	absent
+a difference the committed list does not hold: drizzt_dourden	ability.bravery	held	absent
+a difference the committed list does not hold: drizzt_dourden	ability.combatstylefeat	held	absent
+a difference the committed list does not hold: drizzt_dourden	ability.drowimmunities	held	absent
+a difference the committed list does not hold: drizzt_dourden	ability.fastmovement	held	absent
+a difference the committed list does not hold: drizzt_dourden	ability.immunitytosleep	held	absent
+a difference the committed list does not hold: drizzt_dourden	ability.keensenses	held	absent
+a difference the committed list does not hold: drizzt_dourden	ability.lightblindness	held	absent
+a difference the committed list does not hold: drizzt_dourden	ability.poisonuse	held	absent
+a difference the committed list does not hold: drizzt_dourden	ability.rage	held	absent
+a difference the committed list does not hold: drizzt_dourden	ability.spelllikeabilities	held	absent
+a difference the committed list does not hold: drizzt_dourden	ability.spellresistance	held	absent
+a difference the committed list does not hold: drizzt_dourden	ability.standardrage	held	absent
+a difference the committed list does not hold: drizzt_dourden	ability.track	held	absent
+a difference the committed list does not hold: drizzt_dourden	ability.weaponfamiliarity	held	absent
+a difference the committed list does not hold: drizzt_dourden	ability.weapontraining	held	absent
+a difference the committed list does not hold: drizzt_dourden	ability.wildempathy	held	absent
+a difference the committed list does not hold: drizzt_dourden	ac	26	25
+a difference the committed list does not hold: drizzt_dourden	ac.ability	5	4
+a difference the committed list does not hold: drizzt_dourden	ac.base	10	absent
+a difference the committed list does not hold: drizzt_dourden	ac.dodge	1	absent
+a difference the committed list does not hold: drizzt_dourden	ac.misc	0	1
+a difference the committed list does not hold: drizzt_dourden	ac.touch	16	15
+a difference the committed list does not hold: drizzt_dourden	armor.chainmail_mithral.accheck	-2	absent
+a difference the committed list does not hold: drizzt_dourden	armor.chainmail_mithral.maxdex	4	absent
+a difference the committed list does not hold: drizzt_dourden	armor.chainmail_mithral.spellfail	20	absent
+a difference the committed list does not hold: drizzt_dourden	armor.chainmail_mithral.totalac	10	absent
+a difference the committed list does not hold: drizzt_dourden	armor_check	0	absent
+a difference the committed list does not hold: drizzt_dourden	attack.melee	17/12/7/2	21
+a difference the committed list does not hold: drizzt_dourden	attack.melee.misc	0	absent
+a difference the committed list does not hold: drizzt_dourden	attack.ranged	21/16/11/6	21
+a difference the committed list does not hold: drizzt_dourden	attack.ranged.misc	0	absent
+a difference the committed list does not hold: drizzt_dourden	carried.load	Light	absent
+a difference the committed list does not hold: drizzt_dourden	carried.weight	28	absent
+a difference the committed list does not hold: drizzt_dourden	cmd	33	32
+a difference the committed list does not hold: drizzt_dourden	initiative.bonus	4	absent
+a difference the committed list does not hold: drizzt_dourden	initiative.misc	4	absent
+a difference the committed list does not hold: drizzt_dourden	level	16	absent
+a difference the committed list does not hold: drizzt_dourden	load.heavy	150	absent
+a difference the committed list does not hold: drizzt_dourden	load.light	50	absent
+a difference the committed list does not hold: drizzt_dourden	load.medium	100	absent
+a difference the committed list does not hold: drizzt_dourden	max_dex	6	absent
+a difference the committed list does not hold: drizzt_dourden	move.walk	40	30
+a difference the committed list does not hold: drizzt_dourden	save.fortitude	15	16
+a difference the committed list does not hold: drizzt_dourden	save.fortitude.base	13	14
+a difference the committed list does not hold: drizzt_dourden	save.fortitude.misc	2	absent
+a difference the committed list does not hold: drizzt_dourden	save.reflex	12	13
+a difference the committed list does not hold: drizzt_dourden	save.reflex.base	7	8
+a difference the committed list does not hold: drizzt_dourden	save.reflex.misc	5	absent
+a difference the committed list does not hold: drizzt_dourden	save.will	7	8
+a difference the committed list does not hold: drizzt_dourden	save.will.base	4	5
+a difference the committed list does not hold: drizzt_dourden	save.will.misc	3	absent
+a difference the committed list does not hold: drizzt_dourden	skill.acrobatics	5	3
+a difference the committed list does not hold: drizzt_dourden	skill.acrobatics.abmod	5	absent
+a difference the committed list does not hold: drizzt_dourden	skill.acrobatics.acheck	YES	absent
+a difference the committed list does not hold: drizzt_dourden	skill.acrobatics.misc	0	absent
+a difference the committed list does not hold: drizzt_dourden	skill.acrobatics.rank	0	absent
+a difference the committed list does not hold: drizzt_dourden	skill.appraise.abmod	3	absent
+a difference the committed list does not hold: drizzt_dourden	skill.appraise.acheck	NONE	absent
+a difference the committed list does not hold: drizzt_dourden	skill.appraise.misc	0	absent
+a difference the committed list does not hold: drizzt_dourden	skill.appraise.rank	0	absent
+a difference the committed list does not hold: drizzt_dourden	skill.bluff.abmod	2	absent
+a difference the committed list does not hold: drizzt_dourden	skill.bluff.acheck	NONE	absent
+a difference the committed list does not hold: drizzt_dourden	skill.bluff.misc	0	absent
+a difference the committed list does not hold: drizzt_dourden	skill.bluff.rank	0	absent
+a difference the committed list does not hold: drizzt_dourden	skill.climb	1	-1
+a difference the committed list does not hold: drizzt_dourden	skill.climb.abmod	1	absent
+a difference the committed list does not hold: drizzt_dourden	skill.climb.acheck	YES	absent
+a difference the committed list does not hold: drizzt_dourden	skill.climb.misc	0	absent
+a difference the committed list does not hold: drizzt_dourden	skill.climb.rank	0	absent
+a difference the committed list does not hold: drizzt_dourden	skill.craft.abmod	3	absent
+a difference the committed list does not hold: drizzt_dourden	skill.craft.acheck	NONE	absent
+a difference the committed list does not hold: drizzt_dourden	skill.craft.misc	0	absent
+a difference the committed list does not hold: drizzt_dourden	skill.craft.rank	0	absent
+a difference the committed list does not hold: drizzt_dourden	skill.diplomacy.abmod	2	absent
+a difference the committed list does not hold: drizzt_dourden	skill.diplomacy.acheck	NONE	absent
+a difference the committed list does not hold: drizzt_dourden	skill.diplomacy.misc	0	absent
+a difference the committed list does not hold: drizzt_dourden	skill.diplomacy.rank	0	absent
+a difference the committed list does not hold: drizzt_dourden	skill.disguise.abmod	2	absent
+a difference the committed list does not hold: drizzt_dourden	skill.disguise.acheck	NONE	absent
+a difference the committed list does not hold: drizzt_dourden	skill.disguise.misc	0	absent
+a difference the committed list does not hold: drizzt_dourden	skill.disguise.rank	0	absent
+a difference the committed list does not hold: drizzt_dourden	skill.escapeartist	5	3
+a difference the committed list does not hold: drizzt_dourden	skill.escapeartist.abmod	5	absent
+a difference the committed list does not hold: drizzt_dourden	skill.escapeartist.acheck	YES	absent
+a difference the committed list does not hold: drizzt_dourden	skill.escapeartist.misc	0	absent
+a difference the committed list does not hold: drizzt_dourden	skill.escapeartist.rank	0	absent
+a difference the committed list does not hold: drizzt_dourden	skill.fly	5	3
+a difference the committed list does not hold: drizzt_dourden	skill.fly.abmod	5	absent
+a difference the committed list does not hold: drizzt_dourden	skill.fly.acheck	YES	absent
+a difference the committed list does not hold: drizzt_dourden	skill.fly.misc	0	absent
+a difference the committed list does not hold: drizzt_dourden	skill.fly.rank	0	absent
+a difference the committed list does not hold: drizzt_dourden	skill.heal.abmod	3	absent
+a difference the committed list does not hold: drizzt_dourden	skill.heal.acheck	NONE	absent
+a difference the committed list does not hold: drizzt_dourden	skill.heal.misc	0	absent
+a difference the committed list does not hold: drizzt_dourden	skill.heal.rank	0	absent
+a difference the committed list does not hold: drizzt_dourden	skill.intimidate.abmod	2	absent
+a difference the committed list does not hold: drizzt_dourden	skill.intimidate.acheck	NONE	absent
+a difference the committed list does not hold: drizzt_dourden	skill.intimidate.misc	0	absent
+a difference the committed list does not hold: drizzt_dourden	skill.intimidate.rank	0	absent
+a difference the committed list does not hold: drizzt_dourden	skill.perception.abmod	3	absent
+a difference the committed list does not hold: drizzt_dourden	skill.perception.acheck	NONE	absent
+a difference the committed list does not hold: drizzt_dourden	skill.perception.misc	2	absent
+a difference the committed list does not hold: drizzt_dourden	skill.perception.rank	0	absent
+a difference the committed list does not hold: drizzt_dourden	skill.perform.abmod	2	absent
+a difference the committed list does not hold: drizzt_dourden	skill.perform.acheck	NONE	absent
+a difference the committed list does not hold: drizzt_dourden	skill.perform.misc	0	absent
+a difference the committed list does not hold: drizzt_dourden	skill.perform.rank	0	absent
+a difference the committed list does not hold: drizzt_dourden	skill.ride	5	3
+a difference the committed list does not hold: drizzt_dourden	skill.ride.abmod	5	absent
+a difference the committed list does not hold: drizzt_dourden	skill.ride.acheck	YES	absent
+a difference the committed list does not hold: drizzt_dourden	skill.ride.misc	0	absent
+a difference the committed list does not hold: drizzt_dourden	skill.ride.rank	0	absent
+a difference the committed list does not hold: drizzt_dourden	skill.sensemotive.abmod	3	absent
+a difference the committed list does not hold: drizzt_dourden	skill.sensemotive.acheck	NONE	absent
+a difference the committed list does not hold: drizzt_dourden	skill.sensemotive.misc	0	absent
+a difference the committed list does not hold: drizzt_dourden	skill.sensemotive.rank	0	absent
+a difference the committed list does not hold: drizzt_dourden	skill.stealth	5	3
+a difference the committed list does not hold: drizzt_dourden	skill.stealth.abmod	5	absent
+a difference the committed list does not hold: drizzt_dourden	skill.stealth.acheck	YES	absent
+a difference the committed list does not hold: drizzt_dourden	skill.stealth.misc	0	absent
+a difference the committed list does not hold: drizzt_dourden	skill.stealth.rank	0	absent
+a difference the committed list does not hold: drizzt_dourden	skill.survival.abmod	3	absent
+a difference the committed list does not hold: drizzt_dourden	skill.survival.acheck	NONE	absent
+a difference the committed list does not hold: drizzt_dourden	skill.survival.misc	0	absent
+a difference the committed list does not hold: drizzt_dourden	skill.survival.rank	0	absent
+a difference the committed list does not hold: drizzt_dourden	skill.swim	1	-1
+a difference the committed list does not hold: drizzt_dourden	skill.swim.abmod	1	absent
+a difference the committed list does not hold: drizzt_dourden	skill.swim.acheck	YES	absent
+a difference the committed list does not hold: drizzt_dourden	skill.swim.misc	0	absent
+a difference the committed list does not hold: drizzt_dourden	skill.swim.rank	0	absent
+a difference the committed list does not hold: drizzt_dourden	spell.racial.0.dancinglights.casterlevel	16	absent
+a difference the committed list does not hold: drizzt_dourden	spell.racial.0.dancinglights.times	1	absent
+a difference the committed list does not hold: drizzt_dourden	spell.racial.0.dancinglights.timeunit	Day	absent
+a difference the committed list does not hold: drizzt_dourden	spell.racial.0.darkness.casterlevel	16	absent
+a difference the committed list does not hold: drizzt_dourden	spell.racial.0.darkness.times	1	absent
+a difference the committed list does not hold: drizzt_dourden	spell.racial.0.darkness.timeunit	Day	absent
+a difference the committed list does not hold: drizzt_dourden	spell.racial.0.faeriefire.casterlevel	16	absent
+a difference the committed list does not hold: drizzt_dourden	spell.racial.0.faeriefire.times	1	absent
+a difference the committed list does not hold: drizzt_dourden	spell.racial.0.faeriefire.timeunit	Day	absent
+a difference the committed list does not hold: drizzt_dourden	spell_failure	20	absent
+a difference the committed list does not hold: drizzt_dourden	spells.ranger.1.dc	14	absent
+a difference the committed list does not hold: drizzt_dourden	spells.ranger.1.per_day	2	absent
+a difference the committed list does not hold: drizzt_dourden	spells.ranger.casterlevel	2	absent
+a difference the committed list does not hold: drizzt_dourden	spells.ranger.concentration	5	absent
+a difference the committed list does not hold: drizzt_dourden	spells.ranger.level	5	absent
+a difference the committed list does not hold: drizzt_dourden	sr	22	absent
+a difference the committed list does not hold: drizzt_dourden	vision	Darkvision (120 ft.)	absent
+a difference the committed list does not hold: drizzt_dourden	weapon.defending_scimitar.attack.0	16	absent
+a difference the committed list does not hold: drizzt_dourden	weapon.defending_scimitar.attack.1	11	absent
+a difference the committed list does not hold: drizzt_dourden	weapon.defending_scimitar.basedamage	1d6	absent
+a difference the committed list does not hold: drizzt_dourden	weapon.defending_scimitar.category	Martial-Melee	absent
+a difference the committed list does not hold: drizzt_dourden	weapon.defending_scimitar.crit	18-20	absent
+a difference the committed list does not hold: drizzt_dourden	weapon.defending_scimitar.damage	1d6+4	absent
+a difference the committed list does not hold: drizzt_dourden	weapon.defending_scimitar.mult	2	absent
+a difference the committed list does not hold: drizzt_dourden	weapon.defending_scimitar.range	0	absent
+a difference the committed list does not hold: drizzt_dourden	weapon.frost_scimitar.attack.0	17	absent
+a difference the committed list does not hold: drizzt_dourden	weapon.frost_scimitar.attack.1	12	absent
+a difference the committed list does not hold: drizzt_dourden	weapon.frost_scimitar.attack.2	7	absent
+a difference the committed list does not hold: drizzt_dourden	weapon.frost_scimitar.attack.3	2	absent
+a difference the committed list does not hold: drizzt_dourden	weapon.frost_scimitar.basedamage	1d6	absent
+a difference the committed list does not hold: drizzt_dourden	weapon.frost_scimitar.category	Martial-Melee	absent
+a difference the committed list does not hold: drizzt_dourden	weapon.frost_scimitar.crit	18-20	absent
+a difference the committed list does not hold: drizzt_dourden	weapon.frost_scimitar.damage	1d6+6	absent
+a difference the committed list does not hold: drizzt_dourden	weapon.frost_scimitar.mult	2	absent
+a difference the committed list does not hold: drizzt_dourden	weapon.frost_scimitar.range	0	absent
+
+
+failures:
+    character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_committed_characters
+
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 1508 filtered out; finished in 1661.94s
+
+error: test failed, to rerun pass `--bin codex-desktop`
