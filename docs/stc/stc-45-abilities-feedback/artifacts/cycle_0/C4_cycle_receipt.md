@@ -1,0 +1,28 @@
+# Cycle C4 — cycle_0 / the 0.45 bump reaches every version surface; the slow list check joins the quick set
+
+- **Card ID:** C4   **Model:** sonnet   **RETRO_ACTOR:** stc45-c4
+- **Commit SHA(s):** (this commit; see progress.md row)   **Base SHA:** c537b712f8   **Lane / tree:** main / .worktrees/stc45-main
+- **Files touched:** .github/workflows/publish-tester-release.yml; apps/desktop/src/release/buildVersionTriple.test.ts; 7 label-fixture files under apps/desktop/src (12 lines); scripts/slow_tier.py; scripts/verify.sh; scripts/tests/test_slow_tier.py; scripts/verify-baselines.env; apps/desktop/src-tauri/src/main.rs (fence exit, below); kanban.md, progress.md, docs/retro/events/stc45-c4.jsonl
+- **FILES YOU OWN closure check:** the version string has one stamp (the workflow), one anchor (buildVersionTriple.test.ts) and the fixtures; `git grep -n '0\.44' -- apps/desktop/src .github/workflows/publish-tester-release.yml` prints nothing after. The new stage is registered in ALL_STAGES, QUICK_STAGES and the dispatch `case`; `bash scripts/verify.sh --list | grep slow-list` prints `slow-list-check yes yes`.
+- **Acceptance criterion (verbatim):** `cd apps/desktop && npm test` -> every file passes; `bash scripts/verify.sh --quick` green with the new stage in its list; the new stage fails on a fixture tree that holds an unlisted slow test.
+- **RED:** `grep -q 'VERSION="0.45\.' .github/workflows/publish-tester-release.yml` exit 1 (no output). Full: `node_modules/.bin/tsx src/release/buildVersionTriple.test.ts` -> `Error: version "0.45.0" must keep major=0, minor=44 (the release number) on this branch`.
+- **GREEN:** the same grep exits 0; the tsx test exits 0; `bash scripts/verify.sh --only frontend-test` PASS (`230/230 test files passed`); `python3 -m unittest scripts/tests/test_slow_tier.py` -> `Ran 8 tests ... OK` (two new: an unlisted slow test in a fixture git tree gives `marked slow but not in slow-tier.tsv: unlisted_slow_test` and `slow_tier.py check <tree>` exits 1; the committed list and marks agree).
+- **Figures:** 12 lines in 8 files at the card's base, 13 files in the diff in all (`git diff --stat`) — `grep -rn '0\.44' apps/desktop/src` before, empty after. Slow list: 368 listed, every one marked — `python3 scripts/slow_tier.py check`. Floors set to E0.MC's measured values: ROOT_LIB 3220, ROOT_FULL 6900, INGEST_FULL 1838, INGEST_BINARIES 175, DESKTOP 1532 (`verify_full.log` BASELINE NOTES). Frontend files 231 -> 230 (measured `230/230`; three CodeMirror test files were deleted by 3e98d80335 after E0.4 set 231; the run said `tests were LOST` until this was recorded).
+- **Row-count command output:** `python3 scripts/slow_tier.py check` -> `slow tier: 368 listed tests, every one marked`
+- **Timing:** n/a
+- **Tests added, with their inventory rows:** two cases in scripts/tests/test_slow_tier.py (existing file, existing row; `test_inventory.py check` -> `ok: 1360 units = 1360 inventory rows`).
+- **Saved-shape check:** n/a, no saved shape changed.
+- **Licence step:** n/a, nothing under data/.
+- **Samples:** none read or named.
+- **Build scope verified:** scripts and frontend: `bash scripts/verify.sh --quick` at c537b712f8 + this diff, log `artifacts/cycle_0/c4/verify_quick.log`: root-lib `3232 passed`, class-dump, class-census, frontend-typecheck, slow-list-check PASS. Three FAIL lines in that log, each attributed: `pcgen-residue-gate` and `corpus-bundle` (live_hits=1, the E1.6 test-only module in main.rs not in the `#[path]` form the gate reads; fixed, re-run PASS: `verify_rerun.log`, `verify_rerun_corpus_bundle.log`) and `frontend-test` (floor 231 vs 230 measured; floor set to 230, re-run PASS). Desktop workspace: `cargo clippy --locked --tests` in apps/desktop/src-tauri, finished clean (`clippy_desktop.log`). Not run: root-full, desktop and slow cargo suites (no Rust logic changed; the one .rs line is an attribute).
+- **Identifier audit:** OK_NO_BUNDLE_TAGS
+- **Wired-integration four-check audit:** OK_NO_TOKENS · OK_NO_NOOP_HANDLERS · OK_NO_MOCK_LEAKS · OK_NO_WOULD_STRINGS (no added tsx/handlers; added .ts lines are string literals in tests/fixtures)
+- **Read:** the new stage's PASS line; the fixture-tree test output above.
+- **Movement, four buckets:** closure: 3 floors/gates red at E0.MC; no counts moved.
+- **Rulings and defaults applied:** floors are set to measured values, not higher (card says "measured or newer"); main.rs edit follows the gate's documented `#[cfg(test)] #[path]` form.
+- **Fence exit (named, logged as `scripts/retro.py incident`):** apps/desktop/src-tauri/src/main.rs, one `#[path = "pcg_sample_dir_import.rs"]` line, because E1.6's module made the quick set's residue gate red. Also verify-baselines.env's frontend floor, which the card did not name.
+- **Does not cover:** the full gate (root-full, desktop, slow, clippy root) was not re-run; the slow stage's check sees only `git grep` tracked `.rs` files with a `#[ignore = "slow"]` line followed within 6 lines by an `fn`, so a slow mark spelled another way is not caught. A tester build number was not produced (the workflow was edited, not run).
+- **Status:** complete
+- **Retro events emitted:** incident x1 (fence-exit)
+- **Discovered cards:** none
+- **Next-cycle plan:** E0.MC follows in the main lane.

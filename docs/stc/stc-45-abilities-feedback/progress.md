@@ -183,6 +183,7 @@ changes Codex).
 |---|---|---|---|---|
 | C0 | 2026-12-03 | complete | `ae2e264204` | `artifacts/cycle_0/C0_cycle_receipt.md` |
 | C1 | 2026-12-03 | complete | (this commit) | `artifacts/cycle_0/C1_cycle_receipt.md` |
+| C4 | 2026-12-04 | complete (0.45 stamp, anchor and 8 fixture files; slow-list-check in both stage sets; six floors set; frontend floor 230) | (this commit) | `artifacts/cycle_0/C4_cycle_receipt.md` |
 | E1.1 | 2026-12-03 | complete | `d5f4415be2` | `artifacts/epic_1/E1.1_cycle_receipt.md` |
 | E6.1 | 2026-12-03 | complete | `6a9e3adce6` | `artifacts/epic_6/E6.1_cycle_receipt.md` |
 | E3.1 | 2026-12-03 | complete | `580d1d9ddc` | `artifacts/epic_3/E3.1_cycle_receipt.md` |

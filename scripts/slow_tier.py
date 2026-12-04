@@ -58,9 +58,9 @@ def tally(ws, listed, log_lines):
     return problems, len(seen & want)
 
 
-def marked_names():
+def marked_names(repo=REPO):
     """Function names under a `#[ignore = "slow"]` line in tracked Rust sources (a macro row names itself)."""
-    out = subprocess.run(["git", "grep", "-h", "-A6", "-F", ATTR, "--", "*.rs"], cwd=REPO,
+    out = subprocess.run(["git", "grep", "-h", "-A6", "-F", ATTR, "--", "*.rs"], cwd=repo,
                          capture_output=True, text=True).stdout
     names, pending = [], False
     for line in out.splitlines():
@@ -75,9 +75,9 @@ def marked_names():
     return names
 
 
-def check(listed):
+def check(listed, repo=REPO):
     leaves = {r["test"].rsplit("::", 1)[-1] for r in listed}
-    marked = marked_names()
+    marked = marked_names(repo)
     problems = [f"marked slow but not in {LIST.name}: {n}" for n in sorted(set(marked) - leaves)]
     problems += [f"in {LIST.name} but not marked slow: {n}" for n in sorted(leaves - set(marked))]
     return problems
@@ -86,8 +86,10 @@ def check(listed):
 def main(argv):
     if not argv or argv[0] not in ("run", "check"):
         sys.exit(__doc__)
+    # `check <root>` reads another git tree (the verify.sh self-test uses a fixture tree)
+    root = Path(argv[1]) if argv[0] == "check" and len(argv) > 1 else REPO
     listed = rows()
-    problems = check(listed)
+    problems = check(listed, root)
     if argv[0] == "check" or problems:
         print("\n".join(problems) or f"slow tier: {len(listed)} listed tests, every one marked")
         return 1 if problems else 0
