@@ -282,6 +282,7 @@ incident 35, verification 30, rework 10, note 3, resolution 3, deferral 1.
   (a) write scope for `crates/codex-ingest/src/pcgen_import/sheet_rule/companion_mod.rs` and the `data` token, to convert
   the Pathfinder row and write its grant in place; (b) E2.11 takes the site (rename the `no seed:` entry to `E2.11`);
   (c) the site leaves the census population with the oracle lines as its proof. E2.5 waits.
+- **Cleared by the lead, 2026-12-04 (D-26):** E2.4 attempt 2 closed 5 of 6 sites; E2.4 is `complete`; Andoren Falconry (no grant: Pathfinder `FOLLOWER:` rows are not converted) is E2.11's. Run r7 goes on from E2.5.
 - **Cleared by the lead, 2026-12-04 (D-25):** site 1 → E2.9; site 2 → new card E2.11; sites 3 and 4 → printed rule. E2.4 runs again (attempt 2, run r6).
 - **E2.4 — the six engine-gate sites (attempt 1, `dc214ddf8c`).** 2 of 6 closed in the engine (a held record's own
   `!PREABILITY:<itself>` no longer closes its pool line). The census still prints 4 `unreachable` rows, named `E2.4`

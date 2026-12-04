@@ -397,6 +397,10 @@ converter does not convert it (`data/sheet_rules/_defects/unresolved-references.
 gate is a `MissingRule`. Change the converter (`crates/codex-ingest/src/pcgen_import/sheet_rule/`) to convert a bare
 Internal record that an AUTOMATIC grant names, and edit `data/sheet_rules` in place by script (never regenerate the
 corpus), with the licence step. Count how many of the unresolved references are this shape, with the command.
+**Added by the lead, 2026-12-04 (D-26):** also convert the Pathfinder `FOLLOWER:` companion modifier rows
+(`crates/codex-ingest/src/pcgen_import/sheet_rule/companion_mod.rs` reads them for Starfinder only), so that
+Companion Andoren Falconry has a grant; count the Pathfinder rows with the command. The census entry `no seed:` that
+still names `E2.4` is this card's.
 **Acceptance:** a test shows a Monk with Ultimate Magic can pick a vow; the census prints 0 `unreachable` rows;
 `UNREACHABLE_CARDS` and its doc comment are removed.
 
