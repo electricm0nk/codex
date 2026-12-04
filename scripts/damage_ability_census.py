@@ -1,0 +1,206 @@
+#!/usr/bin/env python3
+"""Census: every feat, class feature and weapon property in our data that changes which ability a
+weapon adds to its attack or damage roll.
+
+A record is in the census when it is a feat, a class feature, an ability, a race trait, a trait or a
+weapon special ability (`equipment/equipmods`), not a monster, companion or template, and either
+
+  * a BONUS chain of its own sends an ability term (STR, DEX, CON, INT, WIS, CHA, or a stat
+    variable such as `WitchHexStat`) to `DAMAGE`, `TOHIT`, `STATDAMAGE` or `DAMAGEMULT` -- read from
+    the record's `raw_tokens`, its `raw_bonus_chains`, or its rules-table `effect` qualifiers; or
+  * its description says an ability modifier is used instead of another on attack or damage rolls
+    (`Dexterity modifier instead of your Strength modifier`), for a record whose rule is prose only.
+
+Records that state the same rule (a feat and the bonus-feat list entry naming it) are one census
+row, keyed by the rule's name. Output: TSV, one row per rule, sorted by name, with every record path.
+
+  python3 scripts/damage_ability_census.py                 # the census over data/
+  python3 scripts/damage_ability_census.py --root <dir>    # over another tree (the test fixture)
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+KINDS = {"feat", "feat_generic", "class_feature", "ability", "race_trait", "race_trait_generic", "trait_generic", "equipmods"}
+ROLL = re.compile(r"(?:^|[|.])(DAMAGE|TOHIT|STATDAMAGE|DAMAGEMULT(?::\d)?)(?:[|.]|$)")
+ABILITY = re.compile(r"\b(STR|DEX|CON|INT|WIS|CHA)\b|AbilityModifier[A-Z]{3}|[A-Za-z]+Stat\b")
+PROSE = re.compile(
+    r"(Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma) (?:modifier|bonus),? (?:instead|in place) of"
+    r"|(?:Str|Dex) modifier instead of (?:Str|Dex) modifier",
+    re.IGNORECASE,
+)
+ROLL_WORDS = re.compile(r"\b(damage|attack)", re.IGNORECASE)
+
+
+def kind_of(path: Path) -> str | None:
+    parts = path.parts
+    for kind in KINDS:
+        if kind in parts:
+            return kind
+    return None
+
+
+def ability_chains(chains: list[str]) -> list[str]:
+    hits = []
+    for chain in chains:
+        if ROLL.search(chain) and ABILITY.search(chain):
+            hits.append(chain)
+    return hits
+
+
+def record_chains(data: dict) -> list[str]:
+    chains = [t["value"] for t in data.get("raw_tokens") or [] if t.get("key") == "BONUS"]
+    chains += ["|".join(c.get("qualifiers", [])) for c in data.get("raw_bonus_chains") or []]
+    return chains
+
+
+def rule_name(data: dict) -> str:
+    key = data.get("key") or data.get("name") or ""
+    # `Unchained Rogue ~ Finesse Training Choice` -> `Finesse Training Choice`; `Special Ability ~ Agile ~ Melee`.
+    name = data.get("name") or key
+    if name.isupper():
+        name = name.title()
+    return name
+
+
+def corpus_rows(root: Path) -> dict[str, dict]:
+    rows: dict[str, dict] = {}
+    for path in sorted((root / "corpus").rglob("*.json")):
+        kind = kind_of(path.relative_to(root))
+        if kind is None:
+            continue
+        try:
+            data = json.loads(path.read_text())["data"]
+        except (ValueError, KeyError, TypeError):
+            continue
+        hits = ability_chains(record_chains(data))
+        description = data.get("description") or ""
+        prose = bool(PROSE.search(description) and ROLL_WORDS.search(description))
+        if not hits and not prose:
+            continue
+        name = rule_name(data)
+        row = rows.setdefault(name, {"kind": kind, "chains": [], "paths": [], "by": set()})
+        row["paths"].append(str(path.relative_to(root.parent)))
+        row["chains"].extend(c for c in hits if c not in row["chains"])
+        row["by"].add("token" if hits else "prose")
+    return rows
+
+
+def rules_table_rows(root: Path, rows: dict[str, dict]) -> None:
+    for path in sorted((root / "rules_tables").rglob("*.json")):
+        try:
+            table = json.loads(path.read_text())
+        except ValueError:
+            continue
+        stack = [table]
+        while stack:
+            node = stack.pop()
+            if isinstance(node, list):
+                stack.extend(node)
+                continue
+            if not isinstance(node, dict):
+                continue
+            stack.extend(v for v in node.values() if isinstance(v, (list, dict)))
+            effects = node.get("effect")
+            if not isinstance(effects, list) or not node.get("key"):
+                continue
+            hits = ability_chains(["|".join(e.get("qualifiers", [])) for e in effects if isinstance(e, dict)])
+            if not hits:
+                continue
+            row = rows.setdefault(node["key"], {"kind": "feat", "chains": [], "paths": [], "by": set()})
+            row["paths"].append(str(path.relative_to(root.parent)) + "#" + node["key"])
+            row["chains"].extend(c for c in hits if c not in row["chains"])
+            row["by"].add("token")
+
+
+APPLIED_DAMAGE = "applied: damage_total::DAMAGE_ABILITY_RULES"
+OPEN_ATTACK = "open: the attack ability of a held weapon (the attack row does not apply it)"
+OPEN_DAMAGE = "open: the damage ability of a held weapon through a class feature or mythic feat (no rule applies it)"
+OPEN_BOW = "open: a bow's Strength to damage (no rule applies it)"
+NO_WEAPON_ROW = "no weapon row: an attack (natural, blast, bomb, hex) the sheet holds no weapon row for"
+NOT_A_ROLL = "not a weapon roll: the ability changes a check, a DC, a skill or one roll a day"
+
+# Where each census rule stands. A rule the census finds that is not here fails `--check`.
+DISPOSITION = {
+    "Slashing Grace": APPLIED_DAMAGE,
+    "Fencing Grace": APPLIED_DAMAGE,
+    "Starry Grace": APPLIED_DAMAGE,
+    "Dervish Dance": APPLIED_DAMAGE,
+    "Agile": APPLIED_DAMAGE,
+    "Weapon Finesse": "applied: the attack rows (feat_effects::holds_weapon_finesse)",
+    "Two-handed: 1.5 times Strength": "applied: damage_total::str_damage_modifier_for (WIELD:TwoHanded)",
+    "Off hand: half Strength": "applied: damage_total::str_damage_modifier_for (WeaponHandSlot::OffHand); the weapon rows read the primary hand, since no input records a hand",
+    "Swashbuckler Finesse": OPEN_ATTACK,
+    "Champion's Finesse": OPEN_ATTACK,
+    "Inspired Finesse": OPEN_ATTACK,
+    "Musketeer Instruction": OPEN_ATTACK,
+    "Two-Weapon Finesse": OPEN_ATTACK,
+    "Classically Trained": OPEN_ATTACK,
+    "Sabre Fighting": OPEN_ATTACK,
+    "Zen Archery": OPEN_ATTACK,
+    "Furious Huntress": OPEN_ATTACK,
+    "Replace All with Wisdom": OPEN_ATTACK,
+    "Gun Training Choice": OPEN_DAMAGE,
+    "Musket Training": OPEN_DAMAGE,
+    "Pistol Training": OPEN_DAMAGE,
+    "Crossbow Training Selection": OPEN_DAMAGE,
+    "Weapon Choice": OPEN_DAMAGE,
+    "Finesse Training": OPEN_DAMAGE,
+    "Weapon Finesse (Mythic)": OPEN_DAMAGE,
+    "Guided Hand (Mythic)": OPEN_DAMAGE,
+    "Composite Bow Strength Rating": OPEN_BOW,
+    "Bowstr": OPEN_BOW,
+    "Adaptive": OPEN_BOW,
+    **{name: NO_WEAPON_ROW for name in [
+        "Bomb", "Blackstar Bomb*", "Throw Anything", "KB Selector", "Dark Studies", "Emotional Intensity",
+        "Prehensile Hair", "Mind Blade Finesse", "Focused Offense", "Dragon Bite", "Shifter Claw", "Rock Throwing",
+        "Gore", "Canine Lord (Dog)", "Canine Lord (Hyena)", "Canine Lord (Riding Dog)", "Canine Lord (Wolf)",
+        "Rat Lord (Giant Rat)", "Serpent Lord (Constrictor Snake)", "Serpent Lord (Venomous Snake)",
+        "Shark Lord (Shark)", "Sleep Spittle", "Incorporeal Traits", "Hand of the Acolyte",
+    ]},
+    **{name: NOT_A_ROLL for name in [
+        "Arcane Blast (Mythic)", "Awe-Inspiring Smash", "Bowling Infusion", "Clear the Rail", "Default",
+        "Disciplined Body", "Elemental Might", "Fey Speech", "Infusion", "Major Aspect of the Mouse",
+        "Mind Over Matter", "Pushing Infusion", "Ranged Disarm", "Spirit Warrior", "Tsunami Burst",
+    ]},
+}
+
+# The Core Rulebook's Strength Bonus rule (Chapter 8): no record states it, the engine does.
+CORE_RULES = [
+    {"name": "Two-handed: 1.5 times Strength", "kind": "core_rule", "chains": [], "paths": ["Core Rulebook, Strength Bonus"], "by": {"rule"}},
+    {"name": "Off hand: half Strength", "kind": "core_rule", "chains": [], "paths": ["Core Rulebook, Strength Bonus"], "by": {"rule"}},
+]
+
+
+def census(root: Path) -> list[dict]:
+    rows = corpus_rows(root)
+    rules_table_rows(root, rows)
+    found = [dict(name=name, **row) for name, row in sorted(rows.items())]
+    for row in found + CORE_RULES:
+        row["disposition"] = DISPOSITION.get(row["name"], "UNCLASSIFIED")
+    return found + CORE_RULES
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--root", default=str(Path(__file__).resolve().parent.parent / "data"))
+    ap.add_argument("--check", action="store_true", help="exit 1 when a rule has no disposition")
+    args = ap.parse_args(argv)
+    rows = census(Path(args.root))
+    out = sys.stdout
+    out.write("rule\tkind\tread_by\tdisposition\tchains\trecords\n")
+    for row in rows:
+        out.write("\t".join([row["name"], row["kind"], ",".join(sorted(row["by"])), row["disposition"], " ; ".join(row["chains"]) or "-", " ; ".join(row["paths"])]) + "\n")
+    unclassified = [row["name"] for row in rows if row["disposition"] == "UNCLASSIFIED"]
+    print(f"rules: {len(rows)}; unclassified: {len(unclassified)}", file=sys.stderr)
+    for name in unclassified:
+        print(f"UNCLASSIFIED: {name}", file=sys.stderr)
+    return 1 if args.check and unclassified else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

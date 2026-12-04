@@ -1016,6 +1016,178 @@ fn copy_bonus(selection: &EquipmentSelection) -> u8 {
         .unwrap_or(0)
 }
 
+/// What holds a [`DamageAbilityRule`]: a feat the character took, or a property on the weapon copy.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum DamageAbilityHolder {
+    Feat(&'static str),
+    /// The weapon special ability's key, as a copy's `applied_modifiers` holds it.
+    WeaponProperty(&'static str),
+}
+
+/// Which weapons a [`DamageAbilityRule`] reaches.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum DamageAbilityWeapon {
+    /// The weapon the feat chose (`feat_effects::chosen_feat_targets`).
+    ChosenByFeat,
+    Named(&'static str),
+    /// The weapon carrying the property.
+    Carrying,
+}
+
+/// One rule of the census of what changes the ability a weapon adds to its damage
+/// (`scripts/damage_ability_census.py`; each of its rows names the rule that applies it, or why none
+/// does). Every rule here lets the character add Dexterity in place of Strength: the tokens read
+/// `max(STR,DEX)-STR` (Fencing Grace, Starry Grace, agile) or `DEX` and `-STR` (Slashing Grace), and the
+/// texts say "can" (Slashing Grace, Dervish Dance), so the higher of the two stands, never a lower.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct DamageAbilityRule {
+    pub source: &'static str,
+    pub book: RuleSetId,
+    pub holder: DamageAbilityHolder,
+    pub weapon: DamageAbilityWeapon,
+    /// Only while the weapon is wielded in one hand: not a weapon whose `WIELD:` is `TwoHanded`.
+    pub one_handed: bool,
+    /// The rule also makes the weapon a one-handed piercing melee weapon, for the class features
+    /// that ask for one (Swashbuckler Weapon Training).
+    pub counts_as_piercing: bool,
+}
+
+pub const DAMAGE_ABILITY_RULES: &[DamageAbilityRule] = &[
+    DamageAbilityRule {
+        source: "Slashing Grace",
+        book: RuleSetId::Acg,
+        holder: DamageAbilityHolder::Feat("Slashing Grace"),
+        weapon: DamageAbilityWeapon::ChosenByFeat,
+        one_handed: true,
+        counts_as_piercing: true,
+    },
+    DamageAbilityRule {
+        source: "Fencing Grace",
+        book: RuleSetId::Ui,
+        holder: DamageAbilityHolder::Feat("Fencing Grace"),
+        weapon: DamageAbilityWeapon::Named("Rapier"),
+        one_handed: true,
+        counts_as_piercing: false,
+    },
+    DamageAbilityRule {
+        source: "Starry Grace",
+        book: RuleSetId::Ui,
+        holder: DamageAbilityHolder::Feat("Starry Grace"),
+        weapon: DamageAbilityWeapon::Named("Starknife"),
+        one_handed: true,
+        counts_as_piercing: false,
+    },
+    DamageAbilityRule {
+        source: "Dervish Dance",
+        book: RuleSetId::Iswg,
+        holder: DamageAbilityHolder::Feat("Dervish Dance"),
+        weapon: DamageAbilityWeapon::Named("Scimitar"),
+        one_handed: true,
+        counts_as_piercing: true,
+    },
+    DamageAbilityRule {
+        source: "Agile",
+        book: RuleSetId::Upsi,
+        holder: DamageAbilityHolder::WeaponProperty("Special Ability ~ Agile ~ Melee"),
+        weapon: DamageAbilityWeapon::Carrying,
+        one_handed: false,
+        counts_as_piercing: false,
+    },
+];
+
+/// The class the Swashbuckler Weapon Training term reads its level from.
+const SWASHBUCKLER_CLASS_ID: &str = "class:swashbuckler";
+
+/// The weapon's names a rule may name it by (normalized): its record's, and its base item's.
+fn weapon_names(record: &CorpusEquipmentRecord) -> Vec<String> {
+    std::iter::once(record.identity.as_str()).chain(record.base_item.as_deref()).map(normalize_weapon_identity).collect()
+}
+
+/// The PCGen `TYPE:` words of the weapon's record, else of its base item.
+fn weapon_type_tags(record: &CorpusEquipmentRecord) -> Vec<String> {
+    let Ok(types) = crate::rules_core::equipment_types::equipment_types() else { return Vec::new() };
+    std::iter::once(record.identity.as_str())
+        .chain(record.base_item.as_deref())
+        .find_map(|name| types.get(name.strip_prefix("item:").unwrap_or(name)))
+        .cloned()
+        .unwrap_or_default()
+}
+
+/// The census rules ([`DAMAGE_ABILITY_RULES`]) that reach this weapon copy for this character.
+fn damage_ability_rules_reaching(
+    character: &CharacterInput,
+    record: &CorpusEquipmentRecord,
+    applied_modifiers: &[String],
+    wield: Option<WieldCategory>,
+) -> Vec<&'static DamageAbilityRule> {
+    let names = weapon_names(record);
+    let targets = crate::rules_core::feat_effects::chosen_feat_targets(&character.chosen.selected_feats, &character.chosen.selected_choices);
+    DAMAGE_ABILITY_RULES
+        .iter()
+        .filter(|rule| !(rule.one_handed && wield == Some(WieldCategory::TwoHanded)))
+        .filter(|rule| match rule.holder {
+            DamageAbilityHolder::Feat(feat) => crate::rules_core::feat_identity::holds(&character.chosen.selected_feats, feat),
+            DamageAbilityHolder::WeaponProperty(key) => applied_modifiers.iter().any(|held| held == key),
+        })
+        .filter(|rule| match rule.weapon {
+            DamageAbilityWeapon::Carrying => true,
+            DamageAbilityWeapon::Named(weapon) => names.contains(&normalize_weapon_identity(weapon)),
+            DamageAbilityWeapon::ChosenByFeat => targets
+                .iter()
+                .filter(|held| crate::rules_core::feat_identity::same(rule.source, &held.feat_id))
+                .flat_map(|held| &held.targets)
+                .any(|target| names.contains(&normalize_weapon_identity(target))),
+        })
+        .collect()
+}
+
+/// The terms the census rules and Swashbuckler Weapon Training add to one weapon's damage, each as
+/// a named entry of its `feat_effects` (the sheet's damage total adds every entry; the print and
+/// the tab list them):
+///
+/// * a [`DAMAGE_ABILITY_RULES`] rule reaching the weapon: Dexterity in place of Strength, the
+///   difference `max(Str, Dex) - Str` (no entry when Strength is the higher; one entry however
+///   many rules reach it, since each replaces the same Strength);
+/// * Swashbuckler Weapon Training (`(level - 1) / 4`, `BONUS:VAR|SwashbucklerWeaponTrainingBonus`):
+///   on a light or one-handed piercing melee weapon, or one a rule makes count as one.
+///
+/// `strength` is the modifier the Strength part read; Dexterity is the character's, after the
+/// Human bonus, as the chassis reads it.
+fn damage_rule_effects(
+    character: &CharacterInput,
+    record: &CorpusEquipmentRecord,
+    applied_modifiers: &[String],
+    wield: Option<WieldCategory>,
+    strength: i16,
+) -> Vec<DamageRollFeatEffect> {
+    use crate::rules_core::pilot_compute::{ability_modifier, apply_human_ability_bonus};
+    let rules = damage_ability_rules_reaching(character, record, applied_modifiers, wield);
+    let dexterity = ability_modifier(apply_human_ability_bonus(character, &mut Vec::new()).dexterity);
+    let cell = |book: RuleSetId, row: &str| TableCellRef { rule_set: book, table: "damage_ability_rules".to_owned(), row_key: row.to_owned(), column_key: String::new() };
+    let mut effects = Vec::new();
+    if let Some(rule) = rules.first().filter(|_| dexterity > strength) {
+        effects.push(DamageRollFeatEffect {
+            feat_key: format!("{}: Dexterity {dexterity:+} in place of Strength {strength:+}", rule.source),
+            damage_bonus: dexterity - strength,
+            table_cell: cell(rule.book, rule.source),
+        });
+    }
+    let level: u8 = character.chosen.class_levels.iter().filter(|class| class.class_id == SWASHBUCKLER_CLASS_ID).map(|class| class.level).sum();
+    let training = crate::rules_core::pilot_compute::swashbuckler_weapon_training_bonus(level);
+    let tags = weapon_type_tags(record);
+    let one_handed_piercing_melee = matches!(wield, Some(WieldCategory::Light | WieldCategory::OneHanded))
+        && tags.iter().any(|tag| tag == "Melee")
+        && tags.iter().any(|tag| tag == "Piercing");
+    if training > 0 && (one_handed_piercing_melee || rules.iter().any(|rule| rule.counts_as_piercing)) {
+        effects.push(DamageRollFeatEffect {
+            feat_key: "Swashbuckler Weapon Training".to_owned(),
+            damage_bonus: training,
+            table_cell: cell(RuleSetId::Acg, "Swashbuckler Weapon Training"),
+        });
+    }
+    effects
+}
+
 /// One breakdown per weapon selection in `state`, in input order.
 #[allow(clippy::too_many_arguments)]
 fn weapon_rows(
@@ -1060,15 +1232,17 @@ fn weapon_rows(
                 Some(record).filter(|r| r.uses_ammunition()).or_else(|| stand_in_record(record, corpus).filter(|base| base.uses_ammunition()))
             });
 
+            let strength = resolve_str_damage_modifier(weapon_item_id, corpus, str_modifier, WeaponHandSlot::Primary);
+            let mut feat_effects = feat_effects.clone();
+            if let Some(record) = equipment_converted_resolve(weapon_item_id, corpus) {
+                let wield = strength.as_ref().map(|part| part.wield_category);
+                feat_effects.extend(damage_rule_effects(character, record, &selection.applied_modifiers, wield, str_modifier));
+            }
+
             Some(WeaponDamageBreakdown {
                 weapon_item_id: weapon_item_id.to_string(),
                 base_dice,
-                str_modifier: resolve_str_damage_modifier(
-                    weapon_item_id,
-                    corpus,
-                    str_modifier,
-                    WeaponHandSlot::Primary,
-                ),
+                str_modifier: strength,
                 weapon_enhancement: resolve_weapon_enhancement_modifier(
                     weapon_item_id,
                     corpus,
@@ -1088,7 +1262,7 @@ fn weapon_rows(
                 }),
                 critical_threat_range: resolve_critical_threat_range(weapon_item_id, corpus),
                 critical_multiplier: resolve_critical_multiplier(weapon_item_id, corpus),
-                feat_effects: feat_effects.clone(),
+                feat_effects,
                 in_hand: state == ActiveState::EquippedActive,
                 unarmed: false,
                 nonlethal: false,
@@ -1951,5 +2125,122 @@ mod ammunition_tests {
         assert_eq!(row(&rows(loadout(), &[(five, 5)]), "Longbow").ammunition_carried, 45, "20 + 5 + 20");
         let crossbow = rows(vec![select("Crossbow (Light)", ActiveState::EquippedActive), select(FLIGHT_ARROWS, ActiveState::SelectedInactive)], &[]);
         assert_eq!(row(&crossbow, "Crossbow (Light)").ammunition_carried, 0, "arrows are not bolts");
+    }
+}
+
+/// The census of what changes a weapon's damage ability (`scripts/damage_ability_census.py`): each
+/// rule the engine applies, one test each, read on the weapon's damage total row.
+#[cfg(test)]
+mod damage_ability_rule_tests {
+    use super::*;
+    use crate::rules_core::character_input::{load_character_input_fixture, EquipmentSelection, SelectedChoice};
+    use crate::rules_core::corpus_loader::{load_equipment_corpus, BookCorpusRoot};
+    use crate::rules_core::equipment_effects::compute_equipment_effects;
+    use std::path::Path;
+
+    /// Strength 10 (+0), Dexterity 22 (+6): a character for whom the swap shows.
+    fn character(class_level: &str, feats: &[&str], choices: &[(&str, &str)], item: &str, modifiers: &[&str]) -> CharacterInput {
+        let mut input = load_character_input_fixture(&format!(
+            "case_id=case:test\nsource_package_id=core_rulebook\nrace_id=race:human\nclass_level={class_level}\n\
+             ability=strength:10\nability=dexterity:22\nability=constitution:14\nability=intelligence:12\n\
+             ability=wisdom:11\nability=charisma:18\n"
+        ))
+        .character_input
+        .expect("the fixture loads");
+        input.chosen.selected_feats = feats.iter().map(|feat| (*feat).to_owned()).collect();
+        input.chosen.selected_choices =
+            choices.iter().map(|(set, id)| SelectedChoice { choice_set_id: (*set).to_owned(), selection_id: (*id).to_owned() }).collect();
+        input.chosen.equipment_selections = vec![EquipmentSelection {
+            item_id: item.to_owned(),
+            equipped_or_active: true,
+            active_state: ActiveState::EquippedActive,
+            applied_modifiers: modifiers.iter().map(|m| (*m).to_owned()).collect(),
+        }];
+        input
+    }
+
+    /// The weapon's damage total row as the sheet sums it (feat row 0), with `die` the copy's own.
+    fn total(input: &CharacterInput, die: Option<&str>) -> ComputationExplanation {
+        let corpus = load_equipment_corpus(&[BookCorpusRoot { book_id: "core_rulebook", dir: Path::new("data/corpus/core_rulebook") }]);
+        let effects = compute_equipment_effects(&input.chosen.equipment_selections, &corpus);
+        let selection = &input.chosen.equipment_selections[0];
+        let copy = copy_keys([(selection.item_id.as_str(), 0)]).remove(0);
+        let overrides: Vec<(CopyKey, String)> = die.map(|die| (copy, die.to_owned())).into_iter().collect();
+        let weapon = resolve_weapon_damage_breakdown_with_copies(input, &corpus, &effects, 0, &[], &[], &overrides).remove(0);
+        let bonuses: Vec<(String, i16)> = weapon.feat_effects.iter().map(|feat| (feat.feat_key.clone(), feat.damage_bonus)).collect();
+        weapon_damage_total_row(
+            weapon.base_dice.as_ref().map(|dice| dice.weapon_record_key.as_str()).unwrap_or(&weapon.weapon_item_id),
+            weapon.base_dice.as_ref().map(|dice| dice.base_dice),
+            weapon.str_modifier.as_ref().map(|part| (part.str_damage_modifier, format!("{:?}", part.wield_category))),
+            weapon.weapon_enhancement.as_ref().map(|part| part.damage_bonus),
+            Some(0),
+            &bonuses,
+        )
+        .expect("a weapon with dice has a total")
+    }
+
+    const FIGHTER: &str = "class:fighter:6";
+    const SLASHING_GRACE_LONGSWORD: [(&str, &str); 1] = [("choice:slashing_grace_target", "weapon:Longsword")];
+
+    /// Slashing Grace: Dexterity in place of Strength on the chosen slashing weapon only.
+    #[test]
+    fn slashing_grace_adds_dexterity_in_place_of_strength_to_its_chosen_weapon() {
+        let sword = total(&character(FIGHTER, &["Slashing Grace"], &SLASHING_GRACE_LONGSWORD, "Longsword (Base)", &[]), None);
+        assert_eq!(sword.value, 6, "{}", sword.detail);
+        assert!(sword.detail.contains("Slashing Grace"), "{}", sword.detail);
+        let scimitar = total(&character(FIGHTER, &["Slashing Grace"], &SLASHING_GRACE_LONGSWORD, "Scimitar (Base)", &[]), None);
+        assert_eq!(scimitar.value, 0, "not the chosen weapon: {}", scimitar.detail);
+    }
+
+    /// Fencing Grace: Dexterity in place of Strength with a rapier.
+    #[test]
+    fn fencing_grace_adds_dexterity_in_place_of_strength_to_a_rapier() {
+        assert_eq!(total(&character(FIGHTER, &["Fencing Grace"], &[], "Rapier (Base)", &[]), None).value, 6);
+        assert_eq!(total(&character(FIGHTER, &["Fencing Grace"], &[], "Longsword (Base)", &[]), None).value, 0);
+    }
+
+    /// Starry Grace: Dexterity in place of Strength with a starknife.
+    #[test]
+    fn starry_grace_adds_dexterity_in_place_of_strength_to_a_starknife() {
+        assert_eq!(total(&character(FIGHTER, &["Starry Grace"], &[], "Starknife (Base)", &[]), None).value, 6);
+        assert_eq!(total(&character(FIGHTER, &["Starry Grace"], &[], "Rapier (Base)", &[]), None).value, 0);
+    }
+
+    /// Dervish Dance: Dexterity in place of Strength with a scimitar.
+    #[test]
+    fn dervish_dance_adds_dexterity_in_place_of_strength_to_a_scimitar() {
+        assert_eq!(total(&character(FIGHTER, &["Dervish Dance"], &[], "Scimitar (Base)", &[]), None).value, 6);
+        assert_eq!(total(&character(FIGHTER, &["Dervish Dance"], &[], "Rapier (Base)", &[]), None).value, 0);
+    }
+
+    /// The agile weapon property: Dexterity in place of Strength on the weapon that carries it.
+    #[test]
+    fn agile_property_adds_dexterity_in_place_of_strength_to_its_weapon() {
+        assert_eq!(total(&character(FIGHTER, &[], &[], "Longsword (Base)", &["Special Ability ~ Agile ~ Melee"]), None).value, 6);
+    }
+
+    /// Each swap is "may": a character whose Strength is the higher keeps Strength.
+    #[test]
+    fn a_damage_ability_swap_never_lowers_the_damage() {
+        let mut input = character(FIGHTER, &["Fencing Grace"], &[], "Rapier (Base)", &[]);
+        input.chosen.ability_scores.dexterity = 8;
+        assert_eq!(total(&input, None).value, 0);
+    }
+
+    /// A swashbuckler 10 with Slashing Grace on her longsword, its die written `2d4`, Dexterity 22:
+    /// Dexterity +6 in place of Strength +0, and Swashbuckler Weapon Training's +2, which reaches the
+    /// longsword because Slashing Grace makes it a one-handed piercing weapon -> `2d4+8`.
+    #[test]
+    fn a_swashbucklers_slashing_grace_longsword_reads_its_die_plus_dexterity_and_weapon_training() {
+        let input = character("class:swashbuckler:10", &["Slashing Grace"], &SLASHING_GRACE_LONGSWORD, "Longsword (Base)", &[]);
+        let row = total(&input, Some("2d4"));
+        assert!(row.detail.starts_with("2d4+8:"), "{}", row.detail);
+        assert!(row.detail.contains("Swashbuckler Weapon Training"), "{}", row.detail);
+        let fighter = total(&character(FIGHTER, &["Slashing Grace"], &SLASHING_GRACE_LONGSWORD, "Longsword (Base)", &[]), Some("2d4"));
+        assert!(fighter.detail.starts_with("2d4+6:"), "no training without swashbuckler levels: {}", fighter.detail);
+        let rapier = total(&character("class:swashbuckler:10", &[], &[], "Rapier (Base)", &[]), None);
+        assert_eq!(rapier.value, 2, "a rapier is one-handed piercing: {}", rapier.detail);
+        let scimitar = total(&character("class:swashbuckler:10", &[], &[], "Scimitar (Base)", &[]), None);
+        assert_eq!(scimitar.value, 0, "a scimitar is slashing: {}", scimitar.detail);
     }
 }

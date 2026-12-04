@@ -1295,10 +1295,9 @@ pub(super) fn ground_or_block_swashbuckler_class_features(
         detail: format!(
             "Swashbuckler level {level} Weapon Training: +{weapon_training} on attack and damage \
              rolls with light and one-handed piercing melee weapons ((level - 1)/4 -- +1 at 5th, \
-             +2 at 9th, +3 at 13th, +4 at 17th, and genuinely 0 below 5th). Grounds as a \
-             standalone magnitude: this engine computes a melee attack total only for its own \
-             fixed Longsword posture, which is not a light or piercing weapon, so there is no \
-             matching total to layer this onto"
+             +2 at 9th, +3 at 13th, +4 at 17th, and genuinely 0 below 5th). The damage half \
+             reaches each such weapon's damage total (and a weapon Slashing Grace or Dervish \
+             Dance makes one-handed piercing); the attack half is not yet in the attack rows"
         ),
     });
 
@@ -1488,7 +1487,7 @@ pub(super) fn push_swashbuckler_other_features_deferred_diagnostic(
 /// directly against `acg_abilities_class.lst`'s own
 /// `BONUS:VAR|SwashbucklerWeaponTrainingBonus|(SwashbucklerWeaponTrainingLVL-1)/4`,
 /// where `SwashbucklerWeaponTrainingLVL` is set from `SwashbucklerLVL`.
-pub(super) fn swashbuckler_weapon_training_bonus(level: u8) -> i16 {
+pub(crate) fn swashbuckler_weapon_training_bonus(level: u8) -> i16 {
     (i16::from(level) - 1) / 4
 }
 
