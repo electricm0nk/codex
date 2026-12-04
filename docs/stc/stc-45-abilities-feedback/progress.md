@@ -204,7 +204,7 @@ changes Codex).
 | E2.3 | 2026-12-04 | complete (census `converter:` rows 3 → 0: three sites left out with their oracle proof — two nothing grants as a class grant, one a superseded printing) | `f9d2dcde4f`, (this commit) | `artifacts/epic_2/E2.3_cycle_receipt.md` |
 | E2.4 | 2026-12-04 | blocked-escalated (census unreachable 6 → 4: a held record's own once-only prerequisite no longer closes its pool line, 2 sites; 4 need a ruling or a precondition) | `dc214ddf8c`, (this commit) | `artifacts/epic_2/E2.4_cycle_receipt.md` |
 | E2.4 | 2026-12-04 | blocked-escalated, attempt 2 (census unreachable 4 → 3, printed rule 0 → 9: a pool line gated on a fact the character record does not carry is open and prints its prerequisite; Andoren Falconry is ungranted, not gated) | `3075f3658e`, (this commit) | `artifacts/epic_2/E2.4_cycle_receipt.md` |
-| E5.MC | 2026-12-04 | complete (attempt 2: G-E5 5 of 5 rows; full gate 49 of 51 stages at `3daadb369e`, the 2 reds are another epic's: an unlisted slow test of lane gear, listed here, and E3.10's slow test; 15 of 15 editor smoke rows; card C5 found) | `7afd270e1d`, (this commit) | `artifacts/epic_5/E5.MC_cycle_receipt.md` |
+| E5.MC | 2026-12-04 | complete (attempt 2: G-E5 5 of 5 rows; full gate 49 of 51 stages at `3daadb369e`, the 2 reds are another epic's: an unlisted slow test of lane gear, listed here, and E3.10's slow test; 15 of 15 editor smoke rows; card C5 found) | `0c05bbd5a5`, (this commit) | `artifacts/epic_5/E5.MC_cycle_receipt.md` |
 
 ## Epic reports
 
@@ -285,7 +285,7 @@ run's data root.
 
 **The full gate is not green, and neither red is Epic 5's.** `bash scripts/verify.sh -j 6 --show-actuals`: 49 of 51
 stages pass. `slow-list-check`: `f69afa4291` (lane gear) landed a test marked slow with no list row; E5.MC added the
-row (`7afd270e1d`) and the stage passes alone. `slow`: desktop 271 of 272;
+row (`0c05bbd5a5`) and the stage passes alone. `slow`: desktop 271 of 272;
 `character_hub::tests::load_saved_character_carries_every_explanation_detail_verbatim` (59 against 57), card E3.10,
 still `todo`. Five baseline floors read stale again (`scripts/verify-baselines.env`, under `gate`).
 
