@@ -202,6 +202,7 @@ changes Codex).
 | E2.2 | 2026-12-04 | complete | `78e67832eb`, (this commit) | `artifacts/epic_2/E2.2_cycle_receipt.md` |
 | E2.3 | 2026-12-04 | complete (census `converter:` rows 3 → 0: three sites left out with their oracle proof — two nothing grants as a class grant, one a superseded printing) | `f9d2dcde4f`, (this commit) | `artifacts/epic_2/E2.3_cycle_receipt.md` |
 | E2.4 | 2026-12-04 | blocked-escalated (census unreachable 6 → 4: a held record's own once-only prerequisite no longer closes its pool line, 2 sites; 4 need a ruling or a precondition) | `dc214ddf8c`, (this commit) | `artifacts/epic_2/E2.4_cycle_receipt.md` |
+| E2.4 | 2026-12-04 | blocked-escalated, attempt 2 (census unreachable 4 → 3, printed rule 0 → 9: a pool line gated on a fact the character record does not carry is open and prints its prerequisite; Andoren Falconry is ungranted, not gated) | `3075f3658e`, (this commit) | `artifacts/epic_2/E2.4_cycle_receipt.md` |
 
 ## Epic reports
 
@@ -274,6 +275,13 @@ incident 35, verification 30, rework 10, note 3, resolution 3, deferral 1.
 
 ## Open blockers
 
+- **E2.4 — attempt 2 (`3075f3658e`, run r6).** D-25 applied: Divine Hunter ~ Otherworldly Companion is `printed rule`;
+  `UNREACHABLE_CARDS` names Resonant Power `E2.9` and Vow Monk `E2.11`. **Companion Andoren Falconry is not closed:** its
+  line is open, but no converted record grants it (PCGen: `iswg_companionmods.lst:7` `FOLLOWER:AndorenFalconry=1`; the
+  converter reads `FOLLOWER:` rows for Starfinder only). The census holds it as `no seed: | E2.4`. **Ruling needed, one of:**
+  (a) write scope for `crates/codex-ingest/src/pcgen_import/sheet_rule/companion_mod.rs` and the `data` token, to convert
+  the Pathfinder row and write its grant in place; (b) E2.11 takes the site (rename the `no seed:` entry to `E2.11`);
+  (c) the site leaves the census population with the oracle lines as its proof. E2.5 waits.
 - **Cleared by the lead, 2026-12-04 (D-25):** site 1 → E2.9; site 2 → new card E2.11; sites 3 and 4 → printed rule. E2.4 runs again (attempt 2, run r6).
 - **E2.4 — the six engine-gate sites (attempt 1, `dc214ddf8c`).** 2 of 6 closed in the engine (a held record's own
   `!PREABILITY:<itself>` no longer closes its pool line). The census still prints 4 `unreachable` rows, named `E2.4`

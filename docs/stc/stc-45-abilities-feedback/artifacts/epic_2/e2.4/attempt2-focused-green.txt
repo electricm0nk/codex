@@ -1,0 +1,8 @@
+    Finished `test` profile [optimized] target(s) in 1m 17s
+     Running unittests src/lib.rs (/home/ubuntu/cargo-target/stc45-engine/debug/deps/codex-2fb0a48022bfc5b5)
+
+running 1 test
+test rules_core::ability_budget::tests::ability_budget_class_features_a_pool_line_gated_on_an_uncarried_fact_is_open_and_prints_its_prerequisite ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3291 filtered out; finished in 11.72s
+
