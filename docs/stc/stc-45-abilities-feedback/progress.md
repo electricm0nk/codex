@@ -196,6 +196,7 @@ changes Codex).
 | E0.MC | 2026-12-04 | blocked-escalated | (this commit) | `artifacts/epic_0/E0.MC_cycle_receipt.md` |
 | E5.MC | 2026-12-04 | declined (attempt 1: E5.7 is `todo`) | (this commit) | `artifacts/epic_5/E5.MC_cycle_receipt.md` |
 | E1.5 | 2026-12-04 | complete (Drizzt made in PCGen, loads clean; lists gain his rows only: import +7, sheet +168, count 10643 → 10818; desktop gate now collects every build's failures) | `402a303ac9` | `artifacts/epic_1/E1.5_cycle_receipt.md` |
+| E5.7 | 2026-12-04 | complete | `32558f6a72` | `artifacts/epic_5/E5.7_cycle_receipt.md` |
 
 ## Epic reports
 
