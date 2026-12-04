@@ -61,7 +61,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E2.6 | Spells and skill points are policed in the backend | opus | complete | E2.5 | engine | 1 | hub | B | `artifacts/epic_2/E2.6_cycle_receipt.md` / `aa5cf53aa7` |
 | E2.7 | The note prints on the math sheet | opus | complete | E2.6 | engine | 1 | — | B | `artifacts/epic_2/E2.7_cycle_receipt.md` / `b76e7f495e` |
 | E2.8 | Remove the two count switches; old files load | fable | todo | E2.12, E5.4, E8.3 | engine | 1 | hub, sheet | B | |
-| E2.9 | A repeatable pick counts once per copy | opus | todo | E2.7 | engine | 1 | — | B | |
+| E2.9 | A repeatable pick counts once per copy | opus | complete | E2.7 | engine | 1 | — | B | `artifacts/epic_2/E2.9_cycle_receipt.md` / `8f177b5d97` (a repeatable record picked twice is held twice: Var contributions, count gates and pool grants per copy; Resonant Power reachable, census reachable 732 → 733, its `E2.9` entry gone; MULT:YES not repeatable 0 of 2476; `STACK` not carried, ruling in the receipt) |
 | E2.10 | A repeatable pick shows its count | opus | todo | E2.9 | engine | 1 | — | B | |
 | E2.11 | The Monk's vow gate is converted; the unreachable-card list leaves | opus | todo | E2.10 | engine | 1 | — | B | |
 | E2.12 | The known count for the ten casters no engine rule polices | opus | todo | E2.11 | engine | 1 | — | B | |

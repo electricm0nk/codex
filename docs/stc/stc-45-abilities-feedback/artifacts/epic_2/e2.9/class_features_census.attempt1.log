@@ -1,0 +1,48 @@
+    Finished `test` profile [optimized] target(s) in 0.06s
+     Running unittests src/lib.rs (/home/ubuntu/cargo-target/stc45-engine/debug/deps/codex-2fb0a48022bfc5b5)
+
+running 1 test
+test rules_core::ability_budget::tests::ability_budget_class_features_census_every_class_granted_choice_site_is_reachable_or_a_named_card has been running for over 60 seconds
+choice-site census (1326 sites): mechanism | state | cause | sites | card
+| abilitypool | data gap | Canny Foe | 1 | - |
+| abilitypool | data gap | Swift Powder Choice | 1 | - |
+| abilitypool | own sub-tab | Favored Class | 36 | - |
+| abilitypool | own sub-tab | Feats | 188 | - |
+| abilitypool | printed rule | the gate reads a fact the character record does not carry: requires a deity of alignment CG; requires alignment CG or CN; requires a deity of alignment CN; requires alignment CG or TN or CN or CE; requires a deity of alignment CE; requires alignment CN or CE; requires a deity of alignment TN; requires alignment TN or CN | 1 | - |
+| abilitypool | printed rule | the gate reads a fact the character record does not carry: requires a deity of alignment LE; requires alignment LE or NE; requires a deity of alignment NE; requires alignment TN or LE or NE or CE; requires a deity of alignment CE; requires alignment NE or CE; requires a deity of alignment TN; requires alignment TN or NE | 1 | - |
+| abilitypool | printed rule | the gate reads a fact the character record does not carry: requires a deity of alignment LG; requires alignment LG or LN; requires a deity of alignment LN; requires alignment LG or LN or TN or LE; requires a deity of alignment LE; requires alignment LN or LE; requires a deity of alignment TN; requires alignment LN or TN | 1 | - |
+| abilitypool | printed rule | the gate reads a fact the character record does not carry: requires a deity of alignment LG; requires alignment LG or NG; requires a deity of alignment NG; requires alignment LG or NG or CG or TN; requires a deity of alignment CG; requires alignment NG or CG; requires a deity of alignment TN; requires alignment NG or TN | 1 | - |
+| abilitypool | printed rule | the gate reads a fact the character record does not carry: requires a deity of alignment LN or TN or CN; requires alignment LN or TN or CN | 1 | - |
+| abilitypool | reachable |  | 732 | - |
+| abilitypool | removes picks | an archetype's negative pool line takes the class's pick away | 30 | - |
+| abilitypool | unreachable | engine gate: the gate is not met with every rule raising its variables held (an oracle gate its own data cannot meet) | 1 | - |
+| abilitypool | unreachable | engine gate: the gate names a record the converter did not convert ({"name":"Allow Vows","pool":"internal"}) | 1 | E2.11 |
+| abilitypool | unreachable | no seed: no class, archetype, feat or variant rule reaches the granting record | 1 | E2.4 |
+| abilityselection | reachable |  | 31 | - |
+| add_token | granted (one option) | the one ability is held with the record | 5 | - |
+| add_token | granted (one option) | the one item prints as granted | 5 | - |
+| add_token | granted (one option) | the one language is granted | 1 | - |
+| add_token | granted (one option) | the one spellcasting class prints | 13 | - |
+| add_token | reachable |  | 6 | - |
+| domain_count | granted (its class's domains) | the class's own DOMAIN: rows fill the count | 1 | - |
+| domain_count | printed rule | the gate reads a fact the character record does not carry: requires alignment CG or CN or CE | 1 | - |
+| domain_count | printed rule | the gate reads a fact the character record does not carry: requires alignment LE or NE or CE | 1 | - |
+| domain_count | printed rule | the gate reads a fact the character record does not carry: requires alignment LG or LN or LE | 1 | - |
+| domain_count | printed rule | the gate reads a fact the character record does not carry: requires alignment LG or NG or CG | 1 | - |
+| domain_count | reachable |  | 40 | - |
+| parameter_choose | reachable |  | 224 | - |
+uncovered cause "engine gate: the gate is not met with every rule raising its variables held (an oracle gate its own data cannot meet)", e.g. Some(["data/corpus/occult_adventures/class_feature/resonant_power/physical_enhancement_transmutation.json -> Occultist Physical Enhancement"])
+
+thread 'rules_core::ability_budget::tests::ability_budget_class_features_census_every_class_granted_choice_site_is_reachable_or_a_named_card' (3278265) panicked at src/rules_core/ability_budget.rs:3107:9:
+1 unreachable cause(s) no card names: {"engine gate: the gate is not met with every rule raising its variables held (an oracle gate its own data cannot meet)"}
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test rules_core::ability_budget::tests::ability_budget_class_features_census_every_class_granted_choice_site_is_reachable_or_a_named_card ... FAILED
+
+failures:
+
+failures:
+    rules_core::ability_budget::tests::ability_budget_class_features_census_every_class_granted_choice_site_is_reachable_or_a_named_card
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3295 filtered out; finished in 1300.47s
+
+error: test failed, to rerun pass `--lib`
