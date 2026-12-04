@@ -29,7 +29,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 |---|---|---|---|---|---|---|---|---|---|
 | C0 | Launch: pre-launch list, placeholder gate, the run script | lead | complete | — | main | no | — | A | `artifacts/cycle_0/C0_cycle_receipt.md` / `ae2e264204` |
 | C1 | Version 0.45.0, the release pointer, interim notes | sonnet | complete | C0 | main | no | — | A | `artifacts/cycle_0/C1_cycle_receipt.md` |
-| C2 | The "retire in 0.46" markers say 0.47 | sonnet | todo | E0.MC | main | no | — | A | |
+| C2 | The "retire in 0.46" markers say 0.47 | sonnet | complete | E0.MC | main | no | — | A | |
 | C3 | The test guest is the fast lane: one door for tests, guest first | opus | todo | C2 | main | 1 | gate | A | |
 | C4 | The 0.45 bump reaches the publish stamp, the version test and the label fixtures; the slow list check joins the quick set | sonnet | complete | C1 | main | 1 | gate | A | `artifacts/cycle_0/C4_cycle_receipt.md` |
 | C5 | The smoke runner fails a row whose native folder pick lands outside the run's data root | opus | todo | — | main | 1 | — | B | |

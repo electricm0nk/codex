@@ -474,6 +474,7 @@ Open now: (none)
   red test is E3.10's and E3.MC's; item 3 is corrected in G-E0 (the floors read behind upward; E7.1 writes them).
 | E1.6 | 2026-12-04 | complete (one test per workspace; 38 file results with CODEX_SAMPLE_DIR, 30 saved / 37 converted; unset prints the skip; the Skald/Shifter fixture saves) | `595b5a6fdd` | `artifacts/epic_1/E1.6_cycle_receipt.md` |
 | E1.7 | 2026-12-04 | complete (10818 table rows = the comparison's printed number; 77 mechanisms, 0 rows without one; 23 cards, 14 of them new: E4.13a – E4.13n; 12 operator questions Q-E1.7-1 to -12) | `325c0fa0db` | `artifacts/epic_1/E1.7_cycle_receipt.md` |
+| C2 | 2026-12-04 | complete (20 marker lines -> 0; guard test 29 OK; guard --baseline exit 0) | (this commit) | `artifacts/cycle_0/C2_cycle_receipt.md` |
 
 **Cleared by the lead, 2026-12-04:**
 - **E3.4:** ruling (a), lead default D-23 (`decisions.md §12`): the row is `complete` on its 29 settled rules; E3.11, E3.12 (now gate `hub`; mythic rows in scope) and E3.13 own the other 39 and E3.MC waits for them.

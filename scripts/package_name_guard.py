@@ -53,12 +53,12 @@ RELEASE_POINTER = "docs/stc/current-release.json"
 # the update file's old-form notes label (decisions.md section 20), its release id (section 21 D-16), and
 # the promotion-evidence id and GitHub labels (section 21 D-20).
 LEGACY_WIRE_VALUES = {
-    "docs/release/SD-16/release-notes.md": "retire in 0.46",
-    "STC-CODEX-SD-16": "retire in 0.46",
-    "codex-tranche-2-5": "retire in 0.46",
-    "tranche-2-5": "retire in 0.46",
-    "tranche-2.5": "retire in 0.46",
-    "sd-16-e8": "retire in 0.46",
+    "docs/release/SD-16/release-notes.md": "retire in 0.47",
+    "STC-CODEX-SD-16": "retire in 0.47",
+    "codex-tranche-2-5": "retire in 0.47",
+    "tranche-2-5": "retire in 0.47",
+    "tranche-2.5": "retire in 0.47",
+    "sd-16-e8": "retire in 0.47",
 }
 _LEGACY_NAMES = sorted((v for v in LEGACY_WIRE_VALUES if not v.startswith("docs/")), key=len, reverse=True)
 LEGACY_NAME_RE = re.compile(r"(?<![A-Za-z0-9_.-])(?:" + "|".join(map(re.escape, _LEGACY_NAMES)) + r")(?![A-Za-z0-9_])")
