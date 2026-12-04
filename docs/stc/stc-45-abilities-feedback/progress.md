@@ -225,3 +225,5 @@ Open now: (none)
   total passes `difference-count.txt`). Needs **one cargo slot per workspace** for the tests lane to cherry-pick the
   commit, regenerate `differences-import.tsv` / `differences-sheet.tsv` with `PCG_PARITY_OUT`, raise
   `difference-count.txt`, and push in one commit (receipt, Remainder). E1.5 waits on it.
+
+**Cleared by the lead, 2026-12-04 (E1.4 is dispatched again in the next run):** the board row now has Cargo `all` (both workspaces build for the two parity gates). The brief for the next attempt: cherry-pick `81811b172d` from `origin/stc45/e1.4-characters`, regenerate `differences-import.tsv` and `differences-sheet.tsv` with `PCG_PARITY_OUT`, raise `difference-count.txt`, push in one commit. Cause: a board error of the same class as E5.3 and E8.2 (a card that changes a gate's input had Cargo `no`).
