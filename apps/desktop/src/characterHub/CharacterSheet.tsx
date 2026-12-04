@@ -40,6 +40,7 @@ import { MarketButton } from './MarketButton';
 import { PrintDialog } from './PrintDialog';
 import { PROGRESSION_DRAWER_CLOSED, ProgressionDrawer, ProgressionLedger, progressionDrawerReducer } from './ProgressionDrawer';
 import { CustomDialog } from './CustomDialog';
+import { MarkdownField } from '../editor/MarkdownField';
 import { CustomTab } from './CustomTab';
 import { CustomItemsExchangeDialog } from './CustomItemsExchangeDialog';
 import { HouseRulesDialog } from './HouseRulesDialog';
@@ -619,19 +620,12 @@ export const BLANK_BIO_FIELDS: BioFields = {
   notes: '',
 };
 
-/** SD-40 E3.6: the Biography and Notes tabs: one large text area each, saved with the bio on blur. */
+/** SD-40 E3.6: the Biography and Notes tabs: one Markdown field each (decisions §8 of the abilities package), saved with the bio on blur. */
 function FreeTextTab(props: { label: 'Biography' | 'Notes'; hint: string; value: string; onChange: (text: string) => void; onBlur: () => void }) {
   return (
     <div>
       <p style={{ color: 'var(--color-text-muted)', fontSize: '0.8rem', margin: '0 0 0.6rem' }}>{props.hint}</p>
-      <textarea
-        aria-label={props.label}
-        value={props.value}
-        onChange={(event) => props.onChange(event.target.value)}
-        onBlur={props.onBlur}
-        rows={16}
-        style={{ ...bioFieldInputStyle, fontWeight: 400, lineHeight: 1.5, resize: 'vertical' }}
-      />
+      <MarkdownField key={props.label} label={props.label} value={props.value} onChange={props.onChange} onBlur={props.onBlur} />
     </div>
   );
 }

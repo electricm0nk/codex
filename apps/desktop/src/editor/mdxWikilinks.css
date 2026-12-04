@@ -30,7 +30,8 @@
 
 /* MDXEditor ships a light palette (dark text), unreadable on the app's dark surface; its base tokens take the app's
    theme tokens, so the editor follows dark and light mode. Two classes outrank MDXEditor's own one-class root rule. */
-.markdown-editor .markdown-editor__source {
+.markdown-editor .markdown-editor__source,
+.markdown-field.markdown-field {
   --basePageBg: var(--color-surface);
   --baseBase: var(--color-surface);
   --baseBgSubtle: var(--color-surface-2);
@@ -44,4 +45,15 @@
   --baseSolidHover: var(--color-text-muted);
   --baseText: var(--color-text-secondary);
   --baseTextContrast: var(--color-text);
+}
+
+/* A free-text box on MDXEditor (MarkdownField.tsx): framed like the inputs around it, a few lines tall. */
+.markdown-field {
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-surface-2);
+}
+
+.markdown-field .markdown-field__text {
+  min-height: 6em;
 }

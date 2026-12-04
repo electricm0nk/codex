@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { chipStyle, selectedChipKey } from './customChip';
 import { WORN_SLOTS } from './gearScreenModel';
+import { MarkdownField } from '../editor/MarkdownField';
 import {
   BONUS_TARGETS,
   BONUS_TYPES,
@@ -133,13 +134,7 @@ export function CustomDialog(props: {
               <p style={mutedStyle}>
                 Your own rest and recovery rule. Set, it prints on the Bio page and shows on the Biography tab instead of the rule table&apos;s rows. Leave it empty to use the table.
               </p>
-              <textarea
-                aria-label="Rest and recovery text"
-                rows={10}
-                value={draft.restText ?? ''}
-                onChange={(event) => setDraft(withRestText(draft, event.target.value))}
-                style={{ ...inputStyle, resize: 'vertical', width: '100%' }}
-              />
+              <MarkdownField label="Rest and recovery text" value={draft.restText ?? ''} onChange={(text) => setDraft(withRestText(draft, text))} />
             </div>
           ) : null}
           {section === 'grants' ? (
@@ -173,7 +168,9 @@ export function CustomDialog(props: {
                     <input aria-label={`Custom ${kind.singular} name`} placeholder="Name" value={record.name} onChange={(event) => setRecord(kind.kind, index, { name: event.target.value })} style={{ ...inputStyle, flex: 1 }} />
                     <button type="button" onClick={() => setDraft({ ...draft, [kind.kind]: draft[kind.kind].filter((_, position) => position !== index) })} style={buttonStyle}>Remove</button>
                   </div>
-                  <textarea aria-label={`Custom ${kind.singular} description`} placeholder="Description" rows={3} value={record.description} onChange={(event) => setRecord(kind.kind, index, { description: event.target.value })} style={{ ...inputStyle, marginTop: '0.4rem', resize: 'vertical', width: '100%' }} />
+                  <div style={{ marginTop: '0.4rem' }}>
+                    <MarkdownField label={`Custom ${kind.singular} description`} placeholder="Description" value={record.description} onChange={(text) => setRecord(kind.kind, index, { description: text })} />
+                  </div>
                   {record.stats.map((stat, statIndex) => (
                     <div key={statIndex} style={{ display: 'flex', gap: '0.4rem', marginTop: '0.4rem' }}>
                       <input aria-label="Stat label" placeholder="Stat (Damage)" value={stat.label} onChange={(event) => setRecord(kind.kind, index, { stats: record.stats.map((entry, position) => (position === statIndex ? { ...entry, label: event.target.value } : entry)) })} style={{ ...inputStyle, flex: 1 }} />

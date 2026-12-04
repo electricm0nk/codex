@@ -14,7 +14,7 @@ tier (`scripts/slow-tier.tsv`); `run_cost` is seconds, the sum of the unit's per
 `cargo test` sweep, `-` where no per-test time was measured (every non-Rust unit); `renamed_from` is the unit's
 earlier path, `-` if it kept its name.
 
-1356 units.
+1357 units.
 
 | path | kind | purpose | verdict | evidence | tier | run_cost | renamed_from |
 |---|---|---|---|---|---|---|---|
@@ -264,6 +264,7 @@ earlier path, `-` if it kept its name.
 | apps/desktop/src/editor/readingView.test.ts | frontend | Checks that the reading view renders Markdown safely (XSS escaping and script-URL removal). | KEEP | Reading view renders Markdown and GFM tables while escaping raw HTML and dropping javascript: URLs, including tab/control-char obfuscated ones. | default | - | - |
 | apps/desktop/src/editor/mdxRoundTrip.test.ts | frontend | Checks each note fixture opened in MDXEditor and saved is byte-identical, or pins the exact rewrite. | KEEP | Every fixture goes through the MDXEditor plugin list the editor mounts; 7 of 9 save byte-identical, wikilinks come back as typed beside escaped text, and the 2 rewritten shapes (blank line under a heading, re-written table delimiter rows) are pinned verbatim. | default | - | - |
 | apps/desktop/src/editor/roundTrip.test.ts | frontend | Checks byte-stable decode/encode of note files through the editor. | KEEP | Opening and saving a note is byte-identical across BOM, CRLF, mixed EOL and trailing-newline fixtures, edits keep the file's shape, non-UTF-8 bytes are refused, and a file over the 2 MB limit opens read-only. | default | - | - |
+| apps/desktop/src/editor/textBoxesUseMarkdownField.test.ts | frontend | Checks the free-text boxes (Biography, Notes, campaign description, custom description and rest text, item description, DM toolkit notes) edit Markdown in the MDXEditor field and the bug report form keeps its plain boxes. | KEEP | Each listed screen mounts its count of MarkdownField and no textarea; App.tsx keeps its textarea; the editable area is named by the field label and other editor strings keep their defaults and interpolations | default | - | - |
 | apps/desktop/src/editor/toolbar.test.ts | frontend | Checks the Markdown edits each editor toolbar button makes. | KEEP | Toolbar bold, italic, heading, list, link and table buttons apply and toggle the right Markdown edits and selections. | default | - | - |
 | apps/desktop/src/editor/wikilinks.test.ts | frontend | Checks wikilink autocompletion and link-target resolution in the editor. | KEEP | [[ opens page completion, completion inserts a closed link without doubling ]], and the link target under a click or Ctrl-Enter strips alias and heading, in CodeMirror and in plain text, and the MDXEditor completion closes a link once. | default | - | - |
 | apps/desktop/src/equipmentCatalog/EquipmentCatalogScreen.test.ts | frontend | Checks the equipment catalog screen's book labels, description presence rule, preview catalog and types warning. | KEEP | Equipment catalog book order and labels match the books the adapter serves, book lists read as prose, descriptions show only real text, and the type-data warning names its reason. | default | - | - |

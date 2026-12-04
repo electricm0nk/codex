@@ -380,8 +380,11 @@ function clickByName(name, index, by) {
  * per-op difference -- whichever command happens to be in flight when a
  * stall hits was failing fast here while its neighbors rode it out.
  */
-function typeText(text) {
-  if (USE_XDOTOOL) {
+function typeText(text, keys = false) {
+  if (USE_XDOTOOL || keys) {
+    // A step's `keys: true`: real key presses through the X server (driver.sh, xdotool), which a rich-text editor
+    // takes as typing (its Markdown shortcuts, Enter); the DOM channel inserts the text in one edit.
+    if (keys) driver.focus();
     driver.type(text);
     return;
   }
@@ -438,8 +441,9 @@ function selectByName(target, text, index, by) {
  * open behind it, blocked every row after it) while an identical stall
  * hitting a `click` step would have been silently ridden out.
  */
-function pressKey(key) {
-  if (USE_XDOTOOL) {
+function pressKey(key, keys = false) {
+  if (USE_XDOTOOL || keys) {
+    if (keys) driver.focus();
     driver.key(key);
     return;
   }
@@ -563,13 +567,13 @@ function runStep(step) {
       }
       break;
     case 'type':
-      typeText(expandRunPaths(step.text, isolatedAppDataDir && dirname(isolatedAppDataDir), PCGEN_REPO_DIR));
+      typeText(expandRunPaths(step.text, isolatedAppDataDir && dirname(isolatedAppDataDir), PCGEN_REPO_DIR), step.keys === true);
       break;
     case 'select':
       selectByName(step.target, step.text, step.index, step.by);
       break;
     case 'key':
-      pressKey(step.key);
+      pressKey(step.key, step.keys === true);
       break;
     case 'scroll':
       driver.scroll(960, 600, step.ticks ?? 5, step.direction ?? 'down');
