@@ -13,6 +13,23 @@ python3 -I docs/stc/stc-45-abilities-feedback/artifacts/epic_0/e0.p/project_runs
 # sensitivities: --builds <n> (E1.3's character count), --books <n> (books E1.4 adds), --e413 <n> (E4.13 cards)
 ```
 
+## 0. Re-measure, 2026-12-04 (the 1.5 rule fired on E4.13) — written by the lead
+
+E1.7 returned (`artifacts/epic_1/E1.7_cycle_receipt.md`): 10818 listed differences, 77 mechanisms, 14 discovered
+cards E4.13a – E4.13n (`awk -F'|' '$2 ~ /^ E4\.13[a-z]/' kanban.md | awk 'END{print NR}'` → 14; the plan's figure was 0).
+`python3 -I docs/stc/stc-45-abilities-feedback/artifacts/epic_0/e0.p/project_runs.py`, 2026-12-04, board at 111 rows:
+
+| Run | Cards left | Projection | 7-day rule |
+|---|---|---|---|
+| A | 5 | 5.1 h | ok |
+| B | 29 | 18.5 h | ok |
+| C | 37 | 38.5 h (import lane) | ok; passes 7 days at 108 E4.13 cards |
+| D | 5 | 4.1 h | ok |
+
+**Not covered:** the script prices each E4.13 card as one card. E4.13b alone holds 4268 rows and E4.13e 1305; a card
+of that size can need more than one cycle, so 38.5 h is a floor, not a measure. The question is filed in
+`progress.md` (operator questions); Run C is held until the reply (`decisions.md §12` D-24).
+
 ## 1. Projections (the four)
 
 7 days = 168 h. The projection of a run = max(its longest lane, its cargo slot-hours / 3), over the cards of

@@ -43,6 +43,10 @@ const SECTIONS = {
   "sha": "1b7003832481",
   "text": "### C3 — the test guest is the fast lane (opus; cargo 1; gate) — added by the lead, `decisions.md §11e`\nThe operator: the guest `test-01` is **a** place where tests run, the fast lane, not the only lane; and it must be\nused by default, not by memory. Build the mechanism:\n(a) **One door.** New `scripts/run_tests.sh` (+ `scripts/tests/` test, test first; inventory row). It takes a test\ncommand (a `cargo test …`, `npm test`, a `scripts/verify.sh` mode, a UI smoke run) and the tree it runs for. It\ntries the guest first: it takes the guest lock (one run at a time; `mkdir` lock on this box with the holder and\na start time; a lock older than its limit is reported, never stolen in silence), syncs the pushed SHA to the guest,\nruns the command there, and brings back the log and a result file (host, SHA, command, exit code, seconds). If the\nguest is held or does not answer in 20 s, the same command runs here under the 3-cargo limit, and the result file\nsays `host: local` with the reason. Either way the caller gets the real exit code.\n(b) **The guest keeps its build cache between runs.** It is wiped only when the caller passes `--clean` (the merge\nchecks and E7.1 do). The wipe uses the webhook reset (`decisions.md §11e`): read the Vault entry fresh, strip whitespace from `url`,\n`POST {}` to it with the header named by `header` set to `integration_token`. The answer is 204 in every case: a\nresponse header `X-Semaphore-Task-Id` means the reset started; without it the script stops and reports (no retry\nloop). Then it waits for the guest's SSH host key to change and removes the old key from `known_hosts` before it\nlogs in. It does not reset while a `Deploy terminus KVM host` run is in progress. The secrets are read at run\ntime and are never printed, logged or written to a file in the repo; the `token` field is not used. The guest's address and the Vault path come from the environment or a config file outside the\nrepo's code paths, never a literal in a script.\n(b2) **Two guests (`decisions.md §11e`, 2026-12-04).** `test-01` (ssh port 2222, reset field `url`) and `test-02`\n(port 2223, reset field `url2`) are both fast lanes. The door has one lock per guest and takes the first free\nguest; when both are held or do not answer it runs local at once (it never waits for a guest). The run script gets\none slot per guest (slots four and five). `--usage` counts runs per guest. Results are copied back to this box;\nno lab credential is put on a guest.\n(c) **It is the default, by mechanism.** `scripts/verify.sh` goes through the door unless `--local` is given. The\ndispatch prefix (`workflow-instruction.md §2.1`) tells every agent to run its tests through the door. The run\nscript (`artifacts/cycle_0/workflow.template.js`) gets a fourth slot, `guest`: a card that holds `cargo: all` takes\nthe guest slot instead of all three local slots when the guest answers, so the lanes here keep going during a\nmerge check. `receipts.md §2` \"Build scope verified\" names the host.\n(d) **Use is counted.** `scripts/run_tests.sh --usage` prints, from the result files, runs on the guest / runs\nlocal / local-by-reason, with the time range. A run that went local while the guest lock was free is a defect the\ncount shows (`local: guest free` must be 0).\nMeasure first and put it in the receipt: the guest's vCPU and RAM (`nproc`, `free -g` over ssh), and one sample\ntiming (one crate's tests) on the guest and here, on a quiet box. Do not run a full sweep as the proof.\n**Acceptance:** the script's tests pass (a fake guest that answers; one that is held; one that is down); a real\nrun of one crate's tests goes to the guest and its result file says `host: guest` with the pushed SHA; with the\nguest lock held the same run goes local and says why; `scripts/run_tests.sh --usage` prints the three counts;\n`bash scripts/verify.sh --quick` goes through the door; no token, URL alias or task object is in any log or in the\ncommit (`git show --stat` and a grep the receipt quotes)."
  },
+ "C4": {
+  "sha": "ca5c6b04f7cf",
+  "text": "### C4 — the 0.45 bump reaches every version surface; the slow list check joins the quick set (sonnet; cargo 1; gate) — found by E0.MC\nTwo reds of the full gate at `8014cb24d7` (`artifacts/epic_0/E0.MC_cycle_receipt.md`), both needing the `gate` token.\n(a) **The version bump C1 left half done, in ONE commit** (the rule in `apps/desktop/src/release/buildVersionTriple.test.ts`):\n`.github/workflows/publish-tester-release.yml` stamps `VERSION=\"0.45.${GITHUB_RUN_NUMBER}\"` (it says `0.44.` today, so a\ntester build would be numbered 0.44); the anchor in `buildVersionTriple.test.ts` says `0.45.`; the seven files of\n`FIXTURE_FILES` in `apps/desktop/src/releaseChecks/buildLabelFixtureFreshness.test.ts` carry `Codex 0.45.0-test`\n(re-grep `0\\.44` under `apps/desktop/src`; 12 lines in 8 files at `8014cb24d7`).\n(b) **A slow test with no list row cannot land.** `scripts/verify.sh` gets a quick-set stage that runs\n`python3 scripts/slow_tier.py check` (no cargo), with its self-test row; two cards added an `#[ignore = \"slow\"]` test\nwith no row in `scripts/slow-tier.tsv` and the full gate's `slow` stage then ran nothing.\n(c) `scripts/verify-baselines.env`: the five floors the same run printed as stale are set to that run's measured\nvalues or newer ones from this card's own run (`BASELINE NOTES` in `artifacts/epic_0/e0.mc/verify_full.log`).\n**Acceptance:** `cd apps/desktop && npm test` → every file passes; `bash scripts/verify.sh --quick` green with the new\nstage in its list; the new stage fails on a fixture tree that holds an unlisted slow test."
+ },
  "E0.1": {
   "sha": "9450d1db3119",
   "text": "### E0.1 — the wait helper (sonnet; no cargo)\nNew `scripts/wait_for.py` and `scripts/tests/test_wait_for.py` (test first). It waits on one of: a pid, a file\nthat grows, a `gh` run id. It **refuses to start** when the watched thing does not exist. It **always** has a time\nlimit. At the limit it prints the state and exits 3. Add the test's inventory row.\n**Acceptance:** `python3 -m pytest scripts/tests/test_wait_for.py -q` passes; `python3 scripts/wait_for.py --pid 999999 --limit 5; echo $?` → non-zero at once, with \"does not exist\"."
@@ -195,6 +199,22 @@ const SECTIONS = {
   "sha": "b65d757361c3",
   "text": "### E3.9 — a weapon's +N and copy rows reach each iterative attack (opus; cargo 1; hub) — discovered by E3.3\nE3.3's rows `combat.weapon_iterative_attack.<weapon>.<n>` hold the engine's attack total less 5 per step. The desktop\nadds a weapon's `+N` or masterwork bonus and a mis-sized copy's penalty to `combat.weapon_attack_bonus.<weapon>` only,\nand files a copy's own `combat.weapon_attack_bonus.<copy_row>` (`push_weapon_attack_enhancement`, `character_hub.rs`).\nAdd the same terms to each iterative row of the weapon, and file a copy's iterative rows beside its copy row, so\nattack 1 always equals the attack row the tab and the print read. E3.7 and E3.8 read these rows.\n**Acceptance:** a desktop test: a `+1` weapon at base attack +11 reads three iterative rows, the first equal to its\nattack row, each 5 apart; a second copy with another `+N` reads its own three."
  },
+ "E3.10": {
+  "sha": "d812613146ea",
+  "text": "### E3.10 — the two slow tests that count a weapon's engine rows follow the iterative attack rows (opus; cargo 1; hub) — found by E0.MC\nThe slow tier at `1016d2cd77` (`artifacts/epic_0/e0.mc/verify_slow.log`; desktop 267 of 269): two listed tests are red.\n`character_hub::tests::load_saved_character_carries_every_explanation_detail_verbatim` reads 59 explanation rows where\nit pins 57; `print::blocks::print_pf_blocks::print_pf_blocks_weapons_print_as_one_table` reads 10 rows whose id starts\n`combat.weapon_` where it pins four per weapon in hand (8). E3.3's iterative attack rows (`1187538a91`) carry that id\nprefix; that the two extra rows are those is inferred from the prefix and the count, not bisected. Decide per test\nwhether the pin moves or the row id does, RED first on `python3 scripts/slow_tier.py run desktop` (or the two names with\n`--ignored --exact`). A slow test is skipped by a plain `cargo test`: every later gear card that adds a\n`combat.weapon_` row runs these two names.\n**Acceptance:** `python3 scripts/slow_tier.py run desktop` → `slow tier desktop: N of N listed tests passed`."
+ },
+ "E3.11": {
+  "sha": "96182210da7f",
+  "text": "### E3.11 — the attack ability can change (opus; cargo 1) — found by E3.4\nE3.4's census (`scripts/damage_ability_census.py --check`; `artifacts/epic_3/e3.4/damage-ability-census.tsv`) lists 10\nrules whose disposition is `open: the attack ability of a held weapon` (Swashbuckler Finesse, Champion's Finesse,\nInspired Finesse, Musketeer Instruction, Two-Weapon Finesse, Classically Trained, Sabre Fighting, Zen Archery,\nFurious Huntress, Replace All with Wisdom), plus Dervish Dance's attack half and Swashbuckler Weapon Training's attack\nhalf. Apply each in the attack rows (`ground_per_weapon_combat_totals`, `melee_attack_ability_modifier`, the corpus\npath), with its explanation; move each census row's disposition to `applied`. A test per row.\n**Acceptance:** the census reads 0 rows `open: the attack ability`; a swashbuckler 10 with Slashing Grace on a\nmasterwork longsword at base attack +11 and Dexterity 22 reads `+20` (Swashbuckler Finesse with Slashing Grace\nputs Dexterity on it; Weapon Training +2; masterwork +1)."
+ },
+ "E3.12": {
+  "sha": "fb5e8a49e227",
+  "text": "### E3.12 — class features, mythic feats and bows change the damage ability (opus; cargo 1) — found by E3.4\nThe census's 8 `open: the damage ability of a held weapon through a class feature or mythic feat` rows (Gun Training\nChoice, Musket Training, Pistol Training, Crossbow Training Selection, the Unchained Rogue's Finesse Training and its\nWeapon Choice, Weapon Finesse (Mythic), Guided Hand (Mythic)) and the 3 `open: a bow's Strength to damage` rows\n(Composite Bow Strength Rating, Bowstr, Adaptive). Each needs the class feature's chosen weapon read from the input\n(`ability_selections`) or the bow's rating from its copy. A rule row in `damage_total::DAMAGE_ABILITY_RULES` (or\nbeside it) per census row, with its test.\n**Acceptance:** the census reads 0 `open:` damage rows; a gunslinger 5 with Gun Training (pistol) adds Dexterity to\nthe pistol's damage; a composite longbow (+2) with Strength +4 adds +2.\n**After E3.4 attempt 2 (`9bcdcec998`):** 6 of the 11 are applied there (Gun Training Choice, Pistol Training, Musket\nTraining, Crossbow Training Selection, Finesse Training and its Weapon Choice; the gunslinger-5 pistol test is\n`gun_training_adds_dexterity_to_the_chosen_firearms_damage`). Left, by mechanism: **3 bow rows** — the copy's rating\n(`EQMOD BOWSTR|n`) is kept as text in the equipment-sets file and reaches `damage_total` only through\n`character_hub.rs`'s `copy_facts` call, so this card needs gate `hub`; **2 mythic rows** — no input can hold them\n(the mythic feat's KEY is the base feat's, and no input records a mythic tier), so they need a scope ruling."
+ },
+ "E3.13": {
+  "sha": "910272cd952e",
+  "text": "### E3.13 — attacks with no weapon row get one (opus; cargo 1; hub) — found by E3.4\nThe census's 24 `no weapon row` rules change the ability of an attack the sheet holds no weapon row for: natural\nattacks a character gains (Dragon Bite, Shifter Claw, Prehensile Hair, the animal-lord bites, Gore, Rock Throwing,\nSleep Spittle, Incorporeal Traits), kinetic blasts (KB Selector, Dark Studies, Emotional Intensity), bombs and\nsplash weapons (Bomb, Blackstar Bomb, Throw Anything), Mind Blade Finesse and Focused Offense, Hand of the Acolyte.\nGive each attack a weapon row (its attack and damage engine rows) where a player character can hold it, with the\ncensus rule applied; name, by mechanism and count, any the input cannot reach.\n**Acceptance:** the census reads 0 `no weapon row` rows, or each remaining one names its mechanism and count."
+ },
  "E3.7": {
   "sha": "04fdaae40d43",
   "text": "### E3.7 — the Weapons tab shows them (opus; no cargo; sheet)\n`WeaponRow` (`weaponsTabModel.ts:40-75`) gains the total to-hit, each iterative attack, the range increment and\nthe band table, the firearm lines. Every number is an engine explanation row, never re-derived in TypeScript.\n**Acceptance:** `weaponsTabModel.test.ts`; a UI smoke row reads the three attacks and band 2 of the rifle."
@@ -255,6 +275,62 @@ const SECTIONS = {
   "sha": "3d609df95e2e",
   "text": "### E4.12 — Drizzt is a starter character (opus; cargo 1; hub)\nImport E1.5's file. What does not come through is added with the Custom tab and the overrides, each with its\nnote. Add a `StarterSeed` (`starter_seeds()`, `character_hub.rs:2661`); a seed that does not compute is refused\n(`:2884-2886`). Write the exception in `docs/governance/ogl-pi-blacklist.md`: one name, by the operator's ruling\nof 2026-12-03, no copied text, not a precedent.\n**Acceptance:** `restore_starter_characters` restores him; the receipt lists each custom entry and override with\nits note; the comparison for his file has 0 differences outside those entries."
  },
+ "E4.13a": {
+  "sha": "c79b18fd34eb",
+  "text": "### E4.13a — the comparison reads the engine rows it skips (opus; cargo 1) — found by E1.7\nThe comparison's view (`codex_view`, `pcg_import_parity_desktop.rs`) reads a fixed list of engine rows. Read also: a special ability's row (`class_feature.*`, `race.*`, `multiclass.*`), the casting rows E8.7 and E8.8 added (`class_spell.<class>.total_spells_per_day`, `total_extracts_per_day`, `spell_save_dc`, `spells_known`, `class_chassis.<class>.caster_level`), the race's senses row, E3.3's `combat.weapon_iterative_attack.<weapon>.<n>`, a damage reduction row. Key PCGen's `Knowledge (Untrained)` line and a dodge bonus the way Codex holds them; skip a feat line with no name. A row then read that differs is a new named row of the list, not a pass.\n**Population:** the 656 rows of `artifacts/epic_1/difference-table.tsv` whose mechanism names this card in `artifacts/epic_1/e1.7/mechanisms.tsv` (`awk -F'\\t' 'NR==FNR{c[$1]=$2;next} c[$5]==\"E4.13a\"' artifacts/epic_1/e1.7/mechanisms.tsv artifacts/epic_1/difference-table.tsv | awk 'END{print NR}'`).\n**Acceptance:** no row of either committed difference list is one of those rows, or each that remains is covered by a `ruled` row; `difference-count.txt` is lowered by the rows removed; the two comparison tests pass."
+ },
+ "E4.13b": {
+  "sha": "b567252a4b9e",
+  "text": "### E4.13b — a skill's parts are engine rows (opus; cargo 1) — found by E1.7\nPCGen exports each skill's ranks, ability modifier, misc bonus and armour-check flag; the engine emits `skill.total.<skill>` only. Emit the parts as explanation rows (the ranks are in `skill_allocations` today) and read them in the comparison.\n**Population:** the 4268 rows of `artifacts/epic_1/difference-table.tsv` whose mechanism names this card in `artifacts/epic_1/e1.7/mechanisms.tsv` (`awk -F'\\t' 'NR==FNR{c[$1]=$2;next} c[$5]==\"E4.13b\"' artifacts/epic_1/e1.7/mechanisms.tsv artifacts/epic_1/difference-table.tsv | awk 'END{print NR}'`).\n**Acceptance:** no row of either committed difference list is one of those rows, or each that remains is covered by a `ruled` row; `difference-count.txt` is lowered by the rows removed; the two comparison tests pass."
+ },
+ "E4.13c": {
+  "sha": "f14e3e66d922",
+  "text": "### E4.13c — the parts of the totals are engine rows (opus; cargo 1) — found by E1.7\n`ac.base`, `ac.dodge`, the misc part of each save, of the melee and ranged attack and of initiative, the character level and the spell resistance are engine rows the comparison reads.\n**Population:** the 638 rows of `artifacts/epic_1/difference-table.tsv` whose mechanism names this card in `artifacts/epic_1/e1.7/mechanisms.tsv` (`awk -F'\\t' 'NR==FNR{c[$1]=$2;next} c[$5]==\"E4.13c\"' artifacts/epic_1/e1.7/mechanisms.tsv artifacts/epic_1/difference-table.tsv | awk 'END{print NR}'`).\n**Acceptance:** no row of either committed difference list is one of those rows, or each that remains is covered by a `ruled` row; `difference-count.txt` is lowered by the rows removed; the two comparison tests pass."
+ },
+ "E4.13d": {
+  "sha": "cab2c74b3975",
+  "text": "### E4.13d — armour and shield lines, the check penalty and the speed in armour (opus; cargo 1) — found by E1.7\nThe worn armour's and shield's lines (total AC, check penalty, max Dex, spell failure) and the character's own three are engine rows. The check penalty the skills take equals PCGen's `ACCHECK` for mithral, darkwood, masterwork and buckler items (16 builds differ by a constant). Armour and load slow the walk speed (10 builds).\n**Population:** the 658 rows of `artifacts/epic_1/difference-table.tsv` whose mechanism names this card in `artifacts/epic_1/e1.7/mechanisms.tsv` (`awk -F'\\t' 'NR==FNR{c[$1]=$2;next} c[$5]==\"E4.13d\"' artifacts/epic_1/e1.7/mechanisms.tsv artifacts/epic_1/difference-table.tsv | awk 'END{print NR}'`).\n**Acceptance:** no row of either committed difference list is one of those rows, or each that remains is covered by a `ruled` row; `difference-count.txt` is lowered by the rows removed; the two comparison tests pass."
+ },
+ "E4.13e": {
+  "sha": "6f4780833d6c",
+  "text": "### E4.13e — weights and the load (opus; cargo 1) — found by E1.7\nThe carried weight, the load band and the three limits are engine rows; the import comparison reads a gear line's weight on the Codex side (today it reads none, so every line differs).\n**Population:** the 1305 rows of `artifacts/epic_1/difference-table.tsv` whose mechanism names this card in `artifacts/epic_1/e1.7/mechanisms.tsv` (`awk -F'\\t' 'NR==FNR{c[$1]=$2;next} c[$5]==\"E4.13e\"' artifacts/epic_1/e1.7/mechanisms.tsv artifacts/epic_1/difference-table.tsv | awk 'END{print NR}'`).\n**Acceptance:** no row of either committed difference list is one of those rows, or each that remains is covered by a `ruled` row; `difference-count.txt` is lowered by the rows removed; the two comparison tests pass."
+ },
+ "E4.13f": {
+  "sha": "7453b50c095a",
+  "text": "### E4.13f — a weapon row names the item (opus; cargo 1) — found by E1.7\nCodex's weapon rows name the base weapon; PCGen's line names the item (`Cold Iron Dagger`, `Keen Rapier`). The row names the item the character holds, so the two match, and the base damage, category and multiplier are rows. The druid build's hand conflict (PCGen prints N/A) is fixed in the build; the one unattributed attack row is attributed first.\n**Population:** the 686 rows of `artifacts/epic_1/difference-table.tsv` whose mechanism names this card in `artifacts/epic_1/e1.7/mechanisms.tsv` (`awk -F'\\t' 'NR==FNR{c[$1]=$2;next} c[$5]==\"E4.13f\"' artifacts/epic_1/e1.7/mechanisms.tsv artifacts/epic_1/difference-table.tsv | awk 'END{print NR}'`).\n**Acceptance:** no row of either committed difference list is one of those rows, or each that remains is covered by a `ruled` row; `difference-count.txt` is lowered by the rows removed; the two comparison tests pass."
+ },
+ "E4.13g": {
+  "sha": "2411aa934df3",
+  "text": "### E4.13g — special abilities and granted feats the sheet lacks (opus; cargo 1) — found by E1.7\nPCGen lists a special ability no engine row names, a proficiency or bonus feat a class grants, and damage reduction from armour; the import lists feats under another name. Attribute by name form first (a mismatch reads as absent), then emit a row per ability the character has.\n**Population:** the 488 rows of `artifacts/epic_1/difference-table.tsv` whose mechanism names this card in `artifacts/epic_1/e1.7/mechanisms.tsv` (`awk -F'\\t' 'NR==FNR{c[$1]=$2;next} c[$5]==\"E4.13g\"' artifacts/epic_1/e1.7/mechanisms.tsv artifacts/epic_1/difference-table.tsv | awk 'END{print NR}'`).\n**Acceptance:** no row of either committed difference list is one of those rows, or each that remains is covered by a `ruled` row; `difference-count.txt` is lowered by the rows removed; the two comparison tests pass."
+ },
+ "E4.13h": {
+  "sha": "1b33d0852c8e",
+  "text": "### E4.13h — casting numbers with no engine row (opus; cargo 1) — found by E1.7\nSpells per day for the spontaneous casters, the save DC per level, spells known, concentration, and a chosen spell's own caster level, DC and uses are engine rows; the import holds the class spells PCGen holds (a wizard's cantrips, an inquisitor's detect spells).\n**Population:** the 360 rows of `artifacts/epic_1/difference-table.tsv` whose mechanism names this card in `artifacts/epic_1/e1.7/mechanisms.tsv` (`awk -F'\\t' 'NR==FNR{c[$1]=$2;next} c[$5]==\"E4.13h\"' artifacts/epic_1/e1.7/mechanisms.tsv artifacts/epic_1/difference-table.tsv | awk 'END{print NR}'`).\n**Acceptance:** no row of either committed difference list is one of those rows, or each that remains is covered by a `ruled` row; `difference-count.txt` is lowered by the rows removed; the two comparison tests pass."
+ },
+ "E4.13i": {
+  "sha": "a379c5bf3478",
+  "text": "### E4.13i — races: Tiefling, Aasimar, darkvision, spell-like abilities (opus; cargo 1) — found by E1.7\nPCGen's export of the four Tiefling and Aasimar builds shows no racial ability modifiers or skill bonuses, and Codex applies them: find which side is wrong (the build's book set, or our record) and fix that side. Darkvision for the non-core races and the racial spell-like abilities are engine rows, and the import holds them.\n**Population:** the 178 rows of `artifacts/epic_1/difference-table.tsv` whose mechanism names this card in `artifacts/epic_1/e1.7/mechanisms.tsv` (`awk -F'\\t' 'NR==FNR{c[$1]=$2;next} c[$5]==\"E4.13i\"' artifacts/epic_1/e1.7/mechanisms.tsv artifacts/epic_1/difference-table.tsv | awk 'END{print NR}'`).\n**Acceptance:** no row of either committed difference list is one of those rows, or each that remains is covered by a `ruled` row; `difference-count.txt` is lowered by the rows removed; the two comparison tests pass."
+ },
+ "E4.13j": {
+  "sha": "c1bf9a89cbf7",
+  "text": "### E4.13j — worn items the totals miss (opus; cargo 1) — found by E1.7\nA worn item's skill bonus (Bracers of Falcon's Aim, 19 builds), natural armour stacking, an item's granted skill ranks, and the AC misc, Dexterity and CMD rows whose cause E1.7 did not establish: attribute each first, then fix.\n**Population:** the 76 rows of `artifacts/epic_1/difference-table.tsv` whose mechanism names this card in `artifacts/epic_1/e1.7/mechanisms.tsv` (`awk -F'\\t' 'NR==FNR{c[$1]=$2;next} c[$5]==\"E4.13j\"' artifacts/epic_1/e1.7/mechanisms.tsv artifacts/epic_1/difference-table.tsv | awk 'END{print NR}'`).\n**Acceptance:** no row of either committed difference list is one of those rows, or each that remains is covered by a `ruled` row; `difference-count.txt` is lowered by the rows removed; the two comparison tests pass."
+ },
+ "E4.13k": {
+  "sha": "85470463b640",
+  "text": "### E4.13k — class numbers (opus; cargo 1) — found by E1.7\nMulticlass base saves, the Unchained Monk's base attack and Will, the antipaladin's Charisma to saves, Uncanny Dodge in flat-footed AC, Fast Movement, the dragon disciple's ability boost, Psionic Body's hit points.\n**Population:** the 49 rows of `artifacts/epic_1/difference-table.tsv` whose mechanism names this card in `artifacts/epic_1/e1.7/mechanisms.tsv` (`awk -F'\\t' 'NR==FNR{c[$1]=$2;next} c[$5]==\"E4.13k\"' artifacts/epic_1/e1.7/mechanisms.tsv artifacts/epic_1/difference-table.tsv | awk 'END{print NR}'`).\n**Acceptance:** no row of either committed difference list is one of those rows, or each that remains is covered by a `ruled` row; `difference-count.txt` is lowered by the rows removed; the two comparison tests pass."
+ },
+ "E4.13l": {
+  "sha": "b9319d497963",
+  "text": "### E4.13l — the two refused files (opus; cargo 1) — found by E1.7\n`pf_goldielocks` (a monster) and `sf_mechanic_drone` (a companion) are refused, so every exported value differs. After E4.4 the import leaves out what the engine refuses and lists it; what remains needs the operator's ruling (drop the two files from the set, or a `ruled` row), put in `progress.md ## Operator questions`.\n**Population:** the 441 rows of `artifacts/epic_1/difference-table.tsv` whose mechanism names this card in `artifacts/epic_1/e1.7/mechanisms.tsv` (`awk -F'\\t' 'NR==FNR{c[$1]=$2;next} c[$5]==\"E4.13l\"' artifacts/epic_1/e1.7/mechanisms.tsv artifacts/epic_1/difference-table.tsv | awk 'END{print NR}'`).\n**Acceptance:** no row of either committed difference list is one of those rows, or each that remains is covered by a `ruled` row; `difference-count.txt` is lowered by the rows removed; the two comparison tests pass."
+ },
+ "E4.13m": {
+  "sha": "cf07ce3e2d97",
+  "text": "### E4.13m — starfinder names, bulk and credits (opus; cargo 1) — found by E1.7\nClass features, racial traits and theme benefits compare by the name with its choice on both sides; the mechanic's bulk and credits spent agree.\n**Population:** the 30 rows of `artifacts/epic_1/difference-table.tsv` whose mechanism names this card in `artifacts/epic_1/e1.7/mechanisms.tsv` (`awk -F'\\t' 'NR==FNR{c[$1]=$2;next} c[$5]==\"E4.13m\"' artifacts/epic_1/e1.7/mechanisms.tsv artifacts/epic_1/difference-table.tsv | awk 'END{print NR}'`).\n**Acceptance:** no row of either committed difference list is one of those rows, or each that remains is covered by a `ruled` row; `difference-count.txt` is lowered by the rows removed; the two comparison tests pass."
+ },
+ "E4.13n": {
+  "sha": "4f53c3c20cf3",
+  "text": "### E4.13n — the operator's rulings on the rule differences (opus; cargo 1) — found by E1.7\nSeven `codex-rule` rules, three `oracle-departs` rules and one trait number were put to the operator by E1.7 (`progress.md ## Operator questions`, Q-E1.7-1 to Q-E1.7-11). Apply each reply: a `ruled` row in `explained.tsv` / `explained_desktop.tsv` naming the reply's section, or the fix the reply asks for. No reply, no row: the difference stands and this card is `blocked-escalated`.\n**Population:** the 112 rows of `artifacts/epic_1/difference-table.tsv` whose mechanism names this card in `artifacts/epic_1/e1.7/mechanisms.tsv` (`awk -F'\\t' 'NR==FNR{c[$1]=$2;next} c[$5]==\"E4.13n\"' artifacts/epic_1/e1.7/mechanisms.tsv artifacts/epic_1/difference-table.tsv | awk 'END{print NR}'`).\n**Acceptance:** no row of either committed difference list is one of those rows, or each that remains is covered by a `ruled` row; `difference-count.txt` is lowered by the rows removed; the two comparison tests pass."
+ },
  "E4.13": {
   "sha": "643227ba11c5",
   "text": "### E4.13 — clear the difference table (opus; cargo 1)\nThe population is `artifacts/epic_1/difference-table.tsv`. E1.7 added one card per mechanism (E4.13a, b, …).\nThis card is `complete` when every one of those is, and the committed number in `difference-count.txt` is 0.\nKnown mechanisms at authoring: the armour bonus of an unresolved item (E4.9, E4.11), names (E4.7), damage\nability (E3.4), critical range (E3.5), iterative attacks (E3.3), firearm attack (E3.6).\n**Acceptance:** `cat tests/fixtures/pcg_characters/difference-count.txt` → `0`; the two comparison tests pass."
@@ -286,6 +362,10 @@ const SECTIONS = {
  "E5.6": {
   "sha": "440b9e1f7501",
   "text": "### E5.6 — the printed sheet renders Markdown (opus; cargo 1)\nBiography and notes print as raw lines (`print/blocks/core.rs:60-62`, `notes.rs:9`, `bio_notes.rs:33`). Convert\nheadings, bold, italic, lists and links to Typst content (Typst `=0.15.1`); anything else prints as plain text.\nNever pass user text to Typst as code.\n**Acceptance:** a print test: `**bold**` prints bold with no asterisks; a line `#import \"x\"` prints as those\ncharacters; the \"Import Errors\" section prints as a list."
+ },
+ "E5.7": {
+  "sha": "8a0e7a3ec5fb",
+  "text": "### E5.7 — the Custom record description and the GM's rest text print their Markdown (opus; cargo 1) — found by E5.6\nE5.4 made the Custom record's description and the GM's rest and recovery text Markdown boxes (`CustomDialog.tsx:136`,\n`:176`); the sheet still prints them as raw lines: `print/blocks/extras.rs` `record_row` (`record.description.split('\\n')`\ninto `notes`, the `custom` look) and `print/blocks/rest.rs` (the override text). E5.6's reader is\n`print/blocks/markdown.rs` (`SheetRow::with_markdown`); the `bio`, `notes` and `table` looks print a row's `markdown`\nthrough `bio.typ`'s `markdown` function. Give the two blocks' Markdown rows to the same reader and their looks the same\nfunction.\n**Acceptance:** a print test: a Custom record description `**bold**` prints bold with no asterisks and `- a` prints as a\nlist item; a rest override `## Short rest` prints without its `##`."
  },
  "E5.MC": {
   "sha": "ef4f9f4112c3",
@@ -460,7 +540,7 @@ const REDS = A.reds || {
   "line": "(no output: the thing the check looks for is absent)"
  },
  "E0.MC": {
-  "cmd": "! awk -F'|' '$2 ~ /^ E0\\.([0-9]+|P) / && $5 !~ /complete/' docs/stc/stc-45-abilities-feedback/kanban.md | grep -q .",
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_0/E0.MC_cycle_receipt.md",
   "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
  },
@@ -500,9 +580,9 @@ const REDS = A.reds || {
   "line": "(no output: the thing the check looks for is absent)"
  },
  "E1.MC": {
-  "cmd": "! awk -F'|' '$2 ~ /^ E1\\.[0-9]+ / && $5 !~ /complete/' docs/stc/stc-45-abilities-feedback/kanban.md | grep -q .",
-  "exit": 1,
-  "line": "(no output: the thing the check looks for is absent)"
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_1/E1.MC_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_1/E1.MC_cycle_receipt.md: No such file or directory"
  },
  "E2.1": {
   "cmd": "git grep -q neutral_key -- src/bin/enrich_class_raw_tokens.rs crates/codex-ingest/src/pcgen_import/member_typing.rs",
@@ -555,9 +635,9 @@ const REDS = A.reds || {
   "line": "(no output: the thing the check looks for is absent)"
  },
  "E2.MC": {
-  "cmd": "! awk -F'|' '$2 ~ /^ E2\\.[0-9]+ / && $5 !~ /complete/' docs/stc/stc-45-abilities-feedback/kanban.md | grep -q .",
-  "exit": 1,
-  "line": "(no output: the thing the check looks for is absent)"
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_2/E2.MC_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_2/E2.MC_cycle_receipt.md: No such file or directory"
  },
  "E3.1": {
   "cmd": "git grep -qi 'empty first?' -- apps/desktop/src",
@@ -600,9 +680,9 @@ const REDS = A.reds || {
   "line": "(no output: the thing the check looks for is absent)"
  },
  "E3.MC": {
-  "cmd": "! awk -F'|' '$2 ~ /^ E3\\.[0-9]+ / && $5 !~ /complete/' docs/stc/stc-45-abilities-feedback/kanban.md | grep -q .",
-  "exit": 1,
-  "line": "(no output: the thing the check looks for is absent)"
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_3/E3.MC_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_3/E3.MC_cycle_receipt.md: No such file or directory"
  },
  "E5.1": {
   "cmd": "git grep -q mdxeditor -- apps/desktop/package.json",
@@ -635,7 +715,7 @@ const REDS = A.reds || {
   "line": "(no output: the thing the check looks for is absent)"
  },
  "E5.MC": {
-  "cmd": "! awk -F'|' '$2 ~ /^ E5\\.[0-9]+ / && $5 !~ /complete/' docs/stc/stc-45-abilities-feedback/kanban.md | grep -q .",
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_5/E5.MC_cycle_receipt.md",
   "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
  },
@@ -675,9 +755,9 @@ const REDS = A.reds || {
   "line": "(no output: the thing the check looks for is absent)"
  },
  "E8.MC": {
-  "cmd": "! awk -F'|' '$2 ~ /^ E8\\.[0-9]+ / && $5 !~ /complete/' docs/stc/stc-45-abilities-feedback/kanban.md | grep -q .",
-  "exit": 1,
-  "line": "(no output: the thing the check looks for is absent)"
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_8/E8.MC_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_8/E8.MC_cycle_receipt.md: No such file or directory"
  },
  "E8.7": {
   "cmd": "test \"$(awk -F'\\t' '$1==\"class\" && $9==\"E8.7\"' docs/stc/stc-45-abilities-feedback/artifacts/epic_8/spell-surface-census.tsv | awk 'END{print NR}')\" = 0",
@@ -701,6 +781,36 @@ const REDS = A.reds || {
  },
  "C3": {
   "cmd": "test -f scripts/run_tests.sh",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "C4": {
+  "cmd": "grep -q 'VERSION=\"0.45\\.' .github/workflows/publish-tester-release.yml",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E3.10": {
+  "cmd": "test -f docs/stc/stc-45-abilities-feedback/artifacts/epic_3/E3.10_cycle_receipt.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E3.11": {
+  "cmd": "test \"$(awk '/open: the attack ability/' docs/stc/stc-45-abilities-feedback/artifacts/epic_3/e3.4/damage-ability-census.tsv | awk 'END{print NR}')\" = 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E3.12": {
+  "cmd": "test \"$(awk '/open: (the damage ability|a bow)/' docs/stc/stc-45-abilities-feedback/artifacts/epic_3/e3.4/damage-ability-census.tsv | awk 'END{print NR}')\" = 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E3.13": {
+  "cmd": "test \"$(awk '/no weapon row/' docs/stc/stc-45-abilities-feedback/artifacts/epic_3/e3.4/damage-ability-census.tsv | awk 'END{print NR}')\" = 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E5.7": {
+  "cmd": "git grep -qi markdown -- apps/desktop/src-tauri/src/print/blocks/extras.rs apps/desktop/src-tauri/src/print/blocks/rest.rs",
   "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
  }

@@ -10,7 +10,7 @@ E0.8	test -f docs/stc/stc-45-abilities-feedback/artifacts/epic_0/pcg-line-routin
 E0.9	test -f docs/stc/stc-45-abilities-feedback/artifacts/epic_0/equipment-names.tsv
 E0.10	test -f docs/stc/stc-45-abilities-feedback/artifacts/epic_0/class-feature-census.txt
 E0.P	test -f docs/stc/stc-45-abilities-feedback/artifacts/epic_0/run-plan.md
-E0.MC	! awk -F'|' '$2 ~ /^ E0\.([0-9]+|P) / && $5 !~ /complete/' docs/stc/stc-45-abilities-feedback/kanban.md | grep -q .
+E0.MC	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_0/E0.MC_cycle_receipt.md
 E1.1	grep -q 'MISFIRE' scripts/oracle_harness/sheet-totals.txt.ftl && ls tests/fixtures/pcg_characters/*/*.pdf
 E1.2	test -f tests/fixtures/pcg_characters/difference-count.txt
 E1.3	test -f scripts/oracle_harness/check_builds.py
@@ -18,7 +18,7 @@ E1.4	ls tests/fixtures/pcg_characters/*/*.pcg
 E1.5	test -d tests/fixtures/pcg_characters/drizzt_dourden
 E1.6	git grep -q CODEX_SAMPLE_DIR -- crates apps src
 E1.7	test -f docs/stc/stc-45-abilities-feedback/artifacts/epic_1/difference-table.tsv
-E1.MC	! awk -F'|' '$2 ~ /^ E1\.[0-9]+ / && $5 !~ /complete/' docs/stc/stc-45-abilities-feedback/kanban.md | grep -q .
+E1.MC	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_1/E1.MC_cycle_receipt.md
 E2.1	git grep -q neutral_key -- src/bin/enrich_class_raw_tokens.rs crates/codex-ingest/src/pcgen_import/member_typing.rs
 E2.2	! git grep -q 'PI redaction' -- src/rules_core/ability_budget.rs
 E2.3	! git grep -q 'converter:' -- src/rules_core/ability_budget.rs
@@ -29,7 +29,7 @@ E2.7	git grep -q 'GM granted after the big fight' -- apps/desktop/src-tauri/src
 E2.8	test "$(git grep -n -i 'ignoreFeatBudget\|ignoreAbilityBudget' -- apps src crates | awk '!/legacy/' | awk 'END{print NR}')" = 0
 E2.9	git grep -qi 'stack' -- crates/codex-ingest/src/sheet_rule/convert.rs
 E2.10	git grep -q 'x2' -- apps/desktop/src/characterHub/abilitySubTabModel.test.ts
-E2.MC	! awk -F'|' '$2 ~ /^ E2\.[0-9]+ / && $5 !~ /complete/' docs/stc/stc-45-abilities-feedback/kanban.md | grep -q .
+E2.MC	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_2/E2.MC_cycle_receipt.md
 E3.1	git grep -qi 'empty first?' -- apps/desktop/src
 E3.2	test -f docs/stc/stc-45-abilities-feedback/artifacts/epic_3/E3.2_cycle_receipt.md
 E3.3	git grep -qi 'iterative' -- apps/desktop/src/characterHub/weaponsTabModel.ts src/rules_core/pilot_compute_corpus.rs
@@ -38,14 +38,14 @@ E3.5	test -f docs/stc/stc-45-abilities-feedback/artifacts/epic_3/E3.5_cycle_rece
 E3.6	git grep -qi '"capacity"' -- data/sheet_rules/ultimate_combat/equipment/rifle_pepperbox.json
 E3.7	git grep -qi 'misfire' -- apps/desktop/src/characterHub/weaponsTabModel.ts
 E3.8	git grep -qi 'misfire' -- apps/desktop/src-tauri/src/print/blocks/gear.rs
-E3.MC	! awk -F'|' '$2 ~ /^ E3\.[0-9]+ / && $5 !~ /complete/' docs/stc/stc-45-abilities-feedback/kanban.md | grep -q .
+E3.MC	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_3/E3.MC_cycle_receipt.md
 E5.1	git grep -q mdxeditor -- apps/desktop/package.json
 E5.2	git grep -qi mdxeditor -- apps/desktop/src/editor
 E5.3	! grep -q 'Blocked on a cargo slot' docs/stc/stc-45-abilities-feedback/artifacts/epic_5/E5.3_cycle_receipt.md
 E5.4	test "$(grep -rIl '<textarea' apps/desktop/src --include=*.tsx | grep -v '\.test\.' | awk 'END{print NR}')" = 1
 E5.5	test "$(grep -rlE "from ['\"](@codemirror|@lezer|marked)" apps/desktop/src | awk 'END{print NR}')" = 0
 E5.6	git grep -qi 'markdown' -- apps/desktop/src-tauri/src/print/blocks/notes.rs apps/desktop/src-tauri/src/print/blocks/bio_notes.rs
-E5.MC	! awk -F'|' '$2 ~ /^ E5\.[0-9]+ / && $5 !~ /complete/' docs/stc/stc-45-abilities-feedback/kanban.md | grep -q .
+E5.MC	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_5/E5.MC_cycle_receipt.md
 E6.1	test -f docs/stc/stc-45-abilities-feedback/artifacts/epic_6/sf-choice-census.tsv
 E8.1	test -f docs/stc/stc-45-abilities-feedback/artifacts/epic_8/spell-surface-census.tsv
 E8.2	git grep -qi domain -- apps/desktop/src/characterHub/spellDialogModel.ts
@@ -53,9 +53,15 @@ E8.3	git grep -qi 'component' -- apps/desktop/src/characterHub/spellsTabModel.ts
 E8.4	git grep -qi 'not castable yet' -- apps/desktop/src
 E8.5	test -f docs/stc/stc-45-abilities-feedback/artifacts/epic_8/E8.5_cycle_receipt.md
 E8.6	git grep -qi 'tick\|checkbox' -- apps/desktop/src-tauri/src/print/blocks/spells.rs
-E8.MC	! awk -F'|' '$2 ~ /^ E8\.[0-9]+ / && $5 !~ /complete/' docs/stc/stc-45-abilities-feedback/kanban.md | grep -q .
+E8.MC	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_8/E8.MC_cycle_receipt.md
 E8.7	test "$(awk -F'\t' '$1=="class" && $9=="E8.7"' docs/stc/stc-45-abilities-feedback/artifacts/epic_8/spell-surface-census.tsv | awk 'END{print NR}')" = 0
 E8.8	test "$(awk -F'\t' '$1=="class" && $9=="E8.8"' docs/stc/stc-45-abilities-feedback/artifacts/epic_8/spell-surface-census.tsv | awk 'END{print NR}')" = 0
 E8.10	test "$(awk -F'\t' '$1=="class" && ($9=="E8.9" || $9=="E8.10")' docs/stc/stc-45-abilities-feedback/artifacts/epic_8/spell-surface-census.tsv | awk 'END{print NR}')" = 0
 C2	test "$(git grep -n -i 'retire in 0\.46' -- scripts | awk 'END{print NR}')" = 0
 C3	test -f scripts/run_tests.sh
+C4	grep -q 'VERSION="0.45\.' .github/workflows/publish-tester-release.yml
+E3.10	test -f docs/stc/stc-45-abilities-feedback/artifacts/epic_3/E3.10_cycle_receipt.md
+E3.11	test "$(awk '/open: the attack ability/' docs/stc/stc-45-abilities-feedback/artifacts/epic_3/e3.4/damage-ability-census.tsv | awk 'END{print NR}')" = 0
+E3.12	test "$(awk '/open: (the damage ability|a bow)/' docs/stc/stc-45-abilities-feedback/artifacts/epic_3/e3.4/damage-ability-census.tsv | awk 'END{print NR}')" = 0
+E3.13	test "$(awk '/no weapon row/' docs/stc/stc-45-abilities-feedback/artifacts/epic_3/e3.4/damage-ability-census.tsv | awk 'END{print NR}')" = 0
+E5.7	git grep -qi markdown -- apps/desktop/src-tauri/src/print/blocks/extras.rs apps/desktop/src-tauri/src/print/blocks/rest.rs

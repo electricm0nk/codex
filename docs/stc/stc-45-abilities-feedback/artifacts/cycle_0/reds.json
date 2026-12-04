@@ -60,7 +60,7 @@
   "line": "(no output: the thing the check looks for is absent)"
  },
  "E0.MC": {
-  "cmd": "! awk -F'|' '$2 ~ /^ E0\\.([0-9]+|P) / && $5 !~ /complete/' docs/stc/stc-45-abilities-feedback/kanban.md | grep -q .",
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_0/E0.MC_cycle_receipt.md",
   "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
  },
@@ -100,9 +100,9 @@
   "line": "(no output: the thing the check looks for is absent)"
  },
  "E1.MC": {
-  "cmd": "! awk -F'|' '$2 ~ /^ E1\\.[0-9]+ / && $5 !~ /complete/' docs/stc/stc-45-abilities-feedback/kanban.md | grep -q .",
-  "exit": 1,
-  "line": "(no output: the thing the check looks for is absent)"
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_1/E1.MC_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_1/E1.MC_cycle_receipt.md: No such file or directory"
  },
  "E2.1": {
   "cmd": "git grep -q neutral_key -- src/bin/enrich_class_raw_tokens.rs crates/codex-ingest/src/pcgen_import/member_typing.rs",
@@ -155,9 +155,9 @@
   "line": "(no output: the thing the check looks for is absent)"
  },
  "E2.MC": {
-  "cmd": "! awk -F'|' '$2 ~ /^ E2\\.[0-9]+ / && $5 !~ /complete/' docs/stc/stc-45-abilities-feedback/kanban.md | grep -q .",
-  "exit": 1,
-  "line": "(no output: the thing the check looks for is absent)"
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_2/E2.MC_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_2/E2.MC_cycle_receipt.md: No such file or directory"
  },
  "E3.1": {
   "cmd": "git grep -qi 'empty first?' -- apps/desktop/src",
@@ -200,9 +200,9 @@
   "line": "(no output: the thing the check looks for is absent)"
  },
  "E3.MC": {
-  "cmd": "! awk -F'|' '$2 ~ /^ E3\\.[0-9]+ / && $5 !~ /complete/' docs/stc/stc-45-abilities-feedback/kanban.md | grep -q .",
-  "exit": 1,
-  "line": "(no output: the thing the check looks for is absent)"
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_3/E3.MC_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_3/E3.MC_cycle_receipt.md: No such file or directory"
  },
  "E5.1": {
   "cmd": "git grep -q mdxeditor -- apps/desktop/package.json",
@@ -235,7 +235,7 @@
   "line": "(no output: the thing the check looks for is absent)"
  },
  "E5.MC": {
-  "cmd": "! awk -F'|' '$2 ~ /^ E5\\.[0-9]+ / && $5 !~ /complete/' docs/stc/stc-45-abilities-feedback/kanban.md | grep -q .",
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_5/E5.MC_cycle_receipt.md",
   "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
  },
@@ -275,9 +275,9 @@
   "line": "(no output: the thing the check looks for is absent)"
  },
  "E8.MC": {
-  "cmd": "! awk -F'|' '$2 ~ /^ E8\\.[0-9]+ / && $5 !~ /complete/' docs/stc/stc-45-abilities-feedback/kanban.md | grep -q .",
-  "exit": 1,
-  "line": "(no output: the thing the check looks for is absent)"
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_8/E8.MC_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_8/E8.MC_cycle_receipt.md: No such file or directory"
  },
  "E8.7": {
   "cmd": "test \"$(awk -F'\\t' '$1==\"class\" && $9==\"E8.7\"' docs/stc/stc-45-abilities-feedback/artifacts/epic_8/spell-surface-census.tsv | awk 'END{print NR}')\" = 0",
@@ -301,6 +301,36 @@
  },
  "C3": {
   "cmd": "test -f scripts/run_tests.sh",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "C4": {
+  "cmd": "grep -q 'VERSION=\"0.45\\.' .github/workflows/publish-tester-release.yml",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E3.10": {
+  "cmd": "test -f docs/stc/stc-45-abilities-feedback/artifacts/epic_3/E3.10_cycle_receipt.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E3.11": {
+  "cmd": "test \"$(awk '/open: the attack ability/' docs/stc/stc-45-abilities-feedback/artifacts/epic_3/e3.4/damage-ability-census.tsv | awk 'END{print NR}')\" = 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E3.12": {
+  "cmd": "test \"$(awk '/open: (the damage ability|a bow)/' docs/stc/stc-45-abilities-feedback/artifacts/epic_3/e3.4/damage-ability-census.tsv | awk 'END{print NR}')\" = 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E3.13": {
+  "cmd": "test \"$(awk '/no weapon row/' docs/stc/stc-45-abilities-feedback/artifacts/epic_3/e3.4/damage-ability-census.tsv | awk 'END{print NR}')\" = 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E5.7": {
+  "cmd": "git grep -qi markdown -- apps/desktop/src-tauri/src/print/blocks/extras.rs apps/desktop/src-tauri/src/print/blocks/rest.rs",
   "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
  }
