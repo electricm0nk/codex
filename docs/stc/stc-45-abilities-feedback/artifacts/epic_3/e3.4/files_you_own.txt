@@ -38,3 +38,20 @@ docs (24)
   docs/stc/stc-45-abilities-feedback/artifacts/epic_3/E3.3_cycle_receipt.md
   docs/stc/stc-45-abilities-feedback/epic-breakdown.md
 total files: 32
+
+# attempt 2 (r1 re-dispatch), e526c25471
+ui-smoke (0)
+registrations (0)
+boundary (0)
+producers (0)
+tests (1)
+  scripts/tests/test_damage_ability_census.py
+callers (3)
+  scripts/damage_ability_census.py
+  src/rules_core/damage_total.rs
+  src/rules_core/feat_effects.rs
+docs (3)
+  docs/stc/stc-45-abilities-feedback/artifacts/epic_3/E3.4_cycle_receipt.md
+  docs/stc/stc-45-abilities-feedback/artifacts/epic_3/e3.4/damage-ability-census.tsv
+  docs/stc/stc-45-abilities-feedback/epic-breakdown.md
+total files: 7

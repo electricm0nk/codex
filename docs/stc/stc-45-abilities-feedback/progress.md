@@ -244,6 +244,16 @@ incident 35, verification 30, rework 10, note 3, resolution 3, deferral 1.
 
 ## Open blockers
 
+- **E3.4 — the damage ability can change (attempt 2, `b17ee1a298`).** 39 of the census's 68 rules are not applied:
+  10 attack ability of a held weapon (E3.11, gate —), 3 a bow's Strength (the copy's `EQMOD BOWSTR|n` is kept as text
+  and reaches `damage_total` only through `character_hub.rs`'s `copy_facts` call: gate `hub`), 2 mythic feats (Weapon
+  Finesse, Guided Hand: their KEY is the base feat's and no input records a mythic tier, so no input can hold them),
+  24 attacks with no weapon row (E3.13, gate `hub`). E3.4's row holds no `hub`. **Ruling needed, one of:** (a) E3.4 is
+  `complete` with its remainder owned by the discovered cards on the board (E3.11; E3.12 with gate `hub` added and the
+  mythic rows ruled in or out of scope; E3.13), so the gear lane goes on to E3.11; or (b) E3.4 gets gate `hub` and a
+  mythic ruling and is dispatched again. Tried: attempt 1 (census, 5 feat rules, `2d4+8`); attempt 2 (the 6
+  class-feature rows that need no hub and an input that exists).
+
 - **E8.2 — the domain filter (2 of 6 E8.2 census rows), both add-spell windows.** Needs, all three:
   1. **A cargo slot** (1) for the spells lane: the change is Rust and must build, pass clippy and run its tests.
   2. **Write scope** for `src/rules_core/spell_resolver.rs` (`SpellCatalogRow` gains the record's domain levels),
@@ -292,6 +302,7 @@ Open now: (none)
 | E8.8 | 2026-12-04 | complete | `0aa4a3672f` | `artifacts/epic_8/E8.8_cycle_receipt.md` |
 | E1.4 | 2026-12-04 | complete (r3: 54 characters with both difference lists regenerated in one commit; count 1233 → 10643; both parity gates green) | `e4005af0de` | `artifacts/epic_1/E1.4_cycle_receipt.md` |
 | E3.4 | 2026-12-04 | partial (census 68 rules: 8 applied, 15 not a weapon roll, 45 open → discovered E3.11, E3.12, E3.13; the swashbuckler Slashing Grace shape reads `2d4+8`) | `2a70c09a11` | `artifacts/epic_3/E3.4_cycle_receipt.md` |
+| E3.4 (attempt 2) | 2026-12-04 | blocked-escalated (Gun, Pistol, Musket, Crossbow and Finesse Training applied: census 14 applied; 39 left need gate `hub` (27), an input (2) or E3.11 (10)) | `b17ee1a298` | `artifacts/epic_3/E3.4_cycle_receipt.md` |
 
 - **E1.4 — the 54 test characters (`81811b172d`, held on `origin/stc45/e1.4-characters`).** The card's acceptance is
   met there (54 of 54 `.pcg` with export and PDF, every load clean), but landing the folders on `tranche-45` turns

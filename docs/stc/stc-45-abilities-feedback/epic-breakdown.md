@@ -468,6 +468,12 @@ Weapon Choice, Weapon Finesse (Mythic), Guided Hand (Mythic)) and the 3 `open: a
 beside it) per census row, with its test.
 **Acceptance:** the census reads 0 `open:` damage rows; a gunslinger 5 with Gun Training (pistol) adds Dexterity to
 the pistol's damage; a composite longbow (+2) with Strength +4 adds +2.
+**After E3.4 attempt 2 (`b17ee1a298`):** 6 of the 11 are applied there (Gun Training Choice, Pistol Training, Musket
+Training, Crossbow Training Selection, Finesse Training and its Weapon Choice; the gunslinger-5 pistol test is
+`gun_training_adds_dexterity_to_the_chosen_firearms_damage`). Left, by mechanism: **3 bow rows** — the copy's rating
+(`EQMOD BOWSTR|n`) is kept as text in the equipment-sets file and reaches `damage_total` only through
+`character_hub.rs`'s `copy_facts` call, so this card needs gate `hub`; **2 mythic rows** — no input can hold them
+(the mythic feat's KEY is the base feat's, and no input records a mythic tier), so they need a scope ruling.
 
 ### E3.13 — attacks with no weapon row get one (opus; cargo 1; hub) — found by E3.4
 The census's 24 `no weapon row` rules change the ability of an attack the sheet holds no weapon row for: natural
