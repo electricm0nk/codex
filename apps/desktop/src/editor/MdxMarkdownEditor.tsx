@@ -1,5 +1,5 @@
-// The campaign-folder Markdown editor on MDXEditor (decisions.md §8): the same props as MarkdownEditor,
-// the same byte round trip (roundTrip.ts), autosave with the disk-change check (autosave.ts), image drop into
+// The campaign-folder Markdown editor on MDXEditor (decisions.md §8): every file access goes through props,
+// so the component imports no boundary and the campaign tabs supply the folder commands. The byte round trip (roundTrip.ts), autosave with the disk-change check (autosave.ts), image drop into
 // `Attachments/` (imageDrop.ts), `[[wikilinks]]` (mdxWikilinks.tsx) and the read-only limit. A file is written
 // only after an edit, so opening one never rewrites it; the shapes an edit normalises are pinned in
 // mdxRoundTrip.test.ts.
@@ -17,11 +17,30 @@ import {
   type MDXEditorMethods,
 } from '@mdxeditor/editor';
 import { decode, encode, readOnlyReason, type DecodedFile } from './roundTrip';
-import type { MarkdownEditorProps } from './MarkdownEditor';
 import { markdownPlugins, MDX_TO_MARKDOWN_OPTIONS } from './mdxPlugins';
 import { createAutosave, type Autosave, type AutosaveState } from './autosave';
 import { imageUploadHandler } from './imageDrop';
 import { wikilinkPlugin } from './mdxWikilinks';
+import type { OpenLink } from './wikilinks';
+
+export interface MarkdownEditorProps {
+  campaignDir: string;
+  /** Path inside the campaign folder, e.g. `Party Resources.md`. */
+  path: string;
+  // The shapes of `boundary/campaignFolder/campaignFiles.ts`, so a tab passes those functions as they are.
+  readFile: (campaignDir: string, path: string) => Promise<{ bytes: Uint8Array; modifiedMs: number }>;
+  /** Resolves to the file's new mtime. */
+  writeFile: (campaignDir: string, path: string, bytes: Uint8Array) => Promise<{ modifiedMs: number }>;
+  statFile: (campaignDir: string, path: string) => Promise<{ modifiedMs: number }>;
+  /** Copies a dropped image into `Attachments/` (`boundary/campaignFolder/attachments.ts`); resolves to its path. */
+  saveAttachment: (campaignDir: string, name: string, bytes: Uint8Array) => Promise<string>;
+  /** A link in the file (e.g. `Attachments/map.png`) to a URL the webview can show. */
+  resolveImage: (path: string) => Promise<string>;
+  /** Every wiki page title and filename stem, for `[[` completion. */
+  pages: () => Promise<string[]>;
+  /** A `[[link]]` was clicked (or Ctrl-Enter'd): its page name, alias and heading dropped. */
+  onOpenLink: OpenLink;
+}
 
 type Status =
   | { kind: 'loading' }

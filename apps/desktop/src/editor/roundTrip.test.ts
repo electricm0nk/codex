@@ -2,7 +2,6 @@ import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { EditorState } from '@codemirror/state';
 import { decode, encode, MAX_EDITABLE_BYTES, readOnlyReason } from './roundTrip';
 import { assertEqual } from '../testSupport/asserts';
 
@@ -18,12 +17,9 @@ function main() {
     const decoded = decode(bytes);
     assertEqual(sha256(encode(decoded.text, decoded)), sha256(bytes), `${name}: decode -> encode`);
 
-    // The editor normalises line breaks to \n; a save without an edit must still be byte-identical.
-    const viaState = EditorState.create({ doc: decoded.text }).doc.toString();
-    assertEqual(sha256(encode(viaState, decoded)), sha256(bytes), `${name}: EditorState round trip`);
     // Rebuild from the metadata alone (the path an edited save takes): every single-ending file is exact.
     if (name !== 'mixed-eol.md') {
-      const rebuilt = encode(viaState, { ...decoded, sourceText: '\u0000not-the-source' });
+      const rebuilt = encode(decoded.text, { ...decoded, sourceText: '\u0000not-the-source' });
       assertEqual(sha256(rebuilt), sha256(bytes), `${name}: rebuilt from eol/bom/trailing-newline`);
     }
     console.log(`  ok ${name} sha256 ${sha256(bytes).slice(0, 12)}`);

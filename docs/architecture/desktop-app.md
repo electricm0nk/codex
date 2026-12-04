@@ -550,10 +550,9 @@ pure models (`campaignFolderModel.ts`, `campaignMembersModel.ts`, `campaignMigra
 `charactersModel.ts`, `adventureLogModel.ts`, `mapsModel.ts`, `wikiModel.ts`, `tabs/partyResourcesModel.ts`).
 Everything is read from the folder through `boundary/campaignFolder/` — see [persistence.md](./persistence.md).
 
-**`editor/`** — the Markdown editor every campaign tab mounts (`MarkdownEditor.tsx`, CodeMirror 6 with
-`@codemirror/lang-markdown`): `livePreview.ts` (live preview of the source), `readingView.ts` (the Reading view,
-`marked` with every raw-HTML token escaped and unsafe link schemes refused — a shared folder is untrusted input),
-`wikilinks.ts` (`[[` completion and link clicks), `Toolbar.tsx`, `autosave.ts` (writes 1 s after the last edit and on blur,
+**`editor/`** — the Markdown editor every campaign tab mounts (`MdxMarkdownEditor.tsx`, MDXEditor; `mdxPlugins.ts`
+its plugin list) and the free-text field the sheet and dialogs mount (`MarkdownField.tsx`): `mdxWikilinks.tsx` with
+`wikilinks.ts` (`[[` completion and link clicks), `autosave.ts` (writes 1 s after the last edit and on blur,
 comparing the file's mtime first; a difference raises "Changed on disk" and blocks writes until answered), `imageDrop.ts` (drag-in images to
 `Attachments/`) and `roundTrip.ts` (the file is written back byte-for-byte: BOM, line endings and the final newline
 kept; fixtures under `editor/fixtures/`).
