@@ -905,7 +905,7 @@ mod tests {
         assert_eq!(components_of("Absorb Rune I").as_deref(), Some("V,S,M"));
     }
 
-    /// Every served row whose converted rule (own record, the description join, the placeholder's
+    /// Every served row whose converted rule (own record, the description join, a neutral-name key's
     /// source row, or a `.COPY` variant's base) states a `Components` line serves it. The 36 that do
     /// not are rows whose PCGen line holds no `COMPS:` at all (or that have no PCGen line), named
     /// with their line in the Spells-tab card's `served-rows-without-components.tsv`.

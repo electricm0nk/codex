@@ -236,7 +236,7 @@ fn id_by_source_row(book_dir: &str, kind: &str, key: &str) -> Option<String> {
     Some(id)
 }
 
-/// The rule a placeholder key's source row names, **whether or not it states prose** — for a
+/// The rule a neutral-name key's source row names, **whether or not it states prose** — for a
 /// caller that reads a stat-block line (a spell's `Components`) off a record whose words the
 /// package withholds. `None` exactly where [`id_by_source_row`] finds no row.
 pub fn rule_id_by_source_row(book_dir: &str, kind: &str, key: &str) -> Option<String> {
