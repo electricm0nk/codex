@@ -904,6 +904,9 @@ pub struct WeaponDamageBreakdown {
     pub in_hand: bool,
     /// `true` for the one Unarmed row the carried view ends with ([`unarmed_strike_row`]).
     pub unarmed: bool,
+    /// `true` for an attack a class feature gives, with no copy behind it ([`granted_attack_rows`]):
+    /// nothing to drop.
+    pub granted: bool,
     /// The strike deals nonlethal damage: the Unarmed row of a character without Improved
     /// Unarmed Strike.
     pub nonlethal: bool,
@@ -995,8 +998,53 @@ pub fn resolve_weapon_damage_breakdown_with_copies(
     let copies = CopyFactsIn { quantities, sizes, damage_overrides, bow_ratings };
     let mut rows = weapon_rows(character, corpus, equipment_effects, str_modifier, ActiveState::EquippedActive, &copies);
     rows.extend(weapon_rows(character, corpus, equipment_effects, str_modifier, ActiveState::SelectedInactive, &copies));
+    rows.extend(granted_attack_rows(character, corpus, str_modifier));
     rows.extend(unarmed_strike_row(character, corpus, equipment_effects, str_modifier));
     rows
+}
+
+/// The APG `Bomb` record an alchemist's bombs are rolled from (`advanced_players_guide/equipment/bomb.json`:
+/// a thrown splash weapon, `1d6`, `x2`, 20 feet).
+pub const ALCHEMIST_BOMB_ITEM_ID: &str = "item:bomb";
+
+const ALCHEMIST_CLASS_ID: &str = "class:alchemist";
+
+/// The attacks a class feature gives the character with no weapon copy behind them, as the weapon
+/// each is rolled as: an alchemist's Bomb, unless a held archetype replaces it (the Vivisectionist,
+/// its record's tag `AlchemistBomb`).
+pub fn granted_attack_selections(character: &CharacterInput) -> Vec<EquipmentSelection> {
+    let bombs = class_level(character, ALCHEMIST_CLASS_ID) >= 1 && !archetype_replaces(character, "AlchemistBomb");
+    bombs
+        .then(|| EquipmentSelection {
+            item_id: ALCHEMIST_BOMB_ITEM_ID.to_owned(),
+            equipped_or_active: true,
+            active_state: ActiveState::EquippedActive,
+            applied_modifiers: Vec::new(),
+        })
+        .into_iter()
+        .collect()
+}
+
+/// One row per [`granted_attack_selections`] attack, after the carried weapons: the weapon path's
+/// arithmetic and census rules ([`DAMAGE_ABILITY_RULES`]: Bomb's Intelligence), with no held item's
+/// `+N` (no item enchants a bomb), marked `granted`. The bomb rolls `1d6` plus `1d6` per odd level
+/// past 1st (`alchemist_bomb_damage_dice`).
+fn granted_attack_rows(character: &CharacterInput, corpus: &SourcePackageContent, str_modifier: i16) -> Vec<WeaponDamageBreakdown> {
+    let mut granted = character.clone();
+    granted.chosen.equipment_selections = granted_attack_selections(character);
+    let none = CopyFactsIn { quantities: &[], sizes: &[], damage_overrides: &[], bow_ratings: &[] };
+    let dice = crate::rules_core::pilot_compute::alchemist_bomb_damage_dice(class_level(character, ALCHEMIST_CLASS_ID));
+    weapon_rows(&granted, corpus, &EquipmentEffects::default(), str_modifier, ActiveState::EquippedActive, &none)
+        .into_iter()
+        .map(|mut row| {
+            if let Some(base) = row.base_dice.as_mut().filter(|_| row.weapon_item_id == ALCHEMIST_BOMB_ITEM_ID) {
+                base.base_dice.count = u8::try_from(dice).unwrap_or(base.base_dice.count);
+            }
+            row.copy = None;
+            row.granted = true;
+            row
+        })
+        .collect()
 }
 
 /// SD-41 E1.5 (`decisions.md §22`): the Unarmed row every character has, the carried view's last.
@@ -1045,6 +1093,7 @@ fn unarmed_strike_row(
         feat_effects: character.chosen.selected_feats.iter().filter_map(|feat| resolve_feat_damage_effect(feat)).collect(),
         in_hand: true,
         unarmed: true,
+        granted: false,
         nonlethal: !holds_improved_unarmed_strike(character),
         uses_ammunition: false,
         ammunition_carried: 0,
@@ -1146,6 +1195,9 @@ pub enum DamageAbilityTerm {
     /// (`DAMAGE|STR`, adaptive), or up to the copy's rating (`MIN(%CHOICE,STR)`, composite), a
     /// penalty in full either way. One Strength entry however many rules reach the bow.
     StrengthAdded { up_to_rating: bool },
+    /// Intelligence added (`AlchemistBombDamageBonus`, `DAMAGE|INT`): one entry however many rules
+    /// reach the weapon (Throw Anything's is "already included in the bomb class feature").
+    IntelligenceAdded,
 }
 
 /// The composite rating a copy's kept lines state (`EQMOD BOWSTR|+2`, or the catalog key
@@ -1295,6 +1347,25 @@ pub const DAMAGE_ABILITY_RULES: &[DamageAbilityRule] = &[
         one_handed: false,
         counts_as_piercing: false,
         term: DamageAbilityTerm::StrengthAdded { up_to_rating: true },
+    },
+    // Before Throw Anything: the bomb's own Intelligence names it.
+    DamageAbilityRule {
+        source: "Bomb",
+        book: RuleSetId::Apg,
+        holder: DamageAbilityHolder::ClassFeature { class_id: ALCHEMIST_CLASS_ID, from_level: 1, replaced_by: Some("AlchemistBomb") },
+        weapon: DamageAbilityWeapon::Named("Bomb"),
+        one_handed: false,
+        counts_as_piercing: false,
+        term: DamageAbilityTerm::IntelligenceAdded,
+    },
+    DamageAbilityRule {
+        source: "Throw Anything",
+        book: RuleSetId::Apg,
+        holder: DamageAbilityHolder::ClassFeature { class_id: ALCHEMIST_CLASS_ID, from_level: 1, replaced_by: Some("AlchemistThrowAnything") },
+        weapon: DamageAbilityWeapon::Typed("Splash"),
+        one_handed: false,
+        counts_as_piercing: false,
+        term: DamageAbilityTerm::IntelligenceAdded,
     },
 ];
 
@@ -1644,6 +1715,14 @@ fn damage_rule_effects(
         };
         effects.push(DamageRollFeatEffect { feat_key, damage_bonus: value, table_cell: cell(rule.book, rule.source) });
     }
+    if let Some(rule) = rules.iter().find(|rule| rule.term == DamageAbilityTerm::IntelligenceAdded) {
+        let intelligence = ability_modifier(apply_human_ability_bonus(character, &mut Vec::new()).intelligence);
+        effects.push(DamageRollFeatEffect {
+            feat_key: format!("{}: Intelligence {intelligence:+}", rule.source),
+            damage_bonus: intelligence,
+            table_cell: cell(rule.book, rule.source),
+        });
+    }
     if let Some(training) = swashbuckler_weapon_training_reaching(character, record, applied_modifiers, wield) {
         effects.push(DamageRollFeatEffect {
             feat_key: "Swashbuckler Weapon Training".to_owned(),
@@ -1752,6 +1831,7 @@ fn weapon_rows(
                 feat_effects,
                 in_hand: state == ActiveState::EquippedActive,
                 unarmed: false,
+                granted: false,
                 nonlethal: false,
                 uses_ammunition: ammunition_user.is_some(),
                 ammunition_carried: ammunition_user
@@ -3281,5 +3361,121 @@ mod attack_ability_rule_tests {
         assert_eq!(masterwork, 1);
         let row = attack(&input);
         assert_eq!(row.value + masterwork, 20, "{}", row.detail);
+    }
+}
+
+/// The attacks a class feature gives a character with no weapon copy behind them (the census's
+/// `no weapon row` rules, `scripts/damage_ability_census.py`): an alchemist's Bomb gets a Weapons
+/// row of its own, its die by level and the Intelligence the class feature adds; Throw Anything adds
+/// Intelligence to a splash weapon the alchemist holds.
+#[cfg(test)]
+mod granted_attack_tests {
+    use super::*;
+    use crate::rules_core::character_input::{load_character_input_fixture, EquipmentSelection, SelectedChoice};
+    use crate::rules_core::corpus_loader::{load_equipment_corpus, BookCorpusRoot};
+    use crate::rules_core::pilot_compute::compute_pilot_base_chassis;
+    use std::path::Path;
+
+    /// A Dwarf (no Intelligence change) with Strength 10 (+0), Dexterity 22 (+6), Intelligence 18 (+4).
+    fn character(class_level: &str, items: &[&str]) -> CharacterInput {
+        let mut input = load_character_input_fixture(&format!(
+            "case_id=case:test\nsource_package_id=core_rulebook\nrace_id=race:dwarf\nclass_level={class_level}\n\
+             ability=strength:10\nability=dexterity:22\nability=constitution:14\nability=intelligence:18\n\
+             ability=wisdom:10\nability=charisma:10\n"
+        ))
+        .character_input
+        .expect("the fixture loads");
+        input.chosen.selected_feats.clear();
+        input.chosen.selected_choices.clear();
+        input.chosen.equipment_selections = items
+            .iter()
+            .map(|item| EquipmentSelection {
+                item_id: (*item).to_owned(),
+                equipped_or_active: true,
+                active_state: ActiveState::EquippedActive,
+                applied_modifiers: Vec::new(),
+            })
+            .collect();
+        input
+    }
+
+    fn corpus() -> SourcePackageContent<'static> {
+        load_equipment_corpus(&[
+            BookCorpusRoot { book_id: "core_rulebook", dir: Path::new("data/corpus/core_rulebook") },
+            BookCorpusRoot { book_id: "advanced_players_guide", dir: Path::new("data/corpus/advanced_players_guide") },
+        ])
+    }
+
+    fn rows(input: &CharacterInput) -> Vec<WeaponDamageBreakdown> {
+        let corpus = corpus();
+        resolve_weapon_damage_breakdown_with_copies(input, &corpus, &EquipmentEffects::default(), 0, &[], &[], &[], &[])
+    }
+
+    fn bomb(input: &CharacterInput) -> Option<WeaponDamageBreakdown> {
+        rows(input).into_iter().find(|row| row.weapon_item_id == ALCHEMIST_BOMB_ITEM_ID)
+    }
+
+    fn intelligence_entries(row: &WeaponDamageBreakdown) -> Vec<(String, i16)> {
+        row.feat_effects.iter().filter(|feat| feat.feat_key.contains("Intelligence")).map(|feat| (feat.feat_key.clone(), feat.damage_bonus)).collect()
+    }
+
+    /// An alchemist 5 holding nothing has a Bomb row before the Unarmed row: a granted attack (no
+    /// copy, nothing to drop), 3d6 (1d6 + 1d6 at 3rd and 5th), no Strength, Intelligence +4 once
+    /// (Bomb; Throw Anything reaches the bomb too and adds nothing more); it prints `3d6+4`.
+    #[test]
+    fn an_alchemists_bomb_row_rolls_its_level_dice_plus_intelligence() {
+        let input = character("class:alchemist:5", &[]);
+        let all = rows(&input);
+        let row = bomb(&input).expect("an alchemist has a Bomb row");
+        assert!(row.granted && row.in_hand && !row.unarmed && row.copy.is_none(), "{row:#?}");
+        assert!(all.last().is_some_and(|last| last.unarmed), "the Unarmed row stays last");
+        assert_eq!(row.base_dice.as_ref().map(|dice| (dice.base_dice.count, dice.base_dice.die_size)), Some((3, 6)));
+        assert!(row.str_modifier.is_none(), "a bomb adds no Strength: {:?}", row.str_modifier);
+        assert_eq!(intelligence_entries(&row), [("Bomb: Intelligence +4".to_owned(), 4)]);
+        let bonuses: Vec<(String, i16)> = row.feat_effects.iter().map(|feat| (feat.feat_key.clone(), feat.damage_bonus)).collect();
+        let total = weapon_damage_total_row("Bomb", row.base_dice.as_ref().map(|dice| dice.base_dice), None, None, Some(0), &bonuses)
+            .expect("the bomb has dice");
+        assert_eq!(total.id, "combat.weapon_damage_total.bomb");
+        assert!(total.detail.starts_with("3d6+4:"), "{}", total.detail);
+    }
+
+    /// A fighter has no Bomb row; an alchemist 1's bomb is 1d6.
+    #[test]
+    fn only_an_alchemist_has_a_bomb_row() {
+        assert!(bomb(&character("class:fighter:5", &[])).is_none());
+        let first = bomb(&character("class:alchemist:1", &[])).expect("an alchemist 1 has bombs");
+        assert_eq!(first.base_dice.as_ref().map(|dice| (dice.base_dice.count, dice.base_dice.die_size)), Some((1, 6)));
+    }
+
+    /// The Vivisectionist replaces bomb (its record's `AlchemistBomb` tag): no Bomb row.
+    #[test]
+    fn an_archetype_that_replaces_bomb_leaves_no_bomb_row() {
+        let mut input = character("class:alchemist:5", &[]);
+        input.chosen.selected_choices.push(SelectedChoice {
+            choice_set_id: "choice:archetype".to_owned(),
+            selection_id: "ultimate_magic:class_feature:alchemist_archetype_vivisectionist".to_owned(),
+        });
+        assert!(bomb(&input).is_none());
+    }
+
+    /// Throw Anything: an alchemist adds Intelligence to a splash weapon he holds (Acid); a fighter
+    /// holding the same flask adds none.
+    #[test]
+    fn throw_anything_adds_intelligence_to_a_held_splash_weapon() {
+        let acid = |class: &str| rows(&character(class, &["Acid (Flask)"])).into_iter().find(|row| row.weapon_item_id == "Acid (Flask)").expect("the flask's row");
+        assert_eq!(intelligence_entries(&acid("class:alchemist:1")), [("Throw Anything: Intelligence +4".to_owned(), 4)]);
+        assert!(intelligence_entries(&acid("class:fighter:1")).is_empty());
+    }
+
+    /// The Bomb row's attack row: base attack (+3 at alchemist 5) + Dexterity (+6) + size (+0) = 9,
+    /// a thrown ranged attack.
+    #[test]
+    fn the_bomb_row_has_an_attack_row_of_base_attack_and_dexterity() {
+        let input = character("class:alchemist:5", &[]);
+        let corpus = corpus();
+        let combat = crate::rules_core::pilot_compute_corpus::granted_attack_combat_rows(&compute_pilot_base_chassis(&input), &input, &corpus);
+        let attack = combat.iter().find(|row| row.id == "combat.weapon_attack_bonus.bomb").expect("the bomb's attack row");
+        assert_eq!(attack.value, 9, "{}", attack.detail);
+        assert!(granted_attack_selections(&character("class:fighter:5", &[])).is_empty());
     }
 }

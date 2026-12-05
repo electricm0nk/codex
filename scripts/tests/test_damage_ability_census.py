@@ -100,6 +100,30 @@ class DamageAbilityCensusTest(unittest.TestCase):
             self.assertEqual(keys[name], name.removesuffix(" (Mythic)"), name)
             self.assertIn(json.dumps(keys[name]), base_text, f"{name}: its key names a base feat")
 
+    def test_an_alchemists_bomb_and_throw_anything_name_the_engine_rule_that_applies_them(self):
+        for name in ["Bomb", "Throw Anything"]:
+            self.assertTrue(DAC.DISPOSITION[name].startswith(DAC.APPLIED_DAMAGE), name)
+        self.assertIn("granted_attack_rows", DAC.DISPOSITION["Bomb"])
+        self.assertEqual(DAC.DISPOSITION["Blackstar Bomb*"], DAC.NOT_A_ROLL, "its Intelligence is on a bull rush")
+
+    def test_monster_and_race_builder_attacks_are_on_no_playable_race(self):
+        # The premise of the monster rows' disposition: no race the race picker serves (RACE_CORPUS_BOOKS,
+        # read from race_resolver.rs) lists the record's key among its traits or alternates.
+        src = (Path(REPO_ROOT) / "src" / "rules_core" / "race_resolver.rs").read_text()
+        books = src.split("pub const RACE_CORPUS_BOOKS: &[&str] =")[1].split(";")[0].split('"')[1::2]
+        corpus = Path(REPO_ROOT) / "data" / "corpus"
+        race_text = "".join(
+            path.read_text() for book in books for kind in ["race_trait", "race"] for path in (corpus / book / kind).rglob("*.json")
+        ) + "".join((corpus / book / "_settled" / "race_trait.json").read_text() for book in books if (corpus / book / "_settled" / "race_trait.json").exists())
+        rows = {row["name"]: row for row in DAC.census(corpus.parent) if row["name"] in DAC.NO_INPUT_MONSTER_RULES}
+        self.assertEqual(sorted(rows), sorted(DAC.NO_INPUT_MONSTER_RULES))
+        for name, row in rows.items():
+            self.assertEqual(DAC.DISPOSITION[name], DAC.NO_INPUT_MONSTER, name)
+            for rel in row["paths"]:
+                record = json.loads((Path(REPO_ROOT) / rel).read_text())["data"]
+                self.assertNotIn("/race_trait/", rel, name)
+                self.assertNotIn(json.dumps(record["key"]), race_text, f"{name}: a playable race lists {record['key']}")
+
     def test_check_fails_on_a_rule_with_no_disposition(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = _tree(tmp)

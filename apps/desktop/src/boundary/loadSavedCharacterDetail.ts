@@ -381,6 +381,8 @@ export interface WeaponDamageDto {
   inHand: boolean;
   /** The Unarmed strike row every character ends with (`decisions.md §22`). */
   unarmed: boolean;
+  /** An attack a class feature gives (an alchemist's Bomb), no copy behind it: nothing to drop. Absent when false. */
+  granted?: boolean;
   /** The strike deals nonlethal damage (Unarmed without Improved Unarmed Strike). */
   nonlethal: boolean;
   /** The weapon fires ammunition (`decisions.md §23`). */

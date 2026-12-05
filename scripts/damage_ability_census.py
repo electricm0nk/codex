@@ -127,6 +127,18 @@ NO_INPUT_MYTHIC = ("no input holds it: the mythic feat's catalog KEY is its base
                    "custom feat; and no input records a mythic tier (MythicTierLevel) - 2 of the census's 2 mythic rows")
 APPLIED_BOW = APPLIED_DAMAGE + " (Strength on a bow: the copy's EQMOD BOWSTR|n, damage_total::composite_bow_rating)"
 NO_WEAPON_ROW = "no weapon row: an attack (natural, blast, bomb, hex) the sheet holds no weapon row for"
+APPLIED_BOMB = APPLIED_DAMAGE + " (an alchemist's Bomb row: damage_total::granted_attack_rows, its Intelligence once)"
+# Proved by `test_monster_and_race_builder_attacks_are_on_no_playable_race`: a monster's or the Race
+# Builder's trait, which no race the race picker serves lists, so no character holds the attack.
+NO_INPUT_MONSTER_RULES = [
+    "Canine Lord (Dog)", "Canine Lord (Hyena)", "Canine Lord (Riding Dog)", "Canine Lord (Wolf)", "Rat Lord (Giant Rat)",
+    "Serpent Lord (Constrictor Snake)", "Serpent Lord (Venomous Snake)", "Shark Lord (Shark)", "Gore", "Sleep Spittle",
+    "Incorporeal Traits", "Rock Throwing",
+]
+NO_INPUT_MONSTER = ("no input holds it: a monster's trait (race_trait_generic, a monster ability) or the Race Builder's "
+                    "(ARG BuilderOffenseTrait); no race in race_resolver::RACE_CORPUS_BOOKS lists its key among its traits "
+                    "or alternates, no picker offers the Race Builder, and the PCGen import keeps an unknown ability as a "
+                    f"custom feature - {len(NO_INPUT_MONSTER_RULES)} of the census's 24 no-weapon-row rows")
 NOT_A_ROLL = "not a weapon roll: the ability changes a check, a DC, a skill or one roll a day"
 
 # Where each census rule stands. A rule the census finds that is not here fails `--check`.
@@ -160,12 +172,14 @@ DISPOSITION = {
     "Composite Bow Strength Rating": APPLIED_BOW,
     "Bowstr": APPLIED_BOW,
     "Adaptive": APPLIED_DAMAGE + " (an adaptive bow: Strength in full)",
+    "Bomb": APPLIED_BOMB,
+    "Throw Anything": APPLIED_DAMAGE + " (Intelligence on a held splash weapon)",
+    # Its Intelligence is on the bull rush its blast makes, a combat maneuver check.
+    "Blackstar Bomb*": NOT_A_ROLL,
+    **{name: NO_INPUT_MONSTER for name in NO_INPUT_MONSTER_RULES},
     **{name: NO_WEAPON_ROW for name in [
-        "Bomb", "Blackstar Bomb*", "Throw Anything", "KB Selector", "Dark Studies", "Emotional Intensity",
-        "Prehensile Hair", "Mind Blade Finesse", "Focused Offense", "Dragon Bite", "Shifter Claw", "Rock Throwing",
-        "Gore", "Canine Lord (Dog)", "Canine Lord (Hyena)", "Canine Lord (Riding Dog)", "Canine Lord (Wolf)",
-        "Rat Lord (Giant Rat)", "Serpent Lord (Constrictor Snake)", "Serpent Lord (Venomous Snake)",
-        "Shark Lord (Shark)", "Sleep Spittle", "Incorporeal Traits", "Hand of the Acolyte",
+        "KB Selector", "Dark Studies", "Emotional Intensity", "Prehensile Hair", "Mind Blade Finesse", "Focused Offense",
+        "Dragon Bite", "Shifter Claw", "Hand of the Acolyte",
     ]},
     **{name: NOT_A_ROLL for name in [
         "Arcane Blast (Mythic)", "Awe-Inspiring Smash", "Bowling Infusion", "Clear the Rail", "Default",

@@ -173,6 +173,12 @@ function verifiesDropNamesTheRowsOwnCopyAndMovesItToNotCarried() {
   assertEqual(last.drop, null, 'nothing to drop on the Unarmed row');
 }
 
+/** A class feature's attack (an alchemist's Bomb, `granted`) has no copy behind it: no Drop. */
+function verifiesAGrantedAttackHasNothingToDrop() {
+  const bomb = longsword({ weaponItemId: 'item:bomb', weaponRecordKey: 'Bomb', granted: true });
+  assertEqual(buildWeaponsTabSurface([bomb], null).rows[0].drop, null, 'nothing to drop on a granted attack');
+}
+
 /** SD-42 E4.2: a copy's own die is the engine's `baseDice` (shown as is); one that is not plain dice shows as written; its properties ride under the row. */
 function verifiesACopysOwnDieAndPropertiesShowAsWritten() {
   const own = buildWeaponsTabSurface([longsword({ baseDice: { count: 2, dieSize: 4 }, damageOverride: '2d4', properties: ['Keen edge', 'Glows faintly'] })], CORPUS_DERIVED).rows[0];
@@ -186,6 +192,7 @@ function verifiesACopysOwnDieAndPropertiesShowAsWritten() {
 async function main() {
   verifiesACopysOwnDieAndPropertiesShowAsWritten();
   verifiesDropNamesTheRowsOwnCopyAndMovesItToNotCarried();
+  verifiesAGrantedAttackHasNothingToDrop();
   verifiesInHandThenCarriedThenUnarmedLast();
   verifiesAmmunitionBoxesOnlyUnderAmmunitionWeapons();
   verifiesAnEquippedLongswordProducesAPopulatedRow();

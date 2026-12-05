@@ -988,6 +988,24 @@ pub fn carried_weapon_combat_rows(
     rows
 }
 
+/// The attack rows of the attacks a class feature gives (`damage_total::granted_attack_selections`:
+/// an alchemist's Bomb), through the producers a weapon in hand reads, the granted attacks alone.
+/// Additive, as [`carried_weapon_combat_rows`] is.
+pub fn granted_attack_combat_rows(
+    base: &PilotBaseChassisComputation,
+    input: &CharacterInput,
+    corpus: &SourcePackageContent,
+) -> Vec<ComputationExplanation> {
+    let mut granted = input.clone();
+    granted.chosen.equipment_selections = crate::rules_core::damage_total::granted_attack_selections(input);
+    if granted.chosen.equipment_selections.is_empty() {
+        return Vec::new();
+    }
+    let mut rows = per_weapon_combat_rows(base, &granted);
+    rows.extend(corpus_weapon_attack_rows(base, &granted, corpus));
+    rows
+}
+
 /// v0.6 alpha swarm items 1+27 sub-task 4: real, corpus-resolved
 /// Climb/Intimidate/Swim selected-skill modifiers, replacing
 /// `pilot_compute::compute_selected_skill_modifiers`'s hardcoded Chain

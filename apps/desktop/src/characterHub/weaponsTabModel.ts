@@ -68,7 +68,8 @@ export interface WeaponRow {
   ammunition: { boxes: number; carried: string | null } | null;
   /**
    * The `set_equipment_active_state` request Drop sends: this row's own copy (its `+N`, the state
-   * the row shows it in) to Not Carried (`decisions.md §27`); `null` on the Unarmed row.
+   * the row shows it in) to Not Carried (`decisions.md §27`); `null` on the Unarmed row and on a
+   * class feature's attack (`granted`: an alchemist's Bomb), which no copy holds.
    */
   drop: { itemId: string; bonus: number; fromState: ActiveStateDto; activeState: 'Absent' } | null;
 }
@@ -174,7 +175,7 @@ export function buildWeaponsTabSurface(
     group: groupOf(weapon),
     mark: markOf(weapon),
     ammunition: ammunitionOf(weapon),
-    drop: weapon.unarmed
+    drop: weapon.unarmed || weapon.granted
       ? null
       : {
           itemId: weapon.weaponItemId,

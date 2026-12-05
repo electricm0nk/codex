@@ -1200,6 +1200,10 @@ pub struct WeaponDamageDto {
     pub in_hand: bool,
     /// The Unarmed strike row every character ends with (`decisions.md §22`).
     pub unarmed: bool,
+    /// An attack a class feature gives (an alchemist's Bomb), no copy behind it: nothing to drop.
+    /// Left out when `false`.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub granted: bool,
     /// The strike deals nonlethal damage (Unarmed without Improved Unarmed Strike).
     pub nonlethal: bool,
     /// The weapon fires ammunition (`decisions.md §23`).
@@ -1291,6 +1295,7 @@ pub(crate) fn map_weapon_damage_dto(
                 .collect(),
             in_hand: breakdown.in_hand,
             unarmed: breakdown.unarmed,
+            granted: breakdown.granted,
             nonlethal: breakdown.nonlethal,
             uses_ammunition: breakdown.uses_ammunition,
             ammunition_carried: breakdown.ammunition_carried,
@@ -3103,10 +3108,12 @@ fn load_saved_character_and_weapon_copies_at_root(root: &Path) -> Result<(LoadSa
     explanations.extend(feat_budget_rows(&sheet_input, &corpus_receipt.base, &custom));
     explanations.extend(ability_budget_rows(&sheet_input, &custom));
     budget_from_the_saved_intelligence(&mut explanations, &saved_input, &sheet_input);
-    // In hand, then carried, then the Unarmed row (`decisions.md §9, §22`); its attack rows beside.
+    // In hand, then carried, then a class feature's attacks (a Bomb), then the Unarmed row
+    // (`decisions.md §9, §22`); their attack rows beside.
     // A carried weapon's rows as if wielded in the main hand (`decisions.md §9`); a row in hand wins.
     for rows in [
         codex::rules_core::pilot_compute_corpus::carried_weapon_combat_rows(&corpus_receipt.base, &sheet_input, corpus_fixture_bundle()),
+        codex::rules_core::pilot_compute_corpus::granted_attack_combat_rows(&corpus_receipt.base, &sheet_input, corpus_fixture_bundle()),
         codex::rules_core::pilot_compute::unarmed_strike_combat_rows(&corpus_receipt.base, &sheet_input),
     ] {
         let rows: Vec<_> = rows.into_iter().filter(|row| !explanations.iter().any(|held| held.id == row.id)).collect();
@@ -23080,6 +23087,34 @@ mod tests {
         for id in ["combat.weapon_attack_bonus.unarmedstrike", "combat.weapon_damage_total.unarmedstrike", "combat.weapon_damage_total.dagger"] {
             assert!(ids.contains(&id), "{id} missing: {ids:?}");
         }
+    }
+
+    /// An alchemist 5 has a Bomb row before the Unarmed row, marked granted on the wire (no copy to
+    /// drop), with its attack row (base attack + Dexterity) and its damage total, `3d6` plus the
+    /// Intelligence the Bomb class feature names; a fighter has none.
+    #[test]
+    fn an_alchemist_has_a_bomb_row_with_its_attack_and_damage_total() {
+        let root = tempdir("weapons-bomb");
+        let mut envelope = level_up_test_envelope("race:human", 5);
+        envelope.character_input.chosen.class_levels[0].class_id = "class:alchemist".to_owned();
+        SavedCharacterStore::save(&envelope, &root).expect("seed save");
+        let loaded = load_saved_character_at_root(&root).expect("load");
+        std::fs::remove_dir_all(&root).ok();
+        let bomb = loaded.weapon_damage.iter().find(|w| w.weapon_record_key.as_deref() == Some("Bomb")).expect("a Bomb row");
+        assert!(bomb.granted && bomb.in_hand && !bomb.unarmed, "{bomb:?}");
+        assert!(loaded.weapon_damage.last().is_some_and(|w| w.unarmed), "Unarmed stays last");
+        assert_eq!(serde_json::to_value(bomb).unwrap().get("granted"), Some(&serde_json::json!(true)));
+        let row = |id: &str| loaded.explanations.iter().find(|row| row.id == id).unwrap_or_else(|| panic!("{id} missing"));
+        assert!(row("combat.weapon_damage_total.bomb").detail.starts_with("3d6"), "{}", row("combat.weapon_damage_total.bomb").detail);
+        assert!(row("combat.weapon_damage_total.bomb").detail.contains("Bomb: Intelligence"), "{}", row("combat.weapon_damage_total.bomb").detail);
+        let attack = row("combat.weapon_attack_bonus.bomb");
+        assert!(attack.detail.contains("base attack bonus (+3)"), "{}", attack.detail);
+
+        let root = sets_root("weapons-no-bomb", &[]);
+        let fighter = load_saved_character_at_root(&root).expect("load");
+        std::fs::remove_dir_all(&root).ok();
+        assert!(fighter.weapon_damage.iter().all(|w| !w.granted), "a fighter has no granted attack");
+        assert!(serde_json::to_value(&fighter.weapon_damage[0]).unwrap().get("granted").is_none(), "left out when false");
     }
 
     /// A weapon left Not Carried has no Weapons row (`decisions.md §9`).
