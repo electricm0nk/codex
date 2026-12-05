@@ -1869,6 +1869,49 @@ mod tests {
         }
     }
 
+    /// A psionic class's count of powers known is the engine's `<class>_manifesting.powers_known` row:
+    /// a Psion 1 (Intelligence 16) knows 3 powers; the add of a 4th 1st-level power of its list is
+    /// refused, the class-list switch does not lift it, and a `spells_known:psion:1` grant admits it.
+    #[test]
+    fn a_power_past_a_psions_known_count_is_refused_and_a_spells_known_grant_admits_it() {
+        use crate::character_custom::{load_character_custom_at_root, save_character_custom_at_root, CustomGrantDto};
+        use codex::rules_core::rules_catalog::class_spell_levels::class_spell_list_entries;
+        const AT: &str = "2026-12-05T00:00:00Z";
+        let class_id = "class:psion";
+        let root = tempdir("known-count-psion");
+        let mut envelope = seed_envelope("known-count-psion", 1);
+        let request = CreateCharacterRequest {
+            class_id: class_id.to_owned(),
+            ability_scores: AbilityScoresDto { strength: 16, dexterity: 16, constitution: 16, intelligence: 16, wisdom: 16, charisma: 16 },
+            ..request_for("known-count-psion", 1)
+        };
+        envelope.character_input = compose_character_input(&request);
+        SavedCharacterStore::save(&envelope, &root).expect("save");
+        let held = || SavedCharacterStore::load(&root).unwrap().character_input.chosen.spells_selected;
+        let powers: Vec<&str> = class_spell_list_entries(class_id).expect("the psion's power list").into_iter().filter(|(_, level)| *level == 1).map(|(power, _)| power).collect();
+        for power in &powers[..3] {
+            let response = add_spell_selection_at_root(&root, power, class_id, AcquisitionMode::Known, AT).unwrap();
+            assert!(matches!(response, CreateCharacterResponse::Saved { .. }), "{power}: within the count: {response:?}");
+        }
+        let fourth = powers[3];
+        let CreateCharacterResponse::Blocked { diagnostics } = add_spell_selection_at_root(&root, fourth, class_id, AcquisitionMode::Known, AT).unwrap() else { panic!("a 4th power is refused") };
+        assert!(diagnostics.iter().any(|d| d.message.contains("4 distinct powers known but only 3")), "{diagnostics:?}");
+        assert_eq!(held().len(), 3, "nothing saved");
+
+        let mut custom = load_character_custom_at_root(&root).unwrap();
+        custom.overrides.spells_outside_class_list = true;
+        save_character_custom_at_root(&root, &custom, AT).expect("the switch saves");
+        let response = add_spell_selection_at_root(&root, fourth, class_id, AcquisitionMode::Known, AT).unwrap();
+        assert!(matches!(response, CreateCharacterResponse::Blocked { .. }), "the class-list switch does not lift the count: {response:?}");
+
+        custom.grants.push(CustomGrantDto { id: "grant-0".to_owned(), label: "Boon".to_owned(), target: "spells_known:psion:1".to_owned(), value: 1, reason: String::new() });
+        save_character_custom_at_root(&root, &custom, AT).expect("the grant saves");
+        let response = add_spell_selection_at_root(&root, fourth, class_id, AcquisitionMode::Known, AT).unwrap();
+        assert!(matches!(response, CreateCharacterResponse::Saved { .. }), "the grant admits it: {response:?}");
+        assert!(held().iter().any(|s| s.spell_id == fourth && s.source_class_id == class_id), "held as the psion's own power");
+        std::fs::remove_dir_all(&root).ok();
+    }
+
     /// SD-36 F4a (acceptance F4.3): the seeds `compose_character_input` records for a class are
     /// exactly `class_seeds::canonical_seeds_for`'s, for every census class at every level of
     /// its own sweep -- the adapter keeps no seed table of its own. A non-Human race and no

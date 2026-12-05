@@ -54,7 +54,8 @@ fn hunter_arg_supplement_level(spell_key: &str) -> Option<u8> {
     (union_level <= acg::hunter_spell_list::HUNTER_SPELL_CEILING).then_some(union_level)
 }
 pub fn class_has_spell_list(class_id: &str) -> bool {
-    class_id == HUNTER_CLASS_ID
+    power_lists().contains_key(class_id)
+        || class_id == HUNTER_CLASS_ID
         || casts_from_the_sorcerer_and_cleric_lists(class_id)
         || STATIC_CLASS_SPELL_LISTS
             .iter()
@@ -81,6 +82,9 @@ pub fn class_spell_level(class_id: &str, spell_key: &str) -> Option<u8> {
     if class_id == HUNTER_CLASS_ID {
         return acg::hunter_spell_list::hunter_spell_level(spell_key)
             .or_else(|| hunter_arg_supplement_level(spell_key));
+    }
+    if let Some(powers) = power_lists().get(class_id) {
+        return powers.iter().find(|(key, _)| key == spell_key).map(|(_, level)| *level);
     }
     let (_, list, corpus_class_id) = STATIC_CLASS_SPELL_LISTS
         .iter()
@@ -135,6 +139,9 @@ pub fn class_spell_list_entries(class_id: &str) -> Option<Vec<(&'static str, u8)
         return Some(entries);
     }
 
+    if let Some(powers) = power_lists().get(class_id) {
+        return Some(powers.iter().map(|(key, level)| (key.as_str(), *level)).collect());
+    }
     STATIC_CLASS_SPELL_LISTS
         .iter()
         .find(|(id, _, _)| *id == class_id)
@@ -150,6 +157,36 @@ pub fn class_spell_list_entries(class_id: &str) -> Option<Vec<(&'static str, u8)
         })
 }
 const HUNTER_CLASS_ID: &str = "class:hunter";
+
+/// The psionic classes' power lists (Ultimate Psionics), by class id, each sorted by key: every
+/// converted `power` rule's `ClassSpellList` grants (the record's `CLASSES:` tag), keyed by the
+/// rule's label. Only a list named for a class the book itself converts (`ultimate_psionics:class:`)
+/// is a class's: the discipline lists (`egoist`, `kineticist`, ...) share their names with no
+/// class of the book, and Occult Adventures' Kineticist, Psychic, Mesmerist and Spiritualist are
+/// other classes. A class with a list of its own above is never read here; `classes_with_spell_lists`
+/// stays the spell casters' roster.
+fn power_lists() -> &'static std::collections::BTreeMap<String, Vec<(String, u8)>> {
+    use crate::rules_core::sheet_rule::{display_label, Granter};
+    static LISTS: std::sync::OnceLock<std::collections::BTreeMap<String, Vec<(String, u8)>>> = std::sync::OnceLock::new();
+    LISTS.get_or_init(|| {
+        let mut lists: std::collections::BTreeMap<String, Vec<(String, u8)>> = std::collections::BTreeMap::new();
+        let Ok(package) = crate::rules_core::sheet_rule_package::package() else { return lists };
+        for rule in package.rules_of_kind("power").filter(|rule| rule.id.starts_with("ultimate_psionics:") && !rule.id.contains('#')) {
+            for grant in &rule.granted_by {
+                let Granter::ClassSpellList { id, spell_level } = &grant.by else { continue };
+                if package.rule(&format!("ultimate_psionics:class:{id}")).is_some() {
+                    lists.entry(format!("class:{id}")).or_default().push((display_label(rule), *spell_level));
+                }
+            }
+        }
+        for list in lists.values_mut() {
+            list.sort();
+            list.dedup_by(|a, b| a.0 == b.0);
+        }
+        lists.retain(|class_id, _| !STATIC_CLASS_SPELL_LISTS.iter().any(|(id, _, _)| id == class_id));
+        lists
+    })
+}
 /// The Bestiary's Guardian Naga and Spirit Naga, and Sorcerer/Cleric (Arcane), cast as sorcerers
 /// "and can cast spells from the cleric list as well as those normally available to sorcerers":
 /// their list is the Sorcerer's and the Cleric's together.

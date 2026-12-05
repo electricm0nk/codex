@@ -55,6 +55,7 @@ mod multiclass_sheet_line_details;
 mod multiclass_totals_match_hand_worked_sheets;
 mod paladin_effective_caster_level;
 mod paladin_level_up_grants_every_new_explanation;
+mod psionic_powers_known_and_power_points;
 mod ranger_level_up_grants_every_new_explanation;
 mod rogue_level_up_grants_every_new_explanation;
 mod sorcerer_bloodline_pick_holds_its_powers;

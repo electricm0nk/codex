@@ -3213,6 +3213,43 @@ fn print_pf_blocks_spell_page_prints_per_day_boxes_number_known_codes_and_item_s
     assert_in_order(&text, &["Spells", "Spells from items", &rule.detail]);
 }
 
+/// A psionic class on the printed spell page: under the Psion's line, its power point total (the
+/// engine's `psion_manifesting.power_points` row) with one blank box per point, the powers it knows
+/// of the engine's count and its highest power level; its power by level with its component codes.
+/// A Psion 1 (Intelligence 16) who knows Control Sound's 1st-level neighbour.
+#[test]
+#[ignore = "slow"]
+fn print_pf_blocks_spell_page_prints_a_psions_power_points_with_a_box_per_point() {
+    use codex::rules_core::character_input::{AcquisitionMode, CharacterClassLevel, SpellSelection};
+    use codex::rules_core::rules_catalog::class_spell_levels::class_spell_list_entries;
+    use codex::saved_character::local_store::SavedCharacterStore;
+    let root = seeded("spell-page-psion", ALDRIC_ID);
+    let mut envelope = SavedCharacterStore::load(&root).expect("the seed's envelope loads");
+    let power = class_spell_list_entries("class:psion").expect("the psion's power list").into_iter().find(|(_, level)| *level == 1).expect("a 1st-level power").0;
+    envelope.character_input.chosen.class_levels = vec![CharacterClassLevel { class_id: "class:psion".to_owned(), level: 1 }];
+    envelope.character_input.chosen.selected_feats.clear();
+    envelope.character_input.chosen.ability_scores.intelligence = 16;
+    envelope.character_input.chosen.spells_selected = vec![SpellSelection { spell_id: power.to_owned(), source_class_id: "class:psion".to_owned(), acquisition_mode: AcquisitionMode::Known }];
+    SavedCharacterStore::save(&envelope, &root).expect("the psion saves");
+    let loaded = load_saved_character_at_root(&root).expect("the psion loads");
+    let row = |what: &str| loaded.explanations.iter().find(|row| row.id == format!("class_feature.untabled.psion.psion_manifesting.{what}")).unwrap_or_else(|| panic!("the engine's {what} row")).value;
+    let (points, known, highest) = (row("power_points"), row("powers_known"), row("max_power_level"));
+    let document = sheet_document_at_root(&root, &request(false, false, false)).expect("the document builds");
+    let spells = document.blocks.iter().find(|block| block.id == "spells").expect("the Spells block");
+    let line = spells.rows.iter().find(|row| row.kind == "powers").unwrap_or_else(|| panic!("a power points line: {:?}", spells.rows));
+    assert_eq!((line.label.as_str(), line.values.clone()), ("Power points per day", vec![points.to_string(), format!("1 of {known}"), highest.to_string()]));
+    let printed = spells.rows.iter().find(|row| row.kind == "spell" && row.label == power).unwrap_or_else(|| panic!("{power}'s line: {:?}", spells.rows));
+    assert_eq!(printed.values[0], "1", "{power} at power level 1");
+    let fact = look_fact(&document, "spells-look");
+    assert_eq!(fact["power-boxes"].as_u64(), Some(u64::try_from(points).expect("points")), "one blank box per power point: {fact}");
+    let pdf = render(&root, &request(false, false, false));
+    keep_pdf("spell-page-psion", &pdf);
+    let text = pdf_text(&pdf);
+    let at = text.find("Power points per day").unwrap_or_else(|| panic!("the power point line prints: {text}"));
+    println!("psion power line: {}", text[at..].chars().take(120).collect::<String>());
+    assert!(text.split_whitespace().collect::<String>().contains(&format!("Powerpointsperday{points}·Powersknown1of{known}")), "{text}");
+}
+
 /// E3.3 (`decisions.md §22` "2: A": the Spellbook prints spells only; R3: PCGen's 3x5 cards as the
 /// picture): one entry per held spell, its name, school, level for the class that holds it, casting
 /// time, range, duration, saving throw, spell resistance and its text, the entries two to a line.

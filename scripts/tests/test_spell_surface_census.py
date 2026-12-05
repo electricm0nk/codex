@@ -104,8 +104,21 @@ class Surfaces(unittest.TestCase):
     def test_every_surface_probe_reads_a_file_that_exists_and_every_gap_names_a_card(self):
         for row in C.surface_rows():
             with self.subTest(row=row[3]):
-                self.assertIn(row[1], {"tab", "per_day", "add_window_sheet", "add_window_create", "print_spells", "print_spellbook"})
+                self.assertIn(row[1], {"tab", "per_day", "add_window_sheet", "add_window_create", "print_spells", "print_spellbook", "backend"})
                 self.assertTrue(row[-2] == "-" or row[-1] != "-")
+
+
+class Psionics(unittest.TestCase):
+    def test_a_psionic_class_gap_names_the_levels_without_power_rows_and_closes_when_every_level_has_them(self):
+        from collections import Counter
+        full = {1: Counter(powers=3), 4: Counter(powers=3)}
+        self.assertEqual(C.psionic_gap(full, True), [])
+        lacking = {1: Counter(powers=0), 4: Counter(powers=3)}
+        self.assertEqual(C.psionic_gap(lacking, True), ["no power points, powers known and highest power level rows at level 1"])
+        self.assertEqual(C.psionic_gap(full, False), ["no spell surface reads a power row"])
+
+    def test_the_psionic_card_is_the_one_this_census_names(self):
+        self.assertEqual(C.CARD_PSIONICS, "E8.10")
 
 
 class ItemUses(unittest.TestCase):

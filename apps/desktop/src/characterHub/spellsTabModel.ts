@@ -275,6 +275,46 @@ function spellbookBounds(explanations: readonly ExplanationDto[], classId: strin
   return bounds;
 }
 
+/** A psionic class's manifesting rows: `class_feature.untabled.psion.psion_manifesting.power_points` (print's `power_id`). */
+const POWER_ID = /^class_feature\.untabled\.([a-z_]+)\.([a-z_]+)_manifesting\.(power_points|powers_known|max_power_level)$/;
+
+/** A class that manifests powers: its engine rows for power points per day, powers known and its highest power level. */
+export interface PsionicClass {
+  classId: string;
+  powerPoints: number | null;
+  powersKnown: number | null;
+  highestLevel: number | null;
+}
+
+/** The psionic classes the engine emits manifesting rows for, in engine order. */
+export function psionicClasses(explanations: readonly ExplanationDto[]): PsionicClass[] {
+  const found = new Map<string, PsionicClass>();
+  for (const row of explanations) {
+    const match = POWER_ID.exec(row.id);
+    if (match === null || match[1] !== match[2]) continue;
+    const classId = `class:${match[1]}`;
+    const entry = found.get(classId) ?? { classId, powerPoints: null, powersKnown: null, highestLevel: null };
+    if (match[3] === 'power_points') entry.powerPoints = row.value;
+    else if (match[3] === 'powers_known') entry.powersKnown = row.value;
+    else entry.highestLevel = row.value;
+    found.set(classId, entry);
+  }
+  return [...found.values()];
+}
+
+/**
+ * The Powers lines, one per psionic class: `"Psion: 3 power points per day · known 1 of 3 powers ·
+ * highest power level 1"`. The per-day number is the power point total, not slots; N counts the
+ * class's distinct known powers, M is the engine's powers-known row. Every number is an engine row.
+ */
+export function powerLines(resolved: ResolvedSpellEntry[], explanations: readonly ExplanationDto[]): string[] {
+  const value = (n: number | null) => (n === null ? '—' : String(n));
+  return psionicClasses(explanations).map((psionic) => {
+    const known = new Set(resolved.filter((row) => row.sourceClassId === psionic.classId && row.acquisitionMode === 'Known').map((row) => row.raw.toLowerCase())).size;
+    return `${describeSourceClass(psionic.classId)}: ${value(psionic.powerPoints)} power points per day · known ${known} of ${value(psionic.powersKnown)} powers · highest power level ${value(psionic.highestLevel)}`;
+  });
+}
+
 /** The Items section: each `item_spell.*` engine row's detail (the item, the spell, its uses), verbatim, in engine order. */
 export function itemSpellLines(explanations: readonly ExplanationDto[]): string[] {
   return explanations.filter((row) => row.id.startsWith('item_spell.')).map((row) => row.detail);
@@ -324,6 +364,10 @@ function spellbookRoom(bounds: Map<number, number>, added: number[], level: numb
  * may put in (`copied`: the level history's copied spells, `copiedSpellKeys`; `null` while it has
  * not loaded, when no way in or room is claimed), each known spell's way in, and a spell of a level
  * it has no spells per day at yet is marked "not castable yet".
+ *
+ * A psionic class (`psionicClasses`) adds a section for each power level from 1 to its highest
+ * (the engine's `max_power_level` row); a level only its powers reach is headed "Power level N".
+ * Its power points and powers known are the Powers lines (`powerLines`), not a per-level line.
  */
 export function spellLevelSections(
   resolved: ResolvedSpellEntry[],
@@ -346,6 +390,16 @@ export function spellLevelSections(
   for (const row of rows) {
     if (row.classLevel !== null) levels.add(row.classLevel);
   }
+  // A psionic class's power levels, 1 to its highest, each get a section; a level only powers reach is headed "Power level N".
+  const psionic = psionicClasses(explanations);
+  const psionicIds = new Set(psionic.map((entry) => entry.classId));
+  const powerLevels = new Set(psionic.flatMap((entry) => Array.from({ length: Math.max(entry.highestLevel ?? 0, 0) }, (_, index) => index + 1)));
+  for (const level of powerLevels) levels.add(level);
+  const powersOnly = (level: number) =>
+    !quotas.some((quota) => quota.spellLevel === level) &&
+    !perDay.some((row) => row.spellLevel === level) &&
+    rows.filter((row) => row.classLevel === level).every((row) => psionicIds.has(row.sourceClassId)) &&
+    (powerLevels.has(level) || rows.some((row) => row.classLevel === level));
   const added = (classId: string): number[] => {
     const seen = new Set<string>();
     return rows
@@ -356,7 +410,7 @@ export function spellLevelSections(
     .sort((a, b) => a - b)
     .map((level) => ({
       level,
-      heading: `Level ${level}`,
+      heading: psionicIds.size > 0 && powersOnly(level) ? `Power level ${level}` : `Level ${level}`,
       perDay: perDay
         .filter((row) => row.spellLevel === level)
         .map((row) => `${describeSourceClass(`class:${row.classToken}`)}: ${row.count} per day${row.basis === 'base' ? ' (class table only)' : ''}`),

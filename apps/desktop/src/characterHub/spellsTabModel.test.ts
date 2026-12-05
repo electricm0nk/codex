@@ -6,6 +6,7 @@ import {
   describeSpellSchoolAndLevel,
   itemSpellLines,
   resolveSelectedSpellEntries,
+  powerLines,
   spellLevelSections,
   spellSourceClassIds,
   spellbookClass,
@@ -589,7 +590,35 @@ function verifiesTheItemsSectionReadsEachItemSpellEngineRowVerbatim(): void {
   assertEqual(itemSpellLines(explanations.slice(1, 2)).length, 0, 'no item spell row: no line');
 }
 
+/**
+ * A psionic class (Ultimate Psionics) on the Spells tab: its Powers line reads the engine's power
+ * point total (not slots), "known N of M" against the engine's powers-known row, and its highest
+ * power level; its power levels get sections headed "Power level N", each power under its level on
+ * the class's power list.
+ */
+function verifiesAPsionReadsItsPowerPointsKnownNOfMAndPowerLevelSections() {
+  const levels: ClassSpellLevelsDto[] = [
+    { classId: 'class:psion', known: true, spellcasting: 'listIngested', spellType: 'Psionic', entries: [{ key: 'Control Sound', level: 2 }, { key: 'Astral Traveler', level: 1 }] },
+  ];
+  const catalog: SpellCatalogEntryDto[] = [
+    { key: 'Astral Traveler', book: 'UP', school: 'Psychoportation', level: 1, description: 'Travel the Astral Plane.', duration: null, range: null },
+  ];
+  const rows = resolveSelectedSpellEntries([selection('Astral Traveler', 'Known', 'class:psion')], catalog, levels);
+  const explanations = [
+    engineRow('class_feature.untabled.psion.psion_manifesting.power_points', 3),
+    engineRow('class_feature.untabled.psion.psion_manifesting.powers_known', 3),
+    engineRow('class_feature.untabled.psion.psion_manifesting.max_power_level', 2),
+  ];
+  assertEqual(powerLines(rows, explanations).join('|'), 'Psion: 3 power points per day · known 1 of 3 powers · highest power level 2', 'the power point total, known N of M and the highest level are the engine rows');
+  const sections = spellLevelSections(rows, explanations);
+  assertEqual(sections.map((section) => section.heading).join('|'), 'Power level 1|Power level 2', 'one section per power level the class manifests, an empty one included');
+  assertEqual(sections[0].rows.map((row) => row.name).join('|'), 'Astral Traveler', 'a power sits under its level on the class list');
+  assertEqual(sections[0].perDay.length, 0, 'a power level has no per-day slots line');
+  assertEqual(powerLines(rows, []).length, 0, 'a character with no psionic class has no Powers line');
+}
+
 async function main() {
+  verifiesAPsionReadsItsPowerPointsKnownNOfMAndPowerLevelSections();
   verifiesAWizardTabHoldsPerDayNumbersBookRoomAndMarksACopiedSpellItCannotCastYet();
   verifiesAMagusTabHoldsPerDayNumbersAndMarksACopiedSpellItCannotCastYet();
   verifiesACasterWithoutASpellbookShowsNoWayInOrMark();

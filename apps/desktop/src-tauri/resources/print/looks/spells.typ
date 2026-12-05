@@ -4,6 +4,8 @@
 // spell per day, or a write-in line where the engine states no count; then the class's spell names
 // (rows of kind `spell`: name, level, component codes) by level in two columns. Last, "Spells from
 // items" (rows of kind `item`: the item spell's rule, its uses per day): one tick box per daily use.
+// A psionic class's row of kind `powers` (its power points per day, powers known "N of M", highest
+// power level) prints under its class line with one blank box per power point.
 // It formats strings it is given; the boxes are drawn as many as the per-day string says; it
 // computes nothing (NR-2).
 
@@ -48,6 +50,12 @@
     if class.values.at(0, default: "") != "" { text(size: 9pt)[Caster level *#class.values.at(0)*] },
   ))
   for n in class.notes { block(above: 0.2em, below: 0.3em, text(size: 8pt, fill: luma(40), n)) }
+  for r in rows.filter(r => kind(r) == "powers") {
+    block(above: 0.2em, below: 0.4em, stack(spacing: 0.3em,
+      text(size: 9pt)[#r.label *#r.values.at(0)* · Powers known *#r.values.at(1)* · Highest power level *#r.values.at(2)*],
+      range(box-count(r, at: 0)).map(_ => used-box).join(h(2pt)),
+    ))
+  }
   if levels.len() > 0 {
     table(
       columns: (0pt, 1.6cm, 1.3cm, 1.5cm, 2.6cm, 1fr),
@@ -87,6 +95,7 @@
   let boxes = b.rows.filter(r => kind(r) == "level").map(box-count).sum(default: 0)
   let items = b.rows.filter(r => kind(r) == "item")
   let item-boxes = items.map(r => box-count(r, at: 0)).sum(default: 0)
+  let power-boxes = b.rows.filter(r => kind(r) == "powers").map(r => box-count(r, at: 0)).sum(default: 0)
   block(breakable: true, width: 100%, above: 1em, below: 0.6em)[
     #heading-of(b)
     #for r in b.rows.filter(r => kind(r) == "") { block(below: 0.4em, text(size: 9pt, (r.label, ..r.values).filter(t => t != "").join(" "))) }
@@ -104,6 +113,6 @@
         ..items.map(r => (text(size: 9pt, r.label), if box-count(r, at: 0) == 0 { [] } else { range(box-count(r, at: 0)).map(_ => used-box).join(h(2pt)) })).flatten(),
       )
     }
-    #metadata((boxes: boxes, columns: columns, item-boxes: item-boxes)) <spells-look>
+    #metadata((boxes: boxes, columns: columns, item-boxes: item-boxes, power-boxes: power-boxes)) <spells-look>
   ]
 }

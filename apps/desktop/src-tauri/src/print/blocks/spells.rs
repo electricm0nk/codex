@@ -85,11 +85,22 @@ fn known_id(id: &str) -> Option<(&str, u8)> {
     Some((before.rsplit('.').next()?, level.parse().ok()?))
 }
 
+/// The class token and the row of a psionic class's manifesting row id (the Spells tab's `POWER_ID`,
+/// `spellsTabModel.ts`): `class_feature.untabled.psion.psion_manifesting.power_points` is
+/// `("psion", "power_points")`.
+fn power_id(id: &str) -> Option<(&str, &str)> {
+    let rest = id.strip_prefix("class_feature.untabled.")?;
+    let (token, rest) = rest.split_once('.')?;
+    let what = rest.strip_prefix(token)?.strip_prefix("_manifesting.")?;
+    matches!(what, "power_points" | "powers_known" | "max_power_level").then_some((token, what))
+}
+
 /// A spell's component codes verbatim (`V, S, M`), as the Spells tab shows them (the spell catalog's,
-/// from the converted rule's `Components` line); empty when the record states none.
+/// from the converted rule's `Components` line; a power's from its own rule's); empty when the record states none.
 fn components(spell: &str) -> String {
     let row = codex::rules_core::spell_resolver::spell_catalog_rows().iter().find(|row| row.key.eq_ignore_ascii_case(spell));
-    row.and_then(|row| crate::spell_catalog::components_for(row.book, row.key)).unwrap_or_default()
+    let power = || crate::spell_catalog::power_entries().iter().find(|row| row.key.eq_ignore_ascii_case(spell)).and_then(|row| row.components.clone());
+    row.map_or_else(power, |row| crate::spell_catalog::components_for(row.book, row.key)).unwrap_or_default()
 }
 
 /// One casting class's lines: its caster level, its per-day, spells-known and save-DC rows by spell
@@ -101,6 +112,8 @@ struct Caster<'a> {
     per_day: BTreeMap<u8, &'a ExplanationDto>,
     known: BTreeMap<u8, &'a ExplanationDto>,
     dc: BTreeMap<u8, &'a ExplanationDto>,
+    /// A psionic class's `power_points`, `powers_known` and `max_power_level` rows.
+    powers: BTreeMap<&'static str, &'a ExplanationDto>,
     spells: Vec<(String, Option<u8>, Vec<&'static str>)>,
     lowest: bool,
 }
@@ -110,7 +123,9 @@ struct Caster<'a> {
 /// it knows / has prepared at that level (`N of M / P` where the engine caps the number known at M),
 /// and the `spells` look's tick boxes, one per spell per day; then the spell names by level, each
 /// with its component codes; then "Spells from items": each `item_spell.*` row's rule, verbatim, with
-/// one tick box per daily use. The page prints the rule; it does not track use.
+/// one tick box per daily use. A psionic class prints, under its line, its power point total with a
+/// blank box per point, the powers it knows of the engine's count and its highest power level; its
+/// powers print by power level as spells do. The page prints the rule; it does not track use.
 pub fn spells(sources: &SheetSources) -> SheetBlock {
     let mut casters: Vec<Caster> = Vec::new();
     let caster = |casters: &mut Vec<Caster>, token: &str| -> usize {
@@ -153,6 +168,14 @@ pub fn spells(sources: &SheetSources) -> SheetBlock {
         } else if let Some((token, level)) = known_id(&row.id) {
             let index = caster(&mut casters, token);
             casters[index].known.insert(level, row);
+        } else if let Some((token, what)) = power_id(&row.id) {
+            let index = caster(&mut casters, token);
+            let what = match what {
+                "power_points" => "power_points",
+                "powers_known" => "powers_known",
+                _ => "max_power_level",
+            };
+            casters[index].powers.insert(what, row);
         }
     }
     // The caster level and the save DCs, for the classes that hold slots or spells.
@@ -178,6 +201,16 @@ pub fn spells(sources: &SheetSources) -> SheetBlock {
             class = class.with_notes(["Levels marked by a spell's lowest level across classes: no spell list for this class.".to_owned()]);
         }
         rows.push(class.of_kind("class"));
+        // A psionic class: its power point total with that many blank boxes to tick off, the powers
+        // it knows of the engine's count (with the Custom tab's grants) and its highest power level.
+        if let Some(points) = caster.powers.get("power_points") {
+            let held = caster.spells.iter().filter(|(_, _, modes)| modes.contains(&"Known")).count();
+            let known = caster.powers.get("powers_known").map_or_else(|| NO_VALUE.to_owned(), |row| row.value.to_string());
+            let grants: Vec<_> = (0..=9).flat_map(|level| sources.grant_steps(&format!("spells_known:{}:{level}", caster.token))).collect();
+            let highest = caster.powers.get("max_power_level").map_or_else(|| NO_VALUE.to_owned(), |row| row.value.to_string());
+            let derived = caster.powers.values().map(|row| derivation(row)).chain(grants).collect();
+            rows.push(SheetRow::new("Power points per day", [points.value.to_string(), format!("{held} of {known}"), highest]).of_kind("powers").derived(derived));
+        }
         let known_levels = caster.known.iter().filter(|(_, row)| row.value > 0).map(|(level, _)| *level);
         let levels: std::collections::BTreeSet<u8> = caster.per_day.keys().copied().chain(known_levels).chain(caster.spells.iter().filter_map(|(_, level, _)| *level)).collect();
         for level in levels {
@@ -240,8 +273,9 @@ pub fn spellbook(sources: &SheetSources) -> SheetBlock {
     let catalog = codex::rules_core::spell_resolver::spell_catalog_rows();
     let mut rows = Vec::new();
     for (spell, _, classes) in held_spells(sources) {
-        let line = sources.loaded.sheet_lines.iter().find(|line| line.kind == "spell" && line.label.eq_ignore_ascii_case(&spell));
+        let line = sources.loaded.sheet_lines.iter().find(|line| matches!(line.kind.as_str(), "spell" | "power") && line.label.eq_ignore_ascii_case(&spell));
         let record = catalog.iter().find(|row| row.key.eq_ignore_ascii_case(&spell));
+        let power = crate::spell_catalog::power_entries().iter().find(|row| row.key.eq_ignore_ascii_case(&spell));
         let mut fields: Vec<String> = vec![String::new(); CARD_FIELDS.len()];
         let (mut subschool, mut descriptor) = (None, None);
         let mut text: Vec<String> = Vec::new();
@@ -262,7 +296,7 @@ pub fn spellbook(sources: &SheetSources) -> SheetBlock {
             }
         }
         if fields[0].is_empty() {
-            fields[0] = record.and_then(|row| row.school.clone()).unwrap_or_default();
+            fields[0] = record.and_then(|row| row.school.clone()).or_else(|| power.and_then(|row| row.school.clone())).unwrap_or_default();
         }
         // `Evocation (Teleportation) [Fire]`, the way the books print a school.
         if let Some(subschool) = subschool {
@@ -282,7 +316,8 @@ pub fn spellbook(sources: &SheetSources) -> SheetBlock {
             }
         }
         if text.iter().all(|words| words.trim().is_empty()) {
-            text = vec![record.and_then(|row| row.description).unwrap_or("The rules data hold no text for this spell.").to_owned()];
+            let words = record.and_then(|row| row.description).map(str::to_owned).or_else(|| power.and_then(|row| row.description.clone()));
+            text = vec![words.unwrap_or_else(|| "The rules data hold no text for this spell.".to_owned())];
         }
         rows.push(SheetRow::new(spell, fields).of_kind("spell").with_notes(text));
     }

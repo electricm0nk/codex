@@ -83,6 +83,7 @@ import {
 import { describeFeatTarget, mergeChosenFeatTarget, resolveSelectedFeatEntries } from './featsTabModel';
 import {
   itemSpellLines,
+  powerLines,
   buildSpellPickerOffering,
   castableSpellLevels,
   copiedSpellKeys,
@@ -1217,6 +1218,18 @@ function SpellsTab(props: {
             <p style={{ color: 'var(--color-text-muted)', fontSize: '0.72rem', margin: 0, textAlign: 'center' }}>{addSpell.note}</p>
           ) : null}
         </div>
+      )}
+      {powerLines(rows, props.explanations).length === 0 ? null : (
+        <section aria-label="Powers" style={{ marginBottom: '1rem' }}>
+          <h4 style={{ borderBottom: '1px solid var(--color-border)', margin: '0 0 0.25rem', paddingBottom: '0.2rem' }}>
+            <span style={{ fontSize: '0.85rem', fontWeight: 800 }}>Powers</span>
+          </h4>
+          {powerLines(rows, props.explanations).map((line) => (
+            <div key={line} style={{ fontSize: '0.78rem', padding: '0.2rem 0' }}>
+              {line}
+            </div>
+          ))}
+        </section>
       )}
       {sections.length === 0 ? (
         <p style={{ color: 'var(--color-text-faint)', margin: 0, textAlign: 'center' }}>No spells selected yet.</p>

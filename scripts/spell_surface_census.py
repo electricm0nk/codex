@@ -36,7 +36,7 @@ ORACLE = "$PCGEN_CORPUS_ROOT/"
 # Cards that close a class gap, found by this census (the surface rows name the ruling's own cards).
 CARD_ROWS_MISSED = "E8.7"  # a caster with some casting rows: rows missing at a level or in a shape no surface reads
 CARD_NO_ROWS = "E8.8"  # a caster the engine emits no casting row for at any sampled level
-CARD_PSIONICS = "E8.9"  # psionic powers on the spell surfaces
+CARD_PSIONICS = "E8.10"  # psionic powers on the spell surfaces (was E8.9)
 
 # Alchemist and Investigator brew extracts; their PCGen class carries SPELLBOOK:YES like a wizard's, so no token
 # tells them apart. Their book number is the "one new formula" line `per_level_lines` finds for each.
@@ -59,6 +59,9 @@ CATALOG_DTO = "apps/desktop/src/boundary/loadSpellCatalog.ts"
 MODE_DTO = "apps/desktop/src/boundary/addSpellSelection.ts"
 PRINT = "apps/desktop/src-tauri/src/print/blocks/spells.rs"
 PRINT_LOOK = "apps/desktop/src-tauri/resources/print/looks/spells.typ"
+POWER_LISTS = "src/rules_core/rules_catalog/class_spell_levels.rs"
+KNOWN_RULES = "src/rules_core/pilot_compute/class_casting_tables.rs"
+CATALOG = "apps/desktop/src-tauri/src/spell_catalog.rs"
 SURFACES = [
     ("add to spellbook: capped per level", "tab", TAB, "present", r"Add to spellbook", "one Add Spell button; no count, no cap", "E8.4"),
     ("add to spellbook: capped per level", "add_window_sheet", TAB_MODEL, "present", r"left at this level", "the sheet picker offers every level of the class list, no count", "E8.4"),
@@ -90,6 +93,12 @@ SURFACES = [
     ("each spell shows its component codes", "print_spellbook", PRINT, "present", r"\"Components\"", "the card's Components field, filled only from the converted rule's Components line", "-"),
     ("item spells: an Items section on the Spells tab", "tab", TAB, "present", r"[Ii]temSpell|item_spell", "the Spells tab receives no equipment", "E8.5"),
     ("item spells: printed with a tick box per daily use", "print_spells", PRINT, "present", r"Spells from items", "reads held spells and per-day rows only", "E8.6"),
+    ("psionic powers: power points per day and known N of M", "tab", TAB_MODEL, "present", r"power points per day · known", "no spell surface reads a power row", CARD_PSIONICS),
+    ("psionic powers: one section per power level", "tab", TAB_MODEL, "present", r"`Power level \$\{level\}`", "no power level section", CARD_PSIONICS),
+    ("psionic powers: the add window offers the class's powers", "add_window_sheet", POWER_LISTS, "present", r"fn power_lists", "no psionic class has a power list", CARD_PSIONICS),
+    ("psionic powers: the add window offers the class's powers", "add_window_sheet", CATALOG, "present", r"fn power_entries", "the spell catalog serves no power", CARD_PSIONICS),
+    ("psionic powers: powers known are capped", "backend", KNOWN_RULES, "present", r"fn diagnose_psionic_powers_known", "no power count is policed", CARD_PSIONICS),
+    ("psionic powers: the power point total with a blank track", "print_spells", PRINT, "present", r"Power points per day", "no power point line", CARD_PSIONICS),
 ]
 
 # The id shapes the surfaces read, copied from them: PER_DAY_ID (spellsPerDayModel.ts, and print's per_day_id),
@@ -100,7 +109,7 @@ ENGINE_FAMILIES = {
     "per_day_unread": re.compile(r"\.(?:spells|extracts)_per_day\.(?:spell|extract)_level_\d+$"),
     "known": re.compile(r"^class_(?:spell|chassis)\.(?:.+\.)?(?!spontaneous\.)([a-z_]+)\.(?:spontaneous\.)?spells_known\.spell_level_(\d+)$"),
     "book": re.compile(r"^class_spell\.(?:.+\.)?([a-z_]+)\.(?:spellbook|formula_book)_size\.(?:spell|extract)_level_(\d+)(_and_higher)?$"),
-    "powers": re.compile(r"\.(?:powers_known|power_points)\b"),
+    "powers": re.compile(r"_manifesting\.(?:powers_known|power_points|max_power_level)$"),
 }
 DUMPED = re.compile(r"spell|known|power|extract|formula")
 
@@ -282,7 +291,7 @@ def class_rows(root, engine):
                                             if not seen[name] and not (name == "per_day" and level in slotless))
             missing = []
             if kind == "other: psionics":
-                missing.append("no spell surface reads a power row")
+                missing = psionic_gap(families, all(row[-1] == "-" for row in surface_rows() if row[3].startswith("psionic")))
             else:
                 if lacking("per_day"):
                     unread = sum(seen["per_day_unread"] for seen in families.values())
@@ -296,6 +305,16 @@ def class_rows(root, engine):
             card = "-" if not missing else CARD_PSIONICS if kind == "other: psionics" else CARD_NO_ROWS if none else CARD_ROWS_MISSED
         rows.append(["class", class_id, book, kind, evidence, book_number, engine_text, gap, card])
     return rows
+
+
+def psionic_gap(families, surfaces_read):
+    """A psionic class's gap: no spell surface reads a power row (`surfaces_read`: every psionic surface probe
+    found its evidence), else the sampled levels where the engine emits no power points, powers known and highest
+    power level rows."""
+    if not surfaces_read:
+        return ["no spell surface reads a power row"]
+    lacking = ",".join(str(level) for level, seen in sorted(families.items()) if seen["powers"] < 3)
+    return [f"no power points, powers known and highest power level rows at level {lacking}"] if lacking else []
 
 
 def surface_rows():

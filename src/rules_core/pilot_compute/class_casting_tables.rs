@@ -194,6 +194,38 @@ pub(super) fn diagnose_tabled_caster_known_counts(input: &CharacterInput, diagno
     }
 }
 
+/// The count of powers a psionic class may know (Ultimate Psionics): its `<class>_manifesting.powers_known`
+/// engine row, one number for every power level, plus the Custom tab's `spells_known:<class>:<level>`
+/// grants at any level. A character recording more distinct powers as known under the class than
+/// that is refused. A power above the class's highest power level is not policed here.
+pub(super) fn diagnose_psionic_powers_known(input: &CharacterInput, explanations: &[ComputationExplanation], diagnostics: &mut Vec<ComputationDiagnostic>) {
+    for class_level in &input.chosen.class_levels {
+        let class_id = class_level.class_id.as_str();
+        let Some(slug) = class_id.strip_prefix("class:") else { continue };
+        let row_id = format!("class_feature.untabled.{slug}.{slug}_manifesting.powers_known");
+        let Some(row) = explanations.iter().find(|row| row.id == row_id) else { continue };
+        let cap = row.value + (0..=9).map(|level| granted_spells_known(input, class_id, level)).sum::<i16>();
+        let mut known: Vec<String> = input
+            .chosen
+            .spells_selected
+            .iter()
+            .filter(|s| s.source_class_id == class_id && s.acquisition_mode == AcquisitionMode::Known)
+            .map(|s| s.spell_id.to_ascii_lowercase())
+            .collect();
+        known.sort();
+        known.dedup();
+        let count = i16::try_from(known.len()).unwrap_or(i16::MAX);
+        if count > cap {
+            let name = slug.split('_').map(|word| word[..1].to_ascii_uppercase() + &word[1..]).collect::<Vec<_>>().join(" ");
+            diagnostics.push(ComputationDiagnostic {
+                id: format!("class_power.{slug}.powers_known.unsupported"),
+                message: format!("{name} level {} over-known: {count} distinct powers known but only {cap} powers known for the class", class_level.level),
+                claim_blocking: true,
+            });
+        }
+    }
+}
+
 fn implement_schools(level: u8) -> i16 {
     2 + (i16::from(level) + 2) / 4
 }

@@ -319,6 +319,7 @@ fn corpus_book_dir(short_code: &str) -> &'static str {
         "MC" => "monster_codex",
         "MYTHIC" => "mythic_adventures",
         "UE" => "ultimate_equipment",
+        "UP" => "ultimate_psionics",
         other => panic!(
             "spell_resolver::spell_catalog_rows() carries an unmapped book code {other:?} -- \
              add it to corpus_book_dir so the catalog does not silently serve no prose"
@@ -811,8 +812,56 @@ pub fn build_spell_catalog() -> SpellCatalogResponse {
             domains: domains_dto(row.domains),
             components: components_for(row.book, row.key),
         })
+        .chain(power_entries().iter().cloned())
         .collect();
     SpellCatalogResponse { entries }
+}
+
+/// Ultimate Psionics' wire book code: its powers, which the Spells tab, the add-spell window and the
+/// printed spell page show beside spells (`decisions.md §12` D-21, overruled by the operator).
+pub const BOOK_UP: &str = "UP";
+
+/// Ultimate Psionics' powers as catalog rows (book `UP`), read off the converted `power` rules:
+/// the rule's label, its discipline (its `School` line), its lowest level on any power list (`None`
+/// for a power no list names), its prose and its `Components` line. A power whose name a spell
+/// already serves is left out, as the spell chain's own "first key wins" leaves a later book's
+/// duplicate out. Kept out of `spell_resolver::spell_catalog_rows`, the spell books' registry the
+/// work inventory shares.
+pub(crate) fn power_entries() -> &'static [SpellCatalogEntryDto] {
+    use codex::rules_core::sheet_rule::{display_label, Granter};
+    static POWERS: OnceLock<Vec<SpellCatalogEntryDto>> = OnceLock::new();
+    POWERS.get_or_init(|| {
+        let Some(package) = converted_prose::package() else { return Vec::new() };
+        let spells: std::collections::BTreeSet<String> = spell_resolver::spell_catalog_rows().iter().map(|row| row.key.to_ascii_lowercase()).collect();
+        let stat_line = |rule: &codex::rules_core::sheet_rule::SheetRule, label: &str| {
+            rule.prose.iter().find_map(|segment| {
+                let ProseFamily::StatBlock(name) = &segment.family else { return None };
+                (name == label).then(|| segment.pieces.iter().filter_map(|piece| if let ProsePiece::Text(text) = piece { Some(text.as_str()) } else { None }).collect::<String>().trim().to_owned()).filter(|text| !text.is_empty())
+            })
+        };
+        package
+            .rules_of_kind("power")
+            .filter(|rule| rule.id.starts_with("ultimate_psionics:") && !rule.id.contains('#'))
+            .filter_map(|rule| {
+                let key = display_label(rule);
+                if spells.contains(&key.to_ascii_lowercase()) {
+                    return None;
+                }
+                let level = rule.granted_by.iter().filter_map(|grant| if let Granter::ClassSpellList { spell_level, .. } = &grant.by { Some(*spell_level) } else { None }).min();
+                Some(SpellCatalogEntryDto {
+                    description: converted_prose::description_for("ultimate_psionics", "power", &key),
+                    school: stat_line(rule, "School"),
+                    level,
+                    duration: None,
+                    range: None,
+                    domains: Vec::new(),
+                    components: components_line(rule),
+                    book: BOOK_UP.to_owned(),
+                    key,
+                })
+            })
+            .collect()
+    })
 }
 
 #[tauri::command]
@@ -905,6 +954,19 @@ mod tests {
         assert_eq!(components_of("Absorb Rune I").as_deref(), Some("V,S,M"));
     }
 
+    /// Ultimate Psionics' powers are served beside the spells (book `UP`): each with its discipline as
+    /// its school, its lowest level on a power list and its component codes (`up_powers.lst`: Control
+    /// Sound is `SCHOOL:Psychokinesis`, `CLASSES:Cryptic,Psion,Wilder=2`, `COMPS:Au`).
+    #[test]
+    fn the_catalog_serves_the_psionic_powers_with_their_discipline_and_level() {
+        let entries = build_spell_catalog().entries;
+        let sound = entries.iter().find(|entry| entry.key == "Control Sound").expect("the catalog serves Control Sound");
+        assert_eq!((sound.book.as_str(), sound.school.as_deref(), sound.level, sound.components.as_deref()), ("UP", Some("Psychokinesis"), Some(2), Some("Au")));
+        assert!(sound.description.is_some(), "its text");
+        let powers = entries.iter().filter(|entry| entry.book == "UP").count();
+        assert!(powers > 400, "the book's powers are served: {powers}");
+    }
+
     /// Every served row whose converted rule (own record, the description join, a neutral-name key's
     /// source row, or a `.COPY` variant's base) states a `Components` line serves it. The 36 that do
     /// not are rows whose PCGen line holds no `COMPS:` at all (or that have no PCGen line), named
@@ -913,7 +975,9 @@ mod tests {
     fn every_row_whose_rule_states_components_serves_them() {
         let entries = build_spell_catalog().entries;
         let without = entries.iter().filter(|entry| entry.components.is_none()).count();
-        assert_eq!((entries.len(), without), (2481, 36));
+        // Plus Ultimate Psionics' 403 served powers (`power_entries`), 13 of them with no `Components`
+        // line in their converted rule.
+        assert_eq!((entries.len(), without), (2481 + 403, 36 + 13));
     }
 
     #[test]
@@ -1081,7 +1145,8 @@ mod tests {
         let mut seen = std::collections::HashSet::new();
         let expected: Vec<SpellCatalogEntryDto> =
             expected.into_iter().filter(|e| seen.insert(e.key.clone())).collect();
-        let actual = build_spell_catalog().entries;
+        // The powers (`power_entries`) come after the registry's rows and are not the registry's.
+        let actual: Vec<SpellCatalogEntryDto> = build_spell_catalog().entries.into_iter().filter(|entry| entry.book != BOOK_UP).collect();
         assert_eq!(actual.len(), expected.len());
         for (a, e) in actual.iter().zip(expected.iter()) {
             assert_eq!(a.key, e.key);
@@ -1135,7 +1200,10 @@ mod tests {
         // + 25 ISI (26 - 1 collision with AG) + 29 ISR (33 - 4 within-book
         // dupes) + 14 ISWG (22 - 8 collisions with UW/UM/AG/B4) + 24 MC +
         // 10 MYTHIC + 1 UE + 3 UMWP (no collisions for these four).
-        assert_eq!(response.entries.len(), 2481);
+        // Then Ultimate Psionics' powers: 421 converted `power` records, less the 18 whose name a
+        // spell already serves, 2481 -> 2884.
+        assert_eq!(response.entries.len(), 2481 + 403);
+        assert_eq!(book_entries(BOOK_UP).len(), 403);
         assert_eq!(book_entries(BOOK_CRB).len(), 664);
         assert_eq!(book_entries(BOOK_APG).len(), 297);
         assert_eq!(book_entries(BOOK_ACG).len(), 144);
@@ -1195,7 +1263,7 @@ mod tests {
                     BOOK_CRB, BOOK_APG, BOOK_ACG, BOOK_ARG, BOOK_UI, BOOK_UM, BOOK_OA, BOOK_UC,
                     BOOK_ISG, BOOK_UW, BOOK_AG, BOOK_ISF, BOOK_ISM, BOOK_ISTEM, BOOK_HA, BOOK_B1,
                     BOOK_B4, BOOK_BOTD1, BOOK_BOTD2, BOOK_ISI, BOOK_ISR, BOOK_ISWG, BOOK_MC,
-                    BOOK_MYTHIC, BOOK_UE, BOOK_UMWP,
+                    BOOK_MYTHIC, BOOK_UE, BOOK_UMWP, BOOK_UP,
                 ]
                 .contains(&entry.book.as_str())
             );
@@ -1234,7 +1302,7 @@ mod tests {
         let entries = build_spell_catalog().entries;
         let described = entries.iter().filter(|e| e.description.as_deref().is_some_and(|d| !d.is_empty())).count();
         println!("spell catalog rows served={} with a description={}", entries.len(), described);
-        assert_eq!(entries.len(), 2481, "the served row count is the registry's, unchanged by this swap");
+        assert_eq!(entries.len(), 2481 + 403, "the served row count is the registry's and the 403 served powers, unchanged by this swap");
         assert!(
             described >= 2410,
             "the converted package served {described} of {} descriptions; the floor \
