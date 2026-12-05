@@ -28,6 +28,15 @@ game content (operator, 2026-12-05). Quotes below are cut with `[…]` where the
 6. **Describe packs by function only** (relayed by the Pack A lead session): a rule system that does not ship with
    the app; third parties can write, give away or sell packs. Record no other motive. No book content goes into this
    public repo.
+7. **One open pack per game system; closed content in add-on packs.** *"one of the things that i really hated about
+   pathfinder in pcgen is that there are 100s of books and they all of this book is a prereq of that book - it's a
+   major pain.  So as we are talking about these extra sources, i want to include a pack that covers each game
+   systems ogl content.  And then packs for the non-open stuff.  This also lets us have multiple channels working on
+   game systems independently without having to worry about stepping on toes."* An add-on pack needs only its game's
+   open pack (the lead's reading: two closed books that need each other share one add-on pack).
+8. **No book filter inside an open pack.** *"we will not be splitting hairs on ogl books.  all or nothing.  we will
+   have the ability to do that with 3rd party publishers though through the private repos."* The choice of
+   closed content is made by which add-on packs are loaded.
 
 ## The operator's words (2026-12-05, in the STC-45 session)
 
@@ -113,6 +122,28 @@ game content (operator, 2026-12-05). Quotes below are cut with `[…]` where the
    mode. Not checked: how much of each game mode's own rules (stats, BAB and save tables, bonus types) the engine
    reads from data today versus hard-codes for Pathfinder; 5e and Pathfinder 2e are not d20-family in that sense.
    Names: some of these game modes are not open content; ruling 1 applies to them.
+
+## Direction (operator, 2026-12-05)
+
+**Build beside, prove with Pack A.** *"My first thought is to build the package system up next to what we already
+have.  And instead of rearranging pathfinder or starfinder - we use [Pack A] to prove it out.  A brand new game that
+doesn't have thousands upon thousands of data points."* Pathfinder, Starfinder and Pack B stay on today's load path
+for now; the pack path is built beside it. Pack A needs the formula-sheet engine, so this package builds that engine,
+sized by what Pack A needs.
+
+**Done, first draft:** *"we update the ui to include adding in packs.  The default is defining a github repo that
+can be pulled from.  The secondary path is uploading a single file.  We use what is built by [Pack A] as our tests.  We
+must also produce strong documentation and rules on how new packs can be built.  When we build new packs we should
+follow those rules.  I'm sure that will evolve once we get into it but keeping strong requirements documentation for
+the pack system is critical."*
+
+1. The UI adds packs. Default: name a GitHub repo the app pulls from. Second: upload one pack file.
+2. The tests use the pack file Pack A builds.
+3. Strong documentation and rules for building a pack. New packs follow them. The rules will change as the work goes
+   on; the requirements document is kept current.
+
+Open on this draft: whether done includes making and printing a Pack A character; how tests use Pack A's file when
+this repo is public and holds no book content; where the pack rules live and what checks them.
 
 ## The working model (talk of 2026-12-05, not yet ruled)
 
