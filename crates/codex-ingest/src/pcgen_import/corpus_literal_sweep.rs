@@ -51,7 +51,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use codex::rules_core::codex_neutral_name::identifier_of;
-use codex::rules_core::pi_screening::{blacklist_term_hit_including_concatenated, classify_field, keeps_neutral_name, replace_terms_with_neutral_key};
+use codex::rules_core::pi_screening::{any_term_hit, blacklist_term_hit_including_concatenated, classify_field, keeps_neutral_name, replace_terms_with_neutral_key};
 
 use codex::rules_core::shape_b_v1::{License, REDACTED_PI_MARKER};
 
@@ -137,6 +137,10 @@ pub struct ShippedRecord {
     pub settled_cost_gp: Option<f64>,
     /// `data.weight_lbs`, the `WT:` sibling of [`Self::cost_gp`].
     pub weight_lbs: Option<f64>,
+    /// Field 0 of the cited corpus row (the record's name as the book states it), set by the bin
+    /// and `None` from [`parse_document`]. On a `codex_generated_name` record it is the Product
+    /// Identity name the shipped record must not restate.
+    pub source_row_name: Option<String>,
 }
 
 /// One way a shipped record failed to byte-match its corpus literal.
@@ -250,6 +254,10 @@ pub struct SweepTally {
     /// reader can see how widely the exemption reached, not only how many
     /// tokens it touched.
     pub codex_generated_name_records_exempted: BTreeSet<String>,
+    /// `raw_tokens` entries that are the corpus row's same-key value with one or more whole
+    /// `|`/`,` parts replaced by [`REDACTED_PI_MARKER`], each replaced part Product Identity
+    /// (see [`part_redacted`]). Counted, never silent, like the exemptions above.
+    pub part_redacted_tokens_exempted: usize,
 }
 
 /// The tab-separated fields of a `.lst` row that can carry tokens: field 0 is
@@ -647,6 +655,10 @@ pub fn compare_tokens(
                 })
         };
         if !closure.contains(&joined) && !neutral_named() {
+            if part_redacted(record, &token.key, &token.value, closure) {
+                tally.part_redacted_tokens_exempted += 1;
+                continue;
+            }
             findings.push(Finding::TokenNotInClosure {
                 record: record.record_path.clone(),
                 token: joined,
@@ -831,7 +843,36 @@ fn parse_transcription(
         cost_gp,
         settled_cost_gp: None,
         weight_lbs,
+        source_row_name: None,
     }))
+}
+
+/// `true` when `value` is a closure field's same-key value with one or more whole `|`/`,` parts
+/// replaced by [`REDACTED_PI_MARKER`], every other part byte-equal, and each replaced part Product
+/// Identity: a blacklist term either screen finds, or (on a `codex_generated_name` record) the cited
+/// row's own name ([`is_own_name`]). An item's `SPELLS:` line keeps its spells and uses this way while its deity or
+/// its renamed name is redacted. Re-derived from the corpus row on every run.
+fn part_redacted(record: &ShippedRecord, key: &str, value: &str, closure: &BTreeSet<String>) -> bool {
+    let parts = |v: &str| v.split(['|', ',']).map(str::to_string).collect::<Vec<_>>();
+    let shipped = parts(value);
+    if !shipped.iter().any(|part| part == REDACTED_PI_MARKER) {
+        return false;
+    }
+    closure.iter().filter_map(|field| field.split_once(':')).filter(|(k, _)| *k == key).any(|(_, raw)| {
+        let corpus = parts(raw);
+        corpus.len() == shipped.len()
+            && shipped.iter().zip(&corpus).all(|(ship, real)| {
+                ship == real
+                    || (ship == REDACTED_PI_MARKER
+                        && (any_term_hit(real).is_some()
+                            || (record.codex_generated_name && is_own_name(record.source_row_name.as_deref(), real))))
+            })
+    })
+}
+
+/// `part` is the row's own name, or that name less its trailing ` (qualifier)`.
+fn is_own_name(row_name: Option<&str>, part: &str) -> bool {
+    row_name.and_then(|name| name.strip_prefix(part)).is_some_and(|rest| !part.is_empty() && (rest.is_empty() || (rest.starts_with(" (") && rest.ends_with(')'))))
 }
 
 /// The byte span of the first neutral name in `value`: a neutral key (`Codex-Named Unit (...)`) or
@@ -867,6 +908,7 @@ mod tests {
             cost_gp: None,
             settled_cost_gp: None,
             weight_lbs: None,
+            source_row_name: None,
         }
     }
 
@@ -1810,5 +1852,57 @@ mod tests {
              `enrich_equipment_raw_tokens.rs` behavior) must still be reported by this sweep -- \
              the fix belongs upstream in the parser, never in loosening this comparison"
         );
+    }
+
+    /// An item's `SPELLS:` line keeps its spells and uses but redacts the deity its `PREDEITY` part
+    /// names: the corpus line with that one part replaced by the marker matches, and is counted.
+    #[test]
+    fn a_line_whose_blacklisted_deity_part_is_redacted_matches_its_corpus_line() {
+        let rec = record(&[("SPELLS", "Boots|TIMES=1|CASTERLEVEL=3|Daze Monster|PREDEITY:1,[redacted PI]")]);
+        let rows = ["Boots\tSPELLS:Boots|TIMES=1|CASTERLEVEL=3|Daze Monster|PREDEITY:1,Shelyn"];
+        let mut tally = SweepTally::default();
+        assert_eq!(compare_tokens(&rec, &closure_of(&rows, &rec.identities), &BTreeSet::new(), &mut tally), vec![]);
+        assert_eq!(tally.part_redacted_tokens_exempted, 1);
+    }
+
+    /// A renamed record's own name, restated as a part of a line, is redacted though no blacklist
+    /// term is in it: the part equal to the cited row's own name, or to that name less its
+    /// trailing `(qualifier)`, matches.
+    #[test]
+    fn a_renamed_records_own_name_redacted_as_a_part_matches_its_corpus_line() {
+        for row_name in ["Guiding Ring", "Guiding Ring (Qualifier)"] {
+            let mut rec = record(&[("SPELLS", "[redacted PI]|TIMES=1|CASTERLEVEL=3|Charm Person,11")]);
+            rec.codex_generated_name = true;
+            rec.source_row_name = Some(row_name.to_string());
+            let row = format!("{row_name}\tSPELLS:Guiding Ring|TIMES=1|CASTERLEVEL=3|Charm Person,11");
+            let mut tally = SweepTally::default();
+            assert_eq!(compare_tokens(&rec, &closure_of(&[row.as_str()], &rec.identities), &BTreeSet::new(), &mut tally), vec![], "{row_name}");
+            assert_eq!(tally.part_redacted_tokens_exempted, 1);
+        }
+    }
+
+    /// The part rule is narrow: a marker over a part that is neither a blacklist term nor the
+    /// renamed record's own name, any other part drifted, or the own-name rule on a record that was
+    /// not renamed, is still a finding.
+    #[test]
+    fn a_part_redaction_that_is_not_product_identity_or_drifts_elsewhere_is_still_a_finding() {
+        let rows = ["Guiding Ring\tSPELLS:Guiding Ring|TIMES=1|CASTERLEVEL=3|Charm Person,11|PREDEITY:1,Shelyn"];
+        let cases = [
+            ("Guiding Ring|TIMES=1|CASTERLEVEL=3|[redacted PI],11|PREDEITY:1,[redacted PI]", true),
+            ("Guiding Ring|TIMES=1|CASTERLEVEL=5|Charm Person,11|PREDEITY:1,[redacted PI]", true),
+            ("[redacted PI]|TIMES=1|CASTERLEVEL=3|Charm Person,11|PREDEITY:1,[redacted PI]", false),
+        ];
+        for (value, renamed) in cases {
+            let mut rec = record(&[("SPELLS", value)]);
+            rec.codex_generated_name = renamed;
+            rec.source_row_name = Some("Guiding Ring".to_string());
+            let mut tally = SweepTally::default();
+            assert_eq!(
+                compare_tokens(&rec, &closure_of(&rows, &rec.identities), &BTreeSet::new(), &mut tally),
+                vec![Finding::TokenNotInClosure { record: rec.record_path.clone(), token: format!("SPELLS:{value}") }],
+                "{value}"
+            );
+            assert_eq!(tally.part_redacted_tokens_exempted, 0);
+        }
     }
 }
