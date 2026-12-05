@@ -82,7 +82,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E3.15 | Two weapons in hand: the attack of each | opus | todo | E3.14 | gear | 1 | hub | B | |
 | E3.16 | A bow's Strength penalty and a composite bow's -2 attack | opus | todo | E3.15 | gear | 1 | hub | B | |
 | E3.7 | The Weapons tab shows them | opus | complete | E3.9 | gear | 1 | sheet | B | `artifacts/epic_3/E3.7_cycle_receipt.md` / `06e5ea4e5a` (the to-hit, full attack, range, band table and misfire/capacity read from the engine rows; UI smoke: a Fighter 11's rifle reads +9/+4/-1, band 2 +7/+2/-3) |
-| E3.8 | The printed sheet shows them | opus | todo | E3.7 | gear | 1 | — | B | |
+| E3.8 | The printed sheet shows them | opus | complete | E3.7 | gear | 1 | — | B | `artifacts/epic_3/E3.8_cycle_receipt.md` / `0663061c36` (each weapon line prints its full attack, band table and misfire/capacity from the engine rows; print_pf_blocks 87/87; PDF read: a Swashbuckler 10 / Gunslinger 1 pistol +12/+7/+2, band 2 +10/+5/+0, rifle Misfire 1-2 · Capacity 4) |
 | E3.MC | Merge check for Epic 3 | fable | todo | E3.8, E3.10, E3.13 | gear | all | — | B | |
 | E4.1 | Class spell lists from every book | opus | todo | E2.MC, E3.MC | import | 1 | — | C | |
 | E4.2 | Every class mix | opus | todo | E4.1 | import | 1 | — | C | |
