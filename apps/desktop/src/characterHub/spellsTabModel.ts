@@ -275,6 +275,11 @@ function spellbookBounds(explanations: readonly ExplanationDto[], classId: strin
   return bounds;
 }
 
+/** The Items section: each `item_spell.*` engine row's detail (the item, the spell, its uses), verbatim, in engine order. */
+export function itemSpellLines(explanations: readonly ExplanationDto[]): string[] {
+  return explanations.filter((row) => row.id.startsWith('item_spell.')).map((row) => row.detail);
+}
+
 /** The class keeps a spellbook: the engine states its spellbook size (E8.1's `spellbook` kind). */
 export function spellbookClass(explanations: readonly ExplanationDto[], classId: string): boolean {
   return spellbookBounds(explanations, classId).size > 0;

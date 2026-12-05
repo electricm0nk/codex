@@ -694,6 +694,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "5",
+            "spell": "Gravitational Anchor",
+            "times": 3,
+            "uses": "3/day"
+          }
+        ],
         "name": "Boots of Gravity Binding",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -817,6 +825,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "3",
+            "spell": "Stomp",
+            "times": 3,
+            "uses": "3/day"
+          }
+        ],
         "name": "Boots of Stomping",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,

@@ -90,7 +90,7 @@ use codex::rules_core::equipment_effects::general::{SkillCheckBonus, VarBonus};
 use codex::rules_core::equipment_effects::magic_items::AbilityScoreBonus;
 use codex::rules_core::equipment_effects::EquipmentStatEffect;
 use codex::rules_core::equipment_effects::skill_set_rows;
-use codex::rules_core::equipment_record::{ContainerCapacity, CorpusEquipmentRecord, ModifierPrice, PriceTerm, StatedBonus};
+use codex::rules_core::equipment_record::{ContainerCapacity, CorpusEquipmentRecord, ItemSpell, ModifierPrice, PriceTerm, StatedBonus};
 use codex::rules_core::spell_record::CorpusSpellRecord;
 use crate::pcgen_import::ir_content_payload::{
     record_to_live, IrContentPayload, IrContentRecord, IrPackageContent,
@@ -531,7 +531,74 @@ pub fn equipment_record_to_corpus(record: &EquipmentRecord) -> CorpusEquipmentRe
         ammunition_kinds: ammunition_kinds_of(record),
         base_quantity: base_quantity_of(record),
         modifier_price: modifier_price_of(record),
+        item_spells: item_spells_of(record),
     }
+}
+
+/// Each spell the item lets its user cast, read as PCGen reads it (`plugin/lsttokens/SpellsLst.java`).
+/// `SPELLS:<book>|TIMES=n|TIMEUNIT=u|CASTERLEVEL=c|<spell>[,DC]|...|<PRE...>`: no `TIMES` is 1, no
+/// `TIMEUNIT` is a day, `ATWILL` is at will, a `Charge`/`Charges` unit is what one use costs a staff.
+/// A spell-effect modifier on a wand, potion or scroll, `SPELLNAME[s]...CHARGES[n]`: `n` charges, and
+/// the single-use (`Single Use`) and scroll (`Completion`) effects one use each, as their modifier
+/// records (`SPL_1USE`, `A_1USE*`, `D_1USE*`) are keyed. A token our record holds redacted names no spell.
+fn item_spells_of(record: &EquipmentRecord) -> Vec<ItemSpell> {
+    let mut spells = Vec::new();
+    for token in &record.tokens {
+        match token.key.as_str() {
+            "SPELLS" => {
+                let parts: Vec<&str> = token.value.split('|').skip(1).collect();
+                let option = |name: &str| parts.iter().find_map(|part| part.strip_prefix(name));
+                let times = option("TIMES=").unwrap_or("1");
+                let count = times.parse::<u16>().unwrap_or(0);
+                let uses = match option("TIMEUNIT=").map(str::to_ascii_lowercase) {
+                    _ if times.eq_ignore_ascii_case("ATWILL") => "at will".to_string(),
+                    Some(unit) if unit.starts_with("charge") => format!("{times} charge{} a use", if count == 1 { "" } else { "s" }),
+                    Some(unit) => format!("{times}/{unit}"),
+                    None => format!("{times}/day"),
+                };
+                let prerequisite = parts.iter().any(|part| part.trim_start_matches('!').starts_with("PRE"));
+                for part in &parts {
+                    let option_or_pre = ["TIMES=", "TIMEUNIT=", "CASTERLEVEL="].iter().any(|name| part.starts_with(name))
+                        || part.trim_start_matches('!').starts_with("PRE");
+                    let spell = part.split(',').next().unwrap_or("").trim();
+                    if option_or_pre || spell.is_empty() {
+                        continue;
+                    }
+                    spells.push(ItemSpell {
+                        spell: spell.to_string(),
+                        uses: uses.clone(),
+                        times: if uses == "at will" { 0 } else { count },
+                        caster_level: option("CASTERLEVEL=").map(str::to_string),
+                        prerequisite,
+                    });
+                }
+            }
+            "EQMOD" => {
+                for modifier in token.value.split('.').filter(|modifier| modifier.contains("SPELLNAME[")) {
+                    let bracket = |name: &str| {
+                        let start = modifier.find(&format!("{name}["))? + name.len() + 1;
+                        modifier[start..].split(']').next()
+                    };
+                    let head = modifier.split('|').next().unwrap_or("");
+                    let (uses, times) = match bracket("CHARGES").and_then(|n| n.parse::<u16>().ok()) {
+                        Some(n) => (format!("{n} charges"), n),
+                        None if head.contains("Single Use") || head.contains("Completion") => ("1 use".to_string(), 1),
+                        None => continue,
+                    };
+                    let Some(spell) = bracket("SPELLNAME").filter(|spell| !spell.is_empty()) else { continue };
+                    spells.push(ItemSpell {
+                        spell: spell.to_string(),
+                        uses,
+                        times,
+                        caster_level: bracket("CASTERLEVEL").map(str::to_string),
+                        prerequisite: false,
+                    });
+                }
+            }
+            _ => {}
+        }
+    }
+    spells
 }
 
 /// The record's price as an equipment modifier on another item (SD-41 E2.6, `decisions.md §24`):
@@ -2314,6 +2381,49 @@ mod tests {
             })
             .collect();
         record
+    }
+
+    /// Each spell an item lets its user cast, with its uses as the record states them, the way PCGen
+    /// reads them: no `TIMES` is 1, no `TIMEUNIT` is a day; a wand's `CHARGES`; a potion's and a
+    /// scroll's spell effect is one use.
+    #[test]
+    fn item_spells_of_settles_each_spell_with_its_uses() {
+        let spell = |spell: &str, uses: &str, times: u16, caster_level: &str, prerequisite: bool| ItemSpell {
+            spell: spell.to_string(),
+            uses: uses.to_string(),
+            times,
+            caster_level: Some(caster_level.to_string()),
+            prerequisite,
+        };
+        let plate = equipment_with(&[
+            ("SPELLS", "Daystar Half-Plate|TIMES=ATWILL|CASTERLEVEL=15|Daylight"),
+            ("SPELLS", "Daystar Half-Plate|TIMES=1|CASTERLEVEL=15|Sunburst"),
+        ]);
+        assert_eq!(item_spells_of(&plate), vec![spell("Daylight", "at will", 0, "15", false), spell("Sunburst", "1/day", 1, "15", false)]);
+        let rod = equipment_with(&[("SPELLS", "Rod of the Alicorn|CASTERLEVEL=9|Cure Moderate Wounds|Neutralize Poison")]);
+        assert_eq!(item_spells_of(&rod), vec![spell("Cure Moderate Wounds", "1/day", 1, "9", false), spell("Neutralize Poison", "1/day", 1, "9", false)]);
+        let staff = equipment_with(&[("SPELLS", "Staff of Curing|TIMES=2|TIMEUNIT=Charges|CASTERLEVEL=5|Cure Moderate Wounds")]);
+        assert_eq!(item_spells_of(&staff), vec![spell("Cure Moderate Wounds", "2 charges a use", 2, "5", false)]);
+        let avenger = equipment_with(&[(
+            "SPELLS",
+            "Magic Item|TIMES=1|TIMEUNIT=Round|CASTERLEVEL=HolyAvengerCL|Dispel Magic (Greater),19|PREVARGTEQ:AllowHolyAvenger,1",
+        )]);
+        assert_eq!(item_spells_of(&avenger), vec![spell("Dispel Magic (Greater)", "1/round", 1, "HolyAvengerCL", true)]);
+        let wand = equipment_with(&[(
+            "EQMOD",
+            "Special Ability ~ Spell Effect / Spell Trigger|SPELLNAME[Acid Arrow]SPELLLEVEL[2]CASTERLEVEL[3]CHARGES[50]",
+        )]);
+        assert_eq!(item_spells_of(&wand), vec![spell("Acid Arrow", "50 charges", 50, "3", false)]);
+        let potion = equipment_with(&[("EQMOD", "Special Ability ~ Spell Effect / Single Use|SPELLNAME[Bless Weapon]SPELLLEVEL[1]CASTERLEVEL[1]")]);
+        let scroll = equipment_with(&[(
+            "EQMOD",
+            "Special Ability ~ Spell Effect / Completion / Scroll / Arcane|SPELLNAME[Acid Arrow]SPELLLEVEL[2]CASTERLEVEL[3]",
+        )]);
+        assert_eq!(item_spells_of(&potion), vec![spell("Bless Weapon", "1 use", 1, "1", false)]);
+        assert_eq!(item_spells_of(&scroll), vec![spell("Acid Arrow", "1 use", 1, "3", false)]);
+        let redacted = equipment_with(&[("SPELLS", "[redacted PI]")]);
+        assert_eq!(item_spells_of(&redacted), Vec::new(), "a token our record holds redacted names no spell");
+        assert_eq!(equipment_record_to_corpus(&plate).item_spells.len(), 2, "the settled record carries them");
     }
 
     /// SD-41 E1.1 (`decisions.md §31` R2, "Container tag, but not weapons").

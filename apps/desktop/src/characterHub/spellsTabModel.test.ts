@@ -4,6 +4,7 @@ import {
   copiedSpellKeys,
   describeSpellAcquisition,
   describeSpellSchoolAndLevel,
+  itemSpellLines,
   resolveSelectedSpellEntries,
   spellLevelSections,
   spellSourceClassIds,
@@ -573,6 +574,21 @@ function verifiesTheAddWayOffersOnlyCastableLevelsAndTheCopyWayEveryLevel() {
   assertEqual(copied.map((entry) => entry.key).join('|'), 'Shield|Cone of Cold', 'the copy way offers every level on the list');
 }
 
+/** E8.5: the Items section reads each worn item's spell from its engine row, verbatim; no other row. */
+function verifiesTheItemsSectionReadsEachItemSpellEngineRowVerbatim(): void {
+  const explanations: ExplanationDto[] = [
+    { id: 'item_spell.helmofteleportation.teleport', value: 3, detail: 'Helm of Teleportation: Teleport, 3/day, caster level 9' },
+    { id: 'class_spell.wizard.spells_per_day.spell_level_1', value: 2, detail: 'Wizard 1: 2 level-1 spells a day' },
+    { id: 'item_spell.daystarhalfplate.daylight', value: 0, detail: 'Daystar Half-Plate: Daylight, at will, caster level 15' },
+  ];
+  assertEqual(
+    JSON.stringify(itemSpellLines(explanations)),
+    JSON.stringify(['Helm of Teleportation: Teleport, 3/day, caster level 9', 'Daystar Half-Plate: Daylight, at will, caster level 15']),
+    'each item spell row, in engine order, and no class row',
+  );
+  assertEqual(itemSpellLines(explanations.slice(1, 2)).length, 0, 'no item spell row: no line');
+}
+
 async function main() {
   verifiesAWizardTabHoldsPerDayNumbersBookRoomAndMarksACopiedSpellItCannotCastYet();
   verifiesAMagusTabHoldsPerDayNumbersAndMarksACopiedSpellItCannotCastYet();
@@ -604,6 +620,7 @@ async function main() {
   verifiesAcquisitionDescriptionReadsForAPlayer();
   verifiesAnEmptyCatalogStillRendersEverySelectionAsRawIds();
   verifiesTheSourceClassLabelIsTheServedRosterLabel();
+  verifiesTheItemsSectionReadsEachItemSpellEngineRowVerbatim();
 }
 
 main().catch((error: unknown) => {

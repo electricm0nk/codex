@@ -283,6 +283,7 @@ pub fn compute_pilot_with_corpus(
         .cloned()
         .collect();
     let equipment_effects = compute_equipment_effects(&equipped, corpus);
+    base.explanations.extend(item_spell_rows(&equipped, corpus));
 
     // Carrying capacity needs the effective Strength *score* (not the
     // modifier `base` carries), and reads the unfiltered selection list --
@@ -320,6 +321,31 @@ pub fn compute_pilot_with_corpus(
             encumbrance,
         },
     }
+}
+
+/// One row per spell an item worn or held (`EquippedActive`) lets its user cast, from the item's
+/// record: `item_spell.<item>.<spell>`, its value the uses (0 at will), its detail the item, the spell,
+/// the uses and the caster level. The Spells tab's Items section reads these rows.
+pub fn item_spell_rows(equipped: &[EquipmentSelection], corpus: &SourcePackageContent) -> Vec<ComputationExplanation> {
+    let slug = |text: &str| text.chars().filter(char::is_ascii_alphanumeric).collect::<String>().to_ascii_lowercase();
+    let mut rows: Vec<ComputationExplanation> = Vec::new();
+    for selection in equipped.iter().filter(|selection| selection.active_state == ActiveState::EquippedActive) {
+        let Some(record) = equipment_converted_resolve(&selection.item_id, corpus) else { continue };
+        for spell in &record.item_spells {
+            let id = format!("item_spell.{}.{}", slug(&record.identity), slug(&spell.spell));
+            if rows.iter().any(|row| row.id == id) {
+                continue;
+            }
+            let caster_level = spell.caster_level.as_deref().map(|level| format!(", caster level {level}")).unwrap_or_default();
+            let prerequisite = if spell.prerequisite { " (the item states a prerequisite)" } else { "" };
+            rows.push(ComputationExplanation {
+                id,
+                value: i16::try_from(spell.times).unwrap_or(i16::MAX),
+                detail: format!("{}: {}, {}{caster_level}{prerequisite}", record.identity, spell.spell, spell.uses),
+            });
+        }
+    }
+    rows
 }
 
 /// v0.6 alpha swarm items 1+27 sub-task 4: real, corpus-resolved
@@ -1509,5 +1535,48 @@ mod range_band_row_tests {
         assert!(!rows.iter().any(|row| row.id.starts_with("combat.weapon_iterative_attack.maceheavyhandoftheacolyte")), "one attack, a standard action");
         assert!(!rows.iter().any(|row| row.id.contains("thrown")), "a heavy mace is not a thrown weapon");
         assert!(!cleric("domain:good").iter().any(|row| row.id.contains("handoftheacolyte")), "no Magic domain, no line");
+    }
+}
+
+/// An item the character wears or holds that lets its user cast a spell adds an explanation row, read
+/// by the Spells tab's Items section; an item put away adds none.
+#[cfg(test)]
+mod item_spell_row_tests {
+    use super::*;
+    use crate::rules_core::character_input::load_character_input_fixture;
+    use crate::rules_core::corpus_loader::{load_equipment_corpus, BookCorpusRoot};
+    use std::path::Path;
+
+    fn rows_wearing_the_helm(state: ActiveState) -> Vec<ComputationExplanation> {
+        let mut input = load_character_input_fixture(
+            "case_id=case:test\nsource_package_id=core_rulebook\nrace_id=race:human\nclass_level=class:fighter:3\n\
+             ability=strength:14\nability=dexterity:12\nability=constitution:14\nability=intelligence:10\n\
+             ability=wisdom:10\nability=charisma:10\n",
+        )
+        .character_input
+        .expect("the fixture loads");
+        input.chosen.equipment_selections = vec![EquipmentSelection {
+            item_id: "Helm of Teleportation".to_owned(),
+            equipped_or_active: state == ActiveState::EquippedActive,
+            active_state: state,
+            applied_modifiers: Vec::new(),
+        }];
+        let corpus = load_equipment_corpus(&[BookCorpusRoot { book_id: "core_rulebook", dir: Path::new("data/corpus/core_rulebook") }]);
+        compute_pilot_with_corpus(&input, &corpus).base.explanations.into_iter().filter(|row| row.id.starts_with("item_spell.")).collect()
+    }
+
+    #[test]
+    fn item_spell_row_equipped_helm_gives_teleport_three_a_day() {
+        let rows = rows_wearing_the_helm(ActiveState::EquippedActive);
+        assert_eq!(rows.len(), 1, "{rows:?}");
+        assert_eq!(rows[0].id, "item_spell.helmofteleportation.teleport");
+        assert_eq!(rows[0].value, 3, "{}", rows[0].detail);
+        assert_eq!(rows[0].detail, "Helm of Teleportation: Teleport, 3/day, caster level 9");
+    }
+
+    #[test]
+    fn item_spell_row_absent_once_the_helm_is_put_away() {
+        assert_eq!(rows_wearing_the_helm(ActiveState::SelectedInactive), Vec::new());
+        assert_eq!(rows_wearing_the_helm(ActiveState::Absent), Vec::new());
     }
 }

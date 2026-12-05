@@ -98,5 +98,5 @@ surface	print_spells		spells grouped by spell level	apps/desktop/src-tauri/src/p
 surface	tab		each spell shows its component codes	apps/desktop/src/boundary/loadSpellCatalog.ts: present /\bcomponents\b/ -> found	n/a	shows	-	-
 surface	print_spells		each spell shows its component codes	apps/desktop/src-tauri/src/print/blocks/spells.rs: present /\"Components\"\)|components\(/ -> not found	n/a	does not show	name, level and tags only	E8.6
 surface	print_spellbook		each spell shows its component codes	apps/desktop/src-tauri/src/print/blocks/spells.rs: present /\"Components\"/ -> found	n/a	shows	-	-
-surface	tab		item spells: an Items section on the Spells tab	apps/desktop/src/characterHub/CharacterSheet.tsx: present /[Ii]temSpell|item_spell/ -> not found	n/a	does not show	the Spells tab receives no equipment	E8.5
+surface	tab		item spells: an Items section on the Spells tab	apps/desktop/src/characterHub/CharacterSheet.tsx: present /[Ii]temSpell|item_spell/ -> found	n/a	shows	-	-
 surface	print_spells		item spells: printed with a tick box per daily use	apps/desktop/src-tauri/src/print/blocks/spells.rs: present /Spells from items/ -> not found	n/a	does not show	reads held spells and per-day rows only	E8.6

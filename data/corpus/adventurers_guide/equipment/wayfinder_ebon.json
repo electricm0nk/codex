@@ -8,7 +8,17 @@
     "name": "Wayfinder (Ebon)",
     "cost_gp": 18000.0,
     "weight_lbs": 1.0,
-    "description": "Can contain 2 slotted ioun stones. Casts darkness 1/day (0 slots filled) and provides darkvision (0-1 slots filled)"
+    "description": "Can contain 2 slotted ioun stones. Casts darkness 1/day (0 slots filled) and provides darkvision (0-1 slots filled)",
+    "raw_tokens": [
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=ATWILL|CASTERLEVEL=5|Darkvision"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=5|Darkness"
+      }
+    ]
   },
   "source": {
     "kind": "lst_token",

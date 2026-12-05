@@ -108,5 +108,21 @@ class Surfaces(unittest.TestCase):
                 self.assertTrue(row[-2] == "-" or row[-1] != "-")
 
 
+class ItemUses(unittest.TestCase):
+    def test_a_spells_token_reads_its_uses_as_pcgen_does(self):
+        self.assertEqual(C.spells_token_uses("X|TIMES=ATWILL|CASTERLEVEL=9|Water Walk")[0], "at will")
+        self.assertEqual(C.spells_token_uses("X|TIMES=3|TIMEUNIT=Day|CASTERLEVEL=9|Teleport")[0], "3/day")
+        self.assertEqual(C.spells_token_uses("X|TIMES=1|CASTERLEVEL=15|Sunburst")[0], "1/day (no TIMEUNIT; PCGen reads 1/day)")
+        self.assertEqual(C.spells_token_uses("X|CASTERLEVEL=9|Neutralize Poison")[0], "1/day (no TIMES or TIMEUNIT; PCGen reads 1/day)")
+        self.assertEqual(C.spells_token_uses("X|TIMES=2|TIMEUNIT=Charges|CASTERLEVEL=5|Web")[0], "2 charges a use")
+        self.assertEqual(C.spells_token_uses("X|TIMES=1|TIMEUNIT=Round|CASTERLEVEL=5|Haste")[0], "not per day: 1/round")
+
+    def test_a_spell_effect_modifier_reads_its_charges_or_one_use(self):
+        self.assertEqual(C.spellname_uses("Special Ability ~ Spell Effect / Spell Trigger|SPELLNAME[Acid Arrow]CHARGES[50]"), "50 charges")
+        self.assertEqual(C.spellname_uses("Special Ability ~ Spell Effect / Single Use|SPELLNAME[Bless Weapon]"), "1 use")
+        self.assertEqual(C.spellname_uses("Special Ability ~ Spell Effect / Completion / Scroll / Arcane|SPELLNAME[Acid Arrow]"), "1 use")
+        self.assertEqual(C.spellname_uses("Special Ability ~ Spell Effect / Command Word|SPELLNAME[Light]"), "not stated in the data")
+
+
 if __name__ == "__main__":
     unittest.main()

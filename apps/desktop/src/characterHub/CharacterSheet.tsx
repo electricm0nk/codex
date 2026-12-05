@@ -82,6 +82,7 @@ import {
 } from './itemPickerFilter';
 import { describeFeatTarget, mergeChosenFeatTarget, resolveSelectedFeatEntries } from './featsTabModel';
 import {
+  itemSpellLines,
   buildSpellPickerOffering,
   castableSpellLevels,
   copiedSpellKeys,
@@ -1271,6 +1272,18 @@ function SpellsTab(props: {
             ))}
           </section>
         ))
+      )}
+      {itemSpellLines(props.explanations).length === 0 ? null : (
+        <section aria-label="Items" style={{ marginBottom: '1rem' }}>
+          <h4 style={{ borderBottom: '1px solid var(--color-border)', margin: '0 0 0.25rem', paddingBottom: '0.2rem' }}>
+            <span style={{ fontSize: '0.85rem', fontWeight: 800 }}>Items</span>
+          </h4>
+          {itemSpellLines(props.explanations).map((line) => (
+            <div key={line} style={{ borderBottom: '1px solid var(--color-border)', fontSize: '0.78rem', padding: '0.4rem 0' }}>
+              {line}
+            </div>
+          ))}
+        </section>
       )}
       {schools.length === 0 ? null : (
         <div style={{ marginTop: '1.5rem' }}>

@@ -341,6 +341,20 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "15",
+            "spell": "Fog Cloud",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "15",
+            "spell": "Dimension Door",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Boots of Fiendish Escape",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -2091,6 +2105,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "9",
+            "spell": "Alter Self",
+            "times": 2,
+            "uses": "2/day"
+          }
+        ],
         "name": "Mask of Stolen Identities",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -2130,6 +2152,20 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "10",
+            "spell": "Brand (Greater)",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "10",
+            "spell": "Command",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Master's Brand",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -2666,6 +2702,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "8",
+            "spell": "Clairaudience/Clairvoyance",
+            "times": 3,
+            "uses": "3/day"
+          }
+        ],
         "name": "Spyglass of Discovery",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -2973,6 +3017,20 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "15",
+            "spell": "Stone Shape",
+            "times": 5,
+            "uses": "5/day"
+          },
+          {
+            "caster_level": "15",
+            "spell": "Earthquake",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Tremor Bar",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,

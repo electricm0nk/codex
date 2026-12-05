@@ -335,10 +335,38 @@ def spell_rows(root):
 
 
 SPELLS_OPTION = re.compile(r"^(TIMES|TIMEUNIT|CASTERLEVEL)=")
+ITEMS_SECTION = re.compile(r"[Ii]temSpell|item_spell")
+
+
+def spells_token_uses(value):
+    """A `SPELLS` token's uses, read as PCGen reads them (no TIMES is 1, no TIMEUNIT a day): the engine's own rule."""
+    parts = value.split("|")
+    options = dict(part.split("=", 1) for part in parts[1:] if SPELLS_OPTION.match(part))
+    times, unit = options.get("TIMES"), (options.get("TIMEUNIT") or "").lower()
+    if times is not None and times.upper() == "ATWILL":
+        return "at will", options
+    unstated = [word for word, held in (("TIMES", times is not None), ("TIMEUNIT", bool(unit))) if not held]
+    note = f" (no {' or '.join(unstated)}; PCGen reads {'1' if times is None else times}/day)" if unstated else ""
+    times = times or "1"
+    if unit.startswith("charge"):
+        return f"{times} charge{'' if times == '1' else 's'} a use{note}", options
+    if unit and unit != "day":
+        return f"not per day: {times}/{unit}", options
+    return f"{times}/day{note}", options
+
+
+def spellname_uses(modifier):
+    """A spell-effect modifier's uses: its `CHARGES[n]`, or one use for the single-use and scroll effects."""
+    charges = re.search(r"CHARGES\[(\d+)\]", modifier)
+    if charges:
+        return f"{charges.group(1)} charges"
+    head = modifier.split("|")[0]
+    return "1 use" if "Single Use" in head or "Completion" in head else "not stated in the data"
 
 
 def item_rows(root):
     rows = []
+    shown = ITEMS_SECTION.search((REPO / TAB).read_text()) is not None
     for path in sorted(glob.glob(str(REPO / "data/corpus/*/equipment/**/*.json"), recursive=True)):
         record = json.loads(Path(path).read_text())
         data, source = record.get("data") or {}, record.get("source") or {}
@@ -352,28 +380,32 @@ def item_rows(root):
         name = data.get("name") or data.get("key") or Path(path).stem
         rel = Path(path).relative_to(REPO / "data/corpus")
         book = rel.parts[0]
+        found = []
         for key, value in tokens:
             if key == "SPELLS":
                 parts = value.split("|")
-                options = dict(part.split("=", 1) for part in parts[1:] if SPELLS_OPTION.match(part))
-                times, unit = options.get("TIMES"), (options.get("TIMEUNIT") or "").lower()
-                if times is None:
-                    uses = "not stated in the data"
-                elif times.upper() == "ATWILL":
-                    uses = "at will"
-                elif unit in ("", "day"):
-                    uses = f"{times}/day" + ("" if unit else " (no TIMEUNIT; PCGen reads Day)")
-                else:
-                    uses = f"not per day: {times}/{unit}"
+                uses, options = spells_token_uses(value)
                 spells = [part.split(",")[0] for part in parts[1:] if not (SPELLS_OPTION.match(part) or re.match(r"!?PRE[A-Z]+:", part))]
                 # A token whose value our record does not hold (a redacted value) still lets its user cast a spell.
-                for spell in spells or [f"not stated in the data (the token reads {value[:30]!r})"]:
-                    rows.append([book, str(rel), name, spell, uses, options.get("CASTERLEVEL", ""), "SPELLS", held_in, line])
+                if not spells:
+                    spells, uses = [f"not stated in the data (the token reads {value[:30]!r})"], "not stated in the data"
+                for spell in spells:
+                    found.append([book, str(rel), name, spell, uses, options.get("CASTERLEVEL", ""), "SPELLS", held_in, line])
             elif key == "EQMOD" and "SPELLNAME[" in value:
-                for spell in re.findall(r"SPELLNAME\[([^\]]*)\]", value):
-                    rows.append([book, str(rel), name, spell, "not stated in the data", "", "EQMOD SPELLNAME", held_in, line])
-    for row in rows:
-        row.extend(["no item spell is shown on any surface", "E8.5"])
+                for modifier in (part for part in value.split(".") if "SPELLNAME[" in part):
+                    level = re.search(r"CASTERLEVEL\[([^\]]*)\]", modifier)
+                    for spell in re.findall(r"SPELLNAME\[([^\]]*)\]", modifier):
+                        found.append([book, str(rel), name, spell, spellname_uses(modifier), level.group(1) if level else "", "EQMOD SPELLNAME", held_in, line])
+        for row in found:
+            if row[4] == "not stated in the data":
+                row.extend(["the data does not state the uses", "E8.5"])
+            elif held_in != "corpus record":
+                row.extend(["our record does not hold the token the PCGen line states", "E8.5"])
+            elif not shown:
+                row.extend(["no item spell is shown on any surface", "E8.5"])
+            else:
+                row.extend(["-", "-"])
+        rows.extend(found)
     return rows
 
 
@@ -406,7 +438,8 @@ def counts(tables):
     lines.append(f"spell records: {len(tables['spell-fields.tsv'])}; base records: {len(base)}; base records without component codes: {sum(row[3] == 'no' for row in base)}; without a school: {sum(row[4] == 'no' for row in base)}")
     items = tables["item-spells.tsv"]
     per_day = sum(bool(re.match(r"\d+/day", row[4])) or row[4] == "at will" for row in items)
-    lines.append(f"item-spell rows: {len(items)}; equipment records: {len({row[1] for row in items})}; rows that state uses per day: {per_day}")
+    stated = sum(row[4] != "not stated in the data" for row in items)
+    lines.append(f"item-spell rows: {len(items)}; equipment records: {len({row[1] for row in items})}; rows that state uses per day: {per_day}; rows that state their uses: {stated}")
     for name, rows in tables.items():
         gaps = [row for row in rows if row[-1] != "-"]
         lines.append(f"{name}: rows {len(rows)}; gap rows {len(gaps)}; by card " + ", ".join(f"{card} {n}" for card, n in sorted(Counter(row[-1] for row in gaps).items())))

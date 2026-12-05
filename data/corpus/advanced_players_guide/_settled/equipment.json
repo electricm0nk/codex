@@ -3100,6 +3100,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "9",
+            "spell": "Water Walk",
+            "times": 0,
+            "uses": "at will"
+          }
+        ],
         "name": "Buccaneer's Breastplate",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -4915,6 +4923,20 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "15",
+            "spell": "Daylight",
+            "times": 0,
+            "uses": "at will"
+          },
+          {
+            "caster_level": "15",
+            "spell": "Sunburst",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Daystar Half-Plate",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -5955,6 +5977,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "10",
+            "spell": "Righteous Might",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "RGHTS",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -6648,6 +6678,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "10",
+            "spell": "Righteous Might",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Righteous",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -6726,6 +6764,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "10",
+            "spell": "Righteous Might",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Unrighteous",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -6804,6 +6850,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "10",
+            "spell": "Righteous Might",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "UNRGHTS",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -7062,6 +7116,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "20",
+            "spell": "Scorching Ray",
+            "times": 3,
+            "uses": "3/day"
+          }
+        ],
         "name": "Fork of the Forgotten One",
         "skill_check_bonus": {
           "bonus": 10,
@@ -7396,6 +7458,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "15",
+            "spell": "Giant Form II",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "[NAME] Giant-hide",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -7437,6 +7507,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "15",
+            "spell": "Giant Form I",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "[NAME] Giant-hide",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -7478,6 +7556,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "15",
+            "spell": "Giant Form I",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "[NAME] Giant-hide",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -7519,6 +7605,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "15",
+            "spell": "Giant Form I",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "[NAME] Giant-hide",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -7560,6 +7654,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "15",
+            "spell": "Giant Form I",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "[NAME]-hide",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -7601,6 +7703,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "15",
+            "spell": "Giant Form I",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "[NAME] Giant-hide",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -7642,6 +7752,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "15",
+            "spell": "Giant Form II",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "[NAME] Giant-hide",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -7683,6 +7801,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "15",
+            "spell": "Giant Form I",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "[NAME]-hide",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
