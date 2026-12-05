@@ -3120,6 +3120,7 @@ fn load_saved_character_and_weapon_copies_at_root(root: &Path) -> Result<(LoadSa
         &quantities,
         &item_sizes,
         &copy_facts(&sets, &copy_keys, |facts| facts.damage_override.clone()),
+        &copy_facts(&sets, &copy_keys, |facts| codex::rules_core::damage_total::composite_bow_rating(&facts.properties)),
     );
     let mut weapon_damage = map_weapon_damage_dto(&breakdowns);
     for (row, breakdown) in weapon_damage.iter_mut().zip(&breakdowns) {
@@ -23199,6 +23200,26 @@ mod tests {
         assert!(total.detail.starts_with("2d4"), "{}", total.detail);
         let held = stacks_of(&root, "Dagger (Base)");
         assert_eq!((held[0].properties.clone(), held[0].damage_override.as_deref()), (vec!["Keen edge".to_owned(), "Glows faintly".to_owned()], Some("2d4")));
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// A composite longbow whose file keeps `EQMOD BOWSTR|+2` as text (the PCGen import's line): its
+    /// damage total adds the wielder's Strength up to +2, named; the same bow with no rating adds none.
+    #[test]
+    fn composite_bow_rating_kept_on_the_copy_reaches_the_bows_damage_total() {
+        let root = sets_root("copy-bow-rating", &[("Longbow (Composite)", ActiveState::EquippedActive)]);
+        let total = |root: &Path| {
+            let loaded = load_saved_character_at_root(root).unwrap();
+            loaded.explanations.iter().find(|row| row.id == "combat.weapon_damage_total.longbowcomposite").cloned().expect("the bow's damage total")
+        };
+        let before = total(&root);
+        assert!(!before.detail.contains("Composite Bow Strength Rating"), "{}", before.detail);
+        copy_overrides_write(&root, &sets_key("Longbow (Composite)", 0), |facts| facts.properties = vec!["EQMOD BOWSTR|+2".to_owned()]);
+        let after = total(&root);
+        // The seeded character's Strength is +4: the rating caps it at +2.
+        assert!(after.detail.contains("Composite Bow Strength Rating: Strength +4 up to the bow's rating +2"), "{}", after.detail);
+        assert_eq!((before.value, after.value), (0, 2), "{}", after.detail);
+        assert!(after.detail.starts_with("1d8+2:"), "{}", after.detail);
         std::fs::remove_dir_all(&root).ok();
     }
 

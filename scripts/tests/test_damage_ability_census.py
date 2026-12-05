@@ -82,6 +82,24 @@ class DamageAbilityCensusTest(unittest.TestCase):
         self.assertIn(DAC.APPLIED_ATTACK, DAC.DISPOSITION["Dervish Dance"])
         self.assertFalse([name for name, rule in DAC.DISPOSITION.items() if "open: the attack ability" in rule])
 
+    def test_no_damage_rule_is_left_open(self):
+        self.assertFalse([name for name, rule in DAC.DISPOSITION.items() if rule.startswith("open:")])
+        for name in ["Composite Bow Strength Rating", "Bowstr", "Adaptive"]:
+            self.assertTrue(DAC.DISPOSITION[name].startswith(DAC.APPLIED_DAMAGE), name)
+
+    def test_mythic_damage_feats_share_their_base_feats_key_so_no_input_tells_them_apart(self):
+        # The premise of the mythic rows' disposition, read from the shipped catalog: each mythic row's
+        # key is a base feat's key in another book's feat table. A distinct key would make them holdable.
+        tables = Path(REPO_ROOT) / "data" / "rules_tables"
+        mythic = json.loads((tables / "feat_gap_tables" / "MYTHIC_ADVENTURES_FEAT_GAP_ROWS.json").read_text())["rows"]
+        keys = {row["name"]: row["key"] for row in mythic}
+        base = [path for path in tables.rglob("*.json") if "feat" in str(path.relative_to(tables)) and "MYTHIC" not in path.name]
+        base_text = "".join(path.read_text() for path in base)
+        for name in ["Weapon Finesse (Mythic)", "Guided Hand (Mythic)"]:
+            self.assertEqual(DAC.DISPOSITION[name], DAC.NO_INPUT_MYTHIC, name)
+            self.assertEqual(keys[name], name.removesuffix(" (Mythic)"), name)
+            self.assertIn(json.dumps(keys[name]), base_text, f"{name}: its key names a base feat")
+
     def test_check_fails_on_a_rule_with_no_disposition(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = _tree(tmp)

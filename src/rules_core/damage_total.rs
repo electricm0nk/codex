@@ -954,7 +954,7 @@ pub fn resolve_weapon_damage_breakdown(
     equipment_effects: &EquipmentEffects,
     str_modifier: i16,
 ) -> Vec<WeaponDamageBreakdown> {
-    weapon_rows(character, corpus, equipment_effects, str_modifier, ActiveState::EquippedActive, &[], &[], &[])
+    weapon_rows(character, corpus, equipment_effects, str_modifier, ActiveState::EquippedActive, &CopyFactsIn { quantities: &[], sizes: &[], damage_overrides: &[], bow_ratings: &[] })
 }
 
 /// SD-41 E1.4: the in-hand rows of [`resolve_weapon_damage_breakdown`] (unchanged, first), then
@@ -972,14 +972,16 @@ pub fn resolve_weapon_damage_breakdown_with_carried(
     quantities: &[(CopyKey, u32)],
     sizes: &[(CopyKey, crate::rules_core::size::SizeCategory)],
 ) -> Vec<WeaponDamageBreakdown> {
-    resolve_weapon_damage_breakdown_with_copies(character, corpus, equipment_effects, str_modifier, quantities, sizes, &[])
+    resolve_weapon_damage_breakdown_with_copies(character, corpus, equipment_effects, str_modifier, quantities, sizes, &[], &[])
 }
 
 /// SD-42 E4.2 (`decisions.md §6, §24`): [`resolve_weapon_damage_breakdown_with_carried`] with
 /// `damage_overrides`, the die each named copy deals instead of its record's (the equipment-sets
 /// file's `damage_override`, as written). The one place the engine reads it: a copy it names rolls
 /// that die whatever its record or size says; a die that does not read as dice leaves `base_dice`
-/// absent and the text in `damage_override`.
+/// absent and the text in `damage_override`. `bow_ratings` are the composite ratings the copies'
+/// kept lines state ([`composite_bow_rating`]): the Strength a composite bow adds to its damage.
+#[allow(clippy::too_many_arguments)]
 pub fn resolve_weapon_damage_breakdown_with_copies(
     character: &CharacterInput,
     corpus: &SourcePackageContent,
@@ -988,9 +990,11 @@ pub fn resolve_weapon_damage_breakdown_with_copies(
     quantities: &[(CopyKey, u32)],
     sizes: &[(CopyKey, crate::rules_core::size::SizeCategory)],
     damage_overrides: &[(CopyKey, String)],
+    bow_ratings: &[(CopyKey, i16)],
 ) -> Vec<WeaponDamageBreakdown> {
-    let mut rows = weapon_rows(character, corpus, equipment_effects, str_modifier, ActiveState::EquippedActive, quantities, sizes, damage_overrides);
-    rows.extend(weapon_rows(character, corpus, equipment_effects, str_modifier, ActiveState::SelectedInactive, quantities, sizes, damage_overrides));
+    let copies = CopyFactsIn { quantities, sizes, damage_overrides, bow_ratings };
+    let mut rows = weapon_rows(character, corpus, equipment_effects, str_modifier, ActiveState::EquippedActive, &copies);
+    rows.extend(weapon_rows(character, corpus, equipment_effects, str_modifier, ActiveState::SelectedInactive, &copies));
     rows.extend(unarmed_strike_row(character, corpus, equipment_effects, str_modifier));
     rows
 }
@@ -1107,6 +1111,9 @@ pub enum DamageAbilityHolder {
     /// The feature `class_id` grants from `from_level`, unless a held archetype replaces it (its
     /// record's tag `replaced_by`, as `SwashbucklerFinesse`).
     ClassFeature { class_id: &'static str, from_level: u8, replaced_by: Option<&'static str> },
+    /// The copy's own composite rating (`EQMOD BOWSTR|n`, [`composite_bow_rating`]): every bow holds
+    /// the rule, and [`DamageAbilityTerm::StrengthUpToRating`] adds nothing to a copy that states none.
+    CopyBowRating,
 }
 
 /// Which weapons a [`DamageAbilityRule`] reaches.
@@ -1135,6 +1142,21 @@ pub enum DamageAbilityTerm {
     /// Dexterity added (`DAMAGE|DEX`); `rising` adds 1 per four class levels past the holder's
     /// `from_level` (`DEX+max(0,(GunslingerLvl-5)/4)`).
     DexterityAdded { rising: bool },
+    /// Strength added to a weapon that adds none of its own (a bow): the wielder's whole modifier
+    /// (`DAMAGE|STR`, adaptive), or up to the copy's rating (`MIN(%CHOICE,STR)`, composite), a
+    /// penalty in full either way. One Strength entry however many rules reach the bow.
+    StrengthAdded { up_to_rating: bool },
+}
+
+/// The composite rating a copy's kept lines state (`EQMOD BOWSTR|+2`, or the catalog key
+/// `Special Quality ~ Composite Bow Strength Rating|2`, as the PCGen import writes them), `None` when
+/// no line states one.
+pub fn composite_bow_rating(properties: &[String]) -> Option<i16> {
+    properties.iter().find_map(|line| {
+        let (key, rating) = line.strip_prefix("EQMOD ")?.split_once('|')?;
+        matches!(key.trim(), "BOWSTR" | "Special Quality ~ Composite Bow Strength Rating").then_some(())?;
+        rating.trim().trim_start_matches('+').parse().ok()
+    })
 }
 
 /// One rule of the census of what changes the ability a weapon adds to its damage
@@ -1255,6 +1277,25 @@ pub const DAMAGE_ABILITY_RULES: &[DamageAbilityRule] = &[
         counts_as_piercing: false,
         term: DamageAbilityTerm::DexterityForStrength,
     },
+    // Before the composite rating: an adaptive bow is rated at its wielder's Strength.
+    DamageAbilityRule {
+        source: "Adaptive",
+        book: RuleSetId::Ue,
+        holder: DamageAbilityHolder::WeaponProperty("Special Ability ~ Adaptive ~ Ranged"),
+        weapon: DamageAbilityWeapon::Carrying,
+        one_handed: false,
+        counts_as_piercing: false,
+        term: DamageAbilityTerm::StrengthAdded { up_to_rating: false },
+    },
+    DamageAbilityRule {
+        source: "Composite Bow Strength Rating",
+        book: RuleSetId::Crb,
+        holder: DamageAbilityHolder::CopyBowRating,
+        weapon: DamageAbilityWeapon::Typed("Bow"),
+        one_handed: false,
+        counts_as_piercing: false,
+        term: DamageAbilityTerm::StrengthAdded { up_to_rating: true },
+    },
 ];
 
 /// The class the Swashbuckler Weapon Training term reads its level from.
@@ -1310,6 +1351,7 @@ fn ability_rule_reaches(
         DamageAbilityHolder::ClassFeature { class_id, from_level, replaced_by } => {
             class_level(character, class_id) >= from_level && !replaced_by.is_some_and(|tag| archetype_replaces(character, tag))
         }
+        DamageAbilityHolder::CopyBowRating => true,
     };
     held && match weapon {
         DamageAbilityWeapon::Carrying => true,
@@ -1560,6 +1602,7 @@ fn damage_rule_effects(
     applied_modifiers: &[String],
     wield: Option<WieldCategory>,
     strength: i16,
+    bow_rating: Option<i16>,
 ) -> Vec<DamageRollFeatEffect> {
     use crate::rules_core::pilot_compute::{ability_modifier, apply_human_ability_bonus};
     let rules = damage_ability_rules_reaching(character, record, applied_modifiers, wield);
@@ -1589,6 +1632,18 @@ fn damage_rule_effects(
         };
         effects.push(DamageRollFeatEffect { feat_key, damage_bonus: dexterity + step, table_cell: cell(rule.book, rule.source) });
     }
+    let bow = rules.iter().find_map(|rule| match rule.term {
+        DamageAbilityTerm::StrengthAdded { up_to_rating: false } => Some((rule, strength, None)),
+        DamageAbilityTerm::StrengthAdded { up_to_rating: true } => bow_rating.map(|rating| (rule, strength.min(rating), Some(rating))),
+        _ => None,
+    });
+    if let Some((rule, value, rating)) = bow {
+        let feat_key = match rating {
+            Some(rating) => format!("{}: Strength {strength:+} up to the bow's rating {rating:+}", rule.source),
+            None => format!("{}: Strength {strength:+}", rule.source),
+        };
+        effects.push(DamageRollFeatEffect { feat_key, damage_bonus: value, table_cell: cell(rule.book, rule.source) });
+    }
     if let Some(training) = swashbuckler_weapon_training_reaching(character, record, applied_modifiers, wield) {
         effects.push(DamageRollFeatEffect {
             feat_key: "Swashbuckler Weapon Training".to_owned(),
@@ -1612,18 +1667,24 @@ fn swashbuckler_weapon_training_reaching(
     (training > 0 && piercing_melee(character, record, applied_modifiers, wield)).then_some(training)
 }
 
+/// What the equipment-sets file states per copy, as [`weapon_rows`] reads it.
+struct CopyFactsIn<'a> {
+    quantities: &'a [(CopyKey, u32)],
+    sizes: &'a [(CopyKey, crate::rules_core::size::SizeCategory)],
+    damage_overrides: &'a [(CopyKey, String)],
+    bow_ratings: &'a [(CopyKey, i16)],
+}
+
 /// One breakdown per weapon selection in `state`, in input order.
-#[allow(clippy::too_many_arguments)]
 fn weapon_rows(
     character: &CharacterInput,
     corpus: &SourcePackageContent,
     equipment_effects: &EquipmentEffects,
     str_modifier: i16,
     state: ActiveState,
-    quantities: &[(CopyKey, u32)],
-    sizes: &[(CopyKey, crate::rules_core::size::SizeCategory)],
-    damage_overrides: &[(CopyKey, String)],
+    copies: &CopyFactsIn,
 ) -> Vec<WeaponDamageBreakdown> {
+    let CopyFactsIn { quantities, sizes, damage_overrides, bow_ratings } = copies;
     let feat_effects: Vec<DamageRollFeatEffect> = character
         .chosen
         .selected_feats
@@ -1660,7 +1721,8 @@ fn weapon_rows(
             let mut feat_effects = feat_effects.clone();
             if let Some(record) = equipment_converted_resolve(weapon_item_id, corpus) {
                 let wield = strength.as_ref().map(|part| part.wield_category);
-                feat_effects.extend(damage_rule_effects(character, record, &selection.applied_modifiers, wield, str_modifier));
+                let bow_rating = bow_ratings.iter().find(|(copy, _)| *copy == key).map(|(_, rating)| *rating);
+                feat_effects.extend(damage_rule_effects(character, record, &selection.applied_modifiers, wield, str_modifier, bow_rating));
             }
 
             Some(WeaponDamageBreakdown {
@@ -2311,7 +2373,7 @@ mod carried_weapon_tests {
         let swords = || vec![select("Longsword (Base)", ActiveState::EquippedActive, &[]), select("Longsword (Base)", ActiveState::EquippedActive, &[])];
         let held = rows(swords(), |i, c, e, s| {
             let first = CopyKey { item_id: "Longsword (Base)".to_owned(), bonus: 0, ordinal: 0 };
-            resolve_weapon_damage_breakdown_with_copies(i, c, e, s, &[], &[(first.clone(), SizeCategory::Large)], &[(first, "2d4".to_owned())])
+            resolve_weapon_damage_breakdown_with_copies(i, c, e, s, &[], &[(first.clone(), SizeCategory::Large)], &[(first, "2d4".to_owned())], &[])
         });
         let dice: Vec<Option<DiceExpression>> = held.iter().filter(|row| !row.unarmed).map(|row| row.base_dice.as_ref().map(|dice| dice.base_dice)).collect();
         assert_eq!(dice, vec![Some(DiceExpression { count: 2, die_size: 4 }), Some(DiceExpression { count: 1, die_size: 8 })], "{held:#?}");
@@ -2323,7 +2385,7 @@ mod carried_weapon_tests {
 
         let words = rows(vec![select("Longsword (Base)", ActiveState::EquippedActive, &[])], |i, c, e, s| {
             let first = CopyKey { item_id: "Longsword (Base)".to_owned(), bonus: 0, ordinal: 0 };
-            resolve_weapon_damage_breakdown_with_copies(i, c, e, s, &[], &[], &[(first, "1d6 fire".to_owned())])
+            resolve_weapon_damage_breakdown_with_copies(i, c, e, s, &[], &[], &[(first, "1d6 fire".to_owned())], &[])
         });
         assert_eq!((words[0].base_dice.as_ref(), words[0].damage_override.as_deref()), (None, Some("1d6 fire")), "{words:#?}");
     }
@@ -2338,7 +2400,7 @@ mod carried_weapon_tests {
         let before = rows(loadout(), |i, c, e, s| resolve_weapon_damage_breakdown_with_carried(i, c, e, s, &[], &[]));
         let other = rows(loadout(), |i, c, e, s| {
             let elsewhere = CopyKey { item_id: "Longsword (Base)".to_owned(), bonus: 1, ordinal: 5 };
-            resolve_weapon_damage_breakdown_with_copies(i, c, e, s, &[], &[], &[(elsewhere, "2d4".to_owned())])
+            resolve_weapon_damage_breakdown_with_copies(i, c, e, s, &[], &[], &[(elsewhere, "2d4".to_owned())], &[])
         });
         assert_eq!(other, before);
         assert!(before.iter().all(|row| row.damage_override.is_none()));
@@ -2703,7 +2765,7 @@ mod damage_ability_rule_tests {
         let selection = &input.chosen.equipment_selections[0];
         let copy = copy_keys([(selection.item_id.as_str(), 0)]).remove(0);
         let overrides: Vec<(CopyKey, String)> = die.map(|die| (copy, die.to_owned())).into_iter().collect();
-        let weapon = resolve_weapon_damage_breakdown_with_copies(input, &corpus, &effects, 0, &[], &[], &overrides).remove(0);
+        let weapon = resolve_weapon_damage_breakdown_with_copies(input, &corpus, &effects, 0, &[], &[], &overrides, &[]).remove(0);
         let bonuses: Vec<(String, i16)> = weapon.feat_effects.iter().map(|feat| (feat.feat_key.clone(), feat.damage_bonus)).collect();
         weapon_damage_total_row(
             weapon.base_dice.as_ref().map(|dice| dice.weapon_record_key.as_str()).unwrap_or(&weapon.weapon_item_id),
@@ -2849,6 +2911,63 @@ mod damage_ability_rule_tests {
         assert_eq!(total(&rogue("Dagger (Base)"), None).value, 0, "not the chosen weapon");
     }
 
+    /// The bow's damage total for a character of Strength modifier `strength`, its copy rated `rating`
+    /// (the equipment-sets file's `EQMOD BOWSTR|n` line, read by [`composite_bow_rating`]).
+    fn bow_total(input: &CharacterInput, strength: i16, rating: Option<i16>) -> ComputationExplanation {
+        let corpus = load_equipment_corpus(&[
+            BookCorpusRoot { book_id: "core_rulebook", dir: Path::new("data/corpus/core_rulebook") },
+            BookCorpusRoot { book_id: "ultimate_equipment", dir: Path::new("data/corpus/ultimate_equipment") },
+        ]);
+        let effects = compute_equipment_effects(&input.chosen.equipment_selections, &corpus);
+        let selection = &input.chosen.equipment_selections[0];
+        let copy = copy_keys([(selection.item_id.as_str(), 0)]).remove(0);
+        let ratings: Vec<(CopyKey, i16)> = rating.map(|rating| (copy, rating)).into_iter().collect();
+        let weapon = resolve_weapon_damage_breakdown_with_copies(input, &corpus, &effects, strength, &[], &[], &[], &ratings).remove(0);
+        let bonuses: Vec<(String, i16)> = weapon.feat_effects.iter().map(|feat| (feat.feat_key.clone(), feat.damage_bonus)).collect();
+        weapon_damage_total_row(
+            &weapon.weapon_item_id,
+            weapon.base_dice.as_ref().map(|dice| dice.base_dice),
+            weapon.str_modifier.as_ref().map(|part| (part.str_damage_modifier, format!("{:?}", part.wield_category))),
+            weapon.weapon_enhancement.as_ref().map(|part| part.damage_bonus),
+            Some(0),
+            &bonuses,
+        )
+        .expect("a bow has dice")
+    }
+
+    /// Composite Bow Strength Rating (CRB p.147, `MIN(%CHOICE,STR)`): a composite longbow (+2) adds
+    /// Strength up to its rating, and a Strength penalty in full; a copy with no rating adds nothing.
+    #[test]
+    fn a_composite_bows_rating_caps_the_strength_it_adds_to_damage() {
+        let bow = character(FIGHTER, &[], &[], "Longbow (Composite)", &[]);
+        let strong = bow_total(&bow, 4, Some(2));
+        assert_eq!(strong.value, 2, "{}", strong.detail);
+        assert!(strong.detail.contains("Composite Bow Strength Rating"), "{}", strong.detail);
+        assert_eq!(bow_total(&bow, 1, Some(2)).value, 1, "Strength below the rating");
+        assert_eq!(bow_total(&bow, -1, Some(2)).value, -1, "a penalty applies in full");
+        assert_eq!(bow_total(&bow, 4, None).value, 0, "no rating on the copy");
+    }
+
+    /// Adaptive (UE): the bow is rated at its wielder's Strength, whatever rating the copy states.
+    #[test]
+    fn an_adaptive_bow_adds_the_wielders_strength_to_damage() {
+        let bow = character(FIGHTER, &[], &[], "Longbow (Composite)", &["Special Ability ~ Adaptive ~ Ranged"]);
+        let row = bow_total(&bow, 4, Some(2));
+        assert_eq!(row.value, 4, "{}", row.detail);
+        assert!(row.detail.contains("Adaptive"), "{}", row.detail);
+    }
+
+    /// The rating as the equipment-sets file keeps it: PCGen's short key or its catalog key, `+` or not.
+    #[test]
+    fn composite_bow_rating_reads_the_copys_bowstr_line() {
+        let lines = |line: &str| vec![line.to_owned()];
+        assert_eq!(composite_bow_rating(&lines("EQMOD BOWSTR|+2")), Some(2));
+        assert_eq!(composite_bow_rating(&lines("EQMOD BOWSTR|5")), Some(5));
+        assert_eq!(composite_bow_rating(&lines("EQMOD Special Quality ~ Composite Bow Strength Rating|3")), Some(3));
+        assert_eq!(composite_bow_rating(&lines("Keen edge")), None);
+        assert_eq!(composite_bow_rating(&lines("EQMOD BOWSTR")), None, "no rating stated");
+    }
+
     const IMPROVED_CRITICAL_LONGSWORD: [(&str, &str); 1] = [("choice:improved_critical_target", "weapon:Longsword")];
     const KEEN: &str = "Special Ability ~ Keen ~ Weapon";
 
@@ -2858,7 +2977,7 @@ mod damage_ability_rule_tests {
         let effects = compute_equipment_effects(&input.chosen.equipment_selections, &corpus);
         let selection = &input.chosen.equipment_selections[0];
         let copy = copy_keys([(selection.item_id.as_str(), 0)]).remove(0);
-        let weapon = resolve_weapon_damage_breakdown_with_copies(input, &corpus, &effects, 0, &[], &[], &[(copy, "2d4".to_owned())]).remove(0);
+        let weapon = resolve_weapon_damage_breakdown_with_copies(input, &corpus, &effects, 0, &[], &[], &[(copy, "2d4".to_owned())], &[]).remove(0);
         (weapon.critical_threat_range.map(|range| range.critical_threat_range), weapon.critical_multiplier.map(|m| m.critical_multiplier))
     }
 

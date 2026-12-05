@@ -119,10 +119,13 @@ def rules_table_rows(root: Path, rows: dict[str, dict]) -> None:
 
 APPLIED_DAMAGE = "applied: damage_total::DAMAGE_ABILITY_RULES"
 APPLIED_ATTACK = "applied: the attack rows (damage_total::ATTACK_ABILITY_RULES)"
-OPEN_MYTHIC = ("open: a mythic feat no input can hold: its KEY is the base feat's (a saved feat cannot say which) "
-               "and no input records a mythic tier (MythicTierLevel)")
-OPEN_BOW = ("open: a bow's Strength to damage: the copy's rating (EQMOD BOWSTR|n) is kept as text in the "
-            "equipment-sets file, which reaches the engine only through the hub")
+# Proved by `python3 scripts/tests/test_damage_ability_census.py` (the mythic rows' keys) and the hub's
+# duplicate-feat tests (`feat_duplicate_*`): what makes the 2 mythic rows unreachable, not a carve-out.
+NO_INPUT_MYTHIC = ("no input holds it: the mythic feat's catalog KEY is its base feat's (Weapon Finesse, Guided Hand), "
+                   "so a pick saves the base feat's key, which the feat guard refuses a second time "
+                   "(character_hub::duplicate_feat_refusal); the PCGen import keeps a CATEGORY=Mythic Feat line as a "
+                   "custom feat; and no input records a mythic tier (MythicTierLevel) - 2 of the census's 2 mythic rows")
+APPLIED_BOW = APPLIED_DAMAGE + " (Strength on a bow: the copy's EQMOD BOWSTR|n, damage_total::composite_bow_rating)"
 NO_WEAPON_ROW = "no weapon row: an attack (natural, blast, bomb, hex) the sheet holds no weapon row for"
 NOT_A_ROLL = "not a weapon roll: the ability changes a check, a DC, a skill or one roll a day"
 
@@ -152,11 +155,11 @@ DISPOSITION = {
     "Crossbow Training Selection": APPLIED_DAMAGE,
     "Weapon Choice": APPLIED_DAMAGE + " (Finesse Training, the Unchained Rogue's weapon choice)",
     "Finesse Training": APPLIED_DAMAGE + " (through its weapon choice)",
-    "Weapon Finesse (Mythic)": OPEN_MYTHIC,
-    "Guided Hand (Mythic)": OPEN_MYTHIC,
-    "Composite Bow Strength Rating": OPEN_BOW,
-    "Bowstr": OPEN_BOW,
-    "Adaptive": OPEN_BOW,
+    "Weapon Finesse (Mythic)": NO_INPUT_MYTHIC,
+    "Guided Hand (Mythic)": NO_INPUT_MYTHIC,
+    "Composite Bow Strength Rating": APPLIED_BOW,
+    "Bowstr": APPLIED_BOW,
+    "Adaptive": APPLIED_DAMAGE + " (an adaptive bow: Strength in full)",
     **{name: NO_WEAPON_ROW for name in [
         "Bomb", "Blackstar Bomb*", "Throw Anything", "KB Selector", "Dark Studies", "Emotional Intensity",
         "Prehensile Hair", "Mind Blade Finesse", "Focused Offense", "Dragon Bite", "Shifter Claw", "Rock Throwing",
