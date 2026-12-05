@@ -1,29 +1,33 @@
-ui-smoke (1)
-  apps/desktop/scripts/ui-smoke/spec.json
+ui-smoke (0)
 registrations (2)
   apps/desktop/src-tauri/src/main.rs
   apps/desktop/src-tauri/tests/old_save_loads_unchanged.rs
 boundary (1)
   apps/desktop/src/boundary/starfinderCreation.ts
 producers (0)
-tests (5)
+tests (4)
   apps/desktop/src-tauri/tests/every_character_root_writer_mirrors.rs
-  apps/desktop/src/characterHub/SystemMarketDialog.test.ts
   apps/desktop/src/characterHub/starfinderChoicesModel.test.ts
   apps/desktop/src/characterHub/starfinderCreationModel.test.ts
   apps/desktop/src/characterHub/starfinderLevelUpModel.test.ts
-callers (9)
+callers (12)
   apps/desktop/src-tauri/src/sf_adapter.rs
   apps/desktop/src-tauri/src/sf_choices.rs
   apps/desktop/src-tauri/src/sf_creation.rs
   apps/desktop/src-tauri/src/sf_level_up.rs
-  apps/desktop/src/characterHub/CharacterHubPage.tsx
-  apps/desktop/src/characterHub/StarfinderChoicesPanel.tsx
-  apps/desktop/src/characterHub/StarfinderCreateForm.tsx
-  apps/desktop/src/characterHub/StarfinderLevelUpDialog.tsx
+  crates/codex-ingest/src/pcgen_import/sheet_rule/mod.rs
+  crates/codex-ingest/src/pcgen_import/sheet_rule/pool_link.rs
+  data/starfinder-1e/sheet_rules/_vars/v16b355a43c428daa.json
+  data/starfinder-1e/sheet_rules/core/ability/technomancer_class_feature_cache_capacitor.json
+  data/starfinder-1e/var_names.json
   scripts/slow-tier.tsv
-docs (123)
+  src/rules_core/ability_budget.rs
+  src/rules_core/feat_budget.rs
+docs (140)
   docs/architecture/desktop-app.md
+  docs/retro/events/sd43-e3.18.jsonl
+  docs/retro/events/sd43-e3.27.jsonl
+  docs/retro/events/stc45-e6.2.jsonl
   docs/stc/stc-37-starfinder-1e/artifacts/epic_4a/E4a.1_logs/desktop.log
   docs/stc/stc-37-starfinder-1e/artifacts/epic_4a/E4a.2_logs/desktop-full.log
   docs/stc/stc-37-starfinder-1e/artifacts/epic_4a/E4a.3_logs/desktop-full.log
@@ -68,26 +72,38 @@ docs (123)
   docs/stc/stc-41-gear-and-equipment-sets/artifacts/epic_2/E2.7_cycle_receipt.md
   docs/stc/stc-42-pcgen-import-and-campaign-folder/artifacts/epic_4/E4.14_cycle_receipt.md
   docs/stc/stc-42-pcgen-import-and-campaign-folder/artifacts/epic_5/E5.1/logs/desktop.log
+  docs/stc/stc-43-market-inventory-and-abilities/artifacts/cycle_0/sd43-workflow.js
   docs/stc/stc-43-market-inventory-and-abilities/artifacts/epic_0/rest-and-house-rules.md
+  docs/stc/stc-43-market-inventory-and-abilities/artifacts/epic_3/E3.14/no_offer_members.py
+  docs/stc/stc-43-market-inventory-and-abilities/artifacts/epic_3/E3.14_cycle_receipt.md
+  docs/stc/stc-43-market-inventory-and-abilities/artifacts/epic_3/E3.18/feat_side.patch
+  docs/stc/stc-43-market-inventory-and-abilities/artifacts/epic_3/E3.18_cycle_receipt.md
+  docs/stc/stc-43-market-inventory-and-abilities/artifacts/epic_3/E3.21_cycle_receipt.md
   docs/stc/stc-43-market-inventory-and-abilities/artifacts/epic_3/E3.27_cycle_receipt.md
+  docs/stc/stc-43-market-inventory-and-abilities/artifacts/epic_3/E3.29_cycle_receipt.md
   docs/stc/stc-43-market-inventory-and-abilities/artifacts/epic_3/E3.31_cycle_receipt.md
+  docs/stc/stc-43-market-inventory-and-abilities/artifacts/epic_7/E7.2/retro-summary.json
+  docs/stc/stc-43-market-inventory-and-abilities/epic-breakdown.md
+  docs/stc/stc-43-market-inventory-and-abilities/kanban.md
   docs/stc/stc-43-market-inventory-and-abilities/progress.md
   docs/stc/stc-44-test-and-package-hygiene/artifacts/epic_0/E0.3/hits.tsv
   docs/stc/stc-44-test-and-package-hygiene/artifacts/epic_3/verdicts.tsv
   docs/stc/stc-44-test-and-package-hygiene/artifacts/epic_4/E4.2/before-path-reads.tsv
   docs/stc/stc-44-test-and-package-hygiene/artifacts/epic_4/E4.2/files-you-own.txt
   docs/stc/stc-44-test-and-package-hygiene/artifacts/epic_4/E4.2/path-read-dispositions.tsv
-  docs/stc/stc-44-test-and-package-hygiene/artifacts/epic_4/E4.3/prose-map.jsonl
   docs/stc/stc-44-test-and-package-hygiene/artifacts/epic_4/E4.3/wave2/desktop-test.log
   docs/stc/stc-44-test-and-package-hygiene/artifacts/epic_4/E4.3/wave2/guard-hits.tsv
   docs/stc/stc-44-test-and-package-hygiene/artifacts/epic_4/E4.3/wave3/desktop-test.log
   docs/stc/stc-44-test-and-package-hygiene/artifacts/epic_4/E4.4a/desktop-test.log
+  docs/stc/stc-45-abilities-feedback/artifacts/cycle_0/C0_cycle_receipt.md
   docs/stc/stc-45-abilities-feedback/artifacts/cycle_0/workflow.js
   docs/stc/stc-45-abilities-feedback/artifacts/epic_0/e0.8/files_you_own.txt
   docs/stc/stc-45-abilities-feedback/artifacts/epic_1/e1.4/files_you_own.txt
   docs/stc/stc-45-abilities-feedback/artifacts/epic_1/e1.5/files_you_own.txt
   docs/stc/stc-45-abilities-feedback/artifacts/epic_2/E2.11_cycle_receipt.md
+  docs/stc/stc-45-abilities-feedback/artifacts/epic_2/E2.2_cycle_receipt.md
   docs/stc/stc-45-abilities-feedback/artifacts/epic_2/e2.11/files_you_own.txt
+  docs/stc/stc-45-abilities-feedback/artifacts/epic_2/e2.11/pathfinder-map.tsv
   docs/stc/stc-45-abilities-feedback/artifacts/epic_2/e2.13/full_suite.log
   docs/stc/stc-45-abilities-feedback/artifacts/epic_2/e2.5/desktop-suite.log
   docs/stc/stc-45-abilities-feedback/artifacts/epic_2/e2.6/desktop-suite.log
@@ -130,6 +146,9 @@ docs (123)
   docs/stc/stc-45-abilities-feedback/artifacts/epic_6/e6.4/r13-green-2.log
   docs/stc/stc-45-abilities-feedback/artifacts/epic_6/e6.4/r13-red-unit.log
   docs/stc/stc-45-abilities-feedback/artifacts/epic_6/e6.4/r13-red.log
+  docs/stc/stc-45-abilities-feedback/artifacts/epic_6/e6.4/r14-census.log
+  docs/stc/stc-45-abilities-feedback/artifacts/epic_6/e6.4/r14-green-unit.log
+  docs/stc/stc-45-abilities-feedback/artifacts/epic_6/e6.4/r14-red-unit.log
   docs/stc/stc-45-abilities-feedback/artifacts/epic_6/e6.4/red.log
   docs/stc/stc-45-abilities-feedback/artifacts/epic_8/E8.10/desktop-suite-attempt2.log
   docs/stc/stc-45-abilities-feedback/artifacts/epic_8/E8.10/desktop-suite.log
@@ -145,5 +164,4 @@ docs (123)
   docs/stc/stc-45-abilities-feedback/intake.md
   docs/testing/test-inventory.md
   docs/testing/test-inventory.tsv
-  docs/testing/ui-smoke-inventory.md
-total files: 141
+total files: 159
