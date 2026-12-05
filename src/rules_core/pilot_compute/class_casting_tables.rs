@@ -130,13 +130,36 @@ pub(super) fn tabled_spells_known(class_id: &str, class_level: u8) -> Option<Vec
     }
 }
 
+/// The tabled-caster levels a held record gives a character with no level in the class: its
+/// `SpellcastingLevels` rule (PCGen's `BONUS:PCLEVEL`). The Investigator's Psychic Detective
+/// archetype applies `TEMPLATE:Psychic Detective`, whose `BONUS:PCLEVEL|Psychic
+/// Detective|classlevel("Investigator")` makes it a psychic detective of its Investigator level
+/// (`oa_templates.lst:10`).
+fn granted_casting_levels(input: &CharacterInput) -> Vec<CharacterClassLevel> {
+    use crate::rules_core::sheet_rule::{evaluate_expr, held_set, BonusTarget, CharacterFacts, EvalContext, HeldSeed, SheetValue};
+    let Ok(package) = crate::rules_core::sheet_rule_package::package() else { return Vec::new() };
+    let facts = CharacterFacts::from_record(input);
+    let held = held_set(package, &HeldSeed::from_record(input), &facts);
+    held.rules
+        .keys()
+        .filter(|id| !held.removed.contains(*id))
+        .filter_map(|id| {
+            let rule = package.rule(id)?;
+            let (Some(BonusTarget::SpellcastingLevels(class)), SheetValue::Number(expr)) = (&rule.target, &rule.value) else { return None };
+            tabled_caster(class)?;
+            let level = u8::try_from(evaluate_expr(expr, &held, package, &facts, EvalContext::default()).trunc()).ok().filter(|level| *level > 0)?;
+            Some(CharacterClassLevel { class_id: format!("class:{class}"), level })
+        })
+        .collect()
+}
+
 /// The known-spell count of every tabled caster whose own class code polices none (Oracle and
 /// Inquisitor have their own rule): a spell recorded as known under the class counts at its level
 /// on the class's list, and a level holding more than the table's number plus the Custom tab's
 /// `spells_known` grants is refused. A spell off the list has no level here; the add path's class
 /// list gate answers for it.
 pub(super) fn diagnose_tabled_caster_known_counts(input: &CharacterInput, diagnostics: &mut Vec<ComputationDiagnostic>) {
-    for class_level in &input.chosen.class_levels {
+    for class_level in input.chosen.class_levels.iter().chain(&granted_casting_levels(input)) {
         let class_id = class_level.class_id.as_str();
         let Some(caster) = tabled_caster(class_id) else { continue };
         if matches!(caster.slug, "oracle" | "inquisitor") {
@@ -636,5 +659,45 @@ mod known_count_tests {
             diagnose_tabled_caster_known_counts(&input, &mut diagnostics);
             assert!(diagnostics.is_empty(), "{slug}: the grant lifts it: {diagnostics:?}");
         }
+    }
+
+    /// An Investigator 1 holding the Psychic Detective archetype casts as a psychic detective of its
+    /// Investigator level (the archetype applies `TEMPLATE:Psychic Detective`, whose
+    /// `BONUS:PCLEVEL|Psychic Detective|classlevel("Investigator")` is `oa_templates.lst:10`): a third
+    /// 1st-level spell past the table's two is refused, and a `spells_known` grant of one lifts it.
+    /// Without the archetype the Investigator has no psychic detective count to police.
+    #[test]
+    fn an_investigator_with_the_psychic_detective_archetype_is_held_to_the_psychic_detective_known_count() {
+        let class_id = "class:psychic_detective";
+        let list = class_spell_list_entries(class_id).expect("a spell list");
+        let mut input = load_character_input_fixture(include_str!("../../../tests/fixtures/rules_core/pf1_human_fighter_level1_ge06_deterministic_input.txt"))
+            .character_input
+            .expect("the fixture loads");
+        input.chosen.class_levels = vec![CharacterClassLevel { class_id: "class:investigator".to_owned(), level: 1 }];
+        input.chosen.spells_selected = list
+            .iter()
+            .filter(|(_, spell_level)| *spell_level == 1)
+            .take(3)
+            .map(|(spell, _)| SpellSelection { spell_id: (*spell).to_owned(), source_class_id: class_id.to_owned(), acquisition_mode: AcquisitionMode::Known })
+            .collect();
+        let mut diagnostics = Vec::new();
+        diagnose_tabled_caster_known_counts(&input, &mut diagnostics);
+        assert!(diagnostics.is_empty(), "no archetype, no psychic detective count: {diagnostics:?}");
+
+        input.chosen.selected_choices.push(SelectedChoice {
+            choice_set_id: crate::rules_core::archetype_resolver::ARCHETYPE_CHOICE_ID.to_owned(),
+            selection_id: "occult_adventures:class_feature:investigator_archetype_psychic_detective".to_owned(),
+        });
+        let mut diagnostics = Vec::new();
+        diagnose_tabled_caster_known_counts(&input, &mut diagnostics);
+        assert!(
+            diagnostics.len() == 1 && diagnostics[0].message.contains("3 distinct spells known but only 2 slots") && diagnostics[0].message.contains("Psychic Detective level 1"),
+            "the archetype holds the Investigator to the Psychic Detective table: {diagnostics:?}"
+        );
+
+        input.chosen.selected_choices.push(SelectedChoice { choice_set_id: GRANTED_SPELLS_KNOWN_CHOICE_ID.to_owned(), selection_id: format!("{class_id}:1:1") });
+        let mut diagnostics = Vec::new();
+        diagnose_tabled_caster_known_counts(&input, &mut diagnostics);
+        assert!(diagnostics.is_empty(), "the grant lifts it: {diagnostics:?}");
     }
 }

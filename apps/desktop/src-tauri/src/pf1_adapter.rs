@@ -1795,26 +1795,41 @@ mod tests {
     /// The casters with a spells-known table in `class_casting_tables` and no rule of their own class
     /// code that the hub can hold: the add one past the 1st-level known count is refused, the
     /// class-list switch does not lift it, and a `spells_known:<class>:1` grant admits it as the
-    /// class's own spell. Guardian Naga, Spirit Naga, Sorcerer/Cleric (Arcane) and Psychic Detective
-    /// reach no class chassis, so the hub refuses every change to one before any count; their rule is
+    /// class's own spell. The Psychic Detective is an Investigator holding the archetype whose record
+    /// carries `TEMPLATE:Psychic Detective` (the oracle gives the class no chassis of its own).
+    /// Guardian Naga, Spirit Naga and Sorcerer/Cleric (Arcane) are host-only classes (a naga race, a
+    /// creature kit) whose hub path waits on the operator's ruling; their rule is
     /// `class_casting_tables`' own test.
     #[test]
     fn a_spell_past_the_known_count_of_a_tabled_caster_is_refused_the_class_list_switch_does_not_lift_it_and_a_spells_known_grant_does() {
         use crate::character_custom::{load_character_custom_at_root, save_character_custom_at_root, CustomGrantDto};
         use codex::rules_core::rules_catalog::class_spell_levels::class_spell_list_entries;
         const AT: &str = "2026-12-05T00:00:00Z";
-        // The class level each first knows a 1st-level spell at (the Medium's table opens it at 4).
-        for (slug, level) in [("summoner", 1), ("medium", 4), ("mesmerist", 1), ("occultist", 1), ("psychic", 1), ("spiritualist", 1)] {
+        // (caster, the class the character takes, the archetype that makes it the caster, the class
+        // level its table first opens 1st-level spells at: the Medium's at 4).
+        for (slug, host, archetype, level) in [
+            ("summoner", "summoner", None, 1),
+            ("medium", "medium", None, 4),
+            ("mesmerist", "mesmerist", None, 1),
+            ("occultist", "occultist", None, 1),
+            ("psychic", "psychic", None, 1),
+            ("spiritualist", "spiritualist", None, 1),
+            ("psychic_detective", "investigator", Some("occult_adventures:class_feature:investigator_archetype_psychic_detective"), 1),
+        ] {
             let class_id = format!("class:{slug}");
             let root = tempdir(&format!("known-count-{slug}"));
             let mut envelope = seed_envelope(&format!("known-count-{slug}"), level);
             let request = CreateCharacterRequest {
-                class_id: class_id.clone(),
+                class_id: format!("class:{host}"),
                 ability_scores: AbilityScoresDto { strength: 16, dexterity: 16, constitution: 16, intelligence: 16, wisdom: 16, charisma: 16 },
                 ..request_for(&format!("known-count-{slug}"), level)
             };
             envelope.character_input = compose_character_input(&request);
             SavedCharacterStore::save(&envelope, &root).expect("save");
+            if let Some(archetype) = archetype {
+                let response = crate::abilities::add_ability_selection_at_root(&root, "archetype", archetype, AT).expect("the archetype add runs");
+                assert!(matches!(response, CreateCharacterResponse::Saved { .. }), "{slug}: the {host} saves the archetype: {response:?}");
+            }
             let held = |spell: &str| -> Vec<(String, AcquisitionMode)> {
                 let input = SavedCharacterStore::load(&root).unwrap().character_input;
                 input.chosen.spells_selected.into_iter().filter(|s| s.spell_id == spell).map(|s| (s.source_class_id, s.acquisition_mode)).collect()
