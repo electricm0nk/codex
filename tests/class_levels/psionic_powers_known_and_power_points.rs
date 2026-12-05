@@ -24,7 +24,8 @@ const CASES: &[(&str, u8, i16, i16, i16)] = &[
     ("cryptic", 1, 2, 1, 1),
     ("dread", 1, 2, 1, 1),
     // `MarksmanPowersKnown|min(9,floor((3*MarksmanPKL-1)/4))` (up_abilities_class.lst:322)
-    ("marksman", 2, 4, 1, 1),
+    // Marksman level 2: base 1+1 (the ladder summed), bonus (3 x 2)/2 = 3.
+    ("marksman", 2, 5, 1, 1),
     ("psion", 1, 3, 3, 1),
     ("psychic_warrior", 1, 2, 1, 1),
     // `TacticianPowersKnown|TacticianPKL` (up_abilities_class.lst:908)
@@ -32,6 +33,33 @@ const CASES: &[(&str, u8, i16, i16, i16)] = &[
     // `VitalistPowersKnown|1+floor((VitalistPKL+1)/2)` (up_abilities_class.lst:948)
     ("vitalist", 1, 3, 2, 1),
     ("wilder", 1, 3, 1, 1),
+    // The two Gifted Blade pseudo-classes (the Soulknife archetype's manifesting): a pseudo-class
+    // level is the manifester level, the Soulknife level less 2. `Gifted Blade Power Points`
+    // (up_abilities_class.lst:2184): no base points below `GiftedBladePPL` 4, bonus
+    // (WIS modifier x (PPL-2))/2 = (3 x 1)/2 = 1.
+    ("gifted_blade", 1, 1, 1, 1),
+    ("gifted_blade_marksman_power_list", 1, 1, 1, 1),
+    // `Psychic Fist Power Points` (up_abilities_class.lst:1431): base 1, bonus (3 x 1)/2 = 1.
+    ("psychic_fist", 1, 2, 1, 1),
+    // `Sighted Seeker Power Points` (up_abilities_class.lst:1475): base 2, bonus 1.
+    ("sighted_seeker", 1, 3, 1, 1),
+    // `War Mind Power Points` (up_abilities_class.lst:1569): base 2, bonus 1.
+    ("war_mind", 1, 3, 1, 1),
+    // The `Unlocked Talent` feat (up_feats.lst:345): "You gain 2 power points and one 1st-level
+    // power"; its pseudo-class row `KNOWN:0,1` (up_classes.lst:1306).
+    ("unlocked_talent", 1, 2, 1, 1),
+];
+
+/// The pinned oracle's `KNOWN:` rows (`up_classes.lst`) by class level, summed (powers known) and
+/// counted less the 0-level column (the highest power level): Gifted Blade @575, Psychic Fist @1048,
+/// Sighted Seeker @1122 and War Mind @1254 (the prestige rows read with `<Class>OwnManifesting` 1).
+/// The engine's rows come from each class's `Manifesting Variables` formulas, a second derivation.
+const KNOWN_TABLES: &[(&str, &[i16], &[i16])] = &[
+    ("gifted_blade", &[1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 5, 6, 6, 6, 7, 7, 7, 7], &[1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4]),
+    ("gifted_blade_marksman_power_list", &[1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 5, 6, 6, 6, 7, 7, 7, 7], &[1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4]),
+    ("psychic_fist", &[1, 2, 3, 4, 5, 6, 7, 8, 9, 10], &[1, 1, 2, 2, 3, 3, 4, 4, 5, 5]),
+    ("sighted_seeker", &[1, 3, 4, 5, 6, 7, 8, 10, 11, 12], &[1, 1, 1, 2, 2, 2, 3, 3, 4, 4]),
+    ("war_mind", &[1, 2, 2, 3, 3, 4, 4, 5, 5, 6], &[1, 1, 1, 2, 2, 3, 3, 4, 4, 5]),
 ];
 
 fn input(class_name: &str, level: u8) -> CharacterInput {
@@ -59,6 +87,37 @@ fn each_psionic_class_reads_its_power_points_and_powers_known_at_its_first_manif
         }
     }
     assert!(wrong.is_empty(), "{}", wrong.join("\n"));
+}
+
+/// The powers known and highest power level of each pseudo-class and prestige class, at every class
+/// level its `KNOWN:` table covers, equal the table (every ability score 20, so no score caps the level).
+#[test]
+fn each_psionic_pseudo_and_prestige_class_reads_its_known_table_at_every_level() {
+    let mut wrong = Vec::new();
+    for &(class, known, highest) in KNOWN_TABLES {
+        for (index, (&known, &highest)) in known.iter().zip(highest).enumerate() {
+            let level = u8::try_from(index + 1).unwrap();
+            let mut input = input(class, level);
+            input.chosen.ability_scores.wisdom = 20;
+            let computation = compute_pilot_base_chassis(&input);
+            let read = (row(&computation, class, "powers_known"), row(&computation, class, "max_power_level"));
+            if read != (Some(known), Some(highest)) {
+                wrong.push(format!("{class} {level}: (powers known, highest level) {read:?}, expected {:?}", (known, highest)));
+            }
+        }
+    }
+    assert!(wrong.is_empty(), "{}", wrong.join("\n"));
+}
+
+/// A class's power points are its base ladder summed to its level, plus the bonus: PCGen adds every
+/// `BONUS:VAR|BasePowerPoints|n|PREVARGTEQ:<Class>PPL,k` row whose level is reached. Psion level 5,
+/// Intelligence 16: 2+4+5+6+8 = 25, plus (3 x 5)/2 = 7, is 32; Psychic Warrior level 5, Wisdom 16:
+/// 1+1+2+2+2 = 8, plus 7, is 15; War Mind level 10, Wisdom 16: 2+3+4+5+6+8+9+10+11+12 = 70, plus 15, is 85.
+#[test]
+fn a_psionic_class_power_points_are_its_base_ladder_summed_to_its_level() {
+    for (class, level, points) in [("psion", 5, 32), ("psychic_warrior", 5, 15), ("war_mind", 10, 85)] {
+        assert_eq!(row(&compute_pilot_base_chassis(&input(class, level)), class, "power_points"), Some(points), "{class} {level}");
+    }
 }
 
 /// Each psionic class's power list is the converted `power` records' `CLASSES:` tag: a class the

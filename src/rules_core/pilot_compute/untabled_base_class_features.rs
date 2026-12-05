@@ -475,7 +475,7 @@ mod untabled_base_class_feature_roster_wiring_tests {
         let int_mod = (int_score - 10) / 2;
         assert_eq!(
             value("class_feature.untabled.cryptic.cryptic_manifesting.power_points"),
-            12 + (int_mod * 20) / 2,
+            128 + (int_mod * 20) / 2, // the base ladder summed to level 20
         );
         assert_eq!(
             value("class_feature.untabled.cryptic.cryptic_manifesting.powers_known"),
@@ -521,7 +521,7 @@ mod untabled_base_class_feature_roster_wiring_tests {
         let cha_score = input.chosen.ability_scores.charisma;
         assert_eq!(
             value("class_feature.untabled.dread.dread_manifesting.power_points"),
-            12 + (3 * 20) / 2,
+            128 + (3 * 20) / 2, // the base ladder summed to level 20
         );
         assert_eq!(value("class_feature.untabled.dread.dread_manifesting.powers_known"), 20);
         assert_eq!(
@@ -560,7 +560,7 @@ mod untabled_base_class_feature_roster_wiring_tests {
         let wis_score = input.chosen.ability_scores.wisdom; // fixture default 12, modifier +1
         assert_eq!(
             value("class_feature.untabled.marksman.marksman_manifesting.power_points"),
-            6 + 20 / 2, // ladder value 6 + (WIS modifier 1 * level)/2
+            70 + 20 / 2, // the base ladder summed to level 20 (70) + (WIS modifier 1 * level)/2
         );
         assert_eq!(
             value("class_feature.untabled.marksman.marksman_manifesting.powers_known"),
@@ -603,7 +603,7 @@ mod untabled_base_class_feature_roster_wiring_tests {
                 "class_feature.untabled.psychic_warrior.psychic_warrior_manifesting.\
 power_points"
             ),
-            12 + 20 / 2, // ladder value 12 + (WIS modifier 1 * level)/2
+            128 + 20 / 2, // the base ladder summed to level 20 (128) + (WIS modifier 1 * level)/2
         );
         assert_eq!(
             value(
@@ -735,7 +735,7 @@ max_power_level"
         let int_score = input.chosen.ability_scores.intelligence;
         assert_eq!(
             value("class_feature.untabled.tactician.tactician_manifesting.power_points"),
-            32 + (3 * 20) / 2,
+            343 + (3 * 20) / 2, // the base ladder summed to level 20
         );
         assert_eq!(
             value("class_feature.untabled.tactician.tactician_manifesting.powers_known"),
@@ -787,7 +787,7 @@ max_power_level"
         let wis_score = input.chosen.ability_scores.wisdom;
         assert_eq!(
             value("class_feature.untabled.vitalist.vitalist_manifesting.power_points"),
-            32 + (3 * 20) / 2,
+            343 + (3 * 20) / 2, // the base ladder summed to level 20
         );
         assert_eq!(
             value("class_feature.untabled.vitalist.vitalist_manifesting.powers_known"),
@@ -831,7 +831,7 @@ max_power_level"
         let cha_score = input.chosen.ability_scores.charisma; // fixture default 8, modifier -1
         assert_eq!(
             value("class_feature.untabled.wilder.wilder_manifesting.power_points"),
-            32 + -20 / 2, // ladder value 32 + (CHA modifier -1 * level)/2
+            343 + -20 / 2, // the base ladder summed to level 20 (343) + (CHA modifier -1 * level)/2
         );
         assert_eq!(
             value("class_feature.untabled.wilder.wilder_manifesting.powers_known"),
@@ -1249,8 +1249,8 @@ max_power_level"
                 .unwrap_or_else(|| panic!("expected explanation {id}, got: {:?}", computation.explanations))
                 .value
         };
-        // base ladder at level 20 = 32, bonus (5*20)/2 = 50.
-        assert_eq!(value("class_feature.untabled.psion.psion_manifesting.power_points"), 82);
+        // base ladder summed to level 20 = 343, bonus (5*20)/2 = 50.
+        assert_eq!(value("class_feature.untabled.psion.psion_manifesting.power_points"), 393);
     }
 
     /// Below level 1 (the character's own lowest possible class level in

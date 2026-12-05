@@ -194,6 +194,69 @@ pub(super) fn diagnose_tabled_caster_known_counts(input: &CharacterInput, diagno
     }
 }
 
+/// Power points, powers known and highest power level (`<class>_manifesting.*` rows, the ids the
+/// Spells tab and the printed spell page read) for the psionic classes whose own class code grounds
+/// none: the two Gifted Blade pseudo-classes (the Soulknife archetype's manifesting; a pseudo-class
+/// level is the manifester level, the Soulknife level less 2), the prestige classes Psychic Fist,
+/// Sighted Seeker and War Mind (their 1st-level `Own Manifesting` choice: the class manifests from
+/// its own table), and the Unlocked Talent feat's pseudo-class. Each number is the class's
+/// `<Class> Power Points` and `<Class> Manifesting Variables` lines (`up_abilities_class.lst`
+/// @2184-2185, @1431-1432, @1475-1476, @1569-1570; the feat `up_feats.lst:345`), with Wisdom the
+/// key ability (`<Class>PrimeStat|WIS`, `up_classes.lst`). A level past a class's table reads its
+/// last row, as PCGen keeps a level row in force.
+pub(super) fn explain_psionic_manifesting_without_a_class_table(
+    input: &CharacterInput,
+    ability_modifiers: &AbilityModifiers,
+    explanations: &mut Vec<ComputationExplanation>,
+) {
+    // Each prestige ladder row is the base points one level adds (`BONUS:VAR|BasePowerPoints|n`).
+    const PSYCHIC_FIST: [i16; 10] = [1, 2, 3, 4, 5, 8, 8, 12, 12, 16];
+    const SIGHTED_SEEKER: [i16; 10] = [2, 3, 4, 5, 8, 8, 12, 12, 16, 16];
+    const WAR_MIND: [i16; 10] = [2, 3, 4, 5, 6, 8, 9, 10, 11, 12];
+    let (wis, cap) = (ability_modifiers.wisdom, input.chosen.ability_scores.wisdom - 10);
+    for class_level in &input.chosen.class_levels {
+        let Some(slug) = class_level.class_id.strip_prefix("class:") else { continue };
+        let level = i16::from(class_level.level);
+        let prestige = |ladder: &[i16; 10]| {
+            let m = level.min(10);
+            (m, ladder[..usize::try_from(m).unwrap_or(0)].iter().sum::<i16>() + (wis * m) / 2)
+        };
+        let (points, known, highest, rule) = match slug {
+            "gifted_blade" | "gifted_blade_marksman_power_list" => {
+                // `GiftedBladePPL`, `PKL` and `MPL` are the Soulknife level; pseudo-class level 18 is Soulknife 20.
+                let s = (level + 2).min(20);
+                let base: i16 = [(4, 3), (7, 6), (11, 10), (14, 13), (17, 16)].iter().filter(|(at, _)| s >= *at).map(|(_, less)| s - less).sum();
+                let bonus = if s >= 3 { (wis * (s - 2)) / 2 } else { 0 };
+                let known = ((s - 1) / 2).min(4) + ((s - 8).max(0) / 3).min(3);
+                (base + bonus, known, ((s + 1) / 4).min(4).min(cap), format!("Soulknife level {s}: base points by `GiftedBladePPL`, + (Wisdom modifier {wis} x {})/2; known min(4,(PKL-1)/2)+min(3,(PKL-8)/3); highest min(4,(MPL+1)/4, Wisdom score - 10)", (s - 2).max(0)))
+            }
+            "psychic_fist" => {
+                let (m, points) = prestige(&PSYCHIC_FIST);
+                (points, m, ((m + 1) / 2).min(cap), format!("Own Manifesting, manifester level {m}: base ladder summed + (Wisdom modifier {wis} x {m})/2; known {m}; highest min((ML+1)/2, Wisdom score - 10)"))
+            }
+            "sighted_seeker" => {
+                // PCGen's cap reads `SightedSeekeerPLStatScore`, a variable defined nowhere; the Wisdom score is read, as for the other classes.
+                let (m, points) = prestige(&SIGHTED_SEEKER);
+                (points, m + (m + 4) / 6, (((m + 2) / 3).min(3) + m / 9).min(cap), format!("Own Manifesting, manifester level {m}: base ladder summed + (Wisdom modifier {wis} x {m})/2; known ML+(ML+4)/6; highest min(3,(ML+2)/3)+ML/9, at most Wisdom score - 10"))
+            }
+            "war_mind" => {
+                let (m, points) = prestige(&WAR_MIND);
+                (points, 1 + m / 2, (m / 2).max(1).min(cap), format!("Own Manifesting, manifester level {m}: base ladder summed + (Wisdom modifier {wis} x {m})/2; known 1+ML/2; highest max(1,ML/2), at most Wisdom score - 10"))
+            }
+            "unlocked_talent" => (2, 1, 1, "the Unlocked Talent feat: 2 power points and one 1st-level power".to_owned()),
+            _ => continue,
+        };
+        let name = slug.split('_').map(|word| word[..1].to_ascii_uppercase() + &word[1..]).collect::<Vec<_>>().join(" ");
+        for (what, value, label) in [("power_points", points, "power points per day"), ("powers_known", known, "powers known"), ("max_power_level", highest, "highest power level")] {
+            explanations.push(ComputationExplanation {
+                id: format!("class_feature.untabled.{slug}.{slug}_manifesting.{what}"),
+                value,
+                detail: format!("{name} level {} Manifesting: {value} {label} ({rule})", class_level.level),
+            });
+        }
+    }
+}
+
 /// The count of powers a psionic class may know (Ultimate Psionics): its `<class>_manifesting.powers_known`
 /// engine row, one number for every power level, plus the Custom tab's `spells_known:<class>:<level>`
 /// grants at any level. A character recording more distinct powers as known under the class than

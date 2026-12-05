@@ -179,6 +179,11 @@ fn power_lists() -> &'static std::collections::BTreeMap<String, Vec<(String, u8)
                 }
             }
         }
+        // Classes that manifest from another class's list (`SPELLLIST:1|<Class>`, `up_classes.lst`).
+        for (class, from) in [("psychic_fist", "psychic_warrior"), ("war_mind", "psychic_warrior"), ("gifted_blade_marksman_power_list", "marksman"), ("unlocked_talent", "psion")] {
+            let powers = lists.get(&format!("class:{from}")).cloned().unwrap_or_default();
+            lists.entry(format!("class:{class}")).or_default().extend(powers);
+        }
         for list in lists.values_mut() {
             list.sort();
             list.dedup_by(|a, b| a.0 == b.0);

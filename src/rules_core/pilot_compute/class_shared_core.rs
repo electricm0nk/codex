@@ -2093,6 +2093,7 @@ pub fn compute_pilot_base_chassis(input: &CharacterInput) -> PilotBaseChassisCom
 
     class_casting_tables::explain_tabled_caster_spell_rows(input, &ability_modifiers, &mut explanations);
     class_casting_tables::diagnose_tabled_caster_known_counts(input, &mut diagnostics);
+    class_casting_tables::explain_psionic_manifesting_without_a_class_table(input, &ability_modifiers, &mut explanations);
     class_casting_tables::diagnose_psionic_powers_known(input, &explanations, &mut diagnostics);
 
     explain_human_pilot_race_seam(input, &ability_modifiers, &mut explanations, &mut diagnostics);

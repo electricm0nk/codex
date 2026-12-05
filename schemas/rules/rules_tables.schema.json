@@ -1483,7 +1483,7 @@
       "type": "object"
     },
     "PowerPointsBaseRow": {
-      "description": "One level of a psionic class's base power-point ladder: the `*_power_points_total` value with an ability modifier of 0 (the bonus term is `(mod * level) / 2`, so 0 leaves the base).",
+      "description": "One level of a psionic class's base power-point ladder: the points that level adds (PCGen's `BONUS:VAR|BasePowerPoints|n|PREVARGTEQ:<Class>PPL,level` row). The base at a level is the sum of the rows up to it; `*_power_points_total` adds `(mod * level) / 2`.",
       "properties": {
         "base_power_points": {
           "format": "int16",
