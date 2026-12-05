@@ -5038,7 +5038,6 @@ pf_Rogue	weapon.sap.mult	2	absent	weapon-line-parts-no-engine-row	sheet
 pf_Rogue	weapon.sling.attack.1	11	absent	iterative-attack-row-not-read	sheet
 pf_Rogue	weapon.sling.basedamage	1d3	absent	weapon-line-parts-no-engine-row	sheet
 pf_Rogue	weapon.sling.category	Simple-Ranged	absent	weapon-line-parts-no-engine-row	sheet
-pf_Rogue	weapon.sling.damage	1d3+1	1d3	weapon-damage-ability	sheet
 pf_Rogue	weapon.sling.mult	2	absent	weapon-line-parts-no-engine-row	sheet
 pf_goldielocks	ability.bite	held	absent	monster-character-refused	sheet
 pf_goldielocks	ability.blindsense	held	absent	monster-character-refused	sheet

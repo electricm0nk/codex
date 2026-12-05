@@ -5054,7 +5054,6 @@ pf_Rogue	weapon.sap.mult	2	absent
 pf_Rogue	weapon.sling.attack.1	11	absent
 pf_Rogue	weapon.sling.basedamage	1d3	absent
 pf_Rogue	weapon.sling.category	Simple-Ranged	absent
-pf_Rogue	weapon.sling.damage	1d3+1	1d3
 pf_Rogue	weapon.sling.mult	2	absent
 pf_goldielocks	ability.bite	held	absent
 pf_goldielocks	ability.blindsense	held	absent
