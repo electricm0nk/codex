@@ -3271,12 +3271,24 @@ fn push_racial_and_class_skill_rows(sheet: &mut LoadSavedCharacterResponse) {
 /// copy's penalty (`size_penalties`, one per `weapon_damage` row) are in its attack row
 /// (`combat.weapon_attack_bonus.<weapon>`), the total the sheet and the print read. A later copy of
 /// the kind with its own `copy_row` (E4.15) gets `combat.weapon_attack_bonus.<copy_row>`, from the
-/// kind's row before any copy's terms. Runs after [`push_weapon_damage_total_rows`] names the copies.
+/// kind's row before any copy's terms. The same terms reach each attack of the weapon's full attack
+/// and each range band (`combat.weapon_iterative_attack.<weapon>.<n>`, `combat.weapon_range_band.<weapon>.<band>`),
+/// so attack 1 is the attack row; a copy's rows go beside its copy row (`<copy_row>.<n>`).
+/// Runs after [`push_weapon_damage_total_rows`] names the copies.
 fn push_weapon_attack_enhancement(sheet: &mut LoadSavedCharacterResponse, size_penalties: &[i16]) {
     use codex::rules_core::damage_total::weapon_feat_damage_row_id;
     const ATTACK: &str = "combat.weapon_attack_bonus.";
-    // Each kind's row before any bonus, and the bonus its row took.
-    let mut kinds: Vec<(String, i16, String, i16)> = Vec::new();
+    const FULL_ATTACK: [&str; 2] = ["combat.weapon_iterative_attack.", "combat.weapon_range_band."];
+    // The kind's full-attack and range-band rows (`<prefix><slug>.<n>`), as the engine filed them.
+    let full_attack_rows = |explanations: &[ExplanationDto], slug: &str| -> Vec<ExplanationDto> {
+        explanations
+            .iter()
+            .filter(|row| FULL_ATTACK.iter().any(|prefix| row.id.strip_prefix(prefix).and_then(|rest| rest.strip_prefix(slug)).and_then(|rest| rest.strip_prefix('.')).is_some_and(|n| n.parse::<u8>().is_ok())))
+            .cloned()
+            .collect()
+    };
+    // Each kind's row before any bonus, the bonus its row took, and its full-attack rows before it.
+    let mut kinds: Vec<(String, i16, String, i16, Vec<ExplanationDto>)> = Vec::new();
     let mut extra: Vec<ExplanationDto> = Vec::new();
     for (index, weapon) in sheet.weapon_damage.iter().enumerate() {
         let Some(key) = weapon.weapon_record_key.as_deref() else { continue };
@@ -3293,22 +3305,49 @@ fn push_weapon_attack_enhancement(sheet: &mut LoadSavedCharacterResponse, size_p
         let id = weapon_feat_damage_row_id(key).replacen("combat.weapon_damage_bonus.", ATTACK, 1);
         match kinds.iter().find(|(kind, ..)| *kind == id) {
             None => {
+                let slug = id[ATTACK.len()..].to_owned();
+                let full = full_attack_rows(&sheet.explanations, &slug);
                 let Some(row) = sheet.explanations.iter_mut().find(|row| row.id == id) else { continue };
-                kinds.push((id, row.value, row.detail.clone(), bonus));
+                kinds.push((id, row.value, row.detail.clone(), bonus, full));
                 if bonus != 0 {
                     row.value += bonus;
                     row.detail = with_attack_terms(&row.detail, &words);
+                    for row in sheet.explanations.iter_mut() {
+                        if let Some(full) = kinds.last().and_then(|kind| kind.4.iter().find(|full| full.id == row.id)) {
+                            *row = with_full_attack_terms(full, bonus, &words);
+                        }
+                    }
                 }
             }
-            Some((_, base, detail, taken)) if *taken != bonus => {
+            Some((kind, base, detail, taken, full)) if *taken != bonus => {
                 if let Some(copy_row) = &weapon.copy_row {
                     extra.push(ExplanationDto { id: format!("{ATTACK}{copy_row}"), value: base + bonus, detail: with_attack_terms(detail, &words) });
+                    let slug = &kind[ATTACK.len()..];
+                    extra.extend(full.iter().map(|row| ExplanationDto {
+                        id: row.id.replacen(&format!(".{slug}."), &format!(".{copy_row}."), 1),
+                        ..with_full_attack_terms(row, bonus, &words)
+                    }));
                 }
             }
             Some(_) => {}
         }
     }
     sheet.explanations.extend(extra);
+}
+
+/// A full-attack or range-band row with the weapon's own attack terms (`bonus`, named in `words`)
+/// added: its value, and the attacks its detail prints first (`+11/+6/+1: range band 1 ...`).
+fn with_full_attack_terms(row: &ExplanationDto, bonus: i16, words: &str) -> ExplanationDto {
+    if bonus == 0 {
+        return row.clone();
+    }
+    let value = row.value + bonus;
+    let printed = row.detail.split_once(':').and_then(|(head, tail)| {
+        let attacks: Option<Vec<String>> = head.split('/').map(|attack| attack.parse::<i16>().ok().map(|attack| format!("{:+}", attack + bonus))).collect();
+        attacks.map(|attacks| format!("{}:{tail}", attacks.join("/")))
+    });
+    let terms = words.trim_start_matches("; ").replace("; ", " and ");
+    ExplanationDto { id: row.id.clone(), value, detail: format!("{} Plus {terms}: {value:+}.", printed.unwrap_or_else(|| row.detail.clone())) }
 }
 
 /// SD-43 E6.4: with a weapon in each hand, the two-weapon attacks (CRB Table 8-7), each its weapon's
@@ -15000,6 +15039,34 @@ mod tests {
         assert_eq!(after, before);
         let dagger = loaded.weapon_damage.iter().find(|w| w.weapon_record_key.as_deref() == Some("Dagger (Base)")).unwrap();
         assert_eq!((dagger.enhancement_attack_bonus, dagger.enhancement_damage_bonus), (Some(2), Some(2)));
+    }
+
+    /// A weapon's `+N` reaches each attack of its full attack and each range band: Aldric at base
+    /// attack +11 with a `+1` on his Longsword reads three iterative rows, the first his attack row,
+    /// each 5 apart; a carried `+2` Longsword reads its own three beside its own attack row; a `+2`
+    /// Dagger's first range band is its attack row.
+    #[test]
+    fn iterative_attacks_hold_the_weapons_own_enhancement_and_each_copys_own() {
+        let (dir, root) = enhancement_rows_aldric("iterative-enhancement");
+        mutate_saved_character_at_root(&root, "2026-12-05T00:00:00Z", |input| input.chosen.class_levels[0].level = 11).expect("save");
+        enhancement_attach(&root, "item:longsword", "Special Ability ~ +1 ~ Weapon");
+        enhancement_buy(&root, MARKET_SWORD, ActiveState::SelectedInactive, 2);
+        enhancement_buy(&root, "Dagger (Base)", ActiveState::EquippedActive, 2);
+        let loaded = load_saved_character_at_root(&root).unwrap();
+        std::fs::remove_dir_all(&dir).ok();
+        let value = |id: &str| loaded.explanations.iter().find(|row| row.id == id).map(|row| row.value);
+        let full_attack = |key: &str| (1..=4).map_while(|n| value(&format!("combat.weapon_iterative_attack.{key}.{n}"))).collect::<Vec<_>>();
+        let copy = loaded.weapon_damage.iter().find_map(|w| w.copy_row.clone().filter(|_| w.enhancement_attack_bonus == Some(2) && w.weapon_record_key.as_deref() == Some(MARKET_SWORD)));
+        let copy = copy.unwrap_or_else(|| panic!("the +2 sword's copy row: {:?}", loaded.weapon_damage));
+        for key in ["longsword", copy.as_str()] {
+            let attack = value(&format!("combat.weapon_attack_bonus.{key}")).unwrap_or_else(|| panic!("no attack row for {key}"));
+            assert_eq!(full_attack(key), [attack, attack - 5, attack - 10], "{key}: three attacks, the first its attack row");
+        }
+        assert_eq!(value(&format!("combat.weapon_attack_bonus.{copy}")), value("combat.weapon_attack_bonus.longsword").map(|v| v + 1), "+2 against +1");
+        assert_eq!(value("combat.weapon_range_band.dagger.1"), value("combat.weapon_attack_bonus.dagger"), "the Dagger's first band is its attack");
+        let band = loaded.explanations.iter().find(|row| row.id == "combat.weapon_range_band.dagger.1").expect("the Dagger's first band");
+        let printed: Vec<String> = full_attack("dagger").iter().map(|attack| format!("{attack:+}")).collect();
+        assert!(band.detail.starts_with(&format!("{}:", printed.join("/"))), "the band prints each attack with its +2: {}", band.detail);
     }
 
     /// SD-40 E2.14: a thrown weapon carries its record's range increment (the Dagger's 10 ft.)
