@@ -16,8 +16,9 @@ The number is used again. The first STC-46 of this repo (Solaris Arcanum) moved 
 > rules libraries that finished their initial runs, so we need to develop the front end engine so that it can
 > connect to them."
 
-The lead reads "Astra Arcanum" as the Solaris Arcanum pack (`electricm0nk/codex-solaris-arcanum`). The operator did
-not say so. Confirm at scoping.
+"Astra Arcanum" is the Solaris Arcanum pack (`electricm0nk/codex-solaris-arcanum`). Operator, 2026-12-05: *"you were
+correct about solaris - they changed the name during development."* Which name the pack uses now is to be read
+from that repo.
 
 ## Objective
 
