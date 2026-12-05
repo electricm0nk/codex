@@ -122,7 +122,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E5.MC | Merge check for Epic 5 | fable | complete | E5.6, E5.7 | editor | all | — | B | `artifacts/epic_5/E5.MC_cycle_receipt.md` / `0c05bbd5a5` (attempt 1 `declined`: E5.7 was `todo`) |
 | E6.1 | The Starfinder choice census | opus | complete | C0 | systems | 1 | — | C | `artifacts/epic_6/E6.1_cycle_receipt.md` / `6a9e3adce6` |
 | E6.2 | The ability code takes a game system | fable | complete | E6.1, E2.MC | systems | 1 | — | C | `artifacts/epic_6/E6.2_cycle_receipt.md` / `c5cb565faa` |
-| E6.3 | The Starfinder Abilities tab | opus | todo | E6.2 | systems | 1 | — | C | |
+| E6.3 | The Starfinder Abilities tab | opus | complete | E6.2 | systems | 1 | — | C | `artifacts/epic_6/E6.3_cycle_receipt.md` / `2833b4b736` |
 | E6.4 | Starfinder picks can be made and changed, with gates and counts | opus | todo | E6.3 | systems | 1 | — | C | |
 | E6.5 | Starfinder skill ranks | opus | todo | E6.4 | systems | 1 | — | C | |
 | E6.MC | Merge check for Epic 6 | fable | todo | E6.5 | systems | all | — | C | |
