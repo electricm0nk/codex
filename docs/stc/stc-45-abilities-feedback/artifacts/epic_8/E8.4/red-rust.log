@@ -1,0 +1,27 @@
+run_tests.sh: running here (test-01 held, test-02 held)
+   Compiling codex v0.1.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-spells)
+   Compiling codex-desktop v0.45.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-spells/apps/desktop/src-tauri)
+   Compiling codex-ingest v0.1.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-spells/crates/codex-ingest)
+    Finished `test` profile [optimized] target(s) in 3m 25s
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/codex_desktop-101a584240131c41)
+
+running 1 test
+test character_ledger::tests::the_level_history_serves_each_spells_way_in ... FAILED
+
+failures:
+
+---- character_ledger::tests::the_level_history_serves_each_spells_way_in stdout ----
+
+thread 'character_ledger::tests::the_level_history_serves_each_spells_way_in' (1439619) panicked at src/character_ledger.rs:997:9:
+assertion `left == right` failed
+  left: Null
+ right: "add"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    character_ledger::tests::the_level_history_serves_each_spells_way_in
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1542 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--bin codex-desktop`
