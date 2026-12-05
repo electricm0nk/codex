@@ -1,0 +1,135 @@
+run_tests.sh: running on guest test-02 at b7656b7726eb4380fb312bb501318d3443659eef plus the uncommitted tree
+   Compiling proc-macro2 v1.0.106
+   Compiling quote v1.0.46
+   Compiling serde_core v1.0.228
+   Compiling serde v1.0.228
+   Compiling serde_json v1.0.150
+   Compiling memchr v2.8.3
+   Compiling schemars v0.8.22
+   Compiling dyn-clone v1.0.20
+   Compiling syn v2.0.119
+   Compiling serde_derive_internals v0.29.1
+   Compiling serde_derive v1.0.228
+   Compiling schemars_derive v0.8.22
+   Compiling codex v0.1.0 (/home/ubuntu/trees/stc45-spells)
+    Finished `test` profile [optimized] target(s) in 1m 01s
+     Running tests/class_levels/main.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/class_levels-ed44c28246fa9e4f)
+
+running 5 tests
+test psionic_powers_known_and_power_points::each_psionic_class_holds_its_power_list ... FAILED
+test psionic_powers_known_and_power_points::a_psionic_class_power_points_are_its_base_ladder_summed_to_its_level ... FAILED
+test psionic_powers_known_and_power_points::a_psionic_class_knowing_one_power_past_its_count_is_refused_and_a_spells_known_grant_lifts_it ... FAILED
+test psionic_powers_known_and_power_points::each_psionic_class_reads_its_power_points_and_powers_known_at_its_first_manifesting_level ... FAILED
+test psionic_powers_known_and_power_points::each_psionic_pseudo_and_prestige_class_reads_its_known_table_at_every_level ... FAILED
+
+failures:
+
+---- psionic_powers_known_and_power_points::each_psionic_class_holds_its_power_list stdout ----
+
+thread 'psionic_powers_known_and_power_points::each_psionic_class_holds_its_power_list' (184599) panicked at tests/class_levels/psionic_powers_known_and_power_points.rs:129:9:
+gifted_blade_marksman_power_list: no power list
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- psionic_powers_known_and_power_points::a_psionic_class_power_points_are_its_base_ladder_summed_to_its_level stdout ----
+
+thread 'psionic_powers_known_and_power_points::a_psionic_class_power_points_are_its_base_ladder_summed_to_its_level' (184598) panicked at tests/class_levels/psionic_powers_known_and_power_points.rs:118:9:
+assertion `left == right` failed: psion 5
+  left: Some(15)
+ right: Some(32)
+
+---- psionic_powers_known_and_power_points::a_psionic_class_knowing_one_power_past_its_count_is_refused_and_a_spells_known_grant_lifts_it stdout ----
+
+thread 'psionic_powers_known_and_power_points::a_psionic_class_knowing_one_power_past_its_count_is_refused_and_a_spells_known_grant_lifts_it' (184597) panicked at tests/class_levels/psionic_powers_known_and_power_points.rs:162:9:
+gifted_blade: one over is refused: []
+
+---- psionic_powers_known_and_power_points::each_psionic_class_reads_its_power_points_and_powers_known_at_its_first_manifesting_level stdout ----
+
+thread 'psionic_powers_known_and_power_points::each_psionic_class_reads_its_power_points_and_powers_known_at_its_first_manifesting_level' (184600) panicked at tests/class_levels/psionic_powers_known_and_power_points.rs:88:5:
+gifted_blade 1: (power points, powers known, highest level) (None, None, None), expected (1, 1, 1)
+gifted_blade_marksman_power_list 1: (power points, powers known, highest level) (None, None, None), expected (1, 1, 1)
+psychic_fist 1: (power points, powers known, highest level) (None, None, None), expected (2, 1, 1)
+sighted_seeker 1: (power points, powers known, highest level) (None, None, None), expected (3, 1, 1)
+war_mind 1: (power points, powers known, highest level) (None, None, None), expected (3, 1, 1)
+unlocked_talent 1: (power points, powers known, highest level) (None, None, None), expected (2, 1, 1)
+
+---- psionic_powers_known_and_power_points::each_psionic_pseudo_and_prestige_class_reads_its_known_table_at_every_level stdout ----
+
+thread 'psionic_powers_known_and_power_points::each_psionic_pseudo_and_prestige_class_reads_its_known_table_at_every_level' (184617) panicked at tests/class_levels/psionic_powers_known_and_power_points.rs:108:5:
+gifted_blade 1: (powers known, highest level) (None, None), expected (1, 1)
+gifted_blade 2: (powers known, highest level) (None, None), expected (1, 1)
+gifted_blade 3: (powers known, highest level) (None, None), expected (2, 1)
+gifted_blade 4: (powers known, highest level) (None, None), expected (2, 1)
+gifted_blade 5: (powers known, highest level) (None, None), expected (3, 2)
+gifted_blade 6: (powers known, highest level) (None, None), expected (3, 2)
+gifted_blade 7: (powers known, highest level) (None, None), expected (4, 2)
+gifted_blade 8: (powers known, highest level) (None, None), expected (4, 2)
+gifted_blade 9: (powers known, highest level) (None, None), expected (5, 3)
+gifted_blade 10: (powers known, highest level) (None, None), expected (5, 3)
+gifted_blade 11: (powers known, highest level) (None, None), expected (5, 3)
+gifted_blade 12: (powers known, highest level) (None, None), expected (6, 3)
+gifted_blade 13: (powers known, highest level) (None, None), expected (6, 4)
+gifted_blade 14: (powers known, highest level) (None, None), expected (6, 4)
+gifted_blade 15: (powers known, highest level) (None, None), expected (7, 4)
+gifted_blade 16: (powers known, highest level) (None, None), expected (7, 4)
+gifted_blade 17: (powers known, highest level) (None, None), expected (7, 4)
+gifted_blade 18: (powers known, highest level) (None, None), expected (7, 4)
+gifted_blade_marksman_power_list 1: (powers known, highest level) (None, None), expected (1, 1)
+gifted_blade_marksman_power_list 2: (powers known, highest level) (None, None), expected (1, 1)
+gifted_blade_marksman_power_list 3: (powers known, highest level) (None, None), expected (2, 1)
+gifted_blade_marksman_power_list 4: (powers known, highest level) (None, None), expected (2, 1)
+gifted_blade_marksman_power_list 5: (powers known, highest level) (None, None), expected (3, 2)
+gifted_blade_marksman_power_list 6: (powers known, highest level) (None, None), expected (3, 2)
+gifted_blade_marksman_power_list 7: (powers known, highest level) (None, None), expected (4, 2)
+gifted_blade_marksman_power_list 8: (powers known, highest level) (None, None), expected (4, 2)
+gifted_blade_marksman_power_list 9: (powers known, highest level) (None, None), expected (5, 3)
+gifted_blade_marksman_power_list 10: (powers known, highest level) (None, None), expected (5, 3)
+gifted_blade_marksman_power_list 11: (powers known, highest level) (None, None), expected (5, 3)
+gifted_blade_marksman_power_list 12: (powers known, highest level) (None, None), expected (6, 3)
+gifted_blade_marksman_power_list 13: (powers known, highest level) (None, None), expected (6, 4)
+gifted_blade_marksman_power_list 14: (powers known, highest level) (None, None), expected (6, 4)
+gifted_blade_marksman_power_list 15: (powers known, highest level) (None, None), expected (7, 4)
+gifted_blade_marksman_power_list 16: (powers known, highest level) (None, None), expected (7, 4)
+gifted_blade_marksman_power_list 17: (powers known, highest level) (None, None), expected (7, 4)
+gifted_blade_marksman_power_list 18: (powers known, highest level) (None, None), expected (7, 4)
+psychic_fist 1: (powers known, highest level) (None, None), expected (1, 1)
+psychic_fist 2: (powers known, highest level) (None, None), expected (2, 1)
+psychic_fist 3: (powers known, highest level) (None, None), expected (3, 2)
+psychic_fist 4: (powers known, highest level) (None, None), expected (4, 2)
+psychic_fist 5: (powers known, highest level) (None, None), expected (5, 3)
+psychic_fist 6: (powers known, highest level) (None, None), expected (6, 3)
+psychic_fist 7: (powers known, highest level) (None, None), expected (7, 4)
+psychic_fist 8: (powers known, highest level) (None, None), expected (8, 4)
+psychic_fist 9: (powers known, highest level) (None, None), expected (9, 5)
+psychic_fist 10: (powers known, highest level) (None, None), expected (10, 5)
+sighted_seeker 1: (powers known, highest level) (None, None), expected (1, 1)
+sighted_seeker 2: (powers known, highest level) (None, None), expected (3, 1)
+sighted_seeker 3: (powers known, highest level) (None, None), expected (4, 1)
+sighted_seeker 4: (powers known, highest level) (None, None), expected (5, 2)
+sighted_seeker 5: (powers known, highest level) (None, None), expected (6, 2)
+sighted_seeker 6: (powers known, highest level) (None, None), expected (7, 2)
+sighted_seeker 7: (powers known, highest level) (None, None), expected (8, 3)
+sighted_seeker 8: (powers known, highest level) (None, None), expected (10, 3)
+sighted_seeker 9: (powers known, highest level) (None, None), expected (11, 4)
+sighted_seeker 10: (powers known, highest level) (None, None), expected (12, 4)
+war_mind 1: (powers known, highest level) (None, None), expected (1, 1)
+war_mind 2: (powers known, highest level) (None, None), expected (2, 1)
+war_mind 3: (powers known, highest level) (None, None), expected (2, 1)
+war_mind 4: (powers known, highest level) (None, None), expected (3, 2)
+war_mind 5: (powers known, highest level) (None, None), expected (3, 2)
+war_mind 6: (powers known, highest level) (None, None), expected (4, 3)
+war_mind 7: (powers known, highest level) (None, None), expected (4, 3)
+war_mind 8: (powers known, highest level) (None, None), expected (5, 4)
+war_mind 9: (powers known, highest level) (None, None), expected (5, 4)
+war_mind 10: (powers known, highest level) (None, None), expected (6, 5)
+
+
+failures:
+    psionic_powers_known_and_power_points::a_psionic_class_knowing_one_power_past_its_count_is_refused_and_a_spells_known_grant_lifts_it
+    psionic_powers_known_and_power_points::a_psionic_class_power_points_are_its_base_ladder_summed_to_its_level
+    psionic_powers_known_and_power_points::each_psionic_class_holds_its_power_list
+    psionic_powers_known_and_power_points::each_psionic_class_reads_its_power_points_and_powers_known_at_its_first_manifesting_level
+    psionic_powers_known_and_power_points::each_psionic_pseudo_and_prestige_class_reads_its_known_table_at_every_level
+
+test result: FAILED. 0 passed; 5 failed; 0 ignored; 0 measured; 369 filtered out; finished in 6.58s
+
+error: test failed, to rerun pass `--test class_levels`
