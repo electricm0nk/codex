@@ -1,0 +1,20 @@
+ui-smoke (0)
+registrations (0)
+boundary (0)
+producers (0)
+tests (1)
+  crates/codex-ingest/tests/pcg_import_parity.rs
+callers (4)
+  apps/desktop/src-tauri/src/character_custom.rs
+  apps/desktop/src-tauri/src/character_hub.rs
+  apps/desktop/src-tauri/src/pcg_import_parity_desktop.rs
+  src/rules_core/pilot_compute/combat.rs
+docs (7)
+  docs/retro/events/sd43-e6.4.jsonl
+  docs/stc/stc-43-market-inventory-and-abilities/artifacts/epic_6/E6.4_cycle_receipt.md
+  docs/stc/stc-43-market-inventory-and-abilities/artifacts/epic_7/E7.2/retro-summary.json
+  docs/stc/stc-43-market-inventory-and-abilities/progress.md
+  docs/stc/stc-45-abilities-feedback/artifacts/cycle_0/workflow.js
+  docs/stc/stc-45-abilities-feedback/artifacts/epic_3/E3.14_cycle_receipt.md
+  docs/stc/stc-45-abilities-feedback/epic-breakdown.md
+total files: 12

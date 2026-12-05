@@ -1,0 +1,7 @@
+run_tests.sh: running on guest test-01 at 60822216fba2684734a9b1614099fb8a0a49a4ae plus the uncommitted tree
+test rules_core::pilot_compute_corpus::sheet_terms_tests::a_light_weapon_is_light_only_for_a_wielder_at_least_its_size ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3331 filtered out; finished in 0.00s
+test character_hub::tests::ambidextrous_two_daggers_with_two_weapon_fighting_take_minus_2_each ... ok
+test character_hub::tests::ambidextrous_house_rule_removes_the_off_hand_penalty_from_the_off_hand_attack_row ... ok
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_two_weapons_in_hand_are_read_as_each_hands_attack ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 1543 filtered out; finished in 20.60s

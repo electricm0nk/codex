@@ -1,0 +1,23 @@
+run_tests.sh: running on guest test-01 at 60822216fba2684734a9b1614099fb8a0a49a4ae plus the uncommitted tree
+   Compiling codex-desktop v0.45.0 (/home/ubuntu/trees/stc45-gear/apps/desktop/src-tauri)
+    Finished `test` profile [optimized] target(s) in 33.89s
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/codex_desktop-6203695e8f564525)
+
+running 1 test
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_two_weapons_in_hand_are_read_as_each_hands_attack ... FAILED
+
+failures:
+
+---- character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_two_weapons_in_hand_are_read_as_each_hands_attack stdout ----
+
+thread 'character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_two_weapons_in_hand_are_read_as_each_hands_attack' (195417) panicked at src/pcg_import_parity_desktop.rs:642:139:
+no two_weapon_main_hand row
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_two_weapons_in_hand_are_read_as_each_hands_attack
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1545 filtered out; finished in 12.97s
+
+error: test failed, to rerun pass `--bin codex-desktop`
