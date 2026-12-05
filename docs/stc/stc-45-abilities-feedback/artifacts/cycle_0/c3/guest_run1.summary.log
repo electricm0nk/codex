@@ -1,0 +1,4 @@
+run_tests.sh: running on guest test-01 at 49a6ec3b72ae818a8e25f27bed975af638e7d2c5
+   Compiling codex-ingest v0.1.0 (/home/ubuntu/trees/stc45-main/crates/codex-ingest)
+    Finished `test` profile [optimized] target(s) in 1m 10s
+test result: ok. 736 passed; 0 failed; 12 ignored; 0 measured; 0 filtered out; finished in 12.26s

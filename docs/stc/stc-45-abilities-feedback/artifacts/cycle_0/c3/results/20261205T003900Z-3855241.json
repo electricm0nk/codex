@@ -1,0 +1,24 @@
+{
+ "id": "20261205T003900Z-3855241",
+ "host": "guest",
+ "guest": "test-02",
+ "tree": "/home/ubuntu/workspace/repos/codex/.worktrees/stc45-main",
+ "sha": "49a6ec3b72ae818a8e25f27bed975af638e7d2c5",
+ "dirty": true,
+ "pushed": true,
+ "command": [
+  "bash",
+  "-c",
+  "git rev-parse HEAD; ls ~/before-reset-marker 2>&1 | tail -1"
+ ],
+ "exit": 0,
+ "seconds": 146,
+ "start": "2026-12-05T00:39:00Z",
+ "reason": "",
+ "clean": true,
+ "log": "/home/ubuntu/.local/state/codex-run-tests/logs/20261205T003900Z-3855241.log",
+ "guests": {
+  "test-01": "held",
+  "test-02": "free"
+ }
+}

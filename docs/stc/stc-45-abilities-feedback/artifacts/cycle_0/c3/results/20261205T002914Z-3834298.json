@@ -1,0 +1,25 @@
+{
+ "id": "20261205T002914Z-3834298",
+ "host": "guest",
+ "guest": "test-01",
+ "tree": "/home/ubuntu/workspace/repos/codex/.worktrees/stc45-main",
+ "sha": "49a6ec3b72ae818a8e25f27bed975af638e7d2c5",
+ "dirty": false,
+ "pushed": true,
+ "command": [
+  "cargo",
+  "test",
+  "-p",
+  "codex-ingest",
+  "--lib"
+ ],
+ "exit": 0,
+ "seconds": 183,
+ "start": "2026-12-05T00:29:14Z",
+ "reason": "",
+ "clean": false,
+ "log": "/home/ubuntu/.local/state/codex-run-tests/logs/20261205T002914Z-3834298.log",
+ "guests": {
+  "test-01": "free"
+ }
+}
