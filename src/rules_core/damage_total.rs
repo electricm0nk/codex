@@ -1764,6 +1764,39 @@ pub fn weapon_feat_damage_row_id(weapon_record_key: &str) -> String {
     format!("combat.weapon_damage_bonus.{}", normalize_weapon_identity(weapon_record_key))
 }
 
+/// The first answer `reads` gives from the weapon's sheet-rule record, else from its base item's
+/// (a variant such as `Dagger (Adamantine)` states no line of its own). Without a corpus only the
+/// weapon's own record is read.
+fn weapon_rule_reading<'a, T>(
+    package: &'a SheetRulePackage,
+    corpus: Option<&SourcePackageContent>,
+    weapon_record_key: &str,
+    reads: impl Fn(&'a crate::rules_core::sheet_rule::SheetRule) -> Option<T>,
+) -> Option<T> {
+    let of = |key: &str| package.rule(package.find("equipment", &slug(key))?).and_then(&reads);
+    of(weapon_record_key).or_else(|| of(equipment_converted_resolve(weapon_record_key, corpus?)?.base_item.as_deref()?))
+}
+
+/// The words of a record's stat-block line `label` (`Range` -> `80`), `None` when it has none.
+fn stat_line(rule: &crate::rules_core::sheet_rule::SheetRule, label: &str) -> Option<String> {
+    let words: String = rule
+        .prose
+        .iter()
+        .filter(|segment| matches!(&segment.family, ProseFamily::StatBlock(name) if name == label))
+        .flat_map(|segment| &segment.pieces)
+        .filter_map(|piece| match piece {
+            ProsePiece::Text(text) => Some(text.as_str()),
+            _ => None,
+        })
+        .collect();
+    let words = words.trim();
+    (!words.is_empty()).then(|| words.to_owned())
+}
+
+fn range_feet(rule: &crate::rules_core::sheet_rule::SheetRule) -> Option<u16> {
+    stat_line(rule, "Range")?.trim_end_matches("ft.").trim().parse::<u16>().ok()
+}
+
 /// SD-40 E2.14: the range increment, in feet, the weapon's record states (`RANGE:10` on
 /// `Dagger (Base)`), read from its sheet-rule record's Range line; a variant that states none
 /// (`Dagger (Adamantine)`) reads its base item's. `None` for a weapon with no range (a melee
@@ -1773,24 +1806,100 @@ pub fn weapon_range_increment(
     corpus: &SourcePackageContent,
     weapon_record_key: &str,
 ) -> Option<u16> {
-    let stated = |key: &str| {
-        let rule = package.rule(package.find("equipment", &slug(key))?)?;
-        let words: String = rule
-            .prose
-            .iter()
-            .filter(|segment| matches!(&segment.family, ProseFamily::StatBlock(name) if name == "Range"))
-            .flat_map(|segment| &segment.pieces)
-            .filter_map(|piece| match piece {
-                ProsePiece::Text(text) => Some(text.as_str()),
-                _ => None,
-            })
-            .collect();
-        words.trim().trim_end_matches("ft.").trim().parse::<u16>().ok()
+    weapon_rule_reading(package, Some(corpus), weapon_record_key, range_feet)
+}
+
+/// A weapon's range increment row (`combat.weapon_range_increment.<weapon>`, its record's Range
+/// line; 0 when the record states none) and the range bands of a ranged weapon (CRB Chapter 8, "Range"): -2 per full range increment past
+/// the first, out to 5 increments for a thrown weapon and 10 for a projectile weapon. A firearm
+/// (Ultimate Combat, "Firearms") reaches 5 increments and resolves against touch AC within the
+/// first (early firearms). Each band's row holds every attack of the full attack at that band
+/// (`attacks`, the weapon's iterative attack rows); a firearm adds its misfire and capacity rows,
+/// its record's own `Misfire` and `Capacity` lines. Empty for a weapon with no range increment, or
+/// one neither thrown, projectile nor a firearm.
+pub fn weapon_range_and_firearm_rows(
+    corpus: Option<&SourcePackageContent>,
+    weapon_record_key: &str,
+    slug_id: &str,
+    attacks: &[i16],
+) -> Vec<ComputationExplanation> {
+    let Some(package) = crate::rules_core::sheet_rule_package::package().as_ref().ok() else {
+        return Vec::new();
     };
-    stated(weapon_record_key).or_else(|| {
-        let base = equipment_converted_resolve(weapon_record_key, corpus)?.base_item.as_deref()?;
-        stated(base)
-    })
+    // The range increment itself: 0 for a weapon whose record states none (a melee weapon).
+    let mut rows: Vec<ComputationExplanation> = Vec::new();
+    let increment = weapon_rule_reading(package, corpus, weapon_record_key, range_feet);
+    if increment.is_some() || weapon_rule_reading(package, corpus, weapon_record_key, |_| Some(())).is_some() {
+        rows.push(ComputationExplanation {
+            id: format!("combat.weapon_range_increment.{slug_id}"),
+            value: increment.map_or(0, |feet| i16::try_from(feet).unwrap_or(i16::MAX)),
+            detail: match increment {
+                Some(feet) => format!("{feet} ft.: range increment of the {weapon_record_key}, its record's Range line."),
+                None => format!("0: the {weapon_record_key} states no range increment: it is not thrown or fired."),
+            },
+        });
+    }
+    let Some((increment, bands, touch_bands, kind, misfire, capacity)) =
+        weapon_rule_reading(package, corpus, weapon_record_key, |rule| {
+            let increment = range_feet(rule)?;
+            let tagged = |tag: &str| rule.tags.iter().any(|t| t == tag);
+            let (bands, touch_bands, kind) = if tagged("Firearm") {
+                (5_u16, 1_u16, "a firearm reaches 5 range increments and resolves against touch AC within the first")
+            } else if tagged("Projectile") {
+                (10, 0, "a projectile weapon reaches 10 range increments")
+            } else if tagged("Thrown") {
+                (5, 0, "a thrown weapon reaches 5 range increments")
+            } else {
+                return None;
+            };
+            Some((increment, bands, touch_bands, kind, stat_line(rule, "Misfire"), stat_line(rule, "Capacity")))
+        })
+    else {
+        return rows;
+    };
+    rows.extend((1..=bands)
+        .map(|band| {
+            let penalty = 2 * (band as i16 - 1);
+            let printed: Vec<String> = attacks.iter().map(|attack| format!("{:+}", attack - penalty)).collect();
+            let reach = if band == 1 {
+                format!("up to {increment} ft.")
+            } else {
+                format!("{}-{} ft.", increment * (band - 1) + 1, increment * band)
+            };
+            let against = if band <= touch_bands { " Against touch AC." } else { "" };
+            ComputationExplanation {
+                id: format!("combat.weapon_range_band.{slug_id}.{band}"),
+                value: attacks.first().map_or(-penalty, |attack| attack - penalty),
+                detail: format!(
+                    "{}: range band {band} of {bands} ({reach}) with the {weapon_record_key}: each attack \
+                     of the full attack -{penalty}, -2 per full range increment ({increment} ft.) past \
+                     the first; {kind}.{against}",
+                    printed.join("/")
+                ),
+            }
+        })
+        );
+    if let Some(misfire) = misfire {
+        let high = misfire.rsplit('-').next().and_then(|n| n.trim().parse::<i16>().ok());
+        if let Some(high) = high {
+            rows.push(ComputationExplanation {
+                id: format!("combat.weapon_misfire.{slug_id}"),
+                value: high,
+                detail: format!(
+                    "{misfire}: misfire value of the {weapon_record_key}: an attack roll whose natural \
+                     result is {misfire} misfires (the weapon gains the broken condition)."
+                ),
+            });
+        }
+    }
+    if let Some(capacity) = capacity.and_then(|text| text.parse::<i16>().ok()) {
+        rows.push(ComputationExplanation {
+            id: format!("combat.weapon_capacity.{slug_id}"),
+            value: capacity,
+            detail: format!("{capacity}: capacity of the {weapon_record_key}: the shots it holds before it must be reloaded."),
+        });
+    }
+    rows
 }
 
 #[cfg(test)]

@@ -295,6 +295,8 @@ fn codex_view(sheet: &LoadSavedCharacterResponse) -> BTreeMap<String, String> {
             .or_else(|| of_weapon("combat.weapon_attack_bonus.").map(|weapon| (format!("{weapon}.attack.0"), row.value.to_string())))
             // The row holds the low end of the threat range; the sheet prints the range (`19-20`).
             .or_else(|| of_weapon("combat.weapon_threat_range_low.").map(|weapon| (format!("{weapon}.crit"), if row.value == 20 { "20".to_owned() } else { format!("{}-20", row.value) })))
+            // The range increment in feet; 0 for a weapon its record states no range for, as PCGen prints it.
+            .or_else(|| of_weapon("combat.weapon_range_increment.").map(|weapon| (format!("{weapon}.range"), row.value.to_string())))
             // The row's words open with the damage the sheet prints (`1d8+4: damage with ...`).
             .or_else(|| of_weapon("combat.weapon_damage_total.").zip(row.detail.split_once(':')).map(|(weapon, (damage, _))| (format!("{weapon}.damage"), damage.to_owned())))
             .or_else(|| {

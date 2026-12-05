@@ -861,7 +861,10 @@ pub fn corpus_weapon_attack_rows(
                 base.base_attack_bonus
             ),
         });
-        rows.extend(iterative_attack_rows(&normalize_weapon_identity(key), key, base.base_attack_bonus, value));
+        let iterative = iterative_attack_rows(&normalize_weapon_identity(key), key, base.base_attack_bonus, value);
+        let attacks: Vec<i16> = iterative.iter().map(|row| row.value).collect();
+        rows.extend(iterative);
+        rows.extend(crate::rules_core::damage_total::weapon_range_and_firearm_rows(Some(corpus), key, &normalize_weapon_identity(key), &attacks));
         let damage = weapon_specialization_bonus_for(input, weapon.as_ref().map_or(key, |weapon| weapon.key));
         rows.push(ComputationExplanation {
             id: weapon_feat_damage_row_id(key),
@@ -1316,5 +1319,93 @@ mod iterative_attack_row_tests {
         assert_eq!(attacks, vec![attack, attack - 5, attack - 10], "three attacks, 5 apart");
         let (attacks, attack) = full_attack(5, "Dagger (Adamantine)", "daggeradamantine");
         assert_eq!(attacks, vec![attack], "base attack +5 reads one attack");
+    }
+}
+
+/// Range bands (CRB Chapter 8, "Range": -2 per full range increment past the first; a thrown
+/// weapon reaches 5 increments, a projectile weapon 10) and the firearm lines (Ultimate Combat,
+/// "Firearms": a firearm reaches 5 increments and resolves against touch AC in the first; its
+/// misfire value and capacity are its record's own lines). A row per band, each holding every
+/// attack of the full attack at that band, and a row each for misfire and capacity.
+#[cfg(test)]
+mod range_band_row_tests {
+    use super::*;
+    use crate::rules_core::character_input::load_character_input_fixture;
+    use crate::rules_core::corpus_loader::{load_equipment_corpus, BookCorpusRoot};
+    use std::path::Path;
+
+    /// A Human Fighter 11 (base attack +11), Dexterity `dexterity`, holding `weapon`; every row.
+    fn rows_of(weapon: &str, dexterity: u8) -> Vec<ComputationExplanation> {
+        let mut input = load_character_input_fixture(&format!(
+            "case_id=case:test\nsource_package_id=core_rulebook\nrace_id=race:human\nclass_level=class:fighter:11\n\
+             ability=strength:12\nability=dexterity:{dexterity}\nability=constitution:14\nability=intelligence:10\n\
+             ability=wisdom:12\nability=charisma:8\n",
+        ))
+        .character_input
+        .expect("the fixture loads");
+        input.chosen.equipment_selections = vec![EquipmentSelection {
+            item_id: weapon.to_owned(),
+            equipped_or_active: true,
+            active_state: ActiveState::EquippedActive,
+            applied_modifiers: Vec::new(),
+        }];
+        let base = compute_pilot_base_chassis(&input);
+        let corpus = load_equipment_corpus(&[
+            BookCorpusRoot { book_id: "core_rulebook", dir: Path::new("data/corpus/core_rulebook") },
+            BookCorpusRoot { book_id: "ultimate_combat", dir: Path::new("data/corpus/ultimate_combat") },
+        ]);
+        let mut rows = per_weapon_combat_rows(&base, &input);
+        rows.extend(corpus_weapon_attack_rows(&base, &input, &corpus));
+        rows
+    }
+
+    /// Each band's row value (its first attack) and the attacks its words open with.
+    fn bands(rows: &[ComputationExplanation], slug: &str) -> Vec<(i16, String)> {
+        let prefix = format!("combat.weapon_range_band.{slug}.");
+        (1..=rows.len())
+            .map_while(|n| rows.iter().find(|row| row.id == format!("{prefix}{n}")))
+            .map(|row| (row.value, row.detail.split_once(':').map_or(String::new(), |(attacks, _)| attacks.to_owned())))
+            .collect()
+    }
+
+    fn row<'a>(rows: &'a [ComputationExplanation], id: &str) -> &'a ComputationExplanation {
+        rows.iter().find(|row| row.id == id).unwrap_or_else(|| panic!("no row {id}"))
+    }
+
+    #[test]
+    fn range_bands_of_the_pepperbox_rifle_read_three_attacks_two_less_per_band_and_touch_ac_in_the_first() {
+        // A Fighter is not proficient with a firearm (-4): Dexterity 32 (+11) brings the attack to +18.
+        let rows = rows_of("Rifle (Pepperbox)", 32);
+        let slug = normalize_weapon_identity("Rifle (Pepperbox)");
+        let attack = row(&rows, &format!("combat.weapon_attack_bonus.{slug}")).value;
+        assert_eq!(attack, 18, "base attack +11, Dexterity +11, nonproficient -4: {}", row(&rows, &format!("combat.weapon_attack_bonus.{slug}")).detail);
+        assert_eq!(row(&rows, &format!("combat.weapon_range_increment.{slug}")).value, 80, "the rifle's Range line");
+        let bands = bands(&rows, &slug);
+        assert_eq!(bands.len(), 5, "a firearm reaches five range increments: {bands:?}");
+        assert_eq!(bands[0], (18, "+18/+13/+8".to_owned()));
+        assert_eq!(bands[1], (16, "+16/+11/+6".to_owned()));
+        assert_eq!(bands[4], (10, "+10/+5/+0".to_owned()));
+        let first = row(&rows, &format!("combat.weapon_range_band.{slug}.1"));
+        assert!(first.detail.contains("Against touch AC.") && first.detail.contains("up to 80 ft."), "{}", first.detail);
+        let second = row(&rows, &format!("combat.weapon_range_band.{slug}.2"));
+        assert!(!second.detail.contains("Against touch AC.") && second.detail.contains("81-160 ft."), "{}", second.detail);
+        let misfire = row(&rows, &format!("combat.weapon_misfire.{slug}"));
+        assert_eq!(misfire.value, 2, "{}", misfire.detail);
+        assert!(misfire.detail.starts_with("1-2:"), "{}", misfire.detail);
+        assert_eq!(row(&rows, &format!("combat.weapon_capacity.{slug}")).value, 4);
+    }
+
+    #[test]
+    fn range_bands_of_a_projectile_and_a_thrown_table_weapon() {
+        let rows = rows_of("Longbow (Base)", 14);
+        let bow = bands(&rows, "longbow");
+        assert_eq!(bow.len(), 10, "a projectile weapon reaches ten range increments: {bow:?}");
+        assert_eq!(bow[9].0, bow[0].0 - 18, "-2 per full increment past the first");
+        assert!(!rows.iter().any(|row| row.id.starts_with("combat.weapon_misfire.") || row.detail.contains("Against touch AC.")));
+        let rows = rows_of("Dagger (Base)", 14);
+        assert_eq!(bands(&rows, "dagger").len(), 5, "a thrown weapon reaches five range increments");
+        let rows = rows_of("Longsword (Base)", 14);
+        assert!(bands(&rows, "longsword").is_empty(), "a melee weapon has no range band");
+        assert_eq!(row(&rows, "combat.weapon_range_increment.longsword").value, 0, "a melee weapon's range increment reads 0");
     }
 }

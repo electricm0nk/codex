@@ -891,11 +891,17 @@ fn print_pf_blocks_weapons_print_as_one_table() {
         assert_eq!(weapons.look.name(), "weapons", "{tag}: the Weapons print in their own look");
         assert!(!loaded.weapon_damage.is_empty(), "{tag}: the seed holds a weapon in hand");
         // The four rows behind a weapon's line: attack, damage total (SD-40 E2.14), damage bonus, threat
-        // (beside them the full attack's rows, one per attack, which the attack cell prints).
+        // (beside them the full attack's rows, one per attack, which the attack cell prints, and the
+        // range increment, range band and firearm rows).
         let per_weapon: Vec<_> = loaded
             .explanations
             .iter()
-            .filter(|row| row.id.starts_with("combat.weapon_") && !row.id.starts_with("combat.weapon_iterative_attack."))
+            .filter(|row| {
+                row.id.starts_with("combat.weapon_")
+                    && !["combat.weapon_iterative_attack.", "combat.weapon_range_", "combat.weapon_misfire.", "combat.weapon_capacity."]
+                        .iter()
+                        .any(|prefix| row.id.starts_with(prefix))
+            })
             .collect();
         assert_eq!(per_weapon.len(), 4 * loaded.weapon_damage.len(), "{tag}: four engine rows per weapon in hand");
         for weapon in &loaded.weapon_damage {

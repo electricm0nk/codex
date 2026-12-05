@@ -121,6 +121,11 @@ struct Acc {
     /// pushed after the principal and label rules (like E4.1's `#race_hp`), so no existing
     /// line's id, label or value moves.
     sf_hop_pool_lines: Vec<Line>,
+    /// A firearm's misfire value (`SPROP:Misfire 1-2 (5 ft.)` -> `1-2`) and capacity (the most
+    /// shots its `CONTAINS:` row loads, `CONTAINS:1|FirearmCartridge=4` -> 4), printed as its
+    /// `Misfire` and `Capacity` stat-block lines when the record is tagged `Firearm`.
+    firearm_misfire: Option<String>,
+    firearm_capacity: Option<u32>,
 }
 
 /// A die literal with an optional flat modifier: `"1d8"` -> `("1d8", None)`, `"1d8+2"` ->
@@ -1407,6 +1412,8 @@ pub fn convert_record(tree: &PinnedTree, index: &CorpusIndex, record: &RecordRef
         pool_picks: Vec::new(),
         sf_spell_hop_lines: Vec::new(),
         sf_hop_pool_lines: Vec::new(),
+        firearm_misfire: None,
+        firearm_capacity: None,
     };
     // The choice id is the record's own id when it carries a CHOOSE (pre-scan so %CHOICE
     // markers before the CHOOSE token still bind).
@@ -1568,6 +1575,14 @@ pub fn convert_record(tree: &PinnedTree, index: &CorpusIndex, record: &RecordRef
     prose.append(&mut acc.special);
     for (_, segs) in acc.aspects.iter_mut() {
         prose.append(segs);
+    }
+    if acc.tags.iter().any(|tag| tag == "Firearm") {
+        if let Some(misfire) = acc.firearm_misfire.take() {
+            push_stat(&mut acc, "Misfire", vec![ProsePiece::Text(misfire)]);
+        }
+        if let Some(capacity) = acc.firearm_capacity.take() {
+            push_stat(&mut acc, "Capacity", vec![ProsePiece::Text(capacity.to_string())]);
+        }
     }
     prose.append(&mut acc.stat_block);
     prose.append(&mut acc.when_active);
@@ -1906,6 +1921,22 @@ fn sf_kit_base_scores(tree: &PinnedTree, value: &str) -> Option<String> {
     None
 }
 
+/// The misfire value a firearm's special property states: `Misfire 1-2 (5 ft.)` -> `1-2`,
+/// `Misfire on 1-5 (5 ft)` -> `1-5`; `None` when the words do not open with `Misfire`.
+pub fn firearm_misfire(sprop: &str) -> Option<String> {
+    let rest = sprop.trim().strip_prefix("Misfire ")?;
+    let rest = rest.strip_prefix("on ").unwrap_or(rest);
+    let value: String = rest.chars().take_while(|c| c.is_ascii_digit() || *c == '-').collect();
+    let value = value.trim_end_matches('-');
+    (!value.is_empty() && value.starts_with(|c: char| c.is_ascii_digit())).then(|| value.to_owned())
+}
+
+/// The most of any one load a `CONTAINS:` row holds (`1|FirearmBullet=1|FirearmPellet=1` -> 1,
+/// `1|FirearmCartridge=4` -> 4): a firearm's capacity. `None` when no load names a count.
+pub fn firearm_capacity(contains: &str) -> Option<u32> {
+    contains.split('|').skip(1).filter_map(|load| load.split_once('=')?.1.trim().parse::<u32>().ok()).max()
+}
+
 fn push_stat(acc: &mut Acc, label: &str, pieces: Vec<ProsePiece>) {
     if pieces.is_empty() {
         return;
@@ -2017,7 +2048,7 @@ fn convert_token(ctx: &mut RecordCtx, acc: &mut Acc, out: &mut Converted, key: &
         "KEY" | "SORTKEY" | "SOURCEPAGE" | "SOURCELONG" | "SOURCESHORT" | "SOURCEWEB" | "SOURCEDATE" | "SOURCELINK" | "KIT" | "STARTFEATS" | "LEVELSPERFEAT" | "RACETYPE"
         | "RACESUBTYPE" | "SUBRACE" | "DEITYWEAP" | "ALIGN" | "USEUNTRAINED" | "ROLE" | "NAMEOPT" | "ITYPE" | "REPLACES" | "FORMATCAT" | "ASSIGNTOALL" | "REGION" | "REMOVABLE" | "VARIANTS"
         | "INFO" | "EXCLUSIVE" | "ALLOWBASECLASS" | "EXCLASS" | "WEAPONBONUS" | "ACHECK" | "CHANGEPROF" | "ADDSPELLLEVEL" | "WT" | "COST" | "PLUS" | "ADDLEVEL" | "KEYSTAT" | "ITEM" | "EQMOD"
-        | "ALTEQMOD" | "PROFICIENCY" | "WIELD" | "CONTAINS" | "CHARGES" | "BASEITEM" | "BASEQTY" | "MODS" | "FUMBLERANGE" | "SIZE" | "LEGS" | "HANDS" | "SPELLLEVEL" | "SPELLKNOWN" | "CRMOD"
+        | "ALTEQMOD" | "PROFICIENCY" | "WIELD" | "CHARGES" | "BASEITEM" | "BASEQTY" | "MODS" | "FUMBLERANGE" | "SIZE" | "LEGS" | "HANDS" | "SPELLLEVEL" | "SPELLKNOWN" | "CRMOD"
         | "DEFINESTAT" | "STAT" | "AC" | "LEVELADJUSTMENT" | "SITUATION" | "MONSTERCLASS" | "FACTSET"
         // SD-35 AT-35-E4-001. The class-chassis and equipment-bookkeeping heads the table
         // maps `Metadata`: the class chassis / equipment record already holds each of these,
@@ -2182,6 +2213,11 @@ fn convert_token(ctx: &mut RecordCtx, acc: &mut Acc, out: &mut Converted, key: &
                 acc.benefit.push(seg);
             }
         }
+        "CONTAINS" => {
+            if let Some(capacity) = firearm_capacity(v) {
+                acc.firearm_capacity = Some(capacity);
+            }
+        }
         "SPROP" | "SAB" => {
             // SD-36 Epic E engine-P2-1: a handful of source `.lst` rows double the token key
             // into the free-text value itself (`SPROP:SPROP:On command...`), so the value the
@@ -2190,6 +2226,14 @@ fn convert_token(ctx: &mut RecordCtx, acc: &mut Acc, out: &mut Converted, key: &
             // `inner_sea_intrigue:equipment_modifier:special_ability_transformative_greater_melee`
             // is the one live corpus record this fires on today.
             let v = v.strip_prefix(&format!("{key}:")).unwrap_or(v);
+            if key == "SPROP" {
+                if let Some(misfire) = firearm_misfire(v) {
+                    acc.firearm_misfire = Some(misfire);
+                } else if v.to_ascii_lowercase().contains("never misfires") {
+                    // A copy that never misfires (Pistol of the Infinite Sky) drops its base's value.
+                    acc.firearm_misfire = None;
+                }
+            }
             if key == "SPROP"
                 && let Some((label, text)) = sf_modifier_stat(ctx.tree.system, &ctx.record.kind, v)
             {
@@ -3645,5 +3689,32 @@ mod ability_pool_defect_tests {
             let lines = pool_lines(&myrm, pool);
             assert!(lines.len() == 1 && lines[0].0 == 1 && lines[0].1.contains("magus") && lines[0].1.contains(level), "Myrmidarch {pool} at magus {level}: {lines:?}");
         }
+    }
+}
+
+/// A firearm's misfire value and capacity, read from its `SPROP:` and `CONTAINS:` rows (Ultimate
+/// Combat, "Firearms"; `uc_equip_arms_armor.lst`).
+#[cfg(test)]
+mod firearm_line_tests {
+    use super::{firearm_capacity, firearm_misfire};
+
+    #[test]
+    fn firearm_misfire_reads_the_value_its_special_property_opens_with() {
+        assert_eq!(firearm_misfire("Misfire 1-2").as_deref(), Some("1-2"));
+        assert_eq!(firearm_misfire("Misfire 1 (5 ft)").as_deref(), Some("1"));
+        assert_eq!(firearm_misfire("Misfire 1-2 (10 ft); Scatter 15' cone").as_deref(), Some("1-2"));
+        assert_eq!(firearm_misfire("Misfire on 1-5 (5 ft)").as_deref(), Some("1-5"));
+        assert_eq!(firearm_misfire("Misfire 1; Only functions on low-gravity worlds.").as_deref(), Some("1"));
+        assert_eq!(firearm_misfire("Never needs to be reloaded, never misfires."), None);
+        assert_eq!(firearm_misfire("Reduces the misfire value of the affected firearm by 1 (minimum 0)."), None);
+    }
+
+    #[test]
+    fn firearm_capacity_is_the_most_of_one_load() {
+        assert_eq!(firearm_capacity("1|FirearmCartridge=4"), Some(4));
+        assert_eq!(firearm_capacity("1|FirearmBullet=1|FirearmPellet=1"), Some(1));
+        assert_eq!(firearm_capacity("1|FirearmBullet=2"), Some(2));
+        assert_eq!(firearm_capacity("25%|UNLIM"), None);
+        assert_eq!(firearm_capacity("2"), None);
     }
 }

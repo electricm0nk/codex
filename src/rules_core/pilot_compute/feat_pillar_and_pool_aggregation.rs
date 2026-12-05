@@ -3100,7 +3100,10 @@ pub(super) fn ground_per_weapon_combat_totals(
                 weapon.key,
             ),
         });
-        explanations.extend(iterative_attack_rows(&slug, weapon.key, base_attack_bonus, attack_total));
+        let iterative = iterative_attack_rows(&slug, weapon.key, base_attack_bonus, attack_total);
+        let attacks: Vec<i16> = iterative.iter().map(|row| row.value).collect();
+        explanations.extend(iterative);
+        explanations.extend(crate::rules_core::damage_total::weapon_range_and_firearm_rows(None, &selection.item_id, &slug, &attacks));
 
         // Damage: the flat feat bonus only. Grounded even at zero, so a
         // weapon with no Specialization reads as an explicit "correctly

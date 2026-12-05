@@ -312,7 +312,6 @@ alchemist	weapon.crossbow_light.attack.0	4	5
 alchemist	weapon.crossbow_light.basedamage	1d8	absent
 alchemist	weapon.crossbow_light.category	Simple-Ranged	absent
 alchemist	weapon.crossbow_light.mult	2	absent
-alchemist	weapon.crossbow_light.range	80	absent
 antipaladin	ability.auraofcowardice	held	absent
 antipaladin	ability.auraofevil	held	absent
 antipaladin	ability.channelnegativeenergy	held	absent
@@ -450,7 +449,6 @@ antipaladin	weapon.gauntlet_spiked.attack.1	4	absent
 antipaladin	weapon.gauntlet_spiked.basedamage	1d4	absent
 antipaladin	weapon.gauntlet_spiked.category	Simple-Melee	absent
 antipaladin	weapon.gauntlet_spiked.mult	2	absent
-antipaladin	weapon.gauntlet_spiked.range	0	absent
 arcanist	ability.arcanereservoir	held	absent
 arcanist	ability.arcanistexploits	held	absent
 arcanist	ability.arcanistspellsprepared	held	absent
@@ -585,7 +583,6 @@ arcanist	vision	Low-Light Vision	absent
 arcanist	weapon.quarterstaff.basedamage	1d6	absent
 arcanist	weapon.quarterstaff.category	Simple-Melee	absent
 arcanist	weapon.quarterstaff.mult	2	absent
-arcanist	weapon.quarterstaff.range	0	absent
 barbarian	ability.barbarianuncannydodgetracker	held	absent
 barbarian	ability.bonusfeats	held	absent
 barbarian	ability.bravery	held	absent
@@ -721,7 +718,6 @@ barbarian	weapon.gauntlet_spiked.attack.1	8	absent
 barbarian	weapon.gauntlet_spiked.basedamage	1d4	absent
 barbarian	weapon.gauntlet_spiked.category	Simple-Melee	absent
 barbarian	weapon.gauntlet_spiked.mult	2	absent
-barbarian	weapon.gauntlet_spiked.range	0	absent
 bard	ability.adaptability	held	absent
 bard	ability.armoredcasting	held	absent
 bard	ability.bardicknowledge	held	absent
@@ -1024,11 +1020,9 @@ bloodrager	weapon.buckler_darkwood.range	0	absent
 bloodrager	weapon.gauntlet_spiked.basedamage	1d4	absent
 bloodrager	weapon.gauntlet_spiked.category	Simple-Melee	absent
 bloodrager	weapon.gauntlet_spiked.mult	2	absent
-bloodrager	weapon.gauntlet_spiked.range	0	absent
 bloodrager	weapon.greatsword.basedamage	2d6	absent
 bloodrager	weapon.greatsword.category	Martial-Melee	absent
 bloodrager	weapon.greatsword.mult	2	absent
-bloodrager	weapon.greatsword.range	0	absent
 brawler	ability.acbonus	held	absent
 brawler	ability.awesomeblow	held	absent
 brawler	ability.bonusfeat	held	absent
@@ -1425,7 +1419,6 @@ cleric	vision	Darkvision (60 ft.)	absent
 cleric	weapon.heavy_mace.basedamage	1d8	absent
 cleric	weapon.heavy_mace.category	Simple-Melee	absent
 cleric	weapon.heavy_mace.mult	2	absent
-cleric	weapon.heavy_mace.range	0	absent
 cleric	weapon.heavy_shield_steel.attack.0	1	absent
 cleric	weapon.heavy_shield_steel.basedamage	1d4	absent
 cleric	weapon.heavy_shield_steel.category	Non-Standard-Melee	absent
@@ -1586,7 +1579,6 @@ cryptic	weapon.crossbow_light.basedamage	1d8	absent
 cryptic	weapon.crossbow_light.category	Simple-Ranged	absent
 cryptic	weapon.crossbow_light.crit	17-20	19-20
 cryptic	weapon.crossbow_light.mult	2	absent
-cryptic	weapon.crossbow_light.range	80	absent
 dread	ability.auraoffear	held	absent
 dread	ability.channelterror	held	absent
 dread	ability.devastatingtouch	held	absent
@@ -2113,7 +2105,6 @@ druid	weapon.scimitar.basedamage	N/A	absent
 druid	weapon.scimitar.category	Martial-Melee	absent
 druid	weapon.scimitar.damage	N/A	1d6+4
 druid	weapon.scimitar.mult	2	absent
-druid	weapon.scimitar.range	0	absent
 fighter	ability.armortraining	held	absent
 fighter	ability.bonusfeat	held	absent
 fighter	ability.bonusfeats	held	absent
@@ -2233,7 +2224,6 @@ fighter	weapon.gauntlet_spiked.attack.2	10	absent
 fighter	weapon.gauntlet_spiked.basedamage	1d4	absent
 fighter	weapon.gauntlet_spiked.category	Simple-Melee	absent
 fighter	weapon.gauntlet_spiked.mult	2	absent
-fighter	weapon.gauntlet_spiked.range	0	absent
 fighter	weapon.glaive_keen.attack.0	25	absent
 fighter	weapon.glaive_keen.attack.1	20	absent
 fighter	weapon.glaive_keen.attack.2	15	absent
@@ -2392,7 +2382,6 @@ gunslinger	weapon.pistol.attack.0	4	9
 gunslinger	weapon.pistol.basedamage	1d8	absent
 gunslinger	weapon.pistol.category	Exotic-Ranged	absent
 gunslinger	weapon.pistol.mult	4	absent
-gunslinger	weapon.pistol.range	20	absent
 hunter	ability.animalcompanion	held	absent
 hunter	ability.animalfocus	held	absent
 hunter	ability.bonustricks	held	absent
@@ -2890,7 +2879,6 @@ investigator	weapon.rapier.attack.0	4	8
 investigator	weapon.rapier.basedamage	1d6	absent
 investigator	weapon.rapier.category	Martial-Melee	absent
 investigator	weapon.rapier.mult	2	absent
-investigator	weapon.rapier.range	0	absent
 kineticist	ability.burn	held	absent
 kineticist	ability.classskills	held	absent
 kineticist	ability.compositeblasts	held	absent
@@ -3078,7 +3066,7 @@ magus	armor.chain_mithral_shirt.maxdex	6	absent
 magus	armor.chain_mithral_shirt.spellfail	10	absent
 magus	armor.chain_mithral_shirt.totalac	6	absent
 magus	armor_check	0	absent
-magus	attack.melee	9/4	11
+magus	attack.melee	9/4	12
 magus	attack.melee.misc	0	absent
 magus	attack.ranged	9/4	9
 magus	attack.ranged.misc	0	absent
@@ -3495,13 +3483,11 @@ medium	weapon.gauntlet_spiked.attack.2	6	absent
 medium	weapon.gauntlet_spiked.basedamage	1d4	absent
 medium	weapon.gauntlet_spiked.category	Simple-Melee	absent
 medium	weapon.gauntlet_spiked.mult	2	absent
-medium	weapon.gauntlet_spiked.range	0	absent
 medium	weapon.greatsword.attack.1	11	absent
 medium	weapon.greatsword.attack.2	6	absent
 medium	weapon.greatsword.basedamage	2d6	absent
 medium	weapon.greatsword.category	Martial-Melee	absent
 medium	weapon.greatsword.mult	2	absent
-medium	weapon.greatsword.range	0	absent
 mesmerist	ability.adaptability	held	absent
 mesmerist	ability.boldstaretracker	held	absent
 mesmerist	ability.classskills	held	absent
@@ -3960,12 +3946,10 @@ ninja	weapon.shuriken.basedamage	1d2	absent
 ninja	weapon.shuriken.category	Exotic-Ranged	absent
 ninja	weapon.shuriken.damage	1d2	1d2+2
 ninja	weapon.shuriken.mult	2	absent
-ninja	weapon.shuriken.range	10	absent
 ninja	weapon.wakizashi.attack.1	8	absent
 ninja	weapon.wakizashi.basedamage	1d6	absent
 ninja	weapon.wakizashi.category	Exotic-Melee	absent
 ninja	weapon.wakizashi.mult	2	absent
-ninja	weapon.wakizashi.range	0	absent
 occultist	ability.bonusfeat	held	absent
 occultist	ability.classskills	held	absent
 occultist	ability.focuspowers	held	absent
@@ -4283,7 +4267,6 @@ oracle	weapon.quarterstaff.attack.1	6	absent
 oracle	weapon.quarterstaff.basedamage	1d6	absent
 oracle	weapon.quarterstaff.category	Simple-Melee	absent
 oracle	weapon.quarterstaff.mult	2	absent
-oracle	weapon.quarterstaff.range	0	absent
 paladin	ability.auraofgood	held	absent
 paladin	ability.bloodline	held	absent
 paladin	ability.cantrips	held	absent
@@ -4607,7 +4590,6 @@ pf_Cleric	weapon.crossbow_light.attack.0	0	2
 pf_Cleric	weapon.crossbow_light.basedamage	1d8	absent
 pf_Cleric	weapon.crossbow_light.category	Simple-Ranged	absent
 pf_Cleric	weapon.crossbow_light.mult	2	absent
-pf_Cleric	weapon.crossbow_light.range	80	absent
 pf_Cleric	weapon.light_shield_steel.attack.0	-2	absent
 pf_Cleric	weapon.light_shield_steel.basedamage	1d3	absent
 pf_Cleric	weapon.light_shield_steel.category	Non-Standard-Melee	absent
@@ -4618,7 +4600,6 @@ pf_Cleric	weapon.light_shield_steel.range	0	absent
 pf_Cleric	weapon.morningstar.basedamage	1d8	absent
 pf_Cleric	weapon.morningstar.category	Simple-Melee	absent
 pf_Cleric	weapon.morningstar.mult	2	absent
-pf_Cleric	weapon.morningstar.range	0	absent
 pf_Paladin	ability.auraofcourage	held	absent
 pf_Paladin	ability.auraofgood	held	absent
 pf_Paladin	ability.bonusenergyresistance2x	held	absent
@@ -4776,7 +4757,6 @@ pf_Paladin	weapon.1_flask_oil_pint.basedamage	1d6	absent
 pf_Paladin	weapon.1_flask_oil_pint.category	Non-Standard-Ranged	absent
 pf_Paladin	weapon.1_flask_oil_pint.damage	1d6-4	1d6
 pf_Paladin	weapon.1_flask_oil_pint.mult	2	absent
-pf_Paladin	weapon.1_flask_oil_pint.range	10	absent
 pf_Paladin	weapon.alchemical_longsword_silver.attack.0	10	absent
 pf_Paladin	weapon.alchemical_longsword_silver.attack.1	5	absent
 pf_Paladin	weapon.alchemical_longsword_silver.basedamage	1d8	absent
@@ -4797,7 +4777,7 @@ pf_Paladin	weapon.dagger.attack.1	5	absent
 pf_Paladin	weapon.dagger.basedamage	1d4	absent
 pf_Paladin	weapon.dagger.category	Simple-Both (Melee)	absent
 pf_Paladin	weapon.dagger.mult	2	absent
-pf_Paladin	weapon.dagger.range	0	absent
+pf_Paladin	weapon.dagger.range	0	10
 pf_Paladin	weapon.dagger_thrown.attack.0	7	absent
 pf_Paladin	weapon.dagger_thrown.attack.1	2	absent
 pf_Paladin	weapon.dagger_thrown.basedamage	1d4	absent
@@ -4810,12 +4790,10 @@ pf_Paladin	weapon.flail_heavy.attack.1	7	absent
 pf_Paladin	weapon.flail_heavy.basedamage	1d10	absent
 pf_Paladin	weapon.flail_heavy.category	Martial-Melee	absent
 pf_Paladin	weapon.flail_heavy.mult	2	absent
-pf_Paladin	weapon.flail_heavy.range	0	absent
 pf_Paladin	weapon.gauntlet_spiked.attack.1	5	absent
 pf_Paladin	weapon.gauntlet_spiked.basedamage	1d4	absent
 pf_Paladin	weapon.gauntlet_spiked.category	Simple-Melee	absent
 pf_Paladin	weapon.gauntlet_spiked.mult	2	absent
-pf_Paladin	weapon.gauntlet_spiked.range	0	absent
 pf_Paladin	weapon.holy_water.attack.0	7	absent
 pf_Paladin	weapon.holy_water.attack.1	2	absent
 pf_Paladin	weapon.holy_water.basedamage	1d6	absent
@@ -4828,7 +4806,6 @@ pf_Paladin	weapon.javelin.attack.1	2	absent
 pf_Paladin	weapon.javelin.basedamage	1d6	absent
 pf_Paladin	weapon.javelin.category	Simple-Ranged	absent
 pf_Paladin	weapon.javelin.mult	2	absent
-pf_Paladin	weapon.javelin.range	30	absent
 pf_Paladin	weapon.stake_thrown_wooden#2.attack.0	7	absent
 pf_Paladin	weapon.stake_thrown_wooden#2.attack.1	2	absent
 pf_Paladin	weapon.stake_thrown_wooden#2.basedamage	1d4	absent
@@ -4857,7 +4834,7 @@ pf_Paladin	weapon.stake_wood.attack.1	5	absent
 pf_Paladin	weapon.stake_wood.basedamage	1d4	absent
 pf_Paladin	weapon.stake_wood.category	Simple-Both (Melee)	absent
 pf_Paladin	weapon.stake_wood.mult	2	absent
-pf_Paladin	weapon.stake_wood.range	0	absent
+pf_Paladin	weapon.stake_wood.range	0	10
 pf_Rogue	ability.brigand	held	absent
 pf_Rogue	ability.cannyobserver	held	absent
 pf_Rogue	ability.cripplingstrike	held	absent
@@ -5032,7 +5009,6 @@ pf_Rogue	weapon.1_flask_oil_pint.basedamage	1d6	absent
 pf_Rogue	weapon.1_flask_oil_pint.category	Non-Standard-Ranged	absent
 pf_Rogue	weapon.1_flask_oil_pint.damage	1d6-1	1d6
 pf_Rogue	weapon.1_flask_oil_pint.mult	2	absent
-pf_Rogue	weapon.1_flask_oil_pint.range	10	absent
 pf_Rogue	weapon.alchemical_morningstar_silver.attack.0	12	absent
 pf_Rogue	weapon.alchemical_morningstar_silver.attack.1	7	absent
 pf_Rogue	weapon.alchemical_morningstar_silver.basedamage	1d6	absent
@@ -5063,7 +5039,7 @@ pf_Rogue	weapon.dagger.basedamage	1d3	absent
 pf_Rogue	weapon.dagger.category	Simple-Both (Melee)	absent
 pf_Rogue	weapon.dagger.damage	1d3+1	1d3+2
 pf_Rogue	weapon.dagger.mult	2	absent
-pf_Rogue	weapon.dagger.range	0	absent
+pf_Rogue	weapon.dagger.range	0	10
 pf_Rogue	weapon.dagger_thrown#2.attack.0	16	absent
 pf_Rogue	weapon.dagger_thrown#2.attack.1	11	absent
 pf_Rogue	weapon.dagger_thrown#2.basedamage	1d3	absent
@@ -5085,18 +5061,15 @@ pf_Rogue	weapon.rapier.attack.1	10	absent
 pf_Rogue	weapon.rapier.basedamage	1d4	absent
 pf_Rogue	weapon.rapier.category	Martial-Melee	absent
 pf_Rogue	weapon.rapier.mult	2	absent
-pf_Rogue	weapon.rapier.range	0	absent
 pf_Rogue	weapon.sap.attack.1	12	absent
 pf_Rogue	weapon.sap.basedamage	1d4	absent
 pf_Rogue	weapon.sap.category	Martial-Melee	absent
 pf_Rogue	weapon.sap.mult	2	absent
-pf_Rogue	weapon.sap.range	0	absent
 pf_Rogue	weapon.sling.attack.1	11	absent
 pf_Rogue	weapon.sling.basedamage	1d3	absent
 pf_Rogue	weapon.sling.category	Simple-Ranged	absent
 pf_Rogue	weapon.sling.damage	1d3+1	1d3
 pf_Rogue	weapon.sling.mult	2	absent
-pf_Rogue	weapon.sling.range	50	absent
 pf_goldielocks	ability.bite	held	absent
 pf_goldielocks	ability.blindsense	held	absent
 pf_goldielocks	ability.breathweapon	held	absent
@@ -5611,7 +5584,6 @@ psion	weapon.quarterstaff.attack.1	6	absent
 psion	weapon.quarterstaff.basedamage	1d6	absent
 psion	weapon.quarterstaff.category	Simple-Melee	absent
 psion	weapon.quarterstaff.mult	2	absent
-psion	weapon.quarterstaff.range	0	absent
 psychic	ability.bonusfeat	held	absent
 psychic	ability.classskills	held	absent
 psychic	ability.detectthoughts	held	absent
@@ -6043,7 +6015,6 @@ ranger	weapon.cold_iron_longsword.range	0	absent
 ranger	weapon.composite_longbow.basedamage	1d8	absent
 ranger	weapon.composite_longbow.category	Martial-Ranged	absent
 ranger	weapon.composite_longbow.mult	3	absent
-ranger	weapon.composite_longbow.range	110	absent
 rogue	ability.darkvision	held	absent
 rogue	ability.defensiveroll	held	absent
 rogue	ability.drowimmunities	held	absent
@@ -6491,7 +6462,6 @@ shaman	weapon.buckler_darkwood.range	0	absent
 shaman	weapon.quarterstaff.basedamage	1d6	absent
 shaman	weapon.quarterstaff.category	Simple-Melee	absent
 shaman	weapon.quarterstaff.mult	2	absent
-shaman	weapon.quarterstaff.range	0	absent
 shifter	ability.bonuslanguages	held	absent
 shifter	ability.chimericaspect	held	absent
 shifter	ability.classskills	held	absent
@@ -6629,7 +6599,6 @@ shifter	weapon.cold_iron_kukri.range	0	absent
 shifter	weapon.gauntlet_spiked.basedamage	1d4	absent
 shifter	weapon.gauntlet_spiked.category	Simple-Melee	absent
 shifter	weapon.gauntlet_spiked.mult	2	absent
-shifter	weapon.gauntlet_spiked.range	0	absent
 skald	ability.bardicknowledge	held	absent
 skald	ability.bonusfeat	held	absent
 skald	ability.bonuslanguages	held	absent
@@ -6790,7 +6759,6 @@ skald	weapon.gauntlet_spiked.attack.1	7	absent
 skald	weapon.gauntlet_spiked.basedamage	1d4	absent
 skald	weapon.gauntlet_spiked.category	Simple-Melee	absent
 skald	weapon.gauntlet_spiked.mult	2	absent
-skald	weapon.gauntlet_spiked.range	0	absent
 slayer	ability.improvedquarry	held	absent
 slayer	ability.intimidating	held	absent
 slayer	ability.orcblood	held	absent
@@ -6928,7 +6896,6 @@ slayer	weapon.gauntlet_spiked.attack.3	9	absent
 slayer	weapon.gauntlet_spiked.basedamage	1d4	absent
 slayer	weapon.gauntlet_spiked.category	Simple-Melee	absent
 slayer	weapon.gauntlet_spiked.mult	2	absent
-slayer	weapon.gauntlet_spiked.range	0	absent
 sorcerer	ability.abilityboost	held	absent
 sorcerer	ability.bloodline	held	absent
 sorcerer	ability.bloodlinefeat	held	absent
@@ -7076,13 +7043,11 @@ sorcerer	weapon.gauntlet_spiked.basedamage	1d4	absent
 sorcerer	weapon.gauntlet_spiked.category	Simple-Melee	absent
 sorcerer	weapon.gauntlet_spiked.damage	1d4+4	1d4+2
 sorcerer	weapon.gauntlet_spiked.mult	2	absent
-sorcerer	weapon.gauntlet_spiked.range	0	absent
 sorcerer	weapon.greatsword.attack.0	7	5
 sorcerer	weapon.greatsword.basedamage	2d6	absent
 sorcerer	weapon.greatsword.category	Martial-Melee	absent
 sorcerer	weapon.greatsword.damage	2d6+8	2d6+5
 sorcerer	weapon.greatsword.mult	2	absent
-sorcerer	weapon.greatsword.range	0	absent
 soulknife	ability.bonusfeat	held	absent
 soulknife	ability.enhancedmindblade	held	absent
 soulknife	ability.evasion	held	absent
@@ -7579,7 +7544,7 @@ swashbuckler	armor.chain_mithral_shirt.maxdex	6	absent
 swashbuckler	armor.chain_mithral_shirt.spellfail	10	absent
 swashbuckler	armor.chain_mithral_shirt.totalac	7	absent
 swashbuckler	armor_check	0	absent
-swashbuckler	attack.melee	18/13/8	22
+swashbuckler	attack.melee	18/13/8	25
 swashbuckler	attack.melee.misc	0	absent
 swashbuckler	attack.ranged	19/14/9	18
 swashbuckler	attack.ranged.misc	1	absent
@@ -7844,7 +7809,6 @@ tactician	weapon.cold_dagger_iron_thrown.range	10	absent
 tactician	weapon.crossbow_light.basedamage	1d8	absent
 tactician	weapon.crossbow_light.category	Simple-Ranged	absent
 tactician	weapon.crossbow_light.mult	2	absent
-tactician	weapon.crossbow_light.range	80	absent
 unchained_barbarian	ability.dangersense	held	absent
 unchained_barbarian	ability.fastmovement	held	absent
 unchained_barbarian	ability.intimidating	held	absent
@@ -7972,11 +7936,9 @@ unchained_barbarian	weapon.buckler_darkwood.range	0	absent
 unchained_barbarian	weapon.gauntlet_spiked.basedamage	1d4	absent
 unchained_barbarian	weapon.gauntlet_spiked.category	Simple-Melee	absent
 unchained_barbarian	weapon.gauntlet_spiked.mult	2	absent
-unchained_barbarian	weapon.gauntlet_spiked.range	0	absent
 unchained_barbarian	weapon.greataxe.basedamage	1d12	absent
 unchained_barbarian	weapon.greataxe.category	Martial-Melee	absent
 unchained_barbarian	weapon.greataxe.mult	3	absent
-unchained_barbarian	weapon.greataxe.range	0	absent
 unchained_monk	ability.acbonus	held	absent
 unchained_monk	ability.bonusfeat	held	absent
 unchained_monk	ability.evasion	held	absent
@@ -8258,7 +8220,6 @@ unchained_rogue	weapon.short_sword.attack.0	4	8
 unchained_rogue	weapon.short_sword.basedamage	1d6	absent
 unchained_rogue	weapon.short_sword.category	Martial-Melee	absent
 unchained_rogue	weapon.short_sword.mult	2	absent
-unchained_rogue	weapon.short_sword.range	0	absent
 unchained_summoner	ability.bondsenses	held	absent
 unchained_summoner	ability.cantrips	held	absent
 unchained_summoner	ability.defensivetraining	held	absent
@@ -8431,7 +8392,6 @@ unchained_summoner	weapon.cold_dagger_iron_thrown.range	10	absent
 unchained_summoner	weapon.crossbow_light.basedamage	1d8	absent
 unchained_summoner	weapon.crossbow_light.category	Simple-Ranged	absent
 unchained_summoner	weapon.crossbow_light.mult	2	absent
-unchained_summoner	weapon.crossbow_light.range	80	absent
 vigilante	ability.bonusfeat	held	absent
 vigilante	ability.classskills	held	absent
 vigilante	ability.dualidentity	held	absent
@@ -8567,7 +8527,6 @@ vigilante	weapon.rapier.attack.1	5	absent
 vigilante	weapon.rapier.basedamage	1d6	absent
 vigilante	weapon.rapier.category	Martial-Melee	absent
 vigilante	weapon.rapier.mult	2	absent
-vigilante	weapon.rapier.range	0	absent
 vitalist	ability.bonusfeat	held	absent
 vitalist	ability.collective	held	absent
 vitalist	ability.collectivehealing	held	absent
@@ -8715,7 +8674,6 @@ vitalist	weapon.cold_dagger_iron_thrown.range	10	absent
 vitalist	weapon.quarterstaff.basedamage	1d6	absent
 vitalist	weapon.quarterstaff.category	Simple-Melee	absent
 vitalist	weapon.quarterstaff.mult	2	absent
-vitalist	weapon.quarterstaff.range	0	absent
 warpriest	ability.aspectofwar	held	absent
 warpriest	ability.aura	held	absent
 warpriest	ability.blessings	held	absent
@@ -9214,7 +9172,6 @@ witch	weapon.buckler_darkwood.range	0	absent
 witch	weapon.quarterstaff.basedamage	1d6	absent
 witch	weapon.quarterstaff.category	Simple-Melee	absent
 witch	weapon.quarterstaff.mult	2	absent
-witch	weapon.quarterstaff.range	0	absent
 wizard	ability.arcanebond	held	absent
 wizard	ability.arcaneschool	held	absent
 wizard	ability.bonusfeat	held	absent
