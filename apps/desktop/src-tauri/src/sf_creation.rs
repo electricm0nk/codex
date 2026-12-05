@@ -431,6 +431,9 @@ pub(crate) struct Discovery {
     /// `Strength` / `Dexterity`): the choosing template and each option's ability. The form's
     /// key-ability field answers it, so it is not asked twice.
     pub(crate) key_ability_slots: Vec<(String, Vec<(Ability, String)>)>,
+    /// The feats the held set's feat pools and feat-pool offers grant (a race's bonus feat, a
+    /// soldier's combat feats), beside the advancement table's.
+    pub(crate) feat_picks: i64,
 }
 
 pub(crate) fn discover(package: &SheetRulePackage, sf: &SfHeld, pool_counts_from: &BTreeMap<String, i64>) -> Discovery {
@@ -439,6 +442,7 @@ pub(crate) fn discover(package: &SheetRulePackage, sf: &SfHeld, pool_counts_from
     let mut pools: BTreeMap<String, (i64, Vec<String>)> = BTreeMap::new();
     let mut auto_picks: Vec<String> = Vec::new();
     let mut key_ability_slots: Vec<(String, Vec<(Ability, String)>)> = Vec::new();
+    let mut feat_picks = 0;
 
     for rule in held_rules(package, sf) {
         let own_offer = rule.offers.as_ref().filter(|o| o.id == rule.id);
@@ -446,6 +450,12 @@ pub(crate) fn discover(package: &SheetRulePackage, sf: &SfHeld, pool_counts_from
             let entry = pools.entry(pool.clone()).or_default();
             entry.0 += count_of(package, sf, rule, value);
             entry.1.push(rule.label.clone());
+        }
+        // A class feature that names a feat and grants nothing itself (Weapon Specialization at 3rd, the
+        // technomancer's Spell Focus) is that feat, recorded as a feat pick: one more in the feats count.
+        let class_feature_feat = split_rule_id(&rule.id).2.split_once("_class_feature_").map(|(_, feat)| feat);
+        if class_feature_feat.is_some_and(|feat| rule.grants.is_empty() && rule.target.is_none() && package.find("feat", feat).is_some()) {
+            feat_picks += 1;
         }
         let Some(offer) = own_offer else { continue };
         let count = count_of(package, sf, rule, &offer.count);
@@ -456,6 +466,7 @@ pub(crate) fn discover(package: &SheetRulePackage, sf: &SfHeld, pool_counts_from
         }
         match &offer.from {
             OptionSet::Rules { pool, .. } if FEAT_POOLS.contains(&pool.as_str()) => {
+                feat_picks += count;
                 later.push(format!("{} ({count} {pool} pick{})", rule.label, if count == 1 { "" } else { "s" }));
             }
             OptionSet::Rules { .. } => {
@@ -552,8 +563,14 @@ pub(crate) fn discover(package: &SheetRulePackage, sf: &SfHeld, pool_counts_from
             continue;
         }
         if FEAT_POOLS.contains(&pool.as_str()) {
+            feat_picks += n;
             later.push(format!("{} ({n} feat{})", from.join(", "), if n == 1 { "" } else { "s" }));
             continue;
+        }
+        // A pool whose one member is a feat (a verthani's or an exocortex's Skill Focus) is a feat the
+        // feats count makes room for: the feat is chosen in the feats dialog or on the Abilities tab.
+        if package.find("feat", &pool).is_some() {
+            feat_picks += n;
         }
         // The pool's one record: an ability-category pick named by the pool itself.
         let record = package.find("ability", &pool).and_then(|id| package.rule(id)).filter(|r| r.offers.is_some());
@@ -564,7 +581,7 @@ pub(crate) fn discover(package: &SheetRulePackage, sf: &SfHeld, pool_counts_from
     }
     later.sort();
     later.dedup();
-    Discovery { slots, chosen_on_the_sheet: later, auto_picks, key_ability_slots }
+    Discovery { slots, chosen_on_the_sheet: later, auto_picks, key_ability_slots, feat_picks }
 }
 
 /// The pool counts for each record a pool holds (the record's id -> pool points).
@@ -1332,6 +1349,22 @@ pub(crate) mod tests {
             last
         }
 
+        /// The pools the Abilities tab's Class Features adds to and removes from for this build
+        /// (`abilities::add_starfinder_pick_at_root`): a pool the engine's budget grants that lists at
+        /// least one member taking no parameter.
+        fn abilities_tab_pools(package: &SheetRulePackage, input: &CharacterInput) -> BTreeSet<String> {
+            use codex::rules_core::ability_budget::{ability_budget_in, ability_options_in, SubTab};
+            use codex::rules_core::game_system::GameSystem;
+            let system = GameSystem::Starfinder1e;
+            let Ok(budget) = ability_budget_in(system, package, input, SubTab::ClassFeatures) else { return BTreeSet::new() };
+            let Ok(options) = ability_options_in(system, package, input, SubTab::ClassFeatures) else { return BTreeSet::new() };
+            options
+                .into_iter()
+                .filter(|o| o.parameter.is_none() && budget.pool(&o.pool).is_some_and(|p| p.granted > 0))
+                .map(|o| o.pool)
+                .collect()
+        }
+
         /// The four answers for one held choice rule in one build, from what `discover` made of it.
         /// Changing a pick after creation or level-up: the "Feats, spells and gear" dialog does,
         /// for every slot its preview of this build offers (`dialog`: a chosen feat's pick, or a
@@ -1342,6 +1375,7 @@ pub(crate) mod tests {
             found: &Discovery,
             counts: &BTreeMap<String, i64>,
             dialog: &crate::sf_choices::SfChoicesPreviewDto,
+            tab_pools: &BTreeSet<String>,
             rule: &SheetRule,
         ) -> Option<Row> {
             let changeable = |slot_id: &str| {
@@ -1353,10 +1387,11 @@ pub(crate) mod tests {
                     return None;
                 }
                 if FEAT_POOLS.contains(&pool.as_str()) {
-                    return Some(row("feat pool", "yes", "yes", "yes", "no", "feats are chosen in the feats dialog; the pool's count is printed, never counted"));
+                    return Some(row("feat pool", "yes", "yes", "yes", "yes", "feats are chosen in the feats dialog; the pool's count joins the feats count it refuses past"));
                 }
                 return Some(match package.find("ability", pool).filter(|r| found.auto_picks.contains(r)) {
                     Some(record) => row("pool", "yes", "n/a", "n/a", "granted", format!("holds {record}, whose own choice is its own site")),
+                    None if tab_pools.contains(pool) => row("pool", "yes", "yes", "yes", "yes", "added and removed on the Abilities tab's Class Features: count and gate refused in the backend"),
                     None => row("pool", "no", "no", "n/a", "no", "no chooser record: printed as chosen on the sheet"),
                 });
             };
@@ -1384,7 +1419,7 @@ pub(crate) mod tests {
             }
             Some(match &offer.from {
                 OptionSet::Rules { pool, .. } if FEAT_POOLS.contains(&pool.as_str()) => {
-                    row("feat pool", "yes", "yes", "yes", "no", "feats are chosen in the feats dialog; the offer's count is printed, never counted")
+                    row("feat pool", "yes", "yes", "yes", "yes", "feats are chosen in the feats dialog; the offer's count joins the feats count it refuses past")
                 }
                 OptionSet::Rules { .. } if !offer_open(package, &sf.held, &sf.facts, rule) => return None,
                 OptionSet::Rules { .. } => row("option", "no", "no", "n/a", "no", "no option in the package: printed as chosen on the sheet"),
@@ -1443,9 +1478,10 @@ pub(crate) mod tests {
                 };
                 let counts = pool_counts(package, &sf);
                 let dialog = crate::sf_choices::preview(package, &input);
+                let tab_pools = abilities_tab_pools(package, &input);
                 for rule in held_rules(package, &sf) {
                     let Some(site) = site_of(rule) else { continue };
-                    if let Some(r) = classify(package, &sf, &found, &counts, &dialog, rule) {
+                    if let Some(r) = classify(package, &sf, &found, &counts, &dialog, &tab_pools, rule) {
                         sites.entry(site).or_insert(r);
                     }
                 }
@@ -1479,7 +1515,7 @@ pub(crate) mod tests {
                 (ranks.root, ranks.level) = (format!("class {}", class.id), "1-20".to_owned());
                 level_rows.push((format!("{} skill ranks", class.id), ranks));
             }
-            let mut feats = row("advancement feats", "yes", "yes", "yes", "no", "the feats dialog checks prerequisites and repeats; how many feats is printed, never counted");
+            let mut feats = row("advancement feats", "yes", "yes", "yes", "yes", "the feats dialog checks prerequisites and repeats, and refuses a feat past the count (advancement, feat pools, the Custom tab's feat add)");
             (feats.root, feats.level) = ("character level".to_owned(), "1, 3, 5, ...".to_owned());
             level_rows.push(("character feats".to_owned(), feats));
             let mut increases = row("ability increases", "yes", "no", "yes", "yes", "the level-up refuses an increase not due or not four different scores; no screen changes one after");

@@ -364,6 +364,16 @@ fn changes(before: &SfSheet, after: &SfSheet) -> Vec<SfLevelUpChangeDto> {
 /// The level-up dialog's next state for `current` (the saved character's input) and `request`,
 /// and the leveled input when nothing blocks it.
 pub fn preview(package: &SheetRulePackage, current: &CharacterInput, request: &SfLevelUpRequest) -> (SfLevelUpPreviewDto, Option<CharacterInput>) {
+    preview_with_feat_grants(package, current, request, 0)
+}
+
+/// [`preview`] with `feat_grants` more feats (the Custom tab's add) in the feats count.
+pub fn preview_with_feat_grants(
+    package: &SheetRulePackage,
+    current: &CharacterInput,
+    request: &SfLevelUpRequest,
+    feat_grants: i64,
+) -> (SfLevelUpPreviewDto, Option<CharacterInput>) {
     let level = character_level(current);
     let new_level = level.saturating_add(1);
     let scores = finals(current);
@@ -543,7 +553,7 @@ pub fn preview(package: &SheetRulePackage, current: &CharacterInput, request: &S
         Some(choices) => crate::sf_choices::apply(&leveled, &crate::sf_choices::SfChoicesDto { class_picks: None, ..choices.clone() }),
         None => leveled,
     };
-    let mut shown = crate::sf_choices::preview(package, &leveled);
+    let mut shown = crate::sf_choices::preview_with_feat_grants(package, &leveled, feat_grants);
     // The level-up asks the new level's picks itself (`slots`); the sheet dialog changes them.
     (shown.class_slots, shown.chosen.class_picks) = (Vec::new(), None);
     for p in &shown.problems {
@@ -571,7 +581,7 @@ pub fn preview(package: &SheetRulePackage, current: &CharacterInput, request: &S
 /// Starfinder total recomputed, or refused with every problem and nothing saved.
 pub fn level_up_at_root(package: &SheetRulePackage, root: &Path, request: &SfLevelUpRequest) -> Result<SfCreateResponse, String> {
     let mut envelope: SavedCharacterEnvelope = sf_adapter::load_starfinder(root)?;
-    let (preview, leveled) = preview(package, &envelope.character_input, request);
+    let (preview, leveled) = preview_with_feat_grants(package, &envelope.character_input, request, crate::sf_choices::feat_grants_at_root(root));
     let Some(leveled) = leveled else {
         return Ok(SfCreateResponse::Blocked { diagnostics: preview.problems.into_iter().filter(|p| p.claim_blocking).collect() });
     };
@@ -601,7 +611,7 @@ fn package_or_error() -> Result<&'static SheetRulePackage, String> {
 pub fn preview_starfinder_level_up(app: tauri::AppHandle, request: SfLevelUpRequest) -> Result<SfLevelUpPreviewDto, String> {
     let root = crate::character_hub::resolve_character_root(&app, &request.character_id)?;
     let envelope = sf_adapter::load_starfinder(&root)?;
-    Ok(preview(package_or_error()?, &envelope.character_input, &request).0)
+    Ok(preview_with_feat_grants(package_or_error()?, &envelope.character_input, &request, crate::sf_choices::feat_grants_at_root(&root)).0)
 }
 
 /// Levels up a saved Starfinder 1e character by one character level.

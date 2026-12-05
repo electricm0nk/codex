@@ -26,8 +26,9 @@
 //!
 //! **Game system** (STC-45 E6.2): the list command reads the saved character under the system its envelope names
 //! ([`system_at_root`]), from that system's package, for the sub-tabs the engine has for it (`SubTab::of_system`:
-//! Starfinder's class pools are Class Features). Add and remove save through Pathfinder's adapter, so they refuse
-//! another system's character by name ([`pathfinder_character`]).
+//! Starfinder's class pools are Class Features). Add and remove save a Pathfinder character through Pathfinder's
+//! adapter and a Starfinder one as a held record (E6.4, [`add_starfinder_pick_at_root`]); they refuse another
+//! system's character by name ([`pathfinder_character`]).
 
 use std::path::Path;
 
@@ -328,6 +329,9 @@ pub(crate) fn add_ability_selection_at_root(
     option_id: &str,
     saved_at: &str,
 ) -> Result<CreateCharacterResponse, String> {
+    if system_at_root(root)? == GameSystem::Starfinder1e {
+        return add_starfinder_pick_at_root(root, subtab, option_id, saved_at);
+    }
     pathfinder_character(root)?;
     if subtab == RACIAL_ABILITIES {
         return add_racial_ability_at_root(root, option_id, saved_at);
@@ -412,6 +416,74 @@ pub(crate) fn add_ability_selection_at_root(
     }
 }
 
+/// A Starfinder pool pick (STC-45 E6.4): the engine's budget refuses one past the pool's count (a Custom tab
+/// `ability_pool:<sub-tab>` add makes room: the Pathfinder shape, `decisions.md` D-10), the option's gate refuses
+/// one the character does not meet, and the pick is saved the way a Starfinder save holds one: its record, held.
+fn add_starfinder_pick_at_root(root: &Path, subtab: &str, option_id: &str, saved_at: &str) -> Result<CreateCharacterResponse, String> {
+    let system = GameSystem::Starfinder1e;
+    let subtab = subtab_of(subtab)?;
+    let package = package(system)?;
+    let input = crate::sf_adapter::load_starfinder(root)?.character_input;
+    if let Some(refusal) = budget_at_root(system, root, package, &input, subtab)?.refusal(package, option_id) {
+        return Err(refusal);
+    }
+    let option = ability_options_in(system, package, &input, subtab)?
+        .into_iter()
+        .find(|option| option.id == option_id)
+        .ok_or_else(|| format!("'{option_id}' is not an option of the {} sub-tab", subtab.id()))?;
+    if let Some(parameter) = &option.parameter {
+        return Err(format!("{} takes {}, which a {system} pick does not save", option.label, parameter.words));
+    }
+    if let Some(refusal) = ability_prereqs::refusal(&option) {
+        return Err(refusal);
+    }
+    let (_, record) = option_id.split_once(':').ok_or_else(|| format!("'{option_id}' names no {} pool", subtab.id()))?;
+    save_starfinder_at_root(root, saved_at, |input| input.chosen.selected_feats.push(record.to_owned()))
+}
+
+/// Removes a Starfinder pick the Abilities sub-tab added; a pick held by a creation choice is changed in the
+/// "Feats, spells and gear" dialog, so it is refused here by name.
+fn remove_starfinder_pick_at_root(root: &Path, subtab: &str, option_id: &str, saved_at: &str) -> Result<CreateCharacterResponse, String> {
+    let system = GameSystem::Starfinder1e;
+    let subtab = subtab_of(subtab)?;
+    let package = package(system)?;
+    let input = crate::sf_adapter::load_starfinder(root)?.character_input;
+    if !budget_at_root(system, root, package, &input, subtab)?.held_ids().any(|id| id == option_id) {
+        return Err(format!("This character does not hold '{option_id}'."));
+    }
+    let (_, record) = option_id.split_once(':').ok_or_else(|| format!("'{option_id}' names no {} pool", subtab.id()))?;
+    let at = input
+        .chosen
+        .selected_feats
+        .iter()
+        .rposition(|held| held == record)
+        .ok_or_else(|| format!("'{option_id}' is a creation choice: change it in the \"Feats, spells and gear\" dialog"))?;
+    save_starfinder_at_root(root, saved_at, |input| {
+        input.chosen.selected_feats.remove(at);
+    })
+}
+
+/// The changed Starfinder character saved as its next revision with its sheet recomputed; refused, nothing saved,
+/// when the engine refuses the build.
+fn save_starfinder_at_root(root: &Path, saved_at: &str, change: impl FnOnce(&mut CharacterInput)) -> Result<CreateCharacterResponse, String> {
+    let package = package(GameSystem::Starfinder1e)?;
+    let mut envelope = crate::sf_adapter::load_starfinder(root)?;
+    change(&mut envelope.character_input);
+    let sheet = crate::sf_adapter::compute_sheet(package, &envelope.character_input).map_err(|refusal| format!("{}: {}", refusal.id, refusal.message))?;
+    let next = crate::sf_adapter::next_revision_id(&envelope.character_id, &envelope.revision_id);
+    envelope.revision_id = next.clone();
+    envelope.latest_authoritative_revision_ref = next;
+    envelope.saved_at = saved_at.to_owned();
+    let mirror_warnings = crate::character_hub::save_and_mirror(&envelope, root)?;
+    Ok(CreateCharacterResponse::Saved {
+        summary: Box::new(crate::sf_adapter::summary_dto(&envelope)),
+        snapshot: Box::new(crate::sf_adapter::snapshot_dto(&sheet.to_chassis())),
+        corpus_derived: Box::new(crate::sf_adapter::corpus_derived_dto(&sheet)),
+        starting_wealth_note: None,
+        mirror_warnings,
+    })
+}
+
 fn admitted_rows(id: &str, flags: &[OverrideFlag]) -> Vec<AdmittedRecordDto> {
     flags.iter().map(|flag| AdmittedRecordDto::new(AdmittedKind::Ability, id, *flag)).collect()
 }
@@ -429,6 +501,9 @@ pub(crate) fn remove_ability_selection_at_root(
     option_id: &str,
     saved_at: &str,
 ) -> Result<CreateCharacterResponse, String> {
+    if system_at_root(root)? == GameSystem::Starfinder1e {
+        return remove_starfinder_pick_at_root(root, subtab, option_id, saved_at);
+    }
     pathfinder_character(root)?;
     if subtab == RACIAL_ABILITIES {
         return remove_racial_ability_at_root(root, option_id, saved_at);
@@ -999,7 +1074,7 @@ mod tests {
     /// E6.2: the sub-tab's command reads a Starfinder character under its own game system. An operative gets its
     /// first exploit at 2nd level (the package's `operative_class_feature_operative_exploit` pool line), so the
     /// Class Features budget grants one there and none at 1st; the pool lists the package's exploits, each with its gate. A sub-tab
-    /// Starfinder has no rule for, and a pick (E6.4 makes them), are refused by name and save nothing.
+    /// Starfinder has no rule for is refused by name.
     #[test]
     fn abilities_class_features_a_starfinder_operative_2_reads_one_exploit_through_the_same_command() {
         let row = |rows: &[ExplanationDto], field: &str| rows.iter().find(|r| r.id == format!("abilities.budget.class_features.operative_exploit.{field}")).map(|r| r.value);
@@ -1029,15 +1104,58 @@ mod tests {
 
         let refused = list_ability_options_at_root(&root, "traits").expect_err("Starfinder has no traits");
         assert!(refused.contains("starfinder-1e") && refused.contains("traits"), "{refused}");
-        let before = SavedCharacterStore::load(&root).expect("loads");
-        let refused = add_ability_selection_at_root(&root, "class_features", &exploits[0].id, SAVED_AT).expect_err("no Starfinder pick yet");
-        assert!(refused.contains("starfinder-1e"), "{refused}");
-        assert_eq!(SavedCharacterStore::load(&root).expect("reloads"), before);
-        let refused = remove_ability_selection_at_root(&root, "class_features", &exploits[0].id, SAVED_AT).expect_err("no Starfinder pick yet");
-        assert!(refused.contains("starfinder-1e"), "{refused}");
         for root in [first, root] {
             let _ = std::fs::remove_dir_all(root);
         }
+    }
+
+    /// A Starfinder pool pick is added and removed through the Abilities sub-tab: the record is saved as a held
+    /// record, the pool's count refuses one more, an option whose gate leaves the character out is refused, the Custom
+    /// tab's `ability_pool:class_features` add (the Pathfinder shape) makes room for one more, and a removed pick frees
+    /// its room. A refusal saves nothing.
+    #[test]
+    fn abilities_class_features_a_starfinder_exploit_is_added_up_to_its_count_and_gate_and_removed() {
+        const ALIEN_ARCHIVE: &str = "operative_exploit:core:ability:operative_exploit_alien_archive";
+        let root = operative_root("sf-operative-add", 2);
+        let feats = |root: &Path| SavedCharacterStore::load(root).expect("reloads").character_input.chosen.selected_feats;
+        let listed = list_ability_options_at_root(&root, "class_features").expect("options");
+        let exploits: Vec<&AbilityOptionDto> = listed.options.iter().filter(|o| o.pool == "operative_exploit").collect();
+        let gated = exploits.iter().find(|o| !o.qualified).expect("an exploit with its gate unmet");
+        let second = exploits.iter().find(|o| o.qualified && o.id != ALIEN_ARCHIVE).expect("a second open exploit");
+
+        let before = SavedCharacterStore::load(&root).expect("loads");
+        let refused = add_ability_selection_at_root(&root, "class_features", &gated.id, SAVED_AT).expect_err("its gate leaves the operative out");
+        assert!(refused.contains("cannot be taken"), "{refused}");
+        assert_eq!(SavedCharacterStore::load(&root).expect("reloads"), before);
+        let refused = add_ability_selection_at_root(&root, "traits", ALIEN_ARCHIVE, SAVED_AT).expect_err("Starfinder has no traits");
+        assert!(refused.contains("traits"), "{refused}");
+
+        let saved = add_ability_selection_at_root(&root, "class_features", ALIEN_ARCHIVE, SAVED_AT).expect("the first exploit");
+        assert!(matches!(saved, CreateCharacterResponse::Saved { .. }), "{saved:?}");
+        assert!(feats(&root).iter().any(|f| f == "core:ability:operative_exploit_alien_archive"), "{:?}", feats(&root));
+        assert!(list_ability_options_at_root(&root, "class_features").expect("options").selected.iter().any(|id| id == ALIEN_ARCHIVE));
+        let after_one = SavedCharacterStore::load(&root).expect("loads");
+        let refused = add_ability_selection_at_root(&root, "class_features", &second.id, SAVED_AT).expect_err("the pool of one is full");
+        assert!(refused.contains("No room in the operative_exploit pool"), "{refused}");
+        assert_eq!(SavedCharacterStore::load(&root).expect("reloads"), after_one);
+
+        let mut custom = crate::character_custom::load_character_custom_at_root(&root).expect("custom");
+        custom.grants.push(crate::character_custom::CustomGrantDto {
+            id: "gm-exploit".to_owned(),
+            label: "Campaign exploit".to_owned(),
+            target: "ability_pool:class_features".to_owned(),
+            value: 1,
+            reason: "the GM gives one".to_owned(),
+        });
+        crate::character_custom::save_character_custom_at_root(&root, &custom, SAVED_AT).expect("a +1 pick grant saves");
+        add_ability_selection_at_root(&root, "class_features", &second.id, SAVED_AT).expect("the Custom add makes room");
+        assert_eq!(feats(&root).iter().filter(|f| f.contains(":ability:operative_exploit_")).count(), 2);
+
+        remove_ability_selection_at_root(&root, "class_features", ALIEN_ARCHIVE, SAVED_AT).expect("removes the first");
+        assert!(!feats(&root).iter().any(|f| f == "core:ability:operative_exploit_alien_archive"), "{:?}", feats(&root));
+        let refused = remove_ability_selection_at_root(&root, "class_features", ALIEN_ARCHIVE, SAVED_AT).expect_err("no longer held");
+        assert!(refused.contains("does not hold"), "{refused}");
+        let _ = std::fs::remove_dir_all(&root);
     }
 
     /// E6.2: a Starfinder character saved by its creation flow holds its picks as records and chosen options, and

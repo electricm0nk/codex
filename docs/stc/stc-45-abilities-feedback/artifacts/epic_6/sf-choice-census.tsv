@@ -1,7 +1,7 @@
 site	kind	given by	level	pick	change	gate	count	verdict	card	note
-alien_archive:ability:ryphorian_default_bonus_feat pool feat	feat pool	race alien_archive:race:ryphorian	-	yes	yes	yes	no	count not enforced	E6.4	feats are chosen in the feats dialog; the pool's count is printed, never counted
+alien_archive:ability:ryphorian_default_bonus_feat pool feat	feat pool	race alien_archive:race:ryphorian	-	yes	yes	yes	yes	ok	-	feats are chosen in the feats dialog; the pool's count joins the feats count it refuses past
 alien_archive:ability:skittermander	option	race alien_archive:race:skittermander	-	yes	yes	n/a	yes	ok	-	2 option(s), count 1
-alien_archive:ability:verthani_default_skill_focus pool skill_focus	pool	race alien_archive:race:verthani	-	no	no	n/a	no	cannot pick	E6.4	no chooser record: printed as chosen on the sheet
+alien_archive:ability:verthani_default_skill_focus pool skill_focus	pool	race alien_archive:race:verthani	-	yes	yes	yes	yes	ok	-	added and removed on the Abilities tab's Class Features: count and gate refused in the backend
 alien_archive:race:barathu	language	race alien_archive:race:barathu	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
 alien_archive:race:contemplative	language	race alien_archive:race:contemplative	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
 alien_archive:race:draelik	language	race alien_archive:race:draelik	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
@@ -44,7 +44,7 @@ alien_archive_2:race:uplifted_bear	language	race alien_archive_2:race:uplifted_b
 alien_archive_2:race:vlaka	language	race alien_archive_2:race:vlaka	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
 alien_archive_3:ability:cephalume_default_symbiote_adaption	option	race alien_archive_3:race:cephalume	-	yes	yes	n/a	yes	ok	-	5 option(s), count 1
 alien_archive_3:ability:dessamar_default_size_and_type	option	race alien_archive_3:race:dessamar	-	yes	yes	n/a	yes	ok	-	2 option(s), count 1
-alien_archive_3:ability:ijtikri pool ijtikri_variant_ability	pool	race alien_archive_3:race:ijtikri	-	no	no	n/a	no	cannot pick	E6.4	no chooser record: printed as chosen on the sheet
+alien_archive_3:ability:ijtikri pool ijtikri_variant_ability	pool	race alien_archive_3:race:ijtikri	-	yes	yes	yes	yes	ok	-	added and removed on the Abilities tab's Class Features: count and gate refused in the backend
 alien_archive_3:ability:ijtikri_default_mineral_signature	option	race alien_archive_3:race:ijtikri	-	yes	yes	n/a	yes	ok	-	6 option(s), count 1
 alien_archive_3:race:brenneri	language	race alien_archive_3:race:brenneri	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
 alien_archive_3:race:cephalume	language	race alien_archive_3:race:cephalume	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
@@ -109,11 +109,11 @@ character_operations_manual:feat:major_eldritch	never offered	out of scope (feat
 character_operations_manual:feat:minor_eldritch_lore	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
 character_operations_manual:feat:nanite_integration	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
 character_operations_manual:pool_option:athlete_1_ability_score_choose_athlete_ability_score	ability	not traced (no grant or offer reaches a class, race, theme or archetype)	-	yes	yes	n/a	yes	ok	-	6 option(s), count 1
-character_operations_manual:pool_option:athlete_theme_skill_acrobatics pool acrobatics_specialty	pool	theme character_operations_manual:ability:athlete	-	no	no	n/a	no	cannot pick	E6.4	no chooser record: printed as chosen on the sheet
-character_operations_manual:pool_option:athlete_theme_skill_athletics pool athletics_specialty	pool	theme character_operations_manual:ability:athlete	-	no	no	n/a	no	cannot pick	E6.4	no chooser record: printed as chosen on the sheet
+character_operations_manual:pool_option:athlete_theme_skill_acrobatics pool acrobatics_specialty	pool	theme character_operations_manual:ability:athlete	-	yes	yes	yes	yes	ok	-	added and removed on the Abilities tab's Class Features: count and gate refused in the backend
+character_operations_manual:pool_option:athlete_theme_skill_athletics pool athletics_specialty	pool	theme character_operations_manual:ability:athlete	-	yes	yes	yes	yes	ok	-	added and removed on the Abilities tab's Class Features: count and gate refused in the backend
 character_operations_manual:pool_option:guard_1_ability_score_choose_guard_ability_score	ability	theme character_operations_manual:ability:guard	-	yes	yes	n/a	yes	ok	-	6 option(s), count 1
-character_operations_manual:pool_option:noble_scion_theme_skill_bluff pool bluff_specialty	pool	theme character_operations_manual:ability:noble_scion	-	no	no	n/a	no	cannot pick	E6.4	no chooser record: printed as chosen on the sheet
-character_operations_manual:pool_option:noble_scion_theme_skill_diplomacy pool diplomacy_specialty	pool	theme character_operations_manual:ability:noble_scion	-	no	no	n/a	no	cannot pick	E6.4	no chooser record: printed as chosen on the sheet
+character_operations_manual:pool_option:noble_scion_theme_skill_bluff pool bluff_specialty	pool	theme character_operations_manual:ability:noble_scion	-	yes	yes	yes	yes	ok	-	added and removed on the Abilities tab's Class Features: count and gate refused in the backend
+character_operations_manual:pool_option:noble_scion_theme_skill_diplomacy pool diplomacy_specialty	pool	theme character_operations_manual:ability:noble_scion	-	yes	yes	yes	yes	ok	-	added and removed on the Abilities tab's Class Features: count and gate refused in the backend
 core:ability:1_bonus_feat pool feat	never offered	not traced (no grant or offer reaches a class, race, theme or archetype)	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
 core:ability:1_level_1_spell_cast	never offered	not traced (no grant or offer reaches a class, race, theme or archetype)	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
 core:ability:1_level_1_spell_known	never offered	not traced (no grant or offer reaches a class, race, theme or archetype)	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
@@ -149,16 +149,16 @@ core:ability:envoy_class_feature_envoy_improvisation	option	class core:class:env
 core:ability:envoy_class_feature_expertise_talent	option	class core:class:envoy	3	yes	yes	yes	yes	ok	-	3 option(s), count 5
 core:ability:envoy_class_feature_skill_expertise	option	class core:class:envoy	1	yes	yes	n/a	yes	ok	-	1 option(s), count 5
 core:ability:envoy_class_feature_skill_expertise pool skill_expertise	never offered	class core:class:envoy	1	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
-core:ability:exocortex_memory_module pool skill_focus	pool	class core:class:mechanic	1	no	no	n/a	no	cannot pick	E6.4	no chooser record: printed as chosen on the sheet
+core:ability:exocortex_memory_module pool skill_focus	pool	class core:class:mechanic	1	yes	yes	yes	yes	ok	-	added and removed on the Abilities tab's Class Features: count and gate refused in the backend
 core:ability:expertise_talent_additional_skill_expertise	option	class core:class:envoy	3	yes	yes	n/a	yes	ok	-	1 option(s), count 1
 core:ability:gnome_default_dimorphic	option	race core:race:gnome	-	yes	yes	n/a	yes	ok	-	2 option(s), count 1
 core:ability:half_elf pool 2_racial_stat_bonus	pool	race core:race:half_elf	-	yes	n/a	n/a	granted	granted	-	holds core:ability:2_racial_stat_bonus, whose own choice is its own site
-core:ability:half_elf_default_adaptability pool skill_focus	pool	race core:race:half_elf	-	no	no	n/a	no	cannot pick	E6.4	no chooser record: printed as chosen on the sheet
+core:ability:half_elf_default_adaptability pool skill_focus	pool	race core:race:half_elf	-	yes	yes	yes	yes	ok	-	added and removed on the Abilities tab's Class Features: count and gate refused in the backend
 core:ability:half_orc pool 2_racial_stat_bonus	pool	race core:race:half_orc	-	yes	n/a	n/a	granted	granted	-	holds core:ability:2_racial_stat_bonus, whose own choice is its own site
 core:ability:hit_and_run_fighting_style_opening_volley	option	class core:class:soldier	1	yes	yes	yes	yes	ok	-	1 option(s), count 1
 core:ability:human	option	race core:race:human	-	yes	yes	n/a	yes	ok	-	3 option(s), count 1
 core:ability:human pool 2_racial_stat_bonus	pool	race core:race:human	-	yes	n/a	n/a	granted	granted	-	holds core:ability:2_racial_stat_bonus, whose own choice is its own site
-core:ability:human_default_bonus_feat pool feat	feat pool	race core:race:human	-	yes	yes	yes	no	count not enforced	E6.4	feats are chosen in the feats dialog; the pool's count is printed, never counted
+core:ability:human_default_bonus_feat pool feat	feat pool	race core:race:human	-	yes	yes	yes	yes	ok	-	feats are chosen in the feats dialog; the pool's count joins the feats count it refuses past
 core:ability:icon_profession	skill	theme core:ability:icon	-	yes	yes	n/a	yes	ok	-	58 option(s), count 1
 core:ability:icon_theme_benefit_theme_knowledge	option	theme core:ability:icon	-	yes	yes	n/a	yes	ok	-	1 option(s), count 1
 core:ability:kasatha	option	race core:race:kasatha	-	yes	yes	n/a	yes	ok	-	4 option(s), count 1
@@ -174,7 +174,7 @@ core:ability:mystic	option	class core:class:mystic	1	yes	yes	yes	yes	ok	-	23 opt
 core:ability:mystic#bonus1	option	class core:class:mystic	1	yes	yes	n/a	yes	ok	-	2 option(s), count 1
 core:ability:mystic_class_feature_connection	option	class core:class:mystic	1	yes	yes	n/a	yes	ok	-	11 option(s), count 1
 core:ability:operative	option	class core:class:operative	1	yes	yes	yes	yes	ok	-	23 option(s), count 1
-core:ability:operative_class_feature_operative_exploit pool operative_exploit	pool	class core:class:operative	2	no	no	n/a	no	cannot pick	E6.4	no chooser record: printed as chosen on the sheet
+core:ability:operative_class_feature_operative_exploit pool operative_exploit	pool	class core:class:operative	2	yes	yes	yes	yes	ok	-	added and removed on the Abilities tab's Class Features: count and gate refused in the backend
 core:ability:operative_class_feature_specialization	option	class core:class:operative	1	yes	yes	n/a	yes	ok	-	8 option(s), count 1
 core:ability:operative_exploit_combat_trick pool feat	never offered	not traced (no grant or offer reaches a class, race, theme or archetype)	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
 core:ability:priest_theme_benefit_divine_boon#bonus1	option	theme core:ability:priest	-	yes	yes	yes	yes	ok	-	17 option(s), count 1
@@ -189,7 +189,7 @@ core:ability:solarian_class_feature_stellar_revelation	option	class core:class:s
 core:ability:solarian_class_feature_zenith_revelations	option	class core:class:solarian	9	yes	yes	yes	yes	ok	-	6 option(s), count 2
 core:ability:solarian_class_feature_zenith_revelations#bonus1	option	class core:class:solarian	9	yes	yes	yes	yes	ok	-	6 option(s), count 2
 core:ability:soldier	option	class core:class:soldier	1	yes	yes	yes	yes	ok	-	23 option(s), count 1
-core:ability:soldier_class_feature_combat_feat	feat pool	class core:class:soldier	2	yes	yes	yes	no	count not enforced	E6.4	feats are chosen in the feats dialog; the offer's count is printed, never counted
+core:ability:soldier_class_feature_combat_feat	feat pool	class core:class:soldier	2	yes	yes	yes	yes	ok	-	feats are chosen in the feats dialog; the offer's count joins the feats count it refuses past
 core:ability:soldier_class_feature_gear_boost	option	class core:class:soldier	3	yes	yes	yes	yes	ok	-	27 option(s), count 5
 core:ability:soldier_class_feature_primary_fighting_style	option	class core:class:soldier	1	yes	yes	yes	yes	ok	-	15 option(s), count 1
 core:ability:soldier_class_feature_secondary_fighting_style	option	class core:class:soldier	9	yes	yes	n/a	yes	ok	-	8 option(s), count 1
@@ -241,12 +241,12 @@ core:pool_option:drone_feat_skill_focus pool skill_focus	never offered	not trace
 core:pool_option:drone_feat_weapon_focus pool weapon_focus	never offered	not traced (no grant or offer reaches a class, race, theme or archetype)	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
 core:pool_option:drone_feat_weapon_specialization pool weapon_specialization	never offered	not traced (no grant or offer reaches a class, race, theme or archetype)	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
 core:pool_option:mechanic_control_net_selection_add_another_ai	option	class core:class:mechanic	17	yes	yes	n/a	yes	ok	-	2 option(s), count 1
-core:pool_option:mechanic_control_net_selection_add_another_ai pool mechanic_ai_level_divestment	pool	class core:class:mechanic	17	no	no	n/a	no	cannot pick	E6.4	no chooser record: printed as chosen on the sheet
-core:pool_option:opening_volley_choice_choose_combat_feat	feat pool	class core:class:soldier	1	yes	yes	yes	no	count not enforced	E6.4	feats are chosen in the feats dialog; the offer's count is printed, never counted
+core:pool_option:mechanic_control_net_selection_add_another_ai pool mechanic_ai_level_divestment	pool	class core:class:mechanic	17	yes	yes	yes	yes	ok	-	added and removed on the Abilities tab's Class Features: count and gate refused in the backend
+core:pool_option:opening_volley_choice_choose_combat_feat	feat pool	class core:class:soldier	1	yes	yes	yes	yes	ok	-	feats are chosen in the feats dialog; the offer's count joins the feats count it refuses past
 core:pool_option:scholar_theme_chosen_skill_life_science	option	theme core:ability:scholar	-	yes	yes	n/a	yes	ok	-	8 option(s), count 1
 core:pool_option:scholar_theme_chosen_skill_physical_science	option	theme core:ability:scholar	-	yes	yes	n/a	yes	ok	-	9 option(s), count 1
 core:pool_option:solarian_skill_adept_solarian_skill_adept_choice	skill	class core:class:solarian	1	no	no	n/a	no	cannot pick	E6.4	a cross-class skill pick: printed as chosen on the sheet
-core:pool_option:solarian_solar_manifestation_weapon pool solarian_weapon_damage_type	pool	class core:class:solarian	1	no	no	n/a	no	cannot pick	E6.4	no chooser record: printed as chosen on the sheet
+core:pool_option:solarian_solar_manifestation_weapon pool solarian_weapon_damage_type	pool	class core:class:solarian	1	yes	yes	yes	yes	ok	-	added and removed on the Abilities tab's Class Features: count and gate refused in the backend
 core:pool_option:themeless_1_ability_score_choose_ability_score	ability	not traced (no grant or offer reaches a class, race, theme or archetype)	-	yes	yes	n/a	yes	ok	-	6 option(s), count 1
 core:pool_option:themeless_class_skill_choose_class_skill	skill	theme core:ability:themeless	-	yes	yes	n/a	yes	ok	-	58 option(s), count 1
 core:race:android	language	race core:race:android	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
@@ -289,5 +289,5 @@ core:class:soldier skill ranks	skill ranks	class core:class:soldier	1-20	no	no	n
 core:class:technomancer skill ranks	skill ranks	class core:class:technomancer	1-20	no	no	n/a	yes	cannot pick	E6.5	creation saves no ranks; the level-up adds ranks (refused over the maximum); no screen edits them after
 character_operations_manual:class:vanguard skill ranks	skill ranks	class character_operations_manual:class:vanguard	1-20	no	no	n/a	yes	cannot pick	E6.5	creation saves no ranks; the level-up adds ranks (refused over the maximum); no screen edits them after
 character_operations_manual:class:witchwarper skill ranks	skill ranks	class character_operations_manual:class:witchwarper	1-20	no	no	n/a	yes	cannot pick	E6.5	creation saves no ranks; the level-up adds ranks (refused over the maximum); no screen edits them after
-character feats	advancement feats	character level	1, 3, 5, ...	yes	yes	yes	no	count not enforced	E6.4	the feats dialog checks prerequisites and repeats; how many feats is printed, never counted
+character feats	advancement feats	character level	1, 3, 5, ...	yes	yes	yes	yes	ok	-	the feats dialog checks prerequisites and repeats, and refuses a feat past the count (advancement, feat pools, the Custom tab's feat add)
 character ability increases	ability increases	character level	5, 10, 15, 20	yes	no	yes	yes	cannot change	E6.4	the level-up refuses an increase not due or not four different scores; no screen changes one after

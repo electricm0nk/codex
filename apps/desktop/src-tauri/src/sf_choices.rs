@@ -21,11 +21,12 @@
 //! rows. A loadout over the character's credits, an upgrade that does not fit, two worn armours
 //! or a spell off the class's list is the engine's own refusal, by name, and blocks the save.
 //!
-//! How many feats a character has is not a sheet total (`decisions.md §5`): the advancement
-//! table's feat rule and every feat pool the held set carries are printed, never counted
-//! against the feats chosen. A feat whose prerequisite the engine evaluates as not met, a feat
-//! taken twice that is not repeatable, and more spells at a level than the engine's
-//! spells-known total are refused by name; fewer spells than known are listed, not blocking.
+//! How many feats a character may choose (STC-45 E6.4) is the advancement table's (one at 1st
+//! level and one at every odd character level), plus every feat pool and feat-pool offer the held
+//! set carries, plus the Custom tab's `feat_budget` add (the Pathfinder shape, `decisions.md` D-10).
+//! More feats than that, a feat whose prerequisite the engine evaluates as not met, a feat taken
+//! twice that is not repeatable, and more spells at a level than the engine's spells-known total
+//! are refused by name; fewer feats or spells are listed, not blocking.
 
 use std::collections::BTreeSet;
 use std::path::Path;
@@ -49,6 +50,7 @@ use crate::sf_sheet_print::{modifier_fits, spell_level_on, stat_row};
 pub const REFUSED_NOT_A_FEAT: &str = "sf_choices.not_a_feat";
 pub const REFUSED_FEAT_PREREQUISITE: &str = "sf_choices.feat_prerequisite";
 pub const REFUSED_FEAT_TWICE: &str = "sf_choices.feat_twice";
+pub const REFUSED_FEATS_OVER_COUNT: &str = "sf_choices.feats_over_count";
 pub const REFUSED_SPELL_NOT_OFFERED: &str = "sf_choices.spell_not_offered";
 pub const REFUSED_SPELLS_OVER_KNOWN: &str = "sf_choices.spells_over_known";
 pub const REFUSED_NOT_EQUIPMENT: &str = "sf_choices.not_equipment";
@@ -157,6 +159,9 @@ pub struct SfChoicesPreviewDto {
     /// The feats the character's rules grant, printed: the advancement table's rule and every
     /// feat pool or feat pick the held set carries.
     pub feat_rules: Vec<String>,
+    /// How many feats the character may choose: advancement, feat pools and the Custom tab's add.
+    #[serde(default)]
+    pub feats_allowed: i64,
     pub feats: Vec<SfOptionDto>,
     pub feat_options: Vec<SfFeatOptionDto>,
     /// The picks a chosen feat asks for (Weapon Focus: a weapon type).
@@ -328,10 +333,21 @@ fn held_of(package: &SheetRulePackage, input: &CharacterInput) -> Result<(sf_def
 
 /// The choices' next state for `input`, the character with the choices applied ([`apply`]).
 pub fn preview(package: &SheetRulePackage, input: &CharacterInput) -> SfChoicesPreviewDto {
+    preview_with_feat_grants(package, input, 0)
+}
+
+/// The Custom tab's `feat_budget` add of the saved character at `root`.
+pub(crate) fn feat_grants_at_root(root: &Path) -> i64 {
+    crate::character_custom::feat_grants(&crate::character_custom::custom_or_empty(root)).iter().map(|(n, _)| *n).sum()
+}
+
+/// [`preview`] with `feat_grants` more feats (the Custom tab's add) in the feats count.
+pub fn preview_with_feat_grants(package: &SheetRulePackage, input: &CharacterInput, feat_grants: i64) -> SfChoicesPreviewDto {
     let chosen = choices_of(input);
     let mut out = SfChoicesPreviewDto {
         chosen: chosen.clone(),
         feat_rules: vec![format!("Character feats: one at 1st level and one at every odd character level ({SRD_FEATS})")],
+        feats_allowed: 0,
         feats: chosen.feats.iter().map(|id| SfOptionDto { id: id.clone(), label: label_of(package, id) }).collect(),
         feat_options: Vec::new(),
         feat_slots: Vec::new(),
@@ -394,6 +410,20 @@ pub fn preview(package: &SheetRulePackage, input: &CharacterInput) -> SfChoicesP
             let counts = sf_creation::pool_counts(package, sf);
             let found = sf_creation::discover(package, sf, &counts);
             out.feat_rules.extend(found.chosen_on_the_sheet.iter().cloned());
+            let level: i64 = input.chosen.class_levels.iter().map(|c| i64::from(c.level)).sum::<i64>().max(1);
+            let advancement = (level + 1) / 2;
+            out.feats_allowed = advancement + found.feat_picks + feat_grants;
+            let n = chosen.feats.len() as i64;
+            let terms = format!("advancement {advancement}, feat pools {}, Custom tab {feat_grants}", found.feat_picks);
+            if n > out.feats_allowed {
+                out.problems.push(problem(REFUSED_FEATS_OVER_COUNT, format!("Feats: {n} chosen; {} allowed ({terms})", out.feats_allowed)));
+            } else if n < out.feats_allowed {
+                out.problems.push(DiagnosticDto {
+                    id: NOT_CHOSEN_YET.to_owned(),
+                    message: format!("Feats: choose {} ({n} chosen; {terms})", out.feats_allowed),
+                    claim_blocking: false,
+                });
+            }
             let (feat_slots, class_slots) = found.slots.into_iter().partition(|s| chosen.feats.contains(&s.slot_id));
             out.feat_slots = feat_slots;
             out.class_slots = class_slots;
@@ -555,7 +585,7 @@ pub fn preview_at_root(package: &SheetRulePackage, root: &Path, request: &SfChoi
         Some(choices) => with_choices(package, &envelope.character_input, choices),
         None => envelope.character_input,
     };
-    Ok(preview(package, &input))
+    Ok(preview_with_feat_grants(package, &input, feat_grants_at_root(root)))
 }
 
 /// Saves the choices on the saved character at `root`: the next revision, with every total
@@ -564,7 +594,7 @@ pub fn save_at_root(package: &SheetRulePackage, root: &Path, request: &SfChoices
     let mut envelope = sf_adapter::load_starfinder(root)?;
     let choices = request.choices.clone().unwrap_or_else(|| choices_of(&envelope.character_input));
     let input = with_choices(package, &envelope.character_input, &choices);
-    let shown = preview(package, &input);
+    let shown = preview_with_feat_grants(package, &input, feat_grants_at_root(root));
     if blocked(&shown) {
         return Ok(SfCreateResponse::Blocked { diagnostics: shown.problems.into_iter().filter(|p| p.claim_blocking).collect() });
     }
@@ -726,6 +756,55 @@ mod tests {
         assert_eq!(checked, 24);
         println!("sf-choices seeds: {checked} loadout hand values, {rows} sheet totals");
         std::fs::remove_dir_all(&characters).ok();
+    }
+
+    /// The feats count (STC-45 E6.4): a human soldier at 1st level may choose 2 feats (the advancement table's 1
+    /// and the human's bonus feat). A third is refused by name and saves nothing; the Custom tab's `feat_budget`
+    /// add of 1 (the Pathfinder shape) makes room for it; fewer feats are listed, not blocking.
+    #[test]
+    fn feats_past_the_count_are_refused_and_the_custom_tab_feat_add_makes_room() {
+        let root = tempdir("sf-choices-feat-count").join("soldier");
+        create_seed("SF-Soldier-3", &root);
+        let with_feats = |feats: &[String]| SfChoicesRequest {
+            character_id: "x".into(),
+            saved_at: "t".into(),
+            choices: Some(SfChoicesDto { feats: feats.to_vec(), class_picks: None, ..choices_of(&saved(&root)) }),
+        };
+        let none = preview_at_root(package(), &root, &with_feats(&[])).expect("previews");
+        assert_eq!(none.feats_allowed, 2, "{:?}", none.problems);
+        assert!(!none.problems.iter().any(|p| p.id == REFUSED_FEATS_OVER_COUNT));
+        assert!(none.problems.iter().any(|p| !p.claim_blocking && p.message.starts_with("Feats: choose 2 (0 chosen")), "{:?}", none.problems);
+        // Open feats that ask no pick of their own.
+        let open: Vec<String> = none
+            .feat_options
+            .iter()
+            .filter(|o| o.eligible && package().rule(&o.id).is_some_and(|r| r.offers.is_none()))
+            .map(|o| o.id.clone())
+            .take(3)
+            .collect();
+        assert_eq!(open.len(), 3);
+
+        let two = preview_at_root(package(), &root, &with_feats(&open[..2])).expect("previews");
+        assert!(!blocked(&two), "{:?}", two.problems);
+        let before = saved(&root);
+        let three = preview_at_root(package(), &root, &with_feats(&open)).expect("previews");
+        let over = three.problems.iter().find(|p| p.id == REFUSED_FEATS_OVER_COUNT).expect("a third feat is refused");
+        assert!(over.claim_blocking && over.message.contains("3 chosen; 2 allowed"), "{over:?}");
+        assert!(matches!(save_at_root(package(), &root, &with_feats(&open)).expect("runs"), SfCreateResponse::Blocked { .. }));
+        assert_eq!(saved(&root), before, "nothing saved");
+
+        let mut custom = crate::character_custom::load_character_custom_at_root(&root).expect("custom");
+        custom.grants.push(crate::character_custom::CustomGrantDto {
+            id: "gm-feat".to_owned(),
+            label: "Campaign feat".to_owned(),
+            target: "feat_budget".to_owned(),
+            value: 1,
+            reason: "the GM gives one".to_owned(),
+        });
+        crate::character_custom::save_character_custom_at_root(&root, &custom, "t").expect("a +1 feat grant saves");
+        assert_eq!(preview_at_root(package(), &root, &with_feats(&open)).expect("previews").feats_allowed, 3);
+        assert!(matches!(save_at_root(package(), &root, &with_feats(&open)).expect("runs"), SfCreateResponse::Saved { .. }));
+        assert_eq!(choices_of(&saved(&root)).feats, open);
     }
 
     /// The feat list is the package's feats, each with the engine's prerequisite verdict for this
