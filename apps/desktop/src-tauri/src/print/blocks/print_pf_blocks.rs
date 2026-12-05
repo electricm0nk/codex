@@ -2715,6 +2715,72 @@ fn print_pf_blocks_gear_ammunition_boxes_only_under_projectile_weapons() {
     assert!(text.contains(&words), "`{words}` prints: {text}");
 }
 
+/// STC-45 E3.8 (D-16, print the rule): a weapon's line prints, under it, each attack of its full
+/// attack (`combat.weapon_iterative_attack.<weapon>.<n>`), its range band table
+/// (`combat.weapon_range_band.<weapon>.<n>`, the attacks and reach the engine's detail opens with)
+/// and a firearm's misfire and capacity (`combat.weapon_misfire.<weapon>`,
+/// `combat.weapon_capacity.<weapon>`). The shape of the operator's imported swashbuckler: Aldric
+/// saved as a Swashbuckler 10 / Gunslinger 1 (base attack +11, three attacks) carrying a Pistol and
+/// a Pepperbox Rifle beside his Longsword. With `PRINT_PF_BLOCKS_OUT` set the PDF is kept as
+/// `swashbuckler-gunslinger-weapons.pdf`.
+#[test]
+#[ignore = "slow"]
+fn print_pf_blocks_weapons_print_each_attack_the_range_bands_and_the_firearm_lines() {
+    use codex::rules_core::character_input::CharacterClassLevel;
+    use codex::saved_character::local_store::SavedCharacterStore;
+    let root = seeded("weapons-full-attack", ALDRIC_ID);
+    let mut envelope = SavedCharacterStore::load(&root).expect("the seed's envelope loads");
+    envelope.character_input.chosen.class_levels = vec![
+        CharacterClassLevel { class_id: "class:swashbuckler".to_owned(), level: 10 },
+        CharacterClassLevel { class_id: "class:gunslinger".to_owned(), level: 1 },
+    ];
+    SavedCharacterStore::save(&envelope, &root).expect("the classes save");
+    hold(&root, "Pistol", ActiveState::SelectedInactive);
+    hold(&root, "Rifle (Pepperbox)", ActiveState::SelectedInactive);
+    let loaded = load_saved_character_at_root(&root).expect("the build loads");
+    let rows_of = |prefix: &str| -> Vec<&crate::character_hub::ExplanationDto> {
+        (1..).map_while(|n| loaded.explanations.iter().find(|row| row.id == format!("{prefix}{n}"))).collect()
+    };
+    let find = |id: &str| loaded.explanations.iter().find(|row| row.id == id);
+    let opening = |row: &crate::character_hub::ExplanationDto| row.detail.split_once(':').map_or(row.detail.clone(), |(printed, _)| printed.to_owned());
+    let document = sheet_document_at_root(&root, &request(false, false, false)).expect("the document builds");
+    let weapons = document.blocks.iter().find(|block| block.id == "weapons").expect("the Weapons block");
+    let line = |name: &str| weapons.rows.iter().find(|row| row.label.starts_with(name)).unwrap_or_else(|| panic!("a line for {name}: {:?}", weapons.rows));
+    for (name, key) in [("Pistol", "pistol"), ("Rifle (Pepperbox)", "riflepepperbox"), ("Longsword", "longsword")] {
+        let attacks: Vec<String> = rows_of(&format!("combat.weapon_iterative_attack.{key}.")).iter().map(|row| format!("{:+}", row.value)).collect();
+        assert_eq!(attacks.len(), 3, "{name}: base attack +11 reads three attacks");
+        let full = format!("Full attack: {}", attacks.join("/"));
+        assert!(line(name).notes.contains(&full), "{name}: `{full}` under its line: {:?}", line(name).notes);
+    }
+    let reach = |row: &crate::character_hub::ExplanationDto| row.detail.split_once('(').and_then(|(_, rest)| rest.split_once(')')).map(|(reach, _)| reach.to_owned()).expect("the band's reach");
+    let touch = |row: &crate::character_hub::ExplanationDto| if row.detail.contains("Against touch AC.") { " vs touch AC" } else { "" };
+    let mut printed = Vec::new();
+    for (name, key) in [("Pistol", "pistol"), ("Rifle (Pepperbox)", "riflepepperbox")] {
+        let bands = rows_of(&format!("combat.weapon_range_band.{key}."));
+        assert_eq!(bands.len(), 5, "{name}: a firearm reaches five range increments");
+        let table: Vec<String> = bands.iter().enumerate().map(|(at, row)| format!("Band {} ({}): {}{}", at + 1, reach(row), opening(row), touch(row))).collect();
+        for band in &table {
+            assert!(line(name).notes.contains(band), "`{band}` under the {name}: {:?}", line(name).notes);
+        }
+        // The engine's rows as filed: a record that states no misfire (the Inner Sea World Guide's
+        // Pistol, `FUMBLERANGE:1`, read by no converter rule) has no misfire row and prints the dash.
+        let misfire = find(&format!("combat.weapon_misfire.{key}")).map_or_else(|| "—".to_owned(), opening);
+        let capacity = find(&format!("combat.weapon_capacity.{key}")).unwrap_or_else(|| panic!("{name}: a capacity row")).value;
+        let firearm = format!("Misfire {misfire} · Capacity {capacity}");
+        assert!(line(name).notes.contains(&firearm), "`{firearm}` under the {name}: {:?}", line(name).notes);
+        printed.extend([table[1].clone(), firearm]);
+    }
+    assert!(printed.contains(&"Misfire 1-2 · Capacity 4".to_owned()), "the rifle's record states its misfire and capacity: {printed:?}");
+    let sword = line("Longsword");
+    assert!(sword.notes.iter().all(|note| !note.starts_with("Band ") && !note.starts_with("Misfire ")), "a melee weapon prints no band or firearm line: {:?}", sword.notes);
+    let pdf = render(&root, &request(false, false, false));
+    keep_pdf("swashbuckler-gunslinger-weapons", &pdf);
+    let text = pdf_text(&pdf);
+    for words in &printed {
+        assert!(text.contains(words.as_str()), "`{words}` prints: {text}");
+    }
+}
+
 /// SD-42 E4.2 (`decisions.md §6, §24`): a copy's properties (a `.pcg` line's `SPROP`) print under
 /// its Inventory line, and its own die (`_DAMAGE|2d4`) is the die its Weapons line prints. Aldric
 /// carrying a Dagger written with two properties and a 2d4 die; with `PRINT_PF_BLOCKS_OUT` set the

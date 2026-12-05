@@ -46,6 +46,41 @@ fn weapon_cell(prefix: &str, row: Option<&crate::character_hub::ExplanationDto>)
     }
 }
 
+/// The text an engine detail opens with, before its first `:` (`+9/+4/-1`, `1-2`).
+fn opening(row: &crate::character_hub::ExplanationDto) -> &str {
+    row.detail.split_once(':').map_or(row.detail.as_str(), |(printed, _)| printed)
+}
+
+/// A weapon's `<prefix><key>.<n>` rows in `n` order: its copy's when the engine filed them, else its kind's.
+fn numbered_rows<'a>(sources: &'a SheetSources, prefix: &str, weapon: &WeaponDamageDto, kind: &str) -> Vec<&'a crate::character_hub::ExplanationDto> {
+    let of = |key: &str| -> Vec<_> { (1..).map_while(|n| sources.loaded.explanations.iter().find(|row| row.id.strip_prefix(prefix) == Some(&format!("{key}.{n}")))).collect() };
+    weapon.copy_row.as_deref().map(of).filter(|rows| !rows.is_empty()).unwrap_or_else(|| of(kind))
+}
+
+/// The lines under a weapon's line, each the engine's words (D-16: the rule printed, no round
+/// played): the full attack when it holds more than one attack, `Full attack: +9/+4/-1`; each range
+/// band, `Band 2 (81-160 ft.): +7/+2/-3`, `vs touch AC` where the engine says so; a firearm's
+/// `Misfire 1-2 · Capacity 4`. The Weapons tab prints the same words (`weaponsTabModel.ts`).
+fn attack_lines(sources: &SheetSources, weapon: &WeaponDamageDto, kind: &str) -> Vec<String> {
+    let mut lines = Vec::new();
+    let attacks = numbered_rows(sources, "combat.weapon_iterative_attack.", weapon, kind);
+    if attacks.len() > 1 {
+        lines.push(format!("Full attack: {}", attacks.iter().map(|row| signed(row.value)).collect::<Vec<_>>().join("/")));
+    }
+    for (at, band) in numbered_rows(sources, "combat.weapon_range_band.", weapon, kind).into_iter().enumerate() {
+        let reach = band.detail.split_once('(').and_then(|(_, rest)| rest.split_once(')')).map_or(NO_VALUE, |(reach, _)| reach);
+        let touch = if band.detail.contains("Against touch AC.") { " vs touch AC" } else { "" };
+        lines.push(format!("Band {} ({reach}): {}{touch}", at + 1, opening(band)));
+    }
+    let [misfire, capacity] = ["combat.weapon_misfire.", "combat.weapon_capacity."].map(|prefix| weapon_row(sources, prefix, weapon, kind));
+    if misfire.is_some() || capacity.is_some() {
+        let misfire = misfire.map_or(NO_VALUE, opening);
+        let capacity = capacity.map_or_else(|| NO_VALUE.to_owned(), |row| row.value.to_string());
+        lines.push(format!("Misfire {misfire} · Capacity {capacity}"));
+    }
+    lines
+}
+
 fn optional_signed(value: Option<i16>) -> String {
     value.map_or_else(|| NO_VALUE.to_owned(), signed)
 }
@@ -92,8 +127,8 @@ fn critical(weapon: &WeaponDamageDto) -> String {
 
 /// The Weapons block (SD-40 E2.3; E2.10 totals only, `decisions.md §23.1` item 4): one line per
 /// weapon in hand, its cells the attack total (`combat.weapon_attack_bonus.<weapon>`), the damage
-/// total (`combat.weapon_damage_total.<weapon>`), the critical and the range increment, then its feat
-/// notes; the engine's four per-weapon rows are behind that line (Show the math), not lines of their
+/// total (`combat.weapon_damage_total.<weapon>`), the critical and the range increment, then its full
+/// attack, range bands and firearm lines ([`attack_lines`], STC-45 E3.8) and its feat notes; the engine's four per-weapon rows are behind that line (Show the math), not lines of their
 /// own. A per-weapon row no weapon in hand matches still prints, as a line of its own. The engine
 /// orders the lines: in hand, then carried "(carried)", then the Unarmed strike last (SD-41
 /// `decisions.md §9, §22`). A weapon that fires ammunition is a line of kind `ammunition` with a
@@ -113,7 +148,8 @@ pub fn weapons(sources: &SheetSources) -> SheetBlock {
             .collect();
         placed.extend(found.iter().filter_map(|(_, row)| row.map(|row| row.id.as_str())));
         let range = weapon.range_increment.map_or_else(|| NO_VALUE.to_owned(), |feet| format!("{feet} ft."));
-        let notes = weapon.feat_effects.iter().map(|effect| format!("{}: {} damage", effect.feat_key, signed(effect.damage_bonus)));
+        let feat_notes = weapon.feat_effects.iter().map(|effect| format!("{}: {} damage", effect.feat_key, signed(effect.damage_bonus)));
+        let notes = attack_lines(sources, weapon, &key).into_iter().chain(feat_notes);
         let [attack, damage] = [0, 1].map(|index| weapon_cell(found[index].0, found[index].1));
         let mut values = vec![attack, damage, critical(weapon), range];
         if weapon.uses_ammunition {
