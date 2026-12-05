@@ -261,8 +261,10 @@ already does for Pathfinder. Whether that means one engine with parts, or two en
   move (item 2) and that work touch the same files. One must go first.
 - **Licence.** A pack from a third party carries its own licence. What the app shows, and what it refuses.
 - **Trust.** A pack is data from outside. The app must check it before it loads it (size, shape, no code).
-- **Saved characters.** A saved character names its game system and pack versions. What happens when a pack is
-  gone or newer.
+- **Saved characters: ruled 2026-12-05 (operator: *"1"*).** A character always uses the newest pack loaded. A record
+  the character uses that the new pack no longer has shows a clear warning on that line; nothing breaks. No old pack
+  versions are kept. Still open: what the save file records (pack id and version, for the warning text) and what
+  shows when the whole pack is gone.
 - **Work at the same time.** What proves it: two game systems changed on two branches merge with no conflict.
 
 ## Not in this note
