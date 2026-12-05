@@ -18,7 +18,7 @@ status: running — run 1 (r1) started 2026-12-03
 | E0 instruments and censuses | 12 | 12 | all complete; E0.MC closed on attempt 2 (every stage but `slow` green at `09a51b70b5`; the slow tier's one red desktop test is E3.10's) |
 | E1 test set and comparison | 8 | 8 | all complete; E1.MC closed (the full gate with `slow`, 51 of 51 stages at `0b57427b47`; G-E1 8 of 8 rows) |
 | E2 counts, adds and picks | 14 | 14 | all complete; E2.MC closed (the full gate, 51 of 51 stages at `61b2d70b4a` on a fresh guest; G-E2 7 of 7 rows; DoD rows 1 to 4) |
-| E3 gear and weapons | 11 | 3 | E3.1 – E3.3 complete; E3.10 added by E0.MC (two slow tests red) |
+| E3 gear and weapons | 19 | 16 | E3.1 – E3.16 complete; E3.MC partial (attempt 1: the full gate red in 4 of 51 stages at `14a8a7f16f`; found E3.17, E3.18 and, in lane spells, E8.12) |
 | E4 the import | 14 | 0 | not started |
 | E5 one editor | 8 | 8 | E5.1 – E5.7 and E5.MC complete (G-E5 5 of 5 rows; DoD row 13) |
 | E6 Starfinder and Cyberpunk RED | 10 | 0 | not started |
@@ -239,6 +239,7 @@ changes Codex).
 | E6.4 | 2026-12-05 | partial (r12 attempt 3: the D-10 count add and the pool picks: the Abilities tab's Class Features add and remove take a Starfinder character (count, gate and the Custom tab's `ability_pool` add refused or admitted in the backend; the pick saved as a held record), and the feats dialog, creation and level-up refuse more feats than advancement, feat pools, a class feature naming a feat and the Custom tab's `feat_budget` add allow. Census `cannot pick` 85 -> 74 (11 pool sites -> `ok`), `count not enforced` 5 -> 0, `cannot change` 1; desktop suite `1325 passed; 0 failed` (guest test-02). Remaining for E6.4 65: never offered 60 (16 traced, 44 not traced), other 3, cross-class skill 1, ability increases 1) | `409745ad3f` | `artifacts/epic_6/E6.4_cycle_receipt.md` |
 | E3.16 | 2026-12-05 | complete (r12: a bow's Strength penalty on its damage, a sling's Strength, and a composite bow's -2 to hit under its rating on the attack row, named; census names the attack half; 1 comparison row closed (pf_Rogue sling damage), differences 10736 -> 10735; fence exits: the census test, the comparison lists, the inventory row) | `a42ae5eb34` (`fd047c973e` before the rebase onto `81c250ee91`), (this commit) | `artifacts/epic_3/E3.16_cycle_receipt.md` |
 | E8.11 | 2026-12-05 | complete (r12: an archetype's granted casting class prints its spell rows: `explain_tabled_caster_spell_rows` reads `granted_casting_levels` (own-class levels left to their own row; one level per class); the Investigator's extract columns take held `SpellCell` rules, so the Psychic Detective has no extract row; the printed page and the Spells tab show the rows (tab label fallback `Psychic Detective`). Rules giving tabled-caster levels: 15 = 1 template + 4 Vigilante archetype (covered, tested) + 5 Inner Sea Gods (owned class) + 5 monster (STC-47, D-28). Root 8818 / desktop 1572 passed, 0 failed, frontend 231/231, guest test-02; retro incident 1, correction 1) | `2d8e6eaef2`, `7e9d1d5a8a`, (this commit) | `artifacts/epic_8/E8.11_cycle_receipt.md` |
+| E3.MC | 2026-12-05 | partial (r12 attempt 1: the full gate on a fresh guest at `14a8a7f16f`: 47 of 51 stages pass; red: the slow list (E8.6's test, closed by `06155eee37`), the slow tier (ran nothing; at `370bfc2e31` root 98 of 99, desktop 275 of 276), the corpus sweep (17 findings) and the rule package check (33 problems), the last two and one slow test E8.5's; one slow desktop test of Epic 3 red since E3.14 (a carried dagger's thrown damage row); DoD row 6: 4 firearm records print `Misfire —` though the pinned data states `FUMBLERANGE`; G-E3's named tests pass, 5 of 5 smoke rows green, the printed weapon block read; discovered E3.17, E3.18, E8.12; retro incident 4, correction 2) | (this commit) | `artifacts/epic_3/E3.MC_cycle_receipt.md` |
 
 ## Epic reports
 
@@ -468,6 +469,64 @@ actors: `artifacts/epic_2/e2.mc/retro_summary.json` (`python3 scripts/retro.py s
 - Fired once, named because every screen card will meet it: `test-guest-cannot-run-ui-smoke`. The door sends a
   smoke run to a guest, and the guest has no working Xvfb. The fix is in the guest image, outside this repo.
 
+### Epic 3 — gear and weapons (written by E3.MC, 2026-12-05; attempt 1, not closed)
+
+**What landed (16 of 19 cards; `awk -F'|' '$2 ~ /^ E3\./ && $5 ~ /^ complete *$/' kanban.md | awk 'END{print NR}'` → 16).**
+Drop keeps a container's contents and Discard of a filled one asks "Empty first?" (E3.1); an emptied container joins
+its stack (E3.2); every weapon has its iterative attacks, its `+N` and copy terms on each (E3.3, E3.9, E3.10); the
+damage and attack ability can change (E3.4, E3.11, E3.12, E3.16); the critical range doubles once (E3.5); range bands,
+a firearm's touch band, misfire and capacity are engine rows (E3.6); attacks with no weapon row get one, a thrown
+weapon has its second line, two weapons in hand read as each hand's attack (E3.13, E3.14, E3.15); the Weapons tab and
+the printed sheet show all of it from the engine rows (E3.7, E3.8).
+
+**The merge check did not close the epic. Three things stand between it and `complete`:**
+
+1. **DoD row 6, 4 firearm records (E3.17).** The printed Pistol of the Swashbuckler/Gunslinger build reads
+   `Misfire — · Capacity 1`. The pinned data states the misfire of the 4 Inner Sea World Guide firearms as
+   `FUMBLERANGE`; E3.6 read `SPROP` only and named them "no Misfire in the PCGen record".
+2. **One slow test of this epic is red since E3.14 (E3.18).**
+   `worn_vs_carried_a_carried_item_moves_no_number_on_the_sheet`: a dagger in the pack adds the row
+   `combat.weapon_damage_total.daggerthrown`. No card from E3.14 on ran the whole slow tier.
+3. **The full gate is red in 4 of 51 stages at `14a8a7f16f` (E8.12 for 3 of them).** `slow-list-check` (E8.6's
+   unlisted test; closed by lane spells in `06155eee37`), `slow` (ran nothing behind the list check), `corpus-sweep`
+   (17 findings) and `sheet-rules-check` (33 problems). The last two follow E8.5's `f265c60e74`, the one commit that
+   touched `crates` or `data` since E2.MC's green gate; neither stage is in `verify.sh --quick`.
+
+**What holds.** 47 of 51 stages (root lib 3282, root full 6962, ingest 1849, desktop 1568 passed; frontend 231 files;
+clippy 0 warnings). G-E3's tests of E3.1 to E3.8 pass by name. 5 of 5 smoke rows are green; the screen reads
+`Discard Backpack for nothing? Empty first?` with Yes, No, Cancel, and the rifle's `Full attack: +9/+4/-1`,
+`Band 2 (81-160 ft.): +7/+2/-3`. The printed weapon block is quoted in the receipt. DoD row 5 holds.
+
+**Timing table so far — Epic 3's rows** (one sample each; none taken with `test_timing.py`, so none has a JSON
+`busy` field):
+
+| What | Seconds | Where it comes from | Box |
+|---|---|---|---|
+| Full gate, 51 stages, no slow test ran, after a guest reset | 3039 | E3.MC: the door's result file `20261205T163415Z-2286319`, `seconds` | guest test-01, nothing else on it |
+| Four stages (slow list, slow tier, corpus sweep, rule package check), warm | 3285 | E3.MC: result file `20261205T172603Z-2542909` | guest test-01 |
+| Slow tier, the root program (49 tests run) | 894.04 | E3.MC: the `finished in` line, `e3.mc/rerun_detail.log` | guest test-01, inside the run above |
+| Slow tier, the desktop program (227 tests run) | 1259.40 | E3.MC: the `finished in` line, same file | guest test-01, inside the run above |
+
+**Retro counts for Epic 3's actors** (`stc45-e3.*`; Python `json.loads` over `docs/retro/events/stc45-e3.*.jsonl`,
+14 files): 41 events; incident 25, correction 15, rework 1. Whole window since 2026-12-03, all actors:
+`artifacts/epic_3/e3.mc/retro_summary.json` (`python3 scripts/retro.py summary --since 2026-12-03 --json`).
+
+**Keys that fired more than once in Epic 3:**
+
+- `slow-tier-not-run` 3 and `slow-test-unlisted` 2: one class, 5 events. A card changes what a slow test reads and
+  runs only the slow tests it knows. The control exists (`slow-list-check` in the quick set; the tier in the full
+  gate) and fires only at a merge check. **E3.MC chooses not to build a check**: it writes no code. What it would take
+  is `python3 scripts/slow_tier.py run desktop` in §6 step 7 for every card that holds `hub`; that is the lead's
+  prefix.
+- `fence-exit-new-file` 5, `files-you-own-fence-exit` 2, `fence-exit` 2: 9 events of one class under three spellings,
+  the same reading as Epic 2's: the rule working.
+- Fired once each, one class of 3: `cargo-slot-overrun`, `cargo-slot-overrun-two-door-runs`,
+  `cargo-slot-gate-not-enforced`. The door's local fallback counts cargo processes; a second door run started in the
+  same minute passes the same count.
+- Fired once, new: `data-card-skips-corpus-sweep-and-rule-package-check` (E8.5; found here). A card that writes
+  `data/` runs the quick set, and the two stages that read `data/` against the pinned data are not in it.
+- `test-guest-cannot-run-ui-smoke`: once here, once in Epic 2. The guest image, outside this repo.
+
 ## Discovered
 
 (Cards found during the run, each with the card that found it.)
@@ -490,6 +549,11 @@ actors: `artifacts/epic_2/e2.mc/retro_summary.json` (`python3 scripts/retro.py s
 - E3.16 — found by E3.12 (`artifacts/epic_3/E3.12_cycle_receipt.md`): the composite rating's attack half (-2 to hit
   when Strength is under the rating) and a plain bow's Strength penalty to damage; the attack rows are built without
   the copy's facts, so the card holds `hub`.
+
+- E3.17, E3.18, E8.12 — found by E3.MC (`artifacts/epic_3/E3.MC_cycle_receipt.md`). E3.17: 4 Inner Sea World Guide
+  firearms state their misfire as `FUMBLERANGE`, which nothing reads, so the sheet prints `Misfire —` (DoD row 6).
+  E3.18: one slow desktop test is red since E3.14 (a carried dagger's thrown damage row), `hub`. E8.12: E8.5's item
+  spell lines left `corpus-sweep` (17 findings) and `sheet-rules-check` (33 problems) red; lane spells.
 
 ## Open blockers
 

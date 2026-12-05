@@ -1,0 +1,7 @@
+20261205T163415Z-2286319	guest	test-01	14a8a7f16f	True	1	3039	bash scripts/verify.sh --local -j 6 --show-actuals
+20261205T163524Z-2288953	guest	test-02	14a8a7f16f	False	0	12	bash -c cd apps/desktop && { [ -d node_modules ] || npm ci >/dev/null 2>&1; } && RUN_DESKTOP_AGENT=stc45-gear node scrip
+20261205T164559Z-2315964	local	None	14a8a7f16f	False	0	233	bash -c cd apps/desktop/src-tauri && rm -rf /tmp/e3mc-pdf && PRINT_PF_BLOCKS_OUT=/tmp/e3mc-pdf cargo test --locked -j 6 
+20261205T172509Z-2541102	guest	test-01	14a8a7f16f	False	0	5	bash -c L=/tmp/codex-verify-5ySeZc; for f in slow-list-check slow corpus-sweep sheet-rules-check; do echo "=====STAGE $f
+20261205T172603Z-2542909	guest	test-01	370bfc2e31	False	1	3285	bash scripts/verify.sh --local -j 6 --show-actuals --only slow-list-check --only slow --only corpus-sweep --only sheet-r
+20261205T182105Z-2627415	guest	test-01	370bfc2e31	False	0	3	bash -c L=/tmp/codex-verify-dBlcT1; echo ===SLOW_NOT_OK; grep -n -E "^test .* \.\.\. (FAILED|failed)|^failures:|test res
+20261205T182129Z-2628147	guest	test-01	370bfc2e31	False	0	3	bash -c sed -n 2041,2042p /tmp/codex-verify-dBlcT1/slow.log

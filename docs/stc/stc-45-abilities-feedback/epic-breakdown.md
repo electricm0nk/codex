@@ -13,7 +13,7 @@ status: planning — 85 cards at authoring
 
 ## §0 Parallel / serial map (read this first)
 
-85 cards at authoring, 114 on the board with E3.16 (found by E3.12), 113 before that with E2.13 (found by E2.12), 112 before that with E3.14 and E3.15 (found by E3.6), 110 before that with E2.12 (found by E2.6), 109 before that with C5 (found by E5.MC) (E6.6 – E6.9 deferred by the operator on 2026-12-04, `decisions.md §4`), 112 before that with E2.11 (found by E2.4) and the added E8.7, E8.8, E8.10 (first numbered E8.9; found by E8.1), E3.9 (found by E3.3), C2 (the lead, `decisions.md §11d`), C3 (the lead, `decisions.md §11e`), C4 and E3.10 (found by E0.MC), E5.7 (found by E5.6), E3.11, E3.12, E3.13 (found by E3.4), and E4.13a – E4.13n (14 cards, found by E1.7: one per group of mechanisms of the difference table) (`awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'`). `kanban.md` carries the same values
+85 cards at authoring, 118 on the board with E3.17, E3.18 and E8.12 (found by E3.MC), 115 before that with E8.11 (found by E2.13; added to `kanban.md` without this count), 114 before that with E3.16 (found by E3.12), 113 before that with E2.13 (found by E2.12), 112 before that with E3.14 and E3.15 (found by E3.6), 110 before that with E2.12 (found by E2.6), 109 before that with C5 (found by E5.MC) (E6.6 – E6.9 deferred by the operator on 2026-12-04, `decisions.md §4`), 112 before that with E2.11 (found by E2.4) and the added E8.7, E8.8, E8.10 (first numbered E8.9; found by E8.1), E3.9 (found by E3.3), C2 (the lead, `decisions.md §11d`), C3 (the lead, `decisions.md §11e`), C4 and E3.10 (found by E0.MC), E5.7 (found by E5.6), E3.11, E3.12, E3.13 (found by E3.4), and E4.13a – E4.13n (14 cards, found by E1.7: one per group of mechanisms of the difference table) (`awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'`). `kanban.md` carries the same values
 per row and is what the script reads.
 
 | Epic | Cards | Parallel? | Tier | Notes |
@@ -22,9 +22,9 @@ per row and is what the script reads.
 | **E0 — instruments and censuses first** | E0.1 – E0.10, E0.P, E0.MC | yes-after-C0: lane `main` (E0.1 → E0.2 → E0.3 → E0.4), lane `import` (E0.5 → E0.8 → E0.9), lane `engine` (E0.6 → E0.7 → E0.10); then E0.P, E0.MC | sonnet for E0.1, E0.2, E0.4; opus for the rest | The censuses run no build except E0.7 and E0.10 (1 cargo slot each). E0.4 holds all three slots and the `gate` token |
 | **E1 — the import test set and the comparison** | E1.1 – E1.7, E1.MC | lane `tests`, serial; starts after C0, beside E0 | opus | E1.4 and E1.5 run PCGen (Java, not cargo; about 45 s per file). E1.7 writes the population E4.13 clears. **Run A ends at E1.MC** |
 | **E2 — counts, adds and picks** | E2.1 – E2.10 (and the added E2.11, E2.12, E2.13), E2.MC | lane `engine`, serial; yes-after-E1.MC, beside E3 and E5 | opus | Three chains in one lane because all touch `ability_budget.rs` and `abilities.rs`: sites (E2.1 → E2.4), adds (E2.5 → E2.8), repeats (E2.9 → E2.10). Cards that touch a hot file hold its token |
-| **E3 — gear and weapons** | E3.1 – E3.9, E3.MC | lane `gear`, serial; yes-after-E1.MC | opus | E3.3 – E3.6 are engine cards under `src/rules_core/`; E3.7 and E3.8 show the numbers. E3.1, E3.2, E3.9 hold `hub`. E3.9 was found by E3.3 (discovered) and runs after E3.6, before E3.7. E3.11 – E3.13 were found by E3.4 (the damage-ability census rows no rule applies yet); E3.14 and E3.15 by E3.6 (the thrown line and two weapons in hand, both `hub`); E3.16 by E3.12 (a bow's Strength penalty and the composite -2 attack, `hub`) |
+| **E3 — gear and weapons** | E3.1 – E3.9, E3.MC | lane `gear`, serial; yes-after-E1.MC | opus | E3.3 – E3.6 are engine cards under `src/rules_core/`; E3.7 and E3.8 show the numbers. E3.1, E3.2, E3.9 hold `hub`. E3.9 was found by E3.3 (discovered) and runs after E3.6, before E3.7. E3.11 – E3.13 were found by E3.4 (the damage-ability census rows no rule applies yet); E3.14 and E3.15 by E3.6 (the thrown line and two weapons in hand, both `hub`); E3.16 by E3.12 (a bow's Strength penalty and the composite -2 attack, `hub`); E3.17 and E3.18 by E3.MC (a firearm's misfire stated as `FUMBLERANGE`, which needs the `data` token; a slow test red since E3.14, `hub`) |
 | **E5 — one editor** | E5.1 – E5.6 (and the added E5.7), E5.MC | lane `editor`, serial; yes-after-E1.MC | opus | Frontend only until E5.6 (print). E5.4 holds `sheet` |
-| **E8 — spells** | E8.1 – E8.9, E8.MC | lane `spells`, serial; yes-after-E1.MC; E8.4 also waits for E2.6 | opus | E8.3 holds `sheet`. E8.6 writes `print/blocks/spells.rs`; no other card does. E8.7 – E8.9 were found by E8.1 (discovered); E8.7 and E8.8 write engine code under `src/rules_core/pilot_compute/`, beside lane `engine` |
+| **E8 — spells** | E8.1 – E8.9, E8.MC | lane `spells`, serial; yes-after-E1.MC; E8.4 also waits for E2.6 | opus | E8.3 holds `sheet`. E8.6 writes `print/blocks/spells.rs`; no other card does. E8.7 – E8.9 were found by E8.1 (discovered); E8.7 and E8.8 write engine code under `src/rules_core/pilot_compute/`, beside lane `engine`; E8.12 was found by E3.MC (E8.5's item spell lines left the corpus sweep and the rule package check red) |
 | **E4 — the import** | E4.1 – E4.13, E4.MC | lane `import`, serial; yes-after-E2.MC and E3.MC | opus | **E4.13 is a population card:** E1.7's table has 77 mechanisms; 63 of them had no card and are the 14 cards E4.13a – E4.13n (`artifacts/epic_1/e1.7/mechanisms.tsv` names the card of each), serial after E4.12, before E4.13. **Run C** |
 | **E6 — Starfinder and Cyberpunk RED** | E6.1 – E6.5, E6.MC (E6.6 – E6.9 deferred by the operator, 2026-12-04) | lane `systems`, serial; yes-after-E2.MC, beside E4 | opus | E6.2 changes the shared ability code E2 finished, so it waits for E2.MC |
 | **E7 — closure** | E7.1 – E7.5 | no, lane `main` | opus | The order is binding (`workflow-instruction.md §11`) |
@@ -606,6 +606,31 @@ whether the pin moves or the row id does, RED first on `python3 scripts/slow_tie
 `combat.weapon_` row runs these two names.
 **Acceptance:** `python3 scripts/slow_tier.py run desktop` → `slow tier desktop: N of N listed tests passed`.
 
+### E3.17 — a firearm's misfire the pinned data states as `FUMBLERANGE` (opus; cargo 1; the `data` token) — found by E3.MC
+E3.6 reads a firearm's misfire from its `SPROP` ("Misfire …") and names 5 `Firearm` records as "no Misfire in the PCGen
+record". 4 of the 5 state it as `FUMBLERANGE` (Inner Sea World Guide pistol `1`, pepperbox `1-2`, musket `1-2`, cannon
+`1`; `iswg_equip_arms_armor.lst:25`–`28` of the pinned data), the token the oracle's sheet prints as
+`FIREARM.n.MISFIRE` (`scripts/oracle_harness/sheet-totals.txt.ftl:108`). The converter files `FUMBLERANGE` as metadata
+(`convert.rs:2051`), so the tab and the printed sheet read `Misfire —` for the committed Swashbuckler/Gunslinger
+build's Pistol (`artifacts/epic_3/E3.MC_cycle_receipt.md`). Read `FUMBLERANGE` on a `Firearm` record as its misfire
+where no `SPROP` states one (`convert.rs` `firearm_misfire`, `scripts/firearm_lines_from_oracle.py`); apply to the
+records in place by the script from a map file, with the licence step. Count every `Firearm` line of the pinned data
+that holds `FUMBLERANGE` (9 files hold the token; E3.MC read 1), with the command.
+**Acceptance:** `python3 scripts/firearm_lines_from_oracle.py check <map>` names no record whose pinned line states
+`FUMBLERANGE`; the converter's `--check` passes; the print test of the Swashbuckler/Gunslinger build reads
+`Misfire 1 · Capacity 1` under the Pistol.
+
+### E3.18 — the slow carried-item test follows a carried weapon's thrown line (opus; cargo 1; hub) — found by E3.MC
+`character_hub::tests::worn_vs_carried_a_carried_item_moves_no_number_on_the_sheet` (slow tier, desktop) is red since
+E3.14: `Dagger in the pack moved a number`. The one row that differs is `combat.weapon_damage_total.daggerthrown`
+(`artifacts/epic_3/e3.mc/slow_carried_dagger_diff.txt`). The helper `worn_vs_carried_sheet_less_the_pack` sets aside a
+carried weapon's damage total by the id built from its own key; the thrown line's total has another id. Decide which is
+wrong and fix that one: the helper (the thrown total is the carried weapon's own row, like its melee total), or the hub
+(the thrown line of a weapon in the pack is filed as an in-hand row). The row's text says "the equipped Dagger
+(Thrown)" for a dagger in the pack; make it say what is true.
+**Acceptance:** `python3 scripts/slow_tier.py run desktop` → every listed test passes; a test holds a dagger in the
+pack and reads its thrown row as a carried weapon's.
+
 ### E3.MC — merge check for Epic 3 (fable; cargo all)
 **Acceptance:** G-E3; DoD rows 5 and 6.
 
@@ -988,6 +1013,19 @@ levels in a caster class this way, with the command, and cover each.
 **Acceptance:** a test reads the Psychic Detective per-day and spells-known rows of an Investigator with the archetype
 at levels 1 and 4, as engine explanation rows; the same character has no extract-per-day row, or a `ruled` note with
 the oracle line says why it keeps them; the Spells tab model and the printed spell page show the rows.
+
+### E8.12 — the rule package and the corpus sweep follow the item spell lines (opus; cargo 1; the `data` token) — found by E3.MC
+E8.5 (`f265c60e74`) wrote `SPELLS:` lines into 49 records under `data/corpus/` and changed
+`crates/codex-ingest/src/pcgen_import/ir_converter.rs`. Two gate stages that are not in the quick set went red with it
+and are red at `370bfc2e31` (`artifacts/epic_3/E3.MC_cycle_receipt.md`, `artifacts/epic_3/e3.mc/gate_named_tests.log`):
+`corpus-sweep` — 17 findings in 17 records, each `token not byte-present in corpus token closure: SPELLS:…` (a line
+that carries a redacted name or a `PREDEITY` part is not the pinned line byte for byte); `sheet-rules-check` — 33
+problems (32 `stale on disk`, 1 `unexpected file on disk`): `data/sheet_rules/` was not brought in step with the
+converter. The slow test `package_on_disk_is_fresh_and_clean` (`crates/codex-ingest/tests/sheet_rule_convert_gate.rs`)
+fails on the same 33. Bring the rule package in step in place, by script from a map file, with the licence step; make
+the 17 lines pass the sweep (the redaction exemption of `decisions.md §24`, or the line as the pinned data states it).
+**Acceptance:** `bash scripts/verify.sh --local --only corpus-sweep --only sheet-rules-check --only slow` (through the
+door) → the first two pass and `package_on_disk_is_fresh_and_clean` passes; the 5th audit's two tails.
 
 ### E8.MC — merge check for Epic 8 (fable; cargo all)
 **Acceptance:** G-E8; DoD rows 17 and 18.
