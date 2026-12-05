@@ -179,6 +179,10 @@ const SECTIONS = {
   "sha": "61ffa0f99b2b",
   "text": "### E2.12 — the known count for the ten casters no engine rule polices (opus; cargo 1) — discovered by E2.6\nE2.6 raised and policed the known count of the 7 classes with an engine rule\n(`grep -rn \"unmet_.*_known_spell_conditions\\b\" src/rules_core/pilot_compute | grep \"fn \"`). Ten more classes state a\nspells-known table in `class_casting_tables.rs` (`Known::Table` or `Known::PerImplementSchool`) and no rule refuses a\nspell past it: summoner, guardian_naga, sorcerer_cleric_arcane, spirit_naga, medium, mesmerist, occultist, psychic,\npsychic_detective, spiritualist (`grep -o 'caster(\"[a-z_]*\",[^;]*Known::[A-Za-z]*' src/rules_core/pilot_compute/class_casting_tables.rs | sed -E 's/caster\\(\"([a-z_]*)\".*Known::([A-Za-z]*)/\\1 \\2/' | awk '$2!=\"None\" && $1!~/^(sorcerer|bard|skald|oracle|inquisitor|hunter|bloodrager)$/' | awk 'END{print NR}'` → 10).\nNone of them has a hub class list (`class_spell_list_entries` returns `None`), so no spell of theirs has a level to\ncount. A rule needs the class's list (E0.6's `artifacts/epic_0/class-spell-lists.tsv`) and the known table, and reads\n`granted_spells_known` as the seven do.\n**Acceptance:** for each of the ten (or the bestiary three ruled out of the roster by the operator, quoted), one\nspell over its known count is refused; with a `spells_known:<class>:<level>` grant it is admitted; with only\n`spellsOutsideClassList` on it is still refused. The Custom tab's `GRANT_TARGETS` lists the class."
  },
+ "E2.13": {
+  "sha": "757dbe99aa61",
+  "text": "### E2.13 — a class chassis for the four tabled casters the hub cannot hold (opus; cargo 1) — found by E2.12\nE2.12 gave all ten a class list and a known-count rule (`class_casting_tables::diagnose_tabled_caster_known_counts`,\nits test covers the ten). Four of them reach no class chassis: guardian_naga and spirit_naga (corpus `TYPE:Monster`,\nso `ClassChassis::is_conventional` is false), sorcerer_cleric_arcane and psychic_detective (no `TYPE`). The engine's\n`class_chassis.unsupported` is claim-blocking, so `resolve_unified_pilot_snapshot` refuses every change to such a\ncharacter before any count (`artifacts/epic_2/E2.12_cycle_receipt.md`, the probe over all ten).\n**Acceptance:** a Human of each of the four at the level its table first opens 1st-level spells (12, 10, 1, 1) saves\na change; E2.12's hub test (`pf1_adapter::tests::a_spell_past_the_known_count_of_a_tabled_caster_…`) runs over all\nten and passes; then E2.12's row is `complete`. Or the operator rules a class out of the roster (D-22's alternative,\nquoted).\n**Re-scoped by the lead, 2026-12-05 (`decisions.md §12` D-28); this replaces the acceptance above:** Psychic\nDetective only, by its real path: an Investigator with the archetype whose record carries `TEMPLATE:Psychic Detective`\nsaves a change at the level its table first opens 1st-level spells, one spell past its known count is refused in the\nhub, a `spells_known` grant admits it, and E2.12's hub test covers 7 of 10. No chassis number is made up. Guardian\nNaga, Spirit Naga and Sorcerer/Cleric (Arcane) are not in this card: they wait on the operator's reply to the question\nin `progress.md` (roster or host paths), and the hub test names the three with that reason.\n**Ruling needed before dispatch (E2.12 attempt 3, 2026-12-05):** the pinned oracle forbids the \"Human of each\" build:\nGuardian and Spirit Naga are `TYPE:Monster` with `PRERACE:1,Naga (…)`; Sorcerer/Cleric (Arcane) and Psychic Detective are\n`VISIBLE:NO` with no `HD`, BAB or save bonus (Psychic Detective is reached by the Investigator archetype's\n`TEMPLATE:Psychic Detective`). A single-class chassis would be fabricated. The options are in\n`artifacts/epic_2/E2.12_cycle_receipt.md`, attempt 3."
+ },
  "E2.MC": {
   "sha": "627844f36438",
   "text": "### E2.MC — merge check for Epic 2 (fable; cargo all)\n**Acceptance:** G-E2; DoD rows 1 to 4."
@@ -208,8 +212,8 @@ const SECTIONS = {
   "text": "### E3.6 — range bands and firearm lines (opus; cargo 1)\n`weapon_range_increment` (`damage_total.rs:1172`) exists. Add: the band table (−2 per increment; thrown 5\nincrements, projectile 10), and for firearms the touch-AC bands (first increment for early firearms), misfire and\ncapacity as data fields (today misfire is prose in `Special`, and capacity is absent; e.g.\n`data/sheet_rules/ultimate_combat/equipment/rifle_pepperbox.json`), filled from the pinned data by script.\nFirearm attack terms the difference table names (Gunslinger gun training) are rows here.\n**Acceptance:** every record with the `Firearm` tag has misfire and capacity or is named in the receipt with its\nPCGen line; the rifle reads `+18/+13/+8` at band 1 and 2 less per band."
  },
  "E3.9": {
-  "sha": "b65d757361c3",
-  "text": "### E3.9 — a weapon's +N and copy rows reach each iterative attack (opus; cargo 1; hub) — discovered by E3.3\nE3.3's rows `combat.weapon_iterative_attack.<weapon>.<n>` hold the engine's attack total less 5 per step. The desktop\nadds a weapon's `+N` or masterwork bonus and a mis-sized copy's penalty to `combat.weapon_attack_bonus.<weapon>` only,\nand files a copy's own `combat.weapon_attack_bonus.<copy_row>` (`push_weapon_attack_enhancement`, `character_hub.rs`).\nAdd the same terms to each iterative row of the weapon, and file a copy's iterative rows beside its copy row, so\nattack 1 always equals the attack row the tab and the print read. E3.7 and E3.8 read these rows.\n**Acceptance:** a desktop test: a `+1` weapon at base attack +11 reads three iterative rows, the first equal to its\nattack row, each 5 apart; a second copy with another `+N` reads its own three."
+  "sha": "9d5fc3c30367",
+  "text": "### E3.9 — a weapon's +N and copy rows reach each iterative attack (opus; cargo 1; hub) — discovered by E3.3\nE3.3's rows `combat.weapon_iterative_attack.<weapon>.<n>` hold the engine's attack total less 5 per step. The desktop\nadds a weapon's `+N` or masterwork bonus and a mis-sized copy's penalty to `combat.weapon_attack_bonus.<weapon>` only,\nand files a copy's own `combat.weapon_attack_bonus.<copy_row>` (`push_weapon_attack_enhancement`, `character_hub.rs`).\nAdd the same terms to each iterative row of the weapon, and file a copy's iterative rows beside its copy row, so\nattack 1 always equals the attack row the tab and the print read. The same holds for E3.6's range band rows\n(`combat.weapon_range_band.<weapon>.<band>`, built from the iterative rows): each band's attacks take the terms too. E3.7 and E3.8 read these rows.\n**Acceptance:** a desktop test: a `+1` weapon at base attack +11 reads three iterative rows, the first equal to its\nattack row, each 5 apart; a second copy with another `+N` reads its own three."
  },
  "E3.10": {
   "sha": "d812613146ea",
@@ -226,6 +230,14 @@ const SECTIONS = {
  "E3.13": {
   "sha": "910272cd952e",
   "text": "### E3.13 — attacks with no weapon row get one (opus; cargo 1; hub) — found by E3.4\nThe census's 24 `no weapon row` rules change the ability of an attack the sheet holds no weapon row for: natural\nattacks a character gains (Dragon Bite, Shifter Claw, Prehensile Hair, the animal-lord bites, Gore, Rock Throwing,\nSleep Spittle, Incorporeal Traits), kinetic blasts (KB Selector, Dark Studies, Emotional Intensity), bombs and\nsplash weapons (Bomb, Blackstar Bomb, Throw Anything), Mind Blade Finesse and Focused Offense, Hand of the Acolyte.\nGive each attack a weapon row (its attack and damage engine rows) where a player character can hold it, with the\ncensus rule applied; name, by mechanism and count, any the input cannot reach.\n**Acceptance:** the census reads 0 `no weapon row` rows, or each remaining one names its mechanism and count."
+ },
+ "E3.14": {
+  "sha": "036737baff47",
+  "text": "### E3.14 — a thrown weapon's second line (opus; cargo 1; hub) — found by E3.6\nThe difference table's `thrown-weapon-line` rows (`artifacts/epic_1/e1.7/mechanisms.tsv`; 207 rows at E3.6:\n`awk -F'\\t' '$5==\"thrown-weapon-line\"' artifacts/epic_1/difference-table.tsv | awk 'END{print NR}'`): PCGen prints a\nsecond line for a melee weapon that can be thrown (`Dagger (Thrown)`: its attack with Dexterity, each iterative attack,\ndamage, critical, range) and prints the melee line's range as 0. Give a thrown-capable weapon in hand its thrown line's\nengine rows (attack, iterative, damage total, threat, range increment and bands) beside the melee rows, and the\ncomparison's view a weapon key for it. The damage total is computed in `character_hub.rs` (`weapon_damage_total_row`'s\ncaller), so the card holds `hub`. E3.6's range row reads the record's increment (a dagger's 10) on the melee line; the\nthree `weapon.<dagger|stake_wood>.range 0 / 10` rows are this mechanism's.\n**Acceptance:** no `thrown-weapon-line` row in either committed difference list; `difference-count.txt` lowered by\nthe rows removed; the two comparison tests pass."
+ },
+ "E3.15": {
+  "sha": "e9d53eafbe10",
+  "text": "### E3.15 — two weapons in hand: the attack of each (opus; cargo 1; hub) — found by E3.6\nThe table's one `firearm-attack` row (`gunslinger weapon.pistol.attack.0 4 9`) has no firearm term in it (E3.6\nreceipt): Codex's 9 is base +5, Dexterity +4, size +1, the `+1`, -2 not sized for its wielder\n(`combat.weapon_attack_bonus.pistol`); PCGen holds a second pistol in the Secondary Hand, and its 4 (and the off\nhand's 0) fit base + Dexterity + enhancement less the two-weapon penalty (-6 / -10). Find PCGen's terms (the size\nterm and the mis-size penalty included), give a character holding two weapons the two-weapon attack of each in the\nrows the comparison reads (the hub's `two_weapon_*_hand` rows are melee only today), and close the row.\n**Acceptance:** the `firearm-attack` row leaves both lists, or a `ruled` row names the rule difference; the two\ncomparison tests pass."
  },
  "E3.7": {
   "sha": "04fdaae40d43",
@@ -344,8 +356,8 @@ const SECTIONS = {
   "text": "### E4.13n — the operator's rulings on the rule differences (opus; cargo 1) — found by E1.7\nSeven `codex-rule` rules, three `oracle-departs` rules and one trait number were put to the operator by E1.7 (`progress.md ## Operator questions`, Q-E1.7-1 to Q-E1.7-11). Apply each reply: a `ruled` row in `explained.tsv` / `explained_desktop.tsv` naming the reply's section, or the fix the reply asks for. No reply, no row: the difference stands and this card is `blocked-escalated`.\n**Population:** the 112 rows of `artifacts/epic_1/difference-table.tsv` whose mechanism names this card in `artifacts/epic_1/e1.7/mechanisms.tsv` (`awk -F'\\t' 'NR==FNR{c[$1]=$2;next} c[$5]==\"E4.13n\"' artifacts/epic_1/e1.7/mechanisms.tsv artifacts/epic_1/difference-table.tsv | awk 'END{print NR}'`).\n**Acceptance:** no row of either committed difference list is one of those rows, or each that remains is covered by a `ruled` row; `difference-count.txt` is lowered by the rows removed; the two comparison tests pass."
  },
  "E4.13": {
-  "sha": "643227ba11c5",
-  "text": "### E4.13 — clear the difference table (opus; cargo 1)\nThe population is `artifacts/epic_1/difference-table.tsv`. E1.7 added one card per mechanism (E4.13a, b, …).\nThis card is `complete` when every one of those is, and the committed number in `difference-count.txt` is 0.\nKnown mechanisms at authoring: the armour bonus of an unresolved item (E4.9, E4.11), names (E4.7), damage\nability (E3.4), critical range (E3.5), iterative attacks (E3.3), firearm attack (E3.6).\n**Acceptance:** `cat tests/fixtures/pcg_characters/difference-count.txt` → `0`; the two comparison tests pass."
+  "sha": "b7c0ae2c06d8",
+  "text": "### E4.13 — clear the difference table (opus; cargo 1)\nThe population is `artifacts/epic_1/difference-table.tsv`. E1.7 added one card per mechanism (E4.13a, b, …).\nThis card is `complete` when every one of those is, and the committed number in `difference-count.txt` is 0.\nKnown mechanisms at authoring: the armour bonus of an unresolved item (E4.9, E4.11), names (E4.7), damage\nability (E3.4), critical range (E3.5), iterative attacks (E3.3), the range increment (E3.6, closed), the thrown line\n(E3.14), the gunslinger's pistol attack (E3.15; E3.6 found no firearm term in it).\n**Acceptance:** `cat tests/fixtures/pcg_characters/difference-count.txt` → `0`; the two comparison tests pass."
  },
  "E4.MC": {
   "sha": "4a0c68d5346f",
@@ -1019,6 +1031,21 @@ const REDS = A.reds || {
   "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_2/E2.12_cycle_receipt.md",
   "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E2.13": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_2/E2.13_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_2/E2.13_cycle_receipt.md: No such file or directory"
+ },
+ "E3.14": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_3/E3.14_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_3/E3.14_cycle_receipt.md: No such file or directory"
+ },
+ "E3.15": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_3/E3.15_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_3/E3.15_cycle_receipt.md: No such file or directory"
  }
 }
 const NOTES = A.notes || {}

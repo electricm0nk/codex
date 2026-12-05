@@ -107,3 +107,6 @@ E7.5	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/ar
 E2.11	! git grep -q UNREACHABLE_CARDS -- src
 C5	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_c/C5_cycle_receipt.md
 E2.12	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_2/E2.12_cycle_receipt.md
+E2.13	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_2/E2.13_cycle_receipt.md
+E3.14	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_3/E3.14_cycle_receipt.md
+E3.15	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_3/E3.15_cycle_receipt.md

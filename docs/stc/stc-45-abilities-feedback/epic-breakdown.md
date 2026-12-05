@@ -393,6 +393,12 @@ character before any count (`artifacts/epic_2/E2.12_cycle_receipt.md`, the probe
 a change; E2.12's hub test (`pf1_adapter::tests::a_spell_past_the_known_count_of_a_tabled_caster_…`) runs over all
 ten and passes; then E2.12's row is `complete`. Or the operator rules a class out of the roster (D-22's alternative,
 quoted).
+**Re-scoped by the lead, 2026-12-05 (`decisions.md §12` D-28); this replaces the acceptance above:** Psychic
+Detective only, by its real path: an Investigator with the archetype whose record carries `TEMPLATE:Psychic Detective`
+saves a change at the level its table first opens 1st-level spells, one spell past its known count is refused in the
+hub, a `spells_known` grant admits it, and E2.12's hub test covers 7 of 10. No chassis number is made up. Guardian
+Naga, Spirit Naga and Sorcerer/Cleric (Arcane) are not in this card: they wait on the operator's reply to the question
+in `progress.md` (roster or host paths), and the hub test names the three with that reason.
 **Ruling needed before dispatch (E2.12 attempt 3, 2026-12-05):** the pinned oracle forbids the "Human of each" build:
 Guardian and Spirit Naga are `TYPE:Monster` with `PRERACE:1,Naga (…)`; Sorcerer/Cleric (Arcane) and Psychic Detective are
 `VISIBLE:NO` with no `HD`, BAB or save bonus (Psychic Detective is reached by the Investigator archetype's
