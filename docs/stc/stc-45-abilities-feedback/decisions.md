@@ -214,7 +214,7 @@ in 0.46" markers become "retire in 0.47" (card C2: the strings under `scripts/` 
 **Later the same day (relayed, for information):** the Solaris Arcanum package left this repo. It is STC-01 of the
 private repo `electricm0nk/codex-solaris-arcanum`, content only. This repo has no `tranche-46` branch and no
 STC-46 package (`git branch -a --list '*tranche-46*' | awk 'END{print NR}'` → 0). Whether the number STC-46 is used
-again here is the operator's call. The app side of rule packs is `../stc-47-intake.md` item 6.
+again here is the operator's call. The app side of rule packs is `../stc-46-intake.md` item 1 (moved from `../stc-47-intake.md` item 6 on 2026-12-05, when the operator opened a new STC-46).
 Nothing in this package's Definition of Done changes: only the name of the package that takes the planned
 deferrals P-3 and P-4. An earlier quote that says "stc-46" is kept as the operator said it.
 

@@ -43,7 +43,7 @@ operator's earlier wording; the work is STC-47's.
    the private repo `electricm0nk/codex-solaris-arcanum` (relayed, 2026-12-03); this repo has no `tranche-46` branch. The "retire in 0.46" strings in the code are
    retargeted to 0.47 by STC-45 card C2.
 
-5. **Pathfinder behind its own folder line.** Operator ruling of 2026-12-03, relayed from session codex-a5: *"lets
+5. **Pathfinder behind its own folder line.** **MOVED to `stc-46-intake.md` item 2 on 2026-12-05** (the operator opened a new STC-46 for third-party game systems and the engine/data split; the text below is kept for the record). Operator ruling of 2026-12-03, relayed from session codex-a5: *"lets
    drop the pathfinder folder moves into STC-47, also add the implementation of the 3rd party import system to that
    packages ingress (we'll hammer out details there later)"* (STC-46 intake ruling 7: one folder per game system, so
    that one system can be removed by removing its folders). Today Pathfinder data sits directly under `data/`
@@ -55,7 +55,7 @@ operator's earlier wording; the work is STC-47's.
    the private repo `electricm0nk/codex-solaris-arcanum`, `docs/stc/stc-01-solaris-arcanum/artifacts/cycle_0/inventory/system-seams.md` sections 4
    and 5. Runs after STC-45 merges, because STC-45 edits the same files.
 
-6. **The app imports third-party rule packs.** Operator ruling of 2026-12-03 (the same relayed quote as item 5). A
+6. **The app imports third-party rule packs.** **MOVED to `stc-46-intake.md` item 1 on 2026-12-05** (the operator opened a new STC-46 for third-party game systems and the engine/data split; the text below is kept for the record). Operator ruling of 2026-12-03 (the same relayed quote as item 5). A
    rule system that does not ship with the app arrives as a pack: one file of data, formulas, screen steps and sheet
    layout, no program code. Two import methods: (1) upload one pack file; (2) name a GitHub repo whose release files
    the app checks at each start. The first pack (Solaris Arcanum) is built in the private repo `electricm0nk/codex-solaris-arcanum` (STC-01 there; content only, no
