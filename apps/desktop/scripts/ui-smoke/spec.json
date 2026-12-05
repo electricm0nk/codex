@@ -5982,6 +5982,101 @@
     {"id": "sheet-market-starfinder-refused", "screen": "sheet", "setup": ["build-starfinder-soldier"], "steps": [{"op": "click", "target": "Open"}, {"op": "click", "target": "SF Seed Soldier"}, {"op": "click", "target": "Load"}, {"op": "wait", "ms": 2500}, {"op": "click", "target": "Market"}, {"op": "wait", "ms": 1500}, {"op": "click", "target": "Search the market"}, {"op": "type", "text": "Laser rifle, corona"}, {"op": "wait", "ms": 500}, {"op": "click", "target": "Laser rifle, corona"}, {"op": "click", "target": "Buy"}, {"op": "wait", "ms": 2000}], "marker": "available", "expect": ["were available"], "forbid": ["Bought"], "notes": "Over the credits, the engine's own refusal shows inside the dialog and nothing is added."},
     {"id": "sheet-abilities-starfinder-class-features-pick-one", "screen": "sheet", "setup": ["build-starfinder-soldier"], "steps": [{"op": "click", "target": "Open"}, {"op": "click", "target": "SF Seed Soldier"}, {"op": "click", "target": "Load"}, {"op": "wait", "ms": 2500}, {"op": "click", "target": "Abilities"}, {"op": "wait", "ms": 3000}, {"op": "click", "target": "Search Class Features"}, {"op": "type", "text": "Blitz"}, {"op": "wait", "ms": 500}, {"op": "click", "target": "Blitz"}, {"op": "wait", "ms": 500}], "marker": "Class Features", "expect": ["Class Features", "AVAILABLE", "SELECTED", "Blitz", "primary_fighting_style pool · qualified", "Primary fighting style: 0 of 1 spent, 1 remaining"], "forbid": ["Failed to list ability options", "Pick an option on the left to read it."], "notes": "The Starfinder sheet's Abilities button opens the same AbilitiesTab bar as Pathfinder's, with the one sub-tab the engine serves a Starfinder character (Class Features, ability_budget::SubTab::of_system); the panel is the generic AbilitySubTab over list_ability_options. The row loads seed-builds.md's soldier, opens the tab, searches the list and picks Blitz: the Info pane shows its name and the engine's pool and qualified verdict, under the engine's budget line (AVAILABLE and SELECTED render upper-case). Add for a Starfinder pick is the engine's to accept (it refuses today, by name); this row does not press it."},
     {"id": "choices-starfinder-soldier-change-fighting-style", "screen": "sheet", "setup": ["build-starfinder-soldier"], "steps": [{"op": "click", "target": "Open"}, {"op": "click", "target": "SF Seed Soldier"}, {"op": "click", "target": "Load"}, {"op": "wait", "ms": 2500}, {"op": "click", "target": "Feats, spells and gear"}, {"op": "wait", "ms": 3000}, {"op": "select", "target": "Primary Fighting Style 1", "by": "label", "text": "core:ability:primary_fighting_style_blitz"}, {"op": "wait", "ms": 2000}, {"op": "click", "target": "Save choices"}, {"op": "wait", "ms": 3000}, {"op": "click", "target": "Feats, spells and gear"}, {"op": "wait", "ms": 3000}], "marker": "Class, race and theme choices", "expect": ["Saved feats, spells and gear:", "Class, race and theme choices", "Primary Fighting Style"], "selectsNonEmpty": ["Primary Fighting Style 1"], "forbid": ["Primary Fighting Style: choose 1 (0 chosen)", "no such choice for this character"], "notes": "A class pick changed after creation (E6.4): the seed soldier (build-starfinder-soldier) is loaded; the sheet's 'Feats, spells and gear' dialog (StarfinderChoicesDialog.tsx) shows the class, race and theme picks the engine's discovery asks for (preview_starfinder_choices' classSlots, each option's gate evaluated by the held set's own option test); the Primary Fighting Style is set to Blitz and 'Save choices' saves the whole set through save_starfinder_choices (count, options and gates refused in the backend). The sheet re-reads the character and prints the saved line; the dialog, reopened from the saved character, holds the pick (the select is not empty and the 'choose 1 (0 chosen)' line is gone). landing-select-pathfinder restores the Pathfinder selection."},
+    {
+      "id": "choices-starfinder-technomancer-type-a-science-field",
+      "screen": "sheet",
+      "setup": [
+        "build-starfinder-technomancer"
+      ],
+      "marker": "Class, race and theme choices",
+      "expect": [
+        "Saved feats, spells and gear:",
+        "Class, race and theme choices",
+        "Another Field Of Biological Science"
+      ],
+      "forbid": [
+        "Another Field Of Biological Science: choose 1 (0 chosen)",
+        "Another Field Of Biological Science: an answer is blank",
+        "is not one of its options",
+        "no such choice for this character"
+      ],
+      "notes": "A free-text pick typed and saved after creation (E6.4): the seed technomancer (build-starfinder-technomancer, a scholar) is loaded; the sheet's 'Feats, spells and gear' dialog (StarfinderChoicesDialog.tsx) changes THEME KNOWLEDGE to Life Science and its specialty to 'Another Field Of Biological Science', whose own choice is the player's words (discover's `text` slot; SlotPicker renders a text box); 'Mycology' is typed and 'Save choices' saves the whole set through save_starfinder_choices (a blank answer or one over the count refused in the backend). The dialog, reopened from the saved character, shows the field with no 'choose 1 (0 chosen)' line. landing-select-pathfinder restores the Pathfinder selection.",
+      "steps": [
+        {
+          "op": "click",
+          "target": "Open"
+        },
+        {
+          "op": "click",
+          "target": "SF Seed Technomancer"
+        },
+        {
+          "op": "click",
+          "target": "Load"
+        },
+        {
+          "op": "wait",
+          "ms": 2500
+        },
+        {
+          "op": "click",
+          "target": "Feats, spells and gear"
+        },
+        {
+          "op": "wait",
+          "ms": 3000
+        },
+        {
+          "op": "select",
+          "target": "THEME KNOWLEDGE (scholar theme chosen skill picks) 1",
+          "by": "label",
+          "text": "core:pool_option:scholar_theme_chosen_skill_life_science"
+        },
+        {
+          "op": "wait",
+          "ms": 2000
+        },
+        {
+          "op": "select",
+          "target": "Life Science (life science specialty picks) 1",
+          "by": "label",
+          "text": "core:ability:another_field_of_biological_science"
+        },
+        {
+          "op": "wait",
+          "ms": 2000
+        },
+        {
+          "op": "click",
+          "target": "Another Field Of Biological Science 1",
+          "by": "label"
+        },
+        {
+          "op": "type",
+          "text": "Mycology"
+        },
+        {
+          "op": "wait",
+          "ms": 2000
+        },
+        {
+          "op": "click",
+          "target": "Save choices"
+        },
+        {
+          "op": "wait",
+          "ms": 3000
+        },
+        {
+          "op": "click",
+          "target": "Feats, spells and gear"
+        },
+        {
+          "op": "wait",
+          "ms": 3000
+        }
+      ]
+    },
     {"id": "sheet-market-cyberpunk-open", "screen": "sheet", "steps": [{"op": "click", "target": "Cyberpunk Red"}, {"op": "click", "target": "Load\nCharacter"}, {"op": "wait", "ms": 1500}, {"op": "click", "target": "Jax Moreno"}, {"op": "click", "target": "Load"}, {"op": "wait", "ms": 7000}, {"op": "click", "target": "Market"}, {"op": "wait", "ms": 1500}, {"op": "click", "target": "Search the market"}, {"op": "type", "text": "Heavy Pistol"}, {"op": "wait", "ms": 500}, {"op": "click", "target": "Heavy Pistol"}], "marker": "100 eddies", "expect": ["Balance: 500 eddies", "100 eddies", "Weapons", "Armor", "Shields", "Gear", "INVENTORY", "Cashless"], "forbid": ["Magic items", "Plain", "Add Weapon"], "notes": "The Cyberpunk RED sheet gets the Market it never had (no Add button existed): its tabs, eddies, the sheet's Cash as the balance, the kit as the Sell list. Jax Moreno, the seed, has 500eb (starting_kit). Rows here sit last and change Jax's cash."},
     {"id": "sheet-market-cyberpunk-buy", "screen": "sheet", "steps": [{"op": "click", "target": "Cyberpunk Red"}, {"op": "click", "target": "Load\nCharacter"}, {"op": "wait", "ms": 1500}, {"op": "click", "target": "Jax Moreno"}, {"op": "click", "target": "Load"}, {"op": "wait", "ms": 7000}, {"op": "click", "target": "Market"}, {"op": "wait", "ms": 1500}, {"op": "click", "target": "Search the market"}, {"op": "type", "text": "Heavy Pistol"}, {"op": "wait", "ms": 500}, {"op": "click", "target": "Heavy Pistol"}, {"op": "click", "target": "Buy"}, {"op": "wait", "ms": 2000}], "marker": "Bought Heavy Pistol for 100 eddies.", "expect": ["Bought Heavy Pistol for 100 eddies.", "Balance: 400 eddies", "Sell Heavy Pistol"], "forbid": [], "notes": "A buy at the shop's price (p341) moves the Cash and adds the weapon to the kit and the sheet."},
     {"id": "sheet-market-cyberpunk-sell", "screen": "sheet", "steps": [{"op": "click", "target": "Cyberpunk Red"}, {"op": "click", "target": "Load\nCharacter"}, {"op": "wait", "ms": 1500}, {"op": "click", "target": "Jax Moreno"}, {"op": "click", "target": "Load"}, {"op": "wait", "ms": 7000}, {"op": "click", "target": "Market"}, {"op": "wait", "ms": 1500}, {"op": "click", "target": "Sell Heavy Pistol"}, {"op": "wait", "ms": 2000}], "marker": "Sold Heavy Pistol for 50 eddies.", "expect": ["Sold Heavy Pistol for 50 eddies.", "Balance: 450 eddies"], "forbid": [], "notes": "Half back under Buy 100% / Sell 50%."},

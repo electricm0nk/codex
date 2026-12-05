@@ -131,8 +131,8 @@ core:ability:2_racial_stat_bonus	ability	race core:race:half_elf	-	yes	yes	n/a	y
 core:ability:add_language	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
 core:ability:android	option	race core:race:android	-	yes	yes	n/a	yes	ok	-	3 option(s), count 1
 core:ability:android_default_upgrade_slot	option	race core:race:android	-	yes	yes	n/a	yes	ok	-	32 option(s), count 1
-core:ability:another_field_of_biological_science	other	theme core:ability:scholar	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-core:ability:another_field_of_physical_science	other	theme core:ability:scholar	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
+core:ability:another_field_of_biological_science	text	theme core:ability:scholar	-	yes	yes	n/a	yes	ok	-	0 option(s), count 1
+core:ability:another_field_of_physical_science	text	theme core:ability:scholar	-	yes	yes	n/a	yes	ok	-	0 option(s), count 1
 core:ability:drone	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
 core:ability:drone_mod_greater_resistance	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
 core:ability:drone_mod_resistance	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
@@ -238,7 +238,7 @@ core:pool_option:mechanic_control_net_selection_add_another_ai pool mechanic_ai_
 core:pool_option:opening_volley_choice_choose_combat_feat	feat pool	class core:class:soldier	1	yes	yes	yes	yes	ok	-	feats are chosen in the feats dialog; the offer's count joins the feats count it refuses past
 core:pool_option:scholar_theme_chosen_skill_life_science	option	theme core:ability:scholar	-	yes	yes	n/a	yes	ok	-	8 option(s), count 1
 core:pool_option:scholar_theme_chosen_skill_physical_science	option	theme core:ability:scholar	-	yes	yes	n/a	yes	ok	-	9 option(s), count 1
-core:pool_option:solarian_skill_adept_solarian_skill_adept_choice	skill	class core:class:solarian	1	no	no	n/a	no	cannot pick	E6.4	a cross-class skill pick: printed as chosen on the sheet
+core:pool_option:solarian_skill_adept_solarian_skill_adept_choice	skill	class core:class:solarian	1	yes	yes	n/a	yes	ok	-	9 option(s), count 1
 core:pool_option:solarian_solar_manifestation_weapon pool solarian_weapon_damage_type	pool	class core:class:solarian	1	yes	yes	yes	yes	ok	-	added and removed on the Abilities tab's Class Features: count and gate refused in the backend
 core:pool_option:themeless_1_ability_score_choose_ability_score	ability	theme core:ability:themeless	-	yes	yes	n/a	yes	ok	-	6 option(s), count 1
 core:pool_option:themeless_class_skill_choose_class_skill	skill	theme core:ability:themeless	-	yes	yes	n/a	yes	ok	-	58 option(s), count 1

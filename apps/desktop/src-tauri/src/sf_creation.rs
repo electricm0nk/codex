@@ -67,6 +67,8 @@ pub const REFUSED_NO_NAME: &str = "sf_creation.name_missing";
 /// An optional pick left open: listed, never blocking.
 pub const NOT_CHOSEN_YET: &str = "sf_creation.not_chosen_yet";
 
+/// The kind of a slot answered in the player's own words (no option list).
+pub(crate) const TEXT_SLOT: &str = "text";
 const SRD_POINT_BUY: &str = "SRD Buying Ability Scores (https://www.aonsrd.com/Rules.aspx?ID=42)";
 pub(crate) const ABILITIES: [(Ability, &str, &str); 6] = [
     (Ability::Str, "STR", "Strength"),
@@ -403,6 +405,32 @@ pub(crate) fn skill_options(package: &SheetRulePackage, listed: &[String]) -> Ve
     out
 }
 
+/// The class skills and skill families the held rules grant other than through `chooser`'s own
+/// picks: what a cross-class pick may not take.
+fn class_skills_but(package: &SheetRulePackage, sf: &SfHeld, chooser: &str) -> (BTreeSet<String>, BTreeSet<String>) {
+    use codex::rules_core::sheet_rule::{Effect, Fact};
+    let (mut skills, mut groups) = (BTreeSet::new(), BTreeSet::new());
+    // shortcut: a gated class-skill grant (`GatedFactGrant`) is not read; the package has none. Read it
+    // through `resolve_gated_fact_grant` when one appears.
+    for rule in held_rules(package, sf) {
+        for effect in &rule.grants {
+            match effect {
+                Effect::FactGrant(Fact::ClassSkill(s)) => {
+                    skills.insert(s.clone());
+                }
+                Effect::FactGrant(Fact::ClassSkillGroup(g)) => {
+                    groups.insert(g.clone());
+                }
+                Effect::FactGrant(Fact::ClassSkillChosen(c)) if c != chooser => {
+                    skills.extend(sf.facts.choices.get(c).into_iter().flatten().map(|(o, _)| o.clone()));
+                }
+                _ => {}
+            }
+        }
+    }
+    (skills, groups)
+}
+
 /// Every rule the held set holds, each once: the held records and their `#` siblings.
 fn held_rules<'a>(package: &'a SheetRulePackage, sf: &SfHeld) -> Vec<&'a SheetRule> {
     let mut rules: Vec<&SheetRule> = Vec::new();
@@ -461,6 +489,10 @@ pub(crate) fn discover(package: &SheetRulePackage, sf: &SfHeld, pool_counts_from
         let count = count_of(package, sf, rule, &offer.count);
         // A record held for a pool (`2_racial_stat_bonus`) answers its own choice once per pool point.
         let count = pool_counts_from.get(&rule.id).map_or(count, |n| count * n);
+        // A repeatable chooser picked more than once (the solarian's Skill Adept choice, twice) answers
+        // its own choice once per time it was picked.
+        let times = sf.facts.choices.values().flatten().filter(|(o, _)| *o == rule.id).count() as i64;
+        let count = if rule.repeatable && times > 1 { count * times } else { count };
         if count <= 0 {
             continue;
         }
@@ -500,25 +532,39 @@ pub(crate) fn discover(package: &SheetRulePackage, sf: &SfHeld, pool_counts_from
                 let mut options: Vec<SfOptionDto> =
                     members.iter().map(|r| SfOptionDto { id: r.id.clone(), label: r.label.clone() }).collect();
                 options.sort_by(|a, b| a.label.cmp(&b.label).then(a.id.cmp(&b.id)));
+                // Options that are repeatable choosers of their own (`MULT:YES` with a `CHOOSE`) may be
+                // picked again: each pick asks its own choice once more.
+                let repeatable = members.iter().all(|m| m.repeatable && m.offers.as_ref().is_some_and(|o| o.id == m.id));
                 slots.push(SfCreationSlotDto {
                     slot_id: rule.id.clone(),
                     label: rule.label.clone(),
                     kind: "option".into(),
                     count: count as usize,
-                    repeatable: false,
+                    repeatable,
                     options,
                     default_option_id,
                     required,
                 });
             }
-            OptionSet::Skills(listed) if !listed.iter().any(|s| s == "crossclass") => {
+            OptionSet::Skills(listed) => {
+                // A cross-class pick (`CHOOSE:SKILL|CROSSCLASS`, the solarian's Skill Adept) offers the
+                // skills that are not class skills yet; its own saved pick, a class skill by this
+                // choice, stays offered so the slot can be changed.
+                let cross = listed.iter().any(|s| s == "crossclass");
+                let mut options = skill_options(package, if cross { &[] } else { listed.as_slice() });
+                if cross {
+                    let (skills, groups) = class_skills_but(package, sf, &rule.id);
+                    let grouped =
+                        |slug: &str| package.find("skill", slug).and_then(|id| package.rule(id)).is_some_and(|r| r.tags.iter().any(|t| groups.contains(t)));
+                    options.retain(|o| !skills.contains(&o.id) && !grouped(&o.id));
+                }
                 slots.push(SfCreationSlotDto {
                     slot_id: rule.id.clone(),
                     label: rule.label.clone(),
                     kind: "skill".into(),
                     count: count as usize,
                     repeatable: false,
-                    options: skill_options(package, listed),
+                    options,
                     default_option_id: None,
                     required: false,
                 });
@@ -533,6 +579,20 @@ pub(crate) fn discover(package: &SheetRulePackage, sf: &SfHeld, pool_counts_from
                     options: ABILITIES.iter().map(|(a, _, _)| ability_option(*a)).collect(),
                     default_option_id: None,
                     required: true,
+                });
+            }
+            // Any other free-text pick (the scholar's other field of science): the player's own words,
+            // saved as `(rule, text)` and printed where the record names its choice.
+            OptionSet::FreeText => {
+                slots.push(SfCreationSlotDto {
+                    slot_id: rule.id.clone(),
+                    label: rule.label.clone(),
+                    kind: TEXT_SLOT.into(),
+                    count: count as usize,
+                    repeatable: false,
+                    options: Vec::new(),
+                    default_option_id: None,
+                    required: false,
                 });
             }
             // Bonus languages (`LANGBONUS`): the package's language records carrying an offered tag
@@ -670,7 +730,11 @@ pub(crate) fn pick_problems(picks: &[SfPickDto], slots: &[SfCreationSlotDto]) ->
             out.push(problem(REFUSED_CHOICE_NOT_OFFERED, format!("{}: the same option chosen twice", slot.label)));
         }
         for option in &chosen {
-            if !slot.options.iter().any(|o| o.id == *option) {
+            if slot.kind == TEXT_SLOT {
+                if option.trim().is_empty() {
+                    out.push(problem(REFUSED_CHOICE_NOT_OFFERED, format!("{}: an answer is blank", slot.label)));
+                }
+            } else if !slot.options.iter().any(|o| o.id == *option) {
                 out.push(problem(REFUSED_CHOICE_NOT_OFFERED, format!("{}: {option} is not one of its options", slot.label)));
             }
         }
@@ -1184,6 +1248,85 @@ pub(crate) mod tests {
         picks.extend(["core:language:azlanti", "core:language:brethedan", "core:language:auran"].map(|l| pick("core:race:human", l)));
         let after = crate::sf_choices::preview(package(), &crate::sf_choices::apply(&input, &changed));
         assert!(after.problems.iter().any(|x| x.id == REFUSED_CHOICE_NOT_OFFERED), "the dialog refuses a third language: {:?}", after.problems);
+    }
+
+    /// A free-text pick (the scholar's "another field of biological science") is a `text` slot: the
+    /// player's own words, saved as `(rule, text)`; a blank answer and a second answer over the count
+    /// are refused, and the sheet dialog changes the saved words with the same checks.
+    #[test]
+    fn a_free_text_pick_is_typed_saved_and_changed_with_its_count_enforced() {
+        let field = "core:ability:another_field_of_biological_science";
+        let (_, mut r, _) = seed_requests().remove(2);
+        r.picks.retain(|p| !p.slot_id.starts_with("core:ability:scholar") && !p.slot_id.starts_with("core:pool_option:scholar"));
+        r.picks.push(pick("core:ability:scholar_theme_benefit_theme_knowledge", "core:pool_option:scholar_theme_chosen_skill_life_science"));
+        r.picks.push(pick("core:pool_option:scholar_theme_chosen_skill_life_science", field));
+        let (open, _) = preview(package(), &r);
+        let text = open.slots.iter().find(|s| s.slot_id == field).unwrap_or_else(|| panic!("the field's text slot in {:?}", open.slots));
+        assert_eq!((text.kind.as_str(), text.count, text.options.len()), ("text", 1, 0));
+        assert!(!open.chosen_on_the_sheet.iter().any(|l| l.contains("Another Field")), "{:?}", open.chosen_on_the_sheet);
+        let refused = |p: &SfCreationPreviewDto| p.problems.iter().any(|x| x.id == REFUSED_CHOICE_NOT_OFFERED);
+        let with = |words: &[&str]| {
+            let mut c = r.clone();
+            c.picks.extend(words.iter().map(|w| pick(field, w)));
+            c
+        };
+        assert!(refused(&preview(package(), &with(&["  "])).0), "a blank answer is refused");
+        assert!(refused(&preview(package(), &with(&["Mycology", "Virology"])).0), "two answers over a count of one are refused");
+        let (typed, input) = preview(package(), &with(&["Mycology"]));
+        assert!(!refused(&typed) && typed.problems.iter().all(|p| !p.claim_blocking), "{:?}", typed.problems);
+        let input = input.expect("a saveable build");
+        assert!(input.chosen.selected_choices.iter().any(|c| c.choice_set_id == field && c.selection_id == "Mycology"), "saved as (rule, text)");
+
+        let dialog = crate::sf_choices::preview(package(), &input);
+        let slot = dialog.class_slots.iter().find(|s| s.slot_id == field).expect("the dialog's text slot");
+        assert_eq!(slot.kind, "text");
+        let mut changed = dialog.chosen.clone();
+        let picks = changed.class_picks.get_or_insert_with(Vec::new);
+        picks.retain(|p| p.slot_id != field);
+        picks.push(pick(field, "Xenomycology"));
+        let after_input = crate::sf_choices::apply(&input, &changed);
+        let after = crate::sf_choices::preview(package(), &after_input);
+        assert!(after.problems.iter().all(|p| p.id != REFUSED_CHOICE_NOT_OFFERED), "{:?}", after.problems);
+        assert!(after_input.chosen.selected_choices.iter().any(|c| c.choice_set_id == field && c.selection_id == "Xenomycology"), "the change is saved");
+    }
+
+    /// The solarian's cross-class skills (`Skill Adept`: its one repeatable choice, picked twice, each
+    /// `CHOOSE:SKILL|CROSSCLASS`) are a skill slot of count 2 over the skills that are not already the
+    /// character's class skills; a class skill is refused, and a chosen skill becomes a class skill.
+    #[test]
+    fn a_cross_class_skill_pick_offers_only_skills_that_are_not_class_skills() {
+        let feature = "core:ability:solarian_class_feature_skill_adept";
+        let adept = "core:pool_option:solarian_skill_adept_solarian_skill_adept_choice";
+        let mut r = request("core:race:android", "core:ability:themeless", "core:class:solarian", None, [0; 6], vec![pick(
+            "core:ability:android",
+            "core:ability:android_no_no_variant_ability",
+        )]);
+        let (first, _) = preview(package(), &r);
+        let choice = first.slots.iter().find(|s| s.slot_id == feature).expect("the Skill Adept slot");
+        assert_eq!((choice.count, choice.repeatable), (2, true), "its one repeatable option is picked twice");
+        r.picks.extend([pick(feature, adept), pick(feature, adept)]);
+        let (open, input) = preview(package(), &r);
+        assert!(open.problems.iter().all(|x| x.id != REFUSED_CHOICE_NOT_OFFERED), "{:?}", open.problems);
+        let slot = open.slots.iter().find(|s| s.slot_id == adept).unwrap_or_else(|| panic!("the skill adept slot in {:?}", open.slots));
+        assert_eq!((slot.kind.as_str(), slot.count), ("skill", 2));
+        let input = input.expect("computes");
+        let (build, _) = sf_adapter::build_from_input(package(), &input).expect("builds");
+        let class_skills = sf_defense::held(package(), &build).expect("held").class_skills;
+        assert!(class_skills.contains("athletics"), "{class_skills:?}");
+        let ids: Vec<&str> = slot.options.iter().map(|o| o.id.as_str()).collect();
+        assert!(!ids.contains(&"athletics"), "a class skill is not offered: {ids:?}");
+        assert!(ids.contains(&"computers"), "a cross-class skill is: {ids:?}");
+        let mut over = r.clone();
+        over.picks.push(pick(adept, "athletics"));
+        assert!(preview(package(), &over).0.problems.iter().any(|x| x.id == REFUSED_CHOICE_NOT_OFFERED), "a class skill is refused");
+        let mut chosen = r.clone();
+        chosen.picks.push(pick(adept, "computers"));
+        let (picked, input) = preview(package(), &chosen);
+        assert!(picked.problems.iter().all(|x| x.id != REFUSED_CHOICE_NOT_OFFERED), "{:?}", picked.problems);
+        let still = picked.slots.iter().find(|s| s.slot_id == adept).expect("the slot stays open to change");
+        assert!(still.options.iter().any(|o| o.id == "computers"), "the chosen skill stays an option of its own slot");
+        let (build, _) = sf_adapter::build_from_input(package(), &input.expect("computes")).expect("builds");
+        assert!(sf_defense::held(package(), &build).expect("held").class_skills.contains("computers"), "the pick is a class skill");
     }
 
     /// The Starfinder choice census (STC-45 E6.1, intake §2c): every choice a Starfinder class,
