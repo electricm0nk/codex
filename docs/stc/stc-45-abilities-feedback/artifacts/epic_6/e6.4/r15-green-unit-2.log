@@ -1,0 +1,11 @@
+run_tests.sh: running on guest test-01 at 11f8a1c7976730332e02592d85d97b0a2027383b plus the uncommitted tree
+   Compiling codex-desktop v0.45.0 (/home/ubuntu/trees/stc45-systems/apps/desktop/src-tauri)
+    Finished `test` profile [optimized] target(s) in 34.15s
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc45-systems/debug/deps/codex_desktop-56996621afa6d3ad)
+
+running 2 tests
+test sf_creation::tests::the_battleflower_training_is_one_more_feat_in_the_feats_count ... ok
+test sf_creation::tests::the_cache_capacitor_opens_one_slot_at_6th_12th_and_18th_level_and_each_is_typed ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 1562 filtered out; finished in 0.18s
+

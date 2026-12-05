@@ -125,7 +125,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E6.1 | The Starfinder choice census | opus | complete | C0 | systems | 1 | — | C | `artifacts/epic_6/E6.1_cycle_receipt.md` / `6a9e3adce6` |
 | E6.2 | The ability code takes a game system | fable | complete | E6.1, E2.MC | systems | 1 | — | C | `artifacts/epic_6/E6.2_cycle_receipt.md` / `c5cb565faa` |
 | E6.3 | The Starfinder Abilities tab | opus | complete | E6.2 | systems | 1 | — | C | `artifacts/epic_6/E6.3_cycle_receipt.md` / `2833b4b736` |
-| E6.4 | Starfinder picks can be made and changed, with gates and counts | opus | partial | E6.3 | systems | 1 | — | C | `artifacts/epic_6/E6.4_cycle_receipt.md` / `7f66164bf0`, `5ad2494107`, `409745ad3f`, `8f5c23885d`, `d7c761cf20`, `55f0b03bea` |
+| E6.4 | Starfinder picks can be made and changed, with gates and counts | opus | partial | E6.3 | systems | 1 | — | C | `artifacts/epic_6/E6.4_cycle_receipt.md` / `7f66164bf0`, `5ad2494107`, `409745ad3f`, `8f5c23885d`, `d7c761cf20`, `55f0b03bea`, `6896a61271` |
 | E6.5 | Starfinder skill ranks | opus | todo | E6.4 | systems | 1 | — | C | |
 | E6.MC | Merge check for Epic 6 | fable | todo | E6.5 | systems | all | — | C | |
 | E8.1 | What the spell surfaces show today | opus | complete | C0 | spells | 1 | — | B | `artifacts/epic_8/E8.1_cycle_receipt.md` / `2464d2e0ad` |
