@@ -570,6 +570,10 @@ three `weapon.<dagger|stake_wood>.range 0 / 10` rows are this mechanism's.
 **Acceptance:** no `thrown-weapon-line` row in either committed difference list; `difference-count.txt` lowered by
 the rows removed; the two comparison tests pass.
 
+**Added by the lead, 2026-12-05 (D-29):** the damage-ability census row Hand of the Acolyte (a Magic-domain cleric
+throws the melee weapon in hand, Wisdom to hit) is this card's: with the thrown line built, the census prints 0
+`no weapon row` rows (E3.13 left 1 of 68).
+
 ### E3.15 — two weapons in hand: the attack of each (opus; cargo 1; hub) — found by E3.6
 The table's one `firearm-attack` row (`gunslinger weapon.pistol.attack.0 4 9`) has no firearm term in it (E3.6
 receipt): Codex's 9 is base +5, Dexterity +4, size +1, the `+1`, -2 not sized for its wielder
