@@ -1,0 +1,7 @@
+$ test "$(awk "/open: the attack ability/" docs/stc/stc-45-abilities-feedback/artifacts/epic_3/e3.4/damage-ability-census.tsv | awk "END{print NR}")" = 0
+exit 0
+awk count: 0
+python count: 0
+applied attack rows (awk): 11
+applied attack rows (python): 11
+rules (data rows): 68
