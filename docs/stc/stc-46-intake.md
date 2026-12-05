@@ -54,7 +54,8 @@ game content (operator, 2026-12-05). Quotes below are cut with `[…]` where the
 2. **The engine is separate from the game system data.** A change to one game system does not touch the engine or
    another game system.
 3. **Two or more game systems can be worked on at the same time** with no file conflicts.
-4. **Packs can sit on top of packs.** An add-on pack adds records to a base pack (ruling 3).
+4. **Packs can sit on top of packs.** An add-on pack adds records to a base pack (ruling 3). *Later, not this package*
+   (operator, 2026-12-05: *"We will do packs on packs later"*).
 5. **The app connects to the two packs that exist:** Pack A and Pack B.
 
 ## Items
@@ -106,7 +107,7 @@ game content (operator, 2026-12-05). Quotes below are cut with `[…]` where the
    rulings must move into the pack as records before the app copy can go (ruling 1: later). Source: the Pack B
    session, from its E3.3 cycle receipt (read the app at `bd0c151331`).
 
-5. **Add-on packs.** New, from ruling 3. An add-on pack names the base pack it needs and the versions that work.
+5. **Add-on packs.** Later, not this package (operator: *"We will do packs on packs later"*). New, from ruling 3. An add-on pack names the base pack it needs and the versions that work.
    Open: may it change or remove base records, or only add; which pack wins when two add-ons touch one record
    (`data/supersession-register.json` already says which printing wins between books); what a saved character
    records about its pack stack.
@@ -246,7 +247,9 @@ already does for Pathfinder. Whether that means one engine with parts, or two en
 - **One engine or two.** For this package: the formula-sheet engine is built beside the level-table engine
   (Direction). Whether they merge later is for a later package.
 - **Must the formula-sheet engine land in this package?** Yes, sized by Pack A (Direction).
-- **Engine names.** By function; the list is to be set.
+- **Engine names.** By function; the list is to be set. Lead proposal, not ruled: `level-table`, `formula-sheet`.
+- **The guard (lead proposal, not ruled).** A verify stage fails when code in the new pack and engine folders names
+  a third-party game (ruling 1: new work only, so it covers new folders only).
 - **The pack format.** Owner: this repo (`docs/packs/`, answer C).
   **Version rule, ruled 2026-12-05 (operator: *"1"*):** the rules version is `major.minor`. A minor change only adds;
   a major change may break packs. The app loads a pack whose major matches its own. A pack with a newer version than
