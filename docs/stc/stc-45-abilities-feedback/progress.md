@@ -23,7 +23,7 @@ status: running — run 1 (r1) started 2026-12-03
 | E5 one editor | 8 | 8 | E5.1 – E5.7 and E5.MC complete (G-E5 5 of 5 rows; DoD row 13) |
 | E6 Starfinder and Cyberpunk RED | 10 | 0 | not started |
 | E7 closure | 5 | 0 | not started |
-| E8 spells | 7 | 0 | not started |
+| E8 spells | 13 | 10 | E8.1 – E8.8, E8.10, E8.11 complete; E8.MC partial (attempt 1: the full gate red in 4 of 51 stages at `9d7d6822a7`, the slow list closed; G-E8 6 of 6 rows on the surface census); E8.12 (found by E3.MC) and E8.13 (found by E8.MC) `todo` |
 
 Re-derive: `awk -F'|' '$2 ~ /^ (C|E)[0-9]/ {gsub(/ /,"",$2); split($2,a,"."); g=(a[1] ~ /^C/)?"C":a[1]; n[g]++; if ($5 ~ /^ complete *$/) c[g]++} END {for (e in n) print e, n[e], c[e]+0}' kanban.md | sort`.
 
@@ -240,6 +240,7 @@ changes Codex).
 | E3.16 | 2026-12-05 | complete (r12: a bow's Strength penalty on its damage, a sling's Strength, and a composite bow's -2 to hit under its rating on the attack row, named; census names the attack half; 1 comparison row closed (pf_Rogue sling damage), differences 10736 -> 10735; fence exits: the census test, the comparison lists, the inventory row) | `a42ae5eb34` (`fd047c973e` before the rebase onto `81c250ee91`), (this commit) | `artifacts/epic_3/E3.16_cycle_receipt.md` |
 | E8.11 | 2026-12-05 | complete (r12: an archetype's granted casting class prints its spell rows: `explain_tabled_caster_spell_rows` reads `granted_casting_levels` (own-class levels left to their own row; one level per class); the Investigator's extract columns take held `SpellCell` rules, so the Psychic Detective has no extract row; the printed page and the Spells tab show the rows (tab label fallback `Psychic Detective`). Rules giving tabled-caster levels: 15 = 1 template + 4 Vigilante archetype (covered, tested) + 5 Inner Sea Gods (owned class) + 5 monster (STC-47, D-28). Root 8818 / desktop 1572 passed, 0 failed, frontend 231/231, guest test-02; retro incident 1, correction 1) | `2d8e6eaef2`, `7e9d1d5a8a`, (this commit) | `artifacts/epic_8/E8.11_cycle_receipt.md` |
 | E3.MC | 2026-12-05 | partial (r12 attempt 1: the full gate on a fresh guest at `14a8a7f16f`: 47 of 51 stages pass; red: the slow list (E8.6's test, closed by `06155eee37`), the slow tier (ran nothing; at `370bfc2e31` root 98 of 99, desktop 275 of 276), the corpus sweep (17 findings) and the rule package check (33 problems), the last two and one slow test E8.5's; one slow desktop test of Epic 3 red since E3.14 (a carried dagger's thrown damage row); DoD row 6: 4 firearm records print `Misfire —` though the pinned data states `FUMBLERANGE`; G-E3's named tests pass, 5 of 5 smoke rows green, the printed weapon block read; discovered E3.17, E3.18, E8.12; retro incident 4, correction 2) | (this commit) | `artifacts/epic_3/E3.MC_cycle_receipt.md` |
+| E8.MC | 2026-12-05 | partial (r12 attempt 1: the full gate on a fresh guest at `9d7d6822a7`: 47 of 51 stages pass; red: the slow list (E8.11's test, listed here; `test_inventory.py check` now fails on an unlisted slow test), the slow tier (ran nothing; at `ed9262c41e` 374 of 376, red `package_on_disk_is_fresh_and_clean` (E8.12) and one desktop test (E3.18)), the corpus sweep (17 findings) and the rule package check (33 problems), both E8.12; G-E8 6 of 6 rows on the surface census after two stale E2.6 probes were moved (gap rows 2 -> 0 of 107; `spell-fields.tsv` keeps 524 named rows, the lead may rule); 12 of 12 spell smoke rows; three printed pages read; found E8.13, a sentence on the Spells tab that denies the per-day numbers under it) | `7af739ea56`, `0d244d4d24`, (this commit) | `artifacts/epic_8/E8.MC_cycle_receipt.md` |
 
 ## Epic reports
 
@@ -527,6 +528,65 @@ clippy 0 warnings). G-E3's tests of E3.1 to E3.8 pass by name. 5 of 5 smoke rows
   `data/` runs the quick set, and the two stages that read `data/` against the pinned data are not in it.
 - `test-guest-cannot-run-ui-smoke`: once here, once in Epic 2. The guest image, outside this repo.
 
+### Epic 8 — spells (written by E8.MC, 2026-12-05; attempt 1, not closed)
+
+**What landed (10 of 13 cards; `awk -F'|' '$2 ~ /^ E8\./ && $5 ~ /^ complete *$/' kanban.md | awk 'END{print NR}'` → 10).**
+A census of what the spell surfaces show, with every gap named by card (E8.1); the add window filters by level,
+school and domain (E8.2); the Spells tab has a section per spell level and each spell's component codes (E8.3); a
+spellbook caster has "Add to spellbook" and "Copy from a spellbook", the per-day number and the room left per
+level, and a spell not castable yet is marked (E8.4); an equipped item's spells are engine rows in an Items section
+(E8.5); the printed page has the per-day number with that many tick boxes, the number known, the codes and "Spells
+from items" (E8.6); the casting rows of 5 held casters and of 17 casters with none (E8.7, E8.8); psionic powers on
+the same surfaces for 14 of 14 classes (E8.10); an archetype's granted casting class prints its rows (E8.11).
+Open: E8.12 (the rule package and the corpus sweep after E8.5), E8.13 (a wrong sentence on the tab), E8.MC.
+
+**G-E8, re-run by E8.MC: 6 of 6 rows hold, row 1 on the surface census.** `spell-surface-census.tsv` has 0 gap
+rows of 107, after the probes of two things E2.6 built were moved to the files that hold them (2 → 0).
+`item-spells.tsv` has 0 of 1615. `spell-fields.tsv` keeps 524 of 4734 rows that name E8.3: records without a
+`COMPS` token or a school of their own, each named with its PCGen line (the second arm of E8.3's acceptance); the
+app serves codes to 2445 of 2481 catalog rows, and the 36 without have none in the pinned data. The lead may read
+row 1 over all three files. The named tests of rows 2 to 6 pass by name; 12 of 12 spell smoke rows are green; the
+wizard, sorcerer and item pages were read as text.
+
+**The full gate is red in 4 of 51 stages at `9d7d6822a7`** (a fresh guest test-02;
+`artifacts/epic_8/e8.mc/verify_full.log`). `slow-list-check`: E8.11's print test was marked slow and not listed;
+closed by E8.MC. `slow`: ran nothing in that gate; at `ed9262c41e` it ran 374 of 376, red
+`package_on_disk_is_fresh_and_clean` (E8.12) and one desktop test (E3.18). `corpus-sweep` (17 findings) and
+`sheet-rules-check` (33 problems): E8.5 wrote 49 corpus records and changed the converter, and wrote nothing under
+`data/sheet_rules`; E8.12. The same four stages E3.MC found from its own fresh gate.
+
+**Timing table so far — Epic 8's rows** (one sample each; none taken with `test_timing.py`, so none has a JSON
+`busy` field):
+
+| What | Seconds | Where it comes from | Box |
+|---|---|---|---|
+| Full gate, 51 stages, cold, the slow stage running no test | 3190 | E8.MC: the door's result file `20261205T180819Z-2604380`, `seconds`; a fresh guest | guest test-02, nothing else on it |
+| The slow list check and the slow tier (376 listed tests) | 3366 | E8.MC: result `20261205T190143Z-2690247`, `seconds`; warm | guest test-01 |
+| Slow tier, the root lib program (49 tests) | 903.05 | E8.MC: `finished in`, `e8.mc/slow_rerun_detail.log` | guest test-01, inside that run |
+| Slow tier, the desktop program (228 tests) | 1313.51 | E8.MC: `finished in`, same file | guest test-01, inside that run |
+| The 12 spell smoke rows | 733 | E8.MC: result `20261205T181306Z-2612356`, `seconds`; the app already built | this box, 0 cargo processes at the start |
+
+**Retro counts for Epic 8's actors** (`stc45-e8.*`; Python `json.loads` over `docs/retro/events/stc45-e8*.jsonl`,
+11 files): 52 events; incident 31, correction 17, rework 3, verification 1. Whole window since 2026-12-03, all
+actors: `artifacts/epic_8/e8.mc/retro_summary.json` (`python3 scripts/retro.py summary --since 2026-12-03 --json`).
+
+**Keys that fired more than once in Epic 8, and one that crossed epics:**
+
+- `slow-test-not-listed`: once here, the third event under this spelling (E0.MC, E5.MC), and Epic 3 logged the same
+  class twice as `slow-test-unlisted`. Each time the next full gate ran no slow test at all. **The control is
+  built** (`0d244d4d24`): `python3 scripts/test_inventory.py check`, which every card that adds a test runs and
+  which is in the quick set, now fails on an unlisted slow test.
+- `board-gate-column-missing-sheet`, 3 (one card, E8.5, three dispatches spent before D-30 gave it `sheet`).
+  **E8.MC chooses not to build a check:** it belongs in the lead's run script (refuse to dispatch a card whose
+  section names a token file when its Gate column lacks the token).
+- `fence-exit-new-test-file` 3 and `files-you-own-misses-rendering-components` 2: the same class as the other
+  epics' fence-exit keys; the rule working. No check.
+- `duplicate-background-test-run`, 2 (E8.10, one event and its consequence): a desktop suite started twice in one
+  build folder. No check built; the door's lock is per guest, not per local build folder.
+- Fired once, named because it will recur: `census-probe-not-moved-by-closing-card` (a card of another lane closed
+  a census gap and left the probe); `dependency-added-to-a-dispatched-card` (E3.MC added E8.12 to E8.MC's row while
+  E8.MC ran). `test-guest-cannot-run-ui-smoke`: a third epic; the guest image, outside this repo.
+
 ## Discovered
 
 (Cards found during the run, each with the card that found it.)
@@ -554,6 +614,8 @@ clippy 0 warnings). G-E3's tests of E3.1 to E3.8 pass by name. 5 of 5 smoke rows
   firearms state their misfire as `FUMBLERANGE`, which nothing reads, so the sheet prints `Misfire —` (DoD row 6).
   E3.18: one slow desktop test is red since E3.14 (a carried dagger's thrown damage row), `hub`. E8.12: E8.5's item
   spell lines left `corpus-sweep` (17 findings) and `sheet-rules-check` (33 problems) red; lane spells.
+- E8.13 — found by E8.MC (`artifacts/epic_8/E8.MC_cycle_receipt.md`): the Spells tab opens with "Save DCs and slot
+  totals are not computed for this build yet." above level headings that print the engine's per-day rows; `sheet`.
 
 ## Open blockers
 

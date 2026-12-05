@@ -1,0 +1,100 @@
+1123-
+1124:test result: FAILED. 20 passed; 1 failed; 0 ignored; 0 measured; 30 filtered out; finished in 54.33s
+--
+2618-
+2619:test result: FAILED. 227 passed; 1 failed; 0 ignored; 0 measured; 1331 filtered out; finished in 1313.51s
+test package_on_disk_is_fresh_and_clean ... FAILED
+thread 'package_on_disk_is_fresh_and_clean' (100849) panicked at crates/codex-ingest/tests/sheet_rule_convert_gate.rs:418:9:
+test result: FAILED. 20 passed; 1 failed; 0 ignored; 0 measured; 30 filtered out; finished in 54.33s
+slow tier root: 98 of 99 listed tests passed; cargo exit 101
+  FAILED tests/sheet_rule_convert_gate.rs [sheet_rule_convert_gate] package_on_disk_is_fresh_and_clean
+test character_hub::tests::worn_vs_carried_a_carried_item_moves_no_number_on_the_sheet ... FAILED
+thread 'character_hub::tests::worn_vs_carried_a_carried_item_moves_no_number_on_the_sheet' (117789) panicked at src/character_hub.rs:14498:13:
+  left: Object {"abilityScores": Object {"charisma": Number(8), "constitution": Number(14), "dexterity": Number(13), "intelligence": Number(14), "strength": Number(19), "wisdom": Number(12)}, "chosenFeatTargets": Array [Object {"featId": String("feat:weapon_focus"), "targetKind": String("Weapon"), "
+ right: Object {"abilityScores": Object {"charisma": Number(8), "constitution": Number(14), "dexterity": Number(13), "intelligence": Number(14), "strength": Number(19), "wisdom": Number(12)}, "chosenFeatTargets": Array [Object {"featId": String("feat:weapon_focus"), "targetKind": String("Weapon"), "
+test result: FAILED. 227 passed; 1 failed; 0 ignored; 0 measured; 1331 filtered out; finished in 1313.51s
+slow tier desktop: 276 of 277 listed tests passed; cargo exit 101
+  FAILED unittests src/main.rs [codex_desktop] character_hub::tests::worn_vs_carried_a_carried_item_moves_no_number_on_the_sheet
+test print::blocks::print_pf_blocks::print_pf_blocks_spell_page_prints_a_psions_power_points_with_a_box_per_point ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_spell_page_prints_an_archetypes_granted_casting_class ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_spellbook_prints_each_known_spells_full_text ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_spellbook_prints_card_entries ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_spell_page_prints_per_day_boxes_number_known_codes_and_item_spells ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_spells_print_used_boxes_per_level ... ok
+test result: ok. 49 passed; 0 failed; 0 ignored; 0 measured; 3290 filtered out; finished in 903.05s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 102.72s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 368 filtered out; finished in 73.16s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 198 filtered out; finished in 23.96s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 750 filtered out; finished in 22.81s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 23.68s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 68.41s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 10.37s
+test result: FAILED. 20 passed; 1 failed; 0 ignored; 0 measured; 30 filtered out; finished in 54.33s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 21.86s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 36.04s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 22.86s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 22.12s
+test result: FAILED. 227 passed; 1 failed; 0 ignored; 0 measured; 1331 filtered out; finished in 1313.51s
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 119 filtered out; finished in 31.38s
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 121 filtered out; finished in 31.47s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 32.35s
+failures:
+
+---- package_on_disk_is_fresh_and_clean stdout ----
+
+thread 'package_on_disk_is_fresh_and_clean' (100849) panicked at crates/codex-ingest/tests/sheet_rule_convert_gate.rs:418:9:
+33 problem(s), e.g. ["stale on disk: _report.json", "stale on disk: _tokens.json", "stale on disk: _vars/v00994c773b8dd46b.json", "stale on disk: _vars/v1abf7cd29b4081d7.json", "stale on disk: _vars/v5c590188ce40343d.json", "stale on disk: _vars/v739d293d006df
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    package_on_disk_is_fresh_and_clean
+
+test result: FAILED. 20 passed; 1 failed; 0 ignored; 0 measured; 30 filtered out; finished in 54.33s
+
+error: test failed, to rerun pass `-p codex-ingest --test sheet_rule_convert_gate`
+--
+test character_hub::tests::custom_item_bonuses_stack_by_the_engines_rule ... ok
+test character_hub::tests::enhancement_rows_a_bought_sword_goes_in_hand_and_counts_there ... ok
+test character_hub::tests::custom_item_bonuses_worn_ac_plus_one_deflection_raises_ac_by_one_and_carried_adds_zero ... ok
+test character_hub::tests::enhancement_rows_a_shield_counts_only_while_worn ... ok
+test character_hub::tests::equipment_sets_on_load_writes_default_once ... ok
+test character_hub::tests::enhancement_rows_every_weapon_offer_reaches_its_row ... ok
+test character_hub::tests::every_equipmods_row_the_picker_offers_is_recognized_by_the_attach_gate ... ok
+test character_hub::tests::every_offered_modifier_row_charges_the_price_the_picker_displayed ... ok
+test character_hub::tests::feat_budget_a_new_character_with_no_picks_is_not_over_budget ... ok
+test character_hub::tests::feat_budget_an_elf_swashbuckler_4_takes_its_bonus_feat_and_a_third_noncombat_feat_is_refused ... ok
+test character_hub::tests::feat_budget_create_form_picks_take_the_place_of_the_seeded_defaults ... ok
+test character_hub::tests::hp_method_each_of_the_seven_on_a_d10_at_level_2 ... ok
+test character_hub::tests::ledger_migration_a_wizard_fills_her_spellbook_and_a_spell_she_cannot_cast_has_no_level ... ok
+test character_hub::tests::ledger_migration_elowen_runs_twice_to_the_same_file_and_reads_her_files_without_writing_them ... ok
+test character_hub::tests::ledger_migration_runs_on_the_adapter_load_of_a_pathfinder_character_and_no_other ... ok
+--
+test character_hub::tests::worn_item_applies_load_numbers_move_the_load_limits ... ok
+test character_hub::tests::worn_item_applies_the_higher_of_two_bonuses_of_one_type ... ok
+test character_hub::tests::worn_vs_carried_a_stowed_item_prints_its_words_and_no_bonus ... ok
+test character_hub::tests::worn_vs_carried_a_stowed_ring_of_protection_adds_nothing_and_worn_adds_one ... ok
+test character_hub::tests::worn_vs_carried_aldric_with_armor_stowed_reads_as_aldric_with_no_armor ... ok
+test cpr_adapter::tests::market_shell_every_row_bought_is_on_the_sell_list ... ok
+test character_hub::tests::worn_vs_carried_a_carried_item_moves_no_number_on_the_sheet ... FAILED
+test equipment_catalog::tests::book_is_serialized_onto_the_wire ... ok
+test equipment_catalog::tests::catalog_rows_carry_pcgen_type_tags_and_most_item_rows_are_typed ... ok
+test equipment_catalog::tests::catalog_slot_is_set_on_every_entry ... ok
+test equipment_catalog::tests::catalog_spans_every_ingested_book_with_their_real_counts ... ok
+test equipment_catalog::tests::catalog_weight_agrees_with_the_encumbrance_corpus_read_for_every_resolvable_crb_row ... ok
+test equipment_catalog::tests::converted_equipment_prose_population ... ok
+test equipment_catalog::tests::custom_options_names_read_as_words ... ok
+test character_hub::tests::worn_vs_carried_weight_is_the_same_worn_and_carried_and_is_counted ... ok
+test equipment_catalog::tests::enhancement_price_table_census_of_rows_with_offers ... ok
+test equipment_catalog::tests::enhancement_price_table_maps_each_offer_to_a_real_uncharged_eqmod ... ok
+test equipment_catalog::tests::enhancement_price_table_offers_nothing_on_what_cannot_take_a_bonus ... ok
+test equipment_catalog::tests::enhancement_price_table_prices_all_five_bonuses_for_each_kind ... ok
+test equipment_catalog::tests::crb_longsword_base_carries_its_weight_and_its_template_twin_does_not ... ok
+test equipment_catalog::tests::enhancement_price_table_reaches_the_wire_in_camel_case ... ok
+test equipment_catalog::tests::description_coverage_is_pinned_per_book ... ok
+test equipment_catalog::tests::every_book_code_is_a_declared_one_and_every_declared_code_is_present ... ok
+test equipment_catalog::tests::every_entry_has_a_non_empty_key_name_and_book ... ok
+test equipment_catalog::tests::filter_equipment_catalog_matches_category_exactly_across_every_book ... ok
+test equipment_catalog::tests::filter_equipment_catalog_combines_name_category_and_book_filters ... ok
+test equipment_catalog::tests::filter_equipment_catalog_matches_name_contains_case_insensitively ... ok
+--

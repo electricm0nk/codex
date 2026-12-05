@@ -1,0 +1,15 @@
+psion power line: Power points per day 3 · Powers known 1 of 3 · Highest power level 1 Level DC Per day Known / Prepared Used Level 1 — — 
+test print::blocks::print_pf_blocks::print_pf_blocks_spell_page_prints_a_psions_power_points_with_a_box_per_point ... ok
+spell-page-wizard level-1 line: Level 1 15 5 0 / 0 Level 2 16 4 0 / 0 Level 3 17 3 1 / 1 Level 0: Light (V, M/DF) Level 3: Fireball (V, S, M) Custom Conditions Normal Pets No animal companion 
+psychic detective lines: Psychic detective Level DC Per day Known / Prepared Used Level 0 — — 0 of 6 / 0 Level 1 — 4 1 of 4 / 0 Level 2 — 2 0 of 2 / 0 Level 1: Aphasia (V,S) Custom Conditions Normal Pets No animal companion o
+test print::blocks::print_pf_blocks::print_pf_blocks_spell_page_prints_an_archetypes_granted_casting_class ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_spellbook_prints_each_known_spells_full_text ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_spellbook_prints_card_entries ... ok
+spell-page-sorcerer level-1 line: Level 1 10 3 1 of 2 / 0 Level 1: Magic Missile (V, S) Custom Conditions Normal Pets No animal companion or mount. Aldric Ironhand · page 4 of 5 Inventory Armor 
+test print::blocks::print_pf_blocks::print_pf_blocks_spell_page_prints_per_day_boxes_number_known_codes_and_item_spells has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_spells_print_used_boxes_per_level ... ok
+spell-page-item level-1 line: Spells from items Helm of Teleportation: Teleport, 3/day, caster level 9 Custom Conditions Normal Pets No animal companion or mount. Aldric Ironhand · page 3 of
+test print::blocks::print_pf_blocks::print_pf_blocks_spell_page_prints_per_day_boxes_number_known_codes_and_item_spells ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 1553 filtered out; finished in 64.42s
+run_tests.sh: running on guest test-02 at ed9262c41ec0046c2c3674af0b4e626648205aae plus the uncommitted tree

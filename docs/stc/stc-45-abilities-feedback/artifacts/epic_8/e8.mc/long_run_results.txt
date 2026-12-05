@@ -1,0 +1,8 @@
+status: ran
+command: scripts/run_tests.sh --clean -- bash scripts/verify.sh --local -j 6 --show-actuals
+sha: 9d7d6822a76c6267729f84d5e8ee59e5b3e34b61
+host: guest test-02 (clean)
+door result: 20261205T180819Z-2604380
+exit: 1
+seconds: 3190
+result: passed 47, FAILED 4 (slow-list-check slow corpus-sweep sheet-rules-check)
