@@ -149,8 +149,10 @@ Answers on this draft (operator, 2026-12-05):
   Operator: *"yes, with a key or we could start with a login passthru of some kind."* For people: GitHub sign-in or
   a pasted key. For CI: a key held as a CI secret (CI cannot sign in).
 - **C. The pack rules live in `docs/packs/`, with their own section in the repo README.** Operator: *"document lives
-  under docs/packs and needs it's own special section in the readme."* Open: one checker program, run by the app on
-  every import and by each pack repo before release (the lead's proposal; AGENTS.md rule 8).
+  under docs/packs and needs it's own special section in the readme."* **One checker program** enforces them: the app
+  runs it on every import and refuses a pack that fails; each pack repo runs the same checker before release.
+  Operator: *"i think a checker program is probably a good idea."* Today each pack repo has its own check script,
+  which is how the two packs drifted apart; Pack A is brought to the shared rules in this package, Pack B later.
 
 **Keys for private repos are in this package.** The GitHub import accepts a key or a sign-in for a private repo
 (Pack A is private). The key is kept in the system's key store, never in a plain file, a saved character or a log.
