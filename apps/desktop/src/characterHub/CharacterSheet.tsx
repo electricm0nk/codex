@@ -86,6 +86,7 @@ import {
   describeSpellAcquisition,
   describeSpellSchoolAndLevel,
   resolveSelectedSpellEntries,
+  spellLevelSections,
   spellSourceClassIds,
 } from './spellsTabModel';
 import { buildPetsTabView } from './petsTabModel';
@@ -1090,6 +1091,7 @@ function SpellsTab(props: {
   }, [sourceClassKey]);
 
   const rows = resolveSelectedSpellEntries(props.spellsSelected, catalog ?? [], classSpellLevels);
+  const sections = spellLevelSections(rows, props.explanations);
   const addSpell = resolveAddSpellAffordance(props.routedClass, classSpellLevels, props.admitsAnySpell);
   const schools = props.corpusDerived?.schoolCoverage ?? [];
   const spellbook = props.snapshot?.spellbook;
@@ -1195,11 +1197,19 @@ function SpellsTab(props: {
           ) : null}
         </div>
       )}
-      {rows.length === 0 ? (
+      {sections.length === 0 ? (
         <p style={{ color: 'var(--color-text-faint)', margin: 0, textAlign: 'center' }}>No spells selected yet.</p>
       ) : (
-        rows.map((row, index) => (
-          <div key={`${row.raw}-${index}`} style={{ borderBottom: '1px solid var(--color-border)', padding: '0.5rem 0' }}>
+        sections.map((section) => (
+          <section key={section.heading} aria-label={section.heading} style={{ marginBottom: '1rem' }}>
+            <h4 style={{ alignItems: 'baseline', borderBottom: '1px solid var(--color-border)', display: 'flex', gap: '0.6rem', margin: '0 0 0.25rem', paddingBottom: '0.2rem' }}>
+              <span style={{ fontSize: '0.85rem', fontWeight: 800 }}>{section.heading}</span>
+              {section.known.map((line) => (
+                <span key={line} style={{ color: 'var(--color-text-muted)', fontSize: '0.72rem', fontWeight: 400 }}>{line}</span>
+              ))}
+            </h4>
+            {section.rows.map((row, index) => (
+          <div key={`${row.raw}-${row.sourceClassId}-${index}`} style={{ borderBottom: '1px solid var(--color-border)', padding: '0.5rem 0' }}>
             <div style={{ alignItems: 'center', display: 'flex', gap: '0.6rem', justifyContent: 'space-between' }}>
               <span>
                 <span style={{ fontWeight: 700 }}>{row.name}</span>
@@ -1224,12 +1234,19 @@ function SpellsTab(props: {
             <p style={{ color: 'var(--color-text-faint)', fontSize: '0.72rem', margin: '0.15rem 0 0' }}>
               {describeSpellAcquisition(row)}
             </p>
+            {row.components === null ? null : (
+              <p style={{ color: 'var(--color-text-muted)', fontSize: '0.72rem', margin: '0.15rem 0 0' }}>
+                Components: {row.components}
+              </p>
+            )}
             {row.effectText === null ? null : (
               <p style={{ color: 'var(--color-text-muted)', fontSize: '0.78rem', margin: '0.25rem 0 0' }}>
                 {row.effectText}
               </p>
             )}
           </div>
+            ))}
+          </section>
         ))
       )}
       {schools.length === 0 ? null : (

@@ -78,10 +78,10 @@ surface	tab		copy from a spellbook: not capped, any level on the list	apps/deskt
 surface	add_window_sheet		copy from a spellbook: not capped, any level on the list	apps/desktop/src/characterHub/spellsTabModel.ts: present /Not filtered: spell level/ -> found	n/a	shows	-	-
 surface	tab		each saved spell records its way in	apps/desktop/src/boundary/addSpellSelection.ts: absent /AcquisitionModeDto = 'Known' \| 'Prepared' \| 'Granted';/ -> found	n/a	does not show	the saved mode is Known, Prepared or Granted; no add or copy	E8.4
 surface	tab		a spell in the book not castable yet is marked	apps/desktop/src/characterHub/spellsTabModel.ts: present /not castable yet/ -> not found	n/a	does not show	no mark	E8.4
-surface	tab		spells known are capped	apps/desktop/src/characterHub/spellsTabModel.ts: present /[Kk]nown \$\{[^}]+\} of \$\{/ -> not found	n/a	does not show	no known N of M	E8.3
+surface	tab		spells known are capped	apps/desktop/src/characterHub/spellsTabModel.ts: present /[Kk]nown \$\{[^}]+\} of \$\{/ -> found	n/a	shows	-	-
 surface	add_window_sheet		spells known are capped	apps/desktop/src/characterHub/spellsTabModel.ts: present /spells_known/ -> not found	n/a	does not show	the sheet picker reads no spells-known row	E2.6
 surface	add_window_create		spells known are capped	apps/desktop/src/characterHub/spellDialogModel.ts: present /spells_known/ -> found	n/a	shows	-	-
-surface	print_spells		spells known are capped	apps/desktop/src-tauri/src/print/blocks/spells.rs: present /spells_known/ -> not found	n/a	does not show	a Known / Prepared count of held spells, not the number known	E8.6
+surface	print_spells		spells known are capped	apps/desktop/src-tauri/src/print/blocks/spells.rs: present /spells_known/ -> found	n/a	shows	-	-
 surface	add_window_sheet		a Custom tab add: +N spells known at level L	apps/desktop/src/characterHub/spellsTabModel.ts: present /[Ss]pells known at level/ -> not found	n/a	does not show	only the spellsOutsideClassList switch	E2.6
 surface	tab		no screen for the day's spells	apps/desktop/src/characterHub/CharacterSheet.tsx: absent /[Pp]repare (?:spells|today)|prepareSpell/ -> not found	n/a	shows	-	-
 surface	per_day		spells per day for each level	apps/desktop/src/characterHub/spellsPerDayModel.ts: present /_per_day/ -> found	n/a	shows	-	-
@@ -93,9 +93,9 @@ surface	add_window_create		the add window filters by school	apps/desktop/src/cha
 surface	add_window_sheet		the add window filters by school	apps/desktop/src/characterHub/spellsTabModel.ts: present /spellFacets\(classLevel, entry\.school[,)]/ -> found	n/a	shows	-	-
 surface	add_window_create		the add window filters by domain	apps/desktop/src/characterHub/spellDialogModel.ts: present /domainsFor\(quota\.classToken, byKey\.get\(listed\.key\)\)/ -> found	n/a	shows	-	-
 surface	add_window_sheet		the add window filters by domain	apps/desktop/src/characterHub/spellsTabModel.ts: present /entry\.school, domainsFor\(/ -> found	n/a	shows	-	-
-surface	tab		the Spells tab has one section per spell level	apps/desktop/src/characterHub/spellsTabModel.ts: present /bySpellLevel|spellLevelSections|sectionsByLevel/ -> not found	n/a	does not show	one flat list in saved order	E8.3
+surface	tab		the Spells tab has one section per spell level	apps/desktop/src/characterHub/spellsTabModel.ts: present /bySpellLevel|spellLevelSections|sectionsByLevel/ -> found	n/a	shows	-	-
 surface	print_spells		spells grouped by spell level	apps/desktop/src-tauri/src/print/blocks/spells.rs: present /sort_by_key\(\|\(_, level, _\)\|/ -> found	n/a	shows	-	-
-surface	tab		each spell shows its component codes	apps/desktop/src/boundary/loadSpellCatalog.ts: present /\bcomponents\b/ -> not found	n/a	does not show	the spell catalog row has no components field	E8.3
+surface	tab		each spell shows its component codes	apps/desktop/src/boundary/loadSpellCatalog.ts: present /\bcomponents\b/ -> found	n/a	shows	-	-
 surface	print_spells		each spell shows its component codes	apps/desktop/src-tauri/src/print/blocks/spells.rs: present /\"Components\"\)|components\(/ -> not found	n/a	does not show	name, level and tags only	E8.6
 surface	print_spellbook		each spell shows its component codes	apps/desktop/src-tauri/src/print/blocks/spells.rs: present /\"Components\"/ -> found	n/a	shows	-	-
 surface	tab		item spells: an Items section on the Spells tab	apps/desktop/src/characterHub/CharacterSheet.tsx: present /[Ii]temSpell|item_spell/ -> not found	n/a	does not show	the Spells tab receives no equipment	E8.5

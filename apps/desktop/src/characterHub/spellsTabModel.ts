@@ -4,7 +4,8 @@ import type { ClassSpellLevelsDto } from '../boundary/loadClassSpellLevels';
 import type { SpellSelectionDto } from '../boundary/loadSavedCharacterDetail';
 import type { AcquisitionModeDto } from '../boundary/addSpellSelection';
 import { mapSpellCatalogEntries, type ItemPickerEntry } from './itemPickerFilter';
-import { domainsFor, spellFacets } from './spellDialogModel';
+import type { ExplanationDto } from '../boundary/loadSavedCharacterDetail';
+import { domainsFor, knownQuotas, spellFacets } from './spellDialogModel';
 
 /**
  * Pure logic backing `SpellsTab`: resolving each persisted
@@ -107,6 +108,8 @@ export interface ResolvedSpellEntry {
   classLevelStatus: SpellClassLevelStatus;
   /** The spell's real effect text, or `null` when nothing resolved. */
   effectText: string | null;
+  /** The record's component codes verbatim (`"V, S, M"`), or `null` when the record holds none. */
+  components: string | null;
   /** Whether a real catalog record backed this row. */
   resolved: boolean;
   /** Persisted verbatim — how the character holds the spell. */
@@ -227,11 +230,56 @@ export function resolveSelectedSpellEntries(
       classLevel,
       classLevelStatus,
       effectText: matched?.description ?? null,
+      components: matched?.components ?? null,
       resolved: matched !== null,
       acquisitionMode: selection.acquisitionMode,
       sourceClassId: selection.sourceClassId,
     };
   });
+}
+
+/** One section of the Spells tab: a spell level, its heading, its known counts and its rows. */
+export interface SpellLevelSection {
+  /** `null` for the rows with no level for their own class. */
+  level: number | null;
+  heading: string;
+  /** `"Sorcerer: known 2 of 3"`, one per class with a spells-known engine row at this level. */
+  known: string[];
+  rows: ResolvedSpellEntry[];
+}
+
+/**
+ * The Spells tab's sections: one per spell level (0, 1, 2, …), lowest first, then the rows with no
+ * class level ("Level not known") — a row is never filed under the record's minimum-across-classes
+ * level, which is nobody's level. No arcane/divine grouping (D-17). A level the engine caps for a
+ * class that knows spells gets its section even when it is still empty; its cap M is the engine's
+ * spells-known row, and N counts that class's `Known` rows at that level.
+ */
+export function spellLevelSections(rows: ResolvedSpellEntry[], explanations: readonly ExplanationDto[]): SpellLevelSection[] {
+  const quotas = knownQuotas(explanations);
+  const levels = new Set<number>(quotas.map((quota) => quota.spellLevel));
+  for (const row of rows) {
+    if (row.classLevel !== null) levels.add(row.classLevel);
+  }
+  const sections: SpellLevelSection[] = [...levels]
+    .sort((a, b) => a - b)
+    .map((level) => ({
+      level,
+      heading: `Level ${level}`,
+      known: quotas
+        .filter((quota) => quota.spellLevel === level)
+        .map((quota) => {
+          const classId = `class:${quota.classToken}`;
+          const n = rows.filter((row) => row.sourceClassId === classId && row.acquisitionMode === 'Known' && row.classLevel === level).length;
+          return `${describeSourceClass(classId)}: known ${n} of ${quota.count}`;
+        }),
+      rows: rows.filter((row) => row.classLevel === level),
+    }));
+  const unlevelled = rows.filter((row) => row.classLevel === null);
+  if (unlevelled.length > 0) {
+    sections.push({ level: null, heading: 'Level not known', known: [], rows: unlevelled });
+  }
+  return sections;
 }
 
 /**

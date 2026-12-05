@@ -64,13 +64,13 @@ function titleCase(token: string): string {
     .join(' ');
 }
 
-interface Quota {
+export interface Quota {
   classToken: string;
   spellLevel: number;
   count: number;
 }
 
-function knownQuotas(known: readonly ExplanationDto[]): Quota[] {
+export function knownQuotas(known: readonly ExplanationDto[]): Quota[] {
   return known.flatMap((row) => {
     const match = KNOWN_ID.exec(row.id);
     return match ? [{ classToken: match[1]!, spellLevel: Number(match[2]), count: row.value }] : [];

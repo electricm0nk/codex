@@ -66,6 +66,11 @@ export interface SpellCatalogEntryDto {
    * reads the names.
    */
   domains?: SpellDomainLevelDto[];
+  /**
+   * The record's component codes verbatim from its `COMPS:` token (`"V, S, M"`, `"V, S, DF"`), or
+   * `null` for a record that holds none.
+   */
+  components?: string | null;
 }
 
 /** One entry of `SpellCatalogEntryDto.domains`; see `spell_catalog.rs`'s `SpellDomainLevelDto`. */

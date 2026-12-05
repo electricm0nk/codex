@@ -2,8 +2,10 @@ import {
   describeSpellAcquisition,
   describeSpellSchoolAndLevel,
   resolveSelectedSpellEntries,
+  spellLevelSections,
   spellSourceClassIds,
 } from './spellsTabModel';
+import type { ExplanationDto } from '../boundary/loadSavedCharacterDetail';
 import type { SpellCatalogEntryDto } from '../boundary/loadSpellCatalog';
 import type { ClassSpellLevelsDto } from '../boundary/loadClassSpellLevels';
 import type { SpellSelectionDto } from '../boundary/loadSavedCharacterDetail';
@@ -397,7 +399,58 @@ function verifiesTheDistinctSourceClassesAreDerivedFromTheSelectionsThemselves()
   assertEqual(spellSourceClassIds([]).length, 0, 'a character with no spells requests nothing');
 }
 
+/** A spells-known engine row, in the id shape `spellDialogModel.ts`'s `KNOWN_ID` reads. */
+function knownRow(classToken: string, spellLevel: number, value: number): ExplanationDto {
+  return { id: `class_chassis.${classToken}.spontaneous.spells_known.spell_level_${spellLevel}`, value, detail: 'engine row' } as ExplanationDto;
+}
+
+function verifiesTheTabHasOneSectionPerSpellLevelInLevelOrder() {
+  const rows = resolveSelectedSpellEntries(
+    [selection("Mage's Disjunction"), selection('Shield'), selection('Hideous Laughter'), selection('Magic Missile')],
+    CATALOG_WITH_HIDEOUS_LAUGHTER,
+    CLASS_LEVELS
+  );
+  const sections = spellLevelSections(rows, []);
+  assertEqual(sections.map((section) => section.heading).join('|'), 'Level 1|Level 2|Level 9', 'one section per spell level, lowest first');
+  assertEqual(sections[0].rows.map((row) => row.name).join('|'), 'Shield|Magic Missile', 'a section holds the spells of its level in saved order');
+  assertEqual(sections[1].rows[0].name, 'Hideous Laughter', 'a wizard reads Hideous Laughter under level 2, its wizard level');
+  assertEqual(sections[0].known.length, 0, 'a caster with no spells-known row shows no known count');
+}
+
+function verifiesACasterWhoKnowsSpellsReadsKnownNOfMPerLevel() {
+  const levels: ClassSpellLevelsDto[] = [
+    { classId: 'class:sorcerer', known: true, spellcasting: 'listIngested', spellType: 'Arcane', entries: [{ key: 'Shield', level: 1 }, { key: 'Magic Missile', level: 1 }] },
+  ];
+  const rows = resolveSelectedSpellEntries(
+    [selection('Shield', 'Known', 'class:sorcerer'), selection('Magic Missile', 'Known', 'class:sorcerer')],
+    CATALOG,
+    levels
+  );
+  const sections = spellLevelSections(rows, [knownRow('sorcerer', 0, 4), knownRow('sorcerer', 1, 2)]);
+  assertEqual(sections.map((section) => section.heading).join('|'), 'Level 0|Level 1', 'a level the engine caps gets its section even with no spell in it yet');
+  assertEqual(sections[0].known.join('|'), 'Sorcerer: known 0 of 4', 'an empty level still reads its cap');
+  assertEqual(sections[1].known.join('|'), 'Sorcerer: known 2 of 2', 'the count is the known spells of that class at that level, the cap the engine row');
+}
+
+function verifiesARowWithNoClassLevelIsSectionedApartNotGuessed() {
+  const rows = resolveSelectedSpellEntries([selection('Shield', 'Known', 'class:magus'), selection('Magic Missile')], CATALOG, CLASS_LEVELS);
+  const sections = spellLevelSections(rows, []);
+  assertEqual(sections.map((section) => section.heading).join('|'), 'Level 1|Level not known', 'a row with no class level is not filed under the record minimum');
+  assertEqual(sections[1].rows[0].name, 'Shield', 'the magus row sits in the not-known section');
+}
+
+function verifiesEachSpellShowsItsComponentCodes() {
+  const catalog: SpellCatalogEntryDto[] = [{ ...CATALOG[0], components: 'V, S' }, CATALOG[1]];
+  const rows = resolveSelectedSpellEntries([selection('Shield'), selection('Magic Missile')], catalog);
+  assertEqual(rows[0].components, 'V, S', 'the catalog record component codes reach the row verbatim');
+  assertEqual(rows[1].components, null, 'a record without codes carries null, never a guessed code');
+}
+
 async function main() {
+  verifiesTheTabHasOneSectionPerSpellLevelInLevelOrder();
+  verifiesACasterWhoKnowsSpellsReadsKnownNOfMPerLevel();
+  verifiesARowWithNoClassLevelIsSectionedApartNotGuessed();
+  verifiesEachSpellShowsItsComponentCodes();
   verifiesAWizardSeesHideousLaughterAtLevelTwoAndABardAtLevelOne();
   verifiesEachRowUsesItsOwnSourceClassOnAMulticlassCharacter();
   verifiesAnUningestedSourceClassLabelsTheRecordLevelRatherThanClaimingIt();

@@ -230,16 +230,23 @@ pub fn description_by_source_row(book_dir: &str, kind: &str, key: &str) -> Optio
 
 /// [`description_by_source_row`]'s own answer, as the rule id it resolved.
 fn id_by_source_row(book_dir: &str, kind: &str, key: &str) -> Option<String> {
+    let package = package()?;
+    let id = rule_id_by_source_row(book_dir, kind, key)?;
+    catalog_description(package, package.rule(&id)?)?;
+    Some(id)
+}
+
+/// The rule a placeholder key's source row names, **whether or not it states prose** — for a
+/// caller that reads a stat-block line (a spell's `Components`) off a record whose words the
+/// package withholds. `None` exactly where [`id_by_source_row`] finds no row.
+pub fn rule_id_by_source_row(book_dir: &str, kind: &str, key: &str) -> Option<String> {
     let token = source_row_suffix(key)?;
     let book = if book_dir == "beastiary" { "bestiary" } else { book_dir };
-    let package = package()?;
     let suffixes = source_row_index().get(&(book.to_string(), kind.to_string()))?;
-    let id = suffixes
+    suffixes
         .iter()
         .find(|(suffix, _)| token.ends_with(suffix.as_str()))
-        .map(|(_, id)| id)?;
-    catalog_description(package, package.rule(id)?)?;
-    Some(id.clone())
+        .map(|(_, id)| id.clone())
 }
 
 /// The description a catalog row serves, through the join in the module doc.
