@@ -13,7 +13,7 @@ status: planning — 85 cards at authoring
 
 ## §0 Parallel / serial map (read this first)
 
-85 cards at authoring, 112 on the board with E3.14 and E3.15 (found by E3.6), 110 before that with E2.12 (found by E2.6), 109 before that with C5 (found by E5.MC) (E6.6 – E6.9 deferred by the operator on 2026-12-04, `decisions.md §4`), 112 before that with E2.11 (found by E2.4) and the added E8.7, E8.8, E8.10 (first numbered E8.9; found by E8.1), E3.9 (found by E3.3), C2 (the lead, `decisions.md §11d`), C3 (the lead, `decisions.md §11e`), C4 and E3.10 (found by E0.MC), E5.7 (found by E5.6), E3.11, E3.12, E3.13 (found by E3.4), and E4.13a – E4.13n (14 cards, found by E1.7: one per group of mechanisms of the difference table) (`awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'`). `kanban.md` carries the same values
+85 cards at authoring, 113 on the board with E2.13 (found by E2.12), 112 before that with E3.14 and E3.15 (found by E3.6), 110 before that with E2.12 (found by E2.6), 109 before that with C5 (found by E5.MC) (E6.6 – E6.9 deferred by the operator on 2026-12-04, `decisions.md §4`), 112 before that with E2.11 (found by E2.4) and the added E8.7, E8.8, E8.10 (first numbered E8.9; found by E8.1), E3.9 (found by E3.3), C2 (the lead, `decisions.md §11d`), C3 (the lead, `decisions.md §11e`), C4 and E3.10 (found by E0.MC), E5.7 (found by E5.6), E3.11, E3.12, E3.13 (found by E3.4), and E4.13a – E4.13n (14 cards, found by E1.7: one per group of mechanisms of the difference table) (`awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'`). `kanban.md` carries the same values
 per row and is what the script reads.
 
 | Epic | Cards | Parallel? | Tier | Notes |
@@ -21,7 +21,7 @@ per row and is what the script reads.
 | **C — package and chores** | C0, C1 (and the added C2 – C5) | C0 first (lead); C1 yes-after-C0 | lead; sonnet | C0 pushes nothing new (the branch is on origin); it runs the pre-launch list and writes the run script. C1 writes the version files and the pointer |
 | **E0 — instruments and censuses first** | E0.1 – E0.10, E0.P, E0.MC | yes-after-C0: lane `main` (E0.1 → E0.2 → E0.3 → E0.4), lane `import` (E0.5 → E0.8 → E0.9), lane `engine` (E0.6 → E0.7 → E0.10); then E0.P, E0.MC | sonnet for E0.1, E0.2, E0.4; opus for the rest | The censuses run no build except E0.7 and E0.10 (1 cargo slot each). E0.4 holds all three slots and the `gate` token |
 | **E1 — the import test set and the comparison** | E1.1 – E1.7, E1.MC | lane `tests`, serial; starts after C0, beside E0 | opus | E1.4 and E1.5 run PCGen (Java, not cargo; about 45 s per file). E1.7 writes the population E4.13 clears. **Run A ends at E1.MC** |
-| **E2 — counts, adds and picks** | E2.1 – E2.10 (and the added E2.11, E2.12), E2.MC | lane `engine`, serial; yes-after-E1.MC, beside E3 and E5 | opus | Three chains in one lane because all touch `ability_budget.rs` and `abilities.rs`: sites (E2.1 → E2.4), adds (E2.5 → E2.8), repeats (E2.9 → E2.10). Cards that touch a hot file hold its token |
+| **E2 — counts, adds and picks** | E2.1 – E2.10 (and the added E2.11, E2.12, E2.13), E2.MC | lane `engine`, serial; yes-after-E1.MC, beside E3 and E5 | opus | Three chains in one lane because all touch `ability_budget.rs` and `abilities.rs`: sites (E2.1 → E2.4), adds (E2.5 → E2.8), repeats (E2.9 → E2.10). Cards that touch a hot file hold its token |
 | **E3 — gear and weapons** | E3.1 – E3.9, E3.MC | lane `gear`, serial; yes-after-E1.MC | opus | E3.3 – E3.6 are engine cards under `src/rules_core/`; E3.7 and E3.8 show the numbers. E3.1, E3.2, E3.9 hold `hub`. E3.9 was found by E3.3 (discovered) and runs after E3.6, before E3.7. E3.11 – E3.13 were found by E3.4 (the damage-ability census rows no rule applies yet); E3.14 and E3.15 by E3.6 (the thrown line and two weapons in hand, both `hub`) |
 | **E5 — one editor** | E5.1 – E5.6 (and the added E5.7), E5.MC | lane `editor`, serial; yes-after-E1.MC | opus | Frontend only until E5.6 (print). E5.4 holds `sheet` |
 | **E8 — spells** | E8.1 – E8.9, E8.MC | lane `spells`, serial; yes-after-E1.MC; E8.4 also waits for E2.6 | opus | E8.3 holds `sheet`. E8.6 writes `print/blocks/spells.rs`; no other card does. E8.7 – E8.9 were found by E8.1 (discovered); E8.7 and E8.8 write engine code under `src/rules_core/pilot_compute/`, beside lane `engine` |
@@ -382,6 +382,17 @@ count. A rule needs the class's list (E0.6's `artifacts/epic_0/class-spell-lists
 **Acceptance:** for each of the ten (or the bestiary three ruled out of the roster by the operator, quoted), one
 spell over its known count is refused; with a `spells_known:<class>:<level>` grant it is admitted; with only
 `spellsOutsideClassList` on it is still refused. The Custom tab's `GRANT_TARGETS` lists the class.
+
+### E2.13 — a class chassis for the four tabled casters the hub cannot hold (opus; cargo 1) — found by E2.12
+E2.12 gave all ten a class list and a known-count rule (`class_casting_tables::diagnose_tabled_caster_known_counts`,
+its test covers the ten). Four of them reach no class chassis: guardian_naga and spirit_naga (corpus `TYPE:Monster`,
+so `ClassChassis::is_conventional` is false), sorcerer_cleric_arcane and psychic_detective (no `TYPE`). The engine's
+`class_chassis.unsupported` is claim-blocking, so `resolve_unified_pilot_snapshot` refuses every change to such a
+character before any count (`artifacts/epic_2/E2.12_cycle_receipt.md`, the probe over all ten).
+**Acceptance:** a Human of each of the four at the level its table first opens 1st-level spells (12, 10, 1, 1) saves
+a change; E2.12's hub test (`pf1_adapter::tests::a_spell_past_the_known_count_of_a_tabled_caster_…`) runs over all
+ten and passes; then E2.12's row is `complete`. Or the operator rules a class out of the roster (D-22's alternative,
+quoted).
 
 ### E2.7 — the note prints on the math sheet (opus; cargo 1)
 `print/blocks/math.rs:11-31` prints `row.derivation` only. Each grant's amount and note become part of the
