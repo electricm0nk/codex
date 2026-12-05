@@ -1,0 +1,23 @@
+{
+ "id": "20261205T144830Z-2008129",
+ "host": "guest",
+ "guest": "test-01",
+ "tree": "/home/ubuntu/workspace/repos/codex/.worktrees/stc45-spells",
+ "sha": "507b2339a8461efdd73c519c39cea6654bd48fe0",
+ "dirty": true,
+ "pushed": true,
+ "command": [
+  "bash",
+  "-c",
+  "cd apps/desktop/src-tauri && cargo test --locked"
+ ],
+ "exit": 0,
+ "seconds": 258,
+ "start": "2026-12-05T14:48:30Z",
+ "reason": "",
+ "clean": false,
+ "log": "/home/ubuntu/.local/state/codex-run-tests/logs/20261205T144830Z-2008129.log",
+ "guests": {
+  "test-01": "free"
+ }
+}
