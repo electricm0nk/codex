@@ -262,7 +262,9 @@ already does for Pathfinder. Whether that means one engine with parts, or two en
   names a game system (a control, not a warning: AGENTS.md rule 8). The same check can hold ruling 1 for new code.
 - **Order against STC-47.** STC-47 brings in the other Pathfinder books and edits Pathfinder data files. The folder
   move (item 2) and that work touch the same files. One must go first.
-- **Licence.** A pack from a third party carries its own licence. What the app shows, and what it refuses.
+- **Licence: ruled 2026-12-05 (operator: *"1"*).** The checker refuses a pack with no maker name or no licence. The
+  app shows the maker and the licence on the pack's info screen and in a small line at the foot of the printed sheet.
+  No "I accept" step. The packs have no such field today (draft-0).
 - **Trust.** A pack is data from outside. The app must check it before it loads it (size, shape, no code).
 - **Saved characters: ruled 2026-12-05 (operator: *"1"*).** A character always uses the newest pack loaded. A record
   the character uses that the new pack no longer has shows a clear warning on that line; nothing breaks. No old pack
