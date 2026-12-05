@@ -1,6 +1,6 @@
 import { ABSENT, AMMUNITION_BOXES, buildWeaponsTabSurface } from './weaponsTabModel';
 import { assert, assertEqual } from '../testSupport/asserts';
-import type { WeaponDamageDto } from '../boundary/loadSavedCharacterDetail';
+import type { ExplanationDto, WeaponDamageDto } from '../boundary/loadSavedCharacterDetail';
 import type { CorpusDerivedDto } from '../boundary/loadCreateCharacter';
 
 /** The engine's real output for the bundled `Longsword (Base)` fixture. */
@@ -189,7 +189,76 @@ function verifiesACopysOwnDieAndPropertiesShowAsWritten() {
   assertEqual(buildWeaponsTabSurface([longsword()], CORPUS_DERIVED).rows[0].properties.length, 0, 'none when the copy has none');
 }
 
+/** The engine's rows for a Rifle (Pepperbox) at base attack +11, as `weapon_range_and_firearm_rows` writes them. */
+function rifleRows(slug = 'riflepepperbox'): ExplanationDto[] {
+  const band = (n: number, value: number, attacks: string, reach: string, touch: boolean): ExplanationDto => ({
+    id: `combat.weapon_range_band.${slug}.${n}`,
+    value,
+    detail: `${attacks}: range band ${n} of 5 (${reach}) with the Rifle (Pepperbox): each attack of the full attack -${2 * (n - 1)}, -2 per full range increment (80 ft.) past the first; a firearm reaches 5 range increments and resolves against touch AC within the first.${touch ? ' Against touch AC.' : ''}`,
+  });
+  return [
+    { id: `combat.weapon_attack_bonus.${slug}`, value: 18, detail: 'attack' },
+    { id: `combat.weapon_iterative_attack.${slug}.1`, value: 18, detail: 'attack 1' },
+    { id: `combat.weapon_iterative_attack.${slug}.2`, value: 13, detail: 'attack 2' },
+    { id: `combat.weapon_iterative_attack.${slug}.3`, value: 8, detail: 'attack 3' },
+    { id: `combat.weapon_range_increment.${slug}`, value: 80, detail: '80 ft.: range increment of the Rifle (Pepperbox), its record\'s Range line.' },
+    band(1, 18, '+18/+13/+8', 'up to 80 ft.', true),
+    band(2, 16, '+16/+11/+6', '81-160 ft.', false),
+    band(3, 14, '+14/+9/+4', '161-240 ft.', false),
+    band(4, 12, '+12/+7/+2', '241-320 ft.', false),
+    band(5, 10, '+10/+5/+0', '321-400 ft.', false),
+    { id: `combat.weapon_misfire.${slug}`, value: 2, detail: '1-2: misfire value of the Rifle (Pepperbox): an attack roll whose natural result is 1-2 misfires (the weapon gains the broken condition).' },
+    { id: `combat.weapon_capacity.${slug}`, value: 4, detail: '4: capacity of the Rifle (Pepperbox): the shots it holds before it must be reloaded.' },
+  ];
+}
+
+/** E3.3/E3.6/E3.9: the to-hit, each attack, the increment, the band table and the firearm lines are the engine's rows, as written. */
+function verifiesTheRifleReadsItsAttacksBandsAndFirearmLinesFromTheEngineRows() {
+  const rifle = longsword({ weaponItemId: 'item:rifle', weaponRecordKey: 'Rifle (Pepperbox)' });
+  const row = buildWeaponsTabSurface([rifle], null, rifleRows()).rows[0];
+  assertEqual(row.attack, '+18', 'the total to-hit is combat.weapon_attack_bonus.<weapon>');
+  assertEqual(row.attacks, '+18/+13/+8', 'each iterative attack, in order');
+  assertEqual(row.range, '80 ft.', 'the range increment row');
+  assertEqual(row.bands.length, 5, 'a firearm reaches five bands');
+  assertEqual(JSON.stringify(row.bands[0]), JSON.stringify({ band: 1, reach: 'up to 80 ft.', attacks: '+18/+13/+8', touch: true }), 'band 1, against touch AC');
+  assertEqual(JSON.stringify(row.bands[1]), JSON.stringify({ band: 2, reach: '81-160 ft.', attacks: '+16/+11/+6', touch: false }), 'band 2, as the engine printed it');
+  assertEqual(JSON.stringify(row.firearm), JSON.stringify({ misfire: '1-2', capacity: '4' }), 'misfire and capacity');
+}
+
+/** No engine row, no number: a melee weapon's 0 increment reads as no range, and nothing is computed from the attack row. */
+function verifiesAWeaponWithoutRangeOrFirearmRowsShowsNone() {
+  const rows: ExplanationDto[] = [
+    { id: 'combat.weapon_attack_bonus.longsword', value: 15, detail: '' },
+    { id: 'combat.weapon_range_increment.longsword', value: 0, detail: '0: the Longsword (Base) states no range increment: it is not thrown or fired.' },
+  ];
+  const row = buildWeaponsTabSurface([longsword()], CORPUS_DERIVED, rows).rows[0];
+  assertEqual(row.attack, '+15', 'the attack row');
+  assertEqual(row.attacks, ABSENT, 'no iterative rows: no attacks invented from the attack row');
+  assertEqual(row.range, ABSENT, 'a 0 increment is no range');
+  assertEqual(row.bands.length, 0, 'no band rows, no bands');
+  assertEqual(row.firearm, null, 'no firearm lines');
+  assertEqual(buildWeaponsTabSurface([longsword()], CORPUS_DERIVED).rows[0].attack, ABSENT, 'no rows at all: absent');
+}
+
+/** E3.9: a copy whose attack differs reads its own rows (`<copy_row>`), the rest from its kind's. */
+function verifiesACopyReadsItsOwnAttackRows() {
+  const kind: ExplanationDto[] = [
+    { id: 'combat.weapon_attack_bonus.longsword', value: 15, detail: '' },
+    { id: 'combat.weapon_iterative_attack.longsword.1', value: 15, detail: '' },
+    { id: 'combat.weapon_iterative_attack.longsword.2', value: 10, detail: '' },
+    { id: 'combat.weapon_attack_bonus.longsword.1', value: 16, detail: '' },
+    { id: 'combat.weapon_iterative_attack.longsword.1.1', value: 16, detail: '' },
+    { id: 'combat.weapon_iterative_attack.longsword.1.2', value: 11, detail: '' },
+  ];
+  const [first, copy] = buildWeaponsTabSurface([longsword(), longsword({ copyRow: 'longsword.1' })], CORPUS_DERIVED, kind).rows;
+  assertEqual(`${first.attack} ${first.attacks}`, '+15 +15/+10', 'the kind reads its own rows, never the copy\'s');
+  assertEqual(`${copy.attack} ${copy.attacks}`, '+16 +16/+11', 'the copy reads its own rows');
+}
+
 async function main() {
+  verifiesTheRifleReadsItsAttacksBandsAndFirearmLinesFromTheEngineRows();
+  verifiesAWeaponWithoutRangeOrFirearmRowsShowsNone();
+  verifiesACopyReadsItsOwnAttackRows();
   verifiesACopysOwnDieAndPropertiesShowAsWritten();
   verifiesDropNamesTheRowsOwnCopyAndMovesItToNotCarried();
   verifiesAGrantedAttackHasNothingToDrop();

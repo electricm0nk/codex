@@ -764,9 +764,9 @@ function DetailsPanel(props: {
  * column; the player adds them at the table, where they know their own
  * grip.
  */
-const WEAPON_COLUMNS = ['Weapon', 'Base Dice', 'STR', 'Enh. Dmg', 'Enh. Atk', 'Critical', 'Wield'] as const;
+const WEAPON_COLUMNS = ['Weapon', 'Attack', 'Base Dice', 'STR', 'Enh. Dmg', 'Enh. Atk', 'Critical', 'Range', 'Wield'] as const;
 
-const WEAPON_GRID_COLUMNS = '2fr repeat(6, 1fr)';
+const WEAPON_GRID_COLUMNS = '2fr repeat(8, 1fr)';
 
 function WeaponsTab(props: {
   /** SD-36 F6a: the engine's weapon proficiency folded across held classes. */
@@ -776,6 +776,8 @@ function WeaponsTab(props: {
   /** `list_class_facts` has not answered yet: the tiers print `?` and a loading line shows. */
   factsLoading: boolean;
   weaponDamage: readonly WeaponDamageDto[];
+  /** The engine rows each weapon's to-hit, attacks, range bands and firearm lines are read from (E3.7). */
+  explanations: readonly ExplanationDto[];
   corpusDerived: CorpusDerivedDto | null;
   onOpenMarket: () => void;
   /**
@@ -786,7 +788,7 @@ function WeaponsTab(props: {
 }) {
   const categories = props.proficiency.tiers;
   const mark = (verdict: 'yes' | 'no' | 'unknown') => (verdict === 'yes' ? '✓' : verdict === 'no' ? '✗' : '?');
-  const surface = buildWeaponsTabSurface(props.weaponDamage, props.corpusDerived);
+  const surface = buildWeaponsTabSurface(props.weaponDamage, props.corpusDerived, props.explanations);
   return (
     <div>
       {/* PF1 weapon proficiency categories */}
@@ -887,13 +889,35 @@ function WeaponsTab(props: {
                   <span style={{ color: 'var(--color-text-muted)', fontSize: '0.72rem', fontWeight: 400 }}> {row.mark}</span>
                 ) : null}
               </span>
+              <span style={{ color: 'var(--color-text)' }}>{row.attack}</span>
               <span style={{ color: 'var(--color-text)' }}>{row.baseDice}</span>
               <span style={{ color: 'var(--color-text)' }}>{row.strDamage}</span>
               <span style={{ color: 'var(--color-text)' }}>{row.enhancementDamage}</span>
               <span style={{ color: 'var(--color-text)' }}>{row.enhancementAttack}</span>
               <span style={{ color: 'var(--color-text)' }}>{row.critical}</span>
+              <span style={{ color: 'var(--color-text)' }}>{row.range}</span>
               <span style={{ color: 'var(--color-text)' }}>{row.wield}</span>
             </div>
+            {row.attacks === ABSENT_FACET ? null : (
+              <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.72rem', margin: '0.25rem 0 0' }}>
+                Full attack: {row.attacks}
+              </p>
+            )}
+            {row.bands.length > 0 ? (
+              <div aria-label={`${row.name} range bands`} style={{ color: 'var(--color-text-secondary)', display: 'flex', flexWrap: 'wrap', fontSize: '0.72rem', gap: '0.2rem 0.9rem', marginTop: '0.25rem' }}>
+                {row.bands.map((band) => (
+                  <span key={band.band}>
+                    Band {band.band} ({band.reach}): {band.attacks}
+                    {band.touch ? ' vs touch AC' : ''}
+                  </span>
+                ))}
+              </div>
+            ) : null}
+            {row.firearm ? (
+              <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.72rem', margin: '0.25rem 0 0' }}>
+                Misfire {row.firearm.misfire} · Capacity {row.firearm.capacity}
+              </p>
+            ) : null}
             {row.featEffects.length > 0 ? (
               <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.72rem', margin: '0.25rem 0 0' }}>
                 Feat damage: {row.featEffects.join(', ')}
@@ -4336,6 +4360,7 @@ export function CharacterSheet(props: {
                     factsNotice={classFactsNotice(classFacts)}
                     factsLoading={classFacts.kind === 'loading'}
                     weaponDamage={engineRecords.weaponDamage}
+                    explanations={engineRecords.explanations}
                     corpusDerived={props.detail?.corpusDerived ?? null}
                     onOpenMarket={() => setMarketCategory('weapon')}
                     onDropWeapon={(drop) => void handleDropWeapon(drop)}

@@ -1,4 +1,4 @@
-import type { WeaponDamageDto } from '../boundary/loadSavedCharacterDetail';
+import type { ExplanationDto, WeaponDamageDto } from '../boundary/loadSavedCharacterDetail';
 import type { CorpusDerivedDto } from '../boundary/loadCreateCharacter';
 import type { ActiveStateDto } from '../boundary/setEquipmentActiveState';
 
@@ -72,6 +72,16 @@ export interface WeaponRow {
    * class feature's attack (`granted`: an alchemist's Bomb), which no copy holds.
    */
   drop: { itemId: string; bonus: number; fromState: ActiveStateDto; activeState: 'Absent' } | null;
+  /** The total to-hit, `combat.weapon_attack_bonus.<weapon>`, signed. */
+  attack: string;
+  /** Each attack of the full attack (`combat.weapon_iterative_attack.<weapon>.<n>`), `'+18/+13/+8'`. */
+  attacks: string;
+  /** `'80 ft.'` from `combat.weapon_range_increment.<weapon>`; the engine's 0 (not thrown or fired) shows as absent. */
+  range: string;
+  /** `combat.weapon_range_band.<weapon>.<n>`: its reach and attacks as the engine's detail prints them. */
+  bands: { band: number; reach: string; attacks: string; touch: boolean }[];
+  /** A firearm's misfire (as printed, `'1-2'`) and capacity rows; `null` when the engine filed neither. */
+  firearm: { misfire: string; capacity: string } | null;
 }
 
 export interface WeaponsTabSurface {
@@ -153,9 +163,64 @@ function ammunitionOf(weapon: WeaponDamageDto): WeaponRow['ammunition'] {
   return { boxes: AMMUNITION_BOXES, carried };
 }
 
+/** The weapon's row key, as the engine files it: `normalize_weapon_identity` (and the print's `weapon_row_key`). */
+function rowKey(weapon: WeaponDamageDto, corpusDerived: CorpusDerivedDto | null): string {
+  const record = weapon.weaponRecordKey ?? displayName({ ...weapon, name: undefined }, corpusDerived);
+  const bare = record.replace(/^item:/, '').replace(/ \(Base\)$/, '');
+  return bare.replace(/[^A-Za-z0-9]/g, '').toLowerCase();
+}
+
+/** The text an engine detail opens with, before its first `:` (`'+16/+11/+6'`, `'1-2'`). */
+function printed(row: ExplanationDto): string {
+  const colon = row.detail.indexOf(':');
+  return colon < 0 ? row.detail : row.detail.slice(0, colon);
+}
+
+/** `<prefix><key>.<n>` rows in `n` order. */
+function numbered(explanations: readonly ExplanationDto[], prefix: string, key: string): [number, ExplanationDto][] {
+  const head = `${prefix}${key}.`;
+  return explanations
+    .filter((row) => row.id.startsWith(head) && /^\d+$/.test(row.id.slice(head.length)))
+    .map((row): [number, ExplanationDto] => [Number(row.id.slice(head.length)), row])
+    .sort(([a], [b]) => a - b);
+}
+
+/**
+ * The engine rows behind the to-hit, attacks, range and firearm cells. A copy whose rows differ
+ * reads its own (`<copy_row>`, E3.9); every other row, and a copy without its own, reads its kind's.
+ */
+function attackFacets(weapon: WeaponDamageDto, key: string, explanations: readonly ExplanationDto[]) {
+  const keys = weapon.copyRow ? [weapon.copyRow, key] : [key];
+  const one = (prefix: string) =>
+    keys.map((k) => explanations.find((row) => row.id === `${prefix}${k}`)).find((row) => row !== undefined) ?? null;
+  const many = (prefix: string) =>
+    keys.map((k) => numbered(explanations, prefix, k)).find((rows) => rows.length > 0) ?? [];
+  const attackRow = one('combat.weapon_attack_bonus.');
+  const iterative = many('combat.weapon_iterative_attack.');
+  const increment = one('combat.weapon_range_increment.');
+  const misfire = one('combat.weapon_misfire.');
+  const capacity = one('combat.weapon_capacity.');
+  return {
+    attack: signed(attackRow?.value ?? null),
+    attacks: iterative.length === 0 ? ABSENT : iterative.map(([, row]) => signed(row.value)).join('/'),
+    range: increment && increment.value > 0 ? `${increment.value} ft.` : ABSENT,
+    bands: many('combat.weapon_range_band.').map(([band, row]) => ({
+      band,
+      reach: /\(([^)]*)\)/.exec(row.detail)?.[1] ?? ABSENT,
+      attacks: printed(row),
+      touch: row.detail.includes('Against touch AC.'),
+    })),
+    firearm:
+      misfire || capacity
+        ? { misfire: misfire ? printed(misfire) : ABSENT, capacity: capacity ? `${capacity.value}` : ABSENT }
+        : null,
+  };
+}
+
 export function buildWeaponsTabSurface(
   weaponDamage: readonly WeaponDamageDto[],
-  corpusDerived: CorpusDerivedDto | null
+  corpusDerived: CorpusDerivedDto | null,
+  explanations: readonly ExplanationDto[] = []
 ): WeaponsTabSurface {
   const ordered = GROUP_ORDER.flatMap((group) => weaponDamage.filter((weapon) => groupOf(weapon) === group));
   const rows = ordered.map((weapon) => ({
@@ -184,6 +249,7 @@ export function buildWeaponsTabSurface(
           fromState: (weapon.inHand ? 'EquippedActive' : 'SelectedInactive') as ActiveStateDto,
           activeState: 'Absent' as const,
         },
+    ...attackFacets(weapon, rowKey(weapon, corpusDerived), explanations),
   }));
 
   return { rows, isEmpty: rows.length === 0 };

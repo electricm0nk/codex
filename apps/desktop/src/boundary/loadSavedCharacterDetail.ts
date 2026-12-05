@@ -397,6 +397,8 @@ export interface WeaponDamageDto {
   properties?: string[];
   /** The name the row prints under: the copy's custom name, else an alias's base record name (`Heavy Flail`); absent when the record's own name serves. */
   name?: string;
+  /** The key of this copy's own `combat.weapon_*` rows (`longsword.1`) when they differ from its kind's; absent when it reads its kind's. */
+  copyRow?: string;
 }
 
 export interface ChosenFeatTargetsDto {
