@@ -1,0 +1,12 @@
+run_tests.sh: running here (test-01 held, test-02 held)
+   Compiling codex-ingest v0.1.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-spells/crates/codex-ingest)
+    Finished `test` profile [optimized] target(s) in 55.05s
+     Running unittests src/lib.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/codex_ingest-9d665337e0fafc37)
+
+running 1 test
+test pcgen_import::ir_converter::tests::item_spells_of_settles_each_spell_with_its_uses ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 750 filtered out; finished in 0.00s
+
+roots=40 bundles=48 records=9040 skipped=0 drifted=0 verdict=PASS
+gen_desktop_fixture_corpus --check: files=560 drift=0 verdict=PASS
