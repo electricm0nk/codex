@@ -81,7 +81,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E3.14 | A thrown weapon's second line | opus | todo | E3.13 | gear | 1 | hub | B | |
 | E3.15 | Two weapons in hand: the attack of each | opus | todo | E3.14 | gear | 1 | hub | B | |
 | E3.16 | A bow's Strength penalty and a composite bow's -2 attack | opus | todo | E3.15 | gear | 1 | hub | B | |
-| E3.7 | The Weapons tab shows them | opus | todo | E3.9 | gear | 1 | sheet | B | |
+| E3.7 | The Weapons tab shows them | opus | complete | E3.9 | gear | 1 | sheet | B | `artifacts/epic_3/E3.7_cycle_receipt.md` / `06e5ea4e5a` (the to-hit, full attack, range, band table and misfire/capacity read from the engine rows; UI smoke: a Fighter 11's rifle reads +9/+4/-1, band 2 +7/+2/-3) |
 | E3.8 | The printed sheet shows them | opus | todo | E3.7 | gear | 1 | — | B | |
 | E3.MC | Merge check for Epic 3 | fable | todo | E3.8, E3.10, E3.13 | gear | all | — | B | |
 | E4.1 | Class spell lists from every book | opus | todo | E2.MC, E3.MC | import | 1 | — | C | |

@@ -561,6 +561,7 @@ Open now: (none)
 | E1.6 | 2026-12-04 | complete (one test per workspace; 38 file results with CODEX_SAMPLE_DIR, 30 saved / 37 converted; unset prints the skip; the Skald/Shifter fixture saves) | `595b5a6fdd` | `artifacts/epic_1/E1.6_cycle_receipt.md` |
 | E1.7 | 2026-12-04 | complete (10818 table rows = the comparison's printed number; 77 mechanisms, 0 rows without one; 23 cards, 14 of them new: E4.13a – E4.13n; 12 operator questions Q-E1.7-1 to -12) | `325c0fa0db` | `artifacts/epic_1/E1.7_cycle_receipt.md` |
 | C2 | 2026-12-04 | complete (20 marker lines -> 0; guard test 29 OK; guard --baseline exit 0) | (this commit) | `artifacts/cycle_0/C2_cycle_receipt.md` |
+| E3.7 | 2026-12-05 | complete (WeaponRow gains attack, attacks, range, bands, firearm from the engine rows, a copy from its own; frontend 230/230 test files; UI smoke `sheet-weapons-rifle-attacks-and-range-bands` 1/1 green: Fighter 11 rifle +9/+4/-1, band 2 +7/+2/-3, Misfire 1-2 · Capacity 4) | `06e5ea4e5a` | `artifacts/epic_3/E3.7_cycle_receipt.md` |
 
 - **E3.13 — Hand of the Acolyte (filed 2026-12-05, attempt 2).** The census's last `no weapon row` row (1 of 68) is a
   Magic-domain cleric's held melee weapon flown at a foe with Wisdom to hit: it needs a thrown line on a held weapon,
