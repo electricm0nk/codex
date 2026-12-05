@@ -529,6 +529,7 @@ Open now: (none)
 | E3.12 | 2026-12-05 | complete (census `open:` 5 → 0 of 68: the 3 bow rows applied through the hub's `copy_facts` (`damage_total::composite_bow_rating`), the 2 mythic rows `no input holds it` (key is the base feat's; the feat guard refuses it twice; import keeps it as a custom feat; no mythic tier input); discovered E3.16) | `718d644e2c` | `artifacts/epic_3/E3.12_cycle_receipt.md` |
 | E3.9 | 2026-12-05 | complete (attack 1 of the full attack equals the attack row: a `+1` Longsword at BAB +11 reads 17/12/7, was 16/11/6; a carried `+2` copy reads its own three; a `+2` Dagger's range bands take the +2; desktop 1550 passed, 0 failed) | `5e160a502b` | `artifacts/epic_3/E3.9_cycle_receipt.md` |
 | E3.13 | 2026-12-05 | partial (r5: census `no weapon row` 24 → 9 of 68: an alchemist's Bomb gets a weapon row (granted, no Drop; `1d6` + `1d6` per odd level, Intelligence once; attack base attack + Dexterity + size), Throw Anything adds Intelligence to a held splash weapon, Blackstar Bomb reclassified (a bull rush), 12 monster/Race Builder rows `no input holds it` (no race in `RACE_CORPUS_BOOKS` lists them, tested); 9 remain: kinetic blast 3, class-feature natural attack 3, blade skills 2, Hand of the Acolyte 1; root 8795 / desktop 1557 passed) | `5433af02fd` | `artifacts/epic_3/E3.13_cycle_receipt.md` |
+| E3.13 | 2026-12-05 | blocked-escalated (attempt 2, r5: census `no weapon row` 9 → 1 of 68: 6 class-feature attacks get granted weapon rows (kinetic blast 3, Dragon Bite, Shifter Claw, Prehensile Hair), 2 blade skills applied as attack rules; Hand of the Acolyte waits on a ruling (E3.14's thrown line); root 8802 / desktop 1557 passed) | `790dfa09ce` | `artifacts/epic_3/E3.13_cycle_receipt.md` |
 
 - **E1.4 — the 54 test characters (`81811b172d`, held on `origin/stc45/e1.4-characters`).** The card's acceptance is
   met there (54 of 54 `.pcg` with export and PDF, every load clean), but landing the folders on `tranche-45` turns
@@ -560,6 +561,12 @@ Open now: (none)
 | E1.6 | 2026-12-04 | complete (one test per workspace; 38 file results with CODEX_SAMPLE_DIR, 30 saved / 37 converted; unset prints the skip; the Skald/Shifter fixture saves) | `595b5a6fdd` | `artifacts/epic_1/E1.6_cycle_receipt.md` |
 | E1.7 | 2026-12-04 | complete (10818 table rows = the comparison's printed number; 77 mechanisms, 0 rows without one; 23 cards, 14 of them new: E4.13a – E4.13n; 12 operator questions Q-E1.7-1 to -12) | `325c0fa0db` | `artifacts/epic_1/E1.7_cycle_receipt.md` |
 | C2 | 2026-12-04 | complete (20 marker lines -> 0; guard test 29 OK; guard --baseline exit 0) | (this commit) | `artifacts/cycle_0/C2_cycle_receipt.md` |
+
+- **E3.13 — Hand of the Acolyte (filed 2026-12-05, attempt 2).** The census's last `no weapon row` row (1 of 68) is a
+  Magic-domain cleric's held melee weapon flown at a foe with Wisdom to hit: it needs a thrown line on a held weapon,
+  which is E3.14's whole card, and E3.14 depends on E3.13. **Ruling needed:** (a) move the Hand of the Acolyte row into
+  E3.14's population and set E3.13 `complete` at 0 of its own, or (b) let E3.14 run first and E3.13 apply Wisdom on its
+  line in attempt 3. Receipt: `artifacts/epic_3/E3.13_cycle_receipt.md` (Remainder).
 
 **Cleared by the lead, 2026-12-04:**
 - **E3.4:** ruling (a), lead default D-23 (`decisions.md §12`): the row is `complete` on its 29 settled rules; E3.11, E3.12 (now gate `hub`; mythic rows in scope) and E3.13 own the other 39 and E3.MC waits for them.

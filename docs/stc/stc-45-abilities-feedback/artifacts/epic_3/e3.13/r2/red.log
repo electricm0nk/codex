@@ -1,0 +1,12 @@
+error[E0425]: cannot find function `class_feature_attacks` in this scope
+error: could not compile `codex` (lib test) due to 1 previous error
+thread 'rules_core::damage_total::attack_ability_rule_tests::mind_blade_finesse_and_focused_offense_change_a_soulknifes_melee_attack_ability' (879865) panicked at src/rules_core/damage_total.rs:3535:9:
+assertion `left == right` failed: Attack bonus with the equipped Mind Blade (One-Handed Slashing): base attack bonus (+1) + governing ability modifier (+0) + weapon feats (+0) + nonproficiency penalty (0) + size modifier (+0) = 1. Whether this character is proficient with it is not known, so no penalty is applied.
+  left: 0
+--
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3328 filtered out; finished in 5.95s
+
+error: test failed, to rerun pass `--lib`
+AttributeError: module 'damage_ability_census' has no attribute 'APPLIED_CLASS_ATTACK'. Did you mean: 'APPLIED_ATTACK'?
+Ran 10 tests in 14.168s
+FAILED (errors=1)

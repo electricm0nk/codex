@@ -1,0 +1,2 @@
+root_exit=0 desktop_exit=0 at base 61b2d70b4a plus the change
+root 8802 passed 0 failed (194 programs); desktop 1557 passed 0 failed (6 programs); awk and python agree
