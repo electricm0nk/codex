@@ -66,7 +66,7 @@ alien_archive_3:race:spathinae	language	race alien_archive_3:race:spathinae	-	ye
 alien_archive_3:race:telia	language	race alien_archive_3:race:telia	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
 alien_archive_3:race:varculak	language	race alien_archive_3:race:varculak	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
 armory:ability:mechanic_trick_technological_innovator	option	class core:class:mechanic	2	yes	yes	yes	yes	ok	-	45 option(s), count 2
-character_operations_manual:ability:android_xenometric_android	never offered	not traced (no grant or offer reaches a class, race, theme or archetype)	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+character_operations_manual:ability:android_xenometric_android	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
 character_operations_manual:ability:athlete_theme_benefit_theme_knowledge	option	theme character_operations_manual:ability:athlete	-	yes	yes	n/a	yes	ok	-	2 option(s), count 1
 character_operations_manual:ability:athlete_theme_benefit_theme_knowledge#bonus1	option	theme character_operations_manual:ability:athlete	-	yes	yes	n/a	yes	ok	-	1 option(s), count 1
 character_operations_manual:ability:battleflower_battleflower_training pool bellflower_training_feat	never offered	archetype character_operations_manual:ability:envoy_archetype_battleflower	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
@@ -76,21 +76,16 @@ character_operations_manual:ability:biohacker_class_feature_scientific_method	op
 character_operations_manual:ability:biohacker_class_feature_secondary_field_of_study	option	class character_operations_manual:class:biohacker	7	yes	yes	n/a	yes	ok	-	5 option(s), count 1
 character_operations_manual:ability:biohacker_class_feature_tertiary_field_of_study	option	class character_operations_manual:class:biohacker	13	yes	yes	n/a	yes	ok	-	5 option(s), count 1
 character_operations_manual:ability:biohacker_class_feature_theorem	option	class character_operations_manual:class:biohacker	2	yes	yes	yes	yes	ok	-	16 option(s), count 10
-character_operations_manual:ability:combat_expertise	never offered	not traced (no grant or offer reaches a class, race, theme or archetype)	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
-character_operations_manual:ability:envoy_acf_combat_expertise	never offered	not traced (no grant or offer reaches a class, race, theme or archetype)	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
-character_operations_manual:ability:envoy_acf_combat_expertise pool combat_expertise	never offered	not traced (no grant or offer reaches a class, race, theme or archetype)	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+character_operations_manual:ability:combat_expertise	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+character_operations_manual:ability:envoy_acf_combat_expertise	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
 character_operations_manual:ability:grifter_theme_benefit_theme_knowledge pool grifter_theme_skill	pool	theme character_operations_manual:ability:grifter	-	yes	n/a	n/a	granted	granted	-	holds character_operations_manual:ability:grifter_theme_skill, whose own choice is its own site
 character_operations_manual:ability:grifter_theme_skill	skill	theme character_operations_manual:ability:grifter	-	yes	yes	n/a	yes	ok	-	58 option(s), count 1
 character_operations_manual:ability:guard_theme_benefit_theme_knowledge	option	theme character_operations_manual:ability:guard	-	yes	yes	n/a	yes	ok	-	1 option(s), count 1
-character_operations_manual:ability:half_elf_elven_raised_variant pool 2_racial_stat_bonus	never offered	not traced (no grant or offer reaches a class, race, theme or archetype)	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
-character_operations_manual:ability:half_orc_drow_raised_variant pool 2_racial_stat_bonus	never offered	not traced (no grant or offer reaches a class, race, theme or archetype)	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
-character_operations_manual:ability:human_featherlight_variant pool 2_racial_stat_bonus	never offered	race core:race:human	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
-character_operations_manual:ability:human_gravity_dweller_variant pool 2_racial_stat_bonus	never offered	race core:race:human	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
-character_operations_manual:ability:kasatha_crew_member	never offered	not traced (no grant or offer reaches a class, race, theme or archetype)	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+character_operations_manual:ability:kasatha_crew_member	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
 character_operations_manual:ability:noble_scion_theme_benefit_theme_knowledge	option	theme character_operations_manual:ability:noble_scion	-	yes	yes	n/a	yes	ok	-	2 option(s), count 1
-character_operations_manual:ability:operative_acf_stunt_and_strike	never offered	not traced (no grant or offer reaches a class, race, theme or archetype)	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
-character_operations_manual:ability:shirren_individual_obsession	never offered	not traced (no grant or offer reaches a class, race, theme or archetype)	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
-character_operations_manual:ability:technomancer_acf_cache_hack	never offered	not traced (no grant or offer reaches a class, race, theme or archetype)	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+character_operations_manual:ability:operative_acf_stunt_and_strike	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+character_operations_manual:ability:shirren_individual_obsession	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+character_operations_manual:ability:technomancer_acf_cache_hack	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
 character_operations_manual:ability:vanguard	option	class character_operations_manual:class:vanguard	1	yes	yes	yes	yes	ok	-	14 option(s), count 1
 character_operations_manual:ability:vanguard_class_feature_entropic_attunement_critical_effect	option	class character_operations_manual:class:vanguard	5	yes	yes	n/a	yes	ok	-	3 option(s), count 1
 character_operations_manual:ability:vanguard_class_feature_entropic_attunement_second_special_property	option	class character_operations_manual:class:vanguard	5	yes	yes	n/a	yes	ok	-	5 option(s), count 1
@@ -98,7 +93,7 @@ character_operations_manual:ability:vanguard_class_feature_entropic_attunement_s
 character_operations_manual:ability:vanguard_class_feature_first_vanguard_aspect	option	class character_operations_manual:class:vanguard	1	yes	yes	n/a	yes	ok	-	6 option(s), count 1
 character_operations_manual:ability:vanguard_class_feature_second_vanguard_aspect	option	class character_operations_manual:class:vanguard	8	yes	yes	n/a	yes	ok	-	6 option(s), count 1
 character_operations_manual:ability:vanguard_class_feature_vanguard_discipline	option	class character_operations_manual:class:vanguard	2	yes	yes	yes	yes	ok	-	29 option(s), count 10
-character_operations_manual:ability:vesk_observant	never offered	not traced (no grant or offer reaches a class, race, theme or archetype)	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+character_operations_manual:ability:vesk_observant	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
 character_operations_manual:ability:witchwarper	option	class character_operations_manual:class:witchwarper	1	yes	yes	yes	yes	ok	-	14 option(s), count 1
 character_operations_manual:ability:witchwarper_class_feature_paradigm_shift	option	class character_operations_manual:class:witchwarper	2	yes	yes	yes	yes	ok	-	23 option(s), count 7
 character_operations_manual:feat:eldritch_lore	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
@@ -108,47 +103,46 @@ character_operations_manual:feat:lesser_eldritch	never offered	out of scope (fea
 character_operations_manual:feat:major_eldritch	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
 character_operations_manual:feat:minor_eldritch_lore	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
 character_operations_manual:feat:nanite_integration	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
-character_operations_manual:pool_option:athlete_1_ability_score_choose_athlete_ability_score	ability	not traced (no grant or offer reaches a class, race, theme or archetype)	-	yes	yes	n/a	yes	ok	-	6 option(s), count 1
+character_operations_manual:pool_option:athlete_1_ability_score_choose_athlete_ability_score	ability	theme character_operations_manual:ability:athlete	-	yes	yes	n/a	yes	ok	-	6 option(s), count 1
 character_operations_manual:pool_option:athlete_theme_skill_acrobatics pool acrobatics_specialty	pool	theme character_operations_manual:ability:athlete	-	yes	yes	yes	yes	ok	-	added and removed on the Abilities tab's Class Features: count and gate refused in the backend
 character_operations_manual:pool_option:athlete_theme_skill_athletics pool athletics_specialty	pool	theme character_operations_manual:ability:athlete	-	yes	yes	yes	yes	ok	-	added and removed on the Abilities tab's Class Features: count and gate refused in the backend
 character_operations_manual:pool_option:guard_1_ability_score_choose_guard_ability_score	ability	theme character_operations_manual:ability:guard	-	yes	yes	n/a	yes	ok	-	6 option(s), count 1
 character_operations_manual:pool_option:noble_scion_theme_skill_bluff pool bluff_specialty	pool	theme character_operations_manual:ability:noble_scion	-	yes	yes	yes	yes	ok	-	added and removed on the Abilities tab's Class Features: count and gate refused in the backend
 character_operations_manual:pool_option:noble_scion_theme_skill_diplomacy pool diplomacy_specialty	pool	theme character_operations_manual:ability:noble_scion	-	yes	yes	yes	yes	ok	-	added and removed on the Abilities tab's Class Features: count and gate refused in the backend
-core:ability:1_bonus_feat pool feat	never offered	not traced (no grant or offer reaches a class, race, theme or archetype)	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
-core:ability:1_level_1_spell_cast	never offered	not traced (no grant or offer reaches a class, race, theme or archetype)	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
-core:ability:1_level_1_spell_known	never offered	not traced (no grant or offer reaches a class, race, theme or archetype)	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
-core:ability:1_level_2_spell_cast	never offered	not traced (no grant or offer reaches a class, race, theme or archetype)	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
-core:ability:1_level_2_spell_known	never offered	not traced (no grant or offer reaches a class, race, theme or archetype)	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
-core:ability:1_level_3_spell_cast	never offered	not traced (no grant or offer reaches a class, race, theme or archetype)	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
-core:ability:1_level_3_spell_known	never offered	not traced (no grant or offer reaches a class, race, theme or archetype)	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
-core:ability:1_level_4_spell_cast	never offered	not traced (no grant or offer reaches a class, race, theme or archetype)	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
-core:ability:1_level_4_spell_known	never offered	not traced (no grant or offer reaches a class, race, theme or archetype)	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
-core:ability:1_level_5_spell_cast	never offered	not traced (no grant or offer reaches a class, race, theme or archetype)	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
-core:ability:1_level_5_spell_known	never offered	not traced (no grant or offer reaches a class, race, theme or archetype)	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
-core:ability:1_level_6_spell_cast	never offered	not traced (no grant or offer reaches a class, race, theme or archetype)	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
-core:ability:1_level_6_spell_known	never offered	not traced (no grant or offer reaches a class, race, theme or archetype)	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
-core:ability:1_skill_bonus	never offered	not traced (no grant or offer reaches a class, race, theme or archetype)	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
-core:ability:1_skill_rank	never offered	not traced (no grant or offer reaches a class, race, theme or archetype)	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
-core:ability:1_spell_known	never offered	not traced (no grant or offer reaches a class, race, theme or archetype)	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
-core:ability:1_spell_per_day	never offered	not traced (no grant or offer reaches a class, race, theme or archetype)	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+core:ability:1_bonus_feat pool feat	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+core:ability:1_level_1_spell_cast	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+core:ability:1_level_1_spell_known	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+core:ability:1_level_2_spell_cast	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+core:ability:1_level_2_spell_known	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+core:ability:1_level_3_spell_cast	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+core:ability:1_level_3_spell_known	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+core:ability:1_level_4_spell_cast	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+core:ability:1_level_4_spell_known	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+core:ability:1_level_5_spell_cast	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+core:ability:1_level_5_spell_known	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+core:ability:1_level_6_spell_cast	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+core:ability:1_level_6_spell_known	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+core:ability:1_skill_bonus	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+core:ability:1_skill_rank	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+core:ability:1_spell_known	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+core:ability:1_spell_per_day	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
 core:ability:2_racial_bonus_to_skill	skill	race core:race:lashunta	-	yes	yes	n/a	yes	ok	-	58 option(s), count 2
 core:ability:2_racial_stat_bonus	ability	race core:race:half_elf	-	yes	yes	n/a	yes	ok	-	6 option(s), count 1
-core:ability:add_language	never offered	not traced (no grant or offer reaches a class, race, theme or archetype)	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+core:ability:add_language	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
 core:ability:android	option	race core:race:android	-	yes	yes	n/a	yes	ok	-	3 option(s), count 1
 core:ability:android_default_upgrade_slot	option	race core:race:android	-	yes	yes	n/a	yes	ok	-	32 option(s), count 1
 core:ability:another_field_of_biological_science	other	theme core:ability:scholar	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
 core:ability:another_field_of_physical_science	other	theme core:ability:scholar	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
 core:ability:drone	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
-core:ability:drone_mod_greater_resistance	never offered	not traced (no grant or offer reaches a class, race, theme or archetype)	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
-core:ability:drone_mod_resistance	never offered	not traced (no grant or offer reaches a class, race, theme or archetype)	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
-core:ability:drone_mod_skill_subroutines	never offered	not traced (no grant or offer reaches a class, race, theme or archetype)	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
-core:ability:drone_mod_skill_subroutines_ii	never offered	not traced (no grant or offer reaches a class, race, theme or archetype)	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
-core:ability:drone_mod_weapon_proficiency	never offered	not traced (no grant or offer reaches a class, race, theme or archetype)	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+core:ability:drone_mod_greater_resistance	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+core:ability:drone_mod_resistance	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+core:ability:drone_mod_skill_subroutines	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+core:ability:drone_mod_skill_subroutines_ii	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+core:ability:drone_mod_weapon_proficiency	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
 core:ability:envoy	option	class core:class:envoy	1	yes	yes	yes	yes	ok	-	23 option(s), count 1
 core:ability:envoy_class_feature_envoy_improvisation	option	class core:class:envoy	1	yes	yes	yes	yes	ok	-	44 option(s), count 11
 core:ability:envoy_class_feature_expertise_talent	option	class core:class:envoy	3	yes	yes	yes	yes	ok	-	3 option(s), count 5
 core:ability:envoy_class_feature_skill_expertise	option	class core:class:envoy	1	yes	yes	n/a	yes	ok	-	1 option(s), count 5
-core:ability:envoy_class_feature_skill_expertise pool skill_expertise	never offered	class core:class:envoy	1	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
 core:ability:exocortex_memory_module pool skill_focus	pool	class core:class:mechanic	1	yes	yes	yes	yes	ok	-	added and removed on the Abilities tab's Class Features: count and gate refused in the backend
 core:ability:expertise_talent_additional_skill_expertise	option	class core:class:envoy	3	yes	yes	n/a	yes	ok	-	1 option(s), count 1
 core:ability:gnome_default_dimorphic	option	race core:race:gnome	-	yes	yes	n/a	yes	ok	-	2 option(s), count 1
@@ -176,7 +170,7 @@ core:ability:mystic_class_feature_connection	option	class core:class:mystic	1	ye
 core:ability:operative	option	class core:class:operative	1	yes	yes	yes	yes	ok	-	23 option(s), count 1
 core:ability:operative_class_feature_operative_exploit pool operative_exploit	pool	class core:class:operative	2	yes	yes	yes	yes	ok	-	added and removed on the Abilities tab's Class Features: count and gate refused in the backend
 core:ability:operative_class_feature_specialization	option	class core:class:operative	1	yes	yes	n/a	yes	ok	-	8 option(s), count 1
-core:ability:operative_exploit_combat_trick pool feat	never offered	not traced (no grant or offer reaches a class, race, theme or archetype)	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+core:ability:operative_exploit_combat_trick pool feat	never offered	class core:class:operative	2	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
 core:ability:priest_theme_benefit_divine_boon#bonus1	option	theme core:ability:priest	-	yes	yes	yes	yes	ok	-	17 option(s), count 1
 core:ability:scholar_theme_benefit_theme_knowledge	option	theme core:ability:scholar	-	yes	yes	n/a	yes	ok	-	2 option(s), count 1
 core:ability:shirren	option	race core:race:shirren	-	yes	yes	n/a	yes	ok	-	4 option(s), count 1
@@ -193,19 +187,18 @@ core:ability:soldier_class_feature_combat_feat	feat pool	class core:class:soldie
 core:ability:soldier_class_feature_gear_boost	option	class core:class:soldier	3	yes	yes	yes	yes	ok	-	27 option(s), count 5
 core:ability:soldier_class_feature_primary_fighting_style	option	class core:class:soldier	1	yes	yes	yes	yes	ok	-	15 option(s), count 1
 core:ability:soldier_class_feature_secondary_fighting_style	option	class core:class:soldier	9	yes	yes	n/a	yes	ok	-	8 option(s), count 1
-core:ability:technomacer_gain_magic_hack	never offered	not traced (no grant or offer reaches a class, race, theme or archetype)	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+core:ability:technomacer_gain_magic_hack	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
 core:ability:technomancer	option	class core:class:technomancer	1	yes	yes	yes	yes	ok	-	23 option(s), count 1
 core:ability:technomancer_cache_capacitor_slot_1	never offered	class core:class:technomancer	6	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
-core:ability:technomancer_cache_capacitor_slot_2	never offered	not traced (no grant or offer reaches a class, race, theme or archetype)	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
-core:ability:technomancer_cache_capacitor_slot_3	never offered	not traced (no grant or offer reaches a class, race, theme or archetype)	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+core:ability:technomancer_cache_capacitor_slot_2	never offered	class core:class:technomancer	6	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+core:ability:technomancer_cache_capacitor_slot_3	never offered	class core:class:technomancer	6	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
 core:ability:technomancer_class_feature_cache_capacitor	never offered	class core:class:technomancer	6	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
 core:ability:technomancer_class_feature_cache_capacitor#bonus1	never offered	class core:class:technomancer	6	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
 core:ability:technomancer_class_feature_cache_capacitor#bonus2	never offered	class core:class:technomancer	6	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
 core:ability:technomancer_class_feature_magic_hack	option	class core:class:technomancer	2	yes	yes	yes	yes	ok	-	49 option(s), count 7
-core:ability:technomancer_class_feature_magic_hack pool magic_hack	never offered	class core:class:technomancer	2	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
 core:ability:themeless_theme_benefit_general_knowledge	option	theme core:ability:themeless	-	yes	yes	n/a	yes	ok	-	1 option(s), count 1
 core:ability:themeless_theme_benefit_general_knowledge#bonus1	option	theme core:ability:themeless	-	yes	yes	n/a	yes	ok	-	1 option(s), count 1
-core:ability:understand_language	never offered	not traced (no grant or offer reaches a class, race, theme or archetype)	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+core:ability:understand_language	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
 core:ability:vesk	option	race core:race:vesk	-	yes	yes	n/a	yes	ok	-	6 option(s), count 1
 core:ability:ysoki	option	race core:race:ysoki	-	yes	yes	n/a	yes	ok	-	4 option(s), count 1
 core:companion_mod:drone	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
@@ -237,9 +230,9 @@ core:feat:weapon_focus	never offered	out of scope (feat)	-	no	no	n/a	no	not a cl
 core:feat:weapon_specialization	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
 core:pool_option:drone_chassis_selection_combat pool combat_drone_initial_mod	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
 core:pool_option:drone_chassis_selection_combat pool drone_weapon_proficiency	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
-core:pool_option:drone_feat_skill_focus pool skill_focus	never offered	not traced (no grant or offer reaches a class, race, theme or archetype)	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
-core:pool_option:drone_feat_weapon_focus pool weapon_focus	never offered	not traced (no grant or offer reaches a class, race, theme or archetype)	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
-core:pool_option:drone_feat_weapon_specialization pool weapon_specialization	never offered	not traced (no grant or offer reaches a class, race, theme or archetype)	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+core:pool_option:drone_feat_skill_focus pool skill_focus	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+core:pool_option:drone_feat_weapon_focus pool weapon_focus	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+core:pool_option:drone_feat_weapon_specialization pool weapon_specialization	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
 core:pool_option:mechanic_control_net_selection_add_another_ai	option	class core:class:mechanic	17	yes	yes	n/a	yes	ok	-	2 option(s), count 1
 core:pool_option:mechanic_control_net_selection_add_another_ai pool mechanic_ai_level_divestment	pool	class core:class:mechanic	17	yes	yes	yes	yes	ok	-	added and removed on the Abilities tab's Class Features: count and gate refused in the backend
 core:pool_option:opening_volley_choice_choose_combat_feat	feat pool	class core:class:soldier	1	yes	yes	yes	yes	ok	-	feats are chosen in the feats dialog; the offer's count joins the feats count it refuses past
@@ -247,7 +240,7 @@ core:pool_option:scholar_theme_chosen_skill_life_science	option	theme core:abili
 core:pool_option:scholar_theme_chosen_skill_physical_science	option	theme core:ability:scholar	-	yes	yes	n/a	yes	ok	-	9 option(s), count 1
 core:pool_option:solarian_skill_adept_solarian_skill_adept_choice	skill	class core:class:solarian	1	no	no	n/a	no	cannot pick	E6.4	a cross-class skill pick: printed as chosen on the sheet
 core:pool_option:solarian_solar_manifestation_weapon pool solarian_weapon_damage_type	pool	class core:class:solarian	1	yes	yes	yes	yes	ok	-	added and removed on the Abilities tab's Class Features: count and gate refused in the backend
-core:pool_option:themeless_1_ability_score_choose_ability_score	ability	not traced (no grant or offer reaches a class, race, theme or archetype)	-	yes	yes	n/a	yes	ok	-	6 option(s), count 1
+core:pool_option:themeless_1_ability_score_choose_ability_score	ability	theme core:ability:themeless	-	yes	yes	n/a	yes	ok	-	6 option(s), count 1
 core:pool_option:themeless_class_skill_choose_class_skill	skill	theme core:ability:themeless	-	yes	yes	n/a	yes	ok	-	58 option(s), count 1
 core:race:android	language	race core:race:android	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
 core:race:dwarf	language	race core:race:dwarf	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
@@ -263,14 +256,14 @@ core:race:shirren	language	race core:race:shirren	-	yes	yes	n/a	yes	ok	-	33 opti
 core:race:vesk	language	race core:race:vesk	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
 core:race:ysoki	language	race core:race:ysoki	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
 core:template:class_soldier	key ability	class core:class:soldier	-	yes	n/a	n/a	creation fact	creation fact	-	answered by the class's key ability
-core:template:first_level_base_class	never offered	not traced (no grant or offer reaches a class, race, theme or archetype)	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+core:template:first_level_base_class	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
 near_space:ability:battle_leader_victory_cry	option	archetype near_space:ability:envoy_archetype_battle_leader	-	yes	yes	yes	yes	ok	-	7 option(s), count 5
 near_space:ability:bureaucrat_theme_benefit_theme_knowledge	option	theme near_space:ability:bureaucrat	-	yes	yes	n/a	yes	ok	-	4 option(s), count 1
 near_space:ability:bureaucrat_theme_benefit_theme_knowledge#bonus1	option	theme near_space:ability:bureaucrat	-	yes	yes	n/a	yes	ok	-	1 option(s), count 1
 near_space:ability:commando_exceptional_endurance	option	archetype near_space:ability:envoy_archetype_commando	-	yes	yes	yes	yes	ok	-	11 option(s), count 1
 near_space:ability:commando_exposure_training	option	archetype near_space:ability:envoy_archetype_commando	-	yes	yes	yes	yes	ok	-	11 option(s), count 1
-near_space:ability:skittermander_curious	never offered	not traced (no grant or offer reaches a class, race, theme or archetype)	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
-near_space:pool_option:bureaucrat_1_ability_score_choose_bureaucrat_ability_score	ability	not traced (no grant or offer reaches a class, race, theme or archetype)	-	yes	yes	n/a	yes	ok	-	6 option(s), count 1
+near_space:ability:skittermander_curious	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+near_space:pool_option:bureaucrat_1_ability_score_choose_bureaucrat_ability_score	ability	theme near_space:ability:bureaucrat	-	yes	yes	n/a	yes	ok	-	6 option(s), count 1
 near_space:pool_option:bureaucrat_theme_skill_profession	skill	theme near_space:ability:bureaucrat	-	yes	yes	n/a	yes	ok	-	58 option(s), count 1
 pact_worlds:ability:sro_default_size_and_type	option	race pact_worlds:race:sro	-	yes	yes	n/a	yes	ok	-	2 option(s), count 1
 pact_worlds:race:astrazoan	language	race pact_worlds:race:astrazoan	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2

@@ -1192,7 +1192,7 @@ pub(crate) mod tests {
     /// its count enforced -- and one verdict. A gap verdict names the card that owns it.
     mod choice_census {
         use super::*;
-        use codex::rules_core::sheet_rule::{offer_requires, Applies, Granter};
+        use codex::rules_core::sheet_rule::{offer_requires, Applies, Expr, Granter};
 
         /// The card that owns each gap verdict (`skill ranks` is a site kind, matched first). A
         /// card that closes its gaps strikes its line: a gap with no card then fails the census.
@@ -1204,7 +1204,10 @@ pub(crate) mod tests {
             ("count not enforced", "E6.4"),
         ];
         /// Verdicts that are not gaps.
-        const NOT_GAPS: [&str; 4] = ["ok", "creation fact", "granted", "not a class, theme, race or archetype choice"];
+        const NOT_GAPS: [&str; 5] = ["ok", "creation fact", "granted", "not a class, theme, race or archetype choice", "no record grants it"];
+        /// The given-by of a record that no `granted_by`, offer or pool member list reaches: a helper
+        /// record (a GM award, a template), not a class, theme, race or archetype choice.
+        const NO_GRANT: &str = "no record grants it (no grant, offer or pool member list reaches it)";
         /// The census level: every class grant (`at_level` <= 20) is held.
         const LEVEL: u8 = 20;
         /// A guard on the branch walk, far above what the package needs.
@@ -1226,6 +1229,9 @@ pub(crate) mod tests {
             fn verdict(&self) -> &'static str {
                 if self.root.starts_with("out of scope") {
                     return "not a class, theme, race or archetype choice";
+                }
+                if self.root == NO_GRANT {
+                    return "no record grants it";
                 }
                 match (self.pick.as_str(), self.change.as_str(), self.gate.as_str(), self.count.as_str()) {
                     ("no", ..) => "cannot pick",
@@ -1261,9 +1267,52 @@ pub(crate) mod tests {
         fn site_of(rule: &SheetRule) -> Option<String> {
             match (rule.offers.as_ref().filter(|o| o.id == rule.id), &rule.target, &rule.value) {
                 (Some(_), ..) => Some(rule.id.clone()),
+                // A constant of 0 or less takes picks away from a pool (a racial alternate's -1): no choice.
+                (None, Some(BonusTarget::Pool(_)), SheetValue::Number(Expr::Const(n))) if *n <= 0 => None,
                 (None, Some(BonusTarget::Pool(pool)), SheetValue::Number(_)) => Some(format!("{} pool {pool}", base(&rule.id))),
                 _ => None,
             }
+        }
+
+        /// For each record, the rules that can hand it to a character other than its own
+        /// `granted_by`: a pool line holding its pool's one record (`discover`'s auto pick), and an
+        /// offer listing it.
+        fn choosers(package: &SheetRulePackage) -> BTreeMap<String, Vec<String>> {
+            let mut chooser_of: BTreeMap<String, Vec<String>> = BTreeMap::new();
+            for chooser in package.rules.values() {
+                if let Some(BonusTarget::Pool(pool)) = &chooser.target {
+                    if let Some(record) = package.find("ability", pool).or_else(|| package.find("pool_option", pool)) {
+                        chooser_of.entry(record.clone()).or_default().push(chooser.id.clone());
+                    }
+                }
+                let Some(offer) = chooser.offers.as_ref().filter(|o| o.id == chooser.id) else { continue };
+                if !matches!(offer.from, OptionSet::Rules { .. }) {
+                    continue;
+                }
+                for member in package.rules.values().filter(|r| offer_selects(offer, r)) {
+                    chooser_of.entry(member.id.clone()).or_default().push(chooser.id.clone());
+                }
+            }
+            // A pool line whose pool has a member list (`_pool_members.json`, the Abilities tab's
+            // members) reaches every member of that list.
+            let lists: BTreeMap<String, serde_json::Value> =
+                serde_json::from_str(include_str!("../../../../data/starfinder-1e/sheet_rules/_pool_members.json")).expect("the member lists parse");
+            for (pool, list) in &lists {
+                let lines: Vec<&String> = package.rules.values().filter(|r| r.target == Some(BonusTarget::Pool(pool.clone()))).map(|r| &r.id).collect();
+                if lines.is_empty() {
+                    continue;
+                }
+                let named: Vec<&str> = list["rules"].as_array().into_iter().flatten().filter_map(|v| v.as_str()).collect();
+                let tags: Vec<&str> = list["any_tags"].as_array().into_iter().flatten().filter_map(|v| v.as_str()).collect();
+                let member_pool = list["member_pool"].as_str().unwrap_or_default();
+                for member in package.rules.values().filter(|r| {
+                    !r.id.contains('#')
+                        && (named.contains(&r.id.as_str()) || (r.pool == member_pool && r.tags.iter().any(|t| tags.iter().any(|x| x.eq_ignore_ascii_case(t)))))
+                }) {
+                    chooser_of.entry(member.id.clone()).or_default().extend(lines.iter().map(|l| (*l).clone()));
+                }
+            }
+            chooser_of
         }
 
         /// Who gives a site, walking `granted_by`, the offers that list a record and the pool lines
@@ -1272,12 +1321,18 @@ pub(crate) mod tests {
         fn root_of(package: &SheetRulePackage, chooser_of: &BTreeMap<String, Vec<String>>, id: &str) -> (String, String) {
             let mut queue = std::collections::VecDeque::from([(base(id).to_owned(), None::<u8>)]);
             let mut seen = BTreeSet::new();
+            // Whether the walk reached a record of another kind (a feat, an item, a spell, ...), which
+            // a player may take: then the site is not traced, not "no record grants it".
+            let mut reached_other = false;
             while let Some((id, level)) = queue.pop_front() {
+                // A chooser's `#bonusN` line is held through its record.
+                let id = base(&id).to_owned();
                 if !seen.insert(id.clone()) {
                     continue;
                 }
                 let Some(rule) = package.rule(&id) else { continue };
                 let kind = split_rule_id(&id).1;
+                reached_other |= !matches!(kind, "ability" | "pool_option" | "template" | "companion_mod");
                 let tagged = |t: &str| rule.tags.iter().any(|x| x == t);
                 let found = match kind {
                     "class" | "race" => Some(format!("{kind} {id}")),
@@ -1305,6 +1360,10 @@ pub(crate) mod tests {
                 for chooser in chooser_of.get(&id).into_iter().flatten() {
                     queue.push_back((chooser.clone(), level));
                 }
+            }
+            // Every record on the walk is a helper no record grants (a GM award and the awards it offers).
+            if !reached_other {
+                return (NO_GRANT.to_owned(), "-".to_owned());
             }
             // Not traced is not out of scope: the site keeps its gap verdict.
             ("not traced (no grant or offer reaches a class, race, theme or archetype)".to_owned(), "-".to_owned())
@@ -1429,28 +1488,43 @@ pub(crate) mod tests {
             })
         }
 
+        /// A pool line of a negative constant takes a pick away (a racial alternate's -1 on the +2
+        /// stat bonus): it is not a choice site. A record that no grant, offer or pool member list
+        /// reaches (a GM award, a template) is not a gap; a member of a pool a class fills is traced
+        /// to that class.
+        #[test]
+        fn census_a_pool_deduction_is_no_site_and_a_record_nothing_grants_is_no_gap() {
+            let package = package();
+            let rule = |id: &str| package.rule(id).unwrap_or_else(|| panic!("{id} is in the package"));
+            assert_eq!(site_of(rule("core:ability:technomancer_class_feature_magic_hack#bonus1")), None, "a -1 pool line is no site");
+            assert_eq!(
+                site_of(rule("core:ability:operative_exploit_combat_trick")).as_deref(),
+                Some("core:ability:operative_exploit_combat_trick pool feat"),
+                "a +1 pool line stays a site"
+            );
+            let chooser_of = choosers(package);
+            let (root, _) = root_of(package, &chooser_of, "core:ability:1_bonus_feat");
+            assert_eq!(root, NO_GRANT, "a GM award is held by nothing");
+            let mut gap = row("never offered", "no", "no", "n/a", "no", "");
+            gap.root = root;
+            assert_eq!(gap.verdict(), "no record grants it");
+            let (root, _) = root_of(package, &chooser_of, "core:ability:1_level_1_spell_cast");
+            assert_eq!(root, NO_GRANT, "offered only by a GM award that nothing grants");
+            let (root, _) = root_of(package, &chooser_of, "core:ability:technomancer_cache_capacitor_slot_2");
+            assert_eq!(root, "class core:class:technomancer", "offered by the cache capacitor's second line");
+            let (root, _) = root_of(package, &chooser_of, "core:ability:operative_exploit_combat_trick");
+            assert_eq!(root, "class core:class:operative", "an exploit is a member of the operative's exploit pool");
+            let (root, _) = root_of(package, &chooser_of, "core:ability:drone_mod_weapon_proficiency");
+            assert_eq!(root, "race core:race:drone", "a member of the drone chassis's pool");
+        }
+
         /// Census on the real package. Prints one `census` line per site and one `verdict` line per
         /// verdict with its count; fails when a gap names no card.
         #[test]
         #[ignore = "slow"]
         fn starfinder_choice_census_every_class_theme_race_and_archetype_choice_has_a_verdict_and_each_gap_a_card() {
             let package = package();
-            let mut chooser_of: BTreeMap<String, Vec<String>> = BTreeMap::new();
-            for chooser in package.rules.values() {
-                // A pool line holds its pool's one record (`discover`'s auto pick).
-                if let Some(BonusTarget::Pool(pool)) = &chooser.target {
-                    if let Some(record) = package.find("ability", pool).or_else(|| package.find("pool_option", pool)) {
-                        chooser_of.entry(record.clone()).or_default().push(chooser.id.clone());
-                    }
-                }
-                let Some(offer) = chooser.offers.as_ref().filter(|o| o.id == chooser.id) else { continue };
-                if !matches!(offer.from, OptionSet::Rules { .. }) {
-                    continue;
-                }
-                for member in package.rules.values().filter(|r| offer_selects(offer, r)) {
-                    chooser_of.entry(member.id.clone()).or_default().push(chooser.id.clone());
-                }
-            }
+            let chooser_of = choosers(package);
             let (lists, _) = preview(package, &SfCreationRequest::default());
             let start = |race: &str, theme: &str, class: &SfClassOptionDto| SfCreationRequest {
                 race_id: Some(race.to_owned()),
