@@ -2652,9 +2652,7 @@ fn held_set_skipping(package: &SheetRulePackage, seed: &HeldSeed, facts: &Charac
                     continue;
                 }
                 let Some(rule) = package.rule(option) else { continue };
-                let ctx = EvalContext { holder_class: via.holder_class.clone(), spell_level: via.spell_level.unwrap_or(0), item_tags: Vec::new() };
-                let self_ev = Evaluator::new(package, &held, facts, ctx).evaluating(option);
-                if offer_selects(offer, rule) && self_ev.applies(&offer_requires(offer)).includes() && self_ev.applies(&rule.applies).includes() {
+                if offer_option_includes(package, &held, facts, chooser, rule) {
                     additions.push((option.clone(), HeldRule { via: Some(choice_id.clone()), ..via.clone() }));
                 }
             }
@@ -2718,6 +2716,17 @@ pub fn offer_open(package: &SheetRulePackage, held: &HeldSet, facts: &CharacterF
     let ctx = EvalContext { holder_class: via.holder_class, spell_level: via.spell_level.unwrap_or(0), item_tags: Vec::new() };
     let n = Evaluator::new(package, held, facts, ctx).evaluating(&chooser.id).expr(&offer.count);
     n.num > 0
+}
+
+/// Whether the held `chooser`'s offer may take `option`: the option set selects it, and the set's
+/// own condition (`requires`) and the option's own gate (`applies`) include this character,
+/// evaluated as the option (the test the held set's choice step applies before it holds a pick).
+pub fn offer_option_includes(package: &SheetRulePackage, held: &HeldSet, facts: &CharacterFacts, chooser: &SheetRule, option: &SheetRule) -> bool {
+    let Some(offer) = chooser.offers.as_ref() else { return false };
+    let via = held.rules.get(&chooser.id).cloned().unwrap_or_default();
+    let ctx = EvalContext { holder_class: via.holder_class, spell_level: via.spell_level.unwrap_or(0), item_tags: Vec::new() };
+    let self_ev = Evaluator::new(package, held, facts, ctx).evaluating(&option.id);
+    offer_selects(offer, option) && self_ev.applies(&offer_requires(offer)).includes() && self_ev.applies(&option.applies).includes()
 }
 
 /// The condition an offered option must meet besides membership (`OptionSet::Rules.requires`;

@@ -47,7 +47,7 @@ use codex::rules_core::pilot_compute::sf_abilities::{self, SfAbilityBuild, MAX_S
 use codex::rules_core::pilot_compute::sf_chassis::{self, SfChassisRefusal};
 use codex::rules_core::pilot_compute::sf_defense::{self, SfHeld};
 use codex::rules_core::sheet_rule::{
-    evaluate_applies, evaluate_expr, offer_open, offer_selects, split_rule_id, Ability, BonusTarget, EvalContext, OptionSet,
+    evaluate_applies, evaluate_expr, offer_open, offer_option_includes, offer_selects, split_rule_id, Ability, BonusTarget, EvalContext, OptionSet,
     SheetRule, SheetRulePackage, SheetValue,
 };
 #[cfg(test)]
@@ -467,6 +467,14 @@ pub(crate) fn discover(package: &SheetRulePackage, sf: &SfHeld, pool_counts_from
                     later.push(format!("{} (no option in the package)", rule.label));
                     continue;
                 }
+                // Each option's gate (the set's `requires`, the option's own `applies`), as the held
+                // set's choice step tests it before it holds a pick: a gated-out option is not offered.
+                let members: Vec<&SheetRule> =
+                    members.into_iter().filter(|m| offer_option_includes(package, &sf.held, &sf.facts, rule, m)).collect();
+                if members.is_empty() {
+                    later.push(format!("{} (no option open to this character yet)", rule.label));
+                    continue;
+                }
                 let abilities: Option<Vec<(Ability, String)>> =
                     members.iter().map(|r| parse_ability(&r.label).map(|a| (a, r.id.clone()))).collect();
                 if let (Some(abilities), "template") = (abilities, split_rule_id(&rule.id).1) {
@@ -736,9 +744,11 @@ pub fn preview(package: &SheetRulePackage, request: &SfCreationRequest) -> (SfCr
             // Feats, spells known and gear: applied to the 1st-level character and previewed by
             // the same reader the sheet's dialog uses.
             if let Some(choices) = &request.choices {
-                input = crate::sf_choices::apply(&input, choices);
+                input = crate::sf_choices::apply(&input, &crate::sf_choices::SfChoicesDto { class_picks: None, ..choices.clone() });
             }
-            let shown = crate::sf_choices::preview(package, &input);
+            let mut shown = crate::sf_choices::preview(package, &input);
+            // This form asks the class, race and theme picks itself (`slots`); the sheet dialog changes them.
+            (shown.class_slots, shown.chosen.class_picks) = (Vec::new(), None);
             for p in &shown.problems {
                 if !out.problems.iter().any(|q| q.id == p.id && q.message == p.message) {
                     out.problems.push(p.clone());
@@ -1221,7 +1231,7 @@ pub(crate) mod tests {
 
         /// The held set of a 20th-level single-class character with its picks answered, every pool
         /// record held and the key-ability pick answered (creation's `settle`, at the census level).
-        fn settle_at(package: &SheetRulePackage, request: &SfCreationRequest) -> Option<(SfHeld, Discovery)> {
+        fn settle_at(package: &SheetRulePackage, request: &SfCreationRequest) -> Option<(SfHeld, Discovery, CharacterInput)> {
             let key = chosen_key_ability(package, request);
             let mut auto: Vec<String> = Vec::new();
             let mut answered: Vec<SfPickDto> = Vec::new();
@@ -1251,18 +1261,28 @@ pub(crate) mod tests {
                     }
                 }
                 if !changed {
-                    return Some((sf, found));
+                    return Some((sf, found, input));
                 }
-                last = Some((sf, found));
+                last = Some((sf, found, input));
             }
             last
         }
 
         /// The four answers for one held choice rule in one build, from what `discover` made of it.
-        /// Changing a pick after creation or level-up: only the "Feats, spells and gear" dialog
-        /// does (`sf_choices::preview`: a feat, or a slot whose choosing rule is a chosen feat).
-        fn classify(package: &SheetRulePackage, sf: &SfHeld, found: &Discovery, counts: &BTreeMap<String, i64>, rule: &SheetRule) -> Option<Row> {
-            let changeable = |slot_id: &str| if split_rule_id(slot_id).1 == "feat" { "yes" } else { "no" };
+        /// Changing a pick after creation or level-up: the "Feats, spells and gear" dialog does,
+        /// for every slot its preview of this build offers (`dialog`: a chosen feat's pick, or a
+        /// class, race or theme pick).
+        fn classify(
+            package: &SheetRulePackage,
+            sf: &SfHeld,
+            found: &Discovery,
+            counts: &BTreeMap<String, i64>,
+            dialog: &crate::sf_choices::SfChoicesPreviewDto,
+            rule: &SheetRule,
+        ) -> Option<Row> {
+            let changeable = |slot_id: &str| {
+                if dialog.feat_slots.iter().chain(&dialog.class_slots).any(|s| s.slot_id == slot_id) { "yes" } else { "no" }
+            };
             let Some(offer) = rule.offers.as_ref().filter(|o| o.id == rule.id) else {
                 let (Some(BonusTarget::Pool(pool)), SheetValue::Number(value)) = (&rule.target, &rule.value) else { return None };
                 if count_of(package, sf, rule, value) <= 0 {
@@ -1280,12 +1300,18 @@ pub(crate) mod tests {
                 return Some(row("key ability", "yes", "n/a", "n/a", "creation fact", "answered by the class's key ability"));
             }
             if let Some(slot) = found.slots.iter().find(|s| s.slot_id == rule.id) {
-                // `discover` lists every member `offer_selects` names; neither the set's `requires`
-                // nor a member's own `applies` is evaluated.
+                // `discover` offers only the members whose gate (the set's `requires`, the member's own
+                // `applies`) includes this character: a gated set's gate is enforced when every option
+                // the slot offers passes the held set's own option test.
                 let gated = matches!(offer.from, OptionSet::Rules { .. })
                     && (offer_requires(offer) != Applies::Always
                         || package.rules.values().any(|r| offer_selects(offer, r) && r.applies != Applies::Always));
-                let gate = if gated { "no" } else { "n/a" };
+                let enforced = slot.options.iter().all(|o| package.rule(&o.id).is_some_and(|m| offer_option_includes(package, &sf.held, &sf.facts, rule, m)));
+                let gate = match (gated, enforced) {
+                    (false, _) => "n/a",
+                    (true, true) => "yes",
+                    (true, false) => "no",
+                };
                 return Some(row(&slot.kind, "yes", changeable(&slot.slot_id), gate, "yes", format!("{} option(s), count {}", slot.options.len(), slot.count)));
             }
             let n = count_of(package, sf, rule, &offer.count);
@@ -1347,14 +1373,15 @@ pub(crate) mod tests {
             while let Some(request) = queue.pop_front() {
                 builds += 1;
                 assert!(builds <= MAX_BUILDS, "the branch walk passed {MAX_BUILDS} builds");
-                let Some((sf, found)) = settle_at(package, &request) else {
+                let Some((sf, found, input)) = settle_at(package, &request) else {
                     refused += 1;
                     continue;
                 };
                 let counts = pool_counts(package, &sf);
+                let dialog = crate::sf_choices::preview(package, &input);
                 for rule in held_rules(package, &sf) {
                     let Some(site) = site_of(rule) else { continue };
-                    if let Some(r) = classify(package, &sf, &found, &counts, rule) {
+                    if let Some(r) = classify(package, &sf, &found, &counts, &dialog, rule) {
                         sites.entry(site).or_insert(r);
                     }
                 }

@@ -35,8 +35,9 @@ use serde::{Deserialize, Serialize};
 use codex::rules_core::character_input::{ActiveState, AcquisitionMode, CharacterInput, EquipmentSelection, SelectedChoice, SpellSelection};
 use codex::rules_core::pilot_compute::sf_chassis::SfChassisRefusal;
 use codex::rules_core::pilot_compute::sf_defense::{self, SfHeld};
+use codex::rules_core::pilot_compute::sf_abilities::{self, SfAbilityBuild, INCREASE_LEVELS};
 use codex::rules_core::pilot_compute::sf_spells;
-use codex::rules_core::sheet_rule::{evaluate_applies, split_rule_id, EvalContext, SheetRule, SheetRulePackage};
+use codex::rules_core::sheet_rule::{evaluate_applies, split_rule_id, Ability, EvalContext, SheetRule, SheetRulePackage};
 #[cfg(test)]
 use codex::saved_character::local_store::SavedCharacterStore;
 
@@ -90,6 +91,11 @@ pub struct SfChoicesDto {
     pub spells: Vec<SfSpellPickDto>,
     #[serde(default)]
     pub gear: Vec<SfGearDto>,
+    /// Every pick the class, race or theme gave (`(choosing rule, option)`), the sheet dialog's
+    /// whole set: `None` (the creation form and the level-up, which ask their own picks) keeps
+    /// the saved ones.
+    #[serde(default)]
+    pub class_picks: Option<Vec<SfPickDto>>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -155,6 +161,10 @@ pub struct SfChoicesPreviewDto {
     pub feat_options: Vec<SfFeatOptionDto>,
     /// The picks a chosen feat asks for (Weapon Focus: a weapon type).
     pub feat_slots: Vec<SfCreationSlotDto>,
+    /// The picks the class, race and theme ask for, each with its options and count, changed in
+    /// the sheet dialog (empty in the creation and level-up previews, which ask them themselves).
+    #[serde(default)]
+    pub class_slots: Vec<SfCreationSlotDto>,
     pub spell_levels: Vec<SfSpellLevelChoiceDto>,
     pub gear: Vec<SfGearLineDto>,
     /// [`TOTAL_ROWS`], the engine's values with the choices applied.
@@ -178,6 +188,14 @@ fn is_feat_id(id: &str) -> bool {
     !id.contains('#') && kind_of(id) == "feat"
 }
 
+/// A pick a class, race or theme rule asks for: a choice saved under a package rule id
+/// (`<book>:<kind>:<slug>`), not the class's key ability (`(class, STR)`) and not a choice of
+/// another kind the save carries (`market.credits_adjustment`).
+fn is_class_pick(id: &str) -> bool {
+    let (book, kind, slug) = split_rule_id(id);
+    !book.is_empty() && !slug.is_empty() && !kind.is_empty() && kind != "class"
+}
+
 fn label_of(package: &SheetRulePackage, id: &str) -> String {
     package.rule(id).map_or_else(|| id.to_owned(), |r| r.label.clone())
 }
@@ -193,6 +211,14 @@ pub fn choices_of(input: &CharacterInput) -> SfChoicesDto {
             .filter(|c| feats.contains(&c.choice_set_id))
             .map(|c| SfPickDto { slot_id: c.choice_set_id.clone(), option_id: c.selection_id.clone() })
             .collect(),
+        class_picks: Some(
+            chosen
+                .selected_choices
+                .iter()
+                .filter(|c| is_class_pick(&c.choice_set_id) && !feats.contains(&c.choice_set_id))
+                .map(|c| SfPickDto { slot_id: c.choice_set_id.clone(), option_id: c.selection_id.clone() })
+                .collect(),
+        ),
         feats,
         spells: chosen
             .spells_selected
@@ -228,6 +254,12 @@ pub fn apply(input: &CharacterInput, choices: &SfChoicesDto) -> CharacterInput {
     chosen.selected_choices.extend(
         choices.feat_picks.iter().map(|p| SelectedChoice { choice_set_id: p.slot_id.clone(), selection_id: p.option_id.clone() }),
     );
+    if let Some(class_picks) = &choices.class_picks {
+        chosen.selected_choices.retain(|c| !is_class_pick(&c.choice_set_id) || choices.feats.contains(&c.choice_set_id));
+        chosen.selected_choices.extend(
+            class_picks.iter().map(|p| SelectedChoice { choice_set_id: p.slot_id.clone(), selection_id: p.option_id.clone() }),
+        );
+    }
     chosen.spells_selected.retain(|s| s.acquisition_mode != AcquisitionMode::Known);
     chosen.spells_selected.extend(choices.spells.iter().map(|s| SpellSelection {
         spell_id: s.spell_id.clone(),
@@ -303,6 +335,7 @@ pub fn preview(package: &SheetRulePackage, input: &CharacterInput) -> SfChoicesP
         feats: chosen.feats.iter().map(|id| SfOptionDto { id: id.clone(), label: label_of(package, id) }).collect(),
         feat_options: Vec::new(),
         feat_slots: Vec::new(),
+        class_slots: Vec::new(),
         spell_levels: Vec::new(),
         gear: Vec::new(),
         totals: Vec::new(),
@@ -361,8 +394,19 @@ pub fn preview(package: &SheetRulePackage, input: &CharacterInput) -> SfChoicesP
             let counts = sf_creation::pool_counts(package, sf);
             let found = sf_creation::discover(package, sf, &counts);
             out.feat_rules.extend(found.chosen_on_the_sheet.iter().cloned());
-            out.feat_slots = found.slots.into_iter().filter(|s| chosen.feats.contains(&s.slot_id)).collect();
+            let (feat_slots, class_slots) = found.slots.into_iter().partition(|s| chosen.feats.contains(&s.slot_id));
+            out.feat_slots = feat_slots;
+            out.class_slots = class_slots;
             out.problems.extend(pick_problems(&chosen.feat_picks, &out.feat_slots));
+            // The class's key-ability pick (`Class ~ Soldier`) is the form's key ability, kept as saved.
+            let class_picks: Vec<SfPickDto> = chosen
+                .class_picks
+                .iter()
+                .flatten()
+                .filter(|p| !found.key_ability_slots.iter().any(|(id, _)| id == &p.slot_id))
+                .cloned()
+                .collect();
+            out.problems.extend(pick_problems(&class_picks, &out.class_slots));
             spell_levels(package, build, sf, &chosen, &mut out);
         }
         (Some(Err(refusal)), _) => out.problems.push(refusal_problem(refusal)),
@@ -472,11 +516,43 @@ pub struct SfChoicesRequest {
     pub choices: Option<SfChoicesDto>,
 }
 
+/// The scores at creation each held row gives (race, theme, picks; no point buy, before any
+/// increase), from the engine's own score computation.
+fn creation_adjustments(package: &SheetRulePackage, input: &CharacterInput) -> Option<[i64; 6]> {
+    let (build, _) = sf_adapter::build_from_input(package, input).ok()?;
+    let level: i64 = build.chassis.classes.iter().map(|(_, l)| i64::from(*l)).sum();
+    // The adjustments are read before the increases; any four scores answer the levels reached.
+    let increases = INCREASE_LEVELS
+        .iter()
+        .filter(|&&at| i64::from(at) <= level)
+        .map(|&at| (at, vec![Ability::Str, Ability::Dex, Ability::Con, Ability::Int]))
+        .collect();
+    sf_abilities::compute(package, &build, &SfAbilityBuild { point_buy: [0; 6], increases }).ok().map(|s| s.at_creation)
+}
+
+/// `input` with the dialog's `choices` applied ([`apply`]); a changed pick that adjusts an ability
+/// score moves the saved (final) score by the difference of the engine's adjustment rows.
+/// shortcut: an increase taken at 17+ (+1, not +2) is not re-derived when a change crosses 17; read the
+/// increase history from the saved revisions if that case is reported.
+fn with_choices(package: &SheetRulePackage, input: &CharacterInput, choices: &SfChoicesDto) -> CharacterInput {
+    let mut out = apply(input, choices);
+    if let (Some(before), Some(after)) = (creation_adjustments(package, input), creation_adjustments(package, &out)) {
+        let s = &mut out.chosen.ability_scores;
+        for (i, score) in [&mut s.strength, &mut s.dexterity, &mut s.constitution, &mut s.intelligence, &mut s.wisdom, &mut s.charisma]
+            .into_iter()
+            .enumerate()
+        {
+            *score += i16::try_from(after[i] - before[i]).unwrap_or(0);
+        }
+    }
+    out
+}
+
 /// The dialog's next state for the saved character at `root`.
 pub fn preview_at_root(package: &SheetRulePackage, root: &Path, request: &SfChoicesRequest) -> Result<SfChoicesPreviewDto, String> {
     let envelope = sf_adapter::load_starfinder(root)?;
     let input = match &request.choices {
-        Some(choices) => apply(&envelope.character_input, choices),
+        Some(choices) => with_choices(package, &envelope.character_input, choices),
         None => envelope.character_input,
     };
     Ok(preview(package, &input))
@@ -487,7 +563,7 @@ pub fn preview_at_root(package: &SheetRulePackage, root: &Path, request: &SfChoi
 pub fn save_at_root(package: &SheetRulePackage, root: &Path, request: &SfChoicesRequest) -> Result<SfCreateResponse, String> {
     let mut envelope = sf_adapter::load_starfinder(root)?;
     let choices = request.choices.clone().unwrap_or_else(|| choices_of(&envelope.character_input));
-    let input = apply(&envelope.character_input, &choices);
+    let input = with_choices(package, &envelope.character_input, &choices);
     let shown = preview(package, &input);
     if blocked(&shown) {
         return Ok(SfCreateResponse::Blocked { diagnostics: shown.problems.into_iter().filter(|p| p.claim_blocking).collect() });
@@ -563,6 +639,8 @@ mod tests {
     /// a choice.
     fn seed_choices(seed: &CharacterInput) -> SfChoicesDto {
         let mut choices = choices_of(seed);
+        // The creation picks are the created character's own; the dialog keeps them.
+        choices.class_picks = None;
         choices.spells = seed
             .chosen
             .spells_selected
@@ -697,6 +775,124 @@ mod tests {
         std::fs::remove_dir_all(&characters).ok();
     }
 
+    /// A pick the class, race or theme gave (made at creation or a level-up) is changed through
+    /// this dialog: the dialog offers every slot the held set asks for with its options, and the
+    /// save refuses more picks than the slot's count, an option the slot does not offer and a
+    /// slot the character does not have; a change saves and reloads.
+    #[test]
+    fn a_class_race_or_theme_pick_is_changed_through_the_dialog_with_its_count_and_options_enforced() {
+        let characters = tempdir("sf-choices-class-picks");
+        let root = characters.join("soldier");
+        create_seed("SF-Soldier-3", &root);
+        let shown = preview(package(), &saved(&root));
+        let slot = shown.class_slots.iter().find(|s| s.kind == "option" && s.options.len() > 1 && !s.required).expect("an option slot");
+        let picks = shown.chosen.class_picks.clone().expect("the saved picks");
+        let current = picks.iter().find(|p| p.slot_id == slot.slot_id).map(|p| p.option_id.clone());
+        let other = slot.options.iter().find(|o| Some(&o.id) != current.as_ref()).expect("another option").id.clone();
+        let save = |class_picks: Vec<SfPickDto>| {
+            let choices = SfChoicesDto { class_picks: Some(class_picks), ..choices_of(&saved(&root)) };
+            save_at_root(package(), &root, &SfChoicesRequest { character_id: "x".into(), saved_at: "t".into(), choices: Some(choices) }).expect("runs")
+        };
+        let without = |slot_id: &str| picks.iter().filter(|p| p.slot_id != slot_id).cloned().collect::<Vec<_>>();
+        let pick = |option: &str| SfPickDto { slot_id: slot.slot_id.clone(), option_id: option.to_owned() };
+
+        let mut over = without(&slot.slot_id);
+        over.extend(slot.options.iter().take(slot.count + 1).map(|o| pick(&o.id)));
+        assert!(matches!(save(over), SfCreateResponse::Blocked { .. }), "one pick over the count is refused");
+        let mut off = without(&slot.slot_id);
+        off.push(pick("core:feat:quick_draw"));
+        assert!(matches!(save(off), SfCreateResponse::Blocked { .. }), "an option the slot does not offer is refused");
+        let mut stray = picks.clone();
+        stray.push(SfPickDto { slot_id: "core:ability:no_such_choice".into(), option_id: other.clone() });
+        assert!(matches!(save(stray), SfCreateResponse::Blocked { .. }), "a slot the character does not have is refused");
+        assert_eq!(choices_of(&saved(&root)).class_picks, Some(picks.clone()), "a refused save saves nothing");
+
+        let mut changed = without(&slot.slot_id);
+        changed.push(pick(&other));
+        let done = save(changed);
+        assert!(matches!(done, SfCreateResponse::Saved { .. }), "{done:?}");
+        let after = saved(&root);
+        let held: Vec<&str> =
+            after.chosen.selected_choices.iter().filter(|c| c.choice_set_id == slot.slot_id).map(|c| c.selection_id.as_str()).collect();
+        assert_eq!(held, [other.as_str()], "the new pick replaces the old");
+        assert!(after.chosen.selected_choices.iter().any(|c| kind_of(&c.choice_set_id) == "class"), "the key ability is kept");
+        std::fs::remove_dir_all(&characters).ok();
+    }
+
+    /// An option whose gate (its set's `requires` or its own `applies`) excludes the character is
+    /// not offered, and the save refuses it: the held set would not hold it.
+    #[test]
+    fn an_option_whose_gate_excludes_the_character_is_not_offered_and_its_pick_is_refused() {
+        use codex::rules_core::sheet_rule::{offer_option_includes, offer_selects};
+        let characters = tempdir("sf-choices-gate");
+        let mut found = None;
+        'seeds: for (seed, _, _) in crate::sf_creation::tests::seed_requests() {
+            let root = characters.join(seed.to_ascii_lowercase());
+            create_seed(seed, &root);
+            let shown = preview(package(), &saved(&root));
+            let (_, sf) = held_of(package(), &saved(&root)).expect("holds");
+            for slot in shown.class_slots.iter().filter(|s| s.kind == "option") {
+                let chooser = package().rule(&slot.slot_id).expect("the choosing rule");
+                let offer = chooser.offers.as_ref().expect("its offer");
+                let gated = package().rules.values().find(|r| offer_selects(offer, r) && !slot.options.iter().any(|o| o.id == r.id));
+                if let Some(gated) = gated {
+                    assert!(!offer_option_includes(package(), &sf.held, &sf.facts, chooser, gated), "{}: left out by its gate", gated.id);
+                    found = Some((root, slot.clone(), gated.id.clone(), shown.chosen.class_picks.clone().expect("picks")));
+                    break 'seeds;
+                }
+            }
+        }
+        let (root, slot, gated, picks) = found.expect("a seed slot with an option its gate leaves out");
+        let mut with: Vec<SfPickDto> = picks.into_iter().filter(|p| p.slot_id != slot.slot_id).collect();
+        with.push(SfPickDto { slot_id: slot.slot_id.clone(), option_id: gated.clone() });
+        let choices = SfChoicesDto { class_picks: Some(with), ..choices_of(&saved(&root)) };
+        match save_at_root(package(), &root, &SfChoicesRequest { character_id: "x".into(), saved_at: "t".into(), choices: Some(choices) }).unwrap() {
+            SfCreateResponse::Blocked { diagnostics } => {
+                assert!(diagnostics.iter().any(|d| d.id == crate::sf_creation::REFUSED_CHOICE_NOT_OFFERED && d.message.contains(&gated)), "{diagnostics:?}")
+            }
+            other => panic!("{gated} on {}: {other:?}", slot.slot_id),
+        }
+        std::fs::remove_dir_all(&characters).ok();
+    }
+
+    /// A changed pick that adjusts an ability score moves the saved score by the engine's
+    /// adjustment rows: the old option's row comes off and the new one's goes on.
+    #[test]
+    fn changing_an_ability_adjusting_pick_moves_the_saved_scores_by_the_engines_rows() {
+        let characters = tempdir("sf-choices-ability-pick");
+        let mut found = None;
+        for (seed, _, _) in crate::sf_creation::tests::seed_requests() {
+            let root = characters.join(seed.to_ascii_lowercase());
+            create_seed(seed, &root);
+            let shown = preview(package(), &saved(&root));
+            if let Some(slot) = shown.class_slots.iter().find(|s| s.kind == "ability" && s.count == 1).cloned() {
+                found = Some((root, slot, shown.chosen.class_picks.clone().expect("picks")));
+                break;
+            }
+        }
+        let (root, slot, picks) = found.expect("a seed with an ability-score pick");
+        let current = picks.iter().find(|p| p.slot_id == slot.slot_id).expect("answered at creation").option_id.clone();
+        let other = slot.options.iter().find(|o| o.id != current).expect("another ability").id.clone();
+        let before = saved(&root).chosen.ability_scores.clone();
+        let mut changed: Vec<SfPickDto> = picks.iter().filter(|p| p.slot_id != slot.slot_id).cloned().collect();
+        changed.push(SfPickDto { slot_id: slot.slot_id.clone(), option_id: other.clone() });
+        let choices = SfChoicesDto { class_picks: Some(changed), ..choices_of(&saved(&root)) };
+        let done = save_at_root(package(), &root, &SfChoicesRequest { character_id: "x".into(), saved_at: "t".into(), choices: Some(choices) }).unwrap();
+        assert!(matches!(done, SfCreateResponse::Saved { .. }), "{done:?}");
+        let after = saved(&root).chosen.ability_scores.clone();
+        let score = |s: &codex::rules_core::character_input::AbilityScores, code: &str| match code {
+            "STR" => s.strength,
+            "DEX" => s.dexterity,
+            "CON" => s.constitution,
+            "INT" => s.intelligence,
+            "WIS" => s.wisdom,
+            _ => s.charisma,
+        };
+        assert!(score(&after, &current) < score(&before, &current), "{current}: {before:?} -> {after:?}");
+        assert!(score(&after, &other) > score(&before, &other), "{other}: {before:?} -> {after:?}");
+        std::fs::remove_dir_all(&characters).ok();
+    }
+
     /// Spells known: each castable level of each casting class with the engine's total and terms
     /// and the class's list at that level; more than the total, or a spell off the list, is
     /// refused; fewer is listed, not blocking.
@@ -805,6 +1001,7 @@ mod tests {
                 .map(|s| SfSpellPickDto { class_id: "core:class:technomancer".into(), spell_id: format!("core:spell:{s}") })
                 .collect(),
             gear: vec![SfGearDto { item_id: "core:equipment:laser_pistol_azimuth".into(), equipped: false, modifiers: Vec::new() }],
+            class_picks: None,
         });
         let (shown, _) = crate::sf_creation::preview(package(), &request);
         let choices = shown.choices.expect("choices previewed at creation");
@@ -813,7 +1010,7 @@ mod tests {
         let root = characters.join("tech");
         let done = crate::sf_creation::create_at_root(package(), &root, &request, "test".into()).unwrap();
         assert!(matches!(done, SfCreateResponse::Saved { .. }), "{done:?}");
-        assert_eq!(choices_of(&saved(&root)), request.choices.clone().unwrap());
+        assert_eq!(SfChoicesDto { class_picks: None, ..choices_of(&saved(&root)) }, request.choices.clone().unwrap());
 
         let soldier = characters.join("soldier");
         create_seed("SF-Soldier-3", &soldier);

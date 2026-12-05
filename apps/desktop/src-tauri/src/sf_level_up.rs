@@ -540,10 +540,12 @@ pub fn preview(package: &SheetRulePackage, current: &CharacterInput, request: &S
 
     // The feats, spells known and gear at the new level: the level's owed picks are made here.
     let leveled = match &request.choices {
-        Some(choices) => crate::sf_choices::apply(&leveled, choices),
+        Some(choices) => crate::sf_choices::apply(&leveled, &crate::sf_choices::SfChoicesDto { class_picks: None, ..choices.clone() }),
         None => leveled,
     };
-    let shown = crate::sf_choices::preview(package, &leveled);
+    let mut shown = crate::sf_choices::preview(package, &leveled);
+    // The level-up asks the new level's picks itself (`slots`); the sheet dialog changes them.
+    (shown.class_slots, shown.chosen.class_picks) = (Vec::new(), None);
     for p in &shown.problems {
         if !out.problems.iter().any(|q| q.id == p.id && q.message == p.message) {
             out.problems.push(p.clone());
