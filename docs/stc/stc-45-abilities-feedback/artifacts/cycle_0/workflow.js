@@ -459,6 +459,10 @@ const SECTIONS = {
   "sha": "d3ca98c2ad74",
   "text": "### E8.10 — psionic powers on the spell surfaces (opus; cargo 1; sheet) — discovered by E8.1 as E8.9; ruled in by the operator\nThe operator, 2026-12-03, on the lead's default D-21 (which had deferred this): *\"Do not defer politics.\"* The lead\nreads \"politics\" as \"psionics\" (`decisions.md §12` D-21). So powers belong on the spell surfaces, in this package.\n14 classes are psionic (`FACT:SpellType|Psionic`); at E8.1, 8 emit power-point or powers-known rows at a sampled\nlevel and 6 emit none; no spell surface reads either. Do, for all 14: (a) the engine emits, as explanation rows,\nthe power points per day, the powers known (count, and the highest power level) at every level the class\nmanifests; (b) the Spells tab shows a psionic class the way `decisions.md §11a` shows a caster who knows spells:\none section per power level, \"known N of M\", the cap policed in the backend with the Custom tab add; the heading\nsays Powers, and the per-day line is the power point total, not slots; (c) the add window offers the class's\npowers with the level filter (and discipline where the records hold it); (d) the printed spell page prints the\npower point total with a blank track to tick off, the number known per level and each power. Print the rule; no\nscreen spends power points. Every number is an engine row. The census (`scripts/spell_surface_census.py`) names\nthis card for the psionic rows (it named E8.9; the id changed so that no earlier dispatch note reaches the card).\nIf the card is too wide for one turn: finish whole classes, return `partial` with each class left by name.\n**Acceptance:** the re-run census has 0 class rows naming E8.9 or E8.10; a test per psionic class reads its\npower points and powers known at its first manifesting level; one over the known count is refused in the backend;\na UI smoke row opens the Spells tab of a psion and reads a power level heading; a print test reads the power\npoint line."
  },
+ "E8.11": {
+  "sha": "8e89befb0cad",
+  "text": "### E8.11 — an archetype's granted casting class prints its spell rows (opus; cargo 1) — found by E2.13\nE2.13 holds an Investigator with the Psychic Detective archetype to the Psychic Detective known count\n(`class_casting_tables::granted_casting_levels`). Two things it left (`artifacts/epic_2/E2.13_cycle_receipt.md`):\n`explain_tabled_caster_spell_rows` reads only the character's own class levels, so the sheet prints no per-day or\nspells-known row for the granted class; and the template's `BONUS:SPELLCAST` -10 on the Investigator's own extracts is\nnot applied (nothing reads `SpellCell`), so the extracts are still served. Count the rules in the package that give\nlevels in a caster class this way, with the command, and cover each.\n**Acceptance:** a test reads the Psychic Detective per-day and spells-known rows of an Investigator with the archetype\nat levels 1 and 4, as engine explanation rows; the same character has no extract-per-day row, or a `ruled` note with\nthe oracle line says why it keeps them; the Spells tab model and the printed spell page show the rows."
+ },
  "E8.MC": {
   "sha": "85a453a367f9",
   "text": "### E8.MC — merge check for Epic 8 (fable; cargo all)\n**Acceptance:** G-E8; DoD rows 17 and 18."
@@ -1055,6 +1059,11 @@ const REDS = A.reds || {
   "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_3/E3.16_cycle_receipt.md",
   "exit": 2,
   "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_3/E3.16_cycle_receipt.md: No such file or directory"
+ },
+ "E8.11": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_8/E8.11_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_8/E8.11_cycle_receipt.md: No such file or directory"
  }
 }
 const NOTES = A.notes || {}

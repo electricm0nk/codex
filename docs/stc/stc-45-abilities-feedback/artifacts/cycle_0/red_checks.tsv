@@ -111,3 +111,4 @@ E2.13	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/a
 E3.14	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_3/E3.14_cycle_receipt.md
 E3.15	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_3/E3.15_cycle_receipt.md
 E3.16	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_3/E3.16_cycle_receipt.md
+E8.11	grep -q '^- \*\*Status:\*\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_8/E8.11_cycle_receipt.md

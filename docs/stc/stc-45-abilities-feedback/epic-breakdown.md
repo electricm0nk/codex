@@ -978,6 +978,17 @@ power points and powers known at its first manifesting level; one over the known
 a UI smoke row opens the Spells tab of a psion and reads a power level heading; a print test reads the power
 point line.
 
+### E8.11 — an archetype's granted casting class prints its spell rows (opus; cargo 1) — found by E2.13
+E2.13 holds an Investigator with the Psychic Detective archetype to the Psychic Detective known count
+(`class_casting_tables::granted_casting_levels`). Two things it left (`artifacts/epic_2/E2.13_cycle_receipt.md`):
+`explain_tabled_caster_spell_rows` reads only the character's own class levels, so the sheet prints no per-day or
+spells-known row for the granted class; and the template's `BONUS:SPELLCAST` -10 on the Investigator's own extracts is
+not applied (nothing reads `SpellCell`), so the extracts are still served. Count the rules in the package that give
+levels in a caster class this way, with the command, and cover each.
+**Acceptance:** a test reads the Psychic Detective per-day and spells-known rows of an Investigator with the archetype
+at levels 1 and 4, as engine explanation rows; the same character has no extract-per-day row, or a `ruled` note with
+the oracle line says why it keeps them; the Spells tab model and the printed spell page show the rows.
+
 ### E8.MC — merge check for Epic 8 (fable; cargo all)
 **Acceptance:** G-E8; DoD rows 17 and 18.
 

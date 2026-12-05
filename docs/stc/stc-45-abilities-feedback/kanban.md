@@ -130,12 +130,13 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E8.2 | The add-spell window filters | opus | complete | E8.1 | spells | 1 | — | B | `artifacts/epic_8/E8.2_cycle_receipt.md` / `3e3cae5790` (level + school `7b63811fa5`; domain `3e3cae5790`) |
 | E8.3 | The Spells tab: a section per level, component codes | opus | complete | E8.2, E2.1, E3.6 | spells | 1 | sheet | B | `artifacts/epic_8/E8.3_cycle_receipt.md` / `810ccc57f6` (a section per spell level with known N of M; codes from the converted rule's Components line: 2481 served rows, 36 without, each with no COMPS on its PCGen line; census E8.3 rows 3 -> 0; a COMPS-only data write reverted: it would replace the PCGen row in 480 converted rules) |
 | E8.4 | Spellbook casters: two buttons, per-day numbers, a spell not yet castable | opus | complete | E8.3, E2.6 | spells | 1 | sheet | B | `artifacts/epic_8/E8.4_cycle_receipt.md` / `fff63d4d51` (Add to spellbook (castable levels, N of M left) and Copy from a spellbook; per-day and book-room lines per level; each spellbook spell's way in from the level history; a spell not castable yet marked; wizard + magus tests; census E8.4 rows 6 -> 0; desktop 1558 passed, 0 failed) |
-| E8.5 | Item spells | opus | todo | E8.4 | spells | 1 | — | B | |
+| E8.5 | Item spells | opus | todo | E8.4 | spells | 1 | sheet | B | |
 | E8.6 | The printed spell page | opus | todo | E8.5 | spells | 1 | — | B | |
 | E8.7 | Casting rows the surfaces miss for five held casters | opus | complete | E8.1 | spells | 1 | — | B | `artifacts/epic_8/E8.7_cycle_receipt.md` / `02894fc3ac` |
 | E8.8 | Casting rows for the 17 casters the engine emits none for | opus | complete | E8.1 | spells | 1 | — | B | `artifacts/epic_8/E8.8_cycle_receipt.md` / `0aa4a3672f` |
 | E8.10 | Psionic powers on the spell surfaces (was E8.9) | opus | todo | E8.8, E8.6 | spells | 1 | sheet | B | |
-| E8.MC | Merge check for Epic 8 | fable | todo | E8.6, E8.7, E8.8, E8.10 | spells | all | — | B | |
+| E8.11 | An archetype's granted casting class prints its spell rows | opus | todo | E8.6 | spells | 1 | — | B | |
+| E8.MC | Merge check for Epic 8 | fable | todo | E8.6, E8.7, E8.8, E8.10, E8.11 | spells | all | — | B | |
 | E7.1 | Final acceptance, retrospective, sweep | fable | todo | E4.MC, E5.MC, E6.MC, E8.MC, C3 | main | all | gate | D | |
 | E7.2 | Release notes and the pointer | opus | todo | E7.1 | main | no | — | D | |
 | E7.3 | Architecture docs | opus | todo | E7.2 | main | no | — | D | |
