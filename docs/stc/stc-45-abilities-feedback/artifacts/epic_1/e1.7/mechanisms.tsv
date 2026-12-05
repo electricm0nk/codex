@@ -63,9 +63,8 @@ pcgen-omits-a-worn-item-skill-bonus	E4.13n	oracle-departs: PCGen's Starfinder to
 pcgen-lists-a-both-hands-item-twice	E4.13n	oracle-departs: PCGen lists an item held in Both Hands once per hand (quantity 2); the .pcg holds 1 piece, as Codex does	ruling
 trait-number-held-by-no-record	E4.13n	a campaign trait's +2 initiative is PCGen's data and no Codex record holds it (SD-42 decisions.md §22: PCGen's numbers never enter live code); the import keeps the trait as a custom feat	ruling
 weapon-damage-ability	E3.4	a weapon's damage ability term differs: an off-hand weapon's half Strength, a thrown or splash weapon's Strength, a shuriken's	sheet
-weapon-range-no-engine-row	E3.6	a matched weapon's range increment is no engine row	sheet
-thrown-weapon-line	E3.6	PCGen prints a second line for a weapon thrown (its own attack, damage and range); Codex has one row per weapon	sheet
-firearm-attack	E3.6	the gunslinger's pistol attack is 4 in PCGen and 9 in Codex (firearm attack terms)	sheet
+thrown-weapon-line	E3.14	PCGen prints a second line for a weapon thrown (its own attack, damage and range; its melee line reads range 0); Codex has one row per weapon. The thrown line's damage total is the hub's (character_hub.rs), so the card holds `hub`	sheet
+firearm-attack	E3.15	the gunslinger's +1 pistol attack is 4 in PCGen and 9 in Codex: no firearm term (E3.6). Codex 9 = base +5, Dexterity +4, size +1, the +1, -2 not sized for its wielder (combat.weapon_attack_bonus.pistol); PCGen holds a second pistol in the Secondary Hand and its 4 (and the off hand's 0) fit base + Dexterity + enhancement less the two-weapon penalty (-6 / -10)	sheet
 second-copy-of-a-weapon	E3.9	PCGen prints a line per copy of a weapon (two pistols, a second dagger, a second stake); Codex's rows name one	sheet
 iterative-attack-no-engine-row	E3.9	a weapon with an attack row has no iterative row for the attack PCGen prints (1 row)	sheet
 shield-as-a-weapon-line	E3.13	PCGen prints a shield or buckler among the weapons (the shield bash); Codex has no weapon row for it	sheet

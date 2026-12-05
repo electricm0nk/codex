@@ -71,12 +71,14 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E3.3 | Iterative attacks | opus | complete | E3.2 | gear | 1 | — | B | `artifacts/epic_3/E3.3_cycle_receipt.md` / `1187538a91` (discovered E3.9: the desktop `+N` on each iterative row) |
 | E3.4 | The damage ability can change | opus | complete | E3.3 | gear | 1 | — | B | `artifacts/epic_3/E3.4_cycle_receipt.md` / `9bcdcec998` (attempt 2: census 68 rules: 14 applied, 15 not a weapon roll, 39 not applied — 10 attack (E3.11), 3 bows + 24 no weapon row need `hub`, 2 mythic need an input; ruling asked in progress.md Open blockers) |
 | E3.5 | The critical range | opus | complete | E3.4 | gear | 1 | — | B | `artifacts/epic_3/E3.5_cycle_receipt.md` / `f69afa4291` (Improved Critical, its Swashbuckler Weapon Training benefit and keen double every weapon's threat range once; 25 differences closed, count 10818 → 10794) |
-| E3.6 | Range bands and firearm lines | opus | todo | E3.5 | gear | 1 | — | B | |
+| E3.6 | Range bands and firearm lines | opus | complete | E3.5 | gear | 1 | — | B | `artifacts/epic_3/E3.6_cycle_receipt.md` / `52de0027fb` (range increment, band, misfire and capacity rows; 48 of 69 `Firearm` records carry misfire and capacity, 21 named with their PCGen line; 46 range differences closed, count 10794 → 10751; discovered E3.14, E3.15) |
 | E3.9 | A weapon's +N and copy rows reach each iterative attack | opus | todo | E3.6 | gear | 1 | hub | B | |
 | E3.10 | The two slow tests that count a weapon's engine rows follow the iterative attack rows | opus | complete | E3.3 | gear | 1 | hub | B | `artifacts/epic_3/E3.10_cycle_receipt.md` / `85a0fe2281` (`0c74b5189d` before the push rebase; the print test was already green: `f69afa4291`) |
 | E3.11 | The attack ability can change | opus | complete | E3.4 | gear | 1 | — | B | `artifacts/epic_3/E3.11_cycle_receipt.md` / `2a59185a3b` (census `open: the attack ability` 11 → 0: 10 rules + Dervish Dance's attack half in `ATTACK_ABILITY_RULES`, and Swashbuckler Weapon Training's attack half; the swashbuckler 10 / fighter 1 Slashing Grace masterwork longsword reads +20) |
 | E3.12 | Class features, mythic feats and bows change the damage ability | opus | todo | E3.11 | gear | 1 | hub | B | |
 | E3.13 | Attacks with no weapon row get one | opus | todo | E3.12 | gear | 1 | hub | B | |
+| E3.14 | A thrown weapon's second line | opus | todo | E3.13 | gear | 1 | hub | B | |
+| E3.15 | Two weapons in hand: the attack of each | opus | todo | E3.14 | gear | 1 | hub | B | |
 | E3.7 | The Weapons tab shows them | opus | todo | E3.9 | gear | 1 | sheet | B | |
 | E3.8 | The printed sheet shows them | opus | todo | E3.7 | gear | 1 | — | B | |
 | E3.MC | Merge check for Epic 3 | fable | todo | E3.8, E3.10, E3.13 | gear | all | — | B | |

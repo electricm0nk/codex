@@ -13,7 +13,7 @@ status: planning — 85 cards at authoring
 
 ## §0 Parallel / serial map (read this first)
 
-85 cards at authoring, 110 on the board with E2.12 (found by E2.6), 109 before that with C5 (found by E5.MC) (E6.6 – E6.9 deferred by the operator on 2026-12-04, `decisions.md §4`), 112 before that with E2.11 (found by E2.4) and the added E8.7, E8.8, E8.10 (first numbered E8.9; found by E8.1), E3.9 (found by E3.3), C2 (the lead, `decisions.md §11d`), C3 (the lead, `decisions.md §11e`), C4 and E3.10 (found by E0.MC), E5.7 (found by E5.6), E3.11, E3.12, E3.13 (found by E3.4), and E4.13a – E4.13n (14 cards, found by E1.7: one per group of mechanisms of the difference table) (`awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'`). `kanban.md` carries the same values
+85 cards at authoring, 112 on the board with E3.14 and E3.15 (found by E3.6), 110 before that with E2.12 (found by E2.6), 109 before that with C5 (found by E5.MC) (E6.6 – E6.9 deferred by the operator on 2026-12-04, `decisions.md §4`), 112 before that with E2.11 (found by E2.4) and the added E8.7, E8.8, E8.10 (first numbered E8.9; found by E8.1), E3.9 (found by E3.3), C2 (the lead, `decisions.md §11d`), C3 (the lead, `decisions.md §11e`), C4 and E3.10 (found by E0.MC), E5.7 (found by E5.6), E3.11, E3.12, E3.13 (found by E3.4), and E4.13a – E4.13n (14 cards, found by E1.7: one per group of mechanisms of the difference table) (`awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'`). `kanban.md` carries the same values
 per row and is what the script reads.
 
 | Epic | Cards | Parallel? | Tier | Notes |
@@ -22,7 +22,7 @@ per row and is what the script reads.
 | **E0 — instruments and censuses first** | E0.1 – E0.10, E0.P, E0.MC | yes-after-C0: lane `main` (E0.1 → E0.2 → E0.3 → E0.4), lane `import` (E0.5 → E0.8 → E0.9), lane `engine` (E0.6 → E0.7 → E0.10); then E0.P, E0.MC | sonnet for E0.1, E0.2, E0.4; opus for the rest | The censuses run no build except E0.7 and E0.10 (1 cargo slot each). E0.4 holds all three slots and the `gate` token |
 | **E1 — the import test set and the comparison** | E1.1 – E1.7, E1.MC | lane `tests`, serial; starts after C0, beside E0 | opus | E1.4 and E1.5 run PCGen (Java, not cargo; about 45 s per file). E1.7 writes the population E4.13 clears. **Run A ends at E1.MC** |
 | **E2 — counts, adds and picks** | E2.1 – E2.10 (and the added E2.11, E2.12), E2.MC | lane `engine`, serial; yes-after-E1.MC, beside E3 and E5 | opus | Three chains in one lane because all touch `ability_budget.rs` and `abilities.rs`: sites (E2.1 → E2.4), adds (E2.5 → E2.8), repeats (E2.9 → E2.10). Cards that touch a hot file hold its token |
-| **E3 — gear and weapons** | E3.1 – E3.9, E3.MC | lane `gear`, serial; yes-after-E1.MC | opus | E3.3 – E3.6 are engine cards under `src/rules_core/`; E3.7 and E3.8 show the numbers. E3.1, E3.2, E3.9 hold `hub`. E3.9 was found by E3.3 (discovered) and runs after E3.6, before E3.7. E3.11 – E3.13 were found by E3.4 (the damage-ability census rows no rule applies yet) |
+| **E3 — gear and weapons** | E3.1 – E3.9, E3.MC | lane `gear`, serial; yes-after-E1.MC | opus | E3.3 – E3.6 are engine cards under `src/rules_core/`; E3.7 and E3.8 show the numbers. E3.1, E3.2, E3.9 hold `hub`. E3.9 was found by E3.3 (discovered) and runs after E3.6, before E3.7. E3.11 – E3.13 were found by E3.4 (the damage-ability census rows no rule applies yet); E3.14 and E3.15 by E3.6 (the thrown line and two weapons in hand, both `hub`) |
 | **E5 — one editor** | E5.1 – E5.6 (and the added E5.7), E5.MC | lane `editor`, serial; yes-after-E1.MC | opus | Frontend only until E5.6 (print). E5.4 holds `sheet` |
 | **E8 — spells** | E8.1 – E8.9, E8.MC | lane `spells`, serial; yes-after-E1.MC; E8.4 also waits for E2.6 | opus | E8.3 holds `sheet`. E8.6 writes `print/blocks/spells.rs`; no other card does. E8.7 – E8.9 were found by E8.1 (discovered); E8.7 and E8.8 write engine code under `src/rules_core/pilot_compute/`, beside lane `engine` |
 | **E4 — the import** | E4.1 – E4.13, E4.MC | lane `import`, serial; yes-after-E2.MC and E3.MC | opus | **E4.13 is a population card:** E1.7's table has 77 mechanisms; 63 of them had no card and are the 14 cards E4.13a – E4.13n (`artifacts/epic_1/e1.7/mechanisms.tsv` names the card of each), serial after E4.12, before E4.13. **Run C** |
@@ -495,7 +495,8 @@ E3.3's rows `combat.weapon_iterative_attack.<weapon>.<n>` hold the engine's atta
 adds a weapon's `+N` or masterwork bonus and a mis-sized copy's penalty to `combat.weapon_attack_bonus.<weapon>` only,
 and files a copy's own `combat.weapon_attack_bonus.<copy_row>` (`push_weapon_attack_enhancement`, `character_hub.rs`).
 Add the same terms to each iterative row of the weapon, and file a copy's iterative rows beside its copy row, so
-attack 1 always equals the attack row the tab and the print read. E3.7 and E3.8 read these rows.
+attack 1 always equals the attack row the tab and the print read. The same holds for E3.6's range band rows
+(`combat.weapon_range_band.<weapon>.<band>`, built from the iterative rows): each band's attacks take the terms too. E3.7 and E3.8 read these rows.
 **Acceptance:** a desktop test: a `+1` weapon at base attack +11 reads three iterative rows, the first equal to its
 attack row, each 5 apart; a second copy with another `+N` reads its own three.
 
@@ -534,6 +535,28 @@ splash weapons (Bomb, Blackstar Bomb, Throw Anything), Mind Blade Finesse and Fo
 Give each attack a weapon row (its attack and damage engine rows) where a player character can hold it, with the
 census rule applied; name, by mechanism and count, any the input cannot reach.
 **Acceptance:** the census reads 0 `no weapon row` rows, or each remaining one names its mechanism and count.
+
+### E3.14 — a thrown weapon's second line (opus; cargo 1; hub) — found by E3.6
+The difference table's `thrown-weapon-line` rows (`artifacts/epic_1/e1.7/mechanisms.tsv`; 207 rows at E3.6:
+`awk -F'\t' '$5=="thrown-weapon-line"' artifacts/epic_1/difference-table.tsv | awk 'END{print NR}'`): PCGen prints a
+second line for a melee weapon that can be thrown (`Dagger (Thrown)`: its attack with Dexterity, each iterative attack,
+damage, critical, range) and prints the melee line's range as 0. Give a thrown-capable weapon in hand its thrown line's
+engine rows (attack, iterative, damage total, threat, range increment and bands) beside the melee rows, and the
+comparison's view a weapon key for it. The damage total is computed in `character_hub.rs` (`weapon_damage_total_row`'s
+caller), so the card holds `hub`. E3.6's range row reads the record's increment (a dagger's 10) on the melee line; the
+three `weapon.<dagger|stake_wood>.range 0 / 10` rows are this mechanism's.
+**Acceptance:** no `thrown-weapon-line` row in either committed difference list; `difference-count.txt` lowered by
+the rows removed; the two comparison tests pass.
+
+### E3.15 — two weapons in hand: the attack of each (opus; cargo 1; hub) — found by E3.6
+The table's one `firearm-attack` row (`gunslinger weapon.pistol.attack.0 4 9`) has no firearm term in it (E3.6
+receipt): Codex's 9 is base +5, Dexterity +4, size +1, the `+1`, -2 not sized for its wielder
+(`combat.weapon_attack_bonus.pistol`); PCGen holds a second pistol in the Secondary Hand, and its 4 (and the off
+hand's 0) fit base + Dexterity + enhancement less the two-weapon penalty (-6 / -10). Find PCGen's terms (the size
+term and the mis-size penalty included), give a character holding two weapons the two-weapon attack of each in the
+rows the comparison reads (the hub's `two_weapon_*_hand` rows are melee only today), and close the row.
+**Acceptance:** the `firearm-attack` row leaves both lists, or a `ruled` row names the rule difference; the two
+comparison tests pass.
 
 ### E3.10 — the two slow tests that count a weapon's engine rows follow the iterative attack rows (opus; cargo 1; hub) — found by E0.MC
 The slow tier at `1016d2cd77` (`artifacts/epic_0/e0.mc/verify_slow.log`; desktop 267 of 269): two listed tests are red.
@@ -644,7 +667,8 @@ its note; the comparison for his file has 0 differences outside those entries.
 The population is `artifacts/epic_1/difference-table.tsv`. E1.7 added one card per mechanism (E4.13a, b, …).
 This card is `complete` when every one of those is, and the committed number in `difference-count.txt` is 0.
 Known mechanisms at authoring: the armour bonus of an unresolved item (E4.9, E4.11), names (E4.7), damage
-ability (E3.4), critical range (E3.5), iterative attacks (E3.3), firearm attack (E3.6).
+ability (E3.4), critical range (E3.5), iterative attacks (E3.3), the range increment (E3.6, closed), the thrown line
+(E3.14), the gunslinger's pistol attack (E3.15; E3.6 found no firearm term in it).
 **Acceptance:** `cat tests/fixtures/pcg_characters/difference-count.txt` → `0`; the two comparison tests pass.
 
 ### E4.13a — the comparison reads the engine rows it skips (opus; cargo 1) — found by E1.7

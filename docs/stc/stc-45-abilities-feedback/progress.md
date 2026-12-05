@@ -412,6 +412,10 @@ folder). The tree and branch stay for E7.1.
 - C5 — found by E5.MC (`artifacts/epic_5/E5.MC_cycle_receipt.md`): the smoke runner's native folder pick let the
   typed path reach the app 3 times in Epic 5 and twice made a campaign folder outside the run's data root; no check
   fails the row.
+- E3.14, E3.15 — found by E3.6 (`artifacts/epic_3/E3.6_cycle_receipt.md`): two of the three mechanisms the
+  difference table routed to E3.6 need `hub`. E3.14: PCGen's second line for a thrown weapon (207 rows), whose damage
+  total is computed in `character_hub.rs`. E3.15: the gunslinger's pistol attack (1 row) holds no firearm term; it is
+  two weapons in hand and the pistol's size terms.
 
 ## Open blockers
 
@@ -508,6 +512,7 @@ Open now: (none)
 | E3.5 | 2026-12-04 | complete (the weapon row's critical and every weapon's threat range row: Improved Critical, Swashbuckler Weapon Training's Improved Critical, keen, one doubling; desktop gate 25 differences closed, 1 reclassified to E4.13g, count 10818 → 10794; root 8755 / desktop 1537 passed) | `f69afa4291` (`d7a3d626ee` before the push rebase onto `325318e329`) | `artifacts/epic_3/E3.5_cycle_receipt.md` |
 | E3.10 | 2026-12-04 | complete (the hub test counts the Unarmed row's full attack, 2 rows, among the load's appended rows: 59 → 57 chassis; the print test was green at base, `f69afa4291`; slow tier desktop 272 of 272) | `85a0fe2281` (`0c74b5189d` before the push rebase onto `aa589cd681`) | `artifacts/epic_3/E3.10_cycle_receipt.md` |
 | E3.11 | 2026-12-04 | complete (census `open: the attack ability` 11 → 0, applied 14 → 24 of 68: Swashbuckler, Champion's, Inspired and Two-Weapon Finesse, Musketeer Instruction, Classically Trained, Sabre Fighting, Zen Archery, Furious Huntress, Replace All with Wisdom and Dervish Dance's attack half put the higher ability on the attack row, named in its words; Swashbuckler Weapon Training's attack half on the row and the Melee baseline; +20 figure test; root 8780 / desktop 1547 passed at `8ff2b301c3`; verify --quick 38 of 40, the 2 frontend reds a stale lane `node_modules`, 230 of 230 after `npm ci`) | `2a59185a3b`, (this commit) | `artifacts/epic_3/E3.11_cycle_receipt.md` |
+| E3.6 | 2026-12-05 | complete (range increment row for every weapon in hand; a band row per range increment holding every attack (thrown 5, projectile 10, firearm 5 with touch AC in the first); misfire and capacity rows; 48 of 69 `Firearm` records carry both lines, 21 named with their PCGen line; converter and script agree (`sheet_rule_convert --check` PASS); 46 range differences closed, 3 to the thrown line, count 10794 → 10751; discovered E3.14, E3.15; root 8784 / desktop 1547 passed, comparison gates 10 of 10) | `52de0027fb` (`a56135e57e` before the push rebase onto `1da1b1cf01`), (this commit) | `artifacts/epic_3/E3.6_cycle_receipt.md` |
 
 - **E1.4 — the 54 test characters (`81811b172d`, held on `origin/stc45/e1.4-characters`).** The card's acceptance is
   met there (54 of 54 `.pcg` with export and PDF, every load clean), but landing the folders on `tranche-45` turns
