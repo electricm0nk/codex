@@ -1,32 +1,27 @@
-ui-smoke (1)
-  apps/desktop/scripts/ui-smoke/spec.json
+ui-smoke (0)
 registrations (2)
   apps/desktop/src-tauri/src/main.rs
   apps/desktop/src-tauri/tests/old_save_loads_unchanged.rs
-boundary (3)
+boundary (2)
   apps/desktop/src/boundary/starfinderChoices.ts
   apps/desktop/src/boundary/starfinderCreation.ts
-  apps/desktop/src/boundary/starfinderLevelUp.ts
 producers (0)
 tests (4)
   apps/desktop/src-tauri/tests/every_character_root_writer_mirrors.rs
   apps/desktop/src/characterHub/starfinderChoicesModel.test.ts
   apps/desktop/src/characterHub/starfinderCreationModel.test.ts
   apps/desktop/src/characterHub/starfinderLevelUpModel.test.ts
-callers (8)
-  apps/desktop/src-tauri/src/abilities.rs
+callers (6)
   apps/desktop/src-tauri/src/sf_adapter.rs
   apps/desktop/src-tauri/src/sf_choices.rs
   apps/desktop/src-tauri/src/sf_creation.rs
   apps/desktop/src-tauri/src/sf_level_up.rs
   apps/desktop/src-tauri/src/sf_sheet_print.rs
   scripts/slow-tier.tsv
-  src/rules_core/pilot_compute/sf_abilities.rs
-docs (116)
+docs (115)
   docs/architecture/desktop-app.md
   docs/architecture/status.md
   docs/retro/events/sd37-e6-5a.jsonl
-  docs/retro/events/sd37-e6-mc.jsonl
   docs/stc/stc-37-starfinder-1e/artifacts/epic_4a/E4a.1_logs/desktop.log
   docs/stc/stc-37-starfinder-1e/artifacts/epic_4a/E4a.2_logs/desktop-full.log
   docs/stc/stc-37-starfinder-1e/artifacts/epic_4a/E4a.3_logs/desktop-full.log
@@ -40,9 +35,7 @@ docs (116)
   docs/stc/stc-37-starfinder-1e/artifacts/epic_6/E6.3_logs/verify_desktop.log
   docs/stc/stc-37-starfinder-1e/artifacts/epic_6/E6.4_logs/verify_desktop.log
   docs/stc/stc-37-starfinder-1e/artifacts/epic_6/E6.5_cycle_receipt.md
-  docs/stc/stc-37-starfinder-1e/artifacts/epic_6/E6.5_logs/plants.log
   docs/stc/stc-37-starfinder-1e/artifacts/epic_6/E6.5_logs/verify_desktop.log
-  docs/stc/stc-37-starfinder-1e/artifacts/epic_6/E6.5_plants.py
   docs/stc/stc-37-starfinder-1e/artifacts/epic_6/E6.5a_cycle_receipt.md
   docs/stc/stc-37-starfinder-1e/artifacts/epic_6/E6.5a_logs/clippy_desktop.log
   docs/stc/stc-37-starfinder-1e/artifacts/epic_6/E6.5a_logs/plants.log
@@ -50,20 +43,14 @@ docs (116)
   docs/stc/stc-37-starfinder-1e/artifacts/epic_6/E6.5a_logs/verify_desktop.log
   docs/stc/stc-37-starfinder-1e/artifacts/epic_6/E6.5a_plants.py
   docs/stc/stc-37-starfinder-1e/artifacts/epic_6/E6.6_cycle_receipt.md
-  docs/stc/stc-37-starfinder-1e/artifacts/epic_6/E6.MC_cycle_receipt.md
   docs/stc/stc-37-starfinder-1e/artifacts/epic_6/E6.MC_logs/desktop_e6.log
   docs/stc/stc-37-starfinder-1e/artifacts/epic_6/E6.MC_logs/desktop_full.log
   docs/stc/stc-37-starfinder-1e/artifacts/epic_6/E6.MC_logs/e62_plants.log
-  docs/stc/stc-37-starfinder-1e/artifacts/epic_6/E6.MC_logs/e65_plants.log
   docs/stc/stc-37-starfinder-1e/artifacts/epic_6/E6.MC_logs/e65a_plants.log
-  docs/stc/stc-37-starfinder-1e/artifacts/epic_6/E6.MC_logs/green_increase_rust.log
-  docs/stc/stc-37-starfinder-1e/artifacts/epic_6/E6.MC_logs/red_increase_rust.log
   docs/stc/stc-37-starfinder-1e/artifacts/epic_6/E6.MC_logs/retro_summary.json
-  docs/stc/stc-37-starfinder-1e/artifacts/epic_6/E6.MC_logs/status_after_run.txt
   docs/stc/stc-37-starfinder-1e/artifacts/epic_7/E7.1_logs/verify_desktop.log
   docs/stc/stc-37-starfinder-1e/artifacts/epic_7/E7.2_logs/desktop.log
   docs/stc/stc-37-starfinder-1e/artifacts/epic_7/E7.3_cycle_receipt.md
-  docs/stc/stc-37-starfinder-1e/artifacts/epic_7/E7.4_logs/retro-summary.json
   docs/stc/stc-37-starfinder-1e/artifacts/epic_7/E7.9a_logs/desktop_full.log
   docs/stc/stc-37-starfinder-1e/artifacts/epic_7/E7.9a_logs/sf_seed_desktop.log
   docs/stc/stc-37-starfinder-1e/kanban.md
@@ -100,7 +87,6 @@ docs (116)
   docs/stc/stc-44-test-and-package-hygiene/artifacts/epic_4/E4.2/before-path-reads.tsv
   docs/stc/stc-44-test-and-package-hygiene/artifacts/epic_4/E4.2/files-you-own.txt
   docs/stc/stc-44-test-and-package-hygiene/artifacts/epic_4/E4.2/path-read-dispositions.tsv
-  docs/stc/stc-44-test-and-package-hygiene/artifacts/epic_4/E4.3/prose-map.jsonl
   docs/stc/stc-44-test-and-package-hygiene/artifacts/epic_4/E4.3/wave2/desktop-test.log
   docs/stc/stc-44-test-and-package-hygiene/artifacts/epic_4/E4.3/wave2/guard-hits.tsv
   docs/stc/stc-44-test-and-package-hygiene/artifacts/epic_4/E4.3/wave3/desktop-test.log
@@ -129,14 +115,6 @@ docs (116)
   docs/stc/stc-45-abilities-feedback/artifacts/epic_6/E6.1/green.log
   docs/stc/stc-45-abilities-feedback/artifacts/epic_6/E6.1_cycle_receipt.md
   docs/stc/stc-45-abilities-feedback/artifacts/epic_6/E6.2_cycle_receipt.md
+  docs/stc/stc-45-abilities-feedback/artifacts/epic_6/E6.4_cycle_receipt.md
   docs/stc/stc-45-abilities-feedback/artifacts/epic_6/e6.2/files_you_own.txt
-  docs/stc/stc-45-abilities-feedback/artifacts/epic_8/E8.3/verify-desktop.log
-  docs/stc/stc-45-abilities-feedback/artifacts/epic_8/E8.4/verify-desktop.log
-  docs/stc/stc-45-abilities-feedback/artifacts/epic_8/E8.7/desktop-suite.log
-  docs/stc/stc-45-abilities-feedback/artifacts/epic_8/E8.8/desktop-suite.log
-  docs/stc/stc-45-abilities-feedback/epic-breakdown.md
-  docs/stc/stc-45-abilities-feedback/intake.md
-  docs/testing/test-inventory.md
-  docs/testing/test-inventory.tsv
-  docs/testing/ui-smoke-inventory.md
-total files: 134
+  doc
