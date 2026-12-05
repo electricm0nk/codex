@@ -524,7 +524,25 @@ pub(crate) fn discover(package: &SheetRulePackage, sf: &SfHeld, pool_counts_from
                     required: true,
                 });
             }
-            OptionSet::Languages(_) => later.push(format!("{} (languages)", rule.label)),
+            // Bonus languages (`LANGBONUS`): the package's language records carrying an offered tag
+            // (`Spoken`), saved as `(rule, language)` like any other pick.
+            OptionSet::Languages(tags) => {
+                let mut options: Vec<SfOptionDto> = principals_of_kind(package, "language")
+                    .filter(|r| tags.is_empty() || r.tags.iter().any(|t| tags.iter().any(|w| w.eq_ignore_ascii_case(t))))
+                    .map(|r| SfOptionDto { id: r.id.clone(), label: r.label.clone() })
+                    .collect();
+                options.sort_by(|a, b| a.label.cmp(&b.label).then(a.id.cmp(&b.id)));
+                slots.push(SfCreationSlotDto {
+                    slot_id: rule.id.clone(),
+                    label: format!("{}: languages", rule.label),
+                    kind: "language".into(),
+                    count: count as usize,
+                    repeatable: false,
+                    options,
+                    default_option_id: None,
+                    required: false,
+                });
+            }
             _ => later.push(rule.label.clone()),
         }
     }
@@ -1103,6 +1121,52 @@ pub(crate) mod tests {
         let (k, _) = preview(package(), &korasha);
         let (d, _) = preview(package(), &damaya);
         assert_ne!(scores(&k), scores(&d), "the subrace's own rows move the scores");
+    }
+
+    /// A race's bonus languages (`LANGBONUS`: the Int modifier's count of `Spoken` languages) are a
+    /// pick: offered from the package's language records with the offer's tag, refused over the
+    /// count or off the list, and changed afterwards through the sheet dialog with the same checks.
+    #[test]
+    fn a_races_bonus_languages_are_picked_and_changed_with_their_count_and_tag_enforced() {
+        // Int 14 (4 points spent): modifier +2, two bonus languages.
+        let r = request("core:race:human", "core:ability:mercenary", "core:class:envoy", None, [0, 0, 0, 4, 0, 0], vec![pick(
+            "core:ability:2_racial_stat_bonus",
+            "CHA",
+        )]);
+        let (open, _) = preview(package(), &r);
+        let languages = open.slots.iter().find(|s| s.slot_id == "core:race:human").expect("the human's bonus-language slot");
+        assert_eq!((languages.kind.as_str(), languages.count, languages.required), ("language", 2, false));
+        let ids: Vec<&str> = languages.options.iter().map(|o| o.id.as_str()).collect();
+        assert!(ids.contains(&"core:language:azlanti"), "a Spoken language is offered: {ids:?}");
+        assert!(!ids.contains(&"core:language:understand_ignan"), "an Understand-only language is not");
+        assert!(!open.chosen_on_the_sheet.iter().any(|l| l.contains("(languages)")), "{:?}", open.chosen_on_the_sheet);
+
+        let with = |langs: &[&str]| {
+            let mut c = r.clone();
+            c.picks.extend(langs.iter().map(|l| pick("core:race:human", l)));
+            c
+        };
+        let refused = |p: &SfCreationPreviewDto| p.problems.iter().any(|x| x.id == REFUSED_CHOICE_NOT_OFFERED);
+        let (over, _) = preview(package(), &with(&["core:language:azlanti", "core:language:auran", "core:language:brethedan"]));
+        assert!(refused(&over), "three picks over a count of two are refused");
+        let (off, _) = preview(package(), &with(&["core:language:understand_ignan"]));
+        assert!(refused(&off), "a language the offer's tag leaves out is refused");
+        let (two, input) = preview(package(), &with(&["core:language:azlanti", "core:language:auran"]));
+        assert!(!refused(&two), "{:?}", two.problems);
+
+        // The sheet dialog offers the same slot with the saved picks, and refuses a third.
+        let input = input.expect("a saveable build");
+        let dialog = crate::sf_choices::preview(package(), &input);
+        let slot = dialog.class_slots.iter().find(|s| s.slot_id == "core:race:human").expect("the dialog's bonus-language slot");
+        assert_eq!(slot.count, 2);
+        let saved = dialog.chosen.class_picks.clone().unwrap_or_default();
+        assert_eq!(saved.iter().filter(|p| p.slot_id == "core:race:human").count(), 2, "{saved:?}");
+        let mut changed = dialog.chosen.clone();
+        let picks = changed.class_picks.get_or_insert_with(Vec::new);
+        picks.retain(|p| p.slot_id != "core:race:human");
+        picks.extend(["core:language:azlanti", "core:language:brethedan", "core:language:auran"].map(|l| pick("core:race:human", l)));
+        let after = crate::sf_choices::preview(package(), &crate::sf_choices::apply(&input, &changed));
+        assert!(after.problems.iter().any(|x| x.id == REFUSED_CHOICE_NOT_OFFERED), "the dialog refuses a third language: {:?}", after.problems);
     }
 
     /// The Starfinder choice census (STC-45 E6.1, intake §2c): every choice a Starfinder class,

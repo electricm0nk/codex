@@ -2,69 +2,69 @@ site	kind	given by	level	pick	change	gate	count	verdict	card	note
 alien_archive:ability:ryphorian_default_bonus_feat pool feat	feat pool	race alien_archive:race:ryphorian	-	yes	yes	yes	no	count not enforced	E6.4	feats are chosen in the feats dialog; the pool's count is printed, never counted
 alien_archive:ability:skittermander	option	race alien_archive:race:skittermander	-	yes	yes	n/a	yes	ok	-	2 option(s), count 1
 alien_archive:ability:verthani_default_skill_focus pool skill_focus	pool	race alien_archive:race:verthani	-	no	no	n/a	no	cannot pick	E6.4	no chooser record: printed as chosen on the sheet
-alien_archive:race:barathu	languages	race alien_archive:race:barathu	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive:race:contemplative	languages	race alien_archive:race:contemplative	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive:race:draelik	languages	race alien_archive:race:draelik	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive:race:dragonkin	languages	race alien_archive:race:dragonkin	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive:race:drow	languages	race alien_archive:race:drow	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive:race:formian	languages	race alien_archive:race:formian	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive:race:gray	languages	race alien_archive:race:gray	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive:race:haan	languages	race alien_archive:race:haan	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive:race:ikeshti	languages	race alien_archive:race:ikeshti	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive:race:kalo	languages	race alien_archive:race:kalo	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive:race:maraquoi	languages	race alien_archive:race:maraquoi	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive:race:nuar	languages	race alien_archive:race:nuar	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive:race:reptoid	languages	race alien_archive:race:reptoid	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive:race:ryphorian	languages	race alien_archive:race:ryphorian	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive:race:sarcesian	languages	race alien_archive:race:sarcesian	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive:race:shobhad	languages	race alien_archive:race:shobhad	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive:race:skittermander	languages	race alien_archive:race:skittermander	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive:race:space_goblin	languages	race alien_archive:race:space_goblin	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive:race:urog	languages	race alien_archive:race:urog	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive:race:verthani	languages	race alien_archive:race:verthani	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive:race:witchwyrd	languages	race alien_archive:race:witchwyrd	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive:race:wrikreechee	languages	race alien_archive:race:wrikreechee	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
+alien_archive:race:barathu	language	race alien_archive:race:barathu	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive:race:contemplative	language	race alien_archive:race:contemplative	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive:race:draelik	language	race alien_archive:race:draelik	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive:race:dragonkin	language	race alien_archive:race:dragonkin	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive:race:drow	language	race alien_archive:race:drow	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive:race:formian	language	race alien_archive:race:formian	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive:race:gray	language	race alien_archive:race:gray	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive:race:haan	language	race alien_archive:race:haan	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive:race:ikeshti	language	race alien_archive:race:ikeshti	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive:race:kalo	language	race alien_archive:race:kalo	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive:race:maraquoi	language	race alien_archive:race:maraquoi	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive:race:nuar	language	race alien_archive:race:nuar	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive:race:reptoid	language	race alien_archive:race:reptoid	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive:race:ryphorian	language	race alien_archive:race:ryphorian	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive:race:sarcesian	language	race alien_archive:race:sarcesian	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive:race:shobhad	language	race alien_archive:race:shobhad	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive:race:skittermander	language	race alien_archive:race:skittermander	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive:race:space_goblin	language	race alien_archive:race:space_goblin	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive:race:urog	language	race alien_archive:race:urog	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive:race:verthani	language	race alien_archive:race:verthani	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive:race:witchwyrd	language	race alien_archive:race:witchwyrd	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive:race:wrikreechee	language	race alien_archive:race:wrikreechee	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
 alien_archive_2:ability:ghoran_default_dimorphic	option	race alien_archive_2:race:ghoran	-	yes	yes	n/a	yes	ok	-	3 option(s), count 1
 alien_archive_2:ability:vlaka_default_vlaka_senses	option	race alien_archive_2:race:vlaka	-	yes	yes	n/a	yes	ok	-	3 option(s), count 1
-alien_archive_2:race:aasimar	languages	race alien_archive_2:race:aasimar	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive_2:race:bolida	languages	race alien_archive_2:race:bolida	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive_2:race:damai	languages	race alien_archive_2:race:damai	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive_2:race:embri	languages	race alien_archive_2:race:embri	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive_2:race:ghoran	languages	race alien_archive_2:race:ghoran	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive_2:race:hobgoblin	languages	race alien_archive_2:race:hobgoblin	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive_2:race:oni	languages	race alien_archive_2:race:oni	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive_2:race:orc	languages	race alien_archive_2:race:orc	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive_2:race:osharu	languages	race alien_archive_2:race:osharu	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive_2:race:pahtra	languages	race alien_archive_2:race:pahtra	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive_2:race:phentomite	languages	race alien_archive_2:race:phentomite	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive_2:race:quorlu	languages	race alien_archive_2:race:quorlu	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive_2:race:tiefling	languages	race alien_archive_2:race:tiefling	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive_2:race:trox	languages	race alien_archive_2:race:trox	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive_2:race:uplifted_bear	languages	race alien_archive_2:race:uplifted_bear	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive_2:race:vlaka	languages	race alien_archive_2:race:vlaka	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
+alien_archive_2:race:aasimar	language	race alien_archive_2:race:aasimar	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_2:race:bolida	language	race alien_archive_2:race:bolida	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_2:race:damai	language	race alien_archive_2:race:damai	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_2:race:embri	language	race alien_archive_2:race:embri	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_2:race:ghoran	language	race alien_archive_2:race:ghoran	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_2:race:hobgoblin	language	race alien_archive_2:race:hobgoblin	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_2:race:oni	language	race alien_archive_2:race:oni	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_2:race:orc	language	race alien_archive_2:race:orc	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_2:race:osharu	language	race alien_archive_2:race:osharu	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_2:race:pahtra	language	race alien_archive_2:race:pahtra	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_2:race:phentomite	language	race alien_archive_2:race:phentomite	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_2:race:quorlu	language	race alien_archive_2:race:quorlu	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_2:race:tiefling	language	race alien_archive_2:race:tiefling	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_2:race:trox	language	race alien_archive_2:race:trox	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_2:race:uplifted_bear	language	race alien_archive_2:race:uplifted_bear	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_2:race:vlaka	language	race alien_archive_2:race:vlaka	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
 alien_archive_3:ability:cephalume_default_symbiote_adaption	option	race alien_archive_3:race:cephalume	-	yes	yes	n/a	yes	ok	-	5 option(s), count 1
 alien_archive_3:ability:dessamar_default_size_and_type	option	race alien_archive_3:race:dessamar	-	yes	yes	n/a	yes	ok	-	2 option(s), count 1
 alien_archive_3:ability:ijtikri pool ijtikri_variant_ability	pool	race alien_archive_3:race:ijtikri	-	no	no	n/a	no	cannot pick	E6.4	no chooser record: printed as chosen on the sheet
 alien_archive_3:ability:ijtikri_default_mineral_signature	option	race alien_archive_3:race:ijtikri	-	yes	yes	n/a	yes	ok	-	6 option(s), count 1
-alien_archive_3:race:brenneri	languages	race alien_archive_3:race:brenneri	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive_3:race:cephalume	languages	race alien_archive_3:race:cephalume	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive_3:race:dessamar	languages	race alien_archive_3:race:dessamar	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive_3:race:dirindi	languages	race alien_archive_3:race:dirindi	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive_3:race:dromada	languages	race alien_archive_3:race:dromada	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive_3:race:espraksa	languages	race alien_archive_3:race:espraksa	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive_3:race:hanakan	languages	race alien_archive_3:race:hanakan	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive_3:race:hortus	languages	race alien_archive_3:race:hortus	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive_3:race:ijtikri	languages	race alien_archive_3:race:ijtikri	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive_3:race:izalguun	languages	race alien_archive_3:race:izalguun	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive_3:race:morlamaw	languages	race alien_archive_3:race:morlamaw	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive_3:race:raxilite	languages	race alien_archive_3:race:raxilite	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive_3:race:sazaron	languages	race alien_archive_3:race:sazaron	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive_3:race:shakalta	languages	race alien_archive_3:race:shakalta	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive_3:race:shatori	languages	race alien_archive_3:race:shatori	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive_3:race:shimreen	languages	race alien_archive_3:race:shimreen	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive_3:race:spathinae	languages	race alien_archive_3:race:spathinae	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive_3:race:telia	languages	race alien_archive_3:race:telia	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-alien_archive_3:race:varculak	languages	race alien_archive_3:race:varculak	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
+alien_archive_3:race:brenneri	language	race alien_archive_3:race:brenneri	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_3:race:cephalume	language	race alien_archive_3:race:cephalume	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_3:race:dessamar	language	race alien_archive_3:race:dessamar	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_3:race:dirindi	language	race alien_archive_3:race:dirindi	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_3:race:dromada	language	race alien_archive_3:race:dromada	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_3:race:espraksa	language	race alien_archive_3:race:espraksa	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_3:race:hanakan	language	race alien_archive_3:race:hanakan	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_3:race:hortus	language	race alien_archive_3:race:hortus	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_3:race:ijtikri	language	race alien_archive_3:race:ijtikri	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_3:race:izalguun	language	race alien_archive_3:race:izalguun	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_3:race:morlamaw	language	race alien_archive_3:race:morlamaw	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_3:race:raxilite	language	race alien_archive_3:race:raxilite	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_3:race:sazaron	language	race alien_archive_3:race:sazaron	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_3:race:shakalta	language	race alien_archive_3:race:shakalta	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_3:race:shatori	language	race alien_archive_3:race:shatori	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_3:race:shimreen	language	race alien_archive_3:race:shimreen	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_3:race:spathinae	language	race alien_archive_3:race:spathinae	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_3:race:telia	language	race alien_archive_3:race:telia	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_3:race:varculak	language	race alien_archive_3:race:varculak	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
 armory:ability:mechanic_trick_technological_innovator	option	class core:class:mechanic	2	yes	yes	yes	yes	ok	-	45 option(s), count 2
 character_operations_manual:ability:android_xenometric_android	never offered	not traced (no grant or offer reaches a class, race, theme or archetype)	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
 character_operations_manual:ability:athlete_theme_benefit_theme_knowledge	option	theme character_operations_manual:ability:athlete	-	yes	yes	n/a	yes	ok	-	2 option(s), count 1
@@ -249,19 +249,19 @@ core:pool_option:solarian_skill_adept_solarian_skill_adept_choice	skill	class co
 core:pool_option:solarian_solar_manifestation_weapon pool solarian_weapon_damage_type	pool	class core:class:solarian	1	no	no	n/a	no	cannot pick	E6.4	no chooser record: printed as chosen on the sheet
 core:pool_option:themeless_1_ability_score_choose_ability_score	ability	not traced (no grant or offer reaches a class, race, theme or archetype)	-	yes	yes	n/a	yes	ok	-	6 option(s), count 1
 core:pool_option:themeless_class_skill_choose_class_skill	skill	theme core:ability:themeless	-	yes	yes	n/a	yes	ok	-	58 option(s), count 1
-core:race:android	languages	race core:race:android	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-core:race:dwarf	languages	race core:race:dwarf	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-core:race:elf	languages	race core:race:elf	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-core:race:gnome	languages	race core:race:gnome	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-core:race:half_elf	languages	race core:race:half_elf	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-core:race:half_orc	languages	race core:race:half_orc	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-core:race:halfling	languages	race core:race:halfling	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-core:race:human	languages	race core:race:human	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-core:race:kasatha	languages	race core:race:kasatha	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-core:race:lashunta	languages	race core:race:lashunta	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-core:race:shirren	languages	race core:race:shirren	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-core:race:vesk	languages	race core:race:vesk	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-core:race:ysoki	languages	race core:race:ysoki	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
+core:race:android	language	race core:race:android	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+core:race:dwarf	language	race core:race:dwarf	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+core:race:elf	language	race core:race:elf	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+core:race:gnome	language	race core:race:gnome	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+core:race:half_elf	language	race core:race:half_elf	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+core:race:half_orc	language	race core:race:half_orc	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+core:race:halfling	language	race core:race:halfling	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+core:race:human	language	race core:race:human	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+core:race:kasatha	language	race core:race:kasatha	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+core:race:lashunta	language	race core:race:lashunta	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+core:race:shirren	language	race core:race:shirren	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+core:race:vesk	language	race core:race:vesk	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+core:race:ysoki	language	race core:race:ysoki	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
 core:template:class_soldier	key ability	class core:class:soldier	-	yes	n/a	n/a	creation fact	creation fact	-	answered by the class's key ability
 core:template:first_level_base_class	never offered	not traced (no grant or offer reaches a class, race, theme or archetype)	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
 near_space:ability:battle_leader_victory_cry	option	archetype near_space:ability:envoy_archetype_battle_leader	-	yes	yes	yes	yes	ok	-	7 option(s), count 5
@@ -273,12 +273,12 @@ near_space:ability:skittermander_curious	never offered	not traced (no grant or o
 near_space:pool_option:bureaucrat_1_ability_score_choose_bureaucrat_ability_score	ability	not traced (no grant or offer reaches a class, race, theme or archetype)	-	yes	yes	n/a	yes	ok	-	6 option(s), count 1
 near_space:pool_option:bureaucrat_theme_skill_profession	skill	theme near_space:ability:bureaucrat	-	yes	yes	n/a	yes	ok	-	58 option(s), count 1
 pact_worlds:ability:sro_default_size_and_type	option	race pact_worlds:race:sro	-	yes	yes	n/a	yes	ok	-	2 option(s), count 1
-pact_worlds:race:astrazoan	languages	race pact_worlds:race:astrazoan	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-pact_worlds:race:bantrid	languages	race pact_worlds:race:bantrid	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-pact_worlds:race:borai	languages	race pact_worlds:race:borai	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-pact_worlds:race:khizar	languages	race pact_worlds:race:khizar	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-pact_worlds:race:sro	languages	race pact_worlds:race:sro	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
-pact_worlds:race:strix	languages	race pact_worlds:race:strix	-	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
+pact_worlds:race:astrazoan	language	race pact_worlds:race:astrazoan	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+pact_worlds:race:bantrid	language	race pact_worlds:race:bantrid	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+pact_worlds:race:borai	language	race pact_worlds:race:borai	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+pact_worlds:race:khizar	language	race pact_worlds:race:khizar	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+pact_worlds:race:sro	language	race pact_worlds:race:sro	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+pact_worlds:race:strix	language	race pact_worlds:race:strix	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
 character_operations_manual:class:biohacker skill ranks	skill ranks	class character_operations_manual:class:biohacker	1-20	no	no	n/a	yes	cannot pick	E6.5	creation saves no ranks; the level-up adds ranks (refused over the maximum); no screen edits them after
 core:class:envoy skill ranks	skill ranks	class core:class:envoy	1-20	no	no	n/a	yes	cannot pick	E6.5	creation saves no ranks; the level-up adds ranks (refused over the maximum); no screen edits them after
 core:class:mechanic skill ranks	skill ranks	class core:class:mechanic	1-20	no	no	n/a	yes	cannot pick	E6.5	creation saves no ranks; the level-up adds ranks (refused over the maximum); no screen edits them after
