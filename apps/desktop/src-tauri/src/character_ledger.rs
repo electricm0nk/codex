@@ -194,14 +194,12 @@ pub struct CharacterLedgerDto {
     pub admitted: Vec<AdmittedRecordDto>,
 }
 
-/// The two count switches a ledger saved before their removal may name (`decisions.md §12` D-2 of the abilities feedback package).
-const LEGACY_COUNT_SWITCHES: [&str; 2] = ["ignoreFeatBudget", "ignoreAbilityBudget"];
-
-/// Reads `admitted` without the rows a removed count switch let in: the pick stays, with no override on it.
+/// Reads `admitted` without the rows a removed count switch let in (a ledger saved before the two went:
+/// `decisions.md §12` D-2 of the abilities feedback package): the pick stays, with no override on it.
 fn admitted_without_legacy_count_switches<'de, D: serde::Deserializer<'de>>(deserializer: D) -> Result<Vec<AdmittedRecordDto>, D::Error> {
     Vec::<serde_json::Value>::deserialize(deserializer)?
         .into_iter()
-        .filter(|row| !row["override"].as_str().is_some_and(|flag| LEGACY_COUNT_SWITCHES.contains(&flag)))
+        .filter(|row| !row["override"].as_str().is_some_and(|legacy| ["ignoreFeatBudget", "ignoreAbilityBudget"].contains(&legacy)))
         .map(|row| serde_json::from_value(row).map_err(serde::de::Error::custom))
         .collect()
 }
