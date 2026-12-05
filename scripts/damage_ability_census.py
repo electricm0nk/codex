@@ -125,7 +125,8 @@ NO_INPUT_MYTHIC = ("no input holds it: the mythic feat's catalog KEY is its base
                    "so a pick saves the base feat's key, which the feat guard refuses a second time "
                    "(character_hub::duplicate_feat_refusal); the PCGen import keeps a CATEGORY=Mythic Feat line as a "
                    "custom feat; and no input records a mythic tier (MythicTierLevel) - 2 of the census's 2 mythic rows")
-APPLIED_BOW = APPLIED_DAMAGE + " (Strength on a bow: the copy's EQMOD BOWSTR|n, damage_total::composite_bow_rating)"
+APPLIED_BOW = APPLIED_DAMAGE + (" (Strength on a bow: the copy's EQMOD BOWSTR|n, damage_total::composite_bow_rating;"
+                                " its -2 to hit under the rating on the attack row: damage_total::composite_bow_attack_penalty)")
 NO_WEAPON_ROW = "no weapon row: an attack (natural, blast, bomb, hex) the sheet holds no weapon row for"
 APPLIED_BOMB = APPLIED_DAMAGE + " (an alchemist's Bomb row: damage_total::granted_attack_rows, its Intelligence once)"
 # Proved by `test_monster_and_race_builder_attacks_are_on_no_playable_race`: a monster's or the Race

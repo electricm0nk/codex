@@ -87,6 +87,11 @@ class DamageAbilityCensusTest(unittest.TestCase):
         for name in ["Composite Bow Strength Rating", "Bowstr", "Adaptive"]:
             self.assertTrue(DAC.DISPOSITION[name].startswith(DAC.APPLIED_DAMAGE), name)
 
+    def test_composite_bow_rows_name_the_attack_halfs_rule(self):
+        # The rating's TOHIT|-2|PREVARGT:%CHOICE,STR is applied on the attack row, not only its damage half.
+        for name in ["Composite Bow Strength Rating", "Bowstr"]:
+            self.assertIn("damage_total::composite_bow_attack_penalty", DAC.DISPOSITION[name], name)
+
     def test_mythic_damage_feats_share_their_base_feats_key_so_no_input_tells_them_apart(self):
         # The premise of the mythic rows' disposition, read from the shipped catalog: each mythic row's
         # key is a base feat's key in another book's feat table. A distinct key would make them holdable.

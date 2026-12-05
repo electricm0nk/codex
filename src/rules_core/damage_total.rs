@@ -1357,6 +1357,14 @@ pub fn composite_bow_rating(properties: &[String]) -> Option<i16> {
     })
 }
 
+/// The composite rating's attack half (`BONUS:WEAPON|TOHIT|-2|PREVARGT:%CHOICE,STR`, CRB p.147): a
+/// bow rated over its wielder's Strength modifier is -2 to hit, with the words its attack row names.
+/// `None` at or over the rating, or for a copy that states none.
+pub fn composite_bow_attack_penalty(rating: Option<i16>, strength: i16) -> Option<(i16, String)> {
+    let rating = rating.filter(|rating| *rating > strength)?;
+    Some((-2, format!("-2 Composite Bow Strength Rating: Strength {strength:+} under the bow's rating {rating:+}")))
+}
+
 /// One rule of the census of what changes the ability a weapon adds to its damage
 /// (`scripts/damage_ability_census.py`; each of its rows names the rule that applies it, or why none
 /// does). Every rule here lets the character add Dexterity in place of Strength: the tokens read
@@ -1877,6 +1885,18 @@ fn damage_rule_effects(
             None => format!("{}: Strength {strength:+}", rule.source),
         };
         effects.push(DamageRollFeatEffect { feat_key, damage_bonus: value, table_cell: cell(rule.book, rule.source) });
+    } else if wield.is_none() {
+        // CRB Chapter 8, Strength Bonus: the record's own `BONUS:WEAPON|DAMAGE|min(STR,0)` (a bow) or
+        // `|STR` (a sling) on a weapon whose WIELD adds no Strength part.
+        // shortcut: read by the TYPE word, since the settled record keeps no bonus chain; a new
+        // projectile family with its own Strength chain needs its word here.
+        let tags = weapon_type_tags(record);
+        let typed = |word: &str| tags.iter().any(|tag| tag == word);
+        if typed("Sling") && strength != 0 {
+            effects.push(DamageRollFeatEffect { feat_key: format!("Sling: Strength {strength:+}"), damage_bonus: strength, table_cell: cell(RuleSetId::Crb, "Strength Bonus") });
+        } else if typed("Bow") && strength < 0 {
+            effects.push(DamageRollFeatEffect { feat_key: format!("Bow: Strength penalty {strength:+}"), damage_bonus: strength, table_cell: cell(RuleSetId::Crb, "Strength Bonus") });
+        }
     }
     if let Some(rule) = rules.iter().find(|rule| rule.term == DamageAbilityTerm::IntelligenceAdded) {
         let intelligence = ability_modifier(apply_human_ability_bonus(character, &mut Vec::new()).intelligence);
@@ -3310,6 +3330,43 @@ mod damage_ability_rule_tests {
         assert_eq!(composite_bow_rating(&lines("EQMOD Special Quality ~ Composite Bow Strength Rating|3")), Some(3));
         assert_eq!(composite_bow_rating(&lines("Keen edge")), None);
         assert_eq!(composite_bow_rating(&lines("EQMOD BOWSTR")), None, "no rating stated");
+    }
+
+    /// CRB Chapter 8, Strength Bonus: a bow that adds no Strength (a longbow, a composite bow with no
+    /// rating) still takes a Strength penalty (`min(STR,0)`); a bonus it does not add.
+    #[test]
+    fn a_plain_bow_takes_the_wielders_strength_penalty_on_damage() {
+        let longbow = character(FIGHTER, &[], &[], "Longbow", &[]);
+        let weak = bow_total(&longbow, -1, None);
+        assert_eq!(weak.value, -1, "{}", weak.detail);
+        assert!(weak.detail.contains("Strength penalty -1"), "{}", weak.detail);
+        assert_eq!(bow_total(&longbow, 3, None).value, 0, "a plain bow adds no bonus");
+        let composite = character(FIGHTER, &[], &[], "Longbow (Composite)", &[]);
+        assert_eq!(bow_total(&composite, -2, None).value, -2, "a composite bow with no rating");
+        assert_eq!(bow_total(&composite, -1, Some(2)).value, -1, "the rating's term holds the penalty once");
+    }
+
+    /// A sling adds Strength to its damage as a thrown weapon does (`BONUS:WEAPON|DAMAGE|STR`), a
+    /// bonus and a penalty alike.
+    #[test]
+    fn a_sling_adds_the_wielders_strength_to_damage() {
+        let sling = character(FIGHTER, &[], &[], "Sling", &[]);
+        let row = bow_total(&sling, 2, None);
+        assert_eq!(row.value, 2, "{}", row.detail);
+        assert!(row.detail.contains("Sling: Strength +2"), "{}", row.detail);
+        assert_eq!(bow_total(&sling, -1, None).value, -1);
+    }
+
+    /// The rating's attack half (`BONUS:WEAPON|TOHIT|-2|PREVARGT:%CHOICE,STR`, CRB p.147): -2 to hit
+    /// while the wielder's Strength modifier is under the rating; nothing at or over it, or unrated.
+    #[test]
+    fn a_composite_bow_rated_over_the_wielders_strength_is_minus_two_to_hit() {
+        let (value, words) = composite_bow_attack_penalty(Some(4), 2).expect("Strength +2 under +4");
+        assert_eq!(value, -2);
+        assert!(words.contains("Composite Bow Strength Rating"), "{words}");
+        assert_eq!(composite_bow_attack_penalty(Some(2), 2), None);
+        assert_eq!(composite_bow_attack_penalty(Some(2), 4), None);
+        assert_eq!(composite_bow_attack_penalty(None, -3), None);
     }
 
     const IMPROVED_CRITICAL_LONGSWORD: [(&str, &str); 1] = [("choice:improved_critical_target", "weapon:Longsword")];

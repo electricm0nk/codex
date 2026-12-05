@@ -3119,6 +3119,7 @@ fn load_saved_character_and_weapon_copies_at_root(root: &Path) -> Result<(LoadSa
         let rows: Vec<_> = rows.into_iter().filter(|row| !explanations.iter().any(|held| held.id == row.id)).collect();
         explanations.extend(map_explanations_dto(&rows));
     }
+    let bow_ratings = copy_facts(&sets, &copy_keys, |facts| codex::rules_core::damage_total::composite_bow_rating(&facts.properties));
     let breakdowns = resolve_weapon_damage_breakdown_with_copies(
         &sheet_input,
         corpus_fixture_bundle(),
@@ -3127,8 +3128,17 @@ fn load_saved_character_and_weapon_copies_at_root(root: &Path) -> Result<(LoadSa
         &quantities,
         &item_sizes,
         &copy_facts(&sets, &copy_keys, |facts| facts.damage_override.clone()),
-        &copy_facts(&sets, &copy_keys, |facts| codex::rules_core::damage_total::composite_bow_rating(&facts.properties)),
+        &bow_ratings,
     );
+    // The rating's attack half, on a copy the Composite Bow Strength Rating rule reached (not an adaptive bow).
+    let bow_attack_penalties: Vec<Option<(i16, String)>> = breakdowns
+        .iter()
+        .map(|breakdown| {
+            let rated = breakdown.feat_effects.iter().any(|effect| effect.table_cell.row_key == "Composite Bow Strength Rating");
+            let rating = breakdown.copy.as_ref().and_then(|copy| bow_ratings.iter().find(|(key, _)| key == copy).map(|(_, rating)| *rating));
+            codex::rules_core::damage_total::composite_bow_attack_penalty(rating.filter(|_| rated), corpus_receipt.base.ability_modifiers.strength)
+        })
+        .collect();
     let mut weapon_damage = map_weapon_damage_dto(&breakdowns);
     for (row, breakdown) in weapon_damage.iter_mut().zip(&breakdowns) {
         if let Some(facts) = breakdown.copy.as_ref().and_then(|copy| sets.copies.get(&copy.map_key())) {
@@ -3190,7 +3200,7 @@ fn load_saved_character_and_weapon_copies_at_root(root: &Path) -> Result<(LoadSa
             })
         })
         .collect();
-    push_weapon_attack_enhancement(&mut sheet, &size_penalties);
+    push_weapon_attack_enhancement(&mut sheet, &size_penalties, &bow_attack_penalties);
     let weapon_copies: Vec<Option<CopyKey>> = breakdowns.iter().map(|breakdown| breakdown.copy.clone()).collect();
     let copy_sizes: Vec<_> = weapon_copies.iter().map(|copy| copy.as_ref().and_then(|copy| sets.copies.get(&copy.map_key()).and_then(|facts| facts.size))).collect();
     push_two_weapon_attack_rows(&mut sheet, &weapon_copies, &copy_sizes, &held_rows, &envelope.character_input, custom.overrides.ambidextrous);
@@ -3317,8 +3327,10 @@ fn push_racial_and_class_skill_rows(sheet: &mut LoadSavedCharacterResponse) {
 /// kind's row before any copy's terms. The same terms reach each attack of the weapon's full attack
 /// and each range band (`combat.weapon_iterative_attack.<weapon>.<n>`, `combat.weapon_range_band.<weapon>.<band>`),
 /// so attack 1 is the attack row; a copy's rows go beside its copy row (`<copy_row>.<n>`).
+/// A composite bow rated over its wielder's Strength (`bow_penalties`, one per `weapon_damage` row,
+/// `damage_total::composite_bow_attack_penalty`) is -2 the same way (STC-45 E3.16).
 /// Runs after [`push_weapon_damage_total_rows`] names the copies.
-fn push_weapon_attack_enhancement(sheet: &mut LoadSavedCharacterResponse, size_penalties: &[i16]) {
+fn push_weapon_attack_enhancement(sheet: &mut LoadSavedCharacterResponse, size_penalties: &[i16], bow_penalties: &[Option<(i16, String)>]) {
     use codex::rules_core::damage_total::weapon_feat_damage_row_id;
     const ATTACK: &str = "combat.weapon_attack_bonus.";
     const FULL_ATTACK: [&str; 2] = ["combat.weapon_iterative_attack.", "combat.weapon_range_band."];
@@ -3337,13 +3349,17 @@ fn push_weapon_attack_enhancement(sheet: &mut LoadSavedCharacterResponse, size_p
         let Some(key) = weapon.weapon_record_key.as_deref() else { continue };
         let enhancement = weapon.enhancement_attack_bonus.unwrap_or(0);
         let size = size_penalties.get(index).copied().unwrap_or(0);
-        let bonus = enhancement + size;
+        let bow = bow_penalties.get(index).cloned().flatten();
+        let bonus = enhancement + size + bow.as_ref().map_or(0, |(value, _)| *value);
         let mut words = String::new();
         if enhancement != 0 {
             words.push_str(&format!("; {key} {enhancement:+} enhancement or masterwork"));
         }
         if size != 0 {
             words.push_str(&format!("; {size:+} a weapon not sized for its wielder"));
+        }
+        if let Some((_, bow)) = bow {
+            words.push_str(&format!("; {bow}"));
         }
         let id = weapon_feat_damage_row_id(key).replacen("combat.weapon_damage_bonus.", ATTACK, 1);
         match kinds.iter().find(|(kind, ..)| *kind == id) {
@@ -23410,6 +23426,52 @@ mod tests {
         assert!(after.detail.contains("Composite Bow Strength Rating: Strength +4 up to the bow's rating +2"), "{}", after.detail);
         assert_eq!((before.value, after.value), (0, 2), "{}", after.detail);
         assert!(after.detail.starts_with("1d8+2:"), "{}", after.detail);
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// The saved character with its Strength score set to `score`.
+    fn with_strength_score(root: &Path, score: i16) {
+        let mut envelope = SavedCharacterStore::load(root).unwrap();
+        envelope.character_input.chosen.ability_scores.strength = score;
+        SavedCharacterStore::save(&envelope, root).unwrap();
+    }
+
+    fn row_of(loaded: &LoadSavedCharacterResponse, id: &str) -> ExplanationDto {
+        loaded.explanations.iter().find(|row| row.id == id).cloned().unwrap_or_else(|| panic!("no {id} row"))
+    }
+
+    /// A composite longbow (+4) held by a character of Strength +2 is -2 to hit, named on its attack
+    /// row (`BONUS:WEAPON|TOHIT|-2|PREVARGT:%CHOICE,STR`, CRB p.147); rated +2, it is not.
+    #[test]
+    fn a_composite_bow_rated_over_the_wielders_strength_reads_minus_two_on_its_attack_row() {
+        let root = sets_root("copy-bow-rating-attack", &[("Longbow (Composite)", ActiveState::EquippedActive)]);
+        with_strength_score(&root, 12); // 14 with the Human +2
+        let attack = |root: &Path| {
+            let loaded = load_saved_character_at_root(root).unwrap();
+            assert_eq!(row_of(&loaded, "ability_modifier.strength").value, 2, "the wielder's Strength +2");
+            row_of(&loaded, "combat.weapon_attack_bonus.longbowcomposite")
+        };
+        copy_overrides_write(&root, &sets_key("Longbow (Composite)", 0), |facts| facts.properties = vec!["EQMOD BOWSTR|+2".to_owned()]);
+        let rated_two = attack(&root);
+        copy_overrides_write(&root, &sets_key("Longbow (Composite)", 0), |facts| facts.properties = vec!["EQMOD BOWSTR|+4".to_owned()]);
+        let rated_four = attack(&root);
+        assert_eq!(rated_four.value, rated_two.value - 2, "{}", rated_four.detail);
+        assert!(rated_four.detail.contains("-2 Composite Bow Strength Rating: Strength +2 under the bow's rating +4"), "{}", rated_four.detail);
+        assert!(!rated_two.detail.contains("Composite Bow Strength Rating"), "{}", rated_two.detail);
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// A longbow held by a character of Strength -1 reads -1 on its damage total (CRB Chapter 8,
+    /// Strength Bonus: a bow takes a Strength penalty, never a bonus).
+    #[test]
+    fn a_longbow_held_by_a_weak_character_reads_the_strength_penalty_on_its_damage_total() {
+        let root = sets_root("longbow-strength-penalty", &[("Longbow", ActiveState::EquippedActive)]);
+        with_strength_score(&root, 6); // 8 with the Human +2
+        let loaded = load_saved_character_at_root(&root).unwrap();
+        assert_eq!(row_of(&loaded, "ability_modifier.strength").value, -1, "the wielder's Strength -1");
+        let total = row_of(&loaded, "combat.weapon_damage_total.longbow");
+        assert_eq!(total.value, -1, "{}", total.detail);
+        assert!(total.detail.starts_with("1d8-1:") && total.detail.contains("Bow: Strength penalty -1"), "{}", total.detail);
         std::fs::remove_dir_all(&root).ok();
     }
 
