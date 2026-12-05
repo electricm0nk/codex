@@ -1,0 +1,66 @@
+run_tests.sh: running on guest test-02 at 370bfc2e316dc3192efd5ed6ea35ca5e417ef2e7 plus the uncommitted tree
+   Compiling codex v0.1.0 (/home/ubuntu/trees/stc45-spells)
+    Finished `test` profile [optimized] target(s) in 45.05s
+     Running unittests src/lib.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/codex-b63d3f1d10a568ed)
+
+running 57 tests
+test rules_core::durability::resiliency_temp_hp_tests::investigator_resiliency_temp_hp_equals_investigator_level ... ok
+test rules_core::feat_effects::apg_acg_passive_bonus_tests::master_alchemist_grounds_its_single_craft_alchemy_skill ... ok
+test rules_core::archetype_resolver::tests::a_different_alchemist_archetype_does_not_claim_an_unrelated_slot ... ok
+test rules_core::damage_total::granted_attack_tests::only_an_alchemist_has_a_bomb_row ... ok
+test rules_core::damage_total::granted_attack_tests::an_alchemists_bomb_row_rolls_its_level_dice_plus_intelligence ... ok
+test rules_core::pilot_compute::class_alchemist_investigator::alchemist_archetype_slot_reachability_tests::an_unrelated_alchemist_archetype_leaves_poison_resistance_grounding_unchanged ... ok
+test rules_core::pilot_compute::class_alchemist_investigator::alchemist_archetype_slot_reachability_tests::a_bare_alchemist_grounds_the_real_poison_resistance_progression ... ok
+test rules_core::pilot_compute::class_alchemist_investigator::alchemist_archetype_slot_reachability_tests::a_plague_bringer_alchemist_supersedes_the_base_poison_resistance_in_real_compute_output ... ok
+test rules_core::pilot_compute::class_alchemist_investigator::alchemist_dispatch_widening_safety_tests::single_class_alchemist_active_mutagen_without_a_recognized_stat_choice_stays_blocked ... ok
+test rules_core::pilot_compute::class_alchemist_investigator::alchemist_dispatch_widening_safety_tests::non_alchemist_characters_spoofed_extracts_are_ignored ... ok
+test rules_core::pilot_compute::class_alchemist_investigator::alchemist_dispatch_widening_safety_tests::non_alchemist_characters_spoofed_mutagen_activation_is_ignored ... ok
+test rules_core::pilot_compute::class_alchemist_investigator::alchemist_dispatch_widening_safety_tests::single_class_alchemist_actively_mutated_with_constitution_choice_applies_the_correct_pair ... ok
+test rules_core::pilot_compute::class_alchemist_investigator::alchemist_dispatch_widening_safety_tests::single_class_alchemist_gets_the_unconditional_bomb_and_poison_resistance_facts ... ok
+test rules_core::pilot_compute::class_alchemist_investigator::alchemist_dispatch_widening_safety_tests::single_class_alchemist_actively_mutated_with_strength_choice_applies_real_bonuses ... ok
+test rules_core::pilot_compute::class_alchemist_investigator::alchemist_dispatch_widening_safety_tests::single_class_alchemist_over_prepared_at_an_extract_level_stays_blocked ... ok
+test rules_core::pilot_compute::class_alchemist_investigator::alchemist_dispatch_widening_safety_tests::single_class_alchemist_with_a_real_prepared_extract_grounds_the_posture_and_stays_blocked_on_other_features_only ... ok
+test rules_core::pilot_compute::class_alchemist_investigator::alchemist_dispatch_widening_safety_tests::single_class_alchemist_with_an_unrecorded_prepared_extract_stays_blocked ... ok
+test rules_core::pilot_compute::class_alchemist_investigator::alchemist_dispatch_widening_safety_tests::single_class_alchemist_with_zero_extracts_stays_blocked_on_the_prepared_extracts_diagnostic ... ok
+test rules_core::pilot_compute::class_alchemist_investigator::formula_book_size_tests::a_level_1_book_holds_two_plus_int_first_level_formulae ... ok
+test rules_core::pilot_compute::class_alchemist_investigator::formula_book_size_tests::each_level_after_the_first_adds_one_formula_of_a_creatable_level ... ok
+test rules_core::pilot_compute::class_alchemist_investigator::formula_book_size_tests::a_draft_alchemist_with_no_formulae_still_gets_its_book_size ... ok
+test rules_core::pilot_compute::class_alchemist_investigator::investigator_dispatch_widening_safety_tests::investigator_flat_formulas_match_the_corpus_at_a_higher_level ... ok
+test rules_core::pilot_compute::class_alchemist_investigator::formula_book_size_tests::a_draft_investigator_with_no_formulae_still_gets_its_book_size ... ok
+test rules_core::pilot_compute::class_alchemist_investigator::investigator_dispatch_widening_safety_tests::non_investigator_characters_spoofed_extracts_are_ignored ... ok
+test rules_core::pilot_compute::class_alchemist_investigator::investigator_dispatch_widening_safety_tests::non_investigator_characters_never_ground_investigator_explanations ... ok
+test rules_core::pilot_compute::class_alchemist_investigator::investigator_dispatch_widening_safety_tests::single_class_investigator_stays_blocked_on_other_features_only_with_all_three_flat_formulas_grounded ... ok
+test rules_core::pilot_compute::class_alchemist_investigator::investigator_dispatch_widening_safety_tests::single_class_investigator_over_prepared_at_an_extract_level_stays_blocked ... ok
+test rules_core::pilot_compute::class_alchemist_investigator::investigator_dispatch_widening_safety_tests::single_class_investigator_with_a_real_prepared_extract_grounds_the_posture_and_stays_blocked_on_other_features_only ... ok
+test rules_core::pilot_compute::class_alchemist_investigator::investigator_dispatch_widening_safety_tests::single_class_investigator_with_an_inaccessible_extract_level_stays_blocked ... ok
+test rules_core::pilot_compute::class_alchemist_investigator::investigator_dispatch_widening_safety_tests::single_class_investigator_with_zero_extracts_stays_blocked_on_the_prepared_extracts_diagnostic ... ok
+test rules_core::pilot_compute::class_alchemist_investigator::investigator_dispatch_widening_safety_tests::single_class_investigator_with_an_unrecorded_prepared_extract_stays_blocked ... ok
+test rules_core::pilot_compute::class_alchemist_investigator::alchemist_dispatch_widening_safety_tests::alchemist_bomb_damage_and_poison_resistance_match_the_real_corpus_progression ... ok
+test rules_core::pilot_compute::class_casting_tables::known_count_tests::an_investigator_with_the_psychic_detective_archetype_is_held_to_the_psychic_detective_known_count ... ok
+test rules_core::pilot_compute::class_dispatch::acg_class_chassis_dispatch_tests::investigator_alone_produces_real_pillar_explanations_under_the_satisfying_posture ... ok
+test rules_core::pilot_compute::class_dispatch::acg_class_chassis_dispatch_tests::investigator_stays_blocked_with_the_new_narrower_diagnostic_not_the_retired_one ... ok
+test rules_core::pilot_compute::class_dispatch::apg_class_chassis_dispatch_tests::alchemist_alone_produces_real_pillar_explanations_under_the_satisfying_posture ... ok
+test rules_core::pilot_compute::class_dispatch::apg_class_chassis_dispatch_tests::alchemist_stays_blocked_with_the_new_narrower_diagnostic_not_the_retired_one ... ok
+test rules_core::pilot_compute::class_casting_tables::granted_class_spell_rows_tests::an_investigator_with_the_psychic_detective_archetype_has_psychic_detective_spell_rows_and_no_extract_rows ... ok
+test rules_core::pilot_compute::feat_pillars::extra_resource_feat_tests::extra_inspiration_adds_three_uses_to_the_real_investigator_pool ... ok
+test rules_core::pilot_compute::feat_pillars::extra_resource_feat_tests::extra_bombs_adds_two_uses_to_the_real_alchemist_bomb_total ... ok
+test rules_core::pilot_compute::class_casting_tables::known_count_tests::a_tabled_caster_knowing_one_spell_past_its_table_is_refused_and_a_spells_known_grant_lifts_it ... ok
+test rules_core::pilot_compute::feat_pillars::opponent_conditioned_tier_zero_tests::investigator_studied_combat_grounds_its_bonus_and_an_unenforced_duration ... ok
+test rules_core::pilot_compute::feat_pillars::opponent_conditioned_tier_zero_tests::investigator_studied_strike_dice_cap_at_nine_and_start_at_fourth ... ok
+test rules_core::pilot_compute::feat_pillars::resiliency_talent_tests::investigator_resiliency_respects_its_own_level_3_talent_gate ... ok
+test rules_core::pilot_compute::skills_and_saves::selected_skill_class_skill_bonus_tests::investigator_gets_the_class_skill_bonus_on_climb_and_intimidate_but_not_swim ... ok
+test rules_core::pilot_compute::class_alchemist_investigator::investigator_dispatch_widening_safety_tests::investigator_poison_resistance_matches_the_real_corpus_tiers_not_the_scoping_docs_claim ... ok
+test rules_core::rules_catalog::apg::alchemist_spell_list::tests::a_genuinely_new_alchemist_only_spell_resolves_its_real_level ... ok
+test rules_core::rules_catalog::apg::alchemist_spell_list::tests::a_mod_grafted_core_rulebook_spell_resolves_with_the_mod_suffix_stripped ... ok
+test rules_core::rules_catalog::apg::alchemist_spell_list::tests::acg_book_extracts_are_present ... ok
+test rules_core::rules_catalog::apg::alchemist_spell_list::tests::an_unrelated_or_nonexistent_spell_resolves_to_none ... ok
+test rules_core::rules_catalog::apg::alchemist_spell_list::tests::contains_exactly_147_records_matching_the_raw_corpus_token_count ... ok
+test rules_core::rules_catalog::apg::alchemist_spell_list::tests::level_breakdown_matches_the_raw_corpus_exactly ... ok
+test rules_core::rules_catalog::apg::alchemist_spell_list::tests::no_duplicate_spell_names ... ok
+test rules_core::rules_catalog::apg::alchemist_spell_list::tests::spells_tagged_mid_list_in_their_classes_group_are_present ... ok
+test rules_core::pilot_compute::feat_pillars::resiliency_talent_tests::investigator_resiliency_grounds_only_when_explicitly_selected ... ok
+test rules_core::pilot_compute::feat_pillars::resiliency_talent_tests::non_investigator_never_grounds_investigator_resiliency ... ok
+test rules_core::pilot_compute::spellcasting::spellcasting_shaped_class_closure_tests::alchemist_feral_mutagen_discovery_grounds_from_its_own_grant_level ... ok
+
+test result: ok. 57 passed; 0 failed; 0 ignored; 0 measured; 3281 filtered out; finished in 3.54s
+

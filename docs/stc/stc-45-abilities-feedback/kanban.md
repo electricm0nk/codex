@@ -135,7 +135,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E8.7 | Casting rows the surfaces miss for five held casters | opus | complete | E8.1 | spells | 1 | — | B | `artifacts/epic_8/E8.7_cycle_receipt.md` / `02894fc3ac` |
 | E8.8 | Casting rows for the 17 casters the engine emits none for | opus | complete | E8.1 | spells | 1 | — | B | `artifacts/epic_8/E8.8_cycle_receipt.md` / `0aa4a3672f` |
 | E8.10 | Psionic powers on the spell surfaces (was E8.9) | opus | complete | E8.8, E8.6 | spells | 1 | sheet | B | `artifacts/epic_8/E8.10_cycle_receipt.md` / `c714a1f146`, `0c5261fedf` (14 of 14 psionic classes; census E8.9/E8.10 class rows 14 -> 0; power points are the base ladder summed, psion 20th base 32 -> 343) |
-| E8.11 | An archetype's granted casting class prints its spell rows | opus | todo | E8.6 | spells | 1 | — | B | |
+| E8.11 | An archetype's granted casting class prints its spell rows | opus | complete | E8.6 | spells | 1 | — | B | `artifacts/epic_8/E8.11_cycle_receipt.md` / `2d8e6eaef2`, `7e9d1d5a8a` (a held `SpellcastingLevels` rule gives a tabled caster its per-day and spells-known engine rows: Psychic Detective at Investigator 1 and 4, Vigilante Zealot/Warlock/Cabalist; the template's `SpellCell` -10 takes the Investigator's extracts; 15 granting rules counted: 5 covered, 5 owned-class, 5 monster (STC-47); root 8818, desktop 1572 passed, 0 failed; frontend 231/231) |
 | E8.MC | Merge check for Epic 8 | fable | todo | E8.6, E8.7, E8.8, E8.10, E8.11 | spells | all | — | B | |
 | E7.1 | Final acceptance, retrospective, sweep | fable | todo | E4.MC, E5.MC, E6.MC, E8.MC, C3 | main | all | gate | D | |
 | E7.2 | Release notes and the pointer | opus | todo | E7.1 | main | no | — | D | |
