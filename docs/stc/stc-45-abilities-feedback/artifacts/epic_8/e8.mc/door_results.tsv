@@ -4,3 +4,4 @@ id	host	guest	sha	clean	exit	seconds	command
 20261205T182626Z-2638204	guest	test-01	89bb2ba80b	False	1	21	bash -c cd apps/desktop && RUN_DESKTOP_AGENT=stc45-e8mc node scripts/ui-smoke/run.mjs --only sheet-spells-items-section-worn-helm
 20261205T190143Z-2690247	guest	test-01	ed9262c41e	False	1	3366	bash scripts/verify.sh --local -j 6 --only slow-list-check --only slow
 20261205T190229Z-2691454	guest	test-02	ed9262c41e	False	0	100	bash -c cd apps/desktop/src-tauri && cargo test --locked print_pf_blocks_spell -- --ignored --nocapture
+20261205T200221Z-2779834	guest	test-01	90c4184320	False	0	1415	bash scripts/verify.sh --local -j 6 --quick
