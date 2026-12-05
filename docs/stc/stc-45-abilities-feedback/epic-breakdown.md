@@ -393,6 +393,11 @@ character before any count (`artifacts/epic_2/E2.12_cycle_receipt.md`, the probe
 a change; E2.12's hub test (`pf1_adapter::tests::a_spell_past_the_known_count_of_a_tabled_caster_…`) runs over all
 ten and passes; then E2.12's row is `complete`. Or the operator rules a class out of the roster (D-22's alternative,
 quoted).
+**Ruling needed before dispatch (E2.12 attempt 3, 2026-12-05):** the pinned oracle forbids the "Human of each" build:
+Guardian and Spirit Naga are `TYPE:Monster` with `PRERACE:1,Naga (…)`; Sorcerer/Cleric (Arcane) and Psychic Detective are
+`VISIBLE:NO` with no `HD`, BAB or save bonus (Psychic Detective is reached by the Investigator archetype's
+`TEMPLATE:Psychic Detective`). A single-class chassis would be fabricated. The options are in
+`artifacts/epic_2/E2.12_cycle_receipt.md`, attempt 3.
 
 ### E2.7 — the note prints on the math sheet (opus; cargo 1)
 `print/blocks/math.rs:11-31` prints `row.derivation` only. Each grant's amount and note become part of the

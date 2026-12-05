@@ -156,6 +156,8 @@ Each is a cheap check of the pre-change tree, not the card's full acceptance com
 - **D-21 (E8.9): overruled by the operator** (see Operator replies). Powers are in scope: card E8.10.
 - **D-22 (E8.7, E8.8):** a class with no stated per-level spellbook number keeps the borrowed wizard rule, marked `borrowed`; the bestiary racial-caster classes stay in scope.
 
+**OPERATOR QUESTION, filed 2026-12-05 (E2.12 attempt 3; blocks E2.12, E2.13, and E2.8 behind them):** E2.12's known-count rule holds for all 10 tabled casters in the engine and for 6 through the hub. The other 4 cannot be built as E2.13 states ("a Human of each"): the pinned oracle makes Guardian Naga and Spirit Naga race-only monster classes (`b1_classes_race.lst:44,46,54,56`), and Sorcerer/Cleric (Arcane) and Psychic Detective hidden classes with no hit die, BAB or saves (`ce_classes_race.lst:135`, `oa_classes.lst:192`; Psychic Detective comes from the Investigator archetype, `oa_abilities_class.lst:1755`). Options: (1) [the agent's pick] E2.13 re-scoped to the Investigator archetype path for Psychic Detective; the three bestiary casters leave the hub roster under D-22's alternative, the engine rule keeping them; (2) E2.13 re-scoped to all four host paths (race and kit reach the engine does not have; likely several cards); (3) keep E2.13 as written (needs a fabricated chassis; not recommended).
+
 (A card that needs a ruling writes its question here: what blocks, what was tried, the exact ruling needed.)
 
 ### E1.7 — the rule differences, put once (D-5, Q-4; card E4.13n applies the replies)
@@ -218,6 +220,7 @@ changes Codex).
 | E2.11 | 2026-12-04 | complete (Allow Vows, a bare `CATEGORY:Internal` row the monk's automatic grant names, converts as `ultimate_magic:internal_flag:allow_vows`: a Vow Monk 20 picks a vow; 37 of 1173 `Internal` unresolved references are this shape, 36 resolved (Pathfinder 3695 → 3663 unresolved, Starfinder 271 → 152); Pathfinder `FOLLOWER:` rows convert, 1449 of 1786 (40 + 2 named defects, 295 in unloaded books): Companion Andoren Falconry granted, `printed rule`; census unreachable 2 → 0, `UNREACHABLE_CARDS` removed; data in place from 3 committed maps, 1854 rows; root 8768 / desktop 1547 passed) | `1c8ae58ede`, (this commit) | `artifacts/epic_2/E2.11_cycle_receipt.md` |
 | E2.12 | 2026-12-04 | declined (attempt 1, r8: 0 of 10 classes has an engine class list; the lists must go to `data/rules_tables/` and the card holds no `data` token while E3.6 r5 holds the lock; the lead picks: grant `data`, or order E2.12 after E4.1) | (this commit) | `artifacts/epic_2/E2.12_cycle_receipt.md` |
 | E2.12 | 2026-12-05 | partial (attempt 2, r9, data lock held 00:14 – end: 7 class lists to `data/rules_tables/` by script from a 3651-row map (E0.6 census, base or Standard-Summoner grants, books held, package keys); Guardian Naga, Spirit Naga, Sorcerer/Cleric (Arcane) read Sorcerer + Cleric; `diagnose_tabled_caster_known_counts` refuses one past the table, a `spells_known` grant lifts it: engine 10 of 10, hub path 6 of 10; the other 4 reach no class chassis (found E2.13); GRANT_TARGETS lists the 10; G-W5 PASS; root 8786 / desktop 1548 passed on test-01) | `de48cb1b1a`, (this commit) | `artifacts/epic_2/E2.12_cycle_receipt.md` |
+| E2.12 | 2026-12-05 | blocked-escalated (attempt 3, r9 re-dispatch, base `0bfc1c5d32`: no code change; attempt 2's remainder is the hub half of guardian_naga, spirit_naga, sorcerer_cleric_arcane, psychic_detective; the oracle makes all four host-only classes (naga race, creature kit, Investigator archetype), so E2.13's "Human of each" acceptance needs a fabricated chassis; operator ruling needed, options in the receipt) | (this commit) | `artifacts/epic_2/E2.12_cycle_receipt.md` |
 
 ## Epic reports
 
@@ -420,6 +423,7 @@ folder). The tree and branch stay for E7.1.
 
 ## Open blockers
 
+- **E2.12 — attempt 3 (r9 re-dispatch, no commit of code).** Blocked on the operator question above (the four host-only casters). E2.12 stays open; E2.13 waits on the same ruling; E2.8 depends on E2.12.
 - **E2.4 — attempt 2 (`3075f3658e`, run r6).** D-25 applied: Divine Hunter ~ Otherworldly Companion is `printed rule`;
   `UNREACHABLE_CARDS` names Resonant Power `E2.9` and Vow Monk `E2.11`. **Companion Andoren Falconry is not closed:** its
   line is open, but no converted record grants it (PCGen: `iswg_companionmods.lst:7` `FOLLOWER:AndorenFalconry=1`; the
