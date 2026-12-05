@@ -26,7 +26,6 @@ import {
 } from './racialTraitsModel';
 import type { RaceSelectionResponse } from '../boundary/loadAlternateRacialTraits';
 import { buildWeaponsTabSurface, ABSENT as ABSENT_FACET, type WeaponRow } from './weaponsTabModel';
-import { buildSpellsPerDaySurface } from './spellsPerDayModel';
 import type {
   AbilityScoresDto,
   CorpusDerivedDto,
@@ -48,7 +47,8 @@ import { EMPTY_CUSTOM, customIsEmpty, customOverrides, savedIntelligenceModifier
 import { loadCharacterCustom, saveCharacterCustom } from '../boundary/characterCustom';
 import { DEFAULT_PRICE_MODE, type PriceMode } from './priceMode';
 import { attachEquipmentModifier } from '../boundary/attachEquipmentModifier';
-import { addSpellSelection } from '../boundary/addSpellSelection';
+import { addSpellSelection, type SpellWayInDto } from '../boundary/addSpellSelection';
+import { listProgressionLedger } from '../boundary/listProgressionLedger';
 import { recordAndPrepareSpellSelection } from '../boundary/recordAndPrepareSpellSelection';
 import { addFeatSelection } from '../boundary/addFeatSelection';
 import {
@@ -83,11 +83,14 @@ import {
 import { describeFeatTarget, mergeChosenFeatTarget, resolveSelectedFeatEntries } from './featsTabModel';
 import {
   buildSpellPickerOffering,
+  castableSpellLevels,
+  copiedSpellKeys,
   describeSpellAcquisition,
   describeSpellSchoolAndLevel,
   resolveSelectedSpellEntries,
   spellLevelSections,
   spellSourceClassIds,
+  spellbookClass,
 } from './spellsTabModel';
 import { buildPetsTabView } from './petsTabModel';
 import { buildSaveRows } from './defenseSavesModel';
@@ -1024,11 +1027,12 @@ function UnresolvedNotice(props: { ids: string[]; kind: 'spell' | 'item' }) {
  * arbitration — each row answers for its own class. See `spellsTabModel.ts`.
  */
 function SpellsTab(props: {
+  characterId: string;
   spellsSelected: SpellSelectionDto[];
   /** What the character holds under an override; a spell saved under the override's source shows its flag. */
   admitted: AdmittedRecordDto[];
   corpusDerived: CorpusDerivedDto | undefined;
-  /** Drives the spells-per-day block — see `spellsPerDayModel.ts`. */
+  /** Drives each section's per-day, known and spellbook lines — see `spellLevelSections`. */
   explanations: readonly ExplanationDto[];
   /**
    * Carries `snapshot.spellbook` — the real spell save DCs and slot
@@ -1046,7 +1050,8 @@ function SpellsTab(props: {
   routedClass: { classId: string; classLabel: string } | null;
   /** The spell override is on: a class that does not cast can still be offered "Add Spell". */
   admitsAnySpell: boolean;
-  onAddSpell: () => void;
+  /** Opens the spell picker: `null` is "Add Spell"; a spellbook class has "add" and "copy". */
+  onAddSpell: (wayIn: SpellWayInDto | null) => void;
   /**
    * Forgets the spell for that row's own source class, in every
    * acquisition mode it was recorded in — a spell known and prepared is
@@ -1113,16 +1118,32 @@ function SpellsTab(props: {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sourceClassKey]);
 
+  // Each spellbook spell's way in is in the level history; re-read whenever the held spells change.
+  const [copied, setCopied] = useState<ReadonlySet<string> | null>(null);
+  const spellsKey = props.spellsSelected.map((spell) => `${spell.sourceClassId}|${spell.spellId}|${spell.acquisitionMode}`).join(';');
+  useEffect(() => {
+    let cancelled = false;
+    // The old answer is stale once the spells change: claim nothing until the new one is read.
+    setCopied(null);
+    listProgressionLedger(props.characterId)
+      .then((ledger) => {
+        if (!cancelled) setCopied(copiedSpellKeys(ledger));
+      })
+      .catch(() => {
+        // No way in and no book room is claimed without the history that states them.
+        if (!cancelled) setCopied(null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [props.characterId, spellsKey]);
+
   const rows = resolveSelectedSpellEntries(props.spellsSelected, catalog ?? [], classSpellLevels);
-  const sections = spellLevelSections(rows, props.explanations);
+  const sections = spellLevelSections(rows, props.explanations, copied);
+  const keepsSpellbook = routedClassId !== null && spellbookClass(props.explanations, routedClassId);
   const addSpell = resolveAddSpellAffordance(props.routedClass, classSpellLevels, props.admitsAnySpell);
   const schools = props.corpusDerived?.schoolCoverage ?? [];
   const spellbook = props.snapshot?.spellbook;
-  // Real `class_spell.*.<total|base>_<spells|extracts>_per_day.*` records,
-  // for whichever casters this build actually grounds — replacing a
-  // hardcoded Wizard-only, levels-1-to-9 table that used to live in
-  // `characterProgression.ts`.
-  const spellsPerDay = buildSpellsPerDaySurface(props.explanations);
 
   return (
     <div>
@@ -1157,41 +1178,6 @@ function SpellsTab(props: {
         </div>
       )}
 
-      {spellsPerDay.isEmpty ? null : (
-        <div style={{ borderBottom: '1px solid var(--color-border)', margin: '0 0 1rem', paddingBottom: '0.75rem' }}>
-          <p style={{ color: 'var(--color-text-muted)', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.04em', margin: '0 0 0.4rem', textTransform: 'uppercase' }}>
-            Spells per day
-          </p>
-          {spellsPerDay.rows.map((row) => (
-            <div key={`${row.classToken}-${row.spellLevel}`} style={{ padding: '0.3rem 0' }}>
-              <span style={{ color: 'var(--color-text-muted)', fontSize: '0.72rem', marginRight: '0.5rem', textTransform: 'capitalize' }}>
-                {row.classToken}
-              </span>
-              <span style={{ color: 'var(--color-text)', fontSize: '0.85rem' }}>
-                {row.spellLevel === 0 ? 'Cantrips' : `Level ${row.spellLevel}`}
-              </span>
-              <span style={{ color: 'var(--color-accent)', fontSize: '0.85rem', fontWeight: 800, marginLeft: '0.5rem' }}>
-                {row.count}
-              </span>
-              {/*
-                A base count is not a total: the engine grounded the class
-                table's own column but not the casting stat's bonus spells.
-                Saying so is cheaper than showing a number that quietly
-                means something else.
-              */}
-              {row.basis === 'base' ? (
-                <span style={{ color: 'var(--color-text-faint)', fontSize: '0.68rem', marginLeft: '0.4rem' }}>
-                  (class table only — bonus spells not included)
-                </span>
-              ) : null}
-              {/* The engine's own derivation, verbatim. */}
-              <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.68rem', margin: '0.1rem 0 0' }}>
-                {row.detail}
-              </p>
-            </div>
-          ))}
-        </div>
-      )}
       {/* Each row's level now comes from the per-class spell list for that
           row's own `sourceClassId`, via `list_class_spell_levels` — so a
           Wizard reads Hideous Laughter (`CLASSES:Bard=1|Sorcerer,Wizard=2`)
@@ -1212,9 +1198,20 @@ function SpellsTab(props: {
         </p>
       ) : (
         <div style={{ alignItems: 'center', display: 'flex', flexDirection: 'column', gap: '0.4rem', marginBottom: '1.25rem' }}>
-          <button type="button" onClick={props.onAddSpell} style={addItemButtonStyle}>
-            Add Spell
-          </button>
+          {keepsSpellbook ? (
+            <div style={{ display: 'flex', gap: '0.5rem' }}>
+              <button type="button" onClick={() => props.onAddSpell('add')} style={addItemButtonStyle}>
+                Add to spellbook
+              </button>
+              <button type="button" onClick={() => props.onAddSpell('copy')} style={addItemButtonStyle}>
+                Copy from a spellbook
+              </button>
+            </div>
+          ) : (
+            <button type="button" onClick={() => props.onAddSpell(null)} style={addItemButtonStyle}>
+              Add Spell
+            </button>
+          )}
           {addSpell.kind === 'OfferedUningested' ? (
             <p style={{ color: 'var(--color-text-muted)', fontSize: '0.72rem', margin: 0, textAlign: 'center' }}>{addSpell.note}</p>
           ) : null}
@@ -1227,7 +1224,7 @@ function SpellsTab(props: {
           <section key={section.heading} aria-label={section.heading} style={{ marginBottom: '1rem' }}>
             <h4 style={{ alignItems: 'baseline', borderBottom: '1px solid var(--color-border)', display: 'flex', gap: '0.6rem', margin: '0 0 0.25rem', paddingBottom: '0.2rem' }}>
               <span style={{ fontSize: '0.85rem', fontWeight: 800 }}>{section.heading}</span>
-              {section.known.map((line) => (
+              {[...section.perDay, ...section.known, ...section.spellbook].map((line) => (
                 <span key={line} style={{ color: 'var(--color-text-muted)', fontSize: '0.72rem', fontWeight: 400 }}>{line}</span>
               ))}
             </h4>
@@ -1244,6 +1241,9 @@ function SpellsTab(props: {
                 {row.sourceClassId.startsWith('override:')
                   ? flagsOf(props.admitted, 'spell', row.raw).map((flag) => <OverrideTag key={flag} flag={flag} />)
                   : null}
+                {row.notCastableYet ? (
+                  <span style={{ color: 'var(--color-warning, var(--color-accent))', fontSize: '0.7rem', fontWeight: 700, marginLeft: '0.5rem' }}>not castable yet</span>
+                ) : null}
               </span>
               <button
                 type="button"
@@ -2636,6 +2636,8 @@ export function CharacterSheet(props: {
   // add-equipment, add-spell) — one error slot, not three near-duplicates,
   // since only one mutation can be in flight from this sheet at a time.
   const [mutationError, setMutationError] = useState<string | null>(null);
+  // Which way the open spell picker puts a spell into a spellbook; `null` for a class with no book.
+  const [spellWayIn, setSpellWayIn] = useState<SpellWayInDto | null>(null);
   const [itemPickerOpen, setItemPickerOpen] = useState<
     'spell' | 'feat' | 'featTarget' | 'modifier' | null
   >(null);
@@ -3165,7 +3167,9 @@ export function CharacterSheet(props: {
       return mapSpellCatalogEntries(catalog.entries);
     }
     const levels = await loadClassSpellLevels([routing.primaryClassId]);
-    return buildSpellPickerOffering(catalog.entries, levels.classes, routing.primaryClassId);
+    // "Add to spellbook" offers only the levels the class casts now; a copy, any level on its list.
+    const onlyLevels = spellWayIn === 'add' ? castableSpellLevels(engineRecords.explanations, routing.primaryClassId) : undefined;
+    return buildSpellPickerOffering(catalog.entries, levels.classes, routing.primaryClassId, onlyLevels);
   }
 
   async function handleAddSpell(entry: ItemPickerEntry) {
@@ -3203,6 +3207,7 @@ export function CharacterSheet(props: {
             characterId: props.row.characterId,
             spellId: entry.key,
             sourceClassId: primaryClassId,
+            wayIn: spellWayIn ?? 'add',
             savedAt: new Date().toISOString(),
           })
         : await addSpellSelection({
@@ -3213,6 +3218,7 @@ export function CharacterSheet(props: {
             // access to this spell" without picking a prepared-caster's
             // daily list — out of scope for a search-and-select picker.
             acquisitionMode: 'Known',
+            wayIn: spellWayIn ?? 'add',
             savedAt: new Date().toISOString(),
           });
       // Mirrors exactly what the mutation itself appended — never
@@ -4106,7 +4112,9 @@ export function CharacterSheet(props: {
     ? `Pick a feat — level ${pendingFeatLevelUp.newClassLevel}`
     : pendingModifierAttachment
       ? `Attach modifier — ${pendingModifierAttachment.title}`
-      : itemPickerConfig?.title ?? '';
+      : itemPickerOpen === 'spell' && spellWayIn !== null
+        ? spellWayIn === 'add' ? 'Add to spellbook' : 'Copy from a spellbook'
+        : itemPickerConfig?.title ?? '';
 
   /** The content of one sheet tab; used by the on-screen tab panel and by every printed tab section. */
   /** One registered sheet box (`SHEET_LAYOUT`). Moving a box is an edit to its entry there. */
@@ -4376,6 +4384,7 @@ export function CharacterSheet(props: {
                   />
                 ) : name === 'Spells' ? (
                   <SpellsTab
+                    characterId={props.row.characterId}
                     spellsSelected={props.detail?.spellsSelected ?? []}
                     admitted={engineRecords.admittedUnderOverride}
                     admitsAnySpell={customOverrides(custom).spellsOutsideClassList}
@@ -4383,7 +4392,10 @@ export function CharacterSheet(props: {
                     snapshot={props.detail?.snapshot}
                     explanations={engineRecords.explanations}
                     routedClass={spellRoutedClass}
-                    onAddSpell={() => setItemPickerOpen('spell')}
+                    onAddSpell={(wayIn) => {
+                      setSpellWayIn(wayIn);
+                      setItemPickerOpen('spell');
+                    }}
                     onRemoveSpell={(spellId, sourceClassId) =>
                       void handleRemoveSpell(spellId, sourceClassId)
                     }

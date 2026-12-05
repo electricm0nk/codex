@@ -696,6 +696,8 @@ pub struct ProgressionSpellDto {
     /// The spell's id is the catalog's key, which is what the sheet's Spells tab prints.
     pub id: String,
     pub class_id: Option<String>,
+    /// How it came into a spellbook: the Spells tab shows it on each spellbook spell.
+    pub way_in: SpellWayIn,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
@@ -777,7 +779,7 @@ fn add_choice(into: &mut ProgressionChoicesDto, row: &LedgerEntryDto, feat_names
             let name = feat_names.iter().find(|(key, _)| feat_identity::same(key, &row.id)).map_or_else(|| row.id.clone(), |(_, name)| name.clone());
             into.feats.push(ProgressionFeatDto { id: row.id.clone(), name, target: row.target.clone() });
         }
-        LedgerKind::Spell => into.spells.push(ProgressionSpellDto { id: row.id.clone(), class_id: row.target.clone() }),
+        LedgerKind::Spell => into.spells.push(ProgressionSpellDto { id: row.id.clone(), class_id: row.target.clone(), way_in: row.way_in }),
         LedgerKind::SkillRank => match into.ranks.iter_mut().find(|skill| skill.skill_id.eq_ignore_ascii_case(&row.id)) {
             Some(skill) => skill.ranks += 1,
             None => into.ranks.push(ProgressionRanksDto { skill_id: row.id.clone(), ranks: 1 }),
@@ -984,5 +986,17 @@ mod tests {
             let can_cast = |spell_level: u8| slots.levels[1].can_cast.contains(&(class_id.to_owned(), spell_level));
             assert!(can_cast(1), "{class_id} states no 1st-level casting at 20: {:?}", slots.levels[1].can_cast);
         }
+    }
+
+    /// The Spells tab reads each spellbook spell's way in from the level history it already serves.
+    #[test]
+    fn the_level_history_serves_each_spells_way_in() {
+        let row = |id: &str, way_in| LedgerEntryDto { kind: LedgerKind::Spell, id: id.to_owned(), target: Some("class:wizard".to_owned()), taken_at_level: Some(1), assigned_on_upgrade: false, way_in };
+        let mut choices = ProgressionChoicesDto::default();
+        add_choice(&mut choices, &row("Shield", SpellWayIn::Add), &[]);
+        add_choice(&mut choices, &row("Cone of Cold", SpellWayIn::Copy), &[]);
+        let wire = serde_json::to_value(&choices.spells).unwrap();
+        assert_eq!(wire[0]["wayIn"], "add");
+        assert_eq!(wire[1]["wayIn"], "copy", "{wire}");
     }
 }

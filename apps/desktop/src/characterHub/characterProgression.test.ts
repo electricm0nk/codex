@@ -53,7 +53,7 @@ function verifiesALevelReadsAsItsChoicesAndGains() {
       { id: 'feat:weapon_focus', name: 'Weapon Focus', target: 'Longsword' },
       { id: 'feat:dodge', name: 'Dodge', target: null },
     ],
-    spells: [{ id: 'Magic Missile', classId: 'class:wizard' }],
+    spells: [{ id: 'Magic Missile', classId: 'class:wizard', wayIn: 'add' }],
     ranks: [
       { skillId: 'skill:knowledge_arcana', ranks: 3 },
       { skillId: 'skill:climb', ranks: 1 },

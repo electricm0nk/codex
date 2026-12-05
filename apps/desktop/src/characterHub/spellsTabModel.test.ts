@@ -1,10 +1,15 @@
 import {
+  buildSpellPickerOffering,
+  castableSpellLevels,
+  copiedSpellKeys,
   describeSpellAcquisition,
   describeSpellSchoolAndLevel,
   resolveSelectedSpellEntries,
   spellLevelSections,
   spellSourceClassIds,
+  spellbookClass,
 } from './spellsTabModel';
+import type { ProgressionLedgerDto } from '../boundary/listProgressionLedger';
 import type { ExplanationDto } from '../boundary/loadSavedCharacterDetail';
 import type { SpellCatalogEntryDto } from '../boundary/loadSpellCatalog';
 import type { ClassSpellLevelsDto } from '../boundary/loadClassSpellLevels';
@@ -446,7 +451,133 @@ function verifiesEachSpellShowsItsComponentCodes() {
   assertEqual(rows[1].components, null, 'a record without codes carries null, never a guessed code');
 }
 
+/** An engine row in the given id, as the saved detail serves it. */
+function engineRow(id: string, value: number): ExplanationDto {
+  return { id, value, detail: 'engine row' } as ExplanationDto;
+}
+
+/** A spellbook caster's catalog: two 1st-level spells, a 3rd and a 5th. */
+const BOOK_CATALOG: SpellCatalogEntryDto[] = [
+  CATALOG[0],
+  CATALOG[1],
+  { key: 'Fireball', book: 'CRB', school: 'Evocation', level: 3, description: '1d6 damage per level, 20-ft. radius.', duration: null, range: null },
+  { key: 'Cone of Cold', book: 'CRB', school: 'Evocation', level: 5, description: '1d6/level cold damage.', duration: null, range: null },
+];
+
+/** A ledger whose only copied spell is `spellId` for `classId`; every other spell came in by "add". */
+function ledgerCopying(classId: string, spellId: string): ProgressionLedgerDto {
+  return {
+    levels: [],
+    withoutLevel: {
+      feats: [],
+      spells: [
+        { id: 'Shield', classId, wayIn: 'add' },
+        { id: spellId, classId, wayIn: 'copy' },
+      ],
+      ranks: [],
+      abilityIncreases: [],
+    },
+  };
+}
+
+/**
+ * A Wizard 3: the engine's per-day rows for levels 0-2 (the levels it casts) and its spellbook rows
+ * (every cantrip; 7 of level 1 or higher; 2 of level 2 or higher). Two 1st-level spells were added,
+ * a 5th-level one copied from a found book.
+ */
+function verifiesAWizardTabHoldsPerDayNumbersBookRoomAndMarksACopiedSpellItCannotCastYet() {
+  const explanations = [
+    engineRow('class_spell.wizard.total_spells_per_day.spell_level_0', 4),
+    engineRow('class_spell.wizard.total_spells_per_day.spell_level_1', 3),
+    engineRow('class_spell.wizard.total_spells_per_day.spell_level_2', 2),
+    engineRow('class_spell.wizard.spellbook_size.spell_level_0', 21),
+    engineRow('class_spell.wizard.spellbook_size.spell_level_1_and_higher', 7),
+    engineRow('class_spell.wizard.spellbook_size.spell_level_2_and_higher', 2),
+  ];
+  const levels: ClassSpellLevelsDto[] = [
+    {
+      classId: 'class:wizard',
+      known: true,
+      spellcasting: 'listIngested',
+      spellType: 'Arcane',
+      entries: [{ key: 'Shield', level: 1 }, { key: 'Magic Missile', level: 1 }, { key: 'Fireball', level: 3 }, { key: 'Cone of Cold', level: 5 }],
+    },
+  ];
+  const rows = resolveSelectedSpellEntries([selection('Shield'), selection('Magic Missile'), selection('Cone of Cold')], BOOK_CATALOG, levels);
+  const sections = spellLevelSections(rows, explanations, copiedSpellKeys(ledgerCopying('class:wizard', 'Cone of Cold')));
+
+  assertEqual(sections.map((section) => section.heading).join('|'), 'Level 0|Level 1|Level 2|Level 5', 'a section for every castable level, and one for the copied spell');
+  for (const [index, count] of [4, 3, 2].entries()) {
+    assertEqual(sections[index].perDay.join('|'), `Wizard: ${count} per day`, `level ${index} states the engine's per-day number`);
+  }
+  assertEqual(sections[3].perDay.length, 0, 'a level the wizard cannot cast has no per-day number');
+  assertEqual(sections[0].spellbook.join('|'), 'Wizard: 21 of 21 left at this level', 'every cantrip still fits');
+  assertEqual(sections[1].spellbook.join('|'), 'Wizard: 5 of 7 left at this level', 'two added 1st-level spells take two of the seven');
+  assertEqual(sections[2].spellbook.join('|'), 'Wizard: 2 of 2 left at this level', 'the level-2 bound is its own row');
+  assertEqual(sections[3].spellbook.length, 0, 'no room is stated at a level the class does not add to yet');
+
+  const cone = sections[3].rows[0];
+  assertEqual(cone.name, 'Cone of Cold', 'the copied level-5 spell is in the spellbook');
+  assert(cone.notCastableYet, 'a level-5 spell on a wizard 3 is marked not castable yet');
+  assertEqual(cone.wayIn, 'copy', 'the copied spell shows its way in');
+  assertEqual(describeSpellAcquisition(cone), 'Known · Wizard · copied from a spellbook', 'the row reads its way in');
+  const shield = sections[1].rows[0];
+  assert(!shield.notCastableYet, 'a 1st-level spell is castable');
+  assertEqual(describeSpellAcquisition(shield), 'Known · Wizard · added to the spellbook', 'an added spell reads so');
+}
+
+/** The same test for a Magus 4 (E8.1's spellbook kind), its ids namespaced by its book. */
+function verifiesAMagusTabHoldsPerDayNumbersAndMarksACopiedSpellItCannotCastYet() {
+  const explanations = [
+    engineRow('class_spell.um.magus.total_spells_per_day.spell_level_0', 4),
+    engineRow('class_spell.um.magus.total_spells_per_day.spell_level_1', 3),
+    engineRow('class_spell.um.magus.spellbook_size.spell_level_0', 0),
+    engineRow('class_spell.um.magus.spellbook_size.spell_level_1_and_higher', 8),
+  ];
+  const levels: ClassSpellLevelsDto[] = [
+    { classId: 'class:magus', known: true, spellcasting: 'listIngested', spellType: 'Arcane', entries: [{ key: 'Shield', level: 1 }, { key: 'Fireball', level: 3 }] },
+  ];
+  const rows = resolveSelectedSpellEntries([selection('Shield', 'Known', 'class:magus'), selection('Fireball', 'Known', 'class:magus')], BOOK_CATALOG, levels);
+  const sections = spellLevelSections(rows, explanations, copiedSpellKeys(ledgerCopying('class:magus', 'Fireball')));
+  assertEqual(sections.map((section) => section.heading).join('|'), 'Level 0|Level 1|Level 3', 'every castable level, and the copied spell');
+  assertEqual(sections[0].perDay.join('|'), 'Magus: 4 per day', 'level 0 per day');
+  assertEqual(sections[1].perDay.join('|'), 'Magus: 3 per day', 'level 1 per day');
+  assertEqual(sections[1].spellbook.join('|'), 'Magus: 7 of 8 left at this level', 'a copied spell takes no room');
+  assert(sections[2].rows[0].notCastableYet, 'a level-3 spell on a magus 4 is marked not castable yet');
+  assertEqual(sections[2].rows[0].wayIn, 'copy', 'the copied spell shows its way in');
+  assert(spellbookClass(explanations, 'class:magus'), 'the magus keeps a spellbook');
+  assertEqual(castableSpellLevels(explanations, 'class:magus').join('|'), '0|1', 'the levels the magus casts now');
+}
+
+/** A caster with no spellbook shows no way in and no mark: knowing a spell is not copying one. */
+function verifiesACasterWithoutASpellbookShowsNoWayInOrMark() {
+  const levels: ClassSpellLevelsDto[] = [
+    { classId: 'class:sorcerer', known: true, spellcasting: 'listIngested', spellType: 'Arcane', entries: [{ key: 'Shield', level: 1 }] },
+  ];
+  const rows = resolveSelectedSpellEntries([selection('Shield', 'Known', 'class:sorcerer')], CATALOG, levels);
+  const sections = spellLevelSections(rows, [engineRow('class_chassis.sorcerer.spontaneous.total_spells_per_day.spell_level_1', 3)], copiedSpellKeys(ledgerCopying('class:sorcerer', 'Shield')));
+  assertEqual(sections[0].rows[0].wayIn, null, 'no way in for a class with no book');
+  assert(!sections[0].rows[0].notCastableYet, 'no mark for a class with no book');
+  assertEqual(sections[0].spellbook.length, 0, 'no book room for a class with no book');
+  assert(!spellbookClass([], 'class:sorcerer'), 'a sorcerer keeps no spellbook');
+}
+
+/** "Add to spellbook" offers only the levels the class casts now; "Copy from a spellbook" any level on its list. */
+function verifiesTheAddWayOffersOnlyCastableLevelsAndTheCopyWayEveryLevel() {
+  const levels: ClassSpellLevelsDto[] = [
+    { classId: 'class:wizard', known: true, spellcasting: 'listIngested', spellType: 'Arcane', entries: [{ key: 'Shield', level: 1 }, { key: 'Cone of Cold', level: 5 }] },
+  ];
+  const added = buildSpellPickerOffering(BOOK_CATALOG, levels, 'class:wizard', [0, 1, 2]);
+  assertEqual(added.map((entry) => entry.key).join('|'), 'Shield', 'the add way leaves out a level the wizard cannot cast yet');
+  const copied = buildSpellPickerOffering(BOOK_CATALOG, levels, 'class:wizard');
+  assertEqual(copied.map((entry) => entry.key).join('|'), 'Shield|Cone of Cold', 'the copy way offers every level on the list');
+}
+
 async function main() {
+  verifiesAWizardTabHoldsPerDayNumbersBookRoomAndMarksACopiedSpellItCannotCastYet();
+  verifiesAMagusTabHoldsPerDayNumbersAndMarksACopiedSpellItCannotCastYet();
+  verifiesACasterWithoutASpellbookShowsNoWayInOrMark();
+  verifiesTheAddWayOffersOnlyCastableLevelsAndTheCopyWayEveryLevel();
   verifiesTheTabHasOneSectionPerSpellLevelInLevelOrder();
   verifiesACasterWhoKnowsSpellsReadsKnownNOfMPerLevel();
   verifiesARowWithNoClassLevelIsSectionedApartNotGuessed();
