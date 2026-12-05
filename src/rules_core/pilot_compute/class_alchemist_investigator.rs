@@ -1790,11 +1790,10 @@ pub(super) fn ground_or_block_investigator_class_features(
     for (index, column) in base_extracts_per_day.iter_mut().enumerate() {
         *column = column.map(|count| count + cells[index + 1]).filter(|count| *count >= 0);
     }
-    let casts_extracts = base_extracts_per_day.iter().any(Option::is_some);
-    let holds_extracts = input.chosen.spells_selected.iter().any(|s| s.source_class_id == INVESTIGATOR_CLASS_ID);
-
-    // Brief 1 F7: the formula book's size, stated whether or not any formula is recorded yet.
-    if casts_extracts {
+    // An Investigator whose extracts a template takes every column of has no formula book, slots or
+    // preparation to ground or refuse; extracts recorded before the archetype stay recorded, unpoliced.
+    if base_extracts_per_day.iter().any(Option::is_some) {
+        // Brief 1 F7: the formula book's size, stated whether or not any formula is recorded yet.
         ground_formula_book_size(
             "acg.investigator",
             "Investigator",
@@ -1803,28 +1802,21 @@ pub(super) fn ground_or_block_investigator_class_features(
             investigator_base_extracts_per_day,
             explanations,
         );
-    }
 
-    // An Investigator whose extracts a template takes, holding none, has nothing to ground or refuse.
-    let extract_unmet = if casts_extracts || holds_extracts {
-        unmet_investigator_extract_conditions(input, level, ability_modifiers, base_extracts_per_day)
-    } else {
-        Vec::new()
-    };
-    if extract_unmet.is_empty() {
-        if casts_extracts {
+        let extract_unmet = unmet_investigator_extract_conditions(input, level, ability_modifiers, base_extracts_per_day);
+        if extract_unmet.is_empty() {
             ground_investigator_prepared_extracts(input, level, ability_modifiers, base_extracts_per_day, explanations);
+        } else {
+            diagnostics.push(ComputationDiagnostic {
+                id: "class_spell.acg.investigator.prepared_extracts.unsupported".to_owned(),
+                message: format!(
+                    "Investigator remains blocked on its prepared extract / daily preparation / \
+                     extract slot posture burden: {}",
+                    extract_unmet.join("; ")
+                ),
+                claim_blocking: true,
+            });
         }
-    } else {
-        diagnostics.push(ComputationDiagnostic {
-            id: "class_spell.acg.investigator.prepared_extracts.unsupported".to_owned(),
-            message: format!(
-                "Investigator remains blocked on its prepared extract / daily preparation / \
-                 extract slot posture burden: {}",
-                extract_unmet.join("; ")
-            ),
-            claim_blocking: true,
-        });
     }
 
     push_investigator_other_features_deferred_diagnostic(input, level, diagnostics);
