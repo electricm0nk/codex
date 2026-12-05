@@ -32,7 +32,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | C2 | The "retire in 0.46" markers say 0.47 | sonnet | complete | E0.MC | main | no | — | A | |
 | C3 | The test guest is the fast lane: one door for tests, guest first | opus | complete | C2 | main | 1 | gate | A | `artifacts/cycle_0/C3_cycle_receipt.md` |
 | C4 | The 0.45 bump reaches the publish stamp, the version test and the label fixtures; the slow list check joins the quick set | sonnet | complete | C1 | main | 1 | gate | A | `artifacts/cycle_0/C4_cycle_receipt.md` |
-| C5 | The smoke runner fails a row whose native folder pick lands outside the run's data root | opus | todo | — | main | 1 | — | B | |
+| C5 | The smoke runner fails a row whose native folder pick lands outside the run's data root | opus | complete | — | main | 1 | — | B | `artifacts/epic_c/C5_cycle_receipt.md` |
 | E0.1 | The wait helper | sonnet | complete | C0 | main | no | — | A | `artifacts/epic_0/E0.1_cycle_receipt.md` / `d9e82cd30b` |
 | E0.2 | The busy mark in timing | sonnet | complete | E0.1 | main | no | — | A | `artifacts/epic_0/E0.2_cycle_receipt.md` / `413934bd06` |
 | E0.3 | The run script reads the board; closure list first; receipt scope | opus | complete | E0.2 | main | no | — | A | `artifacts/epic_0/E0.3_cycle_receipt.md` / `b615b62e45` |
