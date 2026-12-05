@@ -2377,7 +2377,7 @@ gunslinger	weapon.pistol#2.crit	20	absent	second-copy-of-a-weapon	sheet
 gunslinger	weapon.pistol#2.damage	1d8	absent	second-copy-of-a-weapon	sheet
 gunslinger	weapon.pistol#2.mult	4	absent	second-copy-of-a-weapon	sheet
 gunslinger	weapon.pistol#2.range	20	absent	second-copy-of-a-weapon	sheet
-gunslinger	weapon.pistol.attack.0	4	9	firearm-attack	sheet
+gunslinger	weapon.pistol.attack.0	4	3	weapon-attack-total	sheet
 gunslinger	weapon.pistol.basedamage	1d8	absent	weapon-line-parts-no-engine-row	sheet
 gunslinger	weapon.pistol.category	Exotic-Ranged	absent	weapon-line-parts-no-engine-row	sheet
 gunslinger	weapon.pistol.mult	4	absent	weapon-line-parts-no-engine-row	sheet
@@ -2874,7 +2874,6 @@ investigator	weapon.cold_dagger_iron_thrown.crit	19-20	absent	weapon-row-names-t
 investigator	weapon.cold_dagger_iron_thrown.damage	1d4	absent	weapon-row-names-the-base-weapon	sheet
 investigator	weapon.cold_dagger_iron_thrown.mult	2	absent	weapon-row-names-the-base-weapon	sheet
 investigator	weapon.cold_dagger_iron_thrown.range	10	absent	weapon-row-names-the-base-weapon	sheet
-investigator	weapon.rapier.attack.0	4	8	two-weapon-penalty-not-in-the-weapon-row	sheet
 investigator	weapon.rapier.basedamage	1d6	absent	weapon-line-parts-no-engine-row	sheet
 investigator	weapon.rapier.category	Martial-Melee	absent	weapon-line-parts-no-engine-row	sheet
 investigator	weapon.rapier.mult	2	absent	weapon-line-parts-no-engine-row	sheet
@@ -3945,6 +3944,7 @@ ninja	weapon.shuriken.basedamage	1d2	absent	weapon-line-parts-no-engine-row	shee
 ninja	weapon.shuriken.category	Exotic-Ranged	absent	weapon-line-parts-no-engine-row	sheet
 ninja	weapon.shuriken.damage	1d2	1d2+2	weapon-damage-ability	sheet
 ninja	weapon.shuriken.mult	2	absent	weapon-line-parts-no-engine-row	sheet
+ninja	weapon.wakizashi.attack.0	13	11	weapon-attack-total	sheet
 ninja	weapon.wakizashi.attack.1	8	absent	iterative-attack-no-engine-row	sheet
 ninja	weapon.wakizashi.basedamage	1d6	absent	weapon-line-parts-no-engine-row	sheet
 ninja	weapon.wakizashi.category	Exotic-Melee	absent	weapon-line-parts-no-engine-row	sheet
@@ -5010,7 +5010,6 @@ pf_Rogue	weapon.dagger#2.crit	19-20	absent	second-copy-of-a-weapon	sheet
 pf_Rogue	weapon.dagger#2.damage	1d3+1	absent	second-copy-of-a-weapon	sheet
 pf_Rogue	weapon.dagger#2.mult	2	absent	second-copy-of-a-weapon	sheet
 pf_Rogue	weapon.dagger#2.range	0	absent	second-copy-of-a-weapon	sheet
-pf_Rogue	weapon.dagger.attack.0	15	17	two-weapon-penalty-not-in-the-weapon-row	sheet
 pf_Rogue	weapon.dagger.attack.1	10	absent	iterative-attack-row-not-read	sheet
 pf_Rogue	weapon.dagger.basedamage	1d3	absent	weapon-line-parts-no-engine-row	sheet
 pf_Rogue	weapon.dagger.category	Simple-Both (Melee)	absent	weapon-line-parts-no-engine-row	sheet
@@ -5028,7 +5027,6 @@ pf_Rogue	weapon.dagger_thrown.attack.1	12	absent	iterative-attack-row-not-read	s
 pf_Rogue	weapon.dagger_thrown.basedamage	1d3	absent	weapon-line-parts-no-engine-row	sheet
 pf_Rogue	weapon.dagger_thrown.category	Simple-Both (Ranged)	absent	weapon-line-parts-no-engine-row	sheet
 pf_Rogue	weapon.dagger_thrown.mult	2	absent	weapon-line-parts-no-engine-row	sheet
-pf_Rogue	weapon.rapier.attack.0	15	17	two-weapon-penalty-not-in-the-weapon-row	sheet
 pf_Rogue	weapon.rapier.attack.1	10	absent	iterative-attack-row-not-read	sheet
 pf_Rogue	weapon.rapier.basedamage	1d4	absent	weapon-line-parts-no-engine-row	sheet
 pf_Rogue	weapon.rapier.category	Martial-Melee	absent	weapon-line-parts-no-engine-row	sheet
@@ -6568,6 +6566,7 @@ shifter	weapon.cold_iron_kukri.crit	18-20	absent	weapon-row-names-the-base-weapo
 shifter	weapon.cold_iron_kukri.damage	1d4+6	absent	weapon-row-names-the-base-weapon	sheet
 shifter	weapon.cold_iron_kukri.mult	2	absent	weapon-row-names-the-base-weapon	sheet
 shifter	weapon.cold_iron_kukri.range	0	absent	weapon-row-names-the-base-weapon	sheet
+shifter	weapon.gauntlet_spiked.attack.0	10	2	weapon-attack-total	sheet
 shifter	weapon.gauntlet_spiked.basedamage	1d4	absent	weapon-line-parts-no-engine-row	sheet
 shifter	weapon.gauntlet_spiked.category	Simple-Melee	absent	weapon-line-parts-no-engine-row	sheet
 shifter	weapon.gauntlet_spiked.mult	2	absent	weapon-line-parts-no-engine-row	sheet
@@ -8188,7 +8187,6 @@ unchained_rogue	weapon.cold_iron_short_sword.crit	19-20	absent	weapon-row-names-
 unchained_rogue	weapon.cold_iron_short_sword.damage	1d6	absent	weapon-row-names-the-base-weapon	sheet
 unchained_rogue	weapon.cold_iron_short_sword.mult	2	absent	weapon-row-names-the-base-weapon	sheet
 unchained_rogue	weapon.cold_iron_short_sword.range	0	absent	weapon-row-names-the-base-weapon	sheet
-unchained_rogue	weapon.short_sword.attack.0	4	8	two-weapon-penalty-not-in-the-weapon-row	sheet
 unchained_rogue	weapon.short_sword.basedamage	1d6	absent	weapon-line-parts-no-engine-row	sheet
 unchained_rogue	weapon.short_sword.category	Martial-Melee	absent	weapon-line-parts-no-engine-row	sheet
 unchained_rogue	weapon.short_sword.mult	2	absent	weapon-line-parts-no-engine-row	sheet
@@ -8494,7 +8492,6 @@ vigilante	weapon.cold_dagger_iron_thrown.crit	19-20	absent	weapon-row-names-the-
 vigilante	weapon.cold_dagger_iron_thrown.damage	1d4	absent	weapon-row-names-the-base-weapon	sheet
 vigilante	weapon.cold_dagger_iron_thrown.mult	2	absent	weapon-row-names-the-base-weapon	sheet
 vigilante	weapon.cold_dagger_iron_thrown.range	10	absent	weapon-row-names-the-base-weapon	sheet
-vigilante	weapon.rapier.attack.0	10	14	two-weapon-penalty-not-in-the-weapon-row	sheet
 vigilante	weapon.rapier.attack.1	5	absent	iterative-attack-row-not-read	sheet
 vigilante	weapon.rapier.basedamage	1d6	absent	weapon-line-parts-no-engine-row	sheet
 vigilante	weapon.rapier.category	Martial-Melee	absent	weapon-line-parts-no-engine-row	sheet

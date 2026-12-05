@@ -3192,7 +3192,8 @@ fn load_saved_character_and_weapon_copies_at_root(root: &Path) -> Result<(LoadSa
         .collect();
     push_weapon_attack_enhancement(&mut sheet, &size_penalties);
     let weapon_copies: Vec<Option<CopyKey>> = breakdowns.iter().map(|breakdown| breakdown.copy.clone()).collect();
-    push_two_weapon_attack_rows(&mut sheet, &weapon_copies, &held_rows, &envelope.character_input, custom.overrides.ambidextrous);
+    let copy_sizes: Vec<_> = weapon_copies.iter().map(|copy| copy.as_ref().and_then(|copy| sets.copies.get(&copy.map_key()).and_then(|facts| facts.size))).collect();
+    push_two_weapon_attack_rows(&mut sheet, &weapon_copies, &copy_sizes, &held_rows, &envelope.character_input, custom.overrides.ambidextrous);
     push_hit_points_and_speed_rows(root, &envelope.character_input, constitution_modifier, &mut sheet.explanations);
     sheet.fly_maneuverability = push_swim_and_fly_rows(&envelope.character_input, &mut sheet.explanations);
     sheet.resistances = resistances_for(&envelope.character_input, &sheet);
@@ -3409,11 +3410,14 @@ fn with_full_attack_terms(row: &ExplanationDto, bonus: i16, words: &str) -> Expl
 /// own attack row plus its hand's penalty from `pilot_compute::two_weapon_attack_penalties` (a light
 /// off-hand weapon, Two-Weapon Fighting, the Ambidextrous house rule that removes the off-hand
 /// penalty): `combat.weapon_attack_bonus.two_weapon_main_hand` and `..._off_hand`. Each weapon's own
-/// row stays its single attack (PCGen's `TOTALHIT`); the print lists the two as lines of their own.
-/// Runs after [`push_weapon_attack_enhancement`].
+/// row stays its single attack; the print lists the two as lines of their own, and the PCGen
+/// comparison reads them as each hand's weapon line (STC-45 E3.15). Melee or ranged alike; an
+/// off-hand weapon is light by its size against its wielder's (`copy_sizes`, one per `weapon_damage`
+/// row). Runs after [`push_weapon_attack_enhancement`].
 fn push_two_weapon_attack_rows(
     sheet: &mut LoadSavedCharacterResponse,
     copies: &[Option<CopyKey>],
+    copy_sizes: &[Option<codex::rules_core::size::SizeCategory>],
     held: &[HeldEquipmentCopyDto],
     input: &CharacterInput,
     ambidextrous: bool,
@@ -3427,13 +3431,14 @@ fn push_two_weapon_attack_rows(
         let row = held.iter().find(|row| row.copies.first() == Some(copy) && row.active_state == ActiveStateDto::EquippedActive)?;
         (weapon.in_hand && !weapon.unarmed).then_some(row.slot)
     };
-    // The weapon's attack row: its copy's own when it has one, else its kind's.
+    // The weapon's attack row: its copy's own when it has one, else its kind's (a copy whose damage
+    // differs but whose attack does not has a damage row of its own and no attack row).
     let attack_row = |index: usize| {
         let weapon = &sheet.weapon_damage[index];
         let key = weapon.weapon_record_key.as_deref()?;
         let kind = weapon_feat_damage_row_id(key).replacen("combat.weapon_damage_bonus.", ATTACK, 1);
-        let id = weapon.copy_row.as_deref().map_or(kind, |copy_row| format!("{ATTACK}{copy_row}"));
-        sheet.explanations.iter().find(|row| row.id == id).map(|row| (key.to_owned(), row.value))
+        let row = |id: &str| sheet.explanations.iter().find(|row| row.id == id).map(|row| (key.to_owned(), row.value));
+        weapon.copy_row.as_deref().and_then(|copy_row| row(&format!("{ATTACK}{copy_row}"))).or_else(|| row(&kind))
     };
     let weapons = 0..sheet.weapon_damage.len();
     let (Some(main), Some(off)) = (
@@ -3443,7 +3448,8 @@ fn push_two_weapon_attack_rows(
         return;
     };
     let (Some((main_key, main_value)), Some((off_key, off_value))) = (attack_row(main), attack_row(off)) else { return };
-    let light = sheet.weapon_damage[off].wield_category.as_deref() == Some("Light");
+    let size = copy_sizes.get(off).copied().flatten();
+    let light = codex::rules_core::pilot_compute_corpus::weapon_is_light_for_its_wielder(input, sheet.weapon_damage[off].wield_category.as_deref(), size);
     let feat = holds_two_weapon_fighting(input);
     let (primary, penalty) = two_weapon_attack_penalties(light, feat, ambidextrous);
     let terms = format!(

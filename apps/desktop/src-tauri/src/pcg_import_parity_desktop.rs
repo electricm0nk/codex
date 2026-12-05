@@ -289,6 +289,17 @@ fn codex_view(sheet: &LoadSavedCharacterResponse) -> BTreeMap<String, String> {
             weapons.entry(slug).or_insert_with(|| unique(&mut seen, format!("weapon.{}", weapon_key(name.0))));
         }
     }
+    // With a weapon in each hand PCGen's line for it is its two-weapon attack: the hand's row
+    // ("Two-weapon fighting, main hand (<record key>): ...") is that weapon's attack, the main hand's
+    // first when both hands hold one kind.
+    for hand in ["main", "off"] {
+        let Some(row) = sheet.explanations.iter().find(|row| row.id == format!("combat.weapon_attack_bonus.two_weapon_{hand}_hand")) else { continue };
+        let key = row.detail.split_once(" hand (").and_then(|(_, rest)| rest.split_once("): ")).map(|(key, _)| key);
+        let slug = key.map(|key| codex::rules_core::damage_total::weapon_feat_damage_row_id(key).replacen("combat.weapon_damage_bonus.", "", 1));
+        if let Some(weapon) = slug.and_then(|slug| weapons.get(slug.as_str())) {
+            out.entry(format!("{weapon}.attack.0")).or_insert(row.value.to_string());
+        }
+    }
     for row in &sheet.explanations {
         let id = row.id.as_str();
         let of_weapon = |prefix: &str| id.strip_prefix(prefix).and_then(|slug| weapons.get(slug));
@@ -627,4 +638,25 @@ fn pcg_import_parity_desktop_operator_file() {
     let result = gate("operator", &pcg, &export, &ledger(&dir.join(LEDGER), false));
     println!("operator (desktop): fields compared {}, equal {}, ruled {}, differences {} (counted, not held to the committed number)", result.fields, result.equal, result.ruled, result.differences.len());
     assert!(result.failures.is_empty(), "{} failures:\n{}", result.failures.len(), result.failures.join("\n"));
+}
+
+/// PCGen's line for a weapon in each hand is its two-weapon attack (CRB Table 8-7), so the view reads
+/// the hand's `combat.weapon_attack_bonus.two_weapon_<hand>_hand` row as that weapon's attack, not its
+/// single-attack row. The gunslinger's two pistols (the second a copy with its own damage row and no
+/// attack row of its own): -6 and -10, a pistol not being light. The halfling rogue's Medium short
+/// swords are one-handed for her (CRB "Inappropriately Sized Weapons"), so Two-Weapon Fighting leaves
+/// -4 in each hand, PCGen's 4.
+#[test]
+#[ignore = "slow"]
+fn pcg_import_parity_desktop_two_weapons_in_hand_are_read_as_each_hands_attack() {
+    let row = |sheet: &LoadSavedCharacterResponse, id: &str| {
+        sheet.explanations.iter().find(|row| row.id == format!("combat.weapon_attack_bonus.{id}")).map(|row| row.value).unwrap_or_else(|| panic!("no {id} row"))
+    };
+    let gunslinger = sheet_of(&repo_root().join(CHARACTERS).join("gunslinger/gunslinger.pcg"), "gunslinger").expect("the gunslinger loads");
+    let pistol = row(&gunslinger, "pistol");
+    assert_eq!((row(&gunslinger, "two_weapon_main_hand"), row(&gunslinger, "two_weapon_off_hand")), (pistol - 6, pistol - 10));
+    assert_eq!(codex_view(&gunslinger).get("weapon.pistol.attack.0"), Some(&(pistol - 6).to_string()), "the main hand's two-weapon attack");
+    let rogue = sheet_of(&repo_root().join(CHARACTERS).join("unchained_rogue/unchained_rogue.pcg"), "unchained_rogue").expect("the rogue loads");
+    assert_eq!(row(&rogue, "two_weapon_main_hand"), row(&rogue, "swordshort") - 4, "a Medium short sword is not light for a halfling");
+    assert_eq!(codex_view(&rogue).get("weapon.short_sword.attack.0").map(String::as_str), Some("4"), "PCGen's 4");
 }

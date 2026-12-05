@@ -964,6 +964,21 @@ pub fn weapon_size_attack_penalty(input: &CharacterInput, weapon_size: Option<cr
     -2 * ((wielder as i16) - (weapon as i16)).abs()
 }
 
+/// Whether a weapon is light in its wielder's hand (CRB Chapter 6, "Inappropriately Sized Weapons"):
+/// its effort category (light, one-handed) moves one step heavier per size category it is larger than
+/// its wielder, one lighter per category smaller. A copy with no size of its own is Medium; an unknown
+/// wielder size leaves the category as it is.
+pub fn weapon_is_light_for_its_wielder(input: &CharacterInput, wield_category: Option<&str>, weapon_size: Option<crate::rules_core::size::SizeCategory>) -> bool {
+    let step = match wield_category {
+        Some("Light") => 0,
+        Some("OneHanded") => 1,
+        _ => return false,
+    };
+    let Some(wielder) = race_size_for_race_token(&input.chosen.race_id) else { return step == 0 };
+    let weapon = weapon_size.unwrap_or(crate::rules_core::size::SizeCategory::Medium);
+    step + (weapon as i16) - (wielder as i16) <= 0
+}
+
 /// SD-42 E4.17 (b): Skill Focus on the skill (`skill:knowledge_planes`'s `knowledge_planes`): +3,
 /// +6 from 10 ranks (CRB Skill Focus), when the feat's chosen skill (`choice:skill_focus_target`)
 /// names it; 0 otherwise.
@@ -1295,6 +1310,17 @@ mod sheet_terms_tests {
         assert_eq!(weapon_size_attack_penalty(&halfling, None), -2, "an unsized copy is Medium");
         assert_eq!(weapon_size_attack_penalty(&halfling, Some(SizeCategory::Small)), 0);
         assert_eq!(weapon_size_attack_penalty(&character("human", 12), None), 0);
+    }
+
+    #[test]
+    fn a_light_weapon_is_light_only_for_a_wielder_at_least_its_size() {
+        let (halfling, human) = (character("halfling", 12), character("human", 12));
+        assert!(weapon_is_light_for_its_wielder(&human, Some("Light"), None));
+        assert!(!weapon_is_light_for_its_wielder(&halfling, Some("Light"), None), "a Medium short sword is one-handed for a halfling");
+        assert!(weapon_is_light_for_its_wielder(&halfling, Some("Light"), Some(SizeCategory::Small)));
+        assert!(weapon_is_light_for_its_wielder(&human, Some("OneHanded"), Some(SizeCategory::Small)), "a Small longsword is light for a human");
+        assert!(!weapon_is_light_for_its_wielder(&human, Some("OneHanded"), None));
+        assert!(!weapon_is_light_for_its_wielder(&human, None, None), "no wield category: not light");
     }
 
     #[test]
