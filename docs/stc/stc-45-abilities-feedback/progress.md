@@ -422,6 +422,10 @@ folder). The tree and branch stay for E7.1.
   total is computed in `character_hub.rs`. E3.15: the gunslinger's pistol attack (1 row) holds no firearm term; it is
   two weapons in hand and the pistol's size terms.
 
+- E3.16 — found by E3.12 (`artifacts/epic_3/E3.12_cycle_receipt.md`): the composite rating's attack half (-2 to hit
+  when Strength is under the rating) and a plain bow's Strength penalty to damage; the attack rows are built without
+  the copy's facts, so the card holds `hub`.
+
 ## Open blockers
 
 - **E2.12 — attempt 3 (r9 re-dispatch, no commit of code).** Blocked on the operator question above (the four host-only casters). E2.12 stays open; E2.13 waits on the same ruling; E2.8 depends on E2.12.
@@ -519,6 +523,7 @@ Open now: (none)
 | E3.10 | 2026-12-04 | complete (the hub test counts the Unarmed row's full attack, 2 rows, among the load's appended rows: 59 → 57 chassis; the print test was green at base, `f69afa4291`; slow tier desktop 272 of 272) | `85a0fe2281` (`0c74b5189d` before the push rebase onto `aa589cd681`) | `artifacts/epic_3/E3.10_cycle_receipt.md` |
 | E3.11 | 2026-12-04 | complete (census `open: the attack ability` 11 → 0, applied 14 → 24 of 68: Swashbuckler, Champion's, Inspired and Two-Weapon Finesse, Musketeer Instruction, Classically Trained, Sabre Fighting, Zen Archery, Furious Huntress, Replace All with Wisdom and Dervish Dance's attack half put the higher ability on the attack row, named in its words; Swashbuckler Weapon Training's attack half on the row and the Melee baseline; +20 figure test; root 8780 / desktop 1547 passed at `8ff2b301c3`; verify --quick 38 of 40, the 2 frontend reds a stale lane `node_modules`, 230 of 230 after `npm ci`) | `2a59185a3b`, (this commit) | `artifacts/epic_3/E3.11_cycle_receipt.md` |
 | E3.6 | 2026-12-05 | complete (range increment row for every weapon in hand; a band row per range increment holding every attack (thrown 5, projectile 10, firearm 5 with touch AC in the first); misfire and capacity rows; 48 of 69 `Firearm` records carry both lines, 21 named with their PCGen line; converter and script agree (`sheet_rule_convert --check` PASS); 46 range differences closed, 3 to the thrown line, count 10794 → 10751; discovered E3.14, E3.15; root 8784 / desktop 1547 passed, comparison gates 10 of 10) | `52de0027fb` (`a56135e57e` before the push rebase onto `1da1b1cf01`), (this commit) | `artifacts/epic_3/E3.6_cycle_receipt.md` |
+| E3.12 | 2026-12-05 | complete (census `open:` 5 → 0 of 68: the 3 bow rows applied through the hub's `copy_facts` (`damage_total::composite_bow_rating`), the 2 mythic rows `no input holds it` (key is the base feat's; the feat guard refuses it twice; import keeps it as a custom feat; no mythic tier input); discovered E3.16) | `718d644e2c` | `artifacts/epic_3/E3.12_cycle_receipt.md` |
 
 - **E1.4 — the 54 test characters (`81811b172d`, held on `origin/stc45/e1.4-characters`).** The card's acceptance is
   met there (54 of 54 `.pcg` with export and PDF, every load clean), but landing the folders on `tranche-45` turns

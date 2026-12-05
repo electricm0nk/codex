@@ -13,7 +13,7 @@ status: planning — 85 cards at authoring
 
 ## §0 Parallel / serial map (read this first)
 
-85 cards at authoring, 113 on the board with E2.13 (found by E2.12), 112 before that with E3.14 and E3.15 (found by E3.6), 110 before that with E2.12 (found by E2.6), 109 before that with C5 (found by E5.MC) (E6.6 – E6.9 deferred by the operator on 2026-12-04, `decisions.md §4`), 112 before that with E2.11 (found by E2.4) and the added E8.7, E8.8, E8.10 (first numbered E8.9; found by E8.1), E3.9 (found by E3.3), C2 (the lead, `decisions.md §11d`), C3 (the lead, `decisions.md §11e`), C4 and E3.10 (found by E0.MC), E5.7 (found by E5.6), E3.11, E3.12, E3.13 (found by E3.4), and E4.13a – E4.13n (14 cards, found by E1.7: one per group of mechanisms of the difference table) (`awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'`). `kanban.md` carries the same values
+85 cards at authoring, 114 on the board with E3.16 (found by E3.12), 113 before that with E2.13 (found by E2.12), 112 before that with E3.14 and E3.15 (found by E3.6), 110 before that with E2.12 (found by E2.6), 109 before that with C5 (found by E5.MC) (E6.6 – E6.9 deferred by the operator on 2026-12-04, `decisions.md §4`), 112 before that with E2.11 (found by E2.4) and the added E8.7, E8.8, E8.10 (first numbered E8.9; found by E8.1), E3.9 (found by E3.3), C2 (the lead, `decisions.md §11d`), C3 (the lead, `decisions.md §11e`), C4 and E3.10 (found by E0.MC), E5.7 (found by E5.6), E3.11, E3.12, E3.13 (found by E3.4), and E4.13a – E4.13n (14 cards, found by E1.7: one per group of mechanisms of the difference table) (`awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'`). `kanban.md` carries the same values
 per row and is what the script reads.
 
 | Epic | Cards | Parallel? | Tier | Notes |
@@ -22,7 +22,7 @@ per row and is what the script reads.
 | **E0 — instruments and censuses first** | E0.1 – E0.10, E0.P, E0.MC | yes-after-C0: lane `main` (E0.1 → E0.2 → E0.3 → E0.4), lane `import` (E0.5 → E0.8 → E0.9), lane `engine` (E0.6 → E0.7 → E0.10); then E0.P, E0.MC | sonnet for E0.1, E0.2, E0.4; opus for the rest | The censuses run no build except E0.7 and E0.10 (1 cargo slot each). E0.4 holds all three slots and the `gate` token |
 | **E1 — the import test set and the comparison** | E1.1 – E1.7, E1.MC | lane `tests`, serial; starts after C0, beside E0 | opus | E1.4 and E1.5 run PCGen (Java, not cargo; about 45 s per file). E1.7 writes the population E4.13 clears. **Run A ends at E1.MC** |
 | **E2 — counts, adds and picks** | E2.1 – E2.10 (and the added E2.11, E2.12, E2.13), E2.MC | lane `engine`, serial; yes-after-E1.MC, beside E3 and E5 | opus | Three chains in one lane because all touch `ability_budget.rs` and `abilities.rs`: sites (E2.1 → E2.4), adds (E2.5 → E2.8), repeats (E2.9 → E2.10). Cards that touch a hot file hold its token |
-| **E3 — gear and weapons** | E3.1 – E3.9, E3.MC | lane `gear`, serial; yes-after-E1.MC | opus | E3.3 – E3.6 are engine cards under `src/rules_core/`; E3.7 and E3.8 show the numbers. E3.1, E3.2, E3.9 hold `hub`. E3.9 was found by E3.3 (discovered) and runs after E3.6, before E3.7. E3.11 – E3.13 were found by E3.4 (the damage-ability census rows no rule applies yet); E3.14 and E3.15 by E3.6 (the thrown line and two weapons in hand, both `hub`) |
+| **E3 — gear and weapons** | E3.1 – E3.9, E3.MC | lane `gear`, serial; yes-after-E1.MC | opus | E3.3 – E3.6 are engine cards under `src/rules_core/`; E3.7 and E3.8 show the numbers. E3.1, E3.2, E3.9 hold `hub`. E3.9 was found by E3.3 (discovered) and runs after E3.6, before E3.7. E3.11 – E3.13 were found by E3.4 (the damage-ability census rows no rule applies yet); E3.14 and E3.15 by E3.6 (the thrown line and two weapons in hand, both `hub`); E3.16 by E3.12 (a bow's Strength penalty and the composite -2 attack, `hub`) |
 | **E5 — one editor** | E5.1 – E5.6 (and the added E5.7), E5.MC | lane `editor`, serial; yes-after-E1.MC | opus | Frontend only until E5.6 (print). E5.4 holds `sheet` |
 | **E8 — spells** | E8.1 – E8.9, E8.MC | lane `spells`, serial; yes-after-E1.MC; E8.4 also waits for E2.6 | opus | E8.3 holds `sheet`. E8.6 writes `print/blocks/spells.rs`; no other card does. E8.7 – E8.9 were found by E8.1 (discovered); E8.7 and E8.8 write engine code under `src/rules_core/pilot_compute/`, beside lane `engine` |
 | **E4 — the import** | E4.1 – E4.13, E4.MC | lane `import`, serial; yes-after-E2.MC and E3.MC | opus | **E4.13 is a population card:** E1.7's table has 77 mechanisms; 63 of them had no card and are the 14 cards E4.13a – E4.13n (`artifacts/epic_1/e1.7/mechanisms.tsv` names the card of each), serial after E4.12, before E4.13. **Run C** |
@@ -579,6 +579,17 @@ term and the mis-size penalty included), give a character holding two weapons th
 rows the comparison reads (the hub's `two_weapon_*_hand` rows are melee only today), and close the row.
 **Acceptance:** the `firearm-attack` row leaves both lists, or a `ruled` row names the rule difference; the two
 comparison tests pass.
+
+### E3.16 — a bow's Strength penalty and a composite bow's -2 attack (opus; cargo 1; hub) — found by E3.12
+E3.12 applies a composite bow's Strength to its damage (`MIN(%CHOICE,STR)`, the copy's `EQMOD BOWSTR|n`). Two terms of
+the same rules are not applied: the rating's attack half (`BONUS:WEAPON|TOHIT|-2|PREVARGT:%CHOICE,STR`: -2 to hit
+when the wielder's Strength modifier is under the rating, CRB p.147), and the Strength penalty a plain (non-composite)
+bow or sling applies to damage (CRB Chapter 8, Strength Bonus). The attack rows are built without the copy's facts
+(`pilot_compute_corpus::carried_weapon_combat_rows`, the hub's in-hand rows), so the rating must reach them through
+`character_hub.rs` as it reaches `damage_total` (`copy_facts`, `damage_total::composite_bow_rating`).
+**Acceptance:** a composite longbow (+4) held by a character of Strength +2 reads -2 on its attack row, named; a
+longbow held by a character of Strength -1 reads -1 on its damage total; the census's `Composite Bow Strength Rating`
+row names the attack half's rule.
 
 ### E3.10 — the two slow tests that count a weapon's engine rows follow the iterative attack rows (opus; cargo 1; hub) — found by E0.MC
 The slow tier at `1016d2cd77` (`artifacts/epic_0/e0.mc/verify_slow.log`; desktop 267 of 269): two listed tests are red.
