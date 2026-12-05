@@ -3,8 +3,31 @@
 Notes for the requirements intake of a new STC-46 package. The operator opens the package. These are first notes:
 the operator said *"Let's write up notes for us to refine later."* Nothing here is scoped or accepted.
 
-The number is used again. The first STC-46 of this repo (Solaris Arcanum) moved to its own private repo on
-2026-12-03 (`stc-45-abilities-feedback/decisions.md §11d`); this repo has no `tranche-46` branch.
+The number is used again. The first STC-46 of this repo moved to its own private repo on 2026-12-03
+(`stc-45-abilities-feedback/decisions.md §11d`); this repo has no `tranche-46` branch.
+
+## Names in this note
+
+This repo is public. Operator, 2026-12-05: *"I just didn't want a copyrighted term to show up, that way i don't have
+to explain anything to anyone who might just set a bot to crawl public repos looking for terms."* So this note names
+no third-party game. The two third-party packs that exist are **Pack A** and **Pack B**; each lives in its own private
+repo, and which is which is kept out of this repo. Pathfinder 1e and Starfinder 1e are named: they are largely open
+game content (operator, 2026-12-05). Quotes below are cut with `[…]` where they named a third-party game.
+
+## Operator rulings (2026-12-05)
+
+1. **New work only.** New code and new docs name no third-party game. Engines are named by how the sheet works.
+   Files that name one today stay as they are for now. *"Let's get this add-on/3rd party stuff working properly. Then
+   we can go back and clean up current."* The app's existing Pack B code is to be fixed later.
+2. **No history rewrite.** *"I'm not going to sweat history."*
+3. **Closed-licence content goes to private repos.** Pathfinder and Starfinder are largely open content. The parts
+   under closed copyright are to be parted out as add-on packs in private repos (operator: *"That's why i want to part
+   out these overlays to be in private repos."*).
+4. **Pack A has nothing in the app.** What is public about it is a "coming soon" note.
+5. **The app is always free.** No money is involved.
+6. **Describe packs by function only** (relayed by the Pack A lead session): a rule system that does not ship with
+   the app; third parties can write, give away or sell packs. Record no other motive. No book content goes into this
+   public repo.
 
 ## The operator's words (2026-12-05, in the STC-45 session)
 
@@ -12,13 +35,8 @@ The number is used again. The first STC-46 of this repo (Solaris Arcanum) moved 
 > so I'd like to make a new STC-46.  The objective here is the concept of allowing the import of 3rd party game
 > systems.  Let's write up notes for us to refine later.  I'd also like to get our repo situated so that the engine
 > is very much distinct from the game system data.  We should be able to be in a place where there is no problem
-> working on additional game systems at the same time.  We already have cyberpunk and Astra Arcanum as 3rd party
-> rules libraries that finished their initial runs, so we need to develop the front end engine so that it can
-> connect to them."
-
-"Astra Arcanum" is the Solaris Arcanum pack (`electricm0nk/codex-solaris-arcanum`). Operator, 2026-12-05: *"you were
-correct about solaris - they changed the name during development."* Which name the pack uses now is to be read
-from that repo.
+> working on additional game systems at the same time.  We already have […] as 3rd party rules libraries that
+> finished their initial runs, so we need to develop the front end engine so that it can connect to them."
 
 ## Objective
 
@@ -27,26 +45,32 @@ from that repo.
 2. **The engine is separate from the game system data.** A change to one game system does not touch the engine or
    another game system.
 3. **Two or more game systems can be worked on at the same time** with no file conflicts.
-4. **The app connects to the two packs that exist:** Cyberpunk RED and Solaris Arcanum.
+4. **Packs can sit on top of packs.** An add-on pack adds records to a base pack (ruling 3).
+5. **The app connects to the two packs that exist:** Pack A and Pack B.
 
 ## Items
 
 1. **The app imports third-party rule packs.** Moved here from `stc-47-intake.md` item 6 (operator ruling of
-   2026-12-03, relayed). A pack is one file of data, formulas, screen steps and sheet layout, with no program code.
-   Two import methods were ruled then: (1) upload one pack file; (2) name a GitHub repo whose release files the app
-   checks at each start. The pack format was a draft in the Solaris Arcanum repo; this package settles the format
-   when it builds the app side. Source: that repo, `docs/stc/stc-01-solaris-arcanum/intake.md` rulings 6, 9, 11, 12
-   and `scope-draft.md` (not re-read for this note).
+   2026-12-03, relayed). Two import methods were ruled then: (1) upload one pack file; (2) name a GitHub repo whose
+   release files the app checks at each start. Source: the Pack A repo's intake rulings 6, 9, 11, 12 (not re-read
+   for this note).
+
+   The format today is "draft-0", set in the pack repos, not here. One `MANIFEST.json` (pack_id, name, version,
+   format, kinds with counts) and one JSON array per kind. Records carry `effects`, `choices` and pointers
+   `{kind, name}`. Each formula is kept twice: as printed text, and as a `formula` string. Nothing evaluates `formula`
+   today. Packs hold creation steps as records and (Pack B) a map of which record or formula fills each box of the
+   blank sheet. They hold **no screen design and no page layout**; those are still to be designed. Source: the Pack A
+   lead session, 2026-12-05; authority in each pack repo's `decisions.md`.
 
 2. **One folder line for each game system; the engine has none of their names.** Moved here from
    `stc-47-intake.md` item 5 (Pathfinder behind its own folder line), and made wider by the operator's words above.
-   Today Pathfinder data sits directly under `data/` beside `data/starfinder-1e` and `data/cyberpunk-red`
+   Today Pathfinder data sits directly under `data/`, beside a folder for Starfinder and one for Pack B's game
    (`ls data`). First measures on `tranche-45` at `150ff60947`, files that hold a game system's name in any letter
    case, of all `.rs`, `.ts` and `.tsx` files in the folder
    (`grep -rli <name> <folder> --include=*.rs --include=*.ts --include=*.tsx | wc -l`; the total is
    `find <folder> -type f \( -name '*.rs' -o -name '*.ts' -o -name '*.tsx' \) | wc -l`):
 
-   | Folder | Files | pathfinder | starfinder | cyberpunk |
+   | Folder | Files | pathfinder | starfinder | Pack B's game |
    |---|---|---|---|---|
    | `src` | 434 | 88 | 27 | 22 |
    | `apps/desktop/src-tauri/src` | 95 | 41 | 30 | 19 |
@@ -55,34 +79,114 @@ from that repo.
 
    This counts a name in a comment or a test the same as a name in a rule. It is a first size, not a work list.
    The older measure (literal path hits: `data/corpus` 182 code files, `data/sheet_rules` 56, `data/rules_tables`
-   15) is the Solaris Arcanum session's and was not re-run. Runs after STC-45 merges, because STC-45 edits the same
-   files.
+   15) is the Pack A session's and was not re-run. Runs after STC-45 merges, because STC-45 edits the same files.
 
 3. **The front end connects to a pack.** New, from the operator's words above. The app's screens (make a
-   character, pick choices, the sheet, print) read their steps and layout from the loaded game system, not from
-   screens written for one game. Not measured: how many screens are written for one game today
-   (`apps/desktop/src/cyberpunkCatalog/` is one such folder).
+   character, pick choices, the sheet, print) read their steps from the loaded game system, not from screens written
+   for one game. Not measured: how many screens are written for one game today.
 
-4. **Connect the two packs that exist.** Cyberpunk RED and Solaris Arcanum. The operator says both finished their
-   first runs. The lead did not check either repo for this note. The Cyberpunk RED code that is in this app today
-   (the adapter and catalog screens) is being moved out by another session
-   (`stc-47-intake.md` item 7); what stays in the app and what comes from the pack is to be settled.
+4. **Connect the two packs that exist.** Both are released at v0.1.0, as reported by their sessions on 2026-12-05
+   (not re-run here): Pack A 42 kinds, 1,620 records; Pack B 62 kinds, 1,202 records
+   (`python3 -c "import json;m=json.load(open('src/MANIFEST.json'));print(len(m['kinds']),sum(m['kinds'].values()))"`
+   in each pack repo). Each repo has `scripts/pack_check.py`, `scripts/pack_build.py` (one `.codexpack` file) and
+   tests. Nothing in the app reads a pack yet.
+
+   The app keeps its own copy of Pack B's records and code. The pack began as a copy of the app's records and was
+   then re-read against the book, so the two copies will drift. The app's code holds things the pack does not:
+   arithmetic, form logic (picks-left counters, defaults, shop model), and 8 rulings where the book is silent. Those
+   rulings must move into the pack as records before the app copy can go (ruling 1: later). Source: the Pack B
+   session, from its E3.3 cycle receipt (read the app at `bd0c151331`).
+
+5. **Add-on packs.** New, from ruling 3. An add-on pack names the base pack it needs and the versions that work.
+   Open: may it change or remove base records, or only add; which pack wins when two add-ons touch one record
+   (`data/supersession-register.json` already says which printing wins between books); what a saved character
+   records about its pack stack.
+
+6. **More bundled game systems from the PCGen data.** New, operator 2026-12-05: *"pcgen has a bunch of other game
+   systems.  WE only did the two big ones.  I want to get to a place where we can bring those in, but think we should
+   do those more as the bundled package system."* The pinned oracle has 18 game modes besides the shared and test
+   folders (`ls $PCGEN_REPO_DIR/system/gameModes`). LST files per data folder
+   (`find $PCGEN_CORPUS_ROOT/<folder> -name '*.lst' | wc -l`, pin `7f818006e3`): `pathfinder` 2,939; `35e` 1,296;
+   `3e` 918; `modern` 462; `starfinder` 131; `pathfinder_pfs` 110; 9 more folders of 18 to 106 files each;
+   `pathfinder_2e` 47; `5e` 33. Most are d20-family and written in the LST format the converter already reads, so
+   the lead expects them on the level-table engine, each a bundled base pack made by one converter pass per game
+   mode. Not checked: how much of each game mode's own rules (stats, BAB and save tables, bonus types) the engine
+   reads from data today versus hard-codes for Pathfinder; 5e and Pathfinder 2e are not d20-family in that sense.
+   Names: some of these game modes are not open content; ruling 1 applies to them.
+
+## The working model (talk of 2026-12-05, not yet ruled)
+
+The operator's frame: *"i really do not want to spend a month rearchitecting what is already nearly working."* The
+operator shares instincts, not orders; this model is the lead's reading of them.
+
+**What the app already has.** `src/rules_core/game_system.rs` keys data roots by a `GameSystem` enum.
+`apps/desktop/src-tauri/src/rule_system_adapter.rs` has a `RuleSystemAdapter` trait, one implementation per system.
+Pathfinder and Starfinder share one engine. Pathfinder data is already one folder per book (`data/corpus/<book>`),
+and `data/supersession-register.json` already says which printing wins. So the app is part of the way there.
+
+**Three layers.**
+
+| Layer | Lives in | Holds |
+|---|---|---|
+| Engine | the app | how a sheet is worked out; no game names, no book text |
+| Base pack | bundled with the app, or a private repo | a game's names, text and records; names the engine it needs |
+| Add-on pack | a private repo | more records on top of a base pack (closed-licence books on top of open Pathfinder) |
+
+Pathfinder 1e and Starfinder 1e become *bundled* base packs: they load the way any pack loads. The operator's first
+idea was a shared base pack under both; what they share is d20 rules logic, which is engine code, so that base is an
+engine, not a pack.
+
+**Engines are named by how the sheet works, never by a game.** Operator: *"we might call it D6 Variant A."* The dice
+were only an example; the point is a name a crawler cannot match. The lead proposes function names (for example
+"level-table"). The app is a paper sheet maker; it prints rules and does not run play, so an engine needs only what
+computes and prints the sheet.
+
+- **Level-table engine:** class levels, level tables, bonus-type stacking. Pathfinder, Starfinder. Exists in Rust;
+  stays there. Moving Pathfinder rules into pack data is the "month" path and is not proposed.
+- **Formula-sheet engine:** abilities, formulas, resource tracks, growth by spending points. Both third-party packs.
+  Does not exist. This is the largest new work.
+
+**What the formula-sheet engine must express**, from the two pack sessions' readings of their records (2026-12-05;
+shapes only, no book values):
+
+| Need | Pack A | Pack B |
+|---|---|---|
+| Formulas: `+ - * /`, round up/down, min, max, floor value | yes | yes |
+| Read a field of worn gear | yes | yes |
+| Pick a term by an earlier choice | yes | — |
+| Effects: add, set, with a cap, a minimum, a condition | — | yes |
+| Highest-of / worst-once over many sources | — | yes |
+| Two-value tracks (current / max); a value read from the *current* side; a max lowered for good by other records | yes | yes |
+| Slot containers (a base gives N slots, options fill them, mounts add bases) | yes | yes |
+| Growth by spending points | on a node graph | by cost table; more than one role, each with a rank |
+| More than one build method, each an ordered step list | yes | yes |
+| Fixed kits with either/or picks; money budgets, one part use-or-lose | partly (kit or money) | yes |
+| Repeatable write-in entries; roll tables whose result is text | — | yes |
+
+Several rows (conditional effects, highest-of stacking, gear containers) look like things the level-table engine
+already does for Pathfinder. Whether that means one engine with parts, or two engines, is open.
 
 ## To settle when the package is scoped (not answered here)
 
+- **One engine or two.** See the last paragraph of the working model. The answer sets the size of the evaluator work.
+- **Must the formula-sheet engine land in this package?** If yes, it is the largest item. If no, this package is the
+  folder split, the manifest, the loader and add-on packs on the level-table engine.
+- **Engine names.** By function; the list is to be set.
 - **The pack format.** Who owns it: this repo (the app sets the contract) or each pack repo. Its version rule: what
-  the app does with a pack made for an older or newer format.
-- **Formulas with no program code.** What a pack can express. Pathfinder today uses Rust tables
-  (`data/rules_tables` is consumed as Rust). Can a pack say all that Cyberpunk RED and Solaris Arcanum need?
-- **Are the games that ship with the app (Pathfinder 1e, Starfinder 1e) also packs?** If yes, there is one path and
-  the engine is proven clean. If no, there are two paths to keep. This is the largest size question.
+  the app does with a pack made for an older or newer format. The two packs differ in field names today; the app
+  needs one contract.
+- **Are the games that ship with the app (Pathfinder 1e, Starfinder 1e) also packs?** The working model says yes,
+  as bundled base packs on the level-table engine. Not ruled.
+- **Level-table engine reads its game mode from data.** For item 6 to be cheap, a new game mode must be a data
+  folder plus a converter pass, with no new engine code. How far the engine is from that is not measured.
+- **Which closed-licence content parts out first** (ruling 3), and what the app does while a part is moved.
 - **Where the line is.** Which crate or folder is "engine", and the check that fails the build when engine code
-  names a game system (a control, not a warning: AGENTS.md rule 8).
+  names a game system (a control, not a warning: AGENTS.md rule 8). The same check can hold ruling 1 for new code.
 - **Order against STC-47.** STC-47 brings in the other Pathfinder books and edits Pathfinder data files. The folder
   move (item 2) and that work touch the same files. One must go first.
 - **Licence.** A pack from a third party carries its own licence. What the app shows, and what it refuses.
 - **Trust.** A pack is data from outside. The app must check it before it loads it (size, shape, no code).
-- **Saved characters.** A saved character names its game system and pack version. What happens when the pack is
+- **Saved characters.** A saved character names its game system and pack versions. What happens when a pack is
   gone or newer.
 - **Work at the same time.** What proves it: two game systems changed on two branches merge with no conflict.
 
