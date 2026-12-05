@@ -108,6 +108,13 @@ class Surfaces(unittest.TestCase):
                 self.assertTrue(row[-2] == "-" or row[-1] != "-")
 
 
+    def test_the_spells_known_cap_and_its_custom_tab_add_read_the_files_that_hold_them(self):
+        # The cap on the sheet's add is the engine's known-count rule; the add is a Custom tab target.
+        shown = {(row[3], row[1]): row[6] for row in C.surface_rows()}
+        self.assertEqual(shown[("spells known are capped", "add_window_sheet")], "shows")
+        self.assertEqual(shown[("a Custom tab add: +N spells known at level L", "add_window_sheet")], "shows")
+
+
 class Psionics(unittest.TestCase):
     def test_a_psionic_class_gap_names_the_levels_without_power_rows_and_closes_when_every_level_has_them(self):
         from collections import Counter

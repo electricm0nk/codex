@@ -62,6 +62,10 @@ PRINT_LOOK = "apps/desktop/src-tauri/resources/print/looks/spells.typ"
 POWER_LISTS = "src/rules_core/rules_catalog/class_spell_levels.rs"
 KNOWN_RULES = "src/rules_core/pilot_compute/class_casting_tables.rs"
 CATALOG = "apps/desktop/src-tauri/src/spell_catalog.rs"
+# Where E2.6 built the cap and its add: the sheet's add is saved through the engine's known-count rule (the picker
+# itself shows no count), and the add is a target of the Custom tab.
+KNOWN_CAP = "src/rules_core/pilot_compute/class_sorcerer_wizard.rs"
+CUSTOM_MODEL = "apps/desktop/src/characterHub/customModel.ts"
 SURFACES = [
     ("add to spellbook: capped per level", "tab", TAB, "present", r"Add to spellbook", "one Add Spell button; no count, no cap", "E8.4"),
     ("add to spellbook: capped per level", "add_window_sheet", TAB_MODEL, "present", r"left at this level", "the sheet picker offers every level of the class list, no count", "E8.4"),
@@ -72,10 +76,10 @@ SURFACES = [
     ("each saved spell records its way in", "tab", MODE_DTO, "present", r"SpellWayInDto = 'add' \| 'copy';", "the saved mode is Known, Prepared or Granted; no add or copy", "E8.4"),
     ("a spell in the book not castable yet is marked", "tab", TAB_MODEL, "present", r"not castable yet", "no mark", "E8.4"),
     ("spells known are capped", "tab", TAB_MODEL, "present", r"[Kk]nown \$\{[^}]+\} of \$\{", "no known N of M", "E8.3"),
-    ("spells known are capped", "add_window_sheet", TAB_MODEL, "present", r"spells_known", "the sheet picker reads no spells-known row", "E2.6"),
+    ("spells known are capped", "add_window_sheet", KNOWN_CAP, "present", r"\+ granted_spells_known\(input, SORCERER_CLASS_ID", "the engine's known-count rule does not refuse a spell the sheet adds past the count", "E2.6"),
     ("spells known are capped", "add_window_create", DIALOG, "present", r"spells_known", "the Create dialog turns spells_known rows into quotas per level", "-"),
     ("spells known are capped", "print_spells", PRINT, "present", r"spells_known", "a Known / Prepared count of held spells, not the number known", "E8.6"),
-    ("a Custom tab add: +N spells known at level L", "add_window_sheet", TAB_MODEL, "present", r"[Ss]pells known at level", "only the spellsOutsideClassList switch", "E2.6"),
+    ("a Custom tab add: +N spells known at level L", "add_window_sheet", CUSTOM_MODEL, "present", r"value: `spells_known:\$\{name\}:", "only the spellsOutsideClassList switch", "E2.6"),
     ("no screen for the day's spells", "tab", TAB, "absent", r"[Pp]repare (?:spells|today)|prepareSpell", "no prepare control", "-"),
     ("spells per day for each level", "per_day", PER_DAY, "present", r"_per_day", "the engine's per-day rows by class and level", "-"),
     ("spells per day for each level", "print_spells", PRINT, "present", r"fn per_day_id", "the per-day number per level", "-"),
