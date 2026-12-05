@@ -2974,12 +2974,33 @@ pub(super) fn ground_per_weapon_combat_totals(
         // inventing one.
         let finesse_applies = has_weapon_finesse && weapon_tables::weapon_is_finesseable(weapon);
         // A weapon that cannot be swung is aimed or thrown: Dexterity governs it (CRB Chapter 8).
-        let attack_ability_modifier = if !weapon.is_melee {
+        let governing_modifier = if !weapon.is_melee {
             dexterity_modifier
         } else if finesse_applies {
             strength_modifier.max(dexterity_modifier)
         } else {
             strength_modifier
+        };
+        // A census attack rule (Swashbuckler Finesse, Zen Archery ...) whose ability is the higher.
+        let ability_rule = crate::rules_core::damage_total::attack_ability_rule(
+            input,
+            &selection.item_id,
+            Some(weapon.key),
+            ability_modifiers,
+            governing_modifier,
+        );
+        let attack_ability_modifier = ability_rule.as_ref().map_or(governing_modifier, |(value, _)| *value);
+        let rule_detail = ability_rule.map_or_else(String::new, |(_, words)| format!(" {words}."));
+        let swashbuckler_training = crate::rules_core::damage_total::swashbuckler_weapon_training_attack(
+            input,
+            &selection.item_id,
+            Some(weapon.key),
+            &selection.applied_modifiers,
+        );
+        let training_term = if swashbuckler_training == 0 {
+            String::new()
+        } else {
+            format!(" + Swashbuckler Weapon Training ({swashbuckler_training:+})")
         };
         let finesse_detail = if !weapon.is_melee {
             format!(" Dexterity ({dexterity_modifier:+}) governs a weapon used at range.")
@@ -2991,7 +3012,7 @@ pub(super) fn ground_per_weapon_combat_totals(
                  Strength still governs.",
                 weapon.key
             )
-        } else if attack_ability_modifier == strength_modifier {
+        } else if governing_modifier == strength_modifier {
             format!(
                 " Weapon Finesse applies to this weapon but changes nothing here: Dexterity \
                  ({dexterity_modifier:+}) does not exceed Strength ({strength_modifier:+}), and \
@@ -3051,7 +3072,8 @@ pub(super) fn ground_per_weapon_combat_totals(
             + attack_ability_modifier
             + focus_bonus
             + nonproficiency_penalty
-            + size_attack_modifier;
+            + size_attack_modifier
+            + swashbuckler_training;
         let focus_detail = if focus_bonus == 0 {
             " No Weapon Focus or Greater Weapon Focus names this weapon, so no feat bonus applies to \
              the attack roll."
@@ -3069,8 +3091,8 @@ pub(super) fn ground_per_weapon_combat_totals(
                 "Attack bonus with the equipped {}: base attack bonus (+{base_attack_bonus}) + \
                  governing ability modifier ({attack_ability_modifier:+}) + weapon feats \
                  ({focus_bonus:+}) + nonproficiency penalty ({nonproficiency_penalty}) + size \
-                 modifier ({size_attack_modifier:+}) = \
-                 {attack_total}.{focus_detail}{finesse_detail}{proficiency_detail} Only the Focus \
+                 modifier ({size_attack_modifier:+}){training_term} = \
+                 {attack_total}.{focus_detail}{finesse_detail}{rule_detail}{proficiency_detail} Only the Focus \
                  feats reach this total -- the Specialization feats are damage and Improved \
                  Critical is threat range, both grounded separately. Separate from \
                  combat.baseline_melee_attack_bonus, which is the Melee number for the first melee \
@@ -3336,36 +3358,34 @@ pub(crate) fn weapon_focus_bonus_for(input: &CharacterInput, weapon_name: &str) 
 }
 
 /// Weapon Training's bonus on this weapon: the canonical choice is Heavy Blades, so it is that
-/// group's weapons that take it.
+/// group's weapons that take it; and Swashbuckler Weapon Training's attack half on the weapons it reaches.
 pub(crate) fn weapon_training_bonus_for(
     input: &CharacterInput,
     weapon: &weapon_tables::WeaponTableEntry,
     level: u8,
 ) -> i16 {
+    let swashbuckler = crate::rules_core::damage_total::swashbuckler_weapon_training_attack(input, weapon.key, Some(weapon.key), &[]);
     if weapon.weapon_group == Some(HEAVY_BLADES_WEAPON_GROUP) {
-        fighter_weapon_training_attack_bonus(input, level)
+        fighter_weapon_training_attack_bonus(input, level) + swashbuckler
     } else {
-        0
+        swashbuckler
     }
 }
 
-/// The ability modifier governing the attack roll with this weapon: Strength, or Dexterity through
-/// Weapon Finesse on a finesseable weapon when it is the higher (the corpus token is
-/// `max(STR,DEX)-STR`).
-/// The ability a weapon's attack roll reads: Dexterity for one that cannot be swung.
-pub(crate) fn attack_ability_modifier_for(
+/// Strength, or Dexterity through Weapon Finesse, then a census attack rule's higher ability
+/// (`damage_total::ATTACK_ABILITY_RULES`: Swashbuckler Finesse, Dervish Dance ...).
+pub(crate) fn melee_attack_ability_modifier(
     input: &CharacterInput,
     weapon: &weapon_tables::WeaponTableEntry,
     ability_modifiers: &AbilityModifiers,
 ) -> i16 {
-    if weapon.is_melee {
-        melee_attack_ability_modifier(input, weapon, ability_modifiers)
-    } else {
-        ability_modifiers.dexterity
-    }
+    let governing = finesse_attack_ability_modifier(input, weapon, ability_modifiers);
+    with_attack_ability_rule(input, weapon.key, Some(weapon.key), ability_modifiers, governing)
 }
 
-pub(crate) fn melee_attack_ability_modifier(
+/// A melee weapon's attack ability before the census rules: Strength, or Dexterity through Weapon
+/// Finesse on a finesseable weapon when it is the higher.
+pub(crate) fn finesse_attack_ability_modifier(
     input: &CharacterInput,
     weapon: &weapon_tables::WeaponTableEntry,
     ability_modifiers: &AbilityModifiers,
@@ -3377,6 +3397,10 @@ pub(crate) fn melee_attack_ability_modifier(
     } else {
         ability_modifiers.strength
     }
+}
+
+fn with_attack_ability_rule(input: &CharacterInput, item_id: &str, table_key: Option<&str>, modifiers: &AbilityModifiers, governing: i16) -> i16 {
+    crate::rules_core::damage_total::attack_ability_rule(input, item_id, table_key, modifiers, governing).map_or(governing, |(value, _)| value)
 }
 
 /// Record an unmet condition unless the named item has exactly `expected` state.

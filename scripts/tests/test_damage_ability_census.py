@@ -74,6 +74,14 @@ class DamageAbilityCensusTest(unittest.TestCase):
                      "Weapon Choice", "Finesse Training"]:
             self.assertTrue(DAC.DISPOSITION[name].startswith(DAC.APPLIED_DAMAGE), name)
 
+    def test_attack_ability_rules_name_the_engine_rule_that_applies_them(self):
+        for name in ["Swashbuckler Finesse", "Champion's Finesse", "Inspired Finesse", "Musketeer Instruction",
+                     "Two-Weapon Finesse", "Classically Trained", "Sabre Fighting", "Zen Archery", "Furious Huntress",
+                     "Replace All with Wisdom"]:
+            self.assertEqual(DAC.DISPOSITION[name], DAC.APPLIED_ATTACK, name)
+        self.assertIn(DAC.APPLIED_ATTACK, DAC.DISPOSITION["Dervish Dance"])
+        self.assertFalse([name for name, rule in DAC.DISPOSITION.items() if "open: the attack ability" in rule])
+
     def test_check_fails_on_a_rule_with_no_disposition(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = _tree(tmp)

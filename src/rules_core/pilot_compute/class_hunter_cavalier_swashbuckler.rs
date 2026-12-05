@@ -1281,9 +1281,9 @@ pub(super) fn ground_or_block_swashbuckler_class_features(
              constant 13 instead -- genuine shared-idiom reuse, with the operand differing per \
              class. Grounds only the flat effective-score fact: this codebase's feat_prereqs modules \
              do not check ability scores as a prerequisite type, so no feat-prerequisite resolution \
-             runs against it. Finesse's OTHER half (gaining Weapon Finesse's benefits with light or \
-             one-handed piercing weapons) carries no corpus token and needs real attack mechanics, \
-             so it stays deferred",
+             runs against it. Finesse's other half (Weapon Finesse's benefit with light or one-handed \
+             piercing melee weapons, and a weapon Slashing Grace makes one) is in each such weapon's \
+             attack row",
             input.chosen.ability_scores.charisma, input.chosen.ability_scores.intelligence
         ),
     });
@@ -1297,7 +1297,7 @@ pub(super) fn ground_or_block_swashbuckler_class_features(
              rolls with light and one-handed piercing melee weapons ((level - 1)/4 -- +1 at 5th, \
              +2 at 9th, +3 at 13th, +4 at 17th, and genuinely 0 below 5th). The damage half \
              reaches each such weapon's damage total (and a weapon Slashing Grace or Dervish \
-             Dance makes one-handed piercing); the attack half is not yet in the attack rows"
+             Dance makes one-handed piercing), and the attack half reaches each such weapon's attack row"
         ),
     });
 

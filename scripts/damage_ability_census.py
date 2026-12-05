@@ -118,7 +118,7 @@ def rules_table_rows(root: Path, rows: dict[str, dict]) -> None:
 
 
 APPLIED_DAMAGE = "applied: damage_total::DAMAGE_ABILITY_RULES"
-OPEN_ATTACK = "open: the attack ability of a held weapon (the attack row does not apply it)"
+APPLIED_ATTACK = "applied: the attack rows (damage_total::ATTACK_ABILITY_RULES)"
 OPEN_MYTHIC = ("open: a mythic feat no input can hold: its KEY is the base feat's (a saved feat cannot say which) "
                "and no input records a mythic tier (MythicTierLevel)")
 OPEN_BOW = ("open: a bow's Strength to damage: the copy's rating (EQMOD BOWSTR|n) is kept as text in the "
@@ -131,21 +131,21 @@ DISPOSITION = {
     "Slashing Grace": APPLIED_DAMAGE,
     "Fencing Grace": APPLIED_DAMAGE,
     "Starry Grace": APPLIED_DAMAGE,
-    "Dervish Dance": APPLIED_DAMAGE + "; its attack half is " + OPEN_ATTACK,
+    "Dervish Dance": APPLIED_DAMAGE + "; its attack half " + APPLIED_ATTACK,
     "Agile": APPLIED_DAMAGE,
     "Weapon Finesse": "applied: the attack rows (feat_effects::holds_weapon_finesse)",
     "Two-handed: 1.5 times Strength": "applied: damage_total::str_damage_modifier_for (WIELD:TwoHanded)",
     "Off hand: half Strength": "applied: damage_total::str_damage_modifier_for (WeaponHandSlot::OffHand); the weapon rows read the primary hand, since no input records a hand",
-    "Swashbuckler Finesse": OPEN_ATTACK,
-    "Champion's Finesse": OPEN_ATTACK,
-    "Inspired Finesse": OPEN_ATTACK,
-    "Musketeer Instruction": OPEN_ATTACK,
-    "Two-Weapon Finesse": OPEN_ATTACK,
-    "Classically Trained": OPEN_ATTACK,
-    "Sabre Fighting": OPEN_ATTACK,
-    "Zen Archery": OPEN_ATTACK,
-    "Furious Huntress": OPEN_ATTACK,
-    "Replace All with Wisdom": OPEN_ATTACK,
+    "Swashbuckler Finesse": APPLIED_ATTACK,
+    "Champion's Finesse": APPLIED_ATTACK,
+    "Inspired Finesse": APPLIED_ATTACK,
+    "Musketeer Instruction": APPLIED_ATTACK,
+    "Two-Weapon Finesse": APPLIED_ATTACK,
+    "Classically Trained": APPLIED_ATTACK,
+    "Sabre Fighting": APPLIED_ATTACK,
+    "Zen Archery": APPLIED_ATTACK,
+    "Furious Huntress": APPLIED_ATTACK,
+    "Replace All with Wisdom": APPLIED_ATTACK,
     "Gun Training Choice": APPLIED_DAMAGE,
     "Musket Training": APPLIED_DAMAGE,
     "Pistol Training": APPLIED_DAMAGE,

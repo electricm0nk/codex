@@ -628,12 +628,7 @@ pub(crate) fn table_weapon_has_swashbuckler_improved_critical(
     table_key: &str,
     applied_modifiers: &[String],
 ) -> bool {
-    let record = CorpusEquipmentRecord {
-        identity: item_id.strip_prefix("item:").unwrap_or(item_id).to_owned(),
-        base_item: Some(table_key.to_owned()),
-        ..CorpusEquipmentRecord::default()
-    };
-    swashbuckler_weapon_training_reaching(character, &record, applied_modifiers, None).is_some()
+    swashbuckler_weapon_training_reaching(character, &held_weapon_record(item_id, Some(table_key)), applied_modifiers, None).is_some()
 }
 
 /// A threat range doubled (CRB p.136): twice as many numbers, the high end still 20.
@@ -1109,6 +1104,9 @@ pub enum DamageAbilityHolder {
     /// The feature a held archetype (its converted record id, `archetype_record`) grants from `from_level`
     /// of `class_id`.
     ArchetypeFeature { archetype: &'static str, class_id: &'static str, from_level: u8 },
+    /// The feature `class_id` grants from `from_level`, unless a held archetype replaces it (its
+    /// record's tag `replaced_by`, as `SwashbucklerFinesse`).
+    ClassFeature { class_id: &'static str, from_level: u8, replaced_by: Option<&'static str> },
 }
 
 /// Which weapons a [`DamageAbilityRule`] reaches.
@@ -1123,6 +1121,10 @@ pub enum DamageAbilityWeapon {
     ChosenByPick,
     /// A firearm of this wield TYPE word (`OneHanded`: the token's `TYPE.OneHandedFireArm`).
     Firearm(&'static str),
+    /// A light or one-handed piercing melee weapon, or one a rule makes count as one (Slashing Grace).
+    PiercingMelee,
+    /// A weapon whose record carries this TYPE word (`Bow`, `Weapon Group Monk`).
+    Typed(&'static str),
 }
 
 /// What a [`DamageAbilityRule`] does to the weapon's damage.
@@ -1280,38 +1282,246 @@ fn damage_ability_rules_reaching(
     applied_modifiers: &[String],
     wield: Option<WieldCategory>,
 ) -> Vec<&'static DamageAbilityRule> {
-    let names = weapon_names(record);
-    let tags = weapon_type_tags(record);
-    let targets = crate::rules_core::feat_effects::chosen_feat_targets(&character.chosen.selected_feats, &character.chosen.selected_choices);
-    let picks = |key: &'static str| character.chosen.ability_selections.iter().filter(move |pick| pick.record_key == key);
     DAMAGE_ABILITY_RULES
         .iter()
         .filter(|rule| !(rule.one_handed && wield == Some(WieldCategory::TwoHanded)))
-        .filter(|rule| match rule.holder {
-            DamageAbilityHolder::Feat(feat) => crate::rules_core::feat_identity::holds(&character.chosen.selected_feats, feat),
-            DamageAbilityHolder::WeaponProperty(key) => applied_modifiers.iter().any(|held| held == key),
-            DamageAbilityHolder::ClassFeaturePick(key) => picks(key).next().is_some(),
-            DamageAbilityHolder::ArchetypeFeature { archetype, class_id, from_level } => {
-                class_level(character, class_id) >= from_level && holds_archetype(character, archetype)
-            }
-        })
-        .filter(|rule| match rule.weapon {
-            DamageAbilityWeapon::Carrying => true,
-            DamageAbilityWeapon::Named(weapon) => names.contains(&normalize_weapon_identity(weapon)),
-            DamageAbilityWeapon::ChosenByFeat => targets
-                .iter()
-                .filter(|held| crate::rules_core::feat_identity::same(rule.source, &held.feat_id))
-                .flat_map(|held| &held.targets)
-                .any(|target| names.contains(&normalize_weapon_identity(target))),
-            DamageAbilityWeapon::ChosenByPick => match rule.holder {
-                DamageAbilityHolder::ClassFeaturePick(key) => {
-                    picks(key).filter_map(|pick| pick.target.as_deref()).any(|target| names.contains(&normalize_weapon_identity(target)))
-                }
-                _ => false,
-            },
-            DamageAbilityWeapon::Firearm(wield_word) => tags.iter().any(|tag| tag == "Firearm") && tags.iter().any(|tag| tag == wield_word),
-        })
+        .filter(|rule| ability_rule_reaches(character, (rule.source, rule.holder, rule.weapon), record, applied_modifiers, wield))
         .collect()
+}
+
+/// Whether the character holds a census rule's `holder` and its `weapon` names this weapon copy.
+fn ability_rule_reaches(
+    character: &CharacterInput,
+    (source, holder, weapon): (&str, DamageAbilityHolder, DamageAbilityWeapon),
+    record: &CorpusEquipmentRecord,
+    applied_modifiers: &[String],
+    wield: Option<WieldCategory>,
+) -> bool {
+    let names = weapon_names(record);
+    let tags = weapon_type_tags(record);
+    let picks = |key: &'static str| character.chosen.ability_selections.iter().filter(move |pick| pick.record_key == key);
+    let held = match holder {
+        DamageAbilityHolder::Feat(feat) => crate::rules_core::feat_identity::holds(&character.chosen.selected_feats, feat),
+        DamageAbilityHolder::WeaponProperty(key) => applied_modifiers.iter().any(|held| held == key),
+        DamageAbilityHolder::ClassFeaturePick(key) => picks(key).next().is_some(),
+        DamageAbilityHolder::ArchetypeFeature { archetype, class_id, from_level } => {
+            class_level(character, class_id) >= from_level && holds_archetype(character, archetype)
+        }
+        DamageAbilityHolder::ClassFeature { class_id, from_level, replaced_by } => {
+            class_level(character, class_id) >= from_level && !replaced_by.is_some_and(|tag| archetype_replaces(character, tag))
+        }
+    };
+    held && match weapon {
+        DamageAbilityWeapon::Carrying => true,
+        DamageAbilityWeapon::Named(weapon) => names.contains(&normalize_weapon_identity(weapon)),
+        DamageAbilityWeapon::ChosenByFeat => crate::rules_core::feat_effects::chosen_feat_targets(&character.chosen.selected_feats, &character.chosen.selected_choices)
+            .iter()
+            .filter(|held| crate::rules_core::feat_identity::same(source, &held.feat_id))
+            .flat_map(|held| &held.targets)
+            .any(|target| names.contains(&normalize_weapon_identity(target))),
+        DamageAbilityWeapon::ChosenByPick => match holder {
+            DamageAbilityHolder::ClassFeaturePick(key) => {
+                picks(key).filter_map(|pick| pick.target.as_deref()).any(|target| names.contains(&normalize_weapon_identity(target)))
+            }
+            _ => false,
+        },
+        DamageAbilityWeapon::Firearm(wield_word) => tags.iter().any(|tag| tag == "Firearm") && tags.iter().any(|tag| tag == wield_word),
+        DamageAbilityWeapon::PiercingMelee => piercing_melee(character, record, applied_modifiers, wield),
+        DamageAbilityWeapon::Typed(word) => tags.iter().any(|tag| tag == word),
+    }
+}
+
+/// A light or one-handed piercing melee weapon, or one a [`DAMAGE_ABILITY_RULES`] rule makes count
+/// as one (Slashing Grace, Dervish Dance): what Swashbuckler Finesse and Weapon Training ask for.
+fn piercing_melee(character: &CharacterInput, record: &CorpusEquipmentRecord, applied_modifiers: &[String], wield: Option<WieldCategory>) -> bool {
+    let tags = weapon_type_tags(record);
+    // With no wield category, the record's TYPE words (`Light`, `OneHanded`) say it.
+    let light_or_one_handed = match wield {
+        Some(wield) => matches!(wield, WieldCategory::Light | WieldCategory::OneHanded),
+        None => tags.iter().any(|tag| tag == "Light" || tag == "OneHanded"),
+    };
+    let one_handed_piercing_melee =
+        light_or_one_handed && tags.iter().any(|tag| tag == "Melee") && tags.iter().any(|tag| tag == "Piercing");
+    one_handed_piercing_melee
+        || damage_ability_rules_reaching(character, record, applied_modifiers, wield).iter().any(|rule| rule.counts_as_piercing)
+}
+
+/// The ability an [`AttackAbilityRule`] puts on the attack roll.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum AttackAbility {
+    Strength,
+    Dexterity,
+    Wisdom,
+}
+
+/// One rule of the census (`scripts/damage_ability_census.py`) that changes the ability a weapon
+/// adds to its attack roll. Each lets the character use `ability` in place of the one that governs
+/// (Strength in melee, Dexterity at range) when it is the higher: the tokens read
+/// `max(STR,DEX)-STR` (the finesse features), `max(0,STR-DEX)` (Furious Huntress), and the texts
+/// say "may" (Zen Archery, Insightful Strike's Replace All with Wisdom, Dervish Dance).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct AttackAbilityRule {
+    pub source: &'static str,
+    pub book: RuleSetId,
+    pub holder: DamageAbilityHolder,
+    pub weapon: DamageAbilityWeapon,
+    pub ability: AttackAbility,
+}
+
+pub const ATTACK_ABILITY_RULES: &[AttackAbilityRule] = &[
+    AttackAbilityRule {
+        source: "Swashbuckler Finesse",
+        book: RuleSetId::Acg,
+        holder: DamageAbilityHolder::ClassFeature { class_id: SWASHBUCKLER_CLASS_ID, from_level: 1, replaced_by: Some("SwashbucklerFinesse") },
+        weapon: DamageAbilityWeapon::PiercingMelee,
+        ability: AttackAbility::Dexterity,
+    },
+    AttackAbilityRule {
+        source: "Champion's Finesse",
+        book: RuleSetId::Acg,
+        holder: DamageAbilityHolder::ArchetypeFeature {
+            archetype: "advanced_class_guide:class_feature:cavalier_archetype_daring_champion",
+            class_id: "class:cavalier",
+            from_level: 1,
+        },
+        weapon: DamageAbilityWeapon::PiercingMelee,
+        ability: AttackAbility::Dexterity,
+    },
+    AttackAbilityRule {
+        source: "Inspired Finesse",
+        book: RuleSetId::Acg,
+        holder: DamageAbilityHolder::ArchetypeFeature {
+            archetype: "advanced_class_guide:class_feature:swashbuckler_archetype_inspired_blade",
+            class_id: SWASHBUCKLER_CLASS_ID,
+            from_level: 1,
+        },
+        weapon: DamageAbilityWeapon::Named("Rapier"),
+        ability: AttackAbility::Dexterity,
+    },
+    AttackAbilityRule {
+        source: "Musketeer Instruction",
+        book: RuleSetId::Acg,
+        holder: DamageAbilityHolder::ArchetypeFeature {
+            archetype: "advanced_class_guide:class_feature:swashbuckler_archetype_musketeer",
+            class_id: SWASHBUCKLER_CLASS_ID,
+            from_level: 1,
+        },
+        weapon: DamageAbilityWeapon::Named("Rapier"),
+        ability: AttackAbility::Dexterity,
+    },
+    AttackAbilityRule {
+        source: "Two-Weapon Finesse",
+        book: RuleSetId::Acg,
+        holder: DamageAbilityHolder::ArchetypeFeature {
+            archetype: "advanced_class_guide:class_feature:swashbuckler_archetype_picaroon",
+            class_id: SWASHBUCKLER_CLASS_ID,
+            from_level: 1,
+        },
+        weapon: DamageAbilityWeapon::PiercingMelee,
+        ability: AttackAbility::Dexterity,
+    },
+    AttackAbilityRule {
+        source: "Classically Trained",
+        book: RuleSetId::AdventurersGuide,
+        holder: DamageAbilityHolder::ClassFeature { class_id: "class:westcrown_devil", from_level: 1, replaced_by: None },
+        weapon: DamageAbilityWeapon::Named("Longsword"),
+        ability: AttackAbility::Dexterity,
+    },
+    AttackAbilityRule {
+        source: "Sabre Fighting",
+        book: RuleSetId::AdventurersGuide,
+        holder: DamageAbilityHolder::ClassFeature { class_id: "class:red_mantis_assassin", from_level: 1, replaced_by: None },
+        weapon: DamageAbilityWeapon::Named("Sawtooth Sabre"),
+        ability: AttackAbility::Dexterity,
+    },
+    AttackAbilityRule {
+        source: "Zen Archery",
+        book: RuleSetId::Apg,
+        holder: DamageAbilityHolder::ArchetypeFeature {
+            archetype: "advanced_players_guide:class_feature:monk_archetype_zen_archer",
+            class_id: "class:monk",
+            from_level: 3,
+        },
+        weapon: DamageAbilityWeapon::Typed("Bow"),
+        ability: AttackAbility::Wisdom,
+    },
+    AttackAbilityRule {
+        source: "Furious Huntress",
+        book: RuleSetId::AdventurersGuide,
+        holder: DamageAbilityHolder::ClassFeaturePick("adventurers_guide:class_feature:sanguine_angel_discipline_furious_huntress"),
+        weapon: DamageAbilityWeapon::Typed("Bow"),
+        ability: AttackAbility::Strength,
+    },
+    AttackAbilityRule {
+        source: "Replace All with Wisdom",
+        book: RuleSetId::Uc,
+        holder: DamageAbilityHolder::ClassFeaturePick("ultimate_combat:class_feature:replace_all_with_wisdom"),
+        weapon: DamageAbilityWeapon::Typed("Weapon Group Monk"),
+        ability: AttackAbility::Wisdom,
+    },
+    AttackAbilityRule {
+        source: "Dervish Dance",
+        book: RuleSetId::Iswg,
+        holder: DamageAbilityHolder::Feat("Dervish Dance"),
+        weapon: DamageAbilityWeapon::Named("Scimitar"),
+        ability: AttackAbility::Dexterity,
+    },
+];
+
+/// The record a weapon in hand is read by: its item's name, and the CRB table's weapon it is when
+/// the table holds it (the name the rules and the TYPE words are found by).
+fn held_weapon_record(item_id: &str, table_key: Option<&str>) -> CorpusEquipmentRecord {
+    CorpusEquipmentRecord {
+        identity: item_id.strip_prefix("item:").unwrap_or(item_id).to_owned(),
+        base_item: table_key.map(str::to_owned),
+        ..CorpusEquipmentRecord::default()
+    }
+}
+
+/// The census attack rule ([`ATTACK_ABILITY_RULES`]) that reaches this weapon and puts a higher
+/// ability than `governing` (the modifier Strength, Weapon Finesse or range already gave it) on its
+/// attack roll: that modifier, and the words its attack row prints. `None` when no rule reaches it
+/// or none beats `governing`.
+pub fn attack_ability_rule(
+    character: &CharacterInput,
+    item_id: &str,
+    table_key: Option<&str>,
+    modifiers: &crate::rules_core::pilot_compute::AbilityModifiers,
+    governing: i16,
+) -> Option<(i16, String)> {
+    let record = held_weapon_record(item_id, table_key);
+    ATTACK_ABILITY_RULES
+        .iter()
+        .filter(|rule| ability_rule_reaches(character, (rule.source, rule.holder, rule.weapon), &record, &[], None))
+        .map(|rule| {
+            let (word, value) = match rule.ability {
+                AttackAbility::Strength => ("Strength", modifiers.strength),
+                AttackAbility::Dexterity => ("Dexterity", modifiers.dexterity),
+                AttackAbility::Wisdom => ("Wisdom", modifiers.wisdom),
+            };
+            (value, format!("{}: {word} ({value:+}) in place of the governing ability ({governing:+}) on its attack rolls", rule.source))
+        })
+        .filter(|(value, _)| *value > governing)
+        .max_by_key(|(value, _)| *value)
+}
+
+/// Swashbuckler Weapon Training's attack half (`(level - 1) / 4` on attack rolls with the weapons
+/// it reaches, the damage half's weapons): 0 when it does not reach this weapon.
+pub fn swashbuckler_weapon_training_attack(character: &CharacterInput, item_id: &str, table_key: Option<&str>, applied_modifiers: &[String]) -> i16 {
+    swashbuckler_weapon_training_reaching(character, &held_weapon_record(item_id, table_key), applied_modifiers, None).unwrap_or(0)
+}
+
+/// Whether a held archetype replaces the class feature its record tags `tag` (`SwashbucklerFinesse`).
+fn archetype_replaces(character: &CharacterInput, tag: &str) -> bool {
+    use crate::rules_core::archetype_resolver::ARCHETYPE_CHOICE_ID;
+    let Some(package) = crate::rules_core::converted_prose::package() else { return false };
+    character
+        .chosen
+        .selected_choices
+        .iter()
+        .filter(|choice| choice.choice_set_id == ARCHETYPE_CHOICE_ID)
+        .filter_map(|choice| crate::rules_core::ability_budget::archetype_record(package, &choice.selection_id))
+        .any(|rule| rule.tags.iter().any(|held| held == tag))
 }
 
 /// The character's levels in `class_id`.
@@ -1399,17 +1609,7 @@ fn swashbuckler_weapon_training_reaching(
     wield: Option<WieldCategory>,
 ) -> Option<i16> {
     let training = crate::rules_core::pilot_compute::swashbuckler_weapon_training_bonus(class_level(character, SWASHBUCKLER_CLASS_ID));
-    let tags = weapon_type_tags(record);
-    // With no wield category, the record's TYPE words (`Light`, `OneHanded`) say it.
-    let light_or_one_handed = match wield {
-        Some(wield) => matches!(wield, WieldCategory::Light | WieldCategory::OneHanded),
-        None => tags.iter().any(|tag| tag == "Light" || tag == "OneHanded"),
-    };
-    let one_handed_piercing_melee = light_or_one_handed
-        && tags.iter().any(|tag| tag == "Melee")
-        && tags.iter().any(|tag| tag == "Piercing");
-    let counts_as_piercing = || damage_ability_rules_reaching(character, record, applied_modifiers, wield).iter().any(|rule| rule.counts_as_piercing);
-    (training > 0 && (one_handed_piercing_melee || counts_as_piercing())).then_some(training)
+    (training > 0 && piercing_melee(character, record, applied_modifiers, wield)).then_some(training)
 }
 
 /// One breakdown per weapon selection in `state`, in input order.
@@ -2608,5 +2808,250 @@ mod damage_ability_rule_tests {
         let fourth = character("class:swashbuckler:4", &["Slashing Grace"], &SLASHING_GRACE_LONGSWORD, "Longsword (Base)", &[]);
         assert_eq!(critical(&fourth), (Some((19, 20)), Some(2)), "no training before 5th level");
         assert_eq!(critical(&character("class:swashbuckler:10", &[], &[], "Scimitar (Base)", &[])), (Some((18, 20)), Some(2)));
+    }
+}
+
+/// The census of what changes a weapon's attack ability (`scripts/damage_ability_census.py`, the
+/// rules [`ATTACK_ABILITY_RULES`] applies) and Swashbuckler Weapon Training's attack half: one test
+/// each, read on the weapon's attack row (`combat.weapon_attack_bonus.<weapon>`) as the sheet reads it.
+#[cfg(test)]
+mod attack_ability_rule_tests {
+    use super::*;
+    use crate::rules_core::character_input::{load_character_input_fixture, CharacterClassLevel, EquipmentSelection, SelectedChoice};
+    use crate::rules_core::corpus_loader::{load_equipment_corpus, BookCorpusRoot};
+    use crate::rules_core::pilot_compute::compute_pilot_base_chassis;
+    use std::path::Path;
+
+    /// A Dwarf (no floating ability bonus) of `class_level` with Strength 10 (+0), Dexterity 22 (+6),
+    /// Wisdom 10 (+0), holding `item` in hand.
+    fn character(class_level: &str, item: &str) -> CharacterInput {
+        let mut input = load_character_input_fixture(&format!(
+            "case_id=case:test\nsource_package_id=core_rulebook\nrace_id=race:dwarf\nclass_level={class_level}\n\
+             ability=strength:10\nability=dexterity:22\nability=constitution:14\nability=intelligence:12\n\
+             ability=wisdom:10\nability=charisma:18\n"
+        ))
+        .character_input
+        .expect("the fixture loads");
+        input.chosen.selected_feats.clear();
+        input.chosen.selected_choices.clear();
+        input.chosen.equipment_selections = vec![EquipmentSelection {
+            item_id: item.to_owned(),
+            equipped_or_active: true,
+            active_state: ActiveState::EquippedActive,
+            applied_modifiers: Vec::new(),
+        }];
+        input
+    }
+
+    fn with_archetype(mut input: CharacterInput, record: &str) -> CharacterInput {
+        input.chosen.selected_choices.push(SelectedChoice { choice_set_id: "choice:archetype".to_owned(), selection_id: record.to_owned() });
+        input
+    }
+
+    fn with_pick(mut input: CharacterInput, record_key: &str) -> CharacterInput {
+        input.chosen.ability_selections.push(crate::rules_core::character_input::AbilitySelection {
+            subtab: "class_features".to_owned(),
+            pool: "class_features".to_owned(),
+            record_key: record_key.to_owned(),
+            level: 1,
+            target: None,
+        });
+        input
+    }
+
+    /// The attack row of the character's weapon: the table path's, else the corpus path's.
+    fn attack(input: &CharacterInput) -> ComputationExplanation {
+        let corpus = load_equipment_corpus(&[
+            BookCorpusRoot { book_id: "core_rulebook", dir: Path::new("data/corpus/core_rulebook") },
+            BookCorpusRoot { book_id: "ultimate_equipment", dir: Path::new("data/corpus/ultimate_equipment") },
+        ]);
+        let base = compute_pilot_base_chassis(input);
+        let mut rows = crate::rules_core::pilot_compute::per_weapon_combat_rows(&base, input);
+        rows.extend(crate::rules_core::pilot_compute_corpus::corpus_weapon_attack_rows(&base, input, &corpus));
+        let id = format!("combat.weapon_attack_bonus.{}", normalize_weapon_identity(&input.chosen.equipment_selections[0].item_id));
+        rows.into_iter().find(|row| row.id == id).unwrap_or_else(|| panic!("no {id}"))
+    }
+
+    /// What one ability's score moving from 10 to `score` adds to the attack row: the share of that
+    /// ability in the attack roll.
+    fn share(input: &CharacterInput, set: fn(&mut CharacterInput, i16), score: i16) -> i16 {
+        let (mut low, mut high) = (input.clone(), input.clone());
+        set(&mut low, 10);
+        set(&mut high, score);
+        attack(&high).value - attack(&low).value
+    }
+    fn dexterity(input: &mut CharacterInput, score: i16) {
+        input.chosen.ability_scores.dexterity = score;
+    }
+    fn wisdom(input: &mut CharacterInput, score: i16) {
+        input.chosen.ability_scores.wisdom = score;
+    }
+    fn strength(input: &mut CharacterInput, score: i16) {
+        input.chosen.ability_scores.strength = score;
+    }
+
+    const INSPIRED_BLADE: &str = "advanced_class_guide:class_feature:swashbuckler_archetype_inspired_blade";
+    const MUSKETEER: &str = "advanced_class_guide:class_feature:swashbuckler_archetype_musketeer";
+    const PICAROON: &str = "advanced_class_guide:class_feature:swashbuckler_archetype_picaroon";
+    const DARING_CHAMPION: &str = "advanced_class_guide:class_feature:cavalier_archetype_daring_champion";
+    const ZEN_ARCHER: &str = "advanced_players_guide:class_feature:monk_archetype_zen_archer";
+
+    /// Swashbuckler Finesse: Dexterity on the attack with a light or one-handed piercing melee weapon,
+    /// and with a longsword Slashing Grace makes one; not a longsword without it; not for an
+    /// archetype that replaces it (Inspired Blade).
+    #[test]
+    fn swashbuckler_finesse_puts_dexterity_on_a_piercing_melee_weapons_attack() {
+        let rapier = attack(&character("class:swashbuckler:1", "Rapier (Base)"));
+        assert_eq!(share(&character("class:swashbuckler:1", "Rapier (Base)"), dexterity, 22), 6, "{}", rapier.detail);
+        assert!(rapier.detail.contains("Swashbuckler Finesse"), "{}", rapier.detail);
+        assert_eq!(share(&character("class:swashbuckler:1", "Longsword (Base)"), dexterity, 22), 0);
+        let mut graced = character("class:swashbuckler:1", "Longsword (Base)");
+        graced.chosen.selected_feats.push("Slashing Grace".to_owned());
+        graced.chosen.selected_choices.push(SelectedChoice { choice_set_id: "choice:slashing_grace_target".to_owned(), selection_id: "weapon:Longsword".to_owned() });
+        assert_eq!(share(&graced, dexterity, 22), 6, "{}", attack(&graced).detail);
+        let inspired = with_archetype(character("class:swashbuckler:1", "Dagger (Base)"), INSPIRED_BLADE);
+        assert_eq!(share(&inspired, dexterity, 22), 0, "Inspired Blade replaces Swashbuckler Finesse");
+        assert_eq!(share(&character("class:fighter:1", "Rapier (Base)"), dexterity, 22), 0);
+    }
+
+    /// Champion's Finesse (daring champion): Dexterity on a piercing melee weapon's attack.
+    #[test]
+    fn champions_finesse_puts_dexterity_on_a_piercing_melee_weapons_attack() {
+        let champion = with_archetype(character("class:cavalier:1", "Rapier (Base)"), DARING_CHAMPION);
+        assert_eq!(share(&champion, dexterity, 22), 6, "{}", attack(&champion).detail);
+        assert!(attack(&champion).detail.contains("Champion's Finesse"));
+        assert_eq!(share(&character("class:cavalier:1", "Rapier (Base)"), dexterity, 22), 0);
+    }
+
+    /// Inspired Finesse (inspired blade): Dexterity on a rapier's attack, not a dagger's.
+    #[test]
+    fn inspired_finesse_puts_dexterity_on_a_rapiers_attack() {
+        let blade = with_archetype(character("class:swashbuckler:1", "Rapier (Base)"), INSPIRED_BLADE);
+        assert_eq!(share(&blade, dexterity, 22), 6, "{}", attack(&blade).detail);
+        assert!(attack(&blade).detail.contains("Inspired Finesse"));
+    }
+
+    /// Musketeer Instruction (musketeer): Dexterity on a rapier's attack, not a dagger's.
+    #[test]
+    fn musketeer_instruction_puts_dexterity_on_a_rapiers_attack() {
+        let musketeer = with_archetype(character("class:swashbuckler:1", "Rapier (Base)"), MUSKETEER);
+        assert_eq!(share(&musketeer, dexterity, 22), 6, "{}", attack(&musketeer).detail);
+        assert!(attack(&musketeer).detail.contains("Musketeer Instruction"));
+        assert_eq!(share(&with_archetype(character("class:swashbuckler:1", "Dagger (Base)"), MUSKETEER), dexterity, 22), 0);
+    }
+
+    /// Two-Weapon Finesse (picaroon): Dexterity on a piercing melee weapon's attack.
+    #[test]
+    fn two_weapon_finesse_puts_dexterity_on_a_piercing_melee_weapons_attack() {
+        let picaroon = with_archetype(character("class:swashbuckler:1", "Dagger (Base)"), PICAROON);
+        assert_eq!(share(&picaroon, dexterity, 22), 6, "{}", attack(&picaroon).detail);
+        assert!(attack(&picaroon).detail.contains("Two-Weapon Finesse"));
+    }
+
+    /// Classically Trained (Westcrown Devil): Dexterity on a longsword's attack.
+    #[test]
+    fn classically_trained_puts_dexterity_on_a_longswords_attack() {
+        let devil = character("class:westcrown_devil:1", "Longsword (Base)");
+        assert_eq!(share(&devil, dexterity, 22), 6, "{}", attack(&devil).detail);
+        assert!(attack(&devil).detail.contains("Classically Trained"));
+        assert_eq!(share(&character("class:westcrown_devil:1", "Scimitar (Base)"), dexterity, 22), 0);
+    }
+
+    /// Sabre Fighting (Red Mantis Assassin): Dexterity on a sawtooth sabre's attack.
+    #[test]
+    fn sabre_fighting_puts_dexterity_on_a_sawtooth_sabres_attack() {
+        let mantis = character("class:red_mantis_assassin:1", "Sawtooth Sabre");
+        assert_eq!(share(&mantis, dexterity, 22), 6, "{}", attack(&mantis).detail);
+        assert!(attack(&mantis).detail.contains("Sabre Fighting"));
+        assert_eq!(share(&character("class:fighter:1", "Sawtooth Sabre"), dexterity, 22), 0);
+    }
+
+    /// Zen Archery (zen archer, from 3rd level): Wisdom in place of Dexterity on a bow's attack when
+    /// higher. Dexterity 12 (+1): Wisdom 20 (+5) reads 4 more than Wisdom 10.
+    #[test]
+    fn zen_archery_puts_wisdom_on_a_bows_attack() {
+        let archer = |level: &str| {
+            let mut input = with_archetype(character(level, "Longbow (Base)"), ZEN_ARCHER);
+            input.chosen.ability_scores.dexterity = 12;
+            input
+        };
+        assert_eq!(share(&archer("class:monk:3"), wisdom, 20), 4, "{}", attack(&archer("class:monk:3")).detail);
+        assert!(attack(&{ let mut a = archer("class:monk:3"); a.chosen.ability_scores.wisdom = 20; a }).detail.contains("Zen Archery"));
+        assert_eq!(share(&archer("class:monk:2"), wisdom, 20), 0, "from 3rd level");
+    }
+
+    /// Furious Huntress (a sanguine angel's discipline): Strength in place of Dexterity on a bow's
+    /// attack when higher. Dexterity 12 (+1): Strength 20 (+5) reads 4 more than Strength 10.
+    #[test]
+    fn furious_huntress_puts_strength_on_a_bows_attack() {
+        let angel = |picked: bool| {
+            let mut input = character("class:sanguine_angel:1", "Longbow (Base)");
+            input.chosen.ability_scores.dexterity = 12;
+            if picked {
+                input = with_pick(input, "adventurers_guide:class_feature:sanguine_angel_discipline_furious_huntress");
+            }
+            input
+        };
+        assert_eq!(share(&angel(true), strength, 20), 4, "{}", attack(&angel(true)).detail);
+        assert_eq!(share(&angel(false), strength, 20), 0);
+    }
+
+    /// Replace All with Wisdom (a sensei's Insightful Strike pick): Wisdom on a monk weapon's attack
+    /// when higher, not a longsword's. Dexterity 10 here: Wisdom 20 adds its +5.
+    #[test]
+    fn replace_all_with_wisdom_puts_wisdom_on_a_monk_weapons_attack() {
+        let sensei = |item: &str| {
+            let mut input = with_pick(character("class:monk:2", item), "ultimate_combat:class_feature:replace_all_with_wisdom");
+            input.chosen.ability_scores.dexterity = 10;
+            input
+        };
+        assert_eq!(share(&sensei("Kama (Base)"), wisdom, 20), 5, "{}", attack(&sensei("Kama (Base)")).detail);
+        assert_eq!(share(&sensei("Longsword (Base)"), wisdom, 20), 0);
+    }
+
+    /// Dervish Dance's attack half: Dexterity on a scimitar's attack, not a rapier's.
+    #[test]
+    fn dervish_dance_puts_dexterity_on_a_scimitars_attack() {
+        let dancer = |item: &str| {
+            let mut input = character("class:fighter:1", item);
+            input.chosen.selected_feats.push("Dervish Dance".to_owned());
+            input
+        };
+        assert_eq!(share(&dancer("Scimitar (Base)"), dexterity, 22), 6, "{}", attack(&dancer("Scimitar (Base)")).detail);
+        assert!(attack(&dancer("Scimitar (Base)")).detail.contains("Dervish Dance"));
+        assert_eq!(share(&dancer("Rapier (Base)"), dexterity, 22), 0);
+    }
+
+    /// Swashbuckler Weapon Training's attack half: a swashbuckler 10's rapier reads base attack,
+    /// Dexterity (Swashbuckler Finesse) and +2; a scimitar it does not reach takes none.
+    #[test]
+    fn swashbuckler_weapon_training_adds_to_the_attack_of_the_weapons_it_reaches() {
+        let input = character("class:swashbuckler:10", "Rapier (Base)");
+        let base = compute_pilot_base_chassis(&input);
+        let rapier = attack(&input);
+        assert_eq!(rapier.value, base.base_attack_bonus + 6 + 2, "{}", rapier.detail);
+        assert!(rapier.detail.contains("Swashbuckler Weapon Training"), "{}", rapier.detail);
+        let scimitar = attack(&character("class:swashbuckler:10", "Scimitar (Base)"));
+        assert!(!scimitar.detail.contains("Swashbuckler Weapon Training"), "{}", scimitar.detail);
+    }
+
+    /// The card's figure: a swashbuckler 10 (with a fighter level: base attack +11) with Slashing
+    /// Grace on a masterwork longsword, Dexterity 22: base attack +11, Dexterity +6 (Swashbuckler
+    /// Finesse, the longsword made one-handed piercing), Weapon Training +2, masterwork +1 = +20.
+    /// The masterwork +1 is the copy's `weapon_enhancement` the sheet adds to the row.
+    #[test]
+    fn a_swashbucklers_slashing_grace_masterwork_longsword_reads_plus_twenty() {
+        let mut input = character("class:swashbuckler:10", "Longsword (Base)");
+        input.chosen.class_levels.push(CharacterClassLevel { class_id: "class:fighter".to_owned(), level: 1 });
+        input.chosen.selected_feats.push("Slashing Grace".to_owned());
+        input.chosen.selected_choices.push(SelectedChoice { choice_set_id: "choice:slashing_grace_target".to_owned(), selection_id: "weapon:Longsword".to_owned() });
+        input.chosen.equipment_selections[0].applied_modifiers = vec!["Special Quality ~ Masterwork ~ Weapon".to_owned()];
+        assert_eq!(compute_pilot_base_chassis(&input).base_attack_bonus, 11);
+        let corpus = load_equipment_corpus(&[BookCorpusRoot { book_id: "core_rulebook", dir: Path::new("data/corpus/core_rulebook") }]);
+        let effects = crate::rules_core::equipment_effects::compute_equipment_effects(&input.chosen.equipment_selections, &corpus);
+        let masterwork = resolve_weapon_damage_breakdown(&input, &corpus, &effects, 0)[0].weapon_enhancement.as_ref().map_or(0, |part| part.attack_bonus);
+        assert_eq!(masterwork, 1);
+        let row = attack(&input);
+        assert_eq!(row.value + masterwork, 20, "{}", row.detail);
     }
 }

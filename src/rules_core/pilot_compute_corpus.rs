@@ -36,7 +36,7 @@ use crate::rules_core::pilot_compute::{
     combat_maneuver_bonus, combat_maneuver_defense, compute_pilot_base_chassis,
     equipped_weapon_stat_block, feat_derived_pillar_contributions, per_weapon_combat_rows, fighter_armor_training,
     fighter_level_in_mix, flat_footed_armor_class, iterative_attack_rows, touch_armor_class,
-    attack_ability_modifier_for, has_supported_class_chassis, melee_attack_ability_modifier, normalize_weapon_identity, require_active_state,
+    finesse_attack_ability_modifier, has_supported_class_chassis, melee_attack_ability_modifier, normalize_weapon_identity, require_active_state,
     ArmorClassPart, ArmorClassParts, ComputationExplanation, FeatDerivedPillarContributions,
     weapon_focus_bonus_for, weapon_specialization_bonus_for, weapon_training_bonus_for,
     selected_skill_climb_is_class_skill, selected_skill_ranks,
@@ -832,23 +832,32 @@ pub fn corpus_weapon_attack_rows(
             continue;
         }
         let weapon = weapon_entry_of(key, corpus);
-        let ability = weapon.as_ref().map_or(base.ability_modifiers.strength, |weapon| {
-            attack_ability_modifier_for(input, weapon, &base.ability_modifiers)
+        let mods = &base.ability_modifiers;
+        let governing = weapon.as_ref().map_or(mods.strength, |weapon| {
+            if weapon.is_melee { finesse_attack_ability_modifier(input, weapon, mods) } else { mods.dexterity }
         });
+        // A census attack rule (Sabre Fighting, Swashbuckler Finesse ...) whose ability is the higher.
+        let table_key = weapon.as_ref().map(|weapon| weapon.key);
+        let rule = crate::rules_core::damage_total::attack_ability_rule(input, key, table_key, mods, governing);
+        let ability = rule.as_ref().map_or(governing, |(value, _)| *value);
+        let rule_detail = rule.map_or_else(String::new, |(_, words)| format!(" {words}."));
+        let applied = equipped.iter().find(|selection| selection.item_id == item.item_id).map_or(&[][..], |s| s.applied_modifiers.as_slice());
+        let training = crate::rules_core::damage_total::swashbuckler_weapon_training_attack(input, key, table_key, applied);
+        let training_term = if training == 0 { String::new() } else { format!(" + Swashbuckler Weapon Training ({training:+})") };
         let focus = weapon_focus_bonus_by_record(input, key, weapon.as_ref().map(|weapon| weapon.key));
         let (penalty, proficiency_detail) = match weapon.as_ref().and_then(|weapon| held_weapon_proficiency(input, key, weapon, corpus)) {
             Some(false) => (WEAPON_NONPROFICIENCY_ATTACK_PENALTY, ""),
             Some(true) => (0, ""),
             None => (0, " Whether this character is proficient with it is not known, so no penalty is applied."),
         };
-        let value = base.base_attack_bonus + ability + focus + penalty + size;
+        let value = base.base_attack_bonus + ability + focus + penalty + size + training;
         rows.push(ComputationExplanation {
             id,
             value,
             detail: format!(
                 "Attack bonus with the equipped {key}: base attack bonus ({:+}) + governing ability \
                  modifier ({ability:+}) + weapon feats ({focus:+}) + nonproficiency penalty ({penalty}) \
-                 + size modifier ({size:+}) = {value}.{proficiency_detail}",
+                 + size modifier ({size:+}){training_term} = {value}.{rule_detail}{proficiency_detail}",
                 base.base_attack_bonus
             ),
         });
