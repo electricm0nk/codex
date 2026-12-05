@@ -31,7 +31,8 @@
 //! which is either a value the sheet lacks or a row [`codex_view`] does not read yet -- the difference
 //! table separates the two; a prepared caster's class list (book 0 at a level with no number known);
 //! PCGen prose (`DESC`); a second copy of one spell in one book; a weapon is matched by its name's
-//! words with `+N`, `Masterwork` and `Small` removed, a second weapon of the same words as `<name>#2`;
+//! words with `+N`, `Masterwork` and `Small` removed, a second weapon of the same words as `<name>#2`,
+//! a thrown line as its gear line's long name with `Thrown` (Codex's `<weapon> (Thrown)` line);
 //! feats, chosen spells, gear lines and money (the sidecar's gate compares them); Starfinder (the
 //! sidecar's gate); any `.pcg` but the 4 samples, the committed characters and the operator's file.
 
@@ -204,7 +205,13 @@ fn pcgen_view(text: &str) -> (BTreeMap<String, String>, Vec<String>) {
     for (key, name) in &kv {
         if let [group @ ("WEAPON" | "ARMOR" | "SHIELD" | "FIREARM"), i, "NAME"] = key.split('.').collect::<Vec<_>>().as_slice() {
             let name = name.trim_start_matches('*');
-            let line = format!("{}.{}", group.to_ascii_lowercase(), weapon_key(long_of.get(name).copied().unwrap_or(name)));
+            // A thrown line (`Wooden Stake (Thrown)`, `Dagger +1 (Small/Thrown)`) is its gear line's long name, thrown.
+            let thrown = name.strip_suffix(" (Thrown)").map(str::to_owned).or_else(|| name.strip_suffix("/Thrown)").map(|base| format!("{base})")));
+            let key = match thrown.as_deref().and_then(|base| long_of.get(base)) {
+                Some(long) => weapon_key(&format!("{long} Thrown")),
+                None => weapon_key(long_of.get(name).copied().unwrap_or(name)),
+            };
+            let line = format!("{}.{key}", group.to_ascii_lowercase());
             named.insert((*group, *i), unique(&mut seen, line));
         }
     }
@@ -559,6 +566,9 @@ fn pcg_import_parity_desktop_a_value_the_sheet_lacks_is_a_difference_and_is_name
     let compared = compare(&pcgen, &view(&[("hp", "30"), ("weapon.dagger.attack.0", "9")]));
     assert_eq!(compared.iter().filter(|(_, pcgen, codex)| pcgen != codex).count(), 3);
     assert!(compared.contains(&("weapon.dagger.attack.1".to_owned(), "4".to_owned(), "absent".to_owned())));
+    // A thrown line is its gear line's long name, thrown (Codex's `Stake (Wood) (Thrown)`).
+    let (thrown, _) = pcgen_view("pcg.gear.1=Wooden Stake|long=Stake (Wood)|qty=1\nWEAPON.0.NAME=Wooden Stake\nWEAPON.0.RANGE=0 ft.\nWEAPON.1.NAME=Wooden Stake (Thrown)\nWEAPON.1.RANGE=10 ft.\nWEAPON.2.NAME=*Dagger +1 (Small/Thrown)\nWEAPON.2.RANGE=10 ft.\n");
+    assert_eq!(thrown, view(&[("weapon.stake_wood.range", "0"), ("weapon.stake_thrown_wood.range", "10"), ("weapon.dagger_thrown.range", "10")]));
     // An export line no arm reads is named, not skipped.
     assert_eq!(pcgen_view("A.NEW.TOKEN=1\n").1, ["A.NEW.TOKEN"]);
     // One more difference than the list holds fails and is named; so does a listed one that is gone.

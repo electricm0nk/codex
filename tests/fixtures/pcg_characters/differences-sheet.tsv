@@ -4777,15 +4777,11 @@ pf_Paladin	weapon.dagger.attack.1	5	absent
 pf_Paladin	weapon.dagger.basedamage	1d4	absent
 pf_Paladin	weapon.dagger.category	Simple-Both (Melee)	absent
 pf_Paladin	weapon.dagger.mult	2	absent
-pf_Paladin	weapon.dagger.range	0	10
-pf_Paladin	weapon.dagger_thrown.attack.0	7	absent
 pf_Paladin	weapon.dagger_thrown.attack.1	2	absent
 pf_Paladin	weapon.dagger_thrown.basedamage	1d4	absent
 pf_Paladin	weapon.dagger_thrown.category	Simple-Both (Ranged)	absent
-pf_Paladin	weapon.dagger_thrown.crit	19-20	absent
-pf_Paladin	weapon.dagger_thrown.damage	1d4	absent
+pf_Paladin	weapon.dagger_thrown.damage	1d4	1d4+4
 pf_Paladin	weapon.dagger_thrown.mult	2	absent
-pf_Paladin	weapon.dagger_thrown.range	10	absent
 pf_Paladin	weapon.flail_heavy.attack.1	7	absent
 pf_Paladin	weapon.flail_heavy.basedamage	1d10	absent
 pf_Paladin	weapon.flail_heavy.category	Martial-Melee	absent
@@ -4806,22 +4802,19 @@ pf_Paladin	weapon.javelin.attack.1	2	absent
 pf_Paladin	weapon.javelin.basedamage	1d6	absent
 pf_Paladin	weapon.javelin.category	Simple-Ranged	absent
 pf_Paladin	weapon.javelin.mult	2	absent
-pf_Paladin	weapon.stake_thrown_wooden#2.attack.0	7	absent
-pf_Paladin	weapon.stake_thrown_wooden#2.attack.1	2	absent
-pf_Paladin	weapon.stake_thrown_wooden#2.basedamage	1d4	absent
-pf_Paladin	weapon.stake_thrown_wooden#2.category	Simple-Both (Ranged)	absent
-pf_Paladin	weapon.stake_thrown_wooden#2.crit	20	absent
-pf_Paladin	weapon.stake_thrown_wooden#2.damage	1d4	absent
-pf_Paladin	weapon.stake_thrown_wooden#2.mult	2	absent
-pf_Paladin	weapon.stake_thrown_wooden#2.range	10	absent
-pf_Paladin	weapon.stake_thrown_wooden.attack.0	7	absent
-pf_Paladin	weapon.stake_thrown_wooden.attack.1	2	absent
-pf_Paladin	weapon.stake_thrown_wooden.basedamage	1d4	absent
-pf_Paladin	weapon.stake_thrown_wooden.category	Simple-Both (Ranged)	absent
-pf_Paladin	weapon.stake_thrown_wooden.crit	20	absent
-pf_Paladin	weapon.stake_thrown_wooden.damage	1d4	absent
-pf_Paladin	weapon.stake_thrown_wooden.mult	2	absent
-pf_Paladin	weapon.stake_thrown_wooden.range	10	absent
+pf_Paladin	weapon.stake_thrown_wood#2.attack.0	7	absent
+pf_Paladin	weapon.stake_thrown_wood#2.attack.1	2	absent
+pf_Paladin	weapon.stake_thrown_wood#2.basedamage	1d4	absent
+pf_Paladin	weapon.stake_thrown_wood#2.category	Simple-Both (Ranged)	absent
+pf_Paladin	weapon.stake_thrown_wood#2.crit	20	absent
+pf_Paladin	weapon.stake_thrown_wood#2.damage	1d4	absent
+pf_Paladin	weapon.stake_thrown_wood#2.mult	2	absent
+pf_Paladin	weapon.stake_thrown_wood#2.range	10	absent
+pf_Paladin	weapon.stake_thrown_wood.attack.1	2	absent
+pf_Paladin	weapon.stake_thrown_wood.basedamage	1d4	absent
+pf_Paladin	weapon.stake_thrown_wood.category	Simple-Both (Ranged)	absent
+pf_Paladin	weapon.stake_thrown_wood.damage	1d4	1d4+4
+pf_Paladin	weapon.stake_thrown_wood.mult	2	absent
 pf_Paladin	weapon.stake_wood#2.attack.0	10	absent
 pf_Paladin	weapon.stake_wood#2.attack.1	5	absent
 pf_Paladin	weapon.stake_wood#2.basedamage	1d4	absent
@@ -4834,7 +4827,6 @@ pf_Paladin	weapon.stake_wood.attack.1	5	absent
 pf_Paladin	weapon.stake_wood.basedamage	1d4	absent
 pf_Paladin	weapon.stake_wood.category	Simple-Both (Melee)	absent
 pf_Paladin	weapon.stake_wood.mult	2	absent
-pf_Paladin	weapon.stake_wood.range	0	10
 pf_Rogue	ability.brigand	held	absent
 pf_Rogue	ability.cannyobserver	held	absent
 pf_Rogue	ability.cripplingstrike	held	absent
@@ -5039,7 +5031,6 @@ pf_Rogue	weapon.dagger.basedamage	1d3	absent
 pf_Rogue	weapon.dagger.category	Simple-Both (Melee)	absent
 pf_Rogue	weapon.dagger.damage	1d3+1	1d3+2
 pf_Rogue	weapon.dagger.mult	2	absent
-pf_Rogue	weapon.dagger.range	0	10
 pf_Rogue	weapon.dagger_thrown#2.attack.0	16	absent
 pf_Rogue	weapon.dagger_thrown#2.attack.1	11	absent
 pf_Rogue	weapon.dagger_thrown#2.basedamage	1d3	absent
@@ -5048,14 +5039,11 @@ pf_Rogue	weapon.dagger_thrown#2.crit	19-20	absent
 pf_Rogue	weapon.dagger_thrown#2.damage	1d3	absent
 pf_Rogue	weapon.dagger_thrown#2.mult	2	absent
 pf_Rogue	weapon.dagger_thrown#2.range	10	absent
-pf_Rogue	weapon.dagger_thrown.attack.0	17	absent
 pf_Rogue	weapon.dagger_thrown.attack.1	12	absent
 pf_Rogue	weapon.dagger_thrown.basedamage	1d3	absent
 pf_Rogue	weapon.dagger_thrown.category	Simple-Both (Ranged)	absent
-pf_Rogue	weapon.dagger_thrown.crit	19-20	absent
-pf_Rogue	weapon.dagger_thrown.damage	1d3+1	absent
+pf_Rogue	weapon.dagger_thrown.damage	1d3+1	1d3+2
 pf_Rogue	weapon.dagger_thrown.mult	2	absent
-pf_Rogue	weapon.dagger_thrown.range	10	absent
 pf_Rogue	weapon.rapier.attack.0	15	17
 pf_Rogue	weapon.rapier.attack.1	10	absent
 pf_Rogue	weapon.rapier.basedamage	1d4	absent

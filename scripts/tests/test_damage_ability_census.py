@@ -129,8 +129,9 @@ class DamageAbilityCensusTest(unittest.TestCase):
             self.assertTrue(DAC.DISPOSITION[name].startswith(DAC.APPLIED_CLASS_ATTACK), name)
         for name in ["Mind Blade Finesse", "Focused Offense"]:
             self.assertTrue(DAC.DISPOSITION[name].startswith(DAC.APPLIED_ATTACK), name)
+        self.assertTrue(DAC.DISPOSITION["Hand of the Acolyte"].startswith(DAC.APPLIED_THROWN_LINE))
         left = [name for name, rule in DAC.DISPOSITION.items() if "no weapon row" in rule]
-        self.assertEqual(left, ["Hand of the Acolyte"])
+        self.assertEqual(left, [])
 
     def test_check_fails_on_a_rule_with_no_disposition(self):
         with tempfile.TemporaryDirectory() as tmp:

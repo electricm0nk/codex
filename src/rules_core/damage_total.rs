@@ -2207,6 +2207,107 @@ pub fn weapon_range_and_firearm_rows(
     rows
 }
 
+/// The id suffix and name of a weapon's thrown line (`combat.weapon_attack_bonus.daggerthrown`,
+/// `Dagger (Thrown)`) and of its Hand of the Acolyte line.
+pub const THROWN_LINE: (&str, &str) = ("thrown", "Thrown");
+pub const HAND_OF_THE_ACOLYTE_LINE: (&str, &str) = ("handoftheacolyte", "Hand of the Acolyte");
+
+/// Hand of the Acolyte's reach (CRB Magic domain): a foe within 30 feet, one attack.
+const HAND_OF_THE_ACOLYTE_FEET: i16 = 30;
+
+/// The Magic domain grants Hand of the Acolyte (a cleric's or an inquisitor's domain pick).
+pub fn holds_hand_of_the_acolyte(character: &CharacterInput) -> bool {
+    character.chosen.selected_choices.iter().any(|choice| choice.choice_set_id.ends_with("_domain") && choice.selection_id == "domain:magic")
+}
+
+/// `Dagger (Thrown)`: a line's name, the weapon's own without `item:` and ` (Base)`.
+pub fn weapon_line_name(weapon_record_key: &str, label: &str) -> String {
+    let name = weapon_record_key.strip_prefix("item:").unwrap_or(weapon_record_key);
+    format!("{} ({label})", name.strip_suffix(" (Base)").unwrap_or(name))
+}
+
+/// A melee weapon's second lines, beside its melee rows in `rows` (CRB Chapter 8, "Attack Bonus"):
+///
+/// * **Thrown** (a record tagged `Melee` and `Thrown`, as PCGen prints `Dagger (Thrown)`): its attack
+///   with Dexterity in place of the melee line's ability (`melee.1`), each attack of its full attack,
+///   its threat range, its feat damage row, its range increment and bands. The melee line's range
+///   reads 0 and loses its bands: a weapon swung reaches no farther than its wielder.
+/// * **Hand of the Acolyte** (the Magic domain, [`holds_hand_of_the_acolyte`]): any melee weapon in
+///   hand flies at a foe within 30 feet, one attack (a standard action), Wisdom in place of Dexterity.
+///
+/// The damage total of each is the hub's (Strength in full, as a thrown weapon's). `melee` is the
+/// base attack bonus and the melee line's ability modifier; `name` the weapon's name, whose letters
+/// and digits are its rows' key. Nothing for a weapon with no melee attack row in `rows`.
+pub fn thrown_line_rows(
+    character: &CharacterInput,
+    corpus: Option<&SourcePackageContent>,
+    weapon_record_key: &str,
+    name: &str,
+    melee: (i16, i16),
+    modifiers: &crate::rules_core::pilot_compute::AbilityModifiers,
+    rows: &mut Vec<ComputationExplanation>,
+) {
+    let (base_attack_bonus, melee_ability) = melee;
+    let slug = normalize_weapon_identity(name);
+    let Some(attack) = rows.iter().find(|row| row.id == format!("combat.weapon_attack_bonus.{slug}")).map(|row| row.value) else { return };
+    let Some(package) = crate::rules_core::sheet_rule_package::package().as_ref().ok() else { return };
+    let tagged = |tag: &str| weapon_rule_reading(package, corpus, weapon_record_key, |rule| rule.tags.iter().any(|t| t == tag).then_some(())).is_some();
+    if !tagged("Melee") {
+        return;
+    }
+    let mut lines = Vec::new();
+    if tagged("Thrown") {
+        lines.push((THROWN_LINE, "Dexterity", modifiers.dexterity, "a thrown weapon's attack adds Dexterity"));
+        let increment = format!("combat.weapon_range_increment.{slug}");
+        let band = format!("combat.weapon_range_band.{slug}.");
+        rows.retain(|row| !row.id.starts_with(&band));
+        if let Some(row) = rows.iter_mut().find(|row| row.id == increment) {
+            row.value = 0;
+            row.detail = format!("0: the {name} swung; thrown, its range is its {} line's.", weapon_line_name(name, THROWN_LINE.1));
+        }
+    }
+    if holds_hand_of_the_acolyte(character) {
+        lines.push((
+            HAND_OF_THE_ACOLYTE_LINE,
+            "Wisdom",
+            modifiers.wisdom,
+            "Hand of the Acolyte (Magic domain): one attack with the melee weapon in hand at a foe within 30 feet, a standard action, Wisdom in place of Dexterity",
+        ));
+    }
+    let named = |rows: &[ComputationExplanation], prefix: &str, line: &str| rows.iter().find(|row| row.id == format!("{prefix}{slug}")).map(|row| ComputationExplanation {
+        id: format!("{prefix}{slug}{line}"),
+        ..row.clone()
+    });
+    for ((suffix, label), ability_name, ability, why) in lines {
+        let line = weapon_line_name(name, label);
+        let line_slug = format!("{slug}{suffix}");
+        let value = attack - melee_ability + ability;
+        let mut added = vec![ComputationExplanation {
+            id: format!("combat.weapon_attack_bonus.{line_slug}"),
+            value,
+            detail: format!(
+                "Attack bonus with the equipped {line}: the {name}'s attack ({attack:+}) with {ability_name} ({ability:+}) in place of \
+                 its melee ability ({melee_ability:+}) = {value}: {why}; its damage adds Strength."
+            ),
+        }];
+        added.extend(named(rows, "combat.weapon_threat_range_low.", suffix));
+        added.extend(named(rows, "combat.weapon_damage_bonus.", suffix));
+        if suffix == THROWN_LINE.0 {
+            let iterative = crate::rules_core::pilot_compute::iterative_attack_rows(&line_slug, &line, base_attack_bonus, value);
+            let attacks: Vec<i16> = iterative.iter().map(|row| row.value).collect();
+            added.extend(iterative);
+            added.extend(weapon_range_and_firearm_rows(corpus, weapon_record_key, &line_slug, &attacks));
+        } else {
+            added.push(ComputationExplanation {
+                id: format!("combat.weapon_range_increment.{line_slug}"),
+                value: HAND_OF_THE_ACOLYTE_FEET,
+                detail: format!("{HAND_OF_THE_ACOLYTE_FEET} ft.: Hand of the Acolyte reaches a foe within {HAND_OF_THE_ACOLYTE_FEET} feet with the {name}, one attack; no range increment."),
+            });
+        }
+        rows.extend(added);
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

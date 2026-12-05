@@ -893,6 +893,8 @@ pub fn corpus_weapon_attack_rows(
                 ),
             });
         }
+        // Its thrown line and its Hand of the Acolyte line, beside the rows above.
+        crate::rules_core::damage_total::thrown_line_rows(input, Some(corpus), key, key, (base.base_attack_bonus, ability), mods, &mut rows);
     }
     rows
 }
@@ -1370,7 +1372,7 @@ mod iterative_attack_row_tests {
 #[cfg(test)]
 mod range_band_row_tests {
     use super::*;
-    use crate::rules_core::character_input::load_character_input_fixture;
+    use crate::rules_core::character_input::{load_character_input_fixture, SelectedChoice};
     use crate::rules_core::corpus_loader::{load_equipment_corpus, BookCorpusRoot};
     use std::path::Path;
 
@@ -1443,9 +1445,69 @@ mod range_band_row_tests {
         assert_eq!(bow[9].0, bow[0].0 - 18, "-2 per full increment past the first");
         assert!(!rows.iter().any(|row| row.id.starts_with("combat.weapon_misfire.") || row.detail.contains("Against touch AC.")));
         let rows = rows_of("Dagger (Base)", 14);
-        assert_eq!(bands(&rows, "dagger").len(), 5, "a thrown weapon reaches five range increments");
+        assert_eq!(bands(&rows, "daggerthrown").len(), 5, "a thrown weapon reaches five range increments");
         let rows = rows_of("Longsword (Base)", 14);
         assert!(bands(&rows, "longsword").is_empty(), "a melee weapon has no range band");
         assert_eq!(row(&rows, "combat.weapon_range_increment.longsword").value, 0, "a melee weapon's range increment reads 0");
+    }
+
+    /// A melee weapon that can be thrown has a second line, `<weapon>thrown` (PCGen's `Dagger (Thrown)`):
+    /// its attack with Dexterity in place of the melee line's Strength, each attack of its full attack,
+    /// its threat range, its range increment and bands; the melee line's range reads 0, with no band.
+    #[test]
+    fn a_thrown_weapon_has_a_thrown_line_with_dexterity_its_full_attack_threat_and_range() {
+        // Fighter 11, Strength 12 (+1), Dexterity 16 (+3): the melee dagger +12, thrown +14.
+        for (weapon, slug) in [("Dagger (Base)", "dagger"), ("Dagger (Adamantine)", "daggeradamantine")] {
+            let rows = rows_of(weapon, 16);
+            assert_eq!(row(&rows, &format!("combat.weapon_attack_bonus.{slug}")).value, 12, "{weapon}: the melee line");
+            let thrown = row(&rows, &format!("combat.weapon_attack_bonus.{slug}thrown"));
+            assert_eq!(thrown.value, 14, "{weapon}: base attack +11, Dexterity +3: {}", thrown.detail);
+            assert!(thrown.detail.contains(" (Thrown): "), "{weapon}: the line names itself: {}", thrown.detail);
+            let attacks: Vec<i16> = (1..=3).map(|n| row(&rows, &format!("combat.weapon_iterative_attack.{slug}thrown.{n}")).value).collect();
+            assert_eq!(attacks, [14, 9, 4], "{weapon}: three attacks at base attack +11");
+            assert_eq!(row(&rows, &format!("combat.weapon_threat_range_low.{slug}thrown")).value, 19, "{weapon}: the dagger's 19-20");
+            assert_eq!(row(&rows, &format!("combat.weapon_range_increment.{slug}thrown")).value, 10, "{weapon}: the record's 10 ft.");
+            assert_eq!(bands(&rows, &format!("{slug}thrown"))[0], (14, "+14/+9/+4".to_owned()), "{weapon}: band 1 is the thrown attack");
+            assert_eq!(row(&rows, &format!("combat.weapon_range_increment.{slug}")).value, 0, "{weapon}: the melee line's range reads 0");
+            assert!(bands(&rows, slug).is_empty(), "{weapon}: the melee line has no band");
+        }
+        let rows = rows_of("Longsword (Base)", 16);
+        assert!(!rows.iter().any(|row| row.id.contains("thrown")), "a weapon that cannot be thrown has no thrown line");
+    }
+
+    /// Hand of the Acolyte (the Magic domain): the melee weapon in hand flies at a foe within 30 feet,
+    /// one attack, Wisdom in place of Dexterity. A Cleric 5 (base attack +3), Strength 10, Wisdom 18
+    /// (+4), holding a Heavy Mace: its line reads +7; without the domain it has none.
+    #[test]
+    fn hand_of_the_acolyte_gives_a_held_melee_weapon_a_line_with_wisdom_at_30_feet() {
+        let cleric = |domain: &str| {
+            let mut input = load_character_input_fixture(
+                "case_id=case:test\nsource_package_id=core_rulebook\nrace_id=race:human\nclass_level=class:cleric:5\n\
+                 ability=strength:10\nability=dexterity:10\nability=constitution:14\nability=intelligence:10\n\
+                 ability=wisdom:18\nability=charisma:8\n",
+            )
+            .character_input
+            .expect("the fixture loads");
+            input.chosen.selected_choices.push(SelectedChoice { choice_set_id: "choice:cleric_domain".to_owned(), selection_id: domain.to_owned() });
+            input.chosen.equipment_selections = vec![EquipmentSelection {
+                item_id: "Mace (Heavy)".to_owned(),
+                equipped_or_active: true,
+                active_state: ActiveState::EquippedActive,
+                applied_modifiers: Vec::new(),
+            }];
+            let base = compute_pilot_base_chassis(&input);
+            let corpus = load_equipment_corpus(&[BookCorpusRoot { book_id: "core_rulebook", dir: Path::new("data/corpus/core_rulebook") }]);
+            let mut rows = per_weapon_combat_rows(&base, &input);
+            rows.extend(corpus_weapon_attack_rows(&base, &input, &corpus));
+            rows
+        };
+        let rows = cleric("domain:magic");
+        let line = row(&rows, "combat.weapon_attack_bonus.maceheavyhandoftheacolyte");
+        assert_eq!(line.value, 7, "base attack +3, Wisdom +4: {}", line.detail);
+        assert!(line.detail.contains("Mace (Heavy) (Hand of the Acolyte): "), "{}", line.detail);
+        assert_eq!(row(&rows, "combat.weapon_range_increment.maceheavyhandoftheacolyte").value, 30);
+        assert!(!rows.iter().any(|row| row.id.starts_with("combat.weapon_iterative_attack.maceheavyhandoftheacolyte")), "one attack, a standard action");
+        assert!(!rows.iter().any(|row| row.id.contains("thrown")), "a heavy mace is not a thrown weapon");
+        assert!(!cleric("domain:good").iter().any(|row| row.id.contains("handoftheacolyte")), "no Magic domain, no line");
     }
 }

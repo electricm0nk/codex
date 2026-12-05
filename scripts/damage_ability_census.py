@@ -142,9 +142,10 @@ NO_INPUT_MONSTER = ("no input holds it: a monster's trait (race_trait_generic, a
 NOT_A_ROLL = "not a weapon roll: the ability changes a check, a DC, a skill or one roll a day"
 APPLIED_CLASS_ATTACK = ("applied: damage_total::class_feature_attacks (a Weapons row of its own, no corpus weapon "
                         "record behind it, with its attack row and damage total)")
-# A held melee weapon flown at a foe with Wisdom to hit: a thrown line the Weapons tab holds no row for yet.
-NO_WEAPON_ROW_THROWN = (NO_WEAPON_ROW + " - a held melee weapon's thrown line (Wisdom to hit), which no weapon row "
-                        "prints yet; 1 of the census's 24 no-weapon-row rows")
+# A held melee weapon flown at a foe with Wisdom to hit: a line of the weapon's own beside its thrown line.
+APPLIED_THROWN_LINE = ("applied: damage_total::thrown_line_rows (a melee weapon in hand gets a Hand of the Acolyte line: "
+                       "its attack row with Wisdom in place of Dexterity, 30 ft., its damage total with Strength; the "
+                       "printed Weapons block prints it under the weapon's line)")
 
 # Where each census rule stands. A rule the census finds that is not here fails `--check`.
 DISPOSITION = {
@@ -188,7 +189,7 @@ DISPOSITION = {
     "Shifter Claw": APPLIED_CLASS_ATTACK + " (two claws, so a sole natural attack's half Strength more never reaches them)",
     "Mind Blade Finesse": APPLIED_ATTACK + " (a carried mind blade, the pick held)",
     "Focused Offense": APPLIED_ATTACK + " (any melee weapon, printed as the rule while psionically focused)",
-    "Hand of the Acolyte": NO_WEAPON_ROW_THROWN,
+    "Hand of the Acolyte": APPLIED_THROWN_LINE,
     **{name: NOT_A_ROLL for name in [
         "Arcane Blast (Mythic)", "Awe-Inspiring Smash", "Bowling Infusion", "Clear the Rail", "Default",
         "Disciplined Body", "Elemental Might", "Fey Speech", "Infusion", "Major Aspect of the Mouse",

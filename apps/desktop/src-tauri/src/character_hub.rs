@@ -3241,6 +3241,41 @@ fn push_weapon_damage_total_rows(sheet: &mut LoadSavedCharacterResponse) {
         rows.push(ExplanationDto { id, value: row.value, detail: row.detail });
     }
     sheet.explanations.extend(rows);
+    push_thrown_line_damage_total_rows(sheet);
+}
+
+/// STC-45 E3.14: the damage total of a weapon's thrown line and Hand of the Acolyte line
+/// (`damage_total::thrown_line_rows`), a kind's first weapon's: its die, Strength in full (a thrown
+/// weapon's, whatever its wield), its own `+N`, its feat row and its item bonuses.
+fn push_thrown_line_damage_total_rows(sheet: &mut LoadSavedCharacterResponse) {
+    use codex::rules_core::damage_total::{weapon_damage_total_row, weapon_feat_damage_row_id, weapon_line_name, DiceExpression, HAND_OF_THE_ACOLYTE_LINE, THROWN_LINE};
+    let strength = sheet.explanations.iter().find(|row| row.id == "ability_modifier.strength").map(|row| row.value);
+    let mut rows: Vec<ExplanationDto> = Vec::new();
+    for weapon in sheet.weapon_damage.iter().filter(|weapon| weapon.copy_row.is_none()) {
+        let key = weapon.weapon_record_key.as_deref().unwrap_or(&weapon.weapon_item_id);
+        for (_, label) in [THROWN_LINE, HAND_OF_THE_ACOLYTE_LINE] {
+            let name = weapon_line_name(key, label);
+            let feat_id = weapon_feat_damage_row_id(&name);
+            let attack_id = feat_id.replacen("combat.weapon_damage_bonus.", "combat.weapon_attack_bonus.", 1);
+            let total_id = feat_id.replacen("combat.weapon_damage_bonus.", "combat.weapon_damage_total.", 1);
+            let held = |id: &str| rows.iter().chain(&sheet.explanations).any(|row| row.id == id);
+            if !held(&attack_id) || held(&total_id) {
+                continue;
+            }
+            let feat_row = sheet.explanations.iter().find(|row| row.id == feat_id).map(|row| row.value);
+            let bonuses: Vec<(String, i16)> = weapon.feat_effects.iter().map(|feat| (feat.feat_key.clone(), feat.damage_bonus)).collect();
+            let row = weapon_damage_total_row(
+                &name,
+                weapon.base_dice.map(|dice| DiceExpression { count: dice.count, die_size: dice.die_size }),
+                strength.or(weapon.str_damage_modifier).map(|value| (value, "Thrown".to_owned())),
+                weapon.enhancement_damage_bonus,
+                feat_row,
+                &bonuses,
+            );
+            rows.extend(row.map(|row| ExplanationDto { id: row.id, value: row.value, detail: row.detail }));
+        }
+    }
+    sheet.explanations.extend(rows);
 }
 
 /// SD-42 E4.17 (b): what the held racial traits and class features add to a skill (Keen Senses' +2
@@ -3322,6 +3357,19 @@ fn push_weapon_attack_enhancement(sheet: &mut LoadSavedCharacterResponse, size_p
                     for row in sheet.explanations.iter_mut() {
                         if let Some(full) = kinds.last().and_then(|kind| kind.4.iter().find(|full| full.id == row.id)) {
                             *row = with_full_attack_terms(full, bonus, &words);
+                        }
+                    }
+                    // The same weapon thrown, and flown by Hand of the Acolyte (`damage_total::thrown_line_rows`).
+                    for (suffix, _) in [codex::rules_core::damage_total::THROWN_LINE, codex::rules_core::damage_total::HAND_OF_THE_ACOLYTE_LINE] {
+                        let line = format!("{slug}{suffix}");
+                        let full = full_attack_rows(&sheet.explanations, &line);
+                        for row in sheet.explanations.iter_mut() {
+                            if row.id == format!("{ATTACK}{line}") {
+                                row.value += bonus;
+                                row.detail = with_attack_terms(&row.detail, &words);
+                            } else if let Some(full) = full.iter().find(|full| full.id == row.id) {
+                                *row = with_full_attack_terms(full, bonus, &words);
+                            }
                         }
                     }
                 }
@@ -14681,6 +14729,8 @@ mod tests {
             .iter()
             .filter(|row| row.id.starts_with("combat.weapon_attack_bonus.") && !row.id.ends_with(".unarmedstrike"))
             .filter(|row| !row.detail.ends_with(codex::rules_core::pilot_compute_corpus::CARRIED_WEAPON_ROW_NOTE))
+            // A weapon's thrown line is its second line, not a second weapon (`damage_total::thrown_line_rows`).
+            .filter(|row| !row.id.ends_with(codex::rules_core::damage_total::THROWN_LINE.0))
             .map(|row| row.id.clone())
             .collect()
     }
@@ -15067,10 +15117,14 @@ mod tests {
             assert_eq!(full_attack(key), [attack, attack - 5, attack - 10], "{key}: three attacks, the first its attack row");
         }
         assert_eq!(value(&format!("combat.weapon_attack_bonus.{copy}")), value("combat.weapon_attack_bonus.longsword").map(|v| v + 1), "+2 against +1");
-        assert_eq!(value("combat.weapon_range_band.dagger.1"), value("combat.weapon_attack_bonus.dagger"), "the Dagger's first band is its attack");
-        let band = loaded.explanations.iter().find(|row| row.id == "combat.weapon_range_band.dagger.1").expect("the Dagger's first band");
-        let printed: Vec<String> = full_attack("dagger").iter().map(|attack| format!("{attack:+}")).collect();
+        // The Dagger's range bands are its thrown line's (`daggerthrown`), which holds the +2 as its melee line does.
+        let [melee, strength, dexterity] = ["combat.weapon_attack_bonus.dagger", "ability_modifier.strength", "ability_modifier.dexterity"].map(|id| value(id).unwrap_or_else(|| panic!("no row {id}")));
+        assert_eq!(value("combat.weapon_attack_bonus.daggerthrown"), Some(melee - strength + dexterity), "thrown, Dexterity in place of Strength");
+        assert_eq!(value("combat.weapon_range_band.daggerthrown.1"), value("combat.weapon_attack_bonus.daggerthrown"), "the thrown Dagger's first band is its attack");
+        let band = loaded.explanations.iter().find(|row| row.id == "combat.weapon_range_band.daggerthrown.1").expect("the thrown Dagger's first band");
+        let printed: Vec<String> = full_attack("daggerthrown").iter().map(|attack| format!("{attack:+}")).collect();
         assert!(band.detail.starts_with(&format!("{}:", printed.join("/"))), "the band prints each attack with its +2: {}", band.detail);
+        assert!(!loaded.explanations.iter().any(|row| row.id.starts_with("combat.weapon_range_band.dagger.")), "the Dagger swung has no band");
     }
 
     /// SD-40 E2.14: a thrown weapon carries its record's range increment (the Dagger's 10 ft.)
@@ -15087,6 +15141,11 @@ mod tests {
         // Strength +4 (light, primary hand) and the dagger's own +2.
         assert_eq!(row.value, 6, "{}", row.detail);
         assert!(row.detail.starts_with("1d4+6:"), "{}", row.detail);
+        // Its thrown line: Strength in full and the +2, beside the melee line's range of 0.
+        let thrown = loaded.explanations.iter().find(|row| row.id == "combat.weapon_damage_total.daggerthrown").expect("the thrown dagger's total");
+        assert!(thrown.detail.starts_with("1d4+6: damage with the equipped Dagger (Thrown)"), "{}", thrown.detail);
+        let range = |id: &str| loaded.explanations.iter().find(|row| row.id == id).map(|row| row.value);
+        assert_eq!((range("combat.weapon_range_increment.dagger"), range("combat.weapon_range_increment.daggerthrown")), (Some(0), Some(10)));
     }
 
     /// SD-40 E2.14: Weapon Specialization (Longsword), saved the way the app saves a feat and its

@@ -7,6 +7,7 @@
 use super::{derivation, override_tag, pounds, trim_number, words_of, SheetSources};
 use crate::character_hub::{ActiveStateDto, ContainerCapacityDto, ContainerLoadDto, HeldEquipmentCopyDto, WeaponDamageDto};
 use codex::rules_core::body_slots::BodySlot;
+use codex::rules_core::damage_total::{HAND_OF_THE_ACOLYTE_LINE, THROWN_LINE};
 use codex::saved_character::equipment_sets::Location;
 use crate::print::layout::{signed, NO_VALUE};
 use crate::print::model::{Look, SheetBlock, SheetRow};
@@ -67,7 +68,23 @@ fn attack_lines(sources: &SheetSources, weapon: &WeaponDamageDto, kind: &str) ->
     if attacks.len() > 1 {
         lines.push(format!("Full attack: {}", attacks.iter().map(|row| signed(row.value)).collect::<Vec<_>>().join("/")));
     }
-    for (at, band) in numbered_rows(sources, "combat.weapon_range_band.", weapon, kind).into_iter().enumerate() {
+    // Its thrown line and its Hand of the Acolyte line (`damage_total::thrown_line_rows`): each attack
+    // and the damage total; the thrown line's bands are the weapon's (a weapon swung has none).
+    let [thrown, acolyte] = [THROWN_LINE, HAND_OF_THE_ACOLYTE_LINE].map(|(suffix, _)| format!("{kind}{suffix}"));
+    let damage = |line: &str| weapon_row(sources, "combat.weapon_damage_total.", weapon, line).map_or_else(|| NO_VALUE.to_owned(), |row| opening(row).to_owned());
+    let thrown_attacks = numbered_rows(sources, "combat.weapon_iterative_attack.", weapon, &thrown);
+    if !thrown_attacks.is_empty() {
+        lines.push(format!("{}: {}, {}", THROWN_LINE.1, thrown_attacks.iter().map(|row| signed(row.value)).collect::<Vec<_>>().join("/"), damage(&thrown)));
+    }
+    if let Some(attack) = weapon_row(sources, "combat.weapon_attack_bonus.", weapon, &acolyte) {
+        let reach = weapon_row(sources, "combat.weapon_range_increment.", weapon, &acolyte).map_or_else(|| NO_VALUE.to_owned(), |row| format!("{} ft.", row.value));
+        lines.push(format!("{} ({reach}): {}, {}", HAND_OF_THE_ACOLYTE_LINE.1, signed(attack.value), damage(&acolyte)));
+    }
+    let mut bands = numbered_rows(sources, "combat.weapon_range_band.", weapon, kind);
+    if bands.is_empty() {
+        bands = numbered_rows(sources, "combat.weapon_range_band.", weapon, &thrown);
+    }
+    for (at, band) in bands.into_iter().enumerate() {
         let reach = band.detail.split_once('(').and_then(|(_, rest)| rest.split_once(')')).map_or(NO_VALUE, |(reach, _)| reach);
         let touch = if band.detail.contains("Against touch AC.") { " vs touch AC" } else { "" };
         lines.push(format!("Band {} ({reach}): {}{touch}", at + 1, opening(band)));
@@ -147,6 +164,10 @@ pub fn weapons(sources: &SheetSources) -> SheetBlock {
             .map(|(prefix, _)| (*prefix, weapon_row(sources, prefix, weapon, &key)))
             .collect();
         placed.extend(found.iter().filter_map(|(_, row)| row.map(|row| row.id.as_str())));
+        // Its thrown and Hand of the Acolyte lines print under its line ([`attack_lines`]).
+        for (suffix, _) in [THROWN_LINE, HAND_OF_THE_ACOLYTE_LINE] {
+            placed.extend(WEAPON_ROWS.iter().filter_map(|(prefix, _)| weapon_row(sources, prefix, weapon, &format!("{key}{suffix}")).map(|row| row.id.as_str())));
+        }
         let range = weapon.range_increment.map_or_else(|| NO_VALUE.to_owned(), |feet| format!("{feet} ft."));
         let feat_notes = weapon.feat_effects.iter().map(|effect| format!("{}: {} damage", effect.feat_key, signed(effect.damage_bonus)));
         let notes = attack_lines(sources, weapon, &key).into_iter().chain(feat_notes);

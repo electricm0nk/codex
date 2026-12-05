@@ -3175,6 +3175,16 @@ pub(super) fn ground_per_weapon_combat_totals(
                 weapon.key, weapon.critical_multiplier
             ),
         });
+        // Its thrown line and its Hand of the Acolyte line, beside the rows above.
+        crate::rules_core::damage_total::thrown_line_rows(
+            input,
+            None,
+            &selection.item_id,
+            weapon.key,
+            (base_attack_bonus, attack_ability_modifier),
+            ability_modifiers,
+            explanations,
+        );
     }
 }
 

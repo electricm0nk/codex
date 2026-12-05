@@ -901,6 +901,8 @@ fn print_pf_blocks_weapons_print_as_one_table() {
                     && !["combat.weapon_iterative_attack.", "combat.weapon_range_", "combat.weapon_misfire.", "combat.weapon_capacity."]
                         .iter()
                         .any(|prefix| row.id.starts_with(prefix))
+                    // A thrown or Hand of the Acolyte line's rows print under its weapon's line.
+                    && ![codex::rules_core::damage_total::THROWN_LINE.0, codex::rules_core::damage_total::HAND_OF_THE_ACOLYTE_LINE.0].iter().any(|line| row.id.ends_with(line))
             })
             .collect();
         assert_eq!(per_weapon.len(), 4 * loaded.weapon_damage.len(), "{tag}: four engine rows per weapon in hand");
@@ -2737,6 +2739,7 @@ fn print_pf_blocks_weapons_print_each_attack_the_range_bands_and_the_firearm_lin
     SavedCharacterStore::save(&envelope, &root).expect("the classes save");
     hold(&root, "Pistol", ActiveState::SelectedInactive);
     hold(&root, "Rifle (Pepperbox)", ActiveState::SelectedInactive);
+    hold(&root, "Dagger (Base)", ActiveState::SelectedInactive);
     let loaded = load_saved_character_at_root(&root).expect("the build loads");
     let rows_of = |prefix: &str| -> Vec<&crate::character_hub::ExplanationDto> {
         (1..).map_while(|n| loaded.explanations.iter().find(|row| row.id == format!("{prefix}{n}"))).collect()
@@ -2773,6 +2776,16 @@ fn print_pf_blocks_weapons_print_each_attack_the_range_bands_and_the_firearm_lin
     assert!(printed.contains(&"Misfire 1-2 · Capacity 4".to_owned()), "the rifle's record states its misfire and capacity: {printed:?}");
     let sword = line("Longsword");
     assert!(sword.notes.iter().all(|note| !note.starts_with("Band ") && !note.starts_with("Misfire ")), "a melee weapon prints no band or firearm line: {:?}", sword.notes);
+    // STC-45 E3.14: the Dagger's thrown line (`daggerthrown`) prints under its line, its attacks and
+    // damage total, then its bands; no row of it prints as a line of its own.
+    let thrown: Vec<String> = rows_of("combat.weapon_iterative_attack.daggerthrown.").iter().map(|row| format!("{:+}", row.value)).collect();
+    let total = find("combat.weapon_damage_total.daggerthrown").map(opening).expect("the thrown dagger's damage total");
+    let thrown = format!("Thrown: {}, {total}", thrown.join("/"));
+    let band = rows_of("combat.weapon_range_band.daggerthrown.").first().map(|row| format!("Band 1 ({}): {}", reach(row), opening(row))).expect("the thrown dagger's first band");
+    let dagger = line("Dagger");
+    assert!(dagger.notes.contains(&thrown) && dagger.notes.contains(&band), "`{thrown}` and `{band}` under the Dagger: {:?}", dagger.notes);
+    assert!(weapons.rows.iter().all(|row| !row.label.contains("daggerthrown")), "no thrown row prints alone: {:?}", weapons.rows);
+    printed.extend([thrown, band]);
     let pdf = render(&root, &request(false, false, false));
     keep_pdf("swashbuckler-gunslinger-weapons", &pdf);
     let text = pdf_text(&pdf);

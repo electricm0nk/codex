@@ -240,6 +240,22 @@ function verifiesAWeaponWithoutRangeOrFirearmRowsShowsNone() {
   assertEqual(buildWeaponsTabSurface([longsword()], CORPUS_DERIVED).rows[0].attack, ABSENT, 'no rows at all: absent');
 }
 
+/** E3.14: a Dagger swung reads range 0; its range and bands are its thrown line's rows (`daggerthrown`), as the engine wrote them. */
+function verifiesAThrownWeaponReadsItsRangeAndBandsFromItsThrownLine() {
+  const dagger = longsword({ weaponItemId: 'item:dagger', weaponRecordKey: 'Dagger (Base)' });
+  const rows: ExplanationDto[] = [
+    { id: 'combat.weapon_attack_bonus.dagger', value: 12, detail: 'attack' },
+    { id: 'combat.weapon_range_increment.dagger', value: 0, detail: '0: the Dagger swung; thrown, its range is its Dagger (Thrown) line\'s.' },
+    { id: 'combat.weapon_attack_bonus.daggerthrown', value: 14, detail: 'thrown attack' },
+    { id: 'combat.weapon_range_increment.daggerthrown', value: 10, detail: '10 ft.: range increment of the Dagger (Base), its record\'s Range line.' },
+    { id: 'combat.weapon_range_band.daggerthrown.1', value: 14, detail: '+14/+9/+4: range band 1 of 5 (up to 10 ft.) with the Dagger (Base): each attack of the full attack -0, -2 per full range increment (10 ft.) past the first; a thrown weapon reaches 5 range increments.' },
+  ];
+  const row = buildWeaponsTabSurface([dagger], null, rows).rows[0];
+  assertEqual(row.attack, '+12', 'the melee line\'s attack');
+  assertEqual(row.range, '10 ft.', 'the thrown line\'s range increment');
+  assertEqual(JSON.stringify(row.bands), JSON.stringify([{ band: 1, reach: 'up to 10 ft.', attacks: '+14/+9/+4', touch: false }]), 'the thrown line\'s bands');
+}
+
 /** E3.9: a copy whose attack differs reads its own rows (`<copy_row>`), the rest from its kind's. */
 function verifiesACopyReadsItsOwnAttackRows() {
   const kind: ExplanationDto[] = [
@@ -258,6 +274,7 @@ function verifiesACopyReadsItsOwnAttackRows() {
 async function main() {
   verifiesTheRifleReadsItsAttacksBandsAndFirearmLinesFromTheEngineRows();
   verifiesAWeaponWithoutRangeOrFirearmRowsShowsNone();
+  verifiesAThrownWeaponReadsItsRangeAndBandsFromItsThrownLine();
   verifiesACopyReadsItsOwnAttackRows();
   verifiesACopysOwnDieAndPropertiesShowAsWritten();
   verifiesDropNamesTheRowsOwnCopyAndMovesItToNotCarried();
