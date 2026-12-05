@@ -1,0 +1,11 @@
+== identifier audit
+OK_NO_BUNDLE_TAGS
+== this card's own diff (HEAD~1..HEAD)
+OK_NO_BUNDLE_TAGS
+== four-check
+OK_NO_TOKENS
+OK_NO_NOOP_HANDLERS
+OK_NO_MOCK_LEAKS
+OK_NO_WOULD_STRINGS
+== four-check on this card's own diff
+OK_CARD_DIFF_CLEAN
