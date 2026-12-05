@@ -158,6 +158,19 @@ Answers on this draft (operator, 2026-12-05):
 (Pack A is private). The key is kept in the system's key store, never in a plain file, a saved character or a log.
 If a key stops working, the app says so and keeps the last pack it pulled.
 
+**Screens: default build screens; the pack may define its sheet layout** (operator chose option 2, 2026-12-05). A
+pack describes screens as data, never as code: a pack from outside may not run code in the app. The app has screen
+pieces (pick list, point-buy row, node graph, gear slots, text box, two-value track). Build screens are the app's
+default screens, drawn from the pack's build steps. The printed sheet may follow a layout the pack describes from the
+app's sheet pieces; with none, the app prints a default sheet. Pack-defined build screens are a later package. What
+exists: print already goes `layout/<system>.rs` -> `SheetDocument` (`apps/desktop/src-tauri/src/print/model.rs`)
+-> one shared Typst frame, so a pack layout is a data form of one `layout/` file. The checker refuses a layout that
+names a piece the app does not have.
+
+**An idea to explore: a small CMS.** Operator: *"i'm kind of having thoughts of a little cms type system.  not sure
+if there are opensource plugins we could leverage."* Not scoped. The desktop app already depends on `ajv` (a JSON
+Schema checker) and `@mdxeditor/editor` (`apps/desktop/package.json`).
+
 **Later, not this package: a pack listing.** Operator: *"we could provide a system for game developers to advertise
 their packs.  i would think they could do this as simply as just letting adding/selling distinct keys to a github
 library."* The app stays free (ruling 5); any sale is between the pack maker and the buyer.
