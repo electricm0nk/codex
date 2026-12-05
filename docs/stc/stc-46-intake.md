@@ -168,8 +168,16 @@ exists: print already goes `layout/<system>.rs` -> `SheetDocument` (`apps/deskto
 names a piece the app does not have.
 
 **An idea to explore: a small CMS.** Operator: *"i'm kind of having thoughts of a little cms type system.  not sure
-if there are opensource plugins we could leverage."* Not scoped. The desktop app already depends on `ajv` (a JSON
-Schema checker) and `@mdxeditor/editor` (`apps/desktop/package.json`).
+if there are opensource plugins we could leverage."* Then, on which CMS: *"both really.  it would be nice to offer
+advanced ability to those that want it/can use it.  But also easier paths for those that don't have the energy or
+knowlege.  Ideally we are going to produce something that someone could feed into an ai to do most of the heavy
+lifing (as we are doing with the entire project)"*. Three kinds of pack maker: one who writes the JSON by hand; one
+who uses forms (a CMS that edits a pack repo's JSON, or screens drawn from data); one who hands the rules to an AI.
+The lead's proposal: write the pack rules as a JSON Schema, so one schema serves the checker, a CMS's forms and
+later the app's screens; the desktop app already depends on `ajv` (a JSON Schema checker) and
+`@mdxeditor/editor` (`apps/desktop/package.json`). Candidate tools, named from memory and not checked: Decap CMS and
+Sveltia CMS (edit JSON in a GitHub repo through a web page); JSON Forms and react-jsonschema-form (draw forms from a
+JSON Schema). The CMS itself is later; the schema form of the rules is the door to it.
 
 **Later, not this package: a pack listing.** Operator: *"we could provide a system for game developers to advertise
 their packs.  i would think they could do this as simply as just letting adding/selling distinct keys to a github
