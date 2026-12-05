@@ -17,7 +17,7 @@ status: running — run 1 (r1) started 2026-12-03
 | C package and chores | 6 | 3 | C0, C1, C4 complete; C4 added by E0.MC; C5 added by E5.MC (the smoke runner's native folder pick) |
 | E0 instruments and censuses | 12 | 12 | all complete; E0.MC closed on attempt 2 (every stage but `slow` green at `09a51b70b5`; the slow tier's one red desktop test is E3.10's) |
 | E1 test set and comparison | 8 | 8 | all complete; E1.MC closed (the full gate with `slow`, 51 of 51 stages at `0b57427b47`; G-E1 8 of 8 rows) |
-| E2 counts, adds and picks | 11 | 0 | not started |
+| E2 counts, adds and picks | 14 | 14 | all complete; E2.MC closed (the full gate, 51 of 51 stages at `61b2d70b4a` on a fresh guest; G-E2 7 of 7 rows; DoD rows 1 to 4) |
 | E3 gear and weapons | 11 | 3 | E3.1 – E3.3 complete; E3.10 added by E0.MC (two slow tests red) |
 | E4 the import | 14 | 0 | not started |
 | E5 one editor | 8 | 8 | E5.1 – E5.7 and E5.MC complete (G-E5 5 of 5 rows; DoD row 13) |
@@ -225,6 +225,7 @@ changes Codex).
 | E8.3 | 2026-12-05 | complete (r5: a section per spell level with known N of M from the engine's spells-known rows; component codes served from the converted rule's Components line, 2481 rows, 36 without, each named with its PCGen line; census E8.3 rows 3 -> 0; E8.1's ingest-cache count 518 unchanged, each named with its PCGen line; a COMPS-only data write reverted, it would replace the PCGen row in 480 converted rules; UI smoke row green; root 8786 + desktop 1554 passed, 0 failed) | `810ccc57f6` | `artifacts/epic_8/E8.3_cycle_receipt.md` |
 | E2.13 | 2026-12-05 | complete (r10, D-28 scope: an Investigator with the Psychic Detective archetype saves at level 1, a third 1st-level Psychic Detective spell is refused in the hub, a `spells_known:psychic_detective:1` grant admits it; the engine reads the template's `SpellcastingLevels` rule from the held set, no chassis number made up; E2.12's hub test 7 of 10, the 3 host-only classes wait on the operator; root 8787 / desktop 1548 passed on guest test-01) | `44abf227fa`, (this commit) | `artifacts/epic_2/E2.13_cycle_receipt.md` |
 | E2.8 | 2026-12-05 | complete (r10: `IgnoreFeatBudget` and `IgnoreAbilityBudget` removed from the engine refusals, the print and the screen; the acceptance count 28 → 0 with the two old values named only in the one ledger reader and its tests; a character saved with a switch on loads, keeps its pick and is one over (D-2); `OVERRIDE_TOGGLES` 12 → 10; desktop 1564 passed on guest test-01, frontend 230/230; 1 fence exit, `scripts/slow-tier.tsv`) | `a655a53662`, `ccd68a17df` | `artifacts/epic_2/E2.8_cycle_receipt.md` |
+| E2.MC | 2026-12-05 | complete (r10: G-E2 7 of 7 rows and DoD rows 1 to 4 at `61b2d70b4a`; the full gate 51 of 51 stages on a fresh guest test-01, 0 failed suites; the census prints 0 `unreachable` lines over 1326 sites; 2 of 2 pick-twice smoke rows green on this box, the guest cannot start the app; no code changed) | (this commit) | `artifacts/epic_2/E2.MC_cycle_receipt.md` |
 
 ## Epic reports
 
@@ -405,6 +406,54 @@ command that rewrote the tracked run script (E1.7; no control, one event).
 
 **Lane sweep:** lane `tests` has no card left. Found 2, removed 2 (the lane's build folder, 18 G, and E1.MC's log
 folder). The tree and branch stay for E7.1.
+
+### Epic 2 — counts, adds and picks (written by E2.MC, 2026-12-05; closed)
+
+**What landed (14 of 14 cards; `awk -F'|' '$2 ~ /^ E2\./ && $5 ~ /^ complete *$/' kanban.md | awk 'END{print NR}'` → 14).**
+A redacted identifier keeps a neutral name, and the converter and the readers accept it (E2.1, E2.2); the seven
+converter sites and the six engine-gate sites become reachable (E2.3, E2.4); a Custom tab add raises the feat and
+ability-pool maximum (E2.5); spells known, spellbook adds and skill points are refused past their maximum in the
+backend (E2.6); a grant's note prints on the math sheet for six targets (E2.7); the two count switches are removed
+and an old file loads as one over (E2.8); a repeatable pick counts once per copy and shows `x2` on the tab and the
+print (E2.9, E2.10); the Monk's vow gate is converted and the unreachable-card list leaves (E2.11); the known count
+of the ten tabled casters is policed in the engine, and in the hub for 7 of them (E2.12, E2.13; D-28).
+
+**G-E2, re-run by E2.MC at `61b2d70b4a`: 7 of 7 rows hold.** The census prints 0 `unreachable` lines over 1326
+choice sites (reachable 1035, own sub-tab 224, removes picks 30, granted 25, printed rule 10, data gap 2).
+`UNREACHABLE_CARDS`: 0 lines under `src`. The two switch names: 4 lines, all in the old-file reader and its tests.
+The old-file test, the eight backend refusal tests, the note test and the pick-twice tests pass by name. 2 of 2
+pick-twice smoke rows are green, and the screen reads `+1 Natural Armor x2`.
+
+**The full gate is green.** `scripts/run_tests.sh --clean -- bash scripts/verify.sh --local -j 6 --show-actuals`
+on a fresh guest test-01: 51 of 51 stages, 0 failed suites; the slow tier with it (root 99 of 99, desktop 272 of
+272). Five baseline floors read stale (`scripts/verify-baselines.env`, under `gate`). The 4 commits of lane gear
+that landed after `61b2d70b4a` did not run through it.
+
+**Timing table so far — Epic 2's rows** (one sample each; none taken with `test_timing.py`, so none has a JSON
+`busy` field):
+
+| What | Seconds | Where it comes from | Box |
+|---|---|---|---|
+| Full gate, all 51 stages, cold | 6989 | E2.MC: the door's result file `20261205T083822Z-865674`, `seconds`; a fresh guest | guest test-01, nothing else on it |
+| Slow tier, the root program (49 tests run) | 1281.43 | E2.MC: the `finished in` line, `e2.mc/gate_named_tests.log` | guest test-01, inside the gate |
+| Slow tier, the desktop program (223 tests run) | 1133.03 | E2.MC: the `finished in` line, same file | guest test-01, inside the gate |
+| The class-feature census alone | 706.31 | E2.MC: `finished in`, `e2.mc/census.log`; warm | guest test-01 |
+| The class-feature census alone, on this box | 1195.78 to 1355.62 | E2.9 and E2.11: `finished in`, 3 runs | busy (another lane's cargo) |
+
+**Retro counts for Epic 2's actors** (`stc45-e2.*`; Python `json.loads` over `docs/retro/events/stc45-e2.*.jsonl`,
+14 files): 37 events; incident 15, correction 11, verification 7, rework 4. Whole window since 2026-12-03, all
+actors: `artifacts/epic_2/e2.mc/retro_summary.json` (`python3 scripts/retro.py summary --since 2026-12-03 --json`).
+
+**Keys that fired more than once in Epic 2:**
+
+- `files-you-own-not-closed`, 5 (E2.1 to E2.5), with `fence-exit` 2, `fence-exit-registration-files` 1 and
+  `files-you-own-misses-engine-definitions` 1: 9 events of one class under four spellings. Each is a card naming a
+  file it had to write that `files_you_own.py` could not list: the script lists files that mention a symbol, not a
+  new fixture, a second call site or the data a map edits. The same reading as Epic 0's and Epic 5's
+  `files-you-own-fence-exit`: the rule working. **E2.MC chooses not to build a check**; what it would take is one
+  spelling for the key, which is the lead's prefix.
+- Fired once, named because every screen card will meet it: `test-guest-cannot-run-ui-smoke`. The door sends a
+  smoke run to a guest, and the guest has no working Xvfb. The fix is in the guest image, outside this repo.
 
 ## Discovered
 
