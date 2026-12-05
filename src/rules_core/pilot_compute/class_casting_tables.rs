@@ -135,8 +135,44 @@ pub(super) fn tabled_spells_known(class_id: &str, class_level: u8) -> Option<Vec
 /// archetype applies `TEMPLATE:Psychic Detective`, whose `BONUS:PCLEVEL|Psychic
 /// Detective|classlevel("Investigator")` makes it a psychic detective of its Investigator level
 /// (`oa_templates.lst:10`).
+///
+/// A class the character has its own levels in is left to its own row (an Inner Sea Gods prestige
+/// class's levels in an existing class are not this rule), and two rules naming one class give the
+/// greater level once, so no row id is pushed twice.
 fn granted_casting_levels(input: &CharacterInput) -> Vec<CharacterClassLevel> {
-    use crate::rules_core::sheet_rule::{evaluate_expr, held_set, BonusTarget, CharacterFacts, EvalContext, HeldSeed, SheetValue};
+    use crate::rules_core::sheet_rule::BonusTarget;
+    let mut granted: std::collections::BTreeMap<String, u8> = std::collections::BTreeMap::new();
+    for (class_id, value) in held_numbers(input, |target| match target {
+        BonusTarget::SpellcastingLevels(class) if tabled_caster(class).is_some() => Some(format!("class:{class}")),
+        _ => None,
+    }) {
+        let Some(level) = u8::try_from(value).ok().filter(|level| *level > 0) else { continue };
+        if !input.chosen.class_levels.iter().any(|own| own.class_id == class_id) {
+            let at = granted.entry(class_id).or_insert(level);
+            *at = (*at).max(level);
+        }
+    }
+    granted.into_iter().map(|(class_id, level)| CharacterClassLevel { class_id, level }).collect()
+}
+
+/// What the held records' `SpellCell` rules (PCGen's `BONUS:SPELLCAST`) add to each spell level's
+/// per-day column of `class` (a slug). The Psychic Detective template's `-10` at every level takes
+/// the Investigator's extracts (`oa_templates.lst:10`).
+pub(super) fn spell_cell_bonuses(input: &CharacterInput, class: &str) -> [i16; 10] {
+    use crate::rules_core::sheet_rule::BonusTarget;
+    let mut bonuses = [0i16; 10];
+    for (level, value) in held_numbers(input, |target| match target {
+        BonusTarget::SpellCell { class: of, level } if of == class => Some(usize::from(*level).min(9)),
+        _ => None,
+    }) {
+        bonuses[level] += i16::try_from(value).unwrap_or(0);
+    }
+    bonuses
+}
+
+/// Each held, unremoved rule whose target `pick` names, with its number, truncated.
+fn held_numbers<K>(input: &CharacterInput, pick: impl Fn(&crate::rules_core::sheet_rule::BonusTarget) -> Option<K>) -> Vec<(K, i64)> {
+    use crate::rules_core::sheet_rule::{evaluate_expr, held_set, CharacterFacts, EvalContext, HeldSeed, SheetValue};
     let Ok(package) = crate::rules_core::sheet_rule_package::package() else { return Vec::new() };
     let facts = CharacterFacts::from_record(input);
     let held = held_set(package, &HeldSeed::from_record(input), &facts);
@@ -145,10 +181,8 @@ fn granted_casting_levels(input: &CharacterInput) -> Vec<CharacterClassLevel> {
         .filter(|id| !held.removed.contains(*id))
         .filter_map(|id| {
             let rule = package.rule(id)?;
-            let (Some(BonusTarget::SpellcastingLevels(class)), SheetValue::Number(expr)) = (&rule.target, &rule.value) else { return None };
-            tabled_caster(class)?;
-            let level = u8::try_from(evaluate_expr(expr, &held, package, &facts, EvalContext::default()).trunc()).ok().filter(|level| *level > 0)?;
-            Some(CharacterClassLevel { class_id: format!("class:{class}"), level })
+            let (Some(target), SheetValue::Number(expr)) = (&rule.target, &rule.value) else { return None };
+            Some((pick(target)?, evaluate_expr(expr, &held, package, &facts, EvalContext::default()).trunc()))
         })
         .collect()
 }
@@ -294,13 +328,14 @@ fn implement_schools(level: u8) -> i16 {
 }
 
 /// Pushes the per-day (base and total), spells-known and spellbook-size rows of every tabled caster
-/// among the character's classes.
+/// among the character's classes, and of every tabled caster a held record gives it levels in
+/// ([`granted_casting_levels`]: the Investigator's Psychic Detective archetype).
 pub(super) fn explain_tabled_caster_spell_rows(
     input: &CharacterInput,
     ability_modifiers: &AbilityModifiers,
     explanations: &mut Vec<ComputationExplanation>,
 ) {
-    for class_level in &input.chosen.class_levels {
+    for class_level in input.chosen.class_levels.iter().chain(&granted_casting_levels(input)) {
         let Some(caster) = tabled_caster(&class_level.class_id) else {
             continue;
         };
@@ -796,3 +831,85 @@ mod known_count_tests {
         assert!(diagnostics.is_empty(), "the grant lifts it: {diagnostics:?}");
     }
 }
+
+#[cfg(test)]
+mod granted_class_spell_rows_tests {
+    use crate::rules_core::character_input::{load_character_input_fixture, AcquisitionMode, CharacterClassLevel, SelectedChoice, SpellSelection};
+    use crate::rules_core::pilot_compute::build_pilot_headless_receipt;
+    use crate::rules_core::rules_catalog::apg::alchemist_spell_list::ALCHEMIST_SPELL_LIST;
+
+    /// An Investigator holding the Psychic Detective archetype at Investigator levels 1 and 4: the
+    /// engine's per-day and spells-known rows are the Psychic Detective table's
+    /// (`oa_classes.lst:195` and `:198`), and with a 1st-level extract recorded and prepared it has no
+    /// extract-per-day row, because the template's `BONUS:SPELLCAST|CLASS=Investigator;LEVEL=n|-10`
+    /// (`oa_templates.lst:10`) takes every extract. The same Investigator without the archetype has the
+    /// extract row and no Psychic Detective row.
+    #[test]
+    fn an_investigator_with_the_psychic_detective_archetype_has_psychic_detective_spell_rows_and_no_extract_rows() {
+        let extract = ALCHEMIST_SPELL_LIST.iter().find(|(_, level)| *level == 1).expect("a 1st-level extract").0;
+        for (level, base_per_day, known) in [(1u8, &[(1usize, 1i16)][..], &[4i16, 2][..]), (4, &[(1, 3), (2, 1)][..], &[6, 4, 2][..])] {
+            let mut input = load_character_input_fixture(include_str!("../../../tests/fixtures/rules_core/pf1_human_fighter_level1_ge06_deterministic_input.txt"))
+                .character_input
+                .expect("the fixture loads");
+            input.chosen.class_levels = vec![CharacterClassLevel { class_id: "class:investigator".to_owned(), level }];
+            input.chosen.spells_selected = [AcquisitionMode::Known, AcquisitionMode::Prepared]
+                .into_iter()
+                .map(|acquisition_mode| SpellSelection { spell_id: extract.to_owned(), source_class_id: "class:investigator".to_owned(), acquisition_mode })
+                .collect();
+            let rows = |input: &_| build_pilot_headless_receipt(input).computation.explanations;
+            let extract_rows = |rows: &[crate::rules_core::pilot_compute::ComputationExplanation]| rows.iter().filter(|row| row.id.starts_with("class_spell.acg.investigator.") && row.id.contains("extracts_per_day")).count();
+
+            let plain = rows(&input);
+            assert!(extract_rows(&plain) > 0, "level {level}: without the archetype the Investigator has its extract rows");
+            assert!(!plain.iter().any(|row| row.id.contains(".psychic_detective.")), "level {level}: no archetype, no Psychic Detective row");
+
+            input.chosen.selected_choices.push(SelectedChoice {
+                choice_set_id: crate::rules_core::archetype_resolver::ARCHETYPE_CHOICE_ID.to_owned(),
+                selection_id: "occult_adventures:class_feature:investigator_archetype_psychic_detective".to_owned(),
+            });
+            let rows = rows(&input);
+            let value = |id: String| rows.iter().find(|row| row.id == id).map(|row| row.value).unwrap_or_else(|| panic!("level {level}: the engine row {id}"));
+            for (spell_level, base) in base_per_day {
+                assert_eq!(value(format!("class_spell.oa.psychic_detective.base_spells_per_day.spell_level_{spell_level}")), *base, "level {level}, spell level {spell_level}: the table's per day");
+                value(format!("class_spell.oa.psychic_detective.total_spells_per_day.spell_level_{spell_level}"));
+            }
+            for (spell_level, count) in known.iter().enumerate() {
+                assert_eq!(value(format!("class_spell.oa.psychic_detective.spells_known.spell_level_{spell_level}")), *count, "level {level}, spell level {spell_level}: the table's known");
+            }
+            assert_eq!(extract_rows(&rows), 0, "level {level}: the template takes every extract: {:?}", rows.iter().filter(|row| row.id.contains("extracts_per_day")).map(|row| &row.id).collect::<Vec<_>>());
+        }
+    }
+
+    /// The package's other archetype rules that give levels in a tabled caster (the Vigilante's Zealot,
+    /// Warlock and Cabalist, `BONUS:PCLEVEL|<class>|VigilanteLVL-1`, `ui_abilities_class.lst:970-975`):
+    /// a Vigilante 4 with the archetype has the class's per-day rows at that class's level 3, and a
+    /// Zealot its Inquisitor spells-known row; a Vigilante 1 (class level 0) has none.
+    #[test]
+    fn a_vigilante_with_a_casting_archetype_has_the_granted_class_spell_rows() {
+        for (archetype, prefix, known) in [
+            ("vigilante_archetype_zealot", "class_spell.apg.inquisitor", Some(4)),
+            ("vigilante_archetype_warlock", "class_spell.ui.vwarlock", None),
+            ("vigilante_archetype_cabalist", "class_spell.ui.vcabalist", None),
+        ] {
+            for level in [1u8, 4] {
+                let mut input = load_character_input_fixture(include_str!("../../../tests/fixtures/rules_core/pf1_human_fighter_level1_ge06_deterministic_input.txt"))
+                    .character_input
+                    .expect("the fixture loads");
+                input.chosen.class_levels = vec![CharacterClassLevel { class_id: "class:vigilante".to_owned(), level }];
+                input.chosen.selected_choices.push(SelectedChoice {
+                    choice_set_id: crate::rules_core::archetype_resolver::ARCHETYPE_CHOICE_ID.to_owned(),
+                    selection_id: format!("ultimate_intrigue:class_feature:{archetype}"),
+                });
+                let rows = build_pilot_headless_receipt(&input).computation.explanations;
+                let value = |what: &str| rows.iter().find(|row| row.id == format!("{prefix}.{what}.spell_level_1")).map(|row| row.value);
+                if level == 1 {
+                    assert!(!rows.iter().any(|row| row.id.starts_with(prefix)), "{archetype} at Vigilante 1: class level 0, no row");
+                    continue;
+                }
+                assert_eq!(value("base_spells_per_day"), Some(3), "{archetype} at Vigilante 4: the table's per day at class level 3");
+                assert_eq!(value("spells_known"), known, "{archetype} at Vigilante 4: spells known");
+            }
+        }
+    }
+}
+

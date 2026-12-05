@@ -456,6 +456,7 @@ function describeSourceClass(classId: string): string {
     .split(':')
     .slice(1)
     .join(' ')
+    .replace(/_/g, ' ')
     .replace(/\b\w/g, (character) => character.toUpperCase());
   return derived || classId;
 }

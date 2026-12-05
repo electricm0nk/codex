@@ -3250,6 +3250,50 @@ fn print_pf_blocks_spell_page_prints_a_psions_power_points_with_a_box_per_point(
     assert!(text.split_whitespace().collect::<String>().contains(&format!("Powerpointsperday{points}·Powersknown1of{known}")), "{text}");
 }
 
+/// A casting class an archetype grants on the printed spell page: an Investigator 1 and 4 holding the
+/// Psychic Detective archetype (its template's `BONUS:PCLEVEL`, `oa_templates.lst:10`) who knows one
+/// 1st-level Psychic Detective spell. The page prints a Psychic Detective line whose level-1 per day
+/// is the engine's `class_spell.oa.psychic_detective.total_spells_per_day.spell_level_1` row and whose
+/// number known is its spells-known row; the template's `-10` extracts leave no extract row and no
+/// Investigator spell line.
+#[test]
+#[ignore = "slow"]
+fn print_pf_blocks_spell_page_prints_an_archetypes_granted_casting_class() {
+    use codex::rules_core::character_input::{AcquisitionMode, CharacterClassLevel, SpellSelection};
+    use codex::rules_core::rules_catalog::class_spell_levels::class_spell_list_entries;
+    use codex::saved_character::local_store::SavedCharacterStore;
+    let spell = class_spell_list_entries("class:psychic_detective").expect("the Psychic Detective list").into_iter().find(|(_, level)| *level == 1).expect("a 1st-level spell").0;
+    for level in [1u8, 4] {
+        let root = seeded(&format!("spell-page-psychic-detective-{level}"), ALDRIC_ID);
+        let mut envelope = SavedCharacterStore::load(&root).expect("the seed's envelope loads");
+        envelope.character_input.chosen.class_levels = vec![CharacterClassLevel { class_id: "class:investigator".to_owned(), level }];
+        envelope.character_input.chosen.selected_feats.clear();
+        envelope.character_input.chosen.selected_choices.extend(codex::rules_core::class_seeds::canonical_seeds_for("investigator", level).0);
+        envelope.character_input.chosen.spells_selected = vec![SpellSelection { spell_id: spell.to_owned(), source_class_id: "class:psychic_detective".to_owned(), acquisition_mode: AcquisitionMode::Known }];
+        SavedCharacterStore::save(&envelope, &root).expect("the investigator saves");
+        let response = crate::abilities::add_ability_selection_at_root(&root, "archetype", "occult_adventures:class_feature:investigator_archetype_psychic_detective", AT).expect("the archetype add runs");
+        assert!(matches!(response, crate::character_hub::CreateCharacterResponse::Saved { .. }), "level {level}: the archetype saves: {response:?}");
+        let loaded = load_saved_character_at_root(&root).expect("the investigator loads");
+        let row = |what: &str| loaded.explanations.iter().find(|row| row.id == format!("class_spell.oa.psychic_detective.{what}.spell_level_1")).unwrap_or_else(|| panic!("level {level}: the engine's {what} row")).value;
+        let (per_day, known) = (row("total_spells_per_day"), row("spells_known"));
+        assert!(!loaded.explanations.iter().any(|row| row.id.contains("extracts_per_day")), "level {level}: the template takes every extract");
+        let document = sheet_document_at_root(&root, &request(false, false, false)).expect("the document builds");
+        let spells = document.blocks.iter().find(|block| block.id == "spells").expect("the Spells block");
+        let classes: Vec<&str> = spells.rows.iter().filter(|row| row.kind == "class").map(|row| row.label.as_str()).collect();
+        assert_eq!(classes, ["Psychic detective"], "level {level}: the granted class's line, no Investigator line");
+        let level_one = spells.rows.iter().find(|row| row.kind == "level" && row.label == "Level 1").unwrap_or_else(|| panic!("level {level}: a level-1 line: {:?}", spells.rows));
+        assert_eq!(level_one.values[1..], [per_day.to_string(), format!("1 of {known} / 0")], "level {level}: the engine's per day and spells known");
+        if level == 4 {
+            let pdf = render(&root, &request(false, false, false));
+            keep_pdf("spell-page-psychic-detective", &pdf);
+            let text = pdf_text(&pdf);
+            let at = text.find("Psychic detective").unwrap_or_else(|| panic!("the class line prints: {text}"));
+            println!("psychic detective lines: {}", text[at..].chars().take(200).collect::<String>());
+            assert!(text[at..].contains(&format!("1 of {known} / 0")), "the number known prints: {text}");
+        }
+    }
+}
+
 /// E3.3 (`decisions.md §22` "2: A": the Spellbook prints spells only; R3: PCGen's 3x5 cards as the
 /// picture): one entry per held spell, its name, school, level for the class that holds it, casting
 /// time, range, duration, saving throw, spell resistance and its text, the entries two to a line.

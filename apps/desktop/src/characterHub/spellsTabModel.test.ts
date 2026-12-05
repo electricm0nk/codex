@@ -617,7 +617,32 @@ function verifiesAPsionReadsItsPowerPointsKnownNOfMAndPowerLevelSections() {
   assertEqual(powerLines(rows, []).length, 0, 'a character with no psionic class has no Powers line');
 }
 
+/**
+ * A casting class an archetype grants (the Investigator's Psychic Detective): the engine's
+ * `class_spell.oa.psychic_detective.*` rows give the tab its per-day and known lines under the granted
+ * class, and its spell sits at its level on that class's list. No extract row, no Investigator line.
+ */
+function verifiesAnArchetypesGrantedCastingClassReadsItsPerDayAndKnownRows() {
+  const levels: ClassSpellLevelsDto[] = [
+    { classId: 'class:psychic_detective', known: true, spellcasting: 'listIngested', spellType: 'Psychic', entries: [{ key: 'Shield', level: 1 }] },
+  ];
+  const rows = resolveSelectedSpellEntries([selection('Shield', 'Known', 'class:psychic_detective')], CATALOG, levels);
+  const explanations = [
+    engineRow('class_spell.oa.psychic_detective.base_spells_per_day.spell_level_1', 3),
+    engineRow('class_spell.oa.psychic_detective.total_spells_per_day.spell_level_1', 4),
+    engineRow('class_spell.oa.psychic_detective.spells_known.spell_level_0', 6),
+    engineRow('class_spell.oa.psychic_detective.spells_known.spell_level_1', 4),
+  ];
+  const sections = spellLevelSections(rows, explanations);
+  assertEqual(sections.map((section) => section.heading).join('|'), 'Level 0|Level 1', 'the granted class caps 0-level and 1st-level spells');
+  assertEqual(sections[1].perDay.join('|'), 'Psychic Detective: 4 per day', 'the per day is the engine total row, under the granted class');
+  assertEqual(sections[1].known.join('|'), 'Psychic Detective: known 1 of 4', 'the known cap is the engine row');
+  assertEqual(sections[1].rows.map((row) => row.name).join('|'), 'Shield', 'the spell sits at its level on the granted class list');
+  assert(!sections.some((section) => section.perDay.some((line) => line.startsWith('Investigator'))), 'no extract line');
+}
+
 async function main() {
+  verifiesAnArchetypesGrantedCastingClassReadsItsPerDayAndKnownRows();
   verifiesAPsionReadsItsPowerPointsKnownNOfMAndPowerLevelSections();
   verifiesAWizardTabHoldsPerDayNumbersBookRoomAndMarksACopiedSpellItCannotCastYet();
   verifiesAMagusTabHoldsPerDayNumbersAndMarksACopiedSpellItCannotCastYet();
