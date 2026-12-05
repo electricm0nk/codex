@@ -2765,8 +2765,7 @@ fn print_pf_blocks_weapons_print_each_attack_the_range_bands_and_the_firearm_lin
         for band in &table {
             assert!(line(name).notes.contains(band), "`{band}` under the {name}: {:?}", line(name).notes);
         }
-        // The engine's rows as filed: a record that states no misfire (the Inner Sea World Guide's
-        // Pistol, `FUMBLERANGE:1`, read by no converter rule) has no misfire row and prints the dash.
+        // The engine's rows as filed: a record that states no misfire has no misfire row and prints the dash.
         let misfire = find(&format!("combat.weapon_misfire.{key}")).map_or_else(|| "—".to_owned(), opening);
         let capacity = find(&format!("combat.weapon_capacity.{key}")).unwrap_or_else(|| panic!("{name}: a capacity row")).value;
         let firearm = format!("Misfire {misfire} · Capacity {capacity}");
@@ -2774,6 +2773,9 @@ fn print_pf_blocks_weapons_print_each_attack_the_range_bands_and_the_firearm_lin
         printed.extend([table[1].clone(), firearm]);
     }
     assert!(printed.contains(&"Misfire 1-2 · Capacity 4".to_owned()), "the rifle's record states its misfire and capacity: {printed:?}");
+    // STC-45 E3.17: the Inner Sea World Guide's Pistol states its misfire as `FUMBLERANGE:1`
+    // (`iswg_equip_arms_armor.lst:26`), the token the oracle's sheet prints as `FIREARM.n.MISFIRE`.
+    assert!(printed.contains(&"Misfire 1 · Capacity 1".to_owned()), "the pistol's record states its misfire as FUMBLERANGE: {printed:?}");
     let sword = line("Longsword");
     assert!(sword.notes.iter().all(|note| !note.starts_with("Band ") && !note.starts_with("Misfire ")), "a melee weapon prints no band or firearm line: {:?}", sword.notes);
     // STC-45 E3.14: the Dagger's thrown line (`daggerthrown`) prints under its line, its attacks and

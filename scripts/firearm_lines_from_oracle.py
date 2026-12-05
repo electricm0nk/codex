@@ -72,7 +72,7 @@ def build(map_path):
     out = []
     for path, rule in firearm_rules():
         rows = rule["provenance"]["closure_rows"]
-        misfire = capacity = None
+        misfire = capacity = fumble_range = None
         tokens = read_rows(rows)
         for token in tokens:
             key, _, value = token.partition(":")
@@ -81,9 +81,13 @@ def build(map_path):
                 if misfire_of(value):
                     misfire = misfire_of(value)
                 elif "never misfires" in value.lower():
-                    misfire = None
+                    misfire = fumble_range = None
+            elif key == "FUMBLERANGE":
+                # `FUMBLERANGE:1-2`: the misfire where no SPROP states one (the oracle prints it as FIREARM.n.MISFIRE).
+                fumble_range = value.strip() or None
             elif key == "CONTAINS":
                 capacity = capacity_of(value) or capacity
+        misfire = misfire or fumble_range
         reasons = []
         if "#" in rule["id"]:
             reasons.append("a second head: its principal record holds the lines")
@@ -91,7 +95,7 @@ def build(map_path):
             reasons.append("an item modifier, not a firearm")
         else:
             if misfire is None:
-                reasons.append("never misfires" if any("never misfires" in t.lower() for t in tokens) else "no Misfire in its SPROP rows")
+                reasons.append("never misfires" if any("never misfires" in t.lower() for t in tokens) else "no Misfire in its SPROP rows and no FUMBLERANGE")
             if capacity is None:
                 reasons.append("no counted load in a CONTAINS row")
         out.append([path, rule["id"], misfire or "", "" if capacity is None else str(capacity), "; ".join(reasons), " ".join(rows)])
@@ -125,13 +129,19 @@ def apply(map_path):
         for row in rows:
             rule = next(r for r in rules if r["id"] == row["rule"])
             prose = rule.setdefault("prose", [])
-            if any(seg["family"] in ({"StatBlock": "Misfire"}, {"StatBlock": "Capacity"}) for seg in prose):
+            families = [seg["family"] for seg in prose]
+            has_misfire, has_capacity = {"StatBlock": "Misfire"} in families, {"StatBlock": "Capacity"} in families
+            if has_misfire or (has_capacity and not row["misfire"]):
                 continue
-            # The converter appends them at the end of the stat block, before any WhenActive line.
-            at = len(prose)
-            while at > 0 and prose[at - 1]["family"] == "WhenActive":
-                at -= 1
-            new = ([stat("Misfire", row["misfire"])] if row["misfire"] else []) + ([stat("Capacity", row["capacity"])] if row["capacity"] else [])
+            if has_capacity:
+                # A record whose Capacity line is already written gets its Misfire line just before it.
+                at, new = families.index({"StatBlock": "Capacity"}), [stat("Misfire", row["misfire"])]
+            else:
+                # The converter appends them at the end of the stat block, before any WhenActive line.
+                at = len(prose)
+                while at > 0 and prose[at - 1]["family"] == "WhenActive":
+                    at -= 1
+                new = ([stat("Misfire", row["misfire"])] if row["misfire"] else []) + ([stat("Capacity", row["capacity"])] if row["capacity"] else [])
             prose[at:at] = new
             changed += 1
         with open(full, "w", encoding="utf-8") as f:
@@ -150,6 +160,9 @@ def check(map_path):
             with_lines += 1
         elif not (rule["id"] in named and named[rule["id"]]["reason"]):
             missing.append(rule["id"])
+        elif {"StatBlock": "Misfire"} not in families and any(t.startswith("FUMBLERANGE:") for t in read_rows(rule["provenance"]["closure_rows"])):
+            # A reason does not excuse a misfire the pinned line states as `FUMBLERANGE`.
+            missing.append(f"{rule['id']} (its PCGen line states FUMBLERANGE)")
     print(f"firearm records={total} with misfire and capacity={with_lines} named with a reason={total - with_lines - len(missing)} unexplained={len(missing)}")
     for rule in missing:
         print(f"  unexplained: {rule}")

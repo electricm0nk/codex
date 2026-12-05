@@ -126,6 +126,8 @@ struct Acc {
     /// `Misfire` and `Capacity` stat-block lines when the record is tagged `Firearm`.
     firearm_misfire: Option<String>,
     firearm_capacity: Option<u32>,
+    /// A firearm's `FUMBLERANGE:` value (`FUMBLERANGE:1-2` -> `1-2`): its misfire where no `SPROP` states one.
+    firearm_fumble_range: Option<String>,
 }
 
 /// A die literal with an optional flat modifier: `"1d8"` -> `("1d8", None)`, `"1d8+2"` ->
@@ -1414,6 +1416,7 @@ pub fn convert_record(tree: &PinnedTree, index: &CorpusIndex, record: &RecordRef
         sf_hop_pool_lines: Vec::new(),
         firearm_misfire: None,
         firearm_capacity: None,
+        firearm_fumble_range: None,
     };
     // The choice id is the record's own id when it carries a CHOOSE (pre-scan so %CHOICE
     // markers before the CHOOSE token still bind).
@@ -1577,7 +1580,7 @@ pub fn convert_record(tree: &PinnedTree, index: &CorpusIndex, record: &RecordRef
         prose.append(segs);
     }
     if acc.tags.iter().any(|tag| tag == "Firearm") {
-        if let Some(misfire) = acc.firearm_misfire.take() {
+        if let Some(misfire) = acc.firearm_misfire.take().or(acc.firearm_fumble_range.take()) {
             push_stat(&mut acc, "Misfire", vec![ProsePiece::Text(misfire)]);
         }
         if let Some(capacity) = acc.firearm_capacity.take() {
@@ -2048,7 +2051,7 @@ fn convert_token(ctx: &mut RecordCtx, acc: &mut Acc, out: &mut Converted, key: &
         "KEY" | "SORTKEY" | "SOURCEPAGE" | "SOURCELONG" | "SOURCESHORT" | "SOURCEWEB" | "SOURCEDATE" | "SOURCELINK" | "KIT" | "STARTFEATS" | "LEVELSPERFEAT" | "RACETYPE"
         | "RACESUBTYPE" | "SUBRACE" | "DEITYWEAP" | "ALIGN" | "USEUNTRAINED" | "ROLE" | "NAMEOPT" | "ITYPE" | "REPLACES" | "FORMATCAT" | "ASSIGNTOALL" | "REGION" | "REMOVABLE" | "VARIANTS"
         | "INFO" | "EXCLUSIVE" | "ALLOWBASECLASS" | "EXCLASS" | "WEAPONBONUS" | "ACHECK" | "CHANGEPROF" | "ADDSPELLLEVEL" | "WT" | "COST" | "PLUS" | "ADDLEVEL" | "KEYSTAT" | "ITEM" | "EQMOD"
-        | "ALTEQMOD" | "PROFICIENCY" | "WIELD" | "CHARGES" | "BASEITEM" | "BASEQTY" | "MODS" | "FUMBLERANGE" | "SIZE" | "LEGS" | "HANDS" | "SPELLLEVEL" | "SPELLKNOWN" | "CRMOD"
+        | "ALTEQMOD" | "PROFICIENCY" | "WIELD" | "CHARGES" | "BASEITEM" | "BASEQTY" | "MODS" | "SIZE" | "LEGS" | "HANDS" | "SPELLLEVEL" | "SPELLKNOWN" | "CRMOD"
         | "DEFINESTAT" | "STAT" | "AC" | "LEVELADJUSTMENT" | "SITUATION" | "MONSTERCLASS" | "FACTSET"
         // SD-35 AT-35-E4-001. The class-chassis and equipment-bookkeeping heads the table
         // maps `Metadata`: the class chassis / equipment record already holds each of these,
@@ -2213,6 +2216,10 @@ fn convert_token(ctx: &mut RecordCtx, acc: &mut Acc, out: &mut Converted, key: &
                 acc.benefit.push(seg);
             }
         }
+        "FUMBLERANGE" => {
+            let range = v.trim();
+            acc.firearm_fumble_range = (!range.is_empty()).then(|| range.to_owned());
+        }
         "CONTAINS" => {
             if let Some(capacity) = firearm_capacity(v) {
                 acc.firearm_capacity = Some(capacity);
@@ -2232,6 +2239,7 @@ fn convert_token(ctx: &mut RecordCtx, acc: &mut Acc, out: &mut Converted, key: &
                 } else if v.to_ascii_lowercase().contains("never misfires") {
                     // A copy that never misfires (Pistol of the Infinite Sky) drops its base's value.
                     acc.firearm_misfire = None;
+                    acc.firearm_fumble_range = None;
                 }
             }
             if key == "SPROP"
@@ -3363,7 +3371,7 @@ mod ability_type_selector_tests {
     use super::super::closure::ClosureRow;
     use std::path::PathBuf;
 
-    fn empty_tree() -> PinnedTree {
+    pub(super) fn empty_tree() -> PinnedTree {
         PinnedTree {
             system: codex::rules_core::game_system::GameSystem::Pathfinder1e,
             root: PathBuf::new(),
@@ -3386,7 +3394,7 @@ mod ability_type_selector_tests {
         }
     }
 
-    fn record(id: &str, name: &str, category: &str, type_facet: &str) -> RecordRef {
+    pub(super) fn record(id: &str, name: &str, category: &str, type_facet: &str) -> RecordRef {
         RecordRef {
             id: id.to_string(),
             book: "book".into(),
@@ -3411,7 +3419,7 @@ mod ability_type_selector_tests {
 
     /// A corpus index holding the granting record plus the given targets, joined the same way
     /// `build_index` joins them (`(CATEGORY upper, KEY upper)` and NAME).
-    fn index_of(records: Vec<RecordRef>) -> CorpusIndex {
+    pub(super) fn index_of(records: Vec<RecordRef>) -> CorpusIndex {
         let mut index = CorpusIndex::default();
         for r in &records {
             let cat = r.category.to_ascii_uppercase();
@@ -3716,5 +3724,29 @@ mod firearm_line_tests {
         assert_eq!(firearm_capacity("1|FirearmBullet=2"), Some(2));
         assert_eq!(firearm_capacity("25%|UNLIM"), None);
         assert_eq!(firearm_capacity("2"), None);
+    }
+
+    fn misfire_line(tokens: &[(&str, &str)]) -> Option<String> {
+        use super::super::closure::{Closure, ClosureRow, ClosureRowKind};
+        use super::ability_type_selector_tests::{empty_tree, index_of, record};
+        let index = index_of(vec![record("book:equipment:pistol", "Pistol", "", "Weapon.Ranged.Firearm")]);
+        let closure = Closure {
+            rows: vec![ClosureRow { cite: "book/equip.lst:1".into(), row: None, tokens: tokens.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect(), kind: ClosureRowKind::Base, level_gate: None }],
+            ..Closure::default()
+        };
+        let converted = super::convert_record(&empty_tree(), &index, &index.records[0], &closure);
+        converted.rules.iter().flat_map(|rule| rule.prose.iter()).find(|seg| seg.family == super::ProseFamily::StatBlock("Misfire".into())).map(|seg| format!("{:?}", seg.pieces))
+    }
+
+    /// The Inner Sea World Guide's firearms state their misfire as `FUMBLERANGE:1` / `FUMBLERANGE:1-2`
+    /// (`iswg_equip_arms_armor.lst:25`-`28`), the token the oracle's sheet prints as `FIREARM.n.MISFIRE`;
+    /// a `Misfire` special property, where one is stated, is the value the record prints.
+    #[test]
+    fn firearm_misfire_reads_fumblerange_where_no_special_property_states_one() {
+        assert_eq!(misfire_line(&[("FUMBLERANGE", "1-2"), ("CONTAINS", "1|Firearm Bullet=1")]).as_deref(), Some(r#"[Text("1-2")]"#));
+        assert_eq!(misfire_line(&[("FUMBLERANGE", "1"), ("SPROP", "Misfire 1-3 (5 ft.)")]).as_deref(), Some(r#"[Text("1-3")]"#));
+        assert_eq!(misfire_line(&[("SPROP", "Misfire 1-3 (5 ft.)"), ("FUMBLERANGE", "1")]).as_deref(), Some(r#"[Text("1-3")]"#));
+        assert_eq!(misfire_line(&[("FUMBLERANGE", "1"), ("SPROP", "Never needs to be reloaded, never misfires.")]), None);
+        assert_eq!(misfire_line(&[("CONTAINS", "1|Firearm Bullet=1")]), None);
     }
 }
