@@ -1,6 +1,10 @@
 import { useState, type CSSProperties } from 'react';
 import { loadSavedCharacterDetail, type LoadSavedCharacterResponse } from '../boundary/loadSavedCharacterDetail';
 import { loadSystemMarketState, type MarketShellStateDto } from '../boundary/systemMarket';
+import { addAbilitySelection, removeAbilitySelection } from '../boundary/abilities';
+import { AbilitiesTab } from './AbilitiesTab';
+import { AbilitySubTab } from './AbilitySubTab';
+import { blockedMessageFromDiagnostics } from './characterSheetRefresh';
 import { RulesAndFeaturesSection } from './CharacterSheet';
 import { StarfinderChoicesDialog } from './StarfinderChoicesDialog';
 import { StarfinderLevelUpDialog } from './StarfinderLevelUpDialog';
@@ -22,6 +26,9 @@ import { buildStarfinderSheet, type StarfinderSheetCell, type StarfinderSheetSec
  * "Feats, spells and gear" (SD-37 E6.5a) opens the choices dialog; once they are saved the sheet
  * re-reads the character the same way and prints the engine's EAC, KAC, credits and bulk. "Market"
  * buys and sells gear in credits (`SystemMarketDialog`), and the sheet re-reads the same way.
+ * "Abilities" opens the Abilities tab with the sub-tabs the engine serves a Starfinder character
+ * (Class Features: `ability_budget::SubTab::of_system`); Add and Remove go to the engine's commands,
+ * whose refusal is shown word for word, and the sheet re-reads after a save.
  */
 export function StarfinderCharacterSheet(props: {
   detail: LoadSavedCharacterResponse;
@@ -36,6 +43,7 @@ export function StarfinderCharacterSheet(props: {
   const [market, setMarket] = useState<MarketShellStateDto | null>(null);
   const [status, setStatus] = useState<string | null>(null);
   const [printOpen, setPrintOpen] = useState(false);
+  const [abilitiesOpen, setAbilitiesOpen] = useState(false);
   const sheet = buildStarfinderSheet(detail);
   const characterId = detail.summary.characterId;
 
@@ -60,6 +68,19 @@ export function StarfinderCharacterSheet(props: {
     await reread(`Saved feats, spells and gear: ${totalsLine}`);
   }
 
+  async function changeAbility(change: typeof addAbilitySelection, optionId: string, done: string) {
+    try {
+      const outcome = await change({ characterId, subtab: 'class_features', optionId, savedAt: new Date().toISOString() });
+      if (outcome.kind === 'Blocked') {
+        setStatus(blockedMessageFromDiagnostics(outcome.diagnostics));
+        return;
+      }
+      await reread(done);
+    } catch (cause: unknown) {
+      setStatus(cause instanceof Error ? cause.message : String(cause));
+    }
+  }
+
   function openMarket() {
     loadSystemMarketState('starfinder', characterId)
       .then(setMarket)
@@ -82,6 +103,9 @@ export function StarfinderCharacterSheet(props: {
           </button>
           <button type="button" data-testid="sf-sheet-choices" onClick={() => setChoicesOpen(true)} disabled={levelUpOpen || choicesOpen} style={buttonStyle}>
             Feats, spells and gear
+          </button>
+          <button type="button" data-testid="sf-sheet-abilities" aria-pressed={abilitiesOpen} onClick={() => setAbilitiesOpen((open) => !open)} style={buttonStyle}>
+            Abilities
           </button>
           <button type="button" data-testid="sf-sheet-print" onClick={() => setPrintOpen(true)} style={buttonStyle}>
             Print
@@ -124,6 +148,26 @@ export function StarfinderCharacterSheet(props: {
           onChanged={(line) => void reread(line)}
           onClose={() => setMarket(null)}
         />
+      ) : null}
+
+      {abilitiesOpen ? (
+        <section data-testid="sf-sheet-abilities-tab" aria-label="Abilities" style={{ border: '1px solid var(--color-border)', borderRadius: 8, marginBottom: '1rem', padding: '0.75rem' }}>
+          <AbilitiesTab
+            names={['Class Features']}
+            panels={{
+              'Class Features': (
+                <AbilitySubTab
+                  characterId={characterId}
+                  subtab="class_features"
+                  title="Class Features"
+                  info={() => null}
+                  onAdd={(id) => changeAbility(addAbilitySelection, id, 'Added the ability.')}
+                  onRemove={(id) => changeAbility(removeAbilitySelection, id, 'Removed the ability.')}
+                />
+              ),
+            }}
+          />
+        </section>
       ) : null}
 
       {sheet.blocking.length === 0 ? null : (
