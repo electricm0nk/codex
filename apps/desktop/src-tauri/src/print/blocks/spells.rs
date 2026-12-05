@@ -75,21 +75,42 @@ fn per_day_id(id: &str) -> Option<(&str, u8, bool)> {
     Some((class, level, total))
 }
 
-/// One casting class's lines: its caster level, its per-day and save-DC rows by spell level, and
-/// the spells it holds (name, level, how held).
+/// The class token and spell level of a spells-known row id (the Spells tab's `KNOWN_ID`,
+/// `spellDialogModel.ts`): `class_chassis.sorcerer.spontaneous.spells_known.spell_level_1`,
+/// `class_spell.apg.oracle.spells_known.spell_level_2`.
+fn known_id(id: &str) -> Option<(&str, u8)> {
+    let rest = id.strip_prefix("class_spell.").or_else(|| id.strip_prefix("class_chassis."))?;
+    let (before, level) = rest.split_once(".spells_known.spell_level_")?;
+    let before = before.strip_suffix(".spontaneous").unwrap_or(before);
+    Some((before.rsplit('.').next()?, level.parse().ok()?))
+}
+
+/// A spell's component codes verbatim (`V, S, M`), as the Spells tab shows them (the spell catalog's,
+/// from the converted rule's `Components` line); empty when the record states none.
+fn components(spell: &str) -> String {
+    let row = codex::rules_core::spell_resolver::spell_catalog_rows().iter().find(|row| row.key.eq_ignore_ascii_case(spell));
+    row.and_then(|row| crate::spell_catalog::components_for(row.book, row.key)).unwrap_or_default()
+}
+
+/// One casting class's lines: its caster level, its per-day, spells-known and save-DC rows by spell
+/// level, and the spells it holds (name, level, how held).
 #[derive(Default)]
 struct Caster<'a> {
     token: String,
     caster_level: Option<&'a ExplanationDto>,
     per_day: BTreeMap<u8, &'a ExplanationDto>,
+    known: BTreeMap<u8, &'a ExplanationDto>,
     dc: BTreeMap<u8, &'a ExplanationDto>,
     spells: Vec<(String, Option<u8>, Vec<&'static str>)>,
     lowest: bool,
 }
 
-/// The Spells block (SD-40 E3.3, section 2): per class, its caster level, then per spell level the
-/// save DC, the spells per day (the engine's rows), how many spells it knows / has prepared at that
-/// level, and the `spells` look's used boxes, one per spell per day; then the spell names by level.
+/// The Spells block (SD-40 E3.3, section 2; the printed spell page, D-19): per class, its caster
+/// level, then per spell level the save DC, the spells per day (the engine's rows), how many spells
+/// it knows / has prepared at that level (`N of M / P` where the engine caps the number known at M),
+/// and the `spells` look's tick boxes, one per spell per day; then the spell names by level, each
+/// with its component codes; then "Spells from items": each `item_spell.*` row's rule, verbatim, with
+/// one tick box per daily use. The page prints the rule; it does not track use.
 pub fn spells(sources: &SheetSources) -> SheetBlock {
     let mut casters: Vec<Caster> = Vec::new();
     let caster = |casters: &mut Vec<Caster>, token: &str| -> usize {
@@ -129,11 +150,16 @@ pub fn spells(sources: &SheetSources) -> SheetBlock {
             if total && !slot.id.contains(".total_") {
                 *slot = row;
             }
+        } else if let Some((token, level)) = known_id(&row.id) {
+            let index = caster(&mut casters, token);
+            casters[index].known.insert(level, row);
         }
     }
     // The caster level and the save DCs, for the classes that hold slots or spells.
     for row in &sources.loaded.explanations {
         let Some((token, what)) = row.id.strip_prefix("class_chassis.").and_then(|rest| rest.split_once('.')) else { continue };
+        // A spontaneous caster's rows sit under `.spontaneous.` (`class_chassis.sorcerer.spontaneous.spell_save_dc.spell_level_1`).
+        let what = what.strip_prefix("spontaneous.").unwrap_or(what);
         let Some(caster) = casters.iter_mut().find(|caster| caster.token == token) else { continue };
         if what == "caster_level" {
             caster.caster_level = Some(row);
@@ -152,19 +178,26 @@ pub fn spells(sources: &SheetSources) -> SheetBlock {
             class = class.with_notes(["Levels marked by a spell's lowest level across classes: no spell list for this class.".to_owned()]);
         }
         rows.push(class.of_kind("class"));
-        let levels: std::collections::BTreeSet<u8> = caster.per_day.keys().copied().chain(caster.spells.iter().filter_map(|(_, level, _)| *level)).collect();
+        let known_levels = caster.known.iter().filter(|(_, row)| row.value > 0).map(|(level, _)| *level);
+        let levels: std::collections::BTreeSet<u8> = caster.per_day.keys().copied().chain(known_levels).chain(caster.spells.iter().filter_map(|(_, level, _)| *level)).collect();
         for level in levels {
             let count = |mode: &str| caster.spells.iter().filter(|(_, at, modes)| *at == Some(level) && modes.contains(&mode)).count();
             let per_day = caster.per_day.get(&level);
             let dc = caster.dc.get(&level);
+            let known = caster.known.get(&level);
             let value = |row: Option<&&ExplanationDto>| row.map_or_else(|| NO_VALUE.to_owned(), |row| row.value.to_string());
-            let mut line = SheetRow::new(format!("Level {level}"), [value(dc), value(per_day), format!("{} / {}", count("Known"), count("Prepared"))]).of_kind("level");
+            // A caster who knows spells: the number known is the engine's row, beside the count held.
+            let held = match known {
+                Some(row) => format!("{} of {} / {}", count("Known"), row.value, count("Prepared")),
+                None => format!("{} / {}", count("Known"), count("Prepared")),
+            };
+            let mut line = SheetRow::new(format!("Level {level}"), [value(dc), value(per_day), held]).of_kind("level");
             if per_day.is_some_and(|row| !row.id.contains(".total_")) {
                 line = line.with_notes(["Spells per day: the class table only, bonus spells not included.".to_owned()]);
             }
             let grants = sources.grant_steps(&format!("spells_known:{}:{level}", caster.token));
-            if dc.is_some() || per_day.is_some() || !grants.is_empty() {
-                line = line.derived(dc.into_iter().chain(per_day).map(|row| derivation(row)).chain(grants).collect());
+            if dc.is_some() || per_day.is_some() || known.is_some() || !grants.is_empty() {
+                line = line.derived(dc.into_iter().chain(per_day).chain(known).map(|row| derivation(row)).chain(grants).collect());
             }
             rows.push(line);
         }
@@ -180,11 +213,17 @@ pub fn spells(sources: &SheetSources) -> SheetBlock {
                 tags.push("Granted".to_owned());
             }
             let level = level.map_or_else(|| NO_VALUE.to_owned(), |level| level.to_string());
-            rows.push(SheetRow::new(spell.clone(), [level]).of_kind("spell").with_notes(tags));
+            rows.push(SheetRow::new(spell.clone(), [level, components(spell)]).of_kind("spell").with_notes(tags));
         }
     }
     if rows.is_empty() {
         rows.push(SheetRow::new("No spell is known.", Vec::<String>::new()));
+    }
+    // Spells from items: each item spell's rule, and as many tick boxes as its uses per day (none for
+    // charges, a single use or at will: the rule says how often, the page does not track it).
+    for row in sources.loaded.explanations.iter().filter(|row| row.id.starts_with("item_spell.")) {
+        let daily = if row.value > 0 && row.detail.contains("/day") { row.value.to_string() } else { String::new() };
+        rows.push(SheetRow::new(row.detail.clone(), [daily]).of_kind("item").derived(vec![derivation(row)]));
     }
     SheetBlock::new("Spells", rows).in_look(Look::Spells)
 }

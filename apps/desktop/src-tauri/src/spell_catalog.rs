@@ -249,7 +249,7 @@ fn range_for(book_short_code: &str, key: &str) -> Option<String> {
 /// card fills its Components field from), never off the ingest format: the shipped corpus bundle
 /// carries no `raw_tokens`. The book's own record first, then the description join; a `.COPY`
 /// variant (`Nondetection (self only)`) whose own rule states no line reads its base spell's.
-fn components_for(book_short_code: &str, key: &str) -> Option<String> {
+pub(crate) fn components_for(book_short_code: &str, key: &str) -> Option<String> {
     let package = converted_prose::package()?;
     let dir = corpus_book_dir(book_short_code);
     let base = converted_prose::base_name(key);

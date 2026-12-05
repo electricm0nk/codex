@@ -3086,7 +3086,7 @@ fn print_pf_blocks_spells_print_used_boxes_per_level() {
             assert_eq!(row.values[2], held, "{tag}: level {level}'s known / prepared (Light at 0, Fireball at 3)");
         }
         let names: Vec<(&str, &str)> = spells.rows.iter().filter(|row| row.kind == "spell").map(|row| (row.label.as_str(), row.values[0].as_str())).collect();
-        assert!(spells.rows.iter().filter(|row| row.kind == "spell").all(|row| row.values.len() == 1 || row.values[1..].iter().all(String::is_empty)), "{tag}: a spell line holds its level only: {:?}", spells.rows);
+        assert!(spells.rows.iter().filter(|row| row.kind == "spell").all(|row| row.values[2..].iter().all(String::is_empty)), "{tag}: a spell line holds its level and its component codes: {:?}", spells.rows);
         assert_eq!(names, vec![("Light", "0"), ("Fireball", "3")], "{tag}: the spell names by level");
         let fact = look_fact(&document, "spells-look");
         assert_eq!((fact["boxes"].as_u64(), fact["columns"].as_u64()), (Some(boxes), Some(2)), "{tag}: one used box per spell per day, names in two columns: {fact}");
@@ -3130,6 +3130,87 @@ fn print_pf_blocks_spells_print_used_boxes_per_level() {
     assert_eq!(spells.look.name(), "spells", "aldric: Spells prints in its own look");
     assert!(spells.rows.iter().all(|row| row.kind != "class"), "aldric: no class line: {:?}", spells.rows);
     assert!(pdf_text(&render(&aldric, &request(false, false, false))).contains("No spell is known."));
+}
+
+/// The printed spell page (`decisions.md §11` "No screen for the day's spells", D-19): per spell
+/// level the number per day and that many tick boxes; for a caster who knows spells, the number
+/// known (the engine's `spells_known` row) beside the count held; each spell with its component
+/// codes (the spell catalog's, as the Spells tab shows them); and a part "Spells from items" with
+/// each item spell's rule (the engine's `item_spell.*` row, verbatim) and one tick box per daily use.
+/// A wizard (Elowen), a 1st-level sorcerer who knows Magic Missile, and Aldric wearing a Helm of
+/// Teleportation. The level-1 line of each page is printed to the test output for the receipt.
+#[test]
+#[ignore = "slow"]
+fn print_pf_blocks_spell_page_prints_per_day_boxes_number_known_codes_and_item_spells() {
+    use crate::character_hub::{adjust_character_money_at_root, purchase_equipment_priced_at_root, PriceMode, PurchaseEquipmentResponse};
+    use crate::equipment_catalog::{list_market, MarketCategory, MarketFilter};
+    use codex::rules_core::character_input::{AcquisitionMode, CharacterClassLevel, SpellSelection};
+    use codex::saved_character::local_store::SavedCharacterStore;
+    let codes = |spell: &str| crate::spell_catalog::build_spell_catalog().entries.into_iter().find(|entry| entry.key == spell).and_then(|entry| entry.components).unwrap_or_else(|| panic!("the catalog states {spell}'s components"));
+    let block_of = |root: &Path| {
+        let document = sheet_document_at_root(root, &request(false, false, false)).expect("the document builds");
+        let spells = document.blocks.iter().find(|block| block.id == "spells").expect("the Spells block").clone();
+        (document, spells)
+    };
+    let printed = |root: &Path, name: &str| {
+        let pdf = render(root, &request(false, false, false));
+        keep_pdf(name, &pdf);
+        let text = pdf_text(&pdf);
+        // The Spells block's level-1 line (after its caster level), else its items part.
+        let from = text.find("Caster level").and_then(|at| text[at..].find("Level 1").map(|level| at + level)).or_else(|| text.find("Spells from items"));
+        let level_one = from.map(|at| text[at..].chars().take(160).collect::<String>()).unwrap_or_default();
+        println!("{name} level-1 line: {level_one}");
+        text
+    };
+
+    // The wizard: each spell's codes; per level, the per-day count and that many tick boxes.
+    let elowen = seeded("spell-page-elowen", ELOWEN_ID);
+    let (document, spells) = block_of(&elowen);
+    let fireball = spells.rows.iter().find(|row| row.kind == "spell" && row.label == "Fireball").expect("Fireball's line");
+    assert_eq!(fireball.values[..2], ["3".to_owned(), codes("Fireball")], "the wizard's spell line: its level and component codes");
+    let per_day: u64 = spells.rows.iter().filter(|row| row.kind == "level").filter_map(|row| row.values[1].parse::<u64>().ok()).sum();
+    let fact = look_fact(&document, "spells-look");
+    assert_eq!(fact["boxes"].as_u64(), Some(per_day), "one tick box per spell per day: {fact}");
+    let text = printed(&elowen, "spell-page-wizard");
+    assert!(text.split_whitespace().collect::<String>().contains(&format!("Fireball({})", codes("Fireball")).replace(' ', "")), "the codes print beside the name: {text}");
+
+    // The sorcerer: the number known at level 1 is the engine's row, beside the count held.
+    let sorcerer = seeded("spell-page-sorcerer", ALDRIC_ID);
+    let mut envelope = SavedCharacterStore::load(&sorcerer).expect("the seed's envelope loads");
+    envelope.character_input.chosen.class_levels = vec![CharacterClassLevel { class_id: "class:sorcerer".to_owned(), level: 1 }];
+    envelope.character_input.chosen.selected_feats.clear();
+    envelope.character_input.chosen.selected_choices.extend(codex::rules_core::class_seeds::canonical_seeds_for("sorcerer", 1).0);
+    envelope.character_input.chosen.spells_selected = vec![SpellSelection { spell_id: "Magic Missile".to_owned(), source_class_id: "class:sorcerer".to_owned(), acquisition_mode: AcquisitionMode::Known }];
+    SavedCharacterStore::save(&envelope, &sorcerer).expect("the sorcerer saves");
+    let loaded = load_saved_character_at_root(&sorcerer).expect("the sorcerer loads");
+    let known = loaded.explanations.iter().find(|row| row.id == "class_chassis.sorcerer.spontaneous.spells_known.spell_level_1").expect("the engine's spells-known row at level 1").value;
+    let (_, spells) = block_of(&sorcerer);
+    let level_one = spells.rows.iter().find(|row| row.kind == "level" && row.label == "Level 1").unwrap_or_else(|| panic!("a level-1 line: {:?}", spells.rows));
+    let dc = loaded.explanations.iter().find(|row| row.id == "class_chassis.sorcerer.spontaneous.spell_save_dc.spell_level_1").expect("the engine's save DC row at level 1").value;
+    assert_eq!(level_one.values[0], dc.to_string(), "the sorcerer's level-1 save DC is the engine's row");
+    assert_eq!(level_one.values[2], format!("1 of {known} / 0"), "the sorcerer's level 1: 1 known of the engine's {known}, none prepared");
+    let missile = spells.rows.iter().find(|row| row.kind == "spell" && row.label == "Magic Missile").expect("Magic Missile's line");
+    assert_eq!(missile.values[..2], ["1".to_owned(), codes("Magic Missile")]);
+    let text = printed(&sorcerer, "spell-page-sorcerer");
+    assert!(text.contains(&format!("1 of {known} / 0")), "the number known prints: {text}");
+
+    // An item spell: the engine's rule, verbatim, and one tick box per daily use.
+    let helmed = seeded("spell-page-item", ALDRIC_ID);
+    adjust_character_money_at_root(&helmed, 10_000_000).expect("funds for the Market");
+    let shelf = list_market(MarketFilter { category: MarketCategory::MagicItem, name_contains: Some("Helm of Teleportation".to_owned()), book: None }).entries;
+    let helm = shelf.iter().find(|row| row.entry.name == "Helm of Teleportation" && row.entry.cost_gp.is_some()).expect("the Market sells the helm");
+    let bought = purchase_equipment_priced_at_root(&helmed, &helm.entry.key, ActiveState::EquippedActive, AT, PriceMode::Standard).expect("the purchase runs");
+    assert!(matches!(bought, PurchaseEquipmentResponse::Purchased { .. }), "the helm is bought: {bought:?}");
+    set_equipment_active_state_at_root(&helmed, &helm.entry.key, ActiveState::EquippedActive, AT).expect("worn");
+    let loaded = load_saved_character_at_root(&helmed).expect("the character loads");
+    let rule = loaded.explanations.iter().find(|row| row.id.starts_with("item_spell.helmofteleportation.")).expect("the engine's item-spell row");
+    let (document, spells) = block_of(&helmed);
+    let item = spells.rows.iter().find(|row| row.kind == "item").unwrap_or_else(|| panic!("an item line: {:?}", spells.rows));
+    assert_eq!((item.label.as_str(), item.values[0].clone()), (rule.detail.as_str(), rule.value.to_string()), "the item's rule verbatim, its daily uses");
+    let fact = look_fact(&document, "spells-look");
+    assert_eq!(fact["item-boxes"].as_u64(), Some(u64::try_from(rule.value).expect("uses")), "one tick box per daily use: {fact}");
+    let text = printed(&helmed, "spell-page-item");
+    assert_in_order(&text, &["Spells", "Spells from items", &rule.detail]);
 }
 
 /// E3.3 (`decisions.md §22` "2: A": the Spellbook prints spells only; R3: PCGen's 3x5 cards as the
