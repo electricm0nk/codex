@@ -1,0 +1,1 @@
+{"var":"v795f3c32fdd87488","label":"BBLevel","declared_by":["ultimate_magic:class_feature:bladebound_black_blade"],"contributions":[{"rule_id":"ultimate_magic:class_feature:bladebound_black_blade","expr":{"ClassLevel":"magus"},"when":"Always"}],"provenance":{}}

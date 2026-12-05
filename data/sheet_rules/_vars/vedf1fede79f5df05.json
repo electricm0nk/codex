@@ -1,0 +1,1 @@
+{"var":"vedf1fede79f5df05","label":"Psicrystal Master Stealth Ranks","declared_by":["ultimate_psionics:feat:psicrystal_affinity"],"contributions":[{"rule_id":"ultimate_psionics:feat:psicrystal_affinity","expr":{"SkillRanks":"stealth"},"when":"Always"}],"provenance":{}}

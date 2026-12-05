@@ -711,6 +711,27 @@
     ],
     "rules": []
   },
+  "companion_ability_bonus": {
+    "member_pool": "internal",
+    "any_tags": [
+      "Companion Ability Bonus"
+    ],
+    "rules": []
+  },
+  "companion_bonus_skill": {
+    "member_pool": "special_ability",
+    "any_tags": [],
+    "rules": [
+      "advanced_players_guide\u003acompanion\u003acompanion_bonus_skill"
+    ]
+  },
+  "companion_skill": {
+    "member_pool": "internal",
+    "any_tags": [
+      "AnimalCompanionSkill"
+    ],
+    "rules": []
+  },
   "contemplative_knowledge_bonus_feat": {
     "member_pool": "feat",
     "any_tags": [],

@@ -154,6 +154,10 @@ pub struct CorpusIndex {
     /// (`natural_attack.rs`). Only pairs no unit or option answers. An `ABILITY:` grant naming
     /// one converts as `Fact::NaturalAttack` on the granting rule.
     pub natural_attack_helpers: BTreeMap<(String, String), super::natural_attack::NaturalAttackHelper>,
+    /// The bare `CATEGORY:Internal` rows an automatic grant names, no unit stands for
+    /// (`internal_flag.rs`), each converted as one rule after the records. Their pairs are in
+    /// `by_cat_key` where no unit or option answered them.
+    pub internal_flags: Vec<super::internal_flag::InternalFlagDecl>,
     /// Defect rows the index build itself names (the pick-row scan, a declared-category pair two
     /// records claim), by `_defects/<kind>.json`.
     pub index_defects: BTreeMap<String, Vec<String>>,

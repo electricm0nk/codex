@@ -512,6 +512,7 @@
   "ultimate_combat\u003aclass_feature\u003amonk_bonus_feat_stick_fighting_style\u003a FightingStyle",
   "ultimate_combat\u003aclass_feature\u003amonk_bonus_feat_stick_fighting_style\u003a MonkBonusFeat_Stick",
   "ultimate_combat\u003aclass_feature\u003asamurai_determined\u003a SamuralLVL",
+  "ultimate_combat\u003acompanion_mod\u003aanimal_companion_featheredcompanionlvl_1\u003a MasterLvl",
   "ultimate_combat\u003afeat\u003achanneled_revival\u003a ClassChannelPositiveEnergyDice",
   "ultimate_combat\u003afeat\u003achanneled_revival\u003a ClassChannelPositiveEnergyDieSize",
   "ultimate_combat\u003afeat\u003adestructive_dispel\u003a CasterLevel_Highest",

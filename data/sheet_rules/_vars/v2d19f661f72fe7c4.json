@@ -1,1 +1,1 @@
-{"var":"v2d19f661f72fe7c4","label":"Master Mythic Level","declared_by":[],"contributions":[],"provenance":{"outside_corpus_rows":["pathfinder/paizo/roleplaying_game/mythic_adventures/ma_companionmods.lst:14"]}}
+{"var":"v2d19f661f72fe7c4","label":"Master Mythic Level","declared_by":["mythic_adventures:companion_mod:familiar_familiarlvl_1"],"contributions":[{"rule_id":"mythic_adventures:companion_mod:familiar_familiarlvl_1","expr":{"MasterVar":"v1c4484d110f05f91"},"when":"Never"}],"provenance":{}}

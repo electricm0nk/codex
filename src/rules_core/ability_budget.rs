@@ -1739,6 +1739,31 @@ mod tests {
         }
     }
 
+    /// A monk with Ultimate Magic can take the Vow Monk archetype and pick a vow: the archetype's gate holds `Allow Vows`,
+    /// a bare `CATEGORY:Internal` row that `CLASS:Monk.MOD ABILITY:Internal|AUTOMATIC|Allow Vows` gives every monk
+    /// (`um_classes.lst:38`, `um_abilities_class.lst:426-427`).
+    #[test]
+    fn ability_budget_class_features_a_vow_monk_can_pick_a_vow() {
+        const VOW_MONK: &str = "ultimate_magic:class_feature:monk_archetype_vow_monk";
+        let selection = archetype_records(package(), &archetype_keys()).into_iter().find(|(_, rule)| rule.id == VOW_MONK).expect("Vow Monk archetype").0;
+        let mut input = input_for(&load_sweep_fixture().expect("census fixture"), "monk", 20);
+        input.chosen.selected_choices.push(SelectedChoice { choice_set_id: ARCHETYPE_CHOICE_ID.to_owned(), selection_id: selection });
+        let grants = class_feature_grants_holding(package(), &input, &[], SubTab::ClassFeatures);
+        assert!(grants.get("vow").is_some_and(|(n, _)| *n > 0), "no vow pick for a Vow Monk 20: {:?}", grants.get("vow"));
+        let lines: Vec<&SheetRule> = package().rule(VOW_MONK).into_iter().collect();
+        let selects = pool_member_selector(package(), &lines, "vow").expect("the vow pool's members");
+        let vow = package().rules.values().filter(|rule| selects(rule) && !rule.label.is_empty()).map(|rule| rule.id.clone()).min().expect("a vow");
+        input.chosen.ability_selections.push(crate::rules_core::character_input::AbilitySelection {
+            subtab: SubTab::ClassFeatures.id().to_owned(),
+            pool: "vow".to_owned(),
+            record_key: vow.clone(),
+            level: 20,
+            target: None,
+        });
+        let held = ability_budget_now(package(), &input, SubTab::ClassFeatures).held;
+        assert!(held.iter().any(|h| h.id == format!("vow:{vow}")), "the vow {vow} is not held: {:?}", held.iter().map(|h| &h.id).collect::<Vec<_>>());
+    }
+
     fn level_one_with(traits: &[&str]) -> CharacterInput {
         let mut input = input_for(&load_sweep_fixture().expect("census fixture"), "fighter", 1);
         input.chosen.selected_traits = traits.iter().map(|t| (*t).to_owned()).collect();
@@ -2473,7 +2498,8 @@ mod tests {
                     if let Some(serde_json::Value::Object(compare)) = map.get("Compare") {
                         let op = compare.get("op").and_then(|op| op.as_str()).unwrap_or_default();
                         let zero = compare.get("rhs").is_some_and(|rhs| rhs == &serde_json::json!({"Const": 0}));
-                        if let Some(serde_json::Value::String(var)) = compare.get("lhs").and_then(|lhs| lhs.get("Var"))
+                        // A companion modifier's `MasterVar` is the master's own variable, raised by a rule the master holds.
+                        if let Some(serde_json::Value::String(var)) = compare.get("lhs").and_then(|lhs| lhs.get("Var").or_else(|| lhs.get("MasterVar")))
                             && (["Gte", "Gt"].contains(&op) || (op == "Eq" && !zero))
                         {
                             out.push(var.clone());
@@ -2708,28 +2734,17 @@ mod tests {
         assert!(grants.get("investigator_rogue_talent").is_some_and(|(n, _)| *n > 0), "{:?}", grants.get("investigator_rogue_talent"));
     }
 
-    /// The open kanban card that owns each cause a class-granted choice site is not reachable for, by the cause's
-    /// opening words (decisions.md D-25): Vow Monk's gate names `Allow Vows`, a record the converter did not convert
-    /// (E2.11, which removes this table). Companion Andoren Falconry's pool line is open
-    /// (its gate reads the companion's race) but nothing grants the record: PCGen gives it to the companion by a
-    /// Pathfinder `FOLLOWER:` companion modifier, which the converter reads for Starfinder only. It is the only
-    /// `no seed` site; E2.4 holds it, blocked on the write scope its receipt names.
-    const UNREACHABLE_CARDS: &[(&str, &str)] = &[
-        ("engine gate: the gate names a record the converter did not convert", "E2.11"),
-        ("no seed:", "E2.4"),
-    ];
-
     /// Acceptance census (E3.MC, intake §22c): every one of E0.1's class-granted choice sites
     /// (`artifacts/epic_3/E3.MC/choice_sites.json`, written from E0.1's instrument by `choice_sites.py`) is reachable,
     /// sits on its own sub-tab (a feat pool on Feats, the favored class bonus on Favored Class), is on E0.1's data-gap
-    /// list, or is unreachable for a cause an open kanban card names. A site PCGen itself cannot reach as a class grant
+    /// list, or prints its rule beside the choice (a gate on a fact the character record does not carry). A site PCGen itself cannot reach as a class grant
     /// (nothing grants it, or a newer printing of it carries the site) is left out of the population in
     /// `choice-sites-left-out.json` with its source lines; the proof is checked against the converted data. Reachable: a character of the record's class at level 20
     /// holding the granting record's rules is granted the pool, the pool lists a member, and a pick of that member saved
     /// through `SavedCharacterStore` and loaded again is held by the Class Features budget.
     #[test]
     #[ignore = "slow"]
-    fn ability_budget_class_features_census_every_class_granted_choice_site_is_reachable_or_a_named_card() {
+    fn ability_budget_class_features_census_every_class_granted_choice_site_is_reachable() {
         use crate::rules_core::sheet_rule::split_rule_id;
         use crate::saved_character::local_store::SavedCharacterStore;
         use crate::saved_character::{SavedCharacterEnvelope, SavedCharacterRevisionKind, CURRENT_SAVED_CHARACTER_SCHEMA_VERSION};
@@ -3094,19 +3109,18 @@ mod tests {
                 seen.push(format!("{} -> {}", site["path"].as_str().unwrap_or_default(), site["target"].as_str().unwrap_or_default()));
             }
         }
-        let mut uncovered: BTreeSet<String> = BTreeSet::new();
-        eprintln!("choice-site census ({} sites): mechanism | state | cause | sites | card", sites.len());
+        let mut unreachable_causes: BTreeSet<String> = BTreeSet::new();
+        eprintln!("choice-site census ({} sites): mechanism | state | cause | sites", sites.len());
         for ((mechanism, state, cause), n) in &table {
-            let card = UNREACHABLE_CARDS.iter().find(|(c, _)| !cause.is_empty() && cause.starts_with(c)).map(|(_, card)| *card);
-            if state == "unreachable" && card.is_none() {
-                uncovered.insert(cause.clone());
+            if state == "unreachable" {
+                unreachable_causes.insert(cause.clone());
             }
-            eprintln!("| {mechanism} | {state} | {cause} | {n} | {} |", card.unwrap_or("-"));
+            eprintln!("| {mechanism} | {state} | {cause} | {n} |");
         }
-        for cause in &uncovered {
-            eprintln!("uncovered cause {cause:?}, e.g. {:?}", examples.get(cause));
+        for cause in &unreachable_causes {
+            eprintln!("unreachable cause {cause:?}, e.g. {:?}", examples.get(cause));
         }
         assert_eq!(table.values().sum::<usize>(), sites.len());
-        assert!(uncovered.is_empty(), "{} unreachable cause(s) no card names: {uncovered:?}", uncovered.len());
+        assert!(unreachable_causes.is_empty(), "{} unreachable cause(s): {unreachable_causes:?}", unreachable_causes.len());
     }
 }

@@ -1,0 +1,1 @@
+{"var":"va3306b41b03e5552","label":"Mythic Impervious Body Familiar","declared_by":["mythic_adventures:ability:impervious_companion_familiar"],"contributions":[{"rule_id":"mythic_adventures:ability:impervious_companion_familiar","expr":{"Const":1},"when":"Always"}],"provenance":{}}

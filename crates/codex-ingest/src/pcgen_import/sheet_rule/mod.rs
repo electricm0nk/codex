@@ -34,6 +34,7 @@ pub mod convert;
 pub mod ctx;
 pub mod formula;
 pub mod formula_system;
+pub mod internal_flag;
 pub mod natural_attack;
 pub mod oracle_terms;
 pub mod pool_link;
@@ -903,6 +904,36 @@ pub fn build_index(tree: &PinnedTree, records: Vec<RecordRef>) -> (CorpusIndex, 
         index.index_defects.entry(k).or_default().extend(v);
     }
     index.natural_attack_helpers = helpers.helpers;
+    // A bare `CATEGORY:Internal` row an automatic grant names (`internal_flag.rs`): scanned after
+    // the options and helpers, so a pair either answers is never claimed twice.
+    let (flags, flag_defects) = {
+        let answered = |cat: &str, key: &str| {
+            let pair = (cat.to_string(), key.to_string());
+            index.by_cat_key.contains_key(&pair) || index.by_cat_name.contains_key(&pair) || index.natural_attack_helpers.contains_key(&pair)
+        };
+        let owned = |row: RowRef| index.row_owner.contains_key(&row);
+        internal_flag::scan(tree, &owned, &answered)
+    };
+    // Only a book the inventory converts gets a flag rule: a flag of another book no converted record names.
+    let books: BTreeSet<&str> = records.iter().map(|r| r.book.as_str()).collect();
+    let flags: Vec<_> = flags.into_iter().filter(|d| books.contains(d.book.as_str())).collect();
+    for (k, v) in flag_defects {
+        index.index_defects.entry(k).or_default().extend(v);
+    }
+    for d in &flags {
+        for pair in [("INTERNAL".to_string(), d.key.clone()), ("INTERNAL".to_string(), d.name.to_ascii_uppercase())] {
+            match index.by_cat_key.get(&pair) {
+                None => {
+                    index.by_cat_key.insert(pair, d.id.clone());
+                }
+                Some(first) if *first != d.id => {
+                    index.index_defects.entry("internal-flag-pair-shared".into()).or_default().push(format!("{}: {}|{} (resolves to {first})", d.id, pair.0, pair.1));
+                }
+                Some(_) => {}
+            }
+        }
+    }
+    index.internal_flags = flags;
     index.records = records;
     index.filled_pools = pool_pick::filled_pools(tree, &index);
     (index, closures)
@@ -1427,6 +1458,8 @@ pub fn run(tree: &PinnedTree, index: &CorpusIndex, closures: &[Closure]) -> Run 
                 defects.entry("companion-mod-race-unresolved".into()).or_default().push(format!("{}: role {} ({cite})", d.id, d.role));
                 continue;
             };
+            // The row's gate reads the master's variable by name (`gate()`): its table is written whoever declares it.
+            var_names.entry(ctx::var_id(&d.master_var)).or_insert_with(|| d.master_var.clone());
             let mut c = convert::convert_record(tree, index, &d.record(), &d.closure);
             if !c.refusals.is_empty() {
                 let r: Vec<String> = c.refusals.iter().cloned().collect();
@@ -1469,6 +1502,26 @@ pub fn run(tree: &PinnedTree, index: &CorpusIndex, closures: &[Closure]) -> Run 
             option_rows.extend(d.closure.own_rows.iter().copied());
             files.insert(rule_file_rel(&d.book, companion_mod::COMPANION_MOD_KIND, &d.id), rules);
         }
+    }
+    // A bare `CATEGORY:Internal` row an automatic grant names converts as one rule
+    // (`internal_flag.rs`). No inventory unit is added: the record count does not move.
+    for d in &index.internal_flags {
+        let cite = tree.cite(d.row);
+        let rel = rule_file_rel(&d.book, internal_flag::INTERNAL_FLAG_KIND, &d.id);
+        let c = convert::convert_record(tree, index, &d.record(), &d.closure);
+        if !c.refusals.is_empty() || c.rules.is_empty() || files.contains_key(&rel) {
+            defects.entry("internal-flag-unconverted".into()).or_default().push(format!("{}: refused {:?}, {} rule(s), path taken {} ({cite})", d.id, c.refusals, c.rules.len(), files.contains_key(&rel)));
+            continue;
+        }
+        for (k, v) in c.defects {
+            defects.entry(k).or_default().extend(v);
+        }
+        for (target, grant) in c.grants_out {
+            grants_out.entry(target).or_default().push(grant);
+        }
+        option_rows.extend(d.closure.own_rows.iter().copied());
+        // `ABILITYCATEGORY:Internal VISIBLE:NO`: a flag is held silently, never printed.
+        files.insert(rel, c.rules.into_iter().map(|rule| SheetRule { print: false, ..rule }).collect());
     }
     // D3: every class-selection record gets the class principal it stands for.
     for r in &index.records {

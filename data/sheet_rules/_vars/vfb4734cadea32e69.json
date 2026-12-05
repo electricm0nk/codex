@@ -1,0 +1,1 @@
+{"var":"vfb4734cadea32e69","label":"Pack Member14 LVL","declared_by":["ultimate_magic:class_feature:pack_lord_pack_member_14_display"],"contributions":[{"rule_id":"ultimate_magic:class_feature:pack_lord_pack_member_14_display","expr":{"HeldCount":{"pool":"special_ability","filter":{"Rule":"pack_member_14"}}},"when":"Always"}],"provenance":{}}
