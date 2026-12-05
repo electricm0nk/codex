@@ -128,7 +128,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E6.MC | Merge check for Epic 6 | fable | todo | E6.5 | systems | all | — | C | |
 | E8.1 | What the spell surfaces show today | opus | complete | C0 | spells | 1 | — | B | `artifacts/epic_8/E8.1_cycle_receipt.md` / `2464d2e0ad` |
 | E8.2 | The add-spell window filters | opus | complete | E8.1 | spells | 1 | — | B | `artifacts/epic_8/E8.2_cycle_receipt.md` / `3e3cae5790` (level + school `7b63811fa5`; domain `3e3cae5790`) |
-| E8.3 | The Spells tab: a section per level, component codes | opus | todo | E8.2, E2.1, E3.6 | spells | 1 | sheet | B | |
+| E8.3 | The Spells tab: a section per level, component codes | opus | complete | E8.2, E2.1, E3.6 | spells | 1 | sheet | B | `artifacts/epic_8/E8.3_cycle_receipt.md` / `810ccc57f6` (a section per spell level with known N of M; codes from the converted rule's Components line: 2481 served rows, 36 without, each with no COMPS on its PCGen line; census E8.3 rows 3 -> 0; a COMPS-only data write reverted: it would replace the PCGen row in 480 converted rules) |
 | E8.4 | Spellbook casters: two buttons, per-day numbers, a spell not yet castable | opus | todo | E8.3, E2.6 | spells | 1 | — | B | |
 | E8.5 | Item spells | opus | todo | E8.4 | spells | 1 | — | B | |
 | E8.6 | The printed spell page | opus | todo | E8.5 | spells | 1 | — | B | |

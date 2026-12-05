@@ -1,0 +1,14 @@
+   Compiling codex v0.1.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-spells)
+    Finished `test` profile [optimized] target(s) in 2m 17s
+     Running unittests src/lib.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/codex-2fb0a48022bfc5b5)
+
+running 6 tests
+test rules_core::converted_prose::tests::the_bestiary_spelling_is_the_only_book_fold ... ok
+test rules_core::converted_prose::tests::the_printed_qualifier_step_is_exactly_one_trailing_group ... ok
+test rules_core::converted_prose::tests::a_book_exact_id_resolves_a_real_record ... ok
+test rules_core::converted_prose::tests::the_converted_package_loads_and_holds_rules ... ok
+test rules_core::converted_prose::tests::the_by_name_fallback_resolves_a_reprint_and_refuses_an_unheld_name ... ok
+test rules_core::converted_prose::tests::a_restricted_printing_serves_its_own_record_then_its_base_and_an_unheld_key_serves_nothing ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 3306 filtered out; finished in 2.12s
+
