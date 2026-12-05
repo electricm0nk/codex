@@ -16,7 +16,7 @@ status: running — run 1 (r1) started 2026-12-03
 |---|---|---|---|
 | C package and chores | 6 | 3 | C0, C1, C4 complete; C4 added by E0.MC; C5 added by E5.MC (the smoke runner's native folder pick) |
 | E0 instruments and censuses | 12 | 12 | all complete; E0.MC closed on attempt 2 (every stage but `slow` green at `09a51b70b5`; the slow tier's one red desktop test is E3.10's) |
-| E1 test set and comparison | 8 | 0 | not started |
+| E1 test set and comparison | 8 | 8 | all complete; E1.MC closed (the full gate with `slow`, 51 of 51 stages at `0b57427b47`; G-E1 8 of 8 rows) |
 | E2 counts, adds and picks | 11 | 0 | not started |
 | E3 gear and weapons | 11 | 3 | E3.1 – E3.3 complete; E3.10 added by E0.MC (two slow tests red) |
 | E4 the import | 14 | 0 | not started |
@@ -212,6 +212,7 @@ changes Codex).
 | E2.7 | 2026-12-04 | complete (a Custom tab grant's amount and note print on the math sheet row of the number it changed, all 6 targets: hit points, ability score, the class's skill points and spells known take it as a step; the Abilities pick counts print on the math sheet only (SD-43 §20 keeps the Abilities page rule text); the feat count's engine row already did; the lead's cheap RED did not reproduce (the phrase is in E2.6's hub test), the acceptance RED did, 5 of 6; desktop 1546 + 2 passed, print:: with ignored 155 passed) | `b76e7f495e`, (this commit) | `artifacts/epic_2/E2.7_cycle_receipt.md` |
 | E2.9 | 2026-12-04 | complete (a repeatable pick counts once per copy: `HeldSet::copies` from the picks and feats of a `MULT:YES` record; its Var contributions, count gates and pool, chooser and parameter-pool grants count per copy; Minor Magic twice holds both spells, the favored-class hit point twice reads 2 (already counted per pick); Resonant Power ~ Physical Enhancement reachable, census 1326 sites, reachable abilitypool 732 → 733, `UNREACHABLE_CARDS` loses `E2.9`; new census `repeatable_mark_census.py`: MULT:YES and not repeatable 0 of 2476; `STACK` not carried (PCGen applies every BONUS once per association), ruling in the receipt; the lead's RED path does not exist (correction); root 8767, desktop 1546 passed) | `8f177b5d97`, `074894ad87`, (this commit) | `artifacts/epic_2/E2.9_cycle_receipt.md` |
 | E2.10 | 2026-12-04 | complete (a repeatable pick held twice shows one Selected row reading `x2`, with `Add another` (blocked by the same pool reason as Available) and a Remove that takes one copy; the engine serves `repeatable` per option (`AbilityBudget::repeatable`, not on Favored Class); the printed Chosen Abilities list prints `Minor Magic x2`; UI smoke 2 of 2 green on Aldric's Misc `+1 Natural Armor`; root 8767 / desktop 1547 / frontend 230 of 230) | `bcd3a34321`, (this commit) | `artifacts/epic_2/E2.10_cycle_receipt.md` |
+| E1.MC | 2026-12-04 | complete (G-E1 8 of 8 rows at `0b57427b47`, row "A file per build" corrected to 54 + Drizzt; the full gate with `slow` 51 of 51 stages, slow tier 370 of 370; the table 10794 rows = the printed number; Run A 24 of 25, C3 left; projections re-measured in `run-plan.md §0a`) | (this commit) | `artifacts/epic_1/E1.MC_cycle_receipt.md` |
 
 ## Epic reports
 
@@ -255,12 +256,7 @@ card by class) is a planning rule the retrospective itself calls "not a mechanis
 count per kind, `run-plan.md` prices per cargo class) and has no test. The receipt lists each with its command.
 
 **The full gate is not green.** At `8014cb24d7`: 48 of 50 stages pass; `frontend-test` and `slow` fail. Both are in
-`
-- C5 — found by E5.MC (`artifacts/epic_5/E5.MC_cycle_receipt.md`): the smoke runner's native folder pick let the
-  typed path reach the app 3 times in Epic 5 and twice made a campaign folder outside the run's data root; no check
-  fails the row.
-
-## Open blockers` and have cards (C4, E3.10).
+`## Open blockers` and have cards (C4, E3.10).
 
 **Timing table so far** (every row is one sample on a busy box unless it says otherwise; none taken with
 `test_timing.py`, so none has a JSON `busy` field):
@@ -343,6 +339,61 @@ window since 2026-12-03, all actors: `artifacts/epic_5/e5.mc/retro_summary.json`
   `python3 scripts/slow_tier.py check` in §6 step 7 for any `.rs` change, or a pre-push hook): the prefix and the
   run script are the lead's files. Named for the lead in the receipt.
 
+### Epic 1 — the test set and the comparison (written by E1.MC, 2026-12-04; closed)
+
+**What landed (8 of 8 cards; `awk -F'|' '$2 ~ /^ E1\./ && $5 ~ /complete/' kanban.md | awk 'END{print NR}'`).** PCGen
+exports every printed value and a PDF per character (E1.1); the comparison holds every difference in two committed
+lists and one count that only goes down, and fails on a difference the lists do not hold (E1.2); 54 drawn builds, one
+per base class, 7 of them multiclass (E1.3), made in PCGen with an export and a PDF each (E1.4); Drizzt as a 55th
+file (E1.5); the local samples check, read through `CODEX_SAMPLE_DIR` (E1.6); the difference table, one row per
+difference with a mechanism and a card (E1.7).
+
+**G-E1: 8 of 8 rows at `0b57427b47`** (`artifacts/epic_1/E1.MC_cycle_receipt.md`, GREEN, one command per row). Row
+"A file per build" was corrected, not met as first written: 55 `.pcg` files against 54 build rows, the 55th being
+Drizzt. The comparison prints `62 of 62 builds compared` and the committed number **10794**, equal to the table's
+row count (`awk -F'\t' 'NR>1{n++} END{print n}' artifacts/epic_1/difference-table.tsv`); it was 10818 when E1.7
+wrote it, and `f69afa4291` cleared 24. 0 `fixable` ledger rows. 0 sample files in the repo.
+
+**The full gate is green, `slow` included.** `bash scripts/verify.sh -j 6 --show-actuals` at `0b57427b47`: 51 of 51
+stages, 0 `test result: FAILED` lines (`artifacts/epic_1/e1.mc/verify_full.log`). Slow tier 370 of 370 (root 98,
+desktop 272): the desktop test that was red at E0.MC and E5.MC is green. The six floors read 3220 / 3238,
+6900 / 6918, 1838 / 1846, 175 / 176, 1532 / 1546, 230 / 230 (recorded / measured): 5 behind, none below (E7.1 writes
+them). **Not covered:** the 6 commits that landed after `0b57427b47` (E2.9, E2.10).
+
+**Run A: 24 of 25 cards** (the `Run` column of `kanban.md`; command in the receipt). C3 (lane main) is the one left.
+Wall time from r1's start to this report: 29.0 h against the plan's 16.1 h, 1.8 times. The re-measured projections
+of runs B, C and D are in `artifacts/epic_0/run-plan.md §0a`: B 16.8 h, C 58.7 h at least, D 4.2 h; none past 7 days.
+
+**Timing table so far — Epic 1's rows** (one sample each; none taken with `test_timing.py`, so none has a JSON
+`busy` field):
+
+| What | Seconds | Where it comes from | Box |
+|---|---|---|---|
+| Full gate, all 51 stages | 10535 | E1.MC: `artifacts/epic_1/e1.mc/long_run_results.txt`, 1796429591 − 1796419056; warm build folder, shared compile cache | busy (1 other cargo process at the start; another lane's `verify.sh` started during the run) |
+| Stage `slow` alone (root 98 + desktop 272 tests) | 4451 | E1.MC: `stat -c '%W %Y'` of the stage's log, 1796425810 − 1796421359; warm | busy |
+| Root comparison, 62 builds (4 tests) | 17.20 | E1.MC, `finished in`, warm | quiet (0 other cargo processes) |
+| Desktop comparison of the committed characters (the slow gate) | 1467 – 1702 | E1.5 and E1.7 receipts, four runs | busy |
+| One PCGen export, two launches | 88 | E1.5 receipt | busy |
+| 54 characters in PCGen, 6 JVMs | about 2400 (ESTIMATE: E1.4's "≈ 40 min") | E1.4 receipt | busy |
+
+**Retro counts for Epic 1's actors** (`stc45-e1.1` … `stc45-e1.7`; Python `json` over
+`docs/retro/events/stc45-e1.*.jsonl`, before E1.MC's own events): 20 events; incident 10, correction 7,
+verification 2, resolution 1. E1.MC adds correction 3, incident 1. Whole window since r1's start, all actors
+(`python3 scripts/retro.py summary --since 2026-12-03T14:00:00 --json`): 171 events; incident 69, correction 55,
+verification 36, rework 7, resolution 3, deferral 1.
+
+**Keys that fired more than once:** none inside Epic 1 (10 keys, one event each). In the whole window:
+`files-you-own-fence-exit` 16, `files-you-own-not-closed` 4, `fence-exit` 4, `fence-exit-new-file` 3,
+`ui-smoke-nativefile-typed-into-app` 3 (its control is card C5), and four keys at 2. The fence-exit family is the
+one E0.MC chose not to build a check for; at 16 on one key that choice is the lead's to restate or reverse
+(`workflow-instruction.md §10` item 1). Epic 1's own two process slips that a later card could meet again:
+the desktop gate's regeneration path stopping at the first build (E1.4; E1.5's test
+`pcg_import_parity_desktop_every_build_is_compared_before_the_gate_fails` is the control and is green), and a check
+command that rewrote the tracked run script (E1.7; no control, one event).
+
+**Lane sweep:** lane `tests` has no card left. Found 2, removed 2 (the lane's build folder, 18 G, and E1.MC's log
+folder). The tree and branch stay for E7.1.
+
 ## Discovered
 
 (Cards found during the run, each with the card that found it.)
@@ -354,6 +405,9 @@ window since 2026-12-03, all actors: `artifacts/epic_5/e5.mc/retro_summary.json`
   checks the slow list (2 unlisted slow tests). E3.10: 2 of 269 listed desktop slow tests are red.
 - E5.7 — found by E5.6 (`artifacts/epic_5/E5.6_cycle_receipt.md`): two more Markdown boxes (E5.4) print raw on the
   sheet: the Custom record description (`extras.rs`) and the GM's rest text (`rest.rs`).
+- C5 — found by E5.MC (`artifacts/epic_5/E5.MC_cycle_receipt.md`): the smoke runner's native folder pick let the
+  typed path reach the app 3 times in Epic 5 and twice made a campaign folder outside the run's data root; no check
+  fails the row.
 
 ## Open blockers
 

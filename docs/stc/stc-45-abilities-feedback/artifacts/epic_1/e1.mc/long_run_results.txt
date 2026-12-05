@@ -1,0 +1,7 @@
+status: PASS (51 of 51 stages; RESULT: PASS)
+sha: 0b57427b477984c496265addd8db6c493669984c
+start_epoch: 1796419056
+end_epoch: 1796429591
+seconds: 10535
+command: bash scripts/verify.sh -j 6 --show-actuals
+stage logs: /tmp/codex-verify-aTXRjP

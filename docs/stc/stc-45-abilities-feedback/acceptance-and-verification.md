@@ -65,7 +65,7 @@ Drizzt's starter seed is the one named exception (`decisions.md §10`).
 | Check | Command | Expected |
 |---|---|---|
 | One build per class | `python3 scripts/oracle_harness/check_builds.py` (*new*) | exit 0 |
-| A file per build | `ls tests/fixtures/pcg_characters/*/*.pcg \| awk 'END{print NR}'` | the row count of `builds.tsv` |
+| A file per build | `ls tests/fixtures/pcg_characters/*/*.pcg \| awk 'END{print NR}'` | the row count of `builds.tsv` plus one: Drizzt (E1.5) is a named conversion, not a drawn build, and has no row (55 = 54 + 1; corrected by E1.MC) |
 | An export and a PDF per file | `for d in tests/fixtures/pcg_characters/*/; do ls "$d"*.values.txt "$d"*.pdf >/dev/null \|\| echo "$d"; done` | prints nothing |
 | The comparison runs | `cargo test --locked -p codex-ingest --test pcg_import_parity`; `cd apps/desktop/src-tauri && cargo test --locked pcg_import_parity_desktop` | pass at the committed count |
 | It can fail | the injected-difference test of E1.2 | fails and names the value |

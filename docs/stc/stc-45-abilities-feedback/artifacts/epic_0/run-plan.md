@@ -15,6 +15,8 @@ python3 -I docs/stc/stc-45-abilities-feedback/artifacts/epic_0/e0.p/project_runs
 
 ## 0. Re-measure, 2026-12-04 (the 1.5 rule fired on E4.13) — written by the lead
 
+(Superseded by §0a, which also checks this section's figures against its command.)
+
 E1.7 returned (`artifacts/epic_1/E1.7_cycle_receipt.md`): 10818 listed differences, 77 mechanisms, 14 discovered
 cards E4.13a – E4.13n (`awk -F'|' '$2 ~ /^ E4\.13[a-z]/' kanban.md | awk 'END{print NR}'` → 14; the plan's figure was 0).
 `python3 -I docs/stc/stc-45-abilities-feedback/artifacts/epic_0/e0.p/project_runs.py`, 2026-12-04, board at 111 rows:
@@ -29,6 +31,66 @@ cards E4.13a – E4.13n (`awk -F'|' '$2 ~ /^ E4\.13[a-z]/' kanban.md | awk 'END{
 **Not covered:** the script prices each E4.13 card as one card. E4.13b alone holds 4268 rows and E4.13e 1305; a card
 of that size can need more than one cycle, so 38.5 h is a floor, not a measure. The question is filed in
 `progress.md` (operator questions); Run C is held until the reply (`decisions.md §12` D-24).
+
+## 0a. Run A report and the re-measure at its close, 2026-12-04 — written by E1.MC
+
+**Run A.** 24 of 25 cards `complete` (`awk -F'|' '$2 ~ /^ (C|E)[0-9]/ {gsub(/ /,"",$10); gsub(/ /,"",$5); n[$10]++; if($5=="complete")c[$10]++} END{for(r in n) print r,c[r]+0,"of",n[r]}' kanban.md`
+→ `A 24 of 25`, `B 27 of 46`, `C 1 of 34`, `D 0 of 5`; board 110 rows). The one left is C3 (lane main). Epic 0 and
+Epic 1 are closed by their merge checks; E1.MC's full gate, `slow` included, is 51 of 51 stages at `0b57427b47`.
+Wall time from r1's start to 2026-12-04T19:14 -05:00: 104568 s = **29.0 h**
+(`echo $(( $(date +%s) - $(git log -1 --format=%ct 093d0279ce) ))`), against §1's 16.1 h (12.8 h left + 3.3 h
+elapsed): **1.8 times the plan.** Where it went, from the per-card table of the command below (wall time, waits
+included): E0.MC 610.3 min (two attempts, and a wait on C4), E1.5 439.8 min, C2 411.4 min, E1.2 254.9 min; §1 priced
+each at its class median (130.9, 13.9, 13.9 and 85.9 min; E1.5 with 1.8 min of PCGen on top).
+
+**The re-measure.** `python3 -I docs/stc/stc-45-abilities-feedback/artifacts/epic_0/e0.p/project_runs.py`, run
+2026-12-04 on the tree of E1.MC's commit (base `56d6e8c1ce`, E1.MC's row `complete`); full output
+`artifacts/epic_1/e1.mc/projection.txt`:
+
+| Run | Cards left | Longest lane | Cargo slot-h / 3 | **Projection** | 7-day rule |
+|---|---|---|---|---|---|
+| A | 1 (C3) | 1.9 h | 0.6 h | **1.9 h** | ok |
+| B | 19 | 15.8 h | 16.8 h | **16.8 h** | ok |
+| C | 33 | 58.7 h (import) | 25.7 h | **58.7 h, a floor** | ok; passes 7 days at 57 more E4.13 card-cycles |
+| D | 5 | 4.2 h | 2.1 h | **4.2 h** | ok |
+
+Card cost behind it (the same output): `no` n=16 median 16.7 min; `1` n=30 median 116.9 min; `all` n=4 median
+127.6 min. The `1` median was 85.9 min in §2 (n=6): it is 1.36 times that, which is what moved Run C.
+
+**No projection is past 7 days. No run's launch is stopped.** Run C's hold (D-24) was lifted by the operator's reply
+of 2026-12-04, "1.  go one with all 14" (`progress.md`).
+
+**§0 above, checked** (the lead's note to E1.MC: check, do not repeat). At `23b0e276cf`, the commit that holds §0,
+the same command prints A 5 / 5.4 h, B 28 / 20.6 h, C 37 / 46.8 h, D 5 / 4.1 h and "passes 7 days at 81 discovered
+E4.13 cards" (run in a detached worktree at that commit). §0 says A 5.1 h, B 29 / 18.5 h, C 38.5 h and 108 cards.
+The board size (111) and run D reproduce; the other three projections and the break-even do not. The script reads
+`git log`, so a run made before the lead's commit saw fewer finished cards: the likely cause, not proved. §0's
+conclusion (no run past 7 days) holds at both sets of figures. Read the break-even as cards **more than** the 14 on
+the board: the script adds `--e413 <n>` cards to the board's rows.
+
+**Run C's figure is a floor, with its size.** The script prices each of the 14 E4.13 cards as one cycle of a
+`1` card. No E4.13 card has run, so there is no measured cost per row. The table's rows are not spread evenly: the
+largest mechanism alone is 4268 of 10794 rows (`awk -F'\t' 'NR>1{c[$5]++} END{for(m in c) print c[m]"\t"m}' artifacts/epic_1/difference-table.tsv | sort -rn | head -1`).
+If every E4.13 card takes k cycles (`--e413 <14 × (k − 1)>`, line `run C:`):
+
+| Cycles per E4.13 card | `--e413` | Run C |
+|---|---|---|
+| 1 (the default) | 0 | 58.7 h |
+| 2 | 14 | 86.0 h |
+| 3 | 28 | 113.3 h |
+| 4 | 42 | 140.5 h |
+| 5.07 on average (the break-even: 57 more cycles over 14 cards) | 57 | 169.8 h, past 7 days (`--e413 56` → 167.8 h) |
+
+**The first E4.13 card to finish is the first measurement.** If it takes more than 5 cycles' worth of a `1` card
+(5 × 116.9 min = 9.7 h), or the cards so far average that, Run C is on course to pass 7 days and the 7-day rule
+applies (`workflow-instruction.md §12.2`).
+
+**Not covered:** the book figure is still the 2 h estimate from another bundle (§2; E4.11 is the first
+measurement); operator waits inside Run C (E4.13n's 112 rule rows, E4.13l's two refused files) have no wall-time
+model; retries are priced only through the medians; E1.MC's own row will enter the `all` class at its wait on
+E0.MC since E1.7 (about 13 h of wall time, of which the card ran about 3.5 h), not at its run time, and moves the
+`all` median from 127.6 to 130.9 min once its receipt is committed (ESTIMATE: the middle of five values, the fifth
+above the other four; not re-run).
 
 ## 1. Projections (the four)
 
