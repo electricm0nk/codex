@@ -141,6 +141,12 @@ the pack system is critical."*
 2. The tests use the pack file Pack A builds.
 3. Strong documentation and rules for building a pack. New packs follow them. The rules will change as the work goes
    on; the requirements document is kept current.
+4. Making and printing a Pack A character from the loaded pack (answer A below).
+5. The pack rules as a JSON Schema plus plain-language docs in `docs/packs/`; the checker's errors say what is wrong,
+   where, and how to fix it, so a person or an AI can build, check and fix in a loop.
+6. A small made-up example pack in `docs/packs/`: invented names, no book content; it is also the public test pack.
+7. An "AI start here" page in `docs/packs/`: what to read in which order, and the steps from a book to a pack.
+   Operator on 5 to 7: *"yes, include 3 and 4"* (the lead's items 3 and 4 were the example pack and this page).
 
 Answers on this draft (operator, 2026-12-05):
 
