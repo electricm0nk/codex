@@ -3283,7 +3283,12 @@ fn push_thrown_line_damage_total_rows(sheet: &mut LoadSavedCharacterResponse) {
                 feat_row,
                 &bonuses,
             );
-            rows.extend(row.map(|row| ExplanationDto { id: row.id, value: row.value, detail: row.detail }));
+            // A weapon in the pack: its line is a carried weapon's row, as its attack rows are (STC-45 E3.18).
+            let detail = |detail: String| match weapon.in_hand {
+                true => detail,
+                false => format!("{}{}", detail.replacen("damage with the equipped ", "damage with the carried ", 1), codex::rules_core::pilot_compute_corpus::CARRIED_WEAPON_ROW_NOTE),
+            };
+            rows.extend(row.map(|row| ExplanationDto { id: row.id, value: row.value, detail: detail(row.detail) }));
         }
     }
     sheet.explanations.extend(rows);
@@ -15168,6 +15173,19 @@ mod tests {
         assert!(thrown.detail.starts_with("1d4+6: damage with the equipped Dagger (Thrown)"), "{}", thrown.detail);
         let range = |id: &str| loaded.explanations.iter().find(|row| row.id == id).map(|row| row.value);
         assert_eq!((range("combat.weapon_range_increment.dagger"), range("combat.weapon_range_increment.daggerthrown")), (Some(0), Some(10)));
+    }
+
+    /// A dagger in the pack: its thrown line's damage total is the carried weapon's own row, as its
+    /// attack rows are (`CARRIED_WEAPON_ROW_NOTE`), and says carried, not equipped.
+    #[test]
+    fn thrown_damage_total_of_a_carried_dagger_reads_as_carried() {
+        let (dir, root) = enhancement_rows_aldric("thrown-total-carried-dagger");
+        worn_vs_carried_hold(&root, "Dagger", ActiveState::SelectedInactive);
+        let loaded = load_saved_character_at_root(&root).unwrap();
+        std::fs::remove_dir_all(&dir).ok();
+        let thrown = loaded.explanations.iter().find(|row| row.id == "combat.weapon_damage_total.daggerthrown").expect("the carried dagger's thrown total");
+        assert!(thrown.detail.contains("damage with the carried Dagger (Thrown)"), "{}", thrown.detail);
+        assert!(thrown.detail.ends_with(codex::rules_core::pilot_compute_corpus::CARRIED_WEAPON_ROW_NOTE), "{}", thrown.detail);
     }
 
     /// SD-40 E2.14: Weapon Specialization (Longsword), saved the way the app saves a feat and its
