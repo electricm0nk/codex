@@ -1044,7 +1044,153 @@ fn granted_attack_rows(character: &CharacterInput, corpus: &SourcePackageContent
             row.granted = true;
             row
         })
+        .chain(class_feature_attacks(character, str_modifier).into_iter().map(class_feature_attack_row))
         .collect()
+}
+
+/// An attack a class feature gives with no corpus weapon record to roll it as: a kineticist's blast
+/// (its `KB ~ Nd6` natural attack), a dragon disciple's bite, a shifter's claws, a witch's hair. Its
+/// die, attack ability and damage terms are the records' own; [`granted_attack_rows`] makes its
+/// Weapons row and `pilot_compute_corpus::granted_attack_combat_rows` its attack row.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ClassFeatureAttack {
+    /// The row's name, its record key on the Weapons row (`Kinetic Blast`).
+    pub name: &'static str,
+    pub dice: DiceExpression,
+    /// How many of it the character makes (a shifter's two claws).
+    pub attacks: u8,
+    pub critical_multiplier: u8,
+    /// The ability the attack roll adds (`Strength`, `Dexterity`, `Intelligence`).
+    pub attack_ability: &'static str,
+    /// A secondary natural attack's `-5`; `0` otherwise.
+    pub attack_penalty: i16,
+    /// What the damage roll adds, each named (the Strength a natural attack adds is one of them).
+    pub damage: Vec<DamageRollFeatEffect>,
+}
+
+const KINETICIST_CLASS_ID: &str = "class:kineticist";
+const DARK_ELEMENTALIST: &str = "horror_adventures:class_feature:kineticist_archetype_dark_elementalist";
+const PSYCHOKINETICIST: &str = "horror_adventures:class_feature:kineticist_archetype_psychokineticist";
+const PREHENSILE_HAIR_PICK: &str = "ultimate_magic:class_feature:witch_hex_prehensile_hair";
+
+/// The [`ClassFeatureAttack`]s `character` holds, `str_modifier` the Strength its natural attacks add:
+///
+/// * **Kinetic Blast** (kineticist 1st, `KB Selector`): `KB_Tier` d6, `KB_Tier = max(1, (level+1)/2)`,
+///   plus `KB_Tier` (`DAMAGE|KB_Tier`) and Constitution (`DAMAGE|CON`), no Strength (`DAMAGE|-STR`),
+///   Dexterity to hit (`TOHIT|DEX-STR`). A Dark Elementalist adds Intelligence in place of
+///   Constitution (Dark Studies, `INT-CON`), a Psychokineticist Wisdom (Emotional Intensity, `WIS-CON`).
+///   The physical blast, as PCGen prints it; an energy blast is a use-time choice (`TEMPBONUS`).
+/// * **Dragon Bite** (dragon disciple 2nd): `1d6` (`1d4` Small), Strength and half again (`STR/2`).
+/// * **Shifter Claw** (shifter 1st): two claws, `1d<ShifterClawDamage>` by size and level, Strength;
+///   the half Strength more (`MAX(STR/2,0)|PREVAREQ:NaturalAttacks,1`) is a sole natural attack's, and
+///   the claws are two. `x3` from 17th.
+/// * **Hair** (the Prehensile Hair hex): a secondary natural attack, `1d3` (`1d2` Small), Intelligence
+///   to hit in place of Strength (`TOHIT|WitchHexStat-STR`), half Intelligence to damage and no
+///   Strength (`DAMAGE|-STR`, `HairDamageBonus = WitchHexStat/2`).
+pub fn class_feature_attacks(character: &CharacterInput, str_modifier: i16) -> Vec<ClassFeatureAttack> {
+    use crate::rules_core::pilot_compute::{ability_modifier, apply_human_ability_bonus};
+    use crate::rules_core::race_resolver::race_size_for_race_token;
+    use crate::rules_core::size::SizeCategory;
+    let scores = apply_human_ability_bonus(character, &mut Vec::new());
+    let small = race_size_for_race_token(&character.chosen.race_id) == Some(SizeCategory::Small);
+    let entry = |book: RuleSetId, source: &str, words: String, value: i16| DamageRollFeatEffect {
+        feat_key: words,
+        damage_bonus: value,
+        table_cell: TableCellRef { rule_set: book, table: "damage_ability_rules".to_owned(), row_key: source.to_owned(), column_key: String::new() },
+    };
+    let die = |count: u8, die_size: u8| DiceExpression { count, die_size };
+    let strength = || entry(RuleSetId::Crb, "Strength", format!("Strength {str_modifier:+}"), str_modifier);
+    let mut attacks = Vec::new();
+
+    let kineticist = class_level(character, KINETICIST_CLASS_ID);
+    if kineticist >= 1 {
+        let tier = kineticist.div_ceil(2).max(1);
+        let (source, book, ability, value) = if holds_archetype(character, DARK_ELEMENTALIST) {
+            ("Dark Studies", RuleSetId::Ha, "Intelligence", ability_modifier(scores.intelligence))
+        } else if holds_archetype(character, PSYCHOKINETICIST) {
+            ("Emotional Intensity", RuleSetId::Ha, "Wisdom", ability_modifier(scores.wisdom))
+        } else {
+            ("KB Selector", RuleSetId::Oa, "Constitution", ability_modifier(scores.constitution))
+        };
+        attacks.push(ClassFeatureAttack {
+            name: "Kinetic Blast",
+            dice: die(tier, 6),
+            attacks: 1,
+            critical_multiplier: 2,
+            attack_ability: "Dexterity",
+            attack_penalty: 0,
+            damage: vec![
+                entry(RuleSetId::Oa, "KB Selector", format!("Kinetic Blast: +1 per die ({:+})", tier), i16::from(tier)),
+                entry(book, source, format!("{source}: {ability} {value:+}"), value),
+            ],
+        });
+    }
+    if class_level(character, "class:dragon_disciple") >= 2 {
+        let half = (str_modifier / 2).max(0);
+        attacks.push(ClassFeatureAttack {
+            name: "Dragon Bite",
+            dice: if small { die(1, 4) } else { die(1, 6) },
+            attacks: 1,
+            critical_multiplier: 2,
+            attack_ability: "Strength",
+            attack_penalty: 0,
+            damage: vec![strength(), entry(RuleSetId::Crb, "Dragon Bite", format!("Dragon Bite: half Strength {half:+}"), half)],
+        });
+    }
+    let shifter = class_level(character, "class:shifter");
+    if shifter >= 1 {
+        // `ShifterClawDamage`: 4 Medium (3 Small), +2 at 7th (+1 Small), +2 at 11th and at 13th.
+        // shortcut: Small and Medium only (every playable race); a Large shifter reads the Medium die.
+        let step = |at: u8, by: u8| if shifter >= at { by } else { 0 };
+        let size = if small { 3 + step(7, 1) } else { 4 + step(7, 2) } + step(11, 2) + step(13, 2);
+        attacks.push(ClassFeatureAttack {
+            name: "Shifter Claw",
+            dice: die(1, size),
+            attacks: 2,
+            critical_multiplier: if shifter >= 17 { 3 } else { 2 },
+            attack_ability: "Strength",
+            attack_penalty: 0,
+            damage: vec![strength()],
+        });
+    }
+    if character.chosen.ability_selections.iter().any(|pick| pick.record_key == PREHENSILE_HAIR_PICK) {
+        let half = ability_modifier(scores.intelligence) / 2;
+        attacks.push(ClassFeatureAttack {
+            name: "Hair",
+            dice: if small { die(1, 2) } else { die(1, 3) },
+            attacks: 1,
+            critical_multiplier: 2,
+            attack_ability: "Intelligence",
+            attack_penalty: -5,
+            damage: vec![entry(RuleSetId::Um, "Prehensile Hair", format!("Prehensile Hair: half Intelligence {half:+}"), half)],
+        });
+    }
+    attacks
+}
+
+/// The Weapons row of a [`ClassFeatureAttack`]: its die, its damage terms, `x2` or its own critical,
+/// `20` to threaten, no Strength part (a natural attack names its Strength among its terms), no item's
+/// `+N`, granted.
+fn class_feature_attack_row(attack: ClassFeatureAttack) -> WeaponDamageBreakdown {
+    let key = attack.name.to_owned();
+    WeaponDamageBreakdown {
+        weapon_item_id: key.clone(),
+        base_dice: Some(DamageRollBaseDice { weapon_item_id: key.clone(), weapon_record_key: key.clone(), base_dice: attack.dice, table_cell: None }),
+        str_modifier: None,
+        weapon_enhancement: None,
+        critical_threat_range: Some(DamageRollCriticalThreatRange { weapon_item_id: key.clone(), weapon_record_key: key.clone(), critical_threat_range: (20, 20), table_cell: None }),
+        critical_multiplier: Some(DamageRollCriticalMultiplier { weapon_item_id: key.clone(), weapon_record_key: key, critical_multiplier: attack.critical_multiplier, table_cell: None }),
+        feat_effects: attack.damage,
+        in_hand: true,
+        unarmed: false,
+        granted: true,
+        nonlethal: false,
+        uses_ammunition: false,
+        ammunition_carried: 0,
+        ammunition_family: None,
+        copy: None,
+        damage_override: None,
+    }
 }
 
 /// SD-41 E1.5 (`decisions.md §22`): the Unarmed row every character has, the carried view's last.
@@ -1578,6 +1724,23 @@ pub const ATTACK_ABILITY_RULES: &[AttackAbilityRule] = &[
         holder: DamageAbilityHolder::Feat("Dervish Dance"),
         weapon: DamageAbilityWeapon::Named("Scimitar"),
         ability: AttackAbility::Dexterity,
+    },
+    // `TOHIT.MindBlade|((max(STR,DEX)-STR)+SHIELDACCHECK)|TYPE=NotRanged`: a mind blade's melee attack.
+    AttackAbilityRule {
+        source: "Mind Blade Finesse",
+        book: RuleSetId::Upsi,
+        holder: DamageAbilityHolder::ClassFeaturePick("ultimate_psionics:class_feature:blade_skill_mind_blade_finesse"),
+        weapon: DamageAbilityWeapon::Typed("MindBlade"),
+        ability: AttackAbility::Dexterity,
+    },
+    // `TOHIT.MELEE|(WIS-STR)*PsionicFocusActive`: no input records the focus, so the row prints the
+    // rule of a focused soulknife and says so.
+    AttackAbilityRule {
+        source: "Focused Offense (while psionically focused)",
+        book: RuleSetId::Upsi,
+        holder: DamageAbilityHolder::ClassFeaturePick("ultimate_psionics:class_feature:blade_skill_focused_offense"),
+        weapon: DamageAbilityWeapon::Typed("Melee"),
+        ability: AttackAbility::Wisdom,
     },
 ];
 
@@ -3362,6 +3525,43 @@ mod attack_ability_rule_tests {
         let row = attack(&input);
         assert_eq!(row.value + masterwork, 20, "{}", row.detail);
     }
+
+    /// The attack row of a weapon from Ultimate Psionics (a mind blade) or the Core Rulebook.
+    fn psionic_attack(input: &CharacterInput) -> ComputationExplanation {
+        let corpus = load_equipment_corpus(&[
+            BookCorpusRoot { book_id: "core_rulebook", dir: Path::new("data/corpus/core_rulebook") },
+            BookCorpusRoot { book_id: "ultimate_psionics", dir: Path::new("data/corpus/ultimate_psionics") },
+        ]);
+        let base = compute_pilot_base_chassis(input);
+        let mut rows = crate::rules_core::pilot_compute::per_weapon_combat_rows(&base, input);
+        rows.extend(crate::rules_core::pilot_compute_corpus::corpus_weapon_attack_rows(&base, input, &corpus));
+        let id = format!("combat.weapon_attack_bonus.{}", normalize_weapon_identity(&input.chosen.equipment_selections[0].item_id));
+        rows.into_iter().find(|row| row.id == id).unwrap_or_else(|| panic!("no {id}"))
+    }
+
+    /// Mind Blade Finesse: Dexterity (+6) in place of Strength on a mind blade's attack, not on a
+    /// longsword's. Focused Offense: Wisdom (+4) in place of Strength on a melee attack, a mind
+    /// blade's or a longsword's, printed as the rule of a psionically focused soulknife.
+    #[test]
+    fn mind_blade_finesse_and_focused_offense_change_a_soulknifes_melee_attack_ability() {
+        const FINESSE: &str = "ultimate_psionics:class_feature:blade_skill_mind_blade_finesse";
+        const FOCUSED: &str = "ultimate_psionics:class_feature:blade_skill_focused_offense";
+        let blade = "Mind Blade (One-Handed Slashing)";
+        let plain = psionic_attack(&character("class:soulknife:1", blade));
+        let finesse = psionic_attack(&with_pick(character("class:soulknife:1", blade), FINESSE));
+        assert_eq!(finesse.value - plain.value, 6, "{}", finesse.detail);
+        assert!(finesse.detail.contains("Mind Blade Finesse"), "{}", finesse.detail);
+        let sword = |pick: &str| psionic_attack(&with_pick(character("class:soulknife:1", "Longsword (Base)"), pick));
+        assert_eq!(sword(FINESSE).value, psionic_attack(&character("class:soulknife:1", "Longsword (Base)")).value, "a longsword is no mind blade");
+        let wise = |item: &str| {
+            let mut input = with_pick(character("class:soulknife:1", item), FOCUSED);
+            input.chosen.ability_scores.wisdom = 18;
+            psionic_attack(&input)
+        };
+        assert_eq!(wise(blade).value - plain.value, 4, "{}", wise(blade).detail);
+        assert!(wise(blade).detail.contains("Focused Offense (while psionically focused)"), "{}", wise(blade).detail);
+        assert_eq!(wise("Longsword (Base)").value - psionic_attack(&character("class:soulknife:1", "Longsword (Base)")).value, 4);
+    }
 }
 
 /// The attacks a class feature gives a character with no weapon copy behind them (the census's
@@ -3477,5 +3677,107 @@ mod granted_attack_tests {
         let attack = combat.iter().find(|row| row.id == "combat.weapon_attack_bonus.bomb").expect("the bomb's attack row");
         assert_eq!(attack.value, 9, "{}", attack.detail);
         assert!(granted_attack_selections(&character("class:fighter:5", &[])).is_empty());
+    }
+
+    fn row_named(input: &CharacterInput, str_modifier: i16, name: &str) -> Option<WeaponDamageBreakdown> {
+        let corpus = corpus();
+        resolve_weapon_damage_breakdown_with_copies(input, &corpus, &EquipmentEffects::default(), str_modifier, &[], &[], &[], &[])
+            .into_iter()
+            .find(|row| row.weapon_item_id == name)
+    }
+
+    fn dice_and_terms(row: &WeaponDamageBreakdown) -> ((u8, u8), Vec<(String, i16)>) {
+        let dice = row.base_dice.as_ref().map(|dice| (dice.base_dice.count, dice.base_dice.die_size)).expect("dice");
+        (dice, row.feat_effects.iter().map(|feat| (feat.feat_key.clone(), feat.damage_bonus)).collect())
+    }
+
+    fn with_archetype(mut input: CharacterInput, archetype: &str) -> CharacterInput {
+        input.chosen.selected_choices.push(SelectedChoice { choice_set_id: "choice:archetype".to_owned(), selection_id: archetype.to_owned() });
+        input
+    }
+
+    fn with_prehensile_hair(mut input: CharacterInput) -> CharacterInput {
+        input.chosen.ability_selections.push(crate::rules_core::character_input::AbilitySelection {
+            subtab: "class_features".to_owned(),
+            pool: "Witch Hex".to_owned(),
+            record_key: "ultimate_magic:class_feature:witch_hex_prehensile_hair".to_owned(),
+            level: 1,
+            target: None,
+        });
+        input
+    }
+
+    /// A kineticist 5's Kinetic Blast row: 3d6 (`KB_Tier` 3), +1 per die and Constitution (+2), no
+    /// Strength, granted; it prints `3d6+5`. A kineticist 1's is 1d6; a fighter has none.
+    #[test]
+    fn a_kineticist_has_a_kinetic_blast_row_of_its_dice_and_constitution() {
+        let row = row_named(&character("class:kineticist:5", &[]), 3, "Kinetic Blast").expect("a Kinetic Blast row");
+        assert!(row.granted && row.in_hand && row.str_modifier.is_none() && row.copy.is_none(), "{row:#?}");
+        let (dice, terms) = dice_and_terms(&row);
+        assert_eq!(dice, (3, 6));
+        assert_eq!(terms, [("Kinetic Blast: +1 per die (+3)".to_owned(), 3), ("KB Selector: Constitution +2".to_owned(), 2)]);
+        let total = weapon_damage_total_row("Kinetic Blast", row.base_dice.map(|dice| dice.base_dice), None, None, None, &terms).expect("dice");
+        assert!(total.detail.starts_with("3d6+5:"), "{}", total.detail);
+        assert!(row_named(&character("class:fighter:5", &[]), 3, "Kinetic Blast").is_none());
+        assert_eq!(dice_and_terms(&row_named(&character("class:kineticist:1", &[]), 0, "Kinetic Blast").expect("1st")).0, (1, 6));
+    }
+
+    /// Dark Studies puts Intelligence (+4) in place of Constitution; Emotional Intensity Wisdom (+0).
+    #[test]
+    fn the_dark_elementalist_and_psychokineticist_blasts_add_intelligence_and_wisdom() {
+        let ability = |archetype: &str| {
+            let row = row_named(&with_archetype(character("class:kineticist:5", &[]), archetype), 0, "Kinetic Blast").expect("a blast row");
+            dice_and_terms(&row).1.into_iter().skip(1).collect::<Vec<_>>()
+        };
+        assert_eq!(ability("horror_adventures:class_feature:kineticist_archetype_dark_elementalist"), [("Dark Studies: Intelligence +4".to_owned(), 4)]);
+        assert_eq!(ability("horror_adventures:class_feature:kineticist_archetype_psychokineticist"), [("Emotional Intensity: Wisdom +0".to_owned(), 0)]);
+    }
+
+    /// A dragon disciple 2's bite: 1d6, Strength (+4) and half again (+2); none at 1st.
+    #[test]
+    fn a_dragon_disciples_bite_adds_strength_and_half_again() {
+        let row = row_named(&character("class:dragon_disciple:2", &[]), 4, "Dragon Bite").expect("a Dragon Bite row");
+        assert!(row.granted && row.str_modifier.is_none());
+        assert_eq!(dice_and_terms(&row), ((1, 6), vec![("Strength +4".to_owned(), 4), ("Dragon Bite: half Strength +2".to_owned(), 2)]));
+        assert!(row_named(&character("class:dragon_disciple:1", &[]), 4, "Dragon Bite").is_none());
+    }
+
+    /// A shifter's two claws: 1d4 at 1st, 1d6 at 7th, 1d10 at 13th, Strength once each (two claws,
+    /// so no half Strength more); x3 from 17th.
+    #[test]
+    fn a_shifters_claws_roll_their_die_by_level_and_add_strength() {
+        let claw = |level: u8| row_named(&character(&format!("class:shifter:{level}"), &[]), 2, "Shifter Claw").expect("a Shifter Claw row");
+        assert_eq!(dice_and_terms(&claw(1)), ((1, 4), vec![("Strength +2".to_owned(), 2)]));
+        assert_eq!(dice_and_terms(&claw(7)).0, (1, 6));
+        assert_eq!(dice_and_terms(&claw(13)).0, (1, 10));
+        assert_eq!(claw(17).critical_multiplier.map(|crit| crit.critical_multiplier), Some(3));
+        let attacks = class_feature_attacks(&character("class:shifter:1", &[]), 2);
+        assert_eq!(attacks.iter().find(|attack| attack.name == "Shifter Claw").map(|attack| attack.attacks), Some(2));
+    }
+
+    /// A witch with the Prehensile Hair hex: a 1d3 Hair row, half Intelligence (+2), no Strength; a
+    /// witch without it has none.
+    #[test]
+    fn a_witch_with_prehensile_hair_has_a_hair_row_of_half_intelligence() {
+        assert!(row_named(&character("class:witch:1", &[]), 4, "Hair").is_none());
+        let row = row_named(&with_prehensile_hair(character("class:witch:1", &[])), 4, "Hair").expect("a Hair row");
+        assert_eq!(dice_and_terms(&row), ((1, 3), vec![("Prehensile Hair: half Intelligence +2".to_owned(), 2)]));
+    }
+
+    /// The attack rows: a kineticist 5's blast is base attack (+3) + Dexterity (+6) = 9; a witch 1's
+    /// hair is base attack (+0) + Intelligence (+4) - 5 (secondary) = -1.
+    #[test]
+    fn class_feature_attacks_have_attack_rows_of_their_own_ability() {
+        let corpus = corpus();
+        let attack = |input: &CharacterInput, id: &str| {
+            crate::rules_core::pilot_compute_corpus::granted_attack_combat_rows(&compute_pilot_base_chassis(input), input, &corpus)
+                .into_iter()
+                .find(|row| row.id == id)
+                .unwrap_or_else(|| panic!("{id} missing"))
+        };
+        let blast = attack(&character("class:kineticist:5", &[]), "combat.weapon_attack_bonus.kineticblast");
+        assert_eq!(blast.value, 9, "{}", blast.detail);
+        let hair = attack(&with_prehensile_hair(character("class:witch:1", &[])), "combat.weapon_attack_bonus.hair");
+        assert_eq!(hair.value, -1, "{}", hair.detail);
     }
 }

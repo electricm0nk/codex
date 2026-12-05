@@ -989,8 +989,10 @@ pub fn carried_weapon_combat_rows(
 }
 
 /// The attack rows of the attacks a class feature gives (`damage_total::granted_attack_selections`:
-/// an alchemist's Bomb), through the producers a weapon in hand reads, the granted attacks alone.
-/// Additive, as [`carried_weapon_combat_rows`] is.
+/// an alchemist's Bomb), through the producers a weapon in hand reads, the granted attacks alone;
+/// then one per `damage_total::class_feature_attacks` attack (a kinetic blast, a natural attack),
+/// which no corpus record holds: base attack + the ability it names + a secondary attack's `-5` +
+/// size. Additive, as [`carried_weapon_combat_rows`] is.
 pub fn granted_attack_combat_rows(
     base: &PilotBaseChassisComputation,
     input: &CharacterInput,
@@ -998,11 +1000,31 @@ pub fn granted_attack_combat_rows(
 ) -> Vec<ComputationExplanation> {
     let mut granted = input.clone();
     granted.chosen.equipment_selections = crate::rules_core::damage_total::granted_attack_selections(input);
-    if granted.chosen.equipment_selections.is_empty() {
-        return Vec::new();
+    let mut rows = Vec::new();
+    if !granted.chosen.equipment_selections.is_empty() {
+        rows.extend(per_weapon_combat_rows(base, &granted));
+        rows.extend(corpus_weapon_attack_rows(base, &granted, corpus));
     }
-    let mut rows = per_weapon_combat_rows(base, &granted);
-    rows.extend(corpus_weapon_attack_rows(base, &granted, corpus));
+    let size = race_size_for_race_token(&input.chosen.race_id).map_or(0, |size| size.armor_class_size_modifier());
+    let mods = &base.ability_modifiers;
+    for attack in crate::rules_core::damage_total::class_feature_attacks(input, mods.strength) {
+        let ability = match attack.attack_ability {
+            "Dexterity" => mods.dexterity,
+            "Intelligence" => mods.intelligence,
+            _ => mods.strength,
+        };
+        let value = base.base_attack_bonus + ability + attack.attack_penalty + size;
+        let count = if attack.attacks > 1 { format!(" ({} attacks)", attack.attacks) } else { String::new() };
+        let secondary = if attack.attack_penalty == 0 { String::new() } else { format!(" + secondary natural attack ({:+})", attack.attack_penalty) };
+        rows.push(ComputationExplanation {
+            id: format!("combat.weapon_attack_bonus.{}", normalize_weapon_identity(attack.name)),
+            value,
+            detail: format!(
+                "Attack bonus with {}{count}: base attack bonus ({:+}) + {} ({ability:+}){secondary} + size modifier ({size:+}) = {value}.",
+                attack.name, base.base_attack_bonus, attack.attack_ability
+            ),
+        });
+    }
     rows
 }
 

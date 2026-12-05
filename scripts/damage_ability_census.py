@@ -140,6 +140,11 @@ NO_INPUT_MONSTER = ("no input holds it: a monster's trait (race_trait_generic, a
                     "or alternates, no picker offers the Race Builder, and the PCGen import keeps an unknown ability as a "
                     f"custom feature - {len(NO_INPUT_MONSTER_RULES)} of the census's 24 no-weapon-row rows")
 NOT_A_ROLL = "not a weapon roll: the ability changes a check, a DC, a skill or one roll a day"
+APPLIED_CLASS_ATTACK = ("applied: damage_total::class_feature_attacks (a Weapons row of its own, no corpus weapon "
+                        "record behind it, with its attack row and damage total)")
+# A held melee weapon flown at a foe with Wisdom to hit: a thrown line the Weapons tab holds no row for yet.
+NO_WEAPON_ROW_THROWN = (NO_WEAPON_ROW + " - a held melee weapon's thrown line (Wisdom to hit), which no weapon row "
+                        "prints yet; 1 of the census's 24 no-weapon-row rows")
 
 # Where each census rule stands. A rule the census finds that is not here fails `--check`.
 DISPOSITION = {
@@ -177,10 +182,13 @@ DISPOSITION = {
     # Its Intelligence is on the bull rush its blast makes, a combat maneuver check.
     "Blackstar Bomb*": NOT_A_ROLL,
     **{name: NO_INPUT_MONSTER for name in NO_INPUT_MONSTER_RULES},
-    **{name: NO_WEAPON_ROW for name in [
-        "KB Selector", "Dark Studies", "Emotional Intensity", "Prehensile Hair", "Mind Blade Finesse", "Focused Offense",
-        "Dragon Bite", "Shifter Claw", "Hand of the Acolyte",
+    **{name: APPLIED_CLASS_ATTACK for name in [
+        "KB Selector", "Dark Studies", "Emotional Intensity", "Dragon Bite", "Prehensile Hair",
     ]},
+    "Shifter Claw": APPLIED_CLASS_ATTACK + " (two claws, so a sole natural attack's half Strength more never reaches them)",
+    "Mind Blade Finesse": APPLIED_ATTACK + " (a carried mind blade, the pick held)",
+    "Focused Offense": APPLIED_ATTACK + " (any melee weapon, printed as the rule while psionically focused)",
+    "Hand of the Acolyte": NO_WEAPON_ROW_THROWN,
     **{name: NOT_A_ROLL for name in [
         "Arcane Blast (Mythic)", "Awe-Inspiring Smash", "Bowling Infusion", "Clear the Rail", "Default",
         "Disciplined Body", "Elemental Might", "Fey Speech", "Infusion", "Major Aspect of the Mouse",

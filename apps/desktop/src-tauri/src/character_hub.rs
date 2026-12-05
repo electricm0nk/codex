@@ -23119,6 +23119,27 @@ mod tests {
         assert!(serde_json::to_value(&fighter.weapon_damage[0]).unwrap().get("granted").is_none(), "left out when false");
     }
 
+    /// A kineticist 5 has a Kinetic Blast row (no corpus weapon record behind it), granted, before the
+    /// Unarmed row, with its damage total (`3d6`, +1 per die, Constitution) and its attack row
+    /// (base attack + Dexterity).
+    #[test]
+    fn a_kineticist_has_a_kinetic_blast_row_with_its_attack_and_damage_total() {
+        let root = tempdir("weapons-kinetic-blast");
+        let mut envelope = level_up_test_envelope("race:human", 5);
+        envelope.character_input.chosen.class_levels[0].class_id = "class:kineticist".to_owned();
+        SavedCharacterStore::save(&envelope, &root).expect("seed save");
+        let loaded = load_saved_character_at_root(&root).expect("load");
+        std::fs::remove_dir_all(&root).ok();
+        let blast = loaded.weapon_damage.iter().find(|w| w.weapon_record_key.as_deref() == Some("Kinetic Blast")).expect("a Kinetic Blast row");
+        assert!(blast.granted && blast.in_hand && !blast.unarmed, "{blast:?}");
+        assert!(loaded.weapon_damage.last().is_some_and(|w| w.unarmed), "Unarmed stays last");
+        let row = |id: &str| loaded.explanations.iter().find(|row| row.id == id).unwrap_or_else(|| panic!("{id} missing"));
+        let total = row("combat.weapon_damage_total.kineticblast");
+        assert!(total.detail.starts_with("3d6+"), "{}", total.detail);
+        assert!(total.detail.contains("KB Selector: Constitution"), "{}", total.detail);
+        assert!(row("combat.weapon_attack_bonus.kineticblast").detail.contains("Dexterity"), "{}", row("combat.weapon_attack_bonus.kineticblast").detail);
+    }
+
     /// A weapon left Not Carried has no Weapons row (`decisions.md §9`).
     #[test]
     fn weapons_not_carried_has_no_row() {

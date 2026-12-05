@@ -124,6 +124,14 @@ class DamageAbilityCensusTest(unittest.TestCase):
                 self.assertNotIn("/race_trait/", rel, name)
                 self.assertNotIn(json.dumps(record["key"]), race_text, f"{name}: a playable race lists {record['key']}")
 
+    def test_class_feature_attacks_and_blade_skills_name_the_engine_rule_that_applies_them(self):
+        for name in ["KB Selector", "Dark Studies", "Emotional Intensity", "Dragon Bite", "Shifter Claw", "Prehensile Hair"]:
+            self.assertTrue(DAC.DISPOSITION[name].startswith(DAC.APPLIED_CLASS_ATTACK), name)
+        for name in ["Mind Blade Finesse", "Focused Offense"]:
+            self.assertTrue(DAC.DISPOSITION[name].startswith(DAC.APPLIED_ATTACK), name)
+        left = [name for name, rule in DAC.DISPOSITION.items() if "no weapon row" in rule]
+        self.assertEqual(left, ["Hand of the Acolyte"])
+
     def test_check_fails_on_a_rule_with_no_disposition(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = _tree(tmp)
