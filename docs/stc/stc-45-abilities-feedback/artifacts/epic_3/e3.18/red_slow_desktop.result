@@ -1,0 +1,18 @@
+command: scripts/run_tests.sh -- python3 scripts/slow_tier.py run desktop (pre-change, 51296d46d5)
+run_tests.sh: running on guest test-01 at 51296d46d539128fa000a9419f581651041ac893 plus the uncommitted tree
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/codex_desktop-6203695e8f564525)
+assertion `left == right` failed: Dagger in the pack moved a number
+test result: FAILED. 227 passed; 1 failed; 0 ignored; 0 measured; 1336 filtered out; finished in 2086.95s
+     Running tests/build_script_git_head.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/build_script_git_head-fc81ae7c11fd8827)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+     Running tests/every_character_root_writer_mirrors.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/every_character_root_writer_mirrors-5accd3138d9a04e7)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+     Running tests/market_counts.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/market_counts-0973cc3d68844522)
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 119 filtered out; finished in 50.96s
+     Running tests/market_price_census.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/market_price_census-a190474585fb1046)
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 121 filtered out; finished in 49.71s
+     Running tests/old_save_loads_unchanged.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/old_save_loads_unchanged-81fa274c39849f3f)
+     Running tests/packaged_resources.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/packaged_resources-b909b75b9c599f0b)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 46.07s
+slow tier desktop: 276 of 277 listed tests passed; cargo exit 101
+  FAILED unittests src/main.rs [codex_desktop] character_hub::tests::worn_vs_carried_a_carried_item_moves_no_number_on_the_sheet
