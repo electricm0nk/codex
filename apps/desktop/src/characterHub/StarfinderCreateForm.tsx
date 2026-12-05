@@ -89,7 +89,6 @@ export function SlotPicker(props: {
             key={position}
             type="text"
             aria-label={`${slot.label} ${position + 1}`}
-            placeholder={emptyLabel}
             style={{ ...INPUT_STYLE, marginBottom: '0.35rem' }}
             value={props.chosen[position] ?? ''}
             onChange={(event) => props.onChange(position, event.target.value)}
