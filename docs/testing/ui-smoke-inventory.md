@@ -2,7 +2,7 @@
 
 **Generated from `apps/desktop/scripts/ui-smoke/spec.json` by `render-inventory.mjs` — do not hand-edit this file. Edit `spec.json` and re-run `npm run ui-smoke:doc`.**
 
-249 rows across 18 screens (3 manual — see each row's own reason). Run with `npm run ui-smoke` (requires `RUN_DESKTOP_AGENT` set to a value other than `default`; see `apps/desktop/.claude/skills/run-desktop/SKILL.md`).
+250 rows across 18 screens (3 manual — see each row's own reason). Run with `npm run ui-smoke` (requires `RUN_DESKTOP_AGENT` set to a value other than `default`; see `apps/desktop/.claude/skills/run-desktop/SKILL.md`).
 
 **Denominator discipline**: `results.json` always carries one entry per selected row, written as `not-run` before any row executes and replaced in place as each finishes, so a killed/interrupted run's row count still matches its own denominator instead of a shorter file being mistaken for a complete run. **`--resume`** (with `--out <dir>` pointed at a directory already holding a `results.json`): skips re-running any row whose entry there is already `green` or `manual`, and re-runs every other row (`not-run`, `red`, `blocked`, or missing entirely). **Auto-recover**: two consecutive command-channel stalls trigger one app relaunch + retry of the current row (capped at 3 relaunches per run); a retry that then passes is logged with reason `auto-relaunch`. See `spec.json`'s own top-level `$comment` for the full contract.
 
