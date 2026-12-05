@@ -247,8 +247,11 @@ already does for Pathfinder. Whether that means one engine with parts, or two en
 - **Must the formula-sheet engine land in this package?** If yes, it is the largest item. If no, this package is the
   folder split, the manifest, the loader and add-on packs on the level-table engine.
 - **Engine names.** By function; the list is to be set.
-- **The pack format.** Who owns it: this repo (the app sets the contract) or each pack repo. Its version rule: what
-  the app does with a pack made for an older or newer format. The two packs differ in field names today; the app
+- **The pack format.** Owner: this repo (`docs/packs/`, answer C).
+  **Version rule, ruled 2026-12-05 (operator: *"1"*):** the rules version is `major.minor`. A minor change only adds;
+  a major change may break packs. The app loads a pack whose major matches its own. A pack with a newer version than
+  the app gets "update the app"; a pack with an older major gets "the pack maker must update it". The checker tells a
+  pack maker what changed at a major step. The two packs differ in field names today; the app
   needs one contract.
 - **Are the games that ship with the app (Pathfinder 1e, Starfinder 1e) also packs?** The working model says yes,
   as bundled base packs on the level-table engine. Not ruled.
