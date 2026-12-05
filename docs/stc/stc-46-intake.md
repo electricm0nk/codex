@@ -241,11 +241,11 @@ shapes only, no book values):
 Several rows (conditional effects, highest-of stacking, gear containers) look like things the level-table engine
 already does for Pathfinder. Whether that means one engine with parts, or two engines, is open.
 
-## To settle when the package is scoped (not answered here)
+## Questions: settled and open (2026-12-05)
 
-- **One engine or two.** See the last paragraph of the working model. The answer sets the size of the evaluator work.
-- **Must the formula-sheet engine land in this package?** If yes, it is the largest item. If no, this package is the
-  folder split, the manifest, the loader and add-on packs on the level-table engine.
+- **One engine or two.** For this package: the formula-sheet engine is built beside the level-table engine
+  (Direction). Whether they merge later is for a later package.
+- **Must the formula-sheet engine land in this package?** Yes, sized by Pack A (Direction).
 - **Engine names.** By function; the list is to be set.
 - **The pack format.** Owner: this repo (`docs/packs/`, answer C).
   **Version rule, ruled 2026-12-05 (operator: *"1"*):** the rules version is `major.minor`. A minor change only adds;
@@ -253,15 +253,16 @@ already does for Pathfinder. Whether that means one engine with parts, or two en
   the app gets "update the app"; a pack with an older major gets "the pack maker must update it". The checker tells a
   pack maker what changed at a major step. The two packs differ in field names today; the app
   needs one contract.
-- **Are the games that ship with the app (Pathfinder 1e, Starfinder 1e) also packs?** The working model says yes,
-  as bundled base packs on the level-table engine. Not ruled.
-- **Level-table engine reads its game mode from data.** For item 6 to be cheap, a new game mode must be a data
-  folder plus a converter pass, with no new engine code. How far the engine is from that is not measured.
-- **Which closed-licence content parts out first** (ruling 3), and what the app does while a part is moved.
+- **Are the games that ship with the app (Pathfinder 1e, Starfinder 1e) also packs?** Later. They stay on today's
+  load path in this package (Direction); the working model says they become bundled open packs after.
+- **Level-table engine reads its game mode from data.** Later, with item 6. For item 6 to be cheap, a new game mode
+  must be a data folder plus a converter pass, with no new engine code. How far the engine is from that is not
+  measured.
+- **Which closed-licence content parts out first** (ruling 3). Later; not in this package.
 - **Where the line is.** Which crate or folder is "engine", and the check that fails the build when engine code
   names a game system (a control, not a warning: AGENTS.md rule 8). The same check can hold ruling 1 for new code.
-- **Order against STC-47.** STC-47 brings in the other Pathfinder books and edits Pathfinder data files. The folder
-  move (item 2) and that work touch the same files. One must go first.
+- **Order against STC-47.** Building beside (Direction) leaves Pathfinder files alone, so the two need not wait on
+  each other. The folder move (item 2) is the part that collides, and it is later. To confirm when scoped.
 - **Licence: ruled 2026-12-05 (operator: *"1"*).** The checker refuses a pack with no maker name or no licence. The
   app shows the maker and the licence on the pack's info screen and in a small line at the foot of the printed sheet.
   No "I accept" step. The packs have no such field today (draft-0).
