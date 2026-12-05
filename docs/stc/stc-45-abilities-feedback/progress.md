@@ -630,6 +630,8 @@ Open now: (none)
 - **E3.4:** ruling (a), lead default D-23 (`decisions.md §12`): the row is `complete` on its 29 settled rules; E3.11, E3.12 (now gate `hub`; mythic rows in scope) and E3.13 own the other 39 and E3.MC waits for them.
 - **E0.MC:** C4 (gate) and E3.10 (hub) are dispatched in run r5; E0.MC follows C4 in the main lane. The merge checks' RED was the card's own dependency gate and could not fail when the card was ready (E0.MC receipt); it is now `grep -q '^- \*\*Status:\*\* complete' <the receipt>` for every merge check.
 
+**OPERATOR REPLY, 2026-12-05 (the three host-only caster classes, E2.12's question):** "3.  Move to stc-47.  We do want characters to play monster classes but it isn't a priority" They are P-8 and `../stc-47-intake.md` item 8. Epic 2 stays closed; no card is added here.
+
 **Cleared by the lead, 2026-12-05 (D-29):** E3.13 is `complete` on 8 of 9 rows, the ninth is E3.14's; E8.4 holds `sheet` now.
 
 **Cleared by the lead, 2026-12-05 (D-28):** E2.12 is `complete`; E2.13 is Psychic Detective by the archetype path and runs now. Still open for the operator: the three host-only caster classes (the question E2.12 filed). The lead's pick: option 1, they leave the hub roster and the engine rule keeps them.

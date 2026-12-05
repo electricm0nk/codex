@@ -68,3 +68,10 @@ operator's earlier wording; the work is STC-47's.
    here as written (`stc-45-abilities-feedback/epic-breakdown.md`, E6.6 – E6.9): a census of every choice a role,
    role ability, cyberware, the deck and housing give; role sub-choices loaded, printed and asked for; cyberware can
    be removed; the deck and housing are saved. Known gaps at STC-45 authoring are listed in card E6.6. Not measured. **Moved again, 2026-12-04:** the operator: *"the cyberpunk work is moving to a new repo.  There is already an agent running on isolating that logic.  you can send over those cards for it to work on"*. The lead sent the four cards to that session (`session_01REZ5D3bqZ2jnMpzBvtHJof`) the same day; delivery is not confirmed read. The lead reads "a new repo" as `electricm0nk/codex-cyberpunk-red` (not stated by the operator). The work is not STC-47's.
+
+8. **Characters can play monster classes.** Operator ruling of 2026-12-05 in STC-45: *"3.  Move to stc-47.  We do want characters to play monster classes but it isn't a priority"* The app gives class
+   levels from a monster race or a creature kit, the way PCGen does. First three classes, left by STC-45 card E2.13:
+   Guardian Naga and Spirit Naga (`TYPE:Monster`, need their naga race) and Sorcerer/Cleric (Arcane) (a hidden class
+   that creature kits give). The engine already holds their spells-known rule (STC-45 E2.12, 10 of 10 classes); the
+   hub test names the three as waiting. Not measured: how many monster and kit classes the pinned data holds. Source:
+   `stc-45-abilities-feedback/artifacts/epic_2/E2.12_cycle_receipt.md` (attempt 3) and `E2.13_cycle_receipt.md`.
