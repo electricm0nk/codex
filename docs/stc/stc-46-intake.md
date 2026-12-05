@@ -142,8 +142,23 @@ the pack system is critical."*
 3. Strong documentation and rules for building a pack. New packs follow them. The rules will change as the work goes
    on; the requirements document is kept current.
 
-Open on this draft: whether done includes making and printing a Pack A character; how tests use Pack A's file when
-this repo is public and holds no book content; where the pack rules live and what checks them.
+Answers on this draft (operator, 2026-12-05):
+
+- **A. Done includes making and printing a Pack A character** from the loaded pack. Operator: *"yes."*
+- **B. Tests pull Pack A's release from its private GitHub repo** at run time; no book content is committed here.
+  Operator: *"yes, with a key or we could start with a login passthru of some kind."* For people: GitHub sign-in or
+  a pasted key. For CI: a key held as a CI secret (CI cannot sign in).
+- **C. The pack rules live in `docs/packs/`, with their own section in the repo README.** Operator: *"document lives
+  under docs/packs and needs it's own special section in the readme."* Open: one checker program, run by the app on
+  every import and by each pack repo before release (the lead's proposal; AGENTS.md rule 8).
+
+**Keys for private repos are in this package.** The GitHub import accepts a key or a sign-in for a private repo
+(Pack A is private). The key is kept in the system's key store, never in a plain file, a saved character or a log.
+If a key stops working, the app says so and keeps the last pack it pulled.
+
+**Later, not this package: a pack listing.** Operator: *"we could provide a system for game developers to advertise
+their packs.  i would think they could do this as simply as just letting adding/selling distinct keys to a github
+library."* The app stays free (ruling 5); any sale is between the pack maker and the buyer.
 
 ## The working model (talk of 2026-12-05, not yet ruled)
 
