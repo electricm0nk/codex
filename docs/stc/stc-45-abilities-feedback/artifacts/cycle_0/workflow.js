@@ -243,6 +243,14 @@ const SECTIONS = {
   "sha": "114e6bf64cc7",
   "text": "### E3.16 — a bow's Strength penalty and a composite bow's -2 attack (opus; cargo 1; hub) — found by E3.12\nE3.12 applies a composite bow's Strength to its damage (`MIN(%CHOICE,STR)`, the copy's `EQMOD BOWSTR|n`). Two terms of\nthe same rules are not applied: the rating's attack half (`BONUS:WEAPON|TOHIT|-2|PREVARGT:%CHOICE,STR`: -2 to hit\nwhen the wielder's Strength modifier is under the rating, CRB p.147), and the Strength penalty a plain (non-composite)\nbow or sling applies to damage (CRB Chapter 8, Strength Bonus). The attack rows are built without the copy's facts\n(`pilot_compute_corpus::carried_weapon_combat_rows`, the hub's in-hand rows), so the rating must reach them through\n`character_hub.rs` as it reaches `damage_total` (`copy_facts`, `damage_total::composite_bow_rating`).\n**Acceptance:** a composite longbow (+4) held by a character of Strength +2 reads -2 on its attack row, named; a\nlongbow held by a character of Strength -1 reads -1 on its damage total; the census's `Composite Bow Strength Rating`\nrow names the attack half's rule."
  },
+ "E3.17": {
+  "sha": "77c2f0ae1974",
+  "text": "### E3.17 — a firearm's misfire the pinned data states as `FUMBLERANGE` (opus; cargo 1; the `data` token) — found by E3.MC\nE3.6 reads a firearm's misfire from its `SPROP` (\"Misfire …\") and names 5 `Firearm` records as \"no Misfire in the PCGen\nrecord\". 4 of the 5 state it as `FUMBLERANGE` (Inner Sea World Guide pistol `1`, pepperbox `1-2`, musket `1-2`, cannon\n`1`; `iswg_equip_arms_armor.lst:25`–`28` of the pinned data), the token the oracle's sheet prints as\n`FIREARM.n.MISFIRE` (`scripts/oracle_harness/sheet-totals.txt.ftl:108`). The converter files `FUMBLERANGE` as metadata\n(`convert.rs:2051`), so the tab and the printed sheet read `Misfire —` for the committed Swashbuckler/Gunslinger\nbuild's Pistol (`artifacts/epic_3/E3.MC_cycle_receipt.md`). Read `FUMBLERANGE` on a `Firearm` record as its misfire\nwhere no `SPROP` states one (`convert.rs` `firearm_misfire`, `scripts/firearm_lines_from_oracle.py`); apply to the\nrecords in place by the script from a map file, with the licence step. Count every `Firearm` line of the pinned data\nthat holds `FUMBLERANGE` (9 files hold the token; E3.MC read 1), with the command.\n**Acceptance:** `python3 scripts/firearm_lines_from_oracle.py check <map>` names no record whose pinned line states\n`FUMBLERANGE`; the converter's `--check` passes; the print test of the Swashbuckler/Gunslinger build reads\n`Misfire 1 · Capacity 1` under the Pistol."
+ },
+ "E3.18": {
+  "sha": "30444db6f099",
+  "text": "### E3.18 — the slow carried-item test follows a carried weapon's thrown line (opus; cargo 1; hub) — found by E3.MC\n`character_hub::tests::worn_vs_carried_a_carried_item_moves_no_number_on_the_sheet` (slow tier, desktop) is red since\nE3.14: `Dagger in the pack moved a number`. The one row that differs is `combat.weapon_damage_total.daggerthrown`\n(`artifacts/epic_3/e3.mc/slow_carried_dagger_diff.txt`). The helper `worn_vs_carried_sheet_less_the_pack` sets aside a\ncarried weapon's damage total by the id built from its own key; the thrown line's total has another id. Decide which is\nwrong and fix that one: the helper (the thrown total is the carried weapon's own row, like its melee total), or the hub\n(the thrown line of a weapon in the pack is filed as an in-hand row). The row's text says \"the equipped Dagger\n(Thrown)\" for a dagger in the pack; make it say what is true.\n**Acceptance:** `python3 scripts/slow_tier.py run desktop` → every listed test passes; a test holds a dagger in the\npack and reads its thrown row as a carried weapon's."
+ },
  "E3.7": {
   "sha": "04fdaae40d43",
   "text": "### E3.7 — the Weapons tab shows them (opus; no cargo; sheet)\n`WeaponRow` (`weaponsTabModel.ts:40-75`) gains the total to-hit, each iterative attack, the range increment and\nthe band table, the firearm lines. Every number is an engine explanation row, never re-derived in TypeScript.\n**Acceptance:** `weaponsTabModel.test.ts`; a UI smoke row reads the three attacks and band 2 of the rifle."
@@ -462,6 +470,14 @@ const SECTIONS = {
  "E8.11": {
   "sha": "8e89befb0cad",
   "text": "### E8.11 — an archetype's granted casting class prints its spell rows (opus; cargo 1) — found by E2.13\nE2.13 holds an Investigator with the Psychic Detective archetype to the Psychic Detective known count\n(`class_casting_tables::granted_casting_levels`). Two things it left (`artifacts/epic_2/E2.13_cycle_receipt.md`):\n`explain_tabled_caster_spell_rows` reads only the character's own class levels, so the sheet prints no per-day or\nspells-known row for the granted class; and the template's `BONUS:SPELLCAST` -10 on the Investigator's own extracts is\nnot applied (nothing reads `SpellCell`), so the extracts are still served. Count the rules in the package that give\nlevels in a caster class this way, with the command, and cover each.\n**Acceptance:** a test reads the Psychic Detective per-day and spells-known rows of an Investigator with the archetype\nat levels 1 and 4, as engine explanation rows; the same character has no extract-per-day row, or a `ruled` note with\nthe oracle line says why it keeps them; the Spells tab model and the printed spell page show the rows."
+ },
+ "E8.12": {
+  "sha": "3baa7252ddba",
+  "text": "### E8.12 — the rule package and the corpus sweep follow the item spell lines (opus; cargo 1; the `data` token) — found by E3.MC\nE8.5 (`f265c60e74`) wrote `SPELLS:` lines into 49 records under `data/corpus/` and changed\n`crates/codex-ingest/src/pcgen_import/ir_converter.rs`. Two gate stages that are not in the quick set went red with it\nand are red at `370bfc2e31` (`artifacts/epic_3/E3.MC_cycle_receipt.md`, `artifacts/epic_3/e3.mc/gate_named_tests.log`):\n`corpus-sweep` — 17 findings in 17 records, each `token not byte-present in corpus token closure: SPELLS:…` (a line\nthat carries a redacted name or a `PREDEITY` part is not the pinned line byte for byte); `sheet-rules-check` — 33\nproblems (32 `stale on disk`, 1 `unexpected file on disk`): `data/sheet_rules/` was not brought in step with the\nconverter. The slow test `package_on_disk_is_fresh_and_clean` (`crates/codex-ingest/tests/sheet_rule_convert_gate.rs`)\nfails on the same 33. Bring the rule package in step in place, by script from a map file, with the licence step; make\nthe 17 lines pass the sweep (the redaction exemption of `decisions.md §24`, or the line as the pinned data states it).\n**Acceptance:** `bash scripts/verify.sh --local --only corpus-sweep --only sheet-rules-check --only slow` (through the\ndoor) → the first two pass and `package_on_disk_is_fresh_and_clean` passes; the 5th audit's two tails."
+ },
+ "E8.13": {
+  "sha": "20724d73112c",
+  "text": "### E8.13 — the Spells tab's first sentence does not deny the per-day numbers under it (opus; no cargo; sheet) — found by E8.MC\nThe Spells tab opens with \"Save DCs and slot totals are not computed for this build yet.\" whenever the snapshot\nholds no `spellbook` (`CharacterSheet.tsx:1155`; the sentence is older than this package). Since E8.3 and E8.4 the\nlevel headings under it print the engine's per-day rows (\"Wizard: 4 per day\"), so the sentence is false for every\ncaster with a per-day row; seen on a Wizard 5 (`artifacts/epic_8/e8.mc/smoke/sheet-spells-level-sections-and-components.png`).\nThe sentence says only what the tab does not show (a save DC, when no engine row gives one), or goes. No number is\nderived in TypeScript.\n**Acceptance:** a `spellsTabModel.test.ts` case: with a per-day row the opening text does not say slot totals are\nnot computed; the smoke row `sheet-spells-level-sections-and-components` forbids that sentence and passes."
  },
  "E8.MC": {
   "sha": "85a453a367f9",
@@ -697,8 +713,8 @@ const REDS = A.reds || {
  },
  "E3.MC": {
   "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_3/E3.MC_cycle_receipt.md",
-  "exit": 2,
-  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_3/E3.MC_cycle_receipt.md: No such file or directory"
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
  },
  "E5.1": {
   "cmd": "git grep -q mdxeditor -- apps/desktop/package.json",
@@ -772,8 +788,8 @@ const REDS = A.reds || {
  },
  "E8.MC": {
   "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_8/E8.MC_cycle_receipt.md",
-  "exit": 2,
-  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_8/E8.MC_cycle_receipt.md: No such file or directory"
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
  },
  "E8.7": {
   "cmd": "test \"$(awk -F'\\t' '$1==\"class\" && $9==\"E8.7\"' docs/stc/stc-45-abilities-feedback/artifacts/epic_8/spell-surface-census.tsv | awk 'END{print NR}')\" = 0",
@@ -987,8 +1003,8 @@ const REDS = A.reds || {
  },
  "E6.4": {
   "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_6/E6.4_cycle_receipt.md",
-  "exit": 2,
-  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_6/E6.4_cycle_receipt.md: No such file or directory"
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
  },
  "E6.5": {
   "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_6/E6.5_cycle_receipt.md",
@@ -1064,6 +1080,26 @@ const REDS = A.reds || {
   "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_8/E8.11_cycle_receipt.md",
   "exit": 2,
   "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_8/E8.11_cycle_receipt.md: No such file or directory"
+ },
+ "E3.17": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_3/E3.17_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_3/E3.17_cycle_receipt.md: No such file or directory"
+ },
+ "E3.18": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_3/E3.18_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_3/E3.18_cycle_receipt.md: No such file or directory"
+ },
+ "E8.12": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_8/E8.12_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_8/E8.12_cycle_receipt.md: No such file or directory"
+ },
+ "E8.13": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_8/E8.13_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_8/E8.13_cycle_receipt.md: No such file or directory"
  }
 }
 const NOTES = A.notes || {}
