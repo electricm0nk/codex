@@ -416,7 +416,7 @@ fn print_pf_blocks_an_override_tag_prints_on_what_it_let_in() {
     let root = seeded("override-aldric", ALDRIC_ID);
     let mut custom = load_character_custom_at_root(&root).expect("custom loads");
     custom.overrides.feats_without_prerequisites = true;
-    custom.overrides.ignore_feat_budget = true;
+    custom.grants.push(crate::character_custom::CustomGrantDto { id: "room".to_owned(), label: "Room".to_owned(), target: "feat_budget".to_owned(), value: 1, reason: String::new() });
     save_character_custom_at_root(&root, &custom, AT).expect("the flags save");
     add_feat_selection_enforcing_prerequisites_at_root(&root, "Improved Two-Weapon Fighting", None, AT)
         .expect("the override admits the feat");

@@ -113,7 +113,6 @@ desktop	unittests src/main.rs [codex_desktop]	abilities::tests::abilities_withou
 desktop	unittests src/main.rs [codex_desktop]	abilities::tests::abilities_class_features_minor_magic_saves_its_spell_as_the_picks_target	203.197
 desktop	unittests src/main.rs [codex_desktop]	character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_pf_cleric	181.77
 desktop	unittests src/main.rs [codex_desktop]	character_hub::starter_seed_tests::stored_languages_round_trip_and_feed_the_load_response	126.872
-desktop	unittests src/main.rs [codex_desktop]	abilities::tests::ignore_ability_budget_admits_a_pick_past_the_pool_and_flags_it_off_refuses	229.095
 desktop	unittests src/main.rs [codex_desktop]	abilities::tests::abilities_class_features_a_sorcerer_1_holds_one_bloodline_and_a_second_renames_the_creation_choice	233.195
 desktop	unittests src/main.rs [codex_desktop]	character_hub::pf_seed_render_hash::pf_seed_render_hash_renders_every_seed_deterministically	204.289
 desktop	unittests src/main.rs [codex_desktop]	character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_pf_paladin	209.849

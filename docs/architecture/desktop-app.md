@@ -677,8 +677,8 @@ The window opens maximized (`tauri.conf.json`) and the Create screen uses the wh
   are stacked by the engine's type rule (`WornItemBonuses`) and its slot counts against stock items'
   (`list_held_equipment_at_root`). A text-only record is unchanged. `custom.json` also holds the
   **Overrides** group (`Overrides`: feats without prerequisites, weapons and armor without
-  proficiency, spells outside the class list, ignore slot limits, feat budget, alignment
-  restrictions, encumbrance), each flag read by the command that enforces the rule it names; what a
+  proficiency, spells outside the class list, ignore slot limits, alignment
+  restrictions, encumbrance; no flag lifts a count, which a Custom tab grant raises), each flag read by the command that enforces the rule it names; what a
   flag let in is recorded in `ledger.json`'s `admitted` list and tagged on the sheet and the print.
 - **Gear screen** (`GearScreen.tsx`, `gearScreenModel.ts`, SD-41): the Gear tab's equipment area. The left side
   lists the held stacks with the engine's weight labels (filter All / Equipped / Not equipped), then one table per

@@ -5417,10 +5417,7 @@ pub(crate) fn add_feat_selection_enforcing_prerequisites_at_root(
     let mut admitted = Vec::new();
     let mut admit = |flag| admitted.push(AdmittedRecordDto::new(AdmittedKind::Feat, feat_id, flag));
     if let Some(refusal) = feat_budget_for(&envelope.character_input, &base, &custom)?.refusal(package, feat_id) {
-        if !overrides.ignore_feat_budget {
-            return Err(refusal);
-        }
-        admit(OverrideFlag::IgnoreFeatBudget);
+        return Err(refusal);
     }
     if let Some(report) = codex::rules_core::feat_prereqs::evaluate_feat_key_prerequisites(feat_id, &facts) {
         if let Some(reason) = report.unavailable_reason() {
@@ -18792,6 +18789,13 @@ mod tests {
         save_character_custom_at_root(root, &custom, OVERRIDES_AT).expect("saving the flag");
     }
 
+    /// Room for one more feat, the way the Custom tab gives it (`decisions.md §3`).
+    fn feat_room(root: &Path) {
+        let mut custom = load_character_custom_at_root(root).unwrap();
+        custom.grants.push(crate::character_custom::CustomGrantDto { id: "room".to_owned(), label: "Room".to_owned(), target: "feat_budget".to_owned(), value: 1, reason: String::new() });
+        save_character_custom_at_root(root, &custom, OVERRIDES_AT).expect("saving the grant");
+    }
+
     /// Human Fighter `level`: Str 16 and the seeded Longsword and Chain Shirt.
     fn overrides_fighter(label: &str, level: u8) -> PathBuf {
         let root = tempdir(label);
@@ -18921,23 +18925,6 @@ mod tests {
         std::fs::remove_dir_all(&root).ok();
     }
 
-    #[test]
-    fn overrides_ignore_feat_budget_off_refuses() {
-        let root = overrides_fighter("overrides-budget-off", 1);
-        let error = add_feat_selection_enforcing_prerequisites_at_root(&root, "Toughness", None, OVERRIDES_AT).expect_err("the budget is spent");
-        assert!(error.contains("pool"), "{error}");
-        std::fs::remove_dir_all(&root).ok();
-    }
-
-    #[test]
-    fn overrides_ignore_feat_budget_on_admits() {
-        let root = overrides_fighter("overrides-budget-on", 1);
-        overrides_set(&root, |flags| flags.ignore_feat_budget = true);
-        assert_worn(&add_feat_selection_enforcing_prerequisites_at_root(&root, "Toughness", None, OVERRIDES_AT).expect("admitted"));
-        assert!(saved_feats(&root).contains(&"Toughness".to_owned()));
-        std::fs::remove_dir_all(&root).ok();
-    }
-
     /// `decisions.md §3`: past the maximum the way in is a Custom tab add with a note, not a switch.
     #[test]
     fn a_custom_feat_grant_raises_the_feat_maximum_and_removing_it_leaves_the_character_one_over() {
@@ -18955,7 +18942,6 @@ mod tests {
         };
         custom.grants.push(boon);
         save_character_custom_at_root(&root, &custom, OVERRIDES_AT).expect("a +1 feat grant saves");
-        assert!(!custom.overrides.ignore_feat_budget);
         assert_worn(&add_feat_selection_enforcing_prerequisites_at_root(&root, "Toughness", None, OVERRIDES_AT).expect("the grant makes room"));
         assert!(saved_feats(&root).contains(&"Toughness".to_owned()));
         let input = SavedCharacterStore::load(&root).unwrap().character_input;
@@ -18964,6 +18950,31 @@ mod tests {
         custom.grants.clear();
         save_character_custom_at_root(&root, &custom, OVERRIDES_AT).expect("removing the grant saves");
         let error = add_feat_selection_enforcing_prerequisites_at_root(&root, "Endurance", None, OVERRIDES_AT).expect_err("over the maximum");
+        assert!(error.contains("over its feat budget by 1"), "{error}");
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// A character saved while the two count switches existed (`decisions.md §12` D-2): both files
+    /// load, the pick stays, the old switch's rows read as no override, and the sheet says one over.
+    #[test]
+    fn a_character_saved_with_a_count_switch_on_loads_keeps_its_pick_and_is_one_over() {
+        let root = overrides_fighter("count-switch-old-files", 1);
+        mutate_saved_character_at_root(&root, OVERRIDES_AT, |input| input.chosen.selected_feats.push("Toughness".to_owned())).expect("a fourth feat");
+        let mut custom = serde_json::to_value(load_character_custom_at_root(&root).unwrap()).unwrap();
+        for legacy_switch in ["ignoreFeatBudget", "ignoreAbilityBudget"] {
+            custom["overrides"][legacy_switch] = true.into();
+        }
+        std::fs::write(root.join("custom.json"), custom.to_string()).unwrap();
+        let mut ledger = serde_json::to_value(crate::character_ledger::load_character_ledger_at_root(&root).unwrap().unwrap_or_default()).unwrap();
+        let legacy_rows = serde_json::json!([{"kind": "feat", "id": "Toughness", "override": "ignoreFeatBudget"}, {"kind": "ability", "id": "class_features:rogue_talent:x", "override": "ignoreAbilityBudget"}]);
+        ledger["admitted"] = legacy_rows;
+        ledger["admitted"].as_array_mut().unwrap().push(serde_json::json!({"kind": "feat", "id": "Toughness", "override": "featsWithoutPrerequisites"}));
+        std::fs::write(root.join("ledger.json"), ledger.to_string()).unwrap();
+
+        load_character_custom_at_root(&root).expect("the old custom.json loads");
+        assert_eq!(admitted_tag_rows(&root), [(AdmittedKind::Feat, "Toughness".to_owned(), OverrideFlag::FeatsWithoutPrerequisites)], "an old switch's row is no override; another flag's row stays");
+        assert!(saved_feats(&root).contains(&"Toughness".to_owned()), "the pick stays");
+        let error = add_feat_selection_enforcing_prerequisites_at_root(&root, "Endurance", None, OVERRIDES_AT).expect_err("the old switch admits nothing more");
         assert!(error.contains("over its feat budget by 1"), "{error}");
         std::fs::remove_dir_all(&root).ok();
     }
@@ -19239,21 +19250,12 @@ mod tests {
     }
 
     #[test]
-    fn admitted_tag_a_feat_two_rules_refused_has_both_and_goes_when_the_feat_does() {
-        let root = overrides_fighter("admitted-tag-two", 1);
-        overrides_set(&root, |flags| {
-            flags.feats_without_prerequisites = true;
-            flags.ignore_feat_budget = true;
-        });
+    fn admitted_tag_a_feat_row_goes_when_the_feat_does() {
+        let root = overrides_fighter("admitted-tag-goes", 3);
+        overrides_set(&root, |flags| flags.feats_without_prerequisites = true);
         assert_worn(&overrides_prereq_add(&root).unwrap());
         let held = saved_feats(&root).into_iter().find(|feat| feat.contains("Improved Two-Weapon")).unwrap();
-        assert_eq!(
-            admitted_tag_rows(&root),
-            [
-                (AdmittedKind::Feat, held.clone(), OverrideFlag::IgnoreFeatBudget),
-                (AdmittedKind::Feat, held.clone(), OverrideFlag::FeatsWithoutPrerequisites),
-            ]
-        );
+        assert_eq!(admitted_tag_rows(&root), [(AdmittedKind::Feat, held.clone(), OverrideFlag::FeatsWithoutPrerequisites)]);
         assert_worn(&remove_feat_selection_at_root(&root, &held, None, OVERRIDES_AT).unwrap());
         assert_eq!(admitted_tag_rows(&root), [], "a row nothing holds goes");
         std::fs::remove_dir_all(&root).ok();
@@ -19716,7 +19718,7 @@ mod tests {
     #[test]
     fn override_martial_weapon_proficiency_lets_in_its_own_target_only() {
         let (dir, root) = overrides_wizard("override-mwp", "Rapier");
-        overrides_set(&root, |flags| flags.ignore_feat_budget = true);
+        feat_room(&root);
         assert_worn(&add_feat_selection_enforcing_prerequisites_at_root(&root, "Martial Weapon Proficiency", Some("Rapier"), OVERRIDES_AT).unwrap());
         let input = SavedCharacterStore::load(&root).unwrap().character_input;
         assert!(matches!(wear_check(&root, &input, "Rapier").unwrap(), Ok(flags) if flags.is_empty()));
@@ -19729,7 +19731,7 @@ mod tests {
     fn override_an_armor_feat_lets_its_armor_in_and_no_heavier() {
         let (dir, root) = overrides_wizard("override-armor-feat", "Chain Shirt");
         add_equipment_selection_at_root(&root, "Chainmail", ActiveState::SelectedInactive, OVERRIDES_AT).unwrap();
-        overrides_set(&root, |flags| flags.ignore_feat_budget = true);
+        feat_room(&root);
         assert_worn(&add_feat_selection_enforcing_prerequisites_at_root(&root, "Armor Proficiency (Light)", None, OVERRIDES_AT).unwrap());
         let input = SavedCharacterStore::load(&root).unwrap().character_input;
         assert!(matches!(wear_check(&root, &input, "Chain Shirt").unwrap(), Ok(flags) if flags.is_empty()));
@@ -24164,8 +24166,8 @@ mod tests {
     #[test]
     fn create_custom_item_old_custom_json_loads() {
         let root = sets_root("create-old-custom", &[]);
-        let old = r#"{"grants":[],"feats":[],"equipment":[{"id":"r1","name":"Ring of Hats","description":"","stats":[],"slot":"ring"}],"spells":[],"devices":[],"conditions":[],"overrides":{"featsWithoutPrerequisites":false,"weaponsWithoutProficiency":false,"spellsOutsideClassList":false,"armorWithoutProficiency":false,"ignoreSlotLimits":true,"ignoreFeatBudget":false,"ignoreAlignmentRestrictions":false,"ignoreEncumbrance":false}}"#;
-        std::fs::write(root.join("custom.json"), old).unwrap();
+        let legacy = r#"{"grants":[],"feats":[],"equipment":[{"id":"r1","name":"Ring of Hats","description":"","stats":[],"slot":"ring"}],"spells":[],"devices":[],"conditions":[],"overrides":{"featsWithoutPrerequisites":false,"weaponsWithoutProficiency":false,"spellsOutsideClassList":false,"armorWithoutProficiency":false,"ignoreSlotLimits":true,"ignoreFeatBudget":false,"ignoreAlignmentRestrictions":false,"ignoreEncumbrance":false}}"#;
+        std::fs::write(root.join("custom.json"), legacy).unwrap();
         let custom = crate::character_custom::load_character_custom_at_root(&root).expect("the old file loads");
         let ring = &custom.equipment[0];
         assert_eq!((ring.weight_lbs, ring.price_gp, ring.container_capacity_lbs), (None, None, None));

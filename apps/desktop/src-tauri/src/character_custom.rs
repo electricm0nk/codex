@@ -141,7 +141,6 @@ pub struct Overrides {
     pub spells_outside_class_list: bool,
     pub armor_without_proficiency: bool,
     pub ignore_slot_limits: bool,
-    pub ignore_feat_budget: bool,
     pub ignore_alignment_restrictions: bool,
     pub ignore_encumbrance: bool,
     /// SD-41 `decisions.md §32` (b): no container is flagged over its capacity (the screen and the
@@ -149,8 +148,6 @@ pub struct Overrides {
     pub ignore_container_capacity: bool,
     /// An Abilities sub-tab pick is admitted although its prerequisites are unmet (`abilities::add_ability_selection_at_root`).
     pub abilities_without_prerequisites: bool,
-    /// An Abilities sub-tab pick is admitted although its pool has no room left.
-    pub ignore_ability_budget: bool,
     /// SD-43 House Rule (`decisions.md §11`): the off-hand weapon's two-weapon attack row takes no
     /// off-hand penalty (`pilot_compute::two_weapon_attack_penalties`), only the primary hand's.
     pub ambidextrous: bool,

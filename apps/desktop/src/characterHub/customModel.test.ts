@@ -176,10 +176,9 @@ function verifiesTheMarketCannotSellACustomItem() {
 }
 
 function verifiesTheOverridesGroupHoldsTheBackendsElevenFlags() {
-  assertEqual(OVERRIDE_TOGGLES.length, 12, 'twelve toggles');
-  assertEqual(new Set(OVERRIDE_TOGGLES.map((toggle) => toggle.key)).size, 12, 'each flag once');
+  assertEqual(OVERRIDE_TOGGLES.length, 10, 'ten toggles: the two count switches are gone (decisions.md §3)');
+  assertEqual(new Set(OVERRIDE_TOGGLES.map((toggle) => toggle.key)).size, 10, 'each flag once');
   assertEqual(OVERRIDE_TOGGLES.find((toggle) => toggle.key === 'ignoreContainerCapacity')?.label, 'Ignore container capacity limits', 'decisions.md §32 (b)');
-  assertEqual(OVERRIDE_TOGGLES.find((toggle) => toggle.key === 'ignoreAbilityBudget')?.label, 'Ignore the ability budget', 'custom options keep their labels');
   assertEqual(OVERRIDE_TOGGLES.find((toggle) => toggle.key === 'abilitiesWithoutPrerequisites')?.label, 'Abilities without prerequisites', 'custom options keep their labels');
   assertEqual(customOverrides(EMPTY_CUSTOM).ignoreContainerCapacity, false, 'off for data saved before it');
   assertEqual(OVERRIDE_TOGGLES.map((toggle) => toggle.key).sort().join(), Object.keys(NO_OVERRIDES).sort().join(), 'every flag has its toggle');

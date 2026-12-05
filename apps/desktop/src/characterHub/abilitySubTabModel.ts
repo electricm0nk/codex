@@ -73,8 +73,6 @@ export function buildAbilitySubTabModel(input: {
   qualifiedOnly: boolean;
   /** `abilitiesWithoutPrerequisites` is on: an unqualified option can be added (the engine flags it). */
   allowUnqualified?: boolean;
-  /** `ignoreAbilityBudget` is on: a full pool does not block Add. */
-  ignoreBudget?: boolean;
 }): AbilitySubTabModel {
   const prefix = `abilities.budget.${input.subtab}.`;
   const pools = new Map<string, AbilityPoolLine>();
@@ -98,7 +96,7 @@ export function buildAbilitySubTabModel(input: {
     const pool = pools.get(option.pool);
     return !option.qualified && input.allowUnqualified !== true
       ? option.unmet.join('; ') || 'The engine marks this option unqualified.'
-      : pool !== undefined && pool.remaining <= 0 && customRoom <= 0 && input.ignoreBudget !== true && !option.replaces
+      : pool !== undefined && pool.remaining <= 0 && customRoom <= 0 && !option.replaces
         ? `No room in the ${option.pool} pool: ${pool.spent} of ${pool.granted} spent, ${pool.remaining} remaining.`
         : null;
   };

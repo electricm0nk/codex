@@ -131,11 +131,9 @@ pub enum OverrideFlag {
     SpellsOutsideClassList,
     ArmorWithoutProficiency,
     IgnoreSlotLimits,
-    IgnoreFeatBudget,
     IgnoreAlignmentRestrictions,
     IgnoreEncumbrance,
     AbilitiesWithoutPrerequisites,
-    IgnoreAbilityBudget,
 }
 
 impl OverrideFlag {
@@ -192,8 +190,20 @@ pub struct CharacterLedgerDto {
     #[serde(default)]
     pub entries: Vec<LedgerEntryDto>,
     /// `#[serde(default)]`: a ledger saved before this field existed admitted nothing.
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    #[serde(default, skip_serializing_if = "Vec::is_empty", deserialize_with = "admitted_without_legacy_count_switches")]
     pub admitted: Vec<AdmittedRecordDto>,
+}
+
+/// The two count switches a ledger saved before their removal may name (`decisions.md §12` D-2 of the abilities feedback package).
+const LEGACY_COUNT_SWITCHES: [&str; 2] = ["ignoreFeatBudget", "ignoreAbilityBudget"];
+
+/// Reads `admitted` without the rows a removed count switch let in: the pick stays, with no override on it.
+fn admitted_without_legacy_count_switches<'de, D: serde::Deserializer<'de>>(deserializer: D) -> Result<Vec<AdmittedRecordDto>, D::Error> {
+    Vec::<serde_json::Value>::deserialize(deserializer)?
+        .into_iter()
+        .filter(|row| !row["override"].as_str().is_some_and(|flag| LEGACY_COUNT_SWITCHES.contains(&flag)))
+        .map(|row| serde_json::from_value(row).map_err(serde::de::Error::custom))
+        .collect()
 }
 
 /// A thing the character holds that the ledger has a row for.

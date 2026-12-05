@@ -13,17 +13,16 @@ export interface AbilityOptionInfo {
 }
 
 /**
- * The character's Abilities overrides and what they let in, provided once around the sub-tabs. Off,
+ * The character's Abilities override and what it let in, provided once around the sub-tabs. Off,
  * which is the default, Add stays disabled with the engine's reason and no pick carries a tag.
  */
 export interface AbilityOverrides {
   abilitiesWithoutPrerequisites: boolean;
-  ignoreAbilityBudget: boolean;
   admitted: readonly AdmittedRecordDto[];
 }
-export const AbilityOverridesContext = createContext<AbilityOverrides>({ abilitiesWithoutPrerequisites: false, ignoreAbilityBudget: false, admitted: [] });
+export const AbilityOverridesContext = createContext<AbilityOverrides>({ abilitiesWithoutPrerequisites: false, admitted: [] });
 
-/** Racial Abilities are the race picker's, not an `ability_budget` sub-tab: the two flags do not reach them. */
+/** Racial Abilities are the race picker's, not an `ability_budget` sub-tab: the flag does not reach them. */
 const OVERRIDABLE = (subtab: string): boolean => subtab !== 'racial_abilities';
 
 const label = { color: 'var(--color-text-muted)', fontSize: '0.66rem', letterSpacing: '0.06em', margin: '0 0 0.4rem', textTransform: 'uppercase' } as const;
@@ -254,7 +253,6 @@ export function AbilitySubTab(props: {
     search,
     qualifiedOnly,
     allowUnqualified: overridable && overrides.abilitiesWithoutPrerequisites,
-    ignoreBudget: overridable && overrides.ignoreAbilityBudget,
   });
   const run = (action: Promise<void>) => {
     setBusy(true);

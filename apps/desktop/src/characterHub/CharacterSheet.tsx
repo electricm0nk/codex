@@ -129,7 +129,6 @@ import {
   parseHeldClasses,
   previewLevelUp,
   readFeatBudget,
-  withBudgetOverride,
   totalCharacterLevel,
   totalSkillPoints,
   type FeatBudgetView,
@@ -4385,7 +4384,6 @@ export function CharacterSheet(props: {
                   <AbilityOverridesContext.Provider
                     value={{
                       abilitiesWithoutPrerequisites: customOverrides(custom).abilitiesWithoutPrerequisites,
-                      ignoreAbilityBudget: customOverrides(custom).ignoreAbilityBudget,
                       admitted: engineRecords.admittedUnderOverride,
                     }}
                   >
@@ -4395,7 +4393,7 @@ export function CharacterSheet(props: {
                         <FeatsTab
                           selectedFeats={props.detail?.selectedFeats ?? []}
                           chosenFeatTargets={props.detail?.chosenFeatTargets ?? []}
-                          featBudget={withBudgetOverride(readFeatBudget(engineRecords.explanations), customOverrides(custom).ignoreFeatBudget)}
+                          featBudget={readFeatBudget(engineRecords.explanations)}
                           admitted={engineRecords.admittedUnderOverride}
                           onAddFeat={() => setItemPickerOpen('feat')}
                           onRemoveFeat={(featId, target) => void handleRemoveFeat(featId, target)}

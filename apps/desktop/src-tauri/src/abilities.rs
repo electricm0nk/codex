@@ -304,10 +304,7 @@ pub(crate) fn add_ability_selection_at_root(
     // A member of a level-1 selection pool a creation choice fills renames that choice (E3.13): the pool keeps one pick.
     let swap = if subtab == SubTab::ClassFeatures { creation_choice_swap(package, &input, option_id) } else { None };
     if let Some(refusal) = budget.refusal(package, option_id).filter(|_| swap.is_none()) {
-        if !overrides.ignore_ability_budget {
-            return Err(refusal);
-        }
-        flags.push(OverrideFlag::IgnoreAbilityBudget);
+        return Err(refusal);
     }
     let base = compute_pilot_base_chassis(&input);
     // A Class Features option that takes a parameter (E3.26) arrives as `<id>|<value>`.
@@ -347,8 +344,8 @@ pub(crate) fn add_ability_selection_at_root(
             let level = budget
                 .pool(pool)
                 .and_then(|pool| pool.next_pick_level())
-                // A pick a Custom tab grant makes room for lands on the character's level, as an override's does.
-                .or_else(|| (flags.contains(&OverrideFlag::IgnoreAbilityBudget) || budget.custom_room() > 0).then_some(character_level))
+                // A pick a Custom tab grant makes room for lands on the character's level.
+                .or_else(|| (budget.custom_room() > 0).then_some(character_level))
                 .ok_or_else(|| format!("The {pool} pool has no grant left to charge '{}' to", option.label))?;
             let pick = AbilitySelection { subtab: subtab.id().to_owned(), pool: pool.to_owned(), record_key: record_key.to_owned(), level, target };
             mutate_saved_character_admitting_at_root(root, saved_at, admit(option_id), |input| input.chosen.ability_selections.push(pick))
@@ -369,7 +366,6 @@ pub(crate) fn add_ability_selection_at_root(
             }
             Some((_, record_key)) => {
                 let level = favored_next_level(&input, imported_favored_bonuses(root))
-                    .or_else(|| flags.contains(&OverrideFlag::IgnoreAbilityBudget).then_some(character_level))
                     .ok_or_else(|| format!("No level of the favored class is left to charge '{}' to", option.label))?;
                 let pick = AbilitySelection { subtab: subtab.id().to_owned(), pool: FAVORED_BONUS_POOL.to_owned(), record_key: record_key.to_owned(), level, target: None };
                 mutate_saved_character_admitting_at_root(root, saved_at, admit(&format!("{option_id}@{level}")), |input| input.chosen.ability_selections.push(pick))
@@ -850,30 +846,6 @@ mod tests {
 
         remove_ability_selection_at_root(&root, "class_features", &major, SAVED_AT).expect("remove");
         assert!(admitted(&root).is_empty(), "the row goes when the pick does");
-        std::fs::remove_dir_all(&root).ok();
-    }
-
-    /// A Rogue 4 has two talents. `ignore_ability_budget` off, a third is refused; on, it is admitted and flagged.
-    #[test]
-    #[ignore = "slow"]
-    fn ignore_ability_budget_admits_a_pick_past_the_pool_and_flags_it_off_refuses() {
-        let root = aldric_root("override-budget");
-        mutate_saved_character_at_root(&root, SAVED_AT, |input| {
-            input.chosen.class_levels =
-                vec![codex::rules_core::character_input::CharacterClassLevel { class_id: "class:rogue".to_owned(), level: 4 }];
-        })
-        .expect("make Aldric a Rogue 4");
-        let listed = list_ability_options_at_root(&root, "class_features").expect("options");
-        let talents: Vec<String> = listed.options.iter().filter(|o| o.pool == "rogue_talent" && o.qualified).map(|o| o.id.clone()).take(3).collect();
-        assert_eq!(talents.len(), 3);
-        add_ability_selection_at_root(&root, "class_features", &talents[0], SAVED_AT).expect("first");
-        add_ability_selection_at_root(&root, "class_features", &talents[1], SAVED_AT).expect("second");
-        add_ability_selection_at_root(&root, "class_features", &talents[2], SAVED_AT).expect_err("off: a third is refused");
-        assert!(admitted(&root).is_empty());
-
-        set_override(&root, |flags| flags.ignore_ability_budget = true);
-        add_ability_selection_at_root(&root, "class_features", &talents[2], SAVED_AT).expect("on: admitted");
-        assert_eq!(admitted(&root), [(talents[2].clone(), crate::character_ledger::OverrideFlag::IgnoreAbilityBudget)]);
         std::fs::remove_dir_all(&root).ok();
     }
 

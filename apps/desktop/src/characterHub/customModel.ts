@@ -83,12 +83,10 @@ export interface CustomOverrides {
   spellsOutsideClassList: boolean;
   armorWithoutProficiency: boolean;
   ignoreSlotLimits: boolean;
-  ignoreFeatBudget: boolean;
   ignoreAlignmentRestrictions: boolean;
   ignoreEncumbrance: boolean;
   ignoreContainerCapacity: boolean;
   abilitiesWithoutPrerequisites: boolean;
-  ignoreAbilityBudget: boolean;
   ambidextrous: boolean;
 }
 
@@ -98,12 +96,10 @@ export const NO_OVERRIDES: CustomOverrides = {
   spellsOutsideClassList: false,
   armorWithoutProficiency: false,
   ignoreSlotLimits: false,
-  ignoreFeatBudget: false,
   ignoreAlignmentRestrictions: false,
   ignoreEncumbrance: false,
   ignoreContainerCapacity: false,
   abilitiesWithoutPrerequisites: false,
-  ignoreAbilityBudget: false,
   ambidextrous: false,
 };
 
@@ -114,12 +110,10 @@ export const OVERRIDE_TOGGLES: ReadonlyArray<{ key: keyof CustomOverrides; label
   { key: 'spellsOutsideClassList', label: 'Spells outside the class list or level' },
   { key: 'armorWithoutProficiency', label: 'Armor and shields without proficiency' },
   { key: 'ignoreSlotLimits', label: 'Ignore body slot limits' },
-  { key: 'ignoreFeatBudget', label: 'Ignore the feat budget' },
   { key: 'ignoreAlignmentRestrictions', label: 'Ignore alignment restrictions' },
   { key: 'ignoreEncumbrance', label: 'Ignore encumbrance' },
   { key: 'ignoreContainerCapacity', label: 'Ignore container capacity limits' },
   { key: 'abilitiesWithoutPrerequisites', label: 'Abilities without prerequisites' },
-  { key: 'ignoreAbilityBudget', label: 'Ignore the ability budget' },
   { key: 'ambidextrous', label: 'Ambidextrous' },
 ];
 
