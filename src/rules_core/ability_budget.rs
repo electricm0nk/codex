@@ -65,6 +65,8 @@ use crate::rules_core::feat_budget::{feat_budget, feat_pool_of, grant_amount, re
 use crate::rules_core::feat_identity;
 use crate::rules_core::ability_prereqs;
 use crate::rules_core::archetype_resolver::{archetype_catalog_entries, archetype_resolve, ARCHETYPE_CHOICE_ID, ARCHETYPE_SELECTION_PREFIX};
+use crate::rules_core::game_system::GameSystem;
+use crate::rules_core::pilot_compute::{sf_defense, sf_loadout};
 use crate::rules_core::pilot_compute::{compute_pilot_base_chassis, ComputationExplanation, PilotBaseChassisComputation};
 use crate::rules_core::sheet_rule::{
     chooser_offered, display_label, held_set, id_slug, link_path_a_picks, pool_line_gate, slug, offer_selects, split_rule_id, Applies,
@@ -116,6 +118,22 @@ impl SubTab {
 
     pub fn from_id(id: &str) -> Option<SubTab> {
         SubTab::ALL.into_iter().find(|subtab| subtab.id() == id)
+    }
+
+    /// The sub-tabs `system` has rules for. Traits, archetypes as class-feature swaps, favored class bonuses and
+    /// PCGen's ability categories are Pathfinder's; a Starfinder class's pools are Class Features; Cyberpunk RED
+    /// has no sheet-rule package, so none.
+    pub fn of_system(system: GameSystem) -> &'static [SubTab] {
+        match system {
+            GameSystem::Pathfinder1e => &SubTab::ALL,
+            GameSystem::Starfinder1e => &[SubTab::ClassFeatures],
+            GameSystem::CyberpunkRed => &[],
+        }
+    }
+
+    /// `Err`, naming both, when `system` has no rules for this sub-tab.
+    fn in_system(self, system: GameSystem) -> Result<(), String> {
+        if SubTab::of_system(system).contains(&self) { Ok(()) } else { Err(format!("{system} has no {} sub-tab", self.id())) }
     }
 }
 
@@ -180,6 +198,11 @@ impl AbilityBudget {
 
     pub fn pools(&self) -> &[AbilityPool] {
         &self.pools
+    }
+
+    /// The option id of every held pick charged here, in charge order.
+    pub fn held_ids(&self) -> impl Iterator<Item = &str> {
+        self.held.iter().map(|held| held.id.as_str())
     }
 
     pub fn pool(&self, id: &str) -> Option<&AbilityPool> {
@@ -299,7 +322,54 @@ fn pool_of(option_id: &str) -> &'static str {
     if is_drawback(option_id) { DRAWBACKS_POOL } else { TRAITS_POOL }
 }
 
-/// The budget of one sub-tab for this character.
+/// The held-set seed and the gate facts every reading here starts from, under `system`. Pathfinder's come from its
+/// base chassis (`base`, computed when the caller holds none) and are never refused; Starfinder's from the build its
+/// saved character states (`sf_loadout::build_from_input`, `sf_defense::held`), refused as the sheet refuses it.
+fn seed_and_facts(
+    system: GameSystem,
+    package: &SheetRulePackage,
+    input: &CharacterInput,
+    base: Option<&PilotBaseChassisComputation>,
+) -> Result<(HeldSeed, CharacterFacts), String> {
+    match system {
+        GameSystem::Pathfinder1e => {
+            let computed;
+            let base = match base {
+                Some(base) => base,
+                None => {
+                    computed = compute_pilot_base_chassis(input);
+                    &computed
+                }
+            };
+            Ok((HeldSeed::from_character(input, base), CharacterFacts::from_character(input, base)))
+        }
+        GameSystem::Starfinder1e => {
+            let refused = |refusal: crate::rules_core::pilot_compute::sf_chassis::SfChassisRefusal| format!("{}: {}", refusal.id, refusal.message);
+            let (build, _) = sf_loadout::build_from_input(package, input).map_err(refused)?;
+            let seed = sf_defense::seed(package, &build).map_err(refused)?;
+            Ok((seed, sf_defense::held(package, &build).map_err(refused)?.facts))
+        }
+        GameSystem::CyberpunkRed => Err(format!("{system} has no sheet-rule package, so no ability budget")),
+    }
+}
+
+/// A Pathfinder reading: [`seed_and_facts`] refuses nothing under Pathfinder, so it keeps its plain type.
+fn unrefused<T>(reading: Result<T, String>) -> T {
+    reading.unwrap_or_else(|refusal| unreachable!("the Pathfinder base refuses nothing: {refusal}"))
+}
+
+/// [`ability_budget`] under `system` (E6.2): the same pools, read from that system's package and base. `Err` when
+/// the system has no such sub-tab or refuses the character's build.
+pub fn ability_budget_in(system: GameSystem, package: &SheetRulePackage, input: &CharacterInput, subtab: SubTab) -> Result<AbilityBudget, String> {
+    subtab.in_system(system)?;
+    match (system, subtab) {
+        (GameSystem::Pathfinder1e, _) => Ok(ability_budget(package, input, subtab)),
+        (_, SubTab::ClassFeatures) => class_feature_budget_from(system, package, input, true),
+        _ => Err(format!("{system} has no {} sub-tab", subtab.id())),
+    }
+}
+
+/// The budget of one sub-tab for this (Pathfinder) character.
 pub fn ability_budget(package: &SheetRulePackage, input: &CharacterInput, subtab: SubTab) -> AbilityBudget {
     match subtab {
         SubTab::Traits => trait_budget(package, input),
@@ -317,7 +387,7 @@ pub fn ability_budget(package: &SheetRulePackage, input: &CharacterInput, subtab
 pub fn ability_budget_now(package: &SheetRulePackage, input: &CharacterInput, subtab: SubTab) -> AbilityBudget {
     match subtab {
         SubTab::Traits => trait_budget(package, input),
-        SubTab::ClassFeatures => class_feature_budget_from(package, input, false),
+        SubTab::ClassFeatures => unrefused(class_feature_budget_from(GameSystem::Pathfinder1e, package, input, false)),
         SubTab::Archetype => archetype_budget(package, input),
         SubTab::FavoredClass => favored_class_budget(package, input, 0),
         SubTab::Background | SubTab::Misc => category_budget(package, input, subtab),
@@ -349,6 +419,7 @@ fn at_character_level(input: &CharacterInput, level: u8) -> CharacterInput {
 /// monster record or character trait grants (a human's +2 to one ability, an ethnicity) belongs to the
 /// Racial Abilities or Traits sub-tab. A choice about a companion (its status, a trick) is the
 /// character's pick, so it is here.
+#[cfg(test)]
 fn class_feature_grants(package: &SheetRulePackage, input: &CharacterInput) -> BTreeMap<String, (i64, Vec<String>)> {
     class_feature_grants_holding(package, input, &[], SubTab::ClassFeatures)
 }
@@ -361,10 +432,20 @@ fn class_feature_grants_holding(
     rule_ids: &[String],
     subtab: SubTab,
 ) -> BTreeMap<String, (i64, Vec<String>)> {
-    let base = compute_pilot_base_chassis(input);
-    let mut seed = HeldSeed::from_character(input, &base);
+    unrefused(pool_grants_in(GameSystem::Pathfinder1e, package, input, rule_ids, subtab))
+}
+
+/// [`class_feature_grants_holding`] under `system`.
+fn pool_grants_in(
+    system: GameSystem,
+    package: &SheetRulePackage,
+    input: &CharacterInput,
+    rule_ids: &[String],
+    subtab: SubTab,
+) -> Result<BTreeMap<String, (i64, Vec<String>)>, String> {
+    let (mut seed, facts) = seed_and_facts(system, package, input, None)?;
     seed.rule_ids.extend(rule_ids.iter().cloned());
-    let facts = CharacterFacts::from_character(input, &base).with_linked_picks(package, &seed);
+    let facts = facts.with_linked_picks(package, &seed);
     let held = held_set(package, &seed, &facts);
     let mut pools: BTreeMap<String, (i64, Vec<String>)> = BTreeMap::new();
     let mut counted: Vec<&SheetRule> = Vec::new();
@@ -446,7 +527,7 @@ fn class_feature_grants_holding(
             }
         }
     }
-    pools
+    Ok(pools)
 }
 
 /// PCGen's own parent ability categories (`Special Ability`, `Internal`, `FEAT`): an offer drawing from one is a
@@ -590,11 +671,14 @@ pub fn split_target(option_id: &str) -> (&str, Option<&str>) {
 /// bloodline:arcane`) linked to the option a held or offered level-1 `ABILITYSELECTION` chooser offers for it, as
 /// `(<pool>:<option id>, that choice)`. It is the pool's pick: charged, held, and removed by removing the choice.
 pub fn creation_choice_picks(package: &SheetRulePackage, input: &CharacterInput) -> Vec<(String, SelectedChoice)> {
-    let base = compute_pilot_base_chassis(input);
-    let seed = HeldSeed::from_character(input, &base);
-    let facts = CharacterFacts::from_character(input, &base);
+    unrefused(creation_choice_picks_in(GameSystem::Pathfinder1e, package, input))
+}
+
+/// [`creation_choice_picks`] under `system`.
+pub fn creation_choice_picks_in(system: GameSystem, package: &SheetRulePackage, input: &CharacterInput) -> Result<Vec<(String, SelectedChoice)>, String> {
+    let (seed, facts) = seed_and_facts(system, package, input, None)?;
     let held = held_set(package, &seed, &facts);
-    link_path_a_picks(package, &held, &facts)
+    Ok(link_path_a_picks(package, &held, &facts)
         .into_iter()
         .filter_map(|link| {
             let chooser = package.rule(&link.chooser)?;
@@ -622,7 +706,7 @@ pub fn creation_choice_picks(package: &SheetRulePackage, input: &CharacterInput)
             Some(std::iter::once(format!("{pool}:{}", link.option)).chain(kind_picks).map(|id| (id, choice.clone())).collect::<Vec<_>>())
         })
         .flatten()
-        .collect()
+        .collect())
 }
 
 /// The swap a pick of `option_id` makes when a creation choice fills its level-1 selection pool: that choice with
@@ -822,18 +906,19 @@ fn category_options(package: &SheetRulePackage, input: &CharacterInput, base: &P
 }
 
 fn class_feature_budget(package: &SheetRulePackage, input: &CharacterInput) -> AbilityBudget {
-    class_feature_budget_from(package, input, true)
+    unrefused(class_feature_budget_from(GameSystem::Pathfinder1e, package, input, true))
 }
 
 /// The Class Features budget; `by_level` reads every character level to name where each pick opened.
-fn class_feature_budget_from(package: &SheetRulePackage, input: &CharacterInput, by_level: bool) -> AbilityBudget {
+fn class_feature_budget_from(system: GameSystem, package: &SheetRulePackage, input: &CharacterInput, by_level: bool) -> Result<AbilityBudget, String> {
     let level: u8 = input.chosen.class_levels.iter().map(|class| class.level).sum();
-    let now = class_feature_grants(package, input);
+    let grants_at = |input: &CharacterInput| pool_grants_in(system, package, input, &[], SubTab::ClassFeatures);
+    let now = grants_at(input)?;
     let mut pools: BTreeMap<String, AbilityPool> = BTreeMap::new();
     // A character no rule grants a pool to needs no level-by-level reading (one held set, not one per level).
     let first = if !by_level || now.values().all(|(granted, _)| *granted == 0) { level } else { 1 };
     for at in first..=level {
-        let grants = if at == level { now.clone() } else { class_feature_grants(package, &at_character_level(input, at)) };
+        let grants = if at == level { now.clone() } else { grants_at(&at_character_level(input, at))? };
         let ids: Vec<String> = pools.keys().chain(grants.keys()).cloned().collect();
         for id in ids {
             let (granted, labels) = grants.get(&id).cloned().unwrap_or_default();
@@ -868,10 +953,11 @@ fn class_feature_budget_from(package: &SheetRulePackage, input: &CharacterInput,
         .filter(|pick| pick.subtab == SubTab::ClassFeatures.id())
         .map(|pick| (pick.pool.clone(), pick.record_key.clone(), pick.target.clone()))
         .chain(
-            creation_choice_picks(package, input)
+            creation_choice_picks_in(system, package, input)?
                 .into_iter()
                 .filter_map(|(id, _)| id.split_once(':').map(|(pool, record)| (pool.to_owned(), record.to_owned(), None))),
         )
+        .chain(held_record_picks(system, package, input, &pools)?)
         .collect();
     for (pool, _, _) in &picks {
         pools
@@ -897,7 +983,52 @@ fn class_feature_budget_from(package: &SheetRulePackage, input: &CharacterInput,
         })
         .collect();
     pools.retain(|_, pool| pool.granted > 0 || pool.spent > 0);
-    AbilityBudget { subtab: SubTab::ClassFeatures, pools: pools.into_values().collect(), held }
+    Ok(AbilityBudget { subtab: SubTab::ClassFeatures, pools: pools.into_values().collect(), held })
+}
+
+/// The picks a Starfinder save holds as records (E6.2), `(pool, record, no parameter)`: its creation and level-up
+/// save a pick as a held record (`selected_feats`) or as the option chosen under its chooser (`selected_choices`),
+/// never as an `ability_selections` row. Two readings, both the creation flow's own:
+/// - the pool's own record (`2_racial_stat_bonus`, which creation holds for the player and whose choice answers once
+///   per pool point) fills its pool when held;
+/// - any other record held by choice is the pick of the one granted pool whose members include it. A record two
+///   granted pools both list is charged to neither: never guessed.
+///
+/// Pathfinder saves no pick this way.
+fn held_record_picks(
+    system: GameSystem,
+    package: &SheetRulePackage,
+    input: &CharacterInput,
+    pools: &BTreeMap<String, AbilityPool>,
+) -> Result<Vec<(String, String, Option<String>)>, String> {
+    if system != GameSystem::Starfinder1e {
+        return Ok(Vec::new());
+    }
+    let (seed, facts) = seed_and_facts(system, package, input, None)?;
+    let held = held_set(package, &seed, &facts);
+    let held_rules: Vec<&SheetRule> = held.rules.keys().filter_map(|id| package.rule(id)).collect();
+    let chosen = &input.chosen;
+    let mut by_choice: Vec<&String> = Vec::new();
+    for id in chosen.selected_feats.iter().chain(chosen.selected_choices.iter().map(|choice| &choice.selection_id)) {
+        if !by_choice.contains(&id) {
+            by_choice.push(id);
+        }
+    }
+    let mut picks = Vec::new();
+    let mut listed: Vec<(&String, MemberSelector)> = Vec::new();
+    for (id, pool) in pools {
+        match package.find("ability", id).filter(|own| by_choice.contains(own)) {
+            Some(own) => picks.extend(std::iter::repeat_n((id.clone(), own.clone(), None), usize::try_from(pool.granted.max(1)).unwrap_or(1))),
+            None => listed.extend(pool_member_selector_in(system, package, &held_rules, id).map(|selects| (id, selects))),
+        }
+    }
+    for id in by_choice {
+        let Some(rule) = package.rule(id) else { continue };
+        if let [pool] = listed.iter().filter(|(_, selects)| selects(rule)).map(|(pool, _)| *pool).collect::<Vec<_>>().as_slice() {
+            picks.push(((*pool).clone(), id.clone(), None));
+        }
+    }
+    Ok(picks)
 }
 
 fn trait_budget(package: &SheetRulePackage, input: &CharacterInput) -> AbilityBudget {
@@ -998,7 +1129,17 @@ pub struct AbilityOption {
     pub parameter: Option<ParameterChoice>,
 }
 
-/// Every pick the sub-tab offers, each with whether this character qualifies and why not.
+/// [`ability_options`] under `system` (E6.2). `Err` when the system has no such sub-tab or refuses the build.
+pub fn ability_options_in(system: GameSystem, package: &SheetRulePackage, input: &CharacterInput, subtab: SubTab) -> Result<Vec<AbilityOption>, String> {
+    subtab.in_system(system)?;
+    match (system, subtab) {
+        (GameSystem::Pathfinder1e, _) => Ok(ability_options(package, input, &compute_pilot_base_chassis(input), subtab)),
+        (_, SubTab::ClassFeatures) => class_feature_options(system, package, input, None),
+        _ => Err(format!("{system} has no {} sub-tab", subtab.id())),
+    }
+}
+
+/// Every pick the sub-tab offers, each with whether this (Pathfinder) character qualifies and why not.
 pub fn ability_options(
     package: &SheetRulePackage,
     input: &CharacterInput,
@@ -1007,7 +1148,7 @@ pub fn ability_options(
 ) -> Vec<AbilityOption> {
     match subtab {
         SubTab::Traits => trait_options(package, input, base),
-        SubTab::ClassFeatures => class_feature_options(package, input, base),
+        SubTab::ClassFeatures => unrefused(class_feature_options(GameSystem::Pathfinder1e, package, input, Some(base))),
         SubTab::Archetype => archetype_options(package, input, base),
         SubTab::FavoredClass => favored_class_options(package, input),
         SubTab::Background | SubTab::Misc => category_options(package, input, base, subtab),
@@ -1214,20 +1355,34 @@ pub(crate) struct PoolMembers {
 }
 
 pub(crate) fn pool_members(pool: &str) -> Option<&'static PoolMembers> {
-    static MEMBERS: OnceLock<BTreeMap<String, PoolMembers>> = OnceLock::new();
-    MEMBERS
-        .get_or_init(|| serde_json::from_str(include_str!("../../data/sheet_rules/_pool_members.json")).expect("data/sheet_rules/_pool_members.json parses"))
-        .get(pool)
+    pool_members_in(GameSystem::Pathfinder1e, pool)
+}
+
+/// [`pool_members`] of `system`'s package: each converted package ships its own `_pool_members.json`.
+fn pool_members_in(system: GameSystem, pool: &str) -> Option<&'static PoolMembers> {
+    static MEMBERS: [OnceLock<BTreeMap<String, PoolMembers>>; 2] = [const { OnceLock::new() }; 2];
+    let (slot, text) = match system {
+        GameSystem::Pathfinder1e => (0, include_str!("../../data/sheet_rules/_pool_members.json")),
+        GameSystem::Starfinder1e => (1, include_str!("../../data/starfinder-1e/sheet_rules/_pool_members.json")),
+        GameSystem::CyberpunkRed => return None,
+    };
+    MEMBERS[slot].get_or_init(|| serde_json::from_str(text).unwrap_or_else(|err| panic!("{system}'s _pool_members.json parses: {err}"))).get(pool)
 }
 
 /// Whether `rule` is a member of `pool`: its grant's offer selects it, else the converter's member filter does.
 type MemberSelector<'a> = Box<dyn Fn(&SheetRule) -> bool + 'a>;
 
+#[cfg(test)]
 fn pool_member_selector<'a>(package: &'a SheetRulePackage, held_rules: &[&'a SheetRule], pool: &str) -> Option<MemberSelector<'a>> {
+    pool_member_selector_in(GameSystem::Pathfinder1e, package, held_rules, pool)
+}
+
+/// [`pool_member_selector`] under `system`: the converter's member filter is its package's own.
+fn pool_member_selector_in<'a>(system: GameSystem, package: &'a SheetRulePackage, held_rules: &[&'a SheetRule], pool: &str) -> Option<MemberSelector<'a>> {
     if let Some(offer) = pool_offer(package, held_rules, pool) {
         return Some(Box::new(move |rule| offer_selects(offer, rule)));
     }
-    let members = pool_members(pool)?;
+    let members = pool_members_in(system, pool)?;
     Some(Box::new(move |rule| {
         !rule.id.contains('#')
             && (members.rules.contains(&rule.id)
@@ -1239,15 +1394,21 @@ fn pool_member_selector<'a>(package: &'a SheetRulePackage, held_rules: &[&'a She
 /// gate is met (the converted-gate verdicts the Traits sub-tab reads). A pool lists the members its grant's
 /// offer selects, else its category's ([`pool_member_selector`]). Two printings of one name are offered once,
 /// the first by record id that qualifies, else the first by record id.
-fn class_feature_options(package: &SheetRulePackage, input: &CharacterInput, base: &PilotBaseChassisComputation) -> Vec<AbilityOption> {
-    let mut pools: Vec<String> = class_feature_grants(package, input).into_iter().filter(|(_, (n, _))| *n > 0).map(|(pool, _)| pool).collect();
+fn class_feature_options(
+    system: GameSystem,
+    package: &SheetRulePackage,
+    input: &CharacterInput,
+    base: Option<&PilotBaseChassisComputation>,
+) -> Result<Vec<AbilityOption>, String> {
+    let mut pools: Vec<String> =
+        pool_grants_in(system, package, input, &[], SubTab::ClassFeatures)?.into_iter().filter(|(_, (n, _))| *n > 0).map(|(pool, _)| pool).collect();
     for pick in input.chosen.ability_selections.iter().filter(|pick| pick.subtab == SubTab::ClassFeatures.id()) {
         if !pools.contains(&pick.pool) {
             pools.push(pick.pool.clone());
         }
     }
-    let seed = HeldSeed::from_character(input, base);
-    let facts = CharacterFacts::from_character(input, base).with_linked_picks(package, &seed);
+    let (seed, facts) = seed_and_facts(system, package, input, base)?;
+    let facts = facts.with_linked_picks(package, &seed);
     let held = held_set(package, &seed, &facts);
     let held_rules: Vec<&SheetRule> = held.rules.keys().filter_map(|id| package.rule(id)).collect();
     let mut options: Vec<AbilityOption> = Vec::new();
@@ -1270,7 +1431,7 @@ fn class_feature_options(package: &SheetRulePackage, input: &CharacterInput, bas
             continue;
         }
         let listed_before = options.len();
-        let Some(selects) = pool_member_selector(package, &held_rules, pool) else {
+        let Some(selects) = pool_member_selector_in(system, package, &held_rules, pool) else {
             options.push(pool_gap_option(pool));
             continue;
         };
@@ -1312,13 +1473,16 @@ fn class_feature_options(package: &SheetRulePackage, input: &CharacterInput, bas
         }
     }
     // A Feats-sub-tab pool whose member filter admits no feat record (Viking Bonus Feat) is the same gap (E0.1 files it here).
-    for feat_pool in feat_budget(package, input, base, &[]).pools().iter().filter(|p| p.granted > 0 && p.lists_no_feat(package)) {
-        if !options.iter().any(|o| o.pool == feat_pool.id) {
-            options.push(pool_gap_option(&feat_pool.id));
+    // The feat budget is Pathfinder's: only its base is handed in.
+    if let Some(base) = base {
+        for feat_pool in feat_budget(package, input, base, &[]).pools().iter().filter(|p| p.granted > 0 && p.lists_no_feat(package)) {
+            if !options.iter().any(|o| o.pool == feat_pool.id) {
+                options.push(pool_gap_option(&feat_pool.id));
+            }
         }
     }
     options.sort_by(|a, b| (&a.pool, &a.label, &a.id).cmp(&(&b.pool, &b.label, &b.id)));
-    options
+    Ok(options)
 }
 
 /// The notice a granted pool with no member renders (E0.1's data-gap list): the books in the corpus define none.
