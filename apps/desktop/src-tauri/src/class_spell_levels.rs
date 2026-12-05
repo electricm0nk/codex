@@ -123,12 +123,9 @@ struct CorpusClassFacts {
 /// `"class:oracle"` / `"class:fighter"` -- the id shape the frontend and
 /// `class_spell_levels` already use.
 fn normalize_class_id(identity: &str) -> String {
-    let slug: String = identity
-        .trim()
-        .chars()
-        .map(|c| if c == ' ' || c == '-' { '_' } else { c.to_ascii_lowercase() })
-        .collect();
-    format!("class:{slug}")
+    // Each run of other characters is one `_`, so "Sorcerer/Cleric (Arcane)" is `class:sorcerer_cleric_arcane`.
+    let words: Vec<String> = identity.split(|c: char| !c.is_ascii_alphanumeric()).filter(|word| !word.is_empty()).map(str::to_ascii_lowercase).collect();
+    format!("class:{}", words.join("_"))
 }
 
 /// Every `data/sheet_rules/<book>/class/*.json` record's facts, keyed by
@@ -330,13 +327,12 @@ mod tests {
         assert!(!levels_for("class:fighter").known);
     }
 
-    /// The three classes F-10 had to hand-list: each corpus record carries
-    /// `FACT:SpellType`, and none has an ingested spell list.
+    /// Two of the three classes F-10 had to hand-list (the Summoner has its own list now): each
+    /// corpus record carries `FACT:SpellType`, and neither has an ingested spell list.
     #[test]
-    fn oracle_summoner_and_magus_are_casters_whose_list_is_not_ingested() {
+    fn oracle_and_magus_are_casters_whose_list_is_not_ingested() {
         for (class_id, spell_type) in [
             ("class:oracle", "Divine"),
-            ("class:summoner", "Arcane"),
             ("class:magus", "Arcane"),
         ] {
             let (status, kind) = status_of(class_id);
@@ -433,7 +429,7 @@ mod tests {
 
     #[test]
     fn a_class_with_no_ingested_list_is_reported_unknown_with_no_entries() {
-        for class_id in ["class:magus", "class:summoner", "class:oracle", "class:fighter"] {
+        for class_id in ["class:magus", "class:oracle", "class:fighter"] {
             let answer = levels_for(class_id);
             assert_eq!(answer.class_id, class_id);
             assert!(!answer.known, "{class_id} should not claim a known list");

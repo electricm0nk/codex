@@ -88,6 +88,41 @@
       "class_id": "class:warpriest",
       "list": "crb/cleric_spell_list/CLERIC_SPELL_LIST",
       "corpus_class_id": "class:cleric"
+    },
+    {
+      "class_id": "class:medium",
+      "list": "occult_adventures/medium_spell_list/MEDIUM_SPELL_LIST",
+      "corpus_class_id": "class:medium"
+    },
+    {
+      "class_id": "class:mesmerist",
+      "list": "occult_adventures/mesmerist_spell_list/MESMERIST_SPELL_LIST",
+      "corpus_class_id": "class:mesmerist"
+    },
+    {
+      "class_id": "class:occultist",
+      "list": "occult_adventures/occultist_spell_list/OCCULTIST_SPELL_LIST",
+      "corpus_class_id": "class:occultist"
+    },
+    {
+      "class_id": "class:psychic",
+      "list": "occult_adventures/psychic_spell_list/PSYCHIC_SPELL_LIST",
+      "corpus_class_id": "class:psychic"
+    },
+    {
+      "class_id": "class:psychic_detective",
+      "list": "occult_adventures/psychic_detective_spell_list/PSYCHIC_DETECTIVE_SPELL_LIST",
+      "corpus_class_id": "class:psychic_detective"
+    },
+    {
+      "class_id": "class:spiritualist",
+      "list": "occult_adventures/spiritualist_spell_list/SPIRITUALIST_SPELL_LIST",
+      "corpus_class_id": "class:spiritualist"
+    },
+    {
+      "class_id": "class:summoner",
+      "list": "apg/summoner_spell_list/SUMMONER_SPELL_LIST",
+      "corpus_class_id": "class:summoner"
     }
   ]
 }

@@ -130,6 +130,47 @@ pub(super) fn tabled_spells_known(class_id: &str, class_level: u8) -> Option<Vec
     }
 }
 
+/// The known-spell count of every tabled caster whose own class code polices none (Oracle and
+/// Inquisitor have their own rule): a spell recorded as known under the class counts at its level
+/// on the class's list, and a level holding more than the table's number plus the Custom tab's
+/// `spells_known` grants is refused. A spell off the list has no level here; the add path's class
+/// list gate answers for it.
+pub(super) fn diagnose_tabled_caster_known_counts(input: &CharacterInput, diagnostics: &mut Vec<ComputationDiagnostic>) {
+    for class_level in &input.chosen.class_levels {
+        let class_id = class_level.class_id.as_str();
+        let Some(caster) = tabled_caster(class_id) else { continue };
+        if matches!(caster.slug, "oracle" | "inquisitor") {
+            continue;
+        }
+        let Some(table) = tabled_spells_known(class_id, class_level.level) else { continue };
+        let mut known_per_level = [0i16; 10];
+        for spell in input.chosen.spells_selected.iter().filter(|s| s.source_class_id == class_id && s.acquisition_mode == AcquisitionMode::Known) {
+            if let Some(level) = class_spell_levels::class_spell_level(class_id, &spell.spell_id) {
+                known_per_level[usize::from(level).min(9)] += 1;
+            }
+        }
+        let name = caster.name;
+        let over: Vec<String> = known_per_level
+            .iter()
+            .enumerate()
+            .filter(|(_, count)| **count > 0)
+            .filter_map(|(index, count)| {
+                let cap = table.get(index).copied().flatten().unwrap_or(0) + granted_spells_known(input, class_id, index);
+                (*count > cap).then(|| {
+                    format!("spell level {index} over-known: {count} distinct spells known but only {cap} slots available on the {name} Spells Known table")
+                })
+            })
+            .collect();
+        if !over.is_empty() {
+            diagnostics.push(ComputationDiagnostic {
+                id: format!("class_spell.{}.known_count.unsupported", caster.slug),
+                message: format!("{name} knows more spells than its table allows at {name} level {}: {}", class_level.level, over.join("; ")),
+                claim_blocking: true,
+            });
+        }
+    }
+}
+
 fn implement_schools(level: u8) -> i16 {
     2 + (i16::from(level) + 2) / 4
 }
@@ -556,3 +597,44 @@ const MAGUS_ROWS: &[Row] = &[
     (19, 33, &[5, 5, 5, 5, 5, 5, 4], &[]),
     (20, 34, &[5, 5, 5, 5, 5, 5, 5], &[]),
 ];
+
+#[cfg(test)]
+mod known_count_tests {
+    use super::{diagnose_tabled_caster_known_counts, tabled_spells_known};
+    use crate::rules_core::character_input::{load_character_input_fixture, AcquisitionMode, CharacterClassLevel, SelectedChoice, SpellSelection};
+    use crate::rules_core::pilot_compute::GRANTED_SPELLS_KNOWN_CHOICE_ID;
+    use crate::rules_core::rules_catalog::class_spell_levels::class_spell_list_entries;
+
+    /// Each of the ten, at the class level its table first opens 1st-level spells: knowing one more
+    /// 1st-level spell of its list than the table allows is refused, and a `spells_known` grant of
+    /// one lifts it.
+    #[test]
+    fn a_tabled_caster_knowing_one_spell_past_its_table_is_refused_and_a_spells_known_grant_lifts_it() {
+        for (slug, level) in [
+            ("summoner", 1), ("guardian_naga", 12), ("sorcerer_cleric_arcane", 1), ("spirit_naga", 10), ("medium", 4),
+            ("mesmerist", 1), ("occultist", 1), ("psychic", 1), ("psychic_detective", 1), ("spiritualist", 1),
+        ] {
+            let class_id = format!("class:{slug}");
+            let cap = tabled_spells_known(&class_id, level).and_then(|table| table.get(1).copied().flatten()).unwrap_or_else(|| panic!("{slug}: a 1st-level count at {level}"));
+            let list = class_spell_list_entries(&class_id).unwrap_or_else(|| panic!("{slug}: a spell list"));
+            let mut input = load_character_input_fixture(include_str!("../../../tests/fixtures/rules_core/pf1_human_fighter_level1_ge06_deterministic_input.txt"))
+                .character_input
+                .expect("the fixture loads");
+            input.chosen.class_levels = vec![CharacterClassLevel { class_id: class_id.clone(), level }];
+            input.chosen.spells_selected = list
+                .iter()
+                .filter(|(_, spell_level)| *spell_level == 1)
+                .take(usize::try_from(cap).unwrap() + 1)
+                .map(|(spell, _)| SpellSelection { spell_id: (*spell).to_owned(), source_class_id: class_id.clone(), acquisition_mode: AcquisitionMode::Known })
+                .collect();
+            let mut diagnostics = Vec::new();
+            diagnose_tabled_caster_known_counts(&input, &mut diagnostics);
+            assert!(diagnostics.len() == 1 && diagnostics[0].message.contains("over-known") && diagnostics[0].claim_blocking, "{slug}: {diagnostics:?}");
+
+            input.chosen.selected_choices.push(SelectedChoice { choice_set_id: GRANTED_SPELLS_KNOWN_CHOICE_ID.to_owned(), selection_id: format!("{class_id}:1:1") });
+            let mut diagnostics = Vec::new();
+            diagnose_tabled_caster_known_counts(&input, &mut diagnostics);
+            assert!(diagnostics.is_empty(), "{slug}: the grant lifts it: {diagnostics:?}");
+        }
+    }
+}

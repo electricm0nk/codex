@@ -1792,6 +1792,68 @@ mod tests {
         CreateCharacterRequest { class_id: WIZARD_CLASS_ID.to_owned(), ..request_for(character_id, level) }
     }
 
+    /// The casters with a spells-known table in `class_casting_tables` and no rule of their own class
+    /// code that the hub can hold: the add one past the 1st-level known count is refused, the
+    /// class-list switch does not lift it, and a `spells_known:<class>:1` grant admits it as the
+    /// class's own spell. Guardian Naga, Spirit Naga, Sorcerer/Cleric (Arcane) and Psychic Detective
+    /// reach no class chassis, so the hub refuses every change to one before any count; their rule is
+    /// `class_casting_tables`' own test.
+    #[test]
+    fn a_spell_past_the_known_count_of_a_tabled_caster_is_refused_the_class_list_switch_does_not_lift_it_and_a_spells_known_grant_does() {
+        use crate::character_custom::{load_character_custom_at_root, save_character_custom_at_root, CustomGrantDto};
+        use codex::rules_core::rules_catalog::class_spell_levels::class_spell_list_entries;
+        const AT: &str = "2026-12-05T00:00:00Z";
+        // The class level each first knows a 1st-level spell at (the Medium's table opens it at 4).
+        for (slug, level) in [("summoner", 1), ("medium", 4), ("mesmerist", 1), ("occultist", 1), ("psychic", 1), ("spiritualist", 1)] {
+            let class_id = format!("class:{slug}");
+            let root = tempdir(&format!("known-count-{slug}"));
+            let mut envelope = seed_envelope(&format!("known-count-{slug}"), level);
+            let request = CreateCharacterRequest {
+                class_id: class_id.clone(),
+                ability_scores: AbilityScoresDto { strength: 16, dexterity: 16, constitution: 16, intelligence: 16, wisdom: 16, charisma: 16 },
+                ..request_for(&format!("known-count-{slug}"), level)
+            };
+            envelope.character_input = compose_character_input(&request);
+            SavedCharacterStore::save(&envelope, &root).expect("save");
+            let held = |spell: &str| -> Vec<(String, AcquisitionMode)> {
+                let input = SavedCharacterStore::load(&root).unwrap().character_input;
+                input.chosen.spells_selected.into_iter().filter(|s| s.spell_id == spell).map(|s| (s.source_class_id, s.acquisition_mode)).collect()
+            };
+
+            let list = class_spell_list_entries(&class_id).unwrap_or_else(|| panic!("{slug}: the engine holds no spell list, so no spell of the class has a level to count"));
+            let mut refused = None;
+            for (spell, _) in list.iter().filter(|(_, spell_level)| *spell_level == 1) {
+                if !held(spell).is_empty() {
+                    continue;
+                }
+                match add_spell_selection_at_root(&root, spell, &class_id, AcquisitionMode::Known, AT).unwrap() {
+                    CreateCharacterResponse::Saved { .. } => continue,
+                    CreateCharacterResponse::Blocked { diagnostics } => {
+                        refused = Some((spell.to_string(), diagnostics));
+                        break;
+                    }
+                }
+            }
+            let (spell, diagnostics) = refused.unwrap_or_else(|| panic!("{slug}: every 1st-level spell was admitted"));
+            assert!(diagnostics.iter().any(|d| d.message.contains("over-known")), "{slug}: one over is refused by the count: {diagnostics:?}");
+            assert!(held(&spell).is_empty(), "{slug}: nothing saved");
+
+            let mut custom = load_character_custom_at_root(&root).unwrap();
+            custom.overrides.spells_outside_class_list = true;
+            save_character_custom_at_root(&root, &custom, AT).expect("the switch saves");
+            let response = add_spell_selection_at_root(&root, &spell, &class_id, AcquisitionMode::Known, AT).unwrap();
+            assert!(matches!(response, CreateCharacterResponse::Blocked { .. }), "{slug}: the class-list switch does not admit a spell past the count: {response:?}");
+            assert!(held(&spell).is_empty(), "{slug}: still nothing saved");
+
+            custom.grants.push(CustomGrantDto { id: "grant-0".to_owned(), label: "Boon".to_owned(), target: format!("spells_known:{slug}:1"), value: 1, reason: String::new() });
+            save_character_custom_at_root(&root, &custom, AT).expect("the grant saves");
+            let response = add_spell_selection_at_root(&root, &spell, &class_id, AcquisitionMode::Known, AT).unwrap();
+            assert!(matches!(response, CreateCharacterResponse::Saved { .. }), "{slug}: the grant admits it: {response:?}");
+            assert_eq!(held(&spell), vec![(class_id.clone(), AcquisitionMode::Known)], "{slug}: held as the class's own known spell");
+            std::fs::remove_dir_all(&root).ok();
+        }
+    }
+
     /// SD-36 F4a (acceptance F4.3): the seeds `compose_character_input` records for a class are
     /// exactly `class_seeds::canonical_seeds_for`'s, for every census class at every level of
     /// its own sweep -- the adapter keeps no seed table of its own. A non-Human race and no

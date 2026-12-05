@@ -165,6 +165,16 @@ const KNOWN_SPELL_CLASSES: ReadonlyArray<readonly [string, number, number]> = [
   ['inquisitor', 0, 6],
   ['hunter', 0, 6],
   ['bloodrager', 1, 4],
+  ['summoner', 0, 6],
+  ['guardian_naga', 0, 4],
+  ['spirit_naga', 0, 3],
+  ['sorcerer_cleric_arcane', 0, 9],
+  ['medium', 0, 4],
+  ['mesmerist', 0, 6],
+  ['occultist', 0, 6],
+  ['psychic', 0, 9],
+  ['psychic_detective', 0, 6],
+  ['spiritualist', 0, 6],
 ];
 
 export const GRANT_TARGETS: ReadonlyArray<{ value: string; label: string }> = [
@@ -179,7 +189,7 @@ export const GRANT_TARGETS: ReadonlyArray<{ value: string; label: string }> = [
   ...KNOWN_SPELL_CLASSES.flatMap(([name, lowest, highest]) =>
     Array.from({ length: highest - lowest + 1 }, (_, index) => ({
       value: `spells_known:${name}:${lowest + index}`,
-      label: `${titleCase(name)} spells known, level ${lowest + index} (count)`,
+      label: `${name.split('_').map(titleCase).join(' ')} spells known, level ${lowest + index} (count)`,
     })),
   ),
 ];

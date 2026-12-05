@@ -2092,6 +2092,7 @@ pub fn compute_pilot_base_chassis(input: &CharacterInput) -> PilotBaseChassisCom
     ground_caster_level_records(input, &mut explanations);
 
     class_casting_tables::explain_tabled_caster_spell_rows(input, &ability_modifiers, &mut explanations);
+    class_casting_tables::diagnose_tabled_caster_known_counts(input, &mut diagnostics);
 
     explain_human_pilot_race_seam(input, &ability_modifiers, &mut explanations, &mut diagnostics);
 

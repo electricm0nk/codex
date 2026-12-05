@@ -1051,6 +1051,13 @@ rules_tables_registry! {
         "pathfinder_unchained/summoner_features/UnchainedSummonerFeature" => PhantomData::<UnchainedSummonerFeatureRow>;
         "advanced_race_guide/class_spell_levels/ARG_CLASS_SPELL_LEVELS" => PhantomData::<(&'static str, Vec<(&'static str, u8)>)>;
         "class_spell_levels/STATIC_CLASS_SPELL_LISTS" => PhantomData::<ClassSpellListIndexRow>;
+        "apg/summoner_spell_list/SUMMONER_SPELL_LIST" => PhantomData::<(&'static str, u8)>;
+        "occult_adventures/medium_spell_list/MEDIUM_SPELL_LIST" => PhantomData::<(&'static str, u8)>;
+        "occult_adventures/mesmerist_spell_list/MESMERIST_SPELL_LIST" => PhantomData::<(&'static str, u8)>;
+        "occult_adventures/occultist_spell_list/OCCULTIST_SPELL_LIST" => PhantomData::<(&'static str, u8)>;
+        "occult_adventures/psychic_spell_list/PSYCHIC_SPELL_LIST" => PhantomData::<(&'static str, u8)>;
+        "occult_adventures/psychic_detective_spell_list/PSYCHIC_DETECTIVE_SPELL_LIST" => PhantomData::<(&'static str, u8)>;
+        "occult_adventures/spiritualist_spell_list/SPIRITUALIST_SPELL_LIST" => PhantomData::<(&'static str, u8)>;
         "monster_chassis/MONSTER_BOOKS" => PhantomData::<MonsterBookIndexRow>;
         "companion_chassis/COMPANION_BOOKS" => PhantomData::<CompanionBookIndexRow>;
     }

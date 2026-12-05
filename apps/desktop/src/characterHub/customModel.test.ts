@@ -77,6 +77,7 @@ function verifiesLabelsAndSummaries() {
   assertEqual(grantTargetLabel('feat_budget'), 'Feats (count)', 'the feat count add');
   assertEqual(grantTargetLabel('ability_pool:class_features'), 'Class feature picks (count)', 'an ability pool add, by sub-tab');
   assertEqual(grantTargetLabel('spells_known:sorcerer:1'), 'Sorcerer spells known, level 1 (count)', 'a spells known add, by class and spell level');
+  assertEqual(grantTargetLabel('spells_known:psychic_detective:6'), 'Psychic Detective spells known, level 6 (count)', 'a tabled caster with a known count is a grant target, its name in words');
   assertEqual(grantTargetLabel('spells_known:bloodrager:0'), 'spells_known:bloodrager:0', 'a Bloodrager knows no 0-level spells');
   assertEqual(customIsEmpty(EMPTY_CUSTOM), true, 'empty is empty');
   assertEqual(EMPTY_CUSTOM.conditions.length, 0, 'a new character has no conditions (the sheet shows Normal)');

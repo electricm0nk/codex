@@ -1,0 +1,1383 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "occult_adventures/spiritualist_spell_list/SPIRITUALIST_SPELL_LIST",
+  "licence": {
+    "license": "PI",
+    "book": "occult_adventures",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [
+      {
+        "row": 78,
+        "field": "0",
+        "term": "Nex"
+      }
+    ],
+    "redacted": []
+  },
+  "rows": [
+    [
+      "Absurdity",
+      2
+    ],
+    [
+      "Aid",
+      2
+    ],
+    [
+      "Alarm",
+      1
+    ],
+    [
+      "Alleviate Corruption",
+      6
+    ],
+    [
+      "Alter Winds",
+      1
+    ],
+    [
+      "Analyze Aura",
+      3
+    ],
+    [
+      "Analyze Dweomer",
+      6
+    ],
+    [
+      "Animate Dead",
+      3
+    ],
+    [
+      "Animate Dead (Lesser)",
+      2
+    ],
+    [
+      "Anti-Incorporeal Shell",
+      4
+    ],
+    [
+      "Anticipate Peril",
+      1
+    ],
+    [
+      "Appearance of Life",
+      3
+    ],
+    [
+      "Assume Appearance",
+      3
+    ],
+    [
+      "Assume Appearance (Greater)",
+      4
+    ],
+    [
+      "Augury",
+      2
+    ],
+    [
+      "Aura Alteration",
+      4
+    ],
+    [
+      "Aura Sight",
+      3
+    ],
+    [
+      "Aura of Doom",
+      4
+    ],
+    [
+      "Banishment",
+      6
+    ],
+    [
+      "Banshee Blast",
+      6
+    ],
+    [
+      "Bestow Curse",
+      3
+    ],
+    [
+      "Black Tentacles",
+      4
+    ],
+    [
+      "Bleaching Resistance",
+      4
+    ],
+    [
+      "Bleed",
+      0
+    ],
+    [
+      "Blindness/Deafness",
+      3
+    ],
+    [
+      "Bloodbath",
+      2
+    ],
+    [
+      "Blur",
+      2
+    ],
+    [
+      "Boneshaker",
+      2
+    ],
+    [
+      "Break Enchantment",
+      5
+    ],
+    [
+      "Breath of Life",
+      5
+    ],
+    [
+      "Burst of Adrenaline",
+      1
+    ],
+    [
+      "Burst of Insight",
+      1
+    ],
+    [
+      "Call Spirit",
+      5
+    ],
+    [
+      "Calm Spirit",
+      2
+    ],
+    [
+      "Catatonia",
+      2
+    ],
+    [
+      "Cause Fear",
+      1
+    ],
+    [
+      "Charge Object",
+      1
+    ],
+    [
+      "Chill Touch",
+      1
+    ],
+    [
+      "Circle of Death",
+      6
+    ],
+    [
+      "Clairaudience/Clairvoyance",
+      3
+    ],
+    [
+      "Cloak of Winds",
+      3
+    ],
+    [
+      "Cloudkill",
+      5
+    ],
+    [
+      "Commune with Texts",
+      6
+    ],
+    [
+      "Comprehend Languages",
+      1
+    ],
+    [
+      "Conditional Curse",
+      5
+    ],
+    [
+      "Confusion",
+      4
+    ],
+    [
+      "Conjuration Foil",
+      4
+    ],
+    [
+      "Contact Other Plane",
+      5
+    ],
+    [
+      "Contagious Zeal",
+      3
+    ],
+    [
+      "Create Undead",
+      6
+    ],
+    [
+      "Crushing Despair",
+      4
+    ],
+    [
+      "Cure Critical Wounds",
+      4
+    ],
+    [
+      "Cure Light Wounds",
+      1
+    ],
+    [
+      "Cure Moderate Wounds",
+      2
+    ],
+    [
+      "Cure Serious Wounds",
+      3
+    ],
+    [
+      "Curse (Major)",
+      5
+    ],
+    [
+      "Daze",
+      0
+    ],
+    [
+      "Death Knell",
+      2
+    ],
+    [
+      "Death Ward",
+      4
+    ],
+    [
+      "Deathwatch",
+      1
+    ],
+    [
+      "Debilitating Portent",
+      4
+    ],
+    [
+      "Decollate",
+      4
+    ],
+    [
+      "Decompose Corpse",
+      1
+    ],
+    [
+      "Detect Anxieties",
+      3
+    ],
+    [
+      "Detect Chaos",
+      1
+    ],
+    [
+      "Detect Charm",
+      1
+    ],
+    [
+      "Detect Desires",
+      3
+    ],
+    [
+      "Detect Evil",
+      1
+    ],
+    [
+      "Detect Good",
+      1
+    ],
+    [
+      "Detect Law",
+      1
+    ],
+    [
+      "Detect Magic",
+      0
+    ],
+    [
+      "Detect Magic (Greater)",
+      2
+    ],
+    [
+      "Detect Psychic Significance",
+      0
+    ],
+    [
+      "Detect Scrying",
+      4
+    ],
+    [
+      "Detect Thoughts",
+      2
+    ],
+    [
+      "Detect Undead",
+      1
+    ],
+    [
+      "Dimension Door",
+      4
+    ],
+    [
+      "Dimensional Anchor",
+      4
+    ],
+    [
+      "Discern Next of Kin",
+      1
+    ],
+    [
+      "Disfiguring Touch",
+      2
+    ],
+    [
+      "Disintegrate",
+      6
+    ],
+    [
+      "Dismissal",
+      5
+    ],
+    [
+      "Dispel Magic",
+      3
+    ],
+    [
+      "Dispel Magic (Greater)",
+      6
+    ],
+    [
+      "Displacement",
+      3
+    ],
+    [
+      "Disrupting Weapon",
+      5
+    ],
+    [
+      "Divination",
+      4
+    ],
+    [
+      "Dominate Person",
+      5
+    ],
+    [
+      "Doom",
+      1
+    ],
+    [
+      "Dream",
+      5
+    ],
+    [
+      "Echo",
+      1
+    ],
+    [
+      "Ectoplasmic Eruption",
+      6
+    ],
+    [
+      "Ectoplasmic Snare",
+      3
+    ],
+    [
+      "Emotive Block",
+      2
+    ],
+    [
+      "Endure Elements",
+      1
+    ],
+    [
+      "Enemy Hammer",
+      6
+    ],
+    [
+      "Enervation",
+      4
+    ],
+    [
+      "Entrap Spirit",
+      4
+    ],
+    [
+      "Erase Impressions",
+      4
+    ],
+    [
+      "Ethereal Envelope",
+      4
+    ],
+    [
+      "Ethereal Envelopment",
+      5
+    ],
+    [
+      "Ethereal Fists",
+      3
+    ],
+    [
+      "Etheric Shards",
+      4
+    ],
+    [
+      "Expeditious Retreat",
+      1
+    ],
+    [
+      "Eyebite",
+      6
+    ],
+    [
+      "False Future",
+      4
+    ],
+    [
+      "False Life",
+      2
+    ],
+    [
+      "False Life (Greater)",
+      4
+    ],
+    [
+      "False Vision",
+      5
+    ],
+    [
+      "Fear",
+      4
+    ],
+    [
+      "Feast on Fear",
+      5
+    ],
+    [
+      "Feather Fall",
+      1
+    ],
+    [
+      "Feeblemind",
+      5
+    ],
+    [
+      "Fickle Winds",
+      5
+    ],
+    [
+      "Find the Path",
+      6
+    ],
+    [
+      "Flesh Puppet",
+      3
+    ],
+    [
+      "Flesh Puppet Horde",
+      4
+    ],
+    [
+      "Flesh Wall",
+      5
+    ],
+    [
+      "Fly",
+      3
+    ],
+    [
+      "Force Punch",
+      3
+    ],
+    [
+      "Foster Hatred",
+      5
+    ],
+    [
+      "Free Spirit",
+      3
+    ],
+    [
+      "Freedom of Movement",
+      4
+    ],
+    [
+      "Gaseous Form",
+      3
+    ],
+    [
+      "Gentle Repose",
+      2
+    ],
+    [
+      "Getaway",
+      6
+    ],
+    [
+      "Ghost Brand",
+      4
+    ],
+    [
+      "Ghost Whip",
+      2
+    ],
+    [
+      "Ghoul Touch",
+      2
+    ],
+    [
+      "Glimpse of Truth",
+      5
+    ],
+    [
+      "Grasping Corpse",
+      1
+    ],
+    [
+      "Grave Words",
+      0
+    ],
+    [
+      "Guidance",
+      0
+    ],
+    [
+      "Harm",
+      6
+    ],
+    [
+      "Haste",
+      3
+    ],
+    [
+      "Heal",
+      6
+    ],
+    [
+      "Helping Hand",
+      3
+    ],
+    [
+      "Heroism",
+      3
+    ],
+    [
+      "Heroism (Greater)",
+      6
+    ],
+    [
+      "Hollow Heroism",
+      4
+    ],
+    [
+      "Hostile Levitation",
+      3
+    ],
+    [
+      "Howling Agony",
+      3
+    ],
+    [
+      "Hunger for Flesh",
+      4
+    ],
+    [
+      "Hunger for Flesh (Mass)",
+      6
+    ],
+    [
+      "Identify",
+      1
+    ],
+    [
+      "Imbue with Spell Ability",
+      4
+    ],
+    [
+      "Implant Urge",
+      1
+    ],
+    [
+      "Incorporeal Chains",
+      5
+    ],
+    [
+      "Inflict Critical Wounds",
+      4
+    ],
+    [
+      "Inflict Light Wounds",
+      1
+    ],
+    [
+      "Inflict Moderate Wounds",
+      2
+    ],
+    [
+      "Inflict Pain",
+      2
+    ],
+    [
+      "Inflict Pain (Mass)",
+      5
+    ],
+    [
+      "Inflict Serious Wounds",
+      3
+    ],
+    [
+      "Instigate Psychic Duel",
+      2
+    ],
+    [
+      "Invisibility",
+      2
+    ],
+    [
+      "Invisibility (Greater)",
+      4
+    ],
+    [
+      "Invisibility Purge",
+      3
+    ],
+    [
+      "Leashed Shackles",
+      6
+    ],
+    [
+      "Legend Lore",
+      6
+    ],
+    [
+      "Levitate",
+      2
+    ],
+    [
+      "Life Pact",
+      2
+    ],
+    [
+      "Light",
+      0
+    ],
+    [
+      "Locate Creature",
+      4
+    ],
+    [
+      "Locate Object",
+      2
+    ],
+    [
+      "Mage Armor",
+      1
+    ],
+    [
+      "Mage Hand",
+      0
+    ],
+    [
+      "Mage's Faithful Hound",
+      5
+    ],
+    [
+      "Mage's Private Sanctum",
+      5
+    ],
+    [
+      "Magic Circle against Chaos",
+      3
+    ],
+    [
+      "Magic Circle against Evil",
+      3
+    ],
+    [
+      "Magic Circle against Good",
+      3
+    ],
+    [
+      "Magic Circle against Law",
+      3
+    ],
+    [
+      "Magic Fang",
+      1
+    ],
+    [
+      "Magic Fang (Greater)",
+      3
+    ],
+    [
+      "Majestic Image",
+      4
+    ],
+    [
+      "Martial Telekinesis",
+      4
+    ],
+    [
+      "Mending",
+      0
+    ],
+    [
+      "Message",
+      0
+    ],
+    [
+      "Mind Fog",
+      5
+    ],
+    [
+      "Mind Swap",
+      4
+    ],
+    [
+      "Mindlink",
+      1
+    ],
+    [
+      "Mindlocked Messenger",
+      3
+    ],
+    [
+      "Mindwipe",
+      4
+    ],
+    [
+      "Minor Creation",
+      3
+    ],
+    [
+      "Mirror Transport",
+      4
+    ],
+    [
+      "Misdirection",
+      2
+    ],
+    [
+      "Mislead",
+      6
+    ],
+    [
+      "Necrostasis",
+      2
+    ],
+    [
+      "Neutralize Poison",
+      4
+    ],
+    [
+      "Nightmare",
+      5
+    ],
+    [
+      "Nondetection",
+      3
+    ],
+    [
+      "Object Possession",
+      5
+    ],
+    [
+      "Object Possession (Greater)",
+      6
+    ],
+    [
+      "Object Possession (Lesser)",
+      3
+    ],
+    [
+      "Object Reading",
+      2
+    ],
+    [
+      "Obscure Object",
+      3
+    ],
+    [
+      "Obscuring Mist",
+      1
+    ],
+    [
+      "Open/Close",
+      0
+    ],
+    [
+      "Overland Flight",
+      5
+    ],
+    [
+      "Pack Empathy",
+      3
+    ],
+    [
+      "Pain Strike",
+      3
+    ],
+    [
+      "Pain Strike (Mass)",
+      5
+    ],
+    [
+      "Phantasmal Asphyxiation",
+      4
+    ],
+    [
+      "Phantasmal Killer",
+      4
+    ],
+    [
+      "Phantasmal Web",
+      5
+    ],
+    [
+      "Phantom Blood",
+      1
+    ],
+    [
+      "Phantom Chariot",
+      4
+    ],
+    [
+      "Phantom Driver",
+      3
+    ],
+    [
+      "Phantom Steed",
+      2
+    ],
+    [
+      "Phantom Steed (Communal)",
+      4
+    ],
+    [
+      "Phantom Trap",
+      2
+    ],
+    [
+      "Pilfering Hand",
+      2
+    ],
+    [
+      "Planar Adaptation",
+      5
+    ],
+    [
+      "Plane Shift",
+      5
+    ],
+    [
+      "Possession",
+      4
+    ],
+    [
+      "Possession (Greater)",
+      6
+    ],
+    [
+      "Pox of Rumors",
+      5
+    ],
+    [
+      "Preserve",
+      1
+    ],
+    [
+      "Prognostication",
+      6
+    ],
+    [
+      "Protection from Arrows",
+      2
+    ],
+    [
+      "Protection from Chaos",
+      1
+    ],
+    [
+      "Protection from Energy",
+      3
+    ],
+    [
+      "Protection from Evil",
+      1
+    ],
+    [
+      "Protection from Good",
+      1
+    ],
+    [
+      "Protection from Law",
+      1
+    ],
+    [
+      "Protective Penumbra",
+      2
+    ],
+    [
+      "Prying Eyes",
+      5
+    ],
+    [
+      "Psychic Reading",
+      1
+    ],
+    [
+      "Purge Spirit",
+      2
+    ],
+    [
+      "Quick Change",
+      2
+    ],
+    [
+      "Raise Dead",
+      5
+    ],
+    [
+      "Ray of Exhaustion",
+      3
+    ],
+    [
+      "Read Magic",
+      0
+    ],
+    [
+      "Red Hand of the Killer",
+      4
+    ],
+    [
+      "Remote Viewing",
+      5
+    ],
+    [
+      "Remove Blindness/Deafness",
+      3
+    ],
+    [
+      "Remove Curse",
+      3
+    ],
+    [
+      "Remove Disease",
+      3
+    ],
+    [
+      "Remove Fear",
+      1
+    ],
+    [
+      "Remove Paralysis",
+      2
+    ],
+    [
+      "Remove Sickness",
+      1
+    ],
+    [
+      "Repair Undead (Mass)",
+      5
+    ],
+    [
+      "Repulsion",
+      6
+    ],
+    [
+      "Resist Energy",
+      2
+    ],
+    [
+      "Resistance",
+      0
+    ],
+    [
+      "Restoration",
+      4
+    ],
+    [
+      "Restoration (Lesser)",
+      2
+    ],
+    [
+      "Riding Possession",
+      3
+    ],
+    [
+      "Rigor Mortis",
+      3
+    ],
+    [
+      "Sanctify Corpse",
+      1
+    ],
+    [
+      "Sanctuary",
+      1
+    ],
+    [
+      "Sands of Time",
+      3
+    ],
+    [
+      "Scare",
+      2
+    ],
+    [
+      "Scarify",
+      1
+    ],
+    [
+      "Scrying",
+      5
+    ],
+    [
+      "Sealed Life",
+      3
+    ],
+    [
+      "Sealed Life (Greater)",
+      6
+    ],
+    [
+      "Secret Chest",
+      5
+    ],
+    [
+      "See Invisibility",
+      2
+    ],
+    [
+      "Seek Thoughts",
+      3
+    ],
+    [
+      "Selective Alarm",
+      3
+    ],
+    [
+      "Sending",
+      5
+    ],
+    [
+      "Sense Fear",
+      2
+    ],
+    [
+      "Sessile Spirit",
+      3
+    ],
+    [
+      "Shadow Body",
+      5
+    ],
+    [
+      "Shadow Conjuration",
+      4
+    ],
+    [
+      "Shadow Evocation",
+      5
+    ],
+    [
+      "Shadow Step",
+      4
+    ],
+    [
+      "Shadow Walk",
+      6
+    ],
+    [
+      "Shadow of Doubt",
+      4
+    ],
+    [
+      "Shield",
+      1
+    ],
+    [
+      "Shifted Steps",
+      2
+    ],
+    [
+      "Slay Living",
+      5
+    ],
+    [
+      "Slough",
+      4
+    ],
+    [
+      "Slow",
+      3
+    ],
+    [
+      "Solid Fog",
+      4
+    ],
+    [
+      "Soul Vault",
+      2
+    ],
+    [
+      "Speak with Dead",
+      3
+    ],
+    [
+      "Speak with Haunt",
+      4
+    ],
+    [
+      "Spectral Hand",
+      2
+    ],
+    [
+      "Spell Immunity",
+      4
+    ],
+    [
+      "Spell Resistance",
+      5
+    ],
+    [
+      "Spirit-Bound Blade",
+      3
+    ],
+    [
+      "Spiritual Ally",
+      4
+    ],
+    [
+      "Spiritual Weapon",
+      2
+    ],
+    [
+      "Stabilize",
+      0
+    ],
+    [
+      "Status",
+      2
+    ],
+    [
+      "Stricken Heart",
+      2
+    ],
+    [
+      "Suffocation",
+      5
+    ],
+    [
+      "Summon Monster I",
+      1
+    ],
+    [
+      "Summon Monster II",
+      2
+    ],
+    [
+      "Summon Monster III",
+      3
+    ],
+    [
+      "Summon Monster IV",
+      4
+    ],
+    [
+      "Summon Monster V",
+      5
+    ],
+    [
+      "Summon Monster VI",
+      6
+    ],
+    [
+      "Surmount Affliction",
+      2
+    ],
+    [
+      "Tail Current",
+      3
+    ],
+    [
+      "Tailwind",
+      3
+    ],
+    [
+      "Telekinesis",
+      5
+    ],
+    [
+      "Telekinetic Charge",
+      4
+    ],
+    [
+      "Telekinetic Maneuver",
+      4
+    ],
+    [
+      "Telekinetic Projectile",
+      0
+    ],
+    [
+      "Telempathic Projection",
+      1
+    ],
+    [
+      "Telepathic Bond",
+      5
+    ],
+    [
+      "Telepathy",
+      6
+    ],
+    [
+      "Teleport",
+      5
+    ],
+    [
+      "Terrible Remorse",
+      4
+    ],
+    [
+      "Thoughtsense",
+      4
+    ],
+    [
+      "Tongues",
+      3
+    ],
+    [
+      "Torpid Reanimation",
+      4
+    ],
+    [
+      "Touch of Gracelessness",
+      1
+    ],
+    [
+      "Touch of Idiocy",
+      2
+    ],
+    [
+      "Transformation",
+      6
+    ],
+    [
+      "Treacherous Teleport",
+      6
+    ],
+    [
+      "True Seeing",
+      6
+    ],
+    [
+      "Twilight Haze",
+      2
+    ],
+    [
+      "Twilight Knife",
+      3
+    ],
+    [
+      "Undead Anatomy I",
+      3
+    ],
+    [
+      "Undead Anatomy II",
+      5
+    ],
+    [
+      "Undead Anatomy III",
+      6
+    ],
+    [
+      "Undeath to Death",
+      6
+    ],
+    [
+      "Unliving Rage",
+      3
+    ],
+    [
+      "Unseen Servant",
+      1
+    ],
+    [
+      "Unshakable Zeal",
+      6
+    ],
+    [
+      "Unwilling Shield",
+      6
+    ],
+    [
+      "Vampiric Shadow Shield",
+      5
+    ],
+    [
+      "Vampiric Touch",
+      3
+    ],
+    [
+      "Ventriloquism",
+      1
+    ],
+    [
+      "Vicarious View",
+      4
+    ],
+    [
+      "Virtue",
+      0
+    ],
+    [
+      "Voluminous Vocabulary",
+      3
+    ],
+    [
+      "Waft",
+      5
+    ],
+    [
+      "Wall of Ectoplasm",
+      5
+    ],
+    [
+      "Wall of Sound",
+      5
+    ],
+    [
+      "Waves of Blood",
+      3
+    ],
+    [
+      "Waves of Fatigue",
+      5
+    ],
+    [
+      "Wind Wall",
+      3
+    ],
+    [
+      "With the Wind",
+      2
+    ],
+    [
+      "Withdraw Affliction",
+      6
+    ],
+    [
+      "Wither Limb",
+      5
+    ]
+  ]
+}

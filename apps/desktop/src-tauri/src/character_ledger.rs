@@ -967,7 +967,7 @@ mod tests {
     fn ledger_migration_every_class_with_a_spell_list_can_place_a_spell() {
         let fixture = load_sweep_fixture().expect("census fixture");
         let classes: Vec<&str> = classes_with_spell_lists().into_iter().chain(["class:oracle"]).collect();
-        assert_eq!(classes.len(), 18, "the 17 lists and the Oracle, on the Cleric's: {classes:?}");
+        assert_eq!(classes.len(), 28, "the 27 lists and the Oracle, on the Cleric's: {classes:?}");
         for class_id in classes {
             let slug = class_id.strip_prefix("class:").unwrap_or(class_id);
             let at_levels = [input_for(&fixture, slug, 10), input_for(&fixture, slug, 20)];
