@@ -1,0 +1,291 @@
+#!/usr/bin/env bash
+#
+# run_tests.sh — the one door for test runs: a free test guest first, this box otherwise.
+#
+#   scripts/run_tests.sh [--clean] [--tree DIR] -- <command> [args...]
+#   scripts/run_tests.sh --usage
+#
+# The command (a `cargo test ...`, `npm test`, a `scripts/verify.sh` mode, a smoke run) runs in the tree
+# (default: the git tree of the current directory). The door takes the first guest whose lock is free and
+# that answers ssh within 20 s, sends it the tree's HEAD commit (plus any uncommitted change, as a
+# snapshot commit) as a git bundle over ssh, runs the command there, and streams the output back. When
+# every guest is held or does not answer, the same command runs here at once, after the box has fewer
+# than 3 cargo processes. Either way the caller gets the command's real exit code, and one result file
+# (host, guest, SHA, command, exit code, seconds, reason) is written under $RUN_TESTS_STATE/results.
+#
+# A guest keeps its checkout and build folder between runs. `--clean` wipes the guest first with its
+# webhook reset (the merge checks use it): refused while a deploy of the guests' host is running or a
+# cargo process runs on the guest; the reset counts as started only when the answer carries
+# X-Semaphore-Task-Id (no retry); then the door waits for the guest's new SSH host key and drops the old
+# one from known_hosts. Secrets are read from Vault at run time, held in memory, and never printed.
+#
+# `--usage` prints, from the result files: runs on a guest, runs local, and local runs by reason. A local
+# run while a guest was free (`local: guest free`) is a defect.
+#
+# Configuration (environment, else the file $RUN_TESTS_CONFIG, default ~/.config/codex/test-guests.env;
+# nothing about the lab is written in this script):
+#   RUN_TESTS_GUESTS            "name=user@host:port:resetfield ..." in the order they are tried; empty = none
+#   RUN_TESTS_RESET_SECRET      Vault KV path <mount>/<path> holding the reset fields, `header`, `integration_token`
+#   RUN_TESTS_VAULT_ENV         AppRole file (VAULT_ADDR, VAULT_ROLE_ID, VAULT_SECRET_ID)
+#   RUN_TESTS_DEPLOY_REPO, RUN_TESTS_DEPLOY_WORKFLOW   the GitHub workflow a reset must not overlap
+#   RUN_TESTS_STATE (~/.local/state/codex-run-tests), RUN_TESTS_LOCK_LIMIT (14400 s),
+#   RUN_TESTS_MAX_CARGO (3), RUN_TESTS_LOCAL_WAIT (2400 s), RUN_TESTS_RESET_WAIT (600 s)
+
+set -uo pipefail
+
+CONFIG=${RUN_TESTS_CONFIG:-$HOME/.config/codex/test-guests.env}
+# shellcheck source=/dev/null
+[[ -z "${RUN_TESTS_GUESTS+set}" && -f "$CONFIG" ]] && . "$CONFIG"
+GUESTS=${RUN_TESTS_GUESTS:-}
+STATE=${RUN_TESTS_STATE:-$HOME/.local/state/codex-run-tests}
+LOCK_LIMIT=${RUN_TESTS_LOCK_LIMIT:-14400}
+MAX_CARGO=${RUN_TESTS_MAX_CARGO:-3}
+LOCAL_WAIT=${RUN_TESTS_LOCAL_WAIT:-2400}
+RESET_WAIT=${RUN_TESTS_RESET_WAIT:-600}
+SSH_OPTS=(-o BatchMode=yes -o ConnectTimeout=20 -o StrictHostKeyChecking=accept-new -o ServerAliveInterval=30 -o ServerAliveCountMax=6)
+
+die() { printf 'run_tests.sh: %s\n' "$1" >&2; exit "${2:-2}"; }
+say() { printf 'run_tests.sh: %s\n' "$1" >&2; }
+
+usage_report() {
+    python3 -I - "$STATE/results" <<'PY'
+import collections, json, pathlib, sys
+rows = []
+for p in sorted(pathlib.Path(sys.argv[1]).glob("*.json")):
+    try:
+        rows.append(json.loads(p.read_text()))
+    except ValueError:
+        pass
+def why(r):
+    states = set(r.get("guests", {}).values())
+    if not states:
+        return "no guest configured"
+    if states - {"held", "down"}:
+        return "guest free"
+    return {frozenset({"held"}): "guests held", frozenset({"down"}): "guests down"}.get(frozenset(states), "held and down")
+guest = [r for r in rows if r["host"] == "guest"]
+local = [r for r in rows if r["host"] == "local"]
+starts = sorted(r["start"] for r in rows)
+print(f"runs: {len(rows)}" + (f", from {starts[0]} to {starts[-1]}" if starts else ""))
+per = collections.Counter(r["guest"] for r in guest)
+print(f"runs on a guest: {len(guest)}" + (" (" + ", ".join(f"{k}: {v}" for k, v in sorted(per.items())) + ")" if per else ""))
+print(f"runs local: {len(local)}")
+reasons = collections.Counter(why(r) for r in local)
+for k in ("guest free", "guests held", "guests down", "held and down", "no guest configured"):
+    print(f"local: {k}: {reasons[k]}")
+PY
+}
+
+CLEAN=0
+TREE=""
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        --usage) usage_report; exit $? ;;
+        --clean) CLEAN=1 ;;
+        --tree) [[ $# -ge 2 ]] || die "--tree needs a directory"; TREE=$2; shift ;;
+        --) shift; break ;;
+        -h|--help) sed -n '3,33p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0 ;;
+        *) die "unknown argument: $1 (the command goes after --)" ;;
+    esac
+    shift
+done
+[[ $# -gt 0 ]] || die "no command given (scripts/run_tests.sh [--clean] [--tree DIR] -- <command>)"
+TREE=$(cd -- "${TREE:-.}" && git rev-parse --show-toplevel 2>/dev/null) || die "not a git tree: ${TREE:-.}"
+TNAME=$(basename -- "$TREE" | tr -c 'A-Za-z0-9._\n-' '_')
+SHA=$(git -C "$TREE" rev-parse HEAD) || die "the tree has no commit"
+DIRTY=false
+[[ -n "$(git -C "$TREE" status --porcelain)" ]] && DIRTY=true
+PUSHED=false
+[[ -n "$(git -C "$TREE" for-each-ref --contains "$SHA" --count=1 refs/remotes)" ]] && PUSHED=true
+
+mkdir -p "$STATE/locks" "$STATE/results" "$STATE/logs" || die "cannot write $STATE"
+RUN_ID="$(date -u +%Y%m%dT%H%M%SZ)-$$"
+LOG="$STATE/logs/$RUN_ID.log"
+START_ISO=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+START_S=$(date +%s)
+
+declare -A STATES=()
+declare -A SPEC_TARGET=() SPEC_PORT=() SPEC_FIELD=()
+ORDER=()
+CHOSEN=""
+TMP_REF=""
+
+cleanup() {
+    [[ -n "$CHOSEN" ]] && rm -rf -- "$STATE/locks/$CHOSEN.lock"
+    [[ -n "$TMP_REF" ]] && git -C "$TREE" update-ref -d "$TMP_REF" 2>/dev/null
+}
+trap cleanup EXIT
+trap 'exit 130' INT TERM
+
+gssh() { local g=$1; shift; ssh -p "${SPEC_PORT[$g]}" "${SSH_OPTS[@]}" "${SPEC_TARGET[$g]}" "$@"; }
+
+write_result() {  # host guest exit reason
+    RT_HOST=$1 RT_GUEST=$2 RT_EXIT=$3 RT_REASON=$4 RT_ID=$RUN_ID RT_TREE=$TREE RT_SHA=$SHA RT_DIRTY=$DIRTY \
+    RT_PUSHED=$PUSHED RT_START=$START_ISO RT_SECONDS=$(( $(date +%s) - START_S )) RT_LOG=$LOG RT_CLEAN=$CLEAN \
+    RT_GUESTS="$(for g in "${ORDER[@]}"; do [[ -n "${STATES[$g]:-}" ]] && printf '%s=%s\n' "$g" "${STATES[$g]}"; done)" \
+    python3 -I - "$STATE/results/$RUN_ID.json" "${CMD[@]}" <<'PY'
+import json, os, sys
+e = os.environ
+json.dump({
+    "id": e["RT_ID"], "host": e["RT_HOST"], "guest": e["RT_GUEST"] or None, "tree": e["RT_TREE"],
+    "sha": e["RT_SHA"], "dirty": e["RT_DIRTY"] == "true", "pushed": e["RT_PUSHED"] == "true",
+    "command": sys.argv[2:], "exit": int(e["RT_EXIT"]), "seconds": int(e["RT_SECONDS"]),
+    "start": e["RT_START"], "reason": e["RT_REASON"], "clean": e["RT_CLEAN"] == "1", "log": e["RT_LOG"],
+    "guests": dict(l.split("=", 1) for l in e["RT_GUESTS"].splitlines() if l),
+}, open(sys.argv[1], "w"), indent=1)
+PY
+}
+
+CMD=("$@")
+
+# --- pick a guest: the first whose lock is free and that answers; never wait for one ---
+for spec in $GUESTS; do
+    g=${spec%%=*}; rest=${spec#*=}
+    SPEC_TARGET[$g]=${rest%%:*}; rest=${rest#*:}; SPEC_PORT[$g]=${rest%%:*}; SPEC_FIELD[$g]=${rest#*:}
+    ORDER+=("$g")
+    lock="$STATE/locks/$g.lock"
+    if ! mkdir "$lock" 2>/dev/null; then
+        STATES[$g]=held
+        started=$(cat "$lock/start" 2>/dev/null || echo 0)
+        if (( $(date +%s) - ${started:-0} > LOCK_LIMIT )); then
+            say "guest $g: its lock is older than its limit (${LOCK_LIMIT} s); held by: $(tr '\n' ' ' <"$lock/holder" 2>/dev/null); not taken — remove $lock by hand once that run is gone"
+        fi
+        continue
+    fi
+    printf 'pid %s on %s\ntree %s\ncommand %s\n' "$$" "$(hostname)" "$TREE" "${CMD[*]}" >"$lock/holder"
+    date +%s >"$lock/start"
+    if probe=$(timeout 25 ssh -p "${SPEC_PORT[$g]}" "${SSH_OPTS[@]}" "${SPEC_TARGET[$g]}" true </dev/null 2>&1); then
+        STATES[$g]=free; CHOSEN=$g; break
+    fi
+    STATES[$g]=down
+    say "guest $g does not answer: $(printf '%s' "$probe" | tail -n 1)"
+    rm -rf -- "$lock"
+done
+
+# --- the wipe (--clean): webhook reset, then the new host key ---
+reset_guest() {
+    local g=$1 host port old new waited n
+    host=${SPEC_TARGET[$g]#*@}; port=${SPEC_PORT[$g]}
+    [[ -n "${RUN_TESTS_DEPLOY_REPO:-}" && -n "${RUN_TESTS_DEPLOY_WORKFLOW:-}" ]] \
+        || { say "--clean: no deploy check configured (RUN_TESTS_DEPLOY_REPO, RUN_TESTS_DEPLOY_WORKFLOW); not resetting"; return 1; }
+    for st in in_progress queued; do
+        n=$(gh run list -R "$RUN_TESTS_DEPLOY_REPO" --workflow "$RUN_TESTS_DEPLOY_WORKFLOW" --status "$st" --json databaseId --jq length 2>/dev/null) \
+            || { say "--clean: could not read the deploy runs; not resetting"; return 1; }
+        [[ "$n" == 0 ]] || { say "--clean: a '$RUN_TESTS_DEPLOY_WORKFLOW' deploy run is $st; not resetting"; return 1; }
+    done
+    n=$(gssh "$g" 'pgrep -x cargo | wc -l' </dev/null 2>/dev/null) || { say "--clean: guest $g did not answer"; return 1; }
+    [[ "$n" == 0 ]] || { say "--clean: guest $g runs $n cargo processes; not resetting"; return 1; }
+    old=$(ssh-keyscan -p "$port" -t ed25519 "$host" 2>/dev/null | awk '{print $3}')
+    [[ -n "$old" ]] || { say "--clean: could not read guest $g's host key"; return 1; }
+    RESET_FIELD=${SPEC_FIELD[$g]} python3 -I - <<'PY' || return 1
+import json, os, sys, urllib.request
+def fail(msg):
+    print(f"run_tests.sh: --clean: {msg}", file=sys.stderr); sys.exit(1)
+try:
+    env = {}
+    for line in open(os.environ["RUN_TESTS_VAULT_ENV"]):
+        line = line.strip()
+        if "=" in line and not line.startswith("#"):
+            k, v = line.split("=", 1)
+            env[k.replace("export ", "").strip()] = v.strip().strip("'\"")
+    addr = env["VAULT_ADDR"].rstrip("/")
+    mount, _, path = os.environ["RUN_TESTS_RESET_SECRET"].partition("/")
+    def vault(method, p, body=None, token=None):
+        req = urllib.request.Request(addr + p, method=method, data=None if body is None else json.dumps(body).encode())
+        req.add_header("Content-Type", "application/json")
+        if token:
+            req.add_header("X-Vault-Token", token)
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return json.load(r)
+    tok = vault("POST", "/v1/auth/approle/login", {"role_id": env["VAULT_ROLE_ID"], "secret_id": env["VAULT_SECRET_ID"]})["auth"]["client_token"]
+    s = vault("GET", f"/v1/{mount}/data/{path}", token=tok)["data"]["data"]
+    req = urllib.request.Request(s[os.environ["RESET_FIELD"]].strip(), method="POST", data=b"{}")
+    req.add_header("Content-Type", "application/json")
+    req.add_header(s["header"].strip(), s["integration_token"].strip())
+    with urllib.request.urlopen(req, timeout=30) as r:
+        status, task = r.status, r.headers.get("X-Semaphore-Task-Id")
+except Exception as e:  # the message can carry the address: name the kind only
+    fail(f"the reset call failed ({type(e).__name__}{' ' + str(e.code) if hasattr(e, 'code') else ''}); not retried")
+if not task:
+    fail(f"the reset answered {status} without X-Semaphore-Task-Id: it did not start; not retried")
+print(f"run_tests.sh: --clean: reset started (task {task.strip()[:12]})", file=sys.stderr)
+PY
+    waited=0
+    while :; do
+        new=$(ssh-keyscan -p "$port" -t ed25519 "$host" 2>/dev/null | awk '{print $3}')
+        [[ -n "$new" && "$new" != "$old" ]] && break
+        (( waited >= RESET_WAIT )) && { say "--clean: guest $g's host key did not change within ${RESET_WAIT} s"; return 1; }
+        sleep 5; waited=$(( waited + 5 ))
+    done
+    say "--clean: guest $g has a new host key after ${waited} s; dropping the old one"
+    ssh-keygen -R "[$host]:$port" >/dev/null 2>&1
+    until gssh "$g" 'test -x "$HOME/.cargo/bin/cargo"' </dev/null >/dev/null 2>&1; do
+        (( waited >= RESET_WAIT )) && { say "--clean: guest $g did not come back within ${RESET_WAIT} s"; return 1; }
+        sleep 5; waited=$(( waited + 5 ))
+    done
+}
+
+if (( CLEAN )); then
+    [[ -n "$CHOSEN" ]] || die "--clean needs a guest and none is free and answering; nothing was run" 70
+    reset_guest "$CHOSEN" || exit 70
+fi
+
+# --- send the tree to the guest: HEAD, or a snapshot commit of the uncommitted tree on top of it ---
+sync_guest() {
+    local g=$1 snap=$SHA idx tree have basis=() s
+    if [[ "$DIRTY" == true ]]; then
+        # A throwaway index, so the caller's staging area is untouched.
+        idx=$(mktemp) && cp "$(cd "$TREE" && realpath "$(git rev-parse --git-path index)")" "$idx" || return 1
+        GIT_INDEX_FILE=$idx git -C "$TREE" add --all && tree=$(GIT_INDEX_FILE=$idx git -C "$TREE" write-tree) \
+            && snap=$(git -C "$TREE" -c user.name=run_tests -c user.email=run-tests@localhost commit-tree -p "$SHA" -m "uncommitted tree" "$tree")
+        s=$?; rm -f "$idx"; (( s == 0 )) || return 1
+    fi
+    have=$(gssh "$g" "mkdir -p ~/trees && { [ -d ~/codex.git ] || git init -q --bare ~/codex.git; } && if git -C ~/codex.git cat-file -e $snap^{commit} 2>/dev/null; then echo HAVE; else git -C ~/codex.git for-each-ref --format='%(objectname)'; fi" </dev/null) || return 1
+    if [[ "$have" != HAVE ]]; then
+        for s in $have; do git -C "$TREE" cat-file -e "$s^{commit}" 2>/dev/null && basis+=("^$s"); done
+        TMP_REF="refs/run-tests/$TNAME-$$"
+        git -C "$TREE" update-ref "$TMP_REF" "$snap" || return 1
+        git -C "$TREE" bundle create -q - "$TMP_REF" "${basis[@]}" \
+            | gssh "$g" "cat > ~/sync.bundle && git -C ~/codex.git fetch -q ~/sync.bundle +$TMP_REF:refs/heads/$TNAME; s=\$?; rm -f ~/sync.bundle; exit \$s"
+        (( PIPESTATUS[0] == 0 && PIPESTATUS[1] == 0 )) || return 1
+        git -C "$TREE" update-ref -d "$TMP_REF"; TMP_REF=""
+    fi
+    gssh "$g" "{ [ -d ~/trees/$TNAME ] || git -C ~/codex.git worktree add -q --detach ~/trees/$TNAME $snap; } && cd ~/trees/$TNAME && git checkout -q -f --detach $snap && git clean -fdq" </dev/null
+}
+
+RC=0
+if [[ -n "$CHOSEN" ]] && ! sync_guest "$CHOSEN"; then
+    say "could not send the tree to guest $CHOSEN; running here"
+    STATES[$CHOSEN]="sync failed"
+    rm -rf -- "$STATE/locks/$CHOSEN.lock"; CHOSEN=""
+fi
+
+if [[ -n "$CHOSEN" ]]; then
+    say "running on guest $CHOSEN at $SHA$([[ $DIRTY == true ]] && echo ' plus the uncommitted tree')"
+    # shortcut: the guest image has no mold, so the repo's mold link flag is dropped there (RUSTFLAGS set,
+    # even empty, makes cargo skip the config's rustflags); install mold in the gold image to drop this.
+    remote="cd ~/trees/$TNAME && export PATH=\"\$HOME/.cargo/bin:\$PATH\" CARGO_TARGET_DIR=\"\$HOME/cargo-target/$TNAME\" \
+&& { command -v ld.mold >/dev/null || export RUSTFLAGS=; } \
+&& { [ ! -f scripts/fetch-pcgen-oracle.sh ] || [ -d \"\$HOME/workspace/repos/pcgen\" ] || bash scripts/fetch-pcgen-oracle.sh --quiet >/dev/null 2>&1 || true; } \
+&& exec $(printf '%q ' "${CMD[@]}")"
+    gssh "$CHOSEN" "$remote" </dev/null 2>&1 | tee "$LOG"
+    RC=${PIPESTATUS[0]}
+    write_result guest "$CHOSEN" "$RC" ""
+    exit "$RC"
+fi
+
+if [[ -z "$GUESTS" ]]; then
+    REASON="no guest configured"
+else
+    REASON=$(for g in "${ORDER[@]}"; do printf '%s %s, ' "$g" "${STATES[$g]}"; done); REASON=${REASON%, }
+fi
+say "running here ($REASON)"
+waited=0
+while (( $(pgrep -x cargo | awk 'END{print NR}') >= MAX_CARGO )); do
+    (( waited >= LOCAL_WAIT )) && die "this box kept ${MAX_CARGO}+ cargo processes for ${LOCAL_WAIT} s; nothing was run" 75
+    sleep 60; waited=$(( waited + 60 ))
+done
+( cd "$TREE" && exec "${CMD[@]}" ) 2>&1 | tee "$LOG"
+RC=${PIPESTATUS[0]}
+write_result local "" "$RC" "$REASON"
+exit "$RC"

@@ -56,11 +56,23 @@ const makeSemaphore = (size) => {
       w.resolve(() => { free += w.n; pump() })
     }
   }
-  return { acquire: (n) => new Promise((resolve) => { queue.push({ n, resolve }); pump() }) }
+  return {
+    acquire: (n) => new Promise((resolve) => { queue.push({ n, resolve }); pump() }),
+    // Takes n slots only if they are free now and nobody is queued; never waits.
+    tryAcquire: (n) => {
+      if (queue.length || n > free) return null
+      free -= n
+      return () => { free += n; pump() }
+    },
+  }
 }
 // Script-held controls (workflow-instruction.md §2). Every card takes them in ONE fixed order
 // (lane, gate, hub, sheet, data, cargo), so two cards can never wait on each other.
 const cargo = makeSemaphore(3)
+// Slots four and five: one per test guest (decisions.md §11e). A `cargo: all` card takes a free guest slot instead of
+// the three local slots, so the lanes here keep going during a merge check; its runs go through scripts/run_tests.sh,
+// which takes the guest, or runs here under the 3-cargo limit when no guest answers.
+const guest = makeSemaphore(2)
 const tokens = { gate: makeSemaphore(1), hub: makeSemaphore(1), sheet: makeSemaphore(1) }
 const dataLock = makeSemaphore(1)
 const shardPool = makeSemaphore(8)
@@ -91,7 +103,7 @@ const lockLine = (c) => {
 
 const workPrompt = (c, extra) => [
   bind(c),
-  `YOUR CARD: ${c.id} — ${c.title}. Lane: ${c.lane}. Run tag: ${RUN}. Tokens you hold for this whole turn: ${c.tokens.length ? c.tokens.join(', ') : 'none'}${c.data ? '; you are the only writer in data/' : ''}. Cargo slots you hold: ${c.cargo === 'all' ? 'all 3' : c.cargo === '1' ? '1' : 'none (run no cargo command)'}.`,
+  `YOUR CARD: ${c.id} — ${c.title}. Lane: ${c.lane}. Run tag: ${RUN}. Tokens you hold for this whole turn: ${c.tokens.length ? c.tokens.join(', ') : 'none'}${c.data ? '; you are the only writer in data/' : ''}. Cargo slots you hold: ${c.onGuest ? 'a guest slot (four or five), not the 3 local ones: run every cargo and test command through scripts/run_tests.sh, which takes a free guest and, when none answers, runs here only under the 3-cargo limit' : c.cargo === 'all' ? 'all 3' : c.cargo === '1' ? '1' : 'none (run no cargo command)'}.`,
   lockLine(c),
   `YOUR KANBAN ROW (${PKG}/kanban.md):\n${c.row}`,
   `YOUR CARD'S SECTION (epic-breakdown.md):\n${sectionText(c)}`,
@@ -203,7 +215,9 @@ const runCard = async (c) => {
   releases.push(await laneLock(c.lane).acquire(1))
   for (const t of ['gate', 'hub', 'sheet']) if (c.tokens.includes(t)) releases.push(await tokens[t].acquire(1))
   if (c.data) releases.push(await dataLock.acquire(1))
-  if (c.cargo === 'all') releases.push(await cargo.acquire(3))
+  const guestSlot = c.cargo === 'all' ? guest.tryAcquire(1) : null
+  if (guestSlot) { releases.push(guestSlot); c = { ...c, onGuest: true } }
+  else if (c.cargo === 'all') releases.push(await cargo.acquire(3))
   else if (c.cargo === '1') releases.push(await cargo.acquire(1))
   try {
     let res = null

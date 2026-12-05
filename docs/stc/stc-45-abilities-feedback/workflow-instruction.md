@@ -91,6 +91,11 @@ ENVIRONMENT (STC-45, binding — every rule here applies to you):
   /tmp; never shared across trees; never $HOME/cargo-target/release-check (the release check's own).
 - source scripts/compile-cache.sh   # after the export above: the shared compile cache. `ld.mold` must be on PATH.
 - DISK FIRST: `df -h /` before any build; a full sweep needs ~24 G free; if less, stop and report.
+- TESTS GO THROUGH THE DOOR: run every test command (a `cargo test`, `npm test`, a smoke run) as
+  `scripts/run_tests.sh -- <command>`; `scripts/verify.sh` goes through it unless given `--local`. The door takes a
+  free test guest (test-01, test-02) and runs here, under the 3-cargo limit, only when both are held or do not
+  answer; it never waits for a guest. The receipt names the host from its result file. `--clean` (a fresh guest)
+  is for the merge checks and E7.1 only.
 - AT MOST 3 CARGO PROCESSES on the box: before any cargo command, `pgrep -x cargo | awk 'END{print NR}'` must
   print < 3 (process NAME, never `pgrep -f`); else poll every 60 s inside this turn, up to 40 min.
   A TIMING is taken on a sample (one crate or one test program), on a quiet box, and its JSON says `busy`.

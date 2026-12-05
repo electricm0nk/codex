@@ -14,7 +14,7 @@ tier (`scripts/slow-tier.tsv`); `run_cost` is seconds, the sum of the unit's per
 `cargo test` sweep, `-` where no per-test time was measured (every non-Rust unit); `renamed_from` is the unit's
 earlier path, `-` if it kept its name.
 
-1362 units.
+1363 units.
 
 | path | kind | purpose | verdict | evidence | tier | run_cost | renamed_from |
 |---|---|---|---|---|---|---|---|
@@ -635,6 +635,7 @@ earlier path, `-` if it kept its name.
 | scripts/tests/test_repeatable_mark_census.py | python | Checks that the repeatable-mark census fails and names a record PCGen marks MULT:YES whose converted record is not repeatable, folds a .MOD row's MULT in closure order, and counts a MULT:YES row no converted record carries. | KEEP | Target scripts/repeatable_mark_census.py exists; the mismatch case asserts exit 1 and the record named (4 tests) | default | - | - |
 | scripts/tests/test_retro.py | python | The retrospective log writes one valid event per call, refuses incomplete events, keeps concurrent appends whole, validates, summarises, tracks open deferrals and derives rework from reverts. | KEEP | Tests live scripts/retro.py (14 consumers) and its verify.sh hook | default | - | - |
 | scripts/tests/test_run_desktop_driver.sh | shell | The desktop driver detects only its own display, does not kill bystanders, reports diagnostics before cleanup, has long enough timeouts and never launches against the real user data store. | KEEP | Wired in scripts/verify.sh; driver.sh is the only on-screen driving mechanism | default | - | - |
+| scripts/tests/test_run_tests.py | python | The test door takes the first guest whose lock is free and that answers (fake guests), runs the tree's commit plus its uncommitted change there and returns the command's exit code; a held guest is skipped and its lock never taken; with both held or down the command runs here and the result file says why; a lock older than its limit is reported, not stolen; --usage counts guest, local and local-by-reason runs; --clean refuses while a deploy runs; verify.sh goes through the door unless --local. | KEEP | Self-test of scripts/run_tests.sh | default | - | - |
 | scripts/tests/test_sample_ground_truth_units.py | python | The ground-truth sampler draws a seeded, stratified sample, honours exclusions and the zero-magnitude filter, and emits stubs with no verdict fields. | KEEP | Wired in scripts/verify.sh with test_ground_truth_evidence_guard.py | default | - | - |
 | scripts/tests/test_shape_coverage_standing_gate.py | python | The shape coverage gate fails closed on an empty inventory and on a no-record share above budget, and every budget repin carries real, growing provenance. | KEEP | Wired as the shape-coverage-standing-gate-selftest stage in scripts/verify.sh | default | - | - |
 | scripts/tests/test_shape_ledger.py | python | The shape ledger extracts formula segments, classifies them into families, joins units to corpus records by kind with key fallbacks, splits F0 by cause and fails closed on an empty population. | KEEP | Tests live scripts/shape_ledger.py, which the standing gate and dashboard read | default | - | - |

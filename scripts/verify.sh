@@ -41,6 +41,8 @@
 # -----
 #   scripts/verify.sh                  # full gate (slow: builds ~490 test binaries)
 #   scripts/verify.sh --quick          # fast subset, no full sweep, no clippy
+#   scripts/verify.sh --local ...      # run on this box, not through scripts/run_tests.sh (a free
+#                                      # test guest first): the default goes through that door
 #   scripts/verify.sh --only clippy    # one stage (repeatable)
 #   scripts/verify.sh --list           # list stages and which set they're in
 #   scripts/verify.sh --show-actuals   # also print measured numbers in baseline format
@@ -87,6 +89,13 @@ SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 REPO_ROOT=$(cd -- "$SCRIPT_DIR/.." && pwd)
 DESKTOP_DIR="$REPO_ROOT/apps/desktop"
 TAURI_DIR="$DESKTOP_DIR/src-tauri"
+
+# The test door (scripts/run_tests.sh): a run goes to a free test guest first and runs here otherwise.
+# `--local` runs here directly (the door itself passes it); the release check, --list and --help stay here.
+case " $* " in
+    *" --local "*|*" --release "*|*" --list "*|*" -h "*|*" --help "*) ;;
+    *) exec bash "$SCRIPT_DIR/run_tests.sh" --tree "$REPO_ROOT" -- bash scripts/verify.sh --local "$@" ;;
+esac
 # Shared compile cache (sccache) for every cargo stage below, when it is installed.
 source "$REPO_ROOT/scripts/compile-cache.sh"
 BASELINES_FILE="$SCRIPT_DIR/verify-baselines.env"
@@ -134,6 +143,7 @@ usage() {
 while [[ $# -gt 0 ]]; do
     case "$1" in
         --quick)        MODE=quick ;;
+        --local)        ;;  # handled above: run here, not through the test door
         --full)         MODE=full ;;
         --release)      RELEASE=1 ;;
         --show-actuals) SHOW_ACTUALS=1 ;;
