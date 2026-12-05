@@ -177,7 +177,8 @@ reset_guest() {
     [[ "$n" == 0 ]] || { say "--clean: guest $g runs $n cargo processes; not resetting"; return 1; }
     old=$(ssh-keyscan -p "$port" -t ed25519 "$host" 2>/dev/null | awk '{print $3}')
     [[ -n "$old" ]] || { say "--clean: could not read guest $g's host key"; return 1; }
-    RESET_FIELD=${SPEC_FIELD[$g]} python3 -I - <<'PY' || return 1
+    RESET_FIELD=${SPEC_FIELD[$g]} RUN_TESTS_VAULT_ENV=${RUN_TESTS_VAULT_ENV:-} RUN_TESTS_RESET_SECRET=${RUN_TESTS_RESET_SECRET:-} \
+        python3 -I - <<'PY' || return 1
 import json, os, sys, urllib.request
 def fail(msg):
     print(f"run_tests.sh: --clean: {msg}", file=sys.stderr); sys.exit(1)
