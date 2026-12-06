@@ -19,4 +19,4 @@
 | `scripts/oracle_harness/pcg_import_parity/run.sh` | The comparison E1 widens |
 | `graphify-out/graph.json` (main checkout; built 2026-12-03 at `dbf1b52b66`) | `graphify query "<symbol>"` for callers, before a card's first write |
 | The global skills `stc-bundle-authoring`, `stc-codex-overlay` | The chassis and the Codex binding |
-| The retrospective of this package | written by E7.1 at `docs/retro/abilities-feedback-retrospective.md`, and linked here in that commit |
+| [`../../../retro/abilities-feedback-retrospective.md`](../../../retro/abilities-feedback-retrospective.md) | The retrospective of this package, written by E7.1: the tally, the difference count at E1.7 and at closure by mechanism, the book census totals for STC-47, nine changes for the next bundle |
