@@ -384,8 +384,8 @@ const SECTIONS = {
   "text": "### E7.3 — architecture docs (opus; no cargo)\n§11 step 5. **Acceptance:** the truth-up receipt is in `receipts.md §1`; the claims critic found no false line."
  },
  "E7.4": {
-  "sha": "8839c1137365",
-  "text": "### E7.4 — graphify, last (opus; no cargo)\n§11 step 6. **Acceptance:** the graphify receipt holds the indexed SHA = `origin/tranche-45`."
+  "sha": "09676f86e1a0",
+  "text": "### E7.4 — graphify, last (opus; no cargo)\n§11 step 6. **Acceptance (amended by `decisions.md` D-32, 2026-12-06):** the graphify gate ran last on a clean tree at `origin/tranche-45`; its receipt is in `receipts.md` and names the SHA the graph really indexes. (Before D-32: \"the graphify receipt holds the indexed SHA = `origin/tranche-45`\"; a lane tree holds no graph, so that cannot be met from a lane.)"
  },
  "E7.5": {
   "sha": "5936276e4d41",
@@ -921,8 +921,8 @@ const REDS = A.reds || {
  },
  "E7.4": {
   "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_7/E7.4_cycle_receipt.md",
-  "exit": 2,
-  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_7/E7.4_cycle_receipt.md: No such file or directory"
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
  },
  "E7.5": {
   "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_7/E7.5_cycle_receipt.md",

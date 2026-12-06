@@ -1081,7 +1081,7 @@ full run measures (the run's last re-measure; G-E0 row E0.4, found by E0.MC), an
 §11 step 5. **Acceptance:** the truth-up receipt is in `receipts.md §1`; the claims critic found no false line.
 
 ### E7.4 — graphify, last (opus; no cargo)
-§11 step 6. **Acceptance:** the graphify receipt holds the indexed SHA = `origin/tranche-45`.
+§11 step 6. **Acceptance (amended by `decisions.md` D-32, 2026-12-06):** the graphify gate ran last on a clean tree at `origin/tranche-45`; its receipt is in `receipts.md` and names the SHA the graph really indexes. (Before D-32: "the graphify receipt holds the indexed SHA = `origin/tranche-45`"; a lane tree holds no graph, so that cannot be met from a lane.)
 
 ### E7.5 — the PR, the merge, the publish (opus; no cargo)
 §11 steps 7 and 8. **Acceptance:** `publish-tester-release.yml` on `develop` is green on three systems.
