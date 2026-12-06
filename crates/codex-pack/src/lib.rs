@@ -328,6 +328,244 @@ fn version_rule(pack: &str) -> Option<ManifestError> {
     }
 }
 
+/// D-16: all records of a pack together (`x-limits.records` in the manifest schema).
+pub const MAX_RECORDS: usize = 20_000;
+
+/// Every `*.schema.json` under `docs/packs/schema`, by its path there, embedded
+/// at build time (build.rs): a schema changed there changes the check without a code change.
+pub const SCHEMAS: &[(&str, &str)] = include!(concat!(env!("OUT_DIR"), "/schemas.rs"));
+
+/// The schema of a kind that has none of its own under `kinds/`.
+const ENVELOPE: &str = "record.schema.json";
+
+/// Why `check_records` refused a pack. Every error found is reported.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum RecordError {
+    NotJson {
+        member: String,
+        message: String,
+    },
+    NotAnArray {
+        member: String,
+    },
+    /// A break of `schema` by `record` (its name, or `#<index>`), at `field`
+    /// (a JSON pointer without its leading `/`).
+    Schema {
+        member: String,
+        record: String,
+        field: String,
+        message: String,
+        schema: String,
+    },
+    /// A record whose `kind` is not its file's, in a kind with no schema of its own.
+    KindDiffersFromFile {
+        member: String,
+        record: String,
+        kind: String,
+    },
+    /// The manifest's `kinds` count is not the number of records in `<kind>.json`.
+    CountDiffers {
+        kind: String,
+        manifest: u64,
+        records: usize,
+    },
+    KindNotInManifest {
+        kind: String,
+    },
+    TooManyRecords {
+        records: usize,
+    },
+}
+
+impl std::fmt::Display for RecordError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::NotJson { member, message } => write!(
+                f,
+                "{member}::: it is not JSON ({message}). Fix: write the kind's records as one JSON array."
+            ),
+            Self::NotAnArray { member } => write!(
+                f,
+                "{member}::: it is not a JSON array. Fix: write the kind's records as one JSON array."
+            ),
+            Self::Schema {
+                member,
+                record,
+                field,
+                message,
+                schema,
+            } => write!(
+                f,
+                "{member}:{record}:{field}: {message}. Fix: follow docs/packs/schema/{schema}."
+            ),
+            Self::KindDiffersFromFile {
+                member,
+                record,
+                kind,
+            } => write!(
+                f,
+                "{member}:{record}:kind: the record's kind is {kind}, not its file's. Fix: move it to {kind}.json or correct its kind."
+            ),
+            Self::CountDiffers {
+                kind,
+                manifest,
+                records,
+            } => write!(
+                f,
+                "{MANIFEST}::kinds/{kind}: the manifest counts {manifest} records, {kind}.json holds {records}. Fix: set kinds.{kind} to {records}."
+            ),
+            Self::KindNotInManifest { kind } => write!(
+                f,
+                "{MANIFEST}::kinds/{kind}: {kind}.json is in the pack but the manifest does not count it. Fix: add {kind} and its record count to kinds."
+            ),
+            Self::TooManyRecords { records } => write!(
+                f,
+                "{MANIFEST}::kinds: the pack holds {records} records, over the limit of {MAX_RECORDS}. Fix: split it into smaller packs."
+            ),
+        }
+    }
+}
+
+/// `check_records_with` against the schemas embedded from `docs/packs/schema`.
+pub fn check_records(pack: &Pack, manifest: &serde_json::Value) -> Result<usize, Vec<RecordError>> {
+    check_records_with(pack, manifest, SCHEMAS)
+}
+
+/// Checks every top-level `<kind>.json` member: one JSON array, each record
+/// against `kinds/<kind>.schema.json` or else the record envelope; the
+/// manifest's `kinds` counts against the arrays' lengths; the record limit.
+/// Returns the record total. `schemas` are `(path under docs/packs/schema, text)`.
+pub fn check_records_with(
+    pack: &Pack,
+    manifest: &serde_json::Value,
+    schemas: &[(&str, &str)],
+) -> Result<usize, Vec<RecordError>> {
+    let mut registry = jsonschema::Registry::new();
+    let mut parsed = BTreeMap::new();
+    for (path, text) in schemas {
+        let schema: serde_json::Value = serde_json::from_str(text).expect("a pack schema is JSON");
+        if let Some(id) = schema.get("$id").and_then(|v| v.as_str()) {
+            registry = registry
+                .add(id, schema.clone())
+                .expect("a pack schema's $id is a URI");
+        }
+        parsed.insert(*path, schema);
+    }
+    let registry = registry.prepare().expect("the pack schemas resolve");
+    let compile = |schema: &serde_json::Value| {
+        jsonschema::options()
+            .with_registry(&registry)
+            .build(schema)
+            .expect("a pack schema compiles")
+    };
+    let envelope = compile(parsed.get(ENVELOPE).expect("the record envelope schema"));
+    let kinds: BTreeMap<&str, (&str, jsonschema::Validator)> = parsed
+        .iter()
+        .filter_map(|(path, schema)| {
+            let kind = path.strip_prefix("kinds/")?.strip_suffix(".schema.json")?;
+            Some((kind, (*path, compile(schema))))
+        })
+        .collect();
+
+    let mut errors = Vec::new();
+    // Each kind file's record count; `None` when it is not an array.
+    let mut found: BTreeMap<&str, Option<usize>> = BTreeMap::new();
+    for (member, bytes) in &pack.members {
+        let Some((kind, ext)) = member.rsplit_once('.') else {
+            continue;
+        };
+        if member == MANIFEST || kind.contains('/') || !ext.eq_ignore_ascii_case("json") {
+            continue;
+        }
+        let records: serde_json::Value = match serde_json::from_slice(bytes) {
+            Ok(v) => v,
+            Err(e) => {
+                found.insert(kind, None);
+                errors.push(RecordError::NotJson {
+                    member: member.clone(),
+                    message: e.to_string(),
+                });
+                continue;
+            }
+        };
+        let Some(records) = records.as_array() else {
+            found.insert(kind, None);
+            errors.push(RecordError::NotAnArray {
+                member: member.clone(),
+            });
+            continue;
+        };
+        found.insert(kind, Some(records.len()));
+        let own = kinds.get(kind);
+        let (schema, validator) = own.map_or((ENVELOPE, &envelope), |(p, v)| (*p, v));
+        for (i, record) in records.iter().enumerate() {
+            let label = record
+                .get("name")
+                .and_then(|n| n.as_str())
+                .map_or_else(|| format!("#{i}"), str::to_string);
+            // A kind with its own schema reports this through the schema's `kind` const.
+            if own.is_none()
+                && let Some(k) = record.get("kind").and_then(|k| k.as_str())
+                && k != kind
+            {
+                errors.push(RecordError::KindDiffersFromFile {
+                    member: member.clone(),
+                    record: label.clone(),
+                    kind: k.to_string(),
+                });
+            }
+            for e in validator.iter_errors(record) {
+                errors.push(RecordError::Schema {
+                    member: member.clone(),
+                    record: label.clone(),
+                    field: e
+                        .instance_path()
+                        .as_str()
+                        .trim_start_matches('/')
+                        .to_string(),
+                    message: e.to_string(),
+                    schema: schema.to_string(),
+                });
+            }
+        }
+    }
+
+    let counted = manifest.get("kinds").and_then(|k| k.as_object());
+    for (kind, n) in counted.into_iter().flatten() {
+        // A count that is not a whole number is the manifest schema's error.
+        let Some(n) = n.as_u64() else { continue };
+        let records = match found.get(kind.as_str()) {
+            Some(Some(len)) => *len,
+            Some(None) => continue,
+            None => 0,
+        };
+        if n != records as u64 {
+            errors.push(RecordError::CountDiffers {
+                kind: kind.clone(),
+                manifest: n,
+                records,
+            });
+        }
+    }
+    for kind in found.keys() {
+        if !counted.is_some_and(|c| c.contains_key(*kind)) {
+            errors.push(RecordError::KindNotInManifest {
+                kind: kind.to_string(),
+            });
+        }
+    }
+    let total: usize = found.values().flatten().sum();
+    if total > MAX_RECORDS {
+        errors.push(RecordError::TooManyRecords { records: total });
+    }
+
+    if errors.is_empty() {
+        Ok(total)
+    } else {
+        Err(errors)
+    }
+}
+
 /// No absolute path, no parent step, no Windows separator or drive.
 fn is_safe_path(path: &str) -> bool {
     !path.is_empty()
