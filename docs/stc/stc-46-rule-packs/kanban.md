@@ -35,7 +35,8 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E0.2 | Pack A shape census (kinds and fields, counts only) | sonnet | complete | C0 | rules | no | — | A | `artifacts/epic_0/E0.2_cycle_receipt.md` |
 | E0.4 | The `packs-full` verify stage and the PR check | opus | complete | E0.1, E2.1 | main | 1 | gate | 0 | `artifacts/epic_0/E0.4_cycle_receipt.md` / `d12f4da26f` |
 | E0.3 | Baseline: one full verify and the three systems' print goldens | sonnet | complete | C1, E0.1, E0.4 | main | all | gate | 0 | `artifacts/epic_0/E0.3_cycle_receipt.md` / (this commit) |
-| E0.MC | Merge check E0; closes Run 0; the Run 0 PR if Q-7 is yes | fable | todo | E0.3 | main | 1 | — | 0 | `artifacts/epic_0/E0_3_PLACEHOLDER` / (this commit) |
+| E0.MC | Merge check E0; closes Run 0; the Run 0 PR if Q-7 is yes | fable | blocked-escalated | E0.3 | main | 1 | — | 0 | `artifacts/epic_0/E0.MC_cycle_receipt.md` / (this commit) |
+| E0.5 | The closure listing passes the name guard before it is written | sonnet | todo | E0.MC | main | no | — | A | — |
 | E0.P | Run plan with measured projections | opus | todo | E0.2, E0.MC | main | no | — | A | — |
 | E1.1 | Manifest and record schemas, rules 1.0 | opus | todo | E0.P | rules | no | — | A | — |
 | E1.2 | Formula grammar | opus | todo | E1.1 | rules | no | — | A | — |

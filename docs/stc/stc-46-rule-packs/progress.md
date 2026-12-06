@@ -14,8 +14,8 @@ status: launched 2026-12-06
 
 | Epic | Cards | Complete | Status |
 |---|---|---|---|
-| C package and chores | 2 | 2 | in progress |
-| E0 instruments | 6 | 3 | in progress |
+| C package and chores | 2 | 2 | complete |
+| E0 instruments | 7 | 4 | in progress; E0.MC blocked-escalated |
 | E1 the pack rules | 8 | 0 | not started |
 | E2 the checker | 7 | 1 | in progress |
 | E3 the formula-sheet engine | 6 | 0 | not started |
@@ -97,7 +97,42 @@ come, the operator runs (the real repo value is given in chat only, never writte
 | E0.1 | 2026-12-06 | complete | `38ad1246ea` + (this commit) | `artifacts/epic_0/E0.1_cycle_receipt.md` |
 | E0.4 | 2026-12-06 | complete | `d12f4da26f` + (this commit) | `artifacts/epic_0/E0.4_cycle_receipt.md` |
 | E0.3 | 2026-12-06 | complete | (this commit) | `artifacts/epic_0/E0.3_cycle_receipt.md` |
+| E0.MC | 2026-12-06 | blocked-escalated | (this commit) | `artifacts/epic_0/E0.MC_cycle_receipt.md` |
+
+## Epic reports
+
+### E0 / Run 0 (E0.MC, 2026-12-06; base `adff8a3519`)
+
+- **Cards:** Run 0 has 7 (C0, C1, E0.1, E2.1, E0.4, E0.3, E0.MC): 6 complete, E0.MC `blocked-escalated` on one
+  operator ruling (`## Open blockers`). Epic E0 has 7 cards (E0.5 was discovered here): 4 complete; E0.5 and E0.P
+  are Run A cards. Command: the Re-derive awk under `## Summary`.
+- **On `tranche-46` after Run 0:** version 0.46.0 on every surface and the pointer (C1); the name guard and the
+  `name-terms` stage (E0.1); the `codex-pack` reader, 14 tests (E2.1); the `packs-full` stage and its PR step
+  (E0.4); the baseline, 53 stages PASS and 30 of 30 print goldens (E0.3).
+- **Re-verified at the tip** (commands and result lines in `artifacts/epic_0/E0.MC_cycle_receipt.md`): the C1
+  version and pointer; the guard's and the stage's self-tests (38 tests OK); `packs-full` (`codex-pack: 14 passed
+  across 2 suites`) and its failure with no crate; the quick verify (41 PASS of 41 stages, `RESULT: PASS`; `root-lib 3284 passed`, `frontend-test 231/231
+  files`); test inventory 1372 = 1372; package names PASS; the
+  identifier and four-check audits over the whole Run 0 diff (every `OK_*`); 0 token-shaped lines in the history.
+  The full verify was not run again: the tip differs from E0.3's SHA by package docs only.
+- **Not passing:** G-K's command exits 1: 7 guarded-word hits, all in commit `66b71cbd2c` (C1's closure listing).
+  The tree is clean after E0.MC's commit; the history is not.
+- **Merge state:** `origin/develop` is 3 docs-only commits past the merge base; `git merge-tree` reports no conflict.
+- **Retro:** 13 events before this card (correction 4, incident 4, derived verification 5); 0 deferrals, 0 rework.
+  One class happened in 5 of 6 cards but was logged once (the closure listing copies guarded paths): card E0.5.
+- **Measured timings (guest test-01, the door's result files):** full verify 6,255 s; quick verify 1,545 s and 1,437 s;
+  `packs-full` 4 – 9 s. Run A (16 cards not complete) is projected at 3.5 h to 7.5 h on its long path (an estimate;
+  E0.P writes `artifacts/epic_0/run-plan.md`).
+- **Sweep:** none; every `stc46-*` lane tree has cards left.
 
 ## Open blockers
 
-(none)
+- **E0.MC (2026-12-06) — a guarded word in a pushed commit; an operator history decision is needed**
+  (`risks-and-open-questions.md §3`, first row). Commit `66b71cbd2c` on `origin/tranche-46` added 6 lines (7 hits)
+  to `artifacts/cycle_0/c1/files_you_own.txt`: copies of existing repo paths that hold a guarded word. E0.MC
+  redacted the lines at the tip; the commit stays in history. Shown by:
+  `git log -p origin/develop..origin/tranche-46 | python3 scripts/name_term_guard.py --scan-stdin --token-shapes`
+  (exit 1, 7 hits, 0 token shapes). **Ruling needed, one of:** (a) accept, since the public repo already holds those
+  paths (`decisions.md §1.2`, "history stays"), and merge the Run 0 PR as planned; (b) squash the Run 0 PR and
+  re-cut `tranche-46` from `develop`; (c) rewrite `tranche-46` (a force-push; every lane re-bases). This holds the
+  Run 0 PR and everything after it. Tried: the tip redaction (done); a card may not force-push.

@@ -6,7 +6,7 @@ slug: rule-packs
 canonical_branch: tranche-46
 artifact_type: epic-breakdown
 date: 2026-12-05
-status: planning — 51 cards, every one `todo`
+status: launched — 52 cards (51 at authoring; E0.5 discovered by E0.MC, 2026-12-06)
 ---
 
 # STC-46 Epic Breakdown
@@ -93,6 +93,21 @@ One full verify at the base (`bash scripts/verify.sh`) and the print golden test
 `formula-sheet` is tested with no second edit to `verify.sh`.
 **Acceptance:** `bash scripts/verify.sh --only packs-full` quotes E2.1's `N passed` line for `codex-pack`; a copy
 with `crates/codex-pack` removed fails the stage. **RED:** the stage does not exist.
+
+### E0.5 — The closure listing and the name guard (discovered by E0.MC)
+`python3 scripts/files_you_own.py <paths> | tee <artifact>` copies existing repo paths into a new file, and some of
+those paths hold a guarded word. It happened in 5 of the 6 Run 0 cards that ran the listing (C1 pushed 6 such lines;
+E0.1 and E0.4 redacted theirs before the commit; E0.3 and E0.MC did not store theirs; E2.1's listing had none), and `name_term_guard.py --scan-stdin` given plain text scans 0
+lines and prints `0 hits` (E0.4's correction). The control (`AGENTS.md` rule 8): `scripts/files_you_own.py` writes
+every output line that holds a guarded word (by `name_term_guard.line_hits`) as
+`<existing path redacted: holds a guarded word; sha256 ...>` and prints the count of such lines on stderr;
+`scripts/name_term_guard.py` gains `--plain` (with `--scan-stdin`: scan every line) and, without it, exits non-zero
+when stdin has lines and none is a diff line. Tests named by what they check, with their inventory rows. No `gate`
+file is touched. Lane `main`, Run A.
+**Acceptance:** `python3 scripts/files_you_own.py kanban.md | sed 's/^/+/' | python3 scripts/name_term_guard.py
+--scan-stdin` prints `0 hits` and exits 0; a plain file piped to `--scan-stdin` without `--plain` exits non-zero;
+the new tests pass with their `Ran N tests` line. **RED:** the first command prints 154 hits in 1,408 lines and
+exits 1 at `adff8a3519`.
 
 ### E0.P — Run plan
 `artifacts/epic_0/run-plan.md`: per run, cards, lanes, a time projection from E0.3's timings.

@@ -13,7 +13,7 @@ producers (4)
   crates/codex-ingest/src/bin/sheet_rule_bucket_v_render.rs
   crates/codex-ingest/src/bin/sheet_rule_parity.rs
   scripts/rules_tables_package_out.py
-  src/rules_core/cpr/cyberware.rs
+  <existing path redacted: holds a guarded word; sha256 83ef9d3fa43f>
 tests (101)
   apps/desktop/scripts/ui-smoke/lib/appDataIsolation.test.mjs
   apps/desktop/src-tauri/src/corpus_bundle_parity_test.rs
@@ -21,7 +21,7 @@ tests (101)
   apps/desktop/src-tauri/tests/every_character_root_writer_mirrors.rs
   apps/desktop/src-tauri/tests/old_save_loads_unchanged.rs
   apps/desktop/src-tauri/tests/packaged_resources.rs
-  apps/desktop/src/characterHub/__tests__/cyberpunkSheetFixtures/cpr-solo-ledger.json
+  <existing path redacted: holds a guarded word; sha256 fceef582b21e>
   apps/desktop/src/characterHub/raceCreationCoverage.test.ts
   apps/desktop/src/characterHub/rulesAndFeaturesSection.test.ts
   apps/desktop/src/characterHub/skillsModel.test.ts
@@ -103,9 +103,9 @@ tests (101)
   tests/fixtures/authoring_workbench/guard-stance-package-invalid-widened-preview/manifest.yaml
   tests/fixtures/authoring_workbench/guard-stance-package/manifest.yaml
   tests/fixtures/class_census/reader-remainder.md
-  tests/fixtures/cpr/content-unit-inventory.md
-  tests/fixtures/cpr/role_cyberware_p118.json
-  tests/fixtures/cpr/role_rank_values.json
+  <existing path redacted: holds a guarded word; sha256 a118751f91fb>
+  <existing path redacted: holds a guarded word; sha256 aabeb3c890ee>
+  <existing path redacted: holds a guarded word; sha256 c073191d9e1f>
   tests/fixtures/rules_core/formula-interpreter-family-fixtures.json
   tests/fixtures/rules_core/pf1_human_paladin_level10_three_mercies_deterministic_input.txt
   tests/fixtures/starfinder/seed-features.md
@@ -149,5 +149,5 @@ callers (259)
   apps/desktop/src-tauri/src/corpus_fixtures.rs
   apps/desktop/src-tauri/src/corpus_full.rs
   apps/desktop/src-tauri/src/corpus_ingest_diagnostic.rs
-  apps/desktop/src-tauri/src/cpr_adapter.rs
+  <existing path redacted: holds a guarded word; sha256 f0f33acc05d4>
   apps/desktop/src-tauri/src/equipment_
