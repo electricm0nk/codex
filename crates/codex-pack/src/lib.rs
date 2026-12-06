@@ -175,6 +175,159 @@ fn check_sha_list(
     }
 }
 
+/// The member holding the manifest.
+pub const MANIFEST: &str = "MANIFEST.json";
+/// The `major.minor` of the pack rules this checker follows (`docs/packs`, D-5).
+pub const RULES_VERSION: (u64, u64) = (1, 0);
+
+const MANIFEST_SCHEMA: &str = include_str!("../../../docs/packs/schema/manifest.schema.json");
+
+/// Why `check_manifest` refused a pack. Every error found is reported.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum ManifestError {
+    Missing,
+    NotJson(String),
+    /// decisions.md §4.4: absent or blank.
+    MakerMissing,
+    /// decisions.md §4.4: absent, or its text blank.
+    LicenseMissing,
+    /// decisions.md §4.3: the pack's `rules_version` is newer than this app's.
+    UpdateTheApp {
+        pack: String,
+    },
+    /// decisions.md §4.3: the pack's major is older than this app's.
+    PackMakerMustUpdate {
+        pack: String,
+    },
+    /// Any other break of `manifest.schema.json`, at `field` (a JSON pointer without its leading `/`).
+    Schema {
+        field: String,
+        message: String,
+    },
+}
+
+impl std::fmt::Display for ManifestError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let (major, minor) = RULES_VERSION;
+        match self {
+            Self::Missing => write!(
+                f,
+                "{MANIFEST}::: the pack has no manifest. Fix: add {MANIFEST} at the top of the pack."
+            ),
+            Self::NotJson(e) => write!(
+                f,
+                "{MANIFEST}::: it is not JSON ({e}). Fix: write it as one JSON object."
+            ),
+            Self::MakerMissing => write!(
+                f,
+                "{MANIFEST}::maker: the maker is missing or blank. Fix: name who made the pack; the info screen and the foot of every printed sheet show it."
+            ),
+            Self::LicenseMissing => write!(
+                f,
+                "{MANIFEST}::license: the licence is missing or blank. Fix: give the licence text, or an SPDX id plus its text."
+            ),
+            Self::UpdateTheApp { pack } => write!(
+                f,
+                "{MANIFEST}::rules_version: the pack follows rules {pack}, newer than this app's {major}.{minor}. Fix: update the app."
+            ),
+            Self::PackMakerMustUpdate { pack } => write!(
+                f,
+                "{MANIFEST}::rules_version: the pack follows rules {pack}, an older major than this app's {major}.{minor}. Fix: the pack maker must update it to rules {major}.x."
+            ),
+            Self::Schema { field, message } => write!(
+                f,
+                "{MANIFEST}::{field}: {message}. Fix: follow docs/packs/schema/manifest.schema.json."
+            ),
+        }
+    }
+}
+
+/// Checks the pack's MANIFEST.json and returns it parsed. A blank or absent
+/// maker or licence and the `rules_version` rule get their own errors; every
+/// other break of the manifest schema is a `Schema` error.
+pub fn check_manifest(pack: &Pack) -> Result<serde_json::Value, Vec<ManifestError>> {
+    let Some(bytes) = pack.members.get(MANIFEST) else {
+        return Err(vec![ManifestError::Missing]);
+    };
+    let manifest: serde_json::Value =
+        serde_json::from_slice(bytes).map_err(|e| vec![ManifestError::NotJson(e.to_string())])?;
+
+    let mut errors = Vec::new();
+    let blank = |v: Option<&serde_json::Value>| {
+        v.and_then(|v| v.as_str())
+            .is_none_or(|s| s.trim().is_empty())
+    };
+    let maker_missing = blank(manifest.get("maker"));
+    let license = manifest.get("license");
+    let license_missing = match license.and_then(|l| l.as_object()) {
+        Some(l) => blank(l.get("text")),
+        None => blank(license),
+    };
+    if maker_missing {
+        errors.push(ManifestError::MakerMissing);
+    }
+    if license_missing {
+        errors.push(ManifestError::LicenseMissing);
+    }
+    if let Some(pack) = manifest.get("rules_version").and_then(|v| v.as_str())
+        && let Some(e) = version_rule(pack)
+    {
+        errors.push(e);
+    }
+
+    let schema: serde_json::Value =
+        serde_json::from_str(MANIFEST_SCHEMA).expect("the embedded manifest schema is JSON");
+    let validator =
+        jsonschema::validator_for(&schema).expect("the embedded manifest schema compiles");
+    for e in validator.iter_errors(&manifest) {
+        let field = e
+            .instance_path()
+            .as_str()
+            .trim_start_matches('/')
+            .to_string();
+        let top = field.split('/').next().unwrap_or_default();
+        // A missing or blank maker or licence already has its own error above.
+        let named = match e.kind() {
+            jsonschema::error::ValidationErrorKind::Required { property } => {
+                property.as_str().unwrap_or_default()
+            }
+            _ => top,
+        };
+        if (named == "maker" && maker_missing) || (named == "license" && license_missing) {
+            continue;
+        }
+        errors.push(ManifestError::Schema {
+            field,
+            message: e.to_string(),
+        });
+    }
+
+    if errors.is_empty() {
+        Ok(manifest)
+    } else {
+        Err(errors)
+    }
+}
+
+/// decisions.md §4.3: same major loads; a newer pack asks for a newer app; an
+/// older major asks the pack maker. `None` when it loads or is not `major.minor`
+/// (the schema reports the shape).
+fn version_rule(pack: &str) -> Option<ManifestError> {
+    let (major, minor) = pack.split_once('.')?;
+    let (major, minor): (u64, u64) = (major.parse().ok()?, minor.parse().ok()?);
+    if format!("{major}.{minor}") != pack {
+        return None;
+    }
+    let pack = pack.to_string();
+    if (major, minor) > RULES_VERSION {
+        Some(ManifestError::UpdateTheApp { pack })
+    } else if major < RULES_VERSION.0 {
+        Some(ManifestError::PackMakerMustUpdate { pack })
+    } else {
+        None
+    }
+}
+
 /// No absolute path, no parent step, no Windows separator or drive.
 fn is_safe_path(path: &str) -> bool {
     !path.is_empty()
