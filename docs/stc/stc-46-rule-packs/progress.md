@@ -91,6 +91,7 @@ come, the operator runs (the real repo value is given in chat only, never writte
 | Card | Date | Status | SHA | Receipt |
 |---|---|---|---|---|
 | C0 | 2026-12-06 | complete | `f4d0a9a817` | `artifacts/cycle_0/C0_cycle_receipt.md` |
+| E0.2 | 2026-12-06 | complete | (this commit) | `artifacts/epic_0/E0.2_cycle_receipt.md` |
 
 ## Open blockers
 

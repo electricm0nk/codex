@@ -14,7 +14,7 @@ tier (`scripts/slow-tier.tsv`); `run_cost` is seconds, the sum of the unit's per
 `cargo test` sweep, `-` where no per-test time was measured (every non-Rust unit); `renamed_from` is the unit's
 earlier path, `-` if it kept its name.
 
-1368 units.
+1369 units.
 
 | path | kind | purpose | verdict | evidence | tier | run_cost | renamed_from |
 |---|---|---|---|---|---|---|---|
@@ -1386,3 +1386,4 @@ earlier path, `-` if it kept its name.
 | scripts/tests/test_pcg_line_census.py | python | Checks that the .pcg line census reads line kinds the way the importer parses a line, counts PCGen test characters and local samples apart (refused files and build copies left out), gives each kind a verdict from map.rs MAPPING against its right app field, fails on a kind with no right target, exits 1 under --check while any row is custom-wrong, and writes no sample text. | KEEP | Target scripts/pcg_line_census.py exists | default | - | - |
 | scripts/tests/test_apply_raw_token_map.py | python | Checks that the raw-token map applier adds or replaces a corpus record's raw token once, keeps its licence stamps and file layout, and refuses a record without them | KEEP | add to a thin record and replace a redacted token; second run applies nothing; stamps and final newline kept; missing stamp refused | default | - | - |
 | scripts/tests/test_spell_surface_census.py | python | Checks that the spell surface census sorts each PCGen class shape into its caster kind, samples levels from the first casting row, reads an item spell's uses as PCGen reads them, and that its check fails on a stale file or a gap that names no card | KEEP | class-shape kinds (spellbook, prepares, knows, extracts, psionics, advances, not a caster); stanza reads only its own rows; sampled levels; stale-file and no-card check failures; every surface probe row names a card; SPELLS uses (at will, N/day, no TIMES or TIMEUNIT, staff charges, other unit) and a spell-effect modifier's charges or one use | default | - | - |
+| scripts/tests/test_pack_shape_census.py | python | Checks that the pack shape census writes one row per (kind, field) with record counts and value-type names and fails on a missing folder | KEEP | synthetic two-kind folder: counts, kind_records, type sets, row count; missing dir exits non-zero | default | - | - |
