@@ -33,6 +33,7 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
 
 | Run | Started | Script | Cards | Workflow run id |
 |---|---|---|---|---|
+| 0 (`runTag: r0`) | 2026-12-06 (the launch date) | `artifacts/cycle_0/workflow.js` at `f4d0a9a817` | C1, E0.1, E2.1, E0.4, E0.3, E0.MC; E0.2 beside it | `wf_9570959d-bfd` |
 
 ## Dispatch log
 
@@ -89,7 +90,7 @@ come, the operator runs (the real repo value is given in chat only, never writte
 
 | Card | Date | Status | SHA | Receipt |
 |---|---|---|---|---|
-| C0 | 2026-12-06 | complete | (next commit names it) | `artifacts/cycle_0/C0_cycle_receipt.md` |
+| C0 | 2026-12-06 | complete | `f4d0a9a817` | `artifacts/cycle_0/C0_cycle_receipt.md` |
 
 ## Open blockers
 
