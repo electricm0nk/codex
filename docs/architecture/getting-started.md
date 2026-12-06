@@ -3,7 +3,7 @@
 > Scope: toolchain setup, build/run/test commands for every crate and the frontend, running the
 > desktop app, `verify.sh`, a first-contribution walkthrough done red-to-green, and the
 > branch/commit/PR model this repo actually uses.
-> Last verified: **2026-10-07 against `tranche/17` (`b99c3d4b02`)** for the two package gates added under "Root crate" and "Ingest crate"
+> Last verified: **2026-12-06 against `tranche-45` (STC-45 E7.3)** for the `verify.sh` block (`--quick`'s data rule, `--plan`, `--local`, the test door) and the `--quick` stage examples. Earlier: **2026-10-07 against `tranche/17` (`b99c3d4b02`)** for the two package gates added under "Root crate" and "Ingest crate"
 > below. Everything else was last verified 2026-09-20 against `tranche/16` (`b22ea9e113`, SD-36 Epic D). Earlier: **2026-09-20 against `tranche/16` (`b22ea9e113`, SD-36 Epic D)**. New this pass
 > (`docs/architecture/getting-started.md` did not exist before SD-36 Epic D). Commands verified by
 > reading `scripts/verify.sh`'s own stage bodies (the authoritative source for exact invocations),
@@ -206,7 +206,10 @@ failure, so one red stage never hides a second one, and the summary at the end i
 
 ```bash
 bash scripts/verify.sh --list          # print every stage and which set (full/quick) it belongs to
-bash scripts/verify.sh --quick         # fast subset — skips the ~490-binary root sweep and clippy
+bash scripts/verify.sh --quick         # fast subset — skips the ~490-binary root sweep and clippy; adds the corpus
+                                       # sweep and both sheet-rule checks when data/ differs from origin/develop
+bash scripts/verify.sh --plan --quick  # print the stages that run would select, run none
+bash scripts/verify.sh --local         # run on this box; without it a run goes through scripts/run_tests.sh
 bash scripts/verify.sh --only clippy   # one stage, repeatable (--only can be passed more than once)
 bash scripts/verify.sh                 # the full gate — every stage
 bash scripts/verify.sh --show-actuals  # also prints measured numbers in verify-baselines.env format
@@ -215,8 +218,9 @@ bash scripts/verify.sh --show-actuals  # also prints measured numbers in verify-
 **How long it takes.** The full run is dominated by `root-full` (`cargo test --locked
 --no-fail-fast`, building on the order of hundreds of test binaries) and `clippy` (three crates) —
 budget roughly 1-2 hours on a modest box. `--quick` (which still runs every non-build gate:
-`denominator-gate`, `figure-provenance`, `pcgen-residue-gate`, `crate-wall`, and friends) finishes
-in minutes.
+`package-name-guard`, `slow-list-check`, `test-inventory`, `pcgen-residue-gate`, `crate-wall`, and friends) finishes
+in minutes. Every run but `--release`, `--list` and `--help` goes through the test door, `scripts/run_tests.sh`: a
+free test guest first, this box otherwise (see [testing.md](./testing.md) §"`scripts/verify.sh`").
 
 **The nohup-and-poll rule for anything over ~10 minutes.** Many agent/CI harnesses (including a
 coding-agent session's own shell tool) kill a single command after a bounded timeout — commonly 10

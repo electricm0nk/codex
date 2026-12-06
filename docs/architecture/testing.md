@@ -4,7 +4,7 @@
 > doubles as the "how do I verify my change" runbook and as the reference for how this repo
 > writes a test.
 > Merge pass: **2026-10-07, `tranche/17` merged with `develop` @ `fd68740f60` (PR #396)** (SD-37 E7.9a): `packaged_resources.rs` and `no_baked_manifest_dir_in_production.rs` added below; floors as recorded in `scripts/verify-baselines.env`.
-> Last verified: **2026-12-03 against `tranche-44` (STC-44 E5.2)** for §"`scripts/verify.sh`" stage counts and groups (50 stages, 39 quick), §"The slow tier, the test inventory and archived tests" (new), the test-naming rule (by role, no package names) and the removal of the denominator gate; each figure with the command beside it. Test-count floors were not re-recorded this pass (the E5.1 full run's figures are in the STC-44 retrospective). Earlier: **2026-11-20 against `tranche-22` (`fc465cddd1`, SD-42 E5.3)** for the test-count floors (re-recorded by SD-42 E5.1 from `verify.sh --full` on `cfa9776b66`: `RESULT: PASS`, root-full 6909 across 300 suites), the `codex-ingest` suite count (135 `tests/*.rs`, 187 binaries), the frontend test-file counts (212 `*.test.ts`, floor 216) and the ui-smoke spec counts (223 rows). Earlier: **2026-11-16 against `tranche-21` (`be27ecc83d`, SD-41 E5.3)** for the test-count floors (re-recorded by SD-41 E5.1 from one `verify.sh --full` run on `34d8e7f593`: 53 stages passed, 0 `test result: FAILED`), the `codex-ingest` suite and bin counts, the desktop `tests/*.rs` targets, the frontend test-file count, the ui-smoke spec counts and the corpus-sweep's price re-derivation. Earlier: **2026-11-14 against `tranche-20` (`2fd74a5c15`, SD-40 E5.4)** for the test-count floors (re-recorded by SD-40 E5.1 from one `verify.sh --full` run on `cc3cc92fde`: 53 stages passed, 0 `test result: FAILED`), the desktop `#[cfg(test)]` file count, `packaged_resources.rs`, the frontend test-file count, the ui-smoke spec counts and §"Print tests" (new). Earlier: **2026-11-07 against `tranche-19` (SD-39 E9.9)** for the test-count floors, file counts and floors line (re-derived from `scripts/verify-baselines.env` and `ls`); earlier: **2026-10-15 against `tranche-18` (`9d23977679`, SD-38 closure truth-up)** for the test-count floors (re-recorded by SD-38 E7.4
+> Last verified: **2026-12-06 against `tranche-45` (STC-45 E7.3)** for §"`scripts/verify.sh`" stage counts (51 stages, 40 quick; `slow-list-check` added), the `--quick` data rule, the test door (`scripts/run_tests.sh`), the slow-tier counts and the inventory count; each figure with the command beside it. Earlier: **2026-12-03 against `tranche-44` (STC-44 E5.2)** for §"`scripts/verify.sh`" stage counts and groups (50 stages, 39 quick), §"The slow tier, the test inventory and archived tests" (new), the test-naming rule (by role, no package names) and the removal of the denominator gate; each figure with the command beside it. Test-count floors were not re-recorded this pass (the E5.1 full run's figures are in the STC-44 retrospective). Earlier: **2026-11-20 against `tranche-22` (`fc465cddd1`, SD-42 E5.3)** for the test-count floors (re-recorded by SD-42 E5.1 from `verify.sh --full` on `cfa9776b66`: `RESULT: PASS`, root-full 6909 across 300 suites), the `codex-ingest` suite count (135 `tests/*.rs`, 187 binaries), the frontend test-file counts (212 `*.test.ts`, floor 216) and the ui-smoke spec counts (223 rows). Earlier: **2026-11-16 against `tranche-21` (`be27ecc83d`, SD-41 E5.3)** for the test-count floors (re-recorded by SD-41 E5.1 from one `verify.sh --full` run on `34d8e7f593`: 53 stages passed, 0 `test result: FAILED`), the `codex-ingest` suite and bin counts, the desktop `tests/*.rs` targets, the frontend test-file count, the ui-smoke spec counts and the corpus-sweep's price re-derivation. Earlier: **2026-11-14 against `tranche-20` (`2fd74a5c15`, SD-40 E5.4)** for the test-count floors (re-recorded by SD-40 E5.1 from one `verify.sh --full` run on `cc3cc92fde`: 53 stages passed, 0 `test result: FAILED`), the desktop `#[cfg(test)]` file count, `packaged_resources.rs`, the frontend test-file count, the ui-smoke spec counts and §"Print tests" (new). Earlier: **2026-11-07 against `tranche-19` (SD-39 E9.9)** for the test-count floors, file counts and floors line (re-derived from `scripts/verify-baselines.env` and `ls`); earlier: **2026-10-15 against `tranche-18` (`9d23977679`, SD-38 closure truth-up)** for the test-count floors (re-recorded by SD-38 E7.4
 > from one full `verify.sh` run on `efe5e27a0a`: 53 stages passed, 0 failed), the root test-file count, the frontend test-file counts, the
 > ui-smoke spec size and the Cyberpunk RED gates below. Earlier: **2026-10-07 against `tranche/17` (`b99c3d4b02`, SD-37 closure truth-up)** for §"The three crates" counts,
 > §"`scripts/verify.sh`" stage counts, the Starfinder gates and the ui-smoke spec size, each re-derived by the command beside
@@ -257,15 +257,15 @@ are compared against the bundle's base commit, and a diff is a defect, not a re-
 
 `scripts/verify.sh` is the single verification command for this repo. `scripts/verify.sh --list`
 (read-only — it only prints and exits, never runs a stage) is the authority on stage membership;
-as of this verification it prints **50** stages in `ALL_STAGES`, **39** of which are also in
-`QUICK_STAGES` (`--quick`); `bash scripts/verify.sh --list | awk 'NR>1 && ($2=="yes"||$2=="no"){n++; if($3=="yes")q++} END{print n,q}'` → `50 39`
+as of this verification it prints **51** stages in `ALL_STAGES`, **40** of which are also in
+`QUICK_STAGES` (`--quick`); `bash scripts/verify.sh --list | awk 'NR>1 && ($2=="yes"||$2=="no"){n++; if($3=="yes")q++} END{print n,q}'` → `51 40`
 (the stage filter skips the slow-tier note `--list` prints after the table). Both counts come straight from that command's own output, not from a
 count maintained by hand in this doc.
 
 ```mermaid
 flowchart TD
     A["preflight & self-tests\n(disk, oracle pin, producer,\ndoneness, PI-redaction, provenance)"] --> B
-    B["repo hygiene\n(package-name-guard + selftest,\ndoc-links + selftest,\ntest-inventory)"] --> C
+    B["repo hygiene\n(package-name-guard + selftest,\nslow-list-check,\ndoc-links + selftest,\ntest-inventory)"] --> C
     C["standing audits & self-tests\n(reachability-audit + selftest,\ngroundtruth-guard-selftest,\nsupersession-gate-selftest,\nshape-coverage-standing-gate + selftest,\ncycle-scope-gate-selftest)"] --> D
     D["data-shape & wall gates\n(missing-engine-tables, corpus-bundle,\ntauri-resources-tracked, pcgen-residue-gate,\ncrate-wall, token-coverage + selftest,\npi-sweep, declared-pi-audit)"] --> E
     E["tooling self-tests\n(audit-selftest, reclaim-selftest,\ndriver-selftest, corpus-sweep-selftest,\ncorpus-trap-audit-selftest)"] --> F
@@ -273,11 +273,13 @@ flowchart TD
     G["frontend\n(frontend-install, frontend-test,\nfrontend-typecheck)"] --> H
     H["clippy\n(three crates, -D warnings)"] --> I["class-dump"]
 ```
-*`scripts/verify.sh`'s 50 stages, grouped by what they protect, in execution order. `--quick`
-(39 stages) drops the expensive builds group's `root-full`/`ingest-full`/`desktop`/`slow`/`corpus-sweep`/
+*`scripts/verify.sh`'s 51 stages, grouped by what they protect, in execution order. `--quick`
+(40 stages) drops the expensive builds group's `root-full`/`ingest-full`/`desktop`/`slow`/`corpus-sweep`/
 `sheet-rules-check`/`sf-sheet-rules-check`/`rules-schema-check`/`corpus-trap-audit`/`supersession-gate` rows and `clippy`, keeping every
 Python-or-hash-only gate — see `scripts/verify.sh --list`'s own `full`/`quick` columns for the
-authoritative per-stage membership.*
+authoritative per-stage membership. A `--quick` run on a tree whose `data/` differs from its fork point off
+`origin/develop` (or whose fork point is unknown) adds `corpus-sweep`, `sheet-rules-check` and `sf-sheet-rules-check`;
+`--plan` prints the stages a run would select and runs none.*
 
 What each group actually protects:
 
@@ -289,6 +291,8 @@ What each group actually protects:
 2. **Repo hygiene** — `package-name-guard` (`scripts/package_name_guard.py`: counts package names —
    `SD-n`, `sdN_`, `stc-n`, `tranche-n` — in code, tests, scripts and data, against the floor in
    `scripts/package_name_guard_baseline.json`, which may only fall; it reads 0 at STC-44 closure),
+   `slow-list-check` (`scripts/slow_tier.py check`, after its unit tests: a test marked `#[ignore = "slow"]`
+   with no row in `scripts/slow-tier.tsv`, or a row with no marked test, fails),
    `doc-links` (`scripts/check_doc_links.py`: no broken relative link in `docs/**/*.md`) and
    `test-inventory` (`scripts/test_inventory.py check`; see [below](#the-slow-tier-the-test-inventory-and-archived-tests)),
    each with its selftest where it has one. The guard and the inventory check also run on every PR.
@@ -337,6 +341,16 @@ two parity suites that never executed for the whole tranche (`docs/retro/events/
 (`.worktrees/release-check`, `$HOME/cargo-target/release-check`), so a second check on an unchanged tree starts
 warm; `verify.sh` refuses a build folder last used by another source tree (`AGENTS.md` §Concurrency and Measurement).
 
+**The test door.** Every other `verify.sh` run (not `--release`, `--list` or `--help`) re-runs itself through
+`scripts/run_tests.sh --tree <repo> -- bash scripts/verify.sh --local …`; `--local` runs it on this box directly.
+`scripts/run_tests.sh -- <command>` is the door for any test command: it sends the tree's HEAD (plus any uncommitted
+change, as a snapshot commit) to the first free test guest that answers ssh, runs the command there and streams the
+output back; when every guest is held or does not answer, it runs the command here once the box has fewer than 3
+cargo processes. Either way it returns the command's exit code and writes one result file (host, guest, SHA,
+command, exit code, seconds, reason) under `$RUN_TESTS_STATE/results`. `--clean` resets the guest first. The guests
+are named in `RUN_TESTS_GUESTS` (or the config file `~/.config/codex/test-guests.env`); nothing about them is in
+the script.
+
 ## The slow tier, the test inventory and archived tests
 
 - **Test profile.** `.cargo/config.toml`'s `[profile.test]` (`opt-level = 1`, `debug = 0`) is the PR check's
@@ -355,13 +369,13 @@ warm; `verify.sh` refuses a build folder last used by another source tree (`AGEN
   or were both skipped (docs-only PR).
 - **Slow tier.** A test that takes too long for the default run is marked `#[ignore = "slow"]` and listed in
   `scripts/slow-tier.tsv` (workspace, suite, test, measured seconds). A plain `cargo test` skips it; `verify.sh`
-  stage `slow` and the PR check run it; `python3 scripts/slow_tier.py run` runs it alone. 97 root and 267 desktop
-  tests: `awk -F'\t' 'NR>1{c[$1]++} END{print c["root"], c["desktop"]}' scripts/slow-tier.tsv` → `97 267`.
+  stage `slow` and the PR check run it; `python3 scripts/slow_tier.py run` runs it alone. 99 root and 277 desktop
+  tests: `awk -F'\t' 'NR>1{c[$1]++} END{print c["root"], c["desktop"]}' scripts/slow-tier.tsv` → `99 277`.
 - **Test inventory.** Every test file (Rust with `#[test]`, `*.test.{ts,tsx,mjs,js}`, `test_*.py`, `test_*.sh`, …)
   is a row of `docs/testing/test-inventory.tsv` (`path`, `kind`, `purpose`, `verdict`, `evidence`, `tier`,
   `run_cost`, `renamed_from`), rendered to `docs/testing/test-inventory.md`. Adding, moving, renaming or archiving
   a test file changes its row in the same commit. `python3 scripts/test_inventory.py check` fails on an unlisted
-  file, a row whose file is gone, or a stale render (`ok: 1343 units = 1343 inventory rows` at STC-44 closure).
+  file, a row whose file is gone, or a stale render (`ok: 1368 units = 1368 inventory rows` at STC-45 E7.3).
 - **Archived tests.** A test whose subject is gone or whose job another test does is moved to
   `archived-tests/` (scripts under `archived-tests/scripts/`), never deleted, with a row in
   `archived-tests/INVENTORY.tsv` (`awk -F'\t' 'NR>1' archived-tests/INVENTORY.tsv | awk 'END{print NR}'` → `22`).
