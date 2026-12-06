@@ -50,7 +50,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E2.2 | Manifest and the version rule | opus | complete | E2.1, E1.1 | checker | 1 | — | A | `artifacts/epic_2/E2.2_cycle_receipt.md` / `b2b0435df0` |
 | E2.3 | Records against the schema | opus | complete | E2.2 | checker | 1 | — | A | `artifacts/epic_2/E2.3_cycle_receipt.md` / `f0b438d0d2` |
 | E2.4 | Links between records | opus | complete | E2.3, E1.4 | checker | 1 | — | A | `artifacts/epic_2/E2.4_cycle_receipt.md` / `dbeff55585` |
-| E2.5 | Errors that say how to fix | opus | todo | E2.4 | checker | 1 | — | A | — |
+| E2.5 | Errors that say how to fix | opus | complete | E2.4 | checker | 1 | — | A | `artifacts/epic_2/E2.5_cycle_receipt.md` / `02671dcaff` |
 | E2.6 | The binary and its install line | opus | todo | E2.5, E1.5 | checker | 1 | — | A | — |
 | E2.MC | Merge check E2; closes Run A | fable | todo | E2.6, E1.MC | checker | all | — | A | — |
 | E3.1 | Formulas | opus | todo | E2.MC | engine | 1 | — | B | — |
