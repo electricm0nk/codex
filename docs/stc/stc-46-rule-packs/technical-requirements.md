@@ -15,8 +15,8 @@ status: planning
 
 | ID | Prerequisite | Check | State 2026-12-05 |
 |---|---|---|---|
-| P-1 | STC-45 is merged to `develop` | `git log --oneline origin/develop -1` names the `tranche-45` merge; `git ls-remote --heads origin tranche-45` | not merged (`origin/develop` at `dbf1b52b66`) |
-| P-2 | `tranche-46` is on origin, cut from `origin/develop` after P-1 | `git ls-remote --heads origin tranche-46 \| awk 'END{print NR}'` → 1 | not cut |
+| P-1 | STC-45 is merged to `develop` | `git log --oneline origin/develop -1` names the `tranche-45` merge; `git ls-remote --heads origin tranche-45` | **met**: `origin/develop` at `d1b09d89f4`, "Merge pull request #437 from electricm0nk/tranche-45" (2026-12-06) |
+| P-2 | `tranche-46` is on origin: `origin/develop` plus this package's commits | `git ls-remote --heads origin tranche-46 \| awk 'END{print NR}'` → 1 | local branch and `.worktrees/tranche-46` made 2026-12-06 (rebased on `d1b09d89f4`); not pushed; C0 pushes it |
 | P-3 | The Pack A checkout is present and clean | `test -d "$CODEX_PACK_A_DIR/src" && git -C "$CODEX_PACK_A_DIR" status --porcelain \| awk 'END{print NR}'` → 0 | present; v0.1.0 at its `main`; its checks pass (`python3 scripts/pack_check.py` → `OK: 42 kinds, 1620 records`; `python3 -m unittest discover -s tests` → `Ran 45 tests … OK`) |
 | P-4 | Write scope in the Pack A repo (D-4); needed before E4.1, not at launch | the operator's reply in `progress.md ## Operator replies` | **open** |
 | P-5 | A read-only key for the Pack A repo, local; needed before E6.5 | `test -n "$PACK_A_REPO" && test -n "$PACK_A_TOKEN" && echo ok` | not set |

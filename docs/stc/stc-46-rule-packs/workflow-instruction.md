@@ -40,8 +40,9 @@ status: planning — not launched; §1's commands are run by C0 and their output
 ## 1. Pre-launch checklist (C0 runs every item and pastes the output in its receipt)
 
 1. **Board readable.** `test -s docs/stc/stc-46-rule-packs/kanban.md && echo KANBAN_OK`.
-2. **Predecessor merged.** `technical-requirements.md` P-1. Then cut the branch:
-   `git fetch origin && git push origin origin/develop:refs/heads/tranche-46`; P-2.
+2. **Predecessor merged.** `technical-requirements.md` P-1. The local branch `tranche-46` in `.worktrees/tranche-46`
+   holds `origin/develop` plus this package's commits. Bring it up to date and push it:
+   `git fetch origin && git rebase origin/develop && git push -u origin tranche-46`; P-2.
 3. **`gh` logged in.** `gh auth status`.
 4. **The lead's tree is clean and is not the main checkout.** `git status --porcelain | awk 'END{print NR}'` → 0
    in `.worktrees/tranche-46`. The main checkout is never written.
@@ -343,7 +344,8 @@ C0 runs the gate and pastes the full output in its receipt.
 2. The MC writes the **Epic report** block in `progress.md`.
 3. Sweep this epic's lane tree only if the lane has no card left.
 4. No PR, except E0.MC's Run 0 PR (Q-7).
-5. **E0.MC closes Run 0 (and does the Run 0 PR when Q-7 is yes); E2.MC closes Run A; E3.MC + E4.MC + E5.MC close Run B; E6.MC closes Run C.** The last MC of a run writes the
+5. **E0.MC closes Run 0 (and does the Run 0 PR when Q-7 is yes; then the lead makes `.worktrees/stc-47-intake` and
+   notifies the operator, `epic-breakdown.md` E0.MC); E2.MC closes Run A; E3.MC + E4.MC + E5.MC close Run B; E6.MC closes Run C.** The last MC of a run writes the
    run report and the re-measured projection of the next run into `artifacts/epic_0/run-plan.md`. A projection past
    7 days stops before the next run (§12.2).
 

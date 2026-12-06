@@ -103,8 +103,16 @@ Re-verify Run 0 (C1, E0.1, E0.3, E0.4, E2.1) on `origin/tranche-46`; retro summa
 **yes** — the lead opens the PR `tranche-46` → `develop` for Run 0, merges it when the checks are green, watches
 the `develop` publish to green, and writes `STC-47 MAY CUT FROM develop AT <sha>` in `progress.md`; **no** — it
 writes `STC-47 MAY START; SHARED LINES RESOLVE AT THE SECOND MERGE` (the higher version wins).
+**Then the lead, not the MC agent** (operator, 2026-12-06: STC-46 makes the STC-47 worktree and tells the
+operator; the operator refines and starts STC-47 in a new session): run
+`git fetch origin && git worktree add -b stc-47-intake .worktrees/stc-47-intake origin/develop` from the main
+checkout's root (stop if the path or branch exists, and report); write `STC-47 WORKTREE: .worktrees/stc-47-intake
+AT <sha>` in `progress.md`; send the operator a push notification: *"STC-46 Run 0 is done. STC-47 can start. Worktree:
+/home/ubuntu/workspace/repos/codex/.worktrees/stc-47-intake"*. The STC-46 run does not write in that tree and does
+not wait; Run A goes on.
 **Acceptance:** the Run 0 gates pass on `origin/tranche-46`; the `progress.md` line exists; with Q-7 yes,
-`git merge-base --is-ancestor <Run 0 tip> origin/develop` exits 0.
+`git merge-base --is-ancestor <Run 0 tip> origin/develop` exits 0; `git worktree list` shows `.worktrees/stc-47-intake`;
+the notification is sent.
 
 ## E1 — the pack rules (`docs/packs/`)
 
