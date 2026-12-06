@@ -687,8 +687,9 @@ save window did not take the runner's key on a busy box and the row was green al
 | Slow tier, the desktop program (228 tests run) | 1557.93 | E8.MC attempt 3: the `finished in` line, same file | guest test-01, inside the run above |
 
 Retro counts after attempt 3 (`stc45-e8.*`, Python `json.loads` over `docs/retro/events/stc45-e8*.jsonl`, 13 files):
-58 events; incident 36, correction 18, rework 3, verification 1. New in this attempt:
-`native-dialog-dropped-keys`, its second event in the whole log. `data-card-skips-corpus-sweep-and-rule-package-check`
+59 events; incident 37, correction 18, rework 3, verification 1. New in this attempt:
+`native-dialog-dropped-keys`, its second event in the whole log, and `pipe-hides-rebase-exit-status` (this card's
+own push loop; nothing wrong reached origin). `data-card-skips-corpus-sweep-and-rule-package-check`
 has its control since E6.10 (`verify.sh --quick --data-changed` runs the package checks).
 
 ### Epic 6 — Starfinder (written by E6.MC, 2026-12-06; closed)
