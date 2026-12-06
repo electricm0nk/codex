@@ -6,7 +6,7 @@ slug: rule-packs
 canonical_branch: tranche-46
 artifact_type: epic-breakdown
 date: 2026-12-05
-status: planning — 50 cards, every one `todo`
+status: planning — 51 cards, every one `todo`
 ---
 
 # STC-46 Epic Breakdown
@@ -15,26 +15,33 @@ status: planning — 50 cards, every one `todo`
 
 | Epic / card | Parallel? | Tier | Notes |
 |---|---|---|---|
-| C0, C1 | no; C1 after C0 | lead, sonnet | lane `main`; C1 holds `gate` |
-| E0.1 – E0.3 | yes-after-C0 | opus, sonnet, sonnet | lane `main` (E0.1, E0.3 `gate`), lane `rules` (E0.2) |
-| E0.P, E0.MC | after E0.1 – E0.3 | opus, fable | lane `main` |
-| E1.1 – E1.7, E1.MC | yes-after-E0.MC; serial inside | opus, MC fable | lane `rules`; only `docs/packs/**` and the README (`readme`) |
-| E2.1 | yes-after-C0, beside E0 and E1 | opus | lane `checker`; needs only D-16 |
-| E2.2 – E2.6, E2.MC | after E1.1 (E2.2, E2.3), E1.4 (E2.4), E1.5 (E2.6) | opus, MC fable | lane `checker`; `crates/codex-pack/**`; E2.6 holds `gate` |
+| C0, C1, E0.1, E0.4, E0.3, E0.MC | no; serial in that order (they all hold `gate`) | lead, sonnet, opus, opus, sonnet, fable | lane `main`; **Run 0**; E0.4 also waits on E2.1 |
+| E2.1 | yes-after-C0, beside C1 – E0.1 | opus | lane `checker`; **Run 0**; needs only D-16 |
+| E0.2 | yes-after-C0 | sonnet | lane `rules`; reads Pack A only; may start in Run 0 |
+| E0.P | after E0.2, E0.MC | opus | lane `main` |
+| E1.1 – E1.7, E1.MC | yes-after-E0.P; serial inside | opus, MC fable | lane `rules`; only `docs/packs/**` and the README (`readme`) |
+| E2.2 – E2.6, E2.MC | after E1.1 (E2.2, E2.3), E1.4 (E2.4), E1.5 (E2.6) | opus, MC fable | lane `checker`; `crates/codex-pack/**` |
 | E3.1 – E3.5, E3.MC | yes-after-E1.2 and E2.MC; serial inside | opus, MC fable | lane `engine`; `crates/formula-sheet/**` |
 | E4.1 – E4.3, E4.MC | yes-after-E2.MC; serial inside | opus, MC fable | lane `packa`; **writes only in `$CODEX_PACK_A_DIR`** (D-4), plus receipts here |
 | E5.1 – E5.6, E5.MC | yes-after-E2.MC; serial inside | opus, MC fable | lane `import`; E5.6 holds `landing` |
 | E6.1 – E6.5, E6.MC | after E3.MC, E5.MC (E6.5 also E4.MC) | opus, MC fable | lane `character`; E6.1 holds `save`; E6.5 holds `gate` |
 | E7.1 – E7.5 | after E6.MC | fable, sonnet, opus, sonnet, fable | lane `main`; E7.5 holds `gate` |
 
-**Runs.** A: C, E0, E1, E2. B: E3, E4, E5 (three lanes at once). C: E6. D: E7.
+**Runs.** 0: C0, C1, E0.1, E2.1, E0.4, E0.3, E0.MC (every STC-46 edit to a file STC-47 also edits). A: E0.2, E0.P,
+E1, E2.2 – E2.MC. B: E3, E4, E5 (three lanes at once). C: E6. D: E7.
 
 **Tokens.** `gate` = `scripts/verify.sh`, `scripts/verify-baselines.env`, `.github/workflows/**`. `landing` =
 `apps/desktop/src/characterHub/LandingScreen.tsx`. `save` = `src/saved_character/mod.rs`. `readme` = `README.md`.
 
-**Cross-bundle.** STC-45 must be merged first (P-1). STC-47 may run at the same time: STC-46 writes no file under
-`data/` and no Pathfinder module; if STC-47 launches first, C0 re-checks this with `git diff --name-only` of both
-branches.
+**Cross-bundle.** STC-45 must be merged first (P-1). **Run 0 goes first so STC-47 can start** (operator,
+2026-12-05: *"Make sure our epic orders are such that we do work that is blocking stc47 first. When that is cleared
+we can start that to run in parallel."*). STC-46 and STC-47 share these files: the version surfaces and
+`docs/stc/current-release.json` (C1), `scripts/verify.sh` and `.github/workflows/**` (E0.1, E0.4), and
+`docs/testing/test-inventory.tsv` (rows added by both; a rebase keeps both). Run 0 makes every STC-46 edit to the
+first two groups. After Run 0, STC-46 holds `gate` again only at E7. Still shared after Run 0: `main.rs` (E5 adds
+commands; STC-47's report prompt adds one): the second package to merge rebases the `generate_handler!` list.
+STC-46 writes no file under `data/` and no Pathfinder module. STC-47 writes no `save` or `landing` file (its import
+plans, `stc-45-abilities-feedback/artifacts/epic_4/scout/`, name neither).
 
 ## C — package and chores
 
@@ -79,12 +86,25 @@ One full verify at the base (`bash scripts/verify.sh`) and the print golden test
 `artifacts/epic_0/baseline.md`. This is the R-13 baseline.
 **Acceptance:** every stage's result recorded with its `N passed` line; every `FAILED` attributed by name.
 
+### E0.4 — The `packs-full` verify stage and the PR check (`gate`)
+`scripts/verify.sh` runs only `-p codex-ingest` among the crates today (`run_ingest_full`). A new stage
+`packs-full` in the full set runs `cargo test --locked -p <name>` for every crate under `crates/` except
+`codex-ingest`, found from `crates/*/Cargo.toml`, and fails if it finds none. The PR check runs it too. So E3.1's
+`formula-sheet` is tested with no second edit to `verify.sh`.
+**Acceptance:** `bash scripts/verify.sh --only packs-full` quotes E2.1's `N passed` line for `codex-pack`; a copy
+with `crates/codex-pack` removed fails the stage. **RED:** the stage does not exist.
+
 ### E0.P — Run plan
 `artifacts/epic_0/run-plan.md`: per run, cards, lanes, a time projection from E0.3's timings.
 **Acceptance:** every card in exactly one run; projection per run with its command.
 
 ### E0.MC — Merge check (fable)
-Re-verify E0 on `origin/tranche-46`; retro summary; run A's E1 may start.
+Re-verify Run 0 (C1, E0.1, E0.3, E0.4, E2.1) on `origin/tranche-46`; retro summary. Then, by Q-7:
+**yes** — the lead opens the PR `tranche-46` → `develop` for Run 0, merges it when the checks are green, watches
+the `develop` publish to green, and writes `STC-47 MAY CUT FROM develop AT <sha>` in `progress.md`; **no** — it
+writes `STC-47 MAY START; SHARED LINES RESOLVE AT THE SECOND MERGE` (the higher version wins).
+**Acceptance:** the Run 0 gates pass on `origin/tranche-46`; the `progress.md` line exists; with Q-7 yes,
+`git merge-base --is-ancestor <Run 0 tip> origin/develop` exits 0.
 
 ## E1 — the pack rules (`docs/packs/`)
 
@@ -159,9 +179,7 @@ The report shape of `technical-design.md §4`; all errors, not the first.
 ### E2.6 — The binary
 `codex-pack-check <file-or-src-dir>`; builds a pack from a source folder the way the Pack A build does; install
 line in `docs/packs/README.md`.
-Holds `gate`: `scripts/verify.sh` runs only `-p codex-ingest` among the crates today (`run_ingest_full`), so a
-new stage `packs-full` runs `cargo test --locked -p codex-pack -p formula-sheet` (the second package once E3.1 makes
-it) in the full set, and the PR check runs it too.
+Holds no token: E0.4 made the `packs-full` stage in Run 0.
 **Acceptance:** `cargo run -p codex-pack --bin codex-pack-check -- docs/packs/example` exits 0; the planted-error
 copy exits non-zero; `cargo install --path crates/codex-pack` works in a clean `CARGO_HOME`;
 `bash scripts/verify.sh --only packs-full` runs and quotes its `N passed` line.

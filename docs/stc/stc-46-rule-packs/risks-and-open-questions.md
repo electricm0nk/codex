@@ -36,6 +36,7 @@ status: planning
 | Q-4 | D-9: a pasted key now, GitHub sign-in later? Sign-in now needs an OAuth app the operator registers | key now |
 | Q-5 | D-14: creation only; growth after creation later? | creation only |
 | Q-6 | Accept the other defaults of `decisions.md §5`? | accepted as written |
+| Q-7 | Merge Run 0 to `develop` early (E0.MC), so STC-47 cuts its branch from a `develop` that already holds 0.46, the name guard and the `packs-full` stage? An alpha 0.46 then publishes with the interim notes | yes; with no, the second package to merge fixes the shared lines |
 
 ## §3 Not self-healable (a card returns `blocked-escalated`)
 
@@ -43,5 +44,6 @@ status: planning
 - Pack A cannot meet the rules without a change outside D-4.
 - A Pack A creation step needs a screen piece the operator has not agreed to (a new kind of screen).
 - The checker would have to accept something the trust ruling refuses.
-- STC-47 or another live package writes a file in §3's file-touch sets.
+- STC-47 or another live package writes a file in §3's file-touch sets, other than the shared list of
+  `epic-breakdown.md §0` (Cross-bundle).
 - The full verify is red at the base (E0.3) in a way that is not this package's.

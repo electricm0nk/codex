@@ -66,7 +66,8 @@ or store; a CMS; rewriting git history.
 
 ## §5 Size and runs
 
-50 cards at authoring. Run A: C, E0, E1, E2 (the rules and the checker). Run B: E3, E4, E5 (the engine, Pack A,
+51 cards at authoring. Run 0: C0, C1, E0.1, E2.1, E0.4, E0.3, E0.MC (every edit to a file STC-47 also edits, so
+STC-47 can start after it). Run A: E0.2, E0.P, E1, E2.2 – E2.MC (the rules and the checker). Run B: E3, E4, E5 (the engine, Pack A,
 the import). Run C: E6 (a character from a pack). Run D: E7. E0.P writes the run plan with a measured projection;
 no run passes 7 days without a re-plan (`workflow-instruction.md §12.2`). Not measured at authoring: any time.
 

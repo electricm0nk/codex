@@ -19,7 +19,7 @@ date: 2026-12-05
 > **This bundle runs as a `Workflow`-tool script, invoked from a live local session** — not a cloud session, not
 > an agent team, not a timer loop, not a one-shot task. `workflow-instruction.md §2.4` says how to write the
 > script. [`scope-draft.md`](./scope-draft.md) is the *what*; [`workflow-instruction.md`](./workflow-instruction.md)
-> is the *how*. Four runs (A: the rules and the checker; B: the engine, Pack A, the import; C: a character from a
+> is the *how*. Five runs (0: the files STC-47 also edits, first, so STC-47 can start; A: the rules and the checker; B: the engine, Pack A, the import; C: a character from a
 > pack; D: closure).
 >
 > **Not launched.** Operator, 2026-12-05: *"Use the stc skill to build the package bit do not start it."* Launch
@@ -47,7 +47,7 @@ current one: Pathfinder 1e, Starfinder 1e and the other built-in game stay where
 | Slug | `rule-packs` |
 | Canonical branch | `tranche-46`, cut from `origin/develop` after STC-45 merges (P-1); not cut at authoring |
 | Board | `./kanban.md` |
-| Epics / cards | 9 (C, E0 – E7) / 50 at authoring (`awk -F'\|' '$2 ~ /^ (C\|E)[0-9]/' kanban.md \| awk 'END{print NR}'`) |
+| Epics / cards | 9 (C, E0 – E7) / 51 at authoring (`awk -F'\|' '$2 ~ /^ (C\|E)[0-9]/' kanban.md \| awk 'END{print NR}'`) |
 | Target version | `0.46.0`; the publish stamps `0.46.<run>` |
 | Dispatch mechanism | `Workflow` script from a live local session, `workflow-instruction.md §2` |
 | Cadence | N/A |
@@ -88,8 +88,9 @@ current one: Pathfinder 1e, Starfinder 1e and the other built-in game stay where
 ## 4. Relationship to other packages
 
 STC-45 is in flight on `tranche-45` and edits files this package also reads (`game_system.rs`, the landing screen,
-the print model). STC-46 launches after STC-45 merges (P-1). STC-47 (the other Pathfinder books) edits Pathfinder
-data; STC-46 does not touch Pathfinder data, so the two do not share a file by design (`decisions.md §3`).
+the print model). STC-46 launches after STC-45 merges (P-1). STC-47 (the import, the other Pathfinder books) edits
+Pathfinder data and code; STC-46 does not. They share the version, `verify.sh`, the PR check and the test list, so
+STC-46's Run 0 makes all its edits to those first; STC-47 starts after Run 0 (`epic-breakdown.md §0`, Q-7).
 
 ## 5. Build version target
 

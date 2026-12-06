@@ -21,16 +21,17 @@ status: planning — not launched; §1's commands are run by C0 and their output
 >
 > **Go wide:** a lane starts when its dependencies are `complete`; a run letter is a report point, not a wait.
 >
-> **Four runs.** Run A = C, E0, E1, E2. Run B = E3, E4, E5. Run C = E6. Run D = E7. Each run starts from a clean
+> **Five runs.** Run 0 = C0, C1, E0.1, E2.1, E0.4, E0.3, E0.MC (it clears the way for STC-47;
+> `epic-breakdown.md §0`). Run A = E0.2, E0.P, E1, E2.2 – E2.MC. Run B = E3, E4, E5. Run C = E6. Run D = E7. Each run starts from a clean
 > session. The run stops only for the 7-day rule or the 1.5 rule (§12.2), or for a blocker only the operator can
 > clear. Every other open question takes its default from `decisions.md §5` and logs it.
 
 ## 0. Bundle at a glance
 
 - **Branch:** `tranche-46`, cut by C0 from `origin/develop` after STC-45 merges (P-1). Not cut at authoring.
-- **Board:** the local file `./kanban.md` (50 rows at authoring; `awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'`).
+- **Board:** the local file `./kanban.md` (51 rows at authoring; `awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'`).
 - **Cadence:** N/A — dispatch is a live `Workflow` session, not a timer loop.
-- **Epics / cards:** 9 (C, E0 – E7) / 50, of which C0 is the lead's.
+- **Epics / cards:** 9 (C, E0 – E7) / 51, of which C0 is the lead's.
 - **First concrete build value:** `0.46.<run>`, `<run>` = the GitHub run number of the first publish after E7.5
   merges (> 176: `gh run list -w publish-tester-release.yml -L 1 --json number -q '.[0].number'` → 176 on
   2026-12-05).
@@ -45,14 +46,15 @@ status: planning — not launched; §1's commands are run by C0 and their output
 4. **The lead's tree is clean and is not the main checkout.** `git status --porcelain | awk 'END{print NR}'` → 0
    in `.worktrees/tranche-46`. The main checkout is never written.
 5. **Doctrine files.** `test -f docs/governance/no-stub-mvp-doctrine.md && test -f docs/governance/blocker-closure-doctrine.md && echo ok`.
-6. **Pack A and its keys.** P-3, P-4, P-5, P-6. **P-4 not granted = no launch** (E4 cannot run).
+6. **Pack A and its keys.** P-3 before E0.2. P-4 before E4.1 dispatches; P-5 and P-6 before E6.5. Run 0 and
+   Run A need neither; the script holds E4.1 and E6.5 until the operator's reply is in `progress.md`.
 7. **Test lanes.** P-11.
 8. **Disk.** `df -h /` ≥ 24 G free.
 9. **Worktrees.** `git worktree list`: the main checkout, `.worktrees/tranche-46`, and `.worktrees/release-check` only
    (plus any tree of another live package, named).
 10. **Scope accepted.** P-10. **Not accepted = no launch.**
 11. **STC-47 fence.** If `tranche-47` exists: `git diff --name-only origin/develop...origin/tranche-47` shares no
-    path with §3's file-touch sets; else C0 stops and asks.
+    path with §3's file-touch sets, other than the shared list of `epic-breakdown.md §0`; else C0 stops and asks.
 
 ## 2. Orchestration mode
 
@@ -340,8 +342,8 @@ C0 runs the gate and pastes the full output in its receipt.
    the area (`AGENTS.md` rule 8).
 2. The MC writes the **Epic report** block in `progress.md`.
 3. Sweep this epic's lane tree only if the lane has no card left.
-4. No PR.
-5. **E2.MC closes Run A; E3.MC + E4.MC + E5.MC close Run B; E6.MC closes Run C.** The last MC of a run writes the
+4. No PR, except E0.MC's Run 0 PR (Q-7).
+5. **E0.MC closes Run 0 (and does the Run 0 PR when Q-7 is yes); E2.MC closes Run A; E3.MC + E4.MC + E5.MC close Run B; E6.MC closes Run C.** The last MC of a run writes the
    run report and the re-measured projection of the next run into `artifacts/epic_0/run-plan.md`. A projection past
    7 days stops before the next run (§12.2).
 

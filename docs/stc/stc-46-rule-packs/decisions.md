@@ -64,7 +64,10 @@ critical."*
 | 6 | A small made-up example pack | *"yes, include 3 and 4"* |
 | 7 | An "AI start here" page | the same |
 
-STC-47 does not wait on STC-46, nor STC-46 on STC-47: STC-46 leaves Pathfinder files alone (§2.1).
+STC-46 leaves Pathfinder files alone (§2.1). The two share the version, `verify.sh`, the PR check and the test
+list. Operator, 2026-12-05: *"Make sure our epic orders are such that we do work that is blocking stc47 first. When
+that is cleared we can start that to run in parallel."* So Run 0 (`epic-breakdown.md §0`) goes first, and STC-47
+starts after E0.MC.
 
 ## §4 Behaviour rulings
 
