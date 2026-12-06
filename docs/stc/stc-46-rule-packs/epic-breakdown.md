@@ -1,0 +1,286 @@
+---
+canonical: true
+owner: operator
+bundle_id: STC-46
+slug: rule-packs
+canonical_branch: tranche-46
+artifact_type: epic-breakdown
+date: 2026-12-05
+status: planning — 50 cards, every one `todo`
+---
+
+# STC-46 Epic Breakdown
+
+## §0 Parallel/serial map
+
+| Epic / card | Parallel? | Tier | Notes |
+|---|---|---|---|
+| C0, C1 | no; C1 after C0 | lead, sonnet | lane `main`; C1 holds `gate` |
+| E0.1 – E0.3 | yes-after-C0 | opus, sonnet, sonnet | lane `main` (E0.1, E0.3 `gate`), lane `rules` (E0.2) |
+| E0.P, E0.MC | after E0.1 – E0.3 | opus, fable | lane `main` |
+| E1.1 – E1.7, E1.MC | yes-after-E0.MC; serial inside | opus, MC fable | lane `rules`; only `docs/packs/**` and the README (`readme`) |
+| E2.1 | yes-after-C0, beside E0 and E1 | opus | lane `checker`; needs only D-16 |
+| E2.2 – E2.6, E2.MC | after E1.1 (E2.2, E2.3), E1.4 (E2.4), E1.5 (E2.6) | opus, MC fable | lane `checker`; `crates/codex-pack/**`; E2.6 holds `gate` |
+| E3.1 – E3.5, E3.MC | yes-after-E1.2 and E2.MC; serial inside | opus, MC fable | lane `engine`; `crates/formula-sheet/**` |
+| E4.1 – E4.3, E4.MC | yes-after-E2.MC; serial inside | opus, MC fable | lane `packa`; **writes only in `$CODEX_PACK_A_DIR`** (D-4), plus receipts here |
+| E5.1 – E5.6, E5.MC | yes-after-E2.MC; serial inside | opus, MC fable | lane `import`; E5.6 holds `landing` |
+| E6.1 – E6.5, E6.MC | after E3.MC, E5.MC (E6.5 also E4.MC) | opus, MC fable | lane `character`; E6.1 holds `save`; E6.5 holds `gate` |
+| E7.1 – E7.5 | after E6.MC | fable, sonnet, opus, sonnet, fable | lane `main`; E7.5 holds `gate` |
+
+**Runs.** A: C, E0, E1, E2. B: E3, E4, E5 (three lanes at once). C: E6. D: E7.
+
+**Tokens.** `gate` = `scripts/verify.sh`, `scripts/verify-baselines.env`, `.github/workflows/**`. `landing` =
+`apps/desktop/src/characterHub/LandingScreen.tsx`. `save` = `src/saved_character/mod.rs`. `readme` = `README.md`.
+
+**Cross-bundle.** STC-45 must be merged first (P-1). STC-47 may run at the same time: STC-46 writes no file under
+`data/` and no Pathfinder module; if STC-47 launches first, C0 re-checks this with `git diff --name-only` of both
+branches.
+
+## C — package and chores
+
+### C0 — Launch (lead)
+Run `workflow-instruction.md §1`; resolve placeholders (§9); write the script; record the run handle.
+**Acceptance:** the §1 outputs pasted in `artifacts/cycle_0/C0_cycle_receipt.md`; the §9 grep returns only
+(a)/(b) tokens.
+
+### C1 — Version, pointer and interim notes (`gate`)
+Set `0.46.0` in `apps/desktop/package.json`, `apps/desktop/src-tauri/tauri.conf.json`,
+`apps/desktop/src-tauri/Cargo.toml` and the lock files those change; in the same commit, every other version surface
+STC-45's C4 found: the publish stamp in `.github/workflows/publish-tester-release.yml`, the anchor in
+`apps/desktop/src/release/buildVersionTriple.test.ts`, the `FIXTURE_FILES` of
+`apps/desktop/src/releaseChecks/buildLabelFixtureFreshness.test.ts` (re-grep `0\.45` under `apps/desktop/src`).
+Point `docs/stc/current-release.json` at this package's `release-notes.md`; interim notes with the sentinel
+`STC-46 INTERIM NOTES`.
+**Acceptance:** `node -p "require('./apps/desktop/package.json').version"` → `0.46.0`;
+`python3 tools/release/resolve_release_notes.py --repo-root .` → this package's `release-notes.md`;
+`cd apps/desktop && npm test -- buildVersionTriple buildLabelFixtureFreshness` passes. **RED:** the version prints
+`0.45.0`.
+
+## E0 — instruments
+
+### E0.1 — The name guard
+`scripts/name_term_guard.py`, `scripts/name_term_hashes.txt` (seeded by the lead in the dispatch prompt as hashes
+only), a test with an invented word and its hash, a verify stage `name-terms` in the quick set, scoped to the new
+folders of `technical-design.md §1` (missing folders are skipped until they exist). Also `--scan-stdin` (read a
+diff from stdin) and `--token-shapes` (fail on text shaped like a GitHub token, `gh[pousr]_` or `github_pat_`), used
+by G-K.
+**Acceptance:** `python3 -m pytest scripts/tests/test_name_term_guard.py` passes; `bash scripts/verify.sh --only
+name-terms` passes; a planted file with the invented word fails it. **RED:** the stage does not exist.
+
+### E0.2 — Pack A shape census
+`scripts/pack_shape_census.py` *new* reads a pack source folder and writes one row per (kind, field): count of
+records, value types seen, whether the engine needs it. Run on `$CODEX_PACK_A_DIR/src`; the output (field names
+and counts only, no record text) goes to `artifacts/epic_0/pack_a_shape.tsv`.
+**Acceptance:** the row count equals the distinct (kind, field) pairs by a second implementation (`jq` or Python
+one-liner in the receipt); totals: 42 kinds, 1,620 records. **RED:** the script does not exist.
+
+### E0.3 — Baseline
+One full verify at the base (`bash scripts/verify.sh`) and the print golden tests of the three systems; results to
+`artifacts/epic_0/baseline.md`. This is the R-13 baseline.
+**Acceptance:** every stage's result recorded with its `N passed` line; every `FAILED` attributed by name.
+
+### E0.P — Run plan
+`artifacts/epic_0/run-plan.md`: per run, cards, lanes, a time projection from E0.3's timings.
+**Acceptance:** every card in exactly one run; projection per run with its command.
+
+### E0.MC — Merge check (fable)
+Re-verify E0 on `origin/tranche-46`; retro summary; run A's E1 may start.
+
+## E1 — the pack rules (`docs/packs/`)
+
+### E1.1 — Manifest and record schemas
+`docs/packs/schema/manifest.schema.json`, `record.schema.json`, `kinds/*.schema.json` for the kinds the engine
+reads (`technical-design.md §3`), from E0.2's census. Rules version `1.0`. Limits of D-16 in the schema.
+**Acceptance:** a schema test validates the example pieces in `docs/packs/schema/examples/` (valid pass, each
+invalid one fails for its stated reason). **RED:** the folder does not exist.
+
+### E1.2 — Formula grammar
+`docs/packs/formulas.md` and the formula string's schema pattern. Every shape of the needs table in `intake.md` is
+listed with an invented example.
+**Acceptance:** every one of Pack A's 13 `derived_value` formulas is accepted by the grammar's test (run against
+`$CODEX_PACK_A_DIR`, counts only in the receipt). **RED:** no grammar file.
+
+### E1.3 — Build steps
+`docs/packs/build-steps.md` and `kinds/creation_step.schema.json`: the screen pieces (pick list, point-buy row,
+array assignment, typed rolled value, kit-or-money, text box) and how a step names one.
+**Acceptance:** all 7 of Pack A's `creation_step` records map to pieces in the test; a step with an unknown piece
+fails. **RED:** no schema.
+
+### E1.4 — Sheet layout
+`docs/packs/sheet-layout.md`, `layout.schema.json`: pages, the 12-column grid, the pieces of
+`technical-design.md §6`, the foot line.
+**Acceptance:** the example layout passes; one naming an unknown piece fails. **RED:** no schema.
+
+### E1.5 — The example pack
+`docs/packs/example/`: an invented game (invented names, numbers and text) with at least: 3 abilities, 2 derived
+values (one with `ceil`), 1 track, 2 creation steps (a pick list and a point-buy row), 1 slot container, a sheet
+layout, maker and licence.
+**Acceptance:** every file passes its schema; the name guard passes on it.
+
+### E1.6 — The docs and the AI page
+`docs/packs/README.md`, `versions.md`, `safety.md`, `ai-start-here.md`: the three kinds of pack maker; the loop
+build → check → fix; what never goes in a pack.
+**Acceptance:** every rule in `safety.md` and `versions.md` names the checker check that holds it (R-18); a link
+check over `docs/packs/` finds no broken link.
+
+### E1.7 — The README section (`readme`)
+A **Rule packs** section in `README.md` pointing at `docs/packs/README.md` and `docs/packs/ai-start-here.md`.
+**Acceptance:** the section exists; its links resolve.
+
+### E1.MC — Merge check (fable)
+R-18 read both ways for E1's part; name guard; retro summary.
+
+## E2 — the checker (`crates/codex-pack`)
+
+### E2.1 — Read the file, safety first
+Read a `.codexpack` (gzip tar); refuse by R-1 and D-16; check the SHA list. Adds the `flate2` and `tar` crates.
+**Acceptance:** `cargo test -p codex-pack read_` passes: a good file reads; a file with `..`, a link, a script
+member, an oversize image, a PNG whose bytes are not PNG, and a bad SHA are each refused with its own error.
+**RED:** the crate does not exist.
+
+### E2.2 — Manifest and the version rule
+Manifest schema; `rules_version` rule of `decisions.md §4.3`; `maker` and `license` required.
+**Acceptance:** `cargo test -p codex-pack manifest_` passes, including newer-minor, older-major, missing-maker,
+missing-licence cases with their messages.
+
+### E2.3 — Records against the schema
+`jsonschema` crate; schemas embedded from `docs/packs/schema/` at build time; counts; the record limit.
+**Acceptance:** `cargo test -p codex-pack records_` passes; a schema change in `docs/packs` changes the check
+without a code change (a test edits a copy of a schema).
+
+### E2.4 — Links between records
+Pointers, `choices.from`, formula names, layout pieces, no URL followed, no file path.
+**Acceptance:** `cargo test -p codex-pack links_` passes, one case per rule.
+
+### E2.5 — Errors that say how to fix
+The report shape of `technical-design.md §4`; all errors, not the first.
+**Acceptance:** a pack with 5 planted errors reports exactly 5 lines, each with member, record, field and a `Fix:`.
+
+### E2.6 — The binary
+`codex-pack-check <file-or-src-dir>`; builds a pack from a source folder the way the Pack A build does; install
+line in `docs/packs/README.md`.
+Holds `gate`: `scripts/verify.sh` runs only `-p codex-ingest` among the crates today (`run_ingest_full`), so a
+new stage `packs-full` runs `cargo test --locked -p codex-pack -p formula-sheet` (the second package once E3.1 makes
+it) in the full set, and the PR check runs it too.
+**Acceptance:** `cargo run -p codex-pack --bin codex-pack-check -- docs/packs/example` exits 0; the planted-error
+copy exits non-zero; `cargo install --path crates/codex-pack` works in a clean `CARGO_HOME`;
+`bash scripts/verify.sh --only packs-full` runs and quotes its `N passed` line.
+
+### E2.MC — Merge check (fable)
+R-18 both ways (every rule has a check; every check is in the docs); clippy; retro summary; closes Run A.
+
+## E3 — the `formula-sheet` engine (`crates/formula-sheet`)
+
+### E3.1 — Formulas
+Parse and compute the grammar of E1.2.
+**Acceptance:** `cargo test -p formula-sheet formula_` passes; every example in `formulas.md` computes to its
+stated value; a die expression returns print text.
+
+### E3.2 — Effects
+`add`, `set`, `when`, `cap`, `minimum`; stacking `sum` and `highest`.
+**Acceptance:** `cargo test -p formula-sheet effect_` passes, one case per field.
+
+### E3.3 — Tracks
+Two-value tracks; reading either side.
+**Acceptance:** `cargo test -p formula-sheet track_` passes.
+
+### E3.4 — Gear and slots
+Worn-gear field reads; slot containers.
+**Acceptance:** `cargo test -p formula-sheet gear_` passes; an over-full container is a warning row, not a crash.
+
+### E3.5 — Explanation rows for a whole pack
+Compute every ability, derived value and track of a character into rows `{id, label, value, parts}`.
+**Acceptance:** the example pack's sample character gives the rows in `docs/packs/example/expected_rows.json`;
+Pack A's 13 formulas compute for a sample build (local, `$CODEX_PACK_A_DIR`; counts in the receipt).
+
+### E3.MC — Merge check (fable)
+`bash scripts/verify.sh --only packs-full` runs both crates' tests (the `N passed` line names `formula-sheet`).
+
+## E4 — Pack A meets the rules (in `$CODEX_PACK_A_DIR`; D-4)
+
+### E4.1 — Fields to rules 1.0
+A committed map file renames fields; `maker`, `license`, `rules_version`, `engine` in the manifest.
+**Acceptance:** `codex-pack-check $CODEX_PACK_A_DIR/src` reports 0 errors except layout; Pack A's own tests pass.
+**RED:** the checker reports the rename errors (count in the dispatch log).
+
+### E4.2 — The sheet layout
+`layout/sheet.json` from the 119 `sheet_field` records.
+**Acceptance:** the checker reports 0 errors; every `sheet_field` record is placed or listed in the receipt by
+reason (the populations sum to 119).
+
+### E4.3 — Shared checker and release
+Pack A's `scripts/pack_check.py` calls `codex-pack-check`; release `v0.2.0` with one `.codexpack` asset.
+**Acceptance:** `gh release view v0.2.0 -R "$PACK_A_REPO" --json assets` lists one `.codexpack`; the checker passes
+on the downloaded file.
+
+### E4.MC — Merge check (fable)
+R-17: the Pack A diff holds only D-4's kinds of change (`git -C "$CODEX_PACK_A_DIR" diff --stat v0.1.0 v0.2.0`).
+
+## E5 — the app gets packs
+
+### E5.1 — The store
+`apps/desktop/src-tauri/src/packs/store.rs` *new*: store, list, load and check at start (D-12).
+**Acceptance:** desktop `cargo test packs::store` passes: a stored good pack lists; a stored bad pack lists with
+its errors and is not offered.
+
+### E5.2 — Upload one file
+**Acceptance:** a Tauri command test stores the example pack built at test time; a bad file stores nothing and
+returns every error.
+
+### E5.3 — The GitHub source
+Latest release, exactly one asset, check at each start, keep the last pack on failure (D-11). `ureq`.
+**Acceptance:** tests against a local HTTP stand-in for the API (test-only) cover: new version, same version, no
+asset, two assets, 401, network down; then one real pull of `$PACK_A_REPO` (local lane, never a guest).
+
+### E5.4 — The key
+`keyring`; R-5.
+**Acceptance:** a test stores, reads and deletes a key; a test runs a failed pull and asserts the key's text is in
+no log line and no error text.
+
+### E5.5 — The pack screen
+`apps/desktop/src/packs/` *new*: list, add from GitHub (with key), add from a file, remove, show errors.
+**Acceptance:** `cd apps/desktop && npm run typecheck && npm test -- packs`; a UI smoke row adds the example pack and
+reads its maker and licence on screen.
+
+### E5.6 — The landing screen (`landing`)
+Packs listed beside today's systems; Pack A's hard-coded coming-soon tile removed.
+**Acceptance:** the landing test shows a loaded pack by its manifest name; the name guard passes on the changed
+file's added lines.
+
+### E5.MC — Merge check (fable)
+
+## E6 — a character from a pack
+
+### E6.1 — The adapter and the save (`save`)
+`apps/desktop/src-tauri/src/packs/character.rs` *new*; the commands of `technical-design.md §7.7`; the save
+envelope's `pack` object (D-13); warning rows for missing records.
+**Acceptance:** tests: save and load a pack character; load it after the pack drops a record it uses → a warning
+row; an old save of each existing system still loads (R-9).
+
+### E6.2 — The build screens
+Generic pieces in `apps/desktop/src/packs/build/` *new*; the steps in `order`.
+**Acceptance:** a UI smoke row makes an example-pack character through every step; the vitest suite covers each
+piece.
+
+### E6.3 — The sheet tab
+Renders explanation rows by the layout; no number derived in TypeScript (R-7).
+**Acceptance:** the sheet test shows every row of `expected_rows.json`; the R-7 audit on added lines is clean.
+
+### E6.4 — The print
+`pack_print` → `SheetDocument` → the Typst frame; the foot line.
+**Acceptance:** a print golden test for the example character; the PDF's text holds the maker and licence line.
+
+### E6.5 — End to end with Pack A (`gate`)
+A test that pulls Pack A `v0.2.0` with `PACK_A_REPO`/`PACK_A_TOKEN`, makes a character through every Pack A step
+by a scripted choice list, and prints it; a CI job runs it with the secrets.
+**Acceptance:** the test passes locally and in the PR check; with the secrets unset it fails (R-12); the printed
+text holds no number that is not an explanation row (a test compares).
+
+### E6.MC — Merge check (fable)
+R-13: the full verify and the three systems' print golden tests against E0.3's baseline.
+
+## E7 — closure
+
+E7.1 final scan, retrospective, sweep (fable). E7.2 release notes and pointer (sonnet). E7.3 architecture docs:
+a new page `docs/architecture/rule-packs.md` and the pages for print and saved characters (opus). E7.4 graphify,
+last (sonnet). E7.5 PR, merge, watch the publish (fable). Procedure: `workflow-instruction.md §11`.

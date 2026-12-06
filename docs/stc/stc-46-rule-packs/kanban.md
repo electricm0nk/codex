@@ -1,0 +1,79 @@
+---
+canonical: true
+bundle_id: STC-46
+slug: rule-packs
+canonical_branch: tranche-46
+target_version: 0.46.0
+date: 2026-12-05
+board: local-file ./kanban.md
+status: planning — every card `todo` at authoring
+---
+
+# STC-46 Kanban
+
+One row per card of `epic-breakdown.md`. The dispatched agent that closes a card edits that card's row in its own
+closing commit; a row moves to `complete` only with its receipt path and commit SHA in the last column.
+
+**Status vocabulary:** `todo` · `in-progress` · `complete` · `partial` (blocks closure) · `blocked-escalated` (an
+operator ruling is needed; pauses the card and its dependants; blocks closure) · `declined` (premise refuted or a
+dependency is not complete; re-dispatched after the lead's correction).
+
+**Column order is load-bearing:** the closure scan reads ID as awk field `$2`, Tier as `$4`, Status as `$5`.
+**`Depends on` is load-bearing:** the script dispatches a card only when every dependency is `complete`.
+**Tier** is the `model` the script sets (`fable`, `opus`, `sonnet`); `lead` is never dispatched as work.
+**Cargo:** `no`, `1` (one slot), or `all` (all three slots). **Gate:** the tokens the card holds, of `gate`
+(`scripts/verify.sh`, `scripts/verify-baselines.env`, `.github/workflows/**`), `landing` (`LandingScreen.tsx`),
+`save` (`src/saved_character/mod.rs`), `readme` (`README.md`); `—` = none.
+
+| ID | Card | Tier | Status | Depends on | Lane | Cargo | Gate | Run | Receipt / SHA |
+|---|---|---|---|---|---|---|---|---|---|
+| C0 | Launch: pre-launch list, placeholder gate, the run script | lead | todo | — | main | no | — | A | — |
+| C1 | Version 0.46.0 on every surface, the pointer, interim notes | sonnet | todo | C0 | main | 1 | gate | A | — |
+| E0.1 | The name guard (hashed words) and its verify stage | opus | todo | C0 | main | no | gate | A | — |
+| E0.2 | Pack A shape census (kinds and fields, counts only) | sonnet | todo | C0 | rules | no | — | A | — |
+| E0.3 | Baseline: one full verify and the three systems' print goldens | sonnet | todo | C1, E0.1 | main | all | gate | A | — |
+| E0.P | Run plan with measured projections | opus | todo | E0.1, E0.2, E0.3 | main | no | — | A | — |
+| E0.MC | Merge check E0 | fable | todo | E0.P | main | 1 | — | A | — |
+| E1.1 | Manifest and record schemas, rules 1.0 | opus | todo | E0.MC | rules | no | — | A | — |
+| E1.2 | Formula grammar | opus | todo | E1.1 | rules | no | — | A | — |
+| E1.3 | Build-step schema and the screen pieces | opus | todo | E1.1 | rules | no | — | A | — |
+| E1.4 | Sheet layout schema | opus | todo | E1.1 | rules | no | — | A | — |
+| E1.5 | The invented example pack | opus | todo | E1.2, E1.3, E1.4 | rules | no | — | A | — |
+| E1.6 | The docs: README, versions, safety, AI start here | opus | todo | E1.5 | rules | no | — | A | — |
+| E1.7 | The README's Rule packs section | sonnet | todo | E1.6 | rules | no | readme | A | — |
+| E1.MC | Merge check E1 | fable | todo | E1.7 | rules | no | — | A | — |
+| E2.1 | Read the pack file; safety checks; SHA list | opus | todo | C0 | checker | 1 | — | A | — |
+| E2.2 | Manifest and the version rule | opus | todo | E2.1, E1.1 | checker | 1 | — | A | — |
+| E2.3 | Records against the schema | opus | todo | E2.2 | checker | 1 | — | A | — |
+| E2.4 | Links between records | opus | todo | E2.3, E1.4 | checker | 1 | — | A | — |
+| E2.5 | Errors that say how to fix | opus | todo | E2.4 | checker | 1 | — | A | — |
+| E2.6 | The binary; the `packs-full` verify stage | opus | todo | E2.5, E1.5 | checker | 1 | gate | A | — |
+| E2.MC | Merge check E2; closes Run A | fable | todo | E2.6, E1.MC | checker | all | — | A | — |
+| E3.1 | Formulas | opus | todo | E2.MC | engine | 1 | — | B | — |
+| E3.2 | Effects | opus | todo | E3.1 | engine | 1 | — | B | — |
+| E3.3 | Tracks | opus | todo | E3.1 | engine | 1 | — | B | — |
+| E3.4 | Gear and slots | opus | todo | E3.2 | engine | 1 | — | B | — |
+| E3.5 | Explanation rows for a whole pack | opus | todo | E3.3, E3.4 | engine | 1 | — | B | — |
+| E3.MC | Merge check E3 | fable | todo | E3.5 | engine | all | — | B | — |
+| E4.1 | Pack A: fields to rules 1.0; maker and licence | opus | todo | E2.MC | packa | 1 | — | B | — |
+| E4.2 | Pack A: the sheet layout | opus | todo | E4.1 | packa | 1 | — | B | — |
+| E4.3 | Pack A: shared checker; release v0.2.0 | sonnet | todo | E4.2 | packa | 1 | — | B | — |
+| E4.MC | Merge check E4 | fable | todo | E4.3 | packa | 1 | — | B | — |
+| E5.1 | The pack store | opus | todo | E2.MC | import | 1 | — | B | — |
+| E5.2 | Upload one file | opus | todo | E5.1 | import | 1 | — | B | — |
+| E5.3 | The GitHub source | opus | todo | E5.4 | import | 1 | — | B | — |
+| E5.4 | The key in the system's key store | opus | todo | E5.1 | import | 1 | — | B | — |
+| E5.5 | The pack screen | opus | todo | E5.2, E5.3 | import | no | — | B | — |
+| E5.6 | The landing screen lists packs | sonnet | todo | E5.5 | import | no | landing | B | — |
+| E5.MC | Merge check E5 | fable | todo | E5.6 | import | all | — | B | — |
+| E6.1 | The adapter and the save | opus | todo | E3.MC, E5.MC | character | 1 | save | C | — |
+| E6.2 | The build screens | opus | todo | E6.1 | character | no | — | C | — |
+| E6.3 | The sheet tab | opus | todo | E6.1 | character | no | — | C | — |
+| E6.4 | The print | opus | todo | E6.3 | character | 1 | — | C | — |
+| E6.5 | End to end with Pack A, local and in CI | opus | todo | E6.2, E6.4, E4.MC | character | 1 | gate | C | — |
+| E6.MC | Merge check E6; R-13 against the baseline | fable | todo | E6.5 | character | all | — | C | — |
+| E7.1 | Final scan, retrospective, sweep | fable | todo | E6.MC | main | all | — | D | — |
+| E7.2 | Release notes and pointer | sonnet | todo | E7.1 | main | no | — | D | — |
+| E7.3 | Architecture docs | opus | todo | E7.2 | main | no | — | D | — |
+| E7.4 | Graphify, last | sonnet | todo | E7.3 | main | no | — | D | — |
+| E7.5 | PR, merge, watch the publish | fable | todo | E7.4 | main | no | gate | D | — |
