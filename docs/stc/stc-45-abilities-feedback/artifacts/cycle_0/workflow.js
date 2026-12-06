@@ -311,6 +311,10 @@ const SECTIONS = {
   "sha": "007d098f0448",
   "text": "### E6.4 — Starfinder picks can be made and changed, with gates and counts (opus; cargo 1)\nEvery census row \"cannot pick\" or \"cannot change\" (exploits, drone mods, and the rest) is fixed; gates and\ncounts are enforced in the backend; the count add has the Pathfinder shape (D-10).\n**Acceptance:** the census prints 0 rows of those two verdicts.\n**Closed by the operator, 2026-12-05 (`decisions.md §15`):** stopped at `6896a61271` with 17 rows of this card open; they are `../stc-47-intake.md` item 10."
  },
+ "E6.10": {
+  "sha": "e51e3b2305fa",
+  "text": "### E6.10 — the Starfinder rule package is what the converter writes (opus; cargo 1; a `data` card) — found by E3.MC attempt 2\nE6.4's attempt 6 (`6896a61271`) wrote two files of the Starfinder rule package from a map file\n(`artifacts/epic_6/e6.4/r15/data_fix_map.tsv`, 2 rows): `data/starfinder-1e/sheet_rules/_pool_members.json` (the\nBellflower Training Feat pool lists its seven feats) and `data/starfinder-1e/sheet_rules/_vars/v16b355a43c428daa.json`\n(the Cache Capacitor variable reads the technomancer's level). The converter does not write those bytes, so the gate\nstage `sf-sheet-rules-check` is red at `7eed21f1a8`: `stale on disk: _pool_members.json`,\n`stale on disk: _vars/v16b355a43c428daa.json`, `verdict=FAIL problems=2`\n(`artifacts/epic_3/e3.mc/r13/gate_detail.log`). The stage is not in `verify.sh --quick`, the set a data card runs.\nMake the converter write what the two rows state (the place the two facts live is the converter or the input it reads,\nnot the package file), or state in the receipt why a row cannot be converted and what the package then holds. The two\npicks E6.4 made must still be offered. Second half, because this is the second event of the retro key\n`data-card-skips-corpus-sweep-and-rule-package-check` (E8.5, then E6.4): a card that changes a file under `data/` runs\n`sheet-rules-check`, `sf-sheet-rules-check` and `corpus-sweep` before it returns, by a mechanism (the quick set when a\nfile under `data/` differs from `origin/develop`, or the `DATA_CARDS` verify step), not by a sentence in a prompt; or\nthe receipt says plainly that the lead chose not to build it.\n**Acceptance:** `cargo run --locked -p codex-ingest --bin sheet_rule_convert -- --system starfinder-1e --check` prints\n`verdict=PASS`; `bash scripts/verify.sh --local --only sf-sheet-rules-check --only sheet-rules-check --only corpus-sweep`\npasses its 3 stages; E6.4's tests of the two picks pass by name; the Starfinder choice census\n(`artifacts/epic_6/sf-choice-census.tsv`) prints no more `cannot pick` or `cannot change` rows than the 27 of\n`../stc-47-intake.md` item 10."
+ },
  "E6.MC": {
   "sha": "46ae83df1545",
   "text": "### E6.MC — merge check for Epic 6 (fable; cargo all)\n**Acceptance:** G-E6; DoD row 14 (Starfinder only since 2026-12-04). Amended 2026-12-05: no more than the 27 named rows (`decisions.md §15`)."
@@ -984,6 +988,11 @@ const REDS = A.reds || {
   "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_8/E8.13_cycle_receipt.md",
   "exit": 2,
   "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_8/E8.13_cycle_receipt.md: No such file or directory"
+ },
+ "E6.10": {
+  "cmd": "grep -q '^- \\*\\*Status:\\*\\* complete' docs/stc/stc-45-abilities-feedback/artifacts/epic_6/E6.10_cycle_receipt.md",
+  "exit": 2,
+  "line": "grep: docs/stc/stc-45-abilities-feedback/artifacts/epic_6/E6.10_cycle_receipt.md: No such file or directory"
  }
 }
 const NOTES = A.notes || {}

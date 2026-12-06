@@ -271,6 +271,8 @@ Before it the operator said: *"I am considering bumping the import stuff to stc-
 - **What the release does not do** (for the release notes): a PCGen import can still end in "Import failed"; an imported sheet does not agree with PCGen on every value (10,735 differences at E3.16; the comparison still only goes down); Adventurer's Armory 2, Melee Tactics Toolbox and Drizzt are not in.
 - **Next:** the operator starts STC-46 and STC-47 beside each other. Both change Pathfinder files; the order of the folder move is a question in `../stc-46-intake.md`.
 
+**Lead note to §15, 2026-12-05:** card E6.10 (found by E3.MC in r13: gate stage `sf-sheet-rules-check` is red since E6.4's attempt 6 wrote 2 Starfinder rule files the converter does not write) STAYS in this package. It is a red gate stage on work that landed, not "the remaining work" of Starfinder; closure cannot pass with it. It joins `DATA_CARDS`. The operator may overrule: revert the 2 files instead (then 8 census rows open again).
+
 ## §12 — Defaults, each with what settles it
 
 | ID | Default | The alternative not taken | Settled by |

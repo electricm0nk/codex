@@ -39,7 +39,7 @@ TIERS = {"lead", "fable", "opus", "sonnet"}
 LANES = {"main", "tests", "engine", "gear", "import", "editor", "systems", "spells"}
 TOKENS = {"gate", "hub", "sheet"}
 # workflow-instruction.md §2: the cards that write data/ (one at a time).
-DATA_CARDS = {"E2.11", "E2.12", "E2.1", "E3.6", "E4.1", "E4.7", "E4.11", "E8.3", "E8.5", "E3.17", "E8.12"}
+DATA_CARDS = {"E2.11", "E2.12", "E2.1", "E3.6", "E4.1", "E4.7", "E4.11", "E8.3", "E8.5", "E3.17", "E8.12", "E6.10"}
 
 
 def read_pkg(name):
