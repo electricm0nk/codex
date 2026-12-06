@@ -15,9 +15,9 @@ status: launched 2026-12-06
 | Epic | Cards | Complete | Status |
 |---|---|---|---|
 | C package and chores | 2 | 2 | complete |
-| E0 instruments | 7 | 7 | complete |
-| E1 the pack rules | 8 | 0 | not started |
-| E2 the checker | 7 | 1 | in progress |
+| E0 instruments | 8 | 7 | in progress (E0.6 discovered by E1.MC) |
+| E1 the pack rules | 8 | 7 | E1.MC blocked-escalated (`## Open blockers`) |
+| E2 the checker | 8 | 6 | in progress (E2.7 discovered by E1.MC; E2.MC) |
 | E3 the formula-sheet engine | 6 | 0 | not started |
 | E4 Pack A meets the rules | 4 | 0 | not started |
 | E5 the app gets packs | 7 | 0 | not started |
@@ -139,6 +139,7 @@ come, the operator runs (the real repo value is given in chat only, never writte
 | E2.6 | 2026-12-06 | complete | `20363d3621` + (this commit) | `artifacts/epic_2/E2.6_cycle_receipt.md` |
 | E1.6 | 2026-12-06 | complete | `f9f44faaa0` + (this commit) | `artifacts/epic_1/E1.6_cycle_receipt.md` |
 | E1.7 | 2026-12-06 | complete | (this commit) | `artifacts/epic_1/E1.7_cycle_receipt.md` |
+| E1.MC | 2026-12-06 | blocked-escalated | (this commit) | `artifacts/epic_1/E1.MC_cycle_receipt.md` |
 
 ## Epic reports
 
@@ -166,7 +167,46 @@ come, the operator runs (the real repo value is given in chat only, never writte
   E0.P writes `artifacts/epic_0/run-plan.md`).
 - **Sweep:** none; every `stc46-*` lane tree has cards left.
 
+### E1 (E1.MC, 2026-12-06; base `bcc55d4581`)
+
+- **Cards:** 8 (E1.1 – E1.7, E1.MC): 7 complete; E1.MC `blocked-escalated` (`## Open blockers`). Command: the
+  Re-derive awk under `## Summary`.
+- **On `tranche-46` after E1:** `docs/packs/` (72 files: 7 pages, 11 schemas, 44 example pieces, the 10-file
+  example pack; `find docs/packs -type f`), the README's Rule packs section, 6 new test files under `scripts/tests/` — 79 files, 3,864 added
+  lines (`git diff --stat 031c5084b4...bcc55d4581 -- docs/packs README.md 'scripts/tests/test_pack_*.py' | tail -1`).
+- **R-18, the checker's side (every check is in the docs): holds.** 37 checker errors, 37 named by the 38 rule rows
+  of `safety.md` (35) and `versions.md` (3), 37 named in the crate's tests; two counts agree (Python and awk).
+- **R-18, the docs' side (every rule has a check): does not hold.** Of 39 planted doc-rule cases run on the built
+  checker, 15 that a page says are refused pass with `0 errors`: `formulas.md` 11, `build-steps.md` 3,
+  `sheet-layout.md` 1 (`artifacts/epic_1/e1.mc/doc_rule_probe.tsv`). Card **E2.7** (lane `checker`) holds them; E1.MC
+  and E2.MC wait on it.
+- **Name guard:** the `name-terms` stage passes (82 files, 0 hits) and the 31 commit messages since the merge base `031c5084b4`
+  have 0 hits, but G-K's history scan exits 1: 4 hits on 1 line of `artifacts/epic_1/e1.7/red.txt` in the pushed
+  commit `bcc55d4581` (a copy of the repo README's text; 0 key shapes). The tip is redacted. Card **E0.6** builds
+  the push check.
+- **Verified:** the 7 pack test files (6 of E1, 1 of E0.2), `Ran 36 tests`, `OK (skipped=2)` on guest test-01; the 2 skipped (they read
+  Pack A) run here, `Ran 9 tests`, `OK`; stages `name-terms`, `doc-links`, `test-inventory` (1383 = 1383) and
+  `package-name-guard` PASS on guest test-01; the identifier and four-check audits over the whole branch diff (every
+  `OK_*`). No cargo command was run (the card holds no slot): the quick and full verify are E2.MC's.
+- **Retro:** 33 events since E1.1 started, before this card's (verification 28, all PASS; correction 2; rework 2;
+  resolution 1); 0 incidents, 0 deferrals. This card adds 3 incidents and 1 correction. No key fired more than once
+  in the window; the guarded-copy class has now reached a pushed commit twice in the package (E0.MC, here).
+- **Sweep:** none; lane `rules` has E1.MC left. Its `CARGO_TARGET_DIR` was never made.
+
 ## Open blockers
+
+- **E1.MC (2026-12-06) — a guarded word in a pushed commit, again; an operator history decision is needed**
+  (`risks-and-open-questions.md §3`, first row). Commit `bcc55d4581` (E1.7) on `origin/tranche-46` added
+  `artifacts/epic_1/e1.7/red.txt`, whose line 9 is a failed assertion that printed the whole repo README: 4 hits
+  (2 hashes), 0 key shapes. The README on `origin/develop` holds the same 4
+  (`git show origin/develop:README.md | python3 scripts/name_term_guard.py --scan-stdin --plain` → 4 hits). Shown by
+  `git log -p 66b71cbd2c..origin/tranche-46 | python3 scripts/name_term_guard.py --scan-stdin --token-shapes`
+  (exit 1, 4 hits). E1.MC redacted the line at the tip; the commit stays in history. The 2026-12-06 ruling (a) named
+  `66b71cbd2c` only. **Ruling needed, one of:** (a) accept as before (the copy repeats text the public repo holds);
+  G-K's command then leaves out `bcc55d4581` too; (b) rewrite `tranche-46` to drop the line from `bcc55d4581`
+  (a force-push by the operator or the lead; the two lane trees past it re-base). Tried: the tip redaction (done);
+  a card may not force-push. **Also holding E1.MC, no ruling needed:** card E2.7 (15 doc rules the checker lets
+  through). E1.MC's row goes to `complete` when the ruling is given and E2.7 is complete with the probe at 0 `NO`.
 
 - **CLEARED 2026-12-06 by operator ruling (a), see `## Operator replies`.** Was: **E0.MC (2026-12-06) — a guarded word in a pushed commit; an operator history decision is needed**
   (`risks-and-open-questions.md §3`, first row). Commit `66b71cbd2c` on `origin/tranche-46` added 6 lines (7 hits)

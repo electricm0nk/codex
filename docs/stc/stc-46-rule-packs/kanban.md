@@ -38,6 +38,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E0.MC | Merge check E0; closes Run 0; the Run 0 PR if Q-7 is yes | fable | complete | E0.3 | main | 1 | — | 0 | `artifacts/epic_0/E0.MC_cycle_receipt.md` / `1d418a5b46`; operator ruling (a) 2026-12-06 |
 | E0.5 | The closure listing passes the name guard before it is written | sonnet | complete | E0.MC | main | no | — | A | `artifacts/epic_0/E0.5_cycle_receipt.md` |
 | E0.P | Run plan with measured projections | opus | complete | E0.2, E0.MC | main | no | — | A | `artifacts/epic_0/E0.P_cycle_receipt.md` / (this commit) |
+| E0.6 | A push holding a guarded word or a key shape is refused before it leaves the box | sonnet | todo | E0.5 | main | no | — | A | — |
 | E1.1 | Manifest and record schemas, rules 1.0 | opus | complete | E0.P | rules | no | — | A | `artifacts/epic_1/E1.1_cycle_receipt.md` |
 | E1.2 | Formula grammar | opus | complete | E1.1 | rules | no | — | A | `artifacts/epic_1/E1.2_cycle_receipt.md` |
 | E1.3 | Build-step schema and the screen pieces | opus | complete | E1.1 | rules | no | — | A | `artifacts/epic_1/E1.3_cycle_receipt.md` |
@@ -45,14 +46,15 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E1.5 | The invented example pack | opus | complete | E1.2, E1.3, E1.4 | rules | no | — | A | `artifacts/epic_1/E1.5_cycle_receipt.md` |
 | E1.6 | The docs: README, versions, safety, AI start here | opus | complete | E1.5 | rules | no | — | A | `artifacts/epic_1/E1.6_cycle_receipt.md` |
 | E1.7 | The README's Rule packs section | sonnet | complete | E1.6 | rules | no | readme | A | `artifacts/epic_1/E1.7_cycle_receipt.md` |
-| E1.MC | Merge check E1 | fable | todo | E1.7 | rules | no | — | A | — |
+| E1.MC | Merge check E1 | fable | blocked-escalated | E1.7, E2.7 | rules | no | — | A | `artifacts/epic_1/E1.MC_cycle_receipt.md` / (this commit); needs the operator's ruling on `bcc55d4581` and E2.7 |
 | E2.1 | Read the pack file; safety checks; SHA list | opus | complete | C0 | checker | 1 | — | 0 | `artifacts/epic_2/E2.1_cycle_receipt.md` / `b8b7641e3e` |
 | E2.2 | Manifest and the version rule | opus | complete | E2.1, E1.1 | checker | 1 | — | A | `artifacts/epic_2/E2.2_cycle_receipt.md` / `b2b0435df0` |
 | E2.3 | Records against the schema | opus | complete | E2.2 | checker | 1 | — | A | `artifacts/epic_2/E2.3_cycle_receipt.md` / `f0b438d0d2` |
 | E2.4 | Links between records | opus | complete | E2.3, E1.4 | checker | 1 | — | A | `artifacts/epic_2/E2.4_cycle_receipt.md` / `dbeff55585` |
 | E2.5 | Errors that say how to fix | opus | complete | E2.4 | checker | 1 | — | A | `artifacts/epic_2/E2.5_cycle_receipt.md` / `02671dcaff` |
 | E2.6 | The binary and its install line | opus | complete | E2.5, E1.5 | checker | 1 | — | A | `artifacts/epic_2/E2.6_cycle_receipt.md` / `20363d3621` |
-| E2.MC | Merge check E2; closes Run A | fable | todo | E2.6, E1.MC | checker | all | — | A | — |
+| E2.7 | The checker holds the 15 doc rules it lets through | opus | todo | E2.6 | checker | 1 | — | A | — |
+| E2.MC | Merge check E2; closes Run A | fable | todo | E2.6, E2.7, E0.6, E1.MC | checker | all | — | A | — |
 | E3.1 | Formulas | opus | todo | E2.MC | engine | 1 | — | B | — |
 | E3.2 | Effects | opus | todo | E3.1 | engine | 1 | — | B | — |
 | E3.3 | Tracks | opus | todo | E3.1 | engine | 1 | — | B | — |
