@@ -21,7 +21,7 @@ status: running — run 1 (r1) started 2026-12-03
 | E3 gear and weapons | 19 | 19 | all complete; E3.MC closed on attempt 3 (G-E3 and DoD rows 5 and 6 hold at `4568fd029b`; the full gate with the slow tier, 51 of 51 stages at `4568fd029b` on a fresh guest, run by E8.MC and cited). Attempt 2: 50 of 51 at `7eed21f1a8`, found E6.10. Attempt 1: 4 of 51 red at `14a8a7f16f`; found E3.17, E3.18, E8.12 |
 | E4 the import | 14 | 0 | not started |
 | E5 one editor | 8 | 8 | E5.1 – E5.7 and E5.MC complete (G-E5 5 of 5 rows; DoD row 13) |
-| E6 Starfinder and Cyberpunk RED | 6 | 4 | E6.1 – E6.4 complete (E6.4 closed by the operator at `6896a61271`, `decisions.md §15`); E6.10 (found by E3.MC attempt 2: the Starfinder rule package check is red) and E6.MC `todo` |
+| E6 Starfinder and Cyberpunk RED | 6 | 6 | all complete; E6.MC closed (G-E6 and DoD row 14 as amended by `decisions.md §15`: 27 of 285 census rows open, the 27 of `../stc-47-intake.md` item 10; the full gate with the slow tier, 51 of 51 stages at `4568fd029b`) |
 | E7 closure | 5 | 0 | not started |
 | E8 spells | 13 | 12 | E8.1 – E8.8, E8.10 – E8.13 complete; E8.MC partial (attempt 2: the full gate with the slow tier 50 of 51 stages at `25352ac62a`, Epic 8 green, G-E8 6 of 6 rows; the one red stage is the Starfinder rule package check, card E6.10) |
 
@@ -252,6 +252,7 @@ changes Codex).
 | E8.MC | 2026-12-05 | partial (r13 attempt 2: the full gate with the slow tier on a fresh guest at `25352ac62a`: 50 of 51 stages pass, 0 `test result: FAILED` lines, slow tier root 99 of 99 and desktop 277 of 277; attempt 1's four red stages green (E8.12, E3.18); the one red is `sf-sheet-rules-check`, 2 Starfinder package files E6.4 wrote from a map file (`6896a61271`), confirmed by a fresh conversion on the guest that gives the exact inverse of that commit: card E6.10, lane systems; G-E8 6 of 6 rows, census 0 gap rows of 107, 12 of 12 smoke rows, the first sentence of the Spells tab read after E8.13, three printed pages read; the row now waits on E6.10; `artifacts/epic_8/E8.MC_cycle_receipt.md`) |
 | E6.10 | 2026-12-05 | complete (r14, `0ff7a8b3d8`: the converter writes E6.4's two facts: a misspelt class-level variable table (`TechnomacerLVL` -> `TechnomancerLVL`, plus the oracle's archetype-gated second contribution) and a category filled only by Internal choosers offers the records they list (Bellflower Training Feat, 7 feats; Close Combat resolves to the COM support copy); 4 package files by map (`_pool_members`, `_report`, `_tokens`, one `_vars`); `sf-sheet-rules-check` PASS, `sheet-rules-check` PASS, corpus-sweep 0 findings; census 285 rows identical; `verify.sh --quick` now runs the three package checks when `data/` differs from develop's fork point (retro key closed); root-full 6969, ingest-full 1856, desktop 1578 passed, 0 FAILED; retro: resolution 3, incident 2) | `artifacts/epic_6/E6.10_cycle_receipt.md` |
 | E3.MC | 2026-12-06 | complete (r14 attempt 3 at `4568fd029b`: the full gate with the slow tier 51 of 51 stages on a fresh guest test-01, run by E8.MC of this run and cited (result `20261206T044250Z-1412709`, 6962 s, 0 `test result: FAILED` lines, slow tier root 99 of 99 and desktop 277 of 277, `sf-sheet-rules-check` `verdict=PASS`); this card ran the Epic 3 rows of G-E3: 41 of 41 named tests ok (root lib 28, ingest 3, desktop 5, desktop slow 5; local, both guests held), frontend 231/231 files, 5 of 5 smoke rows green, the printed weapon block read and equal to attempt 2's; DoD rows 5 and 6 hold; audits OK; retro: incident 1; lane gear swept, 20 of 20 entries removed) | the receipt commit | `artifacts/epic_3/E3.MC_cycle_receipt.md` |
+| E6.MC | 2026-12-06 | complete (r14 at `4568fd029b`: its own full gate with the slow tier on a fresh guest test-02, 51 of 51 stages, 0 `test result: FAILED` lines, slow tier root 99 of 99 and desktop 277 of 277, `sf-sheet-rules-check` verdict=PASS; G-E6 as amended 3 of 3 checks: the census prints 285 rows equal to the committed file, 27 open (E6.4 17, E6.5 10: the 27 of `../stc-47-intake.md` item 10), the census test `1 passed`, 4 of 4 Starfinder smoke rows; DoD row 14 as amended holds; Epic 6 is 6 of 6; retro incident 1) | (this commit) | `artifacts/epic_6/E6.MC_cycle_receipt.md` |
 
 ## Epic reports
 
@@ -669,6 +670,55 @@ Retro counts after attempt 2 (`stc45-e8.*`, Python `json.loads` over `docs/retro
 57 events; incident 35, correction 18, rework 3, verification 1.
 `data-card-skips-corpus-sweep-and-rule-package-check` has its third event (E8.5; E6.4 seen by E3.MC; E6.4 seen
 here). **E8.MC does not build the control** (`verify.sh` is under `gate`); it is the second half of E6.10's card.
+
+### Epic 6 — Starfinder (written by E6.MC, 2026-12-06; closed)
+
+**What landed (6 of 6 cards; `awk -F'|' '$2 ~ /^ E6\./ && $5 ~ /^ complete *$/' kanban.md | awk 'END{print NR}'` → 6).**
+A census of every Starfinder class, theme, race and archetype choice, with a verdict and a card for each gap
+(E6.1); the ability code takes a game system (E6.2); the Starfinder sheet has an Abilities tab (E6.3); picks can be
+made and changed with gates and counts, a free-text pick is a text box, and a repeatable chooser asks twice (E6.4,
+closed by the operator at `6896a61271`); the rule package is what the converter writes, and a quick verify on a data
+change runs the package checks (E6.10). Cyberpunk RED was deferred by the operator on 2026-12-04 and E6.5 (skill
+ranks) moved to STC-47 on 2026-12-05 (`decisions.md §4`, `§15`).
+
+**G-E6 as amended, re-run by E6.MC at `4568fd029b`: 3 of 3 checks hold.** The census prints 285 sites: ok 192,
+no record grants it 30, not a class/theme/race/archetype choice 30, granted 5, creation fact 1, cannot pick 26,
+cannot change 1. The 27 open rows are the 27 of `../stc-47-intake.md` item 10 (E6.4: 17; E6.5: 10). The census
+test passes and prints the committed file byte for byte. 4 of 4 Starfinder smoke rows are green; the tab reads
+`Primary fighting style: 0 of 1 spent, 1 remaining` and offers `Blitz` with `Add`.
+
+**What this release does not do for Starfinder:** the player cannot pick or change 27 sites (the drone companion's
+16, one ability-increase change, and skill ranks at 10 sites). STC-47 holds them.
+
+**The full gate is green.** `scripts/run_tests.sh --clean -- bash scripts/verify.sh --local -j 6 --show-actuals`
+on a fresh guest test-02: 51 of 51 stages, 0 failed suites; the slow tier with it (root 99 of 99, desktop 277 of
+277). The stage that was red since `6896a61271`, `sf-sheet-rules-check`, reads `verdict=PASS`. The docs-only
+commits after `4568fd029b` did not run through it.
+
+**Timing table so far — Epic 6's rows** (one sample each; none taken with `test_timing.py`, so none has a JSON
+`busy` field):
+
+| What | Seconds | Where it comes from | Box |
+|---|---|---|---|
+| Full gate, all 51 stages, cold | 7038 | E6.MC: the door's result file `20261206T044313Z-1413627`, `seconds`; a fresh guest | guest test-02, nothing else on it |
+| Slow tier, the desktop program (228 tests run) | 1586.47 | E6.MC: the `finished in` line, `e6.mc/gate_named_tests.log` | guest test-02, inside the gate |
+| The Starfinder choice census alone, warm | 282.44 | E6.MC: `finished in`, `e6.mc/census.log` | guest test-02 |
+| 4 Starfinder smoke rows | 915 | E6.MC: the door's result file `20261206T044427Z-1417177` | this box, busy (lane gear's cargo) |
+
+**Retro counts for Epic 6's actors** (`stc45-e6.*`; Python `json.loads` over `docs/retro/events/stc45-e6.*.jsonl`,
+6 files): 20 events; rework 9, incident 6, resolution 3, correction 2. Whole window since 2026-12-03, all actors:
+`artifacts/epic_6/e6.mc/retro_summary.json` (`python3 scripts/retro.py summary --since 2026-12-03 --json`).
+
+**Keys that fired more than once in Epic 6:**
+
+- The fence-exit class, 4 events under three spellings (`fence-exit` 2, `fence-exit-named-by-the-card` 1,
+  `files-you-own-fence-exit` 1): the same reading as Epics 0, 2 and 5, the rule working. **E6.MC chooses not to
+  build a check**; one spelling for the key is the lead's prefix.
+- Fired once in this epic, a third time in the run: `data-card-skips-corpus-sweep-and-rule-package-check` (E6.4's
+  map-file write, seen by E3.MC and E8.MC). **Its control is built** (E6.10): `verify.sh --quick` runs the two
+  package checks and the corpus sweep when `data/` differs from develop's fork point.
+- Rework 9 of 20, 7 of them E6.4's over six attempts: a first reading of the census or of a pick's shape that a
+  second run corrected. No control is proposed; the census is the instrument that caught each one.
 
 ## Discovered
 
