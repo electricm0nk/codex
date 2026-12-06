@@ -1,0 +1,143 @@
+---
+canonical: true
+bundle_id: STC-46
+slug: rule-packs
+canonical_branch: tranche-46
+target_version: 0.46.0
+date: 2026-12-05
+status: launched 2026-12-06
+---
+
+# STC-46 Progress
+
+## Summary
+
+| Epic | Cards | Complete | Status |
+|---|---|---|---|
+| C package and chores | 2 | 2 | complete |
+| E0 instruments | 7 | 5 | in progress |
+| E1 the pack rules | 8 | 0 | not started |
+| E2 the checker | 7 | 1 | in progress |
+| E3 the formula-sheet engine | 6 | 0 | not started |
+| E4 Pack A meets the rules | 4 | 0 | not started |
+| E5 the app gets packs | 7 | 0 | not started |
+| E6 a character from a pack | 6 | 0 | not started |
+| E7 closure | 5 | 0 | not started |
+
+Re-derive: `awk -F'|' '$2 ~ /^ (C|E)[0-9]/ {gsub(/ /,"",$2); split($2,a,"."); g=(a[1] ~ /^C/)?"C":a[1]; n[g]++; if ($5 ~ /^ complete *$/) c[g]++} END {for (e in n) print e, n[e], c[e]+0}' kanban.md | sort`.
+
+## Run handle
+
+(The lead writes the Workflow run id and `artifacts/cycle_0/workflow.js` here the moment each run starts. A run
+with parallel lanes is never resumed; a new run starts with `START=<card>`.)
+
+| Run | Started | Script | Cards | Workflow run id |
+|---|---|---|---|---|
+| 0 (`runTag: r0`) | 2026-12-06 (the launch date) | `artifacts/cycle_0/workflow.js` at `f4d0a9a817` | C1, E0.1, E2.1, E0.4, E0.3, E0.MC; E0.2 beside it | `wf_9570959d-bfd` |
+
+## Dispatch log
+
+(One row per dispatched card: card, time, the RED command, its exit code and failing line.)
+
+| Card | When run | RED command | Exit | Line |
+|---|---|---|---|---|
+| C1 | 2026-12-06 C0 | `test "$(node -p "require('./apps/desktop/package.json').version")" = 0.46.0` | 1 | (no output: the thing the check looks for is absent) |
+| E0.1 | 2026-12-06 C0 | `test -f scripts/name_term_guard.py && grep -q 'name-terms' scripts/verify.sh` | 1 | (no output: the thing the check looks for is absent) |
+| E2.1 | 2026-12-06 C0 | `test -f crates/codex-pack/Cargo.toml` | 1 | (no output: the thing the check looks for is absent) |
+| E0.4 | 2026-12-06 C0 | `grep -q 'packs-full' scripts/verify.sh && grep -q 'packs-full' .github/workflows/pr-tests.yml` | 1 | (no output: the thing the check looks for is absent) |
+| E0.3 | 2026-12-06 C0 | `test -s docs/stc/stc-46-rule-packs/artifacts/epic_0/baseline.md` | 1 | (no output: the thing the check looks for is absent) |
+| E0.MC | 2026-12-06 C0 | `test -s docs/stc/stc-46-rule-packs/artifacts/epic_0/E0.MC_cycle_receipt.md` | 1 | (no output: the thing the check looks for is absent) |
+| E0.2 | 2026-12-06 C0 | `test -f scripts/pack_shape_census.py && test -s docs/stc/stc-46-rule-packs/artifacts/epic_0/pack_a_shape.tsv` | 1 | (no output: the thing the check looks for is absent) |
+| E0.P | 2026-12-06 C0 | `test -s docs/stc/stc-46-rule-packs/artifacts/epic_0/run-plan.md` | 1 | (no output: the thing the check looks for is absent) |
+| E1.1 | 2026-12-06 C0 | `test -f docs/packs/schema/manifest.schema.json && test -f docs/packs/schema/record.schema.json` | 1 | (no output: the thing the check looks for is absent) |
+| E1.2 | 2026-12-06 C0 | `test -f docs/packs/formulas.md` | 1 | (no output: the thing the check looks for is absent) |
+| E1.3 | 2026-12-06 C0 | `test -f docs/packs/schema/kinds/creation_step.schema.json && test -f docs/packs/build-steps.md` | 1 | (no output: the thing the check looks for is absent) |
+| E1.4 | 2026-12-06 C0 | `test -f docs/packs/schema/layout.schema.json && test -f docs/packs/sheet-layout.md` | 1 | (no output: the thing the check looks for is absent) |
+| E1.5 | 2026-12-06 C0 | `test -f docs/packs/example/MANIFEST.json` | 1 | (no output: the thing the check looks for is absent) |
+| E1.6 | 2026-12-06 C0 | `test -f docs/packs/README.md && test -f docs/packs/ai-start-here.md && test -f docs/packs/versions.md && test -f docs/packs/safety.md` | 1 | (no output: the thing the check looks for is absent) |
+| E1.7 | 2026-12-06 C0 | `grep -qi '^#.*rule packs' README.md` | 1 | (no output: the thing the check looks for is absent) |
+| E1.MC | 2026-12-06 C0 | `test -s docs/stc/stc-46-rule-packs/artifacts/epic_1/E1.MC_cycle_receipt.md` | 1 | (no output: the thing the check looks for is absent) |
+| E2.2 | 2026-12-06 C0 | `grep -rqs 'fn manifest_' crates/codex-pack` | 2 | (no output: the thing the check looks for is absent) |
+| E2.3 | 2026-12-06 C0 | `grep -rqs 'fn records_' crates/codex-pack` | 2 | (no output: the thing the check looks for is absent) |
+| E2.4 | 2026-12-06 C0 | `grep -rqs 'fn links_' crates/codex-pack` | 2 | (no output: the thing the check looks for is absent) |
+| E2.5 | 2026-12-06 C0 | `grep -rqs 'Fix:' crates/codex-pack/src` | 2 | (no output: the thing the check looks for is absent) |
+| E2.6 | 2026-12-06 C0 | `grep -qs 'codex-pack-check' crates/codex-pack/Cargo.toml` | 2 | (no output: the thing the check looks for is absent) |
+| E2.MC | 2026-12-06 C0 | `test -s docs/stc/stc-46-rule-packs/artifacts/epic_2/E2.MC_cycle_receipt.md` | 1 | (no output: the thing the check looks for is absent) |
+
+## Operator replies
+
+- 2026-12-05: *"Use the stc skill to build the package bit do not start it."* Package authored; not launched.
+- 2026-12-06 (the launch prompt; recorded by C0):
+  - **P-10:** the scope is ACCEPTED.
+  - **Q-7:** YES. Merge Run 0 into `develop` early, at E0.MC.
+  - **Q-3 to Q-6:** the defaults stand.
+  - **Q-1 / P-4** (the Pack A write grant, D-4) and **Q-2 / P-5 / P-6** (`PACK_A_REPO`, `PACK_A_TOKEN`): NOT given
+    yet. They do not block launch. They hold only E4.1 and E6.5.
+  - **§1 item 9 (worktrees):** `stc-46-intake`, `stc45-main` and `tranche-45` are known leftovers (STC-45 is
+    merged). Named exceptions; not removed.
+  - **Session plan:** this session does C0, Run 0 and Run A, then stops and hands over a prompt for Run B.
+  - **After E0.MC:** the lead opens and merges the Run 0 PR, watches the `develop` publish, makes
+    `.worktrees/stc-47-intake` from `origin/develop`, and notifies the operator. The run never writes in that tree.
+- 2026-12-06 (after Run 0, E0.MC's blocker): the operator answered **"1"** = ruling **(a) Accept**. Commit
+  `66b71cbd2c` stays in history; the Run 0 PR merges as planned. The 6 lines are copies of paths `develop` already
+  holds (lead check: 6 of 6 hit lines are paths in `git ls-tree -r --name-only origin/develop`). The lead set the
+  E0.MC row to `complete` and re-worded G-K (`acceptance-and-verification.md`) to leave that one commit out; both
+  halves of the new G-K command exit 0.
+
+## Operator questions
+
+The pre-launch questions are `risks-and-open-questions.md §2` (Q-1 to Q-7). Q-3 to Q-7 are answered (see
+`## Operator replies`). **Open: Q-1 (P-4) and Q-2 (P-5, P-6): they hold E4.1 and E6.5, not launch.** When the keys
+come, the operator runs (the real repo value is given in chat only, never written here):
+`gh secret set PACK_A_REPO --body "$PACK_A_REPO"` and `gh secret set PACK_A_TOKEN --body "$PACK_A_TOKEN"`.
+
+## Cycle log
+
+| Card | Date | Status | SHA | Receipt |
+|---|---|---|---|---|
+| C0 | 2026-12-06 | complete | `f4d0a9a817` | `artifacts/cycle_0/C0_cycle_receipt.md` |
+| E0.2 | 2026-12-06 | complete | (this commit) | `artifacts/epic_0/E0.2_cycle_receipt.md` |
+| C1 | 2026-12-06 | complete | (this commit) | `artifacts/cycle_0/C1_cycle_receipt.md` |
+| E2.1 | 2026-12-06 | complete | `b8b7641e3e` | `artifacts/epic_2/E2.1_cycle_receipt.md` |
+| E0.1 | 2026-12-06 | complete | `38ad1246ea` + (this commit) | `artifacts/epic_0/E0.1_cycle_receipt.md` |
+| E0.4 | 2026-12-06 | complete | `d12f4da26f` + (this commit) | `artifacts/epic_0/E0.4_cycle_receipt.md` |
+| E0.3 | 2026-12-06 | complete | (this commit) | `artifacts/epic_0/E0.3_cycle_receipt.md` |
+| E0.MC | 2026-12-06 | blocked-escalated | (this commit) | `artifacts/epic_0/E0.MC_cycle_receipt.md` |
+
+## Epic reports
+
+### E0 / Run 0 (E0.MC, 2026-12-06; base `adff8a3519`)
+
+- **Cards:** Run 0 has 7 (C0, C1, E0.1, E2.1, E0.4, E0.3, E0.MC): 6 complete, E0.MC `blocked-escalated` on one
+  operator ruling (`## Open blockers`). Epic E0 has 7 cards (E0.5 was discovered here): 4 complete; E0.5 and E0.P
+  are Run A cards. Command: the Re-derive awk under `## Summary`.
+- **On `tranche-46` after Run 0:** version 0.46.0 on every surface and the pointer (C1); the name guard and the
+  `name-terms` stage (E0.1); the `codex-pack` reader, 14 tests (E2.1); the `packs-full` stage and its PR step
+  (E0.4); the baseline, 53 stages PASS and 30 of 30 print goldens (E0.3).
+- **Re-verified at the tip** (commands and result lines in `artifacts/epic_0/E0.MC_cycle_receipt.md`): the C1
+  version and pointer; the guard's and the stage's self-tests (38 tests OK); `packs-full` (`codex-pack: 14 passed
+  across 2 suites`) and its failure with no crate; the quick verify (41 PASS of 41 stages, `RESULT: PASS`; `root-lib 3284 passed`, `frontend-test 231/231
+  files`); test inventory 1372 = 1372; package names PASS; the
+  identifier and four-check audits over the whole Run 0 diff (every `OK_*`); 0 token-shaped lines in the history.
+  The full verify was not run again: the tip differs from E0.3's SHA by package docs only.
+- **Not passing:** G-K's command exits 1: 7 guarded-word hits, all in commit `66b71cbd2c` (C1's closure listing).
+  The tree is clean after E0.MC's commit; the history is not.
+- **Merge state:** `origin/develop` is 3 docs-only commits past the merge base; `git merge-tree` reports no conflict.
+- **Retro:** 13 events before this card (correction 4, incident 4, derived verification 5); 0 deferrals, 0 rework.
+  One class happened in 5 of 6 cards but was logged once (the closure listing copies guarded paths): card E0.5.
+- **Measured timings (guest test-01, the door's result files):** full verify 6,255 s; quick verify 1,545 s and 1,437 s;
+  `packs-full` 4 – 9 s. Run A (16 cards not complete) is projected at 3.5 h to 7.5 h on its long path (an estimate;
+  E0.P writes `artifacts/epic_0/run-plan.md`).
+- **Sweep:** none; every `stc46-*` lane tree has cards left.
+
+## Open blockers
+
+- **CLEARED 2026-12-06 by operator ruling (a), see `## Operator replies`.** Was: **E0.MC (2026-12-06) — a guarded word in a pushed commit; an operator history decision is needed**
+  (`risks-and-open-questions.md §3`, first row). Commit `66b71cbd2c` on `origin/tranche-46` added 6 lines (7 hits)
+  to `artifacts/cycle_0/c1/files_you_own.txt`: copies of existing repo paths that hold a guarded word. E0.MC
+  redacted the lines at the tip; the commit stays in history. Shown by:
+  `git log -p origin/develop..origin/tranche-46 | python3 scripts/name_term_guard.py --scan-stdin --token-shapes`
+  (exit 1, 7 hits, 0 token shapes). **Ruling needed, one of:** (a) accept, since the public repo already holds those
+  paths (`decisions.md §1.2`, "history stays"), and merge the Run 0 PR as planned; (b) squash the Run 0 PR and
+  re-cut `tranche-46` from `develop`; (c) rewrite `tranche-46` (a force-push; every lane re-bases). This holds the
+  Run 0 PR and everything after it. Tried: the tip redaction (done); a card may not force-push.

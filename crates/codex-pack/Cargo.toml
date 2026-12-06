@@ -1,0 +1,12 @@
+[package]
+name = "codex-pack"
+version = "0.1.0"
+edition = "2024"
+
+# The rule-pack checker (STC-46 E2, decisions.md D-6): reads a `.codexpack`
+# (gzip tar) and refuses anything that is not data. The desktop links this
+# library by path; pack repos install its binary.
+[dependencies]
+flate2 = "1"
+tar = "0.4"
+sha2 = "0.10"

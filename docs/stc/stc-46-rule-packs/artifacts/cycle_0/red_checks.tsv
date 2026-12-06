@@ -1,0 +1,23 @@
+C1	test "$(node -p "require('./apps/desktop/package.json').version")" = 0.46.0
+E0.1	test -f scripts/name_term_guard.py && grep -q 'name-terms' scripts/verify.sh
+E2.1	test -f crates/codex-pack/Cargo.toml
+E0.4	grep -q 'packs-full' scripts/verify.sh && grep -q 'packs-full' .github/workflows/pr-tests.yml
+E0.3	test -s docs/stc/stc-46-rule-packs/artifacts/epic_0/baseline.md
+E0.MC	test -s docs/stc/stc-46-rule-packs/artifacts/epic_0/E0.MC_cycle_receipt.md
+E0.2	test -f scripts/pack_shape_census.py && test -s docs/stc/stc-46-rule-packs/artifacts/epic_0/pack_a_shape.tsv
+E0.P	test -s docs/stc/stc-46-rule-packs/artifacts/epic_0/run-plan.md
+E1.1	test -f docs/packs/schema/manifest.schema.json && test -f docs/packs/schema/record.schema.json
+E1.2	test -f docs/packs/formulas.md
+E1.3	test -f docs/packs/schema/kinds/creation_step.schema.json && test -f docs/packs/build-steps.md
+E1.4	test -f docs/packs/schema/layout.schema.json && test -f docs/packs/sheet-layout.md
+E1.5	test -f docs/packs/example/MANIFEST.json
+E1.6	test -f docs/packs/README.md && test -f docs/packs/ai-start-here.md && test -f docs/packs/versions.md && test -f docs/packs/safety.md
+E1.7	grep -qi '^#.*rule packs' README.md
+E1.MC	test -s docs/stc/stc-46-rule-packs/artifacts/epic_1/E1.MC_cycle_receipt.md
+E2.2	grep -rqs 'fn manifest_' crates/codex-pack
+E2.3	grep -rqs 'fn records_' crates/codex-pack
+E2.4	grep -rqs 'fn links_' crates/codex-pack
+E2.5	grep -rqs 'Fix:' crates/codex-pack/src
+E2.6	grep -qs 'codex-pack-check' crates/codex-pack/Cargo.toml
+E2.MC	test -s docs/stc/stc-46-rule-packs/artifacts/epic_2/E2.MC_cycle_receipt.md
+E0.5	python3 scripts/files_you_own.py docs/stc/stc-46-rule-packs/kanban.md | sed 's/^/+/' | python3 scripts/name_term_guard.py --scan-stdin >/dev/null 2>&1
