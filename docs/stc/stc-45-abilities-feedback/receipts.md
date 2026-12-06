@@ -109,3 +109,27 @@ A receipt that lacks any of `closure check`, `RED`, `Does not cover` fails the l
   method: each claim re-derived on this tree by the command or source line in artifacts/epic_7/e7.3/claims_critic.tsv (33 claim groups)
   false_lines_found: 0 in the final added lines. During the pass, one committed line was imprecise and was fixed in fb1f391960 (testing.md: "fewer than 3 cargo processes" -> "fewer than RUN_TESTS_MAX_CARGO (default 3)"); two draft lines were corrected before their commit ("no CodeMirror package remains" -> "no source file imports CodeMirror and package.json names none", since package-lock.json holds 32 @codemirror entries MDXEditor depends on; "each grant's note prints on the math sheet" -> narrowed to feat_budget and ability_pool grants, since a spells_known grant is saved without its note)
   reader: one (the E7.3 agent); no second reader
+
+- cycle_id: 2026-12-06T11:25:36Z
+  row_or_kind: graphify:update
+  bundle: STC-45
+  branch: 538c65ec9348bf0ef8a1e58347d8d07361f233e1
+  integration_target: develop
+  branch_tip: 538c65ec
+  graphify_exit_code: 1
+  outcome: failed
+  wall_clock_seconds: 0.2
+  log_path: graphify-out/.truth-up-run-2026-12-06T11:25:36Z.log
+  evidence_tier_before: (recorded by operator at receipt read time)
+  evidence_tier_after: (recorded by operator at receipt read time)
+  receipt_note: graphify exited 1; operator to decide retry-vs-proceed (see log)
+
+- cycle_id: 2026-12-06T-E7.4-indexed-sha
+  row_or_kind: graphify:indexed_sha
+  bundle: STC-45
+  annotates: the graphify:update block above (2026-12-06T11:25:36Z). Its branch_tip (538c65ec) is the tree the gate ran in, not the SHA a graph indexed; no graph was built or changed.
+  indexed_sha: dbf1b52b66ba30744a2ff602c729c1818a4a294b (graph.json `built_at_commit` in the lead checkout, 58767 nodes, 129042 links; unchanged by this card)
+  origin_tranche_45: 538c65ec9348bf0ef8a1e58347d8d07361f233e1
+  acceptance (indexed SHA = origin/tranche-45): NOT MET
+  why: graphify-out/ is gitignored and exists only in the lead checkout (on develop at dbf1b52b66). A cp -a copy in the lane tree re-detects 126519 of 137984 files as new (detect_incremental; manifest hashes do not carry across trees), so an incremental run there is a full re-extraction (semantic on 4929 documents and 110 papers); this agent has no LLM backend key and no write scope in the lead checkout. The copy was deleted unchanged.
+  ruling_needed: progress.md `## Open blockers`, E7.4

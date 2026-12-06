@@ -257,6 +257,7 @@ changes Codex).
 | E7.1 | 2026-12-06 | complete (r14: `bash scripts/verify.sh --release -j 6 --show-actuals` at `aac8273fdf`, on this box: 51 of 51 stages, `RESULT: PASS`, 0 `test result: FAILED` lines, no `stale` note; root-lib 3284, root-full 6969, ingest-full 1856 in 176 programs, desktop 1578, slow tier 99 of 99 and 277 of 277, frontend 231 of 231 files; seven floors written; UI smoke 38 of 38 green in one run, after a stale corpus bundle in the lane tree was made again; the class spell census file was stale (exit 1) and is written again, 63,330 rows; G-CL 6 of 6 rows; retrospective written and cited; sweep: 8 worktrees, 60 local branches, 1 remote branch, 13 build folders and files removed; 3 findings for the lead, the first for E7.5: the release check leaves its tree dirty; retro incident 3, correction 1) | `aac8273fdf`, `11314d3454`, (this commit) | `artifacts/epic_7/E7.1_cycle_receipt.md` |
 | E7.2 | 2026-12-06 | complete (r14: the final `release-notes.md`, commit `14c62b287c`; sentinel count 0; `resolve_release_notes.py` prints the notes' path; `validate-tranche-notes.py` `"status": "ok"`; release tools' tests 63 + 9 OK; `verify.sh --local --only doc-links --only test-inventory --only package-name-guard` 3 of 3 PASS; no cargo) |
 | E7.3 | 2026-12-06 | complete (r14: `scripts/architecture_truth_up.py --integration-target develop --receipts-md $PKG/receipts.md --bundle STC-45` on a clean tree at `c2309a07d4`: exit 0, "docs touched: none" (the README index regex reads 0 rows, a fourth recurrence; retro correction `truth-up-maps-zero-docs`); hand-mapped: 10 of 16 docs edited (corpus-ingest, desktop-app, getting-started, overview, persistence, release-pipeline, rules-data-tables, rules-engine, status, testing) in `6e3b23abdf`, `0c80e73a4b`, `fb1f391960`; claims critic: 33 claim groups over 98 added lines, 0 false in the final lines (one imprecise line fixed in `fb1f391960`); doc-links, test-inventory and package-name-guard pass; audits OK; receipt `artifacts/epic_7/E7.3_cycle_receipt.md`) |
+| E7.4 | 2026-12-06 | blocked-escalated (r14: precondition clean, HEAD = `origin/tranche-45` = `538c65ec93`; `scripts/graphify-update.py` → graphify exit 1 "no graph found" (the graph lives only in the lead checkout), failure block appended to `receipts.md` with an `indexed_sha` block: `dbf1b52b66` ≠ `538c65ec93`; a `cp -a` copy in the lane tree re-detects 126519 of 137984 files as new (full re-extraction; no LLM key in the agent env), deleted unchanged; never `--force` or `graphify update`; retro incident 1) | `artifacts/epic_7/E7.4_cycle_receipt.md` |
 
 ## Epic reports
 
@@ -779,6 +780,12 @@ commits after `4568fd029b` did not run through it.
 
 ## Open blockers
 
+- **E7.4 — graphify, last (r14, blocked-escalated).** Acceptance "the graphify receipt holds the indexed SHA = `origin/tranche-45`" is not met:
+  the only graph is the lead checkout's (`built_at_commit` `dbf1b52b66`); a lane tree cannot update it incrementally (126519 of 137984 files
+  re-detected as new) and the agent has no LLM backend key. **Ruling needed, one of:** (a) the lead runs the graphify skill's `--update` in the
+  lead checkout at the tranche-45 tip (or the develop merge commit after E7.5), with Sonnet sub-agents for the changed documents; (b) a backend
+  and token budget for `graphify extract` on the lane tree (a full re-extraction; the 2026-12-03 build: 34,054,745 tokens); (c) amend E7.4's
+  acceptance to the 2026-11-17 disposition (failure receipt filed, graph stays) so E7.5 can run. E7.5 waits.
 - **E2.12 — attempt 3 (r9 re-dispatch, no commit of code).** Blocked on the operator question above (the four host-only casters). E2.12 stays open; E2.13 waits on the same ruling; E2.8 depends on E2.12.
 - **E2.4 — attempt 2 (`3075f3658e`, run r6).** D-25 applied: Divine Hunter ~ Otherworldly Companion is `printed rule`;
   `UNREACHABLE_CARDS` names Resonant Power `E2.9` and Vow Monk `E2.11`. **Companion Andoren Falconry is not closed:** its
