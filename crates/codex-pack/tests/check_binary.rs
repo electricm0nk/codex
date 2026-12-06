@@ -1,0 +1,119 @@
+//! `codex-pack-check <file-or-src-dir>` prints the checker's report and exits non-zero on
+//! any error. A source folder is built into a pack first, the way a pack repo's build does.
+//! The packs here are the invented example (docs/packs/example) and copies of it.
+
+use std::path::{Path, PathBuf};
+use std::process::{Command, Output};
+
+fn example() -> PathBuf {
+    Path::new(env!("CARGO_MANIFEST_DIR")).join("../../docs/packs/example")
+}
+
+/// `cargo test` sets the binary's path; `cargo clippy --tests` builds no binary and sets
+/// none, so the test then looks beside its own `deps` folder, where cargo puts the binary.
+fn binary() -> Command {
+    let path = option_env!("CARGO_BIN_EXE_codex-pack-check")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| {
+            let exe = std::env::current_exe().unwrap();
+            let dir = exe.parent().and_then(Path::parent).unwrap();
+            dir.join(format!("codex-pack-check{}", std::env::consts::EXE_SUFFIX))
+        });
+    Command::new(path)
+}
+
+fn run(arg: &Path) -> Output {
+    binary().arg(arg).output().expect("the binary runs")
+}
+
+fn copy_dir(from: &Path, to: &Path) {
+    std::fs::create_dir_all(to).unwrap();
+    for entry in std::fs::read_dir(from).unwrap() {
+        let path = entry.unwrap().path();
+        let dest = to.join(path.file_name().unwrap());
+        if path.is_dir() {
+            copy_dir(&path, &dest);
+        } else {
+            std::fs::copy(&path, &dest).unwrap();
+        }
+    }
+}
+
+/// A fresh copy of the example pack under the test's scratch folder.
+fn example_copy(name: &str) -> PathBuf {
+    let dir = Path::new(env!("CARGO_TARGET_TMPDIR")).join(name);
+    let _ = std::fs::remove_dir_all(&dir);
+    copy_dir(&example(), &dir);
+    dir
+}
+
+#[test]
+fn check_binary_passes_the_example_source_folder() {
+    let out = run(&example());
+    let stdout = String::from_utf8_lossy(&out.stdout);
+    assert!(out.status.success(), "exit {:?}\n{stdout}", out.status);
+    assert!(stdout.is_empty(), "{stdout}");
+    assert!(String::from_utf8_lossy(&out.stderr).ends_with(": 0 errors\n"));
+}
+
+#[test]
+fn check_binary_passes_a_built_pack_file() {
+    let file = Path::new(env!("CARGO_TARGET_TMPDIR")).join("example.codexpack");
+    std::fs::write(&file, codex_pack::build(&example()).unwrap()).unwrap();
+    let out = run(&file);
+    assert!(
+        out.status.success(),
+        "{}",
+        String::from_utf8_lossy(&out.stdout)
+    );
+}
+
+#[test]
+fn check_binary_build_is_byte_for_byte_repeatable() {
+    assert_eq!(
+        codex_pack::build(&example()).unwrap(),
+        codex_pack::build(&example()).unwrap()
+    );
+}
+
+#[test]
+fn check_binary_fails_a_planted_error_copy_with_a_fix_per_line() {
+    let dir = example_copy("planted-maker");
+    let path = dir.join("MANIFEST.json");
+    let mut manifest: serde_json::Value =
+        serde_json::from_slice(&std::fs::read(&path).unwrap()).unwrap();
+    manifest["maker"] = serde_json::json!("");
+    std::fs::write(&path, manifest.to_string()).unwrap();
+    std::fs::write(dir.join("notes.txt"), "not data").unwrap();
+
+    let out = run(&dir);
+    let stdout = String::from_utf8_lossy(&out.stdout);
+    assert!(!out.status.success(), "{stdout}");
+    let lines: Vec<&str> = stdout.lines().collect();
+    assert!(!lines.is_empty(), "no report lines");
+    assert!(lines.iter().all(|l| l.contains(". Fix: ")), "{stdout}");
+    // The read refusal stops the pack before its manifest is read.
+    assert!(
+        lines.iter().any(|l| l.starts_with("notes.txt:")),
+        "{stdout}"
+    );
+
+    std::fs::remove_file(dir.join("notes.txt")).unwrap();
+    let out = run(&dir);
+    let stdout = String::from_utf8_lossy(&out.stdout);
+    assert!(!out.status.success(), "{stdout}");
+    assert!(
+        stdout.lines().any(|l| l.starts_with("MANIFEST.json:")),
+        "{stdout}"
+    );
+}
+
+#[test]
+fn check_binary_refuses_a_missing_path_and_no_argument() {
+    let out = run(Path::new(env!("CARGO_TARGET_TMPDIR"))
+        .join("no-such-pack")
+        .as_path());
+    assert_eq!(out.status.code(), Some(2));
+    let out = binary().output().unwrap();
+    assert_eq!(out.status.code(), Some(2));
+}

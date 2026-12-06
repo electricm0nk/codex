@@ -1286,3 +1286,50 @@ pub fn check(pack: &Pack) -> Report {
     }
     Report { lines }
 }
+
+/// Builds a `.codexpack` from a source folder the way a pack repo's build does: every
+/// file beneath it by its `/` path, in sorted order, with a fresh SHA list (a source
+/// `SHA256SUMS` is replaced), as a gzip USTAR tar with mtime 0 and mode 644, so the
+/// same folder gives the same bytes. Non-data files go in too, so `read` names them.
+pub fn build(dir: &std::path::Path) -> std::io::Result<Vec<u8>> {
+    fn walk(
+        root: &std::path::Path,
+        dir: &std::path::Path,
+        out: &mut BTreeMap<String, Vec<u8>>,
+    ) -> std::io::Result<()> {
+        for entry in std::fs::read_dir(dir)? {
+            let path = entry?.path();
+            if path.is_dir() {
+                walk(root, &path, out)?;
+            } else {
+                let rel = path.strip_prefix(root).expect("a path beneath the root");
+                let name = rel
+                    .components()
+                    .map(|c| c.as_os_str().to_string_lossy())
+                    .collect::<Vec<_>>()
+                    .join("/");
+                out.insert(name, std::fs::read(&path)?);
+            }
+        }
+        Ok(())
+    }
+    let mut members = BTreeMap::new();
+    walk(dir, dir, &mut members)?;
+    members.remove(SHA_LIST);
+    let list: String = members
+        .iter()
+        .map(|(name, data)| format!("{:x}  {name}\n", Sha256::digest(data)))
+        .collect();
+    members.insert(SHA_LIST.to_string(), list.into_bytes());
+
+    let gz = flate2::write::GzEncoder::new(Vec::new(), flate2::Compression::default());
+    let mut tar = tar::Builder::new(gz);
+    for (name, data) in &members {
+        let mut header = tar::Header::new_ustar();
+        header.set_size(data.len() as u64);
+        header.set_mode(0o644);
+        header.set_mtime(0);
+        tar.append_data(&mut header, name, data.as_slice())?;
+    }
+    tar.into_inner()?.finish()
+}

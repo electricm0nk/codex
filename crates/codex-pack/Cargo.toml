@@ -6,6 +6,11 @@ edition = "2024"
 # The rule-pack checker (STC-46 E2, decisions.md D-6): reads a `.codexpack`
 # (gzip tar) and refuses anything that is not data. The desktop links this
 # library by path; pack repos install its binary.
+# The binary a pack repo installs: `codex-pack-check <file-or-src-dir>` (E2.6).
+[[bin]]
+name = "codex-pack-check"
+path = "src/main.rs"
+
 [dependencies]
 flate2 = "1"
 tar = "0.4"
