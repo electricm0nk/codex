@@ -34,7 +34,7 @@ Interim. The baseline run is recorded in the C1 cycle receipt (`artifacts/cycle_
 
 ## Known Issues
 
-These notes are interim and incomplete. The package is not launched.
+These notes are interim and incomplete. The package is not closed.
 
 ## Update Eligibility
 
