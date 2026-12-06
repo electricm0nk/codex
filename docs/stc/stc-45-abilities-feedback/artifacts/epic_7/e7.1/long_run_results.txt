@@ -1,0 +1,2 @@
+status	not-run
+command	bash scripts/verify.sh --release -j 6 --show-actuals
