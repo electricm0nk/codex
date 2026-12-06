@@ -75,3 +75,21 @@ operator's earlier wording; the work is STC-47's.
    that creature kits give). The engine already holds their spells-known rule (STC-45 E2.12, 10 of 10 classes); the
    hub test names the three as waiting. Not measured: how many monster and kit classes the pinned data holds. Source:
    `stc-45-abilities-feedback/artifacts/epic_2/E2.12_cycle_receipt.md` (attempt 3) and `E2.13_cycle_receipt.md`.
+
+9. **The PCGen import.** Operator ruling of 2026-12-05 in STC-45: *"Move all of e4.  And find a good place to stop starfinder,moving the remainding work to stc-47.   I want to wrap 45 and then start 46 and 47 in parallel"* All of STC-45's Epic 4 moved here, 28 cards as written
+   (`stc-45-abilities-feedback/epic-breakdown.md`, "Epic 4"; `decisions.md §15`), none started: class spell lists from every book; every class
+   mix; the import leaves out what the engine refuses and lists it under "Import Errors"; the report prompt; languages, biography and
+   notes in their own fields; wrong record names; item matching; a player's own item keeps its numbers; the path for a new Pathfinder
+   book; Adventurer's Armory 2 and Melee Tactics Toolbox; Drizzt as a starter character; and the difference table (cards E4.13a to
+   E4.13n): the imported sheet agrees with PCGen on every printed value. The table held 10,735 differences at STC-45 card E3.16
+   (`stc-45-abilities-feedback/artifacts/epic_1/difference-count.txt` is the live figure). A work plan for each of 26 cards, each checked
+   by a second reader, is in `stc-45-abilities-feedback/artifacts/epic_4/scout/` (leads, not evidence; made at `tranche-45` on
+   2026-12-05). Two operator rulings wait inside it: the two files the import refuses (E4.13l) and the 112 rule rows where Codex and
+   PCGen disagree (E4.13n, STC-45 default D-5). The instruments exist: the test set and the comparison (STC-45 Epic 1).
+
+10. **The rest of the Starfinder picks.** The same ruling. STC-45 stopped Starfinder at `6896a61271`: the choice census
+   (`stc-45-abilities-feedback/artifacts/epic_6/sf-choice-census.tsv`) holds 192 `ok` rows and 27 open: 15 `cannot pick / never offered`,
+   1 `cannot pick / other`, 1 `cannot change / ability increases` (card E6.4's rest), and 10 `cannot pick / skill ranks` (card E6.5, not
+   started: ranks policed at the level's maximum in the backend and editable on the sheet). Command:
+   `awk -F'\t' 'NR>1 && ($9=="cannot pick"||$9=="cannot change"){n[$9" / "$2" / "$10]++} END{for(k in n) print n[k], k}'` on that file.
+   Source: `stc-45-abilities-feedback/artifacts/epic_6/E6.4_cycle_receipt.md` (six attempts; its remainder and next-cycle plan).

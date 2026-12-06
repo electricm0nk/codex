@@ -636,6 +636,8 @@ pack and reads its thrown row as a carried weapon's.
 
 ## Epic 4 — the import
 
+**MOVED TO STC-47 by the operator, 2026-12-05 (`decisions.md §15`): all 28 cards; none is on the board. The text is kept for STC-47, with the scout plans of `artifacts/epic_4/scout/`.**
+
 ### E4.1 — class spell lists from every book (opus; cargo 1)
 From E0.6: every class's spell list becomes complete across the books we hold. Skald reads the Bard list plus the
 later books (`unmet_skald_known_spell_conditions`, `class_bard_skald.rs:1966`, reads `bard_spell_level` only).
@@ -884,8 +886,9 @@ the same command.
 Every census row "cannot pick" or "cannot change" (exploits, drone mods, and the rest) is fixed; gates and
 counts are enforced in the backend; the count add has the Pathfinder shape (D-10).
 **Acceptance:** the census prints 0 rows of those two verdicts.
+**Closed by the operator, 2026-12-05 (`decisions.md §15`):** stopped at `6896a61271` with 17 rows of this card open; they are `../stc-47-intake.md` item 10.
 
-### E6.5 — Starfinder skill ranks (opus; cargo 1)
+### E6.5 — Starfinder skill ranks (opus; cargo 1) — MOVED TO STC-47 by the operator, 2026-12-05; not on the board
 Ranks are policed at the current level's maximum in the backend, and editable on the sheet.
 **Acceptance:** a test refuses one rank too many; the census row for skill ranks is `ok`.
 
@@ -910,7 +913,7 @@ direction.
 be set and the sheet reads it.
 
 ### E6.MC — merge check for Epic 6 (fable; cargo all)
-**Acceptance:** G-E6; DoD row 14 (Starfinder only since 2026-12-04).
+**Acceptance:** G-E6; DoD row 14 (Starfinder only since 2026-12-04). Amended 2026-12-05: no more than the 27 named rows (`decisions.md §15`).
 
 ## Epic 8 — spells
 

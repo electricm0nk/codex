@@ -263,118 +263,6 @@ const SECTIONS = {
   "sha": "6aee1f9450ff",
   "text": "### E3.MC — merge check for Epic 3 (fable; cargo all)\n**Acceptance:** G-E3; DoD rows 5 and 6."
  },
- "E4.1": {
-  "sha": "6fec071a94e3",
-  "text": "### E4.1 — class spell lists from every book (opus; cargo 1)\nFrom E0.6: every class's spell list becomes complete across the books we hold. Skald reads the Bard list plus the\nlater books (`unmet_skald_known_spell_conditions`, `class_bard_skald.rs:1966`, reads `bard_spell_level` only).\nThe lists are data under `data/rules_tables/`, filled by script from the pinned data, with the licence step.\n**Acceptance:** E0.6's census prints 0 `absent` rows for books we hold; the six Olaf spells are accepted."
- },
- "E4.2": {
-  "sha": "23d1594662b9",
-  "text": "### E4.2 — every class mix (opus; cargo 1)\nFrom E0.7: each rejection reason is cleared for every class and level. *\"There is no such thing as an\nunsupported mix\"* (operator).\n**Acceptance:** E0.7's census prints 0 rejections; `is_supported_multiclass_mix` has no caller that refuses, or\nis removed."
- },
- "E4.3": {
-  "sha": "e358775f9594",
-  "text": "### E4.3 — the worn-items refusal (opus; cargo 1)\n`worn_items_this_path_cannot_read` (`feat_pillar_and_pool_aggregation.rs:3234-3249`) reaches the user only\ntogether with another refusal (`pf1_adapter.rs:813-821`). Prove that with a test; then make the headless\ndiagnostics that the corpus path supersedes not reach the user at all.\n**Acceptance:** an import with worn magic items and one other refusal lists the other refusal and no\n\"this path holds no numbers\" line."
- },
- "E4.4": {
-  "sha": "aa785c861c62",
-  "text": "### E4.4 — the import leaves out what the engine refuses, and lists it (fable; cargo 1; hub)\nD-1. `import_pcg_json` (`character_hub.rs:8819-8851`) removes the character folder unless the result is `Saved`\n(`:8847`). New: when `resolve_unified_pilot_snapshot` returns claim-blocking diagnostics, the import removes the\nnamed element (a spell, an item, a feat, a class feature pick) from the request, records it, and tries again,\nuntil the character computes. A class level is never removed: a class the engine cannot compute is E4.2's\ndefect. The record becomes an `## Import Errors` section in `bio.notes` (beside `notes_block`, `map.rs:1048`),\none line per thing: what, why, in plain words. `LoadCharacterScreen.tsx:424` shows \"Imported with N errors\" and\nopens the sheet.\n**Acceptance:** the committed Skald/Shifter fixture with one invented spell imports, saves, and the notes hold\none line for that spell; a file PCGen itself loads never ends in `Import failed` across the committed set and\n`CODEX_SAMPLE_DIR`.\nSymbols: `import_pcg_json`, `import_character_from_json`, `resolve_unified_pilot_snapshot`, `blockedMessageFromDiagnostics`."
- },
- "E4.5": {
-  "sha": "8baac110227f",
-  "text": "### E4.5 — the report prompt (opus; cargo 1)\nAfter an import with errors, one prompt shows the exact text to send and asks. Yes calls `send_report`\n(`report_api.rs:151`; `routeReport`, `feedback/reportRoute.ts:29`). The body holds the error lines and the app\nand PCGen versions; never the character's name, biography, notes or the file (D-6). The body stays under\n`MAX_BODY_BYTES`: a longer list is cut with \"and N more\". Each outcome (`Sent`, `Unavailable`, `Rejected`,\n`NoNetwork`, `TimedOut`) is shown as what it is; a build with no key says reports are not available.\n**Acceptance:** a test builds the body for 500 errors and it is under 8,192 bytes; a test proves the name and\nnotes are absent; a UI smoke row declines and nothing is sent."
- },
- "E4.6": {
-  "sha": "3aeed90df517",
-  "text": "### E4.6 — languages, biography and notes in their own fields (opus; cargo 1)\n`BioWire` (`wire.rs:119-131`) gains `languages` and `biography`; `map.rs` `MAPPING` (`:73`, `:84-106`) and\n`close_biography` (`:1470-1483`) stop making the \"Languages\" and \"Biography\" custom feats; `CharacterBioDto`\n(`character_hub.rs:7889-7918`) already has the fields. Every `custom-wrong` row of E0.8 is fixed here.\n**Acceptance:** E0.8's census prints 0 `custom-wrong` rows; an import test reads the languages on the sheet."
- },
- "E4.7": {
-  "sha": "a1644f35e7cc",
-  "text": "### E4.7 — wrong record names (opus; cargo 1)\nFrom E0.9 list (a): fix each row's `name` in place by script from a map file (the two known: every potion whose\nname is \"Potion\"; `Darkwood Buckler` named \"Light Wooden Shield (Base)\").\n**Acceptance:** E0.9 list (a) prints 0 rows; the imported potions read \"Potion of Cure Moderate Wounds\" x2 and\n\"Potion of Cure Light Wounds\" x4."
- },
- "E4.8": {
-  "sha": "09844585b910",
-  "text": "### E4.8 — item matching (opus; cargo 1)\nFrom E0.9 list (b): every `.pcg` item that is in our data under another name form matches\n(`catalog.rs:200` `equipment_key`, `:46` `fold`; `map.rs:852-890` `read_item`): PCGen's `Name (Variant)` forms,\ncustomised items by their base and their added properties.\n**Acceptance:** list (b) prints 0 rows of kind `in our data, not matched`."
- },
- "E4.9": {
-  "sha": "a26134d4a34f",
-  "text": "### E4.9 — a player's own item keeps its numbers (opus; cargo 1)\n`custom_item` (`map.rs:1126-1140`) writes text only. An item PCGen holds that our data lacks, or that the player\nmade, keeps its armour bonus, check penalty, weight, damage and slot as custom bonus rows the engine reads\n(`character_custom.rs:581-597`), and is listed under \"Import Errors\" as \"not in our books: kept as your own item\".\n**Acceptance:** an invented armour with +3 armour bonus imports and the Defense tab's \"AC by source\" has its row."
- },
- "E4.10": {
-  "sha": "cf1a9ad8a42f",
-  "text": "### E4.10 — the path for a new Pathfinder book (fable; cargo 1)\nThe pipeline cannot take a book today (`decisions.md §14`). Build the smallest path: an inventory producer for\nbooks outside the frozen `docs/work-inventory.json` (the Starfinder producer is the model); the closure reads\nbook folders from one table, not `EXTRA_BOOK_DIRS` plus hand lists; a Player Companion row in\n`docs/governance/license-matrix.md` and a §4 override in `docs/governance/ogl-pi-blacklist.md`. Write the list\nof files a new book changes (`technical-design.md §4.3`) as a checker, `scripts/book_onboarding_check.py`.\n**Acceptance:** `python3 scripts/book_onboarding_check.py <book>` (*new*, with a test) prints, for a book not yet\nin, every pinned place it is missing from and exits 1."
- },
- "E4.11": {
-  "sha": "7730258ba807",
-  "text": "### E4.11 — Adventurer's Armory 2 and Melee Tactics Toolbox (opus; cargo 1)\nBring both in through E4.10's path, with the licence step and the 5th audit, and any other book E1.4 says a test\ncharacter needs. AA2's third-party line: D-9.\n**Acceptance:** `python3 scripts/book_onboarding_check.py` exits 0 for each; the Spider-silk Bodysuit and the\nEstoc import as catalog items and the bodysuit's armour bonus is in the AC; every pinned count the book moves is\nupdated with its command."
- },
- "E4.12": {
-  "sha": "3d609df95e2e",
-  "text": "### E4.12 — Drizzt is a starter character (opus; cargo 1; hub)\nImport E1.5's file. What does not come through is added with the Custom tab and the overrides, each with its\nnote. Add a `StarterSeed` (`starter_seeds()`, `character_hub.rs:2661`); a seed that does not compute is refused\n(`:2884-2886`). Write the exception in `docs/governance/ogl-pi-blacklist.md`: one name, by the operator's ruling\nof 2026-12-03, no copied text, not a precedent.\n**Acceptance:** `restore_starter_characters` restores him; the receipt lists each custom entry and override with\nits note; the comparison for his file has 0 differences outside those entries."
- },
- "E4.13a": {
-  "sha": "c79b18fd34eb",
-  "text": "### E4.13a — the comparison reads the engine rows it skips (opus; cargo 1) — found by E1.7\nThe comparison's view (`codex_view`, `pcg_import_parity_desktop.rs`) reads a fixed list of engine rows. Read also: a special ability's row (`class_feature.*`, `race.*`, `multiclass.*`), the casting rows E8.7 and E8.8 added (`class_spell.<class>.total_spells_per_day`, `total_extracts_per_day`, `spell_save_dc`, `spells_known`, `class_chassis.<class>.caster_level`), the race's senses row, E3.3's `combat.weapon_iterative_attack.<weapon>.<n>`, a damage reduction row. Key PCGen's `Knowledge (Untrained)` line and a dodge bonus the way Codex holds them; skip a feat line with no name. A row then read that differs is a new named row of the list, not a pass.\n**Population:** the 656 rows of `artifacts/epic_1/difference-table.tsv` whose mechanism names this card in `artifacts/epic_1/e1.7/mechanisms.tsv` (`awk -F'\\t' 'NR==FNR{c[$1]=$2;next} c[$5]==\"E4.13a\"' artifacts/epic_1/e1.7/mechanisms.tsv artifacts/epic_1/difference-table.tsv | awk 'END{print NR}'`).\n**Acceptance:** no row of either committed difference list is one of those rows, or each that remains is covered by a `ruled` row; `difference-count.txt` is lowered by the rows removed; the two comparison tests pass."
- },
- "E4.13b": {
-  "sha": "b567252a4b9e",
-  "text": "### E4.13b — a skill's parts are engine rows (opus; cargo 1) — found by E1.7\nPCGen exports each skill's ranks, ability modifier, misc bonus and armour-check flag; the engine emits `skill.total.<skill>` only. Emit the parts as explanation rows (the ranks are in `skill_allocations` today) and read them in the comparison.\n**Population:** the 4268 rows of `artifacts/epic_1/difference-table.tsv` whose mechanism names this card in `artifacts/epic_1/e1.7/mechanisms.tsv` (`awk -F'\\t' 'NR==FNR{c[$1]=$2;next} c[$5]==\"E4.13b\"' artifacts/epic_1/e1.7/mechanisms.tsv artifacts/epic_1/difference-table.tsv | awk 'END{print NR}'`).\n**Acceptance:** no row of either committed difference list is one of those rows, or each that remains is covered by a `ruled` row; `difference-count.txt` is lowered by the rows removed; the two comparison tests pass."
- },
- "E4.13c": {
-  "sha": "f14e3e66d922",
-  "text": "### E4.13c — the parts of the totals are engine rows (opus; cargo 1) — found by E1.7\n`ac.base`, `ac.dodge`, the misc part of each save, of the melee and ranged attack and of initiative, the character level and the spell resistance are engine rows the comparison reads.\n**Population:** the 638 rows of `artifacts/epic_1/difference-table.tsv` whose mechanism names this card in `artifacts/epic_1/e1.7/mechanisms.tsv` (`awk -F'\\t' 'NR==FNR{c[$1]=$2;next} c[$5]==\"E4.13c\"' artifacts/epic_1/e1.7/mechanisms.tsv artifacts/epic_1/difference-table.tsv | awk 'END{print NR}'`).\n**Acceptance:** no row of either committed difference list is one of those rows, or each that remains is covered by a `ruled` row; `difference-count.txt` is lowered by the rows removed; the two comparison tests pass."
- },
- "E4.13d": {
-  "sha": "cab2c74b3975",
-  "text": "### E4.13d — armour and shield lines, the check penalty and the speed in armour (opus; cargo 1) — found by E1.7\nThe worn armour's and shield's lines (total AC, check penalty, max Dex, spell failure) and the character's own three are engine rows. The check penalty the skills take equals PCGen's `ACCHECK` for mithral, darkwood, masterwork and buckler items (16 builds differ by a constant). Armour and load slow the walk speed (10 builds).\n**Population:** the 658 rows of `artifacts/epic_1/difference-table.tsv` whose mechanism names this card in `artifacts/epic_1/e1.7/mechanisms.tsv` (`awk -F'\\t' 'NR==FNR{c[$1]=$2;next} c[$5]==\"E4.13d\"' artifacts/epic_1/e1.7/mechanisms.tsv artifacts/epic_1/difference-table.tsv | awk 'END{print NR}'`).\n**Acceptance:** no row of either committed difference list is one of those rows, or each that remains is covered by a `ruled` row; `difference-count.txt` is lowered by the rows removed; the two comparison tests pass."
- },
- "E4.13e": {
-  "sha": "6f4780833d6c",
-  "text": "### E4.13e — weights and the load (opus; cargo 1) — found by E1.7\nThe carried weight, the load band and the three limits are engine rows; the import comparison reads a gear line's weight on the Codex side (today it reads none, so every line differs).\n**Population:** the 1305 rows of `artifacts/epic_1/difference-table.tsv` whose mechanism names this card in `artifacts/epic_1/e1.7/mechanisms.tsv` (`awk -F'\\t' 'NR==FNR{c[$1]=$2;next} c[$5]==\"E4.13e\"' artifacts/epic_1/e1.7/mechanisms.tsv artifacts/epic_1/difference-table.tsv | awk 'END{print NR}'`).\n**Acceptance:** no row of either committed difference list is one of those rows, or each that remains is covered by a `ruled` row; `difference-count.txt` is lowered by the rows removed; the two comparison tests pass."
- },
- "E4.13f": {
-  "sha": "7453b50c095a",
-  "text": "### E4.13f — a weapon row names the item (opus; cargo 1) — found by E1.7\nCodex's weapon rows name the base weapon; PCGen's line names the item (`Cold Iron Dagger`, `Keen Rapier`). The row names the item the character holds, so the two match, and the base damage, category and multiplier are rows. The druid build's hand conflict (PCGen prints N/A) is fixed in the build; the one unattributed attack row is attributed first.\n**Population:** the 686 rows of `artifacts/epic_1/difference-table.tsv` whose mechanism names this card in `artifacts/epic_1/e1.7/mechanisms.tsv` (`awk -F'\\t' 'NR==FNR{c[$1]=$2;next} c[$5]==\"E4.13f\"' artifacts/epic_1/e1.7/mechanisms.tsv artifacts/epic_1/difference-table.tsv | awk 'END{print NR}'`).\n**Acceptance:** no row of either committed difference list is one of those rows, or each that remains is covered by a `ruled` row; `difference-count.txt` is lowered by the rows removed; the two comparison tests pass."
- },
- "E4.13g": {
-  "sha": "2411aa934df3",
-  "text": "### E4.13g — special abilities and granted feats the sheet lacks (opus; cargo 1) — found by E1.7\nPCGen lists a special ability no engine row names, a proficiency or bonus feat a class grants, and damage reduction from armour; the import lists feats under another name. Attribute by name form first (a mismatch reads as absent), then emit a row per ability the character has.\n**Population:** the 488 rows of `artifacts/epic_1/difference-table.tsv` whose mechanism names this card in `artifacts/epic_1/e1.7/mechanisms.tsv` (`awk -F'\\t' 'NR==FNR{c[$1]=$2;next} c[$5]==\"E4.13g\"' artifacts/epic_1/e1.7/mechanisms.tsv artifacts/epic_1/difference-table.tsv | awk 'END{print NR}'`).\n**Acceptance:** no row of either committed difference list is one of those rows, or each that remains is covered by a `ruled` row; `difference-count.txt` is lowered by the rows removed; the two comparison tests pass."
- },
- "E4.13h": {
-  "sha": "1b33d0852c8e",
-  "text": "### E4.13h — casting numbers with no engine row (opus; cargo 1) — found by E1.7\nSpells per day for the spontaneous casters, the save DC per level, spells known, concentration, and a chosen spell's own caster level, DC and uses are engine rows; the import holds the class spells PCGen holds (a wizard's cantrips, an inquisitor's detect spells).\n**Population:** the 360 rows of `artifacts/epic_1/difference-table.tsv` whose mechanism names this card in `artifacts/epic_1/e1.7/mechanisms.tsv` (`awk -F'\\t' 'NR==FNR{c[$1]=$2;next} c[$5]==\"E4.13h\"' artifacts/epic_1/e1.7/mechanisms.tsv artifacts/epic_1/difference-table.tsv | awk 'END{print NR}'`).\n**Acceptance:** no row of either committed difference list is one of those rows, or each that remains is covered by a `ruled` row; `difference-count.txt` is lowered by the rows removed; the two comparison tests pass."
- },
- "E4.13i": {
-  "sha": "a379c5bf3478",
-  "text": "### E4.13i — races: Tiefling, Aasimar, darkvision, spell-like abilities (opus; cargo 1) — found by E1.7\nPCGen's export of the four Tiefling and Aasimar builds shows no racial ability modifiers or skill bonuses, and Codex applies them: find which side is wrong (the build's book set, or our record) and fix that side. Darkvision for the non-core races and the racial spell-like abilities are engine rows, and the import holds them.\n**Population:** the 178 rows of `artifacts/epic_1/difference-table.tsv` whose mechanism names this card in `artifacts/epic_1/e1.7/mechanisms.tsv` (`awk -F'\\t' 'NR==FNR{c[$1]=$2;next} c[$5]==\"E4.13i\"' artifacts/epic_1/e1.7/mechanisms.tsv artifacts/epic_1/difference-table.tsv | awk 'END{print NR}'`).\n**Acceptance:** no row of either committed difference list is one of those rows, or each that remains is covered by a `ruled` row; `difference-count.txt` is lowered by the rows removed; the two comparison tests pass."
- },
- "E4.13j": {
-  "sha": "c1bf9a89cbf7",
-  "text": "### E4.13j — worn items the totals miss (opus; cargo 1) — found by E1.7\nA worn item's skill bonus (Bracers of Falcon's Aim, 19 builds), natural armour stacking, an item's granted skill ranks, and the AC misc, Dexterity and CMD rows whose cause E1.7 did not establish: attribute each first, then fix.\n**Population:** the 76 rows of `artifacts/epic_1/difference-table.tsv` whose mechanism names this card in `artifacts/epic_1/e1.7/mechanisms.tsv` (`awk -F'\\t' 'NR==FNR{c[$1]=$2;next} c[$5]==\"E4.13j\"' artifacts/epic_1/e1.7/mechanisms.tsv artifacts/epic_1/difference-table.tsv | awk 'END{print NR}'`).\n**Acceptance:** no row of either committed difference list is one of those rows, or each that remains is covered by a `ruled` row; `difference-count.txt` is lowered by the rows removed; the two comparison tests pass."
- },
- "E4.13k": {
-  "sha": "85470463b640",
-  "text": "### E4.13k — class numbers (opus; cargo 1) — found by E1.7\nMulticlass base saves, the Unchained Monk's base attack and Will, the antipaladin's Charisma to saves, Uncanny Dodge in flat-footed AC, Fast Movement, the dragon disciple's ability boost, Psionic Body's hit points.\n**Population:** the 49 rows of `artifacts/epic_1/difference-table.tsv` whose mechanism names this card in `artifacts/epic_1/e1.7/mechanisms.tsv` (`awk -F'\\t' 'NR==FNR{c[$1]=$2;next} c[$5]==\"E4.13k\"' artifacts/epic_1/e1.7/mechanisms.tsv artifacts/epic_1/difference-table.tsv | awk 'END{print NR}'`).\n**Acceptance:** no row of either committed difference list is one of those rows, or each that remains is covered by a `ruled` row; `difference-count.txt` is lowered by the rows removed; the two comparison tests pass."
- },
- "E4.13l": {
-  "sha": "b9319d497963",
-  "text": "### E4.13l — the two refused files (opus; cargo 1) — found by E1.7\n`pf_goldielocks` (a monster) and `sf_mechanic_drone` (a companion) are refused, so every exported value differs. After E4.4 the import leaves out what the engine refuses and lists it; what remains needs the operator's ruling (drop the two files from the set, or a `ruled` row), put in `progress.md ## Operator questions`.\n**Population:** the 441 rows of `artifacts/epic_1/difference-table.tsv` whose mechanism names this card in `artifacts/epic_1/e1.7/mechanisms.tsv` (`awk -F'\\t' 'NR==FNR{c[$1]=$2;next} c[$5]==\"E4.13l\"' artifacts/epic_1/e1.7/mechanisms.tsv artifacts/epic_1/difference-table.tsv | awk 'END{print NR}'`).\n**Acceptance:** no row of either committed difference list is one of those rows, or each that remains is covered by a `ruled` row; `difference-count.txt` is lowered by the rows removed; the two comparison tests pass."
- },
- "E4.13m": {
-  "sha": "cf07ce3e2d97",
-  "text": "### E4.13m — starfinder names, bulk and credits (opus; cargo 1) — found by E1.7\nClass features, racial traits and theme benefits compare by the name with its choice on both sides; the mechanic's bulk and credits spent agree.\n**Population:** the 30 rows of `artifacts/epic_1/difference-table.tsv` whose mechanism names this card in `artifacts/epic_1/e1.7/mechanisms.tsv` (`awk -F'\\t' 'NR==FNR{c[$1]=$2;next} c[$5]==\"E4.13m\"' artifacts/epic_1/e1.7/mechanisms.tsv artifacts/epic_1/difference-table.tsv | awk 'END{print NR}'`).\n**Acceptance:** no row of either committed difference list is one of those rows, or each that remains is covered by a `ruled` row; `difference-count.txt` is lowered by the rows removed; the two comparison tests pass."
- },
- "E4.13n": {
-  "sha": "4f53c3c20cf3",
-  "text": "### E4.13n — the operator's rulings on the rule differences (opus; cargo 1) — found by E1.7\nSeven `codex-rule` rules, three `oracle-departs` rules and one trait number were put to the operator by E1.7 (`progress.md ## Operator questions`, Q-E1.7-1 to Q-E1.7-11). Apply each reply: a `ruled` row in `explained.tsv` / `explained_desktop.tsv` naming the reply's section, or the fix the reply asks for. No reply, no row: the difference stands and this card is `blocked-escalated`.\n**Population:** the 112 rows of `artifacts/epic_1/difference-table.tsv` whose mechanism names this card in `artifacts/epic_1/e1.7/mechanisms.tsv` (`awk -F'\\t' 'NR==FNR{c[$1]=$2;next} c[$5]==\"E4.13n\"' artifacts/epic_1/e1.7/mechanisms.tsv artifacts/epic_1/difference-table.tsv | awk 'END{print NR}'`).\n**Acceptance:** no row of either committed difference list is one of those rows, or each that remains is covered by a `ruled` row; `difference-count.txt` is lowered by the rows removed; the two comparison tests pass."
- },
- "E4.13": {
-  "sha": "b7c0ae2c06d8",
-  "text": "### E4.13 — clear the difference table (opus; cargo 1)\nThe population is `artifacts/epic_1/difference-table.tsv`. E1.7 added one card per mechanism (E4.13a, b, …).\nThis card is `complete` when every one of those is, and the committed number in `difference-count.txt` is 0.\nKnown mechanisms at authoring: the armour bonus of an unresolved item (E4.9, E4.11), names (E4.7), damage\nability (E3.4), critical range (E3.5), iterative attacks (E3.3), the range increment (E3.6, closed), the thrown line\n(E3.14), the gunslinger's pistol attack (E3.15; E3.6 found no firearm term in it).\n**Acceptance:** `cat tests/fixtures/pcg_characters/difference-count.txt` → `0`; the two comparison tests pass."
- },
- "E4.MC": {
-  "sha": "4a0c68d5346f",
-  "text": "### E4.MC — merge check for Epic 4 (fable; cargo all)\n**Acceptance:** G-E4; DoD rows 7 to 12."
- },
  "E5.1": {
   "sha": "48c89598a99b",
   "text": "### E5.1 — the editor and its round trip (opus; no cargo)\nAdd `@mdxeditor/editor` (a named dependency the operator asked for). One component, `apps/desktop/src/editor/`,\nwith the same props as `MarkdownEditor.tsx`. First test: the byte round trip of `roundTrip.ts` over\n`editor/fixtures/` — a file opened and saved with no edit is byte-identical. If MDXEditor rewrites a fixture,\nthe card finds the setting that stops it or names the shape, and the lead puts the choice to the operator.\n**Acceptance:** the round-trip test passes for every fixture, or the receipt lists each shape that changes."
@@ -420,16 +308,12 @@ const SECTIONS = {
   "text": "### E6.3 — the Starfinder Abilities tab (opus; no cargo)\n`StarfinderCharacterSheet.tsx` has a button row (`:80-93`), no tab bar. Mount the existing `AbilitiesTab`\n(`AbilitiesTab.tsx`, `AbilitySubTab.tsx`) with the Starfinder sub-tabs the census names.\n**Acceptance:** a UI smoke row opens the tab on a Starfinder character and picks one ability."
  },
  "E6.4": {
-  "sha": "42fa887b11ea",
-  "text": "### E6.4 — Starfinder picks can be made and changed, with gates and counts (opus; cargo 1)\nEvery census row \"cannot pick\" or \"cannot change\" (exploits, drone mods, and the rest) is fixed; gates and\ncounts are enforced in the backend; the count add has the Pathfinder shape (D-10).\n**Acceptance:** the census prints 0 rows of those two verdicts."
- },
- "E6.5": {
-  "sha": "fe326fd77260",
-  "text": "### E6.5 — Starfinder skill ranks (opus; cargo 1)\nRanks are policed at the current level's maximum in the backend, and editable on the sheet.\n**Acceptance:** a test refuses one rank too many; the census row for skill ranks is `ok`."
+  "sha": "007d098f0448",
+  "text": "### E6.4 — Starfinder picks can be made and changed, with gates and counts (opus; cargo 1)\nEvery census row \"cannot pick\" or \"cannot change\" (exploits, drone mods, and the rest) is fixed; gates and\ncounts are enforced in the backend; the count add has the Pathfinder shape (D-10).\n**Acceptance:** the census prints 0 rows of those two verdicts.\n**Closed by the operator, 2026-12-05 (`decisions.md §15`):** stopped at `6896a61271` with 17 rows of this card open; they are `../stc-47-intake.md` item 10."
  },
  "E6.MC": {
-  "sha": "ad74d3f1b2b3",
-  "text": "### E6.MC — merge check for Epic 6 (fable; cargo all)\n**Acceptance:** G-E6; DoD row 14 (Starfinder only since 2026-12-04)."
+  "sha": "46ae83df1545",
+  "text": "### E6.MC — merge check for Epic 6 (fable; cargo all)\n**Acceptance:** G-E6; DoD row 14 (Starfinder only since 2026-12-04). Amended 2026-12-05: no more than the 27 named rows (`decisions.md §15`)."
  },
  "E8.1": {
   "sha": "d4c5b31b43c5",

@@ -92,6 +92,8 @@ The lead reads the printed weapon block of the Swashbuckler/Gunslinger build and
 
 ## G-E4 The import (DoD rows 7 – 12)
 
+**MOVED TO STC-47 by the operator, 2026-12-05 (`decisions.md §15`). This gate is not run at this package's closure. The text below is kept for STC-47.**
+
 | Check | Command | Expected |
 |---|---|---|
 | Differences | `cat tests/fixtures/pcg_characters/difference-count.txt` | `0` |
@@ -116,6 +118,8 @@ The lead reads the printed weapon block of the Swashbuckler/Gunslinger build and
 | Print | E5.6's print test | passes |
 
 ## G-E6 Starfinder and Cyberpunk RED (DoD row 14)
+
+**Amended 2026-12-05 (`decisions.md §15`): Starfinder stops at `6896a61271`. The gate passes when the census prints no row of the verdicts `cannot pick` or `cannot change` other than the 27 named in `../stc-47-intake.md` item 10 (`awk -F'\t' 'NR>1 && ($9=="cannot pick"||$9=="cannot change")' artifacts/epic_6/sf-choice-census.tsv | awk 'END{print NR}'` prints 27 or less), and every other check below that does not name skill ranks passes.**
 
 The Starfinder census test prints 0 gap rows and exits 0. UI smoke row: open the Starfinder Abilities tab and pick.
 (The Cyberpunk RED census and its smoke row were deferred by the operator on 2026-12-04, `decisions.md §4`.)

@@ -259,6 +259,18 @@ E2.1, E2.8, E4.4, E4.10, E6.2. Every other dispatched card is `opus` or `sonnet`
 is use-it-or-lose-it before 2026-12-09, and these are the cards where a quiet mistake costs most. When a usage
 limit stops a run, the lead starts a new run from the board; it never resumes a run that had parallel lanes.
 
+## §15 — The import and the rest of Starfinder go to STC-47; STC-45 wraps (OPERATOR, 2026-12-05)
+
+> "Move all of e4.  And find a good place to stop starfinder,moving the remainding work to stc-47.   I want to wrap 45 and then start 46 and 47 in parallel"
+
+Before it the operator said: *"I am considering bumping the import stuff to stc-47"*; the lead gave three options (move only E4.13; move all of E4; move nothing) and the operator chose all of E4.
+
+- **Epic 4 leaves this package:** all 28 cards (E4.1 to E4.12, E4.13a to E4.13n, E4.13, E4.MC); none was started. They are `../stc-47-intake.md` item 9, with the 26 scout plans of `artifacts/epic_4/scout/`. DoD rows 7 to 12 and gate G-E4 leave with them. The two operator rulings that waited inside the import (E4.13l, E4.13n) go with it.
+- **Starfinder stops at `6896a61271`** (the lead's choice of the place, as asked): E6.1 to E6.3 complete; E6.4 closed at 192 `ok` census rows with 17 open; E6.5 (skill ranks, 10 rows) not started. The 27 open rows and E6.5 are `../stc-47-intake.md` item 10. Why this place: E6.4's lane was idle after attempt 6, the tree was clean, and every landed pick has its test. DoD row 14 and G-E6 now read "the census prints no more than the 27 named rows".
+- **What stays:** E3.MC, E8.MC, E6.MC (a merge check of what landed), then closure E7.1 to E7.5. E7.1 no longer waits for E4.MC.
+- **What the release does not do** (for the release notes): a PCGen import can still end in "Import failed"; an imported sheet does not agree with PCGen on every value (10,735 differences at E3.16; the comparison still only goes down); Adventurer's Armory 2, Melee Tactics Toolbox and Drizzt are not in.
+- **Next:** the operator starts STC-46 and STC-47 beside each other. Both change Pathfinder files; the order of the folder move is a question in `../stc-46-intake.md`.
+
 ## §12 — Defaults, each with what settles it
 
 | ID | Default | The alternative not taken | Settled by |
