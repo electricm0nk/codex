@@ -23,3 +23,9 @@
 - **Retro events emitted:** none
 - **Discovered cards:** none
 - **Next-cycle plan:** E0.1.
+
+## Addendum 2026-12-06: release-notes sections
+
+- RED: `python3 scripts/tranche/validate-tranche-notes.py --release-notes-path docs/stc/stc-46-rule-packs/release-notes.md` exited 2 (7 required H2 sections missing).
+- GREEN: same command exited 0 after the seven sections were added.
+- Does not cover: the validator checks headings, order and non-empty bodies only; it does not check that the text is true, and the `check-release-manifest` CI job itself was not re-run here.
