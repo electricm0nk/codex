@@ -50,6 +50,44 @@ class Fixture(unittest.TestCase):
             self.assertEqual(F.main(["--repo", d, "no_such_symbol_anywhere"]), 1)
 
 
+class Redaction(unittest.TestCase):
+    """A listed path that holds a guarded word is written redacted, and the count goes to stderr."""
+    WORD = "zorblequix"  # invented word; its hash goes in a throwaway hash file
+
+    def run_cli(self, d, hashes):
+        import io, contextlib
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            rc = F.main(["--repo", d, "--hashes", hashes, "pick_widget"])
+        return rc, out.getvalue(), err.getvalue()
+
+    def test_path_with_a_guarded_word_is_redacted_and_counted(self):
+        import hashlib
+        with tempfile.TemporaryDirectory() as d, tempfile.TemporaryDirectory() as h:
+            make_repo(d)
+            bad = Path(d, f"src/{self.WORD}.rs")
+            bad.write_text("fn x() { pick_widget(); }\n")
+            subprocess.run(["git", "-C", d, "add", "."], check=True)
+            hf = Path(h, "hashes.txt")
+            hf.write_text(hashlib.sha256(self.WORD.encode()).hexdigest() + "\n")
+            rc, out, err = self.run_cli(d, str(hf))
+            self.assertEqual(rc, 0)
+            self.assertNotIn(self.WORD, out + err)
+            self.assertIn("<existing path redacted: holds a guarded word; sha256 ", out)
+            self.assertIn("src/caller.rs", out)
+            self.assertEqual(err.strip(), "1 listed lines redacted: hold a guarded word")
+
+    def test_clean_listing_prints_no_redaction_count(self):
+        import hashlib
+        with tempfile.TemporaryDirectory() as d, tempfile.TemporaryDirectory() as h:
+            make_repo(d)
+            hf = Path(h, "hashes.txt")
+            hf.write_text(hashlib.sha256(self.WORD.encode()).hexdigest() + "\n")
+            rc, out, err = self.run_cli(d, str(hf))
+            self.assertEqual(err, "")
+            self.assertNotIn("redacted", out)
+
+
 class RealIncidents(unittest.TestCase):
     """symbol -> the file its incident named (docs/retro/events, recurrence_key files-you-own-not-closed)."""
     CASES = [
