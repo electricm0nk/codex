@@ -1,7 +1,8 @@
 # Corpus Ingest
 
 > Scope: the crate wall between the PCGen converter/oracle and the live engine, and how real PCGen corpus files (`.pcc`/`.lst` data files) are parsed and projected into the canonical source-IR and the sheet-rule packages (Pathfinder 1e and Starfinder 1e; Cyberpunk RED has none, see §"The Cyberpunk RED corpus") the rules engine consumes.
-> Last verified: **2026-10-15 against `tranche-18` (`9d23977679`, SD-38 closure truth-up)** for §"The Cyberpunk RED corpus" (new) and the
+> Last verified: **2026-12-06 against `tranche-45` (STC-45 E7.3)** for §"Converter mechanisms added by STC-45" (new: internal flag rows, neutral names in identifier tokens); the report figures below were not re-read this pass.
+> Earlier: **2026-10-15 against `tranche-18` (`9d23977679`, SD-38 closure truth-up)** for §"The Cyberpunk RED corpus" (new) and the
 > converter's refusal of a system with no PCGen data. Earlier: **2026-10-07 against `tranche/17` (`b99c3d4b02`, SD-37 closure truth-up)** for §"The Starfinder 1e
 > converter" (new), §"The sheet-rule converter" (the Pathfinder report figures below were re-read from
 > `data/sheet_rules/_report.json` this pass and are unmoved: 49,450 of 49,450, 73,363 rules, 6,211 tables, 424 degraded)
@@ -228,6 +229,13 @@ SD-35 (`AT-35-E6-002`). They were under a `cache_gen/` directory in `src/rules_c
 PCGen-reading code on the live side of the boundary; the code is unchanged, only its side is.
 There is no `cache_gen/` under `src/rules_core/` any more — the path in any older doc or comment
 is stale.
+
+### Converter mechanisms added by STC-45
+
+| mechanism | rule | where |
+|---|---|---|
+| internal flag rows | a plain `CATEGORY:Internal` ability row that carries only identity or display tokens and that an `ABILITY:Internal\|AUTOMATIC\|<name>` grant names (the Monk's `Allow Vows`) converts as one sheet rule `<book>:internal_flag:<name slug>`, never an inventory unit; the grant resolves to an edge onto it and a gate naming it to `Holds(Rule(..))`; id collisions and a flag another `Internal` row extends are named in `_defects/internal-flag-*.json` | `sheet_rule/internal_flag.rs` |
+| neutral names in identifier tokens | a token value the engine reads as an identifier (`pi_screening::keeps_neutral_name`: a counter, a pool category, a type tag, a record name) that was redacted whole to the marker is redacted again the narrow way: the record's own name becomes its neutral name, a blacklist term its neutral key, the rest kept. `build` writes a map of `(record path, token index, token key, new value)` rows from the pinned oracle; `apply` edits only those lines of the shipped records; the corpus is never regenerated. On a `codex_generated_name` record, `corpus_literal_sweep` accepts such a token when it equals the corpus row's same-key value but for the neutral-name span, and counts it with its other exemptions | `bin/neutral_name_token_map.rs`, `src/rules_core/codex_neutral_name.rs`, `pcgen_import/corpus_literal_sweep.rs` |
 
 ## The Starfinder 1e converter (`data/starfinder-1e/`)
 

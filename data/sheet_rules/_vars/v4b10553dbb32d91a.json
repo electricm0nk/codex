@@ -1,0 +1,1 @@
+{"var":"v4b10553dbb32d91a","label":"Karaan Focused Mount","declared_by":["ultimate_psionics:class_feature:scaled_rider_focused_mount"],"contributions":[{"rule_id":"ultimate_psionics:class_feature:scaled_rider_focused_mount","expr":{"Const":1},"when":"Always"}],"provenance":{}}

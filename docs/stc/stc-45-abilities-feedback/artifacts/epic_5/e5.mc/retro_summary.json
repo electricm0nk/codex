@@ -1,0 +1,573 @@
+{
+  "corrections": {
+    "by_corrector": {
+      "stc44-e4.3": 3,
+      "stc44-e4.mc": 2,
+      "stc44-e5.2": 1,
+      "stc45-e0.10": 2,
+      "stc45-e0.5": 2,
+      "stc45-e0.6": 1,
+      "stc45-e0.7": 1,
+      "stc45-e0.8": 2,
+      "stc45-e0.9": 2,
+      "stc45-e0.mc": 3,
+      "stc45-e1.1": 1,
+      "stc45-e1.2": 2,
+      "stc45-e1.3": 1,
+      "stc45-e1.4": 2,
+      "stc45-e1.7": 1,
+      "stc45-e2.1": 1,
+      "stc45-e2.2": 2,
+      "stc45-e3.2": 1,
+      "stc45-e3.4": 4,
+      "stc45-e3.5": 1,
+      "stc45-e5.1": 2,
+      "stc45-e5.2": 2,
+      "stc45-e5.3": 1,
+      "stc45-e5.mc": 1,
+      "stc45-e8.1": 4,
+      "stc45-e8.2": 2,
+      "stc45-e8.7": 1,
+      "stc45-e8.8": 1,
+      "stc45-lead": 4
+    },
+    "by_subject": {
+      "1796258734144-stc44-e4.3-5ba01f (E4.3 r7 guard-lexer correction)": 1,
+      "C1 receipt (ad9dc27909, version 0.45.0)": 1,
+      "E0.5 card (row count = .pcc count)": 1,
+      "E0.8 shard 03": 1,
+      "E0.9 acceptance (epic-breakdown.md)": 1,
+      "E0.9 shards 02/03 (catalog chain order and appendix)": 1,
+      "E1.3 receipt draft (excluded-class tally)": 1,
+      "E2.1 neutral-name map (shared tags and non-PI key segments)": 1,
+      "E2.2 card text": 1,
+      "E3.12 board row (written by E3.4 attempt 1)": 1,
+      "E3.12 section (written by E3.4 attempt 1)": 1,
+      "E3.4 attempt 1": 1,
+      "E4.4a receipt (root suite figure)": 1,
+      "E4.MC r9 dispatch prompt (kanban row quote)": 1,
+      "E5.3 lead RED check": 1,
+      "E8.1 shard 02": 1,
+      "E8.1 shard 04": 1,
+      "E8.2-attempt-1-receipt": 1,
+      "E8.7 card text (from the E8.1 census's sampled levels 1,4,10,20)": 1,
+      "STC-45 intake 6a and epic-breakdown E1.2 (the ledger's fixable rows)": 1,
+      "acceptance-and-verification.md G-E0 row E0.6 - E0.9": 1,
+      "acceptance-and-verification.md G-E0 rows E0.1 and E0.2": 1,
+      "builds.tsv (E1.3)": 1,
+      "content-unit-inventory.md \u00a71 converter: unreachable sites": 1,
+      "content-unit-inventory.md \u00a71 sites the converted data cannot reach (PI redaction + converter)": 1,
+      "content-unit-inventory.md \u00a74 (PCGen Paizo folders we lack)": 1,
+      "derive_derived_evaluator_fixtures.py HELD_STATUSES": 1,
+      "docs/stc/stc-45-abilities-feedback/kanban.md Cargo column": 1,
+      "docs/stc/stc-45-abilities-feedback/technical-requirements.md P-5": 1,
+      "epic-breakdown E8.1 card": 1,
+      "epic-breakdown-E3.5": 1,
+      "epic-breakdown.md E0.7 card": 1,
+      "epic-breakdown.md E0.8 acceptance": 1,
+      "epic-breakdown.md E3.2 line refs": 1,
+      "kanban.md row E5.MC (written by E5.6)": 1,
+      "lead": 2,
+      "lead E5.2 re-dispatch (attempt 2)": 1,
+      "lead dispatch RED for E0.MC (red_checks.tsv row 13)": 1,
+      "lead dispatch RED for E5.2": 1,
+      "lead shard notes (E8.1)": 1,
+      "lead-dispatch-RED": 1,
+      "lead-dispatch-note": 1,
+      "lead-dispatch-red": 1,
+      "make_build_characters.py (this card, first draft)": 1,
+      "scripts/package_name_guard.py (E4.1 lexer)": 1,
+      "spell-surface census (E8.1)": 1,
+      "stc-45 kanban.md row E1.4 (lead)": 1,
+      "stc45-e1.2's own correction 1796341277077 (the operator's parity folder)": 1,
+      "stc45-e5.1 correction 1796326910940-stc45-e5.1-da6479 (verified-by SHA)": 1,
+      "test-and-package-hygiene-retrospective.md \u00a72 together-warm before": 1,
+      "the lead's dispatch RED for E2.1": 1,
+      "the lead's dispatch note for E1.7": 1
+    },
+    "by_verification_method": {
+      "! awk -F'|' '$2 ~ /^ E0\\.([0-9]+|P) / && $5 !~ /complete/' kanban.md | grep -q . ; echo $? at 8014cb24d7": 1,
+      "E1.4_cycle_receipt.md Remainder; grep '^| E1.4 ' kanban.md": 1,
+      "PCGEN oracle rows ism_abilities_class.lst:217-228 and iswg_abilities_class.lst:177-181 compared with the shipped tokens (the map derivation asserts each)": 1,
+      "PCG_PARITY_OUT operator gate run: threat rows 1 at 17 doubled after the change, 0 before; sidecar feat rows naming 'improved critical' = 0; data/corpus/advanced_class_guide/class_feature/swashbuckler/swashbuckler_weapon_training.json raw_tokens": 1,
+      "artifacts/epic_2/e2.2/pi-sites-before.txt vs pi-sites-after.txt and the two map files": 1,
+      "artifacts/epic_5/E5.3_cycle_receipt.md Next-cycle plan; artifacts/epic_8/E8.2_cycle_receipt.md": 1,
+      "awk '{sub(/^[0-9T:.Z-]+ /,\"\")} /^test result:/{n++;for(i=1;i<=NF;i++)if($(i+1)~/^passed/)p+=$i} END{print n,p}' /home/ubuntu/cargo-target/stc44-guard-logs/e4mc/root.log -> 192 8711; Python re.findall second implementation agrees; E4.4a receipt line 9 quotes 'cargo test --locked'": 1,
+      "awk -F' [|] ' '$2==\"unreachable\"{split($3,a,\":\"); c[a[1]]+=$4} END{for(k in c) print c[k], k}' docs/stc/stc-45-abilities-feedback/artifacts/epic_0/class-feature-census.txt (Python second count agrees)": 2,
+      "awk -F'\\t' '$1==\"class\" && $9 ~ /E8.[78]/' docs/stc/stc-45-abilities-feedback/artifacts/epic_8/spell-surface-census.tsv | awk 'END{print NR}' (22)": 1,
+      "awk -F'\\t' '$1==\"class\"{c[$4]++} END{for(k in c) print c[k], k}' docs/stc/stc-45-abilities-feedback/artifacts/epic_8/spell-surface-census.tsv": 1,
+      "awk -F'\\t' 'NR>1 && $1==\"paizo\" && $4==\"none\"' docs/stc/stc-45-abilities-feedback/artifacts/epic_0/book-census.tsv | awk 'END{print NR}'": 1,
+      "awk -F'\\t' 'NR>1{n++} END{print n}' docs/stc/stc-45-abilities-feedback/artifacts/epic_8/item-spells.tsv": 1,
+      "awk -F'|' '$2 ~ /^ E5\\.[0-9]+ / && $5 !~ /complete/' docs/stc/stc-45-abilities-feedback/kanban.md prints the E5.7 row": 1,
+      "bash scripts/pcgen-run-character.sh --help; echo $?  -> 1; bash scripts/pcgen-run-character.sh -h; echo $? -> 0": 1,
+      "bash scripts/verify.sh --only frontend-test at 234ce5cbc1 (rebased on 8246802f83); log /tmp/codex-verify-ojof1V/frontend-test.log": 1,
+      "cargo test --locked --lib damage_ability_rule_tests -> 12 passed; python3 scripts/damage_ability_census.py --check -> 14 applied": 1,
+      "cargo test --locked --test class_levels spontaneous_casting_rows on the pre-change tree: first failure 'bard 11: base per day left: [] right: [(1, 5), (2, 4), (3, 4), (4, 2)]'": 1,
+      "cat tests/fixtures/pcg_characters/difference-count.txt; the root gate prints '62 of 62 builds compared, 1383 differences (committed number, both gates: 10818)'": 1,
+      "cd .worktrees/stc45-editor && git grep -qi mdxeditor -- apps/desktop/src/editor; echo exit=$? (exit=0 at a06652e347)": 1,
+      "cd .worktrees/stc45-editor && git grep -qi mdxeditor -- apps/desktop/src/editor; echo exit=$? -> exit=0; tsx src/editor/mdxRoundTrip.test.ts": 1,
+      "epic-breakdown.md E1.1 text; acceptance-and-verification.md G-row 'A file per build' counts tests/fixtures/pcg_characters/*/*.pcg against builds.tsv": 1,
+      "git grep -qi mdxeditor -- apps/desktop/src/campaign/tabs; echo $? -> 1 at d65afdd682": 1,
+      "git ls-files src/bin/enrich_class_raw_tokens.rs | awk 'END{print NR}' prints 0; git grep -c neutral_key ee1a150e6a -- crates/codex-ingest/src/bin/enrich_class_raw_tokens.rs prints nothing": 1,
+      "git ls-files | grep damage_total; git grep -ci dex -- src/rules_core/damage_total.rs -> 5": 1,
+      "git show 572bb183a7:scripts/oracle_harness/pcg_import_parity/explained{,_desktop}.tsv | awk -F'\\t' '$5==\"fixable\"' | awk 'END{print NR}' -> 0; ls -d ~/workspace/outbox/codex/samples/parity -> No such file": 1,
+      "git show origin/tranche-44:docs/stc/stc-44-test-and-package-hygiene/kanban.md | awk -F'|' '$2~/E4\\.(4a|MC)/' at f3fb43c178": 1,
+      "grep -c 'fn unmet_[a-z_]*known_spell_conditions' src/rules_core/pilot_compute/*.rs | awk -F: '{s+=$2} END{print s}' -> 7; scripts/class_spell_census.py Engine.rules -> 18": 1,
+      "grep -n 'fn list_held_equipment_stacks_at_root\\|fn holds_anything\\|fn same_stack' apps/desktop/src-tauri/src/character_hub.rs": 1,
+      "grep -rlP '^(Extra Spirit Surge|Extra Phantom Ability)\\t' $PCGEN_CORPUS_ROOT/pathfinder --include=*.lst -> no file; make_build_characters.py books listed them as PCGen has no FEAT": 1,
+      "head -1 src/rules_core/rules_catalog/*/spell_list.rs; grep -o 'table_id: \"[^\"]*\"' crates/codex-ingest/src/bin/ingest_spells.rs | wc -l; awk -F'\\t' 'NR>1{print $1\"\\t\"$2}' artifacts/epic_8/E8.2/domain_map.tsv | sort -u | cut -f1 | uniq -c": 1,
+      "ls ~/workspace/outbox/codex/samples/*.pcg | awk 'END{print NR}' -> 2; for each, test -f parity/<stem>.txt -> 1 has an export; awk -F'\\t' 'NR>1{c[$5]++} END{for(k in c) print c[k],k}' parity/explained_desktop.tsv": 1,
+      "multiclass_fold.rs multiclass_mix_rejections lines 304-323; census '# count prestige_class.requires_base_class_levels 0'": 1,
+      "oa_classes.lst:23-25 via $PCGEN_CORPUS_ROOT; scripts/tests/test_spell_surface_census.py Levels.test_a_level_without_a_slot_needs_no_per_day_row": 1,
+      "operator message 2026-12-03, quoted in progress.md Operator replies": 1,
+      "python3 -m pytest scripts/tests/test_wait_for.py -q; python3 -m unittest scripts.tests.test_wait_for scripts.tests.test_test_timing": 1,
+      "python3 -m unittest scripts/tests/test_package_name_guard.py (RED {'string_or_data': 1} != {} on an odd-apostrophe JSX fixture; GREEN after the line-end stop)": 1,
+      "python3 artifacts/epic_8/E8.2/make_domain_map.py (DOMAINS rows read: base 260, .MOD 450; table rows 373) and spell_resolver test catalog_rows_carry_the_domains_their_record_names (368)": 1,
+      "python3 count of ABILITY lines with CATEGORY:*LANGBONUS whose first TYPE tag is VIRTUAL/AUTOMATIC, map.rs read_ability:664": 1,
+      "python3 read of data/rules_tables/feat_gap_tables/MYTHIC_ADVENTURES_FEAT_GAP_ROWS.json; apps/desktop/src-tauri/src/feat_catalog.rs:234; grep -rni mythictier src apps (0 inputs)": 1,
+      "python3 scripts/book_census.py --check": 1,
+      "python3 scripts/equipment_name_census.py run; private per-line check of the sample line's BASEITEM/DATA fields (field names only)": 1,
+      "python3 scripts/pcg_line_census.py (no DESC row; CHARACTERDESC custom-wrong) and a line.startswith('DESC:') count over the same files": 1,
+      "python3 scripts/pcg_line_census.py --check; python3 scripts/equipment_name_census.py --check (artifacts/epic_0/e0.mc/census_checks.log)": 1,
+      "python3 sum of build_seconds+run_seconds over artifacts/epic_0/E0.1/local-{root,desktop}-warm.json": 1,
+      "python3 tally over data/sheet_rules/*/class/*.json skipping ids with '#'": 1,
+      "read spellsTabModel.ts:336 buildSpellPickerOffering and CharacterSheet.tsx SpellsTab Add Spell button; census surface rows add_window_create and add_window_sheet": 1,
+      "read src/rules_core/rules_catalog/ultimate_combat/equipment_tables.rs equipment_tables() and equipment_gap_tables.rs equipment_gap_rows()": 1,
+      "sandbox run: 11 fresh rows, fixture byte-equal after adding the two rungs; test_derive_derived_evaluator_fixtures.py 9/9 OK": 1,
+      "sed -n 895,960p crates/codex-ingest/src/pcg_import/map.rs; sed -n 3110,3118p apps/desktop/src-tauri/src/character_hub.rs": 1,
+      "sed -n on each line; E4.3/remainder.tsv sub-cause M": 1,
+      "the first export run's load check: artifacts/epic_1/e1.4/export-run1.log, 28 fault lines over 6 characters": 1,
+      "verify.sh header in artifacts/epic_5/e5.1/verify.log; git log --oneline": 1
+    },
+    "caught_before": {
+      "implementation": 3,
+      "merge": 4
+    },
+    "recent": [
+      {
+        "actor": "stc45-e0.mc",
+        "id": "1796363646787-stc45-e0.mc-b03f89",
+        "summary": "lead dispatch RED for E0.MC (red_checks.tsv row 13) claimed the check exits 1 on the pre-change tree the card is dispatched on; actual exit 0: the check is the card's own dependency gate (every other E0 row complete), so it can only be non-zero while the card may not be dispatched",
+        "ts": "2026-12-04T05:54:06Z"
+      },
+      {
+        "actor": "stc45-e3.4",
+        "id": "1796374283190-stc45-e3.4-735132",
+        "summary": "lead-dispatch-red claimed RED path src/rules_core/pilot_compute/damage_total.rs (exit 1 = no 'dex' in the file); actual that path does not exist; the file is src/rules_core/damage_total.rs, which holds 'dex' 5 times, all in test fixtures (ability=dexterity:13); exit 1 came from the missing path, not from the absent rule",
+        "ts": "2026-12-04T08:51:23Z"
+      },
+      {
+        "actor": "stc45-e5.mc",
+        "id": "1796375674005-stc45-e5.mc-4e52f4",
+        "summary": "kanban.md row E5.MC (written by E5.6) claimed E5.MC depends on E5.6 only; actual E5.7 (found by E5.6, todo) is an Epic 5 card and must be complete before E5.MC; E5.6's own next-cycle plan says 'E5.7, then E5.MC'",
+        "ts": "2026-12-04T09:14:34Z"
+      },
+      {
+        "actor": "stc45-e3.4",
+        "id": "1796378971027-stc45-e3.4-c58ea6",
+        "summary": "E3.12 board row (written by E3.4 attempt 1) claimed the 3 bow rows need the bow's rating read from its copy, gate \u2014; actual the copy's rating (EQMOD BOWSTR|n) is kept as text in the equipment-sets file (pcg_import/map.rs customised: not an option key), and reaches damage_total only through character_hub.rs's copy_facts call: gate hub",
+        "ts": "2026-12-04T10:09:31Z"
+      },
+      {
+        "actor": "stc45-e3.4",
+        "id": "1796378971161-stc45-e3.4-e5835d",
+        "summary": "E3.12 section (written by E3.4 attempt 1) claimed Weapon Finesse (Mythic) and Guided Hand (Mythic) need their weapon read from the input; actual no input can hold either: the mythic feat's KEY equals the base feat's (MYTHIC_ADVENTURES_FEAT_GAP_ROWS.json: key 'Weapon Finesse', 'Guided Hand'), the feat catalog saves entry.key, and no input records MythicTierLevel",
+        "ts": "2026-12-04T10:09:31Z"
+      },
+      {
+        "actor": "stc45-e3.4",
+        "id": "1796378971296-stc45-e3.4-acf795",
+        "summary": "E3.4 attempt 1 claimed Gunslinger Dexterity to damage carried to discovered card E3.12; actual the card names it in E3.4's own list; applied in attempt 2 (Gun Training, Pistol Training, Musket Training), with Crossbow and Finesse Training",
+        "ts": "2026-12-04T10:09:31Z"
+      },
+      {
+        "actor": "stc45-e2.2",
+        "id": "1796380456230-stc45-e2.2-c04601",
+        "summary": "E2.1 neutral-name map (shared tags and non-PI key segments) claimed a record's own name in its tokens is its own neutral key; actual 16 tokens spelled a group's tag or a non-PI word with the record's own neutral key (11 pilgrim-domain TYPE tags each a different key; 5 blood-record CHOOSE skill types Strength..Charisma); corrected by artifacts/epic_2/e2.2/shared-name-correction-map.tsv",
+        "ts": "2026-12-04T10:34:16Z"
+      },
+      {
+        "actor": "stc45-e2.2",
+        "id": "1796380456367-stc45-e2.2-aea918",
+        "summary": "E2.2 card text claimed PI redaction sites are closed by the converter and readers alone; actual 7 of 35 needed a corpus TYPE fix (891-897, kept whole by E2.1) and 11+5 more tokens were E2.1 mis-spellings; a data map was needed",
+        "ts": "2026-12-04T10:34:16Z"
+      },
+      {
+        "actor": "stc45-e1.7",
+        "id": "1796381603173-stc45-e1.7-509fc0",
+        "summary": "the lead's dispatch note for E1.7 claimed 10643 listed differences (the E1.4 receipt's figure); actual 10818: E1.5 added Drizzt's 175 rows (168 sheet + 7 import) after E1.4",
+        "ts": "2026-12-04T10:53:23Z"
+      },
+      {
+        "actor": "stc45-e3.5",
+        "id": "1796389755759-stc45-e3.5-dfe478",
+        "summary": "epic-breakdown-E3.5 claimed the critical range of the card's weapon is wrong because Improved Critical applies to table weapons only and keen is not found; actual on the real import the weapon's doubling comes from Swashbuckler Weapon Training (BONUS:WEAPONPROF=...|CRITRANGEDOUBLE, 'the benefit of the Improved Critical feat') reaching a longsword under Slashing Grace; the import holds no Improved Critical feat (0 of 12 compared feat rows) and no keen (0 mentions)",
+        "ts": "2026-12-04T13:09:15Z"
+      }
+    ],
+    "repeat_subjects": [
+      {
+        "count": 2,
+        "subject": "lead"
+      }
+    ],
+    "total": 53,
+    "with_blast_radius": 5
+  },
+  "deferrals": {
+    "open": 0,
+    "open_items": [],
+    "recent": [
+      {
+        "actor": "stc44-e4.4",
+        "id": "1796273993585-stc44-e4.4-50cca7",
+        "summary": "deferred 332 lines in 205 files outside docs/ (code comments in scripts, src, crates, tests, apps, archived-tests) still name old docs/release/SD-* folder paths; git grep -n 'docs/release/SD-' -- ':!docs' | grep -v 'SD-16/release-notes.md' | awk 'END{print NR}': not in E4.4's named surfaces (docs, AGENTS.md, skills, tools/release, workflows, package); Rust/TS comment edits need full root+desktop+frontend suites; filed as discovered card E4.4a, before E4.MC",
+        "ts": "2026-12-03T04:59:53Z"
+      }
+    ],
+    "resolved": 1,
+    "total": 1
+  },
+  "events": {
+    "by_actor": {
+      "root": 3,
+      "stc44-e4.3": 11,
+      "stc44-e4.4": 2,
+      "stc44-e4.mc": 4,
+      "stc44-e5.1": 1,
+      "stc44-e5.2": 2,
+      "stc44-guard": 5,
+      "stc44-main": 3,
+      "stc45-c4": 5,
+      "stc45-e0.10": 4,
+      "stc45-e0.3": 1,
+      "stc45-e0.4": 2,
+      "stc45-e0.5": 2,
+      "stc45-e0.6": 1,
+      "stc45-e0.7": 2,
+      "stc45-e0.8": 3,
+      "stc45-e0.9": 4,
+      "stc45-e0.mc": 9,
+      "stc45-e1.1": 2,
+      "stc45-e1.2": 3,
+      "stc45-e1.3": 1,
+      "stc45-e1.4": 8,
+      "stc45-e1.5": 2,
+      "stc45-e1.6": 1,
+      "stc45-e1.7": 3,
+      "stc45-e2.1": 7,
+      "stc45-e2.2": 7,
+      "stc45-e3.1": 3,
+      "stc45-e3.2": 2,
+      "stc45-e3.4": 6,
+      "stc45-e3.5": 3,
+      "stc45-e5.1": 4,
+      "stc45-e5.2": 3,
+      "stc45-e5.3": 6,
+      "stc45-e5.4": 6,
+      "stc45-e5.5": 3,
+      "stc45-e5.6": 3,
+      "stc45-e5.7": 2,
+      "stc45-e5.mc": 1,
+      "stc45-e6.1": 1,
+      "stc45-e8.1": 8,
+      "stc45-e8.2": 8,
+      "stc45-e8.7": 2,
+      "stc45-e8.8": 3,
+      "stc45-editor": 1,
+      "stc45-engine": 2,
+      "stc45-import": 2,
+      "stc45-lead": 5,
+      "stc45-main": 1,
+      "stc45-spells": 3,
+      "stc45-tests": 5
+    },
+    "by_origin": {
+      "agent": 135,
+      "derived": 46
+    },
+    "by_type": {
+      "correction": 53,
+      "deferral": 1,
+      "incident": 65,
+      "note": 3,
+      "resolution": 4,
+      "rework": 12,
+      "verification": 43
+    },
+    "total": 181
+  },
+  "generated_at": "2026-12-04T14:13:12Z",
+  "generated_by": "scripts/retro.py summary",
+  "git_join": {
+    "authors": 1,
+    "available": true,
+    "commits": 181,
+    "events_per_commit": 1.0,
+    "top_authors": [
+      [
+        "Todd Hintzmann",
+        181
+      ]
+    ]
+  },
+  "incidents": {
+    "by_recurrence_key": {
+      "E4.3 r8 fence exits: docs/architecture/release-pipeline.md, docs/architecture/status.md (references to the renamed workflow), docs/testing/ui-smoke-inventory.md (rendered from spec.json), docs/governance/branch-rulesets-archive/ (D-19 target)": 1,
+      "board-agent-transcription-slip": 1,
+      "cargo-kill-orphans-test-binary": 1,
+      "cargo-slot-check-not-enforced": 1,
+      "cargo-slot-check-not-gated": 1,
+      "cargo-slot-gate-not-enforced": 1,
+      "cargo-slot-limit-printed-not-enforced": 1,
+      "cargo-slot-overrun": 1,
+      "census-check-writes-its-output": 1,
+      "check-command-writes-a-tracked-file": 1,
+      "dispatch-missing-cargo-slot": 1,
+      "fence-exit": 4,
+      "fence-exit-new-file": 3,
+      "fence-exit-new-test-file": 2,
+      "fence-exit-new-test-registration": 1,
+      "fence-exit-registry-files": 1,
+      "files-you-own-crash-on-cr-line": 1,
+      "files-you-own-fence-exit": 15,
+      "files-you-own-misses-new-files": 1,
+      "files-you-own-misses-rendering-components": 2,
+      "files-you-own-not-closed": 2,
+      "frontend-version-tests-red-on-tranche": 1,
+      "operator-sample-file-test-red-on-tranche": 1,
+      "package-name-guard-false-positive": 1,
+      "parity-list-regeneration-stops-at-first-build": 1,
+      "pcgen-oracle-sheet-defect": 1,
+      "pgrep-wait-matches-itself": 1,
+      "pkill-f-matches-itself": 1,
+      "procedure-order": 1,
+      "prose-map-quote-escape": 1,
+      "redispatch-without-the-precondition-the-receipt-named": 1,
+      "screen-card-dispatched-without-cargo": 1,
+      "scripts/tests/test_derive_derived_evaluator_fixtures.py fails 3 tests at HEAD dfe161ffb6 before any E4.3 r8 change (HELD_STATUSES zero fresh rows)": 1,
+      "shared-scratchpad-clobber": 1,
+      "slow-test-not-listed": 1,
+      "slow-tier-not-run": 1,
+      "slow-tier-red-after-engine-row-change": 1,
+      "stage-red-after-version-bump": 2,
+      "ui-smoke-nativefile-typed-into-app": 3,
+      "version-bump-leaves-version-tests-red": 1
+    },
+    "recent": [
+      {
+        "actor": "stc45-e3.4",
+        "id": "1796375112045-stc45-e3.4-47959a",
+        "summary": "a targeted cargo test ran while pgrep -x cargo printed 3 (the box limit is < 3 before starting) (detected by the pgrep count printed before the run)",
+        "ts": "2026-12-04T09:05:12Z"
+      },
+      {
+        "actor": "stc45-e1.6",
+        "id": "1796378465142-stc45-e1.6-7624c1",
+        "summary": "E1.6 wrote 4 code files outside its files_you_own.txt list: 2 new test files, apps/desktop/src-tauri/src/main.rs (the module line, the only place a sibling test module of character_hub can be registered without the hot file) and crates/codex-ingest/tests/common/operator_samples.rs (the shared samples helper both workspaces include) (detected by comparing git diff --name-only against artifacts/epic_1/e1.6/files_you_own.txt)",
+        "ts": "2026-12-04T10:01:05Z"
+      },
+      {
+        "actor": "stc45-e2.2",
+        "id": "1796380455968-stc45-e2.2-d2561d",
+        "summary": "E2.2 wrote 3 code files outside its FILES YOU OWN list (neutral_name_token_map.rs: a correct subcommand; pool_link.rs: category alias and tag spelling; sheet_rule_convert_gate.rs: the card-named test file, which files_you_own.py cannot list by path) plus derived data (data/corpus 23 records by map, data/sheet_rules, scripts/oracle_harness/var_names.json by sheet_rule_convert --write) (detected by grep of each written path against artifacts/epic_2/e2.2/files_you_own.txt)",
+        "ts": "2026-12-04T10:34:15Z"
+      },
+      {
+        "actor": "stc45-e1.7",
+        "id": "1796381603030-stc45-e1.7-e7321c",
+        "summary": "Running the package generator (artifacts/cycle_0/gen_workflow.py) with no flag to check the board parse rewrote the tracked run script workflow.js",
+        "ts": "2026-12-04T10:53:23Z"
+      },
+      {
+        "actor": "stc45-e1.7",
+        "id": "1796381658584-stc45-e1.7-9dc281",
+        "summary": "fence exit: E1.7 writes four files files_you_own.py did not list for the table and the two lists",
+        "ts": "2026-12-04T10:54:18Z"
+      },
+      {
+        "actor": "stc45-c4",
+        "id": "1796385343084-stc45-c4-bd6223",
+        "summary": "C4 wrote apps/desktop/src-tauri/src/main.rs (outside its fence) to give the E1.6 test-only module the #[path] form the residue gate reads; without it the quick set's pcgen-residue-gate was red (live_hits=1) (detected by bash scripts/verify.sh --quick: FAIL pcgen-residue-gate)",
+        "ts": "2026-12-04T11:55:43Z"
+      },
+      {
+        "actor": "stc45-e5.7",
+        "id": "1796386156511-stc45-e5.7-2ac504",
+        "summary": "E5.7 wrote scripts/slow-tier.tsv (the new slow test's row, required by slow_tier.py check), outside files_you_own.txt (detected by grep of each touched path in artifacts/epic_5/E5.7/files_you_own.txt)",
+        "ts": "2026-12-04T12:09:16Z"
+      },
+      {
+        "actor": "stc45-e5.7",
+        "id": "1796386156650-stc45-e5.7-f1de02",
+        "summary": "the session scratchpad is shared with other lanes: a file named out already sat where PRINT_PF_BLOCKS_OUT pointed; the PDF write failed once (detected by the test's 'the output dir is creatable' panic; ls of the scratchpad)",
+        "ts": "2026-12-04T12:09:16Z"
+      },
+      {
+        "actor": "stc45-e3.5",
+        "id": "1796389755895-stc45-e3.5-7f7d20",
+        "summary": "print_pf_blocks_weapons_print_as_one_table (slow tier) red since the iterative attack rows landed: it counted combat.weapon_iterative_attack.* as per-weapon rows (10 vs 8 on Aldric) (detected by cargo test --locked print_pf_blocks -- --ignored in apps/desktop/src-tauri)",
+        "ts": "2026-12-04T13:09:15Z"
+      },
+      {
+        "actor": "stc45-e3.5",
+        "id": "1796389756092-stc45-e3.5-09398f",
+        "summary": "fence exit: files written outside files_you_own.txt: apps/desktop/src-tauri/src/print/blocks/print_pf_blocks.rs (the print proof and the stale count), tests/fixtures/pcg_characters/differences-sheet.tsv + difference-count.txt (25 closed differences), artifacts/epic_1/difference-table.tsv + e1.7/mechanisms.tsv (kept equal to the lists), docs/testing/test-inventory.* (detected by the parity gate's 'listed difference no longer measured' failures and the slow print tier)",
+        "ts": "2026-12-04T13:09:16Z"
+      }
+    ],
+    "recurring": [
+      {
+        "count": 15,
+        "recurrence_key": "files-you-own-fence-exit"
+      },
+      {
+        "count": 4,
+        "recurrence_key": "fence-exit"
+      },
+      {
+        "count": 3,
+        "recurrence_key": "fence-exit-new-file"
+      },
+      {
+        "count": 3,
+        "recurrence_key": "ui-smoke-nativefile-typed-into-app"
+      },
+      {
+        "count": 2,
+        "recurrence_key": "files-you-own-misses-rendering-components"
+      },
+      {
+        "count": 2,
+        "recurrence_key": "stage-red-after-version-bump"
+      },
+      {
+        "count": 2,
+        "recurrence_key": "fence-exit-new-test-file"
+      },
+      {
+        "count": 2,
+        "recurrence_key": "files-you-own-not-closed"
+      }
+    ],
+    "silent": 1,
+    "time_lost_minutes": 107,
+    "total": 65
+  },
+  "log": {
+    "invalid_lines": 0,
+    "path": "/home/ubuntu/workspace/repos/codex/.worktrees/stc45-editor/docs/retro/events",
+    "problems": [],
+    "shards": 51
+  },
+  "near_misses": {
+    "by_caught_by": {},
+    "escaped": 0,
+    "recent": [],
+    "total": 0
+  },
+  "rework": {
+    "by_cause": {
+      "E5.2 cited the legacy notes label (a path that no longer exists) in backticks in release-pipeline.md": 1,
+      "The map restored a token exactly as its source row states it when today's own-name needles (segments of 6 letters or more) did not hit. Reading 20 changed records showed a restored token carrying a short word of the record's own Product Identity name that the corpus did not ship before (a 4-letter name segment under the floor).": 1,
+      "a blanket rewrite applied to text that describes the move itself (old and new) and to E4.5's generic forms": 1,
+      "apply rule keyed folders as '<parent>/<name>' (fixtures/sd14); callers relative to tests/fixtures/ spell 'sd14/...'": 1,
+      "first run sampled level 20 only and filtered ids by my own regex; bard emits per-day rows at 1/4/10 but none at 20, and bloodrager's spells_per_day shape is one no surface reads, so both runs were redone with a level sweep and the surfaces' own id regexes": 1,
+      "git grep -w -F treats . and - as word breaks: 4 false collisions; per-token git grep took 9.5 min": 1,
+      "root walk treated no-grant-found as out of scope; census scores 10 made Int-mod counts 0": 1,
+      "synthetic execCommand insertText per key races Lexical's own caret and commit in WebKitGTK: characters dropped, reordered or split into new paragraphs (artifacts/epic_5/e5.4/smoke-r1..r5)": 1,
+      "test assumed an empty seed; fixed by filtering to the five added items": 1,
+      "the card's guard run (--only ...) left out corpus-sweep; the 23 map-edited tokens differ from their oracle rows by a neutral-name span the sweep only exempted when it was the record's own name": 1,
+      "the test fixture leaned on mutable board state the card itself changes": 1,
+      "wave 2 dropped citations by a broad rule without reading each sentence": 1
+    },
+    "recent": [
+      {
+        "actor": "stc44-e4.3",
+        "id": "1796269628718-stc44-e4.3-765c71",
+        "summary": "redid E4.3 wave-2 code-string rule left 23 broken sentences (',,', '(,', 'by own', 'is batch', lost 'Update-action command failed:' prefix): wave 2 dropped citations by a broad rule without reading each sentence",
+        "ts": "2026-12-03T03:47:08Z"
+      },
+      {
+        "actor": "stc44-e4.4",
+        "id": "1796273993455-stc44-e4.4-9032c2",
+        "summary": "redid E4.4 move script rewrote generic package-path forms (SD-NN, SD-*, SD-<) and the pointer path inside this package's own text; card text then read 'git mv docs/stc/stc-NN docs/stc/stc-NN': a blanket rewrite applied to text that describes the move itself (old and new) and to E4.5's generic forms",
+        "ts": "2026-12-03T04:59:53Z"
+      },
+      {
+        "actor": "stc44-e5.2",
+        "id": "1796294861744-stc44-e5.2-0b8f62",
+        "summary": "redid architecture truth-up receipt 1 failed cited-path check: E5.2 cited the legacy notes label (a path that no longer exists) in backticks in release-pipeline.md",
+        "ts": "2026-12-03T10:47:41Z"
+      },
+      {
+        "actor": "stc45-e0.3",
+        "id": "1796326100540-stc45-e0.3-a8737e",
+        "summary": "redid dry_run.mjs probe row depended on the real row E0.3; the partial-path assertion failed once the card set E0.3 complete: the test fixture leaned on mutable board state the card itself changes",
+        "ts": "2026-12-03T19:28:20Z"
+      },
+      {
+        "actor": "stc45-e6.1",
+        "id": "1796327718672-stc45-e6.1-7970a9",
+        "summary": "redid Starfinder choice census: first two runs put 44 untraced class/race sites (drone mods, exploit combat trick, ACFs) under out-of-scope and closed 76 race bonus-language offers by building with Int 10: root walk treated no-grant-found as out of scope; census scores 10 made Int-mod counts 0",
+        "ts": "2026-12-03T19:55:18Z"
+      },
+      {
+        "actor": "stc45-e3.1",
+        "id": "1796327961718-stc45-e3.1-296b8b",
+        "summary": "redid three new discard tests compared held item ids with the five added items only; the seed character holds 4 more: test assumed an empty seed; fixed by filtering to the five added items",
+        "ts": "2026-12-03T19:59:21Z"
+      },
+      {
+        "actor": "stc45-e8.1",
+        "id": "1796328201467-stc45-e8.1-2e5a93",
+        "summary": "redid the engine-row dump of the spell census: first run sampled level 20 only and filtered ids by my own regex; bard emits per-day rows at 1/4/10 but none at 20, and bloodrager's spells_per_day shape is one no surface reads, so both runs were redone with a level sweep and the surfaces' own id regexes",
+        "ts": "2026-12-03T20:03:21Z"
+      },
+      {
+        "actor": "stc45-e2.1",
+        "id": "1796341067385-stc45-e2.1-f52599",
+        "summary": "redid The first token map (2294 rows) was applied, the member tags and the converted rule package were rewritten from it, and all of it was reverted before any commit: The map restored a token exactly as its source row states it when today's own-name needles (segments of 6 letters or more) did not hit. Reading 20 changed records showed a restored token carrying a short word of the record's own Product Identity name that the corpus did not ship before (a 4-letter name segment under the floor).",
+        "ts": "2026-12-03T23:37:47Z"
+      },
+      {
+        "actor": "stc45-e5.4",
+        "id": "1796371318561-stc45-e5.4-9fef65",
+        "summary": "per-key DOM typing abandoned for real key presses",
+        "ts": "2026-12-04T08:01:58Z"
+      },
+      {
+        "actor": "stc45-e2.2",
+        "id": "1796391190743-stc45-e2.2-81d6ad",
+        "summary": "redid corpus-literal-sweep exemption for a renamed record's tag naming another renamed record (18 findings at 8823c11a1e): the card's guard run (--only ...) left out corpus-sweep; the 23 map-edited tokens differ from their oracle rows by a neutral-name span the sweep only exempted when it was the record's own name",
+        "ts": "2026-12-04T13:33:10Z"
+      }
+    ],
+    "total": 12
+  },
+  "schema_version": 1,
+  "verification": {
+    "by_failing_stage": {
+      "class-census": 1,
+      "corpus-bundle": 1,
+      "corpus-sweep": 1,
+      "desktop": 1,
+      "frontend-test": 10,
+      "ingest-full": 2,
+      "pcgen-residue-gate": 1,
+      "root-full": 1,
+      "root-lib": 1,
+      "slow": 4,
+      "test-inventory": 1,
+      "token-coverage": 1
+    },
+    "fail_rate": 0.3023,
+    "failed_runs": 13,
+    "runs": 43
+  },
+  "window": {
+    "since": "2026-12-03T00:00:00+00:00",
+    "spec": "2026-12-03",
+    "until": null
+  }
+}

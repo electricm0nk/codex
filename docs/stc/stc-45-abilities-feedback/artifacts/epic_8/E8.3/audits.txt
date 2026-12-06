@@ -1,0 +1,8 @@
+# identifier audit (range HEAD~1..HEAD, this card's commit)
+OK_NO_BUNDLE_TAGS
+85:+    /// Every served row whose converted rule (own record, the description join, the placeholder's
+178:+/// The rule a placeholder key's source row names, **whether or not it states prose** — for a
+OK_NO_NOOP_HANDLERS
+OK_NO_MOCK_LEAKS
+OK_NO_WOULD_STRINGS
+OK_NO_TOKENS (re-run over HEAD~2..HEAD after commit dae9cefee9 reworded the two comment lines that used the word the token audit matches)

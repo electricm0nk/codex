@@ -776,7 +776,7 @@ pub(super) const UNCHAINED_SUPERSTITION_RAGE_POWER_SELECTION: &str = "superstiti
 /// Chosen feats pass through VERBATIM including duplicates, because
 /// repeatable `STACK:YES MULT:YES` feats are counted by occurrence -- a
 /// whole-list dedup here would silently halve a real bonus.
-pub(super) fn effective_character_feats(input: &CharacterInput) -> Vec<String> {
+pub(crate) fn effective_character_feats(input: &CharacterInput) -> Vec<String> {
     crate::rules_core::feat_effects::effective_feats(
         &input.chosen.selected_feats,
         &class_granted_feats(input),
@@ -2090,6 +2090,11 @@ pub fn compute_pilot_base_chassis(input: &CharacterInput) -> PilotBaseChassisCom
     // `partial_caster.effective_caster_level` ids; see
     // `CASTER_LEVEL_RULES`' doc comment.
     ground_caster_level_records(input, &mut explanations);
+
+    class_casting_tables::explain_tabled_caster_spell_rows(input, &ability_modifiers, &mut explanations);
+    class_casting_tables::diagnose_tabled_caster_known_counts(input, &mut diagnostics);
+    class_casting_tables::explain_psionic_manifesting_without_a_class_table(input, &ability_modifiers, &mut explanations);
+    class_casting_tables::diagnose_psionic_powers_known(input, &explanations, &mut diagnostics);
 
     explain_human_pilot_race_seam(input, &ability_modifiers, &mut explanations, &mut diagnostics);
 

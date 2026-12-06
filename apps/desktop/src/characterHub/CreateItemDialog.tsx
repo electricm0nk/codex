@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { BodySlotDto } from '../boundary/listHeldEquipment';
 import { actionButton, field, subDialog } from './BuyCustomDialog';
 import { WORN_SLOTS } from './gearScreenModel';
+import { MarkdownField } from '../editor/MarkdownField';
 
 /**
  * The Market's Create (SD-41 `decisions.md §25`): an item with no corpus base. Name, description and
@@ -65,9 +66,9 @@ export function CreateItemDialogView(props: {
       <label>
         Name <input aria-label="Item name" value={draft.name} onChange={(event) => set({ name: event.target.value })} style={field} />
       </label>
-      <label style={{ display: 'flex', flexDirection: 'column' }}>
-        Description <textarea aria-label="Item description" rows={3} value={draft.description} onChange={(event) => set({ description: event.target.value })} style={field} />
-      </label>
+      <div style={{ display: 'flex', flexDirection: 'column' }}>
+        Description <MarkdownField label="Item description" value={draft.description} onChange={(text) => set({ description: text })} />
+      </div>
       <label>
         Weight (lb) <input aria-label="Item weight" type="number" min={0} step="any" value={draft.weight} onChange={(event) => set({ weight: event.target.value })} style={{ ...field, width: '6rem' }} />
       </label>

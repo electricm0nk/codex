@@ -921,6 +921,12 @@ pub fn weapon_specialization_facts_from_choices(
 const IMPROVED_CRITICAL_FEAT_KEY: &str = "Improved Critical";
 const IMPROVED_CRITICAL_TARGET_CHOICE_SET: &str = "choice:improved_critical_target";
 
+/// Slashing Grace's catalog key and the weapon it chose: the damage-ability rule
+/// (`damage_total::DAMAGE_ABILITY_RULES`) reads the target to put Dexterity in place of
+/// Strength on that weapon's damage.
+const SLASHING_GRACE_FEAT_KEY: &str = "Slashing Grace";
+const SLASHING_GRACE_TARGET_CHOICE_SET: &str = "choice:slashing_grace_target";
+
 /// Every weapon explicitly named by an Improved Critical selection, deduplicated
 /// case-insensitively, in first-seen order.
 ///
@@ -1622,6 +1628,12 @@ pub const CHOOSER_FEAT_CONTRACTS: &[ChooserFeatContract] = &[
     ChooserFeatContract {
         feat_key: IMPROVED_CRITICAL_FEAT_KEY,
         choice_set_id: IMPROVED_CRITICAL_TARGET_CHOICE_SET,
+        selection_prefix: WEAPON_SELECTION_PREFIX,
+        target_kind: ChooserTargetKind::Weapon,
+    },
+    ChooserFeatContract {
+        feat_key: SLASHING_GRACE_FEAT_KEY,
+        choice_set_id: SLASHING_GRACE_TARGET_CHOICE_SET,
         selection_prefix: WEAPON_SELECTION_PREFIX,
         target_kind: ChooserTargetKind::Weapon,
     },

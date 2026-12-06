@@ -35,7 +35,7 @@ Doctrine reminders (per the update-manifest contract's §AV rows):
               The manifest's `release_notes_path` is a label nothing
               reads: 0.44 and 0.45 write LEGACY_NOTES_LABEL so installed
               0.43 apps, whose schema requires the old form, accept the
-              file. 0.46 stops writing it.
+              file. 0.47 stops writing it.
 
 Exit codes:
   0   manifest written and JSON-serialised
@@ -60,10 +60,10 @@ SCHEMA_VERSION = "1.1.0"
 SCHEMA_VERSION_WITH_DEB = "1.2.0"
 # Admits windows_nsis + eligibility.windows_install; used only when a Windows NSIS installer is staged.
 SCHEMA_VERSION_WITH_NSIS = "1.3.0"
-# Retire in 0.46 (DEF-5): installed apps check this id; the schemas accept any string since 0.44.
+# Retire in 0.47 (DEF-5): installed apps check this id; the schemas accept any string since 0.44.
 TRANCHE_ID = "STC-CODEX-SD-16"
 ALLOWED_CHANNELS = ("alpha", "beta", "stable")
-# Retire in 0.46 (DEF-5): then the writer omits the label. The package-name guard lists this string.
+# Retire in 0.47 (DEF-5): then the writer omits the label. The package-name guard lists this string.
 LEGACY_NOTES_LABEL = "docs/release/SD-16/release-notes.md"
 SOURCE_COMMIT_PATTERN = re.compile(r"^[0-9a-f]{40}$")
 TAG_PATTERN = re.compile(r"^(alpha|beta|stable)/.+$")

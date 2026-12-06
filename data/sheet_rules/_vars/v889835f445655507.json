@@ -1,0 +1,1 @@
+{"var":"v889835f445655507","label":"Feat Master Has Mythic Improved Familiar","declared_by":["mythic_adventures:feat:improved_familiar"],"contributions":[{"rule_id":"mythic_adventures:feat:improved_familiar","expr":{"Const":1},"bonus_type":{"name":"Boolean","mode":"Plain"},"when":"Always"}],"provenance":{}}

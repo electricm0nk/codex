@@ -8,7 +8,13 @@
     "name": "Zoic Fetish (Mammal)",
     "cost_gp": 7500.0,
     "weight_lbs": null,
-    "description": "+1 insight bonus to AC vs. animals, +4 insight bonus to wild empathy, dominate animal (mammal) 1/day"
+    "description": "+1 insight bonus to AC vs. animals, +4 insight bonus to wild empathy, dominate animal (mammal) 1/day",
+    "raw_tokens": [
+      {
+        "key": "SPELLS",
+        "value": "Mammal Zoic Fetish|TIMES=1|CASTERLEVEL=5|Dominate Animal,14"
+      }
+    ]
   },
   "source": {
     "kind": "lst_token",

@@ -133,12 +133,11 @@ fn first_class_template(package: &SheetRulePackage, class_slug: &str) -> Result<
     }
 }
 
-/// The package's held set for `build`, and the facts its gates read.
-pub fn held(package: &SheetRulePackage, build: &SfBuild) -> Result<SfHeld, SfChassisRefusal> {
+/// What `build` holds outright: its classes, and the race, first class's template, theme, armour and picks.
+pub fn seed(package: &SheetRulePackage, build: &SfBuild) -> Result<HeldSeed, SfChassisRefusal> {
     let chassis = &build.chassis;
     let classes: Vec<(String, i64)> =
         chassis.classes.iter().map(|(id, l)| (split_rule_id(id).2.to_string(), i64::from(*l))).collect();
-    let level: i64 = classes.iter().map(|(_, l)| l).sum();
     let mut rule_ids: Vec<RuleId> = vec![chassis.race.clone()];
     if let Some((first, _)) = classes.first() {
         rule_ids.push(first_class_template(package, first)?);
@@ -151,7 +150,15 @@ pub fn held(package: &SheetRulePackage, build: &SfBuild) -> Result<SfHeld, SfCha
             return Err(refuse(REFUSED_NOT_HELD, format!("{id}: no such record in the Starfinder package")));
         }
     }
-    let seed = HeldSeed { classes: classes.clone(), rule_ids, ..HeldSeed::default() };
+    Ok(HeldSeed { classes, rule_ids, ..HeldSeed::default() })
+}
+
+/// The package's held set for `build`, and the facts its gates read.
+pub fn held(package: &SheetRulePackage, build: &SfBuild) -> Result<SfHeld, SfChassisRefusal> {
+    let chassis = &build.chassis;
+    let seed = seed(package, build)?;
+    let classes = seed.classes.clone();
+    let level: i64 = classes.iter().map(|(_, l)| l).sum();
     let mut facts = CharacterFacts {
         level,
         class_levels: classes,

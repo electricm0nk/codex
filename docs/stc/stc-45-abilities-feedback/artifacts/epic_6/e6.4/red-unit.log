@@ -1,0 +1,61 @@
+run_tests.sh: running on guest test-01 at 60822216fba2684734a9b1614099fb8a0a49a4ae plus the uncommitted tree
+   Compiling codex-desktop v0.45.0 (/home/ubuntu/trees/stc45-systems/apps/desktop/src-tauri)
+error[E0609]: no field `class_slots` on type `sf_choices::SfChoicesPreviewDto`
+   --> src/sf_choices.rs:710:26
+    |
+710 | ...   let slot = shown.class_slots.iter().find(|s| s.kind == "option" && s.options.len() > 1 && !s.required).expect("an option slot");
+    |                        ^^^^^^^^^^^ unknown field
+    |
+    = note: available fields are: `chosen`, `feat_rules`, `feats`, `feat_options`, `feat_slots` ... and 4 others
+
+error[E0609]: no field `class_picks` on type `sf_choices::SfChoicesDto`
+   --> src/sf_choices.rs:711:34
+    |
+711 |         let picks = shown.chosen.class_picks.clone().expect("the saved picks");
+    |                                  ^^^^^^^^^^^ unknown field
+    |
+    = note: available fields are: `feats`, `feat_picks`, `spells`, `gear`
+
+error[E0560]: struct `sf_choices::SfChoicesDto` has no field named `class_picks`
+   --> src/sf_choices.rs:715:42
+    |
+715 |             let choices = SfChoicesDto { class_picks: Some(class_picks), ..choices_of(&saved(&root)) };
+    |                                          ^^^^^^^^^^^ `sf_choices::SfChoicesDto` does not have this field
+    |
+    = note: available fields are: `feats`, `feat_picks`, `spells`, `gear`
+
+error[E0609]: no field `class_picks` on type `sf_choices::SfChoicesDto`
+   --> src/sf_choices.rs:730:46
+    |
+730 |         assert_eq!(choices_of(&saved(&root)).class_picks, Some(picks.clone()), "a refused save saves nothing");
+    |                                              ^^^^^^^^^^^ unknown field
+    |
+    = note: available fields are: `feats`, `feat_picks`, `spells`, `gear`
+
+error[E0609]: no field `class_slots` on type `sf_choices::SfChoicesPreviewDto`
+   --> src/sf_choices.rs:754:39
+    |
+754 |             if let Some(slot) = shown.class_slots.iter().find(|s| s.kind == "ability" && s.count == 1).cloned() {
+    |                                       ^^^^^^^^^^^ unknown field
+    |
+    = note: available fields are: `chosen`, `feat_rules`, `feats`, `feat_options`, `feat_slots` ... and 4 others
+
+error[E0609]: no field `class_picks` on type `sf_choices::SfChoicesDto`
+   --> src/sf_choices.rs:755:56
+    |
+755 |                 found = Some((root, slot, shown.chosen.class_picks.clone().expect("picks")));
+    |                                                        ^^^^^^^^^^^ unknown field
+    |
+    = note: available fields are: `feats`, `feat_picks`, `spells`, `gear`
+
+error[E0560]: struct `sf_choices::SfChoicesDto` has no field named `class_picks`
+   --> src/sf_choices.rs:765:38
+    |
+765 |         let choices = SfChoicesDto { class_picks: Some(changed), ..choices_of(&saved(&root)) };
+    |                                      ^^^^^^^^^^^ `sf_choices::SfChoicesDto` does not have this field
+    |
+    = note: available fields are: `feats`, `feat_picks`, `spells`, `gear`
+
+Some errors have detailed explanations: E0560, E0609.
+For more information about an error, try `rustc --explain E0560`.
+error: could not compile `codex-desktop` (bin "codex-desktop" test) due to 7 previous errors

@@ -2,9 +2,6 @@
   "codex_generated_name": false,
   "completeness": "full",
   "data": {
-    "member_types": [
-      "Trait"
-    ],
     "description": "Choose a Craft, Perform, or Profession skill. You gain a +2 trait bonus on checks with that skill, and it is always a class skill for you.",
     "key": "Trait ~ Tattooed Focus",
     "name": "Tattooed Focus",
@@ -19,11 +16,11 @@
       },
       {
         "key": "TYPE",
-        "value": "[redacted PI]"
+        "value": "Trait.RaceTrait.codex_named_unit_term_pi_blacklist_pi_screening_rs_24nRaceTrait"
       },
       {
         "key": "PREABILITY",
-        "value": "[redacted PI]"
+        "value": "1,CATEGORY=Background,codex_named_unit_term_pi_blacklist_pi_screening_rs_24n"
       },
       {
         "key": "PREMULT",

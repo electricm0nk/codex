@@ -246,6 +246,28 @@ pub struct CorpusEquipmentRecord {
     /// `COST` formula: such a modifier costs its flat [`Self::cost_gp`], or nothing.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub modifier_price: Option<ModifierPrice>,
+    /// Each spell the item lets its user cast (`SPELLS`, and a spell-effect modifier's `SPELLNAME`),
+    /// in the order the record states them. Empty for an item that gives none. Omitted when empty.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub item_spells: Vec<ItemSpell>,
+}
+
+/// One spell an item lets its user cast, as the item's record states it.
+#[derive(Debug, Clone, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+pub struct ItemSpell {
+    /// The spell's name.
+    pub spell: String,
+    /// How often, as PCGen reads the record: `3/day`, `at will`, `1/round`, `2 charges a use`,
+    /// `50 charges`, `1 use`.
+    pub uses: String,
+    /// The number in [`Self::uses`]; 0 at will, or when the record states a formula.
+    pub times: u16,
+    /// The caster level the record states, a number or a formula.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub caster_level: Option<String>,
+    /// The record states a prerequisite for this spell (a `PRE` part of its token).
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub prerequisite: bool,
 }
 
 /// An equipment modifier's price on a host item, settled from its `COST`, `PLUS`, `ITYPE` and

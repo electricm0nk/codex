@@ -14,7 +14,7 @@
       },
       {
         "key": "KEY",
-        "value": "[redacted PI]"
+        "value": "Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_968)"
       },
       {
         "key": "CATEGORY",
@@ -46,27 +46,27 @@
       },
       {
         "key": "PREMULT",
-        "value": "[redacted PI]"
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_968)],[!PREFACT:1,ABILITIES,Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_968)_ClassSkills=True,Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_968)_DivineGrace=True,Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_968)_DivineBond=True,Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_968)_AuraOfResolve=True,Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_968)_AuraOfJustice=True]"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Internal|AUTOMATIC|Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_968) ~ Scion's Faith|PRECLASS:1,Paladin=1"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_968) ~ Egalitarian|PRECLASS:1,Paladin=2"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_968) ~ Bonded Eagle|PRECLASS:1,Paladin=5"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_968) ~ Consensus|PRECLASS:1,Paladin=8"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_968) ~ Talmandor's Gift|PRECLASS:1,Paladin=11"
       },
       {
         "key": "FACT",

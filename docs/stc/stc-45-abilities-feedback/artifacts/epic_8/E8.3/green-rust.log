@@ -1,0 +1,36 @@
+   Compiling codex-desktop v0.45.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-spells/apps/desktop/src-tauri)
+    Finished `test` profile [optimized] target(s) in 59.49s
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/codex_desktop-101a584240131c41)
+
+running 28 tests
+test spell_catalog::tests::every_row_whose_rule_states_components_serves_them ... ok
+test spell_catalog::tests::adhesive_blood_serves_its_caster_level_linear_duration ... ok
+test spell_catalog::tests::crb_school_counts_match_the_real_corpus ... ok
+test spell_catalog::tests::absorbing_inhalation_reads_as_prose_rather_than_as_a_pcgen_token ... ok
+test spell_catalog::tests::gentle_breeze_serves_its_close_range_formula ... ok
+test spell_catalog::tests::a_crb_prose_table_survives_the_render_intact ... ok
+test spell_catalog::tests::a_touch_range_spell_serves_no_range_formula ... ok
+test spell_catalog::tests::no_key_is_served_twice_so_a_selection_resolves_unambiguously ... ok
+test spell_catalog::tests::apg_records_missing_a_field_are_served_with_that_field_null ... ok
+test spell_catalog::tests::filter_spell_catalog_narrows_to_arg ... ok
+test spell_catalog::tests::filter_spell_catalog_matches_school_exactly_across_books ... ok
+test spell_catalog::tests::a_real_arg_spell_reaches_the_catalog_with_its_corpus_text ... ok
+test spell_catalog::tests::filter_spell_catalog_combines_name_and_school_filters ... ok
+test spell_catalog::tests::a_flat_duration_spell_serves_no_caster_level_duration ... ok
+test spell_catalog::tests::converted_spell_prose_population ... ok
+test spell_catalog::tests::fireball_prints_its_damage_as_prose ... ok
+test spell_catalog::tests::every_entry_has_a_non_empty_key_and_a_known_book ... ok
+test spell_catalog::tests::no_served_spell_description_carries_raw_pcgen_syntax ... ok
+test spell_catalog::tests::arg_school_counts_match_the_real_ingested_table ... ok
+test spell_catalog::tests::filter_spell_catalog_narrows_to_one_book ... ok
+test spell_catalog::tests::filter_spell_catalog_matches_name_contains_case_insensitively ... ok
+test spell_catalog::tests::the_archetype_summon_records_are_served_under_their_corpus_key ... ok
+test spell_catalog::tests::mapping_helpers_agree_with_the_registry ... ok
+test spell_catalog::tests::the_catalog_serves_each_spells_domains_with_their_levels ... ok
+test spell_catalog::tests::the_catalog_serves_each_spells_component_codes ... ok
+test spell_catalog::tests::filter_spell_catalog_with_no_filter_fields_returns_the_full_catalog ... ok
+test spell_catalog::tests::crb_acg_and_arg_records_are_always_fully_populated ... ok
+test spell_catalog::tests::the_catalog_serves_every_ingested_book_not_only_crb ... ok
+
+test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 1510 filtered out; finished in 11.64s
+

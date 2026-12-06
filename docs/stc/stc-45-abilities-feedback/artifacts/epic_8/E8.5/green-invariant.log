@@ -1,0 +1,20 @@
+run_tests.sh: running on guest test-01 at c580026cbd6485ba1014d1d9a34debcef19e18b6 plus the uncommitted tree
+   Compiling proc-macro2 v1.0.106
+   Compiling quote v1.0.46
+   Compiling syn v2.0.119
+   Compiling serde_derive v1.0.228
+   Compiling serde v1.0.228
+   Compiling codex v0.1.0 (/home/ubuntu/trees/stc45-spells)
+   Compiling codex-ingest v0.1.0 (/home/ubuntu/trees/stc45-spells/crates/codex-ingest)
+    Finished `test` profile [optimized] target(s) in 1m 21s
+     Running tests/spell_equipment_resolvers_and_corpus_pilot.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/spell_equipment_resolvers_and_corpus_pilot-de1090cc9969c04a)
+
+running 5 tests
+test omitting_spell_lines_leaves_spells_selected_empty_for_backward_compatibility ... ok
+test spells_selected_round_trips_through_fixture_text ... ok
+test spell_id_resolve_returns_some_for_every_fixture_and_none_for_unknown ... ok
+test equipment_id_resolve_returns_some_for_every_fixture_and_none_for_unknown ... ok
+test end_to_end_seam_call_over_all_13_fixtures_is_non_empty_and_preserves_base_chassis ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.94s
+

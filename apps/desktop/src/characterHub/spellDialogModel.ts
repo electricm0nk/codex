@@ -64,13 +64,13 @@ function titleCase(token: string): string {
     .join(' ');
 }
 
-interface Quota {
+export interface Quota {
   classToken: string;
   spellLevel: number;
   count: number;
 }
 
-function knownQuotas(known: readonly ExplanationDto[]): Quota[] {
+export function knownQuotas(known: readonly ExplanationDto[]): Quota[] {
   return known.flatMap((row) => {
     const match = KNOWN_ID.exec(row.id);
     return match ? [{ classToken: match[1]!, spellLevel: Number(match[2]), count: row.value }] : [];
@@ -163,6 +163,7 @@ export function creationSpellDialog(input: SpellDialogInput): SpellDialog {
         description: byKey.get(listed.key)?.description ?? 'No description available.',
         qualified: true,
         group,
+        facets: spellFacets(quota.spellLevel, byKey.get(listed.key)?.school ?? null, domainsFor(quota.classToken, byKey.get(listed.key))),
       });
     }
   }
@@ -261,4 +262,55 @@ export function spellQuotaOverruns(dialog: SpellDialog, selected: readonly strin
     return chosen > shared.limit ? [`${shared.label}: ${chosen} chosen, ${shared.limit} allowed`] : [];
   });
   return [...groups, ...pools];
+}
+
+/** The add-spell windows' filters, in the order they are shown. */
+const SPELL_FILTERS = ['Level', 'School', 'Domain'] as const;
+
+/** A row's filter values by filter label; a spell names several domains, so a value may be a list. */
+export type SpellFacets = Readonly<Record<string, string | readonly string[]>>;
+
+/**
+ * The classes that choose domains (PF1 CRB, APG). Only their rows carry a Domain filter value; the
+ * values themselves are the domains each spell record names (decisions.md D-20).
+ */
+const DOMAIN_CLASSES = new Set(['cleric', 'druid', 'inquisitor']);
+
+/** The domains a record names, for a row of a class with domains; `null` for any other class. */
+export function domainsFor(classToken: string, entry: Pick<SpellCatalogEntryDto, 'domains'> | undefined): string[] | null {
+  return DOMAIN_CLASSES.has(classToken) ? (entry?.domains ?? []).map((named) => named.domain) : null;
+}
+
+/** A spell row's filter values: its level for the class, its record's school and (for a class with domains) the domains the record names. */
+export function spellFacets(level: number | null, school: string | null, domains: readonly string[] | null = null): SpellFacets {
+  return {
+    ...(level === null ? {} : { Level: String(level) }),
+    ...(school === null ? {} : { School: school }),
+    ...(domains === null || domains.length === 0 ? {} : { Domain: domains }),
+  };
+}
+
+function facetValues(value: string | readonly string[] | undefined): readonly string[] {
+  return value === undefined ? [] : typeof value === 'string' ? [value] : value;
+}
+
+/**
+ * Each filter with the values the rows carry, sorted (levels numerically). The values come from the
+ * spell records, never from a list here; a filter no row has a value for is left out.
+ */
+export function spellFilterColumns(rows: readonly { facets?: SpellFacets }[]): { label: string; values: string[] }[] {
+  return SPELL_FILTERS.map((label) => ({
+    label,
+    values: [...new Set(rows.flatMap((row) => facetValues(row.facets?.[label])))].sort((a, b) =>
+      a.localeCompare(b, undefined, { numeric: true })
+    ),
+  })).filter((column) => column.values.length > 0);
+}
+
+/** The rows every chosen filter value matches; `null` or absent is All. */
+export function filterSpellRows<T extends { facets?: SpellFacets }>(
+  rows: readonly T[],
+  chosen: Readonly<Record<string, string | null | undefined>>
+): T[] {
+  return rows.filter((row) => Object.entries(chosen).every(([label, value]) => value == null || facetValues(row.facets?.[label]).includes(value)));
 }

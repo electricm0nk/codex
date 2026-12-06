@@ -1,0 +1,291 @@
+agent(model opus) E0.5 shard 1/6 roleplaying_game
+agent(model opus) E0.5 shard 2/6 player_companion A-L
+agent(model opus) E0.5 shard 3/6 player_companion M-Z
+agent(model opus) E0.5 shard 4/6 adventure_path
+agent(model opus) E0.5 shard 5/6 campaign_setting + cards
+agent(model opus) E0.5 shard 6/6 other publishers
+agent(model opus) E0.6 shard 1/4 core arcane: bard, sorcerer, wizard
+agent(model opus) E0.6 shard 2/4 core divine: cleric, druid, paladin, ranger
+dispatch C1 (sonnet, lane main)
+agent(model sonnet) C1 Version 0.45.0, the release pointer, interim notes
+dispatch E1.1 (opus, lane tests)
+agent(model opus) E1.1 PCGen exports every printed value; a PDF per character
+dispatch E5.1 (opus, lane editor)
+agent(model opus) E5.1 The editor and its round trip
+C1: complete
+agent(model opus) E0.6 shard 3/4 APG and ACG tables
+agent(model opus) E0.6 shard 4/4 casters with no table
+agent(model opus) E8.1 shard 1/4 class kinds A
+agent(model opus) E8.1 shard 2/4 class kinds B
+agent(model opus) E8.1 shard 3/4 what the four surfaces show
+agent(model opus) E8.1 shard 4/4 spell fields and item spells
+E1.1: complete
+E5.1: complete
+dispatch E6.1 (opus, lane systems)
+agent(model opus) E6.1 The Starfinder choice census
+dispatch E0.1 (sonnet, lane main)
+agent(model sonnet) E0.1 The wait helper
+E0.5 shards returned: 6 of 6
+dispatch E3.1 (opus, lane gear)
+agent(model opus) E3.1 Drop keeps contents; Discard asks
+E6.1: complete
+E0.1: complete
+E3.1: complete
+E0.6 shards returned: 4 of 4
+E8.1 shards returned: 4 of 4
+dispatch E0.5 (opus, lane import)
+agent(model opus) E0.5 The book census
+E0.5: complete
+dispatch E0.6 (opus, lane engine)
+agent(model opus) E0.6 The class spell list census
+E0.6: complete
+dispatch E8.1 (opus, lane spells)
+agent(model opus) E8.1 What the spell surfaces show today
+dispatch E5.2 (opus, lane editor)
+agent(model opus) E5.2 Wikilinks, image drop, autosave, the limit
+E8.1: complete
+dispatch E1.2 (fable, lane tests)
+agent(model fable) E1.2 The comparison compares every value and only goes down
+E5.2: complete
+dispatch E0.2 (sonnet, lane main)
+agent(model sonnet) E0.2 The busy mark in timing
+E1.2: complete
+E0.2: complete
+agent(model opus) E0.8 shard 1/3 PCGen's own test characters
+agent(model opus) E0.8 shard 2/3 the local samples: kinds and counts only
+agent(model opus) E0.8 shard 3/3 where the importer sends each kind
+dispatch E3.2 (opus, lane gear)
+agent(model opus) E3.2 An emptied container joins its stack
+agent(model opus) E0.7 shard 1/2 the rejection reasons
+agent(model opus) E0.7 shard 2/2 the class list
+E3.2: complete
+E0.8 shards returned: 3 of 3
+dispatch E8.2 (opus, lane spells)
+agent(model opus) E8.2 The add-spell window filters
+dispatch E5.3 (opus, lane editor)
+agent(model opus) E5.3 The campaign tabs use it
+E0.7 shards returned: 2 of 2
+E8.2: complete
+dispatch E0.8 (opus, lane import)
+agent(model opus) E0.8 The `.pcg` line census
+dispatch E1.3 (opus, lane tests)
+agent(model opus) E1.3 The builds: one per class, real play, slots filled
+E5.3: complete
+dispatch E0.3 (opus, lane main)
+agent(model opus) E0.3 The run script reads the board; closure list first; receipt scope
+E0.8: complete
+E1.3: complete
+E0.3: complete
+dispatch E0.7 (opus, lane engine)
+agent(model opus) E0.7 The multiclass member census
+E0.7: complete
+dispatch E3.3 (opus, lane gear)
+agent(model opus) E3.3 Iterative attacks
+E3.3: complete
+agent(model opus) E0.9 shard 1/3 names: armour, shields, weapons
+agent(model opus) E0.9 shard 2/3 names: magic items, potions, wondrous
+agent(model opus) E0.9 shard 3/3 the matcher
+dispatch E1.4 (opus, lane tests)
+agent(model opus) E1.4 Make the characters in PCGen
+dispatch E8.3 (opus, lane spells)
+agent(model opus) E8.3 The Spells tab: a section per level, component codes
+E1.4: complete
+E8.3: complete
+E0.9 shards returned: 3 of 3
+dispatch E0.4 (sonnet, lane main)
+agent(model sonnet) E0.4 The six stale baseline values
+dispatch E5.4 (opus, lane editor)
+agent(model opus) E5.4 The text boxes use it
+E0.4: complete
+E5.4: complete
+dispatch E0.9 (opus, lane import)
+agent(model opus) E0.9 The equipment name census
+dispatch E0.10 (opus, lane engine)
+agent(model opus) E0.10 Re-run the class-feature census; the table of counted things
+E0.9: complete
+dispatch E3.4 (opus, lane gear)
+agent(model opus) E3.4 The damage ability can change
+E0.10: complete
+E3.4: complete
+dispatch E1.5 (opus, lane tests)
+agent(model opus) E1.5 Drizzt Do'Urden in PCGen
+E1.5: complete
+dispatch E5.5 (opus, lane editor)
+agent(model opus) E5.5 CodeMirror leaves
+E5.5: complete
+dispatch E0.P (opus, lane main)
+agent(model opus) E0.P The run plan
+E0.P: complete
+dispatch E3.5 (opus, lane gear)
+agent(model opus) E3.5 The critical range
+dispatch E2.1 (fable, lane engine)
+agent(model fable) E2.1 A redacted identifier keeps a neutral name
+E3.5: complete
+E2.1: complete
+dispatch E1.6 (opus, lane tests)
+agent(model opus) E1.6 The local samples check
+E1.6: complete
+dispatch E5.6 (opus, lane editor)
+agent(model opus) E5.6 The printed sheet renders Markdown
+E5.6: complete
+dispatch E0.MC (fable, lane main)
+agent(model fable) E0.MC Merge check for Epic 0
+E0.MC: complete
+dispatch E2.2 (opus, lane engine)
+agent(model opus) E2.2 The converter and the readers accept the neutral name
+dispatch E3.6 (opus, lane gear)
+agent(model opus) E3.6 Range bands and firearm lines
+E2.2: complete
+dispatch E1.7 (fable, lane tests)
+agent(model fable) E1.7 The baseline difference table
+E3.6: complete
+E1.7: complete
+dispatch E5.MC (fable, lane editor)
+agent(model fable) E5.MC Merge check for Epic 5
+E5.MC: complete
+dispatch E2.3 (opus, lane engine)
+agent(model opus) E2.3 The seven converter sites
+dispatch E3.7 (opus, lane gear)
+agent(model opus) E3.7 The Weapons tab shows them
+E2.3: complete
+E3.7: complete
+dispatch E1.MC (fable, lane tests)
+agent(model fable) E1.MC Merge check for Epic 1; closes Run A
+E1.MC: complete
+dispatch E2.4 (opus, lane engine)
+agent(model opus) E2.4 The six engine-gate sites
+dispatch E3.8 (opus, lane gear)
+agent(model opus) E3.8 The printed sheet shows them
+E2.4: complete
+E3.8: complete
+dispatch E3.MC (fable, lane gear)
+agent(model fable) E3.MC Merge check for Epic 3
+E3.MC: complete
+dispatch E2.5 (opus, lane engine)
+agent(model opus) E2.5 Custom tab adds for feats and ability pools
+E2.5: complete
+dispatch E2.6 (opus, lane engine)
+agent(model opus) E2.6 Spells and skill points are policed in the backend
+E2.6: complete
+dispatch E2.7 (opus, lane engine)
+agent(model opus) E2.7 The note prints on the math sheet
+dispatch E8.4 (opus, lane spells)
+agent(model opus) E8.4 Spellbook casters: two buttons, per-day numbers, a spell not yet 
+E2.7: complete
+E8.4: complete
+dispatch E8.5 (opus, lane spells)
+agent(model opus) E8.5 Item spells
+dispatch E2.8 (fable, lane engine)
+agent(model fable) E2.8 Remove the two count switches; old files load
+E8.5: complete
+E2.8: complete
+dispatch E8.6 (opus, lane spells)
+agent(model opus) E8.6 The printed spell page
+dispatch E2.9 (opus, lane engine)
+agent(model opus) E2.9 A repeatable pick counts once per copy
+E8.6: complete
+E2.9: complete
+dispatch E8.MC (fable, lane spells)
+agent(model fable) E8.MC Merge check for Epic 8
+E8.MC: complete
+dispatch E2.10 (opus, lane engine)
+agent(model opus) E2.10 A repeatable pick shows its count
+E2.10: complete
+dispatch E2.MC (fable, lane engine)
+agent(model fable) E2.MC Merge check for Epic 2
+E2.MC: complete
+dispatch E6.2 (fable, lane systems)
+agent(model fable) E6.2 The ability code takes a game system
+dispatch E4.1 (opus, lane import)
+agent(model opus) E4.1 Class spell lists from every book
+E6.2: complete
+E4.1: complete
+dispatch E6.3 (opus, lane systems)
+agent(model opus) E6.3 The Starfinder Abilities tab
+E6.3: complete
+dispatch E4.2 (opus, lane import)
+agent(model opus) E4.2 Every class mix
+E4.2: complete
+dispatch E6.4 (opus, lane systems)
+agent(model opus) E6.4 Starfinder picks can be made and changed, with gates and counts
+E6.4: complete
+dispatch E4.3 (opus, lane import)
+agent(model opus) E4.3 The worn-items refusal
+E4.3: complete
+dispatch E6.5 (opus, lane systems)
+agent(model opus) E6.5 Starfinder skill ranks
+E6.5: complete
+dispatch E4.4 (fable, lane import)
+agent(model fable) E4.4 The import leaves out what the engine refuses, and lists it
+E4.4: complete
+dispatch E6.6 (opus, lane systems)
+agent(model opus) E6.6 The Cyberpunk RED choice census
+E6.6: complete
+dispatch E4.5 (opus, lane import)
+agent(model opus) E4.5 The report prompt
+E4.5: complete
+dispatch E6.7 (opus, lane systems)
+agent(model opus) E6.7 Role sub-choices are loaded, printed and asked for
+E6.7: complete
+dispatch E4.6 (opus, lane import)
+agent(model opus) E4.6 Languages, biography and notes in their own fields
+E4.6: complete
+dispatch E6.8 (opus, lane systems)
+agent(model opus) E6.8 Cyberware can be removed
+E6.8: complete
+dispatch E4.7 (opus, lane import)
+agent(model opus) E4.7 Wrong record names
+E4.7: complete
+dispatch E6.9 (opus, lane systems)
+agent(model opus) E6.9 The deck and housing are saved
+E6.9: complete
+dispatch E4.8 (opus, lane import)
+agent(model opus) E4.8 Item matching
+E4.8: complete
+dispatch E6.MC (fable, lane systems)
+agent(model fable) E6.MC Merge check for Epic 6
+E6.MC: complete
+dispatch E4.9 (opus, lane import)
+agent(model opus) E4.9 A player's own item keeps its numbers
+E4.9: complete
+dispatch E4.10 (fable, lane import)
+agent(model fable) E4.10 The path for a new Pathfinder book
+E4.10: complete
+dispatch E4.11 (opus, lane import)
+agent(model opus) E4.11 Adventurer's Armory 2 and Melee Tactics Toolbox
+E4.11: complete
+dispatch E4.12 (opus, lane import)
+agent(model opus) E4.12 Drizzt is a starter character
+E4.12: complete
+dispatch E4.13 (opus, lane import)
+agent(model opus) E4.13 Clear the difference table
+E4.13: complete
+dispatch E4.MC (fable, lane import)
+agent(model fable) E4.MC Merge check for Epic 4
+E4.MC: complete
+dispatch E7.1 (fable, lane main)
+agent(model fable) E7.1 Final acceptance, retrospective, sweep
+E7.1: complete
+dispatch E7.2 (opus, lane main)
+agent(model opus) E7.2 Release notes and the pointer
+E7.2: complete
+dispatch E7.3 (opus, lane main)
+agent(model opus) E7.3 Architecture docs
+E7.3: complete
+dispatch E7.4 (opus, lane main)
+agent(model opus) E7.4 Graphify, last
+E7.4: complete
+dispatch E7.5 (opus, lane main)
+agent(model opus) E7.5 The PR, the merge, the publish
+E7.5: complete
+{
+ "complete": 84,
+ "notDispatched": []
+}
+FAIL: E0.99 (added after generation) was not dispatched
+--- live path, E0.98 returns partial (only the two probe rows in the run) ---
+{
+ "stopped": [],
+ "notDispatched": []
+}
+FAIL: a dependant of a partial card was dispatched or not reported

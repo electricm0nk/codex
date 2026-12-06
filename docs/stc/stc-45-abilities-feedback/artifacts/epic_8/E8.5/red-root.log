@@ -1,0 +1,38 @@
+run_tests.sh: running on guest test-01 at 60822216fba2684734a9b1614099fb8a0a49a4ae plus the uncommitted tree
+   Compiling proc-macro2 v1.0.106
+   Compiling quote v1.0.46
+   Compiling serde_core v1.0.228
+   Compiling serde_json v1.0.150
+   Compiling serde v1.0.228
+   Compiling schemars v0.8.22
+   Compiling memchr v2.8.3
+   Compiling dyn-clone v1.0.20
+   Compiling syn v2.0.119
+   Compiling serde_derive_internals v0.29.1
+   Compiling serde_derive v1.0.228
+   Compiling schemars_derive v0.8.22
+   Compiling codex v0.1.0 (/home/ubuntu/trees/stc45-spells)
+    Finished `test` profile [optimized] target(s) in 1m 25s
+     Running unittests src/lib.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/codex-b63d3f1d10a568ed)
+
+running 2 tests
+test rules_core::pilot_compute_corpus::item_spell_row_tests::item_spell_row_equipped_helm_gives_teleport_three_a_day ... FAILED
+test rules_core::pilot_compute_corpus::item_spell_row_tests::item_spell_row_absent_once_the_helm_is_put_away ... ok
+
+failures:
+
+---- rules_core::pilot_compute_corpus::item_spell_row_tests::item_spell_row_equipped_helm_gives_teleport_three_a_day stdout ----
+
+thread 'rules_core::pilot_compute_corpus::item_spell_row_tests::item_spell_row_equipped_helm_gives_teleport_three_a_day' (194785) panicked at src/rules_core/pilot_compute_corpus.rs:1545:9:
+assertion `left == right` failed: []
+  left: 0
+ right: 1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    rules_core::pilot_compute_corpus::item_spell_row_tests::item_spell_row_equipped_helm_gives_teleport_three_a_day
+
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 3331 filtered out; finished in 4.03s
+
+error: test failed, to rerun pass `--lib`

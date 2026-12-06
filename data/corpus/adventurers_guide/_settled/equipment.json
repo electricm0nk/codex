@@ -2748,6 +2748,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "(max(TL,1))",
+            "spell": "Command",
+            "times": 3,
+            "uses": "3/day"
+          }
+        ],
         "name": "Maiden's Helm",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -2943,6 +2951,56 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "20",
+            "spell": "Alter Self",
+            "times": 3,
+            "uses": "3/day"
+          },
+          {
+            "caster_level": "20",
+            "spell": "Darkness",
+            "times": 3,
+            "uses": "3/day"
+          },
+          {
+            "caster_level": "20",
+            "spell": "Spider Climb",
+            "times": 3,
+            "uses": "3/day"
+          },
+          {
+            "caster_level": "20",
+            "spell": "True Strike",
+            "times": 3,
+            "uses": "3/day"
+          },
+          {
+            "caster_level": "20",
+            "spell": "Clairaudience/Clairvoyance",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "20",
+            "spell": "Deeper Darkness",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "20",
+            "spell": "Dimension Door",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "20",
+            "spell": "Invisibility (Greater)",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Mantis Blade",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -4113,6 +4171,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "5",
+            "spell": "Light",
+            "times": 0,
+            "uses": "at will"
+          }
+        ],
         "name": "Wayfinder",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -4152,6 +4218,20 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "5",
+            "spell": "Darkvision",
+            "times": 0,
+            "uses": "at will"
+          },
+          {
+            "caster_level": "5",
+            "spell": "Darkness",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Wayfinder (Ebon)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -4191,6 +4271,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "5",
+            "spell": "Light",
+            "times": 0,
+            "uses": "at will"
+          }
+        ],
         "name": "Wayfinder of Hidden Strength",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -4230,6 +4318,26 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "3",
+            "spell": "Light",
+            "times": 0,
+            "uses": "at will"
+          },
+          {
+            "caster_level": "3",
+            "spell": "Detect Evil",
+            "times": 0,
+            "uses": "at will"
+          },
+          {
+            "caster_level": "3",
+            "spell": "Protection from Evil",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Wayfinder (Shining)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -4269,6 +4377,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "5",
+            "spell": "Light",
+            "times": 0,
+            "uses": "at will"
+          }
+        ],
         "name": "Wayfinder (Vanishing)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -4347,6 +4463,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "5",
+            "spell": "Dominate Animal",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Zoic Fetish (Amphibian)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -4386,6 +4510,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "5",
+            "spell": "Dominate Animal",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Zoic Fetish (Bird)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -4425,6 +4557,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "5",
+            "spell": "Dominate Animal",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Zoic Fetish (Fish)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -4464,6 +4604,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "5",
+            "spell": "Dominate Animal",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Zoic Fetish (Mammal)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -4503,6 +4651,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "5",
+            "spell": "Dominate Animal",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Zoic Fetish (Reptile)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,

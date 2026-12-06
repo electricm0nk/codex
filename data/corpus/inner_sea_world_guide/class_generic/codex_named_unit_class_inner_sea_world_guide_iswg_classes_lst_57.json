@@ -28,19 +28,19 @@
       },
       {
         "key": "DEFINE",
-        "value": "[redacted PI]"
+        "value": "codex_named_unit_class_inner_sea_world_guide_iswg_classes_lst_57LVL|0"
       },
       {
         "key": "DEFINE",
-        "value": "[redacted PI]"
+        "value": "Caster_Level_Codex-Named Unit (class_inner_sea_world_guide_iswg_classes_lst_57)|0"
       },
       {
         "key": "DEFINE",
-        "value": "[redacted PI]"
+        "value": "CasterLevelBLcodex_named_unit_class_inner_sea_world_guide_iswg_classes_lst_57|0"
       },
       {
         "key": "DEFINE",
-        "value": "[redacted PI]"
+        "value": "Caster_Level_BL_Stripped_Codex-Named Unit (class_inner_sea_world_guide_iswg_classes_lst_57)|0"
       },
       {
         "key": "BONUS",
@@ -60,7 +60,7 @@
       },
       {
         "key": "BONUS",
-        "value": "[redacted PI]"
+        "value": "VAR|RedMantisLVL|CL"
       },
       {
         "key": "BONUS",
@@ -76,19 +76,19 @@
       },
       {
         "key": "BONUS",
-        "value": "[redacted PI]"
+        "value": "VAR|Caster_Level_BL_Stripped_Codex-Named Unit (class_inner_sea_world_guide_iswg_classes_lst_57)|Caster_Level_Codex-Named Unit (class_inner_sea_world_guide_iswg_classes_lst_57)-CasterLevelBLcodex_named_unit_class_inner_sea_world_guide_iswg_classes_lst_57"
       },
       {
         "key": "BONUS",
-        "value": "[redacted PI]"
+        "value": "VAR|Caster_Level_Codex-Named Unit (class_inner_sea_world_guide_iswg_classes_lst_57)|codex_named_unit_class_inner_sea_world_guide_iswg_classes_lst_57LVL+Caster_Level_Bonus+CasterLevelBLcodex_named_unit_class_inner_sea_world_guide_iswg_classes_lst_57"
       },
       {
         "key": "BONUS",
-        "value": "[redacted PI]"
+        "value": "VAR|Caster_Level_Highest__Arcane|Caster_Level_Codex-Named Unit (class_inner_sea_world_guide_iswg_classes_lst_57)|TYPE=Base"
       },
       {
         "key": "BONUS",
-        "value": "[redacted PI]"
+        "value": "VAR|Caster_Level_Total__Arcane|Caster_Level_Codex-Named Unit (class_inner_sea_world_guide_iswg_classes_lst_57)"
       },
       {
         "key": "FACT",

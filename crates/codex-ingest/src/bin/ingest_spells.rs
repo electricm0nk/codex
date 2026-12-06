@@ -501,6 +501,24 @@ fn levels_in_field(value: &str) -> Vec<u8> {
 /// neither token yields a parseable level (a genuine corpus gap, never
 /// fabricated here -- it lands `text-complete`, not `ingested-magnitude`,
 /// via `classify()`'s existing `Some(false)` branch).
+/// Every domain a `DOMAINS:` value names, with the spell's level in it, in token order, each
+/// domain once (`Community,Luck=9` -> `[(Community, 9), (Luck, 9)]`). A bracketed `[PRE...]`
+/// clause is dropped before the split, as [`levels_in_field`] drops it.
+fn domain_levels(value: &str) -> Vec<(String, u8)> {
+    let mut out: Vec<(String, u8)> = Vec::new();
+    for group in value.split('|') {
+        let group = group.split('[').next().unwrap_or(group);
+        let Some((names, level)) = group.rsplit_once('=') else { continue };
+        let Ok(level) = level.trim().parse::<u8>() else { continue };
+        for name in names.split(',').map(str::trim).filter(|name| !name.is_empty()) {
+            if !out.iter().any(|(seen, _)| seen == name) {
+                out.push((name.to_string(), level));
+            }
+        }
+    }
+    out
+}
+
 fn min_level(classes: Option<&str>, domains: Option<&str>) -> Option<u8> {
     let mut all: Vec<u8> = Vec::new();
     if let Some(c) = classes {
@@ -562,6 +580,8 @@ struct SpellEntry {
     school: Option<String>,
     level: Option<u8>,
     description: Option<String>,
+    /// [`domain_levels`] of the row's `DOMAINS:`; empty when it has none.
+    domains: Vec<(String, u8)>,
 }
 
 /// Screens one record with BOTH SD-30 invocation contracts -- the blacklist
@@ -617,6 +637,7 @@ fn pi_screen(
         school: None, // filled by caller, which also owns school-string normalization
         level: None,  // filled by caller
         description: stored_description,
+        domains: Vec::new(), // filled by caller
     }
 }
 
@@ -662,6 +683,15 @@ struct SpellListRow<'a> {
     school: Option<&'a str>,
     level: Option<u8>,
     description: Option<&'a str>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    domains: Vec<SpellDomainRow<'a>>,
+}
+
+/// One `domains` element: the serde shape of `crb::spell_list::SpellDomainLevel`.
+#[derive(serde::Serialize)]
+struct SpellDomainRow<'a> {
+    domain: &'a str,
+    level: u8,
 }
 
 fn package_rows(entries: &[SpellEntry]) -> Vec<SpellListRow<'_>> {
@@ -673,6 +703,7 @@ fn package_rows(entries: &[SpellEntry]) -> Vec<SpellListRow<'_>> {
             school: e.school.as_deref(),
             level: e.level,
             description: e.description.as_deref(),
+            domains: e.domains.iter().map(|(domain, level)| SpellDomainRow { domain, level: *level }).collect(),
         })
         .collect()
 }
@@ -700,6 +731,16 @@ fn ingest_one_book(
     let mut copy_variants_resolved: Vec<String> = Vec::new();
     let mut copy_variants_unresolved: Vec<String> = Vec::new();
     let mut copy_variants_not_ingested: usize = 0;
+    // A `<name>.MOD` row's `DOMAINS:` adds to the record it names (UM's `Frostbite.MOD` is the
+    // record's only domain), so those are gathered first, in file order.
+    let mut mod_domains: HashMap<String, Vec<(String, u8)>> = HashMap::new();
+    for record in &parsed.records {
+        let Some(target) = record.name.strip_suffix(".MOD") else { continue };
+        let raw_line = raw_lines.get(record.line_number - 1).copied().unwrap_or("");
+        if let Some(value) = domains_field(raw_line) {
+            mod_domains.entry(target.to_string()).or_default().extend(domain_levels(&value));
+        }
+    }
 
     for record in &parsed.records {
         let LstSpellRecord { name: raw_name, .. } = record;
@@ -768,6 +809,12 @@ fn ingest_one_book(
         }
         entry.description = entry.description.map(|text| soft_hyphens_as_hyphens(&text));
         entry.level = level;
+        entry.domains = domains.as_deref().map(domain_levels).unwrap_or_default();
+        for (domain, level) in mod_domains.get(&entry.key).into_iter().flatten() {
+            if !entry.domains.iter().any(|(seen, _)| seen == domain) {
+                entry.domains.push((domain.clone(), *level));
+            }
+        }
         entry.school = match &school_raw {
             Some(raw_school) => match school_variant_name(raw_school) {
                 Some(v) => Some(v.to_string()),
@@ -922,6 +969,15 @@ mod tests {
             min_level(Some("Alchemist=4|Druid,Sorcerer,Witch,Wizard=6"), None),
             Some(4)
         );
+    }
+
+    #[test]
+    fn domain_levels_names_each_domain_once_at_its_level() {
+        assert_eq!(
+            domain_levels("Community,Luck=9|Fire=3[PREDEITY:1,Y]|Luck=4"),
+            vec![("Community".to_string(), 9), ("Luck".to_string(), 9), ("Fire".to_string(), 3)]
+        );
+        assert_eq!(domain_levels("Scalykind=5"), vec![("Scalykind".to_string(), 5)]);
     }
 
     #[test]

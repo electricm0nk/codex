@@ -53,12 +53,12 @@ RELEASE_POINTER = "docs/stc/current-release.json"
 # the update file's old-form notes label (decisions.md section 20), its release id (section 21 D-16), and
 # the promotion-evidence id and GitHub labels (section 21 D-20).
 LEGACY_WIRE_VALUES = {
-    "docs/release/SD-16/release-notes.md": "retire in 0.46",
-    "STC-CODEX-SD-16": "retire in 0.46",
-    "codex-tranche-2-5": "retire in 0.46",
-    "tranche-2-5": "retire in 0.46",
-    "tranche-2.5": "retire in 0.46",
-    "sd-16-e8": "retire in 0.46",
+    "docs/release/SD-16/release-notes.md": "retire in 0.47",
+    "STC-CODEX-SD-16": "retire in 0.47",
+    "codex-tranche-2-5": "retire in 0.47",
+    "tranche-2-5": "retire in 0.47",
+    "tranche-2.5": "retire in 0.47",
+    "sd-16-e8": "retire in 0.47",
 }
 _LEGACY_NAMES = sorted((v for v in LEGACY_WIRE_VALUES if not v.startswith("docs/")), key=len, reverse=True)
 LEGACY_NAME_RE = re.compile(r"(?<![A-Za-z0-9_.-])(?:" + "|".join(map(re.escape, _LEGACY_NAMES)) + r")(?![A-Za-z0-9_])")
@@ -79,6 +79,8 @@ NAME_RE = re.compile(
     r"|(?<=[a-z])Sd\d+"
 )
 PATH_RE = re.compile(r"docs/(?:release|stc)/[^\s\"'`)\]},;<>|]*")
+# A lock file's subresource-integrity hash is base64, which can spell a package name by chance.
+SRI_HASH_RE = re.compile(r"sha(?:256|384|512)-[A-Za-z0-9+/]+=*")
 # Loose superset for the git grep prefilter; NAME_RE/PATH_RE decide.
 PREFILTER = r"sd-?[0-9]|stc-[0-9]|tranche|docs/(release|stc)/"
 
@@ -396,9 +398,10 @@ def scan_text(rel, text):
         elif m.group() != RELEASE_POINTER:
             hits.append(Hit(rel, line_of(m.start()), PATH_READ, m.group()))
 
+    hash_spans = [(m.start(), m.end()) for m in SRI_HASH_RE.finditer(text)]
     for m in NAME_RE.finditer(text):
-        if any(a <= m.start() < b for a, b in path_spans + legacy_spans):
-            continue  # part of a path or a legacy value already listed once
+        if any(a <= m.start() < b for a, b in path_spans + legacy_spans + hash_spans):
+            continue  # part of a path, a legacy value already listed once, or an integrity hash
         seg = seg_at(m.start())
         if seg and seg[2] == COMMENT:
             cls = COMMENT

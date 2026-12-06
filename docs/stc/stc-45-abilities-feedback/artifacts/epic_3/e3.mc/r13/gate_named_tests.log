@@ -1,0 +1,70 @@
+run_tests.sh: running on guest test-02 at be26d95b636522358d719a6fd2fd72ba6fbd02d3
+===NAMED
+--- stage root-lib
+test rules_core::damage_total::damage_ability_rule_tests::a_composite_bow_rated_over_the_wielders_strength_is_minus_two_to_hit ... ok
+test rules_core::damage_total::damage_ability_rule_tests::a_composite_bows_rating_caps_the_strength_it_adds_to_damage ... ok
+test rules_core::damage_total::damage_ability_rule_tests::a_damage_ability_swap_never_lowers_the_damage ... ok
+test rules_core::damage_total::damage_ability_rule_tests::a_plain_bow_takes_the_wielders_strength_penalty_on_damage ... ok
+test rules_core::damage_total::damage_ability_rule_tests::a_sling_adds_the_wielders_strength_to_damage ... ok
+test rules_core::damage_total::damage_ability_rule_tests::a_swashbucklers_slashing_grace_longsword_reads_its_die_plus_dexterity_and_weapon_training ... ok
+test rules_core::damage_total::damage_ability_rule_tests::agile_property_adds_dexterity_in_place_of_strength_to_its_weapon ... ok
+test rules_core::damage_total::damage_ability_rule_tests::an_adaptive_bow_adds_the_wielders_strength_to_damage ... ok
+test rules_core::damage_total::damage_ability_rule_tests::composite_bow_rating_reads_the_copys_bowstr_line ... ok
+test rules_core::damage_total::damage_ability_rule_tests::crossbow_training_adds_dexterity_to_the_chosen_crossbows_damage ... ok
+test rules_core::damage_total::damage_ability_rule_tests::dervish_dance_adds_dexterity_in_place_of_strength_to_a_scimitar ... ok
+test rules_core::damage_total::damage_ability_rule_tests::every_weapon_has_a_threat_range_row_with_improved_critical_or_keen ... ok
+test rules_core::damage_total::damage_ability_rule_tests::fencing_grace_adds_dexterity_in_place_of_strength_to_a_rapier ... ok
+test rules_core::damage_total::damage_ability_rule_tests::finesse_training_puts_dexterity_in_place_of_strength_on_the_chosen_weapon ... ok
+test rules_core::damage_total::damage_ability_rule_tests::gun_training_adds_dexterity_to_the_chosen_firearms_damage ... ok
+test rules_core::damage_total::damage_ability_rule_tests::improved_critical_doubles_the_threat_range_of_its_chosen_weapon ... ok
+test rules_core::damage_total::damage_ability_rule_tests::keen_doubles_the_threat_range_and_never_stacks_with_improved_critical ... ok
+test rules_core::damage_total::damage_ability_rule_tests::musket_training_adds_dexterity_to_two_handed_firearms ... ok
+test rules_core::damage_total::damage_ability_rule_tests::pistol_training_adds_dexterity_and_its_step_to_one_handed_firearms ... ok
+test rules_core::damage_total::damage_ability_rule_tests::slashing_grace_adds_dexterity_in_place_of_strength_to_its_chosen_weapon ... ok
+test rules_core::damage_total::damage_ability_rule_tests::starry_grace_adds_dexterity_in_place_of_strength_to_a_starknife ... ok
+test rules_core::damage_total::damage_ability_rule_tests::swashbuckler_weapon_training_doubles_the_threat_range_of_the_weapons_it_reaches ... ok
+test rules_core::pilot_compute_corpus::iterative_attack_row_tests::iterative_attacks_follow_the_base_attack_bonus_for_a_corpus_weapon ... ok
+test rules_core::pilot_compute_corpus::iterative_attack_row_tests::iterative_attacks_follow_the_base_attack_bonus_for_a_table_weapon ... ok
+test rules_core::pilot_compute_corpus::range_band_row_tests::a_thrown_weapon_has_a_thrown_line_with_dexterity_its_full_attack_threat_and_range ... ok
+test rules_core::pilot_compute_corpus::range_band_row_tests::hand_of_the_acolyte_gives_a_held_melee_weapon_a_line_with_wisdom_at_30_feet ... ok
+test rules_core::pilot_compute_corpus::range_band_row_tests::range_bands_of_a_projectile_and_a_thrown_table_weapon ... ok
+test rules_core::pilot_compute_corpus::range_band_row_tests::range_bands_of_the_pepperbox_rifle_read_three_attacks_two_less_per_band_and_touch_ac_in_the_first ... ok
+--- stage desktop
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_two_weapons_in_hand_are_read_as_each_hands_attack ... ignored, slow
+test character_hub::tests::discard_filled_container_empty_first_no_discards_the_contents ... ok
+test character_hub::tests::discard_filled_container_empty_first_yes_keeps_the_contents ... ok
+test character_hub::tests::discard_filled_container_without_an_answer_changes_nothing ... ok
+test character_hub::tests::drop_container_keeps_its_contents_inside ... ok
+test character_hub::tests::emptied_container_joins_its_stack ... ok
+test character_hub::tests::worn_vs_carried_a_carried_item_moves_no_number_on_the_sheet ... ignored, slow
+test print::blocks::print_pf_blocks::print_pf_blocks_weapon_line_prints_the_range_improved_critical_doubles ... ignored, slow
+test print::blocks::print_pf_blocks::print_pf_blocks_weapons_print_as_one_table ... ignored, slow
+test print::blocks::print_pf_blocks::print_pf_blocks_weapons_print_each_attack_the_range_bands_and_the_firearm_lines ... ignored, slow
+--- stage ingest-full
+test pcgen_import::sheet_rule::convert::firearm_line_tests::firearm_capacity_is_the_most_of_one_load ... ok
+test pcgen_import::sheet_rule::convert::firearm_line_tests::firearm_misfire_reads_fumblerange_where_no_special_property_states_one ... ok
+test pcgen_import::sheet_rule::convert::firearm_line_tests::firearm_misfire_reads_the_value_its_special_property_opens_with ... ok
+--- stage slow
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_two_weapons_in_hand_are_read_as_each_hands_attack ... ok
+test character_hub::tests::worn_vs_carried_a_carried_item_moves_no_number_on_the_sheet ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_weapon_line_prints_the_range_improved_critical_doubles ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_weapons_print_as_one_table ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_weapons_print_each_attack_the_range_bands_and_the_firearm_lines ... ok
+===WEAPONS_TAB
+PASS src/characterHub/weaponsTabModel.test.ts
+===NOT_OK
+===FAILED_LINES
+===TALLY
+test result: ok. 49 passed; 0 failed; 0 ignored; 0 measured; 3290 filtered out; finished in 1256.68s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 172.21s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 368 filtered out; finished in 119.25s
+slow tier root: 99 of 99 listed tests passed; cargo exit 0
+test result: ok. 228 passed; 0 failed; 0 ignored; 0 measured; 1337 filtered out; finished in 1653.55s
+slow tier desktop: 277 of 277 listed tests passed; cargo exit 0
+===SF
+  stale on disk: _pool_members.json
+  stale on disk: _vars/v16b355a43c428daa.json
+records=8582 converted=8582 refused=0 rules=11416 var_tables=238 verdict=FAIL problems=2
+convert_exit=1
+records=8582 redacted=289 renamed=137 description_redacted=192 files=8590 verdict=PASS
+corpus_exit=0

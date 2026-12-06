@@ -4,12 +4,14 @@
   census  one `path<TAB>kind` row per test unit (tracked files only, archived-tests/ excluded)
   render  write docs/testing/test-inventory.md from docs/testing/test-inventory.tsv
   check   exit 1 on a unit missing from the .tsv, a row whose file is gone or no longer a unit, a duplicate
-          row, or a .md not rendered from the current .tsv
+          row, a .md not rendered from the current .tsv, or a `#[ignore = "slow"]` test that
+          scripts/slow-tier.tsv does not list (every card that adds a test runs this check)
 
 Kinds: rust-tests-dir, rust-src (file holds #[test] / #[tokio::test]), frontend (*.test.{ts,tsx,mjs,js}),
 python (test_*.py, *_test.py), shell (test_*.sh, test-*.sh, *.test.sh, *_test.sh).
 """
-import csv, re, subprocess, sys
+import csv, os, re, subprocess, sys
+from pathlib import Path
 
 RUST_ATTR = re.compile(rb"#\[(tokio::)?test\]")
 FRONTEND = re.compile(r"\.test\.(ts|tsx|mjs|js)$")
@@ -50,6 +52,7 @@ def units():
 
 TSV = "docs/testing/test-inventory.tsv"
 MD = "docs/testing/test-inventory.md"
+SLOW_LIST = "scripts/slow-tier.tsv"
 COLUMNS = ["path", "kind", "purpose", "verdict", "evidence", "tier", "run_cost", "renamed_from"]
 PREAMBLE = """# Test inventory
 
@@ -102,8 +105,15 @@ def check():
         bad.append(("stale", MD))
     for why, p in bad:
         print(f"{why}\t{p}")
-    if bad:
-        print(f"FAIL: {len(bad)} problems; a new test file adds its row to {TSV}, then `test_inventory.py render`")
+    # A slow test landed unlisted three times and turned the next full gate red; the card that adds it meets it here.
+    slow = []
+    if os.path.exists(SLOW_LIST):
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import slow_tier
+        slow = slow_tier.check(slow_tier.rows(SLOW_LIST), Path("."))
+        print("\n".join(slow), end="\n" if slow else "")
+    if bad or slow:
+        print(f"FAIL: {len(bad) + len(slow)} problems; a new test file adds its row to {TSV}, then `test_inventory.py render`; a slow test adds its row to {SLOW_LIST}")
         return 1
     print(f"ok: {len(found)} units = {len(rows)} inventory rows")
     return 0

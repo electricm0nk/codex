@@ -1,0 +1,1 @@
+ran: cargo test --locked -j 8 (apps/desktop/src-tauri, default set): 1534 passed, 0 failed (desktop-suite.log)

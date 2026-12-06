@@ -2364,7 +2364,9 @@ mod tests {
             ("Adopted Race ~ Grippli", 1),
             ("Adopted Race ~ Half-Elf", 4),
             ("Adopted Race ~ Half-Orc", 4),
-            ("Adopted Race ~ Halfling", 3),
+            // 4, not 3: an Inner Sea Races halfling trait's type tag (`Halfling Race Trait`) was redacted
+            // whole with its Product Identity name; the tag is kept now, so the pool selects the record.
+            ("Adopted Race ~ Halfling", 4),
             ("Adopted Race ~ Human", 4),
             ("Adopted Race ~ Ifrit", 1),
             ("Adopted Race ~ Oread", 1),

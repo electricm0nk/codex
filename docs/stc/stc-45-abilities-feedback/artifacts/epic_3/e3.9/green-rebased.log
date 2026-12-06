@@ -1,0 +1,21 @@
+   Compiling codex v0.1.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-gear)
+   Compiling codex-desktop v0.45.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-gear/apps/desktop/src-tauri)
+   Compiling codex-ingest v0.1.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-gear/crates/codex-ingest)
+    Finished `test` profile [optimized] target(s) in 1m 52s
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/codex_desktop-9b8110f7bdcc55a3)
+
+running 11 tests
+test character_hub::tests::enhancement_rows_a_bought_sword_goes_in_hand_and_counts_there ... ignored, slow
+test character_hub::tests::enhancement_rows_a_shield_counts_only_while_worn ... ignored, slow
+test character_hub::tests::enhancement_rows_every_weapon_offer_reaches_its_row ... ignored, slow
+test character_hub::tests::enhancement_rows_every_armor_and_shield_offer_reaches_the_sheet_corpus ... ok
+test character_hub::tests::enhancement_rows_a_wielded_plus_one_adds_to_attack_and_damage ... ok
+test character_hub::tests::enhancement_rows_a_stowed_plus_one_adds_nothing ... ok
+test character_hub::tests::enhancement_rows_a_bonus_of_the_wrong_family_adds_nothing ... ok
+test character_hub::tests::enhancement_rows_two_bonuses_on_one_copy_take_the_higher ... ok
+test character_hub::tests::enhancement_rows_a_worn_armor_adds_its_bonus_to_ac ... ok
+test character_hub::tests::enhancement_rows_a_second_weapon_has_its_own_row ... ok
+test character_hub::tests::iterative_attacks_hold_the_weapons_own_enhancement_and_each_copys_own ... ok
+
+test result: ok. 8 passed; 0 failed; 3 ignored; 0 measured; 1530 filtered out; finished in 36.95s
+

@@ -15,7 +15,7 @@
   "refused_records": 0,
   "refused_non_done": 0,
   "token_less_non_done": 0,
-  "token_types": 233,
+  "token_types": 232,
   "refusal_shapes": 0
  },
  "unmapped_token_types": [
@@ -210,7 +210,7 @@
     "family": "bonus",
     "maps_to": "Number(Expr) -> Choice.count of the pool's Choice (the sheet prints the picks, not the pool size)"
    },
-   "carrying": 1779,
+   "carrying": 1801,
    "carrying_non_done": 0,
    "converted_non_done": 0,
    "refused_non_done": 0,
@@ -236,7 +236,7 @@
     "family": "bonus",
     "maps_to": "Number(Expr)"
    },
-   "carrying": 888,
+   "carrying": 889,
    "carrying_non_done": 0,
    "converted_non_done": 0,
    "refused_non_done": 0,
@@ -288,7 +288,7 @@
     "family": "bonus",
     "maps_to": "Number(Expr)"
    },
-   "carrying": 28,
+   "carrying": 29,
    "carrying_non_done": 0,
    "converted_non_done": 0,
    "refused_non_done": 0,
@@ -532,7 +532,7 @@
     "family": "bonus",
     "maps_to": "Number(Expr)"
    },
-   "carrying": 599,
+   "carrying": 600,
    "carrying_non_done": 0,
    "converted_non_done": 0,
    "refused_non_done": 0,
@@ -558,7 +558,7 @@
     "family": "bonus",
     "maps_to": "Number(Expr)"
    },
-   "carrying": 1892,
+   "carrying": 1893,
    "carrying_non_done": 0,
    "converted_non_done": 0,
    "refused_non_done": 0,
@@ -698,7 +698,7 @@
     "family": "bonus",
     "maps_to": "Number(Expr) -- a contribution to a corpus variable, never a sheet line"
    },
-   "carrying": 11309,
+   "carrying": 11330,
    "carrying_non_done": 0,
    "converted_non_done": 0,
    "refused_non_done": 0,
@@ -711,7 +711,7 @@
     "family": "bonus",
     "maps_to": "Number(Expr)"
    },
-   "carrying": 52,
+   "carrying": 53,
    "carrying_non_done": 0,
    "converted_non_done": 0,
    "refused_non_done": 0,
@@ -737,7 +737,7 @@
     "family": "bonus",
     "maps_to": "Number(Expr)"
    },
-   "carrying": 907,
+   "carrying": 908,
    "carrying_non_done": 0,
    "converted_non_done": 0,
    "refused_non_done": 0,
@@ -763,7 +763,7 @@
     "family": "bonus",
     "maps_to": "REFUSE"
    },
-   "carrying": 63,
+   "carrying": 4,
    "carrying_non_done": 0,
    "converted_non_done": 0,
    "refused_non_done": 0,
@@ -984,20 +984,7 @@
     "family": "formula",
     "maps_to": "Metadata(ignored-by-sheet)"
    },
-   "carrying": 6503,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "DEFINE (PI-redacted token)": {
-   "mapping_row": {
-    "family": "formula",
-    "maps_to": "REFUSE"
-   },
-   "carrying": 40,
+   "carrying": 6530,
    "carrying_non_done": 0,
    "converted_non_done": 0,
    "refused_non_done": 0,
@@ -3074,7 +3061,7 @@
    "ok": true
   },
   "partition": {
-   "token_types": 233,
+   "token_types": 232,
    "ok": true
   },
   "rule_files": {

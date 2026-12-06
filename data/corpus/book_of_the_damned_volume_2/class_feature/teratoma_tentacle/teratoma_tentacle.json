@@ -4,7 +4,7 @@
   "ingested_at": "2026-08-23T18:50:56Z",
   "data": {
     "member_types": [
-      "[redacted PI]"
+      "codex_named_unit_term_pi_blacklist_pi_screening_rs_12TeratomaType"
     ],
     "key": "Teratoma (Tentacle)",
     "name": "Teratoma (Tentacle)",
@@ -17,7 +17,7 @@
       },
       {
         "key": "TYPE",
-        "value": "[redacted PI]"
+        "value": "codex_named_unit_term_pi_blacklist_pi_screening_rs_12TeratomaType"
       },
       {
         "key": "DESC",

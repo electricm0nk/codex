@@ -8,7 +8,17 @@
     "name": "Mantis Blade",
     "cost_gp": 35.0,
     "weight_lbs": 2.0,
-    "description": "Intelligent; LE; Ego 16; Int 10, Wis 12, Cha 14; Senses 60 ft, darkvision; Telepathy; Special Purpose-slay all; 1/day when wounding a creature, the wielder can activate the Bane special ability as a swift action (only against the creature type wounded, lasts 10 min)"
+    "description": "Intelligent; LE; Ego 16; Int 10, Wis 12, Cha 14; Senses 60 ft, darkvision; Telepathy; Special Purpose-slay all; 1/day when wounding a creature, the wielder can activate the Bane special ability as a swift action (only against the creature type wounded, lasts 10 min)",
+    "raw_tokens": [
+      {
+        "key": "SPELLS",
+        "value": "Mantis Blade|TIMES=3|CASTERLEVEL=20|Alter Self|Darkness|Spider Climb|True Strike"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Mantis Blade|CASTERLEVEL=20|Clairaudience/Clairvoyance|Deeper Darkness|Dimension Door|Invisibility (Greater)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_token",

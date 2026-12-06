@@ -1,0 +1,4 @@
+desktop regenerate: ran, 9 passed 1 failed (168 Drizzt rows unlisted, expected) - parity-sheet-regenerate.log
+root regenerate: ran, 3 passed 1 failed (7 Drizzt rows unlisted, expected) - parity-import-regenerate.log
+desktop green: 10 passed - parity-sheet-green.log
+root green: 4 passed - parity-import-green.log

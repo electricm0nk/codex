@@ -3069,6 +3069,26 @@ pub(super) fn sorcerer_spells_known_table(level: u8) -> [Option<i16>; 10] {
     }
 }
 
+/// The choice set the Custom tab's "+N spells known at level L" grants are saved under: one choice
+/// per class and spell level, its selection `<class id>:<spell level>:<N>`. The hub writes it from
+/// the grants, so a grant raises the count the known-spell rule polices, and nothing else does.
+pub const GRANTED_SPELLS_KNOWN_CHOICE_ID: &str = "choice:spells_known_granted";
+
+/// How many more spells `class_id` may know at `spell_level` by the GM's grants.
+pub fn granted_spells_known(input: &CharacterInput, class_id: &str, spell_level: usize) -> i16 {
+    input
+        .chosen
+        .selected_choices
+        .iter()
+        .filter(|choice| choice.choice_set_id == GRANTED_SPELLS_KNOWN_CHOICE_ID)
+        .filter_map(|choice| {
+            let (head, amount) = choice.selection_id.rsplit_once(':')?;
+            let (class, level) = head.rsplit_once(':')?;
+            (class == class_id && level.parse::<usize>().ok()? == spell_level).then(|| amount.parse::<i16>().ok()).flatten()
+        })
+        .sum()
+}
+
 /// Return the list of unmet conditions for Sorcerer's real known-spell
 /// posture. An empty list means the posture is fully valid: every
 /// `AcquisitionMode::Known` selection with `source_class_id ==
@@ -3118,7 +3138,7 @@ pub(super) fn unmet_sorcerer_known_spell_conditions(input: &CharacterInput, sorc
         if *count == 0 {
             continue;
         }
-        let cap = known_table[index].unwrap_or(0);
+        let cap = known_table[index].unwrap_or(0) + granted_spells_known(input, SORCERER_CLASS_ID, index);
         if *count > cap {
             unmet.push(format!(
                 "spell level {index} over-known: {count} distinct spells known but only {cap} \

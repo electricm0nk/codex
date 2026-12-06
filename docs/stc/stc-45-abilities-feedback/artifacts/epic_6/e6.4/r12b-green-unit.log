@@ -1,0 +1,31 @@
+run_tests.sh: running on guest test-01 at 3f710e3b116419fd863755d3a60c0a268a199972 plus the uncommitted tree
+   Compiling codex-desktop v0.45.0 (/home/ubuntu/trees/stc45-systems/apps/desktop/src-tauri)
+    Finished `test` profile [optimized] target(s) in 33.32s
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc45-systems/debug/deps/codex_desktop-56996621afa6d3ad)
+
+running 22 tests
+test abilities::tests::abilities_archetype_a_rogue_with_two_archetypes_replacing_trapfinding_is_refused_naming_the_slot ... ignored, slow
+test abilities::tests::abilities_class_features_a_repeatable_talent_taken_twice_is_served_repeatable_and_prints_x2 ... ignored, slow
+test abilities::tests::abilities_class_features_a_rogue_4_takes_two_talents_charged_to_levels_2_and_4_then_is_refused ... ignored, slow
+test abilities::tests::abilities_class_features_a_sorcerer_1_holds_one_bloodline_and_a_second_renames_the_creation_choice ... ignored, slow
+test abilities::tests::abilities_class_features_a_starfinder_character_made_by_creation_has_its_choices_charged_to_their_pools ... ok
+test abilities::tests::abilities_class_features_a_starfinder_operative_2_reads_one_exploit_through_the_same_command ... ok
+test abilities::tests::abilities_class_features_a_talent_whose_prerequisite_is_another_talent_is_refused_until_that_talent_is_held ... ignored, slow
+test abilities::tests::abilities_class_features_minor_magic_saves_its_spell_as_the_picks_target ... ignored, slow
+test abilities::tests::abilities_class_features_a_starfinder_exploit_is_added_up_to_its_count_and_gate_and_removed ... ok
+test abilities::tests::abilities_favored_class_a_skill_rank_at_level_2_adds_1_to_the_skill_pool ... ignored, slow
+test abilities::tests::abilities_a_custom_pick_grant_admits_a_pick_past_the_full_pool_and_removing_it_leaves_one_over ... ok
+test abilities::tests::abilities_racial_abilities_a_human_alternate_replaces_the_bonus_feat_and_a_second_replacing_it_is_refused ... ok
+test abilities::tests::abilities_traits_add_until_the_pool_is_full_then_refuse_and_remove ... ok
+test abilities::tests::abilities_without_prerequisites_admits_an_unqualified_pick_and_flags_it_off_refuses ... ignored, slow
+test monster_catalog::tests::a_monster_with_no_spell_like_abilities_serves_no_caster_level ... ok
+test monster_catalog::tests::a_monster_with_spell_like_abilities_serves_its_universal_monster_rule_caster_level ... ok
+test print::blocks::abilities::tests::print_chosen_abilities_a_pick_held_twice_prints_once_with_x2 ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_abilities_print_six_boxes_with_write_in_cells ... ignored, slow
+test print::blocks::print_pf_blocks::print_pf_blocks_chosen_abilities_per_subtab_print_under_each_heading ... ignored, slow
+test abilities::tests::abilities_favored_class_an_imported_bonus_is_not_counted_twice ... ok
+test abilities::tests::abilities_background_one_region_of_origin_then_refused_and_misc_lists_the_gm_awards ... ok
+test abilities::tests::abilities_favored_class_a_fighter_3_takes_a_hit_point_at_levels_1_to_3_and_the_sheet_adds_3 ... ok
+
+test result: ok. 12 passed; 0 failed; 10 ignored; 0 measured; 1529 filtered out; finished in 6.35s
+

@@ -42,6 +42,11 @@ export function setFeatPick(choices: SfChoicesDto, slot: SfCreationSlotDto, posi
   return { ...choices, featPicks: setSlotPick(choices.featPicks, slot, position, optionId) };
 }
 
+/** A class, race or theme pick changed in the sheet dialog; the other saved picks are sent with it. */
+export function setClassPick(choices: SfChoicesDto, slot: SfCreationSlotDto, position: number, optionId: string): SfChoicesDto {
+  return { ...choices, classPicks: setSlotPick(choices.classPicks ?? [], slot, position, optionId) };
+}
+
 export function addSpell(choices: SfChoicesDto, classId: string, spellId: string): SfChoicesDto {
   if (spellId === '' || choices.spells.some((s) => s.classId === classId && s.spellId === spellId)) {
     return choices;

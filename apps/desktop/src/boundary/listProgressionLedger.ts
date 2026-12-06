@@ -1,5 +1,6 @@
 import { invoke } from '@tauri-apps/api/core';
 import { formatError, hasTauriRuntime } from './runtime';
+import type { SpellWayInDto } from './addSpellSelection';
 
 /**
  * Read-only desktop boundary over the Show Progression drawer's rows: the character level by level.
@@ -17,6 +18,8 @@ export interface ProgressionSpellDto {
   /** The catalog's key, which the sheet's Spells tab prints. */
   id: string;
   classId: string | null;
+  /** How it came into a spellbook; every spell of a class with no book reads "add". */
+  wayIn: SpellWayInDto;
 }
 
 export interface ProgressionRanksDto {

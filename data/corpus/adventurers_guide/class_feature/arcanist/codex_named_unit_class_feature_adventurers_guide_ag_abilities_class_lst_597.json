@@ -14,7 +14,7 @@
       },
       {
         "key": "KEY",
-        "value": "[redacted PI]"
+        "value": "Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_597)"
       },
       {
         "key": "CATEGORY",
@@ -46,19 +46,19 @@
       },
       {
         "key": "PREMULT",
-        "value": "[redacted PI]"
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_597)],[!PREFACT:1,ABILITIES,Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_597)_ArcanistExploit1=True,Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_597)_ArcanistExploit5=True,Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_597)_ArcanistExploit9=True,Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_597)_ArcanistExploit17=True]"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_597) ~ Aura of Good|PRECLASS:1,Arcanist=1"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_597) ~ Halcyon Spell Lore|PRECLASS:1,Arcanist=1"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_597) ~ Spell Mastery|PRECLASS:1,Arcanist=5"
       },
       {
         "key": "FACT",

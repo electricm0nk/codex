@@ -10,7 +10,7 @@
     "raw_tokens": [
       {
         "key": "KEY",
-        "value": "[redacted PI]"
+        "value": "Codex-Named Unit (class_feature_inner_sea_magic_ism_abilities_class_lst_186)"
       },
       {
         "key": "NAMEISPI",
@@ -30,7 +30,7 @@
       },
       {
         "key": "PREMULT",
-        "value": "[redacted PI]"
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Codex-Named Unit (class_feature_inner_sea_magic_ism_abilities_class_lst_186)],[!PREABILITY:1,CATEGORY=Archetype,TYPE.ClericArmorProficiency,TYPE.ClericDomains]"
       },
       {
         "key": "DESCISPI",
@@ -42,19 +42,19 @@
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_magic_ism_abilities_class_lst_186) ~ Weapon and Armor Proficiency"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_magic_ism_abilities_class_lst_186) ~ Diminished Spellcasting"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_magic_ism_abilities_class_lst_186) ~ Demonic Knowledge"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_magic_ism_abilities_class_lst_186) ~ Teamwork Feat|PRECLASS:1,Cleric=4"
       },
       {
         "key": "COST",

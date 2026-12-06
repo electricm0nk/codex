@@ -1,0 +1,10 @@
+run_tests.sh: running on guest test-02 at 60822216fba2684734a9b1614099fb8a0a49a4ae plus the uncommitted tree
+   Compiling codex-desktop v0.45.0 (/home/ubuntu/trees/stc45-gear/apps/desktop/src-tauri)
+    Finished `test` profile [optimized] target(s) in 37.18s
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/codex_desktop-6203695e8f564525)
+
+running 1 test
+test character_hub::tests::two_pistols_in_hand_take_the_two_weapon_penalty_in_each_hand ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1545 filtered out; finished in 4.61s
+

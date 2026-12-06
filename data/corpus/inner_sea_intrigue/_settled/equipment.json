@@ -1272,6 +1272,26 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "9",
+            "spell": "Cure Light Wounds",
+            "times": 3,
+            "uses": "3/day"
+          },
+          {
+            "caster_level": "9",
+            "spell": "Cure Moderate Wounds",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "9",
+            "spell": "Neutralize Poison",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Rod of the Alicorn",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,

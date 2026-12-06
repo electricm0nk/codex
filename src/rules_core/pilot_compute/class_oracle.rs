@@ -470,7 +470,7 @@ pub(super) fn unmet_oracle_known_spell_conditions(input: &CharacterInput, oracle
         if *count == 0 {
             continue;
         }
-        let cap = known_table[index].unwrap_or(0);
+        let cap = known_table[index].unwrap_or(0) + granted_spells_known(input, ORACLE_CLASS_ID, index);
         if *count > cap {
             unmet.push(format!(
                 "spell level {index} over-known: {count} distinct spells known but only {cap} \

@@ -2,8 +2,12 @@ import { knownClass } from './classCatalog';
 import type { SpellCatalogEntryDto } from '../boundary/loadSpellCatalog';
 import type { ClassSpellLevelsDto } from '../boundary/loadClassSpellLevels';
 import type { SpellSelectionDto } from '../boundary/loadSavedCharacterDetail';
-import type { AcquisitionModeDto } from '../boundary/addSpellSelection';
+import type { AcquisitionModeDto, SpellWayInDto } from '../boundary/addSpellSelection';
+import type { ProgressionLedgerDto } from '../boundary/listProgressionLedger';
+import { buildSpellsPerDaySurface } from './spellsPerDayModel';
 import { mapSpellCatalogEntries, type ItemPickerEntry } from './itemPickerFilter';
+import type { ExplanationDto } from '../boundary/loadSavedCharacterDetail';
+import { domainsFor, knownQuotas, spellFacets } from './spellDialogModel';
 
 /**
  * Pure logic backing `SpellsTab`: resolving each persisted
@@ -106,6 +110,8 @@ export interface ResolvedSpellEntry {
   classLevelStatus: SpellClassLevelStatus;
   /** The spell's real effect text, or `null` when nothing resolved. */
   effectText: string | null;
+  /** The record's component codes verbatim (`"V, S, M"`), or `null` when the record holds none. */
+  components: string | null;
   /** Whether a real catalog record backed this row. */
   resolved: boolean;
   /** Persisted verbatim — how the character holds the spell. */
@@ -226,11 +232,220 @@ export function resolveSelectedSpellEntries(
       classLevel,
       classLevelStatus,
       effectText: matched?.description ?? null,
+      components: matched?.components ?? null,
       resolved: matched !== null,
       acquisitionMode: selection.acquisitionMode,
       sourceClassId: selection.sourceClassId,
     };
   });
+}
+
+/** A row of a section: the resolved spell, how it came into a spellbook, and whether it can be cast now. */
+export interface SpellTabRow extends ResolvedSpellEntry {
+  /** A spellbook class's known spell: "add" or "copy", from the level history. `null` otherwise. */
+  wayIn: SpellWayInDto | null;
+  /** A spellbook spell of a level its class has no spells per day at yet. */
+  notCastableYet: boolean;
+}
+
+/** One section of the Spells tab: a spell level, its heading, its per-day, known and book lines and its rows. */
+export interface SpellLevelSection {
+  /** `null` for the rows with no level for their own class. */
+  level: number | null;
+  heading: string;
+  /** `"Wizard: 4 per day"`, one per class with a per-day engine row at this level. */
+  perDay: string[];
+  /** `"Sorcerer: known 2 of 3"`, one per class with a spells-known engine row at this level. */
+  known: string[];
+  /** `"Wizard: 5 of 7 left at this level"`: what "Add to spellbook" may still add at this level. */
+  spellbook: string[];
+  rows: SpellTabRow[];
+}
+
+/** A spellbook's bounds: `class_spell.wizard.spellbook_size.spell_level_0`, `class_spell.um.magus.spellbook_size.spell_level_2_and_higher`. */
+const SPELLBOOK_ID = /^class_spell\.(?:.+\.)?([a-z_]+)\.spellbook_size\.spell_level_(\d+)(_and_higher)?$/;
+
+/** The engine's spellbook rows for `classId`: level 0 bounds cantrips alone, level n (n >= 1) bounds n and higher. */
+function spellbookBounds(explanations: readonly ExplanationDto[], classId: string): Map<number, number> {
+  const bounds = new Map<number, number>();
+  for (const row of explanations) {
+    const match = SPELLBOOK_ID.exec(row.id);
+    if (match !== null && `class:${match[1]}` === classId) bounds.set(Number(match[2]), row.value);
+  }
+  return bounds;
+}
+
+/** A psionic class's manifesting rows: `class_feature.untabled.psion.psion_manifesting.power_points` (print's `power_id`). */
+const POWER_ID = /^class_feature\.untabled\.([a-z_]+)\.([a-z_]+)_manifesting\.(power_points|powers_known|max_power_level)$/;
+
+/** A class that manifests powers: its engine rows for power points per day, powers known and its highest power level. */
+export interface PsionicClass {
+  classId: string;
+  powerPoints: number | null;
+  powersKnown: number | null;
+  highestLevel: number | null;
+}
+
+/** The psionic classes the engine emits manifesting rows for, in engine order. */
+export function psionicClasses(explanations: readonly ExplanationDto[]): PsionicClass[] {
+  const found = new Map<string, PsionicClass>();
+  for (const row of explanations) {
+    const match = POWER_ID.exec(row.id);
+    if (match === null || match[1] !== match[2]) continue;
+    const classId = `class:${match[1]}`;
+    const entry = found.get(classId) ?? { classId, powerPoints: null, powersKnown: null, highestLevel: null };
+    if (match[3] === 'power_points') entry.powerPoints = row.value;
+    else if (match[3] === 'powers_known') entry.powersKnown = row.value;
+    else entry.highestLevel = row.value;
+    found.set(classId, entry);
+  }
+  return [...found.values()];
+}
+
+/**
+ * The Powers lines, one per psionic class: `"Psion: 3 power points per day · known 1 of 3 powers ·
+ * highest power level 1"`. The per-day number is the power point total, not slots; N counts the
+ * class's distinct known powers, M is the engine's powers-known row. Every number is an engine row.
+ */
+export function powerLines(resolved: ResolvedSpellEntry[], explanations: readonly ExplanationDto[]): string[] {
+  const value = (n: number | null) => (n === null ? '—' : String(n));
+  return psionicClasses(explanations).map((psionic) => {
+    const known = new Set(resolved.filter((row) => row.sourceClassId === psionic.classId && row.acquisitionMode === 'Known').map((row) => row.raw.toLowerCase())).size;
+    return `${describeSourceClass(psionic.classId)}: ${value(psionic.powerPoints)} power points per day · known ${known} of ${value(psionic.powersKnown)} powers · highest power level ${value(psionic.highestLevel)}`;
+  });
+}
+
+/** The Items section: each `item_spell.*` engine row's detail (the item, the spell, its uses), verbatim, in engine order. */
+export function itemSpellLines(explanations: readonly ExplanationDto[]): string[] {
+  return explanations.filter((row) => row.id.startsWith('item_spell.')).map((row) => row.detail);
+}
+
+/** The class keeps a spellbook: the engine states its spellbook size (E8.1's `spellbook` kind). */
+export function spellbookClass(explanations: readonly ExplanationDto[], classId: string): boolean {
+  return spellbookBounds(explanations, classId).size > 0;
+}
+
+/** The spell levels `classId` casts now: those with a per-day engine row above 0, lowest first. */
+export function castableSpellLevels(explanations: readonly ExplanationDto[], classId: string): number[] {
+  return buildSpellsPerDaySurface(explanations)
+    .rows.filter((row) => `class:${row.classToken}` === classId && row.count > 0)
+    .map((row) => row.spellLevel);
+}
+
+/** The level history's copied spells, as `class id|spell id` (lowercase); every other spell came in by "add". */
+export function copiedSpellKeys(ledger: ProgressionLedgerDto): Set<string> {
+  const spells = [...ledger.levels.flatMap((level) => level.spells), ...ledger.withoutLevel.spells];
+  return new Set(spells.filter((spell) => spell.wayIn === 'copy').map((spell) => `${spell.classId}|${spell.id.toLowerCase()}`));
+}
+
+/**
+ * What "Add to spellbook" may still add at `level`: the engine's bound for that level, less the
+ * spells that came in by "add" under every bound that reaches it (a copied spell takes no room) —
+ * the rule `spellbook_add_refusal_at_root` refuses by. `null` when no bound names the level.
+ */
+function spellbookRoom(bounds: Map<number, number>, added: number[], level: number): { left: number; limit: number } | null {
+  const limit = bounds.get(level);
+  if (limit === undefined) return null;
+  const reaching = level === 0 ? [0] : [...bounds.keys()].filter((bound) => bound >= 1 && bound <= level);
+  const left = Math.min(
+    ...reaching.map((bound) => bounds.get(bound)! - added.filter((at) => (bound === 0 ? at === 0 : at >= bound)).length)
+  );
+  return { left: Math.max(left, 0), limit };
+}
+
+/**
+ * The Spells tab's sections: one per spell level (0, 1, 2, …), lowest first, then the rows with no
+ * class level ("Level not known") — a row is never filed under the record's minimum-across-classes
+ * level, which is nobody's level. No arcane/divine grouping (D-17). A level the engine caps for a
+ * class that knows spells, or gives spells per day at, gets its section even when it is still empty;
+ * its cap M is the engine's spells-known row, and N counts that class's `Known` rows at that level.
+ *
+ * A spellbook class (`spellbookClass`) also reads, per level, how many more spells "Add to spellbook"
+ * may put in (`copied`: the level history's copied spells, `copiedSpellKeys`; `null` while it has
+ * not loaded, when no way in or room is claimed), each known spell's way in, and a spell of a level
+ * it has no spells per day at yet is marked "not castable yet".
+ *
+ * A psionic class (`psionicClasses`) adds a section for each power level from 1 to its highest
+ * (the engine's `max_power_level` row); a level only its powers reach is headed "Power level N".
+ * Its power points and powers known are the Powers lines (`powerLines`), not a per-level line.
+ */
+/**
+ * The tab's first sentence. Without the snapshot's spellbook block no save DC is shown, so it says so;
+ * it names spells per day as missing only when no section prints an engine per-day line.
+ */
+export function spellsTabOpening(sections: readonly SpellLevelSection[], hasSpellbook: boolean): string {
+  const lead = 'Spells this character knows, from the real spell catalog.';
+  if (hasSpellbook) return `${lead} Save DCs and slot totals below are real computed values.`;
+  const perDayShown = sections.some((section) => section.perDay.length > 0);
+  return `${lead} ${perDayShown ? 'Save DCs are' : 'Save DCs and spells per day are'} not shown for this build yet.`;
+}
+
+export function spellLevelSections(
+  resolved: ResolvedSpellEntry[],
+  explanations: readonly ExplanationDto[],
+  copied: ReadonlySet<string> | null = null
+): SpellLevelSection[] {
+  const quotas = knownQuotas(explanations);
+  const perDay = buildSpellsPerDaySurface(explanations).rows;
+  const bookClasses = new Set(resolved.map((row) => row.sourceClassId).filter((classId) => spellbookClass(explanations, classId)));
+  const rows: SpellTabRow[] = resolved.map((row) => {
+    const book = bookClasses.has(row.sourceClassId);
+    const castable = castableSpellLevels(explanations, row.sourceClassId);
+    return {
+      ...row,
+      wayIn: book && copied !== null && row.acquisitionMode === 'Known' ? (copied.has(`${row.sourceClassId}|${row.raw.toLowerCase()}`) ? 'copy' : 'add') : null,
+      notCastableYet: book && row.classLevel !== null && castable.length > 0 && !castable.includes(row.classLevel),
+    };
+  });
+  const levels = new Set<number>([...quotas.map((quota) => quota.spellLevel), ...perDay.map((row) => row.spellLevel)]);
+  for (const row of rows) {
+    if (row.classLevel !== null) levels.add(row.classLevel);
+  }
+  // A psionic class's power levels, 1 to its highest, each get a section; a level only powers reach is headed "Power level N".
+  const psionic = psionicClasses(explanations);
+  const psionicIds = new Set(psionic.map((entry) => entry.classId));
+  const powerLevels = new Set(psionic.flatMap((entry) => Array.from({ length: Math.max(entry.highestLevel ?? 0, 0) }, (_, index) => index + 1)));
+  for (const level of powerLevels) levels.add(level);
+  const powersOnly = (level: number) =>
+    !quotas.some((quota) => quota.spellLevel === level) &&
+    !perDay.some((row) => row.spellLevel === level) &&
+    rows.filter((row) => row.classLevel === level).every((row) => psionicIds.has(row.sourceClassId)) &&
+    (powerLevels.has(level) || rows.some((row) => row.classLevel === level));
+  const added = (classId: string): number[] => {
+    const seen = new Set<string>();
+    return rows
+      .filter((row) => row.sourceClassId === classId && row.wayIn === 'add' && row.classLevel !== null && !seen.has(row.raw.toLowerCase()) && seen.add(row.raw.toLowerCase()))
+      .map((row) => row.classLevel!);
+  };
+  const sections: SpellLevelSection[] = [...levels]
+    .sort((a, b) => a - b)
+    .map((level) => ({
+      level,
+      heading: psionicIds.size > 0 && powersOnly(level) ? `Power level ${level}` : `Level ${level}`,
+      perDay: perDay
+        .filter((row) => row.spellLevel === level)
+        .map((row) => `${describeSourceClass(`class:${row.classToken}`)}: ${row.count} per day${row.basis === 'base' ? ' (class table only)' : ''}`),
+      known: quotas
+        .filter((quota) => quota.spellLevel === level)
+        .map((quota) => {
+          const classId = `class:${quota.classToken}`;
+          const n = rows.filter((row) => row.sourceClassId === classId && row.acquisitionMode === 'Known' && row.classLevel === level).length;
+          return `${describeSourceClass(classId)}: known ${n} of ${quota.count}`;
+        }),
+      spellbook:
+        copied === null
+          ? []
+          : [...bookClasses].flatMap((classId) => {
+              const room = castableSpellLevels(explanations, classId).includes(level) ? spellbookRoom(spellbookBounds(explanations, classId), added(classId), level) : null;
+              return room === null ? [] : [`${describeSourceClass(classId)}: ${room.left} of ${room.limit} left at this level`];
+            }),
+      rows: rows.filter((row) => row.classLevel === level),
+    }));
+  const unlevelled = rows.filter((row) => row.classLevel === null);
+  if (unlevelled.length > 0) {
+    sections.push({ level: null, heading: 'Level not known', perDay: [], known: [], spellbook: [], rows: unlevelled });
+  }
+  return sections;
 }
 
 /**
@@ -252,13 +467,15 @@ function describeSourceClass(classId: string): string {
     .split(':')
     .slice(1)
     .join(' ')
+    .replace(/_/g, ' ')
     .replace(/\b\w/g, (character) => character.toUpperCase());
   return derived || classId;
 }
 
-/** How one spell row's provenance line reads, e.g. `"Prepared · Wizard"`. */
-export function describeSpellAcquisition(entry: ResolvedSpellEntry): string {
-  return `${entry.acquisitionMode} · ${describeSourceClass(entry.sourceClassId)}`;
+/** How one spell row's provenance line reads, e.g. `"Prepared · Wizard"`, `"Known · Wizard · copied from a spellbook"`. */
+export function describeSpellAcquisition(entry: ResolvedSpellEntry & { wayIn?: SpellWayInDto | null }): string {
+  const way = entry.wayIn === 'copy' ? ' · copied from a spellbook' : entry.wayIn === 'add' ? ' · added to the spellbook' : '';
+  return `${entry.acquisitionMode} · ${describeSourceClass(entry.sourceClassId)}${way}`;
 }
 
 /**
@@ -311,13 +528,14 @@ function describeSpellLevelClause(entry: ResolvedSpellEntry): string | null {
  * `pilot_compute.rs`); this stops the picker from *offering* a pick the
  * engine would then reject.
  *
- * **Not filtered: spell level.** PF1 CRB *Spellbooks* caps only the two
- * free spells gained at each new level ("of spell levels he can cast");
- * *Spells Copied from Another's Spellbook or a Scroll* places no
- * character-level restriction on what a wizard may add to her book. A
- * Wizard 1 holding a 9th-level wizard spell she cannot yet prepare is a
- * legal PF1 character, so hiding those 524 rows would remove a legal
- * action — a fresh wrongness in place of the old one. Each row instead
+ * **Spell level: by the way in.** PF1 CRB *Spellbooks* caps only the two
+ * free spells gained at each new level ("of spell levels he can cast"), so
+ * "Add to spellbook" passes `onlyLevels` (`castableSpellLevels`) and offers
+ * only the levels the class casts now. *Spells Copied from Another's
+ * Spellbook or a Scroll* places no character-level restriction on what a
+ * wizard may add to her book, so "Copy from a spellbook" (and a caster with
+ * no book) passes none: a Wizard 1 holding a 9th-level wizard spell she
+ * cannot yet prepare is a legal PF1 character. Each row
  * states the level **for this class** (`"Wizard level 9"`), which is the
  * number the player needs and the number the unfiltered picker got wrong:
  * a catalog record's own `level` is the minimum across every class in its
@@ -336,7 +554,8 @@ function describeSpellLevelClause(entry: ResolvedSpellEntry): string | null {
 export function buildSpellPickerOffering(
   catalog: SpellCatalogEntryDto[],
   classSpellLevels: ClassSpellLevelsDto[],
-  sourceClassId: string | null
+  sourceClassId: string | null,
+  onlyLevels?: readonly number[]
 ): ItemPickerEntry[] {
   const classEntry =
     sourceClassId === null
@@ -366,7 +585,7 @@ export function buildSpellPickerOffering(
   const entries: ItemPickerEntry[] = [];
   for (const entry of catalog) {
     const classLevel = levelByIdentity.get(normalizeSpellIdentity(entry.key));
-    if (classLevel === undefined) {
+    if (classLevel === undefined || (onlyLevels !== undefined && !onlyLevels.includes(classLevel))) {
       continue;
     }
     entries.push({
@@ -379,7 +598,7 @@ export function buildSpellPickerOffering(
       // corpus row genuinely lacks it (a real `apg_spells.lst` gap).
       detail: [entry.book, entry.school, `${className} level ${classLevel}`]
         .filter((part): part is string => part !== null)
-        .join(' · '),
+        .join(' · '),      facets: spellFacets(classLevel, entry.school, domainsFor(sourceClassId.replace(/^class:/, ''), entry)),
     });
   }
 

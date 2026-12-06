@@ -3,8 +3,7 @@
   "completeness": "full",
   "data": {
     "member_types": [
-      "SpecialQuality",
-      "[redacted PI]"
+      "codex_named_unit_term_pi_blacklist_pi_screening_rs_56Reward"
     ],
     "description": "[redacted PI]",
     "key": "Diplomatic Student ~ Academy",
@@ -20,11 +19,11 @@
       },
       {
         "key": "TYPE",
-        "value": "[redacted PI]"
+        "value": "SpecialQuality.codex_named_unit_term_pi_blacklist_pi_screening_rs_56Reward"
       },
       {
         "key": "PREABILITY",
-        "value": "[redacted PI]"
+        "value": "1,CATEGORY=Special Ability,codex_named_unit_term_pi_blacklist_pi_screening_rs_56 ~ Academy"
       },
       {
         "key": "DESCISPI",

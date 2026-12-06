@@ -1,0 +1,12 @@
+codex verify — mode: --only, jobs: 2
+repo:  /home/ubuntu/workspace/repos/codex/.worktrees/stc45-editor
+logs:  /tmp/codex-verify-36nOvy
+---------------------------------------------------------------
+==> slow-list-check — python3 scripts/slow_tier.py check
+    PASS  slow-list-check  (slow tier: 370 listed tests, every one marked)
+---------------------------------------------------------------
+SUMMARY
+  passed:  1  slow-list-check
+
+RESULT: PASS
+logs in /tmp/codex-verify-36nOvy

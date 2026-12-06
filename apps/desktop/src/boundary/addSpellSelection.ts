@@ -18,11 +18,19 @@ import type { CreateCharacterOutcome } from './loadCreateCharacter';
 /** Mirrors `AcquisitionModeDto` in `character_hub.rs` — a bare string on the wire, not an object. */
 export type AcquisitionModeDto = 'Known' | 'Prepared' | 'Granted';
 
+/**
+ * Mirrors `SpellWayIn` in `character_ledger.rs`: how a spell goes into a spellbook. "add" is the
+ * class's own new spells, capped per level and only at a level it casts now; "copy" is from a found
+ * spellbook or scroll, uncapped and at any level on the class list. Left out, the backend reads "add".
+ */
+export type SpellWayInDto = 'add' | 'copy';
+
 export interface AddSpellSelectionRequest {
   characterId: string;
   spellId: string;
   sourceClassId: string;
   acquisitionMode: AcquisitionModeDto;
+  wayIn?: SpellWayInDto;
   savedAt: string;
 }
 

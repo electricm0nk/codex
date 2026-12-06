@@ -1,0 +1,11 @@
+run_tests.sh: running here (test-01 held, test-02 held)
+   Compiling codex-desktop v0.45.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-spells/apps/desktop/src-tauri)
+    Finished `test` profile [optimized] target(s) in 1m 04s
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/codex_desktop-101a584240131c41)
+
+running 2 tests
+test character_ledger::tests::the_level_history_serves_each_spells_way_in ... ok
+test character_ledger::tests::ledger_migration_every_class_with_a_spell_list_can_place_a_spell ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 1541 filtered out; finished in 21.51s
+

@@ -34,7 +34,7 @@ pub fn name_campaign(sources: &SheetSources) -> SheetBlock {
 /// under the heading Details: the Details panel's fields as a form (`detail` rows: Alignment …
 /// Eyes from the bio, Size and Vision as the panel shows them, Race, Class and level, Player; an
 /// empty field prints its label over a blank line); then the Biography tab's text and each
-/// campaign's description (`text` rows, a paragraph per line; an
+/// campaign's description (`text` rows, their Markdown as `markdown.rs` reads it; an
 /// empty Biography and no campaign print nothing). The look ends the page with ruled lines.
 pub fn character_details(sources: &SheetSources) -> SheetBlock {
     let summary = &sources.loaded.summary;
@@ -57,7 +57,7 @@ pub fn character_details(sources: &SheetSources) -> SheetBlock {
     ];
     let mut rows: Vec<SheetRow> = details.into_iter().map(|(label, value)| SheetRow::new(label, [value]).of_kind("detail")).collect();
     // The Bio page prints only when its box is ticked (E4.1), so its notes always join its details.
-    let text = |label: &str, body: &str| SheetRow::new(label, Vec::<String>::new()).with_notes(body.lines().map(str::to_owned)).of_kind("text");
+    let text = |label: &str, body: &str| SheetRow::new(label, Vec::<String>::new()).with_markdown(body).of_kind("text");
     if !bio.biography.trim().is_empty() {
         rows.push(text("Biography", &bio.biography));
     }
@@ -118,7 +118,7 @@ pub fn square_block(sources: &SheetSources) -> SheetBlock {
     // area, then the max beside it.
     let mut rows = vec![
         SheetRow::new("Current", [write_in()]),
-        line(sources, "Max", vec![max], "hit_points.max"),
+        SheetRow::new("Max", [max]).derived([sources.derivation_of("hit_points.max"), sources.grant_steps("hit_points")].concat()),
         SheetRow::new("Nonlethal", [write_in()]),
     ];
     rows.extend([
@@ -358,7 +358,7 @@ pub fn abilities(sources: &SheetSources) -> SheetBlock {
     let modifiers = sources.loaded.snapshot.as_ref().map(|s| &s.ability_modifiers);
     let ability = |label: &str, key: &str, score: i16, modifier: Option<i16>| {
         SheetRow::new(label, [score.to_string(), with_sign(modifier)])
-            .derived(sources.derivation_of(&format!("ability_modifier.{key}")))
+            .derived([sources.derivation_of(&format!("ability_modifier.{key}")), sources.grant_steps(&format!("ability:{key}"))].concat())
     };
     SheetBlock::new(
         "Abilities",

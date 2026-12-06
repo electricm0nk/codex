@@ -1,0 +1,1141 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "apg/summoner_spell_list/SUMMONER_SPELL_LIST",
+  "licence": {
+    "license": "OGL",
+    "book": "apg",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    [
+      "Ablative Barrier",
+      2
+    ],
+    [
+      "Acid Pit",
+      4
+    ],
+    [
+      "Acid Splash",
+      0
+    ],
+    [
+      "Adjustable Polymorph",
+      4
+    ],
+    [
+      "Agonize",
+      3
+    ],
+    [
+      "Air Breathing",
+      3
+    ],
+    [
+      "Alarm",
+      1
+    ],
+    [
+      "Alter Self",
+      2
+    ],
+    [
+      "Ant Haul",
+      1
+    ],
+    [
+      "Ant Haul (Communal)",
+      2
+    ],
+    [
+      "Antipathy",
+      6
+    ],
+    [
+      "Apport Animal",
+      3
+    ],
+    [
+      "Aquatic Cavalry",
+      2
+    ],
+    [
+      "Aqueous Orb",
+      3
+    ],
+    [
+      "Arcane Mark",
+      0
+    ],
+    [
+      "Assume Appearance",
+      3
+    ],
+    [
+      "Assume Appearance (Greater)",
+      4
+    ],
+    [
+      "Baleful Polymorph",
+      4
+    ],
+    [
+      "Banishment",
+      5
+    ],
+    [
+      "Baphomet's Blessing",
+      4
+    ],
+    [
+      "Barbed Chains",
+      1
+    ],
+    [
+      "Barkskin",
+      2
+    ],
+    [
+      "Bear's Endurance",
+      2
+    ],
+    [
+      "Bear's Endurance (Mass)",
+      4
+    ],
+    [
+      "Binding",
+      6
+    ],
+    [
+      "Black Tentacles",
+      3
+    ],
+    [
+      "Blood Armor",
+      2
+    ],
+    [
+      "Blur",
+      2
+    ],
+    [
+      "Blurred Movement",
+      1
+    ],
+    [
+      "Bull's Strength",
+      2
+    ],
+    [
+      "Bull's Strength (Mass)",
+      4
+    ],
+    [
+      "Cat's Grace",
+      2
+    ],
+    [
+      "Cat's Grace (Mass)",
+      4
+    ],
+    [
+      "Caustic Blood",
+      4
+    ],
+    [
+      "Charm Monster",
+      3
+    ],
+    [
+      "Charm Monster (Mass)",
+      6
+    ],
+    [
+      "Compel Hostility",
+      1
+    ],
+    [
+      "Conjuration Foil",
+      3
+    ],
+    [
+      "Conjure Black Pudding",
+      5
+    ],
+    [
+      "Conjure Carriage",
+      3
+    ],
+    [
+      "Contact Entity I",
+      2
+    ],
+    [
+      "Contact Entity II",
+      3
+    ],
+    [
+      "Contact Entity III",
+      4
+    ],
+    [
+      "Contact Entity IV",
+      6
+    ],
+    [
+      "Contact Other Plane",
+      4
+    ],
+    [
+      "Control Summoned Creature",
+      3
+    ],
+    [
+      "Corrosive Touch",
+      1
+    ],
+    [
+      "Create Demiplane",
+      6
+    ],
+    [
+      "Create Demiplane (Lesser)",
+      5
+    ],
+    [
+      "Create Pit",
+      2
+    ],
+    [
+      "Creeping Doom",
+      5
+    ],
+    [
+      "Creeping Ice",
+      3
+    ],
+    [
+      "Cushioning Bands",
+      2
+    ],
+    [
+      "Dark Whispers",
+      2
+    ],
+    [
+      "Daze",
+      0
+    ],
+    [
+      "Daze (Mass)",
+      4
+    ],
+    [
+      "Daze Monster",
+      1
+    ],
+    [
+      "Detect Magic",
+      0
+    ],
+    [
+      "Detect Magic (Greater)",
+      2
+    ],
+    [
+      "Detect Thoughts",
+      2
+    ],
+    [
+      "Devolution",
+      3
+    ],
+    [
+      "Dimension Door",
+      3
+    ],
+    [
+      "Dimensional Anchor",
+      3
+    ],
+    [
+      "Dimensional Bounce",
+      6
+    ],
+    [
+      "Dimensional Lock",
+      6
+    ],
+    [
+      "Discern Location",
+      6
+    ],
+    [
+      "Dismissal",
+      4
+    ],
+    [
+      "Dispel Magic",
+      3
+    ],
+    [
+      "Dispel Magic (Greater)",
+      5
+    ],
+    [
+      "Displacement",
+      3
+    ],
+    [
+      "Dominate Monster",
+      6
+    ],
+    [
+      "Eagle Aerie",
+      6
+    ],
+    [
+      "Eagle's Splendor",
+      2
+    ],
+    [
+      "Eagle's Splendor (Mass)",
+      4
+    ],
+    [
+      "Eaglesoul",
+      5
+    ],
+    [
+      "Endure Elements",
+      1
+    ],
+    [
+      "Energy Siege Shot",
+      5
+    ],
+    [
+      "Energy Siege Shot (Greater)",
+      6
+    ],
+    [
+      "Enlarge Person",
+      1
+    ],
+    [
+      "Enlarge Person (Mass)",
+      3
+    ],
+    [
+      "Ethereal Jaunt",
+      5
+    ],
+    [
+      "Evolution Surge",
+      3
+    ],
+    [
+      "Evolution Surge (Greater)",
+      4
+    ],
+    [
+      "Evolution Surge (Lesser)",
+      2
+    ],
+    [
+      "Expeditious Retreat",
+      1
+    ],
+    [
+      "Feather Fall",
+      1
+    ],
+    [
+      "Fey Gate",
+      6
+    ],
+    [
+      "Fire Shield",
+      3
+    ],
+    [
+      "Flesh Wall",
+      5
+    ],
+    [
+      "Fleshwarping Swarm",
+      3
+    ],
+    [
+      "Fly",
+      3
+    ],
+    [
+      "Fox's Cunning",
+      2
+    ],
+    [
+      "Fox's Cunning (Mass)",
+      4
+    ],
+    [
+      "Frost Mammoth",
+      6
+    ],
+    [
+      "Geniekind",
+      5
+    ],
+    [
+      "Glide",
+      2
+    ],
+    [
+      "Glitterdust",
+      2
+    ],
+    [
+      "Glue Seal",
+      1
+    ],
+    [
+      "Grease",
+      1
+    ],
+    [
+      "Guidance",
+      0
+    ],
+    [
+      "Hammer of Mending",
+      5
+    ],
+    [
+      "Haste",
+      2
+    ],
+    [
+      "Heroism",
+      3
+    ],
+    [
+      "Heroism (Greater)",
+      5
+    ],
+    [
+      "Hold Monster",
+      4
+    ],
+    [
+      "Hollow Heroism",
+      4
+    ],
+    [
+      "Hostile Juxtaposition",
+      4
+    ],
+    [
+      "Hostile Juxtaposition (Greater)",
+      6
+    ],
+    [
+      "Hungry Pit",
+      5
+    ],
+    [
+      "Ice Crystal Teleport",
+      5
+    ],
+    [
+      "Icicle Dagger",
+      1
+    ],
+    [
+      "Identify",
+      1
+    ],
+    [
+      "Incendiary Cloud",
+      6
+    ],
+    [
+      "Infernal Challenger",
+      3
+    ],
+    [
+      "Infernal Healing",
+      1
+    ],
+    [
+      "Infernal Healing (Greater)",
+      4
+    ],
+    [
+      "Insect Plague",
+      4
+    ],
+    [
+      "Insect Spies",
+      3
+    ],
+    [
+      "Insect Spies (Greater)",
+      6
+    ],
+    [
+      "Instant Portrait",
+      1
+    ],
+    [
+      "Invisibility",
+      2
+    ],
+    [
+      "Invisibility (Greater)",
+      3
+    ],
+    [
+      "Invisibility (Mass)",
+      5
+    ],
+    [
+      "Jump",
+      1
+    ],
+    [
+      "Jury-Rig",
+      1
+    ],
+    [
+      "Lend Path",
+      4
+    ],
+    [
+      "Leshy Swarm",
+      3
+    ],
+    [
+      "Levitate",
+      2
+    ],
+    [
+      "Life Conduit",
+      1
+    ],
+    [
+      "Life Conduit (Greater)",
+      5
+    ],
+    [
+      "Life Conduit (Improved)",
+      3
+    ],
+    [
+      "Light",
+      0
+    ],
+    [
+      "Lighten Object",
+      1
+    ],
+    [
+      "Lighten Object (Mass)",
+      5
+    ],
+    [
+      "Locate Creature",
+      3
+    ],
+    [
+      "Locate Gate",
+      5
+    ],
+    [
+      "Long Arm",
+      1
+    ],
+    [
+      "Mad Monkeys",
+      3
+    ],
+    [
+      "Mage Armor",
+      1
+    ],
+    [
+      "Mage Hand",
+      0
+    ],
+    [
+      "Mage's Decree",
+      5
+    ],
+    [
+      "Mage's Faithful Hound",
+      4
+    ],
+    [
+      "Magic Circle against Chaos",
+      3
+    ],
+    [
+      "Magic Circle against Evil",
+      3
+    ],
+    [
+      "Magic Circle against Good",
+      3
+    ],
+    [
+      "Magic Circle against Law",
+      3
+    ],
+    [
+      "Magic Fang",
+      1
+    ],
+    [
+      "Magic Fang (Greater)",
+      3
+    ],
+    [
+      "Magic Jar",
+      4
+    ],
+    [
+      "Magic Mouth",
+      1
+    ],
+    [
+      "Major Creation",
+      4
+    ],
+    [
+      "Marionette Possession",
+      3
+    ],
+    [
+      "Maze",
+      6
+    ],
+    [
+      "Mending",
+      0
+    ],
+    [
+      "Message",
+      0
+    ],
+    [
+      "Mind Swap",
+      5
+    ],
+    [
+      "Minor Creation",
+      3
+    ],
+    [
+      "Misdirection",
+      2
+    ],
+    [
+      "Mount",
+      1
+    ],
+    [
+      "Mount (Communal)",
+      2
+    ],
+    [
+      "Murderous Crow",
+      1
+    ],
+    [
+      "Night of Blades",
+      3
+    ],
+    [
+      "Nondetection",
+      3
+    ],
+    [
+      "Obsidian Flow",
+      3
+    ],
+    [
+      "Open/Close",
+      0
+    ],
+    [
+      "Overland Flight",
+      4
+    ],
+    [
+      "Overstimulate",
+      2
+    ],
+    [
+      "Owl's Wisdom",
+      2
+    ],
+    [
+      "Owl's Wisdom (Mass)",
+      4
+    ],
+    [
+      "Pack Empathy",
+      3
+    ],
+    [
+      "Pellet Blast",
+      3
+    ],
+    [
+      "Phantom Chariot",
+      3
+    ],
+    [
+      "Phantom Steed",
+      2
+    ],
+    [
+      "Phantom Steed (Communal)",
+      3
+    ],
+    [
+      "Planar Adaptation",
+      5
+    ],
+    [
+      "Planar Adaptation (Mass)",
+      6
+    ],
+    [
+      "Planar Binding",
+      5
+    ],
+    [
+      "Planar Binding (Greater)",
+      6
+    ],
+    [
+      "Planar Binding (Lesser)",
+      4
+    ],
+    [
+      "Planar Inquiry",
+      3
+    ],
+    [
+      "Plane Shift",
+      5
+    ],
+    [
+      "Plundered Power",
+      6
+    ],
+    [
+      "Possession",
+      5
+    ],
+    [
+      "Protection from Arrows",
+      2
+    ],
+    [
+      "Protection from Arrows (Communal)",
+      3
+    ],
+    [
+      "Protection from Chaos",
+      1
+    ],
+    [
+      "Protection from Chaos (Communal)",
+      2
+    ],
+    [
+      "Protection from Energy",
+      3
+    ],
+    [
+      "Protection from Energy (Communal)",
+      4
+    ],
+    [
+      "Protection from Evil",
+      1
+    ],
+    [
+      "Protection from Evil (Communal)",
+      2
+    ],
+    [
+      "Protection from Good",
+      1
+    ],
+    [
+      "Protection from Good (Communal)",
+      2
+    ],
+    [
+      "Protection from Law",
+      1
+    ],
+    [
+      "Protection from Law (Communal)",
+      2
+    ],
+    [
+      "Protection from Spells",
+      6
+    ],
+    [
+      "Purified Calling",
+      4
+    ],
+    [
+      "Quick Change",
+      2
+    ],
+    [
+      "Rage",
+      3
+    ],
+    [
+      "Rain of Frogs",
+      3
+    ],
+    [
+      "Ray of Sickening",
+      1
+    ],
+    [
+      "Read Magic",
+      0
+    ],
+    [
+      "Reduce Person",
+      1
+    ],
+    [
+      "Reduce Person (Mass)",
+      3
+    ],
+    [
+      "Rejuvenate Eidolon",
+      3
+    ],
+    [
+      "Rejuvenate Eidolon (Greater)",
+      5
+    ],
+    [
+      "Rejuvenate Eidolon (Lesser)",
+      1
+    ],
+    [
+      "Repulsion",
+      5
+    ],
+    [
+      "Resist Energy",
+      2
+    ],
+    [
+      "Resist Energy (Communal)",
+      3
+    ],
+    [
+      "Resistance",
+      0
+    ],
+    [
+      "Restore Eidolon",
+      3
+    ],
+    [
+      "Restore Eidolon (Lesser)",
+      2
+    ],
+    [
+      "Riding Possession",
+      4
+    ],
+    [
+      "See Invisibility",
+      2
+    ],
+    [
+      "Seek Shelter",
+      4
+    ],
+    [
+      "Seek Thoughts",
+      3
+    ],
+    [
+      "Selective Alarm",
+      3
+    ],
+    [
+      "Sending",
+      4
+    ],
+    [
+      "Sequester",
+      5
+    ],
+    [
+      "Shackle",
+      2
+    ],
+    [
+      "Share Glory",
+      2
+    ],
+    [
+      "Shared Sacrifice",
+      3
+    ],
+    [
+      "Shield",
+      1
+    ],
+    [
+      "Shield Companion",
+      3
+    ],
+    [
+      "Simulacrum",
+      5
+    ],
+    [
+      "Slow",
+      2
+    ],
+    [
+      "Snowball",
+      1
+    ],
+    [
+      "Spell Turning",
+      5
+    ],
+    [
+      "Spider Climb",
+      2
+    ],
+    [
+      "Spider Climb (Communal)",
+      3
+    ],
+    [
+      "Spiked Pit",
+      3
+    ],
+    [
+      "Stoneskin",
+      3
+    ],
+    [
+      "Stoneskin (Communal)",
+      4
+    ],
+    [
+      "Straitjacket",
+      5
+    ],
+    [
+      "Summon Eidolon",
+      2
+    ],
+    [
+      "Summon Flight of Eagles",
+      6
+    ],
+    [
+      "Summon Minor Monster",
+      1
+    ],
+    [
+      "Summon Monster I",
+      1
+    ],
+    [
+      "Summon Monster II",
+      2
+    ],
+    [
+      "Summon Monster IV",
+      3
+    ],
+    [
+      "Summon Monster V",
+      4
+    ],
+    [
+      "Summon Monster VII",
+      5
+    ],
+    [
+      "Summon Monster VIII",
+      6
+    ],
+    [
+      "Summon Swarm",
+      2
+    ],
+    [
+      "Summoner Conduit",
+      4
+    ],
+    [
+      "Sundered Serpent Coil",
+      3
+    ],
+    [
+      "Swarm of Fangs",
+      3
+    ],
+    [
+      "Sympathy",
+      6
+    ],
+    [
+      "Tar Pool",
+      5
+    ],
+    [
+      "Teleport",
+      4
+    ],
+    [
+      "Teleport (Greater)",
+      5
+    ],
+    [
+      "Teleportation Circle",
+      6
+    ],
+    [
+      "Thaumaturgic Circle",
+      4
+    ],
+    [
+      "Time Shudder",
+      2
+    ],
+    [
+      "Tongues",
+      3
+    ],
+    [
+      "Tongues (Communal)",
+      4
+    ],
+    [
+      "Trade Items",
+      3
+    ],
+    [
+      "Transmogrify",
+      4
+    ],
+    [
+      "Treacherous Teleport",
+      6
+    ],
+    [
+      "True Seeing",
+      5
+    ],
+    [
+      "Twisted Space",
+      2
+    ],
+    [
+      "Unfetter",
+      1
+    ],
+    [
+      "Unseen Servant",
+      1
+    ],
+    [
+      "Urban Step",
+      3
+    ],
+    [
+      "Vengeful Stinger",
+      5
+    ],
+    [
+      "Ventriloquism",
+      1
+    ],
+    [
+      "Vitriolic Mist",
+      4
+    ],
+    [
+      "Walk through Space",
+      6
+    ],
+    [
+      "Wall of Fire",
+      3
+    ],
+    [
+      "Wall of Ice",
+      3
+    ],
+    [
+      "Wall of Iron",
+      5
+    ],
+    [
+      "Wall of Stone",
+      4
+    ],
+    [
+      "Warding Weapon",
+      2
+    ],
+    [
+      "Water Breathing",
+      3
+    ],
+    [
+      "Web Shelter",
+      2
+    ],
+    [
+      "Whip of Ants",
+      6
+    ],
+    [
+      "Whip of Centipedes",
+      5
+    ],
+    [
+      "Whip of Spiders",
+      2
+    ],
+    [
+      "Wind Wall",
+      2
+    ],
+    [
+      "Wooden Wing Shield",
+      4
+    ],
+    [
+      "Wreath of Blades",
+      5
+    ]
+  ]
+}

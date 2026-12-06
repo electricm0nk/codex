@@ -1,0 +1,11 @@
+{
+ "sample": "cargo test -p codex-ingest --lib (736 passed, 12 ignored, both hosts)",
+ "command": "bash scripts/run_tests.sh -- cargo test -p codex-ingest --lib (guest: test-01 free; local: both guest locks held by hand)",
+ "sha": "49a6ec3b72ae818a8e25f27bed975af638e7d2c5",
+ "guest_test_01": {"nproc": 4, "free_g_total": 15, "cold_door_seconds": 183, "cold_note": "first sync (full git bundle) + crate download + build 1m 10s", "warm_door_seconds": 15, "warm_test_seconds": 12.07},
+ "guest_test_02": {"nproc": 4, "free_g_total": 15},
+ "local_hermes": {"nproc": 24, "free_g_total": 122, "first_door_seconds": 228, "first_note": "build 3m 00s in /home/ubuntu/cargo-target/stc45-main", "warm_door_seconds": 36, "warm_test_seconds": 35.15},
+ "busy": true,
+ "busy_evidence": "this box was not quiet: 1 other cargo process (pgrep -x cargo | awk 'END{print NR}' -> 1) and load average 9.93 -> 20.90 (uptime) across the local runs; the guests ran no other cargo",
+ "sources": ["guest_run1.summary.log", "guest_run2.summary.log", "local_run1.summary.log", "local_run2.summary.log", "results/*.json"]
+}

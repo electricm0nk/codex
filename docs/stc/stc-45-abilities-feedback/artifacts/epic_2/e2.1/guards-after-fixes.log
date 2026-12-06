@@ -1,0 +1,8 @@
+    PASS  corpus-bundle  (files_copied=14029 pattern_sync=ok scoped_residue_hits=0 full_gate=live_files=0 live_hits=0 verdict=PASS)
+    PASS  token-coverage  (non_done=0 tokened=0 token_less=0 refused=0 refused_non_done=0 token_types=232 shapes=0 verdict=PASS)
+    PASS  pi-sweep  (12 hits over src/rules_core/rules_catalog (1) + data/rules_tables (11), 11 baseline rows, 0 package stamps disagree)
+    PASS  declared-pi-audit  (clean)
+    PASS  test-inventory  (8 selftest cases; ok: 1352 units = 1352 inventory rows)
+    PASS  package-name-guard  (no class rose above the baseline)
+    PASS  doc-links  (0 broken relative links in docs/**/*.md)
+RESULT: PASS

@@ -61,6 +61,8 @@ interface Pending {
   row: GearRow;
   location?: LocationDto;
   targetLabel?: string;
+  /** A Discard of a container that holds something: the form asks "Empty first?" (`decisions.md §6`). */
+  filled?: boolean;
 }
 
 export interface GearSetActions {
@@ -86,7 +88,8 @@ export interface GearPanelsProps {
   onSell: (row: GearRow, quantity?: number, negotiatedGp?: number) => void;
   /** The sell window's bundle price for a row (`sellBundleGp`); `null` when none is listed. */
   loadSellPrice: (row: GearRow) => Promise<number | null>;
-  onDiscard: (row: GearRow, quantity?: number) => void;
+  /** `emptyFirst`: the answer to "Empty first?", given only for a container that holds something. */
+  onDiscard: (row: GearRow, quantity?: number, emptyFirst?: boolean) => void;
   onSets: GearSetActions;
   /** Customize's Save: names `copy` `text` (blank restores the record's name). */
   onCustomizeName: (copy: CopyKeyDto, text: string) => void;
@@ -183,23 +186,24 @@ function MoveToMenu(props: { model: GearModel; row: GearRow; busy: boolean; onCh
 }
 
 /** The inline "how many?" (and Discard's confirm) under a row; Sell has its own window. */
-function PendingForm(props: { pending: Pending; busy: boolean; onConfirm: (quantity?: number) => void; onCancel: () => void }) {
+function PendingForm(props: { pending: Pending; busy: boolean; onConfirm: (quantity?: number, emptyFirst?: boolean) => void; onCancel: () => void }) {
   const held = props.pending.row.held;
   const prompt = quantityPrompt(held);
   const [count, setCount] = useState(String(held.quantity));
   const [error, setError] = useState<string | null>(null);
   const verb = { move: `Move to ${props.pending.targetLabel ?? ''}`.trim(), drop: 'Drop', sell: 'Sell', discard: 'Discard' }[props.pending.kind];
-  const confirm = () => {
+  const confirm = (emptyFirst?: boolean) => {
     const quantity = prompt ? parseQuantity(count, held) : undefined;
     if (typeof quantity === 'string') {
       setError(quantity);
       return;
     }
-    props.onConfirm(quantity);
+    props.onConfirm(quantity, emptyFirst);
   };
+  const asks = props.pending.kind === 'discard' && props.pending.filled === true;
   return (
     <div role="group" aria-label={`${verb} ${props.pending.row.label}`} style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', padding: '0.25rem 0 0.4rem 1rem' }}>
-      {props.pending.kind === 'discard' ? <span style={{ fontSize: '0.75rem' }}>{`Discard ${props.pending.row.label} for nothing?`}</span> : null}
+      {props.pending.kind === 'discard' ? <span style={{ fontSize: '0.75rem' }}>{`Discard ${props.pending.row.label} for nothing?${asks ? ' Empty first?' : ''}`}</span> : null}
       {prompt ? (
         <label style={{ fontSize: '0.75rem' }}>
           How many?{' '}
@@ -207,9 +211,20 @@ function PendingForm(props: { pending: Pending; busy: boolean; onConfirm: (quant
           {` of ${prompt.max}`}
         </label>
       ) : null}
-      <button type="button" disabled={props.busy} onClick={confirm} style={button}>
-        {verb}
-      </button>
+      {asks ? (
+        <>
+          <button type="button" data-testid="gear-discard-empty-first-yes" aria-label="Yes: move the contents to Carried, then discard" disabled={props.busy} onClick={() => confirm(true)} style={button}>
+            Yes
+          </button>
+          <button type="button" data-testid="gear-discard-empty-first-no" aria-label="No: discard it and everything in it" disabled={props.busy} onClick={() => confirm(false)} style={button}>
+            No
+          </button>
+        </>
+      ) : (
+        <button type="button" disabled={props.busy} onClick={() => confirm()} style={button}>
+          {verb}
+        </button>
+      )}
       <button type="button" onClick={props.onCancel} style={button}>
         Cancel
       </button>
@@ -323,7 +338,7 @@ export function GearPanels(props: GearPanelsProps) {
       props.onDrop(next.row);
     }
   };
-  const confirm = (quantity?: number, negotiatedGp?: number) => {
+  const confirm = (quantity?: number, negotiatedGp?: number, emptyFirst?: boolean) => {
     if (!pending) {
       return;
     }
@@ -339,12 +354,12 @@ export function GearPanels(props: GearPanelsProps) {
         props.onSell(pending.row, quantity, negotiatedGp);
         break;
       case 'discard':
-        props.onDiscard(pending.row, quantity);
+        props.onDiscard(pending.row, quantity, emptyFirst);
         break;
     }
   };
   const formAt = (at: string) =>
-    pending && pending.kind !== 'sell' && pending.at === at ? <PendingForm key={`${pending.kind}-${at}`} pending={pending} busy={props.busy} onConfirm={confirm} onCancel={() => setPending(null)} /> : null;
+    pending && pending.kind !== 'sell' && pending.at === at ? <PendingForm key={`${pending.kind}-${at}`} pending={pending} busy={props.busy} onConfirm={(quantity, emptyFirst) => confirm(quantity, undefined, emptyFirst)} onCancel={() => setPending(null)} /> : null;
   // Drag (`decisions.md §14`, SD-g): HTML5 only. `dragover` cannot read the drag data, so the dragged
   // row's id is kept here too; the drop itself reads the data.
   const dragging = useRef('');
@@ -444,7 +459,7 @@ export function GearPanels(props: GearPanelsProps) {
               Sell
             </button>
           )}
-          <button type="button" data-testid="gear-discard" aria-label={`Discard ${row.label}`} disabled={props.busy} onClick={() => run({ kind: 'discard', row }, at)} style={button}>
+          <button type="button" data-testid="gear-discard" aria-label={`Discard ${row.label}`} disabled={props.busy} onClick={() => run({ kind: 'discard', row, filled: item.children.length > 0 }, at)} style={button}>
             Discard
           </button>
         </span>
@@ -693,7 +708,7 @@ export function GearScreen(props: GearScreenProps) {
         }
         return sellBundleGp(held, (await props.describe(held.copies[0])).entry.costGp, null);
       }}
-      onDiscard={(row, quantity) => write((savedAt) => discardEquipmentCopy({ characterId, copy: row.held.copies[0], quantity, savedAt }))}
+      onDiscard={(row, quantity, emptyFirst) => write((savedAt) => discardEquipmentCopy({ characterId, copy: row.held.copies[0], quantity, emptyFirst, savedAt }))}
       onCustomizeName={(copy, text) => write(() => renameEquipmentCopy(renameRequest(characterId, copy, text)))}
       onCustomizeModifier={props.onPickModifier}
       onSets={{

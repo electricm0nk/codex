@@ -1,0 +1,41 @@
+run_tests.sh: running on guest test-02 at 60822216fba2684734a9b1614099fb8a0a49a4ae plus the uncommitted tree
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/codex_desktop-6203695e8f564525)
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_a_committed_ledger_row_that_is_not_ruled_is_refused - should panic ... ok
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_a_value_the_sheet_lacks_is_a_difference_and_is_named ... ok
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_every_build_is_compared_before_the_gate_fails ... ok
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_pf_goldielocks ... ok
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_the_lists_hold_the_committed_number_and_name_known_builds ... ok
+test character_hub::tests::ambidextrous_two_daggers_with_two_weapon_fighting_take_minus_2_each ... ok
+test corpus_bundle_parity_test::sanitised_corpus_bundle_has_the_same_race_equipment_and_spell_population_as_the_raw_corpus ... ok
+test sf_oracle_parity::tests::sf_oracle_parity_every_difference_is_explained ... ok
+test sf_oracle_parity::tests::sf_oracle_parity_the_not_in_oracle_list_is_current ... ok
+test result: ok. 1319 passed; 0 failed; 227 ignored; 0 measured; 0 filtered out; finished in 189.89s
+     Running tests/build_script_git_head.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/build_script_git_head-fc81ae7c11fd8827)
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/every_character_root_writer_mirrors.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/every_character_root_writer_mirrors-5accd3138d9a04e7)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+     Running tests/market_counts.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/market_counts-0973cc3d68844522)
+test result: ok. 117 passed; 0 failed; 25 ignored; 0 measured; 0 filtered out; finished in 19.17s
+     Running tests/market_price_census.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/market_price_census-a190474585fb1046)
+test result: ok. 119 passed; 0 failed; 25 ignored; 0 measured; 0 filtered out; finished in 22.94s
+     Running tests/old_save_loads_unchanged.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/old_save_loads_unchanged-81fa274c39849f3f)
+     Running tests/packaged_resources.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/packaged_resources-b909b75b9c599f0b)
+test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+DESKTOP_PLAIN_EXIT=0
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/codex_desktop-6203695e8f564525)
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_every_build_is_compared_before_the_gate_fails ... ok
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_operator_file ... ok
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_a_value_the_sheet_lacks_is_a_difference_and_is_named ... ok
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_a_committed_ledger_row_that_is_not_ruled_is_refused - should panic ... ok
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_pf_goldielocks ... ok
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_pf_rogue ... ok
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_the_lists_hold_the_committed_number_and_name_known_builds ... ok
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_pf_cleric ... ok
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_pf_paladin ... ok
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_two_weapons_in_hand_are_read_as_each_hands_attack ... ok
+test character_hub::tests::ambidextrous_house_rule_removes_the_off_hand_penalty_from_the_off_hand_attack_row ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_weapons_print_each_attack_the_range_bands_and_the_firearm_lines ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_weapons_print_as_one_table ... ok
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_committed_characters ... ok
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 1532 filtered out; finished in 552.80s
+DESKTOP_SLOW_EXIT=0

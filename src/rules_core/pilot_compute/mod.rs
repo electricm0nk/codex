@@ -283,6 +283,7 @@ pub(crate) use generic_class_chassis::covered_classes as generic_class_chassis_c
 mod class_alchemist_investigator;
 mod class_barbarian;
 mod class_bard_skald;
+mod class_casting_tables;
 mod class_cleric;
 mod class_dispatch;
 mod class_druid_shaman;
@@ -325,7 +326,7 @@ pub fn spells_known_table(class_id: &str, class_level: u8) -> Option<Vec<Option<
         "bloodrager" => std::iter::once(None)
             .chain(class_barbarian::bloodrager_spells_known(class_level).unwrap_or_default().into_iter().map(|known| (known > 0).then_some(known)))
             .collect(),
-        _ => return None,
+        _ => return class_casting_tables::tabled_spells_known(class_id, class_level),
     })
 }
 mod untabled_base_class_features;

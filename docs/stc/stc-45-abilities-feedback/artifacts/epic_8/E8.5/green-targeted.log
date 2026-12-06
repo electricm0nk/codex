@@ -1,0 +1,112 @@
+run_tests.sh: running here (test-01 held, test-02 held)
+   Compiling codex v0.1.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-spells)
+    Finished `test` profile [optimized] target(s) in 2m 56s
+     Running unittests src/lib.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/codex-2fb0a48022bfc5b5)
+
+running 2 tests
+test rules_core::pilot_compute_corpus::item_spell_row_tests::item_spell_row_equipped_helm_gives_teleport_three_a_day ... ok
+test rules_core::pilot_compute_corpus::item_spell_row_tests::item_spell_row_absent_once_the_helm_is_put_away ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 3331 filtered out; finished in 8.10s
+
+   Compiling serde v1.0.228
+   Compiling codex v0.1.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-spells)
+   Compiling codex-ingest v0.1.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-spells/crates/codex-ingest)
+error[E0425]: cannot find function `equipment_with` in this scope
+    --> crates/codex-ingest/src/pcgen_import/ir_converter.rs:2697:21
+     |
+2697 |         let plate = equipment_with(&[
+     |                     ^^^^^^^^^^^^^^ not found in this scope
+     |
+note: function `crate::pcgen_import::ir_converter::tests::equipment_with` exists but is inaccessible
+    --> crates/codex-ingest/src/pcgen_import/ir_converter.rs:2372:5
+     |
+2372 |     fn equipment_with(tokens: &[(&str, &str)]) -> EquipmentRecord {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not accessible
+
+error[E0425]: cannot find function `equipment_with` in this scope
+    --> crates/codex-ingest/src/pcgen_import/ir_converter.rs:2702:19
+     |
+2702 |         let rod = equipment_with(&[("SPELLS", "Rod of the Alicorn|CASTERLEVEL=9|Cure Moderate Wounds|Neutralize Poison")]);
+     |                   ^^^^^^^^^^^^^^ not found in this scope
+     |
+note: function `crate::pcgen_import::ir_converter::tests::equipment_with` exists but is inaccessible
+    --> crates/codex-ingest/src/pcgen_import/ir_converter.rs:2372:5
+     |
+2372 |     fn equipment_with(tokens: &[(&str, &str)]) -> EquipmentRecord {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not accessible
+
+error[E0425]: cannot find function `equipment_with` in this scope
+    --> crates/codex-ingest/src/pcgen_import/ir_converter.rs:2704:21
+     |
+2704 |         let staff = equipment_with(&[("SPELLS", "Staff of Curing|TIMES=2|TIMEUNIT=Charges|CASTERLEVEL=5|Cure Moderate Wounds")]);
+     |                     ^^^^^^^^^^^^^^ not found in this scope
+     |
+note: function `crate::pcgen_import::ir_converter::tests::equipment_with` exists but is inaccessible
+    --> crates/codex-ingest/src/pcgen_import/ir_converter.rs:2372:5
+     |
+2372 |     fn equipment_with(tokens: &[(&str, &str)]) -> EquipmentRecord {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not accessible
+
+error[E0425]: cannot find function `equipment_with` in this scope
+    --> crates/codex-ingest/src/pcgen_import/ir_converter.rs:2706:23
+     |
+2706 |         let avenger = equipment_with(&[(
+     |                       ^^^^^^^^^^^^^^ not found in this scope
+     |
+note: function `crate::pcgen_import::ir_converter::tests::equipment_with` exists but is inaccessible
+    --> crates/codex-ingest/src/pcgen_import/ir_converter.rs:2372:5
+     |
+2372 |     fn equipment_with(tokens: &[(&str, &str)]) -> EquipmentRecord {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not accessible
+
+error[E0425]: cannot find function `equipment_with` in this scope
+    --> crates/codex-ingest/src/pcgen_import/ir_converter.rs:2711:20
+     |
+2711 |         let wand = equipment_with(&[(
+     |                    ^^^^^^^^^^^^^^ not found in this scope
+     |
+note: function `crate::pcgen_import::ir_converter::tests::equipment_with` exists but is inaccessible
+    --> crates/codex-ingest/src/pcgen_import/ir_converter.rs:2372:5
+     |
+2372 |     fn equipment_with(tokens: &[(&str, &str)]) -> EquipmentRecord {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not accessible
+
+error[E0425]: cannot find function `equipment_with` in this scope
+    --> crates/codex-ingest/src/pcgen_import/ir_converter.rs:2716:22
+     |
+2716 | ...   let potion = equipment_with(&[("EQMOD", "Special Ability ~ Spell Effect / Single Use|SPELLNAME[Bless Weapon]SPELLLEVEL[1]CAS...
+     |                    ^^^^^^^^^^^^^^ not found in this scope
+     |
+note: function `crate::pcgen_import::ir_converter::tests::equipment_with` exists but is inaccessible
+    --> crates/codex-ingest/src/pcgen_import/ir_converter.rs:2372:5
+     |
+2372 |     fn equipment_with(tokens: &[(&str, &str)]) -> EquipmentRecord {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not accessible
+
+error[E0425]: cannot find function `equipment_with` in this scope
+    --> crates/codex-ingest/src/pcgen_import/ir_converter.rs:2717:22
+     |
+2717 |         let scroll = equipment_with(&[(
+     |                      ^^^^^^^^^^^^^^ not found in this scope
+     |
+note: function `crate::pcgen_import::ir_converter::tests::equipment_with` exists but is inaccessible
+    --> crates/codex-ingest/src/pcgen_import/ir_converter.rs:2372:5
+     |
+2372 |     fn equipment_with(tokens: &[(&str, &str)]) -> EquipmentRecord {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not accessible
+
+error[E0425]: cannot find function `equipment_with` in this scope
+    --> crates/codex-ingest/src/pcgen_import/ir_converter.rs:2723:24
+     |
+2723 |         let redacted = equipment_with(&[("SPELLS", "[redacted PI]")]);
+     |                        ^^^^^^^^^^^^^^ not found in this scope
+     |
+note: function `crate::pcgen_import::ir_converter::tests::equipment_with` exists but is inaccessible
+    --> crates/codex-ingest/src/pcgen_import/ir_converter.rs:2372:5
+     |
+2372 |     fn equipment_with(tokens: &[(&str, &str)]) -> EquipmentRecord {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not accessible
+
+For more information about this error, try `rustc --explain E0425`.
+error: could not compile `codex-ingest` (lib test) due to 8 previous errors

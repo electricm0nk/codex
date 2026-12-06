@@ -8,7 +8,7 @@
     "raw_tokens": [
       {
         "key": "KEY",
-        "value": "[redacted PI]"
+        "value": "Codex-Named Unit (ability_inner_sea_gods_isg_abilities_faith_lst_395)"
       },
       {
         "key": "NAMEISPI",
@@ -36,7 +36,7 @@
       },
       {
         "key": "BONUS",
-        "value": "[redacted PI]"
+        "value": "ABILITYPOOL|Versatile Performance|1|PREVARGTEQ:EvangelistBoonLVL,6"
       },
       {
         "key": "BONUS",

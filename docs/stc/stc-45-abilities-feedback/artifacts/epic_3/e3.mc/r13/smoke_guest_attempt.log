@@ -1,0 +1,9 @@
+run_tests.sh: running on guest test-01 at 7eed21f1a8887ed4226f1c34adc8456e4751fd38 plus the uncommitted tree
+App data root: /tmp/codex-ui-smoke-stc45-gear-XM2A2A/data/io.electricm0nk.codex (isolated; the real store /home/ubuntu/.local/share/io.electricm0nk.codex is never opened)
+Real store before: 0 entries, sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+Launching app for agent 'stc45-gear'...
+run.mjs: driver.sh launch failed:
+Xvfb did not come up; see /tmp/run-desktop-driver-stc45-gear.xvfb.log
+
+Removed isolated app-data root /tmp/codex-ui-smoke-stc45-gear-XM2A2A (it held 0 character(s) at the end: none).
+SMOKE_RC=1

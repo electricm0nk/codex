@@ -10,7 +10,7 @@
     "raw_tokens": [
       {
         "key": "KEY",
-        "value": "[redacted PI]"
+        "value": "Codex-Named Unit (class_feature_inner_sea_magic_ism_abilities_class_lst_341)"
       },
       {
         "key": "CATEGORY",
@@ -22,7 +22,7 @@
       },
       {
         "key": "DEFINE",
-        "value": "[redacted PI]"
+        "value": "codex_named_unit_term_pi_blacklist_pi_screening_rs_43UMDBonus|0"
       },
       {
         "key": "DESCISPI",
@@ -38,11 +38,11 @@
       },
       {
         "key": "BONUS",
-        "value": "[redacted PI]"
+        "value": "SITUATION|Use Magic Device=Divine spell trigger/completion|codex_named_unit_term_pi_blacklist_pi_screening_rs_43UMDBonus"
       },
       {
         "key": "BONUS",
-        "value": "[redacted PI]"
+        "value": "VAR|codex_named_unit_term_pi_blacklist_pi_screening_rs_43UMDBonus|SorcererLVL/2"
       },
       {
         "key": "SOURCEPAGE",

@@ -1,0 +1,59 @@
+aegis: ok
+alchemist: ok
+antipaladin: ok
+arcanist: ok
+barbarian: ok
+bard: ok
+bloodrager: ok
+brawler: ok
+cavalier: ok
+cleric: ok
+cryptic: ok
+dread: ok
+druid: ok
+fighter: ok
+gunslinger: ok
+hunter: ok
+inquisitor: ok
+investigator: ok
+kineticist: ok
+magus: ok
+marksman: ok
+medium: ok
+mesmerist: ok
+monk: FAIL
+ninja: ok
+occultist: ok
+oracle: ok
+paladin: ok
+psion: ok
+psychic: ok
+psychic_warrior: ok
+ranger: ok
+rogue: ok
+samurai: ok
+shaman: ok
+shifter: ok
+skald: ok
+slayer: ok
+sorcerer: ok
+soulknife: ok
+spiritualist: ok
+summoner: ok
+swashbuckler: ok
+tactician: ok
+unchained_barbarian: ok
+unchained_monk: ok
+unchained_rogue: ok
+unchained_summoner: ok
+vigilante: ok
+vitalist: ok
+warpriest: ok
+wilder: ok
+witch: ok
+wizard: ok
+monk: 2026-12-04T01:49:46.946398666 WARNING main CharacterManager:252 The following warnings were encountered while loading monk.pcg
+monk: 2026-12-04T01:49:46.953574535 WARNING main CharacterManager:260 * Fixed illegal value in hit points. Current character hit points: 42 not 44
+monk: 2026-12-04T01:51:14.981681133 WARNING main CharacterManager:252 The following warnings were encountered while loading monk.pcg
+monk: 2026-12-04T01:51:14.982783128 WARNING main CharacterManager:260 * Fixed illegal value in hit points. Current character hit points: 42 not 44
+54 rows: FAIL 4 load or export faults

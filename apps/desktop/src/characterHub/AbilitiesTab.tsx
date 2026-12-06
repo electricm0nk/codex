@@ -8,12 +8,17 @@ import { useState, type ReactNode } from 'react';
 export const ABILITY_SUB_TABS = ['Feats', 'Racial Abilities', 'Traits', 'Archetype', 'Background', 'Class Features', 'Misc'] as const;
 export type AbilitySubTabName = (typeof ABILITY_SUB_TABS)[number];
 
-export function AbilitiesTab(props: { panels: Record<AbilitySubTabName, ReactNode>; initial?: AbilitySubTabName }) {
-  const [active, setActive] = useState<AbilitySubTabName>(props.initial ?? 'Feats');
+/**
+ * `names` narrows the bar to the sub-tabs a game system's engine serves (the Starfinder sheet: Class
+ * Features); `panels` holds one per listed sub-tab. Omitted, the bar is Pathfinder's seven.
+ */
+export function AbilitiesTab(props: { panels: Partial<Record<AbilitySubTabName, ReactNode>>; initial?: AbilitySubTabName; names?: readonly AbilitySubTabName[] }) {
+  const names = props.names ?? ABILITY_SUB_TABS;
+  const [active, setActive] = useState<AbilitySubTabName>(props.initial ?? names[0]!);
   return (
     <div>
       <div role="tablist" aria-label="Abilities" style={{ borderBottom: '1px solid var(--color-border)', display: 'flex', flexWrap: 'wrap', gap: '0.9rem', marginBottom: '1rem' }}>
-        {ABILITY_SUB_TABS.map((name) => (
+        {names.map((name) => (
           <button
             key={name}
             type="button"

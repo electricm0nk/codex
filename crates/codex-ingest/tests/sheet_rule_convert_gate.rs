@@ -109,6 +109,54 @@ fn choice_trait_converts_to_text_with_the_choice_bound() {
     assert!(!serde_json::to_string(r).unwrap().contains('%'), "no marker survives into the rule");
 }
 
+/// A class whose name is product identity ships its own level counter under its neutral
+/// identifier (`DEFINE:codex_named_unit_class_<coordinates>LVL|0`), while its features' rows
+/// still read the source spelling (`PREVARGTEQ:<Class>LVL,2`). Every variable such a feature
+/// reads must be one the class's converted record declares, or the feature's pool lines gate on
+/// a variable nothing raises. Real records: the class at `ag_classes.lst:136` and its pool-line
+/// feature `adventurers_guide:class_feature:golden_legionnaire_legion_feats`.
+#[test]
+fn a_feature_reads_the_level_counter_its_renamed_class_declares_under_the_neutral_name() {
+    let class = convert_unit("adventurers_guide:class:golden_legionnaire");
+    let declared: BTreeSet<&String> = class.var_declares.iter().map(|(id, _)| id).collect();
+    let feature = convert_unit("adventurers_guide:class_feature:golden_legionnaire_legion_feats");
+    let read: BTreeSet<VarId> = feature.rules.iter().flat_map(|rule| rule.var_ids()).collect();
+    assert!(!read.is_empty(), "the feature's pool lines read the class's level counter");
+    let undeclared: Vec<(&VarId, Option<&String>)> = read.iter().filter(|id| !declared.contains(id)).map(|id| (id, feature.var_labels.get(id))).collect();
+    assert!(undeclared.is_empty(), "variables the feature reads that its class does not declare: {undeclared:?}");
+}
+
+/// A record whose name is product identity is named, inside another record's shipped reference,
+/// by its neutral key where its source name stood (`Special Ability|AUTOMATIC|Codex-Named Unit
+/// (<coordinates of the archetype>) ~ <feature>`). The reference resolves to the record the source
+/// row names. Real records: the archetype at `ag_abilities_class.lst:597` grants the feature at
+/// `:600`.
+#[test]
+fn a_reference_spelled_with_a_renamed_records_neutral_key_reaches_the_record_its_source_names() {
+    let archetype = convert_unit("adventurers_guide:class_feature:arcanist_archetype_magaambyan_initiate");
+    let targets: BTreeSet<&str> = archetype.grants_out.iter().map(|(target, _)| target.as_str()).collect();
+    assert!(
+        targets.contains("adventurers_guide:class_feature:magaambyan_initiate_halcyon_spell_lore"),
+        "the archetype's grant of its feature resolves; it grants {targets:?}, unresolved {:?}",
+        archetype.defects.get("unresolved-references")
+    );
+}
+
+/// A blacklist term inside a reference ships as the term's neutral key (`<group> ~
+/// codex_named_unit_term_<place> Spell Access`). The reference resolves to the record the source
+/// row names. Real records: the archetype at `ag_abilities_class.lst:881` grants the feature at
+/// `:889`.
+#[test]
+fn a_reference_spelled_with_a_terms_neutral_key_reaches_the_record_its_source_names() {
+    let archetype = convert_unit("adventurers_guide:class_feature:magus_archetype_magic_warrior");
+    let targets: BTreeSet<&str> = archetype.grants_out.iter().map(|(target, _)| target.as_str()).collect();
+    assert!(
+        targets.contains("adventurers_guide:class_feature:magic_warrior_magaambya_spell_access"),
+        "the archetype's grant of its feature resolves; it grants {targets:?}, unresolved {:?}",
+        archetype.defects.get("unresolved-references")
+    );
+}
+
 #[test]
 fn dice_literal_reads_a_modifier() {
     // The `Dice.modifier` form the design names ("1d8" + Const(2) -> "1d8+2"), on the reader

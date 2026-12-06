@@ -1,0 +1,25 @@
+run_tests.sh: running here (test-01 held, test-02 held)
+   Compiling codex-ingest v0.1.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-spells/crates/codex-ingest)
+    Finished `test` profile [optimized] target(s) in 22.83s
+     Running unittests src/lib.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/codex_ingest-9d665337e0fafc37)
+
+running 1 test
+test pcgen_import::sheet_rule::closure::tests::a_shipped_list_that_omits_a_key_of_its_base_row_reads_the_base_row ... FAILED
+
+failures:
+
+---- pcgen_import::sheet_rule::closure::tests::a_shipped_list_that_omits_a_key_of_its_base_row_reads_the_base_row stdout ----
+
+thread 'pcgen_import::sheet_rule::closure::tests::a_shipped_list_that_omits_a_key_of_its_base_row_reads_the_base_row' (223254) panicked at crates/codex-ingest/src/pcgen_import/sheet_rule/closure.rs:1346:9:
+assertion `left == right` failed
+  left: [("SPELLS", "Magic Item|TIMES=1|Dispel Magic")]
+ right: [("TYPE", "Weapon"), ("BONUS", "VAR|SR|5"), ("SPELLS", "Magic Item|TIMES=1|Dispel Magic"), ("DESC", "A sword.")]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    pcgen_import::sheet_rule::closure::tests::a_shipped_list_that_omits_a_key_of_its_base_row_reads_the_base_row
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 755 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p codex-ingest --lib`

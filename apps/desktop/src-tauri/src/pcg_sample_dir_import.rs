@@ -1,0 +1,77 @@
+//! The local samples check, app half: every `.pcg` under `$CODEX_SAMPLE_DIR` goes through the
+//! converter the sidecar runs and the app's `import_pcg_json` into a fresh root, and one line per file
+//! says saved or not, then each line of the saved notes' "Import Errors" section, or each claim-blocking
+//! message when the engine refused it. Files are named by their place in the sorted list, never by name.
+//! Unset, the output says `skipped: CODEX_SAMPLE_DIR is not set` (CI). The committed Skald/Shifter build
+//! (`tests/fixtures/pcg_characters/skald`, our own file) goes the same path on every run.
+//!
+//! **Does not cover:** PCGen's totals (`pcg_import_parity_desktop`); the screen and the print. It asserts
+//! only that the fixture saves; a sample that does not save is printed, not failed (the gate on all of
+//! them saving is a later card's).
+
+use std::path::{Path, PathBuf};
+
+use crate::character_hub::{CreateCharacterResponse, import_pcg_json, load_character_bio_at_root};
+
+// `character_hub` loads it too, privately; this module is not its child, so it loads its own copy.
+#[allow(clippy::duplicate_mod)]
+#[path = "../../../../crates/codex-ingest/tests/common/operator_samples.rs"]
+mod operator_samples;
+
+fn repo_root() -> PathBuf {
+    Path::new(env!("CARGO_MANIFEST_DIR")).join("../../..")
+}
+
+/// The lines under the notes' `Import Errors` heading, up to the next heading.
+fn import_error_lines(notes: &str) -> Vec<String> {
+    notes
+        .lines()
+        .skip_while(|line| !(line.starts_with('#') && line.trim_start_matches('#').trim() == "Import Errors"))
+        .skip(1)
+        .take_while(|line| !line.starts_with('#'))
+        .filter(|line| !line.trim().is_empty())
+        .map(|line| line.trim().to_owned())
+        .collect()
+}
+
+/// Imports one file into a fresh root under `scratch`, prints its result lines; `true` when saved.
+fn import(label: &str, pcg: &Path, scratch: &Path) -> bool {
+    let out = scratch.join("out.json");
+    let root = scratch.join("characters").join("sample");
+    let _ = std::fs::remove_dir_all(&root);
+    let result = codex_ingest::pcg_import::run(pcg, &out, &repo_root())
+        .and_then(|_| import_pcg_json(&std::fs::read_to_string(&out).map_err(|err| err.to_string())?, &root, "sample", "2026-12-04T00:00:00Z", "0.0.0-test"));
+    let (saved, lines) = match result {
+        Ok(response) => match response.outcome {
+            CreateCharacterResponse::Saved { .. } => (true, import_error_lines(&load_character_bio_at_root(&root).expect("a saved character's bio loads").notes)),
+            CreateCharacterResponse::Blocked { diagnostics } => (false, diagnostics.into_iter().filter(|d| d.claim_blocking).map(|d| d.message).collect()),
+        },
+        Err(err) => (false, vec![err]),
+    };
+    println!("{label}: {}", if saved { "saved" } else { "not saved" });
+    lines.iter().for_each(|line| println!("{label}:   {line}"));
+    saved
+}
+
+#[test]
+fn import_error_lines_reads_only_its_own_section() {
+    let notes = "Story.\n\n## Import Errors\n\n- Wand: not in our books\n- Fireball: not on the class list\n\n### Custom parts not applied\n\n- x";
+    assert_eq!(import_error_lines(notes), ["- Wand: not in our books", "- Fireball: not on the class list"]);
+    assert!(import_error_lines("no section").is_empty());
+}
+
+#[test]
+fn every_pcg_in_the_sample_dir_saves_or_says_why() {
+    let scratch = std::env::temp_dir().join(format!("codex-pcg-sample-dir-app-{}", std::process::id()));
+    std::fs::create_dir_all(&scratch).unwrap();
+    let fixture = repo_root().join("tests/fixtures/pcg_characters/skald/skald.pcg");
+    assert!(import("fixture skald", &fixture, &scratch), "the committed Skald/Shifter build saves");
+    match operator_samples::sample_dir_pcgs() {
+        None => println!("skipped: CODEX_SAMPLE_DIR is not set"),
+        Some(files) => {
+            let saved = files.iter().enumerate().filter(|(at, pcg)| import(&format!("sample {} of {}", at + 1, files.len()), pcg, &scratch)).count();
+            println!("samples: {} file results, {saved} saved", files.len());
+        }
+    }
+    let _ = std::fs::remove_dir_all(&scratch);
+}

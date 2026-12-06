@@ -1,0 +1,10 @@
+$ grep -q "^- \*\*Status:\*\* complete" .../E3.15_cycle_receipt.md
+exit=2
+$ awk -F"\t" '$5=="firearm-attack"' difference-table.tsv | awk END{print NR}
+1
+$ awk -F"\t" '$1=="gunslinger" && $2=="weapon.pistol.attack.0"' differences-sheet.tsv
+gunslinger	weapon.pistol.attack.0	4	9
+$ cat difference-count.txt
+10739
+$ awk two-weapon-penalty-not-in-the-weapon-row rows
+5

@@ -15,10 +15,8 @@ pub fn psion_power_points_total(level: u8, int_mod: i16) -> Option<i16> {
     let ladder = crate::rules_core::rules_catalog::rows::<
         crate::rules_core::rules_data_package::PowerPointsBaseRow,
     >("ultimate_psionics/psion_features/psion_power_points_total");
-    let base = ladder
-        .iter()
-        .find(|row| row.level == level.min(20))?
-        .base_power_points;
+    // Each row is the points one level adds: PCGen sums every `BasePowerPoints` row whose level is reached.
+    let base: i16 = ladder.iter().filter(|row| row.level <= level.min(20)).map(|row| row.base_power_points).sum();
     Some(base + (int_mod * i16::from(level)) / 2)
 }
 /// `PsionMaxPowerLevel`'s single `BONUS:VAR` term:
@@ -59,37 +57,39 @@ mod tests {
     fn psion_power_points_total_uses_the_base_ladder_and_int_bonus() {
         // Level 1, INT modifier 0: base 2, bonus (0*1)/2 = 0.
         assert_eq!(psion_power_points_total(1, 0), Some(2));
-        // Level 5, INT modifier 3: base 8, bonus (3*5)/2 = 7 (floor).
-        assert_eq!(psion_power_points_total(5, 3), Some(15));
-        // Level 20, INT modifier 5: base 32, bonus (5*20)/2 = 50.
-        assert_eq!(psion_power_points_total(20, 5), Some(82));
+        // Level 5, INT modifier 3: base 2+4+5+6+8 = 25, bonus (3*5)/2 = 7 (floor).
+        assert_eq!(psion_power_points_total(5, 3), Some(32));
+        // Level 20, INT modifier 5: base 343 (the ladder summed), bonus (5*20)/2 = 50.
+        assert_eq!(psion_power_points_total(20, 5), Some(393));
         // Level 0 is not a real manifester level.
         assert_eq!(psion_power_points_total(0, 3), None);
     }
 
     #[test]
-    fn psion_power_points_total_ladder_steps_at_every_named_threshold() {
+    fn psion_power_points_total_sums_the_ladder_to_the_level() {
+        // Each ladder row is the points one level adds (PCGen sums every passing
+        // `BONUS:VAR|BasePowerPoints` row); the base is the running sum, the book's own column.
         let expected: [(u8, i16); 20] = [
             (1, 2),
-            (2, 4),
-            (3, 5),
-            (4, 6),
-            (5, 8),
-            (6, 10),
-            (7, 11),
-            (8, 12),
-            (9, 14),
-            (10, 16),
-            (11, 18),
-            (12, 20),
-            (13, 21),
-            (14, 23),
-            (15, 25),
-            (16, 26),
-            (17, 29),
-            (18, 30),
-            (19, 31),
-            (20, 32),
+            (2, 6),
+            (3, 11),
+            (4, 17),
+            (5, 25),
+            (6, 35),
+            (7, 46),
+            (8, 58),
+            (9, 72),
+            (10, 88),
+            (11, 106),
+            (12, 126),
+            (13, 147),
+            (14, 170),
+            (15, 195),
+            (16, 221),
+            (17, 250),
+            (18, 280),
+            (19, 311),
+            (20, 343),
         ];
         for (level, base) in expected {
             // INT modifier 0 isolates the base ladder from the bonus term.
@@ -103,8 +103,8 @@ mod tests {
 
     #[test]
     fn psion_power_points_total_handles_a_negative_int_modifier() {
-        // Level 4, INT modifier -1: base 6, bonus (-1*4)/2 = -2.
-        assert_eq!(psion_power_points_total(4, -1), Some(4));
+        // Level 4, INT modifier -1: base 17, bonus (-1*4)/2 = -2.
+        assert_eq!(psion_power_points_total(4, -1), Some(15));
     }
 
     #[test]

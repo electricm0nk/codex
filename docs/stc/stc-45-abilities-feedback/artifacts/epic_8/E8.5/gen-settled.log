@@ -1,0 +1,5 @@
+   Compiling codex v0.1.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-spells)
+   Compiling codex-ingest v0.1.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-spells/crates/codex-ingest)
+    Finished `dev` profile [unoptimized] target(s) in 1m 37s
+     Running `/home/ubuntu/cargo-target/stc45-spells/debug/gen_settled_corpus`
+roots=40 bundles=48 records=9040 skipped=0 drifted=0 verdict=PASS

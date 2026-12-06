@@ -2238,16 +2238,6 @@
 ]
 },
 {
-"path": "data/corpus/advanced_class_guide/class_feature/special_bloodline_feat/special_bloodline_feat.json",
-"mechanism": "abilityselection",
-"target": "Internal",
-"grantor": "other",
-"owner": "Special Bloodline Feat",
-"rules": [
-"advanced_class_guide:class_feature:special_bloodline_feat"
-]
-},
-{
 "path": "data/corpus/advanced_class_guide/class_feature/spirit_guide/bonded_spirit.json",
 "mechanism": "abilitypool",
 "target": "Shaman Spirit",
@@ -7731,16 +7721,6 @@
 ]
 },
 {
-"path": "data/corpus/inner_sea_world_guide/class_feature/pentamic_faith/pentamic_faith.json",
-"mechanism": "abilitypool",
-"target": "Hellknight Domain",
-"grantor": "other",
-"owner": "Pentamic Faith",
-"rules": [
-"inner_sea_world_guide:class_feature:pentamic_faith_hk"
-]
-},
-{
 "path": "data/corpus/inner_sea_world_guide/class_feature/scion_of_magic/scion_of_magic.json",
 "mechanism": "parameter_choose",
 "target": "LANG",
@@ -7888,16 +7868,6 @@
 "owner": "Elemental Annihilator Bonus Feat",
 "rules": [
 "occult_adventures:class_feature:elemental_annihilator_bonus_feat_weapon_specialization"
-]
-},
-{
-"path": "data/corpus/occult_adventures/class_feature/gifted_adept/gifted_adept_psychic.json",
-"mechanism": "parameter_choose",
-"target": "SPELLS",
-"grantor": "other",
-"owner": "Gifted Adept",
-"rules": [
-"occult_adventures:class_feature:gifted_adept_psychic"
 ]
 },
 {

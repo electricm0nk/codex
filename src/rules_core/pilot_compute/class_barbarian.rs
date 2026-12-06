@@ -1648,7 +1648,7 @@ pub(super) fn unmet_bloodrager_known_spell_conditions(input: &CharacterInput, le
         if *count == 0 {
             continue;
         }
-        let cap = known_table[index];
+        let cap = known_table[index] + granted_spells_known(input, BLOODRAGER_CLASS_ID, index + 1);
         if *count > cap {
             unmet.push(format!(
                 "spell level {} over-known: {count} distinct spells known but only {cap} slots \
@@ -1747,7 +1747,7 @@ pub(super) fn ground_bloodrager_spell_tables(
             continue;
         }
         explanations.push(ComputationExplanation {
-            id: format!("class_spell.acg.bloodrager.spells_per_day.spell_level_{spell_level}"),
+            id: format!("class_spell.acg.bloodrager.base_spells_per_day.spell_level_{spell_level}"),
             value: *slots,
             detail: format!(
                 "Bloodrager level {level} spells per day at spell level {spell_level}: {slots}, \

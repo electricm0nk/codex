@@ -1,0 +1,42 @@
+a difference the committed list does not hold: pf_Paladin	weapon.dagger_thrown.damage	1d4	1d4+4
+a difference the committed list does not hold: pf_Paladin	weapon.stake_thrown_wood#2.attack.0	7	absent
+a difference the committed list does not hold: pf_Paladin	weapon.stake_thrown_wood#2.attack.1	2	absent
+a difference the committed list does not hold: pf_Paladin	weapon.stake_thrown_wood#2.basedamage	1d4	absent
+a difference the committed list does not hold: pf_Paladin	weapon.stake_thrown_wood#2.category	Simple-Both (Ranged)	absent
+a difference the committed list does not hold: pf_Paladin	weapon.stake_thrown_wood#2.crit	20	absent
+a difference the committed list does not hold: pf_Paladin	weapon.stake_thrown_wood#2.damage	1d4	absent
+a difference the committed list does not hold: pf_Paladin	weapon.stake_thrown_wood#2.mult	2	absent
+a difference the committed list does not hold: pf_Paladin	weapon.stake_thrown_wood#2.range	10	absent
+a difference the committed list does not hold: pf_Paladin	weapon.stake_thrown_wood.attack.1	2	absent
+a difference the committed list does not hold: pf_Paladin	weapon.stake_thrown_wood.basedamage	1d4	absent
+a difference the committed list does not hold: pf_Paladin	weapon.stake_thrown_wood.category	Simple-Both (Ranged)	absent
+a difference the committed list does not hold: pf_Paladin	weapon.stake_thrown_wood.damage	1d4	1d4+4
+a difference the committed list does not hold: pf_Paladin	weapon.stake_thrown_wood.mult	2	absent
+a difference the committed list does not hold: pf_Rogue	weapon.dagger_thrown.damage	1d3+1	1d3+2
+a listed difference is no longer measured (delete its row and lower difference-count.txt): pf_Paladin	weapon.dagger.range	0	10
+a listed difference is no longer measured (delete its row and lower difference-count.txt): pf_Paladin	weapon.dagger_thrown.attack.0	7	absent
+a listed difference is no longer measured (delete its row and lower difference-count.txt): pf_Paladin	weapon.dagger_thrown.crit	19-20	absent
+a listed difference is no longer measured (delete its row and lower difference-count.txt): pf_Paladin	weapon.dagger_thrown.damage	1d4	absent
+a listed difference is no longer measured (delete its row and lower difference-count.txt): pf_Paladin	weapon.dagger_thrown.range	10	absent
+a listed difference is no longer measured (delete its row and lower difference-count.txt): pf_Paladin	weapon.stake_thrown_wooden#2.attack.0	7	absent
+a listed difference is no longer measured (delete its row and lower difference-count.txt): pf_Paladin	weapon.stake_thrown_wooden#2.attack.1	2	absent
+a listed difference is no longer measured (delete its row and lower difference-count.txt): pf_Paladin	weapon.stake_thrown_wooden#2.basedamage	1d4	absent
+a listed difference is no longer measured (delete its row and lower difference-count.txt): pf_Paladin	weapon.stake_thrown_wooden#2.category	Simple-Both (Ranged)	absent
+a listed difference is no longer measured (delete its row and lower difference-count.txt): pf_Paladin	weapon.stake_thrown_wooden#2.crit	20	absent
+a listed difference is no longer measured (delete its row and lower difference-count.txt): pf_Paladin	weapon.stake_thrown_wooden#2.damage	1d4	absent
+a listed difference is no longer measured (delete its row and lower difference-count.txt): pf_Paladin	weapon.stake_thrown_wooden#2.mult	2	absent
+a listed difference is no longer measured (delete its row and lower difference-count.txt): pf_Paladin	weapon.stake_thrown_wooden#2.range	10	absent
+a listed difference is no longer measured (delete its row and lower difference-count.txt): pf_Paladin	weapon.stake_thrown_wooden.attack.0	7	absent
+a listed difference is no longer measured (delete its row and lower difference-count.txt): pf_Paladin	weapon.stake_thrown_wooden.attack.1	2	absent
+a listed difference is no longer measured (delete its row and lower difference-count.txt): pf_Paladin	weapon.stake_thrown_wooden.basedamage	1d4	absent
+a listed difference is no longer measured (delete its row and lower difference-count.txt): pf_Paladin	weapon.stake_thrown_wooden.category	Simple-Both (Ranged)	absent
+a listed difference is no longer measured (delete its row and lower difference-count.txt): pf_Paladin	weapon.stake_thrown_wooden.crit	20	absent
+a listed difference is no longer measured (delete its row and lower difference-count.txt): pf_Paladin	weapon.stake_thrown_wooden.damage	1d4	absent
+a listed difference is no longer measured (delete its row and lower difference-count.txt): pf_Paladin	weapon.stake_thrown_wooden.mult	2	absent
+a listed difference is no longer measured (delete its row and lower difference-count.txt): pf_Paladin	weapon.stake_thrown_wooden.range	10	absent
+a listed difference is no longer measured (delete its row and lower difference-count.txt): pf_Paladin	weapon.stake_wood.range	0	10
+a listed difference is no longer measured (delete its row and lower difference-count.txt): pf_Rogue	weapon.dagger.range	0	10
+a listed difference is no longer measured (delete its row and lower difference-count.txt): pf_Rogue	weapon.dagger_thrown.attack.0	17	absent
+a listed difference is no longer measured (delete its row and lower difference-count.txt): pf_Rogue	weapon.dagger_thrown.crit	19-20	absent
+a listed difference is no longer measured (delete its row and lower difference-count.txt): pf_Rogue	weapon.dagger_thrown.damage	1d3+1	absent
+a listed difference is no longer measured (delete its row and lower difference-count.txt): pf_Rogue	weapon.dagger_thrown.range	10	absent

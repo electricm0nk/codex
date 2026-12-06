@@ -1,0 +1,14 @@
+run_tests.sh: running on guest test-01 at 7245c1ae8f55866ec1d795cc197998fad288a4cb plus the uncommitted tree
+   Compiling thiserror v2.0.19
+   Compiling thiserror v1.0.69
+   Compiling thiserror-impl v2.0.19
+   Compiling thiserror-impl v1.0.69
+   Compiling proc-macro-error-attr v1.0.4
+   Compiling proc-macro-error v1.0.4
+   Compiling quick-error v2.0.1
+   Compiling serde_path_to_error v0.1.20
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc45-engine/debug/deps/codex_desktop-a2d431f1bbfa5243)
+test pf1_adapter::tests::a_spell_past_the_known_count_of_a_tabled_caster_is_refused_the_class_list_switch_does_not_lift_it_and_a_spells_known_grant_does ... FAILED
+thread 'pf1_adapter::tests::a_spell_past_the_known_count_of_a_tabled_caster_is_refused_the_class_list_switch_does_not_lift_it_and_a_spells_known_grant_does' (72400) panicked at src/pf1_adapter.rs:1824:78:
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1536 filtered out; finished in 0.00s
+error: test failed, to rerun pass `--bin codex-desktop`

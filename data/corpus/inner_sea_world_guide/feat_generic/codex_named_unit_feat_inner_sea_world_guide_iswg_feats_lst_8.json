@@ -20,7 +20,7 @@
       },
       {
         "key": "PREABILITY",
-        "value": "[redacted PI]"
+        "value": "4,CATEGORY=FEAT,Exotic Weapon Proficiency (codex_named_unit_term_pi_blacklist_pi_screening_rs_55 Dueling Sword),Quick Draw,Weapon Finesse,Weapon Focus (codex_named_unit_term_pi_blacklist_pi_screening_rs_55 Dueling Sword)"
       },
       {
         "key": "DESCISPI",
@@ -32,11 +32,11 @@
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "FEAT|VIRTUAL|Codex-Named Unit (feat_inner_sea_world_guide_iswg_feats_lst_8) (One-Handed)|Codex-Named Unit (feat_inner_sea_world_guide_iswg_feats_lst_8) (Two-Handed)|PREEQUIP:1,codex_named_unit_term_pi_blacklist_pi_screening_rs_55 Dueling Sword"
       },
       {
         "key": "BONUS",
-        "value": "[redacted PI]"
+        "value": "COMBAT|INITIATIVE|2|PREEQUIP:1,codex_named_unit_term_pi_blacklist_pi_screening_rs_55 Dueling Sword"
       },
       {
         "key": "SOURCEPAGE",

@@ -1,0 +1,13 @@
+run_tests.sh: running on guest test-01 at 60822216fba2684734a9b1614099fb8a0a49a4ae plus the uncommitted tree
+a difference the committed list does not hold: gunslinger	weapon.pistol.attack.0	4	3
+a difference the committed list does not hold: ninja	weapon.wakizashi.attack.0	13	11
+a difference the committed list does not hold: shifter	weapon.gauntlet_spiked.attack.0	10	2
+a listed difference is no longer measured (delete its row and lower difference-count.txt): gunslinger	weapon.pistol.attack.0	4	9
+a listed difference is no longer measured (delete its row and lower difference-count.txt): investigator	weapon.rapier.attack.0	4	8
+a listed difference is no longer measured (delete its row and lower difference-count.txt): pf_Rogue	weapon.dagger.attack.0	15	17
+a listed difference is no longer measured (delete its row and lower difference-count.txt): pf_Rogue	weapon.rapier.attack.0	15	17
+a listed difference is no longer measured (delete its row and lower difference-count.txt): unchained_rogue	weapon.short_sword.attack.0	4	8
+a listed difference is no longer measured (delete its row and lower difference-count.txt): vigilante	weapon.rapier.attack.0	10	14
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_committed_characters ... FAILED
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_pf_rogue ... FAILED
+test result: FAILED. 9 passed; 2 failed; 0 ignored; 0 measured; 1535 filtered out; finished in 527.31s

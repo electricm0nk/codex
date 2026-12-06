@@ -54,6 +54,14 @@ pub struct SpellListEntry {
     pub school: Option<Pf1SchoolId>,
     pub level: Option<u8>,
     pub description: Option<&'static str>,
+    /// The record's `DOMAINS:` entries (see `crb::spell_list::SpellDomainLevel`). Empty, and
+    /// absent from the package row, for a record with no `DOMAINS:` token.
+    #[serde(
+        default,
+        skip_serializing_if = "<[_]>::is_empty",
+        deserialize_with = "crate::rules_core::rules_data_package::leak_slice"
+    )]
+    pub domains: &'static [crate::rules_core::rules_catalog::crb::spell_list::SpellDomainLevel],
 }
 pub static SPELL_LIST: crate::rules_core::rules_catalog::Table<SpellListEntry> =
     crate::rules_core::rules_catalog::Table::new("ultimate_magic/spell_list/SPELL_LIST");

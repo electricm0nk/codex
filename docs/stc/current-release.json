@@ -1,5 +1,5 @@
 {
-  "tranche": 44,
-  "notes_path": "docs/stc/stc-44-test-and-package-hygiene/release-notes.md",
+  "tranche": 45,
+  "notes_path": "docs/stc/stc-45-abilities-feedback/release-notes.md",
   "channel_manifest": "docs/stc/stc-16/tranche-2.5/manifest.yaml"
 }

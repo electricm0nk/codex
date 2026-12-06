@@ -1,0 +1,40 @@
+codex verify — mode: --only, jobs: 6
+repo:  /home/ubuntu/workspace/repos/codex/.worktrees/stc45-main
+logs:  /tmp/codex-verify-ATcQKo
+---------------------------------------------------------------
+==> root-lib — cargo test --locked --lib -j 6  (repo root)
+    PASS  root-lib  (3209 passed)
+---------------------------------------------------------------
+==> root-full — cargo test --locked --no-fail-fast -j 6  (repo root)
+    building ~490 test binaries; this is the slow one
+    PASS  root-full  (6883 passed across 16 suites, all 10 tests/*.rs suites executed)
+---------------------------------------------------------------
+==> ingest-full — cargo test --locked --no-fail-fast -p codex-ingest -j 6  (repo root)
+    FAIL  ingest-full  (cargo exit 101; 1827 passed across 174 suites — /tmp/codex-verify-ATcQKo/ingest-full.log)
+---------------------------------------------------------------
+==> desktop — cargo test --locked -j 6  (apps/desktop/src-tauri)
+    PASS  desktop  (1526 passed)
+---------------------------------------------------------------
+==> frontend-install — npm ci if node_modules is absent  (apps/desktop)
+    node_modules/.bin/tsx missing — running npm ci
+    PASS  frontend-install  (npm ci)
+---------------------------------------------------------------
+==> frontend-test — npm test  (apps/desktop)
+    FAIL  frontend-test  (npm test exit 1; 229/231 files passed — /tmp/codex-verify-ATcQKo/frontend-test.log)
+---------------------------------------------------------------
+SUMMARY
+  passed:  4  root-lib root-full desktop frontend-install
+  FAILED:  2  ingest-full frontend-test
+
+BASELINE NOTES (not failures — update deliberately):
+  - BASELINE_ROOT_LIB_TESTS baseline is stale: 3164 recorded, 3209 measured. Update /home/ubuntu/workspace/repos/codex/.worktrees/stc45-main/scripts/verify-baselines.env.
+  - BASELINE_ROOT_FULL_TESTS baseline is stale: 6838 recorded, 6883 measured. Update /home/ubuntu/workspace/repos/codex/.worktrees/stc45-main/scripts/verify-baselines.env.
+  - BASELINE_DESKTOP_TESTS baseline is stale: 1310 recorded, 1526 measured. Update /home/ubuntu/workspace/repos/codex/.worktrees/stc45-main/scripts/verify-baselines.env.
+
+MEASURED (scripts/verify-baselines.env format):
+  BASELINE_ROOT_LIB_TESTS=3209
+  BASELINE_ROOT_FULL_TESTS=6883
+  BASELINE_ROOT_TEST_BINARIES=16
+  BASELINE_DESKTOP_TESTS=1526
+
+RESULT: FAIL — logs in /tmp/codex-verify-ATcQKo

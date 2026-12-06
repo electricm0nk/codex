@@ -34,6 +34,7 @@ pub mod convert;
 pub mod ctx;
 pub mod formula;
 pub mod formula_system;
+pub mod internal_flag;
 pub mod natural_attack;
 pub mod oracle_terms;
 pub mod pool_link;
@@ -537,6 +538,20 @@ fn declared_row_name(tree: &PinnedTree, r: &RecordRef) -> Option<String> {
     (!name.is_empty()).then_some(name)
 }
 
+/// Every record whose name is product identity, by its source name joined into one identifier
+/// (upper, letters and digits only: `VARISIANPILGRIM`) -> its neutral identifier. A name two such
+/// records share names neither (never guessed).
+fn renamed_by_joined_name(index: &ctx::CorpusIndex) -> BTreeMap<String, String> {
+    let mut by_name: BTreeMap<String, Option<String>> = BTreeMap::new();
+    for (key, spellings) in &index.renamed_spellings {
+        let Some(name) = spellings.first() else { continue };
+        let joined: String = name.chars().filter(char::is_ascii_alphanumeric).collect();
+        let identifier = codex::rules_core::codex_neutral_name::identifier_of(key);
+        by_name.entry(joined).and_modify(|seen| *seen = seen.take().filter(|s| *s == identifier)).or_insert(Some(identifier));
+    }
+    by_name.into_iter().filter_map(|(name, identifier)| identifier.map(|identifier| (name, identifier))).collect()
+}
+
 /// Record both ids of a newly seen ambiguous pair (the first-indexed one once).
 fn push_candidates(map: &mut BTreeMap<(String, String), Vec<RuleId>>, pair: &(String, String), existing: &RuleId, id: &RuleId) {
     let list = map.entry(pair.clone()).or_default();
@@ -602,6 +617,18 @@ pub fn build_index(tree: &PinnedTree, records: Vec<RecordRef>) -> (CorpusIndex, 
             && declared != key_u
         {
             placeholder_declared.push(((cat_u.clone(), declared), r.id.clone()));
+        }
+        if is_codex_placeholder_key(&r.key) {
+            let name = declared_row_name(tree, r).map(|name| name.strip_prefix("CLASS:").unwrap_or(&name).to_string());
+            let key = declared_row_key(tree, r);
+            let segments = key.iter().flat_map(|key| key.split(" ~ ").map(|s| s.trim().to_string()).collect::<Vec<_>>());
+            let mut spellings: Vec<String> = Vec::new();
+            for spelling in name.into_iter().chain(key.clone()).chain(segments) {
+                if !spelling.is_empty() && !spellings.contains(&spelling) {
+                    spellings.push(spelling);
+                }
+            }
+            index.renamed_spellings.entry(key_u.clone()).or_insert(spellings);
         }
         // SD-43 E3.25: a record whose corpus key is its own codex id
         // (`ultimate_psionics:monster_ability:xeph_burst`) is named by others by its row's own
@@ -877,6 +904,36 @@ pub fn build_index(tree: &PinnedTree, records: Vec<RecordRef>) -> (CorpusIndex, 
         index.index_defects.entry(k).or_default().extend(v);
     }
     index.natural_attack_helpers = helpers.helpers;
+    // A bare `CATEGORY:Internal` row an automatic grant names (`internal_flag.rs`): scanned after
+    // the options and helpers, so a pair either answers is never claimed twice.
+    let (flags, flag_defects) = {
+        let answered = |cat: &str, key: &str| {
+            let pair = (cat.to_string(), key.to_string());
+            index.by_cat_key.contains_key(&pair) || index.by_cat_name.contains_key(&pair) || index.natural_attack_helpers.contains_key(&pair)
+        };
+        let owned = |row: RowRef| index.row_owner.contains_key(&row);
+        internal_flag::scan(tree, &owned, &answered)
+    };
+    // Only a book the inventory converts gets a flag rule: a flag of another book no converted record names.
+    let books: BTreeSet<&str> = records.iter().map(|r| r.book.as_str()).collect();
+    let flags: Vec<_> = flags.into_iter().filter(|d| books.contains(d.book.as_str())).collect();
+    for (k, v) in flag_defects {
+        index.index_defects.entry(k).or_default().extend(v);
+    }
+    for d in &flags {
+        for pair in [("INTERNAL".to_string(), d.key.clone()), ("INTERNAL".to_string(), d.name.to_ascii_uppercase())] {
+            match index.by_cat_key.get(&pair) {
+                None => {
+                    index.by_cat_key.insert(pair, d.id.clone());
+                }
+                Some(first) if *first != d.id => {
+                    index.index_defects.entry("internal-flag-pair-shared".into()).or_default().push(format!("{}: {}|{} (resolves to {first})", d.id, pair.0, pair.1));
+                }
+                Some(_) => {}
+            }
+        }
+    }
+    index.internal_flags = flags;
     index.records = records;
     index.filled_pools = pool_pick::filled_pools(tree, &index);
     (index, closures)
@@ -1401,6 +1458,8 @@ pub fn run(tree: &PinnedTree, index: &CorpusIndex, closures: &[Closure]) -> Run 
                 defects.entry("companion-mod-race-unresolved".into()).or_default().push(format!("{}: role {} ({cite})", d.id, d.role));
                 continue;
             };
+            // The row's gate reads the master's variable by name (`gate()`): its table is written whoever declares it.
+            var_names.entry(ctx::var_id(&d.master_var)).or_insert_with(|| d.master_var.clone());
             let mut c = convert::convert_record(tree, index, &d.record(), &d.closure);
             if !c.refusals.is_empty() {
                 let r: Vec<String> = c.refusals.iter().cloned().collect();
@@ -1443,6 +1502,26 @@ pub fn run(tree: &PinnedTree, index: &CorpusIndex, closures: &[Closure]) -> Run 
             option_rows.extend(d.closure.own_rows.iter().copied());
             files.insert(rule_file_rel(&d.book, companion_mod::COMPANION_MOD_KIND, &d.id), rules);
         }
+    }
+    // A bare `CATEGORY:Internal` row an automatic grant names converts as one rule
+    // (`internal_flag.rs`). No inventory unit is added: the record count does not move.
+    for d in &index.internal_flags {
+        let cite = tree.cite(d.row);
+        let rel = rule_file_rel(&d.book, internal_flag::INTERNAL_FLAG_KIND, &d.id);
+        let c = convert::convert_record(tree, index, &d.record(), &d.closure);
+        if !c.refusals.is_empty() || c.rules.is_empty() || files.contains_key(&rel) {
+            defects.entry("internal-flag-unconverted".into()).or_default().push(format!("{}: refused {:?}, {} rule(s), path taken {} ({cite})", d.id, c.refusals, c.rules.len(), files.contains_key(&rel)));
+            continue;
+        }
+        for (k, v) in c.defects {
+            defects.entry(k).or_default().extend(v);
+        }
+        for (target, grant) in c.grants_out {
+            grants_out.entry(target).or_default().push(grant);
+        }
+        option_rows.extend(d.closure.own_rows.iter().copied());
+        // `ABILITYCATEGORY:Internal VISIBLE:NO`: a flag is held silently, never printed.
+        files.insert(rel, c.rules.into_iter().map(|rule| SheetRule { print: false, ..rule }).collect());
     }
     // D3: every class-selection record gets the class principal it stands for.
     for r in &index.records {
@@ -1580,7 +1659,16 @@ pub fn run(tree: &PinnedTree, index: &CorpusIndex, closures: &[Closure]) -> Run 
     report.rules_written = files.values().map(|v| v.len()).sum();
     report.var_tables = vars.len();
     report.refused_by_token_type = refused.by_token_type.clone();
-    let pool_members = pool_link::pool_member_filters(&pool_link::category_declarations(tree), |parent, key| ctx::resolve_rule_in(tree, index, parent, key), &files);
+    let mut decls = pool_link::category_declarations(tree);
+    let identifier = |key: &String| codex::rules_core::codex_neutral_name::identifier_of(key);
+    pool_link::alias_renamed_category_names(
+        &mut decls,
+        index.renamed_spellings.iter().flat_map(|(key, spellings)| spellings.iter().map(move |spelling| (identifier(key), ctx::slug(spelling)))),
+    );
+    pool_link::neutralize_category_tags(&mut decls, &renamed_by_joined_name(index));
+    let ability_rows = tree.files.iter().filter(|f| !f.is_pfs && f.family == closure::FileFamily::Ability).flat_map(|f| f.lines.iter().map(String::as_str));
+    pool_link::read_internal_choosers_through(ability_rows, &mut decls, &files);
+    let pool_members = pool_link::pool_member_filters(&decls, |parent, key| ctx::resolve_rule_in(tree, index, parent, key), &files);
     Run { files, vars, var_names, refused, tokens: census, defects, report, pool_members }
 }
 
@@ -1991,7 +2079,9 @@ mod term_level_refusal_gate {
         }
         // Re-derive with: `python3 -c "import json; tokens=json.load(open('data/sheet_rules/_tokens.json')); refused={e['id'] for e in json.load(open('data/sheet_rules/_refused.json'))['entries']}; degraded=[e for e in tokens['entries'] if e.get('degradations') and e['id'] not in refused]; print(len(degraded))"` for record count, and the loop above (without `numbered.truncate`) for the line count.
         // 424 -> 422 (SD-43 E3.29): Blood God Disciple ~ Rage Power and Plant Master ~ Plant Focus read their repaired pool lines.
-        assert_eq!(degraded.len(), 422, "degraded-record count moved -- re-derive and update this pin (command in the doc comment)");
+        // 422 -> 375: 47 records whose only degraded token was an identifier redacted whole (a counter, a
+        // pool category name, a type tag, a record name) convert it now that it keeps a neutral name.
+        assert_eq!(degraded.len(), 375, "degraded-record count moved -- re-derive and update this pin (command in the doc comment)");
         let numbered_count = numbered.len();
         still_refused.truncate(10);
         missing.truncate(10);
@@ -2005,7 +2095,9 @@ mod term_level_refusal_gate {
         // DEFINE) is unchanged.
         // 636 -> 635 (SD-43 E3.29, operator ruling A): Plant Master ~ Plant Focus is no longer degraded (its glued
         // `-1PRECLASS` is split), so its `plant_master_plant_focus` pool line leaves this count.
-        assert_eq!(numbered_count, 635, "numbered-lines-inside-a-degraded-record count moved (CONV-05 baseline) -- re-derive and update this pin, or investigate if it jumped unexpectedly: sample {numbered:?}");
+        // 635 -> 558: the 47 records that left the degraded count above (their redacted identifier keeps a
+        // neutral name and converts) take their 77 numbered lines with them.
+        assert_eq!(numbered_count, 558, "numbered-lines-inside-a-degraded-record count moved (CONV-05 baseline) -- re-derive and update this pin, or investigate if it jumped unexpectedly: sample {numbered:?}");
     }
 
     /// The report's own sums: a degraded record is a CONVERTED record, and the per-shape

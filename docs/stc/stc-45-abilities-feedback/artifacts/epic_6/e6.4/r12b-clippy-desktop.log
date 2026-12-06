@@ -1,0 +1,4 @@
+    Checking codex v0.1.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-systems)
+   Compiling codex-desktop v0.45.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-systems/apps/desktop/src-tauri)
+    Checking codex-ingest v0.1.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-systems/crates/codex-ingest)
+    Finished `dev` profile [unoptimized] target(s) in 2m 24s

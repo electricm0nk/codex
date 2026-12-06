@@ -31,6 +31,11 @@ export interface SfChoicesDto {
   featPicks: SfPickDto[];
   spells: SfSpellPickDto[];
   gear: SfGearDto[];
+  /**
+   * Every pick the class, race and theme gave, the sheet dialog's whole set; absent (the
+   * creation form, the level-up) keeps the saved picks.
+   */
+  classPicks?: SfPickDto[] | null;
 }
 
 export interface SfFeatOptionDto {
@@ -74,6 +79,8 @@ export interface SfChoicesPreviewDto {
   feats: SfOptionDto[];
   featOptions: SfFeatOptionDto[];
   featSlots: SfCreationSlotDto[];
+  /** The class, race and theme picks the sheet dialog changes (empty in creation and level-up). */
+  classSlots: SfCreationSlotDto[];
   spellLevels: SfSpellLevelChoiceDto[];
   gear: SfGearLineDto[];
   totals: ExplanationDto[];

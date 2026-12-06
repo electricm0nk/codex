@@ -1,0 +1,68 @@
+   Compiling codex v0.1.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-gear)
+    Finished `test` profile [optimized] target(s) in 3m 37s
+     Running unittests src/lib.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/codex-2fb0a48022bfc5b5)
+
+running 7 tests
+test rules_core::damage_total::damage_ability_rule_tests::slashing_grace_adds_dexterity_in_place_of_strength_to_its_chosen_weapon ... FAILED
+test rules_core::damage_total::damage_ability_rule_tests::starry_grace_adds_dexterity_in_place_of_strength_to_a_starknife ... FAILED
+test rules_core::damage_total::damage_ability_rule_tests::fencing_grace_adds_dexterity_in_place_of_strength_to_a_rapier ... FAILED
+test rules_core::damage_total::damage_ability_rule_tests::dervish_dance_adds_dexterity_in_place_of_strength_to_a_scimitar ... FAILED
+test rules_core::damage_total::damage_ability_rule_tests::a_swashbucklers_slashing_grace_longsword_reads_its_die_plus_dexterity_and_weapon_training ... FAILED
+test rules_core::damage_total::damage_ability_rule_tests::agile_property_adds_dexterity_in_place_of_strength_to_its_weapon ... FAILED
+test rules_core::damage_total::damage_ability_rule_tests::a_damage_ability_swap_never_lowers_the_damage ... ok
+
+failures:
+
+---- rules_core::damage_total::damage_ability_rule_tests::slashing_grace_adds_dexterity_in_place_of_strength_to_its_chosen_weapon stdout ----
+
+thread 'rules_core::damage_total::damage_ability_rule_tests::slashing_grace_adds_dexterity_in_place_of_strength_to_its_chosen_weapon' (3935899) panicked at src/rules_core/damage_total.rs:2015:9:
+assertion `left == right` failed: 1d8: damage with the equipped Longsword (Base): the 1d8 die + Strength +0 (primary hand, OneHanded WIELD) + enhancement +0 + feats naming this weapon +0 = 1d8. The Strength part is the primary hand's: no input records which hand holds a weapon, so an off-hand weapon's half Strength is not applied.
+  left: 0
+ right: 6
+
+---- rules_core::damage_total::damage_ability_rule_tests::starry_grace_adds_dexterity_in_place_of_strength_to_a_starknife stdout ----
+
+thread 'rules_core::damage_total::damage_ability_rule_tests::starry_grace_adds_dexterity_in_place_of_strength_to_a_starknife' (3935900) panicked at src/rules_core/damage_total.rs:2031:9:
+assertion `left == right` failed
+  left: 0
+ right: 6
+
+---- rules_core::damage_total::damage_ability_rule_tests::fencing_grace_adds_dexterity_in_place_of_strength_to_a_rapier stdout ----
+
+thread 'rules_core::damage_total::damage_ability_rule_tests::fencing_grace_adds_dexterity_in_place_of_strength_to_a_rapier' (3935898) panicked at src/rules_core/damage_total.rs:2024:9:
+assertion `left == right` failed
+  left: 0
+ right: 6
+
+---- rules_core::damage_total::damage_ability_rule_tests::dervish_dance_adds_dexterity_in_place_of_strength_to_a_scimitar stdout ----
+
+thread 'rules_core::damage_total::damage_ability_rule_tests::dervish_dance_adds_dexterity_in_place_of_strength_to_a_scimitar' (3935897) panicked at src/rules_core/damage_total.rs:2038:9:
+assertion `left == right` failed
+  left: 0
+ right: 6
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- rules_core::damage_total::damage_ability_rule_tests::a_swashbucklers_slashing_grace_longsword_reads_its_die_plus_dexterity_and_weapon_training stdout ----
+
+thread 'rules_core::damage_total::damage_ability_rule_tests::a_swashbucklers_slashing_grace_longsword_reads_its_die_plus_dexterity_and_weapon_training' (3935895) panicked at src/rules_core/damage_total.rs:2063:9:
+2d4: damage with the equipped Longsword (Base): the 2d4 die + Strength +0 (primary hand, OneHanded WIELD) + enhancement +0 + feats naming this weapon +0 = 2d4. The Strength part is the primary hand's: no input records which hand holds a weapon, so an off-hand weapon's half Strength is not applied.
+
+---- rules_core::damage_total::damage_ability_rule_tests::agile_property_adds_dexterity_in_place_of_strength_to_its_weapon stdout ----
+
+thread 'rules_core::damage_total::damage_ability_rule_tests::agile_property_adds_dexterity_in_place_of_strength_to_its_weapon' (3935896) panicked at src/rules_core/damage_total.rs:2045:9:
+assertion `left == right` failed
+  left: 0
+ right: 6
+
+
+failures:
+    rules_core::damage_total::damage_ability_rule_tests::a_swashbucklers_slashing_grace_longsword_reads_its_die_plus_dexterity_and_weapon_training
+    rules_core::damage_total::damage_ability_rule_tests::agile_property_adds_dexterity_in_place_of_strength_to_its_weapon
+    rules_core::damage_total::damage_ability_rule_tests::dervish_dance_adds_dexterity_in_place_of_strength_to_a_scimitar
+    rules_core::damage_total::damage_ability_rule_tests::fencing_grace_adds_dexterity_in_place_of_strength_to_a_rapier
+    rules_core::damage_total::damage_ability_rule_tests::slashing_grace_adds_dexterity_in_place_of_strength_to_its_chosen_weapon
+    rules_core::damage_total::damage_ability_rule_tests::starry_grace_adds_dexterity_in_place_of_strength_to_a_starknife
+
+test result: FAILED. 1 passed; 6 failed; 0 ignored; 0 measured; 3274 filtered out; finished in 0.12s
+
+error: test failed, to rerun pass `--lib`

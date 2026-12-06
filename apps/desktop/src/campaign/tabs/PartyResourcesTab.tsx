@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { MarkdownEditor } from '../../editor/MarkdownEditor';
+import { MdxMarkdownEditor } from '../../editor/MdxMarkdownEditor';
 import { campaignImageUrl, createPartyResourcesStarter, readCampaignFile, statCampaignFile, writeCampaignFile } from '../../boundary/campaignFolder/campaignFiles';
 import { saveAttachment } from '../../boundary/campaignFolder/attachments';
 import type { CampaignTreeEntry } from '../../boundary/campaignFolder/types';
@@ -56,7 +56,7 @@ export function PartyResourcesTab(props: { campaignDir: string; tree: readonly C
         </div>
       )}
       {notice && <p role="status" style={{ color: 'var(--color-text-muted)', marginTop: 0 }}>{notice}</p>}
-      <MarkdownEditor
+      <MdxMarkdownEditor
         key={path}
         campaignDir={campaignDir}
         path={path}

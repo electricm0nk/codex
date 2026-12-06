@@ -1,1 +1,1 @@
-{"var":"v5ba7401281adc5ee","label":"Red Mantis Lvl","declared_by":[],"contributions":[],"provenance":{}}
+{"var":"v5ba7401281adc5ee","label":"Red Mantis Lvl","declared_by":[],"contributions":[{"rule_id":"adventurers_guide:class:red_mantis_assassin","expr":{"ClassLevel":"red_mantis_assassin"},"when":"Always"},{"rule_id":"inner_sea_world_guide:class:red_mantis_assassin","expr":{"ClassLevel":"red_mantis_assassin"},"when":"Always"}],"provenance":{}}

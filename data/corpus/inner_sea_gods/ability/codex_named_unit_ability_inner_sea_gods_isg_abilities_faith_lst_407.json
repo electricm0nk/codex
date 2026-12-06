@@ -8,7 +8,7 @@
     "raw_tokens": [
       {
         "key": "KEY",
-        "value": "[redacted PI]"
+        "value": "Codex-Named Unit (ability_inner_sea_gods_isg_abilities_faith_lst_407)"
       },
       {
         "key": "NAMEISPI",
@@ -32,11 +32,11 @@
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Internal|AUTOMATIC|Codex-Named Unit (ability_inner_sea_gods_isg_abilities_faith_lst_407) ~ codex_named_unit_term_pi_blacklist_pi_screening_rs_17's Smite Evil|PREMULT:2,[PREVARGTEQ:SentinelBoonLVL,6],[PREABILITY:1,CATEGORY=Special Ability,Paladin ~ Smite Evil]"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Resistance to Electricity|PREVARGTEQ:SentinelBoonLVL,9"
       },
       {
         "key": "BONUS",
@@ -44,7 +44,7 @@
       },
       {
         "key": "BONUS",
-        "value": "[redacted PI]"
+        "value": "VAR|ElectricityResistanceBonus|15|TYPE=Resistance|PREVARGTEQ:SentinelBoonLVL,9"
       },
       {
         "key": "ASPECT",

@@ -1,0 +1,483 @@
+record	pcgen_line	comps
+data/corpus/adventurers_guide/spell/absorb_rune_i.json	pathfinder/paizo/roleplaying_game/adventurers_guide/ag_spells.lst:1	V,S,M
+data/corpus/adventurers_guide/spell/absorb_rune_ii.json	pathfinder/paizo/roleplaying_game/adventurers_guide/ag_spells.lst:2	V,S,M
+data/corpus/adventurers_guide/spell/absorb_rune_iii.json	pathfinder/paizo/roleplaying_game/adventurers_guide/ag_spells.lst:3	V,S,M
+data/corpus/adventurers_guide/spell/blade_of_light.json	pathfinder/paizo/roleplaying_game/adventurers_guide/ag_spells.lst:5	V,S
+data/corpus/adventurers_guide/spell/bone_flense.json	pathfinder/paizo/roleplaying_game/adventurers_guide/ag_spells.lst:6	M/F
+data/corpus/adventurers_guide/spell/brand_of_conformity.json	pathfinder/paizo/roleplaying_game/adventurers_guide/ag_spells.lst:7	V,S,DF
+data/corpus/adventurers_guide/spell/brand_of_hobbling.json	pathfinder/paizo/roleplaying_game/adventurers_guide/ag_spells.lst:8	V,S,DF
+data/corpus/adventurers_guide/spell/brand_of_tracking.json	pathfinder/paizo/roleplaying_game/adventurers_guide/ag_spells.lst:9	V,S,DF
+data/corpus/adventurers_guide/spell/brightest_light.json	pathfinder/paizo/roleplaying_game/adventurers_guide/ag_spells.lst:10	V,S
+data/corpus/adventurers_guide/spell/burning_sands.json	pathfinder/paizo/roleplaying_game/adventurers_guide/ag_spells.lst:11	V,S,M/DF
+data/corpus/adventurers_guide/spell/cleansing_fire.json	pathfinder/paizo/roleplaying_game/adventurers_guide/ag_spells.lst:12	V,S,DF
+data/corpus/adventurers_guide/spell/codex_named_unit_spell_adventurers_guide_ag_spells_lst_16.json	pathfinder/paizo/roleplaying_game/adventurers_guide/ag_spells.lst:16	V,S
+data/corpus/adventurers_guide/spell/codex_named_unit_spell_adventurers_guide_ag_spells_lst_34.json	pathfinder/paizo/roleplaying_game/adventurers_guide/ag_spells.lst:34	V,S,M
+data/corpus/adventurers_guide/spell/codex_named_unit_spell_adventurers_guide_ag_spells_lst_4.json	pathfinder/paizo/roleplaying_game/adventurers_guide/ag_spells.lst:4	V,S,M
+data/corpus/adventurers_guide/spell/codex_named_unit_spell_adventurers_guide_ag_spells_lst_46.json	pathfinder/paizo/roleplaying_game/adventurers_guide/ag_spells.lst:46	V,S
+data/corpus/adventurers_guide/spell/contest_of_skill.json	pathfinder/paizo/roleplaying_game/adventurers_guide/ag_spells.lst:13	V,S,M
+data/corpus/adventurers_guide/spell/continual_flame_lantern_bearer.json	pathfinder/paizo/roleplaying_game/adventurers_guide/ag_spells.lst:57	V,S,M
+data/corpus/adventurers_guide/spell/crimson_breath.json	pathfinder/paizo/roleplaying_game/adventurers_guide/ag_spells.lst:14	S
+data/corpus/adventurers_guide/spell/deceptive_redundancy.json	pathfinder/paizo/roleplaying_game/adventurers_guide/ag_spells.lst:15	V,S
+data/corpus/adventurers_guide/spell/detect_charm.json	pathfinder/paizo/roleplaying_game/adventurers_guide/ag_spells.lst:17	V,S
+data/corpus/adventurers_guide/spell/detoxify.json	pathfinder/paizo/roleplaying_game/adventurers_guide/ag_spells.lst:18	V,S,M
+data/corpus/adventurers_guide/spell/dirge_of_the_victorious_knights.json	pathfinder/paizo/roleplaying_game/adventurers_guide/ag_spells.lst:19	V,S,F
+data/corpus/adventurers_guide/spell/frost_mammoth.json	pathfinder/paizo/roleplaying_game/adventurers_guide/ag_spells.lst:20	V,S,M
+data/corpus/adventurers_guide/spell/haunting_reminder.json	pathfinder/paizo/roleplaying_game/adventurers_guide/ag_spells.lst:21	V,S
+data/corpus/adventurers_guide/spell/hidden_knowledge.json	pathfinder/paizo/roleplaying_game/adventurers_guide/ag_spells.lst:22	V,S,M
+data/corpus/adventurers_guide/spell/infernal_challenger.json	pathfinder/paizo/roleplaying_game/adventurers_guide/ag_spells.lst:23	V,S,F/DF
+data/corpus/adventurers_guide/spell/instant_portrait.json	pathfinder/paizo/roleplaying_game/adventurers_guide/ag_spells.lst:24	V,S
+data/corpus/adventurers_guide/spell/invoke_primal_power.json	pathfinder/paizo/roleplaying_game/adventurers_guide/ag_spells.lst:25	V,S
+data/corpus/adventurers_guide/spell/mark_of_blood.json	pathfinder/paizo/roleplaying_game/adventurers_guide/ag_spells.lst:26	V,S,M
+data/corpus/adventurers_guide/spell/mask_from_divination.json	pathfinder/paizo/roleplaying_game/adventurers_guide/ag_spells.lst:27	V,S,F,M
+data/corpus/adventurers_guide/spell/mirror_mantis.json	pathfinder/paizo/roleplaying_game/adventurers_guide/ag_spells.lst:28	S,F
+data/corpus/adventurers_guide/spell/obscured_script.json	pathfinder/paizo/roleplaying_game/adventurers_guide/ag_spells.lst:29	V,S,M
+data/corpus/adventurers_guide/spell/planar_inquiry.json	pathfinder/paizo/roleplaying_game/adventurers_guide/ag_spells.lst:30	V,S,M
+data/corpus/adventurers_guide/spell/preserve_grace.json	pathfinder/paizo/roleplaying_game/adventurers_guide/ag_spells.lst:31	V,S,F
+data/corpus/adventurers_guide/spell/rune_of_rule.json	pathfinder/paizo/roleplaying_game/adventurers_guide/ag_spells.lst:32	V,S,M
+data/corpus/adventurers_guide/spell/rune_trace.json	pathfinder/paizo/roleplaying_game/adventurers_guide/ag_spells.lst:33	V,S M
+data/corpus/adventurers_guide/spell/sawtooth_terrain.json	pathfinder/paizo/roleplaying_game/adventurers_guide/ag_spells.lst:35	V,S,DF
+data/corpus/adventurers_guide/spell/shackle.json	pathfinder/paizo/roleplaying_game/adventurers_guide/ag_spells.lst:36	V,S
+data/corpus/adventurers_guide/spell/slave_to_sin.json	pathfinder/paizo/roleplaying_game/adventurers_guide/ag_spells.lst:37	V,S,M/DF
+data/corpus/adventurers_guide/spell/storm_sight.json	pathfinder/paizo/roleplaying_game/adventurers_guide/ag_spells.lst:38	V,S,F
+data/corpus/adventurers_guide/spell/summon_flight_of_eagles.json	pathfinder/paizo/roleplaying_game/adventurers_guide/ag_spells.lst:39	V,S,F
+data/corpus/adventurers_guide/spell/summon_mantis.json	pathfinder/paizo/roleplaying_game/adventurers_guide/ag_spells.lst:59	V, S, F
+data/corpus/adventurers_guide/spell/sun_s_disdain.json	pathfinder/paizo/roleplaying_game/adventurers_guide/ag_spells.lst:40	V,S,M/DF
+data/corpus/adventurers_guide/spell/sun_s_disdain_mass.json	pathfinder/paizo/roleplaying_game/adventurers_guide/ag_spells.lst:41	V,S,M/DF
+data/corpus/adventurers_guide/spell/sunstalker.json	pathfinder/paizo/roleplaying_game/adventurers_guide/ag_spells.lst:42	V,S,M/DF
+data/corpus/adventurers_guide/spell/suppress_charms_and_compulsions.json	pathfinder/paizo/roleplaying_game/adventurers_guide/ag_spells.lst:43	V,S
+data/corpus/adventurers_guide/spell/sympathetic_aura.json	pathfinder/paizo/roleplaying_game/adventurers_guide/ag_spells.lst:44	V,S,F
+data/corpus/adventurers_guide/spell/tactical_adaptation.json	pathfinder/paizo/roleplaying_game/adventurers_guide/ag_spells.lst:45	V,S,F
+data/corpus/adventurers_guide/spell/wall_of_silver.json	pathfinder/paizo/roleplaying_game/adventurers_guide/ag_spells.lst:47	V,S
+data/corpus/bestiary/spell/blur_self_only.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:62	V
+data/corpus/bestiary/spell/charm_monster_elementals_only.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:63	V, S
+data/corpus/bestiary/spell/commune_six_questions.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:6	V, S, M, DF
+data/corpus/bestiary/spell/confusion_single_target_only.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:7	V, S, M/DF
+data/corpus/bestiary/spell/create_wine.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:8	V, S
+data/corpus/bestiary/spell/dimension_door_self_only.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:64	V
+data/corpus/bestiary/spell/dimension_door_self_plus_5_lbs.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:66	V
+data/corpus/bestiary/spell/dimension_door_self_plus_objects.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:65	V
+data/corpus/bestiary/spell/elemental_body_iii_air_water.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:68	V, S, M
+data/corpus/bestiary/spell/empowered_chaos_hammer.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:69	V, S
+data/corpus/bestiary/spell/empowered_magic_missile.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:70	V, S
+data/corpus/bestiary/spell/empowered_order_s_wrath.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:71	V, S
+data/corpus/bestiary/spell/enlarge_person_self_only.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:9	V, S, M
+data/corpus/bestiary/spell/ethereal_jaunt_self_plus_objects.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:10	V, S
+data/corpus/bestiary/spell/fabricate_1_cu_ft.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:73	V, S, M
+data/corpus/bestiary/spell/fabricate_leng_spider.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:72	V, S, M
+data/corpus/bestiary/spell/fear_single_target.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:12	V, S, M
+data/corpus/bestiary/spell/fire_shield_warm.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:74	V, S, M
+data/corpus/bestiary/spell/invisibility_greater_self_only.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:14	V, S
+data/corpus/bestiary/spell/invisibility_self_only.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:13	V, S, M/DF
+data/corpus/bestiary/spell/magic_circle_against_evil_self_only.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:75	V, S, M/DF
+data/corpus/bestiary/spell/major_image_visual_and_auditory_only.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:76	V, S, F
+data/corpus/bestiary/spell/meld_into_stone_self_only.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:77	V, S, DF
+data/corpus/bestiary/spell/plane_shift_self_only.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:16	V, S, F
+data/corpus/bestiary/spell/plane_shift_self_plus_skiff.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:79	V, S, F
+data/corpus/bestiary/spell/plane_shift_self_shadow_only.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:78	V, S, F
+data/corpus/bestiary/spell/plane_shift_willing_targets_only.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:15	V, S, F
+data/corpus/bestiary/spell/purify_food_and_drink_liquids_only.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:18	V, S
+data/corpus/bestiary/spell/pyroclastic_storm.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:19	V, S, M/DF
+data/corpus/bestiary/spell/quickened_cone_of_cold.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:81	V, S, M
+data/corpus/bestiary/spell/quickened_confusion.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:80	V, S, M/DF
+data/corpus/bestiary/spell/quickened_darkness.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:82	V, M/DF
+data/corpus/bestiary/spell/quickened_dimension_door.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:83	V
+data/corpus/bestiary/spell/quickened_dimension_door_self_only.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:84	V
+data/corpus/bestiary/spell/quickened_disintegrate.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:85	V, S, M/DF
+data/corpus/bestiary/spell/quickened_enervation.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:86	V, S
+data/corpus/bestiary/spell/quickened_fireball.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:20	V, S, M
+data/corpus/bestiary/spell/quickened_heal.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:87	V, S
+data/corpus/bestiary/spell/quickened_invisibility_self_only.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:21	V, S, M/DF
+data/corpus/bestiary/spell/quickened_lightning_bolt.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:88	V, S, M
+data/corpus/bestiary/spell/quickened_magic_missile.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:89	V, S
+data/corpus/bestiary/spell/quickened_summon_swarm.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:90	V, S, M/DF
+data/corpus/bestiary/spell/quickened_telekinesis.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:23	V, S
+data/corpus/bestiary/spell/quickened_unholy_blight.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:91	V, S
+data/corpus/bestiary/spell/reduce_person_self_only.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:25	V, S, M
+data/corpus/bestiary/spell/scorching_ray_2_rays_only.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:26	V, S
+data/corpus/bestiary/spell/shadow_walk_self_only.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:93	V, S
+data/corpus/bestiary/spell/speak_with_animals_fish_only.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:94	V, S
+data/corpus/bestiary/spell/suggestion_nereid.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:95	V, M
+data/corpus/bestiary/spell/summon_monster_i_dretch.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:27	V, S, F/DF
+data/corpus/bestiary/spell/summon_monster_iii_accuser_devil.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:98	V, S, F/DF
+data/corpus/bestiary/spell/summon_monster_iii_babau.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:28	V, S, F/DF
+data/corpus/bestiary/spell/summon_monster_iii_bearded_devil.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:32	V, S, F/DF
+data/corpus/bestiary/spell/summon_monster_iii_erinyes.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:33	V, S, F/DF
+data/corpus/bestiary/spell/summon_monster_iii_hydrodaemon.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:96	V, S, F/DF
+data/corpus/bestiary/spell/summon_monster_iii_leukodaemon.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:97	V, S, F/DF
+data/corpus/bestiary/spell/summon_monster_iii_shadow_demon.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:29	V, S, F/DF
+data/corpus/bestiary/spell/summon_monster_iii_succubus.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:30	V, S, F/DF
+data/corpus/bestiary/spell/summon_monster_iii_vrock.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:31	V, S, F/DF
+data/corpus/bestiary/spell/summon_monster_iv_barbed_devil.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:37	V, S, F/DF
+data/corpus/bestiary/spell/summon_monster_iv_bone_devil.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:38	V, S, F/DF
+data/corpus/bestiary/spell/summon_monster_iv_derghodaemon.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:99	V, S, F/DF
+data/corpus/bestiary/spell/summon_monster_iv_glabrezu.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:34	V, S, F/DF
+data/corpus/bestiary/spell/summon_monster_iv_hezrou.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:35	V, S, F/DF
+data/corpus/bestiary/spell/summon_monster_iv_ice_devil.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:39	V, S, F/DF
+data/corpus/bestiary/spell/summon_monster_iv_kalavakus.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:102	V, S, F/DF
+data/corpus/bestiary/spell/summon_monster_iv_nabasu.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:36	V, S, F/DF
+data/corpus/bestiary/spell/summon_monster_iv_omox.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:103	V, S, F/DF
+data/corpus/bestiary/spell/summon_monster_iv_piscodaemon.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:100	V, S, F/DF
+data/corpus/bestiary/spell/summon_monster_iv_thanadaemon.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:101	V, S, F/DF
+data/corpus/bestiary/spell/summon_monster_iv_witchfire.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:104	V, S, F/DF
+data/corpus/bestiary/spell/summon_monster_ix_celestials_only.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:44	V, S, DF
+data/corpus/bestiary/spell/summon_monster_ix_fiends_only.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:45	V, S, DF
+data/corpus/bestiary/spell/summon_monster_ix_immolation_devil.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:119	V, S, F/DF
+data/corpus/bestiary/spell/summon_monster_ix_nightwave.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:120	V, S, F/DF
+data/corpus/bestiary/spell/summon_monster_ix_pit_fiend.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:43	V, S, DF
+data/corpus/bestiary/spell/summon_monster_v_handmaiden_devil.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:107	V, S, F/DF
+data/corpus/bestiary/spell/summon_monster_v_large_water_elemental.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:108	V, S, F/DF
+data/corpus/bestiary/spell/summon_monster_v_marilith.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:40	V, S, F/DF
+data/corpus/bestiary/spell/summon_monster_v_nalfeshnee.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:41	V, S, F/DF
+data/corpus/bestiary/spell/summon_monster_v_purrodaemon.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:105	V, S, F/DF
+data/corpus/bestiary/spell/summon_monster_v_shemhazian.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:106	V, S, F/DF
+data/corpus/bestiary/spell/summon_monster_v_xacarba.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:109	V, S, F/DF
+data/corpus/bestiary/spell/summon_monster_vi_astradaemon.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:110	V, S, F/DF
+data/corpus/bestiary/spell/summon_monster_vi_belier_devil.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:112	V, S, F/DF
+data/corpus/bestiary/spell/summon_monster_vi_horned_devil.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:42	V, S, F/DF
+data/corpus/bestiary/spell/summon_monster_vi_nereid.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:113	V, S, F/DF
+data/corpus/bestiary/spell/summon_monster_vi_nightwing.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:114	V, S, F/DF
+data/corpus/bestiary/spell/summon_monster_vi_vrolikai.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:111	V, S, F/DF
+data/corpus/bestiary/spell/summon_monster_vii_nightwalker.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:115	V, S, F/DF
+data/corpus/bestiary/spell/summon_monster_viii_balor.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:46	V, S, F/DF
+data/corpus/bestiary/spell/summon_monster_viii_nightcrawler.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:117	V, S, F/DF
+data/corpus/bestiary/spell/summon_monster_viii_scylla.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:118	V, S, F/DF
+data/corpus/bestiary/spell/summon_monster_viii_water_elementals.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:116	V, S, F/DF
+data/corpus/bestiary/spell/summon_nature_s_ally_ii_triton.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:122	V, S, DF
+data/corpus/bestiary/spell/summon_nature_s_ally_v_earth_fire_elementals.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:123	V, S, DF
+data/corpus/bestiary/spell/summon_olethrodaemon.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:121	V, S, F/DF
+data/corpus/bestiary/spell/teleport_greater_self_plus_entrapped.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:124	V
+data/corpus/bestiary/spell/teleport_greater_self_plus_objects.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:48	V
+data/corpus/bestiary/spell/teleport_greater_self_plus_skiff.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:125	V
+data/corpus/bestiary/spell/teleport_greater_within_its_forest_territory.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:47	V
+data/corpus/bestiary/spell/tree_shape_colossal_tree.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:126	V, S, DF
+data/corpus/bestiary/spell/wish_granted_to_a_mortal_humanoid_only.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:50	V, S, M
+data/corpus/bestiary/spell/wood_shape_1_lb_only.json	pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:51	V, S, DF
+data/corpus/bestiary_4/spell/bestow_curse_30_ft_range.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:6	V,S
+data/corpus/bestiary_4/spell/charm_animal_snakes_only.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:7	V,S
+data/corpus/bestiary_4/spell/charm_monster_vermin_only.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:8	V,S
+data/corpus/bestiary_4/spell/codex_named_unit_spell_bestiary_4_b4_spells_modified_lst_52.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:52	V,S,F/DF
+data/corpus/bestiary_4/spell/control_weather_alter_storms.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:9	V,S
+data/corpus/bestiary_4/spell/control_weather_rain_only.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:11	V,S
+data/corpus/bestiary_4/spell/control_weather_windy_or_cold_weather_only.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:10	V,S
+data/corpus/bestiary_4/spell/dimension_door_within_sacred_site.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:12	V
+data/corpus/bestiary_4/spell/dominate_monster_vermin_only.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:13	V,S
+data/corpus/bestiary_4/spell/empowered_cone_of_cold.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:14	V,S,M
+data/corpus/bestiary_4/spell/extended_animate_objects_warsworn.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:15	V,S
+data/corpus/bestiary_4/spell/fly_self_only.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:16	V,S,F
+data/corpus/bestiary_4/spell/haste_self_only.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:17	V,S,M
+data/corpus/bestiary_4/spell/hedge_stride.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:18	V,S,DF
+data/corpus/bestiary_4/spell/hold_monster_vermin_only.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:19	V,S,M/DF
+data/corpus/bestiary_4/spell/magic_jar_other_formians_only.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:20	V,S,F
+data/corpus/bestiary_4/spell/miracle_divine_realm.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:21	V,S
+data/corpus/bestiary_4/spell/plane_shift_nightmare_lord.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:22	V,S,F
+data/corpus/bestiary_4/spell/plane_shift_ostiarius.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:23	V,S,F
+data/corpus/bestiary_4/spell/plane_shift_owb.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:24	V,S,F
+data/corpus/bestiary_4/spell/polymorph_self_only_same_size.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:25	V,S,M
+data/corpus/bestiary_4/spell/purify_food_and_drink_water_only.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:26	V,S
+data/corpus/bestiary_4/spell/quickened_charm_person.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:27	V,S
+data/corpus/bestiary_4/spell/quickened_cure_serious_wounds.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:28	V,S
+data/corpus/bestiary_4/spell/quickened_dispel_magic_greater.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:29	V,S
+data/corpus/bestiary_4/spell/quickened_dominate_person.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:30	V,S
+data/corpus/bestiary_4/spell/quickened_feeblemind.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:31	V,S,M
+data/corpus/bestiary_4/spell/quickened_lightning_bolt.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:32	V,S,M
+data/corpus/bestiary_4/spell/quickened_mirror_image.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:33	V,S
+data/corpus/bestiary_4/spell/quickened_true_strike.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:34	V,F
+data/corpus/bestiary_4/spell/sending_dryads_only.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:35	V,S,M/DF
+data/corpus/bestiary_4/spell/sending_to_the_hive_queen_only.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:36	V,S,M/DF
+data/corpus/bestiary_4/spell/share_memory_jinmenju.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:37	V,S
+data/corpus/bestiary_4/spell/silence_self_only.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:38	V,S
+data/corpus/bestiary_4/spell/speak_with_animals_aquatic_only.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:39	V,S
+data/corpus/bestiary_4/spell/speak_with_animals_snakes_only.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:40	V,S
+data/corpus/bestiary_4/spell/speak_with_animals_winged_animals_only.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:41	V,S
+data/corpus/bestiary_4/spell/spider_climb_self_only.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:42	V,S,M
+data/corpus/bestiary_4/spell/summon_monster_ii_devilbound.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:43	V,S,F/DF
+data/corpus/bestiary_4/spell/summon_monster_iii_magaav.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:44	V,S,F/DF
+data/corpus/bestiary_4/spell/summon_monster_iv_sarglagon.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:45	V,S,F/DF
+data/corpus/bestiary_4/spell/summon_monster_ix_devilbound.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:53	V,S,F/DF
+data/corpus/bestiary_4/spell/summon_monster_ix_yamaraj.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:54	V,S,F/DF
+data/corpus/bestiary_4/spell/summon_monster_v_devilbound.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:46	V,S,F/DF
+data/corpus/bestiary_4/spell/summon_monster_vi_devilbound.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:47	V,S,F/DF
+data/corpus/bestiary_4/spell/summon_monster_vii_advodaza.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:48	V,S,F/DF
+data/corpus/bestiary_4/spell/summon_monster_vii_devilbound.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:49	V,S,F/DF
+data/corpus/bestiary_4/spell/summon_monster_vii_morrigna.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:50	V,S,F/DF
+data/corpus/bestiary_4/spell/summon_monster_viii_devilbound.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:51	V,S,F/DF
+data/corpus/bestiary_4/spell/summon_nature_s_ally_v_oceanid-2.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:55	V,S,DF
+data/corpus/bestiary_4/spell/summon_nature_s_ally_v_oceanid.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:55	V,S,DF
+data/corpus/bestiary_4/spell/summon_nature_s_ally_vi_erlking-2.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:56	V,S,DF
+data/corpus/bestiary_4/spell/summon_nature_s_ally_vi_erlking.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:56	V,S,DF
+data/corpus/bestiary_4/spell/summon_nature_s_ally_vii_swimming_creatures_only.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:57	V,S,DF
+data/corpus/bestiary_4/spell/summon_swarm_locusts_only.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:58	V,S,M/DF
+data/corpus/bestiary_4/spell/summon_swarm_rat_swarm_only.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:59	V,S,M/DF
+data/corpus/bestiary_4/spell/telekinesis_warsworn.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:60	V,S
+data/corpus/bestiary_4/spell/wood_shape_10_lbs_only.json	pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst:61	V,S,DF
+data/corpus/bestiary_6/spell/animal_growth_reptiles_only.json	pathfinder/paizo/roleplaying_game/bestiary_6/b6_spells.lst:3	V, S
+data/corpus/bestiary_6/spell/animal_shapes_reptiles_only.json	pathfinder/paizo/roleplaying_game/bestiary_6/b6_spells.lst:4	V, S, DF
+data/corpus/book_of_the_damned_volume_1/spell/agonize.json	pathfinder/paizo/campaign_setting/book_of_the_damned_volume_1/botd1_spells.lst:7	V, S
+data/corpus/book_of_the_damned_volume_1/spell/hellfire_ray.json	pathfinder/paizo/campaign_setting/book_of_the_damned_volume_1/botd1_spells.lst:8	V, S, DF/F
+data/corpus/book_of_the_damned_volume_1/spell/maledication.json	pathfinder/paizo/campaign_setting/book_of_the_damned_volume_1/botd1_spells.lst:9	V, S
+data/corpus/book_of_the_damned_volume_1/spell/sacrifice.json	pathfinder/paizo/campaign_setting/book_of_the_damned_volume_1/botd1_spells.lst:10	V, S, M
+data/corpus/book_of_the_damned_volume_1/spell/vision_of_hell.json	pathfinder/paizo/campaign_setting/book_of_the_damned_volume_1/botd1_spells.lst:11	V, M
+data/corpus/book_of_the_damned_volume_2/spell/disfiguring_touch.json	pathfinder/paizo/campaign_setting/book_of_the_damned_volume_2/botd2_spells.lst:16	V, S
+data/corpus/book_of_the_damned_volume_2/spell/portal_jump.json	pathfinder/paizo/campaign_setting/book_of_the_damned_volume_2/botd2_spells.lst:7	V
+data/corpus/book_of_the_damned_volume_2/spell/rift_of_ruin.json	pathfinder/paizo/campaign_setting/book_of_the_damned_volume_2/botd2_spells.lst:17	V, S
+data/corpus/book_of_the_damned_volume_2/spell/summon_monster_vi_demoniac.json	pathfinder/paizo/campaign_setting/book_of_the_damned_volume_2/botd2_spells.lst:11	V, S, F/DF
+data/corpus/book_of_the_damned_volume_2/spell/summon_monster_viii_demoniac.json	pathfinder/paizo/campaign_setting/book_of_the_damned_volume_2/botd2_spells.lst:12	V, S, F/DF
+data/corpus/book_of_the_damned_volume_2/spell/vermin_shape_i.json	pathfinder/paizo/campaign_setting/book_of_the_damned_volume_2/botd2_spells.lst:18	V, S, M
+data/corpus/book_of_the_damned_volume_2/spell/vermin_shape_ii.json	pathfinder/paizo/campaign_setting/book_of_the_damned_volume_2/botd2_spells.lst:19	V, S, M
+data/corpus/horror_adventures/spell/absurdity.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:3	V,S
+data/corpus/horror_adventures/spell/alleviate_corruption.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:4	V,S,M
+data/corpus/horror_adventures/spell/appearance_of_life.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:5	V,S,M
+data/corpus/horror_adventures/spell/assume_appearance.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:6	V,S,F
+data/corpus/horror_adventures/spell/assume_appearance_greater.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:7	V,S,F
+data/corpus/horror_adventures/spell/ban_corruption.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:8	V,S,F
+data/corpus/horror_adventures/spell/barbed_chains.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:9	V,S,M
+data/corpus/horror_adventures/spell/blood_ties.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:10	V,S,F
+data/corpus/horror_adventures/spell/bloodbath.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:11	V,S,F
+data/corpus/horror_adventures/spell/boneshaker.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:12	V,S,F
+data/corpus/horror_adventures/spell/borrow_corruption.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:13	V,S,M
+data/corpus/horror_adventures/spell/charnel_house.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:14	V,S,M
+data/corpus/horror_adventures/spell/compelling_rant.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:15	V,S,M/DF
+data/corpus/horror_adventures/spell/contact_entity_i.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:16	V,S,M
+data/corpus/horror_adventures/spell/contact_entity_ii.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:17	V,S,M
+data/corpus/horror_adventures/spell/contact_entity_iii.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:18	V,S,M
+data/corpus/horror_adventures/spell/contact_entity_iv.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:19	V,S,M
+data/corpus/horror_adventures/spell/cruel_jaunt.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:20	V,S,M/DF
+data/corpus/horror_adventures/spell/curse_of_fell_seasons.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:21	V,S,F
+data/corpus/horror_adventures/spell/curse_of_night.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:22	V,S,F
+data/corpus/horror_adventures/spell/curse_terrain.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:23	V,S,M
+data/corpus/horror_adventures/spell/curse_terrain_greater.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:24	V,S,M
+data/corpus/horror_adventures/spell/curse_terrain_lesser.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:25	V,S,M
+data/corpus/horror_adventures/spell/curse_terrain_supreme.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:26	V,S,M
+data/corpus/horror_adventures/spell/damnation.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:27	V,S,M/DF
+data/corpus/horror_adventures/spell/death_clutch.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:28	V,S
+data/corpus/horror_adventures/spell/decapitate.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:29	V,S,F
+data/corpus/horror_adventures/spell/decollate.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:30	V,S,F
+data/corpus/horror_adventures/spell/dreadscape.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:31	V,S,M
+data/corpus/horror_adventures/spell/flesh_puppet.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:32	V,S,M
+data/corpus/horror_adventures/spell/flesh_puppet_horde.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:33	V,S,M
+data/corpus/horror_adventures/spell/flesh_wall.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:34	V,S,M,DF
+data/corpus/horror_adventures/spell/flickering_lights.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:35	V,S,M
+data/corpus/horror_adventures/spell/grasping_corpse.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:36	V,S,M
+data/corpus/horror_adventures/spell/green_caress.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:37	V,S,M
+data/corpus/horror_adventures/spell/hedging_weapons.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:38	V,S,DF
+data/corpus/horror_adventures/spell/holy_javelin.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:39	V,S,DF
+data/corpus/horror_adventures/spell/horrific_doubles.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:40	V,S
+data/corpus/horror_adventures/spell/hunger_for_flesh.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:41	V,S,M/DF
+data/corpus/horror_adventures/spell/hunger_for_flesh_mass.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:42	V,S,M/DF
+data/corpus/horror_adventures/spell/impossible_angles.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:43	V,S,M
+data/corpus/horror_adventures/spell/life_blast.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:44	V,S,M
+data/corpus/horror_adventures/spell/locate_gate.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:45	V,S,F/DF
+data/corpus/horror_adventures/spell/mad_sultan_s_melody.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:46	V,S,F
+data/corpus/horror_adventures/spell/massacre.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:47	V,S,M
+data/corpus/horror_adventures/spell/maze_of_madness_and_suffering.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:48	V,S,M
+data/corpus/horror_adventures/spell/night_terrors.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:49	V,S,M/DF
+data/corpus/horror_adventures/spell/pessimism.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:50	V,S,M/DF
+data/corpus/horror_adventures/spell/phantasmal_asphyxiation.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:51	V,S,M
+data/corpus/horror_adventures/spell/phantasmal_putrefaction.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:52	V,S
+data/corpus/horror_adventures/spell/phobia.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:53	V,S,M
+data/corpus/horror_adventures/spell/plundered_power.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:54	V,S,M
+data/corpus/horror_adventures/spell/profane_nimbus.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:55	V,S,DF
+data/corpus/horror_adventures/spell/pyrotechnic_eruption.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:56	V,S,M
+data/corpus/horror_adventures/spell/quick_change.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:57	V,S
+data/corpus/horror_adventures/spell/rigor_mortis.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:58	V,S,M/DF
+data/corpus/horror_adventures/spell/sacramental_seal.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:59	V,S,F
+data/corpus/horror_adventures/spell/sacred_nimbus.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:60	V,S,DF
+data/corpus/horror_adventures/spell/screaming_flames.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:61	V,S,M/DF
+data/corpus/horror_adventures/spell/sense_fear.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:62	V,S,M/DF
+data/corpus/horror_adventures/spell/sense_madness.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:63	V,S
+data/corpus/horror_adventures/spell/sleepwalking_suggestion.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:64	V,S,M
+data/corpus/horror_adventures/spell/slough.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:65	V,S,M/DF
+data/corpus/horror_adventures/spell/stave_off_corruption.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:66	V,S,M
+data/corpus/horror_adventures/spell/straitjacket.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:67	V,S,M
+data/corpus/horror_adventures/spell/symbol_of_exsanguination.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:68	V,S,M
+data/corpus/horror_adventures/spell/temporary_graft.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:69	V,S,F
+data/corpus/horror_adventures/spell/torpid_reanimation.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:70	V,S,M
+data/corpus/horror_adventures/spell/verminous_transformation.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:71	V,S,M
+data/corpus/horror_adventures/spell/vile_dog_transformation.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:72	V,S,M
+data/corpus/horror_adventures/spell/waves_of_blood.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:73	V,S,M
+data/corpus/horror_adventures/spell/wither_limb.json	pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst:74	V,S
+data/corpus/inner_sea_faiths/spell/codex_named_unit_spell_inner_sea_faiths_isf_spells_lst_5.json	pathfinder/paizo/campaign_setting/inner_sea_faiths/isf_spells.lst:5	V,S
+data/corpus/inner_sea_faiths/spell/curse_of_disgust_besmaran.json	pathfinder/paizo/campaign_setting/inner_sea_faiths/isf_spells.lst:6	V,S
+data/corpus/inner_sea_faiths/spell/geas_lesser_besmaran.json	pathfinder/paizo/campaign_setting/inner_sea_faiths/isf_spells.lst:7	V
+data/corpus/inner_sea_gods/spell/codex_named_unit_spell_inner_sea_gods_isg_spells_lst_32.json	pathfinder/paizo/campaign_setting/inner_sea_gods/isg_spells.lst:32	V, S, DF
+data/corpus/inner_sea_gods/spell/codex_named_unit_spell_inner_sea_gods_isg_spells_lst_51.json	pathfinder/paizo/campaign_setting/inner_sea_gods/isg_spells.lst:51	V, S
+data/corpus/inner_sea_gods/spell/codex_named_unit_spell_inner_sea_gods_isg_spells_lst_7.json	pathfinder/paizo/campaign_setting/inner_sea_gods/isg_spells.lst:7	V, S, DF
+data/corpus/inner_sea_gods/spell/codex_named_unit_spell_inner_sea_gods_isg_spells_lst_76.json	pathfinder/paizo/campaign_setting/inner_sea_gods/isg_spells.lst:76	V,S,M
+data/corpus/inner_sea_intrigue/spell/apathy.json	pathfinder/paizo/campaign_setting/inner_sea_intrigue/isi_spells.lst:8	S,V,M
+data/corpus/inner_sea_intrigue/spell/assumed_likeness.json	pathfinder/paizo/campaign_setting/inner_sea_intrigue/isi_spells.lst:9	V,S
+data/corpus/inner_sea_intrigue/spell/brightest_light.json	pathfinder/paizo/campaign_setting/inner_sea_intrigue/isi_spells.lst:10	V,S
+data/corpus/inner_sea_intrigue/spell/codex_named_unit_spell_inner_sea_intrigue_isi_spells_lst_11.json	pathfinder/paizo/campaign_setting/inner_sea_intrigue/isi_spells.lst:11	V,S,M
+data/corpus/inner_sea_intrigue/spell/codex_named_unit_spell_inner_sea_intrigue_isi_spells_lst_13.json	pathfinder/paizo/campaign_setting/inner_sea_intrigue/isi_spells.lst:13	V,S,M
+data/corpus/inner_sea_intrigue/spell/codex_named_unit_spell_inner_sea_intrigue_isi_spells_lst_15.json	pathfinder/paizo/campaign_setting/inner_sea_intrigue/isi_spells.lst:15	V,S
+data/corpus/inner_sea_intrigue/spell/codex_named_unit_spell_inner_sea_intrigue_isi_spells_lst_20.json	pathfinder/paizo/campaign_setting/inner_sea_intrigue/isi_spells.lst:20	V,S,M
+data/corpus/inner_sea_intrigue/spell/commune_with_texts.json	pathfinder/paizo/campaign_setting/inner_sea_intrigue/isi_spells.lst:12	V,S,M
+data/corpus/inner_sea_intrigue/spell/diminished_detection.json	pathfinder/paizo/campaign_setting/inner_sea_intrigue/isi_spells.lst:14	S,V,M
+data/corpus/inner_sea_intrigue/spell/dream_reality.json	pathfinder/paizo/campaign_setting/inner_sea_intrigue/isi_spells.lst:16	V
+data/corpus/inner_sea_intrigue/spell/implant_urge.json	pathfinder/paizo/campaign_setting/inner_sea_intrigue/isi_spells.lst:17	V,S
+data/corpus/inner_sea_intrigue/spell/inveigle_monster.json	pathfinder/paizo/campaign_setting/inner_sea_intrigue/isi_spells.lst:18	V,M
+data/corpus/inner_sea_intrigue/spell/inveigle_person.json	pathfinder/paizo/campaign_setting/inner_sea_intrigue/isi_spells.lst:19	V,M
+data/corpus/inner_sea_intrigue/spell/oath_of_anonymity.json	pathfinder/paizo/campaign_setting/inner_sea_intrigue/isi_spells.lst:21	V
+data/corpus/inner_sea_intrigue/spell/recorporeal_incarnation.json	pathfinder/paizo/campaign_setting/inner_sea_intrigue/isi_spells.lst:22	V,S,F
+data/corpus/inner_sea_intrigue/spell/rotting_alliance.json	pathfinder/paizo/campaign_setting/inner_sea_intrigue/isi_spells.lst:23	V,S
+data/corpus/inner_sea_intrigue/spell/sealed_sending.json	pathfinder/paizo/campaign_setting/inner_sea_intrigue/isi_spells.lst:24	V,S
+data/corpus/inner_sea_intrigue/spell/searching_shadows.json	pathfinder/paizo/campaign_setting/inner_sea_intrigue/isi_spells.lst:25	V,S
+data/corpus/inner_sea_intrigue/spell/seeds_of_influence.json	pathfinder/paizo/campaign_setting/inner_sea_intrigue/isi_spells.lst:26	S,M
+data/corpus/inner_sea_intrigue/spell/seeds_of_influence_greater.json	pathfinder/paizo/campaign_setting/inner_sea_intrigue/isi_spells.lst:27	S,M
+data/corpus/inner_sea_intrigue/spell/seek_shelter.json	pathfinder/paizo/campaign_setting/inner_sea_intrigue/isi_spells.lst:28	V,S
+data/corpus/inner_sea_intrigue/spell/substitute_trail.json	pathfinder/paizo/campaign_setting/inner_sea_intrigue/isi_spells.lst:29	V,S
+data/corpus/inner_sea_intrigue/spell/transfiguring_touch.json	pathfinder/paizo/campaign_setting/inner_sea_intrigue/isi_spells.lst:30	V,S,M
+data/corpus/inner_sea_intrigue/spell/true_skill.json	pathfinder/paizo/campaign_setting/inner_sea_intrigue/isi_spells.lst:31	S,V
+data/corpus/inner_sea_intrigue/spell/violent_accident.json	pathfinder/paizo/campaign_setting/inner_sea_intrigue/isi_spells.lst:32	V,S
+data/corpus/inner_sea_intrigue/spell/wandering_trail.json	pathfinder/paizo/campaign_setting/inner_sea_intrigue/isi_spells.lst:33	V,S
+data/corpus/inner_sea_magic/spell/bladed_dash.json	pathfinder/paizo/campaign_setting/inner_sea_magic/ism_spells.lst:10	V
+data/corpus/inner_sea_magic/spell/bladed_dash_greater.json	pathfinder/paizo/campaign_setting/inner_sea_magic/ism_spells.lst:11	V
+data/corpus/inner_sea_magic/spell/blast_barrier.json	pathfinder/paizo/campaign_setting/inner_sea_magic/ism_spells.lst:12	V, S, M
+data/corpus/inner_sea_magic/spell/call_weapon.json	pathfinder/paizo/campaign_setting/inner_sea_magic/ism_spells.lst:13	V, S
+data/corpus/inner_sea_magic/spell/codex_named_unit_spell_inner_sea_magic_ism_spells_lst_20.json	pathfinder/paizo/campaign_setting/inner_sea_magic/ism_spells.lst:20	V, S, M
+data/corpus/inner_sea_magic/spell/codex_named_unit_spell_inner_sea_magic_ism_spells_lst_26.json	pathfinder/paizo/campaign_setting/inner_sea_magic/ism_spells.lst:26	V, S, M/DF
+data/corpus/inner_sea_magic/spell/codex_named_unit_spell_inner_sea_magic_ism_spells_lst_28.json	pathfinder/paizo/campaign_setting/inner_sea_magic/ism_spells.lst:28	V, S, DF
+data/corpus/inner_sea_magic/spell/codex_named_unit_spell_inner_sea_magic_ism_spells_lst_37.json	pathfinder/paizo/campaign_setting/inner_sea_magic/ism_spells.lst:37	V, S
+data/corpus/inner_sea_magic/spell/codex_named_unit_spell_inner_sea_magic_ism_spells_lst_9.json	pathfinder/paizo/campaign_setting/inner_sea_magic/ism_spells.lst:9	V, S, F
+data/corpus/inner_sea_magic/spell/crusader_s_edge.json	pathfinder/paizo/campaign_setting/inner_sea_magic/ism_spells.lst:14	V, S, M
+data/corpus/inner_sea_magic/spell/eaglesoul.json	pathfinder/paizo/campaign_setting/inner_sea_magic/ism_spells.lst:15	V, S, M
+data/corpus/inner_sea_magic/spell/eldritch_conduit.json	pathfinder/paizo/campaign_setting/inner_sea_magic/ism_spells.lst:16	V, S, M
+data/corpus/inner_sea_magic/spell/eldritch_conduit_greater.json	pathfinder/paizo/campaign_setting/inner_sea_magic/ism_spells.lst:17	V, S, M
+data/corpus/inner_sea_magic/spell/fleshcurdle.json	pathfinder/paizo/campaign_setting/inner_sea_magic/ism_spells.lst:18	V, S, M
+data/corpus/inner_sea_magic/spell/forceful_strike.json	pathfinder/paizo/campaign_setting/inner_sea_magic/ism_spells.lst:19	V, S
+data/corpus/inner_sea_magic/spell/geniekind.json	pathfinder/paizo/campaign_setting/inner_sea_magic/ism_spells.lst:21	V, S, M
+data/corpus/inner_sea_magic/spell/hungry_darkness.json	pathfinder/paizo/campaign_setting/inner_sea_magic/ism_spells.lst:22	V, S, M
+data/corpus/inner_sea_magic/spell/hunter_s_lore.json	pathfinder/paizo/campaign_setting/inner_sea_magic/ism_spells.lst:23	V, S, M
+data/corpus/inner_sea_magic/spell/ice_spears.json	pathfinder/paizo/campaign_setting/inner_sea_magic/ism_spells.lst:24	V, S, M
+data/corpus/inner_sea_magic/spell/impart_mind.json	pathfinder/paizo/campaign_setting/inner_sea_magic/ism_spells.lst:25	V, S, M
+data/corpus/inner_sea_magic/spell/kiss_of_the_first_world.json	pathfinder/paizo/campaign_setting/inner_sea_magic/ism_spells.lst:27	V, S, M
+data/corpus/inner_sea_magic/spell/martial_marionette.json	pathfinder/paizo/campaign_setting/inner_sea_magic/ism_spells.lst:29	V, S, M
+data/corpus/inner_sea_magic/spell/martyr_s_bargain.json	pathfinder/paizo/campaign_setting/inner_sea_magic/ism_spells.lst:30	V
+data/corpus/inner_sea_magic/spell/music_of_the_spheres.json	pathfinder/paizo/campaign_setting/inner_sea_magic/ism_spells.lst:31	V, S, M
+data/corpus/inner_sea_magic/spell/orchid_s_drop.json	pathfinder/paizo/campaign_setting/inner_sea_magic/ism_spells.lst:32	V, S, M
+data/corpus/inner_sea_magic/spell/pugwampi_s_grace.json	pathfinder/paizo/campaign_setting/inner_sea_magic/ism_spells.lst:33	V, S, M
+data/corpus/inner_sea_magic/spell/shadow_barbs.json	pathfinder/paizo/campaign_setting/inner_sea_magic/ism_spells.lst:34	V, S, M
+data/corpus/inner_sea_magic/spell/shining_cord.json	pathfinder/paizo/campaign_setting/inner_sea_magic/ism_spells.lst:35	V, S, M
+data/corpus/inner_sea_magic/spell/siphon_magic.json	pathfinder/paizo/campaign_setting/inner_sea_magic/ism_spells.lst:36	V, S, M
+data/corpus/inner_sea_magic/spell/spell_absorption.json	pathfinder/paizo/campaign_setting/inner_sea_magic/ism_spells.lst:38	V, S, M
+data/corpus/inner_sea_magic/spell/spell_absorption_greater.json	pathfinder/paizo/campaign_setting/inner_sea_magic/ism_spells.lst:39	V, S, M
+data/corpus/inner_sea_magic/spell/spellscar.json	pathfinder/paizo/campaign_setting/inner_sea_magic/ism_spells.lst:40	V, S, M
+data/corpus/inner_sea_magic/spell/suppress_primal_magic.json	pathfinder/paizo/campaign_setting/inner_sea_magic/ism_spells.lst:41	V, S, M
+data/corpus/inner_sea_magic/spell/tattoo_potion.json	pathfinder/paizo/campaign_setting/inner_sea_magic/ism_spells.lst:42	V, S, M
+data/corpus/inner_sea_magic/spell/transfer_tattoo.json	pathfinder/paizo/campaign_setting/inner_sea_magic/ism_spells.lst:43	V, S, M
+data/corpus/inner_sea_magic/spell/vengeful_comets.json	pathfinder/paizo/campaign_setting/inner_sea_magic/ism_spells.lst:44	V, S
+data/corpus/inner_sea_magic/spell/vex_giant.json	pathfinder/paizo/campaign_setting/inner_sea_magic/ism_spells.lst:45	V, S, M
+data/corpus/inner_sea_magic/spell/weaponwand.json	pathfinder/paizo/campaign_setting/inner_sea_magic/ism_spells.lst:46	V, S, F
+data/corpus/inner_sea_magic/spell/zone_of_foul_flames.json	pathfinder/paizo/campaign_setting/inner_sea_magic/ism_spells.lst:47	V, S, M
+data/corpus/inner_sea_races/spell/air_of_authority.json	pathfinder/paizo/campaign_setting/inner_sea_races/isr_spells.lst:12	V,S
+data/corpus/inner_sea_races/spell/bleaching_resistance.json	pathfinder/paizo/campaign_setting/inner_sea_races/isr_spells.lst:13	V,S
+data/corpus/inner_sea_races/spell/burn_corruption.json	pathfinder/paizo/campaign_setting/inner_sea_races/isr_spells.lst:14	V,S,F
+data/corpus/inner_sea_races/spell/carve_passage.json	pathfinder/paizo/campaign_setting/inner_sea_races/isr_spells.lst:15	V,S
+data/corpus/inner_sea_races/spell/champion_s_bout.json	pathfinder/paizo/campaign_setting/inner_sea_races/isr_spells.lst:16	V,S
+data/corpus/inner_sea_races/spell/damnation_of_memory.json	pathfinder/paizo/campaign_setting/inner_sea_races/isr_spells.lst:17	V,S,F
+data/corpus/inner_sea_races/spell/elemental_mastery-2.json	pathfinder/paizo/campaign_setting/inner_sea_races/isr_spells.lst:18	V,S
+data/corpus/inner_sea_races/spell/elemental_mastery-3.json	pathfinder/paizo/campaign_setting/inner_sea_races/isr_spells.lst:18	V,S
+data/corpus/inner_sea_races/spell/elemental_mastery-4.json	pathfinder/paizo/campaign_setting/inner_sea_races/isr_spells.lst:18	V,S
+data/corpus/inner_sea_races/spell/elemental_mastery-5.json	pathfinder/paizo/campaign_setting/inner_sea_races/isr_spells.lst:18	V,S
+data/corpus/inner_sea_races/spell/elemental_mastery.json	pathfinder/paizo/campaign_setting/inner_sea_races/isr_spells.lst:18	V,S
+data/corpus/inner_sea_races/spell/fable_tapestry.json	pathfinder/paizo/campaign_setting/inner_sea_races/isr_spells.lst:23	V,S,F
+data/corpus/inner_sea_races/spell/fire_s_friend.json	pathfinder/paizo/campaign_setting/inner_sea_races/isr_spells.lst:24	V,S,M
+data/corpus/inner_sea_races/spell/fleshwarping_swarm.json	pathfinder/paizo/campaign_setting/inner_sea_races/isr_spells.lst:25	V,S,M/DF
+data/corpus/inner_sea_races/spell/lament_of_summer_s_last_breath.json	pathfinder/paizo/campaign_setting/inner_sea_races/isr_spells.lst:26	V
+data/corpus/inner_sea_races/spell/lost_locale.json	pathfinder/paizo/campaign_setting/inner_sea_races/isr_spells.lst:27	V,S
+data/corpus/inner_sea_races/spell/lost_passage.json	pathfinder/paizo/campaign_setting/inner_sea_races/isr_spells.lst:28	V,S
+data/corpus/inner_sea_races/spell/mantle_of_the_magic_warriors.json	pathfinder/paizo/campaign_setting/inner_sea_races/isr_spells.lst:29	V,S
+data/corpus/inner_sea_races/spell/martial_telekinesis.json	pathfinder/paizo/campaign_setting/inner_sea_races/isr_spells.lst:30	V,S
+data/corpus/inner_sea_races/spell/miasmal_dread.json	pathfinder/paizo/campaign_setting/inner_sea_races/isr_spells.lst:31	V,S
+data/corpus/inner_sea_races/spell/murderous_crow.json	pathfinder/paizo/campaign_setting/inner_sea_races/isr_spells.lst:32	V,S,F
+data/corpus/inner_sea_races/spell/overlook.json	pathfinder/paizo/campaign_setting/inner_sea_races/isr_spells.lst:33	V,S
+data/corpus/inner_sea_races/spell/probe_history.json	pathfinder/paizo/campaign_setting/inner_sea_races/isr_spells.lst:34	V,S,DF
+data/corpus/inner_sea_races/spell/respectful_quiet.json	pathfinder/paizo/campaign_setting/inner_sea_races/isr_spells.lst:35	V,S,DF
+data/corpus/inner_sea_races/spell/shadow_of_doubt.json	pathfinder/paizo/campaign_setting/inner_sea_races/isr_spells.lst:36	V,S
+data/corpus/inner_sea_races/spell/siege_scatter.json	pathfinder/paizo/campaign_setting/inner_sea_races/isr_spells.lst:37	V,S
+data/corpus/inner_sea_races/spell/summon_giant_ally_i.json	pathfinder/paizo/campaign_setting/inner_sea_races/isr_spells.lst:38	V,S,F/DF
+data/corpus/inner_sea_races/spell/summon_giant_ally_ii.json	pathfinder/paizo/campaign_setting/inner_sea_races/isr_spells.lst:39	V,S,F/DF
+data/corpus/inner_sea_races/spell/summon_giant_ally_iii.json	pathfinder/paizo/campaign_setting/inner_sea_races/isr_spells.lst:40	V,S,F/DF
+data/corpus/inner_sea_races/spell/summon_kami.json	pathfinder/paizo/campaign_setting/inner_sea_races/isr_spells.lst:41	V,S,DF
+data/corpus/inner_sea_races/spell/suppressing_stone.json	pathfinder/paizo/campaign_setting/inner_sea_races/isr_spells.lst:42	V,S,F
+data/corpus/inner_sea_races/spell/wall_of_brine.json	pathfinder/paizo/campaign_setting/inner_sea_races/isr_spells.lst:43	V,S,M/DF
+data/corpus/inner_sea_races/spell/zephyr_s_fleetness.json	pathfinder/paizo/campaign_setting/inner_sea_races/isr_spells.lst:44	V,S
+data/corpus/inner_sea_temples/spell/bereave.json	pathfinder/paizo/campaign_setting/inner_sea_temples/istem_spells.lst:3	V,S,M/DF
+data/corpus/inner_sea_temples/spell/betraying_sting.json	pathfinder/paizo/campaign_setting/inner_sea_temples/istem_spells.lst:4	V
+data/corpus/inner_sea_temples/spell/ferment.json	pathfinder/paizo/campaign_setting/inner_sea_temples/istem_spells.lst:5	V,S,M
+data/corpus/inner_sea_temples/spell/free_spirit.json	pathfinder/paizo/campaign_setting/inner_sea_temples/istem_spells.lst:6	V,S
+data/corpus/inner_sea_temples/spell/funereal_weapon.json	pathfinder/paizo/campaign_setting/inner_sea_temples/istem_spells.lst:7	V,S,DF
+data/corpus/inner_sea_temples/spell/harvest_knowledge.json	pathfinder/paizo/campaign_setting/inner_sea_temples/istem_spells.lst:8	V,S,M
+data/corpus/inner_sea_temples/spell/incessant_buzzing.json	pathfinder/paizo/campaign_setting/inner_sea_temples/istem_spells.lst:9	V,S,M/DF
+data/corpus/inner_sea_temples/spell/knock_mass.json	pathfinder/paizo/campaign_setting/inner_sea_temples/istem_spells.lst:10	V
+data/corpus/inner_sea_temples/spell/necrostasis.json	pathfinder/paizo/campaign_setting/inner_sea_temples/istem_spells.lst:11	V,S,M/DF
+data/corpus/inner_sea_temples/spell/overstimulate.json	pathfinder/paizo/campaign_setting/inner_sea_temples/istem_spells.lst:12	V,S,M/DF
+data/corpus/inner_sea_temples/spell/painful_revelation.json	pathfinder/paizo/campaign_setting/inner_sea_temples/istem_spells.lst:13	V,S
+data/corpus/inner_sea_temples/spell/pillow_talk.json	pathfinder/paizo/campaign_setting/inner_sea_temples/istem_spells.lst:14	S
+data/corpus/inner_sea_temples/spell/preserve.json	pathfinder/paizo/campaign_setting/inner_sea_temples/istem_spells.lst:15	V,S,M/DF
+data/corpus/inner_sea_temples/spell/reveal_secrets.json	pathfinder/paizo/campaign_setting/inner_sea_temples/istem_spells.lst:16	V,S,M
+data/corpus/inner_sea_temples/spell/scarify.json	pathfinder/paizo/campaign_setting/inner_sea_temples/istem_spells.lst:17	V,S
+data/corpus/inner_sea_temples/spell/shroud_of_darkness.json	pathfinder/paizo/campaign_setting/inner_sea_temples/istem_spells.lst:18	V,S,M/DF
+data/corpus/inner_sea_temples/spell/soul_vault.json	pathfinder/paizo/campaign_setting/inner_sea_temples/istem_spells.lst:19	V,S,DF
+data/corpus/inner_sea_temples/spell/spiral_ascent.json	pathfinder/paizo/campaign_setting/inner_sea_temples/istem_spells.lst:20	V,S
+data/corpus/inner_sea_temples/spell/spiral_descent.json	pathfinder/paizo/campaign_setting/inner_sea_temples/istem_spells.lst:21	V,S
+data/corpus/inner_sea_temples/spell/spirit_share.json	pathfinder/paizo/campaign_setting/inner_sea_temples/istem_spells.lst:22	V,S,F
+data/corpus/inner_sea_temples/spell/true_appraisal.json	pathfinder/paizo/campaign_setting/inner_sea_temples/istem_spells.lst:23	V,F
+data/corpus/inner_sea_world_guide/spell/ancestral_memory.json	pathfinder/paizo/campaign_setting/inner_sea_world_guide/iswg_spells.lst:6	V, S
+data/corpus/inner_sea_world_guide/spell/animal_growth_reptiles_only.json	pathfinder/paizo/campaign_setting/inner_sea_world_guide/iswg_spells.lst:26	V, S
+data/corpus/inner_sea_world_guide/spell/animal_shapes_reptiles_only.json	pathfinder/paizo/campaign_setting/inner_sea_world_guide/iswg_spells.lst:27	V, S, DF
+data/corpus/inner_sea_world_guide/spell/codex_named_unit_spell_inner_sea_world_guide_iswg_spells_lst_15.json	pathfinder/paizo/campaign_setting/inner_sea_world_guide/iswg_spells.lst:15	V, S, DF
+data/corpus/inner_sea_world_guide/spell/codex_named_unit_spell_inner_sea_world_guide_iswg_spells_lst_20.json	pathfinder/paizo/campaign_setting/inner_sea_world_guide/iswg_spells.lst:20	V, S
+data/corpus/inner_sea_world_guide/spell/codex_named_unit_spell_inner_sea_world_guide_iswg_spells_lst_21.json	pathfinder/paizo/campaign_setting/inner_sea_world_guide/iswg_spells.lst:21	V, S, M
+data/corpus/inner_sea_world_guide/spell/codex_named_unit_spell_inner_sea_world_guide_iswg_spells_lst_25.json	pathfinder/paizo/campaign_setting/inner_sea_world_guide/iswg_spells.lst:25	V
+data/corpus/inner_sea_world_guide/spell/codex_named_unit_spell_inner_sea_world_guide_iswg_spells_lst_9.json	pathfinder/paizo/campaign_setting/inner_sea_world_guide/iswg_spells.lst:9	V, S, M
+data/corpus/inner_sea_world_guide/spell/covetous_aura.json	pathfinder/paizo/campaign_setting/inner_sea_world_guide/iswg_spells.lst:7	V, S
+data/corpus/inner_sea_world_guide/spell/dirge_of_the_victorious_knights.json	pathfinder/paizo/campaign_setting/inner_sea_world_guide/iswg_spells.lst:8	V, S, F
+data/corpus/inner_sea_world_guide/spell/harrowing.json	pathfinder/paizo/campaign_setting/inner_sea_world_guide/iswg_spells.lst:10	V, S, F
+data/corpus/inner_sea_world_guide/spell/infernal_healing.json	pathfinder/paizo/campaign_setting/inner_sea_world_guide/iswg_spells.lst:11	V, S, M
+data/corpus/inner_sea_world_guide/spell/infernal_healing_greater.json	pathfinder/paizo/campaign_setting/inner_sea_world_guide/iswg_spells.lst:12	V, S, M
+data/corpus/inner_sea_world_guide/spell/interplanetary_teleport.json	pathfinder/paizo/campaign_setting/inner_sea_world_guide/iswg_spells.lst:13	V
+data/corpus/inner_sea_world_guide/spell/lover_s_vengeance.json	pathfinder/paizo/campaign_setting/inner_sea_world_guide/iswg_spells.lst:14	V, M
+data/corpus/inner_sea_world_guide/spell/quickened_dispel_magic_greater.json	pathfinder/paizo/campaign_setting/inner_sea_world_guide/iswg_spells.lst:23	V, S
+data/corpus/inner_sea_world_guide/spell/summon_demons_nascent_demon_lord.json	pathfinder/paizo/campaign_setting/inner_sea_world_guide/iswg_spells.lst:24	V, S, DF
+data/corpus/inner_sea_world_guide/spell/summon_mantis.json	pathfinder/paizo/campaign_setting/inner_sea_world_guide/iswg_spells.lst:22	V, S, F
+data/corpus/inner_sea_world_guide/spell/teleport_trap.json	pathfinder/paizo/campaign_setting/inner_sea_world_guide/iswg_spells.lst:16	V, S, M
+data/corpus/inner_sea_world_guide/spell/unbreakable_heart.json	pathfinder/paizo/campaign_setting/inner_sea_world_guide/iswg_spells.lst:17	V, S
+data/corpus/inner_sea_world_guide/spell/vermin_shape_i.json	pathfinder/paizo/campaign_setting/inner_sea_world_guide/iswg_spells.lst:18	V, S, M
+data/corpus/inner_sea_world_guide/spell/vermin_shape_ii.json	pathfinder/paizo/campaign_setting/inner_sea_world_guide/iswg_spells.lst:19	V, S, M
+data/corpus/monster_codex/spell/air_breathing.json	pathfinder/paizo/roleplaying_game/monster_codex/mc_spells.lst:5	V,S,M/DF
+data/corpus/monster_codex/spell/amplify_stench.json	pathfinder/paizo/roleplaying_game/monster_codex/mc_spells.lst:6	V,S
+data/corpus/monster_codex/spell/aura_of_cannibalism.json	pathfinder/paizo/roleplaying_game/monster_codex/mc_spells.lst:7	V,S,M
+data/corpus/monster_codex/spell/blood_in_the_water.json	pathfinder/paizo/roleplaying_game/monster_codex/mc_spells.lst:8	V,S,DF
+data/corpus/monster_codex/spell/bouncy_body.json	pathfinder/paizo/roleplaying_game/monster_codex/mc_spells.lst:9	V,S
+data/corpus/monster_codex/spell/control_vermin.json	pathfinder/paizo/roleplaying_game/monster_codex/mc_spells.lst:10	V,S,DF/M
+data/corpus/monster_codex/spell/dust_ward.json	pathfinder/paizo/roleplaying_game/monster_codex/mc_spells.lst:11	V,S,M
+data/corpus/monster_codex/spell/endothermic_touch.json	pathfinder/paizo/roleplaying_game/monster_codex/mc_spells.lst:12	V,S,M/DF
+data/corpus/monster_codex/spell/fleshy_facade.json	pathfinder/paizo/roleplaying_game/monster_codex/mc_spells.lst:13	V,S
+data/corpus/monster_codex/spell/gift_of_the_deep.json	pathfinder/paizo/roleplaying_game/monster_codex/mc_spells.lst:14	V,S,DF
+data/corpus/monster_codex/spell/hungry_earth.json	pathfinder/paizo/roleplaying_game/monster_codex/mc_spells.lst:15	V,S
+data/corpus/monster_codex/spell/ice_slick.json	pathfinder/paizo/roleplaying_game/monster_codex/mc_spells.lst:16	V,S
+data/corpus/monster_codex/spell/ironskin.json	pathfinder/paizo/roleplaying_game/monster_codex/mc_spells.lst:17	V,S,DF/M
+data/corpus/monster_codex/spell/isolate.json	pathfinder/paizo/roleplaying_game/monster_codex/mc_spells.lst:18	V,S
+data/corpus/monster_codex/spell/magic_boulder.json	pathfinder/paizo/roleplaying_game/monster_codex/mc_spells.lst:19	V,S,DF
+data/corpus/monster_codex/spell/mark_of_the_reptile_god.json	pathfinder/paizo/roleplaying_game/monster_codex/mc_spells.lst:20	V,S,DF
+data/corpus/monster_codex/spell/mud_buddy.json	pathfinder/paizo/roleplaying_game/monster_codex/mc_spells.lst:21	V,S,M
+data/corpus/monster_codex/spell/scale_spikes.json	pathfinder/paizo/roleplaying_game/monster_codex/mc_spells.lst:22	V,S,M/DF
+data/corpus/monster_codex/spell/scale_spikes_greater.json	pathfinder/paizo/roleplaying_game/monster_codex/mc_spells.lst:23	V,S,M/DF
+data/corpus/monster_codex/spell/spellsteal.json	pathfinder/paizo/roleplaying_game/monster_codex/mc_spells.lst:24	V,S
+data/corpus/monster_codex/spell/sundered_serpent_coil.json	pathfinder/paizo/roleplaying_game/monster_codex/mc_spells.lst:25	V,S,M
+data/corpus/monster_codex/spell/swarm_of_fangs.json	pathfinder/paizo/roleplaying_game/monster_codex/mc_spells.lst:26	V,S,M
+data/corpus/monster_codex/spell/transfer_regeneration.json	pathfinder/paizo/roleplaying_game/monster_codex/mc_spells.lst:27	V,S
+data/corpus/monster_codex/spell/trial_of_fire_and_acid.json	pathfinder/paizo/roleplaying_game/monster_codex/mc_spells.lst:28	V,S
+data/corpus/mythic_adventures/spell/ascension.json	pathfinder/paizo/roleplaying_game/mythic_adventures/ma_spells.lst:280	V, S, F/M
+data/corpus/mythic_adventures/spell/bleed_glory.json	pathfinder/paizo/roleplaying_game/mythic_adventures/ma_spells.lst:281	V, S
+data/corpus/mythic_adventures/spell/deathless.json	pathfinder/paizo/roleplaying_game/mythic_adventures/ma_spells.lst:282	V, S
+data/corpus/mythic_adventures/spell/lend_path.json	pathfinder/paizo/roleplaying_game/mythic_adventures/ma_spells.lst:283	V, S
+data/corpus/mythic_adventures/spell/mythic_severance.json	pathfinder/paizo/roleplaying_game/mythic_adventures/ma_spells.lst:284	V, S
+data/corpus/mythic_adventures/spell/restore_mythic_power.json	pathfinder/paizo/roleplaying_game/mythic_adventures/ma_spells.lst:285	V, S
+data/corpus/mythic_adventures/spell/share_glory.json	pathfinder/paizo/roleplaying_game/mythic_adventures/ma_spells.lst:286	V, S
+data/corpus/mythic_adventures/spell/steal_power.json	pathfinder/paizo/roleplaying_game/mythic_adventures/ma_spells.lst:287	V, S
+data/corpus/mythic_adventures/spell/terraform.json	pathfinder/paizo/roleplaying_game/mythic_adventures/ma_spells.lst:288	V, S, M
+data/corpus/ultimate_equipment/spell/medusa_mask_gaze.json	pathfinder/paizo/roleplaying_game/ultimate_equipment/ue_spells.lst:29	F
+data/corpus/ultimate_magic/spell/burst_fire_blast.json	pathfinder/paizo/roleplaying_game/ultimate_magic/um_spells_wordsofpower.lst:7	V,S,M
+data/corpus/ultimate_magic/spell/selected_alignment_shield_enhance_form_grave_bane.json	pathfinder/paizo/roleplaying_game/ultimate_magic/um_spells_wordsofpower.lst:9	V,S,M
+data/corpus/ultimate_magic/spell/selected_ice_blast_life_leech.json	pathfinder/paizo/roleplaying_game/ultimate_magic/um_spells_wordsofpower.lst:8	V,S,M

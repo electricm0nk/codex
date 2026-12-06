@@ -1,0 +1,88 @@
+   Compiling codex v0.1.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-spells)
+    Finished `test` profile [optimized] target(s) in 32.46s
+     Running tests/class_levels/main.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/class_levels-532bb4d3ca239c6f)
+
+running 3 tests
+test casting_rows_for_tabled_casters::a_tabled_caster_below_its_first_slot_has_no_per_day_row ... FAILED
+test casting_rows_for_tabled_casters::tabled_casters_read_their_last_row_at_level_20 ... FAILED
+test casting_rows_for_tabled_casters::each_tabled_caster_reads_its_per_day_rows_at_its_first_casting_level ... FAILED
+
+failures:
+
+---- casting_rows_for_tabled_casters::a_tabled_caster_below_its_first_slot_has_no_per_day_row stdout ----
+
+thread 'casting_rows_for_tabled_casters::a_tabled_caster_below_its_first_slot_has_no_per_day_row' (1373701) panicked at tests/class_levels/casting_rows_for_tabled_casters.rs:145:5:
+assertion `left == right` failed
+  left: []
+ right: [(0, 2)]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- casting_rows_for_tabled_casters::tabled_casters_read_their_last_row_at_level_20 stdout ----
+
+thread 'casting_rows_for_tabled_casters::tabled_casters_read_their_last_row_at_level_20' (1373703) panicked at tests/class_levels/casting_rows_for_tabled_casters.rs:133:9:
+assertion `left == right` failed: inquisitor 20
+  left: []
+ right: [(1, 5), (2, 5), (3, 5), (4, 5), (5, 5), (6, 5)]
+
+---- casting_rows_for_tabled_casters::each_tabled_caster_reads_its_per_day_rows_at_its_first_casting_level stdout ----
+
+thread 'casting_rows_for_tabled_casters::each_tabled_caster_reads_its_per_day_rows_at_its_first_casting_level' (1373702) panicked at tests/class_levels/casting_rows_for_tabled_casters.rs:120:5:
+antipaladin 4: base per day [], expected [(1, 0)]
+antipaladin 4: total per day at spell levels [], expected [1]
+inquisitor 1: base per day [], expected [(1, 1)]
+inquisitor 1: total per day at spell levels [], expected [1]
+inquisitor 1: spells known [], expected [(0, 4), (1, 2)]
+oracle 1: base per day [], expected [(1, 3)]
+oracle 1: total per day at spell levels [], expected [1]
+oracle 1: spells known [], expected [(0, 4), (1, 2)]
+summoner 1: base per day [], expected [(1, 1)]
+summoner 1: total per day at spell levels [], expected [1]
+summoner 1: spells known [], expected [(0, 4), (1, 2)]
+guardian_naga 12: base per day [], expected [(1, 6), (2, 6), (3, 6), (4, 4)]
+guardian_naga 12: total per day at spell levels [], expected [1, 2, 3, 4]
+guardian_naga 12: spells known [], expected [(0, 8), (1, 5), (2, 4), (3, 3), (4, 2)]
+sorcerer_cleric_arcane 1: base per day [], expected [(0, 5), (1, 3)]
+sorcerer_cleric_arcane 1: total per day at spell levels [], expected [0, 1]
+sorcerer_cleric_arcane 1: spells known [], expected [(0, 4), (1, 2)]
+spirit_naga 10: base per day [], expected [(1, 6), (2, 6), (3, 4)]
+spirit_naga 10: total per day at spell levels [], expected [1, 2, 3]
+spirit_naga 10: spells known [], expected [(0, 7), (1, 5), (2, 3), (3, 2)]
+adept 1: base per day [], expected [(0, 3), (1, 1)]
+adept 1: total per day at spell levels [], expected [0, 1]
+medium 4: base per day [], expected [(1, 1)]
+medium 4: total per day at spell levels [], expected [1]
+medium 4: spells known [], expected [(0, 4), (1, 2)]
+mesmerist 1: base per day [], expected [(1, 1)]
+mesmerist 1: total per day at spell levels [], expected [1]
+mesmerist 1: spells known [], expected [(0, 4), (1, 2)]
+occultist 1: base per day [], expected [(1, 1)]
+occultist 1: total per day at spell levels [], expected [1]
+occultist 1: spells known [], expected [(0, 2), (1, 2)]
+psychic 1: base per day [], expected [(1, 3)]
+psychic 1: total per day at spell levels [], expected [1]
+psychic 1: spells known [], expected [(0, 4), (1, 2)]
+psychic_detective 1: base per day [], expected [(1, 1)]
+psychic_detective 1: total per day at spell levels [], expected [1]
+psychic_detective 1: spells known [], expected [(0, 4), (1, 2)]
+spiritualist 1: base per day [], expected [(1, 1)]
+spiritualist 1: total per day at spell levels [], expected [1]
+spiritualist 1: spells known [], expected [(0, 4), (1, 2)]
+vcabalist 1: base per day [], expected [(0, 3), (1, 1)]
+vcabalist 1: total per day at spell levels [], expected [0, 1]
+vcabalist 1: 0 spellbook-size rows for a Spellbook caster
+vwarlock 1: base per day [], expected [(0, 3), (1, 1)]
+vwarlock 1: total per day at spell levels [], expected [0, 1]
+vwarlock 1: 0 spellbook-size rows for a Spellbook caster
+magus 1: base per day [], expected [(0, 3), (1, 1)]
+magus 1: total per day at spell levels [], expected [0, 1]
+magus 1: 0 spellbook-size rows for a Spellbook caster
+
+
+failures:
+    casting_rows_for_tabled_casters::a_tabled_caster_below_its_first_slot_has_no_per_day_row
+    casting_rows_for_tabled_casters::each_tabled_caster_reads_its_per_day_rows_at_its_first_casting_level
+    casting_rows_for_tabled_casters::tabled_casters_read_their_last_row_at_level_20
+
+test result: FAILED. 0 passed; 3 failed; 0 ignored; 0 measured; 366 filtered out; finished in 14.23s
+
+error: test failed, to rerun pass `--test class_levels`

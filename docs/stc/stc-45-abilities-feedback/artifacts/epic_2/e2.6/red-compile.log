@@ -1,0 +1,1 @@
+cargo test --locked --bin codex-desktop --no-run (apps/desktop/src-tauri) at 167e8c6c9e + the E2.6 tests: error[E0432]: unresolved import `crate::character_ledger::SpellWayIn`

@@ -76,12 +76,13 @@ pub fn load_rest_text(app: tauri::AppHandle, request: RestTextRequest) -> Result
     rest_text_at_root(&resolve_character_root(&app, &request.character_id)?)
 }
 
-/// The Rest and Recovery block: each rule, its words and its book and page; or the GM's words; or
-/// the sentence naming what the table lacks, or why it could not be read.
+/// The Rest and Recovery block: each rule, its words and its book and page; or the GM's words (their
+/// Markdown as text, `markdown.rs`); or the sentence naming what the table lacks, or why it could
+/// not be read.
 pub fn rest(sources: &SheetSources) -> SheetBlock {
     let rows = match rest_text(sources.loaded, &sources.custom) {
         Ok(RestTextDto { override_text: Some(words), .. }) => {
-            vec![SheetRow::new("The GM's rest and recovery rules", Vec::<String>::new()).with_notes(words.lines().map(str::to_owned))]
+            vec![SheetRow::new("The GM's rest and recovery rules", Vec::<String>::new()).with_markdown(&words)]
         }
         Ok(RestTextDto { gap: Some(gap), .. }) => vec![SheetRow::new(gap, Vec::<String>::new())],
         Ok(RestTextDto { rows, .. }) => rows

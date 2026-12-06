@@ -10,7 +10,7 @@
     "raw_tokens": [
       {
         "key": "KEY",
-        "value": "[redacted PI]"
+        "value": "Codex-Named Unit (class_feature_inner_sea_magic_ism_abilities_class_lst_24)"
       },
       {
         "key": "NAMEISPI",
@@ -22,7 +22,7 @@
       },
       {
         "key": "TYPE",
-        "value": "[redacted PI]"
+        "value": "codex_named_unit_class_feature_inner_sea_magic_ism_abilities_class_lst_24ClassFeatures.SpecialQuality.Extraordinary.CypherLore"
       },
       {
         "key": "PRECLASS",

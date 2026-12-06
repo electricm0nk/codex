@@ -107,6 +107,21 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "7",
+            "spell": "Bless",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "7",
+            "prerequisite": true,
+            "spell": "Beast Shape II (Bear Pelt Of The Bonebreaker)",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Bear Pelt Of The Bonebreaker",
         "skill_check_bonus": {
           "bonus": 2,
@@ -194,6 +209,15 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "5",
+            "prerequisite": true,
+            "spell": "Magic Fang (Belt Of The Snake King)",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Belt Of The Snake King",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -433,6 +457,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "3",
+            "spell": "Color Spray",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Blade Of Three Fancies",
         "skill_check_bonus": {
           "bonus": 4,
@@ -603,6 +635,15 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "3",
+            "prerequisite": true,
+            "spell": "Daze Monster",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Boots Of The Eternal Rose",
         "skill_check_bonus": {
           "bonus": 2,
@@ -656,6 +697,21 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "7",
+            "spell": "Summon Monster I (Broken Chain Of The Beast)",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "5",
+            "prerequisite": true,
+            "spell": "Rage (Self only)",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Broken Chain Of The Beast",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -695,6 +751,15 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "5",
+            "prerequisite": true,
+            "spell": "True Strike",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Bronze Skinning Knife",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -888,6 +953,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "1",
+            "spell": "Bless",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Cloak Of The Crusader",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -927,6 +1000,28 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "5",
+            "spell": "Know Direction",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "5",
+            "prerequisite": true,
+            "spell": "Longstrider",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "5",
+            "prerequisite": true,
+            "spell": "Flare",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Cloak Of The Night Sky",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -1083,6 +1178,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "3",
+            "spell": "Charm Person",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Codex-Named Unit (equipment_inner_sea_gods_isg_equip_lst_156)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -1239,6 +1342,15 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "1",
+            "prerequisite": true,
+            "spell": "Charm Person",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Codex-Named Unit (equipment_inner_sea_gods_isg_equip_lst_172)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -1512,6 +1624,15 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "3",
+            "prerequisite": true,
+            "spell": "Chill Metal",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Codex-Named Unit (equipment_inner_sea_gods_isg_equip_lst_222)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -2030,6 +2151,20 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "5",
+            "spell": "Bless",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "5",
+            "spell": "Consecrate",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Dawnflower Lantern",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -2069,6 +2204,21 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "5",
+            "spell": "Feather Fall",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "5",
+            "prerequisite": true,
+            "spell": "Cure Light Wounds",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Dawnflower Sash",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -2154,6 +2304,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "5",
+            "spell": "Animal Messenger",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Deadeye's Spotter Ring",
         "skill_check_bonus": {
           "bonus": 2,
@@ -2207,6 +2365,21 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "3",
+            "spell": "Doom",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "3",
+            "prerequisite": true,
+            "spell": "False Life",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Deathlurker's Cloak",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -2246,6 +2419,15 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "5",
+            "prerequisite": true,
+            "spell": "Summon Monster II (Demon Mother's Mask)",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Demon Mother's Mask",
         "skill_check_bonus": {
           "bonus": 2,
@@ -2299,6 +2481,26 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "5",
+            "spell": "Disguise Self",
+            "times": 0,
+            "uses": "at will"
+          },
+          {
+            "caster_level": "5",
+            "spell": "Charm Person",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "5",
+            "spell": "Infernal Healing",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Diabolical Masquerade Mask",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -2377,6 +2579,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "7",
+            "spell": "Glitterdust",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Dreamwing Cape",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -2638,6 +2848,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "6",
+            "spell": "Deathwatch",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Fate's Shears",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -2677,6 +2895,21 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "3",
+            "spell": "Magic Weapon",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "3",
+            "prerequisite": true,
+            "spell": "Shield Other",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Father's Forgehammer",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -2716,6 +2949,26 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "5",
+            "spell": "Beast Shape I",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "5",
+            "spell": "Hide From Animals",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "5",
+            "spell": "Feather Fall",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Featherscale Cloak",
         "skill_check_bonus": {
           "bonus": 5,
@@ -2992,6 +3245,20 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "5",
+            "spell": "Ghostly Disguise",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "5",
+            "spell": "Haste",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Ghost Battling Ring",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -3070,6 +3337,20 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "3",
+            "spell": "Spectral Hand",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "3",
+            "spell": "Inflict Moderate Wounds",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Gloves Of Bony Power",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -3153,6 +3434,20 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "3",
+            "spell": "Command",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "3",
+            "spell": "Peacebond",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Golden Judge's Breastplate",
         "skill_check_bonus": {
           "bonus": 4,
@@ -3201,6 +3496,21 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "3",
+            "spell": "Cure Light Wounds",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "3",
+            "prerequisite": true,
+            "spell": "Summon Swarm",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Gossamer Amberstone",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -3369,6 +3679,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "7",
+            "spell": "Polymorph",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Great Barghest Hero Cloak",
         "skill_check_bonus": {
           "bonus": 2,
@@ -3509,6 +3827,15 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "3",
+            "prerequisite": true,
+            "spell": "Detect Thoughts",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Hag's Shabble",
         "skill_check_bonus": {
           "bonus": 2,
@@ -3696,6 +4023,33 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "3",
+            "spell": "Stabilize",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "3",
+            "spell": "Resistance",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "3",
+            "spell": "Virtue",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "3",
+            "prerequisite": true,
+            "spell": "Augury",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Icon Of The Midwife",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -4037,6 +4391,26 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "5",
+            "spell": "Prestidigitation",
+            "times": 0,
+            "uses": "at will"
+          },
+          {
+            "caster_level": "5",
+            "spell": "Bless Weapon",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "5",
+            "spell": "Wartrain Mount",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Knight-Inheritor's Ring",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -4081,6 +4455,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "3",
+            "spell": "Moment of Greatness",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Lucky Drunk's Mail",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -4347,6 +4729,15 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "3",
+            "prerequisite": true,
+            "spell": "Shatter",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Nightstone Of Sorrow",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -4435,6 +4826,15 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "3",
+            "prerequisite": true,
+            "spell": "Eagle's Splendor",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Orb Of The Waybringer",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -4564,6 +4964,15 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "3",
+            "prerequisite": true,
+            "spell": "Death Knell",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Pallid Crystal",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -4813,6 +5222,20 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "5",
+            "spell": "Wrath",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "5",
+            "spell": "Arcane Mark (Profane Seal Signet)",
+            "times": 0,
+            "uses": "at will"
+          }
+        ],
         "name": "Profane Seal Signet",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -4852,6 +5275,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "1",
+            "spell": "Purify Food and Drink",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Purification Talisman",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -4935,6 +5366,20 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "5",
+            "spell": "Summon Monster I (Red Hound Ring)",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "5",
+            "spell": "Beast Shape I (Red Hound Ring)",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Red Hound Ring",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -5102,6 +5547,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "5",
+            "spell": "True Strike",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Ring Of Serene Contortions",
         "skill_check_bonus": {
           "bonus": 2,
@@ -5150,6 +5603,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "7",
+            "spell": "Beast Shape IV (Ring Of Seven Lovely Colors)",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Ring Of Seven Lovely Colors",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -5189,6 +5650,20 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "3",
+            "spell": "Feather Fall",
+            "times": 0,
+            "uses": "at will"
+          },
+          {
+            "caster_level": "3",
+            "spell": "Magic Missile",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Ring Of Stairs And Stars",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -5451,6 +5926,21 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "3",
+            "spell": "Detect Animals or Plants",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "3",
+            "prerequisite": true,
+            "spell": "Death Knell",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Sacrificial Dagger Of The Blood Mother",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -5705,6 +6195,15 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "5",
+            "prerequisite": true,
+            "spell": "Detect Magic",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Spellsight Bracer",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -5881,6 +6380,26 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "3",
+            "spell": "Open/Close",
+            "times": 0,
+            "uses": "at will"
+          },
+          {
+            "caster_level": "3",
+            "spell": "Arcane Lock",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "3",
+            "spell": "Knock",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Steward's Iron Key",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -5920,6 +6439,21 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "3",
+            "spell": "Ghost Sound",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "3",
+            "prerequisite": true,
+            "spell": "Fox's Cunning",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Stinging Stiletto",
         "skill_check_bonus": {
           "bonus": 3,
@@ -6012,6 +6546,20 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "3",
+            "spell": "Remove Fear",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "3",
+            "spell": "Heroism",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Tankard Of The Drunken Hero",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -6150,6 +6698,21 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "3",
+            "spell": "Disguise Self",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "3",
+            "prerequisite": true,
+            "spell": "Blur",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Veil Of Veils",
         "skill_check_bonus": {
           "bonus": 2,
@@ -6281,6 +6844,21 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "3",
+            "spell": "Magic Stone",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "3",
+            "prerequisite": true,
+            "spell": "Owl's Wisdom",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Vurra Of The Maker",
         "skill_check_bonus": {
           "bonus": 2,
@@ -6377,6 +6955,15 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "5",
+            "prerequisite": true,
+            "spell": "Gaseous Form",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Windwave Kilt",
         "skill_check_bonus": {
           "bonus": 3,

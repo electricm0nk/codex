@@ -1,4 +1,5 @@
 workspace	suite	test	seconds
+root	unittests src/lib.rs [codex]	rules_core::pilot_compute::multiclass_fold::tests::every_census_class_at_levels_1_to_20_is_asked_whether_it_joins_a_two_class_mix	1.29
 root	unittests src/lib.rs [codex]	rules_core::body_slots::tests::slot_of_lists_and_resolves_every_tag_and_book_disagreement	83.022
 root	unittests src/lib.rs [codex]	rules_core::ability_budget::tests::ability_budget_traits_options_carry_qualified_and_the_unmet_reason	112.728
 root	unittests src/lib.rs [codex]	rules_core::ability_budget::tests::ability_budget_misc_an_optional_rule_picked_grants_the_corruption_type_choice	122.044
@@ -16,6 +17,7 @@ root	unittests src/lib.rs [codex]	rules_core::ability_budget::tests::ability_bud
 root	unittests src/lib.rs [codex]	rules_core::ability_budget::tests::ability_budget_class_features_now_serves_the_same_numbers_without_levels	190.911
 root	unittests src/lib.rs [codex]	rules_core::ability_budget::tests::ability_budget_class_features_barbarian_4_is_granted_two_rage_powers	192.255
 root	unittests src/lib.rs [codex]	rules_core::ability_budget::tests::ability_budget_class_features_minor_magic_takes_its_spell_as_the_picks_target	199.924
+root	unittests src/lib.rs [codex]	rules_core::ability_budget::tests::ability_budget_class_features_minor_magic_taken_twice_holds_both_spells	14.862
 root	unittests src/lib.rs [codex]	rules_core::ability_budget::tests::sorcerer_bloodline_kind_pool_is_filled_by_the_held_bloodline_and_its_kind_qualifies	223.403
 root	unittests src/lib.rs [codex]	rules_core::class_census::tests::build_prestige_row_covers_every_prestige_class_with_a_mix_per_carrier	163.072
 root	unittests src/lib.rs [codex]	rules_core::equipment_resolver::tests::the_two_lookups_agree_on_every_catalog_key_but_the_one_pinned_collision	60.443
@@ -45,7 +47,7 @@ root	unittests src/lib.rs [codex]	rules_core::rules_catalog::crb::weapon_tables:
 root	unittests src/lib.rs [codex]	rules_core::class_census::tests::prestige_alone_is_blocked_with_the_game_rule	655.782
 root	unittests src/lib.rs [codex]	rules_core::class_census::tests::every_prestige_class_alone_is_measured_today	661.171
 root	unittests src/lib.rs [codex]	rules_core::pilot_compute::class_facts_sheet_rules::tests::every_roster_class_answer_is_counted	429.406
-root	unittests src/lib.rs [codex]	rules_core::ability_budget::tests::ability_budget_class_features_census_every_class_granted_choice_site_is_reachable_or_a_named_card	2912.04
+root	unittests src/lib.rs [codex]	rules_core::ability_budget::tests::ability_budget_class_features_census_every_class_granted_choice_site_is_reachable	2912.04
 root	unittests src/bin/class_census.rs [class_census]	tests::partition_non_prestige_never_folds_in_the_prestige_ids	851.382
 root	tests/race_rules/main.rs [race_rules]	alternate_racial_traits_change_computed_values::every_alternate_computes_on_its_own_race_without_an_unknown_key_diagnostic	145.356
 root	tests/class_levels/main.rs [class_levels]	class_chassis_and_hit_points_pin::every_class_chassis_and_hit_point_total_matches_its_pinned_value	63.526
@@ -111,7 +113,6 @@ desktop	unittests src/main.rs [codex_desktop]	abilities::tests::abilities_withou
 desktop	unittests src/main.rs [codex_desktop]	abilities::tests::abilities_class_features_minor_magic_saves_its_spell_as_the_picks_target	203.197
 desktop	unittests src/main.rs [codex_desktop]	character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_pf_cleric	181.77
 desktop	unittests src/main.rs [codex_desktop]	character_hub::starter_seed_tests::stored_languages_round_trip_and_feed_the_load_response	126.872
-desktop	unittests src/main.rs [codex_desktop]	abilities::tests::ignore_ability_budget_admits_a_pick_past_the_pool_and_flags_it_off_refuses	229.095
 desktop	unittests src/main.rs [codex_desktop]	abilities::tests::abilities_class_features_a_sorcerer_1_holds_one_bloodline_and_a_second_renames_the_creation_choice	233.195
 desktop	unittests src/main.rs [codex_desktop]	character_hub::pf_seed_render_hash::pf_seed_render_hash_renders_every_seed_deterministically	204.289
 desktop	unittests src/main.rs [codex_desktop]	character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_pf_paladin	209.849
@@ -294,6 +295,7 @@ desktop	unittests src/main.rs [codex_desktop]	sf_level_up::tests::the_seeds_leve
 desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_progression_prints_each_level	863.342
 desktop	unittests src/main.rs [codex_desktop]	print::print_smoke::print_smoke_two_runs_are_byte_equal	219.748
 desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_resistances_print_boxes_and_values	1172.902
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_notes_and_biography_print_their_markdown	21.13
 desktop	unittests src/main.rs [codex_desktop]	print::print_smoke::print_smoke_every_pf_seed_renders_through_the_grid_with_no_diagnostics	1070.838
 desktop	tests/market_counts.rs [market_counts]	equipment_catalog::tests::book_is_serialized_onto_the_wire	72.432
 desktop	tests/market_counts.rs [market_counts]	equipment_catalog::tests::filter_equipment_catalog_with_an_unknown_book_matches_nothing	71.848
@@ -363,3 +365,13 @@ desktop	unittests src/main.rs [codex_desktop]	equipment_catalog::tests::filter_e
 desktop	unittests src/main.rs [codex_desktop]	equipment_catalog::tests::filter_equipment_catalog_with_an_unknown_book_matches_nothing	53.446
 desktop	unittests src/main.rs [codex_desktop]	equipment_catalog::tests::helmet_dwarven_boulder_reads_as_prose	55.304
 desktop	unittests src/main.rs [codex_desktop]	equipment_catalog::tests::keys_do_not_collide_across_books_and_crbs_own_duplicates_are_pinned	54.54
+desktop	unittests src/main.rs [codex_desktop]	sf_creation::tests::choice_census::starfinder_choice_census_every_class_theme_race_and_archetype_choice_has_a_verdict_and_each_gap_a_card	48.31
+desktop	unittests src/main.rs [codex_desktop]	character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_committed_characters	0.0
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_custom_record_and_rest_override_print_their_markdown	38.47
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_weapon_line_prints_the_range_improved_critical_doubles	70.69
+desktop	unittests src/main.rs [codex_desktop]	abilities::tests::abilities_class_features_a_repeatable_talent_taken_twice_is_served_repeatable_and_prints_x2	65.632
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_weapons_print_each_attack_the_range_bands_and_the_firearm_lines	74.0
+desktop	unittests src/main.rs [codex_desktop]	character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_two_weapons_in_hand_are_read_as_each_hands_attack	20.6
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_spell_page_prints_per_day_boxes_number_known_codes_and_item_spells	142.02
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_spell_page_prints_a_psions_power_points_with_a_box_per_point	38.6
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_spell_page_prints_an_archetypes_granted_casting_class	25.0

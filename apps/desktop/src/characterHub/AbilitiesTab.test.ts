@@ -54,4 +54,11 @@ for (const name of PCGEN_ORDER) {
   assert(sub.includes(`P-${name}`) && !sub.includes('engine card'), `${name}: its panel and no pending-engine notice`);
 }
 
+// The Starfinder sheet mounts the same bar with only the sub-tabs its engine serves (Class Features):
+// the bar lists just those, opens on the first, and renders its panel.
+const starfinder = renderToStaticMarkup(createElement(AbilitiesTab, { names: ['Class Features'], panels: { 'Class Features': 'P-SF-Class Features' } }));
+const starfinderLabels = [...starfinder.matchAll(/role="tab"[^>]*>([^<]+)<\/button>/g)].map((match) => match[1]);
+assertEqual(starfinderLabels.join(), 'Class Features', 'a named sub-tab list renders only those sub-tabs');
+assert(/aria-selected="true"[^>]*>Class Features</.test(starfinder) && starfinder.includes('P-SF-Class Features'), 'the first named sub-tab is open, with its panel');
+
 console.log('AbilitiesTab tests passed');

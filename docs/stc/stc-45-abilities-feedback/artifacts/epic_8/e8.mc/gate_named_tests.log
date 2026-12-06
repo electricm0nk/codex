@@ -1,0 +1,105 @@
+audit-selftest.log
+class-census-table.log
+class-census.json
+class-census.log
+class-dump.json
+class-dump.log
+clippy-desktop.log
+clippy-desktop.log.diagnostics
+clippy-ingest.log
+clippy-ingest.log.diagnostics
+clippy-root.log
+clippy-root.log.diagnostics
+corpus-bundle-full-residue.log
+corpus-bundle-pattern-sync.log
+corpus-bundle-residue.log
+corpus-bundle.log
+corpus-sweep-selftest.log
+corpus-sweep.log
+corpus-trap-audit-selftest.log
+corpus-trap-audit.log
+crate-wall-metadata.log
+crate-wall-residue.log
+crate-wall-tree.log
+crate-wall.log
+cycle-scope-gate-selftest.log
+declared-pi-audit.log
+desktop.log
+doc-links-selftest.log
+doc-links.log
+doneness-selftest.log
+driver-selftest.log
+frontend-install.log
+frontend-test.log
+frontend-typecheck.log
+groundtruth-guard-selftest.log
+ingest-full.log
+missing-engine-tables.log
+oracle-pin-selftest.log
+package-name-guard-selftest.log
+package-name-guard.log
+pcgen-residue-gate.log
+pi-redaction-selftest.log
+pi-sweep.log
+preflight-oracle.log
+producer-selftest.log
+provenance-selftest.log
+reachability-audit-selftest.log
+reachability-audit.log
+reclaim-selftest.log
+root-full.log
+root-lib.log
+rules-schema-check.log
+rules-schema-regen
+sf-sheet-rules-check.log
+shape-coverage-standing-gate-selftest.log
+shape-coverage-standing-gate.log
+sheet-rules-check.log
+slow-list-check.log
+slow.log
+supersession-gate-selftest.log
+supersession-gate.log
+tauri-resources-tracked.log
+test-inventory.log
+token-coverage-selftest.log
+token-coverage.log
+---
+test character_hub::tests::a_ledger_saved_before_spells_recorded_their_way_in_loads_and_reads_each_spell_as_added ... ok
+test character_hub::tests::a_spellbook_add_of_a_spell_level_not_yet_castable_is_refused_and_a_copy_of_it_is_admitted ... ok
+test character_hub::tests::a_spellbook_add_past_the_per_level_number_is_refused_and_a_copy_of_it_is_admitted_and_recorded ... ok
+test character_hub::tests::a_spellbook_copy_admits_fifty_spells_of_one_level ... ok
+test character_hub::tests::a_spell_past_the_known_count_is_refused_for_every_known_caster_the_class_list_switch_does_not_lift_it_and_a_spells_known_grant_does ... ok
+test spell_catalog::tests::every_row_whose_rule_states_components_serves_them ... ok
+test spell_catalog::tests::the_catalog_serves_each_spells_component_codes ... ok
+test spell_catalog::tests::every_row_whose_rule_states_components_serves_them ... ok
+test spell_catalog::tests::the_catalog_serves_each_spells_component_codes ... ok
+test spell_catalog::tests::every_row_whose_rule_states_components_serves_them ... ok
+test spell_catalog::tests::the_catalog_serves_each_spells_component_codes ... ok
+test rules_core::pilot_compute::class_casting_tables::granted_class_spell_rows_tests::an_investigator_with_the_psychic_detective_archetype_has_psychic_detective_spell_rows_and_no_extract_rows ... ok
+test rules_core::pilot_compute::class_casting_tables::granted_class_spell_rows_tests::a_vigilante_with_a_casting_archetype_has_the_granted_class_spell_rows ... ok
+test rules_core::pilot_compute_corpus::item_spell_row_tests::item_spell_row_equipped_helm_gives_teleport_three_a_day ... ok
+test rules_core::pilot_compute_corpus::item_spell_row_tests::item_spell_row_absent_once_the_helm_is_put_away ... ok
+test rules_core::spell_resolver::spell_catalog_rows_tests::catalog_rows_carry_the_domains_their_record_names ... ok
+test rules_core::pilot_compute::class_casting_tables::granted_class_spell_rows_tests::an_investigator_with_the_psychic_detective_archetype_has_psychic_detective_spell_rows_and_no_extract_rows ... ok
+test rules_core::pilot_compute::class_casting_tables::granted_class_spell_rows_tests::a_vigilante_with_a_casting_archetype_has_the_granted_class_spell_rows ... ok
+test rules_core::pilot_compute_corpus::item_spell_row_tests::item_spell_row_absent_once_the_helm_is_put_away ... ok
+test rules_core::pilot_compute_corpus::item_spell_row_tests::item_spell_row_equipped_helm_gives_teleport_three_a_day ... ok
+test rules_core::spell_resolver::spell_catalog_rows_tests::catalog_rows_carry_the_domains_their_record_names ... ok
+---
+spellDialogModel.test.ts: all assertions passed
+PASS src/characterHub/spellDialogModel.test.ts
+PASS src/characterHub/spellsPerDayModel.test.ts
+PASS src/characterHub/spellsTabModel.test.ts
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/codex_desktop-d1562182476918de)
+test result: ok. 1329 passed; 0 failed; 230 ignored; 0 measured; 0 filtered out; finished in 212.39s
+     Running tests/build_script_git_head.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/build_script_git_head-064847fb07203fb3)
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/every_character_root_writer_mirrors.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/every_character_root_writer_mirrors-2a15c8ba13d6bb9a)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/market_counts.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/market_counts-bbda978ae5184d64)
+test result: ok. 118 passed; 0 failed; 25 ignored; 0 measured; 0 filtered out; finished in 13.33s
+     Running tests/market_price_census.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/market_price_census-a5daf1c202b9ad09)
+test result: ok. 120 passed; 0 failed; 25 ignored; 0 measured; 0 filtered out; finished in 14.36s
+     Running tests/old_save_loads_unchanged.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/old_save_loads_unchanged-7b6d4ee4fee2895d)
+     Running tests/packaged_resources.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/packaged_resources-1b410ec7c8369ccf)
+test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s

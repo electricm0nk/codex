@@ -1,0 +1,13 @@
+class kind advances another class: 23
+class kind knows: 17
+class kind not a caster: 1
+class kind other: extracts: 2
+class kind other: psionics: 14
+class kind prepares from the list: 8
+class kind spellbook: 6
+spell records: 4734; base records: 2462; base records without component codes: 518; without a school: 16
+item-spell rows: 1615; equipment records: 1351; rows that state uses per day: 329; rows that state their uses: 1615
+spell-surface-census.tsv: rows 107; gap rows 2; by card E2.6 2
+spell-fields.tsv: rows 4734; gap rows 524; by card E8.3 524
+item-spells.tsv: rows 1615; gap rows 0; by card 
+check: the three files are current and every gap names a card

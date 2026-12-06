@@ -1,0 +1,20 @@
+psychic_spell_list | Tower of Iron Will I | 5
+psychic_spell_list | Scare | 2
+occultist_spell_list | Follow Aura | 3
+spiritualist_spell_list | Planar Adaptation | 5
+occultist_spell_list | Detect Charm | 1
+psychic_spell_list | Analyze Dweomer | 6
+psychic_detective_spell_list | Contact Entity III | 5
+mesmerist_spell_list | Audiovisual Hallucination | 3
+psychic_spell_list | Psychic Crush III | 7
+spiritualist_spell_list | Shadow Step | 4
+psychic_detective_spell_list | Phantom Trap | 2
+psychic_spell_list | Telekinetic Charge | 4
+psychic_detective_spell_list | Shamefully Overdressed | 3
+medium_spell_list | Touch of Idiocy | 2
+occultist_spell_list | Open/Close | 0
+psychic_detective_spell_list | Dispel Magic (Greater) | 6
+occultist_spell_list | Crafter's Fortune | 1
+psychic_spell_list | Phase Door | 7
+summoner_spell_list | Resist Energy (Communal) | 3
+summoner_spell_list | Black Tentacles | 3

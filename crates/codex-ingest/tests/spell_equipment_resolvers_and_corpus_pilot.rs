@@ -307,10 +307,15 @@ fn end_to_end_seam_call_over_all_13_fixtures_is_non_empty_and_preserves_base_cha
         );
     }
 
-    let base_direct = compute_pilot_base_chassis(&input);
+    // The corpus seam adds one row per spell a worn item gives (here the Potion of Aid's), and
+    // nothing else, to the chassis.
+    let mut base_direct = compute_pilot_base_chassis(&input);
+    let item_spells = codex::rules_core::pilot_compute_corpus::item_spell_rows(&input.chosen.equipment_selections, &corpus);
+    assert!(!item_spells.is_empty(), "a worn fixture gives a spell: {:?}", EQUIPMENT_FIXTURES);
+    base_direct.explanations.extend(item_spells);
     assert_eq!(
         receipt.base, base_direct,
         "compute_pilot_with_corpus's base chassis must equal a direct \
-         compute_pilot_base_chassis call on the same input"
+         compute_pilot_base_chassis call on the same input, plus the worn items' spell rows"
     );
 }

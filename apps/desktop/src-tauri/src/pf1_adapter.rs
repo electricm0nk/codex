@@ -79,7 +79,9 @@ use crate::character_hub::{
     map_summary_dto, summarize_envelope, CreateCharacterRequest, CreateCharacterResponse, DiagnosticDto,
     ListSavedCharactersResponse, LoadSavedCharacterResponse, HUMAN_RACE_ID, SOURCE_PACKAGE_ID,
 };
-use crate::character_ledger::{ledger_after_change_at_root, write_character_ledger_at_root, AdmittedRecordDto};
+use crate::character_ledger::{
+    ledger_after_change_at_root, record_spell_copied_at_root, skill_point_total, spellbook_add_refusal_at_root, write_character_ledger_at_root, AdmittedRecordDto, SpellWayIn,
+};
 use crate::characterHub::appendToCharacter::{
     append_to_character_at_root, AppendToCharacterResponse, ItemToAppendDto,
 };
@@ -1468,11 +1470,54 @@ pub(crate) fn add_spell_selection_at_root(
     acquisition_mode: AcquisitionMode,
     saved_at: &str,
 ) -> Result<CreateCharacterResponse, String> {
-    add_spell_under_overrides_at_root(root, spell_id, source_class_id, |source| {
+    add_spell_selection_by_way_at_root(root, spell_id, source_class_id, acquisition_mode, SpellWayIn::Add, saved_at)
+}
+
+/// [`add_spell_selection_at_root`] for a spell that goes into a spellbook by `way_in`.
+pub(crate) fn add_spell_selection_by_way_at_root(
+    root: &Path,
+    spell_id: &str,
+    source_class_id: &str,
+    acquisition_mode: AcquisitionMode,
+    way_in: SpellWayIn,
+    saved_at: &str,
+) -> Result<CreateCharacterResponse, String> {
+    let learned = acquisition_mode == AcquisitionMode::Known;
+    add_spell_by_way_at_root(root, spell_id, source_class_id, learned, way_in, |source| {
         mutate_saved_character_at_root(root, saved_at, |character_input| {
             apply_add_spell_selection(character_input, spell_id, source, acquisition_mode);
         })
     })
+}
+
+/// The spellbook's two ways in (`decisions.md §11a` of the abilities package) around the class-list
+/// gate, for a spell learned (`learned`: known, or written into a spellbook). The "add" way is
+/// refused past the class's per-level number and at a level the character cannot cast yet; the
+/// "copy" way is not, and its row in the ledger says so once the save has written it. A caster who
+/// knows spells is held to its count by the engine's known-spell rule, either way.
+fn add_spell_by_way_at_root(
+    root: &Path,
+    spell_id: &str,
+    source_class_id: &str,
+    learned: bool,
+    way_in: SpellWayIn,
+    add: impl Fn(&str) -> Result<CreateCharacterResponse, String>,
+) -> Result<CreateCharacterResponse, String> {
+    let refused = |id: &str, message: String| CreateCharacterResponse::Blocked { diagnostics: vec![DiagnosticDto { id: id.to_owned(), message, claim_blocking: true }] };
+    if learned && way_in == SpellWayIn::Add {
+        let input = SavedCharacterStore::load(root).map_err(|err| err.message)?.character_input;
+        if let Some((id, message)) = spellbook_add_refusal_at_root(root, &input, source_class_id, spell_id)? {
+            return Ok(refused(id, message));
+        }
+    }
+    let response = add_spell_under_overrides_at_root(root, spell_id, source_class_id, add)?;
+    if learned && way_in == SpellWayIn::Copy && matches!(response, CreateCharacterResponse::Saved { .. }) {
+        let held_as = SavedCharacterStore::load(root).map_err(|err| err.message)?.character_input.chosen.spells_selected;
+        // A copy the class-list switch let in is held under the override's source, not the class's.
+        let source = if held_as.iter().any(|spell| spell.spell_id == spell_id && spell.source_class_id == source_class_id) { source_class_id } else { OVERRIDE_SPELL_SOURCE };
+        record_spell_copied_at_root(root, source, spell_id)?;
+    }
+    Ok(response)
 }
 
 /// The `source_class_id` of a spell the `spells_outside_class_list` override let in. It belongs to no
@@ -1493,9 +1538,10 @@ fn spell_outside_class_list(class_id: &str, spell_id: &str) -> Option<String> {
 }
 
 /// The spell add path's gate. Flag off, a spell outside the class's list is refused here for every
-/// class, where the engine only checks the classes with a known-spell rule. Flag on, the same spell,
-/// or one the engine's rules for that class refuse (a level the class has no slot for), is saved
-/// under [`OVERRIDE_SPELL_SOURCE`]; `add` does the save for a given source class.
+/// class, where the engine only checks the classes with a known-spell rule. Flag on, the same spell
+/// is saved under [`OVERRIDE_SPELL_SOURCE`]; a spell on the list is saved as the class's own, and the
+/// engine's rules for that class (the known count) still refuse it: the flag is about the list, not
+/// the count. `add` does the save for a given source class.
 fn add_spell_under_overrides_at_root(
     root: &Path,
     spell_id: &str,
@@ -1508,12 +1554,8 @@ fn add_spell_under_overrides_at_root(
         (false, Some(message)) => Ok(CreateCharacterResponse::Blocked {
             diagnostics: vec![DiagnosticDto { id: "spell.outside_class_list".to_owned(), message, claim_blocking: true }],
         }),
-        (false, None) => add(source_class_id),
+        (_, None) => add(source_class_id),
         (true, Some(_)) => add(OVERRIDE_SPELL_SOURCE),
-        (true, None) => match add(source_class_id)? {
-            CreateCharacterResponse::Blocked { .. } => add(OVERRIDE_SPELL_SOURCE),
-            saved => Ok(saved),
-        },
     }
 }
 
@@ -1558,7 +1600,18 @@ pub(crate) fn record_and_prepare_spell_selection_at_root(
     source_class_id: &str,
     saved_at: &str,
 ) -> Result<CreateCharacterResponse, String> {
-    add_spell_under_overrides_at_root(root, spell_id, source_class_id, |source| {
+    record_and_prepare_spell_selection_by_way_at_root(root, spell_id, source_class_id, SpellWayIn::Add, saved_at)
+}
+
+/// [`record_and_prepare_spell_selection_at_root`] for a spell that goes into the spellbook by `way_in`.
+pub(crate) fn record_and_prepare_spell_selection_by_way_at_root(
+    root: &Path,
+    spell_id: &str,
+    source_class_id: &str,
+    way_in: SpellWayIn,
+    saved_at: &str,
+) -> Result<CreateCharacterResponse, String> {
+    add_spell_by_way_at_root(root, spell_id, source_class_id, true, way_in, |source| {
         mutate_saved_character_at_root(root, saved_at, |character_input| {
             apply_record_and_prepare_spell_selection(character_input, spell_id, source);
         })
@@ -1585,6 +1638,18 @@ pub(crate) fn set_skill_allocations_at_root(
     skill_allocations: Vec<SkillAllocation>,
     saved_at: &str,
 ) -> Result<CreateCharacterResponse, String> {
+    let input = SavedCharacterStore::load(root).map_err(|err| err.message)?.character_input;
+    let custom = crate::character_custom::load_character_custom_at_root(root)?;
+    let ranks: i64 = skill_allocations.iter().map(|allocation| i64::from(allocation.ranks)).sum();
+    if let Some(total) = skill_point_total(&input, &custom).filter(|total| ranks > *total) {
+        return Ok(CreateCharacterResponse::Blocked {
+            diagnostics: vec![DiagnosticDto {
+                id: "skill.points_over_total".to_owned(),
+                message: format!("{ranks} skill ranks are more than the {total} skill points this character has; a skill_points grant on the Custom tab adds more"),
+                claim_blocking: true,
+            }],
+        });
+    }
     mutate_saved_character_at_root(root, saved_at, |character_input| {
         apply_set_skill_allocations(character_input, skill_allocations);
     })
@@ -1725,6 +1790,126 @@ mod tests {
 
     fn wizard_request_for(character_id: &str, level: u8) -> CreateCharacterRequest {
         CreateCharacterRequest { class_id: WIZARD_CLASS_ID.to_owned(), ..request_for(character_id, level) }
+    }
+
+    /// The casters with a spells-known table in `class_casting_tables` and no rule of their own class
+    /// code that the hub can hold: the add one past the 1st-level known count is refused, the
+    /// class-list switch does not lift it, and a `spells_known:<class>:1` grant admits it as the
+    /// class's own spell. The Psychic Detective is an Investigator holding the archetype whose record
+    /// carries `TEMPLATE:Psychic Detective` (the oracle gives the class no chassis of its own).
+    /// Guardian Naga, Spirit Naga and Sorcerer/Cleric (Arcane) are host-only classes (a naga race, a
+    /// creature kit) whose hub path waits on the operator's ruling; their rule is
+    /// `class_casting_tables`' own test.
+    #[test]
+    fn a_spell_past_the_known_count_of_a_tabled_caster_is_refused_the_class_list_switch_does_not_lift_it_and_a_spells_known_grant_does() {
+        use crate::character_custom::{load_character_custom_at_root, save_character_custom_at_root, CustomGrantDto};
+        use codex::rules_core::rules_catalog::class_spell_levels::class_spell_list_entries;
+        const AT: &str = "2026-12-05T00:00:00Z";
+        // (caster, the class the character takes, the archetype that makes it the caster, the class
+        // level its table first opens 1st-level spells at: the Medium's at 4).
+        for (slug, host, archetype, level) in [
+            ("summoner", "summoner", None, 1),
+            ("medium", "medium", None, 4),
+            ("mesmerist", "mesmerist", None, 1),
+            ("occultist", "occultist", None, 1),
+            ("psychic", "psychic", None, 1),
+            ("spiritualist", "spiritualist", None, 1),
+            ("psychic_detective", "investigator", Some("occult_adventures:class_feature:investigator_archetype_psychic_detective"), 1),
+        ] {
+            let class_id = format!("class:{slug}");
+            let root = tempdir(&format!("known-count-{slug}"));
+            let mut envelope = seed_envelope(&format!("known-count-{slug}"), level);
+            let request = CreateCharacterRequest {
+                class_id: format!("class:{host}"),
+                ability_scores: AbilityScoresDto { strength: 16, dexterity: 16, constitution: 16, intelligence: 16, wisdom: 16, charisma: 16 },
+                ..request_for(&format!("known-count-{slug}"), level)
+            };
+            envelope.character_input = compose_character_input(&request);
+            SavedCharacterStore::save(&envelope, &root).expect("save");
+            if let Some(archetype) = archetype {
+                let response = crate::abilities::add_ability_selection_at_root(&root, "archetype", archetype, AT).expect("the archetype add runs");
+                assert!(matches!(response, CreateCharacterResponse::Saved { .. }), "{slug}: the {host} saves the archetype: {response:?}");
+            }
+            let held = |spell: &str| -> Vec<(String, AcquisitionMode)> {
+                let input = SavedCharacterStore::load(&root).unwrap().character_input;
+                input.chosen.spells_selected.into_iter().filter(|s| s.spell_id == spell).map(|s| (s.source_class_id, s.acquisition_mode)).collect()
+            };
+
+            let list = class_spell_list_entries(&class_id).unwrap_or_else(|| panic!("{slug}: the engine holds no spell list, so no spell of the class has a level to count"));
+            let mut refused = None;
+            for (spell, _) in list.iter().filter(|(_, spell_level)| *spell_level == 1) {
+                if !held(spell).is_empty() {
+                    continue;
+                }
+                match add_spell_selection_at_root(&root, spell, &class_id, AcquisitionMode::Known, AT).unwrap() {
+                    CreateCharacterResponse::Saved { .. } => continue,
+                    CreateCharacterResponse::Blocked { diagnostics } => {
+                        refused = Some((spell.to_string(), diagnostics));
+                        break;
+                    }
+                }
+            }
+            let (spell, diagnostics) = refused.unwrap_or_else(|| panic!("{slug}: every 1st-level spell was admitted"));
+            assert!(diagnostics.iter().any(|d| d.message.contains("over-known")), "{slug}: one over is refused by the count: {diagnostics:?}");
+            assert!(held(&spell).is_empty(), "{slug}: nothing saved");
+
+            let mut custom = load_character_custom_at_root(&root).unwrap();
+            custom.overrides.spells_outside_class_list = true;
+            save_character_custom_at_root(&root, &custom, AT).expect("the switch saves");
+            let response = add_spell_selection_at_root(&root, &spell, &class_id, AcquisitionMode::Known, AT).unwrap();
+            assert!(matches!(response, CreateCharacterResponse::Blocked { .. }), "{slug}: the class-list switch does not admit a spell past the count: {response:?}");
+            assert!(held(&spell).is_empty(), "{slug}: still nothing saved");
+
+            custom.grants.push(CustomGrantDto { id: "grant-0".to_owned(), label: "Boon".to_owned(), target: format!("spells_known:{slug}:1"), value: 1, reason: String::new() });
+            save_character_custom_at_root(&root, &custom, AT).expect("the grant saves");
+            let response = add_spell_selection_at_root(&root, &spell, &class_id, AcquisitionMode::Known, AT).unwrap();
+            assert!(matches!(response, CreateCharacterResponse::Saved { .. }), "{slug}: the grant admits it: {response:?}");
+            assert_eq!(held(&spell), vec![(class_id.clone(), AcquisitionMode::Known)], "{slug}: held as the class's own known spell");
+            std::fs::remove_dir_all(&root).ok();
+        }
+    }
+
+    /// A psionic class's count of powers known is the engine's `<class>_manifesting.powers_known` row:
+    /// a Psion 1 (Intelligence 16) knows 3 powers; the add of a 4th 1st-level power of its list is
+    /// refused, the class-list switch does not lift it, and a `spells_known:psion:1` grant admits it.
+    #[test]
+    fn a_power_past_a_psions_known_count_is_refused_and_a_spells_known_grant_admits_it() {
+        use crate::character_custom::{load_character_custom_at_root, save_character_custom_at_root, CustomGrantDto};
+        use codex::rules_core::rules_catalog::class_spell_levels::class_spell_list_entries;
+        const AT: &str = "2026-12-05T00:00:00Z";
+        let class_id = "class:psion";
+        let root = tempdir("known-count-psion");
+        let mut envelope = seed_envelope("known-count-psion", 1);
+        let request = CreateCharacterRequest {
+            class_id: class_id.to_owned(),
+            ability_scores: AbilityScoresDto { strength: 16, dexterity: 16, constitution: 16, intelligence: 16, wisdom: 16, charisma: 16 },
+            ..request_for("known-count-psion", 1)
+        };
+        envelope.character_input = compose_character_input(&request);
+        SavedCharacterStore::save(&envelope, &root).expect("save");
+        let held = || SavedCharacterStore::load(&root).unwrap().character_input.chosen.spells_selected;
+        let powers: Vec<&str> = class_spell_list_entries(class_id).expect("the psion's power list").into_iter().filter(|(_, level)| *level == 1).map(|(power, _)| power).collect();
+        for power in &powers[..3] {
+            let response = add_spell_selection_at_root(&root, power, class_id, AcquisitionMode::Known, AT).unwrap();
+            assert!(matches!(response, CreateCharacterResponse::Saved { .. }), "{power}: within the count: {response:?}");
+        }
+        let fourth = powers[3];
+        let CreateCharacterResponse::Blocked { diagnostics } = add_spell_selection_at_root(&root, fourth, class_id, AcquisitionMode::Known, AT).unwrap() else { panic!("a 4th power is refused") };
+        assert!(diagnostics.iter().any(|d| d.message.contains("4 distinct powers known but only 3")), "{diagnostics:?}");
+        assert_eq!(held().len(), 3, "nothing saved");
+
+        let mut custom = load_character_custom_at_root(&root).unwrap();
+        custom.overrides.spells_outside_class_list = true;
+        save_character_custom_at_root(&root, &custom, AT).expect("the switch saves");
+        let response = add_spell_selection_at_root(&root, fourth, class_id, AcquisitionMode::Known, AT).unwrap();
+        assert!(matches!(response, CreateCharacterResponse::Blocked { .. }), "the class-list switch does not lift the count: {response:?}");
+
+        custom.grants.push(CustomGrantDto { id: "grant-0".to_owned(), label: "Boon".to_owned(), target: "spells_known:psion:1".to_owned(), value: 1, reason: String::new() });
+        save_character_custom_at_root(&root, &custom, AT).expect("the grant saves");
+        let response = add_spell_selection_at_root(&root, fourth, class_id, AcquisitionMode::Known, AT).unwrap();
+        assert!(matches!(response, CreateCharacterResponse::Saved { .. }), "the grant admits it: {response:?}");
+        assert!(held().iter().any(|s| s.spell_id == fourth && s.source_class_id == class_id), "held as the psion's own power");
+        std::fs::remove_dir_all(&root).ok();
     }
 
     /// SD-36 F4a (acceptance F4.3): the seeds `compose_character_input` records for a class are
@@ -3975,18 +4160,20 @@ mod tests {
     fn add_spell_selection_accepts_a_known_wizard_spell_above_the_castable_level() {
         let root = seeded_wizard_root("pf1-adapter-wizard-scribe", "wizard-known-scribe");
 
-        let response = add_spell_selection_at_root(
+        // The "copy" way: the "add" way refuses a level not yet castable (`spell.not_castable_yet`).
+        let response = add_spell_selection_by_way_at_root(
             &root,
             "Tsunami",
             WIZARD_CLASS_ID,
             AcquisitionMode::Known,
+            SpellWayIn::Copy,
             "2026-07-31T01:00:00Z",
         )
         .expect("record call should not error");
 
         assert!(
             matches!(response, CreateCharacterResponse::Saved { .. }),
-            "scribing a 9th-level wizard spell into a Wizard 1's spellbook is legal PF1 and \
+            "copying a 9th-level wizard spell into a Wizard 1's spellbook is legal PF1 and \
              must not be refused: {response:?}"
         );
 

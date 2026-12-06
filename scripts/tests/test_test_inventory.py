@@ -120,6 +120,21 @@ class Check(unittest.TestCase):
             self.assertNotEqual(r.returncode, 0)
             self.assertIn("duplicate\tpy/test_a.py", r.stdout)
 
+    def test_a_slow_test_missing_from_the_slow_list_fails(self):
+        slow = {"scripts/slow-tier.tsv": "workspace\tsuite\ttest\tseconds\n",
+                "src/slow.rs": '#[test]\n#[ignore = "slow"]\nfn takes_a_minute() {}\n'}
+        with tempfile.TemporaryDirectory() as d:
+            r = tree_with_inventory(d, extra=slow)(sys.executable, str(SCRIPT), "check")
+            self.assertNotEqual(r.returncode, 0)
+            self.assertIn("marked slow but not in slow-tier.tsv: takes_a_minute", r.stdout)
+
+    def test_a_listed_slow_test_passes(self):
+        slow = {"scripts/slow-tier.tsv": "workspace\tsuite\ttest\tseconds\nroot\tunittests src/lib.rs [x]\tslow::takes_a_minute\t60\n",
+                "src/slow.rs": '#[test]\n#[ignore = "slow"]\nfn takes_a_minute() {}\n'}
+        with tempfile.TemporaryDirectory() as d:
+            r = tree_with_inventory(d, extra=slow)(sys.executable, str(SCRIPT), "check")
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

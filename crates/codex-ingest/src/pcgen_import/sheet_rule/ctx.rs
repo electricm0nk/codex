@@ -140,6 +140,11 @@ pub struct CorpusIndex {
     /// row of that one object (one record per book, no shipped `CATEGORY:`). A grant of the
     /// object holds each fragment.
     pub mod_fragments: BTreeMap<(String, String), Vec<RuleId>>,
+    /// A record whose name is product identity, by its shipped neutral KEY (upper) -> the
+    /// spellings its own source row declares (upper): its name field, its KEY, and the KEY's
+    /// ` ~ ` segments. Another record's shipped reference or pool name spells one of them with the
+    /// neutral key (`Codex-Named Unit (<coordinates>) ~ <feature>`).
+    pub renamed_spellings: BTreeMap<String, Vec<String>>,
     /// SD-37 E5.4: every Starfinder `FOLLOWER:` companion modifier whose role a record offers
     /// (`companion_mod.rs`), converted after the records.
     pub companion_mods: Vec<super::companion_mod::CompanionModDecl>,
@@ -149,6 +154,10 @@ pub struct CorpusIndex {
     /// (`natural_attack.rs`). Only pairs no unit or option answers. An `ABILITY:` grant naming
     /// one converts as `Fact::NaturalAttack` on the granting rule.
     pub natural_attack_helpers: BTreeMap<(String, String), super::natural_attack::NaturalAttackHelper>,
+    /// The bare `CATEGORY:Internal` rows an automatic grant names, no unit stands for
+    /// (`internal_flag.rs`), each converted as one rule after the records. Their pairs are in
+    /// `by_cat_key` where no unit or option answered them.
+    pub internal_flags: Vec<super::internal_flag::InternalFlagDecl>,
     /// Defect rows the index build itself names (the pick-row scan, a declared-category pair two
     /// records claim), by `_defects/<kind>.json`.
     pub index_defects: BTreeMap<String, Vec<String>>,
@@ -207,6 +216,14 @@ pub fn resolve_rule_in_checked(tree: &PinnedTree, index: &CorpusIndex, category:
     if let Some(id) = lookup_exact(index, &cat, &n) {
         return RuleLookup::Found(id);
     }
+    // A reference that spells a renamed record's name with its neutral key names what its
+    // source row's name names.
+    for source in source_spellings(index, &n) {
+        let found = resolve_rule_in_checked(tree, index, category, &source);
+        if found != RuleLookup::Missing {
+            return found;
+        }
+    }
     let Some(parent) = tree.ability_category_parent.get(&cat) else {
         return RuleLookup::Missing;
     };
@@ -231,6 +248,31 @@ pub fn resolve_rule_in_checked(tree: &PinnedTree, index: &CorpusIndex, category:
         };
     }
     RuleLookup::Missing
+}
+
+/// `name` (upper) as its source row spelled it: each blacklist term's neutral key replaced by the
+/// term, and its first renamed record's neutral key replaced by each spelling that record's source
+/// row declares ([`CorpusIndex::renamed_spellings`]). Empty when it spells no neutral name.
+pub fn source_spellings(index: &CorpusIndex, name: &str) -> Vec<String> {
+    if !name.contains("CODEX") {
+        return Vec::new();
+    }
+    let mut terms: Vec<(String, &str)> = codex::rules_core::pi_screening::PI_BLACKLIST_TERMS
+        .iter()
+        .enumerate()
+        .map(|(at, term)| (codex::rules_core::pi_screening::term_neutral_key(at).to_ascii_uppercase(), *term))
+        .collect();
+    terms.sort_by_key(|(key, _)| std::cmp::Reverse(key.len()));
+    let mut source = name.to_string();
+    for (key, term) in &terms {
+        source = source.replace(key.as_str(), &term.to_ascii_uppercase());
+    }
+    let span = source.find("CODEX-NAMED UNIT (").and_then(|start| source[start..].find(')').map(|close| (start, start + close + 1)));
+    match span.and_then(|(start, end)| index.renamed_spellings.get(&source[start..end]).map(|spellings| (start, end, spellings))) {
+        Some((start, end, spellings)) => spellings.iter().map(|spelling| format!("{}{spelling}{}", &source[..start], &source[end..])).collect(),
+        None if source != name => vec![source],
+        None => Vec::new(),
+    }
 }
 
 fn lookup_exact(index: &CorpusIndex, category: &str, name: &str) -> Option<RuleId> {
@@ -537,10 +579,32 @@ impl<'a> RecordCtx<'a> {
             // Contributions exist somewhere but no DEFINE anywhere: PCGen drops them (0).
             self.defect("undeclared-contributed-variables", format!("{}: {name}", self.record.id));
         }
-        let id = var_id(name);
-        self.var_names.insert(id.clone(), upper);
-        self.var_labels.entry(id.clone()).or_insert_with(|| name.trim().to_string());
+        let name = self.neutral_counterpart(&upper, &rows).unwrap_or_else(|| name.trim().to_string());
+        let id = var_id(&name);
+        self.var_names.insert(id.clone(), name.to_ascii_uppercase());
+        self.var_labels.entry(id.clone()).or_insert(name);
         Ok(Expr::Var(id))
+    }
+
+    /// The name a variable's declaring record ships for it when that record's name is product
+    /// identity: the record's own `<Name>LVL` is shipped as `<neutral identifier>LVL`
+    /// (`codex_named_unit_class_<coordinates>LVL`), while a reader's row still names the source
+    /// spelling. `None` when the declaring record ships the source name, or no shipped name of it
+    /// is the source name with the record's own name replaced by its neutral identifier.
+    fn neutral_counterpart(&self, upper: &str, rows: &[RowRef]) -> Option<String> {
+        rows.iter().find_map(|row| {
+            let owner = self.index.row_owner.get(row)?;
+            let defines = self.index.own_defines.get(owner)?;
+            if defines.contains(upper) || !defines.iter().any(|d| d.starts_with("CODEX_NAMED_UNIT_")) {
+                return None;
+            }
+            let record = self.index.records.iter().find(|r| &r.id == owner)?;
+            let neutral = codex::rules_core::codex_neutral_name::identifier_of(&record.key);
+            let original: String = super::closure::row_identity(self.tree.row_text(*row)).key.chars().filter(char::is_ascii_alphanumeric).collect::<String>().to_ascii_uppercase();
+            let suffix = upper.strip_prefix(original.as_str()).filter(|s| !original.is_empty() && !s.is_empty())?;
+            let shipped = format!("{}{suffix}", neutral.to_ascii_uppercase());
+            defines.contains(&shipped).then(|| format!("{neutral}{}", &upper[original.len()..]))
+        })
     }
 
     /// Row 27 (`FORMULA:corpus variable, SAME-record contributors only`): fold the record's own

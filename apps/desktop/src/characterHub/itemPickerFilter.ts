@@ -4,6 +4,7 @@ import type { FeatCatalogEntryDto } from '../boundary/listFeats';
 import type { MarketCategory, MarketEntryDto, MarketVariantDto } from '../boundary/listMarket';
 import type { ActiveStateDto } from '../boundary/addEquipmentSelection';
 import { copperToGp } from '../boundary/characterMoney';
+import { spellFacets, type SpellFacets } from './spellDialogModel';
 import { EQUIPMENT_CATEGORY_ORDER, equipmentCategoryFor } from './equipmentCategories';
 import { applyMarketFilters, filterOptions, MARKET_FILTERS, OTHER, type FilterEntry } from './marketFilters';
 
@@ -58,6 +59,8 @@ export interface ItemPickerEntry {
    * the picker does show categories.
    */
   group?: string;
+  /** Values the picker's filters read (a spell's `Level`, `School` and `Domain`); see `spellFilterColumns`. */
+  facets?: SpellFacets;
 }
 
 /** Friendly labels for `EquipmentCategory` variants — mirrors `EquipmentCatalogScreen`'s own map. */
@@ -183,6 +186,8 @@ export function mapSpellCatalogEntries(entries: SpellCatalogEntryDto[]): ItemPic
     ]
       .filter((part): part is string => part !== null)
       .join(' · '),
+    // School only: with no one class to answer for, the record's level is a minimum, not a level to filter on.
+    facets: spellFacets(null, entry.school),
   }));
 }
 

@@ -7,7 +7,13 @@
     "description": "[redacted PI]",
     "key": "Codex-Named Unit (equipment_inner_sea_gods_isg_equip_lst_222)",
     "name": "Codex-Named Unit (equipment_inner_sea_gods_isg_equip_lst_222)",
-    "weight_lbs": 5.0
+    "weight_lbs": 5.0,
+    "raw_tokens": [
+      {
+        "key": "SPELLS",
+        "value": "[redacted PI]|TIMES=1|CASTERLEVEL=3|Chill Metal,13|PREDEITY:1,[redacted PI]"
+      }
+    ]
   },
   "ingested_at": "2026-08-23T18:26:33Z",
   "license": "PI-REDACTED",

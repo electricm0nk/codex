@@ -1,0 +1,8 @@
+run_tests.sh: running on guest test-01 at 0e468a91752d679061f2b23d4183bae6b53264d6 plus the uncommitted tree
+App data root: /tmp/codex-ui-smoke-stc45-c5-agJaHF/data/io.electricm0nk.codex (isolated; the real store /home/ubuntu/.local/share/io.electricm0nk.codex is never opened)
+Real store before: 0 entries, sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+Launching app for agent 'stc45-c5'...
+run.mjs: driver.sh launch failed:
+Xvfb did not come up; see /tmp/run-desktop-driver-stc45-c5.xvfb.log
+
+Removed isolated app-data root /tmp/codex-ui-smoke-stc45-c5-agJaHF (it held 0 character(s) at the end: none).

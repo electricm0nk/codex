@@ -63,6 +63,9 @@ function verifiesBlankEntriesAreNamedProblemsNotSilentlyDropped() {
   assert(customProblems({ ...EMPTY_CUSTOM, feats: [newRecord('f1')] })[0]!.includes('feat'), 'and says which kind');
   assertEqual(customProblems(withGrants({ ...newGrant('g'), value: 1 })).length, 1, 'a grant with no label is a problem');
   assertEqual(customProblems(withGrants({ ...grant('g', 'ability:wisdom', 99) })).length, 1, 'a grant over the limit is a problem');
+  assertEqual(customProblems(withGrants({ ...grant('g', 'feat_budget', 0) })).length, 1, 'a count add below +1 is a problem');
+  assertEqual(customProblems(withGrants({ ...grant('g', 'ability_pool:traits', 2) })).length, 0, 'a +2 trait picks add is fine');
+  assertEqual(customProblems(withGrants({ ...grant('g', 'spells_known:sorcerer:1', 0) })).length, 1, 'a spells known add below +1 is a problem');
   const stat = { ...newRecord('e1'), name: 'Thing', stats: [{ label: '', value: '1d8' }] };
   assertEqual(customProblems({ ...EMPTY_CUSTOM, equipment: [stat] }).length, 1, 'a stat line with no label is a problem');
 }
@@ -71,6 +74,11 @@ function verifiesLabelsAndSummaries() {
   assertEqual(grantTargetLabel('ability:wisdom'), 'Wisdom score', 'ability targets read as scores');
   assertEqual(grantTargetLabel('hit_points'), 'Hit points', 'hit points');
   assertEqual(grantTargetLabel('skill_points'), 'Skill points', 'skill points');
+  assertEqual(grantTargetLabel('feat_budget'), 'Feats (count)', 'the feat count add');
+  assertEqual(grantTargetLabel('ability_pool:class_features'), 'Class feature picks (count)', 'an ability pool add, by sub-tab');
+  assertEqual(grantTargetLabel('spells_known:sorcerer:1'), 'Sorcerer spells known, level 1 (count)', 'a spells known add, by class and spell level');
+  assertEqual(grantTargetLabel('spells_known:psychic_detective:6'), 'Psychic Detective spells known, level 6 (count)', 'a tabled caster with a known count is a grant target, its name in words');
+  assertEqual(grantTargetLabel('spells_known:bloodrager:0'), 'spells_known:bloodrager:0', 'a Bloodrager knows no 0-level spells');
   assertEqual(customIsEmpty(EMPTY_CUSTOM), true, 'empty is empty');
   assertEqual(EMPTY_CUSTOM.conditions.length, 0, 'a new character has no conditions (the sheet shows Normal)');
   const custom: CharacterCustom = {
@@ -168,10 +176,9 @@ function verifiesTheMarketCannotSellACustomItem() {
 }
 
 function verifiesTheOverridesGroupHoldsTheBackendsElevenFlags() {
-  assertEqual(OVERRIDE_TOGGLES.length, 12, 'twelve toggles');
-  assertEqual(new Set(OVERRIDE_TOGGLES.map((toggle) => toggle.key)).size, 12, 'each flag once');
+  assertEqual(OVERRIDE_TOGGLES.length, 10, 'ten toggles: the two count switches are gone (decisions.md §3)');
+  assertEqual(new Set(OVERRIDE_TOGGLES.map((toggle) => toggle.key)).size, 10, 'each flag once');
   assertEqual(OVERRIDE_TOGGLES.find((toggle) => toggle.key === 'ignoreContainerCapacity')?.label, 'Ignore container capacity limits', 'decisions.md §32 (b)');
-  assertEqual(OVERRIDE_TOGGLES.find((toggle) => toggle.key === 'ignoreAbilityBudget')?.label, 'Ignore the ability budget', 'custom options keep their labels');
   assertEqual(OVERRIDE_TOGGLES.find((toggle) => toggle.key === 'abilitiesWithoutPrerequisites')?.label, 'Abilities without prerequisites', 'custom options keep their labels');
   assertEqual(customOverrides(EMPTY_CUSTOM).ignoreContainerCapacity, false, 'off for data saved before it');
   assertEqual(OVERRIDE_TOGGLES.map((toggle) => toggle.key).sort().join(), Object.keys(NO_OVERRIDES).sort().join(), 'every flag has its toggle');

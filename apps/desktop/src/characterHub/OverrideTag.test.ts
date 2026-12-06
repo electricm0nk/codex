@@ -11,14 +11,14 @@ for (const { key, label } of OVERRIDE_TOGGLES) {
 }
 
 const ADMITTED: AdmittedRecordDto[] = [
-  { kind: 'feat', id: 'Improved Two-Weapon Fighting', override: 'ignoreFeatBudget' },
+  { kind: 'feat', id: 'Improved Two-Weapon Fighting', override: 'ignoreAlignmentRestrictions' },
   { kind: 'feat', id: 'Improved Two-Weapon Fighting', override: 'featsWithoutPrerequisites' },
   { kind: 'spell', id: 'Bless', override: 'spellsOutsideClassList' },
   { kind: 'class_level', id: 'class:paladin', override: 'ignoreAlignmentRestrictions' },
   { kind: 'class_level', id: 'class:paladin', override: 'ignoreAlignmentRestrictions' },
   { kind: 'class_level', id: 'class:antipaladin', override: 'ignoreAlignmentRestrictions' },
 ];
-assertEqual(flagsOf(ADMITTED, 'feat', 'Improved Two-Weapon Fighting').join(), 'ignoreFeatBudget,featsWithoutPrerequisites', 'a feat two rules refused shows both');
+assertEqual(flagsOf(ADMITTED, 'feat', 'Improved Two-Weapon Fighting').join(), 'ignoreAlignmentRestrictions,featsWithoutPrerequisites', 'a feat two rules refused shows both');
 assertEqual(flagsOf(ADMITTED, 'feat', 'Toughness').length, 0, 'a feat that qualified shows none');
 assertEqual(flagsOf(ADMITTED, 'spell', 'Improved Two-Weapon Fighting').length, 0, 'a row is of its own kind');
 assertEqual(flagsOf(undefined, 'feat', 'Toughness').length, 0, 'a character with none sends no field');

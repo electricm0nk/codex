@@ -83,12 +83,10 @@ export interface CustomOverrides {
   spellsOutsideClassList: boolean;
   armorWithoutProficiency: boolean;
   ignoreSlotLimits: boolean;
-  ignoreFeatBudget: boolean;
   ignoreAlignmentRestrictions: boolean;
   ignoreEncumbrance: boolean;
   ignoreContainerCapacity: boolean;
   abilitiesWithoutPrerequisites: boolean;
-  ignoreAbilityBudget: boolean;
   ambidextrous: boolean;
 }
 
@@ -98,12 +96,10 @@ export const NO_OVERRIDES: CustomOverrides = {
   spellsOutsideClassList: false,
   armorWithoutProficiency: false,
   ignoreSlotLimits: false,
-  ignoreFeatBudget: false,
   ignoreAlignmentRestrictions: false,
   ignoreEncumbrance: false,
   ignoreContainerCapacity: false,
   abilitiesWithoutPrerequisites: false,
-  ignoreAbilityBudget: false,
   ambidextrous: false,
 };
 
@@ -114,12 +110,10 @@ export const OVERRIDE_TOGGLES: ReadonlyArray<{ key: keyof CustomOverrides; label
   { key: 'spellsOutsideClassList', label: 'Spells outside the class list or level' },
   { key: 'armorWithoutProficiency', label: 'Armor and shields without proficiency' },
   { key: 'ignoreSlotLimits', label: 'Ignore body slot limits' },
-  { key: 'ignoreFeatBudget', label: 'Ignore the feat budget' },
   { key: 'ignoreAlignmentRestrictions', label: 'Ignore alignment restrictions' },
   { key: 'ignoreEncumbrance', label: 'Ignore encumbrance' },
   { key: 'ignoreContainerCapacity', label: 'Ignore container capacity limits' },
   { key: 'abilitiesWithoutPrerequisites', label: 'Abilities without prerequisites' },
-  { key: 'ignoreAbilityBudget', label: 'Ignore the ability budget' },
   { key: 'ambidextrous', label: 'Ambidextrous' },
 ];
 
@@ -156,11 +150,46 @@ const MAX_DESCRIPTION = 10_000;
 
 const titleCase = (word: string): string => word.charAt(0).toUpperCase() + word.slice(1);
 
+/** The casters who know spells (the backend's known-spell rule), and the spell levels each learns. */
+const KNOWN_SPELL_CLASSES: ReadonlyArray<readonly [string, number, number]> = [
+  ['sorcerer', 0, 9],
+  ['oracle', 0, 9],
+  ['bard', 0, 6],
+  ['skald', 0, 6],
+  ['inquisitor', 0, 6],
+  ['hunter', 0, 6],
+  ['bloodrager', 1, 4],
+  ['summoner', 0, 6],
+  ['guardian_naga', 0, 4],
+  ['spirit_naga', 0, 3],
+  ['sorcerer_cleric_arcane', 0, 9],
+  ['medium', 0, 4],
+  ['mesmerist', 0, 6],
+  ['occultist', 0, 6],
+  ['psychic', 0, 9],
+  ['psychic_detective', 0, 6],
+  ['spiritualist', 0, 6],
+];
+
 export const GRANT_TARGETS: ReadonlyArray<{ value: string; label: string }> = [
   ...ABILITY_NAMES.map((name) => ({ value: `ability:${name}`, label: `${titleCase(name)} score` })),
   { value: 'hit_points', label: 'Hit points' },
   { value: 'skill_points', label: 'Skill points' },
+  { value: 'feat_budget', label: 'Feats (count)' },
+  { value: 'ability_pool:traits', label: 'Traits picks (count)' },
+  { value: 'ability_pool:class_features', label: 'Class feature picks (count)' },
+  { value: 'ability_pool:background', label: 'Background picks (count)' },
+  { value: 'ability_pool:misc', label: 'Misc picks (count)' },
+  ...KNOWN_SPELL_CLASSES.flatMap(([name, lowest, highest]) =>
+    Array.from({ length: highest - lowest + 1 }, (_, index) => ({
+      value: `spells_known:${name}:${lowest + index}`,
+      label: `${name.split('_').map(titleCase).join(' ')} spells known, level ${lowest + index} (count)`,
+    })),
+  ),
 ];
+
+/** The grant targets that raise a count's maximum; the backend refuses one below +1. */
+const isCountTarget = (target: string): boolean => target === 'feat_budget' || target.startsWith('ability_pool:') || target.startsWith('spells_known:');
 
 /** The backend's `bonus_target_is_known`, as the form offers it. */
 export const BONUS_TARGETS: ReadonlyArray<{ value: string; label: string }> = [
@@ -332,6 +361,8 @@ export function customProblems(custom: CharacterCustom): string[] {
     }
     if (!Number.isInteger(grant.value) || Math.abs(grant.value) > MAX_GRANT_VALUE) {
       problems.push(`The grant "${grant.label || 'unnamed'}" must be a whole number from -${MAX_GRANT_VALUE} to ${MAX_GRANT_VALUE}.`);
+    } else if (isCountTarget(grant.target) && grant.value < 1) {
+      problems.push(`The grant "${grant.label || 'unnamed'}" adds to a count, so it must be at least 1.`);
     }
   }
   if (custom.restText !== undefined && custom.restText.length > MAX_DESCRIPTION) {

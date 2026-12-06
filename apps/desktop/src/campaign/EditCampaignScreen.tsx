@@ -6,6 +6,7 @@ import { openCampaignFolder, relocateCampaignFolder, saveCampaignJson } from '..
 import type { FolderMember, OpenedCampaign } from '../boundary/campaignFolder/types';
 import { addMember, membersForSave, removeMember, renameMember } from './campaignMembersModel';
 import { CampaignHelpButton } from './CampaignHelpScreen';
+import { MarkdownField } from '../editor/MarkdownField';
 import { relocationNotice } from './campaignFolderModel';
 
 const LABEL_STYLE: CSSProperties = {
@@ -202,16 +203,8 @@ export function EditCampaignScreen(props: { campaignId: string; onCancel: () => 
           </div>
 
           <div style={FIELD_STYLE}>
-            <label style={LABEL_STYLE} htmlFor="campaign-description">
-              Campaign description
-            </label>
-            <textarea
-              id="campaign-description"
-              rows={4}
-              style={{ ...INPUT_STYLE, fontFamily: 'inherit', resize: 'vertical' }}
-              value={description}
-              onChange={(event) => setDescription(event.target.value)}
-            />
+            <p style={LABEL_STYLE}>Campaign description</p>
+            <MarkdownField label="Campaign description" value={description} onChange={setDescription} />
           </div>
 
           <div style={FIELD_STYLE}>

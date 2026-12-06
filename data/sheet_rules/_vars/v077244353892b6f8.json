@@ -1,0 +1,1 @@
+{"var":"v077244353892b6f8","label":"Eidolon Companion LVLC","declared_by":[],"contributions":[{"rule_id":"ultimate_magic:class_feature:eidolon_3_m","expr":{"Const":2},"when":"Always"},{"rule_id":"ultimate_magic:class_feature:eidolon_3_s","expr":{"Const":1},"when":"Always"}],"provenance":{}}

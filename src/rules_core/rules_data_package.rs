@@ -581,8 +581,9 @@ pub struct UnchainedClassRow {
     pub row: cat::pathfinder_unchained::class_chassis::ClassTableRow,
 }
 
-/// One level of a psionic class's base power-point ladder: the `*_power_points_total` value with
-/// an ability modifier of 0 (the bonus term is `(mod * level) / 2`, so 0 leaves the base).
+/// One level of a psionic class's base power-point ladder: the points that level adds (PCGen's
+/// `BONUS:VAR|BasePowerPoints|n|PREVARGTEQ:<Class>PPL,level` row). The base at a level is the sum
+/// of the rows up to it; `*_power_points_total` adds `(mod * level) / 2`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(test, derive(schemars::JsonSchema))]
 pub struct PowerPointsBaseRow {
@@ -1051,6 +1052,13 @@ rules_tables_registry! {
         "pathfinder_unchained/summoner_features/UnchainedSummonerFeature" => PhantomData::<UnchainedSummonerFeatureRow>;
         "advanced_race_guide/class_spell_levels/ARG_CLASS_SPELL_LEVELS" => PhantomData::<(&'static str, Vec<(&'static str, u8)>)>;
         "class_spell_levels/STATIC_CLASS_SPELL_LISTS" => PhantomData::<ClassSpellListIndexRow>;
+        "apg/summoner_spell_list/SUMMONER_SPELL_LIST" => PhantomData::<(&'static str, u8)>;
+        "occult_adventures/medium_spell_list/MEDIUM_SPELL_LIST" => PhantomData::<(&'static str, u8)>;
+        "occult_adventures/mesmerist_spell_list/MESMERIST_SPELL_LIST" => PhantomData::<(&'static str, u8)>;
+        "occult_adventures/occultist_spell_list/OCCULTIST_SPELL_LIST" => PhantomData::<(&'static str, u8)>;
+        "occult_adventures/psychic_spell_list/PSYCHIC_SPELL_LIST" => PhantomData::<(&'static str, u8)>;
+        "occult_adventures/psychic_detective_spell_list/PSYCHIC_DETECTIVE_SPELL_LIST" => PhantomData::<(&'static str, u8)>;
+        "occult_adventures/spiritualist_spell_list/SPIRITUALIST_SPELL_LIST" => PhantomData::<(&'static str, u8)>;
         "monster_chassis/MONSTER_BOOKS" => PhantomData::<MonsterBookIndexRow>;
         "companion_chassis/COMPANION_BOOKS" => PhantomData::<CompanionBookIndexRow>;
     }

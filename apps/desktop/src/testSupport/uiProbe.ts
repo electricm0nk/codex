@@ -91,6 +91,8 @@ const INTERACTIVE_SELECTOR = [
   'textarea',
   '[role="tab"]',
   '[role="menuitem"]',
+  // The rich-text editor's text area (MDXEditor labels it "editable markdown").
+  '[contenteditable="true"]',
 ].join(', ');
 
 /**
@@ -372,8 +374,8 @@ function executeCommand(cmd: UiProbeCommand): UiProbeLastCommand | Promise<UiPro
         // Focusing explicitly first makes `click` -> `type` behave like the
         // two-step user gesture it stands in for, for every field the runner
         // clicks before typing into.
-        if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement) {
-          el.focus();
+        if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement || (el as HTMLElement).isContentEditable) {
+          (el as HTMLElement).focus();
         }
         (el as HTMLElement).click();
         return { id: cmd.id, ok: true, matchedName };
@@ -383,6 +385,16 @@ function executeCommand(cmd: UiProbeCommand): UiProbeLastCommand | Promise<UiPro
         // `driver.sh type`'s own contract -- the runner always issues a
         // `click` step on the field first, exactly as it did for xdotool.
         const active = document.activeElement;
+        // A rich-text editor (MDXEditor's contenteditable): the browser's own insertText edit at the caret,
+        // which the editor takes as typing.
+        if ((active as HTMLElement | null)?.isContentEditable) {
+          // The probe's click has no coordinates; put the caret at the end, where a click below the text would.
+          const selection = document.getSelection();
+          selection?.selectAllChildren(active!);
+          selection?.collapseToEnd();
+          const inserted = document.execCommand('insertText', false, cmd.text ?? '');
+          return inserted ? { id: cmd.id, ok: true, matchedName: nameOf(active!) } : { id: cmd.id, ok: false, error: 'the focused editor refused the text' };
+        }
         if (
           !(active instanceof HTMLInputElement) &&
           !(active instanceof HTMLTextAreaElement) &&

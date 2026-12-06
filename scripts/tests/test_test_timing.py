@@ -1,5 +1,5 @@
 """Tests for scripts/test_timing.py: the log parser, the CI-log split, the skip diff, and one real run."""
-import json, os, subprocess, sys, tempfile, unittest
+import json, os, subprocess, sys, tempfile, time, unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -87,6 +87,28 @@ class SkipDiff(unittest.TestCase):
         self.assertEqual(d["b_only"], [("z", 1)])
 
 
+class BusyMark(unittest.TestCase):
+    """The run samples the cargo process count while it runs; above 1 (the run's own cargo) means busy."""
+
+    def sampled(self, counts):
+        it = iter(counts)
+        orig = tt.cargo_count
+        tt.cargo_count = lambda: next(it, counts[-1])
+        try:
+            s = tt.CargoSampler(interval=0.01)
+            s.start()
+            time.sleep(0.15)
+            return s.finish()
+        finally:
+            tt.cargo_count = orig
+
+    def test_a_second_cargo_mid_run_is_busy(self):
+        self.assertTrue(self.sampled([1, 1, 3, 1]))
+
+    def test_only_its_own_cargo_is_not_busy(self):
+        self.assertFalse(self.sampled([1, 1, 1]))
+
+
 class RealRun(unittest.TestCase):
     """One real `cargo test` on a two-file crate: build, link and run are split, and counts are read back."""
 
@@ -119,6 +141,7 @@ class RealRun(unittest.TestCase):
             self.assertEqual(r["slowest"][0]["test"], "t::slow")
             self.assertGreaterEqual(r["slowest"][0]["seconds"], 0.25)
             self.assertEqual(r["exit_code"], 0)
+            self.assertIn("busy", r)  # true only when a sample saw a second cargo process
 
 
 if __name__ == "__main__":

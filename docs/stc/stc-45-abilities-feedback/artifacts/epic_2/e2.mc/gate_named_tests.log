@@ -1,0 +1,53 @@
+run_tests.sh: running on guest test-01 at 61b2d70b4a990e9cc288c99fc1d7db17fa5ca8d0
+audit-selftest.log class-census-table.log class-census.json class-census.log class-dump.json class-dump.log clippy-desktop.log clippy-desktop.log.diagnostics clippy-ingest.log clippy-ingest.log.diagnostics clippy-root.log clippy-root.log.diagnostics corpus-bundle-full-residue.log corpus-bundle-pattern-sync.log corpus-bundle-residue.log corpus-bundle.log corpus-sweep-selftest.log corpus-sweep.log corpus-trap-audit-selftest.log corpus-trap-audit.log crate-wall-metadata.log crate-wall-residue.log crate-wall-tree.log crate-wall.log cycle-scope-gate-selftest.log declared-pi-audit.log desktop.log doc-links-selftest.log doc-links.log doneness-selftest.log driver-selftest.log frontend-install.log frontend-test.log frontend-typecheck.log groundtruth-guard-selftest.log ingest-full.log missing-engine-tables.log oracle-pin-selftest.log package-name-guard-selftest.log package-name-guard.log pcgen-residue-gate.log pi-redaction-selftest.log pi-sweep.log preflight-oracle.log producer-selftest.log provenance-selftest.log reachability-audit-selftest.log reachability-audit.log reclaim-selftest.log root-full.log root-lib.log rules-schema-check.log rules-schema-regen sf-sheet-rules-check.log shape-coverage-standing-gate-selftest.log shape-coverage-standing-gate.log sheet-rules-check.log slow-list-check.log slow.log supersession-gate-selftest.log supersession-gate.log tauri-resources-tracked.log test-inventory.log token-coverage-selftest.log token-coverage.log 
+FAILED_LINES
+NAMED
+test abilities::tests::abilities_a_custom_pick_grant_admits_a_pick_past_the_full_pool_and_removing_it_leaves_one_over ... ok
+test abilities::tests::abilities_class_features_a_repeatable_talent_taken_twice_is_served_repeatable_and_prints_x2 ... ignored, slow
+test abilities::tests::abilities_class_features_a_repeatable_talent_taken_twice_is_served_repeatable_and_prints_x2 ... ok
+test casting_rows_for_tabled_casters::a_tabled_caster_below_its_first_slot_has_no_per_day_row ... ok
+test character_hub::tests::a_character_saved_with_a_count_switch_on_loads_keeps_its_pick_and_is_one_over ... ok
+test character_hub::tests::a_custom_feat_grant_raises_the_feat_maximum_and_removing_it_leaves_the_character_one_over ... ok
+test character_hub::tests::a_ledger_saved_before_spells_recorded_their_way_in_loads_and_reads_each_spell_as_added ... ok
+test character_hub::tests::a_skill_save_past_the_skill_point_total_is_refused_until_a_skill_points_grant_admits_it ... ok
+test character_hub::tests::a_spell_past_the_known_count_is_refused_for_every_known_caster_the_class_list_switch_does_not_lift_it_and_a_spells_known_grant_does ... ok
+test character_hub::tests::a_spellbook_add_of_a_spell_level_not_yet_castable_is_refused_and_a_copy_of_it_is_admitted ... ok
+test character_hub::tests::a_spellbook_add_past_the_per_level_number_is_refused_and_a_copy_of_it_is_admitted_and_recorded ... ok
+test character_hub::tests::a_spellbook_copy_admits_fifty_spells_of_one_level ... ok
+test character_hub::tests::create_custom_item_old_custom_json_loads ... ok
+test pf1_adapter::tests::a_spell_past_the_known_count_of_a_tabled_caster_is_refused_the_class_list_switch_does_not_lift_it_and_a_spells_known_grant_does ... ok
+test print::blocks::abilities::tests::print_chosen_abilities_a_pick_held_twice_prints_once_with_x2 ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_a_grants_note_prints_on_the_math_row_of_the_number_it_changed ... ok
+test rules_core::ability_budget::tests::ability_budget_class_features_a_vow_monk_can_pick_a_vow ... ok
+test rules_core::ability_budget::tests::ability_budget_class_features_census_every_class_granted_choice_site_is_reachable ... ignored, slow
+test rules_core::ability_budget::tests::ability_budget_class_features_census_every_class_granted_choice_site_is_reachable ... ok
+test rules_core::ability_budget::tests::ability_budget_class_features_census_every_class_owned_pool_yields_a_grant_row_or_is_a_listed_gap ... ignored, slow
+test rules_core::ability_budget::tests::ability_budget_class_features_census_every_class_owned_pool_yields_a_grant_row_or_is_a_listed_gap ... ok
+test rules_core::ability_budget::tests::ability_budget_class_features_census_every_granted_class_owned_pool_lists_a_member_or_is_a_listed_gap ... ok
+test rules_core::ability_budget::tests::ability_budget_class_features_minor_magic_taken_twice_holds_both_spells ... ignored, slow
+test rules_core::ability_budget::tests::ability_budget_class_features_minor_magic_taken_twice_holds_both_spells ... ok
+test rules_core::ability_budget::tests::ability_budget_class_features_resonant_power_opens_at_three_copies_of_its_implement_focus ... ok
+test rules_core::ability_budget::tests::ability_budget_favored_class_the_hit_point_taken_twice_reads_two ... ok
+test rules_core::pilot_compute::class_casting_tables::known_count_tests::a_tabled_caster_knowing_one_spell_past_its_table_is_refused_and_a_spells_known_grant_lifts_it ... ok
+test rules_core::pilot_compute::class_casting_tables::known_count_tests::an_investigator_with_the_psychic_detective_archetype_is_held_to_the_psychic_detective_known_count ... ok
+test rules_core::sheet_rule::evaluate_tests::a_repeatable_record_held_three_times_counts_once_per_copy ... ok
+UNREACH
+/tmp/codex-verify-AuPjDT/slow-list-check.log:0
+/tmp/codex-verify-AuPjDT/slow.log:0
+test result: ok. 49 passed; 0 failed; 0 ignored; 0 measured; 3273 filtered out; finished in 1281.43s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 196.83s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 363 filtered out; finished in 119.85s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 198 filtered out; finished in 41.16s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 749 filtered out; finished in 25.84s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 26.60s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 88.95s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 16.42s
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 30 filtered out; finished in 79.87s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 29.11s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 52.68s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 30.85s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 30.02s
+test result: ok. 223 passed; 0 failed; 0 ignored; 0 measured; 1317 filtered out; finished in 1133.03s
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 118 filtered out; finished in 30.99s
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 120 filtered out; finished in 31.72s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 28.89s
