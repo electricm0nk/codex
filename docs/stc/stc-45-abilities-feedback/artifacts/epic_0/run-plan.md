@@ -99,6 +99,53 @@ E0.MC since E1.7 (about 13 h of wall time, of which the card ran about 3.5 h), n
 `all` median from 127.6 to 130.9 min once its receipt is committed (ESTIMATE: the middle of five values, the fifth
 above the other four; not re-run).
 
+## 0b. Run B report and the re-measure at its close, 2026-12-06 — written by E8.MC
+
+**Run B.** 55 of 55 cards `complete` (the per-run command of §0a → `A 25 of 25`, `B 55 of 55`, `C 6 of 6`,
+`D 0 of 5`; board 91 rows, `awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'`). Epics 2, 3, 5 and 8
+are closed by their merge checks. The run's last full gate, `slow` included, is 51 of 51 stages at `4568fd029b` on
+a fresh guest (`artifacts/epic_8/e8.mc/verify_full_r14.log`; E3.MC cites the same run). E6.MC closed Epic 6 while
+this report was written (`44f1329718`), with its own full gate at the same SHA, so the board shows Run C at 6 of 6
+too; Run C's own report is E6.MC's to write and is not in this file.
+
+**Wall time.** From Run A's close (2026-12-04T19:14 -05:00, §0a) to 2026-12-06T01:49 -05:00: 110121 s = **30.6 h**
+(`echo $(( $(date +%s) - $(date -d '2026-12-04T19:14:00-05:00' +%s) ))`), against §0a's 16.8 h for the 19 cards
+then left: **1.8 times the plan.** Two things this figure holds that the plan did not price: Run B grew from 46
+cards to 55 after §0a (discovered cards; `B 27 of 46` there, `B 55 of 55` here), and r11 stopped on the account's
+weekly usage limit (`progress.md ## Dispatch log`, row r12). Run B's lanes also ran before Run A closed, so 30.6 h
+is the tail of the run, not its whole length; from r1's start it is 214572 s = 59.6 h
+(`echo $(( $(date +%s) - $(git log -1 --format=%ct 093d0279ce) ))`, taken 2 minutes earlier).
+
+**Where it went** (wall time per card, waits included; the per-card table of the command below, lanes engine,
+gear, editor and spells): E8.3 1542.3 min, E5.4 715.1 min, E3.4 609.6 min, E2.2 494.6 min, E3.10 427.3 min,
+E2.1 415.0 min (`awk -F'\t' 'NF==4 && $2 ~ /^(engine|gear|editor|spells)$/ {print $4"\t"$1}' artifacts/epic_8/e8.mc/projection.txt | sort -rn | head -6`).
+The merge checks: E3.MC and E8.MC each took three attempts. Attempt 1 met four red stages that follow one data
+card (E8.5; closed by E8.12 and E3.18); attempt 2 met one that follows another (E6.4; closed by E6.10). Both ran a
+full gate of about 2 h each time. The control now exists: `verify.sh --quick --data-changed` runs the package
+checks on a data change (E6.10).
+
+**The re-measure.** `python3 -I docs/stc/stc-45-abilities-feedback/artifacts/epic_0/e0.p/project_runs.py`, run
+2026-12-06 on the tree of E8.MC's closing commit (base `44f1329718`, E8.MC's and E6.MC's rows `complete`); full output
+`artifacts/epic_8/e8.mc/projection.txt`:
+
+| Run | Cards left | Longest lane | Cargo slot-h / 3 | **Projection** | 7-day rule |
+|---|---|---|---|---|---|
+| A | 0 | 0.0 h | 0.0 h | **0.0 h** | ok |
+| B | 0 | 0.0 h | 0.0 h | **0.0 h** | ok |
+| C | 0 | 0.0 h | 0.0 h | **0.0 h** | ok |
+| D | 5 (E7.1 – E7.5) | 4.4 h | 2.2 h | **4.4 h** | ok |
+
+Card cost behind it (the same output): `no` n=17 median 18.1 min; `1` n=59 median 122.3 min; `all` n=9 median
+130.9 min (§0a: 16.7, 116.9 and 127.6 min).
+
+**No projection is past 7 days. No run's launch is stopped.** Run C was E6.MC alone since the operator moved Epic 4
+to STC-47 (2026-12-05, `decisions.md §15`); the script's last line (`run C passes 7 days at 83 discovered E4.13
+cards`) describes cards that are no longer on this board.
+
+**Not covered:** Run D's 4.4 h is five cards at class medians; E7.1's final full run is one more
+gate of about 2 h (6962 s and 7324 s measured by E8.MC), inside its `all` price or not (not measured). The PR, the merge and the publish (E7.5) wait on
+CI and have no wall-time model, and neither do operator waits.
+
 ## 1. Projections (the four)
 
 7 days = 168 h. The projection of a run = max(its longest lane, its cargo slot-hours / 3), over the cards of
