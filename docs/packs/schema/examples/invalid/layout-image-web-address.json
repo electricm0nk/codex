@@ -1,0 +1,24 @@
+{
+  "schema": "layout.schema.json",
+  "fails_because": {
+    "keyword": "pattern",
+    "at": "/pages/0/pieces/0/image",
+    "reason": "an image is a PNG or JPEG member under images/, never a web address or a path"
+  },
+  "instance": {
+    "pages": [
+      {
+        "pieces": [
+          {
+            "piece": "image",
+            "place": {
+              "x": 0,
+              "span": 12
+            },
+            "image": "https://example.org/crest.png"
+          }
+        ]
+      }
+    ]
+  }
+}
