@@ -1,0 +1,26 @@
+run_tests.sh: running on guest test-02 at 0ff7a8b3d8b352c67c5a116d30ae3327fe42561d plus the uncommitted tree
+codex verify — mode: --only, jobs: 2
+repo:  /home/ubuntu/trees/stc45-systems
+logs:  /tmp/codex-verify-OZ9DhW
+---------------------------------------------------------------
+==> root-full — cargo test --locked --no-fail-fast -j 2  (repo root)
+    building ~490 test binaries; this is the slow one
+    PASS  root-full  (6969 passed across 16 suites, all 10 tests/*.rs suites executed)
+---------------------------------------------------------------
+==> ingest-full — cargo test --locked --no-fail-fast -p codex-ingest -j 2  (repo root)
+    PASS  ingest-full  (1856 passed across 176 suites, all 122 tests/*.rs suites executed)
+---------------------------------------------------------------
+==> desktop — cargo test --locked -j 2  (apps/desktop/src-tauri)
+    PASS  desktop  (1578 passed)
+---------------------------------------------------------------
+SUMMARY
+  passed:  3  root-full ingest-full desktop
+
+BASELINE NOTES (not failures — update deliberately):
+  - BASELINE_ROOT_FULL_TESTS baseline is stale: 6900 recorded, 6969 measured. Update /home/ubuntu/trees/stc45-systems/scripts/verify-baselines.env.
+  - BASELINE_INGEST_FULL_TESTS baseline is stale: 1838 recorded, 1856 measured. Update /home/ubuntu/trees/stc45-systems/scripts/verify-baselines.env.
+  - BASELINE_INGEST_TEST_BINARIES baseline is stale: 175 recorded, 176 measured. Update /home/ubuntu/trees/stc45-systems/scripts/verify-baselines.env.
+  - BASELINE_DESKTOP_TESTS baseline is stale: 1532 recorded, 1578 measured. Update /home/ubuntu/trees/stc45-systems/scripts/verify-baselines.env.
+
+RESULT: PASS
+logs in /tmp/codex-verify-OZ9DhW
