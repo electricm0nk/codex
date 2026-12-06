@@ -18,10 +18,10 @@ status: running — run 1 (r1) started 2026-12-03
 | E0 instruments and censuses | 12 | 12 | all complete; E0.MC closed on attempt 2 (every stage but `slow` green at `09a51b70b5`; the slow tier's one red desktop test is E3.10's) |
 | E1 test set and comparison | 8 | 8 | all complete; E1.MC closed (the full gate with `slow`, 51 of 51 stages at `0b57427b47`; G-E1 8 of 8 rows) |
 | E2 counts, adds and picks | 14 | 14 | all complete; E2.MC closed (the full gate, 51 of 51 stages at `61b2d70b4a` on a fresh guest; G-E2 7 of 7 rows; DoD rows 1 to 4) |
-| E3 gear and weapons | 19 | 18 | E3.1 – E3.18 complete; E3.MC partial (attempt 1: the full gate red in 4 of 51 stages at `14a8a7f16f`; found E3.17, E3.18 and, in lane spells, E8.12) |
+| E3 gear and weapons | 19 | 18 | E3.1 – E3.18 complete; E3.MC partial (attempt 2: the full gate with the slow tier, 50 of 51 stages at `7eed21f1a8`; G-E3 and DoD rows 5 and 6 hold; the one red stage, `sf-sheet-rules-check`, is Epic 6's, card E6.10. Attempt 1: 4 of 51 red at `14a8a7f16f`; found E3.17, E3.18, E8.12) |
 | E4 the import | 14 | 0 | not started |
 | E5 one editor | 8 | 8 | E5.1 – E5.7 and E5.MC complete (G-E5 5 of 5 rows; DoD row 13) |
-| E6 Starfinder and Cyberpunk RED | 10 | 0 | not started |
+| E6 Starfinder and Cyberpunk RED | 6 | 4 | E6.1 – E6.4 complete (E6.4 closed by the operator at `6896a61271`, `decisions.md §15`); E6.10 (found by E3.MC attempt 2: the Starfinder rule package check is red) and E6.MC `todo` |
 | E7 closure | 5 | 0 | not started |
 | E8 spells | 13 | 12 | E8.1 – E8.8, E8.10 – E8.13 complete; E8.MC partial (attempt 1: the full gate red in 4 of 51 stages at `9d7d6822a7`, the slow list closed; G-E8 6 of 6 rows on the surface census) |
 
@@ -247,6 +247,7 @@ changes Codex).
 | E3.17 | 2026-12-05 | complete (r13: a firearm's `FUMBLERANGE` is its misfire where no `SPROP` states one, in `convert.rs` and `firearm_lines_from_oracle.py`; 4 Inner Sea World Guide records written in place from the map; the map check names no `FUMBLERANGE` record (52 of 69 with both lines, 17 named, 0 unexplained); the print test reads `Misfire 1 · Capacity 1` under the Pistol; root 8819 / desktop 1572 passed on guest test-02; the converter's `--check` FAIL is E8.12's 33, unchanged) | `ec8ea70b65` | `artifacts/epic_3/E3.17_cycle_receipt.md` |
 | E3.18 | 2026-12-05 | complete (r13: the slow test `worn_vs_carried_a_carried_item_moves_no_number_on_the_sheet` red since E3.14 — the hub filed a carried dagger's thrown damage total as `the equipped Dagger (Thrown)`, an in-hand row; now it says carried and closes with `CARRIED_WEAPON_ROW_NOTE`, as the carried thrown attack rows do, so the helper sets it aside unchanged; slow desktop tier 276 -> 277 of 277 (test-01 before, test-02 after); desktop 1578 passed; retro rework 1) | `44697bd0c3` | `artifacts/epic_3/E3.18_cycle_receipt.md` |
 | E8.13 | 2026-12-05 | complete (r13, `5a9d3a5261`: the Spells tab's first line no longer says slot totals are not computed above the engine's per-day lines; spellsTabOpening names only the missing save DC, and spells per day only when no section prints one; spellsTabModel test RED (missing export) -> green; smoke row forbids the old sentence, 1/1 green (local: test-02 held; test-01 has no Xvfb); frontend 231/231 on guest test-01; audits clean) | (this commit) | `artifacts/epic_8/E8.13_cycle_receipt.md` |
+| E3.MC | 2026-12-05 | partial (r13 attempt 2: the full gate with the slow tier on a fresh guest at `7eed21f1a8`: 50 of 51 stages pass, 0 `test result: FAILED` lines, slow tier root 99 of 99 and desktop 277 of 277; attempt 1's four red stages green; the one red is `sf-sheet-rules-check`, 2 Starfinder package files `stale on disk` since E6.4's `6896a61271`, not this epic's; G-E3 holds: the named tests, 5 of 5 smoke rows, the printed Pistol reads `Misfire 1 · Capacity 1`; DoD rows 5 and 6 hold; discovered E6.10; retro incident 2, correction 1) | (this commit) | `artifacts/epic_3/E3.MC_cycle_receipt.md` |
 
 ## Epic reports
 
@@ -476,7 +477,7 @@ actors: `artifacts/epic_2/e2.mc/retro_summary.json` (`python3 scripts/retro.py s
 - Fired once, named because every screen card will meet it: `test-guest-cannot-run-ui-smoke`. The door sends a
   smoke run to a guest, and the guest has no working Xvfb. The fix is in the guest image, outside this repo.
 
-### Epic 3 — gear and weapons (written by E3.MC, 2026-12-05; attempt 1, not closed)
+### Epic 3 — gear and weapons (written by E3.MC, 2026-12-05; attempt 1 and attempt 2, not closed)
 
 **What landed (16 of 19 cards; `awk -F'|' '$2 ~ /^ E3\./ && $5 ~ /^ complete *$/' kanban.md | awk 'END{print NR}'` → 16).**
 Drop keeps a container's contents and Discard of a filled one asks "Empty first?" (E3.1); an emptied container joins
@@ -533,6 +534,38 @@ clippy 0 warnings). G-E3's tests of E3.1 to E3.8 pass by name. 5 of 5 smoke rows
 - Fired once, new: `data-card-skips-corpus-sweep-and-rule-package-check` (E8.5; found here). A card that writes
   `data/` runs the quick set, and the two stages that read `data/` against the pinned data are not in it.
 - `test-guest-cannot-run-ui-smoke`: once here, once in Epic 2. The guest image, outside this repo.
+
+**Attempt 2 (run r13, 2026-12-05): everything of Epic 3 is green; one gate stage of another epic is red.**
+18 of 19 cards are complete (`awk -F'|' '$2 ~ /^ E3\./ && $5 ~ /^ complete *$/' kanban.md | awk 'END{print NR}'` → 18;
+E3.MC is the 19th). The three things of attempt 1 are closed and were read again in one full gate on a fresh guest at
+`7eed21f1a8`, the slow tier in it: the printed Pistol reads `Misfire 1 · Capacity 1` (E3.17); the slow tier is root
+99 of 99 and desktop 277 of 277 (E3.18); `corpus-sweep` reads 0 findings and `sheet-rules-check` `verdict=PASS`
+(E8.12). 50 of 51 stages pass (root lib 3284, root full 6969, ingest 1854, desktop 1578 passed; frontend 231 files;
+clippy 0 warnings); 0 `test result: FAILED` lines. G-E3 holds in its three parts and DoD rows 5 and 6 hold.
+
+**The one red stage is `sf-sheet-rules-check` (E6.10).** `stale on disk: _pool_members.json` and
+`stale on disk: _vars/v16b355a43c428daa.json`, `verdict=FAIL problems=2`: the two Starfinder package files E6.4's
+attempt 6 (`6896a61271`) wrote from a map file are not what the converter writes. The stage passed at `14a8a7f16f`;
+that commit is the only one since that touched `data/starfinder-1e`. E3.MC stays `partial` on it and says so in its
+receipt (Rulings 2): nothing of Epic 3 is open, and the lead may close the card over the stage.
+
+**Attempt 2's timing rows** (one sample each, no JSON `busy` field):
+
+| What | Seconds | Where it comes from | Box |
+|---|---|---|---|
+| Full gate, 51 stages, the slow tier in it, after a guest reset | 7602 | E3.MC attempt 2: the door's result file `20261206T003023Z-388944`, `seconds` | guest test-02, nothing else on it |
+| Slow tier, the root program (49 tests run) | 1256.68 | E3.MC attempt 2: the `finished in` line, `e3.mc/r13/gate_named_tests.log` | guest test-02, inside the run above |
+| Slow tier, the desktop program (228 tests run) | 1653.55 | E3.MC attempt 2: the `finished in` line, same file | guest test-02, inside the run above |
+
+**Attempt 2's retro counts** (`stc45-e3.*`, Python `json.loads` over `docs/retro/events/stc45-e3.*.jsonl`, 16
+files): 47 events; incident 28, correction 16, rework 3. Two more keys have now fired twice in this epic:
+
+- `data-card-skips-corpus-sweep-and-rule-package-check` 2 (E8.5 found by attempt 1; E6.4 found by attempt 2), each
+  found only by a two-hour merge check. The warning did not hold. **E3.MC does not build the control** (it writes no
+  code; `verify.sh` is under `gate`); E6.10's text carries it as that card's second half: the two package checks and
+  the corpus sweep run for every card that changes a file under `data/`, by the quick set or by the `DATA_CARDS`
+  verify step.
+- `test-guest-cannot-run-ui-smoke` 2 here (3 with Epic 2's): the guest image, outside this repo.
 
 ### Epic 8 — spells (written by E8.MC, 2026-12-05; attempt 1, not closed)
 
@@ -622,6 +655,9 @@ actors: `artifacts/epic_8/e8.mc/retro_summary.json` (`python3 scripts/retro.py s
   spell lines left `corpus-sweep` (17 findings) and `sheet-rules-check` (33 problems) red; lane spells.
 - E8.13 — found by E8.MC (`artifacts/epic_8/E8.MC_cycle_receipt.md`): the Spells tab opens with "Save DCs and slot
   totals are not computed for this build yet." above level headings that print the engine's per-day rows; `sheet`.
+- E6.10 — found by E3.MC attempt 2 (`artifacts/epic_3/E3.MC_cycle_receipt.md`): gate stage `sf-sheet-rules-check` is
+  red at `7eed21f1a8`; the two Starfinder package files E6.4 wrote from a map file (`6896a61271`) are not what the
+  converter writes; lane systems, a `data` card. E3.MC and E6.MC wait for it.
 
 ## Open blockers
 
