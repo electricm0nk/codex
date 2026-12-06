@@ -46,6 +46,71 @@ pub enum ReadError {
     ShaMismatch { member: String },
 }
 
+impl std::fmt::Display for ReadError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let mb = MAX_PACK_BYTES / (1024 * 1024);
+        let image_mb = MAX_IMAGE_BYTES / (1024 * 1024);
+        match self {
+            Self::PackTooLarge { bytes } => write!(
+                f,
+                "::: the pack file is {bytes} bytes, over the limit of {mb} MB. Fix: split it into smaller packs."
+            ),
+            Self::UnpackedTooLarge => write!(
+                f,
+                "::: the pack unpacks to over {mb} MB. Fix: split it into smaller packs."
+            ),
+            Self::NotGzipTar(e) => write!(
+                f,
+                "::: it is not a gzip tar ({e}). Fix: build the pack with the pack tool, or as tar -czf."
+            ),
+            Self::UnsafePath { member } => write!(
+                f,
+                "{member}::: the path climbs out of the pack or starts at /. Fix: name members by paths inside the pack."
+            ),
+            Self::Link { member } => write!(
+                f,
+                "{member}::: it is a link. Fix: put the file itself in the pack."
+            ),
+            Self::NotData { member } => write!(
+                f,
+                "{member}::: it is not JSON, PNG or JPEG. Fix: a pack is data only; remove it."
+            ),
+            Self::DuplicateMember { member } => write!(
+                f,
+                "{member}::: the pack holds this member twice. Fix: keep one."
+            ),
+            Self::ImageTooLarge { member, bytes } => write!(
+                f,
+                "{member}::: the image is {bytes} bytes, over the limit of {image_mb} MB. Fix: make it smaller."
+            ),
+            Self::ImageBytesNotItsType { member } => write!(
+                f,
+                "{member}::: its bytes are not the image type its name says. Fix: save it as that type or rename it."
+            ),
+            Self::ShaListMissing => write!(
+                f,
+                "{SHA_LIST}::: the pack has no SHA list. Fix: add {SHA_LIST} as sha256sum writes it."
+            ),
+            Self::ShaListMalformed { line } => write!(
+                f,
+                "{SHA_LIST}::line {line}: the line is not <sha256 hex>  <member>. Fix: write it as sha256sum does."
+            ),
+            Self::ShaNotListed { member } => write!(
+                f,
+                "{member}::: the SHA list does not name it. Fix: add its line to {SHA_LIST}."
+            ),
+            Self::ShaListedButAbsent { member } => write!(
+                f,
+                "{member}::: the SHA list names it but the pack does not hold it. Fix: add it or drop its line from {SHA_LIST}."
+            ),
+            Self::ShaMismatch { member } => write!(
+                f,
+                "{member}::: its SHA does not match the list. Fix: write {SHA_LIST} again after the last change."
+            ),
+        }
+    }
+}
+
 /// Reads a `.codexpack` and runs the safety checks; the whole pack is refused on any error.
 pub fn read(bytes: &[u8]) -> Result<Pack, Vec<ReadError>> {
     if bytes.len() as u64 > MAX_PACK_BYTES {
@@ -1180,4 +1245,44 @@ fn extension(path: &str) -> String {
     path.rsplit_once('.')
         .map(|(_, e)| e.to_ascii_lowercase())
         .unwrap_or_default()
+}
+
+/// What `check` found: one line per error, each
+/// `<member>:<record>:<field>: <what is wrong>. Fix: <how>` (technical-design §4).
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Report {
+    pub lines: Vec<String>,
+}
+
+impl Report {
+    /// The pack passed every check.
+    pub fn is_ok(&self) -> bool {
+        self.lines.is_empty()
+    }
+}
+
+/// Runs the manifest, record and link checks over a pack that passed `read` and
+/// reports every error of all three, not the first. The records are counted
+/// against the manifest whenever it is a JSON object, even one with errors.
+pub fn check(pack: &Pack) -> Report {
+    let mut lines = Vec::new();
+    let manifest = match check_manifest(pack) {
+        Ok(m) => Some(m),
+        Err(errors) => {
+            lines.extend(errors.iter().map(ToString::to_string));
+            pack.members
+                .get(MANIFEST)
+                .and_then(|b| serde_json::from_slice::<serde_json::Value>(b).ok())
+                .filter(serde_json::Value::is_object)
+        }
+    };
+    if let Some(manifest) = manifest
+        && let Err(errors) = check_records(pack, &manifest)
+    {
+        lines.extend(errors.iter().map(ToString::to_string));
+    }
+    if let Err(errors) = check_links(pack) {
+        lines.extend(errors.iter().map(ToString::to_string));
+    }
+    Report { lines }
 }
