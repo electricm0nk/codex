@@ -45,7 +45,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E1.6 | The docs: README, versions, safety, AI start here | opus | todo | E1.5 | rules | no | — | A | — |
 | E1.7 | The README's Rule packs section | sonnet | todo | E1.6 | rules | no | readme | A | — |
 | E1.MC | Merge check E1 | fable | todo | E1.7 | rules | no | — | A | — |
-| E2.1 | Read the pack file; safety checks; SHA list | opus | todo | C0 | checker | 1 | — | 0 | — |
+| E2.1 | Read the pack file; safety checks; SHA list | opus | complete | C0 | checker | 1 | — | 0 | `artifacts/epic_2/E2.1_cycle_receipt.md` / `b8b7641e3e` |
 | E2.2 | Manifest and the version rule | opus | todo | E2.1, E1.1 | checker | 1 | — | A | — |
 | E2.3 | Records against the schema | opus | todo | E2.2 | checker | 1 | — | A | — |
 | E2.4 | Links between records | opus | todo | E2.3, E1.4 | checker | 1 | — | A | — |
