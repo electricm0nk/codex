@@ -23,7 +23,7 @@ status: running — run 1 (r1) started 2026-12-03
 | E5 one editor | 8 | 8 | E5.1 – E5.7 and E5.MC complete (G-E5 5 of 5 rows; DoD row 13) |
 | E6 Starfinder and Cyberpunk RED | 6 | 4 | E6.1 – E6.4 complete (E6.4 closed by the operator at `6896a61271`, `decisions.md §15`); E6.10 (found by E3.MC attempt 2: the Starfinder rule package check is red) and E6.MC `todo` |
 | E7 closure | 5 | 0 | not started |
-| E8 spells | 13 | 12 | E8.1 – E8.8, E8.10 – E8.13 complete; E8.MC partial (attempt 1: the full gate red in 4 of 51 stages at `9d7d6822a7`, the slow list closed; G-E8 6 of 6 rows on the surface census) |
+| E8 spells | 13 | 12 | E8.1 – E8.8, E8.10 – E8.13 complete; E8.MC partial (attempt 2: the full gate with the slow tier 50 of 51 stages at `25352ac62a`, Epic 8 green, G-E8 6 of 6 rows; the one red stage is the Starfinder rule package check, card E6.10) |
 
 Re-derive: `awk -F'|' '$2 ~ /^ (C|E)[0-9]/ {gsub(/ /,"",$2); split($2,a,"."); g=(a[1] ~ /^C/)?"C":a[1]; n[g]++; if ($5 ~ /^ complete *$/) c[g]++} END {for (e in n) print e, n[e], c[e]+0}' kanban.md | sort`.
 
@@ -248,6 +248,7 @@ changes Codex).
 | E3.18 | 2026-12-05 | complete (r13: the slow test `worn_vs_carried_a_carried_item_moves_no_number_on_the_sheet` red since E3.14 — the hub filed a carried dagger's thrown damage total as `the equipped Dagger (Thrown)`, an in-hand row; now it says carried and closes with `CARRIED_WEAPON_ROW_NOTE`, as the carried thrown attack rows do, so the helper sets it aside unchanged; slow desktop tier 276 -> 277 of 277 (test-01 before, test-02 after); desktop 1578 passed; retro rework 1) | `44697bd0c3` | `artifacts/epic_3/E3.18_cycle_receipt.md` |
 | E8.13 | 2026-12-05 | complete (r13, `5a9d3a5261`: the Spells tab's first line no longer says slot totals are not computed above the engine's per-day lines; spellsTabOpening names only the missing save DC, and spells per day only when no section prints one; spellsTabModel test RED (missing export) -> green; smoke row forbids the old sentence, 1/1 green (local: test-02 held; test-01 has no Xvfb); frontend 231/231 on guest test-01; audits clean) | (this commit) | `artifacts/epic_8/E8.13_cycle_receipt.md` |
 | E3.MC | 2026-12-05 | partial (r13 attempt 2: the full gate with the slow tier on a fresh guest at `7eed21f1a8`: 50 of 51 stages pass, 0 `test result: FAILED` lines, slow tier root 99 of 99 and desktop 277 of 277; attempt 1's four red stages green; the one red is `sf-sheet-rules-check`, 2 Starfinder package files `stale on disk` since E6.4's `6896a61271`, not this epic's; G-E3 holds: the named tests, 5 of 5 smoke rows, the printed Pistol reads `Misfire 1 · Capacity 1`; DoD rows 5 and 6 hold; discovered E6.10; retro incident 2, correction 1) | (this commit) | `artifacts/epic_3/E3.MC_cycle_receipt.md` |
+| E8.MC | 2026-12-05 | partial (r13 attempt 2: the full gate with the slow tier on a fresh guest at `25352ac62a`: 50 of 51 stages pass, 0 `test result: FAILED` lines, slow tier root 99 of 99 and desktop 277 of 277; attempt 1's four red stages green (E8.12, E3.18); the one red is `sf-sheet-rules-check`, 2 Starfinder package files E6.4 wrote from a map file (`6896a61271`), confirmed by a fresh conversion on the guest that gives the exact inverse of that commit: card E6.10, lane systems; G-E8 6 of 6 rows, census 0 gap rows of 107, 12 of 12 smoke rows, the first sentence of the Spells tab read after E8.13, three printed pages read; the row now waits on E6.10; `artifacts/epic_8/E8.MC_cycle_receipt.md`) |
 
 ## Epic reports
 
@@ -567,7 +568,7 @@ files): 47 events; incident 28, correction 16, rework 3. Two more keys have now 
   verify step.
 - `test-guest-cannot-run-ui-smoke` 2 here (3 with Epic 2's): the guest image, outside this repo.
 
-### Epic 8 — spells (written by E8.MC, 2026-12-05; attempt 1, not closed)
+### Epic 8 — spells (written by E8.MC, 2026-12-05; attempt 2 added below, not closed)
 
 **What landed (10 of 13 cards; `awk -F'|' '$2 ~ /^ E8\./ && $5 ~ /^ complete *$/' kanban.md | awk 'END{print NR}'` → 10).**
 A census of what the spell surfaces show, with every gap named by card (E8.1); the add window filters by level,
@@ -625,6 +626,28 @@ actors: `artifacts/epic_8/e8.mc/retro_summary.json` (`python3 scripts/retro.py s
 - Fired once, named because it will recur: `census-probe-not-moved-by-closing-card` (a card of another lane closed
   a census gap and left the probe); `dependency-added-to-a-dispatched-card` (E3.MC added E8.12 to E8.MC's row while
   E8.MC ran). `test-guest-cannot-run-ui-smoke`: a third epic; the guest image, outside this repo.
+
+**Attempt 2 (run r13): Epic 8 is green; one stage of another epic is red.** 12 of 13 cards are complete
+(`awk -F'|' '$2 ~ /^ E8\./{n++; if ($5 ~ /^ complete *$/) c++} END{print c, n}' kanban.md` → `12 13`); E8.12 and
+E8.13 landed. The full gate with the slow tier at `25352ac62a` on a fresh guest test-01: 50 of 51 stages pass
+(`awk '/^    (PASS|FAIL)  /' artifacts/epic_8/e8.mc/verify_full_r13.log | awk '{n[$1]++} END{print n["PASS"], n["FAIL"]}'`
+→ `50 1`), 0 `test result: FAILED` lines, slow tier 376 of 376 (attempt 1: 374). The four stages attempt 1 found
+red are green. The one red stage is `sf-sheet-rules-check`: 2 files of the Starfinder rule package that E6.4 wrote
+from a map file (`6896a61271`) are not what the converter writes; a fresh conversion on the guest gives the exact
+inverse of that commit's change. Card E6.10 (lane systems), found by E3.MC attempt 2 from its own gate. G-E8 holds
+on 6 of 6 rows, 12 of 12 spell smoke rows are green, and the Spells tab's first sentence was read after E8.13.
+E8.MC stays `partial` and waits on E6.10; after it, three stages close the card.
+
+| What | Seconds | Where it comes from | Box |
+|---|---|---|---|
+| Full gate, 51 stages, the slow tier in it, after a guest reset | 7324 | E8.MC attempt 2: the door's result file `20261206T005218Z-451292`, `seconds` | guest test-01, nothing else on it |
+| Slow tier, the root program (49 tests run) | 1133.72 | E8.MC attempt 2: the `finished in` line, `e8.mc/gate_named_tests_r13.log` | guest test-01, inside the run above |
+| Slow tier, the desktop program (228 tests run) | 1495.11 | E8.MC attempt 2: the `finished in` line, same file | guest test-01, inside the run above |
+
+Retro counts after attempt 2 (`stc45-e8.*`, Python `json.loads` over `docs/retro/events/stc45-e8*.jsonl`, 13 files):
+57 events; incident 35, correction 18, rework 3, verification 1.
+`data-card-skips-corpus-sweep-and-rule-package-check` has its third event (E8.5; E6.4 seen by E3.MC; E6.4 seen
+here). **E8.MC does not build the control** (`verify.sh` is under `gate`); it is the second half of E6.10's card.
 
 ## Discovered
 
