@@ -36,10 +36,10 @@ status: planning
 | R-4 | Every number on the Weapons tab, the Defense tab and the printed sheet is an engine explanation row. No rules number is derived in TypeScript or in a print block |
 | R-5 | The comparison compares every value the export holds. A value Codex lacks is a difference. The committed difference count is never raised |
 | R-6 | No operator sample, fetched file, character name from a sample, or sample text is committed or written into a receipt |
-| R-7 | A report is sent only after the user sees its exact text and approves it. It holds no name, biography, notes or file. Each failure outcome is shown as a failure |
-| R-8 | The import never removes a class level to make a character compute |
+| R-7 | **Moved to STC-47 by the operator, 2026-12-05 (`decisions.md §15`).** A report is sent only after the user sees its exact text and approves it. It holds no name, biography, notes or file. Each failure outcome is shown as a failure |
+| R-8 | **Moved to STC-47 by the operator, 2026-12-05 (`decisions.md §15`).** The import never removes a class level to make a character compute |
 | R-9 | Every record that enters `data/` passes the licence step: `license`, `pi_field`, `pi_marker`, the book's `LICENSE.json`, and the 5th audit |
-| R-10 | The Drizzt exception covers one name. No book or novel text is copied. Each custom entry carries its note |
+| R-10 | **Moved to STC-47 by the operator, 2026-12-05 (`decisions.md §15`).** The Drizzt exception covers one name. No book or novel text is copied. Each custom entry carries its note |
 | R-11 | The corpus is not regenerated. A change to existing `data/` is made in place by a script from a committed map file |
 | R-12 | The editor stores Markdown text in the same field as before. A file opened and saved with no edit is byte-identical, or the shape that changes is named and the operator rules on it |
 | R-13 | User text is never passed to Typst as code |

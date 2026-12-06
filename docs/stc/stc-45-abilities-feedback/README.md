@@ -21,6 +21,9 @@ date: 2026-12-03
 > script. [`scope-draft.md`](./scope-draft.md) is the *what*; [`workflow-instruction.md`](./workflow-instruction.md)
 > is the *how*. Four runs (A: instruments and the test set; B: counts, gear, editor, spells; C: the import and the other
 > two games; D: closure). No planned operator stop.
+>
+> **Moved to STC-47 by the operator, 2026-12-05 (`decisions.md §15`):** the import (all of Epic 4) and the rest of
+> Starfinder (E6.4's 17 open rows, E6.5). Run C now holds only what landed of E6 and the merge check E6.MC.
 
 This folder is the canonical surface for STC-45, built to the STC standard (the global `stc-bundle-authoring`
 chassis and `stc-codex-overlay`).
@@ -34,6 +37,11 @@ shows weapons with their to-hit, iterative attacks and range bands; caps spells 
 prints a spell page with tick boxes; puts one editor in every text box; and
 brings the choice screens to Starfinder and Cyberpunk RED.
 
+**Moved to STC-47 by the operator, 2026-12-05 (`decisions.md §15`):** the PCGen import work (it always arrives,
+it agrees with PCGen on every value, the two books, Drizzt) and the rest of Starfinder (17 open census rows of
+E6.4; E6.5, skill ranks). Cyberpunk RED went to STC-47 on 2026-12-04 (`decisions.md §4`). The text above is the
+scope as accepted on 2026-12-03.
+
 ## 1. Bundle snapshot
 
 | Field | Value |
@@ -42,11 +50,11 @@ brings the choice screens to Starfinder and Cyberpunk RED.
 | Slug | `abilities-feedback` |
 | Canonical branch | `tranche-45`, from `origin/develop` `dbf1b52b66` |
 | Board | `./kanban.md` |
-| Epics / cards | 10 (C, E0 – E8) / 85 at authoring (`awk -F'\|' '$2 ~ /^ (C\|E)[0-9]/' kanban.md \| awk 'END{print NR}'`) |
+| Epics / cards | 10 (C, E0 – E8) / 85 at authoring; 90 on the board on 2026-12-05, after Epic 4 left (`awk -F'\|' '$2 ~ /^ (C\|E)[0-9]/' kanban.md \| awk 'END{print NR}'`) |
 | Target version | `0.45.0`; the publish stamps `0.45.<run>` |
 | Dispatch mechanism | `Workflow` script from a live local session, `workflow-instruction.md §2` |
 | Cadence | N/A |
-| Runs | A: C, E0, E1. B: E2, E3, E5, E8. C: E4, E6. D: E7. No run passes 7 days without a re-plan |
+| Runs | A: C, E0, E1. B: E2, E3, E5, E8. C: E6 (E4 moved to STC-47, 2026-12-05, `decisions.md §15`; was "E4, E6"). D: E7. No run passes 7 days without a re-plan |
 | Closure gate | `tranche-45 → develop` PR, merged by the lead when green; retrospective written and cited; sweep; release notes; architecture docs; graphify last — `workflow-instruction.md §11` |
 
 ## 2. Files in this folder
@@ -75,7 +83,7 @@ brings the choice screens to Starfinder and Cyberpunk RED.
 
 - Predecessor: `../stc-44-test-and-package-hygiene/`. The package this one is feedback on:
   `../stc-43-market-inventory-and-abilities/`.
-- Successor intake: `../stc-47-intake.md` (the Pathfinder books; the legacy wire values).
+- Successor intake: `../stc-47-intake.md` (the Pathfinder books; the legacy wire values; since 2026-12-05 also the import, item 9, and the rest of Starfinder, item 10).
 - Conduct: `../../../AGENTS.md`, `../../../CLAUDE.md`.
 - Doctrine: `../../governance/blocker-closure-doctrine.md`, `../../governance/deferral-revisit-doctrine.md`,
   `../../governance/no-stub-mvp-doctrine.md`, `../../governance/ogl-pi-blacklist.md`.

@@ -19,6 +19,8 @@ Short paths: `hub/` = `apps/desktop/src-tauri/src/`; `ui/` = `apps/desktop/src/`
 
 ## 1. The comparison with PCGen (E1, E4.13)
 
+Moved to STC-47 by the operator, 2026-12-05 (`decisions.md §15`): E4.13 (the count to 0). The comparison and the count that only goes down stay here (E1).
+
 ```
 builds.tsv ──► generator ──► <slug>.pcg ──► PCGen (pinned) ──► <slug>.values.txt + <slug>.pdf   (committed)
                                   │
@@ -100,6 +102,9 @@ Each new number is an engine explanation row. The tab (`ui/characterHub/weaponsT
 
 ## 4. The import (E4)
 
+**Moved to STC-47 by the operator, 2026-12-05 (`decisions.md §15`).** This section is kept for STC-47 (`../stc-47-intake.md` item 9). No card of this package
+builds it.
+
 ### 4.1 The path today
 
 `LoadCharacterScreen.tsx:406-431` → `boundary/importPcg.ts:53` → `import_pcg` (`hub/character_hub.rs:8873`) →
@@ -143,6 +148,8 @@ is unchanged: campaign files through `boundary/campaignFolder/`; biography and n
 and links. User text never becomes Typst code.
 
 ## 6. Starfinder and Cyberpunk RED (E6)
+
+Moved to STC-47 by the operator, 2026-12-05 (`decisions.md §15`): E6.5 (skill ranks) and E6.4's 17 open census rows (`../stc-47-intake.md` item 10).
 
 The Pathfinder tab's parts are `AbilitiesTab.tsx`, `AbilitySubTab.tsx`, `abilitySubTabModel.ts`,
 `boundary/abilities.ts`, `hub/abilities.rs`, `src/rules_core/ability_budget.rs`. The last two are bound to the

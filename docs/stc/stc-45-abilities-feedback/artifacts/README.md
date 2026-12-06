@@ -12,7 +12,7 @@ from one, or personal data; receipts carry commands and counts.
 | `epic_1/` | `difference-table.tsv`; the export and comparison receipts. The characters themselves are in `tests/fixtures/pcg_characters/` |
 | `epic_2/` | The redaction map file; the repeatable-pick census |
 | `epic_3/` | The damage-ability census; the firearm data map file |
-| `epic_4/` | The name map file; the book onboarding receipts; Drizzt's custom-entry list |
+| `epic_4/` | The scout plans of `scout/` (count: `find artifacts/epic_4/scout -type f | awk 'END{print NR}'`). Epic 4 moved to STC-47 by the operator, 2026-12-05 (`decisions.md §15`): no receipt, name map, book onboarding or Drizzt list lands here. Planned before: the name map file; the book onboarding receipts; Drizzt's custom-entry list |
 | `epic_5/` | The round-trip results; bundle sizes |
 | `epic_6/` | `sf-choice-census.tsv`, `cpr-choice-census.tsv` |
 | `epic_8/` | `spell-surface-census.tsv`, `spell-fields.tsv`, `item-spells.tsv` |

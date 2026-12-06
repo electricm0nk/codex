@@ -13,6 +13,9 @@ status: planning — 85 cards at authoring
 
 ## §0 Parallel / serial map (read this first)
 
+**Amended 2026-12-05:** 90 cards on the board (`awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'`):
+the 28 cards of Epic 4 and E6.5 moved to STC-47 by the operator, 2026-12-05 (`decisions.md §15`). The history of the count below is kept.
+
 85 cards at authoring, 119 on the board with E8.13 (found by E8.MC), 118 before that with E3.17, E3.18 and E8.12 (found by E3.MC), 115 before that with E8.11 (found by E2.13; added to `kanban.md` without this count), 114 before that with E3.16 (found by E3.12), 113 before that with E2.13 (found by E2.12), 112 before that with E3.14 and E3.15 (found by E3.6), 110 before that with E2.12 (found by E2.6), 109 before that with C5 (found by E5.MC) (E6.6 – E6.9 deferred by the operator on 2026-12-04, `decisions.md §4`), 112 before that with E2.11 (found by E2.4) and the added E8.7, E8.8, E8.10 (first numbered E8.9; found by E8.1), E3.9 (found by E3.3), C2 (the lead, `decisions.md §11d`), C3 (the lead, `decisions.md §11e`), C4 and E3.10 (found by E0.MC), E5.7 (found by E5.6), E3.11, E3.12, E3.13 (found by E3.4), and E4.13a – E4.13n (14 cards, found by E1.7: one per group of mechanisms of the difference table) (`awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'`). `kanban.md` carries the same values
 per row and is what the script reads.
 
@@ -25,15 +28,15 @@ per row and is what the script reads.
 | **E3 — gear and weapons** | E3.1 – E3.9, E3.MC | lane `gear`, serial; yes-after-E1.MC | opus | E3.3 – E3.6 are engine cards under `src/rules_core/`; E3.7 and E3.8 show the numbers. E3.1, E3.2, E3.9 hold `hub`. E3.9 was found by E3.3 (discovered) and runs after E3.6, before E3.7. E3.11 – E3.13 were found by E3.4 (the damage-ability census rows no rule applies yet); E3.14 and E3.15 by E3.6 (the thrown line and two weapons in hand, both `hub`); E3.16 by E3.12 (a bow's Strength penalty and the composite -2 attack, `hub`); E3.17 and E3.18 by E3.MC (a firearm's misfire stated as `FUMBLERANGE`, which needs the `data` token; a slow test red since E3.14, `hub`) |
 | **E5 — one editor** | E5.1 – E5.6 (and the added E5.7), E5.MC | lane `editor`, serial; yes-after-E1.MC | opus | Frontend only until E5.6 (print). E5.4 holds `sheet` |
 | **E8 — spells** | E8.1 – E8.9 (and the added E8.10 – E8.13), E8.MC | lane `spells`, serial; yes-after-E1.MC; E8.4 also waits for E2.6 | opus | E8.3 holds `sheet`. E8.6 writes `print/blocks/spells.rs`; no other card does. E8.7 – E8.9 were found by E8.1 (discovered); E8.7 and E8.8 write engine code under `src/rules_core/pilot_compute/`, beside lane `engine`; E8.12 was found by E3.MC (E8.5's item spell lines left the corpus sweep and the rule package check red) |
-| **E4 — the import** | E4.1 – E4.13, E4.MC | lane `import`, serial; yes-after-E2.MC and E3.MC | opus | **E4.13 is a population card:** E1.7's table has 77 mechanisms; 63 of them had no card and are the 14 cards E4.13a – E4.13n (`artifacts/epic_1/e1.7/mechanisms.tsv` names the card of each), serial after E4.12, before E4.13. **Run C** |
-| **E6 — Starfinder and Cyberpunk RED** | E6.1 – E6.5, E6.MC (E6.6 – E6.9 deferred by the operator, 2026-12-04) | lane `systems`, serial; yes-after-E2.MC, beside E4 | opus | E6.2 changes the shared ability code E2 finished, so it waits for E2.MC |
+| **E4 — the import** (all 28 cards moved to STC-47 by the operator, 2026-12-05 (`decisions.md §15`); not on the board) | E4.1 – E4.13, E4.MC | lane `import`, serial; yes-after-E2.MC and E3.MC | opus | **E4.13 is a population card:** E1.7's table has 77 mechanisms; 63 of them had no card and are the 14 cards E4.13a – E4.13n (`artifacts/epic_1/e1.7/mechanisms.tsv` names the card of each), serial after E4.12, before E4.13. **Run C** |
+| **E6 — Starfinder and Cyberpunk RED** | E6.1 – E6.4, E6.MC (E6.6 – E6.9 deferred by the operator, 2026-12-04; E6.5 moved to STC-47 by the operator, 2026-12-05 (`decisions.md §15`)) | lane `systems`, serial; yes-after-E2.MC, beside E4 | opus | E6.2 changes the shared ability code E2 finished, so it waits for E2.MC |
 | **E7 — closure** | E7.1 – E7.5 | no, lane `main` | opus | The order is binding (`workflow-instruction.md §11`) |
 
 **Tokens (script-held, one holder at a time):** `gate` = `scripts/verify.sh`, `scripts/verify-baselines.env`,
 `.github/workflows/**`. `hub` = `apps/desktop/src-tauri/src/character_hub.rs`. `sheet` =
 `apps/desktop/src/characterHub/CharacterSheet.tsx`. Cargo semaphore = 3.
 
-**Runs:** A = C, E0, E1. B = E2, E3, E5, E8. C = E4, E6. D = E7. (`scope-draft.md §6`.)
+**Runs:** A = C, E0, E1. B = E2, E3, E5, E8. C = E6 (was "E4, E6"; E4 moved to STC-47 by the operator, 2026-12-05 (`decisions.md §15`)). D = E7. (`scope-draft.md §6`.)
 
 **A discovered card** is added to `kanban.md`, this table, and the count in `acceptance-and-verification.md` G-CL
 in one commit. The script reads the board at every step (E0.3), so it is dispatched without a new script.

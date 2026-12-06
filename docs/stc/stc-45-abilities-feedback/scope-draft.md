@@ -38,6 +38,10 @@ two real PCGen characters. Eight intake items:
    boxes; the add-spell window filters by level, school and domain; the Spells tab has a section per level and
    shows component codes; a spell an item gives is listed and printed.
 
+**Moved to STC-47 by the operator, 2026-12-05 (`decisions.md §15`):** items 5, 6 (the PCGen agreement; weapons stay here, Epic 3) and 7 (the import work of Epic 4),
+and the rest of item 2c's Starfinder half (E6.4's 17 open census rows; E6.5, skill ranks). They are
+`../stc-47-intake.md` items 9 and 10. The list above is the request as accepted on 2026-12-03.
+
 The operator on verification: *"I probably won't do detailed cyberpunk testing until we are much closer to
 workable in pathfinder. same for starfinder - I'll be relying on you to connect the dots using our lessons
 learned."* So every card carries a proof that does not need the operator.
@@ -67,7 +71,8 @@ Every count is re-run by Epic 0 before the work that depends on it; this table i
 
 - **A comparison with PCGen exists and passes with known differences.** Rows marked `fixable` count as
   explained; a weapon Codex lacks is dropped from the comparison; damage, critical range and range are not
-  compared. E1 turns it into a count that may only go down and must reach 0.
+  compared. E1 turns it into a count that may only go down and must reach 0. (Reaching 0 was E4's job; moved to
+  STC-47 by the operator, 2026-12-05, `decisions.md §15`. Here the count may only go down.)
 - **Iterative attacks and Dexterity-to-damage do not exist in the engine.** They are built, not wired.
 - **"The import never fails" is done by leaving out what the engine refuses, not by saving a character that
   does not compute.** Many callers assume every saved character computes.
@@ -84,13 +89,13 @@ Every count is re-run by Epic 0 before the work that depends on it; this table i
 | **E1. The import test set and the comparison** | PCGen's export of every printed value, with range, and a PDF per character. The comparison compares every value and its difference count may only go down. Builds from real play, one per class, seeded random levels, six or more multiclass, a drow, Drizzt. The baseline difference table, which is the population E4 clears | items 5e, 5f, 6c |
 | **E2. Counts, adds and picks (Pathfinder)** | The 48 unreachable choice sites. Custom tab adds for feats, ability pools and spells, each with a note that prints on the math sheet. Skill points and spells policed in the backend. The two count switches removed with saved files still loading. Repeatable picks | items 1, 2a, 2d |
 | **E3. Gear and weapons** | Drop and Discard of a container; the re-merge. To-hit, iterative attacks, range bands and firearm lines on the tab and the printed sheet. Damage ability swaps. Critical range. Firearm attack terms | items 2f, 2g, 6a, 6d |
-| **E4. The import** | Class spell lists from every book; every class mix; the import leaves out what the engine refuses and lists it; "Import Errors"; the report prompt; languages, biography and notes in their own fields; wrong record names; item matching; a player's own item keeps its numbers; the path for a new book; the two books; Drizzt; then every difference of E1's table to zero | items 5, 6, 7 |
+| **E4. The import** — Moved to STC-47 by the operator, 2026-12-05 (`decisions.md §15`); not on the board | Class spell lists from every book; every class mix; the import leaves out what the engine refuses and lists it; "Import Errors"; the report prompt; languages, biography and notes in their own fields; wrong record names; item matching; a player's own item keeps its numbers; the path for a new book; the two books; Drizzt; then every difference of E1's table to zero | items 5, 6, 7 |
 | **E5. One editor** | MDXEditor for bio, notes and the other text boxes; it replaces CodeMirror on the campaign tabs with wikilinks, image drop, autosave and the byte round trip kept; the printed sheet renders Markdown | item 4 |
-| **E6. Starfinder and Cyberpunk RED** | The Starfinder choice census, the Abilities tab, exploits and drone picks, gates and counts, skill ranks. The Cyberpunk RED census, role sub-choices loaded, printed and asked for, cyberware removal, the deck, housing | item 2c |
+| **E6. Starfinder and Cyberpunk RED** | (Cyberpunk RED deferred 2026-12-04, `decisions.md §4`; E6.4's 17 open rows and E6.5, skill ranks: Moved to STC-47 by the operator, 2026-12-05 (`decisions.md §15`).) The Starfinder choice census, the Abilities tab, exploits and drone picks, gates and counts, skill ranks. The Cyberpunk RED census, role sub-choices loaded, printed and asked for, cyberware removal, the deck, housing | item 2c |
 | **E8. Spells** | What the tab, the window and the page show today, measured. Filters. A section per spell level, with component codes. Spellbook casters: no cap, per-day numbers. Item spells. The printed spell page with tick boxes | item 8 |
 | **E7. Closure** | Final acceptance; retrospective; architecture docs; graphify last; PR `tranche-45` → `develop`, merged by the lead when green | chassis |
 
-Order: E0 → E1 → (E2, E3, E5, E8 beside each other) → (E4, E6) → E7. The instruments and the test set come first
+Order: E0 → E1 → (E2, E3, E5, E8 beside each other) → E6 → E7. (Before 2026-12-05: "→ (E4, E6) →"; E4 moved to STC-47 by the operator, 2026-12-05 (`decisions.md §15`).) The instruments and the test set come first
 so that every fix has a failing comparison row before it starts.
 
 ## 4. Definition of Done
@@ -145,11 +150,11 @@ A run past about 7 days is re-planned first (operator, 2026-11-30). This package
 
 - **Run A:** C, E0, E1 (instruments, censuses, the test set).
 - **Run B:** E2, E3, E5, E8 (four lanes beside each other).
-- **Run C:** E4, E6.
+- **Run C:** E6 (E6.1 to E6.4 as landed, and E6.MC). Was "E4, E6": E4 and E6.5 moved to STC-47 by the operator, 2026-12-05 (`decisions.md §15`).
 - **Run D:** E7.
 
 E0.P writes the projected length of each run from measured per-unit cost. If a projection passes 7 days, or
-E1.7's difference table or E0.5's census multiplies a population by more than 1.5, the lead stops and re-plans
+E1.7's difference table (E4's population; E4 moved to STC-47 by the operator, 2026-12-05 (`decisions.md §15`)) or E0.5's census multiplies a population by more than 1.5, the lead stops and re-plans
 with the operator before dispatch (`workflow-instruction.md §12.2`).
 
 **Hot files.** `apps/desktop/src-tauri/src/character_hub.rs` and `apps/desktop/src/characterHub/CharacterSheet.tsx`

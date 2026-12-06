@@ -35,7 +35,7 @@ Every changed value that matches a term of `src/rules_core/pi_screening.rs` `PI_
 `license: "PI"` or `"PI-REDACTED"` and `pi_marker: "redacted"`. Proof:
 `cargo run --locked -p codex-ingest --bin declared_pi_shipping_audit` and
 `bash scripts/verify.sh --only pi-sweep --only declared-pi-audit` exit 0, and the receipt pastes both tails.
-Drizzt's starter seed is the one named exception (`decisions.md §10`).
+Drizzt's starter seed is the one named exception (`decisions.md §10`). (Drizzt, card E4.12, moved to STC-47 by the operator, 2026-12-05 (`decisions.md §15`).)
 
 ## G-C Package and chores
 
@@ -56,7 +56,7 @@ Drizzt's starter seed is the one named exception (`decisions.md §10`).
 | E0.3 | `awk '/agent\(/ && !/model:/' $PKG/artifacts/cycle_0/workflow.js` | prints nothing |
 | E0.4 | `bash scripts/verify.sh --show-actuals` | no stage fails on a floor, and no line of the six names measures **below** its recorded value. A `stale` note (measured above recorded) is the file's own "not a failure": every card that adds a test moves a floor, so the six can equal the measured values only at the commit that writes the file. E7.1 holds `gate` and writes the values its final full run measures (`workflow-instruction.md §12.2` row 6: one baseline at the start, one full run at the end). Corrected by E0.MC attempt 2: 5 of 6 read behind at `09a51b70b5` by 18, 18, 8, 1 and 5 |
 | E0.5 | `python3 scripts/book_census.py --check` (*new*) | exit 0 |
-| E0.6 – E0.9 | `test -s $PKG/artifacts/epic_0/<file>.tsv` for the four census files; a fresh run of each census (samples read through `CODEX_SAMPLE_DIR`, output to a scratch folder) | exit 0 for `test -s`; each fresh file equals the committed one (`cmp`). `--check` exits 0 for E0.6. For E0.8 and E0.9 `--check` exits 1 until `G-E4` rows "Fields" and "Names and matching" are met (the scripts' own contract; corrected by E0.MC). E0.7 is a cargo test with no `--check`: `1 passed` |
+| E0.6 – E0.9 | `test -s $PKG/artifacts/epic_0/<file>.tsv` for the four census files; a fresh run of each census (samples read through `CODEX_SAMPLE_DIR`, output to a scratch folder) | exit 0 for `test -s`; each fresh file equals the committed one (`cmp`). `--check` exits 0 for E0.6. For E0.8 and E0.9 `--check` exits 1 until `G-E4` rows "Fields" and "Names and matching" are met (the scripts' own contract; corrected by E0.MC). G-E4 moved to STC-47 by the operator, 2026-12-05 (`decisions.md §15`); at this package's closure these two `--check` runs still exit 1, and that is not a fail here. E0.7 is a cargo test with no `--check`: `1 passed` |
 | E0.10 | `$CENSUS` | `1 passed`; the counts by cause are in `content-unit-inventory.md §1` |
 | E0.P | `test -s $PKG/artifacts/epic_0/run-plan.md` | four projections |
 
@@ -140,7 +140,7 @@ The Starfinder census test prints 0 gap rows and exits 0. UI smoke row: open the
 | Check | Command | Expected |
 |---|---|---|
 | Every card complete | `awk -F'\|' '$2 ~ /^ (C\|E)[0-9]/ && $5 !~ /^ complete *$/' $PKG/kanban.md \| awk 'END{print NR}'` | 0 before E7.1 other than the E7 rows |
-| Card count | `awk -F'\|' '$2 ~ /^ (C\|E)[0-9]/' $PKG/kanban.md \| awk 'END{print NR}'` | 85 + the added cards (28 so far: E8.7, E8.8, E8.10 (first numbered E8.9), E3.9, C2, C3, C4, E3.10, E5.7, E3.11, E3.12, E3.13, E4.13a – E4.13n; E2.11 was added and E6.6 – E6.9 left on 2026-12-04, then C5 (found by E5.MC), then E2.12 (found by E2.6), then E3.14 and E3.15 (found by E3.6), then E2.13 (found by E2.12), then E3.16 (found by E3.12), then E8.11 (found by E2.13), then E3.17, E3.18 and E8.12 (found by E3.MC), then E8.13 (found by E8.MC), so the count is 119), each named in `epic-breakdown.md §0` |
+| Card count | `awk -F'\|' '$2 ~ /^ (C\|E)[0-9]/' $PKG/kanban.md \| awk 'END{print NR}'` | 85 + the added cards (28 so far: E8.7, E8.8, E8.10 (first numbered E8.9), E3.9, C2, C3, C4, E3.10, E5.7, E3.11, E3.12, E3.13, E4.13a – E4.13n; E2.11 was added and E6.6 – E6.9 left on 2026-12-04, then C5 (found by E5.MC), then E2.12 (found by E2.6), then E3.14 and E3.15 (found by E3.6), then E2.13 (found by E2.12), then E3.16 (found by E3.12), then E8.11 (found by E2.13), then E3.17, E3.18 and E8.12 (found by E3.MC), then E8.13 (found by E8.MC), so the count is 119), each named in `epic-breakdown.md §0`. **Amended 2026-12-05:** the 28 cards of Epic 4 and E6.5 moved to STC-47 by the operator, 2026-12-05 (`decisions.md §15`); the count is 90 |
 | The widest verify | `bash scripts/verify.sh --release` | green; every `test result: FAILED` attributed by name |
 | UI smoke | `cd apps/desktop && node scripts/ui-smoke/run.mjs` for the rows this package adds | pass |
 | Doc links | `python3 scripts/check_doc_links.py` | exit 0 |
@@ -148,23 +148,25 @@ The Starfinder census test prints 0 gap rows and exits 0. UI smoke row: open the
 
 ## Traceability
 
+"(moved)": DoD rows 7 to 12 and every E4 card moved to STC-47 by the operator, 2026-12-05 (`decisions.md §15`). The other cards of those rows landed here.
+
 | Intake item | DoD rows | Cards |
 |---|---|---|
 | 1 Unreachable sites | 1 | E0.10, E2.1 – E2.4 |
 | 2a Counts and adds | 2, 3 | E2.5 – E2.8 |
 | 2b Replace-a-pick | — (ruled out) | `forward-scope-register.md` P-5 |
-| 2c Starfinder (Cyberpunk RED deferred 2026-12-04, `forward-scope-register.md` P-7) | 14 | E6.1 – E6.5 |
+| 2c Starfinder (Cyberpunk RED deferred 2026-12-04, `forward-scope-register.md` P-7) | 14 | E6.1 – E6.4 (E6.5 and 17 open rows of E6.4 moved to STC-47 by the operator, 2026-12-05 (`decisions.md §15`)) |
 | 2d Repeatable picks | 4 | E2.9, E2.10 |
 | 2e Layout polish | — (parked) | P-1, P-2 |
 | 2f, 2g Containers | 5 | E3.1, E3.2 |
 | 3 Process changes | 15 | E0.1 – E0.4 |
 | 4 Editor | 13 | E5.1 – E5.6 |
-| 5a – 5c Import never fails; report | 8, 9 | E4.1 – E4.5 |
-| 5d, 5e Test set | 7, 8 | E1.3, E1.4, E1.6 |
-| 5f Drizzt | 12 | E1.5, E4.12 |
-| 6a – 6c Agreement with PCGen | 7 | E1.1, E1.2, E1.7, E4.13 |
+| 5a – 5c Import never fails; report | 8, 9 (moved) | E4.1 – E4.5 (moved) |
+| 5d, 5e Test set | 7, 8 (moved) | E1.3, E1.4, E1.6 |
+| 5f Drizzt | 12 (moved) | E1.5, E4.12 (moved) |
+| 6a – 6c Agreement with PCGen | 7 (moved) | E1.1, E1.2, E1.7, E4.13 (moved) |
 | 6d Weapons | 6 | E3.3 – E3.8 |
-| 7a Fields | 10 | E0.8, E4.6 |
-| 7b Items | 7, 11 | E0.9, E4.7 – E4.9 |
-| 7c Censuses; the two books | 11 | E0.5, E4.10, E4.11 |
+| 7a Fields | 10 (moved) | E0.8, E4.6 (moved) |
+| 7b Items | 7, 11 (moved) | E0.9, E4.7 – E4.9 (moved) |
+| 7c Censuses; the two books | 11 (moved) | E0.5, E4.10, E4.11 (moved) |
 | 8 Spells | 2, 17, 18 | E2.6, E8.1 – E8.6 |

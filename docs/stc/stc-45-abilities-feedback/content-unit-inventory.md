@@ -40,6 +40,8 @@ census (`src/rules_core/ability_budget.rs:2608-2973`, fixture `tests/fixtures/ab
 
 ## §3 The test character and the difference (E1, E4.13)
 
+Moved to STC-47 by the operator, 2026-12-05 (`decisions.md §15`): E4.13 and the difference count of 0. Here the count may only go down.
+
 **Definition.** A test character is one folder of `tests/fixtures/pcg_characters/` with a `.pcg`, a value
 export and a PDF. A difference is one (character, value) pair where PCGen's export and our sheet do not agree
 and no `ruled` entry covers it.
@@ -53,6 +55,8 @@ and no `ruled` entry covers it.
 | Body slots each character fills | 16 | `awk '/pub enum BodySlot/,/^}/' src/rules_core/body_slots.rs \| awk '/^    [A-Z][A-Za-z]*,/' \| awk 'END{print NR}'` (not run today; the 16 names are in `intake.md` 5e) |
 
 ## §4 The book (E0.5, E4.10, E4.11)
+
+Moved to STC-47 by the operator, 2026-12-05 (`decisions.md §15`): E4.10 and E4.11 (the new-book path; Adventurer's Armory 2, Melee Tactics Toolbox). STC-45 brings in no book.
 
 **Definition.** One PCGen folder with a `.pcc` under `$PCGEN_CORPUS_ROOT/pathfinder/`, mapped to at most one of
 our folders by `scripts/supersession_register_gate.py` `BOOK_DIRS`.
@@ -101,6 +105,10 @@ E6.1 and E6.6 write the censuses; their verdict counts become this section's row
 
 Cyberpunk RED: not measured; deferred by the operator on 2026-12-04 (`forward-scope-register.md` P-7).
 
+At E6.4's close (`6896a61271`): 192 `ok`, 26 `cannot pick`, 1 `cannot change`, 30 `no record grants it`
+(the first command above). The 27 open rows are `../stc-47-intake.md` item 10 (17 of E6.4, 10 of E6.5, skill
+ranks). Moved to STC-47 by the operator, 2026-12-05 (`decisions.md §15`). Count: `awk -F'\t' 'NR>1 && ($9=="cannot pick"||$9=="cannot change")' artifacts/epic_6/sf-choice-census.tsv | awk 'END{print NR}'` prints 27.
+
 ## §7a Spells (E8)
 
 | Unit kind | Baseline | Command |
@@ -115,4 +123,4 @@ Cyberpunk RED: not measured; deferred by the operator on 2026-12-04 (`forward-sc
 |---|---|---|
 | UI smoke rows | 238 | `python3 -c "import json;print(len(json.load(open('apps/desktop/scripts/ui-smoke/spec.json'))['rows']))"` |
 | The six baseline values | stale | `bash scripts/verify.sh --show-actuals` (E0.4) |
-| Cards | 85 | `awk -F'\|' '$2 ~ /^ (C\|E)[0-9]/' kanban.md \| awk 'END{print NR}'` |
+| Cards | 85 at authoring; 90 on 2026-12-05, after Epic 4 and E6.5 left (`decisions.md §15`) | `awk -F'\|' '$2 ~ /^ (C\|E)[0-9]/' kanban.md \| awk 'END{print NR}'` |

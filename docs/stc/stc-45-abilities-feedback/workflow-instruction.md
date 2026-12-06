@@ -23,6 +23,7 @@ status: planning — §1's commands are run by C0 and their output is pasted in 
 > report point, not a wait.
 >
 > **Four runs, no planned operator stop.** Run A = C, E0, E1. Run B = E2, E3, E5, E8. Run C = E4, E6. Run D = E7.
+> **Amended 2026-12-05:** Run C = E6 only (E6.1 – E6.4 as landed, E6.MC). E4 and E6.5 are moved to STC-47 by the operator, 2026-12-05 (`decisions.md §15`).
 > Each run starts from a clean session. The run stops only for the 7-day rule or the 1.5 rule (§12.2), or for a
 > blocker only the operator can clear. Every other open question takes its default from `decisions.md §12` and
 > logs it.
@@ -30,7 +31,7 @@ status: planning — §1's commands are run by C0 and their output is pasted in 
 ## 0. Bundle at a glance
 
 - **Branch:** `tranche-45`, cut from `origin/develop` @ `dbf1b52b66`; it is on origin.
-- **Board:** the local file `./kanban.md` (85 rows at authoring; `awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'`).
+- **Board:** the local file `./kanban.md` (85 rows at authoring, 90 on 2026-12-05 after E4 and E6.5 left; `awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'`).
 - **Cadence:** N/A — dispatch is a live `Workflow` session, not a timer loop.
 - **Epics / cards:** 10 (C, E0 – E8) / 85, of which C0 is the lead's.
 - **First concrete build value:** `0.45.<run>`, `<run>` = the GitHub run number of the first publish after E7.5
@@ -231,12 +232,12 @@ orchestrator checks `git log` and the target files, never the summary.
 | E3 — gear and weapons | E3.1 – E3.8, E3.MC | no (lane `gear`) | `character_hub.rs` (`hub`: E3.1, E3.2); `apps/desktop/src/characterHub/GearScreen.tsx`; `src/rules_core/pilot_compute/{damage_total,feat_pillar_and_pool_aggregation,combat}.rs`, `pilot_compute_corpus.rs`; firearm records under `data/sheet_rules/*/equipment/` by script; `weaponsTabModel.ts`; `print/blocks/gear.rs` | E1.MC |
 | E5 — one editor | E5.1 – E5.6, E5.MC | no (lane `editor`) | `apps/desktop/src/editor/**`; the four campaign tabs; the text-box files of `decisions.md §8`; `CharacterSheet.tsx` (`sheet`: E5.4); `apps/desktop/package.json`, the lock file; `print/blocks/{core,notes,bio_notes}.rs` (E5.6) | E1.MC |
 | E8 — spells | E8.1 – E8.6, E8.MC | no (lane `spells`) | `apps/desktop/src/characterHub/{spellsTabModel,spellsPerDayModel,spellDialogModel,addSpellAffordanceModel}.ts` and their views; `CharacterSheet.tsx` (`sheet`: E8.3); `apps/desktop/src-tauri/src/print/blocks/spells.rs`; spell and equipment records under `data/` by script | E1.MC; E8.4 also E2.6 |
-| E4 — the import | E4.1 – E4.13, E4.MC | no (lane `import`) | `crates/codex-ingest/src/pcg_import/**`; `character_hub.rs` (`hub`: E4.4, E4.12); `pf1_adapter.rs`; `src/rules_core/pilot_compute/**` (class lists, the multiclass fold); `data/rules_tables/**`, `data/sheet_rules/**`, `data/corpus/**` by script; the book places of `technical-design.md §4.3`; `docs/governance/{license-matrix,ogl-pi-blacklist}.md`; `LoadCharacterScreen.tsx`; `feedback/**` | E2.MC, E3.MC |
-| E6 — Starfinder (Cyberpunk RED deferred 2026-12-04) | E6.1 – E6.5, E6.MC | no (lane `systems`), beside E4 | `apps/desktop/src-tauri/src/{abilities,sf_*,cpr_*}.rs`; `src/rules_core/ability_budget.rs`, `src/rules_core/cpr/**`; `StarfinderCharacterSheet.tsx`; `apps/desktop/src/cyberpunkCatalog/**` | E2.MC |
-| E7 — closure | E7.1 – E7.5 | no (lane `main`) | `docs/retro/` retrospective *new*; `release-notes.md`; the pointer; `docs/architecture/**`; `receipts.md`; `graphify-out/**`; `references/README.md` | E4.MC, E5.MC, E6.MC, E8.MC |
+| E4 — the import (moved to STC-47 by the operator, 2026-12-05 (`decisions.md §15`); not on the board) | E4.1 – E4.13, E4.MC | no (lane `import`) | `crates/codex-ingest/src/pcg_import/**`; `character_hub.rs` (`hub`: E4.4, E4.12); `pf1_adapter.rs`; `src/rules_core/pilot_compute/**` (class lists, the multiclass fold); `data/rules_tables/**`, `data/sheet_rules/**`, `data/corpus/**` by script; the book places of `technical-design.md §4.3`; `docs/governance/{license-matrix,ogl-pi-blacklist}.md`; `LoadCharacterScreen.tsx`; `feedback/**` | E2.MC, E3.MC |
+| E6 — Starfinder (Cyberpunk RED deferred 2026-12-04; E6.5 moved to STC-47 by the operator, 2026-12-05 (`decisions.md §15`)) | E6.1 – E6.4, E6.MC | no (lane `systems`), beside E4 | `apps/desktop/src-tauri/src/{abilities,sf_*,cpr_*}.rs`; `src/rules_core/ability_budget.rs`, `src/rules_core/cpr/**`; `StarfinderCharacterSheet.tsx`; `apps/desktop/src/cyberpunkCatalog/**` | E2.MC |
+| E7 — closure | E7.1 – E7.5 | no (lane `main`) | `docs/retro/` retrospective *new*; `release-notes.md`; the pointer; `docs/architecture/**`; `receipts.md`; `graphify-out/**`; `references/README.md` | E5.MC, E6.MC, E8.MC (E4.MC moved to STC-47 by the operator, 2026-12-05 (`decisions.md §15`); E7.1 no longer waits for it) |
 
 **Shared-file order.** `character_hub.rs`: the `hub` token; in Run B, E2.5 → E2.6 → E2.8 and E3.1 → E3.2 take
-turns; in Run C, E4.4 → E4.12. `CharacterSheet.tsx`: the `sheet` token; E2.8, E3.7, E5.4, E8.3. `abilities.rs` and
+turns; in Run C, E4.4 → E4.12 (E4 moved to STC-47 by the operator, 2026-12-05 (`decisions.md §15`)). `CharacterSheet.tsx`: the `sheet` token; E2.8, E3.7, E5.4, E8.3. `abilities.rs` and
 `ability_budget.rs`: E2 (Run B) before E6 (Run C). `data/`: one writer at a time (§2).
 
 ## 4. File-touch verification
@@ -353,14 +354,14 @@ C0 runs the gate and pastes the full output in its receipt.
 2. The MC writes the **Epic report** block in `progress.md` (what landed, the timing table so far, retro counts).
 3. Sweep this epic's lane tree only if the lane has no card left.
 4. No PR.
-5. **E1.MC closes Run A, E2.MC + E3.MC + E5.MC + E8.MC close Run B, E4.MC + E6.MC close Run C.** The last MC of a run
+5. **E1.MC closes Run A, E2.MC + E3.MC + E5.MC + E8.MC close Run B, E4.MC + E6.MC close Run C.** (Since 2026-12-05: E6.MC alone closes Run C; E4.MC is moved to STC-47 by the operator, 2026-12-05 (`decisions.md §15`).) The last MC of a run
    writes the run report and the re-measured projection of the next run into `artifacts/epic_0/run-plan.md`. A
    projection past 7 days stops before the next run (§12.2).
 
 ## 11. Bundle closure epilogue (fires once, as E7; the order is binding)
 
 1. **Final-acceptance scan (E7.1).** Every gate in `acceptance-and-verification.md` holds and every `kanban.md`
-   row other than E7.1 – E7.5 is `complete`. **A filed blocker does not satisfy the scan**; nor does `partial`,
+   row other than E7.1 – E7.5 is `complete`. G-E4 and DoD rows 7 – 12 are not part of the scan: moved to STC-47 by the operator, 2026-12-05 (`decisions.md §15`). **A filed blocker does not satisfy the scan**; nor does `partial`,
    `in-progress`, `todo`, `blocked-escalated`, or a `complete` row with part of its criterion deferred. The scan
    runs `bash scripts/verify.sh --release` (the widest verify) and the UI smoke rows this package added. **If anything is short, the cycle stops here:** no
    retrospective, no sweep, **no PR**; report what is short with the command that shows it.

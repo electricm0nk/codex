@@ -18,3 +18,13 @@ Version 0.45.0 is set in `apps/desktop/package.json`, `apps/desktop/src-tauri/ta
 
 These are interim notes. No feature of this package has shipped yet; the final notes (E7.2) replace this text, remove
 the sentinel line above and carry every figure with its command.
+
+## Not in this release
+
+The import and the rest of Starfinder moved to STC-47 (operator, 2026-12-05; `decisions.md §15`).
+
+- A PCGen import can still end in "Import failed".
+- An imported sheet does not agree with PCGen on every value: 10,735 differences at card E3.16
+  (`cat tests/fixtures/pcg_characters/difference-count.txt`). The comparison still only goes down.
+- Adventurer's Armory 2 and Melee Tactics Toolbox are not in.
+- Drizzt Do'Urden is not in.

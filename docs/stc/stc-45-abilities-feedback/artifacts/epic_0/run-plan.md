@@ -15,6 +15,13 @@ python3 -I docs/stc/stc-45-abilities-feedback/artifacts/epic_0/e0.p/project_runs
 
 ## 0. Re-measure, 2026-12-04 (the 1.5 rule fired on E4.13) — written by the lead
 
+**Amended 2026-12-05.** Moved to STC-47 by the operator, 2026-12-05 (`decisions.md §15`): all 28 cards of
+Epic 4 and E6.5. The four Cyberpunk RED cards E6.6 – E6.9 left on 2026-12-04 (`decisions.md §4`). The Run C
+figures below and in §0a, §1 and §3 still count them; they are kept as a record. The board now holds 90 cards
+(`awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'`). By run, complete of total: A 25 of 25,
+B 53 of 55, C 4 of 5, D 0 of 5 (§0a's per-run command). Run C is E6.1 – E6.4 and E6.MC; no E4.13 card runs here,
+so the break-even figures below no longer apply to this package.
+
 (Superseded by §0a, which also checks this section's figures against its command.)
 
 E1.7 returned (`artifacts/epic_1/E1.7_cycle_receipt.md`): 10818 listed differences, 77 mechanisms, 14 discovered

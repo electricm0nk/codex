@@ -63,9 +63,9 @@ the Definition of Done.
 
 ## 5. Considered and not deferred
 
-- **A book a committed test character needs** is in the DoD (row 11), whatever its line.
-- **A difference the comparison finds** is in the DoD (row 7). It is a card under E4.13, never a row here.
-- **A Starfinder gap the census finds** is in the DoD (row 14). A Cyberpunk RED gap is P-7 since 2026-12-04.
+- **A book a committed test character needs** is in the DoD (row 11), whatever its line. Row 11 moved to STC-47 by the operator, 2026-12-05 (`decisions.md §15`); it is P-9.
+- **A difference the comparison finds** is in the DoD (row 7). It is a card under E4.13, never a row here. Row 7 and E4.13 moved to STC-47 by the operator, 2026-12-05 (`decisions.md §15`); they are P-9.
+- **A Starfinder gap the census finds** is in the DoD (row 14), other than the 27 rows of P-10 (amended 2026-12-05, `decisions.md §15`). A Cyberpunk RED gap is P-7 since 2026-12-04.
 - **A value PCGen cannot export** is named in E1.1's receipt and compared by another route in E1.2 (the PDF read
   by the lead, with the page quoted). It is not dropped.
 
