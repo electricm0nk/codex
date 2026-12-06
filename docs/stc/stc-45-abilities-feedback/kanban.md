@@ -86,32 +86,32 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E3.7 | The Weapons tab shows them | opus | complete | E3.9 | gear | 1 | sheet | B | `artifacts/epic_3/E3.7_cycle_receipt.md` / `06e5ea4e5a` (the to-hit, full attack, range, band table and misfire/capacity read from the engine rows; UI smoke: a Fighter 11's rifle reads +9/+4/-1, band 2 +7/+2/-3) |
 | E3.8 | The printed sheet shows them | opus | complete | E3.7 | gear | 1 | — | B | `artifacts/epic_3/E3.8_cycle_receipt.md` / `0663061c36` (each weapon line prints its full attack, band table and misfire/capacity from the engine rows; print_pf_blocks 87/87; PDF read: a Swashbuckler 10 / Gunslinger 1 pistol +12/+7/+2, band 2 +10/+5/+0, rifle Misfire 1-2 · Capacity 4) |
 | E3.MC | Merge check for Epic 3 | fable | partial | E3.8, E3.10, E3.13, E3.16, E3.17, E3.18, E8.12 | gear | all | — | B | `artifacts/epic_3/E3.MC_cycle_receipt.md` (r12 attempt 1: the full gate at `14a8a7f16f` is red in 4 of 51 stages: the slow list, the slow tier, the corpus sweep and the rule package check; 1 slow test of this epic is red since E3.14; 4 firearm records print no misfire the pinned data states; G-E3's named tests, 5 of 5 smoke rows and the printed weapon block read; discovered E3.17, E3.18, E8.12) |
-| E4.1 | Class spell lists from every book | opus | todo | E2.MC, E3.MC | import | 1 | — | C | |
-| E4.2 | Every class mix | opus | todo | E4.1 | import | 1 | — | C | |
-| E4.3 | The worn-items refusal | opus | todo | E4.2 | import | 1 | — | C | |
-| E4.4 | The import leaves out what the engine refuses, and lists it | fable | todo | E4.3 | import | 1 | hub | C | |
-| E4.5 | The report prompt | opus | todo | E4.4 | import | 1 | — | C | |
-| E4.6 | Languages, biography and notes in their own fields | opus | todo | E4.5 | import | 1 | — | C | |
-| E4.7 | Wrong record names | opus | todo | E4.6 | import | 1 | — | C | |
-| E4.8 | Item matching | opus | todo | E4.7 | import | 1 | — | C | |
-| E4.9 | A player's own item keeps its numbers | opus | todo | E4.8 | import | 1 | — | C | |
-| E4.10 | The path for a new Pathfinder book | fable | todo | E4.9 | import | 1 | — | C | |
-| E4.11 | Adventurer's Armory 2 and Melee Tactics Toolbox | opus | todo | E4.10 | import | 1 | — | C | |
-| E4.12 | Drizzt is a starter character | opus | todo | E4.11 | import | 1 | hub | C | |
-| E4.13a | The comparison reads the engine rows it skips (656 rows of the table) | opus | todo | E4.12 | import | 1 | — | C | |
-| E4.13b | A skill's parts are engine rows (4268 rows of the table) | opus | todo | E4.13a | import | 1 | — | C | |
-| E4.13c | The parts of the totals are engine rows (638 rows of the table) | opus | todo | E4.13b | import | 1 | — | C | |
-| E4.13d | Armour and shield lines, the check penalty and the speed in armour (658 rows of the table) | opus | todo | E4.13c | import | 1 | — | C | |
-| E4.13e | Weights and the load (1305 rows of the table) | opus | todo | E4.13d | import | 1 | — | C | |
-| E4.13f | A weapon row names the item (686 rows of the table) | opus | todo | E4.13e | import | 1 | — | C | |
-| E4.13g | Special abilities and granted feats the sheet lacks (488 rows of the table) | opus | todo | E4.13f | import | 1 | — | C | |
-| E4.13h | Casting numbers with no engine row (360 rows of the table) | opus | todo | E4.13g | import | 1 | — | C | |
-| E4.13i | Races: Tiefling, Aasimar, darkvision, spell-like abilities (178 rows of the table) | opus | todo | E4.13h | import | 1 | — | C | |
-| E4.13j | Worn items the totals miss (76 rows of the table) | opus | todo | E4.13i | import | 1 | — | C | |
-| E4.13k | Class numbers (49 rows of the table) | opus | todo | E4.13j | import | 1 | — | C | |
-| E4.13l | The two refused files (441 rows of the table) | opus | todo | E4.13k | import | 1 | — | C | |
-| E4.13m | Starfinder names, bulk and credits (30 rows of the table) | opus | todo | E4.13l | import | 1 | — | C | |
-| E4.13n | The operator's rulings on the rule differences (112 rows of the table) | opus | todo | E4.13m | import | 1 | — | C | |
+| E4.1 | Class spell lists from every book | opus | todo | E2.MC, E3.MC | import | 1 | — | C | Scout plan, if present: `artifacts/epic_4/scout/E4.1.md` (a lead, not evidence; check each claim) |
+| E4.2 | Every class mix | opus | todo | E4.1 | import | 1 | — | C | Scout plan, if present: `artifacts/epic_4/scout/E4.2.md` (a lead, not evidence; check each claim) |
+| E4.3 | The worn-items refusal | opus | todo | E4.2 | import | 1 | — | C | Scout plan, if present: `artifacts/epic_4/scout/E4.3.md` (a lead, not evidence; check each claim) |
+| E4.4 | The import leaves out what the engine refuses, and lists it | fable | todo | E4.3 | import | 1 | hub | C | Scout plan, if present: `artifacts/epic_4/scout/E4.4.md` (a lead, not evidence; check each claim) |
+| E4.5 | The report prompt | opus | todo | E4.4 | import | 1 | — | C | Scout plan, if present: `artifacts/epic_4/scout/E4.5.md` (a lead, not evidence; check each claim) |
+| E4.6 | Languages, biography and notes in their own fields | opus | todo | E4.5 | import | 1 | — | C | Scout plan, if present: `artifacts/epic_4/scout/E4.6.md` (a lead, not evidence; check each claim) |
+| E4.7 | Wrong record names | opus | todo | E4.6 | import | 1 | — | C | Scout plan, if present: `artifacts/epic_4/scout/E4.7.md` (a lead, not evidence; check each claim) |
+| E4.8 | Item matching | opus | todo | E4.7 | import | 1 | — | C | Scout plan, if present: `artifacts/epic_4/scout/E4.8.md` (a lead, not evidence; check each claim) |
+| E4.9 | A player's own item keeps its numbers | opus | todo | E4.8 | import | 1 | — | C | Scout plan, if present: `artifacts/epic_4/scout/E4.9.md` (a lead, not evidence; check each claim) |
+| E4.10 | The path for a new Pathfinder book | fable | todo | E4.9 | import | 1 | — | C | Scout plan, if present: `artifacts/epic_4/scout/E4.10.md` (a lead, not evidence; check each claim) |
+| E4.11 | Adventurer's Armory 2 and Melee Tactics Toolbox | opus | todo | E4.10 | import | 1 | — | C | Scout plan, if present: `artifacts/epic_4/scout/E4.11.md` (a lead, not evidence; check each claim) |
+| E4.12 | Drizzt is a starter character | opus | todo | E4.11 | import | 1 | hub | C | Scout plan, if present: `artifacts/epic_4/scout/E4.12.md` (a lead, not evidence; check each claim) |
+| E4.13a | The comparison reads the engine rows it skips (656 rows of the table) | opus | todo | E4.12 | import | 1 | — | C | Scout plan, if present: `artifacts/epic_4/scout/E4.13a.md` (a lead, not evidence; check each claim) |
+| E4.13b | A skill's parts are engine rows (4268 rows of the table) | opus | todo | E4.13a | import | 1 | — | C | Scout plan, if present: `artifacts/epic_4/scout/E4.13b.md` (a lead, not evidence; check each claim) |
+| E4.13c | The parts of the totals are engine rows (638 rows of the table) | opus | todo | E4.13b | import | 1 | — | C | Scout plan, if present: `artifacts/epic_4/scout/E4.13c.md` (a lead, not evidence; check each claim) |
+| E4.13d | Armour and shield lines, the check penalty and the speed in armour (658 rows of the table) | opus | todo | E4.13c | import | 1 | — | C | Scout plan, if present: `artifacts/epic_4/scout/E4.13d.md` (a lead, not evidence; check each claim) |
+| E4.13e | Weights and the load (1305 rows of the table) | opus | todo | E4.13d | import | 1 | — | C | Scout plan, if present: `artifacts/epic_4/scout/E4.13e.md` (a lead, not evidence; check each claim) |
+| E4.13f | A weapon row names the item (686 rows of the table) | opus | todo | E4.13e | import | 1 | — | C | Scout plan, if present: `artifacts/epic_4/scout/E4.13f.md` (a lead, not evidence; check each claim) |
+| E4.13g | Special abilities and granted feats the sheet lacks (488 rows of the table) | opus | todo | E4.13f | import | 1 | — | C | Scout plan, if present: `artifacts/epic_4/scout/E4.13g.md` (a lead, not evidence; check each claim) |
+| E4.13h | Casting numbers with no engine row (360 rows of the table) | opus | todo | E4.13g | import | 1 | — | C | Scout plan, if present: `artifacts/epic_4/scout/E4.13h.md` (a lead, not evidence; check each claim) |
+| E4.13i | Races: Tiefling, Aasimar, darkvision, spell-like abilities (178 rows of the table) | opus | todo | E4.13h | import | 1 | — | C | Scout plan, if present: `artifacts/epic_4/scout/E4.13i.md` (a lead, not evidence; check each claim) |
+| E4.13j | Worn items the totals miss (76 rows of the table) | opus | todo | E4.13i | import | 1 | — | C | Scout plan, if present: `artifacts/epic_4/scout/E4.13j.md` (a lead, not evidence; check each claim) |
+| E4.13k | Class numbers (49 rows of the table) | opus | todo | E4.13j | import | 1 | — | C | Scout plan, if present: `artifacts/epic_4/scout/E4.13k.md` (a lead, not evidence; check each claim) |
+| E4.13l | The two refused files (441 rows of the table) | opus | todo | E4.13k | import | 1 | — | C | Scout plan, if present: `artifacts/epic_4/scout/E4.13l.md` (a lead, not evidence; check each claim) |
+| E4.13m | Starfinder names, bulk and credits (30 rows of the table) | opus | todo | E4.13l | import | 1 | — | C | Scout plan, if present: `artifacts/epic_4/scout/E4.13m.md` (a lead, not evidence; check each claim) |
+| E4.13n | The operator's rulings on the rule differences (112 rows of the table) | opus | todo | E4.13m | import | 1 | — | C | Scout plan, if present: `artifacts/epic_4/scout/E4.13n.md` (a lead, not evidence; check each claim) |
 | E4.13 | Clear the difference table | opus | todo | E4.13n | import | 1 | — | C | |
 | E4.MC | Merge check for Epic 4 | fable | todo | E4.13 | import | all | — | C | |
 | E5.1 | The editor and its round trip | opus | complete | C0 | editor | no | — | B | `artifacts/epic_5/E5.1_cycle_receipt.md` / `8a7cd448fa` |
