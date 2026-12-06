@@ -15,9 +15,9 @@ status: launched 2026-12-06
 | Epic | Cards | Complete | Status |
 |---|---|---|---|
 | C package and chores | 2 | 2 | in progress |
-| E0 instruments | 5 | 0 | not started |
+| E0 instruments | 6 | 2 | in progress |
 | E1 the pack rules | 8 | 0 | not started |
-| E2 the checker | 7 | 0 | not started |
+| E2 the checker | 7 | 1 | in progress |
 | E3 the formula-sheet engine | 6 | 0 | not started |
 | E4 Pack A meets the rules | 4 | 0 | not started |
 | E5 the app gets packs | 7 | 0 | not started |
@@ -94,6 +94,7 @@ come, the operator runs (the real repo value is given in chat only, never writte
 | E0.2 | 2026-12-06 | complete | (this commit) | `artifacts/epic_0/E0.2_cycle_receipt.md` |
 | C1 | 2026-12-06 | complete | (this commit) | `artifacts/cycle_0/C1_cycle_receipt.md` |
 | E2.1 | 2026-12-06 | complete | `b8b7641e3e` | `artifacts/epic_2/E2.1_cycle_receipt.md` |
+| E0.1 | 2026-12-06 | complete | `38ad1246ea` + (this commit) | `artifacts/epic_0/E0.1_cycle_receipt.md` |
 
 ## Open blockers
 
