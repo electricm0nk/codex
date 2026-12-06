@@ -41,9 +41,10 @@
       "additionalProperties": false
     },
     "formula": {
-      "description": "A formula string; its grammar is formulas.md.",
+      "description": "A formula string; its grammar is formulas.md. The pattern admits only the grammar's characters; the checker parses the rest.",
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.+*/(),<>=! -]*[A-Za-z0-9_)][A-Za-z0-9_.+*/(),<>=! -]*$"
     },
     "choice": {
       "description": "A pick the player makes: count records from a kind, or from a named list.",

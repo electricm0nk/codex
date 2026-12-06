@@ -1,0 +1,13 @@
+{
+  "schema": "kinds/derived_value.schema.json",
+  "fails_because": {
+    "keyword": "pattern",
+    "at": "/formula",
+    "reason": "a formula holds only the grammar's characters (formulas.md); ^ is not an operator"
+  },
+  "instance": {
+    "kind": "derived_value",
+    "name": "Stamina",
+    "formula": "GRT ^ 2"
+  }
+}
