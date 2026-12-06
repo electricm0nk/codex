@@ -4,8 +4,17 @@ boundary (0)
 producers (0)
 tests (0)
 callers (0)
-docs (3)
+docs (12)
+  docs/stc/stc-39-ui-print-corrections/kanban.md
+  docs/stc/stc-39-ui-print-corrections/progress.md
+  docs/stc/stc-44-test-and-package-hygiene/artifacts/epic_1/E1.3/files-you-own.txt
+  docs/stc/stc-45-abilities-feedback/artifacts/cycle_0/c3/files_you_own.txt
   docs/stc/stc-45-abilities-feedback/artifacts/cycle_0/red_checks.tsv
   docs/stc/stc-45-abilities-feedback/artifacts/cycle_0/reds.json
   docs/stc/stc-45-abilities-feedback/artifacts/cycle_0/workflow.js
-total files: 3
+  docs/stc/stc-45-abilities-feedback/artifacts/epic_2/e2.11/files_you_own.txt
+  docs/stc/stc-45-abilities-feedback/artifacts/epic_2/e2.7/files_you_own.txt
+  docs/stc/stc-45-abilities-feedback/artifacts/epic_8/E8.MC_cycle_receipt.md
+  docs/stc/stc-45-abilities-feedback/kanban.md
+  docs/stc/stc-45-abilities-feedback/progress.md
+total files: 12

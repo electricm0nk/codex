@@ -5,3 +5,9 @@ id	host	guest	sha	clean	exit	seconds	command
 20261205T190143Z-2690247	guest	test-01	ed9262c41e	False	1	3366	bash scripts/verify.sh --local -j 6 --only slow-list-check --only slow
 20261205T190229Z-2691454	guest	test-02	ed9262c41e	False	0	100	bash -c cd apps/desktop/src-tauri && cargo test --locked print_pf_blocks_spell -- --ignored --nocapture
 20261205T200221Z-2779834	guest	test-01	90c4184320	False	0	1415	bash scripts/verify.sh --local -j 6 --quick
+20261206T005218Z-451292	guest	test-01	25352ac62a	True	1	7324	bash scripts/verify.sh --local -j 6 --show-actuals
+20261206T005504Z-455689	local	None	25352ac62a	False	0	520	bash -c cd apps/desktop && { [ -d node_modules ] || npm ci >/dev/null 2>&1; } && RUN_DESKTOP_AGENT=stc45-e8mc node scripts/ui-smoke/run.mjs --only spell-catalog-open-and-search,spell-catalog-chip-filt
+20261206T025453Z-1085924	guest	test-01	25352ac62a	False	0	5	bash -c L=/tmp/codex-verify-tBgqBn; echo ===SF; cat $L/sf-sheet-rules-check.log | tail -12; echo ===FAILED_LINES; grep -c "test result: FAILED" $L/*.log | grep -v ":0"; echo ===NOT_OK; grep -h -E "^te
+20261206T025509Z-1087418	guest	test-01	25352ac62a	False	0	4	bash -c eval "$(bash scripts/fetch-pcgen-oracle.sh --check --quiet)"; cargo run --locked --quiet -j 6 -p codex-ingest --bin sheet_rule_convert -- --system starfinder-1e 2>&1 | tail -3; git status --po
+20261206T025524Z-1089595	guest	test-01	25352ac62a	False	0	14	bash -c eval "$(bash scripts/fetch-pcgen-oracle.sh --check --quiet)"; cargo run --locked --quiet -j 6 -p codex-ingest --bin sheet_rule_convert -- --system starfinder-1e --write 2>&1 | tail -3; git sta
+20261206T025622Z-1096626	guest	test-01	25352ac62a	False	0	87	bash -c cd apps/desktop/src-tauri && cargo test --locked print_pf_blocks_spell -- --ignored --nocapture

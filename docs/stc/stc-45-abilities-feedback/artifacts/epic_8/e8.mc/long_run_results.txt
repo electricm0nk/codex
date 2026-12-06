@@ -6,3 +6,4 @@ door result: 20261205T180819Z-2604380
 exit: 1
 seconds: 3190
 result: passed 47, FAILED 4 (slow-list-check slow corpus-sweep sheet-rules-check)
+r13 attempt 2: full gate at 25352ac62a on fresh guest test-01, result 20261206T005218Z-451292, exit 1, 7324 s: 50 PASS 1 FAIL (sf-sheet-rules-check). smoke: 12/12, result 20261206T005504Z-455689, local, exit 0, 520 s.
