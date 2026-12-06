@@ -15,7 +15,7 @@ status: launched 2026-12-06
 | Epic | Cards | Complete | Status |
 |---|---|---|---|
 | C package and chores | 2 | 2 | complete |
-| E0 instruments | 7 | 4 | in progress; E0.MC blocked-escalated |
+| E0 instruments | 7 | 5 | in progress |
 | E1 the pack rules | 8 | 0 | not started |
 | E2 the checker | 7 | 1 | in progress |
 | E3 the formula-sheet engine | 6 | 0 | not started |
@@ -78,6 +78,11 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
   - **Session plan:** this session does C0, Run 0 and Run A, then stops and hands over a prompt for Run B.
   - **After E0.MC:** the lead opens and merges the Run 0 PR, watches the `develop` publish, makes
     `.worktrees/stc-47-intake` from `origin/develop`, and notifies the operator. The run never writes in that tree.
+- 2026-12-06 (after Run 0, E0.MC's blocker): the operator answered **"1"** = ruling **(a) Accept**. Commit
+  `66b71cbd2c` stays in history; the Run 0 PR merges as planned. The 6 lines are copies of paths `develop` already
+  holds (lead check: 6 of 6 hit lines are paths in `git ls-tree -r --name-only origin/develop`). The lead set the
+  E0.MC row to `complete` and re-worded G-K (`acceptance-and-verification.md`) to leave that one commit out; both
+  halves of the new G-K command exit 0.
 
 ## Operator questions
 
@@ -127,7 +132,7 @@ come, the operator runs (the real repo value is given in chat only, never writte
 
 ## Open blockers
 
-- **E0.MC (2026-12-06) — a guarded word in a pushed commit; an operator history decision is needed**
+- **CLEARED 2026-12-06 by operator ruling (a), see `## Operator replies`.** Was: **E0.MC (2026-12-06) — a guarded word in a pushed commit; an operator history decision is needed**
   (`risks-and-open-questions.md §3`, first row). Commit `66b71cbd2c` on `origin/tranche-46` added 6 lines (7 hits)
   to `artifacts/cycle_0/c1/files_you_own.txt`: copies of existing repo paths that hold a guarded word. E0.MC
   redacted the lines at the tip; the commit stays in history. Shown by:

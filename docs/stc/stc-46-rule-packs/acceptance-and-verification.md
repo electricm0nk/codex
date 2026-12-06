@@ -26,7 +26,7 @@ status: planning — no gate run yet
 | G-7 | DoD 7: Pack A uses the shared checker; v0.2.0 | `gh release view v0.2.0 -R "$PACK_A_REPO" --json assets -q '.assets[].name'`; `codex-pack-check` on the asset | one `.codexpack`; 0 errors |
 | G-8 | DoD 8: no game names in new work | `bash scripts/verify.sh --only name-terms` | passes |
 | G-9 | DoD 9: nothing that exists breaks | `bash scripts/verify.sh --release`; the three systems' print golden tests; compare to `artifacts/epic_0/baseline.md` | green; no test lost against the baseline |
-| G-K | No key anywhere | E5.4's log test; `git log -p origin/develop..origin/tranche-46 \| python3 scripts/name_term_guard.py --scan-stdin --token-shapes` (E0.1 adds the token-shape check) | pass |
+| G-K | No key anywhere | E5.4's log test; `git log -p 66b71cbd2c..origin/tranche-46 \| python3 scripts/name_term_guard.py --scan-stdin --token-shapes` and the same with `origin/develop..66b71cbd2c~1` (E0.1 adds the token-shape check). Commit `66b71cbd2c` is left out: the operator accepted its 7 hits on 2026-12-06 (copies of paths `develop` already holds; 0 token shapes; `progress.md ## Operator replies`) | pass |
 | G-W | Wired-integration and identifier audits | `workflow-instruction.md §6` step 5 over `origin/develop...origin/tranche-46` | every `OK_*` line |
 | G-TI | Test inventory | `python3 scripts/test_inventory.py check` | passes |
 | G-PN | Package names | `python3 scripts/package_name_guard.py --baseline scripts/package_name_guard_baseline.json` | exit 0 |
