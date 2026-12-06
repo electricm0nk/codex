@@ -1,0 +1,10 @@
+{
+  "schema": "kinds/track.schema.json",
+  "instance": {
+    "kind": "track",
+    "name": "Oil",
+    "max": "GRT + 3",
+    "start": "max",
+    "boxes": 9
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "kinds/track.schema.json",
+  "fails_because": {
+    "keyword": "required",
+    "at": "",
+    "reason": "a track needs its max"
+  },
+  "instance": {
+    "kind": "track",
+    "name": "Oil",
+    "start": "max"
+  }
+}

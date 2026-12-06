@@ -1,0 +1,12 @@
+{
+  "schema": "kinds/ability.schema.json",
+  "instance": {
+    "kind": "ability",
+    "name": "Grit",
+    "abbreviation": "GRT",
+    "range_min": 1,
+    "range_max": 6,
+    "text": "Holding on.",
+    "text_only": false
+  }
+}

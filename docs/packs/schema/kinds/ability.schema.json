@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:codex-pack:rules-1.0:kinds:ability",
+  "x-rules-version": "1.0",
+  "title": "Ability",
+  "description": "A base score the player sets at creation; formulas read it by its name or abbreviation.",
+  "allOf": [
+    {
+      "$ref": "urn:codex-pack:rules-1.0:record"
+    }
+  ],
+  "type": "object",
+  "required": [
+    "kind",
+    "abbreviation",
+    "range_min",
+    "range_max"
+  ],
+  "properties": {
+    "kind": {
+      "const": "ability"
+    },
+    "abbreviation": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^\\S+$"
+    },
+    "range_min": {
+      "type": "integer"
+    },
+    "range_max": {
+      "type": "integer"
+    }
+  }
+}

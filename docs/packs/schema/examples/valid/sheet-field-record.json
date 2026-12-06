@@ -1,0 +1,14 @@
+{
+  "schema": "kinds/sheet_field.schema.json",
+  "instance": {
+    "kind": "sheet_field",
+    "name": "Lamp line",
+    "sheet_page": 1,
+    "position": 4,
+    "section": "Gear",
+    "filled_by": {
+      "kind": "item",
+      "name": "Tin Lantern"
+    }
+  }
+}
