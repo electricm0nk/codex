@@ -21,3 +21,5 @@ E2.5	grep -rqs 'Fix:' crates/codex-pack/src
 E2.6	grep -qs 'codex-pack-check' crates/codex-pack/Cargo.toml
 E2.MC	test -s docs/stc/stc-46-rule-packs/artifacts/epic_2/E2.MC_cycle_receipt.md
 E0.5	python3 scripts/files_you_own.py docs/stc/stc-46-rule-packs/kanban.md | sed 's/^/+/' | python3 scripts/name_term_guard.py --scan-stdin >/dev/null 2>&1
+E0.6	test -n "$(ls "$(git rev-parse --git-common-dir)/hooks" | grep -v sample)"
+E2.7	test -s docs/stc/stc-46-rule-packs/artifacts/epic_2/E2.7_cycle_receipt.md

@@ -113,5 +113,15 @@
   "cmd": "python3 scripts/files_you_own.py docs/stc/stc-46-rule-packs/kanban.md | sed 's/^/+/' | python3 scripts/name_term_guard.py --scan-stdin >/dev/null 2>&1",
   "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E0.6": {
+  "cmd": "test -n \"$(ls \"$(git rev-parse --git-common-dir)/hooks\" | grep -v sample)\"",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E2.7": {
+  "cmd": "test -s docs/stc/stc-46-rule-packs/artifacts/epic_2/E2.7_cycle_receipt.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
  }
 }

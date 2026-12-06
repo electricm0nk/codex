@@ -61,6 +61,10 @@ const SECTIONS = {
   "sha": "47d1907c10e1",
   "text": "### E0.P — Run plan\n`artifacts/epic_0/run-plan.md`: per run, cards, lanes, a time projection from E0.3's timings.\n**Acceptance:** every card in exactly one run; projection per run with its command."
  },
+ "E0.6": {
+  "sha": "3b1218b84308",
+  "text": "### E0.6 — A push with a guarded word is refused (discovered by E1.MC)\nA card's stored evidence copied existing repo text that holds guarded words, and the copy was pushed: C1's closure\nlisting (`66b71cbd2c`, E0.MC) and E1.7's RED output (`bcc55d4581`, E1.MC: a failed assertion printed the whole repo\nREADME into `e1.7/red.txt`). E0.5 closed the listing; any other evidence file is still open, and the `name-terms`\nstage scans only the new folders. Two pushed instances and five caught by hand is a missing mechanism (`AGENTS.md`\nrule 8). The control: a tracked `pre-push` hook, installed once for every lane tree (the hooks folder is shared by\nall worktrees), that pipes each pushed range's diff and commit messages to\n`python3 scripts/name_term_guard.py --scan-stdin --token-shapes` and refuses the push on any hit, printing the file,\nline and hash prefix only. `workflow-instruction.md §6` step 5 and the dispatch prefix name the install command and\nthe same scan on `CARD_BASE..HEAD` before the push (an unpushed commit is amended, never pushed). A test named by\nwhat it checks, with its inventory row. No `gate` file is touched. Lane `main`, Run A.\n**Acceptance:** in a scratch clone with the hook installed, a push of a commit whose added line holds a guarded\nword exits non-zero and the remote ref does not move; a clean push passes; the test's `Ran N tests` line is quoted.\n**RED:** `git config --get core.hooksPath` prints nothing and the shared hooks folder holds only samples\n(`ls \"$(git rev-parse --git-common-dir)/hooks\" | grep -v sample` prints nothing)."
+ },
  "E1.1": {
   "sha": "274e05715240",
   "text": "### E1.1 — Manifest and record schemas\n`docs/packs/schema/manifest.schema.json`, `record.schema.json`, `kinds/*.schema.json` for the kinds the engine\nreads (`technical-design.md §3`), from E0.2's census. Rules version `1.0`. Limits of D-16 in the schema.\n**Acceptance:** a schema test validates the example pieces in `docs/packs/schema/examples/` (valid pass, each\ninvalid one fails for its stated reason). **RED:** the folder does not exist."
@@ -116,6 +120,10 @@ const SECTIONS = {
  "E2.6": {
   "sha": "ed1e71c1a59c",
   "text": "### E2.6 — The binary\n`codex-pack-check <file-or-src-dir>`; builds a pack from a source folder the way the Pack A build does; install\nline in `docs/packs/README.md`.\nHolds no token: E0.4 made the `packs-full` stage in Run 0.\n**Acceptance:** `cargo run -p codex-pack --bin codex-pack-check -- docs/packs/example` exits 0; the planted-error\ncopy exits non-zero; `cargo install --path crates/codex-pack` works in a clean `CARGO_HOME`;\n`bash scripts/verify.sh --only packs-full` runs and quotes its `N passed` line."
+ },
+ "E2.7": {
+  "sha": "b203bb989f79",
+  "text": "### E2.7 — The checker holds every doc rule (discovered by E1.MC)\nE1.MC planted one error per rule the pages state outside the two rules tables and ran the built checker on each:\nof 39 cases, 15 that a page says are refused pass with `0 errors`\n(`artifacts/epic_1/e1.mc/doc_rule_probe.tsv`, rows with `agree` = `NO`; made by `doc_rule_probe.py` beside it).\nR-18 and R-3 need each refused by the checker, since a pack maker is told the pack is done when the checker passes it:\n- **`formulas.md`, 11:** the grammar itself (the eight shapes of its Rejected table that use only legal characters:\n  an operator with nothing after it, an unclosed bracket, two values with no operator, `ceil` with two arguments,\n  `max` with one, a die in a product, a die inside a function, more than one comparison); a comparison outside an\n  effect's `when`; a value named by a function name; a value named by a word of the shape of a die.\n- **`build-steps.md`, 3:** two steps with one `order`; two pieces of one step with one `name`; a `from_choice`\n  naming a pick list of a later step.\n- **`sheet-layout.md`, 1:** a `track` piece whose pointer names a record of another kind.\nThe checker gains the checks (a recogniser of the grammar in `crates/codex-pack`; E3.1's engine parser must give the\nsame yes or no on every row of the two example tables of `formulas.md`), each with its own error, its `Fix:` line\nand a `## The rules` row in `docs/packs/safety.md` (`scripts/tests/test_pack_rule_docs.py` fails until each new\nerror has one). `formulas.md` \"checked by the pack checker (E2)\" then holds as written. **Write scope:**\n`crates/codex-pack/**`; `docs/packs/safety.md`; `docs/packs/schema/**` only if a rule is held by a schema instead;\n`docs/testing/test-inventory.*`. Lane `rules` has no card that writes `docs/packs/` left. Lane `checker`, Run A.\n**Acceptance:** `cargo test --locked -p codex-pack` passes with a test that plants each of the 15 cases in the\nexample pack and gets exactly one error line naming its field, and passes every row of the Accepted table of\n`formulas.md`; `python3 -I docs/stc/stc-46-rule-packs/artifacts/epic_1/e1.mc/doc_rule_probe.py docs/packs/example\n<the built codex-pack-check> <a scratch folder>` prints 0 rows with `agree` = `NO` of 39, and the table is in the\nreceipt; `test_pack_rule_docs` passes; `bash scripts/verify.sh --only packs-full` quotes its `N passed` line.\n**RED:** the probe prints 15 `NO` rows of 39 at `bcc55d4581`."
  },
  "E2.MC": {
   "sha": "8953528cb62c",
@@ -353,6 +361,16 @@ const REDS = A.reds || {
  },
  "E0.5": {
   "cmd": "python3 scripts/files_you_own.py docs/stc/stc-46-rule-packs/kanban.md | sed 's/^/+/' | python3 scripts/name_term_guard.py --scan-stdin >/dev/null 2>&1",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E0.6": {
+  "cmd": "test -n \"$(ls \"$(git rev-parse --git-common-dir)/hooks\" | grep -v sample)\"",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E2.7": {
+  "cmd": "test -s docs/stc/stc-46-rule-packs/artifacts/epic_2/E2.7_cycle_receipt.md",
   "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
  }
