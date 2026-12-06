@@ -1,0 +1,25 @@
+run_tests.sh: running on guest test-01 at a9fd0e984fd9eaa753226f358d972a1534dd7d46 plus the uncommitted tree
+codex verify — mode: --only, jobs: 2
+repo:  /home/ubuntu/trees/stc45-spells
+logs:  /tmp/codex-verify-NsuZCm
+---------------------------------------------------------------
+==> corpus-sweep-selftest — scripts/tests/test_corpus_literal_sweep.sh
+    PASS  corpus-sweep-selftest  (15 passed, 0 failed)
+---------------------------------------------------------------
+==> corpus-sweep — cargo run --locked --bin corpus_literal_sweep  (repo root)
+    PASS  corpus-sweep  (48727 records examined of 51523 read, 413346 tokens compared (9 synthesized), 51463 digests checked, 0 findings)
+---------------------------------------------------------------
+==> sheet-rules-check — cargo run --locked -p codex-ingest --bin sheet_rule_convert -- --check  (repo root)
+    PASS  sheet-rules-check  (records=49450 converted=49450 refused=0 rules=75540 var_tables=6350 verdict=PASS (155.7s))
+---------------------------------------------------------------
+==> slow — python3 scripts/slow_tier.py run  (repo root and apps/desktop/src-tauri)
+    FAIL  slow  (exit 1; slow tier root: 99 of 99 listed tests passed; cargo exit 0;slow tier desktop: 276 of 277 listed tests passed; cargo exit 101; — /tmp/codex-verify-NsuZCm/slow.log)
+---------------------------------------------------------------
+SUMMARY
+  passed:  3  corpus-sweep-selftest corpus-sweep sheet-rules-check
+  FAILED:  1  slow
+
+BASELINE NOTES (not failures — update deliberately):
+  - BASELINE_CORPUS_LITERAL_RECORDS=48727 (was 48706)
+
+RESULT: FAIL — logs in /tmp/codex-verify-NsuZCm
