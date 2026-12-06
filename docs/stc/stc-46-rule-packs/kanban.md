@@ -39,7 +39,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E0.5 | The closure listing passes the name guard before it is written | sonnet | complete | E0.MC | main | no | — | A | `artifacts/epic_0/E0.5_cycle_receipt.md` |
 | E0.P | Run plan with measured projections | opus | complete | E0.2, E0.MC | main | no | — | A | `artifacts/epic_0/E0.P_cycle_receipt.md` / (this commit) |
 | E1.1 | Manifest and record schemas, rules 1.0 | opus | complete | E0.P | rules | no | — | A | `artifacts/epic_1/E1.1_cycle_receipt.md` |
-| E1.2 | Formula grammar | opus | todo | E1.1 | rules | no | — | A | — |
+| E1.2 | Formula grammar | opus | complete | E1.1 | rules | no | — | A | `artifacts/epic_1/E1.2_cycle_receipt.md` |
 | E1.3 | Build-step schema and the screen pieces | opus | todo | E1.1 | rules | no | — | A | — |
 | E1.4 | Sheet layout schema | opus | todo | E1.1 | rules | no | — | A | — |
 | E1.5 | The invented example pack | opus | todo | E1.2, E1.3, E1.4 | rules | no | — | A | — |
