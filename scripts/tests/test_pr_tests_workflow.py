@@ -64,6 +64,12 @@ class Shape(unittest.TestCase):
             sweep = next(i for i, c in enumerate(cmds) if c.startswith("cargo test --locked"))
             self.assertGreater(cmds.index(tier), sweep)
 
+    def test_root_job_runs_the_packs_full_stage_after_its_sweep(self):
+        cmds = [s.get("run", "").strip() for s in JOBS["root"]["steps"]]
+        stage = "bash scripts/verify.sh --local --only packs-full"
+        self.assertIn(stage, cmds)
+        self.assertGreater(cmds.index(stage), cmds.index("cargo test --locked --workspace"))
+
     def test_frontend_steps_stay_in_the_pr_check(self):
         self.assertIn("npm run typecheck", runs("desktop"))
         self.assertIn("npm test", runs("desktop"))

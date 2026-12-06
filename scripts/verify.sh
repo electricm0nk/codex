@@ -154,7 +154,7 @@ ARGS=("$@")
 # §4.1, 5 of 34) and a ~490-binary root-full build is exactly what tips a box
 # over — it must fail loudly before that build starts, not be discovered by
 # `ld terminated with signal 7 [Bus error]` partway through it.
-ALL_STAGES=(preflight-disk preflight-oracle oracle-pin-selftest producer-selftest doneness-selftest package-name-guard-selftest package-name-guard name-terms slow-list-check doc-links-selftest doc-links test-inventory pi-redaction-selftest provenance-selftest reachability-audit-selftest reachability-audit groundtruth-guard-selftest supersession-gate-selftest shape-coverage-standing-gate-selftest shape-coverage-standing-gate cycle-scope-gate-selftest missing-engine-tables corpus-bundle tauri-resources-tracked pcgen-residue-gate crate-wall token-coverage-selftest token-coverage pi-sweep declared-pi-audit audit-selftest reclaim-selftest driver-selftest corpus-sweep-selftest corpus-trap-audit-selftest root-lib root-full ingest-full desktop slow corpus-sweep sheet-rules-check sf-sheet-rules-check rules-schema-check corpus-trap-audit supersession-gate frontend-install frontend-test frontend-typecheck clippy class-dump class-census)
+ALL_STAGES=(preflight-disk preflight-oracle oracle-pin-selftest producer-selftest doneness-selftest package-name-guard-selftest package-name-guard name-terms slow-list-check doc-links-selftest doc-links test-inventory pi-redaction-selftest provenance-selftest reachability-audit-selftest reachability-audit groundtruth-guard-selftest supersession-gate-selftest shape-coverage-standing-gate-selftest shape-coverage-standing-gate cycle-scope-gate-selftest missing-engine-tables corpus-bundle tauri-resources-tracked pcgen-residue-gate crate-wall token-coverage-selftest token-coverage pi-sweep declared-pi-audit audit-selftest reclaim-selftest driver-selftest corpus-sweep-selftest corpus-trap-audit-selftest root-lib root-full ingest-full packs-full desktop slow corpus-sweep sheet-rules-check sf-sheet-rules-check rules-schema-check corpus-trap-audit supersession-gate frontend-install frontend-test frontend-typecheck clippy class-dump class-census)
 QUICK_STAGES=(preflight-disk preflight-oracle oracle-pin-selftest producer-selftest doneness-selftest package-name-guard-selftest package-name-guard name-terms slow-list-check doc-links-selftest doc-links test-inventory pi-redaction-selftest provenance-selftest reachability-audit-selftest reachability-audit groundtruth-guard-selftest supersession-gate-selftest shape-coverage-standing-gate-selftest shape-coverage-standing-gate cycle-scope-gate-selftest missing-engine-tables corpus-bundle tauri-resources-tracked pcgen-residue-gate crate-wall token-coverage-selftest token-coverage pi-sweep declared-pi-audit audit-selftest reclaim-selftest driver-selftest corpus-sweep-selftest corpus-trap-audit-selftest root-lib frontend-install frontend-test frontend-typecheck class-dump class-census)
 
 usage() {
@@ -1942,6 +1942,51 @@ run_ingest_full() {
 }
 
 # ---------------------------------------------------------------------------
+# Stage: every other crate under crates/ (STC-46 E0.4)
+#
+# ingest-full tests only codex-ingest and root-full only the root package, so a
+# new crate under crates/ was tested by no stage. This one finds them from
+# crates/*/Cargo.toml (the package name, not the folder), so a new crate needs
+# no edit here, and fails when it finds none rather than passing on nothing.
+# ---------------------------------------------------------------------------
+
+run_packs_full() {
+    stage_start "packs-full — cargo test --locked --no-fail-fast -p <crate> -j $JOBS for every crate under crates/ but codex-ingest  (repo root)"
+    local manifest name names=() results=() failed=0
+    for manifest in "$REPO_ROOT"/crates/*/Cargo.toml; do
+        [[ -f "$manifest" ]] || continue
+        name=$(awk -F'"' '/^\[/ { in_pkg = ($0 == "[package]") } in_pkg && /^name[[:space:]]*=/ { print $2; exit }' "$manifest")
+        [[ -n "$name" && "$name" != codex-ingest ]] && names+=("$name")
+    done
+    if (( ${#names[@]} == 0 )); then
+        stage_fail packs-full "no crate under crates/ but codex-ingest"
+        return
+    fi
+    for name in "${names[@]}"; do
+        local log="$LOG_DIR/packs-full-$name.log"
+        cargo_suite "$log" "$REPO_ROOT" "packs-full-$name" --locked --no-fail-fast -p "$name" -j "$JOBS"
+        local status=$?
+        local passed binaries
+        passed=$(count_passed "$log")
+        binaries=$(count_running "$log")
+        results+=("$name: $passed passed across $binaries suites")
+        if (( status != 0 )); then
+            printf '    %s: cargo exit %s — %s\n' "$name" "$status" "$log"
+            failed=1
+        elif (( passed == 0 )); then
+            printf '    %s: 0 tests passed — %s\n' "$name" "$log"
+            failed=1
+        fi
+    done
+    local IFS=';'
+    if (( failed )); then
+        stage_fail packs-full "${results[*]}"
+        return
+    fi
+    stage_pass packs-full "${results[*]}"
+}
+
+# ---------------------------------------------------------------------------
 # Stage: desktop crate
 #
 # Separate crate, separate Cargo.lock, separate invocation. Plain `cargo test`
@@ -2984,6 +3029,7 @@ for stage in "${SELECTED[@]}"; do
         root-lib)            run_root_lib ;;
         root-full)           run_root_full ;;
         ingest-full)         run_ingest_full ;;
+        packs-full)          run_packs_full ;;
         desktop)             run_desktop ;;
         slow)                run_slow ;;
         frontend-install)    run_frontend_install ;;

@@ -125,6 +125,13 @@ jobs:
       - name: Run core crate tests
         run: cargo test --locked --workspace
 
+      # Every crate under crates/ but codex-ingest, found from crates/*/Cargo.toml, with a per-crate
+      # `N passed` line; fails when there is none (scripts/verify.sh stage packs-full). Same profile, no rebuild.
+      - name: Run the packs-full stage
+        env:
+          RETRO_DISABLE: "1"
+        run: bash scripts/verify.sh --local --only packs-full
+
       # The `slow` tier (scripts/slow-tier.tsv): tests marked #[ignore = "slow"] skip the local
       # default run but still run before every merge (STC-44 decisions.md §17). Same profile, no rebuild.
       - name: Run core slow-tier tests
