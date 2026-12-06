@@ -41,7 +41,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E1.1 | Manifest and record schemas, rules 1.0 | opus | complete | E0.P | rules | no | — | A | `artifacts/epic_1/E1.1_cycle_receipt.md` |
 | E1.2 | Formula grammar | opus | complete | E1.1 | rules | no | — | A | `artifacts/epic_1/E1.2_cycle_receipt.md` |
 | E1.3 | Build-step schema and the screen pieces | opus | complete | E1.1 | rules | no | — | A | `artifacts/epic_1/E1.3_cycle_receipt.md` |
-| E1.4 | Sheet layout schema | opus | todo | E1.1 | rules | no | — | A | — |
+| E1.4 | Sheet layout schema | opus | complete | E1.1 | rules | no | — | A | `artifacts/epic_1/E1.4_cycle_receipt.md` |
 | E1.5 | The invented example pack | opus | todo | E1.2, E1.3, E1.4 | rules | no | — | A | — |
 | E1.6 | The docs: README, versions, safety, AI start here | opus | todo | E1.5 | rules | no | — | A | — |
 | E1.7 | The README's Rule packs section | sonnet | todo | E1.6 | rules | no | readme | A | — |
