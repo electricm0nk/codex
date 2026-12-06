@@ -2,10 +2,10 @@
   {
     "id": "spell-catalog-open-and-search",
     "status": "green",
-    "screenshot": "/home/ubuntu/workspace/repos/codex/.worktrees/stc45-spells/apps/desktop/scripts/ui-smoke/.out/stc45-e8mc/spell-catalog-open-and-search.png",
+    "screenshot": "/home/ubuntu/cargo-target/stc45-spells-logs/smoke/spell-catalog-open-and-search.png",
     "rendered_excerpt": "☰ Menu\nSpell Catalog\nBack\nEvery real corpus record the engine knows about — 2884 spells across the Core Rulebook, Advanced Player's Guide, Advanced Class Guide, Advanced Race Guide, Ultimate Intrigue, Ultimate Magic, Occult Adventures, Ultimate Combat, Inner Sea Gods and Ultimate Wilderness. Not what any one character has selected. 32 carry no school in the corpus and appear only under “All”. Leve",
     "reason": null,
-    "app_data_root": "/tmp/codex-ui-smoke-stc45-e8mc-OOv3VP/data/io.electricm0nk.codex",
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e8mc-hNhHGX/data/io.electricm0nk.codex",
     "cleanup": {
       "created": [],
       "deleted": [],
@@ -16,10 +16,10 @@
   {
     "id": "spell-catalog-chip-filter-and-back",
     "status": "green",
-    "screenshot": "/home/ubuntu/workspace/repos/codex/.worktrees/stc45-spells/apps/desktop/scripts/ui-smoke/.out/stc45-e8mc/spell-catalog-chip-filter-and-back.png",
+    "screenshot": "/home/ubuntu/cargo-target/stc45-spells-logs/smoke/spell-catalog-chip-filter-and-back.png",
     "rendered_excerpt": "☰ Menu\n\nP1\nPathfinder 1e\nFantasy d20\n\nSA\nSolarus Arcanum\nComing soon\n\nTM\nTraveller MGT 2e\nComing soon\n\nCR\nCyberpunk Red\nNeon dystopia\n\nS1\nStarfinder 1e\nSci-fi fantasy\n\nWOD\nWorld of Darkness\nComing soon\n\nNEW CHARACTER\n\nLOAD CHARACTER\n\nCAMPAIGN MANAGER\n\nDM TOOLKIT\nBrowse Equipment Catalog\nBrowse Spell Catalog\nBrowse Class Progression\nBrowse Race Traits\nBrowse Monster Catalog\nBrowse Companion Catalog",
     "reason": null,
-    "app_data_root": "/tmp/codex-ui-smoke-stc45-e8mc-OOv3VP/data/io.electricm0nk.codex",
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e8mc-hNhHGX/data/io.electricm0nk.codex",
     "cleanup": {
       "created": [],
       "deleted": [],
@@ -30,16 +30,16 @@
   {
     "id": "sheet-tab-spells",
     "status": "green",
-    "screenshot": "/home/ubuntu/workspace/repos/codex/.worktrees/stc45-spells/apps/desktop/scripts/ui-smoke/.out/stc45-e8mc/sheet-tab-spells.png",
+    "screenshot": "/home/ubuntu/cargo-target/stc45-spells-logs/smoke/sheet-tab-spells.png",
     "rendered_excerpt": "☰ Menu\n✕\nSmoke Test PC — Wizard 1\nCHARACTER DETAILS\n«\n\nLevel\n1\n+\nCaster Level\n1\nRACE\nElf\nCLASS\nWizard 1\nCHARACTER DETAILS\n\nALIGNMENT\n\nDEITY\n\nSEX\n\nAGE\n\nHEIGHT\n\nWEIGHT\n\nHAIR\n\nEYES\n\nVISION\nLow-light vision\nSIZE\nMedium\nVision and Size are calculated from race and aren't editable — a race this build has no profile for reads \"Unknown\" rather than a guessed value. The other fields save automatically when",
     "reason": null,
-    "app_data_root": "/tmp/codex-ui-smoke-stc45-e8mc-OOv3VP/data/io.electricm0nk.codex",
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e8mc-hNhHGX/data/io.electricm0nk.codex",
     "cleanup": {
       "created": [
-        "4a0cc392-635d-4d04-913a-ac0956a464e8"
+        "b9d80bad-0402-4b93-8f73-3222c968feb3"
       ],
       "deleted": [
-        "4a0cc392-635d-4d04-913a-ac0956a464e8"
+        "b9d80bad-0402-4b93-8f73-3222c968feb3"
       ],
       "leftover": [],
       "errors": {}
@@ -48,16 +48,16 @@
   {
     "id": "sheet-action-add-spell",
     "status": "green",
-    "screenshot": "/home/ubuntu/workspace/repos/codex/.worktrees/stc45-spells/apps/desktop/scripts/ui-smoke/.out/stc45-e8mc/sheet-action-add-spell.png",
+    "screenshot": "/home/ubuntu/cargo-target/stc45-spells-logs/smoke/sheet-action-add-spell.png",
     "rendered_excerpt": "☰ Menu\n✕\nSmoke Test PC — Wizard 1\nCHARACTER DETAILS\n«\n\nLevel\n1\n+\nCaster Level\n1\nRACE\nElf\nCLASS\nWizard 1\nCHARACTER DETAILS\n\nALIGNMENT\n\nDEITY\n\nSEX\n\nAGE\n\nHEIGHT\n\nWEIGHT\n\nHAIR\n\nEYES\n\nVISION\nLow-light vision\nSIZE\nMedium\nVision and Size are calculated from race and aren't editable — a race this build has no profile for reads \"Unknown\" rather than a guessed value. The other fields save automatically when",
     "reason": null,
-    "app_data_root": "/tmp/codex-ui-smoke-stc45-e8mc-OOv3VP/data/io.electricm0nk.codex",
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e8mc-hNhHGX/data/io.electricm0nk.codex",
     "cleanup": {
       "created": [
-        "d51f7339-f25e-40b8-8748-ab6cbb4346fe"
+        "887d2da6-53dc-4d0e-af2c-11b425135452"
       ],
       "deleted": [
-        "d51f7339-f25e-40b8-8748-ab6cbb4346fe"
+        "887d2da6-53dc-4d0e-af2c-11b425135452"
       ],
       "leftover": [],
       "errors": {}
@@ -66,16 +66,16 @@
   {
     "id": "sheet-add-spell-level-and-school-filters",
     "status": "green",
-    "screenshot": "/home/ubuntu/workspace/repos/codex/.worktrees/stc45-spells/apps/desktop/scripts/ui-smoke/.out/stc45-e8mc/sheet-add-spell-level-and-school-filters.png",
+    "screenshot": "/home/ubuntu/cargo-target/stc45-spells-logs/smoke/sheet-add-spell-level-and-school-filters.png",
     "rendered_excerpt": "☰ Menu\n✕\nSmoke Test PC — Wizard 1\nCHARACTER DETAILS\n«\n\nLevel\n1\n+\nCaster Level\n1\nRACE\nElf\nCLASS\nWizard 1\nCHARACTER DETAILS\n\nALIGNMENT\n\nDEITY\n\nSEX\n\nAGE\n\nHEIGHT\n\nWEIGHT\n\nHAIR\n\nEYES\n\nVISION\nLow-light vision\nSIZE\nMedium\nVision and Size are calculated from race and aren't editable — a race this build has no profile for reads \"Unknown\" rather than a guessed value. The other fields save automatically when",
     "reason": null,
-    "app_data_root": "/tmp/codex-ui-smoke-stc45-e8mc-OOv3VP/data/io.electricm0nk.codex",
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e8mc-hNhHGX/data/io.electricm0nk.codex",
     "cleanup": {
       "created": [
-        "fcd0c099-58b0-42d6-ba0a-91f3cd60e7a0"
+        "59cde3f8-9054-4299-a011-40366e94f76f"
       ],
       "deleted": [
-        "fcd0c099-58b0-42d6-ba0a-91f3cd60e7a0"
+        "59cde3f8-9054-4299-a011-40366e94f76f"
       ],
       "leftover": [],
       "errors": {}
@@ -84,10 +84,10 @@
   {
     "id": "sheet-spells-level-sections-and-components",
     "status": "green",
-    "screenshot": "/home/ubuntu/workspace/repos/codex/.worktrees/stc45-spells/apps/desktop/scripts/ui-smoke/.out/stc45-e8mc/sheet-spells-level-sections-and-components.png",
+    "screenshot": "/home/ubuntu/cargo-target/stc45-spells-logs/smoke/sheet-spells-level-sections-and-components.png",
     "rendered_excerpt": "☰ Menu\n✕\nElowen Ashgrave — Wizard 5\nCHARACTER DETAILS\n«\n\nLevel\n5\n+\nCaster Level\n5\nRACE\nHuman\nCLASS\nWizard 5\nCHARACTER DETAILS\n\nALIGNMENT\n\nDEITY\n\nSEX\n\nAGE\n\nHEIGHT\n\nWEIGHT\n\nHAIR\n\nEYES\n\nVISION\nNormal\nSIZE\nMedium\nVision and Size are calculated from race and aren't editable — a race this build has no profile for reads \"Unknown\" rather than a guessed value. The other fields save automatically when you l",
     "reason": null,
-    "app_data_root": "/tmp/codex-ui-smoke-stc45-e8mc-OOv3VP/data/io.electricm0nk.codex",
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e8mc-hNhHGX/data/io.electricm0nk.codex",
     "cleanup": {
       "created": [],
       "deleted": [],
@@ -98,10 +98,10 @@
   {
     "id": "sheet-spells-spellbook-add-and-copy",
     "status": "green",
-    "screenshot": "/home/ubuntu/workspace/repos/codex/.worktrees/stc45-spells/apps/desktop/scripts/ui-smoke/.out/stc45-e8mc/sheet-spells-spellbook-add-and-copy.png",
+    "screenshot": "/home/ubuntu/cargo-target/stc45-spells-logs/smoke/sheet-spells-spellbook-add-and-copy.png",
     "rendered_excerpt": "☰ Menu\n✕\nElowen Ashgrave — Wizard 5\nCHARACTER DETAILS\n«\n\nLevel\n5\n+\nCaster Level\n5\nRACE\nHuman\nCLASS\nWizard 5\nCHARACTER DETAILS\n\nALIGNMENT\n\nDEITY\n\nSEX\n\nAGE\n\nHEIGHT\n\nWEIGHT\n\nHAIR\n\nEYES\n\nVISION\nNormal\nSIZE\nMedium\nVision and Size are calculated from race and aren't editable — a race this build has no profile for reads \"Unknown\" rather than a guessed value. The other fields save automatically when you l",
     "reason": null,
-    "app_data_root": "/tmp/codex-ui-smoke-stc45-e8mc-OOv3VP/data/io.electricm0nk.codex",
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e8mc-hNhHGX/data/io.electricm0nk.codex",
     "cleanup": {
       "created": [],
       "deleted": [],
@@ -112,10 +112,10 @@
   {
     "id": "sheet-spells-items-section-worn-helm",
     "status": "green",
-    "screenshot": "/home/ubuntu/workspace/repos/codex/.worktrees/stc45-spells/apps/desktop/scripts/ui-smoke/.out/stc45-e8mc/sheet-spells-items-section-worn-helm.png",
+    "screenshot": "/home/ubuntu/cargo-target/stc45-spells-logs/smoke/sheet-spells-items-section-worn-helm.png",
     "rendered_excerpt": "☰ Menu\n✕\nElowen Ashgrave — Wizard 5\nCHARACTER DETAILS\n«\n\nLevel\n5\n+\nCaster Level\n5\nRACE\nHuman\nCLASS\nWizard 5\nCHARACTER DETAILS\n\nALIGNMENT\n\nDEITY\n\nSEX\n\nAGE\n\nHEIGHT\n\nWEIGHT\n\nHAIR\n\nEYES\n\nVISION\nNormal\nSIZE\nMedium\nVision and Size are calculated from race and aren't editable — a race this build has no profile for reads \"Unknown\" rather than a guessed value. The other fields save automatically when you l",
     "reason": null,
-    "app_data_root": "/tmp/codex-ui-smoke-stc45-e8mc-OOv3VP/data/io.electricm0nk.codex",
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e8mc-hNhHGX/data/io.electricm0nk.codex",
     "cleanup": {
       "created": [],
       "deleted": [],
@@ -126,16 +126,16 @@
   {
     "id": "sheet-spells-psion-powers-and-power-level-heading",
     "status": "green",
-    "screenshot": "/home/ubuntu/workspace/repos/codex/.worktrees/stc45-spells/apps/desktop/scripts/ui-smoke/.out/stc45-e8mc/sheet-spells-psion-powers-and-power-level-heading.png",
+    "screenshot": "/home/ubuntu/cargo-target/stc45-spells-logs/smoke/sheet-spells-psion-powers-and-power-level-heading.png",
     "rendered_excerpt": "☰ Menu\n✕\nPsion Smoke Kilo — Psion 1\nCHARACTER DETAILS\n«\n\nLevel\n1\n+\nCaster Level\n1\nRACE\nHuman\nCLASS\nPsion 1\nCHARACTER DETAILS\n\nALIGNMENT\n\nDEITY\n\nSEX\n\nAGE\n\nHEIGHT\n\nWEIGHT\n\nHAIR\n\nEYES\n\nVISION\nNormal\nSIZE\nMedium\nVision and Size are calculated from race and aren't editable — a race this build has no profile for reads \"Unknown\" rather than a guessed value. The other fields save automatically when you le",
     "reason": null,
-    "app_data_root": "/tmp/codex-ui-smoke-stc45-e8mc-OOv3VP/data/io.electricm0nk.codex",
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e8mc-hNhHGX/data/io.electricm0nk.codex",
     "cleanup": {
       "created": [
-        "68fd3e99-6d8b-47a4-a72b-ddf378cb8ce3"
+        "820494b5-a802-45d7-b9c1-cbae727dacc5"
       ],
       "deleted": [
-        "68fd3e99-6d8b-47a4-a72b-ddf378cb8ce3"
+        "820494b5-a802-45d7-b9c1-cbae727dacc5"
       ],
       "leftover": [],
       "errors": {}
@@ -144,10 +144,10 @@
   {
     "id": "sheet-override-tag-spell",
     "status": "green",
-    "screenshot": "/home/ubuntu/workspace/repos/codex/.worktrees/stc45-spells/apps/desktop/scripts/ui-smoke/.out/stc45-e8mc/sheet-override-tag-spell.png",
+    "screenshot": "/home/ubuntu/cargo-target/stc45-spells-logs/smoke/sheet-override-tag-spell.png",
     "rendered_excerpt": "☰ Menu\n✕\nElowen Ashgrave — Wizard 5\nCHARACTER DETAILS\n«\n\nLevel\n5\n+\nCaster Level\n5\nRACE\nHuman\nCLASS\nWizard 5\nCHARACTER DETAILS\n\nALIGNMENT\n\nDEITY\n\nSEX\n\nAGE\n\nHEIGHT\n\nWEIGHT\n\nHAIR\n\nEYES\n\nVISION\nNormal\nSIZE\nMedium\nVision and Size are calculated from race and aren't editable — a race this build has no profile for reads \"Unknown\" rather than a guessed value. The other fields save automatically when you l",
     "reason": null,
-    "app_data_root": "/tmp/codex-ui-smoke-stc45-e8mc-OOv3VP/data/io.electricm0nk.codex",
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e8mc-hNhHGX/data/io.electricm0nk.codex",
     "cleanup": {
       "created": [],
       "deleted": [],
@@ -158,10 +158,10 @@
   {
     "id": "sheet-override-tag-spell-non-caster",
     "status": "green",
-    "screenshot": "/home/ubuntu/workspace/repos/codex/.worktrees/stc45-spells/apps/desktop/scripts/ui-smoke/.out/stc45-e8mc/sheet-override-tag-spell-non-caster.png",
+    "screenshot": "/home/ubuntu/cargo-target/stc45-spells-logs/smoke/sheet-override-tag-spell-non-caster.png",
     "rendered_excerpt": "☰ Menu\n✕\nAldric Ironhand — Fighter 3\nCHARACTER DETAILS\n«\n\nLevel\n3\n+\nCaster Level\n—\nRACE\nHuman\nCLASS\nFighter 3\nCHARACTER DETAILS\n\nALIGNMENT\n\nDEITY\n\nSEX\n\nAGE\n\nHEIGHT\n\nWEIGHT\n\nHAIR\n\nEYES\n\nVISION\nNormal\nSIZE\nMedium\nVision and Size are calculated from race and aren't editable — a race this build has no profile for reads \"Unknown\" rather than a guessed value. The other fields save automatically when you",
     "reason": null,
-    "app_data_root": "/tmp/codex-ui-smoke-stc45-e8mc-OOv3VP/data/io.electricm0nk.codex",
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e8mc-hNhHGX/data/io.electricm0nk.codex",
     "cleanup": {
       "created": [],
       "deleted": [],
@@ -171,11 +171,11 @@
   },
   {
     "id": "sheet-print-sections-spellbook-only",
-    "status": "green",
-    "screenshot": "/home/ubuntu/workspace/repos/codex/.worktrees/stc45-spells/apps/desktop/scripts/ui-smoke/.out/stc45-e8mc/sheet-print-sections-spellbook-only.png",
+    "status": "red",
+    "screenshot": "/home/ubuntu/cargo-target/stc45-spells-logs/smoke/sheet-print-sections-spellbook-only.FAILED.png",
     "rendered_excerpt": "☰ Menu\n✕\nElowen Ashgrave — Wizard 5\nCHARACTER DETAILS\n«\n\nLevel\n5\n+\nCaster Level\n5\nRACE\nHuman\nCLASS\nWizard 5\nCHARACTER DETAILS\n\nALIGNMENT\n\nDEITY\n\nSEX\n\nAGE\n\nHEIGHT\n\nWEIGHT\n\nHAIR\n\nEYES\n\nVISION\nNormal\nSIZE\nMedium\nVision and Size are calculated from race and aren't editable — a race this build has no profile for reads \"Unknown\" rather than a guessed value. The other fields save automatically when you l",
-    "reason": null,
-    "app_data_root": "/tmp/codex-ui-smoke-stc45-e8mc-OOv3VP/data/io.electricm0nk.codex",
+    "reason": "marker not found on screen: 'Saved /tmp/codex-ui-smoke-print-elowen-spellbook.pdf ('",
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e8mc-hNhHGX/data/io.electricm0nk.codex",
     "cleanup": {
       "created": [],
       "deleted": [],

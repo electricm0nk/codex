@@ -1,7 +1,7 @@
-run_tests.sh: running on guest test-01 at 25352ac62a47957a2212bb6258fa1a8151f6af5d plus the uncommitted tree
+run_tests.sh: running here (test-01 held, test-02 held) at 4568fd029b; door result 20261206T063926Z-1598600, exit 0
 psion power line: Power points per day 3 · Powers known 1 of 3 · Highest power level 1 Level DC Per day Known / Prepared Used Level 1 — — 
 spell-page-wizard level-1 line: Level 1 15 5 0 / 0 Level 2 16 4 0 / 0 Level 3 17 3 1 / 1 Level 0: Light (V, M/DF) Level 3: Fireball (V, S, M) Custom Conditions Normal Pets No animal companion 
 psychic detective lines: Psychic detective Level DC Per day Known / Prepared Used Level 0 — — 0 of 6 / 0 Level 1 — 4 1 of 4 / 0 Level 2 — 2 0 of 2 / 0 Level 1: Aphasia (V,S) Custom Conditions Normal Pets No animal companion o
 spell-page-sorcerer level-1 line: Level 1 10 3 1 of 2 / 0 Level 1: Magic Missile (V, S) Custom Conditions Normal Pets No animal companion or mount. Aldric Ironhand · page 4 of 5 Inventory Armor 
 spell-page-item level-1 line: Spells from items Helm of Teleportation: Teleport, 3/day, caster level 9 Custom Conditions Normal Pets No animal companion or mount. Aldric Ironhand · page 3 of
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 1559 filtered out; finished in 53.05s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 1559 filtered out; finished in 145.97s

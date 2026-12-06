@@ -34,7 +34,7 @@
       "stc45-e3.4": 4,
       "stc45-e3.5": 1,
       "stc45-e3.6": 1,
-      "stc45-e3.mc": 2,
+      "stc45-e3.mc": 3,
       "stc45-e5.1": 2,
       "stc45-e5.2": 2,
       "stc45-e5.3": 1,
@@ -111,7 +111,7 @@
       "epic-breakdown.md E3.15 card text": 1,
       "epic-breakdown.md E3.2 line refs": 1,
       "epic-breakdown.md E6.2 card text": 1,
-      "epic-breakdown.md \u00a70 and acceptance-and-verification.md G-CL": 1,
+      "epic-breakdown.md \u00a70 and acceptance-and-verification.md G-CL": 2,
       "kanban.md E8.4 Gate column": 1,
       "kanban.md row E5.MC (written by E5.6)": 1,
       "lead": 3,
@@ -162,6 +162,7 @@
       "awk -F'\\t' '$1==\"class\"{c[$4]++} END{for(k in c) print c[k], k}' docs/stc/stc-45-abilities-feedback/artifacts/epic_8/spell-surface-census.tsv": 1,
       "awk -F'\\t' 'NR>1 && $1==\"paizo\" && $4==\"none\"' docs/stc/stc-45-abilities-feedback/artifacts/epic_0/book-census.tsv | awk 'END{print NR}'": 1,
       "awk -F'\\t' 'NR>1{n++} END{print n}' docs/stc/stc-45-abilities-feedback/artifacts/epic_8/item-spells.tsv": 1,
+      "awk -F'|' '$2 ~ /^ (C|E)[0-9]/' docs/stc/stc-45-abilities-feedback/kanban.md | awk 'END{print NR}' at be26d95b63 prints 90; git show 047e2ec8aa --stat: kanban.md 35 lines changed, '29 rows leave the board'": 1,
       "awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}' -> 115 at 9d7d6822a7": 1,
       "awk -F'|' '$2 ~ /^ E5\\.[0-9]+ / && $5 !~ /complete/' docs/stc/stc-45-abilities-feedback/kanban.md prints the E5.7 row": 1,
       "awk -F'|' '$2 ~ /^ E8\\./{n++; if ($5 ~ /^ complete *$/) c++} END{print n, c}' docs/stc/stc-45-abilities-feedback/kanban.md": 1,
@@ -240,12 +241,6 @@
     },
     "recent": [
       {
-        "actor": "stc45-e3.16",
-        "id": "1796488254475-stc45-e3.16-e20895",
-        "summary": "E3.16 receipt draft claimed rebase-overlap grep -> 0; actual 2 (E6.4's own artifacts/epic_6 census files); 0 with a path anchor on code dirs",
-        "ts": "2026-12-05T16:30:54Z"
-      },
-      {
         "actor": "stc45-e8.10",
         "id": "1796489128392-stc45-e8.10-43083b",
         "summary": "rules_catalog ultimate_psionics *_power_points_total (8 classes) claimed base power points at a level = the ladder row at that level (psion 20th: 32); actual base = the ladder rows summed to the level, PCGen sums every passing BONUS:VAR|BasePowerPoints row (psion 20th: 343)",
@@ -298,19 +293,29 @@
         "id": "1796516679901-stc45-e8.12-d84d2b",
         "summary": "E8.12 card brief and E3.MC/E8.MC receipts claimed 33 sheet-rule files stale: bring data/sheet_rules in step with the converter; actual a fresh conversion lost 12 rules (75540 -> 75528) and prose in those 33 files: E8.5 gave 20 thin records a SPELLS-only raw_tokens list that replaced their base row in the converter; fixed in closure(), package already equal, 0 files written",
         "ts": "2026-12-06T00:24:39Z"
+      },
+      {
+        "actor": "stc45-e3.mc",
+        "id": "1796524842253-stc45-e3.mc-883069",
+        "summary": "epic-breakdown.md \u00a70 and acceptance-and-verification.md G-CL claimed 119 cards on the board; actual 90 before this commit: the operator's move of 2026-12-05 (047e2ec8aa, decisions.md \u00a715) took 29 rows off kanban.md and left both counts at 119",
+        "ts": "2026-12-06T02:40:42Z"
       }
     ],
     "repeat_subjects": [
       {
         "count": 3,
         "subject": "lead"
+      },
+      {
+        "count": 2,
+        "subject": "epic-breakdown.md \u00a70 and acceptance-and-verification.md G-CL"
       }
     ],
-    "total": 89,
+    "total": 90,
     "with_blast_radius": 7
   },
   "deferrals": {
-    "open": 2,
+    "open": 4,
     "open_items": [
       {
         "actor": "stc45-lead",
@@ -327,6 +332,22 @@
         "revisit": "STC-47 scoping session",
         "ts": "2026-12-05T13:39:05Z",
         "what": "monster classes for player characters (Guardian Naga, Spirit Naga, Sorcerer/Cleric (Arcane))"
+      },
+      {
+        "actor": "stc45-lead",
+        "id": "1796524666222-stc45-lead-b278de",
+        "reason": "operator ruling 2026-12-05: move all of E4; wrap 45, start 46 and 47 in parallel",
+        "revisit": "STC-47 scoping session",
+        "ts": "2026-12-06T02:37:46Z",
+        "what": "Epic 4 (the PCGen import, 28 cards, none started) moved to STC-47"
+      },
+      {
+        "actor": "stc45-lead",
+        "id": "1796524666510-stc45-lead-893e5e",
+        "reason": "operator ruling 2026-12-05: find a good place to stop starfinder, move the rest to stc-47",
+        "revisit": "STC-47 scoping session",
+        "ts": "2026-12-06T02:37:46Z",
+        "what": "Starfinder stopped at 6896a61271: 17 open census rows of E6.4 and card E6.5 moved to STC-47"
       }
     ],
     "recent": [
@@ -347,10 +368,22 @@
         "id": "1796477945672-stc45-lead-a47736",
         "summary": "deferred monster classes for player characters (Guardian Naga, Spirit Naga, Sorcerer/Cleric (Arcane)): operator ruling 2026-12-05: move to stc-47, wanted but not a priority",
         "ts": "2026-12-05T13:39:05Z"
+      },
+      {
+        "actor": "stc45-lead",
+        "id": "1796524666222-stc45-lead-b278de",
+        "summary": "deferred Epic 4 (the PCGen import, 28 cards, none started) moved to STC-47: operator ruling 2026-12-05: move all of E4; wrap 45, start 46 and 47 in parallel",
+        "ts": "2026-12-06T02:37:46Z"
+      },
+      {
+        "actor": "stc45-lead",
+        "id": "1796524666510-stc45-lead-893e5e",
+        "summary": "deferred Starfinder stopped at 6896a61271: 17 open census rows of E6.4 and card E6.5 moved to STC-47: operator ruling 2026-12-05: find a good place to stop starfinder, move the rest to stc-47",
+        "ts": "2026-12-06T02:37:46Z"
       }
     ],
     "resolved": 1,
-    "total": 3
+    "total": 5
   },
   "events": {
     "by_actor": {
@@ -411,7 +444,7 @@
       "stc45-e3.5": 3,
       "stc45-e3.6": 3,
       "stc45-e3.7": 1,
-      "stc45-e3.mc": 6,
+      "stc45-e3.mc": 9,
       "stc45-e5.1": 4,
       "stc45-e5.2": 3,
       "stc45-e5.3": 6,
@@ -421,6 +454,7 @@
       "stc45-e5.7": 2,
       "stc45-e5.mc": 5,
       "stc45-e6.1": 1,
+      "stc45-e6.10": 5,
       "stc45-e6.2": 2,
       "stc45-e6.3": 1,
       "stc45-e6.4": 10,
@@ -436,42 +470,43 @@
       "stc45-e8.6": 1,
       "stc45-e8.7": 2,
       "stc45-e8.8": 3,
-      "stc45-e8.mc": 7,
+      "stc45-e8.mc": 9,
       "stc45-editor": 1,
       "stc45-engine": 7,
-      "stc45-gear": 3,
+      "stc45-gear": 4,
       "stc45-import": 2,
-      "stc45-lead": 11,
+      "stc45-lead": 13,
       "stc45-main": 1,
-      "stc45-spells": 3,
+      "stc45-spells": 4,
+      "stc45-systems": 1,
       "stc45-tests": 6
     },
     "by_origin": {
-      "agent": 255,
-      "derived": 59
+      "agent": 267,
+      "derived": 62
     },
     "by_type": {
-      "correction": 89,
-      "deferral": 3,
-      "incident": 129,
+      "correction": 90,
+      "deferral": 5,
+      "incident": 135,
       "note": 3,
-      "resolution": 7,
+      "resolution": 10,
       "rework": 27,
-      "verification": 56
+      "verification": 59
     },
-    "total": 314
+    "total": 329
   },
-  "generated_at": "2026-12-06T02:58:02Z",
+  "generated_at": "2026-12-06T06:46:40Z",
   "generated_by": "scripts/retro.py summary",
   "git_join": {
     "authors": 1,
     "available": true,
-    "commits": 334,
-    "events_per_commit": 0.9401,
+    "commits": 396,
+    "events_per_commit": 0.8308,
     "top_authors": [
       [
         "Todd Hintzmann",
-        334
+        396
       ]
     ]
   },
@@ -491,12 +526,13 @@
       "census-check-writes-its-output": 1,
       "census-probe-not-moved-by-closing-card": 1,
       "check-command-writes-a-tracked-file": 1,
-      "data-card-skips-corpus-sweep-and-rule-package-check": 1,
+      "data-card-skips-corpus-sweep-and-rule-package-check": 3,
       "dependency-added-to-a-dispatched-card": 1,
       "dispatch-missing-cargo-slot": 1,
       "door-local-fallback-without-target-dir": 1,
       "duplicate-background-test-run": 2,
       "fence-exit": 9,
+      "fence-exit-named-by-the-card": 1,
       "fence-exit-new-file": 8,
       "fence-exit-new-function": 1,
       "fence-exit-new-test-file": 3,
@@ -522,6 +558,7 @@
       "git-work-tree-checkout-writes-index": 1,
       "guest-without-xvfb": 1,
       "lead-script-truncated-file-before-read": 1,
+      "native-dialog-dropped-keys": 1,
       "operator-sample-file-test-red-on-tranche": 1,
       "package-name-guard-false-positive": 1,
       "parity-list-regeneration-stops-at-first-build": 1,
@@ -546,50 +583,15 @@
       "stale-node-modules-after-dependency-change": 1,
       "tabled-caster-host-only-class": 1,
       "tabled-caster-without-chassis": 1,
-      "test-guest-cannot-run-ui-smoke": 3,
+      "test-guest-cannot-run-ui-smoke": 4,
       "token-wait": 1,
       "ui-smoke-first-launch-window-title": 1,
       "ui-smoke-nativefile-typed-into-app": 3,
       "verify-stage-red-on-base": 1,
+      "verify-test-fails-on-a-test-guest": 1,
       "version-bump-leaves-version-tests-red": 1
     },
     "recent": [
-      {
-        "actor": "stc45-e8.mc",
-        "id": "1796494385836-stc45-e8.mc-cf9015",
-        "summary": "G-E8 row 1 read 2 surface gap rows naming E2.6 although E2.6 is complete: its card built the cap in the engine and the add on the Custom tab and did not move the census's two probes (the census is the spells lane's, E2.6 the engine lane's) (detected by python3 scripts/spell_surface_census.py --engine-rows <E8.1/engine-rows.tsv> --out-dir <epic_8> --check (gap rows 2; by card E2.6 2))",
-        "ts": "2026-12-05T18:13:05Z"
-      },
-      {
-        "actor": "stc45-e3.mc",
-        "id": "1796494945027-stc45-e3.mc-ecc81e",
-        "summary": "a slow desktop test went red at E3.14 (worn_vs_carried_a_carried_item_moves_no_number_on_the_sheet: a carried dagger's thrown damage total is a new row the test does not set aside) and stayed red through E3.15 and E3.16; no card ran the whole slow tier; found by the merge check (detected by scripts/run_tests.sh -- bash scripts/verify.sh --local --only slow at 370bfc2e31: 'slow tier desktop: 275 of 276 listed tests passed')",
-        "ts": "2026-12-05T18:22:25Z"
-      },
-      {
-        "actor": "stc45-e3.mc",
-        "id": "1796494945168-stc45-e3.mc-25d701",
-        "summary": "the full gate at 14a8a7f16f is red in 4 stages; 3 follow E8.5's f265c60e74 (corpus-sweep 17 findings; sheet-rules-check 33 problems; the slow list missed a test, so stage slow ran nothing); neither corpus-sweep nor sheet-rules-check is in the quick set a data card runs (detected by scripts/run_tests.sh --clean -- bash scripts/verify.sh --local -j 6 --show-actuals: 'FAILED:  4  slow-list-check slow corpus-sweep sheet-rules-check')",
-        "ts": "2026-12-05T18:22:25Z"
-      },
-      {
-        "actor": "stc45-e8.mc",
-        "id": "1796495218336-stc45-e8.mc-f3731b",
-        "summary": "the door sent a one-row smoke run to guest test-01: Xvfb did not come up, exit 1 in 21 s; the run was repeated on this box outside the door (detected by door result 20261205T182626Z-2638204 (exit 1, 21 s))",
-        "ts": "2026-12-05T18:26:58Z"
-      },
-      {
-        "actor": "stc45-e8.mc",
-        "id": "1796496798593-stc45-e8.mc-cad81b",
-        "summary": "the full gate at 9d7d6822a7 is red in slow-list-check and the slow tier did not run (no tally): E8.11's print_pf_blocks_spell_page_prints_an_archetypes_granted_casting_class is marked slow and not in scripts/slow-tier.tsv; third event of this key (E0.MC, E5.MC) (detected by scripts/run_tests.sh --clean -- bash scripts/verify.sh --local -j 6 --show-actuals (guest test-02); python3 scripts/slow_tier.py check)",
-        "ts": "2026-12-05T18:53:18Z"
-      },
-      {
-        "actor": "stc45-e8.mc",
-        "id": "1796500725993-stc45-e8.mc-bfe3f3",
-        "summary": "E3.MC's commit 606e9fb39d added E8.12 (todo) to E8.MC's Depends on while E8.MC's turn was running; the dependency check at the start of the turn read 5 of 5 complete (detected by git fetch + re-read of kanban.md before the board edit)",
-        "ts": "2026-12-05T19:58:45Z"
-      },
       {
         "actor": "stc45-e3.17",
         "id": "1796508943086-stc45-e3.17-698e5d",
@@ -613,6 +615,42 @@
         "id": "1796518079530-stc45-e8.13-740cf3",
         "summary": "files_you_own.py ran after the first write (the test edit) instead of before it; its list holds every code file the card wrote (spec.json under ui-smoke; CharacterSheet.tsx and spellsTabModel.ts/.test.ts were its inputs), so no fence exit resulted (detected by receipt closure-check field; artifacts/epic_8/e8.13/files_you_own.txt)",
         "ts": "2026-12-06T00:47:59Z"
+      },
+      {
+        "actor": "stc45-e3.mc",
+        "id": "1796524841782-stc45-e3.mc-b7fa44",
+        "summary": "the full gate at 7eed21f1a8 is red in 1 of 51 stages: sf-sheet-rules-check reads 2 Starfinder package files stale; E6.4 attempt 6 (6896a61271) wrote them from a map file and the converter does not write the same bytes",
+        "ts": "2026-12-06T02:40:41Z"
+      },
+      {
+        "actor": "stc45-e3.mc",
+        "id": "1796524842075-stc45-e3.mc-84851b",
+        "summary": "guest test-01 cannot start the app for a UI smoke row: Xvfb did not come up; the five rows ran on this box outside the door",
+        "ts": "2026-12-06T02:40:42Z"
+      },
+      {
+        "actor": "stc45-e8.mc",
+        "id": "1796525903371-stc45-e8.mc-625b1c",
+        "summary": "E8.MC attempt 2 cannot close on a green gate: 1 of 51 stages red at 25352ac62a (7324 s of guest time); second merge check to meet it after E3.MC attempt 2 (detected by scripts/run_tests.sh --clean -- bash scripts/verify.sh --local -j 6 --show-actuals on guest test-01: 'FAILED:  1  sf-sheet-rules-check', 'verdict=FAIL problems=2'; a --write on the guest's checkout gives the exact inverse of 6896a61271's two data files)",
+        "ts": "2026-12-06T02:58:23Z"
+      },
+      {
+        "actor": "stc45-e6.10",
+        "id": "1796531901044-stc45-e6.10-e144c9",
+        "summary": "scripts/tests/test_release_check_build_folder.py BuildFolderGuard.test_folder_last_used_by_another_tree_is_refused fails on guest test-02 at aa66d211a4 (pre-change) and at 0ff7a8b3d8: the test calls verify.sh without --local, the door on a guest runs here and stderr holds only 'run_tests.sh: running here (no guest configured)' (detected by scripts/run_tests.sh --tree <scratch worktree at aa66d211a4> -- python3 -m unittest scripts/tests/test_release_check_build_folder.py: FAILED (failures=1))",
+        "ts": "2026-12-06T04:38:21Z"
+      },
+      {
+        "actor": "stc45-e6.10",
+        "id": "1796531969155-stc45-e6.10-2ca8db",
+        "summary": "E6.10 wrote 6 files outside its files_you_own.txt list: scripts/verify.sh, scripts/tests/test_verify_quick_set_runs_package_checks_on_data_change.py, docs/testing/test-inventory.tsv, docs/testing/test-inventory.md, data/starfinder-1e/sheet_rules/_report.json, data/starfinder-1e/sheet_rules/_tokens.json; the card names the quick set (second half), the inventory rule names the two docs, and the converter rewrites its report and token census when a degradation goes (detected by comparison of git show --name-only 0ff7a8b3d8 against artifacts/epic_6/e6.10/files_you_own.txt)",
+        "ts": "2026-12-06T04:39:29Z"
+      },
+      {
+        "actor": "stc45-e8.mc",
+        "id": "1796533659848-stc45-e8.mc-3a3668",
+        "summary": "E8.MC r14: 1 of 12 spell smoke rows red on the first run (sheet-print-sections-spellbook-only): the native save dialog was still open with the path typed and no PDF written; about 6 minutes for a one-row rerun (detected by node scripts/ui-smoke/run.mjs --only <12 rows>: 'FAIL  sheet-print-sections-spellbook-only  -- marker not found on screen'; the FAILED screenshot shows the save dialog open; ls of the PDF: No such file)",
+        "ts": "2026-12-06T05:07:39Z"
       }
     ],
     "recurring": [
@@ -633,6 +671,10 @@
         "recurrence_key": "files-you-own-not-closed"
       },
       {
+        "count": 4,
+        "recurrence_key": "test-guest-cannot-run-ui-smoke"
+      },
+      {
         "count": 3,
         "recurrence_key": "ui-smoke-nativefile-typed-into-app"
       },
@@ -650,11 +692,11 @@
       },
       {
         "count": 3,
-        "recurrence_key": "test-guest-cannot-run-ui-smoke"
+        "recurrence_key": "board-gate-column-missing-sheet"
       },
       {
         "count": 3,
-        "recurrence_key": "board-gate-column-missing-sheet"
+        "recurrence_key": "data-card-skips-corpus-sweep-and-rule-package-check"
       },
       {
         "count": 2,
@@ -678,14 +720,14 @@
       }
     ],
     "silent": 2,
-    "time_lost_minutes": 270,
-    "total": 129
+    "time_lost_minutes": 403,
+    "total": 135
   },
   "log": {
     "invalid_lines": 0,
     "path": "/home/ubuntu/workspace/repos/codex/.worktrees/stc45-spells/docs/retro/events",
     "problems": [],
-    "shards": 91
+    "shards": 93
   },
   "near_misses": {
     "by_caught_by": {},
@@ -805,9 +847,9 @@
       "test-inventory": 1,
       "token-coverage": 1
     },
-    "fail_rate": 0.2857,
+    "fail_rate": 0.2712,
     "failed_runs": 16,
-    "runs": 56
+    "runs": 59
   },
   "window": {
     "since": "2026-12-03T00:00:00+00:00",
