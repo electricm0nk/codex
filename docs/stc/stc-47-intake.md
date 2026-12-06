@@ -7,7 +7,9 @@ session codex-a5: *"I want to bump all pathfinder related content to STC-47. STC
 Arcanum."* (`stc-45-abilities-feedback/decisions.md §11d`). Where a quote below says "stc-46", it is the
 operator's earlier wording; the work is STC-47's.
 
-1. **Every Paizo Pathfinder 1e book the pinned PCGen data holds is in our data.** Operator ruling of 2026-12-03
+1. **Every Paizo Pathfinder 1e book the pinned PCGen data holds is in our data.** **MOVED to `stc-48-intake.md`
+   item 2 on 2026-12-06** (operator chose "Import now, books to 48"). The figures below are the first estimate;
+   STC-48's item carries the census figures. Kept for the record. Operator ruling of 2026-12-03
    (`stc-45-abilities-feedback/intake.md` item 7, Q-7.1: *"We should already have all of them in, anything missing
    is a huge bug"*; Q-7.3: the split). STC-45 brings in the books its test characters need and runs the equipment
    census; this package brings in the rest. First measures, by folder name only (the commands and the cautions are
@@ -16,7 +18,10 @@ operator's earlier wording; the work is STC-47's.
    STC-45's census, not from these estimates. Pathfinder 1e only: no Starfinder, no D&D 3.0 or 3.5. The other
    publishers in PCGen's Pathfinder data are a separate question (`stc-45` Q-7.2).
 
-2. **The other publishers' Pathfinder 1e books.** Operator ruling of 2026-12-03 (`stc-45-abilities-feedback/intake.md`
+2. **The other publishers' Pathfinder 1e books.** **MOVED OUT of STC-47 on 2026-12-06** (operator: *"The non paizo
+   books need their own repo and will use the packaging system."*). They become add-on packs in their own private
+   repo, built on the STC-46 pack system (`stc-46-rule-packs/intake.md` ruling 8: third-party publishers are chosen
+   through the private repos). Not STC-47 work; the text below is kept for the record. Operator ruling of 2026-12-03 (`stc-45-abilities-feedback/intake.md`
    Q-7.2: *"put the extra publishers in stc-46"*). The pinned PCGen data has 16 folders next to `paizo`
    (`ls "$PCGEN_REPO_DIR/data/pathfinder" | grep -v paizo`): 4 Winds Fantasy Gaming, Alluria Publishing, Ascension
    Games, Dreamscarred Press, Everyman Gaming, homebrew, Kobold Press, Legendary Games, Minotaur Games, pcgen,
@@ -25,17 +30,27 @@ operator's earlier wording; the work is STC-47's.
    `pcgen` are books at all; and each publisher's licence, which is not Paizo's (the Dreamscarred Press licence
    gate and `docs/governance/third-party-tier-licensing-survey.md` apply before any of them ships).
 
-3. **Retire the `release_notes_path` label in the update file.** Operator ruling of 2026-12-02
+3. **Retire the `release_notes_path` label in the update file.** **MOVED to `stc-48-intake.md` item 1 on
+   2026-12-06** (operator: *"Only item 3 to STC-48"*; item 4 followed it the same day). STC-47 keeps one task
+   from items 3 and 4: retarget every "retire in 0.47" string in the code to 0.48 (16 lines in 4 files:
+   `grep -rn -i "retire in 0.47" --include=*.py --include=*.json scripts | awk 'END{print NR}'`). The text below is
+   kept for the record. Operator ruling of 2026-12-02
    (`stc-44-test-and-package-hygiene/decisions.md §20`, `forward-scope-register.md` DEF-5). Since 0.44 the app does
    not need the label. The update files of 0.44 and 0.45 still carry it in the old form
    (`docs/release/<folder>/release-notes.md`) so that installed apps of 0.43 and older accept them. In 0.47 (first ruled as 0.46): the
    release tool stops writing the label, the field leaves the schema, and the legacy string leaves the package-name
    guard's list. Precondition (operator): the test community is on 0.45.
 
-4. **Retire the other legacy wire values kept for installed apps** (lead defaults D-16 and D-20,
+4. **Retire the other legacy wire values kept for installed apps** **MOVED to `stc-48-intake.md` item 3 on
+   2026-12-06** (operator: *"My testers are not upgraded yet. I don't want to break the upgrade thing yet. That is
+   what I wanted to bump"*). The operator's first answer named item 2 and item 3; the intent was the upgrade items, 3
+   and 4. Item 2 stays moved out for its own reason (the non-Paizo books' own repo). Kept for the record: (lead defaults D-16 and D-20,
    `stc-44-test-and-package-hygiene/decisions.md §21`, DEF-5b): the `tranche_id` value `STC-CODEX-SD-16` in the update
    and channel files, the `codex-tranche-2-5` promotion-evidence id, and the GitHub labels `tranche-2.5` and
    `sd-16-e8` (new labels by function; the old ones stay on closed issues). Same precondition as item 3.
+   **Precondition, 2026-12-06: not met.** The operator: *"My testers are not upgraded yet."* (An earlier reading of
+   *"It is supposed to be in stc-45."* as "met" was wrong and is withdrawn.) 0.45 and 0.46 are released
+   (`gh release list -L 5`), but the testers have not installed them.
 
    Items 3 and 4 moved here from `stc-46-intake.md` items 1 and 2 on 2026-12-03: the operator answered "B"
    (move them to 0.47, so 0.46 is Solaris Arcanum only), relayed from session codex-a5
@@ -73,7 +88,10 @@ operator's earlier wording; the work is STC-47's.
    levels from a monster race or a creature kit, the way PCGen does. First three classes, left by STC-45 card E2.13:
    Guardian Naga and Spirit Naga (`TYPE:Monster`, need their naga race) and Sorcerer/Cleric (Arcane) (a hidden class
    that creature kits give). The engine already holds their spells-known rule (STC-45 E2.12, 10 of 10 classes); the
-   hub test names the three as waiting. Not measured: how many monster and kit classes the pinned data holds. Source:
+   hub test names the three as waiting. Not measured: how many monster and kit classes the pinned data holds.
+   **Scope, 2026-12-06:** the operator chose "Keep the first 3 in 47": STC-47 makes the three named classes playable
+   and counts the other monster and kit classes in the pinned data. The classes past the three go to a later package,
+   sized by that count. Source:
    `stc-45-abilities-feedback/artifacts/epic_2/E2.12_cycle_receipt.md` (attempt 3) and `E2.13_cycle_receipt.md`.
 
 9. **The PCGen import.** Operator ruling of 2026-12-05 in STC-45: *"Move all of e4.  And find a good place to stop starfinder,moving the remainding work to stc-47.   I want to wrap 45 and then start 46 and 47 in parallel"* All of STC-45's Epic 4 moved here, 28 cards as written
@@ -86,6 +104,35 @@ operator's earlier wording; the work is STC-47's.
    by a second reader, is in `stc-45-abilities-feedback/artifacts/epic_4/scout/` (leads, not evidence; made at `tranche-45` on
    2026-12-05). Two operator rulings wait inside it: the two files the import refuses (E4.13l) and the 112 rule rows where Codex and
    PCGen disagree (E4.13n, STC-45 default D-5). The instruments exist: the test set and the comparison (STC-45 Epic 1).
+   **Ruling on E4.13l, 2026-12-06:** the operator chose "Make both work". Both files stay in the test set:
+   `pf_goldielocks` closes through item 8 (its class, Sorcerer/Cleric (Arcane), is one of the three) and its race;
+   `sf_mechanic_drone` closes when the import takes drone companion files. No `ruled` row, no file dropped. (The
+   first question put to the operator asked what the import does with a refused file; that is already card E4.4's
+   behaviour, and the question was re-asked as the card states it.)
+   **Rulings on E4.13n, 2026-12-06** (questions in `stc-45-abilities-feedback/progress.md` `## Operator questions`;
+   Q-E1.7-5 was mooted by STC-45 card E3.15):
+   - Q-E1.7-1 (90 rows): **PCGen's way.** The sheet's melee and ranged attack lines are base attack + ability +
+     size, with no weapon, and print every iterative attack (`+15/+10/+5`); each weapon line keeps its own number.
+   - Q-E1.7-3 (4 rows): **one skill per specialty.** Craft, Perform and Profession are one skill per specialty
+     (Perform (Dance), Profession (Cook), ...), each with its own ranks; the sheet prints a line for each one taken.
+   - Q-E1.7-8 (3 rows): **Codex's way.** The armour check penalty applies to the skills it hits, per the rules; a
+     `ruled` row (`oracle-departs`) covers the 3 rows.
+   - Q-E1.7-2 (2 rows): **keep it apart.** The Cleric's domain slot stays its own line (it holds only a domain
+     spell); a `ruled` row covers the 2 rows.
+   - Q-E1.7-7 (2 rows): **keep the whole name.** A player-made item's name is not cut at 120 characters; the sheet
+     wraps a long name.
+   - Q-E1.7-9 (2 rows): **Codex's way.** The worn aeon stone's +2 insight applies; a `ruled` row (`oracle-departs`)
+     covers the 2 rows.
+   - Q-E1.7-4 (1 row): **Codex's way.** A carried crossbow prints its normal two-handed attack; one-handed firing
+     is a table choice. A `ruled` row covers the row.
+   - Q-E1.7-6 (1 row): **Codex's way.** Items in no equipment set are kept as Not Carried; a `ruled` row covers
+     the row.
+   - Q-E1.7-10 (1 row): **Codex's way.** An item held in both hands is 1 piece, as the file says; a `ruled` row
+     (`oracle-departs`) covers the row.
+   - Q-E1.7-11 (1 row): **add the trait record.** The campaign trait Chance Savior enters our own data with its +2
+     initiative. STC-47 also counts the traits the test set names that our data lacks.
+   Of the 10 rulings, 3 are fixes (Q-1, Q-3, Q-7), 1 adds data (Q-11) and 6 are `ruled` rows (Q-2, Q-4, Q-6, Q-8,
+   Q-9, Q-10). Row counts are E1.7's (`progress.md` lines 182-192); E3.15 moved the card's total from 112 to 107.
 
 10. **The rest of the Starfinder picks.** The same ruling. STC-45 stopped Starfinder at `6896a61271`: the choice census
    (`stc-45-abilities-feedback/artifacts/epic_6/sf-choice-census.tsv`) holds 192 `ok` rows and 27 open: 15 `cannot pick / never offered`,
@@ -93,3 +140,16 @@ operator's earlier wording; the work is STC-47's.
    started: ranks policed at the level's maximum in the backend and editable on the sheet). Command:
    `awk -F'\t' 'NR>1 && ($9=="cannot pick"||$9=="cannot change"){n[$9" / "$2" / "$10]++} END{for(k in n) print n[k], k}'` on that file.
    Source: `stc-45-abilities-feedback/artifacts/epic_6/E6.4_cycle_receipt.md` (six attempts; its remainder and next-cycle plan).
+   **Ruling on skill ranks (E6.5), 2026-12-06:** the operator chose "Creation + sheet". Creation asks for the level-1
+   ranks, the sheet lets the player change ranks at any time, and the backend refuses more than the level's maximum.
+   The Pathfinder side already has this: `SkillAllocationDialog.tsx` is used by `CreateCharacterForm.tsx` and
+   `CharacterSheet.tsx` (`grep -rln SkillAllocationDialog apps/desktop/src`). The other 17 rows (the drone 16, the
+   ability increase 1) follow E6.4's attempt-6 plan; the drone ties to the E4.13l ruling on `sf_mechanic_drone`.
+
+**Order against STC-46, verified 2026-12-06.** STC-46's Run 0 (every STC-46 edit to a file STC-47 also edits) is
+complete and in `develop`: `git merge-base --is-ancestor 1d418a5b46 origin/develop` exits 0, and this tree holds all
+of `origin/develop` at `354fa5e310`. STC-46 writes no file under `data/` and no Pathfinder module
+(`stc-46-rule-packs/epic-breakdown.md`, "Cross-bundle"). The Pathfinder folder move is not in STC-46: it is planned
+deferral L-2, revisited after STC-47 closes (`stc-46-rule-packs/forward-scope-register.md §3`). Still shared: the
+`generate_handler!` list in `main.rs` and rows of `docs/testing/test-inventory.tsv`; the second package to merge
+rebases them.
