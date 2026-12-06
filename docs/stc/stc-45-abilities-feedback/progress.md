@@ -18,7 +18,7 @@ status: running — run 1 (r1) started 2026-12-03
 | E0 instruments and censuses | 12 | 12 | all complete; E0.MC closed on attempt 2 (every stage but `slow` green at `09a51b70b5`; the slow tier's one red desktop test is E3.10's) |
 | E1 test set and comparison | 8 | 8 | all complete; E1.MC closed (the full gate with `slow`, 51 of 51 stages at `0b57427b47`; G-E1 8 of 8 rows) |
 | E2 counts, adds and picks | 14 | 14 | all complete; E2.MC closed (the full gate, 51 of 51 stages at `61b2d70b4a` on a fresh guest; G-E2 7 of 7 rows; DoD rows 1 to 4) |
-| E3 gear and weapons | 19 | 18 | E3.1 – E3.18 complete; E3.MC partial (attempt 2: the full gate with the slow tier, 50 of 51 stages at `7eed21f1a8`; G-E3 and DoD rows 5 and 6 hold; the one red stage, `sf-sheet-rules-check`, is Epic 6's, card E6.10. Attempt 1: 4 of 51 red at `14a8a7f16f`; found E3.17, E3.18, E8.12) |
+| E3 gear and weapons | 19 | 19 | all complete; E3.MC closed on attempt 3 (G-E3 and DoD rows 5 and 6 hold at `4568fd029b`; the full gate with the slow tier, 51 of 51 stages at `4568fd029b` on a fresh guest, run by E8.MC and cited). Attempt 2: 50 of 51 at `7eed21f1a8`, found E6.10. Attempt 1: 4 of 51 red at `14a8a7f16f`; found E3.17, E3.18, E8.12 |
 | E4 the import | 14 | 0 | not started |
 | E5 one editor | 8 | 8 | E5.1 – E5.7 and E5.MC complete (G-E5 5 of 5 rows; DoD row 13) |
 | E6 Starfinder and Cyberpunk RED | 6 | 4 | E6.1 – E6.4 complete (E6.4 closed by the operator at `6896a61271`, `decisions.md §15`); E6.10 (found by E3.MC attempt 2: the Starfinder rule package check is red) and E6.MC `todo` |
@@ -251,6 +251,7 @@ changes Codex).
 | E3.MC | 2026-12-05 | partial (r13 attempt 2: the full gate with the slow tier on a fresh guest at `7eed21f1a8`: 50 of 51 stages pass, 0 `test result: FAILED` lines, slow tier root 99 of 99 and desktop 277 of 277; attempt 1's four red stages green; the one red is `sf-sheet-rules-check`, 2 Starfinder package files `stale on disk` since E6.4's `6896a61271`, not this epic's; G-E3 holds: the named tests, 5 of 5 smoke rows, the printed Pistol reads `Misfire 1 · Capacity 1`; DoD rows 5 and 6 hold; discovered E6.10; retro incident 2, correction 1) | (this commit) | `artifacts/epic_3/E3.MC_cycle_receipt.md` |
 | E8.MC | 2026-12-05 | partial (r13 attempt 2: the full gate with the slow tier on a fresh guest at `25352ac62a`: 50 of 51 stages pass, 0 `test result: FAILED` lines, slow tier root 99 of 99 and desktop 277 of 277; attempt 1's four red stages green (E8.12, E3.18); the one red is `sf-sheet-rules-check`, 2 Starfinder package files E6.4 wrote from a map file (`6896a61271`), confirmed by a fresh conversion on the guest that gives the exact inverse of that commit: card E6.10, lane systems; G-E8 6 of 6 rows, census 0 gap rows of 107, 12 of 12 smoke rows, the first sentence of the Spells tab read after E8.13, three printed pages read; the row now waits on E6.10; `artifacts/epic_8/E8.MC_cycle_receipt.md`) |
 | E6.10 | 2026-12-05 | complete (r14, `0ff7a8b3d8`: the converter writes E6.4's two facts: a misspelt class-level variable table (`TechnomacerLVL` -> `TechnomancerLVL`, plus the oracle's archetype-gated second contribution) and a category filled only by Internal choosers offers the records they list (Bellflower Training Feat, 7 feats; Close Combat resolves to the COM support copy); 4 package files by map (`_pool_members`, `_report`, `_tokens`, one `_vars`); `sf-sheet-rules-check` PASS, `sheet-rules-check` PASS, corpus-sweep 0 findings; census 285 rows identical; `verify.sh --quick` now runs the three package checks when `data/` differs from develop's fork point (retro key closed); root-full 6969, ingest-full 1856, desktop 1578 passed, 0 FAILED; retro: resolution 3, incident 2) | `artifacts/epic_6/E6.10_cycle_receipt.md` |
+| E3.MC | 2026-12-06 | complete (r14 attempt 3 at `4568fd029b`: the full gate with the slow tier 51 of 51 stages on a fresh guest test-01, run by E8.MC of this run and cited (result `20261206T044250Z-1412709`, 6962 s, 0 `test result: FAILED` lines, slow tier root 99 of 99 and desktop 277 of 277, `sf-sheet-rules-check` `verdict=PASS`); this card ran the Epic 3 rows of G-E3: 41 of 41 named tests ok (root lib 28, ingest 3, desktop 5, desktop slow 5; local, both guests held), frontend 231/231 files, 5 of 5 smoke rows green, the printed weapon block read and equal to attempt 2's; DoD rows 5 and 6 hold; audits OK; retro: incident 1; lane gear swept, 20 of 20 entries removed) | the receipt commit | `artifacts/epic_3/E3.MC_cycle_receipt.md` |
 
 ## Epic reports
 
@@ -480,7 +481,7 @@ actors: `artifacts/epic_2/e2.mc/retro_summary.json` (`python3 scripts/retro.py s
 - Fired once, named because every screen card will meet it: `test-guest-cannot-run-ui-smoke`. The door sends a
   smoke run to a guest, and the guest has no working Xvfb. The fix is in the guest image, outside this repo.
 
-### Epic 3 — gear and weapons (written by E3.MC, 2026-12-05; attempt 1 and attempt 2, not closed)
+### Epic 3 — gear and weapons (written by E3.MC, 2026-12-05; attempts 1 and 2; closed by attempt 3, 2026-12-06)
 
 **What landed (16 of 19 cards; `awk -F'|' '$2 ~ /^ E3\./ && $5 ~ /^ complete *$/' kanban.md | awk 'END{print NR}'` → 16).**
 Drop keeps a container's contents and Discard of a filled one asks "Empty first?" (E3.1); an emptied container joins
@@ -569,6 +570,24 @@ files): 47 events; incident 28, correction 16, rework 3. Two more keys have now 
   the corpus sweep run for every card that changes a file under `data/`, by the quick set or by the `DATA_CARDS`
   verify step.
 - `test-guest-cannot-run-ui-smoke` 2 here (3 with Epic 2's): the guest image, outside this repo.
+
+**Attempt 3 (run r14, 2026-12-06): Epic 3 is closed.** 19 of 19 cards are complete
+(`awk -F'|' '$2 ~ /^ E3\./ && $5 ~ /^ complete *$/' kanban.md | awk 'END{print NR}'` → 19). E6.10 made the Starfinder
+rule package what the converter writes (`0ff7a8b3d8`). The full gate with the slow tier passes 51 of 51 stages at
+`4568fd029b` on a fresh guest test-01; E8.MC of this run ran it and E3.MC cites it (the door's result file
+`20261206T044250Z-1412709`; the log is copied to `e3.mc/r14/verify_full_cited.log`). E3.MC ran the Epic 3 rows of
+G-E3 at the same commit: 41 of 41 named tests, 5 of 5 smoke rows, and the printed weapon block, which reads as in
+attempt 2. One retro event: this card started a door run without `CARGO_TARGET_DIR` while both guests were held, so
+cargo began to build into the lane tree (killed, removed, nothing used). Lane gear is swept: 20 of 20 entries under
+`/home/ubuntu/cargo-target/` removed.
+
+**Attempt 3's timing rows** (one sample each, no JSON `busy` field):
+
+| What | Seconds | Where it comes from | Box |
+|---|---|---|---|
+| Full gate, 51 stages, the slow tier in it, after a guest reset | 6962 | E8.MC's run, cited by E3.MC attempt 3: the door's result file `20261206T044250Z-1412709`, `seconds` | guest test-01, nothing else on it |
+| Slow tier, the root program (49 tests run) | 1056.03 | the `finished in` line, `e3.mc/r14/gate_cited_detail.log` | guest test-01, inside the run above |
+| Slow tier, the desktop program (228 tests run) | 1557.93 | the `finished in` line, same file | guest test-01, inside the run above |
 
 ### Epic 8 — spells (written by E8.MC, 2026-12-05; attempt 2 added below, not closed)
 

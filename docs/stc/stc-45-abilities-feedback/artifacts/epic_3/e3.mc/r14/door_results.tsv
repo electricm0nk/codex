@@ -1,0 +1,3 @@
+20261206T044250Z-1412709	guest	test-01	4568fd029b	True	0	6962		stc45-spells	bash scripts/verify.sh --local -j 6 --show-actuals
+20261206T044447Z-1418669	local	None	4568fd029b	False	0	769	test-01 held, test-02 held	stc45-gear	bash -c set -u echo "===ROOT_LIB"; cargo test --locked -j 6 --lib -- damage_ability_rule_tests iterative_attack_row_test
+20261206T063915Z-1598167	guest	test-01	4568fd029b	False	0	11		stc45-gear	bash -c L=/tmp/codex-verify-Otdicv; hostname; ls $L | awk "END{print NR\" stage logs\"}"; echo ===FAILED_LINES; awk "/te
