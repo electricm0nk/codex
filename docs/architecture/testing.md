@@ -345,8 +345,8 @@ warm; `verify.sh` refuses a build folder last used by another source tree (`AGEN
 `scripts/run_tests.sh --tree <repo> -- bash scripts/verify.sh --local …`; `--local` runs it on this box directly.
 `scripts/run_tests.sh -- <command>` is the door for any test command: it sends the tree's HEAD (plus any uncommitted
 change, as a snapshot commit) to the first free test guest that answers ssh, runs the command there and streams the
-output back; when every guest is held or does not answer, it runs the command here once the box has fewer than 3
-cargo processes. Either way it returns the command's exit code and writes one result file (host, guest, SHA,
+output back; when every guest is held or does not answer, it runs the command here once the box has fewer than
+`RUN_TESTS_MAX_CARGO` (default 3) cargo processes. Either way it returns the command's exit code and writes one result file (host, guest, SHA,
 command, exit code, seconds, reason) under `$RUN_TESTS_STATE/results`. `--clean` resets the guest first. The guests
 are named in `RUN_TESTS_GUESTS` (or the config file `~/.config/codex/test-guests.env`); nothing about them is in
 the script.
