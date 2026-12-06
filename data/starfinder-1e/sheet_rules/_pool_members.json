@@ -31,9 +31,9 @@
     "member_pool": "feat",
     "any_tags": [],
     "rules": [
+      "character_operations_manual\u003afeat\u003aclose_combat",
       "core\u003afeat\u003aadvanced_melee_weapon_proficiency",
       "core\u003afeat\u003abodyguard",
-      "pact_worlds\u003afeat\u003aclose_combat",
       "core\u003afeat\u003aimproved_combat_maneuver",
       "core\u003afeat\u003aimproved_unarmed_strike",
       "core\u003afeat\u003ajet_dash",

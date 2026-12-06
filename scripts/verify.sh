@@ -40,7 +40,10 @@
 # USAGE
 # -----
 #   scripts/verify.sh                  # full gate (slow: builds ~490 test binaries)
-#   scripts/verify.sh --quick          # fast subset, no full sweep, no clippy
+#   scripts/verify.sh --quick          # fast subset, no full sweep, no clippy; when data/ differs from
+#                                      # the fork point off origin/develop (or it is unknown) it adds
+#                                      # corpus-sweep, sheet-rules-check and sf-sheet-rules-check
+#   scripts/verify.sh --plan ...       # print the stages the run would select, run none
 #   scripts/verify.sh --local ...      # run on this box, not through scripts/run_tests.sh (a free
 #                                      # test guest first): the default goes through that door
 #   scripts/verify.sh --only clippy    # one stage (repeatable)
@@ -90,6 +93,22 @@ REPO_ROOT=$(cd -- "$SCRIPT_DIR/.." && pwd)
 DESKTOP_DIR="$REPO_ROOT/apps/desktop"
 TAURI_DIR="$DESKTOP_DIR/src-tauri"
 
+# A quick run on a tree whose data/ differs from its fork point off origin/develop also runs the package
+# checks (corpus-sweep, sheet-rules-check, sf-sheet-rules-check); an unknown fork point counts as changed.
+# Retro key data-card-skips-corpus-sweep-and-rule-package-check: twice a card that wrote data/ ran only
+# --quick and a red package check reached a merge check. Decided here, where the caller's origin/develop
+# is, and passed through the door as --data-changed / --data-unchanged (a guest holds only the sent commit).
+case " $* " in
+    *" --data-changed "*|*" --data-unchanged "*|*" --only "*) ;;
+    *" --quick "*)
+        fork=$(git -C "$REPO_ROOT" merge-base HEAD origin/develop 2>/dev/null)
+        if [[ -z "$fork" ]] || ! git -C "$REPO_ROOT" diff --quiet "$fork" -- data/ \
+            || [[ -n "$(git -C "$REPO_ROOT" ls-files --others --exclude-standard -- data/)" ]]; then
+            set -- "$@" --data-changed
+        else
+            set -- "$@" --data-unchanged
+        fi ;;
+esac
 # The test door (scripts/run_tests.sh): a run goes to a free test guest first and runs here otherwise.
 # `--local` runs here directly (the door itself passes it); the release check, --list and --help stay here.
 case " $* " in
@@ -124,6 +143,8 @@ MODE=full
 SHOW_ACTUALS=0
 ONLY_STAGES=()
 RELEASE=0
+DATA_CHANGED=0
+PLAN=0
 ARGS=("$@")
 
 # Stage sets. `quick` is everything that does not build the ~490-binary root
@@ -137,13 +158,16 @@ ALL_STAGES=(preflight-disk preflight-oracle oracle-pin-selftest producer-selftes
 QUICK_STAGES=(preflight-disk preflight-oracle oracle-pin-selftest producer-selftest doneness-selftest package-name-guard-selftest package-name-guard slow-list-check doc-links-selftest doc-links test-inventory pi-redaction-selftest provenance-selftest reachability-audit-selftest reachability-audit groundtruth-guard-selftest supersession-gate-selftest shape-coverage-standing-gate-selftest shape-coverage-standing-gate cycle-scope-gate-selftest missing-engine-tables corpus-bundle tauri-resources-tracked pcgen-residue-gate crate-wall token-coverage-selftest token-coverage pi-sweep declared-pi-audit audit-selftest reclaim-selftest driver-selftest corpus-sweep-selftest corpus-trap-audit-selftest root-lib frontend-install frontend-test frontend-typecheck class-dump class-census)
 
 usage() {
-    sed -n '3,48p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+    sed -n '3,51p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
 }
 
 while [[ $# -gt 0 ]]; do
     case "$1" in
         --quick)        MODE=quick ;;
         --local)        ;;  # handled above: run here, not through the test door
+        --data-changed) DATA_CHANGED=1 ;;  # set above, before the door
+        --data-unchanged) DATA_CHANGED=0 ;;
+        --plan)         PLAN=1 ;;
         --full)         MODE=full ;;
         --release)      RELEASE=1 ;;
         --show-actuals) SHOW_ACTUALS=1 ;;
@@ -178,8 +202,13 @@ if [[ ${#ONLY_STAGES[@]} -gt 0 ]]; then
     done
 elif [[ "$MODE" == quick ]]; then
     SELECTED=("${QUICK_STAGES[@]}")
+    (( DATA_CHANGED )) && SELECTED+=(corpus-sweep sheet-rules-check sf-sheet-rules-check)
 else
     SELECTED=("${ALL_STAGES[@]}")
+fi
+if (( PLAN )); then
+    printf '%s\n' "${SELECTED[@]}"
+    exit 0
 fi
 
 # ---------------------------------------------------------------------------

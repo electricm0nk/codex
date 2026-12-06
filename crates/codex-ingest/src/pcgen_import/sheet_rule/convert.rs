@@ -904,6 +904,20 @@ fn repair_ability_pool_defects(classes: &BTreeMap<String, (RuleId, ClassId)>, fi
     }
 }
 
+/// STC-45 E6.10: class-level variable names the pinned oracle misspells in a `BONUS` formula, read as
+/// the name its record states. `TechnomacerLVL` (the Cache Capacitor, `scr_abilities.lst:2042`) is
+/// DEFINEd nowhere, so the oracle reads it as 0 and the capacitor never opens; its record states the
+/// technomancer's 6th, 12th and 18th level (`TechnomancerLVL`, `scr_classes.lst:159`).
+const MISSPELT_VARIABLES: [(&str, &str); 1] = [("TechnomacerLVL", "TechnomancerLVL")];
+
+fn repair_misspelt_variables(fields: &mut [String]) {
+    if let Some(formula) = fields.get_mut(2) {
+        for (wrong, right) in MISSPELT_VARIABLES {
+            *formula = formula.replace(wrong, right);
+        }
+    }
+}
+
 /// The sheet total(s) a `BONUS:<sub>|<target>` feeds, with the label words for the line.
 fn bonus_targets(ctx: &mut RecordCtx, sub: &str, target: &str) -> Result<Vec<(BonusTarget, String)>, String> {
     let t = target.trim();
@@ -2632,6 +2646,7 @@ fn convert_token(ctx: &mut RecordCtx, acc: &mut Acc, out: &mut Converted, key: &
             let (mut fields, mut gates) = split_gates(v);
             if key == "BONUS" {
                 repair_ability_pool_defects(&ctx.index.classes, &mut fields, &mut gates);
+                repair_misspelt_variables(&mut fields);
             }
             let situational = if key == "TEMPBONUS" {
                 // Row TEMPBONUS (C16): drop the target-scope field; the line is situational.
@@ -3671,6 +3686,22 @@ mod ability_pool_defect_tests {
                 other => panic!("{}: {other:?}", r.id),
             })
             .collect()
+    }
+
+    /// The Cache Capacitor's progression (`scr_abilities.lst:2042`) reads `TechnomacerLVL`, DEFINEd
+    /// nowhere (0 in the oracle): it reads the technomancer's level its record states (6th, 12th, 18th).
+    #[test]
+    fn a_misspelt_class_level_variable_reads_the_class_level() {
+        let fields_of = |v: &str| {
+            let (mut fields, _) = split_gates(v);
+            repair_misspelt_variables(&mut fields);
+            fields
+        };
+        assert_eq!(
+            fields_of("VAR|CacheCapacitorProgession|(TechnomacerLVL>=6)+(TechnomacerLVL>=12)+(TechnomacerLVL>=18)")[2],
+            "(TechnomancerLVL>=6)+(TechnomancerLVL>=12)+(TechnomancerLVL>=18)"
+        );
+        assert_eq!(fields_of("VAR|Foo|TechnomancerLVL")[2], "TechnomancerLVL", "a well-spelt name is read as it is");
     }
 
     #[test]

@@ -1666,6 +1666,8 @@ pub fn run(tree: &PinnedTree, index: &CorpusIndex, closures: &[Closure]) -> Run 
         index.renamed_spellings.iter().flat_map(|(key, spellings)| spellings.iter().map(move |spelling| (identifier(key), ctx::slug(spelling)))),
     );
     pool_link::neutralize_category_tags(&mut decls, &renamed_by_joined_name(index));
+    let ability_rows = tree.files.iter().filter(|f| !f.is_pfs && f.family == closure::FileFamily::Ability).flat_map(|f| f.lines.iter().map(String::as_str));
+    pool_link::read_internal_choosers_through(ability_rows, &mut decls, &files);
     let pool_members = pool_link::pool_member_filters(&decls, |parent, key| ctx::resolve_rule_in(tree, index, parent, key), &files);
     Run { files, vars, var_names, refused, tokens: census, defects, report, pool_members }
 }

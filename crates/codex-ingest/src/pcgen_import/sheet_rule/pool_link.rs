@@ -284,6 +284,63 @@ pub fn neutralize_category_tags(decls: &mut CategoryDeclarations, renamed: &BTre
     }
 }
 
+/// One Internal row's choice: (chosen category, listed names), or `None` when it does not choose and grant plain names.
+type ChosenList = Option<(String, Vec<String>)>;
+
+/// STC-45 E6.10: a category whose `TYPE:` tags no converted record of its parent carries, and whose tagged
+/// rows are all `CATEGORY:Internal` choosers of one category that grant what they choose
+/// (`CHOOSE:ABILITYSELECTION|<C>|<names>` + `ABILITY:<C>|AUTOMATIC|%LIST`), offers the records those rows
+/// list: its declaration becomes `(<C>, no tags, <names>)`. The oracle's Bellflower Training Feat
+/// (`scom_abilitycategories.lst:75`, parent `Class Feature`) has one member, an Internal row listing seven
+/// feats (`scom_abilities_class.lst:803`), so PCGen offers nothing; the record states the seven feats.
+/// A row naming its options by anything but plain names (`TYPE=`, `ALL`) leaves the category as it is.
+pub fn read_internal_choosers_through<'a>(rows: impl IntoIterator<Item = &'a str>, decls: &mut CategoryDeclarations, files: &BTreeMap<String, Vec<SheetRule>>) {
+    // tag (upper) -> per Internal row carrying it: Some((chosen category, names)) when it chooses and grants plain names.
+    let mut choosers: BTreeMap<String, Vec<ChosenList>> = BTreeMap::new();
+    for raw in rows {
+        if super::closure::row_identity(raw).category != "INTERNAL" {
+            continue;
+        }
+        let (_, tokens) = super::closure::tokenize_row(raw);
+        let values = |key: &'static str| tokens.iter().filter(move |(k, _)| k == key).map(|(_, v)| v.trim());
+        let choice = values("CHOOSE").find_map(|v| {
+            let fields: Vec<&str> = v.split('|').map(str::trim).collect();
+            let [sel, category, names @ ..] = fields.as_slice() else { return None };
+            let plain = !names.is_empty() && names.iter().all(|n| !n.is_empty() && !n.contains(['=', '[', '%', '.']) && !n.eq_ignore_ascii_case("ALL"));
+            (sel.eq_ignore_ascii_case("ABILITYSELECTION") && plain).then(|| (category.to_string(), names.iter().map(|n| n.to_string()).collect::<Vec<_>>()))
+        });
+        let granted = |category: &str| {
+            values("ABILITY").any(|v| {
+                let f: Vec<&str> = v.split('|').map(str::trim).collect();
+                f.len() >= 3 && f[0].eq_ignore_ascii_case(category) && f[1].eq_ignore_ascii_case("AUTOMATIC") && f[2..].contains(&"%LIST")
+            })
+        };
+        let choice = choice.filter(|(category, _)| granted(category));
+        for tag in values("TYPE").flat_map(|v| v.split('.')).map(str::trim).filter(|t| !t.is_empty()) {
+            choosers.entry(tag.to_ascii_uppercase()).or_default().push(choice.clone());
+        }
+    }
+    for (parent, tags, keys) in decls.values_mut() {
+        let parent_pool = slug(parent);
+        let filled = files.values().flatten().any(|r| r.pool == parent_pool && r.tags.iter().any(|t| tags.iter().any(|x| x.eq_ignore_ascii_case(t))));
+        if tags.is_empty() || !keys.is_empty() || filled {
+            continue;
+        }
+        let rows: Vec<&ChosenList> = tags.iter().filter_map(|t| choosers.get(&t.to_ascii_uppercase())).flatten().collect();
+        let Some(Some((category, _))) = rows.first() else { continue };
+        if !rows.iter().all(|r| r.as_ref().is_some_and(|(c, _)| c.eq_ignore_ascii_case(category))) {
+            continue;
+        }
+        let mut names: Vec<String> = Vec::new();
+        for (_, listed) in rows.iter().copied().flatten() {
+            names.extend(listed.iter().filter(|n| !names.contains(n)).cloned().collect::<Vec<_>>());
+        }
+        *parent = category.clone();
+        tags.clear();
+        *keys = names;
+    }
+}
+
 /// SD-43 E3.14: the member filter of every pool a converted rule grants (a positive `Pool` target) whose
 /// grants carry no `offers` of records -- a `TYPE:A.B` category (either type) or an `ABILITYLIST:` one, which the
 /// single-`Rules` offer [`link_pool_choices`] writes cannot express. `resolve(parent, key)` names the
@@ -537,6 +594,28 @@ mod tests {
             PoolMembers { member_pool: "special_ability".into(), any_tags: vec!["FlameRevelation".into(), "GeneralRevelation".into()], rules: Vec::new() }
         );
         assert_eq!(out["fx_listed"].rules, ["b:class_feature:known"]);
+    }
+
+    /// A category whose `TYPE:` filter no record of its parent carries, and whose tagged rows are
+    /// `CATEGORY:Internal` choosers granting what they choose (the oracle's Bellflower Training Feat,
+    /// `scom_abilities_class.lst:803`), offers the records those rows list; a category a parent record
+    /// fills, and one whose Internal row grants nothing it chooses, keep their filter.
+    #[test]
+    fn a_category_filled_only_by_internal_choosers_offers_the_records_they_list() {
+        let rows = [
+            "Training Feat\tCATEGORY:Internal\tTYPE:Fx Training\tCHOOSE:ABILITYSELECTION|FEAT|Bodyguard|Jet Dash\tABILITY:Feat|AUTOMATIC|%LIST",
+            "Held Chooser\tCATEGORY:Internal\tTYPE:Fx Held\tCHOOSE:ABILITYSELECTION|FEAT|Bodyguard\tABILITY:Feat|AUTOMATIC|%LIST",
+            "Mute Chooser\tCATEGORY:Internal\tTYPE:Fx Mute\tCHOOSE:ABILITYSELECTION|FEAT|Bodyguard",
+        ];
+        let decl = |tag: &str| ("Class Feature".to_string(), vec![tag.to_string()], Vec::new());
+        let mut decls: CategoryDeclarations =
+            [("fx_training".to_string(), decl("Fx Training")), ("fx_held".to_string(), decl("Fx Held")), ("fx_mute".to_string(), decl("Fx Mute"))].into_iter().collect();
+        let mut files: BTreeMap<String, Vec<SheetRule>> = BTreeMap::new();
+        files.insert("held".into(), vec![rule("b:class_feature:held", "class_feature", &["Fx Held"], SheetValue::Text, None)]);
+        read_internal_choosers_through(rows, &mut decls, &files);
+        assert_eq!(decls["fx_training"], ("FEAT".to_string(), Vec::new(), vec!["Bodyguard".to_string(), "Jet Dash".to_string()]));
+        assert_eq!(decls["fx_held"], decl("Fx Held"), "a parent record carries the tag");
+        assert_eq!(decls["fx_mute"], decl("Fx Mute"), "the row grants nothing it chooses");
     }
 
     /// SD-36 F6c: a class's domain count is withheld exactly when a domain record carries that
