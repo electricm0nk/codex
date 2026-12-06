@@ -30,7 +30,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | ID | Card | Tier | Status | Depends on | Lane | Cargo | Gate | Run | Receipt / SHA |
 |---|---|---|---|---|---|---|---|---|---|
 | C0 | Launch: pre-launch list, placeholder gate, the run script | lead | complete | — | main | no | — | 0 | `artifacts/cycle_0/C0_cycle_receipt.md` / `f4d0a9a817` |
-| C1 | Version 0.46.0 on every surface, the pointer, interim notes | sonnet | todo | C0 | main | 1 | gate | 0 | — |
+| C1 | Version 0.46.0 on every surface, the pointer, interim notes | sonnet | complete | C0 | main | 1 | gate | 0 | `artifacts/cycle_0/C1_cycle_receipt.md` / (this commit) |
 | E0.1 | The name guard (hashed words) and its verify stage | opus | todo | C1 | main | no | gate | 0 | — |
 | E0.2 | Pack A shape census (kinds and fields, counts only) | sonnet | complete | C0 | rules | no | — | A | `artifacts/epic_0/E0.2_cycle_receipt.md` |
 | E0.4 | The `packs-full` verify stage and the PR check | opus | todo | E0.1, E2.1 | main | 1 | gate | 0 | — |

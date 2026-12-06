@@ -14,7 +14,7 @@ status: launched 2026-12-06
 
 | Epic | Cards | Complete | Status |
 |---|---|---|---|
-| C package and chores | 2 | 1 | in progress |
+| C package and chores | 2 | 2 | in progress |
 | E0 instruments | 5 | 0 | not started |
 | E1 the pack rules | 8 | 0 | not started |
 | E2 the checker | 7 | 0 | not started |
@@ -92,6 +92,7 @@ come, the operator runs (the real repo value is given in chat only, never writte
 |---|---|---|---|---|
 | C0 | 2026-12-06 | complete | `f4d0a9a817` | `artifacts/cycle_0/C0_cycle_receipt.md` |
 | E0.2 | 2026-12-06 | complete | (this commit) | `artifacts/epic_0/E0.2_cycle_receipt.md` |
+| C1 | 2026-12-06 | complete | (this commit) | `artifacts/cycle_0/C1_cycle_receipt.md` |
 
 ## Open blockers
 
