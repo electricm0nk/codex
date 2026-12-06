@@ -1,0 +1,29 @@
+[
+  {
+    "kind": "ability",
+    "name": "Grit",
+    "abbreviation": "GRT",
+    "range_min": 1,
+    "range_max": 6,
+    "source_page": "Lantern Road, p. 4",
+    "text": "Holding on when the road is long and the oil runs low."
+  },
+  {
+    "kind": "ability",
+    "name": "Wits",
+    "abbreviation": "WIT",
+    "range_min": 1,
+    "range_max": 6,
+    "source_page": "Lantern Road, p. 4",
+    "text": "Noticing the turn in the road before it turns on you."
+  },
+  {
+    "kind": "ability",
+    "name": "Nerve",
+    "abbreviation": "NRV",
+    "range_min": 1,
+    "range_max": 6,
+    "source_page": "Lantern Road, p. 5",
+    "text": "Walking on when the lamps go out."
+  }
+]

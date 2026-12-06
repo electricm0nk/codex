@@ -14,7 +14,7 @@ tier (`scripts/slow-tier.tsv`); `run_cost` is seconds, the sum of the unit's per
 `cargo test` sweep, `-` where no per-test time was measured (every non-Rust unit); `renamed_from` is the unit's
 earlier path, `-` if it kept its name.
 
-1380 units.
+1381 units.
 
 | path | kind | purpose | verdict | evidence | tier | run_cost | renamed_from |
 |---|---|---|---|---|---|---|---|
@@ -1398,3 +1398,4 @@ earlier path, `-` if it kept its name.
 | scripts/tests/test_pack_sheet_layout.py | python | Checks the sheet layout rules: docs/packs/sheet-layout.md and layout.schema.json list the same seven sheet pieces, the schema's grid equals the print grid's GRID_COLUMNS, the doc's example layout passes, and a layout naming an unknown piece, a piece past the grid, or a foot field is refused at its place | KEEP | docs/packs/sheet-layout.md pieces table and example; layout.schema.json; print/model.rs GRID_COLUMNS | default | - | - |
 | scripts/tests/test_pack_formula_grammar.py | python | Checks the pack formula grammar: every accepted example in docs/packs/formulas.md parses and passes the schema formula pattern, every rejected example fails to parse, every formula in the schema example pieces parses, and (local, CODEX_PACK_A_DIR set) every Pack A derived value formula parses | KEEP | docs/packs/formulas.md example tables; schema example pieces; Pack A derived values when the checkout is named | default | - | - |
 | scripts/tests/test_pack_schema_examples.py | python | Checks that the pack rules JSON Schemas are valid 2020-12 schemas carrying rules version 1.0 and the pack limits, that every valid example piece passes its schema, and that every invalid one fails for its stated keyword at its stated place | KEEP | docs/packs/schema/examples: valid pass; each invalid fails only at its stated pointer with its stated keyword; every schema has both | default | - | - |
+| scripts/tests/test_pack_example.py | python | Checks the invented example pack docs/packs/example: the manifest passes its schema with a maker and licence, every record passes its kind schema (the envelope for a kind with none) with unique names, the manifest kind counts equal the members, the sheet layout passes the layout schema, the pack holds 3 abilities, 2 derived values one with ceil, a track, a pick list and point-buy row, a slot container, and the name guard passes on the folder | KEEP | docs/packs/example; docs/packs/schema; scripts/name_term_guard.py | default | - | - |
