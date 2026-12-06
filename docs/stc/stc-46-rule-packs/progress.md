@@ -122,6 +122,7 @@ come, the operator runs (the real repo value is given in chat only, never writte
 | E0.MC | 2026-12-06 | blocked-escalated | (this commit) | `artifacts/epic_0/E0.MC_cycle_receipt.md` |
 | E0.5 | 2026-12-06 | complete | (this commit) | `artifacts/epic_0/E0.5_cycle_receipt.md` |
 | E0.P | 2026-12-06 | complete | (this commit) | `artifacts/epic_0/E0.P_cycle_receipt.md` |
+| E1.1 | 2026-12-06 | complete | (this commit) | `artifacts/epic_1/E1.1_cycle_receipt.md` |
 
 ## Epic reports
 
