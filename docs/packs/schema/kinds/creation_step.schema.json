@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:codex-pack:rules-1.0:kinds:creation_step",
+  "x-rules-version": "1.0",
+  "title": "Build step",
+  "description": "One step of making a character. The app draws one screen per step, in order, from the step's pieces; build-steps.md describes each piece. A step that is text_only takes nothing and shows its text.",
+  "allOf": [
+    {
+      "$ref": "urn:codex-pack:rules-1.0:record"
+    },
+    {
+      "if": { "required": ["text_only"], "properties": { "text_only": { "const": true } } },
+      "else": { "required": ["pieces"] }
+    }
+  ],
+  "type": "object",
+  "required": ["kind", "order"],
+  "properties": {
+    "kind": {
+      "const": "creation_step"
+    },
+    "order": {
+      "description": "Where the step stands; the screens run in this order. Unique within the pack.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "pieces": {
+      "description": "What the screen asks for, top to bottom.",
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/piece" }
+    }
+  },
+  "$defs": {
+    "piece": {
+      "type": "object",
+      "required": ["piece", "name"],
+      "properties": {
+        "piece": {
+          "description": "Which screen piece. A shape no piece covers fails here, naming the piece the step needs.",
+          "enum": ["pick_list", "point_buy", "array_assignment", "rolled_value", "kit_or_money", "text_box"]
+        }
+      },
+      "allOf": [
+        { "if": { "required": ["piece"], "properties": { "piece": { "const": "pick_list" } } }, "then": { "$ref": "#/$defs/pick_list" } },
+        { "if": { "required": ["piece"], "properties": { "piece": { "const": "point_buy" } } }, "then": { "$ref": "#/$defs/point_buy" } },
+        { "if": { "required": ["piece"], "properties": { "piece": { "const": "array_assignment" } } }, "then": { "$ref": "#/$defs/array_assignment" } },
+        { "if": { "required": ["piece"], "properties": { "piece": { "const": "rolled_value" } } }, "then": { "$ref": "#/$defs/rolled_value" } },
+        { "if": { "required": ["piece"], "properties": { "piece": { "const": "kit_or_money" } } }, "then": { "$ref": "#/$defs/kit_or_money" } },
+        { "if": { "required": ["piece"], "properties": { "piece": { "const": "text_box" } } }, "then": { "$ref": "#/$defs/text_box" } }
+      ]
+    },
+    "name": {
+      "description": "The piece's label on the screen; unique within its step. A formula reads the chosen record by it.",
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "help": { "description": "Printed beside the piece.", "type": "string" },
+    "source": {
+      "description": "Where the records come from: every record of a kind, or the records named.",
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["kind"],
+          "properties": { "kind": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,63}$" } },
+          "additionalProperties": false
+        },
+        { "type": "array", "minItems": 1, "items": { "$ref": "urn:codex-pack:rules-1.0:record#/$defs/pointer" } }
+      ]
+    },
+    "range": {
+      "description": "The lowest and highest value a target may hold.",
+      "type": "object",
+      "required": ["min", "max"],
+      "properties": { "min": { "type": "number" }, "max": { "type": "number" } },
+      "additionalProperties": false
+    },
+    "pick_list": {
+      "properties": {
+        "piece": true,
+        "name": { "$ref": "#/$defs/name" },
+        "text": { "$ref": "#/$defs/help" },
+        "count": { "description": "How many records the player picks.", "type": "integer", "minimum": 1, "default": 1 },
+        "from": { "$ref": "#/$defs/source" },
+        "where": { "description": "A limit on the list, in words, printed above it.", "type": "string", "minLength": 1 },
+        "optional": { "description": "true: the player may pick none.", "type": "boolean", "default": false }
+      },
+      "required": ["from"],
+      "additionalProperties": false
+    },
+    "point_buy": {
+      "properties": {
+        "piece": true,
+        "name": { "$ref": "#/$defs/name" },
+        "text": { "$ref": "#/$defs/help" },
+        "points": { "description": "The points to spend.", "type": "integer", "minimum": 1 },
+        "targets": { "$ref": "#/$defs/source" },
+        "range": { "$ref": "#/$defs/range" },
+        "cost": {
+          "description": "A rules_table giving the cost of each value; without one, each step above range.min costs 1.",
+          "$ref": "urn:codex-pack:rules-1.0:record#/$defs/pointer"
+        }
+      },
+      "required": ["points", "targets", "range"],
+      "additionalProperties": false
+    },
+    "array_assignment": {
+      "properties": {
+        "piece": true,
+        "name": { "$ref": "#/$defs/name" },
+        "text": { "$ref": "#/$defs/help" },
+        "values": { "description": "The fixed values, each placed on one target.", "type": "array", "minItems": 1, "items": { "type": "number" } },
+        "targets": { "$ref": "#/$defs/source" },
+        "range": { "$ref": "#/$defs/range" }
+      },
+      "required": ["values", "targets"],
+      "additionalProperties": false
+    },
+    "rolled_value": {
+      "properties": {
+        "piece": true,
+        "name": { "$ref": "#/$defs/name" },
+        "text": { "$ref": "#/$defs/help" },
+        "count": { "description": "How many values the player types.", "type": "integer", "minimum": 1, "default": 1 },
+        "dice": { "description": "The dice the player rolls at the table, printed; the app never rolls.", "type": "string", "pattern": "^[1-9][0-9]*d[1-9][0-9]*$|^d[1-9][0-9]*$" },
+        "steps": { "description": "How to turn the roll into the value, printed in order.", "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "targets": { "$ref": "#/$defs/source" },
+        "range": { "$ref": "#/$defs/range" }
+      },
+      "required": ["targets"],
+      "additionalProperties": false
+    },
+    "kit_or_money": {
+      "properties": {
+        "piece": true,
+        "name": { "$ref": "#/$defs/name" },
+        "text": { "$ref": "#/$defs/help" },
+        "kit": {
+          "description": "The ready-made gear.",
+          "type": "object",
+          "required": ["text"],
+          "properties": {
+            "text": { "type": "string", "minLength": 1 },
+            "from_choice": { "description": "The name of a pick_list of this or an earlier step whose chosen record lists the kit.", "type": "string", "minLength": 1 }
+          },
+          "additionalProperties": false
+        },
+        "money": {
+          "description": "The budget to buy gear with instead.",
+          "type": "object",
+          "required": ["amount"],
+          "properties": {
+            "amount": { "type": "number", "minimum": 0 },
+            "unit": { "description": "The money's name, printed after the amount.", "type": "string", "minLength": 1 },
+            "text": { "type": "string" },
+            "buys": {
+              "description": "The most of each kind the budget may buy; no entry means any number.",
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["kind", "count"],
+                "properties": {
+                  "kind": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,63}$" },
+                  "count": { "type": "integer", "minimum": 0 }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": ["kit", "money"],
+      "additionalProperties": false
+    },
+    "text_box": {
+      "properties": {
+        "piece": true,
+        "name": { "$ref": "#/$defs/name" },
+        "text": { "$ref": "#/$defs/help" },
+        "lines": { "description": "The box's height on the screen and the sheet.", "type": "integer", "minimum": 1, "default": 1 }
+      },
+      "additionalProperties": false
+    }
+  }
+}

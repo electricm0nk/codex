@@ -1,0 +1,14 @@
+{
+  "schema": "kinds/creation_step.schema.json",
+  "fails_because": {
+    "keyword": "enum",
+    "at": "/pieces/0/piece",
+    "reason": "a step names one of the six screen pieces; a shape no piece covers is refused at the piece it names"
+  },
+  "instance": {
+    "kind": "creation_step",
+    "name": "Mood",
+    "order": 5,
+    "pieces": [{ "piece": "dial", "name": "Temper" }]
+  }
+}

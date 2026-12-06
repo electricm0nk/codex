@@ -1,0 +1,21 @@
+{
+  "schema": "kinds/creation_step.schema.json",
+  "instance": {
+    "kind": "creation_step",
+    "name": "Gear",
+    "order": 3,
+    "pieces": [
+      {
+        "piece": "kit_or_money",
+        "name": "Starting Gear",
+        "kit": { "text": "The kit your calling lists.", "from_choice": "Calling" },
+        "money": {
+          "amount": 40,
+          "unit": "pennies",
+          "text": "Buy your own: one tool and up to three items.",
+          "buys": [{ "kind": "tool", "count": 1 }, { "kind": "item", "count": 3 }]
+        }
+      }
+    ]
+  }
+}
