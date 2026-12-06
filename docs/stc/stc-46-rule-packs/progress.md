@@ -34,7 +34,7 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
 | Run | Started | Script | Cards | Workflow run id |
 |---|---|---|---|---|
 | 0 (`runTag: r0`) | 2026-12-06 (the launch date) | `artifacts/cycle_0/workflow.js` at `f4d0a9a817` | C1, E0.1, E2.1, E0.4, E0.3, E0.MC; E0.2 beside it | `wf_9570959d-bfd` |
-| A (`runTag: rA`) | 2026-12-06, after the Run 0 PR #439 merged as `354fa5e310` | `artifacts/cycle_0/workflow.js` at this commit | E0.5, E0.P, E1.1 to E1.7, E1.MC, E2.2 to E2.6, E2.MC | (written in the next commit) |
+| A (`runTag: rA`) | 2026-12-06, after the Run 0 PR #439 merged as `354fa5e310` | `artifacts/cycle_0/workflow.js` at this commit | E0.5, E0.P, E1.1 to E1.7, E1.MC, E2.2 to E2.6, E2.MC | `wf_da655485-642` |
 
 ## Dispatch log
 
