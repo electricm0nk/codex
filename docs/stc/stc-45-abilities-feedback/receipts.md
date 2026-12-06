@@ -4,7 +4,7 @@ bundle_id: STC-45
 slug: abilities-feedback
 canonical_branch: tranche-45
 date: 2026-12-03
-status: planning — schema only; no receipt yet
+status: active — §3 holds the E7.3 architecture truth-up receipts
 ---
 
 # STC-45 Receipts
@@ -17,7 +17,7 @@ at the line `<!-- end of schema -->`; the script generator copies §2 up to that
 
 Each block is appended **under the heading `## 3. Appended blocks`**, never inside §2.
 
-(no receipts yet)
+E7.3 (2026-12-06): three blocks under §3 — the tool's own receipt, the hand-mapped receipt, the claims critic.
 
 ## 2. Per-cycle receipt (every dispatched card)
 
@@ -68,4 +68,44 @@ A receipt that lacks any of `closure check`, `RED`, `Does not cover` fails the l
 
 ## 3. Appended blocks
 
-(none)
+- cycle_id: 2026-12-06T11:05:57Z
+  row_or_kind: architecture:truth_up
+  bundle: STC-45
+  branch: c2309a07d46010eafed10ebb8b5c7d1e093a61ae
+  integration_target: develop
+  branch_tip_before: c2309a07
+  branch_tip_after: c2309a07
+  diff_path_count: 5764
+  docs_touched: []
+  stub_graduations: []
+  stub_regressions: []
+  obsolete_removals: 0
+  cited_path_check: pass
+  relative_link_check: pass
+  evidence_tier_before: (recorded by operator at receipt read time)
+  evidence_tier_after: (recorded by operator at receipt read time)
+  receipt_note: no architecture impact — diff is outside architecture scope
+
+- cycle_id: 2026-12-06T-E7.3-hand-map
+  row_or_kind: architecture:truth_up:hand_mapped
+  bundle: STC-45
+  branch: tranche-45
+  integration_target: develop (origin/develop = develop = dbf1b52b66)
+  why: the tool's receipt above maps 0 docs; its README index regex expects `||` rows and reads 0 of the single-pipe table (python3 re.findall over docs/architecture/README.md -> 0)
+  hand_map_command: git diff --name-status origin/develop...HEAD
+  hand_map: artifacts/epic_7/e7.3/hand_map.tsv (16 docs checked, 10 edited, 6 unchanged with the reason)
+  docs_touched: [corpus-ingest.md, desktop-app.md, getting-started.md, overview.md, persistence.md, release-pipeline.md, rules-data-tables.md, rules-engine.md, status.md, testing.md]
+  docs_checked_unchanged: [pcg-import.md, update-and-feedback.md, homebrew-and-oracle.md, conventions.md, glossary.md, README.md]
+  commits: 6e3b23abdf, 0c80e73a4b, fb1f391960
+  obsolete_removals: 6 (the CodeMirror editor row; the 50/39 stage counts; the 97/267 slow tier; the 0.43 stamp and 0.22.0 version files; the 281-file package figures; the --quick examples denominator-gate and figure-provenance, stages that no longer exist)
+  cited_path_check: pass (the tool's one-liner, re-run after the edits)
+  relative_link_check: pass (python3 scripts/check_doc_links.py -> 0 broken relative links)
+
+- cycle_id: 2026-12-06T-E7.3-claims-critic
+  row_or_kind: architecture:claims_critic
+  bundle: STC-45
+  model: opus
+  scope: every added line under docs/architecture/ from 9ecd01939a to fb1f391960 (artifacts/epic_7/e7.3/added_lines.tsv: 98 lines, 93 not blank)
+  method: each claim re-derived on this tree by the command or source line in artifacts/epic_7/e7.3/claims_critic.tsv (33 claim groups)
+  false_lines_found: 0 in the final added lines. During the pass, one committed line was imprecise and was fixed in fb1f391960 (testing.md: "fewer than 3 cargo processes" -> "fewer than RUN_TESTS_MAX_CARGO (default 3)"); two draft lines were corrected before their commit ("no CodeMirror package remains" -> "no source file imports CodeMirror and package.json names none", since package-lock.json holds 32 @codemirror entries MDXEditor depends on; "each grant's note prints on the math sheet" -> narrowed to feat_budget and ability_pool grants, since a spells_known grant is saved without its note)
+  reader: one (the E7.3 agent); no second reader
