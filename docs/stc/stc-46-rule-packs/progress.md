@@ -100,6 +100,11 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
   holds (lead check: 6 of 6 hit lines are paths in `git ls-tree -r --name-only origin/develop`). The lead set the
   E0.MC row to `complete` and re-worded G-K (`acceptance-and-verification.md`) to leave that one commit out; both
   halves of the new G-K command exit 0.
+- 2026-12-06, Run 0 merged (Q-7): PR #439 merged as `354fa5e310`; `publish-tester-release.yml` run 179 on that SHA is green
+  (`gh run view 47693629615 --json conclusion` gives `success`; tag `alpha-v0.46.179-354fa5e3`).
+  - **STC-47 MAY CUT FROM develop AT 354fa5e310acdc9f494972edb72f8d2a3d06674d**
+  - **STC-47 WORKTREE: .worktrees/stc-47-intake AT 354fa5e310acdc9f494972edb72f8d2a3d06674d**
+  - The lead never writes in that tree and does not wait for STC-47.
 
 ## Operator questions
 
