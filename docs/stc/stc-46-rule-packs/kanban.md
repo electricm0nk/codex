@@ -44,7 +44,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E1.4 | Sheet layout schema | opus | complete | E1.1 | rules | no | — | A | `artifacts/epic_1/E1.4_cycle_receipt.md` |
 | E1.5 | The invented example pack | opus | complete | E1.2, E1.3, E1.4 | rules | no | — | A | `artifacts/epic_1/E1.5_cycle_receipt.md` |
 | E1.6 | The docs: README, versions, safety, AI start here | opus | complete | E1.5 | rules | no | — | A | `artifacts/epic_1/E1.6_cycle_receipt.md` |
-| E1.7 | The README's Rule packs section | sonnet | todo | E1.6 | rules | no | readme | A | — |
+| E1.7 | The README's Rule packs section | sonnet | complete | E1.6 | rules | no | readme | A | `artifacts/epic_1/E1.7_cycle_receipt.md` |
 | E1.MC | Merge check E1 | fable | todo | E1.7 | rules | no | — | A | — |
 | E2.1 | Read the pack file; safety checks; SHA list | opus | complete | C0 | checker | 1 | — | 0 | `artifacts/epic_2/E2.1_cycle_receipt.md` / `b8b7641e3e` |
 | E2.2 | Manifest and the version rule | opus | complete | E2.1, E1.1 | checker | 1 | — | A | `artifacts/epic_2/E2.2_cycle_receipt.md` / `b2b0435df0` |

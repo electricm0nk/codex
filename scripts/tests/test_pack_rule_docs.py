@@ -84,6 +84,13 @@ class PackRuleDocs(unittest.TestCase):
         broken = [b for b in broken_links(ROOT) if b[0].startswith("docs/packs/")]
         self.assertEqual(broken, [])
 
+    def test_repo_readme_has_a_rule_packs_section_linking_the_two_entry_pages(self):
+        text = (ROOT / "README.md").read_text()
+        self.assertRegex(text, r"(?mi)^#+ .*rule packs")
+        for target in ("docs/packs/README.md", "docs/packs/ai-start-here.md"):
+            self.assertIn(f"]({target})", text, f"repo README does not link {target}")
+            self.assertTrue((ROOT / target).is_file(), target)
+
 
 if __name__ == "__main__":
     unittest.main()
