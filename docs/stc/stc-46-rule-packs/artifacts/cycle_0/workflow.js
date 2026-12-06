@@ -53,6 +53,10 @@ const SECTIONS = {
   "sha": "c66322962baa",
   "text": "### E0.MC — Merge check (fable)\nRe-verify Run 0 (C1, E0.1, E0.3, E0.4, E2.1) on `origin/tranche-46`; retro summary. Then, by Q-7:\n**yes** — the lead opens the PR `tranche-46` → `develop` for Run 0, merges it when the checks are green, watches\nthe `develop` publish to green, and writes `STC-47 MAY CUT FROM develop AT <sha>` in `progress.md`; **no** — it\nwrites `STC-47 MAY START; SHARED LINES RESOLVE AT THE SECOND MERGE` (the higher version wins).\n**Then the lead, not the MC agent** (operator, 2026-12-06: STC-46 makes the STC-47 worktree and tells the\noperator; the operator refines and starts STC-47 in a new session): run\n`git fetch origin && git worktree add -b stc-47-intake .worktrees/stc-47-intake origin/develop` from the main\ncheckout's root (stop if the path or branch exists, and report); write `STC-47 WORKTREE: .worktrees/stc-47-intake\nAT <sha>` in `progress.md`; send the operator a push notification: *\"STC-46 Run 0 is done. STC-47 can start. Worktree:\n/home/ubuntu/workspace/repos/codex/.worktrees/stc-47-intake\"*. The STC-46 run does not write in that tree and does\nnot wait; Run A goes on.\n**Acceptance:** the Run 0 gates pass on `origin/tranche-46`; the `progress.md` line exists; with Q-7 yes,\n`git merge-base --is-ancestor <Run 0 tip> origin/develop` exits 0; `git worktree list` shows `.worktrees/stc-47-intake`;\nthe notification is sent."
  },
+ "E0.5": {
+  "sha": "ec0edfb9cb7f",
+  "text": "### E0.5 — The closure listing and the name guard (discovered by E0.MC)\n`python3 scripts/files_you_own.py <paths> | tee <artifact>` copies existing repo paths into a new file, and some of\nthose paths hold a guarded word. It happened in 5 of the 6 Run 0 cards that ran the listing (C1 pushed 6 such lines;\nE0.1 and E0.4 redacted theirs before the commit; E0.3 and E0.MC did not store theirs; E2.1's listing had none), and `name_term_guard.py --scan-stdin` given plain text scans 0\nlines and prints `0 hits` (E0.4's correction). The control (`AGENTS.md` rule 8): `scripts/files_you_own.py` writes\nevery output line that holds a guarded word (by `name_term_guard.line_hits`) as\n`<existing path redacted: holds a guarded word; sha256 ...>` and prints the count of such lines on stderr;\n`scripts/name_term_guard.py` gains `--plain` (with `--scan-stdin`: scan every line) and, without it, exits non-zero\nwhen stdin has lines and none is a diff line. Tests named by what they check, with their inventory rows. No `gate`\nfile is touched. Lane `main`, Run A.\n**Acceptance:** `python3 scripts/files_you_own.py kanban.md | sed 's/^/+/' | python3 scripts/name_term_guard.py\n--scan-stdin` prints `0 hits` and exits 0; a plain file piped to `--scan-stdin` without `--plain` exits non-zero;\nthe new tests pass with their `Ran N tests` line. **RED:** the first command prints 154 hits in 1,408 lines and\nexits 1 at `adff8a3519`."
+ },
  "E0.P": {
   "sha": "47d1907c10e1",
   "text": "### E0.P — Run plan\n`artifacts/epic_0/run-plan.md`: per run, cards, lanes, a time projection from E0.3's timings.\n**Acceptance:** every card in exactly one run; projection per run with its command."
@@ -319,31 +323,36 @@ const REDS = A.reds || {
  },
  "E2.2": {
   "cmd": "grep -rqs 'fn manifest_' crates/codex-pack",
-  "exit": 2,
+  "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
  },
  "E2.3": {
   "cmd": "grep -rqs 'fn records_' crates/codex-pack",
-  "exit": 2,
+  "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
  },
  "E2.4": {
   "cmd": "grep -rqs 'fn links_' crates/codex-pack",
-  "exit": 2,
+  "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
  },
  "E2.5": {
   "cmd": "grep -rqs 'Fix:' crates/codex-pack/src",
-  "exit": 2,
+  "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
  },
  "E2.6": {
   "cmd": "grep -qs 'codex-pack-check' crates/codex-pack/Cargo.toml",
-  "exit": 2,
+  "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
  },
  "E2.MC": {
   "cmd": "test -s docs/stc/stc-46-rule-packs/artifacts/epic_2/E2.MC_cycle_receipt.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E0.5": {
+  "cmd": "python3 scripts/files_you_own.py docs/stc/stc-46-rule-packs/kanban.md | sed 's/^/+/' | python3 scripts/name_term_guard.py --scan-stdin >/dev/null 2>&1",
   "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
  }

@@ -81,31 +81,36 @@
  },
  "E2.2": {
   "cmd": "grep -rqs 'fn manifest_' crates/codex-pack",
-  "exit": 2,
+  "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
  },
  "E2.3": {
   "cmd": "grep -rqs 'fn records_' crates/codex-pack",
-  "exit": 2,
+  "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
  },
  "E2.4": {
   "cmd": "grep -rqs 'fn links_' crates/codex-pack",
-  "exit": 2,
+  "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
  },
  "E2.5": {
   "cmd": "grep -rqs 'Fix:' crates/codex-pack/src",
-  "exit": 2,
+  "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
  },
  "E2.6": {
   "cmd": "grep -qs 'codex-pack-check' crates/codex-pack/Cargo.toml",
-  "exit": 2,
+  "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
  },
  "E2.MC": {
   "cmd": "test -s docs/stc/stc-46-rule-packs/artifacts/epic_2/E2.MC_cycle_receipt.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E0.5": {
+  "cmd": "python3 scripts/files_you_own.py docs/stc/stc-46-rule-packs/kanban.md | sed 's/^/+/' | python3 scripts/name_term_guard.py --scan-stdin >/dev/null 2>&1",
   "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
  }

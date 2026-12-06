@@ -34,6 +34,7 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
 | Run | Started | Script | Cards | Workflow run id |
 |---|---|---|---|---|
 | 0 (`runTag: r0`) | 2026-12-06 (the launch date) | `artifacts/cycle_0/workflow.js` at `f4d0a9a817` | C1, E0.1, E2.1, E0.4, E0.3, E0.MC; E0.2 beside it | `wf_9570959d-bfd` |
+| A (`runTag: rA`) | 2026-12-06, after the Run 0 PR #439 merged as `354fa5e310` | `artifacts/cycle_0/workflow.js` at this commit | E0.5, E0.P, E1.1 to E1.7, E1.MC, E2.2 to E2.6, E2.MC | (written in the next commit) |
 
 ## Dispatch log
 
@@ -63,6 +64,22 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
 | E2.5 | 2026-12-06 C0 | `grep -rqs 'Fix:' crates/codex-pack/src` | 2 | (no output: the thing the check looks for is absent) |
 | E2.6 | 2026-12-06 C0 | `grep -qs 'codex-pack-check' crates/codex-pack/Cargo.toml` | 2 | (no output: the thing the check looks for is absent) |
 | E2.MC | 2026-12-06 C0 | `test -s docs/stc/stc-46-rule-packs/artifacts/epic_2/E2.MC_cycle_receipt.md` | 1 | (no output: the thing the check looks for is absent) |
+| E0.P | 2026-12-06 Run A | `test -s docs/stc/stc-46-rule-packs/artifacts/epic_0/run-plan.md` | 1 | (no output: the thing the check looks for is absent) |
+| E1.1 | 2026-12-06 Run A | `test -f docs/packs/schema/manifest.schema.json && test -f docs/packs/schema/record.schema.json` | 1 | (no output: the thing the check looks for is absent) |
+| E1.2 | 2026-12-06 Run A | `test -f docs/packs/formulas.md` | 1 | (no output: the thing the check looks for is absent) |
+| E1.3 | 2026-12-06 Run A | `test -f docs/packs/schema/kinds/creation_step.schema.json && test -f docs/packs/build-steps.md` | 1 | (no output: the thing the check looks for is absent) |
+| E1.4 | 2026-12-06 Run A | `test -f docs/packs/schema/layout.schema.json && test -f docs/packs/sheet-layout.md` | 1 | (no output: the thing the check looks for is absent) |
+| E1.5 | 2026-12-06 Run A | `test -f docs/packs/example/MANIFEST.json` | 1 | (no output: the thing the check looks for is absent) |
+| E1.6 | 2026-12-06 Run A | `test -f docs/packs/README.md && test -f docs/packs/ai-start-here.md && test -f docs/packs/versions.md && test -f docs/packs/safety.md` | 1 | (no output: the thing the check looks for is absent) |
+| E1.7 | 2026-12-06 Run A | `grep -qi '^#.*rule packs' README.md` | 1 | (no output: the thing the check looks for is absent) |
+| E1.MC | 2026-12-06 Run A | `test -s docs/stc/stc-46-rule-packs/artifacts/epic_1/E1.MC_cycle_receipt.md` | 1 | (no output: the thing the check looks for is absent) |
+| E2.2 | 2026-12-06 Run A | `grep -rqs 'fn manifest_' crates/codex-pack` | 1 | (no output: the thing the check looks for is absent) |
+| E2.3 | 2026-12-06 Run A | `grep -rqs 'fn records_' crates/codex-pack` | 1 | (no output: the thing the check looks for is absent) |
+| E2.4 | 2026-12-06 Run A | `grep -rqs 'fn links_' crates/codex-pack` | 1 | (no output: the thing the check looks for is absent) |
+| E2.5 | 2026-12-06 Run A | `grep -rqs 'Fix:' crates/codex-pack/src` | 1 | (no output: the thing the check looks for is absent) |
+| E2.6 | 2026-12-06 Run A | `grep -qs 'codex-pack-check' crates/codex-pack/Cargo.toml` | 1 | (no output: the thing the check looks for is absent) |
+| E2.MC | 2026-12-06 Run A | `test -s docs/stc/stc-46-rule-packs/artifacts/epic_2/E2.MC_cycle_receipt.md` | 1 | (no output: the thing the check looks for is absent) |
+| E0.5 | 2026-12-06 Run A | `python3 scripts/files_you_own.py docs/stc/stc-46-rule-packs/kanban.md \| sed 's/^/+/' \| python3 scripts/name_term_guard.py --scan-stdin >/dev/null 2>&1` | 1 | (no output: the thing the check looks for is absent) |
 
 ## Operator replies
 
