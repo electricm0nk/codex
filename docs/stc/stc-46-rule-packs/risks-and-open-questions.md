@@ -26,12 +26,12 @@ status: planning
 | 9 | The Pack A changes stray past D-4 | a pack repo changed without a ruling | E4.MC's diff review; R-17 |
 | 10 | Size: the formula engine and the screens grow past the plan | the 7-day line | E0.P's projection; the 1.5 rule |
 
-## §2 Open questions (the operator's, before launch)
+## §2 Open questions (answered 2026-12-06: Q-3 to Q-6 the defaults stand; Q-7 yes; Q-1 and Q-2 open)
 
 | # | Question | Default if not answered |
 |---|---|---|
-| Q-1 | Grant D-4: write scope in the Pack A repo for E4 (rules 1.0 fields, maker, licence, layout, shared checker, release v0.2.0)? | **none — launch waits** (P-4) |
-| Q-2 | Add `PACK_A_REPO` and `PACK_A_TOKEN` as CI secrets (P-6), and the local values (P-5)? | **none — launch waits**; the lead can give the exact `gh secret set` lines |
+| Q-1 | Grant D-4: write scope in the Pack A repo for E4 (rules 1.0 fields, maker, licence, layout, shared checker, release v0.2.0)? | **none — not given yet (operator, 2026-12-06): they hold E4.1 and E6.5, not launch** (P-4) |
+| Q-2 | Add `PACK_A_REPO` and `PACK_A_TOKEN` as CI secrets (P-6), and the local values (P-5)? | **none — not given yet (operator, 2026-12-06): they hold E4.1 and E6.5, not launch**; the lead can give the exact `gh secret set` lines |
 | Q-3 | Objective 3 (two game systems at once with no conflicts): is "the new folders are separate, and Pack A's work lives in its own repo" enough proof for this package? | yes; a two-pack proof comes with Pack B on the pack path |
 | Q-4 | D-9: a pasted key now, GitHub sign-in later? Sign-in now needs an OAuth app the operator registers | key now |
 | Q-5 | D-14: creation only; growth after creation later? | creation only |

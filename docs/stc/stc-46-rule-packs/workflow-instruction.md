@@ -8,7 +8,7 @@ target_version: 0.46.0
 artifact_type: workflow-instruction
 authored_from: the chassis `templates/workflow-instruction-template.md` (procedure not forked); STC-45's rendering as the shape reference
 date: 2026-12-05
-status: planning — not launched; §1's commands are run by C0 and their output is pasted in its receipt
+status: launched 2026-12-06 — C0 ran §1; its output is in `artifacts/cycle_0/C0_cycle_receipt.md`
 ---
 
 # STC-46 Workflow Instruction — Rule Packs
@@ -34,7 +34,7 @@ status: planning — not launched; §1's commands are run by C0 and their output
 - **Epics / cards:** 9 (C, E0 – E7) / 51, of which C0 is the lead's.
 - **First concrete build value:** `0.46.<run>`, `<run>` = the GitHub run number of the first publish after E7.5
   merges (> 176: `gh run list -w publish-tester-release.yml -L 1 --json number -q '.[0].number'` → 176 on
-  2026-12-05).
+  2026-12-05; 177 on 2026-12-06, the publish of the STC-45 merge).
 - **A second repo:** lane `packa` writes in the Pack A repo, at `$CODEX_PACK_A_DIR`, under D-4 only.
 
 ## 1. Pre-launch checklist (C0 runs every item and pastes the output in its receipt)
@@ -82,6 +82,8 @@ ENVIRONMENT (STC-46, binding — every rule here applies to you):
 - export PATH="$HOME/.cargo/bin:$PATH"
 - export RETRO_ACTOR=stc46-<card-id>
 - PACKAGE=docs/stc/stc-46-rule-packs
+- export CODEX_PACK_A_DIR="$(cat ~/.config/codex/pack_a_dir)"   # the Pack A checkout. The path itself holds a
+  guarded name: never print it, never write it in a file, a receipt, a log, a retro event or a commit.
 - ONE WRITER PER TREE. Your lane's tree is /home/ubuntu/workspace/repos/codex/.worktrees/stc46-<lane>
   (lanes: main, rules, checker, engine, packa, import, character). If it does not exist, make it from the PUSHED branch:
       git -C /home/ubuntu/workspace/repos/codex fetch origin tranche-46
@@ -234,7 +236,10 @@ both add crates; E3 starts after E2.MC. `.github/workflows/pr-tests.yml`: E2.6 t
 The existing paths in §3 and in `technical-design.md` were read on 2026-12-05 at `14e365f148` (`stc-46-intake`,
 whose base is `origin/develop` `dbf1b52b66`), by the lead, with `grep` and `sed`. Not run: `graphify`. STC-45 will
 change some of them before launch; C0 re-reads every cited line on the cut branch and fixes this package in the
-same commit. Paths marked *new* are design choices the owning card confirms in its receipt.
+same commit. **C0, 2026-12-06, on `origin/tranche-46` (base `d1b09d89f4`):** every existing path of §3 and
+of `technical-design.md` is present, and the cited lines hold (`LandingScreen.tsx:14` `RuleSetId`; `print/model.rs:28`
+`SheetDocument`, `:35` `GRID_COLUMNS`; `saved_character/mod.rs:36` `game_system`); the commands and their output are
+in the C0 receipt. No path was wrong. Paths marked *new* are design choices the owning card confirms in its receipt.
 
 ## 5. Concurrent-write protocol
 

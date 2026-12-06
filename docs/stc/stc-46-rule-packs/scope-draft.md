@@ -6,7 +6,7 @@ slug: rule-packs
 canonical_branch: tranche-46
 artifact_type: scope-draft
 date: 2026-12-05
-status: awaiting operator acceptance — not launched
+status: ACCEPTED by the operator 2026-12-06 (P-10) — launched
 ---
 
 # STC-46 Scope Draft — Rule Packs

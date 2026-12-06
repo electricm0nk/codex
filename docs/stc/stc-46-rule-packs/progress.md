@@ -5,7 +5,7 @@ slug: rule-packs
 canonical_branch: tranche-46
 target_version: 0.46.0
 date: 2026-12-05
-status: planning — not launched
+status: launched 2026-12-06
 ---
 
 # STC-46 Progress
@@ -14,7 +14,7 @@ status: planning — not launched
 
 | Epic | Cards | Complete | Status |
 |---|---|---|---|
-| C package and chores | 2 | 0 | not started |
+| C package and chores | 2 | 1 | in progress |
 | E0 instruments | 5 | 0 | not started |
 | E1 the pack rules | 8 | 0 | not started |
 | E2 the checker | 7 | 0 | not started |
@@ -38,18 +38,58 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
 
 (One row per dispatched card: card, time, the RED command, its exit code and failing line.)
 
+| Card | When run | RED command | Exit | Line |
+|---|---|---|---|---|
+| C1 | 2026-12-06 C0 | `test "$(node -p "require('./apps/desktop/package.json').version")" = 0.46.0` | 1 | (no output: the thing the check looks for is absent) |
+| E0.1 | 2026-12-06 C0 | `test -f scripts/name_term_guard.py && grep -q 'name-terms' scripts/verify.sh` | 1 | (no output: the thing the check looks for is absent) |
+| E2.1 | 2026-12-06 C0 | `test -f crates/codex-pack/Cargo.toml` | 1 | (no output: the thing the check looks for is absent) |
+| E0.4 | 2026-12-06 C0 | `grep -q 'packs-full' scripts/verify.sh && grep -q 'packs-full' .github/workflows/pr-tests.yml` | 1 | (no output: the thing the check looks for is absent) |
+| E0.3 | 2026-12-06 C0 | `test -s docs/stc/stc-46-rule-packs/artifacts/epic_0/baseline.md` | 1 | (no output: the thing the check looks for is absent) |
+| E0.MC | 2026-12-06 C0 | `test -s docs/stc/stc-46-rule-packs/artifacts/epic_0/E0.MC_cycle_receipt.md` | 1 | (no output: the thing the check looks for is absent) |
+| E0.2 | 2026-12-06 C0 | `test -f scripts/pack_shape_census.py && test -s docs/stc/stc-46-rule-packs/artifacts/epic_0/pack_a_shape.tsv` | 1 | (no output: the thing the check looks for is absent) |
+| E0.P | 2026-12-06 C0 | `test -s docs/stc/stc-46-rule-packs/artifacts/epic_0/run-plan.md` | 1 | (no output: the thing the check looks for is absent) |
+| E1.1 | 2026-12-06 C0 | `test -f docs/packs/schema/manifest.schema.json && test -f docs/packs/schema/record.schema.json` | 1 | (no output: the thing the check looks for is absent) |
+| E1.2 | 2026-12-06 C0 | `test -f docs/packs/formulas.md` | 1 | (no output: the thing the check looks for is absent) |
+| E1.3 | 2026-12-06 C0 | `test -f docs/packs/schema/kinds/creation_step.schema.json && test -f docs/packs/build-steps.md` | 1 | (no output: the thing the check looks for is absent) |
+| E1.4 | 2026-12-06 C0 | `test -f docs/packs/schema/layout.schema.json && test -f docs/packs/sheet-layout.md` | 1 | (no output: the thing the check looks for is absent) |
+| E1.5 | 2026-12-06 C0 | `test -f docs/packs/example/MANIFEST.json` | 1 | (no output: the thing the check looks for is absent) |
+| E1.6 | 2026-12-06 C0 | `test -f docs/packs/README.md && test -f docs/packs/ai-start-here.md && test -f docs/packs/versions.md && test -f docs/packs/safety.md` | 1 | (no output: the thing the check looks for is absent) |
+| E1.7 | 2026-12-06 C0 | `grep -qi '^#.*rule packs' README.md` | 1 | (no output: the thing the check looks for is absent) |
+| E1.MC | 2026-12-06 C0 | `test -s docs/stc/stc-46-rule-packs/artifacts/epic_1/E1.MC_cycle_receipt.md` | 1 | (no output: the thing the check looks for is absent) |
+| E2.2 | 2026-12-06 C0 | `grep -rqs 'fn manifest_' crates/codex-pack` | 2 | (no output: the thing the check looks for is absent) |
+| E2.3 | 2026-12-06 C0 | `grep -rqs 'fn records_' crates/codex-pack` | 2 | (no output: the thing the check looks for is absent) |
+| E2.4 | 2026-12-06 C0 | `grep -rqs 'fn links_' crates/codex-pack` | 2 | (no output: the thing the check looks for is absent) |
+| E2.5 | 2026-12-06 C0 | `grep -rqs 'Fix:' crates/codex-pack/src` | 2 | (no output: the thing the check looks for is absent) |
+| E2.6 | 2026-12-06 C0 | `grep -qs 'codex-pack-check' crates/codex-pack/Cargo.toml` | 2 | (no output: the thing the check looks for is absent) |
+| E2.MC | 2026-12-06 C0 | `test -s docs/stc/stc-46-rule-packs/artifacts/epic_2/E2.MC_cycle_receipt.md` | 1 | (no output: the thing the check looks for is absent) |
+
 ## Operator replies
 
 - 2026-12-05: *"Use the stc skill to build the package bit do not start it."* Package authored; not launched.
+- 2026-12-06 (the launch prompt; recorded by C0):
+  - **P-10:** the scope is ACCEPTED.
+  - **Q-7:** YES. Merge Run 0 into `develop` early, at E0.MC.
+  - **Q-3 to Q-6:** the defaults stand.
+  - **Q-1 / P-4** (the Pack A write grant, D-4) and **Q-2 / P-5 / P-6** (`PACK_A_REPO`, `PACK_A_TOKEN`): NOT given
+    yet. They do not block launch. They hold only E4.1 and E6.5.
+  - **§1 item 9 (worktrees):** `stc-46-intake`, `stc45-main` and `tranche-45` are known leftovers (STC-45 is
+    merged). Named exceptions; not removed.
+  - **Session plan:** this session does C0, Run 0 and Run A, then stops and hands over a prompt for Run B.
+  - **After E0.MC:** the lead opens and merges the Run 0 PR, watches the `develop` publish, makes
+    `.worktrees/stc-47-intake` from `origin/develop`, and notifies the operator. The run never writes in that tree.
 
 ## Operator questions
 
-The pre-launch questions are `risks-and-open-questions.md §2` (Q-1 to Q-6). Q-1 and Q-2 block launch.
+The pre-launch questions are `risks-and-open-questions.md §2` (Q-1 to Q-7). Q-3 to Q-7 are answered (see
+`## Operator replies`). **Open: Q-1 (P-4) and Q-2 (P-5, P-6): they hold E4.1 and E6.5, not launch.** When the keys
+come, the operator runs (the real repo value is given in chat only, never written here):
+`gh secret set PACK_A_REPO --body "$PACK_A_REPO"` and `gh secret set PACK_A_TOKEN --body "$PACK_A_TOKEN"`.
 
 ## Cycle log
 
 | Card | Date | Status | SHA | Receipt |
 |---|---|---|---|---|
+| C0 | 2026-12-06 | complete | (next commit names it) | `artifacts/cycle_0/C0_cycle_receipt.md` |
 
 ## Open blockers
 

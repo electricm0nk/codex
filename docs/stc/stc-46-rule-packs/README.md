@@ -1,6 +1,6 @@
 ---
 title: STC-46 — Rule Packs — Release Package
-status: planning — authored 2026-12-05; scope not accepted; not launched
+status: launched 2026-12-06 — scope ACCEPTED by the operator (P-10)
 bundle_id: STC-46
 slug: rule-packs
 scope: docs/stc/stc-46-rule-packs
@@ -22,8 +22,8 @@ date: 2026-12-05
 > is the *how*. Five runs (0: the files STC-47 also edits, first, so STC-47 can start; A: the rules and the checker; B: the engine, Pack A, the import; C: a character from a
 > pack; D: closure).
 >
-> **Not launched.** Operator, 2026-12-05: *"Use the stc skill to build the package bit do not start it."* Launch
-> waits for the operator's acceptance of `scope-draft.md` and the prerequisites in `technical-requirements.md §1`.
+> **Launched 2026-12-06.** The operator accepted `scope-draft.md` (P-10) and said yes to Q-7. The Pack A write
+> grant (Q-1, P-4) and the Pack A keys (Q-2, P-5, P-6) are not given yet: they hold E4.1 and E6.5, not launch.
 
 This folder is the canonical surface for STC-46, built to the STC standard (the global `stc-bundle-authoring`
 chassis and `stc-codex-overlay`).
@@ -105,7 +105,7 @@ before the retrospective and before the PR, and reports what is short with the c
 
 ## 7. Launch readiness
 
-Not ready. Open before launch: the operator's acceptance of `scope-draft.md` (P-10); STC-45 merged (P-1); the
-operator's answers or acceptance of the defaults in `decisions.md §5` (D-1 to D-20), above all D-4 (write scope in
-the Pack A repo) and the CI secrets of P-6. Every placeholder is resolved or has a named resolution point
+Launched 2026-12-06: scope accepted (P-10); STC-45 merged (P-1); the defaults of `decisions.md §5` stand (Q-3 to
+Q-6). Still open: D-4 (write scope in the Pack A repo, P-4) and the keys of P-5 and P-6; they hold E4.1 and E6.5,
+not launch. Every placeholder is resolved or has a named resolution point
 (`workflow-instruction.md §9`; C0 runs the gate).

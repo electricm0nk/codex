@@ -307,6 +307,27 @@ R-13: the full verify and the three systems' print golden tests against E0.3's b
 
 ## E7 — closure
 
-E7.1 final scan, retrospective, sweep (fable). E7.2 release notes and pointer (sonnet). E7.3 architecture docs:
-a new page `docs/architecture/rule-packs.md` and the pages for print and saved characters (opus). E7.4 graphify,
-last (sonnet). E7.5 PR, merge, watch the publish (fable). Procedure: `workflow-instruction.md §11`.
+Procedure: `workflow-instruction.md §11` (the order is binding). One section per card, so the run script finds each.
+
+### E7.1 — Final scan, retrospective, sweep (fable)
+`workflow-instruction.md §11` steps 1 to 3.
+**Acceptance:** every gate of `acceptance-and-verification.md §1` holds; `docs/retro/rule-packs-retrospective.md`
+exists and `references/README.md` cites it; the sweep's found and removed counts are in the receipt.
+
+### E7.2 — Release notes and pointer (sonnet)
+`workflow-instruction.md §11` step 4.
+**Acceptance:** `release-notes.md` holds no `STC-46 INTERIM NOTES`; `python3 tools/release/resolve_release_notes.py
+--repo-root .` prints its path.
+
+### E7.3 — Architecture docs (opus)
+`workflow-instruction.md §11` step 5: a new page `docs/architecture/rule-packs.md` and the pages for print and
+saved characters.
+**Acceptance:** the truth-up receipt and the claims critic's receipt are in `receipts.md §3`.
+
+### E7.4 — Graphify, last (sonnet)
+`workflow-instruction.md §11` step 6.
+**Acceptance:** the graphify receipt is in `receipts.md §3`; the tree is clean and equals `origin/tranche-46`.
+
+### E7.5 — PR, merge, watch the publish (fable; `gate`)
+`workflow-instruction.md §11` steps 7 and 8.
+**Acceptance:** the PR is merged; the `develop` run of `publish-tester-release.yml` is green on all three OSes.
