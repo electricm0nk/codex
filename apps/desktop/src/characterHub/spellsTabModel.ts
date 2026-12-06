@@ -369,6 +369,17 @@ function spellbookRoom(bounds: Map<number, number>, added: number[], level: numb
  * (the engine's `max_power_level` row); a level only its powers reach is headed "Power level N".
  * Its power points and powers known are the Powers lines (`powerLines`), not a per-level line.
  */
+/**
+ * The tab's first sentence. Without the snapshot's spellbook block no save DC is shown, so it says so;
+ * it names spells per day as missing only when no section prints an engine per-day line.
+ */
+export function spellsTabOpening(sections: readonly SpellLevelSection[], hasSpellbook: boolean): string {
+  const lead = 'Spells this character knows, from the real spell catalog.';
+  if (hasSpellbook) return `${lead} Save DCs and slot totals below are real computed values.`;
+  const perDayShown = sections.some((section) => section.perDay.length > 0);
+  return `${lead} ${perDayShown ? 'Save DCs are' : 'Save DCs and spells per day are'} not shown for this build yet.`;
+}
+
 export function spellLevelSections(
   resolved: ResolvedSpellEntry[],
   explanations: readonly ExplanationDto[],

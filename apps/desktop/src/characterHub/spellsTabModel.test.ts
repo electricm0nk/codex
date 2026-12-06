@@ -10,6 +10,7 @@ import {
   spellLevelSections,
   spellSourceClassIds,
   spellbookClass,
+  spellsTabOpening,
 } from './spellsTabModel';
 import type { ProgressionLedgerDto } from '../boundary/listProgressionLedger';
 import type { ExplanationDto } from '../boundary/loadSavedCharacterDetail';
@@ -528,6 +529,22 @@ function verifiesAWizardTabHoldsPerDayNumbersBookRoomAndMarksACopiedSpellItCanno
   assertEqual(describeSpellAcquisition(shield), 'Known · Wizard · added to the spellbook', 'an added spell reads so');
 }
 
+/** The tab's first sentence names only what the tab does not show: never slot totals above engine per-day lines. */
+function verifiesTheOpeningSentenceDoesNotDenyThePerDayNumbersUnderIt() {
+  const explanations = [engineRow('class_spell.wizard.total_spells_per_day.spell_level_1', 3)];
+  const sections = spellLevelSections([], explanations);
+  assertEqual(sections[0].perDay.join('|'), 'Wizard: 3 per day', 'the tab prints a per-day line');
+  const opening = spellsTabOpening(sections, false);
+  assert(!/slot totals/i.test(opening), `with a per-day line the opening does not deny it: "${opening}"`);
+  assertEqual(opening, 'Spells this character knows, from the real spell catalog. Save DCs are not shown for this build yet.', 'only the missing save DC is named');
+  assertEqual(
+    spellsTabOpening([], false),
+    'Spells this character knows, from the real spell catalog. Save DCs and spells per day are not shown for this build yet.',
+    'with no per-day line, both missing numbers are named'
+  );
+  assertEqual(spellsTabOpening(sections, true), 'Spells this character knows, from the real spell catalog. Save DCs and slot totals below are real computed values.', 'a build with a save DC block keeps its line');
+}
+
 /** The same test for a Magus 4 (E8.1's spellbook kind), its ids namespaced by its book. */
 function verifiesAMagusTabHoldsPerDayNumbersAndMarksACopiedSpellItCannotCastYet() {
   const explanations = [
@@ -675,6 +692,7 @@ async function main() {
   verifiesAnEmptyCatalogStillRendersEverySelectionAsRawIds();
   verifiesTheSourceClassLabelIsTheServedRosterLabel();
   verifiesTheItemsSectionReadsEachItemSpellEngineRowVerbatim();
+  verifiesTheOpeningSentenceDoesNotDenyThePerDayNumbersUnderIt();
 }
 
 main().catch((error: unknown) => {

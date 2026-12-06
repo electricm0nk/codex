@@ -91,6 +91,7 @@ import {
   describeSpellSchoolAndLevel,
   resolveSelectedSpellEntries,
   spellLevelSections,
+  spellsTabOpening,
   spellSourceClassIds,
   spellbookClass,
 } from './spellsTabModel';
@@ -1150,10 +1151,7 @@ function SpellsTab(props: {
   return (
     <div>
       <p style={{ color: 'var(--color-text-muted)', fontSize: '0.72rem', margin: '0 0 0.4rem', textAlign: 'center' }}>
-        Spells this character knows, from the real spell catalog.
-        {spellbook === undefined
-          ? ' Save DCs and slot totals are not computed for this build yet.'
-          : ' Save DCs and slot totals below are real computed values.'}
+        {spellsTabOpening(sections, spellbook !== undefined)}
       </p>
 
       {spellbook === undefined ? null : (
