@@ -744,8 +744,9 @@ fn ability_index(a: Ability) -> usize {
 /// more). A level with no record (a file saved before it) is only recorded: the final scores already
 /// hold it, so stating it moves none. Refused by name: a level not due, not four different scores, and
 /// a change that reaches a later due level with no record.
-/// shortcut: the step stored for a level stated from "not recorded" is read from the final score (2, or
-/// 1 above 18); a score raised twice or by a pick keeps that estimate until the player changes the level.
+/// A step stated from "not recorded" is read from the final score (2, or 1 above 18); at 18 or more that
+/// is a guess, so the level is marked estimated and a change that would undo it is refused by name.
+/// shortcut: below 18 the estimate (+2) is taken as exact; a score also moved by a pick is not told apart.
 fn replay_increases(input: &CharacterInput, requested: &[SfIncreaseDto]) -> Result<CharacterInput, DiagnosticDto> {
     let level = character_level(input);
     let saved = recorded_increases(input);
@@ -768,12 +769,25 @@ fn replay_increases(input: &CharacterInput, requested: &[SfIncreaseDto]) -> Resu
     let from = wanted.iter().filter(|(l, a)| saved.get(*l).is_some_and(|s| !same(a, s))).map(|(l, _)| *l).min();
     let mut out = input.clone();
     let mut records = saved.clone();
+    let mut estimated: BTreeSet<u8> = input
+        .chosen
+        .selected_choices
+        .iter()
+        .filter(|c| c.choice_set_id == INCREASE_ESTIMATED)
+        .filter_map(|c| c.selection_id.parse().ok())
+        .collect();
     if let Some(from) = from {
         let due: Vec<u8> = INCREASE_LEVELS.iter().copied().filter(|l| (from..=level).contains(l)).collect();
         if let Some(missing) = due.iter().find(|l| !saved.contains_key(l)) {
             return Err(problem(
                 REFUSED_INCREASE_NOT_RECORDED,
                 format!("the level {from} increase cannot change: the level {missing} increase is not recorded (state it first)"),
+            ));
+        }
+        if let Some(guess) = due.iter().find(|l| estimated.contains(l)) {
+            return Err(problem(
+                REFUSED_INCREASE_ESTIMATED,
+                format!("the level {from} increase cannot change: the level {guess} increase was stated from a file saved before the record, and its steps are not exact"),
             ));
         }
         let mut scores = finals(input);
@@ -797,9 +811,13 @@ fn replay_increases(input: &CharacterInput, requested: &[SfIncreaseDto]) -> Resu
     }
     let now = finals(input);
     for (l, abilities) in wanted.iter().filter(|(l, _)| !saved.contains_key(*l)) {
+        if abilities.iter().any(|a| now[ability_index(*a)] >= 18) {
+            estimated.insert(*l);
+        }
         records.insert(*l, abilities.iter().map(|a| (*a, sf_abilities::increase_term(now[ability_index(*a)] - 2, *l).value)).collect());
     }
-    out.chosen.selected_choices.retain(|c| !c.choice_set_id.starts_with(&format!("{INCREASE_RECORD}.")));
+    out.chosen.selected_choices.retain(|c| c.choice_set_id != INCREASE_ESTIMATED && !c.choice_set_id.starts_with(&format!("{INCREASE_RECORD}.")));
+    out.chosen.selected_choices.extend(estimated.iter().map(|l| SelectedChoice { choice_set_id: INCREASE_ESTIMATED.into(), selection_id: l.to_string() }));
     for (l, record) in &records {
         out.chosen
             .selected_choices
