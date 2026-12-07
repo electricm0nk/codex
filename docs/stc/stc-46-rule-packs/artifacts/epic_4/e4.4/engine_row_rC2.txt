@@ -1,0 +1,15 @@
+# E4.4 run rC2: the engine row of the node's target derived value, before and after the Pack A record change.
+# Probe: engine_row_probe/ (a scratch crate on crates/formula-sheet `pack_rows`, built outside this repo with
+# CARGO_TARGET_DIR=$HOME/cargo-target/stc46-packa-probe, deleted after). Arguments: the Pack A checkout,
+# the creation step's 1-point pick list, the in-reach node, the target row's id (the derived value's name).
+# It prints counts and masked part labels only. Run inside the Pack A folder.
+
+== before: Pack A pack-rules-1 9714c6ed2af1 (= v0.2.0)
+not picked: row present; parts 1; part labels ["other"]
+picked: row present; parts 1; part labels ["other"]
+row value changed by the pick: false
+
+== after: Pack A pack-rules-1 8a31c1ad2e52 (= v0.2.1)
+not picked: row present; parts 1; part labels ["other"]
+picked: row present; parts 2; part labels ["other", "<the picked record>"]
+row value changed by the pick: true
