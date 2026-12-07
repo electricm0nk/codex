@@ -15,8 +15,8 @@ status: launched 2026-12-06
 | Epic | Cards | Complete | Status |
 |---|---|---|---|
 | C package and chores | 2 | 2 | complete |
-| E0 instruments | 8 | 7 | in progress (E0.6 discovered by E1.MC) |
-| E1 the pack rules | 8 | 7 | E1.MC blocked-escalated (`## Open blockers`) |
+| E0 instruments | 8 | 8 | complete |
+| E1 the pack rules | 8 | 8 | complete |
 | E2 the checker | 8 | 7 | in progress (E2.MC) |
 | E3 the formula-sheet engine | 6 | 0 | not started |
 | E4 Pack A meets the rules | 4 | 0 | not started |
@@ -36,6 +36,7 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
 | 0 (`runTag: r0`) | 2026-12-06 (the launch date) | `artifacts/cycle_0/workflow.js` at `f4d0a9a817` | C1, E0.1, E2.1, E0.4, E0.3, E0.MC; E0.2 beside it | `wf_9570959d-bfd` |
 | A (`runTag: rA`) | 2026-12-06, after the Run 0 PR #439 merged as `354fa5e310` | `artifacts/cycle_0/workflow.js` at this commit | E0.5, E0.P, E1.1 to E1.7, E1.MC, E2.2 to E2.6, E2.MC | `wf_da655485-642` |
 | A, second run (`runTag: rA2`) | 2026-12-06, after `wf_da655485-642` returned (14 complete; E1.MC blocked-escalated) | `artifacts/cycle_0/workflow.js` at this commit | E0.6, E2.7 (the two cards E1.MC found) | `wf_5bd7cc8f-c60` |
+| A, third run (`runTag: rA3`) | 2026-12-06, after the operator's second ruling | `artifacts/cycle_0/workflow.js` at this commit | E2.MC | (written in the next commit) |
 
 ## Dispatch log
 
@@ -83,6 +84,7 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
 | E0.5 | 2026-12-06 Run A | `python3 scripts/files_you_own.py docs/stc/stc-46-rule-packs/kanban.md \| sed 's/^/+/' \| python3 scripts/name_term_guard.py --scan-stdin >/dev/null 2>&1` | 1 | (no output: the thing the check looks for is absent) |
 | E0.6 | 2026-12-06 Run A, second run | `test -n "$(ls "$(git rev-parse --git-common-dir)/hooks" \| grep -v sample)"` | 1 | (no output: the thing the check looks for is absent) |
 | E2.7 | 2026-12-06 Run A, second run | `test -s docs/stc/stc-46-rule-packs/artifacts/epic_2/E2.7_cycle_receipt.md` | 1 | (no output: the thing the check looks for is absent) |
+| E2.MC | 2026-12-06 Run A, third run | `test -s docs/stc/stc-46-rule-packs/artifacts/epic_2/E2.MC_cycle_receipt.md` | 1 | (no output: the thing the check looks for is absent) |
 
 ## Operator replies
 
@@ -108,6 +110,14 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
   - **STC-47 MAY CUT FROM develop AT 354fa5e310acdc9f494972edb72f8d2a3d06674d**
   - **STC-47 WORKTREE: .worktrees/stc-47-intake AT 354fa5e310acdc9f494972edb72f8d2a3d06674d**
   - The lead never writes in that tree and does not wait for STC-47.
+- 2026-12-06 (after Run A, E1.MC's blocker): the operator answered **"1"** = **Accept** for commit `bcc55d4581`
+  too. It stays in history. Lead check: 163 of 166 non-empty lines of the `develop` README are in the stored line,
+  so the 4 hits are text `develop` already holds. G-K now leaves out both accepted commits; its three ranges each
+  exit 0. E1.MC's second condition is met: E2.7 is complete and
+  `awk -F'\t' '$8=="NO"' artifacts/epic_2/e2.7/doc_rule_probe.tsv | wc -l` prints 0 (of 39 rows). The lead set
+  the E1.MC row to `complete`.
+- 2026-12-06: the STC-47 lead session asked for two shared-list entries and the pointer rule; added in
+  `epic-breakdown.md §0` (commit `20e3962f84`). A peer request, not an operator ruling.
 
 ## Operator questions
 
@@ -200,7 +210,7 @@ come, the operator runs (the real repo value is given in chat only, never writte
 
 ## Open blockers
 
-- **E1.MC (2026-12-06) — a guarded word in a pushed commit, again; an operator history decision is needed**
+- **CLEARED 2026-12-06 by the operator's answer (accept) and by E2.7, see `## Operator replies`.** Was: **E1.MC (2026-12-06) — a guarded word in a pushed commit, again; an operator history decision is needed**
   (`risks-and-open-questions.md §3`, first row). Commit `bcc55d4581` (E1.7) on `origin/tranche-46` added
   `artifacts/epic_1/e1.7/red.txt`, whose line 9 is a failed assertion that printed the whole repo README: 4 hits
   (2 hashes), 0 key shapes. The README on `origin/develop` holds the same 4
