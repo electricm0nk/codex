@@ -185,6 +185,7 @@ come, the operator runs (the real repo value is given in chat only, never writte
 | E2.MC | 2026-12-06 | complete | `307e94f939` + `25d3032a7a` + (this commit) | `artifacts/epic_2/E2.MC_cycle_receipt.md` |
 | E3.1 | 2026-12-07 | complete | `8d1734da14` + (this commit) | `artifacts/epic_3/E3.1_cycle_receipt.md` |
 | E3.2 | 2026-12-07 | complete | `68c9c36be5` + (this commit) | `artifacts/epic_3/E3.2_cycle_receipt.md` |
+| E5.1 | 2026-12-07 | complete | `8b6aa43bf5` + (this commit) | `artifacts/epic_5/E5.1_cycle_receipt.md` |
 
 ## Epic reports
 
