@@ -59,6 +59,8 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
 | C1 | 2026-12-07 | complete | 4cc84056f2 | `artifacts/cycle_0/C1_cycle_receipt.md` |
 | E0.2 | 2026-12-07 | complete | 5918e3bdf2 | `artifacts/epic_0/E0.2_cycle_receipt.md` |
 
+- 2026-12-07 - Run A5, card E0.P close (stc47-e0.p-close): complete at decde40d03; receipt `artifacts/epic_0/E0.P_cycle_receipt.md` (close section); refuters criterion and damage both `points: []`; board read exit 0.
+
 ## TODO
 
 All 58 cards (source: `kanban.md`). Launch waits for the operator's go in `## Operator replies`.
