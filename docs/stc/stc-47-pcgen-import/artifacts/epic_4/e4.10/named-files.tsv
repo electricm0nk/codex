@@ -18,6 +18,7 @@ crates/codex-ingest/src/pcgen_import/cache_gen/spell_lane_dump.rs	registration:s
 crates/codex-ingest/src/pcgen_import/corpus_literal_sweep.rs	mention	a comment, a record id, a test fixture or a test of one record
 crates/codex-ingest/src/pcgen_import/pool_member_tokens.rs	mention	a comment, a record id, a test fixture or a test of one record
 crates/codex-ingest/src/pcgen_import/sheet_rule/ctx.rs	mention	a comment, a record id, a test fixture or a test of one record
+crates/codex-ingest/src/pcgen_import/system_books.rs	registration:book_table	the one book table (BOOK_DIRS) this card made; it took the place of the gate, which now reads it and names no book
 crates/codex-ingest/src/pcgen_import/wiring_class.rs	mention	a comment, a record id, a test fixture or a test of one record
 crates/codex-ingest/tests/sheet_rule_convert_gate.rs	mention	a comment, a record id, a test fixture or a test of one record
 scripts/card15_reconcile.py	mention	a comment, a record id, a test fixture or a test of one record
@@ -25,7 +26,6 @@ scripts/coverage_ledger.py	mention	a comment, a record id, a test fixture or a t
 scripts/observer/pf1e_dashboard_producer.py	registration-unchecked	a report list of a subset of the books (15 held books are not in it); not a list every book joins
 scripts/oracle_harness/bucket_v_parity.py	registration-unchecked	a parity harness .pcc map of a subset of the books (12 held books are not in it)
 scripts/pi_final_disposition.py	mention	a comment, a record id, a test fixture or a test of one record
-scripts/supersession_register_gate.py	registration:book_table	its own book map was the second hand list; this card makes it read the one table (registration:book_table)
 scripts/tests/test_generic_ingest_remediation.py	mention	a comment, a record id, a test fixture or a test of one record
 scripts/tests/test_pi_redaction.py	mention	a comment, a record id, a test fixture or a test of one record
 scripts/tests/test_pi_term_normalization_and_copy_inheritance.py	mention	a comment, a record id, a test fixture or a test of one record

@@ -2,23 +2,203 @@
  "card": "E4.10",
  "sha_code": "50aa4deb8cfb3893275696958606f55c732d4355",
  "runs": [
-  {"command": "scripts/run_tests.sh -- cargo run --locked -p codex-ingest --bin sheet_rule_convert -- --check", "when": "before any edit", "sha": "cadb95e2e152277945eacd6349cf35546397ee97", "exit": 0, "line": "records=49450 converted=49450 refused=0 rules=75540 var_tables=6350 verdict=PASS", "host": "local: test-01 held, test-02 held", "log": "$HAND/logs/check-before.log (door id 20261207T131312Z-4126130)"},
-  {"command": "scripts/run_tests.sh -- cargo run --locked -p codex-ingest --bin sheet_rule_convert -- --check", "when": "after", "sha": "50aa4deb8cfb3893275696958606f55c732d4355", "exit": 0, "line": "records=49450 converted=49450 refused=0 rules=75540 var_tables=6350 verdict=PASS; 19 per-kind lines equal to before", "host": "local: test-01 held, test-02 held", "log": "$HAND/logs/check-after.log (door id 20261207T140452Z-357348)"},
-  {"command": "scripts/run_tests.sh -- cargo test --locked --no-fail-fast -p codex-ingest", "sha": "50aa4deb8cfb3893275696958606f55c732d4355", "exit": 0, "line": "177 suites; 1863 passed; 0 failed; 84 ignored (summed over every 'test result' line, awk and Python agree)", "host": "local: test-01 held, test-02 held", "log": "$HAND/logs/test-codex-ingest.log (door id 20261207T133627Z-144594)"},
-  {"command": "cargo clippy --locked -p codex-ingest --tests", "sha": "working tree before the first commit (same content as 50aa4deb8c)", "exit": 0, "line": "0 warnings", "host": "local", "log": "$HAND/logs/clippy-root.log"},
-  {"command": "bash scripts/verify.sh --quick", "sha": "46c2c1ca0d", "exit": 0, "line": "RESULT: PASS (--quick subset only); 41 stages PASS, 0 FAIL, 0 SKIP", "host": "local: test-01 held, test-02 sync failed (guest disk full)", "log": "$HAND/logs/verify-quick.log (door id 20261207T141917Z-412658)"},
-  {"command": "python3 -m unittest scripts/tests/test_book_onboarding_check.py", "exit": 0, "line": "Ran 8 tests OK", "host": "local"},
-  {"command": "python3 -m unittest scripts/tests/test_book_inventory_producer.py", "exit": 0, "line": "Ran 5 tests OK", "host": "local"},
-  {"command": "python3 -m unittest scripts/tests/test_supersession_register_gate.py", "exit": 0, "line": "Ran 18 tests OK", "host": "local"},
-  {"command": "python3 -m unittest scripts/tests/test_book_census.py", "exit": 0, "line": "Ran 4 tests OK", "host": "local"},
-  {"command": "python3 -m unittest scripts/tests/test_class_spell_census.py", "exit": 0, "line": "Ran 10 tests OK", "host": "local"},
-  {"command": "python3 -m unittest scripts/tests/test_derive_spell_range_fixtures.py", "exit": 0, "line": "Ran 6 tests OK (skipped=1)", "host": "local"},
-  {"command": "python3 -m unittest scripts/tests/test_census_independent.py", "exit": 0, "line": "Ran 28 tests OK", "host": "local"},
-  {"command": "python3 scripts/supersession_register_gate.py", "exit": 0, "line": "OK: every entry proves same-object field equality and clears both guards", "host": "local"},
-  {"command": "python3 scripts/book_census.py --check", "exit": 0, "line": "rows=186 ... our_folders=38 mapped_rows=38", "host": "local"},
-  {"command": "python3 scripts/book_inventory_producer.py --check --out docs/work-inventory.pathfinder-1e-added.json", "exit": 0, "line": "OK docs/work-inventory.pathfinder-1e-added.json books=0", "host": "local"},
-  {"command": "python3 scripts/book_onboarding_check.py <one unheld oracle book>", "exit": 1, "line": "14 fault lines, 4 count lines", "host": "local", "log": "$HAND/logs/acceptance-new-book.tsv"},
-  {"command": "python3 scripts/book_onboarding_check.py <the 38 table books>", "exit": 1, "line": "25 books with a fault, 63 fault lines; 13 books exit 0", "host": "local", "log": "artifacts/epic_4/e4.10/held-38-report.tsv"}
+  {
+   "command": "scripts/run_tests.sh -- cargo run --locked -p codex-ingest --bin sheet_rule_convert -- --check",
+   "when": "before any edit",
+   "sha": "cadb95e2e152277945eacd6349cf35546397ee97",
+   "exit": 0,
+   "line": "records=49450 converted=49450 refused=0 rules=75540 var_tables=6350 verdict=PASS",
+   "host": "local: test-01 held, test-02 held",
+   "log": "$HAND/logs/check-before.log (door id 20261207T131312Z-4126130)"
+  },
+  {
+   "command": "scripts/run_tests.sh -- cargo run --locked -p codex-ingest --bin sheet_rule_convert -- --check",
+   "when": "after",
+   "sha": "50aa4deb8cfb3893275696958606f55c732d4355",
+   "exit": 0,
+   "line": "records=49450 converted=49450 refused=0 rules=75540 var_tables=6350 verdict=PASS; 19 per-kind lines equal to before",
+   "host": "local: test-01 held, test-02 held",
+   "log": "$HAND/logs/check-after.log (door id 20261207T140452Z-357348)"
+  },
+  {
+   "command": "scripts/run_tests.sh -- cargo test --locked --no-fail-fast -p codex-ingest",
+   "sha": "50aa4deb8cfb3893275696958606f55c732d4355",
+   "exit": 0,
+   "line": "177 suites; 1863 passed; 0 failed; 84 ignored (summed over every 'test result' line, awk and Python agree)",
+   "host": "local: test-01 held, test-02 held",
+   "log": "$HAND/logs/test-codex-ingest.log (door id 20261207T133627Z-144594)"
+  },
+  {
+   "command": "cargo clippy --locked -p codex-ingest --tests",
+   "sha": "working tree before the first commit (same content as 50aa4deb8c)",
+   "exit": 0,
+   "line": "0 warnings",
+   "host": "local",
+   "log": "$HAND/logs/clippy-root.log"
+  },
+  {
+   "command": "bash scripts/verify.sh --quick",
+   "sha": "46c2c1ca0d",
+   "exit": 0,
+   "line": "RESULT: PASS (--quick subset only); 41 stages PASS, 0 FAIL, 0 SKIP",
+   "host": "local: test-01 held, test-02 sync failed (guest disk full)",
+   "log": "$HAND/logs/verify-quick.log (door id 20261207T141917Z-412658)"
+  },
+  {
+   "command": "python3 -m unittest scripts/tests/test_book_onboarding_check.py",
+   "exit": 0,
+   "line": "Ran 8 tests OK",
+   "host": "local"
+  },
+  {
+   "command": "python3 -m unittest scripts/tests/test_book_inventory_producer.py",
+   "exit": 0,
+   "line": "Ran 5 tests OK",
+   "host": "local"
+  },
+  {
+   "command": "python3 -m unittest scripts/tests/test_supersession_register_gate.py",
+   "exit": 0,
+   "line": "Ran 18 tests OK",
+   "host": "local"
+  },
+  {
+   "command": "python3 -m unittest scripts/tests/test_book_census.py",
+   "exit": 0,
+   "line": "Ran 4 tests OK",
+   "host": "local"
+  },
+  {
+   "command": "python3 -m unittest scripts/tests/test_class_spell_census.py",
+   "exit": 0,
+   "line": "Ran 10 tests OK",
+   "host": "local"
+  },
+  {
+   "command": "python3 -m unittest scripts/tests/test_derive_spell_range_fixtures.py",
+   "exit": 0,
+   "line": "Ran 6 tests OK (skipped=1)",
+   "host": "local"
+  },
+  {
+   "command": "python3 -m unittest scripts/tests/test_census_independent.py",
+   "exit": 0,
+   "line": "Ran 28 tests OK",
+   "host": "local"
+  },
+  {
+   "command": "python3 scripts/supersession_register_gate.py",
+   "exit": 0,
+   "line": "OK: every entry proves same-object field equality and clears both guards",
+   "host": "local"
+  },
+  {
+   "command": "python3 scripts/book_census.py --check",
+   "exit": 0,
+   "line": "rows=186 ... our_folders=38 mapped_rows=38",
+   "host": "local"
+  },
+  {
+   "command": "python3 scripts/book_inventory_producer.py --check --out docs/work-inventory.pathfinder-1e-added.json",
+   "exit": 0,
+   "line": "OK docs/work-inventory.pathfinder-1e-added.json books=0",
+   "host": "local"
+  },
+  {
+   "command": "python3 scripts/book_onboarding_check.py <one unheld oracle book>",
+   "exit": 1,
+   "line": "14 fault lines, 4 count lines",
+   "host": "local",
+   "log": "$HAND/logs/acceptance-new-book.tsv"
+  },
+  {
+   "command": "python3 scripts/book_onboarding_check.py <the 38 table books>",
+   "exit": 1,
+   "line": "25 books with a fault, 63 fault lines; 13 books exit 0",
+   "host": "local",
+   "log": "artifacts/epic_4/e4.10/held-38-report.tsv"
+  }
  ],
- "not_run": ["desktop workspace tests: no desktop file changed and no desktop file names a changed symbol (git grep, 0 lines)", "verify.sh full gate: a merge check's"]
+ "not_run": [
+  "desktop workspace tests: no desktop file changed and no desktop file names a changed symbol (git grep, 0 lines)",
+  "verify.sh full gate: a merge check's"
+ ],
+ "sha_fix": "cfd845ff4ab7bcb65928b9a6e4324ce99e3ac9ab",
+ "fix_stage_runs": [
+  {
+   "command": "python3 -m unittest scripts/tests/test_book_inventory_producer.py",
+   "sha": "cfd845ff4ab7bcb65928b9a6e4324ce99e3ac9ab",
+   "exit": 0,
+   "line": "Ran 9 tests OK",
+   "host": "local",
+   "red": "before the producer change: FAILED (failures=1, errors=3), $HAND/logs/fix-red-producer-test.log"
+  },
+  {
+   "command": "python3 -m unittest scripts/tests/test_book_onboarding_check.py",
+   "exit": 0,
+   "line": "OK",
+   "host": "local"
+  },
+  {
+   "command": "python3 -m unittest scripts/tests/test_census_independent.py",
+   "exit": 0,
+   "line": "OK",
+   "host": "local"
+  },
+  {
+   "command": "python3 -m unittest scripts/tests/test_supersession_register_gate.py",
+   "exit": 0,
+   "line": "OK",
+   "host": "local"
+  },
+  {
+   "command": "python3 scripts/book_inventory_producer.py --agreement $HAND/fix-agreement.tsv",
+   "exit": 0,
+   "line": "19 kinds, 49450 frozen units, frozen_only 0, produced_only 0, fields_differ 0; trap counts differ in 0 of 38 books",
+   "host": "local",
+   "log": "artifacts/epic_4/e4.10/producer-agreement.tsv"
+  },
+  {
+   "command": "jq keys of docs/work-inventory.json vs the producer's (kind,book,file,line,id), comm -3",
+   "exit": 0,
+   "line": "49450 and 49450 lines, 0 differ",
+   "host": "local"
+  },
+  {
+   "command": "python3 $HAND/population.py $HAND/fix-population.tsv",
+   "exit": 0,
+   "line": "148 unheld books: 143 ok, 4 refused_unclassified (other publishers), 1 no_rows",
+   "host": "local"
+  },
+  {
+   "command": "produce() for the two E4.11 books on an in-memory table",
+   "exit": 0,
+   "line": "2 books produced, rows == sum of dispositions for both",
+   "host": "local",
+   "log": "$HAND/logs/fix-e4.11-books-produce.log"
+  },
+  {
+   "command": "python3 scripts/book_inventory_producer.py --check --out docs/work-inventory.pathfinder-1e-added.json",
+   "exit": 0,
+   "line": "OK docs/work-inventory.pathfinder-1e-added.json books=0",
+   "host": "local"
+  },
+  {
+   "command": "python3 scripts/book_onboarding_check.py <the 38 table books>",
+   "exit": 1,
+   "line": "byte-equal to held-38-report.tsv",
+   "host": "local"
+  },
+  {
+   "command": "scripts/run_tests.sh -- bash scripts/verify.sh --quick",
+   "sha": "cfd845ff4ab7bcb65928b9a6e4324ce99e3ac9ab",
+   "exit": 0,
+   "line": "RESULT: PASS (--quick subset only); 41 PASS, 0 FAIL; 0 'test result: FAILED' lines; root-lib 3284 passed",
+   "host": "local: second attempt, test-01 held, test-02 sync failed (guest disk full, not reset); the first attempt (test-01 sync failed on a full disk) waited 2400 s on the 3-cargo limit and ran nothing (door exit: nothing was run)",
+   "log": "$HAND/logs/fix-verify-quick.log"
+  }
+ ],
+ "fix_stage_not_run": [
+  "cargo: no .rs file changed in the fix stage, so no clippy and no crate suite; sheet_rule_convert --check not re-run (the added inventory still holds 0 books, so the converter's input is unchanged)"
+ ]
 }
