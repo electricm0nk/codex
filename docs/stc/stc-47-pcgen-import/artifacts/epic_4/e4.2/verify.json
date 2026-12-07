@@ -1,0 +1,102 @@
+{
+  "card": "E4.2",
+  "sha": "d361b5ba7e",
+  "rows": [
+    {
+      "cmd": "scripts/run_tests.sh -- cargo test --locked --lib -- rules_core::pilot_compute::multiclass_fold::tests::",
+      "exit": 0,
+      "passed": "test result: ok. 12 passed; 0 failed; 1 ignored",
+      "host": "guest test-01",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.2/logs/green-fast.log",
+      "sha": "cadb95e2e1 + uncommitted change (=  code)"
+    },
+    {
+      "cmd": "MULTICLASS_MEMBERS_OUT=... RUN_TESTS_GUESTS= scripts/run_tests.sh -- cargo test --locked --lib -- --ignored --exact rules_core::pilot_compute::multiclass_fold::tests::every_census_class_at_levels_1_to_20_is_asked_whether_it_joins_a_two_class_mix --nocapture",
+      "exit": 0,
+      "passed": "test result: ok. 1 passed; 0 failed",
+      "host": "local: writes the TSV",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.2/logs/census.log",
+      "sha": " code"
+    },
+    {
+      "cmd": "scripts/run_tests.sh -- cargo test --locked --lib -- --ignored --exact rules_core::class_census::tests::f3c_carriers_named_through_at_least_any_and_not_reach_the_engine",
+      "exit": 0,
+      "passed": "test result: ok. 1 passed; 0 failed",
+      "host": "local: test-01 and test-02 held",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.2/logs/f3c.log",
+      "sha": " code"
+    },
+    {
+      "cmd": "scripts/run_tests.sh -- cargo test --locked --test class_levels -- multiclass_totals_match_hand_worked_sheets",
+      "exit": 0,
+      "passed": "test result: ok. 12 passed; 0 failed; 1 ignored",
+      "host": "guest test-01",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.2/logs/e2e.log",
+      "sha": " code"
+    },
+    {
+      "cmd": "CODEX_WRITE_F4C_WIRE=1 RUN_TESTS_GUESTS= scripts/run_tests.sh -- bash -c 'cd apps/desktop/src-tauri && cargo test --locked --bin codex-desktop -- --include-ignored character_hub::tests::level_up_options_name_the_engines_mix_refusal_before_accept character_hub::tests::list_class_roster_wire_carries_hit_die_and_skill_ranks_for_every_census_class'",
+      "exit": 0,
+      "passed": "test result: ok. 2 passed; 0 failed",
+      "host": "local: rewrites the wire",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.2/logs/hub-wire.log",
+      "sha": " code"
+    },
+    {
+      "cmd": "scripts/run_tests.sh -- cargo test --locked --no-fail-fast -p codex",
+      "exit": 0,
+      "passed": "17 suites, 6973 passed, 0 failed (lib: test result: ok. 3287 passed; 0 failed; 55 ignored)",
+      "host": "local: test-01 held (test-02 out of disk on the first try)",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.2/logs/verify-root.log",
+      "sha": "c7f3042fc2"
+    },
+    {
+      "cmd": "scripts/run_tests.sh -- bash -c 'cd apps/desktop/src-tauri && cargo test --locked --no-fail-fast'",
+      "exit": 0,
+      "passed": "6 suites, 1579 passed, 0 failed, 281 ignored",
+      "host": "local: test-01 held",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.2/logs/verify-desktop.log",
+      "sha": "c7f3042fc2"
+    },
+    {
+      "cmd": "scripts/run_tests.sh -- bash -c 'cd apps/desktop && npm ci && npm run typecheck && npm test'",
+      "exit": 0,
+      "passed": "231/231 test files passed",
+      "host": "local: test-01 and test-02 held",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.2/logs/frontend.log",
+      "sha": " code"
+    },
+    {
+      "cmd": "python3 scripts/tests/test_declared_prestige_save_shapes.py",
+      "exit": 0,
+      "passed": "Ran 5 tests ... OK",
+      "host": "local",
+      "log": "-",
+      "sha": ""
+    },
+    {
+      "cmd": "bash scripts/verify.sh --quick",
+      "exit": 1,
+      "passed": "passed: 40, FAILED: 1 class-census (status.md class-coverage table drift: the table read 68, the census 72)",
+      "host": "local: test-01 held",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.2/logs/verify-quick.log",
+      "sha": "c7f3042fc2"
+    },
+    {
+      "cmd": "python3 scripts/gen_class_status_table.py --json <that verify's class-census.json> --check  (after regenerating docs/architecture/status.md); python3 scripts/check_class_census_baselines.py <same json> --baseline-prestige-mix-computed 72 ...",
+      "exit": 0,
+      "passed": "OK class-coverage table matches the census; OK prestige_mix_computed=72",
+      "host": "local",
+      "log": "-",
+      "sha": "receipt commit"
+    },
+    {
+      "cmd": "node apps/desktop/scripts/ui-smoke/run.mjs --only level-up-fighter6-blockers-and-labels (CODEX_REPO_ROOT=<lane tree>)",
+      "exit": 0,
+      "passed": "1/1 green",
+      "host": "local",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.2/logs/smoke.log",
+      "sha": " code"
+    }
+  ]
+}
