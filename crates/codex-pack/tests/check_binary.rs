@@ -134,6 +134,29 @@ fn check_binary_refuses_a_die_in_an_effect_when_with_one_line() {
 }
 
 #[test]
+fn check_binary_reads_a_printed_sentence_opening_with_a_scheme_word_as_words() {
+    // A sentence that opens with a scheme word and a colon is printed text; a whole
+    // address with no space in it is still one the app would follow.
+    let dir = example_copy("planted-scheme-word");
+    let path = dir.join("item.json");
+    let mut items: serde_json::Value =
+        serde_json::from_slice(&std::fs::read(&path).unwrap()).unwrap();
+    items[0]["text"] = serde_json::json!("Data: a printed sentence.");
+    items[1]["text"] = serde_json::json!("data:text/plain,x");
+    std::fs::write(&path, items.to_string()).unwrap();
+
+    let out = run(&dir);
+    let stdout = String::from_utf8_lossy(&out.stdout);
+    assert!(!out.status.success(), "{stdout}");
+    let lines: Vec<&str> = stdout.lines().collect();
+    assert_eq!(lines.len(), 1, "{stdout}");
+    assert!(
+        lines[0].starts_with("item.json:Coil of Rope:text: the value is a web address."),
+        "{stdout}"
+    );
+}
+
+#[test]
 fn check_binary_refuses_a_missing_path_and_no_argument() {
     let out = run(Path::new(env!("CARGO_TARGET_TMPDIR"))
         .join("no-such-pack")

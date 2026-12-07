@@ -1214,22 +1214,24 @@ pub fn parse_formula(text: &str) -> Result<bool, &'static str> {
     }
 }
 
-/// A whole string the app would open as a web address.
+/// A whole string, without spaces, the app would open as a web address. A string with a
+/// space in it is printed words, even one that opens with a scheme word and a colon.
 fn is_url(s: &str) -> bool {
     let s = s.trim().to_ascii_lowercase();
-    [
-        "http:",
-        "https:",
-        "ftp:",
-        "file:",
-        "data:",
-        "javascript:",
-        "mailto:",
-        "//",
-        "www.",
-    ]
-    .iter()
-    .any(|p| s.starts_with(p))
+    !s.contains(char::is_whitespace)
+        && [
+            "http:",
+            "https:",
+            "ftp:",
+            "file:",
+            "data:",
+            "javascript:",
+            "mailto:",
+            "//",
+            "www.",
+        ]
+        .iter()
+        .any(|p| s.starts_with(p))
 }
 
 /// A whole string, without spaces, that is a path on a disk rather than words.
@@ -1420,8 +1422,7 @@ pub fn check_links(pack: &Pack) -> Result<(), Vec<LinkError>> {
                                     field: field.clone(),
                                     reason: "an effect's when is a condition and needs one comparison",
                                 });
-                            } else if condition
-                                && tokens(text).is_ok_and(|t| t.contains(&Tok::Die))
+                            } else if condition && tokens(text).is_ok_and(|t| t.contains(&Tok::Die))
                             {
                                 // The engine never rolls (D-15), so it cannot decide a die.
                                 errors.push(LinkError::Formula {

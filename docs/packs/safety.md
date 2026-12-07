@@ -61,7 +61,7 @@ between them.
 | A `from_choice` or `by_choice.step` names a build step or a pick list ([build-steps.md](build-steps.md)) | `LinkError::NoSuchPick` |
 | An image the layout names is a member of the pack | `LinkError::NoSuchImage` |
 | The layout follows [schema/layout.schema.json](schema/layout.schema.json) ([sheet-layout.md](sheet-layout.md)), among its rules that a `track` piece's pointer names a record of kind `track` | `LinkError::Layout` |
-| No value is a whole web address (`http:`, `https:`, `www.`, `mailto:`, `data:` and the like): the app follows no link | `LinkError::Url` |
+| No value is a whole web address (`http:`, `https:`, `www.`, `mailto:`, `data:` and the like, with no space in it): the app follows no link. A value with a space in it is printed words, even one that opens with a scheme word and a colon (`Data: a printed sentence.`) | `LinkError::Url` |
 | No value is a whole file path (`/…`, `~/…`, `./…`, `../…`, `C:\…`): a pack names only its own members | `LinkError::FilePath` |
 | Every formula follows the grammar of [formulas.md](formulas.md): no operator with nothing after it, no unclosed bracket, no two values with no operator, `ceil`, `floor` and `round` take one argument and `min` and `max` two or more, a die only as a whole top-level term (never in a product, a bracket or a function), at most one comparison, and exactly one in an effect's `when` | `LinkError::Formula` |
 | A comparison stands only in an effect's `when` ([formulas.md](formulas.md)) | `LinkError::ComparisonOutsideWhen` |
