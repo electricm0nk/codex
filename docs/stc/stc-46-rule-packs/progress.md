@@ -17,7 +17,7 @@ status: launched 2026-12-06
 | C package and chores | 2 | 2 | complete |
 | E0 instruments | 8 | 8 | complete |
 | E1 the pack rules | 8 | 8 | complete |
-| E2 the checker | 9 | 8 | open (E2.8 discovered by E3.1) |
+| E2 the checker | 10 | 10 | complete (E2.8 discovered by E3.1, E2.9 by E4.1) |
 | E3 the formula-sheet engine | 6 | 3 | in progress |
 | E4 Pack A meets the rules | 4 | 0 | not started |
 | E5 the app gets packs | 7 | 0 | not started |
@@ -205,6 +205,7 @@ come, the operator runs (the real repo value is given in chat only, never writte
 | E5.5 | 2026-12-07 | complete | `08ff4f4961` + (this commit) | `artifacts/epic_5/E5.5_cycle_receipt.md` |
 | E5.6 | 2026-12-07 | complete | (this commit) | `artifacts/epic_5/E5.6_cycle_receipt.md` |
 | E2.8 | 2026-12-07 | complete | `ee939b858a` + (this commit) | `artifacts/epic_2/E2.8_cycle_receipt.md` |
+| E2.9 | 2026-12-07 | complete | `a301e0491d` + (this commit) | `artifacts/epic_2/E2.9_cycle_receipt.md` |
 
 ## Epic reports
 
