@@ -1,0 +1,30 @@
+run_tests.sh: running on guest test-01 at f6261e7374f2de58869b74365ab39aaa8ae7abef
+   Compiling codex-desktop v0.47.0 (/home/ubuntu/trees/stc47-sf-sheet/apps/desktop/src-tauri)
+    Finished `test` profile [optimized] target(s) in 19.46s
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc47-sf-sheet/debug/deps/codex_desktop-1b7907948dd9997a)
+
+running 21 tests
+test sf_choices::tests::a_battleflower_archetype_is_taken_with_dancer_ranks_given_at_creation ... ok
+test sf_choices::tests::a_class_race_or_theme_pick_is_changed_through_the_dialog_with_its_count_and_options_enforced ... ok
+test sf_choices::tests::a_change_that_would_undo_an_estimated_increase_step_is_refused ... ok
+test sf_choices::tests::an_option_whose_gate_excludes_the_character_is_not_offered_and_its_pick_is_refused ... ok
+test sf_choices::tests::a_file_saved_before_the_increase_record_loads_with_its_scores_unchanged ... ok
+test sf_choices::tests::an_ability_increase_changed_at_five_moves_both_scores_by_the_engine_step ... ok
+test sf_choices::tests::changing_an_ability_adjusting_pick_moves_the_saved_scores_by_the_engines_rows ... ok
+test sf_choices::tests::gear_and_upgrades_come_from_the_package_and_reach_the_engines_totals ... ok
+test sf_choices::tests::spells_known_are_offered_per_level_from_the_class_list_up_to_the_engines_total ... ok
+test sf_choices::tests::feats_past_the_count_are_refused_and_the_custom_tab_feat_add_makes_room ... ok
+test sf_choices::tests::creation_and_level_up_save_the_choices_they_are_given ... ok
+test sf_choices::tests::the_seeds_given_their_loadout_through_the_dialog_have_their_hand_values ... ignored, slow
+test sf_choices::tests::starfinder_skill_ranks_above_the_level_are_refused_and_nothing_is_saved ... ok
+test sf_choices::tests::the_feat_list_carries_the_engines_prerequisite_verdict ... ok
+test sf_level_up::tests::character_level_20_is_the_cap ... ok
+test sf_choices::tests::a_changed_increase_replays_the_later_levels ... ok
+test sf_level_up::tests::a_new_class_shows_its_level_and_the_engines_multiclass_refusal ... ok
+test sf_level_up::tests::the_seeds_leveled_through_the_level_up_have_their_totals ... ignored, slow
+test sf_level_up::tests::the_increase_asks_for_the_engines_count_of_scores ... ok
+test sf_level_up::tests::the_preview_lists_the_class_the_level_and_every_total_it_changes ... ok
+test sf_level_up::tests::a_level_the_rules_refuse_is_blocked_and_nothing_is_saved ... ok
+
+test result: ok. 19 passed; 0 failed; 2 ignored; 0 measured; 1554 filtered out; finished in 8.23s
+
