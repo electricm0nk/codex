@@ -500,3 +500,117 @@ impl Condition {
         })
     }
 }
+
+/// How the adds on one value stack (a derived value's `stacking`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum Stacking {
+    /// Every add counts.
+    #[default]
+    Sum,
+    /// Only the largest add counts.
+    Highest,
+}
+
+impl FromStr for Stacking {
+    type Err = &'static str;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "sum" => Ok(Self::Sum),
+            "highest" => Ok(Self::Highest),
+            _ => Err("stacking is sum or highest"),
+        }
+    }
+}
+
+/// An effect of record.schema.json `$defs/effect`: while `when` holds, `set` replaces the value
+/// or `add` adds to it; `cap` and `minimum` bound the value's result.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Effect {
+    pub target: String,
+    set: bool,
+    value: Expr,
+    when: Option<Condition>,
+    cap: Option<Expr>,
+    minimum: Option<Expr>,
+}
+
+impl Effect {
+    /// Parse an effect's fields as the record writes them (a plain number as its text).
+    pub fn new(
+        target: &str,
+        op: &str,
+        value: &str,
+        when: Option<&str>,
+        cap: Option<&str>,
+        minimum: Option<&str>,
+    ) -> Result<Self, &'static str> {
+        let set = match op {
+            "add" => false,
+            "set" => true,
+            _ => return Err("an effect's op is add or set"),
+        };
+        let number = |text: &str| {
+            let Formula(e) = parse(text)?;
+            if has_die(&e) {
+                return Err("a die in an effect's value, cap or minimum: the engine never rolls");
+            }
+            Ok(e)
+        };
+        Ok(Self {
+            target: target.to_string(),
+            set,
+            value: number(value)?,
+            when: when.map(parse_condition).transpose()?,
+            cap: cap.map(number).transpose()?,
+            minimum: minimum.map(number).transpose()?,
+        })
+    }
+}
+
+/// The value `target` takes from `base` under the effects on it whose `when` holds: the largest
+/// `set` replaces the base, the adds stack by `stacking`, then the lowest `cap` and the highest
+/// `minimum` bound the result (a minimum wins over a cap below it).
+pub fn apply_effects(
+    target: &str,
+    base: Num,
+    effects: &[Effect],
+    stacking: Stacking,
+    read: &dyn Fn(&str) -> Option<Num>,
+) -> Result<Num, ComputeError> {
+    let num = |e: &Expr| eval(e, read).map(|s| s.0);
+    let (mut sets, mut adds, mut caps, mut minimums) = (vec![], vec![], vec![], vec![]);
+    for e in effects.iter().filter(|e| e.target == target) {
+        if let Some(w) = &e.when
+            && !w.holds(read)?
+        {
+            continue;
+        }
+        let v = num(&e.value)?;
+        if e.set {
+            sets.push(v)
+        } else {
+            adds.push(v)
+        }
+        if let Some(c) = &e.cap {
+            caps.push(num(c)?);
+        }
+        if let Some(m) = &e.minimum {
+            minimums.push(num(m)?);
+        }
+    }
+    let start = sets.into_iter().max().unwrap_or(base);
+    let added = match stacking {
+        Stacking::Sum => adds
+            .into_iter()
+            .try_fold(Num::from(0), |a, v| a.op(Op::Add, v))?,
+        Stacking::Highest => adds.into_iter().max().unwrap_or(Num::from(0)),
+    };
+    let mut result = start.op(Op::Add, added)?;
+    if let Some(c) = caps.into_iter().min() {
+        result = result.min(c);
+    }
+    if let Some(m) = minimums.into_iter().max() {
+        result = result.max(m);
+    }
+    Ok(result)
+}
