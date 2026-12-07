@@ -1367,10 +1367,12 @@ pub fn check_links(pack: &Pack) -> Result<(), Vec<LinkError>> {
                 check_node(&index, member, &label, &field, value, &mut errors);
                 let s: Vec<&str> = segs.iter().map(String::as_str).collect();
                 let Some(text) = value.as_str() else { continue };
-                let formula = matches!(
+                // Only a derived value's formula is print text, so only it may print a die.
+                let prints_die = matches!(
                     (kind.as_str(), s.as_slice()),
                     ("derived_value", ["formula"])
-                ) || matches!(s.as_slice(), ["by_choice", "formulas", _])
+                ) || matches!(s.as_slice(), ["by_choice", "formulas", _]);
+                let formula = prints_die
                     || matches!(
                         (kind.as_str(), s.as_slice()),
                         ("track", ["max"]) | ("slot_container", ["slots"])
@@ -1430,6 +1432,15 @@ pub fn check_links(pack: &Pack) -> Result<(), Vec<LinkError>> {
                                     record: label.clone(),
                                     field: field.clone(),
                                     reason: "a condition holds no die, for the engine never rolls",
+                                });
+                            } else if !prints_die
+                                && tokens(text).is_ok_and(|t| t.contains(&Tok::Die))
+                            {
+                                errors.push(LinkError::Formula {
+                                    member: member.clone(),
+                                    record: label.clone(),
+                                    field: field.clone(),
+                                    reason: "a die stands only in a derived value's formula, for this field gives a number and the engine never rolls",
                                 });
                             }
                             formula_names(text)

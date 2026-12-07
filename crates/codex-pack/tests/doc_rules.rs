@@ -145,6 +145,31 @@ fn a_when_with_no_comparison_is_one_error() {
 }
 
 #[test]
+fn a_die_in_a_number_field_is_one_error_and_a_die_in_a_derived_formula_passes() {
+    // The engine never rolls: it prints a die only beside a derived value's total, so a
+    // field that must give a number cannot hold one.
+    for field in ["value", "cap", "minimum"] {
+        let lines = planted("derived_value.json", |v| {
+            let mut e = json!({ "target": "Stamina", "op": "add", "value": 1 });
+            e[field] = json!("d6 + 1");
+            v[1]["effects"] = json!([e]);
+        });
+        one_error_at(&lines, "derived_value.json", &format!("effects/0/{field}"));
+        assert!(lines[0].contains("die"), "{}", lines[0]);
+    }
+    let lines = planted("track.json", |v| v[0]["max"] = json!("d6 + 1"));
+    one_error_at(&lines, "track.json", "max");
+    assert!(lines[0].contains("die"), "{}", lines[0]);
+    let lines = planted("slot_container.json", |v| v[0]["slots"] = json!("d6 + 1"));
+    one_error_at(&lines, "slot_container.json", "slots");
+    assert!(lines[0].contains("die"), "{}", lines[0]);
+    assert_eq!(
+        planted("derived_value.json", formula("d20 + NRV")),
+        Vec::<String>::new()
+    );
+}
+
+#[test]
 fn a_value_named_by_a_function_name_or_a_die_is_one_error() {
     for abbr in ["ceil", "d6"] {
         let lines = fourth_ability(abbr);

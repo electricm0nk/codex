@@ -9,14 +9,17 @@ here is a row tested.
 
 | Record field | Schema |
 |---|---|
-| `formula` of a `derived_value` | `kinds/derived_value.schema.json` |
-| each value of `by_choice.formulas` of a `derived_value` | `kinds/derived_value.schema.json` |
-| `max` of a `track` (or a plain number) | `kinds/track.schema.json` |
-| `value`, `cap`, `minimum` of an effect (or a plain number) | `record.schema.json` `$defs/effect` |
+| `formula` of a `derived_value` (the one place a die may stand) | `kinds/derived_value.schema.json` |
+| each value of `by_choice.formulas` of a `derived_value` (a die may stand here too) | `kinds/derived_value.schema.json` |
+| `max` of a `track` (or a plain number; no die) | `kinds/track.schema.json` |
+| `slots` of a `slot_container` (or a plain number; no die) | `kinds/slot_container.schema.json` |
+| `value`, `cap`, `minimum` of an effect (or a plain number; no die) | `record.schema.json` `$defs/effect` |
 | `when` of an effect (a condition: a formula with one comparison and no die) | `record.schema.json` `$defs/effect` |
 
-A condition holds no die: the engine never rolls, so it cannot decide `d20 >= GRT`. The pack checker refuses a
-die in an effect's `when`.
+A die stands only in a derived value's `formula` or a `by_choice` formula: there the sheet prints the die beside
+the total. Every other field must give a number, and the engine never rolls, so it cannot compute `d6 + 1` as a
+track's `max`, a container's `slots` or an effect's `value`, `cap` or `minimum`, and it cannot decide
+`d20 >= GRT` as a condition. The pack checker refuses a die in each of these fields.
 
 Every one of these fields uses `record.schema.json#/$defs/formula`. Its `pattern` lets through only the
 characters this grammar uses (letters, digits, `_ . + - * / ( ) ,`, `< > = !` and spaces), so a stray quote, a
@@ -64,10 +67,12 @@ as written: `GRT` and `grt` are two names.
 
 ## Dice
 
-A die (`d6`, `2d10`) is legal only as a whole term added or taken away at the top level (`d20 + GRT`). The engine
-never rolls it (decisions.md D-15): it computes the rest of the formula and prints the die beside the total, so
-`d20 + GRT` with Grit 3 prints `d20 + 3`. A die inside a bracket, a function or a product is refused, and so is a die in a condition (an effect's
-`when`), which the engine could not decide without a roll.
+A die (`d6`, `2d10`) is legal only as a whole term added or taken away at the top level (`d20 + GRT`), and only in
+a derived value's `formula` or a `by_choice` formula. The engine never rolls it (decisions.md D-15): it computes
+the rest of the formula and prints the die beside the total, so `d20 + GRT` with Grit 3 prints `d20 + 3`. A die
+inside a bracket, a function or a product is refused. So is a die in any other field: a condition (an effect's
+`when`), which the engine could not decide without a roll, and a field that must give a number (an effect's
+`value`, `cap` or `minimum`, a track's `max`, a container's `slots`), which the engine could not compute.
 
 ## The engine's needs, shape by shape
 
