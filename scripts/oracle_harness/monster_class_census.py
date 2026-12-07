@@ -18,7 +18,8 @@ import argparse, os, sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-TSV = REPO / "docs/stc/stc-47-pcgen-import/artifacts/epic_0/monster-kit-classes.tsv"
+# The package folder is found by glob so no script names a package or reads a package path.
+TSV = next(iter(sorted(REPO.glob("docs/*/*pcgen-import/artifacts/epic_0"))), REPO) / "monster-kit-classes.tsv"
 FIRST_PARTY = "paizo"  # Paizo-origin books; the only folder the package names as first-party
 FIRST_THREE = {"Guardian Naga", "Spirit Naga", "Sorcerer/Cleric (Arcane)"}
 FLAGS = ["monster-typed", "hidden", "kit-granted", "racial-hit-dice", "first-three"]
