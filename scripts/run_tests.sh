@@ -20,7 +20,10 @@
 # one from known_hosts. Secrets are read from Vault at run time, held in memory, and never printed.
 #
 # `--usage` prints, from the result files: runs on a guest, runs local, and local runs by reason. A local
-# run while a guest was free (`local: guest free`) is a defect.
+# run while a guest was free (`local: guest free`) is a defect. When the send to a guest fails and the guest
+# has under RUN_TESTS_MIN_FREE_GB (10) free, the door resets it once by the --clean path (no cargo process
+# on it, no deploy running) and sends again; if that fails too it runs here and the reason says
+# "out of disk" (`local: guest out of disk`).
 #
 # Configuration (environment, else the file $RUN_TESTS_CONFIG, default ~/.config/codex/test-guests.env;
 # nothing about the lab is written in this script):
@@ -60,6 +63,8 @@ def why(r):
     states = set(r.get("guests", {}).values())
     if not states:
         return "no guest configured"
+    if any("out of disk" in x for x in states):
+        return "guest out of disk"
     if states - {"held", "down"}:
         return "guest free"
     return {frozenset({"held"}): "guests held", frozenset({"down"}): "guests down"}.get(frozenset(states), "held and down")
@@ -71,7 +76,7 @@ per = collections.Counter(r["guest"] for r in guest)
 print(f"runs on a guest: {len(guest)}" + (" (" + ", ".join(f"{k}: {v}" for k, v in sorted(per.items())) + ")" if per else ""))
 print(f"runs local: {len(local)}")
 reasons = collections.Counter(why(r) for r in local)
-for k in ("guest free", "guests held", "guests down", "held and down", "no guest configured"):
+for k in ("guest free", "guest out of disk", "guests held", "guests down", "held and down", "no guest configured"):
     print(f"local: {k}: {reasons[k]}")
 PY
 }
@@ -254,10 +259,27 @@ sync_guest() {
     gssh "$g" "{ [ -d ~/trees/$TNAME ] || git -C ~/codex.git worktree add -q --detach ~/trees/$TNAME $snap; } && cd ~/trees/$TNAME && git checkout -q -f --detach $snap && git clean -fdq" </dev/null
 }
 
+# A failed send to a guest short of disk: the door resets it once by its own --clean path, then sends again.
+guest_out_of_disk() {  # free space under RUN_TESTS_MIN_FREE_GB (default 10) on the guest's home
+    local kb
+    kb=$(gssh "$1" 'df --output=avail -k "$HOME" | tail -n 1' </dev/null 2>/dev/null | tr -d ' ') || return 1
+    [[ "$kb" =~ ^[0-9]+$ ]] && (( kb < ${RUN_TESTS_MIN_FREE_GB:-10} * 1048576 ))
+}
+
 RC=0
+SYNC_FAILED=""
 if [[ -n "$CHOSEN" ]] && ! sync_guest "$CHOSEN"; then
+    SYNC_FAILED="sync failed"
+    if guest_out_of_disk "$CHOSEN"; then
+        SYNC_FAILED="sync failed, out of disk"
+        say "guest $CHOSEN is out of disk; resetting it once"
+        # reset_guest refuses while a cargo process runs on the guest or a deploy runs.
+        if reset_guest "$CHOSEN" && sync_guest "$CHOSEN"; then SYNC_FAILED=""; CLEAN=1; fi
+    fi
+fi
+if [[ -n "$SYNC_FAILED" ]]; then
     say "could not send the tree to guest $CHOSEN; running here"
-    STATES[$CHOSEN]="sync failed"
+    STATES[$CHOSEN]="$SYNC_FAILED"
     rm -rf -- "$STATE/locks/$CHOSEN.lock"; CHOSEN=""
 fi
 
