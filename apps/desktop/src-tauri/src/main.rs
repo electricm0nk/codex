@@ -46,6 +46,7 @@ mod companion_pool_catalog;
 mod intelligent_item_catalog;
 mod monster_catalog;
 mod pf1_adapter;
+mod packs;
 mod print;
 mod race_catalog;
 mod race_trait_picker;
@@ -265,6 +266,7 @@ fn main() {
             load_pilot_shell_snapshot,
             load_authoring_workbench_snapshot,
             load_backend_health,
+            packs::store::list_packs,
             browser_handoff::handoff_defect_report_to_browser,
             report_api::report_api_availability,
             report_api::send_report,
