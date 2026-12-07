@@ -65,7 +65,7 @@
     },
     "release_notes_path": {
       "type": "string",
-      "description": "Optional label naming the release notes; nothing reads it. The app fetches the notes from release_notes_url and checks release_notes_hash. Update files of 0.44 and 0.45 still carry the old-form label so that installed 0.43 apps (whose schema requires it) accept them; 0.46 stops writing it (DEF-5)."
+      "description": "Optional label naming the release notes; nothing reads it. The app fetches the notes from release_notes_url and checks release_notes_hash. Update files of 0.44 to 0.47 still carry the old-form label so that installed 0.43 apps (whose schema requires it) accept them; 0.48 stops writing it (DEF-5)."
     },
     "release_notes_url": {
       "type": "string",

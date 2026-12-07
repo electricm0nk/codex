@@ -16,7 +16,7 @@ Interim notes for version 0.47.0. The branch so far moves every version surface 
 
 ## User-Visible Changes
 
-None yet. No screen, print or save file has changed on this branch.
+None yet. No screen, print or save file has changed on this branch; the build label and the version the update check compares move from 0.46.0 to 0.47.0.
 
 ## Defects Fixed
 

@@ -33,7 +33,7 @@ Doctrine reminders (per the update-manifest contract's §AV rows):
               --release-notes-path names the notes file the caller
               resolved from the release pointer; the writer hashes it.
               The manifest's `release_notes_path` is a label nothing
-              reads: 0.44 and 0.45 write LEGACY_NOTES_LABEL so installed
+              reads: 0.44 to 0.47 write LEGACY_NOTES_LABEL so installed
               0.43 apps, whose schema requires the old form, accept the
               file. 0.48 stops writing it.
 
