@@ -68,6 +68,11 @@ function verifiesBlankEntriesAreNamedProblemsNotSilentlyDropped() {
   assertEqual(customProblems(withGrants({ ...grant('g', 'spells_known:sorcerer:1', 0) })).length, 1, 'a spells known add below +1 is a problem');
   const stat = { ...newRecord('e1'), name: 'Thing', stats: [{ label: '', value: '1d8' }] };
   assertEqual(customProblems({ ...EMPTY_CUSTOM, equipment: [stat] }).length, 1, 'a stat line with no label is a problem');
+  // Q-E1.7-7: a player-made item's whole name is kept (the backend's limit, 400).
+  const named = (length: number) => ({ ...EMPTY_CUSTOM, equipment: [{ ...newRecord('e1'), name: 'n'.repeat(length) }] });
+  assertEqual(customProblems(named(150)).length, 0, 'a 150-character name is fine');
+  assertEqual(customProblems(named(400)).length, 0, 'the limit itself is allowed');
+  assertEqual(customProblems(named(401)).length, 1, 'a name over the limit is a problem');
 }
 
 function verifiesLabelsAndSummaries() {

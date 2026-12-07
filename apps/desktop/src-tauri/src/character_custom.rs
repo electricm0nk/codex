@@ -44,7 +44,8 @@ use codex::saved_character::local_store::SavedCharacterStore;
 
 const CUSTOM_FILE_NAME: &str = "custom.json";
 const MAX_ENTRIES: usize = 200;
-const MAX_NAME: usize = 120;
+/// Q-E1.7-7 (`decisions.md §2.5`): a player-made item keeps its whole name; the sheet wraps it.
+const MAX_NAME: usize = 400;
 const MAX_DESCRIPTION: usize = 10_000;
 const MAX_STATS: usize = 40;
 const MAX_STAT_TEXT: usize = 400;
@@ -1282,6 +1283,44 @@ mod tests {
             let result = HpMethod::RandomHalfFloor.level_up_result(10, None, |_| roll).unwrap();
             assert_eq!(result, roll.max(5), "a roll of {roll}");
         }
+    }
+
+    /// Q-E1.7-7 (`decisions.md §2.5`): a created item with a 154-character name saves whole, and the
+    /// printed Gear block carries every word of it, wrapped over more than one line (no line of the
+    /// PDF holds both its first and last word). Typst raises no diagnostic.
+    #[test]
+    #[ignore = "slow"]
+    fn custom_item_long_name_prints_whole_and_wrapped() {
+        use crate::print::{render_sheet_pdf_at_root, Paper, PrintRequest, PrintSections};
+        let app_data = seeded("long-name");
+        let aldric = app_data.join("characters").join("00000000-0000-0000-0000-000000000001");
+        let name = format!("Firstword{} Lastword", " wrapped".repeat(17));
+        assert_eq!(name.chars().count(), 154);
+        let request = CreateCustomItemRequest {
+            character_id: "00000000-0000-0000-0000-000000000001".to_owned(),
+            name: name.clone(),
+            description: String::new(),
+            weight_lbs: Some(1.0),
+            price_gp: None,
+            container_capacity_lbs: None,
+            slot: None,
+            saved_at: "2026-12-07T00:00:00Z".to_owned(),
+            price_mode: crate::character_hub::PriceMode::Cashless,
+        };
+        let created = create_custom_item_at_root(&aldric, &request).expect("a long name is created");
+        assert!(matches!(created, CreateCustomItemResponse::Created { .. }), "{created:?}");
+        assert_eq!(load_character_custom_at_root(&aldric).unwrap().equipment.last().map(|record| record.name.clone()), Some(name.clone()), "the saved name is whole");
+        let printed = PrintRequest { paper: Paper::A4, sections: Some(PrintSections::FIRST_TIME), campaigns: Vec::new() };
+        let rendered = render_sheet_pdf_at_root(&aldric, &printed).expect("the sheet renders");
+        assert!(rendered.warnings.is_empty(), "Typst reports no diagnostics: {:?}", rendered.warnings);
+        let raw = pdf_extract::extract_text_from_mem(&rendered.pdf).expect("the PDF's text extracts");
+        let bare: String = raw.split_whitespace().collect();
+        let gear = &bare[bare.find("GearItem").expect("the Gear block")..bare.find("MoneyPP").expect("the Money block")];
+        let whole: String = name.split_whitespace().collect();
+        assert!(gear.contains(&whole), "the Gear block prints the whole name: {gear}");
+        assert!(raw.lines().any(|line| line.contains("Firstword")), "the name's first word prints on a line");
+        assert!(!raw.lines().any(|line| line.contains("Firstword") && line.contains("Lastword")), "the name wraps over more than one line");
+        std::fs::remove_dir_all(&app_data).ok();
     }
 
     /// Q-4.3: a file from another game system is refused with a message, and nothing is written.

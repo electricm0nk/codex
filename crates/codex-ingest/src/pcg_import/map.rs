@@ -176,7 +176,7 @@ const ABILITY_NAMES: [(&str, &str); 6] = [
 const MAX_GRANT_VALUE: i32 = 12;
 /// `custom.json`'s limits (`character_custom.rs`): a record past them refuses the whole file.
 const MAX_RECORDS: usize = 200;
-const MAX_NAME: usize = 120;
+const MAX_NAME: usize = 400;
 const MAX_DESCRIPTION: usize = 10_000;
 const MAX_STATS: usize = 40;
 const MAX_STAT_TEXT: usize = 400;
