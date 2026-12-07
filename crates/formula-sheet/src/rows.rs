@@ -9,7 +9,7 @@ use serde_json::Value;
 
 use crate::{
     ComputeError, Computed, Effect, Num, Op, SlotContainer, SlotView, Stacking, Track, TrackView,
-    Worn, apply_effects, parse,
+    Worn, apply_effects, eval, parse,
 };
 
 /// A character's choices: each ability's chosen score by the ability's name, the records picked
@@ -168,25 +168,48 @@ impl Ctx<'_> {
         sum
     }
 
-    /// The effects on `target` that hold, one part each: an add as `+n`/`-n`, a set as `= n`.
-    /// Under `highest` stacking only the largest add counts, so only it is shown.
+    /// The effects on `target` that hold, as parts that give `apply_effects`' value from `base`:
+    /// the largest set as `= n`, each add that counts as `+n`/`-n` (under `highest` stacking only
+    /// the largest), then `cap` or `minimum` with its value when that bound changed the value.
     fn effect_parts(
         &self,
         target: &str,
+        base: Num,
         stacking: Stacking,
         read: &dyn Fn(&str) -> Option<Num>,
     ) -> Result<Vec<Part>, Fail> {
         let mut parts = vec![];
+        let mut set: Option<(&str, Num)> = None;
         let mut adds: Vec<(&str, Num)> = vec![];
+        let (mut cap, mut minimum): (Option<Num>, Option<Num>) = (None, None);
         for (source, e) in self.effects.iter().filter(|(_, e)| e.target == target) {
             match e.counts(read)? {
-                Some((true, v)) => parts.push(part(source.as_str(), format!("= {v}"))),
+                Some((true, v)) => {
+                    if set.is_none_or(|(_, s)| v > s) {
+                        set = Some((source, v));
+                    }
+                }
                 Some((false, v)) => adds.push((source, v)),
-                None => {}
+                None => continue,
             }
+            if let Some(c) = &e.cap {
+                let c = eval(c, read)?.0;
+                cap = Some(cap.map_or(c, |k| k.min(c)));
+            }
+            if let Some(m) = &e.minimum {
+                let m = eval(m, read)?.0;
+                minimum = Some(minimum.map_or(m, |k| k.max(m)));
+            }
+        }
+        if let Some((s, v)) = set {
+            parts.push(part(s, format!("= {v}")));
         }
         if stacking == Stacking::Highest {
             adds = adds.into_iter().max_by_key(|a| a.1).into_iter().collect();
+        }
+        let mut value = set.map_or(base, |s| s.1);
+        for (_, v) in &adds {
+            value = value.op(Op::Add, *v)?;
         }
         parts.extend(adds.into_iter().map(|(s, v)| {
             part(
@@ -198,6 +221,14 @@ impl Ctx<'_> {
                 },
             )
         }));
+        // The same order as apply_effects: the lowest cap, then the highest minimum (which wins).
+        if let Some(c) = cap.filter(|c| *c < value) {
+            value = c;
+            parts.push(part("cap", c));
+        }
+        if let Some(m) = minimum.filter(|m| *m > value) {
+            parts.push(part("minimum", m));
+        }
         Ok(parts)
     }
 
@@ -217,7 +248,7 @@ impl Ctx<'_> {
         );
         let value = apply_effects(&key, base, &self.plain, Stacking::Sum, read)?;
         let mut parts = vec![part("chosen", base)];
-        parts.extend(self.effect_parts(&key, Stacking::Sum, read)?);
+        parts.extend(self.effect_parts(&key, base, Stacking::Sum, read)?);
         let mut names = vec![(key, value)];
         if let Some(a) = str_of(r, "abbreviation") {
             names.push((a.to_string(), value));
@@ -267,7 +298,7 @@ impl Ctx<'_> {
         let stacking = str_of(r, "stacking").map_or(Ok(Stacking::Sum), str::parse)?;
         let mut value = apply_effects(&key, base, &self.plain, stacking, read)?;
         let mut parts = vec![part(how, base)];
-        parts.extend(self.effect_parts(&key, stacking, read)?);
+        parts.extend(self.effect_parts(&key, base, stacking, read)?);
         if let Some(m) = r.get("minimum").and_then(num_of)
             && m > value
         {
@@ -303,7 +334,12 @@ impl Ctx<'_> {
             true => vec![part(max, base)],
             false => vec![],
         };
-        parts.extend(self.effect_parts(&format!("{}.max", under(name)), Stacking::Sum, read)?);
+        parts.extend(self.effect_parts(
+            &format!("{}.max", under(name)),
+            base,
+            Stacking::Sum,
+            read,
+        )?);
         let rows = vec![
             row(
                 format!("{name}.current"),

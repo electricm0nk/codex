@@ -229,6 +229,108 @@ fn rows_track_sides_and_an_effect_on_its_max() {
     );
 }
 
+/// The parts of `id` when the picked record Warden carries `effects` (Grit 3, so Guard's base is 9).
+fn parts_with(pack: Vec<Value>, effects: Value, id: &str) -> (String, Value) {
+    let mut pack = pack;
+    pack.push(json!({"kind": "calling", "name": "Warden", "effects": effects}));
+    pack.push(
+        json!({"kind": "creation_step", "name": "Start", "order": 1, "pieces": [
+            {"piece": "pick_list", "name": "Calling", "from": {"kind": "calling"}}
+        ]}),
+    );
+    let c =
+        character(json!({"abilities": {"Grit": 3, "Wits": 2}, "picks": {"Calling": ["Warden"]}}));
+    let sheet = pack_rows(&pack, &c);
+    assert_eq!(sheet.errors, Vec::<String>::new());
+    let r = row(&sheet.rows, id);
+    (r.value.clone(), serde_json::to_value(&r.parts).unwrap())
+}
+
+#[test]
+fn rows_effect_cap_that_binds_is_a_part() {
+    let got = parts_with(
+        base_pack(),
+        json!([{"target": "Guard", "op": "add", "value": 5, "cap": 12}]),
+        "Guard",
+    );
+    assert_eq!(
+        got,
+        (
+            "12".into(),
+            json!([{"label": "6 + Grit", "value": "9"}, {"label": "Warden", "value": "+5"},
+                {"label": "cap", "value": "12"}])
+        )
+    );
+}
+
+#[test]
+fn rows_effect_minimum_that_binds_is_a_part() {
+    let got = parts_with(
+        base_pack(),
+        json!([{"target": "Guard", "op": "add", "value": -8, "minimum": 6}]),
+        "Guard",
+    );
+    assert_eq!(
+        got,
+        (
+            "6".into(),
+            json!([{"label": "6 + Grit", "value": "9"}, {"label": "Warden", "value": "-8"},
+                {"label": "minimum", "value": "6"}])
+        )
+    );
+}
+
+#[test]
+fn rows_effect_cap_that_does_not_bind_is_no_part() {
+    let got = parts_with(
+        base_pack(),
+        json!([{"target": "Guard", "op": "add", "value": 1, "cap": 12}]),
+        "Guard",
+    );
+    assert_eq!(
+        got,
+        (
+            "10".into(),
+            json!([{"label": "6 + Grit", "value": "9"}, {"label": "Warden", "value": "+1"}])
+        )
+    );
+}
+
+#[test]
+fn rows_two_sets_show_only_the_set_that_counts() {
+    let got = parts_with(
+        base_pack(),
+        json!([{"target": "Guard", "op": "set", "value": 3}, {"target": "Guard", "op": "set", "value": 7}]),
+        "Guard",
+    );
+    assert_eq!(
+        got,
+        (
+            "7".into(),
+            json!([{"label": "6 + Grit", "value": "9"}, {"label": "Warden", "value": "= 7"}])
+        )
+    );
+}
+
+#[test]
+fn rows_track_max_cap_that_binds_is_a_part() {
+    let mut pack = base_pack();
+    pack.push(json!({"kind": "track", "name": "Oil", "max": "GRT + 3"}));
+    let got = parts_with(
+        pack,
+        json!([{"target": "Oil.max", "op": "add", "value": 4, "cap": 8}]),
+        "Oil.max",
+    );
+    assert_eq!(
+        got,
+        (
+            "8".into(),
+            json!([{"label": "GRT + 3", "value": "6"}, {"label": "Warden", "value": "+4"},
+                {"label": "cap", "value": "8"}])
+        )
+    );
+}
+
 /// Local only: Pack A's checkout at `$CODEX_PACK_A_DIR` (read, never written). A sample build
 /// sets each ability to the middle of its range and makes the first choice of every by_choice;
 /// every derived value with a formula must compute. Prints counts only, never Pack A content.
