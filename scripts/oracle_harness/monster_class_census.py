@@ -13,19 +13,10 @@ Comment lines (first character `#`) are never read. Names and flags only; no rul
   racial-hit-dice  a race line carrying MONSTERCLASS: (`.MOD` / `.COPY` lines dropped, counted)
   first-three      Guardian Naga, Spirit Naga, Sorcerer/Cleric (Arcane)
 
-  (no flag)  write the TSV        --check  exit 0 only when the TSV equals a fresh run
+  --tsv <path> (required)  (no flag) write the TSV        --check  exit 0 only when the TSV equals a fresh run
 """
 import argparse, os, re, sys
 from pathlib import Path
-
-REPO = Path(__file__).resolve().parents[2]
-
-
-def resolve_tsv(repo):
-    """The default TSV: the one artifacts folder of the import package, or None (never the repo root)."""
-    hit = sorted(Path(repo).glob("docs/*/*pcgen-import/artifacts/epic_0"))
-    return hit[0] / "monster-kit-classes.tsv" if len(hit) == 1 else None
-
 
 FIRST_PARTY = "paizo"  # Paizo-origin books; the only folder the package names as first-party; any other folder prints as `other`
 DIRECTIVE = re.compile(r"\.(MOD|FORGET)$")  # PCGen directives on an existing class, not part of its name
@@ -95,16 +86,13 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("--check", action="store_true")
     p.add_argument("--pcgen-root", default=os.environ.get("PCGEN_CORPUS_ROOT"))
-    p.add_argument("--tsv", default=None)
+    p.add_argument("--tsv", required=True)
     a = p.parse_args(argv)
     if not a.pcgen_root or not (Path(a.pcgen_root) / "pathfinder").is_dir():
         print('PCGEN_CORPUS_ROOT is unset or has no pathfinder/; run: eval "$(bash scripts/fetch-pcgen-oracle.sh --check --quiet)"',
               file=sys.stderr)
         return 2
-    tsv = a.tsv or resolve_tsv(REPO)
-    if not tsv:
-        print("no single import-package artifacts/epic_0 folder found; pass --tsv", file=sys.stderr)
-        return 2
+    tsv = a.tsv
     rows, dropped = scan(a.pcgen_root)
     text = table(rows)
     print(f"all-pathfinder: {summary(rows)} race-mod-copy-lines-dropped={dropped}")

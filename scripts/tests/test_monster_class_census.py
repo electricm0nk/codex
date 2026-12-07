@@ -51,10 +51,12 @@ class CensusTest(unittest.TestCase):
         self.assertIn("either-names=1", m.summary(rows))
         self.assertIn("rows=2", m.summary(rows))
 
-    def test_default_tsv_folder_missing_is_an_error_not_the_repo_root(self):
-        self.assertEqual(m.main(["--check", "--pcgen-root", "/nonexistent-x"]), 2)
+    def test_tsv_argument_is_required(self):
         with corpus({"paizo/a/c.lst": "CLASS:A\n"}) as d:
-            self.assertEqual(m.resolve_tsv(Path(d)), None)
+            with self.assertRaises(SystemExit) as e:
+                m.main(["--check", "--pcgen-root", d])
+            self.assertEqual(e.exception.code, 2)
+        self.assertFalse(hasattr(m, "resolve_tsv"))
 
     def test_check_detects_stale_tsv(self):
         with corpus({"paizo/a/c.lst": "CLASS:Guardian Naga\tTYPE:Monster\n"}) as d, tempfile.TemporaryDirectory() as o:

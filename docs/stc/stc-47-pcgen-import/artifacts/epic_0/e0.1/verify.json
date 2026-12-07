@@ -1,5 +1,31 @@
-{"sha":"c3dac6180b542e03006cdaeb3b0e3345d16b6f98","note":"docs-only change after this sha: receipt and logs","runs":[
-{"cmd":"python3 scripts/oracle_harness/monster_class_census.py --check","exit":0,"line":"all-pathfinder: monster-typed=54 kit-granted=20 racial-hit-dice=1869 either=1939 first-three=3 of 1939 rows=2143 either-names=1928 first-three-in-either=2","host":"local"},
-{"cmd":"python3 -m unittest scripts/tests/test_monster_class_census.py","exit":0,"line":"Ran 7 tests ... OK","host":"local"},
-{"cmd":"python3 scripts/test_inventory.py check","exit":0,"line":"ok: 1373 units = 1373 inventory rows","host":"local"},
-{"cmd":"bash scripts/verify.sh --quick","exit":0,"line":"passed:  41 ... RESULT: PASS (--quick subset only)","host":"verify.sh door (root-lib 3284 passed; class-census ran about 45 min locally)","log":"docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.1/verify-quick.log"}]}
+{
+"sha": "c3dac6180b542e03006cdaeb3b0e3345d16b6f98",
+"note": "run A2 (D-27: --tsv required, no resolve_tsv): runs[0..2] re-run after the change; verify.sh --quick (runs[3]) was run at c3dac6180b and NOT re-run after the D-27 edit (two script/test files only)",
+"runs": [
+{
+"cmd": "python3 scripts/oracle_harness/monster_class_census.py --tsv docs/stc/stc-47-pcgen-import/artifacts/epic_0/monster-kit-classes.tsv --check",
+"exit": 0,
+"line": "all-pathfinder: monster-typed=54 kit-granted=20 racial-hit-dice=1869 either=1939 first-three=3 of 1939 rows=2143 either-names=1928 first-three-in-either=2",
+"host": "local"
+},
+{
+"cmd": "python3 -m unittest scripts/tests/test_monster_class_census.py",
+"exit": 0,
+"line": "Ran 7 tests ... OK (RED first: test_tsv_argument_is_required FAIL 'SystemExit not raised')",
+"host": "local"
+},
+{
+"cmd": "python3 scripts/test_inventory.py check",
+"exit": 0,
+"line": "ok: 1373 units = 1373 inventory rows",
+"host": "local"
+},
+{
+"cmd": "bash scripts/verify.sh --quick",
+"exit": 0,
+"line": "passed:  41 ... RESULT: PASS (--quick subset only)",
+"host": "verify.sh door (root-lib 3284 passed; class-census ran about 45 min locally)",
+"log": "docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.1/verify-quick.log"
+}
+]
+}
