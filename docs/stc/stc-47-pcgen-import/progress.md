@@ -40,6 +40,7 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
 | A2 | 2026-12-07 | `artifacts/cycle_0/workflow.js` | the same 7; resend with the lead's notes (D-26 to D-30) | `wf_89e347b7-457` |
 | A3 | 2026-12-07 | `artifacts/cycle_0/workflow.js` | E0.1, E0.4, E0.3, E0.P, E0.MC (5); resend with the lead's notes (D-31) | `wf_6db2d69e-93a` (stopped in 7 s: the board reader returned 0 rows; the board file holds 58), then `wf_7ad8a5b5-89e` (stopped the same way: C1's close had written a commit id in the Plan column of its board row; fixed in `6b9a7775f9`) |
 | A4 | 2026-12-07 | `artifacts/cycle_0/workflow.js` | E0.1, E0.4, E0.3, E0.P, E0.MC (5) | `wf_8bf50070-c41` |
+| A5 | 2026-12-07 | `artifacts/cycle_0/workflow.js` | E0.P, E0.MC (2) | `wf_5e9eb535-27b` |
 
 ## Dispatch log
 
