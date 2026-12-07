@@ -1022,16 +1022,28 @@ Each is one agent, one turn, with the prefix.
   `scripts/oracle_harness/check_difference_table.py` to `OK`. For `sfcensus`: make the census again and strike the
   card's `GAP_CARDS` line. The count goes down or stays; only E0.4 may raise it (`decisions.md` D-10). Commit. Return
   how many rows of the card's population are left.
-- **close** (`haiku`; holds `merge`; no cargo, no command over 2 minutes; not run for E7.4 and E7.5). In this order: (1) rebase, if no fold
-  did; (2) `git diff --name-only <sha>..HEAD -- . ':!docs'` with the SHA of `verify.json` prints nothing, else
-  return `partial` with `failedCheck: stale verify`; (3) the receipt holds every field name of §7, and every
-  results file has as many rows as its plan; (4) copy the verdict files and the retro files from `$HAND` into the
-  package and `docs/retro/events/`; fill the receipt's refuters, fold and retro rows; (5)
-  `python3 scripts/test_inventory.py render && python3 scripts/test_inventory.py check`; (6) set the card's
-  `kanban.md` row (status, receipt path, SHA) and append the `progress.md` cycle-log row; (7) commit explicit paths;
-  push by §5; delete the card's branch on origin; remove the card's lock folders; (8) return the status written, the
-  SHA, and whether `git merge-base --is-ancestor <sha> origin/tranche-47` exits 0. The status is `complete` only
-  when every check passed and the fold left 0 rows; else `partial`, with the failed check named.
+- **close** (`haiku`; holds `merge`; no cargo, no command over 2 minutes; not run for E7.4 and E7.5; `decisions.md` D-31). In this order: (1) rebase, if no fold
+  did. A conflict only in `docs/testing/test-inventory.tsv`, `docs/testing/test-inventory.md`, `kanban.md` or
+  `progress.md` is housekeeping: keep every row of both sides
+  (`f=<file>; git show :1:$f > $HAND/b; git show :2:$f > $HAND/o; git show :3:$f > $HAND/t; git merge-file --union -p $HAND/o $HAND/b $HAND/t > $f`),
+  make `test-inventory.md` again with `python3 scripts/test_inventory.py render` (never merge it by hand), run
+  `python3 scripts/test_inventory.py check`, `git add` the files by path, `GIT_EDITOR=true git rebase --continue`.
+  A conflict in any other file: `git rebase --abort`, return `partial`; (2)
+  `git diff --name-only <sha>..HEAD -- <the files of the card's Files list>` with the SHA of `verify.json` prints
+  nothing, else return `partial` with `failedCheck: stale verify` (other cards' merged work and a fold's files are
+  not a stale verify); (3) the receipt holds every field name of §7, and `verify.json` holds one row per test run (a
+  shell `test` clause of the acceptance chain needs no row when the chain's last line is recorded); (4) copy the
+  verdict files and the retro files from `$HAND` into the package and `docs/retro/events/`; fill the receipt's
+  refuters, fold and retro rows; (5) `python3 scripts/test_inventory.py render && python3 scripts/test_inventory.py check`;
+  (6) set the card's `kanban.md` row: change only the Status column and the last column (`Receipt / SHA`: the receipt
+  path, then the code commit SHA); never write in the Plan column. Append the `progress.md` cycle-log row. Then the
+  board must still read:
+  `python3 -I docs/stc/stc-47-pcgen-import/artifacts/cycle_0/gen_workflow.py --rows < docs/stc/stc-47-pcgen-import/kanban.md >/dev/null`
+  exits 0, else fix the row before the commit; (7) commit explicit paths;
+  push by §5; delete the card's branch on origin; remove the card's lock folders; (8) `git fetch origin`, then return
+  the status written, the SHA, and `onBranch`: true when `git merge-base --is-ancestor <sha> origin/tranche-47` exits
+  0. The status is `complete` only when every check passed and the fold left 0 rows; else `partial`, with the failed
+  check named.
 
 ## 7. Per-cycle receipt schema
 
