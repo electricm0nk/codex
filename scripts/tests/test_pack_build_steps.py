@@ -137,7 +137,8 @@ class PackBuildSteps(unittest.TestCase):
         failed, used = [], {}
         for i, rec in enumerate(records):
             try:
-                step = map_pack_a_step(rec)
+                # a step already in rules 1.0 (no draft `choices`) is checked as it stands
+                step = map_pack_a_step(rec) if "choices" in rec else rec
             except Unmapped as why:
                 failed.append((i, str(why)))
                 continue
