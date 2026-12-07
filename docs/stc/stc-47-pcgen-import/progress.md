@@ -26,6 +26,8 @@ Card counts come from `kanban.md`. Run this in the package folder: `awk -F'|' '$
 
 ## Run handle
 
+OPERATOR GO: 2026-12-06
+
 (The lead writes the Workflow run id and `artifacts/cycle_0/workflow.js` here the moment each run starts. A run
 with parallel lanes is never resumed; a new run starts with `START=<card>`.)
 
@@ -150,3 +152,7 @@ The five pre-launch questions, `decisions.md §7` (Q-1 to Q-5), are **all answer
     `Q-5c` in the same, still uncommitted, edit of this package.
   - **Q-5d** (the Cloak of the Manta Ray's natural armour, E4.13j): "PCGen's way". Confirms the default.
   Lead's reading: rulings on the five questions. Not a launch order. Launch still waits for the operator's go.
+- 2026-12-06 - "Go"
+  Lead's reading: the launch order of `scope-draft.md §7`, given after the package was pushed (`c820d640df`) and the
+  five questions were answered. It accepts the lead defaults of `decisions.md §3` as written; the operator named
+  none to change. C0 starts. The second precondition (the STC-46 shared list, `decisions.md §8.4`) is still open.
