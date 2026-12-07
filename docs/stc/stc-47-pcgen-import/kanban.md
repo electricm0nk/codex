@@ -39,7 +39,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E4.3 | The worn-items refusal | opus | todo | E0.MC | hubimport | desktop | adapter | B | — | — |
 | E4.4 | The import leaves out what the engine refuses, and lists it under Import Errors | opus | todo | E4.3, E4.2 | hubimport | desktop | hub | B | fable | — |
 | E4.5 | The report prompt | opus | todo | E4.4 | hubimport | desktop | — | B | — | — |
-| E4.9 | A player's own item keeps its numbers | opus | todo | E0.MC | ingest | all | map,diff (fold) | B | — | — |
+| E4.9 | A player's own item keeps its numbers | opus | complete | E0.MC | ingest | all | map,diff (fold) | B | — | `artifacts/epic_4/E4.9_cycle_receipt.md` de628ae417 |
 | E4.13n3 | Q-E1.7-7: a player-made item keeps its whole name; the sheet wraps it | opus | todo | E4.9 | ingest | all | map,adapter,sheet,diff (fold) | B | — | — |
 | E4.6 | Languages, biography and notes in their own fields | opus | todo | E4.4 | ingest | all | map,diff (fold) | B | — | — |
 | E4.7 | Wrong record names | opus | todo | E0.MC | names | all | data,diff (fold) | B | — | — |
