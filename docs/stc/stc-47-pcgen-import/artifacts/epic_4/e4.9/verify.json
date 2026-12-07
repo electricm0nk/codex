@@ -1,0 +1,12 @@
+{
+  "card": "E4.9",
+  "sha": "de628ae417388f664a528c93256f841aef605bc5",
+  "runs": [
+    {"stage": "red", "sha": "defdf5742b38d9a5bff1333c34ebeaefd7872e78", "command": "scripts/run_tests.sh -- cargo test --locked -p codex-ingest --test pcg_import_unmapped", "exit": 101, "line": "error[E0609]: no field `bonuses` on type `&CustomRecord`", "host": "guest test-02", "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.9/logs/red.log", "door_result": "20261207T113553Z-3690098"},
+    {"stage": "verify", "sha": "de628ae417388f664a528c93256f841aef605bc5", "command": "scripts/run_tests.sh -- cargo test --locked --no-fail-fast -p codex-ingest", "exit": 0, "line": "177 test-result lines, 0 FAILED, 1860 passed in sum; pcg_import_unmapped: test result: ok. 6 passed; 0 failed", "host": "guest test-01", "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.9/logs/ingest.log", "door_result": "20261207T114617Z-3742420"},
+    {"stage": "verify", "sha": "de628ae417388f664a528c93256f841aef605bc5", "command": "scripts/run_tests.sh -- bash -c 'cd apps/desktop/src-tauri && cargo test --locked --no-fail-fast'", "exit": 0, "line": "test result: ok. 1337 passed; 0 failed; 230 ignored (lib); 6 test-result lines, 0 FAILED, 1580 passed in sum", "host": "guest test-02", "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.9/logs/desktop.log", "door_result": "20261207T114638Z-3742997"},
+    {"stage": "clippy", "sha": "de628ae417 (working tree before commit)", "command": "cargo clippy --locked --tests -p codex-ingest", "exit": 0, "line": "Finished `dev` profile; 0 warnings", "host": "local: clippy is not a test run", "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.9/logs/clippy-root.log"},
+    {"stage": "clippy", "sha": "de628ae417 (working tree before commit)", "command": "cd apps/desktop/src-tauri && cargo clippy --locked --tests", "exit": 0, "line": "Finished `dev` profile; 0 warnings", "host": "local: clippy is not a test run", "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.9/logs/clippy-desktop.log"},
+    {"stage": "census", "command": "python3 -I scripts/equipment_name_census.py --pcgen-data \"$PCGEN_CORPUS_ROOT\" --oracle-dir <empty dir> --sample-dir tests/fixtures/pcg_characters --out-dir <scratch>", "exit": 0, "line": "list (b): 0 lines not matched of 892 EQUIPNAME lines", "host": "local: reads the oracle", "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.9/logs/census.log"}
+  ]
+}
