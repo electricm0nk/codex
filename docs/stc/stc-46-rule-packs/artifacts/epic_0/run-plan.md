@@ -32,10 +32,10 @@ suite on its own (it ran only inside the full verify).
 
 | Class | Low | High |
 |---|---|---|
-| W: work card; its own targeted tests; low = E2.1's 9 min, high = a card that also runs the quick verify (33 min, rounded up) | 9 | 35 |
+| W: work card; its own targeted tests; low = E2.1's 9 min, high = a card that also runs the quick verify (33 min, rounded up); high raised to 38 at the Run A close (section 8) | 9 | 38 |
 | S: screen card; W plus one UI smoke run (182 – 2,568 s) | 12 | 78 |
 | P: print card; W plus the print goldens (104 s) | 11 | 37 |
-| M: merge check; low = E0.MC with a quick verify (33 min), high = the full verify (6,255 s) plus 9 min | 33 | 113 |
+| M: merge check; low = E0.MC with a quick verify (33 min), high = the full verify (6,255 s) plus 9 min; high raised to 130 at the Run A close (E2.MC, section 8) | 33 | 130 |
 | R: final scan with `verify.sh --release`; not measured: low = the full verify plus 9 min, high = twice that | 113 | 226 |
 | X: PR, merge and publish watch; W plus the PR check (4,408 s) plus the publish (3,475 – 4,399 s) | 140 | 182 |
 
@@ -56,6 +56,7 @@ the projection command below asserts that).
 | E0.2 | A | W | rules | complete |
 | E0.5 | A | W | main | complete |
 | E0.P | A | W | main | this card |
+| E0.6 | A | W | main | added by E1.MC after this plan; complete |
 | E1.1 | A | W | rules | todo |
 | E1.2 | A | W | rules | todo |
 | E1.3 | A | W | rules | todo |
@@ -69,6 +70,7 @@ the projection command below asserts that).
 | E2.4 | A | W | checker | todo |
 | E2.5 | A | W | checker | todo |
 | E2.6 | A | W | checker | todo |
+| E2.7 | A | W | checker | added by E1.MC after this plan; complete |
 | E2.MC | A | M | checker | todo; closes Run A |
 | E3.1 | B | W | engine | todo |
 | E3.2 | B | W | engine | todo |
@@ -186,3 +188,67 @@ are not work time: a grant that comes later than 7 days after the launch (2026-1
   not-complete cards have a measured twin of their own kind beyond W and M.
 - Class R (the release check) and the graphify run are not measured; R is a guess bracketed by the full verify.
 - The cargo-slot limit and the lead's time between runs are not in the model (section 4).
+
+## 8. Run A report and the re-measured projection (the lead, 2026-12-06, at the Run A close)
+
+Written by the lead after E2.MC returned `complete` (`artifacts/epic_2/E2.MC_cycle_receipt.md`, `d3016afe29`);
+E2.MC was told not to edit this file (`progress.md ## Run handle`, run `rA3`).
+
+### 8.1 Run A report
+
+| Figure | Value | Command |
+|---|---|---|
+| Run A cards complete | 19 of 19 | `awk -F'\|' '$10 ~ /^ A *$/ {n++; if ($5 ~ /^ complete *$/) c++} END{print c" of "n}' docs/stc/stc-46-rule-packs/kanban.md` |
+| Board | 54 cards: 26 complete, 28 todo | `awk -F'\|' '$2 ~ /^ (C\|E)[0-9]/ {n++; s[$5]++} END{print n; for (k in s) print k, s[k]}' docs/stc/stc-46-rule-packs/kanban.md` |
+| Run A wall clock | 529 min (8.8 h), `ca9ce1e342` 14:49 to `d3016afe29` 23:38; an **estimate** (commit times); two operator rulings and the lead's time between three runs are inside it | `git log --format='%h %cI' ca9ce1e342^..d3016afe29` |
+| Cards added in Run A | 2 (E0.6, E2.7), both by E1.MC; 51 → 54 cards with E0.5 of Run 0's close | the same `awk` on `kanban.md`; section 3 |
+| Full verify | 6,689 s, one run, guest test-01, `bad917cf3a`: 51 PASS, 2 FAIL of 53 stages; both failing stages fixed and re-run green by E2.MC; the other 49 stages were not re-run at `d3016afe29` | E2.MC receipt, row "Full verify" |
+| Quick verify | 1,700 – 1,864 s, 5 runs | E2.MC receipt, row "Measured timings" |
+| Merge check with the full verify | about 130 min (E2.MC) | E2.MC receipt, row "For the Run B projection" |
+| Doc rules the checker lets through | 0 of 58 planted cases | E2.MC receipt, row R-18 |
+| G-K, three ranges | exit 0, 0, 0 | the three commands of `acceptance-and-verification.md` G-K, output not printed |
+
+### 8.2 The 1.5 rule and the 7-day rule (`workflow-instruction.md §12.2`)
+
+Each ratio is the Run A measure over the figure this plan held at E0.P. The rule's limit is 1.5.
+
+| Figure | E0.P | Run A | Ratio | Over 1.5? |
+|---|---|---|---|---|
+| Cards on the board | 51 | 54 | 1.06 | no |
+| Cards in Run A | 17 | 19 | 1.12 | no |
+| Run A wall clock against its high projection | 471 min | 529 min | 1.12 | no |
+| Full verify | 6,255 s | 6,689 s | 1.07 | no |
+| Quick verify (high) | 1,545 s | 1,864 s | 1.21 | no |
+| Class M high | 113 min | 130 min | 1.15 | no |
+| Class W high | 35 min | 38 min | 1.09 | no |
+| Pack A checker lines (E4.1's work list) | 1,684 | 1,685 | 1.00 | no |
+
+No figure passes 1.5. Dispatch does not stop for the 1.5 rule. Classes W and M take the Run A highs (section 2).
+
+7-day rule: the command of section 4, run at this commit with those two bands, prints:
+
+| Run | Cards | Not complete | Low | High |
+|---|---|---|---|---|
+| A | 19 | 0 | 0 min | 0 min |
+| B | 17 | 17 | 93 min (1.6 h) | 438 min (7.3 h) |
+| C | 6 | 6 | 86 min (1.4 h) | 399 min (6.7 h) |
+| D | 5 | 5 | 280 min (4.7 h) | 522 min (8.7 h) |
+| B – D | 28 | 28 | 459 min (7.7 h) | 1359 min (22.6 h; 0.94 days) |
+
+The work left is under 7 days: no stop. The table of section 4 is the E0.P record and is kept as it was.
+
+### 8.3 Run B, re-measured (an **estimate**)
+
+- Cards: E3.1 – E3.5, E3.MC (lane `engine`); E4.1 – E4.3, E4.MC (lane `packa`); E5.1 – E5.6, E5.MC (lane `import`).
+- Model figure: 93 – 438 min. Not in the model, added by hand: the three merge checks can collide on the cargo
+  slots (up to one M, 130 min), and STC-47 now shares the 3-cargo limit and both guests (E2.MC found both guests
+  held for most of its 130 min), so a lane can wait. Working figure for Run B: **1.6 h to about 10 h** (438 + 130
+  = 568 min, rounded up); the wait for STC-47 has 1 measured card (E2.MC) and no spread.
+- **The hold.** Q-1 (the Pack A write grant) and Q-2 (the Pack A keys) are not given. Lane `packa` (E4.1 – E4.MC)
+  does not start without Q-1, so Run B cannot close without it; lanes `engine` and `import` can run and finish.
+  A grant later than 2026-12-13 (launch + 7 days) is a 7-day stop by itself (section 6).
+- For the Run B dispatch (from E2.MC's discoveries): E3.1's parser must refuse a `when` with no comparison, as the
+  checker does since `307e94f939`; E4.1's list has 1,685 lines; a lane that adds a test runs
+  `python3 scripts/test_inventory.py check` after its rebase.
+- Not covered: 0 of 17 Run B cards have a measured twin of their own kind (a new crate, the Pack A repo, screens);
+  the full verify has not run green on the tree at `d3016afe29` (49 of 53 stages last ran at `bad917cf3a`).

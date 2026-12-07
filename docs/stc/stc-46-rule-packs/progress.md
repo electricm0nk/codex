@@ -38,6 +38,8 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
 | A, second run (`runTag: rA2`) | 2026-12-06, after `wf_da655485-642` returned (14 complete; E1.MC blocked-escalated) | `artifacts/cycle_0/workflow.js` at this commit | E0.6, E2.7 (the two cards E1.MC found) | `wf_5bd7cc8f-c60` |
 | A, third run (`runTag: rA3`) | 2026-12-06, after the operator's second ruling | `artifacts/cycle_0/workflow.js` at this commit | E2.MC | `wf_2483adb3-304` |
 
+**Run A closed 2026-12-06** (E2.MC `complete`, `d3016afe29`; checked by the lead from `git log origin/tranche-46`, the receipt and the board). Report, the 1.5 rule and the 7-day rule: `artifacts/epic_0/run-plan.md §8` (no stop). Resume receipt: `artifacts/epic_2/runA_resume_receipt.md`. Next: Run B, a new session, a new run, `START=E3.1`; lane `packa` waits for Q-1 and Q-2.
+
 ## Dispatch log
 
 (One row per dispatched card: card, time, the RED command, its exit code and failing line.)
