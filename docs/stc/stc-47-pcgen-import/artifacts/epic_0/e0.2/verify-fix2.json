@@ -1,0 +1,25 @@
+{
+ "sha": "ab963c8c80",
+ "host": "guest test-02 (door)",
+ "commands": [
+  {
+   "cmd": "python3 -m unittest scripts/tests/test_trait_census.py",
+   "exit": 0,
+   "line": "Ran 13 tests ... OK",
+   "host": "local"
+  },
+  {
+   "cmd": "python3 scripts/oracle_harness/trait_census.py --samples $CODEX_SAMPLE_DIR --operator '' --check",
+   "exit": 0,
+   "line": "traits named: 25 (distinct), held: 20, missing: 5, files read: 93 of 93",
+   "host": "local"
+  },
+  {
+   "cmd": "bash scripts/verify.sh --quick",
+   "exit": 0,
+   "line": "RESULT: PASS (41 PASS stage lines, 0 FAIL)",
+   "host": "guest test-02",
+   "log": "docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.2/verify-quick-fix2.log"
+  }
+ ]
+}
