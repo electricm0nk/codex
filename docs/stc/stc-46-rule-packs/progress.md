@@ -118,6 +118,10 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
   the E1.MC row to `complete`.
 - 2026-12-06: the STC-47 lead session asked for two shared-list entries and the pointer rule; added in
   `epic-breakdown.md §0` (commit `20e3962f84`). A peer request, not an operator ruling.
+- 2026-12-06, on the merge order of STC-46 and STC-47 (the pointer rule of `epic-breakdown.md §0`): the operator
+  said *"If it looks like 47 will finish first we will add scope"*. The lead's reading (not the operator's
+  words): STC-47 gets more scope so that STC-46 merges first and 0.46 ships before 0.47. The lead tells the
+  operator when the STC-47 board looks likely to close first; the lead adds no scope itself.
 
 ## Operator questions
 
