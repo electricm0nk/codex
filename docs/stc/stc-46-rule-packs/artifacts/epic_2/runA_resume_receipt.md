@@ -13,7 +13,7 @@
 - **Rules applied:** `artifacts/epic_0/run-plan.md §8`: no figure passes 1.5; the work left is 459 – 1359 min
   (0.94 days high), under 7 days. Dispatch may go on.
 - **Next:** Run B in a new session, a new Workflow run, `START=E3.1`: lanes `engine` (E3.1) and `import` (E5.1)
-  start; lane `packa` (E4.1) waits for Q-1 and Q-2 (`progress.md ## Operator questions`).
+  start; lane `packa` (E4.1) waits for Q-1 and Q-2 (`progress.md ## Operator questions`). **Update 2026-12-07:** Q-1 is yes; E4.1 starts with the other two lanes. Q-2 is open and holds E6.5 (Run C).
 - **For the Run B dispatch notes:** E3.1 must refuse a `when` with no comparison; E4.1's list is 1,685 lines;
   run `python3 scripts/test_inventory.py check` after a rebase that joins two lanes' tests; count
   `pgrep -c -x cargo` before each local cargo command (STC-47 shares the limit of 3 and both guests); the

@@ -38,7 +38,7 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
 | A, second run (`runTag: rA2`) | 2026-12-06, after `wf_da655485-642` returned (14 complete; E1.MC blocked-escalated) | `artifacts/cycle_0/workflow.js` at this commit | E0.6, E2.7 (the two cards E1.MC found) | `wf_5bd7cc8f-c60` |
 | A, third run (`runTag: rA3`) | 2026-12-06, after the operator's second ruling | `artifacts/cycle_0/workflow.js` at this commit | E2.MC | `wf_2483adb3-304` |
 
-**Run A closed 2026-12-06** (E2.MC `complete`, `d3016afe29`; checked by the lead from `git log origin/tranche-46`, the receipt and the board). Report, the 1.5 rule and the 7-day rule: `artifacts/epic_0/run-plan.md §8` (no stop). Resume receipt: `artifacts/epic_2/runA_resume_receipt.md`. Next: Run B, a new session, a new run, `START=E3.1`; lane `packa` waits for Q-1 and Q-2.
+**Run A closed 2026-12-06** (E2.MC `complete`, `d3016afe29`; checked by the lead from `git log origin/tranche-46`, the receipt and the board). Report, the 1.5 rule and the 7-day rule: `artifacts/epic_0/run-plan.md §8` (no stop). Resume receipt: `artifacts/epic_2/runA_resume_receipt.md`. Next: Run B, a new session, a new run, `START=E3.1`; lane `packa` waits for Q-1 and Q-2 (Q-1 given 2026-12-07: lane `packa` starts with E4.1).
 
 ## Dispatch log
 
@@ -124,11 +124,12 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
   said *"If it looks like 47 will finish first we will add scope"*. The lead's reading (not the operator's
   words): STC-47 gets more scope so that STC-46 merges first and 0.46 ships before 0.47. The lead tells the
   operator when the STC-47 board looks likely to close first; the lead adds no scope itself.
+- **2026-12-07, Q-1 (P-4, D-4): YES.** The operator, verbatim: "That repo is already created and yes you may write to it." The write scope is D-4's list and no more (`decisions.md` D-4; R-17). E4.1 is no longer held by Q-1. Q-2 (the two key values) is still open: it holds E6.5.
 
 ## Operator questions
 
 The pre-launch questions are `risks-and-open-questions.md §2` (Q-1 to Q-7). Q-3 to Q-7 are answered (see
-`## Operator replies`). **Open: Q-1 (P-4) and Q-2 (P-5, P-6): they hold E4.1 and E6.5, not launch.** When the keys
+`## Operator replies`). **Q-1 (P-4) answered yes on 2026-12-07. Open: Q-2 (P-5, P-6): it holds E6.5.** When the keys
 come, the operator runs (the real repo value is given in chat only, never written here):
 `gh secret set PACK_A_REPO --body "$PACK_A_REPO"` and `gh secret set PACK_A_TOKEN --body "$PACK_A_TOKEN"`.
 

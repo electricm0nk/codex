@@ -18,7 +18,7 @@ status: planning
 | P-1 | STC-45 is merged to `develop` | `git log --oneline origin/develop -1` names the `tranche-45` merge; `git ls-remote --heads origin tranche-45` | **met**: `origin/develop` at `d1b09d89f4`, "Merge pull request #437 from electricm0nk/tranche-45" (2026-12-06) |
 | P-2 | `tranche-46` is on origin: `origin/develop` plus this package's commits | `git ls-remote --heads origin tranche-46 \| awk 'END{print NR}'` → 1 | **met**: pushed by C0, 2026-12-06 |
 | P-3 | The Pack A checkout is present and clean | `test -d "$CODEX_PACK_A_DIR/src" && git -C "$CODEX_PACK_A_DIR" status --porcelain \| awk 'END{print NR}'` → 0 | present; v0.1.0 at its `main`; its checks pass (`python3 scripts/pack_check.py` → `OK: 42 kinds, 1620 records`; `python3 -m unittest discover -s tests` → `Ran 45 tests … OK`) |
-| P-4 | Write scope in the Pack A repo (D-4); needed before E4.1, not at launch | the operator's reply in `progress.md ## Operator replies` | **open**: holds E4.1, not launch |
+| P-4 | Write scope in the Pack A repo (D-4); needed before E4.1, not at launch | the operator's reply in `progress.md ## Operator replies` | **given 2026-12-07** |
 | P-5 | A read-only key for the Pack A repo, local; needed before E6.5 | `test -n "$PACK_A_REPO" && test -n "$PACK_A_TOKEN" && echo ok` | not set |
 | P-6 | The same two values as CI secrets; needed before E6.5 | `gh secret list \| awk '$1=="PACK_A_REPO"\|\|$1=="PACK_A_TOKEN"' \| awk 'END{print NR}'` → 2 | not set; **operator action** |
 | P-7 | Disk ≥ 24 G free | `df -h /` | 1.1 T free |
