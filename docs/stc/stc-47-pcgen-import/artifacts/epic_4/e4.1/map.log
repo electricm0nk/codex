@@ -1,6 +1,7 @@
-{'kept': 14443, 'two_levels': 1, 'not_base': 7805, 'held_needs_index_row': 6724} tables: 23 rows: 4186
+{'kept': 13996, 'two_levels': 1, 'not_base': 7564, 'held_needs_index_row': 5570} tables: 24 rows: 4659
   acg/bloodrager_spell_list/BLOODRAGER_SPELL_LIST	41
   acg/shaman_spell_list/SHAMAN_SPELL_LIST	138
+  adventurers_guide/red_mantis_assassin_spell_list/RED_MANTIS_ASSASSIN_SPELL_LIST	473
   apg/alchemist_spell_list/ALCHEMIST_SPELL_LIST	132
   apg/antipaladin_spell_list/ANTIPALADIN_SPELL_LIST	169
   apg/inquisitor_spell_list/INQUISITOR_SPELL_LIST	232
