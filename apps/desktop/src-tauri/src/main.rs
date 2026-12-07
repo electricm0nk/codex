@@ -267,6 +267,7 @@ fn main() {
             load_authoring_workbench_snapshot,
             load_backend_health,
             packs::store::list_packs,
+            packs::store::upload_pack,
             browser_handoff::handoff_defect_report_to_browser,
             report_api::report_api_availability,
             report_api::send_report,

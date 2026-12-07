@@ -89,8 +89,6 @@ fn text(manifest: &serde_json::Value, field: &str) -> Option<String> {
 /// Checks the pack and, only when it passes, stores it as `packs/<pack_id>.codexpack` with its
 /// source record, replacing any older copy (D-12: newest only). A failing pack stores nothing and
 /// returns every error.
-// Its first non-test caller is the upload command (E5.2).
-#[cfg_attr(not(test), allow(dead_code))]
 pub fn store(app_data_dir: &Path, bytes: &[u8], kind: SourceKind, repo: Option<&str>) -> Result<StoredPack, Vec<String>> {
     let (_, manifest) = check_bytes(bytes)?;
     let pack_id = text(&manifest, "pack_id").filter(|id| is_pack_id(id)).ok_or_else(|| vec!["MANIFEST.json::pack_id: not a pack id. Fix: follow docs/packs/schema/manifest.schema.json.".to_string()])?;
@@ -185,6 +183,19 @@ pub fn load(app_data_dir: &Path, pack_id: &str) -> Result<codex_pack::Pack, Vec<
 pub fn list_packs(app: tauri::AppHandle) -> Result<Vec<StoredPack>, String> {
     let dir = app.path().app_data_dir().map_err(|err| format!("could not resolve app data directory: {err}"))?;
     list(&dir)
+}
+
+/// Upload one file (technical-design §7.2): reads the `.codexpack` the file dialog picked, checks
+/// it and stores it as a `file` source. A file that fails stores nothing and returns every error.
+pub fn upload_pack_impl(app_data_dir: &Path, path: &Path) -> Result<StoredPack, Vec<String>> {
+    let bytes = fs::read(path).map_err(|err| vec![format!("{}: {err}", path.display())])?;
+    store(app_data_dir, &bytes, SourceKind::File, None)
+}
+
+#[tauri::command]
+pub fn upload_pack(app: tauri::AppHandle, path: String) -> Result<StoredPack, Vec<String>> {
+    let dir = app.path().app_data_dir().map_err(|err| vec![format!("could not resolve app data directory: {err}")])?;
+    upload_pack_impl(&dir, Path::new(&path))
 }
 
 #[cfg(test)]
@@ -309,6 +320,45 @@ mod tests {
         assert_eq!(listed[0].version.as_deref(), Some("0.2.0"));
         let source = listed[0].source.as_ref().unwrap();
         assert_eq!((source.kind, source.repo.as_deref()), (SourceKind::Github, Some("owner/repo")));
+        fs::remove_dir_all(&app).unwrap();
+    }
+
+    #[test]
+    fn uploaded_example_pack_is_stored_and_offered() {
+        let app = scratch("upload-good");
+        let file = app.join("picked.codexpack");
+        fs::write(&file, codex_pack::build(&example_dir()).unwrap()).unwrap();
+        let stored = upload_pack_impl(&app, &file).expect("the example pack passes");
+        assert_eq!(stored.pack_id, "lantern-road");
+        let listed = list(&app).unwrap();
+        assert_eq!(listed.len(), 1);
+        assert!(listed[0].offered, "{:?}", listed[0].errors);
+        assert_eq!(listed[0].source.as_ref().map(|s| (s.kind, s.repo.clone())), Some((SourceKind::File, None)));
+        fs::remove_dir_all(&app).unwrap();
+    }
+
+    #[test]
+    fn uploaded_bad_file_stores_nothing_and_returns_every_error() {
+        let app = scratch("upload-bad");
+        // Two planted errors: both must come back, not only the first.
+        let src = app.join("bad-src");
+        copy_tree(&example_dir(), &src);
+        let manifest_path = src.join("MANIFEST.json");
+        let mut manifest: serde_json::Value = serde_json::from_slice(&fs::read(&manifest_path).unwrap()).unwrap();
+        manifest["maker"] = serde_json::Value::String(String::new());
+        manifest["name"] = serde_json::Value::String(String::new());
+        fs::write(&manifest_path, serde_json::to_vec(&manifest).unwrap()).unwrap();
+        let file = app.join("picked.codexpack");
+        fs::write(&file, codex_pack::build(&src).unwrap()).unwrap();
+
+        let errors = upload_pack_impl(&app, &file).unwrap_err();
+        assert!(errors.iter().any(|e| e.starts_with("MANIFEST.json::maker:")), "{errors:?}");
+        assert!(errors.iter().any(|e| e.starts_with("MANIFEST.json::name:")), "{errors:?}");
+        assert!(!packs_dir(&app).exists(), "a bad file stores nothing");
+
+        let missing = upload_pack_impl(&app, &app.join("absent.codexpack")).unwrap_err();
+        assert_eq!(missing.len(), 1, "{missing:?}");
+        assert!(!packs_dir(&app).exists());
         fs::remove_dir_all(&app).unwrap();
     }
 
