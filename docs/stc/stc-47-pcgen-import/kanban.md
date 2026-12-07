@@ -52,7 +52,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E5.3 | Sorcerer/Cleric (Arcane) from its host race; a host-granted caster prints its spell rows | opus | todo | E5.2 | monster | all | adapter,classcore,print | B | — | — |
 | E5.4 | The dragon's age kit and racial traits: the race of pf_goldielocks | opus | todo | E5.3 | monster | all | data,map,classcore | B | — | — |
 | E5.MC | Merge check for Epic 5 | fable | todo | E5.1, E5.2, E5.3, E5.4, E0.1 | monster | all | — | B | — | — |
-| E6.5 | Starfinder skill ranks at creation and on the sheet; the per-skill maximum refused in the backend | opus | todo | E0.MC | sf-sheet | desktop | sfcensus (fold) | B | — | — |
+| E6.5 | Starfinder skill ranks at creation and on the sheet; the per-skill maximum refused in the backend | opus | complete | E0.MC | sf-sheet | desktop | sfcensus (fold) | B | — | `artifacts/epic_6/E6.5_cycle_receipt.md` 5f9f2b75c1 |
 | E6.4b | An ability increase can be changed after the level-up | sonnet | todo | E6.5 | sf-sheet | desktop | sfcensus (fold) | B | — | — |
 | E6.4a | The drone's picks are offered, saved and changed | opus | todo | E0.MC | sf-drone | desktop | sfcensus (fold) | B | — | — |
 | E6.MC | Merge check for Epic 6: the census made again, 0 gap rows, GAP_CARDS empty | fable | todo | E6.4a, E6.4b, E6.5 | sf-sheet | all | sfcensus (fold) | B | — | — |
