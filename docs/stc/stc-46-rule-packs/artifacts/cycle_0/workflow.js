@@ -65,6 +65,18 @@ const SECTIONS = {
   "sha": "3b1218b84308",
   "text": "### E0.6 — A push with a guarded word is refused (discovered by E1.MC)\nA card's stored evidence copied existing repo text that holds guarded words, and the copy was pushed: C1's closure\nlisting (`66b71cbd2c`, E0.MC) and E1.7's RED output (`bcc55d4581`, E1.MC: a failed assertion printed the whole repo\nREADME into `e1.7/red.txt`). E0.5 closed the listing; any other evidence file is still open, and the `name-terms`\nstage scans only the new folders. Two pushed instances and five caught by hand is a missing mechanism (`AGENTS.md`\nrule 8). The control: a tracked `pre-push` hook, installed once for every lane tree (the hooks folder is shared by\nall worktrees), that pipes each pushed range's diff and commit messages to\n`python3 scripts/name_term_guard.py --scan-stdin --token-shapes` and refuses the push on any hit, printing the file,\nline and hash prefix only. `workflow-instruction.md §6` step 5 and the dispatch prefix name the install command and\nthe same scan on `CARD_BASE..HEAD` before the push (an unpushed commit is amended, never pushed). A test named by\nwhat it checks, with its inventory row. No `gate` file is touched. Lane `main`, Run A.\n**Acceptance:** in a scratch clone with the hook installed, a push of a commit whose added line holds a guarded\nword exits non-zero and the remote ref does not move; a clean push passes; the test's `Ran N tests` line is quoted.\n**RED:** `git config --get core.hooksPath` prints nothing and the shared hooks folder holds only samples\n(`ls \"$(git rev-parse --git-common-dir)/hooks\" | grep -v sample` prints nothing)."
  },
+ "E0.7": {
+  "sha": "cb597e108620",
+  "text": "### E0.7 — The return check refuses a gap with no card and a write outside the closure list (discovered by E4.MC)\nTwo retro keys have now fired three times or more in this package (`python3 scripts/retro.py summary`; the E4.MC\nreceipt holds the count command): `discovery-noted-without-a-card` (E1.MC, E2.MC, E4.MC: a receipt lists a gap\nunder `Does not cover`, says no card holds it, and adds none) and `fence-exit` (E1.MC, E2.MC, E4.1, E5.MC: a card writes a\nfile its `files_you_own.txt` does not list). `workflow-instruction.md §10` step 1 and `AGENTS.md` rule 8 make a\nnon-zero-exit check due at the third firing; the rule is only prose in the dispatch note today. The control: one\nscript the lead's return check runs on every returned card. It exits non-zero when (1) an item of the receipt's\n`Does not cover` field names neither a card id of `kanban.md` nor the words \"needs no card\" with a reason, or\n(2) a file in the card's commits (`git diff --name-only <base>..<sha>`) is neither in the card's\n`files_you_own.txt`, nor the card's own receipt and evidence folder, `kanban.md`, `progress.md` and its retro\nevents file, nor named as a fence exit in the receipt. The script takes the receipt path and the two SHAs as\narguments (it names no package). A test named by what it checks, with its inventory row. Lane `main`, Run C.\n**Acceptance:** the test plants a receipt with a gap that names no card (exit non-zero), the same receipt with the\ncard named (exit 0), and a commit that touches an unlisted file (exit non-zero); its `Ran N tests` line is quoted;\n`workflow-instruction.md §6` step 9 names the command.\n**RED:** no script in `scripts/` reads a receipt's `Does not cover` field."
+ },
+ "E0.8": {
+  "sha": "f1760d1d4149",
+  "text": "### E0.8 — A cargo command at the limit waits or is refused (discovered by E3.MC)\nThe 3-cargo limit is a line in every dispatch prompt (\"`pgrep -x cargo` must print < 3\"). In Run B it was broken 5\ntimes: E3.1, E3.3, E3.4, E3.5 and E4.1 each started a cargo command while 3 or more ran, and four of them had\nprinted the count in the same command without acting on it. The 5 incidents carry 4 different recurrence keys\n(`cargo-limit-check-not-gating`, `cargo-limit-checked-not-gated`, `cargo-limit-ungated` twice,\n`cargo-slot-not-gated`), so `scripts/retro.py summary` never showed one key at 5 (the count command is in\n`artifacts/epic_3/E3.MC_cycle_receipt.md`, \"Retro summary\"). A warning is not a control (`AGENTS.md` rule 8;\n`workflow-instruction.md §10` step 1: more than twice). The door already waits (`scripts/run_tests.sh`, its loop\non `MAX_CARGO`); the open path is a `cargo` started in a lane shell outside the door. The control: such a `cargo`\nwaits for a slot, with a limit, or exits non-zero at the limit (for example a `cargo` function that\n`scripts/compile-cache.sh` defines, since every lane sources it before any cargo command, and that the door and\n`scripts/verify.sh` pass through). `workflow-instruction.md §2.1` then names the control in place of the warning,\nand one recurrence key, `cargo-limit`. A test named by what it checks, with its inventory row. **Write scope:**\n`scripts/compile-cache.sh`; `scripts/run_tests.sh`; the test under `scripts/tests/`;\n`docs/testing/test-inventory.*`; `workflow-instruction.md §2.1`. No `gate` file is touched. Lane `main`, Run C.\n**Acceptance:** with 3 processes named `cargo` running, a `cargo` call in a shell that sourced\n`scripts/compile-cache.sh` does not start its work (it exits non-zero, or waits to its limit and then does); with 2\nrunning it starts; a run through the door is not held twice; the test's `Ran N tests` line is quoted. **RED:** that\ntest fails: with 3 running, the call starts."
+ },
+ "E0.9": {
+  "sha": "ac1caf93aa65",
+  "text": "### E0.9 — The door resets a guest that is out of disk (discovered by E3.MC)\nWhen the door (`scripts/run_tests.sh`) cannot send the tree to a guest it runs the command on this box and writes\n`sync failed` for that guest in the result file. In Run B the cause was a full guest disk 3 times (incident keys\n`guest-disk-full` once, E5.4; `disk-full` twice, E5.MC on test-01 and E3.MC on test-02). Nothing cleared test-02\nbetween E5.4's report and E3.MC's reset: 24 door runs of every package on this box, from 14:15:50Z to 19:49:16Z on\n2026-12-07, carry `sync failed` for it and ran here instead, 29,998 s of local run time under the 3-cargo limit\n(command: Python over `~/.local/state/codex-run-tests/results/*.json`, rows from `2026-12-07T13:23:41Z` whose\n`guests` value for a guest holds `sync`; count, first and last `start`, sum of `seconds`). Each agent logged it or\ndid not see it; the reset that clears it (`--clean`) was run by hand twice. More than twice is a missing mechanism\n(`AGENTS.md` rule 8, whose own example is `disk-full`). The control: when a send fails, the door reads the guest's\nfree space; under a limit, and with no cargo process on the guest, it resets the guest once by its own `--clean`\npath and sends again; when it still cannot, it runs here as today and the result file's reason says the guest is\nout of disk. `--usage` counts those runs. **Write scope:** `scripts/run_tests.sh`; `scripts/tests/test_run_tests.py`;\n`docs/testing/test-inventory.*` (the row's purpose text). No `gate` file is touched. Lane `main`, Run C.\n**Acceptance:** `python3 -m unittest scripts/tests/test_run_tests.py` passes with cases, against a stand-in guest:\na failed send with the disk under the limit resets once and the command then runs on the guest; a failed send with\nthe disk free does not reset; a guest with a cargo process is not reset; the `Ran N tests` line is quoted.\n**RED:** the first case fails: the door runs the command here and resets nothing."
+ },
  "E1.1": {
   "sha": "274e05715240",
   "text": "### E1.1 — Manifest and record schemas\n`docs/packs/schema/manifest.schema.json`, `record.schema.json`, `kinds/*.schema.json` for the kinds the engine\nreads (`technical-design.md §3`), from E0.2's census. Rules version `1.0`. Limits of D-16 in the schema.\n**Acceptance:** a schema test validates the example pieces in `docs/packs/schema/examples/` (valid pass, each\ninvalid one fails for its stated reason). **RED:** the folder does not exist."
@@ -133,6 +145,10 @@ const SECTIONS = {
   "sha": "99c0f734abb7",
   "text": "### E2.9 — The checker reads prose that opens with a scheme word as prose (discovered by E4.1)\n`is_url` (`crates/codex-pack/src/lib.rs`) refuses any whole string that *starts* with `data:`, `file:`, `http:` and\nthe like, so a printed sentence that opens with such a word and a colon (prose with spaces) is refused as a web\naddress. Pack A has one such text field after E4.1, a printed line the pack may not change. The check keeps\nrefusing a real address (no space in it) and lets a string with a space after the scheme word through; its\n`safety.md` row says so. **Write scope:** `crates/codex-pack/**`; `docs/packs/safety.md`;\n`docs/testing/test-inventory.*`. Lane `checker`, Run B.\n**Acceptance:** `cargo test --locked -p codex-pack` passes with a test that plants, in the example pack, a text\nfield `Data: a printed sentence.` (0 errors) and a field `data:text/plain,x` (exactly one web-address error);\n`codex-pack-check src` in the Pack A checkout prints 0 web-address lines (local). **RED:** that test fails (1 error\nfor the sentence); the Pack A run prints 1 web-address line (E4.1's receipt)."
  },
+ "E2.10": {
+  "sha": "bafce2b0ebe9",
+  "text": "### E2.10 — The checker refuses a die where the engine computes a number (discovered by E3.MC)\nThe engine never rolls (D-15). It prints a die only for a derived value's `formula` (and each `by_choice`\nformula): there the row's value is print text. Every other formula field must give a number, so the engine refuses\na die in an effect's `value`, `cap` or `minimum` (`Effect::new`), in a track's `max` (`Track::new`) and in a\ncontainer's `slots` (`SlotContainer::new`): the effect is dropped with an error line; the track or the container\ngives an error line and no row. The checker's `parse_formula` passes a top-level die in all five fields, and\n`formulas.md` \"Dice\" says a top-level die is legal in a formula, with no word on the field. So a pack the checker\npasses can lose a row in the app. Shown by running both programs on 9 planted copies of the example pack:\n5 `NO` of 9 (`artifacts/epic_3/e3.mc/die_probe.tsv`; the `when` case agrees since E2.8; the derived-value case\nagrees). E3.2's receipt named the effect half under \"Does not cover\" with no card. Pack A holds none today (local\ncount: 0 of 117 effect values, 0 of 1 container, no track). The checker gains the refusal (one `LinkError::Formula`\nat the field, its `Fix:` line, its `safety.md` row), and `formulas.md` (\"Where a formula may stand\", \"Dice\") says a\ndie stands only in a derived value's `formula` or `by_choice` formula. This follows E2.8: the page and the checker\nmove to the engine, because a number field cannot print a die. **Write scope:** `crates/codex-pack/**`;\n`docs/packs/formulas.md`; `docs/packs/safety.md`; `docs/testing/test-inventory.*`. Lane `checker`, Run C.\n**Acceptance:** `cargo test --locked -p codex-pack` passes with a test that plants `d6 + 1` in each of the five\nfields of the example pack and gets exactly one error line naming that field each time, and 0 errors for\n`d20 + NRV` as a derived value's `formula`; `test_pack_rule_docs` passes; the probe\n(`artifacts/epic_3/e3.mc/die_probe.py`, with `engine_runner.rs` built as its header says) prints 0 `NO` of 9.\n**RED:** that test fails (0 errors for each of the five planted packs); the probe prints 5 `NO` of 9."
+ },
  "E2.MC": {
   "sha": "8953528cb62c",
   "text": "### E2.MC — Merge check (fable)\nR-18 both ways (every rule has a check; every check is in the docs); clippy; retro summary; closes Run A."
@@ -154,8 +170,12 @@ const SECTIONS = {
   "text": "### E3.4 — Gear and slots\nWorn-gear field reads; slot containers.\n**Acceptance:** `cargo test -p formula-sheet gear_` passes; an over-full container is a warning row, not a crash."
  },
  "E3.5": {
-  "sha": "72e74015a45c",
-  "text": "### E3.5 — Explanation rows for a whole pack\nCompute every ability, derived value and track of a character into rows `{id, label, value, parts}`.\n**Acceptance:** the example pack's sample character gives the rows in `docs/packs/example/expected_rows.json`;\nPack A's 13 formulas compute for a sample build (local, `$CODEX_PACK_A_DIR`; counts in the receipt)."
+  "sha": "cc19f725b95f",
+  "text": "### E3.5 — Explanation rows for a whole pack\nCompute every ability, derived value and track of a character into rows `{id, label, value, parts}`.\n**Acceptance:** the example pack's sample character gives the rows in `docs/packs/example_expected_rows.json`\n(beside the pack folder: every file in it is a pack member; E3.5's correction);\nPack A's 13 formulas compute for a sample build (local, `$CODEX_PACK_A_DIR`; counts in the receipt)."
+ },
+ "E3.6": {
+  "sha": "49d4fee53e11",
+  "text": "### E3.6 — A row's parts account for its value under a cap, a minimum or two sets (discovered by E3.MC)\nAn explanation row is `{id, label, value, parts}`, and the sheet tab and the print show its parts and derive no\nnumber (R-7). `apply_effects` bounds a value by the lowest `cap` and the highest `minimum` of the effects on it,\nand takes the largest of several `set`s; `Ctx::effect_parts` (`crates/formula-sheet/src/rows.rs`) lists every add\nand every set and never a bound. So the parts do not give the value in 3 of 3 planted cases on the example pack\n(`artifacts/epic_3/e3.mc/cap_probe.tsv`): base 10 and `+5` under a cap of 12 show `10`, `+5` and the value 12;\n`-8` under a minimum of 6 shows `10`, `-8` and the value 6; two sets show `= 3` and `= 7` and the value 7. E3.5's\nreceipt named the cap and minimum half and gave it to E6.3 or E6.4, which may not derive a part the engine does\nnot give (R-7). No example or Pack A record has an effect `cap` or `minimum` today (0 of 117 Pack A effects; local\ncount), and E4.4 may write 12 of them. The row gains one part for the bound that changed the value (`cap` or\n`minimum`, with the bound's value, as a derived value's own `minimum` already does), and shows only the set that\ncounts. A track's max row (`<track>.max` effects) gets the same parts. **Write scope:** `crates/formula-sheet/**`;\n`docs/testing/test-inventory.*` (purpose text). Lane `engine`, Run C, before E6.3 reads the parts.\n**Acceptance:** `cargo test --locked -p formula-sheet rows_` passes with one case each for a cap that binds, a\nminimum that binds, a cap that does not bind (no part) and two sets; the example pack's expected rows are unchanged;\n`python3 -I artifacts/epic_3/e3.mc/cap_probe.py …` prints 0 `NO` of 3; `bash scripts/verify.sh --only packs-full`\npasses. **RED:** those cases fail; the probe prints 3 `NO` of 3."
  },
  "E3.MC": {
   "sha": "a2551af91f25",
@@ -176,6 +196,10 @@ const SECTIONS = {
  "E4.MC": {
   "sha": "a22840c46530",
   "text": "### E4.MC — Merge check (fable)\nR-17: the Pack A diff holds only D-4's kinds of change (`git -C \"$CODEX_PACK_A_DIR\" diff --stat v0.1.0 v0.2.0`)."
+ },
+ "E4.4": {
+  "sha": "59fcc7f8061e",
+  "text": "### E4.4 — The text-kept effects that target a value the engine computes (discovered by E4.MC)\nE4.1 kept every draft effect rules 1.0 cannot hold as written under `effects_draft0` (352 of 469 entries stay text\nonly). 25 of those 352, in 22 records (`constellation_node` 14, `mutation` 5, `feature` 4, `action` 2), name a\ntarget the engine does compute (an ability or a derived value) and are text only because they carry one more key:\n`cap_exception` 12, `when` 11 (one with `value_text`), `regenerates_out_of_combat` 2. A character that holds one of\nthose records gets an engine row that leaves the effect out, and E6.5's check (no printed number outside the\nexplanation rows) cannot see it. The count command is in the E4.MC receipt. For each of the 25: write it as a\nrules 1.0 effect (a `when` the grammar reads; an add with its `cap`), or keep it text and show that no build\nthrough Pack A's 7 creation steps can hold its record (D-14: creation only). No book re-reading and no new record:\nevery value is already in `effects_draft0`. **Write scope:** the Pack A repo, lane `packa`. **Precondition, an\noperator yes:** D-4 names release `v0.2.0`; a record change here needs a second release, which D-4 does not name.\nWith no record changed (all 25 shown out of reach at creation) no release and no yes is needed.\n**Acceptance:** the receipt lists the 25 by kind and extra key with one of the two outcomes each (the populations\nsum to 25); `codex-pack-check` reports 0 errors and Pack A's own tests pass; if a record changed, the new release\nholds one `.codexpack` asset and `kanban.md` names the tag E6.5 pulls.\n**RED:** the E4.MC count prints 25, not 0."
  },
  "E5.1": {
   "sha": "ea972b2ce2d4",
@@ -205,6 +229,22 @@ const SECTIONS = {
   "sha": "4740d68566cc",
   "text": "### E5.MC — Merge check (fable)"
  },
+ "E5.7": {
+  "sha": "58edf9a97c63",
+  "text": "### E5.7 — The pack key and the pull are tested on macOS and Windows (`gate`) (discovered by E5.MC)\nThe app ships for Linux, Windows and macOS (`.github/workflows/publish-tester-release.yml`), and `keyring` is built\nwith a different back end on each (`apps/desktop/src-tauri/Cargo.toml`: `apple-native`, `windows-native`,\n`sync-secret-service`). E5.3, E5.4 and E5.5 ran on Linux only: 0 of 2 other systems ran one pack test. A Linux host\nwith no key service at all was not run either (E5.4's receipt, items 3 and 8). **Write scope:**\n`.github/workflows/**` (one job, or one step in the macOS and Windows jobs that exist);\n`apps/desktop/src-tauri/src/packs/key.rs` (only if a back end needs it, and one test for a host with no key\nservice); `docs/testing/test-inventory.*`. Lane `import`, Run C.\n**Acceptance:** a workflow run on `macos-latest` and on `windows-latest` shows\n`cargo test --locked packs::` with 0 failed and the same `N passed` as Linux (the receipt quotes the three lines\nand the run id); on Linux, a test with no session bus and no runtime folder gets an error text from `save_pack_key`\nwithin 5 s (no hang, no key text in it). **RED:** `grep -c \"packs::\" .github/workflows/*.yml` prints 0 for every\nfile."
+ },
+ "E5.8": {
+  "sha": "42a9cb08715c",
+  "text": "### E5.8 — A pack is added from GitHub with a key, and removed, on the real screen (discovered by E5.MC)\nE5.5's smoke row adds a pack from a file. No row and no run drives \"Add from GitHub\" on the real screen: it needs\nthe network and, for a private repo, a key that never goes into a file or onto a guest. So 3 of the 6 pack commands\n(`save_pack_key`, `add_github_pack`, `forget_pack_key`) have 0 calls through the app's own command layer; their\nargument names agree with `packStore.ts` by reading only (`list_packs`, `upload_pack` and `remove_pack` are driven\nby the three pack smoke rows). E5.3's one real\npull stored nothing, because Pack A's release then failed the checker. **Write scope:** this card's receipt and\nevidence (counts only); a fix in `apps/desktop/src/packs/**` or `apps/desktop/src-tauri/src/packs/**` only if the\nrun shows a defect, test first. Lane `import`, local only (the key), Run C; after E4.MC (Pack A `v0.2.0`).\n**Acceptance:** with the `run-desktop` skill on this box, the key read from the environment and typed by the\ndriver (never written, never on a command line that is logged): Settings, Packs, the repo and the key, Add from\nGitHub; the screen says `Added` with the pack's manifest name and version, the row says it is from GitHub and\n`Ready`; the landing screen lists it; Remove takes it off both; a second add with no key typed fails with\n`the key does not open this repo` (the key was forgotten). The receipt quotes the screen lines with the pack's name\nleft out, and `real_pull_of_a_private_pack_repo` passes with 1 pack stored. **RED:** today the add ends with the\nchecker's errors on screen and nothing stored (Pack A's release is not rules 1.0)."
+ },
+ "E5.9": {
+  "sha": "622571edc904",
+  "text": "### E5.9 — The rule-set id type is read from the tiles (`landing`) (discovered by E5.MC)\nE5.6 removed the hard-coded pack tile, but the tile's id is still a member of the `RuleSetId` union in\n`apps/desktop/src/characterHub/LandingScreen.tsx`: the union is one line that also holds the other systems' ids, so\nany edit of it adds a line the push guard refuses. The member is dead (no tile has it). The way that adds no\nguarded word: delete the line and derive the type from `RULE_SETS` (whose lines do not change), so the type cannot\nname an id that has no tile. **Write scope:** `LandingScreen.tsx`, and a file that stops compiling because it names\nthe dead id. Lane `import`, Run C.\n**Acceptance:** `cd apps/desktop && npm run typecheck && npm test` pass; the line that declares `RuleSetId` holds\nno quoted text (`awk '/type RuleSetId/ && /\\x27/' apps/desktop/src/characterHub/LandingScreen.tsx` prints\nnothing); the push scan passes on the commit. **RED:** that awk prints 1 line."
+ },
+ "E5.10": {
+  "sha": "421ce601b535",
+  "text": "### E5.10 — The smoke runner's launch does not fail while the app is alive (discovered by E5.MC)\nThe incident key `ui-smoke-cold-build-launch-timeout` fired 3 times in Run B (E5.5 once, E5.MC twice;\n`python3 scripts/retro.py summary --since 2026-12-07T13:23:41Z --json`, `incidents.by_recurrence_key`): `driver.sh\nlaunch` ends with `App process exited before a window titled 'Codex' appeared`, while its own next lines say the\napp process is alive and list its window under the start title. It happened on the first launch after a Rust\nsource change (the dev binary is built again) and on a launch while the box held 3 cargo processes. Each firing\nloses one smoke run and leaves the app running. More than twice is a missing mechanism (`AGENTS.md` rule 8).\n**Write scope:** `apps/desktop/.claude/skills/run-desktop/driver.sh`; `apps/desktop/scripts/ui-smoke/run.mjs` and\n`lib/**`; `docs/testing/test-inventory.*`. Lane `import`, Run C, before the next screen card.\n**Acceptance:** a test drives the launch wait against a stand-in process that shows its window title late: it\nfails before the change with that line and passes after; `node scripts/ui-smoke/run.mjs --only landing-render`\npasses 3 times in a row, each started right after `touch apps/desktop/src-tauri/src/main.rs`; a launch that does\nfail leaves no app process (`pgrep` count 0, quoted). **RED:** the stand-in test fails with the line above."
+ },
  "E6.1": {
   "sha": "a2c0d35a4e70",
   "text": "### E6.1 — The adapter and the save (`save`)\n`apps/desktop/src-tauri/src/packs/character.rs` *new*; the commands of `technical-design.md §7.7`; the save\nenvelope's `pack` object (D-13); warning rows for missing records.\n**Acceptance:** tests: save and load a pack character; load it after the pack drops a record it uses → a warning\nrow; an old save of each existing system still loads (R-9)."
@@ -214,8 +254,8 @@ const SECTIONS = {
   "text": "### E6.2 — The build screens\nGeneric pieces in `apps/desktop/src/packs/build/` *new*; the steps in `order`.\n**Acceptance:** a UI smoke row makes an example-pack character through every step; the vitest suite covers each\npiece."
  },
  "E6.3": {
-  "sha": "cc60fb69c074",
-  "text": "### E6.3 — The sheet tab\nRenders explanation rows by the layout; no number derived in TypeScript (R-7).\n**Acceptance:** the sheet test shows every row of `expected_rows.json`; the R-7 audit on added lines is clean."
+  "sha": "3c5aa789d496",
+  "text": "### E6.3 — The sheet tab\nRenders explanation rows by the layout; no number derived in TypeScript (R-7).\n**Acceptance:** the sheet test shows every row of `docs/packs/example_expected_rows.json`; the R-7 audit on added lines is clean."
  },
  "E6.4": {
   "sha": "73311a20f994",
@@ -474,6 +514,86 @@ const REDS = A.reds || {
  },
  "E2.9": {
   "cmd": "grep -rqs \"printed sentence\" crates/codex-pack",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E6.1": {
+  "cmd": "test -f apps/desktop/src-tauri/src/packs/character.rs",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E6.2": {
+  "cmd": "test -d apps/desktop/src/packs/build",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E6.3": {
+  "cmd": "grep -rqs \"example_expected_rows\" apps/desktop/src",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E6.4": {
+  "cmd": "grep -rqs \"fn pack_print\" apps/desktop/src-tauri/src",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E6.5": {
+  "cmd": "grep -qs \"PACK_A_TOKEN\" .github/workflows/pr-tests.yml",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E6.MC": {
+  "cmd": "test -s docs/stc/stc-46-rule-packs/artifacts/epic_6/E6.MC_cycle_receipt.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E5.7": {
+  "cmd": "grep -qs \"packs::\" .github/workflows/*.yml",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E5.8": {
+  "cmd": "test -s docs/stc/stc-46-rule-packs/artifacts/epic_5/E5.8_cycle_receipt.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E5.9": {
+  "cmd": "test -z \"$(awk '/type RuleSetId/ && /\\x27/' apps/desktop/src/characterHub/LandingScreen.tsx)\"",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E5.10": {
+  "cmd": "test -s docs/stc/stc-46-rule-packs/artifacts/epic_5/E5.10_cycle_receipt.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E0.7": {
+  "cmd": "grep -rqs \"needs no card\" scripts",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E0.8": {
+  "cmd": "grep -qs \"cargo-limit\" docs/stc/stc-46-rule-packs/workflow-instruction.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E0.9": {
+  "cmd": "grep -qs \"out of disk\" scripts/run_tests.sh",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E2.10": {
+  "cmd": "grep -qsE \"die stands only|only in a derived value\" docs/packs/formulas.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E3.6": {
+  "cmd": "grep -qs 'part(\"cap\"' crates/formula-sheet/src/rows.rs",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E4.4": {
+  "cmd": "test -s docs/stc/stc-46-rule-packs/artifacts/epic_4/E4.4_cycle_receipt.md",
   "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
  }

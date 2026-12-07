@@ -85,11 +85,11 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E5.9 | The rule-set id type is read from the tiles | sonnet | todo | E5.MC | import | no | landing | C | — |
 | E5.10 | The smoke runner's launch does not fail while the app is alive | opus | todo | E5.MC | import | 1 | — | C | — |
 | E6.1 | The adapter and the save | opus | todo | E3.MC, E5.MC | character | 1 | save | C | — |
-| E6.2 | The build screens | opus | todo | E6.1 | character | no | — | C | — |
-| E6.3 | The sheet tab | opus | todo | E6.1 | character | no | — | C | — |
+| E6.2 | The build screens | opus | todo | E6.1, E5.10 | character | no | — | C | — |
+| E6.3 | The sheet tab | opus | todo | E6.1, E3.6 | character | no | — | C | — |
 | E6.4 | The print | opus | todo | E6.3 | character | 1 | — | C | — |
 | E6.5 | End to end with Pack A, local and in CI | opus | todo | E6.2, E6.4, E4.MC | character | 1 | gate | C | — |
-| E6.MC | Merge check E6; R-13 against the baseline | fable | todo | E6.5 | character | all | — | C | — |
+| E6.MC | Merge check E6; R-13 against the baseline | fable | todo | E6.5, E0.7, E0.8, E0.9, E2.10, E3.6, E4.4, E5.7, E5.8, E5.9, E5.10 | character | all | — | C | — |
 | E7.1 | Final scan, retrospective, sweep | fable | todo | E6.MC | main | all | — | D | — |
 | E7.2 | Release notes and pointer | sonnet | todo | E7.1 | main | no | — | D | — |
 | E7.3 | Architecture docs | opus | todo | E7.2 | main | no | — | D | — |

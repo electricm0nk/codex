@@ -114,6 +114,22 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
 | E2.9 | 2026-12-07 Run B, second run | `grep -rqs "printed sentence" crates/codex-pack` | 1 | (no output: the thing the check looks for is absent) |
 | E4.1 | 2026-12-07 Run B, third run | `test "$(cd "$(cat ~/.config/codex/pack_a_dir)" && /home/ubuntu/cargo-target/stc46-engine/debug/codex-pack-check src 2>&1 \| awk -F: '$1=="derived_value.json"' \| awk 'END{print NR}')" = 0` | 1 | (no output; the count of `derived_value.json` checker lines is 14, not 0) |
 | E3.5 | 2026-12-07 Run B, third run | `test "$(cd "$(cat ~/.config/codex/pack_a_dir)" && /home/ubuntu/cargo-target/stc46-engine/debug/codex-pack-check src 2>&1 \| awk -F: '$1=="derived_value.json"' \| awk 'END{print NR}')" = 0` | 1 | (no output; the count of `derived_value.json` checker lines is 14, not 0) |
+| E6.1 | 2026-12-07 Run C | `test -f apps/desktop/src-tauri/src/packs/character.rs` | 1 | (no output: the thing the check looks for is absent) |
+| E6.2 | 2026-12-07 Run C | `test -d apps/desktop/src/packs/build` | 1 | (no output: the thing the check looks for is absent) |
+| E6.3 | 2026-12-07 Run C | `grep -rqs "example_expected_rows" apps/desktop/src` | 1 | (no output: the thing the check looks for is absent) |
+| E6.4 | 2026-12-07 Run C | `grep -rqs "fn pack_print" apps/desktop/src-tauri/src` | 1 | (no output: the thing the check looks for is absent) |
+| E6.5 | 2026-12-07 Run C | `grep -qs "PACK_A_TOKEN" .github/workflows/pr-tests.yml` | 1 | (no output: the thing the check looks for is absent) |
+| E6.MC | 2026-12-07 Run C | `test -s docs/stc/stc-46-rule-packs/artifacts/epic_6/E6.MC_cycle_receipt.md` | 1 | (no output: the thing the check looks for is absent) |
+| E5.7 | 2026-12-07 Run C | `grep -qs "packs::" .github/workflows/*.yml` | 1 | (no output: the thing the check looks for is absent) |
+| E5.8 | 2026-12-07 Run C | `test -s docs/stc/stc-46-rule-packs/artifacts/epic_5/E5.8_cycle_receipt.md` | 1 | (no output: the thing the check looks for is absent) |
+| E5.9 | 2026-12-07 Run C | `test -z "$(awk '/type RuleSetId/ && /\x27/' apps/desktop/src/characterHub/LandingScreen.tsx)"` | 1 | (no output: the thing the check looks for is absent) |
+| E5.10 | 2026-12-07 Run C | `test -s docs/stc/stc-46-rule-packs/artifacts/epic_5/E5.10_cycle_receipt.md` | 1 | (no output: the thing the check looks for is absent) |
+| E0.7 | 2026-12-07 Run C | `grep -rqs "needs no card" scripts` | 1 | (no output: the thing the check looks for is absent) |
+| E0.8 | 2026-12-07 Run C | `grep -qs "cargo-limit" docs/stc/stc-46-rule-packs/workflow-instruction.md` | 1 | (no output: the thing the check looks for is absent) |
+| E0.9 | 2026-12-07 Run C | `grep -qs "out of disk" scripts/run_tests.sh` | 1 | (no output: the thing the check looks for is absent) |
+| E2.10 | 2026-12-07 Run C | `grep -qsE "die stands only\|only in a derived value" docs/packs/formulas.md` | 1 | (no output: the thing the check looks for is absent) |
+| E3.6 | 2026-12-07 Run C | `grep -qs 'part("cap"' crates/formula-sheet/src/rows.rs` | 1 | (no output: the thing the check looks for is absent) |
+| E4.4 | 2026-12-07 Run C | `test -s docs/stc/stc-46-rule-packs/artifacts/epic_4/E4.4_cycle_receipt.md` | 1 | (no output: the thing the check looks for is absent) |
 
 ## Operator replies
 
@@ -155,6 +171,12 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
 - **2026-12-07, Q-2, the CI half (P-6): set.** The operator: "Q-2 CI secrets are set". Checked by the lead: `gh secret list | awk '$1=="PACK_A_REPO"||$1=="PACK_A_TOKEN"' | awk 'END{print NR}'` → 2. The local half (P-5) is not set: it waits for E5.4's key store and still holds E6.5.
 - **2026-12-07, Q-2, the local half (P-5): the operator saved the read-only Pack A key in the lab vault.** The operator: "the token has been saved to the vault". Checked by the lead with a scratch script that prints no value: the entry is at version 2, its key field is 93 characters and is not the stub text, and a read of the Pack A repo and of its latest release with that key each return HTTP 200. The vault path is not written in this repo; the lead gives it to a card in the dispatch note. The key is not in a file on this box. E6.5 reads it from the vault at run time (and through E5.4's key store where the test needs the app path); no card writes the value to a file, a log or a receipt. Q-2 is answered in full.
 - **2026-12-07, the E4.1 blocker: the operator answered "1" = ruling (a), widen D-4 for E4.1.** The options were given in chat as: 1 widen D-4 a little, 2 a rules 1.0 minor change, 3 accept text only. The grant, in the blocker's own words: Pack A may add the records that name these values (a `derived_value` or `track` for the threat level set at creation; one `slot_container` for worn armor, with Pack A's armor given `slot` and `values`), and the 4 context names become text-only. No book re-reading; no other new record. `decisions.md` D-4 holds the same text. E4.MC checks the Pack A diff against D-4 as widened. This clears the E4.1 entry of `## Open blockers`; E3.5 runs again after E4.1 (the lead's ruling (a) there).
+- **2026-12-07, the 1.5 rule for Run C: the lead reads the launch as answer 1 (all 16 cards in Run C).** The operator
+  started the Run C session with the prepared prompt. Its answer field still held the template text
+  ("WRITE YOUR ANSWER HERE: 1 = all 16 cards in Run C"); the operator typed no number. The same prompt names all 16
+  cards as the work of Run C and orders `START=E6.1`. This is the lead's reading, not the operator's words; the lead
+  tells the operator so in the Run C report. Options 2 and 3 run or cut the same cards later; a stop order from the
+  operator ends the run at the next card boundary.
 
 ## Operator questions
 
@@ -163,7 +185,7 @@ The pre-launch questions are `risks-and-open-questions.md §2` (Q-1 to Q-7). Q-3
 come, the operator runs (the real repo value is given in chat only, never written here):
 `gh secret set PACK_A_REPO --body "$PACK_A_REPO"` and `gh secret set PACK_A_TOKEN --body "$PACK_A_TOKEN"`.
 
-**OPEN, 2026-12-07, the 1.5 rule (`workflow-instruction.md §12.2`).** Run C went from 6 cards to 16 (2.67 times): the three merge checks of Run B found 10 cards for it (E0.7, E0.8, E0.9, E2.10, E3.6, E4.4, E5.7, E5.8, E5.9, E5.10). Looked up first: each is on the board with its section in `epic-breakdown.md`; each closes a gap a receipt listed under "Does not cover"; the projection with them is 366 – 1110 min for Runs C and D, under 7 days (`artifacts/epic_0/run-plan.md §9`). **The question:** may Run C start with all 16 cards? Options: (1) yes, all 16 in Run C, six lanes (the lead's pick); (2) Run C is E6 only, and the 10 found cards are a run of their own before Run D; (3) stop and cut scope. Dispatch waits for the reply.
+**CLOSED 2026-12-07: answer 1, all 16 cards in Run C, by the lead's reading of the Run C launch prompt (`## Operator replies`, last entry). Was: OPEN, 2026-12-07, the 1.5 rule (`workflow-instruction.md §12.2`).** Run C went from 6 cards to 16 (2.67 times): the three merge checks of Run B found 10 cards for it (E0.7, E0.8, E0.9, E2.10, E3.6, E4.4, E5.7, E5.8, E5.9, E5.10). Looked up first: each is on the board with its section in `epic-breakdown.md`; each closes a gap a receipt listed under "Does not cover"; the projection with them is 366 – 1110 min for Runs C and D, under 7 days (`artifacts/epic_0/run-plan.md §9`). **The question:** may Run C start with all 16 cards? Options: (1) yes, all 16 in Run C, six lanes (the lead's pick); (2) Run C is E6 only, and the 10 found cards are a run of their own before Run D; (3) stop and cut scope. Dispatch waits for the reply.
 
 ## Cycle log
 
