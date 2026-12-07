@@ -534,6 +534,17 @@ fails before the change with that line and passes after; `node scripts/ui-smoke/
 passes 3 times in a row, each started right after `touch apps/desktop/src-tauri/src/main.rs`; a launch that does
 fail leaves no app process (`pgrep` count 0, quoted). **RED:** the stand-in test fails with the line above.
 
+### E5.11 — The desktop test targets build on Windows (discovered by E5.7)
+`apps/desktop/src-tauri/tests/packaged_resources.rs` line 14 imports `std::os::unix::fs::symlink` with no `cfg`, so
+`cargo test --locked` in `apps/desktop/src-tauri` stops on `windows-latest` with `error[E0433]: cannot find unix in os`
+before any test runs (run 47941313095, job 147055248786). E5.7's workflow runs `--bin codex-desktop packs::` to step
+round it; no Windows run reaches the desktop crate's integration tests. **Write scope:**
+`apps/desktop/src-tauri/tests/packaged_resources.rs`; `.github/workflows/pack-key-tests.yml` (drop `--bin
+codex-desktop`); `docs/testing/test-inventory.*`. Lane `import`, Run C.
+**Acceptance:** a `windows-latest` run of `.github/workflows/pack-key-tests.yml` with `cargo test --locked packs::`
+shows 0 failed and the same `N passed` as Linux; Linux's `packaged_resources` test still passes. **RED:** the
+Windows job of run 47941313095 fails with the `E0433` line above.
+
 ## E6 — a character from a pack
 
 ### E6.1 — The adapter and the save (`save`)

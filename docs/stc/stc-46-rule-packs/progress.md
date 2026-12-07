@@ -543,3 +543,4 @@ other Run C lanes go on.
 | E0.7 | 2026-12-07 | complete | `5fb77daf97`; scripts/receipt_return_check.py + 6 tests OK; name-terms PASS; push-guard scan 0 hits; quick verify 29 PASS 0 FAIL (timed out in declared-pi-audit) | `artifacts/epic_0/E0.7_cycle_receipt.md` |
 | E0.8 | 2026-12-07 | complete | (this commit); scripts/tests/test_cargo_slot_gate.py 5 tests OK; compile-cache test 6 OK | `artifacts/epic_0/E0.8_cycle_receipt.md` |
 | E0.9 | 2026-12-07 | complete | (this commit); scripts/tests/test_run_tests.py 12 tests OK (3 new); name-terms PASS; inventory check ok | `artifacts/epic_0/E0.9_cycle_receipt.md` |
+| E5.7 | 2026-12-07 | complete | `6a0c49dafb` `f4fb68c591` `634157bc06`; run 47944925437: ubuntu, macos, windows each `27 passed; 0 failed`; no-key-service test answers < 5 s (mutation-proved); desktop full 1605 passed 0 failed; floors desktop 1605, frontend 233; quick verify 41 PASS; discovered E5.11 | `artifacts/epic_5/E5.7_cycle_receipt.md` |

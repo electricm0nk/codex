@@ -1,0 +1,4 @@
+run_tests.sh: running on guest test-01 at c5a5e54526b5e637a422500df1b1baf4eb911489 plus the uncommitted tree
+   Compiling codex-desktop v0.46.0 (/home/ubuntu/trees/stc46-import/apps/desktop/src-tauri)
+    Finished `dev` profile [unoptimized] target(s) in 18.44s
+CLIPPY_EXIT=0
