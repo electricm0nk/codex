@@ -255,6 +255,11 @@ fn main() {
             // every level) once per process. Start that sweep now, off the UI thread, so the
             // Create picker's `list_class_creation_roster` normally reads a warm cache. A failed
             // sweep is not swallowed: the command returns the same `Err` when it is called.
+            // D-11: every GitHub pack source is checked again at each start, off the UI thread.
+            if let Ok(dir) = app.path().app_data_dir() {
+                std::thread::spawn(move || packs::github::check_sources(&dir, packs::github::GITHUB_API));
+            }
+
             std::thread::spawn(|| {
                 if let Err(err) = codex::rules_core::class_census::class_creation_roster() {
                     eprintln!("Class creation roster unavailable: {err}");
@@ -270,6 +275,7 @@ fn main() {
             packs::store::upload_pack,
             packs::key::save_pack_key,
             packs::key::forget_pack_key,
+            packs::github::add_github_pack,
             browser_handoff::handoff_defect_report_to_browser,
             report_api::report_api_availability,
             report_api::send_report,

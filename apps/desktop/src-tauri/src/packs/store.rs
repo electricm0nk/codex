@@ -34,6 +34,9 @@ pub struct PackSource {
     pub repo: Option<String>,
     pub pulled_at: u64,
     pub version: String,
+    /// Why the last check of a GitHub source failed; the stored pack is kept (D-11).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub last_error: Option<String>,
 }
 
 /// One stored pack as the pack screen lists it. `errors` holds every checker line; a pack is
@@ -98,6 +101,7 @@ pub fn store(app_data_dir: &Path, bytes: &[u8], kind: SourceKind, repo: Option<&
         repo: repo.map(str::to_string),
         pulled_at,
         version: text(&manifest, "version").unwrap_or_default(),
+        last_error: None,
     };
     let dir = packs_dir(app_data_dir);
     fs::create_dir_all(&dir).map_err(|err| vec![format!("{}: {err}", dir.display())])?;
@@ -166,6 +170,16 @@ pub fn list(app_data_dir: &Path) -> Result<Vec<StoredPack>, String> {
     Ok(ids.iter().map(|id| inspect(app_data_dir, id)).collect())
 }
 
+/// Records why the last check of `pack_id`'s source failed (`None` clears it); the pack is kept.
+pub fn record_check(app_data_dir: &Path, pack_id: &str, error: Option<&str>) -> Result<(), String> {
+    let path = source_path(app_data_dir, pack_id);
+    let bytes = fs::read(&path).map_err(|err| format!("{}: {err}", path.display()))?;
+    let mut source: PackSource = serde_json::from_slice(&bytes).map_err(|err| format!("{}: {err}", path.display()))?;
+    source.last_error = error.map(str::to_string);
+    let json = serde_json::to_vec_pretty(&source).map_err(|err| err.to_string())?;
+    folder::write_atomic(&path, &json).map_err(|err| err.message)
+}
+
 /// Loads a stored pack that passes the checker; a pack that fails is refused with its errors.
 // Its first non-test caller is the pack adapter (E6.1).
 #[cfg_attr(not(test), allow(dead_code))]
@@ -199,21 +213,21 @@ pub fn upload_pack(app: tauri::AppHandle, path: String) -> Result<StoredPack, Ve
 }
 
 #[cfg(test)]
-mod tests {
+pub(crate) mod tests {
     use super::*;
 
-    fn example_dir() -> PathBuf {
+    pub(crate) fn example_dir() -> PathBuf {
         Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../docs/packs/example")
     }
 
-    fn scratch(name: &str) -> PathBuf {
+    pub(crate) fn scratch(name: &str) -> PathBuf {
         let dir = std::env::temp_dir().join(format!("codex-pack-store-{name}-{}", std::process::id()));
         let _ = fs::remove_dir_all(&dir);
         fs::create_dir_all(&dir).unwrap();
         dir
     }
 
-    fn copy_tree(from: &Path, to: &Path) {
+    pub(crate) fn copy_tree(from: &Path, to: &Path) {
         fs::create_dir_all(to).unwrap();
         for entry in fs::read_dir(from).unwrap() {
             let path = entry.unwrap().path();
@@ -360,6 +374,15 @@ mod tests {
         assert_eq!(missing.len(), 1, "{missing:?}");
         assert!(!packs_dir(&app).exists());
         fs::remove_dir_all(&app).unwrap();
+    }
+
+    #[test]
+    fn source_record_written_before_pull_errors_still_loads() {
+        // A `<pack_id>.source.json` as E5.1 wrote it, before the GitHub check recorded its failures.
+        let old = br#"{"kind":"github","repo":"owner/repo","pulledAt":1765000000,"version":"0.1.0"}"#;
+        let source: PackSource = serde_json::from_slice(old).expect("the old source record loads");
+        assert_eq!((source.kind, source.version.as_str(), source.last_error.as_deref()), (SourceKind::Github, "0.1.0", None));
+        assert_eq!(serde_json::to_vec(&source).unwrap(), old.to_vec(), "a record with no failure is written as before");
     }
 
     #[test]

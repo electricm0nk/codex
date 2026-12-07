@@ -164,7 +164,7 @@ mod tests {
         match store_key(&repo, &key) {
             Ok(()) => {
                 let before = heads.lock().unwrap().len();
-                let err = github::latest_release(&base, &repo).unwrap_err();
+                let err = github::pull(&std::env::temp_dir().join("codex-key-test-no-store"), &base, &repo).unwrap_err();
                 assert_eq!(err, github::KEY_REFUSED);
                 let sent = heads.lock().unwrap()[before..].to_vec();
                 assert!(sent.iter().any(|h| h.contains(&key.to_lowercase())), "the stored key was not sent");
