@@ -21,6 +21,7 @@ crates/codex-ingest/src/pcgen_import/sheet_rule/ctx.rs	mention	a comment, a reco
 crates/codex-ingest/src/pcgen_import/system_books.rs	registration:book_table	the one book table (BOOK_DIRS) this card made; it took the place of the gate, which now reads it and names no book
 crates/codex-ingest/src/pcgen_import/wiring_class.rs	mention	a comment, a record id, a test fixture or a test of one record
 crates/codex-ingest/tests/sheet_rule_convert_gate.rs	mention	a comment, a record id, a test fixture or a test of one record
+scripts/book_inventory_producer.py	mention	the retired producer's Decision 17 removal ids (DUPLICATE_CHOOSER_IDS): ids of frozen-book units only; an added book joins no list here
 scripts/card15_reconcile.py	mention	a comment, a record id, a test fixture or a test of one record
 scripts/coverage_ledger.py	mention	a comment, a record id, a test fixture or a test of one record
 scripts/observer/pf1e_dashboard_producer.py	registration-unchecked	a report list of a subset of the books (15 held books are not in it); not a list every book joins
