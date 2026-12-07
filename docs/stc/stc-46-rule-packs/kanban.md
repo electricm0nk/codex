@@ -72,7 +72,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E4.2 | Pack A: the sheet layout | opus | complete | E4.1 | packa | 1 | — | B | `artifacts/epic_4/E4.2_cycle_receipt.md` / Pack A `125fe6a53698` |
 | E4.3 | Pack A: shared checker; release v0.2.0 | sonnet | complete | E4.2 | packa | 1 | — | B | `artifacts/epic_4/E4.3_cycle_receipt.md` / Pack A `9714c6ed2af1` |
 | E4.MC | Merge check E4 | fable | complete | E4.3 | packa | 1 | — | B | `artifacts/epic_4/E4.MC_cycle_receipt.md` / (this commit); Pack A `v0.2.0` `9714c6ed2af1` read only |
-| E4.4 | Pack A: the text-kept effects that target a value the engine computes | opus | blocked-escalated | E4.MC | packa | 1 | — | C | `artifacts/epic_4/E4.4_cycle_receipt.md` / (this commit); 22 of 25 out of reach, 3 in reach: needs an operator ruling (`progress.md` Open blockers); Pack A read only at `v0.2.0` `9714c6ed2af1` |
+| E4.4 | Pack A: the text-kept effects that target a value the engine computes | opus | complete | E4.MC | packa | 1 | — | C | `artifacts/epic_4/E4.4_cycle_receipt.md` / `802e56cbcf` + (this commit); 22 of 25 out of reach, 1 written as a rules 1.0 `add`, 2 in reach kept text; Pack A `pack-rules-1` `8a31c1ad2e52` = tag **`v0.2.1`** (one `.codexpack` asset): **E6.5 pulls `v0.2.1`** |
 | E5.1 | The pack store | opus | complete | E2.MC | import | 1 | — | B | `artifacts/epic_5/E5.1_cycle_receipt.md` / `8b6aa43bf5` |
 | E5.2 | Upload one file | opus | complete | E5.1 | import | 1 | — | B | `artifacts/epic_5/E5.2_cycle_receipt.md` / `99543cf820` |
 | E5.3 | The GitHub source | opus | complete | E5.4 | import | 1 | — | B | `artifacts/epic_5/E5.3_cycle_receipt.md` / `3a3f7750e9` |

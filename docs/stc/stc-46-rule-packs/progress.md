@@ -19,7 +19,7 @@ status: launched 2026-12-06
 | E1 the pack rules | 8 | 8 | complete |
 | E2 the checker | 11 | 11 | complete (E2.8 discovered by E3.1, E2.9 by E4.1; E2.10 by E3.MC) |
 | E3 the formula-sheet engine | 7 | 7 | complete (E3.6 discovered by E3.MC) |
-| E4 Pack A meets the rules | 5 | 4 | in progress (E4.MC complete; E4.4 discovered by E4.MC) |
+| E4 Pack A meets the rules | 5 | 5 | complete (E4.4 discovered by E4.MC, complete in run `rC2`; Pack A `v0.2.1`) |
 | E5 the app gets packs | 11 | 7 | open (E5.MC complete; E5.7, E5.8, E5.9, E5.10 discovered by E5.MC) |
 | E6 a character from a pack | 6 | 0 | not started |
 | E7 closure | 5 | 0 | not started |
@@ -254,6 +254,7 @@ other Run C lanes go on.
 | E2.10 | 2026-12-07 Run C | complete | `071495d4b4` + (this commit) | `artifacts/epic_2/E2.10_cycle_receipt.md` |
 | E3.6 | 2026-12-07 | complete | `55962d2133` + (this commit). Audits after the local commit: OK_NO_BUNDLE_TAGS; OK_NO_TOKENS · OK_NO_NOOP_HANDLERS · OK_NO_MOCK_LEAKS · OK_NO_WOULD_STRINGS; `name-terms` PASS; push-guard scan exit 0 | `artifacts/epic_3/E3.6_cycle_receipt.md` |
 | E6.1 | 2026-12-07 Run C | complete | `7db4d2359a` + `14acf52d88` + (this commit); audits after the local commit: OK_NO_BUNDLE_TAGS; OK_NO_TOKENS · OK_NO_NOOP_HANDLERS · OK_NO_MOCK_LEAKS · OK_NO_WOULD_STRINGS; `name-terms` PASS; push-guard scan exit 0 | `artifacts/epic_6/E6.1_cycle_receipt.md` |
+| E4.4 (run `rC2`) | 2026-12-07 | complete | `802e56cbcf` + (this commit); Pack A `pack-rules-1` `8a31c1ad2e52` = tag `v0.2.1` (one `.codexpack` asset). Audits after the local commit: see the receipt | `artifacts/epic_4/E4.4_cycle_receipt.md` |
 
 ## Epic reports
 
@@ -466,7 +467,7 @@ other Run C lanes go on.
 
 ## Open blockers
 
-- **RULED 2026-12-07 by the operator: (a), see `## Operator replies`; E4.4 runs again in run `rC2`. This entry is cleared when E4.4 is `complete`.** Was: **OPEN — E4.4 (2026-12-07, run `rC`) — 3 of the 25 text-kept effects that target an engine value are in reach at creation; a Pack A record change needs a second release D-4 does not name (operator).**
+- **CLEARED 2026-12-07 by E4.4 (run `rC2`): (i) written as a rules 1.0 `add` in Pack A `effects` (1 record), (ii) and (iii) kept text as "in reach, kept text: a play-time condition the engine does not compute"; Pack A `pack-rules-1` `8a31c1ad2e52`, release `v0.2.1` with one `.codexpack` asset; E4.4 is `complete`.** Was: **RULED 2026-12-07 by the operator: (a), see `## Operator replies`; E4.4 runs again in run `rC2`.** Was: **OPEN — E4.4 (2026-12-07, run `rC`) — 3 of the 25 text-kept effects that target an engine value are in reach at creation; a Pack A record change needs a second release D-4 does not name (operator).**
   Sorted by `python3 -I artifacts/epic_4/e4.4/sort_text_kept.py <Pack A dir>` (output `e4.4/sort_text_kept.txt`; Pack A
   `v0.2.0` `9714c6ed2af1`, read only, nothing written). **Out of reach at creation, 22 of 25** (D-14; the 7 steps give 1
   constellation point and archetype level 1): `constellation_node` `cap`+`cap_exception` 12 and `regenerates_out_of_combat`
