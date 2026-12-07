@@ -123,5 +123,90 @@
   "cmd": "test -s docs/stc/stc-46-rule-packs/artifacts/epic_2/E2.7_cycle_receipt.md",
   "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E3.1": {
+  "cmd": "test -f crates/formula-sheet/Cargo.toml",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E3.2": {
+  "cmd": "grep -rqs \"fn effect_\" crates/formula-sheet",
+  "exit": 2,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E3.3": {
+  "cmd": "grep -rqs \"fn track_\" crates/formula-sheet",
+  "exit": 2,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E3.4": {
+  "cmd": "grep -rqs \"fn gear_\" crates/formula-sheet",
+  "exit": 2,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E3.5": {
+  "cmd": "test -f docs/packs/example/expected_rows.json",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E3.MC": {
+  "cmd": "test -s docs/stc/stc-46-rule-packs/artifacts/epic_3/E3.MC_cycle_receipt.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E4.1": {
+  "cmd": "grep -qs rules_version \"$(cat ~/.config/codex/pack_a_dir)\"/src/MANIFEST.json",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E4.2": {
+  "cmd": "test -f \"$(cat ~/.config/codex/pack_a_dir)\"/src/layout/sheet.json",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E4.3": {
+  "cmd": "git -C \"$(cat ~/.config/codex/pack_a_dir)\" rev-parse -q --verify refs/tags/v0.2.0 >/dev/null 2>&1",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E4.MC": {
+  "cmd": "test -s docs/stc/stc-46-rule-packs/artifacts/epic_4/E4.MC_cycle_receipt.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E5.1": {
+  "cmd": "test -f apps/desktop/src-tauri/src/packs/store.rs",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E5.2": {
+  "cmd": "grep -rqs \"tauri::command\" apps/desktop/src-tauri/src/packs",
+  "exit": 2,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E5.3": {
+  "cmd": "grep -rqs \"releases/latest\" apps/desktop/src-tauri/src/packs",
+  "exit": 2,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E5.4": {
+  "cmd": "grep -qs \"^keyring\" apps/desktop/src-tauri/Cargo.toml",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E5.5": {
+  "cmd": "test -d apps/desktop/src/packs",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E5.6": {
+  "cmd": "grep -qi pack apps/desktop/src/characterHub/LandingScreen.tsx",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E5.MC": {
+  "cmd": "test -s docs/stc/stc-46-rule-packs/artifacts/epic_5/E5.MC_cycle_receipt.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
  }
 }

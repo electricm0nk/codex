@@ -87,6 +87,23 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
 | E0.6 | 2026-12-06 Run A, second run | `test -n "$(ls "$(git rev-parse --git-common-dir)/hooks" \| grep -v sample)"` | 1 | (no output: the thing the check looks for is absent) |
 | E2.7 | 2026-12-06 Run A, second run | `test -s docs/stc/stc-46-rule-packs/artifacts/epic_2/E2.7_cycle_receipt.md` | 1 | (no output: the thing the check looks for is absent) |
 | E2.MC | 2026-12-06 Run A, third run | `test -s docs/stc/stc-46-rule-packs/artifacts/epic_2/E2.MC_cycle_receipt.md` | 1 | (no output: the thing the check looks for is absent) |
+| E3.1 | 2026-12-07 Run B | `test -f crates/formula-sheet/Cargo.toml` | 1 | (no output: the thing the check looks for is absent) |
+| E3.2 | 2026-12-07 Run B | `grep -rqs "fn effect_" crates/formula-sheet` | 2 | (no output: the thing the check looks for is absent) |
+| E3.3 | 2026-12-07 Run B | `grep -rqs "fn track_" crates/formula-sheet` | 2 | (no output: the thing the check looks for is absent) |
+| E3.4 | 2026-12-07 Run B | `grep -rqs "fn gear_" crates/formula-sheet` | 2 | (no output: the thing the check looks for is absent) |
+| E3.5 | 2026-12-07 Run B | `test -f docs/packs/example/expected_rows.json` | 1 | (no output: the thing the check looks for is absent) |
+| E3.MC | 2026-12-07 Run B | `test -s docs/stc/stc-46-rule-packs/artifacts/epic_3/E3.MC_cycle_receipt.md` | 1 | (no output: the thing the check looks for is absent) |
+| E4.1 | 2026-12-07 Run B | `grep -qs rules_version "$(cat ~/.config/codex/pack_a_dir)"/src/MANIFEST.json` | 1 | (no output: the thing the check looks for is absent) |
+| E4.2 | 2026-12-07 Run B | `test -f "$(cat ~/.config/codex/pack_a_dir)"/src/layout/sheet.json` | 1 | (no output: the thing the check looks for is absent) |
+| E4.3 | 2026-12-07 Run B | `git -C "$(cat ~/.config/codex/pack_a_dir)" rev-parse -q --verify refs/tags/v0.2.0 >/dev/null 2>&1` | 1 | (no output: the thing the check looks for is absent) |
+| E4.MC | 2026-12-07 Run B | `test -s docs/stc/stc-46-rule-packs/artifacts/epic_4/E4.MC_cycle_receipt.md` | 1 | (no output: the thing the check looks for is absent) |
+| E5.1 | 2026-12-07 Run B | `test -f apps/desktop/src-tauri/src/packs/store.rs` | 1 | (no output: the thing the check looks for is absent) |
+| E5.2 | 2026-12-07 Run B | `grep -rqs "tauri::command" apps/desktop/src-tauri/src/packs` | 2 | (no output: the thing the check looks for is absent) |
+| E5.3 | 2026-12-07 Run B | `grep -rqs "releases/latest" apps/desktop/src-tauri/src/packs` | 2 | (no output: the thing the check looks for is absent) |
+| E5.4 | 2026-12-07 Run B | `grep -qs "^keyring" apps/desktop/src-tauri/Cargo.toml` | 1 | (no output: the thing the check looks for is absent) |
+| E5.5 | 2026-12-07 Run B | `test -d apps/desktop/src/packs` | 1 | (no output: the thing the check looks for is absent) |
+| E5.6 | 2026-12-07 Run B | `grep -qi pack apps/desktop/src/characterHub/LandingScreen.tsx` | 1 | (no output: the thing the check looks for is absent) |
+| E5.MC | 2026-12-07 Run B | `test -s docs/stc/stc-46-rule-packs/artifacts/epic_5/E5.MC_cycle_receipt.md` | 1 | (no output: the thing the check looks for is absent) |
 
 ## Operator replies
 
