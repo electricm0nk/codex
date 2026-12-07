@@ -41,7 +41,25 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
 | A3 | 2026-12-07 | `artifacts/cycle_0/workflow.js` | E0.1, E0.4, E0.3, E0.P, E0.MC (5); resend with the lead's notes (D-31) | `wf_6db2d69e-93a` (stopped in 7 s: the board reader returned 0 rows; the board file holds 58), then `wf_7ad8a5b5-89e` (stopped the same way: C1's close had written a commit id in the Plan column of its board row; fixed in `6b9a7775f9`) |
 | A4 | 2026-12-07 | `artifacts/cycle_0/workflow.js` | E0.1, E0.4, E0.3, E0.P, E0.MC (5) | `wf_8bf50070-c41` |
 | A5 | 2026-12-07 | `artifacts/cycle_0/workflow.js` | E0.P, E0.MC (2) | `wf_5e9eb535-27b` |
-| B1 | 2026-12-07 | `artifacts/cycle_0/workflow.js` | the 25 cards of Run B; note file `artifacts/cycle_0/lead-note-run-b.md`; 25 RED checks non-zero (`python3 -I artifacts/cycle_0/run_reds.py <the 25 ids>`) | `wf_1278a235-7b5` |
+| B1 | 2026-12-07 | `artifacts/cycle_0/workflow.js` | the 25 cards of Run B; note file `artifacts/cycle_0/lead-note-run-b.md`; 25 RED checks non-zero (`python3 -I artifacts/cycle_0/run_reds.py <the 25 ids>`) | `wf_1278a235-7b5` (the lead stopped it on 2026-12-07 at the operator's order; see `## Pause`) |
+
+## Pause (2026-12-07, operator's order)
+
+The operator: "find a good place to you to stop and then pause this effort. i want to leave the remaining quota for
+the STC-46 agent. We can start it back up again on Wednesday morning after our quota resets." Wednesday is 2026-12-09.
+
+- **Stopped:** run B1 (`wf_1278a235-7b5`), by the lead. No STC-47 agent runs. The lock folder is empty.
+- **Board:** 13 of 58 `complete` (the board check command of `workflow-instruction.md`; Run A's 8, and E4.3, E4.9,
+  E4.10, E6.5, E4.13a of Run B). 20 Run B cards are open.
+- **Work kept on card branches, not merged** (`git rev-list --count origin/tranche-47..origin/stc47/<id>`):
+  `e4.1` 6 commits, `e4.13n3` 5, `e4.2` 3, `e4.7` 3, `e6.4a` 2, `e6.4b` 8, and `e5.1` 1.
+- **E5.1 was stopped in its build.** Its tree held 60,212 changed files (`git diff --shortstat` in the lane tree).
+  The lead saved them as one commit, `329b26ead3`, on `origin/stc47/e5.1`. It is not verified and not for merge as
+  it is; the resend continues from it or starts again.
+- **To start again:** run the RED checks of the 20 open cards (`python3 -I artifacts/cycle_0/run_reds.py <ids>`),
+  then send run B2 with `only` = the 20 open ids, the note file `artifacts/cycle_0/lead-note-run-b.md`, and a note
+  per card that names its branch above ("continue from `origin/stc47/<id>`"). No new question to the operator
+  (the standing order in `## Operator replies`).
 
 ## Dispatch log
 
