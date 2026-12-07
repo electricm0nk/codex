@@ -57,7 +57,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E2.8 | The checker refuses a die in an effect's `when` | opus | todo | E2.MC | checker | 1 | — | B | — |
 | E2.MC | Merge check E2; closes Run A | fable | complete | E2.6, E2.7, E0.6, E1.MC | checker | all | — | A | `artifacts/epic_2/E2.MC_cycle_receipt.md` / `307e94f939` |
 | E3.1 | Formulas | opus | complete | E2.MC | engine | 1 | — | B | `artifacts/epic_3/E3.1_cycle_receipt.md` / `8d1734da14` |
-| E3.2 | Effects | opus | todo | E3.1 | engine | 1 | — | B | — |
+| E3.2 | Effects | opus | complete | E3.1 | engine | 1 | — | B | `artifacts/epic_3/E3.2_cycle_receipt.md` / `68c9c36be5` |
 | E3.3 | Tracks | opus | todo | E3.1 | engine | 1 | — | B | — |
 | E3.4 | Gear and slots | opus | todo | E3.2 | engine | 1 | — | B | — |
 | E3.5 | Explanation rows for a whole pack | opus | todo | E3.3, E3.4 | engine | 1 | — | B | — |
