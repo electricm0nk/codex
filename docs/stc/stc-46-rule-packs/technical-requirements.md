@@ -20,7 +20,7 @@ status: planning
 | P-3 | The Pack A checkout is present and clean | `test -d "$CODEX_PACK_A_DIR/src" && git -C "$CODEX_PACK_A_DIR" status --porcelain \| awk 'END{print NR}'` → 0 | present; v0.1.0 at its `main`; its checks pass (`python3 scripts/pack_check.py` → `OK: 42 kinds, 1620 records`; `python3 -m unittest discover -s tests` → `Ran 45 tests … OK`) |
 | P-4 | Write scope in the Pack A repo (D-4); needed before E4.1, not at launch | the operator's reply in `progress.md ## Operator replies` | **given 2026-12-07** |
 | P-5 | A read-only key for the Pack A repo, local; needed before E6.5 | `test -n "$PACK_A_REPO" && test -n "$PACK_A_TOKEN" && echo ok` | not set |
-| P-6 | The same two values as CI secrets; needed before E6.5 | `gh secret list \| awk '$1=="PACK_A_REPO"\|\|$1=="PACK_A_TOKEN"' \| awk 'END{print NR}'` → 2 | not set; **operator action** |
+| P-6 | The same two values as CI secrets; needed before E6.5 | `gh secret list \| awk '$1=="PACK_A_REPO"\|\|$1=="PACK_A_TOKEN"' \| awk 'END{print NR}'` → 2 | **set 2026-12-07** (the command prints 2) |
 | P-7 | Disk ≥ 24 G free | `df -h /` | 1.1 T free |
 | P-8 | No other writer | `git worktree list`; `git status --porcelain` in the lead's tree | checked at C0 |
 | P-9 | `gh` is logged in | `gh auth status` | checked at C0 |

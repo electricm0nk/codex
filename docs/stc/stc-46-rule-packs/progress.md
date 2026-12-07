@@ -125,11 +125,12 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
   words): STC-47 gets more scope so that STC-46 merges first and 0.46 ships before 0.47. The lead tells the
   operator when the STC-47 board looks likely to close first; the lead adds no scope itself.
 - **2026-12-07, Q-1 (P-4, D-4): YES.** The operator, verbatim: "That repo is already created and yes you may write to it." The write scope is D-4's list and no more (`decisions.md` D-4; R-17). E4.1 is no longer held by Q-1. Q-2 (the two key values) is still open: it holds E6.5.
+- **2026-12-07, Q-2, the CI half (P-6): set.** The operator: "Q-2 CI secrets are set". Checked by the lead: `gh secret list | awk '$1=="PACK_A_REPO"||$1=="PACK_A_TOKEN"' | awk 'END{print NR}'` → 2. The local half (P-5) is not set: it waits for E5.4's key store and still holds E6.5.
 
 ## Operator questions
 
 The pre-launch questions are `risks-and-open-questions.md §2` (Q-1 to Q-7). Q-3 to Q-7 are answered (see
-`## Operator replies`). **Q-1 (P-4) answered yes on 2026-12-07. Open: Q-2 (P-5, P-6): it holds E6.5.** When the keys
+`## Operator replies`). **Q-1 (P-4) answered yes on 2026-12-07. Q-2's CI secrets (P-6) set on 2026-12-07. Open: Q-2's local value (P-5): it holds E6.5.** When the keys
 come, the operator runs (the real repo value is given in chat only, never written here):
 `gh secret set PACK_A_REPO --body "$PACK_A_REPO"` and `gh secret set PACK_A_TOKEN --body "$PACK_A_TOKEN"`.
 
