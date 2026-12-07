@@ -3,6 +3,7 @@ import type {
   SfChoicesPreviewDto,
   SfEquipmentOptionDto,
   SfFeatOptionDto,
+  SfIncreaseDto,
   SfSkillRowDto,
   SfSpellLevelChoiceDto,
 } from '../boundary/starfinderChoices';
@@ -135,4 +136,25 @@ export function skillRanksShown(choices: SfChoicesDto, row: SfSkillRowDto): numb
     return row.ranks;
   }
   return choices.skillRanks.find((r) => r.skill === row.skill)?.ranks ?? 0;
+}
+
+/** The six abilities, in sheet order: the codes the increase record and the picker use. */
+export const SF_ABILITY_CODES = ['STR', 'DEX', 'CON', 'INT', 'WIS', 'CHA'] as const;
+
+/** The four abilities shown for the increase at `level`: the player's edit, else the saved record (empty: not recorded). */
+export function increaseShown(choices: SfChoicesDto, level: number): string[] {
+  const four = choices.abilityIncreases?.find((i) => i.level === level)?.abilities ?? [];
+  return Array.from({ length: 4 }, (_, i) => four[i] ?? '');
+}
+
+/**
+ * Slot `position` (0 to 3) of the `level` increase set to `ability`. The whole set is sent; the
+ * backend refuses a set that is not four different scores, a level that is not due, and a change
+ * past a level that is not recorded, saving nothing.
+ */
+export function setIncreaseAbility(choices: SfChoicesDto, level: number, position: number, ability: string): SfChoicesDto {
+  const four = increaseShown(choices, level);
+  four[position] = ability;
+  const others: SfIncreaseDto[] = (choices.abilityIncreases ?? []).filter((i) => i.level !== level);
+  return { ...choices, abilityIncreases: [...others, { level, abilities: four }] };
 }

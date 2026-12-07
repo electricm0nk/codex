@@ -1864,7 +1864,29 @@ pub(crate) mod tests {
             let mut feats = row("advancement feats", "yes", "yes", "yes", "yes", "the feats dialog checks prerequisites and repeats, and refuses a feat past the count (advancement, feat pools, the Custom tab's feat add)");
             (feats.root, feats.level) = ("character level".to_owned(), "1, 3, 5, ...".to_owned());
             level_rows.push(("character feats".to_owned(), feats));
-            let mut increases = row("ability increases", "yes", "no", "yes", "yes", "the level-up refuses an increase not due or not four different scores; no screen changes one after");
+            // Ability increases: a level-5 soldier built through the level-up, its increase changed through
+            // the choices path (`save_at_root`); `change` is `yes` only if the saved scores move.
+            let moved = {
+                use crate::sf_choices::{choices_of, save_at_root, SfChoicesDto, SfChoicesRequest, SfIncreaseDto};
+                let root = tempdir("sf-census-increase").join("soldier");
+                crate::sf_level_up::tests::create_seed("SF-Soldier-3", &root);
+                for level in 2..=5u8 {
+                    let four: Vec<String> = if level == 5 { ["STR", "DEX", "CON", "INT"].map(String::from).to_vec() } else { Vec::new() };
+                    crate::sf_level_up::tests::level_once(&root, "core:class:soldier", &BTreeMap::new(), &four);
+                }
+                let before = SavedCharacterStore::load(&root).expect("loads").character_input;
+                let changed = SfChoicesDto {
+                    class_picks: None,
+                    ability_increases: Some(vec![SfIncreaseDto { level: 5, abilities: ["STR", "DEX", "CON", "WIS"].map(String::from).to_vec() }]),
+                    ..choices_of(&before)
+                };
+                let request = SfChoicesRequest { character_id: "soldier".into(), saved_at: "2026-12-07T00:00:00Z".into(), choices: Some(changed) };
+                let saved = matches!(save_at_root(package, &root, &request), Ok(SfCreateResponse::Saved { .. }));
+                let after = SavedCharacterStore::load(&root).expect("loads").character_input;
+                std::fs::remove_dir_all(root.parent().expect("the temp folder")).ok();
+                saved && crate::sf_level_up::finals(&after) != crate::sf_level_up::finals(&before)
+            };
+            let mut increases = row("ability increases", "yes", yes_no(moved), "yes", "yes", "the level-up records each raised score and refuses an increase not due or not four different scores; the sheet's Ability increases picker changes one after, undoing it and replaying the later levels by the engine's step");
             (increases.root, increases.level) = ("character level".to_owned(), "5, 10, 15, 20".to_owned());
             level_rows.push(("character ability increases".to_owned(), increases));
 

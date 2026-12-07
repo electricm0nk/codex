@@ -28,12 +28,12 @@
 //! twice that is not repeatable, and more spells at a level than the engine's spells-known total
 //! are refused by name; fewer feats or spells are listed, not blocking.
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
 use serde::{Deserialize, Serialize};
 
-use codex::rules_core::character_input::{ActiveState, AcquisitionMode, CharacterInput, EquipmentSelection, SelectedChoice, SkillAllocation, SpellSelection};
+use codex::rules_core::character_input::{AbilityScores, ActiveState, AcquisitionMode, CharacterInput, EquipmentSelection, SelectedChoice, SkillAllocation, SpellSelection};
 use codex::rules_core::pilot_compute::sf_chassis::SfChassisRefusal;
 use codex::rules_core::pilot_compute::sf_defense::{self, SfHeld};
 use codex::rules_core::pilot_compute::sf_abilities::{self, SfAbilityBuild, INCREASE_LEVELS};
@@ -45,10 +45,15 @@ use codex::saved_character::local_store::SavedCharacterStore;
 
 use crate::character_hub::{DiagnosticDto, ExplanationDto};
 use crate::sf_adapter;
-use crate::sf_level_up::{SfSkillRanksDto, REFUSED_SKILL_RANKS, REFUSED_SKILL_UNKNOWN, SRD_ACQUIRING_SKILLS};
-use crate::sf_creation::{self, pick_problems, SfCreateResponse, SfCreationSlotDto, SfOptionDto, SfPickDto, NOT_CHOSEN_YET};
+use crate::sf_level_up::{
+    character_level, finals, increase_selection, increase_set_id, recorded_increases, SfSkillRanksDto, INCREASE_RECORD,
+    REFUSED_INCREASE_NOT_DUE, REFUSED_INCREASE_NOT_FOUR_DIFFERENT, REFUSED_SKILL_RANKS, REFUSED_SKILL_UNKNOWN, SRD_ACQUIRING_SKILLS,
+};
+use crate::sf_creation::{self, ability_code, parse_ability, pick_problems, ABILITIES, SfCreateResponse, SfCreationSlotDto, SfOptionDto, SfPickDto, NOT_CHOSEN_YET};
 use crate::sf_sheet_print::{modifier_fits, spell_level_on, stat_row};
 
+/// A change to a level's increase reaches a later due level that has no record (a file saved before the record).
+pub const REFUSED_INCREASE_NOT_RECORDED: &str = "sf_choices.increase_not_recorded";
 pub const REFUSED_NOT_A_FEAT: &str = "sf_choices.not_a_feat";
 pub const REFUSED_FEAT_PREREQUISITE: &str = "sf_choices.feat_prerequisite";
 pub const REFUSED_FEAT_TWICE: &str = "sf_choices.feat_twice";
@@ -104,6 +109,27 @@ pub struct SfChoicesDto {
     /// "Skill ranks" dialog: `None` (the level-up, which adds its own) keeps the saved ranks.
     #[serde(default)]
     pub skill_ranks: Option<Vec<SfSkillRanksDto>>,
+    /// The four scores each ability increase raised, by character level (the sheet dialog's "Ability
+    /// increases"): `None` (the creation form, the level-up) keeps the saved ones. A changed level is
+    /// undone with every later level's and replayed by the engine's step.
+    #[serde(default)]
+    pub ability_increases: Option<Vec<SfIncreaseDto>>,
+}
+
+/// The four different abilities (`STR`) the increase at character level `level` raises.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SfIncreaseDto {
+    pub level: u8,
+    pub abilities: Vec<String>,
+}
+
+/// One ability increase the character has reached: recorded or "not recorded" (a file saved before the record).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SfIncreaseRowDto {
+    pub level: u8,
+    pub recorded: bool,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -188,6 +214,12 @@ pub struct SfChoicesPreviewDto {
     /// per-skill maximum. No point total is computed.
     #[serde(default)]
     pub skill_lines: Vec<String>,
+    /// Every ability increase the character level has reached, and whether it is recorded.
+    #[serde(default)]
+    pub increases: Vec<SfIncreaseRowDto>,
+    /// The six final ability scores, the engine's rows (`sf.ability_score.*`).
+    #[serde(default)]
+    pub ability_scores: Vec<ExplanationDto>,
 }
 
 /// One skill of the ranks step and the sheet's "Skill ranks" dialog.
@@ -253,6 +285,10 @@ pub fn choices_of(input: &CharacterInput) -> SfChoicesDto {
         ),
         // The preview's `skills` rows carry the ranks; `None` here keeps them when the choices are sent back.
         skill_ranks: None,
+        // `None` when the file records no increase: nothing to keep or show.
+        ability_increases: Some(recorded_increases(input))
+            .filter(|r| !r.is_empty())
+            .map(|r| r.into_iter().map(|(level, steps)| SfIncreaseDto { level, abilities: steps.iter().map(|(a, _)| ability_code(*a).to_owned()).collect() }).collect()),
         feats,
         spells: chosen
             .spells_selected
@@ -400,6 +436,11 @@ pub fn preview_with_feat_grants(package: &SheetRulePackage, input: &CharacterInp
         problems: Vec::new(),
         skills: Vec::new(),
         skill_lines: Vec::new(),
+        increases: {
+            let recorded = recorded_increases(input);
+            INCREASE_LEVELS.iter().filter(|l| **l <= character_level(input)).map(|l| SfIncreaseRowDto { level: *l, recorded: recorded.contains_key(l) }).collect()
+        },
+        ability_scores: Vec::new(),
     };
 
     // Gear: each item a package equipment record, each modifier one that fits it.
@@ -494,6 +535,11 @@ pub fn preview_with_feat_grants(package: &SheetRulePackage, input: &CharacterInp
             out.totals = TOTAL_ROWS
                 .iter()
                 .filter_map(|id| rows.iter().find(|e| e.id == *id))
+                .map(|e| ExplanationDto { id: e.id.clone(), value: e.value, detail: e.detail.clone() })
+                .collect();
+            out.ability_scores = rows
+                .iter()
+                .filter(|e| e.id.starts_with("sf.ability_score."))
                 .map(|e| ExplanationDto { id: e.id.clone(), value: e.value, detail: e.detail.clone() })
                 .collect();
         }
@@ -658,10 +704,11 @@ fn creation_adjustments(package: &SheetRulePackage, input: &CharacterInput) -> O
 }
 
 /// `input` with the dialog's `choices` applied ([`apply`]); a changed pick that adjusts an ability
-/// score moves the saved (final) score by the difference of the engine's adjustment rows.
-/// shortcut: an increase taken at 17+ (+1, not +2) is not re-derived when a change crosses 17; read the
-/// increase history from the saved revisions if that case is reported.
-fn with_choices(package: &SheetRulePackage, input: &CharacterInput, choices: &SfChoicesDto) -> CharacterInput {
+/// score moves the saved (final) score by the difference of the engine's adjustment rows, and a
+/// changed ability increase is replayed ([`replay_increases`]); its refusal comes back as the problem.
+/// shortcut: a pick change that moves a base score across 17 does not re-derive the recorded increases'
+/// steps; replay them from the records if that case is reported.
+fn with_choices(package: &SheetRulePackage, input: &CharacterInput, choices: &SfChoicesDto) -> (CharacterInput, Vec<DiagnosticDto>) {
     let mut out = apply(input, choices);
     if let (Some(before), Some(after)) = (creation_adjustments(package, input), creation_adjustments(package, &out)) {
         let s = &mut out.chosen.ability_scores;
@@ -672,7 +719,88 @@ fn with_choices(package: &SheetRulePackage, input: &CharacterInput, choices: &Sf
             *score += i16::try_from(after[i] - before[i]).unwrap_or(0);
         }
     }
-    out
+    let mut problems = Vec::new();
+    if let Some(requested) = &choices.ability_increases {
+        match replay_increases(&out, requested) {
+            Ok(next) => out = next,
+            Err(refused) => problems.push(refused),
+        }
+    }
+    (out, problems)
+}
+
+fn ability_index(a: Ability) -> usize {
+    ABILITIES.iter().position(|(x, _, _)| *x == a).expect("one of the six")
+}
+
+/// `input` with the increases in `requested` taken. A level whose four scores differ from its record
+/// is undone with every later due level's recorded steps (the final scores less each step), the new
+/// four applied and the later levels replayed, each step the engine's `increase_term` (+2, +1 at 17 or
+/// more). A level with no record (a file saved before it) is only recorded: the final scores already
+/// hold it, so stating it moves none. Refused by name: a level not due, not four different scores, and
+/// a change that reaches a later due level with no record.
+/// shortcut: the step stored for a level stated from "not recorded" is read from the final score (2, or
+/// 1 above 18); a score raised twice or by a pick keeps that estimate until the player changes the level.
+fn replay_increases(input: &CharacterInput, requested: &[SfIncreaseDto]) -> Result<CharacterInput, DiagnosticDto> {
+    let level = character_level(input);
+    let saved = recorded_increases(input);
+    let mut wanted: BTreeMap<u8, Vec<Ability>> = BTreeMap::new();
+    for r in requested {
+        if !INCREASE_LEVELS.contains(&r.level) || r.level > level {
+            return Err(problem(REFUSED_INCREASE_NOT_DUE, format!("character level {level} has no ability increase at level {} (they come at {INCREASE_LEVELS:?})", r.level)));
+        }
+        let abilities: Vec<Ability> = r.abilities.iter().filter_map(|a| parse_ability(a)).collect();
+        let distinct: BTreeSet<usize> = abilities.iter().map(|a| ability_index(*a)).collect();
+        if abilities.len() != r.abilities.len() || distinct.len() != sf_abilities::SCORES_PER_INCREASE || abilities.len() != distinct.len() {
+            return Err(problem(
+                REFUSED_INCREASE_NOT_FOUR_DIFFERENT,
+                format!("the level {} increase chose {:?}: it raises {} different scores", r.level, r.abilities, sf_abilities::SCORES_PER_INCREASE),
+            ));
+        }
+        wanted.insert(r.level, abilities);
+    }
+    let same = |a: &[Ability], b: &[(Ability, i64)]| a.iter().map(|x| ability_index(*x)).collect::<BTreeSet<_>>() == b.iter().map(|(x, _)| ability_index(*x)).collect();
+    let from = wanted.iter().filter(|(l, a)| saved.get(*l).is_some_and(|s| !same(a, s))).map(|(l, _)| *l).min();
+    let mut out = input.clone();
+    let mut records = saved.clone();
+    if let Some(from) = from {
+        let due: Vec<u8> = INCREASE_LEVELS.iter().copied().filter(|l| (from..=level).contains(l)).collect();
+        if let Some(missing) = due.iter().find(|l| !saved.contains_key(l)) {
+            return Err(problem(
+                REFUSED_INCREASE_NOT_RECORDED,
+                format!("the level {from} increase cannot change: the level {missing} increase is not recorded (state it first)"),
+            ));
+        }
+        let mut scores = finals(input);
+        for l in &due {
+            for (a, step) in &saved[l] {
+                scores[ability_index(*a)] -= step;
+            }
+        }
+        for l in &due {
+            let abilities = wanted.get(l).cloned().unwrap_or_else(|| saved[l].iter().map(|(a, _)| *a).collect());
+            let mut record = Vec::new();
+            for a in abilities {
+                let term = sf_abilities::increase_term(scores[ability_index(a)], *l);
+                scores[ability_index(a)] += term.value;
+                record.push((a, term.value));
+            }
+            records.insert(*l, record);
+        }
+        let s = scores.map(|v| i16::try_from(v).unwrap_or(i16::MAX));
+        out.chosen.ability_scores = AbilityScores { strength: s[0], dexterity: s[1], constitution: s[2], intelligence: s[3], wisdom: s[4], charisma: s[5] };
+    }
+    let now = finals(input);
+    for (l, abilities) in wanted.iter().filter(|(l, _)| !saved.contains_key(*l)) {
+        records.insert(*l, abilities.iter().map(|a| (*a, sf_abilities::increase_term(now[ability_index(*a)] - 2, *l).value)).collect());
+    }
+    out.chosen.selected_choices.retain(|c| !c.choice_set_id.starts_with(&format!("{INCREASE_RECORD}.")));
+    for (l, record) in &records {
+        out.chosen
+            .selected_choices
+            .extend(record.iter().map(|(a, step)| SelectedChoice { choice_set_id: increase_set_id(*l), selection_id: increase_selection(*a, *step) }));
+    }
+    Ok(out)
 }
 
 /// The dialog's next state for the saved character at `root`.
@@ -680,9 +808,12 @@ pub fn preview_at_root(package: &SheetRulePackage, root: &Path, request: &SfChoi
     let envelope = sf_adapter::load_starfinder(root)?;
     let input = match &request.choices {
         Some(choices) => with_choices(package, &envelope.character_input, choices),
-        None => envelope.character_input,
+        None => (envelope.character_input, Vec::new()),
     };
-    Ok(preview_with_feat_grants(package, &input, feat_grants_at_root(root)))
+    let (input, refused) = input;
+    let mut shown = preview_with_feat_grants(package, &input, feat_grants_at_root(root));
+    shown.problems.extend(refused);
+    Ok(shown)
 }
 
 /// Saves the choices on the saved character at `root`: the next revision, with every total
@@ -690,8 +821,9 @@ pub fn preview_at_root(package: &SheetRulePackage, root: &Path, request: &SfChoi
 pub fn save_at_root(package: &SheetRulePackage, root: &Path, request: &SfChoicesRequest) -> Result<SfCreateResponse, String> {
     let mut envelope = sf_adapter::load_starfinder(root)?;
     let choices = request.choices.clone().unwrap_or_else(|| choices_of(&envelope.character_input));
-    let input = with_choices(package, &envelope.character_input, &choices);
-    let shown = preview_with_feat_grants(package, &input, feat_grants_at_root(root));
+    let (input, refused) = with_choices(package, &envelope.character_input, &choices);
+    let mut shown = preview_with_feat_grants(package, &input, feat_grants_at_root(root));
+    shown.problems.extend(refused);
     if blocked(&shown) {
         return Ok(SfCreateResponse::Blocked { diagnostics: shown.problems.into_iter().filter(|p| p.claim_blocking).collect() });
     }
@@ -1179,6 +1311,7 @@ mod tests {
             gear: vec![SfGearDto { item_id: "core:equipment:laser_pistol_azimuth".into(), equipped: false, modifiers: Vec::new() }],
             class_picks: None,
             skill_ranks: None,
+            ability_increases: None,
         });
         let (shown, _) = crate::sf_creation::preview(package(), &request);
         let choices = shown.choices.expect("choices previewed at creation");
@@ -1299,6 +1432,128 @@ mod tests {
         let input = saved(&root);
         assert!(input.chosen.selected_choices.iter().any(|c| c.choice_set_id == ARCHETYPE && c.selection_id == FLOWER), "the archetype is saved");
         assert_eq!(allocations(&input), [("profession_dancer".to_owned(), 2)]);
+        std::fs::remove_dir_all(&characters).ok();
+    }
+
+    fn codes(abilities: &[usize]) -> Vec<String> {
+        abilities.iter().map(|i| ability_code(ABILITIES[*i].0).to_owned()).collect()
+    }
+
+    fn increase_request(id: &str, saved: &CharacterInput, levels: &[(u8, &[usize])]) -> SfChoicesRequest {
+        let choices = SfChoicesDto {
+            class_picks: None,
+            ability_increases: Some(levels.iter().map(|(level, a)| SfIncreaseDto { level: *level, abilities: codes(a) }).collect()),
+            ..choices_of(saved)
+        };
+        ranks_request(id, choices)
+    }
+
+    /// A soldier created at 1st level and leveled to `to`, taking `increases` (level, four ability
+    /// positions) on the way, at `root`; the other levels add no skill ranks.
+    fn soldier_leveled(root: &Path, to: u8, increases: &[(u8, [usize; 4])]) {
+        create_seed("SF-Soldier-3", root);
+        let level_of = |root: &Path| crate::sf_level_up::character_level(&saved(root));
+        while level_of(root) < to {
+            let next = level_of(root) + 1;
+            let picks = increases.iter().find(|(l, _)| *l == next).map(|(_, a)| codes(a)).unwrap_or_default();
+            level_once(root, "core:class:soldier", &BTreeMap::new(), &picks);
+        }
+    }
+
+    fn step_of(input: &CharacterInput, level: u8, ability: usize) -> Option<i64> {
+        crate::sf_level_up::recorded_increases(input).get(&level)?.iter().find(|(a, _)| *a == ABILITIES[ability].0).map(|(_, s)| *s)
+    }
+
+    /// The level-up records each increase (one entry per raised score, `<ability>+<step>`), and the
+    /// choices path changes the 5th-level increase: the dropped score loses exactly its recorded step
+    /// and the new one gains the engine's step (`increase_term`), both on the saved character.
+    #[test]
+    fn an_ability_increase_changed_at_five_moves_both_scores_by_the_engine_step() {
+        let characters = tempdir("sf-increase-change");
+        let root = characters.join("soldier");
+        soldier_leveled(&root, 5, &[(5, [0, 1, 2, 3])]);
+        let before = saved(&root);
+        let record: Vec<&str> =
+            before.chosen.selected_choices.iter().filter(|c| c.choice_set_id == "sf.ability_increase.5").map(|c| c.selection_id.as_str()).collect();
+        assert_eq!(record.len(), 4, "{record:?}");
+        assert!(record.iter().all(|r| r.starts_with(['s', 'd', 'c', 'i']) && r.contains('+')), "{record:?}");
+        let (old, new) = (3usize, 4usize);
+        let (gone, gain) = (step_of(&before, 5, old).expect("recorded"), sf_abilities::increase_term(crate::sf_level_up::finals(&before)[new], 5).value);
+        let done = save_at_root(package(), &root, &increase_request("soldier", &before, &[(5, &[0, 1, 2, new])])).unwrap();
+        assert!(matches!(done, SfCreateResponse::Saved { .. }), "{done:?}");
+        let after = saved(&root);
+        let (b, a) = (crate::sf_level_up::finals(&before), crate::sf_level_up::finals(&after));
+        assert_eq!((a[old], a[new]), (b[old] - gone, b[new] + gain), "before {b:?} after {a:?}");
+        assert_eq!([a[0], a[1], a[2], a[5]], [b[0], b[1], b[2], b[5]], "the other scores do not move");
+        assert_eq!(step_of(&after, 5, new), Some(gain));
+        assert_eq!(step_of(&after, 5, old), None);
+        std::fs::remove_dir_all(&characters).ok();
+    }
+
+    /// Changing the 5th-level increase of a 10th-level character replays the 10th-level one: an
+    /// ability raised at 5 now reaches 17 before the 10th-level step, which becomes +1, not +2. The
+    /// four scores must differ and a level that is not due is refused, saving nothing.
+    #[test]
+    fn a_changed_increase_replays_the_later_levels() {
+        let characters = tempdir("sf-increase-replay");
+        let root = characters.join("soldier");
+        let tenth = [0usize, 1, 2, 4];
+        soldier_leveled(&root, 10, &[(5, [0, 1, 2, 3]), (10, tenth)]);
+        let before = saved(&root);
+        let b = crate::sf_level_up::finals(&before);
+        // The ability the 10th-level increase raises that the 5th-level one does not (WIS, position 4).
+        let x = 4usize;
+        let at_ten = step_of(&before, 10, x).expect("recorded");
+        let base = b[x] - at_ten;
+        assert!((15..=16).contains(&base), "the scenario needs {x} at 15 or 16 before level 10: {base}");
+        assert_eq!(at_ten, 2);
+        let done = save_at_root(package(), &root, &increase_request("soldier", &before, &[(5, &[0, 1, 2, x])])).unwrap();
+        assert!(matches!(done, SfCreateResponse::Saved { .. }), "{done:?}");
+        let after = saved(&root);
+        assert_eq!(step_of(&after, 5, x), Some(2));
+        assert_eq!(step_of(&after, 10, x), Some(1), "17 or more: +1 at level 10");
+        assert_eq!(crate::sf_level_up::finals(&after)[x], base + 2 + 1);
+        assert_eq!(crate::sf_level_up::finals(&after)[3], b[3] - step_of(&before, 5, 3).expect("recorded"));
+
+        let same = save_at_root(package(), &root, &increase_request("soldier", &after, &[(5, &[0, 0, 1, 2])])).unwrap();
+        assert!(
+            matches!(&same, SfCreateResponse::Blocked { diagnostics } if diagnostics.iter().any(|d| d.id == crate::sf_level_up::REFUSED_INCREASE_NOT_FOUR_DIFFERENT)),
+            "{same:?}"
+        );
+        let not_due = save_at_root(package(), &root, &increase_request("soldier", &after, &[(6, &[0, 1, 2, 3])])).unwrap();
+        assert!(
+            matches!(&not_due, SfCreateResponse::Blocked { diagnostics } if diagnostics.iter().any(|d| d.id == crate::sf_level_up::REFUSED_INCREASE_NOT_DUE)),
+            "{not_due:?}"
+        );
+        assert_eq!(saved(&root), after, "refused changes save nothing");
+        std::fs::remove_dir_all(&characters).ok();
+    }
+
+    /// A file saved before the increase record has none: it loads with its scores unchanged, the dialog
+    /// lists the due increase as not recorded, stating the four moves no score and records them, and a
+    /// change after that replays from the record.
+    #[test]
+    fn a_file_saved_before_the_increase_record_loads_with_its_scores_unchanged() {
+        let characters = tempdir("sf-increase-old-file");
+        let root = characters.join("soldier");
+        soldier_leveled(&root, 5, &[(5, [0, 1, 2, 3])]);
+        let mut envelope = SavedCharacterStore::load(&root).expect("loads");
+        envelope.character_input.chosen.selected_choices.retain(|c| !c.choice_set_id.starts_with("sf.ability_increase"));
+        crate::character_hub::save_and_mirror(&envelope, &root).expect("writes the old shape");
+        let old = saved(&root);
+        assert!(crate::sf_level_up::recorded_increases(&old).is_empty());
+        let shown = preview_at_root(package(), &root, &SfChoicesRequest { character_id: "soldier".into(), saved_at: String::new(), choices: None }).unwrap();
+        assert_eq!(shown.increases, [SfIncreaseRowDto { level: 5, recorded: false }]);
+        assert!(shown.problems.iter().all(|p| !p.claim_blocking), "{:?}", shown.problems);
+
+        let stated = save_at_root(package(), &root, &increase_request("soldier", &old, &[(5, &[0, 1, 2, 3])])).unwrap();
+        assert!(matches!(stated, SfCreateResponse::Saved { .. }), "{stated:?}");
+        let recorded = saved(&root);
+        assert_eq!(crate::sf_level_up::finals(&recorded), crate::sf_level_up::finals(&old), "stating moves no score");
+        assert_eq!(crate::sf_level_up::recorded_increases(&recorded)[&5].len(), 4);
+        let changed = save_at_root(package(), &root, &increase_request("soldier", &recorded, &[(5, &[0, 1, 2, 4])])).unwrap();
+        assert!(matches!(changed, SfCreateResponse::Saved { .. }), "{changed:?}");
+        assert_ne!(crate::sf_level_up::finals(&saved(&root)), crate::sf_level_up::finals(&old));
         std::fs::remove_dir_all(&characters).ok();
     }
 }

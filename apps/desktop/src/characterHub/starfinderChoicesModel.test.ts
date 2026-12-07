@@ -15,6 +15,8 @@ import {
   setClassPick,
   setFeatPick,
   setGearEquipped,
+  increaseShown,
+  setIncreaseAbility,
   setSkillRanks,
   skillRanksShown,
   spellPicksAt,
@@ -45,6 +47,8 @@ function preview(partial: Partial<SfChoicesPreviewDto> = {}): SfChoicesPreviewDt
     problems: [],
     skills: [],
     skillLines: [],
+    increases: [],
+    abilityScores: [],
     ...partial,
   };
 }
@@ -186,6 +190,17 @@ function testSkillRanksAreSentAsTheWholeSetFromTheEnginesRows() {
   assert(!(cleared.skillRanks ?? []).some((r) => r.skill === 'bluff'), 'a blank field is 0 ranks: the skill is dropped');
 }
 
+function testAnAbilityIncreaseIsSentAsTheWholeSetOfFour() {
+  const saved: SfChoicesDto = { ...EMPTY_STARFINDER_CHOICES, abilityIncreases: [{ level: 5, abilities: ['STR', 'DEX', 'CON', 'INT'] }] };
+  assertEqual(increaseShown(EMPTY_STARFINDER_CHOICES, 5).join(','), ',,,', 'not recorded: four empty slots');
+  const edited = setIncreaseAbility(saved, 5, 3, 'WIS');
+  assertEqual((edited.abilityIncreases ?? []).map((i) => `${i.level}:${i.abilities.join('/')}`).join(','), '5:STR/DEX/CON/WIS', 'one slot changed, the set sent');
+  const stated = setIncreaseAbility(edited, 10, 0, 'CHA');
+  assertEqual((stated.abilityIncreases ?? []).length, 2, 'a level stated for the first time is added beside the others');
+  assertEqual(increaseShown(stated, 10).join('/'), 'CHA///', 'the rest of the four is blank until chosen: the backend refuses it');
+}
+
+testAnAbilityIncreaseIsSentAsTheWholeSetOfFour();
 testFeatsAreAddedAndRemovedWithTheirOwnPicks();
 testAClassRaceOrThemePickIsChangedInTheWholeSetTheDialogSends();
 testSpellsKnownAreKeptPerClass();
