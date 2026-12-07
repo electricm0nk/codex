@@ -1,0 +1,46 @@
+# this package's completed cards, wall time from git (shown, not priced)
+card	lane	cargo	minutes
+E0.1	inst-a	none	285.5
+C1	main	desktop	289.3
+E0.4	cmp	all	473.9
+E0.2	inst-b	none	540.6
+E0.3	cmp	all	113.8
+# cost per cycle (STC-45 run-plan.md §0b): no 18.1 min; 1 122.3 min; all 130.9 min; comparison gates 27.7 min per cycle
+calibration: run A's 5 closed cards priced 5.04 h; measured 22585 s = 6.27 h over A1-A4 (1.24 x the price)
+inputs: rows_per_cycle=1000 extra_books=0 population cards=23 rows=10993
+# population cards: card, run, lane, rows, cycles, hours
+pop	E4.13n3	B	ingest	2	1	2.6
+pop	E4.8	B	ingest	120	1	2.5
+pop	E4.13a	B	cmp	661	1	2.6
+pop	E4.13n2	B	skills	4	1	2.6
+pop	E4.13n4	B	traits	1	1	2.5
+pop	E4.13b	C	skills	4268	5	13.2
+pop	E4.13c	C	engine	638	1	2.6
+pop	E4.13n1	C	engine	90	1	2.6
+pop	E4.13d	C	engine	664	1	2.6
+pop	E4.13e	C	cmp	1305	2	5.3
+pop	E4.13k	C	engine	49	1	2.6
+pop	E4.13f	C	engine	862	1	2.6
+pop	E4.13o	C	engine	225	1	2.6
+pop	E4.13j	C	engine	76	1	2.6
+pop	E4.13h	C	spells	456	1	2.6
+pop	E4.13p	C	spells	153	1	2.6
+pop	E4.13q	C	spells	111	1	2.6
+pop	E4.13i	C	builds	178	1	2.6
+pop	E4.13g	C	builds	648	1	2.6
+pop	E4.13l1	C	cmp	381	1	2.6
+pop	E4.13l2	C	ingest	61	1	2.6
+pop	E4.13m	C	ingest	30	1	2.6
+pop	E4.13n5	C	cmp	10	1	2.6
+Run A: cards_left=2 longest_lane_h=2.5 (main) cargo_slot_h_div3=2.2 projection_h=2.5 ok
+Run B: cards_left=25 longest_lane_h=10.9 (monster) cargo_slot_h_div3=45.2 projection_h=45.2 ok
+Run C: cards_left=20 longest_lane_h=18.5 (engine) cargo_slot_h_div3=65.1 projection_h=65.1 ok
+Run D: cards_left=5 longest_lane_h=4.4 (main) cargo_slot_h_div3=2.2 projection_h=4.4 ok
+# cycles per population card, uniform: Run C's projection
+uniform cycles=1: run C longest_lane_h=18.5 (engine) cargo_slot_h_div3=51.9 projection_h=51.9 ok
+uniform cycles=2: run C longest_lane_h=37.0 (engine) cargo_slot_h_div3=99.5 projection_h=99.5 ok
+uniform cycles=3: run C longest_lane_h=55.5 (engine) cargo_slot_h_div3=147.1 projection_h=147.1 ok
+uniform cycles=4: run C longest_lane_h=74.0 (engine) cargo_slot_h_div3=194.6 projection_h=194.6 past 7 days
+uniform cycles=5: run C longest_lane_h=92.5 (engine) cargo_slot_h_div3=242.2 projection_h=242.2 past 7 days
+uniform cycles=6: run C longest_lane_h=111.0 (engine) cargo_slot_h_div3=289.8 projection_h=289.8 past 7 days
+break-even: run C passes 7 days at 3.44 cycles per population card (9.09 h of one `all` card per card)
