@@ -144,6 +144,68 @@ mod tests {
         assert!(store_key(&repo, "  ").unwrap_err().contains("empty"));
     }
 
+    /// Set by the parent test below on the copy of this test binary it starts.
+    const NO_KEY_SERVICE_CHILD: &str = "CODEX_KEY_TEST_NO_KEY_SERVICE_CHILD";
+    const RESULT_MARK: &str = "SAVE-PACK-KEY-RESULT ";
+
+    /// A host with no key service (no session bus, no runtime folder, no display): `save_pack_key`
+    /// answers within 5 s, on Linux with the no-key-store error, and the key is in no output. The
+    /// test starts this test binary again with those removed from its environment, because the
+    /// environment is shared by every test thread of this process.
+    #[test]
+    fn save_pack_key_answers_within_five_seconds_on_a_host_with_no_key_service() {
+        if std::env::var_os(NO_KEY_SERVICE_CHILD).is_some() {
+            let repo = format!("example-owner/no-key-service-test-{}", std::process::id());
+            match save_pack_key(repo.clone(), made_up_key()) {
+                Ok(()) => {
+                    // macOS and Windows keep keys with no session bus: forget the made-up one.
+                    delete_key(&repo).unwrap();
+                    println!("{RESULT_MARK}ok");
+                }
+                Err(err) => println!("{RESULT_MARK}err {err}"),
+            }
+            return;
+        }
+        let mut child = std::process::Command::new(std::env::current_exe().unwrap())
+            .args([
+                "--exact",
+                "packs::key::tests::save_pack_key_answers_within_five_seconds_on_a_host_with_no_key_service",
+                "--nocapture",
+                "--test-threads=1",
+            ])
+            .env(NO_KEY_SERVICE_CHILD, "1")
+            .env_remove("DBUS_SESSION_BUS_ADDRESS")
+            .env_remove("XDG_RUNTIME_DIR")
+            .env_remove("DISPLAY")
+            .env_remove("WAYLAND_DISPLAY")
+            .stdout(std::process::Stdio::piped())
+            .stderr(std::process::Stdio::piped())
+            .spawn()
+            .unwrap();
+        let key = format!("made-up-key-text-{}-not-a-real-key", child.id());
+        let started = std::time::Instant::now();
+        while child.try_wait().unwrap().is_none() {
+            if started.elapsed() > std::time::Duration::from_secs(5) {
+                let _ = child.kill();
+                panic!("save_pack_key did not answer within 5 s on a host with no key service");
+            }
+            std::thread::sleep(std::time::Duration::from_millis(50));
+        }
+        let output = child.wait_with_output().unwrap();
+        let stdout = String::from_utf8_lossy(&output.stdout);
+        let stderr = String::from_utf8_lossy(&output.stderr);
+        assert!(output.status.success(), "the child test failed:\n{stdout}\n{stderr}");
+        assert!(!stdout.contains(&key) && !stderr.contains(&key), "the key text is in the child's output");
+        let result = stdout
+            .lines()
+            // libtest prints the test's name on the same line before the child's own output.
+            .find_map(|line| line.split_once(RESULT_MARK).map(|(_, result)| result))
+            .unwrap_or_else(|| panic!("the child printed no result, so this test would prove nothing:\n{stdout}"));
+        if cfg!(target_os = "linux") {
+            assert!(result.starts_with(&format!("err {NO_KEY_STORE}")), "{result}");
+        }
+    }
+
     #[test]
     fn failed_pull_puts_the_key_in_no_log_line_and_no_error_text() {
         let logs = captured_logs();
