@@ -722,3 +722,21 @@ fn pcg_import_parity_desktop_two_weapons_in_hand_are_read_as_each_hands_attack()
     assert_eq!(row(&rogue, "two_weapon_main_hand"), row(&rogue, "swordshort") - 4, "a Medium short sword is not light for a halfling");
     assert_eq!(codex_view(&rogue).get("weapon.short_sword.attack.0").map(String::as_str), Some("4"), "PCGen's 4");
 }
+
+/// The view reads a special ability's row, a casting row, a race's senses row, damage reduction, the
+/// iterative attacks of a full attack and the untrained Knowledge total, each keyed as PCGen's export
+/// keys it, with PCGen's values. The engine counts a full attack's attacks from 1 (its 1 is the attack
+/// row), PCGen from 0: the engine's attack 2 is PCGen's `attack.1`.
+#[test]
+#[ignore = "slow"]
+fn pcg_import_parity_desktop_reads_abilities_casting_senses_iterative_attacks_and_damage_reduction() {
+    let view = |build: &str| codex_view(&sheet_of(&repo_root().join(CHARACTERS).join(format!("{build}/{build}.pcg")), build).unwrap_or_else(|e| panic!("{build} loads: {e}")));
+    let field = |view: &BTreeMap<String, String>, key: &str| view.get(key).cloned().unwrap_or_else(|| "absent".into());
+    let aegis = view("aegis");
+    assert_eq!([field(&aegis, "ability.astralrepair"), field(&aegis, "vision"), field(&aegis, "dr")], ["held", "Darkvision (60 ft.)", "3/-"]);
+    let alchemist = view("alchemist");
+    assert_eq!([field(&alchemist, "spells.alchemist.1.per_day"), field(&alchemist, "spells.alchemist.casterlevel")], ["3", "2"]);
+    let antipaladin = view("antipaladin");
+    assert_eq!([field(&antipaladin, "weapon.gauntlet_spiked.attack.0"), field(&antipaladin, "weapon.gauntlet_spiked.attack.1")], ["9", "4"]);
+    assert_eq!(field(&view("bard"), "skill.knowledge"), "7", "Knowledge (Untrained) is the total of a Knowledge skill with 0 ranks");
+}

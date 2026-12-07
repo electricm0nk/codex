@@ -687,6 +687,14 @@ fn pcg_import_parity_a_feat_parameter_that_differs_is_a_difference() {
     assert_eq!(differing, ["feat.spellfocus.enchantment", "feat.spellfocus.evocation"]);
 }
 
+/// PCGen prints a feat line with no name (`FEAT.5.NAME=`); it holds no feat, so it is no field.
+#[test]
+fn pcg_import_parity_a_feat_line_with_no_name_is_no_feat() {
+    let (pcgen, _) = pcgen_view("FEAT.0.NAME=\nFEAT.1.NAME=Dodge\n", false);
+    assert!(!pcgen.contains_key("feat."), "{pcgen:?}");
+    assert!(pcgen.contains_key("feat.dodge"), "{pcgen:?}");
+}
+
 /// `SMALL ARMS-Ranged` is read with its proficiency part: the freeze ray's record names the Longarms
 /// group, so the two differ. `Non-Standard` is PCGen exporting no group, so no part is compared.
 #[test]
