@@ -394,6 +394,31 @@ mod tests {
         assert_eq!(class_spell_level("class:cleric", "Borrow Fortune"), None);
     }
 
+    /// The Red Mantis Assassin casts from the Sorcerer and Wizard lists less six schools (its PCGen
+    /// class line: `PROHIBITED:` abjuration, conjuration, divination, enchantment, evocation,
+    /// necromancy), so its list holds no spell of those schools.
+    #[test]
+    fn a_class_with_prohibited_schools_lists_no_spell_of_them() {
+        const PROHIBITED: [&str; 6] = ["Abjuration", "Conjuration", "Divination", "Enchantment", "Evocation", "Necromancy"];
+        let class_id = "class:red_mantis_assassin";
+        assert_eq!(class_spell_level(class_id, "Fireball"), None);
+        assert_eq!(class_spell_level(class_id, "Invisibility"), Some(2));
+        assert_eq!(class_spell_level(class_id, "Haste"), Some(3));
+        let mut schools: std::collections::BTreeMap<&str, Vec<&str>> = std::collections::BTreeMap::new();
+        for row in crate::rules_core::spell_resolver::spell_catalog_rows() {
+            if let Some(school) = &row.school {
+                schools.entry(row.key).or_default().push(school.as_str());
+            }
+        }
+        let entries = class_spell_list_entries(class_id).expect("a list");
+        let prohibited: Vec<&str> = entries
+            .iter()
+            .map(|(key, _)| *key)
+            .filter(|key| schools.get(key).is_some_and(|of| of.iter().all(|school| PROHIBITED.contains(school))))
+            .collect();
+        assert_eq!(prohibited, Vec::<&str>::new(), "of {} entries", entries.len());
+    }
+
     /// Every dispatched key has a spell record in some held book. Until STC-47 E4.1 this pinned a
     /// documented gap (the Bloodrager's `.MOD` grafts from books then unread, the Occult casters'
     /// rows of other books, checked against five books); the check now reads every book's records.

@@ -8,7 +8,8 @@ reproduces the count the script computed; `--check` passes on a fresh file and f
 The key resolver: a line's `KEY:`, a lower-case `.MOD` name and a screened name's neutral key reach the
 package key; a class with two index rows reads the lower level of the two; a psionic power is matched by
 the PCGen line its record came from; a psionic discipline list that is no class of its book is dropped;
-the Hunter, and a 4th-level caster, take no grant above their ceiling.
+the Hunter, and a 4th-level caster, take no grant above their ceiling; a class's `PROHIBITED:` schools drop
+its grants of those schools (a `.MOD` line's `SCHOOL:` replacing the base line's).
 """
 
 import json
@@ -53,7 +54,8 @@ def build_fixture(root: Path) -> tuple[Path, Path]:
     write(corpus / CRB / "cr_classes.lst",
           "CLASS:Bard\tHD:8\n"
           "CLASS:Fighter\tHD:10\n"
-          "CLASS:Couatl\tHD:8\tSPELLLIST:2|Bard|Wizard\n")
+          "CLASS:Couatl\tHD:8\tSPELLLIST:2|Bard|Wizard\n"
+          "CLASS:Mantis\tHD:8\tPROHIBITED:Evocation,Conjuration\tSPELLLIST:1|Wizard\n")
     write(corpus / ACG / "acg_classes.lst",
           "CLASS:Skald\tHD:8\tSPELLLIST:1|Bard\n"
           "CLASS:Hunter\tHD:8\tSPELLLIST:2|Druid|Ranger\n"
@@ -71,14 +73,19 @@ def build_fixture(root: Path) -> tuple[Path, Path]:
           "Blend\tCLASSES:Druid=1\n"
           "Sky Fall\tCLASSES:Bloodrager=5\n"
           "Big Storm\tCLASSES:Druid=8\n"
-          "Mass Thing\tKEY:Thing (Mass)\tCLASSES:Bard=3\n")
+          "Mass Thing\tKEY:Thing (Mass)\tCLASSES:Bard=3\n"
+          "Burn\tSCHOOL:Evocation\tCLASSES:Wizard=1\n"
+          "Veil\tSCHOOL:Illusion\tCLASSES:Wizard=1\n"
+          "Shift\tSCHOOL:Illusion\tCLASSES:Wizard=2\n"
+          "Summon Air\tSCHOOL:Conjuration|AirSchool\tCLASSES:Wizard=2\n")
     write(corpus / UM / "um_spells.lst",
           "Allegro\tCLASSES:Bard=2\n"
           "Gated Song\tCLASSES:Bard=3[PREVAREQ:Thing,1]\n"
           "Screened Song\tCLASSES:Bard=1\n")
     write(corpus / UM / "_pfs" / "um_spells_pfs.lst", "Allegro.MOD\tCLASSES:.CLEARALL\tCLASSES:Bard=2\n")
     write(corpus / UNHELD / "pc_spells.lst", "Companion Song\tCLASSES:Bard=1\n")
-    write(corpus / CRB / "cr_spells_mod.lst", "Blend.MOD\tCLASSES:Bard=2\nalarm.MOD\tCLASSES:Bard=1\n")
+    write(corpus / CRB / "cr_spells_mod.lst", "Blend.MOD\tCLASSES:Bard=2\nalarm.MOD\tCLASSES:Bard=1\n"
+          "Shift.MOD\tSCHOOL:Evocation\n")
     # Our side.
     write(repo / "data/sheet_rules/core_rulebook/class/bard.json",
           json.dumps(class_record("core_rulebook", "bard", f"{CRB}/cr_classes.lst:1", True)))
@@ -88,6 +95,8 @@ def build_fixture(root: Path) -> tuple[Path, Path]:
           json.dumps(class_record("advanced_class_guide", "skald", f"{ACG}/acg_classes.lst:1", True)))
     write(repo / "data/sheet_rules/core_rulebook/class/couatl.json",
           json.dumps(class_record("core_rulebook", "couatl", f"{CRB}/cr_classes.lst:3", True)))
+    write(repo / "data/sheet_rules/core_rulebook/class/mantis.json",
+          json.dumps(class_record("core_rulebook", "mantis", f"{CRB}/cr_classes.lst:4", True)))
     write(repo / "data/sheet_rules/advanced_class_guide/class/hunter.json",
           json.dumps(class_record("advanced_class_guide", "hunter", f"{ACG}/acg_classes.lst:2", True)))
     write(repo / "data/sheet_rules/advanced_class_guide/class/bloodrager.json",
@@ -211,7 +220,8 @@ class ClassSpellCensus(unittest.TestCase):
     def test_each_count_lines_awk_command_reproduces_the_count(self):
         counts = [l for l in self.out.read_text(encoding="utf-8").splitlines() if l.startswith("# count\t")]
         self.assertEqual(sorted(l.split("\t")[1] for l in counts),
-                         ["class:bard", "class:couatl", "class:hunter", "class:psion", "class:skald"])
+                         ["class:bard", "class:couatl", "class:hunter", "class:mantis", "class:psion",
+                          "class:skald"])
         # (the Bloodrager's one grant is above its ceiling: no row, so no count line)
         for line in counts:
             fields = line.split("\t")
@@ -253,6 +263,13 @@ class ClassSpellCensus(unittest.TestCase):
     def test_the_hunter_takes_no_grant_above_its_ceiling(self):
         self.assertEqual([r["our_level"] for r in self.find("class:hunter", "Blend")], ["1"])
         self.assertFalse([r for r in self.find("class:hunter", "Big Storm") if r["pcgen_level"] != "absent"])
+
+    def test_a_prohibited_school_drops_the_classs_grants_of_it(self):
+        mantis = {r["spell"] for r in self.rows if r["class"] == "class:mantis" and r["pcgen_level"] != "absent"}
+        # Burn (evocation) and Summon Air (conjuration, one of two schools) dropped; Shift is evocation by its .MOD.
+        self.assertEqual(mantis, {"Alarm", "Veil"})
+        self.assertEqual({r["spell"] for r in self.rows if r["class"] == "class:couatl" and r["via"] == "CLASSES:Wizard"},
+                         {"Alarm", "Burn", "Veil", "Shift", "Summon Air"})
 
     def test_check_passes_on_a_fresh_file_and_fails_on_a_stale_one(self):
         args = ("--corpus-root", str(self.corpus), "--repo", str(self.repo), "--out", str(self.out), "--check")
