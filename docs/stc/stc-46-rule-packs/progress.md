@@ -18,7 +18,7 @@ status: launched 2026-12-06
 | E0 instruments | 11 | 8 | in progress (E0.7 discovered by E4.MC; E0.8, E0.9 by E3.MC) |
 | E1 the pack rules | 8 | 8 | complete |
 | E2 the checker | 11 | 11 | complete (E2.8 discovered by E3.1, E2.9 by E4.1; E2.10 by E3.MC) |
-| E3 the formula-sheet engine | 7 | 6 | open (E3.MC complete; E3.6 discovered by E3.MC) |
+| E3 the formula-sheet engine | 7 | 7 | complete (E3.6 discovered by E3.MC) |
 | E4 Pack A meets the rules | 5 | 4 | in progress (E4.MC complete; E4.4 discovered by E4.MC) |
 | E5 the app gets packs | 11 | 7 | open (E5.MC complete; E5.7, E5.8, E5.9, E5.10 discovered by E5.MC) |
 | E6 a character from a pack | 6 | 0 | not started |
@@ -242,6 +242,7 @@ come, the operator runs (the real repo value is given in chat only, never writte
 | E3.MC | 2026-12-07 | complete | (this commit); no code change; full verify at `47aab7f89a` | `artifacts/epic_3/E3.MC_cycle_receipt.md` |
 | E4.4 | 2026-12-07 | blocked-escalated | (this commit); Pack A read only at `v0.2.0` `9714c6ed2af1`, nothing written. Audits after the local commit: OK_NO_BUNDLE_TAGS; OK_NO_TOKENS · OK_NO_NOOP_HANDLERS · OK_NO_MOCK_LEAKS · OK_NO_WOULD_STRINGS; `name-terms` PASS; push-guard scan exit 0 | `artifacts/epic_4/E4.4_cycle_receipt.md` |
 | E2.10 | 2026-12-07 Run C | complete | `071495d4b4` + (this commit) | `artifacts/epic_2/E2.10_cycle_receipt.md` |
+| E3.6 | 2026-12-07 | complete | `55962d2133` + (this commit). Audits after the local commit: OK_NO_BUNDLE_TAGS; OK_NO_TOKENS · OK_NO_NOOP_HANDLERS · OK_NO_MOCK_LEAKS · OK_NO_WOULD_STRINGS; `name-terms` PASS; push-guard scan exit 0 | `artifacts/epic_3/E3.6_cycle_receipt.md` |
 
 ## Epic reports
 

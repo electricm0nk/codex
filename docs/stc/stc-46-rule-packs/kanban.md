@@ -66,7 +66,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E3.3 | Tracks | opus | complete | E3.1 | engine | 1 | — | B | `artifacts/epic_3/E3.3_cycle_receipt.md` / `9c490c878a` |
 | E3.4 | Gear and slots | opus | complete | E3.2 | engine | 1 | — | B | `artifacts/epic_3/E3.4_cycle_receipt.md` / `a6b2b765c2` |
 | E3.5 | Explanation rows for a whole pack | opus | complete | E3.3, E3.4, E4.1 | engine | 1 | — | B | `artifacts/epic_3/E3.5_cycle_receipt.md` / `cb348d8f74` (Pack A half: 11 of 11 compute on Pack A `5dd72b0fc782`, attempt 3) |
-| E3.6 | A row's parts account for its value under a cap, a minimum or two sets | opus | todo | E3.MC | engine | 1 | — | C | — |
+| E3.6 | A row's parts account for its value under a cap, a minimum or two sets | opus | complete | E3.MC | engine | 1 | — | C | `artifacts/epic_3/E3.6_cycle_receipt.md` / `55962d2133` + (this commit); cap probe 0 `NO` of 3 |
 | E3.MC | Merge check E3 | fable | complete | E3.5 | engine | all | — | B | `artifacts/epic_3/E3.MC_cycle_receipt.md` / (this commit); full verify 53 of 53 at `47aab7f89a`; discovered E0.8, E0.9, E2.10, E3.6 |
 | E4.1 | Pack A: fields to rules 1.0; maker and licence | opus | complete | E2.MC | packa | 1 | — | B | `artifacts/epic_4/E4.1_cycle_receipt.md` / Pack A `5dd72b0fc782` |
 | E4.2 | Pack A: the sheet layout | opus | complete | E4.1 | packa | 1 | — | B | `artifacts/epic_4/E4.2_cycle_receipt.md` / Pack A `125fe6a53698` |
