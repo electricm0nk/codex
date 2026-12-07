@@ -1,0 +1,10 @@
+login ok
+read ok: repo 34 chars, token 93 chars
+real pull: downloaded; the checker refused it (332261 bytes of error text); nothing stored
+test packs::github::tests::real_pull_of_a_private_pack_repo ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1583 filtered out; finished in 1.16s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 143 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 145 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
