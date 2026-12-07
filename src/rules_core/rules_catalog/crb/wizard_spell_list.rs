@@ -44,7 +44,8 @@ mod tests {
 
     #[test]
     fn wizard_spell_list_has_the_real_corpus_verified_count() {
-        assert_eq!(WIZARD_SPELL_LIST.len(), 580);
+        // STC-47 E4.1: the list carries every held book's rows (class/spell census), not only CRB/APG/ACG.
+        assert_eq!(WIZARD_SPELL_LIST.len(), 1273);
     }
 
 
@@ -85,10 +86,8 @@ mod tests {
     #[test]
     fn every_wizard_spell_key_is_a_real_spell_list_entry() {
         for (key, _) in &*WIZARD_SPELL_LIST {
-            let known = SPELL_LIST.iter().any(|entry| entry.key == *key)
-                || apg_spell_list::SPELL_LIST.iter().any(|entry| entry.key == *key)
-                || acg_spell_list::SPELL_LIST.iter().any(|entry| entry.key == *key);
-            assert!(known, "{key} is not a real spell key in any ingested book");
+            let known = crate::rules_core::spell_resolver::spell_catalog_rows().iter().any(|row| row.key == *key);
+            assert!(known, "{key} is not a real spell key in any held book");
         }
     }
 
@@ -127,17 +126,18 @@ mod tests {
 
     #[test]
     fn level_distribution_matches_the_real_corpus_parse() {
+        // STC-47 E4.1: the list carries every held book's rows (class/spell census), not only CRB/APG/ACG.
         let count_at = |level: u8| WIZARD_SPELL_LIST.iter().filter(|(_, l)| *l == level).count();
-        assert_eq!(count_at(0), 21);
-        assert_eq!(count_at(1), 82);
-        assert_eq!(count_at(2), 86);
-        assert_eq!(count_at(3), 82);
-        assert_eq!(count_at(4), 69);
-        assert_eq!(count_at(5), 60);
-        assert_eq!(count_at(6), 58);
-        assert_eq!(count_at(7), 49);
-        assert_eq!(count_at(8), 42);
-        assert_eq!(count_at(9), 31);
+        assert_eq!(count_at(0), 23);
+        assert_eq!(count_at(1), 172);
+        assert_eq!(count_at(2), 218);
+        assert_eq!(count_at(3), 200);
+        assert_eq!(count_at(4), 179);
+        assert_eq!(count_at(5), 156);
+        assert_eq!(count_at(6), 112);
+        assert_eq!(count_at(7), 98);
+        assert_eq!(count_at(8), 61);
+        assert_eq!(count_at(9), 54);
     }
 
     /// Pins the Sorcerer relationship as an OBSERVATION -- see this
@@ -152,7 +152,9 @@ mod tests {
             .filter(|(key, _)| !SORCERER_SPELL_LIST.iter().any(|(other, _)| other == key))
             .map(|(key, _)| *key)
             .collect();
-        assert_eq!(wizard_only, vec!["Mage's Lucubration", "Mnemonic Enhancer"]);
+        // Blood Transcription (Ultimate Magic) is on PCGen's Wizard list and not its Sorcerer list (STC-47 E4.1).
+        assert_eq!(wizard_only, vec!["Blood Transcription", "Mage's Lucubration", "Mnemonic Enhancer"]);
+        assert_eq!(wizard_spell_level("Blood Transcription"), Some(2));
         assert_eq!(wizard_spell_level("Mage's Lucubration"), Some(6));
         assert_eq!(wizard_spell_level("Mnemonic Enhancer"), Some(4));
 
@@ -180,22 +182,23 @@ mod tests {
     /// LOW (the record's level is a minimum), never high.
     #[test]
     fn the_record_level_understates_the_wizard_level_for_67_of_580_spells() {
-        let record_level = |key: &str| -> Option<u8> {
+        // `None`: no CRB/APG/ACG record (a later book's spell, STC-47 E4.1), so not one of the 580.
+        let record_level = |key: &str| -> Option<Option<u8>> {
             SPELL_LIST
                 .iter()
                 .find(|entry| entry.key == key)
-                .map(|entry| entry.level)
+                .map(|entry| Some(entry.level))
                 .or_else(|| {
                     apg_spell_list::SPELL_LIST
                         .iter()
                         .find(|entry| entry.key == key)
-                        .and_then(|entry| entry.level)
+                        .map(|entry| entry.level)
                 })
                 .or_else(|| {
                     acg_spell_list::SPELL_LIST
                         .iter()
                         .find(|entry| entry.key == key)
-                        .map(|entry| entry.level)
+                        .map(|entry| Some(entry.level))
                 })
         };
 
@@ -204,9 +207,10 @@ mod tests {
         let mut no_record_level = 0;
         for (key, wizard_level) in &*WIZARD_SPELL_LIST {
             match record_level(key) {
-                None => no_record_level += 1,
-                Some(shown) if shown == *wizard_level => {}
-                Some(shown) => {
+                None => {}
+                Some(None) => no_record_level += 1,
+                Some(Some(shown)) if shown == *wizard_level => {}
+                Some(Some(shown)) => {
                     wrong += 1;
                     if shown > *wizard_level {
                         biased_high += 1;

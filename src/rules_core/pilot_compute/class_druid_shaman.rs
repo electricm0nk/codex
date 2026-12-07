@@ -489,7 +489,7 @@ pub(super) fn shaman_total_spells_per_day(level: u8, wisdom_modifier: i16) -> [O
 /// Shaman is the one class with no `SPELLLIST:` reuse token, so this
 /// consults its own freshly-ingested list rather than delegating.
 pub(super) fn parse_shaman_spell_id(spell_id: &str) -> Option<u8> {
-    shaman_spell_list::shaman_spell_level(spell_id)
+    crate::rules_core::rules_catalog::class_spell_levels::class_spell_level("class:shaman", spell_id)
 }
 
 /// Return the list of unmet conditions for Shaman's real prepared-spell
@@ -1914,7 +1914,7 @@ pub(super) fn unmet_druid_prepared_spell_conditions(
 
     let mut consumed_per_level: [i16; 10] = [0; 10];
     for spell_id in &prepared {
-        let Some(spell_level) = druid_spell_list::druid_spell_level(spell_id) else {
+        let Some(spell_level) = crate::rules_core::rules_catalog::class_spell_levels::class_spell_level("class:druid", spell_id) else {
             unmet.push(format!(
                 "prepared spell '{spell_id}' is not on the real PF1 general druid spell list"
             ));

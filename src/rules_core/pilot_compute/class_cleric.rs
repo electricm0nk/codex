@@ -1578,7 +1578,7 @@ pub(super) fn unmet_cleric_prepared_spell_conditions(
 
     let mut consumed_per_level: [i16; 10] = [0; 10];
     for spell_id in &prepared {
-        let Some(spell_level) = cleric_spell_list::cleric_spell_level(spell_id) else {
+        let Some(spell_level) = crate::rules_core::rules_catalog::class_spell_levels::class_spell_level("class:cleric", spell_id) else {
             unmet.push(format!(
                 "prepared spell '{spell_id}' is not on the real PF1 general cleric spell list"
             ));
