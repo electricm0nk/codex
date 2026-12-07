@@ -6,7 +6,7 @@ slug: rule-packs
 canonical_branch: tranche-46
 artifact_type: epic-breakdown
 date: 2026-12-05
-status: launched — 55 cards (51 at authoring; E0.5 discovered by E0.MC, E0.6 and E2.7 by E1.MC, 2026-12-06; E2.8 by E3.1, 2026-12-07)
+status: launched — 55 cards (51 at authoring; E0.5 discovered by E0.MC, E0.6 and E2.7 by E1.MC, 2026-12-06; E2.8 by E3.1, E2.9 by E4.1, 2026-12-07)
 ---
 
 # STC-46 Epic Breakdown
@@ -269,6 +269,18 @@ the engine refuses. The checker gains the refusal (one `LinkError::Formula` at t
 **Acceptance:** `cargo test --locked -p codex-pack` passes with a test that plants `d20 >= GRT` as an effect's `when`
 in the example pack and gets exactly one error line naming that field; `test_pack_rule_docs` passes. **RED:**
 `cargo test --locked -p codex-pack` with that test added fails (0 errors for the planted pack).
+
+### E2.9 — The checker reads prose that opens with a scheme word as prose (discovered by E4.1)
+`is_url` (`crates/codex-pack/src/lib.rs`) refuses any whole string that *starts* with `data:`, `file:`, `http:` and
+the like, so a printed sentence that opens with such a word and a colon (prose with spaces) is refused as a web
+address. Pack A has one such text field after E4.1, a printed line the pack may not change. The check keeps
+refusing a real address (no space in it) and lets a string with a space after the scheme word through; its
+`safety.md` row says so. **Write scope:** `crates/codex-pack/**`; `docs/packs/safety.md`;
+`docs/testing/test-inventory.*`. Lane `checker`, Run B.
+**Acceptance:** `cargo test --locked -p codex-pack` passes with a test that plants, in the example pack, a text
+field `Data: a printed sentence.` (0 errors) and a field `data:text/plain,x` (exactly one web-address error);
+`codex-pack-check src` in the Pack A checkout prints 0 web-address lines (local). **RED:** that test fails (1 error
+for the sentence); the Pack A run prints 1 web-address line (E4.1's receipt).
 
 ### E2.MC — Merge check (fable)
 R-18 both ways (every rule has a check; every check is in the docs); clippy; retro summary; closes Run A.

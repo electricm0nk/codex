@@ -193,6 +193,7 @@ come, the operator runs (the real repo value is given in chat only, never writte
 | E3.5 (attempt 2) | 2026-12-07 | blocked-escalated | (this commit) | `artifacts/epic_3/E3.5_cycle_receipt.md` §Attempt 2 |
 | E5.4 | 2026-12-07 | complete | `07642d8186` + (this commit) | `artifacts/epic_5/E5.4_cycle_receipt.md` |
 | E5.3 | 2026-12-07 | complete | `3a3f7750e9` + (this commit) | `artifacts/epic_5/E5.3_cycle_receipt.md` |
+| E4.1 | 2026-12-07 | blocked-escalated | (this commit); Pack A `pack-rules-1` `a64b8fd02f50` | `artifacts/epic_4/E4.1_cycle_receipt.md` |
 
 ## Epic reports
 
@@ -302,6 +303,25 @@ come, the operator runs (the real repo value is given in chat only, never writte
   **Attempt 2 (2026-12-07, re-dispatch) — still blocked, no ruling yet:** E4.1 is still `todo` and Pack A
   `pack-rules-1` is still at `a64b8fd02f`; the ignored test again prints 3 computed, 10 errors. The engine suites,
   re-run after the rebase onto E5.2, pass (54 passed across 6 suites). The ruling (a) or (b) above is still needed.
+
+- **E4.1 (2026-12-07) — Pack A's derived values read names rules 1.0 cannot resolve without a record D-4 forbids;
+  an operator ruling is needed** (`risks-and-open-questions.md §3`, "Pack A cannot meet the rules without a change
+  outside D-4"). After the D-4 rename (Pack A `pack-rules-1` `a64b8fd02f50`), `codex-pack-check src` in the Pack A
+  checkout prints 120 errors: 105 in `sheet_field.json` (the layout, E4.2's), 1 web-address line (a checker
+  defect, discovered card E2.9), and **14 lines in 10 of the 14 `derived_value` records**: `threat_level` 7 lines
+  (4 records; the character's threat level, which Pack A sets in a creation step's `sets` block, not in any
+  record); `armor.<field>` 3 lines (3 records; worn armor, but Pack A's armor is its own kind with no
+  `slot_container` record and no `slot`/`values`); 4 context names in 3 records (a value read at the time of a
+  roll or per skill). Counts: `awk -F: '$1=="derived_value.json"' <checker output> | awk 'END{print NR}'` → 14.
+  This blocks E4.1's acceptance and E3.5's "Pack A's 13 formulas compute" (3 of 13 can compute today).
+  **Ruling needed, one of:** (a) widen D-4 for E4.1: Pack A may add the records that name these values (a
+  `derived_value` or `track` for the threat level set at creation; one `slot_container` for worn armor with Pack A's
+  armor given `slot` and `values`), and the 4 context names become text-only; (b) a rules 1.0 minor (E1 and E2
+  lanes): a value a creation step sets, and worn-gear reads from a kind that names its slot; Pack A then renames
+  to it; (c) accept: the 10 records go `text_only` (their formula kept as `formula_draft0`), and E3.5's figure
+  becomes 3 of 13. Tried: every rename D-4 allows (ability and derived-value names, `by_choice` for the per-archetype
+  formula); the map is `rules-1.0-map.json` in the Pack A repo. This is the same root cause as the E3.5 blocker
+  above (its 3 of 13 on `a64b8fd02f` matches): one ruling here clears both.
 
 - **CLEARED 2026-12-06 by the operator's answer (accept) and by E2.7, see `## Operator replies`.** Was: **E1.MC (2026-12-06) — a guarded word in a pushed commit, again; an operator history decision is needed**
   (`risks-and-open-questions.md §3`, first row). Commit `bcc55d4581` (E1.7) on `origin/tranche-46` added

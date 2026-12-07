@@ -55,6 +55,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E2.6 | The binary and its install line | opus | complete | E2.5, E1.5 | checker | 1 | — | A | `artifacts/epic_2/E2.6_cycle_receipt.md` / `20363d3621` |
 | E2.7 | The checker holds the 15 doc rules it lets through | opus | complete | E2.6 | checker | 1 | — | A | `artifacts/epic_2/E2.7_cycle_receipt.md` / `173847cf45` |
 | E2.8 | The checker refuses a die in an effect's `when` | opus | todo | E2.MC | checker | 1 | — | B | — |
+| E2.9 | The checker reads prose that opens with a scheme word as prose, not a web address | opus | todo | E2.MC | checker | 1 | — | B | — |
 | E2.MC | Merge check E2; closes Run A | fable | complete | E2.6, E2.7, E0.6, E1.MC | checker | all | — | A | `artifacts/epic_2/E2.MC_cycle_receipt.md` / `307e94f939` |
 | E3.1 | Formulas | opus | complete | E2.MC | engine | 1 | — | B | `artifacts/epic_3/E3.1_cycle_receipt.md` / `8d1734da14` |
 | E3.2 | Effects | opus | complete | E3.1 | engine | 1 | — | B | `artifacts/epic_3/E3.2_cycle_receipt.md` / `68c9c36be5` |
@@ -62,7 +63,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E3.4 | Gear and slots | opus | complete | E3.2 | engine | 1 | — | B | `artifacts/epic_3/E3.4_cycle_receipt.md` / `a6b2b765c2` |
 | E3.5 | Explanation rows for a whole pack | opus | partial | E3.3, E3.4 | engine | 1 | — | B | `artifacts/epic_3/E3.5_cycle_receipt.md` / `cb348d8f74` (Pack A half: 3 of 13 compute until E4.1; see progress.md Open blockers) |
 | E3.MC | Merge check E3 | fable | todo | E3.5 | engine | all | — | B | — |
-| E4.1 | Pack A: fields to rules 1.0; maker and licence | opus | todo | E2.MC | packa | 1 | — | B | — |
+| E4.1 | Pack A: fields to rules 1.0; maker and licence | opus | blocked-escalated | E2.MC | packa | 1 | — | B | `artifacts/epic_4/E4.1_cycle_receipt.md` |
 | E4.2 | Pack A: the sheet layout | opus | todo | E4.1 | packa | 1 | — | B | — |
 | E4.3 | Pack A: shared checker; release v0.2.0 | sonnet | todo | E4.2 | packa | 1 | — | B | — |
 | E4.MC | Merge check E4 | fable | todo | E4.3 | packa | 1 | — | B | — |
