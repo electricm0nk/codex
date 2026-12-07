@@ -26,6 +26,10 @@
       2
     ],
     [
+      "Air Breathing",
+      3
+    ],
+    [
       "Air Geyser",
       3
     ],
@@ -44,6 +48,10 @@
     [
       "Ball Lightning",
       4
+    ],
+    [
+      "Barbed Chains",
+      1
     ],
     [
       "Bear's Endurance",
@@ -90,6 +98,10 @@
       3
     ],
     [
+      "Bloodbath",
+      1
+    ],
+    [
       "Blurred Movement",
       1
     ],
@@ -98,8 +110,20 @@
       2
     ],
     [
+      "Bone Flense",
+      2
+    ],
+    [
+      "Bouncy Body",
+      1
+    ],
+    [
       "Break",
       1
+    ],
+    [
+      "Break (Greater)",
+      4
     ],
     [
       "Brow Gasher",
@@ -112,6 +136,10 @@
     [
       "Bullet Shield",
       2
+    ],
+    [
+      "Burn Corruption",
+      4
     ],
     [
       "Burning Gaze",
@@ -170,6 +198,10 @@
       4
     ],
     [
+      "Controlled Fireball",
+      4
+    ],
+    [
       "Corrosive Touch",
       1
     ],
@@ -196,6 +228,10 @@
     [
       "Delay Pain",
       2
+    ],
+    [
+      "Desperate Weapon",
+      1
     ],
     [
       "Detonate",
@@ -230,11 +266,19 @@
       4
     ],
     [
+      "Earth Tremor",
+      3
+    ],
+    [
       "Elemental Aura",
       3
     ],
     [
       "Elemental Body I",
+      4
+    ],
+    [
+      "Elemental Mastery",
       4
     ],
     [
@@ -290,6 +334,10 @@
       1
     ],
     [
+      "Fey Form I",
+      3
+    ],
+    [
       "Fire Breath",
       2
     ],
@@ -300,6 +348,10 @@
     [
       "Fire Trail",
       3
+    ],
+    [
+      "Fire's Friend",
+      2
     ],
     [
       "Fireball",
@@ -390,6 +442,14 @@
       3
     ],
     [
+      "Hollow Heroism",
+      4
+    ],
+    [
+      "Horrific Doubles",
+      4
+    ],
+    [
       "Hostile Levitation",
       3
     ],
@@ -415,6 +475,10 @@
     ],
     [
       "Imbue With Elemental Might",
+      2
+    ],
+    [
+      "Ironskin",
       2
     ],
     [
@@ -462,6 +526,18 @@
       1
     ],
     [
+      "Mark of Blood",
+      2
+    ],
+    [
+      "Mask from Divination",
+      4
+    ],
+    [
+      "Miasmal Dread",
+      2
+    ],
+    [
       "Mirror Image",
       2
     ],
@@ -494,6 +570,14 @@
       1
     ],
     [
+      "Overstimulate",
+      2
+    ],
+    [
+      "Pack Empathy",
+      3
+    ],
+    [
       "Pain Strike",
       3
     ],
@@ -516,6 +600,10 @@
     [
       "Phantom Steed",
       3
+    ],
+    [
+      "Pouncing Fury",
+      2
     ],
     [
       "Protection from Arrows",
@@ -542,7 +630,15 @@
       1
     ],
     [
+      "Pyrotechnic Eruption",
+      3
+    ],
+    [
       "Pyrotechnics",
+      2
+    ],
+    [
+      "Quick Change",
       2
     ],
     [
@@ -594,12 +690,24 @@
       4
     ],
     [
+      "Scale Spikes",
+      2
+    ],
+    [
+      "Scale Spikes (Greater)",
+      4
+    ],
+    [
       "Scorching Ray",
       2
     ],
     [
       "See Invisibility",
       2
+    ],
+    [
+      "Sense Fear",
+      1
     ],
     [
       "Shadow Weapon",
@@ -646,6 +754,10 @@
       3
     ],
     [
+      "Snowball",
+      1
+    ],
+    [
       "Sonic Scream",
       2
     ],
@@ -686,12 +798,40 @@
       1
     ],
     [
+      "Summon Flight of Eagles",
+      4
+    ],
+    [
+      "Sun's Disdain",
+      2
+    ],
+    [
       "Sundering Shards",
+      1
+    ],
+    [
+      "Symbol of Exsanguination",
+      2
+    ],
+    [
+      "Tail Current",
+      4
+    ],
+    [
+      "Tailwind",
+      4
+    ],
+    [
+      "Tamer's Lash",
       1
     ],
     [
       "Telekinetic Charge",
       4
+    ],
+    [
+      "Temporary Graft",
+      3
     ],
     [
       "Thunderstomp",
@@ -720,6 +860,10 @@
     [
       "Touch of the Sea",
       1
+    ],
+    [
+      "Trial of Fire and Acid",
+      3
     ],
     [
       "True Strike",
@@ -752,6 +896,10 @@
     [
       "Versatile Weapon",
       3
+    ],
+    [
+      "Vine Strike",
+      2
     ],
     [
       "Vision of Hell",
@@ -790,6 +938,10 @@
       1
     ],
     [
+      "Waves of Blood",
+      3
+    ],
+    [
       "Web Bolt",
       1
     ],
@@ -802,8 +954,20 @@
       1
     ],
     [
+      "Wing Thorns",
+      3
+    ],
+    [
       "Winter Feathers",
       1
+    ],
+    [
+      "With the Wind",
+      2
+    ],
+    [
+      "Wooden Wing Shield",
+      4
     ],
     [
       "Wreath of Blades",

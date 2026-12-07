@@ -606,7 +606,7 @@ pub(super) fn alchemist_extract_save_dc(extract_level: u8, intelligence_modifier
 /// "School" record anywhere in its own `KEY:Alchemist ~ ...` list), so
 /// every prepared extract costs exactly 1 slot.
 pub(super) fn parse_alchemist_extract_id(spell_id: &str) -> Option<u8> {
-    alchemist_spell_list::alchemist_spell_level(spell_id)
+    crate::rules_core::rules_catalog::class_spell_levels::class_spell_level("class:alchemist", spell_id)
 }
 
 /// Return the list of unmet conditions for Alchemist's prepared-extract
@@ -1328,7 +1328,7 @@ pub(super) fn investigator_extract_save_dc(extract_level: u8, intelligence_modif
 /// prepared extract costs exactly 1 slot, the same simpler shape
 /// Arcanist's own parser already established relative to Wizard's.
 pub(super) fn parse_investigator_extract_id(spell_id: &str) -> Option<u8> {
-    alchemist_spell_list::alchemist_spell_level(spell_id)
+    crate::rules_core::rules_catalog::class_spell_levels::class_spell_level("class:investigator", spell_id)
 }
 
 /// Return the list of unmet conditions for Investigator's prepared-
