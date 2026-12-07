@@ -1452,6 +1452,10 @@ mod tests {
     /// positions) on the way, at `root`; the other levels add no skill ranks.
     fn soldier_leveled(root: &Path, to: u8, increases: &[(u8, [usize; 4])]) {
         create_seed("SF-Soldier-3", root);
+        level_soldier(root, to, increases);
+    }
+
+    fn level_soldier(root: &Path, to: u8, increases: &[(u8, [usize; 4])]) {
         let level_of = |root: &Path| crate::sf_level_up::character_level(&saved(root));
         while level_of(root) < to {
             let next = level_of(root) + 1;
@@ -1497,30 +1501,36 @@ mod tests {
     fn a_changed_increase_replays_the_later_levels() {
         let characters = tempdir("sf-increase-replay");
         let root = characters.join("soldier");
-        let tenth = [0usize, 1, 2, 4];
-        soldier_leveled(&root, 10, &[(5, [0, 1, 2, 3]), (10, tenth)]);
+        // The ability with the highest score at 4th level is `x`: 15 or 16, so a +2 at 5th reaches 17.
+        soldier_leveled(&root, 4, &[]);
+        let at_four = crate::sf_level_up::finals(&saved(&root));
+        let x = (0..6).max_by_key(|i| at_four[*i]).expect("six scores");
+        assert!((15..=16).contains(&at_four[x]), "the scenario needs a score of 15 or 16 at level 4: {at_four:?}");
+        let others: Vec<usize> = (0..6).filter(|i| *i != x).collect();
+        let fifth = [others[0], others[1], others[2], others[3]];
+        let tenth = [x, others[0], others[1], others[2]];
+        level_soldier(&root, 10, &[(5, fifth), (10, tenth)]);
         let before = saved(&root);
         let b = crate::sf_level_up::finals(&before);
-        // The ability the 10th-level increase raises that the 5th-level one does not (WIS, position 4).
-        let x = 4usize;
         let at_ten = step_of(&before, 10, x).expect("recorded");
-        let base = b[x] - at_ten;
-        assert!((15..=16).contains(&base), "the scenario needs {x} at 15 or 16 before level 10: {base}");
-        assert_eq!(at_ten, 2);
-        let done = save_at_root(package(), &root, &increase_request("soldier", &before, &[(5, &[0, 1, 2, x])])).unwrap();
+        let base = at_four[x];
+        assert_eq!((b[x], at_ten), (base + 2, 2), "x is raised once, at level 10, from {base}");
+        let swapped = [others[0], others[1], others[2], x];
+        let done = save_at_root(package(), &root, &increase_request("soldier", &before, &[(5, &swapped)])).unwrap();
         assert!(matches!(done, SfCreateResponse::Saved { .. }), "{done:?}");
         let after = saved(&root);
         assert_eq!(step_of(&after, 5, x), Some(2));
         assert_eq!(step_of(&after, 10, x), Some(1), "17 or more: +1 at level 10");
         assert_eq!(crate::sf_level_up::finals(&after)[x], base + 2 + 1);
-        assert_eq!(crate::sf_level_up::finals(&after)[3], b[3] - step_of(&before, 5, 3).expect("recorded"));
+        let dropped = others[3];
+        assert_eq!(crate::sf_level_up::finals(&after)[dropped], b[dropped] - step_of(&before, 5, dropped).expect("recorded"));
 
-        let same = save_at_root(package(), &root, &increase_request("soldier", &after, &[(5, &[0, 0, 1, 2])])).unwrap();
+        let same = save_at_root(package(), &root, &increase_request("soldier", &after, &[(5, &[others[0], others[0], others[1], others[2]])])).unwrap();
         assert!(
             matches!(&same, SfCreateResponse::Blocked { diagnostics } if diagnostics.iter().any(|d| d.id == crate::sf_level_up::REFUSED_INCREASE_NOT_FOUR_DIFFERENT)),
             "{same:?}"
         );
-        let not_due = save_at_root(package(), &root, &increase_request("soldier", &after, &[(6, &[0, 1, 2, 3])])).unwrap();
+        let not_due = save_at_root(package(), &root, &increase_request("soldier", &after, &[(6, &fifth)])).unwrap();
         assert!(
             matches!(&not_due, SfCreateResponse::Blocked { diagnostics } if diagnostics.iter().any(|d| d.id == crate::sf_level_up::REFUSED_INCREASE_NOT_DUE)),
             "{not_due:?}"
