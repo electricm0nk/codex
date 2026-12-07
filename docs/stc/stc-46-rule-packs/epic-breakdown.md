@@ -6,7 +6,7 @@ slug: rule-packs
 canonical_branch: tranche-46
 artifact_type: epic-breakdown
 date: 2026-12-05
-status: launched — 60 cards (51 at authoring; E0.5 discovered by E0.MC, E0.6 and E2.7 by E1.MC, 2026-12-06; E2.8 by E3.1, E2.9 by E4.1, E5.7, E5.8, E5.9 and E5.10 by E5.MC, 2026-12-07)
+status: launched — 62 cards (51 at authoring; E0.5 discovered by E0.MC, E0.6 and E2.7 by E1.MC, 2026-12-06; E2.8 by E3.1, E2.9 by E4.1, E5.7, E5.8, E5.9 and E5.10 by E5.MC, E0.7 and E4.4 by E4.MC, 2026-12-07)
 ---
 
 # STC-46 Epic Breakdown
@@ -134,6 +134,23 @@ what it checks, with its inventory row. No `gate` file is touched. Lane `main`, 
 word exits non-zero and the remote ref does not move; a clean push passes; the test's `Ran N tests` line is quoted.
 **RED:** `git config --get core.hooksPath` prints nothing and the shared hooks folder holds only samples
 (`ls "$(git rev-parse --git-common-dir)/hooks" | grep -v sample` prints nothing).
+
+### E0.7 — The return check refuses a gap with no card and a write outside the closure list (discovered by E4.MC)
+Two retro keys have now fired three times or more in this package (`python3 scripts/retro.py summary`; the E4.MC
+receipt holds the count command): `discovery-noted-without-a-card` (E1.MC, E2.MC, E4.MC: a receipt lists a gap
+under `Does not cover`, says no card holds it, and adds none) and `fence-exit` (E1.MC, E2.MC, E4.1, E5.MC: a card writes a
+file its `files_you_own.txt` does not list). `workflow-instruction.md §10` step 1 and `AGENTS.md` rule 8 make a
+non-zero-exit check due at the third firing; the rule is only prose in the dispatch note today. The control: one
+script the lead's return check runs on every returned card. It exits non-zero when (1) an item of the receipt's
+`Does not cover` field names neither a card id of `kanban.md` nor the words "needs no card" with a reason, or
+(2) a file in the card's commits (`git diff --name-only <base>..<sha>`) is neither in the card's
+`files_you_own.txt`, nor the card's own receipt and evidence folder, `kanban.md`, `progress.md` and its retro
+events file, nor named as a fence exit in the receipt. The script takes the receipt path and the two SHAs as
+arguments (it names no package). A test named by what it checks, with its inventory row. Lane `main`, Run C.
+**Acceptance:** the test plants a receipt with a gap that names no card (exit non-zero), the same receipt with the
+card named (exit 0), and a commit that touches an unlisted file (exit non-zero); its `Ran N tests` line is quoted;
+`workflow-instruction.md §6` step 9 names the command.
+**RED:** no script in `scripts/` reads a receipt's `Does not cover` field.
 
 ### E0.P — Run plan
 `artifacts/epic_0/run-plan.md`: per run, cards, lanes, a time projection from E0.3's timings.
@@ -331,6 +348,23 @@ on the downloaded file.
 
 ### E4.MC — Merge check (fable)
 R-17: the Pack A diff holds only D-4's kinds of change (`git -C "$CODEX_PACK_A_DIR" diff --stat v0.1.0 v0.2.0`).
+
+### E4.4 — The text-kept effects that target a value the engine computes (discovered by E4.MC)
+E4.1 kept every draft effect rules 1.0 cannot hold as written under `effects_draft0` (352 of 469 entries stay text
+only). 25 of those 352, in 22 records (`constellation_node` 14, `mutation` 5, `feature` 4, `action` 2), name a
+target the engine does compute (an ability or a derived value) and are text only because they carry one more key:
+`cap_exception` 12, `when` 11 (one with `value_text`), `regenerates_out_of_combat` 2. A character that holds one of
+those records gets an engine row that leaves the effect out, and E6.5's check (no printed number outside the
+explanation rows) cannot see it. The count command is in the E4.MC receipt. For each of the 25: write it as a
+rules 1.0 effect (a `when` the grammar reads; an add with its `cap`), or keep it text and show that no build
+through Pack A's 7 creation steps can hold its record (D-14: creation only). No book re-reading and no new record:
+every value is already in `effects_draft0`. **Write scope:** the Pack A repo, lane `packa`. **Precondition, an
+operator yes:** D-4 names release `v0.2.0`; a record change here needs a second release, which D-4 does not name.
+With no record changed (all 25 shown out of reach at creation) no release and no yes is needed.
+**Acceptance:** the receipt lists the 25 by kind and extra key with one of the two outcomes each (the populations
+sum to 25); `codex-pack-check` reports 0 errors and Pack A's own tests pass; if a record changed, the new release
+holds one `.codexpack` asset and `kanban.md` names the tag E6.5 pulls.
+**RED:** the E4.MC count prints 25, not 0.
 
 ## E5 — the app gets packs
 

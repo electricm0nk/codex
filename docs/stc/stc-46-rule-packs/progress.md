@@ -15,11 +15,11 @@ status: launched 2026-12-06
 | Epic | Cards | Complete | Status |
 |---|---|---|---|
 | C package and chores | 2 | 2 | complete |
-| E0 instruments | 8 | 8 | complete |
+| E0 instruments | 9 | 8 | in progress (E0.7 discovered by E4.MC) |
 | E1 the pack rules | 8 | 8 | complete |
 | E2 the checker | 10 | 10 | complete (E2.8 discovered by E3.1, E2.9 by E4.1) |
 | E3 the formula-sheet engine | 6 | 5 | in progress (E3.MC left) |
-| E4 Pack A meets the rules | 4 | 3 | in progress (E4.MC left) |
+| E4 Pack A meets the rules | 5 | 4 | in progress (E4.MC complete; E4.4 discovered by E4.MC) |
 | E5 the app gets packs | 11 | 7 | open (E5.MC complete; E5.7, E5.8, E5.9, E5.10 discovered by E5.MC) |
 | E6 a character from a pack | 6 | 0 | not started |
 | E7 closure | 5 | 0 | not started |
@@ -211,6 +211,7 @@ come, the operator runs (the real repo value is given in chat only, never writte
 | E4.2 | 2026-12-07 | complete | (this commit); Pack A `pack-rules-1` `125fe6a53698` | `artifacts/epic_4/E4.2_cycle_receipt.md` |
 | E4.3 | 2026-12-07 | complete | (this commit); Pack A `main` and tag `v0.2.0` `9714c6ed2af1` | `artifacts/epic_4/E4.3_cycle_receipt.md` |
 | E5.MC | 2026-12-07 | complete | `d44189ba90` + (this commit) | `artifacts/epic_5/E5.MC_cycle_receipt.md` |
+| E4.MC | 2026-12-07 | complete | (this commit); Pack A read only at `v0.2.0` `9714c6ed2af1`. Audits after the local commit: OK_NO_BUNDLE_TAGS; OK_NO_TOKENS · OK_NO_NOOP_HANDLERS · OK_NO_MOCK_LEAKS · OK_NO_WOULD_STRINGS; `name-terms` PASS; push-guard scan exit 0 | `artifacts/epic_4/E4.MC_cycle_receipt.md` |
 
 ## Epic reports
 
@@ -306,6 +307,44 @@ come, the operator runs (the real repo value is given in chat only, never writte
 - **Sweep:** lane `checker` has no card left: its build folder `$HOME/cargo-target/stc46-checker` (1.5 G) is
   deleted. Its tree and branch are kept for the lead's check of this return; E7.1 sweeps them.
 
+### E4 (E4.MC, 2026-12-07; base `7328221276`)
+
+- **Cards:** epic E4 has 5 (E4.1 – E4.3, E4.MC, and E4.4 discovered here): 4 complete, E4.4 `todo` (Run C). Command:
+  the Re-derive awk under `## Summary`.
+- **In the Pack A repo after E4** (private; counts, kinds and field names only): the pack is on rules 1.0 with a
+  maker and a licence, a sheet layout (4 pages, 124 pieces), the shared checker in its own check and in both
+  workflows, and release `v0.2.0` with one `.codexpack` asset. `codex-pack-check` on that asset: `0 errors` (the
+  `v0.1.0` asset: 1,684). Release `v0.1.0` is still there with its 1 asset. Each asset's 43 members are byte-equal
+  to its tag's files.
+- **R-17 holds for every change E4 made** (45 files; E4.1's base to `v0.2.0`). Records: 42 kinds / 1,620 →
+  41 kinds / 1,622. The only added records are the 2 the widened D-4 names (1 `derived_value`, 1
+  `slot_container`); 0 removed; 31 armor records moved into kind `item` with `slot` and `values`. Of 33,622
+  values in the 1,620 matched records, 33,476 come from the pack's own earlier values and names and 146 are
+  structure words (nulls, flags, piece words, the slot's name); 48 values were lost, all empty strings, flags or
+  re-cased formula names. No book text was added. Command: `python3 artifacts/epic_4/e4.mc/pack_compare.py
+  "$CODEX_PACK_A_DIR" v0.1.0 v0.2.0` (output: `artifacts/epic_4/e4.mc/pack_compare.txt`).
+- **Named for the lead (not failed):** the card's literal range `v0.1.0..v0.2.0` holds 5 more files, all under the
+  Pack A repo's `docs/`, from 2 commits of 2026-12-03 that the Pack A repo's own package merged before D-4 existed.
+  They are not D-4 kinds and not E4's writes. The receipt says why the card is `complete` and what the other
+  choice was.
+- **Found by this card:** 25 of Pack A's 352 text-kept effect entries (22 records) target a value the engine
+  computes and stay text because of one extra key (`cap_exception` 12, `when` 11, `regenerates_out_of_combat` 2).
+  A character holding one gets a number without that effect, and E6.5's check cannot see it. Card **E4.4** (it
+  needs an operator yes only if a record must change, because that means a second release). Three E4 receipts
+  listed a gap with no card; every one of the 24 E4 Does-not-cover items now names a card or a reason (the
+  receipt). Third firing of that key (`fence-exit` is at 4): card **E0.7** builds the return check.
+- **Verified:** Pack A's own suite (`Ran 78 tests`, `OK`) and `pack_check.py` (`OK: 41 kinds, 1622 records`); the 2
+  codex test files that read Pack A (`Ran 9 tests`, `OK`); E3.5's Pack A test on the released pack (`11 computed; 0
+  errors`, `1 passed`); the quick verify at `7328221276`, local, 4,912 s (`RESULT: PASS`, 41 PASS of 41 stages, 0 `test result: FAILED`
+  lines; `artifacts/epic_4/e4.mc/verify_quick.txt`). The full verify was not run: E4 changed one codex test file and
+  docs. The identifier and four-check audits over the whole branch diff: the Cycle log row.
+- **Corrected:** `content-unit-inventory.md` (the Pack A target was "the same at v0.2.0"; now 41 / 1,622) and
+  the R-17 row of `technical-requirements.md` (as widened); the card count in `epic-breakdown.md`'s header (+2 for this card's cards).
+- **Retro:** E4 has 8 events (incident 5, correction 3; 5 from E4.1, 3 from this card); 0 deferrals, 0 rework.
+  `discovery-noted-without-a-card` is now at 3 in the package and `fence-exit` at 4 (E0.7).
+- **Measured timings:** in the receipt, under "For the Run C projection".
+- **Sweep:** the lane's build folder `$HOME/cargo-target/stc46-packa` is deleted. The tree and branch are kept:
+  lane `packa` has E4.4 left; E7.1 sweeps them.
 ### E5 (E5.MC, 2026-12-07; base `af90d55f98`)
 
 - **Cards:** epic E5 has 11: 7 complete (E5.1 – E5.6, E5.MC); 4 were discovered by E5.MC and are `todo` (E5.7 –

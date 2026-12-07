@@ -39,6 +39,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E0.5 | The closure listing passes the name guard before it is written | sonnet | complete | E0.MC | main | no | — | A | `artifacts/epic_0/E0.5_cycle_receipt.md` |
 | E0.P | Run plan with measured projections | opus | complete | E0.2, E0.MC | main | no | — | A | `artifacts/epic_0/E0.P_cycle_receipt.md` / (this commit) |
 | E0.6 | A push holding a guarded word or a key shape is refused before it leaves the box | sonnet | complete | E0.5 | main | no | — | A | `artifacts/epic_0/E0.6_cycle_receipt.md` |
+| E0.7 | A returned receipt with a gap that names no card, or a write outside its closure list, is refused | sonnet | todo | E4.MC | main | no | — | C | — |
 | E1.1 | Manifest and record schemas, rules 1.0 | opus | complete | E0.P | rules | no | — | A | `artifacts/epic_1/E1.1_cycle_receipt.md` |
 | E1.2 | Formula grammar | opus | complete | E1.1 | rules | no | — | A | `artifacts/epic_1/E1.2_cycle_receipt.md` |
 | E1.3 | Build-step schema and the screen pieces | opus | complete | E1.1 | rules | no | — | A | `artifacts/epic_1/E1.3_cycle_receipt.md` |
@@ -66,7 +67,8 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E4.1 | Pack A: fields to rules 1.0; maker and licence | opus | complete | E2.MC | packa | 1 | — | B | `artifacts/epic_4/E4.1_cycle_receipt.md` / Pack A `5dd72b0fc782` |
 | E4.2 | Pack A: the sheet layout | opus | complete | E4.1 | packa | 1 | — | B | `artifacts/epic_4/E4.2_cycle_receipt.md` / Pack A `125fe6a53698` |
 | E4.3 | Pack A: shared checker; release v0.2.0 | sonnet | complete | E4.2 | packa | 1 | — | B | `artifacts/epic_4/E4.3_cycle_receipt.md` / Pack A `9714c6ed2af1` |
-| E4.MC | Merge check E4 | fable | todo | E4.3 | packa | 1 | — | B | — |
+| E4.MC | Merge check E4 | fable | complete | E4.3 | packa | 1 | — | B | `artifacts/epic_4/E4.MC_cycle_receipt.md` / (this commit); Pack A `v0.2.0` `9714c6ed2af1` read only |
+| E4.4 | Pack A: the text-kept effects that target a value the engine computes | opus | todo | E4.MC | packa | 1 | — | C | — |
 | E5.1 | The pack store | opus | complete | E2.MC | import | 1 | — | B | `artifacts/epic_5/E5.1_cycle_receipt.md` / `8b6aa43bf5` |
 | E5.2 | Upload one file | opus | complete | E5.1 | import | 1 | — | B | `artifacts/epic_5/E5.2_cycle_receipt.md` / `99543cf820` |
 | E5.3 | The GitHub source | opus | complete | E5.4 | import | 1 | — | B | `artifacts/epic_5/E5.3_cycle_receipt.md` / `3a3f7750e9` |

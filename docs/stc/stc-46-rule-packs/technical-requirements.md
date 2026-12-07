@@ -49,7 +49,7 @@ status: planning
 | R-14 | Each new test file adds its row to `docs/testing/test-inventory.tsv`, named by what it checks |
 | R-15 | No new code, data, fixture or script names a package or reads a path under `docs/stc/` |
 | R-16 | Every dispatched agent's model is set explicitly |
-| R-17 | Every change in the Pack A repo is inside D-4's list. No book re-reading, no new records |
+| R-17 | Every change in the Pack A repo is inside D-4's list (as widened 2026-12-07). No book re-reading, no new records but the two the widening names |
 | R-18 | `docs/packs/` and the checker agree: every rule in the docs has a check, and every check is in the docs (E1.MC and E2.MC compare them) |
 
 ## §3 Out of scope

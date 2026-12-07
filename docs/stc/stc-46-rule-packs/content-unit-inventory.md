@@ -16,7 +16,7 @@ What this package counts, with the baseline and the command. Pack A figures are 
 
 | Unit | Baseline | Command | Target |
 |---|---|---|---|
-| Pack A kinds / records | 42 / 1,620 | `python3 -c "import json;m=json.load(open('src/MANIFEST.json'));print(len(m['kinds']),sum(m['kinds'].values()))"` | the same at v0.2.0 (no new records, R-17) |
+| Pack A kinds / records | 42 / 1,620 | `python3 -c "import json;m=json.load(open('src/MANIFEST.json'));print(len(m['kinds']),sum(m['kinds'].values()))"` | 41 / 1,622 at v0.2.0 (measured by E4.MC, 2026-12-07): +1 `derived_value` and +1 `slot_container`, the two records D-4 as widened names; kinds `armor` and `civilian_armor` moved into `item` (31 records); no other new record (R-17) |
 | Pack A's own checks | `OK: 42 kinds, 1620 records`; `Ran 45 tests … OK` | `python3 scripts/pack_check.py`; `python3 -m unittest discover -s tests` | pass at v0.2.0, now through `codex-pack-check` |
 | Pack A unresolved pointers | 66 (plus 6 unresolved masteries) | the `test_pack_refs` output lines of the unittest run | each carries `unresolved: true` and a note, which the checker accepts |
 | Pack A `creation_step` records | 7 | `python3 -c "import json;print(len(json.load(open('src/creation_step.json'))))"` | 7 of 7 mapped to screen pieces (E1.3) |
