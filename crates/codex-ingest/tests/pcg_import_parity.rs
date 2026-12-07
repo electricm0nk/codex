@@ -25,23 +25,27 @@
 //! Every Pathfinder total (the six scores, HP, AC, attacks, initiative, saves, skills, weapons, armour,
 //! spells per day and DC, load) is assembled in the desktop crate, which this crate cannot link (SD-36
 //! D1): `apps/desktop/src-tauri/src/pcg_import_parity_desktop.rs` compares every one of them, and this
-//! gate compares what the importer reads (race, classes, feats, chosen spells, gear, money).
+//! gate compares what the importer reads (race, classes, feats with their parameter -- `Spell Focus
+//! (Enchantment)` against the engine's chosen target -- chosen spells, gear, money). A Starfinder
+//! weapon's category is compared in both its parts: the use and the record's proficiency group. The
+//! class list a prepared caster casts from (book 0 at a level with no number known) is the desktop
+//! gate's: it is compared there with the class list the app offers.
 //!
 //! **Does not cover:** the Pathfinder totals above (the desktop's gate); a `.pcg` outside the samples and
 //! the committed characters; a value PCGen does not export (a trained-only skill with no ranks, which
 //! Codex prints untrained); a gear line's weight on the Codex side (no weight is read from the import, so
-//! every line's weight is a difference); a parameterised feat's parameter (`Spell Focus (Enchantment)`
-//! compares as Spell Focus); a prepared caster's class list (only spells it chose or prepared); the
-//! proficiency part of a Starfinder weapon's category; the operator's file's differences are counted
-//! and printed, not held to the committed number (its export never enters the repo); PCGen prose.
+//! every line's weight is a difference); the operator's file's differences are counted and printed, not
+//! held to the committed number (its export never enters the repo); PCGen prose.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 use std::sync::OnceLock;
 
 use codex::rules_core::character_input::CharacterInput;
+use codex::rules_core::feat_effects::chosen_feat_targets;
 use codex::rules_core::pilot_compute::sf_attack::SfAttackKind;
 use codex::rules_core::pilot_compute::{sf_abilities, sf_attack, sf_chassis, sf_defense, sf_loadout, sf_skills, sf_spells};
+use codex::rules_core::sheet_rule::SheetRulePackage;
 use codex::saved_character::equipment_sets::{CopyKey, Location, location_of};
 use codex_ingest::pcg_import::catalog::{Catalog, fold};
 use codex_ingest::pcg_import::map::{character_input_of, convert, record_base_quantity, starfinder_build};
@@ -180,14 +184,16 @@ fn pcgen_view(text: &str, starfinder: bool) -> (BTreeMap<String, String>, Vec<St
                 let name = gear_key(catalog, &long(weapon.trim_start_matches('*')));
                 put(&mut out, format!("weapon.{name}.attack"), numbers(parts[0]));
                 out.insert(format!("weapon.{name}.damage"), part("damage=").trim().to_owned());
-                // `ADVANCED MELEE-Melee`: the use is the last word (the proficiency before it is not compared).
-                out.insert(format!("weapon.{name}.category"), fold(part("category=").rsplit('-').next().unwrap_or("")));
+                // `ADVANCED MELEE-Melee`: the use is the last word, the proficiency what comes before it.
+                let (proficiency, use_) = part("category=").rsplit_once('-').unwrap_or(("", part("category=")));
+                out.insert(format!("weapon.{name}.category"), fold(use_));
+                out.insert(format!("weapon.{name}.proficiency"), fold(proficiency));
             } else if let Some(kind) = key.strip_prefix("abilities.") {
                 for (at, name) in value.split(',').map(str::trim).filter(|name| !name.is_empty()).enumerate() {
                     // A feat by its record; any other ability by its printed name. Codex holds the
                     // theme (the first name of its list) among the feats too.
                     if kind == "feat" || (kind == "theme" && at == 0) {
-                        out.insert(format!("feat.{}", feat_name(catalog, name)), "held".into());
+                        out.extend(feat_fields(catalog, name).into_iter().map(|field| (field, "held".to_owned())));
                     }
                     if kind != "feat" {
                         out.insert(format!("{kind}.{}", fold(name)), "held".into());
@@ -227,7 +233,7 @@ fn pcgen_view(text: &str, starfinder: bool) -> (BTreeMap<String, String>, Vec<St
         let parts: Vec<&str> = key.split('.').collect();
         match parts.as_slice() {
             ["FEAT", _, "NAME"] => {
-                out.insert(format!("feat.{}", feat_name(catalog, value)), "held".into());
+                out.extend(feat_fields(catalog, value).into_iter().map(|field| (field, "held".to_owned())));
             }
             // A spell the character chose: in the Known Spells book (0) at a level where its class
             // has a number known (a prepared caster's book 0 is its whole class list), or in a book
@@ -248,11 +254,22 @@ fn pcgen_view(text: &str, starfinder: bool) -> (BTreeMap<String, String>, Vec<St
     (out, Vec::new())
 }
 
-/// A feat as both sides key it: the record the catalog resolves it to; a parameterised feat
-/// (`Spell Focus (Enchantment)`) by its stem when the full name is no record.
-fn feat_name(catalog: &Catalog, name: &str) -> String {
-    let stem = name.split(" (").next().unwrap_or(name);
-    catalog.feat_key(name).or_else(|| catalog.feat_key(stem)).map_or_else(|| fold(name), id_tail)
+/// A feat's fields as both sides key them: `feat.<record>` for the record the catalog resolves it
+/// to; a feat whose full name is no record (`Spell Focus (Enchantment)`) is its stem's record and
+/// `feat.<record>.<parameter>`, the parameter Codex holds as the feat's chosen target.
+fn feat_fields(catalog: &Catalog, name: &str) -> Vec<String> {
+    if let Some(key) = catalog.feat_key(name) {
+        return vec![format!("feat.{}", id_tail(key))];
+    }
+    match name.split_once(" (").and_then(|(stem, rest)| Some((catalog.feat_key(stem)?, rest.strip_suffix(')')?))) {
+        Some((key, parameter)) => vec![format!("feat.{}", id_tail(key)), format!("feat.{}.{}", id_tail(key), fold(parameter))],
+        None => vec![format!("feat.{}", fold(name))],
+    }
+}
+
+/// A Starfinder weapon record's proficiency group (`Prof Group Longarms` -> `longarms`).
+fn weapon_proficiency(package: &SheetRulePackage, item: &str) -> Option<String> {
+    package.rule(item)?.tags.iter().find_map(|tag| tag.strip_prefix("Prof Group ")).map(fold)
 }
 
 /// A gear or weapon name as both sides key it: the record the import's own catalog resolves it to
@@ -282,6 +299,12 @@ fn codex_view(file: &ImportFile) -> BTreeMap<String, String> {
     out.insert("money".into(), file.money.total_copper.to_string());
     for feat in &chosen.selected_feats {
         out.insert(format!("feat.{}", id_tail(feat)), "held".into());
+    }
+    // A chooser feat's targets, as the engine resolves them (`Weapon Focus` -> `longsword`).
+    for feat in chosen_feat_targets(&chosen.selected_feats, &chosen.selected_choices) {
+        for target in &feat.targets {
+            out.insert(format!("feat.{}.{}", id_tail(&feat.feat_id), id_tail(target)), "held".into());
+        }
     }
     if !starfinder {
         for spell in &chosen.spells_selected {
@@ -400,6 +423,9 @@ fn starfinder_totals(input: &CharacterInput, named: &BTreeMap<String, String>, o
             SfAttackKind::Thrown => "thrown",
         };
         out.insert(format!("weapon.{name}.category"), category.into());
+        if let Some(proficiency) = weapon_proficiency(package, &weapon.item) {
+            out.insert(format!("weapon.{name}.proficiency"), proficiency);
+        }
     }
 }
 
@@ -630,6 +656,32 @@ fn pcg_import_parity_a_value_codex_lacks_is_a_difference() {
     assert_eq!(compared, [("hp".to_owned(), "30".to_owned(), "30".to_owned()), ("weapon.dagger.attack".to_owned(), "9/4".to_owned(), "absent".to_owned())]);
     // Every attack of a full attack is read, not the first.
     assert_eq!(numbers("+9/+4").as_deref(), Some("9/4"));
+}
+
+/// `Spell Focus (Enchantment)` is read with its parameter: a Codex Spell Focus in another school is
+/// a difference, not a match on the stem.
+#[test]
+fn pcg_import_parity_a_feat_parameter_that_differs_is_a_difference() {
+    let (pcgen, _) = pcgen_view("FEAT.0.NAME=Spell Focus (Enchantment)\n", false);
+    assert_eq!(pcgen.get("feat.spellfocus.enchantment").map(String::as_str), Some("held"), "{pcgen:?}");
+    let compared = compare(&pcgen, &view(&[("feat.spellfocus", "held"), ("feat.spellfocus.evocation", "held")]));
+    let differing: Vec<&str> = compared.iter().filter(|(f, p, c)| f.starts_with("feat.") && p != c).map(|(f, _, _)| f.as_str()).collect();
+    assert_eq!(differing, ["feat.spellfocus.enchantment", "feat.spellfocus.evocation"]);
+}
+
+/// `Non-Standard-Ranged` is read with its proficiency part: the freeze ray's record names the
+/// Longarms group, so the two differ.
+#[test]
+fn pcg_import_parity_a_proficiency_part_that_differs_is_a_difference() {
+    let (pcgen, unread) = pcgen_view("weapon.Freeze ray, glacial=+15|damage=5d4+10|category=Non-Standard-Ranged\n", true);
+    assert_eq!(unread, Vec::<String>::new());
+    assert_eq!(pcgen.get("weapon.freeze_glacial_ray.category").map(String::as_str), Some("ranged"), "{pcgen:?}");
+    assert_eq!(pcgen.get("weapon.freeze_glacial_ray.proficiency").map(String::as_str), Some("nonstandard"), "{pcgen:?}");
+    let package = catalog().for_game_mode("Starfinder").unwrap().starfinder_package().unwrap();
+    let codex = weapon_proficiency(package, "armory:equipment:freeze_ray_glacial");
+    assert_eq!(codex.as_deref(), Some("longarms"));
+    let compared = compare(&pcgen, &view(&[("weapon.freeze_glacial_ray.proficiency", codex.as_deref().unwrap())]));
+    assert!(compared.contains(&("weapon.freeze_glacial_ray.proficiency".to_owned(), "nonstandard".to_owned(), "longarms".to_owned())), "{compared:?}");
 }
 
 #[test]

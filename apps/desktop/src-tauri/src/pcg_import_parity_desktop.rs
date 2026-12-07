@@ -12,7 +12,10 @@
 //! **Every exported value is compared.** [`pcgen_view`] turns each line of the export into a field, or
 //! names it a label, a count, prose, or a line the sidecar's gate compares; a key it does not know
 //! fails the test. A value the sheet does not have reads `absent` and is a difference: a weapon only
-//! PCGen lists, each attack of a full attack after the first, a refused import's every value.
+//! PCGen lists, each attack of a full attack after the first, a refused import's every value. The class
+//! list a prepared caster casts from (book 0 at a level with no number known) is compared spell by
+//! spell (`classlist.<class>.<spell>`, its level) with the class list the app offers for the class the
+//! importer maps PCGen's to (`list_class_spell_levels`), and each spell's own numbers as a chosen one's.
 //!
 //! **A difference is a row of `tests/fixtures/pcg_characters/differences-sheet.tsv`** (`build, field,
 //! pcgen, codex`). A test fails on a measured difference the list does not hold (it names the row) and
@@ -29,7 +32,7 @@
 //! **Does not cover:** a value the sheet shows that PCGen's export does not hold (a skill PCGen leaves
 //! out; a weapon row only Codex lists); `absent` says this gate found no engine row for the value,
 //! which is either a value the sheet lacks or a row [`codex_view`] does not read yet -- the difference
-//! table separates the two; a prepared caster's class list (book 0 at a level with no number known);
+//! table separates the two;
 //! PCGen prose (`DESC`); a second copy of one spell in one book; a weapon is matched by its name's
 //! words with `+N`, `Masterwork` and `Small` removed, a second weapon of the same words as `<name>#2`,
 //! a thrown line as its gear line's long name with `Thrown` (Codex's `<weapon> (Thrown)` line);
@@ -228,6 +231,11 @@ fn pcgen_view(text: &str) -> (BTreeMap<String, String>, Vec<String>) {
         match parts.as_slice() {
             // The sidecar's gate compares these (the name, race, classes, feats, gear and money).
             ["NAME" | "RACE"] | ["CLASS" | "FEAT" | "pcg", ..] => {}
+            // Book 0 at a level with no number known is a prepared caster's class list: each spell on
+            // it is on the class's list at that level.
+            ["SPELLMEM", sc, "0", level, _, "NAME"] if value(get(&format!("SPELLLISTKNOWN.{sc}.{level}"))).is_none_or(|n| n == "0") => {
+                put(format!("classlist.{}.{}", fold(get(&format!("SPELLLISTCLASS.{sc}"))), fold(text)), level);
+            }
             // A count of lines; PCGen's prose; a name another line is keyed by.
             [.., "COUNT"] | [.., "DESC"] | ["STAT" | "CHECK" | "SKILL" | "MOVE" | "POOL" | "SPELLBOOK" | "WEAPON" | "ARMOR" | "SHIELD" | "FIREARM", _, "NAME"] | ["SPELLLISTCLASS", _] | ["SPELLMEM", _, _, _, _, "NAME"] => {}
             ["STAT", i, sub @ ("SCORE" | "MOD")] => put(part(format!("stat.{}", get(&format!("STAT.{i}.NAME"))), sub), text),
@@ -254,13 +262,10 @@ fn pcgen_view(text: &str) -> (BTreeMap<String, String>, Vec<String>) {
             ["WEAPON", _, "TOTALHIT"] => {}
             ["WEAPON", i, "ATTACK", n] => put(format!("{}.attack.{n}", named[&("WEAPON", *i)]), text),
             [group @ ("WEAPON" | "ARMOR" | "SHIELD" | "FIREARM"), i, sub] => put(format!("{}.{}", named[&(*group, *i)], sub.to_ascii_lowercase()), text),
-            // A spell's own numbers, in the book that holds it. Book 0 at a level with no number known
-            // is a prepared caster's whole class list, not the character's.
+            // A spell's own numbers, in the book that holds it (a class-list spell's too).
             ["SPELLMEM", sc, book, level, sp, sub] => {
-                if *book != "0" || value(get(&format!("SPELLLISTKNOWN.{sc}.{level}"))).is_some_and(|n| n != "0") {
-                    let (book, name) = (fold(get(&format!("SPELLBOOK.{book}.NAME"))), fold(get(&format!("SPELLMEM.{sc}.{book}.{level}.{sp}.NAME"))));
-                    put(format!("spell.{book}.{level}.{name}.{}", sub.to_ascii_lowercase()), text);
-                }
+                let (book, name) = (fold(get(&format!("SPELLBOOK.{book}.NAME"))), fold(get(&format!("SPELLMEM.{sc}.{book}.{level}.{sp}.NAME"))));
+                put(format!("spell.{book}.{level}.{name}.{}", sub.to_ascii_lowercase()), text);
             }
             ["SA", _, "NAME"] => put(format!("ability.{}", fold(text)), "held"),
             _ => match SCALARS.iter().find(|(scalar, _)| scalar == key) {
@@ -331,6 +336,32 @@ fn codex_view(sheet: &LoadSavedCharacterResponse) -> BTreeMap<String, String> {
             });
         if let Some((field, value)) = field {
             out.entry(field).or_insert(value);
+        }
+    }
+    out
+}
+
+/// The classes PCGen prints a spell list for (`SPELLLISTCLASS.<n>`).
+fn pcgen_classes(export: &str) -> BTreeSet<String> {
+    export
+        .lines()
+        .filter_map(|line| line.split_once('='))
+        .filter(|(key, value)| key.strip_prefix("SPELLLISTCLASS.").is_some_and(|rest| !rest.contains('.')) && !value.trim().is_empty())
+        .map(|(_, value)| value.trim().to_owned())
+        .collect()
+}
+
+/// The class list the app offers for each of `classes` (`list_class_spell_levels`, the class the
+/// importer maps the name to): `classlist.<class>.<spell>` -> the spell's level for that class. A
+/// class the importer maps to no class, or whose list the engine does not hold, has no row.
+fn class_list_view(classes: &BTreeSet<String>) -> BTreeMap<String, String> {
+    let mut out = BTreeMap::new();
+    for name in classes {
+        let Some(class_id) = catalog().class_id(name) else { continue };
+        for class in crate::class_spell_levels::build_class_spell_levels(&[class_id.to_owned()]).classes {
+            for entry in class.entries {
+                out.insert(format!("classlist.{}.{}", fold(name), fold(&entry.key)), entry.level.to_string());
+            }
         }
     }
     out
@@ -419,7 +450,7 @@ fn gate(build: &str, pcg: &Path, export: &str, rows: &[Explained]) -> Compared {
     let (mut pcgen, unread) = pcgen_view(export);
     let sheet = sheet_of(pcg, build);
     let codex = match &sheet {
-        Ok(sheet) => codex_view(sheet),
+        Ok(sheet) => codex_view(sheet).into_iter().chain(class_list_view(&pcgen_classes(export))).collect(),
         // A refused import has none of PCGen's values: every one is a difference, and so is the refusal.
         Err(refused) => {
             pcgen.insert("import".into(), "computes".into());
@@ -589,6 +620,22 @@ fn pcg_import_parity_desktop_a_value_the_sheet_lacks_is_a_difference_and_is_name
     let injected = BTreeSet::from(["a_build\thp\t2\t1".to_owned(), "a_build\tac\t24\t19".to_owned()]);
     assert_eq!(verdict("a_build", &injected, &listed), ["a difference the committed list does not hold: a_build\tac\t24\t19"]);
     assert!(verdict("a_build", &BTreeSet::new(), &listed)[0].contains("no longer measured"));
+}
+
+/// A prepared caster's book 0 at a level with no number known is its class list: each spell on it is
+/// compared with the class list the app offers (`list_class_spell_levels`), and its own numbers are
+/// compared as a chosen spell's are. A spell PCGen lists that Codex's list lacks is a difference.
+#[test]
+fn pcg_import_parity_desktop_a_class_list_spell_that_differs_is_a_difference() {
+    let export = "SPELLLISTCLASS.0=Cleric\nSPELLLISTKNOWN.0.1=0\nSPELLBOOK.0.NAME=Known Spells\nSPELLMEM.0.0.1.0.NAME=Cure Light Wounds\nSPELLMEM.0.0.1.0.DC=14\nSPELLMEM.0.0.1.1.NAME=Fireball\n";
+    let (pcgen, unread) = pcgen_view(export);
+    assert_eq!(unread, Vec::<String>::new());
+    assert_eq!(pcgen.get("classlist.cleric.curelightwounds").map(String::as_str), Some("1"), "{pcgen:?}");
+    assert_eq!(pcgen.get("spell.knownspells.1.curelightwounds.dc").map(String::as_str), Some("14"), "{pcgen:?}");
+    let codex = class_list_view(&pcgen_classes(export));
+    assert_eq!(codex.get("classlist.cleric.curelightwounds").map(String::as_str), Some("1"));
+    let differing: Vec<(String, String, String)> = compare(&pcgen, &codex).into_iter().filter(|(field, p, c)| field.starts_with("classlist.") && p != c).collect();
+    assert_eq!(differing, [("classlist.cleric.fireball".to_owned(), "1".to_owned(), "absent".to_owned())]);
 }
 
 #[test]
