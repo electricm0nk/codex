@@ -28,7 +28,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 |---|---|---|---|---|---|---|---|---|---|---|
 | C0 | Launch: the preflight list, placeholders resolved, the workflow script, the run handle | lead | complete | — | main | none | — | A | — | `artifacts/cycle_0/C0_cycle_receipt.md` |
 | C1 | Version 0.47.0 on every surface; every live retirement note says 0.48; the pointer and interim notes | sonnet | complete | C0 | main | desktop | gate | A | — | `artifacts/cycle_0/C1_cycle_receipt.md` 4cc84056f2 |
-| E0.1 | Census of monster classes, kit classes and races with racial hit dice in the pinned PCGen data | sonnet | todo | C0 | inst-a | none | — | A | — | — |
+| E0.1 | Census of monster classes, kit classes and races with racial hit dice in the pinned PCGen data | sonnet | complete | C0 | inst-a | none | — | A | — | artifacts/epic_0/E0.1_cycle_receipt.md, 416a2db08f |
 | E0.2 | Census of the traits the test set names that our data lacks, each with its source book and whether we hold it | sonnet | complete | C0 | inst-b | none | — | A | — | `artifacts/epic_0/E0.2_cycle_receipt.md` 5918e3bdf2 |
 | E0.4 | The comparison reads three shapes it skips today: a parameterised feat's parameter, a prepared caster's class list, a Starfinder weapon's proficiency part | opus | complete | C0 | cmp | all | diff (fold) | A | — | artifacts/epic_0/E0.4_cycle_receipt.md, f23a6aac18 |
 | E0.3 | The difference table re-derived at the base, with an owner card of this board for every row and a population file per card | opus | complete | E0.4 | cmp | all | diff (fold) | A | — | artifacts/epic_0/E0.3_cycle_receipt.md, f1332c09f4 |

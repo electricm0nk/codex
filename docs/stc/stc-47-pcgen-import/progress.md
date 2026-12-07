@@ -53,6 +53,7 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
 | run A1 | 2026-12-07 | 0 of 7 complete: C1, E0.1, E0.2, E0.4 partial (a fix declined a point: D-26 to D-30); E0.3, E0.P, E0.MC declined (dependency) | — | work on `origin/stc47/c1`, `e0.1`, `e0.2`, `e0.4` |
 | run A2 | 2026-12-07 | 2 of 7 complete: C1, E0.2. All 4 built cards passed both refuters (0 points). E0.1 and E0.4 stopped in the close step (D-31); E0.4's code and fold are on `tranche-47` (`f23a6aac18`, count 10993) | — | `wf_89e347b7-457` |
 | C0 | 2026-12-06 | complete | c9ce064893 | `artifacts/cycle_0/C0_cycle_receipt.md` |
+| E0.1 | 2026-12-07 | complete | 416a2db08f | `artifacts/epic_0/E0.1_cycle_receipt.md` |
 | E0.4 | 2026-12-07 | complete | f23a6aac18 | `artifacts/epic_0/E0.4_cycle_receipt.md` |
 | C1 | 2026-12-07 | complete | 4cc84056f2 | `artifacts/cycle_0/C1_cycle_receipt.md` |
 | E0.2 | 2026-12-07 | complete | 5918e3bdf2 | `artifacts/epic_0/E0.2_cycle_receipt.md` |
@@ -80,7 +81,7 @@ All 58 cards (source: `kanban.md`). Launch waits for the operator's go in `## Op
 |---|---|---|---|---|
 | C0 | lead | main | A | complete |
 | C1 | sonnet | main | A | complete |
-| E0.1 | sonnet | inst-a | A | not started |
+| E0.1 | sonnet | inst-a | A | complete |
 | E0.2 | sonnet | inst-b | A | not started |
 | E0.4 | opus | cmp | A | complete |
 | E0.3 | opus | cmp | A | not started |
