@@ -57,4 +57,4 @@ E0.8	grep -qs "cargo-limit" docs/stc/stc-46-rule-packs/workflow-instruction.md
 E0.9	grep -qs "out of disk" scripts/run_tests.sh
 E2.10	grep -qsE "die stands only|only in a derived value" docs/packs/formulas.md
 E3.6	grep -qs 'part("cap"' crates/formula-sheet/src/rows.rs
-E4.4	test -s docs/stc/stc-46-rule-packs/artifacts/epic_4/E4.4_cycle_receipt.md
+E4.4	git -C "$(cat ~/.config/codex/pack_a_dir)" rev-parse -q --verify refs/tags/v0.2.1 >/dev/null 2>&1

@@ -295,7 +295,7 @@
   "line": "(no output: the thing the check looks for is absent)"
  },
  "E4.4": {
-  "cmd": "test -s docs/stc/stc-46-rule-packs/artifacts/epic_4/E4.4_cycle_receipt.md",
+  "cmd": "git -C \"$(cat ~/.config/codex/pack_a_dir)\" rev-parse -q --verify refs/tags/v0.2.1 >/dev/null 2>&1",
   "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
  }

@@ -131,6 +131,7 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
 | E2.10 | 2026-12-07 Run C | `grep -qsE "die stands only\|only in a derived value" docs/packs/formulas.md` | 1 | (no output: the thing the check looks for is absent) |
 | E3.6 | 2026-12-07 Run C | `grep -qs 'part("cap"' crates/formula-sheet/src/rows.rs` | 1 | (no output: the thing the check looks for is absent) |
 | E4.4 | 2026-12-07 Run C | `test -s docs/stc/stc-46-rule-packs/artifacts/epic_4/E4.4_cycle_receipt.md` | 1 | (no output: the thing the check looks for is absent) |
+| E4.4 | 2026-12-07 Run C, second run | `git -C "$(cat ~/.config/codex/pack_a_dir)" rev-parse -q --verify refs/tags/v0.2.1 >/dev/null 2>&1` | 1 | (no output: the thing the check looks for is absent) |
 
 ## Operator replies
 
@@ -178,6 +179,7 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
   cards as the work of Run C and orders `START=E6.1`. This is the lead's reading, not the operator's words; the lead
   tells the operator so in the Run C report. Options 2 and 3 run or cut the same cards later; a stop order from the
   operator ends the run at the next card boundary.
+- **2026-12-07, the E4.4 blocker: the operator answered "1" = ruling (a), widen D-4 for E4.4.** The options were given in chat as: 1 widen D-4 (one record gets a rules 1.0 `add`, Pack A release `v0.2.1`, the 2 others stay text), 2 all 3 stay text, 3 the operator's own. `decisions.md` D-4 holds the grant. E4.4 is dispatched again in a new run (`rC2`).
 
 ## Operator questions
 
@@ -188,7 +190,7 @@ come, the operator runs (the real repo value is given in chat only, never writte
 
 **CLOSED 2026-12-07: answer 1, all 16 cards in Run C, by the lead's reading of the Run C launch prompt (`## Operator replies`, last entry). Was: OPEN, 2026-12-07, the 1.5 rule (`workflow-instruction.md §12.2`).** Run C went from 6 cards to 16 (2.67 times): the three merge checks of Run B found 10 cards for it (E0.7, E0.8, E0.9, E2.10, E3.6, E4.4, E5.7, E5.8, E5.9, E5.10). Looked up first: each is on the board with its section in `epic-breakdown.md`; each closes a gap a receipt listed under "Does not cover"; the projection with them is 366 – 1110 min for Runs C and D, under 7 days (`artifacts/epic_0/run-plan.md §9`). **The question:** may Run C start with all 16 cards? Options: (1) yes, all 16 in Run C, six lanes (the lead's pick); (2) Run C is E6 only, and the 10 found cards are a run of their own before Run D; (3) stop and cut scope. Dispatch waits for the reply.
 
-**OPEN, 2026-12-07, the E4.4 ruling (run `rC`; the blocker's full text is in `## Open blockers`).** Looked up first: the
+**CLOSED 2026-12-07: answer 1 = ruling (a) (`## Operator replies`). Was: OPEN, 2026-12-07, the E4.4 ruling (run `rC`; the blocker's full text is in `## Open blockers`).** Looked up first: the
 E4.4 receipt and `artifacts/epic_4/e4.4/sort_text_kept.txt`; the card changed nothing in the Pack A repo (the lead: 0
 dirty lines there, head still `9714c6ed2af1`). 22 of 25 effects cannot be held at creation; 3 can. **The question:**
 (1) widen D-4: one record gets a rules 1.0 `add`, Pack A release `v0.2.1`, the 2 others stay text (the lead's pick);
@@ -462,7 +464,7 @@ other Run C lanes go on.
 
 ## Open blockers
 
-- **OPEN — E4.4 (2026-12-07, run `rC`) — 3 of the 25 text-kept effects that target an engine value are in reach at creation; a Pack A record change needs a second release D-4 does not name (operator).**
+- **RULED 2026-12-07 by the operator: (a), see `## Operator replies`; E4.4 runs again in run `rC2`. This entry is cleared when E4.4 is `complete`.** Was: **OPEN — E4.4 (2026-12-07, run `rC`) — 3 of the 25 text-kept effects that target an engine value are in reach at creation; a Pack A record change needs a second release D-4 does not name (operator).**
   Sorted by `python3 -I artifacts/epic_4/e4.4/sort_text_kept.py <Pack A dir>` (output `e4.4/sort_text_kept.txt`; Pack A
   `v0.2.0` `9714c6ed2af1`, read only, nothing written). **Out of reach at creation, 22 of 25** (D-14; the 7 steps give 1
   constellation point and archetype level 1): `constellation_node` `cap`+`cap_exception` 12 and `regenerates_out_of_combat`
