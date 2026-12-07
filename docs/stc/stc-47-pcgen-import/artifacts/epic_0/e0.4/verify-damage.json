@@ -1,0 +1,21 @@
+{
+  "card": "E0.4",
+  "lens": "damage",
+  "run": "A4",
+  "sha_read": {"origin/tranche-47": "a21e6ea721b27435a43fbee2e37518cc0106a395", "origin/stc47/e0.4": "d1df2efcbf3d7993fbcd7f317c89217e45430c0c", "card_on_tranche": "8f70b5282d^..f23a6aac18"},
+  "refuted": false,
+  "points": [],
+  "checked": [
+    {"claim": "acceptance awk clause prints 0; f23a6aac18 is on tranche-47", "evidence": "awk printed 0; merge-base exit 0", "command": "git show origin/tranche-47:<each file> | awk 'FNR<=40 && /parameterised feat|prepared caster.s class list|proficiency part of a Starfinder/' | awk 'END{print NR}'; git merge-base --is-ancestor f23a6aac18 origin/tranche-47"},
+    {"claim": "only test code, test inventory and fixtures changed; no shipping path, no saved shape", "evidence": "non-doc files in the card range: the two parity test files, docs/testing/test-inventory.{tsv,md}, three fixture files; src/, crates/codex-ingest/src and class_spell_levels.rs untouched; build_class_spell_levels and chosen_feat_targets were already pub before the card", "command": "git diff --stat 8f70b5282d^..f23a6aac18; git diff --name-only 8f70b5282d^..f23a6aac18 -- src apps/desktop/src-tauri/src/class_spell_levels.rs crates/codex-ingest/src; git grep -n 'pub fn chosen_feat_targets\\|pub fn build_class_spell_levels' 8f70b5282d^ -- src apps"},
+    {"claim": "fold only adds rows; count equals rows", "evidence": "numstat: import +162/-0, sheet +96/-0; data rows 1545+9448 = 10993 = difference-count.txt; 0 duplicate lines", "command": "git diff --numstat 8f70b5282d^..f23a6aac18 -- tests/fixtures; python3 count of lines minus header per list"},
+    {"claim": "no ruling ledger absorbs the new fields", "evidence": "explained.tsv and explained_desktop.tsv hold the header only (1 line each)", "command": "git show origin/tranche-47:scripts/oracle_harness/pcg_import_parity/explained{,_desktop}.tsv | awk 'END{print NR}'"},
+    {"claim": "difference table / owner map not left stale", "evidence": "artifacts/epic_0/difference-table.tsv and e0.3/mechanisms.tsv do not exist at origin/tranche-47; E0.3 (todo, depends on E0.4) makes them", "command": "git ls-tree -r --name-only origin/tranche-47 -- docs/stc/stc-47-pcgen-import/artifacts | grep -E 'difference-table|mechanisms.tsv'"},
+    {"claim": "the new root filter drops only a proficiency field PCGen does not export", "evidence": "filter is `f.ends_with(\".proficiency\") && p == \"absent\"`; only weapon.<name>.proficiency fields end so; a PCGen group Codex lacks (c absent) still differs; the unit test asserts both", "command": "git diff 8f70b5282d^..f23a6aac18 -- crates/codex-ingest/tests/pcg_import_parity.rs"},
+    {"claim": "no test weakened", "evidence": "no removed assert/#[test]/#[ignore] line in the code diff", "command": "git diff 8f70b5282d^..f23a6aac18 -- crates apps | grep -E '^-.*(assert|#\\[test\\]|#\\[ignore)'"},
+    {"claim": "test record at the fold: root 6 passed, desktop 12 passed with --include-ignored", "evidence": "fold-verify.log.gz tail: 'test result: ok. 6 passed' and 'test result: ok. 12 passed; 0 failed', both EXIT=0", "command": "git show origin/tranche-47:docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.4/fold-verify.log.gz | zcat | tail -30"},
+    {"claim": "nothing moved since the fold on the card's or fixture files; later non-doc changes do not reach the comparison", "evidence": "0 card/fixture files changed f23a6aac18..origin/tranche-47; other non-doc files: a release TS test, an update schema, trait census script and test, release manifest writer", "command": "git diff --name-only f23a6aac18..origin/tranche-47 [-- <card files> tests/fixtures/pcg_characters]"},
+    {"claim": "name guard", "evidence": "code diff 353 lines, fixture additions 262 lines, commit messages 76 lines: 0 hits each", "command": "git diff 8f70b5282d^..f23a6aac18 -- ... | python3 -I $HAND/scripts/name_term_guard.py --scan-stdin --token-shapes"}
+  ],
+  "not_covered": "No cargo run (read-only stage): test results are taken from the committed fold-verify log. Fold rows' correctness per row (keying of each of the 258) not re-derived; the A2 damage refuter sampled them. The operator's file and the 38 local samples are not covered."
+}

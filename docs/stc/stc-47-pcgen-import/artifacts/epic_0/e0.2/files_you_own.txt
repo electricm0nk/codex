@@ -1,0 +1,24 @@
+ui-smoke (0)
+registrations (0)
+boundary (0)
+producers (0)
+tests (1)
+  scripts/tests/test_trait_census.py
+callers (1)
+  scripts/oracle_harness/trait_census.py
+docs (14)
+  docs/retro/events/stc47-e0.2-build.jsonl
+  docs/stc/stc-47-pcgen-import/acceptance-and-verification.md
+  docs/stc/stc-47-pcgen-import/artifacts/README.md
+  docs/stc/stc-47-pcgen-import/artifacts/cycle_0/red_checks.tsv
+  docs/stc/stc-47-pcgen-import/artifacts/cycle_0/reds.json
+  docs/stc/stc-47-pcgen-import/artifacts/epic_0/E0.2_cycle_receipt.md
+  docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.2/scout.md
+  docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.2/verify.json
+  docs/stc/stc-47-pcgen-import/content-unit-inventory.md
+  docs/stc/stc-47-pcgen-import/epic-breakdown.md
+  docs/stc/stc-47-pcgen-import/spine.json
+  docs/stc/stc-47-pcgen-import/workflow-instruction.md
+  docs/testing/test-inventory.md
+  docs/testing/test-inventory.tsv
+total files: 16

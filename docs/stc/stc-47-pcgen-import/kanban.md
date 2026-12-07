@@ -27,11 +27,11 @@ dependency is not complete; re-dispatched after the lead's correction).
 | ID | Card | Tier | Status | Depends on | Lane | Cargo | Tokens | Run | Plan | Receipt / SHA |
 |---|---|---|---|---|---|---|---|---|---|---|
 | C0 | Launch: the preflight list, placeholders resolved, the workflow script, the run handle | lead | complete | — | main | none | — | A | — | `artifacts/cycle_0/C0_cycle_receipt.md` |
-| C1 | Version 0.47.0 on every surface; every live retirement note says 0.48; the pointer and interim notes | sonnet | todo | C0 | main | desktop | gate | A | — | — |
+| C1 | Version 0.47.0 on every surface; every live retirement note says 0.48; the pointer and interim notes | sonnet | complete | C0 | main | desktop | gate | A | — | `artifacts/cycle_0/C1_cycle_receipt.md` 4cc84056f2 |
 | E0.1 | Census of monster classes, kit classes and races with racial hit dice in the pinned PCGen data | sonnet | todo | C0 | inst-a | none | — | A | — | — |
-| E0.2 | Census of the traits the test set names that our data lacks, each with its source book and whether we hold it | sonnet | todo | C0 | inst-b | none | — | A | — | — |
-| E0.4 | The comparison reads three shapes it skips today: a parameterised feat's parameter, a prepared caster's class list, a Starfinder weapon's proficiency part | opus | todo | C0 | cmp | all | diff (fold) | A | — | — |
-| E0.3 | The difference table re-derived at the base, with an owner card of this board for every row and a population file per card | opus | todo | E0.4 | cmp | all | diff (fold) | A | — | — |
+| E0.2 | Census of the traits the test set names that our data lacks, each with its source book and whether we hold it | sonnet | complete | C0 | inst-b | none | — | A | — | `artifacts/epic_0/E0.2_cycle_receipt.md` 5918e3bdf2 |
+| E0.4 | The comparison reads three shapes it skips today: a parameterised feat's parameter, a prepared caster's class list, a Starfinder weapon's proficiency part | opus | complete | C0 | cmp | all | diff (fold) | A | — | artifacts/epic_0/E0.4_cycle_receipt.md, f23a6aac18 |
+| E0.3 | The difference table re-derived at the base, with an owner card of this board for every row and a population file per card | opus | complete | E0.4 | cmp | all | diff (fold) | A | — | artifacts/epic_0/E0.3_cycle_receipt.md, f1332c09f4 |
 | E0.P | The run plan: a measured projection, the E4.13 cards priced by rows, the 7-day rule | opus | todo | E0.1, E0.2, E0.3 | main | none | — | A | — | — |
 | E0.MC | Merge check for Run A: re-verify, the full-verify baseline, the STC-46 fence, the name scan, the next run's projection | fable | todo | C1, E0.1, E0.2, E0.3, E0.4, E0.P | main | all | — | A | — | — |
 | E4.1 | Class spell lists from every book we hold | opus | todo | E0.MC | spells | all | data | B | — | — |

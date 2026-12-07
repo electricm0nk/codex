@@ -1,0 +1,9 @@
+{
+  "card": "E0.3",
+  "base_sha": "87acc7e0a1f6438ce71f980e8d5f291d57375173",
+  "runs": [
+    {"command": "RUN_TESTS_GUESTS= PCG_PARITY_OUT=$HAND/parity scripts/run_tests.sh -- cargo test --locked --no-fail-fast -p codex-ingest --test pcg_import_parity", "sha": "87acc7e0a1f6438ce71f980e8d5f291d57375173", "exit": 0, "passed": "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out", "host": "local (empty guest list: PCG_PARITY_OUT is local-only)", "log": "docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/gate-root.log.gz"},
+    {"command": "RUN_TESTS_GUESTS= PCG_PARITY_OUT=$HAND/parity-desktop scripts/run_tests.sh -- cargo test --locked --no-fail-fast --manifest-path apps/desktop/src-tauri/Cargo.toml --bin codex-desktop -- --include-ignored pcg_import_parity_desktop_", "sha": "87acc7e0a1f6438ce71f980e8d5f291d57375173", "exit": 0, "passed": "test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 1554 filtered out", "host": "local (empty guest list: PCG_PARITY_OUT is local-only)", "log": "docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/gate-desktop.log.gz"},
+    {"command": "card acceptance (epic-breakdown.md E0.3, verbatim)", "sha": "f1332c09f4 (card commit; acceptance re-run there, attempt 2)", "exit": 0, "passed": "E0_3_OK; check prints 10993 rows, 76 mechanisms, 23 cards: OK", "host": "local (python only)", "log": "docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/gates.txt"}
+  ]
+}

@@ -1,0 +1,24 @@
+{
+ "lens": "criterion",
+ "refuted": false,
+ "sha_read": {"origin/tranche-47": "b90d931ccca8757ef2c996784e54ed655d523e51", "origin/stc47/e0.2": "db021817fc18dbe5e79c8835249c8d708e6c283d"},
+ "method": "git archive db021817fc into $HAND/tree (no git tree made); git commands via GIT_DIR=main .git, GIT_INDEX_FILE=$HAND/idx; oracle via scripts/fetch-pcgen-oracle.sh --check --quiet (pin scripts/pcgen-oracle-pin.env, 7f818006e3); CODEX_SAMPLE_DIR=$HOME/workspace/outbox/codex/samples; no cargo",
+ "points": [],
+ "checked_and_held": [
+  {"claim": "RED reproduces", "cmd": "git ls-tree -r --name-only origin/tranche-47 -- scripts/oracle_harness/trait_census.py | wc -l", "result": "0 -> test -f exits 1"},
+  {"claim": "GREEN: D-27/D-28 acceptance", "cmd": "python3 scripts/oracle_harness/trait_census.py --samples \"$CODEX_SAMPLE_DIR\" --tsv docs/stc/stc-47-pcgen-import/artifacts/epic_0/missing-traits.tsv --book-census docs/stc/stc-45-*/artifacts/epic_0/book-census.tsv --check && python3 -m unittest scripts/tests/test_trait_census.py && python3 scripts/test_inventory.py check", "result": "glob expands to 1 file; census exit 0 'traits named: 25 (distinct), held: 20, missing: 5, files read: 93 of 93 (93 listed before the real-path dedupe; operator file not given)'; 'Ran 14 tests ... OK'; 'ok: 1373 units = 1373 inventory rows'"},
+  {"claim": "population 93 = 55 + 38", "cmd": "ls tests/fixtures/pcg_characters/*/*.pcg | wc -l; find tests/fixtures/pcg_characters \"$CODEX_SAMPLE_DIR\" -name '*.pcg' -print0 | xargs -0 realpath | sort -u | wc -l", "result": "55; 93"},
+  {"claim": "second count of a by awk = 25", "cmd": "receipt's first awk line, re-run", "result": "25"},
+  {"claim": "only ABILITY:Traits and racial categories carry 'trait'", "cmd": "awk over ABILITY: lines with category matching /trait/i", "result": "41 ABILITY:Traits, 14 racial; no other category"},
+  {"claim": "the 5 missing are not held anywhere in data/ under name/label/key (independent walk of 127653 JSON files)", "result": "4 of 5: no hit; the 'unknown'-source row matches only class_feature / archetype records, as the receipt states"},
+  {"claim": "book_held column", "cmd": "awk over the STC-45 book-census.tsv mapped column", "result": "inner_sea_gods mapped; carrion_crown, kingmaker, curse_of_the_crimson_throne none -> matches TSV"},
+  {"claim": "unset samples never pass", "cmd": "trait_census.py --samples '' --tsv ... --book-census ... --check", "result": "'skipped: CODEX_SAMPLE_DIR is not set', exit 3"},
+  {"claim": "D-27: no glob for package or census, no package name, no epic-breakdown read", "cmd": "read script at db021817fc; grep -n 'stc|tranche|sd[0-9]' on script and test", "result": "--tsv and --book-census required=True; glob used only for population, data and pinned .lst; 0 package-name hits"},
+  {"claim": "no sample content, no guarded word", "cmd": "name_term_guard.py --scan-stdin < branch diff; Python scan of added lines for sample stems, CHARACTERNAME/PLAYERNAME values and the 24 non-public folded trait names", "result": "0 guard hits; 0 trait-name hits; the stem/name hits were substrings of common words only (false positives); package_name_guard exit 0"},
+  {"claim": "dependency", "cmd": "kanban.md at origin/tranche-47", "result": "C0 complete"}
+ ],
+ "notes_not_points": [
+  "Receipt E0.2_cycle_receipt.md is stale against d4cc9b6a9c (D-27): its Result command (--operator '' --check without --tsv/--book-census) now exits 2 with 'the following arguments are required: --book-census, --tsv'; it says 13 tests (now 14); its Does-not-cover still says the census and package folder are found by a sorted glob. Prose only: it makes no acceptance line false; the fold/close may want it refreshed.",
+  "Operator file (94th) is not run: ruled by D-28, not a point."
+ ]
+}
