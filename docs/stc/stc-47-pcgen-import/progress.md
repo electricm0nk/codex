@@ -141,9 +141,73 @@ All 58 cards (source: `kanban.md`). Launch waits for the operator's go in `## Op
 | E7.4 | sonnet | main | D | not started |
 | E7.5 | fable | main | D | not started |
 
+## Epic report: E0 and Run A (E0.MC, 2026-12-07)
+
+Written by the Run A merge check (build stage) at `e12b915ef6`. Receipt: `artifacts/epic_0/E0.MC_cycle_receipt.md`.
+The Summary table and the Status matrix above are the close stage's; this block does not change them.
+
+- **Cards.** Run A: 7 of 8 `complete` (C0, C1, E0.1, E0.2, E0.4, E0.3, E0.P); E0.MC is open on one criterion, the
+  name gate (`## Open blockers`). Command, in the package folder:
+  `awk -F'|' '$2 ~ /^ (C|E)[0-9]/ {gsub(/ /,"",$10); if($10=="A"){n++; if($5 ~ /complete/)c++}} END{print c" of "n}' kanban.md` → 7 of 8.
+- **What Run A built.** The version (C1, 0.47.0); two censuses (E0.1: 1,868 classes and races of the pinned data
+  are monster-typed, kit-granted or carry racial hit dice; E0.2: 25 traits named over 93 files, 20 held, 5 missing);
+  three more shapes in the comparison (E0.4); the difference table at the base, 10,993 rows in 76 mechanisms owned
+  by 23 cards (E0.3); the run plan (E0.P). Each figure is re-derived in the E0.MC receipt, "Acceptance commands run
+  again", with its command.
+- **Re-verify.** The acceptance commands of C1, E0.1, E0.2, E0.4, E0.3 and E0.P all pass again at `e12b915ef6`
+  (rulings D-27 to D-30 applied to the command text).
+- **The baseline.** One full verify through the door on a wiped guest: `RESULT: PASS`, 53 of 53 stages, 0
+  `test result: FAILED` lines, 6982 s. `artifacts/epic_0/baseline.md`; log `artifacts/epic_0/e0.mc/verify_full.log`.
+- **The fence with STC-46.** `origin/tranche-46` (`c79e6811ca`) is not in `origin/develop`
+  (`git merge-base --is-ancestor origin/tranche-46 origin/develop` exits 1), so `tranche-47` is not rebased. STC-46
+  changes 206 paths against `develop`, 0 under `data/`
+  (`git diff --name-only origin/develop...origin/tranche-46 | awk '/^data\//{n++} END{print NR, n+0}'`; it was 198
+  and 0 at C0). The two packages share 2 changed paths today, `docs/testing/test-inventory.tsv` and its rendered
+  `.md` (`comm -12` over the two sorted name lists). `tranche-47` writes none of the files of `decisions.md §8.3`
+  (0 of 143 changed paths).
+- **The name gate (D-17): RED.** 24 hits on 20 lines of 2 pushed commits; see `## Open blockers`.
+- **Retro, since 2026-12-06, all packages in the log** (`python3 scripts/retro.py summary --since 2026-12-06 --json`):
+  79 events (31 incidents, 20 corrections, 20 verification runs of which 1 failed, 3 deferrals, 3 resolutions, 2
+  reworks); 23 of the 79 are this package's (11 corrections, 6 incidents, 4 verification runs, 2 reworks). Keys
+  that fired more than once: `files-you-own-after-first-write` 3, `files-you-own-tee-copies-guarded-paths` 3,
+  `disk-full` 2, `test-run-outside-the-door` 2, `data-card-skips-corpus-sweep-and-rule-package-check` 2. The two
+  keys past two firings need a check that exits non-zero (`AGENTS.md` rule 8); both sit in files E0.MC may not
+  write, so they are in the receipt as discovered work for the lead.
+- **Sweep.** Lanes `inst-a` and `inst-b` have no card left: 2 trees and 2 local branches found, 2 and 2 removed
+  (clean, 0 commits ahead of `origin/tranche-47`); 0 build folders found. 2 merged card branches found on origin
+  (`stc47/e0.1`, `stc47/e0.3`, each 0 commits ahead) and removed. Lane `cmp` has 4 cards left and is kept.
+- **Run B's projection:** 45.2 h, not past 7 days (`artifacts/epic_0/run-plan.md §6`). Run B waits for E0.MC.
+
 ## Open blockers
 
-(none)
+- **2026-12-07, E0.MC, the name gate of D-17 cannot exit 0 on this branch.** A request for a ruling; E0.MC and
+  everything that depends on it wait.
+  - **What blocks.** `git log -p origin/develop..origin/tranche-47 | python3 scripts/name_term_guard.py --scan-stdin --token-shapes`
+    prints `name-terms: stdin 38619 lines, 24 hits` and exits 1. The 24 hits are on 20 lines of 2 pushed commits:
+    19 lines of the test log that `ea3513fa5d` added and `be84562106` removed (ruled in D-26: no rewrite), and 1
+    line of `epic-breakdown.md` from the authoring commit `c820d640df`, which cites an existing source file whose
+    name holds a guarded token shape. That line is still in the tree (`epic-breakdown.md` line 867). D-17 recorded
+    "0 hits in 287 lines" before the package was pushed; no card's own-commit audit reads either commit.
+  - **Why the card cannot clear it.** The history cannot be made clean without a rewrite and a force-push, which
+    the operator's rule of 2026-12-05 and D-26 forbid. The gate's command and `epic-breakdown.md` are not in
+    E0.MC's file list. The same command stands in 7 lines of the package (`epic-breakdown.md` 3,
+    `acceptance-and-verification.md` 2, `decisions.md` 1, `workflow-instruction.md` 1:
+    `grep -c 'git log -p origin/develop..origin/tranche-47'` on each), so every later merge check and the closure
+    gate fail the same way.
+  - **Tried.** Per-commit attribution of every hit (awk over the scanned stream). The net diff
+    (`git diff origin/develop...origin/tranche-47 | python3 -I scripts/name_term_guard.py --scan-stdin --token-shapes`)
+    prints `29343 lines, 1 hits`: the removed log drops out and only the `epic-breakdown.md` line is left.
+  - **The ruling needed, with the change prepared.** One of:
+    1. **The gate reads the net diff, and the one line is reworded.** In the 7 lines above, `git log -p
+       origin/develop..origin/tranche-47` becomes `git diff origin/develop...origin/tranche-47`; line 867 of
+       `epic-breakdown.md` names the folder and the line numbers, not the file. The gate then prints 0 hits and
+       still fails on any guarded word a later card leaves in the tree. It no longer sees a word that was added
+       and removed inside the branch, which is D-26's own position ("the name guard reads the tree"). The one PR
+       (E7.5) must then be a squash merge, or `ea3513fa5d` reaches `develop`'s history.
+    2. **The history is rewritten** (the operator lifts "no history rewrite" for `tranche-47`): two commits
+       edited, one force-push, every lane tree and card branch re-based.
+    3. **The operator accepts the 20 lines by commit id**, and the gate skips those two commits by id.
+  - **Until then** E0.MC is `blocked-escalated`; the other five parts of its acceptance pass.
 
 ## Operator questions
 

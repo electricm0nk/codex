@@ -191,3 +191,57 @@ argues for a lane change.
   STC-45 measured its full gate at 6,962 s and 7,324 s, which one `all` cycle (7,854 s) covers only just.
 - **Retries** (`partial` or `declined` re-dispatches) are priced only through the medians.
 - **Books** stay the 2 h estimate until E4.11 measures one.
+
+## 6. Re-measured 2026-12-07 (E0.MC, the close of Run A): Run B's projection
+
+Written by the Run A merge check at `e12b915ef6` (origin/tranche-47), with 7 of Run A's 8 cards `complete` and E0.MC
+itself in its build (`awk -F'|' '$2 ~ /^ (C|E)[0-9]/ {gsub(/ /,"",$10); if($10=="A"){n++; if($5 ~ /complete/)c++}} END{print c" of "n}' kanban.md` → 7 of 8).
+The tables of §4 are E0.P's and are not rewritten here; the Status column of its Run A table is as of E0.P.
+
+**Run B: 45.2 h projected, 25 of 25 cards left, longest lane 10.9 h (monster). Not past 7 days (168 h). The 7-day
+rule does not stop Run B.** The command is E0.P's, run again at this base; it prints the same Run B, C and D lines
+as `e0.p/projection.txt`, and its Run A line now reads `cards_left=1` (E0.MC):
+
+```bash
+cd docs/stc/stc-47-pcgen-import
+python3 -I artifacts/epic_0/e0.p/project_runs.py | awk '/^Run [ABCD]:/'
+# Run A: cards_left=1 longest_lane_h=2.2 (main) cargo_slot_h_div3=2.2 projection_h=2.2 ok
+# Run B: cards_left=25 longest_lane_h=10.9 (monster) cargo_slot_h_div3=45.2 projection_h=45.2 ok
+# Run C: cards_left=20 longest_lane_h=18.5 (engine) cargo_slot_h_div3=65.1 projection_h=65.1 ok
+# Run D: cards_left=5 longest_lane_h=4.4 (main) cargo_slot_h_div3=2.2 projection_h=4.4 ok
+```
+
+With Run A's calibration factor applied as a multiplier (1.24, line `calibration:`), Run B reads 56.0 h
+(`awk 'BEGIN{printf "%.1f\n", 45.2*1.24}'`), still under 168 h. Run B would pass 7 days only past 3.72 times its
+price (`awk 'BEGIN{printf "%.2f\n", 168/45.2}'`).
+
+**Measured in Run A against E0.P's prices** (the denominators are the prices of §1):
+
+- **One full verify, cold, on a wiped guest: 6982 s = 1.94 h**, against the `all` cycle price of 130.9 min = 7854 s
+  (0.89 of the price; `awk 'BEGIN{printf "%.2f\n", 6982/7854}'`). Source: the door's result file
+  `20261207T092352Z-3449182` (`seconds`). STC-45 measured its full gate at 6,962 s and 7,324 s (§5); the price of a
+  merge check holds, with about 15 min of room for everything else the card does.
+- **Both comparison gates on a guest:** root `6 passed ... finished in 10.98s`, desktop
+  `12 passed ... finished in 683.70s` (door runs `20261207T092744Z-3456159`, 103 s, and
+  `20261207T092928Z-3458972`, 1117 s, guest test-02, with the build). E0.3's local figures were 23.91 s and
+  1636.02 s. The gate add-on of §1 (27.7 min per cycle) is an upper bound on a guest: the two door runs took
+  1220 s = 20.3 min including the compile.
+- **Cards by wall time from git** (the command's first table; minutes; they hold the stops of runs A1 to A3):
+  E0.1 285.5, C1 289.3, E0.4 473.9, E0.2 540.6, E0.3 113.8, E0.P 412.8. As §1 says, n=6 with ruling stops prices
+  nothing; the calibration line (6.27 h measured over A1 to A4 against 5.04 h priced, 1.24) is the usable figure.
+- **Guest load at this time:** `scripts/run_tests.sh --usage` → 398 runs since 2026-12-05T00:29Z, 316 on a guest
+  (test-01 204, test-02 112), 82 local, 55 of them with both guests held, 0 with a guest free.
+
+**What changed for Run B's plan, and what did not.**
+
+- Nothing in lanes, tokens or card order. No measurement here argues for one.
+- **Guest disk is a cost the model does not hold.** Guest test-01 filled twice in run A5 (95 % at E0.P, 97 % at
+  E0.MC); each time a verify started and failed in its first stage. The wipe (`--clean`) took 45 s to a new host
+  key and makes the next build cold. Run B sends 25 cards through the two guests; without a disk control at the
+  door, the same stop recurs (retro key `disk-full`, 2 firings; see the E0.MC receipt, "Discovered").
+- **Run B does not start while E0.MC is open.** The name gate of D-17 exits 1 on this branch's history
+  (`progress.md`, `## Open blockers`); that is a ruling, not a cost, and the projection above does not price the
+  wait.
+
+**Not covered by this block:** operator waits; STC-46's load on the guests; a warm-guest full verify (not
+measured: the one run was cold); rows per E4.13 cycle (still the 1000-row estimate, no E4.13 card has run).
