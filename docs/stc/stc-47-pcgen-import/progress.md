@@ -14,15 +14,15 @@ status: launched
 
 | Epic | Cards | Complete | Status |
 |---|---|---|---|
-| C package and chores | 2 | 0 | not started |
-| E0 instruments | 6 | 0 | not started |
+| C package and chores | 2 | 2 | complete |
+| E0 instruments | 6 | 6 | complete |
 | E4 the import | 36 | 0 | not started |
 | E5 monster classes | 5 | 0 | not started |
 | E6 Starfinder picks | 4 | 0 | not started |
 | E7 closure | 5 | 0 | not started |
-| Total | 58 | 0 | not started |
+| Total | 58 | 8 | Run A complete; Run B next |
 
-Card counts come from `kanban.md`. Run this in the package folder: `awk -F'|' '$2 ~ /^ (C|E)[0-9]/ {gsub(/ /,"",$2); split($2,a,"."); g=(a[1] ~ /^C/)?"C":a[1]; n[g]++; if ($5 ~ /^ complete *$/) c[g]++} END {for (e in n) print e, n[e], c[e]+0}' kanban.md | sort`. It prints C 2, E0 6, E4 36, E5 5, E6 4, E7 5 (58 cards, 0 complete). `spine.json` in this folder holds the same 58 (`python3 -c "import json;print(json.load(open('spine.json'))['conventions']['card_count'])"`, run in the package folder).
+Card counts come from `kanban.md`. Run this in the package folder: `awk -F'|' '$2 ~ /^ (C|E)[0-9]/ {gsub(/ /,"",$2); split($2,a,"."); g=(a[1] ~ /^C/)?"C":a[1]; n[g]++; if ($5 ~ /^ complete *$/) c[g]++} END {for (e in n) print e, n[e], c[e]+0}' kanban.md | sort`. It prints C 2, E0 6, E4 36, E5 5, E6 4, E7 5 (58 cards; 8 complete on 2026-12-07). `spine.json` in this folder holds the same 58 (`python3 -c "import json;print(json.load(open('spine.json'))['conventions']['card_count'])"`, run in the package folder).
 
 ## Run handle
 
@@ -58,6 +58,9 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
 | E0.4 | 2026-12-07 | complete | f23a6aac18 | `artifacts/epic_0/E0.4_cycle_receipt.md` |
 | C1 | 2026-12-07 | complete | 4cc84056f2 | `artifacts/cycle_0/C1_cycle_receipt.md` |
 | E0.2 | 2026-12-07 | complete | 5918e3bdf2 | `artifacts/epic_0/E0.2_cycle_receipt.md` |
+| E0.3 | 2026-12-07 | complete | f1332c09f4 | `artifacts/epic_0/E0.3_cycle_receipt.md` |
+| E0.P | 2026-12-07 | complete | e12b915ef6 | `artifacts/epic_0/E0.P_cycle_receipt.md` |
+| E0.MC | 2026-12-07 | complete (the lead closed it after ruling D-32; the acceptance chain prints `E0_MC_OK` at `9d32fe0605`) | dc730155bf | `artifacts/epic_0/E0.MC_cycle_receipt.md` |
 
 - 2026-12-07 - Run A5, card E0.P close (stc47-e0.p-close): complete at decde40d03; receipt `artifacts/epic_0/E0.P_cycle_receipt.md` (close section); refuters criterion and damage both `points: []`; board read exit 0.
 
@@ -85,11 +88,11 @@ All 58 cards (source: `kanban.md`). Launch waits for the operator's go in `## Op
 | C0 | lead | main | A | complete |
 | C1 | sonnet | main | A | complete |
 | E0.1 | sonnet | inst-a | A | complete |
-| E0.2 | sonnet | inst-b | A | not started |
+| E0.2 | sonnet | inst-b | A | complete |
 | E0.4 | opus | cmp | A | complete |
-| E0.3 | opus | cmp | A | not started |
-| E0.P | opus | main | A | not started |
-| E0.MC | fable | main | A | not started |
+| E0.3 | opus | cmp | A | complete |
+| E0.P | opus | main | A | complete |
+| E0.MC | fable | main | A | complete |
 | E4.1 | opus | spells | B | not started |
 | E4.2 | opus | mix | B | not started |
 | E4.3 | opus | hubimport | B | not started |
@@ -180,8 +183,9 @@ The Summary table and the Status matrix above are the close stage's; this block 
 
 ## Open blockers
 
-- **2026-12-07, E0.MC, the name gate of D-17 cannot exit 0 on this branch.** A request for a ruling; E0.MC and
-  everything that depends on it wait.
+- **CLEARED 2026-12-07 by the lead's ruling D-32 (option 1, `9d32fe0605`): the gate reads the net diff, the one line is
+  reworded, E7.5 is a squash merge. The gate prints 0 hits; `E0_MC_OK`.** The record of the blocker follows.
+- **2026-12-07, E0.MC, the name gate of D-17 could not exit 0 on this branch.**
   - **What blocks.** `git log -p origin/develop..origin/tranche-47 | python3 scripts/name_term_guard.py --scan-stdin --token-shapes`
     prints `name-terms: stdin 38619 lines, 24 hits` and exits 1. The 24 hits are on 20 lines of 2 pushed commits:
     19 lines of the test log that `ea3513fa5d` added and `be84562106` removed (ruled in D-26: no rewrite), and 1

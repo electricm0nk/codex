@@ -33,7 +33,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E0.4 | The comparison reads three shapes it skips today: a parameterised feat's parameter, a prepared caster's class list, a Starfinder weapon's proficiency part | opus | complete | C0 | cmp | all | diff (fold) | A | — | artifacts/epic_0/E0.4_cycle_receipt.md, f23a6aac18 |
 | E0.3 | The difference table re-derived at the base, with an owner card of this board for every row and a population file per card | opus | complete | E0.4 | cmp | all | diff (fold) | A | — | artifacts/epic_0/E0.3_cycle_receipt.md, f1332c09f4 |
 | E0.P | The run plan: a measured projection, the E4.13 cards priced by rows, the 7-day rule | opus | complete | E0.1, E0.2, E0.3 | main | none | — | A | — | artifacts/epic_0/E0.P_cycle_receipt.md, decde40d03 |
-| E0.MC | Merge check for Run A: re-verify, the full-verify baseline, the STC-46 fence, the name scan, the next run's projection | fable | todo | C1, E0.1, E0.2, E0.3, E0.4, E0.P | main | all | — | A | — | — |
+| E0.MC | Merge check for Run A: re-verify, the full-verify baseline, the STC-46 fence, the name scan, the next run's projection | fable | complete | C1, E0.1, E0.2, E0.3, E0.4, E0.P | main | all | — | A | — | `artifacts/epic_0/E0.MC_cycle_receipt.md` dc730155bf (gate: D-32, 9d32fe0605) |
 | E4.1 | Class spell lists from every book we hold | opus | todo | E0.MC | spells | all | data | B | — | — |
 | E4.2 | Every class mix | opus | todo | E0.MC | mix | all | hub,gate,classcore | B | — | — |
 | E4.3 | The worn-items refusal | opus | todo | E0.MC | hubimport | desktop | adapter | B | — | — |
