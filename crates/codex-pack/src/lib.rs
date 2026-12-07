@@ -703,6 +703,46 @@ pub enum LinkError {
         record: String,
         field: String,
     },
+    /// A formula that breaks formulas.md "The grammar"; `reason` names the shape.
+    Formula {
+        member: String,
+        record: String,
+        field: String,
+        reason: &'static str,
+    },
+    /// A formula with a comparison anywhere but an effect's `when`.
+    ComparisonOutsideWhen {
+        member: String,
+        record: String,
+        field: String,
+    },
+    /// A value named by a function name or a word of the shape of a die.
+    ReservedName {
+        member: String,
+        record: String,
+        field: String,
+        name: String,
+    },
+    /// Two build steps with one `order`.
+    DuplicateOrder {
+        member: String,
+        record: String,
+        order: String,
+    },
+    /// Two pieces of one build step with one `name`.
+    DuplicatePieceName {
+        member: String,
+        record: String,
+        field: String,
+        name: String,
+    },
+    /// A `from_choice` that names no pick list of its own step or an earlier one.
+    FromChoiceNotEarlier {
+        member: String,
+        record: String,
+        field: String,
+        name: String,
+    },
 }
 
 impl std::fmt::Display for LinkError {
@@ -773,6 +813,58 @@ impl std::fmt::Display for LinkError {
                 f,
                 "{member}:{record}:{field}: the value is a file path. Fix: a pack names only its own members; remove it."
             ),
+            Self::Formula {
+                member,
+                record,
+                field,
+                reason,
+            } => write!(
+                f,
+                "{member}:{record}:{field}: the formula does not follow the grammar: {reason}. Fix: write it as docs/packs/formulas.md shows."
+            ),
+            Self::ComparisonOutsideWhen {
+                member,
+                record,
+                field,
+            } => write!(
+                f,
+                "{member}:{record}:{field}: a comparison stands outside an effect's when. Fix: put the condition in an effect's when, or drop the comparison."
+            ),
+            Self::ReservedName {
+                member,
+                record,
+                field,
+                name,
+            } => write!(
+                f,
+                "{member}:{record}:{field}: {name} is reserved (a function name or a die) and cannot name a value. Fix: choose another name; see docs/packs/formulas.md."
+            ),
+            Self::DuplicateOrder {
+                member,
+                record,
+                order,
+            } => write!(
+                f,
+                "{member}:{record}:order: another build step already has order {order}. Fix: give each step its own order."
+            ),
+            Self::DuplicatePieceName {
+                member,
+                record,
+                field,
+                name,
+            } => write!(
+                f,
+                "{member}:{record}:{field}: another piece of this step is named {name}. Fix: give each piece of a step its own name."
+            ),
+            Self::FromChoiceNotEarlier {
+                member,
+                record,
+                field,
+                name,
+            } => write!(
+                f,
+                "{member}:{record}:{field}: no pick_list of this step or an earlier one is named {name}. Fix: name a pick_list the player has already made; see docs/packs/build-steps.md."
+            ),
         }
     }
 }
@@ -785,6 +877,8 @@ struct Index<'a> {
     kinds: BTreeMap<&'a str, Vec<&'a serde_json::Value>>,
     /// Pick-list (and build-step) names, `_` for space, to the records the player picks from.
     picks: BTreeMap<String, Vec<&'a serde_json::Value>>,
+    /// Each pick list's name, `_` for space, with its step's `order`.
+    pick_lists: Vec<(String, Option<f64>)>,
 }
 
 fn under(name: &str) -> String {
@@ -801,6 +895,7 @@ impl<'a> Index<'a> {
             records: BTreeMap::new(),
             kinds: BTreeMap::new(),
             picks: BTreeMap::new(),
+            pick_lists: Vec::new(),
         };
         for (_, kind, records) in files {
             for r in records {
@@ -821,6 +916,8 @@ impl<'a> Index<'a> {
                 else {
                     continue;
                 };
+                let order = step.get("order").and_then(serde_json::Value::as_f64);
+                index.pick_lists.push((under(name), order));
                 let from = piece.get("from");
                 let picked: Vec<_> = match from.and_then(|f| f.as_array()) {
                     Some(pointers) => pointers
@@ -917,6 +1014,204 @@ fn formula_names(formula: &str) -> Vec<&str> {
         }
     }
     names
+}
+
+/// `[digits] "d" digits`: a die, and so a word no value may be named by.
+fn is_die(word: &str) -> bool {
+    word.trim_start_matches(|c: char| c.is_ascii_digit())
+        .strip_prefix('d')
+        .is_some_and(|n| !n.is_empty() && n.bytes().all(|b| b.is_ascii_digit()))
+}
+
+/// The characters `record.schema.json#/$defs/formula` lets through; any other is the schema's error.
+fn formula_char(c: char) -> bool {
+    c.is_ascii_alphanumeric() || "_.+*/(),<>=! -".contains(c)
+}
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+enum Tok<'a> {
+    Die,
+    Num,
+    Name(&'a str),
+    Op(&'a str),
+}
+
+fn tokens(text: &str) -> Result<Vec<Tok<'_>>, &'static str> {
+    let b = text.as_bytes();
+    let word = |c: u8| c.is_ascii_alphanumeric() || c == b'_';
+    let mut out = Vec::new();
+    let mut i = 0;
+    while i < b.len() {
+        if b[i] == b' ' {
+            i += 1;
+            continue;
+        }
+        let start = i;
+        if b[i].is_ascii_alphanumeric() || b[i] == b'_' {
+            while i < b.len() && word(b[i]) {
+                i += 1;
+            }
+            let w = &text[start..i];
+            if is_die(w) {
+                out.push(Tok::Die);
+            } else if w.as_bytes()[0].is_ascii_digit() {
+                if !w.bytes().all(|c| c.is_ascii_digit()) {
+                    return Err("a number run into letters");
+                }
+                // A fraction: `.` then digits.
+                if i + 1 < b.len() && b[i] == b'.' && b[i + 1].is_ascii_digit() {
+                    i += 1;
+                    while i < b.len() && b[i].is_ascii_digit() {
+                        i += 1;
+                    }
+                }
+                out.push(Tok::Num);
+            } else {
+                out.push(Tok::Name(w));
+            }
+            continue;
+        }
+        let two = text.get(i..i + 2).unwrap_or("");
+        let op = if matches!(two, "<=" | ">=" | "==" | "!=") {
+            two
+        } else if "+-*/(),.<>".contains(b[i] as char) {
+            &text[i..i + 1]
+        } else {
+            return Err("a character the grammar does not use there");
+        };
+        i += op.len();
+        out.push(Tok::Op(op));
+    }
+    Ok(out)
+}
+
+/// The recogniser of formulas.md "The grammar": it says yes or no, it computes nothing.
+struct Recogniser<'a> {
+    t: Vec<Tok<'a>>,
+    i: usize,
+    /// Brackets and function calls open around the current token.
+    depth: usize,
+}
+
+const COMPARE: &[&str] = &["<", "<=", ">", ">=", "==", "!="];
+
+impl<'a> Recogniser<'a> {
+    fn peek(&self) -> Option<Tok<'a>> {
+        self.t.get(self.i).copied()
+    }
+
+    fn peek_op(&self, ops: &[&str]) -> bool {
+        matches!(self.peek(), Some(Tok::Op(o)) if ops.contains(&o))
+    }
+
+    fn sum(&mut self) -> Result<(), &'static str> {
+        self.summand()?;
+        while self.peek_op(&["+", "-"]) {
+            self.i += 1;
+            self.summand()?;
+        }
+        Ok(())
+    }
+
+    fn summand(&mut self) -> Result<(), &'static str> {
+        if self.peek() == Some(Tok::Die) {
+            if self.depth > 0 {
+                return Err("a die inside a bracket or a function");
+            }
+            self.i += 1;
+            if self.peek_op(&["*", "/"]) {
+                return Err("a die in a product");
+            }
+            return Ok(());
+        }
+        self.unary()?;
+        while self.peek_op(&["*", "/"]) {
+            self.i += 1;
+            self.unary()?;
+        }
+        Ok(())
+    }
+
+    fn unary(&mut self) -> Result<(), &'static str> {
+        if self.peek_op(&["-"]) {
+            self.i += 1;
+        }
+        let tok = self.peek().ok_or("an operator with nothing after it")?;
+        self.i += 1;
+        match tok {
+            Tok::Num => Ok(()),
+            Tok::Die if self.depth > 0 => Err("a die inside a bracket or a function"),
+            Tok::Die => Err("a die in a product"),
+            Tok::Op("(") => {
+                self.depth += 1;
+                self.sum()?;
+                self.close()
+            }
+            Tok::Name(f) if FUNCTIONS.contains(&f) => {
+                if !self.peek_op(&["("]) {
+                    return Err("a function name with no ( after it");
+                }
+                self.i += 1;
+                self.depth += 1;
+                let mut args = 1;
+                self.sum()?;
+                while self.peek_op(&[","]) {
+                    self.i += 1;
+                    self.sum()?;
+                    args += 1;
+                }
+                self.close()?;
+                match (f, args) {
+                    ("ceil" | "floor" | "round", 1) | ("min" | "max", 2..) => Ok(()),
+                    ("min" | "max", _) => Err("min and max take two or more arguments"),
+                    _ => Err("ceil, floor and round take one argument"),
+                }
+            }
+            Tok::Name(_) => {
+                while self.peek_op(&["."]) {
+                    self.i += 1;
+                    if !matches!(self.peek(), Some(Tok::Name(_))) {
+                        return Err("a . with no field after it");
+                    }
+                    self.i += 1;
+                }
+                Ok(())
+            }
+            Tok::Op(_) => Err("an operator where a value belongs"),
+        }
+    }
+
+    fn close(&mut self) -> Result<(), &'static str> {
+        if !self.peek_op(&[")"]) {
+            return Err("an unclosed bracket");
+        }
+        self.i += 1;
+        self.depth -= 1;
+        Ok(())
+    }
+}
+
+/// Whether `text` is a formula of formulas.md "The grammar": `Ok(true)` when it is a
+/// condition (holds one comparison, legal only in an effect's `when`), `Ok(false)` when it
+/// is a plain formula, `Err` with the shape it breaks otherwise.
+pub fn parse_formula(text: &str) -> Result<bool, &'static str> {
+    let t = tokens(text)?;
+    if t.is_empty() {
+        return Err("an empty formula");
+    }
+    let mut r = Recogniser { t, i: 0, depth: 0 };
+    r.sum()?;
+    let condition = r.peek_op(COMPARE);
+    if condition {
+        r.i += 1;
+        r.sum()?;
+    }
+    match r.peek() {
+        None => Ok(condition),
+        Some(Tok::Op(o)) if COMPARE.contains(&o) => Err("more than one comparison"),
+        Some(Tok::Op(")")) => Err("a ) with no ( before it"),
+        Some(_) => Err("two values with no operator between them"),
+    }
 }
 
 /// A whole string the app would open as a web address.
@@ -1034,8 +1329,35 @@ pub fn check_links(pack: &Pack) -> Result<(), Vec<LinkError>> {
                 });
             }
         }
+        // build-steps.md: `order` unique within the pack, a piece's `name` unique within its step.
+        let mut orders = std::collections::BTreeSet::new();
         for (i, record) in records.iter().enumerate() {
             let label = str_of(record, "name").map_or_else(|| format!("#{i}"), str::to_string);
+            if kind == "creation_step" {
+                if let Some(order) = record.get("order")
+                    && !orders.insert(order.to_string())
+                {
+                    errors.push(LinkError::DuplicateOrder {
+                        member: member.clone(),
+                        record: label.clone(),
+                        order: order.to_string(),
+                    });
+                }
+                let mut names = std::collections::BTreeSet::new();
+                let pieces = record.get("pieces").and_then(|p| p.as_array());
+                for (p, piece) in pieces.into_iter().flatten().enumerate() {
+                    if let Some(name) = str_of(piece, "name")
+                        && !names.insert(name)
+                    {
+                        errors.push(LinkError::DuplicatePieceName {
+                            member: member.clone(),
+                            record: label.clone(),
+                            field: format!("pieces/{p}/name"),
+                            name: name.to_string(),
+                        });
+                    }
+                }
+            }
             let mut all = Vec::new();
             nodes(record, &mut Vec::new(), &mut all);
             for (segs, value) in &all {
@@ -1060,8 +1382,54 @@ pub fn check_links(pack: &Pack) -> Result<(), Vec<LinkError>> {
                         (kind.as_str(), s.as_slice()),
                         ("sheet_field", ["filled_by", "value"])
                     );
+                // formulas.md: no value is named by a function name or a die.
+                let names_value = matches!(
+                    (kind.as_str(), s.as_slice()),
+                    (
+                        "ability" | "derived_value" | "track" | "slot_container" | "creation_step",
+                        ["name"]
+                    ) | ("ability", ["abbreviation"])
+                ) || (kind == "creation_step"
+                    && matches!(s.as_slice(), ["pieces", _, "name"])
+                    && str_of(
+                        &record["pieces"][s[1].parse::<usize>().unwrap_or(0)],
+                        "piece",
+                    ) == Some("pick_list"));
+                let word = under(text);
+                if names_value && (FUNCTIONS.contains(&word.as_str()) || is_die(&word)) {
+                    errors.push(LinkError::ReservedName {
+                        member: member.clone(),
+                        record: label.clone(),
+                        field: field.clone(),
+                        name: text.to_string(),
+                    });
+                }
                 let names = if formula {
-                    formula_names(text)
+                    match parse_formula(text) {
+                        Ok(condition) => {
+                            if condition && s.last() != Some(&"when") {
+                                errors.push(LinkError::ComparisonOutsideWhen {
+                                    member: member.clone(),
+                                    record: label.clone(),
+                                    field: field.clone(),
+                                });
+                            }
+                            formula_names(text)
+                        }
+                        // A formula that does not parse reads no names; a character the
+                        // schema's pattern refuses is the schema's error alone.
+                        Err(reason) => {
+                            if text.chars().all(formula_char) {
+                                errors.push(LinkError::Formula {
+                                    member: member.clone(),
+                                    record: label.clone(),
+                                    field: field.clone(),
+                                    reason,
+                                });
+                            }
+                            Vec::new()
+                        }
+                    }
                 } else if value_name {
                     vec![text]
                 } else {
@@ -1084,6 +1452,21 @@ pub fn check_links(pack: &Pack) -> Result<(), Vec<LinkError>> {
                         field: field.clone(),
                         name: text.to_string(),
                     });
+                } else if kind == "creation_step" && s.ends_with(&["kit", "from_choice"]) {
+                    // build-steps.md: the pick list of this step or an earlier one.
+                    let here = record.get("order").and_then(serde_json::Value::as_f64);
+                    let earlier = index
+                        .pick_lists
+                        .iter()
+                        .any(|(n, o)| *n == word && o.zip(here).is_none_or(|(o, h)| o <= h));
+                    if !earlier {
+                        errors.push(LinkError::FromChoiceNotEarlier {
+                            member: member.clone(),
+                            record: label.clone(),
+                            field: field.clone(),
+                            name: text.to_string(),
+                        });
+                    }
                 }
                 if kind == "item"
                     && s == ["slot"]

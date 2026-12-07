@@ -502,8 +502,13 @@
           "$ref": "#/$defs/heading"
         },
         "track": {
-          "description": "The track record whose current and maximum are printed.",
-          "$ref": "urn:codex-pack:rules-1.0:record#/$defs/pointer"
+          "description": "The track record whose current and maximum are printed: a pointer to a record of kind track.",
+          "$ref": "urn:codex-pack:rules-1.0:record#/$defs/pointer",
+          "properties": {
+            "kind": {
+              "const": "track"
+            }
+          }
         }
       },
       "required": [

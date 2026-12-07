@@ -60,9 +60,15 @@ between them.
 | Every name in a formula, an effect's `target` or a sheet field's `value` is a known value ([formulas.md](formulas.md)) | `LinkError::UnknownValue` |
 | A `from_choice` or `by_choice.step` names a build step or a pick list ([build-steps.md](build-steps.md)) | `LinkError::NoSuchPick` |
 | An image the layout names is a member of the pack | `LinkError::NoSuchImage` |
-| The layout follows [schema/layout.schema.json](schema/layout.schema.json) ([sheet-layout.md](sheet-layout.md)) | `LinkError::Layout` |
+| The layout follows [schema/layout.schema.json](schema/layout.schema.json) ([sheet-layout.md](sheet-layout.md)), among its rules that a `track` piece's pointer names a record of kind `track` | `LinkError::Layout` |
 | No value is a whole web address (`http:`, `https:`, `www.`, `mailto:`, `data:` and the like): the app follows no link | `LinkError::Url` |
 | No value is a whole file path (`/…`, `~/…`, `./…`, `../…`, `C:\…`): a pack names only its own members | `LinkError::FilePath` |
+| Every formula follows the grammar of [formulas.md](formulas.md): no operator with nothing after it, no unclosed bracket, no two values with no operator, `ceil`, `floor` and `round` take one argument and `min` and `max` two or more, a die only as a whole top-level term (never in a product, a bracket or a function), at most one comparison | `LinkError::Formula` |
+| A comparison stands only in an effect's `when` ([formulas.md](formulas.md)) | `LinkError::ComparisonOutsideWhen` |
+| No value (an ability's name or abbreviation, a derived value, a track, a slot container, a build step or a pick list) is named by a function name (`ceil`, `floor`, `round`, `min`, `max`) or a word of the shape of a die (`d6`, `2d10`) ([formulas.md](formulas.md)) | `LinkError::ReservedName` |
+| No two build steps share an `order` ([build-steps.md](build-steps.md)) | `LinkError::DuplicateOrder` |
+| No two pieces of one build step share a `name` ([build-steps.md](build-steps.md)) | `LinkError::DuplicatePieceName` |
+| A `from_choice` names a `pick_list` of its own step or an earlier one ([build-steps.md](build-steps.md)) | `LinkError::FromChoiceNotEarlier` |
 
 A web address or a path written inside a sentence of printed text is words, not a link, and passes; the app never
 opens it.
