@@ -34,6 +34,28 @@ class CensusTest(unittest.TestCase):
         self.assertEqual(rows[("race", "Beast")]["flags"], {"racial-hit-dice"})
         self.assertEqual((dropped, ("race", "Plain") in rows, len(rows), len(paizo)), (1, False, 2, 1))
 
+    def test_forget_suffix_is_not_a_class_name(self):
+        with corpus({"paizo/a/c.lst": "CLASS:Boss\tTYPE:Monster\nCLASS:Boss.FORGET\nCLASS:Ghost.FORGET\n"}) as d:
+            rows, _ = m.scan(d)
+        self.assertEqual({k[1] for k in rows}, {"Boss", "Ghost"})
+
+    def test_publisher_column_names_no_third_party_folder(self):
+        with corpus({"paizo/a/c.lst": "CLASS:A\tTYPE:Monster\n", "somepub/c.lst": "CLASS:A\nCLASS:B\n"}) as d:
+            rows, _ = m.scan(d)
+        self.assertEqual(rows[("class", "A")]["folders"], {"paizo", "other"})
+        self.assertNotIn("somepub", m.table(rows))
+
+    def test_either_is_counted_per_distinct_name(self):
+        with corpus({"paizo/a/c.lst": "CLASS:Twin\tTYPE:Monster\nTwin\tMONSTERCLASS:Twin:1\n"}) as d:
+            rows, _ = m.scan(d)
+        self.assertIn("either-names=1", m.summary(rows))
+        self.assertIn("rows=2", m.summary(rows))
+
+    def test_default_tsv_folder_missing_is_an_error_not_the_repo_root(self):
+        self.assertEqual(m.main(["--check", "--pcgen-root", "/nonexistent-x"]), 2)
+        with corpus({"paizo/a/c.lst": "CLASS:A\n"}) as d:
+            self.assertEqual(m.resolve_tsv(Path(d)), None)
+
     def test_check_detects_stale_tsv(self):
         with corpus({"paizo/a/c.lst": "CLASS:Guardian Naga\tTYPE:Monster\n"}) as d, tempfile.TemporaryDirectory() as o:
             tsv = str(Path(o, "x.tsv"))

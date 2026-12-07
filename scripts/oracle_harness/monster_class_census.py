@@ -4,6 +4,7 @@
 Reads every *.lst under $PCGEN_CORPUS_ROOT/pathfinder and writes one row per distinct (kind, name):
   class rows : a `CLASS:<name>` line (a `.MOD` suffix is stripped: same class). Flags are unions over the name's lines.
   race rows  : a definition line with a `MONSTERCLASS:` field (only these races get a row).
+  publisher  : `paizo` or `other`; a non-paizo source_file prints as `other` (no third-party folder or book name is written).
 Comment lines (first character `#`) are never read. Names and flags only; no rule text.
 
   monster-typed    a class line whose TYPE: field holds the token Monster (split on `.`)
@@ -14,13 +15,20 @@ Comment lines (first character `#`) are never read. Names and flags only; no rul
 
   (no flag)  write the TSV        --check  exit 0 only when the TSV equals a fresh run
 """
-import argparse, os, sys
+import argparse, os, re, sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-# The package folder is found by glob so no script names a package or reads a package path.
-TSV = next(iter(sorted(REPO.glob("docs/*/*pcgen-import/artifacts/epic_0"))), REPO) / "monster-kit-classes.tsv"
-FIRST_PARTY = "paizo"  # Paizo-origin books; the only folder the package names as first-party
+
+
+def resolve_tsv(repo):
+    """The default TSV: the one artifacts folder of the import package, or None (never the repo root)."""
+    hit = sorted(Path(repo).glob("docs/*/*pcgen-import/artifacts/epic_0"))
+    return hit[0] / "monster-kit-classes.tsv" if len(hit) == 1 else None
+
+
+FIRST_PARTY = "paizo"  # Paizo-origin books; the only folder the package names as first-party; any other folder prints as `other`
+DIRECTIVE = re.compile(r"\.(MOD|FORGET)$")  # PCGen directives on an existing class, not part of its name
 FIRST_THREE = {"Guardian Naga", "Spirit Naga", "Sorcerer/Cleric (Arcane)"}
 FLAGS = ["monster-typed", "hidden", "kit-granted", "racial-hit-dice", "first-three"]
 HEADER = ["name", "kind", "publisher", "source_file"] + FLAGS
@@ -41,7 +49,7 @@ def scan(root, only_folder=None):
             fields = line.split("\t")
             head = fields[0]
             if head.startswith("CLASS:"):
-                kind, name, flags = "class", head[6:].removesuffix(".MOD"), set()
+                kind, name, flags = "class", DIRECTIVE.sub("", head[6:]), set()
                 for x in fields[1:]:
                     if x.startswith("TYPE:") and "Monster" in x[5:].split("."):
                         flags.add("monster-typed")
@@ -60,7 +68,7 @@ def scan(root, only_folder=None):
             if name in FIRST_THREE:
                 flags.add("first-three")
             r = rows.setdefault((kind, name), {"name": name, "kind": kind, "folders": set(), "files": set(), "flags": set()})
-            r["folders"].add(folder); r["files"].add(rel); r["flags"] |= flags
+            r["folders"].add(folder if folder == FIRST_PARTY else "other"); r["files"].add(rel if folder == FIRST_PARTY else "other"); r["flags"] |= flags
     return rows, dropped
 
 
@@ -75,32 +83,39 @@ def table(rows):
 def summary(rows):
     n = lambda fl: sum(fl in r["flags"] for r in rows.values())
     either = sum(bool(r["flags"] & {"monster-typed", "kit-granted", "racial-hit-dice"}) for r in rows.values())
+    live = {"monster-typed", "kit-granted", "racial-hit-dice"}
+    either_names = len({r["name"] for r in rows.values() if r["flags"] & live})
+    in_either = sum(bool(r["flags"] & live) and "first-three" in r["flags"] for r in rows.values())
     return (f"monster-typed={n('monster-typed')} kit-granted={n('kit-granted')} racial-hit-dice={n('racial-hit-dice')} "
             f"either={either} first-three={len({r['name'] for r in rows.values() if 'first-three' in r['flags']})} of {either}"
-            f" rows={len(rows)}")
+            f" rows={len(rows)} either-names={either_names} first-three-in-either={in_either}")
 
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("--check", action="store_true")
     p.add_argument("--pcgen-root", default=os.environ.get("PCGEN_CORPUS_ROOT"))
-    p.add_argument("--tsv", default=str(TSV))
+    p.add_argument("--tsv", default=None)
     a = p.parse_args(argv)
     if not a.pcgen_root or not (Path(a.pcgen_root) / "pathfinder").is_dir():
         print('PCGEN_CORPUS_ROOT is unset or has no pathfinder/; run: eval "$(bash scripts/fetch-pcgen-oracle.sh --check --quiet)"',
               file=sys.stderr)
+        return 2
+    tsv = a.tsv or resolve_tsv(REPO)
+    if not tsv:
+        print("no single import-package artifacts/epic_0 folder found; pass --tsv", file=sys.stderr)
         return 2
     rows, dropped = scan(a.pcgen_root)
     text = table(rows)
     print(f"all-pathfinder: {summary(rows)} race-mod-copy-lines-dropped={dropped}")
     print(f"{FIRST_PARTY}-only: {summary(scan(a.pcgen_root, FIRST_PARTY)[0])}")
     if a.check:
-        have = Path(a.tsv).read_text() if Path(a.tsv).is_file() else None
+        have = Path(tsv).read_text() if Path(tsv).is_file() else None
         if have != text:
             print("TSV differs from a fresh run" if have is not None else "TSV missing", file=sys.stderr)
             return 1
         return 0
-    Path(a.tsv).write_text(text)
+    Path(tsv).write_text(text)
     return 0
 
 
