@@ -125,6 +125,14 @@ const SECTIONS = {
   "sha": "b203bb989f79",
   "text": "### E2.7 — The checker holds every doc rule (discovered by E1.MC)\nE1.MC planted one error per rule the pages state outside the two rules tables and ran the built checker on each:\nof 39 cases, 15 that a page says are refused pass with `0 errors`\n(`artifacts/epic_1/e1.mc/doc_rule_probe.tsv`, rows with `agree` = `NO`; made by `doc_rule_probe.py` beside it).\nR-18 and R-3 need each refused by the checker, since a pack maker is told the pack is done when the checker passes it:\n- **`formulas.md`, 11:** the grammar itself (the eight shapes of its Rejected table that use only legal characters:\n  an operator with nothing after it, an unclosed bracket, two values with no operator, `ceil` with two arguments,\n  `max` with one, a die in a product, a die inside a function, more than one comparison); a comparison outside an\n  effect's `when`; a value named by a function name; a value named by a word of the shape of a die.\n- **`build-steps.md`, 3:** two steps with one `order`; two pieces of one step with one `name`; a `from_choice`\n  naming a pick list of a later step.\n- **`sheet-layout.md`, 1:** a `track` piece whose pointer names a record of another kind.\nThe checker gains the checks (a recogniser of the grammar in `crates/codex-pack`; E3.1's engine parser must give the\nsame yes or no on every row of the two example tables of `formulas.md`), each with its own error, its `Fix:` line\nand a `## The rules` row in `docs/packs/safety.md` (`scripts/tests/test_pack_rule_docs.py` fails until each new\nerror has one). `formulas.md` \"checked by the pack checker (E2)\" then holds as written. **Write scope:**\n`crates/codex-pack/**`; `docs/packs/safety.md`; `docs/packs/schema/**` only if a rule is held by a schema instead;\n`docs/testing/test-inventory.*`. Lane `rules` has no card that writes `docs/packs/` left. Lane `checker`, Run A.\n**Acceptance:** `cargo test --locked -p codex-pack` passes with a test that plants each of the 15 cases in the\nexample pack and gets exactly one error line naming its field, and passes every row of the Accepted table of\n`formulas.md`; `python3 -I docs/stc/stc-46-rule-packs/artifacts/epic_1/e1.mc/doc_rule_probe.py docs/packs/example\n<the built codex-pack-check> <a scratch folder>` prints 0 rows with `agree` = `NO` of 39, and the table is in the\nreceipt; `test_pack_rule_docs` passes; `bash scripts/verify.sh --only packs-full` quotes its `N passed` line.\n**RED:** the probe prints 15 `NO` rows of 39 at `bcc55d4581`."
  },
+ "E2.8": {
+  "sha": "8969b128d36d",
+  "text": "### E2.8 — The checker refuses a die in an effect's `when` (discovered by E3.1)\nThe engine never rolls (D-15), so it cannot decide a condition that holds a die: E3.1's `parse_condition` refuses\n`d20 >= GRT`. The checker's `parse_formula` passes it (a die is a legal top-level term on either side of the\ncomparison), and `formulas.md` does not say a `when` holds no die. So a pack the checker passes can hold a `when`\nthe engine refuses. The checker gains the refusal (one `LinkError::Formula` at the `when`, its `Fix:` line and its\n`safety.md` row), and `formulas.md` \"Where a formula may stand\" says a condition holds no die. **Write scope:**\n`crates/codex-pack/**`; `docs/packs/formulas.md`; `docs/packs/safety.md`; `docs/testing/test-inventory.*`. Lane\n`checker`, Run B.\n**Acceptance:** `cargo test --locked -p codex-pack` passes with a test that plants `d20 >= GRT` as an effect's `when`\nin the example pack and gets exactly one error line naming that field; `test_pack_rule_docs` passes. **RED:**\n`cargo test --locked -p codex-pack` with that test added fails (0 errors for the planted pack)."
+ },
+ "E2.9": {
+  "sha": "99c0f734abb7",
+  "text": "### E2.9 — The checker reads prose that opens with a scheme word as prose (discovered by E4.1)\n`is_url` (`crates/codex-pack/src/lib.rs`) refuses any whole string that *starts* with `data:`, `file:`, `http:` and\nthe like, so a printed sentence that opens with such a word and a colon (prose with spaces) is refused as a web\naddress. Pack A has one such text field after E4.1, a printed line the pack may not change. The check keeps\nrefusing a real address (no space in it) and lets a string with a space after the scheme word through; its\n`safety.md` row says so. **Write scope:** `crates/codex-pack/**`; `docs/packs/safety.md`;\n`docs/testing/test-inventory.*`. Lane `checker`, Run B.\n**Acceptance:** `cargo test --locked -p codex-pack` passes with a test that plants, in the example pack, a text\nfield `Data: a printed sentence.` (0 errors) and a field `data:text/plain,x` (exactly one web-address error);\n`codex-pack-check src` in the Pack A checkout prints 0 web-address lines (local). **RED:** that test fails (1 error\nfor the sentence); the Pack A run prints 1 web-address line (E4.1's receipt)."
+ },
  "E2.MC": {
   "sha": "8953528cb62c",
   "text": "### E2.MC — Merge check (fable)\nR-18 both ways (every rule has a check; every check is in the docs); clippy; retro summary; closes Run A."
@@ -456,6 +464,16 @@ const REDS = A.reds || {
  },
  "E5.MC": {
   "cmd": "test -s docs/stc/stc-46-rule-packs/artifacts/epic_5/E5.MC_cycle_receipt.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E2.8": {
+  "cmd": "grep -qs \"no die\" docs/packs/formulas.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E2.9": {
+  "cmd": "grep -rqs \"printed sentence\" crates/codex-pack",
   "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
  }

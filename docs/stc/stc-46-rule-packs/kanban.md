@@ -61,7 +61,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E3.2 | Effects | opus | complete | E3.1 | engine | 1 | — | B | `artifacts/epic_3/E3.2_cycle_receipt.md` / `68c9c36be5` |
 | E3.3 | Tracks | opus | complete | E3.1 | engine | 1 | — | B | `artifacts/epic_3/E3.3_cycle_receipt.md` / `9c490c878a` |
 | E3.4 | Gear and slots | opus | complete | E3.2 | engine | 1 | — | B | `artifacts/epic_3/E3.4_cycle_receipt.md` / `a6b2b765c2` |
-| E3.5 | Explanation rows for a whole pack | opus | partial | E3.3, E3.4 | engine | 1 | — | B | `artifacts/epic_3/E3.5_cycle_receipt.md` / `cb348d8f74` (Pack A half: 3 of 13 compute until E4.1; see progress.md Open blockers) |
+| E3.5 | Explanation rows for a whole pack | opus | partial | E3.3, E3.4, E4.1 | engine | 1 | — | B | `artifacts/epic_3/E3.5_cycle_receipt.md` / `cb348d8f74` (Pack A half: 3 of 13 compute until E4.1; see progress.md Open blockers) |
 | E3.MC | Merge check E3 | fable | todo | E3.5 | engine | all | — | B | — |
 | E4.1 | Pack A: fields to rules 1.0; maker and licence | opus | blocked-escalated | E2.MC | packa | 1 | — | B | `artifacts/epic_4/E4.1_cycle_receipt.md` |
 | E4.2 | Pack A: the sheet layout | opus | todo | E4.1 | packa | 1 | — | B | — |

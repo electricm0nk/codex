@@ -105,6 +105,8 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
 | E5.5 | 2026-12-07 Run B | `test -d apps/desktop/src/packs` | 1 | (no output: the thing the check looks for is absent) |
 | E5.6 | 2026-12-07 Run B | `grep -qi pack apps/desktop/src/characterHub/LandingScreen.tsx` | 1 | (no output: the thing the check looks for is absent) |
 | E5.MC | 2026-12-07 Run B | `test -s docs/stc/stc-46-rule-packs/artifacts/epic_5/E5.MC_cycle_receipt.md` | 1 | (no output: the thing the check looks for is absent) |
+| E2.8 | 2026-12-07 Run B, second run | `grep -qs "no die" docs/packs/formulas.md` | 1 | (no output: the thing the check looks for is absent) |
+| E2.9 | 2026-12-07 Run B, second run | `grep -rqs "printed sentence" crates/codex-pack` | 1 | (no output: the thing the check looks for is absent) |
 
 ## Operator replies
 
@@ -293,6 +295,7 @@ come, the operator runs (the real repo value is given in chat only, never writte
 
 ## Open blockers
 
+- **LEAD RULING 2026-12-07 on E3.5: (a).** E4.1 is added to E3.5's `Depends on` in `kanban.md`; E3.5 stays `partial` and is dispatched again in a new run after E4.1 is `complete`. E3.MC waits with it. This entry stays open until then.
 - **E3.5 (2026-12-07) — Pack A's formulas wait for E4.1; a sequencing ruling is needed (lead).** The engine half is
   done: the example character gives its 9 rows. Pack A's half (13 derived values with a formula compute for a sample
   build) gives **3 of 13** on Pack A `a64b8fd02f`: the other 10 read names Pack A does not define yet (14 name uses),
