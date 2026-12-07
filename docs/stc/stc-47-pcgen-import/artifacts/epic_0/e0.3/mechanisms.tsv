@@ -49,7 +49,6 @@ domain-slot-counted-apart	E4.13n5	codex-rule: the Cleric's domain slot is its ow
 one-skill-per-craft-perform-profession	E4.13n2	codex-rule: Codex holds one Craft, one Perform and one Profession skill; PCGen keeps one per specialty	ruling
 carried-weapon-attack-as-if-wielded	E4.13n5	codex-rule: a carried light crossbow's Codex row is its attack as if wielded in both hands; PCGen's carries the one-handed firing penalty	ruling
 item-outside-the-equipment-set	E4.13n5	codex-rule: a .pcg line in no equipment set is kept by Codex as Not Carried; PCGen's export lists only the set's entries	ruling
-custom-name-cut-at-120-characters	E4.13n3	codex-rule: a custom record's name is at most 120 characters, so a longer PCGen item name is cut and the two names differ	ruling
 pcgen-omits-the-armour-check-penalty	E4.13n5	oracle-departs: PCGen's Starfinder skill totals leave out the armour check penalty its own ACCHECK exports; Codex applies it	ruling
 pcgen-omits-a-worn-item-skill-bonus	E4.13n5	oracle-departs: PCGen's Starfinder totals leave out a worn item's stated +2 insight bonus; Codex applies the record's bonus	ruling
 pcgen-lists-a-both-hands-item-twice	E4.13n5	oracle-departs: PCGen lists an item held in Both Hands once per hand (quantity 2); the .pcg holds 1 piece, as Codex does	ruling

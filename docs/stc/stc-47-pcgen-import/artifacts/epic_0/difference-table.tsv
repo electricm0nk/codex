@@ -9822,9 +9822,7 @@ sf_mechanic	class_feature.twintracking	held	absent	starfinder-ability-names	impo
 sf_mechanic	class_feature.wirelesshack	held	absent	starfinder-ability-names	import
 sf_mechanic	credits.spent	2495502	2072840	starfinder-bulk-and-credits	import
 sf_mechanic	feat.skillfocus.engineering	held	absent	feat-target-not-resolved	import
-sf_mechanic	gear.10_alarm_artificial_charging_complex_computer_control_data_fake_firewall_hardened_iv_lockout_miniaturization_personality_secure_security_self_shell_specific_tier@equipped	1	absent	custom-name-cut-at-120-characters	import
 sf_mechanic	gear.10_alarm_artificial_charging_complex_computer_control_data_fake_firewall_hardened_iv_lockout_miniaturization_personality_secure_security_self_shell_specific_tier@equipped.weight	0	absent	gear-weight-not-read	import
-sf_mechanic	gear.10_alarm_artificial_complex_computer_control_data_fake_firewall_harde_lockout_personality_secure_shell_specific_tier@equipped	absent	1	custom-name-cut-at-120-characters	import
 sf_mechanic	gear.1_eyes_holographic_magitech_mk@equipped.weight	0	absent	gear-weight-not-read	import
 sf_mechanic	gear.2_adaptive_mk_serum@equipped.weight	0	absent	gear-weight-not-read	import
 sf_mechanic	gear.2_lenses_mk_prescient@carried.weight	0	absent	gear-weight-not-read	import
