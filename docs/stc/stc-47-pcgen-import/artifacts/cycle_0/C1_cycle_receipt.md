@@ -13,3 +13,6 @@ Card C1, lane main, tokens gate. Code commit 443fe9a425 on the lead's tree, deta
 - Does not cover: the publish at run time; already-published update files keep the old label; cargo metadata builds nothing; the Rust suites were not run (no .rs changed).
 - Fix stage (refuters' points): update-manifest.schema.json description now says 0.44 to 0.47 / 0.48; the write_release_manifest.py docstring says 0.44 to 0.47; release-pipeline.md stamp, version-file and tranche-base lines say 0.47; the fixture-freshness STALE_LABEL is 0.46.0-test; the interim notes sentence names the build label move. Retirement grep widened: `git grep -n -i -E '0\.46 stops|0\.4[0-9] stops' -- . ':!docs/stc' ':!docs/retro'` should print 0.
 - Not covered: cargo metadata --locked was not re-run in the fix stage (no Cargo change).
+
+## Run A2
+Merged origin/stc47/c1 (be84562106). Whole acceptance chain run as one script, npm clause per D-30; last line: `C1_OK` after `231/231 test files passed.` Not covered: the lead RED does not reproduce on this tree (expected). Locks lane-main, gate, build-2 taken.
