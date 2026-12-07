@@ -5,7 +5,7 @@
     "cost_gp": 82000.0,
     "description": "Usually carved from the heartwood of an ancient oak or other large tree, this staff allows use of the following spells:\n* Dispel magic (1 charge)\n* Resist energy (1 charge)\n* Shield (1 charge)\n* Dismissal (2 charges)\n* Lesser globe of invulnerability (2 charges)\n* Repulsion (3 charges)",
     "key": "Staff of Abjuration",
-    "name": "Staff",
+    "name": "Staff of Abjuration",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

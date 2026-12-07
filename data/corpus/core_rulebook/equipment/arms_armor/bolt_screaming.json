@@ -5,10 +5,16 @@
   "data": {
     "key": "Bolt (Screaming)",
     "category": "arms_armor",
-    "name": "Bolt (Base)",
+    "name": "Bolt, Screaming",
     "cost_gp": 267.0,
     "weight_lbs": 0.1,
-    "description": "These +2 bolts scream when fired, forcing all enemies of the wielder within 20 feet of the path of the bolt to succeed on a DC 14 Will save or become shaken. This is a mind-affecting fear effect."
+    "description": "These +2 bolts scream when fired, forcing all enemies of the wielder within 20 feet of the path of the bolt to succeed on a DC 14 Will save or become shaken. This is a mind-affecting fear effect.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Bolt (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_corrected_ingest",

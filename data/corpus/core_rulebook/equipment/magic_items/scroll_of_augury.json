@@ -5,7 +5,7 @@
     "cost_gp": 50.0,
     "description": "Learns whether an action will be good or bad.",
     "key": "Scroll of Augury",
-    "name": "Scroll",
+    "name": "Scroll of Augury",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

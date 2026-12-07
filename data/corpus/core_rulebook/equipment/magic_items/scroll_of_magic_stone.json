@@ -5,7 +5,7 @@
     "cost_gp": 25.0,
     "description": "Three stones gain +1 on attack, deal 1d6 +1 damage.",
     "key": "Scroll of Magic Stone",
-    "name": "Scroll",
+    "name": "Scroll of Magic Stone",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

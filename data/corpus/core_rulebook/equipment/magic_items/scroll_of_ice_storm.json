@@ -5,7 +5,7 @@
     "cost_gp": 700.0,
     "description": "Hail deals 5d6 damage in cylinder 40 ft. across.",
     "key": "Scroll of Ice Storm",
-    "name": "Scroll",
+    "name": "Scroll of Ice Storm",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

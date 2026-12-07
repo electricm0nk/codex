@@ -5,7 +5,7 @@
     "cost_gp": 4500.0,
     "description": "The subject becomes temporarily immune to poison.",
     "key": "Wand of Delay Poison",
-    "name": "Wand",
+    "name": "Wand of Delay Poison",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

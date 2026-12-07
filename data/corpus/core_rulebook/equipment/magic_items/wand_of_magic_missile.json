@@ -5,7 +5,7 @@
     "cost_gp": 750.0,
     "description": "1 to 5 missiles that do 1d4+1 damage each.",
     "key": "Wand of Magic Missile",
-    "name": "Wand",
+    "name": "Wand of Magic Missile",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

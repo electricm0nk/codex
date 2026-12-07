@@ -5,7 +5,7 @@
     "cost_gp": 4500.0,
     "description": "Upon the casting of this spell, complete silence prevails in the affected area.",
     "key": "Wand of Silence",
-    "name": "Wand",
+    "name": "Wand of Silence",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

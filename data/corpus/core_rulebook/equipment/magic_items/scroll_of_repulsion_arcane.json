@@ -5,7 +5,7 @@
     "cost_gp": 50.0,
     "description": "Creatures can't approach you.",
     "key": "Scroll of Repulsion (Arcane)",
-    "name": "Scroll",
+    "name": "Scroll of Repulsion (Arcane)",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

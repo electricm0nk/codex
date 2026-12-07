@@ -5,10 +5,16 @@
   "data": {
     "key": "Sword of Subtlety",
     "category": "arms_armor",
-    "name": "Short Sword (Base)",
+    "name": "Sword of Subtlety",
     "cost_gp": 22310.0,
     "weight_lbs": null,
-    "description": "A +1 short sword with a thin, dull gray blade, this weapon provides a +4 bonus on its wielder's attack and damage rolls when he is making a sneak attack with it."
+    "description": "A +1 short sword with a thin, dull gray blade, this weapon provides a +4 bonus on its wielder's attack and damage rolls when he is making a sneak attack with it.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Short Sword (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_corrected_ingest",

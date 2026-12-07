@@ -5,10 +5,16 @@
   "data": {
     "key": "Padded",
     "category": "arms_armor",
-    "name": "Padded Armor (Base)",
+    "name": "Padded Armor",
     "cost_gp": 5.0,
     "weight_lbs": null,
-    "description": "Little more than heavy, quilted cloth, this armor provides only the most basic protection."
+    "description": "Little more than heavy, quilted cloth, this armor provides only the most basic protection.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Padded Armor (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_inherited_copy",

@@ -5,7 +5,7 @@
     "cost_gp": 11250.0,
     "description": "Arrows deal +1d6 fire damage.",
     "key": "Wand of Flame Arrow",
-    "name": "Wand",
+    "name": "Wand of Flame Arrow",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

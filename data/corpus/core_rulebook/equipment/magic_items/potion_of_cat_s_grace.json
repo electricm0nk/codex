@@ -5,7 +5,7 @@
     "cost_gp": 300.0,
     "description": "+4 enhancement bonus to Dexterity for 3 minutes",
     "key": "Potion of Cat's Grace",
-    "name": "Potion",
+    "name": "Potion of Cat's Grace",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

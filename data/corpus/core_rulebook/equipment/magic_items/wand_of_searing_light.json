@@ -5,7 +5,7 @@
     "cost_gp": 11250.0,
     "description": "Ray deals 1d8/two levels damage (more against undead).",
     "key": "Wand of Searing Light",
-    "name": "Wand",
+    "name": "Wand of Searing Light",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

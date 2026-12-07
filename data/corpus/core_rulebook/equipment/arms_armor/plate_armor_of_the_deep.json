@@ -5,10 +5,16 @@
   "data": {
     "key": "Plate Armor of the Deep",
     "category": "arms_armor",
-    "name": "Full Plate (Base)",
+    "name": "Plate Armor of the Deep",
     "cost_gp": 24650.0,
     "weight_lbs": null,
-    "description": "This +1 full plate is decorated with a wave and fish motif. Although the armor remains as heavy and bulky as normal full plate, the wearer of plate armor of the deep is treated as unarmored for purposes of Swim checks. The wearer can breathe underwater and can converse with any water-breathing creature with a language."
+    "description": "This +1 full plate is decorated with a wave and fish motif. Although the armor remains as heavy and bulky as normal full plate, the wearer of plate armor of the deep is treated as unarmored for purposes of Swim checks. The wearer can breathe underwater and can converse with any water-breathing creature with a language.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Full Plate (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_corrected_ingest",

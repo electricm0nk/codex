@@ -5,7 +5,7 @@
     "cost_gp": 21000.0,
     "description": "Immunizes subject against poison, detoxifies venom in or on subject.",
     "key": "Wand of Neutralize Poison",
-    "name": "Wand",
+    "name": "Wand of Neutralize Poison",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

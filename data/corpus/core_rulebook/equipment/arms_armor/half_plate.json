@@ -5,10 +5,16 @@
   "data": {
     "key": "Half-Plate",
     "category": "arms_armor",
-    "name": "Half-Plate (Base)",
+    "name": "Half-Plate",
     "cost_gp": 600.0,
     "weight_lbs": null,
-    "description": "Combining elements of full plate and chainmail, half-plate includes gauntlets and a helm."
+    "description": "Combining elements of full plate and chainmail, half-plate includes gauntlets and a helm.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Half-Plate (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_inherited_copy",

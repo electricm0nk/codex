@@ -5,7 +5,7 @@
     "cost_gp": 1125.0,
     "description": "Moves object, attacks creature, or hurls object or creature.",
     "key": "Scroll of Telekinesis",
-    "name": "Scroll",
+    "name": "Scroll of Telekinesis",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

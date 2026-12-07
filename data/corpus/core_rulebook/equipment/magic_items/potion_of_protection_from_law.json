@@ -5,7 +5,7 @@
     "cost_gp": 50.0,
     "description": "+2 deflection bonus to AC, +2 resistance bonus to saves, gain protection from mental control and summoned creatures for 1 minute. Protects from attacks by lawful creatures only.",
     "key": "Potion of Protection from Law",
-    "name": "Potion",
+    "name": "Potion of Protection from Law",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

@@ -5,7 +5,7 @@
     "cost_gp": 375.0,
     "description": "This spell clouds the mind of a humanoid creature with 4 or fewer Hit Dice so that it takes no actions.",
     "key": "Wand of Daze",
-    "name": "Wand",
+    "name": "Wand of Daze",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

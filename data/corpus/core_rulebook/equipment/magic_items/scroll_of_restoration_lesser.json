@@ -5,7 +5,7 @@
     "cost_gp": 150.0,
     "description": "Dispels magical ability penalty or repairs 1d4 ability damage.",
     "key": "Scroll of Restoration (Lesser)",
-    "name": "Scroll",
+    "name": "Scroll of Lesser Restoration",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

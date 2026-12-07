@@ -5,7 +5,7 @@
     "cost_gp": 25.0,
     "description": "Ray causes 1d6 Str penalty + 1 per 2 levels.",
     "key": "Scroll of Ray of Enfeeblement",
-    "name": "Scroll",
+    "name": "Scroll of Ray of Enfeeblement",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

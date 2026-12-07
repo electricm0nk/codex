@@ -5,7 +5,7 @@
     "cost_gp": 21000.0,
     "description": "Harms and sickens good creatures (1d8 damage/2 levels).",
     "key": "Wand of Blight",
-    "name": "Wand",
+    "name": "Wand of Blight",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

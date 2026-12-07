@@ -5,7 +5,7 @@
     "cost_gp": 375.0,
     "description": "This spell causes a touched object to glow like a torch.",
     "key": "Wand of Light",
-    "name": "Wand",
+    "name": "Wand of Light",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

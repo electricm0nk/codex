@@ -5,7 +5,7 @@
     "cost_gp": 150.0,
     "description": "Frightens creatures of less than 6 HD.",
     "key": "Scroll of Scare",
-    "name": "Scroll",
+    "name": "Scroll of Scare",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

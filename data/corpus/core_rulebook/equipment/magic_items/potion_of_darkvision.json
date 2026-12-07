@@ -5,7 +5,7 @@
     "cost_gp": 300.0,
     "description": "Grants darkvision (60 ft.) for 3 hours",
     "key": "Potion of Darkvision",
-    "name": "Potion",
+    "name": "Potion of Darkvision",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

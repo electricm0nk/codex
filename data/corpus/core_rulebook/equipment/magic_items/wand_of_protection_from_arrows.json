@@ -5,7 +5,7 @@
     "cost_gp": 4500.0,
     "description": "The warded creature gains resistance to ranged weapons.",
     "key": "Wand of Protection from Arrows",
-    "name": "Wand",
+    "name": "Wand of Protection from Arrows",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

@@ -5,7 +5,7 @@
     "cost_gp": 3825.0,
     "description": "Inflict 10 damage/level to one creature/round.",
     "key": "Scroll of Implosion",
-    "name": "Scroll",
+    "name": "Scroll of Implosion",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

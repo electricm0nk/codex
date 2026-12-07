@@ -5,7 +5,7 @@
     "cost_gp": 750.0,
     "description": "Inflicts 3d8+5 points of damage",
     "key": "Potion of Inflict Serious Wounds",
-    "name": "Potion",
+    "name": "Potion of Inflict Serious Wounds",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

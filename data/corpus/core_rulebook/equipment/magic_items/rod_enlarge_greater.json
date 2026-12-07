@@ -5,7 +5,7 @@
     "cost_gp": 24500.0,
     "description": "The wielder can cast up to three spells per day that are enlarged as though using the Enlarge Spell feat.",
     "key": "Rod (Enlarge/Greater)",
-    "name": "Rod",
+    "name": "Greater Enlarge Metamagic Rod",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

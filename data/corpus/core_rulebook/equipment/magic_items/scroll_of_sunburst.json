@@ -5,7 +5,7 @@
     "cost_gp": 3000.0,
     "description": "Blinds all within 10 ft., deals 6d6 damage.",
     "key": "Scroll of Sunburst",
-    "name": "Scroll",
+    "name": "Scroll of Sunburst",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

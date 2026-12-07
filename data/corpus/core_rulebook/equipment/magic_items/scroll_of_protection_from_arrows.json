@@ -5,7 +5,7 @@
     "cost_gp": 150.0,
     "description": "Subject gains DR 10/magic against ranged attacks.",
     "key": "Scroll of Protection from Arrows",
-    "name": "Scroll",
+    "name": "Scroll of Protection from Arrows",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

@@ -5,7 +5,7 @@
     "cost_gp": 2275.0,
     "description": "Deals 3d8 damage + 1/level, affects 1 subject/level.",
     "key": "Scroll of Inflict Serious Wounds (Mass)",
-    "name": "Scroll",
+    "name": "Scroll of Mass Inflict Serious Wounds",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

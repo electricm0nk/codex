@@ -5,7 +5,7 @@
     "cost_gp": 1125.0,
     "description": "Cures 5d8 damage + 1/level and restores life to recently slain creatures.",
     "key": "Scroll of Breath of Life",
-    "name": "Scroll",
+    "name": "Scroll of Breath of Life",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

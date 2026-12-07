@@ -5,7 +5,7 @@
     "cost_gp": 150.0,
     "description": "Ranged touch attack deals 4d6 fire damage, + 1 ray/four levels (max 3).",
     "key": "Scroll of Scorching Ray",
-    "name": "Scroll",
+    "name": "Scroll of Scorching Ray",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

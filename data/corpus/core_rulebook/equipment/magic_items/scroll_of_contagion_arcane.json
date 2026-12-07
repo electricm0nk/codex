@@ -5,7 +5,7 @@
     "cost_gp": 700.0,
     "description": "Infects subject with chosen disease.",
     "key": "Scroll of Contagion (Arcane)",
-    "name": "Scroll",
+    "name": "Scroll of Contagion (Arcane)",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

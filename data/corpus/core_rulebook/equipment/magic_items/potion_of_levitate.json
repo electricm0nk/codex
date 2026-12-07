@@ -5,7 +5,7 @@
     "cost_gp": 300.0,
     "description": "Levitate up or down for 3 minutes",
     "key": "Potion of Levitate",
-    "name": "Potion",
+    "name": "Potion of Levitate",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

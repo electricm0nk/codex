@@ -5,7 +5,7 @@
     "cost_gp": 750.0,
     "description": "An invisible but tangible field of force surrounds the subject of a mage armor spell, providing a +4 armor bonus to AC.",
     "key": "Wand of Mage Armor",
-    "name": "Wand",
+    "name": "Wand of Mage Armor",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

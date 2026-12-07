@@ -5,7 +5,7 @@
     "cost_gp": 50.0,
     "description": "Cures 1d8+1 points of damage",
     "key": "Potion of Cure Light Wounds",
-    "name": "Potion",
+    "name": "Potion of Cure Light Wounds",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

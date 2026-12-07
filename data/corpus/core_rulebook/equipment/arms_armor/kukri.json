@@ -5,10 +5,16 @@
   "data": {
     "key": "Kukri",
     "category": "arms_armor",
-    "name": "Kukri (Base)",
+    "name": "Kukri",
     "cost_gp": 8.0,
     "weight_lbs": null,
-    "description": "A kukri is a curved blade, about 1 foot in length."
+    "description": "A kukri is a curved blade, about 1 foot in length.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Kukri (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_inherited_copy",

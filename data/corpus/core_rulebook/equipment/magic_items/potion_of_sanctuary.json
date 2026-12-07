@@ -5,7 +5,7 @@
     "cost_gp": 50.0,
     "description": "Opponent must succed at a DC 11 Will save to attack target for 1 round",
     "key": "Potion of Sanctuary",
-    "name": "Potion",
+    "name": "Potion of Sanctuary",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

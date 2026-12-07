@@ -5,7 +5,7 @@
     "cost_gp": 300.0,
     "description": "Grants concealment (20%% miss chance) for 3 minutes",
     "key": "Potion of Blur",
-    "name": "Potion",
+    "name": "Potion of Blur",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

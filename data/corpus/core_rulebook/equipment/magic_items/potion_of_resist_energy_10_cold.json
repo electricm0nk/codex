@@ -5,7 +5,7 @@
     "cost_gp": 300.0,
     "description": "Grants cold resistance 10 for 30 minutes.",
     "key": "Potion of Resist Energy 10 (Cold)",
-    "name": "Potion",
+    "name": "Potion of Resist Cold",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

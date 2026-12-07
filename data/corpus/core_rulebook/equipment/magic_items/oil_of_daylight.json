@@ -5,7 +5,7 @@
     "cost_gp": 750.0,
     "description": "Object radiates light out to a 20-foot radius for 3 minutes.",
     "key": "Oil of Daylight",
-    "name": "Potion",
+    "name": "Oil of Daylight",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

@@ -5,7 +5,7 @@
     "cost_gp": 375.0,
     "description": "This spell summons one handheld musical instrument of your choice.",
     "key": "Wand of Summon Instrument",
-    "name": "Wand",
+    "name": "Wand of Summon Instrument",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

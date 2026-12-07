@@ -5,7 +5,7 @@
     "cost_gp": 700.0,
     "description": "Subject is immune to one spell per 4 levels.",
     "key": "Scroll of Spell Immunity",
-    "name": "Scroll",
+    "name": "Scroll of Spell Immunity",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

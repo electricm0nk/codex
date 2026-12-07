@@ -5,7 +5,7 @@
     "cost_gp": 700.0,
     "description": "Transfer spells to subject.",
     "key": "Scroll of Imbue with Spell Ability",
-    "name": "Scroll",
+    "name": "Scroll of Imbue with Spell Ability",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

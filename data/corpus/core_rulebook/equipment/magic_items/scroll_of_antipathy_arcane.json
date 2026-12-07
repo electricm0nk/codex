@@ -5,7 +5,7 @@
     "cost_gp": 3000.0,
     "description": "Object or location affected by spell repels certain creatures.",
     "key": "Scroll of Antipathy (Arcane)",
-    "name": "Scroll",
+    "name": "Scroll of Antipathy (Arcane)",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

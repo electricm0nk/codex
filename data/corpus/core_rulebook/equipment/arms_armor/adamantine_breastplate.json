@@ -5,10 +5,16 @@
   "data": {
     "key": "Adamantine Breastplate",
     "category": "arms_armor",
-    "name": "Breastplate (Base)",
+    "name": "Adamantine Breastplate",
     "cost_gp": 10200.0,
     "weight_lbs": null,
-    "description": "This nonmagical breastplate is made of adamantine, giving its wearer damage reduction of 2/--."
+    "description": "This nonmagical breastplate is made of adamantine, giving its wearer damage reduction of 2/--.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Breastplate (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_corrected_ingest",

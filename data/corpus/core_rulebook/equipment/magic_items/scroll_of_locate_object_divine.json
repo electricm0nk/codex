@@ -5,7 +5,7 @@
     "cost_gp": 375.0,
     "description": "Senses direction toward object (specific or type).",
     "key": "Scroll of Locate Object (Divine)",
-    "name": "Scroll",
+    "name": "Scroll of Locate Object (Divine)",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

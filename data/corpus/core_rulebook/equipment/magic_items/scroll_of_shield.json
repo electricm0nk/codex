@@ -5,7 +5,7 @@
     "cost_gp": 25.0,
     "description": "Invisible disc gives +4 to AC, blocks magic missiles.",
     "key": "Scroll of Shield",
-    "name": "Scroll",
+    "name": "Scroll of Shield",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

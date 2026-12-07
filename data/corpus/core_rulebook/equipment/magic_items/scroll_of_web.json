@@ -5,7 +5,7 @@
     "cost_gp": 150.0,
     "description": "Fills 20-ft.-radius spread with sticky spiderwebs that can grapple foes and impair movement.",
     "key": "Scroll of Web",
-    "name": "Scroll",
+    "name": "Scroll of Web",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

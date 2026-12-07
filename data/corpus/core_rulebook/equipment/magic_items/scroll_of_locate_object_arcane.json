@@ -5,7 +5,7 @@
     "cost_gp": 150.0,
     "description": "Senses direction toward object (specific or type).",
     "key": "Scroll of Locate Object (Arcane)",
-    "name": "Scroll",
+    "name": "Scroll of Locate Object (Arcane)",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

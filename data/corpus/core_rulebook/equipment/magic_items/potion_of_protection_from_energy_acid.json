@@ -5,7 +5,7 @@
     "cost_gp": 750.0,
     "description": "Grants immunity to acid for 50 minutes or until 60 points of acid damage have been prevented",
     "key": "Potion of Protection from Energy (Acid)",
-    "name": "Potion",
+    "name": "Potion of Protection from Acid",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

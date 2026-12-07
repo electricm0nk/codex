@@ -5,7 +5,7 @@
     "cost_gp": 11250.0,
     "description": "1d6 damage per level, 20-ft. radius.",
     "key": "Wand of Fireball",
-    "name": "Wand",
+    "name": "Wand of Fireball",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

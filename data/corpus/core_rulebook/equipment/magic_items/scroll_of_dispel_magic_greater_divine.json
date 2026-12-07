@@ -5,7 +5,7 @@
     "cost_gp": 1650.0,
     "description": "As dispel magic, but with multiple targets.",
     "key": "Scroll of Dispel Magic (Greater) (Divine)",
-    "name": "Scroll",
+    "name": "Scroll of Greater Dispel Magic (Divine)",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

@@ -5,7 +5,7 @@
     "cost_gp": 4500.0,
     "description": "The transmuted creature becomes more graceful, agile, and coordinated granting a +4 enhancement bonus to Dexterity.",
     "key": "Wand of Cat's Grace",
-    "name": "Wand",
+    "name": "Wand of Cat's Grace",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

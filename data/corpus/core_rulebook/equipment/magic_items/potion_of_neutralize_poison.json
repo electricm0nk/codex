@@ -5,7 +5,7 @@
     "cost_gp": 750.0,
     "description": "Detoxify any sort of venom with a caster level check at +5",
     "key": "Potion of Neutralize Poison",
-    "name": "Potion",
+    "name": "Potion of Neutralize Poison",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

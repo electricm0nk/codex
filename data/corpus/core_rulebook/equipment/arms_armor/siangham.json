@@ -5,10 +5,16 @@
   "data": {
     "key": "Siangham",
     "category": "arms_armor",
-    "name": "Siangham (Base)",
+    "name": "Siangham",
     "cost_gp": 3.0,
     "weight_lbs": null,
-    "description": "This weapon is a handheld shaft fitted with a pointed tip for stabbing foes."
+    "description": "This weapon is a handheld shaft fitted with a pointed tip for stabbing foes.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Siangham (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_inherited_copy",

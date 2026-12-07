@@ -5,7 +5,7 @@
     "cost_gp": 11250.0,
     "description": "One subject/level takes only one action/round, -1 to AC, Reflex saves, and attack rolls.",
     "key": "Wand of Slow",
-    "name": "Wand",
+    "name": "Wand of Slow",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

@@ -5,7 +5,7 @@
     "cost_gp": 4500.0,
     "description": "An arrow of acid springs from your hand and speeds to its target dealing 2d4 points of acid damage.",
     "key": "Wand of Acid Arrow",
-    "name": "Wand",
+    "name": "Wand of Acid Arrow",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

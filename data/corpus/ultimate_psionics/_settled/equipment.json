@@ -1940,7 +1940,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Companion Stone of [NAME]",
+        "name": "Companion Stone (Diplomacy)",
         "skill_check_bonus": {
           "bonus": 4,
           "skill": "Diplomacy"
@@ -1988,7 +1988,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Companion Stone of [NAME]",
+        "name": "Companion Stone (Electrical Protection)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -2032,7 +2032,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Companion Stone of [NAME]",
+        "name": "Companion Stone (Far Sight)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -2071,7 +2071,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Companion Stone of [NAME]",
+        "name": "Companion Stone (Fire)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -2110,7 +2110,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Companion Stone of [NAME]",
+        "name": "Companion Stone (Fortify)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -2149,7 +2149,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Companion Stone of [NAME]",
+        "name": "Companion Stone (Truthful Dealings)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -15785,7 +15785,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Ioun Stone, [NAME]",
+        "name": "Ioun Stone (Dull Grey)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -15824,7 +15824,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Ioun Stone, [NAME]",
+        "name": "Ioun Stone (Green and White)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -15863,7 +15863,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Ioun Stone, [NAME]",
+        "name": "Ioun Stone (Rainbow)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -16111,7 +16111,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Meld Stone of the [NAME]",
+        "name": "Meld Stone (Alchemist)",
         "skill_check_bonus": {
           "bonus": 8,
           "skill": "Craft (Alchemy)"
@@ -16174,7 +16174,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Meld Stone of the [NAME]",
+        "name": "Meld Stone (Inflitrator)",
         "skill_check_bonus": {
           "bonus": 8,
           "skill": "Bluff"
@@ -16227,7 +16227,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Meld Stone of the [NAME]",
+        "name": "Meld Stone (Nimble Trickster)",
         "skill_check_bonus": {
           "bonus": 6,
           "skill": "Escape Artist,Stealth"
@@ -18287,7 +18287,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "True Psicrown of the [NAME]",
+        "name": "Psicrown (Astral Legion)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -18326,7 +18326,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Lesser Psicrown of the [NAME]",
+        "name": "Psicrown (Beast)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -18365,7 +18365,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Greater Psicrown of the [NAME]",
+        "name": "Psicrown (Cautious Warrior)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -18404,7 +18404,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Greater Psicrown of the [NAME]",
+        "name": "Psicrown (Discerning Watcher)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -18443,7 +18443,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Greater Psicrown of the [NAME]",
+        "name": "Psicrown (Dominator)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -18482,7 +18482,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "True Psicrown of the [NAME]",
+        "name": "Psicrown (Evader)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -18521,7 +18521,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Lesser Psicrown of [NAME]",
+        "name": "Psicrown (Fiery Ruin)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -18560,7 +18560,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "True Psicrown of [NAME]",
+        "name": "Psicrown (Force and Fire)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -18599,7 +18599,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "True Psicrown of [NAME]",
+        "name": "Psicrown (Kinetic Control)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -18755,7 +18755,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Greater Psicrown of the [NAME]",
+        "name": "Psicrown (Temporal Juggler)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -18794,7 +18794,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Lesser Psicrown of the [NAME]",
+        "name": "Psicrown (Traveler)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -19018,7 +19018,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Psionatrix of [NAME]",
+        "name": "Psionatrix (Clairsentience)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -19057,7 +19057,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Psionatrix of [NAME]",
+        "name": "Psionatrix (Metacreativity)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -19096,7 +19096,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Psionatrix of [NAME]",
+        "name": "Psionatrix (Psychokinesis)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -19135,7 +19135,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Psionatrix of [NAME]",
+        "name": "Psionatrix (Psychometabolism)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -19174,7 +19174,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Psionatrix of [NAME]",
+        "name": "Psionatrix (Psychoportation)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -19213,7 +19213,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Psionatrix of [NAME]",
+        "name": "Psionatrix (Telepathy)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -19252,7 +19252,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Psionic Restraint, [NAME]",
+        "name": "Psionic Restraint (Average)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -19291,7 +19291,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Psionic Restraint, [NAME]",
+        "name": "Psionic Restraint (Damping)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -19330,7 +19330,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Psionic Restraint, [NAME]",
+        "name": "Psionic Restraint (Greater)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -19369,7 +19369,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Psionic Restraint, [NAME]",
+        "name": "Psionic Restraint (Lesser)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -19447,7 +19447,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Skin of the [NAME]",
+        "name": "Psychoactive Skin (Chameleon)",
         "skill_check_bonus": {
           "bonus": 10,
           "skill": "Stealth"
@@ -19495,7 +19495,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Skin of the [NAME]",
+        "name": "Psychoactive Skin (Claw)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -19534,7 +19534,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Skin of the [NAME]",
+        "name": "Psychoactive Skin (Defender)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -19573,7 +19573,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Skin of [NAME]",
+        "name": "Psychoactive Skin (Fiery Response)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -19612,7 +19612,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Skin of the [NAME]",
+        "name": "Psychoactive Skin (Hero)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -19672,7 +19672,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Skin of [NAME]",
+        "name": "Psychoactive Skin (Iron)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -19711,7 +19711,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Skin of [NAME]",
+        "name": "Psychoactive Skin (Nimbleness)",
         "skill_check_bonus": {
           "bonus": 10,
           "skill": "Acrobatics"
@@ -19759,7 +19759,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Skin of [NAME]",
+        "name": "Psychoactive Skin (Proteus)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -19798,7 +19798,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Skin of the [NAME]",
+        "name": "Psychoactive Skin (Psion)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": 21,
         "stat_effect": {
@@ -19842,7 +19842,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Skin of the [NAME]",
+        "name": "Psychoactive Skin (Spider)",
         "skill_check_bonus": {
           "bonus": 20,
           "skill": "Climb"
@@ -19890,7 +19890,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Skin of the [NAME]",
+        "name": "Psychoactive Skin (Troll)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -20406,7 +20406,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Setting Stone of [NAME]",
+        "name": "Setting Stone (Invigoration)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -20445,7 +20445,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Setting Stone of [NAME]",
+        "name": "Setting Stone (Kenosis)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -20484,7 +20484,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Setting Stone of [NAME]",
+        "name": "Setting Stone (Power Echo (3rd))",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -20523,7 +20523,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Setting Stone of [NAME]",
+        "name": "Setting Stone (Power Echo (6th))",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -20562,7 +20562,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Setting Stone of [NAME]",
+        "name": "Setting Stone (Power Echo (9th))",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -20601,7 +20601,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Setting Stone of [NAME]",
+        "name": "Setting Stone (Reconstruction)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
