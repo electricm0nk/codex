@@ -37,6 +37,7 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
 | A (`runTag: rA`) | 2026-12-06, after the Run 0 PR #439 merged as `354fa5e310` | `artifacts/cycle_0/workflow.js` at this commit | E0.5, E0.P, E1.1 to E1.7, E1.MC, E2.2 to E2.6, E2.MC | `wf_da655485-642` |
 | A, second run (`runTag: rA2`) | 2026-12-06, after `wf_da655485-642` returned (14 complete; E1.MC blocked-escalated) | `artifacts/cycle_0/workflow.js` at this commit | E0.6, E2.7 (the two cards E1.MC found) | `wf_5bd7cc8f-c60` |
 | A, third run (`runTag: rA3`) | 2026-12-06, after the operator's second ruling | `artifacts/cycle_0/workflow.js` at this commit | E2.MC | `wf_2483adb3-304` |
+| B (`runTag: rB`) | 2026-12-07, a new session, `START=E3.1`; Q-1 and Q-2 answered | `artifacts/cycle_0/workflow.js` at `9e58865fe6` | E3.1 to E3.5, E3.MC (lane `engine`); E4.1 to E4.3, E4.MC (lane `packa`); E5.1 to E5.6, E5.MC (lane `import`) | `wf_46ded78e-a0a` |
 
 **Run A closed 2026-12-06** (E2.MC `complete`, `d3016afe29`; checked by the lead from `git log origin/tranche-46`, the receipt and the board). Report, the 1.5 rule and the 7-day rule: `artifacts/epic_0/run-plan.md §8` (no stop). Resume receipt: `artifacts/epic_2/runA_resume_receipt.md`. Next: Run B, a new session, a new run, `START=E3.1`; lane `packa` waits for Q-1 and Q-2 (Q-1 given 2026-12-07: lane `packa` starts with E4.1).
 
