@@ -15,10 +15,10 @@ status: launched 2026-12-06
 | Epic | Cards | Complete | Status |
 |---|---|---|---|
 | C package and chores | 2 | 2 | complete |
-| E0 instruments | 9 | 8 | in progress (E0.7 discovered by E4.MC) |
+| E0 instruments | 11 | 8 | in progress (E0.7 discovered by E4.MC; E0.8, E0.9 by E3.MC) |
 | E1 the pack rules | 8 | 8 | complete |
-| E2 the checker | 10 | 10 | complete (E2.8 discovered by E3.1, E2.9 by E4.1) |
-| E3 the formula-sheet engine | 6 | 5 | in progress (E3.MC left) |
+| E2 the checker | 11 | 10 | open (E2.8 discovered by E3.1, E2.9 by E4.1; E2.10 by E3.MC) |
+| E3 the formula-sheet engine | 7 | 6 | open (E3.MC complete; E3.6 discovered by E3.MC) |
 | E4 Pack A meets the rules | 5 | 4 | in progress (E4.MC complete; E4.4 discovered by E4.MC) |
 | E5 the app gets packs | 11 | 7 | open (E5.MC complete; E5.7, E5.8, E5.9, E5.10 discovered by E5.MC) |
 | E6 a character from a pack | 6 | 0 | not started |
@@ -212,6 +212,7 @@ come, the operator runs (the real repo value is given in chat only, never writte
 | E4.3 | 2026-12-07 | complete | (this commit); Pack A `main` and tag `v0.2.0` `9714c6ed2af1` | `artifacts/epic_4/E4.3_cycle_receipt.md` |
 | E5.MC | 2026-12-07 | complete | `d44189ba90` + (this commit) | `artifacts/epic_5/E5.MC_cycle_receipt.md` |
 | E4.MC | 2026-12-07 | complete | (this commit); Pack A read only at `v0.2.0` `9714c6ed2af1`. Audits after the local commit: OK_NO_BUNDLE_TAGS; OK_NO_TOKENS · OK_NO_NOOP_HANDLERS · OK_NO_MOCK_LEAKS · OK_NO_WOULD_STRINGS; `name-terms` PASS; push-guard scan exit 0 | `artifacts/epic_4/E4.MC_cycle_receipt.md` |
+| E3.MC | 2026-12-07 | complete | (this commit); no code change; full verify at `47aab7f89a` | `artifacts/epic_3/E3.MC_cycle_receipt.md` |
 
 ## Epic reports
 
@@ -375,6 +376,52 @@ come, the operator runs (the real repo value is given in chat only, never writte
   (231, measured 233) in `scripts/verify-baselines.env` are stale (token `gate`); the four new cards are in no
   card's `Depends on` and not in `workflow.js`; guest test-01 was full (77G of 77G) and was reset by this card.
   Timings for the Run C projection are in the receipt.
+
+### E3 / Run B (E3.MC, 2026-12-07; base `47aab7f89a`)
+
+- **Cards:** epic E3 has 7 (E3.1 – E3.5, E3.MC, and E3.6 discovered here): 6 complete, E3.6 `todo` (Run C). Run B
+  has 19: 19 complete with this card. Commands: the Re-derive awk under `## Summary`; the per-run awk in
+  `artifacts/epic_3/E3.MC_cycle_receipt.md`.
+- **On `tranche-46` after E3:** the engine crate `formula-sheet`: formulas (parse and compute, a die as print
+  text), effects (`add`, `set`, `when`, `cap`, `minimum`; `sum` and `highest`), two-value tracks, worn gear and
+  slot containers, and a whole pack's explanation rows `{id, label, value, parts}` (10 files, 2,892 added lines,
+  `git diff --stat 031c5084b4...HEAD -- crates/formula-sheet Cargo.lock docs/packs/example_expected_rows.json |
+  tail -1`; 55 tests, 54 in the gate and 1 local Pack A test). The app does not call it yet (0 callers outside the
+  crate; E6.1).
+- **The acceptance holds:** `PASS  packs-full  (codex-pack: 83 passed across 9 suites;formula-sheet: 54 passed
+  across 6 suites)`, on guest test-02 and in the full verify. Pack A, local: `11 derived values with a formula; 11
+  computed; 0 errors`.
+- **Verified:** the full verify at `47aab7f89a` on guest test-01 after a reset: 53 PASS of 53 stages, `RESULT:
+  PASS`, 0 `test result: FAILED` lines; `root-lib 3284`, `root-full 6969`, `ingest-full 1856`, `desktop 1598`,
+  `slow` 99 + 277, `frontend-test 233/233`, `clippy` 0 warnings. It was run, not taken from E5.MC's, because the
+  two trees differ by `crates/codex-pack` (E2.8, E2.9), which the desktop links. The tip then gained E5.MC's 5
+  files under `apps/desktop`; E5.MC ran the 10 stages they reach, and E3 has no file there, so nothing was
+  repeated. The joined tree's full verify is E6.MC's. Crate clippy and fmt: clean. The pack script tests with
+  Pack A: `Ran 40 tests`, `OK`. The identifier and four-check audits over the whole branch diff: every `OK_*`.
+- **E2.8, the engine and the checker:** they agree on a die in a `when` (both refuse the planted case). **Found:**
+  they do not agree on a die in the five other fields that give a number (an effect's `value`, `cap`, `minimum`;
+  a track's `max`; a container's `slots`): the checker passes each, the engine gives an error line and, for the
+  track and the container, no row (5 `NO` of 9 planted cases, `artifacts/epic_3/e3.mc/die_probe.tsv`). Pack A has
+  none (0 of 117 effect values). Card **E2.10**.
+- **Found:** a row's parts do not give its value when an effect's cap or minimum binds, or two sets meet (3 `NO`
+  of 3, `artifacts/epic_3/e3.mc/cap_probe.tsv`); the sheet may not derive the missing part (R-7). Card **E3.6**
+  (before E6.3 reads the parts).
+- **Every E3 "Does not cover" item names a card or a reason:** 36 items in 5 receipts; 2 had neither and are the
+  two cards above. The table is in the receipt.
+- **Corrected:** the expected-rows path in E3.5's and E6.3's card lines and in the write-scope table (the file is
+  `docs/packs/example_expected_rows.json`); the card count in `epic-breakdown.md`'s header (55 when the board had
+  56; 66 now).
+- **Retro, read by class:** a cargo command started at the 3-cargo limit 5 times in Run B (E3.1, E3.3, E3.4, E3.5,
+  E4.1) under 4 different keys, and a test guest was out of disk 3 times under 2 keys; the summary shows no key
+  of either class above 2. Guest test-02 stayed full from 14:15Z to 19:49Z: 24 door runs of every package fell to
+  this box (29,998 s). Cards **E0.8** (the limit becomes a gate, one key) and **E0.9** (the door resets a full
+  guest). Counts and commands: the receipt.
+- **Measured timings:** in the receipt, under "For the Run C projection" (full verify 7,165 s with the reset).
+- **Sweep:** this card's 3 log files are removed. The lane's build folder `$HOME/cargo-target/stc46-engine` (984M)
+  is kept: lane `engine` has E3.6 left. The tree and branch are kept; E7.1 sweeps them.
+- **Run B:** all three merge checks are done (E4.MC, E5.MC, this card). 10 cards were discovered for Run C (E0.7,
+  E0.8, E0.9, E2.10, E3.6, E4.4, E5.7 – E5.10); none is in another card's `Depends on` yet (the lead's). The Run C
+  projection is the lead's (`artifacts/epic_0/run-plan.md` is not edited by this card).
 
 ## Open blockers
 

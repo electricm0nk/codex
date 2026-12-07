@@ -6,7 +6,7 @@ slug: rule-packs
 canonical_branch: tranche-46
 artifact_type: epic-breakdown
 date: 2026-12-05
-status: launched — 62 cards (51 at authoring; E0.5 discovered by E0.MC, E0.6 and E2.7 by E1.MC, 2026-12-06; E2.8 by E3.1, E2.9 by E4.1, E5.7, E5.8, E5.9 and E5.10 by E5.MC, E0.7 and E4.4 by E4.MC, 2026-12-07)
+status: launched — 66 cards (51 at authoring; E0.5 discovered by E0.MC, E0.6 and E2.7 by E1.MC, 2026-12-06; E2.8 by E3.1, E2.9 by E4.1, E5.7, E5.8, E5.9 and E5.10 by E5.MC, E0.7 and E4.4 by E4.MC, E0.8, E0.9, E2.10 and E3.6 by E3.MC, 2026-12-07)
 ---
 
 # STC-46 Epic Breakdown
@@ -151,6 +151,45 @@ arguments (it names no package). A test named by what it checks, with its invent
 card named (exit 0), and a commit that touches an unlisted file (exit non-zero); its `Ran N tests` line is quoted;
 `workflow-instruction.md §6` step 9 names the command.
 **RED:** no script in `scripts/` reads a receipt's `Does not cover` field.
+
+### E0.8 — A cargo command at the limit waits or is refused (discovered by E3.MC)
+The 3-cargo limit is a line in every dispatch prompt ("`pgrep -x cargo` must print < 3"). In Run B it was broken 5
+times: E3.1, E3.3, E3.4, E3.5 and E4.1 each started a cargo command while 3 or more ran, and four of them had
+printed the count in the same command without acting on it. The 5 incidents carry 4 different recurrence keys
+(`cargo-limit-check-not-gating`, `cargo-limit-checked-not-gated`, `cargo-limit-ungated` twice,
+`cargo-slot-not-gated`), so `scripts/retro.py summary` never showed one key at 5 (the count command is in
+`artifacts/epic_3/E3.MC_cycle_receipt.md`, "Retro summary"). A warning is not a control (`AGENTS.md` rule 8;
+`workflow-instruction.md §10` step 1: more than twice). The door already waits (`scripts/run_tests.sh`, its loop
+on `MAX_CARGO`); the open path is a `cargo` started in a lane shell outside the door. The control: such a `cargo`
+waits for a slot, with a limit, or exits non-zero at the limit (for example a `cargo` function that
+`scripts/compile-cache.sh` defines, since every lane sources it before any cargo command, and that the door and
+`scripts/verify.sh` pass through). `workflow-instruction.md §2.1` then names the control in place of the warning,
+and one recurrence key, `cargo-limit`. A test named by what it checks, with its inventory row. **Write scope:**
+`scripts/compile-cache.sh`; `scripts/run_tests.sh`; the test under `scripts/tests/`;
+`docs/testing/test-inventory.*`; `workflow-instruction.md §2.1`. No `gate` file is touched. Lane `main`, Run C.
+**Acceptance:** with 3 processes named `cargo` running, a `cargo` call in a shell that sourced
+`scripts/compile-cache.sh` does not start its work (it exits non-zero, or waits to its limit and then does); with 2
+running it starts; a run through the door is not held twice; the test's `Ran N tests` line is quoted. **RED:** that
+test fails: with 3 running, the call starts.
+
+### E0.9 — The door resets a guest that is out of disk (discovered by E3.MC)
+When the door (`scripts/run_tests.sh`) cannot send the tree to a guest it runs the command on this box and writes
+`sync failed` for that guest in the result file. In Run B the cause was a full guest disk 3 times (incident keys
+`guest-disk-full` once, E5.4; `disk-full` twice, E5.MC on test-01 and E3.MC on test-02). Nothing cleared test-02
+between E5.4's report and E3.MC's reset: 24 door runs of every package on this box, from 14:15:50Z to 19:49:16Z on
+2026-12-07, carry `sync failed` for it and ran here instead, 29,998 s of local run time under the 3-cargo limit
+(command: Python over `~/.local/state/codex-run-tests/results/*.json`, rows from `2026-12-07T13:23:41Z` whose
+`guests` value for a guest holds `sync`; count, first and last `start`, sum of `seconds`). Each agent logged it or
+did not see it; the reset that clears it (`--clean`) was run by hand twice. More than twice is a missing mechanism
+(`AGENTS.md` rule 8, whose own example is `disk-full`). The control: when a send fails, the door reads the guest's
+free space; under a limit, and with no cargo process on the guest, it resets the guest once by its own `--clean`
+path and sends again; when it still cannot, it runs here as today and the result file's reason says the guest is
+out of disk. `--usage` counts those runs. **Write scope:** `scripts/run_tests.sh`; `scripts/tests/test_run_tests.py`;
+`docs/testing/test-inventory.*` (the row's purpose text). No `gate` file is touched. Lane `main`, Run C.
+**Acceptance:** `python3 -m unittest scripts/tests/test_run_tests.py` passes with cases, against a stand-in guest:
+a failed send with the disk under the limit resets once and the command then runs on the guest; a failed send with
+the disk free does not reset; a guest with a cargo process is not reset; the `Ran N tests` line is quoted.
+**RED:** the first case fails: the door runs the command here and resets nothing.
 
 ### E0.P — Run plan
 `artifacts/epic_0/run-plan.md`: per run, cards, lanes, a time projection from E0.3's timings.
@@ -299,6 +338,27 @@ field `Data: a printed sentence.` (0 errors) and a field `data:text/plain,x` (ex
 `codex-pack-check src` in the Pack A checkout prints 0 web-address lines (local). **RED:** that test fails (1 error
 for the sentence); the Pack A run prints 1 web-address line (E4.1's receipt).
 
+### E2.10 — The checker refuses a die where the engine computes a number (discovered by E3.MC)
+The engine never rolls (D-15). It prints a die only for a derived value's `formula` (and each `by_choice`
+formula): there the row's value is print text. Every other formula field must give a number, so the engine refuses
+a die in an effect's `value`, `cap` or `minimum` (`Effect::new`), in a track's `max` (`Track::new`) and in a
+container's `slots` (`SlotContainer::new`): the effect is dropped with an error line; the track or the container
+gives an error line and no row. The checker's `parse_formula` passes a top-level die in all five fields, and
+`formulas.md` "Dice" says a top-level die is legal in a formula, with no word on the field. So a pack the checker
+passes can lose a row in the app. Shown by running both programs on 9 planted copies of the example pack:
+5 `NO` of 9 (`artifacts/epic_3/e3.mc/die_probe.tsv`; the `when` case agrees since E2.8; the derived-value case
+agrees). E3.2's receipt named the effect half under "Does not cover" with no card. Pack A holds none today (local
+count: 0 of 117 effect values, 0 of 1 container, no track). The checker gains the refusal (one `LinkError::Formula`
+at the field, its `Fix:` line, its `safety.md` row), and `formulas.md` ("Where a formula may stand", "Dice") says a
+die stands only in a derived value's `formula` or `by_choice` formula. This follows E2.8: the page and the checker
+move to the engine, because a number field cannot print a die. **Write scope:** `crates/codex-pack/**`;
+`docs/packs/formulas.md`; `docs/packs/safety.md`; `docs/testing/test-inventory.*`. Lane `checker`, Run C.
+**Acceptance:** `cargo test --locked -p codex-pack` passes with a test that plants `d6 + 1` in each of the five
+fields of the example pack and gets exactly one error line naming that field each time, and 0 errors for
+`d20 + NRV` as a derived value's `formula`; `test_pack_rule_docs` passes; the probe
+(`artifacts/epic_3/e3.mc/die_probe.py`, with `engine_runner.rs` built as its header says) prints 0 `NO` of 9.
+**RED:** that test fails (0 errors for each of the five planted packs); the probe prints 5 `NO` of 9.
+
 ### E2.MC — Merge check (fable)
 R-18 both ways (every rule has a check; every check is in the docs); clippy; retro summary; closes Run A.
 
@@ -323,8 +383,27 @@ Worn-gear field reads; slot containers.
 
 ### E3.5 — Explanation rows for a whole pack
 Compute every ability, derived value and track of a character into rows `{id, label, value, parts}`.
-**Acceptance:** the example pack's sample character gives the rows in `docs/packs/example/expected_rows.json`;
+**Acceptance:** the example pack's sample character gives the rows in `docs/packs/example_expected_rows.json`
+(beside the pack folder: every file in it is a pack member; E3.5's correction);
 Pack A's 13 formulas compute for a sample build (local, `$CODEX_PACK_A_DIR`; counts in the receipt).
+
+### E3.6 — A row's parts account for its value under a cap, a minimum or two sets (discovered by E3.MC)
+An explanation row is `{id, label, value, parts}`, and the sheet tab and the print show its parts and derive no
+number (R-7). `apply_effects` bounds a value by the lowest `cap` and the highest `minimum` of the effects on it,
+and takes the largest of several `set`s; `Ctx::effect_parts` (`crates/formula-sheet/src/rows.rs`) lists every add
+and every set and never a bound. So the parts do not give the value in 3 of 3 planted cases on the example pack
+(`artifacts/epic_3/e3.mc/cap_probe.tsv`): base 10 and `+5` under a cap of 12 show `10`, `+5` and the value 12;
+`-8` under a minimum of 6 shows `10`, `-8` and the value 6; two sets show `= 3` and `= 7` and the value 7. E3.5's
+receipt named the cap and minimum half and gave it to E6.3 or E6.4, which may not derive a part the engine does
+not give (R-7). No example or Pack A record has an effect `cap` or `minimum` today (0 of 117 Pack A effects; local
+count), and E4.4 may write 12 of them. The row gains one part for the bound that changed the value (`cap` or
+`minimum`, with the bound's value, as a derived value's own `minimum` already does), and shows only the set that
+counts. A track's max row (`<track>.max` effects) gets the same parts. **Write scope:** `crates/formula-sheet/**`;
+`docs/testing/test-inventory.*` (purpose text). Lane `engine`, Run C, before E6.3 reads the parts.
+**Acceptance:** `cargo test --locked -p formula-sheet rows_` passes with one case each for a cap that binds, a
+minimum that binds, a cap that does not bind (no part) and two sets; the example pack's expected rows are unchanged;
+`python3 -I artifacts/epic_3/e3.mc/cap_probe.py …` prints 0 `NO` of 3; `bash scripts/verify.sh --only packs-full`
+passes. **RED:** those cases fail; the probe prints 3 `NO` of 3.
 
 ### E3.MC — Merge check (fable)
 `bash scripts/verify.sh --only packs-full` runs both crates' tests (the `N passed` line names `formula-sheet`).
@@ -470,7 +549,7 @@ piece.
 
 ### E6.3 — The sheet tab
 Renders explanation rows by the layout; no number derived in TypeScript (R-7).
-**Acceptance:** the sheet test shows every row of `expected_rows.json`; the R-7 audit on added lines is clean.
+**Acceptance:** the sheet test shows every row of `docs/packs/example_expected_rows.json`; the R-7 audit on added lines is clean.
 
 ### E6.4 — The print
 `pack_print` → `SheetDocument` → the Typst frame; the foot line.

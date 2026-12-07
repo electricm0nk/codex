@@ -15,7 +15,7 @@ status: planning — no gate run yet
 
 | ID | Gate | Command | Pass |
 |---|---|---|---|
-| G-CL | Every card complete | `awk -F'\|' '$2 ~ /^ (C\|E)[0-9]/ && $2 !~ /E7\.[1-5]/ && $5 !~ /complete/' kanban.md` | prints nothing; the row count of `awk -F'\|' '$2 ~ /^ (C\|E)[0-9]/' kanban.md \| awk 'END{print NR}'` is 62 (51 at authoring plus the discovered cards E0.5, E0.6, E0.7, E2.7, E2.8, E2.9, E4.4, E5.7, E5.8, E5.9 and E5.10) |
+| G-CL | Every card complete | `awk -F'\|' '$2 ~ /^ (C\|E)[0-9]/ && $2 !~ /E7\.[1-5]/ && $5 !~ /complete/' kanban.md` | prints nothing; the row count of `awk -F'\|' '$2 ~ /^ (C\|E)[0-9]/' kanban.md \| awk 'END{print NR}'` is 66 (51 at authoring plus the discovered cards E0.5, E0.6, E0.7, E0.8, E0.9, E2.7, E2.8, E2.9, E2.10, E3.6, E4.4, E5.7, E5.8, E5.9 and E5.10) |
 | G-1 | DoD 1: add a pack from GitHub and from a file | `cd apps/desktop/src-tauri && cargo test --locked packs::` ; the UI smoke rows `packs-add-file`, `packs-add-github` | all pass; the `N passed` lines quoted |
 | G-2 | DoD 2: one checker, errors that say how to fix | `cargo test --locked -p codex-pack`; `cargo run -p codex-pack --bin codex-pack-check -- docs/packs/example` exits 0; the planted-error copy exits non-zero with one `Fix:` per error | as stated |
 | G-3 | DoD 3: the rules written down | `ls docs/packs/{README.md,ai-start-here.md,formulas.md,build-steps.md,sheet-layout.md,versions.md,safety.md} docs/packs/schema/*.schema.json`; `bash scripts/verify.sh --only doc-links`; the README section | all present; links pass |

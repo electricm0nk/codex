@@ -40,6 +40,8 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E0.P | Run plan with measured projections | opus | complete | E0.2, E0.MC | main | no | — | A | `artifacts/epic_0/E0.P_cycle_receipt.md` / (this commit) |
 | E0.6 | A push holding a guarded word or a key shape is refused before it leaves the box | sonnet | complete | E0.5 | main | no | — | A | `artifacts/epic_0/E0.6_cycle_receipt.md` |
 | E0.7 | A returned receipt with a gap that names no card, or a write outside its closure list, is refused | sonnet | todo | E4.MC | main | no | — | C | — |
+| E0.8 | A cargo command at the limit waits or is refused | sonnet | todo | E0.6 | main | no | — | C | — |
+| E0.9 | The door resets a guest that is out of disk | sonnet | todo | E0.6 | main | no | — | C | — |
 | E1.1 | Manifest and record schemas, rules 1.0 | opus | complete | E0.P | rules | no | — | A | `artifacts/epic_1/E1.1_cycle_receipt.md` |
 | E1.2 | Formula grammar | opus | complete | E1.1 | rules | no | — | A | `artifacts/epic_1/E1.2_cycle_receipt.md` |
 | E1.3 | Build-step schema and the screen pieces | opus | complete | E1.1 | rules | no | — | A | `artifacts/epic_1/E1.3_cycle_receipt.md` |
@@ -57,13 +59,15 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E2.7 | The checker holds the 15 doc rules it lets through | opus | complete | E2.6 | checker | 1 | — | A | `artifacts/epic_2/E2.7_cycle_receipt.md` / `173847cf45` |
 | E2.8 | The checker refuses a die in an effect's `when` | opus | complete | E2.MC | checker | 1 | — | B | `artifacts/epic_2/E2.8_cycle_receipt.md` / `ee939b858a` |
 | E2.9 | The checker reads prose that opens with a scheme word as prose, not a web address | opus | complete | E2.MC | checker | 1 | — | B | `artifacts/epic_2/E2.9_cycle_receipt.md` / `a301e0491d` |
+| E2.10 | The checker refuses a die where the engine computes a number | opus | todo | E2.MC | checker | 1 | — | C | — |
 | E2.MC | Merge check E2; closes Run A | fable | complete | E2.6, E2.7, E0.6, E1.MC | checker | all | — | A | `artifacts/epic_2/E2.MC_cycle_receipt.md` / `307e94f939` |
 | E3.1 | Formulas | opus | complete | E2.MC | engine | 1 | — | B | `artifacts/epic_3/E3.1_cycle_receipt.md` / `8d1734da14` |
 | E3.2 | Effects | opus | complete | E3.1 | engine | 1 | — | B | `artifacts/epic_3/E3.2_cycle_receipt.md` / `68c9c36be5` |
 | E3.3 | Tracks | opus | complete | E3.1 | engine | 1 | — | B | `artifacts/epic_3/E3.3_cycle_receipt.md` / `9c490c878a` |
 | E3.4 | Gear and slots | opus | complete | E3.2 | engine | 1 | — | B | `artifacts/epic_3/E3.4_cycle_receipt.md` / `a6b2b765c2` |
 | E3.5 | Explanation rows for a whole pack | opus | complete | E3.3, E3.4, E4.1 | engine | 1 | — | B | `artifacts/epic_3/E3.5_cycle_receipt.md` / `cb348d8f74` (Pack A half: 11 of 11 compute on Pack A `5dd72b0fc782`, attempt 3) |
-| E3.MC | Merge check E3 | fable | todo | E3.5 | engine | all | — | B | — |
+| E3.6 | A row's parts account for its value under a cap, a minimum or two sets | opus | todo | E3.MC | engine | 1 | — | C | — |
+| E3.MC | Merge check E3 | fable | complete | E3.5 | engine | all | — | B | `artifacts/epic_3/E3.MC_cycle_receipt.md` / (this commit); full verify 53 of 53 at `47aab7f89a`; discovered E0.8, E0.9, E2.10, E3.6 |
 | E4.1 | Pack A: fields to rules 1.0; maker and licence | opus | complete | E2.MC | packa | 1 | — | B | `artifacts/epic_4/E4.1_cycle_receipt.md` / Pack A `5dd72b0fc782` |
 | E4.2 | Pack A: the sheet layout | opus | complete | E4.1 | packa | 1 | — | B | `artifacts/epic_4/E4.2_cycle_receipt.md` / Pack A `125fe6a53698` |
 | E4.3 | Pack A: shared checker; release v0.2.0 | sonnet | complete | E4.2 | packa | 1 | — | B | `artifacts/epic_4/E4.3_cycle_receipt.md` / Pack A `9714c6ed2af1` |

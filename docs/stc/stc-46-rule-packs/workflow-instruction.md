@@ -225,7 +225,7 @@ checks `git log` and the target files, never the summary.
 | E0 | E0.1 – E0.3, E0.P, E0.MC | lanes `main`, `rules` | `scripts/name_term_guard.py` *new*, `scripts/name_term_hashes.txt` *new*, its test, `scripts/verify.sh` (`gate`); `scripts/pack_shape_census.py` *new*; `artifacts/epic_0/**` | C0 |
 | E1 | E1.1 – E1.7, E1.MC | lane `rules` | `docs/packs/**` *new*; `README.md` (`readme`, E1.7); schema tests under `scripts/tests/` | E0.MC |
 | E2 | E2.1 – E2.6, E2.MC | lane `checker`, beside E0 and E1 | `crates/codex-pack/**` *new*; `Cargo.lock`; `scripts/verify.sh`, `.github/workflows/pr-tests.yml` (`gate`, E2.6) | C0; E1.1, E1.4, E1.5 for later cards |
-| E3 | E3.1 – E3.5, E3.MC | lane `engine` | `crates/formula-sheet/**` *new*; `Cargo.lock`; `docs/packs/example/expected_rows.json` | E2.MC |
+| E3 | E3.1 – E3.5, E3.MC | lane `engine` | `crates/formula-sheet/**` *new*; `Cargo.lock`; `docs/packs/example_expected_rows.json` | E2.MC |
 | E4 | E4.1 – E4.3, E4.MC | lane `packa` | the Pack A repo only (D-4); receipts here | E2.MC |
 | E5 | E5.1 – E5.6, E5.MC | lane `import` | `apps/desktop/src-tauri/src/packs/**` *new*, `apps/desktop/src-tauri/src/main.rs` (command registration, `generate_handler!`), `apps/desktop/src-tauri/Cargo.toml` and lock; `apps/desktop/src/packs/**` *new*; `LandingScreen.tsx` (`landing`); `apps/desktop/scripts/ui-smoke/spec.json` | E2.MC |
 | E6 | E6.1 – E6.5, E6.MC | lane `character` | `apps/desktop/src-tauri/src/packs/**`; `src/saved_character/mod.rs` (`save`); `apps/desktop/src/packs/**`; `apps/desktop/src-tauri/src/print/**` (a pack layout entry, no change to the three systems' layouts); `.github/workflows/pr-tests.yml` (`gate`, E6.5) | E3.MC, E5.MC; E6.5 also E4.MC |
