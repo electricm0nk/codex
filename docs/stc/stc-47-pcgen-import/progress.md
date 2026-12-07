@@ -37,7 +37,7 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
 | Run | Started | Script | Cards | Workflow run id |
 |---|---|---|---|---|
 | A1 | 2026-12-06 | `artifacts/cycle_0/workflow.js` | C1, E0.1, E0.2, E0.4, E0.3, E0.P, E0.MC (7) | `wf_31bfee4f-aa0` |
-| A2 | 2026-12-07 | `artifacts/cycle_0/workflow.js` | the same 7; resend with the lead's notes (D-26 to D-30) | (written at start) |
+| A2 | 2026-12-07 | `artifacts/cycle_0/workflow.js` | the same 7; resend with the lead's notes (D-26 to D-30) | `wf_89e347b7-457` |
 
 ## Dispatch log
 
