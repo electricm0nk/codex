@@ -614,3 +614,70 @@ pub fn apply_effects(
     }
     Ok(result)
 }
+
+/// A two-value track of kinds/track.schema.json: a max from a number or a formula, and a current
+/// side that starts at the max or at zero.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Track {
+    pub name: String,
+    max: Expr,
+    start_zero: bool,
+}
+
+impl Track {
+    /// Parse a track's `max` (a plain number as its text) and `start` (`max` when absent).
+    pub fn new(name: &str, max: &str, start: Option<&str>) -> Result<Self, &'static str> {
+        let Formula(max) = parse(max)?;
+        if has_die(&max) {
+            return Err("a die in a track's max: the engine never rolls");
+        }
+        let start_zero = match start.unwrap_or("max") {
+            "max" => false,
+            "zero" => true,
+            _ => return Err("a track's start is max or zero"),
+        };
+        Ok(Self {
+            name: name.to_string(),
+            max,
+            start_zero,
+        })
+    }
+
+    /// The track's sides: the max computed from `read` and changed by the effects on
+    /// `<name>.max`; the current side is `current` as written on the character, else the start,
+    /// kept within zero and the max.
+    pub fn compute(
+        &self,
+        current: Option<Num>,
+        effects: &[Effect],
+        read: &dyn Fn(&str) -> Option<Num>,
+    ) -> Result<TrackView, ComputeError> {
+        let name = self.name.replace(' ', "_");
+        let base = eval(&self.max, read)?.0;
+        let max = apply_effects(&format!("{name}.max"), base, effects, Stacking::Sum, read)?;
+        let start = if self.start_zero { Num::from(0) } else { max };
+        let current = current.unwrap_or(start).min(max).max(Num::from(0));
+        Ok(TrackView { name, current, max })
+    }
+}
+
+/// A track's two sides as computed for a character.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct TrackView {
+    /// The name as a formula writes it (`_` for a space).
+    pub name: String,
+    pub current: Num,
+    pub max: Num,
+}
+
+impl TrackView {
+    /// The side a formula name reads: `<name>.current` or the bare `<name>` is the current side,
+    /// `<name>.max` the max; any other name is not this track's.
+    pub fn read(&self, w: &str) -> Option<Num> {
+        match w.strip_prefix(self.name.as_str())? {
+            "" | ".current" => Some(self.current),
+            ".max" => Some(self.max),
+            _ => None,
+        }
+    }
+}
