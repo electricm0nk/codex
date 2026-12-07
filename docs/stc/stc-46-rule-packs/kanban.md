@@ -69,7 +69,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E5.1 | The pack store | opus | complete | E2.MC | import | 1 | — | B | `artifacts/epic_5/E5.1_cycle_receipt.md` / `8b6aa43bf5` |
 | E5.2 | Upload one file | opus | complete | E5.1 | import | 1 | — | B | `artifacts/epic_5/E5.2_cycle_receipt.md` / `99543cf820` |
 | E5.3 | The GitHub source | opus | todo | E5.4 | import | 1 | — | B | — |
-| E5.4 | The key in the system's key store | opus | todo | E5.1 | import | 1 | — | B | — |
+| E5.4 | The key in the system's key store | opus | complete | E5.1 | import | 1 | — | B | `artifacts/epic_5/E5.4_cycle_receipt.md` / `07642d8186` |
 | E5.5 | The pack screen | opus | todo | E5.2, E5.3 | import | no | — | B | — |
 | E5.6 | The landing screen lists packs | sonnet | todo | E5.5 | import | no | landing | B | — |
 | E5.MC | Merge check E5 | fable | todo | E5.6 | import | all | — | B | — |
