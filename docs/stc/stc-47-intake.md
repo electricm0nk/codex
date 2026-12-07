@@ -100,7 +100,7 @@ operator's earlier wording; the work is STC-47's.
    notes in their own fields; wrong record names; item matching; a player's own item keeps its numbers; the path for a new Pathfinder
    book; Adventurer's Armory 2 and Melee Tactics Toolbox; Drizzt as a starter character; and the difference table (cards E4.13a to
    E4.13n): the imported sheet agrees with PCGen on every printed value. The table held 10,735 differences at STC-45 card E3.16
-   (`stc-45-abilities-feedback/artifacts/epic_1/difference-count.txt` is the live figure). A work plan for each of 26 cards, each checked
+   (`tests/fixtures/pcg_characters/difference-count.txt` is the live figure). A work plan for each of 26 cards, each checked
    by a second reader, is in `stc-45-abilities-feedback/artifacts/epic_4/scout/` (leads, not evidence; made at `tranche-45` on
    2026-12-05). Two operator rulings wait inside it: the two files the import refuses (E4.13l) and the 112 rule rows where Codex and
    PCGen disagree (E4.13n, STC-45 default D-5). The instruments exist: the test set and the comparison (STC-45 Epic 1).

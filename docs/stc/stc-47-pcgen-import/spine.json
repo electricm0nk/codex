@@ -1,0 +1,2204 @@
+{
+ "bundle": "STC-47",
+ "slug": "pcgen-import",
+ "version": "0.47",
+ "package": "docs/stc/stc-47-pcgen-import",
+ "branch": "tranche-47",
+ "base": "b7de7a56a5",
+ "date": "2026-12-06",
+ "status": "AUTHORED - not launched; launch waits for the operator's go in progress.md '## Operator replies'",
+ "conventions": {
+  "card_count": 58,
+  "tier": "the model of the card's main agent call: fable | opus | sonnet | haiku; 'lead' is never dispatched. Every agent() call sets model on the same line.",
+  "plan_tier": "when present, a read-only planning step on that tier runs before the main call",
+  "review": "every opus or sonnet card gets two read-only opus refuters with different lenses (criterion, damage), the four that are not code cards (E0.P, E7.2, E7.3, E7.4) included; fable cards get none. A refuter takes no lane, token or build slot",
+  "housekeeping": "the board read and the close stage (receipt check, inventory render and check, board row, retro files, the push): haiku. Never a card, never a wait on a long run, never a verify, never a version or config change",
+  "cargo": "none | root (the repo-root workspace) | desktop (apps/desktop/src-tauri, a separate workspace) | all (both, or a full verify)",
+  "hub": "true when the card holds any token or writes main.rs",
+  "lane": "one worktree (.worktrees/stc47-<lane>, branch stc47/<lane>, build folder $HOME/cargo-target/stc47-<lane>) and one writer. Lane main is the exception: it runs in the lead tree .worktrees/tranche-47 on a detached HEAD, so no stc47-main tree and no stc47/main branch exist. Inside a lane the script takes the first card in list order whose depends_on are all complete: lane order is a priority, not a dependency. Cards in different lanes run at the same time.",
+  "depends_on": "real dependencies only; the script dispatches a card when all are complete, its lane is free, its card-held tokens are free and a build slot is free",
+  "parallel_after": "the dependency that opens the card ('start' for none)",
+  "tokens": "see 'tokens'. hold=card: held for the whole card. hold=fold: the card works without it and one sonnet agent holds it for the fold step only (rebase, run the instrument once, write its files, push).",
+  "files": "the paths the card writes, besides what every card writes. files_estimate=true: the list is a lead from a digest or scout plan; the card closes it with scripts/files_you_own.py before its first commit.",
+  "every_card_also_writes": [
+   "docs/stc/stc-47-pcgen-import/artifacts/<epic>/<card>_cycle_receipt.md",
+   "docs/stc/stc-47-pcgen-import/artifacts/<epic>/<card>/files_you_own.txt",
+   "docs/stc/stc-47-pcgen-import/kanban.md (its own row)",
+   "docs/stc/stc-47-pcgen-import/progress.md (its own entry)",
+   "docs/retro/events/** (through scripts/retro.py)"
+  ],
+  "readers_rebased_at_the_fold": [
+   "apps/desktop/src-tauri/src/pcg_import_parity_desktop.rs",
+   "crates/codex-ingest/tests/pcg_import_parity.rs"
+  ],
+  "appended_files_not_tokens": [
+   "docs/testing/test-inventory.tsv",
+   "docs/testing/test-inventory.md (rendered)",
+   "scripts/slow-tier.tsv",
+   "apps/desktop/scripts/ui-smoke/spec.json",
+   "docs/testing/ui-smoke-inventory.md (rendered)",
+   "apps/desktop/src-tauri/src/main.rs (mod and generate_handler! lines)",
+   "docs/governance/ogl-pi-blacklist.md",
+   "docs/governance/license-matrix.md",
+   "apps/desktop/src-tauri/src/<the committed-set import test> (its STILL_REFUSED line)"
+  ],
+  "cards_with_no_row_of_their_own": "C0, E0.P, E7.2 and E7.3 close no DoD row but row 13, which asks for every card complete",
+  "populations": "row counts in notes are at b7de7a56a5; a card reads its population from artifacts/epic_0/e0.3/populations.tsv (card E0.3)",
+  "cards_per_epic": {
+   "C": 2,
+   "E0": 6,
+   "E4": 36,
+   "E5": 5,
+   "E6": 4,
+   "E7": 5
+  }
+ },
+ "tokens": {
+  "hub": {
+   "hold": "card",
+   "files": [
+    "apps/desktop/src-tauri/src/character_hub.rs",
+    "apps/desktop/src-tauri/src/race_catalog.rs"
+   ]
+  },
+  "adapter": {
+   "hold": "card",
+   "files": [
+    "apps/desktop/src-tauri/src/pf1_adapter.rs",
+    "apps/desktop/src-tauri/src/character_custom.rs"
+   ]
+  },
+  "sheet": {
+   "hold": "card",
+   "files": [
+    "apps/desktop/src/characterHub/CharacterSheet.tsx"
+   ]
+  },
+  "map": {
+   "hold": "card",
+   "files": [
+    "crates/codex-ingest/src/pcg_import/map.rs",
+    "crates/codex-ingest/src/pcg_import/catalog.rs",
+    "crates/codex-ingest/src/pcg_import/fixtures_tests.rs"
+   ]
+  },
+  "classcore": {
+   "hold": "card",
+   "files": [
+    "src/rules_core/pilot_compute/class_shared_core.rs",
+    "src/rules_core/pilot_compute/class_occult_and_psionic.rs",
+    "src/rules_core/pilot_compute/class_casting_tables.rs",
+    "src/rules_core/pilot_compute/multiclass_fold.rs",
+    "src/rules_core/pilot_compute/generic_class_chassis.rs"
+   ]
+  },
+  "data": {
+   "hold": "card",
+   "files": [
+    "data/**",
+    "src/rules_core/rules_catalog/golden_digests.txt",
+    "schemas/rules/rules_tables.schema.json"
+   ]
+  },
+  "print": {
+   "hold": "card",
+   "files": [
+    "apps/desktop/src-tauri/src/print/**",
+    "apps/desktop/src-tauri/src/pf_seed_render_hash.rs",
+    "apps/desktop/src-tauri/tests/old_save_loads_unchanged.rs"
+   ]
+  },
+  "builds": {
+   "hold": "card",
+   "files": [
+    "scripts/oracle_harness/make_build_characters.py",
+    "tests/fixtures/pcg_characters/builds.tsv",
+    "tests/fixtures/pcg_characters/<build>/**"
+   ]
+  },
+  "gate": {
+   "hold": "card",
+   "files": [
+    "scripts/verify.sh",
+    "scripts/verify-baselines.env",
+    ".github/workflows/**"
+   ]
+  },
+  "diff": {
+   "hold": "fold",
+   "fold_tier": "sonnet",
+   "files": [
+    "tests/fixtures/pcg_characters/differences-sheet.tsv",
+    "tests/fixtures/pcg_characters/differences-import.tsv",
+    "tests/fixtures/pcg_characters/difference-count.txt",
+    "docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv",
+    "docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/mechanisms.tsv",
+    "scripts/oracle_harness/pcg_import_parity/explained.tsv",
+    "scripts/oracle_harness/pcg_import_parity/explained_desktop.tsv"
+   ]
+  },
+  "sfcensus": {
+   "hold": "fold",
+   "fold_tier": "sonnet",
+   "files": [
+    "docs/stc/stc-47-pcgen-import/artifacts/epic_6/sf-choice-census.tsv",
+    "apps/desktop/src-tauri/src/sf_creation.rs (const GAP_CARDS)"
+   ]
+  }
+ },
+ "token_priority": {
+  "data": [
+   "E4.7",
+   "E5.1",
+   "E4.1",
+   "E4.13n2",
+   "E4.11",
+   "E4.13n4",
+   "E5.4",
+   "E4.13d",
+   "E4.13m",
+   "E4.13j"
+  ],
+  "hub": [
+   "E4.2",
+   "E4.4",
+   "E5.1",
+   "E4.13n2",
+   "E4.11",
+   "E4.12",
+   "E4.13b",
+   "E4.13n1",
+   "E4.13d",
+   "E4.13i",
+   "E4.13k",
+   "E4.13g",
+   "E4.13j"
+  ],
+  "map": [
+   "E4.9",
+   "E4.13n3",
+   "E4.6",
+   "E4.8",
+   "E5.4",
+   "E4.13h",
+   "E4.13l2",
+   "E4.13i",
+   "E4.13k",
+   "E4.13m",
+   "E4.13p"
+  ]
+ },
+ "lanes": {
+  "main": [
+   "C0",
+   "C1",
+   "E0.P",
+   "E0.MC",
+   "E4.13",
+   "E4.MC",
+   "E7.1",
+   "E7.2",
+   "E7.3",
+   "E7.4",
+   "E7.5"
+  ],
+  "inst-a": [
+   "E0.1"
+  ],
+  "inst-b": [
+   "E0.2"
+  ],
+  "cmp": [
+   "E0.4",
+   "E0.3",
+   "E4.13a",
+   "E4.13e",
+   "E4.13l1",
+   "E4.13n5"
+  ],
+  "spells": [
+   "E4.1",
+   "E4.13h",
+   "E4.13p",
+   "E4.13q"
+  ],
+  "mix": [
+   "E4.2"
+  ],
+  "hubimport": [
+   "E4.3",
+   "E4.4",
+   "E4.5",
+   "E4.12"
+  ],
+  "ingest": [
+   "E4.9",
+   "E4.13n3",
+   "E4.6",
+   "E4.8",
+   "E4.13l2",
+   "E4.13m"
+  ],
+  "names": [
+   "E4.7"
+  ],
+  "books": [
+   "E4.10",
+   "E4.11"
+  ],
+  "monster": [
+   "E5.1",
+   "E5.2",
+   "E5.3",
+   "E5.4",
+   "E5.MC"
+  ],
+  "sf-sheet": [
+   "E6.5",
+   "E6.4b",
+   "E6.MC"
+  ],
+  "sf-drone": [
+   "E6.4a"
+  ],
+  "skills": [
+   "E4.13n2",
+   "E4.13b"
+  ],
+  "traits": [
+   "E4.13n4"
+  ],
+  "engine": [
+   "E4.13c",
+   "E4.13n1",
+   "E4.13d",
+   "E4.13k",
+   "E4.13f",
+   "E4.13o",
+   "E4.13j"
+  ],
+  "builds": [
+   "E4.13i",
+   "E4.13g"
+  ]
+ },
+ "runs": {
+  "A": "C0, C1, E0",
+  "B": "E4.1 - E4.12, E5, E6, E4.13a, E4.13n2, E4.13n3, E4.13n4",
+  "C": "the rest of E4.13, E4.MC",
+  "D": "E7"
+ },
+ "cards": [
+  {
+   "id": "C0",
+   "epic": "C",
+   "title": "Launch: the preflight list, placeholders resolved, the workflow script, the run handle",
+   "tier": "lead",
+   "cargo": "none",
+   "hub": false,
+   "tokens": [],
+   "files": [
+    "docs/stc/stc-47-pcgen-import/artifacts/cycle_0/gen_workflow.py",
+    "docs/stc/stc-47-pcgen-import/artifacts/cycle_0/workflow.template.js",
+    "docs/stc/stc-47-pcgen-import/artifacts/cycle_0/workflow.js",
+    "docs/stc/stc-47-pcgen-import/artifacts/cycle_0/dry_run.mjs",
+    "docs/stc/stc-47-pcgen-import/artifacts/cycle_0/red_checks.tsv",
+    "docs/stc/stc-47-pcgen-import/artifacts/cycle_0/run_reds.py",
+    "docs/stc/stc-47-pcgen-import/artifacts/cycle_0/reds.json",
+    "docs/stc/stc-47-pcgen-import/artifacts/cycle_0/C0_cycle_receipt.md",
+    "docs/stc/stc-47-pcgen-import/progress.md",
+    "docs/stc/stc-47-pcgen-import/kanban.md",
+    "docs/stc/stc-47-pcgen-import/README.md",
+    "docs/stc/stc-47-pcgen-import/technical-requirements.md"
+   ],
+   "files_estimate": false,
+   "depends_on": [],
+   "parallel_after": "start",
+   "lane": "main",
+   "run": "A",
+   "note": "Not dispatched. Waits for the operator's go in progress.md '## Operator replies' and for the STC-46 shared-list precondition (decisions.md section 8.4)."
+  },
+  {
+   "id": "C1",
+   "epic": "C",
+   "title": "Version 0.47.0 on every surface; every live retirement note says 0.48; the pointer and interim notes",
+   "tier": "sonnet",
+   "cargo": "desktop",
+   "hub": true,
+   "tokens": [
+    "gate"
+   ],
+   "files": [
+    "apps/desktop/package.json",
+    "apps/desktop/package-lock.json",
+    "apps/desktop/src-tauri/tauri.conf.json",
+    "apps/desktop/src-tauri/Cargo.toml",
+    "apps/desktop/src-tauri/Cargo.lock",
+    ".github/workflows/publish-tester-release.yml",
+    "apps/desktop/src/release/buildVersionTriple.test.ts",
+    "apps/desktop/src/testerWorkbench/loadTesterWorkbenchSurface.test.ts",
+    "apps/desktop/src/testerWorkbench/status/createWorkbenchStatus.test.ts",
+    "apps/desktop/src/testSupport/makeSurface.ts",
+    "apps/desktop/src/operatorTriage/buildOperatorTriageDraft.test.ts",
+    "apps/desktop/src/testerWorkbench/feedback/evidence/captureFeedbackEvidence.test.ts",
+    "apps/desktop/src/testerWorkbench/feedback/enhancement/composeEnhancementRequest.test.ts",
+    "apps/desktop/src/testerWorkbench/feedback/bug/composeBugReport.test.ts",
+    "docs/stc/current-release.json",
+    "docs/stc/stc-47-pcgen-import/release-notes.md",
+    "scripts/package_name_guard.py",
+    "scripts/package_name_guard_baseline.json",
+    "scripts/release/write_release_manifest.py",
+    "scripts/tests/test_package_name_guard.py",
+    "schemas/update/update-manifest.schema.json",
+    "schemas/update/channel-index.schema.json",
+    "apps/desktop/src/update/parseUpdateManifest.test.ts",
+    "docs/architecture/release-pipeline.md"
+   ],
+   "files_estimate": true,
+   "depends_on": [
+    "C0"
+   ],
+   "parallel_after": "C0",
+   "lane": "main",
+   "run": "A",
+   "note": "Cargo is 'cargo metadata --locked' only, plus npm test. The 7 fixture paths are the FIXTURE_FILES of apps/desktop/src/releaseChecks/buildLabelFixtureFreshness.test.ts; confirm by reading that list. No legacy wire value is removed."
+  },
+  {
+   "id": "E0.1",
+   "epic": "E0",
+   "title": "Census of monster classes, kit classes and races with racial hit dice in the pinned PCGen data",
+   "tier": "sonnet",
+   "cargo": "none",
+   "hub": false,
+   "tokens": [],
+   "files": [
+    "scripts/oracle_harness/monster_class_census.py",
+    "scripts/tests/test_monster_class_census.py",
+    "docs/stc/stc-47-pcgen-import/artifacts/epic_0/monster-kit-classes.tsv"
+   ],
+   "files_estimate": false,
+   "depends_on": [
+    "C0"
+   ],
+   "parallel_after": "C0",
+   "lane": "inst-a",
+   "run": "A",
+   "note": "Reads $PCGEN_CORPUS_ROOT only. Two denominators: all of pathfinder/ and the first-party folder. Counts races that carry MONSTERCLASS as well."
+  },
+  {
+   "id": "E0.2",
+   "epic": "E0",
+   "title": "Census of the traits the test set names that our data lacks, each with its source book and whether we hold it",
+   "tier": "sonnet",
+   "cargo": "none",
+   "hub": false,
+   "tokens": [],
+   "files": [
+    "scripts/oracle_harness/trait_census.py",
+    "scripts/tests/test_trait_census.py",
+    "docs/stc/stc-47-pcgen-import/artifacts/epic_0/missing-traits.tsv"
+   ],
+   "files_estimate": false,
+   "depends_on": [
+    "C0"
+   ],
+   "parallel_after": "C0",
+   "lane": "inst-b",
+   "run": "A",
+   "note": "Population: the 55 committed files, the 38 local samples ($CODEX_SAMPLE_DIR) and the operator file. Counts and salted hashes only; no sample trait name enters the repo. Local only: a guest has no samples."
+  },
+  {
+   "id": "E0.4",
+   "epic": "E0",
+   "title": "The comparison reads three shapes it skips today: a parameterised feat's parameter, a prepared caster's class list, a Starfinder weapon's proficiency part",
+   "tier": "opus",
+   "cargo": "all",
+   "hub": true,
+   "tokens": [
+    "diff"
+   ],
+   "files": [
+    "apps/desktop/src-tauri/src/pcg_import_parity_desktop.rs",
+    "crates/codex-ingest/tests/pcg_import_parity.rs"
+   ],
+   "files_estimate": false,
+   "depends_on": [
+    "C0"
+   ],
+   "parallel_after": "C0",
+   "lane": "cmp",
+   "run": "A",
+   "note": "The one card that may raise the committed count (decisions.md D-10). Runs before E0.3 so the new rows get owners. Updates the gate's 'Does not cover' list."
+  },
+  {
+   "id": "E0.3",
+   "epic": "E0",
+   "title": "The difference table re-derived at the base, with an owner card of this board for every row and a population file per card",
+   "tier": "opus",
+   "cargo": "all",
+   "hub": true,
+   "tokens": [
+    "diff"
+   ],
+   "files": [
+    "docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv",
+    "docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/classify.py",
+    "docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/mechanisms.tsv",
+    "docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/mechanism-counts.txt",
+    "docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/populations.tsv",
+    "docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/gates.txt"
+   ],
+   "files_estimate": false,
+   "depends_on": [
+    "E0.4"
+   ],
+   "parallel_after": "E0.4",
+   "lane": "cmp",
+   "run": "A",
+   "note": "Local run: PCG_PARITY_OUT writes a folder where the test runs. Re-points the 8 mechanisms of closed STC-45 owners to E4.13o, p, q and E4.9's 6 rows to E4.13d (decisions.md D-8)."
+  },
+  {
+   "id": "E0.P",
+   "epic": "E0",
+   "title": "The run plan: a measured projection, the E4.13 cards priced by rows, the 7-day rule",
+   "tier": "opus",
+   "cargo": "none",
+   "hub": false,
+   "tokens": [],
+   "files": [
+    "docs/stc/stc-47-pcgen-import/artifacts/epic_0/run-plan.md",
+    "docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.p/project_runs.py",
+    "docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.p/projection.txt"
+   ],
+   "files_estimate": false,
+   "depends_on": [
+    "E0.1",
+    "E0.2",
+    "E0.3"
+   ],
+   "parallel_after": "E0.3",
+   "lane": "main",
+   "run": "A",
+   "note": "May narrow the lane plan, not widen it (decisions.md section 5.10)."
+  },
+  {
+   "id": "E0.MC",
+   "epic": "E0",
+   "title": "Merge check for Run A: re-verify, the full-verify baseline, the STC-46 fence, the name scan, the next run's projection",
+   "tier": "fable",
+   "cargo": "all",
+   "hub": false,
+   "tokens": [],
+   "files": [
+    "docs/stc/stc-47-pcgen-import/artifacts/epic_0/baseline.md",
+    "docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.mc/verify_full.log",
+    "docs/stc/stc-47-pcgen-import/progress.md",
+    "docs/stc/stc-47-pcgen-import/artifacts/epic_0/run-plan.md"
+   ],
+   "files_estimate": false,
+   "depends_on": [
+    "C1",
+    "E0.1",
+    "E0.2",
+    "E0.3",
+    "E0.4",
+    "E0.P"
+   ],
+   "parallel_after": "E0.P",
+   "lane": "main",
+   "run": "A"
+  },
+  {
+   "id": "E4.1",
+   "epic": "E4",
+   "title": "Class spell lists from every book we hold",
+   "tier": "opus",
+   "cargo": "all",
+   "hub": true,
+   "tokens": [
+    "data"
+   ],
+   "files": [
+    "data/rules_tables/{crb,apg,acg}/*_spell_list/*_SPELL_LIST.json",
+    "data/rules_tables/class_spell_levels/STATIC_CLASS_SPELL_LISTS.json",
+    "src/rules_core/rules_catalog/class_spell_levels.rs",
+    "src/rules_core/rules_data_package.rs",
+    "schemas/rules/rules_tables.schema.json",
+    "src/rules_core/rules_catalog/golden_digests.txt",
+    "src/rules_core/pilot_compute/class_oracle.rs",
+    "apps/desktop/src-tauri/src/character_ledger.rs",
+    "scripts/class_spell_census.py",
+    "docs/governance/pi-sweep-baseline.tsv"
+   ],
+   "files_estimate": false,
+   "depends_on": [
+    "E0.MC"
+   ],
+   "parallel_after": "E0.MC",
+   "lane": "spells",
+   "run": "B",
+   "note": "Scout Q1-Q4 take the scout's defaults (decisions.md D-14). Acceptance names scripts/class_spell_census.py, not STC-45's E0.6."
+  },
+  {
+   "id": "E4.2",
+   "epic": "E4",
+   "title": "Every class mix",
+   "tier": "opus",
+   "cargo": "all",
+   "hub": true,
+   "tokens": [
+    "hub",
+    "gate",
+    "classcore"
+   ],
+   "files": [
+    "src/rules_core/pilot_compute/multiclass_fold.rs",
+    "src/rules_core/class_census.rs",
+    "tests/class_levels/multiclass_totals_match_hand_worked_sheets.rs",
+    "apps/desktop/src-tauri/src/character_hub.rs (tests only)",
+    "tests/fixtures/desktop_wire/level-up-fighter6-wire.json",
+    "apps/desktop/src/characterHub/classRoster.test.ts",
+    "scripts/verify-baselines.env"
+   ],
+   "files_estimate": false,
+   "depends_on": [
+    "E0.MC"
+   ],
+   "parallel_after": "E0.MC",
+   "lane": "mix",
+   "run": "B",
+   "note": "Appends a ui-smoke spec row. Scout Q1 default: '0 rejections' counts the within-level rows only."
+  },
+  {
+   "id": "E4.3",
+   "epic": "E4",
+   "title": "The worn-items refusal",
+   "tier": "opus",
+   "cargo": "desktop",
+   "hub": true,
+   "tokens": [
+    "adapter"
+   ],
+   "files": [
+    "apps/desktop/src-tauri/src/pf1_adapter.rs"
+   ],
+   "files_estimate": false,
+   "depends_on": [
+    "E0.MC"
+   ],
+   "parallel_after": "E0.MC",
+   "lane": "hubimport",
+   "run": "B",
+   "note": "RED removes the worn Chain Shirt first and uses a refusal E4.1 and E4.2 do not clear."
+  },
+  {
+   "id": "E4.4",
+   "epic": "E4",
+   "title": "The import leaves out what the engine refuses, and lists it under Import Errors",
+   "tier": "opus",
+   "cargo": "desktop",
+   "hub": true,
+   "tokens": [
+    "hub"
+   ],
+   "files": [
+    "apps/desktop/src-tauri/src/character_hub.rs",
+    "apps/desktop/src/boundary/importPcg.ts",
+    "apps/desktop/src/boundary/importPcg.test.ts",
+    "apps/desktop/src/characterHub/LoadCharacterScreen.tsx",
+    "apps/desktop/src/characterHub/LoadCharacterScreen.test.ts"
+   ],
+   "files_estimate": false,
+   "depends_on": [
+    "E4.3",
+    "E4.2"
+   ],
+   "parallel_after": "E4.3",
+   "lane": "hubimport",
+   "run": "B",
+   "plan_tier": "fable",
+   "note": "Makes the new test every_committed_character_imports_with_no_import_errors with a STILL_REFUSED list of the two refused files; E4.13l1 and E4.13l2 each strike their line. Adds the UI smoke row import-errors-section. The new report field carries #[serde(default)]."
+  },
+  {
+   "id": "E4.5",
+   "epic": "E4",
+   "title": "The report prompt",
+   "tier": "opus",
+   "cargo": "desktop",
+   "hub": true,
+   "tokens": [],
+   "files": [
+    "apps/desktop/src-tauri/src/report_api.rs",
+    "apps/desktop/src-tauri/src/main.rs",
+    "apps/desktop/src/characterHub/LoadCharacterScreen.tsx",
+    "apps/desktop/src/characterHub/LoadCharacterScreen.test.ts",
+    "apps/desktop/src/boundary/sendReport.ts"
+   ],
+   "files_estimate": true,
+   "depends_on": [
+    "E4.4"
+   ],
+   "parallel_after": "E4.4",
+   "lane": "hubimport",
+   "run": "B",
+   "note": "Tests are named import_report_*. Adds the UI smoke row import-report-decline and a .pcg fixture that imports with one error. The code has 6 outcomes, not the card's 5."
+  },
+  {
+   "id": "E4.9",
+   "epic": "E4",
+   "title": "A player's own item keeps its numbers",
+   "tier": "opus",
+   "cargo": "all",
+   "hub": true,
+   "tokens": [
+    "map",
+    "diff"
+   ],
+   "files": [
+    "crates/codex-ingest/src/pcg_import/wire.rs",
+    "crates/codex-ingest/src/pcg_import/map.rs",
+    "crates/codex-ingest/tests/fixtures/pcg_own_item.pcg",
+    "crates/codex-ingest/tests/pcg_import_unmapped.rs",
+    "apps/desktop/src-tauri/src/import_writes_equipment_sets.rs"
+   ],
+   "files_estimate": false,
+   "depends_on": [
+    "E0.MC"
+   ],
+   "parallel_after": "E0.MC",
+   "lane": "ingest",
+   "run": "B",
+   "note": "Its 6 difference rows go to E4.13d (decisions.md D-8)."
+  },
+  {
+   "id": "E4.13n3",
+   "epic": "E4",
+   "title": "Q-E1.7-7: a player-made item keeps its whole name; the sheet wraps it",
+   "tier": "opus",
+   "cargo": "all",
+   "hub": true,
+   "tokens": [
+    "map",
+    "adapter",
+    "sheet",
+    "diff"
+   ],
+   "files": [
+    "crates/codex-ingest/src/pcg_import/map.rs",
+    "apps/desktop/src-tauri/src/character_custom.rs",
+    "apps/desktop/src/characterHub/CharacterSheet.tsx"
+   ],
+   "files_estimate": true,
+   "depends_on": [
+    "E4.9"
+   ],
+   "parallel_after": "E4.9",
+   "lane": "ingest",
+   "run": "B",
+   "note": "2 rows. Own failing test first. Same code as E4.9 (custom_record)."
+  },
+  {
+   "id": "E4.6",
+   "epic": "E4",
+   "title": "Languages, biography and notes in their own fields",
+   "tier": "opus",
+   "cargo": "all",
+   "hub": true,
+   "tokens": [
+    "map",
+    "diff"
+   ],
+   "files": [
+    "crates/codex-ingest/src/pcg_import/wire.rs",
+    "crates/codex-ingest/src/pcg_import/map.rs",
+    "crates/codex-ingest/src/pcg_import/fixtures_tests.rs",
+    "crates/codex-ingest/tests/pcg_import_notes.rs",
+    "apps/desktop/src-tauri/src/import_writes_equipment_sets.rs",
+    "docs/architecture/pcg-import.md",
+    "docs/stc/stc-45-abilities-feedback/artifacts/epic_0/pcg-line-routing.tsv (regenerated by scripts/pcg_line_census.py --output; confirm the path the script checks)"
+   ],
+   "files_estimate": true,
+   "depends_on": [
+    "E4.4"
+   ],
+   "parallel_after": "E4.4",
+   "lane": "ingest",
+   "run": "B",
+   "note": "Acceptance names scripts/pcg_line_census.py --check (0 custom-wrong rows; 11 today), not STC-45's E0.8."
+  },
+  {
+   "id": "E4.7",
+   "epic": "E4",
+   "title": "Wrong record names",
+   "tier": "opus",
+   "cargo": "all",
+   "hub": true,
+   "tokens": [
+    "data",
+    "diff"
+   ],
+   "files": [
+    "data/rules_tables/** (7 tables)",
+    "data/corpus/*/equipment/**",
+    "data/corpus/*/_settled/equipment.json",
+    "src/rules_core/rules_catalog/golden_digests.txt",
+    "scripts/apply_equipment_names.py",
+    "scripts/tests/test_apply_equipment_names.py",
+    "apps/desktop/src-tauri/src/equipment_catalog.rs",
+    "apps/desktop/src-tauri/tests/market_counts.rs",
+    "apps/desktop/src-tauri/tests/market_price_census.rs",
+    "crates/codex-ingest/src/bin/settle_equipment_prices.rs",
+    "src/rules_core/equipment_resolver.rs (tests)",
+    "docs/stc/stc-47-pcgen-import/artifacts/epic_4/names-map.tsv"
+   ],
+   "files_estimate": true,
+   "depends_on": [
+    "E0.MC"
+   ],
+   "parallel_after": "E0.MC",
+   "lane": "names",
+   "run": "B",
+   "note": "Acceptance names scripts/equipment_name_census.py --check (list (a) 0 rows; 1780 today), not STC-45's E0.9."
+  },
+  {
+   "id": "E4.8",
+   "epic": "E4",
+   "title": "Item matching",
+   "tier": "opus",
+   "cargo": "root",
+   "hub": true,
+   "tokens": [
+    "map",
+    "diff"
+   ],
+   "files": [
+    "crates/codex-ingest/src/pcg_import/map.rs",
+    "crates/codex-ingest/src/pcg_import/catalog.rs",
+    "crates/codex-ingest/src/pcg_import/fixtures_tests.rs",
+    "scripts/equipment_name_census.py",
+    "scripts/tests/test_equipment_name_census.py"
+   ],
+   "files_estimate": false,
+   "depends_on": [
+    "E4.7"
+   ],
+   "parallel_after": "E4.7",
+   "lane": "ingest",
+   "run": "B",
+   "note": "Owns 120 difference rows (item-kept-not-carried). Hard after E4.7: the shield reaches the right row only after the rename."
+  },
+  {
+   "id": "E4.10",
+   "epic": "E4",
+   "title": "The path for a new Pathfinder book",
+   "tier": "opus",
+   "cargo": "root",
+   "hub": false,
+   "tokens": [],
+   "files": [
+    "crates/codex-ingest/src/pcgen_import/sheet_rule/closure.rs",
+    "crates/codex-ingest/src/pcgen_import/sheet_rule/mod.rs",
+    "crates/codex-ingest/src/pcgen_import/system_books.rs",
+    "scripts/book_onboarding_check.py",
+    "scripts/tests/test_book_onboarding_check.py",
+    "scripts/book_inventory_producer.py",
+    "scripts/tests/test_book_inventory_producer.py",
+    "scripts/supersession_register_gate.py"
+   ],
+   "files_estimate": true,
+   "depends_on": [
+    "E0.MC"
+   ],
+   "parallel_after": "E0.MC",
+   "lane": "books",
+   "run": "B",
+   "plan_tier": "fable",
+   "note": "Run 'sheet_rule_convert --check' before any edit; never --write. The book table keeps the per-system registry shape STC-46 made. Appends licence rows."
+  },
+  {
+   "id": "E4.11",
+   "epic": "E4",
+   "title": "Adventurer's Armory 2 and Melee Tactics Toolbox",
+   "tier": "opus",
+   "cargo": "all",
+   "hub": true,
+   "tokens": [
+    "data",
+    "hub"
+   ],
+   "files": [
+    "data/sheet_rules/<2 books>/**",
+    "data/sheet_rules/{_vars,_pool_members,_report,_defects,_refused,_tokens}/**",
+    "data/converted/record_vars.json",
+    "data/corpus/<2 books>/**",
+    "data/rules_tables/equipment_gap_tables/**",
+    "data/rules_tables/feat_gap_tables/**",
+    "data/class_feature_grants/melee_tactics_toolbox/**",
+    "data/supersession-register.json",
+    "src/rules_core/rules_catalog/mod.rs",
+    "apps/desktop/src-tauri/src/character_hub.rs (the pinned count)",
+    "apps/desktop/src-tauri/src/import_the_two_new_books.rs"
+   ],
+   "files_estimate": true,
+   "depends_on": [
+    "E4.10",
+    "E4.7"
+   ],
+   "parallel_after": "E4.10",
+   "lane": "books",
+   "run": "B",
+   "note": "About 20 registration files move with the new RuleSetId; the card lists them from a red build. Acceptance names the book census, committed with its per-book counts."
+  },
+  {
+   "id": "E4.12",
+   "epic": "E4",
+   "title": "The starter character of the operator's 2026-12-03 ruling (a drow two-weapon ranger), under its own name",
+   "tier": "opus",
+   "cargo": "desktop",
+   "hub": true,
+   "tokens": [
+    "hub",
+    "print"
+   ],
+   "files": [
+    "apps/desktop/src-tauri/src/character_hub.rs",
+    "apps/desktop/src-tauri/src/<starter>.import.json",
+    "tests/fixtures/desktop_wire/starter-seed-list-wire.json",
+    "apps/desktop/src/testSupport/starterSeedListWire.ts",
+    "apps/desktop/src/characterHub/buildCharacterHubListSurface.test.ts",
+    "apps/desktop/src-tauri/src/pf_seed_render_hash.rs",
+    "apps/desktop/src-tauri/src/print/print_smoke.rs",
+    "docs/architecture/persistence.md"
+   ],
+   "files_estimate": false,
+   "depends_on": [
+    "E4.4",
+    "E4.7",
+    "E4.9",
+    "E4.11"
+   ],
+   "parallel_after": "E4.11",
+   "lane": "hubimport",
+   "run": "B",
+   "note": "decisions.md \u00a77.1 (Q-1, \"Keep the name\"; D-4 overruled) and D-24: the name may stand only in the D-24 files, and the seed JSON (apps/desktop/src-tauri/src/<starter>.import.json, whose file name holds 'starter') must hold it. Updates the UI smoke row load-restore-starter-characters. Appends the exception to ogl-pi-blacklist.md as STC-45's card says. Its difference rows close at their E4.13 owners; this card proves the seed leaves them unchanged. Items in no set stay Not Carried (ruling 2.8)."
+  },
+  {
+   "id": "E5.1",
+   "epic": "E5",
+   "title": "A monster race is a race; its racial hit dice are class levels (the generic path)",
+   "tier": "opus",
+   "cargo": "all",
+   "hub": true,
+   "tokens": [
+    "data",
+    "hub",
+    "classcore"
+   ],
+   "files": [
+    "crates/codex-ingest/src/pcgen_import/sheet_rule/convert.rs",
+    "data/sheet_rules/** (regenerated)",
+    "src/rules_core/race_resolver.rs",
+    "src/rules_core/pilot_compute/generic_class_chassis.rs",
+    "src/rules_core/pilot_compute/multiclass_fold.rs",
+    "src/rules_core/pilot_compute/class_shared_core.rs",
+    "apps/desktop/src-tauri/src/race_catalog.rs",
+    "apps/desktop/src-tauri/src/class_catalog_generic.rs",
+    "apps/desktop/src/characterHub/<race picker>.tsx"
+   ],
+   "files_estimate": true,
+   "depends_on": [
+    "E0.MC",
+    "E0.1"
+   ],
+   "parallel_after": "E0.MC",
+   "lane": "monster",
+   "run": "B",
+   "plan_tier": "fable",
+   "note": "The naga races and their Aberration hit dice come through this path. Data is made by the converter, never by hand; the licence and PI strip stays."
+  },
+  {
+   "id": "E5.2",
+   "epic": "E5",
+   "title": "Guardian Naga and Spirit Naga levels on a naga; the known count policed",
+   "tier": "opus",
+   "cargo": "all",
+   "hub": true,
+   "tokens": [
+    "adapter",
+    "classcore"
+   ],
+   "files": [
+    "apps/desktop/src-tauri/src/pf1_adapter.rs",
+    "src/rules_core/pilot_compute/generic_class_chassis.rs",
+    "apps/desktop/src-tauri/src/class_catalog_generic.rs"
+   ],
+   "files_estimate": true,
+   "depends_on": [
+    "E5.1"
+   ],
+   "parallel_after": "E5.1",
+   "lane": "monster",
+   "run": "B",
+   "note": "The hub test loop goes from 7 rows to 9."
+  },
+  {
+   "id": "E5.3",
+   "epic": "E5",
+   "title": "Sorcerer/Cleric (Arcane) from its host race; a host-granted caster prints its spell rows",
+   "tier": "opus",
+   "cargo": "all",
+   "hub": true,
+   "tokens": [
+    "adapter",
+    "classcore",
+    "print"
+   ],
+   "files": [
+    "src/rules_core/pilot_compute/class_casting_tables.rs",
+    "apps/desktop/src-tauri/src/pf1_adapter.rs",
+    "apps/desktop/src-tauri/src/print/blocks/spells.rs"
+   ],
+   "files_estimate": true,
+   "depends_on": [
+    "E5.2"
+   ],
+   "parallel_after": "E5.2",
+   "lane": "monster",
+   "run": "B",
+   "note": "The hub test loop reaches 10 rows; the 'waits on the operator' sentence goes. One print test per class."
+  },
+  {
+   "id": "E5.4",
+   "epic": "E5",
+   "title": "The dragon's age kit and racial traits: the race of pf_goldielocks",
+   "tier": "opus",
+   "cargo": "all",
+   "hub": true,
+   "tokens": [
+    "data",
+    "map",
+    "classcore"
+   ],
+   "files": [
+    "crates/codex-ingest/src/pcgen_import/sheet_rule/convert.rs",
+    "data/sheet_rules/** (regenerated)",
+    "crates/codex-ingest/src/pcg_import/map.rs",
+    "crates/codex-ingest/src/pcg_import/catalog.rs",
+    "src/rules_core/pilot_compute/<kit reader>.rs"
+   ],
+   "files_estimate": true,
+   "depends_on": [
+    "E5.3"
+   ],
+   "parallel_after": "E5.3",
+   "lane": "monster",
+   "run": "B",
+   "note": "decisions.md D-2, ruled by the operator 2026-12-06 (section 7.2, \"Yes, add it\"). The caster level is read from the oracle (the export says 19; the known formula gives 18); never typed."
+  },
+  {
+   "id": "E5.MC",
+   "epic": "E5",
+   "title": "Merge check for Epic 5",
+   "tier": "fable",
+   "cargo": "all",
+   "hub": false,
+   "tokens": [],
+   "files": [
+    "docs/stc/stc-47-pcgen-import/forward-scope-register.md",
+    "docs/stc/stc-47-pcgen-import/progress.md"
+   ],
+   "files_estimate": false,
+   "depends_on": [
+    "E5.1",
+    "E5.2",
+    "E5.3",
+    "E5.4",
+    "E0.1"
+   ],
+   "parallel_after": "E5.4",
+   "lane": "monster",
+   "run": "B"
+  },
+  {
+   "id": "E6.5",
+   "epic": "E6",
+   "title": "Starfinder skill ranks at creation and on the sheet; the per-skill maximum refused in the backend",
+   "tier": "opus",
+   "cargo": "desktop",
+   "hub": true,
+   "tokens": [
+    "sfcensus"
+   ],
+   "files": [
+    "apps/desktop/src-tauri/src/sf_choices.rs",
+    "apps/desktop/src-tauri/src/sf_creation.rs (creation ranks; the skill-ranks census row)",
+    "apps/desktop/src/boundary/starfinderChoices.ts",
+    "apps/desktop/src/boundary/starfinderCreation.ts",
+    "apps/desktop/src/characterHub/StarfinderCreateForm.tsx",
+    "apps/desktop/src/characterHub/StarfinderCharacterSheet.tsx",
+    "apps/desktop/src/characterHub/StarfinderSkillRanksDialog.tsx"
+   ],
+   "files_estimate": true,
+   "depends_on": [
+    "E0.MC"
+   ],
+   "parallel_after": "E0.MC",
+   "lane": "sf-sheet",
+   "run": "B",
+   "note": "No new Tauri command: an optional skill_ranks field on SfChoicesDto. UI smoke rows sf-skill-ranks-creation and sf-skill-ranks-sheet. A test gives 2 ranks in Profession (Dancer) at creation and takes a battleflower archetype. No rank budget in code."
+  },
+  {
+   "id": "E6.4b",
+   "epic": "E6",
+   "title": "An ability increase can be changed after the level-up",
+   "tier": "sonnet",
+   "cargo": "desktop",
+   "hub": true,
+   "tokens": [
+    "sfcensus"
+   ],
+   "files": [
+    "apps/desktop/src-tauri/src/sf_level_up.rs",
+    "apps/desktop/src-tauri/src/sf_choices.rs",
+    "apps/desktop/src-tauri/src/sf_creation.rs (the ability-increase census row)",
+    "apps/desktop/src/boundary/starfinderChoices.ts",
+    "apps/desktop/src/characterHub/StarfinderChoicesDialog.tsx"
+   ],
+   "files_estimate": true,
+   "depends_on": [
+    "E6.5"
+   ],
+   "parallel_after": "E6.5",
+   "lane": "sf-sheet",
+   "run": "B",
+   "note": "Each increase is saved with its step. A file saved before the record loads with its scores unchanged. Goes to opus if the replay meets a case its tests do not hold."
+  },
+  {
+   "id": "E6.4a",
+   "epic": "E6",
+   "title": "The drone's picks are offered, saved and changed",
+   "tier": "opus",
+   "cargo": "desktop",
+   "hub": true,
+   "tokens": [
+    "sfcensus"
+   ],
+   "files": [
+    "apps/desktop/src-tauri/src/sf_creation.rs (fn discover; the census builds)",
+    "apps/desktop/src-tauri/src/sf_drone_print.rs"
+   ],
+   "files_estimate": false,
+   "depends_on": [
+    "E0.MC"
+   ],
+   "parallel_after": "E0.MC",
+   "lane": "sf-drone",
+   "run": "B",
+   "note": "16 census rows. No drone totals. Does not touch the import; E4.13l2 maps the drone file onto the save keys this card sets."
+  },
+  {
+   "id": "E6.MC",
+   "epic": "E6",
+   "title": "Merge check for Epic 6: the census made again, 0 gap rows, GAP_CARDS empty",
+   "tier": "fable",
+   "cargo": "all",
+   "hub": true,
+   "tokens": [
+    "sfcensus"
+   ],
+   "files": [
+    "docs/stc/stc-47-pcgen-import/artifacts/epic_6/sf-choice-census.tsv",
+    "apps/desktop/src-tauri/src/sf_creation.rs (const GAP_CARDS)"
+   ],
+   "files_estimate": false,
+   "depends_on": [
+    "E6.4a",
+    "E6.4b",
+    "E6.5"
+   ],
+   "parallel_after": "E6.4a",
+   "lane": "sf-sheet",
+   "run": "B"
+  },
+  {
+   "id": "E4.13a",
+   "epic": "E4",
+   "title": "The comparison reads the engine rows it skips",
+   "tier": "opus",
+   "cargo": "all",
+   "hub": true,
+   "tokens": [
+    "diff"
+   ],
+   "files": [
+    "apps/desktop/src-tauri/src/pcg_import_parity_desktop.rs",
+    "crates/codex-ingest/tests/pcg_import_parity.rs"
+   ],
+   "files_estimate": false,
+   "depends_on": [
+    "E0.MC"
+   ],
+   "parallel_after": "E0.MC",
+   "lane": "cmp",
+   "run": "B",
+   "note": "First of the E4.13 cards; b, c, h, i, f, g wait on it. Population from E0.3's populations.tsv (659 at b7de7a56a5)."
+  },
+  {
+   "id": "E4.13n2",
+   "epic": "E4",
+   "title": "Q-E1.7-3: Craft, Perform and Profession are one skill per specialty",
+   "tier": "opus",
+   "cargo": "all",
+   "hub": true,
+   "tokens": [
+    "data",
+    "hub",
+    "diff"
+   ],
+   "files": [
+    "data/** (skill keys, by script)",
+    "src/rules_core/skill_allocation.rs",
+    "apps/desktop/src-tauri/src/character_hub.rs"
+   ],
+   "files_estimate": true,
+   "depends_on": [
+    "E0.MC"
+   ],
+   "parallel_after": "E0.MC",
+   "lane": "skills",
+   "run": "B",
+   "note": "4 rows; decides 16 more of E4.13b. Changes the saved shape: an old-save test and a new-save round trip are part of the card."
+  },
+  {
+   "id": "E4.13n4",
+   "epic": "E4",
+   "title": "Q-E1.7-11: the Chance Savior trait record, as a one-record exception",
+   "tier": "opus",
+   "cargo": "root",
+   "hub": true,
+   "tokens": [
+    "data",
+    "diff"
+   ],
+   "files": [
+    "data/** (one trait record, by script)",
+    "tests/<a test named for the trait's initiative bonus>.rs"
+   ],
+   "files_estimate": true,
+   "depends_on": [
+    "E0.MC",
+    "E0.2"
+   ],
+   "parallel_after": "E0.MC",
+   "lane": "traits",
+   "run": "B",
+   "note": "decisions.md D-5: the licence and PI check comes first; our own words; appends a row to ogl-pi-blacklist.md."
+  },
+  {
+   "id": "E4.13b",
+   "epic": "E4",
+   "title": "A skill's parts are engine rows",
+   "tier": "opus",
+   "cargo": "all",
+   "hub": true,
+   "tokens": [
+    "hub",
+    "print",
+    "diff"
+   ],
+   "files": [
+    "apps/desktop/src-tauri/src/character_hub.rs",
+    "apps/desktop/src-tauri/src/print/blocks/skills.rs",
+    "apps/desktop/src-tauri/src/print/blocks/print_pf_blocks.rs",
+    "apps/desktop/src-tauri/src/pcg_import_parity_desktop.rs",
+    "crates/codex-ingest/tests/pcg_import_parity.rs"
+   ],
+   "files_estimate": false,
+   "depends_on": [
+    "E4.13a",
+    "E4.13n2"
+   ],
+   "parallel_after": "E4.13a",
+   "lane": "skills",
+   "run": "C",
+   "note": "4268 rows at b7de7a56a5, the largest population."
+  },
+  {
+   "id": "E4.13c",
+   "epic": "E4",
+   "title": "The parts of the totals are engine rows",
+   "tier": "opus",
+   "cargo": "all",
+   "hub": true,
+   "tokens": [
+    "adapter",
+    "print",
+    "diff"
+   ],
+   "files": [
+    "src/rules_core/pilot_compute/combat.rs",
+    "src/rules_core/pilot_compute_corpus.rs",
+    "apps/desktop/src-tauri/src/pf1_adapter.rs",
+    "apps/desktop/src-tauri/src/character_custom.rs",
+    "apps/desktop/src-tauri/src/print/blocks/core.rs",
+    "apps/desktop/src-tauri/src/print/blocks/print_pf_blocks.rs",
+    "apps/desktop/src-tauri/tests/old_save_loads_unchanged.rs",
+    "apps/desktop/src-tauri/src/pf_seed_render_hash.rs",
+    "apps/desktop/src-tauri/src/pcg_import_parity_desktop.rs",
+    "crates/codex-ingest/tests/pcg_import_parity.rs"
+   ],
+   "files_estimate": false,
+   "depends_on": [
+    "E4.13a"
+   ],
+   "parallel_after": "E4.13a",
+   "lane": "engine",
+   "run": "C",
+   "note": "638 rows. The 8-part printed Armor Class box: ruled by the operator 2026-12-06 (decisions.md section 7.4, \"Yes, print it\")."
+  },
+  {
+   "id": "E4.13n1",
+   "epic": "E4",
+   "title": "Q-E1.7-1: the melee and ranged attack lines are base attack + ability + size, with every iterative attack",
+   "tier": "opus",
+   "cargo": "all",
+   "hub": true,
+   "tokens": [
+    "hub",
+    "adapter",
+    "sheet",
+    "print",
+    "diff"
+   ],
+   "files": [
+    "src/rules_core/pilot_compute/combat.rs",
+    "src/rules_core/pilot_compute_corpus.rs",
+    "apps/desktop/src-tauri/src/pf1_adapter.rs",
+    "apps/desktop/src-tauri/src/character_hub.rs",
+    "apps/desktop/src/characterHub/CharacterSheet.tsx",
+    "apps/desktop/src-tauri/src/print/blocks/core.rs"
+   ],
+   "files_estimate": true,
+   "depends_on": [
+    "E4.13c"
+   ],
+   "parallel_after": "E4.13c",
+   "lane": "engine",
+   "run": "C",
+   "plan_tier": "fable",
+   "note": "90 rows over 53 builds. A sheet-wide and print-wide change: the fable step lists every twin surface first."
+  },
+  {
+   "id": "E4.13d",
+   "epic": "E4",
+   "title": "Armour and shield lines, the check penalty and the speed in armour",
+   "tier": "opus",
+   "cargo": "all",
+   "hub": true,
+   "tokens": [
+    "data",
+    "hub",
+    "diff"
+   ],
+   "files": [
+    "src/rules_core/pilot_compute_corpus.rs",
+    "src/rules_core/equipment_effects.rs",
+    "apps/desktop/src-tauri/src/character_hub.rs",
+    "data/corpus/core_rulebook/_settled/equipment.json",
+    "apps/desktop/src-tauri/src/pcg_import_parity_desktop.rs",
+    "crates/codex-ingest/tests/pcg_import_parity.rs"
+   ],
+   "files_estimate": false,
+   "depends_on": [
+    "E4.13b",
+    "E4.13c",
+    "E4.8"
+   ],
+   "parallel_after": "E4.13b",
+   "lane": "engine",
+   "run": "C",
+   "note": "658 rows, plus E4.9's 6. Keeps the armour check penalty applied (ruling 2.3). Takes 'gate' only if a baseline moves. The 2 heavy-armour speed rows are ruled rows of decisions.md section 2.11 (Q-5c, \"Codex's way, 30 ft\", section 7.7); this card writes them through its fold (D-25)."
+  },
+  {
+   "id": "E4.13e",
+   "epic": "E4",
+   "title": "Weights and the load",
+   "tier": "opus",
+   "cargo": "all",
+   "hub": true,
+   "tokens": [
+    "diff"
+   ],
+   "files": [
+    "src/rules_core/encumbrance.rs",
+    "apps/desktop/src-tauri/src/pcg_import_parity_desktop.rs",
+    "crates/codex-ingest/tests/pcg_import_parity.rs"
+   ],
+   "files_estimate": false,
+   "depends_on": [
+    "E4.13d",
+    "E4.8",
+    "E4.13n3"
+   ],
+   "parallel_after": "E4.13d",
+   "lane": "cmp",
+   "run": "C",
+   "note": "1305 rows. Default: read corpus_derived.encumbrance; no hub edit."
+  },
+  {
+   "id": "E4.13k",
+   "epic": "E4",
+   "title": "Class numbers",
+   "tier": "opus",
+   "cargo": "all",
+   "hub": true,
+   "tokens": [
+    "hub",
+    "map",
+    "adapter",
+    "classcore",
+    "diff"
+   ],
+   "files": [
+    "src/rules_core/pilot_compute/feat_pillar_and_pool_aggregation.rs",
+    "src/rules_core/feat_effects.rs",
+    "src/rules_core/pilot_compute/combat.rs",
+    "src/rules_core/pilot_compute_corpus.rs",
+    "src/rules_core/pilot_compute/class_shared_core.rs",
+    "src/rules_core/pilot_compute/class_occult_and_psionic.rs",
+    "src/rules_core/pilot_compute/multiclass_fold.rs",
+    "crates/codex-ingest/src/pcg_import/map.rs",
+    "crates/codex-ingest/src/pcg_import/fixtures_tests.rs",
+    "apps/desktop/src-tauri/src/character_hub.rs",
+    "apps/desktop/src-tauri/src/character_custom.rs",
+    "apps/desktop/src-tauri/src/pf1_adapter.rs",
+    "docs/architecture/rules-engine.md"
+   ],
+   "files_estimate": false,
+   "depends_on": [
+    "E4.13c",
+    "E4.13d",
+    "E4.13h",
+    "E4.2"
+   ],
+   "parallel_after": "E4.13d",
+   "lane": "engine",
+   "run": "C",
+   "note": "49 rows. The multiclass save rule (22 rows): PCGen's way, ruled by the operator 2026-12-06 (decisions.md section 7.6, Q-5b)."
+  },
+  {
+   "id": "E4.13f",
+   "epic": "E4",
+   "title": "A weapon row names the item",
+   "tier": "opus",
+   "cargo": "all",
+   "hub": true,
+   "tokens": [
+    "builds",
+    "diff"
+   ],
+   "files": [
+    "src/rules_core/damage_total.rs",
+    "src/rules_core/pilot_compute_corpus.rs",
+    "src/rules_core/pilot_compute/feat_pillar_and_pool_aggregation.rs",
+    "tests/fixtures/pcg_characters/builds.tsv",
+    "tests/fixtures/pcg_characters/druid/**",
+    "apps/desktop/src-tauri/src/pcg_import_parity_desktop.rs",
+    "crates/codex-ingest/tests/pcg_import_parity.rs"
+   ],
+   "files_estimate": false,
+   "depends_on": [
+    "E4.13a",
+    "E4.13b",
+    "E4.13c",
+    "E4.13d",
+    "E4.13e",
+    "E4.13n1",
+    "E4.8"
+   ],
+   "parallel_after": "E4.13e",
+   "lane": "engine",
+   "run": "C",
+   "note": "862 rows (the card text says 686)."
+  },
+  {
+   "id": "E4.13o",
+   "epic": "E4",
+   "title": "Weapon lines no open card owned: a shield as a weapon line, a weapon with no Codex row, a second copy of a weapon, the damage ability",
+   "tier": "opus",
+   "cargo": "all",
+   "hub": true,
+   "tokens": [
+    "diff"
+   ],
+   "files": [
+    "src/rules_core/damage_total.rs",
+    "src/rules_core/pilot_compute_corpus.rs",
+    "apps/desktop/src-tauri/src/pcg_import_parity_desktop.rs",
+    "crates/codex-ingest/tests/pcg_import_parity.rs"
+   ],
+   "files_estimate": true,
+   "depends_on": [
+    "E4.13f"
+   ],
+   "parallel_after": "E4.13f",
+   "lane": "engine",
+   "run": "C",
+   "note": "New card; 225 rows of 5 mechanisms. No scout plan: a read-only scout step comes first and closes the file list."
+  },
+  {
+   "id": "E4.13j",
+   "epic": "E4",
+   "title": "Worn items the totals miss",
+   "tier": "opus",
+   "cargo": "all",
+   "hub": true,
+   "tokens": [
+    "data",
+    "hub",
+    "adapter",
+    "classcore",
+    "diff"
+   ],
+   "files": [
+    "src/rules_core/pilot_compute/feat_skill_bonus_sheet_rules.rs",
+    "src/rules_core/equipment_effects.rs",
+    "src/rules_core/equipment_effects/general.rs",
+    "src/rules_core/sheet_rule.rs",
+    "src/rules_core/pilot_compute/class_shared_core.rs",
+    "src/rules_core/pilot_compute/combat.rs",
+    "src/rules_core/pilot_compute_corpus.rs",
+    "crates/codex-ingest/src/pcgen_import/ir_converter.rs",
+    "crates/codex-ingest/tests/rules_core_equipment_effects_arms_armor_via_converter.rs",
+    "data/corpus/core_rulebook/_settled/equipment.json",
+    "apps/desktop/src-tauri/src/character_hub.rs",
+    "apps/desktop/src-tauri/src/character_custom.rs"
+   ],
+   "files_estimate": false,
+   "depends_on": [
+    "E4.13b",
+    "E4.13c",
+    "E4.13d",
+    "E4.13i",
+    "E4.13k",
+    "E4.13n2"
+   ],
+   "parallel_after": "E4.13k",
+   "lane": "engine",
+   "run": "C",
+   "note": "76 rows. The Manta Ray's natural armour: PCGen's way, ruled by the operator 2026-12-06 (decisions.md section 7.8, Q-5d)."
+  },
+  {
+   "id": "E4.13h",
+   "epic": "E4",
+   "title": "Casting numbers with no engine row",
+   "tier": "opus",
+   "cargo": "all",
+   "hub": true,
+   "tokens": [
+    "map",
+    "classcore",
+    "print",
+    "diff"
+   ],
+   "files": [
+    "src/rules_core/pilot_compute/class_casting_tables.rs",
+    "src/rules_core/pilot_compute/class_occult_and_psionic.rs",
+    "src/rules_core/pilot_compute/class_shared_core.rs",
+    "src/rules_core/pilot_compute/class_bard_skald.rs",
+    "src/rules_core/pilot_compute/class_cleric.rs",
+    "src/rules_core/pilot_compute/class_druid_shaman.rs",
+    "src/rules_core/pilot_compute/class_sorcerer_wizard.rs",
+    "src/rules_core/pilot_compute/class_hunter_cavalier_swashbuckler.rs",
+    "crates/codex-ingest/src/pcg_import/map.rs",
+    "apps/desktop/src-tauri/src/print/blocks/spells.rs",
+    "apps/desktop/src-tauri/src/pcg_import_parity_desktop.rs",
+    "crates/codex-ingest/tests/pcg_import_parity.rs"
+   ],
+   "files_estimate": false,
+   "depends_on": [
+    "E4.13a",
+    "E4.13c",
+    "E4.1",
+    "E4.2"
+   ],
+   "parallel_after": "E4.13c",
+   "lane": "spells",
+   "run": "C",
+   "note": "360 rows; 106 of them are a chosen spell's own numbers: an engine row per held spell, ruled by the operator 2026-12-06 (decisions.md section 7.5, Q-5a)."
+  },
+  {
+   "id": "E4.13p",
+   "epic": "E4",
+   "title": "Item spells: an item's spell is imported and its numbers agree",
+   "tier": "opus",
+   "cargo": "all",
+   "hub": true,
+   "tokens": [
+    "map",
+    "diff"
+   ],
+   "files": [
+    "crates/codex-ingest/src/pcg_import/map.rs",
+    "apps/desktop/src-tauri/src/pcg_import_parity_desktop.rs",
+    "crates/codex-ingest/tests/pcg_import_parity.rs"
+   ],
+   "files_estimate": true,
+   "depends_on": [
+    "E4.13h"
+   ],
+   "parallel_after": "E4.13h",
+   "lane": "spells",
+   "run": "C",
+   "note": "New card; 153 rows of 2 mechanisms. No scout plan: a read-only scout step comes first and closes the file list."
+  },
+  {
+   "id": "E4.13q",
+   "epic": "E4",
+   "title": "Psionic manifesting numbers",
+   "tier": "opus",
+   "cargo": "all",
+   "hub": true,
+   "tokens": [
+    "classcore",
+    "diff"
+   ],
+   "files": [
+    "src/rules_core/pilot_compute/class_occult_and_psionic.rs",
+    "apps/desktop/src-tauri/src/pcg_import_parity_desktop.rs",
+    "crates/codex-ingest/tests/pcg_import_parity.rs"
+   ],
+   "files_estimate": true,
+   "depends_on": [
+    "E4.13h",
+    "E4.13k"
+   ],
+   "parallel_after": "E4.13k",
+   "lane": "spells",
+   "run": "C",
+   "note": "New card; 111 rows of 1 mechanism. No scout plan: a read-only scout step comes first and closes the file list."
+  },
+  {
+   "id": "E4.13i",
+   "epic": "E4",
+   "title": "Races: Tiefling, Aasimar, darkvision, spell-like abilities",
+   "tier": "opus",
+   "cargo": "all",
+   "hub": true,
+   "tokens": [
+    "hub",
+    "map",
+    "builds",
+    "diff"
+   ],
+   "files": [
+    "scripts/oracle_harness/make_build_characters.py",
+    "scripts/tests/test_make_build_characters.py",
+    "tests/fixtures/pcg_characters/{alchemist,dread,oracle,paladin}/**",
+    "crates/codex-ingest/src/pcg_import/map.rs",
+    "apps/desktop/src-tauri/src/race_catalog.rs",
+    "apps/desktop/src-tauri/src/character_hub.rs",
+    "apps/desktop/src-tauri/src/pcg_import_parity_desktop.rs",
+    "crates/codex-ingest/tests/pcg_import_parity.rs"
+   ],
+   "files_estimate": false,
+   "depends_on": [
+    "E4.13a",
+    "E4.13h"
+   ],
+   "parallel_after": "E4.13h",
+   "lane": "builds",
+   "run": "C",
+   "note": "178 rows. The re-export needs $PCGEN_REPO_DIR. Takes 'sheet' only if its scout's Q4 goes to the tile."
+  },
+  {
+   "id": "E4.13g",
+   "epic": "E4",
+   "title": "Special abilities and granted feats the sheet lacks",
+   "tier": "opus",
+   "cargo": "all",
+   "hub": true,
+   "tokens": [
+    "hub",
+    "builds",
+    "diff"
+   ],
+   "files": [
+    "apps/desktop/src-tauri/src/character_hub.rs",
+    "src/rules_core/equipment_effects/equipmods.rs",
+    "src/rules_core/pilot_compute/resistances.rs",
+    "scripts/oracle_harness/make_build_characters.py",
+    "tests/fixtures/pcg_characters/<12 builds>/**",
+    "apps/desktop/src-tauri/src/pcg_import_parity_desktop.rs",
+    "crates/codex-ingest/tests/pcg_import_parity.rs"
+   ],
+   "files_estimate": false,
+   "depends_on": [
+    "E4.13a",
+    "E4.13f",
+    "E4.13d",
+    "E4.8"
+   ],
+   "parallel_after": "E4.13f",
+   "lane": "builds",
+   "run": "C",
+   "note": "489 rows. Takes 'data' only for the bracers record."
+  },
+  {
+   "id": "E4.13l1",
+   "epic": "E4",
+   "title": "pf_goldielocks imports and its rows clear",
+   "tier": "opus",
+   "cargo": "all",
+   "hub": true,
+   "tokens": [
+    "diff"
+   ],
+   "files": [
+    "apps/desktop/src-tauri/src/<the committed-set import test> (its STILL_REFUSED line)"
+   ],
+   "files_estimate": true,
+   "depends_on": [
+    "E5.4",
+    "E4.4",
+    "E4.13e"
+   ],
+   "parallel_after": "E5.4",
+   "lane": "cmp",
+   "run": "C",
+   "note": "381 rows. E5.4 builds the race and class; this card proves the file computes and strikes its STILL_REFUSED line."
+  },
+  {
+   "id": "E4.13l2",
+   "epic": "E4",
+   "title": "A drone companion file imports onto its mechanic; the sf_mechanic_drone rows clear",
+   "tier": "opus",
+   "cargo": "all",
+   "hub": true,
+   "tokens": [
+    "map",
+    "diff"
+   ],
+   "files": [
+    "crates/codex-ingest/src/pcg_import/map.rs",
+    "crates/codex-ingest/tests/pcg_import_sf.rs",
+    "crates/codex-ingest/tests/sf_drone_companion.rs",
+    "crates/codex-ingest/tests/pcg_import_stacks.rs",
+    "apps/desktop/src-tauri/src/<the committed-set import test> (its STILL_REFUSED line)"
+   ],
+   "files_estimate": true,
+   "depends_on": [
+    "E6.4a",
+    "E4.4"
+   ],
+   "parallel_after": "E6.4a",
+   "lane": "ingest",
+   "run": "C",
+   "plan_tier": "fable",
+   "note": "60 rows. decisions.md D-7, ruled by the operator 2026-12-06 (section 7.3, \"Onto its mechanic\"): reverses the by-design refusal of SD-42 for the import; with no mechanic, the drone is listed under Import Errors."
+  },
+  {
+   "id": "E4.13m",
+   "epic": "E4",
+   "title": "Starfinder names, bulk and credits",
+   "tier": "opus",
+   "cargo": "all",
+   "hub": true,
+   "tokens": [
+    "map",
+    "data",
+    "diff"
+   ],
+   "files": [
+    "crates/codex-ingest/tests/pcg_import_parity.rs",
+    "crates/codex-ingest/src/pcg_import/map.rs",
+    "crates/codex-ingest/tests/pcg_import_sf.rs",
+    "src/rules_core/pilot_compute/sf_defense.rs",
+    "src/rules_core/pilot_compute/sf_loadout.rs",
+    "data/starfinder-1e/sheet_rules/** (by script)"
+   ],
+   "files_estimate": true,
+   "depends_on": [
+    "E4.13n3"
+   ],
+   "parallel_after": "E4.13n3",
+   "lane": "ingest",
+   "run": "C",
+   "note": "30 rows. Part A (13 name rows) is mechanical; the causes of the rest are measured first."
+  },
+  {
+   "id": "E4.13n5",
+   "epic": "E4",
+   "title": "The six ruled rows: Q-E1.7-2, -4, -6, -8, -9, -10",
+   "tier": "sonnet",
+   "cargo": "all",
+   "hub": true,
+   "tokens": [
+    "diff"
+   ],
+   "files": [
+    "scripts/oracle_harness/pcg_import_parity/explained.tsv",
+    "scripts/oracle_harness/pcg_import_parity/explained_desktop.tsv"
+   ],
+   "files_estimate": false,
+   "depends_on": [
+    "E4.13d",
+    "E4.13f",
+    "E4.13h",
+    "E4.13j"
+   ],
+   "parallel_after": "E4.13j",
+   "lane": "cmp",
+   "run": "C",
+   "note": "10 rows today; the count is a figure, not a cap. Each decision cell names its Q id and its section of decisions.md section 2. Late, because the rows sit beside rows d, f, h and j change. The 2 Q-5c rows (section 2.11) are E4.13d's, not this card's (D-25)."
+  },
+  {
+   "id": "E4.13",
+   "epic": "E4",
+   "title": "The difference table is clear: every row had an owner, every owner is complete, the committed count is 0",
+   "tier": "fable",
+   "cargo": "all",
+   "hub": false,
+   "tokens": [],
+   "files": [
+    "docs/stc/stc-47-pcgen-import/artifacts/epic_4/E4.13_cycle_receipt.md"
+   ],
+   "files_estimate": false,
+   "depends_on": [
+    "E4.13a",
+    "E4.13b",
+    "E4.13c",
+    "E4.13d",
+    "E4.13e",
+    "E4.13f",
+    "E4.13g",
+    "E4.13h",
+    "E4.13i",
+    "E4.13j",
+    "E4.13k",
+    "E4.13l1",
+    "E4.13l2",
+    "E4.13m",
+    "E4.13n1",
+    "E4.13n2",
+    "E4.13n3",
+    "E4.13n4",
+    "E4.13n5",
+    "E4.13o",
+    "E4.13p",
+    "E4.13q",
+    "E4.7",
+    "E4.8",
+    "E4.9",
+    "E4.11"
+   ],
+   "parallel_after": "E4.13n5",
+   "lane": "main",
+   "run": "C",
+   "note": "No code. Runs both comparison tests once at the merge head and DoD row 1's gate."
+  },
+  {
+   "id": "E4.MC",
+   "epic": "E4",
+   "title": "Merge check for Epic 4: gate G-E4, DoD rows 1 to 6",
+   "tier": "fable",
+   "cargo": "all",
+   "hub": false,
+   "tokens": [],
+   "files": [
+    "docs/stc/stc-47-pcgen-import/artifacts/epic_4/E4.MC_cycle_receipt.md",
+    "docs/stc/stc-47-pcgen-import/acceptance-and-verification.md (corrections to G-E4)",
+    "docs/stc/stc-47-pcgen-import/progress.md"
+   ],
+   "files_estimate": false,
+   "depends_on": [
+    "E4.1",
+    "E4.2",
+    "E4.3",
+    "E4.4",
+    "E4.5",
+    "E4.6",
+    "E4.7",
+    "E4.8",
+    "E4.9",
+    "E4.10",
+    "E4.11",
+    "E4.12",
+    "E4.13",
+    "E5.MC",
+    "E6.MC"
+   ],
+   "parallel_after": "E4.13",
+   "lane": "main",
+   "run": "C",
+   "note": "Removes the STILL_REFUSED list itself. Holds the table that maps each local-sample error line to a complete card or an STC-48 book."
+  },
+  {
+   "id": "E7.1",
+   "epic": "E7",
+   "title": "The final scan, forward scope, the retrospective and the sweep (gate)",
+   "tier": "fable",
+   "cargo": "all",
+   "hub": false,
+   "tokens": [],
+   "files": [
+    "docs/retro/pcgen-import-retrospective.md",
+    "docs/stc/stc-47-pcgen-import/references/README.md",
+    "docs/stc/stc-48-intake.md",
+    "docs/stc/stc-47-intake.md",
+    "docs/stc/stc-47-pcgen-import/forward-scope-register.md",
+    "docs/stc/stc-47-pcgen-import/receipts.md",
+    "docs/stc/stc-47-pcgen-import/progress.md"
+   ],
+   "files_estimate": false,
+   "depends_on": [
+    "E0.MC",
+    "E4.MC",
+    "E5.MC",
+    "E6.MC"
+   ],
+   "parallel_after": "E4.MC",
+   "lane": "main",
+   "run": "D",
+   "note": "verify.sh --release runs in the release check's own tree. The sweep removes every stc47 lane tree and branch and the stc-47-intake tree and branch, local and remote; found and removed counts go in the receipt."
+  },
+  {
+   "id": "E7.2",
+   "epic": "E7",
+   "title": "Release notes, final; the pointer resolves to them",
+   "tier": "sonnet",
+   "cargo": "none",
+   "hub": false,
+   "tokens": [],
+   "files": [
+    "docs/stc/stc-47-pcgen-import/release-notes.md",
+    "docs/stc/current-release.json"
+   ],
+   "files_estimate": false,
+   "depends_on": [
+    "E7.1"
+   ],
+   "parallel_after": "E7.1",
+   "lane": "main",
+   "run": "D"
+  },
+  {
+   "id": "E7.3",
+   "epic": "E7",
+   "title": "Architecture docs, with a claims critic over every added line",
+   "tier": "opus",
+   "cargo": "none",
+   "hub": false,
+   "tokens": [],
+   "files": [
+    "docs/architecture/pcg-import.md",
+    "docs/architecture/rules-engine.md",
+    "docs/architecture/persistence.md",
+    "docs/stc/stc-47-pcgen-import/receipts.md"
+   ],
+   "files_estimate": true,
+   "depends_on": [
+    "E7.2"
+   ],
+   "parallel_after": "E7.2",
+   "lane": "main",
+   "run": "D"
+  },
+  {
+   "id": "E7.4",
+   "epic": "E7",
+   "title": "Graphify, last, on a clean tree equal to origin/tranche-47",
+   "tier": "sonnet",
+   "cargo": "none",
+   "hub": false,
+   "tokens": [],
+   "files": [
+    "docs/stc/stc-47-pcgen-import/artifacts/epic_7/E7.4_cycle_receipt.md",
+    "docs/stc/stc-47-pcgen-import/receipts.md"
+   ],
+   "files_estimate": false,
+   "depends_on": [
+    "E7.3"
+   ],
+   "parallel_after": "E7.3",
+   "lane": "main",
+   "run": "D",
+   "note": "Never --force, never 'graphify update'. The receipt says 'graphify ran at <sha>' and its exit code."
+  },
+  {
+   "id": "E7.5",
+   "epic": "E7",
+   "title": "The pull request, the merge, and the publish watch on three systems (gate)",
+   "tier": "fable",
+   "cargo": "none",
+   "hub": true,
+   "tokens": [
+    "gate"
+   ],
+   "files": [
+    "docs/stc/stc-47-pcgen-import/artifacts/epic_7/E7.5_cycle_receipt.md",
+    "docs/stc/stc-47-pcgen-import/progress.md"
+   ],
+   "files_estimate": false,
+   "depends_on": [
+    "E7.4"
+   ],
+   "parallel_after": "E7.4",
+   "lane": "main",
+   "run": "D",
+   "note": "The lead merges tranche-47 into develop when its checks are green. develop to test and test to main stay the operator's."
+  }
+ ],
+ "dod_rows": [
+  {
+   "n": 1,
+   "text": "The comparison's difference count is 0 for the 62 builds of the committed set; ruled rows only for the seven ruled rulings (Q-E1.7-2, -4, -6, -8, -9, -10 and Q-5c); the missing-trait count is committed.",
+   "gate_command": "bash scripts/verify.sh --local --only preflight-oracle && test \"$(cat tests/fixtures/pcg_characters/difference-count.txt)\" = 0 && scripts/run_tests.sh -- cargo test --locked --no-fail-fast -p codex-ingest --test pcg_import_parity && python3 scripts/slow_tier.py run desktop && test \"$(awk -F'\\t' 'FNR>1 && $5==\"ruled\" && $6 !~ /(Q-E1\\.7-(2|4|6|8|9|10)|Q-5c)([^0-9a-z]|$)/' scripts/oracle_harness/pcg_import_parity/explained.tsv scripts/oracle_harness/pcg_import_parity/explained_desktop.tsv | awk 'END{print NR}')\" = 0 && test -s docs/stc/stc-47-pcgen-import/artifacts/epic_0/missing-traits.tsv && echo G1_OK",
+   "closing_cards": [
+    "E0.2",
+    "E0.3",
+    "E0.4",
+    "E4.7",
+    "E4.8",
+    "E4.9",
+    "E4.13",
+    "E4.13a",
+    "E4.13b",
+    "E4.13c",
+    "E4.13d",
+    "E4.13e",
+    "E4.13f",
+    "E4.13g",
+    "E4.13h",
+    "E4.13i",
+    "E4.13j",
+    "E4.13k",
+    "E4.13l1",
+    "E4.13l2",
+    "E4.13m",
+    "E4.13n1",
+    "E4.13n2",
+    "E4.13n3",
+    "E4.13n4",
+    "E4.13n5",
+    "E4.13o",
+    "E4.13p",
+    "E4.13q",
+    "E4.MC"
+   ],
+   "new_checks": {
+    "missing-traits.tsv": "E0.2"
+   },
+   "today": "10735; the ledger check prints 0 (both ledgers hold a header only; re-run with Q-5c on 2026-12-06)"
+  },
+  {
+   "n": 2,
+   "text": "Every file of the committed set imports with an empty Import Errors section; the 38 local samples import and every error line maps to a complete card or an STC-48 book.",
+   "gate_command": "cd apps/desktop/src-tauri && cargo test --locked --bin codex-desktop every_committed_character_imports_with_no_import_errors -- --include-ignored --nocapture && test \"$(grep -rn 'STILL_REFUSED' src | awk 'END{print NR}')\" = 0 && cargo test --locked --bin codex-desktop pcg_sample_dir_import::every -- --nocapture",
+   "closing_cards": [
+    "E4.1",
+    "E4.2",
+    "E4.3",
+    "E4.4",
+    "E4.13l1",
+    "E4.13l2",
+    "E5.4",
+    "E4.MC"
+   ],
+   "new_checks": {
+    "every_committed_character_imports_with_no_import_errors": "E4.4"
+   },
+   "today": "the committed-set test does not exist. The sample test exists (every_pcg_in_the_sample_dir_saves_or_says_why, pcg_sample_dir_import.rs): with CODEX_SAMPLE_DIR unset it prints 'skipped: CODEX_SAMPLE_DIR is not set' and passes; a sample that does not save is counted, not failed. Local only."
+  },
+  {
+   "n": 3,
+   "text": "No import ends in Import failed for the named sets; what is left out is listed; one report can be approved; a build with no key says so.",
+   "gate_command": "cd apps/desktop/src-tauri && cargo test --locked --bin codex-desktop every_committed_character_imports_with_no_import_errors -- --include-ignored && cargo test --locked --bin codex-desktop import_report_ && cd .. && RUN_DESKTOP_AGENT=g3 node scripts/ui-smoke/run.mjs --only import-errors-section,import-report-decline",
+   "closing_cards": [
+    "E4.3",
+    "E4.4",
+    "E4.5"
+   ],
+   "new_checks": {
+    "import_report_* tests": "E4.5",
+    "ui-smoke import-errors-section": "E4.4",
+    "ui-smoke import-report-decline": "E4.5"
+   },
+   "today": "none of the three exists"
+  },
+  {
+   "n": 4,
+   "text": "Languages, biography and notes land in bio.json's own fields; no Languages or Biography custom feat is made.",
+   "gate_command": "python3 -I scripts/pcg_line_census.py --check && scripts/run_tests.sh -- cargo test --locked -p codex-ingest --test pcg_import_notes",
+   "closing_cards": [
+    "E4.6"
+   ],
+   "today": "the census holds 11 custom-wrong rows of 89 (digest figure of the E4.6 scout refresh; not re-run by the planner)"
+  },
+  {
+   "n": 5,
+   "text": "The two books are in our data with a licence classification; the two items resolve; the book census is committed with its per-book counts.",
+   "gate_command": "python3 scripts/book_onboarding_check.py adventurers_armory_2 melee_tactics_toolbox && python3 scripts/book_census.py --check && cd apps/desktop/src-tauri && cargo test --locked --bin codex-desktop the_two_new_books_items_resolve",
+   "closing_cards": [
+    "E4.10",
+    "E4.11"
+   ],
+   "new_checks": {
+    "scripts/book_onboarding_check.py": "E4.10",
+    "the_two_new_books_items_resolve": "E4.11"
+   },
+   "today": "scripts/book_onboarding_check.py does not exist"
+  },
+  {
+   "n": 6,
+   "text": "The starter character of E4.12, under its own name (decisions.md section 7.1), imports, is restored by Restore starter characters, lists its custom entries; the exception is written; the name stands in no file outside the D-24 list.",
+   "gate_command": "test \"$(git grep -l -i 'drizzt\\|do.urden' -- apps crates src data scripts tests | awk '!/^(tests\\/fixtures\\/pcg_characters\\/|tests\\/fixtures\\/desktop_wire\\/starter-seed-list-wire\\.json$|apps\\/desktop\\/src-tauri\\/src\\/character_hub\\.rs$|apps\\/desktop\\/src-tauri\\/src\\/print\\/print_smoke\\.rs$|apps\\/desktop\\/src\\/testSupport\\/starterSeedListWire\\.ts$|apps\\/desktop\\/src\\/characterHub\\/buildCharacterHubListSurface\\.test\\.ts$|apps\\/desktop\\/src-tauri\\/src\\/.*starter[^\\/]*\\.json$|apps\\/desktop\\/scripts\\/ui-smoke\\/spec\\.json$)/' | awk 'END{print NR}')\" = 0 && test \"$(git grep -l -i 'drizzt\\|do.urden' -- 'apps/desktop/src-tauri/src/*starter*.json' | awk 'END{print NR}')\" -ge 1 && git log -p origin/develop..origin/tranche-47 | python3 scripts/name_term_guard.py --scan-stdin --token-shapes && grep -q -i 'starter character' docs/governance/ogl-pi-blacklist.md && cd apps/desktop/src-tauri && cargo test --locked --bin codex-desktop starter_seed && cd .. && RUN_DESKTOP_AGENT=g6 node scripts/ui-smoke/run.mjs --only load-restore-starter-characters",
+   "closing_cards": [
+    "E4.12"
+   ],
+   "today": "fails at the second clause. First clause prints 0: the name stands in 180 lines of 6 files, all under tests/fixtures/pcg_characters/ (a committed build folder and its difference rows), which D-24 allows; no card renames that build. No seed JSON exists, so the second clause prints 0, not 1 or more. The name guard prints 'name-terms: stdin 287 lines, 0 hits'. No fourth seed exists."
+  },
+  {
+   "n": 7,
+   "text": "The three monster classes are playable and print; the hub test holds 10 of 10 tabled casters; the monster, kit and racial-hit-dice count is committed.",
+   "gate_command": "test \"$(awk '/fn a_spell_past_the_known_count_of_a_tabled_caster/{f=1} f&&/^            \\(\"[a-z_]+\", \"[a-z_]+\", (None|Some)/{n++} f&&/\\] \\{/{if(n)exit} END{print n}' apps/desktop/src-tauri/src/pf1_adapter.rs)\" = 10 && test \"$(grep -c 'waits on the operator' apps/desktop/src-tauri/src/pf1_adapter.rs)\" = 0 && python3 scripts/oracle_harness/monster_class_census.py --check && cd apps/desktop/src-tauri && cargo test --locked --bin codex-desktop tabled_caster",
+   "closing_cards": [
+    "E0.1",
+    "E5.1",
+    "E5.2",
+    "E5.3",
+    "E5.MC"
+   ],
+   "new_checks": {
+    "scripts/oracle_harness/monster_class_census.py": "E0.1",
+    "one print test per class (names hold tabled_caster)": "E5.3"
+   },
+   "today": "the awk prints 7; the grep prints 1. E5.2 re-shapes the awk if it adds a race column to the loop rows."
+  },
+  {
+   "n": 8,
+   "text": "The Starfinder census, made again into this package, holds no gap row; GAP_CARDS is empty.",
+   "gate_command": "test \"$(awk -F'\\t' 'BEGIN{split(\"ok|creation fact|granted|not a class, theme, race or archetype choice|no record grants it\",a,\"|\"); for(i in a)S[a[i]]=1} NR>1{if(!($9 in S))n++} END{print n+0}' docs/stc/stc-47-pcgen-import/artifacts/epic_6/sf-choice-census.tsv)\" = 0 && test \"$(awk '/const GAP_CARDS/{f=1;next} f&&/\\];/{exit} f&&/\\(/' apps/desktop/src-tauri/src/sf_creation.rs | awk 'END{print NR}')\" = 0 && cd apps/desktop/src-tauri && cargo test --locked --bin codex-desktop choice_census -- --include-ignored",
+   "closing_cards": [
+    "E6.4a",
+    "E6.4b",
+    "E6.5",
+    "E6.MC"
+   ],
+   "today": "on STC-45's copy the first awk prints 27 (of 285 rows); the second prints 5"
+  },
+  {
+   "n": 9,
+   "text": "No live line outside docs/stc and docs/retro names 0.46 or 0.47 as a retirement version; the six legacy wire values are still listed and accepted.",
+   "gate_command": "test \"$(git grep -n -i -E 'retire in 0\\.4[67]|0\\.47 stops|until 0\\.47' -- . ':!docs/stc' ':!docs/retro' | awk 'END{print NR}')\" = 0 && diff <(git show 354fa5e310:scripts/package_name_guard.py | awk '/^LEGACY_WIRE_VALUES/{f=1;next} f&&/^}/{exit} f{split($0,a,\"\\\"\"); print a[2]}') <(awk '/^LEGACY_WIRE_VALUES/{f=1;next} f&&/^}/{exit} f{split($0,a,\"\\\"\"); print a[2]}' scripts/package_name_guard.py) && python3 -m unittest scripts/tests/test_package_name_guard.py && test \"$(node -p \"require('./apps/desktop/package.json').version\")\" = 0.47.0 && test \"$(python3 tools/release/resolve_release_notes.py --repo-root .)\" = docs/stc/stc-47-pcgen-import/release-notes.md",
+   "closing_cards": [
+    "C1"
+   ],
+   "today": "the grep prints 22 (7 files); the diff is empty (6 keys); the version is 0.46.0"
+  },
+  {
+   "n": 10,
+   "text": "Nothing that exists breaks: verify --release green, every FAILED line attributed; the package's UI smoke rows pass; linux-build-check green on the pull request.",
+   "gate_command": "bash scripts/verify.sh --release && (cd apps/desktop && RUN_DESKTOP_AGENT=g10 node scripts/ui-smoke/run.mjs --only import-errors-section,import-report-decline,load-restore-starter-characters,sf-skill-ranks-creation,sf-skill-ranks-sheet) && gh pr checks tranche-47 | awk -F'\\t' '$1 ~ /linux-build-check/{n++; if($2!=\"pass\")bad++} END{exit !(n>0 && !bad)}'",
+   "closing_cards": [
+    "E0.MC",
+    "E4.MC",
+    "E5.MC",
+    "E6.MC",
+    "E7.1",
+    "E7.5"
+   ],
+   "today": "no pull request; 4 of the 5 smoke rows do not exist. E7.1 runs the first two parts; E7.5 runs the third."
+  },
+  {
+   "n": 11,
+   "text": "New work keeps the name rules: no guarded name or token shape in an added line; tests named by what they guard, each with its inventory row.",
+   "gate_command": "git log -p origin/develop..origin/tranche-47 | python3 scripts/name_term_guard.py --scan-stdin --token-shapes && python3 scripts/package_name_guard.py --baseline scripts/package_name_guard_baseline.json && python3 scripts/test_inventory.py check",
+   "closing_cards": [
+    "E0.MC",
+    "E4.MC",
+    "E5.MC",
+    "E6.MC",
+    "E7.1"
+   ],
+   "today": "the scan prints 0 hits in 287 lines (run without --token-shapes)"
+  },
+  {
+   "n": 12,
+   "text": "The sweep is done and graphify ran last.",
+   "gate_command": "test \"$(git ls-remote --heads origin | awk '{sub(\"refs/heads/\",\"\",$2); print $2}' | awk '$0 ~ /^stc47\\// || $0==\"stc-47-intake\"' | awk 'END{print NR}')\" = 0 && test \"$(git worktree list | awk '/stc47-|stc-47-intake/' | awk 'END{print NR}')\" = 0 && test \"$(git branch --list 'stc47/*' 'stc-47-intake' | awk 'END{print NR}')\" = 0 && test -s docs/retro/pcgen-import-retrospective.md && grep -q -E 'graphify ran at [0-9a-f]{10}' docs/stc/stc-47-pcgen-import/artifacts/epic_7/E7.4_cycle_receipt.md",
+   "closing_cards": [
+    "E7.1",
+    "E7.4"
+   ],
+   "today": "the remote check, the worktree check and the local-branch check each print 1 (stc-47-intake)"
+  },
+  {
+   "n": 13,
+   "text": "Every row above holds on tranche-47 and every card of the board is complete.",
+   "gate_command": "test \"$(awk -F'|' '$2 ~ /^ (C|E)[0-9]/ && $5 !~ /^ complete *$/' docs/stc/stc-47-pcgen-import/kanban.md | awk 'END{print NR}')\" = 0 && test \"$(awk -F'|' '$2 ~ /^ (C|E)[0-9]/' docs/stc/stc-47-pcgen-import/kanban.md | awk 'END{print NR}')\" -ge 58",
+   "closing_cards": [
+    "E7.1",
+    "E7.5"
+   ],
+   "today": "no board yet. E7.1 runs the first clause with the E7 rows left out; E7.5's pre-PR check leaves out its own row. The row closes only on the lead's run at workflow-instruction.md section 11 step 9, at the merged head plus the commit that marks E7.5 complete."
+  }
+ ],
+ "shared_with_stc46": [
+  "apps/desktop/src-tauri/src/main.rs",
+  "docs/testing/test-inventory.tsv",
+  "docs/testing/test-inventory.md",
+  "scripts/slow-tier.tsv",
+  "apps/desktop/scripts/ui-smoke/spec.json",
+  "docs/testing/ui-smoke-inventory.md",
+  "apps/desktop/src-tauri/src/print/**",
+  "apps/desktop/src-tauri/Cargo.toml",
+  "apps/desktop/src-tauri/Cargo.lock",
+  "Cargo.lock",
+  "docs/stc/current-release.json",
+  "scripts/verify.sh",
+  "scripts/verify-baselines.env",
+  ".github/workflows/**",
+  "docs/architecture/**"
+ ],
+ "stc46_owned_read_only": [
+  "scripts/name_term_guard.py",
+  "scripts/name_term_hashes.txt",
+  "scripts/files_you_own.py"
+ ],
+ "stc47_never_writes": [
+  "src/saved_character/mod.rs",
+  "apps/desktop/src/characterHub/LandingScreen.tsx",
+  "README.md",
+  "crates/codex-pack/**",
+  "crates/formula-sheet/**",
+  "docs/packs/**"
+ ],
+ "build_lanes": {
+  "local_cargo": {
+   "max_processes": 3,
+   "scope": "the whole box, shared with STC-46",
+   "check": "pgrep -x cargo | awk 'END{print NR}'",
+   "wait": "poll 60 s, up to 2400 s, then exit 75",
+   "target_dir": "$HOME/cargo-target/stc47-<lane>; one per lane per tree; never under /tmp; never the release check's",
+   "disk": "df -h / shows 24 G or more free before a build and between dispatches"
+  },
+  "guests": {
+   "names": [
+    "test-01",
+    "test-02"
+   ],
+   "runs_per_guest": 1,
+   "door": "scripts/run_tests.sh -- <command>",
+   "rule": "guests first, local when both are busy or down; the door never waits for a guest; reset only by the door's --clean, at a merge check",
+   "local_only": [
+    "verify.sh --release (the release check's own tree)",
+    "anything that reads $CODEX_SAMPLE_DIR or $CODEX_OPERATOR_PCG",
+    "a run that must keep a PCG_PARITY_OUT folder",
+    "the PCGen re-exports ($PCGEN_REPO_DIR)"
+   ]
+  },
+  "max_concurrent_test_runs": 5,
+  "source": "digest/environment.md sections 1 and 2"
+ }
+}
