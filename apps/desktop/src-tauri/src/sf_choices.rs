@@ -44,6 +44,7 @@ use codex::saved_character::local_store::SavedCharacterStore;
 
 use crate::character_hub::{DiagnosticDto, ExplanationDto};
 use crate::sf_adapter;
+use crate::sf_level_up::{SfSkillRanksDto, REFUSED_SKILL_RANKS};
 use crate::sf_creation::{self, pick_problems, SfCreateResponse, SfCreationSlotDto, SfOptionDto, SfPickDto, NOT_CHOSEN_YET};
 use crate::sf_sheet_print::{modifier_fits, spell_level_on, stat_row};
 
@@ -98,6 +99,10 @@ pub struct SfChoicesDto {
     /// the saved ones.
     #[serde(default)]
     pub class_picks: Option<Vec<SfPickDto>>,
+    /// The ranks in every skill (`skill_allocations`), the creation form's ranks step and the sheet's
+    /// "Skill ranks" dialog: `None` (the level-up, which adds its own) keeps the saved ranks.
+    #[serde(default)]
+    pub skill_ranks: Option<Vec<SfSkillRanksDto>>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -175,6 +180,27 @@ pub struct SfChoicesPreviewDto {
     /// [`TOTAL_ROWS`], the engine's values with the choices applied.
     pub totals: Vec<ExplanationDto>,
     pub problems: Vec<DiagnosticDto>,
+    /// Every skill, with the ranks held and the most one skill may hold (the character level).
+    #[serde(default)]
+    pub skills: Vec<SfSkillRowDto>,
+    /// The printed lines the ranks stand beside: each class's `Skill ranks per level` row and the
+    /// per-skill maximum. No point total is computed.
+    #[serde(default)]
+    pub skill_lines: Vec<String>,
+}
+
+/// One skill of the ranks step and the sheet's "Skill ranks" dialog.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SfSkillRowDto {
+    /// Package skill id (`athletics`).
+    pub skill: String,
+    pub label: String,
+    pub ranks: i64,
+    /// The most ranks one skill may hold: the character level.
+    pub max_ranks: i64,
+    /// The engine's class-skill verdict for this character.
+    pub class_skill: bool,
 }
 
 fn problem(id: &str, message: impl Into<String>) -> DiagnosticDto {
@@ -224,6 +250,8 @@ pub fn choices_of(input: &CharacterInput) -> SfChoicesDto {
                 .map(|c| SfPickDto { slot_id: c.choice_set_id.clone(), option_id: c.selection_id.clone() })
                 .collect(),
         ),
+        // The preview's `skills` rows carry the ranks; `None` here keeps them when the choices are sent back.
+        skill_ranks: None,
         feats,
         spells: chosen
             .spells_selected
@@ -356,6 +384,8 @@ pub fn preview_with_feat_grants(package: &SheetRulePackage, input: &CharacterInp
         gear: Vec::new(),
         totals: Vec::new(),
         problems: Vec::new(),
+        skills: Vec::new(),
+        skill_lines: Vec::new(),
     };
 
     // Gear: each item a package equipment record, each modifier one that fits it.
@@ -1081,6 +1111,7 @@ mod tests {
                 .collect(),
             gear: vec![SfGearDto { item_id: "core:equipment:laser_pistol_azimuth".into(), equipped: false, modifiers: Vec::new() }],
             class_picks: None,
+            skill_ranks: None,
         });
         let (shown, _) = crate::sf_creation::preview(package(), &request);
         let choices = shown.choices.expect("choices previewed at creation");
@@ -1110,6 +1141,97 @@ mod tests {
         let done = crate::sf_level_up::level_up_at_root(package(), &soldier, &level).unwrap();
         assert!(matches!(done, SfCreateResponse::Saved { .. }), "{done:?}");
         assert!(saved(&soldier).chosen.selected_feats.contains(&"core:feat:coordinated_shot".to_owned()));
+        std::fs::remove_dir_all(&characters).ok();
+    }
+
+    fn ranks(pairs: &[(&str, i64)]) -> Option<Vec<SfSkillRanksDto>> {
+        Some(pairs.iter().map(|(skill, ranks)| SfSkillRanksDto { skill: (*skill).to_owned(), ranks: *ranks }).collect())
+    }
+
+    /// The envoy seed's creation request with `skill_ranks` asked at creation.
+    fn envoy_with_ranks(id: &str, skill_ranks: Option<Vec<SfSkillRanksDto>>) -> crate::sf_creation::SfCreationRequest {
+        let (_, mut request, _) = crate::sf_creation::tests::seed_requests().into_iter().find(|(s, _, _)| *s == "SF-Envoy-3").expect("envoy seed");
+        request.character_id = id.to_owned();
+        request.choices = Some(SfChoicesDto { skill_ranks, ..SfChoicesDto::default() });
+        request
+    }
+
+    fn allocations(input: &CharacterInput) -> Vec<(String, i64)> {
+        input.chosen.skill_allocations.iter().map(|a| (a.skill_id.clone(), i64::from(a.ranks))).collect()
+    }
+
+    fn refused_by_ranks(response: &SfCreateResponse) -> bool {
+        matches!(response, SfCreateResponse::Blocked { diagnostics } if diagnostics.iter().any(|d| d.id == REFUSED_SKILL_RANKS))
+    }
+
+    fn ranks_request(id: &str, choices: SfChoicesDto) -> SfChoicesRequest {
+        SfChoicesRequest { character_id: id.to_owned(), saved_at: "2026-12-07T00:00:00Z".into(), choices: Some(choices) }
+    }
+
+    /// Ranks in one skill above the character level (SRD Acquiring Skills) are refused by the
+    /// level-up's own rule (`REFUSED_SKILL_RANKS`) on the choices path, and nothing is saved: 2 at
+    /// creation (level 1), 3 through the sheet's edit at level 2. Within the maximum both save, and
+    /// the preview's skill rows carry the saved ranks, the maximum and the class-skill flag.
+    #[test]
+    fn starfinder_skill_ranks_above_the_level_are_refused_and_nothing_is_saved() {
+        let characters = tempdir("sf-skill-ranks-refused");
+        let root = characters.join("envoy");
+        let two = crate::sf_creation::create_at_root(package(), &root, &envoy_with_ranks("envoy", ranks(&[("diplomacy", 2)])), "test".into()).unwrap();
+        assert!(refused_by_ranks(&two), "2 ranks at level 1: {two:?}");
+        assert!(SavedCharacterStore::load(&root).is_err(), "nothing saved at creation");
+
+        let one = crate::sf_creation::create_at_root(package(), &root, &envoy_with_ranks("envoy", ranks(&[("diplomacy", 1)])), "test".into()).unwrap();
+        assert!(matches!(one, SfCreateResponse::Saved { .. }), "{one:?}");
+        assert_eq!(allocations(&saved(&root)), [("diplomacy".to_owned(), 1)], "the ranks asked at creation are saved");
+
+        level_once(&root, "core:class:envoy", &BTreeMap::new(), &[]);
+        let before = SavedCharacterStore::load(&root).expect("loads");
+        let three = save_at_root(package(), &root, &ranks_request("envoy", SfChoicesDto { skill_ranks: ranks(&[("diplomacy", 3)]), ..choices_of(&before.character_input) })).unwrap();
+        assert!(refused_by_ranks(&three), "3 ranks at level 2: {three:?}");
+        let after = SavedCharacterStore::load(&root).expect("loads");
+        assert_eq!((after.revision_id.as_str(), &after.character_input), (before.revision_id.as_str(), &before.character_input), "nothing saved on the sheet");
+
+        let edit = SfChoicesDto { skill_ranks: ranks(&[("diplomacy", 2), ("bluff", 1)]), ..choices_of(&before.character_input) };
+        let shown = preview_at_root(package(), &root, &ranks_request("envoy", edit.clone())).unwrap();
+        let row = shown.skills.iter().find(|s| s.skill == "diplomacy").expect("a diplomacy row");
+        assert_eq!((row.ranks, row.max_ranks, row.class_skill), (2, 2, true), "{row:?}");
+        assert!(shown.skill_lines.iter().any(|l| l == "Skill ranks per level: 8"), "{:?}", shown.skill_lines);
+        let saved_two = save_at_root(package(), &root, &ranks_request("envoy", edit)).unwrap();
+        assert!(matches!(saved_two, SfCreateResponse::Saved { .. }), "{saved_two:?}");
+        assert_eq!(allocations(&saved(&root)), [("diplomacy".to_owned(), 2), ("bluff".to_owned(), 1)]);
+        std::fs::remove_dir_all(&characters).ok();
+    }
+
+    /// Every battleflower archetype asks for 2 ranks in Profession (Dancer). The level-1 maximum is
+    /// 1, so creation refuses the 2 and saves the 1 asked; at 2nd level the sheet's edit gives the
+    /// second rank and the archetype is taken through the same dialog's class pick.
+    #[test]
+    fn a_battleflower_archetype_is_taken_with_dancer_ranks_given_at_creation() {
+        const FLOWER: &str = "character_operations_manual:ability:envoy_archetype_battleflower";
+        const ARCHETYPE: &str = "core:ability:envoy";
+        let characters = tempdir("sf-battleflower");
+        let root = characters.join("envoy");
+        let (shown, _) = crate::sf_creation::preview(package(), &envoy_with_ranks("envoy", ranks(&[("profession_dancer", 2)])));
+        assert!(shown.problems.iter().any(|p| p.id == REFUSED_SKILL_RANKS), "{:?}", shown.problems);
+
+        let made = crate::sf_creation::create_at_root(package(), &root, &envoy_with_ranks("envoy", ranks(&[("profession_dancer", 1)])), "test".into()).unwrap();
+        assert!(matches!(made, SfCreateResponse::Saved { .. }), "{made:?}");
+        assert_eq!(allocations(&saved(&root)), [("profession_dancer".to_owned(), 1)]);
+        level_once(&root, "core:class:envoy", &BTreeMap::new(), &[]);
+
+        let mut choices = choices_of(&saved(&root));
+        choices.skill_ranks = ranks(&[("profession_dancer", 2)]);
+        let picks = choices.class_picks.as_mut().expect("the sheet's class picks");
+        let archetype = picks.iter_mut().find(|p| p.slot_id == ARCHETYPE).expect("the envoy's archetype pick");
+        archetype.option_id = FLOWER.to_owned();
+        let shown = preview_at_root(package(), &root, &ranks_request("envoy", choices.clone())).unwrap();
+        let slot = shown.class_slots.iter().find(|s| s.slot_id == ARCHETYPE).expect("the archetype slot");
+        assert!(slot.options.iter().any(|o| o.id == FLOWER), "the battleflower is offered with 2 ranks: {:?}", slot.options);
+        let done = save_at_root(package(), &root, &ranks_request("envoy", choices)).unwrap();
+        assert!(matches!(done, SfCreateResponse::Saved { .. }), "{done:?}");
+        let input = saved(&root);
+        assert!(input.chosen.selected_choices.iter().any(|c| c.choice_set_id == ARCHETYPE && c.selection_id == FLOWER), "the archetype is saved");
+        assert_eq!(allocations(&input), [("profession_dancer".to_owned(), 2)]);
         std::fs::remove_dir_all(&characters).ok();
     }
 }
