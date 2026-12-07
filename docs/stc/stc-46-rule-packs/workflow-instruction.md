@@ -301,7 +301,8 @@ commits the same way to `pack-rules-1` in the Pack A repo, and its receipt and k
    `git status --porcelain` prints nothing afterwards. Push via §5. When your lane has no card left, delete your
    `CARGO_TARGET_DIR`.
 9. **Report:** status (`complete | partial | blocked-escalated | declined`), SHA, receipt path, audit results,
-   RED → GREEN lines, what you read, discoveries, next card.
+   RED → GREEN lines, what you read, discoveries, next card. The lead's return check runs
+   `python3 scripts/receipt_return_check.py <receipt> <base-sha> <sha>` on every returned card; non-zero exit refuses it.
 
 ## 7. Per-cycle receipt schema
 
