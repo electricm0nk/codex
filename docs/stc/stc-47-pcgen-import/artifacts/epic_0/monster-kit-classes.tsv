@@ -1,0 +1,2145 @@
+name	kind	publisher	source_file	monster-typed	hidden	kit-granted	racial-hit-dice	first-three
+Abaia	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Aballonian	race	paizo	paizo/campaign_setting/distant_worlds/dw_races.lst	0	0	0	1	0
+Aberration	class	paizo	paizo/roleplaying_game/core_essentials/ce_classes_race.lst	1	0	0	0	0
+Aboleth	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Abolisher	class	alluria_publishing	alluria_publishing/remarkable_races/rr_classes.lst	0	0	0	0	0
+Achaierai	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Adaptive Warrior	class	dreamscarred_press	dreamscarred_press/psionics_expanded/psionics_expanded_classes_prc.lst	0	0	0	0	0
+Adaro	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Adept	class	paizo	paizo/campaign_setting/inner_sea_bestiary/isb_kits_race.lst	0	0	1	0	0
+Adherer	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Adhukait	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Adlet	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Aegis	class	dreamscarred_press	dreamscarred_press/psionics_expanded/psionics_expanded_classes_base.lst	0	0	0	0	0
+Aeon (Akhana)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Aeon (Bythos)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Aeon (Paracletus)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Aeon (Pleroma)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Aeon (Theletos)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Agathion (Avoral)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Agathion (Cervinal)	race	paizo	paizo/campaign_setting/chronicle_of_the_righteous/cotr_races.lst	0	0	0	1	0
+Agathion (Cetaceal)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Agathion (Draconal)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Agathion (Leonal)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Agathion (Silvanshee)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Agathion (Vulpinal)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Aghash	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Aghasura	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Agyra	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Ahuizotl	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Air Elemental Companion	class	super_genius_games	super_genius_games/air_magic/sggam_classes_companions.lst	1	1	0	0	0
+Akaruzug	race	paizo	paizo/adventure_path/curse_of_the_crimson_throne/ap12/ap12_races.lst	0	0	0	1	0
+Akata	race	paizo	paizo/adventure_path/second_darkness/ap14/ap14_races.lst	0	0	0	1	0
+Akhlut	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Akvan	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Akvan Prince	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Alchemist	class	paizo	paizo/roleplaying_game/advanced_players_guide/_pfs/pfs_apg_classes.lst	0	0	0	0	0
+Aldori Swordlord	class	paizo	paizo/roleplaying_game/adventurers_guide/ag_classes.lst	0	0	0	0	0
+Allip	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Almiraj	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races_companion.lst	0	0	0	1	0
+Alpluachra	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Alraune	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Aluum	race	paizo	paizo/campaign_setting/dark_markets/dm_races.lst	0	0	0	1	0
+Amoeba (Giant)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Amoeba Swarm	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Amphisbaena	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Androsphinx	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Angazhani	race	paizo	paizo/campaign_setting/heart_of_the_jungle/hotj_races.lst	0	0	0	1	0
+Angel (Astral Deva)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Angel (Balisse)	race	paizo	paizo/campaign_setting/chronicle_of_the_righteous/cotr_races.lst	0	0	0	1	0
+Angel (Cassisian)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Angel (Choral)	race	paizo	paizo/campaign_setting/chronicle_of_the_righteous/cotr_races.lst	0	0	0	1	0
+Angel (Iophanite)	race	paizo	paizo/campaign_setting/inner_sea_gods/isg_races.lst	0	0	0	1	0
+Angel (Monadic Deva)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Angel (Movanic Deva)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Angel (Planetar)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Angel (Solar)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Animal	class	paizo	paizo/roleplaying_game/core_essentials/ce_classes_race.lst	1	0	0	0	0
+Animate Dream	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Animated Object (Colossal)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Animated Object (Gargantuan)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Animated Object (Huge)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Animated Object (Large)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Animated Object (Medium)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Animated Object (Small)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Animated Object (Tiny)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Ankheg	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Ankou	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Annis Hag	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Ant (Army/Swarm)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Ant (Drone)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Ant (Giant)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Ant (Queen)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Ant (Worker)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Ant Lion (Giant)	race	paizo	paizo/roleplaying_game/bonus_bestiary/bb_races.lst	0	0	0	1	0
+Ant Lion (Mature)	race	paizo	paizo/roleplaying_game/bonus_bestiary/bb_races.lst	0	0	0	1	0
+Antelope	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Antipaladin	class	paizo	paizo/roleplaying_game/advanced_players_guide/_pfs/pfs_apg_classes.lst	0	0	0	0	0
+Aoandon	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Ape (Dire)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Ape (Gorilla)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Apocalypse Locust	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Apostasy Wraith	race	paizo	paizo/campaign_setting/inner_sea_bestiary/isb_races.lst	0	0	0	1	0
+Aranea	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Arcane Archer	class	paizo	paizo/roleplaying_game/core_rulebook/cr_classes.lst	0	0	0	0	0
+Arcane Trickster	class	paizo	paizo/player_companion/undead_slayers_handbook/ush_classes.lst	0	0	0	0	0
+Arcanist	class	paizo	paizo/roleplaying_game/advanced_class_guide/acg_classes.lst	0	0	0	0	0
+Arcanotheign	race	paizo	paizo/campaign_setting/inner_sea_gods/isg_races.lst	0	0	0	1	0
+Archaeopteryx	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Archelon	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Archeovitus	class	alluria_publishing	alluria_publishing/remarkable_races/rr_classes.lst	0	0	0	0	0
+Archon	class	super_genius_games	super_genius_games/adventurers_handbook/sggah_classes_base.lst	0	0	0	0	0
+Archon (Hound)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Archon (Lantern)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Archon (Shield)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Archon (Spyglass)	race	paizo	paizo/campaign_setting/chronicle_of_the_righteous/cotr_races.lst	0	0	0	1	0
+Archon (Stag)	race	paizo	paizo/campaign_setting/inner_sea_gods/isg_races.lst	0	0	0	1	0
+Archon (Star)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Archon (Trumpet)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Archon, Harbinger	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races_familiar.lst	0	0	0	1	0
+Arctic Fox	race	paizo	paizo/adventure_path/reign_of_winter/players_guide/rowpg_races.lst	0	0	0	1	0
+Arctic Hare	race	paizo	paizo/adventure_path/reign_of_winter/players_guide/rowpg_races.lst	0	0	0	1	0
+Arctic Tern	race	paizo	paizo/adventure_path/reign_of_winter/players_guide/rowpg_races.lst	0	0	0	1	0
+Argent Dramaturge	class	paizo	paizo/roleplaying_game/adventurers_guide/ag_classes.lst	0	0	0	0	0
+Argus	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Aristocrat	class	paizo	paizo/roleplaying_game/bestiary/b1_kits_race.lst	0	0	1	0	0
+Armadillo	race	paizo	paizo/player_companion/animal_archive/anar_races.lst	0	0	0	1	0
+Asavir	class	paizo	paizo/roleplaying_game/adventurers_guide/ag_classes.lst	0	0	0	0	0
+Ascomoid	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Ash Giant	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Ashavic Dancer	class	paizo	paizo/player_companion/paths_of_the_righteous/pathr_classes.lst	0	0	0	0	0
+Aspis Agent	class	paizo	paizo/roleplaying_game/adventurers_guide/ag_classes.lst	0	0	0	0	0
+Assassin	class	paizo	paizo/roleplaying_game/core_rulebook/cr_classes.lst	0	0	0	0	0
+Assassin Vine	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Astral Construct (1st Level)	race	dreamscarred_press	dreamscarred_press/psionics_unleashed/psionics_unleashed_races_monsters.lst	0	0	0	1	0
+Astral Construct (2nd Level)	race	dreamscarred_press	dreamscarred_press/psionics_unleashed/psionics_unleashed_races_monsters.lst	0	0	0	1	0
+Astral Construct (3rd Level)	race	dreamscarred_press	dreamscarred_press/psionics_unleashed/psionics_unleashed_races_monsters.lst	0	0	0	1	0
+Astral Construct (4th Level)	race	dreamscarred_press	dreamscarred_press/psionics_unleashed/psionics_unleashed_races_monsters.lst	0	0	0	1	0
+Astral Construct (5th Level)	race	dreamscarred_press	dreamscarred_press/psionics_unleashed/psionics_unleashed_races_monsters.lst	0	0	0	1	0
+Astral Construct (6th Level)	race	dreamscarred_press	dreamscarred_press/psionics_unleashed/psionics_unleashed_races_monsters.lst	0	0	0	1	0
+Astral Construct (7th Level)	race	dreamscarred_press	dreamscarred_press/psionics_unleashed/psionics_unleashed_races_monsters.lst	0	0	0	1	0
+Astral Construct (8th Level)	race	dreamscarred_press	dreamscarred_press/psionics_unleashed/psionics_unleashed_races_monsters.lst	0	0	0	1	0
+Astral Construct (9th Level)	race	dreamscarred_press	dreamscarred_press/psionics_unleashed/psionics_unleashed_races_monsters.lst	0	0	0	1	0
+Astral Leviathan	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Astral Swarm	race	dreamscarred_press	dreamscarred_press/psionics_expanded/psionics_expanded_races.lst	0	0	0	1	0
+Astral Warrior	class	dreamscarred_press	dreamscarred_press/psionics_expanded/psionics_expanded_classes_companions.lst	1	0	0	0	0
+Astral Warrior	race	dreamscarred_press	dreamscarred_press/psionics_expanded/psionics_expanded_races.lst	0	0	0	1	0
+Asurendra	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Ataxian	race	paizo	paizo/campaign_setting/inner_sea_gods/isg_races.lst	0	0	0	1	0
+Athach	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Atomie	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Attic Whisperer	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Aurumvorax	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Avoral	race	paizo	paizo/player_companion/andoran_spirit_of_liberty/asol_races.lst	0	0	0	1	0
+Awakened Blade	class	dreamscarred_press	dreamscarred_press/path_of_war/pow_classes_psi.lst	0	0	0	0	0
+Axe Beak	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Axiomite	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Azata (Bralani)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Azata (Brijidine)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Azata (Ghaele)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Azata (Lillend)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Azata (Lyrakien)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Azata (Thyrlien)	race	paizo	paizo/campaign_setting/inner_sea_gods/isg_races.lst	0	0	0	1	0
+Azata (Veranallia)	race	paizo	paizo/campaign_setting/chronicle_of_the_righteous/cotr_races.lst	0	0	0	1	0
+Azer	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Azruverda	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Badger	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Badger (Dire)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Bakekujira	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Baku	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Balanced Scale of Abadar	class	paizo	paizo/campaign_setting/dark_markets/dm_classes.lst	0	0	0	0	0
+Baluchitherium	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Bandersnatch	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Banshee	race	paizo	paizo/adventure_path/second_darkness/ap17/ap17_races.lst	0	0	0	1	0
+Barbarian	class	paizo	paizo/campaign_setting/inner_sea_bestiary/isb_kits_race.lst	0	0	1	0	0
+Bard	class	everyman_gaming,paizo	everyman_gaming/kitsune_compendium/egkc_classes.lst	0	0	1	0	0
+Baregara	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Barghest	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Barghest (Greater)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Barometz	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Basidirond	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Basileus	race	paizo	paizo/campaign_setting/inner_sea_gods/isg_races.lst	0	0	0	1	0
+Basilisk	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Basilosaurus	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Bat	race	paizo	paizo/roleplaying_game/core_essentials/ce_races_familiar_cr.lst	0	0	0	1	0
+Bat (Dire)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Bat (Mobat)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Bat (Skaveling)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Bat Swarm	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Battle Herald	class	paizo	paizo/roleplaying_game/advanced_players_guide/apg_classes.lst	0	0	0	0	0
+Battle Templar	class	dreamscarred_press	dreamscarred_press/path_of_war/pow_classes.lst	0	0	0	0	0
+Battle Toad	race	alluria_publishing	alluria_publishing/remarkable_races/rr_races.lst	0	0	0	1	0
+Battle Woggart	race	alluria_publishing	alluria_publishing/remarkable_races/rr_races.lst	0	0	0	1	0
+Battletwin	class	alluria_publishing	alluria_publishing/remarkable_races/rr_classes.lst	0	0	0	0	0
+Baykok	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Bear (Dire)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Bear (Grizzly)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Bear (Polar)	race	paizo	paizo/adventure_path/reign_of_winter/ap67/ap67_races.lst	0	0	0	1	0
+Bebilith	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Bee (Giant Queen)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Bee (Giant)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Bee-Man of Bellis	race	paizo	paizo/campaign_setting/andoran_birthplace_of_freedom/abof_races.lst	0	0	0	1	0
+Beetle (Fire)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Beetle (Giant Stag)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Beetle (Goliath Stag)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Beetle (Scarab)	race	paizo	paizo/campaign_setting/inner_sea_bestiary/isb_races.lst	0	0	0	1	0
+Beetle (Slicer)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Beetle (Stalk)	race	paizo	paizo/campaign_setting/inner_sea_bestiary/isb_races.lst	0	0	0	1	0
+Beheaded	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races_companion.lst	0	0	0	1	0
+Behir	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Belker	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Bellflower Tiller	class	paizo	paizo/roleplaying_game/adventurers_guide/ag_classes.lst	0	0	0	0	0
+Berbalang	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Bezravnis	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Bhole	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Bhuta	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Black Blade	class	paizo	paizo/roleplaying_game/ultimate_magic/um_classes_companion.lst	1	1	0	0	0
+Black Blade	race	paizo	paizo/roleplaying_game/ultimate_magic/um_races_companion.lst	0	0	0	1	0
+Black Magga	race	paizo	paizo/adventure_path/rise_of_the_runelords/rise_of_the_runelords_ae/rotr_races.lst	0	0	0	1	0
+Black Magga (Mothers of Oblivion)	race	paizo	paizo/adventure_path/rise_of_the_runelords/rise_of_the_runelords_ae/rotr_races.lst	0	0	0	1	0
+Black Pudding	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Bladecaster	class	dreamscarred_press	dreamscarred_press/path_of_war/pow_classes.lst	0	0	0	0	0
+Blast Shadow	race	paizo	paizo/adventure_path/second_darkness/ap15/ap15_races.lst	0	0	0	1	0
+Blindheim	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Blink Dog	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Bloatmage	class	paizo	paizo/campaign_setting/city_of_strangers/cos_classes.lst	0	0	0	0	0
+Blood Golem	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Blood Hag	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Bloodrager	class	paizo	paizo/roleplaying_game/advanced_class_guide/acg_classes.lst	0	0	0	0	0
+Blue-Ringed Octopus	race	paizo	paizo/roleplaying_game/core_essentials/ce_races_familiar_um.lst	0	0	0	1	0
+Bluehair anemone	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Boar	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Boar (Dire)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Boar (Sargavan)	race	paizo	paizo/campaign_setting/inner_sea_world_guide/iswg_races_bestiary.lst	0	0	0	1	0
+Bodak	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Body Snatcher	class	dreamscarred_press	dreamscarred_press/psionics_expanded/psionics_expanded_classes_prc.lst	0	0	0	0	0
+Bodythief	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Bogeyman	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Boggard	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Boilborn	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Bokrug	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Bone Golem	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Bonestorm	race	paizo	paizo/adventure_path/curse_of_the_crimson_throne/ap10/ap10_races.lst	0	0	0	1	0
+Botfly (Giant)	race	paizo	paizo/campaign_setting/heart_of_the_jungle/hotj_races.lst	0	0	0	1	0
+Botfly Swarm	race	paizo	paizo/campaign_setting/heart_of_the_jungle/hotj_races.lst	0	0	0	1	0
+Brain Mole	race	dreamscarred_press	dreamscarred_press/psionics_unleashed/psionics_unleashed_races_monsters.lst	0	0	0	1	0
+Brain Ooze	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Brass Golem	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Brawler	class	paizo	paizo/campaign_setting/andoran_birthplace_of_freedom/abof_kits.lst	0	0	1	0	0
+Brethedan	race	paizo	paizo/campaign_setting/distant_worlds/dw_races.lst	0	0	0	1	0
+Brewkeeper	class	paizo	paizo/player_companion/paths_of_the_righteous/pathr_classes.lst	0	0	0	0	0
+Brightness Seeker	class	paizo	paizo/player_companion/elves_of_golarion/eog_classes.lst	0	0	0	0	0
+Brood Zombie	race	minotaur_games	minotaur_games/monster_focus_zombies/mfz_races.lst	0	0	0	1	0
+Brownie	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Brute Steed (Camel)	race	paizo	paizo/roleplaying_game/advanced_race_guide/arg_races_companion.lst	0	0	0	1	0
+Brute Steed (Horse)	race	paizo	paizo/roleplaying_game/advanced_race_guide/arg_races_companion.lst	0	0	0	1	0
+Bugbear	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Buggane	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Bulette	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Bull Shark	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Bumblebee (Giant)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Bunyip	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Burleev	race	paizo	paizo/campaign_setting/inner_sea_gods/isg_races.lst	0	0	0	1	0
+Bustard	race	paizo	paizo/adventure_path/legacy_of_fire/players_guide/lofpg_races.lst	0	0	0	1	0
+Butterfly	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Cairn Linnorm	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Calikang	race	paizo	paizo/campaign_setting/inner_sea_world_guide/iswg_races.lst	0	0	0	1	0
+Caller in Darkness	race	dreamscarred_press	dreamscarred_press/psionics_unleashed/psionics_unleashed_races_monsters.lst	0	0	0	1	0
+Calligraphy Wyrm	race	paizo	paizo/player_companion/legacy_of_dragons/lod_races_companion.lst	0	0	0	1	0
+Candlestone Courtier	race	paizo	paizo/campaign_setting/andoran_birthplace_of_freedom/abof_races.lst	0	0	0	1	0
+Cannon Golem	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Carbuncle	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races_familiar.lst	0	0	0	1	0
+Carnivorous Blob	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Carnivorous Crystal	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Carrionstorm	race	paizo	paizo/adventure_path/rise_of_the_runelords/rise_of_the_runelords_ae/rotr_races.lst	0	0	0	1	0
+Caryatid Column	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Cat	race	paizo	paizo/roleplaying_game/core_essentials/ce_races_familiar_cr.lst	0	0	0	1	0
+Cat (Cheetah)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Cat (Leopard)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Cat (Margay)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Cat Sith	race	paizo	paizo/player_companion/familiar_folio/ff_races.lst	0	0	0	1	0
+Catoblepas	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Catrina	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Caulborn	race	paizo	paizo/campaign_setting/city_of_strangers/cos_races.lst	0	0	0	1	0
+Cavalier	class	paizo	paizo/roleplaying_game/advanced_players_guide/_pfs/pfs_apg_classes.lst	0	0	0	0	0
+Cave Fisher	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Cave Giant	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Cayhound	race	paizo	paizo/campaign_setting/inner_sea_bestiary/isb_races.lst	0	0	0	1	0
+Caypup	race	paizo	paizo/player_companion/familiar_folio/ff_races.lst	0	0	0	1	0
+Cecaelia	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Centaur	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Centipede (Giant Whiptail)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Centipede (Giant)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Centipede (Great Forest)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Centipede (Hisser)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Centipede (House)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Centipede (Sewer)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Centipede (Titan)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Centipede Swarm	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Cephalophore	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Ceratioidi	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Cerberi	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Cerebremancer	class	dreamscarred_press	dreamscarred_press/psionics_expanded/psionics_expanded_classes_mods.lst	0	0	0	0	0
+Cerebric Fungus	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Cerebrilith	race	dreamscarred_press	dreamscarred_press/psionics_unleashed/psionics_unleashed_races_monsters.lst	0	0	0	1	0
+Cernunnos	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Ceru	race	paizo	paizo/campaign_setting/inner_sea_bestiary/isb_races.lst	0	0	0	1	0
+Cervapral	race	paizo	paizo/campaign_setting/andoran_birthplace_of_freedom/abof_races.lst	0	0	0	1	0
+Chained Spirit	race	paizo	paizo/adventure_path/curse_of_the_crimson_throne/ap11/ap11_races.lst	0	0	0	1	0
+Chalkost	race	paizo	paizo/campaign_setting/inner_sea_gods/isg_races.lst	0	0	0	1	0
+Chaneque	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Chaos Beast	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Charau-ka	race	paizo	paizo/campaign_setting/inner_sea_world_guide/iswg_races.lst	0	0	0	1	0
+Charda	race	paizo	paizo/adventure_path/second_darkness/ap18/ap18_races.lst	0	0	0	1	0
+Charnel Colossus	race	paizo	paizo/campaign_setting/inner_sea_bestiary/isb_races.lst	0	0	0	1	0
+Charybdis	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Chemnosit	race	paizo	paizo/campaign_setting/inner_sea_bestiary/isb_races.lst	0	0	0	1	0
+Chernasardo Warden	class	paizo	paizo/adventure_path/ironfang_invasion/ap116/ap116_classes.lst	0	0	0	0	0
+Chevalier	class	paizo	paizo/adventure_path/second_darkness/ap14/ap14_classes.lst	0	0	0	0	0
+Chicken	race	paizo	paizo/player_companion/familiar_folio/ff_races.lst	0	0	0	1	0
+Chimera	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Choker	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Chupacabra	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Chuul	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Cinder Wolf	race	paizo	paizo/adventure_path/curse_of_the_crimson_throne/ap10/ap10_races.lst	0	0	0	1	0
+Cleric	class	paizo	paizo/adventure_path/curse_of_the_crimson_throne/ap8/ap8_kits.lst	0	0	1	0	0
+Cliff Giant	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Cloaker	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Clockwork Dragon	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Clockwork Goliath	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Clockwork Leviathan	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Clockwork Mage	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Clockwork Servant	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Clockwork Soldier	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Clockwork Spy	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Clockwork Steed	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Cockatrice	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Cockroach	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Cockroach (Dragonroach)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Cockroach (Giant Hissing)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Cockroach (Giant)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Cockroach (Sawback)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Cockroach (Spitting)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Cockroach (Venomroach)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Cockroach Swarm	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Coffin anemone	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Coin Drake	race	alluria_publishing	alluria_publishing/remarkable_races/rr_races.lst	0	0	0	1	0
+Cold Rider	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Colour Out of Space	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Coloxus	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Common anemone	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Commoner	class	paizo	paizo/roleplaying_game/core_rulebook/cr_classes.lst	0	0	0	0	0
+Comozant Wyrd	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Companion	class	paizo	paizo/roleplaying_game/core_rulebook/cr_classes_companion.lst	1	1	0	0	0
+Companion (Amargasaurus)	race	paizo	paizo/roleplaying_game/bestiary_6/b6_races_companion.lst	0	0	0	1	0
+Companion (Anglerfish)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Companion (Ant (Giant))	race	paizo	paizo/roleplaying_game/ultimate_magic/um_races_companion.lst	0	0	0	1	0
+Companion (Antelope)	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races_companion.lst	0	0	0	1	0
+Companion (Ape)	race	paizo	paizo/roleplaying_game/core_rulebook/cr_races_companion.lst	0	0	0	1	0
+Companion (Archaeopteryx)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Companion (Archelon)	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races_companion.lst	0	0	0	1	0
+Companion (Armorfish)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Companion (Assassin Bug (Giant))	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Companion (Axe Beak)	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races_companion.lst	0	0	0	1	0
+Companion (Badger (Wolverine))	race	paizo	paizo/roleplaying_game/core_rulebook/cr_races_companion.lst	0	0	0	1	0
+Companion (Baluchitherium)	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races_companion.lst	0	0	0	1	0
+Companion (Basilisk)	race	paizo	paizo/player_companion/heroes_of_golarion/heog_races_companion.lst	0	0	0	1	0
+Companion (Basilosaurus)	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races_companion.lst	0	0	0	1	0
+Companion (Bat (Dire))	race	paizo	paizo/roleplaying_game/bestiary/b1_races_companion.lst	0	0	0	1	0
+Companion (Bear)	race	paizo	paizo/roleplaying_game/core_rulebook/cr_races_companion.lst	0	0	0	1	0
+Companion (Beetle (Giant))	race	paizo	paizo/roleplaying_game/ultimate_magic/um_races_companion.lst	0	0	0	1	0
+Companion (Behir)	race	paizo	paizo/player_companion/heroes_of_golarion/heog_races_companion.lst	0	0	0	1	0
+Companion (Bird (Eagle))	race	paizo	paizo/roleplaying_game/core_rulebook/cr_races_companion.lst	0	0	0	1	0
+Companion (Bird (Hawk))	race	paizo	paizo/roleplaying_game/core_rulebook/cr_races_companion.lst	0	0	0	1	0
+Companion (Bird (Owl))	race	paizo	paizo/roleplaying_game/core_rulebook/cr_races_companion.lst	0	0	0	1	0
+Companion (Bird (Raven))	race	paizo	paizo/roleplaying_game/adventurers_guide/ag_races.lst	0	0	0	1	0
+Companion (Boar)	race	paizo	paizo/roleplaying_game/core_rulebook/cr_races_companion.lst	0	0	0	1	0
+Companion (Brontotherium)	race	paizo	paizo/roleplaying_game/bestiary_6/b6_races_companion.lst	0	0	0	1	0
+Companion (Bulette)	race	paizo	paizo/player_companion/heroes_of_golarion/heog_races_companion.lst	0	0	0	1	0
+Companion (Bustard)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Companion (Camel)	race	paizo	paizo/roleplaying_game/core_rulebook/cr_races_companion.lst	0	0	0	1	0
+Companion (Cameroceras)	race	paizo	paizo/roleplaying_game/bestiary_5/b5_races_companion.lst	0	0	0	1	0
+Companion (Capybara)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Companion (Carnivorous Flower)	race	paizo	paizo/roleplaying_game/advanced_race_guide/arg_races_companion.lst	0	0	0	1	0
+Companion (Cat (Big (Lion)))	race	paizo	paizo/roleplaying_game/core_rulebook/cr_races_companion.lst	0	0	0	1	0
+Companion (Cat (Big (Tiger)))	race	paizo	paizo/roleplaying_game/core_rulebook/cr_races_companion.lst	0	0	0	1	0
+Companion (Cat (Small (Cheetah)))	race	paizo	paizo/roleplaying_game/core_rulebook/cr_races_companion.lst	0	0	0	1	0
+Companion (Cat (Small (Leopard)))	race	paizo	paizo/roleplaying_game/core_rulebook/cr_races_companion.lst	0	0	0	1	0
+Companion (Caterpillar (Giant))	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Companion (Cattle)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Companion (Cave Salamander)	race	paizo	paizo/roleplaying_game/monster_codex/mc_races_companion.lst	0	0	0	1	0
+Companion (Centipede (Giant))	race	paizo	paizo/roleplaying_game/ultimate_magic/um_races_companion.lst	0	0	0	1	0
+Companion (Ceratosaurus)	race	paizo	paizo/roleplaying_game/bestiary_5/b5_races_companion.lst	0	0	0	1	0
+Companion (Chalicotherium)	race	paizo	paizo/roleplaying_game/bestiary_5/b5_races_companion.lst	0	0	0	1	0
+Companion (Chimpanzee)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Companion (Cockroach (Giant))	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Companion (Corpse-Eater Fungus)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Companion (Crab (Giant))	race	paizo	paizo/roleplaying_game/ultimate_magic/um_races_companion.lst	0	0	0	1	0
+Companion (Crawling Vine)	race	paizo	paizo/roleplaying_game/advanced_race_guide/arg_races_companion.lst	0	0	0	1	0
+Companion (Creeping Puffball)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Companion (Crocodile (Alligator))	race	paizo	paizo/roleplaying_game/core_rulebook/cr_races_companion.lst	0	0	0	1	0
+Companion (Death Worm)	race	paizo	paizo/player_companion/heroes_of_golarion/heog_races_companion.lst	0	0	0	1	0
+Companion (Deinotherium)	race	paizo	paizo/roleplaying_game/bestiary_6/b6_races_companion.lst	0	0	0	1	0
+Companion (Devil Monkey)	race	paizo	paizo/roleplaying_game/bestiary_6/b6_races_companion.lst	0	0	0	1	0
+Companion (Devolved Humanoid)	race	paizo	paizo/roleplaying_game/horror_adventures/ha_races_companion.lst	0	0	0	1	0
+Companion (Digmaul)	race	paizo	paizo/roleplaying_game/bestiary_5/b5_races_companion.lst	0	0	0	1	0
+Companion (Dimetrodon)	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races_companion.lst	0	0	0	1	0
+Companion (Dinosaur (Allosaurus))	race	paizo	paizo/roleplaying_game/core_rulebook/cr_races_companion.lst	0	0	0	1	0
+Companion (Dinosaur (Ankylosaurus))	race	paizo	paizo/roleplaying_game/bestiary/b1_races_companion.lst	0	0	0	1	0
+Companion (Dinosaur (Brachiosaurus))	race	paizo	paizo/roleplaying_game/bestiary/b1_races_companion.lst	0	0	0	1	0
+Companion (Dinosaur (Deinonychus))	race	paizo	paizo/roleplaying_game/core_rulebook/cr_races_companion.lst	0	0	0	1	0
+Companion (Dinosaur (Dimorphodon))	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races_companion.lst	0	0	0	1	0
+Companion (Dinosaur (Diplodocus))	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races_companion.lst	0	0	0	1	0
+Companion (Dinosaur (Elasmosaurus))	race	paizo	paizo/roleplaying_game/bestiary/b1_races_companion.lst	0	0	0	1	0
+Companion (Dinosaur (Parasaurolophus))	race	paizo	paizo/roleplaying_game/core_rulebook/cr_races_companion.lst	0	0	0	1	0
+Companion (Dinosaur (Pteranodon))	race	paizo	paizo/roleplaying_game/bestiary/b1_races_companion.lst	0	0	0	1	0
+Companion (Dinosaur (Stegosaurus))	race	paizo	paizo/roleplaying_game/bestiary/b1_races_companion.lst	0	0	0	1	0
+Companion (Dinosaur (Styracosaurus))	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races_companion.lst	0	0	0	1	0
+Companion (Dinosaur (Triceratops))	race	paizo	paizo/roleplaying_game/bestiary/b1_races_companion.lst	0	0	0	1	0
+Companion (Dinosaur (Tylosaurus))	race	paizo	paizo/roleplaying_game/core_rulebook/cr_races_companion.lst	0	0	0	1	0
+Companion (Dinosaur (Tyrannosaurus))	race	paizo	paizo/roleplaying_game/bestiary/b1_races_companion.lst	0	0	0	1	0
+Companion (Dinosaur (Velociraptor))	race	paizo	paizo/roleplaying_game/core_rulebook/cr_races_companion.lst	0	0	0	1	0
+Companion (Dire Rat)	race	paizo	paizo/roleplaying_game/core_rulebook/cr_races_companion.lst	0	0	0	1	0
+Companion (Dog)	race	paizo	paizo/roleplaying_game/core_rulebook/cr_races_companion.lst	0	0	0	1	0
+Companion (Dolphin (Oceanrider Orca))	race	paizo	paizo/campaign_setting/aquatic_adventures/aqua_races_companion.lst	0	0	0	1	0
+Companion (Dolphin (Orca))	race	paizo	paizo/roleplaying_game/bestiary/b1_races_companion.lst	0	0	0	1	0
+Companion (Dolphin)	race	paizo	paizo/roleplaying_game/bestiary/b1_races_companion.lst	0	0	0	1	0
+Companion (Dragonfly (Giant))	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Companion (Dunkleosteus)	race	paizo	paizo/roleplaying_game/bestiary_6/b6_races_companion.lst	0	0	0	1	0
+Companion (Eel (Electric))	race	paizo	paizo/roleplaying_game/bestiary/b1_races_companion.lst	0	0	0	1	0
+Companion (Eel (Giant Moray))	race	paizo	paizo/roleplaying_game/bestiary/b1_races_companion.lst	0	0	0	1	0
+Companion (Elasmotherium)	race	paizo	paizo/roleplaying_game/bestiary_6/b6_races_companion.lst	0	0	0	1	0
+Companion (Elemental (Air))	race	super_genius_games	super_genius_games/air_magic/sggam_races_companions.lst	0	0	0	1	0
+Companion (Elephant (Mastodon))	race	paizo	paizo/roleplaying_game/bestiary/b1_races_companion.lst	0	0	0	1	0
+Companion (Elephant)	race	paizo	paizo/roleplaying_game/bestiary/b1_races_companion.lst	0	0	0	1	0
+Companion (Elk)	race	paizo	paizo/adventure_path/kingmaker/players_guide/kmpg_races_companion.lst	0	0	0	1	0
+Companion (Eohippus)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Companion (Eurypterid)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Companion (Falcon)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Companion (Frilled Lizard (Giant))	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Companion (Frog (Giant))	race	paizo	paizo/roleplaying_game/bestiary/b1_races_companion.lst	0	0	0	1	0
+Companion (Frog (Goliath))	race	paizo	paizo/roleplaying_game/bestiary_5/b5_races_companion.lst	0	0	0	1	0
+Companion (Frog Father)	race	paizo	paizo/roleplaying_game/bestiary_5/b5_races_companion.lst	0	0	0	1	0
+Companion (Gar)	race	paizo	paizo/roleplaying_game/core_rulebook/cr_races_companion.lst	0	0	0	1	0
+Companion (Giant Chameleon)	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races_companion.lst	0	0	0	1	0
+Companion (Giant Gecko)	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races_companion.lst	0	0	0	1	0
+Companion (Giant Vulture)	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races_companion.lst	0	0	0	1	0
+Companion (Giganotosaurus)	race	paizo	paizo/roleplaying_game/bestiary_6/b6_races_companion.lst	0	0	0	1	0
+Companion (Giraffe)	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races_companion.lst	0	0	0	1	0
+Companion (Goblin Dog)	race	paizo	paizo/roleplaying_game/bestiary/b1_races_companion.lst	0	0	0	1	0
+Companion (Gorthek)	race	paizo	paizo/roleplaying_game/monster_codex/mc_races_companion.lst	0	0	0	1	0
+Companion (Griffon)	race	paizo	paizo/campaign_setting/inner_sea_combat/isc_races_companion.lst	0	0	0	1	0
+Companion (Grizzly Bear)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Companion (Gulper Plant)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Companion (Hammerhead Shark)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Companion (Herd Animal (Aurochs))	race	paizo	paizo/roleplaying_game/bestiary/b1_races_companion.lst	0	0	0	1	0
+Companion (Herd Animal (Bison))	race	paizo	paizo/roleplaying_game/bestiary/b1_races_companion.lst	0	0	0	1	0
+Companion (Herd Animal (Ram))	race	paizo	paizo/roleplaying_game/core_rulebook/cr_races_companion.lst	0	0	0	1	0
+Companion (Hippocampus (Divine))	race	paizo	paizo/campaign_setting/aquatic_adventures/aqua_races_companion.lst	0	0	0	1	0
+Companion (Hippocampus)	race	paizo	paizo/campaign_setting/inner_sea_combat/isc_races_companion.lst	0	0	0	1	0
+Companion (Hippogriff)	race	paizo	paizo/adventure_path/curse_of_the_crimson_throne/players_guide/cotctpg_races_companion.lst	0	0	0	1	0
+Companion (Hippopotamus)	race	paizo	paizo/roleplaying_game/core_rulebook/cr_races_companion.lst	0	0	0	1	0
+Companion (Horse)	race	paizo	paizo/roleplaying_game/core_rulebook/cr_races_companion.lst	0	0	0	1	0
+Companion (Hunting Cactus)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Companion (Hyena)	race	paizo	paizo/roleplaying_game/bestiary/b1_races_companion.lst	0	0	0	1	0
+Companion (Iguanodon)	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races_companion.lst	0	0	0	1	0
+Companion (Imp)	race	paizo	paizo/campaign_setting/book_of_the_damned_volume_1/botd1_races_companion.lst	0	0	0	1	0
+Companion (Kangaroo)	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races_companion.lst	0	0	0	1	0
+Companion (Kaprosuchus)	race	paizo	paizo/roleplaying_game/bestiary_5/b5_races_companion.lst	0	0	0	1	0
+Companion (Karaan)	race	dreamscarred_press	dreamscarred_press/ultimate_psionics/up_races.lst	0	0	0	1	0
+Companion (Kentrosaurus)	race	paizo	paizo/roleplaying_game/bestiary_6/b6_races_companion.lst	0	0	0	1	0
+Companion (Leech (Giant))	race	paizo	paizo/roleplaying_game/ultimate_magic/um_races_companion.lst	0	0	0	1	0
+Companion (Lizard (Monitor))	race	paizo	paizo/roleplaying_game/bestiary/b1_races_companion.lst	0	0	0	1	0
+Companion (Llama)	race	paizo	paizo/player_companion/animal_archive/anar_races.lst	0	0	0	1	0
+Companion (Locust (Giant))	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Companion (Mantis (Giant))	race	paizo	paizo/roleplaying_game/ultimate_magic/um_races_companion.lst	0	0	0	1	0
+Companion (Mantis Shrimp (Giant))	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Companion (Marsupial Devil)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Companion (Marsupial Lion)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Companion (Megafauna (Arsinoitherium))	race	paizo	paizo/roleplaying_game/core_rulebook/cr_races_companion.lst	0	0	0	1	0
+Companion (Megafauna (Gylptodon))	race	paizo	paizo/roleplaying_game/core_rulebook/cr_races_companion.lst	0	0	0	1	0
+Companion (Megafauna (Megaloceros))	race	paizo	paizo/roleplaying_game/core_rulebook/cr_races_companion.lst	0	0	0	1	0
+Companion (Megafauna (Megatherium))	race	paizo	paizo/roleplaying_game/core_rulebook/cr_races_companion.lst	0	0	0	1	0
+Companion (Megalania)	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races_companion.lst	0	0	0	1	0
+Companion (Megaprimatus)	race	paizo	paizo/roleplaying_game/bestiary_5/b5_races_companion.lst	0	0	0	1	0
+Companion (Moa)	race	paizo	paizo/roleplaying_game/bestiary_5/b5_races_companion.lst	0	0	0	1	0
+Companion (Mokele-Mbembe)	race	paizo	paizo/roleplaying_game/bestiary_6/b6_races_companion.lst	0	0	0	1	0
+Companion (Mole (Giant))	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Companion (Moose)	race	paizo	paizo/player_companion/animal_archive/anar_races.lst	0	0	0	1	0
+Companion (Mosquito (Giant))	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Companion (Narwhal)	race	paizo	paizo/roleplaying_game/bestiary_5/b5_races_companion.lst	0	0	0	1	0
+Companion (Octopus)	race	paizo	paizo/roleplaying_game/bestiary/b1_races_companion.lst	0	0	0	1	0
+Companion (Ornithomimosaur)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Companion (Owl (Giant))	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Companion (Pachycephalosaurus)	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races_companion.lst	0	0	0	1	0
+Companion (Panda)	race	paizo	paizo/player_companion/animal_archive/anar_races.lst	0	0	0	1	0
+Companion (Plesiosaurus)	race	paizo	paizo/roleplaying_game/bestiary_5/b5_races_companion.lst	0	0	0	1	0
+Companion (Polar Bear (Dire))	race	paizo	paizo/roleplaying_game/bestiary_5/b5_races_companion.lst	0	0	0	1	0
+Companion (Polar Bear)	race	paizo	paizo/roleplaying_game/bestiary_5/b5_races_companion.lst	0	0	0	1	0
+Companion (Pony)	race	paizo	paizo/roleplaying_game/core_rulebook/cr_races_companion.lst	0	0	0	1	0
+Companion (Porcupine (Giant))	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Companion (Primate (Baboon))	race	paizo	paizo/roleplaying_game/core_rulebook/cr_races_companion.lst	0	0	0	1	0
+Companion (Prionosuchus)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Companion (Puffball)	race	paizo	paizo/roleplaying_game/advanced_race_guide/arg_races_companion.lst	0	0	0	1	0
+Companion (Pygmy Hippopotamus)	race	paizo	paizo/campaign_setting/heart_of_the_jungle/hotj_races_companion.lst	0	0	0	1	0
+Companion (Python (Riding))	race	paizo	paizo/roleplaying_game/monster_codex/mc_races_companion.lst	0	0	0	1	0
+Companion (Quetzalcoatlus)	race	paizo	paizo/roleplaying_game/bestiary_6/b6_races_companion.lst	0	0	0	1	0
+Companion (Rash Creeper)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Companion (Rat (Riding))	race	paizo	paizo/roleplaying_game/monster_codex/mc_races_companion.lst	0	0	0	1	0
+Companion (Raven (Giant))	race	paizo	paizo/roleplaying_game/bestiary_6/b6_races_companion.lst	0	0	0	1	0
+Companion (Ray (Manta))	race	paizo	paizo/roleplaying_game/core_rulebook/cr_races_companion.lst	0	0	0	1	0
+Companion (Ray (Stingray))	race	paizo	paizo/roleplaying_game/core_rulebook/cr_races_companion.lst	0	0	0	1	0
+Companion (Reef Snake)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Companion (Reindeer)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Companion (Rhinoceros)	race	paizo	paizo/roleplaying_game/bestiary/b1_races_companion.lst	0	0	0	1	0
+Companion (Roc)	race	paizo	paizo/roleplaying_game/bestiary/b1_races_companion.lst	0	0	0	1	0
+Companion (Saber-Toothed Cat)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Companion (Salamander (Giant))	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Companion (Sapling Treant)	race	paizo	paizo/roleplaying_game/advanced_race_guide/arg_races_companion.lst	0	0	0	1	0
+Companion (Scorpion (Giant))	race	paizo	paizo/roleplaying_game/ultimate_magic/um_races_companion.lst	0	0	0	1	0
+Companion (Seahorse)	race	paizo	paizo/campaign_setting/aquatic_adventures/aqua_races_companion.lst	0	0	0	1	0
+Companion (Shadow)	race	paizo	paizo/roleplaying_game/core_rulebook/cr_races_companion.lst	0	0	0	1	0
+Companion (Shark)	race	paizo	paizo/roleplaying_game/core_rulebook/cr_races_companion.lst	0	0	0	1	0
+Companion (Skunk (Giant))	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Companion (Slithering Sundew)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Companion (Slug (Giant))	race	paizo	paizo/roleplaying_game/ultimate_magic/um_races_companion.lst	0	0	0	1	0
+Companion (Snake (Constrictor))	race	paizo	paizo/roleplaying_game/core_rulebook/cr_races_companion.lst	0	0	0	1	0
+Companion (Snake (Riding Constrictor))	race	paizo	paizo/player_companion/blood_of_the_beast/botb_races_companion.lst	0	0	0	1	0
+Companion (Snake (Viper))	race	paizo	paizo/roleplaying_game/core_rulebook/cr_races_companion.lst	0	0	0	1	0
+Companion (Snapping Flytrap)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Companion (Sniper Cactus)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Companion (Solifugid (Giant))	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Companion (Spider (Giant))	race	paizo	paizo/roleplaying_game/ultimate_magic/um_races_companion.lst	0	0	0	1	0
+Companion (Spider (Web Tyrant))	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Companion (Spinosaurus)	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races_companion.lst	0	0	0	1	0
+Companion (Spitting Cobra)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Companion (Squid (Giant))	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Companion (Squid)	race	paizo	paizo/roleplaying_game/bestiary/b1_races_companion.lst	0	0	0	1	0
+Companion (Stag)	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races_companion.lst	0	0	0	1	0
+Companion (Sun Falcon)	race	paizo	paizo/player_companion/heroes_of_golarion/heog_races_companion.lst	0	0	0	1	0
+Companion (Termite (Giant))	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Companion (Therizinosaurus)	race	paizo	paizo/roleplaying_game/bestiary_5/b5_races_companion.lst	0	0	0	1	0
+Companion (Thylacine)	race	paizo	paizo/adventure_path/kingmaker/players_guide/kmpg_races_companion.lst	0	0	0	1	0
+Companion (Titanoboa)	race	paizo	paizo/roleplaying_game/bestiary_6/b6_races_companion.lst	0	0	0	1	0
+Companion (Toad)	race	alluria_publishing	alluria_publishing/remarkable_races/rr_races_companion.lst	0	0	0	1	0
+Companion (Tortoise)	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races_companion.lst	0	0	0	1	0
+Companion (Troodon)	race	paizo	paizo/roleplaying_game/bestiary_5/b5_races_companion.lst	0	0	0	1	0
+Companion (Trumpeter Swan)	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races_companion.lst	0	0	0	1	0
+Companion (Turtle (Giant Snapping))	race	paizo	paizo/roleplaying_game/core_rulebook/cr_races_companion.lst	0	0	0	1	0
+Companion (Uintatherium)	race	paizo	paizo/roleplaying_game/bestiary_5/b5_races_companion.lst	0	0	0	1	0
+Companion (Walrus)	race	paizo	paizo/player_companion/animal_archive/anar_races.lst	0	0	0	1	0
+Companion (Wasp (Giant))	race	paizo	paizo/roleplaying_game/ultimate_magic/um_races_companion.lst	0	0	0	1	0
+Companion (Weasel (Giant))	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races_companion.lst	0	0	0	1	0
+Companion (Whale (Blue))	race	paizo	paizo/roleplaying_game/bestiary_5/b5_races_companion.lst	0	0	0	1	0
+Companion (Whiptail Centipede (Giant))	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Companion (Wolf)	race	paizo	paizo/roleplaying_game/core_rulebook/cr_races_companion.lst	0	0	0	1	0
+Companion (Wolfdog)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Companion (Wolliped)	race	paizo	paizo/roleplaying_game/bestiary_5/b5_races_companion.lst	0	0	0	1	0
+Companion (Worg)	race	paizo	paizo/campaign_setting/inner_sea_combat/isc_races_companion.lst	0	0	0	1	0
+Companion (Yak)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Companion (Yzobu)	race	paizo	paizo/roleplaying_game/monster_codex/mc_races_companion.lst	0	0	0	1	0
+Companion (Zebra)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Construct	class	paizo	paizo/campaign_setting/dungeons_of_golarion/dung_kits_npc.lst	1	0	1	0	0
+Construct (Mindless)	class	paizo	paizo/roleplaying_game/core_essentials/ce_classes_race.lst	1	0	0	0	0
+Construct Companion	class	ascension_games	ascension_games/path_of_iron/poi_classes.lst	1	1	0	0	0
+Construct Companion (Combat)	race	ascension_games	ascension_games/path_of_iron/poi_races_companion.lst	0	0	0	1	0
+Construct Companion (Eldritch)	race	ascension_games	ascension_games/path_of_iron/poi_races_companion.lst	0	0	0	1	0
+Construct Companion (Scout)	race	ascension_games	ascension_games/path_of_iron/poi_races_companion.lst	0	0	0	1	0
+Contemplative	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Contemplative of Ashok	race	paizo	paizo/campaign_setting/distant_worlds/dw_races.lst	0	0	0	1	0
+Contract Devil	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Coral Golem	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Couatl	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Couatl Outsider	class	paizo	paizo/roleplaying_game/bestiary/b1_classes_race.lst	1	0	0	0	0
+Crab (Giant Coconut)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Crab (Giant King)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Crab (Giant Reef)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Crab (Giant Rock)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Crab (Giant Shark-Eating)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Crab (Giant Shipwrecker)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Crab (Giant)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Crab Swarm	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Crawling Hand	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Crawling Hand (Giant)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Creeper Ivy	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Crimson Templar	class	paizo	paizo/player_companion/paths_of_the_righteous/support/pathr_classes_isg.lst	0	0	0	0	0
+Criosphinx	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Crocodile	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Crocodile (Dire)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Crucidaemon	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Crypt Thing	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Cryptic	class	dreamscarred_press	dreamscarred_press/psionics_expanded/psionics_expanded_classes_base.lst	0	0	0	0	0
+Crysmal	race	dreamscarred_press,paizo	dreamscarred_press/psionics_unleashed/psionics_unleashed_races_monsters.lst	0	0	0	1	0
+Cthulhu	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Cutlass Spider	race	paizo	paizo/adventure_path/second_darkness/ap15/ap15_races.lst	0	0	0	1	0
+Cyclops	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Cyclops, Great	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Cyphermage	class	paizo	paizo/campaign_setting/inner_sea_magic/ism_classes.lst	0	0	0	0	0
+D'ziriak	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Daemon (Astradaemon)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Daemon (Cacodaemon)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Daemon (Ceustodaemon)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Daemon (Ceustodaemon/Greater)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Daemon (Ceustodaemon/Lesser)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Daemon (Derghodaemon)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Daemon (Hydrodaemon)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Daemon (Leukodaemon)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Daemon (Meladaemon)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Daemon (Olethrodaemon)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Daemon (Piscodaemon)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Daemon (Purrodaemon)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Daemon (Thanadaemon)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Dagon	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Daivrat	class	paizo	paizo/player_companion/qadira_gateway_to_the_east/qgtte_classes.lst	0	0	0	0	0
+Dandasuka	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Danse Macabre	race	paizo	paizo/adventure_path/curse_of_the_crimson_throne/ap11/ap11_races.lst	0	0	0	1	0
+Dapsara	race	paizo	paizo/campaign_setting/inner_sea_gods/isg_races.lst	0	0	0	1	0
+Darechaser	class	paizo	paizo/player_companion/paths_of_the_righteous/pathr_classes.lst	0	0	0	0	0
+Dark Caller	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Dark Creeper	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Dark Dancer	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Dark Slayer	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Dark Stalker	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Dark Tempest	class	dreamscarred_press	dreamscarred_press/ultimate_psionics/up_classes.lst	0	0	0	0	0
+Darkforest anemone	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Darklands Sentinel	race	paizo	paizo/adventure_path/second_darkness/ap13/ap13_races.lst	0	0	0	1	0
+Darkmantle	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Daughter of Urgathoa	class	paizo	paizo/campaign_setting/inner_sea_world_guide/_pfs/pfs_iswg_classes_race.lst	1	0	0	0	0
+Daughter of Urgathoa	race	paizo	paizo/campaign_setting/inner_sea_world_guide/iswg_races.lst	0	0	0	1	0
+Dawnflower Anchorite	class	paizo	paizo/player_companion/paths_of_the_righteous/support/pathr_classes_iswg.lst	0	0	0	0	0
+Deadfall Scorpion	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Death Dog	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Death Mage	class	super_genius_games	super_genius_games/adventurers_handbook/sggah_classes_base.lst	0	0	0	0	0
+Death Slayer	class	paizo	paizo/roleplaying_game/adventurers_guide/ag_classes.lst	0	0	0	0	0
+Death Worm	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Death's Head Jellyfish	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Deathseeker	class	alluria_publishing	alluria_publishing/remarkable_races/rr_classes.lst	0	0	0	0	0
+Deathtrap Ooze	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Deathweb	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Decapus	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Deep Crow	race	paizo	paizo/adventure_path/second_darkness/ap16/ap16_races.lst	0	0	0	1	0
+Deep Sea Serpent	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Deep tiger anemone	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Demilich	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Demolisher	class	alluria_publishing	alluria_publishing/remarkable_races/rr_classes.lst	0	0	0	0	0
+Demon (Babau)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Demon (Balor)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Demon (Brimorak)	race	paizo	paizo/campaign_setting/book_of_the_damned_volume_2/botd2_races.lst	0	0	0	1	0
+Demon (Dretch)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Demon (Glabrezu)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Demon (Hezrou)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Demon (Kalavakus)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Demon (Marilith)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Demon (Nabasu)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Demon (Nalfeshnee)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Demon (Omox)	race	paizo	paizo/adventure_path/second_darkness/ap16/ap16_races.lst	0	0	0	1	0
+Demon (Seraptis)	race	paizo	paizo/campaign_setting/book_of_the_damned_volume_2/botd2_races.lst	0	0	0	1	0
+Demon (Shadow)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Demon (Shemhazian)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Demon (Succubus)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Demon (Swaithe)	race	paizo	paizo/campaign_setting/inner_sea_gods/isg_races.lst	0	0	0	1	0
+Demon (Vavakia)	race	paizo	paizo/campaign_setting/book_of_the_damned_volume_2/botd2_races.lst	0	0	0	1	0
+Demon (Vermlek)	race	paizo	paizo/campaign_setting/book_of_the_damned_volume_2/botd2_races.lst	0	0	0	1	0
+Demon (Vrock)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Demon (Vrolikai)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Demon, Quasit	race	paizo	paizo/roleplaying_game/core_essentials/ce_races_familiar_cr.lst	0	0	0	1	0
+Demoniac	class	paizo	paizo/campaign_setting/book_of_the_damned_volume_2/botd2_classes_prestige.lst	0	0	0	0	0
+Demonic Initiate	class	paizo	paizo/adventure_path/second_darkness/ap15/ap15_classes.lst	0	0	0	0	0
+Denizen of Leng	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Derhii	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Derro	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Desert Drake	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Desert Giant	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Destrachan	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Devil (Accomplice)	race	paizo	paizo/campaign_setting/inner_sea_gods/isg_races.lst	0	0	0	1	0
+Devil (Accuser)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Devil (Barbed)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Devil (Bearded)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Devil (Belier)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Devil (Bone)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Devil (Erinyes)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Devil (Handmaiden)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Devil (Horned)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Devil (Ice)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Devil (Immolation)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Devil (Lemure)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Devil (Pit Fiend)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Devil, Apostate (Deimavigga)	race	paizo	paizo/campaign_setting/book_of_the_damned_volume_1/botd1_races.lst	0	0	0	1	0
+Devil, Greater Host (Magaav)	race	paizo	paizo/campaign_setting/book_of_the_damned_volume_1/botd1_races.lst	0	0	0	1	0
+Devil, Heresy (Ayngavhaul)	race	paizo	paizo/campaign_setting/book_of_the_damned_volume_1/botd1_races.lst	0	0	0	1	0
+Devil, Imp	race	paizo	paizo/roleplaying_game/core_essentials/ce_races_familiar_cr.lst	0	0	0	1	0
+Devil, Lesser Host (Gaav)	race	paizo	paizo/campaign_setting/book_of_the_damned_volume_1/botd1_races.lst	0	0	0	1	0
+Devil, Warmonger (Levaloch)	race	paizo	paizo/campaign_setting/book_of_the_damned_volume_1/botd1_races.lst	0	0	0	1	0
+Devilfish	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Devoted Muse	class	paizo	paizo/player_companion/paths_of_the_righteous/pathr_classes.lst	0	0	0	0	0
+Devourer	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Dhabba	race	paizo	paizo/campaign_setting/dark_markets/dm_races.lst	0	0	0	1	0
+Diabolist	class	paizo	paizo/campaign_setting/book_of_the_damned_volume_1/botd1_classes.lst	0	0	0	0	0
+Diatryma	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Dimetrodon	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Dimorphodon	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Dinosaur (Allosaurus)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Dinosaur (Ankylosaurus)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Dinosaur (Brachiosaurus)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Dinosaur (Compsognathus)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Dinosaur (Deinonychus)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Dinosaur (Elasmosaurus)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Dinosaur (Parasaurolophus)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Dinosaur (Pteranodon)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Dinosaur (Stegosaurus)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Dinosaur (Triceratops)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Dinosaur (Tylosaurus)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Dinosaur (Tyrannosaurus)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Diplodocus	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Dire Corby	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Dire Weasel	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Disenchanter	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Div, Doru	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races_familiar.lst	0	0	0	1	0
+Divine Scion	class	paizo	paizo/campaign_setting/inner_sea_magic/ism_classes.lst	0	0	0	0	0
+Dodo	race	paizo	paizo/adventure_path/skull_and_shackles/ap55/ap55_races.lst	0	0	0	1	0
+Dog	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Dog (Riding)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Dolphin	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Dolphin (Orca)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Dolphin (Popoto)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Donkey Rat	race	paizo	paizo/roleplaying_game/core_essentials/ce_races_familiar_um.lst	0	0	0	1	0
+Doppelganger	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Dorvae	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Dossenus	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Draconic Companion	class	everyman_gaming	everyman_gaming/dragon_companion_handbook/dch_classes.lst	1	1	0	0	0
+Dragon	class	paizo	paizo/roleplaying_game/bestiary/b1_kits_race.lst	1	0	1	0	0
+Dragon (Black)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Dragon (Blue)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Dragon (Brass)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Dragon (Brine)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Dragon (Bronze)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Dragon (Cloud)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Dragon (Copper)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Dragon (Crystal)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Dragon (Faerie)	race	paizo	paizo/roleplaying_game/bonus_bestiary/bb_races.lst	0	0	0	1	0
+Dragon (Gold)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Dragon (Green)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Dragon (Magma)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Dragon (Red)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Dragon (Silver)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Dragon (Spine)	race	paizo	paizo/campaign_setting/inner_sea_world_guide/iswg_races.lst	0	0	0	1	0
+Dragon (Tidepool)	race	paizo	paizo/adventure_path/skull_and_shackles/ap55/ap55_races.lst	0	0	0	1	0
+Dragon (Umbral)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Dragon (White)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Dragon Companion	race	everyman_gaming	everyman_gaming/dragon_companion_handbook/dch_races_companion.lst	0	0	0	1	0
+Dragon Disciple	class	paizo	paizo/roleplaying_game/core_rulebook/cr_classes.lst	0	0	0	0	0
+Dragon Fury	class	dreamscarred_press	dreamscarred_press/path_of_war/pow_classes.lst	0	0	0	0	0
+Dragon Horse	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Dragon Paragon	class	everyman_gaming	everyman_gaming/dragon_companion_handbook/dch_classes.lst	1	0	0	0	0
+Dragon Turtle	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Dragon, Faerie	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races_familiar.lst	0	0	0	1	0
+Dragonfly (Giant)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Dragonfly (Shimmerwing)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Dragonfly Nymph (Giant)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Dragonkin	race	paizo	paizo/campaign_setting/distant_worlds/dw_races.lst	0	0	0	1	0
+Dragonne	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Drakainia	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Drake (Flame)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Drake (Forest)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Drake (Frost)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Drake (Sea)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Drake Companion	class	paizo	paizo/player_companion/legacy_of_dragons/lod_classes_companion.lst	1	1	0	0	0
+Drake Companion (Aether)	race	paizo	paizo/player_companion/legacy_of_dragons/lod_races_companion.lst	0	0	0	1	0
+Drake Companion (Air)	race	paizo	paizo/player_companion/legacy_of_dragons/lod_races_companion.lst	0	0	0	1	0
+Drake Companion (Cold)	race	paizo	paizo/player_companion/legacy_of_dragons/lod_races_companion.lst	0	0	0	1	0
+Drake Companion (Earth)	race	paizo	paizo/player_companion/legacy_of_dragons/lod_races_companion.lst	0	0	0	1	0
+Drake Companion (Fire)	race	paizo	paizo/player_companion/legacy_of_dragons/lod_races_companion.lst	0	0	0	1	0
+Drake Companion (Water)	race	paizo	paizo/player_companion/legacy_of_dragons/lod_races_companion.lst	0	0	0	1	0
+Draugr	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Draugr Captain	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Dread	class	dreamscarred_press	dreamscarred_press/psionics_expanded/psionics_expanded_classes_base.lst	0	0	0	0	0
+Dream Spider	race	paizo	paizo/adventure_path/curse_of_the_crimson_throne/ap7/ap7_races.lst	0	0	0	1	0
+Drider	class	paizo	paizo/roleplaying_game/bestiary/b1_classes_race.lst	1	0	0	0	0
+Drider	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Drowning Devil	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Druid	class	ascension_games,everyman_gaming,paizo,super_genius_games	ascension_games/path_of_shadow/pos_classes.lst	0	0	1	0	0
+Dryad	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Duelist	class	paizo	paizo/roleplaying_game/core_rulebook/cr_classes.lst	0	0	0	0	0
+Dullahan	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Dullahan (Coach of the Silent)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Dust Digger	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Dwarf Battle Woggart	race	alluria_publishing	alluria_publishing/remarkable_races/rr_races.lst	0	0	0	1	0
+Dwarf Caiman	race	paizo	paizo/adventure_path/skull_and_shackles/ap55/ap55_races.lst	0	0	0	1	0
+Dweomer Cap	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Dybbuk	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Eagle	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Eagle (Giant)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Ecorche	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Eel (Electric)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Eel (Giant Moray)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Eel (Sand)	race	paizo	paizo/campaign_setting/dark_markets/dm_races.lst	0	0	0	1	0
+Eidolon	class	paizo	paizo/roleplaying_game/advanced_players_guide/apg_classes.lst	1	0	0	0	0
+Eidolon	race	paizo	paizo/roleplaying_game/advanced_players_guide/apg_races_companion.lst	0	0	0	1	0
+Eidolon (Fey)	class	paizo	paizo/campaign_setting/inner_sea_magic/ism_classes.lst	1	0	0	0	0
+Einherji	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Elder Jinushigami	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Elder Thing	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Eldritch Knight	class	paizo	paizo/roleplaying_game/core_rulebook/cr_classes.lst	0	0	0	0	0
+Elemental (Air/Elder)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Elemental (Air/Greater)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Elemental (Air/Huge)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Elemental (Air/Large)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Elemental (Air/Medium)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Elemental (Earth/Elder)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Elemental (Earth/Greater)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Elemental (Earth/Huge)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Elemental (Earth/Large)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Elemental (Earth/Medium)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Elemental (Fire/Elder)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Elemental (Fire/Greater)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Elemental (Fire/Huge)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Elemental (Fire/Large)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Elemental (Fire/Medium)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Elemental (Ice/Elder)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Elemental (Ice/Greater)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Elemental (Ice/Huge)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Elemental (Ice/Large)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Elemental (Ice/Medium)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Elemental (Ice/Small)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Elemental (Lightning/Elder)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Elemental (Lightning/Greater)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Elemental (Lightning/Huge)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Elemental (Lightning/Large)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Elemental (Lightning/Medium)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Elemental (Lightning/Small)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Elemental (Magma/Elder)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Elemental (Magma/Greater)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Elemental (Magma/Huge)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Elemental (Magma/Large)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Elemental (Magma/Medium)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Elemental (Magma/Small)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Elemental (Mud/Elder)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Elemental (Mud/Greater)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Elemental (Mud/Huge)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Elemental (Mud/Large)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Elemental (Mud/Medium)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Elemental (Mud/Small)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Elemental (Water/Elder)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Elemental (Water/Greater)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Elemental (Water/Huge)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Elemental (Water/Large)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Elemental (Water/Medium)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Elemental, Air (Small)	race	paizo	paizo/roleplaying_game/core_essentials/ce_races_familiar_cr.lst	0	0	0	1	0
+Elemental, Earth (Small)	race	paizo	paizo/roleplaying_game/core_essentials/ce_races_familiar_cr.lst	0	0	0	1	0
+Elemental, Fire (Small)	race	paizo	paizo/roleplaying_game/core_essentials/ce_races_familiar_cr.lst	0	0	0	1	0
+Elemental, Water (Small)	race	paizo	paizo/roleplaying_game/core_essentials/ce_races_familiar_cr.lst	0	0	0	1	0
+Elephant	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Elephant (Mastodon)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Elk	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Elocater	class	dreamscarred_press	dreamscarred_press/psionics_expanded/psionics_expanded_classes_mods.lst	0	0	0	0	0
+Elohim	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Emerald Ooze	race	alluria_publishing	alluria_publishing/remarkable_races/rr_races.lst	0	0	0	1	0
+Emperor Walrus	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Enchanting Courtesan	class	paizo	paizo/campaign_setting/inner_sea_intrigue/isi_classes.lst	0	0	0	0	0
+Entrepreneur	class	alluria_publishing	alluria_publishing/remarkable_races/rr_classes.lst	0	0	0	0	0
+Envoy of Balance	class	paizo	paizo/player_companion/champions_of_balance/cob_classes.lst	0	0	0	0	0
+Eremite	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Erinat	race	paizo	paizo/campaign_setting/andoran_birthplace_of_freedom/abof_races.lst	0	0	0	1	0
+Erlking	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Ermine	race	paizo	paizo/adventure_path/reign_of_winter/players_guide/rowpg_races.lst	0	0	0	1	0
+Ettercap	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Ettin	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Evangelist	class	paizo	paizo/campaign_setting/inner_sea_gods/isg_classes.lst	0	0	0	0	0
+Ex-Antipaladin	class	paizo	paizo/roleplaying_game/advanced_players_guide/apg_classes.lst	0	1	0	0	0
+Ex-Barbarian	class	paizo	paizo/roleplaying_game/core_rulebook/cr_classes.lst	0	1	0	0	0
+Ex-Inquisitor	class	paizo	paizo/roleplaying_game/advanced_players_guide/apg_classes.lst	0	1	0	0	0
+Ex-Paladin	class	paizo	paizo/roleplaying_game/core_rulebook/cr_classes.lst	0	1	0	0	0
+Ex-Warpriest	class	paizo	paizo/roleplaying_game/advanced_class_guide/acg_classes.lst	0	1	0	0	0
+Exalted	class	paizo	paizo/campaign_setting/inner_sea_gods/isg_classes.lst	0	0	0	0	0
+Executioner's Hood	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Expert	class	paizo	paizo/adventure_path/curse_of_the_crimson_throne/ap7/ap7_kits.lst	0	0	1	0	0
+Faceless Stalker	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Fachen	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Faerie Dragon	class	paizo	paizo/roleplaying_game/bonus_bestiary/bb_classes_race.lst	1	0	0	0	0
+Familiar (Aether Wysp)	race	paizo	paizo/roleplaying_game/bestiary_5/b5_races_companion.lst	0	0	0	1	0
+Familiar (Air Wysp)	race	paizo	paizo/roleplaying_game/bestiary_5/b5_races_companion.lst	0	0	0	1	0
+Familiar (Almiraj)	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races_companion.lst	0	0	0	1	0
+Familiar (Arbiter)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races_familiar.lst	0	0	0	1	0
+Familiar (Archaeopteryx)	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races_companion.lst	0	0	0	1	0
+Familiar (Arctic Fox)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Familiar (Arctic Hare)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Familiar (Arctic Tern)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Familiar (Armadillo)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Familiar (Badgerhound)	race	4_winds_fantasy_gaming	4_winds_fantasy_gaming/book_of_arcane_magic/boam_races_companions.lst	0	0	0	1	0
+Familiar (Beheaded)	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races_companion.lst	0	0	0	1	0
+Familiar (Blue-Ringed Octopus)	race	paizo	paizo/roleplaying_game/core_essentials/ce_races_familiar_um.lst	0	0	0	1	0
+Familiar (Brain Mole)	race	paizo	paizo/roleplaying_game/bestiary_5/support/b5_races_companion_oa.lst	0	0	0	1	0
+Familiar (Brownie)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races_familiar.lst	0	0	0	1	0
+Familiar (Bustard)	race	paizo	paizo/adventure_path/legacy_of_fire/players_guide/lofpg_races.lst	0	0	0	1	0
+Familiar (Butterfly)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Familiar (Cacodaemon)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races_familiar.lst	0	0	0	1	0
+Familiar (Calligraphy Wyrm)	race	paizo	paizo/player_companion/legacy_of_dragons/lod_races_companion.lst	0	0	0	1	0
+Familiar (Cassisian)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races_familiar.lst	0	0	0	1	0
+Familiar (Cat Sith)	race	paizo	paizo/player_companion/familiar_folio/ff_races_companion.lst	0	0	0	1	0
+Familiar (Caypup)	race	paizo	paizo/player_companion/familiar_folio/ff_races_companion.lst	0	0	0	1	0
+Familiar (Centipede (House))	race	paizo	paizo/roleplaying_game/core_essentials/ce_races_familiar_apg.lst	0	0	0	1	0
+Familiar (Chicken)	race	paizo	paizo/player_companion/familiar_folio/ff_races_companion.lst	0	0	0	1	0
+Familiar (Chuspiki)	race	paizo	paizo/roleplaying_game/bestiary_5/support/b5_races_companion_oa.lst	0	0	0	1	0
+Familiar (Clockwork Bat)	race	4_winds_fantasy_gaming	4_winds_fantasy_gaming/book_of_arcane_magic/boam_races_companions.lst	0	0	0	1	0
+Familiar (Clockwork Cat)	race	4_winds_fantasy_gaming	4_winds_fantasy_gaming/book_of_arcane_magic/boam_races_companions.lst	0	0	0	1	0
+Familiar (Clockwork Familiar)	race	paizo	paizo/campaign_setting/inner_sea_intrigue/isi_races_companion.lst	0	0	0	1	0
+Familiar (Clockwork Owl)	race	4_winds_fantasy_gaming	4_winds_fantasy_gaming/book_of_arcane_magic/boam_races_companions.lst	0	0	0	1	0
+Familiar (Clockwork Rat)	race	4_winds_fantasy_gaming	4_winds_fantasy_gaming/book_of_arcane_magic/boam_races_companions.lst	0	0	0	1	0
+Familiar (Clockwork Spy)	race	paizo	paizo/campaign_setting/inner_sea_intrigue/isi_races_companion.lst	0	0	0	1	0
+Familiar (Cockroach)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Familiar (Compsognathus)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races_familiar.lst	0	0	0	1	0
+Familiar (Coral Capuchin)	race	paizo	paizo/roleplaying_game/bestiary_6/b6_races_companion.lst	0	0	0	1	0
+Familiar (Crab (Giant King))	race	paizo	paizo/roleplaying_game/core_essentials/ce_races_familiar_apg.lst	0	0	0	1	0
+Familiar (Creeper Ivy)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Familiar (Cythnigot)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races_familiar.lst	0	0	0	1	0
+Familiar (Dodo)	race	paizo	paizo/adventure_path/skull_and_shackles/ap55/ap55_races_companions.lst	0	0	0	1	0
+Familiar (Donkey Rat)	race	paizo	paizo/roleplaying_game/core_essentials/ce_races_familiar_um.lst	0	0	0	1	0
+Familiar (Dwarf Caiman)	race	paizo	paizo/adventure_path/skull_and_shackles/ap55/ap55_races_companions.lst	0	0	0	1	0
+Familiar (Dweomer Cap)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Familiar (Earth Wysp)	race	paizo	paizo/roleplaying_game/bestiary_5/b5_races_companion.lst	0	0	0	1	0
+Familiar (Elemental (Ice/Small))	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races_familiar.lst	0	0	0	1	0
+Familiar (Elemental (Lightning/Small))	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races_familiar.lst	0	0	0	1	0
+Familiar (Elemental (Magma/Small))	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races_familiar.lst	0	0	0	1	0
+Familiar (Elemental (Mud/Small))	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races_familiar.lst	0	0	0	1	0
+Familiar (Ermine)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Familiar (Esipil)	race	paizo	paizo/roleplaying_game/bestiary_5/b5_races_companion.lst	0	0	0	1	0
+Familiar (Fennec (Brushtail))	race	paizo	paizo/adventure_path/legacy_of_fire/players_guide/lofpg_races.lst	0	0	0	1	0
+Familiar (Fire Salamander)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Familiar (Fire Wysp)	race	paizo	paizo/roleplaying_game/bestiary_5/b5_races_companion.lst	0	0	0	1	0
+Familiar (Flowering Lattice)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Familiar (Fluttermouse)	race	4_winds_fantasy_gaming	4_winds_fantasy_gaming/book_of_arcane_magic/boam_races_companions.lst	0	0	0	1	0
+Familiar (Flying Fox)	race	paizo	paizo/roleplaying_game/bestiary_5/b5_races_companion.lst	0	0	0	1	0
+Familiar (Fox)	race	paizo	paizo/roleplaying_game/core_essentials/ce_races_familiar_apg.lst	0	0	0	1	0
+Familiar (Fungus Leshy)	race	paizo	paizo/player_companion/familiar_folio/ff_races_companion.lst	0	0	0	1	0
+Familiar (Giant Flea)	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races_companion.lst	0	0	0	1	0
+Familiar (Giant Isopod)	race	paizo	paizo/adventure_path/skull_and_shackles/ap55/ap55_races_companions.lst	0	0	0	1	0
+Familiar (Goat)	race	paizo	paizo/roleplaying_game/core_essentials/ce_races_familiar_um.lst	0	0	0	1	0
+Familiar (Golden Eagle)	race	4_winds_fantasy_gaming	4_winds_fantasy_gaming/book_of_arcane_magic/boam_races_companions.lst	0	0	0	1	0
+Familiar (Gourd Leshy)	race	paizo	paizo/player_companion/familiar_folio/ff_races_companion.lst	0	0	0	1	0
+Familiar (Hedgehog)	race	4_winds_fantasy_gaming,paizo	4_winds_fantasy_gaming/book_of_arcane_magic/boam_races_companions.lst	0	0	0	1	0
+Familiar (Horned Lizard)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Familiar (Ioun Wyrd)	race	paizo	paizo/player_companion/familiar_folio/ff_races_companion.lst	0	0	0	1	0
+Familiar (Isitoq)	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races_companion.lst	0	0	0	1	0
+Familiar (Isopod (Giant))	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Familiar (Jerboa)	race	paizo	paizo/adventure_path/legacy_of_fire/players_guide/lofpg_races.lst	0	0	0	1	0
+Familiar (Kakapo)	race	paizo	paizo/player_companion/familiar_folio/ff_races_companion.lst	0	0	0	1	0
+Familiar (Koala)	race	paizo	paizo/player_companion/familiar_folio/ff_races_companion.lst	0	0	0	1	0
+Familiar (Lamprey)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Familiar (Leaf Leshy)	race	paizo	paizo/player_companion/familiar_folio/ff_races_companion.lst	0	0	0	1	0
+Familiar (Lemming)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Familiar (Leopard Slug)	race	paizo	paizo/player_companion/familiar_folio/ff_races_companion.lst	0	0	0	1	0
+Familiar (Liminal Sprite)	race	paizo	paizo/roleplaying_game/bestiary_5/b5_races_companion.lst	0	0	0	1	0
+Familiar (Lyrakien)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races_familiar.lst	0	0	0	1	0
+Familiar (Margay)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Familiar (Marine Iguana)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Familiar (Meerkat)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Familiar (Mockingfey)	race	paizo	paizo/roleplaying_game/bestiary_6/b6_races_companion.lst	0	0	0	1	0
+Familiar (Mole)	race	paizo	paizo/player_companion/familiar_folio/ff_races_companion.lst	0	0	0	1	0
+Familiar (Mongoose)	race	paizo	paizo/adventure_path/skull_and_shackles/ap55/ap55_races_companions.lst	0	0	0	1	0
+Familiar (Mongoose/Celestial)	race	paizo	paizo/adventure_path/skull_and_shackles/ap55/ap55_races_companions.lst	0	0	0	1	0
+Familiar (Mongoose/Fiendish)	race	paizo	paizo/adventure_path/skull_and_shackles/ap55/ap55_races_companions.lst	0	0	0	1	0
+Familiar (Moth)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Familiar (Nosoi)	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races_companion.lst	0	0	0	1	0
+Familiar (Nycar)	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races_companion.lst	0	0	0	1	0
+Familiar (Octopus)	race	paizo	paizo/roleplaying_game/core_essentials/ce_races_familiar_apg.lst	0	0	0	1	0
+Familiar (Osprey)	race	paizo	paizo/adventure_path/skull_and_shackles/ap55/ap55_races_companions.lst	0	0	0	1	0
+Familiar (Osprey/Celestial)	race	paizo	paizo/adventure_path/skull_and_shackles/ap55/ap55_races_companions.lst	0	0	0	1	0
+Familiar (Osprey/Fiendish)	race	paizo	paizo/adventure_path/skull_and_shackles/ap55/ap55_races_companions.lst	0	0	0	1	0
+Familiar (Paracletus)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races_familiar.lst	0	0	0	1	0
+Familiar (Parrot)	race	4_winds_fantasy_gaming,paizo	4_winds_fantasy_gaming/book_of_arcane_magic/boam_races_companions.lst	0	0	0	1	0
+Familiar (Parrot/Celestial)	race	paizo	paizo/adventure_path/skull_and_shackles/ap55/ap55_races_companions.lst	0	0	0	1	0
+Familiar (Parrot/Fiendish)	race	paizo	paizo/adventure_path/skull_and_shackles/ap55/ap55_races_companions.lst	0	0	0	1	0
+Familiar (Peacock)	race	paizo	paizo/player_companion/familiar_folio/ff_races_companion.lst	0	0	0	1	0
+Familiar (Peafowl)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Familiar (Penguin)	race	paizo	paizo/player_companion/familiar_folio/ff_races_companion.lst	0	0	0	1	0
+Familiar (Petrifern)	race	paizo	paizo/player_companion/familiar_folio/ff_races_companion.lst	0	0	0	1	0
+Familiar (Pig)	race	paizo	paizo/roleplaying_game/core_essentials/ce_races_familiar_um.lst	0	0	0	1	0
+Familiar (Pipefox)	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races_companion.lst	0	0	0	1	0
+Familiar (Platypus)	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races_companion.lst	0	0	0	1	0
+Familiar (Pooka)	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races_companion.lst	0	0	0	1	0
+Familiar (Popoto Dolphin)	race	paizo	paizo/player_companion/familiar_folio/ff_races_companion.lst	0	0	0	1	0
+Familiar (Possessed Hand)	race	paizo	paizo/player_companion/haunted_heroes_handbook/hhh_races_companion.lst	0	0	0	1	0
+Familiar (Pseudosphinx)	race	paizo	paizo/player_companion/familiar_folio/ff_races_companion.lst	0	0	0	1	0
+Familiar (Pseudowyvern)	race	paizo	paizo/player_companion/legacy_of_dragons/lod_races_companion.lst	0	0	0	1	0
+Familiar (Ptarmigan)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Familiar (Pufferfish)	race	paizo	paizo/player_companion/familiar_folio/ff_races_companion.lst	0	0	0	1	0
+Familiar (Puffin)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Familiar (Rabbit)	race	4_winds_fantasy_gaming,paizo	4_winds_fantasy_gaming/book_of_arcane_magic/boam_races_companions.lst	0	0	0	1	0
+Familiar (Ratling)	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races_companion.lst	0	0	0	1	0
+Familiar (Ravenous Tumbleweed)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Familiar (Razor Fern)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Familiar (Red Fox)	race	4_winds_fantasy_gaming	4_winds_fantasy_gaming/book_of_arcane_magic/boam_races_companions.lst	0	0	0	1	0
+Familiar (Red Panda)	race	paizo	paizo/roleplaying_game/bestiary_5/b5_races_companion.lst	0	0	0	1	0
+Familiar (Rhamphorhynchus)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Familiar (Robin)	race	4_winds_fantasy_gaming	4_winds_fantasy_gaming/book_of_arcane_magic/boam_races_companions.lst	0	0	0	1	0
+Familiar (Sawleg Locust)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Familiar (Scorpion (Greensting))	race	paizo	paizo/roleplaying_game/core_essentials/ce_races_familiar_apg.lst	0	0	0	1	0
+Familiar (Scorpion (Lashtail))	race	paizo	paizo/adventure_path/legacy_of_fire/players_guide/lofpg_races.lst	0	0	0	1	0
+Familiar (Sea Krait)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Familiar (Sea krait)	race	paizo	paizo/adventure_path/skull_and_shackles/ap55/ap55_races_companions.lst	0	0	0	1	0
+Familiar (Sea krait/Celestial)	race	paizo	paizo/adventure_path/skull_and_shackles/ap55/ap55_races_companions.lst	0	0	0	1	0
+Familiar (Sea krait/Fiendish)	race	paizo	paizo/adventure_path/skull_and_shackles/ap55/ap55_races_companions.lst	0	0	0	1	0
+Familiar (Seal)	race	paizo	paizo/adventure_path/skull_and_shackles/ap55/ap55_races_companions.lst	0	0	0	1	0
+Familiar (Seaweed Leshy)	race	paizo	paizo/player_companion/familiar_folio/ff_races_companion.lst	0	0	0	1	0
+Familiar (Seru)	race	paizo	paizo/roleplaying_game/monster_codex/mc_races_companion.lst	0	0	0	1	0
+Familiar (Shadow Drake)	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races_companion.lst	0	0	0	1	0
+Familiar (Shimmerwing Dragonfly)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Familiar (Silvanshee)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races_familiar.lst	0	0	0	1	0
+Familiar (Skunk)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Familiar (Sloth)	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races_companion.lst	0	0	0	1	0
+Familiar (Small Poppet)	race	paizo	paizo/player_companion/adventurers_armory_2/aa2_races.lst	0	0	0	1	0
+Familiar (Snail Kite)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Familiar (Snail kite)	race	paizo	paizo/adventure_path/skull_and_shackles/ap55/ap55_races_companions.lst	0	0	0	1	0
+Familiar (Snail kite/Celestial)	race	paizo	paizo/adventure_path/skull_and_shackles/ap55/ap55_races_companions.lst	0	0	0	1	0
+Familiar (Snail kite/Fiendish)	race	paizo	paizo/adventure_path/skull_and_shackles/ap55/ap55_races_companions.lst	0	0	0	1	0
+Familiar (Snapping Turtle)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races_familiar.lst	0	0	0	1	0
+Familiar (Solifugid)	race	paizo	paizo/adventure_path/legacy_of_fire/players_guide/lofpg_races.lst	0	0	0	1	0
+Familiar (Sootwing Bat)	race	paizo	paizo/roleplaying_game/monster_codex/mc_races_companion.lst	0	0	0	1	0
+Familiar (Spider (Scarlet))	race	paizo	paizo/roleplaying_game/core_essentials/ce_races_familiar_apg.lst	0	0	0	1	0
+Familiar (Spiny Starfish)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Familiar (Squirrel)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Familiar (Suture Vine)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Familiar (Tardigrade (Giant))	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Familiar (Tarsier)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Familiar (Thrush)	race	paizo	paizo/roleplaying_game/core_essentials/ce_races_familiar_um.lst	0	0	0	1	0
+Familiar (Tiny Poppet)	race	paizo	paizo/player_companion/adventurers_armory_2/aa2_races.lst	0	0	0	1	0
+Familiar (Toucan)	race	paizo	paizo/adventure_path/skull_and_shackles/ap55/ap55_races_companions.lst	0	0	0	1	0
+Familiar (Toucan/Celestial)	race	paizo	paizo/adventure_path/skull_and_shackles/ap55/ap55_races_companions.lst	0	0	0	1	0
+Familiar (Toucan/Fiendish)	race	paizo	paizo/adventure_path/skull_and_shackles/ap55/ap55_races_companions.lst	0	0	0	1	0
+Familiar (Trilobite)	race	paizo	paizo/roleplaying_game/bestiary_5/b5_races_companion.lst	0	0	0	1	0
+Familiar (Tuatara)	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races_companion.lst	0	0	0	1	0
+Familiar (Turtle)	race	paizo	paizo/roleplaying_game/core_essentials/ce_races_familiar_um.lst	0	0	0	1	0
+Familiar (Vampire Squid)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Familiar (Voidworm)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races_familiar.lst	0	0	0	1	0
+Familiar (Wallaby)	race	paizo	paizo/player_companion/familiar_folio/ff_races_companion.lst	0	0	0	1	0
+Familiar (Wasp (Calistrian))	race	paizo	paizo/player_companion/dirty_tactics_toolbox/dtt_races_companion.lst	0	0	0	1	0
+Familiar (Wasp (Giant))	race	paizo	paizo/player_companion/dirty_tactics_toolbox/dtt_races_companion.lst	0	0	0	1	0
+Familiar (Water Wysp)	race	paizo	paizo/roleplaying_game/bestiary_5/b5_races_companion.lst	0	0	0	1	0
+Familiar (Woodrat)	race	4_winds_fantasy_gaming	4_winds_fantasy_gaming/book_of_arcane_magic/boam_races_companions.lst	0	0	0	1	0
+Familiar (Xiao)	race	paizo	paizo/roleplaying_game/bestiary_5/b5_races_companion.lst	0	0	0	1	0
+Faun	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Fellsig	race	paizo	paizo/campaign_setting/andoran_birthplace_of_freedom/abof_races.lst	0	0	0	1	0
+Fennec (Brushtail)	race	paizo	paizo/adventure_path/legacy_of_fire/players_guide/lofpg_races.lst	0	0	0	1	0
+Fennec (Firefoot)	race	paizo	paizo/campaign_setting/inner_sea_world_guide/iswg_races_bestiary.lst	0	0	0	1	0
+Festering Spirit	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Festrog	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Fey	class	paizo	paizo/roleplaying_game/core_essentials/ce_classes_race.lst	1	0	0	0	0
+Fey Giant Toad	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Fighter	class	paizo	paizo/adventure_path/curse_of_the_crimson_throne/ap7/ap7_kits.lst	0	0	1	0	0
+Fire Salamander	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Fire Yai	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Fjord Linnorm	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Flail Snail	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Flesh Colossus	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Flesh-Eating Cockroach Swarm	race	paizo	paizo/adventure_path/second_darkness/ap13/ap13_races.lst	0	0	0	1	0
+Fleshdreg	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Flowering Lattice	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Flumph	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Fly (Giant)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Flying Polyp	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Flying Squirrel	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Flytrap (Giant)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Folugub	race	dreamscarred_press	dreamscarred_press/psionics_unleashed/psionics_unleashed_races_monsters.lst	0	0	0	1	0
+Fomorian Titan	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Foo Dog	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Foo Lion	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Forest Dragon	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Forest Drake	race	paizo	paizo/adventure_path/second_darkness/ap15/ap15_races.lst	0	0	0	1	0
+Forgefiend	race	paizo	paizo/adventure_path/rise_of_the_runelords/rise_of_the_runelords_ae/rotr_races.lst	0	0	0	1	0
+Forlarren	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Formian Myrmarch	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Formian Queen	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Formian Taskmaster	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Formian Warrior	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Formian Worker	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Fossegrim	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Fossil Golem	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Fox	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Freezing Flow	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Frog (Giant)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Frog (Poison)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Froghemoth	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Frost Fir	race	paizo	paizo/adventure_path/reign_of_winter/ap67/ap67_races.lst	0	0	0	1	0
+Frost Worm	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Fuath	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Fungal Crawler	race	paizo	paizo/adventure_path/second_darkness/ap13/ap13_races.lst	0	0	0	1	0
+Fungus Leshy	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Fungus Queen	race	paizo	paizo/campaign_setting/inner_sea_bestiary/isb_races.lst	0	0	0	1	0
+Gaki	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Gallowdead	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Galvo	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Gar	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Gar (Giant)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Garden Ooze	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Gargoyle	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Gargoyle (Kapoacinth)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Garuda	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Gashadokuro	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Gearghost	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Gecko (Giant)	race	paizo	paizo/campaign_setting/inner_sea_world_guide/iswg_races_bestiary.lst	0	0	0	1	0
+Geist	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Gelatinous Cube	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Gelatinous Orb	race	alluria_publishing	alluria_publishing/remarkable_races/rr_races.lst	0	0	0	1	0
+Genie (Djinni)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Genie (Djinni/Noble)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Genie (Efreeti)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Genie (Efreeti/Noble)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Genie (Janni)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Genie (Janni/Noble)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Genie (Marid)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Genie (Marid/Noble)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Genie (Shaitan)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Genie (Shaitan/Noble)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Genie Binder	class	paizo	paizo/player_companion/elemental_masters_handbook/support/emh_classes_pu.lst	0	0	0	0	0
+Ghawwas	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Gholdako	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Ghonhatine	race	paizo	paizo/adventure_path/second_darkness/ap16/ap16_races.lst	0	0	0	1	0
+Ghorazagh	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Ghost Mount (L)	race	paizo	paizo/roleplaying_game/occult_adventures/oa_races.lst	0	0	0	1	0
+Ghost Mount (M)	race	paizo	paizo/roleplaying_game/occult_adventures/oa_races.lst	0	0	0	1	0
+Ghost Scorpion	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Ghoul	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Ghoul (Ghast)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Ghoul (Lacedon)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Ghul	race	paizo	paizo/campaign_setting/dark_markets/dm_races.lst	0	0	0	1	0
+Giant (Brineborn Marsh)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Giant (Cloud)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Giant (Fire)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Giant (Frost)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Giant (Hill)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Giant (Marsh)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Giant (Rune)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Giant (Shadow)	race	paizo	paizo/campaign_setting/inner_sea_bestiary/isb_races.lst	0	0	0	1	0
+Giant (Stone)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Giant (Storm)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Giant (Taiga)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Giant (Wood)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Giant Adult Ant Lion	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Giant Ant Lion	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Giant Chameleon	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Giant Crab Spider	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Giant Emperor Scorpion	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Giant Flea	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Giant Gecko	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Giant Isopod	race	paizo	paizo/adventure_path/skull_and_shackles/ap55/ap55_races.lst	0	0	0	1	0
+Giant Locust	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Giant Owl	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Giant Phantom Armor	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Giant Porcupine	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Giant Rot Grub	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Giant Sea Anemone	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Giant Seahorse	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Giant Skunk	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Giant Tortoise	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Giant Vulture	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Giant Water Strider	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Giant Weasel	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Gibbering Mouther	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Gifted Blade	class	dreamscarred_press	dreamscarred_press/psionics_expanded/psionics_expanded_classes_base.lst	0	1	0	0	0
+Gifted Blade Marksman Power List	class	dreamscarred_press	dreamscarred_press/ultimate_psionics/up_classes.lst	0	1	0	0	0
+Giraffe	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Girallon	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Girtablilu	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Globster	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Gloomwing	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Gnoll	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Goat	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Goblin Dog	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Goblin Snake	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Golden Legionnaire	class	paizo	paizo/roleplaying_game/adventurers_guide/ag_classes.lst	0	0	0	0	0
+Golden Muse	class	alluria_publishing	alluria_publishing/remarkable_races/rr_classes.lst	0	0	0	0	0
+Golem (Adamantine)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Golem (Alchemical)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Golem (Carrion)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Golem (Clay)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Golem (Clockwork)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Golem (Flesh)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Golem (Glass)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Golem (Ice)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Golem (Iron)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Golem (Marrowstone)	race	paizo	paizo/campaign_setting/inner_sea_bestiary/isb_races.lst	0	0	0	1	0
+Golem (Mithral)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Golem (Noqual)	race	paizo	paizo/campaign_setting/inner_sea_bestiary/isb_races.lst	0	0	0	1	0
+Golem (Quantium)	race	paizo	paizo/campaign_setting/inner_sea_bestiary/isb_races.lst	0	0	0	1	0
+Golem (Stone)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Golem (Wood)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Goliath Spider	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Gorgon	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Gorynych	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Gourd Leshy	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Graeae	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Graveknight	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Graven Guardian	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Gray Corsair	class	paizo	paizo/roleplaying_game/adventurers_guide/ag_classes.lst	0	0	0	0	0
+Gray Glutton	race	dreamscarred_press	dreamscarred_press/psionics_unleashed/psionics_unleashed_races_monsters.lst	0	0	0	1	0
+Gray Ooze	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Gray Ooze (Crystal Ooze)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Gray Ooze (Id Ooze)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Gray Render	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Great Horned Owl	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Great White Shark	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Green Hag	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Gremlin (Jinkin)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Gremlin (Nuglub)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Gremlin (Pugwampi)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Gremlin (Vexgit)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Grendel	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Grick	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Griffon	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Grig	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Grim Repear	class	alluria_publishing	alluria_publishing/remarkable_races/rr_classes.lst	0	0	0	0	0
+Grimple	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Grindylow	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Grodair	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Grootslang	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Grothlut	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Gryph	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Guardian Dragon	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Guardian Naga	class	paizo	paizo/roleplaying_game/bestiary/b1_classes_race.lst	1	0	0	0	1
+Guardian Phantom Armor	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Guecubu	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Gug	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Gun Priest	class	storm_bunny_studios	storm_bunny_studios/the_gun_priest/tgp_classes.lst	0	0	0	0	0
+Gunslinger	class	paizo	paizo/roleplaying_game/ultimate_combat/uc_classes.lst	0	0	0	0	0
+Hag (Annis)	race	paizo	paizo/roleplaying_game/bonus_bestiary/bb_races.lst	0	0	0	1	0
+Halsora	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Hamadryad	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Hand of the Inheritor	race	paizo	paizo/campaign_setting/inner_sea_gods/isg_races.lst	0	0	0	1	0
+Hangman Tree	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Haniver	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Harionago	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Harpy	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Harrower	class	paizo	paizo/campaign_setting/inner_sea_world_guide/_pfs/pfs_iswg_classes.lst	0	0	0	0	0
+Hastur	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Havero	race	paizo	paizo/adventure_path/curse_of_the_crimson_throne/ap10/ap10_races.lst	0	0	0	1	0
+Hawk	race	paizo	paizo/roleplaying_game/core_essentials/ce_races_familiar_cr.lst	0	0	0	1	0
+Hedgehog	race	paizo	paizo/roleplaying_game/core_essentials/ce_races_familiar_um.lst	0	0	0	1	0
+Hekatonkheires	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Hell Hound	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Hell Hound (Nessian)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Hellcat	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Hellknight	class	paizo	paizo/campaign_setting/inner_sea_world_guide/_pfs/pfs_iswg_classes.lst	0	0	0	0	0
+Hellknight Signifer	class	paizo	paizo/roleplaying_game/adventurers_guide/ag_classes.lst	0	0	0	0	0
+Hellwasp Swarm	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Herd Animal (Aurochs)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Herd Animal (Bison)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Herd Animal (Camel)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Herd Animal (Ram)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Herd Animal (Storval Aurochs)	race	paizo	paizo/campaign_setting/inner_sea_world_guide/iswg_races_bestiary.lst	0	0	0	1	0
+Heritor Knight	class	paizo	paizo/player_companion/paths_of_the_righteous/pathr_classes.lst	0	0	0	0	0
+Hieracosphinx	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Hinterlander	class	paizo	paizo/player_companion/paths_of_the_righteous/pathr_classes.lst	0	0	0	0	0
+Hippocampus	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Hippocampus (Giant)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Hippogriff	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Hippopotamus	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Hippopotamus (Behemoth)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Hive Larva Swarm	race	paizo	paizo/roleplaying_game/horror_adventures/ha_races.lst	0	0	0	1	0
+Hive Queen	race	paizo	paizo/roleplaying_game/horror_adventures/ha_races.lst	0	0	0	1	0
+Hive Warrior	race	paizo	paizo/roleplaying_game/horror_adventures/ha_races.lst	0	0	0	1	0
+Hodag	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Hollow Serpent	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Holy Vindicator	class	paizo	paizo/roleplaying_game/advanced_players_guide/apg_classes.lst	0	0	0	0	0
+Homunculus	race	paizo	paizo/roleplaying_game/core_essentials/ce_races_familiar_cr.lst	0	0	0	1	0
+Homunculus Companion	class	paizo	paizo/roleplaying_game/occult_adventures/oa_classes.lst	1	0	0	0	0
+Homunculus Companion	race	paizo	paizo/roleplaying_game/occult_adventures/oa_races.lst	0	0	0	1	0
+Horizon Walker	class	paizo	paizo/roleplaying_game/advanced_players_guide/apg_classes.lst	0	0	0	0	0
+Horror	class	dreamscarred_press	dreamscarred_press/psionics_expanded/psionics_expanded_classes_companions.lst	1	0	0	0	0
+Horror	race	dreamscarred_press	dreamscarred_press/ultimate_psionics/up_races_apg.lst	0	0	0	1	0
+Horror (Fort/Ref)	class	dreamscarred_press	dreamscarred_press/psionics_expanded/psionics_expanded_classes_companions.lst	1	0	0	0	0
+Horror (Fort/Will)	class	dreamscarred_press	dreamscarred_press/psionics_expanded/psionics_expanded_classes_companions.lst	1	0	0	0	0
+Horror (Ref/Will)	class	dreamscarred_press	dreamscarred_press/psionics_expanded/psionics_expanded_classes_companions.lst	1	0	0	0	0
+Horse	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Horse (Pony)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Host Devil	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Hound of Tindalos	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+House Centipede	race	paizo	paizo/roleplaying_game/core_essentials/ce_races_familiar_um.lst	0	0	0	1	0
+House Spirit (Domovoi)	race	paizo	paizo/adventure_path/reign_of_winter/ap67/ap67_races.lst	0	0	0	1	0
+House Spirit (Dvorovoi)	race	paizo	paizo/adventure_path/reign_of_winter/ap67/ap67_races.lst	0	0	0	1	0
+House Spirit (Ovinnik)	race	paizo	paizo/adventure_path/reign_of_winter/ap67/ap67_races.lst	0	0	0	1	0
+Howler	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Huecuva	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Huldra	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Humanoid	class	paizo	paizo/roleplaying_game/core_essentials/ce_classes_race.lst	1	0	0	0	0
+Humanoid (Reflex)	class	paizo	paizo/roleplaying_game/core_essentials/ce_classes_race.lst	1	0	0	0	0
+Humanoid (Will)	class	paizo	paizo/roleplaying_game/core_essentials/ce_classes_race.lst	1	0	0	0	0
+Humbaba	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Hungerer	race	paizo	paizo/adventure_path/rise_of_the_runelords/rise_of_the_runelords_ae/rotr_races.lst	0	0	0	1	0
+Hungry Flesh	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Hungry Fog	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Hunter	class	paizo	paizo/roleplaying_game/advanced_class_guide/acg_classes.lst	0	0	0	0	0
+Hyakume	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Hydra	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Hyena	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Hyena (Dire)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Hypnalis	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Ice Yai	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Iguanodon	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Ijiraq	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Iku-Turso	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Immense Tortoise	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Immortal Ichor	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Imp Companion	class	paizo	paizo/campaign_setting/book_of_the_damned_volume_1/botd1_classes_companion.lst	1	1	0	0	0
+Incubus	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Incutilis	race	paizo	paizo/adventure_path/skull_and_shackles/ap55/ap55_races.lst	0	0	0	1	0
+Inevitable (Arbiter)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Inevitable (Kolyarut)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Inevitable (Lhaksharut)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Inevitable (Marut)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Inevitable (Zelekhut)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Inner Sea Pirate	class	paizo	paizo/player_companion/pirates_of_the_inner_sea/potis_classes.lst	0	0	0	0	0
+Inquisitor	class	paizo	paizo/roleplaying_game/advanced_players_guide/_pfs/pfs_apg_classes.lst	0	0	0	0	0
+Intellect Devourer	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Intellect Devourer ~ Psionic	race	dreamscarred_press	dreamscarred_press/psionics_unleashed/psionics_unleashed_races_monsters.lst	0	0	0	1	0
+Interlocutor	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Investigator	class	paizo	paizo/roleplaying_game/advanced_class_guide/acg_classes.lst	0	0	0	0	0
+Invisible Stalker	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Ioun Wyrd	race	paizo	paizo/player_companion/familiar_folio/ff_races.lst	0	0	0	1	0
+Irminsul	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Irnakurse	race	paizo	paizo/adventure_path/second_darkness/ap16/ap16_races.lst	0	0	0	1	0
+Iron Cobra	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Iron Colossus	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Isitoq	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races_companion.lst	0	0	0	1	0
+Isopod (Giant)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Jabberwock	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Jabberwock (Lesser)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Jack-o'-Lantern	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Jackalwere	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Jellyfish (Crimson)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Jellyfish (Death's Head)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Jellyfish (Giant)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Jellyfish (Sapphire)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Jellyfish (Vampire)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Jellyfish (Whaler)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Jellyfish Swarm	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Jerboa	race	paizo	paizo/adventure_path/legacy_of_fire/players_guide/lofpg_races.lst	0	0	0	1	0
+Jinmenju	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Jinushigami	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Jocta ~ Air	race	paizo	paizo/player_companion/qadira_gateway_to_the_east/qgtte_races.lst	0	0	0	1	0
+Jocta ~ Earth	race	paizo	paizo/player_companion/qadira_gateway_to_the_east/qgtte_races.lst	0	0	0	1	0
+Jocta ~ Fire	race	paizo	paizo/player_companion/qadira_gateway_to_the_east/qgtte_races.lst	0	0	0	1	0
+Jocta ~ Water	race	paizo	paizo/player_companion/qadira_gateway_to_the_east/qgtte_races.lst	0	0	0	1	0
+Jorogumo	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Jotund Troll	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Jubjub Bird	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Juggernaut	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Julunggali	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Jungle Giant	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Junk Golem	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Justicar	class	super_genius_games	super_genius_games/inquisitors_judgments/aoij_classes.lst	0	0	0	0	0
+Jyoti	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Kakapo	race	paizo	paizo/player_companion/familiar_folio/ff_races.lst	0	0	0	1	0
+Kakuen-Taka	race	paizo	paizo/campaign_setting/inner_sea_bestiary/isb_races.lst	0	0	0	1	0
+Kamadan	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Kangaroo	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Kappa	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Kapre	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Karkinoi	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Karumzek	race	paizo	paizo/campaign_setting/inner_sea_gods/isg_races.lst	0	0	0	1	0
+Kech	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Kelpie	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Kelpie's Wrath	race	paizo	paizo/adventure_path/skull_and_shackles/ap55/ap55_races.lst	0	0	0	1	0
+Khaei	race	paizo	paizo/campaign_setting/inner_sea_bestiary/isb_races.lst	0	0	0	1	0
+Killer Seahorse	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Kineticist	class	paizo	paizo/roleplaying_game/occult_adventures/oa_classes.lst	0	0	0	0	0
+King Crab	race	paizo	paizo/roleplaying_game/core_essentials/ce_races_familiar_um.lst	0	0	0	1	0
+Kirin	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Koala	race	paizo	paizo/player_companion/familiar_folio/ff_races.lst	0	0	0	1	0
+Kodama	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Kongamato	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Korada	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Korir-Kokembe	race	paizo	paizo/campaign_setting/inner_sea_bestiary/isb_races.lst	0	0	0	1	0
+Korred	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Kostchtchie	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Kraken	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Krenshar	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Kuchrima	race	paizo	paizo/adventure_path/rise_of_the_runelords/rise_of_the_runelords_ae/rotr_races.lst	0	0	0	1	0
+Kuwa	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Kyton	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Kyton (Lampadarius)	race	paizo	paizo/campaign_setting/inner_sea_gods/isg_races.lst	0	0	0	1	0
+Kyton (Termagant)	race	paizo	paizo/campaign_setting/inner_sea_bestiary/isb_races.lst	0	0	0	1	0
+Kyton, Augur	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races_familiar.lst	0	0	0	1	0
+Lamia	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Lamia Matriarch	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Lammasu	class	paizo	paizo/roleplaying_game/bonus_bestiary/bb_classes_race.lst	1	0	0	0	0
+Lammasu	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Lampad	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Lamprey	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Lantern Bearer	class	paizo	paizo/roleplaying_game/adventurers_guide/ag_classes.lst	0	0	0	0	0
+Lava Drake	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Lawgiver	race	paizo	paizo/campaign_setting/inner_sea_gods/isg_races.lst	0	0	0	1	0
+Leaf Leshy	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Leaf Ray	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Leanan Sidhe	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Leech (Giant)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Leech Swarm	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Legion Archon	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Lemming	race	paizo	paizo/adventure_path/reign_of_winter/players_guide/rowpg_races.lst	0	0	0	1	0
+Leng Spider	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Leopard Slug	race	paizo	paizo/player_companion/familiar_folio/ff_races.lst	0	0	0	1	0
+Leprechaun	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Leucrotta	race	paizo	paizo/adventure_path/second_darkness/ap17/ap17_races.lst	0	0	0	1	0
+Leucrotta (Crocotta)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Liberator	class	paizo	paizo/adventure_path/second_darkness/players_guide/sdpg_classes.lst	0	0	0	0	0
+Lightseeker	class	alluria_publishing	alluria_publishing/remarkable_races/rr_classes.lst	0	0	0	0	0
+Linnorm (Crag)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Linnorm (Ice)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Linnorm (Tarn)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Lion	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Lion (Dire)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Lion Blade	class	paizo	paizo/campaign_setting/inner_sea_intrigue/isi_classes.lst	0	0	0	0	0
+Living Monolith	class	paizo	paizo/player_companion/people_of_the_sands/psand_classes.lst	0	0	0	0	0
+Living Topiary	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Living Wall	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Lizard	race	paizo	paizo/roleplaying_game/core_essentials/ce_races_familiar_cr.lst	0	0	0	1	0
+Lizard (Giant Frilled)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Lizard (Horned)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Lizard (Monitor)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Lizardfolk	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Llama	race	paizo	paizo/player_companion/animal_archive/anar_races.lst	0	0	0	1	0
+Locathah	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Locust (Sawleg)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Locust Swarm	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Lorelei	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Loremaster	class	paizo	paizo/roleplaying_game/core_rulebook/cr_classes.lst	0	0	0	0	0
+Lorthact	race	paizo	paizo/campaign_setting/inner_sea_bestiary/isb_races.lst	0	0	0	1	0
+Low Templar	class	paizo	paizo/campaign_setting/inner_sea_world_guide/_pfs/pfs_iswg_classes.lst	0	0	0	0	0
+Lukwata	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Lunar Dragon	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Lunar Naga	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Lunarma	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Lurker Above	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Lurker in Light	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Maenad	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Maftet	race	paizo	paizo/adventure_path/second_darkness/ap15/ap15_races.lst	0	0	0	1	0
+Magaambyan Arcanist	class	paizo	paizo/roleplaying_game/adventurers_guide/ag_classes.lst	0	0	0	0	0
+Mage Hunter	class	dreamscarred_press	dreamscarred_press/path_of_war/pow_classes.lst	0	0	0	0	0
+Maggot (Giant)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Magical Beast	class	paizo	paizo/roleplaying_game/core_essentials/ce_classes_race.lst	1	0	0	0	0
+Magister	class	super_genius_games	super_genius_games/adventurers_handbook/sggah_classes_base.lst	0	0	0	0	0
+Magma Ooze	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Magmin	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Magus	class	paizo	paizo/roleplaying_game/ultimate_magic/um_classes.lst	0	0	0	0	0
+Maharaja	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Mammoth Flea	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Mammoth Rider	class	paizo	paizo/roleplaying_game/adventurers_guide/ag_classes.lst	0	0	0	0	0
+Manananggal	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Mandragora	race	paizo	paizo/adventure_path/second_darkness/ap17/ap17_races.lst	0	0	0	1	0
+Manitou	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Manticore	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Mantis (Deadly)	race	paizo	paizo/campaign_setting/inner_sea_bestiary/isb_races.lst	0	0	0	1	0
+Mantis (Giant)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Marai	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Marine Iguana	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Marksman	class	dreamscarred_press	dreamscarred_press/psionics_expanded/psionics_expanded_classes_base.lst	0	0	0	0	0
+Martial Training	class	dreamscarred_press	dreamscarred_press/path_of_war/pow_classes.lst	0	1	0	0	0
+Martial Training Stances	class	dreamscarred_press	dreamscarred_press/path_of_war/pow_classes.lst	0	1	0	0	0
+Master Chymist	class	paizo	paizo/roleplaying_game/advanced_players_guide/apg_classes.lst	0	0	0	0	0
+Master Spy	class	paizo	paizo/roleplaying_game/advanced_players_guide/apg_classes.lst	0	0	0	0	0
+Mechanomancer	race	alluria_publishing	alluria_publishing/remarkable_races/rr_races.lst	0	0	0	1	0
+Medium	class	paizo	paizo/roleplaying_game/occult_adventures/oa_classes.lst	0	0	0	0	0
+Medusa	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Meerkat	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Megafauna (Arsinoitherium)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Megafauna (Gylptodon)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Megafauna (Megaloceros)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Megafauna (Megatherium)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Megalania	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Menotherian	race	paizo	paizo/adventure_path/second_darkness/ap17/ap17_races.lst	0	0	0	1	0
+Mephit, Air	race	paizo	paizo/roleplaying_game/core_essentials/ce_races_familiar_cr.lst	0	0	0	1	0
+Mephit, Dust	race	paizo	paizo/roleplaying_game/core_essentials/ce_races_familiar_cr.lst	0	0	0	1	0
+Mephit, Earth	race	paizo	paizo/roleplaying_game/core_essentials/ce_races_familiar_cr.lst	0	0	0	1	0
+Mephit, Fire	race	paizo	paizo/roleplaying_game/core_essentials/ce_races_familiar_cr.lst	0	0	0	1	0
+Mephit, Ice	race	paizo	paizo/roleplaying_game/core_essentials/ce_races_familiar_cr.lst	0	0	0	1	0
+Mephit, Magma	race	paizo	paizo/roleplaying_game/core_essentials/ce_races_familiar_cr.lst	0	0	0	1	0
+Mephit, Ooze	race	paizo	paizo/roleplaying_game/core_essentials/ce_races_familiar_cr.lst	0	0	0	1	0
+Mephit, Salt	race	paizo	paizo/roleplaying_game/core_essentials/ce_races_familiar_cr.lst	0	0	0	1	0
+Mephit, Steam	race	paizo	paizo/roleplaying_game/core_essentials/ce_races_familiar_cr.lst	0	0	0	1	0
+Mephit, Water	race	paizo	paizo/roleplaying_game/core_essentials/ce_races_familiar_cr.lst	0	0	0	1	0
+Mercane	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Merrow (Freshwater)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Merrow (Saltwater)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Mesmerist	class	paizo	paizo/roleplaying_game/occult_adventures/oa_classes.lst	0	0	0	0	0
+Metaforge	class	dreamscarred_press	dreamscarred_press/psionics_expanded/psionics_expanded_classes_prc.lst	0	0	0	0	0
+Metamind	class	dreamscarred_press	dreamscarred_press/psionics_expanded/psionics_expanded_classes_mods.lst	0	0	0	0	0
+Metamorph	class	dreamscarred_press	dreamscarred_press/psionics_expanded/psionics_expanded_classes_prc.lst	0	0	0	0	0
+Mi-Go	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Mihstu	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Mimic	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Mindslaver Mold	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Minotaur	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Mist Drake	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Mite	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Mobogo	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Mockingfey	race	paizo	paizo/campaign_setting/inner_sea_bestiary/isb_races.lst	0	0	0	1	0
+Mogaru	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Mohrg	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Mole	race	paizo	paizo/player_companion/familiar_folio/ff_races.lst	0	0	0	1	0
+Monaciello	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Mongoose	race	paizo	paizo/adventure_path/skull_and_shackles/ap55/ap55_races_companions.lst	0	0	0	1	0
+Mongrelman	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Monk	class	paizo	paizo/adventure_path/rise_of_the_runelords/rise_of_the_runelords_ae/rotr_kits.lst	0	0	1	0	0
+Monkey	race	paizo	paizo/roleplaying_game/core_essentials/ce_races_familiar_cr.lst	0	0	0	1	0
+Monstrous Cockroach	race	paizo	paizo/adventure_path/second_darkness/ap13/ap13_races.lst	0	0	0	1	0
+Monstrous humanoid	class	paizo	paizo/roleplaying_game/core_essentials/ce_classes_race.lst	1	0	0	0	0
+Moon-Beast	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Moonflower	race	paizo	paizo/adventure_path/second_darkness/ap14/ap14_races.lst	0	0	0	1	0
+Moose	race	paizo	paizo/player_companion/animal_archive/anar_races.lst	0	0	0	1	0
+Morlock	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Morrigna	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Mosquito (Giant)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Mosquito Swarm	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Moss Troll	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Moth	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Mother's Maw	race	paizo	paizo/campaign_setting/inner_sea_gods/isg_races.lst	0	0	0	1	0
+Mothman	race	paizo	paizo/adventure_path/second_darkness/ap16/ap16_races.lst	0	0	0	1	0
+Moxix	race	paizo	paizo/campaign_setting/inner_sea_bestiary/isb_races.lst	0	0	0	1	0
+Mu Spore	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Mudlord	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Mummy	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Myceloid	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Myrmecoleon	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Mystery Cultist	class	paizo	paizo/campaign_setting/chronicle_of_the_righteous/cotr_classes.lst	0	0	0	0	0
+Mystic Archer	class	dreamscarred_press	dreamscarred_press/psionics_expanded/psionics_expanded_classes_prc.lst	0	0	0	0	0
+Mystic Theurge	class	paizo	paizo/roleplaying_game/core_rulebook/cr_classes.lst	0	0	0	0	0
+Naga (Dark)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Naga (Guardian)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Naga (Spirit)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Naga (Water)	race	paizo	paizo/roleplaying_game/bonus_bestiary/bb_races.lst	0	0	0	1	0
+Nature Warden	class	paizo	paizo/roleplaying_game/advanced_players_guide/apg_classes.lst	0	0	0	0	0
+Necrophidius	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Neh-Thalggu	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Nemesis Devil	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Neothelid	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Nependis	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Nephilim	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Nereid	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Night Hag	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Night Monarch	race	paizo	paizo/campaign_setting/inner_sea_gods/isg_races.lst	0	0	0	1	0
+Nightblade	class	ascension_games	ascension_games/path_of_shadow/pos_classes.lst	0	0	0	0	0
+Nightgaunt	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Nightmare	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Nightmare (Cauchemar)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Nightripper	race	paizo	paizo/campaign_setting/inner_sea_bestiary/isb_races.lst	0	0	0	1	0
+Nightshade (Nightcrawler)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Nightshade (Nightwalker)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Nightshade (Nightwave)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Nightshade (Nightwing)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Ningyo	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Ninja	class	paizo	paizo/roleplaying_game/ultimate_combat/uc_classes.lst	0	0	0	0	0
+Nixie	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Norn	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Nosoi	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races_companion.lst	0	0	0	1	0
+Nuckelavee	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Nue	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Nycar	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races_companion.lst	0	0	0	1	0
+Nymph	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Occultist	class	paizo	paizo/roleplaying_game/occult_adventures/oa_classes.lst	0	0	0	0	0
+Ocean Giant	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Oceanid	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Ochre Jelly	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Octopus	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Octopus (Giant)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Ogre	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Ogre Spider	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Oma	race	paizo	paizo/campaign_setting/distant_worlds/dw_races.lst	0	0	0	1	0
+Oni (Ogre Mage)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Oni, Spirit	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races_familiar.lst	0	0	0	1	0
+Ooze	class	paizo	paizo/roleplaying_game/core_essentials/ce_classes_race.lst	1	0	0	0	0
+Ooze (Intelligent)	class	paizo	paizo/roleplaying_game/core_essentials/ce_classes_race.lst	1	0	0	0	0
+Opportunist	class	paizo	paizo/player_companion/halflings_of_golarion/haog_classes.lst	0	0	0	0	0
+Oracle	class	paizo	paizo/campaign_setting/inner_sea_bestiary/isb_kits_race.lst	0	0	1	0	0
+Oronci	race	paizo	paizo/campaign_setting/inner_sea_bestiary/isb_races.lst	0	0	0	1	0
+Orsheval	race	paizo	paizo/campaign_setting/inner_sea_gods/isg_races.lst	0	0	0	1	0
+Osprey	race	paizo	paizo/adventure_path/skull_and_shackles/ap55/ap55_races_companions.lst	0	0	0	1	0
+Ostiarius	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Otter	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Otyugh	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Outsider (Fort/Ref)	class	paizo	paizo/roleplaying_game/core_essentials/ce_classes_race.lst	1	0	0	0	0
+Outsider (Fort/Will)	class	paizo	paizo/roleplaying_game/core_essentials/ce_classes_race.lst	1	0	0	0	0
+Outsider (Mindless)	class	paizo	paizo/roleplaying_game/bestiary/b1_classes_race.lst	1	0	0	0	0
+Outsider (Ref/Will)	class	paizo	paizo/adventure_path/rise_of_the_runelords/rise_of_the_runelords_ae/rotr_kits.lst	1	0	1	0	0
+Outsider (Zhyen)	class	paizo	paizo/player_companion/qadira_gateway_to_the_east/qgtte_classes_race.lst	1	0	0	0	0
+Owb	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Owl	race	paizo	paizo/roleplaying_game/core_essentials/ce_races_familiar_cr.lst	0	0	0	1	0
+Owlbear	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Pachycephalosaurus	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Pain Taster	class	paizo	paizo/adventure_path/second_darkness/ap15/ap15_classes.lst	0	0	0	0	0
+Pairaka	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Paladin	class	paizo	paizo/roleplaying_game/core_rulebook/_pfs/pfs_cr_classes.lst	0	0	0	0	0
+Pale Stranger	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Panda	race	paizo	paizo/player_companion/animal_archive/anar_races.lst	0	0	0	1	0
+Pard	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Parrot	race	paizo	paizo/adventure_path/skull_and_shackles/ap55/ap55_races_companions.lst	0	0	0	1	0
+Pathfinder Chronicler	class	paizo	paizo/roleplaying_game/core_rulebook/cr_classes.lst	0	0	0	0	0
+Pathfinder Delver	class	paizo	paizo/campaign_setting/seekers_of_secrets/sos_classes.lst	0	0	0	0	0
+Pathfinder Field Agent	class	paizo	paizo/player_companion/pathfinder_society_primer/pfsp_classes.lst	0	0	0	0	0
+Pathfinder Savant	class	paizo	paizo/campaign_setting/seekers_of_secrets/_pfs/pfs_sos_classes.lst	0	0	0	0	0
+Pathfinder Savant.FORGET	class	paizo	paizo/campaign_setting/seekers_of_secrets/_pfs/pfs_sos_classes.lst	0	0	0	0	0
+Pathwalker	class	dreamscarred_press	dreamscarred_press/path_of_war/pow_classes_psi.lst	0	1	0	0	0
+Pathwalker Stances	class	dreamscarred_press	dreamscarred_press/path_of_war/pow_classes_psi.lst	0	1	0	0	0
+Pavbagha	race	paizo	paizo/campaign_setting/inner_sea_gods/isg_races.lst	0	0	0	1	0
+Pazuzu	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Peacock	race	paizo	paizo/player_companion/familiar_folio/ff_races.lst	0	0	0	1	0
+Peafowl	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Pech	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Pegasus	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Peluda	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Penguin	race	paizo	paizo/player_companion/familiar_folio/ff_races.lst	0	0	0	1	0
+Peri	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Personification of Fury	race	paizo	paizo/campaign_setting/inner_sea_gods/isg_races.lst	0	0	0	1	0
+Peryton	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Petitioner (Human)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Petrifern	race	paizo	paizo/player_companion/familiar_folio/ff_races.lst	0	0	0	1	0
+Petrified Maiden	race	paizo	paizo/campaign_setting/inner_sea_bestiary/isb_races.lst	0	0	0	1	0
+Phantom	class	paizo	paizo/roleplaying_game/occult_adventures/oa_classes.lst	1	0	0	0	0
+Phantom	race	paizo	paizo/roleplaying_game/occult_adventures/oa_races.lst	0	0	0	1	0
+Phantom Fungus	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Pharaoh	class	alluria_publishing	alluria_publishing/remarkable_races/rr_classes.lst	0	0	0	0	0
+Phase Spider	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Phoenix	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Phrenic Scourge	race	dreamscarred_press	dreamscarred_press/psionics_unleashed/psionics_unleashed_races_monsters.lst	0	0	0	1	0
+Phrenic Slayer	class	dreamscarred_press	dreamscarred_press/psionics_expanded/psionics_expanded_classes_mods.lst	0	0	0	0	0
+Phthisic	race	dreamscarred_press	dreamscarred_press/psionics_unleashed/psionics_unleashed_races_monsters.lst	0	0	0	1	0
+Phycomid	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Pickled Punk	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Pig	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Pigeon Toad	race	alluria_publishing	alluria_publishing/remarkable_races/rr_races.lst	0	0	0	1	0
+Pipefox	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races_companion.lst	0	0	0	1	0
+Pixie	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Plant	class	paizo	paizo/roleplaying_game/core_essentials/ce_classes_race.lst	1	0	0	0	0
+Plant (Immobile)	class	dreamscarred_press	dreamscarred_press/psionics_unleashed/psionics_unleashed_classes_monsters.lst	1	0	0	0	0
+Plant (Mindless)	class	paizo	paizo/roleplaying_game/core_essentials/ce_classes_race.lst	1	0	0	0	0
+Plasma Ooze	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Platypus	race	paizo	paizo/player_companion/animal_archive/anar_races.lst	0	0	0	1	0
+Poltergeist	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Pooka	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races_companion.lst	0	0	0	1	0
+Popobala	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Popoto Dolphin	race	paizo	paizo/player_companion/familiar_folio/ff_races.lst	0	0	0	1	0
+Poppet (Small)	race	paizo	paizo/player_companion/adventurers_armory_2/aa2_races.lst	0	0	0	1	0
+Poppet (Tiny)	race	paizo	paizo/player_companion/adventurers_armory_2/aa2_races.lst	0	0	0	1	0
+Porcupine	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Primate (Baboon)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Primate (Monkey Swarm)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Protean (Imentesh)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Protean (Keketar)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Protean (Naunet)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Protean (Voidworm)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Pseudodragon	race	paizo	paizo/roleplaying_game/core_essentials/ce_races_familiar_cr.lst	0	0	0	1	0
+Pseudosphinx	race	paizo	paizo/player_companion/familiar_folio/ff_races.lst	0	0	0	1	0
+Pseudowyvern	race	paizo	paizo/player_companion/legacy_of_dragons/lod_races_companion.lst	0	0	0	1	0
+Psicrystal	race	dreamscarred_press	dreamscarred_press/psionics_unleashed/psionics_unleashed_races_psicrystal.lst	0	0	0	1	0
+Psicrystal Imprinter	class	dreamscarred_press	dreamscarred_press/psionics_expanded/psionics_expanded_classes_prc.lst	0	0	0	0	0
+Psion	class	dreamscarred_press	dreamscarred_press/psionics_expanded/psionics_expanded_classes_mods.lst	0	0	0	0	0
+Psion Uncarnate	class	dreamscarred_press	dreamscarred_press/psionics_expanded/psionics_expanded_classes_mods.lst	0	0	0	0	0
+Psion-Killer	race	dreamscarred_press	dreamscarred_press/psionics_unleashed/psionics_unleashed_races_monsters.lst	0	0	0	1	0
+Psychic	class	paizo	paizo/roleplaying_game/occult_adventures/oa_classes.lst	0	0	0	0	0
+Psychic Detective	class	paizo	paizo/roleplaying_game/occult_adventures/oa_classes.lst	0	1	0	0	0
+Psychic Fist	class	dreamscarred_press	dreamscarred_press/psionics_unleashed/psionics_unleashed_classes_prestige.lst	0	0	0	0	0
+Psychic Fist (Add to Manifesting)	class	dreamscarred_press	dreamscarred_press/psionics_expanded/psionics_expanded_classes_mods.lst	0	0	0	0	0
+Psychic Warrior	class	dreamscarred_press	dreamscarred_press/psionics_expanded/psionics_expanded_classes_mods.lst	0	0	0	0	0
+Psychopomp (Ahmuuth)	race	paizo	paizo/campaign_setting/inner_sea_gods/support/isg_races_b4.lst	0	0	0	1	0
+Psychopomp (Memitim)	race	paizo	paizo/campaign_setting/inner_sea_bestiary/isb_races.lst	0	0	0	1	0
+Psychopomp (Shoki)	race	paizo	paizo/campaign_setting/inner_sea_bestiary/isb_races.lst	0	0	0	1	0
+Psychopomp (Viduus)	race	paizo	paizo/campaign_setting/inner_sea_bestiary/isb_races.lst	0	0	0	1	0
+Ptarmigan	race	paizo	paizo/adventure_path/reign_of_winter/players_guide/rowpg_races.lst	0	0	0	1	0
+Pufferfish	race	paizo	paizo/player_companion/familiar_folio/ff_races.lst	0	0	0	1	0
+Puffin	race	paizo	paizo/adventure_path/reign_of_winter/players_guide/rowpg_races.lst	0	0	0	1	0
+Pukwudgie	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Puppeteer	race	dreamscarred_press	dreamscarred_press/psionics_unleashed/psionics_unleashed_races_monsters.lst	0	0	0	1	0
+Puppeteer (Flesh Harrower)	race	dreamscarred_press	dreamscarred_press/psionics_unleashed/psionics_unleashed_races_monsters.lst	0	0	0	1	0
+Pure Legion Enforcer	class	paizo	paizo/campaign_setting/inner_sea_combat/isc_classes.lst	0	0	0	0	0
+Purple Peeper	race	alluria_publishing	alluria_publishing/remarkable_races/rr_races.lst	0	0	0	1	0
+Purple Worm	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Pygmy Hippopotamus	race	paizo	paizo/campaign_setting/heart_of_the_jungle/hotj_races.lst	0	0	0	1	0
+Pyrokineticist	class	dreamscarred_press	dreamscarred_press/psionics_unleashed/psionics_unleashed_classes_prestige.lst	0	0	0	0	0
+Qallupilluk	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Qlippoth (Augnagar)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Qlippoth (Chernobue)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Qlippoth (Cythnigot)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Qlippoth (Iathavos)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Qlippoth (Nyogoth)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Qlippoth (Shoggti)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Qlippoth (Thognorok)	race	paizo	paizo/campaign_setting/inner_sea_gods/isg_races.lst	0	0	0	1	0
+Qlippoth (Thulgant)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Quickling	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Quickwood	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Rabbit	race	paizo	paizo/player_companion/animal_archive/anar_races.lst	0	0	0	1	0
+Raccoon	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Rage Prophet	class	paizo	paizo/roleplaying_game/advanced_players_guide/apg_classes.lst	0	0	0	0	0
+Ragewight	race	paizo	paizo/campaign_setting/andoran_birthplace_of_freedom/abof_races.lst	0	0	0	1	0
+Rajput Ambari	race	paizo	paizo/adventure_path/curse_of_the_crimson_throne/ap9/ap9_races.lst	0	0	0	1	0
+Rakshasa	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Rakshasa, Raktavarna	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races_familiar.lst	0	0	0	1	0
+Ranger	class	paizo	paizo/adventure_path/rise_of_the_runelords/rise_of_the_runelords_ae/rotr_kits.lst	0	0	1	0	0
+Rast	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Rat	race	paizo	paizo/roleplaying_game/core_essentials/ce_races_familiar_cr.lst	0	0	0	1	0
+Rat (Donkey)	race	paizo	paizo/campaign_setting/inner_sea_world_guide/iswg_races_bestiary.lst	0	0	0	1	0
+Rat King	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Rat Swarm	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Rat, Dire	race	paizo	paizo/roleplaying_game/core_essentials/ce_races_familiar_cr.lst	0	0	0	1	0
+Ratling	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races_companion.lst	0	0	0	1	0
+Raven	race	paizo	paizo/roleplaying_game/core_essentials/ce_races_familiar_cr.lst	0	0	0	1	0
+Ravenous Tumbleweed	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Ray (Manta)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Ray (Stingray)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Razor Fern	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Red Mantis Assassin	class	paizo	paizo/campaign_setting/inner_sea_world_guide/_pfs/pfs_iswg_classes.lst	0	0	0	0	0
+Red Reaver	race	paizo	paizo/adventure_path/curse_of_the_crimson_throne/ap10/ap10_races.lst	0	0	0	1	0
+Redcap	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Reefclaw	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Relluk Beast	race	alluria_publishing	alluria_publishing/remarkable_races/rr_races.lst	0	0	0	1	0
+Remorhaz	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Retriever	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Revenant	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Reverent of Spring	class	alluria_publishing	alluria_publishing/remarkable_races/rr_classes.lst	0	0	0	0	0
+Rhamphorhynchus	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Rhinoceros	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Rhinoceros (Woolly)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Riding Woggart	race	alluria_publishing	alluria_publishing/remarkable_races/rr_races.lst	0	0	0	1	0
+Rift Drake	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+River Drake	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+River Giant	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Rivethun Emissary	class	paizo	paizo/roleplaying_game/adventurers_guide/ag_classes.lst	0	0	0	0	0
+Robot (Annihilator)	race	paizo	paizo/campaign_setting/inner_sea_bestiary/isb_races.lst	0	0	0	1	0
+Robot (Gearsman)	race	paizo	paizo/campaign_setting/inner_sea_bestiary/isb_races.lst	0	0	0	1	0
+Robot (Myrmidon)	race	paizo	paizo/campaign_setting/inner_sea_bestiary/isb_races.lst	0	0	0	1	0
+Roc	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Rogue	class	paizo	paizo/adventure_path/curse_of_the_crimson_throne/ap7/ap7_kits.lst	0	0	1	0	0
+Rokurokubi	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Roper	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Rose Warden	class	paizo	paizo/player_companion/paths_of_the_righteous/pathr_classes.lst	0	0	0	0	0
+Rot Grub Swarm	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Royal Naga	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Rukh	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Rukh (Juvenile)	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Runeguard	class	paizo	paizo/player_companion/paths_of_the_righteous/support/pathr_classes_ism.lst	0	0	0	0	0
+Rusalka	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Rust Monster	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Sabosan	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Sacred Sentinel	class	paizo	paizo/player_companion/paths_of_the_righteous/pathr_classes.lst	0	0	0	0	0
+Sacristan	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Sagari	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Saguaroi	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Sahuagin	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Salamander	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Samurai	class	paizo	paizo/roleplaying_game/ultimate_combat/uc_classes.lst	0	0	0	0	0
+Sandman	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Sandpoint Devil	race	paizo	paizo/campaign_setting/inner_sea_world_guide/iswg_races.lst	0	0	0	1	0
+Sanguine Angel	class	paizo	paizo/roleplaying_game/adventurers_guide/ag_classes.lst	0	0	0	0	0
+Sapphire Jellyfish	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Sarcovalt	race	paizo	paizo/campaign_setting/inner_sea_gods/isg_races.lst	0	0	0	1	0
+Sard	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Sargassum Fiend	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Sasquatch	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Satyr	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Savage	class	alluria_publishing	alluria_publishing/remarkable_races/rr_classes.lst	0	0	0	0	0
+Sawdust Slough	race	paizo	paizo/campaign_setting/andoran_birthplace_of_freedom/abof_races.lst	0	0	0	1	0
+Sayona	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Scar Seeker	class	paizo	paizo/player_companion/paths_of_the_righteous/pathr_classes.lst	0	0	0	0	0
+Scarecrow	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Scarlet Spider	race	paizo	paizo/roleplaying_game/core_essentials/ce_races_familiar_um.lst	0	0	0	1	0
+Scarlet Walker	race	paizo	paizo/adventure_path/rise_of_the_runelords/rise_of_the_runelords_ae/rotr_races.lst	0	0	0	1	0
+Sceaduinar	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Schir	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Scorpion (Black)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Scorpion (Cave)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Scorpion (Deadfall)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Scorpion (Ghost)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Scorpion (Giant Emperor)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Scorpion (Giant)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Scorpion (Greensting)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Scorpion (Greensting))	race	paizo	paizo/roleplaying_game/core_essentials/ce_races_familiar_um.lst	0	0	0	1	0
+Scylla	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Sea Bonze	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Sea Cat	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Sea Dragon	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Sea Hag	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Sea Krait	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Sea Serpent	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Sea krait	race	paizo	paizo/adventure_path/skull_and_shackles/ap55/ap55_races_companions.lst	0	0	0	1	0
+Seal	race	paizo	paizo/adventure_path/skull_and_shackles/ap55/ap55_races.lst	0	0	0	1	0
+Seaweed Leshy	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Seaweed Siren	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Selkie	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Sentinel	class	paizo	paizo/campaign_setting/inner_sea_gods/isg_classes.lst	0	0	0	0	0
+Sepid	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Seps	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Seps (Juvenile)	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Serpentfolk	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Serpentfolk (Degenerate)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Seru	race	paizo	paizo/roleplaying_game/monster_codex/mc_races.lst	0	0	0	1	0
+Seugathi	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Shadow	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Shadow (Greater)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Shadow Assassin	class	super_genius_games	super_genius_games/adventurers_handbook/sggah_classes_base.lst	0	0	0	0	0
+Shadow Companion	class	paizo	paizo/roleplaying_game/core_rulebook/cr_classes_companion.lst	1	1	0	0	0
+Shadow Drake	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races_companion.lst	0	0	0	1	0
+Shadow Mastiff	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Shadowdancer	class	paizo	paizo/roleplaying_game/core_rulebook/cr_classes.lst	0	0	0	0	0
+Shae	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Shaggy Demodand	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Shaitan	race	paizo	paizo/adventure_path/second_darkness/ap18/ap18_races.lst	0	0	0	1	0
+Shaman	class	paizo	paizo/roleplaying_game/advanced_class_guide/acg_classes.lst	0	0	0	0	0
+Shambling Mound	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Shantak	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Shard Slag	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Shark	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Shark (Dire)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Shark (Jigsaw)	race	paizo	paizo/campaign_setting/inner_sea_world_guide/iswg_races_bestiary.lst	0	0	0	1	0
+Shark-Eating Crab	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Shedu	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Shifter	class	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_classes.lst	0	0	0	0	0
+Shikigami	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Shinigami	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Shining Child	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Shipwrecker Crab	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Shira	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Shobad	race	paizo	paizo/campaign_setting/distant_worlds/dw_races.lst	0	0	0	1	0
+Shobhad	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Shocker Lizard	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Shoggoth	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Shredskin	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Shriezyx	race	paizo	paizo/campaign_setting/dungeons_of_golarion/dung_races.lst	0	0	0	1	0
+Shulsaga	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Sighted Seeker	class	dreamscarred_press	dreamscarred_press/psionics_expanded/psionics_expanded_classes_prc.lst	0	0	0	0	0
+Sikari Macaque Swarm	race	paizo	paizo/adventure_path/curse_of_the_crimson_throne/ap9/ap9_races.lst	0	0	0	1	0
+Simurgh	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Sinspawn (Envyspawn)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Sinspawn (Gluttonspawn)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Sinspawn (Greedspawn)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Sinspawn (Lustspawn)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Sinspawn (Pridespawn)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Sinspawn (Slothspawn)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Sinspawn (Wrathspawn)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Siren	race	paizo	paizo/adventure_path/second_darkness/ap14/ap14_races.lst	0	0	0	1	0
+Siren's bed anemone	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Siyokoy	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Skald	class	everyman_gaming,paizo	everyman_gaming/kitsune_compendium/egkc_classes.lst	0	0	0	0	0
+Skeletal Champion (Human)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Skeleton	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Skeleton (Human)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Skinstitch	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Skulk	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Skull Ripper	race	paizo	paizo/adventure_path/rise_of_the_runelords/rise_of_the_runelords_ae/rotr_races.lst	0	0	0	1	0
+Skum	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Skunk	race	paizo	paizo/player_companion/animal_archive/anar_races.lst	0	0	0	1	0
+Sky Dragon	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Slag Giant	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Slayer	class	paizo	paizo/roleplaying_game/advanced_class_guide/acg_classes.lst	0	0	0	0	0
+Sleipnir	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Slime Lord	class	alluria_publishing	alluria_publishing/remarkable_races/rr_classes.lst	0	0	0	0	0
+Slime Mold	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Slimy Demodand	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Slithering Tracker	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Sloth	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Slug (Giant)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Slug (Leopard)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Slurk	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Snail Kite	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Snail kite	race	paizo	paizo/adventure_path/skull_and_shackles/ap55/ap55_races_companions.lst	0	0	0	1	0
+Snake (Constrictor)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Snake (Emperor Cobra)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Snake (Giant Anaconda)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Snake (Venomous)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Snake Swarm	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Snallygaster	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Snowy Owl	race	paizo	paizo/adventure_path/reign_of_winter/players_guide/rowpg_races.lst	0	0	0	1	0
+Solar Dragon	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Solifugid (Albino Cave)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Solifugid (Giant)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Sootwing Bat	race	paizo	paizo/roleplaying_game/monster_codex/mc_races.lst	0	0	0	1	0
+Sorcerer	class	paizo	paizo/adventure_path/curse_of_the_crimson_throne/ap8/ap8_kits.lst	0	0	1	0	0
+Sorcerer/Cleric (Arcane)	class	paizo	paizo/roleplaying_game/core_essentials/ce_classes_race.lst	0	1	0	0	1
+Soul Archer	class	dreamscarred_press	dreamscarred_press/psionics_expanded/psionics_expanded_classes_prc.lst	0	0	0	0	0
+Soul Eater	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Soul Warden	class	paizo	paizo/player_companion/undead_slayers_handbook/ush_classes.lst	0	0	0	0	0
+Soulbound Doll	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Soulbound Mannequin	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Soulbound Shell	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Soulknife	class	dreamscarred_press	dreamscarred_press/psionics_unleashed/psionics_unleashed_classes_base.lst	0	0	0	0	0
+Soulsliver	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Sovereign Dragon	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Spawn of Yog-Sothoth	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Spectre	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Spellscar Fext	race	paizo	paizo/campaign_setting/inner_sea_bestiary/isb_races.lst	0	0	0	1	0
+Sphere Singer	class	paizo	paizo/player_companion/paths_of_the_righteous/support/pathr_classes_oa_ui.lst	0	0	0	0	0
+Sphinx (Gynosphinx)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Spider (Black Widow)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Spider (Drain)	race	paizo	paizo/campaign_setting/inner_sea_world_guide/iswg_races_bestiary.lst	0	0	0	1	0
+Spider (Giant Black Widow)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Spider (Giant Crab)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Spider (Giant Tarantula)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Spider (Giant)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Spider (Goliath)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Spider (Scarlet)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Spider Eater	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Spider Swarm	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Spinosaurus	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Spiny Starfish	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Spire Drake	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Spirit Naga	class	paizo	paizo/roleplaying_game/bestiary/b1_classes_race.lst	1	0	0	0	1
+Spiritualist	class	paizo	paizo/roleplaying_game/occult_adventures/oa_classes.lst	0	0	0	0	0
+Spriggan	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Spring-Heeled Jack	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Sprite	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races_familiar.lst	0	0	0	1	0
+Squid	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Squid (Giant)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Squid (Vampire)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Squirrel	race	paizo	paizo/player_companion/animal_archive/anar_races.lst	0	0	0	1	0
+Stag	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Stalker	class	dreamscarred_press	dreamscarred_press/path_of_war/pow_classes.lst	0	0	0	0	0
+Stalker Stances	class	dreamscarred_press	dreamscarred_press/path_of_war/pow_classes.lst	0	1	0	0	0
+Stalwart Defender	class	paizo	paizo/roleplaying_game/advanced_players_guide/apg_classes.lst	0	0	0	0	0
+Star Monarch	race	paizo	paizo/campaign_setting/inner_sea_bestiary/isb_races.lst	0	0	0	1	0
+Star-Spawn of Cthulhu	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Stargazer	class	paizo	paizo/player_companion/paths_of_the_righteous/support/pathr_classes_ui.lst	0	0	0	0	0
+Steel Falcon	class	paizo	paizo/player_companion/andoran_spirit_of_liberty/asol_classes.lst	0	0	0	0	0
+Steward of the Skein	race	paizo	paizo/campaign_setting/inner_sea_gods/support/isg_races_b4.lst	0	0	0	1	0
+Stirge	race	paizo	paizo/roleplaying_game/core_essentials/ce_races_familiar_cr.lst	0	0	0	1	0
+Stone Colossus	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Storm Kindler	class	paizo	paizo/roleplaying_game/adventurers_guide/ag_classes.lst	0	0	0	0	0
+Student of Perfection	class	paizo	paizo/roleplaying_game/adventurers_guide/support/ag_classes_pu.lst	0	0	0	0	0
+Student of War	class	paizo	paizo/campaign_setting/seekers_of_secrets/sos_classes.lst	0	0	0	0	0
+Stymphalidies	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Styracosaurus	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Summoner	class	paizo	paizo/roleplaying_game/advanced_players_guide/_pfs/pfs_apg_classes.lst	0	0	0	0	0
+Sunlord Thalachos	race	paizo	paizo/campaign_setting/inner_sea_gods/isg_races.lst	0	0	0	1	0
+Suture Vine	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Svartalfar	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Swamp Barracuda	race	paizo	paizo/adventure_path/second_darkness/ap13/ap13_races.lst	0	0	0	1	0
+Swan Maiden	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Swashbuckler	class	paizo	paizo/roleplaying_game/advanced_class_guide/acg_classes.lst	0	0	0	0	0
+Tactician	class	dreamscarred_press	dreamscarred_press/psionics_expanded/psionics_expanded_classes_base.lst	0	0	0	0	0
+Taiga Linnorm	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Talented Rogue	class	super_genius_games	super_genius_games/the_talented_rogue/ttr_classes.lst	0	0	0	0	0
+Talmandor	race	paizo	paizo/campaign_setting/andoran_birthplace_of_freedom/abof_races.lst	0	0	0	1	0
+Taniniver	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Tanuki	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Taotieh	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Tar Jelly	race	alluria_publishing	alluria_publishing/remarkable_races/rr_races.lst	0	0	0	1	0
+Tardigrade (Giant)	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Tarrasque	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Tarry Demodand	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Tarsier	race	paizo	paizo/roleplaying_game/ultimate_wilderness/uw_races_companion.lst	0	0	0	1	0
+Tataka	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Tatzlwyrm	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Technomancer	class	paizo	paizo/campaign_setting/technology_guide/tg_classes.lst	0	0	0	0	0
+Telekinetic Weaponmaster	class	dreamscarred_press	dreamscarred_press/psionics_expanded/psionics_expanded_classes_prc.lst	0	0	0	0	0
+Tempest Behemoth	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Temporal Filcher	race	dreamscarred_press	dreamscarred_press/psionics_unleashed/psionics_unleashed_races_monsters.lst	0	0	0	1	0
+Tendriculos	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Tenebrous Worm	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Tentamort	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Terra-Cotta Soldier	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Terror Bird	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Thais	race	paizo	paizo/adventure_path/second_darkness/ap14/ap14_races.lst	0	0	0	1	0
+Thalassic Behemoth	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+The First Blade	race	paizo	paizo/campaign_setting/inner_sea_gods/support/isg_races_b4.lst	0	0	0	1	0
+The Grand Defender	race	paizo	paizo/campaign_setting/inner_sea_gods/isg_races.lst	0	0	0	1	0
+The Grim White Stag	race	paizo	paizo/campaign_setting/inner_sea_gods/isg_races.lst	0	0	0	1	0
+The Menotherian	race	paizo	paizo/campaign_setting/inner_sea_gods/isg_races.lst	0	0	0	1	0
+The Old Man	race	paizo	paizo/campaign_setting/inner_sea_gods/isg_races.lst	0	0	0	1	0
+The Prince in Chains	race	paizo	paizo/campaign_setting/inner_sea_gods/isg_races.lst	0	0	0	1	0
+The Spirit of Adoration	race	paizo	paizo/campaign_setting/inner_sea_gods/isg_races.lst	0	0	0	1	0
+The Stabbing Beast	race	paizo	paizo/campaign_setting/inner_sea_gods/isg_races.lst	0	0	0	1	0
+Thin Man	race	paizo	paizo/campaign_setting/inner_sea_bestiary/isb_races.lst	0	0	0	1	0
+Thoqqua	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Thought Eater	race	dreamscarred_press	dreamscarred_press/psionics_unleashed/psionics_unleashed_races_monsters.lst	0	0	0	1	0
+Thought Slayer	race	dreamscarred_press	dreamscarred_press/psionics_unleashed/psionics_unleashed_races_monsters.lst	0	0	0	1	0
+Thrallherd	class	dreamscarred_press	dreamscarred_press/psionics_expanded/psionics_expanded_classes_mods.lst	0	0	0	0	0
+Thrasfyr	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Thriae Queen	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Thriae Seer	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Thriae Soldier	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Thrush	race	paizo	paizo/roleplaying_game/core_essentials/ce_races_familiar_um.lst	0	0	0	1	0
+Thunder Behemoth	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Thunderbird	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Thuvian Alchemist	class	paizo	paizo/player_companion/people_of_the_sands/psand_classes.lst	0	0	0	0	0
+Thylacine	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Tiberolith	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Tick (Giant)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Tick Swarm	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Tiger	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Tiger (Dire)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Tikbalang	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Time Dragon	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Titan (Elysian)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Titan (Thanatotic)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Toad	race	paizo	paizo/roleplaying_game/core_essentials/ce_races_familiar_cr.lst	0	0	0	1	0
+Toad (Giant)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Toad (Glacier)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Tojanida	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Toog	race	alluria_publishing	alluria_publishing/remarkable_races/rr_races.lst	0	0	0	1	0
+Tooth Fairy	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Tophet	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Tor Linnorm	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Toshigami	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Totenmaske	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Toucan	race	paizo	paizo/adventure_path/skull_and_shackles/ap55/ap55_races_companions.lst	0	0	0	1	0
+Trapper	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Treant	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Treant (Tobongo)	race	paizo	paizo/campaign_setting/heart_of_the_jungle/hotj_races.lst	0	0	0	1	0
+Treerazer	race	paizo	paizo/adventure_path/second_darkness/ap17/ap17_races.lst	0	0	0	1	0
+Tripurasura	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Triton	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Troglodyte	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Troll	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Troll (Ice)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Troll (Rock)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Troll (Scrag)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Trollhound	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Trumpeter Swan	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Tuatara	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Tunche	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Tupilaq	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Turtle	race	paizo	paizo/roleplaying_game/core_essentials/ce_races_familiar_um.lst	0	0	0	1	0
+Turtle (Giant Snapping)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Turtle (Snapping)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Twigjack	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Twilight Talon	class	paizo	paizo/roleplaying_game/adventurers_guide/ag_classes.lst	0	0	0	0	0
+Tyrant Jelly	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Tzitzimitl	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Udaeus	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Udoroot	race	dreamscarred_press	dreamscarred_press/psionics_unleashed/psionics_unleashed_races_monsters.lst	0	0	0	1	0
+Ulfen Guard	class	paizo	paizo/campaign_setting/inner_sea_combat/isc_classes.lst	0	0	0	0	0
+Umbral Blade	class	dreamscarred_press	dreamscarred_press/path_of_war/pow_classes.lst	0	0	0	0	0
+Umbral Shepherd	race	paizo	paizo/campaign_setting/inner_sea_bestiary/isb_races.lst	0	0	0	1	0
+Unbodied	race	dreamscarred_press	dreamscarred_press/psionics_unleashed/psionics_unleashed_races_monsters.lst	0	0	0	1	0
+Unbodied Monstrous Humanoid	class	dreamscarred_press	dreamscarred_press/psionics_unleashed/psionics_unleashed_classes_monsters.lst	1	0	0	0	0
+Undead	class	paizo	paizo/campaign_setting/dungeons_of_golarion/dung_kits_npc.lst	1	0	1	0	0
+Undead (Mindless)	class	paizo	paizo/roleplaying_game/core_essentials/ce_classes_race.lst	1	0	0	0	0
+Undead Phantom	class	paizo	paizo/roleplaying_game/horror_adventures/ha_classes.lst	1	0	0	0	0
+Undead Phantom	race	paizo	paizo/roleplaying_game/horror_adventures/ha_races.lst	0	0	0	1	0
+Underworld Dragon	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Unfettered Eidolon	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Unicorn	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Unlocked Talent	class	dreamscarred_press	dreamscarred_press/ultimate_psionics/up_classes.lst	0	1	0	0	0
+Upasunda	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Urdefhan	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+VCabalist	class	paizo	paizo/roleplaying_game/ultimate_intrigue/ui_classes.lst	0	1	0	0	0
+VWarlock	class	paizo	paizo/roleplaying_game/ultimate_intrigue/ui_classes.lst	0	1	0	0	0
+Valkyrie	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Vampire Spawn	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Vampiric Mist	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Vanguard	class	ascension_games	ascension_games/path_of_iron/poi_classes.lst	0	0	0	0	0
+Vanth	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Vargouille	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Vegepygmy	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Veiled Master	race	paizo	paizo/campaign_setting/inner_sea_bestiary/isb_races.lst	0	0	0	1	0
+Velociraptor	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Vemerak	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Vendenopterix	race	paizo	paizo/campaign_setting/inner_sea_gods/isg_races.lst	0	0	0	1	0
+Venomous Snake Swarm	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Vermin	class	paizo	paizo/roleplaying_game/core_essentials/ce_classes_race.lst	1	0	0	0	0
+Vermin (Intelligent)	class	paizo	paizo/roleplaying_game/core_essentials/ce_classes_race.lst	1	0	0	0	0
+Vermin Companion	class	paizo	paizo/roleplaying_game/ultimate_magic/um_classes_companion.lst	1	1	0	0	0
+Vespergaunt	race	paizo	paizo/campaign_setting/inner_sea_bestiary/isb_races.lst	0	0	0	1	0
+Vigilante	class	paizo	paizo/roleplaying_game/ultimate_intrigue/ui_classes.lst	0	0	0	0	0
+Vildeis	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Violet Fungus	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Viper	race	paizo	paizo/roleplaying_game/core_essentials/ce_races_familiar_cr.lst	0	0	0	1	0
+Viper Vine	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Vitalist	class	dreamscarred_press	dreamscarred_press/psionics_expanded/psionics_expanded_classes_base.lst	0	0	0	0	0
+Vodyanoi	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Void Dragon	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Void Yai	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Volnagur	race	paizo	paizo/campaign_setting/inner_sea_bestiary/isb_races.lst	0	0	0	1	0
+Voonith	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Vortex Dragon	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Vouivre	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Vulnudaemon	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Vulture	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Wallaby	race	paizo	paizo/player_companion/familiar_folio/ff_races.lst	0	0	0	1	0
+Walrus	race	paizo	paizo/player_companion/animal_archive/anar_races.lst	0	0	0	1	0
+War Master	class	super_genius_games	super_genius_games/adventurers_handbook/sggah_classes_base.lst	0	0	0	0	0
+War Mind	class	dreamscarred_press	dreamscarred_press/psionics_unleashed/psionics_unleashed_classes_prestige.lst	0	0	0	0	0
+War Mind (Warrior's Path)	class	dreamscarred_press	dreamscarred_press/psionics_expanded/psionics_expanded_classes_mods.lst	0	0	0	0	0
+War Soul	class	dreamscarred_press	dreamscarred_press/path_of_war/pow_classes_psi.lst	0	1	0	0	0
+War Soul Stances	class	dreamscarred_press	dreamscarred_press/path_of_war/pow_classes_psi.lst	0	1	0	0	0
+Warder	class	dreamscarred_press	dreamscarred_press/path_of_war/pow_classes.lst	0	0	0	0	0
+Warder Stances	class	dreamscarred_press	dreamscarred_press/path_of_war/pow_classes.lst	0	1	0	0	0
+Warlord	class	dreamscarred_press	dreamscarred_press/path_of_war/pow_classes.lst	0	0	0	0	0
+Warlord Stances	class	dreamscarred_press	dreamscarred_press/path_of_war/pow_classes.lst	0	1	0	0	0
+Warpriest	class	paizo	paizo/roleplaying_game/advanced_class_guide/acg_classes.lst	0	0	0	0	0
+Warrior	class	paizo	paizo/adventure_path/curse_of_the_crimson_throne/ap7/ap7_kits.lst	0	0	1	0	0
+Warrior Philosopher	class	alluria_publishing	alluria_publishing/remarkable_races/rr_classes.lst	0	0	0	0	0
+Warsworn	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Wasp (Giant)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Wasp Swarm	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Water Naga	class	paizo	paizo/roleplaying_game/bonus_bestiary/bb_classes_race.lst	1	0	0	0	0
+Water Naga	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Water Orm	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Water Strider (Nymph)	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Water Wraith	race	paizo	paizo/campaign_setting/inner_sea_bestiary/isb_races.lst	0	0	0	1	0
+Water Yai	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Wax Golem	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Weasel	race	paizo	paizo/roleplaying_game/core_essentials/ce_races_familiar_cr.lst	0	0	0	1	0
+Weasel (Giant)	race	paizo	paizo/adventure_path/reign_of_winter/ap67/ap67_races.lst	0	0	0	1	0
+Weedwhip	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Wendigo	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Westcrown Devil	class	paizo	paizo/roleplaying_game/adventurers_guide/ag_classes.lst	0	0	0	0	0
+Whale	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Whale (Great White)	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Whirlmaw	race	paizo	paizo/campaign_setting/inner_sea_bestiary/isb_races.lst	0	0	0	1	0
+Wickerman	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Wight	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Wight (Brute)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Wight (Cairn)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Wight (Frost)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Wikkawak	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Wilder	class	dreamscarred_press	dreamscarred_press/psionics_expanded/psionics_expanded_classes_mods.lst	0	0	0	0	0
+Will-o'-Wisp	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Winter Hag	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Winter Witch	class	paizo	paizo/adventure_path/reign_of_winter/players_guide/rowpg_classes.lst	0	0	0	0	0
+Winterwight	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Witch	class	paizo	paizo/campaign_setting/inner_sea_magic/ism_classes.lst	0	0	0	0	0
+Witchcrow	race	paizo	paizo/adventure_path/reign_of_winter/ap67/ap67_races.lst	0	0	0	1	0
+Witchcrow (Greater)	race	paizo	paizo/adventure_path/reign_of_winter/ap67/ap67_races.lst	0	0	0	1	0
+Witchfire	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Witchwyrd	race	paizo	paizo/adventure_path/second_darkness/ap14/ap14_races.lst	0	0	0	1	0
+Wizard	class	dreamscarred_press,paizo	dreamscarred_press/ultimate_psionics/up_classes.lst	0	0	1	0	0
+Wolf	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Wolf (Dire)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Wolf (Timber)	race	paizo	paizo/adventure_path/reign_of_winter/ap67/ap67_races.lst	0	0	0	1	0
+Wolf-in-Sheep's-Clothing	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Wolverine	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Wolverine (Dire)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Worg	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Worg (Winter Wolf)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Woundwyrm	race	paizo	paizo/campaign_setting/inner_sea_bestiary/isb_races.lst	0	0	0	1	0
+Wraith	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Wyvern	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Xacarba	race	paizo	paizo/adventure_path/second_darkness/ap18/ap18_races.lst	0	0	0	1	0
+Xanthos	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Xenopterid	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Xill	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Xocothian	race	paizo	paizo/campaign_setting/inner_sea_gods/isg_races.lst	0	0	0	1	0
+Xorn	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Xtabay	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Yamaraj	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Yaoguai	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Yellow Musk Creeper	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Yeth Hound	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Yethazmari	race	paizo	paizo/campaign_setting/inner_sea_gods/isg_races.lst	0	0	0	1	0
+Yeti	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Yhohm	race	paizo	paizo/campaign_setting/inner_sea_gods/isg_races.lst	0	0	0	1	0
+Yithian	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Ypotryll	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Yrthak	race	paizo	paizo/roleplaying_game/bestiary_2/b2_races.lst	0	0	0	1	0
+Yuki-Onna	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Zelishkar	race	paizo	paizo/campaign_setting/inner_sea_bestiary/isb_races.lst	0	0	0	1	0
+Zentragt	race	paizo	paizo/campaign_setting/inner_sea_gods/isg_races.lst	0	0	0	1	0
+Zhyen ~ Air	race	paizo	paizo/player_companion/qadira_gateway_to_the_east/qgtte_races.lst	0	0	0	1	0
+Zhyen ~ Earth	race	paizo	paizo/player_companion/qadira_gateway_to_the_east/qgtte_races.lst	0	0	0	1	0
+Zhyen ~ Fire	race	paizo	paizo/player_companion/qadira_gateway_to_the_east/qgtte_races.lst	0	0	0	1	0
+Zhyen ~ Water	race	paizo	paizo/player_companion/qadira_gateway_to_the_east/qgtte_races.lst	0	0	0	1	0
+Zombie	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Zombie (Human)	race	paizo	paizo/roleplaying_game/bestiary/b1_races.lst	0	0	0	1	0
+Zombie (Void)	race	paizo	paizo/adventure_path/second_darkness/ap14/ap14_races.lst	0	0	0	1	0
+Zomok	race	paizo	paizo/roleplaying_game/bestiary_4/b4_races.lst	0	0	0	1	0
+Zoog	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races_familiar.lst	0	0	0	1	0
+Zubit	class	alluria_publishing	alluria_publishing/remarkable_races/rr_classes.lst	0	0	0	0	0
+Zuishin	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
+Zuvembie	race	paizo	paizo/roleplaying_game/bestiary_3/b3_races.lst	0	0	0	1	0
