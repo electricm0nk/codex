@@ -1,12 +1,5 @@
 mechanism	card	cause	kind
-special-ability-row-not-read	E4.13a	PCGen lists the special ability (SA line) and an engine row of the sheet carries its name (class_feature.*, race.*, multiclass.*); the comparison's view reads no such row	comparison
-casting-row-not-read	E4.13a	the engine emits the row (class_spell.<class>.total_spells_per_day / total_extracts_per_day, spell_save_dc, spells_known, class_chassis.<class>.caster_level); the view reads only class_chassis.<class>.*total_spells_per_day and spell_save_dc	comparison
-vision-row-not-read	E4.13a	the race's senses row (race.<race>.trait_bundle.senses) exists; the view has no vision field	comparison
-iterative-attack-row-not-read	E4.13a	E3.3's rows combat.weapon_iterative_attack.<weapon>.<n> exist for the weapon; the view reads attack 0 only	comparison
-damage-reduction-row-not-read	E4.13a	an engine row names the damage reduction (class_feature.*.damage_reduction*); the view has no dr field	comparison
-untrained-knowledge-line	E4.13a	PCGen prints one `Knowledge (Untrained)` line; Codex holds the ten Knowledge skills; the key matches none	comparison
-pcgen-feat-line-with-no-name	E4.13a	the export holds a feat line whose name folds to nothing; the import comparison keys it as `feat.`	comparison
-dodge-bonus-counted-in-the-misc-part	E4.13a	PCGen exports a dodge bonus as AC.DODGE; Codex's defense.armor_class.misc row holds the Dodge feat's +1 and no dodge row exists	comparison
+dodge-bonus-counted-in-the-misc-part	E4.13c	PCGen exports a dodge bonus as AC.DODGE; Codex's defense.armor_class.misc row holds the Dodge feat's +1 and no dodge row exists	comparison
 skill-parts-no-engine-row	E4.13b	a skill's ranks, ability modifier, misc bonus and armour-check flag are no engine rows (only skill.total.<skill>); the sheet's ranks are in the load response's skill_allocations	sheet
 total-parts-no-engine-row	E4.13c	a part PCGen exports of a total has no engine row: ac.base, ac.dodge, the misc part of a save, of the melee and ranged attack and of initiative, initiative.bonus	sheet
 level-and-spell-resistance-no-engine-row	E4.13c	the total character level and the spell resistance are no engine rows	sheet
@@ -63,7 +56,6 @@ pcgen-lists-a-both-hands-item-twice	E4.13n5	oracle-departs: PCGen lists an item 
 trait-number-held-by-no-record	E4.13n4	a campaign trait's +2 initiative is PCGen's data and no Codex record holds it (SD-42 decisions.md §22: PCGen's numbers never enter live code); the import keeps the trait as a custom feat	ruling
 weapon-damage-ability	E4.13o	a weapon's damage ability term differs: an off-hand weapon's half Strength, a thrown or splash weapon's Strength, a shuriken's	sheet
 second-copy-of-a-weapon	E4.13o	PCGen prints a line per copy of a weapon (two pistols, a second dagger, a second stake); Codex's rows name one	sheet
-iterative-attack-no-engine-row	E4.13o	a weapon with an attack row has no iterative row for the attack PCGen prints (1 row)	sheet
 shield-as-a-weapon-line	E4.13o	PCGen prints a shield or buckler among the weapons (the shield bash); Codex has no weapon row for it	sheet
 weapon-with-no-codex-row	E4.13o	PCGen prints a weapon line Codex has no row for: acid, alchemist's fire, holy water (splash weapons) and a weapon not in hand	sheet
 item-kept-not-carried	E4.8	the import does not match the item's name (Cloak of Displacement, Winged Boots, Belt of Physical Might (Str/Con), Headband of Mental Prowess (Wis, Cha), Bracers of Archery, Monk's Robe, trail rations and chalk in a container) and keeps it Not Carried; the ability scores a belt or headband raises, and what follows from them, are named here	import
@@ -75,3 +67,6 @@ class-list-not-held-by-the-engine	E4.13h	PCGen lists the prepared caster's class
 class-list-spell-codex-lacks	E4.13h	PCGen's class list holds a spell the class list the app offers lacks at that level (druid, ranger, paladin; the cleric's two are domain spells PCGen adds to the class list); cause per spell not established by E0.3	sheet
 feat-target-not-resolved	E4.13g	both sides hold the feat; PCGen holds its chosen target (`feat.<feat>.<target>`) and the import's chooser holds none or another	import
 feat-target-only-codex-holds	E4.13g	both sides hold the feat; the import holds a chosen target PCGen's export does not list for it	import
+casting-row-read-value-differs	E4.13h	the comparison now reads the engine's casting row (class_spell.<class>.total_spells_per_day, spell_save_dc, class_chassis.<class>.caster_level) and its value differs from PCGen's	sheet
+vision-from-a-source-the-race-row-lacks	E4.13i	PCGen holds a sense from a source other than the race's senses row (an item, a feat, a class or a non-core race); the race row, the only one read, does not hold it	sheet
+iterative-attack-read-value-differs	E4.13n1	the comparison now reads combat.weapon_iterative_attack.<weapon>.<n> and its value differs from PCGen's attack.<n-1> (two-weapon penalty not held by the row)	sheet
