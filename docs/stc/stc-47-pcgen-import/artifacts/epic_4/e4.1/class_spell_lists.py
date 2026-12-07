@@ -15,8 +15,11 @@
         the lower.
 `apply <map.tsv>`
         adds each map row to its table (an existing table keeps every row it had; a key it already holds
-        is an error), writes the new tables, and adds the index rows of INDEX to
-        STATIC_CLASS_SPELL_LISTS (a class names every list it reads; a spell on two is the lower level).
+        is an error), writes the new tables, and sets the index rows of each INDEX_ROWS class in
+        STATIC_CLASS_SPELL_LISTS to exactly its rows (a class names every list it reads; a spell on two is
+        the lower level).
+A class whose PCGen class line carries `PROHIBITED:` schools (the Red Mantis Assassin) reads a table of its
+own: the census drops its grants of those schools, so the map fills its table with the rest of its lists.
 Then `cargo run --locked --bin rules_tables_package -- --write` stamps the licence screen.
 """
 import csv, json, os, sys
@@ -34,6 +37,7 @@ NEW_TABLES = {
     "antipaladin": "apg/antipaladin_spell_list/ANTIPALADIN_SPELL_LIST",
     "adept": "crb/adept_spell_list/ADEPT_SPELL_LIST",
     "oracle": "apg/oracle_spell_list/ORACLE_SPELL_LIST",
+    "red_mantis_assassin": "adventurers_guide/red_mantis_assassin_spell_list/RED_MANTIS_ASSASSIN_SPELL_LIST",
 }
 SORCERER, CLERIC, WIZARD, WITCH = ("crb/sorcerer_spell_list/SORCERER_SPELL_LIST", "crb/cleric_spell_list/CLERIC_SPELL_LIST",
                                    "crb/wizard_spell_list/WIZARD_SPELL_LIST", "apg/witch_spell_list/WITCH_SPELL_LIST")
@@ -49,7 +53,8 @@ INDEX_ROWS = {
     "class:guardian_naga": [(SORCERER, "class:sorcerer"), (CLERIC, "class:cleric")],
     "class:spirit_naga": [(SORCERER, "class:sorcerer"), (CLERIC, "class:cleric")],
     "class:sorcerer_cleric_arcane": [(SORCERER, "class:sorcerer"), (CLERIC, "class:cleric")],
-    "class:red_mantis_assassin": [(SORCERER, "class:sorcerer"), (WIZARD, "class:wizard")],
+    # SPELLLIST Sorcerer|Wizard less its PROHIBITED schools: a table of its own, not the two whole lists.
+    "class:red_mantis_assassin": [(NEW_TABLES["red_mantis_assassin"], "class:red_mantis_assassin")],
     "class:vwarlock": [(SORCERER, "class:sorcerer"), (WIZARD, "class:wizard")],
 }
 
@@ -61,9 +66,10 @@ def short(table):
 def class_tables():
     out = defaultdict(list)
     for row in json.load(open(INDEX))["rows"]:
-        out[row["class_id"]].append(row["list"])
+        if row["class_id"] not in INDEX_ROWS:
+            out[row["class_id"]].append(row["list"])
     for cls, rows in INDEX_ROWS.items():
-        out[cls] += [t for t, _ in rows if t not in out[cls]]
+        out[cls] = [t for t, _ in rows]
     # The Hunter reads the Druid and Ranger tables in code (its ceiling), not by index rows.
     out["class:hunter"] = ["crb/druid_spell_list/DRUID_SPELL_LIST", "crb/ranger_spell_list/RANGER_SPELL_LIST"]
     return out
@@ -138,6 +144,8 @@ def apply(mapfile):
         os.makedirs(path.parent, exist_ok=True)
         path.write_text(json.dumps(body, indent=2, ensure_ascii=False) + "\n")
     index = json.load(open(INDEX))
+    wanted = {(cls, table) for cls, rows in INDEX_ROWS.items() for table, _ in rows}
+    index["rows"] = [r for r in index["rows"] if r["class_id"] not in INDEX_ROWS or (r["class_id"], r["list"]) in wanted]
     have = {(r["class_id"], r["list"]) for r in index["rows"]}
     for cls, rows in INDEX_ROWS.items():
         for table, corpus_cls in rows:

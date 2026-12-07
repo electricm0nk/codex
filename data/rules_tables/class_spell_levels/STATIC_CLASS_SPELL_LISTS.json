@@ -201,13 +201,8 @@
     },
     {
       "class_id": "class:red_mantis_assassin",
-      "list": "crb/sorcerer_spell_list/SORCERER_SPELL_LIST",
-      "corpus_class_id": "class:sorcerer"
-    },
-    {
-      "class_id": "class:red_mantis_assassin",
-      "list": "crb/wizard_spell_list/WIZARD_SPELL_LIST",
-      "corpus_class_id": "class:wizard"
+      "list": "adventurers_guide/red_mantis_assassin_spell_list/RED_MANTIS_ASSASSIN_SPELL_LIST",
+      "corpus_class_id": "class:red_mantis_assassin"
     },
     {
       "class_id": "class:vwarlock",

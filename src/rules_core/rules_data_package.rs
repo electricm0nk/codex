@@ -1065,6 +1065,7 @@ rules_tables_registry! {
         "apg/oracle_spell_list/ORACLE_SPELL_LIST" => PhantomData::<(&'static str, u8)>;
         "crb/adept_spell_list/ADEPT_SPELL_LIST" => PhantomData::<(&'static str, u8)>;
         "ultimate_magic/magus_spell_list/MAGUS_SPELL_LIST" => PhantomData::<(&'static str, u8)>;
+        "adventurers_guide/red_mantis_assassin_spell_list/RED_MANTIS_ASSASSIN_SPELL_LIST" => PhantomData::<(&'static str, u8)>;
         "monster_chassis/MONSTER_BOOKS" => PhantomData::<MonsterBookIndexRow>;
         "companion_chassis/COMPANION_BOOKS" => PhantomData::<CompanionBookIndexRow>;
     }

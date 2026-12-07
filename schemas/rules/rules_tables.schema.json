@@ -10643,6 +10643,36 @@
       "properties": {
         "rows": {
           "items": {
+            "items": [
+              {
+                "type": "string"
+              },
+              {
+                "format": "uint8",
+                "minimum": 0.0,
+                "type": "integer"
+              }
+            ],
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "table": {
+          "const": "adventurers_guide/red_mantis_assassin_spell_list/RED_MANTIS_ASSASSIN_SPELL_LIST"
+        }
+      },
+      "required": [
+        "table",
+        "rows"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "rows": {
+          "items": {
             "$ref": "#/definitions/MonsterBookIndexRow"
           },
           "type": "array"
@@ -10978,6 +11008,7 @@
         "apg/oracle_spell_list/ORACLE_SPELL_LIST",
         "crb/adept_spell_list/ADEPT_SPELL_LIST",
         "ultimate_magic/magus_spell_list/MAGUS_SPELL_LIST",
+        "adventurers_guide/red_mantis_assassin_spell_list/RED_MANTIS_ASSASSIN_SPELL_LIST",
         "monster_chassis/MONSTER_BOOKS",
         "companion_chassis/COMPANION_BOOKS"
       ],

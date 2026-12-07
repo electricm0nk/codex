@@ -347,6 +347,7 @@ const REPLACED: &[&str] = &[
     "apg/oracle_spell_list/ORACLE_SPELL_LIST",
     "crb/adept_spell_list/ADEPT_SPELL_LIST",
     "ultimate_magic/magus_spell_list/MAGUS_SPELL_LIST",
+    "adventurers_guide/red_mantis_assassin_spell_list/RED_MANTIS_ASSASSIN_SPELL_LIST",
     "class_spell_levels/arg_supplement_entries",
     "class_spell_levels/arg_supplement_level",
     "class_spell_levels/class_has_spell_list",
