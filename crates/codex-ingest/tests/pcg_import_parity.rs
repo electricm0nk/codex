@@ -239,7 +239,8 @@ fn pcgen_view(text: &str, starfinder: bool) -> (BTreeMap<String, String>, Vec<St
     for (key, value) in &kv {
         let parts: Vec<&str> = key.split('.').collect();
         match parts.as_slice() {
-            ["FEAT", _, "NAME"] => {
+            // A feat line with no name (`FEAT.5.NAME=`) holds no feat.
+            ["FEAT", _, "NAME"] if !value.trim().is_empty() => {
                 out.extend(feat_fields(catalog, value).into_iter().map(|field| (field, "held".to_owned())));
             }
             // A spell the character chose: in the Known Spells book (0) at a level where its class
