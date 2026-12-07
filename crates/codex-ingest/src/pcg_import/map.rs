@@ -1915,6 +1915,18 @@ fn bio_label(key: &str) -> &'static str {
 }
 
 #[cfg(test)]
+mod custom_record_name_tests {
+    /// Q-E1.7-7 (`decisions.md §2.5`): a player-made item's name is not cut at 120 characters.
+    #[test]
+    fn custom_record_keeps_a_150_character_name_whole() {
+        let name: String = "Long custom item name ".repeat(7).chars().take(150).collect();
+        assert_eq!(name.chars().count(), 150);
+        let record = super::custom_record("equipment", 0, &name, "", Vec::new());
+        assert_eq!(record.name, name, "the whole name, {} of 150 characters", record.name.chars().count());
+    }
+}
+
+#[cfg(test)]
 mod iso_date_tests {
     #[test]
     fn iso_date_reads_known_days() {
