@@ -1,0 +1,6 @@
+{"sha":"443fe9a425","runs":[
+{"cmd":"cd apps/desktop && npm test","exit":0,"line":"231/231 test files passed.","host":"local (guests lack node_modules)","log":"artifacts/cycle_0/c1/npm_test.log"},
+{"cmd":"python3 -m unittest scripts/tests/test_package_name_guard.py","exit":0,"line":"Ran 29 tests ... OK","host":"local"},
+{"cmd":"python3 scripts/tranche/validate-tranche-notes.py --release-notes-path docs/stc/stc-47-pcgen-import/release-notes.md","exit":0,"line":"status ok, 7 sections found","host":"local"},
+{"cmd":"cd apps/desktop/src-tauri && cargo metadata --locked --format-version 1","exit":0,"line":"-","host":"local"},
+{"cmd":"python3 scripts/package_name_guard.py --baseline scripts/package_name_guard_baseline.json","exit":0,"line":"PASS: no class rose above the baseline","host":"local"}]}
