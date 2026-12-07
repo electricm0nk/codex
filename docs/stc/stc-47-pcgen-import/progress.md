@@ -5,7 +5,7 @@ slug: pcgen-import
 canonical_branch: tranche-47
 target_version: 0.47.0
 date: 2026-12-06
-status: authored, not launched
+status: launched
 ---
 
 # STC-47 Progress
@@ -37,6 +37,7 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
 | Run | Started | Script | Cards | Workflow run id |
 |---|---|---|---|---|
 | A1 | 2026-12-06 | `artifacts/cycle_0/workflow.js` | C1, E0.1, E0.2, E0.4, E0.3, E0.P, E0.MC (7) | `wf_31bfee4f-aa0` |
+| A2 | 2026-12-07 | `artifacts/cycle_0/workflow.js` | the same 7; resend with the lead's notes (D-26 to D-30) | (written at start) |
 
 ## Dispatch log
 
@@ -47,6 +48,7 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
 | Card | Date | Status | SHA | Receipt |
 |---|---|---|---|---|
 | (authoring) | 2026-12-06 | package authored; not launched | — | — |
+| run A1 | 2026-12-07 | 0 of 7 complete: C1, E0.1, E0.2, E0.4 partial (a fix declined a point: D-26 to D-30); E0.3, E0.P, E0.MC declined (dependency) | — | work on `origin/stc47/c1`, `e0.1`, `e0.2`, `e0.4` |
 | C0 | 2026-12-06 | complete | c9ce064893 | `artifacts/cycle_0/C0_cycle_receipt.md` |
 
 ## TODO
@@ -70,7 +72,7 @@ All 58 cards (source: `kanban.md`). Launch waits for the operator's go in `## Op
 
 | Card | Tier | Lane | Run | Status |
 |---|---|---|---|---|
-| C0 | lead | main | A | not started |
+| C0 | lead | main | A | complete |
 | C1 | sonnet | main | A | not started |
 | E0.1 | sonnet | inst-a | A | not started |
 | E0.2 | sonnet | inst-b | A | not started |
