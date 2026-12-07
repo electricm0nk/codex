@@ -18,9 +18,9 @@ status: launched 2026-12-06
 | E0 instruments | 8 | 8 | complete |
 | E1 the pack rules | 8 | 8 | complete |
 | E2 the checker | 10 | 10 | complete (E2.8 discovered by E3.1, E2.9 by E4.1) |
-| E3 the formula-sheet engine | 6 | 3 | in progress |
-| E4 Pack A meets the rules | 4 | 0 | not started |
-| E5 the app gets packs | 7 | 0 | not started |
+| E3 the formula-sheet engine | 6 | 5 | in progress (E3.MC left) |
+| E4 Pack A meets the rules | 4 | 1 | in progress |
+| E5 the app gets packs | 7 | 6 | in progress |
 | E6 a character from a pack | 6 | 0 | not started |
 | E7 closure | 5 | 0 | not started |
 
@@ -207,6 +207,7 @@ come, the operator runs (the real repo value is given in chat only, never writte
 | E2.8 | 2026-12-07 | complete | `ee939b858a` + (this commit) | `artifacts/epic_2/E2.8_cycle_receipt.md` |
 | E2.9 | 2026-12-07 | complete | `a301e0491d` + (this commit) | `artifacts/epic_2/E2.9_cycle_receipt.md` |
 | E4.1 (attempt 2) | 2026-12-07 | complete | (this commit); Pack A `pack-rules-1` `5dd72b0fc782` | `artifacts/epic_4/E4.1_cycle_receipt.md` §Attempt 2 |
+| E3.5 (attempt 3) | 2026-12-07 | complete | (this commit); no code change; Pack A `pack-rules-1` `5dd72b0fc782` read only | `artifacts/epic_3/E3.5_cycle_receipt.md` §Attempt 3 |
 
 ## Epic reports
 
@@ -304,8 +305,8 @@ come, the operator runs (the real repo value is given in chat only, never writte
 
 ## Open blockers
 
-- **LEAD RULING 2026-12-07 on E3.5: (a).** E4.1 is added to E3.5's `Depends on` in `kanban.md`; E3.5 stays `partial` and is dispatched again in a new run after E4.1 is `complete`. E3.MC waits with it. This entry stays open until then.
-- **E3.5 (2026-12-07) — Pack A's formulas wait for E4.1; a sequencing ruling is needed (lead).** The engine half is
+- **CLEARED 2026-12-07 by E3.5 attempt 3 (run `rB3`): on Pack A `5dd72b0fc782` the ignored test prints `Pack A: 11 derived values with a formula; 11 computed; 0 errors`, `1 passed`; E3.5 is `complete`.** Was: **LEAD RULING 2026-12-07 on E3.5: (a).** E4.1 is added to E3.5's `Depends on` in `kanban.md`; E3.5 stays `partial` and is dispatched again in a new run after E4.1 is `complete`. E3.MC waits with it. This entry stays open until then.
+- **CLEARED 2026-12-07 by E3.5 attempt 3 (see the entry above).** Was: **E3.5 (2026-12-07) — Pack A's formulas wait for E4.1; a sequencing ruling is needed (lead).** The engine half is
   done: the example character gives its 9 rows. Pack A's half (13 derived values with a formula compute for a sample
   build) gives **3 of 13** on Pack A `a64b8fd02f`: the other 10 read names Pack A does not define yet (14 name uses),
   which is E4.1's work (fields to rules 1.0; lane `packa`, `todo`). The checker agrees: `codex-pack-check
