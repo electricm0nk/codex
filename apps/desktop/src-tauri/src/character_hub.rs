@@ -2012,6 +2012,16 @@ fn build_create_input(
         return Err(diagnostics);
     }
     let mut character_input = compose_character_input(request);
+    // STC-47 E5.1: a monster race's racial hit dice are levels of its Monster-typed class, held
+    // first. A request that already names that class keeps its own level: the chassis gate refuses
+    // any count but the race's.
+    if let Some((class_rule, hit_dice)) = codex::rules_core::pilot_compute::class_chassis_sheet_rules::racial_hit_dice(&request.race_id) {
+        let class_id = format!("class:{}", codex::rules_core::sheet_rule::split_rule_id(&class_rule).2);
+        let levels = &mut character_input.chosen.class_levels;
+        if !levels.iter().any(|held| held.class_id == class_id) {
+            levels.insert(0, CharacterClassLevel { class_id, level: hit_dice });
+        }
+    }
     match resolve_alternate_trait_choices(&request.race_id, &request.selected_alternate_trait_keys) {
         Ok(choices) => character_input.chosen.selected_choices.extend(choices),
         Err(diagnostics) => return Err(diagnostics),
@@ -12441,6 +12451,64 @@ mod tests {
             panic!("Human Fighter 2 / Wizard 1 must reach Computed");
         };
         assert_eq!(summary.class_summary, "class:fighter:2,class:wizard:1");
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// A monster race is a race: its converted record states its racial hit dice as levels of a
+    /// Monster-tagged class, the character holds them as class levels, and its base attack and
+    /// saves are that class's row at that level. Three creatures, each read from its own record,
+    /// each created and then changed through a real door; then one with a class level beside them.
+    #[test]
+    fn a_monster_race_holds_its_racial_hit_dice_as_class_levels() {
+        use codex::rules_core::pilot_compute::class_chassis_sheet_rules;
+        // (race, class slug, racial hit dice, (base attack, Fort, Ref, Will)): the last four worked
+        // by hand from each class record's own `Expr` (a second implementation of the row).
+        let creatures = [
+            ("race:naga (guardian)", "aberration", 12_u8, (9, 4, 4, 8)),
+            ("race:couatl", "couatl_outsider", 12, (12, 4, 8, 8)),
+            ("race:dragon (gold)", "dragon", 8, (8, 6, 6, 6)),
+        ];
+        for (race_id, class_slug, hit_dice, by_hand) in creatures {
+            let (class_rule, levels) = class_chassis_sheet_rules::racial_hit_dice(race_id)
+                .unwrap_or_else(|| panic!("{race_id}: its converted record states no racial hit dice"));
+            assert_eq!((class_rule.as_str(), levels), (format!("bestiary:class:{class_slug}").as_str(), hit_dice), "{race_id}");
+            let class_id = format!("class:{class_slug}");
+
+            let root = tempdir("monster-race");
+            let response = create_character_at_root(&root, &request_for_class(race_id, &class_id, levels), "test-version".to_owned())
+                .expect("create call should not error");
+            assert!(matches!(response, CreateCharacterResponse::Saved { .. }), "{race_id}: {response:?}");
+            let changed = set_skill_allocations_at_root(
+                &root,
+                vec![SkillAllocation { skill_id: "skill:perception".to_owned(), ranks: 1 }],
+                "2026-12-07T00:00:01Z",
+            )
+            .expect("skill call should not error");
+            assert!(matches!(changed, CreateCharacterResponse::Saved { .. }), "{race_id}: {changed:?}");
+
+            let saved = SavedCharacterStore::load(&root).expect("reload");
+            let held: Vec<(&str, u8)> =
+                saved.character_input.chosen.class_levels.iter().map(|c| (c.class_id.as_str(), c.level)).collect();
+            assert_eq!(held, [(class_id.as_str(), hit_dice)], "{race_id}");
+            let loaded = load_saved_character_at_root(&root).expect("load");
+            let snapshot = loaded.snapshot.as_ref().unwrap_or_else(|| panic!("{race_id}: {:?}", loaded.diagnostics));
+            let row = class_chassis_sheet_rules::record("bestiary", class_slug)
+                .and_then(|record| record.row_at(hit_dice))
+                .unwrap_or_else(|| panic!("{class_slug}: no chassis row at {hit_dice}"));
+            let shown = (snapshot.base_attack_bonus, snapshot.base_saves.fortitude, snapshot.base_saves.reflex, snapshot.base_saves.will);
+            assert_eq!(shown, (row.base_attack_bonus, row.fort_save, row.ref_save, row.will_save), "{race_id}");
+            assert_eq!(shown, by_hand, "{race_id}");
+            std::fs::remove_dir_all(&root).ok();
+        }
+
+        // A class level beside the racial ones: the racial levels come first, then the pick.
+        let root = tempdir("monster-race-mixed");
+        let response = create_character_at_root(&root, &request_for_class("race:naga (guardian)", "class:fighter", 1), "test-version".to_owned())
+            .expect("create call should not error");
+        let CreateCharacterResponse::Saved { summary, .. } = response else {
+            panic!("Naga (Guardian) with one Fighter level must save: {response:?}");
+        };
+        assert_eq!(summary.class_summary, "class:aberration:12,class:fighter:1");
         std::fs::remove_dir_all(&root).ok();
     }
 

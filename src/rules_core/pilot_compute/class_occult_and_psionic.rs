@@ -1090,7 +1090,10 @@ pub(super) fn compute_class_chassis(
             ),
         });
         Some((base_attack_bonus, base_saves))
-    } else if let Some(row) = generic_class_chassis::resolve(&class_level.class_id, class_level.level) {
+    } else if let Some(row) = generic_class_chassis::resolve(&class_level.class_id, class_level.level)
+        .or_else(|| generic_class_chassis::resolve_racial(&input.chosen.race_id, &class_level.class_id, class_level.level))
+    {
+        // STC-47 E5.1: also a Monster-typed class held as the race's racial hit dice.
         // SD-36 Epic F2a: the LAST chassis arm. Its population now also covers
         // `core_rulebook`/`advanced_players_guide` (122 classes); every base class
         // a bespoke arm above owns is dispatched there first, so what this arm

@@ -1360,6 +1360,21 @@ pub fn race_size_for_race_token(race_id: &str) -> Option<SizeCategory> {
         .iter()
         .find(|(key, _)| key.eq_ignore_ascii_case(needle))
         .map(|(_, size)| *size)
+        .or_else(|| monster_race(needle)?.size.and_then(SizeCategory::from_base_size_code))
+}
+
+/// STC-47 E5.1: the creature a loose race identifier names (`race:naga (guardian)`, matched by
+/// name in any case), from the package's monster tables -- a monster race is a race. Two books
+/// stating one name answer with the lexicographically first book, the rule the converted
+/// package's `find` applies, so the size and the racial hit dice come from one printing.
+pub fn monster_race(race_id: &str) -> Option<&'static crate::rules_core::rules_catalog::monster_chassis::MonsterStatBlock> {
+    let needle = race_id.trim();
+    let needle = needle.strip_prefix("race:").unwrap_or(needle);
+    crate::rules_core::rules_catalog::monster_chassis::MONSTER_BOOKS
+        .iter()
+        .filter_map(|book| book.monsters.iter().find(|m| m.name.eq_ignore_ascii_case(needle)).map(|m| (book.corpus_book, m)))
+        .min_by_key(|(book, _)| *book)
+        .map(|(_, monster)| monster)
 }
 
 

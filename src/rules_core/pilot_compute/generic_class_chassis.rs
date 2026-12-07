@@ -181,6 +181,51 @@ pub(crate) fn record(class_id_str: &str) -> Option<&'static ClassChassis> {
     generic_class_records().get(class_id_str.strip_prefix("class:")?)
 }
 
+/// STC-47 E5.1: every Monster-typed class record in every book with a `class/` folder, keyed by
+/// slug (supersession as above). A separate population: [`covered_classes`] and the conventional
+/// map do not see it, so a monster class is never a free pick.
+fn monster_class_records() -> &'static BTreeMap<String, ClassChassis> {
+    static TABLE: OnceLock<BTreeMap<String, ClassChassis>> = OnceLock::new();
+    TABLE.get_or_init(|| {
+        let mut printings: BTreeMap<String, Vec<ClassChassis>> = BTreeMap::new();
+        for book in super::multiclass_fold::class_books() {
+            for ((_, slug), chassis) in class_chassis_sheet_rules::records(&[book.as_str()]) {
+                if !chassis.is_conventional() {
+                    printings.entry(slug).or_default().push(chassis);
+                }
+            }
+        }
+        printings
+            .into_iter()
+            .filter_map(|(slug, group)| super::multiclass_fold::resolve_printings(group).map(|chassis| (slug, chassis)))
+            .collect()
+    })
+}
+
+/// The Monster-typed class record behind `class_id_str` (`"class:<slug>"`), or `None`.
+pub(crate) fn monster_record(class_id_str: &str) -> Option<&'static ClassChassis> {
+    monster_class_records().get(class_id_str.strip_prefix("class:")?)
+}
+
+/// STC-47 E5.1: the chassis row of a Monster-typed class held as the race's racial hit dice --
+/// only when the held race's converted record states exactly this class at exactly this level
+/// ([`class_chassis_sheet_rules::racial_hit_dice`]). Any other holder or count resolves nothing.
+pub(crate) fn resolve_racial(race_id: &str, class_id_str: &str, level: u8) -> Option<GenericChassisRow> {
+    let record = monster_record(class_id_str)?;
+    let (class_rule, hit_dice) = class_chassis_sheet_rules::racial_hit_dice(race_id)?;
+    if class_rule != format!("{}:class:{}", record.book, record.slug) || hit_dice != level {
+        return None;
+    }
+    let row = record.row_at(level)?;
+    Some(GenericChassisRow {
+        display_name: record.display_name.clone(),
+        base_attack_bonus: row.base_attack_bonus,
+        fort_save: row.fort_save,
+        ref_save: row.ref_save,
+        will_save: row.will_save,
+    })
+}
+
 /// Resolves `class_id_str` (a `"class:<slug>"` string) at `level` into a
 /// real BAB/save chassis row, or `None` when the class is not one of this
 /// table's 60 (either genuinely unresolved, like Demoniac, or simply not a

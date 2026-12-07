@@ -3569,7 +3569,9 @@ pub(super) fn is_supported_generic_class_family_single_class(input: &CharacterIn
     if generic_class_chassis::is_prestige(&class_level.class_id) {
         return false;
     }
-    generic_class_chassis::resolve(&class_level.class_id, class_level.level).is_some()
+    generic_class_chassis::resolve(&class_level.class_id, class_level.level)
+        .or_else(|| generic_class_chassis::resolve_racial(&input.chosen.race_id, &class_level.class_id, class_level.level))
+        .is_some()
 }
 
 /// A single-class character at a level `untabled_base_class_chassis::

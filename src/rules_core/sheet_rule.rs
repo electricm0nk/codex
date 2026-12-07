@@ -638,6 +638,10 @@ pub const DEITY_FAVORED_WEAPON_FACT: &str = "DeityFavoredWeapon";
 /// `Effect::FactDeclare` name on a rule: a weapon that is Martial for whoever holds the rule.
 pub const WEAPON_TREATED_AS_MARTIAL_FACT: &str = "WeaponTreatedAsMartial";
 
+/// `Effect::FactDeclare` name on a creature's record: its racial hit dice, as
+/// `<class rule id>:<n>` -- `n` levels of that Monster-typed class, held as class levels.
+pub const RACIAL_HIT_DICE_FACT: &str = "RacialHitDice";
+
 #[cfg_attr(test, derive(schemars::JsonSchema))]
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub enum CountsAs {

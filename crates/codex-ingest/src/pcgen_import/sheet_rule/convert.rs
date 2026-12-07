@@ -18,7 +18,7 @@ use super::weapon_membership::{self, WeaponMembershipIndex};
 use codex::rules_core::game_system::GameSystem;
 use codex::rules_core::sheet_rule::*;
 
-pub const CONVERTER_VERSION: &str = "sheet_rule_convert/0.15.0";
+pub const CONVERTER_VERSION: &str = "sheet_rule_convert/0.16.0";
 
 /// The result of converting one record.
 #[derive(Debug, Default)]
@@ -2015,6 +2015,23 @@ fn convert_token(ctx: &mut RecordCtx, acc: &mut Acc, out: &mut Converted, key: &
             let class = v.split(':').next().unwrap_or_default().trim().to_ascii_uppercase();
             match ctx.index.classes.get(&class) {
                 Some((rule_id, _)) => out.grants_out.push((rule_id.clone(), Grant { by: Granter::Rule(ctx.record.id.clone()), when: Applies::Always })),
+                None => ctx.defect("unresolved-references", format!("{}: MONSTERCLASS|{v}", ctx.record.id)),
+            }
+        }
+        // STC-47 E5.1: a Pathfinder creature's `MONSTERCLASS:<class>:<n>` is its racial hit dice:
+        // `<n>` levels of that Monster-typed class, held as class levels by a character of the
+        // race. Declared on the record as `<class rule id>:<n>`; a later row restates it. A class
+        // no record stands for, or a count that is not a whole number from 1 to 255, is named.
+        "MONSTERCLASS" if ctx.tree.system == GameSystem::Pathfinder1e && matches!(ctx.record.kind.as_str(), "monster" | "race") => {
+            let held = v.rsplit_once(':').and_then(|(class, n)| {
+                let n = n.trim().parse::<u8>().ok().filter(|n| *n >= 1)?;
+                ctx.index.classes.get(&class.trim().to_ascii_uppercase()).map(|(rule_id, _)| format!("{rule_id}:{n}"))
+            });
+            match held {
+                Some(value) => {
+                    acc.grants.retain(|e| !matches!(e, Effect::FactDeclare { name, .. } if name == RACIAL_HIT_DICE_FACT));
+                    acc.grants.push(Effect::FactDeclare { name: RACIAL_HIT_DICE_FACT.to_string(), value });
+                }
                 None => ctx.defect("unresolved-references", format!("{}: MONSTERCLASS|{v}", ctx.record.id)),
             }
         }
