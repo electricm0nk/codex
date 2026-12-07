@@ -17,7 +17,7 @@ status: launched 2026-12-06
 | C package and chores | 2 | 2 | complete |
 | E0 instruments | 8 | 8 | complete |
 | E1 the pack rules | 8 | 8 | complete |
-| E2 the checker | 8 | 7 | in progress (E2.MC) |
+| E2 the checker | 8 | 8 | complete |
 | E3 the formula-sheet engine | 6 | 0 | not started |
 | E4 Pack A meets the rules | 4 | 0 | not started |
 | E5 the app gets packs | 7 | 0 | not started |
@@ -159,6 +159,7 @@ come, the operator runs (the real repo value is given in chat only, never writte
 | E1.7 | 2026-12-06 | complete | (this commit) | `artifacts/epic_1/E1.7_cycle_receipt.md` |
 | E1.MC | 2026-12-06 | blocked-escalated | (this commit) | `artifacts/epic_1/E1.MC_cycle_receipt.md` |
 | E2.7 | 2026-12-06 | complete | `173847cf45` + (this commit) | `artifacts/epic_2/E2.7_cycle_receipt.md` |
+| E2.MC | 2026-12-06 | complete | `307e94f939` + `25d3032a7a` + (this commit) | `artifacts/epic_2/E2.MC_cycle_receipt.md` |
 
 ## Epic reports
 
@@ -211,6 +212,48 @@ come, the operator runs (the real repo value is given in chat only, never writte
   resolution 1); 0 incidents, 0 deferrals. This card adds 3 incidents and 1 correction. No key fired more than once
   in the window; the guarded-copy class has now reached a pushed commit twice in the package (E0.MC, here).
 - **Sweep:** none; lane `rules` has E1.MC left. Its `CARGO_TARGET_DIR` was never made.
+
+### E2 / Run A (E2.MC, 2026-12-06; base `bad917cf3a`)
+
+- **Cards:** epic E2 has 8 (E2.1 – E2.7, E2.MC): 8 complete. Run A has 19: 19 complete (2 of them, E0.6 and E2.7,
+  were discovered inside the run by E1.MC). Three workflow runs (`rA`, `rA2`, `rA3`). Command: the Re-derive awk
+  under `## Summary`, and the per-run awk in `artifacts/epic_2/E2.MC_cycle_receipt.md`.
+- **On `tranche-46` after Run A:** the pack rules `docs/packs/` (rules 1.0), the checker crate `codex-pack` and its
+  binary `codex-pack-check` (43 errors, 81 tests; 11 files, 3,758 added lines, `git diff --stat
+  031c5084b4...HEAD -- crates Cargo.lock | tail -1`), stage `packs-full` at 81, the push hook, the run plan.
+- **R-18 holds both ways.** Every check is in the docs: 43 checker errors, 43 named by the 44 rule rows of
+  `safety.md` (41) and `versions.md` (3); awk and Python agree; `test_every_checker_check_is_in_the_docs` ok. Every
+  rule has a check: 0 `NO` of 58 planted cases (E1.MC's 39 and 19 more, `artifacts/epic_2/e2.mc/`).
+- **Found and fixed by this card:** (1) one doc rule with no check: an effect's `when` with no comparison passed
+  (1 `NO` of the 19 new cases); the checker now refuses it (`307e94f939`, a test, the `safety.md` row). E2.7's
+  receipt had listed it under "Does not cover" with no card. (2) Stage `doc-links` was red since `60d94f68c8`
+  (7 relative links copied into the E1.MC receipt); repointed. (3) Stage `test-inventory` was red at `bad917cf3a`
+  (two lanes' rows joined by a rebase, one lane's rendered page kept); rendered.
+- **Verified:** the full verify at `bad917cf3a` on guest test-01: 51 PASS, 2 FAIL of 53 stages (the two above, both
+  fixed after it), 0 `test result: FAILED` lines; `root-lib 3284`, `root-full 6969`, `ingest-full 1856`, `desktop
+  1578`, `slow` 99 + 277, `frontend-test 231/231`, `clippy` 0 warnings, each at its baseline floor. After the fix:
+  the crate suite and `packs-full` (81 passed), crate clippy (0 warnings), the 7 pack script test files with
+  Pack A (36 OK), `doc-links`, `name-terms`, `test-inventory`, `package-name-guard` (PASS on the final tree). The
+  other 49 stages were not re-run after the fix: it changes only `crates/codex-pack`, one rule row, the inventory
+  and package docs. The identifier and four-check audits over the whole branch diff: every `OK_*`. G-K's three
+  ranges: 0 hits.
+- **Pack A (counts only):** the checker's report is 1,685 lines (1,684 at E2.7); the one new line is an effect
+  `when` with no comparison. E4's.
+- **Retro:** 48 events in Run A's window before this card's last three (verification 34, incident 6, correction 5,
+  rework 2, resolution 1; 0 deferrals). This card adds 4 incidents and 1 correction. Two keys have fired twice,
+  none more: `discovery-noted-without-a-card` (E1.MC, E2.MC) and `fence-exit` (the same two). No check is built at
+  two; the check a third firing makes due is named in the receipt.
+- **Measured timings** (the door's result files, 62 rows for this package since `2026-12-06T19:49Z`; the command
+  is in the receipt): full verify 6,689 s (1 run, guest test-01; Run 0's was 6,255 s); quick verify 1,700 –
+  1,864 s (5 runs, guest test-01); `packs-full` 4 – 8 s warm, 59 s on a guest's first build (6 runs);
+  `cargo test --locked -p codex-pack` 5 – 7 s on a guest (6 runs), 23 s local (1 run); pack script tests 3 – 15 s
+  (19 guest runs). Card wall clock (estimates, commit-time gaps): a rules-lane card with a quick verify 35 – 38 min
+  (6 cards); a checker-lane card 8 – 29 min when not waiting (4 cards); this merge check about 130 min, 111 of them
+  the full verify. Run A took about 9 h end to end (14:49 to about 23:50 local), about 6.5 h of it with a card
+  running; E0.P's projection was 3.5 h to 7.5 h. The Run B projection is the lead's (`artifacts/epic_0/run-plan.md`
+  is not edited by this card).
+- **Sweep:** lane `checker` has no card left: its build folder `$HOME/cargo-target/stc46-checker` (1.5 G) is
+  deleted. Its tree and branch are kept for the lead's check of this return; E7.1 sweeps them.
 
 ## Open blockers
 

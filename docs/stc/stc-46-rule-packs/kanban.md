@@ -54,7 +54,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E2.5 | Errors that say how to fix | opus | complete | E2.4 | checker | 1 | — | A | `artifacts/epic_2/E2.5_cycle_receipt.md` / `02671dcaff` |
 | E2.6 | The binary and its install line | opus | complete | E2.5, E1.5 | checker | 1 | — | A | `artifacts/epic_2/E2.6_cycle_receipt.md` / `20363d3621` |
 | E2.7 | The checker holds the 15 doc rules it lets through | opus | complete | E2.6 | checker | 1 | — | A | `artifacts/epic_2/E2.7_cycle_receipt.md` / `173847cf45` |
-| E2.MC | Merge check E2; closes Run A | fable | todo | E2.6, E2.7, E0.6, E1.MC | checker | all | — | A | — |
+| E2.MC | Merge check E2; closes Run A | fable | complete | E2.6, E2.7, E0.6, E1.MC | checker | all | — | A | `artifacts/epic_2/E2.MC_cycle_receipt.md` / `307e94f939` |
 | E3.1 | Formulas | opus | todo | E2.MC | engine | 1 | — | B | — |
 | E3.2 | Effects | opus | todo | E3.1 | engine | 1 | — | B | — |
 | E3.3 | Tracks | opus | todo | E3.1 | engine | 1 | — | B | — |
