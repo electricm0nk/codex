@@ -2,6 +2,7 @@
 //! order, with which labels. E8.1 holds Pathfinder's; E8.3 adds Starfinder's and Cyberpunk RED's.
 
 pub mod cpr;
+pub mod pack;
 pub mod pf1e;
 pub mod sf1e;
 

@@ -282,6 +282,7 @@ fn main() {
             packs::character::pack_compute,
             packs::character::pack_save_character,
             packs::character::pack_load_character,
+            packs::character::pack_print,
             browser_handoff::handoff_defect_report_to_browser,
             report_api::report_api_availability,
             report_api::send_report,

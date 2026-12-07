@@ -19,6 +19,9 @@ use codex::campaign::folder;
 use formula_sheet::{Character, Row};
 
 use super::store;
+use crate::print::layout::pack as pack_layout;
+use crate::print::model::SheetDocument;
+use crate::print::{render_document_pdf, write_rendered_pdf, PrintRequest, RenderedSheet, SavedSheetPdf};
 
 const CHARACTERS_DIR: &str = "pack-characters";
 /// The pack-character file's own version; a later change of its shape raises it.
@@ -79,11 +82,14 @@ pub struct PackView {
     pub errors: Vec<String>,
 }
 
-/// A loaded pack's records and its manifest's `{id, version, rules_version}` and name.
+/// A loaded pack's records, its members (the layout and images the print reads), its manifest's
+/// `{id, version, rules_version}` and name, and its sheet's foot line.
 struct LoadedPack {
     records: Vec<Value>,
+    members: BTreeMap<String, Vec<u8>>,
     pack: PackRef,
     name: String,
+    foot: String,
 }
 
 fn str_of<'a>(v: &'a Value, key: &str) -> Option<&'a str> {
@@ -109,6 +115,8 @@ fn load_pack(app_data_dir: &Path, pack_id: &str) -> Result<LoadedPack, Vec<Strin
         records: records_of(&pack),
         pack: PackRef { id: text("pack_id"), version: text("version"), rules_version: text("rules_version") },
         name: text("name"),
+        foot: crate::print::layout::pack::foot_line(&manifest),
+        members: pack.members,
     })
 }
 
@@ -394,6 +402,30 @@ pub fn load_character(app_data_dir: &Path, character_id: &str) -> Result<PackVie
     compute_character(app_data_dir, character)
 }
 
+/// A saved character's printed sheet, laid out by its pack's layout (technical-design §7.9), and the
+/// foot line every page prints: the pack's name, version, maker and licence.
+pub fn print_document(app_data_dir: &Path, character_id: &str, request: &PrintRequest) -> Result<(SheetDocument, String), Vec<String>> {
+    let PackView { character, rows, .. } = load_character(app_data_dir, character_id)?;
+    let loaded = load_pack(app_data_dir, &character.game_system)?;
+    let title = if character.display_label.is_empty() { format!("{} character", loaded.name) } else { character.display_label.clone() };
+    let sheet = pack_layout::PackSheet {
+        title,
+        paper: request.paper.typst_name(),
+        rows: &rows,
+        picks: &character.choices.picks,
+        records: &loaded.records,
+        members: &loaded.members,
+    };
+    let document = pack_layout::layout(&sheet).map_err(|err| vec![err])?;
+    Ok((document, loaded.foot))
+}
+
+/// A saved character's sheet as a PDF, through the shared Typst frame.
+pub fn render_pdf(app_data_dir: &Path, character_id: &str, request: &PrintRequest) -> Result<RenderedSheet, Vec<String>> {
+    let (document, foot) = print_document(app_data_dir, character_id, request)?;
+    render_document_pdf(&document, Some(&foot)).map_err(|err| vec![err])
+}
+
 fn app_data(app: &tauri::AppHandle) -> Result<PathBuf, Vec<String>> {
     app.path().app_data_dir().map_err(|err| vec![format!("could not resolve app data directory: {err}")])
 }
@@ -421,6 +453,38 @@ pub fn pack_save_character(app: tauri::AppHandle, character: PackCharacter) -> R
 #[tauri::command]
 pub fn pack_load_character(app: tauri::AppHandle, character_id: String) -> Result<PackView, Vec<String>> {
     load_character(&app_data(&app)?, &character_id)
+}
+
+/// What `pack_print` prints: the character, the paper, and where to save the PDF; with no path the
+/// PDF goes to the system temp folder (`codex-print/<character_id>.pdf`), as the Print sink does.
+#[derive(Debug, Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PackPrintRequest {
+    pub character_id: String,
+    #[serde(default)]
+    pub paper: crate::print::Paper,
+    #[serde(default)]
+    pub file_path: Option<String>,
+}
+
+/// Save PDF or Print for a pack character: writes the sheet, then opens it in the system's PDF viewer.
+#[tauri::command]
+pub fn pack_print(app: tauri::AppHandle, request: PackPrintRequest) -> Result<SavedSheetPdf, Vec<String>> {
+    use tauri_plugin_opener::OpenerExt;
+    let print = PrintRequest { paper: request.paper, ..PrintRequest::default() };
+    let rendered = render_pdf(&app_data(&app)?, &request.character_id, &print)?;
+    // `render_pdf` loaded the character, so its id is a plain character id and the file name stays in the folder.
+    let target = match request.file_path {
+        Some(path) => PathBuf::from(path),
+        None => {
+            let dir = std::env::temp_dir().join("codex-print");
+            fs::create_dir_all(&dir).map_err(|err| vec![format!("{}: {err}", dir.display())])?;
+            dir.join(format!("{}.pdf", request.character_id))
+        }
+    };
+    let saved = write_rendered_pdf(rendered, &target).map_err(|err| vec![err])?;
+    app.opener().open_path(saved.file_path.clone(), None::<&str>).map_err(|err| vec![format!("Made {}, but it could not be opened: {err}", saved.file_path)])?;
+    Ok(saved)
 }
 
 #[cfg(test)]
@@ -542,6 +606,48 @@ mod tests {
         store::remove(&app, "lantern-road").unwrap();
         let errors = load_character(&app, &id).unwrap_err();
         assert!(errors.iter().any(|e| e.contains("lantern-road")), "{errors:?}");
+        fs::remove_dir_all(&app).unwrap();
+    }
+
+    /// The print golden of the example character (technical-design §6, §7.9): the pack's layout
+    /// prints in its order, every engine row prints with its value, the Gear list names the picked
+    /// records only, and the foot of every page holds the pack's name, version, maker and licence.
+    #[test]
+    fn pack_print_example_character_prints_every_row_by_the_layout_and_the_foot_line() {
+        let app = scratch("character-print");
+        store_pack(&app, &codex_pack::build(&example_dir()).unwrap(), SourceKind::File, None).unwrap();
+        let id = save_character(&app, sample(&app).character).unwrap().character.character_id;
+        let request = PrintRequest::default();
+
+        let (document, foot) = print_document(&app, &id, &request).expect("lays out");
+        assert_eq!(foot, "Lantern Road 0.1.0 · Example Maker · CC0-1.0: No rights reserved: copy, change and share this pack freely.");
+        let headings: Vec<&str> = document.blocks.iter().map(|b| b.heading.as_str()).collect();
+        let golden = ["Lantern Road", "Who", "", "", "", "Oil", "", "", "", "Gear", "Rules at hand", "Oil", "More rows"];
+        assert_eq!(headings, golden, "the layout's pieces, in print order, then the rows no piece places");
+
+        let rendered = render_pdf(&app, &id, &request).expect("renders");
+        if let Some(dir) = std::env::var_os("PRINT_GOLDEN_OUT") {
+            fs::create_dir_all(&dir).unwrap();
+            fs::write(PathBuf::from(dir).join("pack-example-a4.pdf"), &rendered.pdf).unwrap();
+        }
+        assert!(rendered.warnings.is_empty(), "Typst reports no diagnostics: {:?}", rendered.warnings);
+        assert!(render_pdf(&app, &id, &request).unwrap().pdf == rendered.pdf, "two renders are byte-equal");
+        let pages = lopdf::Document::load_mem(&rendered.pdf).expect("the PDF parses").get_pages().len();
+        assert_eq!(pages, 2, "the page count");
+
+        let unspaced = |t: &str| t.chars().filter(|c| !c.is_whitespace()).collect::<String>();
+        let text = unspaced(&pdf_extract::extract_text_from_mem(&rendered.pdf).expect("the PDF's text extracts"));
+        assert_eq!(text.matches(&unspaced(&foot)).count(), pages, "the foot line prints on every page: {text}");
+        let want: Vec<Row> = serde_json::from_value(expected()["rows"].clone()).unwrap();
+        for row in &want {
+            assert!(text.contains(&unspaced(&format!("{}{}", row.label, row.value))), "row {} prints with its value {}: {text}", row.id, row.value);
+            for part in &row.parts {
+                assert!(text.contains(&unspaced(&format!("{}: {}", part.label, part.value))), "row {} prints its part {}: {text}", row.id, part.label);
+            }
+        }
+        assert!(text.contains("TinLantern") && text.contains("CoilofRope") && !text.contains("BridgeToken"), "the Gear list names the picked items only");
+        assert!(text.contains(&unspaced("Your lamp's oil. Strike a box for each night on the road")), "the Oil record's rule text prints");
+        assert!(text.contains(&"□".repeat(4)), "the Pack Frame slots' 4 boxes print");
         fs::remove_dir_all(&app).unwrap();
     }
 

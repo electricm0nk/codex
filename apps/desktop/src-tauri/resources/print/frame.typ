@@ -1,5 +1,5 @@
 // The shared page frame (SD-39 operator ruling R2). Every system's sheet prints through it: the
-// paper, the one bundled font family, the title (unless page 1 holds the Character Name field), the page footer, then the layout file's blocks
+// paper, the one bundled font family, the title (unless page 1 holds the Character Name field), the page footer (a pack's sheet adds its foot line), then the layout file's blocks
 // in order. The frame names no inch for any block; Typst flows them onto pages.
 //
 // `doc` is the `SheetDocument` the Rust layout file built (`src/print/model.rs`), passed as JSON.
@@ -142,9 +142,13 @@
   set page(
     paper: doc.paper,
     margin: margin,
-    footer: context align(center, text(size: 8pt, fill: luma(90))[
-      #doc.title · page #counter(page).display() of #counter(page).final().first()
-    ]),
+    footer: context {
+      // A pack's sheet: its name, version, maker and licence over the page line (none on the systems' sheets).
+      if "foot" in doc { align(center, text(size: 8pt, fill: luma(90), doc.foot)) }
+      align(center, text(size: 8pt, fill: luma(90))[
+        #doc.title · page #counter(page).display() of #counter(page).final().first()
+      ])
+    },
   )
   set text(font: "Liberation Sans", size: 10pt, lang: "en")
   set par(justify: false)
