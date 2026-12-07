@@ -44,7 +44,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E4.6 | Languages, biography and notes in their own fields | opus | todo | E4.4 | ingest | all | map,diff (fold) | B | — | — |
 | E4.7 | Wrong record names | opus | todo | E0.MC | names | all | data,diff (fold) | B | — | — |
 | E4.8 | Item matching | opus | todo | E4.7 | ingest | root | map,diff (fold) | B | — | — |
-| E4.10 | The path for a new Pathfinder book | opus | todo | E0.MC | books | root | — | B | fable | — |
+| E4.10 | The path for a new Pathfinder book | opus | complete | E0.MC | books | root | — | B | fable | `artifacts/epic_4/E4.10_cycle_receipt.md` 7da9ca6a6a |
 | E4.11 | Adventurer's Armory 2 and Melee Tactics Toolbox | opus | todo | E4.10, E4.7 | books | all | data,hub | B | — | — |
 | E4.12 | The starter character of the operator's 2026-12-03 ruling (a drow two-weapon ranger), under its own name | opus | todo | E4.4, E4.7, E4.9, E4.11 | hubimport | desktop | hub,print | B | — | — |
 | E5.1 | A monster race is a race; its racial hit dice are class levels (the generic path) | opus | todo | E0.MC, E0.1 | monster | all | data,hub,classcore | B | fable | — |
