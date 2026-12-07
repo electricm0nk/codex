@@ -6,7 +6,7 @@ slug: rule-packs
 canonical_branch: tranche-46
 artifact_type: epic-breakdown
 date: 2026-12-05
-status: launched — 54 cards (51 at authoring; E0.5 discovered by E0.MC, E0.6 and E2.7 by E1.MC, 2026-12-06)
+status: launched — 55 cards (51 at authoring; E0.5 discovered by E0.MC, E0.6 and E2.7 by E1.MC, 2026-12-06; E2.8 by E3.1, 2026-12-07)
 ---
 
 # STC-46 Epic Breakdown
@@ -257,6 +257,18 @@ example pack and gets exactly one error line naming its field, and passes every 
 <the built codex-pack-check> <a scratch folder>` prints 0 rows with `agree` = `NO` of 39, and the table is in the
 receipt; `test_pack_rule_docs` passes; `bash scripts/verify.sh --only packs-full` quotes its `N passed` line.
 **RED:** the probe prints 15 `NO` rows of 39 at `bcc55d4581`.
+
+### E2.8 — The checker refuses a die in an effect's `when` (discovered by E3.1)
+The engine never rolls (D-15), so it cannot decide a condition that holds a die: E3.1's `parse_condition` refuses
+`d20 >= GRT`. The checker's `parse_formula` passes it (a die is a legal top-level term on either side of the
+comparison), and `formulas.md` does not say a `when` holds no die. So a pack the checker passes can hold a `when`
+the engine refuses. The checker gains the refusal (one `LinkError::Formula` at the `when`, its `Fix:` line and its
+`safety.md` row), and `formulas.md` "Where a formula may stand" says a condition holds no die. **Write scope:**
+`crates/codex-pack/**`; `docs/packs/formulas.md`; `docs/packs/safety.md`; `docs/testing/test-inventory.*`. Lane
+`checker`, Run B.
+**Acceptance:** `cargo test --locked -p codex-pack` passes with a test that plants `d20 >= GRT` as an effect's `when`
+in the example pack and gets exactly one error line naming that field; `test_pack_rule_docs` passes. **RED:**
+`cargo test --locked -p codex-pack` with that test added fails (0 errors for the planted pack).
 
 ### E2.MC — Merge check (fable)
 R-18 both ways (every rule has a check; every check is in the docs); clippy; retro summary; closes Run A.

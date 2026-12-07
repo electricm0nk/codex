@@ -17,8 +17,8 @@ status: launched 2026-12-06
 | C package and chores | 2 | 2 | complete |
 | E0 instruments | 8 | 8 | complete |
 | E1 the pack rules | 8 | 8 | complete |
-| E2 the checker | 8 | 8 | complete |
-| E3 the formula-sheet engine | 6 | 0 | not started |
+| E2 the checker | 9 | 8 | open (E2.8 discovered by E3.1) |
+| E3 the formula-sheet engine | 6 | 1 | in progress |
 | E4 Pack A meets the rules | 4 | 0 | not started |
 | E5 the app gets packs | 7 | 0 | not started |
 | E6 a character from a pack | 6 | 0 | not started |
@@ -183,6 +183,7 @@ come, the operator runs (the real repo value is given in chat only, never writte
 | E1.MC | 2026-12-06 | blocked-escalated | (this commit) | `artifacts/epic_1/E1.MC_cycle_receipt.md` |
 | E2.7 | 2026-12-06 | complete | `173847cf45` + (this commit) | `artifacts/epic_2/E2.7_cycle_receipt.md` |
 | E2.MC | 2026-12-06 | complete | `307e94f939` + `25d3032a7a` + (this commit) | `artifacts/epic_2/E2.MC_cycle_receipt.md` |
+| E3.1 | 2026-12-07 | complete | `8d1734da14` + (this commit) | `artifacts/epic_3/E3.1_cycle_receipt.md` |
 
 ## Epic reports
 
