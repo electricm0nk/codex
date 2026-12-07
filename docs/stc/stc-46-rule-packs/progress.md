@@ -535,3 +535,4 @@ other Run C lanes go on.
   re-cut `tranche-46` from `develop`; (c) rewrite `tranche-46` (a force-push; every lane re-bases). This holds the
   Run 0 PR and everything after it. Tried: the tip redaction (done); a card may not force-push.
 | E0.7 | 2026-12-07 | complete | `5fb77daf97`; scripts/receipt_return_check.py + 6 tests OK; name-terms PASS; push-guard scan 0 hits; quick verify 29 PASS 0 FAIL (timed out in declared-pi-audit) | `artifacts/epic_0/E0.7_cycle_receipt.md` |
+| E0.8 | 2026-12-07 | complete | (this commit); scripts/tests/test_cargo_slot_gate.py 5 tests OK; compile-cache test 6 OK | `artifacts/epic_0/E0.8_cycle_receipt.md` |

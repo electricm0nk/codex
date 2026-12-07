@@ -99,8 +99,11 @@ ENVIRONMENT (STC-46, binding — every rule here applies to you):
   goes through it unless given `--local`. The door takes a free test guest (test-01, test-02) and runs here, under
   the 3-cargo limit, only when both are held or do not answer; it never waits for a guest. The PACK A TEST and any
   test that needs PACK_A_TOKEN runs with `--local` only: no key goes onto a guest.
-- AT MOST 3 CARGO PROCESSES on the box: before any cargo command, `pgrep -x cargo | awk 'END{print NR}'` must
-  print < 3; else poll every 60 s inside this turn, up to 40 min.
+- AT MOST 3 CARGO PROCESSES on the box (recurrence key `cargo-limit`): the control is the `cargo` function that
+  `scripts/compile-cache.sh` defines. After the `source` line a `cargo` call waits up to 40 min for a slot, then
+  exits 75 without starting; a run through the door (`CARGO_SLOT_HELD=1`) is not held twice. Source it in the same
+  command as every cargo call; a `cargo` run any other way (`command cargo`, `exec cargo`, a full path) is outside
+  the control and is the incident.
 - NEVER `git stash`. NEVER `git add -A` (stage explicit paths). NEVER force-push.
   `git status --porcelain` before EVERY write; if it lists a file you did not modify, stop and report.
 - TWO CARGO WORKSPACES: the repo root (src/, crates/) and apps/desktop/src-tauri are separate. A test filter

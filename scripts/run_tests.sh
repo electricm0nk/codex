@@ -286,7 +286,8 @@ while (( $(pgrep -x cargo | awk 'END{print NR}') >= MAX_CARGO )); do
     (( waited >= LOCAL_WAIT )) && die "this box kept ${MAX_CARGO}+ cargo processes for ${LOCAL_WAIT} s; nothing was run" 75
     sleep 60; waited=$(( waited + 60 ))
 done
-( cd "$TREE" && exec "${CMD[@]}" ) 2>&1 | tee "$LOG"
+# The slot is held here: a `cargo` function from scripts/compile-cache.sh must not wait for it again.
+( cd "$TREE" && CARGO_SLOT_HELD=1 exec "${CMD[@]}" ) 2>&1 | tee "$LOG"
 RC=${PIPESTATUS[0]}
 write_result local "" "$RC" "$REASON"
 exit "$RC"
