@@ -69,12 +69,14 @@ status: authored, not launched — launch waits for the operator's go in `progre
 8. **STC-46's shared list.** `decisions.md §8.4`: STC-46's list names `print/**` and `spec.json`, or the operator
    ruled; one of the two is in `progress.md`. Then the fence:
    `git diff --name-only origin/develop...origin/tranche-46 | awk '/^data\//{n++} END{print n+0, NR}'` (→ `0 198` at
-   `origin/tranche-46` `e3b1a6243a` on 2026-12-06: 0 paths under `data/` of 198 changed paths). A path there that
+   `origin/tranche-46` `e3b1a6243a` on 2026-12-06: 0 paths under `data/` of 198 changed paths; run again at
+   `origin/tranche-46` `20e3962f84` on 2026-12-06, after `git fetch origin`: still `0 198`). A path there that
    §3 names and `decisions.md §8.2` does not: C0 stops and asks.
 9. **The oracle is at the pin.** `bash scripts/verify.sh --local --only preflight-oracle`. Then one run of the same
    stage through the door, `scripts/run_tests.sh -- bash scripts/verify.sh --local --only preflight-oracle`, and C0
    reads the result file's `host`: this shows whether a guest holds the oracle. Not known at authoring. If a guest
-   does not, every oracle run is local-only and C0 adds that line to the prefix (§2.1).
+   does not, every oracle run is local-only and C0 adds that line to the prefix (§2.1). The local run writes one derived
+   event to `docs/retro/events/tranche-47.jsonl`; the lead commits that file before item 6 is read, so item 6 can print 0.
 10. **Samples and the operator's file.** C0 records whether `CODEX_SAMPLE_DIR` and `CODEX_OPERATOR_PCG` are set.
     Unset is said, never a silent pass. No sample name is printed.
 11. **Test lanes.** `scripts/run_tests.sh --usage`; then `scripts/run_tests.sh -- true` and
@@ -526,9 +528,9 @@ board order, and token rank is `spine.json` `token_priority`, then board order.
 The figures of this paragraph are **authoring measurements, not re-derivable from the package until C0 writes
 `dry_run.mjs`**; from then the command is `node docs/stc/stc-47-pcgen-import/artifacts/cycle_0/dry_run.mjs`, and
 C0 corrects this paragraph if its output differs. At authoring this skeleton ran against `spine.json` with fake
-agents, in a harness that is not in the package: of 57 dispatched cards, 57 `complete`; 303 `agent()` calls, 0
-without a model; 5 build slots at most; 1 merge at a time; 1 holder at most per lane, token and slot folder. With
-E4.7's build forced to `partial`, 36 of the 57 completed and 21 stopped, each named in the last line (204 calls).
+agents, in a harness that is not in the package: of 57 dispatched cards, 57 `complete`; 300 `agent()` calls (1 board read + 50 checked cards x 4 (scout, build, 2 refuters) + 5 plans + 32 folds + 55 closes
++ 7 fable builds = 300), 0 without a model; 5 build slots at most; 1 merge at a time; 1 holder at most per lane, token and slot folder. With
+E4.7's build forced to `partial`, 36 of the 57 completed and 21 stopped, each named in the last line (201 calls; `node artifacts/cycle_0/dry_run.mjs` prints both counts).
 With E4.7's build agent made to throw, the same 36 completed and the wave returned: the thrown stage freed its
 lane, its tokens and its slot.
 
@@ -795,8 +797,10 @@ Card counts by level: 1, 4, 1, 1, 1, 12, 8, 10, 5, 5, 3, 1, 1, and 5 for E7: 58.
 **The widest point is level 5.** Twelve cards are ready in twelve lanes, so twelve scouts run at once. The
 card-held tokens let eight builds ask for a slot at once (E4.2, E4.3, E4.7, E4.9, E4.10, E6.4a, E6.5, E4.13a); four
 wait for `data` (E4.1, E5.1, E4.13n2, E4.13n4; E5.1 and E4.13n2 also for `hub`). All eight need a build slot and
-there are five. That split was read by hand from `spine.json` `token_priority`; C0's dry run prints the real first
-dispatch, and C0 corrects this paragraph if it differs.
+there are five. That split was read by hand from `spine.json` `token_priority`; C0's dry run proves the script (it parses,
+every call sets a model, the hold-back works); it does not print the first dispatch. The first dispatch is computed
+from the board by `python3 -I artifacts/cycle_0/gen_workflow.py` (writes the script and checks the board) and its
+`--rows` mode (prints the board rows as JSON); C0 corrects this paragraph if the board differs.
 
 **A run letter does not hold a card back.** E4.13b and E4.13c are Run C cards and can start at level 6. The run
 letter says where the lead writes a report and measures again (§10).
@@ -1119,7 +1123,9 @@ Every match must be one of:
   `<epic-start>`, `<epic>`, `<lane>`, `<lens>`, `<list>`, `<log>`, `<n>`, `<name>`, `<path>`, `<paths>`,
   `<pattern>`, `<pidfile>`, `<reason>`, `<run id>`, `<scope>`, `<sha>`, `<stage>`, `<switch>`, `<symbol>`, `<text>`,
   `<the exact command>`, `<the script>`, `<the symbols or paths your card names>`, `<tree>`, `<type>`, `<value>`,
-  `<what was run and read>`. C0 adds the tokens of the other package files to this class, or fixes
+  `<what was run and read>`, `<a>`, `<b>`, `<c>`, `<class>`, `<empty dir>`, `<its name>`, `<ids>`, `<key>`, `<scratch>`,
+  `<seconds>`, `<skill>`, `<tier>`, `<title>`, `<weapon>`, `<book>`, `<build>`, `<dir>`, `<date>`, `<file>`, `<json>`,
+  `<filter>`, `<merged head>`, `<the committed census>`, `<id>`. C0 adds the tokens of the other package files to this class, or fixes
   them;
 - **(b) a deferred value with a named resolution point:** `<run>` in `0.47.<run>` → the GitHub run number of the
   first publish after E7.5 merges (§0); `<base>` in the prefix → `tranche-47`'s first commit past `origin/develop`

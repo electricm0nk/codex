@@ -1,0 +1,349 @@
+# C0 preflight output (workflow-instruction.md §1). Produced by the C0 builder; items 2, 3, 14 and 15's summary are the lead's.
+# Notes: item 6 printed 1: the one line was '?? docs/stc/stc-47-pcgen-import/artifacts/cycle_0/' (these uncommitted C0 files).
+# Item 9's local verify.sh run then wrote docs/retro/events/tranche-47.jsonl (a derived retro event, untracked): a second line for item 6 until the lead commits or removes it.
+# Item 8: the fence is 0 198 at origin/tranche-46 20e3962f84 (the instruction measured 0 198 at e3b1a6243a); the 'STC-46 SHARED LIST:' line is absent from progress.md (exit 1).
+# Item 17: 182 lines; the class-(a)/(b)/(c) sorting is in C0_cycle_receipt.md.
+STC-47 C0 preflight, run 2026-12-07T01:45:49Z at 06593e6359 in /home/ubuntu/workspace/repos/codex/.worktrees/tranche-47
+
+## 1 Board readable
+$ test -s docs/stc/stc-47-pcgen-import/kanban.md && echo KANBAN_OK
+KANBAN_OK
+-> exit 0
+
+## 2 The operator's go — LEAD'S ITEM (not run by the C0 builder)
+
+## 3 Ultracode is on — LEAD'S ITEM (not run by the C0 builder)
+
+## 4 Branch and base
+$ git fetch origin && test "$(git rev-parse HEAD)" = "$(git rev-parse origin/tranche-47)" && echo AT_ORIGIN
+AT_ORIGIN
+-> exit 0
+$ git merge-base --is-ancestor 1d418a5b46 origin/develop && echo RUN0_IN_DEVELOP
+RUN0_IN_DEVELOP
+-> exit 0
+$ git merge-base --is-ancestor origin/develop HEAD && echo HAS_DEVELOP
+HAS_DEVELOP
+-> exit 0
+
+## 5 gh logged in
+$ gh auth status
+github.com
+  ✓ Logged in to github.com account <redacted> (/home/ubuntu/.config/gh/hosts.yml)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: <redacted>
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+-> exit 0
+
+## 6 Lead tree clean and not the main checkout
+$ git status --porcelain | awk 'END{print NR}'
+1
+-> exit 0
+$ git rev-parse --show-toplevel
+/home/ubuntu/workspace/repos/codex/.worktrees/tranche-47
+-> exit 0
+
+## 7 Doctrine files
+$ test -f docs/governance/no-stub-mvp-doctrine.md && test -f docs/governance/blocker-closure-doctrine.md && echo ok
+ok
+-> exit 0
+
+## 8 STC-46's shared list: the progress.md line is the lead's; the fence
+$ grep -n '^STC-46 SHARED LIST: ' docs/stc/stc-47-pcgen-import/progress.md
+-> exit 1
+$ git rev-parse --short=10 origin/tranche-46
+20e3962f84
+-> exit 0
+$ git diff --name-only origin/develop...origin/tranche-46 | awk '/^data\//{n++} END{print n+0, NR}'
+0 198
+-> exit 0
+
+## 9 The oracle is at the pin (local, then one run through the door)
+$ bash scripts/verify.sh --local --only preflight-oracle
+codex verify — mode: --only, jobs: 2
+repo:  /home/ubuntu/workspace/repos/codex/.worktrees/tranche-47
+logs:  /tmp/codex-verify-xmcXjz
+---------------------------------------------------------------
+==> preflight-oracle — scripts/fetch-pcgen-oracle.sh --check
+    PASS  preflight-oracle  (oracle at pin 7f818006e371188e5717fd18d74d18a420747fc6)
+---------------------------------------------------------------
+SUMMARY
+  passed:  1  preflight-oracle
+
+RESULT: PASS
+logs in /tmp/codex-verify-xmcXjz
+-> exit 0
+$ scripts/run_tests.sh -- bash scripts/verify.sh --local --only preflight-oracle
+run_tests.sh: running on guest test-01 at 06593e6359e0ccd9072d5113078888524fef3326 plus the uncommitted tree
+codex verify — mode: --only, jobs: 2
+repo:  /home/ubuntu/trees/tranche-47
+logs:  /tmp/codex-verify-6bVp2F
+---------------------------------------------------------------
+==> preflight-oracle — scripts/fetch-pcgen-oracle.sh --check
+    PASS  preflight-oracle  (oracle at pin 7f818006e371188e5717fd18d74d18a420747fc6)
+---------------------------------------------------------------
+SUMMARY
+  passed:  1  preflight-oracle
+
+RESULT: PASS
+logs in /tmp/codex-verify-6bVp2F
+-> exit 0
+result file 20261207T014551Z-2035725.json | host: guest | guest: test-01 | exit: 0 | reason: '' | guests: {'test-01': 'free'} | seconds: 11
+
+## 10 Samples and the operator's file (set/unset only; no name printed)
+CODEX_SAMPLE_DIR: unset
+CODEX_OPERATOR_PCG: unset
+
+## 11 Test lanes
+$ scripts/run_tests.sh --usage
+runs: 354, from 2026-12-05T00:29:14Z to 2026-12-07T01:45:51Z
+runs on a guest: 294 (test-01: 192, test-02: 102)
+runs local: 60
+local: guest free: 0
+local: guests held: 49
+local: guests down: 0
+local: held and down: 0
+local: no guest configured: 11
+-> exit 0
+$ scripts/run_tests.sh -- true
+run_tests.sh: running on guest test-01 at 06593e6359e0ccd9072d5113078888524fef3326 plus the uncommitted tree
+-> exit 0
+result file 20261207T014603Z-2036109.json | host: guest | guest: test-01 | exit: 0 | reason: '' | guests: {'test-01': 'free'} | seconds: 3
+$ RUN_TESTS_GUESTS= scripts/run_tests.sh -- true
+run_tests.sh: running here (no guest configured)
+-> exit 0
+result file 20261207T014606Z-2036267.json | host: local | guest: - | exit: 0 | reason: 'no guest configured' | guests: {} | seconds: 1
+
+## 12 Disk and load
+$ df -h / | tail -1
+/dev/sda1       1.5T  323G  1.2T  23% /
+-> exit 0
+$ pgrep -x cargo | awk 'END{print NR}'
+0
+-> exit 0
+
+## 13 Worktrees
+$ git worktree list
+/home/ubuntu/workspace/repos/codex                           dbf1b52b66 [develop]
+/home/ubuntu/workspace/repos/codex/.worktrees/release-check  aac8273fdf (detached HEAD)
+/home/ubuntu/workspace/repos/codex/.worktrees/stc-46-intake  fa74d9da6b [stc-46-intake]
+/home/ubuntu/workspace/repos/codex/.worktrees/stc-47-intake  b7de7a56a5 [stc-47-intake]
+/home/ubuntu/workspace/repos/codex/.worktrees/stc45-main     a79bcca405 [stc45/main]
+/home/ubuntu/workspace/repos/codex/.worktrees/stc46-checker  e3b1a6243a [stc46/checker]
+/home/ubuntu/workspace/repos/codex/.worktrees/stc46-main     fe0c9b090f [stc46/main]
+/home/ubuntu/workspace/repos/codex/.worktrees/stc46-rules    bd0ad8ef4b [stc46/rules]
+/home/ubuntu/workspace/repos/codex/.worktrees/tranche-45     8794247179 [tranche-45]
+/home/ubuntu/workspace/repos/codex/.worktrees/tranche-46     20e3962f84 [tranche-46]
+/home/ubuntu/workspace/repos/codex/.worktrees/tranche-47     06593e6359 [tranche-47]
+-> exit 0
+$ git worktree list | awk 'END{print NR}'
+11
+-> exit 0
+$ git worktree list | awk '/stc47-/' | awk 'END{print NR}'
+0
+-> exit 0
+
+## 14 The other lead session — LEAD'S ITEM (not run by the C0 builder)
+
+## 15 RED before dispatch — LEAD'S ITEM (summary); the builder's run is in C0_cycle_receipt.md
+
+## 16 The script's own checks (§2.4 rule 9), then the dry run
+$ awk '/agent\(/ && !/model:/' docs/stc/stc-47-pcgen-import/artifacts/cycle_0/workflow.js
+-> exit 0
+$ awk '/\.slice\(/' docs/stc/stc-47-pcgen-import/artifacts/cycle_0/workflow.js
+-> exit 0
+$ awk '/Date\.now|Math\.random|new Date\(\)/' docs/stc/stc-47-pcgen-import/artifacts/cycle_0/workflow.js
+-> exit 0
+$ awk '/model: .haiku./ && !/label: .(board|close)/' docs/stc/stc-47-pcgen-import/artifacts/cycle_0/workflow.js
+-> exit 0
+$ awk '/isolation:/' docs/stc/stc-47-pcgen-import/artifacts/cycle_0/workflow.js
+-> exit 0
+$ node docs/stc/stc-47-pcgen-import/artifacts/cycle_0/dry_run.mjs | tail -1
+wave dry: 57 of 57 complete; not complete: none
+-> exit 0
+
+## 17 Placeholders (§9 gate, full output)
+$ grep -rn '<[a-z_ -]*>' docs/stc/stc-47-pcgen-import/ --include=*.md
+docs/stc/stc-47-pcgen-import/forward-scope-register.md:70:| F-5 | The choice gaps of Pack B's game (the four cards STC-45 E6.6 – E6.9 held; STC-45 deferral P-7) | operator, 2026-12-04: the Pack B work moves to its own repo (`../stc-47-intake.md` item 7). Not this repo's work | the receiving session confirms it read the four cards, and the operator or E7.1 writes the line `Pack B receipt confirmed <date>` under `../stc-47-intake.md` item 7: `grep -c 'Pack B receipt confirmed' docs/stc/stc-47-intake.md` prints 1. It prints 0 today; the confirmation is **not** in hand | E7.1 asks the operator and, if confirmed, writes that line. The item stays open here until the receipt is confirmed | a saved role sub-choice is not shown or printed; cyberware cannot be removed; a built deck and housing are not saved |
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:46:- **First concrete build value:** `0.47.<run>`, `<run>` = the GitHub run number of the first publish after E7.5
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:128:| 3 | **Build: RED, then GREEN** (§6), in the lane's own worktree | the card's Tier: `opus`; `sonnet` only for the cards the board marks mechanical | the lane is free, the card's tokens are free, a build slot is free | the lane, the card-held tokens, one build slot | the lane tree; pushes `stc47/<card-id>` |
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:178:- **One writer per tree.** A lane is one worktree, `.worktrees/stc47-<lane>`, on branch `stc47/<lane>`, made from
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:189:- **One `CARGO_TARGET_DIR` per lane per source tree:** `/home/ubuntu/cargo-target/stc47-<lane>`. Never under
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:191:- **Never `git stash`.** To read a base file, use `git show origin/tranche-47:<path>`.
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:192:- **A card's unmerged commits are on origin** as `stc47/<card-id>` from its build to its merge (§5). A card that
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:195:- **Read-only stages have no tree.** They read `origin/tranche-47` and `origin/stc47/<card-id>` through `git show`
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:248:Every `agent()` prompt starts with this block, byte-identical except the bound values `<card-id>`, `<card>`,
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:249:`<epic>`, `<lane>`, `<tree>`, `<switch>`, `<stage>` and `<run id>`. The script binds the same values in the stage
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:250:text of §6 and §6.1. `<base>` is bound once, by C0. The lead writes the script with this block to
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:255:| `<card-id>` | the card id in lower case (`e4.13a`). Every folder, branch, lock and actor name uses this form |
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:256:| `<card>` | the card id as the board writes it (`E4.13a`). Only the receipt file name uses this form: `<card>_cycle_receipt.md` |
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:257:| `<epic>` | the card's artifact folder: `cycle_0` for C0 and C1, `epic_<n>` for a card `E<n>.*` (`epic_4` for E4.13a) |
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:258:| `<lane>` | the Lane column of the board row |
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:259:| `<tree>` | `/home/ubuntu/workspace/repos/codex/.worktrees/stc47-<lane>`; for lane `main`, the lead's tree `/home/ubuntu/workspace/repos/codex/.worktrees/tranche-47` |
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:260:| `<switch>` | `git switch -C stc47/<lane>`; for lane `main`, `git switch --detach` |
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:261:| `<stage>`, `<run id>` | the stage name; the run tag of `progress.md ## Run handle` |
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:266:- export RETRO_ACTOR=stc47-<card-id>-<stage>
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:267:- export RUN_DESKTOP_AGENT=stc47-<card-id>-<run id>
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:269:- HAND=/home/ubuntu/cargo-target/stc47-handoff/<run id>/<card-id> ; mkdir -p "$HAND/logs"
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:273:- YOUR STAGE is <stage>. The stages `board`, `scout`, `plan`, `refute-criterion` and `refute-damage` are READ-ONLY:
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:277:  `git -C /home/ubuntu/workspace/repos/codex fetch origin tranche-47`, then `git grep <pattern> origin/tranche-47 -- <paths>`
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:278:  and `git show origin/tranche-47:<path>`; a card's own commits are on `origin/stc47/<card-id>`. Write down the
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:280:- ONE WRITER PER TREE. Your lane is <lane> and your lane's tree is <tree>
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:287:      git -C /home/ubuntu/workspace/repos/codex worktree add -b stc47/<lane> <tree> origin/tranche-47
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:288:  (if the branch stc47/<lane> exists and its tree does not: the same command without `-b stc47/<lane>`, with
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:289:  `stc47/<lane>` in place of `origin/tranche-47`). Start EVERY command with `cd <tree> &&`. Never write in
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:295:  mkdir /home/ubuntu/cargo-target/stc47-locks/<name>.lock &&
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:296:  echo "<card-id> <run id>" > /home/ubuntu/cargo-target/stc47-locks/<name>.lock/holder
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:297:  (`<name>` is `lane-<lane>`, a token's name, your build slot, or `merge` for the stages fold and close; `diff` and
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:307:- export CARGO_TARGET_DIR=/home/ubuntu/cargo-target/stc47-<lane>   # one per lane per source tree; NEVER under
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:312:- TESTS GO THROUGH THE DOOR: run every test command as `scripts/run_tests.sh -- <command>`; `scripts/verify.sh`
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:319:  For verify.sh use `--local`. For any other command use `RUN_TESTS_GUESTS= scripts/run_tests.sh -- <command>`
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:364:      mkdir -p $PACKAGE/artifacts/<epic>/<card-id> && python3 scripts/files_you_own.py <the symbols or paths your card names> \
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:365:          | tee $PACKAGE/artifacts/<epic>/<card-id>/files_you_own.txt
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:366:  and `graphify query "<symbol>"` from /home/ubuntu/workspace/repos/codex (read-only). A file you write outside
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:385:  `nohup <cmd> > <log> 2>&1 & echo $! > <pidfile>` and wait with scripts/wait_for.py inside this turn. A result
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:399:  partial result: the stages build and fix push `git push origin HEAD:refs/heads/stc47/<card-id>`; the stages fold
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:402:- FIRST COMMAND, stages build, fix, fold and close (wrong-base control; <base> is tranche-47's first commit past
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:404:  cd <tree> && test -d docs && test -d scripts \
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:407:    && git merge-base --is-ancestor <base> HEAD \
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:411:    && git -C /home/ubuntu/workspace/repos/codex merge-base --is-ancestor <base> origin/tranche-47 \
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:445:   (`git merge-base --is-ancestor <sha> origin/tranche-47`);
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:448:3. `artifacts/<epic>/<card-id>/files_you_own.txt` exists and was written before the card's first code commit;
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:449:4. for an `opus` or `sonnet` card, both verdict files are in `artifacts/<epic>/<card-id>/`, and each says
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:453:6. the card's branch on origin is gone: `git ls-remote --heads origin 'stc47/<card-id>' | awk 'END{print NR}'` → 0.
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:471:`python3 scripts/retro.py help <type>`. No guarded word and no sample content in any event.
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:500:   dead: `python3 scripts/wait_for.py --file <path> --quiet 600 --limit 900` on the run's `journal.jsonl` exits 0
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:505:   `diff <the script's backup> <the script>` shows the cached part is byte-identical. A lock folder whose holder
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:623:    ['<card-id>', c.id.toLowerCase()], ['<card>', c.id], ['<epic>', c.epicDir], ['<lane>', c.lane], ['<run id>', RUN], ['<stage>', stage],
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:624:    ['<tree>', TREES + (main ? 'tranche-47' : 'stc47-' + c.lane)],
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:625:    ['<switch>', main ? 'git switch --detach' : 'git switch -C stc47/' + c.lane],
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:899:  `git push origin HEAD:refs/heads/stc47/<card-id>`, so unmerged work is never on one disk only. A card only adds
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:902:  `git push origin --delete stc47/<card-id>`. A push that origin refuses is never forced: return `declined` naming
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:920:   ME=origin/stc47/<card-id>
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:923:       || { [ -z "$(git status --porcelain)" ] && <switch> "$ME"; } \
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:928:       && <switch> origin/tranche-47 || { echo 'LANE HOLDS OTHER WORK'; exit 1; }
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:938:   is one, `plan.md` in `$HAND`; copy them into `$PACKAGE/artifacts/<epic>/<card-id>/`. For each file the scout
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:939:   names, `git diff --name-only <sha>..HEAD -- <path>` with the scout's SHA: a file that moved is read again before
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:974:   `cargo test --locked --no-fail-fast -p <crate>` and the root suites the change reaches. A desktop change: the
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:979:   Write `$PACKAGE/artifacts/<epic>/<card-id>/verify.json`: the SHA, each command, its exit code, its `N passed`
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:981:8. **Receipt** to `$PACKAGE/artifacts/<epic>/<card>_cycle_receipt.md` (§7), every row but the refuters' and the
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:1012:  commits on `origin/stc47/<card-id>`, its receipt, `verify.json` and the logs in `$HAND/logs`. Run again every
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:1013:  command that needs no build. Write `$HAND/verify-<lens>.json`: `refuted`, and one point per defect with the claim,
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:1022:  did; (2) `git diff --name-only <sha>..HEAD -- . ':!docs'` with the SHA of `verify.json` prints nothing, else
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:1029:  SHA, and whether `git merge-base --is-ancestor <sha> origin/tranche-47` exits 0. The status is `complete` only
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:1038:# Cycle <card-id> — <epic> / <text>
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:1040:- **Card ID:** <card-id>   **Run:** <run id>   **Models (build / refuters / fold / close):** <text>
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:1041:- **RETRO_ACTOR:** stc47-<card-id>-<stage>   **Lane / tree:** <lane> / <path>
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:1042:- **Commit SHA(s):** <sha>   **Base SHA:** <sha>   **Tokens held:** <list>
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:1043:- **Files touched:** <list>
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:1045:- **Scout refresh:** <path>; read at <sha>; <n> claims of the earlier plan moved
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:1046:- **Acceptance criterion (verbatim from epic-breakdown.md):** <text>
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:1047:- **RED (pre-change command, exit code, failing line quoted; equals the lead's dispatch-log RED):** <text>
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:1048:- **GREEN (same command, output, `N passed` line):** <text>
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:1049:- **Figures:** <value> — <text> — <the exact command> — <scope>
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:1051:- **Population (a card with one):** <n> rows owned in `artifacts/epic_0/e0.3/populations.tsv`; <n> left after the fold; <the exact command>
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:1052:- **Tests added, with their inventory rows:** <paths>
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:1055:- **Build scope verified, once:** the exact command run in each workspace touched, its scope, the log path, the SHA and the host (`guest test-01` / `guest test-02`, or `local: <reason>`); every `test result: FAILED` attributed to its `Running` line by name
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:1056:- **Identifier audit:** OK_NO_BUNDLE_TAGS | <list>
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:1058:- **Read (screen, print, import, comparison and census cards):** <what was run and read>
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:1059:- **Refuters:** criterion: <path>, refuted yes | no, <n> points. damage: <path>, refuted yes | no, <n> points. Fix rounds: <n>
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:1067:- **Next-cycle plan:** <text>
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:1118:- **(a) schema or command tokens** a running card binds. In this file: `<card-id>`, `<card>`, `<cmd>`, `<command>`, `<crate>`,
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:1119:  `<epic-start>`, `<epic>`, `<lane>`, `<lens>`, `<list>`, `<log>`, `<n>`, `<name>`, `<path>`, `<paths>`,
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:1120:  `<pattern>`, `<pidfile>`, `<reason>`, `<run id>`, `<scope>`, `<sha>`, `<stage>`, `<switch>`, `<symbol>`, `<text>`,
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:1121:  `<the exact command>`, `<the script>`, `<the symbols or paths your card names>`, `<tree>`, `<type>`, `<value>`,
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:1122:  `<what was run and read>`. C0 adds the tokens of the other package files to this class, or fixes
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:1124:- **(b) a deferred value with a named resolution point:** `<run>` in `0.47.<run>` → the GitHub run number of the
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:1125:  first publish after E7.5 merges (§0); `<base>` in the prefix → `tranche-47`'s first commit past `origin/develop`
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:1126:  at launch (`b7de7a56a5` at authoring), bound by C0; `<launch date>` in §11 → the date C0 records in
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:1134:1. `python3 scripts/retro.py summary --since <epic-start> --json`; fold the counts and any key that fired more than
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:1165:2. **Retrospective (E7.1).** `python3 scripts/retro.py summary --since <launch date> --json` → write
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:1194:   update`.** The receipt says `graphify ran at <sha>`. Node-count guard exit 1 → file the receipt with the SHA and
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:1204:   `gh pr create --base develop --head tranche-47`; wait inside the turn on `gh pr checks <n> --watch`, under
+docs/stc/stc-47-pcgen-import/workflow-instruction.md:1208:   `tranche-47 → develop` through this card (`gh pr merge <n> --merge`), then watches the `develop` run of
+docs/stc/stc-47-pcgen-import/acceptance-and-verification.md:33:2. **Zero tests is a fail.** `cargo test <filter>` exits 0 when the filter matches no test. Every cargo part of a gate
+docs/stc/stc-47-pcgen-import/acceptance-and-verification.md:151:`run.mjs --only` stops on an unknown id (`--only <id>: no such row id in spec.json`,
+docs/stc/stc-47-pcgen-import/acceptance-and-verification.md:216:  `--output <the committed census>`; after E4.11 our folders are 40 and STC-45's copy goes stale. Where STC-47
+docs/stc/stc-47-pcgen-import/acceptance-and-verification.md:385:| Smoke rows | 1 of 5 in `spec.json` (`load-restore-starter-characters`); the four others absent, so `run.mjs` stops on the first unknown id | `grep -c '"<id>"' apps/desktop/scripts/ui-smoke/spec.json` per id |
+docs/stc/stc-47-pcgen-import/acceptance-and-verification.md:471:pastes all three outputs in `progress.md`, with `git diff --name-only <merged head> origin/tranche-47` to show that
+docs/stc/stc-47-pcgen-import/README.md:61:| Target version | `0.47.0`; the publish stamps `0.47.<run>` |
+docs/stc/stc-47-pcgen-import/README.md:114:`0.47.<run>`, where `<run>` is the GitHub run number of the first publish after E7.5 merges
+docs/stc/stc-47-pcgen-import/epic-breakdown.md:14:One section per card, headed `### <id> — <title> (<tier>; cargo <scope>[; hub])`. The run script finds each card by
+docs/stc/stc-47-pcgen-import/epic-breakdown.md:23:(`.worktrees/stc47-<lane>`, branch `stc47/<lane>`, build folder `$HOME/cargo-target/stc47-<lane>`; `decisions.md §3`
+docs/stc/stc-47-pcgen-import/epic-breakdown.md:151:**Every card also writes** its receipt `P/artifacts/<epic>/<card>_cycle_receipt.md`, its closure listing
+docs/stc/stc-47-pcgen-import/epic-breakdown.md:152:`P/artifacts/<epic>/<card>/files_you_own.txt`, its own `kanban.md` row and `progress.md` entry, and its retro events
+docs/stc/stc-47-pcgen-import/epic-breakdown.md:203:`progress.md` as one line: `OPERATOR GO: <date>` and `STC-46 SHARED LIST: <commit of their list, or the ruling>`.
+docs/stc/stc-47-pcgen-import/epic-breakdown.md:275:**Does not cover:** the publish at run time (a real publish stamps `0.47.<run>`; E7.5 watches it); update files
+docs/stc/stc-47-pcgen-import/epic-breakdown.md:285:`hidden` (`VISIBLE:NO`), `kit-granted` (a kit file's `CLASS:<name>` line with `LEVEL:`), `racial-hit-dice` (a race
+docs/stc/stc-47-pcgen-import/epic-breakdown.md:297:`--check` exits 0 only when the TSV equals a fresh run, and prints `monster-typed=<n> kit-granted=<n>
+docs/stc/stc-47-pcgen-import/epic-breakdown.md:298:racial-hit-dice=<n> either=<n> first-three=3 of <n>` for each denominator. The receipt holds a second count by an
+docs/stc/stc-47-pcgen-import/epic-breakdown.md:312:`ABILITY:Traits|<name>|` line. The 55 committed files name none (`awk 'FNR==1{f=0} /^ABILITY:[^|]*Trait/ && !f{n++;
+docs/stc/stc-47-pcgen-import/epic-breakdown.md:328:`--check` prints `traits named: <a> (distinct), held: <b>, missing: <c>, files read: 94 of 94` and exits 0 only when
+docs/stc/stc-47-pcgen-import/epic-breakdown.md:439:`python3 scripts/retro.py summary --since <launch date> --json`; fold the counts and any key that fired more than
+docs/stc/stc-47-pcgen-import/epic-breakdown.md:663:`AUTOSORTGEAR` gets a `MAPPING` row. Player text goes first in the notes. Each note is headed `## Note: <name>`, so a
+docs/stc/stc-47-pcgen-import/epic-breakdown.md:698:(`apps/desktop/src-tauri/src/equipment_catalog.rs:749`): the test becomes "no cost, and a `<key> (Base)` row
+docs/stc/stc-47-pcgen-import/epic-breakdown.md:740:(`python3 -I scripts/equipment_name_census.py --pcgen-data "$PCGEN_CORPUS_ROOT" --oracle-dir <empty dir> --sample-dir tests/fixtures/pcg_characters --out-dir <scratch>`).
+docs/stc/stc-47-pcgen-import/epic-breakdown.md:809:**Acceptance:** `python3 scripts/book_onboarding_check.py <book>` (*new*, with a test) prints, for a book not yet in,
+docs/stc/stc-47-pcgen-import/epic-breakdown.md:831:converter runs `--dump <dir>` to scratch; the card copies only the two books and the shared files it changed. Every
+docs/stc/stc-47-pcgen-import/epic-breakdown.md:835:`data/corpus/<book>/_settled/equipment.json`: a gap table alone gives a green import and a wrong AC.
+docs/stc/stc-47-pcgen-import/epic-breakdown.md:843:prints 0), so nothing is left out. If E4.10's checker asks for a `data/stubs/<book>.json`, its registry entry needs
+docs/stc/stc-47-pcgen-import/epic-breakdown.md:883:Population: the build's rows, 168 on the sheet list and 7 on the import list (`awk -F'\t' '$1=="<build>"'` on each
+docs/stc/stc-47-pcgen-import/epic-breakdown.md:884:list, then `awk 'END{print NR}'`; `<build>` is the build folder's name). All 175 have an owner card: E4.13b 72, f 18, g 14, d 14, i 13, c 11, e 8, a 8,
+docs/stc/stc-47-pcgen-import/epic-breakdown.md:885:k 7, j 4, h 4, n 2 (`awk -F'\t' 'NR==FNR{c[$1]=$2;next} $1=="<build>"{n[c[$5]]++} END{for(k in n) print n[k], k}' $S/artifacts/epic_1/e1.7/mechanisms.tsv $S/artifacts/epic_1/difference-table.tsv`).
+docs/stc/stc-47-pcgen-import/epic-breakdown.md:945:`MECH <id>` prints a card's rows by mechanism and list:
+docs/stc/stc-47-pcgen-import/epic-breakdown.md:946:`awk -F'\t' -v id=<id> 'NR==FNR{c[$1]=$2;next} FNR>1 && c[$5]==id {n[$5" "$6]++} END{for(k in n) print n[k], k}' $S/artifacts/epic_1/e1.7/mechanisms.tsv $S/artifacts/epic_1/difference-table.tsv`.
+docs/stc/stc-47-pcgen-import/epic-breakdown.md:961:STC-45 E8.7 and E8.8 added (`class_spell.<class>.total_spells_per_day`, `total_extracts_per_day`, `spell_save_dc`,
+docs/stc/stc-47-pcgen-import/epic-breakdown.md:962:`spells_known`, `class_chassis.<class>.caster_level`), the race's senses row, STC-45 E3.3's
+docs/stc/stc-47-pcgen-import/epic-breakdown.md:963:`combat.weapon_iterative_attack.<weapon>.<n>`, and a damage reduction row. Key PCGen's `Knowledge (Untrained)` line
+docs/stc/stc-47-pcgen-import/epic-breakdown.md:998:`skill.total.<skill>` only. Emit the parts as explanation rows (the ranks are in `skill_allocations` today) and read
+docs/stc/stc-47-pcgen-import/epic-breakdown.md:1222:an inquisitor's detect spells). The comparison reads only `class_chassis.<class>[.partial_caster]` per day and DC by
+docs/stc/stc-47-pcgen-import/epic-breakdown.md:1224:`class_chassis.<class>.caster_level` row for the paladin or ranger is never made.
+docs/stc/stc-47-pcgen-import/epic-breakdown.md:1600:today to closed STC-45 cards, so `MECH` and `OWN` do not name them until E0.3 re-points the owners. `OLD <ids>`
+docs/stc/stc-47-pcgen-import/epic-breakdown.md:1602:`awk -F'\t' -v ids="<ids>" 'BEGIN{split(ids,a," ");for(i in a)w[a[i]]=1} NR==FNR{c[$1]=$2;next} FNR>1 && (c[$5] in w) {n[$5" "$6]++} END{for(k in n) print n[k], k}' $S/artifacts/epic_1/e1.7/mechanisms.tsv $S/artifacts/epic_1/difference-table.tsv`.
+docs/stc/stc-47-pcgen-import/epic-breakdown.md:1603:`LEFT <id>` counts the rows of the committed lists whose build and field are a row of card `<id>` in E0.3's table
+docs/stc/stc-47-pcgen-import/epic-breakdown.md:1605:`awk -F'\t' -v id=<id> 'FILENAME~/mechanisms/{if(FNR>1&&$2==id)m[$1]=1;next} FILENAME~/difference-table/{if(FNR>1&&($5 in m))k[$1"\t"$2]=1;next} FNR>1&&(($1"\t"$2) in k)' $P/e0.3/mechanisms.tsv $P/difference-table.tsv tests/fixtures/pcg_characters/differences-sheet.tsv tests/fixtures/pcg_characters/differences-import.tsv | awk 'END{print NR}'`.
+docs/stc/stc-47-pcgen-import/epic-breakdown.md:1608:each starts with a read-only scout step that writes `P/artifacts/epic_4/<card>/scout.md` and closes the file list
+docs/stc/stc-47-pcgen-import/epic-breakdown.md:1743:today Starfinder only) also runs for a Pathfinder monster record. It grants `<n>` levels of the named `TYPE:Monster`
+docs/stc/stc-47-pcgen-import/epic-breakdown.md:1744:class; `<n>` is read from the record, never typed. The chassis code accepts a monster class when the held race grants
+docs/stc/stc-47-pcgen-import/epic-breakdown.md:1901:`awk -F'\t' '$1=="census"' <log> | cut -f2-`; the first fold confirms the step against STC-45's E6.4 receipt and
+docs/stc/stc-47-pcgen-import/epic-breakdown.md:1930:save one rank. A frontend model test, if the dialog gets one, passes with `cd apps/desktop && npm test -- <its name>`
+docs/stc/stc-47-pcgen-import/epic-breakdown.md:2069:3. **The retrospective.** `python3 scripts/retro.py summary --since <launch date> --json`, then write
+docs/stc/stc-47-pcgen-import/epic-breakdown.md:2073:   on `origin`; their build folders `$HOME/cargo-target/stc47-<lane>` (not `stc47-handoff`, `stc47-locks` or `stc47-main`: E7.2 –
+docs/stc/stc-47-pcgen-import/epic-breakdown.md:2167:`gh pr create --base develop --head tranche-47`. Wait inside the turn on `gh pr checks <n> --watch`, under
+docs/stc/stc-47-pcgen-import/epic-breakdown.md:2170:(`gh pr merge <n> --merge`) on the standing authority of 2026-11-20. Then it watches the `develop` run of
+docs/stc/stc-47-pcgen-import/epic-breakdown.md:2171:`publish-tester-release.yml` to green on all three systems, with `scripts/wait_for.py --run <id> --limit <seconds>`
+docs/stc/stc-47-pcgen-import/technical-requirements.md:25:| P-3 | The PCGen oracle is present and on its pin | `bash scripts/fetch-pcgen-oracle.sh --check; echo $?` → 0 and `OK <sha>`, where `<sha>` is `PCGEN_ORACLE_SHA` in `scripts/pcgen-oracle-pin.env`; `bash scripts/verify.sh --local --only preflight-oracle` green | **met** for the check: exit 0, `OK 7f818006e3…` (the pin's SHA, upstream date 2026-06-17). The verify stage is run at C0 |
+docs/stc/stc-47-pcgen-import/technical-requirements.md:35:| P-13 | STC-46's branch writes no file under `data/` | `git diff --name-only origin/develop...origin/tranche-46 \| awk '/^data\//{n++} END{print n+0, NR}'` → `0 <paths>` | **met**: `0 198` at `origin/tranche-46` `e3b1a6243a` (0 of 198 changed paths). `scope-draft.md §2` measured 185 paths at `dcaff8e28b`; the branch has moved. C0 and every merge check run it again |
+docs/stc/stc-47-pcgen-import/technical-requirements.md:67:| R-21 | One writer per tree. A lane is one worktree `.worktrees/stc47-<lane>` on branch `stc47/<lane>` from the pushed `origin/tranche-47`, with its own `CARGO_TARGET_DIR` `$HOME/cargo-target/stc47-<lane>`, never under `/tmp`, never shared, never the release check's. No `git stash`, no `git add -A`, no force-push | 13 | every card |
+docs/stc/stc-47-pcgen-import/technical-requirements.md:86:limit are always valid. Every test command goes through `scripts/run_tests.sh -- <command>`. The door tries the guests
+docs/stc/stc-47-pcgen-import/artifacts/README.md:9:| `epic_4/` … `epic_7/` | each epic's receipts and evidence, under `<card-id>/` (`epic_4` holds the 36 import cards) |
+docs/stc/stc-47-pcgen-import/artifacts/README.md:13:Every card also writes `<card>/files_you_own.txt` and `<card>_cycle_receipt.md`. The STC-45 scout plans
+docs/stc/stc-47-pcgen-import/decisions.md:95:| D-1 | Folder `docs/stc/stc-47-pcgen-import/`; branch `tranche-47`; board `./kanban.md`; lead tree `.worktrees/tranche-47`; lane trees `.worktrees/stc47-<lane>` on branches `stc47/<lane>`; build folders `$HOME/cargo-target/stc47-<lane>`. Lane `main` is the exception: it runs in the lead tree `.worktrees/tranche-47`, so no `stc47-main` tree and no `stc47/main` branch exist (`workflow-instruction.md §2` Isolation) | the overlay's naming; the `stc47-` prefix never meets `stc46-*` | — |
+docs/stc/stc-47-pcgen-import/receipts.md:24:**Path:** `artifacts/<epic>/<card-id>_cycle_receipt.md`, where `<epic>` is `cycle_0` for C0, C1 and
+docs/stc/stc-47-pcgen-import/receipts.md:25:`epic_0`, `epic_4`, `epic_5`, `epic_6`, `epic_7` for E0, E4, E5, E6, E7. Evidence beside it under `artifacts/<epic>/<card-id>/`.
+docs/stc/stc-47-pcgen-import/receipts.md:30:# Cycle <card-id> — <epic> / <text>
+docs/stc/stc-47-pcgen-import/receipts.md:32:- **Card ID:** <card-id>   **Run:** <run id>   **Models (build / refuters / fold / close):** <text>
+docs/stc/stc-47-pcgen-import/receipts.md:33:- **RETRO_ACTOR:** stc47-<card-id>-<stage>   **Lane / tree:** <lane> / <path>
+docs/stc/stc-47-pcgen-import/receipts.md:34:- **Commit SHA(s):** <sha>   **Base SHA:** <sha>   **Tokens held:** <list>
+docs/stc/stc-47-pcgen-import/receipts.md:35:- **Files touched:** <list>
+docs/stc/stc-47-pcgen-import/receipts.md:37:- **Scout refresh:** <path>; read at <sha>; <n> claims of the earlier plan moved
+docs/stc/stc-47-pcgen-import/receipts.md:38:- **Acceptance criterion (verbatim from epic-breakdown.md):** <text>
+docs/stc/stc-47-pcgen-import/receipts.md:39:- **RED (pre-change command, exit code, failing line quoted; equals the lead's dispatch-log RED):** <text>
+docs/stc/stc-47-pcgen-import/receipts.md:40:- **GREEN (same command, output, `N passed` line):** <text>
+docs/stc/stc-47-pcgen-import/receipts.md:41:- **Figures:** <value> — <text> — <the exact command> — <scope>
+docs/stc/stc-47-pcgen-import/receipts.md:43:- **Population (a card with one):** <n> rows owned in `artifacts/epic_0/e0.3/populations.tsv`; <n> left after the fold; <the exact command>
+docs/stc/stc-47-pcgen-import/receipts.md:44:- **Tests added, with their inventory rows:** <paths>
+docs/stc/stc-47-pcgen-import/receipts.md:47:- **Build scope verified, once:** the exact command run in each workspace touched, its scope, the log path, the SHA and the host (`guest test-01` / `guest test-02`, or `local: <reason>`); every `test result: FAILED` attributed to its `Running` line by name
+docs/stc/stc-47-pcgen-import/receipts.md:48:- **Identifier audit:** OK_NO_BUNDLE_TAGS | <list>
+docs/stc/stc-47-pcgen-import/receipts.md:50:- **Read (screen, print, import, comparison and census cards):** <what was run and read>
+docs/stc/stc-47-pcgen-import/receipts.md:51:- **Refuters:** criterion: <path>, refuted yes | no, <n> points. damage: <path>, refuted yes | no, <n> points. Fix rounds: <n>
+docs/stc/stc-47-pcgen-import/receipts.md:59:- **Next-cycle plan:** <text>
+docs/stc/stc-47-pcgen-import/progress.md:32:with parallel lanes is never resumed; a new run starts with `START=<card>`.)
+docs/stc/stc-47-pcgen-import/technical-design.md:40:| 3 | The sidecar runs with `<file> --out <json> --data-root <dir>`. A non-zero exit is the converter's refusal, returned in its words | `run_pcg_sidecar` `:8872-8888` |
+docs/stc/stc-47-pcgen-import/technical-design.md:45:| 8 | The notes block `## Imported from PCGen (<file>, <date>)` lists, by kind, what was not mapped (10 sub-headings) | `notes_block` `map.rs:1048-1067`; `NoteKind::heading` `:318-331` |
+docs/stc/stc-47-pcgen-import/technical-design.md:112:holds the `diff` token, runs both gates once with `PCG_PARITY_OUT=<dir>`, and writes the lists, the count, the table
+docs/stc/stc-47-pcgen-import/technical-design.md:113:and the owner map from the dump. The root gate writes `<dir>/differences-import.tsv` and one `<build>.json` per
+docs/stc/stc-47-pcgen-import/technical-design.md:114:build (`:498-502`, `:589-592`); the desktop gate writes `<build>.differences.tsv` and `<build>.rows.tsv`, every
+docs/stc/stc-47-pcgen-import/technical-design.md:153:- A monster is not a race: the race resolver loads only `data/corpus/<book>/race/` (`race_resolver.rs:1`,
+docs/stc/stc-47-pcgen-import/technical-design.md:173:   `MONSTERCLASS` arm runs for a Pathfinder monster record and carries the level count `<n>` from the record (*new*
+-> exit 0

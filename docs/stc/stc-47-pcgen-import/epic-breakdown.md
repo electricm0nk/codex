@@ -933,6 +933,7 @@ operator for a ruling; it is never added to that list by a receipt.
 closed STC-45 cards is gone (`decisions.md §4.7`, D-8). `ruled` rows are bound to the seven `ruled` rulings (D-11). Tier fable,
 not opus: this card is a gate. STC-45's acceptance (`difference-count.txt` reads 0; the two comparison tests pass)
 is inside DoD row 1's gate.
+**RED:** `python3 -I scripts/oracle_harness/check_difference_table.py docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv --lists tests/fixtures/pcg_characters --mechanisms docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/mechanisms.tsv --board docs/stc/stc-47-pcgen-import/kanban.md | tail -1 | grep -q '0 rows, 0 mechanisms, 0 cards: OK'` fails today: E0.3's table does not exist yet.
 **Does not cover:** a shape a player's file can hold that the 62 builds do not. The receipt says so (`AGENTS.md`
 rule 7).
 ### E4.13a — The comparison reads the engine rows it skips
@@ -1687,6 +1688,7 @@ Tier `fable`; cargo all; lane `main`; run C; tokens none. **Depends on:** E4.1, 
 E4.8, E4.9, E4.10, E4.11, E4.12, E4.13, E5.MC, E6.MC.
 Moved from STC-45 E4.MC. No scout plan (`ls $S/artifacts/epic_4/scout | awk 'END{print NR}'` prints 26; none is
 for a merge check). The model is STC-45's `artifacts/epic_0/E0.MC_cycle_receipt.md`.
+**RED:** `test -s docs/stc/stc-47-pcgen-import/artifacts/epic_4/E4.MC_cycle_receipt.md` fails today: the receipt does not exist.
 
 STC-45's text: "**Acceptance:** G-E4; DoD rows 7 to 12." Changed from STC-45 (D-22): the gate is this package's G-E4
 (`acceptance-and-verification.md`) and the rows are this package's DoD rows 1 – 6 (`scope-draft.md §4`), each with
@@ -2110,8 +2112,8 @@ notes, and 0.47 never goes back to 0.46.
 **Acceptance (one command).**
 `test "$(grep -c 'STC-47 INTERIM NOTES' docs/stc/stc-47-pcgen-import/release-notes.md)" = 0 && test "$(python3 tools/release/resolve_release_notes.py --repo-root .)" = docs/stc/stc-47-pcgen-import/release-notes.md && python3 scripts/tranche/validate-tranche-notes.py --release-notes-path docs/stc/stc-47-pcgen-import/release-notes.md && echo E7_2_OK`
 prints `E7_2_OK`. The validator's success line is not read at authoring; the card's first run quotes it in the
-receipt. **RED:** `grep -c 'STC-47 INTERIM NOTES' docs/stc/stc-47-pcgen-import/release-notes.md` prints 1 (C1's
-sentinel).
+receipt. The final notes hold neither the word `placeholder` nor `STC-47 INTERIM NOTES`.
+**RED:** `! grep -q 'placeholder\|STC-47 INTERIM NOTES' docs/stc/stc-47-pcgen-import/release-notes.md`. The notes are not final: the file still holds the placeholder status (before C1) or C1's interim sentinel (after C1).
 
 **Files.** `docs/stc/stc-47-pcgen-import/release-notes.md`; `docs/stc/current-release.json` (only if a rebase moved
 it). Tokens: none. Cargo: none.

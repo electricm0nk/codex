@@ -1,0 +1,344 @@
+{
+ "C1": {
+  "cmd": "test \"$(node -p \"require('./apps/desktop/package.json').version\")\" = 0.47.0 && test \"$(python3 tools/release/resolve_release_notes.py --repo-root .)\" = docs/stc/stc-47-pcgen-import/release-notes.md && test \"$(git grep -n -i -E 'retire in 0\\.4[67]|0\\.47 stops|until 0\\.47|shape 0\\.47' -- . ':!docs/stc' ':!docs/retro' | awk 'END{print NR}')\" = 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)",
+  "kind": "full"
+ },
+ "E0.1": {
+  "cmd": "test -f scripts/oracle_harness/monster_class_census.py",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)",
+  "kind": "full"
+ },
+ "E0.2": {
+  "cmd": "test -f scripts/oracle_harness/trait_census.py",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)",
+  "kind": "full"
+ },
+ "E0.4": {
+  "cmd": "for f in crates/codex-ingest/tests/pcg_import_parity.rs apps/desktop/src-tauri/src/pcg_import_parity_desktop.rs; do test -s \"$f\" || { echo \"missing input $f: not a RED\"; exit 0; }; done; test \"$(awk 'FNR<=40 && /parameterised feat|prepared caster.s class list|proficiency part of a Starfinder/' crates/codex-ingest/tests/pcg_import_parity.rs apps/desktop/src-tauri/src/pcg_import_parity_desktop.rs | awk 'END{print NR}')\" = 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)",
+  "kind": "full"
+ },
+ "E0.3": {
+  "cmd": "test -f docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)",
+  "kind": "full"
+ },
+ "E0.P": {
+  "cmd": "test -f docs/stc/stc-47-pcgen-import/artifacts/epic_0/run-plan.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)",
+  "kind": "full"
+ },
+ "E0.MC": {
+  "cmd": "test -s docs/stc/stc-47-pcgen-import/artifacts/epic_0/baseline.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)",
+  "kind": "full"
+ },
+ "E4.1": {
+  "cmd": "for f in data/rules_tables/crb/bard_spell_list/BARD_SPELL_LIST.json; do test -s \"$f\" || { echo \"missing input $f: not a RED\"; exit 0; }; done; python3 -I -c \"import json,sys;r=json.load(open('data/rules_tables/crb/bard_spell_list/BARD_SPELL_LIST.json'))['rows'];k=[k for k,_ in r if k in ('Allegro','Tap Inner Beauty')];print(len(r),k);sys.exit(len(k)!=2)\"",
+  "exit": 1,
+  "line": "264 []",
+  "kind": "full"
+ },
+ "E4.2": {
+  "cmd": "for f in docs/stc/stc-45-abilities-feedback/artifacts/epic_0/multiclass-members.tsv; do test -s \"$f\" || { echo \"missing input $f: not a RED\"; exit 0; }; done; test \"$(awk -F'\\t' '!/^#/ && NR>1 && $6==\"within\" && $8==\"rejected\"' docs/stc/stc-45-abilities-feedback/artifacts/epic_0/multiclass-members.tsv | awk 'END{print NR}')\" = 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)",
+  "kind": "proxy"
+ },
+ "E4.3": {
+  "cmd": "for f in apps/desktop/src-tauri/src/pf1_adapter.rs; do test -s \"$f\" || { echo \"missing input $f: not a RED\"; exit 0; }; done; test -z \"$(awk '/if other_diagnostics_present/' apps/desktop/src-tauri/src/pf1_adapter.rs)\"",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)",
+  "kind": "proxy"
+ },
+ "E4.4": {
+  "cmd": "grep -rq 'fn every_committed_character_imports_with_no_import_errors' apps/desktop/src-tauri/src",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)",
+  "kind": "proxy"
+ },
+ "E4.5": {
+  "cmd": "grep -rq 'fn import_report_' apps/desktop/src-tauri/src",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)",
+  "kind": "proxy"
+ },
+ "E4.9": {
+  "cmd": "for f in crates/codex-ingest/src/pcg_import/wire.rs; do test -s \"$f\" || { echo \"missing input $f: not a RED\"; exit 0; }; done; awk '/pub struct CustomRecord/{f=1} f&&/bonuses/{b=1} f&&/^}/{exit} END{exit !b}' crates/codex-ingest/src/pcg_import/wire.rs",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)",
+  "kind": "full"
+ },
+ "E4.13n3": {
+  "cmd": "test -s docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/mechanisms.tsv && test -s docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv && test \"$(awk -F'\\t' -v id=E4.13n3 'FILENAME~/mechanisms/{if(FNR>1&&$2==id)m[$1]=1;next} FILENAME~/difference-table/{if(FNR>1&&($5 in m))k[$1\"\\t\"$2]=1;next} FNR>1&&(($1\"\\t\"$2) in k)' docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/mechanisms.tsv docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv tests/fixtures/pcg_characters/differences-sheet.tsv tests/fixtures/pcg_characters/differences-import.tsv | awk 'END{print NR}')\" = 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)",
+  "kind": "precondition"
+ },
+ "E4.6": {
+  "cmd": "for f in apps/desktop/src-tauri/src/import_writes_equipment_sets.rs; do test -s \"$f\" || { echo \"missing input $f: not a RED\"; exit 0; }; done; grep -q 'languages' apps/desktop/src-tauri/src/import_writes_equipment_sets.rs",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)",
+  "kind": "proxy"
+ },
+ "E4.7": {
+  "cmd": "d=$(mktemp -d) && eval \"$(bash scripts/fetch-pcgen-oracle.sh --check --quiet)\" && python3 -I scripts/equipment_name_census.py --pcgen-data \"$PCGEN_CORPUS_ROOT\" --out-dir \"$d\"  > \"$d/out\" 2>&1; e=$?; tail -1 \"$d/out\"; if [ $e -ne 0 ]; then echo \"census exit $e: no reading\"; r=3; else grep -q 'list (a): 0 rows' \"$d/out\"; r=$?; fi; rm -rf \"$d\"; exit $r",
+  "exit": 1,
+  "line": "list (b): 55 lines not matched of 234 EQUIPNAME lines (oracle 234, sample not read; files read 46, refused 2) in 47 rows: in our data, not matched=1 in PCGen, n",
+  "kind": "full"
+ },
+ "E4.8": {
+  "cmd": "for f in crates/codex-ingest/src/pcg_import/fixtures_tests.rs; do test -s \"$f\" || { echo \"missing input $f: not a RED\"; exit 0; }; done; grep -q 'fn pcg_import_fixtures_a_decorated_item_name_matches_the_record_it_names' crates/codex-ingest/src/pcg_import/fixtures_tests.rs",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)",
+  "kind": "proxy"
+ },
+ "E4.10": {
+  "cmd": "ls scripts/book_onboarding_check.py",
+  "exit": 2,
+  "line": "ls: cannot access 'scripts/book_onboarding_check.py': No such file or directory",
+  "kind": "full"
+ },
+ "E4.11": {
+  "cmd": "python3 scripts/book_onboarding_check.py adventurers_armory_2 melee_tactics_toolbox",
+  "exit": 2,
+  "line": "python3: can't open file '/home/ubuntu/workspace/repos/codex/.worktrees/tranche-47/scripts/book_onboarding_check.py': [Errno 2] No such file or directory",
+  "kind": "precondition"
+ },
+ "E4.12": {
+  "cmd": "for f in docs/governance/ogl-pi-blacklist.md; do test -s \"$f\" || { echo \"missing input $f: not a RED\"; exit 0; }; done; grep -q -i 'starter character' docs/governance/ogl-pi-blacklist.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)",
+  "kind": "proxy"
+ },
+ "E5.1": {
+  "cmd": "grep -rq 'fn a_monster_race_holds_its_racial_hit_dice_as_class_levels' apps/desktop/src-tauri/src",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)",
+  "kind": "proxy"
+ },
+ "E5.2": {
+  "cmd": "for f in apps/desktop/src-tauri/src/pf1_adapter.rs; do test -s \"$f\" || { echo \"missing input $f: not a RED\"; exit 0; }; done; test \"$(awk '/fn a_spell_past_the_known_count_of_a_tabled_caster/{f=1} f&&/^            \\(\"[a-z_]+\", \"[a-z_]+\", (None|Some)/{n++} f&&/\\] \\{/{if(n)exit} END{print n}' apps/desktop/src-tauri/src/pf1_adapter.rs)\" = 9",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)",
+  "kind": "proxy"
+ },
+ "E5.3": {
+  "cmd": "for f in apps/desktop/src-tauri/src/pf1_adapter.rs; do test -s \"$f\" || { echo \"missing input $f: not a RED\"; exit 0; }; done; test \"$(awk '/fn a_spell_past_the_known_count_of_a_tabled_caster/{f=1} f&&/^            \\(\"[a-z_]+\", \"[a-z_]+\", (None|Some)/{n++} f&&/\\] \\{/{if(n)exit} END{print n}' apps/desktop/src-tauri/src/pf1_adapter.rs)\" = 10 && test \"$(grep -c 'waits on the operator' apps/desktop/src-tauri/src/pf1_adapter.rs)\" = 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)",
+  "kind": "proxy"
+ },
+ "E5.4": {
+  "cmd": "for f in tests/fixtures/pcg_characters/differences-sheet.tsv tests/fixtures/pcg_characters/differences-import.tsv; do test -s \"$f\" || { echo \"missing input $f: not a RED\"; exit 0; }; done; test \"$(awk -F'\\t' '$1==\"pf_goldielocks\" && $2==\"import\"' tests/fixtures/pcg_characters/differences-sheet.tsv | awk 'END{print NR}')\" = 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)",
+  "kind": "full"
+ },
+ "E5.MC": {
+  "cmd": "for f in apps/desktop/src-tauri/src/pf1_adapter.rs; do test -s \"$f\" || { echo \"missing input $f: not a RED\"; exit 0; }; done; test \"$(awk '/fn a_spell_past_the_known_count_of_a_tabled_caster/{f=1} f&&/^            \\(\"[a-z_]+\", \"[a-z_]+\", (None|Some)/{n++} f&&/\\] \\{/{if(n)exit} END{print n}' apps/desktop/src-tauri/src/pf1_adapter.rs)\" = 10 && test \"$(grep -c 'waits on the operator' apps/desktop/src-tauri/src/pf1_adapter.rs)\" = 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)",
+  "kind": "full"
+ },
+ "E6.5": {
+  "cmd": "for f in docs/stc/stc-45-abilities-feedback/artifacts/epic_6/sf-choice-census.tsv; do test -s \"$f\" || { echo \"missing input $f: not a RED\"; exit 0; }; done; test \"$(awk -F'\\t' 'NR>1 && $10==\"E6.5\" && $9!=\"ok\"' docs/stc/stc-45-abilities-feedback/artifacts/epic_6/sf-choice-census.tsv | awk 'END{print NR}')\" = 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)",
+  "kind": "proxy"
+ },
+ "E6.4b": {
+  "cmd": "for f in docs/stc/stc-45-abilities-feedback/artifacts/epic_6/sf-choice-census.tsv; do test -s \"$f\" || { echo \"missing input $f: not a RED\"; exit 0; }; done; test \"$(awk -F'\\t' 'NR>1 && $10==\"E6.4\" && $9==\"cannot change\"' docs/stc/stc-45-abilities-feedback/artifacts/epic_6/sf-choice-census.tsv | awk 'END{print NR}')\" = 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)",
+  "kind": "proxy"
+ },
+ "E6.4a": {
+  "cmd": "for f in docs/stc/stc-45-abilities-feedback/artifacts/epic_6/sf-choice-census.tsv; do test -s \"$f\" || { echo \"missing input $f: not a RED\"; exit 0; }; done; test \"$(awk -F'\\t' 'NR>1 && $10==\"E6.4\" && $9==\"cannot pick\"' docs/stc/stc-45-abilities-feedback/artifacts/epic_6/sf-choice-census.tsv | awk 'END{print NR}')\" = 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)",
+  "kind": "proxy"
+ },
+ "E6.MC": {
+  "cmd": "for f in docs/stc/stc-45-abilities-feedback/artifacts/epic_6/sf-choice-census.tsv apps/desktop/src-tauri/src/sf_creation.rs; do test -s \"$f\" || { echo \"missing input $f: not a RED\"; exit 0; }; done; test \"$(awk -F'\\t' 'BEGIN{split(\"ok|creation fact|granted|not a class, theme, race or archetype choice|no record grants it\",a,\"|\"); for(i in a)S[a[i]]=1} NR>1{if(!($9 in S))n++} END{print n+0}' docs/stc/stc-45-abilities-feedback/artifacts/epic_6/sf-choice-census.tsv)\" = 0 && test \"$(awk '/const GAP_CARDS/{f=1;next} f&&/\\];/{exit} f&&/\\(/' apps/desktop/src-tauri/src/sf_creation.rs | awk 'END{print NR}')\" = 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)",
+  "kind": "full"
+ },
+ "E4.13a": {
+  "cmd": "test -s docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/mechanisms.tsv && test -s docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv && test \"$(awk -F'\\t' -v id=E4.13a 'FILENAME~/mechanisms/{if(FNR>1&&$2==id)m[$1]=1;next} FILENAME~/difference-table/{if(FNR>1&&($5 in m))k[$1\"\\t\"$2]=1;next} FNR>1&&(($1\"\\t\"$2) in k)' docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/mechanisms.tsv docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv tests/fixtures/pcg_characters/differences-sheet.tsv tests/fixtures/pcg_characters/differences-import.tsv | awk 'END{print NR}')\" = 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)",
+  "kind": "precondition"
+ },
+ "E4.13n2": {
+  "cmd": "test -s docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/mechanisms.tsv && test -s docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv && test \"$(awk -F'\\t' -v id=E4.13n2 'FILENAME~/mechanisms/{if(FNR>1&&$2==id)m[$1]=1;next} FILENAME~/difference-table/{if(FNR>1&&($5 in m))k[$1\"\\t\"$2]=1;next} FNR>1&&(($1\"\\t\"$2) in k)' docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/mechanisms.tsv docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv tests/fixtures/pcg_characters/differences-sheet.tsv tests/fixtures/pcg_characters/differences-import.tsv | awk 'END{print NR}')\" = 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)",
+  "kind": "precondition"
+ },
+ "E4.13n4": {
+  "cmd": "test -s docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/mechanisms.tsv && test -s docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv && test \"$(awk -F'\\t' -v id=E4.13n4 'FILENAME~/mechanisms/{if(FNR>1&&$2==id)m[$1]=1;next} FILENAME~/difference-table/{if(FNR>1&&($5 in m))k[$1\"\\t\"$2]=1;next} FNR>1&&(($1\"\\t\"$2) in k)' docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/mechanisms.tsv docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv tests/fixtures/pcg_characters/differences-sheet.tsv tests/fixtures/pcg_characters/differences-import.tsv | awk 'END{print NR}')\" = 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)",
+  "kind": "precondition"
+ },
+ "E4.13b": {
+  "cmd": "test -s docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/mechanisms.tsv && test -s docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv && test \"$(awk -F'\\t' -v id=E4.13b 'FILENAME~/mechanisms/{if(FNR>1&&$2==id)m[$1]=1;next} FILENAME~/difference-table/{if(FNR>1&&($5 in m))k[$1\"\\t\"$2]=1;next} FNR>1&&(($1\"\\t\"$2) in k)' docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/mechanisms.tsv docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv tests/fixtures/pcg_characters/differences-sheet.tsv tests/fixtures/pcg_characters/differences-import.tsv | awk 'END{print NR}')\" = 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)",
+  "kind": "precondition"
+ },
+ "E4.13c": {
+  "cmd": "test -s docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/mechanisms.tsv && test -s docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv && test \"$(awk -F'\\t' -v id=E4.13c 'FILENAME~/mechanisms/{if(FNR>1&&$2==id)m[$1]=1;next} FILENAME~/difference-table/{if(FNR>1&&($5 in m))k[$1\"\\t\"$2]=1;next} FNR>1&&(($1\"\\t\"$2) in k)' docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/mechanisms.tsv docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv tests/fixtures/pcg_characters/differences-sheet.tsv tests/fixtures/pcg_characters/differences-import.tsv | awk 'END{print NR}')\" = 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)",
+  "kind": "precondition"
+ },
+ "E4.13n1": {
+  "cmd": "test -s docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/mechanisms.tsv && test -s docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv && test \"$(awk -F'\\t' -v id=E4.13n1 'FILENAME~/mechanisms/{if(FNR>1&&$2==id)m[$1]=1;next} FILENAME~/difference-table/{if(FNR>1&&($5 in m))k[$1\"\\t\"$2]=1;next} FNR>1&&(($1\"\\t\"$2) in k)' docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/mechanisms.tsv docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv tests/fixtures/pcg_characters/differences-sheet.tsv tests/fixtures/pcg_characters/differences-import.tsv | awk 'END{print NR}')\" = 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)",
+  "kind": "precondition"
+ },
+ "E4.13d": {
+  "cmd": "test -s docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/mechanisms.tsv && test -s docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv && test \"$(awk -F'\\t' -v id=E4.13d 'FILENAME~/mechanisms/{if(FNR>1&&$2==id)m[$1]=1;next} FILENAME~/difference-table/{if(FNR>1&&($5 in m))k[$1\"\\t\"$2]=1;next} FNR>1&&(($1\"\\t\"$2) in k)' docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/mechanisms.tsv docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv tests/fixtures/pcg_characters/differences-sheet.tsv tests/fixtures/pcg_characters/differences-import.tsv | awk 'END{print NR}')\" = 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)",
+  "kind": "precondition"
+ },
+ "E4.13e": {
+  "cmd": "test -s docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/mechanisms.tsv && test -s docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv && test \"$(awk -F'\\t' -v id=E4.13e 'FILENAME~/mechanisms/{if(FNR>1&&$2==id)m[$1]=1;next} FILENAME~/difference-table/{if(FNR>1&&($5 in m))k[$1\"\\t\"$2]=1;next} FNR>1&&(($1\"\\t\"$2) in k)' docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/mechanisms.tsv docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv tests/fixtures/pcg_characters/differences-sheet.tsv tests/fixtures/pcg_characters/differences-import.tsv | awk 'END{print NR}')\" = 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)",
+  "kind": "precondition"
+ },
+ "E4.13k": {
+  "cmd": "test -s docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/mechanisms.tsv && test -s docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv && test \"$(awk -F'\\t' -v id=E4.13k 'FILENAME~/mechanisms/{if(FNR>1&&$2==id)m[$1]=1;next} FILENAME~/difference-table/{if(FNR>1&&($5 in m))k[$1\"\\t\"$2]=1;next} FNR>1&&(($1\"\\t\"$2) in k)' docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/mechanisms.tsv docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv tests/fixtures/pcg_characters/differences-sheet.tsv tests/fixtures/pcg_characters/differences-import.tsv | awk 'END{print NR}')\" = 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)",
+  "kind": "precondition"
+ },
+ "E4.13f": {
+  "cmd": "test -s docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/mechanisms.tsv && test -s docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv && test \"$(awk -F'\\t' -v id=E4.13f 'FILENAME~/mechanisms/{if(FNR>1&&$2==id)m[$1]=1;next} FILENAME~/difference-table/{if(FNR>1&&($5 in m))k[$1\"\\t\"$2]=1;next} FNR>1&&(($1\"\\t\"$2) in k)' docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/mechanisms.tsv docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv tests/fixtures/pcg_characters/differences-sheet.tsv tests/fixtures/pcg_characters/differences-import.tsv | awk 'END{print NR}')\" = 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)",
+  "kind": "precondition"
+ },
+ "E4.13o": {
+  "cmd": "test -s docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/mechanisms.tsv && test -s docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv && test \"$(awk -F'\\t' -v id=E4.13o 'FILENAME~/mechanisms/{if(FNR>1&&$2==id)m[$1]=1;next} FILENAME~/difference-table/{if(FNR>1&&($5 in m))k[$1\"\\t\"$2]=1;next} FNR>1&&(($1\"\\t\"$2) in k)' docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/mechanisms.tsv docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv tests/fixtures/pcg_characters/differences-sheet.tsv tests/fixtures/pcg_characters/differences-import.tsv | awk 'END{print NR}')\" = 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)",
+  "kind": "precondition"
+ },
+ "E4.13j": {
+  "cmd": "test -s docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/mechanisms.tsv && test -s docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv && test \"$(awk -F'\\t' -v id=E4.13j 'FILENAME~/mechanisms/{if(FNR>1&&$2==id)m[$1]=1;next} FILENAME~/difference-table/{if(FNR>1&&($5 in m))k[$1\"\\t\"$2]=1;next} FNR>1&&(($1\"\\t\"$2) in k)' docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/mechanisms.tsv docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv tests/fixtures/pcg_characters/differences-sheet.tsv tests/fixtures/pcg_characters/differences-import.tsv | awk 'END{print NR}')\" = 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)",
+  "kind": "precondition"
+ },
+ "E4.13h": {
+  "cmd": "test -s docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/mechanisms.tsv && test -s docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv && test \"$(awk -F'\\t' -v id=E4.13h 'FILENAME~/mechanisms/{if(FNR>1&&$2==id)m[$1]=1;next} FILENAME~/difference-table/{if(FNR>1&&($5 in m))k[$1\"\\t\"$2]=1;next} FNR>1&&(($1\"\\t\"$2) in k)' docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/mechanisms.tsv docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv tests/fixtures/pcg_characters/differences-sheet.tsv tests/fixtures/pcg_characters/differences-import.tsv | awk 'END{print NR}')\" = 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)",
+  "kind": "precondition"
+ },
+ "E4.13p": {
+  "cmd": "test -s docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/mechanisms.tsv && test -s docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv && test \"$(awk -F'\\t' -v id=E4.13p 'FILENAME~/mechanisms/{if(FNR>1&&$2==id)m[$1]=1;next} FILENAME~/difference-table/{if(FNR>1&&($5 in m))k[$1\"\\t\"$2]=1;next} FNR>1&&(($1\"\\t\"$2) in k)' docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/mechanisms.tsv docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv tests/fixtures/pcg_characters/differences-sheet.tsv tests/fixtures/pcg_characters/differences-import.tsv | awk 'END{print NR}')\" = 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)",
+  "kind": "precondition"
+ },
+ "E4.13q": {
+  "cmd": "test -s docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/mechanisms.tsv && test -s docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv && test \"$(awk -F'\\t' -v id=E4.13q 'FILENAME~/mechanisms/{if(FNR>1&&$2==id)m[$1]=1;next} FILENAME~/difference-table/{if(FNR>1&&($5 in m))k[$1\"\\t\"$2]=1;next} FNR>1&&(($1\"\\t\"$2) in k)' docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/mechanisms.tsv docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv tests/fixtures/pcg_characters/differences-sheet.tsv tests/fixtures/pcg_characters/differences-import.tsv | awk 'END{print NR}')\" = 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)",
+  "kind": "precondition"
+ },
+ "E4.13i": {
+  "cmd": "test -s docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/mechanisms.tsv && test -s docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv && test \"$(awk -F'\\t' -v id=E4.13i 'FILENAME~/mechanisms/{if(FNR>1&&$2==id)m[$1]=1;next} FILENAME~/difference-table/{if(FNR>1&&($5 in m))k[$1\"\\t\"$2]=1;next} FNR>1&&(($1\"\\t\"$2) in k)' docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/mechanisms.tsv docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv tests/fixtures/pcg_characters/differences-sheet.tsv tests/fixtures/pcg_characters/differences-import.tsv | awk 'END{print NR}')\" = 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)",
+  "kind": "precondition"
+ },
+ "E4.13g": {
+  "cmd": "test -s docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/mechanisms.tsv && test -s docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv && test \"$(awk -F'\\t' -v id=E4.13g 'FILENAME~/mechanisms/{if(FNR>1&&$2==id)m[$1]=1;next} FILENAME~/difference-table/{if(FNR>1&&($5 in m))k[$1\"\\t\"$2]=1;next} FNR>1&&(($1\"\\t\"$2) in k)' docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/mechanisms.tsv docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv tests/fixtures/pcg_characters/differences-sheet.tsv tests/fixtures/pcg_characters/differences-import.tsv | awk 'END{print NR}')\" = 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)",
+  "kind": "precondition"
+ },
+ "E4.13l1": {
+  "cmd": "for f in tests/fixtures/pcg_characters/differences-sheet.tsv tests/fixtures/pcg_characters/differences-import.tsv; do test -s \"$f\" || { echo \"missing input $f: not a RED\"; exit 0; }; done; test \"$(awk -F'\\t' 'FNR>1 && $1==\"pf_goldielocks\"' tests/fixtures/pcg_characters/differences-sheet.tsv tests/fixtures/pcg_characters/differences-import.tsv | awk 'END{print NR}')\" = 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)",
+  "kind": "full"
+ },
+ "E4.13l2": {
+  "cmd": "for f in tests/fixtures/pcg_characters/differences-sheet.tsv tests/fixtures/pcg_characters/differences-import.tsv; do test -s \"$f\" || { echo \"missing input $f: not a RED\"; exit 0; }; done; test \"$(awk -F'\\t' 'FNR>1 && $1==\"sf_mechanic_drone\"' tests/fixtures/pcg_characters/differences-sheet.tsv tests/fixtures/pcg_characters/differences-import.tsv | awk 'END{print NR}')\" = 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)",
+  "kind": "full"
+ },
+ "E4.13m": {
+  "cmd": "test -s docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/mechanisms.tsv && test -s docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv && test \"$(awk -F'\\t' -v id=E4.13m 'FILENAME~/mechanisms/{if(FNR>1&&$2==id)m[$1]=1;next} FILENAME~/difference-table/{if(FNR>1&&($5 in m))k[$1\"\\t\"$2]=1;next} FNR>1&&(($1\"\\t\"$2) in k)' docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/mechanisms.tsv docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv tests/fixtures/pcg_characters/differences-sheet.tsv tests/fixtures/pcg_characters/differences-import.tsv | awk 'END{print NR}')\" = 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)",
+  "kind": "precondition"
+ },
+ "E4.13n5": {
+  "cmd": "test -s docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/mechanisms.tsv && test -s docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv && test \"$(awk -F'\\t' -v id=E4.13n5 'FILENAME~/mechanisms/{if(FNR>1&&$2==id)m[$1]=1;next} FILENAME~/difference-table/{if(FNR>1&&($5 in m))k[$1\"\\t\"$2]=1;next} FNR>1&&(($1\"\\t\"$2) in k)' docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/mechanisms.tsv docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv tests/fixtures/pcg_characters/differences-sheet.tsv tests/fixtures/pcg_characters/differences-import.tsv | awk 'END{print NR}')\" = 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)",
+  "kind": "precondition"
+ },
+ "E4.13": {
+  "cmd": "python3 -I scripts/oracle_harness/check_difference_table.py docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv --lists tests/fixtures/pcg_characters --mechanisms docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/mechanisms.tsv --board docs/stc/stc-47-pcgen-import/kanban.md | tail -1 | grep -q '0 rows, 0 mechanisms, 0 cards: OK'",
+  "exit": 1,
+  "line": "FileNotFoundError: [Errno 2] No such file or directory: 'docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv'",
+  "kind": "precondition"
+ },
+ "E4.MC": {
+  "cmd": "test -s docs/stc/stc-47-pcgen-import/artifacts/epic_4/E4.MC_cycle_receipt.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)",
+  "kind": "proxy"
+ },
+ "E7.1": {
+  "cmd": "test \"$(git ls-remote --heads origin | awk '{sub(\"refs/heads/\",\"\",$2); print $2}' | awk '$0 ~ /^stc47\\// || $0==\"stc-47-intake\"' | awk 'END{print NR}')\" = 0 && test \"$(git worktree list | awk '/stc47-|stc-47-intake/' | awk 'END{print NR}')\" = 0 && test -s docs/retro/pcgen-import-retrospective.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)",
+  "kind": "full"
+ },
+ "E7.2": {
+  "cmd": "! grep -q 'placeholder\\|STC-47 INTERIM NOTES' docs/stc/stc-47-pcgen-import/release-notes.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)",
+  "kind": "full"
+ },
+ "E7.3": {
+  "cmd": "awk '/truth-up/ && /STC-47/{t=1} /claims critic/ && /STC-47/{c=1} END{exit !(t && c)}' docs/stc/stc-47-pcgen-import/receipts.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)",
+  "kind": "full"
+ },
+ "E7.4": {
+  "cmd": "test -s docs/stc/stc-47-pcgen-import/artifacts/epic_7/E7.4_cycle_receipt.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)",
+  "kind": "full"
+ },
+ "E7.5": {
+  "cmd": "test \"$(gh pr view tranche-47 --json state -q .state)\" = MERGED",
+  "exit": 1,
+  "line": "no pull requests found for branch \"tranche-47\"",
+  "kind": "full"
+ }
+}

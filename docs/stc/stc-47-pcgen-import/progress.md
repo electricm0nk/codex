@@ -27,6 +27,9 @@ Card counts come from `kanban.md`. Run this in the package folder: `awk -F'|' '$
 ## Run handle
 
 OPERATOR GO: 2026-12-06
+STC-46 SHARED LIST: 20e3962f846d3b31c4927692fcd1a77dc9eb43cc
+
+The STC-46 lead added both entries and the pointer rule on 2026-12-06 (`origin/tranche-46`, `../stc-46-rule-packs/epic-breakdown.md` §0, paragraph "Added 2026-12-06"); the lead verified it with `git merge-base --is-ancestor 20e3962f84 origin/tranche-46` (exit 0).
 
 (The lead writes the Workflow run id and `artifacts/cycle_0/workflow.js` here the moment each run starts. A run
 with parallel lanes is never resumed; a new run starts with `START=<card>`.)
