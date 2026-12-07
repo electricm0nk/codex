@@ -30,7 +30,7 @@ use std::collections::{BTreeMap, HashSet};
 use std::path::{Path, PathBuf};
 
 use equipment_catalog::{
-    built_catalog, list_market, market_category_of, EquipmentCatalogEntryDto, MarketCategory, MarketFilter,
+    built_catalog, is_template, list_market, market_category_of, EquipmentCatalogEntryDto, MarketCategory, MarketFilter,
 };
 use serde_json::json;
 
@@ -59,7 +59,7 @@ fn reason(entry: &EquipmentCatalogEntryDto, first_of_key: bool) -> Option<&'stat
     if entry.key.ends_with(".FORGET") {
         return Some("forget_directive");
     }
-    if entry.cost_gp.is_none() && entry.name == format!("{} (Base)", entry.key) {
+    if is_template(entry) {
         return Some("template");
     }
     if entry.name.starts_with("Codex-Named Unit") {

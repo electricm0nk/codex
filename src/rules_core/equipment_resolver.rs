@@ -602,6 +602,22 @@ mod tests {
 
 
 
+    /// A record cut from a base carries its own name, in the catalog and in the settled corpus the
+    /// printed sheet reads; the base it was cut from stays its `base_item`.
+    #[test]
+    fn a_potion_and_the_darkwood_buckler_carry_their_own_names() {
+        use crate::rules_core::corpus_loader::{load_equipment_corpus, BookCorpusRoot};
+        let roots = [BookCorpusRoot { book_id: "core_rulebook", dir: std::path::Path::new("data/corpus/core_rulebook") }];
+        let corpus = load_equipment_corpus(&roots);
+        for key in ["Potion of Cure Light Wounds", "Potion of Cure Moderate Wounds", "Darkwood Buckler"] {
+            assert_eq!(equipment_catalog_row_by_key(key).map(|row| row.name), Some(key), "catalog name of {key}");
+            let (record, _) = equipment_id_resolve(key, RuleSetId::Crb, &corpus).unwrap_or_else(|| panic!("{key} resolves"));
+            assert_eq!(record.name, key, "settled name of {key}");
+        }
+        let (buckler, _) = equipment_id_resolve("Darkwood Buckler", RuleSetId::Crb, &corpus).unwrap();
+        assert_eq!(buckler.base_item.as_deref(), Some("Light Wooden Shield (Base)"));
+    }
+
     #[test]
     fn equipment_cost_gp_headless_resolve_finds_a_real_item_by_the_legacy_item_prefix() {
         assert_eq!(equipment_cost_gp_headless_resolve("item:longsword"), Some(15.0));

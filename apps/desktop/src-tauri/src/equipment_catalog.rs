@@ -557,7 +557,7 @@ pub fn build_equipment_catalog() -> EquipmentCatalogResponse {
         .collect::<Vec<_>>();
 
     // The approved name for a record whose own name is an unfilled template; a `(Base)` row keeps its
-    // name, which `market_name` and `hidden_from_market` read.
+    // name, which `market_name` reads.
     for entry in &mut entries {
         if !entry.name.ends_with(" (Base)") {
             entry.name = codex::rules_core::display_name::display_name(&entry.key, &entry.name);
@@ -737,17 +737,21 @@ pub(crate) fn market_category_of(entry: &EquipmentCatalogEntryDto) -> Option<Mar
     })
 }
 
-/// A row the Market does not offer. A template (key `Longsword`, named `Longsword (Base)`, no
-/// price) has a priced twin on the shelf, keyed by that name; a `Codex-Named Unit` has no name a
-/// buyer could recognize. The name alone does not make a template: `Holy Avenger` is also named
-/// `Longsword (Base)`, and it is an item of its own.
+/// A row the Market does not offer. A template (key `Longsword`, no price) has a priced twin on
+/// the shelf, keyed `Longsword (Base)`; a `Codex-Named Unit` has no name a buyer could recognize.
+/// The name does not make a template: every row carries its own name, and `Holy Avenger`, cut
+/// from `Longsword (Base)`, is an item of its own.
 fn hidden_from_market(entry: &EquipmentCatalogEntryDto) -> bool {
     // A removal directive, not an item: no price any source can give.
     if entry.key.ends_with(".FORGET") {
         return true;
     }
-    let is_template = entry.cost_gp.is_none() && entry.name == format!("{} (Base)", entry.key);
-    is_template || entry.name.starts_with("Codex-Named Unit")
+    is_template(entry) || entry.name.starts_with("Codex-Named Unit")
+}
+
+/// A row with no price whose priced twin `<key> (Base)` the catalog holds.
+pub(crate) fn is_template(entry: &EquipmentCatalogEntryDto) -> bool {
+    entry.cost_gp.is_none() && codex::rules_core::equipment_resolver::equipment_catalog_row_by_key(&format!("{} (Base)", entry.key)).is_some()
 }
 
 /// The name a Market row shows. On a derived row the catalog's `name` is its base (`Arrows (20)`
