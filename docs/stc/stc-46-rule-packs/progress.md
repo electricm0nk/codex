@@ -44,6 +44,8 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
 
 **Run A closed 2026-12-06** (E2.MC `complete`, `d3016afe29`; checked by the lead from `git log origin/tranche-46`, the receipt and the board). Report, the 1.5 rule and the 7-day rule: `artifacts/epic_0/run-plan.md §8` (no stop). Resume receipt: `artifacts/epic_2/runA_resume_receipt.md`. Next: Run B, a new session, a new run, `START=E3.1`; lane `packa` waits for Q-1 and Q-2 (Q-1 given 2026-12-07: lane `packa` starts with E4.1).
 
+**Run B closed 2026-12-07** (E3.MC, E4.MC, E5.MC `complete`; 19 of 19; checked by the lead from `git log origin/tranche-46`, the receipts, the board and the lane trees). Report, the 1.5 rule and the 7-day rule: `artifacts/epic_0/run-plan.md §9`. **The 1.5 rule fires (Run C: 6 → 16 cards): dispatch is stopped until the operator replies** (`## Operator questions`). Resume receipt: `artifacts/epic_3/runB_resume_receipt.md`. Next: Run C, a new session, a new run, `START=E6.1`.
+
 ## Dispatch log
 
 (One row per dispatched card: card, time, the RED command, its exit code and failing line.)
@@ -160,6 +162,8 @@ The pre-launch questions are `risks-and-open-questions.md §2` (Q-1 to Q-7). Q-3
 `## Operator replies`). **Q-1 (P-4) answered yes on 2026-12-07. Q-2's CI secrets (P-6) set on 2026-12-07. Q-2's local value (P-5) is in the lab vault since 2026-12-07. No pre-launch question is open.** When the keys
 come, the operator runs (the real repo value is given in chat only, never written here):
 `gh secret set PACK_A_REPO --body "$PACK_A_REPO"` and `gh secret set PACK_A_TOKEN --body "$PACK_A_TOKEN"`.
+
+**OPEN, 2026-12-07, the 1.5 rule (`workflow-instruction.md §12.2`).** Run C went from 6 cards to 16 (2.67 times): the three merge checks of Run B found 10 cards for it (E0.7, E0.8, E0.9, E2.10, E3.6, E4.4, E5.7, E5.8, E5.9, E5.10). Looked up first: each is on the board with its section in `epic-breakdown.md`; each closes a gap a receipt listed under "Does not cover"; the projection with them is 366 – 1110 min for Runs C and D, under 7 days (`artifacts/epic_0/run-plan.md §9`). **The question:** may Run C start with all 16 cards? Options: (1) yes, all 16 in Run C, six lanes (the lead's pick); (2) Run C is E6 only, and the 10 found cards are a run of their own before Run D; (3) stop and cut scope. Dispatch waits for the reply.
 
 ## Cycle log
 

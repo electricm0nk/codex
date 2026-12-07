@@ -32,10 +32,10 @@ suite on its own (it ran only inside the full verify).
 
 | Class | Low | High |
 |---|---|---|
-| W: work card; its own targeted tests; low = E2.1's 9 min, high = a card that also runs the quick verify (33 min, rounded up); high raised to 38 at the Run A close (section 8) | 9 | 38 |
+| W: work card; its own targeted tests; low = E2.1's 9 min, high = a card that also runs the quick verify (33 min, rounded up); high raised to 38 at the Run A close (section 8), to 65 at the Run B close (E5.4, section 9) | 9 | 65 |
 | S: screen card; W plus one UI smoke run (182 – 2,568 s) | 12 | 78 |
 | P: print card; W plus the print goldens (104 s) | 11 | 37 |
-| M: merge check; low = E0.MC with a quick verify (33 min), high = the full verify (6,255 s) plus 9 min; high raised to 130 at the Run A close (E2.MC, section 8) | 33 | 130 |
+| M: merge check; low = E0.MC with a quick verify (33 min), high = the full verify (6,255 s) plus 9 min; high raised to 130 at the Run A close (E2.MC, section 8), to 184 at the Run B close (E5.MC, section 9) | 33 | 184 |
 | R: final scan with `verify.sh --release`; not measured: low = the full verify plus 9 min, high = twice that | 113 | 226 |
 | X: PR, merge and publish watch; W plus the PR check (4,408 s) plus the publish (3,475 – 4,399 s) | 140 | 182 |
 
@@ -100,6 +100,18 @@ the projection command below asserts that).
 | E7.3 | D | W | main | todo |
 | E7.4 | D | W | main | todo |
 | E7.5 | D | X | main | todo |
+| E2.8 | B | W | checker | complete; found by E3.1 in Run B |
+| E2.9 | B | W | checker | complete; found by E4.1 in Run B |
+| E0.7 | C | W | main | todo; found by E4.MC |
+| E0.8 | C | W | main | todo; found by E3.MC |
+| E0.9 | C | W | main | todo; found by E3.MC |
+| E2.10 | C | W | checker | todo; found by E3.MC |
+| E3.6 | C | W | engine | todo; found by E3.MC |
+| E4.4 | C | W | packa | todo; found by E4.MC |
+| E5.7 | C | M | import | todo; found by E5.MC; holds `gate`; class M is a bracket for a wait on a CI run on two more systems, an **estimate** |
+| E5.8 | C | S | import | todo; found by E5.MC |
+| E5.9 | C | W | import | todo; found by E5.MC; holds `landing` |
+| E5.10 | C | S | import | todo; found by E5.MC |
 
 ## 4. Projection per run
 
@@ -252,3 +264,80 @@ The work left is under 7 days: no stop. The table of section 4 is the E0.P recor
   `python3 scripts/test_inventory.py check` after its rebase.
 - Not covered: 0 of 17 Run B cards have a measured twin of their own kind (a new crate, the Pack A repo, screens);
   the full verify has not run green on the tree at `d3016afe29` (49 of 53 stages last ran at `bad917cf3a`).
+
+## 9. Run B report and the re-measured projection (the lead, 2026-12-07, at the Run B close)
+
+Written by the lead after E3.MC, E4.MC and E5.MC returned `complete` (`origin/tranche-46` at `7481e657f4`). The
+MCs were told not to edit this file.
+
+### 9.1 Run B report
+
+| Figure | Value | Command |
+|---|---|---|
+| Run B cards complete | 19 of 19 (17 at the start; E2.8 and E2.9 were found inside the run) | `awk -F'\|' '$10 ~ /^ B *$/ {n++; if ($5 ~ /^ complete *$/) c++} END{print c" of "n}' docs/stc/stc-46-rule-packs/kanban.md` |
+| Board | 66 cards: 45 complete, 21 todo | `awk -F'\|' '$2 ~ /^ (C\|E)[0-9]/ {n++; s[$5]++} END{print n; for (k in s) print k, s[k]}' docs/stc/stc-46-rule-packs/kanban.md` |
+| Cards added in Run B | 12: E2.8, E2.9 (done in Run B); E0.7, E0.8, E0.9, E2.10, E3.6, E4.4, E5.7, E5.8, E5.9, E5.10 (Run C) | the same `awk`; section 3 |
+| Run B wall clock | 508 min (8.5 h), `ed6b3528c7` 08:23 to `7481e657f4` 16:51; an **estimate** (commit times). Inside it: lane `packa` stood from 10:59 to 14:01 for the operator's ruling on E4.1 (182 min), and E2.9 lost one run | `git log --format='%h %cd' --date=format:%H:%M ed6b3528c7^..7481e657f4` |
+| Workflow runs | 4: `wf_46ded78e-a0a` (rB), `wf_7f9e21b9-5f2` (rB2), `wf_826a4587-a43` (rB3), `wf_3de979cb-6ce` (rB4) | `progress.md ## Run handle` |
+| Full verify | 53 PASS of 53 stages, 0 `test result: FAILED` lines, 2 runs on guest test-01: at `af90d55f98` (E5.MC) and at `47aab7f89a` (E3.MC; 7,165 s with the guest reset). This also covers the 49 stages not re-run at the Run A close | E3.MC and E5.MC receipts, rows "The full verify" |
+| Quick verify | 1,591 – 1,958 s on a guest (6 runs); 4,912 s local with both guests held (1 run, E4.MC) | E4.MC receipt, "For the Run C projection" |
+| Pack A | release `v0.2.0`, 1 pack asset, the checker gives 0 errors; `v0.1.0` kept; 11 of 11 derived values that hold a formula compute (the card said 13: + 1 added, − 3 made text-only by ruling (a)) | E4.3, E4.MC, E3.5 receipts; the lead: `gh release view v0.2.0 --json assets -q '.assets \| length'` in the Pack A checkout prints 1 |
+| G-K, three ranges | exit 0, 0, 0 | the three commands of `acceptance-and-verification.md` G-K, output not printed |
+| Lane trees | 0 dirty lines in each of `stc46-engine`, `-packa`, `-import`, `-checker` | `git -C .worktrees/stc46-<lane> status --porcelain \| awk 'END{print NR}'` |
+
+The lead's return checks (`workflow-instruction.md §2.2`): 19 of 19 receipts hold the rows `closure check`, `RED`,
+`Does not cover`; 18 of 19 board rows hold a SHA that is an ancestor of `origin/tranche-46` (14) or of the Pack A
+repo's `main` (4 rows, E4.1 – E4.MC, 3 SHAs); 18 of 19 have `files_you_own.txt`. **The one short row is E5.6:** its row
+says "(this commit)" with no SHA, and `artifacts/epic_5/e5.6/files_you_own.txt` is absent (its receipt gives the
+closure list in words). Its code commit is `af90d55f98`, an ancestor of `origin/tranche-46`. Card E0.7 (Run C)
+makes this check refuse such a return.
+
+### 9.2 The 1.5 rule and the 7-day rule (`workflow-instruction.md §12.2`)
+
+Each ratio is the Run B measure over the figure this plan held at the Run A close (section 8).
+
+| Figure | Run A close | Run B | Ratio | Over 1.5? |
+|---|---|---|---|---|
+| Cards on the board | 54 | 66 | 1.22 | no |
+| Cards in Run B | 17 | 19 | 1.12 | no |
+| **Cards in Run C** | 6 | 16 | **2.67** | **yes** |
+| Run B wall clock against its working figure | 568 min | 508 min | 0.89 | no |
+| Full verify | 6,689 s | 7,165 s | 1.07 | no |
+| Quick verify on a guest (high) | 1,864 s | 1,958 s | 1.05 | no |
+| Quick verify, local with both guests held | 1,864 s | 4,912 s | 2.64 | yes (1 run; not the door's first path) |
+| Class W high | 38 min | 65 min (E5.4, `a322412d5d` 09:09 to `d92c8df0bd` 10:14; an estimate, cargo waits inside) | 1.71 | yes |
+| Class M high | 130 min | 184 min (E5.MC, `af90d55f98` 12:14 to `70541ff9b4` 15:18; an estimate) | 1.42 | no |
+| Class S high | 78 min | 60 min (E5.5) | 0.77 | no |
+
+**The 1.5 rule fires** on the Run C card count (and on two time figures). The lead stops dispatch: Run C does not
+start until the operator replies to the question in `progress.md ## Operator questions`. Classes W and M take the
+Run B highs (section 2).
+
+7-day rule: the command of section 4, run at this commit with the new bands and the 12 new rows, prints:
+
+| Run | Cards | Not complete | Low | High |
+|---|---|---|---|---|
+| 0, A, B | 45 | 0 | 0 min | 0 min |
+| C | 16 | 16 | 86 min (1.4 h) | 507 min (8.4 h) |
+| D | 5 | 5 | 280 min (4.7 h) | 603 min (10.1 h) |
+| C – D | 21 | 21 | 366 min (6.1 h) | 1110 min (18.5 h; 0.77 days) |
+
+The work left is under 7 days: no 7-day stop.
+
+### 9.3 Run C, re-measured (an **estimate**)
+
+- Cards (16): E6.1 – E6.5, E6.MC (lane `character`); E5.7 – E5.10 (lane `import`); E0.7 – E0.9 (lane `main`);
+  E2.10 (lane `checker`); E3.6 (lane `engine`); E4.4 (lane `packa`). Six lanes; `START=E6.1`.
+- Model figure: 86 – 507 min. Not in the model, added by hand: Run B ran 508 min where the model's high was 438
+  (1.16), most of it one operator wait and cargo waits; six lanes on 3 cargo slots wait more than three did. Working
+  figure for Run C: **1.4 h to about 12 h** (507 × 1.16 = 588, plus one M of 130 for a slot collision = 718 min).
+- STC-47 is paused until 2026-12-09 (its `progress.md ## Pause`), so before that date Run C has the 3 cargo slots
+  and both guests to itself.
+- For the Run C dispatch: E6.5 holds E3.5's gap (no Pack A character wears armor through the creation steps: 0 of 7
+  pick lists pick an `item`); E5.7 holds `gate` and so does E6.5: they are serial on that token; two baseline
+  floors are stale (desktop 1578 → 1598, frontend files 231 → 233), for the next card that holds `gate`; a second
+  run that names a card another live run holds makes a duplicate dispatch (Run B: E3.MC, E4.MC), so each run's
+  `only` list must not overlap a live run's.
+- Not covered: 0 of 16 Run C cards have a measured twin of their own kind beyond W, S and M (a saved shape, the
+  print, a CI run on two more systems); E5.7's class is a bracket, not a measure.
+
