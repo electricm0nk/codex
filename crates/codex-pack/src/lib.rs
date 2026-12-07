@@ -1413,6 +1413,13 @@ pub fn check_links(pack: &Pack) -> Result<(), Vec<LinkError>> {
                                     record: label.clone(),
                                     field: field.clone(),
                                 });
+                            } else if !condition && s.last() == Some(&"when") {
+                                errors.push(LinkError::Formula {
+                                    member: member.clone(),
+                                    record: label.clone(),
+                                    field: field.clone(),
+                                    reason: "an effect's when is a condition and needs one comparison",
+                                });
                             }
                             formula_names(text)
                         }

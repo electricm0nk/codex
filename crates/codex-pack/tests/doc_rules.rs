@@ -138,6 +138,13 @@ fn a_comparison_outside_a_when_is_one_error() {
 }
 
 #[test]
+fn a_when_with_no_comparison_is_one_error() {
+    let lines = planted("derived_value.json", when("Oil.current"));
+    one_error_at(&lines, "derived_value.json", "effects/0/when");
+    assert!(lines[0].contains("comparison"), "{}", lines[0]);
+}
+
+#[test]
 fn a_value_named_by_a_function_name_or_a_die_is_one_error() {
     for abbr in ["ceil", "d6"] {
         let lines = fourth_ability(abbr);
