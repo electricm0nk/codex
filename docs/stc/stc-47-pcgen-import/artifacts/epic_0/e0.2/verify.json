@@ -1,0 +1,6 @@
+{"sha":"1aac05b99d92b6795d7505eebe5a954948ba8625","host":"local","runs":[
+{"cmd":"python3 -m unittest scripts/tests/test_trait_census.py","exit":0,"line":"Ran 5 tests ... OK"},
+{"cmd":"python3 scripts/oracle_harness/trait_census.py --samples $CODEX_SAMPLE_DIR --operator $CODEX_OPERATOR_PCG --check","exit":0,"line":"traits named: 22 (distinct), held: 17, missing: 5, files read: 93 of 93 (93 listed before the real-path dedupe)"},
+{"cmd":"python3 scripts/test_inventory.py check","exit":0,"line":"ok: 1373 units = 1373 inventory rows"},
+{"cmd":"bash scripts/verify.sh --quick (local, 560 s cap)","exit":124,"line":"39 stages PASS (through frontend-typecheck); class-dump (cargo run) cut off by the cap, not a failure; no stage FAILED","log":"docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.2/verify-quick.log"}
+],"not_covered":"the quick set's remaining stages after class-dump did not run; a Python-only change reaches none of them"}
