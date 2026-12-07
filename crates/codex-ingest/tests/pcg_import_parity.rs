@@ -494,6 +494,9 @@ fn compare(pcgen: &BTreeMap<String, String>, codex: &BTreeMap<String, String>) -
         // PCGen's export leaves out a trained-only skill with no ranks (`VIEW=VISIBLE_EXPORT`); Codex
         // prints it untrained. The two say the same thing.
         .filter(|(f, p, c)| !(f.starts_with("skill.") && p == "absent" && c == "untrained"))
+        // PCGen exports no proficiency group for a weapon whose record carries none of the game mode's
+        // weapon categories (it prints `Non-Standard`), so there is nothing to compare the record's with.
+        .filter(|(f, p, _)| !(f.ends_with(".proficiency") && p == "absent"))
         .collect()
 }
 
@@ -699,6 +702,7 @@ fn pcg_import_parity_a_proficiency_part_that_differs_is_a_difference() {
     assert!(compared.contains(&("weapon.freeze_glacial_ray.proficiency".to_owned(), "smallarms".to_owned(), "longarms".to_owned())), "{compared:?}");
     let (unexported, _) = pcgen_view("weapon.Freeze ray, glacial=+15|damage=5d4+10|category=Non-Standard-Ranged\n", true);
     assert!(!unexported.contains_key("weapon.freeze_glacial_ray.proficiency"), "{unexported:?}");
+    assert!(!compare(&unexported, &view(&[("weapon.freeze_glacial_ray.proficiency", "longarms")])).iter().any(|(f, _, _)| f.ends_with(".proficiency")));
 }
 
 #[test]
