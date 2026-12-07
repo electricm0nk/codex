@@ -181,8 +181,6 @@ pub fn record_check(app_data_dir: &Path, pack_id: &str, error: Option<&str>) -> 
 }
 
 /// Loads a stored pack that passes the checker; a pack that fails is refused with its errors.
-// Its first non-test caller is the pack adapter (E6.1).
-#[cfg_attr(not(test), allow(dead_code))]
 pub fn load(app_data_dir: &Path, pack_id: &str) -> Result<codex_pack::Pack, Vec<String>> {
     if !is_pack_id(pack_id) {
         return Err(vec![format!("`{pack_id}` is not a pack id.")]);

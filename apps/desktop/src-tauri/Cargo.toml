@@ -31,6 +31,8 @@ tauri-plugin-dialog = "2"
 codex = { path = "../../.." }
 # The rule-pack checker (decisions.md D-6): the pack store checks every pack with it.
 codex-pack = { path = "../../../crates/codex-pack" }
+# The formula-sheet engine (decisions.md D-7): a pack character's explanation rows.
+formula-sheet = { path = "../../../crates/formula-sheet" }
 # SD-39 E8.1 (`decisions.md §4`, operator rulings R1/R2): the sheet PDF is typeset by Typst used as
 # a library. Pinned to the exact release E8.1 recorded (`technical-design.md §1`).
 typst = "=0.15.1"

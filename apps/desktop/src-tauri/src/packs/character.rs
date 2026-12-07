@@ -1,0 +1,579 @@
+//! A pack character (technical-design §7.7, decisions.md D-13): made by the pack's build steps,
+//! computed by the formula-sheet engine, saved as one file `pack-characters/<character_id>.json`
+//! in the app's data folder. The save names the pack in `game_system` and carries
+//! `pack: {id, version, rules_version}`. A pack character is kept apart from the characters root,
+//! so no earlier save is read or written by this module (R-9). On load the character follows the
+//! newest stored pack (decisions.md §4.2): a record it names that the pack no longer has becomes a
+//! warning row on that line, never a crash.
+
+use std::collections::BTreeMap;
+use std::fs;
+use std::path::{Path, PathBuf};
+use std::time::{SystemTime, UNIX_EPOCH};
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+use tauri::Manager;
+
+use codex::campaign::folder;
+use formula_sheet::{Character, Row};
+
+use super::store;
+
+const CHARACTERS_DIR: &str = "pack-characters";
+/// The pack-character file's own version; a later change of its shape raises it.
+const PACK_CHARACTER_SCHEMA_VERSION: u16 = 1;
+
+/// The pack a character was saved with (D-13).
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct PackRef {
+    pub id: String,
+    pub version: String,
+    pub rules_version: String,
+}
+
+/// What the player chose: each ability's value, the records picked at each pick list (and bought
+/// at a `kit_or_money` piece) by the piece's name, each track's current side, and each text box.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Choices {
+    pub abilities: BTreeMap<String, i64>,
+    pub picks: BTreeMap<String, Vec<String>>,
+    pub track_current: BTreeMap<String, i64>,
+    pub texts: BTreeMap<String, String>,
+}
+
+/// The saved pack character: the file's content and the commands' character.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct PackCharacter {
+    pub schema_version: u16,
+    pub character_id: String,
+    pub display_label: String,
+    /// Unix seconds of the last save; 0 before the first.
+    pub saved_at: u64,
+    /// The pack id (D-13).
+    pub game_system: String,
+    pub pack: PackRef,
+    pub choices: Choices,
+}
+
+/// One build step's answers. `method` names the value piece used when a step offers two or more
+/// (build-steps.md "Values: one method of several"); `values` are by target name; `picks` and
+/// `texts` by piece name. A `kit_or_money` piece is answered by `texts[piece] = "kit"`, or by the
+/// records bought in `picks[piece]`.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct StepAnswer {
+    pub method: Option<String>,
+    pub values: BTreeMap<String, i64>,
+    pub picks: BTreeMap<String, Vec<String>>,
+    pub texts: BTreeMap<String, String>,
+}
+
+/// A character with its explanation rows (missing-record warning rows last) and one line per
+/// value the engine could not compute.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct PackView {
+    pub character: PackCharacter,
+    pub rows: Vec<Row>,
+    pub errors: Vec<String>,
+}
+
+/// A loaded pack's records and its manifest's `{id, version, rules_version}` and name.
+struct LoadedPack {
+    records: Vec<Value>,
+    pack: PackRef,
+    name: String,
+}
+
+fn str_of<'a>(v: &'a Value, key: &str) -> Option<&'a str> {
+    v.get(key).and_then(Value::as_str)
+}
+
+/// Every record of the pack: each top-level `<kind>.json` member but the manifest (the checker's
+/// record members).
+fn records_of(pack: &codex_pack::Pack) -> Vec<Value> {
+    pack.members
+        .iter()
+        .filter(|(m, _)| m.as_str() != codex_pack::MANIFEST && !m.contains('/') && m.ends_with(".json"))
+        .filter_map(|(_, b)| serde_json::from_slice::<Value>(b).ok())
+        .flat_map(|v| v.as_array().cloned().unwrap_or_default())
+        .collect()
+}
+
+fn load_pack(app_data_dir: &Path, pack_id: &str) -> Result<LoadedPack, Vec<String>> {
+    let pack = store::load(app_data_dir, pack_id)?;
+    let manifest = codex_pack::check_manifest(&pack).map_err(|errors| errors.iter().map(ToString::to_string).collect::<Vec<_>>())?;
+    let text = |field: &str| str_of(&manifest, field).unwrap_or_default().to_string();
+    Ok(LoadedPack {
+        records: records_of(&pack),
+        pack: PackRef { id: text("pack_id"), version: text("version"), rules_version: text("rules_version") },
+        name: text("name"),
+    })
+}
+
+/// The record names a piece's `from` or `targets` names: every record of a kind, or the records
+/// pointed at that the pack has.
+fn source_names<'a>(records: &'a [Value], source: Option<&Value>) -> Vec<&'a str> {
+    let has = |kind: &str, name: Option<&str>| {
+        records
+            .iter()
+            .filter(move |r| str_of(r, "kind") == Some(kind) && name.is_none_or(|n| str_of(r, "name") == Some(n)))
+            .filter_map(|r| str_of(r, "name"))
+            .collect::<Vec<_>>()
+    };
+    match source {
+        Some(Value::Array(pointers)) => pointers.iter().flat_map(|p| str_of(p, "kind").map(|k| has(k, str_of(p, "name"))).unwrap_or_default()).collect(),
+        Some(s) => str_of(s, "kind").map(|k| has(k, None)).unwrap_or_default(),
+        None => vec![],
+    }
+}
+
+fn steps(records: &[Value]) -> impl Iterator<Item = &Value> {
+    records.iter().filter(|r| str_of(r, "kind") == Some("creation_step"))
+}
+
+fn pieces(step: &Value) -> impl Iterator<Item = &Value> {
+    step.get("pieces").and_then(Value::as_array).into_iter().flatten()
+}
+
+fn int(v: Option<&Value>) -> Option<i64> {
+    v.and_then(Value::as_f64).map(|f| f as i64)
+}
+
+/// A point-buy value's cost: the `cost` table's row for the value (first column the value, second
+/// the points), or each step above `range.min` costs 1.
+fn point_cost(records: &[Value], piece: &Value, value: i64) -> Option<i64> {
+    let min = int(piece.pointer("/range/min")).unwrap_or(0);
+    let Some(cost) = piece.get("cost") else { return Some(value - min) };
+    let table = records.iter().find(|r| str_of(r, "kind") == str_of(cost, "kind") && str_of(r, "name") == str_of(cost, "name"))?;
+    table.get("rows")?.as_array()?.iter().find(|row| int(row.get(0)) == Some(value)).and_then(|row| int(row.get(1)))
+}
+
+/// Applies one build step's answers to `choices`: every pick list (but an optional one left
+/// empty), one value method and every `kit_or_money` piece must be answered, each within what
+/// the pack allows. Returns every refusal, not the first; on any, `choices` is unchanged.
+pub fn apply_step(records: &[Value], choices: &Choices, step_name: &str, answer: &StepAnswer) -> Result<Choices, Vec<String>> {
+    let Some(step) = steps(records).find(|s| str_of(s, "name") == Some(step_name)) else {
+        return Err(vec![format!("{step_name}: the pack has no build step of that name.")]);
+    };
+    let mut out = choices.clone();
+    let mut errors = vec![];
+    let value_pieces: Vec<&Value> = pieces(step).filter(|p| matches!(str_of(p, "piece"), Some("point_buy" | "array_assignment" | "rolled_value"))).collect();
+    let method = match (&answer.method, value_pieces.as_slice()) {
+        (Some(m), _) => value_pieces.iter().find(|p| str_of(p, "name") == Some(m.as_str())).copied().or_else(|| {
+            errors.push(format!("{step_name}: {m} is not a value method of this step."));
+            None
+        }),
+        (None, [only]) => Some(*only),
+        (None, []) => None,
+        (None, _) => {
+            errors.push(format!("{step_name}: name the value method used."));
+            None
+        }
+    };
+    for piece in pieces(step) {
+        let (Some(kind), Some(name)) = (str_of(piece, "piece"), str_of(piece, "name")) else { continue };
+        let at = format!("{step_name}: {name}");
+        match kind {
+            "text_box" => {
+                if let Some(text) = answer.texts.get(name) {
+                    out.texts.insert(name.to_string(), text.clone());
+                }
+            }
+            "pick_list" => {
+                let chosen = answer.picks.get(name).cloned().unwrap_or_default();
+                let count = int(piece.get("count")).unwrap_or(1) as usize;
+                let optional = piece.get("optional").and_then(Value::as_bool).unwrap_or(false);
+                if chosen.len() != count && !(optional && chosen.is_empty()) {
+                    errors.push(format!("{at}: pick {count}, not {}.", chosen.len()));
+                }
+                let offered = source_names(records, piece.get("from"));
+                errors.extend(chosen.iter().filter(|c| !offered.contains(&c.as_str())).map(|c| format!("{at}: {c} is not on this list.")));
+                out.picks.insert(name.to_string(), chosen);
+            }
+            "kit_or_money" => match (answer.texts.get(name).map(String::as_str), answer.picks.get(name)) {
+                (Some("kit"), None) => {
+                    out.texts.insert(name.to_string(), "kit".to_string());
+                    out.picks.remove(name);
+                }
+                (None, Some(bought)) => {
+                    let money = piece.get("money");
+                    let mut spent = 0.0;
+                    let mut per_kind: BTreeMap<&str, i64> = BTreeMap::new();
+                    for b in bought {
+                        match records.iter().find(|r| str_of(r, "name") == Some(b.as_str()) && r.get("price").is_some()) {
+                            Some(r) => {
+                                spent += r.get("price").and_then(Value::as_f64).unwrap_or(0.0);
+                                *per_kind.entry(str_of(r, "kind").unwrap_or_default()).or_default() += 1;
+                            }
+                            None => errors.push(format!("{at}: {b} is no record with a price.")),
+                        }
+                    }
+                    let amount = money.and_then(|m| m.get("amount")).and_then(Value::as_f64).unwrap_or(0.0);
+                    if spent > amount {
+                        errors.push(format!("{at}: costs {spent}, over the {amount} to spend."));
+                    }
+                    for limit in money.and_then(|m| m.get("buys")).and_then(Value::as_array).into_iter().flatten() {
+                        let (Some(k), Some(most)) = (str_of(limit, "kind"), int(limit.get("count"))) else { continue };
+                        if per_kind.get(k).copied().unwrap_or(0) > most {
+                            errors.push(format!("{at}: buys more than {most} of {k}."));
+                        }
+                    }
+                    out.texts.remove(name);
+                    out.picks.insert(name.to_string(), bought.clone());
+                }
+                _ => errors.push(format!("{at}: take the kit or buy with the money, one of the two.")),
+            },
+            _ => {}
+        }
+    }
+    if let Some(piece) = method {
+        let name = str_of(piece, "name").unwrap_or_default();
+        let at = format!("{step_name}: {name}");
+        let targets = source_names(records, piece.get("targets"));
+        let (min, max) = (int(piece.pointer("/range/min")), int(piece.pointer("/range/max")));
+        for (target, value) in &answer.values {
+            if !targets.contains(&target.as_str()) {
+                errors.push(format!("{at}: {target} is not a target of this method."));
+            }
+            if min.is_some_and(|m| *value < m) || max.is_some_and(|m| *value > m) {
+                errors.push(format!("{at}: {target} {value} is outside {}..{}.", min.unwrap_or(i64::MIN), max.unwrap_or(i64::MAX)));
+            }
+        }
+        match str_of(piece, "piece") {
+            Some("point_buy") => {
+                errors.extend(targets.iter().filter(|t| !answer.values.contains_key(**t)).map(|t| format!("{at}: {t} has no value.")));
+                let points = int(piece.get("points")).unwrap_or(0);
+                let costs: Option<Vec<i64>> = answer.values.values().map(|v| point_cost(records, piece, *v)).collect();
+                match costs.map(|c| c.iter().sum::<i64>()) {
+                    Some(spent) if spent > points => errors.push(format!("{at}: spends {spent} points, over the {points}.")),
+                    Some(_) => {}
+                    None => errors.push(format!("{at}: a value has no cost in the cost table.")),
+                }
+            }
+            Some("array_assignment") => {
+                let mut given: Vec<i64> = answer.values.values().copied().collect();
+                let mut fixed: Vec<i64> = piece.get("values").and_then(Value::as_array).into_iter().flatten().filter_map(|v| int(Some(v))).collect();
+                given.sort_unstable();
+                fixed.sort_unstable();
+                if given != fixed {
+                    errors.push(format!("{at}: place each of the values {fixed:?} once."));
+                }
+            }
+            _ => {
+                let count = int(piece.get("count")).unwrap_or(1) as usize;
+                if answer.values.len() != count {
+                    errors.push(format!("{at}: type {count} values, not {}.", answer.values.len()));
+                }
+            }
+        }
+        out.abilities.extend(answer.values.clone());
+    }
+    if errors.is_empty() { Ok(out) } else { Err(errors) }
+}
+
+/// The character's rows from the pack. A record the character names that the pack lacks (a picked
+/// record, an ability, a track) is left out of the engine's input and becomes a warning row on its
+/// line: id `<line>.warning.<n>`, value `warning`.
+pub fn compute(records: &[Value], pack_label: &str, choices: &Choices) -> (Vec<Row>, Vec<String>) {
+    let named = |kind: &str, name: &str| records.iter().any(|r| str_of(r, "kind") == Some(kind) && str_of(r, "name") == Some(name));
+    let mut warnings: Vec<Row> = vec![];
+    let mut warn = |line: &str, missing: &str| {
+        let n = warnings.iter().filter(|w| w.id.starts_with(&format!("{line}.warning."))).count() + 1;
+        warnings.push(Row {
+            id: format!("{line}.warning.{n}"),
+            label: format!("{missing} is not in {pack_label}"),
+            value: "warning".to_string(),
+            parts: vec![],
+        });
+    };
+    let mut character = Character::default();
+    for (ability, value) in &choices.abilities {
+        if named("ability", ability) {
+            character.abilities.insert(ability.clone(), *value);
+        } else {
+            warn(ability, ability);
+        }
+    }
+    for (track, value) in &choices.track_current {
+        if named("track", track) {
+            character.track_current.insert(track.clone(), *value);
+        } else {
+            warn(track, track);
+        }
+    }
+    let list_pieces: Vec<&Value> = steps(records).flat_map(pieces).filter(|p| matches!(str_of(p, "piece"), Some("pick_list" | "kit_or_money"))).collect();
+    for (list, chosen) in &choices.picks {
+        let piece = list_pieces.iter().find(|p| str_of(p, "name") == Some(list.as_str()));
+        let mut kept = vec![];
+        for c in chosen {
+            let found = match piece {
+                Some(p) if str_of(p, "piece") == Some("pick_list") => source_names(records, p.get("from")).contains(&c.as_str()),
+                Some(_) => records.iter().any(|r| str_of(r, "name") == Some(c.as_str())),
+                None => false,
+            };
+            if found {
+                kept.push(c.clone());
+            } else {
+                warn(list, c);
+            }
+        }
+        character.picks.insert(list.clone(), kept);
+    }
+    let sheet = formula_sheet::pack_rows(records, &character);
+    let mut rows = sheet.rows;
+    rows.extend(warnings);
+    (rows, sheet.errors)
+}
+
+fn view(loaded: &LoadedPack, character: PackCharacter) -> PackView {
+    let (rows, errors) = compute(&loaded.records, &format!("{} {}", loaded.name, loaded.pack.version), &character.choices);
+    PackView { character, rows, errors }
+}
+
+fn characters_dir(app_data_dir: &Path) -> PathBuf {
+    app_data_dir.join(CHARACTERS_DIR)
+}
+
+/// A character id never reaches a path unless it is lowercase letters, digits and dashes.
+fn character_path(app_data_dir: &Path, character_id: &str) -> Result<PathBuf, Vec<String>> {
+    let b = character_id.as_bytes();
+    let ok = (1..=64).contains(&b.len()) && b[0] != b'-' && b.iter().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || *c == b'-');
+    ok.then(|| characters_dir(app_data_dir).join(format!("{character_id}.json"))).ok_or_else(|| vec![format!("`{character_id}` is not a character id.")])
+}
+
+/// A new character of a stored pack that passes the checker, with no choices yet.
+pub fn new_character(app_data_dir: &Path, pack_id: &str) -> Result<PackView, Vec<String>> {
+    let loaded = load_pack(app_data_dir, pack_id)?;
+    let character = PackCharacter {
+        schema_version: PACK_CHARACTER_SCHEMA_VERSION,
+        character_id: uuid::Uuid::new_v4().to_string(),
+        display_label: String::new(),
+        saved_at: 0,
+        game_system: loaded.pack.id.clone(),
+        pack: loaded.pack.clone(),
+        choices: Choices::default(),
+    };
+    Ok(view(&loaded, character))
+}
+
+pub fn apply_character_step(app_data_dir: &Path, mut character: PackCharacter, step: &str, answer: &StepAnswer) -> Result<PackView, Vec<String>> {
+    let loaded = load_pack(app_data_dir, &character.game_system)?;
+    character.choices = apply_step(&loaded.records, &character.choices, step, answer)?;
+    Ok(view(&loaded, character))
+}
+
+pub fn compute_character(app_data_dir: &Path, character: PackCharacter) -> Result<PackView, Vec<String>> {
+    let loaded = load_pack(app_data_dir, &character.game_system)?;
+    Ok(view(&loaded, character))
+}
+
+/// Saves the character as `pack-characters/<character_id>.json`, stamped with the stored pack's
+/// `{id, version, rules_version}` and the time.
+pub fn save_character(app_data_dir: &Path, mut character: PackCharacter) -> Result<PackView, Vec<String>> {
+    let path = character_path(app_data_dir, &character.character_id)?;
+    let loaded = load_pack(app_data_dir, &character.game_system)?;
+    character.schema_version = PACK_CHARACTER_SCHEMA_VERSION;
+    character.pack = loaded.pack.clone();
+    character.saved_at = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
+    let json = serde_json::to_vec_pretty(&character).map_err(|err| vec![err.to_string()])?;
+    fs::create_dir_all(characters_dir(app_data_dir)).map_err(|err| vec![format!("{}: {err}", characters_dir(app_data_dir).display())])?;
+    folder::write_atomic(&path, &json).map_err(|err| vec![err.message])?;
+    Ok(view(&loaded, character))
+}
+
+/// Loads a saved character against the newest stored copy of its pack (decisions.md §4.2).
+pub fn load_character(app_data_dir: &Path, character_id: &str) -> Result<PackView, Vec<String>> {
+    let path = character_path(app_data_dir, character_id)?;
+    let bytes = fs::read(&path).map_err(|err| vec![format!("{}: {err}", path.display())])?;
+    let character: PackCharacter = serde_json::from_slice(&bytes).map_err(|err| vec![format!("{}: {err}", path.display())])?;
+    if character.schema_version > PACK_CHARACTER_SCHEMA_VERSION {
+        return Err(vec![format!("{}: saved by a newer app (version {}). Update the app.", path.display(), character.schema_version)]);
+    }
+    compute_character(app_data_dir, character)
+}
+
+fn app_data(app: &tauri::AppHandle) -> Result<PathBuf, Vec<String>> {
+    app.path().app_data_dir().map_err(|err| vec![format!("could not resolve app data directory: {err}")])
+}
+
+#[tauri::command]
+pub fn pack_new_character(app: tauri::AppHandle, pack_id: String) -> Result<PackView, Vec<String>> {
+    new_character(&app_data(&app)?, &pack_id)
+}
+
+#[tauri::command]
+pub fn pack_apply_step(app: tauri::AppHandle, character: PackCharacter, step: String, answer: StepAnswer) -> Result<PackView, Vec<String>> {
+    apply_character_step(&app_data(&app)?, character, &step, &answer)
+}
+
+#[tauri::command]
+pub fn pack_compute(app: tauri::AppHandle, character: PackCharacter) -> Result<PackView, Vec<String>> {
+    compute_character(&app_data(&app)?, character)
+}
+
+#[tauri::command]
+pub fn pack_save_character(app: tauri::AppHandle, character: PackCharacter) -> Result<PackView, Vec<String>> {
+    save_character(&app_data(&app)?, character)
+}
+
+#[tauri::command]
+pub fn pack_load_character(app: tauri::AppHandle, character_id: String) -> Result<PackView, Vec<String>> {
+    load_character(&app_data(&app)?, &character_id)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::packs::store::tests::{copy_tree, example_dir, scratch};
+    use crate::packs::store::{SourceKind, store as store_pack};
+
+    fn expected() -> Value {
+        serde_json::from_slice(&fs::read(example_dir().join("../example_expected_rows.json")).unwrap()).unwrap()
+    }
+
+    fn answer(values: &[(&str, i64)], picks: &[(&str, &[&str])], texts: &[(&str, &str)]) -> StepAnswer {
+        StepAnswer {
+            method: None,
+            values: values.iter().map(|(k, v)| (k.to_string(), *v)).collect(),
+            picks: picks.iter().map(|(k, v)| (k.to_string(), v.iter().map(|s| s.to_string()).collect())).collect(),
+            texts: texts.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect(),
+        }
+    }
+
+    /// The example pack's sample character (docs/packs/example_expected_rows.json), made through
+    /// both of the pack's build steps.
+    fn sample(app: &Path) -> PackView {
+        let new = new_character(app, "lantern-road").expect("a new character of a stored pack");
+        let first = apply_character_step(app, new.character, "Who You Are", &answer(&[], &[("Calling", &["Lamplighter"])], &[("Name", "Wren")])).expect("step 1");
+        apply_character_step(
+            app,
+            first.character,
+            "Abilities and Gear",
+            &answer(&[("Grit", 4), ("Wits", 3), ("Nerve", 4)], &[("Gear", &["Tin Lantern", "Coil of Rope"])], &[]),
+        )
+        .expect("step 2")
+    }
+
+    #[test]
+    fn pack_character_saves_and_loads_with_its_pack_and_rows() {
+        let app = scratch("character-save");
+        store_pack(&app, &codex_pack::build(&example_dir()).unwrap(), SourceKind::File, None).unwrap();
+        let made = sample(&app);
+        let want: Vec<Row> = serde_json::from_value(expected()["rows"].clone()).unwrap();
+        assert_eq!((made.rows.clone(), made.errors.clone()), (want.clone(), vec![]));
+
+        let saved = save_character(&app, made.character).expect("saves");
+        let id = saved.character.character_id.clone();
+        let file: Value = serde_json::from_slice(&fs::read(app.join(CHARACTERS_DIR).join(format!("{id}.json"))).unwrap()).unwrap();
+        assert_eq!(file["game_system"], "lantern-road");
+        assert_eq!(file["pack"], serde_json::json!({"id": "lantern-road", "version": "0.1.0", "rules_version": "1.0"}));
+        assert_eq!(file["choices"]["texts"]["Name"], "Wren");
+        assert!(!crate::character_hub::characters_root_from_app_data_dir(&app).exists(), "a pack character writes nothing in the characters root");
+
+        let loaded = load_character(&app, &id).expect("loads");
+        assert_eq!(loaded.character, saved.character);
+        assert_eq!((loaded.rows, loaded.errors), (want, vec![]));
+        assert!(load_character(&app, "../escape").is_err());
+        assert!(load_character(&app, "absent").is_err());
+        fs::remove_dir_all(&app).unwrap();
+    }
+
+    #[test]
+    fn pack_character_loads_after_its_pack_drops_a_record_with_a_warning_row() {
+        let app = scratch("character-dropped");
+        store_pack(&app, &codex_pack::build(&example_dir()).unwrap(), SourceKind::File, None).unwrap();
+        let id = save_character(&app, sample(&app).character).unwrap().character.character_id;
+
+        // The pack's next version no longer has the Coil of Rope.
+        let src = app.join("src");
+        copy_tree(&example_dir(), &src);
+        let items: Vec<Value> = serde_json::from_slice(&fs::read(src.join("item.json")).unwrap()).unwrap();
+        let kept: Vec<&Value> = items.iter().filter(|i| i["name"] != "Coil of Rope").collect();
+        fs::write(src.join("item.json"), serde_json::to_vec(&kept).unwrap()).unwrap();
+        let mut manifest: Value = serde_json::from_slice(&fs::read(src.join("MANIFEST.json")).unwrap()).unwrap();
+        manifest["kinds"]["item"] = kept.len().into();
+        manifest["version"] = "0.2.0".into();
+        fs::write(src.join("MANIFEST.json"), serde_json::to_vec(&manifest).unwrap()).unwrap();
+        store_pack(&app, &codex_pack::build(&src).unwrap(), SourceKind::File, None).expect("the smaller pack passes");
+
+        let loaded = load_character(&app, &id).expect("loads, never a crash");
+        let warning = loaded.rows.iter().find(|r| r.id == "Gear.warning.1").expect("a warning row on the Gear line");
+        assert_eq!((warning.value.as_str(), warning.label.as_str()), ("warning", "Coil of Rope is not in Lantern Road 0.2.0"));
+        assert_eq!(loaded.rows.iter().filter(|r| r.value == "warning").count(), 1);
+        assert_eq!(loaded.errors, Vec::<String>::new());
+        let used = loaded.rows.iter().find(|r| r.id == "Pack Frame.used").unwrap();
+        assert_eq!(used.value, "1", "the rest still computes from the records the pack has");
+        assert_eq!(loaded.character.pack.version, "0.1.0", "the save keeps the pack it was saved with until saved again");
+        assert_eq!(save_character(&app, loaded.character).unwrap().character.pack.version, "0.2.0");
+        fs::remove_dir_all(&app).unwrap();
+    }
+
+    #[test]
+    fn step_answers_the_pack_does_not_allow_are_refused() {
+        let app = scratch("character-refuse");
+        store_pack(&app, &codex_pack::build(&example_dir()).unwrap(), SourceKind::File, None).unwrap();
+        let new = new_character(&app, "lantern-road").unwrap().character;
+        let refused = |step: &str, a: StepAnswer| apply_character_step(&app, new.clone(), step, &a).unwrap_err();
+
+        assert_eq!(refused("No Such Step", StepAnswer::default()).len(), 1);
+        let errors = refused("Who You Are", answer(&[], &[("Calling", &["Lamplighter", "Ferryman"])], &[]));
+        assert!(errors.iter().any(|e| e.contains("pick 1, not 2")), "{errors:?}");
+        let errors = refused("Who You Are", answer(&[], &[("Calling", &["Tin Lantern"])], &[]));
+        assert!(errors.iter().any(|e| e.contains("Tin Lantern is not on this list")), "{errors:?}");
+        // 7 + 7 + 7 points of 8; a value past the range; a target that is no ability; Nerve unset.
+        let errors = refused("Abilities and Gear", answer(&[("Grit", 6), ("Wits", 6), ("Bulk", 2)], &[("Gear", &["Tin Lantern", "Bridge Token"])], &[]));
+        assert!(errors.iter().any(|e| e.contains("Bulk is not a target")), "{errors:?}");
+        assert!(errors.iter().any(|e| e.contains("Nerve has no value")), "{errors:?}");
+        assert!(errors.iter().any(|e| e.contains("a value has no cost") || e.contains("over the 8")), "{errors:?}");
+        let errors = refused("Abilities and Gear", answer(&[("Grit", 6), ("Wits", 6), ("Nerve", 6)], &[("Gear", &["Tin Lantern", "Bridge Token"])], &[]));
+        assert!(errors.iter().any(|e| e.contains("spends 21 points, over the 8")), "{errors:?}");
+        let errors = refused("Abilities and Gear", answer(&[("Grit", 7), ("Wits", 1), ("Nerve", 1)], &[("Gear", &["Tin Lantern", "Bridge Token"])], &[]));
+        assert!(errors.iter().any(|e| e.contains("Grit 7 is outside 1..6")), "{errors:?}");
+        fs::remove_dir_all(&app).unwrap();
+    }
+
+    #[test]
+    fn a_character_of_a_pack_that_is_gone_is_refused_with_the_reason() {
+        let app = scratch("character-no-pack");
+        store_pack(&app, &codex_pack::build(&example_dir()).unwrap(), SourceKind::File, None).unwrap();
+        let id = save_character(&app, sample(&app).character).unwrap().character.character_id;
+        store::remove(&app, "lantern-road").unwrap();
+        let errors = load_character(&app, &id).unwrap_err();
+        assert!(errors.iter().any(|e| e.contains("lantern-road")), "{errors:?}");
+        fs::remove_dir_all(&app).unwrap();
+    }
+
+    /// R-9: a save of each existing system, written by its own unchanged writer (the starter
+    /// seeding pass, a Starfinder seed, and the checked-in `tests/fixtures/old-save`), still loads
+    /// through the envelope router beside a saved pack character; every system of
+    /// `GameSystem::ALL` is among them.
+    #[test]
+    fn old_saves_of_every_existing_system_still_load_beside_a_pack_character() {
+        use crate::rule_system_adapter::load_saved_character_via_envelope;
+        let app = scratch("character-old-saves");
+        store_pack(&app, &codex_pack::build(&example_dir()).unwrap(), SourceKind::File, None).unwrap();
+        save_character(&app, sample(&app).character).unwrap();
+        let characters = crate::character_hub::characters_root_from_app_data_dir(&app);
+
+        crate::character_hub::seed_default_characters_at(&app, "0.0.0-test").expect("the starters seed");
+        copy_tree(&Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/old-save"), &characters.join("old-save"));
+        let (seed, _, input) = crate::sf_adapter::tests::seeds().into_iter().next().unwrap();
+        let envelope = crate::sf_adapter::tests::envelope(seed, crate::sf_adapter::STARFINDER_RULE_SYSTEM_ID, input);
+        codex::saved_character::local_store::SavedCharacterStore::save(&envelope, &characters.join(seed)).unwrap();
+
+        let mut loaded = std::collections::BTreeSet::new();
+        for entry in fs::read_dir(&characters).unwrap() {
+            let root = entry.unwrap().path();
+            if !root.is_dir() {
+                continue;
+            }
+            let response = load_saved_character_via_envelope(&root).unwrap_or_else(|e| panic!("{}: {e}", root.display()));
+            loaded.insert(response.summary.game_system);
+        }
+        let every: std::collections::BTreeSet<String> = codex::rules_core::game_system::GameSystem::ALL.iter().map(|g| g.id().to_string()).collect();
+        assert_eq!(loaded, every);
+        fs::remove_dir_all(&app).unwrap();
+    }
+}
