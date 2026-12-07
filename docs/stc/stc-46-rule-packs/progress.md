@@ -190,6 +190,7 @@ come, the operator runs (the real repo value is given in chat only, never writte
 | E3.4 | 2026-12-07 | complete | `a6b2b765c2` + (this commit) | `artifacts/epic_3/E3.4_cycle_receipt.md` |
 | E5.2 | 2026-12-07 | complete | `99543cf820` + (this commit) | `artifacts/epic_5/E5.2_cycle_receipt.md` |
 | E3.5 | 2026-12-07 | partial | `cb348d8f74` + (this commit) | `artifacts/epic_3/E3.5_cycle_receipt.md` |
+| E3.5 (attempt 2) | 2026-12-07 | blocked-escalated | (this commit) | `artifacts/epic_3/E3.5_cycle_receipt.md` §Attempt 2 |
 
 ## Epic reports
 
@@ -296,6 +297,9 @@ come, the operator runs (the real repo value is given in chat only, never writte
   `cargo test --locked -p formula-sheet --test rows rows_pack_a -- --ignored` (local, `CODEX_PACK_A_DIR` set); or
   (b) move that re-run into E4.MC. Tried: the sample build sets every ability and the by_choice pick; no build choice
   can give a name the pack does not define. Receipt: `artifacts/epic_3/E3.5_cycle_receipt.md`.
+  **Attempt 2 (2026-12-07, re-dispatch) — still blocked, no ruling yet:** E4.1 is still `todo` and Pack A
+  `pack-rules-1` is still at `a64b8fd02f`; the ignored test again prints 3 computed, 10 errors. The engine suites,
+  re-run after the rebase onto E5.2, pass (54 passed across 6 suites). The ruling (a) or (b) above is still needed.
 
 - **CLEARED 2026-12-06 by the operator's answer (accept) and by E2.7, see `## Operator replies`.** Was: **E1.MC (2026-12-06) — a guarded word in a pushed commit, again; an operator history decision is needed**
   (`risks-and-open-questions.md §3`, first row). Commit `bcc55d4581` (E1.7) on `origin/tranche-46` added
