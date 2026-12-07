@@ -6,7 +6,7 @@ slug: rule-packs
 canonical_branch: tranche-46
 artifact_type: epic-breakdown
 date: 2026-12-05
-status: launched — 66 cards (51 at authoring; E0.5 discovered by E0.MC, E0.6 and E2.7 by E1.MC, 2026-12-06; E2.8 by E3.1, E2.9 by E4.1, E5.7, E5.8, E5.9 and E5.10 by E5.MC, E0.7 and E4.4 by E4.MC, E0.8, E0.9, E2.10 and E3.6 by E3.MC, 2026-12-07)
+status: launched — 67 cards (51 at authoring; E6.6 discovered by E6.3, 2026-12-07; E0.5 discovered by E0.MC, E0.6 and E2.7 by E1.MC, 2026-12-06; E2.8 by E3.1, E2.9 by E4.1, E5.7, E5.8, E5.9 and E5.10 by E5.MC, E0.7 and E4.4 by E4.MC, E0.8, E0.9, E2.10 and E3.6 by E3.MC, 2026-12-07)
 ---
 
 # STC-46 Epic Breakdown
@@ -560,6 +560,17 @@ A test that pulls Pack A `v0.2.0` with `PACK_A_REPO`/`PACK_A_TOKEN`, makes a cha
 by a scripted choice list, and prints it; a CI job runs it with the secrets.
 **Acceptance:** the test passes locally and in the PR check; with the secrets unset it fails (R-12); the printed
 text holds no number that is not an explanation row (a test compares).
+
+### E6.6 — The sheet tab on the pack character's screen (discovered by E6.3)
+E6.3's `PackSheetTab` (`apps/desktop/src/packs/PackSheetTab.tsx`) takes the rows, the picks, the pack's layout and
+the pack's records (kind, name, text). `PackView` (`apps/desktop/src-tauri/src/packs/character.rs`) carries the rows
+and the character but not the layout or the records, and no screen hosts the tab: the pack tiles on the landing
+screen open nothing (E6.2 builds the screens). This card gives the tab its inputs from Rust (the layout read from the
+stored pack, as `pack_print` reads it, and the records the `list` and `rule_text` pieces name) and puts the tab on
+the pack character's screen.
+**Acceptance:** a desktop test: `pack_load_character` (or one command beside it) returns the example pack's layout
+and records; a UI smoke row opens the example character's sheet tab and the screen shows the Stamina row's value and
+its part (quoted); the R-7 audit on added lines is clean.
 
 ### E6.MC — Merge check (fable)
 R-13: the full verify and the three systems' print golden tests against E0.3's baseline.
