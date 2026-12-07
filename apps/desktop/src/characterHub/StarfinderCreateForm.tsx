@@ -8,6 +8,7 @@ import {
 import type { DiagnosticDto } from '../boundary/loadCreateCharacter';
 import { listStarfinderEquipmentOptions, type SfEquipmentOptionDto } from '../boundary/starfinderChoices';
 import { StarfinderChoicesPanel } from './StarfinderChoicesPanel';
+import { StarfinderSkillRanksTable } from './StarfinderSkillRanksDialog';
 import {
   EMPTY_STARFINDER_DRAFT,
   SF_ABILITY_ABBREVIATIONS,
@@ -29,7 +30,8 @@ import {
 
 /**
  * Starfinder 1e character creation (SD-37 E6.2): race -> theme -> class ->
- * point buy, then feats, spells known and gear (SD-37 E6.5a, `StarfinderChoicesPanel`). Every
+ * point buy, then the 1st-level skill ranks (`StarfinderSkillRanksTable`) and feats, spells known
+ * and gear (SD-37 E6.5a, `StarfinderChoicesPanel`). Every
  * list, pick, budget and score on this form is the engine's
  * answer for the current choices (`preview_starfinder_character`); "Create
  * character" saves through `create_starfinder_character`, which recomputes the
@@ -357,6 +359,13 @@ export function StarfinderCreateForm(props: { onCreated: () => void }) {
           })}
         </div>
       </fieldset>
+
+      {preview?.choices ? (
+        <fieldset style={{ border: '1px solid var(--color-border)', borderRadius: 8, margin: '0 0 1rem', padding: '0.75rem 1rem' }}>
+          <legend style={{ fontSize: '0.85rem', fontWeight: 700 }}>Skill ranks (1st level)</legend>
+          <StarfinderSkillRanksTable preview={preview.choices} choices={draft.choices} onChange={(choices) => setDraft({ ...draft, choices })} />
+        </fieldset>
+      ) : null}
 
       {preview?.choices ? (
         <fieldset style={{ border: '1px solid var(--color-border)', borderRadius: 8, margin: '0 0 1rem', padding: '0.75rem 1rem' }}>

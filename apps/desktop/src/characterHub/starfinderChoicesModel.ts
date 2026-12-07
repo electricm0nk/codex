@@ -3,6 +3,7 @@ import type {
   SfChoicesPreviewDto,
   SfEquipmentOptionDto,
   SfFeatOptionDto,
+  SfSkillRowDto,
   SfSpellLevelChoiceDto,
 } from '../boundary/starfinderChoices';
 import type { SfCreationSlotDto } from '../boundary/starfinderCreation';
@@ -114,4 +115,24 @@ export function choicesTotalsLine(totals: readonly ExplanationDto[]): string {
 
 export function blockingChoiceProblems(preview: Pick<SfChoicesPreviewDto, 'problems'>): DiagnosticDto[] {
   return preview.problems.filter((problem) => problem.claimBlocking);
+}
+
+/**
+ * The ranks in one skill set to `ranks` (blank or below 0 is 0). The whole set is sent: the
+ * engine's rows (`rows`) give every other skill's saved ranks the first time. The maximum is the
+ * backend's to refuse; nothing here counts ranks against a budget.
+ */
+export function setSkillRanks(choices: SfChoicesDto, rows: readonly SfSkillRowDto[], skill: string, ranks: number): SfChoicesDto {
+  const base = choices.skillRanks ?? rows.filter((r) => r.ranks !== 0).map((r) => ({ skill: r.skill, ranks: r.ranks }));
+  const value = Number.isFinite(ranks) && ranks > 0 ? Math.floor(ranks) : 0;
+  const others = base.filter((r) => r.skill !== skill);
+  return { ...choices, skillRanks: value === 0 ? others : [...others, { skill, ranks: value }] };
+}
+
+/** The ranks shown for `row`: the player's edit when there is one, else the saved ranks. */
+export function skillRanksShown(choices: SfChoicesDto, row: SfSkillRowDto): number {
+  if (!choices.skillRanks) {
+    return row.ranks;
+  }
+  return choices.skillRanks.find((r) => r.skill === row.skill)?.ranks ?? 0;
 }

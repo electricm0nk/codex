@@ -374,7 +374,13 @@ fn compose_input(request: &SfCreationRequest, auto_picks: &[String], answered: &
                 charisma: s[5],
             },
             selected_feats,
-            skill_allocations: Vec::new(),
+            // The ranks asked at creation are held while the picks are discovered: a gate reads them.
+            skill_allocations: request
+                .choices
+                .as_ref()
+                .and_then(|c| c.skill_ranks.as_deref())
+                .map(crate::sf_choices::allocations_of)
+                .unwrap_or_default(),
             equipment_selections: Vec::new(),
             selected_choices,
             selected_traits: Vec::new(),
@@ -1834,9 +1840,25 @@ pub(crate) mod tests {
 
             // The per-level choices every class gives, read from the creation, level-up and choices code.
             let mut level_rows: Vec<(String, Row)> = Vec::new();
+            // Skill ranks: `pick` reads the ranks the creation saves, `change` an edit through the choices
+            // path (the sheet's "Skill ranks" dialog), `count` the per-skill maximum refused on that path.
+            use crate::sf_choices::{apply as apply_choices, preview as preview_choices, SfChoicesDto};
+            use crate::sf_level_up::{SfSkillRanksDto, REFUSED_SKILL_RANKS};
+            let skills = skill_options(package, &[]);
+            let ranks_in = |skill: &str, ranks: i64| SfChoicesDto { skill_ranks: Some(vec![SfSkillRanksDto { skill: skill.to_owned(), ranks }]), ..SfChoicesDto::default() };
+            let over_maximum = |input: &CharacterInput| preview_choices(package, input).problems.iter().any(|p| p.id == REFUSED_SKILL_RANKS);
+            let yes_no = |b: bool| if b { "yes" } else { "no" };
             for class in &lists.classes {
-                let saved_at_creation = settle(package, &start(race0, theme0, class)).is_ok_and(|(_, _, input)| !input.chosen.skill_allocations.is_empty());
-                let mut ranks = row("skill ranks", if saved_at_creation { "yes" } else { "no" }, "no", "n/a", "yes", "creation saves no ranks; the level-up adds ranks (refused over the maximum); no screen edits them after");
+                let asked = SfCreationRequest { choices: Some(ranks_in(&skills[0].id, 1)), ..start(race0, theme0, class) };
+                let (shown, created) = preview(package, &asked);
+                let created = created.filter(|_| !shown.problems.iter().any(|p| p.id == REFUSED_SKILL_RANKS));
+                let pick = created.as_ref().is_some_and(|i| i.chosen.skill_allocations.iter().any(|a| a.skill_id == skills[0].id && a.ranks == 1));
+                let change = created.as_ref().is_some_and(|i| {
+                    let edited = apply_choices(i, &ranks_in(&skills[1].id, 1));
+                    edited.chosen.skill_allocations.iter().map(|a| (a.skill_id.as_str(), a.ranks)).eq([(skills[1].id.as_str(), 1)]) && !over_maximum(&edited)
+                });
+                let count = created.as_ref().is_some_and(|i| over_maximum(&apply_choices(i, &ranks_in(&skills[1].id, 2))));
+                let mut ranks = row("skill ranks", yes_no(pick), yes_no(change), "n/a", yes_no(count), "asked at creation and saved; the sheet's Skill ranks dialog edits them (the choices path); the level-up adds them; ranks in one skill above the character level are refused on each");
                 (ranks.root, ranks.level) = (format!("class {}", class.id), "1-20".to_owned());
                 level_rows.push((format!("{} skill ranks", class.id), ranks));
             }

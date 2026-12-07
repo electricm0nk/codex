@@ -33,18 +33,19 @@ use std::path::Path;
 
 use serde::{Deserialize, Serialize};
 
-use codex::rules_core::character_input::{ActiveState, AcquisitionMode, CharacterInput, EquipmentSelection, SelectedChoice, SpellSelection};
+use codex::rules_core::character_input::{ActiveState, AcquisitionMode, CharacterInput, EquipmentSelection, SelectedChoice, SkillAllocation, SpellSelection};
 use codex::rules_core::pilot_compute::sf_chassis::SfChassisRefusal;
 use codex::rules_core::pilot_compute::sf_defense::{self, SfHeld};
 use codex::rules_core::pilot_compute::sf_abilities::{self, SfAbilityBuild, INCREASE_LEVELS};
 use codex::rules_core::pilot_compute::sf_spells;
+use codex::rules_core::pilot_compute::sf_skills;
 use codex::rules_core::sheet_rule::{evaluate_applies, split_rule_id, Ability, EvalContext, SheetRule, SheetRulePackage};
 #[cfg(test)]
 use codex::saved_character::local_store::SavedCharacterStore;
 
 use crate::character_hub::{DiagnosticDto, ExplanationDto};
 use crate::sf_adapter;
-use crate::sf_level_up::{SfSkillRanksDto, REFUSED_SKILL_RANKS};
+use crate::sf_level_up::{SfSkillRanksDto, REFUSED_SKILL_RANKS, REFUSED_SKILL_UNKNOWN, SRD_ACQUIRING_SKILLS};
 use crate::sf_creation::{self, pick_problems, SfCreateResponse, SfCreationSlotDto, SfOptionDto, SfPickDto, NOT_CHOSEN_YET};
 use crate::sf_sheet_print::{modifier_fits, spell_level_on, stat_row};
 
@@ -272,6 +273,16 @@ pub fn choices_of(input: &CharacterInput) -> SfChoicesDto {
     }
 }
 
+/// The saved `skill_allocations` of `ranks`; a skill with 0 ranks is not saved.
+pub(crate) fn allocations_of(ranks: &[SfSkillRanksDto]) -> Vec<SkillAllocation> {
+    // A rank count outside 0..=255 is kept as 255, which the per-skill maximum refuses (the level-up's rule).
+    ranks
+        .iter()
+        .filter(|r| r.ranks != 0)
+        .map(|r| SkillAllocation { skill_id: r.skill.clone(), ranks: u8::try_from(r.ranks).unwrap_or(u8::MAX) })
+        .collect()
+}
+
 /// `input` with its feats, the feats' picks, its spells known and its gear replaced by
 /// `choices`. Everything else -- the theme and every other held pick, a spell saved another
 /// way, a selection marked absent -- is kept.
@@ -292,6 +303,9 @@ pub fn apply(input: &CharacterInput, choices: &SfChoicesDto) -> CharacterInput {
         chosen.selected_choices.extend(
             class_picks.iter().map(|p| SelectedChoice { choice_set_id: p.slot_id.clone(), selection_id: p.option_id.clone() }),
         );
+    }
+    if let Some(ranks) = &choices.skill_ranks {
+        chosen.skill_allocations = allocations_of(ranks);
     }
     chosen.spells_selected.retain(|s| s.acquisition_mode != AcquisitionMode::Known);
     chosen.spells_selected.extend(choices.spells.iter().map(|s| SpellSelection {
@@ -468,6 +482,7 @@ pub fn preview_with_feat_grants(package: &SheetRulePackage, input: &CharacterInp
                 .collect();
             out.problems.extend(pick_problems(&class_picks, &out.class_slots));
             spell_levels(package, build, sf, &chosen, &mut out);
+            skill_rows(package, input, build, sf, level, &mut out);
         }
         (Some(Err(refusal)), _) => out.problems.push(refusal_problem(refusal)),
         _ => {}
@@ -486,6 +501,39 @@ pub fn preview_with_feat_grants(package: &SheetRulePackage, input: &CharacterInp
         Some(Err(_)) | None => {}
     }
     out
+}
+
+/// Every skill with its ranks, the maximum (the character level, SRD Acquiring Skills) and the
+/// engine's class-skill verdict; each class's printed `Skill ranks per level` row; and the
+/// level-up's refusals: ranks in a skill that is not one, more ranks in one skill than the level.
+fn skill_rows(package: &SheetRulePackage, input: &CharacterInput, build: &sf_defense::SfBuild, sf: &SfHeld, level: i64, out: &mut SfChoicesPreviewDto) {
+    let classes = &input.chosen.class_levels;
+    for class in classes {
+        for line in crate::sf_level_up::class_lines(package, &class.class_id).into_iter().filter(|l| l.starts_with("Skill ranks per level")) {
+            out.skill_lines.push(if classes.len() > 1 { format!("{}: {line}", label_of(package, &class.class_id)) } else { line });
+        }
+    }
+    out.skill_lines.push(format!("Ranks in one skill: at most the character level, {level} ({SRD_ACQUIRING_SKILLS})"));
+    let Ok(skills) = sf_skills::compute_with(package, build, sf) else { return };
+    let ranks_of = |skill: &str| input.chosen.skill_allocations.iter().filter(|a| a.skill_id == skill).map(|a| i64::from(a.ranks)).sum::<i64>();
+    let mut rows: Vec<SfSkillRowDto> = skills
+        .skills
+        .iter()
+        .map(|s| SfSkillRowDto { skill: s.skill.clone(), label: s.label.clone(), ranks: ranks_of(&s.skill), max_ranks: level, class_skill: s.class_skill })
+        .collect();
+    rows.sort_by(|a, b| a.label.cmp(&b.label));
+    for a in &input.chosen.skill_allocations {
+        if !rows.iter().any(|r| r.skill == a.skill_id) {
+            out.problems.push(problem(REFUSED_SKILL_UNKNOWN, format!("{}: not a Starfinder skill", a.skill_id)));
+        }
+    }
+    for row in rows.iter().filter(|r| r.ranks > r.max_ranks) {
+        out.problems.push(problem(
+            REFUSED_SKILL_RANKS,
+            format!("{}: {} ranks at character level {level}; at most {} ({SRD_ACQUIRING_SKILLS})", row.label, row.ranks, row.max_ranks),
+        ));
+    }
+    out.skills = rows;
 }
 
 /// The chassis's base attack bonus when the full sheet refuses (an over-budget loadout still
@@ -1222,8 +1270,8 @@ mod tests {
         let mut choices = choices_of(&saved(&root));
         choices.skill_ranks = ranks(&[("profession_dancer", 2)]);
         let picks = choices.class_picks.as_mut().expect("the sheet's class picks");
-        let archetype = picks.iter_mut().find(|p| p.slot_id == ARCHETYPE).expect("the envoy's archetype pick");
-        archetype.option_id = FLOWER.to_owned();
+        picks.retain(|p| p.slot_id != ARCHETYPE);
+        picks.push(SfPickDto { slot_id: ARCHETYPE.to_owned(), option_id: FLOWER.to_owned() });
         let shown = preview_at_root(package(), &root, &ranks_request("envoy", choices.clone())).unwrap();
         let slot = shown.class_slots.iter().find(|s| s.slot_id == ARCHETYPE).expect("the archetype slot");
         assert!(slot.options.iter().any(|o| o.id == FLOWER), "the battleflower is offered with 2 ranks: {:?}", slot.options);

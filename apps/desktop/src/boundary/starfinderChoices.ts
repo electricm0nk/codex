@@ -3,6 +3,7 @@ import { formatError, hasTauriRuntime } from './runtime';
 import type { DiagnosticDto } from './loadCreateCharacter';
 import type { ExplanationDto } from './loadSavedCharacterDetail';
 import type { SfCreateResponse, SfCreationSlotDto, SfOptionDto, SfPickDto } from './starfinderCreation';
+import type { SfSkillRanksDto } from './starfinderLevelUp';
 
 /**
  * Desktop boundary over a Starfinder 1e character's feats, spells known and gear (SD-37 E6.5a):
@@ -36,6 +37,20 @@ export interface SfChoicesDto {
    * creation form, the level-up) keeps the saved picks.
    */
   classPicks?: SfPickDto[] | null;
+  /**
+   * The ranks in every skill, the creation form's ranks step and the sheet's "Skill ranks" dialog;
+   * absent (the level-up, which adds its own) keeps the saved ranks.
+   */
+  skillRanks?: SfSkillRanksDto[] | null;
+}
+
+/** One skill: the ranks held, the most one skill may hold (the character level), the engine's class-skill verdict. */
+export interface SfSkillRowDto {
+  skill: string;
+  label: string;
+  ranks: number;
+  maxRanks: number;
+  classSkill: boolean;
 }
 
 export interface SfFeatOptionDto {
@@ -85,6 +100,10 @@ export interface SfChoicesPreviewDto {
   gear: SfGearLineDto[];
   totals: ExplanationDto[];
   problems: DiagnosticDto[];
+  /** Every skill with its ranks; the backend refuses ranks above `maxRanks`. */
+  skills: SfSkillRowDto[];
+  /** Each class's printed `Skill ranks per level` row and the per-skill maximum. */
+  skillLines: string[];
 }
 
 export interface SfChoicesRequest {

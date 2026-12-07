@@ -15,6 +15,8 @@ import {
   setClassPick,
   setFeatPick,
   setGearEquipped,
+  setSkillRanks,
+  skillRanksShown,
   spellPicksAt,
 } from './starfinderChoicesModel';
 import type { SfChoicesDto, SfChoicesPreviewDto } from '../boundary/starfinderChoices';
@@ -41,6 +43,8 @@ function preview(partial: Partial<SfChoicesPreviewDto> = {}): SfChoicesPreviewDt
     gear: [],
     totals: [],
     problems: [],
+    skills: [],
+    skillLines: [],
     ...partial,
   };
 }
@@ -162,8 +166,29 @@ function testAClassRaceOrThemePickIsChangedInTheWholeSetTheDialogSends() {
   assertEqual(EMPTY_STARFINDER_CHOICES.classPicks, undefined, 'the creation form and the level-up send none: the saved picks are kept');
 }
 
+function testSkillRanksAreSentAsTheWholeSetFromTheEnginesRows() {
+  const rows = [
+    { skill: 'bluff', label: 'Bluff', ranks: 1, maxRanks: 2, classSkill: true },
+    { skill: 'diplomacy', label: 'Diplomacy', ranks: 0, maxRanks: 2, classSkill: true },
+  ];
+  assertEqual(EMPTY_STARFINDER_CHOICES.skillRanks, undefined, 'no edit: the saved ranks are kept');
+  assertEqual(skillRanksShown(EMPTY_STARFINDER_CHOICES, rows[0]), 1, 'unedited, the row shows the saved ranks');
+  const edited = setSkillRanks(EMPTY_STARFINDER_CHOICES, rows, 'diplomacy', 2);
+  assertEqual(
+    (edited.skillRanks ?? []).map((r) => `${r.skill}=${r.ranks}`).join(','),
+    'bluff=1,diplomacy=2',
+    'the first edit sends every saved rank with the changed one',
+  );
+  assertEqual(skillRanksShown(edited, rows[1]), 2, 'the edit is shown');
+  const over = setSkillRanks(edited, rows, 'bluff', 5);
+  assertEqual((over.skillRanks ?? []).find((r) => r.skill === 'bluff')?.ranks, 5, 'over the maximum is sent: the backend refuses it');
+  const cleared = setSkillRanks(over, rows, 'bluff', Number.NaN);
+  assert(!(cleared.skillRanks ?? []).some((r) => r.skill === 'bluff'), 'a blank field is 0 ranks: the skill is dropped');
+}
+
 testFeatsAreAddedAndRemovedWithTheirOwnPicks();
 testAClassRaceOrThemePickIsChangedInTheWholeSetTheDialogSends();
 testSpellsKnownAreKeptPerClass();
 testGearIsAddedEquippedOrCarriedWithUpgrades();
 testLabelsAndTheTotalsLineAreTheEngines();
+testSkillRanksAreSentAsTheWholeSetFromTheEnginesRows();

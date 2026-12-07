@@ -65,7 +65,7 @@ pub const REFUSED_NOT_COMPUTED: &str = "sf_level_up.current_character_not_comput
 pub const MAX_CHARACTER_LEVEL: u8 = 20;
 
 const SRD_ADVANCEMENT: &str = "SRD Table 2-4: Character Advancement (https://www.aonsrd.com/Rules.aspx?ID=56)";
-const SRD_ACQUIRING_SKILLS: &str = "SRD Acquiring Skills (https://www.aonsrd.com/Rules.aspx?ID=77)";
+pub(crate) const SRD_ACQUIRING_SKILLS: &str = "SRD Acquiring Skills (https://www.aonsrd.com/Rules.aspx?ID=77)";
 
 /// Ranks added to one skill at this level.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -229,7 +229,7 @@ fn class_options(package: &SheetRulePackage, input: &CharacterInput) -> Vec<SfLe
 
 /// The class record's printed stat-block rows, as the record states them (no hit die: a
 /// Starfinder class has none, `sf_sheet_print::HIT_DIE_ROW`).
-fn class_lines(package: &SheetRulePackage, class_id: &str) -> Vec<String> {
+pub(crate) fn class_lines(package: &SheetRulePackage, class_id: &str) -> Vec<String> {
     let Some(class) = package.rule(class_id) else { return Vec::new() };
     class
         .prose
