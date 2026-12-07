@@ -43,6 +43,16 @@ commands; STC-47's report prompt adds one): the second package to merge rebases 
 STC-46 writes no file under `data/` and no Pathfinder module. STC-47 writes no `save` or `landing` file (its import
 plans, `stc-45-abilities-feedback/artifacts/epic_4/scout/`, name neither).
 
+**Added 2026-12-06 at the STC-47 lead's request (STC-47 launched today; its rule is `../stc-47-pcgen-import/decisions.md §8`).**
+Also shared, so a write by STC-47 there is not a stop condition of `risks-and-open-questions.md §3`:
+- `apps/desktop/src-tauri/src/print/**`: STC-46 adds one pack layout entry (E6.4); STC-47 writes the Pathfinder
+  blocks. At the second merge: keep both.
+- `apps/desktop/scripts/ui-smoke/spec.json` and its rendered `docs/testing/ui-smoke-inventory.md`: keep both rows;
+  render again with `node apps/desktop/scripts/ui-smoke/render-inventory.mjs`; never merge the rendered file by hand.
+- **The pointer.** `docs/stc/current-release.json` is set by the package that merges last. If `origin/develop`
+  already holds version 0.47 when E7.2 runs, E7.2 does not point it back at this package's notes and the version
+  does not go back to 0.46; the lead asks the operator how STC-46's notes ship (E7.2 returns `blocked-escalated`).
+
 ## C — package and chores
 
 ### C0 — Launch (lead)
