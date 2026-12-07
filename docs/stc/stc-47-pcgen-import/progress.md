@@ -63,6 +63,7 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
 | E0.P | 2026-12-07 | complete | e12b915ef6 | `artifacts/epic_0/E0.P_cycle_receipt.md` |
 | E0.MC | 2026-12-07 | complete (the lead closed it after ruling D-32; the acceptance chain prints `E0_MC_OK` at `9d32fe0605`) | dc730155bf | `artifacts/epic_0/E0.MC_cycle_receipt.md` |
 | E4.9 | 2026-12-07 | complete (Run B1 close; build `de628ae417`, fold `9ebfdee20e`; both refuters `refuted: false`) | de628ae417 | `artifacts/epic_4/E4.9_cycle_receipt.md` |
+| E4.3 | 2026-12-07 | complete (Run B1 close; build `62b0ea7133`, rebased from `84ff6e3ed1`; both refuters `refuted: false`, 0 points; no fold token) | 62b0ea7133 | `artifacts/epic_4/E4.3_cycle_receipt.md` |
 
 - 2026-12-07 - Run A5, card E0.P close (stc47-e0.p-close): complete at decde40d03; receipt `artifacts/epic_0/E0.P_cycle_receipt.md` (close section); refuters criterion and damage both `points: []`; board read exit 0.
 
