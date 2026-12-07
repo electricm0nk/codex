@@ -1,0 +1,286 @@
+site	kind	given by	level	pick	change	gate	count	verdict	card	note
+alien_archive:ability:ryphorian_default_bonus_feat pool feat	feat pool	race alien_archive:race:ryphorian	-	yes	yes	yes	yes	ok	-	feats are chosen in the feats dialog; the pool's count joins the feats count it refuses past
+alien_archive:ability:skittermander	option	race alien_archive:race:skittermander	-	yes	yes	n/a	yes	ok	-	2 option(s), count 1
+alien_archive:ability:verthani_default_skill_focus pool skill_focus	pool	race alien_archive:race:verthani	-	yes	yes	yes	yes	ok	-	added and removed on the Abilities tab's Class Features: count and gate refused in the backend
+alien_archive:race:barathu	language	race alien_archive:race:barathu	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive:race:contemplative	language	race alien_archive:race:contemplative	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive:race:draelik	language	race alien_archive:race:draelik	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive:race:dragonkin	language	race alien_archive:race:dragonkin	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive:race:drow	language	race alien_archive:race:drow	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive:race:formian	language	race alien_archive:race:formian	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive:race:gray	language	race alien_archive:race:gray	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive:race:haan	language	race alien_archive:race:haan	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive:race:ikeshti	language	race alien_archive:race:ikeshti	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive:race:kalo	language	race alien_archive:race:kalo	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive:race:maraquoi	language	race alien_archive:race:maraquoi	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive:race:nuar	language	race alien_archive:race:nuar	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive:race:reptoid	language	race alien_archive:race:reptoid	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive:race:ryphorian	language	race alien_archive:race:ryphorian	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive:race:sarcesian	language	race alien_archive:race:sarcesian	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive:race:shobhad	language	race alien_archive:race:shobhad	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive:race:skittermander	language	race alien_archive:race:skittermander	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive:race:space_goblin	language	race alien_archive:race:space_goblin	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive:race:urog	language	race alien_archive:race:urog	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive:race:verthani	language	race alien_archive:race:verthani	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive:race:witchwyrd	language	race alien_archive:race:witchwyrd	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive:race:wrikreechee	language	race alien_archive:race:wrikreechee	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_2:ability:ghoran_default_dimorphic	option	race alien_archive_2:race:ghoran	-	yes	yes	n/a	yes	ok	-	3 option(s), count 1
+alien_archive_2:ability:vlaka_default_vlaka_senses	option	race alien_archive_2:race:vlaka	-	yes	yes	n/a	yes	ok	-	3 option(s), count 1
+alien_archive_2:race:aasimar	language	race alien_archive_2:race:aasimar	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_2:race:bolida	language	race alien_archive_2:race:bolida	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_2:race:damai	language	race alien_archive_2:race:damai	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_2:race:embri	language	race alien_archive_2:race:embri	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_2:race:ghoran	language	race alien_archive_2:race:ghoran	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_2:race:hobgoblin	language	race alien_archive_2:race:hobgoblin	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_2:race:oni	language	race alien_archive_2:race:oni	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_2:race:orc	language	race alien_archive_2:race:orc	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_2:race:osharu	language	race alien_archive_2:race:osharu	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_2:race:pahtra	language	race alien_archive_2:race:pahtra	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_2:race:phentomite	language	race alien_archive_2:race:phentomite	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_2:race:quorlu	language	race alien_archive_2:race:quorlu	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_2:race:tiefling	language	race alien_archive_2:race:tiefling	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_2:race:trox	language	race alien_archive_2:race:trox	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_2:race:uplifted_bear	language	race alien_archive_2:race:uplifted_bear	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_2:race:vlaka	language	race alien_archive_2:race:vlaka	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_3:ability:cephalume_default_symbiote_adaption	option	race alien_archive_3:race:cephalume	-	yes	yes	n/a	yes	ok	-	5 option(s), count 1
+alien_archive_3:ability:dessamar_default_size_and_type	option	race alien_archive_3:race:dessamar	-	yes	yes	n/a	yes	ok	-	2 option(s), count 1
+alien_archive_3:ability:ijtikri pool ijtikri_variant_ability	pool	race alien_archive_3:race:ijtikri	-	yes	yes	yes	yes	ok	-	added and removed on the Abilities tab's Class Features: count and gate refused in the backend
+alien_archive_3:ability:ijtikri_default_mineral_signature	option	race alien_archive_3:race:ijtikri	-	yes	yes	n/a	yes	ok	-	6 option(s), count 1
+alien_archive_3:race:brenneri	language	race alien_archive_3:race:brenneri	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_3:race:cephalume	language	race alien_archive_3:race:cephalume	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_3:race:dessamar	language	race alien_archive_3:race:dessamar	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_3:race:dirindi	language	race alien_archive_3:race:dirindi	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_3:race:dromada	language	race alien_archive_3:race:dromada	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_3:race:espraksa	language	race alien_archive_3:race:espraksa	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_3:race:hanakan	language	race alien_archive_3:race:hanakan	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_3:race:hortus	language	race alien_archive_3:race:hortus	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_3:race:ijtikri	language	race alien_archive_3:race:ijtikri	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_3:race:izalguun	language	race alien_archive_3:race:izalguun	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_3:race:morlamaw	language	race alien_archive_3:race:morlamaw	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_3:race:raxilite	language	race alien_archive_3:race:raxilite	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_3:race:sazaron	language	race alien_archive_3:race:sazaron	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_3:race:shakalta	language	race alien_archive_3:race:shakalta	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_3:race:shatori	language	race alien_archive_3:race:shatori	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_3:race:shimreen	language	race alien_archive_3:race:shimreen	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_3:race:spathinae	language	race alien_archive_3:race:spathinae	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_3:race:telia	language	race alien_archive_3:race:telia	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+alien_archive_3:race:varculak	language	race alien_archive_3:race:varculak	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+armory:ability:mechanic_trick_technological_innovator	option	class core:class:mechanic	2	yes	yes	yes	yes	ok	-	45 option(s), count 2
+character_operations_manual:ability:android_xenometric_android	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+character_operations_manual:ability:athlete_theme_benefit_theme_knowledge	option	theme character_operations_manual:ability:athlete	-	yes	yes	n/a	yes	ok	-	2 option(s), count 1
+character_operations_manual:ability:athlete_theme_benefit_theme_knowledge#bonus1	option	theme character_operations_manual:ability:athlete	-	yes	yes	n/a	yes	ok	-	1 option(s), count 1
+character_operations_manual:ability:battleflower_battleflower_training pool bellflower_training_feat	feat pool	archetype character_operations_manual:ability:envoy_archetype_battleflower	-	yes	yes	yes	yes	ok	-	its member list names feats: chosen in the feats dialog; the pool's count joins the feats count it refuses past
+character_operations_manual:ability:biohacker	option	class character_operations_manual:class:biohacker	1	yes	yes	yes	yes	ok	-	15 option(s), count 1
+character_operations_manual:ability:biohacker_class_feature_primary_field_of_study	option	class character_operations_manual:class:biohacker	1	yes	yes	n/a	yes	ok	-	5 option(s), count 1
+character_operations_manual:ability:biohacker_class_feature_scientific_method	option	class character_operations_manual:class:biohacker	1	yes	yes	yes	yes	ok	-	2 option(s), count 1
+character_operations_manual:ability:biohacker_class_feature_secondary_field_of_study	option	class character_operations_manual:class:biohacker	7	yes	yes	n/a	yes	ok	-	5 option(s), count 1
+character_operations_manual:ability:biohacker_class_feature_tertiary_field_of_study	option	class character_operations_manual:class:biohacker	13	yes	yes	n/a	yes	ok	-	5 option(s), count 1
+character_operations_manual:ability:biohacker_class_feature_theorem	option	class character_operations_manual:class:biohacker	2	yes	yes	yes	yes	ok	-	16 option(s), count 10
+character_operations_manual:ability:combat_expertise	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+character_operations_manual:ability:envoy_acf_combat_expertise	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+character_operations_manual:ability:grifter_theme_benefit_theme_knowledge pool grifter_theme_skill	pool	theme character_operations_manual:ability:grifter	-	yes	n/a	n/a	granted	granted	-	holds character_operations_manual:ability:grifter_theme_skill, whose own choice is its own site
+character_operations_manual:ability:grifter_theme_skill	skill	theme character_operations_manual:ability:grifter	-	yes	yes	n/a	yes	ok	-	58 option(s), count 1
+character_operations_manual:ability:guard_theme_benefit_theme_knowledge	option	theme character_operations_manual:ability:guard	-	yes	yes	n/a	yes	ok	-	1 option(s), count 1
+character_operations_manual:ability:kasatha_crew_member	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+character_operations_manual:ability:noble_scion_theme_benefit_theme_knowledge	option	theme character_operations_manual:ability:noble_scion	-	yes	yes	n/a	yes	ok	-	2 option(s), count 1
+character_operations_manual:ability:operative_acf_stunt_and_strike	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+character_operations_manual:ability:shirren_individual_obsession	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+character_operations_manual:ability:technomancer_acf_cache_hack	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+character_operations_manual:ability:vanguard	option	class character_operations_manual:class:vanguard	1	yes	yes	yes	yes	ok	-	15 option(s), count 1
+character_operations_manual:ability:vanguard_class_feature_entropic_attunement_critical_effect	option	class character_operations_manual:class:vanguard	5	yes	yes	n/a	yes	ok	-	3 option(s), count 1
+character_operations_manual:ability:vanguard_class_feature_entropic_attunement_second_special_property	option	class character_operations_manual:class:vanguard	5	yes	yes	n/a	yes	ok	-	5 option(s), count 1
+character_operations_manual:ability:vanguard_class_feature_entropic_attunement_special_property	option	class character_operations_manual:class:vanguard	5	yes	yes	n/a	yes	ok	-	5 option(s), count 1
+character_operations_manual:ability:vanguard_class_feature_first_vanguard_aspect	option	class character_operations_manual:class:vanguard	1	yes	yes	n/a	yes	ok	-	6 option(s), count 1
+character_operations_manual:ability:vanguard_class_feature_second_vanguard_aspect	option	class character_operations_manual:class:vanguard	8	yes	yes	n/a	yes	ok	-	6 option(s), count 1
+character_operations_manual:ability:vanguard_class_feature_vanguard_discipline	option	class character_operations_manual:class:vanguard	2	yes	yes	yes	yes	ok	-	29 option(s), count 10
+character_operations_manual:ability:vesk_observant	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+character_operations_manual:ability:witchwarper	option	class character_operations_manual:class:witchwarper	1	yes	yes	yes	yes	ok	-	15 option(s), count 1
+character_operations_manual:ability:witchwarper_class_feature_paradigm_shift	option	class character_operations_manual:class:witchwarper	2	yes	yes	yes	yes	ok	-	23 option(s), count 7
+character_operations_manual:feat:eldritch_lore	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+character_operations_manual:feat:environmental_adaptation	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+character_operations_manual:feat:greater_eldritch	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+character_operations_manual:feat:lesser_eldritch	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+character_operations_manual:feat:major_eldritch	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+character_operations_manual:feat:minor_eldritch_lore	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+character_operations_manual:feat:nanite_integration	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+character_operations_manual:pool_option:athlete_1_ability_score_choose_athlete_ability_score	ability	theme character_operations_manual:ability:athlete	-	yes	yes	n/a	yes	ok	-	6 option(s), count 1
+character_operations_manual:pool_option:athlete_theme_skill_acrobatics pool acrobatics_specialty	pool	theme character_operations_manual:ability:athlete	-	yes	yes	yes	yes	ok	-	added and removed on the Abilities tab's Class Features: count and gate refused in the backend
+character_operations_manual:pool_option:athlete_theme_skill_athletics pool athletics_specialty	pool	theme character_operations_manual:ability:athlete	-	yes	yes	yes	yes	ok	-	added and removed on the Abilities tab's Class Features: count and gate refused in the backend
+character_operations_manual:pool_option:guard_1_ability_score_choose_guard_ability_score	ability	theme character_operations_manual:ability:guard	-	yes	yes	n/a	yes	ok	-	6 option(s), count 1
+character_operations_manual:pool_option:noble_scion_theme_skill_bluff pool bluff_specialty	pool	theme character_operations_manual:ability:noble_scion	-	yes	yes	yes	yes	ok	-	added and removed on the Abilities tab's Class Features: count and gate refused in the backend
+character_operations_manual:pool_option:noble_scion_theme_skill_diplomacy pool diplomacy_specialty	pool	theme character_operations_manual:ability:noble_scion	-	yes	yes	yes	yes	ok	-	added and removed on the Abilities tab's Class Features: count and gate refused in the backend
+core:ability:1_bonus_feat pool feat	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+core:ability:1_level_1_spell_cast	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+core:ability:1_level_1_spell_known	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+core:ability:1_level_2_spell_cast	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+core:ability:1_level_2_spell_known	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+core:ability:1_level_3_spell_cast	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+core:ability:1_level_3_spell_known	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+core:ability:1_level_4_spell_cast	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+core:ability:1_level_4_spell_known	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+core:ability:1_level_5_spell_cast	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+core:ability:1_level_5_spell_known	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+core:ability:1_level_6_spell_cast	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+core:ability:1_level_6_spell_known	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+core:ability:1_skill_bonus	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+core:ability:1_skill_rank	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+core:ability:1_spell_known	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+core:ability:1_spell_per_day	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+core:ability:2_racial_bonus_to_skill	skill	race core:race:lashunta	-	yes	yes	n/a	yes	ok	-	58 option(s), count 2
+core:ability:2_racial_stat_bonus	ability	race core:race:half_elf	-	yes	yes	n/a	yes	ok	-	6 option(s), count 1
+core:ability:add_language	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+core:ability:android	option	race core:race:android	-	yes	yes	n/a	yes	ok	-	3 option(s), count 1
+core:ability:android_default_upgrade_slot	option	race core:race:android	-	yes	yes	n/a	yes	ok	-	32 option(s), count 1
+core:ability:another_field_of_biological_science	text	theme core:ability:scholar	-	yes	yes	n/a	yes	ok	-	0 option(s), count 1
+core:ability:another_field_of_physical_science	text	theme core:ability:scholar	-	yes	yes	n/a	yes	ok	-	0 option(s), count 1
+core:ability:drone	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+core:ability:drone_mod_greater_resistance	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+core:ability:drone_mod_resistance	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+core:ability:drone_mod_skill_subroutines	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+core:ability:drone_mod_skill_subroutines_ii	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+core:ability:drone_mod_weapon_proficiency	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+core:ability:envoy	option	class core:class:envoy	1	yes	yes	yes	yes	ok	-	24 option(s), count 1
+core:ability:envoy_class_feature_envoy_improvisation	option	class core:class:envoy	1	yes	yes	yes	yes	ok	-	44 option(s), count 11
+core:ability:envoy_class_feature_expertise_talent	option	class core:class:envoy	3	yes	yes	yes	yes	ok	-	3 option(s), count 5
+core:ability:envoy_class_feature_skill_expertise	option	class core:class:envoy	1	yes	yes	n/a	yes	ok	-	1 option(s), count 5
+core:ability:exocortex_memory_module pool skill_focus	pool	class core:class:mechanic	1	yes	yes	yes	yes	ok	-	added and removed on the Abilities tab's Class Features: count and gate refused in the backend
+core:ability:expertise_talent_additional_skill_expertise	option	class core:class:envoy	3	yes	yes	n/a	yes	ok	-	1 option(s), count 1
+core:ability:gnome_default_dimorphic	option	race core:race:gnome	-	yes	yes	n/a	yes	ok	-	2 option(s), count 1
+core:ability:half_elf pool 2_racial_stat_bonus	pool	race core:race:half_elf	-	yes	n/a	n/a	granted	granted	-	holds core:ability:2_racial_stat_bonus, whose own choice is its own site
+core:ability:half_elf_default_adaptability pool skill_focus	pool	race core:race:half_elf	-	yes	yes	yes	yes	ok	-	added and removed on the Abilities tab's Class Features: count and gate refused in the backend
+core:ability:half_orc pool 2_racial_stat_bonus	pool	race core:race:half_orc	-	yes	n/a	n/a	granted	granted	-	holds core:ability:2_racial_stat_bonus, whose own choice is its own site
+core:ability:hit_and_run_fighting_style_opening_volley	option	class core:class:soldier	1	yes	yes	yes	yes	ok	-	1 option(s), count 1
+core:ability:human	option	race core:race:human	-	yes	yes	n/a	yes	ok	-	3 option(s), count 1
+core:ability:human pool 2_racial_stat_bonus	pool	race core:race:human	-	yes	n/a	n/a	granted	granted	-	holds core:ability:2_racial_stat_bonus, whose own choice is its own site
+core:ability:human_default_bonus_feat pool feat	feat pool	race core:race:human	-	yes	yes	yes	yes	ok	-	feats are chosen in the feats dialog; the pool's count joins the feats count it refuses past
+core:ability:icon_profession	skill	theme core:ability:icon	-	yes	yes	n/a	yes	ok	-	58 option(s), count 1
+core:ability:icon_theme_benefit_theme_knowledge	option	theme core:ability:icon	-	yes	yes	n/a	yes	ok	-	1 option(s), count 1
+core:ability:kasatha	option	race core:race:kasatha	-	yes	yes	n/a	yes	ok	-	4 option(s), count 1
+core:ability:lashunta	option	race core:race:lashunta	-	yes	yes	n/a	yes	ok	-	3 option(s), count 1
+core:ability:lashunta_default_dimorphic	option	race core:race:lashunta	-	yes	yes	n/a	yes	ok	-	2 option(s), count 1
+core:ability:lashunta_default_student pool 2_racial_bonus_to_skill	pool	race core:race:lashunta	-	yes	n/a	n/a	granted	granted	-	holds core:ability:2_racial_bonus_to_skill, whose own choice is its own site
+core:ability:mechanic	option	class core:class:mechanic	1	yes	yes	yes	yes	ok	-	24 option(s), count 1
+core:ability:mechanic_artificial_intelligence_drone	other	class core:class:mechanic	1	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
+core:ability:mechanic_class_feature_artificial_intelligence	option	class core:class:mechanic	1	yes	yes	n/a	yes	ok	-	2 option(s), count 1
+core:ability:mechanic_class_feature_control_net	option	class core:class:mechanic	17	yes	yes	n/a	yes	ok	-	2 option(s), count 1
+core:ability:mechanic_class_feature_mechanic_trick	option	class core:class:mechanic	2	yes	yes	yes	yes	ok	-	45 option(s), count 10
+core:ability:mystic	option	class core:class:mystic	1	yes	yes	yes	yes	ok	-	24 option(s), count 1
+core:ability:mystic#bonus1	option	class core:class:mystic	1	yes	yes	n/a	yes	ok	-	2 option(s), count 1
+core:ability:mystic_class_feature_connection	option	class core:class:mystic	1	yes	yes	n/a	yes	ok	-	11 option(s), count 1
+core:ability:operative	option	class core:class:operative	1	yes	yes	yes	yes	ok	-	24 option(s), count 1
+core:ability:operative_class_feature_operative_exploit pool operative_exploit	pool	class core:class:operative	2	yes	yes	yes	yes	ok	-	added and removed on the Abilities tab's Class Features: count and gate refused in the backend
+core:ability:operative_class_feature_specialization	option	class core:class:operative	1	yes	yes	n/a	yes	ok	-	8 option(s), count 1
+core:ability:operative_exploit_combat_trick pool feat	feat pool	class core:class:operative	2	yes	yes	yes	yes	ok	-	feats are chosen in the feats dialog; the pool's count joins the feats count it refuses past
+core:ability:priest_theme_benefit_divine_boon#bonus1	option	theme core:ability:priest	-	yes	yes	yes	yes	ok	-	17 option(s), count 1
+core:ability:scholar_theme_benefit_theme_knowledge	option	theme core:ability:scholar	-	yes	yes	n/a	yes	ok	-	2 option(s), count 1
+core:ability:shirren	option	race core:race:shirren	-	yes	yes	n/a	yes	ok	-	4 option(s), count 1
+core:ability:skill_expertise	skill	class core:class:envoy	1	yes	yes	n/a	yes	ok	-	9 option(s), count 1
+core:ability:solarian	option	class core:class:solarian	1	yes	yes	yes	yes	ok	-	24 option(s), count 1
+core:ability:solarian_class_feature_skill_adept	option	class core:class:solarian	1	yes	yes	n/a	yes	ok	-	1 option(s), count 2
+core:ability:solarian_class_feature_solar_manifestation	option	class core:class:solarian	1	yes	yes	n/a	yes	ok	-	4 option(s), count 1
+core:ability:solarian_class_feature_solar_manifestation#bonus1	option	class core:class:solarian	1	yes	yes	n/a	yes	ok	-	5 option(s), count 1
+core:ability:solarian_class_feature_stellar_revelation	option	class core:class:solarian	1	yes	yes	yes	yes	ok	-	58 option(s), count 10
+core:ability:solarian_class_feature_zenith_revelations	option	class core:class:solarian	9	yes	yes	yes	yes	ok	-	6 option(s), count 2
+core:ability:solarian_class_feature_zenith_revelations#bonus1	option	class core:class:solarian	9	yes	yes	yes	yes	ok	-	6 option(s), count 2
+core:ability:soldier	option	class core:class:soldier	1	yes	yes	yes	yes	ok	-	24 option(s), count 1
+core:ability:soldier_class_feature_combat_feat	feat pool	class core:class:soldier	2	yes	yes	yes	yes	ok	-	feats are chosen in the feats dialog; the offer's count joins the feats count it refuses past
+core:ability:soldier_class_feature_gear_boost	option	class core:class:soldier	3	yes	yes	yes	yes	ok	-	27 option(s), count 5
+core:ability:soldier_class_feature_primary_fighting_style	option	class core:class:soldier	1	yes	yes	yes	yes	ok	-	15 option(s), count 1
+core:ability:soldier_class_feature_secondary_fighting_style	option	class core:class:soldier	9	yes	yes	n/a	yes	ok	-	8 option(s), count 1
+core:ability:technomacer_gain_magic_hack	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+core:ability:technomancer	option	class core:class:technomancer	1	yes	yes	yes	yes	ok	-	24 option(s), count 1
+core:ability:technomancer_cache_capacitor_slot_1	text	class core:class:technomancer	6	yes	yes	n/a	yes	ok	-	0 option(s), count 1
+core:ability:technomancer_cache_capacitor_slot_2	text	class core:class:technomancer	6	yes	yes	n/a	yes	ok	-	0 option(s), count 1
+core:ability:technomancer_cache_capacitor_slot_3	text	class core:class:technomancer	6	yes	yes	n/a	yes	ok	-	0 option(s), count 1
+core:ability:technomancer_class_feature_cache_capacitor	option	class core:class:technomancer	6	yes	yes	n/a	yes	ok	-	1 option(s), count 1
+core:ability:technomancer_class_feature_cache_capacitor#bonus1	option	class core:class:technomancer	6	yes	yes	n/a	yes	ok	-	1 option(s), count 1
+core:ability:technomancer_class_feature_cache_capacitor#bonus2	option	class core:class:technomancer	6	yes	yes	n/a	yes	ok	-	1 option(s), count 1
+core:ability:technomancer_class_feature_magic_hack	option	class core:class:technomancer	2	yes	yes	yes	yes	ok	-	49 option(s), count 7
+core:ability:themeless_theme_benefit_general_knowledge	option	theme core:ability:themeless	-	yes	yes	n/a	yes	ok	-	1 option(s), count 1
+core:ability:themeless_theme_benefit_general_knowledge#bonus1	option	theme core:ability:themeless	-	yes	yes	n/a	yes	ok	-	1 option(s), count 1
+core:ability:understand_language	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+core:ability:vesk	option	race core:race:vesk	-	yes	yes	n/a	yes	ok	-	6 option(s), count 1
+core:ability:ysoki	option	race core:race:ysoki	-	yes	yes	n/a	yes	ok	-	4 option(s), count 1
+core:companion_mod:drone	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+core:companion_mod:drone#bonus1	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+core:companion_mod:drone#bonus2	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+core:companion_mod:drone#bonus3	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+core:equipment:personal_upgrade_mk_1#pool_personal_upgrade_lvl_03	never offered	out of scope (equipment)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+core:equipment:personal_upgrade_mk_2#pool_personal_upgrade_lvl_07	never offered	out of scope (equipment)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+core:equipment:personal_upgrade_mk_3#pool_personal_upgrade_lvl_14	never offered	out of scope (equipment)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+core:equipment:ring_of_resistance_mk_1	never offered	out of scope (equipment)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+core:equipment:ring_of_resistance_mk_2	never offered	out of scope (equipment)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+core:equipment:ring_of_resistance_mk_3	never offered	out of scope (equipment)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+core:equipment:ring_of_resistance_mk_4	never offered	out of scope (equipment)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+core:equipment:ring_of_resistance_mk_5	never offered	out of scope (equipment)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+core:feat:adaptive_fighting	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+core:feat:connection_inkling	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+core:feat:connection_inkling#bonus1	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+core:feat:enhanced_resistance	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+core:feat:improved_combat_maneuver	option	out of scope (feat)	-	yes	yes	yes	yes	not a class, theme, race or archetype choice	-	7 option(s), count 1
+core:feat:major_psychic_power	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+core:feat:master_crafter	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+core:feat:minor_psychic_power	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+core:feat:psychic_power	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+core:feat:skill_focus	skill	out of scope (feat)	-	yes	yes	n/a	yes	not a class, theme, race or archetype choice	-	58 option(s), count 1
+core:feat:skill_synergy	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+core:feat:technomantic_dabbler	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+core:feat:technomantic_dabbler#bonus1	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+core:feat:weapon_focus	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+core:feat:weapon_specialization	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+core:pool_option:drone_chassis_selection_combat pool combat_drone_initial_mod	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+core:pool_option:drone_chassis_selection_combat pool drone_weapon_proficiency	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+core:pool_option:drone_feat_skill_focus pool skill_focus	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+core:pool_option:drone_feat_weapon_focus pool weapon_focus	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+core:pool_option:drone_feat_weapon_specialization pool weapon_specialization	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+core:pool_option:mechanic_control_net_selection_add_another_ai	option	class core:class:mechanic	17	yes	yes	n/a	yes	ok	-	2 option(s), count 1
+core:pool_option:mechanic_control_net_selection_add_another_ai pool mechanic_ai_level_divestment	pool	class core:class:mechanic	17	yes	yes	yes	yes	ok	-	added and removed on the Abilities tab's Class Features: count and gate refused in the backend
+core:pool_option:opening_volley_choice_choose_combat_feat	feat pool	class core:class:soldier	1	yes	yes	yes	yes	ok	-	feats are chosen in the feats dialog; the offer's count joins the feats count it refuses past
+core:pool_option:scholar_theme_chosen_skill_life_science	option	theme core:ability:scholar	-	yes	yes	n/a	yes	ok	-	8 option(s), count 1
+core:pool_option:scholar_theme_chosen_skill_physical_science	option	theme core:ability:scholar	-	yes	yes	n/a	yes	ok	-	9 option(s), count 1
+core:pool_option:solarian_skill_adept_solarian_skill_adept_choice	skill	class core:class:solarian	1	yes	yes	n/a	yes	ok	-	9 option(s), count 1
+core:pool_option:solarian_solar_manifestation_weapon pool solarian_weapon_damage_type	pool	class core:class:solarian	1	yes	yes	yes	yes	ok	-	added and removed on the Abilities tab's Class Features: count and gate refused in the backend
+core:pool_option:themeless_1_ability_score_choose_ability_score	ability	theme core:ability:themeless	-	yes	yes	n/a	yes	ok	-	6 option(s), count 1
+core:pool_option:themeless_class_skill_choose_class_skill	skill	theme core:ability:themeless	-	yes	yes	n/a	yes	ok	-	58 option(s), count 1
+core:race:android	language	race core:race:android	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+core:race:dwarf	language	race core:race:dwarf	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+core:race:elf	language	race core:race:elf	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+core:race:gnome	language	race core:race:gnome	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+core:race:half_elf	language	race core:race:half_elf	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+core:race:half_orc	language	race core:race:half_orc	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+core:race:halfling	language	race core:race:halfling	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+core:race:human	language	race core:race:human	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+core:race:kasatha	language	race core:race:kasatha	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+core:race:lashunta	language	race core:race:lashunta	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+core:race:shirren	language	race core:race:shirren	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+core:race:vesk	language	race core:race:vesk	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+core:race:ysoki	language	race core:race:ysoki	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+core:template:class_soldier	key ability	class core:class:soldier	-	yes	n/a	n/a	creation fact	creation fact	-	answered by the class's key ability
+core:template:first_level_base_class	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+near_space:ability:battle_leader_victory_cry	option	archetype near_space:ability:envoy_archetype_battle_leader	-	yes	yes	yes	yes	ok	-	7 option(s), count 5
+near_space:ability:bureaucrat_theme_benefit_theme_knowledge	option	theme near_space:ability:bureaucrat	-	yes	yes	n/a	yes	ok	-	4 option(s), count 1
+near_space:ability:bureaucrat_theme_benefit_theme_knowledge#bonus1	option	theme near_space:ability:bureaucrat	-	yes	yes	n/a	yes	ok	-	1 option(s), count 1
+near_space:ability:commando_exceptional_endurance	option	archetype near_space:ability:envoy_archetype_commando	-	yes	yes	yes	yes	ok	-	11 option(s), count 1
+near_space:ability:commando_exposure_training	option	archetype near_space:ability:envoy_archetype_commando	-	yes	yes	yes	yes	ok	-	11 option(s), count 1
+near_space:ability:skittermander_curious	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+near_space:pool_option:bureaucrat_1_ability_score_choose_bureaucrat_ability_score	ability	theme near_space:ability:bureaucrat	-	yes	yes	n/a	yes	ok	-	6 option(s), count 1
+near_space:pool_option:bureaucrat_theme_skill_profession	skill	theme near_space:ability:bureaucrat	-	yes	yes	n/a	yes	ok	-	58 option(s), count 1
+pact_worlds:ability:sro_default_size_and_type	option	race pact_worlds:race:sro	-	yes	yes	n/a	yes	ok	-	2 option(s), count 1
+pact_worlds:race:astrazoan	language	race pact_worlds:race:astrazoan	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+pact_worlds:race:bantrid	language	race pact_worlds:race:bantrid	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+pact_worlds:race:borai	language	race pact_worlds:race:borai	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+pact_worlds:race:khizar	language	race pact_worlds:race:khizar	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+pact_worlds:race:sro	language	race pact_worlds:race:sro	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+pact_worlds:race:strix	language	race pact_worlds:race:strix	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+character_operations_manual:class:biohacker skill ranks	skill ranks	class character_operations_manual:class:biohacker	1-20	yes	yes	n/a	yes	ok	-	asked at creation and saved; the sheet's Skill ranks dialog edits them (the choices path); the level-up adds them; ranks in one skill above the character level are refused on each
+core:class:envoy skill ranks	skill ranks	class core:class:envoy	1-20	yes	yes	n/a	yes	ok	-	asked at creation and saved; the sheet's Skill ranks dialog edits them (the choices path); the level-up adds them; ranks in one skill above the character level are refused on each
+core:class:mechanic skill ranks	skill ranks	class core:class:mechanic	1-20	yes	yes	n/a	yes	ok	-	asked at creation and saved; the sheet's Skill ranks dialog edits them (the choices path); the level-up adds them; ranks in one skill above the character level are refused on each
+core:class:mystic skill ranks	skill ranks	class core:class:mystic	1-20	yes	yes	n/a	yes	ok	-	asked at creation and saved; the sheet's Skill ranks dialog edits them (the choices path); the level-up adds them; ranks in one skill above the character level are refused on each
+core:class:operative skill ranks	skill ranks	class core:class:operative	1-20	yes	yes	n/a	yes	ok	-	asked at creation and saved; the sheet's Skill ranks dialog edits them (the choices path); the level-up adds them; ranks in one skill above the character level are refused on each
+core:class:solarian skill ranks	skill ranks	class core:class:solarian	1-20	yes	yes	n/a	yes	ok	-	asked at creation and saved; the sheet's Skill ranks dialog edits them (the choices path); the level-up adds them; ranks in one skill above the character level are refused on each
+core:class:soldier skill ranks	skill ranks	class core:class:soldier	1-20	yes	yes	n/a	yes	ok	-	asked at creation and saved; the sheet's Skill ranks dialog edits them (the choices path); the level-up adds them; ranks in one skill above the character level are refused on each
+core:class:technomancer skill ranks	skill ranks	class core:class:technomancer	1-20	yes	yes	n/a	yes	ok	-	asked at creation and saved; the sheet's Skill ranks dialog edits them (the choices path); the level-up adds them; ranks in one skill above the character level are refused on each
+character_operations_manual:class:vanguard skill ranks	skill ranks	class character_operations_manual:class:vanguard	1-20	yes	yes	n/a	yes	ok	-	asked at creation and saved; the sheet's Skill ranks dialog edits them (the choices path); the level-up adds them; ranks in one skill above the character level are refused on each
+character_operations_manual:class:witchwarper skill ranks	skill ranks	class character_operations_manual:class:witchwarper	1-20	yes	yes	n/a	yes	ok	-	asked at creation and saved; the sheet's Skill ranks dialog edits them (the choices path); the level-up adds them; ranks in one skill above the character level are refused on each
+character feats	advancement feats	character level	1, 3, 5, ...	yes	yes	yes	yes	ok	-	the feats dialog checks prerequisites and repeats, and refuses a feat past the count (advancement, feat pools, the Custom tab's feat add)
+character ability increases	ability increases	character level	5, 10, 15, 20	yes	no	yes	yes	cannot change	E6.4	the level-up refuses an increase not due or not four different scores; no screen changes one after
