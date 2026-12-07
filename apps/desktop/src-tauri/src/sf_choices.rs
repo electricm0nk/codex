@@ -1564,7 +1564,7 @@ mod tests {
 
     /// A file saved before the increase record has none: it loads with its scores unchanged, the dialog
     /// lists the due increase as not recorded, stating the four moves no score and records them, and a
-    /// change after that replays from the record.
+    /// change after that replays from the record (four scores below 18, so the stated steps are exact).
     #[test]
     fn a_file_saved_before_the_increase_record_loads_with_its_scores_unchanged() {
         let characters = tempdir("sf-increase-old-file");
@@ -1579,12 +1579,12 @@ mod tests {
         assert_eq!(shown.increases, [SfIncreaseRowDto { level: 5, recorded: false }]);
         assert!(shown.problems.iter().all(|p| !p.claim_blocking), "{:?}", shown.problems);
 
-        let stated = save_at_root(package(), &root, &increase_request("soldier", &old, &[(5, &[0, 1, 2, 3])])).unwrap();
+        let stated = save_at_root(package(), &root, &increase_request("soldier", &old, &[(5, &[1, 2, 3, 4])])).unwrap();
         assert!(matches!(stated, SfCreateResponse::Saved { .. }), "{stated:?}");
         let recorded = saved(&root);
         assert_eq!(crate::sf_level_up::finals(&recorded), crate::sf_level_up::finals(&old), "stating moves no score");
         assert_eq!(crate::sf_level_up::recorded_increases(&recorded)[&5].len(), 4);
-        let changed = save_at_root(package(), &root, &increase_request("soldier", &recorded, &[(5, &[0, 1, 2, 4])])).unwrap();
+        let changed = save_at_root(package(), &root, &increase_request("soldier", &recorded, &[(5, &[1, 2, 3, 5])])).unwrap();
         assert!(matches!(changed, SfCreateResponse::Saved { .. }), "{changed:?}");
         assert_ne!(crate::sf_level_up::finals(&saved(&root)), crate::sf_level_up::finals(&old));
         std::fs::remove_dir_all(&characters).ok();
