@@ -7,13 +7,14 @@ counted: they are race features, not campaign traits.
 
 Population: the committed `.pcg` files, every `.pcg` under `--samples` (default `$CODEX_SAMPLE_DIR`) and the
 `--operator` file (default `$CODEX_OPERATOR_PCG`), each file once (by real path).
-For each distinct trait name: do we hold a record of that name (a trait corpus record's `data.name`, or a
-sheet-rule trait's `label`; the match folds case and punctuation), which book of the pinned PCGen data
+For each distinct trait name: do we hold a record of that name (a trait corpus record's `data.name`, a sheet-rule
+trait's `label`, or the name inside a record's `data.key`, counted apart; the match folds case and punctuation), which book of the pinned PCGen data
 defines it, and do we hold that book (the book census `mapped` column). A missing trait gets one row of
 `missing-traits.tsv`: salted hash of the name, source book, `book held`, files naming it, disposition.
 No name leaves a local file: only a keyed hash (the one public name in PUBLIC_NAMES may be written). The key is
-a digest of the sample and operator files themselves, so the hash cannot be reversed by a dictionary pass over the
-public PCGen data; the TSV matches a fresh run only on the same sample files.
+a digest of the whole set of distinct names the test set carries, so a dictionary pass over the public PCGen data
+cannot reverse a hash without guessing the whole set; the TSV matches a fresh run whenever the set of names is
+unchanged, whatever other sample files come or go.
 A pick KEY is `<category> ~ <name>` or `<name> ~ <category>`: the category side is the word `Trait`, dropped.
 PCGen's own "No Traits" placeholder ability is counted apart (not a trait).
 `--check` fails when a second, independent count of the distinct names (a regex over the raw text) differs, when
@@ -51,15 +52,10 @@ def name_hash(name, secret=""):
     return hashlib.sha256(f"{SALT}:{secret}:{fold(name)}".encode()).hexdigest()[:12]
 
 
-def secret_of(paths):
-    """A digest of the given files' contents: the hash key. Empty list -> empty key."""
-    if not paths:
-        return ""
-    digests = []
-    for p in paths:
-        with open(p, "rb") as fh:
-            digests.append(hashlib.sha256(fh.read()).hexdigest())
-    return hashlib.sha256("".join(sorted(digests)).encode()).hexdigest()
+def secret_of(names):
+    """The hash key: a digest of the set of folded names. Empty set -> empty key."""
+    folded = sorted({fold(n) for n in names})
+    return hashlib.sha256("\n".join(folded).encode()).hexdigest() if folded else ""
 
 
 def pick_name(key):
@@ -67,6 +63,14 @@ def pick_name(key):
     parts = [x.strip() for x in key.split(" ~ ")]
     named = [x for x in parts if fold(x) != "trait"]
     return (named or parts)[-1]
+
+
+def trait_key(line):
+    """The whole KEY of an `ABILITY:Traits|...` line, folded (both pick-key orders stay distinct); None otherwise."""
+    parts = line.strip().split("|")
+    if not parts[0].startswith("ABILITY:") or parts[0][8:].strip().lower() != "traits":
+        return None
+    return next((fold(p[4:]) for p in parts[1:] if p.startswith("KEY:") and p[4:].strip()), None)
 
 
 def _named(name, shape):
@@ -104,10 +108,10 @@ def read_population(fixtures, samples, operator):
 
 
 def named_traits(files):
-    """({folded: (some spelling, number of files naming it)}, shape counts)."""
+    """({folded: [some spelling, number of files naming it, set of whole folded KEYs]}, shape counts, files read)."""
     names, shapes, read = {}, {"key": 0, "positional": 0, "unnamed": 0, "placeholder": 0}, 0
     for f in files:
-        in_file = set()
+        in_file, keys = set(), {}
         try:
             fh = open(f, encoding="utf-8", errors="replace")
         except OSError:
@@ -120,8 +124,11 @@ def named_traits(files):
                     shapes[shape] += 1
                 if n:
                     in_file.add(n)
-        for n in {fold(x): x for x in in_file}.items():
-            names.setdefault(n[0], [n[1], 0])[1] += 1
+                    keys.setdefault(fold(n), set()).add(trait_key(line))
+        for k, x in {fold(x): x for x in in_file}.items():
+            rec = names.setdefault(k, [x, 0, set()])
+            rec[1] += 1
+            rec[2] |= keys[k] - {None}
     return names, shapes, read
 
 
@@ -129,7 +136,10 @@ def second_count(files):
     """Distinct trait names by a second method (a regex over the raw text, no line parser): the check on `a`."""
     names = set()
     for f in files:
-        text = open(f, encoding="utf-8", errors="replace").read()
+        try:
+            text = open(f, encoding="utf-8", errors="replace").read()
+        except OSError:
+            continue  # named_traits skips it too, so `--check` sees `read < listed`
         for m in re.finditer(r"^ABILITY:\s*traits\s*\|[^\n]*?KEY:([^|\n]*)", text, re.I | re.M):
             left = [fold(x) for x in m.group(1).split(" ~ ") if fold(x) not in ("trait", "notraits")]
             if left:
@@ -138,24 +148,29 @@ def second_count(files):
 
 
 def held_names(data_root):
-    """({folded: exact names}, redacted record count): corpus trait records and sheet-rule trait labels."""
-    held, redacted = {}, 0
+    """({folded: exact names}, {folded name inside a data.key}, redacted record count): corpus trait records and
+    sheet-rule trait labels. A .pcg names a trait by KEY, so a record's key is read too (a redacted one is not)."""
+    held, by_key, redacted = {}, set(), 0
     for f in glob.glob(os.path.join(data_root, "corpus", "*", "trait_generic", "*.json")):
-        name = json.load(open(f, encoding="utf-8")).get("data", {}).get("name", "")
+        data = json.load(open(f, encoding="utf-8")).get("data", {})
+        name, key = data.get("name", ""), data.get("key", "")
         if name.startswith(REDACTED_PREFIX):
             redacted += 1
         elif name:
             held.setdefault(fold(name), set()).add(name)
+        if key and not key.startswith(REDACTED_PREFIX):
+            by_key.add(fold(pick_name(key)))
     for f in glob.glob(os.path.join(data_root, "sheet_rules", "*", "trait", "*.json")):
         for rec in json.load(open(f, encoding="utf-8")):
             if rec.get("label"):
                 held.setdefault(fold(rec["label"]), set()).add(rec["label"])
-    return held, redacted
+    return held, by_key, redacted
 
 
 def pcgen_books(pcgen_root):
-    """{folded trait name or KEY: set of (triple, folded display name)} from `TYPE:...Trait...` rows of the pinned
-    data. A `.pcg` names a trait by its KEY, so both the display name and the KEY are indexed."""
+    """{folded trait name or KEY name: set of (triple, folded display name, folded whole KEY)} from `TYPE:...Trait...`
+    rows of the pinned data. A `.pcg` names a trait by its KEY, so the display name and the KEY are both indexed;
+    a row with no KEY column is keyed by its display name (PCGen's default)."""
     books = {}
     for f in glob.glob(os.path.join(pcgen_root, "pathfinder", "**", "*.lst"), recursive=True):
         rel = os.path.relpath(f, os.path.join(pcgen_root, "pathfinder")).split(os.sep)
@@ -167,8 +182,9 @@ def pcgen_books(pcgen_root):
             cols = line.rstrip("\n").split("\t")
             types = [c[5:] for c in cols[1:] if c.startswith("TYPE:")]
             if cols[0] and not cols[0].endswith(".MOD") and any("Trait" in t.split(".") for t in types):
-                entry = (tuple(rel[:3]), fold(cols[0]))
-                for k in [cols[0]] + [pick_name(c[4:]) for c in cols[1:] if c.startswith("KEY:") and c[4:].strip()]:
+                raw = [c[4:] for c in cols[1:] if c.startswith("KEY:") and c[4:].strip()]
+                entry = (tuple(rel[:3]), fold(cols[0]), fold(raw[0]) if raw else fold(cols[0]))
+                for k in [cols[0]] + [pick_name(r) for r in raw]:
                     books.setdefault(fold(k), set()).add(entry)
     return books
 
@@ -184,20 +200,26 @@ def held_books(census):
     return out
 
 
-def census(files, data_root, pcgen_root, book_census, secret=""):
+def census(files, data_root, pcgen_root, book_census):
     names, shapes, read = named_traits(files)
-    held, redacted = held_names(data_root)
+    secret = secret_of(names)
+    held, by_key, redacted = held_names(data_root)
     books, held_book = pcgen_books(pcgen_root), held_books(book_census)
-    rows, folded_only, n_held = [], 0, 0
-    for key, (spelling, count) in names.items():
+    rows, folded_only, key_only, n_held = [], 0, 0, 0
+    for key, (spelling, count, raw_keys) in names.items():
         if key in held:
             folded_only += spelling not in held[key]
             n_held += 1
             continue
+        if key in by_key:  # same name inside one of our records' KEY (the pick order may differ)
+            key_only += 1
+            n_held += 1
+            continue
         hits = sorted(books.get(key, ()))
-        # a row whose display name is the name wins; a row that only shares the KEY is a fallback (a shared KEY
-        # with another display name may be another trait, so it never makes a trait "held")
-        srcs = sorted({t for t, d in hits if d == key} or {t for t, _ in hits})
+        # a KEY identical to the .pcg's whole KEY is the same ability (a KEY is its identity in its category, so one
+        # ability may sit in several books); else a row whose display name is the name; else any row sharing the
+        # name inside its KEY. The book is "held" when any book of the chosen rows is held.
+        srcs = sorted({t for t, _, k in hits if k in raw_keys} or {t for t, d, _ in hits if d == key} or {t for t, _, _ in hits})
         book = "/".join(srcs[0][1:]) if srcs else "unknown"
         is_held = any(held_book.get(s, False) for s in srcs)
         if is_held:
@@ -206,7 +228,7 @@ def census(files, data_root, pcgen_root, book_census, secret=""):
                      "record needed" if is_held else "ruling needed"])
     rows.sort()
     stats = {"distinct": len(names), "missing": len(rows), "held": n_held, "read": read, "second": second_count(files),
-             "folded_only": folded_only, "redacted_held_records": redacted, "shapes": shapes}
+             "folded_only": folded_only, "key_only": key_only, "redacted_held_records": redacted, "shapes": shapes}
     return rows, stats
 
 
@@ -254,11 +276,10 @@ def main(argv=None):
         print("FAIL: --operator names a file that does not exist", file=sys.stderr)
         return 2
     files, listed = read_population(a.fixtures, a.samples, a.operator)
-    fx = os.path.realpath(a.fixtures) + os.sep
-    rows, s = census(files, a.data_root, a.pcgen_root, book_census, secret_of([f for f in files if not f.startswith(fx)]))
+    rows, s = census(files, a.data_root, a.pcgen_root, book_census)
     print(f"traits named: {s['distinct']} (distinct), held: {s['held']}, missing: {s['missing']}, "
-          f"files read: {s['read']} of {len(files)} ({listed} listed before the real-path dedupe)")
-    print(f"shapes: {s['shapes']}; held by folded match only: {s['folded_only']}; "
+          f"files read: {s['read']} of {len(files)} ({listed} listed before the real-path dedupe; operator file {'given' if a.operator else 'not given'})")
+    print(f"shapes: {s['shapes']}; held by folded match only: {s['folded_only']}; held by the name inside a record KEY only: {s['key_only']}; "
           f"held records under a redacted name (never matched): {s['redacted_held_records']}")
     if a.output:
         os.makedirs(os.path.dirname(tsv), exist_ok=True)
