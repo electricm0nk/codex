@@ -376,3 +376,4 @@ desktop	unittests src/main.rs [codex_desktop]	character_hub::pcg_import_parity_d
 desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_spell_page_prints_per_day_boxes_number_known_codes_and_item_spells	142.02
 desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_spell_page_prints_a_psions_power_points_with_a_box_per_point	38.6
 desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_spell_page_prints_an_archetypes_granted_casting_class	25.0
+desktop	unittests src/main.rs [codex_desktop]	character_custom::tests::custom_item_long_name_prints_whole_and_wrapped	66.91
