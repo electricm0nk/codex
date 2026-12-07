@@ -1,0 +1,25 @@
+{
+  "description": "The example pack's sample character and the explanation rows the formula-sheet engine gives it. Grit 4, Wits 3 and Nerve 4 cost 3 + 2 + 3 = 8 points by the pack's Ability Costs table; two pieces of gear fill 3 of the Pack Frame's 4 slots. Kept beside the pack folder, not in it: every file in docs/packs/example is a pack member.",
+  "character": {
+    "abilities": {
+      "Grit": 4,
+      "Wits": 3,
+      "Nerve": 4
+    },
+    "picks": {
+      "Calling": ["Lamplighter"],
+      "Gear": ["Tin Lantern", "Coil of Rope"]
+    }
+  },
+  "rows": [
+    {"id": "Grit", "label": "Grit", "value": "4", "parts": [{"label": "chosen", "value": "4"}]},
+    {"id": "Wits", "label": "Wits", "value": "3", "parts": [{"label": "chosen", "value": "3"}]},
+    {"id": "Nerve", "label": "Nerve", "value": "4", "parts": [{"label": "chosen", "value": "4"}]},
+    {"id": "Stamina", "label": "Stamina", "value": "4", "parts": [{"label": "(Grit + Wits) / 2, round up", "value": "4"}]},
+    {"id": "Guard", "label": "Guard", "value": "10", "parts": [{"label": "6 + Nerve", "value": "10"}]},
+    {"id": "Oil.current", "label": "Oil current", "value": "7", "parts": []},
+    {"id": "Oil.max", "label": "Oil max", "value": "7", "parts": [{"label": "GRT + 3", "value": "7"}]},
+    {"id": "Pack Frame.slots", "label": "Pack Frame slots", "value": "4", "parts": []},
+    {"id": "Pack Frame.used", "label": "Pack Frame used", "value": "3", "parts": [{"label": "Tin Lantern", "value": "1"}, {"label": "Coil of Rope", "value": "2"}]}
+  ]
+}

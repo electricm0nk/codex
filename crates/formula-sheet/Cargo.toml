@@ -7,3 +7,5 @@ edition = "2024"
 # character's numbers from the formulas of docs/packs/formulas.md.
 
 [dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

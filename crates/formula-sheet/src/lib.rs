@@ -6,6 +6,9 @@ use std::cmp::Ordering;
 use std::fmt;
 use std::str::FromStr;
 
+mod rows;
+pub use rows::{Character, Part, Row, Sheet, pack_rows};
+
 /// An exact number: a fraction kept in lowest terms, so `/` is exact division and `==` is exact.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Num {
@@ -564,6 +567,21 @@ impl Effect {
             cap: cap.map(number).transpose()?,
             minimum: minimum.map(number).transpose()?,
         })
+    }
+}
+
+impl Effect {
+    /// Whether the effect counts while `when` holds: `Some((is_set, value))`, else `None`.
+    pub fn counts(
+        &self,
+        read: &dyn Fn(&str) -> Option<Num>,
+    ) -> Result<Option<(bool, Num)>, ComputeError> {
+        if let Some(w) = &self.when
+            && !w.holds(read)?
+        {
+            return Ok(None);
+        }
+        Ok(Some((self.set, eval(&self.value, read)?.0)))
     }
 }
 
