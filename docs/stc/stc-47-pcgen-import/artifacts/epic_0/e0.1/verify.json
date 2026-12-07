@@ -1,6 +1,5 @@
-{"sha":"8e180a95a258c300077ce95c4ea7709cb4899ddb","host":"local (verify.sh --quick --local)","runs":[
-{"cmd":"python3 scripts/oracle_harness/monster_class_census.py --check","exit":0,"line":"all-pathfinder: monster-typed=54 kit-granted=20 racial-hit-dice=1869 either=1939 first-three=3 of 1939"},
-{"cmd":"python3 -m unittest scripts/tests/test_monster_class_census.py","exit":0,"line":"Ran 3 tests ... OK"},
-{"cmd":"python3 scripts/test_inventory.py check","exit":0,"line":"ok: 1373 units = 1373 inventory rows"},
-{"cmd":"bash scripts/verify.sh --quick --local","exit":"stopped by me at stage root-lib (cargo, unrelated to a Python-only change); 35 stages PASS before it, 0 FAIL; incl. test-inventory, package-name-guard, name-terms","log":"docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.1/verify-quick.log"},
-{"cmd":"first verify.sh --quick attempt","exit":124,"line":"timeout 580 hit at declared-pi-audit under box load; rerun without the timeout"}]}
+{"sha":"c3dac6180b542e03006cdaeb3b0e3345d16b6f98","note":"docs-only change after this sha: receipt and logs","runs":[
+{"cmd":"python3 scripts/oracle_harness/monster_class_census.py --check","exit":0,"line":"all-pathfinder: monster-typed=54 kit-granted=20 racial-hit-dice=1869 either=1939 first-three=3 of 1939 rows=2143 either-names=1928 first-three-in-either=2","host":"local"},
+{"cmd":"python3 -m unittest scripts/tests/test_monster_class_census.py","exit":0,"line":"Ran 7 tests ... OK","host":"local"},
+{"cmd":"python3 scripts/test_inventory.py check","exit":0,"line":"ok: 1373 units = 1373 inventory rows","host":"local"},
+{"cmd":"bash scripts/verify.sh --quick","exit":0,"line":"passed:  41 ... RESULT: PASS (--quick subset only)","host":"verify.sh door (root-lib 3284 passed; class-census ran about 45 min locally)","log":"docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.1/verify-quick.log"}]}

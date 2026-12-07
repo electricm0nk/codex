@@ -1,10 +1,11 @@
+run_tests.sh: running here (test-01 held, test-02 held)
 codex verify — mode: quick, jobs: 2
-repo:  /home/ubuntu/workspace/repos/codex/.worktrees/stc47-inst-a
-logs:  /tmp/codex-verify-l3raBl
+repo:  $HOME/workspace/repos/codex/.worktrees/stc47-inst-a
+logs:  /tmp/codex-verify-2sePsa
 ---------------------------------------------------------------
 ==> preflight-disk — disk budget check before any build starts
-    repo filesystem (/home/ubuntu/workspace/repos/codex/.worktrees/stc47-inst-a, mounted at /): 23% used, 1122G available
-    scratch-log filesystem (/tmp/codex-verify-l3raBl, mounted at /): 23% used, 1122G available
+    repo filesystem ($HOME/workspace/repos/codex/.worktrees/stc47-inst-a, mounted at /): 24% used, 1116G available
+    scratch-log filesystem (/tmp/codex-verify-2sePsa, mounted at /): 24% used, 1116G available
     PASS  preflight-disk  (disk budget OK)
 ---------------------------------------------------------------
 ==> preflight-oracle — scripts/fetch-pcgen-oracle.sh --check
@@ -110,7 +111,26 @@ logs:  /tmp/codex-verify-l3raBl
     PASS  corpus-trap-audit-selftest  (14 passed, 0 failed)
 ---------------------------------------------------------------
 ==> root-lib — cargo test --locked --lib -j 2  (repo root)
-Terminated
-    FAIL  root-lib  (cargo exit 143 — /tmp/codex-verify-l3raBl/root-lib.log)
+    PASS  root-lib  (3284 passed)
 ---------------------------------------------------------------
 ==> frontend-install — npm ci if node_modules is absent  (apps/desktop)
+    node_modules/.bin/tsx missing — running npm ci
+    PASS  frontend-install  (npm ci)
+---------------------------------------------------------------
+==> frontend-test — npm test  (apps/desktop)
+    PASS  frontend-test  (231/231 files)
+---------------------------------------------------------------
+==> frontend-typecheck — npm run typecheck  (apps/desktop)
+    PASS  frontend-typecheck  (tsc --noEmit clean)
+---------------------------------------------------------------
+==> class-dump — cargo run --locked --bin v06_class_state_dump  (repo root)
+    PASS  class-dump  (31/31 computing)
+---------------------------------------------------------------
+==> class-census — cargo run --locked --bin class_census -- --json  (repo root)
+    PASS  class-census  (ids=137 computed=63 prestige_alone_blocked=74 mix_panel_computed=185 prestige_mix_computed=68; OK class-coverage table matches the census (ids=137 computed=63 prestige_swept=74 mix_panel_computed=185 of 185))
+---------------------------------------------------------------
+SUMMARY
+  passed:  41  preflight-disk preflight-oracle oracle-pin-selftest producer-selftest doneness-selftest package-name-guard-selftest package-name-guard name-terms slow-list-check doc-links-selftest doc-links test-inventory pi-redaction-selftest provenance-selftest reachability-audit-selftest reachability-audit groundtruth-guard-selftest supersession-gate-selftest shape-coverage-standing-gate-selftest shape-coverage-standing-gate cycle-scope-gate-selftest missing-engine-tables corpus-bundle tauri-resources-tracked pcgen-residue-gate crate-wall token-coverage-selftest token-coverage pi-sweep declared-pi-audit audit-selftest reclaim-selftest driver-selftest corpus-sweep-selftest corpus-trap-audit-selftest root-lib frontend-install frontend-test frontend-typecheck class-dump class-census
+
+RESULT: PASS (--quick subset only; run without --quick before merging)
+logs in /tmp/codex-verify-2sePsa
