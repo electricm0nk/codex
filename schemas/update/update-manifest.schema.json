@@ -50,7 +50,7 @@
     },
     "tranche_id": {
       "type": "string",
-      "description": "Identifier of the release line that produced this release. Any string; the release tool writes one fixed legacy value that installed apps accept (retire in 0.46)."
+      "description": "Identifier of the release line that produced this release. Any string; the release tool writes one fixed legacy value that installed apps accept (retire in 0.48)."
     },
     "source_branch": {
       "type": "string",

@@ -160,7 +160,7 @@ export function test_av_sch_5_manifest_tranche_id_and_path_locked_at_parse(): vo
 
 // ---------- Notes label: optional, no pattern (decisions.md §20) ----------
 
-// The same positive file with the label line removed: the shape 0.47 writes.
+// The same positive file with the label line removed: the shape 0.48 writes.
 const WITHOUT_NOTES_LABEL_JSON = UPDATE_MANIFEST_JSON.split('\n')
   .filter((line) => !line.includes('release_notes_path'))
   .join('\n');

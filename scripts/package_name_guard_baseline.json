@@ -13,7 +13,7 @@
   "legacy_wire_values": [
     {
       "value": "docs/release/SD-16/release-notes.md",
-      "retire": "retire in 0.47",
+      "retire": "retire in 0.48",
       "hits": [
         "apps/desktop/src/boundary/loadUpdateAction.test.ts:89",
         "apps/desktop/src/update/controllerAdapter.test.ts:43",
@@ -38,7 +38,7 @@
     },
     {
       "value": "STC-CODEX-SD-16",
-      "retire": "retire in 0.47",
+      "retire": "retire in 0.48",
       "hits": [
         "apps/desktop/src-tauri/src/update/appimage_install.rs:166",
         "apps/desktop/src-tauri/src/update/signature.rs:158",
@@ -85,7 +85,7 @@
     },
     {
       "value": "codex-tranche-2-5",
-      "retire": "retire in 0.47",
+      "retire": "retire in 0.48",
       "hits": [
         "apps/desktop/src/feedback/controlledDefectPayload.test.ts:22",
         "apps/desktop/src/update/fetch.test.ts:186",
@@ -109,7 +109,7 @@
     },
     {
       "value": "tranche-2-5",
-      "retire": "retire in 0.47",
+      "retire": "retire in 0.48",
       "hits": [
         ".github/workflows/__fixtures__/channel-index.sample.json:8",
         "scripts/package_name_guard.py:59",
@@ -118,7 +118,7 @@
     },
     {
       "value": "tranche-2.5",
-      "retire": "retire in 0.47",
+      "retire": "retire in 0.48",
       "hits": [
         "apps/desktop/src-tauri/src/browser_handoff.rs:267",
         "scripts/package_name_guard.py:60",
@@ -134,7 +134,7 @@
     },
     {
       "value": "sd-16-e8",
-      "retire": "retire in 0.47",
+      "retire": "retire in 0.48",
       "hits": [
         "apps/desktop/src/feedback/controlledDefectPayload.test.ts:61",
         "apps/desktop/src/feedback/controlledDefectPayload.test.ts:61",

@@ -172,7 +172,7 @@ The publish workflow no longer names a notes file. `docs/stc/current-release.jso
 
 No schema pins the notes to a folder (STC-44 `decisions.md` §20 R2):
 
-- `schemas/update/update-manifest.schema.json` — `release_notes_path` is optional, with no pattern: a label nothing reads. The app fetches the notes from `release_notes_url` and checks `release_notes_hash`. `scripts/release/write_release_manifest.py` still writes the fixed `LEGACY_NOTES_LABEL` (an old-form path into the SD-16 folder under docs/release, which no longer exists) in 0.44, 0.45 and 0.46 so that installed 0.43 apps, whose schema requires the old pattern, accept the file; 0.47 stops writing it (`DEF-5`).
+- `schemas/update/update-manifest.schema.json` — `release_notes_path` is optional, with no pattern: a label nothing reads. The app fetches the notes from `release_notes_url` and checks `release_notes_hash`. `scripts/release/write_release_manifest.py` still writes the fixed `LEGACY_NOTES_LABEL` (an old-form path into the SD-16 folder under docs/release, which no longer exists) in 0.44 to 0.47 so that installed 0.43 apps, whose schema requires the old pattern, accept the file; 0.48 stops writing it (`DEF-5`).
 - `tools/release/release-manifest.schema.json` — `"pattern": "^[^/].*/release-notes\\.md$"`: any relative `<folder>/release-notes.md`.
 
 The seven required release-notes section headers are asserted in `tools/release/check_release_manifest.py`'s `REQUIRED_NOTES_SECTIONS`:
@@ -193,7 +193,7 @@ The same seven headers (as literal `## `-prefixed strings, order-checked) are in
 
 ## The pinned-SD-16 quirk
 
-Two pipeline surfaces still carry frozen SD-16-era identifiers regardless of which bundle ships. They are legacy wire values: installed apps and published evidence carry them, so they stay through 0.46 and retire in 0.47 (`DEF-5`; STC-44 `decisions.md` §21 D-16, D-20). `scripts/package_name_guard.py` lists each by name with its retirement version.
+Two pipeline surfaces still carry frozen SD-16-era identifiers regardless of which bundle ships. They are legacy wire values: installed apps and published evidence carry them, so they stay through 0.47 and retire in 0.48 (`DEF-5`; STC-44 `decisions.md` §21 D-16, D-20). `scripts/package_name_guard.py` lists each by name with its retirement version.
 
 1. **`tranche_id` is written as `"STC-CODEX-SD-16"`.** Since 0.44 the schemas (`schemas/update/update-manifest.schema.json`, `schemas/update/channel-index.schema.json`) accept any string; `scripts/release/write_release_manifest.py`'s `TRANCHE_ID` still emits that constant so installed 0.43 apps, whose schema has the old `const`, accept the file.
 2. **`codex-tranche-2-5` is a separate pinned constant inside the promotion-gate surface** (distinct from the manifest's `STC-CODEX-SD-16`): `scripts/release/check_promotion_evidence.py`'s `TRANCHE_ID` and `scripts/release/_lib-gates.sh`'s `TRANCHE_ID` both gate the promotion-evidence PR-body and manifest checks against this literal string, independent of the update-manifest schema's pin.
