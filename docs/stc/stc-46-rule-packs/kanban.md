@@ -67,7 +67,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E4.3 | Pack A: shared checker; release v0.2.0 | sonnet | todo | E4.2 | packa | 1 | — | B | — |
 | E4.MC | Merge check E4 | fable | todo | E4.3 | packa | 1 | — | B | — |
 | E5.1 | The pack store | opus | complete | E2.MC | import | 1 | — | B | `artifacts/epic_5/E5.1_cycle_receipt.md` / `8b6aa43bf5` |
-| E5.2 | Upload one file | opus | todo | E5.1 | import | 1 | — | B | — |
+| E5.2 | Upload one file | opus | complete | E5.1 | import | 1 | — | B | `artifacts/epic_5/E5.2_cycle_receipt.md` / `99543cf820` |
 | E5.3 | The GitHub source | opus | todo | E5.4 | import | 1 | — | B | — |
 | E5.4 | The key in the system's key store | opus | todo | E5.1 | import | 1 | — | B | — |
 | E5.5 | The pack screen | opus | todo | E5.2, E5.3 | import | no | — | B | — |

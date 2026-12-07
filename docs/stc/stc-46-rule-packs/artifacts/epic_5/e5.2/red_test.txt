@@ -1,0 +1,5 @@
+run_tests.sh: running on guest test-02 at 3a396562142b17bdc5e786d92e3d913acb7e72f0 plus the uncommitted tree
+error[E0425]: cannot find function `upload_pack_impl` in this scope
+error[E0425]: cannot find function `upload_pack_impl` in this scope
+error[E0425]: cannot find function `upload_pack_impl` in this scope
+error: could not compile `codex-desktop` (bin "codex-desktop" test) due to 3 previous errors
