@@ -208,6 +208,7 @@ come, the operator runs (the real repo value is given in chat only, never writte
 | E2.9 | 2026-12-07 | complete | `a301e0491d` + (this commit) | `artifacts/epic_2/E2.9_cycle_receipt.md` |
 | E4.1 (attempt 2) | 2026-12-07 | complete | (this commit); Pack A `pack-rules-1` `5dd72b0fc782` | `artifacts/epic_4/E4.1_cycle_receipt.md` §Attempt 2 |
 | E3.5 (attempt 3) | 2026-12-07 | complete | (this commit); no code change; Pack A `pack-rules-1` `5dd72b0fc782` read only | `artifacts/epic_3/E3.5_cycle_receipt.md` §Attempt 3 |
+| E4.2 | 2026-12-07 | complete | (this commit); Pack A `pack-rules-1` `125fe6a53698` | `artifacts/epic_4/E4.2_cycle_receipt.md` |
 
 ## Epic reports
 
