@@ -16,3 +16,13 @@ Card C1, lane main, tokens gate. Code commit 443fe9a425 on the lead's tree, deta
 
 ## Run A2
 Merged origin/stc47/c1 (be84562106). Whole acceptance chain run as one script, npm clause per D-30; last line: `C1_OK` after `231/231 test files passed.` Not covered: the lead RED does not reproduce on this tree (expected). Locks lane-main, gate, build-2 taken.
+
+## Run A2 close
+
+- Rebase: the card's commits were rebased onto `origin/tranche-47` at `f23a6aac18` (`git rebase origin/tranche-47`, clean, 2 commits: the fix commit and the run A2 receipt commit). The merge commit `c88c03b6d6` was flattened by the rebase; no code changed in it.
+- Stale-verify check: `git diff --name-only c88c03b6d6..HEAD -- . ':!docs' | awk 'END{print NR}'` prints 0 (before the rebase; `verify.json` is at `c88c03b6d6`).
+- Upstream overlap: the 5 non-docs files that `origin/tranche-47` gained after `b90d931ccc` (`git diff --name-only b90d931ccc origin/tranche-47 -- . ':!docs'`) do not intersect the card's non-docs files (`git diff --name-only origin/tranche-47...HEAD -- . ':!docs'`); overlap 0. The card's diff therefore stands as verified.
+- Refuters (run A2, both read `origin/tranche-47` at `b90d931ccc` and `origin/stc47/c1` at `be24af13ef`): criterion lens, `refuted: false`, 0 points (`artifacts/cycle_0/c1/refute-criterion.json`); damage lens, `refuted: false`, 0 points (`artifacts/cycle_0/c1/refute-damage.json`). The damage lens ran `python3 -m unittest scripts/tests/test_package_name_guard.py` (Ran 29 tests OK) and `tools/release` writer and schema tests (Ran 18 tests OK).
+- Fold: none. C1 moves no comparison list, so no `diff` fold ran for this card.
+- Retro: no retro event was emitted by this close. The run A1 correction (D-26) is recorded in `decisions.md`, not in a new event.
+- Does not cover (unchanged from above): the publish at run time, update files already published, and the Rust suites (no `.rs` file changed).
