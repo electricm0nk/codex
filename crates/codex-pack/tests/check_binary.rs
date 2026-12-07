@@ -109,6 +109,31 @@ fn check_binary_fails_a_planted_error_copy_with_a_fix_per_line() {
 }
 
 #[test]
+fn check_binary_refuses_a_die_in_an_effect_when_with_one_line() {
+    // The engine never rolls, so it cannot decide a condition that holds a die.
+    let dir = example_copy("planted-die-when");
+    let path = dir.join("track.json");
+    let mut tracks: serde_json::Value =
+        serde_json::from_slice(&std::fs::read(&path).unwrap()).unwrap();
+    tracks[0]["effects"] = serde_json::json!([
+        { "target": "Stamina", "op": "add", "value": 1, "when": "d20 >= GRT" }
+    ]);
+    std::fs::write(&path, tracks.to_string()).unwrap();
+
+    let out = run(&dir);
+    let stdout = String::from_utf8_lossy(&out.stdout);
+    assert!(!out.status.success(), "{stdout}");
+    let lines: Vec<&str> = stdout.lines().collect();
+    assert_eq!(lines.len(), 1, "{stdout}");
+    assert!(
+        lines[0].starts_with("track.json:Oil:effects/0/when: "),
+        "{stdout}"
+    );
+    assert!(lines[0].contains("no die"), "{stdout}");
+    assert!(lines[0].contains(". Fix: "), "{stdout}");
+}
+
+#[test]
 fn check_binary_refuses_a_missing_path_and_no_argument() {
     let out = run(Path::new(env!("CARGO_TARGET_TMPDIR"))
         .join("no-such-pack")

@@ -65,6 +65,7 @@ between them.
 | No value is a whole file path (`/…`, `~/…`, `./…`, `../…`, `C:\…`): a pack names only its own members | `LinkError::FilePath` |
 | Every formula follows the grammar of [formulas.md](formulas.md): no operator with nothing after it, no unclosed bracket, no two values with no operator, `ceil`, `floor` and `round` take one argument and `min` and `max` two or more, a die only as a whole top-level term (never in a product, a bracket or a function), at most one comparison, and exactly one in an effect's `when` | `LinkError::Formula` |
 | A comparison stands only in an effect's `when` ([formulas.md](formulas.md)) | `LinkError::ComparisonOutsideWhen` |
+| A condition (an effect's `when`) holds no die: the engine never rolls, so it cannot decide one ([formulas.md](formulas.md)) | `LinkError::Formula` |
 | No value (an ability's name or abbreviation, a derived value, a track, a slot container, a build step or a pick list) is named by a function name (`ceil`, `floor`, `round`, `min`, `max`) or a word of the shape of a die (`d6`, `2d10`) ([formulas.md](formulas.md)) | `LinkError::ReservedName` |
 | No two build steps share an `order` ([build-steps.md](build-steps.md)) | `LinkError::DuplicateOrder` |
 | No two pieces of one build step share a `name` ([build-steps.md](build-steps.md)) | `LinkError::DuplicatePieceName` |

@@ -1420,6 +1420,16 @@ pub fn check_links(pack: &Pack) -> Result<(), Vec<LinkError>> {
                                     field: field.clone(),
                                     reason: "an effect's when is a condition and needs one comparison",
                                 });
+                            } else if condition
+                                && tokens(text).is_ok_and(|t| t.contains(&Tok::Die))
+                            {
+                                // The engine never rolls (D-15), so it cannot decide a die.
+                                errors.push(LinkError::Formula {
+                                    member: member.clone(),
+                                    record: label.clone(),
+                                    field: field.clone(),
+                                    reason: "a condition holds no die, for the engine never rolls",
+                                });
                             }
                             formula_names(text)
                         }
