@@ -975,17 +975,20 @@
       ],
       "marker": "Level up",
       "expect": [
-        "Cannot be taken (10)",
-        "Ulfen Guard — save progression in the source data matches no PF1 form",
-        "Evangelist — save progression in the source data matches no PF1 form",
-        "Unchained Rogue — no source states this class's save progressions",
+        "Cannot be taken (1)",
+        "Sentinel — save progression in the source data matches no PF1 form",
         "requires Longbow chosen for Weapon Focus",
         "Arcane Archer 1 (new class) — character level 7"
+      ],
+      "forbid": [
+        "Ulfen Guard — save progression in the source data matches no PF1 form",
+        "Evangelist — save progression in the source data matches no PF1 form",
+        "Unchained Rogue — no source states this class's save progressions"
       ],
       "allowGlobalForbid": [
         "failure"
       ],
-      "notes": "Same Human Fighter 6 build as level-up-fighter6-into-arcane-archer under its own name ('F6 Smoke Hotel'). Opens Level Up, whose 'Cannot be taken (10)' block lists the options the engine refuses (list_level_up_class_options' blocker: the six FS-15 prestige classes, multiclass.save_shape.unrecognized, and the four Unchained base classes, multiclass.save_shape.unknown), then picks Arcane Archer. The first live run (2026-09-27) had the list in a collapsed <details> whose <summary> the probe could not click; the list now always prints. Asserts two of the refused lines with their plain reasons and that Arcane Archer's entry requirement prints the Weapon Focus choice by its labels ('requires Longbow chosen for Weapon Focus'), never the raw id ('core rulebook:feat:weapon focus') it printed before F6c. Expected strings are the ones f4c-level-up-fighter6-wire.json serves for Human Fighter 6. The Create form's Level select (target '12345678910') is gone; levels are added one at a time with the Levels panel's 'Add level' button for the selected class, so the row clicks it six times for Fighter 6. The row waits 3s after picking Arcane Archer so the dialog's engine plan settles before the snapshot (the row passed or failed by timing), and allows the global forbid 'failure' because that settled list prints the feat Deny the Reaper's prerequisite rule text '... such as from bleeding, failure to stabilize, or ongoing poison damage ...' (2026-11-07: the sole source of that string on this screen)."
+      "notes": "Same Human Fighter 6 build as level-up-fighter6-into-arcane-archer under its own name ('F6 Smoke Hotel'). Opens Level Up, whose 'Cannot be taken (1)' block lists the options the engine refuses (list_level_up_class_options' blocker). Since the every-class-mix change (2026-12-07) that is Sentinel alone (multiclass.save_shape.unrecognized: its oracle's good/poor declaration disagrees with its own Fortitude formula, an operator ruling open); the five other FS-15 prestige classes fold their declared saves and the four Unchained base classes their own rows' saves, so their refusal lines are forbidden. Then picks Arcane Archer. The first live run (2026-09-27) had the list in a collapsed <details> whose <summary> the probe could not click; the list now always prints. Asserts the refused line with its plain reason and that Arcane Archer's entry requirement prints the Weapon Focus choice by its labels ('requires Longbow chosen for Weapon Focus'), never the raw id ('core rulebook:feat:weapon focus') it printed before F6c. Expected strings are the ones f4c-level-up-fighter6-wire.json serves for Human Fighter 6. The Create form's Level select (target '12345678910') is gone; levels are added one at a time with the Levels panel's 'Add level' button for the selected class, so the row clicks it six times for Fighter 6. The row waits 3s after picking Arcane Archer so the dialog's engine plan settles before the snapshot (the row passed or failed by timing), and allows the global forbid 'failure' because that settled list prints the feat Deny the Reaper's prerequisite rule text '... such as from bleeding, failure to stabilize, or ongoing poison damage ...' (2026-11-07: the sole source of that string on this screen)."
     },
     {
       "id": "sheet-action-skill-allocation-dialog",
