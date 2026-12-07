@@ -27,9 +27,9 @@ E3.1	test -f crates/formula-sheet/Cargo.toml
 E3.2	grep -rqs "fn effect_" crates/formula-sheet
 E3.3	grep -rqs "fn track_" crates/formula-sheet
 E3.4	grep -rqs "fn gear_" crates/formula-sheet
-E3.5	test -f docs/packs/example/expected_rows.json
+E3.5	test "$(cd "$(cat ~/.config/codex/pack_a_dir)" && /home/ubuntu/cargo-target/stc46-engine/debug/codex-pack-check src 2>&1 | awk -F: '$1=="derived_value.json"' | awk 'END{print NR}')" = 0
 E3.MC	test -s docs/stc/stc-46-rule-packs/artifacts/epic_3/E3.MC_cycle_receipt.md
-E4.1	grep -qs rules_version "$(cat ~/.config/codex/pack_a_dir)"/src/MANIFEST.json
+E4.1	test "$(cd "$(cat ~/.config/codex/pack_a_dir)" && /home/ubuntu/cargo-target/stc46-engine/debug/codex-pack-check src 2>&1 | awk -F: '$1=="derived_value.json"' | awk 'END{print NR}')" = 0
 E4.2	test -f "$(cat ~/.config/codex/pack_a_dir)"/src/layout/sheet.json
 E4.3	git -C "$(cat ~/.config/codex/pack_a_dir)" rev-parse -q --verify refs/tags/v0.2.0 >/dev/null 2>&1
 E4.MC	test -s docs/stc/stc-46-rule-packs/artifacts/epic_4/E4.MC_cycle_receipt.md

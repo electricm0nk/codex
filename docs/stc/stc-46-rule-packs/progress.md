@@ -108,6 +108,8 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
 | E5.MC | 2026-12-07 Run B | `test -s docs/stc/stc-46-rule-packs/artifacts/epic_5/E5.MC_cycle_receipt.md` | 1 | (no output: the thing the check looks for is absent) |
 | E2.8 | 2026-12-07 Run B, second run | `grep -qs "no die" docs/packs/formulas.md` | 1 | (no output: the thing the check looks for is absent) |
 | E2.9 | 2026-12-07 Run B, second run | `grep -rqs "printed sentence" crates/codex-pack` | 1 | (no output: the thing the check looks for is absent) |
+| E4.1 | 2026-12-07 Run B, third run | `test "$(cd "$(cat ~/.config/codex/pack_a_dir)" && /home/ubuntu/cargo-target/stc46-engine/debug/codex-pack-check src 2>&1 \| awk -F: '$1=="derived_value.json"' \| awk 'END{print NR}')" = 0` | 1 | (no output; the count of `derived_value.json` checker lines is 14, not 0) |
+| E3.5 | 2026-12-07 Run B, third run | `test "$(cd "$(cat ~/.config/codex/pack_a_dir)" && /home/ubuntu/cargo-target/stc46-engine/debug/codex-pack-check src 2>&1 \| awk -F: '$1=="derived_value.json"' \| awk 'END{print NR}')" = 0` | 1 | (no output; the count of `derived_value.json` checker lines is 14, not 0) |
 
 ## Operator replies
 
@@ -148,6 +150,7 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
 - **2026-12-07, Q-1 (P-4, D-4): YES.** The operator, verbatim: "That repo is already created and yes you may write to it." The write scope is D-4's list and no more (`decisions.md` D-4; R-17). E4.1 is no longer held by Q-1. Q-2 (the two key values) is still open: it holds E6.5.
 - **2026-12-07, Q-2, the CI half (P-6): set.** The operator: "Q-2 CI secrets are set". Checked by the lead: `gh secret list | awk '$1=="PACK_A_REPO"||$1=="PACK_A_TOKEN"' | awk 'END{print NR}'` → 2. The local half (P-5) is not set: it waits for E5.4's key store and still holds E6.5.
 - **2026-12-07, Q-2, the local half (P-5): the operator saved the read-only Pack A key in the lab vault.** The operator: "the token has been saved to the vault". Checked by the lead with a scratch script that prints no value: the entry is at version 2, its key field is 93 characters and is not the stub text, and a read of the Pack A repo and of its latest release with that key each return HTTP 200. The vault path is not written in this repo; the lead gives it to a card in the dispatch note. The key is not in a file on this box. E6.5 reads it from the vault at run time (and through E5.4's key store where the test needs the app path); no card writes the value to a file, a log or a receipt. Q-2 is answered in full.
+- **2026-12-07, the E4.1 blocker: the operator answered "1" = ruling (a), widen D-4 for E4.1.** The options were given in chat as: 1 widen D-4 a little, 2 a rules 1.0 minor change, 3 accept text only. The grant, in the blocker's own words: Pack A may add the records that name these values (a `derived_value` or `track` for the threat level set at creation; one `slot_container` for worn armor, with Pack A's armor given `slot` and `values`), and the 4 context names become text-only. No book re-reading; no other new record. `decisions.md` D-4 holds the same text. E4.MC checks the Pack A diff against D-4 as widened. This clears the E4.1 entry of `## Open blockers`; E3.5 runs again after E4.1 (the lead's ruling (a) there).
 
 ## Operator questions
 
@@ -310,7 +313,7 @@ come, the operator runs (the real repo value is given in chat only, never writte
   `pack-rules-1` is still at `a64b8fd02f`; the ignored test again prints 3 computed, 10 errors. The engine suites,
   re-run after the rebase onto E5.2, pass (54 passed across 6 suites). The ruling (a) or (b) above is still needed.
 
-- **E4.1 (2026-12-07) — Pack A's derived values read names rules 1.0 cannot resolve without a record D-4 forbids;
+- **RULED 2026-12-07 by the operator: (a), see `## Operator replies`. E4.1 is dispatched again in run `rB3`.** Was: **E4.1 (2026-12-07) — Pack A's derived values read names rules 1.0 cannot resolve without a record D-4 forbids;
   an operator ruling is needed** (`risks-and-open-questions.md §3`, "Pack A cannot meet the rules without a change
   outside D-4"). After the D-4 rename (Pack A `pack-rules-1` `a64b8fd02f50`), `codex-pack-check src` in the Pack A
   checkout prints 120 errors: 105 in `sheet_field.json` (the layout, E4.2's), 1 web-address line (a checker

@@ -403,7 +403,7 @@ const REDS = A.reds || {
   "line": "(no output: the thing the check looks for is absent)"
  },
  "E3.5": {
-  "cmd": "test -f docs/packs/example/expected_rows.json",
+  "cmd": "test \"$(cd \"$(cat ~/.config/codex/pack_a_dir)\" && /home/ubuntu/cargo-target/stc46-engine/debug/codex-pack-check src 2>&1 | awk -F: '$1==\"derived_value.json\"' | awk 'END{print NR}')\" = 0",
   "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
  },
@@ -413,7 +413,7 @@ const REDS = A.reds || {
   "line": "(no output: the thing the check looks for is absent)"
  },
  "E4.1": {
-  "cmd": "grep -qs rules_version \"$(cat ~/.config/codex/pack_a_dir)\"/src/MANIFEST.json",
+  "cmd": "test \"$(cd \"$(cat ~/.config/codex/pack_a_dir)\" && /home/ubuntu/cargo-target/stc46-engine/debug/codex-pack-check src 2>&1 | awk -F: '$1==\"derived_value.json\"' | awk 'END{print NR}')\" = 0",
   "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
  },
