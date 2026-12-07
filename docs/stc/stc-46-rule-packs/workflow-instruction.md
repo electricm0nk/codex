@@ -109,6 +109,9 @@ ENVIRONMENT (STC-46, binding — every rule here applies to you):
   a third-party game. The two third-party packs are "Pack A" and "Pack B". Pathfinder and Starfinder may be named.
   `bash scripts/verify.sh --only name-terms` must pass (after E0.1). You never write the guarded words anywhere,
   including receipts and retro events.
+- PUSH GUARD: run `bash scripts/install_git_hooks.sh 'refs/heads/tranche-46 refs/heads/stc46/*'` once (the hooks folder is shared by every worktree). Its
+  `pre-push` hook scans the commits a push to `tranche-46` or `stc46/*` adds, and refuses on a guarded word or key
+  shape (other refs pass untouched). Before your push, run the same scan on your range; amend an unpushed commit.
 - NO BOOK CONTENT: nothing from a third-party pack's records (names, text, numbers) enters this repo, a receipt or a
   retro event. Receipts carry counts, kinds and field names only.
 - KEYS: PACK_A_TOKEN is read from the environment only. Never echo it, write it, pass it on a command line that is
@@ -277,6 +280,8 @@ commits the same way to `pack-rules-1` in the Pack A repo, and its receipt and k
      | awk '/^\+/ && !/^\+\+\+/' | grep -nE '"Would [^"]*"' || echo OK_NO_WOULD_STRINGS
    # Name guard (after E0.1)
    bash scripts/verify.sh --local --only name-terms
+   # Push guard: the same scan the pre-push hook runs, on this card's commits (exit 0 required)
+   git log -p --format=medium "${CARD_BASE}..HEAD" | python3 scripts/name_term_guard.py --scan-stdin --token-shapes
    ```
    A single-token violation is fixed by a new commit and the audit re-run. A real stub, mock or "Would …" string
    in shipping code, or a guarded word anywhere, is non-self-healable (§8).

@@ -129,6 +129,7 @@ come, the operator runs (the real repo value is given in chat only, never writte
 | E0.3 | 2026-12-06 | complete | (this commit) | `artifacts/epic_0/E0.3_cycle_receipt.md` |
 | E0.MC | 2026-12-06 | blocked-escalated | (this commit) | `artifacts/epic_0/E0.MC_cycle_receipt.md` |
 | E0.5 | 2026-12-06 | complete | (this commit) | `artifacts/epic_0/E0.5_cycle_receipt.md` |
+| E0.6 | 2026-12-06 | complete | (this commit) | `artifacts/epic_0/E0.6_cycle_receipt.md` |
 | E0.P | 2026-12-06 | complete | (this commit) | `artifacts/epic_0/E0.P_cycle_receipt.md` |
 | E1.1 | 2026-12-06 | complete | (this commit) | `artifacts/epic_1/E1.1_cycle_receipt.md` |
 | E2.2 | 2026-12-06 | complete | `b2b0435df0` + `0b759915eb` | `artifacts/epic_2/E2.2_cycle_receipt.md` |

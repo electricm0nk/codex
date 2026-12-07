@@ -38,7 +38,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E0.MC | Merge check E0; closes Run 0; the Run 0 PR if Q-7 is yes | fable | complete | E0.3 | main | 1 | — | 0 | `artifacts/epic_0/E0.MC_cycle_receipt.md` / `1d418a5b46`; operator ruling (a) 2026-12-06 |
 | E0.5 | The closure listing passes the name guard before it is written | sonnet | complete | E0.MC | main | no | — | A | `artifacts/epic_0/E0.5_cycle_receipt.md` |
 | E0.P | Run plan with measured projections | opus | complete | E0.2, E0.MC | main | no | — | A | `artifacts/epic_0/E0.P_cycle_receipt.md` / (this commit) |
-| E0.6 | A push holding a guarded word or a key shape is refused before it leaves the box | sonnet | todo | E0.5 | main | no | — | A | — |
+| E0.6 | A push holding a guarded word or a key shape is refused before it leaves the box | sonnet | complete | E0.5 | main | no | — | A | `artifacts/epic_0/E0.6_cycle_receipt.md` |
 | E1.1 | Manifest and record schemas, rules 1.0 | opus | complete | E0.P | rules | no | — | A | `artifacts/epic_1/E1.1_cycle_receipt.md` |
 | E1.2 | Formula grammar | opus | complete | E1.1 | rules | no | — | A | `artifacts/epic_1/E1.2_cycle_receipt.md` |
 | E1.3 | Build-step schema and the screen pieces | opus | complete | E1.1 | rules | no | — | A | `artifacts/epic_1/E1.3_cycle_receipt.md` |
