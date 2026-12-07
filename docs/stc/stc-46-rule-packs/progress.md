@@ -240,6 +240,7 @@ come, the operator runs (the real repo value is given in chat only, never writte
 | E5.MC | 2026-12-07 | complete | `d44189ba90` + (this commit) | `artifacts/epic_5/E5.MC_cycle_receipt.md` |
 | E4.MC | 2026-12-07 | complete | (this commit); Pack A read only at `v0.2.0` `9714c6ed2af1`. Audits after the local commit: OK_NO_BUNDLE_TAGS; OK_NO_TOKENS · OK_NO_NOOP_HANDLERS · OK_NO_MOCK_LEAKS · OK_NO_WOULD_STRINGS; `name-terms` PASS; push-guard scan exit 0 | `artifacts/epic_4/E4.MC_cycle_receipt.md` |
 | E3.MC | 2026-12-07 | complete | (this commit); no code change; full verify at `47aab7f89a` | `artifacts/epic_3/E3.MC_cycle_receipt.md` |
+| E4.4 | 2026-12-07 | blocked-escalated | (this commit); Pack A read only at `v0.2.0` `9714c6ed2af1`, nothing written. Audits after the local commit: OK_NO_BUNDLE_TAGS; OK_NO_TOKENS · OK_NO_NOOP_HANDLERS · OK_NO_MOCK_LEAKS · OK_NO_WOULD_STRINGS; `name-terms` PASS; push-guard scan exit 0 | `artifacts/epic_4/E4.4_cycle_receipt.md` |
 
 ## Epic reports
 
@@ -452,6 +453,23 @@ come, the operator runs (the real repo value is given in chat only, never writte
 
 ## Open blockers
 
+- **OPEN — E4.4 (2026-12-07, run `rC`) — 3 of the 25 text-kept effects that target an engine value are in reach at creation; a Pack A record change needs a second release D-4 does not name (operator).**
+  Sorted by `python3 -I artifacts/epic_4/e4.4/sort_text_kept.py <Pack A dir>` (output `e4.4/sort_text_kept.txt`; Pack A
+  `v0.2.0` `9714c6ed2af1`, read only, nothing written). **Out of reach at creation, 22 of 25** (D-14; the 7 steps give 1
+  constellation point and archetype level 1): `constellation_node` `cap`+`cap_exception` 12 and `regenerates_out_of_combat`
+  1 (not on step 3's 1-point pick list); `feature` `when` 3 and `mutation` `cap`+`when` 3, `when` 2 (level 2 to 4);
+  `action` `when` 1 (no record and no step names it). **In reach, 3 of 25:** (i) `constellation_node`
+  `regenerates_out_of_combat` 1 — named on step 3's pick list; its add is a plain number on an engine value, so rules 1.0
+  can hold it as an `add`; (ii) `feature` `when` 1 — a level-1 feature of an archetype on step 3's pick list; its `when`
+  is prose (no comparison, no value name), not a formula the grammar reads; (iii) `action` `value_text`+`when` 1 — printed
+  on every sheet by a `sheet_field`; no number and a prose `when`. 22 + 3 = 25. Tried: the full reach walk (pick lists,
+  sheet fields, archetype feature lists, levels, every string pointer in the pack); no build choice at creation removes
+  (i)–(iii). **Needed, one ruling:** (a) **widen D-4** to let lane `packa` write (i) as a rules 1.0 `add` in `effects`
+  (1 record; the regeneration stays text) and release **`v0.2.1`** with one `.codexpack` asset, named in `kanban.md` for
+  E6.5; and rule that (ii) and (iii) stay text as a third outcome, "in reach, kept text: a play-time condition the
+  engine does not compute" (2 entries, no record change; print the rule, do not simulate play); or (b) accept all 3 as
+  that third outcome, no record change and no release (then (i)'s +1 is not on the engine row E6.5 checks); or (c) the
+  operator's own. Lead default proposed: (a). Receipt: `artifacts/epic_4/E4.4_cycle_receipt.md`.
 - **CLEARED 2026-12-07 by E3.5 attempt 3 (run `rB3`): on Pack A `5dd72b0fc782` the ignored test prints `Pack A: 11 derived values with a formula; 11 computed; 0 errors`, `1 passed`; E3.5 is `complete`.** Was: **LEAD RULING 2026-12-07 on E3.5: (a).** E4.1 is added to E3.5's `Depends on` in `kanban.md`; E3.5 stays `partial` and is dispatched again in a new run after E4.1 is `complete`. E3.MC waits with it. This entry stays open until then.
 - **CLEARED 2026-12-07 by E3.5 attempt 3 (see the entry above).** Was: **E3.5 (2026-12-07) — Pack A's formulas wait for E4.1; a sequencing ruling is needed (lead).** The engine half is
   done: the example character gives its 9 rows. Pack A's half (13 derived values with a formula compute for a sample
