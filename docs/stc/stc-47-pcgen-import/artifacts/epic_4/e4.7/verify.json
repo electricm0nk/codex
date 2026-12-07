@@ -1,0 +1,62 @@
+{
+  "card": "E4.7",
+  "sha": "9f7178164e40af58eb8229f96f99b9fbcb663857",
+  "runs": [
+    {
+      "sha": "cadb95e2e152277945eacd6349cf35546397ee97",
+      "command": "lead's RED: equipment_name_census.py --pcgen-data $PCGEN_CORPUS_ROOT --out-dir <tmp>; grep 'list (a): 0 rows'",
+      "exit": 1,
+      "line": "list (a): 1780 rows of 8119 catalog rows served (copy-base-name=1355 outputname-placeholder=111 key-as-name=314 ...)",
+      "host": "local: census script, no cargo",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.7/logs/census.out"
+    },
+    {
+      "sha": "cadb95e2e1 + uncommitted test",
+      "command": "scripts/run_tests.sh -- cargo test --locked -p codex --lib a_potion_and_the_darkwood_buckler_carry_their_own_names",
+      "exit": 101,
+      "line": "test result: FAILED. 0 passed; 1 failed; ... left: Some(\"Potion\") right: Some(\"Potion of Cure Light Wounds\")",
+      "host": "guest test-02",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.7/logs/red-resolver.log"
+    },
+    {
+      "sha": "9f7178164e40af58eb8229f96f99b9fbcb663857",
+      "command": "python3 -I scripts/equipment_name_census.py --out-dir docs/stc/stc-47-pcgen-import/artifacts/epic_4/e4.7",
+      "exit": 0,
+      "line": "list (a): 0 rows of 8119 catalog rows served (...); not judged: pi-neutral=75 no-PCGen-record=2; right=8042",
+      "host": "local: census script, oracle 7f818006e3",
+      "log": "docs/stc/stc-47-pcgen-import/artifacts/epic_4/e4.7/equipment-names.tsv"
+    },
+    {
+      "sha": "414eb30d99 (same tree as the data commit of 9f7178164e minus re-pins)",
+      "command": "scripts/run_tests.sh -- cargo test --locked -p codex --lib --no-fail-fast",
+      "exit": 101,
+      "line": "test result: FAILED. 3284 passed; 1 failed (every_catalog_table_view_and_lookup_matches_its_golden_digest; re-pinned after)",
+      "host": "local: test-01 held, test-02 held",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.7/logs/root-lib-1.log"
+    },
+    {
+      "sha": "9f7178164e40af58eb8229f96f99b9fbcb663857",
+      "command": "rules_tables_package --check; gen_settled_corpus --check; gen_desktop_fixture_corpus --check (local generators)",
+      "exit": 0,
+      "line": "verdict=PASS x3",
+      "host": "local: generators",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.7/logs/checks.log"
+    },
+    {
+      "sha": "9f7178164e40af58eb8229f96f99b9fbcb663857",
+      "command": "bash scripts/verify.sh (full, through the door)",
+      "exit": 1,
+      "line": "FAILED: 2 desktop slow; 50 PASS (root-lib 3285 passed; root-full 6970 passed; ingest-full 1858 passed; frontend-test 231/231; clippy 0; sheet-rules-check PASS; corpus-sweep 0 findings)",
+      "host": "guest test-01",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.7/logs/verify-full-run1.log"
+    },
+    {
+      "sha": "9f7178164e40af58eb8229f96f99b9fbcb663857",
+      "command": "scripts/run_tests.sh -- bash -c 'cd apps/desktop/src-tauri && cargo test --locked --no-fail-fast'",
+      "exit": 101,
+      "line": "unittests src/main.rs: test result: FAILED. 1334 passed; 2 failed; market_counts: ok. 118 passed; market_price_census: ok. 120 passed",
+      "host": "guest test-01",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.7/logs/desktop-nff.log"
+    }
+  ]
+}
