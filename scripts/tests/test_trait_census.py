@@ -41,6 +41,10 @@ def _fixture(tmp, planted=("Held Trait", "Gap Trait")):
            "publisher\tline\tfolder\tmapped\npaizo\troleplaying_game\tbk\tbk\npaizo\tadventure_path\tap\tnone\n")
 
 
+def _secret(tmp):
+    return TC.secret_of([os.path.join(tmp, "samples", "deep", f) for f in os.listdir(os.path.join(tmp, "samples", "deep"))])
+
+
 def _run(tmp, *extra):
     argv = ["--samples", os.path.join(tmp, "samples"), "--fixtures", os.path.join(tmp, "fx"),
             "--data-root", os.path.join(tmp, "data"), "--pcgen-root", os.path.join(tmp, "pcgen"),
@@ -60,7 +64,7 @@ class TraitCensus(unittest.TestCase):
             rows = open(os.path.join(tmp, "out.tsv")).read().splitlines()
             self.assertEqual(rows[0].split("\t"), TC.HEADER)
             self.assertEqual(len(rows), 2)
-            self.assertEqual(rows[1].split("\t"), [TC.name_hash("Gap Trait"), "", "roleplaying_game/bk", "yes", "1", "record needed"])
+            self.assertEqual(rows[1].split("\t"), [TC.name_hash("Gap Trait", _secret(tmp)), "", "roleplaying_game/bk", "yes", "1", "record needed"])
             code, out, _ = _run(tmp, "--check")
             self.assertEqual(code, 0)
             self.assertIn("traits named: 2 (distinct), held: 1, missing: 1, files read: 3 of 3", out)
@@ -72,9 +76,9 @@ class TraitCensus(unittest.TestCase):
             _run(tmp, "--output")
             rows = [r.split("\t") for r in open(os.path.join(tmp, "out.tsv")).read().splitlines()[1:]]
             by_hash = {r[0]: r for r in rows}
-            self.assertEqual(by_hash[TC.name_hash("Far Trait")][2:], ["adventure_path/ap", "no", "1", "ruling needed"])
-            self.assertEqual(by_hash[TC.name_hash("Nowhere Trait")][2:], ["unknown", "no", "1", "ruling needed"])
-            self.assertNotIn(TC.name_hash("Skilled"), by_hash)
+            self.assertEqual(by_hash[TC.name_hash("Far Trait", _secret(tmp))][2:], ["adventure_path/ap", "no", "1", "ruling needed"])
+            self.assertEqual(by_hash[TC.name_hash("Nowhere Trait", _secret(tmp))][2:], ["unknown", "no", "1", "ruling needed"])
+            self.assertNotIn(TC.name_hash("Skilled", _secret(tmp)), by_hash)
 
     def test_check_fails_when_the_tsv_is_stale_and_refuses_without_a_sample_dir(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -100,6 +104,59 @@ class TraitCensus(unittest.TestCase):
         self.assertEqual(TC.trait_name("ABILITY:Traits|CATEGORY:Special Ability|KEY:Trait ~ Some Name|DESC:x"), ("Some Name", "key"))
         self.assertEqual(TC.trait_name("ABILITY:Traits|Plain Name|"), ("Plain Name", "positional"))
         self.assertEqual(TC.trait_name("ABILITY:Human Racial Trait|KEY:Skilled"), (None, None))
+
+    def test_a_pick_key_with_the_category_on_either_side_names_the_same_trait(self):
+        for key in ("Trait ~ Some Name", "Some Name ~ Trait", "Some Name"):
+            self.assertEqual(TC.trait_name(f"ABILITY:Traits|CATEGORY:Special Ability|KEY:{key}|DESC:x"), ("Some Name", "key"))
+        self.assertEqual(TC.trait_name("ABILITY:Traits|KEY:No Traits ~ Trait|DESC:x"), (None, "placeholder"))
+
+    def test_traits_keyed_name_then_category_are_counted_apart_and_the_placeholder_not_at_all(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            _fixture(tmp, planted=("Alpha Gap ~ Trait", "Beta Gap ~ Trait", "No Traits ~ Trait"))
+            code, out, _ = _run(tmp, "--output")
+            self.assertEqual(code, 0)
+            self.assertIn("missing: 2", out)
+            self.assertIn("'placeholder': 1", out)
+            code, out, _ = _run(tmp, "--check")
+            self.assertEqual(code, 0)
+            self.assertIn("traits named: 3 (distinct), held: 1, missing: 2, files read: 3 of 3", out)
+
+    def test_the_book_is_read_through_the_key_column_and_a_display_name_match_wins_over_a_shared_key(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            _fixture(tmp, planted=("Keyed Thing ~ Trait",))
+            _write(os.path.join(tmp, "pcgen", "pathfinder", "paizo", "roleplaying_game", "bk", "k.lst"),
+                   "Shown Name\tKEY:Keyed Thing ~ Trait\tTYPE:Trait.BasicTrait\n")
+            _run(tmp, "--output")
+            rows = [r.split("\t") for r in open(os.path.join(tmp, "out.tsv")).read().splitlines()[1:]]
+            self.assertEqual(rows[0][2:4], ["roleplaying_game/bk", "yes"])
+            # a row sharing only the KEY never beats a row whose display name is the name
+            _write(os.path.join(tmp, "pcgen", "pathfinder", "paizo", "adventure_path", "ap", "g", "own.lst"),
+                   "Keyed Thing\tTYPE:Trait.CampaignTrait\n")
+            _run(tmp, "--output")
+            rows = [r.split("\t") for r in open(os.path.join(tmp, "out.tsv")).read().splitlines()[1:]]
+            self.assertEqual(rows[0][2:4], ["adventure_path/ap", "no"])
+
+    def test_the_hash_depends_on_the_sample_files_so_a_dictionary_pass_over_public_names_cannot_reverse_it(self):
+        self.assertNotEqual(TC.name_hash("Gap Trait", "a"), TC.name_hash("Gap Trait", "b"))
+        with tempfile.TemporaryDirectory() as tmp:
+            _fixture(tmp)
+            self.assertNotEqual(TC.name_hash("Gap Trait", _secret(tmp)), TC.name_hash("Gap Trait"))
+
+    def test_check_fails_when_the_second_count_differs_and_when_the_operator_file_is_missing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            _fixture(tmp)
+            _run(tmp, "--output")
+            code, _, err = _run(tmp, "--check", "--operator", os.path.join(tmp, "absent.pcg"))
+            self.assertEqual(code, 2)
+            self.assertIn("does not exist", err)
+            real = TC.second_count
+            TC.second_count = lambda files: 99
+            try:
+                code, _, err = _run(tmp, "--check")
+            finally:
+                TC.second_count = real
+            self.assertEqual(code, 1)
+            self.assertIn("second count 99 differs", err)
 
 
 if __name__ == "__main__":
