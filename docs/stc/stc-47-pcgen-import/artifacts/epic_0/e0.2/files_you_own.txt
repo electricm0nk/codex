@@ -1,0 +1,15 @@
+ui-smoke (0)
+registrations (0)
+boundary (0)
+producers (0)
+tests (0)
+callers (0)
+docs (7)
+  docs/stc/stc-47-pcgen-import/artifacts/cycle_0/red_checks.tsv
+  docs/stc/stc-47-pcgen-import/artifacts/cycle_0/reds.json
+  docs/stc/stc-47-pcgen-import/epic-breakdown.md
+  docs/stc/stc-47-pcgen-import/spine.json
+  docs/stc/stc-47-pcgen-import/workflow-instruction.md
+  docs/testing/test-inventory.md
+  docs/testing/test-inventory.tsv
+total files: 7

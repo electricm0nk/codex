@@ -14,7 +14,7 @@ tier (`scripts/slow-tier.tsv`); `run_cost` is seconds, the sum of the unit's per
 `cargo test` sweep, `-` where no per-test time was measured (every non-Rust unit); `renamed_from` is the unit's
 earlier path, `-` if it kept its name.
 
-1372 units.
+1373 units.
 
 | path | kind | purpose | verdict | evidence | tier | run_cost | renamed_from |
 |---|---|---|---|---|---|---|---|
@@ -1390,3 +1390,4 @@ earlier path, `-` if it kept its name.
 | scripts/tests/test_spell_surface_census.py | python | Checks that the spell surface census sorts each PCGen class shape into its caster kind, samples levels from the first casting row, reads an item spell's uses as PCGen reads them, and that its check fails on a stale file or a gap that names no card | KEEP | class-shape kinds (spellbook, prepares, knows, extracts, psionics, advances, not a caster); stanza reads only its own rows; sampled levels; stale-file and no-card check failures; every surface probe row names a card; SPELLS uses (at will, N/day, no TIMES or TIMEUNIT, staff charges, other unit) and a spell-effect modifier's charges or one use | default | - | - |
 | scripts/tests/test_pack_shape_census.py | python | Checks that the pack shape census writes one row per (kind, field) with record counts and value-type names and fails on a missing folder | KEEP | synthetic two-kind folder: counts, kind_records, type sets, row count; missing dir exits non-zero | default | - | - |
 | crates/codex-pack/tests/read.rs | rust-tests-dir | Checks that reading a rule-pack file accepts a good gzip tar and refuses unsafe paths, links, non-data members, oversize or mislabelled images, a bad SHA list and oversize contents, each with its own error. | KEEP | Behaviour: read returns every member of a good pack; refuses a .. path, a leading /, a symbolic and a hard link, a script member, an image over 5 MB, image bytes not matching the extension, a SHA mismatch, an unlisted member, a listed-but-absent name, a missing or malformed SHA list, a duplicate member, a file over 50 MB, contents unpacking past 50 MB and non-gzip bytes; 14 tests, 0.21 s | default | 0.2 | - |
+| scripts/tests/test_trait_census.py | python | Checks that the trait census counts a planted trait line our data lacks as missing, leaves a held one (folded match) out, cuts a pick key to its name, skips racial-trait lines, gives a missing trait from a book we do not hold a ruling-needed row, and fails on a stale TSV or an unset sample folder. | KEEP | Target scripts/oracle_harness/trait_census.py exists | default | - | - |
