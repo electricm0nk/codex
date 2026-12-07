@@ -26,7 +26,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 
 | ID | Card | Tier | Status | Depends on | Lane | Cargo | Tokens | Run | Plan | Receipt / SHA |
 |---|---|---|---|---|---|---|---|---|---|---|
-| C0 | Launch: the preflight list, placeholders resolved, the workflow script, the run handle | lead | todo | — | main | none | — | A | — | — |
+| C0 | Launch: the preflight list, placeholders resolved, the workflow script, the run handle | lead | complete | — | main | none | — | A | — | `artifacts/cycle_0/C0_cycle_receipt.md` |
 | C1 | Version 0.47.0 on every surface; every live retirement note says 0.48; the pointer and interim notes | sonnet | todo | C0 | main | desktop | gate | A | — | — |
 | E0.1 | Census of monster classes, kit classes and races with racial hit dice in the pinned PCGen data | sonnet | todo | C0 | inst-a | none | — | A | — | — |
 | E0.2 | Census of the traits the test set names that our data lacks, each with its source book and whether we hold it | sonnet | todo | C0 | inst-b | none | — | A | — | — |

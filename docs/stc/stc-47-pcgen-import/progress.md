@@ -36,6 +36,7 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
 
 | Run | Started | Script | Cards | Workflow run id |
 |---|---|---|---|---|
+| A1 | 2026-12-06 | `artifacts/cycle_0/workflow.js` | C1, E0.1, E0.2, E0.4, E0.3, E0.P, E0.MC (7) | written by the lead after the launch returns it |
 
 ## Dispatch log
 
@@ -46,6 +47,7 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
 | Card | Date | Status | SHA | Receipt |
 |---|---|---|---|---|
 | (authoring) | 2026-12-06 | package authored; not launched | — | — |
+| C0 | 2026-12-06 | complete | c9ce064893 | `artifacts/cycle_0/C0_cycle_receipt.md` |
 
 ## TODO
 
