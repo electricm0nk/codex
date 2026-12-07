@@ -799,9 +799,8 @@ fn next_mutation_revision_id(character_id: &str, current_revision_id: &str) -> S
 /// computing the corpus-aware receipt twice would be wasteful. On failure,
 /// returns the full diagnostic list — the original headless diagnostics
 /// with the two posture-specific ones replaced by the real corpus-aware
-/// unmet reasons when either combat or selected-skill blocked, or the
-/// original diagnostics verbatim when something else (chassis, spellbook,
-/// etc.) blocked regardless.
+/// unmet reasons, whether combat or selected-skill blocked or something
+/// else (chassis, spellbook, etc.) did: the headless pair is never shown.
 pub(crate) fn resolve_unified_pilot_snapshot(
     character_input: &CharacterInput,
     corpus: &SourcePackageContent,
@@ -819,17 +818,16 @@ pub(crate) fn resolve_unified_pilot_snapshot(
             && diagnostic.id != "combat.baseline_unsupported"
             && diagnostic.id != "skill.selected_modifier.unsupported"
     });
-    if other_diagnostics_present {
-        return Err(receipt.computation.diagnostics.clone());
-    }
 
+    // Computed even when another refusal stands: the two posture diagnostics the player reads are
+    // always the corpus path's, never the headless path's (which holds no numbers for most gear).
     let combat_result =
         compute_combat_baseline_from_corpus(&receipt.computation, character_input, corpus);
     let skills_result =
         compute_selected_skill_modifiers_from_corpus(&receipt.computation, character_input, corpus);
 
     match (combat_result, skills_result) {
-        (Ok(combat), Ok(skills)) => {
+        (Ok(combat), Ok(skills)) if !other_diagnostics_present => {
             let snapshot = PilotSnapshot {
                 ability_modifiers: receipt.computation.ability_modifiers,
                 base_attack_bonus: receipt.computation.base_attack_bonus,
@@ -2716,6 +2714,64 @@ mod tests {
             "a non-caster with no resolved spell must carry no spellbook block: {:?}",
             snapshot.spellbook
         );
+    }
+
+    /// A worn item the headless path holds no number for, beside another refusal: the other refusal
+    /// reaches the player, the headless path's "holds no numbers" line does not (the sheet's corpus
+    /// path reads the item). The Chain Shirt comes off first: beside it the headless path ignores
+    /// every other worn item, and the test would pass for the wrong reason. A Fighter 21 is the other
+    /// refusal: no Fighter chassis row past level 20.
+    #[test]
+    fn resolve_unified_pilot_snapshot_lists_the_other_refusal_without_the_worn_item_line() {
+        let mut input = compose_character_input(&request_for("worn-items-beside-a-refusal", 21));
+        input.chosen.equipment_selections.retain(|selection| selection.item_id != "item:chain_shirt");
+        input.chosen.equipment_selections.push(EquipmentSelection {
+            item_id: "Full Plate (Base)".to_owned(),
+            equipped_or_active: true,
+            active_state: ActiveState::EquippedActive,
+            applied_modifiers: Vec::new(),
+        });
+        let headless = build_pilot_headless_receipt(&input).computation.diagnostics;
+        assert!(headless.iter().any(|d| d.message.contains("holds no numbers")), "the headless path refuses the plate: {headless:?}");
+
+        let diagnostics = resolve_unified_pilot_snapshot(&input, corpus_fixture_bundle()).expect_err("a Fighter 21 is refused");
+        assert!(diagnostics.iter().any(|d| d.id == "class_chassis.unsupported" && d.claim_blocking), "{diagnostics:?}");
+        let worn_lines: Vec<&str> =
+            diagnostics.iter().map(|d| d.message.as_str()).filter(|message| message.contains("holds no numbers")).collect();
+        assert!(worn_lines.is_empty(), "the corpus path reads the plate; no worn-item line: {worn_lines:?}");
+    }
+
+    /// The same through a PCGen import: a Fighter 21 wearing Full Plate and a Cloak of Resistance is
+    /// refused for its level, and the refusal the player reads carries no worn-item line.
+    #[test]
+    fn import_pcg_json_with_worn_items_and_another_refusal_lists_only_the_other_refusal() {
+        use crate::character_hub::{import_pcg_json, CreateCharacterResponse};
+        let dir = tempdir("worn-items-import");
+        let pcg = dir.join("fighter.pcg");
+        let mut text = String::from("PCGVERSION:2.0\nGAMEMODE:Pathfinder_RPG\nCHARACTERNAME:Worn\nRACE:Human\nCLASS:Fighter|LEVEL:21\n");
+        text.push_str("STAT:STR|SCORE:16\nSTAT:DEX|SCORE:12\nSTAT:CON|SCORE:14\nSTAT:INT|SCORE:10\nSTAT:WIS|SCORE:10\nSTAT:CHA|SCORE:8\n");
+        text.push_str("EQUIPNAME:Full Plate|OUTPUTORDER:1|COST:1500|WT:50.0|QUANTITY:1.0\n");
+        text.push_str("EQUIPNAME:Cloak of Resistance +1|OUTPUTORDER:2|COST:1000|WT:1.0|QUANTITY:1.0\n");
+        text.push_str("EQUIPSET:Default Set|ID:0.1|USETEMPMODS:Y\n");
+        text.push_str("EQUIPSET:Armor|ID:0.1.01|VALUE:Full Plate|QUANTITY:1.0|USETEMPMODS:Y\n");
+        text.push_str("EQUIPSET:Shoulders|ID:0.1.02|VALUE:Cloak of Resistance +1|QUANTITY:1.0|USETEMPMODS:Y\n");
+        text.push_str("CALCEQUIPSET:0.1\n");
+        std::fs::write(&pcg, text).expect("write the file");
+        let out = dir.join("out.json");
+        let repo = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../..");
+        codex_ingest::pcg_import::run(&pcg, &out, &repo).expect("the converter reads the file");
+        let json = std::fs::read_to_string(&out).expect("the converter's JSON");
+        let root = dir.join("character");
+
+        let response = import_pcg_json(&json, &root, "worn-import", TEST_SAVED_AT, "0.0.0-test").expect("the import runs");
+        std::fs::remove_dir_all(&dir).ok();
+        let CreateCharacterResponse::Blocked { diagnostics } = response.outcome else {
+            panic!("a Fighter 21 is refused");
+        };
+        assert!(diagnostics.iter().any(|d| d.id == "class_chassis.unsupported" && d.claim_blocking), "{diagnostics:?}");
+        let worn_lines: Vec<&str> =
+            diagnostics.iter().map(|d| d.message.as_str()).filter(|message| message.contains("holds no numbers")).collect();
+        assert!(worn_lines.is_empty(), "no worn-item line: {worn_lines:?}");
     }
 
     // ----- Pathfinder Unchained classes (SD-27, 2026-07-31) -----
