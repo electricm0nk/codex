@@ -65,7 +65,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E3.MC | Merge check E3 | fable | todo | E3.5 | engine | all | — | B | — |
 | E4.1 | Pack A: fields to rules 1.0; maker and licence | opus | complete | E2.MC | packa | 1 | — | B | `artifacts/epic_4/E4.1_cycle_receipt.md` / Pack A `5dd72b0fc782` |
 | E4.2 | Pack A: the sheet layout | opus | complete | E4.1 | packa | 1 | — | B | `artifacts/epic_4/E4.2_cycle_receipt.md` / Pack A `125fe6a53698` |
-| E4.3 | Pack A: shared checker; release v0.2.0 | sonnet | todo | E4.2 | packa | 1 | — | B | — |
+| E4.3 | Pack A: shared checker; release v0.2.0 | sonnet | complete | E4.2 | packa | 1 | — | B | `artifacts/epic_4/E4.3_cycle_receipt.md` / Pack A `9714c6ed2af1` |
 | E4.MC | Merge check E4 | fable | todo | E4.3 | packa | 1 | — | B | — |
 | E5.1 | The pack store | opus | complete | E2.MC | import | 1 | — | B | `artifacts/epic_5/E5.1_cycle_receipt.md` / `8b6aa43bf5` |
 | E5.2 | Upload one file | opus | complete | E5.1 | import | 1 | — | B | `artifacts/epic_5/E5.2_cycle_receipt.md` / `99543cf820` |
