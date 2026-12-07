@@ -170,9 +170,11 @@ fn every_catalog_row_off_the_wizard_list_is_refused() {
         2127,
         "the desktop Add Spell picker serves this many records"
     );
+    // 1369 + 45 + 57 + 14 = 1485 until STC-47 E4.1 wrote every held book's Wizard rows into the
+    // Wizard list (class/spell census): 504 of the picker's records joined it, leaving 981.
     assert_eq!(
         off_list.len(),
-        1369 + 45 + 57 + 14,
+        981,
         "this many of them are on no wizard list in any ingested book -- wave 29 \
          (`lane5-book-onboard` lane) added `adventurers_guide`'s 45 spells, none of which are \
          on any wizard list in any ingested book (re-derived, not assumed); the Gate 0 book-onboarding pass \
