@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import type { StarfinderCatalogKind } from '../boundary/loadStarfinderCatalog';
 import { STARFINDER_CATALOG_TABS } from '../starfinderCatalog/starfinderCatalogModel';
+import type { StoredPack } from '../packs/packStore';
 import { CYBERPUNK_CATALOG_GROUPS, firstKindOfGroup } from '../cyberpunkCatalog/cyberpunkCatalogModel';
 
 /**
@@ -36,16 +37,6 @@ export const RULE_SETS: readonly RuleSet[] = [
     art: {
       create: 'linear-gradient(115deg, #3a2a08 0%, #6b4e10 45%, #f8c537 130%)',
       load: 'linear-gradient(115deg, #241a05 0%, #4a3608 50%, #c88a1e 135%)',
-    },
-  },
-  {
-    id: 'solarus-arcanum',
-    name: 'Solarus Arcanum',
-    tagline: 'Arcane sci-fantasy',
-    available: false,
-    art: {
-      create: 'linear-gradient(115deg, #241634 0%, #4a2e6b 60%, #a06bd4 130%)',
-      load: 'linear-gradient(115deg, #180f24 0%, #382050 60%, #7c4ea0 130%)',
     },
   },
   {
@@ -241,6 +232,35 @@ export function ActionBanner(props: { title: string; art: string; onClick: () =>
   );
 }
 
+/** Each offered pack by its manifest name; shown only when at least one pack is loaded. */
+function LandingPackList(props: { packs: StoredPack[] }) {
+  const offered = props.packs.filter((pack) => pack.offered);
+  if (offered.length === 0) return null;
+  return (
+    <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.75rem' }}>
+      <span style={{ color: 'var(--color-text-muted)', fontSize: '0.8rem', fontWeight: 700 }}>Rule packs</span>
+      {offered.map((pack) => (
+        <span
+          key={pack.packId}
+          title={pack.maker ? `${pack.name} by ${pack.maker}` : (pack.name ?? pack.packId)}
+          style={{
+            backgroundColor: 'var(--color-surface-2)',
+            border: '1px solid var(--color-border)',
+            borderRadius: 999,
+            color: 'var(--color-text-secondary)',
+            fontSize: '0.95rem',
+            fontWeight: 800,
+            padding: '0.5rem 1rem',
+          }}
+        >
+          {pack.name ?? pack.packId}
+          {pack.version ? <span style={{ fontWeight: 400, marginLeft: '0.4rem', opacity: 0.8 }}>{pack.version}</span> : null}
+        </span>
+      ))}
+    </div>
+  );
+}
+
 const BROWSE_LINK: CSSProperties = {
   background: 'none',
   border: 'none',
@@ -273,6 +293,8 @@ export function LandingScreen(props: {
   onBrowseCyberpunk: (kind: string) => void;
   onCampaignManager: () => void;
   onDmToolkit: () => void;
+  /** The stored packs (`list_packs`); only the offered ones are listed, beside the built-in systems. */
+  packs: StoredPack[];
 }) {
   const active = RULE_SETS.find((rs) => rs.id === props.selectedRuleSet) ?? RULE_SETS[0];
 
@@ -288,6 +310,8 @@ export function LandingScreen(props: {
           />
         ))}
       </div>
+
+      <LandingPackList packs={props.packs} />
 
       <ActionBanner
         title={'New\nCharacter'}

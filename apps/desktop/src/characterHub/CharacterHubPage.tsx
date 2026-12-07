@@ -14,6 +14,7 @@ import { StarfinderCharacterSheet } from './StarfinderCharacterSheet';
 import { CyberpunkCharacterSheet } from './CyberpunkCharacterSheet';
 import { isCyberpunkCharacter } from './cyberpunkSheetModel';
 import { isStarfinderCharacter } from './starfinderSheetModel';
+import { listPacks, type StoredPack } from '../packs/packStore';
 import { LandingScreen, type RuleSetId } from './LandingScreen';
 import { LoadCharacterScreen } from './LoadCharacterScreen';
 import { CharacterSheet } from './CharacterSheet';
@@ -84,6 +85,12 @@ function CharacterHubScreens({
   const offMain = mode !== 'landing';
   useLayoutEffect(() => (offMain ? claimMain(() => setMode('landing')) : undefined), [offMain, claimMain]);
   const [ruleSet, setRuleSet] = useState<RuleSetId>('pathfinder-1e');
+  const [packs, setPacks] = useState<StoredPack[]>([]);
+  // Re-listed each time the landing screen shows, so a pack added in Settings appears on return.
+  useEffect(() => {
+    if (mode !== 'landing') return;
+    listPacks().then(setPacks, () => setPacks([]));
+  }, [mode]);
   const [starfinderCatalogKind, setStarfinderCatalogKind] = useState<StarfinderCatalogKind>('race');
   const [cyberpunkCatalogKind, setCyberpunkCatalogKind] = useState<string>('role');
   const [sheet, setSheet] = useState<{ row: CharacterHubListRowSurface; detail: LoadSavedCharacterResponse | null } | null>(null);
@@ -133,6 +140,7 @@ function CharacterHubScreens({
         }}
         onCampaignManager={() => setMode('campaign-list')}
         onDmToolkit={() => setMode('dm-toolkit')}
+        packs={packs}
       />
     );
   }

@@ -19,8 +19,8 @@
       "screen": "landing",
       "steps": [],
       "marker": "Pathfinder 1e",
-      "expect": ["Pathfinder 1e", "Solarus Arcanum", "Traveller MGT 2e", "Cyberpunk Red", "Starfinder 1e", "World of Darkness", "Coming soon"],
-      "notes": "RULE_SETS in LandingScreen.tsx: one selectable rule set (Pathfinder 1e) plus five 'Coming soon' stubs, all rendered as chips."
+      "expect": ["Pathfinder 1e", "Starfinder 1e", "Coming soon"],
+      "notes": "RULE_SETS in LandingScreen.tsx: one selectable rule set (Pathfinder 1e) plus four 'Coming soon' stubs, all rendered as chips."
     },
     {"id": "settings-tab-google-drive-disconnect", "screen": "settings", "steps": [{"op": "click", "target": "☰ Menu"}, {"op": "click", "target": "Options"}, {"op": "click", "target": "Friends"}, {"op": "key", "key": "Escape"}], "marker": "Browse Intelligent Item Components", "expect": ["CAMPAIGN MANAGER"], "forbid": ["Connected as", "OPTIONS"], "notes": "With no Drive connection to disconnect, the row opens the Friends tab and closes Settings with Escape, back on the landing screen, where no 'Connected as' Drive line renders."},
     {"id": "landing-campaign-gate", "screen": "landing", "steps": [{"op": "click", "target": "Campaign\nManager"}], "marker": "Campaign Manager", "expect": ["New campaign…", "Open folder…"], "forbid": ["Choose a local Drive-synced folder", "Google Drive to enable"], "notes": "A campaign is a folder, so the landing screen's Campaign Manager banner has no gate. On a fresh profile with nothing configured it opens the Manager, and the old 'Choose a local Drive-synced folder… to enable the Campaign Manager' hint never renders."},
