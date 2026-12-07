@@ -192,6 +192,27 @@ pub fn load(app_data_dir: &Path, pack_id: &str) -> Result<codex_pack::Pack, Vec<
     check_bytes(&bytes).map(|(pack, _)| pack)
 }
 
+/// Removes a stored pack and its source record; a pack that is already gone is not an error.
+pub fn remove(app_data_dir: &Path, pack_id: &str) -> Result<(), String> {
+    if !is_pack_id(pack_id) {
+        return Err(format!("`{pack_id}` is not a pack id."));
+    }
+    for path in [pack_path(app_data_dir, pack_id), source_path(app_data_dir, pack_id)] {
+        match fs::remove_file(&path) {
+            Err(err) if err.kind() != std::io::ErrorKind::NotFound => return Err(format!("{}: {err}", path.display())),
+            _ => {}
+        }
+    }
+    Ok(())
+}
+
+/// The pack screen's "remove" (technical-design §7.5).
+#[tauri::command]
+pub fn remove_pack(app: tauri::AppHandle, pack_id: String) -> Result<(), String> {
+    let dir = app.path().app_data_dir().map_err(|err| format!("could not resolve app data directory: {err}"))?;
+    remove(&dir, &pack_id)
+}
+
 /// The pack screen's list (technical-design §7.5): every stored pack, checked at this call.
 #[tauri::command]
 pub fn list_packs(app: tauri::AppHandle) -> Result<Vec<StoredPack>, String> {
@@ -383,6 +404,19 @@ pub(crate) mod tests {
         let source: PackSource = serde_json::from_slice(old).expect("the old source record loads");
         assert_eq!((source.kind, source.version.as_str(), source.last_error.as_deref()), (SourceKind::Github, "0.1.0", None));
         assert_eq!(serde_json::to_vec(&source).unwrap(), old.to_vec(), "a record with no failure is written as before");
+    }
+
+    #[test]
+    fn removed_pack_leaves_the_store_and_the_list() {
+        let app = scratch("remove");
+        store(&app, &codex_pack::build(&example_dir()).unwrap(), SourceKind::File, None).unwrap();
+        remove(&app, "lantern-road").unwrap();
+        assert!(!pack_path(&app, "lantern-road").exists());
+        assert!(!source_path(&app, "lantern-road").exists());
+        assert_eq!(list(&app).unwrap(), Vec::new());
+        assert!(remove(&app, "lantern-road").is_ok(), "removing a pack that is gone is not an error");
+        assert!(remove(&app, "../escape").is_err());
+        fs::remove_dir_all(&app).unwrap();
     }
 
     #[test]

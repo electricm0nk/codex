@@ -596,6 +596,35 @@ function buildSidecar() {
   }
 }
 
+// A row with `examplePack: true` adds the example pack from a file: docs/packs/example built the way a
+// pack's build does (every file by its path, a fresh SHA256SUMS, a gzip tar) into
+// {XDG_DATA_HOME}/example.codexpack, which lives and dies with the run.
+function buildExamplePack(xdgDataHome) {
+  const source = resolve(driver.APP_ROOT, '..', '..', 'docs', 'packs', 'example');
+  const out = join(xdgDataHome, 'example.codexpack');
+  mkdirSync(xdgDataHome, { recursive: true });
+  const script = [
+    'import hashlib, io, os, sys, tarfile',
+    'src, out = sys.argv[1], sys.argv[2]',
+    'members = {}',
+    'for root, _, files in os.walk(src):',
+    '    for name in files:',
+    '        path = os.path.join(root, name)',
+    "        members[os.path.relpath(path, src).replace(os.sep, '/')] = open(path, 'rb').read()",
+    "members.pop('SHA256SUMS', None)",
+    "members['SHA256SUMS'] = ''.join(f'{hashlib.sha256(d).hexdigest()}  {n}\\n' for n, d in sorted(members.items())).encode()",
+    "with tarfile.open(out, 'w:gz', format=tarfile.USTAR_FORMAT) as tar:",
+    '    for name, data in sorted(members.items()):',
+    '        info = tarfile.TarInfo(name); info.size = len(data); info.mode = 0o644',
+    '        tar.addfile(info, io.BytesIO(data))',
+  ].join('\n');
+  const result = spawnSync('python3', ['-c', script, source, out], { stdio: 'inherit' });
+  if (result.status !== 0) {
+    throw new Error('building the example pack failed');
+  }
+  console.log(`Example pack built: ${out}`);
+}
+
 function runStep(step) {
   switch (step.op) {
     case 'nativeFile':
@@ -1061,6 +1090,9 @@ function main() {
     return;
   }
   console.log(`App data root: ${isolatedAppDataDir} (isolated; the real store ${realAppDataDir} is never opened)`);
+  if (selected.some((row) => row.examplePack)) {
+    buildExamplePack(dirname(isolatedAppDataDir));
+  }
   // R5 (SD-37): the real store's entry count + sha256 before the app launches, compared after the
   // last row. Written to <out>/real_store.json; a difference fails the run.
   const realStoreBefore = fingerprintStore(realAppDataDir);

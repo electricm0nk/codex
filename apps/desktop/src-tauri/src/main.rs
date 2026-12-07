@@ -273,6 +273,7 @@ fn main() {
             load_backend_health,
             packs::store::list_packs,
             packs::store::upload_pack,
+            packs::store::remove_pack,
             packs::key::save_pack_key,
             packs::key::forget_pack_key,
             packs::github::add_github_pack,
