@@ -534,3 +534,4 @@ other Run C lanes go on.
   paths (`decisions.md §1.2`, "history stays"), and merge the Run 0 PR as planned; (b) squash the Run 0 PR and
   re-cut `tranche-46` from `develop`; (c) rewrite `tranche-46` (a force-push; every lane re-bases). This holds the
   Run 0 PR and everything after it. Tried: the tip redaction (done); a card may not force-push.
+| E0.7 | 2026-12-07 | complete | `6b2711df1d`; scripts/receipt_return_check.py + 6 tests OK; name-terms PASS; push-guard scan 0 hits; quick verify 29 PASS 0 FAIL (timed out in declared-pi-audit) | `artifacts/epic_0/E0.7_cycle_receipt.md` |
