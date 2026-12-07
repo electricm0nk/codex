@@ -27,11 +27,14 @@
 //! D1): `apps/desktop/src-tauri/src/pcg_import_parity_desktop.rs` compares every one of them, and this
 //! gate compares what the importer reads (race, classes, feats with their parameter -- `Spell Focus
 //! (Enchantment)` against the engine's chosen target -- chosen spells, gear, money). A Starfinder
-//! weapon's category is compared in both its parts: the use and the record's proficiency group. The
+//! weapon's category is compared in both its parts: the use and the record's proficiency group (PCGen
+//! prints `Non-Standard` for a weapon whose record carries no group of the game mode, so that part
+//! is not exported and not compared). The
 //! class list a prepared caster casts from (book 0 at a level with no number known) is the desktop
 //! gate's: it is compared there with the class list the app offers.
 //!
-//! **Does not cover:** the Pathfinder totals above (the desktop's gate); a `.pcg` outside the samples and
+//! **Does not cover:** the Pathfinder totals above (the desktop's gate); the class list above (the
+//! desktop's gate); a `.pcg` outside the samples and
 //! the committed characters; a value PCGen does not export (a trained-only skill with no ranks, which
 //! Codex prints untrained); a gear line's weight on the Codex side (no weight is read from the import, so
 //! every line's weight is a difference); the operator's file's differences are counted and printed, not
@@ -185,9 +188,13 @@ fn pcgen_view(text: &str, starfinder: bool) -> (BTreeMap<String, String>, Vec<St
                 put(&mut out, format!("weapon.{name}.attack"), numbers(parts[0]));
                 out.insert(format!("weapon.{name}.damage"), part("damage=").trim().to_owned());
                 // `ADVANCED MELEE-Melee`: the use is the last word, the proficiency what comes before it.
+                // PCGen's `Non-Standard` is no group: the record's TYPE holds none of the game mode's
+                // weapon categories (its own data names the group as `Prof Group <group>`).
                 let (proficiency, use_) = part("category=").rsplit_once('-').unwrap_or(("", part("category=")));
                 out.insert(format!("weapon.{name}.category"), fold(use_));
-                out.insert(format!("weapon.{name}.proficiency"), fold(proficiency));
+                if fold(proficiency) != "nonstandard" {
+                    out.insert(format!("weapon.{name}.proficiency"), fold(proficiency));
+                }
             } else if let Some(kind) = key.strip_prefix("abilities.") {
                 for (at, name) in value.split(',').map(str::trim).filter(|name| !name.is_empty()).enumerate() {
                     // A feat by its record; any other ability by its printed name. Codex holds the
@@ -677,19 +684,21 @@ fn pcg_import_parity_a_feat_parameter_that_differs_is_a_difference() {
     assert_eq!(differing, ["feat.spellfocus.enchantment", "feat.spellfocus.evocation"]);
 }
 
-/// `Non-Standard-Ranged` is read with its proficiency part: the freeze ray's record names the
-/// Longarms group, so the two differ.
+/// `SMALL ARMS-Ranged` is read with its proficiency part: the freeze ray's record names the Longarms
+/// group, so the two differ. `Non-Standard` is PCGen exporting no group, so no part is compared.
 #[test]
 fn pcg_import_parity_a_proficiency_part_that_differs_is_a_difference() {
-    let (pcgen, unread) = pcgen_view("weapon.Freeze ray, glacial=+15|damage=5d4+10|category=Non-Standard-Ranged\n", true);
+    let (pcgen, unread) = pcgen_view("weapon.Freeze ray, glacial=+15|damage=5d4+10|category=SMALL ARMS-Ranged\n", true);
     assert_eq!(unread, Vec::<String>::new());
     assert_eq!(pcgen.get("weapon.freeze_glacial_ray.category").map(String::as_str), Some("ranged"), "{pcgen:?}");
-    assert_eq!(pcgen.get("weapon.freeze_glacial_ray.proficiency").map(String::as_str), Some("nonstandard"), "{pcgen:?}");
+    assert_eq!(pcgen.get("weapon.freeze_glacial_ray.proficiency").map(String::as_str), Some("smallarms"), "{pcgen:?}");
     let package = catalog().for_game_mode("Starfinder").unwrap().starfinder_package().unwrap();
     let codex = weapon_proficiency(package, "armory:equipment:freeze_ray_glacial");
     assert_eq!(codex.as_deref(), Some("longarms"));
     let compared = compare(&pcgen, &view(&[("weapon.freeze_glacial_ray.proficiency", codex.as_deref().unwrap())]));
-    assert!(compared.contains(&("weapon.freeze_glacial_ray.proficiency".to_owned(), "nonstandard".to_owned(), "longarms".to_owned())), "{compared:?}");
+    assert!(compared.contains(&("weapon.freeze_glacial_ray.proficiency".to_owned(), "smallarms".to_owned(), "longarms".to_owned())), "{compared:?}");
+    let (unexported, _) = pcgen_view("weapon.Freeze ray, glacial=+15|damage=5d4+10|category=Non-Standard-Ranged\n", true);
+    assert!(!unexported.contains_key("weapon.freeze_glacial_ray.proficiency"), "{unexported:?}");
 }
 
 #[test]
