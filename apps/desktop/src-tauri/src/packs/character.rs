@@ -648,6 +648,21 @@ mod tests {
         assert!(text.contains("TinLantern") && text.contains("CoilofRope") && !text.contains("BridgeToken"), "the Gear list names the picked items only");
         assert!(text.contains(&unspaced("Your lamp's oil. Strike a box for each night on the road")), "the Oil record's rule text prints");
         assert!(text.contains(&"□".repeat(4)), "the Pack Frame slots' 4 boxes print");
+
+        // With no layout member: the default sheet, every row then each pick list; a placed row the
+        // engine did not give prints `not computed`.
+        let character = load_character(&app, &id).unwrap();
+        let loaded = load_pack(&app, "lantern-road").unwrap();
+        let mut members = loaded.members.clone();
+        members.remove("layout/sheet.json");
+        let sheet = pack_layout::PackSheet { title: "t".into(), paper: "a4", rows: &character.rows, picks: &character.character.choices.picks, records: &loaded.records, members: &members };
+        let default = pack_layout::layout(&sheet).unwrap();
+        assert_eq!(default.blocks.iter().map(|b| b.heading.as_str()).collect::<Vec<_>>(), ["Rows", "Calling", "Gear"]);
+        assert_eq!(default.blocks[0].rows.len(), want.len(), "the default sheet prints every row");
+        let fewer: Vec<Row> = character.rows.iter().filter(|r| r.id != "Grit").cloned().collect();
+        let missing = pack_layout::layout(&pack_layout::PackSheet { rows: &fewer, members: &loaded.members, ..sheet }).unwrap();
+        let grit = missing.blocks.iter().flat_map(|b| &b.rows).find(|r| r.label == "Grit").unwrap();
+        assert_eq!(grit.values, ["not computed"]);
         fs::remove_dir_all(&app).unwrap();
     }
 
