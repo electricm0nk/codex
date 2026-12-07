@@ -203,6 +203,7 @@ come, the operator runs (the real repo value is given in chat only, never writte
 | E4.1 | 2026-12-07 | blocked-escalated | (this commit); Pack A `pack-rules-1` `a64b8fd02f50` | `artifacts/epic_4/E4.1_cycle_receipt.md` |
 | E5.5 | 2026-12-07 | complete | `08ff4f4961` + (this commit) | `artifacts/epic_5/E5.5_cycle_receipt.md` |
 | E5.6 | 2026-12-07 | complete | (this commit) | `artifacts/epic_5/E5.6_cycle_receipt.md` |
+| E2.8 | 2026-12-07 | complete | `514052b4cb` + (this commit) | `artifacts/epic_2/E2.8_cycle_receipt.md` |
 
 ## Epic reports
 
