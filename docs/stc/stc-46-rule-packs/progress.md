@@ -189,6 +189,7 @@ come, the operator runs (the real repo value is given in chat only, never writte
 | E3.3 | 2026-12-07 | complete | `9c490c878a` + (this commit) | `artifacts/epic_3/E3.3_cycle_receipt.md` |
 | E3.4 | 2026-12-07 | complete | `a6b2b765c2` + (this commit) | `artifacts/epic_3/E3.4_cycle_receipt.md` |
 | E5.2 | 2026-12-07 | complete | `99543cf820` + (this commit) | `artifacts/epic_5/E5.2_cycle_receipt.md` |
+| E3.5 | 2026-12-07 | partial | `cb348d8f74` + (this commit) | `artifacts/epic_3/E3.5_cycle_receipt.md` |
 
 ## Epic reports
 
@@ -285,6 +286,16 @@ come, the operator runs (the real repo value is given in chat only, never writte
   deleted. Its tree and branch are kept for the lead's check of this return; E7.1 sweeps them.
 
 ## Open blockers
+
+- **E3.5 (2026-12-07) — Pack A's formulas wait for E4.1; a sequencing ruling is needed (lead).** The engine half is
+  done: the example character gives its 9 rows. Pack A's half (13 derived values with a formula compute for a sample
+  build) gives **3 of 13** on Pack A `a64b8fd02f`: the other 10 read names Pack A does not define yet (14 name uses),
+  which is E4.1's work (fields to rules 1.0; lane `packa`, `todo`). The checker agrees: `codex-pack-check
+  "$CODEX_PACK_A_DIR/src"` gives 14 "is no known value" lines on 10 `derived_value.json` records. E3.5 cannot write in
+  Pack A (D-4: lane `packa` only). **Needed, one of:** (a) add E4.1 to E3.5's `Depends on` and re-run, after E4.1,
+  `cargo test --locked -p formula-sheet --test rows rows_pack_a -- --ignored` (local, `CODEX_PACK_A_DIR` set); or
+  (b) move that re-run into E4.MC. Tried: the sample build sets every ability and the by_choice pick; no build choice
+  can give a name the pack does not define. Receipt: `artifacts/epic_3/E3.5_cycle_receipt.md`.
 
 - **CLEARED 2026-12-06 by the operator's answer (accept) and by E2.7, see `## Operator replies`.** Was: **E1.MC (2026-12-06) — a guarded word in a pushed commit, again; an operator history decision is needed**
   (`risks-and-open-questions.md §3`, first row). Commit `bcc55d4581` (E1.7) on `origin/tranche-46` added
