@@ -8,7 +8,9 @@ PCGen side (read from $PCGEN_CORPUS_ROOT/pathfinder, every publisher; `_pfs` ove
   * `CLASSES:<List>=<level>[<PRE…>]` on spell lines (base, `.MOD` and `.COPY=` lines; `.CLEAR*` is not
     replayed, it is counted), and `SPELLLEVEL:CLASS|<List>=<level>|<spells>` on any line (an ability or
     archetype adding to a list).
-  * A class reads its own name's list plus every list its PCGen `CLASS:` line names in `SPELLLIST:`.
+  * A class reads its own name's list plus every list its PCGen `CLASS:` line names in `SPELLLIST:`, less
+    any spell of a school its `PROHIBITED:` token names (a spell's `SCHOOL:` from its base line, a `.MOD`
+    line's `SCHOOL:` adding to it, as PCGen's `SCHOOL:` adds; a `.COPY=` taking its source's).
 Our side (read from the repo, the same data the engine loads):
   * our_level   = a mirror of `class_spell_levels::class_spell_level` (the static table, then the ARG
                   supplement; Hunter = the Druid/Ranger union up to its ceiling).
@@ -79,9 +81,11 @@ def lst_files(corpus: Path):
                 yield Path(root) / n
 
 
-def read_grants(corpus: Path, stats: dict):
-    """-> {list_name_lower: [(spell, level, book, via_kind, cond, origin `file:line`, PCGen KEY or "")]}"""
+def read_grants(corpus: Path, stats: dict, schools: dict | None = None):
+    """-> {list_name_lower: [(spell, level, book, via_kind, cond, origin `file:line`, PCGen KEY or "")]};
+    fills `schools` with {spell_name_lower: {school_lower}}."""
     grants = defaultdict(list)
+    base_schools, mod_schools, copies = {}, {}, {}
     for path in lst_files(corpus):
         book = path.parent.relative_to(corpus).as_posix()
         rel = path.relative_to(corpus).as_posix()
@@ -105,6 +109,14 @@ def read_grants(corpus: Path, stats: dict):
                 kind, spell = "CLASSES.COPY", head.split(".COPY=", 1)[1]
             elif ".FORGET" in head:
                 continue
+            school = next((t.strip()[len("SCHOOL:"):] for t in cols[1:] if t.strip().startswith("SCHOOL:")), "")
+            named = {p.strip().lower() for p in school.split("|") if p.strip()}
+            if kind == "CLASSES.COPY" and not named:
+                copies[spell.lower()] = head.split(".COPY=", 1)[0].strip().lower()
+            elif kind == "CLASSES.MOD":
+                mod_schools.setdefault(spell.lower(), set()).update(named)  # `SCHOOL:` adds (elemental schools)
+            elif named:
+                base_schools[spell.lower()] = named
             for tok in cols[1:]:
                 tok = tok.strip()
                 if not tok.startswith("CLASSES:"):
@@ -121,6 +133,13 @@ def read_grants(corpus: Path, stats: dict):
                         grants[name.strip().lower()].append(
                             (spell, int(m["level"]), book, kind, m["cond"] or "", f"{rel}:{number}", pkey))
                         stats["classes_grants"] += 1
+    if schools is not None:
+        schools.update(base_schools)
+        for name, added in mod_schools.items():
+            schools[name] = schools.get(name, set()) | added
+        for new, source in copies.items():
+            if source in schools:
+                schools.setdefault(new, schools[source])
     return grants
 
 
@@ -140,8 +159,9 @@ def read_spelllevel(body: str, book: str, grants, stats) -> None:
                 stats["spelllevel_grants"] += 1
 
 
-def pcgen_class_lists(corpus: Path, closure_rows: list[str]) -> list[str]:
-    """The PCGen list names a class reads: its own name plus its `SPELLLIST:` names."""
+def pcgen_class_lists(corpus: Path, closure_rows: list[str]) -> tuple[list[str], set[str]]:
+    """The PCGen list names a class reads (its own name plus its `SPELLLIST:` names), and the schools its
+    `PROHIBITED:` token names (lower case)."""
     for ref in closure_rows:
         rel, _, num = ref.rpartition(":")
         path = corpus / rel
@@ -152,7 +172,7 @@ def pcgen_class_lists(corpus: Path, closure_rows: list[str]) -> list[str]:
         if not first.startswith("CLASS:") or first.endswith(".MOD"):
             continue
         name = first[len("CLASS:"):].strip()
-        lists = [name]
+        lists, prohibited = [name], set()
         for line in lines:
             cols = line.split("\t")
             if cols[0].strip() != first:
@@ -160,8 +180,10 @@ def pcgen_class_lists(corpus: Path, closure_rows: list[str]) -> list[str]:
             for tok in cols[1:]:
                 if tok.strip().startswith("SPELLLIST:"):
                     lists += [p.strip() for p in tok.strip().split("|")[1:] if p.strip()]
-        return list(dict.fromkeys(lists))
-    return []
+                elif tok.strip().startswith("PROHIBITED:"):
+                    prohibited |= {p.strip().lower() for p in re.split(r"[,|]", tok.strip()[len("PROHIBITED:"):]) if p.strip()}
+        return list(dict.fromkeys(lists)), prohibited
+    return [], set()
 
 
 # ---------------------------------------------------------------- our side
@@ -169,8 +191,9 @@ def load_rows(repo: Path, table: str):
     return json.loads((repo / "data/rules_tables" / f"{table}.json").read_text(encoding="utf-8"))["rows"]
 
 
-def spellcasting_classes(repo: Path, corpus: Path) -> dict[str, list[str]]:
-    out: dict[str, list[str]] = {}
+def spellcasting_classes(repo: Path, corpus: Path) -> dict[str, tuple[list[str], set[str]]]:
+    """class id -> (the PCGen lists it reads, the schools it may not cast)."""
+    out: dict[str, tuple[list[str], set[str]]] = {}
     for f in sorted(glob.glob(str(repo / "data/sheet_rules/*/class/*.json"))):
         if "/_" in f.replace(str(repo), ""):
             continue
@@ -180,8 +203,9 @@ def spellcasting_classes(repo: Path, corpus: Path) -> dict[str, list[str]]:
         if not any(fd.get("name") == "SpellType" for fd in facts):
             continue
         cid = "class:" + Path(f).stem
-        lists = pcgen_class_lists(corpus, head.get("provenance", {}).get("closure_rows", []))
-        out[cid] = list(dict.fromkeys(out.get(cid, []) + lists))
+        lists, prohibited = pcgen_class_lists(corpus, head.get("provenance", {}).get("closure_rows", []))
+        had_lists, had_prohibited = out.get(cid, ([], set()))
+        out[cid] = (list(dict.fromkeys(had_lists + lists)), had_prohibited | prohibited)
     return out
 
 
@@ -400,13 +424,14 @@ def our_book(book: str) -> str:
 
 
 def build(corpus: Path, repo: Path, stats: dict) -> list[tuple]:
-    grants = read_grants(corpus, stats)
+    schools: dict[str, set[str]] = {}
+    grants = read_grants(corpus, stats, schools)
     engine = Engine(repo)
     keys = Keys(repo, corpus, engine.all_keys(), engine.power_origins)
     up_dir = FileFinder.BOOK_DIRS.get("ultimate_psionics", "\0")
     up_classes = {s.replace("_", " ") for s in psionic_class_stems(repo)}
     rows = set()
-    for cid, lists in spellcasting_classes(repo, corpus).items():
+    for cid, (lists, prohibited) in spellcasting_classes(repo, corpus).items():
         seen = set()
         for lst in lists:
             for spell, level, book, kind, cond, origin, pkey in grants.get(lst.lower(), []):
@@ -418,6 +443,9 @@ def build(corpus: Path, repo: Path, stats: dict) -> list[tuple]:
                     continue
                 if cid in FOURTH_LEVEL_CASTERS and level > 4:
                     stats["above_fourth_level_ceiling_dropped"] += 1
+                    continue
+                if prohibited & schools.get(spell.lower(), set()):
+                    stats["prohibited_school_grants_dropped"] += 1  # the class's `PROHIBITED:` school
                     continue
                 key = keys.resolve(spell, origin, pkey)
                 ours = engine.class_spell_level(cid, key)

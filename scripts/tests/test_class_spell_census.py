@@ -9,7 +9,7 @@ The key resolver: a line's `KEY:`, a lower-case `.MOD` name and a screened name'
 package key; a class with two index rows reads the lower level of the two; a psionic power is matched by
 the PCGen line its record came from; a psionic discipline list that is no class of its book is dropped;
 the Hunter, and a 4th-level caster, take no grant above their ceiling; a class's `PROHIBITED:` schools drop
-its grants of those schools (a `.MOD` line's `SCHOOL:` replacing the base line's).
+its grants of those schools (a `.MOD` line's `SCHOOL:` adding to the base line's).
 """
 
 import json
@@ -85,7 +85,7 @@ def build_fixture(root: Path) -> tuple[Path, Path]:
     write(corpus / UM / "_pfs" / "um_spells_pfs.lst", "Allegro.MOD\tCLASSES:.CLEARALL\tCLASSES:Bard=2\n")
     write(corpus / UNHELD / "pc_spells.lst", "Companion Song\tCLASSES:Bard=1\n")
     write(corpus / CRB / "cr_spells_mod.lst", "Blend.MOD\tCLASSES:Bard=2\nalarm.MOD\tCLASSES:Bard=1\n"
-          "Shift.MOD\tSCHOOL:Evocation\n")
+          "Shift.MOD\tSCHOOL:Evocation\nVeil.MOD\tSCHOOL:AirSchool\n")
     # Our side.
     write(repo / "data/sheet_rules/core_rulebook/class/bard.json",
           json.dumps(class_record("core_rulebook", "bard", f"{CRB}/cr_classes.lst:1", True)))
@@ -266,7 +266,8 @@ class ClassSpellCensus(unittest.TestCase):
 
     def test_a_prohibited_school_drops_the_classs_grants_of_it(self):
         mantis = {r["spell"] for r in self.rows if r["class"] == "class:mantis" and r["pcgen_level"] != "absent"}
-        # Burn (evocation) and Summon Air (conjuration, one of two schools) dropped; Shift is evocation by its .MOD.
+        # Burn (evocation) and Summon Air (conjuration, one of two schools) dropped; Shift gains evocation by its
+        # .MOD; Veil's .MOD adds an elemental school and keeps illusion.
         self.assertEqual(mantis, {"Alarm", "Veil"})
         self.assertEqual({r["spell"] for r in self.rows if r["class"] == "class:couatl" and r["via"] == "CLASSES:Wizard"},
                          {"Alarm", "Burn", "Veil", "Shift", "Summon Air"})

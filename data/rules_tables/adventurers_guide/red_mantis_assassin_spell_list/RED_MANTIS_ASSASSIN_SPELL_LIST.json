@@ -1,0 +1,1905 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "adventurers_guide/red_mantis_assassin_spell_list/RED_MANTIS_ASSASSIN_SPELL_LIST",
+  "licence": {
+    "license": "OGL",
+    "book": "adventurers_guide",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    [
+      "Aboleth's Lung",
+      2
+    ],
+    [
+      "Absorbing Inhalation",
+      4
+    ],
+    [
+      "Accelerate Poison",
+      2
+    ],
+    [
+      "Adhesive Blood",
+      2
+    ],
+    [
+      "Adjustable Disguise",
+      3
+    ],
+    [
+      "Adjustable Polymorph",
+      4
+    ],
+    [
+      "Adoration",
+      2
+    ],
+    [
+      "Age Resistance",
+      6
+    ],
+    [
+      "Age Resistance (Greater)",
+      7
+    ],
+    [
+      "Age Resistance (Lesser)",
+      4
+    ],
+    [
+      "Air Breathing",
+      3
+    ],
+    [
+      "Air Step",
+      2
+    ],
+    [
+      "Alchemical Tinkering",
+      1
+    ],
+    [
+      "Alter Musical Instrument",
+      1
+    ],
+    [
+      "Alter Self",
+      2
+    ],
+    [
+      "Alter Winds",
+      1
+    ],
+    [
+      "Amplify Stench",
+      2
+    ],
+    [
+      "Ancestral Regression",
+      3
+    ],
+    [
+      "Anchored Step",
+      3
+    ],
+    [
+      "Animal Aspect",
+      2
+    ],
+    [
+      "Animal Aspect (Greater)",
+      4
+    ],
+    [
+      "Animal Growth",
+      5
+    ],
+    [
+      "Animate Rope",
+      1
+    ],
+    [
+      "Ant Haul",
+      1
+    ],
+    [
+      "Ant Haul (Communal)",
+      2
+    ],
+    [
+      "Anthropomorphic Animal",
+      3
+    ],
+    [
+      "Appearance of Life",
+      3
+    ],
+    [
+      "Arcane Cannon",
+      7
+    ],
+    [
+      "Arcane Mark",
+      0
+    ],
+    [
+      "Ascension",
+      9
+    ],
+    [
+      "Assume Appearance",
+      3
+    ],
+    [
+      "Assume Appearance (Greater)",
+      4
+    ],
+    [
+      "Assumed Likeness",
+      2
+    ],
+    [
+      "Audiovisual Hallucination",
+      3
+    ],
+    [
+      "Auditory Hallucination",
+      1
+    ],
+    [
+      "Awaken Construct",
+      7
+    ],
+    [
+      "Badger's Ferocity",
+      2
+    ],
+    [
+      "Baleful Polymorph",
+      5
+    ],
+    [
+      "Baphomet's Blessing",
+      4
+    ],
+    [
+      "Bear's Endurance",
+      2
+    ],
+    [
+      "Bear's Endurance (Mass)",
+      6
+    ],
+    [
+      "Beast Shape I",
+      3
+    ],
+    [
+      "Beast Shape II",
+      4
+    ],
+    [
+      "Beast Shape III",
+      5
+    ],
+    [
+      "Beast Shape IV",
+      6
+    ],
+    [
+      "Blast Barrier",
+      3
+    ],
+    [
+      "Blend",
+      1
+    ],
+    [
+      "Blink",
+      3
+    ],
+    [
+      "Blood Armor",
+      2
+    ],
+    [
+      "Blood Blaze",
+      2
+    ],
+    [
+      "Blood Scent",
+      3
+    ],
+    [
+      "Blood Sentinel",
+      3
+    ],
+    [
+      "Blur",
+      2
+    ],
+    [
+      "Blurred Movement",
+      1
+    ],
+    [
+      "Body Capacitance",
+      1
+    ],
+    [
+      "Boiling Blood",
+      2
+    ],
+    [
+      "Bone Flense",
+      3
+    ],
+    [
+      "Bouncy Body",
+      1
+    ],
+    [
+      "Break",
+      1
+    ],
+    [
+      "Break (Greater)",
+      6
+    ],
+    [
+      "Brittle Portal",
+      2
+    ],
+    [
+      "Bull's Strength",
+      2
+    ],
+    [
+      "Bull's Strength (Mass)",
+      6
+    ],
+    [
+      "Buoyancy",
+      2
+    ],
+    [
+      "Burrow",
+      3
+    ],
+    [
+      "Calcific Touch",
+      4
+    ],
+    [
+      "Carve Passage",
+      5
+    ],
+    [
+      "Cat's Grace",
+      2
+    ],
+    [
+      "Cat's Grace (Mass)",
+      6
+    ],
+    [
+      "Caustic Blood",
+      5
+    ],
+    [
+      "Certain Grip",
+      2
+    ],
+    [
+      "Charnel House",
+      5
+    ],
+    [
+      "Cloud Shape",
+      4
+    ],
+    [
+      "Codespeak",
+      2
+    ],
+    [
+      "Codex-Named Unit (spell_inner_sea_gods_isg_spells_lst_51)",
+      2
+    ],
+    [
+      "Codex-Named Unit (spell_inner_sea_intrigue_isi_spells_lst_13)",
+      3
+    ],
+    [
+      "Codex-Named Unit (spell_inner_sea_intrigue_isi_spells_lst_15)",
+      3
+    ],
+    [
+      "Color Spray",
+      1
+    ],
+    [
+      "Complex Hallucination",
+      4
+    ],
+    [
+      "Condensed Ether",
+      5
+    ],
+    [
+      "Control Construct",
+      7
+    ],
+    [
+      "Control Vermin",
+      3
+    ],
+    [
+      "Control Water",
+      6
+    ],
+    [
+      "Control Weather",
+      7
+    ],
+    [
+      "Countless Eyes",
+      3
+    ],
+    [
+      "Crafter's Curse",
+      1
+    ],
+    [
+      "Crafter's Fortune",
+      1
+    ],
+    [
+      "Create Mindscape",
+      5
+    ],
+    [
+      "Create Mindscape (Greater)",
+      7
+    ],
+    [
+      "Crimson Breath",
+      4
+    ],
+    [
+      "Curse of Burning Sleep",
+      4
+    ],
+    [
+      "Curse of Fell Seasons",
+      9
+    ],
+    [
+      "Damp Powder",
+      1
+    ],
+    [
+      "Dancing Lantern",
+      1
+    ],
+    [
+      "Dark Whispers",
+      2
+    ],
+    [
+      "Darkvision",
+      2
+    ],
+    [
+      "Darkvision (Communal)",
+      3
+    ],
+    [
+      "Darkvision (Greater)",
+      4
+    ],
+    [
+      "Deceptive Redundancy",
+      5
+    ],
+    [
+      "Decrepit Disguise",
+      1
+    ],
+    [
+      "Delectable Flesh",
+      6
+    ],
+    [
+      "Destabilize Powder",
+      2
+    ],
+    [
+      "Devolution",
+      3
+    ],
+    [
+      "Disable Construct",
+      3
+    ],
+    [
+      "Disfiguring Touch",
+      2
+    ],
+    [
+      "Disguise Other",
+      2
+    ],
+    [
+      "Disguise Self",
+      1
+    ],
+    [
+      "Disguise Weapon",
+      1
+    ],
+    [
+      "Disintegrate",
+      6
+    ],
+    [
+      "Displacement",
+      3
+    ],
+    [
+      "Dreadscape",
+      4
+    ],
+    [
+      "Dream",
+      5
+    ],
+    [
+      "Dream Council",
+      7
+    ],
+    [
+      "Dream Reality",
+      6
+    ],
+    [
+      "Eagle's Splendor",
+      2
+    ],
+    [
+      "Eagle's Splendor (Mass)",
+      6
+    ],
+    [
+      "Earth Glide",
+      4
+    ],
+    [
+      "Earth Tremor",
+      3
+    ],
+    [
+      "Echolocation",
+      5
+    ],
+    [
+      "Eldritch Conduit",
+      2
+    ],
+    [
+      "Eldritch Conduit (Greater)",
+      6
+    ],
+    [
+      "Elemental Body I",
+      4
+    ],
+    [
+      "Elemental Body II",
+      5
+    ],
+    [
+      "Elemental Body III",
+      6
+    ],
+    [
+      "Elemental Body IV",
+      7
+    ],
+    [
+      "Elemental Mastery",
+      4
+    ],
+    [
+      "Endothermic Touch",
+      1
+    ],
+    [
+      "Enemy Hammer",
+      6
+    ],
+    [
+      "Energy Siege Shot",
+      5
+    ],
+    [
+      "Energy Siege Shot (Greater)",
+      6
+    ],
+    [
+      "Enlarge Person",
+      1
+    ],
+    [
+      "Enlarge Person (Mass)",
+      4
+    ],
+    [
+      "Enter Image",
+      3
+    ],
+    [
+      "Erase",
+      1
+    ],
+    [
+      "Eruptive Pustules",
+      3
+    ],
+    [
+      "Ethereal Jaunt",
+      7
+    ],
+    [
+      "Etherealness",
+      9
+    ],
+    [
+      "Excruciating Deformation",
+      3
+    ],
+    [
+      "Expeditious Excavation",
+      1
+    ],
+    [
+      "Expeditious Retreat",
+      1
+    ],
+    [
+      "Extreme Flexibility",
+      2
+    ],
+    [
+      "Eyes of the Void",
+      4
+    ],
+    [
+      "Fabricate",
+      5
+    ],
+    [
+      "Fabricate Bullets",
+      1
+    ],
+    [
+      "Fabricate Disguise",
+      1
+    ],
+    [
+      "Face of the Devourer",
+      1
+    ],
+    [
+      "False Future",
+      5
+    ],
+    [
+      "False Vision",
+      5
+    ],
+    [
+      "False Vision (Greater)",
+      7
+    ],
+    [
+      "Fearsome Duplicate",
+      3
+    ],
+    [
+      "Feather Fall",
+      1
+    ],
+    [
+      "Ferment",
+      1
+    ],
+    [
+      "Fey Form I",
+      4
+    ],
+    [
+      "Fey Form II",
+      6
+    ],
+    [
+      "Fey Form III",
+      7
+    ],
+    [
+      "Fey Form IV",
+      9
+    ],
+    [
+      "Fickle Winds",
+      5
+    ],
+    [
+      "Fiery Body",
+      9
+    ],
+    [
+      "Fins to Feet",
+      3
+    ],
+    [
+      "Fire Trail",
+      3
+    ],
+    [
+      "Firebrand",
+      7
+    ],
+    [
+      "Firefall",
+      4
+    ],
+    [
+      "Flame Arrow",
+      3
+    ],
+    [
+      "Flash Fire",
+      3
+    ],
+    [
+      "Flesh to Stone",
+      6
+    ],
+    [
+      "Fleshcurdle",
+      2
+    ],
+    [
+      "Fleshy Facade",
+      2
+    ],
+    [
+      "Fluid Form",
+      6
+    ],
+    [
+      "Fly",
+      3
+    ],
+    [
+      "Fly (Mass)",
+      7
+    ],
+    [
+      "Forced Quiet",
+      1
+    ],
+    [
+      "Form of the Dragon I",
+      6
+    ],
+    [
+      "Form of the Dragon II",
+      7
+    ],
+    [
+      "Form of the Dragon III",
+      8
+    ],
+    [
+      "Fox's Cunning",
+      2
+    ],
+    [
+      "Fox's Cunning (Mass)",
+      6
+    ],
+    [
+      "Fractions of Heal and Harm",
+      3
+    ],
+    [
+      "Frightful Aspect",
+      8
+    ],
+    [
+      "Gaseous Form",
+      3
+    ],
+    [
+      "Geniekind",
+      5
+    ],
+    [
+      "Ghost Sound",
+      0
+    ],
+    [
+      "Ghostly Disguise",
+      2
+    ],
+    [
+      "Giant Form I",
+      7
+    ],
+    [
+      "Giant Form II",
+      8
+    ],
+    [
+      "Gift of the Deep",
+      5
+    ],
+    [
+      "Glide",
+      2
+    ],
+    [
+      "Grasping Vine",
+      2
+    ],
+    [
+      "Gravity Bow",
+      1
+    ],
+    [
+      "Greensight",
+      2
+    ],
+    [
+      "Half-Blood Extraction",
+      5
+    ],
+    [
+      "Hallucinatory Terrain",
+      4
+    ],
+    [
+      "Hammer of Mending",
+      5
+    ],
+    [
+      "Handy Grapnel",
+      1
+    ],
+    [
+      "Haste",
+      3
+    ],
+    [
+      "Haunted Fey Aspect",
+      0
+    ],
+    [
+      "Haunting Mists",
+      2
+    ],
+    [
+      "Heart of the Metal",
+      3
+    ],
+    [
+      "Hellmouth Lash",
+      4
+    ],
+    [
+      "Hidden Knowledge",
+      2
+    ],
+    [
+      "Horrific Doubles",
+      4
+    ],
+    [
+      "Hostile Levitation",
+      3
+    ],
+    [
+      "Hungry Earth",
+      5
+    ],
+    [
+      "Hypnotic Pattern",
+      2
+    ],
+    [
+      "Ice Body",
+      7
+    ],
+    [
+      "Illusion of Calm",
+      1
+    ],
+    [
+      "Illusion of Treachery",
+      4
+    ],
+    [
+      "Illusion of Treachery (Greater)",
+      6
+    ],
+    [
+      "Illusory Script",
+      3
+    ],
+    [
+      "Illusory Wall",
+      4
+    ],
+    [
+      "Impart Mind",
+      6
+    ],
+    [
+      "Impossible Angles",
+      5
+    ],
+    [
+      "Improve Trap",
+      3
+    ],
+    [
+      "Incessant Buzzing",
+      1
+    ],
+    [
+      "Instant Fake",
+      4
+    ],
+    [
+      "Invisibility",
+      2
+    ],
+    [
+      "Invisibility (Greater)",
+      4
+    ],
+    [
+      "Invisibility (Mass)",
+      7
+    ],
+    [
+      "Invisibility Sphere",
+      3
+    ],
+    [
+      "Iron Body",
+      8
+    ],
+    [
+      "Isolate",
+      3
+    ],
+    [
+      "Jitterbugs",
+      2
+    ],
+    [
+      "Jump",
+      1
+    ],
+    [
+      "Jury-Rig",
+      1
+    ],
+    [
+      "Keen Edge",
+      3
+    ],
+    [
+      "Kinetic Reverberation",
+      2
+    ],
+    [
+      "Knock",
+      2
+    ],
+    [
+      "Knock (Mass)",
+      6
+    ],
+    [
+      "Lend Path",
+      5
+    ],
+    [
+      "Levitate",
+      2
+    ],
+    [
+      "Liberating Command",
+      1
+    ],
+    [
+      "Lighten Object",
+      1
+    ],
+    [
+      "Lighten Object (Mass)",
+      5
+    ],
+    [
+      "Limited Wish",
+      7
+    ],
+    [
+      "Loathsome Veil",
+      3
+    ],
+    [
+      "Long Arm",
+      1
+    ],
+    [
+      "Longshot",
+      1
+    ],
+    [
+      "Lose the Trail",
+      1
+    ],
+    [
+      "Lunar Veil",
+      7
+    ],
+    [
+      "Mad Hallucination",
+      2
+    ],
+    [
+      "Mage Hand",
+      0
+    ],
+    [
+      "Mage's Lucubration",
+      6
+    ],
+    [
+      "Magic Aura",
+      1
+    ],
+    [
+      "Magic Aura (Greater)",
+      4
+    ],
+    [
+      "Magic Mouth",
+      2
+    ],
+    [
+      "Magic Siege Engine",
+      2
+    ],
+    [
+      "Magic Siege Engine (Greater)",
+      4
+    ],
+    [
+      "Magic Weapon",
+      1
+    ],
+    [
+      "Magic Weapon (Greater)",
+      3
+    ],
+    [
+      "Magical Beast Shape",
+      7
+    ],
+    [
+      "Majestic Image",
+      4
+    ],
+    [
+      "Major Image",
+      3
+    ],
+    [
+      "Major Phantom Object",
+      5
+    ],
+    [
+      "Make Whole",
+      2
+    ],
+    [
+      "Malfunction",
+      4
+    ],
+    [
+      "Mantle of the Magic Warriors",
+      5
+    ],
+    [
+      "Marid's Mastery",
+      1
+    ],
+    [
+      "Mark of Blood",
+      2
+    ],
+    [
+      "Masterwork Transformation",
+      2
+    ],
+    [
+      "Mending",
+      0
+    ],
+    [
+      "Merge with Familiar",
+      2
+    ],
+    [
+      "Message",
+      0
+    ],
+    [
+      "Miasmatic Form",
+      4
+    ],
+    [
+      "Mindscape Door",
+      4
+    ],
+    [
+      "Minor Dream",
+      3
+    ],
+    [
+      "Minor Image",
+      2
+    ],
+    [
+      "Minor Phantom Object",
+      4
+    ],
+    [
+      "Mirage Arcana",
+      5
+    ],
+    [
+      "Mirror Hideaway",
+      2
+    ],
+    [
+      "Mirror Image",
+      2
+    ],
+    [
+      "Mirror Mantis",
+      1
+    ],
+    [
+      "Mirror Polish",
+      1
+    ],
+    [
+      "Mirror Strike",
+      1
+    ],
+    [
+      "Mirror Transport",
+      4
+    ],
+    [
+      "Misdirection",
+      2
+    ],
+    [
+      "Mislead",
+      6
+    ],
+    [
+      "Mnemonic Enhancer",
+      4
+    ],
+    [
+      "Monkey Fish",
+      1
+    ],
+    [
+      "Monstrous Extremities",
+      3
+    ],
+    [
+      "Monstrous Physique I",
+      3
+    ],
+    [
+      "Monstrous Physique II",
+      4
+    ],
+    [
+      "Monstrous Physique III",
+      5
+    ],
+    [
+      "Monstrous Physique IV",
+      6
+    ],
+    [
+      "Move Earth",
+      6
+    ],
+    [
+      "Negative Reaction",
+      1
+    ],
+    [
+      "Night Terrors",
+      6
+    ],
+    [
+      "Nightmare",
+      5
+    ],
+    [
+      "Oath of Anonymity",
+      0
+    ],
+    [
+      "Obscured Script",
+      2
+    ],
+    [
+      "Obsidian Flow",
+      4
+    ],
+    [
+      "Oneiric Horror",
+      3
+    ],
+    [
+      "Oneiric Horror (Greater)",
+      5
+    ],
+    [
+      "Ooze Form I",
+      5
+    ],
+    [
+      "Ooze Form II",
+      6
+    ],
+    [
+      "Ooze Form III",
+      7
+    ],
+    [
+      "Open and Shut",
+      1
+    ],
+    [
+      "Open/Close",
+      0
+    ],
+    [
+      "Overland Flight",
+      5
+    ],
+    [
+      "Owl's Wisdom",
+      2
+    ],
+    [
+      "Owl's Wisdom (Mass)",
+      6
+    ],
+    [
+      "Paragon Surge",
+      3
+    ],
+    [
+      "Paranoia",
+      2
+    ],
+    [
+      "Parchment Swarm",
+      5
+    ],
+    [
+      "Passwall",
+      5
+    ],
+    [
+      "Permanency",
+      5
+    ],
+    [
+      "Permanent Hallucination",
+      7
+    ],
+    [
+      "Permanent Image",
+      6
+    ],
+    [
+      "Persistent Image",
+      5
+    ],
+    [
+      "Phantasmal Affliction",
+      3
+    ],
+    [
+      "Phantasmal Asphyxiation",
+      4
+    ],
+    [
+      "Phantasmal Killer",
+      4
+    ],
+    [
+      "Phantasmal Putrefaction",
+      6
+    ],
+    [
+      "Phantasmal Revenge",
+      7
+    ],
+    [
+      "Phantasmal Web",
+      5
+    ],
+    [
+      "Phantom Trap",
+      2
+    ],
+    [
+      "Planar Adaptation",
+      5
+    ],
+    [
+      "Planar Adaptation (Mass)",
+      7
+    ],
+    [
+      "Plant Shape I",
+      5
+    ],
+    [
+      "Plant Shape II",
+      6
+    ],
+    [
+      "Plant Shape III",
+      7
+    ],
+    [
+      "Poisoned Egg",
+      1
+    ],
+    [
+      "Polymorph",
+      5
+    ],
+    [
+      "Polymorph (Greater)",
+      7
+    ],
+    [
+      "Polymorph Any Object",
+      8
+    ],
+    [
+      "Polymorph Familiar",
+      3
+    ],
+    [
+      "Polypurpose Panacea",
+      1
+    ],
+    [
+      "Pouncing Fury",
+      2
+    ],
+    [
+      "Prehensile Pilfer",
+      3
+    ],
+    [
+      "Prestidigitation",
+      0
+    ],
+    [
+      "Programmed Image",
+      6
+    ],
+    [
+      "Project Image",
+      7
+    ],
+    [
+      "Psychic Asylum",
+      6
+    ],
+    [
+      "Pup Shape",
+      3
+    ],
+    [
+      "Pyrotechnics",
+      2
+    ],
+    [
+      "Quick Change",
+      2
+    ],
+    [
+      "Quieting Weapons",
+      4
+    ],
+    [
+      "Quintessence",
+      1
+    ],
+    [
+      "Raging Rubble",
+      3
+    ],
+    [
+      "Rainbow Pattern",
+      4
+    ],
+    [
+      "Rapid Repair",
+      5
+    ],
+    [
+      "Recharge Innate Magic",
+      1
+    ],
+    [
+      "Recoil Fire",
+      2
+    ],
+    [
+      "Reduce Person",
+      1
+    ],
+    [
+      "Reduce Person (Mass)",
+      4
+    ],
+    [
+      "Refine Improvised Weapon",
+      1
+    ],
+    [
+      "Reinforce Armaments",
+      1
+    ],
+    [
+      "Reinforce Armaments (Communal)",
+      2
+    ],
+    [
+      "Resilient Reservoir",
+      4
+    ],
+    [
+      "Resinous Skin",
+      3
+    ],
+    [
+      "Resonating Word",
+      7
+    ],
+    [
+      "Restore Mythic Power",
+      3
+    ],
+    [
+      "Reverse Gravity",
+      7
+    ],
+    [
+      "Ride the Waves",
+      4
+    ],
+    [
+      "Rigor Mortis",
+      4
+    ],
+    [
+      "Rope Trick",
+      2
+    ],
+    [
+      "Rune of Rule",
+      2
+    ],
+    [
+      "Sawtooth Terrain",
+      5
+    ],
+    [
+      "Scale Spikes",
+      2
+    ],
+    [
+      "Scale Spikes (Greater)",
+      3
+    ],
+    [
+      "Scintillating Pattern",
+      8
+    ],
+    [
+      "Scorching Ash Form",
+      4
+    ],
+    [
+      "Screen",
+      8
+    ],
+    [
+      "Scripted Hallucination",
+      5
+    ],
+    [
+      "Sculpt Simulacrum",
+      2
+    ],
+    [
+      "Searching Shadows",
+      2
+    ],
+    [
+      "Secret Page",
+      3
+    ],
+    [
+      "Seeming",
+      5
+    ],
+    [
+      "Shades",
+      9
+    ],
+    [
+      "Shadow Anchor",
+      2
+    ],
+    [
+      "Shadow Barbs",
+      4
+    ],
+    [
+      "Shadow Body",
+      7
+    ],
+    [
+      "Shadow Conjuration",
+      4
+    ],
+    [
+      "Shadow Conjuration (Greater)",
+      7
+    ],
+    [
+      "Shadow Evocation",
+      5
+    ],
+    [
+      "Shadow Evocation (Greater)",
+      8
+    ],
+    [
+      "Shadow Step",
+      4
+    ],
+    [
+      "Shadow Walk",
+      6
+    ],
+    [
+      "Shadow Weapon",
+      1
+    ],
+    [
+      "Shadowy Haven",
+      4
+    ],
+    [
+      "Shapechange",
+      9
+    ],
+    [
+      "Shapechanger's Gift",
+      5
+    ],
+    [
+      "Shapechanger's Gift (Greater)",
+      7
+    ],
+    [
+      "Share Glory",
+      3
+    ],
+    [
+      "Shifted Steps",
+      2
+    ],
+    [
+      "Shifting Sand",
+      3
+    ],
+    [
+      "Shocking Image",
+      4
+    ],
+    [
+      "Shrink Item",
+      3
+    ],
+    [
+      "Silent Image",
+      1
+    ],
+    [
+      "Silent Table",
+      2
+    ],
+    [
+      "Silk to Steel",
+      2
+    ],
+    [
+      "Simulacrum",
+      7
+    ],
+    [
+      "Simulacrum (Lesser)",
+      4
+    ],
+    [
+      "Slough",
+      5
+    ],
+    [
+      "Slow",
+      3
+    ],
+    [
+      "Snapdragon Fireworks",
+      1
+    ],
+    [
+      "Sonic Form",
+      6
+    ],
+    [
+      "Spider Climb",
+      2
+    ],
+    [
+      "Spider Climb (Communal)",
+      3
+    ],
+    [
+      "Spirit Share",
+      1
+    ],
+    [
+      "Squeeze",
+      2
+    ],
+    [
+      "Stabilize Powder",
+      2
+    ],
+    [
+      "Statue",
+      7
+    ],
+    [
+      "Steal Breath",
+      2
+    ],
+    [
+      "Stone Fist",
+      1
+    ],
+    [
+      "Stone Shape",
+      4
+    ],
+    [
+      "Stone to Flesh",
+      6
+    ],
+    [
+      "Strangling Hair",
+      3
+    ],
+    [
+      "Strong Wings",
+      1
+    ],
+    [
+      "Sun's Disdain",
+      2
+    ],
+    [
+      "Sun's Disdain (Mass)",
+      5
+    ],
+    [
+      "Sundering Shards",
+      1
+    ],
+    [
+      "Sunstalker",
+      3
+    ],
+    [
+      "Symbol of Mirroring",
+      2
+    ],
+    [
+      "Symbol of Slowing",
+      4
+    ],
+    [
+      "Symbol of Striking",
+      5
+    ],
+    [
+      "Sympathetic Aura",
+      2
+    ],
+    [
+      "Tail Current",
+      4
+    ],
+    [
+      "Tailwind",
+      4
+    ],
+    [
+      "Tar Pool",
+      6
+    ],
+    [
+      "Tattoo Potion",
+      2
+    ],
+    [
+      "Telekinesis",
+      5
+    ],
+    [
+      "Telekinetic Assembly",
+      2
+    ],
+    [
+      "Telekinetic Maneuver",
+      4
+    ],
+    [
+      "Temporal Stasis",
+      8
+    ],
+    [
+      "Temporary Graft",
+      4
+    ],
+    [
+      "Terraform",
+      7
+    ],
+    [
+      "Thunder Fire",
+      2
+    ],
+    [
+      "Time Shudder",
+      2
+    ],
+    [
+      "Time Stop",
+      9
+    ],
+    [
+      "Touch Injection",
+      3
+    ],
+    [
+      "Touch of Gracelessness",
+      1
+    ],
+    [
+      "Touch of the Sea",
+      1
+    ],
+    [
+      "Transfer Tattoo",
+      1
+    ],
+    [
+      "Transfiguring Touch",
+      6
+    ],
+    [
+      "Transformation",
+      6
+    ],
+    [
+      "Transmute Blood To Acid",
+      9
+    ],
+    [
+      "Transmute Mud to Rock",
+      5
+    ],
+    [
+      "Transmute Rock to Mud",
+      5
+    ],
+    [
+      "Transplant Visage",
+      5
+    ],
+    [
+      "Treasure Stitching",
+      5
+    ],
+    [
+      "Triggered Hallucination",
+      6
+    ],
+    [
+      "Twilight Haze",
+      2
+    ],
+    [
+      "Twisted Space",
+      2
+    ],
+    [
+      "Undead Anatomy I",
+      3
+    ],
+    [
+      "Undead Anatomy II",
+      5
+    ],
+    [
+      "Undead Anatomy III",
+      6
+    ],
+    [
+      "Undead Anatomy IV",
+      8
+    ],
+    [
+      "Unerring Weapon",
+      1
+    ],
+    [
+      "Urban Grace",
+      1
+    ],
+    [
+      "Vanish",
+      1
+    ],
+    [
+      "Veil",
+      6
+    ],
+    [
+      "Vengeful Stinger",
+      5
+    ],
+    [
+      "Ventriloquism",
+      1
+    ],
+    [
+      "Vermin Shape I",
+      4
+    ],
+    [
+      "Vermin Shape II",
+      5
+    ],
+    [
+      "Versatile Weapon",
+      3
+    ],
+    [
+      "Vile Dog Transformation",
+      5
+    ],
+    [
+      "Village Veil",
+      5
+    ],
+    [
+      "Vision of Hell",
+      3
+    ],
+    [
+      "Vocal Alteration",
+      1
+    ],
+    [
+      "Waft",
+      5
+    ],
+    [
+      "Wall of Nausea",
+      3
+    ],
+    [
+      "Wandering Star Motes",
+      4
+    ],
+    [
+      "Wandering Weather",
+      8
+    ],
+    [
+      "Water Breathing",
+      3
+    ],
+    [
+      "Weaken Powder",
+      1
+    ],
+    [
+      "Weird",
+      9
+    ],
+    [
+      "Whispering Wind",
+      2
+    ],
+    [
+      "Wind Blades",
+      5
+    ],
+    [
+      "Windy Escape",
+      1
+    ],
+    [
+      "Wish",
+      9
+    ],
+    [
+      "Wizened Appearance",
+      1
+    ],
+    [
+      "World Wave",
+      9
+    ],
+    [
+      "Youthful Appearance",
+      1
+    ]
+  ]
+}
