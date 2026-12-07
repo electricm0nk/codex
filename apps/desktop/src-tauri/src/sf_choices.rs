@@ -482,7 +482,7 @@ pub fn preview_with_feat_grants(package: &SheetRulePackage, input: &CharacterInp
                 .collect();
             out.problems.extend(pick_problems(&class_picks, &out.class_slots));
             spell_levels(package, build, sf, &chosen, &mut out);
-            skill_rows(package, input, build, sf, level, &mut out);
+            skill_rows(package, input, build, sf, sheet.as_ref().ok().map(|s| &s.skills), level, &mut out);
         }
         (Some(Err(refusal)), _) => out.problems.push(refusal_problem(refusal)),
         _ => {}
@@ -506,7 +506,15 @@ pub fn preview_with_feat_grants(package: &SheetRulePackage, input: &CharacterInp
 /// Every skill with its ranks, the maximum (the character level, SRD Acquiring Skills) and the
 /// engine's class-skill verdict; each class's printed `Skill ranks per level` row; and the
 /// level-up's refusals: ranks in a skill that is not one, more ranks in one skill than the level.
-fn skill_rows(package: &SheetRulePackage, input: &CharacterInput, build: &sf_defense::SfBuild, sf: &SfHeld, level: i64, out: &mut SfChoicesPreviewDto) {
+fn skill_rows(
+    package: &SheetRulePackage,
+    input: &CharacterInput,
+    build: &sf_defense::SfBuild,
+    sf: &SfHeld,
+    computed: Option<&sf_skills::SfSkills>,
+    level: i64,
+    out: &mut SfChoicesPreviewDto,
+) {
     let classes = &input.chosen.class_levels;
     for class in classes {
         for line in crate::sf_level_up::class_lines(package, &class.class_id).into_iter().filter(|l| l.starts_with("Skill ranks per level")) {
@@ -514,7 +522,18 @@ fn skill_rows(package: &SheetRulePackage, input: &CharacterInput, build: &sf_def
         }
     }
     out.skill_lines.push(format!("Ranks in one skill: at most the character level, {level} ({SRD_ACQUIRING_SKILLS})"));
-    let Ok(skills) = sf_skills::compute_with(package, build, sf) else { return };
+    // The sheet's own skills when it computed (no second pass); the skills alone when it refused.
+    let fallback;
+    let skills = match computed {
+        Some(skills) => skills,
+        None => match sf_skills::compute_with(package, build, sf) {
+            Ok(skills) => {
+                fallback = skills;
+                &fallback
+            }
+            Err(_) => return,
+        },
+    };
     let ranks_of = |skill: &str| input.chosen.skill_allocations.iter().filter(|a| a.skill_id == skill).map(|a| i64::from(a.ranks)).sum::<i64>();
     let mut rows: Vec<SfSkillRowDto> = skills
         .skills
