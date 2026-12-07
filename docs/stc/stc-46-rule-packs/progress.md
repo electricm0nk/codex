@@ -206,6 +206,7 @@ come, the operator runs (the real repo value is given in chat only, never writte
 | E5.6 | 2026-12-07 | complete | (this commit) | `artifacts/epic_5/E5.6_cycle_receipt.md` |
 | E2.8 | 2026-12-07 | complete | `ee939b858a` + (this commit) | `artifacts/epic_2/E2.8_cycle_receipt.md` |
 | E2.9 | 2026-12-07 | complete | `a301e0491d` + (this commit) | `artifacts/epic_2/E2.9_cycle_receipt.md` |
+| E4.1 (attempt 2) | 2026-12-07 | complete | (this commit); Pack A `pack-rules-1` `5dd72b0fc782` | `artifacts/epic_4/E4.1_cycle_receipt.md` §Attempt 2 |
 
 ## Epic reports
 
@@ -317,7 +318,7 @@ come, the operator runs (the real repo value is given in chat only, never writte
   `pack-rules-1` is still at `a64b8fd02f`; the ignored test again prints 3 computed, 10 errors. The engine suites,
   re-run after the rebase onto E5.2, pass (54 passed across 6 suites). The ruling (a) or (b) above is still needed.
 
-- **RULED 2026-12-07 by the operator: (a), see `## Operator replies`. E4.1 is dispatched again in run `rB3`.** Was: **E4.1 (2026-12-07) — Pack A's derived values read names rules 1.0 cannot resolve without a record D-4 forbids;
+- **CLEARED 2026-12-07 by E4.1 attempt 2 (run `rB3`): Pack A `pack-rules-1` `5dd72b0fc782`; `codex-pack-check src` prints 0 `derived_value.json` lines and 105 errors, all `sheet_field.json` (E4.2's layout). RULED 2026-12-07 by the operator: (a), see `## Operator replies`.** Was: **E4.1 (2026-12-07) — Pack A's derived values read names rules 1.0 cannot resolve without a record D-4 forbids;
   an operator ruling is needed** (`risks-and-open-questions.md §3`, "Pack A cannot meet the rules without a change
   outside D-4"). After the D-4 rename (Pack A `pack-rules-1` `a64b8fd02f50`), `codex-pack-check src` in the Pack A
   checkout prints 120 errors: 105 in `sheet_field.json` (the layout, E4.2's), 1 web-address line (a checker
