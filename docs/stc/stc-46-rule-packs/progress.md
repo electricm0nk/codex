@@ -126,11 +126,12 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
   operator when the STC-47 board looks likely to close first; the lead adds no scope itself.
 - **2026-12-07, Q-1 (P-4, D-4): YES.** The operator, verbatim: "That repo is already created and yes you may write to it." The write scope is D-4's list and no more (`decisions.md` D-4; R-17). E4.1 is no longer held by Q-1. Q-2 (the two key values) is still open: it holds E6.5.
 - **2026-12-07, Q-2, the CI half (P-6): set.** The operator: "Q-2 CI secrets are set". Checked by the lead: `gh secret list | awk '$1=="PACK_A_REPO"||$1=="PACK_A_TOKEN"' | awk 'END{print NR}'` → 2. The local half (P-5) is not set: it waits for E5.4's key store and still holds E6.5.
+- **2026-12-07, Q-2, the local half (P-5): the operator saved the read-only Pack A key in the lab vault.** The operator: "the token has been saved to the vault". Checked by the lead with a scratch script that prints no value: the entry is at version 2, its key field is 93 characters and is not the stub text, and a read of the Pack A repo and of its latest release with that key each return HTTP 200. The vault path is not written in this repo; the lead gives it to a card in the dispatch note. The key is not in a file on this box. E6.5 reads it from the vault at run time (and through E5.4's key store where the test needs the app path); no card writes the value to a file, a log or a receipt. Q-2 is answered in full.
 
 ## Operator questions
 
 The pre-launch questions are `risks-and-open-questions.md §2` (Q-1 to Q-7). Q-3 to Q-7 are answered (see
-`## Operator replies`). **Q-1 (P-4) answered yes on 2026-12-07. Q-2's CI secrets (P-6) set on 2026-12-07. Open: Q-2's local value (P-5): it holds E6.5.** When the keys
+`## Operator replies`). **Q-1 (P-4) answered yes on 2026-12-07. Q-2's CI secrets (P-6) set on 2026-12-07. Q-2's local value (P-5) is in the lab vault since 2026-12-07. No pre-launch question is open.** When the keys
 come, the operator runs (the real repo value is given in chat only, never written here):
 `gh secret set PACK_A_REPO --body "$PACK_A_REPO"` and `gh secret set PACK_A_TOKEN --body "$PACK_A_TOKEN"`.
 
