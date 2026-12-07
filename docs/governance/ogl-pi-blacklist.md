@@ -290,6 +290,16 @@ not silently diverge from this shared file:
   the three `§19a` additions were. Re-derive:
   `cargo test --locked --lib rules_core::pi_screening::tests::term_list_matches_the_reference_copy_plus_the_documented_acg_addition`.
 
+### Per-book override: Player Companion line (added by cycle STC-47 E4.10, 2026-12-07)
+
+- No §2 field is reclassified for the line, and no new field is known: no record of any book of the
+  line has been converted yet. The card that converts the line's first book re-checks both bullets
+  against that book's own Product Identity section and amends this section.
+- The line is setting material. The §2.3a term-list scan runs on every record of a book of the line,
+  and a hit stops the generator, as for the held setting books.
+- No posture is claimed here for any book of the line; each book's own `LICENSE.json` (§5) and its
+  per-book row in `docs/governance/license-matrix.md` come with the book.
+
 No other entries yet — cycles 2.0.6-2.0.9 (CRB, APG, ACG, Bestiary 1 retro-fits)
 append here as they run.
 

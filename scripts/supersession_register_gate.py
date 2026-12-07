@@ -46,6 +46,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 
 VARIANT_BOOKS = {"pathfinder_unchained", "mythic_adventures"}
@@ -78,51 +79,45 @@ def fields_of(line: str | None) -> dict[str, set[str]] | None:
     return out
 
 
+_REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BOOK_TABLE_SOURCE = "crates/codex-ingest/src/pcgen_import/system_books.rs"
+_BOOK_TABLE_OPEN = "pub const BOOK_DIRS: BookRegistry<&str> = BookRegistry::pathfinder_only(&["
+_BOOK_TABLE_ROW = re.compile(r'^\s*"(pathfinder/[^"]+)",\s*$')
+
+
+def read_book_table(path) -> list[tuple[str, str]]:
+    """The one book table's rows, as (book id, dir) in table order, read from the Rust source text.
+    Fails closed: no table, no terminator, no rows, a line it cannot read, or an id twice raises."""
+    with open(path, encoding="utf-8") as fh:
+        lines = fh.read().splitlines()
+    try:
+        start = lines.index(_BOOK_TABLE_OPEN)
+    except ValueError:
+        raise ValueError(f"{path}: no `{_BOOK_TABLE_OPEN}` line") from None
+    rows: list[tuple[str, str]] = []
+    for line in lines[start + 1:]:
+        if line.strip() == "]);":
+            break
+        m = _BOOK_TABLE_ROW.match(line)
+        if not m:
+            raise ValueError(f"{path}: cannot read book table line {line!r}")
+        book = m.group(1).rsplit("/", 1)[-1]
+        if book in dict(rows):
+            raise ValueError(f"{path}: book id {book} twice in the book table")
+        rows.append((book, m.group(1)))
+    else:
+        raise ValueError(f"{path}: the book table has no `]);` line")
+    if not rows:
+        raise ValueError(f"{path}: the book table has no rows")
+    return rows
+
+
 class FileFinder:
     """Resolves book -> {basename: absolute path}, cached per book, over a
     corpus root. Injectable so the self-test can point at a hermetic fake
     tree instead of the real pinned oracle."""
 
-    BOOK_DIRS = {
-        "advanced_class_guide": "pathfinder/paizo/roleplaying_game/advanced_class_guide",
-        "advanced_players_guide": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
-        "advanced_race_guide": "pathfinder/paizo/roleplaying_game/advanced_race_guide",
-        "adventurers_guide": "pathfinder/paizo/roleplaying_game/adventurers_guide",
-        "beginner_box": "pathfinder/paizo/roleplaying_game/beginner_box",
-        "bestiary": "pathfinder/paizo/roleplaying_game/bestiary",
-        "bestiary_2": "pathfinder/paizo/roleplaying_game/bestiary_2",
-        "bestiary_3": "pathfinder/paizo/roleplaying_game/bestiary_3",
-        "bestiary_4": "pathfinder/paizo/roleplaying_game/bestiary_4",
-        "bestiary_5": "pathfinder/paizo/roleplaying_game/bestiary_5",
-        "bestiary_6": "pathfinder/paizo/roleplaying_game/bestiary_6",
-        "bonus_bestiary": "pathfinder/paizo/roleplaying_game/bonus_bestiary",
-        "book_of_the_damned_volume_1": "pathfinder/paizo/campaign_setting/book_of_the_damned_volume_1",
-        "book_of_the_damned_volume_2": "pathfinder/paizo/campaign_setting/book_of_the_damned_volume_2",
-        "core_essentials": "pathfinder/paizo/roleplaying_game/core_essentials",
-        "core_rulebook": "pathfinder/paizo/roleplaying_game/core_rulebook",
-        "horror_adventures": "pathfinder/paizo/roleplaying_game/horror_adventures",
-        "inner_sea_bestiary": "pathfinder/paizo/campaign_setting/inner_sea_bestiary",
-        "inner_sea_combat": "pathfinder/paizo/campaign_setting/inner_sea_combat",
-        "inner_sea_faiths": "pathfinder/paizo/campaign_setting/inner_sea_faiths",
-        "inner_sea_gods": "pathfinder/paizo/campaign_setting/inner_sea_gods",
-        "inner_sea_intrigue": "pathfinder/paizo/campaign_setting/inner_sea_intrigue",
-        "inner_sea_magic": "pathfinder/paizo/campaign_setting/inner_sea_magic",
-        "inner_sea_races": "pathfinder/paizo/campaign_setting/inner_sea_races",
-        "inner_sea_taverns": "pathfinder/paizo/campaign_setting/inner_sea_taverns",
-        "inner_sea_temples": "pathfinder/paizo/campaign_setting/inner_sea_temples",
-        "inner_sea_world_guide": "pathfinder/paizo/campaign_setting/inner_sea_world_guide",
-        "monster_codex": "pathfinder/paizo/roleplaying_game/monster_codex",
-        "mythic_adventures": "pathfinder/paizo/roleplaying_game/mythic_adventures",
-        "occult_adventures": "pathfinder/paizo/roleplaying_game/occult_adventures",
-        "pathfinder_unchained": "pathfinder/paizo/roleplaying_game/pathfinder_unchained",
-        "ultimate_campaign": "pathfinder/paizo/roleplaying_game/ultimate_campaign",
-        "ultimate_combat": "pathfinder/paizo/roleplaying_game/ultimate_combat",
-        "ultimate_equipment": "pathfinder/paizo/roleplaying_game/ultimate_equipment",
-        "ultimate_intrigue": "pathfinder/paizo/roleplaying_game/ultimate_intrigue",
-        "ultimate_magic": "pathfinder/paizo/roleplaying_game/ultimate_magic",
-        "ultimate_psionics": "pathfinder/dreamscarred_press/ultimate_psionics",
-        "ultimate_wilderness": "pathfinder/paizo/roleplaying_game/ultimate_wilderness",
-    }
+    BOOK_DIRS = dict(read_book_table(os.path.join(_REPO, BOOK_TABLE_SOURCE)))
 
     def __init__(self, root: str, book_dirs: dict[str, str] | None = None):
         self.root = root

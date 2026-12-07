@@ -1,0 +1,20 @@
+{
+ "books": [],
+ "contract": "Units of the Pathfinder books added after the frozen docs/work-inventory.json, one per record of a proven kind. Every row of an added book is in exactly one disposition; units + non-units = rows per book. Deterministic: no timestamp.",
+ "generated_by": "scripts/book_inventory_producer.py",
+ "kinds_proven": [
+  "deity",
+  "domain",
+  "power",
+  "skill",
+  "trait"
+ ],
+ "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+ "schema_version": 1,
+ "totals": {
+  "books": 0,
+  "by_kind": {},
+  "units": 0
+ },
+ "units": []
+}
