@@ -1410,10 +1410,9 @@ pub(crate) mod tests {
         use codex::rules_core::character_input::SkillAllocation;
         use codex::rules_core::sheet_rule::{offer_requires, Applies, Expr, Granter};
 
-        /// The card that owns each gap verdict (`skill ranks` is a site kind, matched first). A
+        /// The card that owns each gap verdict. A
         /// card that closes its gaps strikes its line: a gap with no card then fails the census.
         const GAP_CARDS: &[(&str, &str)] = &[
-            ("skill ranks", "E6.5"),
             ("cannot pick", "E6.4"),
             ("cannot change", "E6.4"),
             ("gate not enforced", "E6.4"),
