@@ -84,7 +84,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E5.8 | A pack is added from GitHub with a key, and removed, on the real screen | opus | todo | E5.MC, E4.MC | import | 1 | — | C | — |
 | E5.9 | The rule-set id type is read from the tiles | sonnet | todo | E5.MC | import | no | landing | C | — |
 | E5.10 | The smoke runner's launch does not fail while the app is alive | opus | todo | E5.MC | import | 1 | — | C | — |
-| E6.1 | The adapter and the save | opus | complete | E3.MC, E5.MC | character | 1 | save | C | `artifacts/epic_6/E6.1_cycle_receipt.md` / `9a4ceb6207` + `4b248ae53d`; desktop full 1604 passed 0 failed on test-02 |
+| E6.1 | The adapter and the save | opus | complete | E3.MC, E5.MC | character | 1 | save | C | `artifacts/epic_6/E6.1_cycle_receipt.md` / `7db4d2359a` + `14acf52d88`; desktop full 1604 passed 0 failed on test-02 |
 | E6.2 | The build screens | opus | todo | E6.1, E5.10 | character | no | — | C | — |
 | E6.3 | The sheet tab | opus | todo | E6.1, E3.6 | character | no | — | C | — |
 | E6.4 | The print | opus | todo | E6.3 | character | 1 | — | C | — |
