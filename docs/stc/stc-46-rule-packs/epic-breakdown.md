@@ -6,7 +6,7 @@ slug: rule-packs
 canonical_branch: tranche-46
 artifact_type: epic-breakdown
 date: 2026-12-05
-status: launched — 55 cards (51 at authoring; E0.5 discovered by E0.MC, E0.6 and E2.7 by E1.MC, 2026-12-06; E2.8 by E3.1, E2.9 by E4.1, 2026-12-07)
+status: launched — 60 cards (51 at authoring; E0.5 discovered by E0.MC, E0.6 and E2.7 by E1.MC, 2026-12-06; E2.8 by E3.1, E2.9 by E4.1, E5.7, E5.8, E5.9 and E5.10 by E5.MC, 2026-12-07)
 ---
 
 # STC-46 Epic Breakdown
@@ -364,6 +364,62 @@ Packs listed beside today's systems; Pack A's hard-coded coming-soon tile remove
 file's added lines.
 
 ### E5.MC — Merge check (fable)
+
+### E5.7 — The pack key and the pull are tested on macOS and Windows (`gate`) (discovered by E5.MC)
+The app ships for Linux, Windows and macOS (`.github/workflows/publish-tester-release.yml`), and `keyring` is built
+with a different back end on each (`apps/desktop/src-tauri/Cargo.toml`: `apple-native`, `windows-native`,
+`sync-secret-service`). E5.3, E5.4 and E5.5 ran on Linux only: 0 of 2 other systems ran one pack test. A Linux host
+with no key service at all was not run either (E5.4's receipt, items 3 and 8). **Write scope:**
+`.github/workflows/**` (one job, or one step in the macOS and Windows jobs that exist);
+`apps/desktop/src-tauri/src/packs/key.rs` (only if a back end needs it, and one test for a host with no key
+service); `docs/testing/test-inventory.*`. Lane `import`, Run C.
+**Acceptance:** a workflow run on `macos-latest` and on `windows-latest` shows
+`cargo test --locked packs::` with 0 failed and the same `N passed` as Linux (the receipt quotes the three lines
+and the run id); on Linux, a test with no session bus and no runtime folder gets an error text from `save_pack_key`
+within 5 s (no hang, no key text in it). **RED:** `grep -c "packs::" .github/workflows/*.yml` prints 0 for every
+file.
+
+### E5.8 — A pack is added from GitHub with a key, and removed, on the real screen (discovered by E5.MC)
+E5.5's smoke row adds a pack from a file. No row and no run drives "Add from GitHub" on the real screen: it needs
+the network and, for a private repo, a key that never goes into a file or onto a guest. So 3 of the 6 pack commands
+(`save_pack_key`, `add_github_pack`, `forget_pack_key`) have 0 calls through the app's own command layer; their
+argument names agree with `packStore.ts` by reading only (`list_packs`, `upload_pack` and `remove_pack` are driven
+by the three pack smoke rows). E5.3's one real
+pull stored nothing, because Pack A's release then failed the checker. **Write scope:** this card's receipt and
+evidence (counts only); a fix in `apps/desktop/src/packs/**` or `apps/desktop/src-tauri/src/packs/**` only if the
+run shows a defect, test first. Lane `import`, local only (the key), Run C; after E4.MC (Pack A `v0.2.0`).
+**Acceptance:** with the `run-desktop` skill on this box, the key read from the environment and typed by the
+driver (never written, never on a command line that is logged): Settings, Packs, the repo and the key, Add from
+GitHub; the screen says `Added` with the pack's manifest name and version, the row says it is from GitHub and
+`Ready`; the landing screen lists it; Remove takes it off both; a second add with no key typed fails with
+`the key does not open this repo` (the key was forgotten). The receipt quotes the screen lines with the pack's name
+left out, and `real_pull_of_a_private_pack_repo` passes with 1 pack stored. **RED:** today the add ends with the
+checker's errors on screen and nothing stored (Pack A's release is not rules 1.0).
+
+### E5.9 — The rule-set id type is read from the tiles (`landing`) (discovered by E5.MC)
+E5.6 removed the hard-coded pack tile, but the tile's id is still a member of the `RuleSetId` union in
+`apps/desktop/src/characterHub/LandingScreen.tsx`: the union is one line that also holds the other systems' ids, so
+any edit of it adds a line the push guard refuses. The member is dead (no tile has it). The way that adds no
+guarded word: delete the line and derive the type from `RULE_SETS` (whose lines do not change), so the type cannot
+name an id that has no tile. **Write scope:** `LandingScreen.tsx`, and a file that stops compiling because it names
+the dead id. Lane `import`, Run C.
+**Acceptance:** `cd apps/desktop && npm run typecheck && npm test` pass; the line that declares `RuleSetId` holds
+no quoted text (`awk '/type RuleSetId/ && /\x27/' apps/desktop/src/characterHub/LandingScreen.tsx` prints
+nothing); the push scan passes on the commit. **RED:** that awk prints 1 line.
+
+### E5.10 — The smoke runner's launch does not fail while the app is alive (discovered by E5.MC)
+The incident key `ui-smoke-cold-build-launch-timeout` fired 3 times in Run B (E5.5 once, E5.MC twice;
+`python3 scripts/retro.py summary --since 2026-12-07T13:23:41Z --json`, `incidents.by_recurrence_key`): `driver.sh
+launch` ends with `App process exited before a window titled 'Codex' appeared`, while its own next lines say the
+app process is alive and list its window under the start title. It happened on the first launch after a Rust
+source change (the dev binary is built again) and on a launch while the box held 3 cargo processes. Each firing
+loses one smoke run and leaves the app running. More than twice is a missing mechanism (`AGENTS.md` rule 8).
+**Write scope:** `apps/desktop/.claude/skills/run-desktop/driver.sh`; `apps/desktop/scripts/ui-smoke/run.mjs` and
+`lib/**`; `docs/testing/test-inventory.*`. Lane `import`, Run C, before the next screen card.
+**Acceptance:** a test drives the launch wait against a stand-in process that shows its window title late: it
+fails before the change with that line and passes after; `node scripts/ui-smoke/run.mjs --only landing-render`
+passes 3 times in a row, each started right after `touch apps/desktop/src-tauri/src/main.rs`; a launch that does
+fail leaves no app process (`pgrep` count 0, quoted). **RED:** the stand-in test fails with the line above.
 
 ## E6 — a character from a pack
 

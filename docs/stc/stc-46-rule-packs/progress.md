@@ -19,8 +19,8 @@ status: launched 2026-12-06
 | E1 the pack rules | 8 | 8 | complete |
 | E2 the checker | 10 | 10 | complete (E2.8 discovered by E3.1, E2.9 by E4.1) |
 | E3 the formula-sheet engine | 6 | 5 | in progress (E3.MC left) |
-| E4 Pack A meets the rules | 4 | 1 | in progress |
-| E5 the app gets packs | 7 | 6 | in progress |
+| E4 Pack A meets the rules | 4 | 3 | in progress (E4.MC left) |
+| E5 the app gets packs | 11 | 7 | open (E5.MC complete; E5.7, E5.8, E5.9, E5.10 discovered by E5.MC) |
 | E6 a character from a pack | 6 | 0 | not started |
 | E7 closure | 5 | 0 | not started |
 
@@ -210,6 +210,7 @@ come, the operator runs (the real repo value is given in chat only, never writte
 | E3.5 (attempt 3) | 2026-12-07 | complete | (this commit); no code change; Pack A `pack-rules-1` `5dd72b0fc782` read only | `artifacts/epic_3/E3.5_cycle_receipt.md` §Attempt 3 |
 | E4.2 | 2026-12-07 | complete | (this commit); Pack A `pack-rules-1` `125fe6a53698` | `artifacts/epic_4/E4.2_cycle_receipt.md` |
 | E4.3 | 2026-12-07 | complete | (this commit); Pack A `main` and tag `v0.2.0` `9714c6ed2af1` | `artifacts/epic_4/E4.3_cycle_receipt.md` |
+| E5.MC | 2026-12-07 | complete | `d44189ba90` + (this commit) | `artifacts/epic_5/E5.MC_cycle_receipt.md` |
 
 ## Epic reports
 
@@ -304,6 +305,37 @@ come, the operator runs (the real repo value is given in chat only, never writte
   is not edited by this card).
 - **Sweep:** lane `checker` has no card left: its build folder `$HOME/cargo-target/stc46-checker` (1.5 G) is
   deleted. Its tree and branch are kept for the lead's check of this return; E7.1 sweeps them.
+
+### E5 (E5.MC, 2026-12-07; base `af90d55f98`)
+
+- **Cards:** epic E5 has 11: 7 complete (E5.1 – E5.6, E5.MC); 4 were discovered by E5.MC and are `todo` (E5.7 –
+  E5.10, Run C). Command: the Re-derive awk under `## Summary`. Run B is not closed: E3.MC and E4.MC are open.
+- **On `tranche-46` after E5:** the app's pack store (`apps/desktop/src-tauri/src/packs/`: store, GitHub pull, key
+  store; 6 commands, 21 tests), the pack screen (Settings, Packs) and the landing screen's Rule packs list; 21
+  files, 2,063 added lines under `apps/desktop` (`git diff --stat ed6b3528c7...HEAD -- apps/desktop | tail -1` at
+  `d44189ba90`); 3 UI smoke rows that add a pack from a file, read it on the landing screen and remove it.
+- **Found and fixed by the merge check:** a pack added or removed in Settings did not show on the landing screen
+  until another screen had been opened (E5.6's code comment and receipt said it did). RED and GREEN on the real app:
+  `artifacts/epic_5/e5.mc/ui_smoke_results.txt`. Commit `d44189ba90`.
+- **Verified:** the full verify once through the door, guest test-01 after a reset, at `af90d55f98`: 53 PASS of 53
+  stages, 0 `test result: FAILED` (`root-lib 3284`, `root-full 6969`, `ingest-full 1856`, `desktop 1598`,
+  `frontend-test 233/233`, `packs-full` 81 + 54). After the fix and the rebase onto `10357cd8be`: the 10 stages the
+  diff reaches, 10 PASS (`desktop 1599`, `packs-full` 83 + 54, `frontend-test 233/233`). The identifier and
+  four-check audits over the whole branch diff: every `OK_*`. No key text and no vault path: 0 hits in the Run B
+  commits to `af90d55f98`, the E5 receipts and evidence, the retro files and the lane's logs (counts and the two
+  planted controls are in the receipt).
+- **Not covered, each with its card:** GitHub add with a key on the real screen and a real pull that stores a pack
+  (E5.8, after E4.MC); macOS and Windows, and a host with no key service (E5.7); the dead id in the rule-set id
+  type (E5.9); the smoke runner's launch failure, 3 firings in Run B (E5.10). The 43 other stages were not repeated
+  after the fix (the receipt says why).
+- **Retro, Run B so far** (`python3 scripts/retro.py summary --since 2026-12-07T13:23:41Z --json`, taken before
+  this card's last rebase): 67 events: verification 35 (fail rate 0.0), incident 19, correction 13. Keys past "more
+  than twice": `ui-smoke-cold-build-launch-timeout` 3 (card E5.10); the cargo-limit family 5 under 4 spellings
+  (lane `engine`, for E3.MC).
+- **For the lead:** the floors `BASELINE_DESKTOP_TESTS` (1578, measured 1599) and `BASELINE_FRONTEND_TEST_FILES`
+  (231, measured 233) in `scripts/verify-baselines.env` are stale (token `gate`); the four new cards are in no
+  card's `Depends on` and not in `workflow.js`; guest test-01 was full (77G of 77G) and was reset by this card.
+  Timings for the Run C projection are in the receipt.
 
 ## Open blockers
 

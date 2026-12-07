@@ -1,0 +1,15 @@
+# after the rebase and the fix: local (test-01 held, test-02 held), cab28f26d9 + uncommitted package docs, exit 0, 1044 s (door result 20261207T195519Z-2731786)
+run_tests.sh: running here (test-01 held, test-02 held)
+    PASS  packs-full  (codex-pack: 83 passed across 9 suites;formula-sheet: 54 passed across 6 suites)
+    PASS  desktop  (1599 passed)
+    PASS  frontend-install  (node_modules present)
+    PASS  frontend-typecheck  (tsc --noEmit clean)
+    PASS  frontend-test  (233/233 files)
+    PASS  doc-links  (0 broken relative links in docs/**/*.md)
+    PASS  name-terms  (name-terms: 5 of 5 folders present, 99 files scanned, 0 hits)
+    PASS  test-inventory  (10 selftest cases; ok: 1395 units = 1395 inventory rows)
+    PASS  package-name-guard  (no class rose above the baseline)
+    PASS  crate-wall  (0 codex-ingest in normal+build graph, dep direction codex-ingest->codex confirmed, manifest + residue gate clean)
+  - BASELINE_DESKTOP_TESTS baseline is stale: 1578 recorded, 1599 measured. Update scripts/verify-baselines.env.
+  - BASELINE_FRONTEND_TEST_FILES baseline is stale: 231 recorded, 233 measured. Update scripts/verify-baselines.env.
+RESULT: PASS
