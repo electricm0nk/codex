@@ -681,3 +681,108 @@ impl TrackView {
         }
     }
 }
+
+/// A slot container of kinds/slot_container.schema.json: a base that gives a number of slots
+/// (a number or a formula) to worn records of the kinds it accepts.
+#[derive(Debug, Clone, PartialEq)]
+pub struct SlotContainer {
+    pub name: String,
+    slots: Expr,
+    accepts: Vec<String>,
+}
+
+/// A record the character wears, as kinds/item.schema.json writes it: the container it fills
+/// (`slot`), the slots it uses (`slot_cost`) and its numbers (`values`).
+#[derive(Debug, Clone, PartialEq)]
+pub struct Worn {
+    pub kind: String,
+    pub name: String,
+    pub slot: String,
+    pub slot_cost: u32,
+    pub values: Vec<(String, Num)>,
+}
+
+impl SlotContainer {
+    /// Parse a container's `slots` (a plain number as its text) and `accepts`.
+    pub fn new(name: &str, slots: &str, accepts: &[&str]) -> Result<Self, &'static str> {
+        let Formula(slots) = parse(slots)?;
+        if has_die(&slots) {
+            return Err("a die in a container's slots: the engine never rolls");
+        }
+        if accepts.is_empty() {
+            return Err("a container accepts at least one kind");
+        }
+        Ok(Self {
+            name: name.to_string(),
+            slots,
+            accepts: accepts.iter().map(|k| k.to_string()).collect(),
+        })
+    }
+
+    /// The container as filled by the `worn` records that name it. A record of a kind it does
+    /// not accept fills nothing; it and an over-full container are warning rows, not errors.
+    pub fn compute(
+        &self,
+        worn: &[Worn],
+        read: &dyn Fn(&str) -> Option<Num>,
+    ) -> Result<SlotView, ComputeError> {
+        let slots = eval(&self.slots, read)?.0;
+        let mut warnings = vec![];
+        let mut held = vec![];
+        for w in worn.iter().filter(|w| w.slot == self.name) {
+            if self.accepts.contains(&w.kind) {
+                held.push(w.clone());
+            } else {
+                let takes = self.accepts.join(", ");
+                warnings.push(format!(
+                    "{} is a {}; {} takes {takes}",
+                    w.name, w.kind, self.name
+                ));
+            }
+        }
+        let used = Num::from(held.iter().map(|w| i64::from(w.slot_cost)).sum::<i64>());
+        if used > slots {
+            warnings.push(format!(
+                "{} holds {used} slots of gear; it has {slots}",
+                self.name
+            ));
+        }
+        Ok(SlotView {
+            name: self.name.replace(' ', "_"),
+            slots,
+            used,
+            held,
+            warnings,
+        })
+    }
+}
+
+/// A slot container as filled for a character.
+#[derive(Debug, Clone, PartialEq)]
+pub struct SlotView {
+    /// The name as a formula writes it (`_` for a space).
+    pub name: String,
+    pub slots: Num,
+    pub used: Num,
+    held: Vec<Worn>,
+    /// One line per warning row: an over-full container, a record of a kind it does not accept.
+    pub warnings: Vec<String>,
+}
+
+impl SlotView {
+    /// `<name>.<field>`: the sum of `field` over the gear held in the container; gear that does
+    /// not carry the field adds nothing, so an empty container reads 0. Any other name is not
+    /// this container's.
+    pub fn read(&self, w: &str) -> Option<Num> {
+        let field = w.strip_prefix(self.name.as_str())?.strip_prefix('.')?;
+        if field.contains('.') {
+            return None;
+        }
+        let values = self.held.iter().flat_map(|h| &h.values);
+        let mut sum = Num::from(0);
+        for (_, v) in values.filter(|(k, _)| k == field) {
+            sum = sum.op(Op::Add, *v).ok()?;
+        }
+        Some(sum)
+    }
+}
