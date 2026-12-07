@@ -256,13 +256,15 @@ fn pcgen_view(text: &str, starfinder: bool) -> (BTreeMap<String, String>, Vec<St
 
 /// A feat's fields as both sides key them: `feat.<record>` for the record the catalog resolves it
 /// to; a feat whose full name is no record (`Spell Focus (Enchantment)`) is its stem's record and
-/// `feat.<record>.<parameter>`, the parameter Codex holds as the feat's chosen target.
+/// `feat.<record>.<target>` for each target of its parameter, which Codex holds as the feat's chosen
+/// targets; a target by its sorted words ([`gear_name`]: `Heavy Flail` is Codex's `Flail, Heavy`).
 fn feat_fields(catalog: &Catalog, name: &str) -> Vec<String> {
     if let Some(key) = catalog.feat_key(name) {
         return vec![format!("feat.{}", id_tail(key))];
     }
     match name.split_once(" (").and_then(|(stem, rest)| Some((catalog.feat_key(stem)?, rest.strip_suffix(')')?))) {
-        Some((key, parameter)) => vec![format!("feat.{}", id_tail(key)), format!("feat.{}.{}", id_tail(key), fold(parameter))],
+        // PCGen prints every target of one feat as one list: `Improved Critical (Greataxe, Kukri)`.
+        Some((key, parameter)) => std::iter::once(format!("feat.{}", id_tail(key))).chain(parameter.split(", ").map(|target| format!("feat.{}.{}", id_tail(key), gear_name(target)))).collect(),
         None => vec![format!("feat.{}", fold(name))],
     }
 }
@@ -300,10 +302,11 @@ fn codex_view(file: &ImportFile) -> BTreeMap<String, String> {
     for feat in &chosen.selected_feats {
         out.insert(format!("feat.{}", id_tail(feat)), "held".into());
     }
-    // A chooser feat's targets, as the engine resolves them (`Weapon Focus` -> `longsword`).
+    // A chooser feat's targets, as the engine resolves them (`Weapon Focus` -> `longsword`), keyed as
+    // [`feat_fields`] keys PCGen's.
     for feat in chosen_feat_targets(&chosen.selected_feats, &chosen.selected_choices) {
         for target in &feat.targets {
-            out.insert(format!("feat.{}.{}", id_tail(&feat.feat_id), id_tail(target)), "held".into());
+            out.insert(format!("feat.{}.{}", id_tail(&feat.feat_id), gear_name(target.rsplit(':').next().unwrap_or(target))), "held".into());
         }
     }
     if !starfinder {
@@ -664,6 +667,11 @@ fn pcg_import_parity_a_value_codex_lacks_is_a_difference() {
 fn pcg_import_parity_a_feat_parameter_that_differs_is_a_difference() {
     let (pcgen, _) = pcgen_view("FEAT.0.NAME=Spell Focus (Enchantment)\n", false);
     assert_eq!(pcgen.get("feat.spellfocus.enchantment").map(String::as_str), Some("held"), "{pcgen:?}");
+    // Every target of a feat PCGen prints as one list is its own field.
+    let (list, _) = pcgen_view("FEAT.0.NAME=Improved Critical (Greataxe, Kukri)\n", false);
+    assert!(list.contains_key("feat.improvedcritical.greataxe") && list.contains_key("feat.improvedcritical.kukri"), "{list:?}");
+    // A target is its sorted words, so PCGen's `Heavy Flail` meets Codex's `Flail, Heavy`.
+    assert!(pcgen_view("FEAT.0.NAME=Weapon Focus (Heavy Flail)\n", false).0.contains_key("feat.weaponfocus.flail_heavy"));
     let compared = compare(&pcgen, &view(&[("feat.spellfocus", "held"), ("feat.spellfocus.evocation", "held")]));
     let differing: Vec<&str> = compared.iter().filter(|(f, p, c)| f.starts_with("feat.") && p != c).map(|(f, _, _)| f.as_str()).collect();
     assert_eq!(differing, ["feat.spellfocus.enchantment", "feat.spellfocus.evocation"]);
