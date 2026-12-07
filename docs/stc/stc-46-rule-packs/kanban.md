@@ -39,7 +39,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E0.5 | The closure listing passes the name guard before it is written | sonnet | complete | E0.MC | main | no | — | A | `artifacts/epic_0/E0.5_cycle_receipt.md` |
 | E0.P | Run plan with measured projections | opus | complete | E0.2, E0.MC | main | no | — | A | `artifacts/epic_0/E0.P_cycle_receipt.md` / (this commit) |
 | E0.6 | A push holding a guarded word or a key shape is refused before it leaves the box | sonnet | complete | E0.5 | main | no | — | A | `artifacts/epic_0/E0.6_cycle_receipt.md` |
-| E0.7 | A returned receipt with a gap that names no card, or a write outside its closure list, is refused | sonnet | complete | E4.MC | main | no | — | C | `artifacts/epic_0/E0.7_cycle_receipt.md` / `6b2711df1d` |
+| E0.7 | A returned receipt with a gap that names no card, or a write outside its closure list, is refused | sonnet | complete | E4.MC | main | no | — | C | `artifacts/epic_0/E0.7_cycle_receipt.md` / `5fb77daf97` |
 | E0.8 | A cargo command at the limit waits or is refused | sonnet | todo | E0.6 | main | no | — | C | — |
 | E0.9 | The door resets a guest that is out of disk | sonnet | todo | E0.6 | main | no | — | C | — |
 | E1.1 | Manifest and record schemas, rules 1.0 | opus | complete | E0.P | rules | no | — | A | `artifacts/epic_1/E1.1_cycle_receipt.md` |
