@@ -84,11 +84,33 @@ const FEAT_POOLS: [&str; 2] = ["feat", "combat_feat"];
 /// Whether the package's member list for `pool` (`_pool_members.json`) names feats (the battleflower's
 /// training feat): its picks are feats the feats count makes room for.
 fn pool_lists_feats(pool: &str) -> bool {
+    pool_lists()[pool]["member_pool"] == "feat"
+}
+
+/// The package's pool member lists (`_pool_members.json`).
+fn pool_lists() -> &'static serde_json::Value {
     static LISTS: std::sync::OnceLock<serde_json::Value> = std::sync::OnceLock::new();
-    let lists = LISTS.get_or_init(|| {
+    LISTS.get_or_init(|| {
         serde_json::from_str(include_str!("../../../../data/starfinder-1e/sheet_rules/_pool_members.json")).expect("the member lists parse")
-    });
-    lists[pool]["member_pool"] == "feat"
+    })
+}
+
+/// The records `pool`'s member list names (`_pool_members.json`: its named rules, and the
+/// principals of its member pool carrying one of its tags); empty for a pool with no list.
+pub(crate) fn pool_member_ids(package: &SheetRulePackage, pool: &str) -> Vec<String> {
+    let list = &pool_lists()[pool];
+    let strings = |key: &str| -> Vec<&str> { list[key].as_array().into_iter().flatten().filter_map(|v| v.as_str()).collect() };
+    let (named, tags) = (strings("rules"), strings("any_tags"));
+    let member_pool = list["member_pool"].as_str().unwrap_or_default();
+    package
+        .rules
+        .values()
+        .filter(|r| {
+            !r.id.contains('#')
+                && (named.contains(&r.id.as_str()) || (r.pool == member_pool && r.tags.iter().any(|t| tags.iter().any(|x| x.eq_ignore_ascii_case(t)))))
+        })
+        .map(|r| r.id.clone())
+        .collect()
 }
 
 /// Points spent on each ability, Str Dex Con Int Wis Cha.
@@ -474,7 +496,59 @@ pub(crate) struct Discovery {
     pub(crate) feat_picks: i64,
 }
 
+/// What the held set asks for, with the picks of every follower it holds (the mechanic's drone,
+/// `sf_drone_print::follower_held`) beside its own: each keyed by the follower's choosing rule,
+/// its options gated and counted by the follower's own held set. The follower's feats count and
+/// automatic picks stay its own, and its picks never block creation. A follower the save cannot
+/// settle (several races, none chosen) offers nothing here; the sheet names the refusal.
 pub(crate) fn discover(package: &SheetRulePackage, sf: &SfHeld, pool_counts_from: &BTreeMap<String, i64>) -> Discovery {
+    let mut found = discover_held(package, sf, pool_counts_from, false);
+    for follower in crate::sf_drone_print::follower_held(package, sf).unwrap_or_default() {
+        let own = discover_held(package, &follower, &pool_counts(package, &follower), true);
+        for mut slot in own.slots.into_iter().chain(member_list_slots(package, &follower)) {
+            if !found.slots.iter().any(|s| s.slot_id == slot.slot_id) {
+                slot.required = false;
+                found.slots.push(slot);
+            }
+        }
+    }
+    found
+}
+
+/// A follower's pool lines whose pool lists its members (the combat chassis's initial mods, a
+/// drone feat's feat): each an option slot of the members whose own gate includes the follower.
+fn member_list_slots(package: &SheetRulePackage, sf: &SfHeld) -> Vec<SfCreationSlotDto> {
+    let mut out = Vec::new();
+    for rule in held_rules(package, sf) {
+        let (None, Some(BonusTarget::Pool(pool)), SheetValue::Number(value)) = (&rule.offers, &rule.target, &rule.value) else { continue };
+        let count = count_of(package, sf, rule, value);
+        let members: Vec<&SheetRule> = pool_member_ids(package, pool)
+            .iter()
+            .filter_map(|id| package.rule(id))
+            .filter(|m| evaluate_applies(&m.applies, &sf.held, package, &sf.facts, ctx_of(sf, &m.id)).includes())
+            .collect();
+        if count <= 0 || members.is_empty() {
+            continue;
+        }
+        let mut options: Vec<SfOptionDto> = members.iter().map(|r| SfOptionDto { id: r.id.clone(), label: r.label.clone() }).collect();
+        options.sort_by(|a, b| a.label.cmp(&b.label).then(a.id.cmp(&b.id)));
+        out.push(SfCreationSlotDto {
+            slot_id: rule.id.clone(),
+            label: rule.label.clone(),
+            kind: "option".into(),
+            count: count as usize,
+            repeatable: members.iter().all(|m| m.repeatable),
+            options,
+            default_option_id: None,
+            required: false,
+        });
+    }
+    out
+}
+
+/// What one held set asks for. A follower's (`follower`) feat picks are its own: an offer from a
+/// feat pool is an option slot, not a pick of the master's feats dialog.
+fn discover_held(package: &SheetRulePackage, sf: &SfHeld, pool_counts_from: &BTreeMap<String, i64>, follower: bool) -> Discovery {
     let mut slots: Vec<SfCreationSlotDto> = Vec::new();
     let mut later: Vec<String> = Vec::new();
     let mut pools: BTreeMap<String, (i64, Vec<String>)> = BTreeMap::new();
@@ -507,7 +581,7 @@ pub(crate) fn discover(package: &SheetRulePackage, sf: &SfHeld, pool_counts_from
             continue;
         }
         match &offer.from {
-            OptionSet::Rules { pool, .. } if FEAT_POOLS.contains(&pool.as_str()) => {
+            OptionSet::Rules { pool, .. } if FEAT_POOLS.contains(&pool.as_str()) && !follower => {
                 feat_picks += count;
                 later.push(format!("{} ({count} {pool} pick{})", rule.label, if count == 1 { "" } else { "s" }));
             }
@@ -621,6 +695,21 @@ pub(crate) fn discover(package: &SheetRulePackage, sf: &SfHeld, pool_counts_from
                     repeatable: false,
                     options,
                     default_option_id: None,
+                    required: false,
+                });
+            }
+            // A follower's race (the mechanic's AI taken as a drone): the one race is preselected.
+            OptionSet::Races(races) => {
+                let options: Vec<SfOptionDto> =
+                    races.iter().filter_map(|id| package.rule(id)).map(|r| SfOptionDto { id: r.id.clone(), label: r.label.clone() }).collect();
+                slots.push(SfCreationSlotDto {
+                    slot_id: rule.id.clone(),
+                    label: rule.label.clone(),
+                    kind: "option".into(),
+                    count: count as usize,
+                    repeatable: false,
+                    default_option_id: (options.len() == 1).then(|| options[0].id.clone()),
+                    options,
                     required: false,
                 });
             }
@@ -1352,6 +1441,66 @@ pub(crate) mod tests {
         discover(package(), &sf, &pool_counts(package(), &sf))
     }
 
+    /// A mechanic whose AI is the drone is offered the drone's own picks (the chassis, the skill
+    /// unit, the drone feats, the drone mods, the initial proficiency), keyed by the drone's choosing
+    /// rules; the drone's feats do not join the master's feats count.
+    #[test]
+    fn a_mechanic_with_the_drone_is_offered_the_chassis_slot() {
+        let drone = crate::sf_drone_print::tests::mechanic_1_input();
+        let found = discover_in(&drone);
+        let ids: Vec<&str> = found.slots.iter().map(|s| s.slot_id.as_str()).collect();
+        let chassis = found.slots.iter().find(|s| s.slot_id == "core:companion_mod:drone").unwrap_or_else(|| panic!("no chassis slot in {ids:?}"));
+        assert_eq!(chassis.count, 1);
+        for option in ["combat", "hover", "stealth"] {
+            let id = format!("core:pool_option:drone_chassis_selection_{option}");
+            assert!(chassis.options.iter().any(|o| o.id == id), "{id} offered: {:?}", chassis.options);
+        }
+        for slot in ["core:companion_mod:drone#bonus1", "core:companion_mod:drone#bonus2", "core:companion_mod:drone#bonus3", "core:ability:drone"] {
+            assert!(ids.contains(&slot), "{slot} offered: {ids:?}");
+        }
+        let mut exocortex = drone.clone();
+        for feat in exocortex.chosen.selected_feats.iter_mut().filter(|f| f.ends_with("_drone")) {
+            *feat = "core:ability:mechanic_artificial_intelligence_exocortex".to_owned();
+        }
+        let plain = discover_in(&exocortex);
+        assert!(plain.slots.iter().all(|s| !s.slot_id.starts_with("core:companion_mod:")), "no drone, no drone slot");
+        let (build, _) = sf_adapter::build_from_input(package(), &drone).expect("builds");
+        let sf = sf_defense::held(package(), &build).expect("held");
+        let master = discover_held(package(), &sf, &pool_counts(package(), &sf), false);
+        assert_eq!(found.feat_picks, master.feat_picks, "the drone's feats are the drone's");
+        assert_eq!(found.auto_picks, master.auto_picks, "the drone's automatic picks are the drone's");
+    }
+
+    /// A drone mod the chosen chassis does not allow (the flight system on a combat drone below
+    /// 11th level) is not offered, and the save refuses it; an allowed mod is not refused.
+    #[test]
+    fn a_drone_mod_the_chassis_does_not_allow_blocks_the_save() {
+        let mechanic = |chassis: &str, drone_mod: &str| {
+            request(
+                "core:race:human",
+                "core:ability:themeless",
+                "core:class:mechanic",
+                None,
+                [0, 0, 0, 10, 0, 0],
+                vec![
+                    pick("core:ability:mechanic_class_feature_artificial_intelligence", "core:ability:mechanic_artificial_intelligence_drone"),
+                    pick("core:companion_mod:drone", &format!("core:pool_option:drone_chassis_selection_{chassis}")),
+                    pick("core:companion_mod:drone#bonus3", &format!("core:ability:drone_mod_{drone_mod}")),
+                ],
+            )
+        };
+        let refused = |r: &SfCreationRequest| preview(package(), r).0.problems.into_iter().filter(|p| p.id == REFUSED_CHOICE_NOT_OFFERED).collect::<Vec<_>>();
+        let allowed = mechanic("combat", "camera");
+        assert!(refused(&allowed).is_empty(), "{:?}", refused(&allowed));
+        let flying = mechanic("combat", "flight_system");
+        let problems = refused(&flying);
+        assert!(problems.iter().any(|p| p.claim_blocking && p.message.contains("drone_mod_flight_system")), "{problems:?}");
+        let root = tempdir("drone-mod").join("flying");
+        let created = create_at_root(package(), &root, &flying, "test".into()).expect("answers");
+        assert!(matches!(created, SfCreateResponse::Blocked { .. }), "{created:?}");
+        assert!(!root.exists(), "nothing saved");
+    }
+
     /// The technomancer's cache capacitor holds 1, 2 and 3 spells from 6th, 12th and 18th level (its
     /// progression variable reads the technomancer's level): each capacity is a slot whose one option is
     /// that spell slot, and a held spell slot is typed in.
@@ -1683,6 +1832,10 @@ pub(crate) mod tests {
                 if count_of(package, sf, rule, value) <= 0 {
                     return None;
                 }
+                // A follower's pool line whose pool lists its members is a slot of its own (`member_list_slots`).
+                if let Some(slot) = found.slots.iter().find(|s| s.slot_id == rule.id) {
+                    return Some(row("pool", "yes", changeable(&slot.slot_id), "yes", "yes", format!("{} option(s), count {}", slot.options.len(), slot.count)));
+                }
                 if FEAT_POOLS.contains(&pool.as_str()) {
                     return Some(row("feat pool", "yes", "yes", "yes", "yes", "feats are chosen in the feats dialog; the pool's count joins the feats count it refuses past"));
                 }
@@ -1800,11 +1953,25 @@ pub(crate) mod tests {
                         sites.entry(site).or_insert(r);
                     }
                 }
+                // A follower's choices (the drone's), each read in the follower's own held set.
+                for follower in crate::sf_drone_print::follower_held(package, &sf).unwrap_or_default() {
+                    let counts = pool_counts(package, &follower);
+                    for rule in held_rules(package, &follower) {
+                        let Some(site) = site_of(rule) else { continue };
+                        if let Some(r) = classify(package, &follower, &found, &counts, &dialog, &BTreeSet::new(), rule) {
+                            sites.entry(site).or_insert(r);
+                        }
+                    }
+                }
                 for slot in found.slots.iter().filter(|s| s.kind == "option") {
                     for option in &slot.options {
                         if tried.insert((slot.slot_id.clone(), option.id.clone())) {
                             let mut child = request.clone();
-                            child.picks.retain(|p| p.slot_id != slot.slot_id);
+                            // A slot with room left takes one more pick (a drone's greater resistance
+                            // needs its resistance taken); a full slot's picks are replaced.
+                            if child.picks.iter().filter(|p| p.slot_id == slot.slot_id).count() >= slot.count {
+                                child.picks.retain(|p| p.slot_id != slot.slot_id);
+                            }
                             child.picks.push(SfPickDto { slot_id: slot.slot_id.clone(), option_id: option.id.clone() });
                             queue.push_back((child, held.clone()));
                         }
