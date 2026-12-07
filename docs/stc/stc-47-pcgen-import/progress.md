@@ -119,7 +119,7 @@ All 58 cards (source: `kanban.md`). Launch waits for the operator's go in `## Op
 | E6.4b | sonnet | sf-sheet | B | not started |
 | E6.4a | opus | sf-drone | B | not started |
 | E6.MC | fable | sf-sheet | B | not started |
-| E4.13a | opus | cmp | B | not started |
+| E4.13a | opus | cmp | B | complete |
 | E4.13n2 | opus | skills | B | not started |
 | E4.13n4 | opus | traits | B | not started |
 | E4.13b | opus | skills | C | not started |

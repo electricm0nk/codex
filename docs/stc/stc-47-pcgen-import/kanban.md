@@ -56,7 +56,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E6.4b | An ability increase can be changed after the level-up | sonnet | todo | E6.5 | sf-sheet | desktop | sfcensus (fold) | B | — | — |
 | E6.4a | The drone's picks are offered, saved and changed | opus | todo | E0.MC | sf-drone | desktop | sfcensus (fold) | B | — | — |
 | E6.MC | Merge check for Epic 6: the census made again, 0 gap rows, GAP_CARDS empty | fable | todo | E6.4a, E6.4b, E6.5 | sf-sheet | all | sfcensus (fold) | B | — | — |
-| E4.13a | The comparison reads the engine rows it skips | opus | todo | E0.MC | cmp | all | diff (fold) | B | — | — |
+| E4.13a | The comparison reads the engine rows it skips | opus | complete | E0.MC | cmp | all | diff (fold) | B | — | `artifacts/epic_4/E4.13a_cycle_receipt.md` 8209c2fa1f |
 | E4.13n2 | Q-E1.7-3: Craft, Perform and Profession are one skill per specialty | opus | todo | E0.MC | skills | all | data,hub,diff (fold) | B | — | — |
 | E4.13n4 | Q-E1.7-11: the Chance Savior trait record, as a one-record exception | opus | todo | E0.MC, E0.2 | traits | root | data,diff (fold) | B | — | — |
 | E4.13b | A skill's parts are engine rows | opus | todo | E4.13a, E4.13n2 | skills | all | hub,print,diff (fold) | C | — | — |
