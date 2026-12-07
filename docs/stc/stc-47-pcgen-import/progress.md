@@ -161,3 +161,7 @@ The five pre-launch questions, `decisions.md §7` (Q-1 to Q-5), are **all answer
   Lead's reading: the launch order of `scope-draft.md §7`, given after the package was pushed (`c820d640df`) and the
   five questions were answered. It accepts the lead defaults of `decisions.md §3` as written; the operator named
   none to change. C0 starts. The second precondition (the STC-46 shared list, `decisions.md §8.4`) is still open.
+- 2026-12-06 - "Ultracode this entire session.  Don't ask me again please"
+  Lead's reading: a standing order for this session. Every later run (B, C, D and any resend) is launched as a
+  Workflow without a new question. It closes `workflow-instruction.md §1` item 3 for the whole session. If the run
+  moves to a new session, that session reads this line and does not ask again unless the harness refuses the tool.
