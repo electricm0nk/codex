@@ -572,7 +572,10 @@ mod tests {
             let response = load_saved_character_via_envelope(&root).unwrap_or_else(|e| panic!("{}: {e}", root.display()));
             loaded.insert(response.summary.game_system);
         }
-        let every: std::collections::BTreeSet<String> = codex::rules_core::game_system::GameSystem::ALL.iter().map(|g| g.id().to_string()).collect();
+        use codex::rules_core::game_system::GameSystem;
+        // A Pathfinder save names its system `pf1`, not `GameSystem::Pathfinder1e.id()`.
+        let every: std::collections::BTreeSet<String> =
+            GameSystem::ALL.iter().map(|g| if matches!(g, GameSystem::Pathfinder1e) { "pf1" } else { g.id() }.to_string()).collect();
         assert_eq!(loaded, every);
         fs::remove_dir_all(&app).unwrap();
     }
