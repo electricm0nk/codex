@@ -188,6 +188,13 @@ come, the operator runs (the real repo value is given in chat only, never writte
 
 **CLOSED 2026-12-07: answer 1, all 16 cards in Run C, by the lead's reading of the Run C launch prompt (`## Operator replies`, last entry). Was: OPEN, 2026-12-07, the 1.5 rule (`workflow-instruction.md §12.2`).** Run C went from 6 cards to 16 (2.67 times): the three merge checks of Run B found 10 cards for it (E0.7, E0.8, E0.9, E2.10, E3.6, E4.4, E5.7, E5.8, E5.9, E5.10). Looked up first: each is on the board with its section in `epic-breakdown.md`; each closes a gap a receipt listed under "Does not cover"; the projection with them is 366 – 1110 min for Runs C and D, under 7 days (`artifacts/epic_0/run-plan.md §9`). **The question:** may Run C start with all 16 cards? Options: (1) yes, all 16 in Run C, six lanes (the lead's pick); (2) Run C is E6 only, and the 10 found cards are a run of their own before Run D; (3) stop and cut scope. Dispatch waits for the reply.
 
+**OPEN, 2026-12-07, the E4.4 ruling (run `rC`; the blocker's full text is in `## Open blockers`).** Looked up first: the
+E4.4 receipt and `artifacts/epic_4/e4.4/sort_text_kept.txt`; the card changed nothing in the Pack A repo (the lead: 0
+dirty lines there, head still `9714c6ed2af1`). 22 of 25 effects cannot be held at creation; 3 can. **The question:**
+(1) widen D-4: one record gets a rules 1.0 `add`, Pack A release `v0.2.1`, the 2 others stay text (the lead's pick);
+(2) all 3 stay text, no record change, no release; (3) the operator's own. E4.4 and E6.MC wait for the reply; the
+other Run C lanes go on.
+
 ## Cycle log
 
 | Card | Date | Status | SHA | Receipt |
