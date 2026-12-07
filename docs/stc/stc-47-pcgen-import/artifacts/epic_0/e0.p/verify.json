@@ -1,0 +1,12 @@
+{
+  "card": "E0.P",
+  "sha": "decde40d03bdce6131003dd29d9f4cf7cf6d0bec",
+  "runs": [
+    {"cmd": "cd docs/stc/stc-47-pcgen-import && <the card's acceptance, verbatim>", "exit": 0, "line": "self-test ok / E0_P_OK", "host": "local (no cargo)", "log": "inline (projection.txt)"},
+    {"cmd": "scripts/verify.sh --quick", "exit": 1, "line": "passed: 40; FAILED: 1 preflight-disk (guest root 95% used, 4G available)", "host": "test-01", "log": "artifacts/epic_0/e0.p/verify-quick.log"},
+    {"cmd": "scripts/verify.sh --local --only preflight-disk", "exit": 0, "line": "passed: 1 preflight-disk; RESULT: PASS", "host": "local", "log": "artifacts/epic_0/e0.p/verify-preflight-disk-local.log"},
+    {"cmd": "git log -p 3a216e24f5..HEAD | python3 -I scripts/name_term_guard.py --scan-stdin --token-shapes", "exit": 0, "line": "name-terms: stdin 538 lines, 0 hits", "host": "local", "log": "-"},
+    {"cmd": "python3 scripts/package_name_guard.py --baseline scripts/package_name_guard_baseline.json", "exit": 0, "line": "PASS: no class rose above the baseline", "host": "local", "log": "-"}
+  ],
+  "attribution": "the one failed stage is preflight-disk, the guest test-01's disk budget; no `test result: FAILED` line in the log (root-lib 3284 passed, frontend-test 231/231 files)"
+}
