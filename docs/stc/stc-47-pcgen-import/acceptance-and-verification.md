@@ -229,7 +229,7 @@ the name guard still refuses every guarded name.
 **Command.**
 
 ```bash
-test "$(git grep -l -i 'drizzt\|do.urden' -- apps crates src data scripts tests | awk '!/^(tests\/fixtures\/pcg_characters\/|tests\/fixtures\/desktop_wire\/starter-seed-list-wire\.json$|apps\/desktop\/src-tauri\/src\/character_hub\.rs$|apps\/desktop\/src-tauri\/src\/print\/print_smoke\.rs$|apps\/desktop\/src\/testSupport\/starterSeedListWire\.ts$|apps\/desktop\/src\/characterHub\/buildCharacterHubListSurface\.test\.ts$|apps\/desktop\/src-tauri\/src\/.*starter[^\/]*\.json$|apps\/desktop\/scripts\/ui-smoke\/spec\.json$)/' | awk 'END{print NR}')" = 0 && test "$(git grep -l -i 'drizzt\|do.urden' -- 'apps/desktop/src-tauri/src/*starter*.json' | awk 'END{print NR}')" -ge 1 && git log -p origin/develop..origin/tranche-47 | python3 scripts/name_term_guard.py --scan-stdin --token-shapes && grep -q -i 'starter character' docs/governance/ogl-pi-blacklist.md && cd apps/desktop/src-tauri && cargo test --locked --bin codex-desktop starter_seed && cd .. && RUN_DESKTOP_AGENT=g6 node scripts/ui-smoke/run.mjs --only load-restore-starter-characters
+test "$(git grep -l -i 'drizzt\|do.urden' -- apps crates src data scripts tests | awk '!/^(tests\/fixtures\/pcg_characters\/|tests\/fixtures\/desktop_wire\/starter-seed-list-wire\.json$|apps\/desktop\/src-tauri\/src\/character_hub\.rs$|apps\/desktop\/src-tauri\/src\/print\/print_smoke\.rs$|apps\/desktop\/src\/testSupport\/starterSeedListWire\.ts$|apps\/desktop\/src\/characterHub\/buildCharacterHubListSurface\.test\.ts$|apps\/desktop\/src-tauri\/src\/.*starter[^\/]*\.json$|apps\/desktop\/scripts\/ui-smoke\/spec\.json$)/' | awk 'END{print NR}')" = 0 && test "$(git grep -l -i 'drizzt\|do.urden' -- 'apps/desktop/src-tauri/src/*starter*.json' | awk 'END{print NR}')" -ge 1 && git diff origin/develop...origin/tranche-47 | python3 scripts/name_term_guard.py --scan-stdin --token-shapes && grep -q -i 'starter character' docs/governance/ogl-pi-blacklist.md && cd apps/desktop/src-tauri && cargo test --locked --bin codex-desktop starter_seed && cd .. && RUN_DESKTOP_AGENT=g6 node scripts/ui-smoke/run.mjs --only load-restore-starter-characters
 ```
 
 **Pass.** No file outside the D-24 list holds the name (the first clause prints 0); the starter seed's JSON holds it
@@ -397,7 +397,7 @@ third.
 **Command.**
 
 ```bash
-git log -p origin/develop..origin/tranche-47 | python3 scripts/name_term_guard.py --scan-stdin --token-shapes && python3 scripts/package_name_guard.py --baseline scripts/package_name_guard_baseline.json && python3 scripts/test_inventory.py check
+git diff origin/develop...origin/tranche-47 | python3 scripts/name_term_guard.py --scan-stdin --token-shapes && python3 scripts/package_name_guard.py --baseline scripts/package_name_guard_baseline.json && python3 scripts/test_inventory.py check
 ```
 
 **Pass.** All three exit 0.

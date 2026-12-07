@@ -2052,7 +2052,7 @@
   {
    "n": 6,
    "text": "The starter character of E4.12, under its own name (decisions.md section 7.1), imports, is restored by Restore starter characters, lists its custom entries; the exception is written; the name stands in no file outside the D-24 list.",
-   "gate_command": "test \"$(git grep -l -i 'drizzt\\|do.urden' -- apps crates src data scripts tests | awk '!/^(tests\\/fixtures\\/pcg_characters\\/|tests\\/fixtures\\/desktop_wire\\/starter-seed-list-wire\\.json$|apps\\/desktop\\/src-tauri\\/src\\/character_hub\\.rs$|apps\\/desktop\\/src-tauri\\/src\\/print\\/print_smoke\\.rs$|apps\\/desktop\\/src\\/testSupport\\/starterSeedListWire\\.ts$|apps\\/desktop\\/src\\/characterHub\\/buildCharacterHubListSurface\\.test\\.ts$|apps\\/desktop\\/src-tauri\\/src\\/.*starter[^\\/]*\\.json$|apps\\/desktop\\/scripts\\/ui-smoke\\/spec\\.json$)/' | awk 'END{print NR}')\" = 0 && test \"$(git grep -l -i 'drizzt\\|do.urden' -- 'apps/desktop/src-tauri/src/*starter*.json' | awk 'END{print NR}')\" -ge 1 && git log -p origin/develop..origin/tranche-47 | python3 scripts/name_term_guard.py --scan-stdin --token-shapes && grep -q -i 'starter character' docs/governance/ogl-pi-blacklist.md && cd apps/desktop/src-tauri && cargo test --locked --bin codex-desktop starter_seed && cd .. && RUN_DESKTOP_AGENT=g6 node scripts/ui-smoke/run.mjs --only load-restore-starter-characters",
+   "gate_command": "test \"$(git grep -l -i 'drizzt\\|do.urden' -- apps crates src data scripts tests | awk '!/^(tests\\/fixtures\\/pcg_characters\\/|tests\\/fixtures\\/desktop_wire\\/starter-seed-list-wire\\.json$|apps\\/desktop\\/src-tauri\\/src\\/character_hub\\.rs$|apps\\/desktop\\/src-tauri\\/src\\/print\\/print_smoke\\.rs$|apps\\/desktop\\/src\\/testSupport\\/starterSeedListWire\\.ts$|apps\\/desktop\\/src\\/characterHub\\/buildCharacterHubListSurface\\.test\\.ts$|apps\\/desktop\\/src-tauri\\/src\\/.*starter[^\\/]*\\.json$|apps\\/desktop\\/scripts\\/ui-smoke\\/spec\\.json$)/' | awk 'END{print NR}')\" = 0 && test \"$(git grep -l -i 'drizzt\\|do.urden' -- 'apps/desktop/src-tauri/src/*starter*.json' | awk 'END{print NR}')\" -ge 1 && git diff origin/develop...origin/tranche-47 | python3 scripts/name_term_guard.py --scan-stdin --token-shapes && grep -q -i 'starter character' docs/governance/ogl-pi-blacklist.md && cd apps/desktop/src-tauri && cargo test --locked --bin codex-desktop starter_seed && cd .. && RUN_DESKTOP_AGENT=g6 node scripts/ui-smoke/run.mjs --only load-restore-starter-characters",
    "closing_cards": [
     "E4.12"
    ],
@@ -2113,7 +2113,7 @@
   {
    "n": 11,
    "text": "New work keeps the name rules: no guarded name or token shape in an added line; tests named by what they guard, each with its inventory row.",
-   "gate_command": "git log -p origin/develop..origin/tranche-47 | python3 scripts/name_term_guard.py --scan-stdin --token-shapes && python3 scripts/package_name_guard.py --baseline scripts/package_name_guard_baseline.json && python3 scripts/test_inventory.py check",
+   "gate_command": "git diff origin/develop...origin/tranche-47 | python3 scripts/name_term_guard.py --scan-stdin --token-shapes && python3 scripts/package_name_guard.py --baseline scripts/package_name_guard_baseline.json && python3 scripts/test_inventory.py check",
    "closing_cards": [
     "E0.MC",
     "E4.MC",

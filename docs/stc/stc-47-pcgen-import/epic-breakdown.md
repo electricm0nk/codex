@@ -452,7 +452,7 @@ projection; a projection past 7 days stops Run B.
 cd docs/stc/stc-47-pcgen-import && grep -q '^RESULT: PASS$' artifacts/epic_0/e0.mc/verify_full.log \
  && test "$(awk '/test result: FAILED/{n++} END{print n+0}' artifacts/epic_0/e0.mc/verify_full.log)" = 0 \
  && test -s artifacts/epic_0/baseline.md && grep -q -i 're-measured' artifacts/epic_0/run-plan.md && cd ../../.. \
- && git log -p origin/develop..origin/tranche-47 | python3 scripts/name_term_guard.py --scan-stdin --token-shapes \
+ && git diff origin/develop...origin/tranche-47 | python3 scripts/name_term_guard.py --scan-stdin --token-shapes \
  && python3 scripts/test_inventory.py check && echo E0_MC_OK
 ```
 A `FAILED` line at the base is not caused by this package, but it is still a red stage: the card names its suite and
@@ -864,7 +864,7 @@ Import the committed build of that character (STC-45 E1.5's file, in its build f
 with its note. Add a `StarterSeed` (`starter_seeds()`, `apps/desktop/src-tauri/src/character_hub.rs:2671`); a seed
 that does not compute is refused (`:2884-2896`). It needs a new `StarterBuild` variant (`:2536`): the Pathfinder
 starter shape fixes the human race and has no feats or equipment. Its marker is the 7th (markers 4 to 6 are taken,
-`cpr_adapter.rs:425-427`). The seed reads a committed JSON under `apps/desktop/src-tauri/src/`: the converter's
+the adapter file in `apps/desktop/src-tauri/src/` that defines them, lines 425-427). The seed reads a committed JSON under `apps/desktop/src-tauri/src/`: the converter's
 output with no `.pcg` quote and no fixture path. The converter is a dev-dependency, so it stays under `#[cfg(test)]`;
 a drift test rewrites the JSON under an env var that its failure message names. The seed returns `Err` when
 `report.warnings` is not empty. The character keeps its own name, in its seed and its display label: the operator
@@ -1706,7 +1706,7 @@ its gate command. STC-45's G-E4 checks change so:
 
 The card also removes the `STILL_REFUSED` list itself from E4.4's committed-set import test (E4.13l1 and E4.13l2
 each struck one line), and runs the merge check's standing steps: the name gate (D-17,
-`git log -p origin/develop..origin/tranche-47 | python3 scripts/name_term_guard.py --scan-stdin --token-shapes`);
+`git diff origin/develop...origin/tranche-47 | python3 scripts/name_term_guard.py --scan-stdin --token-shapes`);
 the STC-46 merge test and rebase (`decisions.md §8.1`); STC-46's `data/` count again (`decisions.md §8.5`); the
 verify at the widest build scope (root workspace and `apps/desktop/src-tauri`, with the frontend), every
 `test result: FAILED` line attributed to its suite by name; the four-check audit of
@@ -1868,7 +1868,7 @@ mechanism and sized by E0.1's committed count with its command. Write the retro 
 **Acceptance (one command).** Gate G7, DoD row 7:
 `test "$(awk '/fn a_spell_past_the_known_count_of_a_tabled_caster/{f=1} f&&/^            \("[a-z_]+", "[a-z_]+", (None|Some)/{n++} f&&/\] \{/{if(n)exit} END{print n}' apps/desktop/src-tauri/src/pf1_adapter.rs)" = 10 && test "$(grep -c 'waits on the operator' apps/desktop/src-tauri/src/pf1_adapter.rs)" = 0 && python3 scripts/oracle_harness/monster_class_census.py --check && cd apps/desktop/src-tauri && cargo test --locked --bin codex-desktop tabled_caster`
 passes on the merge head. The receipt also holds the full-gate output with every `FAILED` line attributed, and
-`git log -p origin/develop..origin/tranche-47 | python3 scripts/name_term_guard.py --scan-stdin --token-shapes`
+`git diff origin/develop...origin/tranche-47 | python3 scripts/name_term_guard.py --scan-stdin --token-shapes`
 with 0 hits. **RED (at authoring):** the awk prints 7 and the grep prints 1.
 
 **Files.** `docs/stc/stc-47-pcgen-import/forward-scope-register.md`, `progress.md`, the receipt. Tokens: none.

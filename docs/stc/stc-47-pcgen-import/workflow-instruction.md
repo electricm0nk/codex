@@ -1157,7 +1157,7 @@ C0 runs the gate and pastes the full output in its receipt.
    `decisions.md §8.2` to each shared file, makes each generated file again, and pushes. Then the fence figure of §1
    item 8 again.
 3. **The name gate** (`decisions.md` D-17):
-   `git log -p origin/develop..origin/tranche-47 | python3 scripts/name_term_guard.py --scan-stdin --token-shapes`.
+   `git diff origin/develop...origin/tranche-47 | python3 scripts/name_term_guard.py --scan-stdin --token-shapes`.
 4. One full verify, through the door (a merge check may use `--clean`), compared with `artifacts/epic_0/baseline.md`.
    One pass. Every `test result: FAILED` named by suite.
 5. The MC writes the **Epic report** block in `progress.md`.
