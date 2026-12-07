@@ -20,12 +20,12 @@ PCGen's own "No Traits" placeholder ability is counted apart (not a trait).
 `--check` fails when a second, independent count of the distinct names (a regex over the raw text) differs, when
 a != b + c, when a file of the population could not be read, or when the TSV differs from a fresh run.
 
-    python3 scripts/oracle_harness/trait_census.py --samples "$CODEX_SAMPLE_DIR" --operator "$CODEX_OPERATOR_PCG" --check
-    python3 scripts/oracle_harness/trait_census.py --output   # write the TSV
+    python3 scripts/oracle_harness/trait_census.py --samples "$CODEX_SAMPLE_DIR" --tsv T --book-census C --check
+    python3 scripts/oracle_harness/trait_census.py --samples "$CODEX_SAMPLE_DIR" --tsv T --book-census C --output   # write the TSV
 
 Does not cover: a trait written other than on an `ABILITY:Traits` line; a trait held under another spelling
-(only case and punctuation fold); a trait held only under a redacted record name (counted, never matched); a book
-census or package folder is found by a sorted glob and ambiguity is an error (pass --book-census and --tsv).
+(only case and punctuation fold); a trait held only under a redacted record name (counted, never matched).
+The book census and the TSV are named by --book-census and --tsv (both required; nothing is found by glob).
 """
 
 import argparse
@@ -38,7 +38,7 @@ import sys
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SALT = "census-v1"
-# Public: named in the STC-45 progress file already (the operator file's trait).
+# Public: the one name already published (the operator file's trait).
 PUBLIC_NAMES = {"chancesavior": "Chance Savior"}
 HEADER = ["name_hash", "name", "source_book", "book_held", "files_naming", "disposition"]
 REDACTED_PREFIX = "Codex-Named Unit ("
@@ -236,19 +236,6 @@ def render(rows):
     return "\n".join("\t".join(r) for r in [HEADER] + rows) + "\n"
 
 
-def sole(found, what):
-    if len(found) != 1:
-        raise SystemExit(f"{what}: {len(found)} candidates {sorted(found)}, need 1; pass --book-census and --tsv")
-    return found[0]
-
-
-def package_dir():
-    """The one package folder whose epic breakdown names this script."""
-    found = [os.path.dirname(p) for p in glob.glob(os.path.join(REPO_ROOT, "docs", "stc", "*", "epic-breakdown.md"))
-             if "trait_census.py" in open(p, encoding="utf-8").read()]
-    return sole(found, "package folder (epic breakdowns naming this script)")
-
-
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--samples", default=os.environ.get("CODEX_SAMPLE_DIR") or None)
@@ -256,8 +243,8 @@ def main(argv=None):
     ap.add_argument("--fixtures", default=os.path.join(REPO_ROOT, "tests", "fixtures", "pcg_characters"))
     ap.add_argument("--data-root", default=os.path.join(REPO_ROOT, "data"))
     ap.add_argument("--pcgen-root", default=os.environ.get("PCGEN_CORPUS_ROOT") or None)
-    ap.add_argument("--book-census")
-    ap.add_argument("--tsv")
+    ap.add_argument("--book-census", required=True)
+    ap.add_argument("--tsv", required=True)
     ap.add_argument("--check", action="store_true", help="count, and compare the TSV with a fresh run")
     ap.add_argument("--output", action="store_true", help="write the TSV")
     a = ap.parse_args(argv)
@@ -269,9 +256,7 @@ def main(argv=None):
         return 2
     if not (a.check or a.output):
         ap.error("one of --check or --output is needed")
-    pkg = package_dir() if not (a.book_census and a.tsv) else None
-    book_census = a.book_census or sole(glob.glob(os.path.join(REPO_ROOT, "docs", "stc", "*", "artifacts", "epic_0", "book-census.tsv")), "book census")
-    tsv = a.tsv or os.path.join(pkg, "artifacts", "epic_0", "missing-traits.tsv")
+    book_census, tsv = a.book_census, a.tsv
     if a.operator and not os.path.isfile(a.operator):
         print("FAIL: --operator names a file that does not exist", file=sys.stderr)
         return 2

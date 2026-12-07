@@ -91,7 +91,7 @@ class TraitCensus(unittest.TestCase):
             self.assertIn("differs from a fresh run", err)
             out = io.StringIO()
             with redirect_stdout(out):
-                self.assertEqual(TC.main(["--samples", "", "--pcgen-root", tmp, "--check"]), 3)
+                self.assertEqual(TC.main(["--samples", "", "--pcgen-root", tmp, "--tsv", "t", "--book-census", "c", "--check"]), 3)
             self.assertIn("skipped: CODEX_SAMPLE_DIR is not set", out.getvalue())
 
     def test_a_trait_matches_held_one_across_case_and_punctuation_and_counts_it_folded_only(self):
@@ -191,6 +191,21 @@ class TraitCensus(unittest.TestCase):
                 TC.second_count = real
             self.assertEqual(code, 1)
             self.assertIn("second count 99 differs", err)
+
+    def test_the_tsv_and_book_census_paths_are_required_and_no_operator_file_is_reported_as_not_given(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            _fixture(tmp)
+            err = io.StringIO()
+            with redirect_stderr(err), self.assertRaises(SystemExit) as ctx:
+                TC.main(["--samples", os.path.join(tmp, "samples"), "--pcgen-root", os.path.join(tmp, "pcgen"), "--check"])
+            self.assertEqual(ctx.exception.code, 2)
+            self.assertIn("--tsv", err.getvalue())
+            self.assertFalse(hasattr(TC, "package_dir"))
+            _run(tmp, "--output")
+            code, out, _ = _run(tmp, "--check")
+            self.assertEqual(code, 0)
+            self.assertIn("operator file not given", out)
+            self.assertIn("files read: 3 of 3", out)
 
 
 if __name__ == "__main__":
