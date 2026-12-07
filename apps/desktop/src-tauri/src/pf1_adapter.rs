@@ -928,39 +928,39 @@ pub(crate) fn resolve_unified_pilot_snapshot(
             Ok((snapshot, corpus_receipt))
         }
         (combat_result, skills_result) => {
+            let mut combat_unmet = combat_result.err().map(|unmet| ComputationDiagnostic {
+                id: "combat.baseline_unsupported".to_owned(),
+                message: format!(
+                    "baseline combat totals need a supported chassis, the Power Attack \
+                     row and Weapon Focus, and no item is required to be worn; unmet \
+                     conditions: {}",
+                    unmet.join("; ")
+                ),
+                claim_blocking: true,
+            });
+            let mut skills_unmet = skills_result.err().map(|unmet| ComputationDiagnostic {
+                id: "skill.selected_modifier.unsupported".to_owned(),
+                message: format!(
+                    "selected skill modifiers require every equipped item to resolve \
+                     against the corpus with known math; unmet conditions: {}",
+                    unmet.join("; ")
+                ),
+                claim_blocking: true,
+            });
+            // Each headless posture line is replaced where it stood (the order the player reads, and
+            // the comparison lists, stay as they were) or dropped when the corpus path holds it.
             let mut diagnostics: Vec<ComputationDiagnostic> = receipt
                 .computation
                 .diagnostics
                 .iter()
-                .filter(|diagnostic| {
-                    diagnostic.id != "combat.baseline_unsupported"
-                        && diagnostic.id != "skill.selected_modifier.unsupported"
+                .filter_map(|diagnostic| match diagnostic.id.as_str() {
+                    "combat.baseline_unsupported" => combat_unmet.take(),
+                    "skill.selected_modifier.unsupported" => skills_unmet.take(),
+                    _ => Some(diagnostic.clone()),
                 })
-                .cloned()
                 .collect();
-            if let Err(unmet) = combat_result {
-                diagnostics.push(ComputationDiagnostic {
-                    id: "combat.baseline_unsupported".to_owned(),
-                    message: format!(
-                        "baseline combat totals need a supported chassis, the Power Attack \
-                         row and Weapon Focus, and no item is required to be worn; unmet \
-                         conditions: {}",
-                        unmet.join("; ")
-                    ),
-                    claim_blocking: true,
-                });
-            }
-            if let Err(unmet) = skills_result {
-                diagnostics.push(ComputationDiagnostic {
-                    id: "skill.selected_modifier.unsupported".to_owned(),
-                    message: format!(
-                        "selected skill modifiers require every equipped item to resolve \
-                         against the corpus with known math; unmet conditions: {}",
-                        unmet.join("; ")
-                    ),
-                    claim_blocking: true,
-                });
-            }
+            diagnostics.extend(combat_unmet);
+            diagnostics.extend(skills_unmet);
             Err(diagnostics)
         }
     }
