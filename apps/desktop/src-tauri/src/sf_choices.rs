@@ -54,6 +54,11 @@ use crate::sf_sheet_print::{modifier_fits, spell_level_on, stat_row};
 
 /// A change to a level's increase reaches a later due level that has no record (a file saved before the record).
 pub const REFUSED_INCREASE_NOT_RECORDED: &str = "sf_choices.increase_not_recorded";
+/// A change would undo an increase step that was only estimated from the final score (a stated level of
+/// a file saved before the record, an ability at 18 or more, where +1 and +2 cannot be told apart).
+pub const REFUSED_INCREASE_ESTIMATED: &str = "sf_choices.increase_estimated";
+/// `selected_choices` set marking a level whose recorded steps are estimates (selection = the level).
+const INCREASE_ESTIMATED: &str = "sf.ability_increase_estimated";
 pub const REFUSED_NOT_A_FEAT: &str = "sf_choices.not_a_feat";
 pub const REFUSED_FEAT_PREREQUISITE: &str = "sf_choices.feat_prerequisite";
 pub const REFUSED_FEAT_TWICE: &str = "sf_choices.feat_twice";
@@ -1564,6 +1569,31 @@ mod tests {
         let changed = save_at_root(package(), &root, &increase_request("soldier", &recorded, &[(5, &[0, 1, 2, 4])])).unwrap();
         assert!(matches!(changed, SfCreateResponse::Saved { .. }), "{changed:?}");
         assert_ne!(crate::sf_level_up::finals(&saved(&root)), crate::sf_level_up::finals(&old));
+        std::fs::remove_dir_all(&characters).ok();
+    }
+
+    /// A level stated from a file saved before the record, for an ability at 18 or more, is only an
+    /// estimate (17 + 1 and 16 + 2 look alike): a later change that would undo it is refused, saving nothing.
+    #[test]
+    fn a_change_that_would_undo_an_estimated_increase_step_is_refused() {
+        let characters = tempdir("sf-increase-estimated");
+        let root = characters.join("soldier");
+        soldier_leveled(&root, 5, &[(5, [0, 1, 2, 3])]);
+        let mut envelope = SavedCharacterStore::load(&root).expect("loads");
+        envelope.character_input.chosen.selected_choices.retain(|c| !c.choice_set_id.starts_with("sf.ability_increase"));
+        envelope.character_input.chosen.ability_scores.strength = 18;
+        crate::character_hub::save_and_mirror(&envelope, &root).expect("writes the old shape");
+        let old = saved(&root);
+        let stated = save_at_root(package(), &root, &increase_request("soldier", &old, &[(5, &[0, 1, 2, 3])])).unwrap();
+        assert!(matches!(stated, SfCreateResponse::Saved { .. }), "{stated:?}");
+        let recorded = saved(&root);
+        assert_eq!(crate::sf_level_up::finals(&recorded), crate::sf_level_up::finals(&old), "stating moves no score");
+        let changed = save_at_root(package(), &root, &increase_request("soldier", &recorded, &[(5, &[1, 2, 3, 4])])).unwrap();
+        assert!(
+            matches!(&changed, SfCreateResponse::Blocked { diagnostics } if diagnostics.iter().any(|d| d.id == REFUSED_INCREASE_ESTIMATED)),
+            "{changed:?}"
+        );
+        assert_eq!(saved(&root), recorded, "a refused change saves nothing");
         std::fs::remove_dir_all(&characters).ok();
     }
 }
