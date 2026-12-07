@@ -1,0 +1,68 @@
+advanced_class_guide	rules_catalog_module	src/rules_core/rules_catalog/mod.rs	the engine's compiled tables for the book
+advanced_class_guide	feat_gap_inputs	crates/codex-ingest/src/bin/gen_feat_gap_tables.rs	the feat gap tables are made from these books
+advanced_class_guide	spell_ingest_books	crates/codex-ingest/src/bin/ingest_spells.rs	the spell lists are ingested from these books
+advanced_class_guide	spell_lane_books	crates/codex-ingest/src/pcgen_import/cache_gen/spell_lane_dump.rs	the spell lane dump reads these books
+advanced_class_guide	class_family_books	src/rules_core/pilot_compute/generic_class_chassis.rs	the generic class chassis reads class records only from these books
+advanced_class_guide	spell_resolver_list	src/rules_core/spell_resolver.rs	the spell resolver reads the book's compiled spell list
+advanced_players_guide	rules_catalog_module	src/rules_core/rules_catalog/mod.rs	the engine's compiled tables for the book
+advanced_players_guide	feat_gap_inputs	crates/codex-ingest/src/bin/gen_feat_gap_tables.rs	the feat gap tables are made from these books
+advanced_players_guide	spell_ingest_books	crates/codex-ingest/src/bin/ingest_spells.rs	the spell lists are ingested from these books
+advanced_players_guide	spell_lane_books	crates/codex-ingest/src/pcgen_import/cache_gen/spell_lane_dump.rs	the spell lane dump reads these books
+advanced_players_guide	spell_resolver_list	src/rules_core/spell_resolver.rs	the spell resolver reads the book's compiled spell list
+advanced_race_guide	spell_ingest_books	crates/codex-ingest/src/bin/ingest_spells.rs	the spell lists are ingested from these books
+advanced_race_guide	spell_lane_books	crates/codex-ingest/src/pcgen_import/cache_gen/spell_lane_dump.rs	the spell lane dump reads these books
+adventurers_guide	race_corpus_books	src/rules_core/race_resolver.rs	the race resolver serves races only from these books
+adventurers_guide	race_trait_sources	crates/codex-ingest/src/bin/ingest_race_traits.rs	race traits are ingested from these books
+beginner_box	corpus_licence	data/corpus/beginner_box/LICENSE.json	the book's licence record beside its corpus
+beginner_box	licence_matrix_row	docs/governance/license-matrix.md	the book's own row of the per-book licence table
+beginner_box	rules_catalog_module	src/rules_core/rules_catalog/mod.rs	the engine's compiled tables for the book
+bestiary	corpus_licence	data/corpus/bestiary/LICENSE.json	the book's licence record beside its corpus
+bestiary	class_family_books	src/rules_core/pilot_compute/generic_class_chassis.rs	the generic class chassis reads class records only from these books
+bestiary	equipment_catalog_book	apps/desktop/src-tauri/src/equipment_catalog.rs	the served equipment catalog maps a row's book code to the book
+bestiary_6	feat_gap_inputs	crates/codex-ingest/src/bin/gen_feat_gap_tables.rs	the feat gap tables are made from these books
+bonus_bestiary	class_family_books	src/rules_core/pilot_compute/generic_class_chassis.rs	the generic class chassis reads class records only from these books
+book_of_the_damned_volume_1	race_corpus_books	src/rules_core/race_resolver.rs	the race resolver serves races only from these books
+book_of_the_damned_volume_1	race_trait_sources	crates/codex-ingest/src/bin/ingest_race_traits.rs	race traits are ingested from these books
+book_of_the_damned_volume_2	race_corpus_books	src/rules_core/race_resolver.rs	the race resolver serves races only from these books
+book_of_the_damned_volume_2	race_trait_sources	crates/codex-ingest/src/bin/ingest_race_traits.rs	race traits are ingested from these books
+core_essentials	corpus_licence	data/corpus/core_essentials/LICENSE.json	the book's licence record beside its corpus
+core_essentials	work_inventory	docs/work-inventory.json + docs/work-inventory.pathfinder-1e-added.json	the converter's population: a unit of the book in the frozen or the added inventory
+core_essentials	licence_matrix_row	docs/governance/license-matrix.md	the book's own row of the per-book licence table
+core_essentials	rules_catalog_module	src/rules_core/rules_catalog/mod.rs	the engine's compiled tables for the book
+core_essentials	race_corpus_books	src/rules_core/race_resolver.rs	the race resolver serves races only from these books
+core_essentials	class_family_books	src/rules_core/pilot_compute/generic_class_chassis.rs	the generic class chassis reads class records only from these books
+core_essentials	equipment_gap_routing	crates/codex-ingest/src/pcgen_import/cache_gen/equipment_gap.rs	an equipment gap row's book code routes to the book's folder
+core_essentials	equipment_catalog_book	apps/desktop/src-tauri/src/equipment_catalog.rs	the served equipment catalog maps a row's book code to the book
+core_essentials	spell_catalog_book	apps/desktop/src-tauri/src/spell_catalog.rs	the served spell catalog maps a row's book code to the book
+core_essentials	spell_resolver_list	src/rules_core/spell_resolver.rs	the spell resolver reads the book's compiled spell list
+core_rulebook	rules_catalog_module	src/rules_core/rules_catalog/mod.rs	the engine's compiled tables for the book
+core_rulebook	spell_ingest_books	crates/codex-ingest/src/bin/ingest_spells.rs	the spell lists are ingested from these books
+core_rulebook	spell_lane_books	crates/codex-ingest/src/pcgen_import/cache_gen/spell_lane_dump.rs	the spell lane dump reads these books
+core_rulebook	spell_resolver_list	src/rules_core/spell_resolver.rs	the spell resolver reads the book's compiled spell list
+inner_sea_faiths	corpus_licence	data/corpus/inner_sea_faiths/LICENSE.json	the book's licence record beside its corpus
+inner_sea_faiths	feat_gap_inputs	crates/codex-ingest/src/bin/gen_feat_gap_tables.rs	the feat gap tables are made from these books
+inner_sea_gods	race_corpus_books	src/rules_core/race_resolver.rs	the race resolver serves races only from these books
+inner_sea_gods	race_trait_sources	crates/codex-ingest/src/bin/ingest_race_traits.rs	race traits are ingested from these books
+inner_sea_magic	feat_gap_inputs	crates/codex-ingest/src/bin/gen_feat_gap_tables.rs	the feat gap tables are made from these books
+inner_sea_taverns	rules_catalog_module	src/rules_core/rules_catalog/mod.rs	the engine's compiled tables for the book
+inner_sea_temples	corpus_licence	data/corpus/inner_sea_temples/LICENSE.json	the book's licence record beside its corpus
+inner_sea_world_guide	race_corpus_books	src/rules_core/race_resolver.rs	the race resolver serves races only from these books
+inner_sea_world_guide	race_trait_sources	crates/codex-ingest/src/bin/ingest_race_traits.rs	race traits are ingested from these books
+occult_adventures	race_corpus_books	src/rules_core/race_resolver.rs	the race resolver serves races only from these books
+occult_adventures	race_trait_sources	crates/codex-ingest/src/bin/ingest_race_traits.rs	race traits are ingested from these books
+pathfinder_unchained	equipment_gap_inputs	crates/codex-ingest/src/bin/gen_equipment_gap_tables.rs	the equipment gap tables are made from these books
+pathfinder_unchained	feat_gap_inputs	crates/codex-ingest/src/bin/gen_feat_gap_tables.rs	the feat gap tables are made from these books
+pathfinder_unchained	equipment_gap_routing	crates/codex-ingest/src/pcgen_import/cache_gen/equipment_gap.rs	an equipment gap row's book code routes to the book's folder
+ultimate_campaign	corpus_licence	data/corpus/ultimate_campaign/LICENSE.json	the book's licence record beside its corpus
+ultimate_campaign	feat_gap_inputs	crates/codex-ingest/src/bin/gen_feat_gap_tables.rs	the feat gap tables are made from these books
+ultimate_equipment	corpus_licence	data/corpus/ultimate_equipment/LICENSE.json	the book's licence record beside its corpus
+ultimate_intrigue	spell_ingest_books	crates/codex-ingest/src/bin/ingest_spells.rs	the spell lists are ingested from these books
+ultimate_psionics	race_corpus_books	src/rules_core/race_resolver.rs	the race resolver serves races only from these books
+ultimate_psionics	race_trait_sources	crates/codex-ingest/src/bin/ingest_race_traits.rs	race traits are ingested from these books
+ultimate_wilderness	race_corpus_books	src/rules_core/race_resolver.rs	the race resolver serves races only from these books
+ultimate_wilderness	race_trait_sources	crates/codex-ingest/src/bin/ingest_race_traits.rs	race traits are ingested from these books
+count	book_table_count	crates/codex-ingest/src/pcgen_import/sheet_rule/closure.rs	the book table's row count
+count	feat_gap_total	apps/desktop/src-tauri/src/feat_catalog.rs	the feat gap lane's total
+count	feats_all_total	src/rules_core/rules_catalog/feats_all.rs	the compiled feat tables' total (the assert after this line)
+count	feat_catalog_total	crates/codex-ingest/tests/apg_acg_feat_catalog.rs	the served feat catalog's total
+count	equipment_gap_per_book	tests/corpus_catalogs/equipment_gap_tables.rs	the equipment gap rows per book code

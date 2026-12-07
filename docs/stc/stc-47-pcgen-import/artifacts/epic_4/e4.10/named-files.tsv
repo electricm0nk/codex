@@ -1,0 +1,58 @@
+file	class	note
+apps/desktop/src-tauri/src/class_catalog.rs	mention	a comment, a record id, a test fixture or a test of one record
+apps/desktop/src-tauri/src/class_catalog_generic.rs	mention	a comment, a record id, a test fixture or a test of one record
+apps/desktop/src-tauri/src/class_feature_feat_bridge.rs	mention	a comment, a record id, a test fixture or a test of one record
+apps/desktop/src-tauri/src/corpus_ingest_diagnostic.rs	registration-unchecked	joins once the engine compiles tables for the book (follows rules_catalog_module); not in PLACES
+apps/desktop/src-tauri/src/equipment_catalog.rs	registration:equipment_catalog_book	checked by book_onboarding_check.py
+apps/desktop/src-tauri/src/feat_catalog.rs	count:feat_gap_total	checked by book_onboarding_check.py
+apps/desktop/src-tauri/src/spell_catalog.rs	registration:spell_catalog_book	checked by book_onboarding_check.py
+apps/desktop/src/characterHub/rulesAndFeaturesSection.test.ts	mention	a comment, a record id, a test fixture or a test of one record
+crates/codex-ingest/src/bin/declared_pi_shipping_audit.rs	mention	a comment, a record id, a test fixture or a test of one record
+crates/codex-ingest/src/bin/gen_equipment_gap_tables.rs	registration:equipment_gap_inputs	checked by book_onboarding_check.py
+crates/codex-ingest/src/bin/gen_feat_gap_tables.rs	registration:feat_gap_inputs	checked by book_onboarding_check.py
+crates/codex-ingest/src/bin/ingest_spells.rs	registration:spell_ingest_books	checked by book_onboarding_check.py
+crates/codex-ingest/src/pcgen_import/cache_gen/class_feature.rs	registration-unchecked	per-book class-feature cache arms; written by the card that ingests a book's class features
+crates/codex-ingest/src/pcgen_import/cache_gen/class_feature_grants.rs	mention	a comment, a record id, a test fixture or a test of one record
+crates/codex-ingest/src/pcgen_import/cache_gen/equipment_gap.rs	registration:equipment_gap_routing	checked by book_onboarding_check.py
+crates/codex-ingest/src/pcgen_import/cache_gen/spell_lane_dump.rs	registration:spell_lane_books	checked by book_onboarding_check.py
+crates/codex-ingest/src/pcgen_import/corpus_literal_sweep.rs	mention	a comment, a record id, a test fixture or a test of one record
+crates/codex-ingest/src/pcgen_import/pool_member_tokens.rs	mention	a comment, a record id, a test fixture or a test of one record
+crates/codex-ingest/src/pcgen_import/sheet_rule/ctx.rs	mention	a comment, a record id, a test fixture or a test of one record
+crates/codex-ingest/src/pcgen_import/wiring_class.rs	mention	a comment, a record id, a test fixture or a test of one record
+crates/codex-ingest/tests/sheet_rule_convert_gate.rs	mention	a comment, a record id, a test fixture or a test of one record
+scripts/card15_reconcile.py	mention	a comment, a record id, a test fixture or a test of one record
+scripts/coverage_ledger.py	mention	a comment, a record id, a test fixture or a test of one record
+scripts/observer/pf1e_dashboard_producer.py	registration-unchecked	a report list of a subset of the books (15 held books are not in it); not a list every book joins
+scripts/oracle_harness/bucket_v_parity.py	registration-unchecked	a parity harness .pcc map of a subset of the books (12 held books are not in it)
+scripts/pi_final_disposition.py	mention	a comment, a record id, a test fixture or a test of one record
+scripts/supersession_register_gate.py	registration:book_table	its own book map was the second hand list; this card makes it read the one table (registration:book_table)
+scripts/tests/test_generic_ingest_remediation.py	mention	a comment, a record id, a test fixture or a test of one record
+scripts/tests/test_pi_redaction.py	mention	a comment, a record id, a test fixture or a test of one record
+scripts/tests/test_pi_term_normalization_and_copy_inheritance.py	mention	a comment, a record id, a test fixture or a test of one record
+src/bin/v06_content_state_dump.rs	registration-unchecked	joins once the engine compiles tables for the book (follows rules_catalog_module); not in PLACES
+src/rules_core/ability_budget.rs	mention	a comment, a record id, a test fixture or a test of one record
+src/rules_core/class_feature_pool_catalog.rs	mention	a comment, a record id, a test fixture or a test of one record
+src/rules_core/codex_neutral_name.rs	mention	a comment, a record id, a test fixture or a test of one record
+src/rules_core/damage_total.rs	mention	a comment, a record id, a test fixture or a test of one record
+src/rules_core/equipment_resolver.rs	mention	a comment, a record id, a test fixture or a test of one record
+src/rules_core/pi_screening.rs	mention	a comment, a record id, a test fixture or a test of one record
+src/rules_core/pilot_compute/class_chassis_sheet_rules.rs	mention	a comment, a record id, a test fixture or a test of one record
+src/rules_core/pilot_compute/class_druid_shaman.rs	mention	a comment, a record id, a test fixture or a test of one record
+src/rules_core/pilot_compute/feat_pillar_and_pool_aggregation.rs	mention	a comment, a record id, a test fixture or a test of one record
+src/rules_core/pilot_compute/generic_class_chassis.rs	registration:class_family_books	checked by book_onboarding_check.py
+src/rules_core/pilot_compute/multiclass_fold.rs	mention	a comment, a record id, a test fixture or a test of one record
+src/rules_core/pilot_compute/prestige_class_features.rs	mention	a comment, a record id, a test fixture or a test of one record
+src/rules_core/pilot_compute/prestige_class_features_campaign.rs	mention	a comment, a record id, a test fixture or a test of one record
+src/rules_core/rules_catalog/adventurers_guide/mod.rs	registration-unchecked	joins once the engine compiles tables for the book (follows rules_catalog_module); not in PLACES
+src/rules_core/rules_catalog/adventurers_guide/spell_list.rs	registration-unchecked	joins once the engine compiles tables for the book (follows rules_catalog_module); not in PLACES
+src/rules_core/rules_catalog/control_tests.rs	registration-unchecked	joins once the engine compiles tables for the book (follows rules_catalog_module); not in PLACES
+src/rules_core/rules_catalog/golden_tests.rs	registration-unchecked	joins once the engine compiles tables for the book (follows rules_catalog_module); not in PLACES
+src/rules_core/rules_catalog/mod.rs	registration:rules_catalog_module	checked by book_onboarding_check.py
+src/rules_core/rules_data_package.rs	registration-unchecked	joins once the engine compiles tables for the book (follows rules_catalog_module); not in PLACES
+src/rules_core/sheet_line_join.rs	mention	a comment, a record id, a test fixture or a test of one record
+src/rules_core/spell_resolver.rs	registration:spell_resolver_list	checked by book_onboarding_check.py
+tests/corpus_catalogs/class_feature_corpus_keys_unique.rs	mention	a comment, a record id, a test fixture or a test of one record
+tests/corpus_catalogs/equipment_gap_tables.rs	count:equipment_gap_per_book	checked by book_onboarding_check.py
+tests/corpus_catalogs/known_wizard_spells_must_be_on_the_wizard_list.rs	registration-unchecked	joins once the engine compiles tables for the book (follows rules_catalog_module); not in PLACES
+tests/corpus_catalogs/pi_table_sweep.rs	mention	a comment, a record id, a test fixture or a test of one record
+tests/corpus_catalogs/sheet_rule_book_collision_census.rs	mention	a comment, a record id, a test fixture or a test of one record
