@@ -97,6 +97,6 @@ assert(
     /const offMain = mode !== 'landing';/.test(hub),
   "CharacterHubPage.tsx claims claimMain under mode !== 'landing' with () => setMode('landing')"
 );
-assert(/claimMain:\s*\(next\b/.test(app) && /\{ \.\.\.menuCallbacks, goMain \}/.test(app) && /<CharacterHubPage claimMain=\{menuCallbacks\.claimMain\} \/>/.test(app), "App's menu host implements claimMain and hands AppMenu the claimed goMain");
+assert(/claimMain:\s*\(next\b/.test(app) && /\{ \.\.\.menuCallbacks, goMain \}/.test(app) && /<CharacterHubPage claimMain=\{menuCallbacks\.claimMain\}[ />]/.test(app), "App's menu host implements claimMain and hands AppMenu the claimed goMain");
 
 console.log('AppMenu.test.ts: all assertions passed');

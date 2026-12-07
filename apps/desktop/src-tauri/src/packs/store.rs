@@ -420,6 +420,24 @@ pub(crate) mod tests {
     }
 
     #[test]
+    fn pack_whose_source_record_is_lost_or_broken_is_still_listed_and_offered() {
+        let app = scratch("lost-source");
+        store(&app, &codex_pack::build(&example_dir()).unwrap(), SourceKind::File, None).unwrap();
+        for record in [Some(&b"{not json"[..]), None] {
+            match record {
+                Some(bytes) => fs::write(source_path(&app, "lantern-road"), bytes).unwrap(),
+                None => fs::remove_file(source_path(&app, "lantern-road")).unwrap(),
+            }
+            let listed = list(&app).unwrap();
+            assert_eq!(listed.len(), 1);
+            assert_eq!((listed[0].source.as_ref(), listed[0].offered, listed[0].errors.len()), (None, true, 0));
+            remove(&app, "lantern-road").unwrap();
+            store(&app, &codex_pack::build(&example_dir()).unwrap(), SourceKind::File, None).unwrap();
+        }
+        fs::remove_dir_all(&app).unwrap();
+    }
+
+    #[test]
     fn load_refuses_a_name_that_is_not_a_pack_id() {
         let app = scratch("traverse");
         assert!(load(&app, "../escape").is_err());

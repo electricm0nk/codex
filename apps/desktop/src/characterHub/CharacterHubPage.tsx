@@ -59,11 +59,11 @@ type Mode =
  * The hub inside its frame. Create a character uses the whole window; every other screen keeps the
  * centered reading width it was designed for (see `layout/screenLayout.ts`).
  */
-export function CharacterHubPage({ claimMain }: { claimMain: (goMain: () => void) => () => void }) {
+export function CharacterHubPage({ claimMain, settingsOpen }: { claimMain: (goMain: () => void) => () => void; settingsOpen: boolean }) {
   const [wide, setWide] = useState(false);
   return (
     <div style={hubFrameStyle(wide)}>
-      <CharacterHubScreens onWideChange={setWide} claimMain={claimMain} />
+      <CharacterHubScreens onWideChange={setWide} claimMain={claimMain} settingsOpen={settingsOpen} />
     </div>
   );
 }
@@ -71,10 +71,13 @@ export function CharacterHubPage({ claimMain }: { claimMain: (goMain: () => void
 function CharacterHubScreens({
   onWideChange,
   claimMain,
+  settingsOpen,
 }: {
   onWideChange: (wide: boolean) => void;
   /** App's menu host claim (`AppMenuHost.claimMain`). */
   claimMain: (goMain: () => void) => () => void;
+  /** Settings (App's modal) is open over this page; the packs are listed again when it closes. */
+  settingsOpen: boolean;
 }) {
   const [mode, setMode] = useState<Mode>('landing');
   // Layout effect, not a plain effect: the frame must widen before the Create form paints.
@@ -86,11 +89,12 @@ function CharacterHubScreens({
   useLayoutEffect(() => (offMain ? claimMain(() => setMode('landing')) : undefined), [offMain, claimMain]);
   const [ruleSet, setRuleSet] = useState<RuleSetId>('pathfinder-1e');
   const [packs, setPacks] = useState<StoredPack[]>([]);
-  // Re-listed each time the landing screen shows, so a pack added in Settings appears on return.
+  // Re-listed each time the landing screen shows and each time Settings closes over it, so a pack
+  // added or removed in Settings shows at once.
   useEffect(() => {
-    if (mode !== 'landing') return;
+    if (mode !== 'landing' || settingsOpen) return;
     listPacks().then(setPacks, () => setPacks([]));
-  }, [mode]);
+  }, [mode, settingsOpen]);
   const [starfinderCatalogKind, setStarfinderCatalogKind] = useState<StarfinderCatalogKind>('race');
   const [cyberpunkCatalogKind, setCyberpunkCatalogKind] = useState<string>('role');
   const [sheet, setSheet] = useState<{ row: CharacterHubListRowSurface; detail: LoadSavedCharacterResponse | null } | null>(null);
