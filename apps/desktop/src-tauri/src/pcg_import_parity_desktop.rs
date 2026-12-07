@@ -17,7 +17,8 @@
 //! spell (`classlist.<class>.<spell>`, its level) with the class list the app offers
 //! (`list_class_spell_levels`) for the class the importer maps PCGen's to, when the imported sheet
 //! holds that class; a spell's own numbers (caster level, times, DC) are compared only for a spell the
-//! character chose or prepared, not for each spell of the class list.
+//! character chose or prepared, not for each spell of the class list. A spell PCGen adds to the class
+//! list from a domain, bloodline or archetype is a difference: the app's list is the class's own.
 //!
 //! **A difference is a row of `tests/fixtures/pcg_characters/differences-sheet.tsv`** (`build, field,
 //! pcgen, codex`). A test fails on a measured difference the list does not hold (it names the row) and
@@ -34,8 +35,8 @@
 //! **Does not cover:** a value the sheet shows that PCGen's export does not hold (a skill PCGen leaves
 //! out; a weapon row only Codex lists); `absent` says this gate found no engine row for the value,
 //! which is either a value the sheet lacks or a row [`codex_view`] does not read yet -- the difference
-//! table separates the two; a class-list spell PCGen lists from a domain, bloodline or archetype (the
-//! app's list is the class's own); PCGen prose (`DESC`); a second copy of one spell in one book; a weapon is matched by its name's
+//! table separates the two; a spell on the class list the app offers that PCGen's does not list;
+//! PCGen prose (`DESC`); a second copy of one spell in one book; a weapon is matched by its name's
 //! words with `+N`, `Masterwork` and `Small` removed, a second weapon of the same words as `<name>#2`,
 //! a thrown line as its gear line's long name with `Thrown` (Codex's `<weapon> (Thrown)` line);
 //! feats, chosen spells, gear lines and money (the sidecar's gate compares them); Starfinder (the
