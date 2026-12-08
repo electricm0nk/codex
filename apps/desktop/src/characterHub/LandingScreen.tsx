@@ -12,10 +12,12 @@ import { CYBERPUNK_CATALOG_GROUPS, firstKindOfGroup } from '../cyberpunkCatalog/
  * present as unselectable stubs until their rules land.
  */
 
-export type RuleSetId = 'pathfinder-1e' | 'solarus-arcanum' | 'traveller' | 'cyberpunk-red' | 'starfinder-1e' | 'world-of-darkness';
+type TileId<T extends { id: string }> = T['id'];
+// Derived from the tiles, so the type cannot name an id that has no tile.
+export type RuleSetId = TileId<(typeof RULE_SETS)[number]>;
 
 export interface RuleSet {
-  id: RuleSetId;
+  id: string;
   name: string;
   tagline: string;
   available: boolean;
@@ -28,7 +30,7 @@ export interface RuleSet {
 // Amber/Wasp-toned gradient placeholders standing in for per-rule-set artwork.
 // Exported so other screens (e.g. campaign creation's rule-set picker) share
 // one catalogue instead of maintaining their own copy of the list.
-export const RULE_SETS: readonly RuleSet[] = [
+export const RULE_SETS = [
   {
     id: 'pathfinder-1e',
     name: 'Pathfinder 1e',
@@ -81,7 +83,7 @@ export const RULE_SETS: readonly RuleSet[] = [
       load: 'linear-gradient(115deg, #180505 0%, #420e0e 55%, #96202c 135%)',
     },
   },
-];
+] as const satisfies readonly RuleSet[];
 
 function RuleSetChip(props: { ruleSet: RuleSet; selected: boolean; onSelect: () => void }) {
   const { ruleSet, selected } = props;
