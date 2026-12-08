@@ -1,0 +1,31 @@
+run: 2026-12-08T00:04:00Z; key store: Secret Service on a private D-Bus session (the shared session bus untouched: True)
+launch: exit 0
+1. Settings, Packs: 'Add from GitHub' shown: True; 'No packs yet.' shown: True; stored packs on disk: 0
+2. Add from GitHub with the key typed; the screen lines (name and repo left out):
+    Added <pack name> 0.2.1
+    <pack name> 0.2.1
+    From GitHub <repo>
+    Ready
+    The owner/repo whose latest release carries the pack. For a private repo, paste a key; it is kept in the system's key store.
+   stored packs on disk: 2; the key text is on the screen: False
+3. Landing screen: 'Rule packs' shown: True; the pack's name listed: True
+    <pack name>0.2.1
+4. Remove; the screen lines:
+    Removed <pack name>
+    No packs yet.
+    The owner/repo whose latest release carries the pack. For a private repo, paste a key; it is kept in the system's key store.
+   stored packs on disk: 0
+5. Landing screen after Remove: 'Rule packs' shown: False; the pack's name listed: False
+6. A second Add from GitHub with no key typed; the screen lines:
+    the key does not open this repo
+   stored packs on disk: 0
+result: add FAIL; landing lists it PASS; remove off settings PASS; remove off landing PASS; keyless add refused PASS
+
+CORRECTION (the driving script's own predicate, not the app): "stored packs on disk" counted the entries of
+<app data>/packs, and one stored pack is two entries there: `<pack_id>.codexpack` and `<pack_id>.source.json`
+(apps/desktop/src-tauri/src/packs/store.rs lines 62 and 66). The script's add check wanted 1 entry and so printed
+"add FAIL" for a pack that the screen shows Added, From GitHub and Ready. Counted as packs: 2 entries / 2 per pack =
+1 pack stored after the add, 0 after Remove, 0 after the keyless add. The add's screen conditions (an "Added <name>
+<version>" line, a "From GitHub" line, a "Ready" line) all held: see step 2 above. Corrected result: add PASS;
+landing lists it PASS; remove off settings PASS; remove off landing PASS; keyless add refused PASS.
+The real pull test (real_pull.txt) separately asserts exactly 1 stored, offered pack (`only_pack`).
