@@ -245,6 +245,10 @@ const SECTIONS = {
   "sha": "421ce601b535",
   "text": "### E5.10 — The smoke runner's launch does not fail while the app is alive (discovered by E5.MC)\nThe incident key `ui-smoke-cold-build-launch-timeout` fired 3 times in Run B (E5.5 once, E5.MC twice;\n`python3 scripts/retro.py summary --since 2026-12-07T13:23:41Z --json`, `incidents.by_recurrence_key`): `driver.sh\nlaunch` ends with `App process exited before a window titled 'Codex' appeared`, while its own next lines say the\napp process is alive and list its window under the start title. It happened on the first launch after a Rust\nsource change (the dev binary is built again) and on a launch while the box held 3 cargo processes. Each firing\nloses one smoke run and leaves the app running. More than twice is a missing mechanism (`AGENTS.md` rule 8).\n**Write scope:** `apps/desktop/.claude/skills/run-desktop/driver.sh`; `apps/desktop/scripts/ui-smoke/run.mjs` and\n`lib/**`; `docs/testing/test-inventory.*`. Lane `import`, Run C, before the next screen card.\n**Acceptance:** a test drives the launch wait against a stand-in process that shows its window title late: it\nfails before the change with that line and passes after; `node scripts/ui-smoke/run.mjs --only landing-render`\npasses 3 times in a row, each started right after `touch apps/desktop/src-tauri/src/main.rs`; a launch that does\nfail leaves no app process (`pgrep` count 0, quoted). **RED:** the stand-in test fails with the line above."
  },
+ "E5.11": {
+  "sha": "a12d6c636647",
+  "text": "### E5.11 — The desktop test targets build on Windows (discovered by E5.7)\n`apps/desktop/src-tauri/tests/packaged_resources.rs` line 14 imports `std::os::unix::fs::symlink` with no `cfg`, so\n`cargo test --locked` in `apps/desktop/src-tauri` stops on `windows-latest` with `error[E0433]: cannot find unix in os`\nbefore any test runs (run 47941313095, job 147055248786). E5.7's workflow runs `--bin codex-desktop packs::` to step\nround it; no Windows run reaches the desktop crate's integration tests. **Write scope:**\n`apps/desktop/src-tauri/tests/packaged_resources.rs`; `.github/workflows/pack-key-tests.yml` (drop `--bin\ncodex-desktop`); `docs/testing/test-inventory.*`. Lane `import`, Run C.\n**Acceptance:** a `windows-latest` run of `.github/workflows/pack-key-tests.yml` with `cargo test --locked packs::`\nshows 0 failed and the same `N passed` as Linux; Linux's `packaged_resources` test still passes. **RED:** the\nWindows job of run 47941313095 fails with the `E0433` line above."
+ },
  "E6.1": {
   "sha": "a2c0d35a4e70",
   "text": "### E6.1 — The adapter and the save (`save`)\n`apps/desktop/src-tauri/src/packs/character.rs` *new*; the commands of `technical-design.md §7.7`; the save\nenvelope's `pack` object (D-13); warning rows for missing records.\n**Acceptance:** tests: save and load a pack character; load it after the pack drops a record it uses → a warning\nrow; an old save of each existing system still loads (R-9)."
@@ -264,6 +268,10 @@ const SECTIONS = {
  "E6.5": {
   "sha": "e5e9c8ffb6b1",
   "text": "### E6.5 — End to end with Pack A (`gate`)\nA test that pulls Pack A `v0.2.0` with `PACK_A_REPO`/`PACK_A_TOKEN`, makes a character through every Pack A step\nby a scripted choice list, and prints it; a CI job runs it with the secrets.\n**Acceptance:** the test passes locally and in the PR check; with the secrets unset it fails (R-12); the printed\ntext holds no number that is not an explanation row (a test compares)."
+ },
+ "E6.6": {
+  "sha": "fb206ec1bbcc",
+  "text": "### E6.6 — The sheet tab on the pack character's screen (discovered by E6.3)\nE6.3's `PackSheetTab` (`apps/desktop/src/packs/PackSheetTab.tsx`) takes the rows, the picks, the pack's layout and\nthe pack's records (kind, name, text). `PackView` (`apps/desktop/src-tauri/src/packs/character.rs`) carries the rows\nand the character but not the layout or the records, and no screen hosts the tab: the pack tiles on the landing\nscreen open nothing (E6.2 builds the screens). This card gives the tab its inputs from Rust (the layout read from the\nstored pack, as `pack_print` reads it, and the records the `list` and `rule_text` pieces name) and puts the tab on\nthe pack character's screen.\n**Acceptance:** a desktop test: `pack_load_character` (or one command beside it) returns the example pack's layout\nand records; a UI smoke row opens the example character's sheet tab and the screen shows the Stamina row's value and\nits part (quoted); the R-7 audit on added lines is clean."
  },
  "E6.MC": {
   "sha": "89151877e21b",
@@ -594,6 +602,16 @@ const REDS = A.reds || {
  },
  "E4.4": {
   "cmd": "git -C \"$(cat ~/.config/codex/pack_a_dir)\" rev-parse -q --verify refs/tags/v0.2.1 >/dev/null 2>&1",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E5.11": {
+  "cmd": "grep -qs \"cfg(unix)\" apps/desktop/src-tauri/tests/packaged_resources.rs",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E6.6": {
+  "cmd": "test \"$(grep -rl PackSheetTab apps/desktop/src | grep -v \"PackSheetTab\\.\" | wc -l)\" != 0",
   "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
  }

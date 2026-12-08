@@ -298,5 +298,15 @@
   "cmd": "git -C \"$(cat ~/.config/codex/pack_a_dir)\" rev-parse -q --verify refs/tags/v0.2.1 >/dev/null 2>&1",
   "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E5.11": {
+  "cmd": "grep -qs \"cfg(unix)\" apps/desktop/src-tauri/tests/packaged_resources.rs",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E6.6": {
+  "cmd": "test \"$(grep -rl PackSheetTab apps/desktop/src | grep -v \"PackSheetTab\\.\" | wc -l)\" != 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
  }
 }

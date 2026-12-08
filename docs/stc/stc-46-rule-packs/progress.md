@@ -133,6 +133,8 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
 | E3.6 | 2026-12-07 Run C | `grep -qs 'part("cap"' crates/formula-sheet/src/rows.rs` | 1 | (no output: the thing the check looks for is absent) |
 | E4.4 | 2026-12-07 Run C | `test -s docs/stc/stc-46-rule-packs/artifacts/epic_4/E4.4_cycle_receipt.md` | 1 | (no output: the thing the check looks for is absent) |
 | E4.4 | 2026-12-07 Run C, second run | `git -C "$(cat ~/.config/codex/pack_a_dir)" rev-parse -q --verify refs/tags/v0.2.1 >/dev/null 2>&1` | 1 | (no output: the thing the check looks for is absent) |
+| E5.11 | 2026-12-07 Run C, third and fourth runs | `grep -qs "cfg(unix)" apps/desktop/src-tauri/tests/packaged_resources.rs` | 1 | (no output: the thing the check looks for is absent) |
+| E6.6 | 2026-12-07 Run C, third and fourth runs | `test "$(grep -rl PackSheetTab apps/desktop/src \| grep -v "PackSheetTab\." \| wc -l)" != 0` | 1 | (no output: the thing the check looks for is absent) |
 
 ## Operator replies
 
