@@ -48,6 +48,36 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
 
 **Run B closed 2026-12-07** (E3.MC, E4.MC, E5.MC `complete`; 19 of 19; checked by the lead from `git log origin/tranche-46`, the receipts, the board and the lane trees). Report, the 1.5 rule and the 7-day rule: `artifacts/epic_0/run-plan.md §9`. **The 1.5 rule fires (Run C: 6 → 16 cards): dispatch is stopped until the operator replies** (`## Operator questions`). Resume receipt: `artifacts/epic_3/runB_resume_receipt.md`. Next: Run C, a new session, a new run, `START=E6.1`.
 
+**Run C PAUSED 2026-12-07 at 20:45 by the operator** ("pause this run. WE are about out of fable credits. we will resume on Wednesday morning"). See `## Pause`.
+
+## Pause
+
+Run C is paused, not closed. Resume: Wednesday 2026-12-09, a new session, a new Workflow run (`runTag: rC3`), `START=E5.10`.
+
+- **Stopped:** the lead stopped run `rC` (`wf_c797e04e-618`) with the task stop. It is never resumed. Run `rC2`
+  (`wf_c2377e2c-e2c`) had returned: E4.4 `complete`.
+- **Board:** 12 of 18 Run C cards `complete`; open: E5.10, E5.11, E6.2, E6.5, E6.6, E6.MC
+  (`awk -F'|' '$10 ~ /^ C *$/ {n++; if ($5 ~ /^ complete *$/) c++; else o=o $2} END{print c" of "n"; open:"o}' docs/stc/stc-46-rule-packs/kanban.md`).
+  Run C went from 16 to 18 cards (E5.11 found by E5.7, E6.6 by E6.3): 1.13, under 1.5. `origin/tranche-46` at `ff930fb9aa` plus this commit.
+- **E5.10 was stopped in the middle of its turn.** Lane tree `.worktrees/stc46-import` holds its work: 1 local commit
+  that is not pushed (`57ac2a3646`, the driver's launch wait) and 1 folder that is not tracked
+  (`docs/stc/stc-46-rule-packs/artifacts/epic_5/e5.10/`, 12 files: RED and GREEN logs, 3 smoke runs, `verify_quick.log`).
+  No receipt, no board row. The lead did not write in that tree. The next E5.10 agent keeps that work, checks it,
+  runs what is not finished (the quick verify was running through the door on a guest when the stop came), writes
+  the receipt and pushes. The 5 other lane trees: 0 dirty lines, 0 commits not pushed
+  (`git -C .worktrees/stc46-<lane> status --porcelain | awk 'END{print NR}'`; `git -C .worktrees/stc46-<lane> rev-list --count origin/tranche-46..HEAD`).
+- **Order at resume** (the board holds it): lane `import`: E5.10, then E5.11. Lane `character`: E6.2 (after E5.10),
+  E6.6, E6.5 (pulls Pack A `v0.2.1`; holds `gate`), E6.MC (after every other Run C card). The `only` list:
+  E5.10, E5.11, E6.2, E6.6, E6.5, E6.MC. The REDs of all six are in `reds.json`; re-run them before the dispatch.
+- **Owed by the lead:** the return check (`workflow-instruction.md §2.2`; `python3 scripts/receipt_return_check.py`)
+  on 11 of the 12 complete cards; only E4.4 was checked. Then, at the Run C close: the Run C report, the Run D
+  estimate, the two rules, the resume receipt, the memory note.
+- **Left on the box:** the lock folder `$HOME/cargo-target/stc46-locks` is empty; build folders kept:
+  `stc46-character`, `stc46-import`, `stc46-main` (`ls $HOME/cargo-target | awk '/stc46/'`); 0 cargo processes at the stop.
+- **On Wednesday STC-47 starts again too:** it shares the 3 cargo slots and both guests.
+- **Does not cover:** the lead ran no test; the 12 `complete` rows are the cards' own claims except E4.4. The 1.5 rule
+  reply for Run C is still the lead's reading of the launch prompt (`## Operator replies`).
+
 ## Dispatch log
 
 (One row per dispatched card: card, time, the RED command, its exit code and failing line.)
