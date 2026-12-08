@@ -153,8 +153,14 @@ LAUNCH_TIMEOUT_SECS="${RUN_DESKTOP_LAUNCH_TIMEOUT:-900}"
 # when the pattern appears in the command it is running; requiring the
 # candidate's own environ to carry our DISPLAY, and its executable name to be
 # a codex binary, excludes both that and every sibling agent's app.
+#
+# The environment is read whole before it is searched. `tr < environ | grep -q`
+# under `pipefail` was false whenever grep matched and quit while tr still had
+# bytes to write (tr dies of SIGPIPE): a live app read as gone for one sample,
+# and the window wait then reported it exited (retro key
+# ui-smoke-cold-build-launch-timeout; scripts/ui-smoke/lib/launchWindowWait.test.mjs).
 our_app_pids() {
-  local pid comm
+  local pid comm environ
   {
     pgrep -x "$APP_BIN_NAME" 2>/dev/null || true
     pgrep -f "target/debug/codex" 2>/dev/null || true
@@ -162,7 +168,8 @@ our_app_pids() {
     [[ -n "$pid" && "$pid" != "$$" ]] || continue
     comm="$(cat "/proc/$pid/comm" 2>/dev/null || true)"
     case "$comm" in *codex*) ;; *) continue ;; esac
-    if tr '\0' '\n' < "/proc/$pid/environ" 2>/dev/null | grep -qx "DISPLAY=:$DISPLAY_NUM"; then
+    environ="$(tr '\0' '\n' < "/proc/$pid/environ" 2>/dev/null || true)"
+    if grep -qx "DISPLAY=:$DISPLAY_NUM" <<<"$environ"; then
       echo "$pid"
     fi
   done
@@ -290,6 +297,17 @@ cmd_launch() {
      >"$LOG_FILE" 2>&1 &
   local tauri_pid=$!
 
+  # Written now, not on success: the EXIT trap's `cmd_stop` reaps only what the
+  # state file names, so a launch that failed used to leave tauri dev, the dev
+  # server and the app running. WINDOW_ID is added once the window is found.
+  cat > "$STATE_FILE" <<EOF
+DISPLAY_NUM=$DISPLAY_NUM
+XVFB_PID=$xvfb_pid
+TAURI_PID=$tauri_pid
+APP_ROOT=$app_root
+DATA_ROOT=$DATA_ROOT
+EOF
+
   # Readiness is checked by polling for the actual binary process, NOT by
   # grepping the log file: `npx tauri dev` relays cargo's output through
   # something PTY-like, and when that's redirected to a file (as here) the
@@ -360,14 +378,7 @@ cmd_launch() {
     exit 1
   fi
 
-  cat > "$STATE_FILE" <<EOF
-DISPLAY_NUM=$DISPLAY_NUM
-XVFB_PID=$xvfb_pid
-TAURI_PID=$tauri_pid
-WINDOW_ID=$window_id
-APP_ROOT=$app_root
-DATA_ROOT=$DATA_ROOT
-EOF
+  echo "WINDOW_ID=$window_id" >> "$STATE_FILE"
 
   trap - EXIT INT TERM
 
@@ -456,13 +467,26 @@ cmd_logs() {
   tail -n "${1:-60}" "$LOG_FILE"
 }
 
+# Every descendant of $1, deepest first, listed before anything is killed.
+# `pkill -P` reached only children: `npx tauri dev` puts the dev server and the
+# app two or more levels down, and they outlived a stop.
+descendant_pids() {
+  local child
+  for child in $(pgrep -P "$1" 2>/dev/null || true); do
+    descendant_pids "$child"
+    echo "$child"
+  done
+}
+
 cmd_stop() {
   if [ -f "$STATE_FILE" ]; then
     # shellcheck disable=SC1090
     source "$STATE_FILE"
     if [ -n "${TAURI_PID:-}" ]; then
-      pkill -9 -P "$TAURI_PID" 2>/dev/null || true
-      kill -9 "$TAURI_PID" 2>/dev/null || true
+      local pid
+      for pid in $(descendant_pids "$TAURI_PID") "$TAURI_PID"; do
+        kill -9 "$pid" 2>/dev/null || true
+      done
     fi
     kill_our_codex_processes
     [ -n "${XVFB_PID:-}" ] && kill -9 "$XVFB_PID" 2>/dev/null || true
