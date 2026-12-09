@@ -82,6 +82,14 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
 - **Does not cover:** the lead ran no test; the 12 `complete` rows are the cards' own claims except E4.4. The 1.5 rule
   reply for Run C is still the lead's reading of the launch prompt (`## Operator replies`).
 
+## Run C closed (the lead, 2026-12-09)
+
+Run C is `complete`: 23 of 23 cards
+(`awk -F'|' '$10 ~ /^ C *$/ {n++; if ($5 ~ /^ complete *$/) c++} END{print c" of "n}' docs/stc/stc-46-rule-packs/kanban.md`).
+The report and the Run D estimate: `artifacts/epic_0/run-plan.md §10`. The resume receipt:
+`artifacts/epic_6/runC_resume_receipt.md`. The 1.5 rule and the 7-day rule do not fire. Next: Run D in a new
+session, `START=E7.1` (E7.1 – E7.5, lane `main`). No run is live.
+
 ## Dispatch log
 
 (One row per dispatched card: card, time, the RED command, its exit code and failing line.)
