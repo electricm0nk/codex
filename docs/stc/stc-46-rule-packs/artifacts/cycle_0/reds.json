@@ -333,5 +333,30 @@
   "cmd": "grep -rqs \"'pack_load_character'\" apps/desktop/src --include=*.ts --include=*.tsx",
   "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E7.1": {
+  "cmd": "test -f docs/retro/rule-packs-retrospective.md && grep -qs rule-packs-retrospective docs/stc/stc-46-rule-packs/references/README.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E7.2": {
+  "cmd": "test \"$(awk '/STC-46 INTERIM NOTES/' docs/stc/stc-46-rule-packs/release-notes.md | awk 'END{print NR}')\" = 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E7.3": {
+  "cmd": "test -f docs/architecture/rule-packs.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E7.4": {
+  "cmd": "test -s docs/stc/stc-46-rule-packs/artifacts/epic_7/E7.4_cycle_receipt.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E7.5": {
+  "cmd": "test -s docs/stc/stc-46-rule-packs/artifacts/epic_7/E7.5_cycle_receipt.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
  }
 }

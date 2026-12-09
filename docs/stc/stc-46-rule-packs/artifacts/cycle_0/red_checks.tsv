@@ -65,3 +65,8 @@ E3.7	test -s docs/stc/stc-46-rule-packs/artifacts/epic_3/E3.7_cycle_receipt.md
 E0.10	python3 scripts/receipt_return_check.py docs/stc/stc-46-rule-packs/artifacts/epic_2/E2.10_cycle_receipt.md 071495d4b4^ 071495d4b4
 E6.7	grep -rqs "'pack_print'" apps/desktop/src --include=*.ts --include=*.tsx
 E6.8	grep -rqs "'pack_load_character'" apps/desktop/src --include=*.ts --include=*.tsx
+E7.1	test -f docs/retro/rule-packs-retrospective.md && grep -qs rule-packs-retrospective docs/stc/stc-46-rule-packs/references/README.md
+E7.2	test "$(awk '/STC-46 INTERIM NOTES/' docs/stc/stc-46-rule-packs/release-notes.md | awk 'END{print NR}')" = 0
+E7.3	test -f docs/architecture/rule-packs.md
+E7.4	test -s docs/stc/stc-46-rule-packs/artifacts/epic_7/E7.4_cycle_receipt.md
+E7.5	test -s docs/stc/stc-46-rule-packs/artifacts/epic_7/E7.5_cycle_receipt.md

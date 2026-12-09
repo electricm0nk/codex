@@ -182,6 +182,11 @@ session, `START=E7.1` (E7.1 – E7.5, lane `main`). No run is live.
 | E0.10 | 2026-12-09 Run C, fifth run | `python3 scripts/receipt_return_check.py docs/stc/stc-46-rule-packs/artifacts/epic_2/E2.10_cycle_receipt.md 071495d4b4^ 071495d4b4` | 1 | REFUSED: file outside the closure list and not named as a fence exit: docs/packs/safety.md |
 | E6.7 | 2026-12-09 Run C, sixth run | `grep -rqs "'pack_print'" apps/desktop/src --include=*.ts --include=*.tsx` | 1 | (no output: the thing the check looks for is absent) |
 | E6.8 | 2026-12-09 Run C, sixth run | `grep -rqs "'pack_load_character'" apps/desktop/src --include=*.ts --include=*.tsx` | 1 | (no output: the thing the check looks for is absent) |
+| E7.1 | 2026-12-09 Run D | `test -f docs/retro/rule-packs-retrospective.md && grep -qs rule-packs-retrospective docs/stc/stc-46-rule-packs/references/README.md` | 1 | (no output: the thing the check looks for is absent) |
+| E7.2 | 2026-12-09 Run D | `test "$(awk '/STC-46 INTERIM NOTES/' docs/stc/stc-46-rule-packs/release-notes.md \| awk 'END{print NR}')" = 0` | 1 | (no output; the count of sentinel lines is 1, not 0) |
+| E7.3 | 2026-12-09 Run D | `test -f docs/architecture/rule-packs.md` | 1 | (no output: the thing the check looks for is absent) |
+| E7.4 | 2026-12-09 Run D | `test -s docs/stc/stc-46-rule-packs/artifacts/epic_7/E7.4_cycle_receipt.md` | 1 | (no output: the thing the check looks for is absent) |
+| E7.5 | 2026-12-09 Run D | `test -s docs/stc/stc-46-rule-packs/artifacts/epic_7/E7.5_cycle_receipt.md` | 1 | (no output: the thing the check looks for is absent) |
 
 ## Operator replies
 
