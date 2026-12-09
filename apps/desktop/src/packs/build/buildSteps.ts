@@ -1,4 +1,6 @@
 import { invoke } from '@tauri-apps/api/core';
+import type { SavedSheetPdf } from '../../boundary/saveSheetPdf';
+import type { PrintPaper } from '../../settings/printPaper';
 import type { PackRecord, PackRow, SheetLayout } from '../packStore';
 
 /**
@@ -128,4 +130,16 @@ export interface SheetInputs {
 
 export function packSheetInputs(packId: string): Promise<SheetInputs> {
   return invoke<SheetInputs>('pack_sheet_inputs', { packId });
+}
+
+/** What `pack_print` takes (`PackPrintRequest`): with no `filePath` it writes a temp PDF; either way it opens the file. */
+export interface PackPrintRequest {
+  characterId: string;
+  paper: PrintPaper;
+  filePath?: string;
+}
+
+/** Save PDF or Print for a saved pack character; a refusal rejects with the command's error lines. */
+export function packPrint(request: PackPrintRequest): Promise<SavedSheetPdf> {
+  return invoke<SavedSheetPdf>('pack_print', { request });
 }

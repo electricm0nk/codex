@@ -1,4 +1,9 @@
 import { useEffect, useState } from 'react';
+import { save } from '@tauri-apps/plugin-dialog';
+import { hasTauriRuntime } from '../../boundary/runtime';
+import type { SavedSheetPdf } from '../../boundary/saveSheetPdf';
+import { printFileName } from '../../characterHub/PrintDialog';
+import { PRINT_PAPERS, getPrintPaper, isPrintPaper, type PrintPaper } from '../../settings/printPaper';
 import { errorLines } from '../packStore';
 import { PackSheetTab } from '../PackSheetTab';
 import { StepScreen } from './BuildPieces';
@@ -8,9 +13,11 @@ import {
   packApplyStep,
   packBuildSteps,
   packNewCharacter,
+  packPrint,
   packSaveCharacter,
   packSheetInputs,
   type BuildStep,
+  type PackPrintRequest,
   type PackView,
   type SheetInputs,
   type StepAnswer,
@@ -88,6 +95,7 @@ export function PackBuildScreen(props: { packId: string; packName: string; onClo
           {saved.errors.length ? ` ${saved.errors.length} value(s) could not be computed: ${saved.errors.join('; ')}` : ''}
         </p>
       ) : null}
+      {saved ? <PackPrintControls characterId={saved.character.character_id} displayLabel={saved.character.display_label} /> : null}
       {saved && sheet ? (
         <section aria-label="Sheet">
           <h3 style={{ margin: '0 0 0.5rem' }}>Sheet</h3>
@@ -108,6 +116,111 @@ export function PackBuildScreen(props: { packId: string; packName: string; onClo
       ) : steps?.length === 0 ? (
         <p style={{ margin: 0 }}>This pack has no build steps.</p>
       ) : null}
+    </section>
+  );
+}
+
+export interface PackPrintDeps {
+  hasRuntime: () => boolean;
+  /** Native save dialog; resolves `null` when the player dismisses it. */
+  save: (defaultFileName: string) => Promise<string | null>;
+  packPrint: (request: PackPrintRequest) => Promise<SavedSheetPdf>;
+}
+
+export type PackPrintOutcome =
+  | { kind: 'Saved' | 'Printed'; message: string }
+  | { kind: 'Cancelled' }
+  | { kind: 'Failed'; lines: string[] };
+
+/**
+ * Save PDF or Print a saved pack character through `pack_print` (technical-design §7.9): the
+ * command lays the sheet out by the pack's layout, writes the PDF and opens it. A refusal keeps the
+ * command's error lines.
+ */
+export async function runPackPrint(
+  action: 'save' | 'print',
+  target: { characterId: string; displayLabel: string },
+  paper: PrintPaper,
+  deps: PackPrintDeps,
+): Promise<PackPrintOutcome> {
+  if (!deps.hasRuntime()) return { kind: 'Failed', lines: ['Printing requires the desktop runtime.'] };
+  try {
+    if (action === 'print') {
+      const printed = await deps.packPrint({ characterId: target.characterId, paper });
+      return { kind: 'Printed', message: `Opened ${printed.filePath} in the PDF viewer. Print from there.` };
+    }
+    const filePath = await deps.save(printFileName(target.displayLabel));
+    if (!filePath) return { kind: 'Cancelled' };
+    const saved = await deps.packPrint({ characterId: target.characterId, paper, filePath });
+    return { kind: 'Saved', message: `Saved ${saved.filePath} (${saved.bytes} bytes) and opened it.` };
+  } catch (cause) {
+    return { kind: 'Failed', lines: errorLines(cause) };
+  }
+}
+
+const DESKTOP_PACK_PRINT_DEPS: PackPrintDeps = {
+  hasRuntime: hasTauriRuntime,
+  save: (defaultFileName) => save({ title: 'Save PDF', defaultPath: defaultFileName, filters: [{ name: 'PDF', extensions: ['pdf'] }] }),
+  packPrint,
+};
+
+export function PackPrintOutcomeView(props: { outcome: PackPrintOutcome | null }) {
+  const { outcome } = props;
+  if (!outcome || outcome.kind === 'Cancelled') return null;
+  if (outcome.kind === 'Failed') {
+    return (
+      <ul role="alert" style={{ color: 'var(--color-danger, #c0392b)', margin: 0 }}>
+        {outcome.lines.map((line) => (
+          <li key={line}>{line}</li>
+        ))}
+      </ul>
+    );
+  }
+  return (
+    <p role="status" style={{ margin: 0, overflowWrap: 'anywhere' }}>
+      {outcome.message}
+    </p>
+  );
+}
+
+/** The saved screen's print controls: the paper (from Settings, changeable for this print), Save PDF and Print. */
+export function PackPrintControls(props: { characterId: string; displayLabel: string; deps?: PackPrintDeps }) {
+  const deps = props.deps ?? DESKTOP_PACK_PRINT_DEPS;
+  const [paper, setPaper] = useState<PrintPaper>(getPrintPaper);
+  const [busy, setBusy] = useState<'save' | 'print' | null>(null);
+  const [outcome, setOutcome] = useState<PackPrintOutcome | null>(null);
+
+  async function run(action: 'save' | 'print') {
+    setBusy(action);
+    setOutcome(null);
+    try {
+      setOutcome(await runPackPrint(action, props, paper, deps));
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  return (
+    <section aria-label="Print" style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+      <div style={{ alignItems: 'center', display: 'flex', gap: '0.5rem' }}>
+        <label style={{ alignItems: 'center', display: 'flex', gap: '0.5rem' }}>
+          Paper
+          <select aria-label="Paper" value={paper} onChange={(e) => isPrintPaper(e.target.value) && setPaper(e.target.value)}>
+            {PRINT_PAPERS.map((p) => (
+              <option key={p.value} value={p.value}>
+                {p.label}
+              </option>
+            ))}
+          </select>
+        </label>
+        <button type="button" disabled={busy !== null} onClick={() => void run('save')}>
+          {busy === 'save' ? 'Saving…' : 'Save PDF'}
+        </button>
+        <button type="button" disabled={busy !== null} onClick={() => void run('print')}>
+          {busy === 'print' ? 'Printing…' : 'Print'}
+        </button>
+      </div>
+      <PackPrintOutcomeView outcome={outcome} />
     </section>
   );
 }
