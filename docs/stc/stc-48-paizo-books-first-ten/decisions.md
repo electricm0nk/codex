@@ -1,0 +1,77 @@
+---
+title: STC-48 — decisions
+artifact_type: decisions
+bundle_id: STC-48
+date: 2026-12-09
+---
+
+# STC-48 — decisions
+
+Operator rulings are quoted. Lead choices are marked **(lead)** and the operator may overturn any of them.
+
+**D-1. The board is YouTrack, not `kanban.md`.** Operator, 2026-12-07: card status lives only in YouTrack; the repo keeps the
+proof (receipts, test results). An agent moves its card to `In Progress` at the start and `Done` at the end; it asks with
+`needs-todd`. The goal was *"far superior visibility into our actions"* and is stated as loose and experimental. The overlay
+rule is in `stc-codex-overlay` section 1. Consequence: this package has `youtrack.md` and no `kanban.md`.
+
+**D-2. Intake cards become work cards at package build.** Operator, 2026-12-07: *"I would expect these to get converted into a
+working set as determined by the agent building the package."* Intake cards (type `Feature`, tag `STC-NN-intake`) stay as the
+operator's list and keep their history. Work cards (type `Task`, subtask of `CODEX-1`) are what runs. A work card links
+`relates to` each intake card it serves; an intake card is **closed (`Done`) as soon as its work cards are made**, with a comment that names them (operator, 2026-12-09: intake cards stay off the board in the first ruling; on the board is fine, but they close when the execution cards are created). The operator moves an intake
+card between packages by changing its tag.
+
+**D-3. The ten books are the ten largest by record count (lead; operator: "A, keep them", 2026-12-09).** Command, with the
+six kinds summed per book: `awk -F'\t' '$1=="paizo"&&$4=="none"{print $7+$8+$9+$10+$11+$12"\t"$3}' docs/stc/stc-45-abilities-feedback/artifacts/epic_0/book-census.tsv | sort -k1,1nr -k2,2 | head -10`.
+The census counts files and not records, and does not count traits, deities, domains, templates or companions
+(`stc-45-abilities-feedback/artifacts/epic_0/E0.5_cycle_receipt.md`, "Does not cover"). The ranking is therefore an estimate;
+E0.2 re-derives it. **The ten are fixed**: if E0.2 would change the ranking, E0.2 reports it and the set stays.
+
+**D-4. Paizo OGL only; the license default (operator, 2026-12-09).** *"Only the ones that are not OGL"* go in a private repo;
+OGL publishers may live in this repo but must use the pack model, which is not ready before STC-46 is done and more likely
+not until a few releases later. For the license sort: if the result is unclear and the data is already in PCGen, treat it as
+OGL; exclude only on something very obvious in the PCGen files; data sets users add to PCGen that PCGen does not ship are not
+OGL. For this package: nothing from another publisher is ingested.
+
+**D-5. Heroes of Golarion stays; its OGL page is not checked (operator, 2026-12-09).** Its PCGen file has no `ISOGL:YES` flag
+(the other nine have it) but carries the OGL text. *"Keep it, do not check the book's OGL page first, just roll with it."*
+A record under a third-party copyright line follows the existing rule: it is left out.
+
+**D-6. Launch waits for STC-47 to be merged (lead).** The book tools live only on branch `tranche-47`:
+`git cat-file -e origin/develop:scripts/book_onboarding_check.py` fails, and `git merge-base --is-ancestor 7da9ca6a6a
+origin/develop` says no; `git branch -r --contains 7da9ca6a6a` lists only `origin/tranche-47` and three `origin/stc47/*`
+lane branches (2026-12-09). STC-47's card E4.11 is the first real use of them and is `todo` on that branch.
+STC-48 shares files with STC-47 (the book table, the count pins); two packages writing them at once is the failure the
+overlay forbids. E0.1 checks the gate with commands.
+
+**D-7. The ten book cards run one after the other, in this order (lead):** Adventurer's Armory (equipment only, proves the
+path), Technology Guide, Monster Hunter's Handbook, Animal Archive (races), Martial Arts Handbook, Advanced Class Origins,
+Occult Origins, Haunted Heroes Handbook, Heroes of Golarion, Blood of the Beast (largest, 832 changes to records of other
+books). Reason: every book writes the same shared files, and `data/sheet_rules/_*` are rewritten by the converter. The
+operator said speed is not the aim.
+
+**D-8. Model tiers (lead).** Per the operator's global rule of 2026-09-29: Opus 5.5 is the standard workhorse; Sonnet 5.5 for
+well-specified mechanical work; Haiku 4.5 for narrow housekeeping. Book cards and the independent check: `opus`. Preflight,
+census, the full run, the closure scan, architecture docs: `sonnet`. Sweep, PR, graphify: `haiku`. Every `agent()` call sets
+its `model` on the same line.
+
+**D-9. The cloud run is shelved (operator, 2026-12-09).** The idea (low-priority, conflict-free work running quietly in the
+cloud) waits for the pack model. Paizo books in this repo are not conflict-free: each touches shared files.
+
+**D-10. The two legacy wire values go last and need the testers (operator rulings of 2026-12-02 and 2026-12-06).** They are
+intake items 1 and 3 of the old `stc-48-intake.md`. Precondition: the testers are on 0.45 or newer; **not met on 2026-12-06**.
+E4.1 and E4.2 check it and, if unmet, ask with `needs-todd`. They sit after the books so a waiting question stops only the
+tail (`workflow-instruction.md §8`).
+
+**D-11. `needs-todd` stops what depends on the card, not the whole run (lead; this reads the chassis rule narrowly).** The
+chassis says a filed blocker "pauses the bundle". Here a question stops every card that depends on the blocked card
+(`youtrack.md §3`) and the closure; a card with no dependency on it continues. It authorises no cycle to go past the blocked
+card. If the operator wants the full pause, say so and `workflow-instruction.md §8` changes.
+
+**D-12. Names (lead).** The repo is public. The package names the Paizo books the way the existing data folders do. No other
+publisher or game is named; PF and SF are allowed. `scripts/name_term_guard.py --scan-stdin` runs on the package diff before
+the commit.
+
+**D-13. Closed bundles are not reopened.** Faults found in STC-45, STC-46 or STC-47 work become cards here or in the open
+package that owns the file (`stc-lifecycle-routing`).
+
+**D-14. The YouTrack process is itself a result of this run (operator, 2026-12-09).** The operator asked for a special note: document how the YouTrack process works, or does not work, in the retrospective log, for discussion after the run. Mechanism, not a warning: every agent logs a retro event `note` with tag `youtrack` each time a YouTrack step works, fails, needs a workaround, or costs time (`workflow-instruction.md §2.6` step 8); the lead's reconcile logs its fixes the same way; E5.2 has a required section built from those events; E5.1 fails if the section is missing.
