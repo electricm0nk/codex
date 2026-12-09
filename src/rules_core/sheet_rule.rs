@@ -2726,10 +2726,21 @@ pub fn offer_open(package: &SheetRulePackage, held: &HeldSet, facts: &CharacterF
 /// Whether the held `chooser`'s offer may take `option`: the option set selects it, and the set's
 /// own condition (`requires`) and the option's own gate (`applies`) include this character,
 /// evaluated as the option (the test the held set's choice step applies before it holds a pick).
+/// An option already held is tested the same way, as the candidate it was before its pick, so a
+/// saved pick stays offered (its own +1 to a "taken < 1" var another rule declares does not count).
 pub fn offer_option_includes(package: &SheetRulePackage, held: &HeldSet, facts: &CharacterFacts, chooser: &SheetRule, option: &SheetRule) -> bool {
     let Some(offer) = chooser.offers.as_ref() else { return false };
     let via = held.rules.get(&chooser.id).cloned().unwrap_or_default();
     let ctx = EvalContext { holder_class: via.holder_class, spell_level: via.spell_level.unwrap_or(0), item_tags: Vec::new() };
+    let before_pick;
+    let held = if held.rules.contains_key(&option.id) {
+        let mut h = held.clone();
+        h.rules.remove(&option.id);
+        before_pick = h;
+        &before_pick
+    } else {
+        held
+    };
     let self_ev = Evaluator::new(package, held, facts, ctx).evaluating(&option.id);
     offer_selects(offer, option) && self_ev.applies(&offer_requires(offer)).includes() && self_ev.applies(&option.applies).includes()
 }
