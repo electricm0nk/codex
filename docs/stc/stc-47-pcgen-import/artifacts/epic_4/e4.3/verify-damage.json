@@ -1,0 +1,18 @@
+{"lens":"refute-damage","card":"E4.3","read_sha":{"tranche-47":"cadb95e2e152277945eacd6349cf35546397ee97","stc47/e4.3":"7808bb3f8e390436d2b820f6113bf150740f8ded","code_sha":"84ff6e3ed123034d257433fe8880b1684c4744fc"},
+"refuted":false,
+"points":[],
+"checked":[
+ {"claim":"only pf1_adapter.rs code changed; no fence exit","evidence":"git diff --name-only origin/tranche-47...origin/stc47/e4.3: 1 code file (pf1_adapter.rs) + 5 package/retro docs","cmd":"git diff --name-only origin/tranche-47...origin/stc47/e4.3"},
+ {"claim":"no test weakened","evidence":"0 removed #[test]/assert lines; #[test] count 59 -> 61","cmd":"git diff origin/tranche-47...origin/stc47/e4.3 -- apps | awk '/^-.*#\\[test\\]|^-.*assert/{n++} END{print n+0}'; awk '/#\\[test\\]/{n++} END{print n}' on both revisions of pf1_adapter.rs"},
+ {"claim":"comparison twin unchanged","evidence":"refused-row producer is pcg_import_parity_desktop.rs:469 (desktop resolve path, ids only); first fix reordered pf_goldielocks ids (desktop-full.log panic at :527), in-place fix keeps committed row; desktop-full-2.log: 1338 passed 0 failed, no FAILED line","cmd":"awk '/test result:|FAILED|panicked/' $HAND/logs/desktop-full-2.log $HAND/logs/desktop-full.log"},
+ {"claim":"sheet/load/recompute/create/import twins read the same list","evidence":"all 6 non-test callers (pf1_adapter.rs:1150; character_hub.rs:2347,2444,3059,8716; recomputeCharacter.rs:115) consume resolve_unified_pilot_snapshot's Err verbatim; no non-test consumer indexes diagnostics by position","cmd":"git grep -n resolve_unified_pilot_snapshot origin/stc47/e4.3 -- apps/desktop/src-tauri/src; git grep -n 'diagnostics\\[0\\]\\|diagnostics\\.first()' origin/stc47/e4.3 -- apps/desktop/src apps/desktop/src-tauri/src"},
+ {"claim":"newly-run corpus computations cannot panic for refused inputs","evidence":"no unwrap/expect/panic/index in compute_combat_baseline_from_corpus or compute_selected_skill_modifiers_from_corpus (src/rules_core/pilot_compute_corpus.rs:505-1198); full desktop suite + slow tier 277/277 green","cmd":"git show origin/stc47/e4.3:src/rules_core/pilot_compute_corpus.rs | awk 'NR>=505&&NR<=1198' | awk '/unwrap\\(\\)|expect\\(|panic!|unreachable!/'"},
+ {"claim":"slow tier green","evidence":"slow tier desktop: 277 of 277 listed tests passed (228+24+24+1 over the Running lines)","cmd":"tail -1 $HAND/logs/desktop-slow.log"},
+ {"claim":"saved shapes / other systems / stubs","evidence":"no saved-shape type touched; Starfinder and Pack B branches do not call the function; no stub strings added","cmd":"git diff origin/tranche-47...origin/stc47/e4.3 -- apps"},
+ {"claim":"lead's RED inverts after fix; name scan clean","evidence":"RED check exit 0 on branch; name-terms: stdin 415 lines, 0 hits","cmd":"test -z \"$(awk '/if other_diagnostics_present/' <branch pf1_adapter.rs>)\"; git diff origin/tranche-47...origin/stc47/e4.3 | python3 -I scripts/name_term_guard.py --scan-stdin --token-shapes"}
+],
+"non_refuting_notes":[
+ "Receipt prose: 'differences-import.tsv: 1 refused row (the same build)' is wrong: that row is sf_mechanic_drone (a companion-file refusal), not pf_goldielocks (git grep -n 'refused: ' origin/stc47/e4.3 -- tests/fixtures/pcg_characters/). Damages no surface.",
+ "Behaviour beyond the card: a build refused for another reason now also gets a corpus combat/skill line appended when the headless list had none (e.g. duplicated chassis line, scout Q3). Covered by green suites; not measured over local samples or the operator file (receipt states this).",
+ "Not checked here: package_name_guard (needs a tree; read-only stage), local-only sample comparisons."
+]}

@@ -175,6 +175,19 @@ pub struct CustomRecord {
     pub price_gp: Option<f64>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub container_capacity_lbs: Option<f64>,
+    /// The numbers the engine reads off a worn custom item (`CustomBonusDto`): an own armour's or
+    /// shield's `+N` (E4.9). Left out: a text record, as before.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub bonuses: Vec<CustomBonus>,
+}
+
+/// One number a custom item states (`character_custom.rs` `CustomBonusDto`).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CustomBonus {
+    pub target: String,
+    pub bonus_type: String,
+    pub value: i32,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]

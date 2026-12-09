@@ -44,7 +44,8 @@ use codex::saved_character::local_store::SavedCharacterStore;
 
 const CUSTOM_FILE_NAME: &str = "custom.json";
 const MAX_ENTRIES: usize = 200;
-const MAX_NAME: usize = 120;
+/// Q-E1.7-7 (`decisions.md §2.5`): a player-made item keeps its whole name; the sheet wraps it.
+const MAX_NAME: usize = 400;
 const MAX_DESCRIPTION: usize = 10_000;
 const MAX_STATS: usize = 40;
 const MAX_STAT_TEXT: usize = 400;
@@ -1281,6 +1282,107 @@ mod tests {
         for roll in 1..=10 {
             let result = HpMethod::RandomHalfFloor.level_up_result(10, None, |_| roll).unwrap();
             assert_eq!(result, roll.max(5), "a roll of {roll}");
+        }
+    }
+
+    /// Q-E1.7-7 (`decisions.md §2.5`): a created item with a 154-character name saves whole, and the
+    /// printed Gear block carries every word of it, wrapped over more than one line (its first and
+    /// last word print at two heights). Typst raises no diagnostic.
+    #[test]
+    #[ignore = "slow"]
+    fn custom_item_long_name_prints_whole_and_wrapped() {
+        use crate::print::{render_sheet_pdf_at_root, Paper, PrintRequest, PrintSections};
+        let app_data = seeded("long-name");
+        let aldric = app_data.join("characters").join("00000000-0000-0000-0000-000000000001");
+        let name = format!("Firstword{} Lastword", " wrapped".repeat(17));
+        assert_eq!(name.chars().count(), 154);
+        let request = CreateCustomItemRequest {
+            character_id: "00000000-0000-0000-0000-000000000001".to_owned(),
+            name: name.clone(),
+            description: String::new(),
+            weight_lbs: Some(1.0),
+            price_gp: None,
+            container_capacity_lbs: None,
+            slot: None,
+            saved_at: "2026-12-07T00:00:00Z".to_owned(),
+            price_mode: crate::character_hub::PriceMode::Cashless,
+        };
+        let created = create_custom_item_at_root(&aldric, &request).expect("a long name is created");
+        assert!(matches!(created, CreateCustomItemResponse::Created { .. }), "{created:?}");
+        assert_eq!(load_character_custom_at_root(&aldric).unwrap().equipment.last().map(|record| record.name.clone()), Some(name.clone()), "the saved name is whole");
+        let printed = PrintRequest { paper: Paper::A4, sections: Some(PrintSections::FIRST_TIME), campaigns: Vec::new() };
+        let rendered = render_sheet_pdf_at_root(&aldric, &printed).expect("the sheet renders");
+        assert!(rendered.warnings.is_empty(), "Typst reports no diagnostics: {:?}", rendered.warnings);
+        let raw = pdf_extract::extract_text_from_mem(&rendered.pdf).expect("the PDF's text extracts");
+        let bare: String = raw.split_whitespace().collect();
+        let gear = &bare[bare.find("GearItem").expect("the Gear block")..bare.find("MoneyPP").expect("the Money block")];
+        let whole: String = name.split_whitespace().collect();
+        assert!(gear.contains(&whole), "the Gear block prints the whole name: {gear}");
+        // The extracted text joins a wrapped cell into one line, so the wrap is read from where each
+        // word sits: the name's first and last word print at two heights, in the Gear block and in
+        // the Custom block alike.
+        let doc = pdf_extract::Document::load_mem(&rendered.pdf).expect("the PDF parses");
+        let mut words = WordHeights::default();
+        pdf_extract::output_doc(&doc, &mut words).expect("the PDF's words extract");
+        words.flush();
+        let at = |wanted: &str| words.words.iter().filter(|(word, ..)| word.contains(wanted)).map(|(_, page, y)| (*page, *y)).collect::<Vec<_>>();
+        let (first, last) = (at("Firstword"), at("Lastword"));
+        assert_eq!((first.len(), last.len()), (2, 2), "the name prints twice (Gear, Custom)");
+        for (first, last) in first.iter().zip(&last) {
+            assert!(first.0 == last.0 && (first.1 - last.1).abs() > 1.0, "the name wraps: first word at {first:?}, last at {last:?}");
+        }
+        std::fs::remove_dir_all(&app_data).ok();
+    }
+
+    /// Each word of a PDF with its page and the height it prints at.
+    #[derive(Default)]
+    struct WordHeights {
+        words: Vec<(String, u32, f64)>,
+        page: u32,
+        word: String,
+        y: f64,
+    }
+
+    impl WordHeights {
+        fn flush(&mut self) {
+            if !self.word.is_empty() {
+                self.words.push((std::mem::take(&mut self.word), self.page, self.y));
+            }
+        }
+    }
+
+    impl pdf_extract::OutputDev for WordHeights {
+        fn begin_page(&mut self, page: u32, _: &pdf_extract::MediaBox, _: Option<(f64, f64, f64, f64)>) -> Result<(), pdf_extract::OutputError> {
+            self.flush();
+            self.page = page;
+            Ok(())
+        }
+        fn end_page(&mut self) -> Result<(), pdf_extract::OutputError> {
+            self.flush();
+            Ok(())
+        }
+        fn output_character(&mut self, trm: &pdf_extract::Transform, _: f64, _: f64, _: f64, text: &str) -> Result<(), pdf_extract::OutputError> {
+            if text.trim().is_empty() || (!self.word.is_empty() && (trm.m32 - self.y).abs() > 1.0) {
+                self.flush();
+            }
+            if !text.trim().is_empty() {
+                if self.word.is_empty() {
+                    self.y = trm.m32;
+                }
+                self.word.push_str(text.trim());
+            }
+            Ok(())
+        }
+        fn begin_word(&mut self) -> Result<(), pdf_extract::OutputError> {
+            Ok(())
+        }
+        fn end_word(&mut self) -> Result<(), pdf_extract::OutputError> {
+            self.flush();
+            Ok(())
+        }
+        fn end_line(&mut self) -> Result<(), pdf_extract::OutputError> {
+            self.flush();
+            Ok(())
         }
     }
 

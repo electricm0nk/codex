@@ -83,6 +83,7 @@ export function buildStarfinderCreationRequest(
       featPicks: draft.choices.featPicks.map((pick) => ({ ...pick })),
       spells: draft.choices.spells.map((spell) => ({ ...spell })),
       gear: draft.choices.gear.map((gear) => ({ ...gear, modifiers: [...gear.modifiers] })),
+      ...(draft.choices.skillRanks ? { skillRanks: draft.choices.skillRanks.map((r) => ({ ...r })) } : {}),
     },
   };
 }
