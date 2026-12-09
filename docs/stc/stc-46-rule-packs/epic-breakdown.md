@@ -191,6 +191,22 @@ a failed send with the disk under the limit resets once and the command then run
 the disk free does not reset; a guest with a cargo process is not reset; the `Ran N tests` line is quoted.
 **RED:** the first case fails: the door runs the command here and resets nothing.
 
+### E0.10 — The return check passes a card that wrote only the files its card names (discovered by E2.11)
+`scripts/files_you_own.py` lists the files that depend on a symbol or a path, and not the path itself. So a card that
+writes exactly the files its card text names fails E0.7's check: `python3 scripts/receipt_return_check.py
+docs/stc/stc-46-rule-packs/artifacts/epic_2/E2.10_cycle_receipt.md 071495d4b4^ 071495d4b4` prints 3 `REFUSED` lines
+(`crates/codex-pack/src/lib.rs`, `docs/packs/formulas.md`, `docs/packs/safety.md`), all three inside E2.10's write
+scope. E2.11 and E3.7 passed only because each agent added its own file to the list by hand. A control that refuses
+correct work gets worked round. The fix, one of: the closure listing prints each path it was given (a file that
+exists) at the top of its output; or the return check also accepts a path the listing's arguments named. The check
+must still refuse a file the card did not name. **Write scope:** `scripts/files_you_own.py`;
+`scripts/receipt_return_check.py`; their tests under `scripts/tests/`; `docs/testing/test-inventory.*` (purpose
+text). No `gate` file. Lane `main`, Run C.
+**Acceptance:** a test: a planted card whose commit touches only a path it named passes (exit 0) with no hand edit of
+its list; the same card with one more, unnamed file is refused (exit non-zero); the `Ran N tests` line is quoted;
+E0.7's three planted cases still hold. The receipt says what the check prints for E2.10's own commit and why.
+**RED:** the first case fails: the named path is refused.
+
 ### E0.P — Run plan
 `artifacts/epic_0/run-plan.md`: per run, cards, lanes, a time projection from E0.3's timings.
 **Acceptance:** every card in exactly one run; projection per run with its command.

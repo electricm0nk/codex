@@ -169,6 +169,7 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
 | E6.6 | 2026-12-07 Run C, third and fourth runs | `test "$(grep -rl PackSheetTab apps/desktop/src \| grep -v "PackSheetTab\." \| wc -l)" != 0` | 1 | (no output: the thing the check looks for is absent) |
 | E2.11 | 2026-12-09 Run C, fourth run | `test -s docs/stc/stc-46-rule-packs/artifacts/epic_2/E2.11_cycle_receipt.md` | 1 | (no output: the thing the check looks for is absent) |
 | E3.7 | 2026-12-09 Run C, fourth run | `test -s docs/stc/stc-46-rule-packs/artifacts/epic_3/E3.7_cycle_receipt.md` | 1 | (no output: the thing the check looks for is absent) |
+| E0.10 | 2026-12-09 Run C, fifth run | `python3 scripts/receipt_return_check.py docs/stc/stc-46-rule-packs/artifacts/epic_2/E2.10_cycle_receipt.md 071495d4b4^ 071495d4b4` | 1 | REFUSED: file outside the closure list and not named as a fence exit: docs/packs/safety.md |
 
 ## Operator replies
 

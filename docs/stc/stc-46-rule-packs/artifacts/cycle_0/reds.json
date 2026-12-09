@@ -318,5 +318,10 @@
   "cmd": "test -s docs/stc/stc-46-rule-packs/artifacts/epic_3/E3.7_cycle_receipt.md",
   "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E0.10": {
+  "cmd": "python3 scripts/receipt_return_check.py docs/stc/stc-46-rule-packs/artifacts/epic_2/E2.10_cycle_receipt.md 071495d4b4^ 071495d4b4",
+  "exit": 1,
+  "line": "REFUSED: file outside the closure list and not named as a fence exit: docs/packs/safety.md"
  }
 }

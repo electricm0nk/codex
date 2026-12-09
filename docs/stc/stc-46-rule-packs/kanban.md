@@ -42,6 +42,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E0.7 | A returned receipt with a gap that names no card, or a write outside its closure list, is refused | sonnet | complete | E4.MC | main | no | — | C | `artifacts/epic_0/E0.7_cycle_receipt.md` / `5fb77daf97` |
 | E0.8 | A cargo command at the limit waits or is refused | sonnet | complete | E0.6 | main | no | — | C | `artifacts/epic_0/E0.8_cycle_receipt.md` / `429a3faf19` (SHA added by the lead, 2026-12-09) |
 | E0.9 | The door resets a guest that is out of disk | sonnet | complete | E0.6 | main | no | — | C | `artifacts/epic_0/E0.9_cycle_receipt.md` / `0004e3b8e0` (SHA added by the lead, 2026-12-09) |
+| E0.10 | The return check passes a card that wrote only the files its card names | sonnet | todo | E0.7 | main | no | — | C | — |
 | E1.1 | Manifest and record schemas, rules 1.0 | opus | complete | E0.P | rules | no | — | A | `artifacts/epic_1/E1.1_cycle_receipt.md` |
 | E1.2 | Formula grammar | opus | complete | E1.1 | rules | no | — | A | `artifacts/epic_1/E1.2_cycle_receipt.md` |
 | E1.3 | Build-step schema and the screen pieces | opus | complete | E1.1 | rules | no | — | A | `artifacts/epic_1/E1.3_cycle_receipt.md` |
@@ -93,7 +94,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E6.4 | The print | opus | complete | E6.3 | character | 1 | — | C | `artifacts/epic_6/E6.4_cycle_receipt.md` / `69a429ae15` + `e0ad9f9e18`; desktop full 1606 passed 0 failed + 30 print goldens (incl. ignored) on test-01 |
 | E6.5 | End to end with Pack A, local and in CI | opus | todo | E6.2, E6.4, E4.MC, E6.6 | character | 1 | gate | C | — |
 | E6.6 | The sheet tab on the pack character's screen | opus | todo | E6.2, E6.3 | character | 1 | — | C | — |
-| E6.MC | Merge check E6; R-13 against the baseline | fable | todo | E6.5, E6.6, E0.7, E0.8, E0.9, E2.10, E3.6, E4.4, E5.7, E5.8, E5.9, E5.10, E5.11, E2.11, E3.7 | character | all | — | C | — |
+| E6.MC | Merge check E6; R-13 against the baseline | fable | todo | E6.5, E6.6, E0.7, E0.8, E0.9, E2.10, E3.6, E4.4, E5.7, E5.8, E5.9, E5.10, E5.11, E2.11, E3.7, E0.10 | character | all | — | C | — |
 | E7.1 | Final scan, retrospective, sweep | fable | todo | E6.MC | main | all | — | D | — |
 | E7.2 | Release notes and pointer | sonnet | todo | E7.1 | main | no | — | D | — |
 | E7.3 | Architecture docs | opus | todo | E7.2 | main | no | — | D | — |
