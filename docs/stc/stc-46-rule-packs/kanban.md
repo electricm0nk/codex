@@ -87,7 +87,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E5.8 | A pack is added from GitHub with a key, and removed, on the real screen | opus | complete | E5.MC, E4.MC | import | 1 | — | C | `artifacts/epic_5/E5.8_cycle_receipt.md` / (this commit); 5 of 5 screen checks, real pull 1 passed with 1 pack stored |
 | E5.9 | The rule-set id type is read from the tiles | sonnet | complete | E5.MC | import | no | landing | C | `artifacts/epic_5/E5.9_cycle_receipt.md` / `80d3fd4df7` (SHA added by the lead, 2026-12-09); awk 1 -> 0 lines; typecheck clean; 234/234 frontend files |
 | E5.10 | The smoke runner's launch does not fail while the app is alive | opus | complete | E5.MC | import | 1 | — | C | `artifacts/epic_5/E5.10_cycle_receipt.md` / `86c0d7c8ee`; stand-in late-title test RED->GREEN; landing-render 3 of 3 after touch main.rs; failed launch leaves 0 app processes |
-| E5.11 | The desktop test targets build on Windows | sonnet | todo | E5.7 | import | 1 | — | C | — |
+| E5.11 | The desktop test targets build on Windows | sonnet | complete | E5.7 | import | 1 | gate | C | `artifacts/epic_5/E5.11_cycle_receipt.md` / `35cb05fa2f`; run 48299122656 |
 | E6.1 | The adapter and the save | opus | complete | E3.MC, E5.MC | character | 1 | save | C | `artifacts/epic_6/E6.1_cycle_receipt.md` / `7db4d2359a` + `14acf52d88`; desktop full 1604 passed 0 failed on test-02 |
 | E6.2 | The build screens | opus | todo | E6.1, E5.10 | character | no | — | C | — |
 | E6.3 | The sheet tab | opus | complete | E6.1, E3.6 | character | no | — | C | `artifacts/epic_6/E6.3_cycle_receipt.md` / `0cc8031435`; frontend 234/234 files passed on test-02; discovered E6.6 |
