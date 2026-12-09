@@ -151,7 +151,74 @@
       "host": "local (test-01 held, test-02 held)",
       "log": "/home/ubuntu/cargo-target/stc47-handoff/B2/e4.13n3/logs/accept-npm.log",
       "door_result": "20261209T143911Z-168391"
+    },
+    {
+      "stage": "b3-red-lead",
+      "sha": "1a90ff96c820448b8a58d15c7585cb6cac31c243",
+      "command": "git fetch -q origin && git merge-base --is-ancestor origin/stc47/e4.13n3 origin/tranche-47",
+      "exit": 1,
+      "line": "(no output: the card's commits are not on tranche-47)",
+      "host": "local: git check, not a test run"
+    },
+    {
+      "stage": "b3-red",
+      "sha": "1dd5088c0f plus the uncommitted RED tests",
+      "command": "scripts/run_tests.sh -- bash -c 'cd apps/desktop/src-tauri && cargo test --locked --bin codex-desktop player_made_item'",
+      "exit": 101,
+      "line": "test result: FAILED. 0 passed; 2 failed (print_sf_player_made_item_prints_whole_name_wrapped: 'the block: [\"Identity\", ...]' at sf1e.rs:401; starfinder_load_carries_player_made_items_whole: 'the whole name' left: None at sf_adapter.rs:1313)",
+      "host": "local (test-01 sync failed: guest disk full)",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e4.13n3/logs/red-cargo.log",
+      "door_result": "20261209T185812Z-2292020"
+    },
+    {
+      "stage": "b3-red",
+      "sha": "1dd5088c0f plus the uncommitted RED test",
+      "command": "apps/desktop/node_modules/.bin/tsx src/characterHub/starfinderSheet.test.ts",
+      "exit": 1,
+      "line": "Error: the list is shown",
+      "host": "local (one tsx script, not cargo)",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e4.13n3/logs/red-sheet.log"
+    },
+    {
+      "stage": "b3-clippy",
+      "sha": "working tree before 948bf800c0 (same .rs content as 781dd6e07a but one doc-comment line)",
+      "command": "cd apps/desktop/src-tauri && cargo clippy --locked --tests",
+      "exit": 0,
+      "line": "Finished `dev` profile; 0 warning lines (awk '/^warning|^error/')",
+      "host": "local",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e4.13n3/logs/clippy-desktop.log"
+    },
+    {
+      "stage": "b3-verify",
+      "sha": "781dd6e07a0b8a8eec33ae1fe5e69e9a996f3b0f",
+      "command": "scripts/run_tests.sh -- bash -c 'cd apps/desktop/src-tauri && cargo test --locked --no-fail-fast'",
+      "exit": 0,
+      "line": "bin: test result: ok. 1347 passed; 0 failed; 232 ignored; 6 result lines, 0 FAILED, 1590 passed in sum",
+      "host": "local (test-01 held, test-02 held)",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e4.13n3/logs/verify-desktop.log",
+      "door_result": "20261209T191441Z-2446930"
+    },
+    {
+      "stage": "b3-verify",
+      "sha": "781dd6e07a0b8a8eec33ae1fe5e69e9a996f3b0f",
+      "command": "scripts/run_tests.sh -- bash -c 'cd apps/desktop && npm ci && npm run typecheck && npm test'",
+      "exit": 0,
+      "line": "231/231 test files passed. (starfinderSheet: 4 seeds, 212 engine rows rendered, each = its row)",
+      "host": "local (test-01 held, test-02 held)",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e4.13n3/logs/verify-npm.log",
+      "door_result": "20261209T191441Z-2446936"
+    },
+    {
+      "stage": "b3-look",
+      "sha": "3349832ddb",
+      "command": "RUN_TESTS_GUESTS= scripts/run_tests.sh -- bash -c 'cd apps/desktop && node scripts/ui-smoke/run.mjs --only import-pcg-sf-player-made-item,import-pcg-sf-player-made-item-opens --out $HAND/smoke'",
+      "exit": 0,
+      "line": "2/2 green, 0 red, 0 blocked, 0 manual, 0 not-run (M = 2 rows); real store UNTOUCHED",
+      "host": "local (local-only: reads $PCGEN_REPO_DIR)",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e4.13n3/logs/smoke.log",
+      "door_result": "20261209T192811Z-2549284"
     }
   ],
-  "sha_b2": "f453f9d922d0d50cc4d92e5f6694619b4709f440"
+  "sha_b2": "f453f9d922d0d50cc4d92e5f6694619b4709f440",
+  "sha_b3": "781dd6e07a0b8a8eec33ae1fe5e69e9a996f3b0f"
 }
