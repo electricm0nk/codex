@@ -1975,6 +1975,14 @@ pub(crate) mod tests {
                             // needs its resistance taken); a full slot's picks are replaced.
                             if child.picks.iter().filter(|p| p.slot_id == slot.slot_id).count() >= slot.count {
                                 child.picks.retain(|p| p.slot_id != slot.slot_id);
+                            } else if child.picks.iter().any(|p| p.slot_id == slot.slot_id) {
+                                // An added pick may gate on another slot's pick (greater resistance to an
+                                // energy needs resistance to it): every other empty option slot takes its first option.
+                                for other in found.slots.iter().filter(|s| s.kind == "option" && s.slot_id != slot.slot_id) {
+                                    if let Some(first) = other.options.first().filter(|_| !child.picks.iter().any(|p| p.slot_id == other.slot_id)) {
+                                        child.picks.push(SfPickDto { slot_id: other.slot_id.clone(), option_id: first.id.clone() });
+                                    }
+                                }
                             }
                             child.picks.push(SfPickDto { slot_id: slot.slot_id.clone(), option_id: option.id.clone() });
                             queue.push_back((child, held.clone()));
