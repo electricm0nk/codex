@@ -121,14 +121,11 @@ use super::description_completion::{feat_description_completion, ZeroMagnitudeRe
 use super::feat_effects::SelectedSkillRanks;
 use super::feat_prereqs::metamagic::{evaluate_metamagic_feat_prerequisites, resolve_metamagic_feat_effect};
 use super::rules_catalog::acg::{self, AcgClassId};
-use super::rules_catalog::acg::shaman_spell_list;
+#[cfg(test)]
 use super::rules_catalog::acg::hunter_spell_list;
 use super::rules_catalog::advanced_race_guide;
 use super::rules_catalog::apg::{self, ApgClassId};
 use super::rules_catalog::class_spell_levels;
-use super::rules_catalog::apg::alchemist_spell_list;
-use super::rules_catalog::apg::inquisitor_spell_list;
-use super::rules_catalog::apg::witch_spell_list;
 use super::rules_catalog::pathfinder_unchained::class_chassis::{self as pu_class_chassis, PuClassId};
 use super::rules_catalog::pathfinder_unchained::{
     barbarian_features, monk_features, rogue_features, summoner_features,
@@ -144,12 +141,12 @@ use crate::rules_core::pilot_compute::resolved_prose::{resolved_description, Dis
 use crate::rules_core::race_resolver::race_size_for_race_token;
 use crate::rules_core::size::SizeCategory;
 use super::rules_catalog::crb::class_tables::{ClassId, class_tables, good_saves_for};
-use super::rules_catalog::crb::paladin_spell_list;
+#[cfg(test)]
 use super::rules_catalog::crb::bard_spell_list;
-use super::rules_catalog::crb::cleric_spell_list;
+#[cfg(test)]
 use super::rules_catalog::crb::druid_spell_list;
+#[cfg(test)]
 use super::rules_catalog::crb::ranger_spell_list;
-use super::rules_catalog::crb::sorcerer_spell_list;
 use super::rules_catalog::crb::spell_list::{Pf1SchoolId, SPELL_LIST};
 use super::rules_catalog::crb::weapon_tables;
 use super::rules_catalog::RuleSetId;

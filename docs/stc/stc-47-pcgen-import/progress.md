@@ -43,6 +43,8 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
 | A5 | 2026-12-07 | `artifacts/cycle_0/workflow.js` | E0.P, E0.MC (2) | `wf_5e9eb535-27b` |
 | B1 | 2026-12-07 | `artifacts/cycle_0/workflow.js` | the 25 cards of Run B; note file `artifacts/cycle_0/lead-note-run-b.md`; 25 RED checks non-zero (`python3 -I artifacts/cycle_0/run_reds.py <the 25 ids>`) | `wf_1278a235-7b5` (the lead stopped it on 2026-12-07 at the operator's order; see `## Pause`) |
 | B2 | 2026-12-09 | `artifacts/cycle_0/workflow.js` | the 20 open cards of Run B (the operator: "resume stc-47"); 7 continue from their card branches (`## Pause`); E4.13n3's RED is now "its commits are not on `tranche-47`" (its old RED exits 0 after E4.13a's fold) | `wf_29801b12-4a7` |
+| B3 | 2026-12-09 | `artifacts/cycle_0/workflow.js` | E4.1, E4.2, E4.7, E4.13n3, E6.4a (5): the cards that stopped in B2 on a ruling, sent again with Q-6 and D-33 to D-36. It runs beside B2; the lock folders keep one writer per lane and per token | `wf_6c26604f-ea9` |
+| B4 | 2026-12-09 | `artifacts/cycle_0/workflow.js` | E4.7, E4.13n2, E4.13n4, E5.1, E5.2, E5.3, E5.4, E5.MC, E4.8, E4.11 (10): the cards run B2 left that do not wait on E4.2 or E6.4a. Run B2 ended with 1 card complete (E6.4b); run B3 closed E4.13n3 and E4.1 (D-37). New rulings D-37 to D-39 | `wf_c3123e46-675` (B2 was `wf_29801b12-4a7`, ended) |
 
 ## Pause (2026-12-07, operator's order)
 
@@ -270,3 +272,9 @@ The five pre-launch questions, `decisions.md §7` (Q-1 to Q-5), are **all answer
   Lead's reading: a standing order for this session. Every later run (B, C, D and any resend) is launched as a
   Workflow without a new question. It closes `workflow-instruction.md §1` item 3 for the whole session. If the run
   moves to a new session, that session reads this line and does not ask again unless the harness refuses the tool.
+- 2026-12-09 - "resume stc-47"
+  Lead's reading: the restart after the pause of 2026-12-07. Run B2 started.
+- 2026-12-09 - "1"
+  Lead's reading: the answer to Q-6 (`decisions.md §7.9`): the Sentinel's Fortitude save is good. E4.2 is sent again with it.
+- 2026-12-09 - "E4.13n3 close (run B3)"
+  Close stage: receipt completed, refuter verdicts copied to e4.13n3/, kanban row set to complete.

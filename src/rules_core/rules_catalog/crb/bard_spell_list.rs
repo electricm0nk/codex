@@ -20,13 +20,11 @@ pub fn bard_spell_level(spell_key: &str) -> Option<u8> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::rules_core::rules_catalog::acg::spell_list as acg_spell_list;
-    use crate::rules_core::rules_catalog::apg::spell_list as apg_spell_list;
-    use crate::rules_core::rules_catalog::crb::spell_list::SPELL_LIST;
 
     #[test]
     fn bard_spell_list_has_the_real_corpus_verified_count() {
-        assert_eq!(BARD_SPELL_LIST.len(), 264);
+        // STC-47 E4.1: the list carries every held book's rows (class/spell census), not only CRB/APG/ACG.
+        assert_eq!(BARD_SPELL_LIST.len(), 564);
     }
 
     /// Guards the book-scope widening (task #28). One anchor per ingested
@@ -60,10 +58,8 @@ mod tests {
     #[test]
     fn every_bard_spell_key_is_a_real_spell_list_entry() {
         for (key, _) in &*BARD_SPELL_LIST {
-            let known = SPELL_LIST.iter().any(|entry| entry.key == *key)
-                || apg_spell_list::SPELL_LIST.iter().any(|entry| entry.key == *key)
-                || acg_spell_list::SPELL_LIST.iter().any(|entry| entry.key == *key);
-            assert!(known, "{key} is not a real spell key in any ingested book");
+            let known = crate::rules_core::spell_resolver::spell_catalog_rows().iter().any(|row| row.key == *key);
+            assert!(known, "{key} is not a real spell key in any held book");
         }
     }
 
@@ -77,13 +73,14 @@ mod tests {
 
     #[test]
     fn level_distribution_matches_the_real_corpus_parse() {
+        // STC-47 E4.1: the list carries every held book's rows (class/spell census), not only CRB/APG/ACG.
         let count_at = |level: u8| BARD_SPELL_LIST.iter().filter(|(_, l)| *l == level).count();
-        assert_eq!(count_at(0), 19);
-        assert_eq!(count_at(1), 49);
-        assert_eq!(count_at(2), 61);
-        assert_eq!(count_at(3), 46);
-        assert_eq!(count_at(4), 34);
-        assert_eq!(count_at(5), 26);
-        assert_eq!(count_at(6), 29);
+        assert_eq!(count_at(0), 21);
+        assert_eq!(count_at(1), 116);
+        assert_eq!(count_at(2), 147);
+        assert_eq!(count_at(3), 102);
+        assert_eq!(count_at(4), 78);
+        assert_eq!(count_at(5), 52);
+        assert_eq!(count_at(6), 48);
     }
 }
