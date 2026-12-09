@@ -10,7 +10,7 @@
 # that answers ssh within 20 s, sends it the tree's HEAD commit (plus any uncommitted change, as a
 # snapshot commit) as a git bundle over ssh, runs the command there, and streams the output back. When
 # every guest is held or does not answer, the same command runs here at once, after the box has fewer
-# than 3 cargo processes. Either way the caller gets the command's real exit code, and one result file
+# than 3 cargo processes; every cargo the command then starts is counted again at its own start. Either way the caller gets the command's real exit code, and one result file
 # (host, guest, SHA, command, exit code, seconds, reason) is written under $RUN_TESTS_STATE/results.
 #
 # A guest keeps its checkout and build folder between runs. `--clean` wipes the guest first with its
@@ -304,12 +304,22 @@ else
 fi
 say "running here ($REASON)"
 waited=0
-while (( $(pgrep -x cargo | awk 'END{print NR}') >= MAX_CARGO )); do
+while (( $(pgrep -x "${CARGO_LIMIT_NAME:-cargo}" | awk 'END{print NR}') >= MAX_CARGO )); do
     (( waited >= LOCAL_WAIT )) && die "this box kept ${MAX_CARGO}+ cargo processes for ${LOCAL_WAIT} s; nothing was run" 75
-    sleep 60; waited=$(( waited + 60 ))
+    sleep 5; waited=$(( waited + 5 ))
 done
-# The slot is held here: a `cargo` function from scripts/compile-cache.sh must not wait for it again.
-( cd "$TREE" && CARGO_SLOT_HELD=1 exec "${CMD[@]}" ) 2>&1 | tee "$LOG"
+# The wait above only keeps a run from starting on a full box. The count that holds the limit is taken at
+# every cargo start: the command runs with a `cargo` stand-in first on PATH (scripts/compile-cache.sh), so
+# each cargo of a chain, and a cargo a script starts, waits for its own slot. A cargo start that finds none
+# within its wait exits 75, and so does the command if it passes that on.
+STANDIN=$(mktemp -d "$STATE/cargo-standin.XXXXXX") || die "cannot write $STATE"
+if ( CARGO_SLOT_ONLY=1 source "$(dirname -- "${BASH_SOURCE[0]}")/compile-cache.sh" && cargo_slot_standin "$STANDIN" ); then
+    PATH="$STANDIN:$PATH"
+else
+    say "no cargo on PATH: the command runs with no cargo stand-in"
+fi
+( cd "$TREE" && exec "${CMD[@]}" ) 2>&1 | tee "$LOG"
 RC=${PIPESTATUS[0]}
+rm -rf -- "$STANDIN"
 write_result local "" "$RC" "$REASON"
 exit "$RC"

@@ -282,7 +282,30 @@ stage_start() {
 }
 
 stage_pass() { PASS_NAMES+=("$1"); printf '    PASS  %s%s\n' "$1" "${2:+  ($2)}"; }
-stage_fail() { FAIL_NAMES+=("$1"); printf '    FAIL  %s%s\n' "$1" "${2:+  ($2)}"; }
+stage_fail() {
+    local why="${2:-}"
+    # A stage whose cargo never started for want of a slot says so by name: it is not a test failure.
+    if compgen -G "$CARGO_SLOT_MARK*" >/dev/null; then
+        rm -f -- "$CARGO_SLOT_MARK"*
+        SLOT_WAIT_NAMES+=("$1")
+        why="cargo slot wait ran out: ${RUN_TESTS_MAX_CARGO:-3} or more other cargo processes ran on this machine for the whole wait; not a test failure, run the stage again${why:+ — $why}"
+    fi
+    FAIL_NAMES+=("$1"); printf '    FAIL  %s%s\n' "$1" "${why:+  ($why)}"
+}
+
+# ---------------------------------------------------------------------------
+# The cargo limit inside a run
+# ---------------------------------------------------------------------------
+# The door (scripts/run_tests.sh) lets a run start on a box with a free slot. Between two stages the run
+# holds no cargo process, so another lane takes the slot and the next stage was one process too many (retro
+# key cargo-limit). So every cargo start of this run goes through the stand-in of scripts/compile-cache.sh,
+# first on PATH: a stage's own, the shard tool's, a script's (slow_tier.py). It waits for a slot on this
+# machine (a test guest or a CI runner counts its own processes), and when the wait runs out it leaves
+# $CARGO_SLOT_MARK and exits 75 without starting. A wait cut short from outside (a stage's `timeout`) leaves
+# its `.waiting` file, which stage_fail reads as the same thing.
+SLOT_WAIT_NAMES=()
+export CARGO_SLOT_MARK="$LOG_DIR/cargo-slot-wait-ran-out"
+cargo_slot_standin "$LOG_DIR/bin" && export PATH="$LOG_DIR/bin:$PATH"
 
 # Sums cargo's `test result: ok. N passed;` lines in a log.
 # Pure log parsing — never consulted to decide pass/fail on its own.
@@ -3050,6 +3073,9 @@ say "SUMMARY"
 say "  passed:  ${#PASS_NAMES[@]}  ${PASS_NAMES[*]:-}"
 if (( ${#FAIL_NAMES[@]} > 0 )); then
     say "  FAILED:  ${#FAIL_NAMES[@]}  ${FAIL_NAMES[*]}"
+fi
+if (( ${#SLOT_WAIT_NAMES[@]} > 0 )); then
+    say "  slot wait ran out: ${SLOT_WAIT_NAMES[*]}  (no cargo slot within the wait; not test failures; run these stages again)"
 fi
 
 if (( ${#NOTES[@]} > 0 )); then
