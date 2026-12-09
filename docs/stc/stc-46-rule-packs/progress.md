@@ -45,6 +45,7 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
 | C, second run (`runTag: rC2`) | 2026-12-07, after the operator's ruling (a) on E4.4; beside `rC`, which does not dispatch E4.4 again | `artifacts/cycle_0/workflow.js` at `5e0914c84d` | E4.4 (lane `packa`) | `wf_c2377e2c-e2c` |
 | C, third run (`runTag: rC3`) | 2026-12-09, after the pause; the operator: "Continue the run"; the six REDs run again, each exit 1 | `artifacts/cycle_0/workflow.js` at `ff930fb9aa` | E5.10, E5.11 (lane `import`); E6.2, E6.6, E6.5, E6.MC (lane `character`) | `wf_ee40a3e4-ada` |
 | C, fourth run (`runTag: rC4`) | 2026-12-09, beside `rC3` (no shared card, no shared lane) | `artifacts/cycle_0/workflow.js` at `da223f9c89` | E2.11 (lane `checker`), E3.7 (lane `engine`): the two cards of the lead's return check | `wf_a30d8c57-96d` |
+| C, fifth run (`runTag: rC5`) | 2026-12-09, after `rC4` returned (E2.11, E3.7 `complete`, checked by the lead); beside `rC3` | `artifacts/cycle_0/workflow.js` at `2771dc46e2` | E0.10 (lane `main`; found by E2.11) | `wf_0f0e7aa7-c84` |
 
 **Run A closed 2026-12-06** (E2.MC `complete`, `d3016afe29`; checked by the lead from `git log origin/tranche-46`, the receipt and the board). Report, the 1.5 rule and the 7-day rule: `artifacts/epic_0/run-plan.md §8` (no stop). Resume receipt: `artifacts/epic_2/runA_resume_receipt.md`. Next: Run B, a new session, a new run, `START=E3.1`; lane `packa` waits for Q-1 and Q-2 (Q-1 given 2026-12-07: lane `packa` starts with E4.1).
 
