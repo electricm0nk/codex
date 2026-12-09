@@ -170,6 +170,59 @@ fn a_die_in_a_number_field_is_one_error_and_a_die_in_a_derived_formula_passes() 
 }
 
 #[test]
+fn a_die_in_a_by_choice_formula_passes() {
+    // by_choice formulas are print text like the derived value's own formula.
+    let lines = planted("derived_value.json", |v| {
+        v[1]["by_choice"] = json!({
+            "step": "Calling",
+            "formulas": { "Ferryman": "d20 + NRV", "Lamplighter": "d6" }
+        });
+    });
+    assert_eq!(lines, Vec::<String>::new());
+    // The formulas are read as formulas, so the exemption is the die's alone.
+    let lines = planted("derived_value.json", |v| {
+        v[1]["by_choice"] = json!({ "step": "Calling", "formulas": { "Ferryman": "GRT +" } });
+    });
+    one_error_at(&lines, "derived_value.json", "by_choice/formulas/Ferryman");
+}
+
+#[test]
+fn a_lone_die_is_one_error_in_each_of_the_five_number_fields() {
+    for field in ["value", "cap", "minimum"] {
+        let lines = planted("derived_value.json", |v| {
+            let mut e = json!({ "target": "Stamina", "op": "add", "value": 1 });
+            e[field] = json!("d6");
+            v[1]["effects"] = json!([e]);
+        });
+        one_error_at(&lines, "derived_value.json", &format!("effects/0/{field}"));
+        assert!(lines[0].contains("die"), "{}", lines[0]);
+    }
+    let lines = planted("track.json", |v| v[0]["max"] = json!("d6"));
+    one_error_at(&lines, "track.json", "max");
+    let lines = planted("slot_container.json", |v| v[0]["slots"] = json!("d6"));
+    one_error_at(&lines, "slot_container.json", "slots");
+}
+
+#[test]
+fn a_die_in_an_effect_of_another_record_kind_is_one_error() {
+    let lines = planted("calling.json", |v| {
+        v[0]["effects"] = json!([{ "target": "Stamina", "op": "add", "value": "d6 + 1" }]);
+    });
+    one_error_at(&lines, "calling.json", "effects/0/value");
+    assert!(lines[0].contains("die"), "{}", lines[0]);
+}
+
+#[test]
+fn a_die_with_a_value_name_is_one_error_in_an_effect_value_and_a_track_max() {
+    let lines = planted("derived_value.json", |v| {
+        v[1]["effects"] = json!([{ "target": "Stamina", "op": "add", "value": "d20 + NRV" }]);
+    });
+    one_error_at(&lines, "derived_value.json", "effects/0/value");
+    let lines = planted("track.json", |v| v[0]["max"] = json!("d20 + NRV"));
+    one_error_at(&lines, "track.json", "max");
+}
+
+#[test]
 fn a_value_named_by_a_function_name_or_a_die_is_one_error() {
     for abbr in ["ceil", "d6"] {
         let lines = fourth_ability(abbr);
