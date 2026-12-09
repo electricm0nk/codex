@@ -18410,6 +18410,65 @@ mod tests {
         std::fs::remove_dir_all(&root).ok();
     }
 
+    /// Craft, Perform and Profession are one skill per specialty (`decisions.md §2.2`): ranks in
+    /// Perform (Dance) and Perform (Sing) are two skills, each its own `skill.total` row with its own
+    /// ranks, and the printed Skills block has a line for each. The saved list round-trips.
+    #[test]
+    fn perform_specialties_each_have_their_own_total_row_and_printed_line() {
+        let root = tempdir("perform-specialties-own-rows");
+        let envelope = level_up_test_envelope("race:human", 1);
+        SavedCharacterStore::save(&envelope, &root).expect("seed save should succeed");
+        count_grant(&root, "skill_points", 11);
+        let allocations = vec![
+            SkillAllocation { skill_id: "skill:perform_dance".to_owned(), ranks: 1 },
+            SkillAllocation { skill_id: "skill:perform_sing".to_owned(), ranks: 1 },
+        ];
+        let response = set_skill_allocations_at_root(&root, allocations.clone(), "2026-12-09T00:00:00Z").expect("set skill allocations");
+        assert!(matches!(response, CreateCharacterResponse::Saved { .. }), "{response:?}");
+        assert_eq!(SavedCharacterStore::load(&root).expect("reload").character_input.chosen.skill_allocations, allocations, "the new save round-trips");
+
+        let sheet = load_saved_character_at_root(&root).expect("loads");
+        let charisma = sheet.explanations.iter().find(|row| row.id == "skill.total.perform").expect("the untrained Perform row").value;
+        for specialty in ["perform_dance", "perform_sing"] {
+            let row = sheet.explanations.iter().find(|row| row.id == format!("skill.total.{specialty}")).unwrap_or_else(|| panic!("no skill.total.{specialty}"));
+            assert!(row.detail.starts_with("1 ranks; Charisma"), "{specialty}: {}", row.detail);
+            assert_eq!(row.value, charisma + 1, "{specialty}: one rank over the untrained Charisma total: {}", row.detail);
+        }
+        let held: Vec<(&str, u8)> = sheet.skill_allocations.iter().map(|allocation| (allocation.skill_id.as_str(), allocation.ranks)).collect();
+        assert_eq!(held, vec![("skill:perform_dance", 1), ("skill:perform_sing", 1)], "the load serves the saved list unchanged");
+
+        let request = crate::print::PrintRequest { paper: crate::print::Paper::A4, sections: Some(crate::print::PrintSections::FIRST_TIME), campaigns: Vec::new() };
+        let document = crate::print::sheet_document_at_root(&root, &request).expect("the document builds");
+        let skills = document.blocks.iter().find(|block| block.id == "skills").expect("the Skills block");
+        let labels: Vec<&str> = skills.rows.iter().map(|row| row.label.as_str()).collect();
+        for line in ["Perform (Dance)", "Perform (Sing)"] {
+            assert!(labels.contains(&line), "the printed Skills block has a line {line}: {labels:?}");
+        }
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// A save written before Craft, Perform and Profession were one skill per specialty holds its
+    /// ranks on the family id (`skill:perform`). It loads, and its ranks sit on the book's own
+    /// untrained record of that family (`skill:perform_untrained`), a specialty row of its own.
+    #[test]
+    fn an_old_save_with_ranks_on_one_perform_skill_loads_onto_one_specialty() {
+        let root = tempdir("old-save-one-perform-skill");
+        let mut envelope = level_up_test_envelope("race:human", 1);
+        envelope.character_input.chosen.skill_allocations = vec![
+            SkillAllocation { skill_id: "skill:perform".to_owned(), ranks: 1 },
+            SkillAllocation { skill_id: "skill:climb".to_owned(), ranks: 1 },
+        ];
+        SavedCharacterStore::save(&envelope, &root).expect("an old-shape save is written");
+
+        let sheet = load_saved_character_at_root(&root).expect("the old save loads");
+        let held: Vec<(&str, u8)> = sheet.skill_allocations.iter().map(|allocation| (allocation.skill_id.as_str(), allocation.ranks)).collect();
+        assert_eq!(held, vec![("skill:perform_untrained", 1), ("skill:climb", 1)], "the family's ranks sit on one specialty");
+        let row = |id: &str| sheet.explanations.iter().find(|row| row.id == id).unwrap_or_else(|| panic!("no {id}")).clone();
+        assert!(row("skill.total.perform_untrained").detail.starts_with("1 ranks; Charisma"), "{}", row("skill.total.perform_untrained").detail);
+        assert!(row("skill.total.perform").detail.starts_with("0 ranks; Charisma"), "the family row holds no rank: {}", row("skill.total.perform").detail);
+        std::fs::remove_dir_all(&root).ok();
+    }
+
     /// Mirrors `level_up_character_at_root`'s own "never persist an unproven
     /// build" proof: a mutation of a build the engine refuses for another reason
     /// must leave the on-disk envelope exactly as it was, not silently apply.
