@@ -43,6 +43,7 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
 | A5 | 2026-12-07 | `artifacts/cycle_0/workflow.js` | E0.P, E0.MC (2) | `wf_5e9eb535-27b` |
 | B1 | 2026-12-07 | `artifacts/cycle_0/workflow.js` | the 25 cards of Run B; note file `artifacts/cycle_0/lead-note-run-b.md`; 25 RED checks non-zero (`python3 -I artifacts/cycle_0/run_reds.py <the 25 ids>`) | `wf_1278a235-7b5` (the lead stopped it on 2026-12-07 at the operator's order; see `## Pause`) |
 | B2 | 2026-12-09 | `artifacts/cycle_0/workflow.js` | the 20 open cards of Run B (the operator: "resume stc-47"); 7 continue from their card branches (`## Pause`); E4.13n3's RED is now "its commits are not on `tranche-47`" (its old RED exits 0 after E4.13a's fold) | `wf_29801b12-4a7` |
+| B3 | 2026-12-09 | `artifacts/cycle_0/workflow.js` | E4.1, E4.2, E4.7, E4.13n3, E6.4a (5): the cards that stopped in B2 on a ruling, sent again with Q-6 and D-33 to D-36. It runs beside B2; the lock folders keep one writer per lane and per token | `wf_6c26604f-ea9` |
 
 ## Pause (2026-12-07, operator's order)
 
