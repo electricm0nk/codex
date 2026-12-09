@@ -1531,6 +1531,14 @@ pub(crate) mod tests {
         let ids: Vec<&str> = found.slots.iter().map(|s| s.slot_id.as_str()).collect();
         let greater = found.slots.iter().find(|s| s.slot_id == "core:ability:drone_mod_greater_resistance").unwrap_or_else(|| panic!("no greater resistance slot in {ids:?}"));
         assert_eq!(greater.options.iter().map(|o| o.id.as_str()).collect::<Vec<_>>(), ["core:ability:drone_greater_resistance_acid"]);
+        // Held, the pick stays among the mods slot's options, so the save keeps it and the slot can change it.
+        assert!(mods(&found).contains(&"core:ability:drone_mod_greater_resistance".to_owned()), "held greater resistance left the mods slot: {:?}", mods(&found));
+        let picks: Vec<SfPickDto> = ["resistance", "greater_resistance"]
+            .iter()
+            .map(|m| SfPickDto { slot_id: "core:companion_mod:drone#bonus3".into(), option_id: format!("core:ability:drone_mod_{m}") })
+            .collect();
+        let refused: Vec<String> = pick_problems(&picks, &found.slots).into_iter().map(|p| format!("{p:?}")).collect();
+        assert!(refused.is_empty(), "the save refuses the held picks: {refused:?}");
     }
 
     /// The technomancer's cache capacitor holds 1, 2 and 3 spells from 6th, 12th and 18th level (its

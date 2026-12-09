@@ -3533,6 +3533,38 @@ mod evaluate_tests {
         assert!(held.holds("core_rulebook:class_feature:taken_once"), "the picked option is held");
     }
 
+    /// The same shape once the option is held: re-checked for its slot (the save, a change of the
+    /// pick), the option reads the character before its pick, so it stays offered (0 < 1, not 1 < 1).
+    #[test]
+    fn a_held_option_stays_offered_by_its_gate_read_before_its_pick() {
+        let mut package = SheetRulePackage::new();
+        let mut declarer = rule_with_value(SheetValue::Text);
+        declarer.id = "core_rulebook:class_feature:declarer".into();
+        declarer.granted_by = vec![Grant { by: Granter::Class { id: "fighter".into(), at_level: 1 }, when: Applies::Always }];
+        declarer.offers = Some(Choice { id: "core_rulebook:class_feature:declarer".into(), count: Expr::Const(1), from: OptionSet::Rules { pool: "special_ability".into(), tags: vec![], requires: Applies::Always } });
+        package.insert_rule(declarer);
+        let mut option = rule_with_value(SheetValue::Text);
+        option.id = "core_rulebook:class_feature:taken_once".into();
+        option.applies = Applies::Compare { lhs: Expr::Var("vtaken".into()), op: Cmp::Lt, rhs: Expr::Const(1) };
+        package.insert_rule(option);
+        package.insert_var(VarTable {
+            var: "vtaken".into(),
+            label: String::new(),
+            declared_by: vec!["core_rulebook:class_feature:declarer".into()],
+            contributions: vec![VarContribution { rule_id: "core_rulebook:class_feature:taken_once".into(), expr: Expr::Const(1), bonus_type: None, when: Applies::Always }],
+            provenance: VarProvenance::default(),
+        });
+        package.finish();
+        let seed = HeldSeed { classes: vec![("fighter".into(), 1)], ..Default::default() };
+        let mut facts = CharacterFacts { level: 1, class_levels: vec![("fighter".into(), 1)], ..Default::default() };
+        facts.choices.insert("core_rulebook:class_feature:declarer".into(), vec![("core_rulebook:class_feature:taken_once".into(), "Taken once".into())]);
+        let held = held_set(&package, &seed, &facts);
+        assert!(held.holds("core_rulebook:class_feature:taken_once"), "the picked option is held");
+        let chooser = package.rule("core_rulebook:class_feature:declarer").unwrap();
+        let option = package.rule("core_rulebook:class_feature:taken_once").unwrap();
+        assert!(offer_option_includes(&package, &held, &facts, chooser, option), "the held option's own +1 closed its own slot (1 < 1)");
+    }
+
     /// SD-36 Epic F1 merge-readiness blocker 3: two DIFFERENT rule ids that are both held and
     /// both `print: true` can render the exact same visible line (real corpus shape: PF1 writes
     /// some class features' rule text ONCE, class-agnostic, and a class-scoped record explicitly
