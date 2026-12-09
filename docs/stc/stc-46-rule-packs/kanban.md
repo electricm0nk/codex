@@ -42,7 +42,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E0.7 | A returned receipt with a gap that names no card, or a write outside its closure list, is refused | sonnet | complete | E4.MC | main | no | — | C | `artifacts/epic_0/E0.7_cycle_receipt.md` / `5fb77daf97` |
 | E0.8 | A cargo command at the limit waits or is refused | sonnet | complete | E0.6 | main | no | — | C | `artifacts/epic_0/E0.8_cycle_receipt.md` / `429a3faf19` (SHA added by the lead, 2026-12-09) |
 | E0.9 | The door resets a guest that is out of disk | sonnet | complete | E0.6 | main | no | — | C | `artifacts/epic_0/E0.9_cycle_receipt.md` / `0004e3b8e0` (SHA added by the lead, 2026-12-09) |
-| E0.10 | The return check passes a card that wrote only the files its card names | sonnet | todo | E0.7 | main | no | — | C | — |
+| E0.10 | The return check passes a card that wrote only the files its card names | sonnet | complete | E0.7 | main | no | — | C | `artifacts/epic_0/E0.10_cycle_receipt.md` / `ef03eb864b` |
 | E1.1 | Manifest and record schemas, rules 1.0 | opus | complete | E0.P | rules | no | — | A | `artifacts/epic_1/E1.1_cycle_receipt.md` |
 | E1.2 | Formula grammar | opus | complete | E1.1 | rules | no | — | A | `artifacts/epic_1/E1.2_cycle_receipt.md` |
 | E1.3 | Build-step schema and the screen pieces | opus | complete | E1.1 | rules | no | — | A | `artifacts/epic_1/E1.3_cycle_receipt.md` |
