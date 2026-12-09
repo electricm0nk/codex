@@ -288,6 +288,7 @@ other Run C lanes go on.
 | E3.MC | 2026-12-07 | complete | (this commit); no code change; full verify at `47aab7f89a` | `artifacts/epic_3/E3.MC_cycle_receipt.md` |
 | E4.4 | 2026-12-07 | blocked-escalated | (this commit); Pack A read only at `v0.2.0` `9714c6ed2af1`, nothing written. Audits after the local commit: OK_NO_BUNDLE_TAGS; OK_NO_TOKENS · OK_NO_NOOP_HANDLERS · OK_NO_MOCK_LEAKS · OK_NO_WOULD_STRINGS; `name-terms` PASS; push-guard scan exit 0 | `artifacts/epic_4/E4.4_cycle_receipt.md` |
 | E2.10 | 2026-12-07 Run C | complete | `071495d4b4` + (this commit) | `artifacts/epic_2/E2.10_cycle_receipt.md` |
+| E2.11 | 2026-12-09 Run C | complete | `1b4cb77262` | `artifacts/epic_2/E2.11_cycle_receipt.md` |
 | E3.6 | 2026-12-07 | complete | `55962d2133` + (this commit). Audits after the local commit: OK_NO_BUNDLE_TAGS; OK_NO_TOKENS · OK_NO_NOOP_HANDLERS · OK_NO_MOCK_LEAKS · OK_NO_WOULD_STRINGS; `name-terms` PASS; push-guard scan exit 0 | `artifacts/epic_3/E3.6_cycle_receipt.md` |
 | E6.1 | 2026-12-07 Run C | complete | `7db4d2359a` + `14acf52d88` + (this commit); audits after the local commit: OK_NO_BUNDLE_TAGS; OK_NO_TOKENS · OK_NO_NOOP_HANDLERS · OK_NO_MOCK_LEAKS · OK_NO_WOULD_STRINGS; `name-terms` PASS; push-guard scan exit 0 | `artifacts/epic_6/E6.1_cycle_receipt.md` |
 | E4.4 (run `rC2`) | 2026-12-07 | complete | `802e56cbcf` + (this commit); Pack A `pack-rules-1` `8a31c1ad2e52` = tag `v0.2.1` (one `.codexpack` asset). Audits after the local commit: see the receipt | `artifacts/epic_4/E4.4_cycle_receipt.md` |

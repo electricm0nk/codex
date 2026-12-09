@@ -60,7 +60,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E2.8 | The checker refuses a die in an effect's `when` | opus | complete | E2.MC | checker | 1 | — | B | `artifacts/epic_2/E2.8_cycle_receipt.md` / `ee939b858a` |
 | E2.9 | The checker reads prose that opens with a scheme word as prose, not a web address | opus | complete | E2.MC | checker | 1 | — | B | `artifacts/epic_2/E2.9_cycle_receipt.md` / `a301e0491d` |
 | E2.10 | The checker refuses a die where the engine computes a number | opus | complete | E2.MC | checker | 1 | — | C | `artifacts/epic_2/E2.10_cycle_receipt.md` / `071495d4b4` |
-| E2.11 | The checker's die refusal is tested for a `by_choice` formula, a die alone and a second record kind | sonnet | todo | E2.10 | checker | 1 | — | C | — |
+| E2.11 | The checker's die refusal is tested for a `by_choice` formula, a die alone and a second record kind | sonnet | complete | E2.10 | checker | 1 | — | C | `artifacts/epic_2/E2.11_cycle_receipt.md` / `1b4cb77262` |
 | E2.MC | Merge check E2; closes Run A | fable | complete | E2.6, E2.7, E0.6, E1.MC | checker | all | — | A | `artifacts/epic_2/E2.MC_cycle_receipt.md` / `307e94f939` |
 | E3.1 | Formulas | opus | complete | E2.MC | engine | 1 | — | B | `artifacts/epic_3/E3.1_cycle_receipt.md` / `8d1734da14` |
 | E3.2 | Effects | opus | complete | E3.1 | engine | 1 | — | B | `artifacts/epic_3/E3.2_cycle_receipt.md` / `68c9c36be5` |
