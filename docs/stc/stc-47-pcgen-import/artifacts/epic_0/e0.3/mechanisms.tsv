@@ -62,7 +62,6 @@ armour-or-shield-bonus-of-an-item	E4.13d	the armour or shield part of AC is lowe
 item-spell-numbers	E4.13p	a worn item's spell (ring of feather falling, ring of freedom of movement, helm of telepathy, PCGen's Magic Item book) has no engine rows for caster level, DC and uses	sheet
 item-spell-not-imported	E4.13p	PCGen holds a worn item's spell and the import does not	import
 psionic-manifesting-numbers	E4.13q	a psionic class's powers known, per-day and DC numbers, caster level and concentration have no engine rows the comparison reads (power points are not slots)	sheet
-class-list-not-held-by-the-engine	E4.13h	PCGen lists the prepared caster's class list (book 0 at a level with no number known) and every spell of it reads absent: the engine holds no class list for the class (magus, antipaladin; `class_spell_list_entries` is None)	sheet
 class-list-spell-codex-lacks	E4.13h	PCGen's class list holds a spell the class list the app offers lacks at that level (druid, ranger, paladin; the cleric's two are domain spells PCGen adds to the class list); cause per spell not established by E0.3	sheet
 feat-target-not-resolved	E4.13g	both sides hold the feat; PCGen holds its chosen target (`feat.<feat>.<target>`) and the import's chooser holds none or another	import
 feat-target-only-codex-holds	E4.13g	both sides hold the feat; the import holds a chosen target PCGen's export does not list for it	import
