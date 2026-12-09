@@ -42,6 +42,7 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
 | A4 | 2026-12-07 | `artifacts/cycle_0/workflow.js` | E0.1, E0.4, E0.3, E0.P, E0.MC (5) | `wf_8bf50070-c41` |
 | A5 | 2026-12-07 | `artifacts/cycle_0/workflow.js` | E0.P, E0.MC (2) | `wf_5e9eb535-27b` |
 | B1 | 2026-12-07 | `artifacts/cycle_0/workflow.js` | the 25 cards of Run B; note file `artifacts/cycle_0/lead-note-run-b.md`; 25 RED checks non-zero (`python3 -I artifacts/cycle_0/run_reds.py <the 25 ids>`) | `wf_1278a235-7b5` (the lead stopped it on 2026-12-07 at the operator's order; see `## Pause`) |
+| B2 | 2026-12-09 | `artifacts/cycle_0/workflow.js` | the 20 open cards of Run B (the operator: "resume stc-47"); 7 continue from their card branches (`## Pause`); E4.13n3's RED is now "its commits are not on `tranche-47`" (its old RED exits 0 after E4.13a's fold) | `wf_29801b12-4a7` |
 
 ## Pause (2026-12-07, operator's order)
 
