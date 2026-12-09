@@ -43,6 +43,7 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
 | B, fourth run (`runTag: rB4`) | 2026-12-07, after `rB2` returned (E2.8 complete at `ee939b858a`, checked by the lead; E2.9 declined 3 times: each agent took a chat message as its task and did no work) | `artifacts/cycle_0/workflow.js` at `85c33efde2` | E2.9, with a note that the dispatch is the task | `wf_3de979cb-6ce` |
 | C (`runTag: rC`) | 2026-12-07, a new session, `START=E6.1`; the 1.5 rule reply recorded (`## Operator replies`) | `artifacts/cycle_0/workflow.js` at `e9b9cb7746` | E6.1 to E6.5, E6.MC (lane `character`); E5.7 to E5.10 (lane `import`); E0.7 to E0.9 (lane `main`); E2.10 (lane `checker`); E3.6 (lane `engine`); E4.4 (lane `packa`) | `wf_c797e04e-618` |
 | C, second run (`runTag: rC2`) | 2026-12-07, after the operator's ruling (a) on E4.4; beside `rC`, which does not dispatch E4.4 again | `artifacts/cycle_0/workflow.js` at `5e0914c84d` | E4.4 (lane `packa`) | `wf_c2377e2c-e2c` |
+| C, third run (`runTag: rC3`) | 2026-12-09, after the pause; the operator: "Continue the run"; the six REDs run again, each exit 1 | `artifacts/cycle_0/workflow.js` at `ff930fb9aa` | E5.10, E5.11 (lane `import`); E6.2, E6.6, E6.5, E6.MC (lane `character`) | `wf_ee40a3e4-ada` |
 
 **Run A closed 2026-12-06** (E2.MC `complete`, `d3016afe29`; checked by the lead from `git log origin/tranche-46`, the receipt and the board). Report, the 1.5 rule and the 7-day rule: `artifacts/epic_0/run-plan.md §8` (no stop). Resume receipt: `artifacts/epic_2/runA_resume_receipt.md`. Next: Run B, a new session, a new run, `START=E3.1`; lane `packa` waits for Q-1 and Q-2 (Q-1 given 2026-12-07: lane `packa` starts with E4.1).
 
@@ -52,7 +53,7 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
 
 ## Pause
 
-Run C is paused, not closed. Resume: Wednesday 2026-12-09, a new session, a new Workflow run (`runTag: rC3`), `START=E5.10`.
+**RESUMED 2026-12-09 by the operator ("Continue the run"): run `rC3`, `wf_ee40a3e4-ada`, in the same lead session.** Was: Run C is paused, not closed. Resume: Wednesday 2026-12-09, a new session, a new Workflow run (`runTag: rC3`), `START=E5.10`.
 
 - **Stopped:** the lead stopped run `rC` (`wf_c797e04e-618`) with the task stop. It is never resumed. Run `rC2`
   (`wf_c2377e2c-e2c`) had returned: E4.4 `complete`.
