@@ -11,7 +11,6 @@
 //! must keep all of its checks in a single `#[test]`.
 
 use std::fs;
-use std::os::unix::fs::symlink;
 use std::path::{Path, PathBuf};
 
 use codex::rules_core::class_census::{
@@ -21,6 +20,20 @@ use codex::rules_core::class_seeds::FIXTURE_RELATIVE_PATH;
 use codex::rules_core::equipment_types::{equipment_types, EQUIPMENT_TYPES_PATH};
 use codex::rules_core::record_vars::RECORD_VARS_PATH;
 use codex::rules_core::rest_text::{parse_rest_table, rest_table, REST_TABLE_PATH};
+
+#[cfg(unix)]
+fn symlink(source: &Path, dest: &Path) -> std::io::Result<()> {
+    std::os::unix::fs::symlink(source, dest)
+}
+
+#[cfg(windows)]
+fn symlink(source: &Path, dest: &Path) -> std::io::Result<()> {
+    if source.is_dir() {
+        std::os::windows::fs::symlink_dir(source, dest)
+    } else {
+        std::os::windows::fs::symlink_file(source, dest)
+    }
+}
 
 fn src_tauri() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR"))
