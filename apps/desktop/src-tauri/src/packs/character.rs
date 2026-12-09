@@ -158,6 +158,36 @@ fn point_cost(records: &[Value], piece: &Value, value: i64) -> Option<i64> {
     table.get("rows")?.as_array()?.iter().find(|row| int(row.get(0)) == Some(value)).and_then(|row| int(row.get(1)))
 }
 
+/// The pack's build steps in `order`, for the build screens (technical-design §7.8). Each piece is
+/// as the pack gives it, plus what its screen offers: `options`, the record names its `from` or
+/// `targets` names; a `point_buy`'s `costs`, `[value, points]` for each value of its range that the
+/// cost rule prices; a `kit_or_money`'s `shop`, every record with a price as `{kind, name, price}`.
+pub fn build_steps(records: &[Value]) -> Vec<Value> {
+    let mut out: Vec<Value> = steps(records).cloned().collect();
+    out.sort_by_key(|s| int(s.get("order")));
+    for piece in out.iter_mut().filter_map(|s| s.get_mut("pieces").and_then(Value::as_array_mut)).flatten() {
+        let given = piece.clone();
+        let Some(fields) = piece.as_object_mut() else { continue };
+        fields.insert("options".into(), source_names(records, given.get("from").or_else(|| given.get("targets"))).into());
+        match str_of(&given, "piece") {
+            Some("point_buy") => {
+                let (min, max) = (int(given.pointer("/range/min")).unwrap_or(0), int(given.pointer("/range/max")).unwrap_or(0));
+                let costs: Vec<Value> = (min..=max).filter_map(|v| point_cost(records, &given, v).map(|c| serde_json::json!([v, c]))).collect();
+                fields.insert("costs".into(), costs.into());
+            }
+            Some("kit_or_money") => {
+                let shop: Vec<Value> = records
+                    .iter()
+                    .filter_map(|r| Some(serde_json::json!({"kind": str_of(r, "kind")?, "name": str_of(r, "name")?, "price": r.get("price").filter(|p| p.is_number())?})))
+                    .collect();
+                fields.insert("shop".into(), shop.into());
+            }
+            _ => {}
+        }
+    }
+    out
+}
+
 /// Applies one build step's answers to `choices`: every pick list (but an optional one left
 /// empty), one value method and every `kit_or_money` piece must be answered, each within what
 /// the pack allows. Returns every refusal, not the first; on any, `choices` is unchanged.
@@ -430,6 +460,12 @@ fn app_data(app: &tauri::AppHandle) -> Result<PathBuf, Vec<String>> {
     app.path().app_data_dir().map_err(|err| vec![format!("could not resolve app data directory: {err}")])
 }
 
+/// A stored pack's build steps in order, each piece with what its screen offers (`build_steps`).
+#[tauri::command]
+pub fn pack_build_steps(app: tauri::AppHandle, pack_id: String) -> Result<Vec<Value>, Vec<String>> {
+    Ok(build_steps(&load_pack(&app_data(&app)?, &pack_id)?.records))
+}
+
 #[tauri::command]
 pub fn pack_new_character(app: tauri::AppHandle, pack_id: String) -> Result<PackView, Vec<String>> {
     new_character(&app_data(&app)?, &pack_id)
@@ -595,6 +631,39 @@ mod tests {
         assert!(errors.iter().any(|e| e.contains("spends 21 points, over the 8")), "{errors:?}");
         let errors = refused("Abilities and Gear", answer(&[("Grit", 7), ("Wits", 1), ("Nerve", 1)], &[("Gear", &["Tin Lantern", "Bridge Token"])], &[]));
         assert!(errors.iter().any(|e| e.contains("Grit 7 is outside 1..6")), "{errors:?}");
+        fs::remove_dir_all(&app).unwrap();
+    }
+
+    /// The build screens' input (technical-design §7.8): the steps in `order`, whatever order the
+    /// pack lists them in, each piece with the records it offers, a point buy's cost of each value
+    /// by the pack's cost table, and a kit-or-money piece's priced records.
+    #[test]
+    fn build_steps_come_in_order_with_what_each_piece_offers() {
+        let app = scratch("character-build-steps");
+        store_pack(&app, &codex_pack::build(&example_dir()).unwrap(), SourceKind::File, None).unwrap();
+        let mut records = load_pack(&app, "lantern-road").unwrap().records;
+        let gear = serde_json::json!({"kind": "creation_step", "name": "Set Out", "order": 3, "pieces": [
+            {"piece": "kit_or_money", "name": "Starting Gear", "kit": {"text": "The kit."}, "money": {"amount": 4, "unit": "pennies"}}]});
+        records.insert(0, gear);
+
+        let steps = build_steps(&records);
+        let names: Vec<&str> = steps.iter().filter_map(|s| str_of(s, "name")).collect();
+        assert_eq!(names, ["Who You Are", "Abilities and Gear", "Set Out"]);
+        let piece = |step: usize, n: usize| &steps[step]["pieces"][n];
+        assert_eq!(piece(0, 1)["options"], serde_json::json!(["Ferryman", "Lamplighter"]));
+        assert_eq!(piece(0, 0)["options"], serde_json::json!([]), "a text box offers nothing");
+        assert_eq!(piece(1, 0)["options"], serde_json::json!(["Grit", "Wits", "Nerve"]));
+        assert_eq!(piece(1, 0)["costs"], serde_json::json!([[1, 0], [2, 1], [3, 2], [4, 3], [5, 5], [6, 7]]));
+        assert_eq!(piece(1, 1)["options"], serde_json::json!(["Tin Lantern", "Coil of Rope", "Bridge Token"]));
+        assert_eq!(piece(1, 1)["where"], "fits in your pack frame", "the pack's own fields stay");
+        assert_eq!(
+            piece(2, 0)["shop"],
+            serde_json::json!([
+                {"kind": "item", "name": "Tin Lantern", "price": 3},
+                {"kind": "item", "name": "Coil of Rope", "price": 1},
+                {"kind": "item", "name": "Bridge Token", "price": 2}
+            ])
+        );
         fs::remove_dir_all(&app).unwrap();
     }
 

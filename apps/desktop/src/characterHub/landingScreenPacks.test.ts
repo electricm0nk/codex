@@ -37,6 +37,11 @@ function showsNoPackSectionWhenNoneLoaded() {
   assert(!landing([]).includes('Rule packs'), 'no pack loaded, no pack section');
 }
 
+function aPackTileIsAButtonThatMakesACharacter() {
+  const html = landing([pack({})]);
+  assert(html.includes('<button type="button" aria-label="Make a Lantern Road character"'), `a pack tile opens its build screens: ${html}`);
+}
+
 function keepsOnlyTheFiveBuiltInSystemsAsTiles() {
   assert(RULE_SETS.length === 5, 'no pack is a hard-coded tile: five built-in systems remain');
 }
@@ -44,5 +49,6 @@ function keepsOnlyTheFiveBuiltInSystemsAsTiles() {
 listsALoadedPackByItsManifestName();
 listsOnlyOfferedPacks();
 showsNoPackSectionWhenNoneLoaded();
+aPackTileIsAButtonThatMakesACharacter();
 keepsOnlyTheFiveBuiltInSystemsAsTiles();
 console.log('landingScreenPacks.test.ts: all assertions passed');

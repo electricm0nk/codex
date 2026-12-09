@@ -15,6 +15,7 @@ import { CyberpunkCharacterSheet } from './CyberpunkCharacterSheet';
 import { isCyberpunkCharacter } from './cyberpunkSheetModel';
 import { isStarfinderCharacter } from './starfinderSheetModel';
 import { listPacks, type StoredPack } from '../packs/packStore';
+import { PackBuildScreen } from '../packs/build/PackBuildScreen';
 import { LandingScreen, type RuleSetId } from './LandingScreen';
 import { LoadCharacterScreen } from './LoadCharacterScreen';
 import { CharacterSheet } from './CharacterSheet';
@@ -53,7 +54,8 @@ type Mode =
   | 'campaign-list'
   | 'campaign-create'
   | 'campaign-edit'
-  | 'campaign-sheet';
+  | 'campaign-sheet'
+  | 'pack-build';
 
 /**
  * The hub inside its frame. Create a character uses the whole window; every other screen keeps the
@@ -89,6 +91,8 @@ function CharacterHubScreens({
   useLayoutEffect(() => (offMain ? claimMain(() => setMode('landing')) : undefined), [offMain, claimMain]);
   const [ruleSet, setRuleSet] = useState<RuleSetId>('pathfinder-1e');
   const [packs, setPacks] = useState<StoredPack[]>([]);
+  // The pack whose build screens are open (mode 'pack-build').
+  const [buildPack, setBuildPack] = useState<StoredPack | null>(null);
   // Re-listed each time the landing screen shows and each time Settings closes over it, so a pack
   // added or removed in Settings shows at once.
   useEffect(() => {
@@ -145,8 +149,16 @@ function CharacterHubScreens({
         onCampaignManager={() => setMode('campaign-list')}
         onDmToolkit={() => setMode('dm-toolkit')}
         packs={packs}
+        onOpenPack={(pack) => {
+          setBuildPack(pack);
+          setMode('pack-build');
+        }}
       />
     );
+  }
+
+  if (mode === 'pack-build' && buildPack) {
+    return <PackBuildScreen packId={buildPack.packId} packName={buildPack.name ?? buildPack.packId} onClose={() => setMode('landing')} />;
   }
 
   if (mode === 'equipmentCatalog') {

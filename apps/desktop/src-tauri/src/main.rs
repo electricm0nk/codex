@@ -277,6 +277,7 @@ fn main() {
             packs::key::save_pack_key,
             packs::key::forget_pack_key,
             packs::github::add_github_pack,
+            packs::character::pack_build_steps,
             packs::character::pack_new_character,
             packs::character::pack_apply_step,
             packs::character::pack_compute,

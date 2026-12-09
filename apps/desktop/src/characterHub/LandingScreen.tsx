@@ -235,21 +235,25 @@ export function ActionBanner(props: { title: string; art: string; onClick: () =>
 }
 
 /** Each offered pack by its manifest name; shown only when at least one pack is loaded. */
-function LandingPackList(props: { packs: StoredPack[] }) {
+function LandingPackList(props: { packs: StoredPack[]; onOpenPack?: (pack: StoredPack) => void }) {
   const offered = props.packs.filter((pack) => pack.offered);
   if (offered.length === 0) return null;
   return (
     <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.75rem' }}>
       <span style={{ color: 'var(--color-text-muted)', fontSize: '0.8rem', fontWeight: 700 }}>Rule packs</span>
       {offered.map((pack) => (
-        <span
+        <button
+          type="button"
           key={pack.packId}
+          aria-label={`Make a ${pack.name ?? pack.packId} character`}
+          onClick={() => props.onOpenPack?.(pack)}
           title={pack.maker ? `${pack.name} by ${pack.maker}` : (pack.name ?? pack.packId)}
           style={{
             backgroundColor: 'var(--color-surface-2)',
             border: '1px solid var(--color-border)',
             borderRadius: 999,
             color: 'var(--color-text-secondary)',
+            cursor: 'pointer',
             fontSize: '0.95rem',
             fontWeight: 800,
             padding: '0.5rem 1rem',
@@ -257,7 +261,7 @@ function LandingPackList(props: { packs: StoredPack[] }) {
         >
           {pack.name ?? pack.packId}
           {pack.version ? <span style={{ fontWeight: 400, marginLeft: '0.4rem', opacity: 0.8 }}>{pack.version}</span> : null}
-        </span>
+        </button>
       ))}
     </div>
   );
@@ -297,6 +301,8 @@ export function LandingScreen(props: {
   onDmToolkit: () => void;
   /** The stored packs (`list_packs`); only the offered ones are listed, beside the built-in systems. */
   packs: StoredPack[];
+  /** A pack tile opens that pack's build screens (the hub passes it; optional for older static renders). */
+  onOpenPack?: (pack: StoredPack) => void;
 }) {
   const active = RULE_SETS.find((rs) => rs.id === props.selectedRuleSet) ?? RULE_SETS[0];
 
@@ -313,7 +319,7 @@ export function LandingScreen(props: {
         ))}
       </div>
 
-      <LandingPackList packs={props.packs} />
+      <LandingPackList packs={props.packs} onOpenPack={props.onOpenPack} />
 
       <ActionBanner
         title={'New\nCharacter'}
