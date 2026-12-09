@@ -74,7 +74,6 @@ arcanist	gear.jacket_sipping@equipped.weight	5	absent
 arcanist	gear.magic_missile_of_wand@carried.weight	0.06	absent
 arcanist	spell.levitate	held	absent
 arcanist	spell.light	absent	held
-barbarian	feat.	held	absent
 barbarian	feat.extraragepower	absent	held
 barbarian	feat.improvedcritical.crossbow_hand	held	absent
 barbarian	feat.improvedcritical.crossbow_heavy	held	absent
@@ -134,7 +133,6 @@ bloodrager	gear.eagle_eyes_of_the@equipped.weight	0	absent
 bloodrager	gear.gauntlet_spiked@carried.weight	0	absent
 bloodrager	gear.gloves_of_reconnaissance@equipped.weight	0	absent
 bloodrager	gear.of_surgery_vest@equipped.weight	4	absent
-brawler	feat.	held	absent
 brawler	feat.improvedcritical.crossbow_hand	held	absent
 brawler	feat.improvedcritical.crossbow_heavy	held	absent
 brawler	feat.improvedcritical.crossbow_heavy_repeating	held	absent
@@ -234,7 +232,6 @@ cryptic	gear.falling_feather_of_ring@equipped.weight	0	absent
 cryptic	gear.gloves_of_reconnaissance@equipped.weight	0	absent
 cryptic	gear.of_surgery_vest@equipped.weight	4	absent
 cryptic	spell.featherfall	held	absent
-dread	feat.	held	absent
 dread	feat.armorproficiencylight	held	absent
 dread	feat.improvedcritical.crossbow_hand	held	absent
 dread	feat.improvedcritical.crossbow_heavy	held	absent
@@ -315,7 +312,6 @@ druid	spell.ghostsound	held	absent
 druid	spell.prestidigitation	held	absent
 druid	spell.sanctuary	held	absent
 druid	spell.speakwithanimals	held	absent
-fighter	feat.	held	absent
 fighter	feat.improvedcritical.crossbow_hand	held	absent
 fighter	feat.improvedcritical.crossbow_heavy	held	absent
 fighter	feat.improvedcritical.crossbow_heavy_repeating	held	absent
@@ -840,7 +836,6 @@ psion	spell.freedomofmovement	held	absent
 psychic	gear.1_haramaki@equipped.weight	1	absent
 psychic	gear.cold_dagger_iron@carried.weight	1	absent
 psychic	gear.cold_iron_quarterstaff@equipped.weight	4	absent
-psychic_warrior	feat.	held	absent
 psychic_warrior	feat.armorproficiencyheavy	held	absent
 psychic_warrior	feat.armorproficiencylight	held	absent
 psychic_warrior	feat.armorproficiencymedium	held	absent
@@ -916,7 +911,6 @@ rogue	gear.masterwork_thieves_tools@bag_holding_i_of_type.weight	2	absent
 rogue	spell.dancinglights	held	absent
 rogue	spell.darkness	held	absent
 rogue	spell.faeriefire	held	absent
-samurai	feat.	held	absent
 samurai	feat.armorproficiencyheavy	held	absent
 samurai	feat.armorproficiencylight	held	absent
 samurai	feat.armorproficiencymedium	held	absent
@@ -969,9 +963,7 @@ sf_mechanic	class_feature.twintracking	held	absent
 sf_mechanic	class_feature.wirelesshack	held	absent
 sf_mechanic	credits.spent	2495502	2072840
 sf_mechanic	feat.skillfocus.engineering	held	absent
-sf_mechanic	gear.10_alarm_artificial_charging_complex_computer_control_data_fake_firewall_hardened_iv_lockout_miniaturization_personality_secure_security_self_shell_specific_tier@equipped	1	absent
 sf_mechanic	gear.10_alarm_artificial_charging_complex_computer_control_data_fake_firewall_hardened_iv_lockout_miniaturization_personality_secure_security_self_shell_specific_tier@equipped.weight	0	absent
-sf_mechanic	gear.10_alarm_artificial_complex_computer_control_data_fake_firewall_harde_lockout_personality_secure_shell_specific_tier@equipped	absent	1
 sf_mechanic	gear.1_eyes_holographic_magitech_mk@equipped.weight	0	absent
 sf_mechanic	gear.2_adaptive_mk_serum@equipped.weight	0	absent
 sf_mechanic	gear.2_lenses_mk_prescient@carried.weight	0	absent
@@ -1151,7 +1143,6 @@ skald	gear.gauntlet_spiked@carried.weight	1	absent
 skald	gear.glove_of_storing@equipped.weight	0	absent
 skald	gear.goggles_night_of@equipped.weight	0	absent
 skald	gear.jacket_sipping@equipped.weight	5	absent
-slayer	feat.	held	absent
 slayer	feat.improvedcritical.crossbow_hand	held	absent
 slayer	feat.improvedcritical.crossbow_heavy	held	absent
 slayer	feat.improvedcritical.crossbow_heavy_repeating	held	absent
@@ -1257,7 +1248,6 @@ summoner	spell.ghostsound	held	absent
 summoner	spell.levitate	held	absent
 summoner	spell.prestidigitation	held	absent
 summoner	spell.speakwithanimals	held	absent
-swashbuckler	feat.	held	absent
 swashbuckler	feat.improvedcritical.crossbow_hand	held	absent
 swashbuckler	feat.improvedcritical.crossbow_heavy	held	absent
 swashbuckler	feat.improvedcritical.crossbow_heavy_repeating	held	absent
@@ -1323,7 +1313,6 @@ unchained_barbarian	gear.eagle_eyes_of_the@equipped.weight	0	absent
 unchained_barbarian	gear.gauntlet_spiked@carried.weight	0	absent
 unchained_barbarian	gear.gloves_of_reconnaissance@equipped.weight	0	absent
 unchained_barbarian	gear.of_surgery_vest@equipped.weight	4	absent
-unchained_monk	feat.	held	absent
 unchained_monk	feat.improvedcritical.crossbow_hand	held	absent
 unchained_monk	feat.improvedcritical.crossbow_heavy	held	absent
 unchained_monk	feat.improvedcritical.crossbow_heavy_repeating	held	absent
@@ -1425,7 +1414,6 @@ vitalist	gear.disguise_hat_of@equipped.weight	0	absent
 vitalist	gear.gloves_of_reconnaissance@equipped.weight	0	absent
 vitalist	gear.of_ring_sustenance@equipped.weight	0	absent
 vitalist	gear.of_surgery_vest@equipped.weight	4	absent
-warpriest	feat.	held	absent
 warpriest	feat.improvedcritical.crossbow_hand	held	absent
 warpriest	feat.improvedcritical.crossbow_heavy	held	absent
 warpriest	feat.improvedcritical.crossbow_heavy_repeating	held	absent

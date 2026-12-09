@@ -176,7 +176,7 @@ const ABILITY_NAMES: [(&str, &str); 6] = [
 const MAX_GRANT_VALUE: i32 = 12;
 /// `custom.json`'s limits (`character_custom.rs`): a record past them refuses the whole file.
 const MAX_RECORDS: usize = 200;
-const MAX_NAME: usize = 120;
+const MAX_NAME: usize = 400;
 const MAX_DESCRIPTION: usize = 10_000;
 const MAX_STATS: usize = 40;
 const MAX_STAT_TEXT: usize = 400;
@@ -1130,9 +1130,20 @@ impl<'a> Importer<'a> {
             .map(|value| CustomStat { label: "Note".to_owned(), value: value.to_owned() })
             .into_iter()
             .collect();
+        // E4.9: an armour's or shield's `+N` is a bonus the engine reads; a weapon's stays text, since a
+        // custom `attack` or `damage` bonus reaches every weapon.
+        let mut bonuses: Vec<CustomBonus> = Vec::new();
+        for bonus in ["EQMOD", "ALTEQMOD"].into_iter().filter_map(|field| data.get(field)).flat_map(|mods| mods.split('.')).filter_map(own_item_bonus) {
+            if !bonuses.contains(&bonus) {
+                bonuses.push(bonus);
+            }
+        }
         // Q2, Q5: the line's customization stays on the Create item as text, and each field is a Notes line.
         for (key, value) in data.iter().filter(|(key, _)| !matches!(key.as_str(), "KEY" | "NAME")).take(MAX_STATS - stats.len()) {
             stats.push(CustomStat { label: key.clone(), value: value.clone() });
+            if key.ends_with("EQMOD") && value.split('.').all(|eqmod| own_item_bonus(eqmod).is_some()) {
+                continue; // Read as bonuses: the item's own line names them.
+            }
             let kind = if key.ends_with("EQMOD") { NoteKind::Eqmod } else { NoteKind::Property };
             self.unmapped(kind, format!("{name}: {key} {value} kept as text"));
         }
@@ -1140,8 +1151,15 @@ impl<'a> Importer<'a> {
         let mut record = custom_record("equipment", self.custom.equipment.len(), name, &format!("Imported from PCGen: {reason}."), stats);
         record.weight_lbs = amount(line.get("WT"));
         record.price_gp = amount(line.get("COST"));
-        self.report.warnings.push(format!("{name}: {reason}"));
-        self.unmapped(NoteKind::Item, format!("{name}: {reason}"));
+        let item_line = if bonuses.is_empty() {
+            format!("{name}: {reason}")
+        } else {
+            let read: Vec<String> = bonuses.iter().map(|bonus| format!("{:+} {} to AC", bonus.value, bonus.bonus_type)).collect();
+            format!("{name}: not in our books: kept as your own item ({reason}; {})", read.join(", "))
+        };
+        record.bonuses = bonuses;
+        self.report.warnings.push(item_line.clone());
+        self.unmapped(NoteKind::Item, item_line);
         self.push_custom(line, record, |custom| &mut custom.equipment);
     }
 
@@ -1671,6 +1689,7 @@ fn custom_record(kind: &str, index: usize, name: &str, description: &str, stats:
         weight_lbs: None,
         price_gp: None,
         container_capacity_lbs: None,
+        bonuses: Vec::new(),
     }
 }
 
@@ -1819,6 +1838,15 @@ fn data_fields(data: &str) -> BTreeMap<String, String> {
 
 /// A `+N` eqmod as the key `attach_equipment_modifier` takes: PCGen's `PLUS1W`, or the key itself
 /// as newer files write it (`Special Ability ~ +1 ~ Weapon`).
+/// An own item's `+N` armour or shield eqmod as the `ac` bonus of that type (E4.9); `None` for any
+/// other eqmod, a weapon's `+N` included.
+fn own_item_bonus(eqmod: &str) -> Option<CustomBonus> {
+    let key = enhancement_key(eqmod.trim())?;
+    let (value, kind) = key.strip_prefix("Special Ability ~ +")?.split_once(" ~ ")?;
+    let value = value.parse().ok().filter(|_| matches!(kind, "Armor" | "Shield"))?;
+    Some(CustomBonus { target: "ac".to_owned(), bonus_type: kind.to_owned(), value })
+}
+
 fn enhancement_key(eqmod: &str) -> Option<String> {
     let is_key = (1..=5u8).any(|n| [Enhanceable::Armor, Enhanceable::Shield, Enhanceable::Weapon].iter().any(|kind| kind.modifier_key(n) == eqmod));
     if is_key {
@@ -1883,6 +1911,18 @@ fn bio_label(key: &str) -> &'static str {
         "CATCHPHRASE" => "Catch phrase",
         "REGION" => "Region",
         _ => "Note",
+    }
+}
+
+#[cfg(test)]
+mod custom_record_name_tests {
+    /// Q-E1.7-7 (`decisions.md §2.5`): a player-made item's name is not cut at 120 characters.
+    #[test]
+    fn custom_record_keeps_a_150_character_name_whole() {
+        let name: String = "Long custom item name ".repeat(7).chars().take(150).collect();
+        assert_eq!(name.chars().count(), 150);
+        let record = super::custom_record("equipment", 0, &name, "", Vec::new());
+        assert_eq!(record.name, name, "the whole name, {} of 150 characters", record.name.chars().count());
     }
 }
 

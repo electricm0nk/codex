@@ -1,0 +1,64 @@
+character	value	pcgen	codex	was	mechanism	owner	list
+alchemist	ability.bomb	held	absent	special-ability-row-not-read	special-ability-no-engine-row	E4.13g	sheet
+alchemist	spells.alchemist.1.dc	13	14	casting-row-not-read	casting-row-read-value-differs	E4.13h	sheet
+arcanist	spells.arcanist.1.per_day	10	7	casting-row-not-read	casting-row-read-value-differs	E4.13h	sheet
+arcanist	spells.arcanist.2.per_day	4	5	casting-row-not-read	casting-row-read-value-differs	E4.13h	sheet
+arcanist	spells.arcanist.3.per_day	3	4	casting-row-not-read	casting-row-read-value-differs	E4.13h	sheet
+arcanist	spells.arcanist.4.per_day	2	3	casting-row-not-read	casting-row-read-value-differs	E4.13h	sheet
+arcanist	spells.arcanist.5.per_day	1	2	casting-row-not-read	casting-row-read-value-differs	E4.13h	sheet
+barbarian	dr	1/-	absent	damage-reduction-row-not-read	damage-reduction-no-engine-row	E4.13g	sheet
+bloodrager	spells.bloodrager.casterlevel	1	0	casting-row-not-read	casting-row-read-value-differs	E4.13h	sheet
+brawler	vision	Darkvision (60 ft.)	none	vision-row-not-read	vision-from-a-source-the-race-row-lacks	E4.13i	sheet
+cavalier	vision	Darkvision (60 ft.)	none	vision-row-not-read	vision-from-a-source-the-race-row-lacks	E4.13i	sheet
+drizzt_dourden	ac.misc	0	1	dodge-bonus-counted-in-the-misc-part	dodge-bonus-counted-in-the-misc-part	E4.13c	sheet
+druid	spells.druid.0.per_day	5	4	casting-row-not-read	casting-row-read-value-differs	E4.13h	sheet
+druid	vision	Darkvision (60 ft.), Low-Light Vision	Low-Light Vision	vision-row-not-read	vision-from-a-source-the-race-row-lacks	E4.13i	sheet
+druid	weapon.scimitar.attack.1	A	8	iterative-attack-row-not-read	iterative-attack-read-value-differs	E4.13n1	sheet
+fighter	vision	Darkvision (60 ft.)	none	vision-row-not-read	vision-from-a-source-the-race-row-lacks	E4.13i	sheet
+hunter	spells.hunter.1.known	7	6	casting-row-not-read	casting-row-read-value-differs	E4.13h	sheet
+hunter	spells.hunter.2.known	7	6	casting-row-not-read	casting-row-read-value-differs	E4.13h	sheet
+hunter	spells.hunter.3.known	6	5	casting-row-not-read	casting-row-read-value-differs	E4.13h	sheet
+hunter	spells.hunter.4.known	5	4	casting-row-not-read	casting-row-read-value-differs	E4.13h	sheet
+hunter	spells.hunter.5.known	4	3	casting-row-not-read	casting-row-read-value-differs	E4.13h	sheet
+inquisitor	ability.inquisitorteamworkfeat	held	absent	special-ability-row-not-read	special-ability-no-engine-row	E4.13g	sheet
+inquisitor	vision	Darkvision (60 ft.)	none	vision-row-not-read	vision-from-a-source-the-race-row-lacks	E4.13i	sheet
+magus	vision	Darkvision (60 ft.), Low-Light Vision	Low-Light Vision	vision-row-not-read	vision-from-a-source-the-race-row-lacks	E4.13i	sheet
+medium	vision	Darkvision (60 ft.)	none	vision-row-not-read	vision-from-a-source-the-race-row-lacks	E4.13i	sheet
+mesmerist	vision	Darkvision (60 ft.), Low-Light Vision	Low-Light Vision	vision-row-not-read	vision-from-a-source-the-race-row-lacks	E4.13i	sheet
+monk	ability.acbonus	held	absent	special-ability-row-not-read	special-ability-no-engine-row	E4.13g	sheet
+monk	ability.fastmovement	held	absent	special-ability-row-not-read	special-ability-no-engine-row	E4.13g	sheet
+monk	ability.highjump	held	absent	special-ability-row-not-read	special-ability-no-engine-row	E4.13g	sheet
+monk	ability.monkbonusfeat	held	absent	special-ability-row-not-read	special-ability-no-engine-row	E4.13g	sheet
+monk	ability.purityofbody	held	absent	special-ability-row-not-read	special-ability-no-engine-row	E4.13g	sheet
+monk	ability.slowfall	held	absent	special-ability-row-not-read	special-ability-no-engine-row	E4.13g	sheet
+monk	ability.unarmedstrike	held	absent	special-ability-row-not-read	special-ability-no-engine-row	E4.13g	sheet
+monk	ac.misc	0	1	dodge-bonus-counted-in-the-misc-part	dodge-bonus-counted-in-the-misc-part	E4.13c	sheet
+ninja	vision	Darkvision (60 ft.)	none	vision-row-not-read	vision-from-a-source-the-race-row-lacks	E4.13i	sheet
+oracle	ability.bloodline	held	absent	special-ability-row-not-read	special-ability-no-engine-row	E4.13g	sheet
+oracle	spells.oracle.1.per_day	7	8	casting-row-not-read	casting-row-read-value-differs	E4.13h	sheet
+paladin	ability.bloodline	held	absent	special-ability-row-not-read	special-ability-no-engine-row	E4.13g	sheet
+pf_Rogue	ac.misc	0	1	dodge-bonus-counted-in-the-misc-part	dodge-bonus-counted-in-the-misc-part	E4.13c	sheet
+pf_Rogue	weapon.dagger.attack.1	10	12	iterative-attack-row-not-read	iterative-attack-read-value-differs	E4.13n1	sheet
+pf_Rogue	weapon.rapier.attack.1	10	12	iterative-attack-row-not-read	iterative-attack-read-value-differs	E4.13n1	sheet
+psion	vision	Darkvision (60 ft.)	none	vision-row-not-read	vision-from-a-source-the-race-row-lacks	E4.13i	sheet
+rogue	ac.misc	0	1	dodge-bonus-counted-in-the-misc-part	dodge-bonus-counted-in-the-misc-part	E4.13c	sheet
+samurai	vision	Darkvision (60 ft.)	none	vision-row-not-read	vision-from-a-source-the-race-row-lacks	E4.13i	sheet
+skald	vision	Darkvision (60 ft.)	none	vision-row-not-read	vision-from-a-source-the-race-row-lacks	E4.13i	sheet
+sorcerer	ability.bloodline	held	absent	special-ability-row-not-read	special-ability-no-engine-row	E4.13g	sheet
+sorcerer	ability.dragonbite	held	absent	special-ability-row-not-read	special-ability-no-engine-row	E4.13g	sheet
+soulknife	vision	Darkvision (60 ft.)	none	vision-row-not-read	vision-from-a-source-the-race-row-lacks	E4.13i	sheet
+summoner	spells.summoner.1.per_day	12	7	casting-row-not-read	casting-row-read-value-differs	E4.13h	sheet
+swashbuckler	vision	Darkvision (60 ft.), Low-Light Vision	Low-Light Vision	vision-row-not-read	vision-from-a-source-the-race-row-lacks	E4.13i	sheet
+unchained_monk	ability.acbonus	held	absent	special-ability-row-not-read	special-ability-no-engine-row	E4.13g	sheet
+unchained_monk	ability.fastmovement	held	absent	special-ability-row-not-read	special-ability-no-engine-row	E4.13g	sheet
+unchained_monk	ability.purityofbody	held	absent	special-ability-row-not-read	special-ability-no-engine-row	E4.13g	sheet
+unchained_monk	ability.tongueofthesunandmoon	held	absent	special-ability-row-not-read	special-ability-no-engine-row	E4.13g	sheet
+unchained_monk	ability.unarmedstrike	held	absent	special-ability-row-not-read	special-ability-no-engine-row	E4.13g	sheet
+unchained_monk	ac.misc	0	1	dodge-bonus-counted-in-the-misc-part	dodge-bonus-counted-in-the-misc-part	E4.13c	sheet
+unchained_monk	vision	Darkvision (60 ft.)	none	vision-row-not-read	vision-from-a-source-the-race-row-lacks	E4.13i	sheet
+vigilante	ac.misc	0	1	dodge-bonus-counted-in-the-misc-part	dodge-bonus-counted-in-the-misc-part	E4.13c	sheet
+vigilante	vision	Darkvision (60 ft.)	none	vision-row-not-read	vision-from-a-source-the-race-row-lacks	E4.13i	sheet
+vigilante	weapon.rapier.attack.1	5	9	iterative-attack-row-not-read	iterative-attack-read-value-differs	E4.13n1	sheet
+wizard	spells.wizard.1.per_day	8	6	casting-row-not-read	casting-row-read-value-differs	E4.13h	sheet
+wizard	spells.wizard.2.per_day	3	4	casting-row-not-read	casting-row-read-value-differs	E4.13h	sheet
+wizard	spells.wizard.3.per_day	2	3	casting-row-not-read	casting-row-read-value-differs	E4.13h	sheet

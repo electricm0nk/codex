@@ -38,7 +38,7 @@ pub struct ExcludedBook {
 
 /// The books a system's converter reads, by `.pcc`: only books whose licence row in
 /// `docs/governance/license-matrix.md` says **include**. Pathfinder is read by directory
-/// (`closure::BOOKS_RELATIVE`) and registers none here.
+/// ([`BOOK_DIRS`]) and registers no `.pcc` here.
 pub const BOOK_PCCS: BookRegistry<SystemBook> = PerSystem {
     pathfinder_1e: &[],
     starfinder_1e: &[
@@ -66,10 +66,56 @@ pub const BOOK_PCCS: BookRegistry<SystemBook> = PerSystem {
     cyberpunk_red: &[],
 };
 
+/// The one book table: every book directory a system's converter reads by directory, relative to
+/// `PCGEN_CORPUS_ROOT`, one row per line, sorted by book id (the directory's last segment). A new
+/// book joins here first (`scripts/book_onboarding_check.py` lists the other places it joins).
+/// `scripts/supersession_register_gate.py` reads these rows from this file's text, so keep one quoted
+/// path per line between the opening line and `]);`.
+pub const BOOK_DIRS: BookRegistry<&str> = BookRegistry::pathfinder_only(&[
+    "pathfinder/paizo/roleplaying_game/advanced_class_guide",
+    "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+    "pathfinder/paizo/roleplaying_game/advanced_race_guide",
+    "pathfinder/paizo/roleplaying_game/adventurers_guide",
+    "pathfinder/paizo/roleplaying_game/beginner_box",
+    "pathfinder/paizo/roleplaying_game/bestiary",
+    "pathfinder/paizo/roleplaying_game/bestiary_2",
+    "pathfinder/paizo/roleplaying_game/bestiary_3",
+    "pathfinder/paizo/roleplaying_game/bestiary_4",
+    "pathfinder/paizo/roleplaying_game/bestiary_5",
+    "pathfinder/paizo/roleplaying_game/bestiary_6",
+    "pathfinder/paizo/roleplaying_game/bonus_bestiary",
+    "pathfinder/paizo/campaign_setting/book_of_the_damned_volume_1",
+    "pathfinder/paizo/campaign_setting/book_of_the_damned_volume_2",
+    "pathfinder/paizo/roleplaying_game/core_essentials",
+    "pathfinder/paizo/roleplaying_game/core_rulebook",
+    "pathfinder/paizo/roleplaying_game/horror_adventures",
+    "pathfinder/paizo/campaign_setting/inner_sea_bestiary",
+    "pathfinder/paizo/campaign_setting/inner_sea_combat",
+    "pathfinder/paizo/campaign_setting/inner_sea_faiths",
+    "pathfinder/paizo/campaign_setting/inner_sea_gods",
+    "pathfinder/paizo/campaign_setting/inner_sea_intrigue",
+    "pathfinder/paizo/campaign_setting/inner_sea_magic",
+    "pathfinder/paizo/campaign_setting/inner_sea_races",
+    "pathfinder/paizo/campaign_setting/inner_sea_taverns",
+    "pathfinder/paizo/campaign_setting/inner_sea_temples",
+    "pathfinder/paizo/campaign_setting/inner_sea_world_guide",
+    "pathfinder/paizo/roleplaying_game/monster_codex",
+    "pathfinder/paizo/roleplaying_game/mythic_adventures",
+    "pathfinder/paizo/roleplaying_game/occult_adventures",
+    "pathfinder/paizo/roleplaying_game/pathfinder_unchained",
+    "pathfinder/paizo/roleplaying_game/ultimate_campaign",
+    "pathfinder/paizo/roleplaying_game/ultimate_combat",
+    "pathfinder/paizo/roleplaying_game/ultimate_equipment",
+    "pathfinder/paizo/roleplaying_game/ultimate_intrigue",
+    "pathfinder/paizo/roleplaying_game/ultimate_magic",
+    "pathfinder/dreamscarred_press/ultimate_psionics",
+    "pathfinder/paizo/roleplaying_game/ultimate_wilderness",
+]);
+
 /// The books the sheet-rule converter and the corpus generator convert, per system: a subset of
 /// [`BOOK_PCCS`]. Starfinder was tuned on the Core Rulebook alone, then went wide in one batch
 /// (`docs/stc/stc-37-starfinder-1e/decisions.md §4`), so it converts every registered book.
-/// Pathfinder is read by directory and registers none here.
+/// Pathfinder is read by directory ([`BOOK_DIRS`]) and registers no `.pcc` here.
 pub const CONVERTED_BOOKS: BookRegistry<SystemBook> =
     PerSystem { pathfinder_1e: &[], starfinder_1e: BOOK_PCCS.starfinder_1e, cyberpunk_red: &[] };
 

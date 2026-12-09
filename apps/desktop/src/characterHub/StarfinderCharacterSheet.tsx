@@ -8,6 +8,7 @@ import { blockedMessageFromDiagnostics } from './characterSheetRefresh';
 import { RulesAndFeaturesSection } from './CharacterSheet';
 import { StarfinderChoicesDialog } from './StarfinderChoicesDialog';
 import { StarfinderLevelUpDialog } from './StarfinderLevelUpDialog';
+import { StarfinderSkillRanksDialog } from './StarfinderSkillRanksDialog';
 import { STARFINDER_MARKET_CATEGORIES, SystemMarketDialog } from './SystemMarketDialog';
 import { MarketButton } from './MarketButton';
 import { PrintDialog } from './PrintDialog';
@@ -26,6 +27,8 @@ import { buildStarfinderSheet, type StarfinderSheetCell, type StarfinderSheetSec
  * "Feats, spells and gear" (SD-37 E6.5a) opens the choices dialog; once they are saved the sheet
  * re-reads the character the same way and prints the engine's EAC, KAC, credits and bulk. "Market"
  * buys and sells gear in credits (`SystemMarketDialog`), and the sheet re-reads the same way.
+ * "Skill ranks" opens the ranks dialog (`StarfinderSkillRanksDialog`); the backend refuses ranks in one
+ * skill above the character level, and the sheet re-reads after a save.
  * "Abilities" opens the Abilities tab with the sub-tabs the engine serves a Starfinder character
  * (Class Features: `ability_budget::SubTab::of_system`); Add and Remove go to the engine's commands,
  * whose refusal is shown word for word, and the sheet re-reads after a save.
@@ -40,6 +43,7 @@ export function StarfinderCharacterSheet(props: {
   const [detail, setDetail] = useState(props.detail);
   const [levelUpOpen, setLevelUpOpen] = useState(false);
   const [choicesOpen, setChoicesOpen] = useState(false);
+  const [ranksOpen, setRanksOpen] = useState(false);
   const [market, setMarket] = useState<MarketShellStateDto | null>(null);
   const [status, setStatus] = useState<string | null>(null);
   const [printOpen, setPrintOpen] = useState(false);
@@ -98,11 +102,14 @@ export function StarfinderCharacterSheet(props: {
           </p>
         </div>
         <div style={{ display: 'flex', gap: '0.5rem' }}>
-          <button type="button" data-testid="sf-sheet-level-up" onClick={() => setLevelUpOpen(true)} disabled={levelUpOpen || choicesOpen} style={buttonStyle}>
+          <button type="button" data-testid="sf-sheet-level-up" onClick={() => setLevelUpOpen(true)} disabled={levelUpOpen || choicesOpen || ranksOpen} style={buttonStyle}>
             Level up
           </button>
-          <button type="button" data-testid="sf-sheet-choices" onClick={() => setChoicesOpen(true)} disabled={levelUpOpen || choicesOpen} style={buttonStyle}>
+          <button type="button" data-testid="sf-sheet-choices" onClick={() => setChoicesOpen(true)} disabled={levelUpOpen || choicesOpen || ranksOpen} style={buttonStyle}>
             Feats, spells and gear
+          </button>
+          <button type="button" data-testid="sf-sheet-skill-ranks" onClick={() => setRanksOpen(true)} disabled={levelUpOpen || choicesOpen || ranksOpen} style={buttonStyle}>
+            Skill ranks
           </button>
           <button type="button" data-testid="sf-sheet-abilities" aria-pressed={abilitiesOpen} onClick={() => setAbilitiesOpen((open) => !open)} style={buttonStyle}>
             Abilities
@@ -137,6 +144,17 @@ export function StarfinderCharacterSheet(props: {
 
       {choicesOpen ? (
         <StarfinderChoicesDialog characterId={characterId} onClose={() => setChoicesOpen(false)} onSaved={(line) => void handleChoicesSaved(line)} />
+      ) : null}
+
+      {ranksOpen ? (
+        <StarfinderSkillRanksDialog
+          characterId={characterId}
+          onClose={() => setRanksOpen(false)}
+          onSaved={() => {
+            setRanksOpen(false);
+            void reread('Saved skill ranks.');
+          }}
+        />
       ) : null}
 
       {market ? (
