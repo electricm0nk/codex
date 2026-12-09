@@ -1,5 +1,5 @@
 import { invoke } from '@tauri-apps/api/core';
-import type { PackRow } from '../packStore';
+import type { PackRecord, PackRow, SheetLayout } from '../packStore';
 
 /**
  * The build screens' data (technical-design §7.8, docs/packs/build-steps.md): a pack's build steps
@@ -118,4 +118,14 @@ export function packApplyStep(character: PackCharacter, step: string, answer: St
 
 export function packSaveCharacter(character: PackCharacter): Promise<PackView> {
   return invoke<PackView>('pack_save_character', { character });
+}
+
+/** The sheet tab's inputs (`pack_sheet_inputs`): the pack's layout as the print reads it, and the records its `list` and `rule_text` pieces name. */
+export interface SheetInputs {
+  layout: SheetLayout | null;
+  records: PackRecord[];
+}
+
+export function packSheetInputs(packId: string): Promise<SheetInputs> {
+  return invoke<SheetInputs>('pack_sheet_inputs', { packId });
 }

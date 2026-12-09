@@ -450,6 +450,36 @@ pub fn print_document(app_data_dir: &Path, character_id: &str, request: &PrintRe
     Ok((document, loaded.foot))
 }
 
+/// What the sheet tab reads beside a character's rows (technical-design §7.9): the pack's layout,
+/// as the print reads it, and each record a `list` piece's kinds or a `rule_text` piece names, as
+/// `{kind, name, text}`.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+pub struct SheetInputs {
+    pub layout: Option<Value>,
+    pub records: Vec<Value>,
+}
+
+pub fn sheet_inputs(app_data_dir: &Path, pack_id: &str) -> Result<SheetInputs, Vec<String>> {
+    let loaded = load_pack(app_data_dir, pack_id)?;
+    let Some(bytes) = loaded.members.get(pack_layout::LAYOUT_MEMBER) else { return Ok(SheetInputs { layout: None, records: vec![] }) };
+    let layout: Value = serde_json::from_slice(bytes).map_err(|err| vec![format!("{}: {err}", pack_layout::LAYOUT_MEMBER)])?;
+    let all_pieces: Vec<&Value> = layout.get("pages").and_then(Value::as_array).into_iter().flatten().flat_map(pieces).collect();
+    let named = |r: &Value| {
+        all_pieces.iter().any(|p| match str_of(p, "piece") {
+            Some("list") => p.get("kinds").and_then(Value::as_array).is_some_and(|k| k.iter().any(|k| k.as_str() == str_of(r, "kind"))),
+            Some("rule_text") => str_of(r, "kind") == p.pointer("/record/kind").and_then(Value::as_str) && str_of(r, "name") == p.pointer("/record/name").and_then(Value::as_str),
+            _ => false,
+        })
+    };
+    let records = loaded
+        .records
+        .iter()
+        .filter(|r| named(r))
+        .map(|r| serde_json::json!({"kind": r.get("kind"), "name": r.get("name"), "text": r.get("text")}))
+        .collect();
+    Ok(SheetInputs { layout: Some(layout), records })
+}
+
 /// A saved character's sheet as a PDF, through the shared Typst frame.
 pub fn render_pdf(app_data_dir: &Path, character_id: &str, request: &PrintRequest) -> Result<RenderedSheet, Vec<String>> {
     let (document, foot) = print_document(app_data_dir, character_id, request)?;
@@ -489,6 +519,12 @@ pub fn pack_save_character(app: tauri::AppHandle, character: PackCharacter) -> R
 #[tauri::command]
 pub fn pack_load_character(app: tauri::AppHandle, character_id: String) -> Result<PackView, Vec<String>> {
     load_character(&app_data(&app)?, &character_id)
+}
+
+/// The sheet tab's layout and records for a stored pack (`sheet_inputs`).
+#[tauri::command]
+pub fn pack_sheet_inputs(app: tauri::AppHandle, pack_id: String) -> Result<SheetInputs, Vec<String>> {
+    sheet_inputs(&app_data(&app)?, &pack_id)
 }
 
 /// What `pack_print` prints: the character, the paper, and where to save the PDF; with no path the
@@ -664,6 +700,32 @@ mod tests {
                 {"kind": "item", "name": "Bridge Token", "price": 2}
             ])
         );
+        fs::remove_dir_all(&app).unwrap();
+    }
+
+    /// The sheet tab's inputs (technical-design §7.9): the layout the print reads, and each record
+    /// a `list` piece's kinds or a `rule_text` piece names, as `{kind, name, text}`; with no layout
+    /// member, no layout and no records (the default sheet lists the picks by name).
+    #[test]
+    fn pack_sheet_inputs_give_the_example_layout_and_the_records_its_pieces_name() {
+        let app = scratch("character-sheet-inputs");
+        store_pack(&app, &codex_pack::build(&example_dir()).unwrap(), SourceKind::File, None).unwrap();
+        let inputs = sheet_inputs(&app, "lantern-road").expect("the stored pack's sheet inputs");
+        let want: Value = serde_json::from_slice(&fs::read(example_dir().join("layout/sheet.json")).unwrap()).unwrap();
+        assert_eq!(inputs.layout, Some(want));
+        let named: Vec<(&str, &str)> = inputs.records.iter().map(|r| (str_of(r, "kind").unwrap(), str_of(r, "name").unwrap())).collect();
+        assert_eq!(named, [("item", "Tin Lantern"), ("item", "Coil of Rope"), ("item", "Bridge Token"), ("track", "Oil")]);
+        let oil = &inputs.records[3];
+        assert!(str_of(oil, "text").unwrap().starts_with("Your lamp's oil."), "{oil}");
+        assert_eq!(oil.as_object().unwrap().len(), 3, "only kind, name and text go to the tab: {oil}");
+        assert!(sheet_inputs(&app, "no-such-pack").is_err());
+
+        let src = app.join("src");
+        copy_tree(&example_dir(), &src);
+        fs::remove_dir_all(src.join("layout")).unwrap();
+        store_pack(&app, &codex_pack::build(&src).unwrap(), SourceKind::File, None).expect("a pack with no layout passes");
+        let bare = sheet_inputs(&app, "lantern-road").unwrap();
+        assert_eq!((bare.layout, bare.records), (None, vec![]));
         fs::remove_dir_all(&app).unwrap();
     }
 

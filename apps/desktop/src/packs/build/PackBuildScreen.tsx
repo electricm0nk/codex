@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { errorLines } from '../packStore';
+import { PackSheetTab } from '../PackSheetTab';
 import { StepScreen } from './BuildPieces';
 import {
   answerToSend,
@@ -8,15 +9,18 @@ import {
   packBuildSteps,
   packNewCharacter,
   packSaveCharacter,
+  packSheetInputs,
   type BuildStep,
   type PackView,
+  type SheetInputs,
   type StepAnswer,
 } from './buildSteps';
 
 /**
  * Making a pack character (technical-design §7.8): one screen per build step, in `order`. Next
  * sends the step's answers to `pack_apply_step`, which refuses what the pack does not allow (the
- * refusals show on the step); after the last step the character is saved (`pack_save_character`).
+ * refusals show on the step); after the last step the character is saved (`pack_save_character`)
+ * and its sheet tab shows the engine's rows by the pack's layout (`pack_sheet_inputs`).
  */
 export function PackBuildScreen(props: { packId: string; packName: string; onClose: () => void }) {
   const [steps, setSteps] = useState<BuildStep[] | null>(null);
@@ -26,6 +30,7 @@ export function PackBuildScreen(props: { packId: string; packName: string; onClo
   const [errors, setErrors] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
   const [saved, setSaved] = useState<PackView | null>(null);
+  const [sheet, setSheet] = useState<SheetInputs | null>(null);
 
   useEffect(() => {
     Promise.all([packBuildSteps(props.packId), packNewCharacter(props.packId)]).then(
@@ -48,7 +53,11 @@ export function PackBuildScreen(props: { packId: string; packName: string; onClo
       const applied = step.text_only ? view : await packApplyStep(view.character, step.name, answerToSend(step, answer));
       setView(applied);
       if (at + 1 < steps.length) setAt(at + 1);
-      else setSaved(await packSaveCharacter(applied.character));
+      else {
+        const [done, inputs] = await Promise.all([packSaveCharacter(applied.character), packSheetInputs(props.packId)]);
+        setSaved(done);
+        setSheet(inputs);
+      }
     } catch (cause) {
       setErrors(errorLines(cause));
     } finally {
@@ -78,7 +87,13 @@ export function PackBuildScreen(props: { packId: string; packName: string; onClo
           Saved with {saved.character.pack.id} {saved.character.pack.version}.
           {saved.errors.length ? ` ${saved.errors.length} value(s) could not be computed: ${saved.errors.join('; ')}` : ''}
         </p>
-      ) : step ? (
+      ) : null}
+      {saved && sheet ? (
+        <section aria-label="Sheet">
+          <h3 style={{ margin: '0 0 0.5rem' }}>Sheet</h3>
+          <PackSheetTab rows={saved.rows} picks={saved.character.choices.picks} layout={sheet.layout} records={sheet.records} />
+        </section>
+      ) : saved ? null : step ? (
         <>
           <StepScreen step={step} answer={answer} onChange={(a) => setAnswers({ ...answers, [step.name]: a })} />
           <div style={{ display: 'flex', gap: '0.5rem' }}>

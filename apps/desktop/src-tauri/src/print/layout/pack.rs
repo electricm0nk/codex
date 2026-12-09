@@ -25,7 +25,7 @@ pub struct PackSheet<'a> {
 }
 
 /// The layout member of a pack file (docs/packs/sheet-layout.md).
-const LAYOUT_MEMBER: &str = "layout/sheet.json";
+pub(crate) const LAYOUT_MEMBER: &str = "layout/sheet.json";
 
 fn text<'v>(v: &'v Value, key: &str) -> &'v str {
     v.get(key).and_then(Value::as_str).unwrap_or_default()
