@@ -2,15 +2,156 @@
   "card": "E4.13n3",
   "sha": "f9e81044870d3691eea0a03218b4e282c48b3274",
   "runs": [
-    {"stage": "red-lead", "sha": "9e591b176d72367152d160e59a7d6d941c6837dc", "command": "the lead's RED awk chain (mechanisms.tsv, difference-table.tsv, differences-sheet.tsv, differences-import.tsv)", "exit": 1, "line": "(no output); the awk count prints 2", "host": "local: shell check, not a test run"},
-    {"stage": "red", "sha": "6103bed9c8c11105b5c3b6fb719f9fdffca91391", "command": "scripts/run_tests.sh -- cargo test --locked -p codex-ingest --lib custom_record_keeps_a_150_character_name_whole", "exit": 101, "line": "assertion `left == right` failed: the whole name, 120 of 150 characters", "host": "guest test-01", "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.13n3/logs/red-map.log", "door_result": "20261207T162036Z-1284139"},
-    {"stage": "green", "sha": "6103bed9c8 plus the uncommitted fix (committed as 0ed4b9f5a1)", "command": "scripts/run_tests.sh -- cargo test --locked -p codex-ingest --lib pcg_import", "exit": 0, "line": "test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 740 filtered out", "host": "local (test-01 held, test-02 sync failed: guest disk full)", "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.13n3/logs/green-ingest.log", "door_result": "20261207T162219Z-1289395"},
-    {"stage": "green", "sha": "0ed4b9f5a166350b89935e122b66aa7acb350537", "command": "scripts/run_tests.sh -- bash -c 'cd apps/desktop && npm ci && npm run typecheck && npm test'", "exit": 0, "line": "231/231 test files passed. (GearDetail.test.ts: all assertions passed; customModel.test.ts: all assertions passed)", "host": "local (test-01 held, test-02 sync failed)", "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.13n3/logs/npm.log", "door_result": "20261207T162748Z-1318362"},
-    {"stage": "comparison", "sha": "0ed4b9f5a166350b89935e122b66aa7acb350537", "command": "PCG_PARITY_OUT=$HAND/parity RUN_TESTS_GUESTS= scripts/run_tests.sh -- cargo test --locked -p codex-ingest --test pcg_import_parity", "exit": 101, "line": "test result: FAILED. 5 passed; 1 failed -- the 2 population rows 'no longer measured'; 10991 differences, below the committed 10993 (the fold writes the lists)", "host": "local (local-only: PCG_PARITY_OUT)", "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.13n3/logs/parity-root.log", "door_result": "20261207T163620Z-1383576"},
-    {"stage": "comparison", "sha": "0ed4b9f5a166350b89935e122b66aa7acb350537", "command": "PCG_PARITY_OUT=$HAND/parity-desktop RUN_TESTS_GUESTS= scripts/run_tests.sh -- bash -c 'cd apps/desktop/src-tauri && cargo test --locked --bin codex-desktop -- --include-ignored custom_item_long_name pcg_import_parity_desktop'", "exit": 101, "line": "test result: FAILED. 12 passed; 1 failed -- all 12 pcg_import_parity_desktop tests ok; the 1 failure is the print test's first wrap check (extracted text joins a wrapped cell), replaced in f9e8104487", "host": "local (local-only: PCG_PARITY_OUT)", "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.13n3/logs/desktop-local.log", "door_result": "20261207T165049Z-1485144"},
-    {"stage": "green", "sha": "f9e81044870d3691eea0a03218b4e282c48b3274", "command": "scripts/run_tests.sh -- bash -c 'cd apps/desktop/src-tauri && cargo test --locked --bin codex-desktop -- --include-ignored custom_item_long_name'", "exit": 0, "line": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1569 filtered out", "host": "local (test-01 held, test-02 sync failed)", "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.13n3/logs/print.log", "door_result": "20261207T184745Z-2293739"},
-    {"stage": "verify", "sha": "f9e81044870d3691eea0a03218b4e282c48b3274", "command": "scripts/run_tests.sh -- bash -c 'cd apps/desktop/src-tauri && cargo test --locked --no-fail-fast'", "exit": 0, "line": "test result: ok. 1339 passed; 0 failed; 231 ignored (bin); 6 result lines, 0 FAILED, 1582 passed in sum", "host": "local (test-01 held, test-02 sync failed)", "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.13n3/logs/verify-desktop.log", "door_result": "20261207T190518Z-2387880"},
-    {"stage": "verify", "sha": "f9e81044870d3691eea0a03218b4e282c48b3274", "command": "scripts/run_tests.sh -- cargo test --locked --no-fail-fast -p codex-ingest", "exit": 101, "line": "177 result lines, 1 FAILED, 1860 passed in sum; the FAILED line is `Running tests/pcg_import_parity.rs`: 5 passed; 1 failed -- the 2 population rows no longer measured, 10991 below 10993 (the fold's lists)", "host": "guest test-01", "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.13n3/logs/verify-ingest.log", "door_result": "20261207T191909Z-2496221"},
-    {"stage": "clippy", "sha": "working tree before 0ed4b9f5a1 and before f9e8104487", "command": "cargo clippy --locked --tests -p codex-ingest; cd apps/desktop/src-tauri && cargo clippy --locked --tests (twice)", "exit": 0, "line": "Finished `dev` profile; 0 warnings (each)", "host": "local: clippy is not a test run", "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.13n3/logs/clippy-root.log, clippy-desktop.log, clippy-desktop2.log"}
-  ]
+    {
+      "stage": "red-lead",
+      "sha": "9e591b176d72367152d160e59a7d6d941c6837dc",
+      "command": "the lead's RED awk chain (mechanisms.tsv, difference-table.tsv, differences-sheet.tsv, differences-import.tsv)",
+      "exit": 1,
+      "line": "(no output); the awk count prints 2",
+      "host": "local: shell check, not a test run"
+    },
+    {
+      "stage": "red",
+      "sha": "6103bed9c8c11105b5c3b6fb719f9fdffca91391",
+      "command": "scripts/run_tests.sh -- cargo test --locked -p codex-ingest --lib custom_record_keeps_a_150_character_name_whole",
+      "exit": 101,
+      "line": "assertion `left == right` failed: the whole name, 120 of 150 characters",
+      "host": "guest test-01",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.13n3/logs/red-map.log",
+      "door_result": "20261207T162036Z-1284139"
+    },
+    {
+      "stage": "green",
+      "sha": "6103bed9c8 plus the uncommitted fix (committed as 0ed4b9f5a1)",
+      "command": "scripts/run_tests.sh -- cargo test --locked -p codex-ingest --lib pcg_import",
+      "exit": 0,
+      "line": "test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 740 filtered out",
+      "host": "local (test-01 held, test-02 sync failed: guest disk full)",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.13n3/logs/green-ingest.log",
+      "door_result": "20261207T162219Z-1289395"
+    },
+    {
+      "stage": "green",
+      "sha": "0ed4b9f5a166350b89935e122b66aa7acb350537",
+      "command": "scripts/run_tests.sh -- bash -c 'cd apps/desktop && npm ci && npm run typecheck && npm test'",
+      "exit": 0,
+      "line": "231/231 test files passed. (GearDetail.test.ts: all assertions passed; customModel.test.ts: all assertions passed)",
+      "host": "local (test-01 held, test-02 sync failed)",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.13n3/logs/npm.log",
+      "door_result": "20261207T162748Z-1318362"
+    },
+    {
+      "stage": "comparison",
+      "sha": "0ed4b9f5a166350b89935e122b66aa7acb350537",
+      "command": "PCG_PARITY_OUT=$HAND/parity RUN_TESTS_GUESTS= scripts/run_tests.sh -- cargo test --locked -p codex-ingest --test pcg_import_parity",
+      "exit": 101,
+      "line": "test result: FAILED. 5 passed; 1 failed -- the 2 population rows 'no longer measured'; 10991 differences, below the committed 10993 (the fold writes the lists)",
+      "host": "local (local-only: PCG_PARITY_OUT)",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.13n3/logs/parity-root.log",
+      "door_result": "20261207T163620Z-1383576"
+    },
+    {
+      "stage": "comparison",
+      "sha": "0ed4b9f5a166350b89935e122b66aa7acb350537",
+      "command": "PCG_PARITY_OUT=$HAND/parity-desktop RUN_TESTS_GUESTS= scripts/run_tests.sh -- bash -c 'cd apps/desktop/src-tauri && cargo test --locked --bin codex-desktop -- --include-ignored custom_item_long_name pcg_import_parity_desktop'",
+      "exit": 101,
+      "line": "test result: FAILED. 12 passed; 1 failed -- all 12 pcg_import_parity_desktop tests ok; the 1 failure is the print test's first wrap check (extracted text joins a wrapped cell), replaced in f9e8104487",
+      "host": "local (local-only: PCG_PARITY_OUT)",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.13n3/logs/desktop-local.log",
+      "door_result": "20261207T165049Z-1485144"
+    },
+    {
+      "stage": "green",
+      "sha": "f9e81044870d3691eea0a03218b4e282c48b3274",
+      "command": "scripts/run_tests.sh -- bash -c 'cd apps/desktop/src-tauri && cargo test --locked --bin codex-desktop -- --include-ignored custom_item_long_name'",
+      "exit": 0,
+      "line": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1569 filtered out",
+      "host": "local (test-01 held, test-02 sync failed)",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.13n3/logs/print.log",
+      "door_result": "20261207T184745Z-2293739"
+    },
+    {
+      "stage": "verify",
+      "sha": "f9e81044870d3691eea0a03218b4e282c48b3274",
+      "command": "scripts/run_tests.sh -- bash -c 'cd apps/desktop/src-tauri && cargo test --locked --no-fail-fast'",
+      "exit": 0,
+      "line": "test result: ok. 1339 passed; 0 failed; 231 ignored (bin); 6 result lines, 0 FAILED, 1582 passed in sum",
+      "host": "local (test-01 held, test-02 sync failed)",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.13n3/logs/verify-desktop.log",
+      "door_result": "20261207T190518Z-2387880"
+    },
+    {
+      "stage": "verify",
+      "sha": "f9e81044870d3691eea0a03218b4e282c48b3274",
+      "command": "scripts/run_tests.sh -- cargo test --locked --no-fail-fast -p codex-ingest",
+      "exit": 101,
+      "line": "177 result lines, 1 FAILED, 1860 passed in sum; the FAILED line is `Running tests/pcg_import_parity.rs`: 5 passed; 1 failed -- the 2 population rows no longer measured, 10991 below 10993 (the fold's lists)",
+      "host": "guest test-01",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.13n3/logs/verify-ingest.log",
+      "door_result": "20261207T191909Z-2496221"
+    },
+    {
+      "stage": "clippy",
+      "sha": "working tree before 0ed4b9f5a1 and before f9e8104487",
+      "command": "cargo clippy --locked --tests -p codex-ingest; cd apps/desktop/src-tauri && cargo clippy --locked --tests (twice)",
+      "exit": 0,
+      "line": "Finished `dev` profile; 0 warnings (each)",
+      "host": "local: clippy is not a test run",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.13n3/logs/clippy-root.log, clippy-desktop.log, clippy-desktop2.log"
+    },
+    {
+      "run": "B2",
+      "stage": "red-lead",
+      "sha": "f453f9d922 (origin/tranche-47 94396f2d42 for the target)",
+      "command": "git merge-base --is-ancestor origin/stc47/e4.13n3 origin/tranche-47",
+      "exit": 1,
+      "line": "(no output)",
+      "host": "local: shell check, not a test run"
+    },
+    {
+      "run": "B2",
+      "stage": "acceptance",
+      "sha": "f453f9d922d0d50cc4d92e5f6694619b4709f440",
+      "command": "scripts/run_tests.sh -- cargo test --locked -p codex-ingest --lib pcg_import",
+      "exit": 0,
+      "line": "test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 745 filtered out (custom_record_keeps_a_150_character_name_whole ... ok)",
+      "host": "local (test-01 held, test-02 held)",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B2/e4.13n3/logs/accept-lib.log",
+      "door_result": "20261209T143911Z-168432"
+    },
+    {
+      "run": "B2",
+      "stage": "acceptance",
+      "sha": "f453f9d922d0d50cc4d92e5f6694619b4709f440",
+      "command": "RUN_TESTS_GUESTS= PCG_PARITY_OUT=$HAND/parity scripts/run_tests.sh -- cargo test --locked -p codex-ingest --test pcg_import_parity",
+      "exit": 0,
+      "line": "test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out",
+      "host": "local (local-only: PCG_PARITY_OUT)",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B2/e4.13n3/logs/accept-root-parity.log",
+      "door_result": "20261209T144439Z-195149"
+    },
+    {
+      "run": "B2",
+      "stage": "acceptance",
+      "sha": "f453f9d922d0d50cc4d92e5f6694619b4709f440",
+      "command": "RUN_TESTS_GUESTS= PCG_PARITY_OUT=$HAND/parity-desktop scripts/run_tests.sh -- bash -c 'cd apps/desktop/src-tauri && cargo test --locked --bin codex-desktop -- --include-ignored custom_item_long_name pcg_import_parity_desktop_'",
+      "exit": 0,
+      "line": "test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 1563 filtered out (custom_item_long_name_prints_whole_and_wrapped ... ok)",
+      "host": "local (local-only: PCG_PARITY_OUT)",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B2/e4.13n3/logs/accept-desk.log",
+      "door_result": "20261209T144619Z-204124"
+    },
+    {
+      "run": "B2",
+      "stage": "acceptance",
+      "sha": "f453f9d922d0d50cc4d92e5f6694619b4709f440",
+      "command": "scripts/run_tests.sh -- bash -c 'cd apps/desktop && npm ci && npm run typecheck && npm test'",
+      "exit": 0,
+      "line": "231/231 test files passed. (GearDetail.test.ts: all assertions passed; customModel.test.ts: all assertions passed)",
+      "host": "local (test-01 held, test-02 held)",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B2/e4.13n3/logs/accept-npm.log",
+      "door_result": "20261209T143911Z-168391"
+    }
+  ],
+  "sha_b2": "f453f9d922d0d50cc4d92e5f6694619b4709f440"
 }
