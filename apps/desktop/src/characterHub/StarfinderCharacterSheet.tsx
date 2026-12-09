@@ -14,7 +14,7 @@ import { STARFINDER_MARKET_CATEGORIES, SystemMarketDialog } from './SystemMarket
 import { MarketButton } from './MarketButton';
 import { PrintDialog } from './PrintDialog';
 import { SheetFrame } from './SheetFrame';
-import type { CustomRecord } from './customModel';
+import type { CharacterCustom, CustomRecord } from './customModel';
 import { buildStarfinderSheet, type StarfinderSheetCell, type StarfinderSheetSection } from './starfinderSheetModel';
 
 /**
@@ -57,19 +57,7 @@ export function StarfinderCharacterSheet(props: {
   const characterId = detail.summary.characterId;
   const [playerMadeItems, setPlayerMadeItems] = useState<CustomRecord[]>([]);
 
-  useEffect(() => {
-    let cancelled = false;
-    loadCharacterCustom(characterId)
-      .then((custom) => {
-        if (!cancelled) setPlayerMadeItems(custom.equipment);
-      })
-      .catch((cause: unknown) => {
-        if (!cancelled) setStatus(`The player-made items did not load: ${cause instanceof Error ? cause.message : String(cause)}`);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [characterId]);
+  useEffect(() => startPlayerMadeItemsLoad(characterId, loadCharacterCustom, setPlayerMadeItems, setStatus), [characterId]);
 
   async function reread(done: string) {
     try {
@@ -300,6 +288,29 @@ function Value(props: { cell: StarfinderSheetCell }) {
       {props.cell.value}
     </span>
   );
+}
+
+/**
+ * Starts the read of a character's player-made items (its `custom.json` equipment): `show` gets the
+ * records, `fail` the status line of a failed read. Returns the cancel the sheet calls when it closes.
+ */
+export function startPlayerMadeItemsLoad(
+  characterId: string,
+  load: (characterId: string) => Promise<CharacterCustom>,
+  show: (items: CustomRecord[]) => void,
+  fail: (message: string) => void,
+): () => void {
+  let cancelled = false;
+  load(characterId)
+    .then((custom) => {
+      if (!cancelled) show(custom.equipment);
+    })
+    .catch((cause: unknown) => {
+      if (!cancelled) fail(`The player-made items did not load: ${cause instanceof Error ? cause.message : String(cause)}`);
+    });
+  return () => {
+    cancelled = true;
+  };
 }
 
 /** The Starfinder sheet's "Player-made items": each whole name in a cell that wraps, its description under it; none, nothing. */

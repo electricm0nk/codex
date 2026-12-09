@@ -20,7 +20,8 @@ import { readFileSync } from 'node:fs';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import type { LoadSavedCharacterResponse, SheetLineDto } from '../boundary/loadSavedCharacterDetail';
-import { PlayerMadeItemsList, StarfinderCharacterSheet } from './StarfinderCharacterSheet';
+import { PlayerMadeItemsList, StarfinderCharacterSheet, startPlayerMadeItemsLoad } from './StarfinderCharacterSheet';
+import type { CharacterCustom, CustomRecord } from './customModel';
 import { buildStarfinderSheet, isStarfinderCharacter } from './starfinderSheetModel';
 import { assert, assertEqual } from '../testSupport/asserts';
 
@@ -134,8 +135,6 @@ for (const seed of SEEDS) {
 // `load_character_custom`) shows its whole 150-character name in a cell that wraps -- no cut, no
 // ellipsis, no nowrap -- with its description; none read, no list.
 {
-  const detail = fixture('SF-Soldier-3');
-  assert(!render(detail).includes('data-testid="sf-sheet-player-made-items"'), 'no player-made item read: no list');
   assertEqual(renderToStaticMarkup(createElement(PlayerMadeItemsList, { items: [] })), '', 'an empty list renders nothing');
   const name = 'Long player made item name '.repeat(6).slice(0, 150);
   const markup = decode(renderToStaticMarkup(createElement(PlayerMadeItemsList, { items: [{ id: 'long', name, description: 'Made by the player.', stats: [] }] })));
@@ -150,6 +149,44 @@ for (const seed of SEEDS) {
     assert(!nameStart.includes(cut), `nothing around the name cuts it (${cut})`);
   }
 }
+
+// The sheet's wiring (static markup runs no effect, so it is pinned here): the sheet starts the
+// read of the character's own `custom.json` on open, keyed on its id, and lists what it read.
+{
+  const source = readFileSync(new URL('./StarfinderCharacterSheet.tsx', import.meta.url), 'utf8').replace(/\s+/g, ' ');
+  assert(
+    source.includes('useEffect(() => startPlayerMadeItemsLoad(characterId, loadCharacterCustom, setPlayerMadeItems, setStatus), [characterId]);'),
+    'the sheet reads the player-made items with load_character_custom when it opens',
+  );
+  assert(source.includes('<PlayerMadeItemsList items={playerMadeItems} />'), 'the sheet lists the items it read');
+}
+
+// What the read does: it asks for this character's custom data and shows its equipment; a failed
+// read is said in the status line; a sheet closed before the answer shows nothing.
+await (async () => {
+  const item: CustomRecord = { id: 'long', name: 'Long player made item name', description: '', stats: [] };
+  const custom = { equipment: [item] } as unknown as CharacterCustom;
+  const asked: string[] = [];
+  let shown: CustomRecord[] | null = null;
+  let failed: string | null = null;
+  startPlayerMadeItemsLoad('char-1', async (id) => { asked.push(id); return custom; }, (items) => { shown = items; }, (message) => { failed = message; });
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  assertEqual(asked.join(','), 'char-1', 'the read asks for this character');
+  assertEqual(JSON.stringify(shown), JSON.stringify([item]), 'the read shows the equipment');
+  assertEqual(failed, null, 'a good read says no failure');
+
+  shown = null;
+  startPlayerMadeItemsLoad('char-1', async () => { throw new Error('no file'); }, (items) => { shown = items; }, (message) => { failed = message; });
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  assertEqual(failed, 'The player-made items did not load: no file', 'a failed read is said');
+  assertEqual(shown, null, 'a failed read shows no list');
+
+  failed = null;
+  const cancel = startPlayerMadeItemsLoad('char-1', async () => custom, (items) => { shown = items; }, (message) => { failed = message; });
+  cancel();
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  assertEqual(shown, null, 'a closed sheet shows nothing');
+})();
 
 assertEqual(isStarfinderCharacter({ gameSystem: 'pf1' }), false, 'a Pathfinder character opens the Pathfinder sheet');
 assert(checkedRows > 0, 'rows were checked');
