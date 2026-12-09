@@ -149,6 +149,10 @@ const SECTIONS = {
   "sha": "bafce2b0ebe9",
   "text": "### E2.10 — The checker refuses a die where the engine computes a number (discovered by E3.MC)\nThe engine never rolls (D-15). It prints a die only for a derived value's `formula` (and each `by_choice`\nformula): there the row's value is print text. Every other formula field must give a number, so the engine refuses\na die in an effect's `value`, `cap` or `minimum` (`Effect::new`), in a track's `max` (`Track::new`) and in a\ncontainer's `slots` (`SlotContainer::new`): the effect is dropped with an error line; the track or the container\ngives an error line and no row. The checker's `parse_formula` passes a top-level die in all five fields, and\n`formulas.md` \"Dice\" says a top-level die is legal in a formula, with no word on the field. So a pack the checker\npasses can lose a row in the app. Shown by running both programs on 9 planted copies of the example pack:\n5 `NO` of 9 (`artifacts/epic_3/e3.mc/die_probe.tsv`; the `when` case agrees since E2.8; the derived-value case\nagrees). E3.2's receipt named the effect half under \"Does not cover\" with no card. Pack A holds none today (local\ncount: 0 of 117 effect values, 0 of 1 container, no track). The checker gains the refusal (one `LinkError::Formula`\nat the field, its `Fix:` line, its `safety.md` row), and `formulas.md` (\"Where a formula may stand\", \"Dice\") says a\ndie stands only in a derived value's `formula` or `by_choice` formula. This follows E2.8: the page and the checker\nmove to the engine, because a number field cannot print a die. **Write scope:** `crates/codex-pack/**`;\n`docs/packs/formulas.md`; `docs/packs/safety.md`; `docs/testing/test-inventory.*`. Lane `checker`, Run C.\n**Acceptance:** `cargo test --locked -p codex-pack` passes with a test that plants `d6 + 1` in each of the five\nfields of the example pack and gets exactly one error line naming that field each time, and 0 errors for\n`d20 + NRV` as a derived value's `formula`; `test_pack_rule_docs` passes; the probe\n(`artifacts/epic_3/e3.mc/die_probe.py`, with `engine_runner.rs` built as its header says) prints 0 `NO` of 9.\n**RED:** that test fails (0 errors for each of the five planted packs); the probe prints 5 `NO` of 9."
  },
+ "E2.11": {
+  "sha": "17b133e1be03",
+  "text": "### E2.11 — The checker's die refusal is tested in the shapes E2.10 did not plant (discovered by the lead's return check)\nE2.10's receipt lists four shapes under \"Does not cover\" with no card, and `scripts/receipt_return_check.py` (E0.7)\nrefuses that. The shapes: a die in a `by_choice` formula of a derived value (legal; the example pack has 0\n`by_choice` records, so no test plants one); a die that is the whole value (`d6`) in each of the five number fields\n(refused); an effect on a record kind other than the one the unit test uses (refused the same way); `d20 + NRV` in\nan effect's `value` and in a track's `max` (refused). Tests only: if a test shows the checker is wrong, fix it test\nfirst in `crates/codex-pack/**`. **Write scope:** `crates/codex-pack/**`; `docs/testing/test-inventory.*`. Lane\n`checker`, Run C.\n**Acceptance:** `cargo test --locked -p codex-pack` passes with one case for each shape above (the `N passed` line is\nquoted); `python3 scripts/receipt_return_check.py` on the E2.10 receipt and on this card's receipt prints `OK`.\n**RED:** no test plants a die in a `by_choice` formula (`awk '/by_choice/' crates/codex-pack/tests/*.rs crates/codex-pack/src/*.rs | awk '/d6|d20/' | awk 'END{print NR}'` prints 0, or the new test is absent)."
+ },
  "E2.MC": {
   "sha": "8953528cb62c",
   "text": "### E2.MC — Merge check (fable)\nR-18 both ways (every rule has a check; every check is in the docs); clippy; retro summary; closes Run A."
@@ -176,6 +180,10 @@ const SECTIONS = {
  "E3.6": {
   "sha": "49d4fee53e11",
   "text": "### E3.6 — A row's parts account for its value under a cap, a minimum or two sets (discovered by E3.MC)\nAn explanation row is `{id, label, value, parts}`, and the sheet tab and the print show its parts and derive no\nnumber (R-7). `apply_effects` bounds a value by the lowest `cap` and the highest `minimum` of the effects on it,\nand takes the largest of several `set`s; `Ctx::effect_parts` (`crates/formula-sheet/src/rows.rs`) lists every add\nand every set and never a bound. So the parts do not give the value in 3 of 3 planted cases on the example pack\n(`artifacts/epic_3/e3.mc/cap_probe.tsv`): base 10 and `+5` under a cap of 12 show `10`, `+5` and the value 12;\n`-8` under a minimum of 6 shows `10`, `-8` and the value 6; two sets show `= 3` and `= 7` and the value 7. E3.5's\nreceipt named the cap and minimum half and gave it to E6.3 or E6.4, which may not derive a part the engine does\nnot give (R-7). No example or Pack A record has an effect `cap` or `minimum` today (0 of 117 Pack A effects; local\ncount), and E4.4 may write 12 of them. The row gains one part for the bound that changed the value (`cap` or\n`minimum`, with the bound's value, as a derived value's own `minimum` already does), and shows only the set that\ncounts. A track's max row (`<track>.max` effects) gets the same parts. **Write scope:** `crates/formula-sheet/**`;\n`docs/testing/test-inventory.*` (purpose text). Lane `engine`, Run C, before E6.3 reads the parts.\n**Acceptance:** `cargo test --locked -p formula-sheet rows_` passes with one case each for a cap that binds, a\nminimum that binds, a cap that does not bind (no part) and two sets; the example pack's expected rows are unchanged;\n`python3 -I artifacts/epic_3/e3.mc/cap_probe.py …` prints 0 `NO` of 3; `bash scripts/verify.sh --only packs-full`\npasses. **RED:** those cases fail; the probe prints 3 `NO` of 3."
+ },
+ "E3.7": {
+  "sha": "ebc95f48eae9",
+  "text": "### E3.7 — A row's bound parts are tested in the shapes E3.6 did not plant (discovered by the lead's return check)\nE3.6's receipt lists five shapes under \"Does not cover\" with no card, and `scripts/receipt_return_check.py` (E0.7)\nrefuses that. The shapes: a cap and a minimum on one row that both bind (a minimum above the cap); a `when` that\nturns a bound off; `highest` stacking with a bound; two sets of equal value; a cap or a minimum written as a\nformula. In each, the row's parts must account for its value, as `apply_effects` computes it. Tests only: if a test\nshows the parts do not account for the value, fix `rows.rs` test first. The example pack's expected rows do not\nchange. **Write scope:** `crates/formula-sheet/**`; `docs/testing/test-inventory.*`. Lane `engine`, Run C.\n**Acceptance:** `cargo test --locked -p formula-sheet rows_` passes with one case for each shape above (the\n`N passed` line is quoted); `python3 scripts/receipt_return_check.py` on the E3.6 receipt and on this card's receipt\nprints `OK`. **RED:** those five cases are absent."
  },
  "E3.MC": {
   "sha": "a2551af91f25",
@@ -612,6 +620,16 @@ const REDS = A.reds || {
  },
  "E6.6": {
   "cmd": "test \"$(grep -rl PackSheetTab apps/desktop/src | grep -v \"PackSheetTab\\.\" | wc -l)\" != 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E2.11": {
+  "cmd": "test -s docs/stc/stc-46-rule-packs/artifacts/epic_2/E2.11_cycle_receipt.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E3.7": {
+  "cmd": "test -s docs/stc/stc-46-rule-packs/artifacts/epic_3/E3.7_cycle_receipt.md",
   "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
  }

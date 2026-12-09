@@ -60,3 +60,5 @@ E3.6	grep -qs 'part("cap"' crates/formula-sheet/src/rows.rs
 E4.4	git -C "$(cat ~/.config/codex/pack_a_dir)" rev-parse -q --verify refs/tags/v0.2.1 >/dev/null 2>&1
 E5.11	grep -qs "cfg(unix)" apps/desktop/src-tauri/tests/packaged_resources.rs
 E6.6	test "$(grep -rl PackSheetTab apps/desktop/src | grep -v "PackSheetTab\." | wc -l)" != 0
+E2.11	test -s docs/stc/stc-46-rule-packs/artifacts/epic_2/E2.11_cycle_receipt.md
+E3.7	test -s docs/stc/stc-46-rule-packs/artifacts/epic_3/E3.7_cycle_receipt.md

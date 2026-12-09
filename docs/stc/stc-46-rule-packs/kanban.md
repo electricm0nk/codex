@@ -40,8 +40,8 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E0.P | Run plan with measured projections | opus | complete | E0.2, E0.MC | main | no | — | A | `artifacts/epic_0/E0.P_cycle_receipt.md` / (this commit) |
 | E0.6 | A push holding a guarded word or a key shape is refused before it leaves the box | sonnet | complete | E0.5 | main | no | — | A | `artifacts/epic_0/E0.6_cycle_receipt.md` |
 | E0.7 | A returned receipt with a gap that names no card, or a write outside its closure list, is refused | sonnet | complete | E4.MC | main | no | — | C | `artifacts/epic_0/E0.7_cycle_receipt.md` / `5fb77daf97` |
-| E0.8 | A cargo command at the limit waits or is refused | sonnet | complete | E0.6 | main | no | — | C | `artifacts/epic_0/E0.8_cycle_receipt.md` |
-| E0.9 | The door resets a guest that is out of disk | sonnet | complete | E0.6 | main | no | — | C | `artifacts/epic_0/E0.9_cycle_receipt.md` |
+| E0.8 | A cargo command at the limit waits or is refused | sonnet | complete | E0.6 | main | no | — | C | `artifacts/epic_0/E0.8_cycle_receipt.md` / `429a3faf19` (SHA added by the lead, 2026-12-09) |
+| E0.9 | The door resets a guest that is out of disk | sonnet | complete | E0.6 | main | no | — | C | `artifacts/epic_0/E0.9_cycle_receipt.md` / `0004e3b8e0` (SHA added by the lead, 2026-12-09) |
 | E1.1 | Manifest and record schemas, rules 1.0 | opus | complete | E0.P | rules | no | — | A | `artifacts/epic_1/E1.1_cycle_receipt.md` |
 | E1.2 | Formula grammar | opus | complete | E1.1 | rules | no | — | A | `artifacts/epic_1/E1.2_cycle_receipt.md` |
 | E1.3 | Build-step schema and the screen pieces | opus | complete | E1.1 | rules | no | — | A | `artifacts/epic_1/E1.3_cycle_receipt.md` |
@@ -60,6 +60,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E2.8 | The checker refuses a die in an effect's `when` | opus | complete | E2.MC | checker | 1 | — | B | `artifacts/epic_2/E2.8_cycle_receipt.md` / `ee939b858a` |
 | E2.9 | The checker reads prose that opens with a scheme word as prose, not a web address | opus | complete | E2.MC | checker | 1 | — | B | `artifacts/epic_2/E2.9_cycle_receipt.md` / `a301e0491d` |
 | E2.10 | The checker refuses a die where the engine computes a number | opus | complete | E2.MC | checker | 1 | — | C | `artifacts/epic_2/E2.10_cycle_receipt.md` / `071495d4b4` |
+| E2.11 | The checker's die refusal is tested for a `by_choice` formula, a die alone and a second record kind | sonnet | todo | E2.10 | checker | 1 | — | C | — |
 | E2.MC | Merge check E2; closes Run A | fable | complete | E2.6, E2.7, E0.6, E1.MC | checker | all | — | A | `artifacts/epic_2/E2.MC_cycle_receipt.md` / `307e94f939` |
 | E3.1 | Formulas | opus | complete | E2.MC | engine | 1 | — | B | `artifacts/epic_3/E3.1_cycle_receipt.md` / `8d1734da14` |
 | E3.2 | Effects | opus | complete | E3.1 | engine | 1 | — | B | `artifacts/epic_3/E3.2_cycle_receipt.md` / `68c9c36be5` |
@@ -67,6 +68,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E3.4 | Gear and slots | opus | complete | E3.2 | engine | 1 | — | B | `artifacts/epic_3/E3.4_cycle_receipt.md` / `a6b2b765c2` |
 | E3.5 | Explanation rows for a whole pack | opus | complete | E3.3, E3.4, E4.1 | engine | 1 | — | B | `artifacts/epic_3/E3.5_cycle_receipt.md` / `cb348d8f74` (Pack A half: 11 of 11 compute on Pack A `5dd72b0fc782`, attempt 3) |
 | E3.6 | A row's parts account for its value under a cap, a minimum or two sets | opus | complete | E3.MC | engine | 1 | — | C | `artifacts/epic_3/E3.6_cycle_receipt.md` / `55962d2133` + (this commit); cap probe 0 `NO` of 3 |
+| E3.7 | A row's bound parts are tested where a cap and a minimum both bind, under a `when`, with `highest`, with equal sets and with a formula bound | sonnet | todo | E3.6 | engine | 1 | — | C | — |
 | E3.MC | Merge check E3 | fable | complete | E3.5 | engine | all | — | B | `artifacts/epic_3/E3.MC_cycle_receipt.md` / (this commit); full verify 53 of 53 at `47aab7f89a`; discovered E0.8, E0.9, E2.10, E3.6 |
 | E4.1 | Pack A: fields to rules 1.0; maker and licence | opus | complete | E2.MC | packa | 1 | — | B | `artifacts/epic_4/E4.1_cycle_receipt.md` / Pack A `5dd72b0fc782` |
 | E4.2 | Pack A: the sheet layout | opus | complete | E4.1 | packa | 1 | — | B | `artifacts/epic_4/E4.2_cycle_receipt.md` / Pack A `125fe6a53698` |
@@ -82,7 +84,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E5.MC | Merge check E5 | fable | complete | E5.6 | import | all | — | B | `artifacts/epic_5/E5.MC_cycle_receipt.md` / `d44189ba90`; discovered E5.7, E5.8, E5.9, E5.10 |
 | E5.7 | The pack key and the pull are tested on macOS and Windows | opus | complete | E5.MC | import | 1 | gate | C | `artifacts/epic_5/E5.7_cycle_receipt.md` / `6a0c49dafb`, `f4fb68c591`; run 47944925437; discovered E5.11 |
 | E5.8 | A pack is added from GitHub with a key, and removed, on the real screen | opus | complete | E5.MC, E4.MC | import | 1 | — | C | `artifacts/epic_5/E5.8_cycle_receipt.md` / (this commit); 5 of 5 screen checks, real pull 1 passed with 1 pack stored |
-| E5.9 | The rule-set id type is read from the tiles | sonnet | complete | E5.MC | import | no | landing | C | `artifacts/epic_5/E5.9_cycle_receipt.md` / (this commit); awk 1 -> 0 lines; typecheck clean; 234/234 frontend files |
+| E5.9 | The rule-set id type is read from the tiles | sonnet | complete | E5.MC | import | no | landing | C | `artifacts/epic_5/E5.9_cycle_receipt.md` / `80d3fd4df7` (SHA added by the lead, 2026-12-09); awk 1 -> 0 lines; typecheck clean; 234/234 frontend files |
 | E5.10 | The smoke runner's launch does not fail while the app is alive | opus | todo | E5.MC | import | 1 | — | C | — |
 | E5.11 | The desktop test targets build on Windows | sonnet | todo | E5.7 | import | 1 | — | C | — |
 | E6.1 | The adapter and the save | opus | complete | E3.MC, E5.MC | character | 1 | save | C | `artifacts/epic_6/E6.1_cycle_receipt.md` / `7db4d2359a` + `14acf52d88`; desktop full 1604 passed 0 failed on test-02 |
@@ -91,7 +93,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E6.4 | The print | opus | complete | E6.3 | character | 1 | — | C | `artifacts/epic_6/E6.4_cycle_receipt.md` / `69a429ae15` + `e0ad9f9e18`; desktop full 1606 passed 0 failed + 30 print goldens (incl. ignored) on test-01 |
 | E6.5 | End to end with Pack A, local and in CI | opus | todo | E6.2, E6.4, E4.MC, E6.6 | character | 1 | gate | C | — |
 | E6.6 | The sheet tab on the pack character's screen | opus | todo | E6.2, E6.3 | character | 1 | — | C | — |
-| E6.MC | Merge check E6; R-13 against the baseline | fable | todo | E6.5, E6.6, E0.7, E0.8, E0.9, E2.10, E3.6, E4.4, E5.7, E5.8, E5.9, E5.10, E5.11 | character | all | — | C | — |
+| E6.MC | Merge check E6; R-13 against the baseline | fable | todo | E6.5, E6.6, E0.7, E0.8, E0.9, E2.10, E3.6, E4.4, E5.7, E5.8, E5.9, E5.10, E5.11, E2.11, E3.7 | character | all | — | C | — |
 | E7.1 | Final scan, retrospective, sweep | fable | todo | E6.MC | main | all | — | D | — |
 | E7.2 | Release notes and pointer | sonnet | todo | E7.1 | main | no | — | D | — |
 | E7.3 | Architecture docs | opus | todo | E7.2 | main | no | — | D | — |

@@ -308,5 +308,15 @@
   "cmd": "test \"$(grep -rl PackSheetTab apps/desktop/src | grep -v \"PackSheetTab\\.\" | wc -l)\" != 0",
   "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E2.11": {
+  "cmd": "test -s docs/stc/stc-46-rule-packs/artifacts/epic_2/E2.11_cycle_receipt.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E3.7": {
+  "cmd": "test -s docs/stc/stc-46-rule-packs/artifacts/epic_3/E3.7_cycle_receipt.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
  }
 }

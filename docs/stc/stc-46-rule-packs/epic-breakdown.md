@@ -359,6 +359,18 @@ fields of the example pack and gets exactly one error line naming that field eac
 (`artifacts/epic_3/e3.mc/die_probe.py`, with `engine_runner.rs` built as its header says) prints 0 `NO` of 9.
 **RED:** that test fails (0 errors for each of the five planted packs); the probe prints 5 `NO` of 9.
 
+### E2.11 — The checker's die refusal is tested in the shapes E2.10 did not plant (discovered by the lead's return check)
+E2.10's receipt lists four shapes under "Does not cover" with no card, and `scripts/receipt_return_check.py` (E0.7)
+refuses that. The shapes: a die in a `by_choice` formula of a derived value (legal; the example pack has 0
+`by_choice` records, so no test plants one); a die that is the whole value (`d6`) in each of the five number fields
+(refused); an effect on a record kind other than the one the unit test uses (refused the same way); `d20 + NRV` in
+an effect's `value` and in a track's `max` (refused). Tests only: if a test shows the checker is wrong, fix it test
+first in `crates/codex-pack/**`. **Write scope:** `crates/codex-pack/**`; `docs/testing/test-inventory.*`. Lane
+`checker`, Run C.
+**Acceptance:** `cargo test --locked -p codex-pack` passes with one case for each shape above (the `N passed` line is
+quoted); `python3 scripts/receipt_return_check.py` on the E2.10 receipt and on this card's receipt prints `OK`.
+**RED:** no test plants a die in a `by_choice` formula (`awk '/by_choice/' crates/codex-pack/tests/*.rs crates/codex-pack/src/*.rs | awk '/d6|d20/' | awk 'END{print NR}'` prints 0, or the new test is absent).
+
 ### E2.MC — Merge check (fable)
 R-18 both ways (every rule has a check; every check is in the docs); clippy; retro summary; closes Run A.
 
@@ -404,6 +416,17 @@ counts. A track's max row (`<track>.max` effects) gets the same parts. **Write s
 minimum that binds, a cap that does not bind (no part) and two sets; the example pack's expected rows are unchanged;
 `python3 -I artifacts/epic_3/e3.mc/cap_probe.py …` prints 0 `NO` of 3; `bash scripts/verify.sh --only packs-full`
 passes. **RED:** those cases fail; the probe prints 3 `NO` of 3.
+
+### E3.7 — A row's bound parts are tested in the shapes E3.6 did not plant (discovered by the lead's return check)
+E3.6's receipt lists five shapes under "Does not cover" with no card, and `scripts/receipt_return_check.py` (E0.7)
+refuses that. The shapes: a cap and a minimum on one row that both bind (a minimum above the cap); a `when` that
+turns a bound off; `highest` stacking with a bound; two sets of equal value; a cap or a minimum written as a
+formula. In each, the row's parts must account for its value, as `apply_effects` computes it. Tests only: if a test
+shows the parts do not account for the value, fix `rows.rs` test first. The example pack's expected rows do not
+change. **Write scope:** `crates/formula-sheet/**`; `docs/testing/test-inventory.*`. Lane `engine`, Run C.
+**Acceptance:** `cargo test --locked -p formula-sheet rows_` passes with one case for each shape above (the
+`N passed` line is quoted); `python3 scripts/receipt_return_check.py` on the E3.6 receipt and on this card's receipt
+prints `OK`. **RED:** those five cases are absent.
 
 ### E3.MC — Merge check (fable)
 `bash scripts/verify.sh --only packs-full` runs both crates' tests (the `N passed` line names `formula-sheet`).
