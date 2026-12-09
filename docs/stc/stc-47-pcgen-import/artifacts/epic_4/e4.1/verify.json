@@ -183,6 +183,15 @@
       "passed_line": "Ran 19 tests OK",
       "host": "local: script",
       "log": "(stdout, not kept)"
+    },
+    {
+      "command": "scripts/run_tests.sh -- python3 scripts/slow_tier.py run root",
+      "sha": "c1e47c6e2a",
+      "exit": 0,
+      "passed_line": "slow tier root: 99 of 99 listed tests passed; cargo exit 0 (197 result lines, 99 passed, 0 failed)",
+      "host": "guest test-02",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B2/e4.1/logs/fix-slow-root.log",
+      "note": "B2 fix round: c1e47c6e2a is a local merge of 33cedf029b with origin/tranche-47 f875878fd8, not pushed, deleted after"
     }
   ]
 }
