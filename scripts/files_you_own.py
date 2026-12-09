@@ -18,10 +18,12 @@ LITERAL = r"(?<!struct )(?<!enum )(?<!impl )(?<!for )(?<!trait )\b{s}\s*\{{|\b{s
 
 
 def grep(repo, sym):
-    out = subprocess.run(["git", "-C", repo, "grep", "-nIw", "-e", sym], capture_output=True, text=True).stdout
-    for line in out.splitlines():
-        f, _, rest = line.split(":", 2)
-        yield f, rest
+    # bytes, then "\n" only: a tracked text file may hold a byte that is not UTF-8, or a form feed inside a line
+    out = subprocess.run(["git", "-C", repo, "grep", "-nIw", "-e", sym], capture_output=True).stdout
+    for line in out.decode(errors="replace").split("\n"):
+        if line:
+            f, _, rest = line.split(":", 2)
+            yield f, rest
 
 
 def classify(repo, f, lines, sym):

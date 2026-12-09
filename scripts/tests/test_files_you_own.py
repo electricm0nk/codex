@@ -53,6 +53,13 @@ class Fixture(unittest.TestCase):
             self.assertEqual(got["named"], ["docs/notes.md", "src/rules.rs"])
             self.assertNotIn("src/rules.rs", got["callers"])
 
+    def test_line_with_a_form_feed_or_a_byte_that_is_not_utf8_is_read_as_one_line(self):
+        with tempfile.TemporaryDirectory() as root:
+            make_repo(root)
+            Path(root, "src/odd.rs").write_bytes(b"fn a() { pick_widget(); } // \x0c \x1c: tail \x9c\n")
+            subprocess.run(["git", "-C", root, "add", "."], check=True)
+            self.assertIn("src/odd.rs", F.closure(root, ["pick_widget"])["callers"])
+
     def test_unknown_symbol_fails(self):
         with tempfile.TemporaryDirectory() as d:
             make_repo(d)
