@@ -1,0 +1,3 @@
+2026-12-09T13:33:50.6141792Z [36;1mgrep -q "test result: ok. 1 passed" "$RUNNER_TEMP/pack-a.log"[0m
+2026-12-09T13:44:49.3520600Z test packs::character::tests::pack_a_character_made_through_every_step_prints_only_engine_row_numbers ... ok
+2026-12-09T13:44:49.3521425Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1595 filtered out; finished in 2.64s
