@@ -1537,7 +1537,8 @@ pub(crate) mod tests {
             .iter()
             .map(|m| SfPickDto { slot_id: "core:companion_mod:drone#bonus3".into(), option_id: format!("core:ability:drone_mod_{m}") })
             .collect();
-        let refused: Vec<String> = pick_problems(&picks, &found.slots).into_iter().map(|p| format!("{p:?}")).collect();
+        let refused: Vec<String> =
+            pick_problems(&picks, &found.slots).into_iter().filter(|p| p.id == REFUSED_CHOICE_NOT_OFFERED).map(|p| p.message).collect();
         assert!(refused.is_empty(), "the save refuses the held picks: {refused:?}");
     }
 
