@@ -1,11 +1,76 @@
 {
   "card": "E6.4a",
-  "sha": "aec6353e20b496dfe85cbce2b91a16b3c19bd142",
+  "sha": "1c5bd70c4d033b169680cdb9e3786892498ea925",
   "runs": [
-    {"command": "scripts/run_tests.sh -- bash -c 'cd apps/desktop/src-tauri && cargo test --locked --bin codex-desktop -- a_mechanic_with_the_drone_is_offered_the_chassis_slot a_drone_mod_the_chassis_does_not_allow_blocks_the_save the_drone_block_prints_the_chosen_chassis'", "stage": "RED (pre-change code, new tests)", "exit": 101, "passed_line": "test result: FAILED. 0 passed; 3 failed; 0 ignored; 0 measured; 1566 filtered out", "host": "guest test-02", "sha": "cadb95e2e1 + uncommitted tests", "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e6.4a/logs/red.log"},
-    {"command": "scripts/run_tests.sh -- bash -c 'cd apps/desktop/src-tauri && cargo test --locked --bin codex-desktop sf_'", "stage": "targeted", "exit": 0, "passed_line": "test result: ok. 79 passed; 0 failed; 4 ignored; 0 measured; 1486 filtered out", "host": "local: test-01 held, test-02 held", "sha": "aec6353e20 (uncommitted then; same content committed)", "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e6.4a/logs/green4.log"},
-    {"command": "scripts/run_tests.sh -- bash -c 'cd apps/desktop/src-tauri && cargo test --locked --bin codex-desktop choice_census -- --include-ignored --nocapture'", "stage": "census", "exit": 0, "passed_line": "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 1567 filtered out", "host": "local: test-01 held, test-02 held", "sha": "aec6353e20 (uncommitted then; same content committed)", "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e6.4a/logs/census3.log"},
-    {"command": "cd apps/desktop/src-tauri && cargo clippy --locked --tests", "stage": "clippy", "exit": 0, "passed_line": "Finished dev profile, no warning", "host": "local", "sha": "aec6353e20 (uncommitted then)", "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e6.4a/logs/clippy.log"},
-    {"command": "scripts/run_tests.sh -- bash -c 'cd apps/desktop/src-tauri && cargo test --locked'", "stage": "verify (widest scope: the desktop workspace)", "exit": 0, "passed_line": "test result: ok. 1339 passed; 0 failed; 230 ignored (unittests src/main.rs); tests/*: 2, 1, 118, 120, 2 passed; 0 FAILED lines", "host": "local: test-01 held, test-02 held", "sha": "aec6353e20b496dfe85cbce2b91a16b3c19bd142", "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e6.4a/logs/verify.log"}
+    {
+      "command": "scripts/run_tests.sh -- bash -c 'cd apps/desktop/src-tauri && cargo test --locked --bin codex-desktop -- a_mechanic_with_the_drone_is_offered_the_chassis_slot a_drone_mod_the_chassis_does_not_allow_blocks_the_save the_drone_block_prints_the_chosen_chassis'",
+      "stage": "RED (pre-change code, new tests)",
+      "exit": 101,
+      "passed_line": "test result: FAILED. 0 passed; 3 failed; 0 ignored; 0 measured; 1566 filtered out",
+      "host": "guest test-02",
+      "sha": "cadb95e2e1 + uncommitted tests",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e6.4a/logs/red.log",
+      "run": "B1"
+    },
+    {
+      "command": "scripts/run_tests.sh -- bash -c 'cd apps/desktop/src-tauri && cargo test --locked --bin codex-desktop sf_'",
+      "stage": "targeted",
+      "exit": 0,
+      "passed_line": "test result: ok. 79 passed; 0 failed; 4 ignored; 0 measured; 1486 filtered out",
+      "host": "local: test-01 held, test-02 held",
+      "sha": "aec6353e20 (uncommitted then; same content committed)",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e6.4a/logs/green4.log",
+      "run": "B1"
+    },
+    {
+      "command": "scripts/run_tests.sh -- bash -c 'cd apps/desktop/src-tauri && cargo test --locked --bin codex-desktop choice_census -- --include-ignored --nocapture'",
+      "stage": "census",
+      "exit": 0,
+      "passed_line": "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 1567 filtered out",
+      "host": "local: test-01 held, test-02 held",
+      "sha": "aec6353e20 (uncommitted then; same content committed)",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e6.4a/logs/census3.log",
+      "run": "B1"
+    },
+    {
+      "command": "cd apps/desktop/src-tauri && cargo clippy --locked --tests",
+      "stage": "clippy",
+      "exit": 0,
+      "passed_line": "Finished dev profile, no warning",
+      "host": "local",
+      "sha": "aec6353e20 (uncommitted then)",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e6.4a/logs/clippy.log",
+      "run": "B1"
+    },
+    {
+      "command": "scripts/run_tests.sh -- bash -c 'cd apps/desktop/src-tauri && cargo test --locked'",
+      "stage": "verify (widest scope: the desktop workspace)",
+      "exit": 0,
+      "passed_line": "test result: ok. 1339 passed; 0 failed; 230 ignored (unittests src/main.rs); tests/*: 2, 1, 118, 120, 2 passed; 0 FAILED lines",
+      "host": "local: test-01 held, test-02 held",
+      "sha": "aec6353e20b496dfe85cbce2b91a16b3c19bd142",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e6.4a/logs/verify.log",
+      "run": "B1"
+    },
+    {
+      "run": "B2",
+      "command": "scripts/run_tests.sh -- bash -c 'cd apps/desktop/src-tauri && cargo test --locked --bin codex-desktop choice_census -- --include-ignored --nocapture'",
+      "stage": "census at the merge of origin/tranche-47 94396f2d42",
+      "exit": 0,
+      "passed_line": "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 1578 filtered out",
+      "host": "guest test-02",
+      "sha": "1c5bd70c4d033b169680cdb9e3786892498ea925",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B2/e6.4a/logs/census.log"
+    },
+    {
+      "run": "B2",
+      "command": "scripts/run_tests.sh -- bash -c 'cd apps/desktop/src-tauri && cargo test --locked --no-fail-fast'",
+      "stage": "verify (widest scope: the desktop workspace) at the merge",
+      "exit": 0,
+      "passed_line": "test result: ok. 1348 passed; 0 failed; 232 ignored (unittests src/main.rs); tests/*: 2, 1, 118, 120, 2 (old_save_loads_unchanged), 2 passed; 0 FAILED lines",
+      "host": "guest test-02 (sha plus the uncommitted tree: two docs files of this card)",
+      "sha": "1c5bd70c4d033b169680cdb9e3786892498ea925",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B2/e6.4a/logs/verify.log"
+    }
   ]
 }
