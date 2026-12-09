@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
 """Tests for scripts/receipt_return_check.py on a throwaway repo."""
-import subprocess, sys, tempfile, unittest
+import hashlib, subprocess, sys, tempfile, unittest
 from pathlib import Path
 
 SCRIPT = Path(__file__).resolve().parents[1] / "receipt_return_check.py"
 PKG = "docs/pk"
 RECEIPT = "- **Does not cover:** (1) the live app %s\n- **Status:** complete\n"
+
+
+def redaction_line(path):
+    """The line files_you_own.py prints in place of a path that holds a guarded word."""
+    return f"<existing path redacted: holds a guarded word; sha256 {hashlib.sha256(path.encode()).hexdigest()[:12]}>"
 
 
 def sh(d, *a):
@@ -36,10 +41,11 @@ class ReceiptReturnCheck(unittest.TestCase):
         sh(self.d, "git", "commit", "-q", "-m", msg)
         return sh(self.d, "git", "rev-parse", "HEAD")
 
-    def run_check(self, receipt_tail, extra=None, fyo=True, row_sha=True):
+    def run_check(self, receipt_tail, extra=None, fyo=True, row_sha=True, redacted=()):
         self.write(f"{PKG}/artifacts/e1/X1.1_cycle_receipt.md", RECEIPT % receipt_tail)
         if fyo:
-            self.write(f"{PKG}/artifacts/e1/x1.1/files_you_own.txt", "callers (1)\n  src/a.rs\n")
+            lines = "".join(f"  {redaction_line(f)}\n" for f in redacted)
+            self.write(f"{PKG}/artifacts/e1/x1.1/files_you_own.txt", "callers (1)\n  src/a.rs\n" + lines)
         self.write("src/a.rs", "1")
         for f in extra or []:
             self.write(f, "1")
@@ -91,6 +97,20 @@ class ReceiptReturnCheck(unittest.TestCase):
         code, out = self.named_path_card(["docs/other.md"])
         self.assertEqual(code, 1)
         self.assertIn("docs/other.md", out)
+
+    def test_file_on_a_redaction_line_of_the_list_is_owned(self):
+        self.assertEqual(self.run_check("held by X1.2.", extra=["src/b.rs"], redacted=["src/b.rs"]), (0, "OK\n"))
+
+    def test_file_on_no_line_is_refused_beside_a_redacted_one(self):
+        code, out = self.run_check("held by X1.2.", extra=["src/b.rs", "src/c.rs"], redacted=["src/b.rs"])
+        self.assertEqual(code, 1)
+        self.assertIn("src/c.rs", out)
+        self.assertNotIn("src/b.rs", out)
+
+    def test_redaction_line_with_another_hash_does_not_own_the_file(self):
+        code, out = self.run_check("held by X1.2.", extra=["src/b.rs"], redacted=["src/other.rs"])
+        self.assertEqual(code, 1)
+        self.assertIn("src/b.rs", out)
 
     def test_missing_files_you_own_is_refused(self):
         code, out = self.run_check("held by X1.2.", fyo=False)

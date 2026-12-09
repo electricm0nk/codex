@@ -4,13 +4,16 @@
   receipt_return_check.py <receipt.md> <base-sha> <sha>
 
 Refuses (1) a `Does not cover` item that names neither a card id of the package's kanban.md nor
-"needs no card" with a reason, (2) a file in base..sha that is not in the card's files_you_own.txt,
+"needs no card" with a reason, (2) a file in base..sha that is not in the card's files_you_own.txt (as a path, or as
+the redaction line files_you_own.py prints for a path that holds a guarded word),
 its own receipt/evidence folder, kanban.md, progress.md, a retro events file, the generated test inventories, or named in the receipt
 as a fence exit, (3) a card with no files_you_own.txt, (4) a board row with no resolvable commit SHA.
 The package is the receipt's grandparent-of-grandparent folder (<pkg>/artifacts/<epic>/<ID>_cycle_receipt.md).
 """
-import re, subprocess, sys
+import hashlib, re, subprocess, sys
 from pathlib import Path
+
+REDACTION = re.compile(r"<existing path redacted: holds a guarded word; sha256 ([0-9a-f]{12})>")
 
 
 def git(repo, *a):
@@ -55,6 +58,9 @@ def check(receipt, base, sha):
         errs.append(f"no files_you_own.txt at {rel(fyo)}")
     else:
         owned = {l[2:].strip() for l in fyo.read_text().splitlines() if l.startswith("  ")}
+    # files_you_own.py prints a path that holds a guarded word as a redaction line with the first 12 hex
+    # digits of the path's SHA-256; the file is owned when that exact value is on a line of this card's list.
+    redacted = {m.group(1) for l in owned if (m := REDACTION.fullmatch(l))}
     diff = git(repo, "diff", "--name-only", f"{base}..{sha}")
     if diff.returncode:
         errs.append(f"git diff {base}..{sha} failed")
@@ -62,7 +68,7 @@ def check(receipt, base, sha):
               "docs/testing/test-inventory.tsv", "docs/testing/test-inventory.md", "docs/testing/ui-smoke-inventory.md"}
     evidence = rel(fyo.parent) + "/"
     for f in diff.stdout.split():
-        if f in owned or f in always or f.startswith(evidence) or re.fullmatch(r"docs/retro/events/[^/]+\.jsonl", f) or f in fence:
+        if f in owned or hashlib.sha256(f.encode()).hexdigest()[:12] in redacted or f in always or f.startswith(evidence) or re.fullmatch(r"docs/retro/events/[^/]+\.jsonl", f) or f in fence:
             continue
         errs.append(f"file outside the closure list and not named as a fence exit: {f}")
     return errs
