@@ -1975,10 +1975,6 @@ pub(crate) mod tests {
                     continue;
                 };
                 let counts = pool_counts(package, &sf);
-                if request.picks.iter().any(|p| p.option_id.contains("greater_resistance") || p.option_id.contains("drone_mod_resistance")) {
-                    let fh: Vec<bool> = crate::sf_drone_print::follower_held(package, &sf).unwrap_or_default().iter().map(|f| f.held.holds("core:ability:drone_mod_greater_resistance")).collect();
-                    println!("DEBUG\t{:?}\t{fh:?}\t{:?}", request.picks.iter().map(|p| format!("{}={}", p.slot_id, p.option_id)).collect::<Vec<_>>(), found.slots.iter().map(|s| format!("{}:{}:{}", s.slot_id, s.count, s.options.len())).collect::<Vec<_>>());
-                }
                 let dialog = crate::sf_choices::preview(package, &input);
                 let (tab_pools, tab_records) = abilities_tab(package, &input);
                 for rule in held_rules(package, &sf) {
@@ -2006,9 +2002,10 @@ pub(crate) mod tests {
                             if child.picks.iter().filter(|p| p.slot_id == slot.slot_id).count() >= slot.count {
                                 child.picks.retain(|p| p.slot_id != slot.slot_id);
                             } else if child.picks.iter().any(|p| p.slot_id == slot.slot_id) {
-                                // An added pick may gate on another slot's pick (greater resistance to an
-                                // energy needs resistance to it): every other empty option slot takes its first option.
-                                for other in found.slots.iter().filter(|s| s.kind == "option" && s.slot_id != slot.slot_id) {
+                                // An added pick may gate on the own choice of a pick already in the slot (greater
+                                // resistance to an energy needs resistance to it): each such empty choice takes its first option.
+                                let own_choices: BTreeSet<String> = child.picks.iter().filter(|p| p.slot_id == slot.slot_id).map(|p| p.option_id.clone()).collect();
+                                for other in found.slots.iter().filter(|s| s.kind == "option" && own_choices.contains(&s.slot_id)) {
                                     if let Some(first) = other.options.first().filter(|_| !child.picks.iter().any(|p| p.slot_id == other.slot_id)) {
                                         child.picks.push(SfPickDto { slot_id: other.slot_id.clone(), option_id: first.id.clone() });
                                     }
