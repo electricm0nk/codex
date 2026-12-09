@@ -265,9 +265,45 @@
    "host": "local (local-only: reads $PCGEN_REPO_DIR)",
    "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e4.13n3/logs/fix-smoke.log",
    "door_result": "20261209T201639Z-2976588"
+  },
+  {
+   "stage": "b3-fix2-red",
+   "sha": "9add5bc964 plus the new test and the unwired startPlayerMadeItemsLoad",
+   "command": "cd apps/desktop && ./node_modules/.bin/tsx src/characterHub/starfinderSheet.test.ts",
+   "exit": 1,
+   "line": "Error: the sheet reads the player-made items with load_character_custom when it opens",
+   "host": "local",
+   "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e4.13n3/logs/fix2-red-wiring.log"
+  },
+  {
+   "stage": "b3-fix2-mutation",
+   "sha": "cb61d137b5 with one line removed, then restored",
+   "command": "remove '<PlayerMadeItemsList items={playerMadeItems} />', then the useEffect line; tsx starfinderSheet.test.ts each",
+   "exit": 1,
+   "line": "Error: the sheet lists the items it read / Error: the sheet reads the player-made items with load_character_custom when it opens",
+   "host": "local"
+  },
+  {
+   "stage": "b3-fix2-verify",
+   "sha": "cb61d137b5077664816f488584b974b1a1b2523e",
+   "command": "scripts/run_tests.sh -- bash -c 'cd apps/desktop && npm ci && npm run typecheck && npm test'",
+   "exit": 0,
+   "line": "231/231 test files passed.",
+   "host": "guest test-02",
+   "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e4.13n3/logs/fix2-verify-npm.log"
+  },
+  {
+   "stage": "b3-fix2-look",
+   "sha": "cb61d137b5077664816f488584b974b1a1b2523e",
+   "command": "RUN_TESTS_GUESTS= scripts/run_tests.sh -- bash -c 'cd apps/desktop && node scripts/ui-smoke/run.mjs --only import-pcg-sf-player-made-item,import-pcg-sf-player-made-item-opens --out $HAND/smoke-fix2'",
+   "exit": 0,
+   "line": "2/2 green, 0 red, 0 blocked, 0 manual, 0 not-run (M = 2 rows); real store UNTOUCHED",
+   "host": "local (reads $PCGEN_REPO_DIR)",
+   "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e4.13n3/logs/fix2-smoke.log"
   }
  ],
  "sha_b2": "f453f9d922d0d50cc4d92e5f6694619b4709f440",
  "sha_b3": "781dd6e07a0b8a8eec33ae1fe5e69e9a996f3b0f",
- "sha_b3_fix": "b9d49b4caa000c1803df0c0bc008c3d14816d455"
+ "sha_b3_fix": "b9d49b4caa000c1803df0c0bc008c3d14816d455",
+ "sha_b3_fix2": "cb61d137b5077664816f488584b974b1a1b2523e"
 }
