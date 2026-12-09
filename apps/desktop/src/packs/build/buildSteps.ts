@@ -122,6 +122,25 @@ export function packSaveCharacter(character: PackCharacter): Promise<PackView> {
   return invoke<PackView>('pack_save_character', { character });
 }
 
+/** One saved character of a pack (`SavedPackCharacter`): the label the print uses and the pack version it was saved with. */
+export interface SavedPackCharacter {
+  character_id: string;
+  label: string;
+  pack_version: string;
+  /** Unix milliseconds of the save. */
+  saved_at_ms: number;
+}
+
+/** The saved characters of a stored pack, newest first. */
+export function packListCharacters(packId: string): Promise<SavedPackCharacter[]> {
+  return invoke<SavedPackCharacter[]>('pack_list_characters', { packId });
+}
+
+/** A saved character, computed against the newest stored copy of its pack (a dropped record is a warning row). */
+export function packLoadCharacter(characterId: string): Promise<PackView> {
+  return invoke<PackView>('pack_load_character', { characterId });
+}
+
 /** The sheet tab's inputs (`pack_sheet_inputs`): the pack's layout as the print reads it, and the records its `list` and `rule_text` pieces name. */
 export interface SheetInputs {
   layout: SheetLayout | null;

@@ -432,14 +432,56 @@ pub fn load_character(app_data_dir: &Path, character_id: &str) -> Result<PackVie
     compute_character(app_data_dir, character)
 }
 
+/// The title a character's printed sheet carries: its label, or `<pack name> character`.
+fn print_label(character: &PackCharacter, pack_name: &str) -> String {
+    if character.display_label.is_empty() { format!("{pack_name} character") } else { character.display_label.clone() }
+}
+
+/// One saved character of a pack, as the list to open it again shows it; `saved_at_ms` (Unix
+/// milliseconds, as a screen's clock reads them) tells apart characters that print under the same label.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct SavedPackCharacter {
+    pub character_id: String,
+    pub label: String,
+    pub pack_version: String,
+    pub saved_at_ms: u64,
+}
+
+/// The saved characters of a stored pack, newest first. A file that does not read as a pack
+/// character is left out of the list (it is not deleted).
+pub fn list_characters(app_data_dir: &Path, pack_id: &str) -> Result<Vec<SavedPackCharacter>, Vec<String>> {
+    let loaded = load_pack(app_data_dir, pack_id)?;
+    let dir = characters_dir(app_data_dir);
+    let entries = match fs::read_dir(&dir) {
+        Ok(entries) => entries,
+        Err(err) if err.kind() == std::io::ErrorKind::NotFound => return Ok(vec![]),
+        Err(err) => return Err(vec![format!("{}: {err}", dir.display())]),
+    };
+    let mut saved: Vec<PackCharacter> = entries
+        .filter_map(|e| e.ok().map(|e| e.path()))
+        .filter(|p| p.extension().is_some_and(|x| x == "json"))
+        .filter_map(|p| serde_json::from_slice::<PackCharacter>(&fs::read(p).ok()?).ok())
+        .filter(|c| c.game_system == pack_id)
+        .collect();
+    saved.sort_by(|a, b| b.saved_at.cmp(&a.saved_at).then_with(|| a.character_id.cmp(&b.character_id)));
+    Ok(saved
+        .iter()
+        .map(|c| SavedPackCharacter {
+            character_id: c.character_id.clone(),
+            label: print_label(c, &loaded.name),
+            pack_version: c.pack.version.clone(),
+            saved_at_ms: c.saved_at.saturating_mul(1000),
+        })
+        .collect())
+}
+
 /// A saved character's printed sheet, laid out by its pack's layout (technical-design §7.9), and the
 /// foot line every page prints: the pack's name, version, maker and licence.
 pub fn print_document(app_data_dir: &Path, character_id: &str, request: &PrintRequest) -> Result<(SheetDocument, String), Vec<String>> {
     let PackView { character, rows, .. } = load_character(app_data_dir, character_id)?;
     let loaded = load_pack(app_data_dir, &character.game_system)?;
-    let title = if character.display_label.is_empty() { format!("{} character", loaded.name) } else { character.display_label.clone() };
     let sheet = pack_layout::PackSheet {
-        title,
+        title: print_label(&character, &loaded.name),
         paper: request.paper.typst_name(),
         rows: &rows,
         picks: &character.choices.picks,
@@ -519,6 +561,12 @@ pub fn pack_save_character(app: tauri::AppHandle, character: PackCharacter) -> R
 #[tauri::command]
 pub fn pack_load_character(app: tauri::AppHandle, character_id: String) -> Result<PackView, Vec<String>> {
     load_character(&app_data(&app)?, &character_id)
+}
+
+/// The saved characters of a stored pack, to open one again (`list_characters`).
+#[tauri::command]
+pub fn pack_list_characters(app: tauri::AppHandle, pack_id: String) -> Result<Vec<SavedPackCharacter>, Vec<String>> {
+    list_characters(&app_data(&app)?, &pack_id)
 }
 
 /// The sheet tab's layout and records for a stored pack (`sheet_inputs`).
@@ -727,6 +775,53 @@ mod tests {
         store_pack(&app, &codex_pack::build(&src).unwrap(), SourceKind::File, None).expect("a pack with no layout passes");
         let bare = sheet_inputs(&app, "lantern-road").unwrap();
         assert_eq!((bare.layout, bare.records), (None, vec![]));
+        fs::remove_dir_all(&app).unwrap();
+    }
+
+    /// R-9 and technical-design §7.7: the saved characters of one stored pack are listed, newest
+    /// first, by id, the label the print uses and the pack version each was saved with; none of
+    /// another pack is. A file written by hand in the shape saved before the list existed (schema 1)
+    /// is listed and opens with the example's rows.
+    #[test]
+    fn saved_characters_of_a_pack_are_listed_and_none_of_another_pack() {
+        let app = scratch("character-list");
+        store_pack(&app, &codex_pack::build(&example_dir()).unwrap(), SourceKind::File, None).unwrap();
+        assert_eq!(list_characters(&app, "lantern-road").unwrap(), vec![], "no character saved yet");
+        let src = app.join("src");
+        copy_tree(&example_dir(), &src);
+        let mut manifest: Value = serde_json::from_slice(&fs::read(src.join("MANIFEST.json")).unwrap()).unwrap();
+        manifest["pack_id"] = "other-road".into();
+        manifest["name"] = "Other Road".into();
+        fs::write(src.join("MANIFEST.json"), serde_json::to_vec(&manifest).unwrap()).unwrap();
+        store_pack(&app, &codex_pack::build(&src).unwrap(), SourceKind::File, None).expect("a second pack");
+
+        let old = serde_json::json!({
+            "schema_version": 1,
+            "character_id": "wren-saved-before",
+            "display_label": "Wren",
+            "saved_at": 1,
+            "game_system": "lantern-road",
+            "pack": {"id": "lantern-road", "version": "0.1.0", "rules_version": "1.0"},
+            "choices": {
+                "abilities": {"Grit": 4, "Wits": 3, "Nerve": 4},
+                "picks": {"Calling": ["Lamplighter"], "Gear": ["Tin Lantern", "Coil of Rope"]},
+                "track_current": {},
+                "texts": {"Name": "Wren"}
+            }
+        });
+        let made = save_character(&app, sample(&app).character).unwrap().character;
+        fs::write(app.join(CHARACTERS_DIR).join("wren-saved-before.json"), serde_json::to_vec_pretty(&old).unwrap()).unwrap();
+        let other = save_character(&app, new_character(&app, "other-road").unwrap().character).unwrap().character;
+
+        let listed = list_characters(&app, "lantern-road").unwrap();
+        let entry = |c: &PackCharacter, label: &str| SavedPackCharacter { character_id: c.character_id.clone(), label: label.into(), pack_version: "0.1.0".into(), saved_at_ms: c.saved_at * 1000 };
+        let old_character: PackCharacter = serde_json::from_value(old.clone()).unwrap();
+        assert_eq!(listed, vec![entry(&made, "Lantern Road character"), entry(&old_character, "Wren")]);
+        assert_eq!(list_characters(&app, "other-road").unwrap(), vec![entry(&other, "Other Road character")]);
+
+        let opened = load_character(&app, "wren-saved-before").expect("the old file opens");
+        let want: Vec<Row> = serde_json::from_value(expected()["rows"].clone()).unwrap();
+        assert_eq!((opened.rows, opened.errors), (want, vec![]));
         fs::remove_dir_all(&app).unwrap();
     }
 

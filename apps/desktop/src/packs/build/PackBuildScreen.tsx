@@ -12,6 +12,8 @@ import {
   emptyAnswer,
   packApplyStep,
   packBuildSteps,
+  packListCharacters,
+  packLoadCharacter,
   packNewCharacter,
   packPrint,
   packSaveCharacter,
@@ -19,6 +21,7 @@ import {
   type BuildStep,
   type PackPrintRequest,
   type PackView,
+  type SavedPackCharacter,
   type SheetInputs,
   type StepAnswer,
 } from './buildSteps';
@@ -27,7 +30,9 @@ import {
  * Making a pack character (technical-design §7.8): one screen per build step, in `order`. Next
  * sends the step's answers to `pack_apply_step`, which refuses what the pack does not allow (the
  * refusals show on the step); after the last step the character is saved (`pack_save_character`)
- * and its sheet tab shows the engine's rows by the pack's layout (`pack_sheet_inputs`).
+ * and its sheet tab shows the engine's rows by the pack's layout (`pack_sheet_inputs`). The pack's
+ * saved characters are listed (`pack_list_characters`); Open shows one on the same saved screen
+ * (`pack_load_character`), computed against the newest stored copy of its pack.
  */
 export function PackBuildScreen(props: { packId: string; packName: string; onClose: () => void }) {
   const [steps, setSteps] = useState<BuildStep[] | null>(null);
@@ -38,6 +43,7 @@ export function PackBuildScreen(props: { packId: string; packName: string; onClo
   const [busy, setBusy] = useState(false);
   const [saved, setSaved] = useState<PackView | null>(null);
   const [sheet, setSheet] = useState<SheetInputs | null>(null);
+  const [list, setList] = useState<SavedPackCharacter[]>([]);
 
   useEffect(() => {
     Promise.all([packBuildSteps(props.packId), packNewCharacter(props.packId)]).then(
@@ -47,7 +53,22 @@ export function PackBuildScreen(props: { packId: string; packName: string; onClo
       },
       (cause: unknown) => setErrors(errorLines(cause)),
     );
+    packListCharacters(props.packId).then(setList, (cause: unknown) => setErrors(errorLines(cause)));
   }, [props.packId]);
+
+  async function open(characterId: string) {
+    setBusy(true);
+    setErrors([]);
+    try {
+      const [loaded, inputs] = await Promise.all([packLoadCharacter(characterId), packSheetInputs(props.packId)]);
+      setSaved(loaded);
+      setSheet(inputs);
+    } catch (cause) {
+      setErrors(errorLines(cause));
+    } finally {
+      setBusy(false);
+    }
+  }
 
   const step = steps?.[at];
   const answer = (step && answers[step.name]) ?? emptyAnswer();
@@ -90,19 +111,10 @@ export function PackBuildScreen(props: { packId: string; packName: string; onClo
         </ul>
       ) : null}
       {saved ? (
-        <p style={{ margin: 0 }}>
-          Saved with {saved.character.pack.id} {saved.character.pack.version}.
-          {saved.errors.length ? ` ${saved.errors.length} value(s) could not be computed: ${saved.errors.join('; ')}` : ''}
-        </p>
-      ) : null}
-      {saved ? <PackPrintControls characterId={saved.character.character_id} displayLabel={saved.character.display_label} /> : null}
-      {saved && sheet ? (
-        <section aria-label="Sheet">
-          <h3 style={{ margin: '0 0 0.5rem' }}>Sheet</h3>
-          <PackSheetTab rows={saved.rows} picks={saved.character.choices.picks} layout={sheet.layout} records={sheet.records} />
-        </section>
-      ) : saved ? null : step ? (
+        <PackSavedScreen view={saved} sheet={sheet} />
+      ) : step ? (
         <>
+          <SavedCharactersList characters={list} onOpen={(id) => void open(id)} busy={busy} />
           <StepScreen step={step} answer={answer} onChange={(a) => setAnswers({ ...answers, [step.name]: a })} />
           <div style={{ display: 'flex', gap: '0.5rem' }}>
             <button type="button" disabled={at === 0 || busy} onClick={() => setAt(at - 1)}>
@@ -116,6 +128,46 @@ export function PackBuildScreen(props: { packId: string; packName: string; onClo
       ) : steps?.length === 0 ? (
         <p style={{ margin: 0 }}>This pack has no build steps.</p>
       ) : null}
+    </section>
+  );
+}
+
+/** A saved character's screen: the pack it was saved with, the print controls and the sheet tab. */
+export function PackSavedScreen(props: { view: PackView; sheet: SheetInputs | null }) {
+  const saved = props.view;
+  return (
+    <>
+      <p style={{ margin: 0 }}>
+        Saved with {saved.character.pack.id} {saved.character.pack.version}.
+        {saved.errors.length ? ` ${saved.errors.length} value(s) could not be computed: ${saved.errors.join('; ')}` : ''}
+      </p>
+      <PackPrintControls characterId={saved.character.character_id} displayLabel={saved.character.display_label} />
+      {props.sheet ? (
+        <section aria-label="Sheet">
+          <h3 style={{ margin: '0 0 0.5rem' }}>Sheet</h3>
+          <PackSheetTab rows={saved.rows} picks={saved.character.choices.picks} layout={props.sheet.layout} records={props.sheet.records} />
+        </section>
+      ) : null}
+    </>
+  );
+}
+
+/** The pack's saved characters, each with Open. */
+export function SavedCharactersList(props: { characters: SavedPackCharacter[]; onOpen: (characterId: string) => void; busy?: boolean }) {
+  if (props.characters.length === 0) return null;
+  return (
+    <section aria-label="Saved characters">
+      <h3 style={{ margin: '0 0 0.5rem' }}>Saved characters</h3>
+      <ul style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem', margin: 0, paddingLeft: '1.2rem' }}>
+        {props.characters.map((c) => (
+          <li key={c.character_id}>
+            {c.label} (saved {new Date(c.saved_at_ms).toLocaleString()} with {c.pack_version}){' '}
+            <button type="button" aria-label={`Open ${c.label}`} disabled={props.busy} onClick={() => props.onOpen(c.character_id)}>
+              Open
+            </button>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

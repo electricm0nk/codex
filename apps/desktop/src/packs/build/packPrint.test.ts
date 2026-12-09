@@ -89,7 +89,8 @@ function theSavedScreenHostsTheControlsAndTheCommandIsCalled() {
   const here = dirname(fileURLToPath(import.meta.url));
   const screen = readFileSync(join(here, 'PackBuildScreen.tsx'), 'utf8');
   const steps = readFileSync(join(here, 'buildSteps.ts'), 'utf8');
-  assert(/saved \? \(?\s*<PackPrintControls characterId=\{saved\.character\.character_id\}/.test(screen), 'the saved screen holds the print controls for the saved character');
+  assert(/saved \? \(?\s*<PackSavedScreen view=\{saved\}/.test(screen), 'the build screen shows the saved screen once a character is saved or opened');
+  assert(/<PackPrintControls characterId=\{saved\.character\.character_id\}/.test(screen), 'the saved screen holds the print controls for the saved character');
   assert(steps.includes("invoke<SavedSheetPdf>('pack_print', { request })"), 'packPrint calls the pack_print command');
 }
 
