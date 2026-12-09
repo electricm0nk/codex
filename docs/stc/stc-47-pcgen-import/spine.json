@@ -516,7 +516,8 @@
    "cargo": "all",
    "hub": true,
    "tokens": [
-    "data"
+    "data",
+    "diff"
    ],
    "files": [
     "data/rules_tables/{crb,apg,acg}/*_spell_list/*_SPELL_LIST.json",
@@ -681,12 +682,16 @@
     "map",
     "adapter",
     "sheet",
+    "print",
     "diff"
    ],
    "files": [
     "crates/codex-ingest/src/pcg_import/map.rs",
     "apps/desktop/src-tauri/src/character_custom.rs",
-    "apps/desktop/src/characterHub/CharacterSheet.tsx"
+    "apps/desktop/src/characterHub/CharacterSheet.tsx",
+    "apps/desktop/src-tauri/src/print/layout/sf1e.rs",
+    "apps/desktop/src/starfinder/StarfinderCharacterSheet.tsx (or where that component stands)",
+    "the Starfinder hub DTO producer that must read character_custom::custom_or_empty (D-35)"
    ],
    "files_estimate": true,
    "depends_on": [
@@ -735,6 +740,7 @@
    "hub": true,
    "tokens": [
     "data",
+    "hub",
     "diff"
    ],
    "files": [
@@ -749,7 +755,8 @@
     "apps/desktop/src-tauri/tests/market_price_census.rs",
     "crates/codex-ingest/src/bin/settle_equipment_prices.rs",
     "src/rules_core/equipment_resolver.rs (tests)",
-    "docs/stc/stc-47-pcgen-import/artifacts/epic_4/names-map.tsv"
+    "docs/stc/stc-47-pcgen-import/artifacts/epic_4/names-map.tsv",
+    "apps/desktop/src-tauri/src/character_hub.rs (the 4 tests that name the renamed records; D-34)"
    ],
    "files_estimate": true,
    "depends_on": [
@@ -880,7 +887,7 @@
    "parallel_after": "E4.11",
    "lane": "hubimport",
    "run": "B",
-   "note": "decisions.md \u00a77.1 (Q-1, \"Keep the name\"; D-4 overruled) and D-24: the name may stand only in the D-24 files, and the seed JSON (apps/desktop/src-tauri/src/<starter>.import.json, whose file name holds 'starter') must hold it. Updates the UI smoke row load-restore-starter-characters. Appends the exception to ogl-pi-blacklist.md as STC-45's card says. Its difference rows close at their E4.13 owners; this card proves the seed leaves them unchanged. Items in no set stay Not Carried (ruling 2.8)."
+   "note": "decisions.md §7.1 (Q-1, \"Keep the name\"; D-4 overruled) and D-24: the name may stand only in the D-24 files, and the seed JSON (apps/desktop/src-tauri/src/<starter>.import.json, whose file name holds 'starter') must hold it. Updates the UI smoke row load-restore-starter-characters. Appends the exception to ogl-pi-blacklist.md as STC-45's card says. Its difference rows close at their E4.13 owners; this card proves the seed leaves them unchanged. Items in no set stay Not Carried (ruling 2.8)."
   },
   {
    "id": "E5.1",
@@ -1078,14 +1085,16 @@
    "epic": "E6",
    "title": "The drone's picks are offered, saved and changed",
    "tier": "opus",
-   "cargo": "desktop",
+   "cargo": "all",
    "hub": true,
    "tokens": [
+    "classcore",
     "sfcensus"
    ],
    "files": [
     "apps/desktop/src-tauri/src/sf_creation.rs (fn discover; the census builds)",
-    "apps/desktop/src-tauri/src/sf_drone_print.rs"
+    "apps/desktop/src-tauri/src/sf_drone_print.rs",
+    "src/rules_core/sheet_rule.rs (offer_option_includes and the held_set fixpoint pre-check; D-36)"
    ],
    "files_estimate": false,
    "depends_on": [

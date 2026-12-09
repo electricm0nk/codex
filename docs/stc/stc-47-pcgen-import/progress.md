@@ -270,3 +270,7 @@ The five pre-launch questions, `decisions.md §7` (Q-1 to Q-5), are **all answer
   Lead's reading: a standing order for this session. Every later run (B, C, D and any resend) is launched as a
   Workflow without a new question. It closes `workflow-instruction.md §1` item 3 for the whole session. If the run
   moves to a new session, that session reads this line and does not ask again unless the harness refuses the tool.
+- 2026-12-09 - "resume stc-47"
+  Lead's reading: the restart after the pause of 2026-12-07. Run B2 started.
+- 2026-12-09 - "1"
+  Lead's reading: the answer to Q-6 (`decisions.md §7.9`): the Sentinel's Fortitude save is good. E4.2 is sent again with it.
