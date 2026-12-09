@@ -759,6 +759,7 @@ impl RuleSystemAdapter for StarfinderAdapter {
             campaigns,
             mirror_warnings,
             ignore_container_capacity: false,
+            player_made_items: crate::character_custom::custom_or_empty(root).equipment,
         })
     }
 }
@@ -1290,6 +1291,29 @@ pub(crate) mod tests {
             stale.is_empty(),
             "stale or missing Starfinder sheet fixtures {stale:?}; regenerate with SF_SHEET_FIXTURES_WRITE=1 cargo test --bin codex-desktop the_frontend_starfinder_sheet_fixtures_are_the_adapters_load_responses"
         );
+    }
+
+    /// Q-E1.7-7 (D-35): the Starfinder load response carries the character's player-made items
+    /// (`custom.json` equipment, as an import writes it) on the wire as `playerMadeItems`, each
+    /// name whole; a character with none leaves the field out, so a file saved before it loads
+    /// unchanged.
+    #[test]
+    fn starfinder_load_carries_player_made_items_whole() {
+        use crate::character_custom::{restore_character_custom_at_root, CharacterCustomDto, CustomRecordDto};
+        let characters = tempdir("player-made");
+        let (seed, _, input) = seeds().into_iter().next().expect("a seed");
+        let root = characters.join(seed);
+        SavedCharacterStore::save(&envelope(seed, STARFINDER_RULE_SYSTEM_ID, input), &root).expect("saves");
+        let before = serde_json::to_value(StarfinderAdapter.load_saved_character(&root).expect("loads")).expect("serialises");
+        assert!(before.get("playerMadeItems").is_none(), "no custom.json: the field is left out");
+        let name = "Long player made item name ".repeat(6).trim_end().to_owned();
+        assert!(name.chars().count() > 150, "{}", name.chars().count());
+        let record = CustomRecordDto { id: "long".to_owned(), name: name.clone(), description: "Made by the player.".to_owned(), ..Default::default() };
+        restore_character_custom_at_root(&root, &CharacterCustomDto { equipment: vec![record], ..Default::default() }).expect("custom.json writes");
+        let after = serde_json::to_value(StarfinderAdapter.load_saved_character(&root).expect("loads")).expect("serialises");
+        assert_eq!(after.pointer("/playerMadeItems/0/name").and_then(serde_json::Value::as_str), Some(name.as_str()), "the whole name: {after:?}");
+        assert_eq!(after.pointer("/playerMadeItems/0/description").and_then(serde_json::Value::as_str), Some("Made by the player."));
+        std::fs::remove_dir_all(&characters).ok();
     }
 
     /// The `CharacterInput` -> build table of this module's doc comment, on SF-Soldier-3:

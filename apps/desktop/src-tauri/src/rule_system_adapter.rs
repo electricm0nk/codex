@@ -466,6 +466,7 @@ pub(crate) mod tests {
                 campaigns: Vec::new(),
                 mirror_warnings: Vec::new(),
                 ignore_container_capacity: false,
+                player_made_items: Vec::new(),
             })
         }
     }

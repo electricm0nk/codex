@@ -130,6 +130,25 @@ for (const seed of SEEDS) {
   assertEqual(refused.blocking.length, 1, `${seed}: a refused build shows its blocking diagnostic`);
 }
 
+// Q-E1.7-7 (D-35): a player-made item (the load's `playerMadeItems`) shows its whole 150-character
+// name in a cell that wraps -- no cut, no ellipsis, no nowrap -- with its description; none sent, no list.
+{
+  const detail = fixture('SF-Soldier-3');
+  assert(!render(detail).includes('data-testid="sf-sheet-player-made-items"'), 'no player-made item: no list');
+  const name = 'Long player made item name '.repeat(6).slice(0, 150);
+  const markup = decode(render({ ...detail, playerMadeItems: [{ id: 'long', name, description: 'Made by the player.', stats: [] }] }));
+  const list = markup.slice(markup.indexOf('data-testid="sf-sheet-player-made-items"'));
+  assert(markup.includes('data-testid="sf-sheet-player-made-items"'), 'the list is shown');
+  assert(list.includes(`>${name}<`), 'the item shows its whole name');
+  assert(list.includes('Made by the player.'), 'and its description');
+  const nameStart = list.slice(0, list.indexOf(name));
+  const cell = nameStart.slice(nameStart.lastIndexOf('<'));
+  assert(cell.includes('overflow-wrap:anywhere'), `the name's cell wraps: ${cell}`);
+  for (const cut of ['nowrap', 'ellipsis', 'overflow:hidden']) {
+    assert(!nameStart.includes(cut), `nothing around the name cuts it (${cut})`);
+  }
+}
+
 assertEqual(isStarfinderCharacter({ gameSystem: 'pf1' }), false, 'a Pathfinder character opens the Pathfinder sheet');
 assert(checkedRows > 0, 'rows were checked');
 console.log(`starfinderSheet: ${SEEDS.length} seeds, ${checkedRows} engine rows rendered, each = its row`);

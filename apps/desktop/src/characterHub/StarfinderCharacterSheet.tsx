@@ -32,6 +32,8 @@ import { buildStarfinderSheet, type StarfinderSheetCell, type StarfinderSheetSec
  * "Abilities" opens the Abilities tab with the sub-tabs the engine serves a Starfinder character
  * (Class Features: `ability_budget::SubTab::of_system`); Add and Remove go to the engine's commands,
  * whose refusal is shown word for word, and the sheet re-reads after a save.
+ * "Player-made items" lists the load's `playerMadeItems` (an imported character's own items), each
+ * whole name in a cell that wraps, with its description; the print's block of that name reads the same field.
  */
 export function StarfinderCharacterSheet(props: {
   detail: LoadSavedCharacterResponse;
@@ -213,6 +215,20 @@ export function StarfinderCharacterSheet(props: {
             </p>
           ))}
         </div>
+      )}
+
+      {detail.playerMadeItems === undefined || detail.playerMadeItems.length === 0 ? null : (
+        <section data-testid="sf-sheet-player-made-items" aria-label="Player-made items" style={{ border: '1px solid var(--color-border)', borderRadius: 8, marginTop: '1rem', padding: '0.75rem' }}>
+          <p style={{ color: 'var(--color-text-muted)', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.04em', margin: '0 0 0.5rem', textTransform: 'uppercase' }}>Player-made items</p>
+          <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+            {detail.playerMadeItems.map((item) => (
+              <li key={item.id} style={{ margin: '0 0 0.4rem' }}>
+                <span style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, overflowWrap: 'anywhere', whiteSpace: 'normal' }}>{item.name}</span>
+                {item.description === '' ? null : <span style={{ color: 'var(--color-text-muted)', display: 'block', fontSize: '0.8rem', whiteSpace: 'pre-wrap' }}>{item.description}</span>}
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
 
       <RulesAndFeaturesSection lines={sheet.sheetLines} unavailableReason={sheet.sheetRulesUnavailableReason} />
