@@ -1,0 +1,27 @@
+{
+  "card": "E4.9",
+  "lens": "refute-damage",
+  "read_at": {"tranche-47": "cadb95e2e152277945eacd6349cf35546397ee97", "stc47/e4.9": "dfc2d42b373eb89f26bcbd6a9ed3fcd67a797539"},
+  "refuted": false,
+  "summary": "No damage found to another surface. Checked: (1) twins: the bonus is read only off worn custom records (character_custom.rs WornItemBonuses::beside filters record.worn), lands in the Armor/Shield AC part (combat.rs of_bonus_type), is kept off touch AC (NOT_AGAINST_TOUCH holds Armor and Shield) and off CMD (ON_CMD_TOO); the desktop test reads the per-item row, the AC row, the Armor part and the print block. (2) validate_custom: target 'ac' is in FLAT_TARGETS, the types are in BONUS_TYPES, the value comes from enhancement_key's 1..=5 and is never 0, MAX_BONUS_VALUE 100, so a custom.json restore cannot be refused by these rows. (3) saved shapes: CustomRecordDto already held bonuses; the wire CustomRecord gains a serde(default, skip-if-empty) field, and a test reads an old record and writes no key back. (4) the comparison lists: 55 committed .pcg files, 892 EQUIPNAME lines, census 0 not matched, so no committed line reaches custom_item. (5) tests: the diff only adds tests; no existing assertion changed. (6) names: name_term_guard over the card diff and the net develop diff, 0 hits each. (7) stubs: none. Every point below is non-refuting under the lead's note (it neither makes the acceptance false nor damages another surface).",
+  "points": [
+    {
+      "refutes": false,
+      "claim": "verify.json and the receipt say the verify runs were at sha de628ae417.",
+      "evidence": "Both door logs print 'running on guest ... at de628ae417... plus the uncommitted tree', so the run used a snapshot of a dirty tree on top of de628ae417. git diff de628ae417 dfc2d42b37 -- crates apps is empty, so if the dirty part was only the receipt or artifact docs, the claim holds. The snapshot commit is not kept, so what was uncommitted cannot be checked from here.",
+      "command": "grep -h 'running on guest' $HAND/logs/ingest.log $HAND/logs/desktop.log; git -C /home/ubuntu/workspace/repos/codex diff --stat de628ae417 dfc2d42b37 -- crates apps"
+    },
+    {
+      "refutes": false,
+      "claim": "The receipt says two implementations agree that no committed line reaches custom_item with a bonus.",
+      "evidence": "The awk counts only the PLUS[1-5][AS] spelling (0). own_item_bonus also reads the key spelling 'Special Ability ~ +N ~ Armor|Shield', and 92 of 892 committed EQUIPNAME lines carry that spelling. The census (0 of 892 not matched, so no line reaches custom_item) still covers both spellings, so the conclusion stands. But the awk is not an independent second check of the same predicate the code reads.",
+      "command": "git -C /home/ubuntu/workspace/repos/codex grep -h '^EQUIPNAME:' origin/stc47/e4.9 -- 'tests/fixtures/pcg_characters/**.pcg' | awk '/EQMOD=[^|\\]]*PLUS[1-5][AS]/{a++} /~ \\+[1-5] ~ (Armor|Shield)/{b++} END{print a+0, b+0, NR}'  -> 0 92 892"
+    },
+    {
+      "refutes": false,
+      "claim": "map.rs: enhancement_key keeps its doc comment.",
+      "evidence": "own_item_bonus was inserted between enhancement_key's existing doc comment ('A `+N` eqmod as the key `attach_equipment_modifier` takes ...') and its fn line. That comment now opens own_item_bonus's docs, and enhancement_key has none. It is wrong documentation, not wrong behavior.",
+      "command": "git -C /home/ubuntu/workspace/repos/codex show origin/stc47/e4.9:crates/codex-ingest/src/pcg_import/map.rs | grep -n -B8 '^fn enhancement_key'"
+    }
+  ]
+}

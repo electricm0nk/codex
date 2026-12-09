@@ -54,7 +54,7 @@ use std::path::{Path, PathBuf};
 use serde::{Deserialize, Serialize};
 
 use crate::pcgen_import::{ingest_record, system_books};
-use codex::rules_core::game_system::{GameSystem, PerSystem};
+use codex::rules_core::game_system::{BookRegistry, GameSystem, PerSystem};
 use codex::rules_core::sheet_rule::*;
 use closure::{Closure, PinnedTree, RowRef};
 use ctx::{slug, CorpusIndex, OwnContribution, RecordRef};
@@ -93,6 +93,13 @@ pub const WORK_INVENTORY: PerSystem<Option<&str>> = PerSystem {
     cyberpunk_red: None,
 };
 
+/// The inventory of the books added after the frozen one, per system (repo-relative), made by
+/// `scripts/book_inventory_producer.py`. Its units are read after the frozen file's, so every
+/// frozen unit keeps its place. The file is required where one is named: a missing file is an
+/// error, so a bad merge cannot drop the added books silently. At most one file per system.
+pub const ADDED_WORK_INVENTORY: BookRegistry<&str> =
+    BookRegistry::pathfinder_only(&["docs/work-inventory.pathfinder-1e-added.json"]);
+
 /// Where `--write` puts the source-name -> `VarId` map (repo-relative directory). Pathfinder's
 /// is the oracle harness's; Starfinder's sits beside its package so a Starfinder run can never
 /// overwrite Pathfinder's map (E1.3 "Does not cover"). Cyberpunk RED converts nothing, so none.
@@ -107,6 +114,21 @@ fn read_inventory(repo: &Path, system: GameSystem) -> Result<InventoryFile, Stri
     let rel = WORK_INVENTORY.get(system).ok_or_else(|| system_books::no_pcgen_data(system))?;
     let text = std::fs::read_to_string(repo.join(rel)).map_err(|e| format!("{rel}: {e}"))?;
     let mut inv: InventoryFile = serde_json::from_str(&text).map_err(|e| format!("{rel}: {e}"))?;
+    if let Some(added_rel) = ADDED_WORK_INVENTORY.books(system).first() {
+        let text = std::fs::read_to_string(repo.join(added_rel)).map_err(|e| format!("{added_rel}: {e}"))?;
+        let added: InventoryFile = serde_json::from_str(&text).map_err(|e| format!("{added_rel}: {e}"))?;
+        let frozen_books: BTreeSet<&str> = inv.units.iter().map(|u| u.book.as_str()).collect();
+        let mut ids: BTreeSet<String> = inv.units.iter().map(|u| u.id.clone()).collect();
+        for u in &added.units {
+            if frozen_books.contains(u.book.as_str()) {
+                return Err(format!("{added_rel}: unit {} is of book {}, which {rel} already holds", u.id, u.book));
+            }
+            if !ids.insert(u.id.clone()) {
+                return Err(format!("{added_rel}: unit id {} is already present", u.id));
+            }
+        }
+        inv.units.extend(added.units);
+    }
     let converted = system_books::CONVERTED_BOOKS.books(system);
     if !converted.is_empty() {
         let book_of = |dir: &str| -> Option<&'static str> {
@@ -1906,6 +1928,64 @@ fn waive_automatic_grant_prerequisites(applies: &Applies, grants: &[Grant]) -> A
     }
     of.push(applies.clone());
     Applies::AtLeast { n: 1, of }
+}
+
+#[cfg(test)]
+mod added_inventory_tests {
+    use super::*;
+
+    fn unit(id: &str, book: &str) -> serde_json::Value {
+        serde_json::json!({"id": id, "book": book, "kind": "skill", "name": id, "corpus_key": null,
+                           "source_file": null, "source_line": null, "type_facet": null})
+    }
+
+    /// A scratch repo holding the frozen file and (when `added` is `Some`) the added file.
+    fn repo(tag: &str, added: Option<Vec<serde_json::Value>>) -> PathBuf {
+        let dir = std::env::temp_dir().join(format!("added-inventory-{tag}-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(dir.join("docs")).unwrap();
+        let frozen = serde_json::json!({"units": [unit("held:skill:a", "held"), unit("held:skill:b", "held")]});
+        std::fs::write(dir.join(WORK_INVENTORY.pathfinder_1e.unwrap()), frozen.to_string()).unwrap();
+        if let Some(units) = added {
+            let file = serde_json::json!({"books": [], "units": units});
+            std::fs::write(dir.join(ADDED_WORK_INVENTORY.books(GameSystem::Pathfinder1e)[0]), file.to_string()).unwrap();
+        }
+        dir
+    }
+
+    fn ids(inv: &InventoryFile) -> Vec<&str> {
+        inv.units.iter().map(|u| u.id.as_str()).collect()
+    }
+
+    #[test]
+    fn an_empty_added_inventory_leaves_the_frozen_units_as_they_are() {
+        let inv = read_inventory(&repo("empty", Some(vec![])), GameSystem::Pathfinder1e).unwrap();
+        assert_eq!(ids(&inv), ["held:skill:a", "held:skill:b"]);
+    }
+
+    #[test]
+    fn an_added_books_units_come_after_every_frozen_unit() {
+        let dir = repo("one", Some(vec![unit("new:skill:c", "new")]));
+        let inv = read_inventory(&dir, GameSystem::Pathfinder1e).unwrap();
+        assert_eq!(ids(&inv), ["held:skill:a", "held:skill:b", "new:skill:c"]);
+    }
+
+    #[test]
+    fn an_added_unit_of_a_frozen_book_or_a_present_id_is_refused() {
+        let err = read_inventory(&repo("frozen-book", Some(vec![unit("held:skill:z", "held")])), GameSystem::Pathfinder1e)
+            .err()
+            .unwrap();
+        assert!(err.contains("held:skill:z") && err.contains("already holds"), "{err}");
+        let twice = vec![unit("new:skill:c", "new"), unit("new:skill:c", "new")];
+        let err = read_inventory(&repo("twice", Some(twice)), GameSystem::Pathfinder1e).err().unwrap();
+        assert!(err.contains("already present"), "{err}");
+    }
+
+    #[test]
+    fn a_missing_added_inventory_is_an_error_naming_it() {
+        let err = read_inventory(&repo("missing", None), GameSystem::Pathfinder1e).err().unwrap();
+        assert!(err.contains(ADDED_WORK_INVENTORY.books(GameSystem::Pathfinder1e)[0]), "{err}");
+    }
 }
 
 #[cfg(test)]

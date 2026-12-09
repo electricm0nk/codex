@@ -300,3 +300,22 @@ never committed).
 later bundle rewrites `text` fields page by page (every record carries `source_page`), keeps names
 and numbers, and flips `operator_sign_off` in both this row and `LICENSE.json`
 (`docs/stc/stc-38-cyberpunk-red/decisions.md §4`; `forward-scope-register.md`).
+
+## Addendum: the Player Companion line (STC-47 E4.10, 2026-12-07)
+
+**This is one row for a product line, not a 38th book.** The per-book table above and its "of 37"
+figures stand. No book of the line is held, and this row establishes none: each book of the line gets
+its own per-book row, with its own section-15 reading, when it comes in. The row records what the
+line's files declare, by count, at the oracle pin of `scripts/pcgen-oracle-pin.env`
+(`7f818006e3`). The folder is `$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion`.
+
+| line | folders | with a `.pcc` | `OGL.txt` present | `.pcc` COPYRIGHT block | ISOGL | section-15 attribution | Pipeline A screening | Pipeline B (`rules_tables/`) screening |
+|---|---|---|---|---|---|---|---|---|
+| Player Companion line | 82 | 82 of 82 | 76 of 82 | 81 of 82 | `ISOGL:YES` in 81 of 82 | per book, when it comes in | none (nothing held) | none (nothing held) |
+
+**Evidence commands** (each over the line's folders; denominator: the 82 immediate subfolders):
+folders: `find "$L" -mindepth 1 -maxdepth 1 -type d | awk 'END{print NR}'` with
+`L=$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion`; the other four counts, per folder (a folder
+counts once): a `.pcc` anywhere under it; an `OGL.txt` anywhere under it; a `.pcc` line starting
+`ISOGL:YES`; a `.pcc` line starting `COPYRIGHT:` — `python3 -I` over `os.walk`, the script kept in
+`docs/stc/stc-47-pcgen-import/artifacts/epic_4/e4.10/line-licence-evidence.py`.

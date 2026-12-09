@@ -32,6 +32,11 @@
 //! `$HOME/workspace/outbox/codex/samples/parity/explained_desktop.tsv` (`decisions.md §10`); only
 //! counts are printed, and its differences are not held to the committed number.
 //!
+//! A special ability is read from a class feature's, race's or multiclass row whose id holds its name
+//! in one segment; that a name matches says the sheet holds a row so named, not that the row is that
+//! ability. A race's senses come from its senses row only, so a sense an item, a feat or a class gives
+//! reads as the race's (`none` for a race that grants none).
+//!
 //! **Does not cover:** a value the sheet shows that PCGen's export does not hold (a skill PCGen leaves
 //! out; a weapon row only Codex lists); `absent` says this gate found no engine row for the value,
 //! which is either a value the sheet lacks or a row [`codex_view`] does not read yet -- the difference
@@ -328,23 +333,78 @@ fn codex_view(sheet: &LoadSavedCharacterResponse) -> BTreeMap<String, String> {
             .or_else(|| of_weapon("combat.weapon_range_increment.").map(|weapon| (format!("{weapon}.range"), row.value.to_string())))
             // The row's words open with the damage the sheet prints (`1d8+4: damage with ...`).
             .or_else(|| of_weapon("combat.weapon_damage_total.").zip(row.detail.split_once(':')).map(|(weapon, (damage, _))| (format!("{weapon}.damage"), damage.to_owned())))
-            .or_else(|| {
-                let rest = id.strip_prefix("class_chassis.")?;
-                let (class, rest) = rest.split_once('.')?;
-                let rest = rest.strip_prefix("partial_caster.").unwrap_or(rest);
-                let (kind, level) = rest.split_once(".spell_level_")?;
-                let kind = match kind {
-                    "total_spells_per_day" => "per_day",
-                    "spell_save_dc" => "dc",
-                    _ => return None,
-                };
-                Some((format!("spells.{class}.{level}.{kind}"), row.value.to_string()))
-            });
+            .or_else(|| casting_field(id).map(|field| (field, row.value.to_string())));
         if let Some((field, value)) = field {
             out.entry(field).or_insert(value);
         }
     }
+    // Rows read after the rows above, so that none of them changes a field read above.
+    for row in &sheet.explanations {
+        let id = row.id.as_str();
+        let mut put = |field: String, value: String| {
+            out.entry(field).or_insert(value);
+        };
+        // A special ability the sheet holds: a class feature's, a race's or a multiclass row's id names
+        // it in one of its segments (`class_feature.untabled.aegis.corpus_record.astral_repair`). A row
+        // the engine words as "correctly absent" at the character's level is a feature not held.
+        if ["class_feature.", "race.", "multiclass."].iter().any(|prefix| id.starts_with(prefix)) && !row.detail.contains("correctly absent") {
+            for segment in id.split('.').skip(1) {
+                put(format!("ability.{}", fold(segment)), "held".to_owned());
+            }
+        }
+        // A race's senses: the row's value is the darkvision range and its words name low-light vision;
+        // PCGen prints `Darkvision (60 ft.), Low-Light Vision`. `none`: the race grants neither.
+        if id.starts_with("race.") && id.ends_with(".senses") {
+            let darkvision = (row.value > 0 && row.detail.contains("grants Darkvision")).then(|| format!("Darkvision ({} ft.)", row.value));
+            let low_light = row.detail.contains("grants low-light vision").then(|| "Low-Light Vision".to_owned());
+            let senses: Vec<String> = darkvision.into_iter().chain(low_light).collect();
+            put("vision".to_owned(), if senses.is_empty() { "none".to_owned() } else { senses.join(", ") });
+        }
+        // Damage reduction as the row's words print it (`... DR 3/- while wearing ...`).
+        if id.contains("damage_reduction") && row.value > 0 {
+            if let Some(dr) = row.detail.split_once(" DR ").and_then(|(_, rest)| rest.split_whitespace().next()) {
+                put("dr".to_owned(), dr.to_owned());
+            }
+        }
+        // PCGen's one `Knowledge (Untrained)` line is the total of a Knowledge skill with 0 ranks.
+        if id.starts_with("skill.total.knowledge_") && row.detail.starts_with("0 ranks") {
+            put("skill.knowledge".to_owned(), row.value.to_string());
+        }
+        // Attack <n> of a full attack: the engine counts from 1, its 1 being the attack row read above;
+        // PCGen counts from 0, so the engine's <n> is PCGen's `attack.<n-1>`.
+        if let Some((slug, n)) = id.strip_prefix("combat.weapon_iterative_attack.").and_then(|rest| rest.rsplit_once('.')) {
+            if let (Some(weapon), Ok(n @ 2..)) = (weapons.get(slug), n.parse::<usize>()) {
+                put(format!("{weapon}.attack.{}", n - 1), row.value.to_string());
+            }
+        }
+    }
     out
+}
+
+/// A casting row as PCGen keys it, under `class_chassis.` or `class_spell.` (also as a
+/// `multiclass.<class>.` row; a book's segment, `spontaneous` or `partial_caster` may stand before the
+/// class's kind): `total_(spells|extracts)_per_day.(spell|extract)_level_<n>` -> `spells.<class>.<n>.per_day`,
+/// `(spell|extract)_save_dc.…` -> `.dc`, `spells_known.…` -> `.known`, and `class_chassis.<class>.caster_level`
+/// -> `spells.<class>.casterlevel`. The class is folded as PCGen's is (`psychic_warrior` -> `psychicwarrior`).
+fn casting_field(id: &str) -> Option<String> {
+    let id = match id.strip_prefix("multiclass.") {
+        Some(rest) => rest.split_once('.')?.1,
+        None => id,
+    };
+    let segments: Vec<&str> = id.split('.').collect();
+    if let ["class_chassis", class, "caster_level"] = segments.as_slice() {
+        return Some(format!("spells.{}.casterlevel", fold(class)));
+    }
+    let ["class_chassis" | "class_spell", between @ .., kind, level] = segments.as_slice() else { return None };
+    let level = level.strip_prefix("spell_level_").or_else(|| level.strip_prefix("extract_level_")).filter(|n| !n.is_empty() && n.bytes().all(|b| b.is_ascii_digit()))?;
+    let kind = match *kind {
+        "total_spells_per_day" | "total_extracts_per_day" => "per_day",
+        "spell_save_dc" | "extract_save_dc" => "dc",
+        "spells_known" => "known",
+        _ => return None,
+    };
+    let class = between.iter().rev().find(|segment| !matches!(**segment, "spontaneous" | "partial_caster"))?;
+    Some(format!("spells.{}.{level}.{kind}", fold(class)))
 }
 
 /// The classes PCGen prints a spell list for (`SPELLLISTCLASS.<n>`).
@@ -721,4 +781,22 @@ fn pcg_import_parity_desktop_two_weapons_in_hand_are_read_as_each_hands_attack()
     let rogue = sheet_of(&repo_root().join(CHARACTERS).join("unchained_rogue/unchained_rogue.pcg"), "unchained_rogue").expect("the rogue loads");
     assert_eq!(row(&rogue, "two_weapon_main_hand"), row(&rogue, "swordshort") - 4, "a Medium short sword is not light for a halfling");
     assert_eq!(codex_view(&rogue).get("weapon.short_sword.attack.0").map(String::as_str), Some("4"), "PCGen's 4");
+}
+
+/// The view reads a special ability's row, a casting row, a race's senses row, damage reduction, the
+/// iterative attacks of a full attack and the untrained Knowledge total, each keyed as PCGen's export
+/// keys it, with PCGen's values. The engine counts a full attack's attacks from 1 (its 1 is the attack
+/// row), PCGen from 0: the engine's attack 2 is PCGen's `attack.1`.
+#[test]
+#[ignore = "slow"]
+fn pcg_import_parity_desktop_reads_abilities_casting_senses_iterative_attacks_and_damage_reduction() {
+    let view = |build: &str| codex_view(&sheet_of(&repo_root().join(CHARACTERS).join(format!("{build}/{build}.pcg")), build).unwrap_or_else(|e| panic!("{build} loads: {e}")));
+    let field = |view: &BTreeMap<String, String>, key: &str| view.get(key).cloned().unwrap_or_else(|| "absent".into());
+    let aegis = view("aegis");
+    assert_eq!([field(&aegis, "ability.astralrepair"), field(&aegis, "vision"), field(&aegis, "dr")], ["held", "Darkvision (60 ft.)", "3/-"]);
+    let alchemist = view("alchemist");
+    assert_eq!([field(&alchemist, "spells.alchemist.1.per_day"), field(&alchemist, "spells.alchemist.casterlevel")], ["3", "2"]);
+    let antipaladin = view("antipaladin");
+    assert_eq!([field(&antipaladin, "weapon.gauntlet_spiked.attack.0"), field(&antipaladin, "weapon.gauntlet_spiked.attack.1")], ["9", "4"]);
+    assert_eq!(field(&view("bard"), "skill.knowledge"), "7", "Knowledge (Untrained) is the total of a Knowledge skill with 0 ranks");
 }
