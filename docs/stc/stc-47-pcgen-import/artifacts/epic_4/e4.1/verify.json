@@ -1,6 +1,6 @@
 {
   "card": "E4.1",
-  "sha": "5b4e9bf450dc2ec72283321e4f2ccb87c2a7e7cf",
+  "sha": "44c995d413c1a140ac2de50603498f954e6b5364",
   "runs": [
     {
       "command": "scripts/run_tests.sh -- cargo test --locked --no-fail-fast",
@@ -192,6 +192,51 @@
       "host": "guest test-02",
       "log": "/home/ubuntu/cargo-target/stc47-handoff/B2/e4.1/logs/fix-slow-root.log",
       "note": "B2 fix round: c1e47c6e2a is a local merge of 33cedf029b with origin/tranche-47 f875878fd8, not pushed, deleted after"
+    },
+    {
+      "run": "B3",
+      "command": "scripts/run_tests.sh -- cargo test --locked --lib -- class_bard_skald",
+      "sha": "44c995d413",
+      "exit": 0,
+      "passed_line": "test result: ok. 38 passed; 0 failed; 0 ignored; 0 measured; 3305 filtered out",
+      "host": "local (test-01 held, test-02 held)",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e4.1/logs/six-spell.log"
+    },
+    {
+      "run": "B3",
+      "command": "scripts/verify.sh --quick",
+      "sha": "44c995d413",
+      "exit": 0,
+      "passed_line": "RESULT: PASS; passed: 44; root-lib 3288 passed",
+      "host": "local (test-01 held, test-02 held)",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e4.1/logs/v-verify-quick.log"
+    },
+    {
+      "run": "B3",
+      "command": "scripts/run_tests.sh -- bash -c 'cd apps/desktop/src-tauri && cargo test --locked --no-fail-fast'",
+      "sha": "44c995d413",
+      "exit": 0,
+      "passed_line": "1588 passed; 0 failed (6 result lines)",
+      "host": "guest test-02",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e4.1/logs/v-desktop.log"
+    },
+    {
+      "run": "B3",
+      "command": "scripts/run_tests.sh -- cargo test --locked --no-fail-fast -p codex-ingest",
+      "sha": "44c995d413",
+      "exit": 0,
+      "passed_line": "1867 passed; 0 failed (177 result lines)",
+      "host": "guest test-02",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e4.1/logs/v-ingest.log"
+    },
+    {
+      "run": "B3",
+      "command": "python3 scripts/class_spell_census.py --out docs/stc/stc-47-pcgen-import/artifacts/epic_4/e4.1/class-spell-lists.tsv --check",
+      "sha": "44c995d413",
+      "exit": 0,
+      "passed_line": "current; rows=58461; population 0 of 58461",
+      "host": "local",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e4.1/logs/census-check.log"
     }
   ]
 }
