@@ -331,6 +331,102 @@ fn rows_track_max_cap_that_binds_is_a_part() {
     );
 }
 
+#[test]
+fn rows_cap_and_minimum_that_both_bind_show_both_and_the_minimum_wins() {
+    let got = parts_with(
+        base_pack(),
+        json!([{"target": "Guard", "op": "add", "value": 1, "cap": 8, "minimum": 10}]),
+        "Guard",
+    );
+    assert_eq!(
+        got,
+        (
+            "10".into(),
+            json!([{"label": "6 + Grit", "value": "9"}, {"label": "Warden", "value": "+1"},
+                {"label": "cap", "value": "8"}, {"label": "minimum", "value": "10"}])
+        )
+    );
+}
+
+#[test]
+fn rows_bound_under_a_when_that_does_not_hold_is_no_part() {
+    let got = parts_with(
+        base_pack(),
+        json!([{"target": "Guard", "op": "add", "value": 5, "cap": 8, "when": "WIT > 5"}]),
+        "Guard",
+    );
+    assert_eq!(
+        got,
+        ("9".into(), json!([{"label": "6 + Grit", "value": "9"}]))
+    );
+}
+
+#[test]
+fn rows_highest_stacking_shows_the_largest_add_and_still_applies_every_bound() {
+    let mut pack = base_pack();
+    pack[2]["stacking"] = json!("highest");
+    let got = parts_with(
+        pack,
+        json!([{"target": "Guard", "op": "add", "value": 1, "cap": 11},
+               {"target": "Guard", "op": "add", "value": 4}]),
+        "Guard",
+    );
+    assert_eq!(
+        got,
+        (
+            "11".into(),
+            json!([{"label": "6 + Grit", "value": "9"}, {"label": "Warden", "value": "+4"},
+                {"label": "cap", "value": "11"}])
+        )
+    );
+}
+
+#[test]
+fn rows_two_sets_of_equal_value_show_one_set_part() {
+    let got = parts_with(
+        base_pack(),
+        json!([{"target": "Guard", "op": "set", "value": 7}, {"target": "Guard", "op": "set", "value": 7}]),
+        "Guard",
+    );
+    assert_eq!(
+        got,
+        (
+            "7".into(),
+            json!([{"label": "6 + Grit", "value": "9"}, {"label": "Warden", "value": "= 7"}])
+        )
+    );
+}
+
+#[test]
+fn rows_bound_written_as_a_formula_shows_its_computed_value() {
+    let cap = parts_with(
+        base_pack(),
+        json!([{"target": "Guard", "op": "add", "value": 5, "cap": "GRT + 4"}]),
+        "Guard",
+    );
+    assert_eq!(
+        cap,
+        (
+            "7".into(),
+            json!([{"label": "6 + Grit", "value": "9"}, {"label": "Warden", "value": "+5"},
+                {"label": "cap", "value": "7"}])
+        )
+    );
+    let minimum = parts_with(
+        base_pack(),
+        json!([{"target": "Guard", "op": "add", "value": -8, "minimum": "WIT * 2"}]),
+        "Guard",
+    );
+    assert_eq!(
+        minimum,
+        (
+            "4".into(),
+            json!([{"label": "6 + Grit", "value": "9"}, {"label": "Warden", "value": "-8"},
+                {"label": "minimum", "value": "4"}])
+        )
+    );
+}
+
 /// Local only: Pack A's checkout at `$CODEX_PACK_A_DIR` (read, never written). A sample build
 /// sets each ability to the middle of its range and makes the first choice of every by_choice;
 /// every derived value with a formula must compute. Prints counts only, never Pack A content.
