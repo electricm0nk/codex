@@ -1,0 +1,43 @@
+{
+  "lens": "refute-damage",
+  "card": "E6.4b",
+  "run": "B2",
+  "sha_read": {"origin/tranche-47": "94396f2d42939e59c7be470f4dc393ab51e4f35a", "origin/stc47/e6.4b": "aa38ec2d596cf38717782a60aae0dd2e03163102", "merge_base": "ceddec25b70d671837aa6ceb2f4574c3387fe4c1"},
+  "state": "The card is already on origin/tranche-47 under new SHAs (c0e793888a, a826b51325, 8c072820d6, 9322b3f74d, 234015a15c, docs 701d52bde7/a88f9f7c8d/39542eb75d) plus the fold (9dbcc358e9 GAP_CARDS strike, 155d204333 census TSV). git cherry: 8 of 8 branch commits '-'. The only code difference branch vs tranche-47 in the card's files is the fold's 1-line GAP_CARDS strike. No later commit on tranche-47 touches the card's files.",
+  "refuted": false,
+  "points": [
+    {"id": 1, "refuting": false,
+     "claim": "The fence exit (StarfinderAbilityIncreases.tsx, not in files_you_own.txt) is logged as a scripts/retro.py incident.",
+     "evidence": "Still absent at tranche-47: no file under docs/retro names e6.4b. The receipt names the exit (line 27), but no event exists. Process gap carried from B1; it damages no surface.",
+     "command": "git -C /home/ubuntu/workspace/repos/codex grep -l -i 'e6\\.4b' origin/tranche-47 -- docs/retro"},
+    {"id": 2, "refuting": false,
+     "claim": "The fold commit 155d204333 says the census was 'regenerated at the merge head'.",
+     "evidence": "B1/logs/census.log shows 2 passed, 0 failed, 1078.10s, after the fix round (15:15 to 15:38, after 9dbcc358e9 at 15:15). This clears B1's 'census not re-run after the fix' point. But the log records no SHA, so which head it ran on is taken from the timing, not proven. The TSV diff is one line, the ability-increases row changed from 'no ... cannot change E6.4' to 'yes ... ok -'.",
+     "command": "awk '/^     Running/{r=$0} /test result:/{print r\" => \"$0}' /home/ubuntu/cargo-target/stc47-handoff/B1/e6.4b/logs/census.log; git -C /home/ubuntu/workspace/repos/codex show 155d204333 -- docs/"},
+    {"id": 3, "refuting": false,
+     "claim": "The level-up's new record write (sf_level_up::compose) damages no seed leveled through the level-up.",
+     "evidence": "sf_level_up::tests::the_seeds_leveled_through_the_level_up_have_their_totals is #[ignore] slow and appears in no recorded run. By reading, the record is an inert selected_choices entry (no ':' prefix, not a rule id; the same pattern as the market-credits choice in sf_adapter.rs:774). Unchecked by a run.",
+     "command": "git -C /home/ubuntu/workspace/repos/codex show origin/tranche-47:apps/desktop/src-tauri/src/sf_adapter.rs | sed -n 772,779p"},
+    {"id": 4, "refuting": false,
+     "claim": "The new picker does not block the dialog's other edits.",
+     "evidence": "By reading StarfinderAbilityIncreases.tsx and starfinderChoicesModel.setIncreaseAbility: on a file with an unrecorded increase, touching one picker adds {level, ['X','','','']} to abilityIncreases. Setting it back to 'Choose' leaves ['','','',''] in place, not removed. save then refuses the whole dialog with sf_level_up REFUSED_INCREASE_NOT_FOUR_DIFFERENT, so feat, spell and skill edits made in the same session cannot be saved until all four are stated or the dialog is cancelled. The refusal is named and nothing is lost on disk. No UI smoke was run, and no test mounts the picker.",
+     "command": "git -C /home/ubuntu/workspace/repos/codex show origin/tranche-47:apps/desktop/src/characterHub/starfinderChoicesModel.ts | awk '/export function setIncreaseAbility/,/^}/'"},
+    {"id": 5, "refuting": false,
+     "claim": "The lead's RED shows the card's gap.",
+     "evidence": "The RED command reads docs/stc/stc-45-abilities-feedback/.../sf-choice-census.tsv, a frozen artifact of an older package that still holds 1 matching row, so it is red forever. The card's acceptance reads the stc-47 TSV, which now holds 0 matching rows. The RED proves nothing about this card's tree.",
+     "command": "cd /home/ubuntu/workspace/repos/codex && for p in stc-45-abilities-feedback stc-47-pcgen-import; do git show origin/tranche-47:docs/stc/$p/artifacts/epic_6/sf-choice-census.tsv | awk -F'\\t' 'NR>1 && $10==\"E6.4\" && $9==\"cannot change\"' | awk -v p=$p 'END{print p, NR}'; done"},
+    {"id": 6, "refuting": false,
+     "claim": "The card is closed.",
+     "evidence": "The kanban row at tranche-47 is still 'todo' even though the code and the fold have landed. This is close-stage work, not damage.",
+     "command": "git -C /home/ubuntu/workspace/repos/codex show origin/tranche-47:docs/stc/stc-47-pcgen-import/kanban.md | awk '/\\| E6.4b \\|/'"}
+  ],
+  "checked_no_damage": [
+    {"surface": "other cards / later commits", "evidence": "Only the card's own commits and the fold touch sf_choices.rs, sf_level_up.rs, sf_creation.rs, apps/desktop/src/characterHub/ and pilot_compute after c0e793888a^; 18 commits in range.", "command": "git log --format='%h %s' c0e793888a^..origin/tranche-47 -- apps/desktop/src-tauri/src/sf_choices.rs apps/desktop/src-tauri/src/sf_level_up.rs apps/desktop/src-tauri/src/sf_creation.rs apps/desktop/src/boundary/starfinderChoices.ts apps/desktop/src/characterHub/ src/rules_core/pilot_compute/"},
+    {"surface": "weakened tests / stubs", "evidence": "Per card commit, added #[ignore] = 0 and added todo!/unimplemented!/TODO/FIXME = 0. The 3 assert-like lines removed in a826b51325 are in the card's own new test, rewritten to find its 15-or-16 score; no prior test was weakened.", "command": "for c in c0e793888a a826b51325 8c072820d6 9322b3f74d 234015a15c 9dbcc358e9; do git show $c -- apps/ | awk '/^\\+[^+]/ && /#\\[ignore|todo!|unimplemented!|TODO|FIXME/' | awk -v c=$c 'END{print c, NR}'; done"},
+    {"surface": "saved shape / export-import round trip", "evidence": "Only selected_choices entries are added. The hub export/import DTO (character_hub.rs ~8641, SelectedChoiceDto) carries them verbatim. The new preview DTO fields are #[serde(default)]. The old-file test a_file_saved_before_the_increase_record_loads_with_its_scores_unchanged passes (three.log, 3 passed). No frontend reads selectedChoices raw, so the records are never shown as raw ids.", "command": "git grep -n -i 'selectedChoices' origin/tranche-47 -- 'apps/desktop/src/**/*.tsx' 'apps/desktop/src/**/*.ts'"},
+    {"surface": "Pathfinder / ingest", "evidence": "No 'ability_increase' or INCREASE_RECORD reader exists in src/ or crates/. The Pathfinder ledger is untouched.", "command": "git grep -n 'ability_increase\\|INCREASE_RECORD' origin/tranche-47 -- crates/codex-ingest src"},
+    {"surface": "twins", "evidence": "The change writes only the saved final scores and the records. The sheet, the printed sheet and the comparison read the scores through the engine's sf.ability_score rows. The picker shows those engine rows (preview.abilityScores) and computes no number in TypeScript.", "command": "git diff c0e793888a^ 9dbcc358e9 -- apps/desktop/src/characterHub/StarfinderAbilityIncreases.tsx"},
+    {"surface": "estimate correctness below 18", "evidence": "By reading replay_increases: a +1 step is only taken from a pre-step score of 17 or more, which makes the final score 18 or more, and such a level is marked estimated and refuses an undo. So below 18 the +2 estimate is exact, except when a score was also moved by a pick (the receipt names that shortcut).", "command": "git show origin/tranche-47:apps/desktop/src-tauri/src/sf_choices.rs | awk '/fn replay_increases/,/^}/'"}
+  ],
+  "not_covered": "No cargo or npm run (read-only stage). The census SHA is inferred from timing. The picker was not driven in the app. The slow seeds test was not run. package_name_guard was not re-run here. B1's name scan covered the same code, and the code is byte-identical at tranche-47 except for the GAP_CARDS line."
+}

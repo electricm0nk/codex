@@ -43,6 +43,7 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
 | A5 | 2026-12-07 | `artifacts/cycle_0/workflow.js` | E0.P, E0.MC (2) | `wf_5e9eb535-27b` |
 | B1 | 2026-12-07 | `artifacts/cycle_0/workflow.js` | the 25 cards of Run B; note file `artifacts/cycle_0/lead-note-run-b.md`; 25 RED checks non-zero (`python3 -I artifacts/cycle_0/run_reds.py <the 25 ids>`) | `wf_1278a235-7b5` (the lead stopped it on 2026-12-07 at the operator's order; see `## Pause`) |
 | B2 | 2026-12-09 | `artifacts/cycle_0/workflow.js` | the 20 open cards of Run B (the operator: "resume stc-47"); 7 continue from their card branches (`## Pause`); E4.13n3's RED is now "its commits are not on `tranche-47`" (its old RED exits 0 after E4.13a's fold) | `wf_29801b12-4a7` |
+| B3 | 2026-12-09 | `artifacts/cycle_0/workflow.js` | E4.1, E4.2, E4.7, E4.13n3, E6.4a (5): the cards that stopped in B2 on a ruling, sent again with Q-6 and D-33 to D-36. It runs beside B2; the lock folders keep one writer per lane and per token | `wf_6c26604f-ea9` |
 
 ## Pause (2026-12-07, operator's order)
 
@@ -85,6 +86,7 @@ the STC-46 agent. We can start it back up again on Wednesday morning after our q
 | E4.3 | 2026-12-07 | complete (Run B1 close; build `62b0ea7133`, rebased from `84ff6e3ed1`; both refuters `refuted: false`, 0 points; no fold token) | 62b0ea7133 | `artifacts/epic_4/E4.3_cycle_receipt.md` |
 | E6.5 | 2026-12-07 | complete (Run B1 close; build `5f9f2b75c1` on `tranche-47`, fold `53bf96fe96`; both refuters `refuted: false`, 0 points) | 5f9f2b75c1 | `artifacts/epic_6/E6.5_cycle_receipt.md` |
 | E4.10 | 2026-12-07 | complete (Run B1 close; build `50aa4deb8c`, fix `cfd845ff4a` and later, rebased to `7da9ca6a6a`; both refuters `refuted: false` at round 3; no fold token) | 7da9ca6a6a | `artifacts/epic_4/E4.10_cycle_receipt.md` |
+| E6.4b | 2026-12-09 | complete (Run B2 close; the card was merged to tranche-47 in Run B1 under new SHAs, the kanban row was still todo; fold strike `9dbcc358e9`, census `155d204333`; both refuters `refuted: false`; no cargo run at close) | 234015a15c | `artifacts/epic_6/E6.4b_cycle_receipt.md` |
 
 - 2026-12-07 - Run A5, card E0.P close (stc47-e0.p-close): complete at decde40d03; receipt `artifacts/epic_0/E0.P_cycle_receipt.md` (close section); refuters criterion and damage both `points: []`; board read exit 0.
 
@@ -269,3 +271,7 @@ The five pre-launch questions, `decisions.md §7` (Q-1 to Q-5), are **all answer
   Lead's reading: a standing order for this session. Every later run (B, C, D and any resend) is launched as a
   Workflow without a new question. It closes `workflow-instruction.md §1` item 3 for the whole session. If the run
   moves to a new session, that session reads this line and does not ask again unless the harness refuses the tool.
+- 2026-12-09 - "resume stc-47"
+  Lead's reading: the restart after the pause of 2026-12-07. Run B2 started.
+- 2026-12-09 - "1"
+  Lead's reading: the answer to Q-6 (`decisions.md §7.9`): the Sentinel's Fortitude save is good. E4.2 is sent again with it.
