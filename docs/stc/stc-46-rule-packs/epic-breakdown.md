@@ -6,7 +6,7 @@ slug: rule-packs
 canonical_branch: tranche-46
 artifact_type: epic-breakdown
 date: 2026-12-05
-status: launched — 67 cards (51 at authoring; E6.6 discovered by E6.3, 2026-12-07; E0.5 discovered by E0.MC, E0.6 and E2.7 by E1.MC, 2026-12-06; E2.8 by E3.1, E2.9 by E4.1, E5.7, E5.8, E5.9 and E5.10 by E5.MC, E0.7 and E4.4 by E4.MC, E0.8, E0.9, E2.10 and E3.6 by E3.MC, 2026-12-07)
+status: launched — 73 cards (51 at authoring; E6.7 and E6.8 discovered by E6.MC, 2026-12-09; E5.11 by E5.7, E2.11 and E3.7 by the lead's return check, E0.10 by E2.11; E6.6 discovered by E6.3, 2026-12-07; E0.5 discovered by E0.MC, E0.6 and E2.7 by E1.MC, 2026-12-06; E2.8 by E3.1, E2.9 by E4.1, E5.7, E5.8, E5.9 and E5.10 by E5.MC, E0.7 and E4.4 by E4.MC, E0.8, E0.9, E2.10 and E3.6 by E3.MC, 2026-12-07)
 ---
 
 # STC-46 Epic Breakdown
@@ -621,6 +621,47 @@ the pack character's screen.
 **Acceptance:** a desktop test: `pack_load_character` (or one command beside it) returns the example pack's layout
 and records; a UI smoke row opens the example character's sheet tab and the screen shows the Stamina row's value and
 its part (quoted); the R-7 audit on added lines is clean.
+
+### E6.7 — The pack character's screen prints the sheet (discovered by E6.MC)
+Done item 4 is "make and print a Pack A character from the loaded pack". `pack_print` is a registered command
+(`apps/desktop/src-tauri/src/main.rs`) that writes the PDF and opens it, and E6.4's and E6.5's tests call the
+function under it. No screen calls it: `grep -rs "'pack_print'" apps/desktop/src --include=*.ts --include=*.tsx`
+prints nothing, and the saved screen of `PackBuildScreen` holds one control, `Close` (E6.MC's smoke screenshot).
+E6.4's receipt named E6.2 for the command ("its screens call it"); E6.2 did not add it. So a person using the app
+can make a pack character and read its sheet tab, and cannot print it. This card puts the print on the pack
+character's saved screen: Print and Save PDF, with the paper choice, by the pieces today's print dialog already
+uses where they fit (`apps/desktop/src/boundary/saveSheetPdf.ts` is the systems' boundary; a pack character goes
+through `pack_print`, not through a system's print path). A refused print shows the command's error lines. No number
+is derived in TypeScript (R-7). **Write scope:** `apps/desktop/src/packs/build/PackBuildScreen.tsx`,
+`apps/desktop/src/packs/build/buildSteps.ts`, their tests, `apps/desktop/scripts/ui-smoke/spec.json` and the
+rendered inventory, `docs/testing/test-inventory.*`; `apps/desktop/src-tauri/src/packs/character.rs` only if the
+command's request needs a field. No Pathfinder, Starfinder or Pack B module (R-13). Lane `character`, Run C.
+**Acceptance:** a UI smoke row makes the example character, saves a PDF from its screen to a path, and the file
+exists, is a PDF and its text holds the pack's maker and licence line (quoted); a vitest covers the refused print;
+the R-7 audit on added lines is clean. **RED:**
+`grep -rqs "'pack_print'" apps/desktop/src --include=*.ts --include=*.tsx` exits 1.
+
+### E6.8 — A saved pack character opens again (discovered by E6.MC)
+R-9: "A pack character loads after its pack updates; a missing record is a warning row, never a crash."
+`pack_load_character` is registered and tested (E6.1), and no screen calls it
+(`grep -rs "'pack_load_character'" apps/desktop/src --include=*.ts --include=*.tsx` prints nothing); no command
+lists `pack-characters/`. The sheet shows once, right after Finish and save; after `Close` the app has no way back
+to the character, so the warning row of R-9 can never reach a person, and E6.7's print is lost with the screen.
+E6.1, E6.2 and E6.6 each wrote this down as "needs no card"; the merge check does not agree: the requirement and
+`technical-design.md §7.7` ("On load, every record the character names that the current pack lacks becomes a
+warning row on that line") are launch scope, and a load no person can start is not a load. This card adds a command
+that lists the saved pack characters of a stored pack (id, the label the print uses, the pack version it was saved
+with), shows that list where the pack's tile opens the build screens, and opens one on the same saved screen (the
+sheet tab, E6.7's print, the warning rows). `pack_compute` has 0 callers too: the card uses it or says in its
+receipt why it stays registered. **Write scope:** `apps/desktop/src-tauri/src/packs/character.rs`,
+`apps/desktop/src-tauri/src/main.rs` (one registration), `apps/desktop/src/packs/build/**`,
+`apps/desktop/src/characterHub/CharacterHubPage.tsx` (the pack mode only; not `LandingScreen.tsx`, token `landing`),
+their tests, the smoke spec and inventories. Lane `character`, Run C, after E6.7.
+**Acceptance:** a desktop test lists two saved characters of the example pack and none of another pack; a UI smoke
+row makes the example character, closes its screen, opens it again from the list and reads the Stamina row and its
+part (quoted); a desktop or vitest case opens a character whose pack has dropped a picked record and the screen
+holds the warning row; SAVED CHARACTERS LOAD: a file written before this card opens. **RED:**
+`grep -rqs "'pack_load_character'" apps/desktop/src --include=*.ts --include=*.tsx` exits 1.
 
 ### E6.MC — Merge check (fable)
 R-13: the full verify and the three systems' print golden tests against E0.3's baseline.

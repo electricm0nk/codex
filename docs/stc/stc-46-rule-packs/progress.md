@@ -15,13 +15,13 @@ status: launched 2026-12-06
 | Epic | Cards | Complete | Status |
 |---|---|---|---|
 | C package and chores | 2 | 2 | complete |
-| E0 instruments | 11 | 8 | in progress (E0.7 discovered by E4.MC; E0.8, E0.9 by E3.MC) |
+| E0 instruments | 12 | 12 | complete (E0.7 discovered by E4.MC; E0.8, E0.9 by E3.MC; E0.10 by E2.11) |
 | E1 the pack rules | 8 | 8 | complete |
-| E2 the checker | 11 | 11 | complete (E2.8 discovered by E3.1, E2.9 by E4.1; E2.10 by E3.MC) |
-| E3 the formula-sheet engine | 7 | 7 | complete (E3.6 discovered by E3.MC) |
+| E2 the checker | 12 | 12 | complete (E2.8 discovered by E3.1, E2.9 by E4.1; E2.10 by E3.MC; E2.11 by the lead's return check) |
+| E3 the formula-sheet engine | 8 | 8 | complete (E3.6 discovered by E3.MC; E3.7 by the lead's return check) |
 | E4 Pack A meets the rules | 5 | 5 | complete (E4.4 discovered by E4.MC, complete in run `rC2`; Pack A `v0.2.1`) |
-| E5 the app gets packs | 11 | 7 | open (E5.MC complete; E5.7, E5.8, E5.9, E5.10 discovered by E5.MC) |
-| E6 a character from a pack | 6 | 0 | not started |
+| E5 the app gets packs | 12 | 12 | complete (E5.7, E5.8, E5.9, E5.10 discovered by E5.MC; E5.11 by E5.7) |
+| E6 a character from a pack | 9 | 7 | open (E6.MC complete 2026-12-09; E6.6 discovered by E6.3; **E6.7 and E6.8 discovered by E6.MC are `todo`**: no screen prints a pack character, none opens a saved one) |
 | E7 closure | 5 | 0 | not started |
 
 Re-derive: `awk -F'|' '$2 ~ /^ (C|E)[0-9]/ {gsub(/ /,"",$2); split($2,a,"."); g=(a[1] ~ /^C/)?"C":a[1]; n[g]++; if ($5 ~ /^ complete *$/) c[g]++} END {for (e in n) print e, n[e], c[e]+0}' kanban.md | sort`.
@@ -296,6 +296,7 @@ other Run C lanes go on.
 | E4.4 (run `rC2`) | 2026-12-07 | complete | `802e56cbcf` + (this commit); Pack A `pack-rules-1` `8a31c1ad2e52` = tag `v0.2.1` (one `.codexpack` asset). Audits after the local commit: see the receipt | `artifacts/epic_4/E4.4_cycle_receipt.md` |
 | E6.3 | 2026-12-07 Run C | complete | `0cc8031435` + (this commit); frontend typecheck + 234/234 test files passed on guest test-02; audits after the local commit: OK_NO_BUNDLE_TAGS; OK_NO_TOKENS · OK_NO_NOOP_HANDLERS · OK_NO_MOCK_LEAKS · OK_NO_WOULD_STRINGS; R-7 added-line audit OK; `name-terms` PASS; push-guard scan exit 0; discovered E6.6 | `artifacts/epic_6/E6.3_cycle_receipt.md` |
 | E6.4 | 2026-12-07 Run C | complete | `69a429ae15` + `e0ad9f9e18` + (this commit); desktop full 1606 passed 0 failed and the 30 print goldens incl. ignored on guest test-01; audits after the local commit: OK_NO_BUNDLE_TAGS; OK_NO_TOKENS · OK_NO_NOOP_HANDLERS · OK_NO_MOCK_LEAKS · OK_NO_WOULD_STRINGS; R-7 added-line audit OK; `name-terms` PASS; push-guard scan exit 0 | `artifacts/epic_6/E6.4_cycle_receipt.md` |
+| E6.MC | 2026-12-09 Run C | complete | `1ef6c8e958` + (this commit); full verify on guest test-01 at `d4face9b3e`: 52 PASS of 53, `frontend-test` red once (235/236, one file, 236/236 in the re-run); 30 of 30 print goldens; audits after the local commit: see the receipt and the return; discovered E6.7, E6.8 | `artifacts/epic_6/E6.MC_cycle_receipt.md` |
 
 ## Epic reports
 
@@ -505,6 +506,52 @@ other Run C lanes go on.
 - **Run B:** all three merge checks are done (E4.MC, E5.MC, this card). 10 cards were discovered for Run C (E0.7,
   E0.8, E0.9, E2.10, E3.6, E4.4, E5.7 – E5.10); none is in another card's `Depends on` yet (the lead's). The Run C
   projection is the lead's (`artifacts/epic_0/run-plan.md` is not edited by this card).
+
+### E6 / Run C (E6.MC, 2026-12-09; base `d4face9b3e`)
+
+- **Cards:** epic E6 has 9: 7 complete (E6.1 – E6.6, E6.MC); **2 were discovered by E6.MC and are `todo`** (E6.7,
+  E6.8). Run C: 21 of 23 complete (`awk -F'|' '$10 ~ /^ C *$/ {n++; if ($5 ~ /^ complete *$/) c++; else o=o $2} END{print c" of "n"; open:"o}' kanban.md`
+  → `21 of 23; open: E6.7 E6.8`). **Run C is not closed.** It began with 16 cards; 23 is 1.44 of that.
+- **On `tranche-46` after E6:** a pack character is made on default screens drawn from the pack's build steps,
+  saved (`pack-characters/<id>.json`), shown on a sheet tab by the pack's layout with engine rows only, and printed
+  by `pack_print` with the pack's foot line; a Pack A character is pulled, made through 7 of 7 steps and printed by
+  a test that fails when its secrets are unset (E6.5).
+- **Found by the merge check, two cards:** 5 of the 8 pack character commands registered in `main.rs` are called by
+  a screen. `pack_print` is not: the saved screen holds one control, `Close`, so the app a person runs cannot print
+  a pack character (Done item 4) → **E6.7**. `pack_load_character` is not, and nothing lists the saved pack
+  characters, so a saved one cannot be opened again and R-9's warning row cannot reach a screen → **E6.8**. Both REDs
+  were run: `grep -rqs "'pack_print'" apps/desktop/src --include=*.ts --include=*.tsx` → exit 1; the same for
+  `'pack_load_character'` → exit 1. E7.1's `Depends on` names both.
+- **Found and fixed by the merge check:** `scripts/files_you_own.py` crashed for 3 of 3 argument shapes the Run C
+  cards had reported (5 firings under 3 keys). Commit `1ef6c8e958`, with a test that fails on the old code.
+- **R-13, verified:** the full verify once through the door on guest test-01 at `d4face9b3e`, 6,414 s:
+  **52 PASS, 1 FAIL of 53 stages**. Every stage the three systems own reads as the baseline does (`root-lib 3284`,
+  `root-full 6969`, `ingest-full 1856`, `slow` 99 + 277, `corpus-sweep` 0 findings, both sheet-rules checks 0
+  refused, `class-census` ids=137 computed=63, clippy 0); `desktop 1608` (baseline 1578), `packs-full` 88 + 64
+  (baseline 14). The 30 print goldens: 20 passed + 10 passed, 10 per system, 0 failed. 0 `test result: FAILED`
+  lines. The red stage: `frontend-test`, 235/236, one file (`src/characterHub/GearDetail.test.ts`), whose process
+  ended at module load before an assertion ran; the file is outside this package's diff; the whole `npm test` again
+  on the same guest and tree gave `236/236`, the file alone 40 of 40. 0 files under `data/` or `src/` in the
+  package's diff since the baseline.
+- **After the last commit:** the 7 stages the fix and the docs reach (`frontend-install`, `frontend-test`, `frontend-typecheck`, `test-inventory`, `name-terms`, `package-name-guard`, `doc-links`), through the door on guest test-02 at `1ef6c8e958` plus the uncommitted docs: 7 PASS of 7, `RESULT: PASS`, `frontend-test (236/236 files)` (`artifacts/epic_6/e6.mc/post_fix_stages.txt`).
+- **On the real app (local smoke):** the 5 pack rows 5/5; the three systems' load and print rows 10 of 10 across
+  three runs, after two red rows were traced to the card's own run order and to an empty corpus folder beside the
+  dev binary (green with `CODEX_REPO_ROOT` set; the Pathfinder PDF saved, 4 pages, 4 footer lines).
+- **The return check on 21 receipts** (`artifacts/epic_6/e6.mc/return_check.txt`): with each receipt's own Base
+  SHA, 4 `OK` and 17 refused, 12 of the 17 only for other lanes' files in the range; per commit of the card's own,
+  14 `OK` of 21. Standing refusals: E0.8 (4 files of its Write scope not on its list; no card named), E0.9 (no card
+  named), E2.10 (3 named paths the listing did not print before E0.10), E5.6 (Run B: no SHA, no list, 4 items with
+  no card, 6 files). E5.8's row had no SHA; it has one now.
+- **Retro, Run C** (`python3 scripts/retro.py summary --since 2026-12-07T17:10:44-05:00 --json`): 50 events:
+  verification 21, incident 20, correction 6, rework 3. Keys past "more than twice": the listing crash 5 under 3
+  spellings (fixed here); `fence-exit` 9 under 3 spellings (each named in its receipt; the return check is the
+  non-zero-exit control; nothing more is built). `cargo-limit`: 0 firings since E0.8's control.
+  `ui-smoke-cold-build-launch-timeout`: 0 since E5.10.
+- **For the lead:** `workflow.js` and `reds.json` need E6.7 and E6.8; the Run C report and the Run D estimate are
+  the lead's (timings are in the receipt); `frontend-test-unsettled-top-level-await` fired once and has no
+  mechanism yet; a dev build in a tree with no corpus bundle reads an empty corpus unless `CODEX_REPO_ROOT` is set
+  (`ui-smoke-empty-corpus-beside-dev-binary`); lane `character` keeps its tree and its build folder for the two
+  cards.
 
 ## Open blockers
 
