@@ -289,6 +289,14 @@ const SECTIONS = {
   "sha": "89151877e21b",
   "text": "### E6.MC — Merge check (fable)\nR-13: the full verify and the three systems' print golden tests against E0.3's baseline."
  },
+ "E6.7": {
+  "sha": "3eceb67981a7",
+  "text": "### E6.7 — The pack character's screen prints the sheet (discovered by E6.MC)\nDone item 4 is \"make and print a Pack A character from the loaded pack\". `pack_print` is a registered command\n(`apps/desktop/src-tauri/src/main.rs`) that writes the PDF and opens it, and E6.4's and E6.5's tests call the\nfunction under it. No screen calls it: `grep -rs \"'pack_print'\" apps/desktop/src --include=*.ts --include=*.tsx`\nprints nothing, and the saved screen of `PackBuildScreen` holds one control, `Close` (E6.MC's smoke screenshot).\nE6.4's receipt named E6.2 for the command (\"its screens call it\"); E6.2 did not add it. So a person using the app\ncan make a pack character and read its sheet tab, and cannot print it. This card puts the print on the pack\ncharacter's saved screen: Print and Save PDF, with the paper choice, by the pieces today's print dialog already\nuses where they fit (`apps/desktop/src/boundary/saveSheetPdf.ts` is the systems' boundary; a pack character goes\nthrough `pack_print`, not through a system's print path). A refused print shows the command's error lines. No number\nis derived in TypeScript (R-7). **Write scope:** `apps/desktop/src/packs/build/PackBuildScreen.tsx`,\n`apps/desktop/src/packs/build/buildSteps.ts`, their tests, `apps/desktop/scripts/ui-smoke/spec.json` and the\nrendered inventory, `docs/testing/test-inventory.*`; `apps/desktop/src-tauri/src/packs/character.rs` only if the\ncommand's request needs a field. No Pathfinder, Starfinder or Pack B module (R-13). Lane `character`, Run C.\n**Acceptance:** a UI smoke row makes the example character, saves a PDF from its screen to a path, and the file\nexists, is a PDF and its text holds the pack's maker and licence line (quoted); a vitest covers the refused print;\nthe R-7 audit on added lines is clean. **RED:**\n`grep -rqs \"'pack_print'\" apps/desktop/src --include=*.ts --include=*.tsx` exits 1."
+ },
+ "E6.8": {
+  "sha": "e1bb26ec8e33",
+  "text": "### E6.8 — A saved pack character opens again (discovered by E6.MC)\nR-9: \"A pack character loads after its pack updates; a missing record is a warning row, never a crash.\"\n`pack_load_character` is registered and tested (E6.1), and no screen calls it\n(`grep -rs \"'pack_load_character'\" apps/desktop/src --include=*.ts --include=*.tsx` prints nothing); no command\nlists `pack-characters/`. The sheet shows once, right after Finish and save; after `Close` the app has no way back\nto the character, so the warning row of R-9 can never reach a person, and E6.7's print is lost with the screen.\nE6.1, E6.2 and E6.6 each wrote this down as \"needs no card\"; the merge check does not agree: the requirement and\n`technical-design.md §7.7` (\"On load, every record the character names that the current pack lacks becomes a\nwarning row on that line\") are launch scope, and a load no person can start is not a load. This card adds a command\nthat lists the saved pack characters of a stored pack (id, the label the print uses, the pack version it was saved\nwith), shows that list where the pack's tile opens the build screens, and opens one on the same saved screen (the\nsheet tab, E6.7's print, the warning rows). `pack_compute` has 0 callers too: the card uses it or says in its\nreceipt why it stays registered. **Write scope:** `apps/desktop/src-tauri/src/packs/character.rs`,\n`apps/desktop/src-tauri/src/main.rs` (one registration), `apps/desktop/src/packs/build/**`,\n`apps/desktop/src/characterHub/CharacterHubPage.tsx` (the pack mode only; not `LandingScreen.tsx`, token `landing`),\ntheir tests, the smoke spec and inventories. Lane `character`, Run C, after E6.7.\n**Acceptance:** a desktop test lists two saved characters of the example pack and none of another pack; a UI smoke\nrow makes the example character, closes its screen, opens it again from the list and reads the Stamina row and its\npart (quoted); a desktop or vitest case opens a character whose pack has dropped a picked record and the screen\nholds the warning row; SAVED CHARACTERS LOAD: a file written before this card opens. **RED:**\n`grep -rqs \"'pack_load_character'\" apps/desktop/src --include=*.ts --include=*.tsx` exits 1."
+ },
  "E7.1": {
   "sha": "8ef21e6f7ce2",
   "text": "### E7.1 — Final scan, retrospective, sweep (fable)\n`workflow-instruction.md §11` steps 1 to 3.\n**Acceptance:** every gate of `acceptance-and-verification.md §1` holds; `docs/retro/rule-packs-retrospective.md`\nexists and `references/README.md` cites it; the sweep's found and removed counts are in the receipt."
@@ -641,6 +649,16 @@ const REDS = A.reds || {
   "cmd": "python3 scripts/receipt_return_check.py docs/stc/stc-46-rule-packs/artifacts/epic_2/E2.10_cycle_receipt.md 071495d4b4^ 071495d4b4",
   "exit": 1,
   "line": "REFUSED: file outside the closure list and not named as a fence exit: docs/packs/safety.md"
+ },
+ "E6.7": {
+  "cmd": "grep -rqs \"'pack_print'\" apps/desktop/src --include=*.ts --include=*.tsx",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E6.8": {
+  "cmd": "grep -rqs \"'pack_load_character'\" apps/desktop/src --include=*.ts --include=*.tsx",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
  }
 }
 const NOTES = A.notes || {}
