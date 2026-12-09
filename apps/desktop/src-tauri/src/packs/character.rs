@@ -564,6 +564,7 @@ mod tests {
     use super::*;
     use crate::packs::store::tests::{copy_tree, example_dir, scratch};
     use crate::packs::store::{SourceKind, store as store_pack};
+    use std::collections::BTreeSet;
 
     fn expected() -> Value {
         serde_json::from_slice(&fs::read(example_dir().join("../example_expected_rows.json")).unwrap()).unwrap()
@@ -829,6 +830,158 @@ mod tests {
         let every: std::collections::BTreeSet<String> =
             GameSystem::ALL.iter().map(|g| if matches!(g, GameSystem::Pathfinder1e) { "pf1" } else { g.id() }.to_string()).collect();
         assert_eq!(loaded, every);
+        fs::remove_dir_all(&app).unwrap();
+    }
+
+    /// End to end with Pack A (R-12, G-4, G-5): pulls Pack A's latest release (`v0.2.1`) with
+    /// PACK_A_REPO and PACK_A_TOKEN, makes a character through every build step by a scripted
+    /// choice list, saves it and prints it. Run only by name (`--ignored --exact`), locally and by
+    /// the PR check's Pack A job; with either variable unset it fails, it never skips. No record's
+    /// name, text or number is written here: the script picks by the shape of the pack.
+    ///
+    /// The scripted choice list: a text box gets made-up words; a pick list its first `count`
+    /// options, but an option whose rules `add` lands on a row that reads a worn slot comes first;
+    /// a kit-or-money piece takes the kit; the values step uses its fixed array (never a roll),
+    /// placed on the targets in order. No step picks or buys a record with a `slot` (no pick list
+    /// offers one and no slotted record has a `price`), so nothing is worn: a row that reads the
+    /// worn slot prints the engine's value for an empty slot, plus any picked `add`.
+    #[test]
+    #[ignore = "needs PACK_A_REPO and PACK_A_TOKEN; the PR check's Pack A job runs it by name"]
+    fn pack_a_character_made_through_every_step_prints_only_engine_row_numbers() {
+        let repo = std::env::var("PACK_A_REPO").ok().filter(|v| !v.is_empty());
+        let key = std::env::var("PACK_A_TOKEN").ok().filter(|v| !v.is_empty());
+        let (Some(repo), Some(key)) = (repo, key) else {
+            panic!("PACK_A_REPO and PACK_A_TOKEN must both be set: this test fails, never skips, without them (R-12)");
+        };
+        let app = scratch("character-pack-a");
+        let pulled = crate::packs::github::pull_with(&app, crate::packs::github::GITHUB_API, &repo, Some(&key))
+            .unwrap_or_else(|err| panic!("the pull failed: {}", err.replace(&key, "<key>").replace(&repo, "<repo>")));
+        let crate::packs::github::Pull::Stored(stored) = pulled else { panic!("a first pull stores the pack") };
+        assert!(stored.offered, "Pack A passes the checker: {} errors", stored.errors.len());
+        assert_eq!(stored.version.as_deref(), Some("0.2.1"), "the latest release is the tag this test is pinned to");
+        let loaded = load_pack(&app, &stored.pack_id).unwrap();
+        let records = &loaded.records;
+        let kind_of = |kind: &'static str| records.iter().filter(move |r| str_of(r, "kind") == Some(kind));
+
+        // The rows that read a worn slot: a derived value whose formula names `<slot>.`.
+        let slots: BTreeSet<&str> = records.iter().filter_map(|r| str_of(r, "slot")).collect();
+        let reads_slot = |row: &str| kind_of("derived_value").any(|d| str_of(d, "name") == Some(row) && str_of(d, "formula").is_some_and(|f| slots.iter().any(|s| f.contains(&format!("{s}.")))));
+        let adds = |r: &Value| -> Vec<(String, String)> {
+            r.get("effects").and_then(Value::as_array).into_iter().flatten()
+                .filter(|e| str_of(e, "op") == Some("add"))
+                .filter_map(|e| Some((str_of(e, "target")?.replace('_', " "), e.get("value")?.to_string())))
+                .collect()
+        };
+        let record = |name: &str| records.iter().find(|r| str_of(r, "name") == Some(name));
+        let lands_on_worn_row = |name: &str| record(name).is_some_and(|r| adds(r).iter().any(|(target, _)| reads_slot(target)));
+
+        let steps = build_steps(records);
+        assert!(!steps.is_empty(), "Pack A has build steps");
+        let mut character = new_character(&app, &stored.pack_id).unwrap().character;
+        let mut view = None;
+        for (index, step) in steps.iter().enumerate() {
+            let name = str_of(step, "name").unwrap();
+            let mut answer = StepAnswer::default();
+            for piece in pieces(step) {
+                let piece_name = str_of(piece, "name").unwrap_or_default().to_string();
+                let options: Vec<&str> = piece.get("options").and_then(Value::as_array).into_iter().flatten().filter_map(Value::as_str).collect();
+                match str_of(piece, "piece") {
+                    Some("text_box") => {
+                        answer.texts.insert(piece_name, "Made up for the end-to-end test".into());
+                    }
+                    Some("pick_list") => {
+                        let mut ordered = options.clone();
+                        ordered.sort_by_key(|o| !lands_on_worn_row(o));
+                        let count = int(piece.get("count")).unwrap_or(1) as usize;
+                        answer.picks.insert(piece_name, ordered.into_iter().take(count).map(str::to_string).collect());
+                    }
+                    Some("kit_or_money") => {
+                        answer.texts.insert(piece_name, "kit".into());
+                    }
+                    Some("array_assignment") => {
+                        let values = piece.get("values").and_then(Value::as_array).unwrap();
+                        answer.values = options.iter().zip(values).map(|(t, v)| (t.to_string(), int(Some(v)).unwrap())).collect();
+                        answer.method = Some(piece_name);
+                    }
+                    _ => {}
+                }
+            }
+            let made = apply_character_step(&app, character, name, &answer).unwrap_or_else(|e| panic!("step {} of {}: {} refusals", index + 1, steps.len(), e.len()));
+            character = made.character.clone();
+            view = Some(made);
+        }
+        let view = view.unwrap();
+        assert_eq!(view.rows.iter().filter(|r| r.value == "warning").count(), 0, "every pick is a record of the pack");
+        let picked: Vec<&String> = character.choices.picks.values().flatten().collect();
+        assert!(picked.iter().all(|p| record(p).is_some_and(|r| r.get("slot").is_none())), "nothing is worn: no step picks a slotted record");
+
+        // Each picked record whose `add` lands on a worn-slot row shows as a part of that row (the
+        // row is looked up by the value's name with spaces, not the formula's underscored name).
+        let worn_adders: Vec<&String> = picked.iter().copied().filter(|p| lands_on_worn_row(p)).collect();
+        assert!(!worn_adders.is_empty(), "a picked record adds to a row that reads the worn slot");
+        for adder in &worn_adders {
+            for (target, value) in adds(record(adder).unwrap()) {
+                let row = view.rows.iter().find(|r| r.id == target).unwrap_or_else(|| panic!("the engine gives the row a pick adds to"));
+                assert!(row.parts.iter().any(|p| &p.label == *adder && p.value.trim_start_matches('+') == value), "a pick's add is a part of its row");
+            }
+        }
+        let adder_kinds: Vec<&str> = worn_adders.iter().filter_map(|a| record(a).and_then(|r| str_of(r, "kind"))).collect();
+
+        let id = save_character(&app, character.clone()).unwrap().character.character_id;
+        let request = PrintRequest::default();
+        let (document, foot) = print_document(&app, &id, &request).expect("lays out");
+        let rows = load_character(&app, &id).unwrap().rows;
+
+        // Every printed cell with a digit is an engine row's value, and every note an engine part.
+        let row_values: BTreeSet<&str> = rows.iter().map(|r| r.value.as_str()).collect();
+        let row_parts: BTreeSet<String> = rows.iter().flat_map(|r| r.parts.iter().map(|p| format!("{}: {}", p.label, p.value))).collect();
+        let lines = || document.blocks.iter().flat_map(|b| &b.rows);
+        for line in lines() {
+            for v in line.values.iter().filter(|v| v.chars().any(|c| c.is_ascii_digit())) {
+                assert!(row_values.contains(v.as_str()), "a printed value that is no engine row's value");
+            }
+            for note in &line.notes {
+                assert!(row_parts.contains(note), "a printed note that is no engine row's part");
+            }
+        }
+        assert!(rows.iter().all(|r| lines().any(|l| l.values.first() == Some(&r.value))), "every engine row prints");
+
+        // The PDF prints no number the document does not hold: each number's count in the PDF's
+        // text is at most its count in the document's words and the engine's values, plus each
+        // page's footer (the title, `page N of P`, the foot line).
+        let rendered = render_pdf(&app, &id, &request).expect("renders");
+        let pages = lopdf::Document::load_mem(&rendered.pdf).expect("the PDF parses").get_pages().len();
+        let numbers = |t: &str| -> BTreeMap<String, usize> {
+            let mut out = BTreeMap::new();
+            for n in t.split(|c: char| !c.is_ascii_digit()).filter(|n| !n.is_empty()) {
+                *out.entry(n.trim_start_matches('0').to_string()).or_insert(0) += 1;
+            }
+            out
+        };
+        let mut words = document.title.clone();
+        for block in &document.blocks {
+            words += &format!(" {} ", block.heading);
+            for line in &block.rows {
+                words += &format!(" {} {} {} ", line.label, line.values.join(" "), line.notes.join(" "));
+            }
+        }
+        for page in 1..=pages {
+            words += &format!(" {} page {page} of {pages} {foot} ", document.title);
+        }
+        let allowed = numbers(&words);
+        let text = pdf_extract::extract_text_from_mem(&rendered.pdf).expect("the PDF's text extracts");
+        let printed = numbers(&text);
+        let extra: Vec<&String> = printed.iter().filter(|(n, c)| allowed.get(*n).copied().unwrap_or(0) < **c).map(|(n, _)| n).collect();
+        assert!(extra.is_empty(), "{} numbers print more often than the document holds them", extra.len());
+        let unspaced = |t: &str| t.chars().filter(|c| !c.is_whitespace()).collect::<String>();
+        assert_eq!(unspaced(&text).matches(&unspaced(&foot)).count(), pages, "the foot line (maker and licence) prints on every page");
+        eprintln!(
+            "pack-a end to end: {} steps, {} picks, {} rows, {pages} pages, {} numbers checked; worn-slot rows with a picked add, by the pick's kind: {adder_kinds:?}",
+            steps.len(),
+            picked.len(),
+            rows.len(),
+            printed.values().sum::<usize>()
+        );
         fs::remove_dir_all(&app).unwrap();
     }
 }
