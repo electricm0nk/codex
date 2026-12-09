@@ -45,7 +45,10 @@ if (testFiles.length === 0) {
 const tsxBin = join(appRoot, 'node_modules', '.bin', 'tsx');
 const failures = [];
 for (const file of testFiles) {
-  const result = spawnSync(tsxBin, [file], { stdio: 'inherit', cwd: appRoot });
+  // `development` is the condition the app's bundler resolves with. Without it node takes the editor
+  // dependency's `node` entry files, each a top-level `await import(...)`, and a pending one can end a
+  // test's process with exit code 13 before its assertions run (1 of 300 runs of one file under load).
+  const result = spawnSync(tsxBin, ['--conditions=development', file], { stdio: 'inherit', cwd: appRoot });
   const label = file.slice(appRoot.length + 1);
   if (result.status === 0) {
     console.log(`PASS ${label}`);
