@@ -68,6 +68,7 @@ Commands run from the repo root, inside the card's worktree, through the test do
 - Every command of `workflow-instruction.md §1` prints its expected output; the output is pasted in the receipt.
 - The STC-47 merge commit is written to `artifacts/epic_0/stc47-merge-sha.txt`, and `git merge-base --is-ancestor $(cat <that file>) HEAD` exits 0 on `tranche-48`.
 - `python3 scripts/book_onboarding_check.py --help` and `python3 scripts/book_inventory_producer.py --help` exit 0.
+- The exit-75 rule of `workflow-instruction.md §2.1` is checked against the merged `scripts/verify.sh` and `scripts/run_tests.sh` (`grep -n '75\|slot wait' scripts/verify.sh scripts/run_tests.sh scripts/compile-cache.sh`); if the code, the message or the wait time differ, E0.1 corrects the paragraph and logs a `correction`.
 - STC-47's card E4.11 is `complete` (read from the merged `kanban.md` of STC-47), **and** its acceptance commands are re-read; if they differ from `B1`–`B7`, E0.1 writes the difference as a `correction` and raises a card to change this file.
 - This card moves itself to `In Progress` and, at the end, to `Done`: that is the first live test that a dispatched agent can write to YouTrack. If it cannot, the receipt says so and `workflow-instruction.md §2.6` fallback applies.
 - **Done when:** every row of the receipt's check table is `ok`, or the one that failed is on a `needs-todd` question.

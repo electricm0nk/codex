@@ -39,13 +39,15 @@ At most 3 cargo lanes at once. Book cards run one at a time (`epic-breakdown.md 
 Each agent sets `CARGO_TARGET_DIR=$HOME/cargo-target/stc48-<card>`, one per worktree, deleted when it finishes.
 Test lanes: `technical-requirements.md §2`. Tests go through `scripts/run_tests.sh`.
 
+**Exit code 75 is a slot wait, not a result.** A cargo stage that ends with exit code 75 and the line "cargo slot wait ran out" never got a cargo slot. No tests ran. It is not a failure and it is not a pass. Run the stage again. Do not open a card for it, do not hunt for a defect, and do not mark your card `Done` on it. Source: the STC-46 lead's note of 2026-12-09 on STC-46 card E7.1 (every cargo start is counted against the limit of 3; a wait of up to 40 minutes), **not finished and not merged when this line was written**. E0.1 reads the merged `scripts/verify.sh` and `scripts/run_tests.sh` and corrects this paragraph if the code or the wait time differ.
+
 ### 2.2 Dispatch prefix (every agent prompt starts with this)
 1. Your card is `<CODEX-n>` = `<package card>`. Read it in YouTrack first. Then read only `epic-breakdown.md` (your card and the book criterion), `technical-design.md`, and what they cite.
 2. Do the YouTrack steps of §2.6 first (move to `In Progress`).
 3. Work in `.worktrees/stc48-<card>` on branch `stc48/<card>`, cut from `origin/tranche-48`. `git status --porcelain` before the first write; if it names a file you did not change, stop.
 4. Test first. No stubs. No package or tranche name in code, tests or file names. No third-party game name except PF and SF.
 5. Every figure carries its command and its denominator. Mark estimates.
-6. Run tests through `scripts/run_tests.sh`, with your own `CARGO_TARGET_DIR`; try `test-01` and `test-02` first, local if busy; never wait for a guest.
+6. Run tests through `scripts/run_tests.sh`, with your own `CARGO_TARGET_DIR`; try `test-01` and `test-02` first, local if busy; never wait for a guest. Exit code 75 = no cargo slot, no tests ran: run it again (§2.1).
 7. Log retro events as they happen (`scripts/retro.py`, `RETRO_ACTOR=stc48-<card>`).
 8. Write your receipt (§7). Move your card (§2.6). Commit and push (§5). Then end.
 
