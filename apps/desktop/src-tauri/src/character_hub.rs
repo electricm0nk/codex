@@ -761,12 +761,6 @@ pub struct LoadSavedCharacterResponse {
     /// for the gear screen and the print, which then flag no container over. Left out when off.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub ignore_container_capacity: bool,
-    /// Q-E1.7-7 (`decisions.md` D-35): a Starfinder character's player-made items (`custom.json`
-    /// equipment, as an import writes it), each name whole: the Starfinder sheet's list and its
-    /// print block read this one field. Left out when there is none, and on every other system's
-    /// load (the Pathfinder Gear and Custom tabs read `custom.json` themselves).
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub player_made_items: Vec<crate::character_custom::CustomRecordDto>,
 }
 
 /// The active set's name and every set's, in file order.
@@ -3193,7 +3187,6 @@ fn load_saved_character_and_weapon_copies_at_root(root: &Path) -> Result<(LoadSa
         campaigns,
         mirror_warnings,
         ignore_container_capacity: custom.overrides.ignore_container_capacity,
-        player_made_items: Vec::new(),
     };
     push_racial_and_class_skill_rows(&mut sheet);
     worn_custom_items.apply_to_sheet(&mut sheet);

@@ -659,7 +659,6 @@ impl RuleSystemAdapter for CyberpunkAdapter {
             campaigns,
             mirror_warnings,
             ignore_container_capacity: false,
-            player_made_items: Vec::new(),
         })
     }
 }

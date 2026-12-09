@@ -20,7 +20,7 @@ import { readFileSync } from 'node:fs';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import type { LoadSavedCharacterResponse, SheetLineDto } from '../boundary/loadSavedCharacterDetail';
-import { StarfinderCharacterSheet } from './StarfinderCharacterSheet';
+import { PlayerMadeItemsList, StarfinderCharacterSheet } from './StarfinderCharacterSheet';
 import { buildStarfinderSheet, isStarfinderCharacter } from './starfinderSheetModel';
 import { assert, assertEqual } from '../testSupport/asserts';
 
@@ -130,13 +130,15 @@ for (const seed of SEEDS) {
   assertEqual(refused.blocking.length, 1, `${seed}: a refused build shows its blocking diagnostic`);
 }
 
-// Q-E1.7-7 (D-35): a player-made item (the load's `playerMadeItems`) shows its whole 150-character
-// name in a cell that wraps -- no cut, no ellipsis, no nowrap -- with its description; none sent, no list.
+// Q-E1.7-7 (D-35): a player-made item (`custom.json` equipment, which the sheet reads with
+// `load_character_custom`) shows its whole 150-character name in a cell that wraps -- no cut, no
+// ellipsis, no nowrap -- with its description; none read, no list.
 {
   const detail = fixture('SF-Soldier-3');
-  assert(!render(detail).includes('data-testid="sf-sheet-player-made-items"'), 'no player-made item: no list');
+  assert(!render(detail).includes('data-testid="sf-sheet-player-made-items"'), 'no player-made item read: no list');
+  assertEqual(renderToStaticMarkup(createElement(PlayerMadeItemsList, { items: [] })), '', 'an empty list renders nothing');
   const name = 'Long player made item name '.repeat(6).slice(0, 150);
-  const markup = decode(render({ ...detail, playerMadeItems: [{ id: 'long', name, description: 'Made by the player.', stats: [] }] }));
+  const markup = decode(renderToStaticMarkup(createElement(PlayerMadeItemsList, { items: [{ id: 'long', name, description: 'Made by the player.', stats: [] }] })));
   const list = markup.slice(markup.indexOf('data-testid="sf-sheet-player-made-items"'));
   assert(markup.includes('data-testid="sf-sheet-player-made-items"'), 'the list is shown');
   assert(list.includes(`>${name}<`), 'the item shows its whole name');

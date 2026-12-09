@@ -6,7 +6,7 @@ import type { AcquisitionModeDto } from './addSpellSelection';
 import type { RaceSelectionResponse } from './loadAlternateRacialTraits';
 import type { AbilityScoresDto } from './loadCreateCharacter';
 import type { SkillAllocationEntryDto } from './setSkillAllocations';
-import type { CustomOverrides, CustomRecord } from '../characterHub/customModel';
+import type { CustomOverrides } from '../characterHub/customModel';
 import type { CopyKeyDto } from './listHeldEquipment';
 import type { CampaignMembershipDto } from './setCharacterCampaigns';
 
@@ -189,11 +189,6 @@ export interface LoadSavedCharacterResponse {
   campaigns?: CampaignMembershipDto[];
   /** SD-41 E2.7: each campaign copy the latest write could not make ("<dir>: <reason>"); absent when all were written. */
   mirrorWarnings?: string[];
-  /**
-   * Q-E1.7-7 (D-35): a Starfinder character's player-made items (`custom.json` equipment, as an import
-   * writes it), each name whole; absent when there is none and on a Pathfinder load (its Gear tab reads them).
-   */
-  playerMadeItems?: CustomRecord[];
   /**
    * SD-36 F7a: the engine's effective ability scores (`effective_ability_scores_dto`: the stored
    * score with the Human +2 applied) -- what the Abilities panel prints. Absent on a mutation

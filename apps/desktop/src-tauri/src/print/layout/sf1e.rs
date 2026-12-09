@@ -8,7 +8,8 @@
 //! flat-footed AC, so none is laid out.
 
 use super::{block, cells_row, did_not_compute, humanise, notes, other_totals, rules_and_features, with_options, Placement, NO_VALUE};
-use crate::character_hub::{LoadSavedCharacterResponse, SheetLineDto};
+use crate::character_custom::CharacterCustomDto;
+use crate::character_hub::SheetLineDto;
 use crate::print::blocks::{line_row, SheetSources};
 use crate::print::model::{SheetBlock, SheetDocument, SheetRow};
 
@@ -102,11 +103,11 @@ fn spellbook(lines: &[&SheetLineDto]) -> SheetBlock {
     SheetBlock::new("Spellbook", rows).on_new_page()
 }
 
-/// The player-made items (`playerMadeItems`, what the sheet's list shows): each whole name as its
-/// row's label, which the frame's label column wraps, and its description. None, no block.
-fn player_made_items(loaded: &LoadSavedCharacterResponse) -> Option<SheetBlock> {
+/// The player-made items (`custom.json` equipment, what the sheet's list shows): each whole name as
+/// its row's label, which the frame's label column wraps, and its description. None, no block.
+fn player_made_items(custom: &CharacterCustomDto) -> Option<SheetBlock> {
     let rows: Vec<SheetRow> =
-        loaded.player_made_items.iter().map(|item| SheetRow::new(item.name.clone(), Vec::<String>::new()).with_markdown(&item.description)).collect();
+        custom.equipment.iter().map(|item| SheetRow::new(item.name.clone(), Vec::<String>::new()).with_markdown(&item.description)).collect();
     (!rows.is_empty()).then(|| SheetBlock::new("Player-made items", rows))
 }
 
@@ -182,7 +183,7 @@ pub fn layout(sources: &SheetSources) -> SheetDocument {
     boxes.push(other_totals(&mut placed));
     sheet.extend(boxes.into_iter().flatten());
     sheet.extend(notes(&loaded.diagnostics, &[PATHFINDER_FIELDS_DIAGNOSTIC]));
-    sheet.extend(player_made_items(loaded));
+    sheet.extend(player_made_items(&sources.custom));
     sheet.extend(rules_and_features(&lines, loaded.sheet_rules_unavailable_reason.as_deref()));
 
     let blocks = with_options(sheet, || spellbook(&lines), sources);
