@@ -1,0 +1,32 @@
+{
+  "card": "E4.13n3",
+  "lens": "damage",
+  "stage": "refute-damage (round 2, after fix b9d49b4caa)",
+  "read_at": {"origin/tranche-47": "1a90ff96c820448b8a58d15c7585cb6cac31c243", "origin/stc47/e4.13n3": "9add5bc96452f4a2cd196782e41b36b2caa3d7a9"},
+  "round1_file": "verify-damage-round1.json (the hub-token point; closed, see checked_and_held)",
+  "refuted": true,
+  "points": [
+    {
+      "claim": "Fix B3: the frontend test 'renders PlayerMadeItemsList' and guards the sheet; 'no player-made item read: no list'.",
+      "evidence": "After the fix, no unit test can fail if the Starfinder sheet stops showing the list. starfinderSheet.test.ts render() is renderToStaticMarkup(StarfinderCharacterSheet) (line 34-36), which never runs useEffect, so the sheet's playerMadeItems state is always [] and `assert(!render(detail).includes('data-testid=\"sf-sheet-player-made-items\"'))` passes whatever the code does (vacuous). The positive assertions render PlayerMadeItemsList on its own. Deleting `<PlayerMadeItemsList items={playerMadeItems} />` or the loadCharacterCustom effect from StarfinderCharacterSheet.tsx leaves `npm test` green. The B3 build version tested the sheet itself (render({...detail, playerMadeItems})); the fix narrowed it to the leaf component. The fix's RED was a missing-export SyntaxError (fix-red-sheet.log), not a behaviour failure. The only remaining guard of the wiring is the UI smoke row import-pcg-sf-player-made-item-opens, which is local-only (reads $PCGEN_REPO_DIR) and runs in neither scripts/verify.sh nor .github/workflows (git grep ui-smoke: 0 hits). The receipt does not list this under 'Does not cover'. Fix: test the sheet's wiring with an injectable loader, or a test that mounts the sheet with effects run.",
+      "command": "git -C /home/ubuntu/workspace/repos/codex show origin/stc47/e4.13n3:apps/desktop/src/characterHub/starfinderSheet.test.ts | sed -n 34,36p ; git -C /home/ubuntu/workspace/repos/codex diff 34c41e3cc6 b9d49b4caa -- apps/desktop/src/characterHub/starfinderSheet.test.ts ; git -C /home/ubuntu/workspace/repos/codex grep -n ui-smoke origin/stc47/e4.13n3 -- .github/workflows scripts/verify.sh ; cat /home/ubuntu/cargo-target/stc47-handoff/B3/e4.13n3/logs/fix-red-sheet.log"
+    },
+    {
+      "claim": "Test-inventory rows updated for the new tests (sf1e.rs '5 print_sf tests ... 108.6 s total, slowest 46.1 s (local-desktop-cold.tsv.gz)'; starfinderSheet.test.ts purpose widened).",
+      "evidence": "The sf1e.rs row's time figure (108.6 s, slowest 46.1 s) is the old 4-test measurement from local-desktop-cold.tsv.gz, which cannot contain print_sf_player_made_item_prints_whole_name_wrapped (a full PDF render plus word extraction); the row now says 5 tests next to a 4-test figure without marking it as such (AGENTS.md rule 9). The starfinderSheet.test.ts row's evidence column still reads 'Renders four Starfinder seed load responses and pins ...' with nothing about the player-made list. Minor; prose only.",
+      "command": "git -C /home/ubuntu/workspace/repos/codex diff origin/tranche-47 origin/stc47/e4.13n3 -- docs/testing/test-inventory.tsv"
+    }
+  ],
+  "checked_and_held": [
+    "Round-1 point (hub token) closed: git diff --stat origin/tranche-47 origin/stc47/e4.13n3 lists no character_hub.rs, sf_adapter.rs, rule_system_adapter.rs, cpr_adapter.rs or loadSavedCharacterDetail.ts; code files left: character_custom.rs (adapter token), print/mod.rs and print/layout/sf1e.rs (print token), StarfinderCharacterSheet.tsx and starfinderSheet.test.ts (D-35 grant), spec.json and inventories (appended files, decisions.md §5 item 8). Lock holders: adapter, map, print, sheet, lane-ingest = 'e4.13n3 B3'.",
+    "Saved shapes: none changed; LoadSavedCharacterResponse is back to tranche-47, custom.json read as written; character_custom.rs change is test-only visibility (mod tests and WordHeights pub(crate)).",
+    "Other systems: print/mod.rs match keeps 'pf1' identical to before and gives Cyberpunk RED CharacterCustomDto::default(); Starfinder gets only custom_or_empty(root).equipment, so core.rs Conditions, extras.rs and rest.rs (the only other readers of sources.custom) see empty fields for Starfinder as before. math.rs skips the new rows (derivation None).",
+    "Seed goldens: the Starfinder block is added only for a non-empty list; the seeds have no custom.json.",
+    "Sheet and print read failures: print uses custom_or_empty (silent empty), the sheet load_character_custom (status line; the smoke's GLOBAL_FORBID 'Failed to load' is not allowed on the row, so a failed read would fail the smoke). Same split as the Pathfinder sheet and print.",
+    "Fix verify log: awk Running/test result attribution over fix-verify-desktop.log -> 6 result lines, 0 FAILED, 1346+2+1+118+120+2 = 1589 passed; print_sf_player_made_item_prints_whole_name_wrapped ... ok (line 1708). fix-verify-npm.log last line '231/231 test files passed.', starfinderSheet.test.ts PASS. fix-clippy.log CLIPPY_EXIT=0. fix-smoke.log 2/2 green, real store UNTOUCHED.",
+    "Counts re-derived: sf_adapter.rs 22 #[test], sf1e.rs 5 #[test] (awk over git show of the branch) match the receipt.",
+    "Name scan re-run: git diff origin/develop...origin/stc47/e4.13n3 | name_term_guard.py --scan-stdin --token-shapes -> 45713 lines, 0 hits; git log -p origin/tranche-47..origin/stc47/e4.13n3 -> 3666 lines, 0 hits.",
+    "Screenshot smoke-fix/import-pcg-sf-player-made-item-opens.png viewed: Starfinder sheet, PLAYER-MADE ITEMS box with 3 records, the long name whole."
+  ],
+  "not_checked": "No cargo or npm run (read-only); test_inventory.py check and package_name_guard.py not re-run (both need a git checkout; a git-archive copy fails at git ls-files); why the smoke row needs allowGlobalForbid ['failure'] when no other Starfinder sheet row does (the results file holds no screen text; the word may be in a rules text under Rules and features, or may hide a real failure line); the slow tier (232 ignored, incl. the Pathfinder custom_item_long_name_prints_whole_and_wrapped, whose file this card touched); a narrow window; the PDF by eye; campaign copies and export paths."
+}

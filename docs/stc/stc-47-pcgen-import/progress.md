@@ -275,3 +275,5 @@ The five pre-launch questions, `decisions.md §7` (Q-1 to Q-5), are **all answer
   Lead's reading: the restart after the pause of 2026-12-07. Run B2 started.
 - 2026-12-09 - "1"
   Lead's reading: the answer to Q-6 (`decisions.md §7.9`): the Sentinel's Fortitude save is good. E4.2 is sent again with it.
+- 2026-12-09 - "E4.13n3 close (run B3)"
+  Close stage: receipt completed, refuter verdicts copied to e4.13n3/, kanban row set to complete.
