@@ -1,0 +1,16 @@
+[
+  {
+    "id": "pack-build-example-character-through-every-step",
+    "status": "green",
+    "screenshot": "/tmp/claude-1000/s/632431519402/scratchpad/smoke/pack-build-example-character-through-every-step.png",
+    "rendered_excerpt": "☰ Menu\nLantern Road character saved\nClose\nSaved with lantern-road 0.1.0.",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc46-character-e62-cSZxf1/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [],
+      "deleted": [],
+      "leftover": [],
+      "errors": {}
+    }
+  }
+]

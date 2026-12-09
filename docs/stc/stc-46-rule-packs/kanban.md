@@ -89,7 +89,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E5.10 | The smoke runner's launch does not fail while the app is alive | opus | complete | E5.MC | import | 1 | — | C | `artifacts/epic_5/E5.10_cycle_receipt.md` / `86c0d7c8ee`; stand-in late-title test RED->GREEN; landing-render 3 of 3 after touch main.rs; failed launch leaves 0 app processes |
 | E5.11 | The desktop test targets build on Windows | sonnet | complete | E5.7 | import | 1 | gate | C | `artifacts/epic_5/E5.11_cycle_receipt.md` / `35cb05fa2f`; run 48299122656 |
 | E6.1 | The adapter and the save | opus | complete | E3.MC, E5.MC | character | 1 | save | C | `artifacts/epic_6/E6.1_cycle_receipt.md` / `7db4d2359a` + `14acf52d88`; desktop full 1604 passed 0 failed on test-02 |
-| E6.2 | The build screens | opus | todo | E6.1, E5.10 | character | no | — | C | — |
+| E6.2 | The build screens | opus | complete | E6.1, E5.10 | character | no | — | C | `artifacts/epic_6/E6.2_cycle_receipt.md` / `b73ddbec8f` + `e6a860a8b3`; smoke `pack-build-example-character-through-every-step` 1/1 green (local); desktop full 1607 passed 0 failed on test-01; frontend 236/236 |
 | E6.3 | The sheet tab | opus | complete | E6.1, E3.6 | character | no | — | C | `artifacts/epic_6/E6.3_cycle_receipt.md` / `0cc8031435`; frontend 234/234 files passed on test-02; discovered E6.6 |
 | E6.4 | The print | opus | complete | E6.3 | character | 1 | — | C | `artifacts/epic_6/E6.4_cycle_receipt.md` / `69a429ae15` + `e0ad9f9e18`; desktop full 1606 passed 0 failed + 30 print goldens (incl. ignored) on test-01 |
 | E6.5 | End to end with Pack A, local and in CI | opus | todo | E6.2, E6.4, E4.MC, E6.6 | character | 1 | gate | C | — |
