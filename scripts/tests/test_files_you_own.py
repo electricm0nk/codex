@@ -44,6 +44,15 @@ class Fixture(unittest.TestCase):
             self.assertNotIn("src/unrelated.rs", every)
             self.assertEqual(len(every), len(set(every)), "a file lists in one category only")
 
+    def test_existing_path_is_listed_first_even_when_its_own_text_never_names_it(self):
+        with tempfile.TemporaryDirectory() as root:
+            make_repo(root)
+            Path(root, "docs").mkdir()
+            Path(root, "docs/notes.md").write_text("no stem here\n")
+            got = F.closure(root, ["docs/notes.md", "src/rules.rs"])
+            self.assertEqual(got["named"], ["docs/notes.md", "src/rules.rs"])
+            self.assertNotIn("src/rules.rs", got["callers"])
+
     def test_unknown_symbol_fails(self):
         with tempfile.TemporaryDirectory() as d:
             make_repo(d)

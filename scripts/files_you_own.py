@@ -4,7 +4,7 @@
   files_you_own.py [--repo DIR] <symbol or path>...
 
 A path names its file stem as the symbol. Every tracked file that mentions a symbol as a whole word
-is listed once, in the first category that fits: ui-smoke spec rows, command/module registrations,
+is listed once, in the first category that fits (a path argument that exists is listed first, as `named`, so a card that writes exactly the paths it names owns them): ui-smoke spec rows, command/module registrations,
 boundary types, DTO producers (struct literals), tests, other callers, docs (anything under docs/, listed last). Exit 1 if a symbol matches nothing.
 """
 import argparse, hashlib, re, subprocess, sys
@@ -12,7 +12,7 @@ from pathlib import Path
 
 import name_term_guard as guard
 
-CATS = ["ui-smoke", "registrations", "boundary", "producers", "tests", "callers", "docs"]
+CATS = ["named", "ui-smoke", "registrations", "boundary", "producers", "tests", "callers", "docs"]
 # shortcut: text heuristics, not a parser; a producer built through a macro or a type alias is missed.
 LITERAL = r"(?<!struct )(?<!enum )(?<!impl )(?<!for )(?<!trait )\b{s}\s*\{{|\b{s}\s*=\s*\{{|\bas {s}\b"
 
@@ -44,10 +44,13 @@ def classify(repo, f, lines, sym):
 
 
 def closure(repo, args):
-    hit = {}  # file -> {symbol: [lines]}
+    hit, named = {}, []  # file -> {symbol: [lines]}
     for a in args:
+        is_path = Path(repo, a).is_file()
         sym = Path(a).stem if Path(repo, a).exists() else a
-        found = False
+        found = is_path
+        if is_path:
+            named.append(Path(a).as_posix())
         for f, line in grep(repo, sym):
             found = True
             hit.setdefault(f, {}).setdefault(sym, []).append(line)
@@ -55,7 +58,10 @@ def closure(repo, args):
             print(f"no tracked file mentions {sym!r}", file=sys.stderr)
     # first category by priority wins across all symbols of the file
     out = {c: [] for c in CATS}
+    out["named"] = sorted(set(named))
     for f, by in sorted(hit.items()):
+        if f in named:
+            continue
         cats = [classify(repo, f, ls, s) for s, ls in by.items()]
         out[min(cats, key=CATS.index)].append(f)
     return out

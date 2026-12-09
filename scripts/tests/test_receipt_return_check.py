@@ -69,6 +69,29 @@ class ReceiptReturnCheck(unittest.TestCase):
         tail = "held by X1.2.\n- **Fence exit:** src/b.rs, caller of a.rs"
         self.assertEqual(self.run_check(tail, extra=["src/b.rs"])[0], 0)
 
+    def named_path_card(self, extra):
+        """A card whose listing came from files_you_own.py run on the one path it names."""
+        self.write("docs/n.md", "text with no stem\n")
+        listing = subprocess.run([sys.executable, str(SCRIPT.parent / "files_you_own.py"), "--repo", str(self.d),
+                                  "docs/n.md"], capture_output=True, text=True).stdout
+        self.write(f"{PKG}/artifacts/e1/X1.1_cycle_receipt.md", RECEIPT % "held by X1.2.")
+        self.write(f"{PKG}/artifacts/e1/x1.1/files_you_own.txt", listing)
+        for f in extra:
+            self.write(f, "1")
+        code = self.commit("card")
+        self.write(f"{PKG}/kanban.md", f"| X1.1 | t | complete | x | `r` / {code} |\n| X1.2 | t | todo |\n")
+        r = subprocess.run([sys.executable, str(SCRIPT), f"{self.d}/{PKG}/artifacts/e1/X1.1_cycle_receipt.md",
+                            self.base, code], capture_output=True, text=True)
+        return r.returncode, r.stdout
+
+    def test_card_that_wrote_only_a_path_it_named_passes(self):
+        self.assertEqual(self.named_path_card([]), (0, "OK\n"))
+
+    def test_card_that_wrote_one_more_unnamed_file_is_refused(self):
+        code, out = self.named_path_card(["docs/other.md"])
+        self.assertEqual(code, 1)
+        self.assertIn("docs/other.md", out)
+
     def test_missing_files_you_own_is_refused(self):
         code, out = self.run_check("held by X1.2.", fyo=False)
         self.assertEqual(code, 1)
