@@ -93,7 +93,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E6.3 | The sheet tab | opus | complete | E6.1, E3.6 | character | no | — | C | `artifacts/epic_6/E6.3_cycle_receipt.md` / `0cc8031435`; frontend 234/234 files passed on test-02; discovered E6.6 |
 | E6.4 | The print | opus | complete | E6.3 | character | 1 | — | C | `artifacts/epic_6/E6.4_cycle_receipt.md` / `69a429ae15` + `e0ad9f9e18`; desktop full 1606 passed 0 failed + 30 print goldens (incl. ignored) on test-01 |
 | E6.5 | End to end with Pack A, local and in CI | opus | todo | E6.2, E6.4, E4.MC, E6.6 | character | 1 | gate | C | — |
-| E6.6 | The sheet tab on the pack character's screen | opus | todo | E6.2, E6.3 | character | 1 | — | C | — |
+| E6.6 | The sheet tab on the pack character's screen | opus | complete | E6.2, E6.3 | character | 1 | — | C | `artifacts/epic_6/E6.6_cycle_receipt.md` / `b9f49ef1b0`; `pack_sheet_inputs` + the Sheet on the saved screen; Rust RED `E0425 sheet_inputs` -> `30 passed` (test-01); smoke 1/1 green (local, Stamina part quoted); desktop full 1608 passed 0 failed (test-01); frontend 236/236 |
 | E6.MC | Merge check E6; R-13 against the baseline | fable | todo | E6.5, E6.6, E0.7, E0.8, E0.9, E2.10, E3.6, E4.4, E5.7, E5.8, E5.9, E5.10, E5.11, E2.11, E3.7, E0.10 | character | all | — | C | — |
 | E7.1 | Final scan, retrospective, sweep | fable | todo | E6.MC | main | all | — | D | — |
 | E7.2 | Release notes and pointer | sonnet | todo | E7.1 | main | no | — | D | — |
