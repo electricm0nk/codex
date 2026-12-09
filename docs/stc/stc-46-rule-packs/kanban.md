@@ -81,7 +81,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E5.3 | The GitHub source | opus | complete | E5.4 | import | 1 | — | B | `artifacts/epic_5/E5.3_cycle_receipt.md` / `3a3f7750e9` |
 | E5.4 | The key in the system's key store | opus | complete | E5.1 | import | 1 | — | B | `artifacts/epic_5/E5.4_cycle_receipt.md` / `07642d8186` |
 | E5.5 | The pack screen | opus | complete | E5.2, E5.3 | import | no | — | B | `artifacts/epic_5/E5.5_cycle_receipt.md` / `08ff4f4961` |
-| E5.6 | The landing screen lists packs | sonnet | complete | E5.5 | import | no | landing | B | `artifacts/epic_5/E5.6_cycle_receipt.md` / (this commit) |
+| E5.6 | The landing screen lists packs | sonnet | complete | E5.5 | import | no | landing | B | `artifacts/epic_5/E5.6_cycle_receipt.md` / `af90d55f98` (SHA added by E7.1, 2026-12-09) |
 | E5.MC | Merge check E5 | fable | complete | E5.6 | import | all | — | B | `artifacts/epic_5/E5.MC_cycle_receipt.md` / `d44189ba90`; discovered E5.7, E5.8, E5.9, E5.10 |
 | E5.7 | The pack key and the pull are tested on macOS and Windows | opus | complete | E5.MC | import | 1 | gate | C | `artifacts/epic_5/E5.7_cycle_receipt.md` / `6a0c49dafb`, `f4fb68c591`; run 47944925437; discovered E5.11 |
 | E5.8 | A pack is added from GitHub with a key, and removed, on the real screen | opus | complete | E5.MC, E4.MC | import | 1 | — | C | `artifacts/epic_5/E5.8_cycle_receipt.md` / `78888fc488` (SHA added by E6.MC, 2026-12-09: the commit that added the receipt); 5 of 5 screen checks, real pull 1 passed with 1 pack stored |
