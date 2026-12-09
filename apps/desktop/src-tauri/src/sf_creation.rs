@@ -1507,6 +1507,32 @@ pub(crate) mod tests {
         assert!(!root.exists(), "nothing saved");
     }
 
+    /// Greater resistance is gated "greater taken < resistance taken": with resistance held it is
+    /// offered (its own pick does not count against its gate), and once held it offers the greater
+    /// resistance to the energy its resistance holds.
+    #[test]
+    fn a_drone_with_resistance_is_offered_greater_resistance_to_its_energy() {
+        let with = |mods: &[&str], energy: bool| {
+            let mut input = crate::sf_drone_print::tests::mechanic_1_input();
+            input.chosen.class_levels[0].level = 20;
+            let choices = &mut input.chosen.selected_choices;
+            choices.retain(|c| c.choice_set_id != "core:companion_mod:drone#bonus3");
+            choices.extend(mods.iter().map(|m| SelectedChoice { choice_set_id: "core:companion_mod:drone#bonus3".into(), selection_id: format!("core:ability:drone_mod_{m}") }));
+            if energy {
+                choices.push(SelectedChoice { choice_set_id: "core:ability:drone_mod_resistance".into(), selection_id: "core:ability:drone_resistance_acid".into() });
+            }
+            discover_in(&input)
+        };
+        let mods = |found: &Discovery| found.slots.iter().find(|s| s.slot_id == "core:companion_mod:drone#bonus3").map(|s| s.options.iter().map(|o| o.id.clone()).collect::<Vec<_>>()).unwrap_or_default();
+        assert!(!mods(&with(&["camera"], false)).contains(&"core:ability:drone_mod_greater_resistance".to_owned()), "no resistance, no greater resistance");
+        let found = with(&["resistance"], true);
+        assert!(mods(&found).contains(&"core:ability:drone_mod_greater_resistance".to_owned()), "{:?}", mods(&found));
+        let found = with(&["resistance", "greater_resistance"], true);
+        let ids: Vec<&str> = found.slots.iter().map(|s| s.slot_id.as_str()).collect();
+        let greater = found.slots.iter().find(|s| s.slot_id == "core:ability:drone_mod_greater_resistance").unwrap_or_else(|| panic!("no greater resistance slot in {ids:?}"));
+        assert_eq!(greater.options.iter().map(|o| o.id.as_str()).collect::<Vec<_>>(), ["core:ability:drone_greater_resistance_acid"]);
+    }
+
     /// The technomancer's cache capacitor holds 1, 2 and 3 spells from 6th, 12th and 18th level (its
     /// progression variable reads the technomancer's level): each capacity is a slot whose one option is
     /// that spell slot, and a held spell slot is typed in.
@@ -1949,6 +1975,10 @@ pub(crate) mod tests {
                     continue;
                 };
                 let counts = pool_counts(package, &sf);
+                if request.picks.iter().any(|p| p.option_id.contains("greater_resistance") || p.option_id.contains("drone_mod_resistance")) {
+                    let fh: Vec<bool> = crate::sf_drone_print::follower_held(package, &sf).unwrap_or_default().iter().map(|f| f.held.holds("core:ability:drone_mod_greater_resistance")).collect();
+                    println!("DEBUG\t{:?}\t{fh:?}\t{:?}", request.picks.iter().map(|p| format!("{}={}", p.slot_id, p.option_id)).collect::<Vec<_>>(), found.slots.iter().map(|s| format!("{}:{}:{}", s.slot_id, s.count, s.options.len())).collect::<Vec<_>>());
+                }
                 let dialog = crate::sf_choices::preview(package, &input);
                 let (tab_pools, tab_records) = abilities_tab(package, &input);
                 for rule in held_rules(package, &sf) {
