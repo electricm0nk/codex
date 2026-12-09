@@ -20194,7 +20194,7 @@ mod tests {
             &["Shield (Heavy/Steel)", "Shield (Light/Steel)", "Dagger (Base)"],
         );
         assert_worn(&slot_conflict_wear(&root, "Shield (Heavy/Steel)"));
-        assert_slot_refused(&slot_conflict_wear(&root, "Shield (Light/Steel)"), "shield slot is taken by Shield (Heavy/Steel)");
+        assert_slot_refused(&slot_conflict_wear(&root, "Shield (Light/Steel)"), "shield slot is taken by Shield, Heavy Steel");
         assert_slot_refused(&slot_conflict_wear(&root, "Dagger (Base)"), "main hand slot is taken by Longsword");
         std::fs::remove_dir_all(&root).ok();
     }
@@ -23543,9 +23543,9 @@ mod tests {
         let root = sets_root("weapon-copy-name-market", &[("Flail (Heavy)", ActiveState::SelectedInactive)]);
         let loaded = load_saved_character_at_root(&root).unwrap();
         let flail = loaded.weapon_damage.iter().find(|row| row.weapon_item_id == "Flail (Heavy)").expect("the flail's row");
-        assert_eq!(flail.name.as_deref(), Some("Heavy Flail"));
+        assert_eq!(flail.name.as_deref(), None, "the record carries its own name, `Flail, Heavy`");
         let labels = weapon_copy_name_print_labels(&root);
-        assert!(labels.iter().any(|label| label == "Heavy Flail (carried)"), "{labels:?}");
+        assert!(labels.iter().any(|label| label == "Flail, Heavy (carried)"), "{labels:?}");
         assert!(!labels.iter().any(|label| label.contains("(Base)")), "{labels:?}");
 
         copy_overrides_write(&root, &sets_key("Flail (Heavy)", 0), |facts| facts.name = Some("Flail +1 (Heavy)".to_owned()));
@@ -23585,12 +23585,12 @@ mod tests {
         assert!(matches!(response.outcome, CreateCharacterResponse::Saved { .. }), "{:?}", response.outcome);
         let loaded = load_saved_character_at_root(&root).unwrap();
         let names: Vec<Option<&str>> = loaded.weapon_damage.iter().map(|row| row.name.as_deref()).collect();
-        for name in ["Flail +1 (Heavy)", "Spiked Gauntlet"] {
+        for name in ["Flail +1 (Heavy)"] {
             assert!(names.contains(&Some(name)), "{name}: {names:?}");
         }
         let labels = weapon_copy_name_print_labels(&root);
         assert!(labels.iter().any(|label| label == "Flail +1 (Heavy)"), "{labels:?}");
-        assert!(labels.iter().any(|label| label.starts_with("Spiked Gauntlet")), "{labels:?}");
+        assert!(labels.iter().any(|label| label.starts_with("Gauntlet, Spiked")), "{labels:?}");
         assert!(!labels.iter().any(|label| label.contains("(Base)")), "{labels:?}");
         std::fs::remove_dir_all(&scratch).ok();
     }
@@ -25191,7 +25191,7 @@ mod tests {
     #[test]
     fn describe_market_bastard_sword_states_damage_and_critical() {
         let root = sets_root("describe-market-bastard", &[]);
-        let key = market_key(crate::equipment_catalog::MarketCategory::Weapon, "Sword (Bastard)");
+        let key = market_key(crate::equipment_catalog::MarketCategory::Weapon, "Sword, Bastard");
         let detail = describe_market_entry_at_root(&root, &key, 0).expect("the sword is on the Market");
         std::fs::remove_dir_all(&root).ok();
         let weapon = detail.weapon.as_ref().expect("a bastard sword has weapon stats");
