@@ -2037,6 +2037,11 @@ impl<'a> Evaluator<'a> {
             if !base_state && !self.rule_counts_as_held(&c.rule_id) {
                 continue;
             }
+            // A not-yet-held candidate's own contribution counts only to a var it declares itself:
+            // its gate reads the character before the pick ("taken < 1" reads 0, not its own 1).
+            if !base_state && !self.held.holds_itself(&c.rule_id) && !table.declared_by.contains(&c.rule_id) {
+                continue;
+            }
             let holder = self.held.rules.get(&c.rule_id).cloned().unwrap_or_default();
             let mut inner = Evaluator::new(
                 self.package,
