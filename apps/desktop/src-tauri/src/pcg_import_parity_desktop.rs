@@ -32,10 +32,15 @@
 //! `$HOME/workspace/outbox/codex/samples/parity/explained_desktop.tsv` (`decisions.md §10`); only
 //! counts are printed, and its differences are not held to the committed number.
 //!
-//! A special ability is read from a class feature's, race's or multiclass row whose id holds its name
-//! in one segment; that a name matches says the sheet holds a row so named, not that the row is that
-//! ability. A race's senses come from its senses row only, so a sense an item, a feat or a class gives
-//! reads as the race's (`none` for a race that grants none).
+//! A special ability is read from a line of the sheet whose rule's pool is `special_ability`, by its
+//! folded label, and from a class feature's, race's or multiclass row whose id holds its name in one
+//! segment; that a name matches says the sheet holds a line so named, not that the line is that
+//! ability. The sheet's vision is its `senses.<sense>` rows; with none, the race's senses row answers
+//! (`none` for a race that grants none), so a sense an item, a feat or a class gives reads as the race's.
+//! The engine rows of the row-id contract (a skill's parts, a total's parts, an armour or shield line,
+//! a weapon's die, category and multiplier, a casting class's level and concentration, a spell's own
+//! numbers) are read through [`ENGINE_READS`], one table. The load is read from the load response
+//! (`corpus_derived.encumbrance`), not from a row.
 //!
 //! **Does not cover:** a value the sheet shows that PCGen's export does not hold (a skill PCGen leaves
 //! out; a weapon row only Codex lists); `absent` says this gate found no engine row for the value,
@@ -316,6 +321,18 @@ fn codex_view(sheet: &LoadSavedCharacterResponse) -> BTreeMap<String, String> {
             out.entry(format!("{weapon}.attack.0")).or_insert(row.value.to_string());
         }
     }
+    // The parts the row-id contract names, read through one table; a full attack, the senses, the load
+    // and the special abilities of the sheet's lines. They go first: a row read here answers before the
+    // arms below, which read the single attack and the race's senses.
+    let mut fields = read_engine_rows(&sheet.explanations, &weapons, &mut seen);
+    fields.extend(["melee", "ranged"].into_iter().filter_map(|kind| Some((format!("attack.{kind}"), full_attack(&sheet.explanations, kind)?))));
+    fields.extend(sense_words(&sheet.explanations).map(|senses| ("vision".to_owned(), senses)));
+    fields.extend(encumbrance_view(&sheet.corpus_derived.encumbrance));
+    let sheet_rules = sheet_rule_package_for(codex::rules_core::game_system::GameSystem::Pathfinder1e).as_ref().ok();
+    fields.extend(special_ability_view(&sheet.sheet_lines, |id| sheet_rules?.rule(id).map(|rule| rule.pool.clone())));
+    for (field, value) in fields {
+        out.entry(field).or_insert(value);
+    }
     for row in &sheet.explanations {
         let id = row.id.as_str();
         let of_weapon = |prefix: &str| id.strip_prefix(prefix).and_then(|slug| weapons.get(slug));
@@ -379,6 +396,192 @@ fn codex_view(sheet: &LoadSavedCharacterResponse) -> BTreeMap<String, String> {
         }
     }
     out
+}
+
+/// What the tail of an engine row's id names.
+#[derive(Clone, Copy)]
+enum Tail {
+    /// Nothing: the id is the row.
+    Exact,
+    /// One folded word (a skill, a save, a class).
+    Fold,
+    /// A weapon copy, keyed by the name its attack row gives it.
+    Weapon,
+    /// A worn armour or shield copy, keyed by the name its total row gives it.
+    Armour,
+    Shield,
+    /// `<kind>.<source>.<n>.<spell>`: a spell use, keyed by the book PCGen files it under.
+    Spell,
+}
+
+/// How a row prints.
+#[derive(Clone, Copy)]
+enum Form {
+    /// The row's value (`+3` is `3`).
+    Number,
+    /// `YES` for 1, `NONE` for 0.
+    Flag,
+    /// The words the row's detail opens with, up to the first `:`.
+    Words,
+}
+
+/// Every engine row id of `artifacts/batch_1/row-id-contract.tsv` this gate reads, as
+/// `(id prefix, id suffix, PCGen field, what the tail names, form)`; `{}` in the field is the tail
+/// (a [`Tail::Spell`] row's field is the part's name). One table: a row is added here, not as an arm.
+const ENGINE_READS: [(&str, &str, &str, Tail, Form); 32] = [
+    ("skill.ranks.", "", "skill.{}.rank", Tail::Fold, Form::Number),
+    ("skill.ability_modifier.", "", "skill.{}.abmod", Tail::Fold, Form::Number),
+    ("skill.misc.", "", "skill.{}.misc", Tail::Fold, Form::Number),
+    ("skill.armor_check.", "", "skill.{}.acheck", Tail::Fold, Form::Flag),
+    ("defense.armor_class.base", "", "ac.base", Tail::Exact, Form::Number),
+    ("defense.armor_class.dodge", "", "ac.dodge", Tail::Exact, Form::Number),
+    ("defense.save_misc.", "", "save.{}.misc", Tail::Fold, Form::Number),
+    ("combat.baseline_melee_attack_misc", "", "attack.melee.misc", Tail::Exact, Form::Number),
+    ("combat.baseline_ranged_attack_misc", "", "attack.ranged.misc", Tail::Exact, Form::Number),
+    ("initiative.misc", "", "initiative.misc", Tail::Exact, Form::Number),
+    ("initiative.bonus", "", "initiative.bonus", Tail::Exact, Form::Number),
+    ("class_chassis.character_level", "", "level", Tail::Exact, Form::Number),
+    ("defense.spell_resistance", "", "sr", Tail::Exact, Form::Number),
+    ("defense.armor_check_penalty", "", "armor_check", Tail::Exact, Form::Number),
+    ("defense.max_dex_bonus", "", "max_dex", Tail::Exact, Form::Number),
+    ("defense.arcane_spell_failure", "", "spell_failure", Tail::Exact, Form::Number),
+    ("defense.armor_total_ac.", "", "{}.totalac", Tail::Armour, Form::Number),
+    ("defense.armor_check_penalty.", "", "{}.accheck", Tail::Armour, Form::Number),
+    ("defense.armor_max_dex.", "", "{}.maxdex", Tail::Armour, Form::Number),
+    ("defense.armor_spell_failure.", "", "{}.spellfail", Tail::Armour, Form::Number),
+    ("defense.shield_total_ac.", "", "{}.totalac", Tail::Shield, Form::Number),
+    ("defense.shield_check_penalty.", "", "{}.accheck", Tail::Shield, Form::Number),
+    ("defense.shield_spell_failure.", "", "{}.spellfail", Tail::Shield, Form::Number),
+    ("combat.weapon_base_damage.", "", "{}.basedamage", Tail::Weapon, Form::Words),
+    ("combat.weapon_category.", "", "{}.category", Tail::Weapon, Form::Words),
+    ("combat.weapon_crit_multiplier.", "", "{}.mult", Tail::Weapon, Form::Number),
+    ("class_chassis.", ".class_level", "spells.{}.level", Tail::Fold, Form::Number),
+    ("class_chassis.", ".concentration", "spells.{}.concentration", Tail::Fold, Form::Number),
+    ("spell_use.", ".caster_level", "casterlevel", Tail::Spell, Form::Number),
+    ("spell_use.", ".save_dc", "dc", Tail::Spell, Form::Number),
+    ("spell_use.", ".times", "times", Tail::Spell, Form::Number),
+    ("spell_use.", ".time_unit", "timeunit", Tail::Spell, Form::Words),
+];
+
+/// The name a worn armour or shield copy's total row gives it (`the worn <name>: ...`), keyed like
+/// PCGen's line: `<group>.<words>`, its `#k` the k-th time one list holds it.
+fn worn_names<'a>(rows: &'a [ExplanationDto], prefix: &str, group: &str, seen: &mut BTreeMap<String, usize>) -> BTreeMap<&'a str, String> {
+    let mut names = BTreeMap::new();
+    for row in rows {
+        if let Some((slug, name)) = row.id.strip_prefix(prefix).zip(row.detail.strip_prefix("the worn ").and_then(|rest| rest.split_once(':'))) {
+            names.entry(slug).or_insert_with(|| unique(seen, format!("{group}.{}", weapon_key(name.0))));
+        }
+    }
+    names
+}
+
+/// The fields of the rows [`ENGINE_READS`] names, keyed as PCGen's export keys them. A row whose
+/// copy no attack or total row names reads nothing (its line is not one the sheet prints).
+fn read_engine_rows(rows: &[ExplanationDto], weapons: &BTreeMap<&str, String>, seen: &mut BTreeMap<String, usize>) -> BTreeMap<String, String> {
+    let armour = worn_names(rows, "defense.armor_total_ac.", "armor", seen);
+    let shields = worn_names(rows, "defense.shield_total_ac.", "shield", seen);
+    let mut out = BTreeMap::new();
+    for row in rows {
+        for (prefix, suffix, field, tail, form) in ENGINE_READS {
+            let Some(rest) = row.id.strip_prefix(prefix).and_then(|rest| rest.strip_suffix(suffix)) else { continue };
+            let fields: Vec<String> = match tail {
+                Tail::Exact if rest.is_empty() => vec![field.to_owned()],
+                Tail::Fold if !rest.is_empty() && !rest.contains('.') => vec![field.replace("{}", &fold(rest))],
+                Tail::Weapon => weapons.get(rest).map(|line| field.replace("{}", line)).into_iter().collect(),
+                Tail::Armour => armour.get(rest).map(|line| field.replace("{}", line)).into_iter().collect(),
+                Tail::Shield => shields.get(rest).map(|line| field.replace("{}", line)).into_iter().collect(),
+                Tail::Spell => spell_fields(rest, field),
+                _ => continue,
+            };
+            let text = match form {
+                Form::Number => row.value.to_string(),
+                Form::Flag => if row.value == 0 { "NONE" } else { "YES" }.to_owned(),
+                Form::Words => match row.detail.split_once(':') {
+                    Some((words, _)) => words.trim().to_owned(),
+                    None => continue,
+                },
+            };
+            for field in fields {
+                out.entry(field).or_insert_with(|| text.clone());
+            }
+        }
+    }
+    out
+}
+
+/// A spell use's fields (`<kind>.<source>.<n>.<spell>`): PCGen keys a spell by its book, and the engine
+/// by its source. A race's is the `racial` book; an item's the `magicitem` book or a book named for the
+/// item; a class's its known or prepared book, or one named for the class.
+fn spell_fields(rest: &str, part: &str) -> Vec<String> {
+    let mut words = rest.splitn(4, '.');
+    let (Some(kind), Some(source), Some(level), Some(spell)) = (words.next(), words.next(), words.next(), words.next()) else { return Vec::new() };
+    let books = match kind {
+        "race" => vec!["racial".to_owned()],
+        "item" => vec!["magicitem".to_owned(), fold(source)],
+        "class" => vec!["knownspells".to_owned(), "preparedspells".to_owned(), fold(source)],
+        _ => Vec::new(),
+    };
+    books.into_iter().map(|book| format!("spell.{book}.{level}.{}.{part}", fold(spell))).collect()
+}
+
+/// PCGen's vision line from the `senses.<sense>` rows: each sense by name, with its feet when it has a
+/// range (value 1 is a sense with none), sorted by name. `None` when the sheet holds no sense row.
+fn sense_words(rows: &[ExplanationDto]) -> Option<String> {
+    let mut senses: Vec<String> = rows
+        .iter()
+        .filter_map(|row| {
+            let sense = row.id.strip_prefix("senses.").filter(|sense| !sense.contains('.'))?;
+            let name = match sense {
+                "low_light_vision" => "Low-Light Vision".to_owned(),
+                "see_in_darkness" => "See in Darkness".to_owned(),
+                other => other.split('_').map(|word| word[..1].to_ascii_uppercase() + &word[1..]).collect::<Vec<_>>().join(" "),
+            };
+            Some(if row.value > 1 { format!("{name} ({} ft.)", row.value) } else { name })
+        })
+        .collect();
+    senses.sort();
+    (!senses.is_empty()).then(|| senses.join(", "))
+}
+
+/// A full attack as PCGen prints it, `first/second/...`: the baseline attack row, then each iterative
+/// row from the second. `None` when the sheet holds no iterative row (the single-attack arm answers).
+fn full_attack(rows: &[ExplanationDto], kind: &str) -> Option<String> {
+    let first = rows.iter().find(|row| row.id == format!("combat.baseline_{kind}_attack_bonus"))?;
+    let prefix = format!("combat.baseline_{kind}_iterative_attack.");
+    let mut later: Vec<(usize, i16)> = rows.iter().filter_map(|row| Some((row.id.strip_prefix(&prefix)?.parse::<usize>().ok().filter(|n| *n >= 2)?, row.value))).collect();
+    later.sort();
+    (!later.is_empty()).then(|| std::iter::once(first.value).chain(later.into_iter().map(|(_, value)| value)).map(|value| value.to_string()).collect::<Vec<_>>().join("/"))
+}
+
+/// A weight as PCGen prints it: two places at most, no trailing zero (`19.5`, `58`).
+fn pounds(lbs: f64) -> String {
+    number(&((lbs * 100.0).round() / 100.0).to_string()).unwrap_or_default()
+}
+
+/// The load the sheet holds: the carried weight, PCGen's word for the band and the three limits.
+fn encumbrance_view(load: &EncumbranceDto) -> BTreeMap<String, String> {
+    let band = match load.level.as_str() {
+        // PCGen's word for the band past Heavy.
+        "OverHeavyCapacity" => "Overload",
+        other => other,
+    };
+    BTreeMap::from([
+        ("carried.weight".to_owned(), pounds(load.total_carried_weight_lbs)),
+        ("carried.load".to_owned(), band.to_owned()),
+        ("load.light".to_owned(), pounds(load.light_max_lbs)),
+        ("load.medium".to_owned(), pounds(load.medium_max_lbs)),
+        ("load.heavy".to_owned(), pounds(load.heavy_max_lbs)),
+    ])
+}
+
+/// The special abilities of the sheet: each line whose rule's pool is `special_ability`, by its
+/// folded label (PCGen's `SA` name, folded). `pool_of` answers a line's pool from its rule's id.
+fn special_ability_view(lines: &[SheetLineDto], pool_of: impl Fn(&str) -> Option<String>) -> BTreeMap<String, String> {
+    lines
+        .iter()
+        .filter(|line| pool_of(&line.id).is_some_and(|pool| pool == "special_ability"))
+        .map(|line| (format!("ability.{}", fold(&line.label)), "held".to_owned()))
+        .collect()
 }
 
 /// A casting row as PCGen keys it, under `class_chassis.` or `class_spell.` (also as a
@@ -799,4 +1002,171 @@ fn pcg_import_parity_desktop_reads_abilities_casting_senses_iterative_attacks_an
     let antipaladin = view("antipaladin");
     assert_eq!([field(&antipaladin, "weapon.gauntlet_spiked.attack.0"), field(&antipaladin, "weapon.gauntlet_spiked.attack.1")], ["9", "4"]);
     assert_eq!(field(&view("bard"), "skill.knowledge"), "7", "Knowledge (Untrained) is the total of a Knowledge skill with 0 ranks");
+}
+
+fn row(id: &str, value: i16, detail: &str) -> ExplanationDto {
+    ExplanationDto { id: id.to_owned(), value, detail: detail.to_owned() }
+}
+
+fn read(rows: &[ExplanationDto], weapons: &[(&str, &str)]) -> BTreeMap<String, String> {
+    let weapons: BTreeMap<&str, String> = weapons.iter().map(|(copy, key)| (*copy, (*key).to_owned())).collect();
+    read_engine_rows(rows, &weapons, &mut BTreeMap::new())
+}
+
+/// Every row id of the row-id contract (`artifacts/batch_1/row-id-contract.tsv`) the one table
+/// `ENGINE_READS` reads is keyed as PCGen's export keys it, in the form PCGen prints.
+#[test]
+fn pcg_import_parity_desktop_the_one_table_reads_every_part_row_of_the_contract() {
+    let rows = [
+        row("skill.ranks.stealth", 12, "x"),
+        row("skill.ability_modifier.stealth", 6, "x"),
+        row("skill.misc.stealth", -2, "x"),
+        row("skill.armor_check.stealth", 1, "x"),
+        row("skill.armor_check.bluff", 0, "x"),
+        row("defense.armor_class.base", 10, "x"),
+        row("defense.armor_class.dodge", 1, "x"),
+        row("defense.save_misc.will", 2, "x"),
+        row("combat.baseline_melee_attack_misc", 1, "x"),
+        row("combat.baseline_ranged_attack_misc", 0, "x"),
+        row("initiative.misc", 0, "x"),
+        row("initiative.bonus", 2, "x"),
+        row("class_chassis.character_level", 7, "x"),
+        row("defense.spell_resistance", 0, "x"),
+        row("defense.armor_check_penalty", -3, "x"),
+        row("defense.max_dex_bonus", 4, "x"),
+        row("defense.arcane_spell_failure", 15, "x"),
+        row("defense.armor_total_ac.chainshirt", 4, "the worn Chain Shirt: +4"),
+        row("defense.armor_check_penalty.chainshirt", -2, "x"),
+        row("defense.armor_max_dex.chainshirt", 4, "x"),
+        row("defense.armor_spell_failure.chainshirt", 20, "x"),
+        row("defense.shield_total_ac.buckler", 1, "the worn Buckler: +1"),
+        row("defense.shield_check_penalty.buckler", -1, "x"),
+        row("defense.shield_spell_failure.buckler", 5, "x"),
+        row("combat.weapon_base_damage.longsword", 0, "1d8: base die"),
+        row("combat.weapon_category.longsword", 0, "Martial-Melee: proficiency and use"),
+        row("combat.weapon_crit_multiplier.longsword", 2, "x"),
+        row("class_chassis.psychic_warrior.class_level", 5, "x"),
+        row("class_chassis.cleric.concentration", 8, "x"),
+    ];
+    let view = read(&rows, &[("longsword", "weapon.longsword")]);
+    let field = |key: &str| view.get(key).map_or("absent", String::as_str);
+    let expected = [
+        ("skill.stealth.rank", "12"),
+        ("skill.stealth.abmod", "6"),
+        ("skill.stealth.misc", "-2"),
+        ("skill.stealth.acheck", "YES"),
+        ("skill.bluff.acheck", "NONE"),
+        ("ac.base", "10"),
+        ("ac.dodge", "1"),
+        ("save.will.misc", "2"),
+        ("attack.melee.misc", "1"),
+        ("attack.ranged.misc", "0"),
+        ("initiative.misc", "0"),
+        ("initiative.bonus", "2"),
+        ("level", "7"),
+        ("sr", "0"),
+        ("armor_check", "-3"),
+        ("max_dex", "4"),
+        ("spell_failure", "15"),
+        ("armor.chain_shirt.totalac", "4"),
+        ("armor.chain_shirt.accheck", "-2"),
+        ("armor.chain_shirt.maxdex", "4"),
+        ("armor.chain_shirt.spellfail", "20"),
+        ("shield.buckler.totalac", "1"),
+        ("shield.buckler.accheck", "-1"),
+        ("shield.buckler.spellfail", "5"),
+        ("weapon.longsword.basedamage", "1d8"),
+        ("weapon.longsword.category", "Martial-Melee"),
+        ("weapon.longsword.mult", "2"),
+        ("spells.psychicwarrior.level", "5"),
+        ("spells.cleric.concentration", "8"),
+    ];
+    for (key, value) in expected {
+        assert_eq!(field(key), value, "{key}");
+    }
+    // A part the table does not know is no field: the id of an unrelated row reads nothing.
+    assert!(read(&[row("class_chassis.cleric.sneak_attack", 1, "x"), row("skill.ranks.", 1, "x")], &[]).is_empty());
+}
+
+/// A spell's own numbers are keyed by the book PCGen files it under: a race's spell-like ability in
+/// `racial`, an item's in `magicitem` or the item's own name, a class's in its known or prepared book.
+#[test]
+fn pcg_import_parity_desktop_reads_a_per_spell_row_under_the_book_pcgen_prints() {
+    let rows = [
+        row("spell_use.race.drow.0.faeriefire.caster_level", 5, "x"),
+        row("spell_use.item.ring_of_feather_falling.0.featherfall.times", 0, "x"),
+        row("spell_use.item.ring_of_feather_falling.0.featherfall.time_unit", 0, "Day: at will"),
+        row("spell_use.class.cleric.1.bless.save_dc", 12, "x"),
+    ];
+    let view = read(&rows, &[]);
+    let field = |key: &str| view.get(key).map_or("absent", String::as_str);
+    assert_eq!(field("spell.racial.0.faeriefire.casterlevel"), "5");
+    assert_eq!(field("spell.magicitem.0.featherfall.times"), "0");
+    assert_eq!(field("spell.ringoffeatherfalling.0.featherfall.times"), "0");
+    assert_eq!(field("spell.ringoffeatherfalling.0.featherfall.timeunit"), "Day");
+    assert_eq!([field("spell.knownspells.1.bless.dc"), field("spell.preparedspells.1.bless.dc"), field("spell.cleric.1.bless.dc")], ["12"; 3]);
+}
+
+/// A sense is one row per sense held from any source; the sheet prints them by name, ranged ones with
+/// their feet. No sense row is no field, so the race row's read (`none`) still answers.
+#[test]
+fn pcg_import_parity_desktop_reads_the_senses_rows_as_pcgens_vision_line() {
+    let rows = [row("senses.low_light_vision", 1, "x"), row("senses.darkvision", 60, "x"), row("senses.blindsense", 30, "x")];
+    assert_eq!(sense_words(&rows).as_deref(), Some("Blindsense (30 ft.), Darkvision (60 ft.), Low-Light Vision"));
+    assert_eq!(sense_words(&[row("race.human.senses", 0, "x")]), None);
+}
+
+/// The first attack of a full attack is the baseline row, each further one its iterative row, joined
+/// by `/` as PCGen prints them (`+10/+5` is `10/5` once read).
+#[test]
+fn pcg_import_parity_desktop_joins_the_baseline_iterative_attacks() {
+    let rows = [
+        row("combat.baseline_melee_iterative_attack.3", 1, "x"),
+        row("combat.baseline_melee_attack_bonus", 11, "x"),
+        row("combat.baseline_melee_iterative_attack.2", 6, "x"),
+        row("combat.baseline_ranged_attack_bonus", 8, "x"),
+    ];
+    assert_eq!(full_attack(&rows, "melee").as_deref(), Some("11/6/1"));
+    assert_eq!(full_attack(&rows, "ranged"), None, "no iterative row: the single-attack arm reads the first");
+}
+
+/// The sheet's load: the carried weight, the band PCGen words and the three limits, in pounds.
+#[test]
+fn pcg_import_parity_desktop_reads_the_encumbrance_weight_band_and_limits() {
+    let load = |level: &str, carried: f64| EncumbranceDto {
+        total_carried_weight_lbs: carried,
+        total_carried_cost_gp: 0.0,
+        light_max_lbs: 58.0,
+        medium_max_lbs: 116.0,
+        heavy_max_lbs: 175.0,
+        remaining_lbs: 0.0,
+        level: level.to_owned(),
+        load_max_dex_cap: None,
+        load_armor_check_penalty: 0,
+        per_item: Vec::new(),
+        unresolved_item_ids: Vec::new(),
+    };
+    let view = encumbrance_view(&load("Medium", 64.0600000001));
+    let expected = [("carried.weight", "64.06"), ("carried.load", "Medium"), ("load.light", "58"), ("load.medium", "116"), ("load.heavy", "175")];
+    for (key, value) in expected {
+        assert_eq!(view.get(key).map(String::as_str), Some(value), "{key}");
+    }
+    assert_eq!(encumbrance_view(&load("Light", 19.5)).get("carried.weight").map(String::as_str), Some("19.5"));
+    assert_eq!(encumbrance_view(&load("OverHeavyCapacity", 400.0)).get("carried.load").map(String::as_str), Some("Overload"));
+}
+
+/// A special ability is a line of the sheet whose rule's pool is `special_ability`, keyed by its
+/// folded label; a line of another pool (a feat) is no ability.
+#[test]
+fn pcg_import_parity_desktop_reads_the_special_ability_lines_of_the_sheet() {
+    let line = |id: &str, label: &str| SheetLineDto { id: id.to_owned(), kind: "class_feature".to_owned(), label: label.to_owned(), form: "words".to_owned(), value: String::new(), also: Vec::new(), prose: String::new(), condition: None };
+    let lines = [line("core_rulebook:class_feature:evasion", "Evasion"), line("core_rulebook:feat:dodge", "Dodge"), line("core_rulebook:class_feature:trap_sense", "Trap Sense")];
+    let pool_of = |id: &str| match id {
+        "core_rulebook:feat:dodge" => Some("feat".to_owned()),
+        "core_rulebook:class_feature:evasion" | "core_rulebook:class_feature:trap_sense" => Some("special_ability".to_owned()),
+        _ => None,
+    };
+    let view = special_ability_view(&lines, pool_of);
+    assert_eq!(view.keys().map(String::as_str).collect::<Vec<_>>(), ["ability.evasion", "ability.trapsense"]);
+    assert!(view.values().all(|v| v == "held"));
 }
