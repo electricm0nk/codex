@@ -503,3 +503,93 @@ fn pcg_import_fixtures_a_files_rank_in_climb_intimidate_swim_is_the_row_the_engi
     no_rank.chosen.skill_allocations.retain(|row| row.skill_id != "skill:climb");
     engine_verdict(&no_rank).expect("no rank reads untrained, it does not refuse");
 }
+
+/// The test set's own builds (`tests/fixtures/pcg_characters/<build>/<build>.pcg`).
+fn test_set_build(name: &str) -> ImportFile {
+    converted(&repo_root().join("tests/fixtures/pcg_characters").join(name).join(format!("{name}.pcg")))
+}
+
+fn test_set_builds() -> Vec<String> {
+    let dir = repo_root().join("tests/fixtures/pcg_characters");
+    let mut names: Vec<String> = std::fs::read_dir(&dir)
+        .expect("the test set")
+        .flatten()
+        .filter(|entry| entry.path().is_dir())
+        .filter_map(|entry| entry.file_name().into_string().ok())
+        .filter(|name| dir.join(name).join(format!("{name}.pcg")).is_file())
+        .collect();
+    names.sort();
+    names
+}
+
+const ONE_FIGHTER: &str = "PCGVERSION:2.0\nCHARACTERNAME:Test\nGAMEMODE:Pathfinder_RPG\nRACE:Human\nCLASS:Fighter|LEVEL:1\n";
+
+/// PCGen's `EQUIPSET` names a piece by the item's output name (`Headband of Mental Prowess +6 (Wis,
+/// Cha)`), its `EQUIPNAME` line by the key (`... (WIS/CHA) +6`). Both are names of one record, so the
+/// entry places the line, and the piece is worn, not Not Carried.
+#[test]
+fn pcg_import_fixtures_an_equipset_entry_naming_the_items_output_name_places_it() {
+    let text = format!(
+        "{ONE_FIGHTER}CALCEQUIPSET:0.1\nEQUIPSET:Default Set|ID:0.1\nEQUIPSET:Headband|ID:0.1.10|VALUE:Headband of Mental Prowess +6 (Wis, Cha)|QUANTITY:1.0\nEQUIPNAME:Headband of Mental Prowess (WIS/CHA) +6|OUTPUTORDER:1|QUANTITY:1.0\n"
+    );
+    let file = convert(&text, "inline.pcg", catalog()).unwrap();
+    assert!(!file.report.warnings.iter().any(|warning| warning.contains("names no line")), "{:?}", file.report.warnings);
+    let rows: Vec<_> = file.character_input.chosen.equipment_selections.iter().filter(|row| row.item_id.contains("Headband")).collect();
+    assert_eq!(rows.len(), 1, "{rows:?}");
+    assert_eq!(rows[0].active_state, "EquippedActive", "EQUIPSET:Headband");
+}
+
+/// Every entry of every test-set build's worn set places a line: none is read as Not Carried
+/// because its name is the item's other name.
+#[test]
+fn pcg_import_fixtures_every_test_set_equipset_entry_places_a_line() {
+    let unplaced: Vec<String> = test_set_builds()
+        .iter()
+        .flat_map(|name| {
+            test_set_build(name).report.warnings.into_iter().filter(|warning| warning.contains("names no line")).map(move |warning| format!("{name}: {warning}"))
+        })
+        .collect();
+    assert!(unplaced.is_empty(), "{unplaced:#?}");
+}
+
+/// PCGen saves an unchained class as its core class plus a `<Class> ~ Unchained Class` ability
+/// line; Codex holds the unchained class as its own record, so the class, its hit points and the
+/// line all name it, and no custom feat is left for the line.
+#[test]
+fn pcg_import_fixtures_an_unchained_class_line_maps_the_class_to_its_unchained_record() {
+    let text = "PCGVERSION:2.0\nCHARACTERNAME:Test\nGAMEMODE:Pathfinder_RPG\nRACE:Human\nCLASS:Monk|LEVEL:2\nCLASSABILITIESLEVEL:Monk=1|HITPOINTS:10\nCLASSABILITIESLEVEL:Monk=2|HITPOINTS:6\nABILITY:Class|TYPE:NORMAL|CATEGORY:Class|KEY:Monk ~ Unchained Class\n";
+    let file = convert(text, "inline.pcg", catalog()).unwrap();
+    let chosen = &file.character_input.chosen;
+    assert_eq!(chosen.class_levels.iter().map(|class| (class.class_id.as_str(), class.level)).collect::<Vec<_>>(), [("class:unchained_monk", 2)]);
+    assert!(!file.custom.feats.iter().any(|record| record.name.contains("Unchained")), "{:?}", file.custom.feats);
+    let hit_points = file.hit_points.as_ref().expect("the file's hit points cover every level");
+    assert!(hit_points.levels.iter().all(|level| level.class_id == "class:unchained_monk"), "{hit_points:?}");
+    assert!(file.report.lines.iter().any(|line| line.key == "ABILITY" && line.to.contains("class:unchained_monk")), "the line is reported as mapped");
+}
+
+/// The four unchained builds of the test set import as their unchained class and compute.
+#[test]
+fn pcg_import_fixtures_the_unchained_builds_compute_as_their_unchained_class() {
+    for name in ["unchained_barbarian", "unchained_monk", "unchained_rogue", "unchained_summoner"] {
+        let file = test_set_build(name);
+        assert_eq!(file.character_input.chosen.class_levels[0].class_id, format!("class:{name}"), "{name}");
+        engine_verdict(&character_input(&file)).unwrap_or_else(|unmet| panic!("{name}: {unmet:?}"));
+    }
+}
+
+/// A trait line is a selected trait when the engine holds the trait (D-39): `pf_Paladin`'s campaign
+/// trait gives +2 initiative; a trait it does not hold stays a custom feat, as before.
+#[test]
+fn pcg_import_fixtures_a_trait_the_engine_holds_is_a_selected_trait() {
+    let file = oracle_fixture("pf_Paladin.pcg");
+    assert_eq!(file.character_input.chosen.selected_traits, ["trait:trait_chance_savior"]);
+    assert!(!file.custom.feats.iter().any(|record| record.name == "Chance Savior"), "{:?}", file.custom.feats);
+    assert!(file.custom.feats.iter().any(|record| record.name == "Rich Parents ~ Trait"), "a trait the engine does not hold stays a custom feat");
+    let input = character_input(&file);
+    let initiative = |input: &CharacterInput| {
+        build_pilot_headless_receipt(input).computation.explanations.into_iter().find(|row| row.id == "initiative.total").map(|row| row.value)
+    };
+    let mut without = input.clone();
+    without.chosen.selected_traits.clear();
+    assert_eq!(initiative(&input).zip(initiative(&without)).map(|(with, without)| with - without), Some(2));
+}

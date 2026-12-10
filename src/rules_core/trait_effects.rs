@@ -1008,6 +1008,15 @@ pub static INITIATIVE_TRAIT_BONUSES: &[TraitInitiativeBonus] = &[
         bonus: 1,
         description: "You have quick reactions and fierce concentration. You gain a +1 trait bonus on concentration and initiative checks.",
     },
+    // STC-47 D-5: a one-record exception for a campaign trait of a book Codex does not hold. Its
+    // key is PCGen's `KEY` (no `Trait ~` prefix); the description is our own words, no source text.
+    TraitInitiativeBonus {
+        trait_id: "trait:trait_chance_savior",
+        corpus_key: "Chance Savior",
+        name: "Chance Savior",
+        bonus: 2,
+        description: "A +2 trait bonus on initiative checks.",
+    },
 ];
 
 /// Looks up one [`INITIATIVE_TRAIT_BONUSES`] entry by its wire
@@ -2708,6 +2717,16 @@ mod tests {
             concentration_bonus_from_traits(&["trait:trait_reckless".to_string()]),
             0
         );
+    }
+
+    /// STC-47 D-5: Chance Savior, a campaign trait of a book Codex does not hold, gives +2
+    /// initiative and nothing to concentration.
+    #[test]
+    fn chance_savior_contributes_two_initiative() {
+        let selected = ["trait:trait_chance_savior".to_string()];
+        assert_eq!(initiative_bonus_from_traits(&selected), 2);
+        assert_eq!(concentration_bonus_from_traits(&selected), 0);
+        assert_eq!(initiative_or_concentration_trait_magnitude_is_grounded_for_corpus_key("Chance Savior"), Some(2));
     }
 
     /// The core case: Tactician contributes +1 initiative and nothing to
