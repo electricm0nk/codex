@@ -209,6 +209,39 @@ The Summary table and the Status matrix above are the close stage's; this block 
   (`stc47/e0.1`, `stc47/e0.3`, each 0 commits ahead) and removed. Lane `cmp` has 4 cards left and is kept.
 - **Run B's projection:** 45.2 h, not past 7 days (`artifacts/epic_0/run-plan.md §6`). Run B waits for E0.MC.
 
+## Epic report: E6 Starfinder picks (E6.MC, 2026-12-10)
+
+Written by the Epic 6 merge check (build stage) at `73a07e38ce` on `stc47/e6.mc`. Receipt:
+`artifacts/epic_6/E6.MC_cycle_receipt.md`. The Summary table and the Status matrix above are the close stage's; this
+block does not change them.
+
+- **Cards.** Epic 6: 3 of 4 `complete` (E6.5, E6.4b, E6.4a) when this block was written; E6.MC is the fourth and
+  closes with its own close stage. Command, in the package folder:
+  `awk -F'|' '$2 ~ /^ E6\./ {n++; if($5 ~ /complete/)c++} END{print c" of "n}' kanban.md` → 3 of 4.
+- **What Epic 6 built.** Skill ranks at creation and on the sheet, the per-skill maximum refused in the backend
+  (E6.5); an ability increase changed after the level-up (E6.4b); the drone's picks offered, saved and changed
+  (E6.4a).
+- **The census.** Made again at `3a681a5bbc`: 285 sites over 1300 builds, **0 gap verdicts**, byte-equal to the
+  committed `artifacts/epic_6/sf-choice-census.tsv` (`cmp`). Verdicts: ok 219, not a class, theme, race or archetype
+  choice 30, no record grants it 30, granted 5, creation fact 1 (awk and Python agree; they sum to 285).
+  `GAP_CARDS` is empty: a planted gap now fails the census test (`1 gap(s) name no card`); before, it passed.
+- **The other package.** STC-46 has merged into `develop` (pull request 441). `origin/develop` (`0edbb211cc`, 193
+  commits) is merged into the card branch by `6d905e85c1`; 3 conflicts, all union or rendered files of
+  `decisions.md §8.2`. This package against `develop`: 350 changed paths, 25 under `data/`, 0 of the never-write
+  files (`git diff --name-only origin/develop...HEAD | awk '/^data\//{n++} END{print n+0, NR}'`).
+- **Full verify.** `bash scripts/verify.sh` at `73a07e38ce`, local (both guests short of disk): `RESULT: PASS`, 53 of
+  53 stages, 0 `test result: FAILED` lines, 17421 s. Log `artifacts/epic_6/e6.mc/verify_full.log`. Against
+  `artifacts/epic_0/baseline.md`: the same 53 stages; every test count rose, none fell.
+- **The name gate (D-17, D-32).** `git diff origin/develop...HEAD | python3 -I scripts/name_term_guard.py --scan-stdin --token-shapes`
+  → 144633 lines, 0 hits.
+- **Retro, since 2026-12-07, all packages in the log** (`python3 scripts/retro.py summary --since 2026-12-07 --json`):
+  243 events; 74 are this package's; 14 are Epic 6's (E6.4a 10, E6.5 3, E6.4b 1). No key of Epic 6's own area fired
+  more than twice. `guest-disk-full` has fired 7 times across packages (2 in this card).
+- **Sweep.** Lane `sf-drone` has no card left: 1 tree, 1 local branch and 1 build folder found, and 1, 1 and 1
+  removed. Lane `sf-sheet` is kept for this card's fold and close.
+- **For the lead** (the receipt's "Discovered cards"): the merged test of `decisions.md §8.1` reads a deleted ref and
+  exits 128; 5 stale lines in `scripts/verify-baselines.env`; the door does not choose a guest by free disk.
+
 ## Open blockers
 
 - **CLEARED 2026-12-07 by the lead's ruling D-32 (option 1, `9d32fe0605`): the gate reads the net diff, the one line is
