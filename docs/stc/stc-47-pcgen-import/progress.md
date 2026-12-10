@@ -278,3 +278,5 @@ The five pre-launch questions, `decisions.md §7` (Q-1 to Q-5), are **all answer
   Lead's reading: the answer to Q-6 (`decisions.md §7.9`): the Sentinel's Fortitude save is good. E4.2 is sent again with it.
 - 2026-12-09 - "E4.13n3 close (run B3)"
   Close stage: receipt completed, refuter verdicts copied to e4.13n3/, kanban row set to complete.
+- 2026-12-09 - "E6.4a close (run B3)"
+  Close stage: receipt completed (run B3 close section), refuter verdicts copied to e6.4a/, kanban row set to complete at code commit 9b292ddd3b; the fold left 0 rows.
