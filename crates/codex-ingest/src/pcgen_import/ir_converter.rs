@@ -1104,15 +1104,15 @@ fn is_shield_of(record: &EquipmentRecord) -> bool {
 /// stated in that module's own doc comments, which stayed with the numbers.
 fn arms_armor_stat_effect_of(record: &EquipmentRecord) -> EquipmentStatEffect {
     EquipmentStatEffect {
-        armor_class_bonus: armor_class_chain_bonus_of(record)
-            .or_else(|| tempbonus_combat_ac_of(record)),
+        armor_class_bonus: armor_class_chain_bonus_of(record),
         max_dex: equipment_token_i16(record, "MAXDEX")
             .or_else(|| eqmarmor_chain_value_of(record, "MAXDEX")),
         spell_failure: equipment_token_value(record, "SPELLFAILURE")
             .and_then(|value| value.parse().ok())
             .or_else(|| eqmarmor_chain_value_of(record, "SPELLFAILURE").map(f32::from)),
         armor_check_penalty: equipment_token_i16(record, "ACCHECK")
-            .or_else(|| eqmarmor_chain_value_of(record, "ACCHECK")),
+            .or_else(|| eqmarmor_chain_value_of(record, "ACCHECK"))
+            .or_else(|| printed_armor_check_penalty_of(record)),
     }
 }
 
@@ -1148,23 +1148,29 @@ fn armor_class_chain_bonus_of(record: &EquipmentRecord) -> Option<i16> {
     })
 }
 
-/// The consumable-triggered sibling of the standing AC chain, read only for
-/// the item's own total and never for a referenced modifier's contribution.
-fn tempbonus_combat_ac_of(record: &EquipmentRecord) -> Option<i16> {
-    record.tokens.iter().find_map(|token| {
-        if token.key != "TEMPBONUS" {
-            return None;
-        }
-        let parts: Vec<&str> = token.value.split('|').collect();
-        if parts.len() < 4
-            || (parts[0] != "PC" && parts[0] != "ANYPC")
-            || parts[1] != "COMBAT"
-            || parts[2] != "AC"
-        {
-            return None;
-        }
-        parts[3].parse::<i16>().ok()
+/// One row of `data/armor_check_overrides/armor-check-penalties.json`: an item whose line holds
+/// only `BASEITEM` (its material is in its name) and whose book text states its armor check penalty.
+#[derive(Debug, serde::Deserialize)]
+struct ArmorCheckOverride {
+    key: String,
+    armor_check_penalty: i16,
+    #[allow(dead_code)] // parsed so an uncited row fails; read by the tests and by people.
+    source: CapacitySource,
+}
+
+/// The override list, compiled in so every conversion sees it.
+fn armor_check_overrides() -> &'static [ArmorCheckOverride] {
+    static ROWS: std::sync::OnceLock<Vec<ArmorCheckOverride>> = std::sync::OnceLock::new();
+    ROWS.get_or_init(|| {
+        serde_json::from_str(include_str!("../../../../data/armor_check_overrides/armor-check-penalties.json"))
+            .expect("data/armor_check_overrides/armor-check-penalties.json parses")
     })
+}
+
+/// The book's stated penalty for a record with none of its own, by identity (`KEY`, else name).
+fn printed_armor_check_penalty_of(record: &EquipmentRecord) -> Option<i16> {
+    let identity = equipment_token_value(record, "KEY").unwrap_or(record.name.as_str());
+    armor_check_overrides().iter().find(|row| row.key == identity).map(|row| row.armor_check_penalty)
 }
 
 /// A modifier record's own `BONUS:EQMARMOR|<field>|<n>` magnitude -- the
@@ -2546,6 +2552,22 @@ mod tests {
         }
         assert!(corpus.len() > 1000, "settled equipment identities read: {}", corpus.len());
         assert_eq!(unmatched_capacity_override_keys(capacity_overrides(), &corpus), Vec::<&str>::new());
+    }
+
+    /// Every row of the armor-check list is cited and names a record of the settled corpus.
+    #[test]
+    fn armor_check_override_rows_are_cited_and_name_settled_records() {
+        let rows = armor_check_overrides();
+        assert!(!rows.is_empty() && rows.iter().all(|row| !row.source.kind.is_empty() && !row.source.reference.is_empty()));
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let mut corpus = std::collections::BTreeSet::new();
+        for book in codex::rules_core::settled_corpus::corpus_book_dirs(&root.join("data/corpus")) {
+            if let Ok(bundle) = codex::rules_core::settled_corpus::read_equipment_bundle(&book) {
+                corpus.extend(bundle.records.into_values().map(|entry| entry.record.identity));
+            }
+        }
+        let missing: Vec<&str> = rows.iter().map(|row| row.key.as_str()).filter(|key| !corpus.contains(*key)).collect();
+        assert_eq!(missing, Vec::<&str>::new());
     }
 }
 

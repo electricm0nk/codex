@@ -234,30 +234,23 @@ mod tests {
                 ));
             }
 
-            // --- the old `arms_armor::tempbonus_combat_ac_fallback` ---
-            let old_tempbonus_ac = row.tokens.iter().find_map(|token| {
-                if token.key != "TEMPBONUS" {
-                    return None;
-                }
-                let parts: Vec<&str> = token.value.split('|').collect();
-                if parts.len() < 4
-                    || (parts[0] != "PC" && parts[0] != "ANYPC")
-                    || parts[1] != "COMBAT"
-                    || parts[2] != "AC"
-                {
-                    return None;
-                }
-                parts[3].parse::<i16>().ok()
-            });
+            // The book's stated penalty for an item whose line holds only `BASEITEM`, read from the
+            // cited map independently of the converter. A `TEMPBONUS` AC is a conditional line, not
+            // a standing bonus (Cloak of the Manta Ray: fuses to the wearer in salt water).
+            let printed_acp = {
+                let identity = token_value("KEY").unwrap_or(row.name.as_str());
+                let rows: Vec<serde_json::Value> = serde_json::from_str(include_str!("../../../data/armor_check_overrides/armor-check-penalties.json")).unwrap();
+                rows.iter().find(|r| r["key"] == identity).map(|r| r["armor_check_penalty"].as_i64().unwrap() as i16)
+            };
 
             // --- the old `arms_armor::compute_arms_armor_effect` ---
             let old_effect = (
-                old_ac_chain.or(old_tempbonus_ac),
+                old_ac_chain,
                 token_i16("MAXDEX").or_else(|| eqmarmor("MAXDEX")),
                 token_value("SPELLFAILURE")
                     .and_then(|v| v.parse::<f32>().ok())
                     .or_else(|| eqmarmor("SPELLFAILURE").map(f32::from)),
-                token_i16("ACCHECK").or_else(|| eqmarmor("ACCHECK")),
+                token_i16("ACCHECK").or_else(|| eqmarmor("ACCHECK")).or(printed_acp),
             );
             let new_effect = (
                 converted.stat_effect.armor_class_bonus,

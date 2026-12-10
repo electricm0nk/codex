@@ -2144,7 +2144,7 @@
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
-          "armor_check_penalty": null,
+          "armor_check_penalty": -2,
           "armor_class_bonus": null,
           "max_dex": null,
           "spell_failure": null
@@ -3161,7 +3161,7 @@
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
-          "armor_check_penalty": null,
+          "armor_check_penalty": 0,
           "armor_class_bonus": null,
           "max_dex": null,
           "spell_failure": null
@@ -3200,7 +3200,7 @@
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
-          "armor_check_penalty": null,
+          "armor_check_penalty": 0,
           "armor_class_bonus": null,
           "max_dex": null,
           "spell_failure": null
@@ -3545,7 +3545,7 @@
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
-          "armor_check_penalty": null,
+          "armor_check_penalty": -5,
           "armor_class_bonus": null,
           "max_dex": null,
           "spell_failure": null
@@ -3754,7 +3754,7 @@
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
-          "armor_check_penalty": null,
+          "armor_check_penalty": -2,
           "armor_class_bonus": null,
           "max_dex": null,
           "spell_failure": null
@@ -8535,7 +8535,7 @@
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
-          "armor_check_penalty": null,
+          "armor_check_penalty": -3,
           "armor_class_bonus": null,
           "max_dex": null,
           "spell_failure": null
@@ -8574,7 +8574,7 @@
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
-          "armor_check_penalty": null,
+          "armor_check_penalty": 0,
           "armor_class_bonus": null,
           "max_dex": null,
           "spell_failure": null
@@ -8613,7 +8613,7 @@
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
-          "armor_check_penalty": null,
+          "armor_check_penalty": 0,
           "armor_class_bonus": null,
           "max_dex": null,
           "spell_failure": null
@@ -9788,7 +9788,7 @@
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
-          "armor_check_penalty": null,
+          "armor_check_penalty": -1,
           "armor_class_bonus": null,
           "max_dex": null,
           "spell_failure": null
@@ -67612,7 +67612,7 @@
         "spell_resistance_bonus": null,
         "stat_effect": {
           "armor_check_penalty": null,
-          "armor_class_bonus": 3,
+          "armor_class_bonus": null,
           "max_dex": null,
           "spell_failure": null
         },
