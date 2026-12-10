@@ -324,6 +324,7 @@ other Run C lanes go on.
 | E7.2 | 2026-12-09 Run D | complete | `0654f253cb` | `artifacts/epic_7/E7.2_cycle_receipt.md` |
 | E7.3 | 2026-12-09 Run D | complete | `0662967bcc` + (this commit); docs only, no cargo command; audits after the local commit: OK_NO_BUNDLE_TAGS; OK_NO_TOKENS · OK_NO_NOOP_HANDLERS · OK_NO_MOCK_LEAKS · OK_NO_WOULD_STRINGS; `name-terms` PASS; push-guard scan exit 0 | `artifacts/epic_7/E7.3_cycle_receipt.md` |
 | E7.4 | 2026-12-09 Run D | complete | `ce7600ec50`; no cargo command; gate `graphify-update.sh` exit 0, 58767 -> 58767 nodes (cluster-only, no re-extraction); name-terms PASS | `artifacts/epic_7/E7.4_cycle_receipt.md` |
+| E7.5 | 2026-12-09 Run D | in-progress | (this commit); the closure scan re-run (73 rows, 72 complete, E7.5 the 1 left; 0 open blockers; `name-terms`, `doc-links`, `test-inventory` PASS); no cargo command; the PR, the merge and the publish come after this commit and are in the card's return | `artifacts/epic_7/E7.5_cycle_receipt.md` |
 
 ## Epic reports
 
