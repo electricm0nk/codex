@@ -31,3 +31,7 @@ Every stage of every Run B card reads this file first. It wins over older card t
 - D-39: E4.13n4 holds `map` and `hub` also, cargo `all`.
 - Lock wait: if a token lock is held by a card of a live run, poll every 60 s for up to 240 min (not 90). Take no other lock while you wait, and free every lock you hold before you wait. Then return `declined` and name the holder.
 - A refuter verdict file that goes into the repo: before the commit, run `python3 scripts/name_term_guard.py --scan-stdin --token-shapes < <file>`. It must print 0 hits. A file name or a short name of another pack's engine is a hit also; write "the Pack A adapter file" or "the Pack B adapter file". 3 cards failed this in runs B2 and B3.
+
+## Added 2026-12-10: every lock waits 240 min
+
+- The 240 min wait is for EVERY lock: a token, a lane and a build slot (`build-1` to `build-4`). If one build slot is held, try the other slots first. Two runs can be live at one time; a lock held by a card of another live run is not a reason to decline before the 240 min end.
