@@ -1025,7 +1025,44 @@ pub const SHEET_SKILL_IDS: &[&str] = &[
     "skill:use_magic_device",
 ];
 
-/// The trait and drawback modifier on each [`SHEET_SKILL_IDS`] skill the character can use, as the
+/// The three skills that are one skill per specialty (`skill:perform_dance`, `skill:craft_traps`):
+/// each specialty has its own ranks and its own sheet row.
+pub const SPECIALTY_FAMILIES: [&str; 3] = ["craft", "perform", "profession"];
+
+/// The family row of a specialty id (`skill:perform_dance` -> `skill:perform`); `None` for any
+/// other id, the family id itself included.
+pub fn specialty_family(skill_id: &str) -> Option<String> {
+    let rest = skill_id.strip_prefix("skill:")?;
+    SPECIALTY_FAMILIES
+        .iter()
+        .find(|family| rest.strip_prefix(**family).is_some_and(|tail| tail.len() > 1 && tail.starts_with('_')))
+        .map(|family| format!("skill:{family}"))
+}
+
+/// The specialties the character holds ranks in, once each, in saved order.
+pub fn allocated_specialty_ids(input: &CharacterInput) -> Vec<String> {
+    let mut ids: Vec<String> = Vec::new();
+    for allocation in &input.chosen.skill_allocations {
+        if allocation.ranks > 0 && specialty_family(&allocation.skill_id).is_some() && !ids.contains(&allocation.skill_id) {
+            ids.push(allocation.skill_id.clone());
+        }
+    }
+    ids
+}
+
+/// A save written before the families were one skill per specialty holds ranks on the family id
+/// (`skill:perform`). Those ranks move to the book's own untrained record of that family
+/// (`skill:perform_untrained`, `Perform (Untrained)`), so the save loads with every rank on a specialty.
+pub fn family_ranks_to_one_specialty(input: &mut CharacterInput) {
+    for allocation in &mut input.chosen.skill_allocations {
+        if let Some(family) = allocation.skill_id.strip_prefix("skill:").filter(|rest| SPECIALTY_FAMILIES.contains(rest)) {
+            allocation.skill_id = format!("skill:{family}_untrained");
+        }
+    }
+}
+
+/// The trait and drawback modifier on each [`SHEET_SKILL_IDS`] skill the character can use, and on
+/// each specialty it holds ranks in, as the
 /// sheet adds it to its row (Brief 1 F3b): the `misc_modifier` [`allocate_skill_ranks`] reports,
 /// and, for a usable skill with no allocation at all, the untrained drawback penalty (Meticulous)
 /// that total would carry. Zero entries are left out; a trained-only skill with no ranks has no
@@ -1035,14 +1072,15 @@ pub fn sheet_skill_trait_modifiers(input: &CharacterInput) -> BTreeMap<SkillId, 
     let untrained_penalty =
         crate::rules_core::trait_effects::untrained_skill_penalty_from_drawbacks(&input.chosen.selected_traits);
     let mut modifiers = BTreeMap::new();
-    for id in SHEET_SKILL_IDS {
-        let modifier = match totals.totals.get(*id) {
+    let specialties = allocated_specialty_ids(input);
+    for id in SHEET_SKILL_IDS.iter().copied().chain(specialties.iter().map(String::as_str)) {
+        let modifier = match totals.totals.get(id) {
             Some(total) => total.misc_modifier,
             None if is_trained_only_skill(id) => 0,
             None => untrained_penalty,
         };
         if modifier != 0 {
-            modifiers.insert((*id).to_owned(), modifier);
+            modifiers.insert(id.to_owned(), modifier);
         }
     }
     modifiers
@@ -1508,6 +1546,26 @@ mod sheet_skill_trait_modifier_tests {
         for id in SHEET_SKILL_IDS {
             assert!(super::skill_key_ability_modifier(id, &ability).is_some(), "{id}");
         }
+    }
+
+    /// Craft, Perform and Profession are one skill per specialty: a specialty names its family, a
+    /// held specialty is listed once, and an old save's family ranks move to the untrained record.
+    #[test]
+    fn specialty_ids_name_their_family_and_an_old_family_rank_moves_to_one_specialty() {
+        assert_eq!(super::specialty_family("skill:perform_dance").as_deref(), Some("skill:perform"));
+        assert_eq!(super::specialty_family("skill:craft_siege_engine").as_deref(), Some("skill:craft"));
+        assert_eq!(super::specialty_family("skill:perform"), None, "the family itself is no specialty");
+        assert_eq!(super::specialty_family("skill:knowledge_local"), None, "Knowledge is not in the ruling");
+        assert_eq!(super::specialty_family("skill:performx"), None);
+        let mut input = fighter(&[]);
+        input.chosen.skill_allocations = ["skill:profession", "skill:perform_sing", "skill:perform_sing", "skill:climb"]
+            .iter()
+            .map(|id| SkillAllocation { skill_id: (*id).to_owned(), ranks: 1 })
+            .collect();
+        assert_eq!(super::allocated_specialty_ids(&input), vec!["skill:perform_sing".to_owned()]);
+        super::family_ranks_to_one_specialty(&mut input);
+        let ids: Vec<&str> = input.chosen.skill_allocations.iter().map(|allocation| allocation.skill_id.as_str()).collect();
+        assert_eq!(ids, vec!["skill:profession_untrained", "skill:perform_sing", "skill:perform_sing", "skill:climb"]);
     }
 }
 

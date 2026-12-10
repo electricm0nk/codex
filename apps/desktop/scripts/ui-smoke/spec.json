@@ -1000,7 +1000,7 @@
       ],
       "marker": "Manage skill allocation",
       "expect": ["Manage skill allocation"],
-      "notes": "SkillAllocationDialog (role=dialog, aria-label + h2 both 'Manage skill allocation'; portals to document.body) opened via SkillsBox's own button of the same name."
+      "notes": "SkillAllocationDialog (role=dialog, aria-label + h2 both 'Manage skill allocation'; portals to document.body) opened via SkillsBox's own button of the same name. Craft, Perform and Profession are one skill per specialty: their family rows take no rank (the + is disabled) and carry a select 'Add a <family> specialty' listing the Core Rulebook specialties (list_reference_library_catalog); a picked specialty is a row of its own under its family."
     },
     {
       "id": "sheet-action-money-adjust",

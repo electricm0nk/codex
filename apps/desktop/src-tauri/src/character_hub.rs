@@ -3038,6 +3038,8 @@ pub(crate) fn load_saved_character_at_root(
 /// the Unarmed row), for the gear detail panel (SD-42 E4.10).
 fn load_saved_character_and_weapon_copies_at_root(root: &Path) -> Result<(LoadSavedCharacterResponse, Vec<Option<CopyKey>>), String> {
     let mut envelope = SavedCharacterStore::load(root).map_err(|err| err.message)?;
+    // An old save's ranks on one Craft, Perform or Profession go to one specialty (`decisions.md §2.2`).
+    codex::rules_core::skill_allocation::family_ranks_to_one_specialty(&mut envelope.character_input);
     build_character_ledger_on_first_load(root, &envelope.character_input);
     // Before anything computes: an old save gets its Default set and its bundle pieces (§8, §30).
     let held_rows = held_copy_rows(root, &envelope.character_input)?;
@@ -3299,7 +3301,9 @@ fn push_thrown_line_damage_total_rows(sheet: &mut LoadSavedCharacterResponse) {
 /// `skill.total` adds. Runs before the worn items add to the same rows.
 fn push_racial_and_class_skill_rows(sheet: &mut LoadSavedCharacterResponse) {
     let Some(folded) = sheet.feat_skill_bonuses.racial_and_class.clone() else { return };
-    for skill_id in sheet_skill_row_ids() {
+    let specialties = sheet.skill_allocations.iter().filter(|allocation| allocation.ranks > 0).map(|allocation| allocation.skill_id.clone());
+    let rows = sheet_skill_row_ids_and(specialties);
+    for skill_id in rows {
         let skill = skill_id.trim_start_matches("skill:");
         let value = folded_feat_skill_bonus(&folded, skill);
         if value == 0 {
@@ -3504,6 +3508,18 @@ fn sheet_skill_row_ids() -> Vec<String> {
     codex::rules_core::equipment_effects::skill_set_rows("all")
 }
 
+/// [`sheet_skill_row_ids`], then each held Craft, Perform and Profession specialty
+/// (`skill:perform_dance`) once: one skill per specialty, each with a row of its own (`decisions.md §2.2`).
+fn sheet_skill_row_ids_and(held: impl IntoIterator<Item = String>) -> Vec<String> {
+    let mut rows = sheet_skill_row_ids();
+    for id in held {
+        if codex::rules_core::skill_allocation::specialty_family(&id).is_some() && !rows.contains(&id) {
+            rows.push(id);
+        }
+    }
+    rows
+}
+
 /// The ability that governs a Skills panel row, by the engine's own key-ability sets
 /// (`equipment_effects::skill_set_rows`, held to the book's skill records by `tests/character_records/worn_vs_carried.rs`).
 fn sheet_skill_ability(skill_id: &str, modifiers: codex::rules_core::pilot_compute::AbilityModifiers) -> Option<(&'static str, i16)> {
@@ -3516,7 +3532,11 @@ fn sheet_skill_ability(skill_id: &str, modifiers: codex::rules_core::pilot_compu
         ("Charisma", modifiers.charisma),
     ]
     .into_iter()
-    .find(|(word, _)| skill_set_rows(&word.to_ascii_lowercase()).iter().any(|row| row == skill_id))
+    .find(|(word, _)| {
+        // A specialty is keyed by its family's ability (Perform (Dance): Charisma).
+        let row = codex::rules_core::skill_allocation::specialty_family(skill_id).unwrap_or_else(|| skill_id.to_owned());
+        skill_set_rows(&word.to_ascii_lowercase()).contains(&row)
+    })
 }
 
 /// What a skill's total is made of, before the trait, drawback and worn-item row.
@@ -3570,7 +3590,7 @@ fn push_skill_total_rows(
         .map(|held| (held.class_id.clone(), class_skill_view(&codex::rules_core::sheet_rule::id_slug(&held.class_id), held.level)))
         .collect();
     let mut rows = Vec::new();
-    for skill_id in sheet_skill_row_ids() {
+    for skill_id in sheet_skill_row_ids_and(codex::rules_core::skill_allocation::allocated_specialty_ids(input)) {
         let Some((ability, ability_modifier)) = sheet_skill_ability(&skill_id, abilities) else { continue };
         let skill = skill_id.trim_start_matches("skill:");
         let ranks: i16 = input.chosen.skill_allocations.iter().filter(|allocation| allocation.skill_id == skill_id).map(|allocation| i16::from(allocation.ranks)).sum();
@@ -18683,6 +18703,65 @@ mod tests {
         // Climb rises by the 12 ranks; Swim loses its rank and its +3 class-skill bonus.
         assert_eq!(read(&root), (climb + 12, intimidate, swim - 4));
 
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// Craft, Perform and Profession are one skill per specialty (`decisions.md §2.2`): ranks in
+    /// Perform (Dance) and Perform (Sing) are two skills, each its own `skill.total` row with its own
+    /// ranks, and the printed Skills block has a line for each. The saved list round-trips.
+    #[test]
+    fn perform_specialties_each_have_their_own_total_row_and_printed_line() {
+        let root = tempdir("perform-specialties-own-rows");
+        let envelope = level_up_test_envelope("race:human", 1);
+        SavedCharacterStore::save(&envelope, &root).expect("seed save should succeed");
+        count_grant(&root, "skill_points", 11);
+        let allocations = vec![
+            SkillAllocation { skill_id: "skill:perform_dance".to_owned(), ranks: 1 },
+            SkillAllocation { skill_id: "skill:perform_sing".to_owned(), ranks: 1 },
+        ];
+        let response = set_skill_allocations_at_root(&root, allocations.clone(), "2026-12-09T00:00:00Z").expect("set skill allocations");
+        assert!(matches!(response, CreateCharacterResponse::Saved { .. }), "{response:?}");
+        assert_eq!(SavedCharacterStore::load(&root).expect("reload").character_input.chosen.skill_allocations, allocations, "the new save round-trips");
+
+        let sheet = load_saved_character_at_root(&root).expect("loads");
+        let charisma = sheet.explanations.iter().find(|row| row.id == "skill.total.perform").expect("the untrained Perform row").value;
+        for specialty in ["perform_dance", "perform_sing"] {
+            let row = sheet.explanations.iter().find(|row| row.id == format!("skill.total.{specialty}")).unwrap_or_else(|| panic!("no skill.total.{specialty}"));
+            assert!(row.detail.starts_with("1 ranks; Charisma"), "{specialty}: {}", row.detail);
+            assert_eq!(row.value, charisma + 1, "{specialty}: one rank over the untrained Charisma total: {}", row.detail);
+        }
+        let held: Vec<(&str, u8)> = sheet.skill_allocations.iter().map(|allocation| (allocation.skill_id.as_str(), allocation.ranks)).collect();
+        assert_eq!(held, vec![("skill:perform_dance", 1), ("skill:perform_sing", 1)], "the load serves the saved list unchanged");
+
+        let request = crate::print::PrintRequest { paper: crate::print::Paper::A4, sections: Some(crate::print::PrintSections::FIRST_TIME), campaigns: Vec::new() };
+        let document = crate::print::sheet_document_at_root(&root, &request).expect("the document builds");
+        let skills = document.blocks.iter().find(|block| block.id == "skills").expect("the Skills block");
+        let labels: Vec<&str> = skills.rows.iter().map(|row| row.label.as_str()).collect();
+        for line in ["Perform (Dance)", "Perform (Sing)"] {
+            assert!(labels.contains(&line), "the printed Skills block has a line {line}: {labels:?}");
+        }
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// A save written before Craft, Perform and Profession were one skill per specialty holds its
+    /// ranks on the family id (`skill:perform`). It loads, and its ranks sit on the book's own
+    /// untrained record of that family (`skill:perform_untrained`), a specialty row of its own.
+    #[test]
+    fn an_old_save_with_ranks_on_one_perform_skill_loads_onto_one_specialty() {
+        let root = tempdir("old-save-one-perform-skill");
+        let mut envelope = level_up_test_envelope("race:human", 1);
+        envelope.character_input.chosen.skill_allocations = vec![
+            SkillAllocation { skill_id: "skill:perform".to_owned(), ranks: 1 },
+            SkillAllocation { skill_id: "skill:climb".to_owned(), ranks: 1 },
+        ];
+        SavedCharacterStore::save(&envelope, &root).expect("an old-shape save is written");
+
+        let sheet = load_saved_character_at_root(&root).expect("the old save loads");
+        let held: Vec<(&str, u8)> = sheet.skill_allocations.iter().map(|allocation| (allocation.skill_id.as_str(), allocation.ranks)).collect();
+        assert_eq!(held, vec![("skill:perform_untrained", 1), ("skill:climb", 1)], "the family's ranks sit on one specialty");
+        let row = |id: &str| sheet.explanations.iter().find(|row| row.id == id).unwrap_or_else(|| panic!("no {id}")).clone();
+        assert!(row("skill.total.perform_untrained").detail.starts_with("1 ranks; Charisma"), "{}", row("skill.total.perform_untrained").detail);
+        assert!(row("skill.total.perform").detail.starts_with("0 ranks; Charisma"), "the family row holds no rank: {}", row("skill.total.perform").detail);
         std::fs::remove_dir_all(&root).ok();
     }
 
