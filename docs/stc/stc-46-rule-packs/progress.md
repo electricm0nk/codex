@@ -22,7 +22,7 @@ status: launched 2026-12-06
 | E4 Pack A meets the rules | 5 | 5 | complete (E4.4 discovered by E4.MC, complete in run `rC2`; Pack A `v0.2.1`) |
 | E5 the app gets packs | 12 | 12 | complete (E5.7, E5.8, E5.9, E5.10 discovered by E5.MC; E5.11 by E5.7) |
 | E6 a character from a pack | 9 | 9 | complete (E6.MC complete 2026-12-09; E6.6 discovered by E6.3; E6.7 and E6.8 discovered by E6.MC, complete 2026-12-09 in run `rC6`) |
-| E7 closure | 5 | 0 | not started |
+| E7 closure | 5 | 1 | in progress (E7.1 complete 2026-12-09) |
 
 Re-derive: `awk -F'|' '$2 ~ /^ (C|E)[0-9]/ {gsub(/ /,"",$2); split($2,a,"."); g=(a[1] ~ /^C/)?"C":a[1]; n[g]++; if ($5 ~ /^ complete *$/) c[g]++} END {for (e in n) print e, n[e], c[e]+0}' kanban.md | sort`.
 
@@ -320,6 +320,7 @@ other Run C lanes go on.
 | E6.3 | 2026-12-07 Run C | complete | `0cc8031435` + (this commit); frontend typecheck + 234/234 test files passed on guest test-02; audits after the local commit: OK_NO_BUNDLE_TAGS; OK_NO_TOKENS · OK_NO_NOOP_HANDLERS · OK_NO_MOCK_LEAKS · OK_NO_WOULD_STRINGS; R-7 added-line audit OK; `name-terms` PASS; push-guard scan exit 0; discovered E6.6 | `artifacts/epic_6/E6.3_cycle_receipt.md` |
 | E6.4 | 2026-12-07 Run C | complete | `69a429ae15` + `e0ad9f9e18` + (this commit); desktop full 1606 passed 0 failed and the 30 print goldens incl. ignored on guest test-01; audits after the local commit: OK_NO_BUNDLE_TAGS; OK_NO_TOKENS · OK_NO_NOOP_HANDLERS · OK_NO_MOCK_LEAKS · OK_NO_WOULD_STRINGS; R-7 added-line audit OK; `name-terms` PASS; push-guard scan exit 0 | `artifacts/epic_6/E6.4_cycle_receipt.md` |
 | E6.MC | 2026-12-09 Run C | complete | `1ef6c8e958` + (this commit); full verify on guest test-01 at `d4face9b3e`: 52 PASS of 53, `frontend-test` red once (235/236, one file, 236/236 in the re-run); 30 of 30 print goldens; audits after the local commit: see the receipt and the return; discovered E6.7, E6.8 | `artifacts/epic_6/E6.MC_cycle_receipt.md` |
+| E7.1 | 2026-12-09 Run D | complete | (this commit; code in `0d367a4301`, `64c2f931da`, `c7cc90e417`) | `artifacts/epic_7/E7.1_cycle_receipt.md` |
 
 ## Epic reports
 
