@@ -68,9 +68,10 @@ mod multiclass_bab_save_stacking_generalization_tests {
     /// like an unrecognized single class does.
     ///
     /// Fighter 3 (Full BAB): 3. Rogue 3 (3/4 BAB): floor(3*3/4) = 2. Summed: 5.
-    /// Fortitude: Fighter3 good (3/2+2=3.5) + Rogue3 poor (3/3=1.0) = 4.5 -> 4.
-    /// Reflex: Fighter3 poor (3/3=1.0) + Rogue3 good (3/2+2=3.5) = 4.5 -> 4.
-    /// Will: Fighter3 poor (3/3=1.0) + Rogue3 poor (3/3=1.0) = 2.0 -> 2.
+    /// Each class's save rounds down, then the classes add (STC-47 ruling Q-5b, decisions §7.6):
+    /// Fortitude: Fighter3 good (3/2+2 -> 3) + Rogue3 poor (3/3 = 1) = 4.
+    /// Reflex: Fighter3 poor (3/3 = 1) + Rogue3 good (3/2+2 -> 3) = 4.
+    /// Will: Fighter3 poor (3/3 = 1) + Rogue3 poor (3/3 = 1) = 2.
     #[test]
     fn fighter3_rogue3_base_attack_bonus_and_saves_are_genuinely_computed() {
         let input = multiclass(FIGHTER_CLASS_ID, 3, ROGUE_CLASS_ID, 3);
@@ -90,8 +91,8 @@ mod multiclass_bab_save_stacking_generalization_tests {
         assert_eq!(
             computation.base_saves,
             BaseSaves { fortitude: 4, reflex: 4, will: 2 },
-            "Fighter 3 / Rogue 3 base saves must use PF1's sum-fractions-then-round-down-once \
-             multiclass rule: {computation:?}"
+            "Fighter 3 / Rogue 3 base saves round each class down, then add (ruling Q-5b): \
+             {computation:?}"
         );
     }
 
@@ -102,9 +103,10 @@ mod multiclass_bab_save_stacking_generalization_tests {
     /// Fighter special case.
     ///
     /// Wizard 4 (1/2 BAB): 4/2 = 2. Rogue 2 (3/4 BAB): floor(2*3/4) = 1. Summed: 3.
-    /// Fortitude: Wizard4 poor (4/3=1.333) + Rogue2 poor (2/3=0.667) = 2.0 -> 2.
-    /// Reflex: Wizard4 poor (4/3=1.333) + Rogue2 good (2/2+2=3.0) = 4.333 -> 4.
-    /// Will: Wizard4 good (4/2+2=4.0) + Rogue2 poor (2/3=0.667) = 4.667 -> 4.
+    /// Each class's save rounds down, then the classes add (STC-47 ruling Q-5b, decisions §7.6):
+    /// Fortitude: Wizard4 poor (4/3 -> 1) + Rogue2 poor (2/3 -> 0) = 1.
+    /// Reflex: Wizard4 poor (4/3 -> 1) + Rogue2 good (2/2+2 = 3) = 4.
+    /// Will: Wizard4 good (4/2+2 = 4) + Rogue2 poor (2/3 -> 0) = 4.
     #[test]
     fn wizard4_rogue2_base_attack_bonus_and_saves_are_genuinely_computed() {
         let input = multiclass(WIZARD_CLASS_ID, 4, ROGUE_CLASS_ID, 2);
@@ -120,7 +122,7 @@ mod multiclass_bab_save_stacking_generalization_tests {
         assert_eq!(computation.base_attack_bonus, 3, "{computation:?}");
         assert_eq!(
             computation.base_saves,
-            BaseSaves { fortitude: 2, reflex: 4, will: 4 },
+            BaseSaves { fortitude: 1, reflex: 4, will: 4 },
             "{computation:?}"
         );
     }
