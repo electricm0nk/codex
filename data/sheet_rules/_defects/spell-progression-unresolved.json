@@ -1,0 +1,7 @@
+[
+  "advanced_players_guide\u003aclass\u003ainquisitor\u003a KNOWN\u003a4+InquisitorKnownHack,2+InquisitorKnownHack at level 1\u003a \"4+InquisitorKnownHack\" is not an integer",
+  "ultimate_psionics\u003aclass\u003apsychic_fist\u003a KNOWN\u003a0,1*PsychicFistOwnManifesting at level 1\u003a \"1*PsychicFistOwnManifesting\" is not an integer",
+  "ultimate_psionics\u003aclass\u003asighted_seeker\u003a KNOWN\u003a0,1*SightedSeekerOwnManifesting at level 1\u003a \"1*SightedSeekerOwnManifesting\" is not an integer",
+  "ultimate_psionics\u003aclass\u003avitalist\u003a KNOWN\u003a0,VitalistPowersKnown at level 1\u003a \"VitalistPowersKnown\" is not an integer",
+  "ultimate_psionics\u003aclass\u003awar_mind\u003a KNOWN\u003a0,1*WarMindOwnManifesting at level 1\u003a \"1*WarMindOwnManifesting\" is not an integer"
+]

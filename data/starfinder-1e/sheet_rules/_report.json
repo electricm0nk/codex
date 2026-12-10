@@ -3,7 +3,7 @@
   "converted": 8582,
   "refused": 0,
   "rules_written": 11416,
-  "var_tables": 238,
+  "var_tables": 239,
   "by_kind": {
     "ability": {
       "records": 3296,
@@ -67,7 +67,7 @@
     }
   },
   "refused_by_token_type": {},
-  "degraded_records": 29,
+  "degraded_records": 28,
   "degraded_by_token_type": {
     "AUTO (FEAT)": 1,
     "BONUS\u003aHP|ALTHP (no Starfinder mapping-table term)": 2,
@@ -76,7 +76,7 @@
     "BONUS\u003aSkill": 1,
     "FORMULA\u003aidentifier DEFINEd nowhere (FighterLVL inside a function or under * /)": 1,
     "FORMULA\u003amalformed (parser refusals)": 8,
-    "FORMULA\u003avar(<export token>) (ENCUMBERANCE\u003a equipment/encumbrance state)": 2,
+    "FORMULA\u003avar(<export token>) (ENCUMBERANCE\u003a equipment/encumbrance state)": 1,
     "FORMULA\u003avar(SKILL.<name>.MISC)": 1,
     "MODIFYOTHER (compute role movement_speed SET is not a term this record adds)": 9,
     "unmapped\u003aGRANT": 6,

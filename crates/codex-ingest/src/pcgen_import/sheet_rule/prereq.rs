@@ -2,7 +2,7 @@
 //! `Situational`, `SYNTHESIS.md` C9). Each arm cites the mapping-table row it transcribes.
 
 use super::ctx::{split_top_level, RecordCtx, RuleLookup};
-use super::formula::{ability, cmp_expr, convert_formula};
+use super::formula::{ability, cmp_expr, convert_formula, integer_literal};
 use codex::rules_core::game_system::GameSystem;
 use codex::rules_core::sheet_rule::{Applies, Cmp, DeityRef, Expr, HeldFilter, Holdable, ProfRef, RuleId, SpellKind};
 
@@ -162,6 +162,30 @@ fn equipped_census_words(op: Cmp, phrase: &str, rhs: &Expr) -> Option<Applies> {
     }))
 }
 
+/// The words for `<load> <op> <n>`, PCGen's load numbered light 0, medium 1, heavy 2, overloaded 3.
+/// `None` for a set of loads these words do not name.
+fn load_words(op: Cmp, n: i32) -> Option<Applies> {
+    let allowed: Vec<i32> = (0..=3)
+        .filter(|l| match op {
+            Cmp::Eq => *l == n,
+            Cmp::Ne => *l != n,
+            Cmp::Lt => *l < n,
+            Cmp::Lte => *l <= n,
+            Cmp::Gt => *l > n,
+            Cmp::Gte => *l >= n,
+        })
+        .collect();
+    let words = match allowed.as_slice() {
+        [0] => "while carrying a light load",
+        [0, 1] => "while carrying no more than a medium load",
+        [0, 1, 2] => "while carrying no more than a heavy load",
+        [1] => "while carrying a medium load",
+        [2] => "while carrying a heavy load",
+        _ => return None,
+    };
+    Some(situational(words))
+}
+
 /// A gate as a 0/1 `Expr` for folding into an addend (row 19 / C17); `None` when the gate
 /// reads a held-set fact the arithmetic cannot express.
 pub fn applies_as_01(a: &Applies) -> Option<Expr> {
@@ -249,6 +273,14 @@ fn convert_pre(ctx: &mut RecordCtx, kind: &str, body: &str) -> Result<Applies, S
             }
             let mut terms = Vec::new();
             for pair in parts.chunks(2) {
+                // The character's load the sheet does not hold: print the gate's words
+                // (Fast Movement, `PREVARLT:ENCUMBERANCE,2,...`, `cr_abilities_class.lst:420`).
+                if matches!(pair[0].trim().to_ascii_uppercase().as_str(), "ENCUMBERANCE" | "ENCUMBRANCE")
+                    && let Some(words) = integer_literal(pair[1].trim()).and_then(|n| load_words(op, n))
+                {
+                    terms.push(words);
+                    continue;
+                }
                 // An equipped-item census the sheet does not hold: print the gate's words
                 // rather than refuse the row it sits on (`equipped_census_phrase`).
                 if let Some(phrase) = equipped_census_phrase(pair[0].trim())
@@ -816,7 +848,27 @@ fn names_own_row(ctx: &RecordCtx, category: &str, name: &str) -> bool {
 
 /// [`resolve_holdable_rule`], plus the `(base, option)` a parameterised `<Base> (<Option>)` name
 /// carried when only its base resolved (`None` for a name that resolved whole, or did not resolve).
-fn resolve_holdable_rule_with_option(ctx: &mut RecordCtx, category: &str, name: &str) -> (Holdable, Option<(String, String)>) {
+/// `<Base> (<Option>)` or `<Base>(<Option>)` -> `(base, option)`, the option being the whole last
+/// parenthesised group, its own parentheses kept (`Improved Critical(Crossbow (Hand))` ->
+/// `Improved Critical`, `Crossbow (Hand)`; `ug_spells`' bow-aspect grant writes no space).
+pub(super) fn parameter_of(name: &str) -> Option<(&str, &str)> {
+    let body = name.trim().strip_suffix(')')?;
+    let mut depth = 0usize;
+    for (i, c) in body.char_indices().rev() {
+        match c {
+            ')' => depth += 1,
+            '(' if depth == 0 => {
+                let base = body[..i].trim_end();
+                return (!base.is_empty()).then(|| (base, body[i + 1..].trim()));
+            }
+            '(' => depth -= 1,
+            _ => {}
+        }
+    }
+    None
+}
+
+pub(super) fn resolve_holdable_rule_with_option(ctx: &mut RecordCtx, category: &str, name: &str) -> (Holdable, Option<(String, String)>) {
     match ctx.resolve_rule_checked(category, name) {
         RuleLookup::Found(id) => return (Holdable::Rule(id), None),
         RuleLookup::Ambiguous => {
@@ -828,9 +880,7 @@ fn resolve_holdable_rule_with_option(ctx: &mut RecordCtx, category: &str, name: 
     if names_own_row(ctx, category, name) {
         return (Holdable::Rule(ctx.record.id.clone()), None);
     }
-    if let Some((base, option)) = name.rsplit_once(" (")
-        && let Some(option) = option.strip_suffix(')')
-    {
+    if let Some((base, option)) = parameter_of(name) {
         match ctx.resolve_rule_checked(category, base) {
             RuleLookup::Found(id) => {
                 // Parameterised: the base rule, with the option the caller may gate on

@@ -518,7 +518,7 @@ impl PinnedTree {
         tree
     }
 
-    fn build_indexes(&mut self) {
+    pub(super) fn build_indexes(&mut self) {
         let mut mod_index: BTreeMap<(FileFamily, String, String), Vec<RowRef>> = BTreeMap::new();
         let mut base_index: BTreeMap<(FileFamily, String), RowRef> = BTreeMap::new();
         let mut keyed_index: BTreeMap<(FileFamily, String, String), RowRef> = BTreeMap::new();

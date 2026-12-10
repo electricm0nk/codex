@@ -11,7 +11,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use super::closure::{Closure, ClosureRowKind, PinnedTree};
 use super::ctx::{parse_bonus_type, slug, split_gates, split_top_level, CorpusIndex, RecordCtx, RecordRef, RuleLookup};
 use super::formula::{convert_formula, integer_literal};
-use super::prereq::{convert_pre_token, resolve_holdable_rule};
+use super::prereq::{convert_pre_token, resolve_holdable_rule, resolve_holdable_rule_with_option};
 use super::prose::{convert_desc_like, convert_labelled, convert_positional, decode_entities, expand_output_name, pi_hit, strip_editorial_not_implemented_markers};
 use super::table::{row_for_head, MapsTo};
 use super::weapon_membership::{self, WeaponMembershipIndex};
@@ -19,6 +19,16 @@ use codex::rules_core::game_system::GameSystem;
 use codex::rules_core::sheet_rule::*;
 
 pub const CONVERTER_VERSION: &str = "sheet_rule_convert/0.16.0";
+
+/// `Effect::FactDeclare` name on a rule that grants a feat with a target (`ABILITY:FEAT|AUTOMATIC|
+/// Improved Critical(Longbow)`): `<granted rule id>|<target as the source writes it>`. The grant
+/// edge itself names only the feat; this is where the target lives (STC-47 batch 1, row-id
+/// contract `feat.granted.<f>.<t>`).
+pub const GRANTED_RULE_OPTION_FACT: &str = "GrantedRuleOption";
+
+/// `Effect::FactDeclare` name on a class: the ability its spells read (`SPELLSTAT:WIS` -> `Wis`,
+/// the `Ability` name).
+pub const SPELL_STAT_FACT: &str = "SpellStat";
 
 /// The result of converting one record.
 #[derive(Debug, Default)]
@@ -1701,7 +1711,8 @@ pub fn convert_record(tree: &PinnedTree, index: &CorpusIndex, record: &RecordRef
     lines.extend(std::mem::take(&mut acc.sf_hop_pool_lines));
     // SD-37 E4.4: a Starfinder class's spell progression (`sf_spell_progression`), siblings of
     // their own pushed after every existing line, so no existing line's id, label or value moves.
-    if ctx.tree.system == GameSystem::Starfinder1e && record.kind == "class" {
+    // STC-47 batch 1: a Pathfinder class's `CAST:` / `KNOWN:` level lines lower the same way.
+    if record.kind == "class" {
         let class = super::ctx::own_class_id(record);
         match sf_spell_progression(closure, &class) {
             Ok(rows) => {
@@ -1724,7 +1735,8 @@ pub fn convert_record(tree: &PinnedTree, index: &CorpusIndex, record: &RecordRef
                     });
                 }
             }
-            Err(why) => ctx.defect("sf-spell-progression-unresolved", format!("{}: {why}", record.id)),
+            Err(why) if ctx.tree.system == GameSystem::Starfinder1e => ctx.defect("sf-spell-progression-unresolved", format!("{}: {why}", record.id)),
+            Err(why) => ctx.defect("spell-progression-unresolved", format!("{}: {why}", record.id)),
         }
     }
     let mut principal_also = std::mem::take(&mut acc.also);
@@ -2076,6 +2088,52 @@ fn convert_token(ctx: &mut RecordCtx, acc: &mut Acc, out: &mut Converted, key: &
                 for weapon in weapons {
                     acc.grants.push(Effect::FactDeclare { name: WEAPON_TREATED_AS_MARTIAL_FACT.to_string(), value: weapon });
                 }
+            }
+        }
+        // STC-47 batch 1: a Pathfinder item's `EQMOD:` names the equipment modifiers built into it
+        // (Celestial Armor's `Special Ability ~ +3 ~ Armor`, `cr_equip_arms_armor.lst:66`). Each
+        // modifier's armour bonus (`BONUS:COMBAT|AC|3|TYPE=ArmorEnhancement`, `cr_equipmods.lst:300`)
+        // is a line of the item, under the bonus's own gates. Its other rows (price, weight, check
+        // penalty) stay with the modifier: the item's own rows already state them.
+        "EQMOD" if ctx.tree.system == GameSystem::Pathfinder1e && ctx.record.kind == "equipment" => {
+            use super::closure::{tokenize_row, FileFamily};
+            for key in v.split('.').map(|k| k.split('|').next().unwrap_or_default().trim()).filter(|k| !k.is_empty()) {
+                let upper = key.to_ascii_uppercase();
+                let mut rows: Vec<_> = ctx.tree.keyed_index.get(&(FileFamily::EquipmentModifier, String::new(), upper.clone())).copied().into_iter().collect();
+                rows.extend(ctx.tree.mods_for(FileFamily::EquipmentModifier, "", &upper).iter().copied());
+                for r in rows {
+                    let (name, tokens) = tokenize_row(ctx.tree.row_text(r));
+                    for (_, bonus) in tokens.iter().filter(|(k, _)| k.trim() == "BONUS") {
+                        let (fields, gates) = split_gates(bonus);
+                        if fields.len() < 3 || !fields[0].trim().eq_ignore_ascii_case("COMBAT") || !fields[1].trim().eq_ignore_ascii_case("AC") {
+                            continue;
+                        }
+                        let line = gates_of(ctx, &gates, level_gate).and_then(|when| Ok((when, convert_formula(ctx, &fields[2])?)));
+                        match line {
+                            Ok((applies, expr)) => acc.lines.push(Line {
+                                seq: ctx.current_seq,
+                                suffix: Some(format!("bonus{}", acc.lines.len())),
+                                label: format!("{} ({})", ctx.record.name, name.trim()),
+                                value: SheetValue::Number(expr),
+                                also: Vec::new(),
+                                target: Some(BonusTarget::Ac),
+                                bonus_type: fields.iter().skip(3).find_map(|f| parse_bonus_type(f)),
+                                applies,
+                                prose: Vec::new(),
+                            }),
+                            Err(why) => ctx.defect("eqmod-armour-bonus-unconverted", format!("{}: {key}: {why}", ctx.record.id)),
+                        }
+                    }
+                }
+            }
+        }
+        // STC-47 batch 1: a Pathfinder class's `SPELLSTAT:<ability>` is the ability its spell DCs
+        // and concentration read, declared on the class (`SPELL_STAT_FACT`). A later row restates
+        // it. `SPELLSTAT:OTHER` (the ability is set elsewhere) names no ability and declares nothing.
+        "SPELLSTAT" if ctx.tree.system == GameSystem::Pathfinder1e && ctx.record.kind == "class" => {
+            acc.grants.retain(|e| !matches!(e, Effect::FactDeclare { name, .. } if name == SPELL_STAT_FACT));
+            if let Some(ab) = super::formula::ability(&v.to_ascii_uppercase()) {
+                acc.grants.push(Effect::FactDeclare { name: SPELL_STAT_FACT.to_string(), value: format!("{ab:?}") });
             }
         }
         // ---- identity / metadata rows ------------------------------------------------------
@@ -3000,7 +3058,12 @@ fn convert_token(ctx: &mut RecordCtx, acc: &mut Acc, out: &mut Converted, key: &
                     }
                     continue;
                 }
-                if let Holdable::Rule(id) = resolve_holdable_rule(ctx, &category, t) {
+                if let (Holdable::Rule(id), option) = resolve_holdable_rule_with_option(ctx, &category, t) {
+                    // A grant that names a target (`Improved Critical(Longbow)`): the edge holds
+                    // the feat, and this record declares which target it holds it for.
+                    if let Some((_, option)) = option {
+                        acc.grants.push(Effect::FactDeclare { name: GRANTED_RULE_OPTION_FACT.to_string(), value: format!("{id}|{option}") });
+                    }
                     if ctx.tree.system == GameSystem::Starfinder1e && nature == "AUTOMATIC" && matches!(by, Granter::Rule(_)) {
                         out.automatic_grants.push((id.clone(), Grant { by: by.clone(), when: when.clone() }));
                     }
@@ -3796,5 +3859,246 @@ mod firearm_line_tests {
         assert_eq!(misfire_line(&[("SPROP", "Misfire 1-3 (5 ft.)"), ("FUMBLERANGE", "1")]).as_deref(), Some(r#"[Text("1-3")]"#));
         assert_eq!(misfire_line(&[("FUMBLERANGE", "1"), ("SPROP", "Never needs to be reloaded, never misfires.")]), None);
         assert_eq!(misfire_line(&[("CONTAINS", "1|Firearm Bullet=1")]), None);
+    }
+}
+
+/// STC-47 batch 1 (packet B1): the tokens the casting, granted-feat and held-line packets read as
+/// data -- a feat granted with its target, an equipment modifier's armour bonus on the item that
+/// names it, a class's casting ability and its spell table, a speed bonus gated on load and
+/// armour, a hit-point bonus counted over held feats of a type, and an at-will spell.
+#[cfg(test)]
+mod token_lowering_tests {
+    use super::super::closure::{ClosureRow, LstFile};
+    use super::ability_type_selector_tests::{empty_tree, index_of, record};
+    use super::*;
+
+    fn row(tokens: &[(&str, &str)], kind: ClosureRowKind, level_gate: Option<u8>) -> ClosureRow {
+        ClosureRow { cite: "book/x.lst:1".into(), row: None, tokens: tokens.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect(), kind, level_gate }
+    }
+
+    fn convert(tree: &PinnedTree, index: &CorpusIndex, id: &str, rows: Vec<ClosureRow>) -> Converted {
+        let record = index.records.iter().find(|r| r.id == id).expect("record present");
+        convert_record(tree, index, record, &Closure { rows, ..Closure::default() })
+    }
+
+    fn of_kind(mut r: RecordRef, kind: &str) -> RecordRef {
+        r.kind = kind.into();
+        r
+    }
+
+    fn unresolved(c: &Converted) -> Vec<String> {
+        c.defects.get("unresolved-references").cloned().unwrap_or_default()
+    }
+
+    /// `ABILITY:FEAT|AUTOMATIC|Improved Critical(Longbow)` (the bow-aspect spell's grant, no space
+    /// before the target, a target that has its own parentheses): the feat is granted, and the
+    /// granting record declares the target the grant names -- never an unresolved reference.
+    #[test]
+    fn a_feat_granted_with_a_target_grants_the_feat_and_declares_the_target() {
+        let index = index_of(vec![
+            record("book:ability:aspect", "Aspect", "Internal", ""),
+            record("book:feat:improved_critical", "Improved Critical", "FEAT", "Combat"),
+            record("book:feat:weapon_focus", "Weapon Focus", "FEAT", "Combat"),
+        ]);
+        for (target, words) in [("Improved Critical(Longbow)", "Longbow"), ("Improved Critical(Crossbow (Hand))", "Crossbow (Hand)"), ("Weapon Focus (Longsword)", "Longsword")] {
+            let c = convert(&empty_tree(), &index, "book:ability:aspect", vec![row(&[("ABILITY", &format!("FEAT|AUTOMATIC|{target}"))], ClosureRowKind::Base, None)]);
+            let base = if target.starts_with("Weapon") { "book:feat:weapon_focus" } else { "book:feat:improved_critical" };
+            assert_eq!(c.grants_out.iter().map(|(id, g)| (id.as_str(), &g.by)).collect::<Vec<_>>(), [(base, &Granter::Rule("book:ability:aspect".into()))], "{target}");
+            let declared = Effect::FactDeclare { name: GRANTED_RULE_OPTION_FACT.into(), value: format!("{base}|{words}") };
+            assert!(c.rules[0].grants.contains(&declared), "{target}: {:?}", c.rules[0].grants);
+            assert!(unresolved(&c).is_empty(), "{target}: {:?}", unresolved(&c));
+        }
+        // A feat granted whole declares no target.
+        let c = convert(&empty_tree(), &index, "book:ability:aspect", vec![row(&[("ABILITY", "FEAT|AUTOMATIC|Weapon Focus")], ClosureRowKind::Base, None)]);
+        assert!(!c.rules[0].grants.iter().any(|e| matches!(e, Effect::FactDeclare { name, .. } if name == GRANTED_RULE_OPTION_FACT)), "{:?}", c.rules[0].grants);
+    }
+
+    fn tree_with(files: Vec<(&str, Vec<&str>)>) -> PinnedTree {
+        let mut tree = empty_tree();
+        tree.files = files
+            .into_iter()
+            .map(|(name, lines)| LstFile { rel_path: name.into(), book: "book".into(), family: super::super::closure::file_family(name), is_pfs: false, lines: lines.into_iter().map(str::to_string).collect() })
+            .collect();
+        tree.build_indexes();
+        tree
+    }
+
+    /// An item's `EQMOD:` names the equipment modifiers built into it (Celestial Armor:
+    /// `EQMOD:Material ~ Steel.Special Ability ~ +3 ~ Armor.Special Ability ~ Enhancement Cost|13100`,
+    /// `cr_equip_arms_armor.lst:66`). The modifier's armour bonus (`BONUS:COMBAT|AC|3|TYPE=ArmorEnhancement`,
+    /// `cr_equipmods.lst:300`) is a line of the item; its price and check-penalty rows are not.
+    #[test]
+    fn an_equipment_modifier_built_into_an_item_lends_the_item_its_armour_bonus() {
+        let tree = tree_with(vec![(
+            "book/cr_equipmods.lst",
+            vec![
+                "+3 (Enhancement to Armor)\tKEY:Special Ability ~ +3 ~ Armor\tTYPE:Armor\tPLUS:3\tPRETYPE:1,Armor\tBONUS:COMBAT|AC|3|TYPE=ArmorEnhancement\tBONUS:EQMARMOR|ACCHECK|1|TYPE=Enhancement\tBONUS:ITEMCOST|TYPE.ARMOR|1000",
+                "+2 (Enhancement to Shield)\tKEY:Special Ability ~ +2 ~ Shield\tTYPE:Shield\tPLUS:2\tBONUS:COMBAT|AC|2|TYPE=ShieldEnhancement",
+            ],
+        )]);
+        let index = index_of(vec![of_kind(record("book:equipment:celestial_armor", "Celestial Armor", "", "Armor.Light"), "equipment"), of_kind(record("book:equipment:a_shield", "A Shield", "", "Shield"), "equipment")]);
+        let armour = |c: &Converted| -> Vec<(String, String)> {
+            c.rules.iter().filter(|r| r.target == Some(BonusTarget::Ac)).map(|r| (r.bonus_type.as_ref().map(|t| t.name.clone()).unwrap_or_default(), format!("{:?}", r.value))).collect()
+        };
+        let c = convert(&tree, &index, "book:equipment:celestial_armor", vec![row(&[("EQMOD", "Material ~ Steel.Special Ability ~ +3 ~ Armor.Special Ability ~ Enhancement Cost|13100")], ClosureRowKind::Base, None)]);
+        assert_eq!(armour(&c), [("ArmorEnhancement".to_string(), "Number(Const(3))".to_string())]);
+        assert!(!c.rules.iter().any(|r| matches!(&r.target, Some(BonusTarget::Other(o)) if o.contains("accheck"))), "only the armour bonus is lent: {:?}", c.rules);
+        let c = convert(&tree, &index, "book:equipment:a_shield", vec![row(&[("EQMOD", "Special Ability ~ +2 ~ Shield")], ClosureRowKind::Base, None)]);
+        assert_eq!(armour(&c), [("ShieldEnhancement".to_string(), "Number(Const(2))".to_string())]);
+        // An item naming no modifier with an armour bonus lends none.
+        let c = convert(&tree, &index, "book:equipment:a_shield", vec![row(&[("EQMOD", "Material ~ Steel")], ClosureRowKind::Base, None)]);
+        assert!(armour(&c).is_empty());
+    }
+
+    /// `SPELLSTAT:WIS` on a class (`cr_classes.lst`, Cleric) is the ability its spell DCs and
+    /// concentration read: declared on the class record, not dropped as metadata.
+    /// `SPELLSTAT:OTHER` names no ability and declares nothing.
+    #[test]
+    fn a_class_declares_its_casting_ability() {
+        let index = index_of(vec![of_kind(record("book:class:cleric", "Cleric", "", ""), "class")]);
+        let c = convert(&empty_tree(), &index, "book:class:cleric", vec![row(&[("SPELLSTAT", "WIS")], ClosureRowKind::Base, None)]);
+        assert!(c.rules[0].grants.contains(&Effect::FactDeclare { name: SPELL_STAT_FACT.into(), value: "Wis".into() }), "{:?}", c.rules[0].grants);
+        let c = convert(&empty_tree(), &index, "book:class:cleric", vec![row(&[("SPELLSTAT", "OTHER")], ClosureRowKind::Base, None)]);
+        assert!(!c.rules[0].grants.iter().any(|e| matches!(e, Effect::FactDeclare { name, .. } if name == SPELL_STAT_FACT)), "{:?}", c.rules[0].grants);
+    }
+
+    /// A Pathfinder class's level lines (`1 CAST:3,1 KNOWN:4,2`) lower to the same `SpellCell` /
+    /// `SpellsKnown` rows a Starfinder class's do: one row per spell level, its value stepping in
+    /// at the class level it changes, gated from the first level the column appears.
+    #[test]
+    fn a_pathfinder_class_lowers_its_cast_and_known_level_lines() {
+        let index = index_of(vec![of_kind(record("book:class:sorcerer", "Sorcerer", "", ""), "class")]);
+        let c = convert(
+            &empty_tree(),
+            &index,
+            "book:class:sorcerer",
+            vec![row(&[("HD", "6")], ClosureRowKind::Base, None), row(&[("CAST", "3,1"), ("KNOWN", "4,2")], ClosureRowKind::LevelLine, Some(1)), row(&[("CAST", "4,2"), ("KNOWN", "5,2")], ClosureRowKind::LevelLine, Some(2))],
+        );
+        let rows: Vec<(BonusTarget, String)> = c.rules.iter().filter(|r| matches!(r.target, Some(BonusTarget::SpellCell { .. } | BonusTarget::SpellsKnown { .. }))).map(|r| (r.target.clone().expect("target"), format!("{:?}", r.value))).collect();
+        let class = || "sorcerer".to_string();
+        assert_eq!(
+            rows.iter().map(|(t, _)| t.clone()).collect::<Vec<_>>(),
+            [BonusTarget::SpellCell { class: class(), level: 0 }, BonusTarget::SpellCell { class: class(), level: 1 }, BonusTarget::SpellsKnown { class: class(), level: 0 }, BonusTarget::SpellsKnown { class: class(), level: 1 }]
+        );
+        // Level-1 spells known: 2 at both levels, one constant.
+        assert_eq!(rows[3].1, "Number(Const(2))");
+        assert!(rows[0].1.contains("Const(3)") && rows[0].1.contains("ClassLevel(\"sorcerer\")"), "{}", rows[0].1);
+    }
+
+    /// Fast Movement's `BONUS:MOVEADD|TYPE=Walk|10|PREVARLT:ENCUMBERANCE,2,var("COUNT[EQTYPE.ARMOR.EQUIPPED.IS.HEAVY]"),1`
+    /// (`cr_abilities_class.lst:420`): a +10 walk speed row whose load and armour gate prints as
+    /// words, never a record that converts to its description only.
+    #[test]
+    fn a_speed_bonus_gated_on_load_and_armour_is_a_speed_row() {
+        let index = index_of(vec![record("book:class_feature:fast_movement", "Fast Movement", "Special Ability", "")]);
+        let c = convert(&empty_tree(), &index, "book:class_feature:fast_movement", vec![row(&[("BONUS", "MOVEADD|TYPE=Walk|10|PREVARLT:ENCUMBERANCE,2,var(\"COUNT[EQTYPE.ARMOR.EQUIPPED.IS.HEAVY]\"),1")], ClosureRowKind::Base, None)]);
+        let speed: Vec<&SheetRule> = c.rules.iter().filter(|r| r.target == Some(BonusTarget::Speed("Walk".into()))).collect();
+        assert_eq!(speed.len(), 1, "{:?}", c.rules);
+        assert_eq!(speed[0].value, SheetValue::Number(Expr::Const(10)));
+        let gate = format!("{:?}", speed[0].applies);
+        assert!(gate.contains("while carrying no more than a medium load") && gate.contains("while wearing no heavy armor"), "{gate}");
+        for (pre, words) in [("PREVAREQ:ENCUMBERANCE,0", "while carrying a light load"), ("PREVARLT:ENCUMBERANCE,1", "while carrying a light load"), ("PREVARLTEQ:ENCUMBERANCE,1", "while carrying no more than a medium load")] {
+            let c = convert(&empty_tree(), &index, "book:class_feature:fast_movement", vec![row(&[("BONUS", &format!("MOVEADD|TYPE=Walk|10|{pre}"))], ClosureRowKind::Base, None)]);
+            let gate = c.rules.iter().find(|r| r.target.is_some()).map(|r| format!("{:?}", r.applies)).unwrap_or_default();
+            assert!(gate.contains(words), "{pre}: {gate}");
+        }
+    }
+
+    /// Psionic Body's `BONUS:HP|CURRENTMAX|2*COUNT[FEATTYPE=Psionic]` (`up_feats.lst:249`): +2 hit
+    /// points per held feat typed Psionic, a hit-point row over a held count.
+    #[test]
+    fn a_hit_point_bonus_counted_over_held_feats_of_a_type_is_a_hit_point_row() {
+        let index = index_of(vec![record("book:feat:psionic_body", "Psionic Body", "FEAT", "Psionic")]);
+        let c = convert(&empty_tree(), &index, "book:feat:psionic_body", vec![row(&[("BONUS", "HP|CURRENTMAX|2*COUNT[FEATTYPE=Psionic]")], ClosureRowKind::Base, None)]);
+        let hp: Vec<&SheetRule> = c.rules.iter().filter(|r| r.target == Some(BonusTarget::Hp)).collect();
+        assert_eq!(hp.len(), 1, "{:?}", c.rules);
+        let value = format!("{:?}", hp[0].value);
+        assert!(value.contains("Const(2)") && value.contains("HeldCount { pool: \"feat\", filter: Tag(\"Psionic\") }"), "{value}");
+    }
+
+    /// `SPELLS:Magic Item|TIMES=ATWILL|CASTERLEVEL=1|Feather Fall`: an at-will use keeps its words
+    /// (no count of uses) and its caster level; `TIMEUNIT=Constant` prints Constant. The pinned
+    /// oracle's at-will rows state no other time unit than Day and Constant.
+    #[test]
+    fn an_at_will_spell_keeps_its_words_and_caster_level() {
+        let index = index_of(vec![of_kind(record("book:equipment:ring", "Ring", "", "Ring"), "equipment")]);
+        for (spells, words) in [("Magic Item|TIMES=ATWILL|CASTERLEVEL=1|Feather Fall", "At will"), ("Magic Item|TIMES=ATWILL|TIMEUNIT=Day|CASTERLEVEL=1|Feather Fall", "At will"), ("Magic Item|TIMES=ATWILL|TIMEUNIT=Constant|CASTERLEVEL=1|Feather Fall", "Constant")] {
+            let c = convert(&empty_tree(), &index, "book:equipment:ring", vec![row(&[("SPELLS", spells)], ClosureRowKind::Base, None)]);
+            // One line is the record's own principal.
+            let line = c.rules.iter().find(|r| r.also.iter().any(|(role, _)| *role == ValueRole::CasterLevel)).unwrap_or_else(|| panic!("{spells}: {:?}", c.rules));
+            assert_eq!(line.value, SheetValue::Text, "{spells}");
+            assert!(format!("{:?}", line.prose).contains(words), "{spells}: {:?}", line.prose);
+            assert!(!line.also.iter().any(|(role, _)| matches!(role, ValueRole::Uses { .. })), "{spells}: no count of uses");
+            assert!(line.also.iter().any(|(role, v)| *role == ValueRole::CasterLevel && *v == SheetValue::Number(Expr::Const(1))), "{spells}: {:?}", line.also);
+        }
+    }
+}
+
+/// STC-47 batch 1 (packet B1): the regenerated Pathfinder package (`sheet_rule_convert --write`,
+/// kept fresh by `--check`) carries the rows `token_lowering_tests` lower, on the records the
+/// difference table names.
+#[cfg(test)]
+mod token_lowering_package_tests {
+    use super::{GRANTED_RULE_OPTION_FACT, SPELL_STAT_FACT};
+    use codex::rules_core::sheet_rule::{BonusTarget, Effect, Expr, Granter, SheetRule, SheetValue};
+
+    fn rules(rel: &str) -> Vec<SheetRule> {
+        let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data/sheet_rules").join(rel);
+        serde_json::from_str(&std::fs::read_to_string(&path).unwrap_or_else(|e| panic!("{}: {e}", path.display()))).expect("parses")
+    }
+
+    fn targeted<'a>(rules: &'a [SheetRule], target: &BonusTarget) -> Vec<&'a SheetRule> {
+        rules.iter().filter(|r| r.target.as_ref() == Some(target)).collect()
+    }
+
+    #[test]
+    fn the_bow_aspect_grants_improved_critical_for_each_bow_it_names() {
+        let aspect = rules("advanced_players_guide/ability/spell_aspect_of_the_falcon.json");
+        let targets: Vec<String> = aspect
+            .iter()
+            .flat_map(|r| &r.grants)
+            .filter_map(|e| match e {
+                Effect::FactDeclare { name, value } if name == GRANTED_RULE_OPTION_FACT => value.strip_prefix("core_rulebook:feat:improved_critical|").map(str::to_string),
+                _ => None,
+            })
+            .collect();
+        for bow in ["Longbow", "Crossbow (Hand)", "Crossbow (Heavy)", "Crossbow (Light)"] {
+            assert!(targets.iter().any(|t| t == bow), "{bow}: {targets:?}");
+        }
+        let feat = rules("core_rulebook/feat/improved_critical.json");
+        assert!(feat[0].granted_by.iter().any(|g| g.by == Granter::Rule("advanced_players_guide:ability:spell_aspect_of_the_falcon".into())), "{:?}", feat[0].granted_by);
+    }
+
+    #[test]
+    fn celestial_armor_carries_its_plus_three_armour_enhancement() {
+        let armour = rules("core_rulebook/equipment/celestial_armor.json");
+        let ac = targeted(&armour, &BonusTarget::Ac);
+        assert_eq!(ac.iter().map(|r| (r.bonus_type.as_ref().map(|t| t.name.as_str()), &r.value)).collect::<Vec<_>>(), [(Some("ArmorEnhancement"), &SheetValue::Number(Expr::Const(3)))]);
+    }
+
+    #[test]
+    fn fast_movement_and_psionic_body_are_bonus_rows() {
+        let fast = rules("core_rulebook/class_feature/barbarian_fast_movement.json");
+        let speed = targeted(&fast, &BonusTarget::Speed("Walk".into()));
+        assert_eq!(speed.iter().map(|r| &r.value).collect::<Vec<_>>(), [&SheetValue::Number(Expr::Const(10))]);
+        let body = rules("ultimate_psionics/feat/psionic_body.json");
+        let hp = targeted(&body, &BonusTarget::Hp);
+        assert_eq!(hp.len(), 1, "{body:?}");
+        assert!(format!("{:?}", hp[0].value).contains("HeldCount { pool: \"feat\", filter: Tag(\"Psionic\") }"), "{:?}", hp[0].value);
+    }
+
+    /// Sorcerer, `cr_classes.lst:246` on: `1 CAST:0,3 KNOWN:4,2` ... `4 CAST:0,6,3`; Cleric `SPELLSTAT:WIS`.
+    #[test]
+    fn a_pathfinder_class_carries_its_spell_table_and_casting_ability() {
+        let sorcerer = rules("core_rulebook/class/sorcerer.json");
+        let cell = |level| targeted(&sorcerer, &BonusTarget::SpellCell { class: "sorcerer".into(), level });
+        assert!(cell(0).is_empty(), "the 0-level column is 0 at every level: no per-day row");
+        assert!(format!("{:?}", cell(1)[0].value).starts_with("Number(Sum([Const(3)"), "{:?}", cell(1)[0].value);
+        assert!(format!("{:?}", cell(2)[0].applies).contains("Const(4)"), "2nd-level spells from sorcerer 4: {:?}", cell(2)[0].applies);
+        for level in 0..=9 {
+            assert_eq!(targeted(&sorcerer, &BonusTarget::SpellsKnown { class: "sorcerer".into(), level }).len(), 1, "known level {level}");
+        }
+        let cleric = rules("core_rulebook/class/cleric.json");
+        assert!(cleric.iter().flat_map(|r| &r.grants).any(|e| *e == Effect::FactDeclare { name: SPELL_STAT_FACT.into(), value: "Wis".into() }));
     }
 }
