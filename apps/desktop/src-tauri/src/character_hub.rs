@@ -12676,8 +12676,11 @@ mod tests {
         let package = codex::rules_core::sheet_rule_package::package().as_ref().expect("package");
         let roster = build_race_creation_roster();
         let monsters: Vec<&RaceCreationChassisDto> = roster.races.iter().filter(|race| race.monster).collect();
-        let withheld = roster.diagnostics.iter().filter(|line| line.starts_with(MONSTER_RACE_WITHHELD)).count();
-        println!("monster races offered: {}; withheld: {withheld}", monsters.len());
+        let mut withheld: BTreeMap<&str, usize> = BTreeMap::new();
+        for line in roster.diagnostics.iter().filter(|line| line.starts_with(MONSTER_RACE_WITHHELD)) {
+            *withheld.entry(line.rsplit(": ").next().unwrap_or(line)).or_default() += 1;
+        }
+        println!("monster races offered: {}; withheld by reason: {withheld:?}", monsters.len());
         assert!(monsters.len() > 1000, "the monster roster is the generic pass, not a hand list: {}", monsters.len());
         let mut disagreements = Vec::new();
         for race in &monsters {
