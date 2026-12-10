@@ -618,6 +618,26 @@ mod tests {
         assert_eq!(buckler.base_item.as_deref(), Some("Light Wooden Shield (Base)"));
     }
 
+    /// A legacy `item:<slug>` minted from a record's old name still answers after the record took
+    /// PCGen's name (`Mug (Clay)` now reads `Mug, Clay`): the slug falls back to the identity it
+    /// normalizes from, at the price it resolved to before the rename.
+    #[test]
+    fn a_legacy_item_slug_still_resolves_after_its_record_is_renamed() {
+        use crate::rules_core::corpus_loader::{load_equipment_corpus, BookCorpusRoot};
+        let roots = [BookCorpusRoot { book_id: "core_rulebook", dir: std::path::Path::new("data/corpus/core_rulebook") }];
+        let corpus = load_equipment_corpus(&roots);
+        for (slug, identity, cost) in [
+            ("item:mug", "Mug (Clay)", Some(0.02)),
+            ("item:scroll_case", "Scroll Case", Some(1.0)),
+            ("item:sling_bullet", "Sling Bullet (Base)", Some(0.01)),
+            ("item:studded_leather", "Studded Leather", None),
+        ] {
+            assert_eq!(equipment_cost_gp_headless_resolve(slug), cost, "price of {slug}");
+            let record = equipment_converted_resolve(slug, &corpus).unwrap_or_else(|| panic!("{slug} resolves"));
+            assert_eq!(record.identity, identity, "record of {slug}");
+        }
+    }
+
     #[test]
     fn equipment_cost_gp_headless_resolve_finds_a_real_item_by_the_legacy_item_prefix() {
         assert_eq!(equipment_cost_gp_headless_resolve("item:longsword"), Some(15.0));
