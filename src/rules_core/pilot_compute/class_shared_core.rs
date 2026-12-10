@@ -1829,9 +1829,10 @@ pub fn compute_pilot_base_chassis(input: &CharacterInput) -> PilotBaseChassisCom
     // known, so the "unrecognized class" fallback below stands down for it.
     // The `0`s it substitutes stay gated: that rule id is claim-blocking and
     // `contract::printed_sheet_cell_map` blocks the chassis cells on it.
-    let prestige_alone = diagnostics
-        .iter()
-        .any(|d| d.id == PRESTIGE_REQUIRES_BASE_CLASS_LEVELS_DIAGNOSTIC_ID);
+    // STC-47 E5.1: a monster class the race does not grant stands it down the same way.
+    let prestige_alone = diagnostics.iter().any(|d| {
+        d.id == PRESTIGE_REQUIRES_BASE_CLASS_LEVELS_DIAGNOSTIC_ID || d.id == MONSTER_CLASS_NOT_GRANTED_DIAGNOSTIC_ID
+    });
     let (base_attack_bonus, base_saves) = computed_chassis
             .unwrap_or_else(|| {
             if prestige_alone {

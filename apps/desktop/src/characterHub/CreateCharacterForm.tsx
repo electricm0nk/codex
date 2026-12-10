@@ -26,7 +26,7 @@ import {
   applyRacialAbilityAdjustments,
   composeCreateCharacterRequest,
 } from './composeCreateCharacterRequest';
-import { loadRaceRosterSurface, rosterErrorMessage, type RaceRosterSurface } from './raceRoster';
+import { loadRaceRosterSurface, raceOptionGroups, rosterErrorMessage, type RaceRosterSurface } from './raceRoster';
 import { ensureClassRosterLoaded, useClassCatalog } from './classRoster';
 import { LevelsPanel } from './LevelsPanel';
 import { LevelGainsPanel, loadLevelFeatures, type LevelFeaturesState } from './panels/LevelGains';
@@ -336,6 +336,8 @@ export function CreateCharacterFields(props: {
   const [displayLabel, setDisplayLabel] = useState('');
   const [playerName, setPlayerName] = useState('');
   const [raceId, setRaceId] = useState(races[0].id);
+  const [raceFilter, setRaceFilter] = useState('');
+  const raceGroups = raceOptionGroups(races, raceFilter, raceId);
   // The character's levels, one entry per level in the order they were added (see levelsModel.ts).
   const [levels, setLevels] = useState<CreationLevel[]>([]);
   const [abilityScores, setAbilityScores] = useState({ ...DEFAULT_ABILITY_SCORES });
@@ -1027,12 +1029,31 @@ export function CreateCharacterFields(props: {
                 <label style={LABEL_STYLE} htmlFor="character-race">
                   Race
                 </label>
+                <input
+                  type="search"
+                  aria-label="Filter races"
+                  title="Filter races and monsters by name"
+                  style={INPUT_STYLE}
+                  value={raceFilter}
+                  onChange={(event) => setRaceFilter(event.target.value)}
+                />
                 <select id="character-race" style={INPUT_STYLE} value={raceId} onChange={(event) => handleRaceChange(event.target.value)}>
-                  {races.map((option) => (
-                    <option key={option.id} value={option.id}>
-                      {option.label} ({option.book})
-                    </option>
-                  ))}
+                  <optgroup label="Races">
+                    {raceGroups.races.map((option) => (
+                      <option key={option.id} value={option.id}>
+                        {option.label} ({option.book})
+                      </option>
+                    ))}
+                  </optgroup>
+                  {raceGroups.monsters.length > 0 && (
+                    <optgroup label="Monster">
+                      {raceGroups.monsters.map((option) => (
+                        <option key={option.id} value={option.id}>
+                          {option.label} ({option.book})
+                        </option>
+                      ))}
+                    </optgroup>
+                  )}
                 </select>
               </div>
             </div>

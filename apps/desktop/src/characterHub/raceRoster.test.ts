@@ -18,6 +18,7 @@
 
 import {
   RACE_BODY_PROFILES,
+  raceOptionGroups,
   raceOptionsFromChassis,
   type RaceCreationChassisDto,
 } from './raceRoster';
@@ -35,6 +36,7 @@ function chassis(overrides: Partial<RaceCreationChassisDto> = {}): RaceCreationC
     baseSpeedFt: 30,
     abilityAdjustments: { dexterity: 4, strength: -2, charisma: -2 },
     floatingBonusPoints: 0,
+    monster: false,
     ...overrides,
   };
 }
@@ -143,12 +145,31 @@ function verifiesTheSheetReadsLandSpeedOffTheSameRosterToo() {
   assertEqual(deriveRaceTraits('race:kobold', roster).landSpeed, UNKNOWN_RACE_TRAIT, 'an un-rostered race claims no speed');
 }
 
+/**
+ * The monster races sit in their own group after the races, and one text filter narrows both
+ * groups by label -- without dropping the race already picked.
+ */
+function verifiesTheMonsterRacesAreOneGroupNarrowedByTheFilter() {
+  const roster = raceOptionsFromChassis([
+    chassis(),
+    chassis({ raceId: 'race:couatl', label: 'Couatl', book: 'B1', size: 'Large', monster: true }),
+    chassis({ raceId: 'race:naga (guardian)', label: 'Naga (Guardian)', book: 'B1', size: 'Large', monster: true }),
+  ]);
+  const all = raceOptionGroups(roster, '', 'race:goblin');
+  assertEqual(all.races.map((option) => option.id).join(','), 'race:goblin', 'the races group holds the races');
+  assertEqual(all.monsters.map((option) => option.id).join(','), 'race:couatl,race:naga (guardian)', 'the Monster group, in served order');
+  const narrowed = raceOptionGroups(roster, 'NAGA', 'race:goblin');
+  assertEqual(narrowed.monsters.map((option) => option.id).join(','), 'race:naga (guardian)', 'the filter reads the label in any case');
+  assertEqual(narrowed.races.map((option) => option.id).join(','), 'race:goblin', 'the picked race stays listed');
+}
+
 function main() {
   verifiesEveryServedRaceBecomesAnOfferedRaceVerbatim();
   verifiesARaceWithNoHandEnteredBodyProfileCarriesAnExplicitAbsence();
   verifiesTheHandEnteredBodyTableCoversTheSevenCoreRacesAndOnlyThose();
   verifiesTheSheetReadsSizeAndVisionOffTheSameRoster();
   verifiesTheSheetReadsLandSpeedOffTheSameRosterToo();
+  verifiesTheMonsterRacesAreOneGroupNarrowedByTheFilter();
   console.log('raceRoster: all assertions passed');
 }
 

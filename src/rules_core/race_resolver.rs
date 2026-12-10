@@ -104,6 +104,7 @@ use crate::rules_core::feat_effects::FeatDisplayValueDeltas;
 // run time. It renders the converted rule's own prose instead, through our own schema.
 use crate::rules_core::pilot_compute::resolved_prose::{self, DisplayValues, RenderedProse};
 use crate::rules_core::race_record::{CorpusRaceRecord, CorpusRaceTraitRecord, DeclaredMoveModes};
+use crate::rules_core::rules_catalog::monster_chassis::MonsterStatBlock;
 use crate::rules_core::settled_corpus;
 use crate::rules_core::shape_b_v1::{validate_license, CorpusRecordV1, CorpusSource};
 use crate::rules_core::size::SizeCategory;
@@ -1363,18 +1364,73 @@ pub fn race_size_for_race_token(race_id: &str) -> Option<SizeCategory> {
         .or_else(|| monster_race(needle)?.size.and_then(SizeCategory::from_base_size_code))
 }
 
-/// STC-47 E5.1: the creature a loose race identifier names (`race:naga (guardian)`, matched by
-/// name in any case), from the package's monster tables -- a monster race is a race. Two books
-/// stating one name answer with the lexicographically first book, the rule the converted
-/// package's `find` applies, so the size and the racial hit dice come from one printing.
-pub fn monster_race(race_id: &str) -> Option<&'static crate::rules_core::rules_catalog::monster_chassis::MonsterStatBlock> {
+/// STC-47 E5.1: the creature a loose race identifier names (`race:naga (guardian)`), from the
+/// package's monster tables -- a monster race is a race. See [`monster_race_row`].
+pub fn monster_race(race_id: &str) -> Option<&'static MonsterStatBlock> {
+    monster_race_row(race_id).map(|row| row.monster)
+}
+
+/// One monster table row, with the two names of its book.
+#[derive(Debug, Clone, Copy)]
+pub struct MonsterRaceRow {
+    /// The book's corpus directory (`MonsterBook::corpus_book`), what `book_code` reads.
+    pub corpus_book: &'static str,
+    /// The book's data folder (the first path segment of its table), the book of its converted
+    /// records' rule ids.
+    pub data_book: &'static str,
+    pub monster: &'static MonsterStatBlock,
+}
+
+/// Every row of every monster table, in table order, each with its book's two names.
+pub fn monster_race_rows() -> impl Iterator<Item = MonsterRaceRow> {
+    use crate::rules_core::rules_catalog::monster_chassis::MONSTER_BOOKS;
+    use crate::rules_core::rules_data_package::MonsterBookIndexRow;
+    // `MONSTER_BOOKS` is built from these index rows, one book per row, in this order.
+    let index = crate::rules_core::rules_catalog::rows::<MonsterBookIndexRow>("monster_chassis/MONSTER_BOOKS");
+    MONSTER_BOOKS.iter().zip(index).flat_map(|(book, row)| {
+        let data_book = row.monsters.split('/').next().unwrap_or(row.corpus_book);
+        book.monsters.iter().map(move |monster| MonsterRaceRow { corpus_book: book.corpus_book, data_book, monster })
+    })
+}
+
+/// The monster row a loose race identifier names, matched by the row's `key` in any case (the
+/// converted record's slug is the key's, never the display name's). Two books stating one key
+/// answer with the book whose data folder sorts first -- the rule `SheetRulePackage::find`
+/// applies -- so the size and the racial hit dice come from one printing.
+pub fn monster_race_row(race_id: &str) -> Option<MonsterRaceRow> {
     let needle = race_id.trim();
     let needle = needle.strip_prefix("race:").unwrap_or(needle);
-    crate::rules_core::rules_catalog::monster_chassis::MONSTER_BOOKS
-        .iter()
-        .filter_map(|book| book.monsters.iter().find(|m| m.name.eq_ignore_ascii_case(needle)).map(|m| (book.corpus_book, m)))
-        .min_by_key(|(book, _)| *book)
-        .map(|(_, monster)| monster)
+    monster_race_rows().filter(|row| row.monster.key.eq_ignore_ascii_case(needle)).min_by_key(|row| row.data_book)
+}
+
+/// A monster race resolved the way [`RaceCorpus::resolve`] resolves a race: size, type and land
+/// speed from its table row. It holds no racial traits (its abilities are its record's, not a
+/// race trait list), so `traits` is empty and every override source is its own row.
+pub fn resolve_monster_race(race_id: &str) -> Option<ResolvedRace> {
+    Some(monster_race_resolved(monster_race_row(race_id)?))
+}
+
+/// [`resolve_monster_race`] of a row already in hand.
+pub fn monster_race_resolved(row: MonsterRaceRow) -> ResolvedRace {
+    let size = row.monster.size.and_then(SizeCategory::from_base_size_code);
+    let walk = row.monster.speeds.iter().find(|speed| speed.mode.eq_ignore_ascii_case("Walk")).and_then(|speed| i32::try_from(speed.feet).ok());
+    ResolvedRace {
+        race_key: row.monster.key.to_owned(),
+        name: row.monster.name.to_owned(),
+        book_id: row.corpus_book.to_owned(),
+        size,
+        chassis_size: size,
+        size_source: if size.is_some() { SizeSource::Chassis } else { SizeSource::Unknown },
+        race_type: row.monster.race_type.map(str::to_owned),
+        chassis_walk_speed_ft: walk,
+        walk_speed_ft: walk,
+        speed_source: if walk.is_some() { SpeedSource::Chassis } else { SpeedSource::Unknown },
+        traits: Vec::new(),
+        fired_flags: Vec::new(),
+        suppressions: Vec::new(),
+        unmatched_selections: Vec::new(),
+        inert_flags: Vec::new(),
+    }
 }
 
 

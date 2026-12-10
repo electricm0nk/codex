@@ -548,6 +548,11 @@ const COMBAT_BASELINE_UNSUPPORTED_DIAGNOSTIC_ID: &str = "combat.baseline_unsuppo
 const PRESTIGE_REQUIRES_BASE_CLASS_LEVELS_DIAGNOSTIC_ID: &str =
     "prestige_class.requires_base_class_levels";
 
+/// STC-47 E5.1: a monster class the race does not grant (`compute_class_chassis`). Like the
+/// prestige id it replaces `class_chassis.unsupported` and leaves the chassis at an unreal `0`,
+/// so every chassis-dependent cell is gated on it the same way.
+const MONSTER_CLASS_NOT_GRANTED_DIAGNOSTIC_ID: &str = "class_chassis.monster_class_not_granted";
+
 /// A single row of the printed PF1 character sheet
 /// (`technical-design.md` §1.1 "Cells"): a stable cell id and the value
 /// resolved from exactly one named `PilotReceipt` field. The GUI cannot
@@ -665,7 +670,8 @@ fn diagnostic_blocking(receipt: &PilotReceipt, diagnostic_id: &str) -> bool {
 /// only via `receipt.equipment_effects.spell_failure_chance` directly.
 pub fn printed_sheet_cell_map(receipt: &PilotReceipt) -> Vec<PrintedSheetCell> {
     let chassis_unsupported = diagnostic_blocking(receipt, CLASS_CHASSIS_UNSUPPORTED_DIAGNOSTIC_ID)
-        || diagnostic_blocking(receipt, PRESTIGE_REQUIRES_BASE_CLASS_LEVELS_DIAGNOSTIC_ID);
+        || diagnostic_blocking(receipt, PRESTIGE_REQUIRES_BASE_CLASS_LEVELS_DIAGNOSTIC_ID)
+        || diagnostic_blocking(receipt, MONSTER_CLASS_NOT_GRANTED_DIAGNOSTIC_ID);
     let total_save_unsupported = diagnostic_blocking(receipt, TOTAL_SAVE_UNSUPPORTED_DIAGNOSTIC_ID);
     let combat_baseline_unsupported =
         diagnostic_blocking(receipt, COMBAT_BASELINE_UNSUPPORTED_DIAGNOSTIC_ID);

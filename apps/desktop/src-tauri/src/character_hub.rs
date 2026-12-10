@@ -12,7 +12,7 @@
 //! today; every other class/level combination returns real claim-blocking
 //! diagnostics from the engine, verbatim.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 use std::sync::OnceLock;
 
@@ -3741,8 +3741,14 @@ fn land_speed_feet(base: i32, worn_feet: Option<i16>, worn_percent: Option<i16>)
 /// down, never below 0.
 fn land_speed_row(race_id: &str, worn_feet: Option<i16>, worn_percent: Option<i16>) -> Option<ExplanationDto> {
     let corpus = crate::race_catalog::race_corpus().as_ref().ok()?;
-    let race_key = corpus.resolve_key(race_id)?;
-    let base = race_creation_chassis(&corpus.resolve(race_key, &[])?).ok()?.base_speed_ft;
+    let (race_key, base) = match corpus.resolve_key(race_id) {
+        Some(race_key) => (race_key.to_owned(), race_creation_chassis(&corpus.resolve(race_key, &[])?).ok()?.base_speed_ft),
+        // STC-47 E5.1: a monster race's land speed is its table row's.
+        None => {
+            let monster = codex::rules_core::race_resolver::resolve_monster_race(race_id)?;
+            (monster.name, monster.walk_speed_ft?)
+        }
+    };
     let value = i16::try_from(land_speed_feet(base, worn_feet, worn_percent)).ok()?;
     let mut detail = format!("{race_key} base land speed {base} ft.");
     if let Some(moved) = worn_feet {
@@ -3762,7 +3768,20 @@ fn land_speed_row(race_id: &str, worn_feet: Option<i16>, worn_percent: Option<i1
 /// it moves that tier and the engine holds no tier to move (the feat's own row says so).
 fn push_swim_and_fly_rows(input: &CharacterInput, explanations: &mut Vec<ExplanationDto>) -> Option<String> {
     let corpus = crate::race_catalog::race_corpus().as_ref().ok()?;
-    let race_key = corpus.resolve_key(&input.chosen.race_id)?;
+    let Some(race_key) = corpus.resolve_key(&input.chosen.race_id) else {
+        // STC-47 E5.1: a monster race's other movement modes are its table row's, as stated.
+        let row = codex::rules_core::race_resolver::monster_race_row(&input.chosen.race_id)?;
+        for mode in ["swim", "fly", "climb"] {
+            let Some(speed) = row.monster.speeds.iter().find(|speed| speed.mode.eq_ignore_ascii_case(mode)) else { continue };
+            let Ok(value) = i16::try_from(speed.feet) else { continue };
+            explanations.push(ExplanationDto {
+                id: format!("speed.{mode}"),
+                value,
+                detail: format!("{} {mode} speed {} ft. (its creature row)", row.monster.name, speed.feet),
+            });
+        }
+        return None;
+    };
     let alternates = read_alternate_trait_keys(input);
     let race = corpus.resolve(race_key, &alternates.iter().map(String::as_str).collect::<Vec<_>>())?;
     let feat_row = |id: &str| explanations.iter().find(|row| row.id == id).map(|row| (row.id.clone(), row.value));
@@ -9182,6 +9201,10 @@ pub struct RaceCreationChassisDto {
     /// Points the player distributes freely — PF1's "+2 to one ability
     /// score" races. `0` for a race with no such pool.
     pub floating_bonus_points: u8,
+    /// STC-47 E5.1: a monster race (a creature of the monster tables, which holds its racial hit
+    /// dice as class levels), offered after the races; `false` for a race of the race corpus.
+    #[serde(default)]
+    pub monster: bool,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -9220,7 +9243,76 @@ fn race_creation_chassis(
         base_speed_ft: chassis.base_speed_ft,
         ability_adjustments: chassis.ability_adjustments,
         floating_bonus_points: chassis.floating_bonus_points,
+        monster: false,
     })
+}
+
+/// The words that open each roster diagnostic naming a monster race that is not offered.
+pub const MONSTER_RACE_WITHHELD: &str = "monster race withheld from character creation —";
+
+/// STC-47 E5.1: the monster races the roster offers after the races, in one generic pass over the
+/// package's monster tables (never one entry per creature by hand). A key the race corpus holds is
+/// a race (races win a shared key); a key two books state is offered once, from the printing the
+/// engine reads ([`codex::rules_core::race_resolver::monster_race_row`]). Each creature is offered
+/// only when everything the engine reads for it agrees: its size resolves in the size seam, and
+/// its converted record states its racial hit dice and the chassis gate accepts them. Every other
+/// creature is withheld and named.
+fn monster_race_roster(
+    race_keys: &BTreeSet<String>,
+    races: &mut Vec<RaceCreationChassisDto>,
+    diagnostics: &mut Vec<String>,
+) {
+    use codex::rules_core::pilot_compute::class_chassis_sheet_rules::{racial_class_level, racial_hit_dice};
+    use codex::rules_core::race_resolver::{monster_race_resolved, monster_race_rows, MonsterRaceRow};
+    // One row per key, in first-seen table order: the printing whose data folder sorts first, the
+    // same choice `monster_race_row` makes for one key.
+    let mut order: Vec<String> = Vec::new();
+    let mut chosen_rows: BTreeMap<String, MonsterRaceRow> = BTreeMap::new();
+    for row in monster_race_rows() {
+        let key = row.monster.key.to_lowercase();
+        if race_keys.contains(&key) {
+            continue;
+        }
+        match chosen_rows.get(&key) {
+            Some(held) if held.data_book <= row.data_book => {}
+            Some(_) => {
+                chosen_rows.insert(key, row);
+            }
+            None => {
+                order.push(key.clone());
+                chosen_rows.insert(key, row);
+            }
+        }
+    }
+    for key in order {
+        let chosen = chosen_rows[&key];
+        let race_id = format!("race:{key}");
+        let withhold = |reason: &str| format!("{MONSTER_RACE_WITHHELD} {}: {reason}", chosen.monster.key);
+        let resolved = monster_race_resolved(chosen);
+        if racial_hit_dice(&race_id).is_none() {
+            diagnostics.push(withhold("its converted record states no racial hit dice"));
+            continue;
+        }
+        if racial_class_level(&race_id).is_none() {
+            diagnostics.push(withhold("its racial hit dice name no Monster-tagged class with a chassis row at that count"));
+            continue;
+        }
+        let record_id = format!("{}:monster:{}", chosen.data_book, codex::rules_core::sheet_rule::slug(chosen.monster.key));
+        match codex::rules_core::race_creation::monster_race_creation_chassis(&resolved, chosen.monster.stat_adjustments, &record_id) {
+            Ok(chassis) => races.push(RaceCreationChassisDto {
+                race_id,
+                label: chosen.monster.name.to_owned(),
+                book: crate::race_catalog::book_code(&chassis.book_id),
+                size: format!("{:?}", chassis.size),
+                vision: chassis.vision,
+                base_speed_ft: chassis.base_speed_ft,
+                ability_adjustments: chassis.ability_adjustments,
+                floating_bonus_points: chassis.floating_bonus_points,
+                monster: true,
+            }),
+            Err(reason) => diagnostics.push(format!("{MONSTER_RACE_WITHHELD} {reason}")),
+        }
+    }
 }
 
 /// Builds the full creation roster from the real on-disk race corpus.
@@ -9259,6 +9351,10 @@ pub fn build_race_creation_roster() -> RaceCreationRosterResponse {
     // dropped.
     let book_rank = |book: &str| crate::race_catalog::RACE_CATALOG_BOOK_REGISTRY.books(GameSystem::Pathfinder1e).iter().position(|b| *b == book).unwrap_or(usize::MAX);
     races.sort_by(|a, b| book_rank(&a.book).cmp(&book_rank(&b.book)).then_with(|| a.label.cmp(&b.label)));
+
+    // STC-47 E5.1: then the monster races, in table order.
+    let race_keys: BTreeSet<String> = corpus.race_keys().iter().map(|key| key.to_lowercase()).collect();
+    monster_race_roster(&race_keys, &mut races, &mut diagnostics);
 
     RaceCreationRosterResponse { races, diagnostics }
 }
@@ -9715,13 +9811,15 @@ mod tests {
     #[test]
     fn creation_roster_offers_every_ingested_race_not_just_the_core_seven() {
         let roster = build_race_creation_roster();
+        // The monster races after them are their own population (STC-47 E5.1), withheld by name.
+        let race_diagnostics: Vec<&String> =
+            roster.diagnostics.iter().filter(|line| !line.starts_with(MONSTER_RACE_WITHHELD)).collect();
         assert!(
-            roster.diagnostics.is_empty(),
-            "a healthy checkout serves every race with no diagnostics: {:?}",
-            roster.diagnostics
+            race_diagnostics.is_empty(),
+            "a healthy checkout serves every race with no diagnostics: {race_diagnostics:?}"
         );
 
-        let ids: Vec<&str> = roster.races.iter().map(|race| race.race_id.as_str()).collect();
+        let ids: Vec<&str> = roster.races.iter().filter(|race| !race.monster).map(|race| race.race_id.as_str()).collect();
         assert_eq!(
             ids,
             vec![
@@ -10524,7 +10622,9 @@ mod tests {
             "the creation roster must never shrink below the 7 Core Rulebook races: {:?}",
             roster.diagnostics
         );
-        roster.races.into_iter().map(|race| race.race_id).collect()
+        // A monster race (STC-47 E5.1) is created with its racial hit dice first
+        // (`build_create_input`), never as a bare Fighter: its own test proves it.
+        roster.races.into_iter().filter(|race| !race.monster).map(|race| race.race_id).collect()
     }
     const FIGHTER_CLASS_ID: &str = "class:fighter";
 
@@ -12461,14 +12561,16 @@ mod tests {
     #[test]
     fn a_monster_race_holds_its_racial_hit_dice_as_class_levels() {
         use codex::rules_core::pilot_compute::class_chassis_sheet_rules;
-        // (race, class slug, racial hit dice, (base attack, Fort, Ref, Will)): the last four worked
-        // by hand from each class record's own `Expr` (a second implementation of the row).
-        let creatures = [
-            ("race:naga (guardian)", "aberration", 12_u8, (9, 4, 4, 8)),
-            ("race:couatl", "couatl_outsider", 12, (12, 4, 8, 8)),
-            ("race:dragon (gold)", "dragon", 8, (8, 6, 6, 6)),
+        // (race, class slug, racial hit dice, (base attack, Fort, Ref, Will), speeds): the four
+        // numbers worked by hand from each class record's own `Expr` (a second implementation of
+        // the row); the speeds read by hand from the creature's table row.
+        type Creature = (&'static str, &'static str, u8, (i16, i16, i16, i16), &'static [(&'static str, i16)]);
+        let creatures: [Creature; 3] = [
+            ("race:naga (guardian)", "aberration", 12_u8, (9, 4, 4, 8), &[("speed.land", 40)]),
+            ("race:couatl", "couatl_outsider", 12, (12, 4, 8, 8), &[("speed.land", 20), ("speed.fly", 60)]),
+            ("race:dragon (gold)", "dragon", 8, (8, 6, 6, 6), &[("speed.land", 60), ("speed.swim", 60)]),
         ];
-        for (race_id, class_slug, hit_dice, by_hand) in creatures {
+        for (race_id, class_slug, hit_dice, by_hand, speeds) in creatures {
             let (class_rule, levels) = class_chassis_sheet_rules::racial_hit_dice(race_id)
                 .unwrap_or_else(|| panic!("{race_id}: its converted record states no racial hit dice"));
             assert_eq!((class_rule.as_str(), levels), (format!("bestiary:class:{class_slug}").as_str(), hit_dice), "{race_id}");
@@ -12490,8 +12592,15 @@ mod tests {
             let held: Vec<(&str, u8)> =
                 saved.character_input.chosen.class_levels.iter().map(|c| (c.class_id.as_str(), c.level)).collect();
             assert_eq!(held, [(class_id.as_str(), hit_dice)], "{race_id}");
+            assert_eq!(saved.character_input.chosen.race_id, race_id, "{race_id}: the saved race loads back as written");
             let loaded = load_saved_character_at_root(&root).expect("load");
             let snapshot = loaded.snapshot.as_ref().unwrap_or_else(|| panic!("{race_id}: {:?}", loaded.diagnostics));
+            for (id, feet) in speeds {
+                let row = loaded.explanations.iter().find(|row| row.id == *id);
+                assert_eq!(row.map(|row| row.value), Some(*feet), "{race_id}: {id} on the sheet");
+            }
+            let table = codex::rules_core::race_resolver::monster_race(race_id).expect("its table row");
+            assert_eq!(table.speeds.len(), speeds.len(), "{race_id}: every movement mode of its row is on the sheet");
             let row = class_chassis_sheet_rules::record("bestiary", class_slug)
                 .and_then(|record| record.row_at(hit_dice))
                 .unwrap_or_else(|| panic!("{class_slug}: no chassis row at {hit_dice}"));
@@ -12509,7 +12618,114 @@ mod tests {
             panic!("Naga (Guardian) with one Fighter level must save: {response:?}");
         };
         assert_eq!(summary.class_summary, "class:aberration:12,class:fighter:1");
+        let loaded = load_saved_character_at_root(&root).expect("load");
+        let snapshot = loaded.snapshot.as_ref().unwrap_or_else(|| panic!("mixed: {:?}", loaded.diagnostics));
+        // The fold of both rows: Aberration 12 (9) and Fighter 1 (1).
+        assert_eq!(snapshot.base_attack_bonus, 10, "mixed base attack");
         std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// The input of `request_for_class` with `class_levels` in place of its one class, racial
+    /// levels not added: what an imported or hand-edited file can hold.
+    fn monster_input(race_id: &str, class_levels: &[(&str, u8)]) -> CharacterInput {
+        let mut input = compose_character_input(&request_for_class(race_id, "class:fighter", 1));
+        input.chosen.class_levels =
+            class_levels.iter().map(|(class_id, level)| CharacterClassLevel { class_id: (*class_id).to_owned(), level: *level }).collect();
+        input
+    }
+
+    /// A monster class is not a free pick: held by a race that does not grant it, or at a count
+    /// its race does not state, alone or inside a mix, it is refused with its own named,
+    /// claim-blocking diagnostic -- never `class_chassis.unsupported`, and never a computed row.
+    #[test]
+    fn a_monster_class_the_race_does_not_grant_is_refused_by_name() {
+        const NOT_GRANTED: &str = "class_chassis.monster_class_not_granted";
+        let cases: [(&str, &[(&str, u8)]); 5] = [
+            ("race:human", &[("class:aberration", 12)]),
+            ("race:naga (guardian)", &[("class:aberration", 11)]),
+            ("race:naga (guardian)", &[("class:dragon", 12)]),
+            ("race:human", &[("class:aberration", 12), ("class:fighter", 1)]),
+            ("race:naga (guardian)", &[("class:aberration", 11), ("class:fighter", 1)]),
+        ];
+        for (race_id, levels) in cases {
+            let receipt = compute_pilot_with_corpus(&monster_input(race_id, levels), corpus_fixture_bundle());
+            let ids: Vec<&str> = receipt.base.diagnostics.iter().map(|d| d.id.as_str()).collect();
+            let named = receipt.base.diagnostics.iter().find(|d| d.id == NOT_GRANTED);
+            assert!(named.is_some_and(|d| d.claim_blocking), "{race_id} {levels:?}: {ids:?}");
+            if levels.len() == 1 {
+                assert!(!ids.contains(&"class_chassis.unsupported"), "{race_id} {levels:?}: the class is known: {ids:?}");
+            }
+        }
+        // The granted count alone computes, with no refusal.
+        let receipt = compute_pilot_with_corpus(&monster_input("race:naga (guardian)", &[("class:aberration", 12)]), corpus_fixture_bundle());
+        let ids: Vec<&str> = receipt.base.diagnostics.iter().map(|d| d.id.as_str()).collect();
+        assert!(!ids.contains(&NOT_GRANTED) && !ids.contains(&"class_chassis.unsupported"), "{ids:?}");
+        assert_eq!(receipt.base.base_attack_bonus, 9);
+    }
+
+    /// The monster roster, in one generic pass: every offered monster race agrees with itself
+    /// across the two sources the engine reads -- its table row (size, racial hit dice) and its
+    /// converted record (the `BaseSize` and `RacialHitDice` facts) -- and its id's slug is its
+    /// record's slug, from the printing the table row comes from. No race of the race corpus
+    /// states racial hit dice, so creating one of them is unchanged. Prints its counts.
+    #[test]
+    fn every_offered_monster_race_agrees_with_its_converted_record() {
+        use codex::rules_core::pilot_compute::class_chassis_sheet_rules::{racial_class_level, racial_hit_dice};
+        use codex::rules_core::race_resolver::monster_race_row;
+        use codex::rules_core::sheet_rule::{slug, split_rule_id, Effect};
+        let package = codex::rules_core::sheet_rule_package::package().as_ref().expect("package");
+        let roster = build_race_creation_roster();
+        let monsters: Vec<&RaceCreationChassisDto> = roster.races.iter().filter(|race| race.monster).collect();
+        let withheld = roster.diagnostics.iter().filter(|line| line.starts_with(MONSTER_RACE_WITHHELD)).count();
+        println!("monster races offered: {}; withheld: {withheld}", monsters.len());
+        assert!(monsters.len() > 1000, "the monster roster is the generic pass, not a hand list: {}", monsters.len());
+        let mut disagreements = Vec::new();
+        for race in &monsters {
+            let row = monster_race_row(&race.race_id).expect("table row");
+            let key = race.race_id.strip_prefix("race:").expect("race: id");
+            let record = package.find("monster", &slug(key)).or_else(|| package.find("race", &slug(key)));
+            let Some(record) = record else {
+                disagreements.push(format!("{}: no converted record of its slug", race.race_id));
+                continue;
+            };
+            let grants = &package.rule(record).expect("record").grants;
+            let fact = |fact: &str| grants.iter().find_map(|e| match e { Effect::FactDeclare { name, value } if name == fact => Some(value.clone()), _ => None });
+            if fact("BaseSize").as_deref() != row.monster.size {
+                disagreements.push(format!("{}: size {:?} in its row, {:?} on its record", race.race_id, row.monster.size, fact("BaseSize")));
+            }
+            let row_count = row.monster.monster_class.and_then(|token| token.rsplit_once(':')).and_then(|(_, n)| n.trim().parse::<u8>().ok());
+            let (_, record_count) = racial_hit_dice(&race.race_id).expect("offered, so stated");
+            if row_count != Some(record_count) {
+                disagreements.push(format!("{}: {row_count:?} racial hit dice in its row, {record_count} on its record", race.race_id));
+            }
+            if split_rule_id(record).0 != row.data_book && package.find("monster", &slug(key)).is_some() {
+                disagreements.push(format!("{}: its row is of {}, its record of {}", race.race_id, row.data_book, split_rule_id(record).0));
+            }
+            assert_eq!(codex::rules_core::race_resolver::race_size_for_race_token(&race.race_id).map(|s| format!("{s:?}")).as_deref(), Some(race.size.as_str()), "{}", race.race_id);
+            assert!(racial_class_level(&race.race_id).is_some(), "{}", race.race_id);
+        }
+        assert!(disagreements.is_empty(), "{} of {}: {disagreements:#?}", disagreements.len(), monsters.len());
+        for race in roster.races.iter().filter(|race| !race.monster) {
+            assert_eq!(racial_hit_dice(&race.race_id), None, "{} is a race: it holds no racial hit dice", race.race_id);
+        }
+    }
+
+    /// A monster class is never offered as a pick: the class creation roster holds none of the
+    /// Monster-tagged classes the monster races hold.
+    #[test]
+    fn no_class_picker_offers_a_monster_class() {
+        let monster_classes: BTreeSet<String> = build_race_creation_roster()
+            .races
+            .iter()
+            .filter(|race| race.monster)
+            .filter_map(|race| codex::rules_core::pilot_compute::class_chassis_sheet_rules::racial_class_level(&race.race_id))
+            .map(|(class_id, _)| class_id)
+            .collect();
+        assert!(monster_classes.len() >= 3, "{monster_classes:?}");
+        let offered = serde_json::to_string(&list_class_creation_roster()).expect("roster json");
+        for class_id in &monster_classes {
+            assert!(!offered.contains(&format!("\"{class_id}\"")), "{class_id} is offered as a class pick");
+        }
     }
 
     #[test]

@@ -278,6 +278,46 @@ pub fn race_creation_chassis(race: &ResolvedRace) -> Result<RaceCreationChassis,
     })
 }
 
+/// What a monster race's roster entry says for vision: the creature's senses are abilities of its
+/// record, which this chassis does not read, so it names that instead of printing `Normal`.
+pub const MONSTER_RACE_VISION: &str = "Not stated (the creature's own senses)";
+
+/// STC-47 E5.1: one monster race's creation chassis, from its table row
+/// ([`crate::rules_core::race_resolver::resolve_monster_race`]): size and land speed as for a
+/// race, the ability changes from the row's literal `BONUS:STAT` tokens (summed per ability, zero
+/// dropped), no floating pool. A creature whose row states no ability change is still offered:
+/// its scores are the ones the player sets. Refused, never defaulted, without a size or a land
+/// speed.
+pub fn monster_race_creation_chassis(
+    race: &ResolvedRace,
+    stat_adjustments: &[crate::rules_core::rules_catalog::companion_chassis::StatAdjustment],
+    record_id: &str,
+) -> Result<RaceCreationChassis, String> {
+    let size = race.size.ok_or_else(|| format!("{}: declares no readable creature size", race.race_key))?;
+    let base_speed_ft =
+        race.walk_speed_ft.ok_or_else(|| format!("{}: declares no readable base land speed", race.race_key))?;
+    let mut ability_adjustments = BTreeMap::new();
+    for adjustment in stat_adjustments {
+        let ability = STAT_CODE_TO_ABILITY
+            .iter()
+            .find(|(code, _)| code.eq_ignore_ascii_case(adjustment.ability))
+            .map(|(_, name)| *name)
+            .ok_or_else(|| format!("{}: names an unknown ability {}", race.race_key, adjustment.ability))?;
+        *ability_adjustments.entry(ability.to_owned()).or_insert(0) += adjustment.amount;
+    }
+    ability_adjustments.retain(|_, amount| *amount != 0);
+    Ok(RaceCreationChassis {
+        race_key: race.race_key.clone(),
+        book_id: race.book_id.clone(),
+        size,
+        vision: MONSTER_RACE_VISION.to_owned(),
+        base_speed_ft,
+        ability_adjustments,
+        floating_bonus_points: 0,
+        ability_adjustments_source_trait_key: record_id.to_owned(),
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

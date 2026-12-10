@@ -193,6 +193,9 @@ pub(crate) fn multiclass_member(
     let class_id = class_level.class_id.as_str();
     let level = class_level.level;
     let prestige = generic_class_chassis::is_prestige(class_id);
+    if monster_class_not_granted(input, class_id, level) {
+        return Err(blocking(MONSTER_CLASS_NOT_GRANTED_DIAGNOSTIC_ID, monster_class_not_granted_message(input, class_id, level)));
+    }
     let has_chassis = if prestige {
         generic_class_chassis::resolve(class_id, level).is_some()
     } else {
@@ -284,6 +287,7 @@ pub fn mix_blocker_summary(id: &str) -> String {
         SAVE_SHAPE_UNKNOWN => "no source states this class's save progressions".to_owned(),
         MULTICLASS_CLASS_UNSUPPORTED => "no class chassis at this class level".to_owned(),
         PRESTIGE_REQUIRES_BASE_CLASS_LEVELS_DIAGNOSTIC_ID => PRESTIGE_REQUIRES_BASE_CLASS_LEVELS_MESSAGE.to_owned(),
+        MONSTER_CLASS_NOT_GRANTED_DIAGNOSTIC_ID => "a monster class is held only as a race's racial hit dice".to_owned(),
         other => other.to_owned(),
     }
 }

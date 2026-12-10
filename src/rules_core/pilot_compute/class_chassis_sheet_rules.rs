@@ -477,20 +477,34 @@ pub fn hit_die_from_package(class_slug: &str) -> Option<(u8, String)> {
 
 /// STC-47 E5.1: a race's racial hit dice as its converted record states them
 /// ([`RACIAL_HIT_DICE_FACT`]): `(class rule id, n)`, `n` levels of that Monster-typed class.
-/// `race_id` is a `race:<name>` token or a bare name; the record is the one of that slug in kind
-/// `race`, else in kind `monster` (a race wins a shared name). `None` when that record states none.
+/// `race_id` is a `race:<key>` token or a bare key; the record is the one of that slug in kind
+/// `race`, else in kind `monster`: the first of the two whose record states the fact (a slug both
+/// kinds carry, whose race record states none, still reads its monster record). `None` when
+/// neither states one.
 pub fn racial_hit_dice(race_id: &str) -> Option<(String, u8)> {
     let package = crate::rules_core::sheet_rule_package::package().as_ref().ok()?;
     let name = race_id.trim();
     let slug = crate::rules_core::sheet_rule::slug(name.strip_prefix("race:").unwrap_or(name));
-    let id = ["race", "monster"].iter().find_map(|kind| package.find(kind, &slug))?;
-    package.rule(id)?.grants.iter().find_map(|effect| match effect {
-        Effect::FactDeclare { name, value } if name == RACIAL_HIT_DICE_FACT => {
-            let (class, n) = value.rsplit_once(':')?;
-            Some((class.to_string(), n.parse().ok()?))
-        }
-        _ => None,
+    ["race", "monster"].iter().filter_map(|kind| package.find(kind, &slug)).find_map(|id| {
+        package.rule(id)?.grants.iter().find_map(|effect| match effect {
+            Effect::FactDeclare { name, value } if name == RACIAL_HIT_DICE_FACT => {
+                let (class, n) = value.rsplit_once(':')?;
+                Some((class.to_string(), n.parse().ok()?))
+            }
+            _ => None,
+        })
     })
+}
+
+/// STC-47 E5.1: the class level a character of `race_id` holds for its racial hit dice --
+/// `("class:<slug>", n)` -- only when the engine's chassis gate accepts it: the record states
+/// the fact, the class is a Monster-tagged class record, and that record has a row at `n`.
+/// The one predicate creation, the race roster and the chassis share.
+pub fn racial_class_level(race_id: &str) -> Option<(String, u8)> {
+    let (class_rule, n) = racial_hit_dice(race_id)?;
+    let class_id = format!("class:{}", crate::rules_core::sheet_rule::split_rule_id(&class_rule).2);
+    super::generic_class_chassis::resolve_racial(race_id, &class_id, n)?;
+    Some((class_id, n))
 }
 
 /// Builds one class's chassis from its converted rule file's rows, or `None`
