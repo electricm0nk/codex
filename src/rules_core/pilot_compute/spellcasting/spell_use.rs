@@ -1,0 +1,228 @@
+//! Per-spell rows (STC-47 batch 1, packet C): for every spell the character holds a use of -- a
+//! spell recorded under a class, a racial spell-like ability, a spell a worn item casts -- its caster
+//! level, its save DC when the spell allows a save, and its uses with their time unit, under
+//! `spell_use.<kind>.<source>.<spell level>.<spell>.<field>` (`<kind>`: `class`, `race`, `item`).
+
+
+use super::casting_key;
+use crate::rules_core::character_input::CharacterInput;
+use crate::rules_core::feat_identity::fold;
+use crate::rules_core::pilot_compute::{AbilityModifiers, ComputationExplanation};
+use crate::rules_core::sheet_rule::{
+    held_set, id_slug, render_sheet, slug, split_rule_id, CharacterFacts, HeldSeed, HeldSet, ProseFamily, ProsePiece, SheetLineValue, SheetRulePackage, SheetValue,
+    ValueRole,
+};
+
+/// Pushes the per-spell rows of every held spell use, after the casting blocks (it reads their
+/// caster levels). A row already present is not pushed twice.
+pub(in crate::rules_core::pilot_compute) fn explain_spell_uses(
+    input: &CharacterInput,
+    ability_modifiers: &AbilityModifiers,
+    explanations: &mut Vec<ComputationExplanation>,
+) {
+    let Ok(package) = crate::rules_core::sheet_rule_package::package() else { return };
+    explain_class_spells(input, ability_modifiers, package, explanations);
+    explain_held_spell_lines(input, package, explanations);
+}
+
+fn push(explanations: &mut Vec<ComputationExplanation>, id: String, value: i16, detail: String) {
+    if !explanations.iter().any(|row| row.id == id) {
+        explanations.push(ComputationExplanation { id, value, detail });
+    }
+}
+
+/// Whether the spell's record states a saving throw other than "None" (`Will negates (harmless)`
+/// allows one). A spell with no record, or a record with no saving-throw line, is not known to
+/// allow one: no DC row.
+fn allows_save(package: &SheetRulePackage, spell: &str) -> bool {
+    let Some(rule) = package.find("spell", &slug(spell)).and_then(|id| package.rule(id)) else { return false };
+    rule.prose.iter().filter(|segment| matches!(&segment.family, ProseFamily::StatBlock(label) if label == "Saving throw")).any(|segment| {
+        let text: String = segment.pieces.iter().filter_map(|piece| if let ProsePiece::Text(text) = piece { Some(text.as_str()) } else { None }).collect();
+        let text = text.trim();
+        !text.is_empty() && !text.to_ascii_lowercase().starts_with("none")
+    })
+}
+
+/// A spell recorded under a class: the class's caster level (its casting block) and, when the
+/// spell allows a save, 10 + its level on the class's list + the class's casting ability modifier.
+/// No uses row: a known or prepared spell has no uses number of its own.
+fn explain_class_spells(
+    input: &CharacterInput,
+    ability_modifiers: &AbilityModifiers,
+    package: &SheetRulePackage,
+    explanations: &mut Vec<ComputationExplanation>,
+) {
+    for selection in &input.chosen.spells_selected {
+        let class_id = selection.source_class_id.as_str();
+        let class = class_id.strip_prefix("class:").unwrap_or(class_id);
+        let Some(level) = crate::rules_core::rules_catalog::class_spell_levels::class_spell_level(class_id, &selection.spell_id) else { continue };
+        let Some(caster_level) = explanations
+            .iter()
+            .find(|row| casting_key(&row.id).is_some_and(|(c, kind, _)| c == class && kind == "caster_level"))
+            .map(|row| row.value)
+        else {
+            continue;
+        };
+        let spell = fold(&selection.spell_id);
+        let prefix = format!("spell_use.class.{class}.{level}.{spell}");
+        let name = &selection.spell_id;
+        push(explanations, format!("{prefix}.caster_level"), caster_level, format!("{name}: caster level {caster_level}, the {class} caster level"));
+        let Some(stat) = super::super::class_casting_tables::casting_stat(class) else { continue };
+        if allows_save(package, name) {
+            let (stat_name, modifier) = stat.modifier(ability_modifiers);
+            let dc = 10 + i16::from(level) + modifier;
+            push(explanations, format!("{prefix}.save_dc"), dc, format!("{name}: save DC {dc} = 10 + spell level {level} + {stat_name} modifier {modifier}"));
+        }
+    }
+}
+
+/// A held sheet line that casts a spell -- a racial spell-like ability (pool `spell_like_ability` on
+/// a race trait) or a spell a held item casts (an item record's `spell<n>_<spell>` line) -- with
+/// its numbers as the line resolves them: caster level, save DC, uses and their unit. An at-will
+/// line has no uses number and the unit "At Will" (a constant one, "Constant"). Spell level 0, as
+/// the comparison keys these books.
+fn explain_held_spell_lines(input: &CharacterInput, package: &SheetRulePackage, explanations: &mut Vec<ComputationExplanation>) {
+    let facts = CharacterFacts::from_record(input);
+    let race = id_slug(&input.chosen.race_id);
+    // The race's applied traits are seeded as the race resolver names them (the equipment resolver's
+    // seed does the same): the race record alone does not grant them.
+    let mut seed = HeldSeed::from_record(input);
+    seed.race_traits = crate::rules_core::race_resolver::applied_race_trait_keys(
+        &input.chosen.race_id,
+        &crate::rules_core::pilot_compute::selected_alternate_trait_keys(input),
+    );
+    let held = held_set(package, &seed, &facts);
+    for line in render_sheet(package, &seed, &facts) {
+        let Some(rule) = package.rule(&line.id) else { continue };
+        if !rule.also.iter().any(|(role, _)| *role == ValueRole::CasterLevel) {
+            continue;
+        }
+        let (_, kind, record) = split_rule_id(&line.id);
+        let casts = rule.pool == "spell_like_ability" || line.id.contains("#spell");
+        let source = match kind {
+            "race_trait" if casts => format!("race.{race}"),
+            "equipment" if casts => format!("item.{record}"),
+            "class_feature" | "ability" | "class" if casts => match holding_class(&held, package, &line.id) {
+                Some(class) => format!("class.{class}"),
+                None => continue,
+            },
+            _ => continue,
+        };
+        let spell = fold(&line.label);
+        let prefix = format!("spell_use.{source}.0.{spell}");
+        let label = &line.label;
+        let mut unit = None;
+        for ((role, _), (_, value)) in rule.also.iter().zip(&line.also) {
+            let SheetLineValue::Resolved(n) = value else { continue };
+            let n = i16::try_from(*n).unwrap_or(i16::MAX);
+            match role {
+                ValueRole::CasterLevel => push(explanations, format!("{prefix}.caster_level"), n, format!("{label}: caster level {n}")),
+                ValueRole::SaveDc => push(explanations, format!("{prefix}.save_dc"), n, format!("{label}: save DC {n}")),
+                ValueRole::Uses { period } => {
+                    push(explanations, format!("{prefix}.times"), n, format!("{label}: {n} uses per {period}"));
+                    unit = Some(capitalized(period));
+                }
+            }
+        }
+        let unit = unit.or_else(|| {
+            let constant = rule.prose.iter().any(|segment| {
+                matches!(segment.family, ProseFamily::Special) && segment.pieces.iter().any(|piece| matches!(piece, ProsePiece::Text(text) if text == "Constant"))
+            });
+            matches!(rule.value, SheetValue::Text).then(|| if constant { "Constant".to_owned() } else { "At Will".to_owned() })
+        });
+        if let Some(unit) = unit {
+            push(explanations, format!("{prefix}.time_unit"), 0, format!("{unit}: {label}"));
+        }
+    }
+}
+
+/// The class a held class-feature line is held through: its own holder class, else the first rule
+/// up its grant chain that has one or is a class record. `None`: no class holds it.
+fn holding_class(held: &HeldSet, package: &SheetRulePackage, id: &str) -> Option<String> {
+    let mut at = id.to_owned();
+    for _ in 0..16 {
+        let (_, kind, record) = split_rule_id(&at);
+        if kind == "class" {
+            return Some(record.to_owned());
+        }
+        let rule = held.rules.get(&at)?;
+        if let Some(class) = &rule.holder_class {
+            return Some(class.clone());
+        }
+        at = rule.via.clone().filter(|via| package.rule(via).is_some())?;
+    }
+    None
+}
+
+fn capitalized(word: &str) -> String {
+    let mut chars = word.chars();
+    chars.next().map(|first| first.to_uppercase().chain(chars).collect()).unwrap_or_default()
+}
+
+#[cfg(test)]
+mod tests {
+    use crate::rules_core::character_input::{AcquisitionMode, SpellSelection};
+    use crate::rules_core::pilot_compute::spellcasting::casting_block_tests::{character, rows};
+    use crate::rules_core::pilot_compute::ComputationExplanation;
+
+    fn row<'a>(rows: &'a [ComputationExplanation], id: &str) -> Option<&'a ComputationExplanation> {
+        rows.iter().find(|row| row.id == id)
+    }
+
+    /// A wizard 5 with Intelligence 20 who knows Bleed (Will negates) and Acid Splash (no save): each
+    /// has caster level 5; Bleed has DC 10 + 0 + 5 = 15 and Acid Splash none.
+    #[test]
+    fn a_class_spell_has_the_class_caster_level_and_a_dc_only_when_it_allows_a_save() {
+        let mut input = character("race:human", &[("wizard", 5)], ("int", 20));
+        input.chosen.spells_selected = ["Bleed", "Acid Splash"]
+            .iter()
+            .map(|spell| SpellSelection { spell_id: (*spell).to_owned(), source_class_id: "class:wizard".to_owned(), acquisition_mode: AcquisitionMode::Known })
+            .collect();
+        let rows = rows(&input);
+        assert_eq!(row(&rows, "spell_use.class.wizard.0.bleed.caster_level").map(|r| r.value), Some(5));
+        assert_eq!(row(&rows, "spell_use.class.wizard.0.bleed.save_dc").map(|r| r.value), Some(15));
+        assert_eq!(row(&rows, "spell_use.class.wizard.0.acidsplash.caster_level").map(|r| r.value), Some(5));
+        assert!(row(&rows, "spell_use.class.wizard.0.acidsplash.save_dc").is_none(), "Acid Splash allows no save");
+    }
+
+    /// A gnome with Charisma 16 holds Gnome Magic's Ghost Sound: caster level = character level,
+    /// 1/day, DC 10 + 0 + 3 = 13. With Charisma 10 the gnome holds none (the trait needs 11).
+    #[test]
+    fn a_racial_spell_like_ability_has_its_caster_level_uses_and_dc() {
+        let rows = rows(&character("race:gnome", &[("fighter", 3)], ("cha", 16)));
+        assert_eq!(row(&rows, "spell_use.race.gnome.0.ghostsound.caster_level").map(|r| r.value), Some(3));
+        assert_eq!(row(&rows, "spell_use.race.gnome.0.ghostsound.times").map(|r| r.value), Some(1));
+        let unit = row(&rows, "spell_use.race.gnome.0.ghostsound.time_unit").expect("the time unit");
+        assert!(unit.value == 0 && unit.detail.starts_with("Day:"), "{unit:?}");
+        assert_eq!(row(&rows, "spell_use.race.gnome.0.ghostsound.save_dc").map(|r| r.value), Some(13));
+
+        let rows = super::super::casting_block_tests::rows(&character("race:gnome", &[("fighter", 3)], ("cha", 10)));
+        assert!(!rows.iter().any(|row| row.id.starts_with("spell_use.race.gnome.0.ghostsound.")), "no Ghost Sound below Charisma 11");
+    }
+
+    /// An inquisitor 5 holds its Detect Alignment line (Detect Evil at will, caster level = inquisitor
+    /// level): a class spell-use row keyed by the inquisitor.
+    #[test]
+    fn a_class_feature_spell_is_keyed_by_the_class_that_holds_it() {
+        let rows = rows(&character("race:human", &[("inquisitor", 5)], ("wis", 16)));
+        let held: Vec<&str> = rows.iter().filter(|row| row.id.starts_with("spell_use.class.inquisitor.")).map(|row| row.id.as_str()).collect();
+        assert!(held.iter().any(|id| id.ends_with(".detectevil.caster_level")), "{held:?}");
+        assert_eq!(rows.iter().find(|row| row.id.starts_with("spell_use.class.inquisitor.") && row.id.ends_with(".detectevil.caster_level")).map(|r| r.value), Some(5));
+    }
+
+    /// A character holding the hand of the mage casts Mage Hand at will at caster level 2: a caster
+    /// level row and an "At Will" time unit, no uses row.
+    #[test]
+    fn a_worn_item_spell_has_its_caster_level_and_an_at_will_unit() {
+        let mut input = character("race:human", &[("fighter", 1)], ("cha", 10));
+        input.chosen.equipment_selections.push(crate::rules_core::character_input::EquipmentSelection {
+            item_id: "item:hand_of_the_mage".to_owned(),
+            ..input.chosen.equipment_selections[0].clone()
+        });
+        let rows = rows(&input);
+        assert_eq!(row(&rows, "spell_use.item.hand_of_the_mage.0.magehand.caster_level").map(|r| r.value), Some(2));
+        assert!(row(&rows, "spell_use.item.hand_of_the_mage.0.magehand.times").is_none(), "at will has no uses number");
+        let unit = row(&rows, "spell_use.item.hand_of_the_mage.0.magehand.time_unit").expect("the time unit");
+        assert!(unit.value == 0 && unit.detail.starts_with("At Will:"), "{unit:?}");
+    }
+}

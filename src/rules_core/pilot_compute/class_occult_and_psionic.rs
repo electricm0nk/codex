@@ -3919,9 +3919,9 @@ pub(super) struct CasterLevelRule {
     /// The class level at which the corpus's own `PRECLASS:` gate on the
     /// token opens. `1` where the token carries no gate at all.
     first_casting_class_level: u8,
-    /// The corpus's declared `SPELLSTAT:` for the class. Carried purely so
-    /// the record can name it; no ability-score arithmetic is done with it
-    /// here (bonus spell slots and save DCs are explicitly out of scope).
+    /// The corpus's declared `SPELLSTAT:` for the class. No arithmetic is done
+    /// with it here; the casting block reads it through
+    /// [`caster_level_rule_spell_stat`] for save DCs and concentration.
     spell_stat: &'static str,
 }
 
@@ -4177,6 +4177,25 @@ pub(super) const CASTER_LEVEL_RULES: &[CasterLevelRule] = &[
 pub(super) fn caster_level_rule(class_id: &str) -> Option<&'static CasterLevelRule> {
     let name = class_id.strip_prefix("class:")?;
     CASTER_LEVEL_RULES.iter().find(|r| r.class_name == name)
+}
+
+/// The class's casting ability as its `CASTER_LEVEL_RULES` row declares it (`"INT"`, `"WIS"`,
+/// `"CHA"`); `None` for a class with no row. Read by the casting block
+/// (`spellcasting::explain_casting_blocks`).
+pub(super) fn caster_level_rule_spell_stat(class_id: &str) -> Option<&'static str> {
+    caster_level_rule(class_id).map(|rule| rule.spell_stat)
+}
+
+/// The key ability of an Ultimate Psionics manifesting class: the score its
+/// `<class>_max_power_level` reads above (`ground_<class>_class_features`). Power save DCs and
+/// concentration read its modifier.
+pub(super) fn psionic_key_ability(slug: &str) -> Option<&'static str> {
+    Some(match slug {
+        "psion" | "cryptic" | "tactician" => "INT",
+        "dread" | "wilder" => "CHA",
+        "marksman" | "psychic_warrior" | "vitalist" => "WIS",
+        _ => return None,
+    })
 }
 
 /// `"wizard"` -> `"Wizard"`, for the prose in a caster-level record. Every
