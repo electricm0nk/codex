@@ -321,6 +321,7 @@ other Run C lanes go on.
 | E6.4 | 2026-12-07 Run C | complete | `69a429ae15` + `e0ad9f9e18` + (this commit); desktop full 1606 passed 0 failed and the 30 print goldens incl. ignored on guest test-01; audits after the local commit: OK_NO_BUNDLE_TAGS; OK_NO_TOKENS · OK_NO_NOOP_HANDLERS · OK_NO_MOCK_LEAKS · OK_NO_WOULD_STRINGS; R-7 added-line audit OK; `name-terms` PASS; push-guard scan exit 0 | `artifacts/epic_6/E6.4_cycle_receipt.md` |
 | E6.MC | 2026-12-09 Run C | complete | `1ef6c8e958` + (this commit); full verify on guest test-01 at `d4face9b3e`: 52 PASS of 53, `frontend-test` red once (235/236, one file, 236/236 in the re-run); 30 of 30 print goldens; audits after the local commit: see the receipt and the return; discovered E6.7, E6.8 | `artifacts/epic_6/E6.MC_cycle_receipt.md` |
 | E7.1 | 2026-12-09 Run D | complete | (this commit; code in `0d367a4301`, `64c2f931da`, `c7cc90e417`) | `artifacts/epic_7/E7.1_cycle_receipt.md` |
+| E7.2 | 2026-12-09 Run D | complete | (this commit) | `artifacts/epic_7/E7.2_cycle_receipt.md` |
 
 ## Epic reports
 
