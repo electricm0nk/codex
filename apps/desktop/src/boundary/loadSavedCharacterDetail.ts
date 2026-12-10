@@ -397,7 +397,7 @@ export interface WeaponDamageDto {
   properties?: string[];
   /** The name the row prints under: the copy's custom name (`Flail +1 (Heavy)`); absent when the record's own name serves. */
   name?: string;
-  /** The key of this copy's own `combat.weapon_*` rows (`longsword.1`) when they differ from its kind's; absent when it reads its kind's. */
+  /** The key of this copy's own `combat.weapon_*` rows: the first copy of a kind reads `longsword`, the n-th further copy `longsword.<n>`. Every Weapons row carries it. */
   copyRow?: string;
 }
 
