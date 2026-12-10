@@ -1974,7 +1974,7 @@ pub(crate) mod tests {
             // Each (slot, option) is branched once, from the first build that offers it.
             let mut tried: BTreeSet<(String, String)> = BTreeSet::new();
             let mut sites: BTreeMap<String, Row> = BTreeMap::new();
-            let (mut builds, mut refused) = (0usize, 0usize);
+            let (mut builds, mut refused, mut save_refused) = (0usize, 0usize, 0usize);
             while let Some((request, held)) = queue.pop_front() {
                 builds += 1;
                 assert!(builds <= MAX_BUILDS, "the branch walk passed {MAX_BUILDS} builds");
@@ -1990,6 +1990,17 @@ pub(crate) mod tests {
                     let Some(site) = site_of(rule) else { continue };
                     if let Some(r) = classify(package, &sf, &found, &counts, &dialog, &tab_pools, rule) {
                         sites.entry(site).or_insert(r);
+                    }
+                }
+                // The save check of this build's own picks (creation's `pick_problems`): a pick its slot no
+                // longer offers once held is refused at the save, so its site cannot be picked.
+                for slot in &found.slots {
+                    let picks: Vec<SfPickDto> = request.picks.iter().filter(|p| p.slot_id == slot.slot_id).cloned().collect();
+                    if pick_problems(&picks, std::slice::from_ref(slot)).iter().any(|p| p.message.ends_with("is not one of its options")) {
+                        save_refused += 1;
+                        println!("save refused\t{}\t{:?}", slot.slot_id, picks.iter().map(|p| &p.option_id).collect::<Vec<_>>());
+                        let site = package.rule(&slot.slot_id).and_then(site_of).unwrap_or_else(|| slot.slot_id.clone());
+                        sites.insert(site, row(&slot.kind, "no", "no", "n/a", "yes", "the save refuses a pick this slot offered before it was held"));
                     }
                 }
                 // A follower's choices (the drone's), each read in the follower's own held set.
@@ -2118,7 +2129,7 @@ pub(crate) mod tests {
                     r.kind, r.root, r.level, r.pick, r.change, r.gate, r.count, card.unwrap_or("NONE"), r.note
                 );
             }
-            println!("builds\t{builds}\trefused\t{refused}\tsites\t{}", sites.len() + level_rows.len());
+            println!("builds\t{builds}\trefused\t{refused}\tsave refused\t{save_refused}\tsites\t{}", sites.len() + level_rows.len());
             for (verdict, n) in &verdicts {
                 println!("verdict\t{verdict}\t{n}");
             }
