@@ -1,6 +1,8 @@
 #[allow(unused_imports)]
 pub(crate) use super::*;
 
+mod spell_use;
+
 /// v0.6 alpha swarm: the "later cycle" the four bounded MVP spellcasting
 /// ceilings explicitly deferred to.
 ///
@@ -672,3 +674,317 @@ mod spellcasting_shaped_class_closure_tests {
     }
 }
 
+
+/// One casting block per held casting class (STC-47 packet C): the class level, the caster level,
+/// concentration (caster level + casting ability modifier), a save DC per spell level the class casts
+/// (10 + spell level + casting ability modifier), and the per-day and known rows a class table holds
+/// that the class's own code did not emit. A row the class's code or tables already emit under the
+/// same key ([`casting_key`]) is left as it is. Then each held spell's own rows
+/// ([`spell_use::explain_spell_uses`]).
+///
+/// - **Casting ability**: [`class_casting_tables::casting_stat`]. A class with none casts nothing.
+/// - **Caster level**: the class's own caster-level row (or its `partial_caster.effective_caster_level`
+///   row); else the class record's caster-level rule (`class_facts`); else, for a psionic manifester
+///   and the Kineticist, the class level. Below 1 is no caster level: no caster level, concentration
+///   or DC row.
+/// - **Spell levels with a DC**: every level the class has a per-day, base or known row or table
+///   entry for (a 0-level column of 0 per day and no cantrip known is no 0-level spell), and a
+///   manifester's power levels 1 to its highest.
+/// - **Per day**: base (the class's own base row, else [`class_casting_tables::base_spells_per_day_table`])
+///   plus the bonus spells of the casting ability (none at level 0).
+/// - **Known**: [`spells_known_table`]; for a class with no hand known table, its converted class
+///   record's `SpellsKnown` rows ([`class_casting_tables::converted_class_table`]).
+pub(super) fn explain_casting_blocks(input: &CharacterInput, ability_modifiers: &AbilityModifiers, explanations: &mut Vec<ComputationExplanation>) {
+    for class_level in &input.chosen.class_levels {
+        let class_id = class_level.class_id.as_str();
+        let slug = class_id.strip_prefix("class:").unwrap_or(class_id);
+        let level = class_level.level;
+        let Some(stat) = super::class_casting_tables::casting_stat(slug) else { continue };
+        let (stat_name, modifier) = stat.modifier(ability_modifiers);
+        let name = capitalized_class_name(slug);
+        let has = |explanations: &[ComputationExplanation], kind: &str, at: Option<u8>| {
+            explanations.iter().any(|row| casting_key(&row.id).is_some_and(|(class, k, l)| class == slug && k == kind && l == at))
+        };
+        let value_of = |explanations: &[ComputationExplanation], kind: &str, at: Option<u8>| {
+            explanations.iter().find(|row| casting_key(&row.id).is_some_and(|(class, k, l)| class == slug && k == kind && l == at)).map(|row| row.value)
+        };
+        let prefix = format!("class_chassis.{slug}");
+        let push = |explanations: &mut Vec<ComputationExplanation>, kind: &str, at: Option<u8>, id: String, value: i16, detail: String| {
+            if !has(explanations, kind, at) {
+                explanations.push(ComputationExplanation { id, value, detail });
+            }
+        };
+
+        push(explanations, "class_level", None, format!("{prefix}.class_level"), i16::from(level), format!("{name} class level {level}"));
+
+        // Per day: base + the casting ability's bonus spells.
+        let table = super::class_casting_tables::base_spells_per_day_table(class_id, level).unwrap_or([None; 10]);
+        for spell_level in 0..=9u8 {
+            let Some(base) = value_of(explanations, "base", Some(spell_level)).or(table[usize::from(spell_level)]) else { continue };
+            if spell_level == 0 && base == 0 {
+                continue; // a 0-level column of 0 is no daily number
+            }
+            let bonus = ability_bonus_spells(modifier, i16::from(spell_level));
+            push(
+                explanations,
+                "per_day",
+                Some(spell_level),
+                format!("{prefix}.total_spells_per_day.spell_level_{spell_level}"),
+                base + bonus,
+                format!(
+                    "{name} spells per day at {name} level {level}, spell level {spell_level}: {} = {base} from the {name} class table + {bonus} bonus from {stat_name} modifier {modifier} (none for 0-level spells)",
+                    base + bonus
+                ),
+            );
+        }
+
+        // Known: the hand table, else the converted class record's.
+        let (known, source) = match spells_known_table(class_id, level) {
+            Some(known) => (known, "the class table"),
+            None => (super::class_casting_tables::converted_class_table(input, class_id).1.to_vec(), "the class record's known table"),
+        };
+        for (spell_level, count) in known.iter().enumerate() {
+            let (Some(count), Ok(spell_level)) = (count, u8::try_from(spell_level)) else { continue };
+            push(
+                explanations,
+                "known",
+                Some(spell_level),
+                format!("{prefix}.spells_known.spell_level_{spell_level}"),
+                *count,
+                format!("{name} spells known at {name} level {level}, spell level {spell_level}: {count}, from {source}"),
+            );
+        }
+
+        // Caster level and concentration.
+        let manifester = explanations.iter().find(|row| row.id.starts_with(&format!("class_feature.untabled.{slug}.")) && row.id.ends_with("_manifesting.max_power_level")).map(|row| row.value);
+        let caster_level = value_of(explanations, "caster_level", None)
+            .map(|value| (value, "the class's caster-level row".to_owned()))
+            .or_else(|| {
+                explanations
+                    .iter()
+                    .find(|row| row.id == format!("{prefix}.partial_caster.effective_caster_level"))
+                    .map(|row| (row.value, format!("{name}'s effective caster level row")))
+            })
+            .or_else(|| match super::class_facts_sheet_rules::class_facts(class_id, level).caster_level {
+                super::class_facts_sheet_rules::CasterLevelFact::Caster { value, rule } => i16::try_from(value).ok().map(|value| (value, rule)),
+                _ => None,
+            })
+            .or_else(|| (manifester.is_some() || slug == "kineticist").then(|| (i16::from(level), format!("the {name} level"))))
+            .filter(|(value, _)| *value >= 1);
+        let Some((caster_level, rule)) = caster_level else { continue };
+        push(explanations, "caster_level", None, format!("{prefix}.caster_level"), caster_level, format!("{name} caster level {caster_level}, from {rule}"));
+        push(
+            explanations,
+            "concentration",
+            None,
+            format!("{prefix}.concentration"),
+            caster_level + modifier,
+            format!("{name} concentration {}: caster level {caster_level} + {stat_name} modifier {modifier}", caster_level + modifier),
+        );
+
+        // A save DC at each spell level the class casts.
+        for spell_level in 0..=9u8 {
+            let casts = ["per_day", "base", "known"].iter().any(|kind| value_of(explanations, kind, Some(spell_level)).is_some_and(|n| spell_level > 0 || n > 0))
+                || manifester.is_some_and(|highest| spell_level >= 1 && i16::from(spell_level) <= highest);
+            if !casts {
+                continue;
+            }
+            let dc = 10 + i16::from(spell_level) + modifier;
+            push(
+                explanations,
+                "dc",
+                Some(spell_level),
+                format!("{prefix}.spell_save_dc.spell_level_{spell_level}"),
+                dc,
+                format!("{name} save DC, spell level {spell_level}: 10 + {spell_level} + {stat_name} modifier {modifier} = {dc}"),
+            );
+        }
+    }
+    spell_use::explain_spell_uses(input, ability_modifiers, explanations);
+}
+
+/// The engine key a casting row is read under: `(class slug, kind, spell level)`. It mirrors the
+/// comparison reader: a `multiclass.<x>.` prefix is dropped, a `class_spell.<book>.` prefix is not
+/// the class, and `spontaneous` and `partial_caster` are not the class. Kinds: `class_level`,
+/// `caster_level`, `concentration` (no level); `per_day`, `base`, `dc`, `known` (with a level).
+pub(crate) fn casting_key(id: &str) -> Option<(String, &'static str, Option<u8>)> {
+    let id = match id.strip_prefix("multiclass.") {
+        Some(rest) => rest.split_once('.')?.1,
+        None => id,
+    };
+    let segments: Vec<&str> = id.split('.').collect();
+    if let ["class_chassis", class, kind] = segments.as_slice() {
+        let kind = match *kind {
+            "class_level" => "class_level",
+            "caster_level" => "caster_level",
+            "concentration" => "concentration",
+            _ => return None,
+        };
+        return Some(((*class).to_owned(), kind, None));
+    }
+    let ["class_chassis" | "class_spell", between @ .., kind, level] = segments.as_slice() else { return None };
+    let level = level.strip_prefix("spell_level_").or_else(|| level.strip_prefix("extract_level_"))?.parse::<u8>().ok()?;
+    let kind = match *kind {
+        "total_spells_per_day" | "total_extracts_per_day" => "per_day",
+        "base_spells_per_day" => "base",
+        "spell_save_dc" | "extract_save_dc" => "dc",
+        "spells_known" => "known",
+        _ => return None,
+    };
+    let class = between.iter().rev().find(|segment| !matches!(**segment, "spontaneous" | "partial_caster"))?;
+    Some(((*class).to_owned(), kind, Some(level)))
+}
+
+/// STC-47 batch 1, packet C: one casting block per held casting class (class level, caster level,
+/// concentration, a save DC per spell level, and the per-day and known rows a class table holds
+/// but the class's own code does not emit).
+#[cfg(test)]
+pub(super) mod casting_block_tests {
+    use super::casting_key;
+    use crate::rules_core::character_input::{load_character_input_fixture, CharacterClassLevel, CharacterInput};
+    use crate::rules_core::pilot_compute::{build_pilot_headless_receipt, ComputationExplanation};
+
+    const FIXTURE: &str = include_str!("../../../tests/fixtures/rules_core/pf1_human_fighter_level1_ge06_deterministic_input.txt");
+
+    pub(super) fn character(race: &str, classes: &[(&str, u8)], stat: (&str, i16)) -> CharacterInput {
+        let mut input = load_character_input_fixture(FIXTURE).character_input.expect("the fixture loads");
+        input.chosen.race_id = race.to_owned();
+        input.chosen.class_levels = classes.iter().map(|(slug, level)| CharacterClassLevel { class_id: format!("class:{slug}"), level: *level }).collect();
+        let scores = &mut input.chosen.ability_scores;
+        match stat.0 {
+            "int" => scores.intelligence = stat.1,
+            "wis" => scores.wisdom = stat.1,
+            "cha" => scores.charisma = stat.1,
+            "con" => scores.constitution = stat.1,
+            other => panic!("no stat {other}"),
+        }
+        input
+    }
+
+    pub(super) fn rows(input: &CharacterInput) -> Vec<ComputationExplanation> {
+        build_pilot_headless_receipt(input).computation.explanations
+    }
+
+    /// The value the comparison reads for `(class, kind, level)`; every row under that key must agree.
+    fn read(rows: &[ComputationExplanation], class: &str, kind: &str, level: Option<u8>) -> Option<i16> {
+        let values: Vec<i16> = rows
+            .iter()
+            .filter(|row| casting_key(&row.id).is_some_and(|(c, k, l)| c == class && k == kind && l == level))
+            .map(|row| row.value)
+            .collect();
+        assert!(values.windows(2).all(|pair| pair[0] == pair[1]), "{class} {kind} {level:?}: two rows disagree: {values:?}");
+        values.first().copied()
+    }
+
+    #[test]
+    fn the_key_parser_reads_every_casting_id_shape() {
+        assert_eq!(casting_key("class_chassis.cleric.spell_save_dc.spell_level_3"), Some(("cleric".into(), "dc", Some(3))));
+        assert_eq!(casting_key("multiclass.sorcerer.class_chassis.sorcerer.spontaneous.spells_known.spell_level_0"), Some(("sorcerer".into(), "known", Some(0))));
+        assert_eq!(casting_key("class_spell.apg.antipaladin.total_spells_per_day.spell_level_1"), Some(("antipaladin".into(), "per_day", Some(1))));
+        assert_eq!(casting_key("class_spell.apg.alchemist.extract_save_dc.extract_level_2"), Some(("alchemist".into(), "dc", Some(2))));
+        assert_eq!(casting_key("class_chassis.paladin.partial_caster.spell_save_dc.spell_level_1"), Some(("paladin".into(), "dc", Some(1))));
+        assert_eq!(casting_key("class_chassis.wizard.concentration"), Some(("wizard".into(), "concentration", None)));
+        assert_eq!(casting_key("class_chassis.monk.abundant_step_caster_level"), None);
+        assert_eq!(casting_key("class_chassis.druid.animal_companion.base_save.fortitude"), None);
+    }
+
+    /// A cleric 5 with Wisdom 16: class level 5, caster level 5, concentration 5 + 3 = 8, and a save
+    /// DC of 10 + spell level + 3 at each spell level the cleric casts (0 to 3).
+    #[test]
+    fn a_cleric_5_has_a_casting_block_from_its_wisdom() {
+        let rows = rows(&character("race:human", &[("cleric", 5)], ("wis", 16)));
+        assert_eq!(read(&rows, "cleric", "class_level", None), Some(5));
+        assert_eq!(read(&rows, "cleric", "caster_level", None), Some(5));
+        assert_eq!(read(&rows, "cleric", "concentration", None), Some(8));
+        for level in 0..=3u8 {
+            assert_eq!(read(&rows, "cleric", "dc", Some(level)), Some(13 + i16::from(level)), "spell level {level}");
+        }
+        assert_eq!(read(&rows, "cleric", "dc", Some(4)), None, "a cleric 5 casts no 4th-level spell");
+    }
+
+    /// An antipaladin 6 with Charisma 16: caster level 6 - 3 = 3, concentration 6, and a DC only at
+    /// spell level 1 (it has no 0-level spells).
+    #[test]
+    fn an_antipaladin_6_has_a_dc_only_where_it_casts() {
+        let rows = rows(&character("race:human", &[("antipaladin", 6)], ("cha", 16)));
+        assert_eq!(read(&rows, "antipaladin", "class_level", None), Some(6));
+        assert_eq!(read(&rows, "antipaladin", "caster_level", None), Some(3));
+        assert_eq!(read(&rows, "antipaladin", "concentration", None), Some(6));
+        assert_eq!(read(&rows, "antipaladin", "dc", Some(1)), Some(14));
+        assert_eq!(read(&rows, "antipaladin", "dc", Some(0)), None);
+    }
+
+    /// A paladin 2 casts nothing yet: its class level row, and no caster level, concentration or DC.
+    #[test]
+    fn a_paladin_2_has_a_class_level_and_no_casting_numbers() {
+        let rows = rows(&character("race:human", &[("paladin", 2)], ("cha", 16)));
+        assert_eq!(read(&rows, "paladin", "class_level", None), Some(2));
+        assert_eq!(read(&rows, "paladin", "caster_level", None), None);
+        assert_eq!(read(&rows, "paladin", "concentration", None), None);
+        assert_eq!(read(&rows, "paladin", "dc", Some(1)), None);
+    }
+
+    /// A Half-Orc bard 10 with Charisma 16: the bard's own spell rows are kept for a Human, so the block
+    /// fills its spells known (the class table) and its spells per day (base + Charisma bonus).
+    #[test]
+    fn a_bard_of_any_race_has_its_known_and_per_day_rows() {
+        let rows = rows(&character("race:half_orc", &[("bard", 10)], ("cha", 16)));
+        let known = crate::rules_core::pilot_compute::spells_known_table("class:bard", 10).expect("the bard's known table");
+        for (level, count) in known.iter().enumerate() {
+            let level = u8::try_from(level).unwrap();
+            assert_eq!(read(&rows, "bard", "known", Some(level)), *count, "spell level {level}");
+        }
+        // Bard 10 base 5/4/3/1; Charisma +3 adds 1 at spell levels 1-3.
+        for (level, total) in [(1u8, 6i16), (2, 5), (3, 4), (4, 1)] {
+            assert_eq!(read(&rows, "bard", "per_day", Some(level)), Some(total), "spell level {level}");
+            assert_eq!(read(&rows, "bard", "dc", Some(level)), Some(13 + i16::from(level)), "spell level {level}");
+        }
+        assert_eq!(read(&rows, "bard", "dc", Some(0)), Some(13), "a bard knows cantrips");
+    }
+
+    /// A skald 6 (Human, Charisma 16): its code emits base per-day rows only; the block adds the total.
+    #[test]
+    fn a_skald_has_a_total_per_day_row_beside_its_base_row() {
+        let rows = rows(&character("race:human", &[("skald", 6)], ("cha", 16)));
+        for level in 1..=2u8 {
+            let base = read(&rows, "skald", "base", Some(level)).unwrap_or_else(|| panic!("skald base at {level}"));
+            assert_eq!(read(&rows, "skald", "per_day", Some(level)), Some(base + 1), "spell level {level}: base + 1 from Charisma +3");
+        }
+    }
+
+    /// An Aasimar oracle 4 / sorcerer 4 (Charisma 18): each class has its own block.
+    #[test]
+    fn a_multiclass_caster_has_a_block_for_each_class() {
+        let rows = rows(&character("race:aasimar", &[("oracle", 4), ("sorcerer", 4)], ("cha", 18)));
+        for class in ["oracle", "sorcerer"] {
+            assert_eq!(read(&rows, class, "class_level", None), Some(4), "{class}");
+            assert_eq!(read(&rows, class, "caster_level", None), Some(4), "{class}");
+            assert_eq!(read(&rows, class, "concentration", None), Some(8), "{class}");
+            assert_eq!(read(&rows, class, "dc", Some(1)), Some(15), "{class}");
+        }
+        assert_eq!(read(&rows, "sorcerer", "known", Some(1)), Some(3), "sorcerer 4 knows three 1st-level spells");
+    }
+
+    /// A psion 5 with Intelligence 16: manifester level 5, concentration 8, a power DC at each power
+    /// level up to its highest.
+    #[test]
+    fn a_psion_has_a_manifesting_block() {
+        let rows = rows(&character("race:human", &[("psion", 5)], ("int", 16)));
+        assert_eq!(read(&rows, "psion", "class_level", None), Some(5));
+        assert_eq!(read(&rows, "psion", "caster_level", None), Some(5));
+        assert_eq!(read(&rows, "psion", "concentration", None), Some(8));
+        let highest = rows.iter().find(|row| row.id == "class_feature.untabled.psion.psion_manifesting.max_power_level").expect("the psion's highest power level").value;
+        assert!(highest >= 1);
+        for level in 1..=highest {
+            assert_eq!(read(&rows, "psion", "dc", Some(u8::try_from(level).unwrap())), Some(13 + level), "power level {level}");
+        }
+    }
+
+    /// A kineticist 18 with Constitution 18: caster level 18 (its wild talents), concentration 22.
+    #[test]
+    fn a_kineticist_has_a_caster_level_and_concentration_from_constitution() {
+        let rows = rows(&character("race:human", &[("kineticist", 18)], ("con", 18)));
+        assert_eq!(read(&rows, "kineticist", "caster_level", None), Some(18));
+        assert_eq!(read(&rows, "kineticist", "concentration", None), Some(22));
+    }
+}
