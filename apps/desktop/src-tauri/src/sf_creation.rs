@@ -1597,7 +1597,6 @@ pub(crate) mod tests {
         /// The card that owns each gap verdict. A
         /// card that closes its gaps strikes its line: a gap with no card then fails the census.
         const GAP_CARDS: &[(&str, &str)] = &[
-            ("cannot pick", "E6.4"),
             ("gate not enforced", "E6.4"),
             ("count not enforced", "E6.4"),
         ];
