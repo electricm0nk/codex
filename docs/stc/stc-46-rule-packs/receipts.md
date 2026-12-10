@@ -130,3 +130,34 @@ A receipt that lacks any of `closure check`, `RED`, `Does not cover` fails the l
     pack_load_character" omitted pack_new_character (PackBuildScreen.tsx line 49). Fixed in the E7.3 receipt commit.
   not_checked: no claim was checked by running the app or a test (the card runs no cargo command); behaviour is read
     from code, not observed.
+
+- cycle_id: 2026-12-10T02:21:34Z
+  row_or_kind: graphify:update
+  bundle: STC-46
+  branch: tranche-46
+  integration_target: origin/develop
+  branch_tip: tranche-
+  graphify_exit_code: 0
+  outcome: success
+  wall_clock_seconds: 164.4
+  log_path: graphify-out/.truth-up-run-2026-12-10T02:21:34Z.log
+  evidence_tier_before: (recorded by operator at receipt read time)
+  evidence_tier_after: (recorded by operator at receipt read time)
+  receipt_note: graphify succeeded
+
+- cycle_id: 2026-12-09-E7.4-graphify-note
+  row_or_kind: graphify:update_note
+  bundle: STC-46
+  note: >-
+    The block above is the vendored gate's own output, run as `BUNDLE_DIR=docs/stc/stc-46-rule-packs
+    RECEIPTS_MD=<receipts.md> BUNDLE=STC-46 INTEGRATION_TARGET=origin/develop bash scripts/graphify-update.sh
+    --branch tranche-46` (no `--force`, no `graphify update`). Preconditions held before the run: unfiltered
+    `git status --porcelain` printed nothing; `git rev-parse HEAD` = `git rev-parse origin/tranche-46` = e15c921c2bdc6fb53bdc4c296dd1894d4d39fdb1.
+    The gate's `branch_tip: tranche-` is wrong: it cut the `--branch` text to 8 characters; the SHA graphify ran
+    over is e15c921c2bdc6fb53bdc4c296dd1894d4d39fdb1. The gate runs `graphify cluster-only`, which re-clusters an EXISTING graph.json and does not
+    re-extract files: node count before 58767, after 58767 (`python3 -c` over graphify-out/graph.json `nodes`);
+    nodes whose source_file holds `codex-pack` or `rule-packs`: 0. So the graph still describes the 2026-12-03
+    extraction, not this package's code. The node-count guard did not fire (exit 0). A real re-extraction is
+    `graphify update`, which the lead's note forbids, or a full semantic run, which costs money: operator's call.
+    graphify-out/ is gitignored (`git check-ignore -v graphify-out/graph.json`), so the graph files are not in any commit;
+    the worktree's copy was seeded from the main checkout's graph (read only there).
