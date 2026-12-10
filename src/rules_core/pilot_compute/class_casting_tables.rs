@@ -74,7 +74,7 @@ pub(super) fn casting_stat(slug: &str) -> Option<Stat> {
 /// The class's BASE spells per day at `class_level`, indexed by spell level 0-9, from the engine's
 /// hand tables; `None` for a class with no table here. A `Some(0)` is a column the table opens with
 /// no base spell (castable through a high ability score only); `None` in a column is a level the
-/// class does not cast. The Sorcerer's table is inline in its own code and is not reachable here.
+/// class does not cast.
 pub(super) fn base_spells_per_day_table(class_id: &str, class_level: u8) -> Option<[Option<i16>; 10]> {
     /// A table that starts at spell level 1.
     fn from_first<const N: usize>(row: [Option<i16>; N]) -> [Option<i16>; 10] {
@@ -94,6 +94,7 @@ pub(super) fn base_spells_per_day_table(class_id: &str, class_level: u8) -> Opti
         "arcanist" => super::class_summoner_witch::arcanist_base_spells_per_day(class_level),
         "warpriest" => super::class_summoner_witch::warpriest_base_spells_per_day(class_level),
         "bard" | "skald" => from_first(super::class_bard_skald::bard_base_spells_per_day_table(class_level)),
+        "sorcerer" => from_first(super::class_sorcerer_wizard::sorcerer_base_spells_per_day_table(class_level)),
         "hunter" => from_first(super::class_hunter_cavalier_swashbuckler::hunter_base_spells_per_day_table(class_level)),
         "paladin" => from_first(super::class_paladin_ranger::paladin_base_spells_per_day_table(class_level)),
         "ranger" => from_first(super::class_paladin_ranger::ranger_base_spells_per_day_table(class_level)),
@@ -1103,5 +1104,17 @@ mod spell_cell_bonus_tests {
         let (per_day, _) = converted_class_table(&input, "class:investigator");
         assert!(per_day.iter().any(Option::is_some), "the converted record states the Investigator table: {per_day:?}");
         assert_eq!(spell_cell_bonuses(&input, "investigator"), [0; 10]);
+    }
+
+    /// The Sorcerer's base per-day table is reachable here (it was inline in the Sorcerer's own
+    /// code), so a sorcerer the Sorcerer's hand emitter does not take (a non-Human, a multiclass)
+    /// gets its per-day rows from the one casting block. Sorcerer 4: three 1st, no 2nd; 18: 9th opens.
+    #[test]
+    fn the_sorcerer_base_per_day_table_is_reachable() {
+        let table = super::base_spells_per_day_table("class:sorcerer", 4).expect("the Sorcerer has a table");
+        assert_eq!(table[..3], [None, Some(6), Some(3)]);
+        assert_eq!(table[3], None);
+        let table = super::base_spells_per_day_table("class:sorcerer", 18).expect("the Sorcerer has a table");
+        assert_eq!(table[9], Some(3));
     }
 }
