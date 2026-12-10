@@ -101,7 +101,7 @@ ENVIRONMENT (STC-46, binding — every rule here applies to you):
   test that needs PACK_A_TOKEN runs with `--local` only: no key goes onto a guest.
 - AT MOST 3 CARGO PROCESSES on the box (recurrence key `cargo-limit`): the control is the `cargo` function that
   `scripts/compile-cache.sh` defines. After the `source` line a `cargo` call waits up to 40 min for a slot, then
-  exits 75 without starting; a run through the door (`CARGO_SLOT_HELD=1`) is not held twice. Source it in the same
+  exits 75 without starting; EVERY cargo start is counted, also inside a door run or a verify run (E7.1; `CARGO_SLOT_HELD` is not read any more). Source it in the same
   command as every cargo call; a `cargo` run any other way (`command cargo`, `exec cargo`, a full path) is outside
   the control and is the incident.
 - NEVER `git stash`. NEVER `git add -A` (stage explicit paths). NEVER force-push.

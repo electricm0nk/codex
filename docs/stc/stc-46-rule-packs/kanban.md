@@ -6,7 +6,7 @@ canonical_branch: tranche-46
 target_version: 0.46.0
 date: 2026-12-05
 board: local-file ./kanban.md
-status: launched 2026-12-06
+status: closed 2026-12-10 (PR #440 merged as 9eb6b6cbec; launched 2026-12-06)
 ---
 
 # STC-46 Kanban
@@ -101,4 +101,4 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E7.2 | Release notes and pointer | sonnet | complete | E7.1 | main | no | — | D | `artifacts/epic_7/E7.2_cycle_receipt.md` / `0654f253cb`; the sentinel count is 0; the resolver prints the notes path |
 | E7.3 | Architecture docs | opus | complete | E7.2 | main | no | — | D | `artifacts/epic_7/E7.3_cycle_receipt.md` / `0662967bcc` (the docs) and the commit that carries the receipt; `rule-packs.md` new, 5 pages trued up; the truth-up and claims-critic blocks are in `receipts.md §3` (critic: 1 claim refuted and fixed) |
 | E7.4 | Graphify, last | sonnet | complete | E7.3 | main | no | — | D | `artifacts/epic_7/E7.4_cycle_receipt.md` / `ce7600ec50`; gate exit 0, node count 58767 -> 58767 (cluster-only re-clusters the old extraction; 0 nodes for this package's code); block and note in `receipts.md §3` |
-| E7.5 | PR, merge, watch the publish | fable | in-progress | E7.4 | main | no | gate | D | `artifacts/epic_7/E7.5_cycle_receipt.md`; the closure scan re-run at `5cf3910fb7`, exemption narrowed to E7.5: 73 rows, 0 not complete but this one; 0 open blockers; 0 of 23 files changed since the release check are outside `docs/`; the PR `tranche-46 -> develop` is opened next; the merge and the publish result are in the card's return |
+| E7.5 | PR, merge, watch the publish | fable | complete | E7.4 | main | no | gate | D | `artifacts/epic_7/E7.5_cycle_receipt.md` / `ed4377d227`; PR #440 merged as `9eb6b6cbec` (9 of 9 checks green); `publish-tester-release.yml` run 180 on `develop` green on linux, windows, macos; build `0.46.180` (row closed by the lead, 2026-12-10, from `gh pr view 440` and `gh run view 48464863651`) |
