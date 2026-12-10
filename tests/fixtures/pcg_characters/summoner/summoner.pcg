@@ -55,7 +55,7 @@ EQUIPNAME:Ring of Protection +2|OUTPUTORDER:11|QUANTITY:1.0
 EQUIPNAME:Ring of Wizardry I|OUTPUTORDER:12|QUANTITY:1.0
 EQUIPNAME:Cloak of the Manta Ray|OUTPUTORDER:13|QUANTITY:1.0
 EQUIPNAME:Burglar's Bracers|OUTPUTORDER:14|QUANTITY:1.0
-EQUIPNAME:+1 cold iron morningstar|CUSTOMIZATION:[BASEITEM:Morningstar|DATA:NAME=+1 cold iron morningstar$EQMOD=Material ~ Cold Iron.Special Ability ~ +1 ~ Weapon]|OUTPUTORDER:15|QUANTITY:1.0
+EQUIPNAME:+1 cold iron morningstar|CUSTOMIZATION:[BASEITEM:Morningstar|DATA:NAME=+1 cold iron morningstar$SIZE=S$EQMOD=Material ~ Cold Iron.Special Ability ~ +1 ~ Weapon]|OUTPUTORDER:15|QUANTITY:1.0
 EQUIPNAME:Wand of Cure Light Wounds|OUTPUTORDER:16|QUANTITY:1.0
 EQUIPSET:Default Set|ID:0.1|USETEMPMODS:Y
 EQUIPSET:Armor|ID:0.1.01|VALUE:+2 mithral chain shirt|QUANTITY:1.0|USETEMPMODS:Y
