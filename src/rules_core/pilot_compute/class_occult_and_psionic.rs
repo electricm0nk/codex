@@ -3801,8 +3801,8 @@ pub(super) fn compute_multiclass_base_chassis(
         let bab = multiclass_fold::member_base_attack_bonus(input, class_level, ability_modifiers)?;
         total_bab += bab;
 
-        // SD-21 E7.29 / SD-36 F3b: each class's UN-ROUNDED save value is summed
-        // and the total is floored once. The per-class value is exact: a CRB
+        // SD-21 E7.29 / SD-36 F3b, ruling Q-5b: multiclass_member rounds each class down;
+        // the values are summed, so the floor below is a no-op. Each comes from a CRB
         // table class's `level/2 + 2` or `level/3`, or any other class's own
         // converted `Expr` (its base or prestige table form), and only for a save
         // whose shape is Good or Poor (`multiclass_fold::multiclass_member`).
@@ -3848,8 +3848,8 @@ pub(super) fn compute_multiclass_base_chassis(
         id: "class_chassis.base_save.fortitude".to_owned(),
         value: total_saves.fortitude,
         detail: format!(
-            "Multiclass base Fortitude save {}: PF1's sum-fractions-then-round-down-once rule, \
-             fractional total {fort_fraction} across ({fort_terms})",
+            "Multiclass base Fortitude save {}: each class's base save rounded down, then added (ruling Q-5b): \
+             total {fort_fraction} across ({fort_terms})",
             total_saves.fortitude
         ),
     });
@@ -3857,8 +3857,8 @@ pub(super) fn compute_multiclass_base_chassis(
         id: "class_chassis.base_save.reflex".to_owned(),
         value: total_saves.reflex,
         detail: format!(
-            "Multiclass base Reflex save {}: PF1's sum-fractions-then-round-down-once rule, \
-             fractional total {ref_fraction} across ({ref_terms})",
+            "Multiclass base Reflex save {}: each class's base save rounded down, then added (ruling Q-5b): \
+             total {ref_fraction} across ({ref_terms})",
             total_saves.reflex
         ),
     });
@@ -3866,8 +3866,8 @@ pub(super) fn compute_multiclass_base_chassis(
         id: "class_chassis.base_save.will".to_owned(),
         value: total_saves.will,
         detail: format!(
-            "Multiclass base Will save {}: PF1's sum-fractions-then-round-down-once rule, \
-             fractional total {will_fraction} across ({will_terms})",
+            "Multiclass base Will save {}: each class's base save rounded down, then added (ruling Q-5b): \
+             total {will_fraction} across ({will_terms})",
             total_saves.will
         ),
     });
