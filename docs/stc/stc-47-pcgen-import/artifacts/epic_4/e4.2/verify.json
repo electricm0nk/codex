@@ -102,5 +102,62 @@
       "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e4.2/logs/smoke.log",
       "sha": "fd6815d6de"
     }
-  ]
+  ],
+  "fix_rows": [
+    {
+      "stage": "fix-red",
+      "cmd": "cargo test --locked --lib -p codex a_conflicting_or_missing_save_declaration",
+      "exit": 101,
+      "passed": "error[E0425]: cannot find function `multiclass_member_with` in this scope",
+      "host": "local",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e4.2/logs/fix/red.log",
+      "sha": "8198358249 + uncommitted test"
+    },
+    {
+      "stage": "fix-green",
+      "cmd": "cargo test --locked --lib -p codex multiclass_fold",
+      "exit": 0,
+      "passed": "test result: ok. 13 passed; 0 failed; 1 ignored",
+      "host": "local",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e4.2/logs/fix/green.log",
+      "sha": "2fea5890c4 (pre-commit tree)"
+    },
+    {
+      "stage": "fix-mutant",
+      "cmd": "conflict folded as poor, then cargo test --locked --lib -p codex a_conflicting_or_missing_save_declaration",
+      "exit": 101,
+      "passed": "test result: FAILED. 0 passed; 1 failed",
+      "host": "local",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e4.2/logs/fix/mutant.log",
+      "sha": "mutant, reverted"
+    },
+    {
+      "stage": "fix-clippy",
+      "cmd": "cargo clippy --locked --tests -p codex",
+      "exit": 0,
+      "passed": "0 warning/error lines",
+      "host": "local",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e4.2/logs/fix/clippy.log",
+      "sha": "2fea5890c4 (pre-commit tree)"
+    },
+    {
+      "stage": "fix-verify",
+      "cmd": "scripts/run_tests.sh -- cargo test --locked --no-fail-fast -p codex",
+      "exit": 0,
+      "passed": "17 test result lines, 0 FAILED; 6979 passed (awk sum)",
+      "host": "guest test-01",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e4.2/logs/fix/verify-root.log",
+      "sha": "2fea5890c4"
+    },
+    {
+      "stage": "fix-verify",
+      "cmd": "bash scripts/verify.sh --quick",
+      "exit": 0,
+      "passed": "RESULT: PASS, 44 PASS stages",
+      "host": "local",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e4.2/logs/fix/verify-quick.log",
+      "sha": "2fea5890c4"
+    }
+  ],
+  "fix_sha": "2fea5890c4"
 }
