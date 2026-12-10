@@ -2931,6 +2931,7 @@ pub(super) fn ground_per_weapon_combat_totals(
         &input.chosen.selected_choices,
     );
 
+    // STC-47 F3: one line per copy in hand; a kind's n-th further copy is `<slug>.<n>`.
     let mut grounded: Vec<&str> = Vec::new();
 
     for selection in &input.chosen.equipment_selections {
@@ -2940,12 +2941,10 @@ pub(super) fn ground_per_weapon_combat_totals(
         let Some(weapon) = equipped_weapon_stat_block(&selection.item_id) else {
             continue;
         };
-        if grounded.contains(&weapon.key) {
-            continue;
-        }
+        let nth = grounded.iter().filter(|key| **key == weapon.key).count();
         grounded.push(weapon.key);
 
-        let slug = normalize_weapon_identity(weapon.key);
+        let slug = crate::rules_core::damage_total::weapon_copy_line(&normalize_weapon_identity(weapon.key), nth);
         let names_this_weapon =
             |name: &str| normalize_weapon_identity(name) == normalize_weapon_identity(weapon.key);
 
@@ -3104,6 +3103,7 @@ pub(super) fn ground_per_weapon_combat_totals(
         let attacks: Vec<i16> = iterative.iter().map(|row| row.value).collect();
         explanations.extend(iterative);
         explanations.extend(crate::rules_core::damage_total::weapon_range_and_firearm_rows(None, &selection.item_id, &slug, &attacks));
+        explanations.extend(crate::rules_core::damage_total::weapon_line_part_rows(&slug, weapon.key, None, false, Some(weapon.critical_multiplier)));
 
         // Damage: the flat feat bonus only. Grounded even at zero, so a
         // weapon with no Specialization reads as an explicit "correctly
@@ -3181,6 +3181,7 @@ pub(super) fn ground_per_weapon_combat_totals(
             None,
             &selection.item_id,
             weapon.key,
+            nth,
             (base_attack_bonus, attack_ability_modifier),
             ability_modifiers,
             explanations,

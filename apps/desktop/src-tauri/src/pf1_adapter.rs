@@ -828,12 +828,24 @@ pub(crate) fn resolve_unified_pilot_snapshot(
 
     match (combat_result, skills_result) {
         (Ok(combat), Ok(skills)) if !other_diagnostics_present => {
+            // STC-47 (ruling Q-E1.7-1): the sheet's melee and ranged lines are base attack, ability and
+            // size with no weapon, each further attack its own row; a weapon's line keeps its own number.
+            let worn_attack_sources = worn_items.attack_sources();
+            let baseline_attacks = codex::rules_core::pilot_compute_corpus::baseline_attack_rows(
+                &corpus_receipt.base,
+                character_input,
+                (worn_items.attack(), &worn_attack_sources),
+            );
+            let baseline_melee = baseline_attacks
+                .iter()
+                .find(|row| row.id == "combat.baseline_melee_attack_bonus")
+                .map_or(combat.melee_attack_bonus + worn_items.attack(), |row| row.value);
             let snapshot = PilotSnapshot {
                 ability_modifiers: receipt.computation.ability_modifiers,
                 base_attack_bonus: receipt.computation.base_attack_bonus,
                 base_saves: receipt.computation.base_saves,
                 combat: PilotCombatViewModel {
-                    baseline_melee_attack_bonus: combat.melee_attack_bonus + worn_items.attack(),
+                    baseline_melee_attack_bonus: baseline_melee,
                 },
                 defense: PilotDefenseViewModel {
                     baseline_armor_class: combat.armor_class,
@@ -899,14 +911,13 @@ pub(crate) fn resolve_unified_pilot_snapshot(
             upsert_corpus_aware_combat_explanations(&mut corpus_receipt, &combat);
             let weapon_rows = corpus_weapon_attack_rows(&corpus_receipt.base, character_input, corpus);
             corpus_receipt.base.explanations.extend(weapon_rows);
-            // SD-42 E4.17 (d): the ranged attack beside the melee one; what a worn item states on
-            // every attack is on it too.
-            if let Some(mut ranged) = codex::rules_core::pilot_compute_corpus::ranged_attack_baseline_row(&corpus_receipt.base, character_input) {
-                if !worn_items.attack_sources().is_empty() {
-                    ranged.value += worn_items.attack();
-                    ranged.detail = format!("{}; worn items: {}", ranged.detail, worn_items.attack_sources());
+            // SD-42 E4.17 (d) and STC-47: the melee and ranged lines, what a worn item states on every
+            // attack on each; a row already filed keeps its place and takes these words.
+            for row in baseline_attacks {
+                match corpus_receipt.base.explanations.iter_mut().find(|held| held.id == row.id) {
+                    Some(held) => *held = row,
+                    None => corpus_receipt.base.explanations.push(row),
                 }
-                corpus_receipt.base.explanations.push(ranged);
             }
             for (id, save) in [
                 ("defense.total_save.fortitude", "fortitude"),
@@ -917,13 +928,13 @@ pub(crate) fn resolve_unified_pilot_snapshot(
                     row.value += worn_items.save(save);
                 }
             }
-            let attack_sources = worn_items.attack_sources();
-            if !attack_sources.is_empty() {
-                if let Some(row) = corpus_receipt.base.explanations.iter_mut().find(|row| row.id == "combat.baseline_melee_attack_bonus") {
-                    row.value += worn_items.attack();
-                    row.detail = format!("{}; worn items: {attack_sources}", row.detail);
-                }
-            }
+            codex::rules_core::pilot_compute::upsert_total_part_rows(
+                &mut corpus_receipt.base.explanations,
+                corpus_receipt.base.base_attack_bonus,
+                corpus_receipt.base.base_saves,
+                corpus_receipt.base.ability_modifiers,
+                codex::rules_core::race_resolver::race_size_for_race_token(&character_input.chosen.race_id).map(|s| s.armor_class_size_modifier()),
+            );
             corpus_receipt.base.total_saves = snapshot.defense.total_save;
             Ok((snapshot, corpus_receipt))
         }
@@ -1675,9 +1686,14 @@ mod tests {
         let row = sheet.explanations.iter().find(|row| row.id == "defense.baseline_armor_class").unwrap_or_else(|| panic!("{case}: the AC row"));
         let printed = sheet.snapshot.as_ref().unwrap_or_else(|| panic!("{case}: a snapshot")).baseline_armor_class;
         let parts: Vec<(String, i16)> =
-            sheet.explanations.iter().filter(|row| row.id.starts_with("defense.armor_class.")).map(|row| (row.id.clone(), row.value)).collect();
+            sheet
+                .explanations
+                .iter()
+                .filter(|row| row.id.starts_with("defense.armor_class.") && row.id != codex::rules_core::pilot_compute::ARMOR_CLASS_BASE_ROW_ID)
+                .map(|row| (row.id.clone(), row.value))
+                .collect();
         let ids: Vec<&str> = parts.iter().map(|(id, _)| id.as_str()).collect();
-        assert_eq!(ids, codex::rules_core::pilot_compute::ArmorClassPart::ALL.map(|part| part.id()), "{case}: seven parts, once each");
+        assert_eq!(ids, codex::rules_core::pilot_compute::ArmorClassPart::ALL.map(|part| part.id()), "{case}: eight parts, once each");
         let total = 10 + parts.iter().map(|(_, value)| value).sum::<i16>();
         assert_eq!((total, total), (row.value, printed), "{case}: 10 + {parts:?} is the AC row and the printed AC");
         (printed, parts)
@@ -2030,7 +2046,7 @@ mod tests {
     /// TOUCH    14     15
     /// CMB      +3     +2
     /// CMD      17     16
-    /// MELEE    +4     +5
+    /// MELEE    +4     +5   (the weapon line's; the sheet's melee line is +4 since STC-47: no weapon term)
     /// ```
     ///
     /// Asserted through `resolve_unified_pilot_snapshot` rather than against
@@ -2052,7 +2068,20 @@ mod tests {
         );
         assert_eq!(cmb, 2, "CMB: BAB +1 + STR +2 + special size -1");
         assert_eq!(cmd, 16, "CMD: 10 + BAB +1 + STR +2 + DEX +4 + special size -1");
-        assert_eq!(melee, 5, "melee: BAB +1 + STR +2 + Weapon Focus +1 + size +1");
+        assert_eq!(melee, 4, "melee: BAB +1 + STR +2 + size +1, no weapon term (STC-47, ruling Q-E1.7-1: Weapon Focus is the weapon line's)");
+    }
+
+    /// STC-47 batch 1: the sheet's melee and ranged lines (base attack, ability, size; no weapon term)
+    /// reach the adapter's output with their misc parts, computed after the ranged row and the worn
+    /// items are in (A1's `upsert_total_part_rows`), and the snapshot's melee is the melee row.
+    #[test]
+    fn the_melee_and_ranged_lines_and_their_misc_parts_reach_the_adapter_output() {
+        let input = compose_character_input(&measured_screen_build("hobgoblin-size-cells", "race:hobgoblin"));
+        let (snapshot, receipt) = resolve_unified_pilot_snapshot(&input, corpus_fixture_bundle()).unwrap_or_else(|d| panic!("{d:?}"));
+        let row = |id: &str| receipt.base.explanations.iter().find(|row| row.id == id).map(|row| row.value);
+        assert_eq!(row("combat.baseline_melee_attack_bonus"), Some(snapshot.combat.baseline_melee_attack_bonus));
+        assert_eq!(row("combat.baseline_melee_attack_misc"), Some(0), "nothing but base attack, Strength and size");
+        assert_eq!(row("combat.baseline_ranged_attack_misc"), Some(0), "the ranged row is in before the parts are made");
     }
 
     /// The regression half. The identical build at Medium size must produce the
@@ -2070,7 +2099,7 @@ mod tests {
         assert_eq!(flat_footed, 14);
         assert_eq!(cmb, 3);
         assert_eq!(cmd, 17);
-        assert_eq!(melee, 4);
+        assert_eq!(melee, 3, "BAB +1 + STR +2, no weapon term (STC-47, ruling Q-E1.7-1)");
     }
 
     /// SD-27 `decisions.md §28`, the flat-footed defect, closed end to end on
