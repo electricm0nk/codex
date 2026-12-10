@@ -1,1 +1,4 @@
 build	field	pcgen	codex	why	decision
+pf_Cleric	spells.cleric.1.per_day	4	3	ruled	Q-E1.7-2, decisions.md §2.4
+pf_Cleric	spells.cleric.2.per_day	3	2	ruled	Q-E1.7-2, decisions.md §2.4
+pf_Cleric	weapon.crossbow_light.attack.0	0	2	ruled	Q-E1.7-4, decisions.md §2.7

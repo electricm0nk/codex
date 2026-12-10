@@ -308,6 +308,12 @@ def import_mechanism(build, field, pcgen, codex, fields, spell_books, classes):
         return "monster-character-refused"
     if (build, field) in RULE_ROWS:
         return RULE_ROWS[(build, field)]
+    # STC-47 batch 1: packet D maps a `<Class> ~ Unchained Class` line to the unchained class record,
+    # which the import names `class.unchained<class>`; PCGen's export names the core class.
+    if family == "class" and build.startswith("unchained_"):
+        return "unchained-class-named-apart"
+    if family == "gear" and "_natural_" in field:
+        return "natural-attack-as-a-gear-line"
     if family == "gear":
         if build == "sf_mechanic" and field.startswith("gear.10_alarm_artificial") and not field.endswith(".weight"):
             return "custom-name-cut-at-120-characters"

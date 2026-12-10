@@ -1,1 +1,8 @@
 build	field	pcgen	codex	why	decision
+pf_Paladin	gear.1_flail_heavy@equipped	2	1	ruled	Q-E1.7-10, decisions.md §2.9
+pf_Paladin	gear.gauntlet@notcarried	absent	3	ruled	Q-E1.7-6, decisions.md §2.8
+sf_mechanic	skill.perception	27	29	ruled	Q-E1.7-9, decisions.md §2.6
+sf_mechanic	skill.sensemotive	24	26	ruled	Q-E1.7-9, decisions.md §2.6
+sf_soldier	skill.acrobatics	18	13	ruled	Q-E1.7-8, decisions.md §2.3
+sf_soldier	skill.athletics	17	12	ruled	Q-E1.7-8, decisions.md §2.3
+sf_soldier	skill.stealth	5	0	ruled	Q-E1.7-8, decisions.md §2.3
