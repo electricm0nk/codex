@@ -1992,15 +1992,23 @@ pub(crate) mod tests {
                         sites.entry(site).or_insert(r);
                     }
                 }
-                // The save check of this build's own picks (creation's `pick_problems`): a pick its slot no
-                // longer offers once held is refused at the save, so its site cannot be picked.
+                // The save check of this build's own picks (`pick_problems`' "not one of its options"). A pick the save refuses
+                // that the same build without it offers is a pick its slot drops once held: its site cannot be
+                // picked. A pick that needs the pick it replaced (a feat after its prerequisite) is refused rightly.
                 for slot in &found.slots {
                     let picks: Vec<SfPickDto> = request.picks.iter().filter(|p| p.slot_id == slot.slot_id).cloned().collect();
-                    if pick_problems(&picks, std::slice::from_ref(slot)).iter().any(|p| p.message.ends_with("is not one of its options")) {
-                        save_refused += 1;
-                        println!("save refused\t{}\t{:?}", slot.slot_id, picks.iter().map(|p| &p.option_id).collect::<Vec<_>>());
-                        let site = package.rule(&slot.slot_id).and_then(site_of).unwrap_or_else(|| slot.slot_id.clone());
-                        sites.insert(site, row(&slot.kind, "no", "no", "n/a", "yes", "the save refuses a pick this slot offered before it was held"));
+                    let offered = |id: &str| slot.options.iter().any(|o| o.id == id);
+                    for pick in picks.iter().filter(|p| slot.kind != TEXT_SLOT && !offered(&p.option_id)) {
+                        let mut without = request.clone();
+                        without.picks.retain(|p| p != pick);
+                        let drops_once_held = settle_at(package, &without, &held)
+                            .is_some_and(|(_, f, _)| f.slots.iter().any(|s| s.slot_id == slot.slot_id && s.options.iter().any(|o| o.id == pick.option_id)));
+                        println!("save refused\t{}\t{}\t{}", slot.slot_id, pick.option_id, if drops_once_held { "dropped once held" } else { "needs the pick it replaced" });
+                        if drops_once_held {
+                            save_refused += 1;
+                            let site = package.rule(&slot.slot_id).and_then(site_of).unwrap_or_else(|| slot.slot_id.clone());
+                            sites.insert(site, row(&slot.kind, "no", "no", "n/a", "yes", "the save refuses a pick this slot offers before it is held"));
+                        }
                     }
                 }
                 // A follower's choices (the drone's), each read in the follower's own held set.
