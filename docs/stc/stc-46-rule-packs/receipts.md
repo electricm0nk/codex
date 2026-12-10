@@ -66,3 +66,67 @@ A receipt that lacks any of `closure check`, `RED`, `Does not cover` fails the l
 ## 3. Appended blocks
 
 (none)
+
+- cycle_id: 2026-12-10T02:15:49Z
+  row_or_kind: architecture:truth_up
+  bundle: STC-46
+  branch: 0662967bccb2f4dd641bc43770d60bb99e4143fc
+  integration_target: origin/develop
+  branch_tip_before: 0662967b
+  branch_tip_after: 0662967b
+  diff_path_count: 532
+  docs_touched: []
+  stub_graduations: []
+  stub_regressions: []
+  obsolete_removals: 0
+  cited_path_check: pass
+  relative_link_check: pass
+  evidence_tier_before: (recorded by operator at receipt read time)
+  evidence_tier_after: (recorded by operator at receipt read time)
+  receipt_note: no architecture impact — diff is outside architecture scope
+
+- cycle_id: 2026-12-09-E7.3-truth-up-note
+  row_or_kind: architecture:truth_up_note
+  bundle: STC-46
+  note: >-
+    The block above is the vendored tool's own output, run as
+    `python3 scripts/architecture_truth_up.py --integration-target origin/develop --receipts-md
+    docs/stc/stc-46-rule-packs/receipts.md --bundle STC-46 --force` (log: artifacts/epic_7/e7.3/truth_up.log).
+    origin/develop, not develop: no local `develop` branch exists in this tree (`git rev-parse --verify develop`
+    fails). --force: the only dirty path was the verify run's own retro event file. Its `docs_touched: []` and
+    "no architecture impact" are wrong: the tool parses 0 of the README index's 16 rows (its regex wants `||`
+    rows; command in the E7.3 receipt) and its scope patterns omit crates/. The truth-up was done by hand in
+    0662967bcc: 6 docs (rule-packs.md new; README.md, desktop-app.md, overview.md, persistence.md, status.md).
+    Its cited-path and relative-link checks pass, as do the README's own one-liners (which also cover crates/ and data/).
+
+- cycle_id: 2026-12-09-E7.3-claims-critic
+  row_or_kind: architecture:claims_critic
+  bundle: STC-46
+  scope: every added line of `git diff 0247d630ba..0662967bcc -- docs/architecture` (261 lines,
+    `git diff 0247d630ba..0662967bcc -- docs/architecture | awk '/^\+/ && !/^\+\+\+/' | wc -l`)
+  method: >-
+    (1) every backticked token on an added line looked up in the code at 0662967bcc (crates/, apps/desktop/,
+    src/, scripts/verify.sh, Cargo.toml, docs/packs/) or as a path on disk: no symbol unresolved; the
+    unresolved tokens were prose, SHAs, branch names and the relative names `packs/github.rs`,
+    `packs/packStore.ts`, `packs/PacksPanel.tsx`, `print/layout/pack.rs`, each of which exists under
+    apps/desktop/. (2) each capability claim read against its function body.
+  claims_checked: >-
+    read() refusals (ReadError variants; MAX_PACK_BYTES 50 MiB, MAX_IMAGE_BYTES 5 MiB); check() reports all three
+    checks; RULES_VERSION 1.0 and version_rule; MAX_RECORDS 20000; SCHEMAS embedded by build.rs; codex-pack-check
+    exits 1/2; store() stores only a passing pack, is_pack_id 1-64; list()/inspect() re-check at each call; load()
+    refuses a failing pack; pull_with Unchanged/Stored, exactly one asset, KEY_REFUSED on 401/404; check_sources
+    spawned in main.rs setup, record_check lastError shown by PacksPanel.tsx; key.rs service name, empty-key
+    refusal, NO_KEY_STORE; formula FUNCTIONS (5), dice print as text, apply_effects order; pack_rows row ids and
+    error lines; build_steps order/options/costs/shop; pointsLeft; apply_step refuses and leaves choices unchanged;
+    warning row id; PackCharacter fields, schema_version 1, serde(default) on Choices; load refuses a newer
+    schema_version and computes against the newest stored pack; list_characters newest first, unreadable file
+    left out; no other module names pack-characters (grep: 0 hits outside packs/character.rs); pack layout pieces,
+    "not computed", "More rows", default sheet, foot_line via frame.typ, the three systems pass none; temp-folder
+    PDF and opener; command count 184 (comment-stripped parse of generate_handler!, and awk comma count 183 + 1
+    entry without a trailing comma), 169 at origin/develop, 15 packs commands, `grep -c 'packs::'` = 16; pack_compute
+    has no invoke(); removePack/keyToForget; addGithubPack saves a key only when typed; overview's four root packages
+    (awk over Cargo.toml names); codex-pack and formula-sheet have no path dependency.
+  refuted: 1 — status.md "Rule packs" row: "the build screens get rows from pack_apply_step, pack_save_character and
+    pack_load_character" omitted pack_new_character (PackBuildScreen.tsx line 49). Fixed in the E7.3 receipt commit.
+  not_checked: no claim was checked by running the app or a test (the card runs no cargo command); behaviour is read
+    from code, not observed.

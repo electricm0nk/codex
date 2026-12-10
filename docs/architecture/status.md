@@ -483,7 +483,7 @@ Anyone who needs it can read the superseded commits under `docs/stc/stc-29-*` th
 
 | Item | Status | Where (re-verified) |
 |---|---|---|
-| `pack_compute` | Registered and backed by `compute_character`, but no `invoke('pack_compute')` exists in `apps/desktop/src`: the build screens get rows from `pack_apply_step`, `pack_save_character` and `pack_load_character` instead. | `apps/desktop/src-tauri/src/packs/character.rs`; `apps/desktop/src/packs/build/buildSteps.ts` |
+| `pack_compute` | Registered and backed by `compute_character`, but no `invoke('pack_compute')` exists in `apps/desktop/src`: the build screens get rows from `pack_new_character`, `pack_apply_step`, `pack_save_character` and `pack_load_character` instead. | `apps/desktop/src-tauri/src/packs/character.rs`; `apps/desktop/src/packs/build/buildSteps.ts` |
 | GitHub source version check | `pull_with` compares the latest release's tag (a leading `v` dropped) with the stored manifest version; a tag that does not name the version re-downloads the pack at each start (a `shortcut:` comment in the code). | `apps/desktop/src-tauri/src/packs/github.rs` |
 | A real private-repo pull | The one test that pulls a real private pack repo runs only where `PACK_A_REPO` and `PACK_A_TOKEN` are set, else it is a counted skip. | `apps/desktop/src-tauri/src/packs/github.rs` |
 
