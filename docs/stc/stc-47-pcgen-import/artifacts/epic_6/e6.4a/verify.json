@@ -201,6 +201,157 @@
       "sha": "a34e96716b",
       "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e6.4a/logs/pfcensus_desktop.log",
       "run": "B3"
+    },
+    {
+      "command": "scripts/run_tests.sh -- cargo test --locked --lib a_held_option_stays_offered_by_its_gate_read_before_its_pick",
+      "stage": "RED (engine, new test only)",
+      "exit": 101,
+      "passed_line": "test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3340 filtered out",
+      "host": "guest test-01",
+      "sha": "1550e0d75e",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e6.4a/logs/fix-red-root.log",
+      "run": "B3 fix"
+    },
+    {
+      "command": "scripts/run_tests.sh -- bash -c 'cd apps/desktop/src-tauri && cargo test --locked --bin codex-desktop a_drone_with_resistance_is_offered_greater_resistance_to_its_energy'",
+      "stage": "RED (desktop, extended test)",
+      "exit": 101,
+      "passed_line": "test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1580 filtered out",
+      "host": "guest test-01",
+      "sha": "1550e0d75e",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e6.4a/logs/fix-red-desktop.log",
+      "run": "B3 fix"
+    },
+    {
+      "command": "scripts/run_tests.sh -- cargo test --locked --lib -- a_held_option_stays_offered a_candidate_option_does_not_count",
+      "stage": "targeted (engine)",
+      "exit": 0,
+      "passed_line": "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 3339 filtered out",
+      "host": "guest test-01",
+      "sha": "f019b8c61e",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e6.4a/logs/fix-green-root.log",
+      "run": "B3 fix"
+    },
+    {
+      "command": "scripts/run_tests.sh -- bash -c 'cd apps/desktop/src-tauri && cargo test --locked --bin codex-desktop a_drone_with_resistance_is_offered_greater_resistance_to_its_energy'",
+      "stage": "targeted (desktop)",
+      "exit": 0,
+      "passed_line": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1580 filtered out",
+      "host": "guest test-01",
+      "sha": "e6ded34e08",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e6.4a/logs/fix-green-desktop.log",
+      "run": "B3 fix"
+    },
+    {
+      "command": "cargo clippy --locked --tests (root, then apps/desktop/src-tauri)",
+      "stage": "clippy",
+      "exit": 0,
+      "passed_line": "Finished, 0 warning lines in each",
+      "host": "local",
+      "sha": "e6ded34e08",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e6.4a/logs/fix-clippy-root.log; /home/ubuntu/cargo-target/stc47-handoff/B3/e6.4a/logs/fix-clippy-desktop.log",
+      "run": "B3 fix"
+    },
+    {
+      "command": "scripts/run_tests.sh -- cargo test --locked --no-fail-fast",
+      "stage": "root sweep",
+      "exit": 0,
+      "passed_line": "17 result lines: 6971 passed, 0 failed, 0 FAILED lines",
+      "host": "guest test-01",
+      "sha": "7f4ff5f0be",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e6.4a/logs/fix-root.log",
+      "run": "B3 fix"
+    },
+    {
+      "command": "scripts/run_tests.sh -- cargo test --locked --no-fail-fast --workspace --exclude codex",
+      "stage": "crates sweep",
+      "exit": 0,
+      "passed_line": "180 result lines: 1881 passed, 0 failed, 0 FAILED lines",
+      "host": "guest test-01",
+      "sha": "7f4ff5f0be + uncommitted retro event file",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e6.4a/logs/fix-crates.log",
+      "run": "B3 fix"
+    },
+    {
+      "command": "scripts/run_tests.sh -- bash -c 'cd apps/desktop/src-tauri && cargo test --locked --no-fail-fast'",
+      "stage": "desktop suite",
+      "exit": 0,
+      "passed_line": "6 result lines of 7 suites: 1592 passed, 0 failed; old_save_loads_unchanged printed its 2 test ok lines but no result line of its own",
+      "host": "guest test-02",
+      "sha": "b7dae62adb",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e6.4a/logs/fix-desktop2.log",
+      "run": "B3 fix"
+    },
+    {
+      "command": "scripts/run_tests.sh -- bash -c 'cd apps/desktop/src-tauri && cargo test --locked --bin codex-desktop choice_census -- --include-ignored --nocapture'",
+      "stage": "Starfinder census",
+      "exit": 0,
+      "passed_line": "test result: ok. 2 passed; builds 1300 refused 2 save refused 0 sites 285",
+      "host": "guest test-01",
+      "sha": "b7dae62adb",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e6.4a/logs/fix-census2.log",
+      "run": "B3 fix"
+    },
+    {
+      "command": "same census, offer_option_includes fix removed (planted error, uncommitted)",
+      "stage": "Starfinder census, planted copy",
+      "exit": 0,
+      "passed_line": "test result: ok. 2 passed; builds 1300 refused 2 save refused 10; 1 cannot pick row (core:companion_mod:drone#bonus3, E6.4)",
+      "host": "guest test-01",
+      "sha": "b7dae62adb + planted",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e6.4a/logs/fix-census-planted.log",
+      "run": "B3 fix"
+    },
+    {
+      "command": "scripts/run_tests.sh -- cargo test --locked --no-fail-fast --lib -- --include-ignored class_census ability_budget_class_features_census",
+      "stage": "Pathfinder census (root)",
+      "exit": 0,
+      "passed_line": "test result: ok. 41 passed; 0 failed",
+      "host": "guest test-02",
+      "sha": "0a083d11ee",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e6.4a/logs/fix-pfcensus_root.log",
+      "run": "B3 fix"
+    },
+    {
+      "command": "scripts/run_tests.sh -- bash -c 'cd apps/desktop/src-tauri && cargo test --locked --bin codex-desktop feat_budget_no_census_class_is_over_budget_at_birth -- --include-ignored'",
+      "stage": "Pathfinder census (desktop)",
+      "exit": 0,
+      "passed_line": "test result: ok. 1 passed; 0 failed",
+      "host": "guest test-01",
+      "sha": "0a083d11ee",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e6.4a/logs/fix-pfcensus_desktop.log",
+      "run": "B3 fix"
+    },
+    {
+      "command": "RUN_TESTS_GUESTS= scripts/run_tests.sh -- bash -c 'cd apps/desktop/src-tauri && PCG_PARITY_OUT=$HAND/parity-fix cargo test --locked --bin codex-desktop pcg_import_parity_desktop -- --include-ignored'",
+      "stage": "comparison (desktop)",
+      "exit": 0,
+      "passed_line": "test result: ok. 13 passed; 0 failed",
+      "host": "local (local-only)",
+      "sha": "0a083d11ee",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e6.4a/logs/fix-parity_desktop.log",
+      "run": "B3 fix"
+    },
+    {
+      "command": "RUN_TESTS_GUESTS= scripts/run_tests.sh -- bash -c 'PCG_PARITY_OUT=$HAND/parity-fix cargo test --locked -p codex-ingest --test pcg_import_parity -- --include-ignored'",
+      "stage": "comparison (import)",
+      "exit": 0,
+      "passed_line": "test result: ok. 7 passed; 0 failed",
+      "host": "local (local-only)",
+      "sha": "0a083d11ee",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e6.4a/logs/fix-parity_ingest.log",
+      "run": "B3 fix"
+    },
+    {
+      "command": "PROBE_OUT=... cargo test --locked --release --lib zz_probe_held_set_dump -- --ignored (probe, not committed), at HEAD engine and at origin/tranche-47's sheet_rule.rs",
+      "stage": "Pathfinder held-set before/after",
+      "exit": 0,
+      "passed_line": "2622 seeds each; 6 held rows gained, 0 lost (pf-held-set-diff.txt)",
+      "host": "local",
+      "sha": "e6ded34e08 + probe",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e6.4a/logs/probe-after.log; /home/ubuntu/cargo-target/stc47-handoff/B3/e6.4a/logs/probe-before.log",
+      "run": "B3 fix"
     }
-  ]
+  ],
+  "sha_fix": "b7dae62adb"
 }
