@@ -1,0 +1,54 @@
+{
+  "channel": "alpha",
+  "eligibility": {
+    "appimage_install": true,
+    "deb_install": true,
+    "min_supported_version": "0.0.0",
+    "required_install_kind": "any",
+    "windows_install": true
+  },
+  "linux_appimage": {
+    "name": "Codex_0.46.180_amd64.AppImage",
+    "sha256": "67cddc8cad45a7be3de7150d6fc39a7574f9c536d47cec6a08c381b39b1da897",
+    "size_bytes": 125319672,
+    "url": "https://github.com/electricm0nk/codex/releases/download/alpha-v0.46.180-9eb6b6cb/Codex_0.46.180_amd64.AppImage"
+  },
+  "linux_deb": {
+    "name": "Codex_0.46.180_amd64.deb",
+    "sha256": "4c36bb6423ea0a3020f7d485d20c69f4339e45915c0258edac89c952102e2091",
+    "size_bytes": 56527984,
+    "url": "https://github.com/electricm0nk/codex/releases/download/alpha-v0.46.180-9eb6b6cb/Codex_0.46.180_amd64.deb"
+  },
+  "macos_dmg": {
+    "name": "Codex_0.46.180_aarch64.dmg",
+    "sha256": "1b0a78f0c3fab32d8ea3710660a0359fed3d26e500a0105653c6b34a638a3fc8",
+    "size_bytes": 54331868,
+    "url": "https://github.com/electricm0nk/codex/releases/download/alpha-v0.46.180-9eb6b6cb/Codex_0.46.180_aarch64.dmg"
+  },
+  "promotion_lineage": {
+    "promoted_at": "2026-12-10T04:48:06Z",
+    "source_branch": "develop",
+    "source_commit": "9eb6b6cbec62e861925fe69070b7ffb47929005f"
+  },
+  "release_notes_hash": "5cd9ea21b372048776b29259085d0c8ff8fd41c0b5e7f5030df4d2c79edff208",
+  "release_notes_path": "docs/release/SD-16/release-notes.md",
+  "release_notes_url": "https://raw.githubusercontent.com/electricm0nk/codex/9eb6b6cbec62e861925fe69070b7ffb47929005f/docs/stc/stc-46-rule-packs/release-notes.md",
+  "schema_version": "1.3.0",
+  "signature": null,
+  "source_branch": "develop",
+  "source_commit": "9eb6b6cbec62e861925fe69070b7ffb47929005f",
+  "tag": "alpha/v0.46.180-9eb6b6cb",
+  "tranche_id": "STC-CODEX-SD-16",
+  "version": "0.46.180",
+  "windows_nsis": {
+    "name": "Codex_0.46.180_x64-setup.exe",
+    "sha256": "fb0973e034a94b31cb26663e1e59c6c1c3d15310df7ad92d4c207f0da7a4921b",
+    "size_bytes": 32611236,
+    "url": "https://github.com/electricm0nk/codex/releases/download/alpha-v0.46.180-9eb6b6cb/Codex_0.46.180_x64-setup.exe"
+  },
+  "workflow_provenance": {
+    "run_attempt": 1,
+    "run_id": "48464863651",
+    "workflow": ".github/workflows/publish-tester-release.yml"
+  }
+}
