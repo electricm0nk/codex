@@ -1,6 +1,7 @@
 # Persistence
 
-> Scope: how saved characters and campaigns are typed, stored on disk, and reached from the desktop shell.
+> Scope: how saved characters (the built-in systems' and rule-pack characters) and campaigns are typed, stored on disk, and reached from the desktop shell.
+> Last verified: **2026-12-09 against `tranche-46` (`0247d630ba`, STC-46 E7.3)** for §"`pack-characters/`: rule-pack characters" and its versioning bullet.
 > Last verified: **2026-12-06 against `tranche-45` (STC-45 E7.3)** for the `custom.json` row (grant targets; the two count switches removed, an older file still loads). Earlier: **2026-11-20 against `tranche-22` (`fc465cddd1`, SD-42 E5.3)** for the campaign folder (`src/campaign/`: `folder.rs`, `characters.rs`, `migrate.rs`, `adventure_log.rs`, `maps.rs`, `wiki.rs`, `frontmatter.rs`; `campaign_folder.rs`), the `Characters/` backup with `master.json` and the stand-in, `campaigns.json`'s fields, the known-folders file and the `.pcg` import's sets file. Earlier pass: **2026-11-16 against `tranche-21` (`be27ecc83d`, SD-41 E5.3)** for `equipment_sets.json`, `campaigns.json`, the campaign write-through and `custom.json`'s Create-item fields. Earlier pass: **2026-11-14 against `tranche-20` (`2fd74a5c15`, SD-40 E5.4)** for the sidecar table (no `hp.json` writer; `bio.json`'s Languages, Biography and Notes). Earlier pass: **2026-11-07 against `tranche-19` (`e5c7415d7f`)** for the `ledger.json` sidecar. Earlier pass: **2026-10-15 against `tranche-18` (`9d23977679`, SD-38 closure truth-up)** for the Cyberpunk RED routing note, the
 > store-ownership rule and the six-seed list below. Earlier: **2026-10-07 against `tranche/17` (`b99c3d4b02`)** for the `game_system` routing note below. The rest was last verified
 > 2026-09-29 against `tranche/16`. Earlier: **2026-09-29 against `tranche/16` (`165cc205e7`)** — added the SD-36 F6e starter-seeds
@@ -310,6 +311,33 @@ path; `resolve_character_root` joins one more path segment, `character_id`).
 Campaigns root: there is none — a campaign is any folder the player chose, remembered in
 `campaign-folders.json` (above).
 
+## `pack-characters/`: rule-pack characters
+
+A character of a rule pack ([rule-packs.md](./rule-packs.md)) is not a `SavedCharacterEnvelope` and does not live
+under the characters root. `apps/desktop/src-tauri/src/packs/character.rs` keeps it as one JSON file,
+`<app data>/pack-characters/<character_id>.json` (`characters_dir`, `character_path`), written with
+`codex::campaign::folder::write_atomic` by `save_character` (command `pack_save_character`). A character id reaches a
+path only when it is 1 to 64 lowercase letters, digits and dashes; `new_character` gives a UUID v4.
+
+| Field (`PackCharacter`) | Meaning |
+|---|---|
+| `schema_version` | `PACK_CHARACTER_SCHEMA_VERSION`, 1; written at each save |
+| `character_id`, `display_label` | The id and the label; the print's title is the label, or `<pack name> character` (`print_label`) |
+| `saved_at` | Unix seconds of the last save; 0 before the first |
+| `game_system` | The pack id; the store pack the character is computed against |
+| `pack` | `PackRef {id, version, rules_version}`, stamped from the stored pack at each save |
+| `choices` | `Choices {abilities, picks, track_current, texts}`; every field defaults when absent (`#[serde(default)]`) |
+
+- **Load** (`load_character`, command `pack_load_character`): a file whose `schema_version` is newer than the app's
+  is refused ("saved by a newer app"); otherwise the character is computed against the newest stored copy of its pack
+  (`store::load`, which checks the pack again). A record the character names that the pack no longer has becomes a
+  warning row, never a load failure (`compute`).
+- **List** (`list_characters`, command `pack_list_characters`): the characters whose `game_system` is the pack, newest
+  first; a file that does not parse as a `PackCharacter` is left out and not deleted.
+- **No other store reads this folder.** `SavedCharacterStore` and the campaign folder never name `pack-characters`;
+  the test `old_saves_of_every_existing_system_still_load_beside_a_pack_character` (in `packs/character.rs`) loads
+  the built-in systems' saves beside a pack character.
+
 ## Versioning and migration rules
 
 - **`SavedCharacterEnvelope`**: `CURRENT_SAVED_CHARACTER_SCHEMA_VERSION = 2`.
@@ -320,6 +348,8 @@ Campaigns root: there is none — a campaign is any folder the player chose, rem
   is no write-side upgrade: an old file is read compatibly, but the next save
   of that character writes schema_version 2 going forward (no migration
   script rewrites old files in place).
+- **Pack characters**: `PACK_CHARACTER_SCHEMA_VERSION = 1` (`packs/character.rs`). A file with a higher
+  `schema_version` is refused on load; a save always writes the current version and the stored pack's `PackRef`.
 - **Campaigns**: `campaign.json` is schema 2 (`CAMPAIGN_FOLDER_SCHEMA_VERSION`). Schema 1
   (`CampaignSnapshot`, `CURRENT_CAMPAIGN_SCHEMA_VERSION = 1`, `.config/<name>.json`) is never opened as a
   campaign: `migrate_campaign` upgrades it into a new folder (above).

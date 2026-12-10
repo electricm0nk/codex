@@ -1,0 +1,9 @@
+{
+  "schema": "kinds/derived_value.schema.json",
+  "instance": {
+    "kind": "derived_value",
+    "name": "Luck",
+    "text_only": true,
+    "text": "Ask the table."
+  }
+}

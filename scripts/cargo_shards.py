@@ -13,13 +13,15 @@ runs in full; a shard that failed re-runs only its failed tests (`-- --exact <na
 failed test name could be read from its output. A different commit, folder or args starts fresh.
 
 Everything goes to stdout, which the caller logs; the wrapper's own lines start `cargo_shards:`.
-Exit 0 only when every shard passed (on its last attempt). `scripts/verify.sh --release` runs its root,
+Exit 0 only when every shard passed (on its last attempt). Exit 75 when a cargo start found no slot within
+its wait (the 3-cargo limit; verify.sh puts the counting stand-in on PATH): the run stops there. `scripts/verify.sh --release` runs its root,
 codex-ingest and desktop suites through this.
 """
 import argparse, json, os, re, shutil, subprocess, sys
 from pathlib import Path
 
 FAILED = re.compile(r"^test (.+) \.\.\. FAILED$")
+NO_SLOT = 75  # the exit code of a cargo start that found no slot within its wait (scripts/verify.sh)
 KIND_ORDER = {"lib": 0, "proc-macro": 0, "bin": 1, "test": 2, "example": 3, "bench": 4}
 
 
@@ -34,7 +36,7 @@ def head():
 
 
 def discover(cargo_args):
-    """Build once; return the shard selectors, in run order. None if the build failed."""
+    """Build once; return the shard selectors, in run order, or cargo's exit code if the build failed."""
     p = subprocess.Popen(["cargo", "test", *cargo_args, "--no-run", "--message-format=json-render-diagnostics"],
                          stdout=subprocess.PIPE, text=True)
     found = {}
@@ -52,8 +54,9 @@ def discover(cargo_args):
                 found[(9, "")] = ["--doc"]
         elif kind in KIND_ORDER:
             found[(KIND_ORDER[kind], t["name"])] = [f"--{kind}", t["name"]]
-    if p.wait() != 0:
-        return None
+    code = p.wait()
+    if code != 0:
+        return code
     return [found[k] for k in sorted(found)]
 
 
@@ -105,7 +108,10 @@ def main(argv=None):
 
     say(f"building: cargo test {' '.join(cargo_args)} --no-run")
     shards = discover(cargo_args)
-    if shards is None:
+    if shards == NO_SLOT:
+        say("no cargo slot within the wait; no shard ran")
+        return NO_SLOT
+    if isinstance(shards, int):
         say("the build failed; no shard ran")
         return 101
     if results is None or [s["selector"] for s in results["shards"]] != shards:
@@ -141,6 +147,11 @@ def main(argv=None):
         shard["logs"].append(log)
         save(state, results)
         code, failed = run_logged(cmd, state / log)
+        if code == NO_SLOT:  # not a failed shard: it and the ones after it stay to run; a second run resumes
+            shard["status"] = "failed" if rerun else "not-run"
+            save(state, results)
+            say(f"shard {i + 1}/{len(shards)} {sel}: no cargo slot within the wait; stopped here, run again to resume")
+            return NO_SLOT
         if code == 0:
             shard["status"], shard["failed"] = "passed", []
             if rerun:

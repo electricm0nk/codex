@@ -1,0 +1,13 @@
+ui-smoke (0)
+registrations (0)
+boundary (0)
+producers (0)
+tests (0)
+callers (0)
+docs (5)
+  docs/stc/stc-46-rule-packs/artifacts/cycle_0/C0_cycle_receipt.md
+  docs/stc/stc-46-rule-packs/artifacts/cycle_0/red_checks.tsv
+  docs/stc/stc-46-rule-packs/artifacts/cycle_0/reds.json
+  docs/stc/stc-46-rule-packs/artifacts/cycle_0/workflow.js
+  docs/stc/stc-46-rule-packs/progress.md
+total files: 5

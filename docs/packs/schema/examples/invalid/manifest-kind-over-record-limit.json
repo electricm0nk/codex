@@ -1,0 +1,20 @@
+{
+  "schema": "manifest.schema.json",
+  "fails_because": {
+    "keyword": "maximum",
+    "at": "/kinds/ability",
+    "reason": "more records of one kind than the 20,000-record pack limit"
+  },
+  "instance": {
+    "pack_id": "lantern-road",
+    "name": "Lantern Road",
+    "version": "0.1.0",
+    "rules_version": "1.0",
+    "engine": "formula-sheet",
+    "maker": "Example Maker",
+    "license": "Free to copy and share.",
+    "kinds": {
+      "ability": 20001
+    }
+  }
+}

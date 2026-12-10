@@ -1,0 +1,4 @@
+test packs::character::tests::pack_a_character_made_through_every_step_prints_only_engine_row_numbers ... FAILED
+thread 'packs::character::tests::pack_a_character_made_through_every_step_prints_only_engine_row_numbers' (4065978) panicked at src/packs/character.rs:975:9:
+1 numbers print more often than the document holds them
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1595 filtered out; finished in 5.51s

@@ -4,8 +4,10 @@ The guests are fakes: a fake `ssh` on PATH runs the remote command in a per-port
 (so the real git-bundle sync and checkout run), and exits 255 for a port listed as down.
 """
 
+import http.server
 import json
 import os
+import threading
 import subprocess
 import tempfile
 import textwrap
@@ -32,11 +34,72 @@ FAKE_SSH = textwrap.dedent(
     shift  # the host
     case " $FAKE_DOWN " in *" $port "*) echo "ssh: connect to host port $port: No route to host" >&2; exit 255 ;; esac
     mkdir -p "$FAKE_GUESTS/$port"
+    # A guest marked full refuses the sync (its git store cannot take the bundle).
+    case "$*" in *codex.git*) [ ! -e "$FAKE_GUESTS/$port.full" ] || { echo "no space left on device" >&2; exit 1; } ;; esac
     cd "$FAKE_GUESTS/$port" && HOME="$FAKE_GUESTS/$port" exec bash -c "$*"
     """
 )
 
 FAKE_GH_DEPLOY_RUNNING = "#!/usr/bin/env bash\necho 1\n"
+FAKE_GH_NO_DEPLOY = "#!/usr/bin/env bash\necho 0\n"
+
+# A guest's free space and cargo count are files beside its fake home: <port>.avail (KiB) and <port>.cargo.
+FAKE_DF = textwrap.dedent(
+    """\
+    #!/usr/bin/env bash
+    f="$(dirname "$HOME")/$(basename "$HOME").avail"
+    if [ -f "$f" ]; then printf 'Avail\\n%s\\n' "$(cat "$f")"; else exec /usr/bin/df "$@"; fi
+    """
+)
+FAKE_PGREP = textwrap.dedent(
+    """\
+    #!/usr/bin/env bash
+    f="$(dirname "$HOME")/$(basename "$HOME").cargo"
+    if [ -f "$f" ]; then n=$(cat "$f"); for ((i=0;i<n;i++)); do echo $((1000+i)); done; [ "$n" -gt 0 ]; else exec /usr/bin/pgrep "$@"; fi
+    """
+)
+FAKE_KEYSCAN = textwrap.dedent(
+    """\
+    #!/usr/bin/env bash
+    while [ $# -gt 0 ]; do case "$1" in -p) port=$2; shift 2 ;; -t) shift 2 ;; *) shift ;; esac; done
+    echo "fake ssh-ed25519 $(cat "$FAKE_GUESTS/$port.key" 2>/dev/null || echo k0)"
+    """
+)
+
+
+class StandInReset(http.server.BaseHTTPRequestHandler):
+    """Stands in for the secret store and the reset webhook; a reset empties the fake guest's disk."""
+
+    guests = None
+    resets = []
+
+    def log_message(self, *a):
+        pass
+
+    def _json(self, body, headers=()):
+        data = json.dumps(body).encode()
+        self.send_response(200)
+        for k, v in headers:
+            self.send_header(k, v)
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def do_POST(self):
+        n = int(self.headers.get("Content-Length") or 0)
+        self.rfile.read(n)
+        if self.path.startswith("/v1/auth/"):
+            return self._json({"auth": {"client_token": "t"}})
+        port = self.path.rsplit("/", 1)[1]
+        StandInReset.resets.append(port)
+        for ext in ("full", "avail"):
+            (StandInReset.guests / f"{port}.{ext}").unlink(missing_ok=True)
+        (StandInReset.guests / f"{port}.key").write_text("k1")
+        self._json({}, [("X-Semaphore-Task-Id", "stand-in-task")])
+
+    def do_GET(self):
+        base = f"http://127.0.0.1:{self.server.server_port}/hook"
+        self._json({"data": {"data": {"url": f"{base}/2222", "url2": f"{base}/2223", "header": "X-H", "integration_token": "x"}}})
 
 
 def git(cwd, *args):
@@ -48,10 +111,14 @@ class Door(unittest.TestCase):
         self.tmp = Path(tempfile.mkdtemp(prefix="run-tests-selftest-"))
         bin_dir = self.tmp / "bin"
         bin_dir.mkdir()
+        self.bin = bin_dir
         (bin_dir / "ssh").write_text(FAKE_SSH)
         (bin_dir / "ssh").chmod(0o755)
         (bin_dir / "gh").write_text(FAKE_GH_DEPLOY_RUNNING)
         (bin_dir / "gh").chmod(0o755)
+        for name, body in (("df", FAKE_DF), ("pgrep", FAKE_PGREP), ("ssh-keyscan", FAKE_KEYSCAN)):
+            (bin_dir / name).write_text(body)
+            (bin_dir / name).chmod(0o755)
         self.tree = self.tmp / "tree"
         self.tree.mkdir()
         git(self.tree, "init", "-q")
@@ -80,6 +147,34 @@ class Door(unittest.TestCase):
         return subprocess.run(
             ["bash", str(DOOR), *args], capture_output=True, text=True, timeout=120, env={**self.env, **env}
         )
+
+    def stand_in_reset(self):
+        """Start the stand-in reset service; returns the env that makes the door's --clean path use it."""
+        guests = self.tmp / "guests"
+        for port in ("2222", "2223"):
+            cargo = guests / port / ".cargo" / "bin"
+            cargo.mkdir(parents=True, exist_ok=True)
+            (cargo / "cargo").write_text("")
+            (cargo / "cargo").chmod(0o755)
+        StandInReset.guests = guests
+        StandInReset.resets = []
+        server = http.server.HTTPServer(("127.0.0.1", 0), StandInReset)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.shutdown)
+        (self.bin / "gh").write_text(FAKE_GH_NO_DEPLOY)
+        vault_env = self.tmp / "vault.env"
+        vault_env.write_text(f"VAULT_ADDR=http://127.0.0.1:{server.server_port}\nVAULT_ROLE_ID=r\nVAULT_SECRET_ID=s\n")
+        return {
+            "RUN_TESTS_VAULT_ENV": str(vault_env), "RUN_TESTS_RESET_SECRET": "kv/p", "RUN_TESTS_DEPLOY_REPO": "o/r",
+            "RUN_TESTS_DEPLOY_WORKFLOW": "Deploy", "RUN_TESTS_RESET_WAIT": "30", "NO_PROXY": "127.0.0.1", "no_proxy": "127.0.0.1",
+        }
+
+    def fill_guest(self, port, avail_kb=1000, cargo=0):
+        guests = self.tmp / "guests"
+        guests.mkdir(exist_ok=True)
+        (guests / f"{port}.full").write_text("")
+        (guests / f"{port}.avail").write_text(str(avail_kb))
+        (guests / f"{port}.cargo").write_text(str(cargo))
 
     def results(self):
         return [json.loads(p.read_text()) for p in sorted((self.state / "results").glob("*.json"))]
@@ -165,6 +260,35 @@ class Door(unittest.TestCase):
         self.assertIn("deploy", r.stderr.lower())
         self.assertNotIn("ran in", r.stdout)
         self.assertFalse((self.state / "locks" / "g1.lock").exists())
+
+    def test_failed_send_to_a_guest_out_of_disk_resets_it_once_and_runs_there(self):
+        env = self.stand_in_reset()
+        self.fill_guest(2222)
+        r = self.door("--tree", str(self.tree), "--", "bash", "probe.sh", **env)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(StandInReset.resets, ["2222"])
+        self.assertIn(str(self.tmp / "guests" / "2222"), r.stdout)
+        [res] = self.results()
+        self.assertEqual((res["host"], res["guest"], res["clean"]), ("guest", "g1", True))
+
+    def test_failed_send_with_the_disk_free_does_not_reset(self):
+        env = self.stand_in_reset()
+        self.fill_guest(2222, avail_kb=500 * 1048576)
+        r = self.door("--tree", str(self.tree), "--", "bash", "probe.sh", **env)
+        self.assertEqual(StandInReset.resets, [])
+        [res] = self.results()
+        self.assertEqual((res["host"], res["guests"]["g1"]), ("local", "sync failed"))
+        self.assertNotIn("out of disk", res["reason"])
+
+    def test_guest_with_a_cargo_process_is_not_reset_and_the_reason_says_out_of_disk(self):
+        env = self.stand_in_reset()
+        self.fill_guest(2222, cargo=1)
+        self.door("--tree", str(self.tree), "--", "bash", "probe.sh", **env)
+        self.assertEqual(StandInReset.resets, [])
+        [res] = self.results()
+        self.assertEqual((res["host"], res["guests"]["g1"]), ("local", "sync failed, out of disk"))
+        self.assertIn("out of disk", res["reason"])
+        self.assertIn("local: guest out of disk: 1", self.door("--usage").stdout)
 
     def test_verify_goes_through_the_door_unless_local(self):
         src = VERIFY.read_text()

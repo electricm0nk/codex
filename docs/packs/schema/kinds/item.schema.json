@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:codex-pack:rules-1.0:kinds:item",
+  "x-rules-version": "1.0",
+  "title": "Item",
+  "description": "Gear. While worn, a formula may read any number in `values` (<item field> of worn gear). An item that fills a slot names its container kind's record in `slot`.",
+  "allOf": [
+    {
+      "$ref": "urn:codex-pack:rules-1.0:record"
+    }
+  ],
+  "type": "object",
+  "required": [
+    "kind"
+  ],
+  "properties": {
+    "kind": {
+      "const": "item"
+    },
+    "price": {
+      "type": "number",
+      "minimum": 0
+    },
+    "price_text": {
+      "type": "string"
+    },
+    "values": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_]{0,63}$"
+      },
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+    "slot": {
+      "description": "The slot_container record this item fills.",
+      "type": "string",
+      "minLength": 1
+    },
+    "slot_cost": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 1
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

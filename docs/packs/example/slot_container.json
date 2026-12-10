@@ -1,0 +1,12 @@
+[
+  {
+    "kind": "slot_container",
+    "name": "Pack Frame",
+    "slots": 4,
+    "accepts": [
+      "item"
+    ],
+    "source_page": "Lantern Road, p. 10",
+    "text": "A wooden frame on your back with room for four slots of gear."
+  }
+]

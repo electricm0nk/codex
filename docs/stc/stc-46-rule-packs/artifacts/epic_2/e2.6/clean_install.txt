@@ -1,0 +1,9 @@
+$ env -u RUSTC_WRAPPER CARGO_HOME=<empty dir> CARGO_TARGET_DIR=<scratch> cargo install --locked --path crates/codex-pack
+CARGO_HOME entries before: 0
+install exit 0
+    Finished `release` profile [optimized] target(s) in 1m 07s
+  Installing <path>
+   Installed package `codex-pack v0.1.0 (<path>)` (executable `codex-pack-check`)
+$ <CARGO_HOME>/bin/codex-pack-check docs/packs/example
+docs/packs/example: 0 errors
+run exit 0

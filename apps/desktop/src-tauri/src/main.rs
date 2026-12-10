@@ -46,6 +46,7 @@ mod companion_pool_catalog;
 mod intelligent_item_catalog;
 mod monster_catalog;
 mod pf1_adapter;
+mod packs;
 mod print;
 mod race_catalog;
 mod race_trait_picker;
@@ -254,6 +255,11 @@ fn main() {
             // every level) once per process. Start that sweep now, off the UI thread, so the
             // Create picker's `list_class_creation_roster` normally reads a warm cache. A failed
             // sweep is not swallowed: the command returns the same `Err` when it is called.
+            // D-11: every GitHub pack source is checked again at each start, off the UI thread.
+            if let Ok(dir) = app.path().app_data_dir() {
+                std::thread::spawn(move || packs::github::check_sources(&dir, packs::github::GITHUB_API));
+            }
+
             std::thread::spawn(|| {
                 if let Err(err) = codex::rules_core::class_census::class_creation_roster() {
                     eprintln!("Class creation roster unavailable: {err}");
@@ -265,6 +271,21 @@ fn main() {
             load_pilot_shell_snapshot,
             load_authoring_workbench_snapshot,
             load_backend_health,
+            packs::store::list_packs,
+            packs::store::upload_pack,
+            packs::store::remove_pack,
+            packs::key::save_pack_key,
+            packs::key::forget_pack_key,
+            packs::github::add_github_pack,
+            packs::character::pack_build_steps,
+            packs::character::pack_new_character,
+            packs::character::pack_apply_step,
+            packs::character::pack_compute,
+            packs::character::pack_save_character,
+            packs::character::pack_load_character,
+            packs::character::pack_list_characters,
+            packs::character::pack_sheet_inputs,
+            packs::character::pack_print,
             browser_handoff::handoff_defect_report_to_browser,
             report_api::report_api_availability,
             report_api::send_report,

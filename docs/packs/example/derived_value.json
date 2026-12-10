@@ -1,0 +1,21 @@
+[
+  {
+    "kind": "derived_value",
+    "name": "Stamina",
+    "formula": "ceil((GRT + WIT) / 2)",
+    "formula_text": "(Grit + Wits) / 2, round up",
+    "minimum": 1,
+    "sheet_label": "Stamina",
+    "source_page": "Lantern Road, p. 6",
+    "text": "How far you walk in a night before you must rest."
+  },
+  {
+    "kind": "derived_value",
+    "name": "Guard",
+    "formula": "6 + NRV",
+    "formula_text": "6 + Nerve",
+    "sheet_label": "Guard",
+    "source_page": "Lantern Road, p. 6",
+    "text": "How hard you are to catch off guard on the road."
+  }
+]

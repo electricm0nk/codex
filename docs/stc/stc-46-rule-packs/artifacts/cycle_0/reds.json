@@ -81,31 +81,281 @@
  },
  "E2.2": {
   "cmd": "grep -rqs 'fn manifest_' crates/codex-pack",
-  "exit": 2,
+  "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
  },
  "E2.3": {
   "cmd": "grep -rqs 'fn records_' crates/codex-pack",
-  "exit": 2,
+  "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
  },
  "E2.4": {
   "cmd": "grep -rqs 'fn links_' crates/codex-pack",
-  "exit": 2,
+  "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
  },
  "E2.5": {
   "cmd": "grep -rqs 'Fix:' crates/codex-pack/src",
-  "exit": 2,
+  "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
  },
  "E2.6": {
   "cmd": "grep -qs 'codex-pack-check' crates/codex-pack/Cargo.toml",
-  "exit": 2,
+  "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
  },
  "E2.MC": {
   "cmd": "test -s docs/stc/stc-46-rule-packs/artifacts/epic_2/E2.MC_cycle_receipt.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E0.5": {
+  "cmd": "python3 scripts/files_you_own.py docs/stc/stc-46-rule-packs/kanban.md | sed 's/^/+/' | python3 scripts/name_term_guard.py --scan-stdin >/dev/null 2>&1",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E0.6": {
+  "cmd": "test -n \"$(ls \"$(git rev-parse --git-common-dir)/hooks\" | grep -v sample)\"",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E2.7": {
+  "cmd": "test -s docs/stc/stc-46-rule-packs/artifacts/epic_2/E2.7_cycle_receipt.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E3.1": {
+  "cmd": "test -f crates/formula-sheet/Cargo.toml",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E3.2": {
+  "cmd": "grep -rqs \"fn effect_\" crates/formula-sheet",
+  "exit": 2,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E3.3": {
+  "cmd": "grep -rqs \"fn track_\" crates/formula-sheet",
+  "exit": 2,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E3.4": {
+  "cmd": "grep -rqs \"fn gear_\" crates/formula-sheet",
+  "exit": 2,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E3.5": {
+  "cmd": "test \"$(cd \"$(cat ~/.config/codex/pack_a_dir)\" && /home/ubuntu/cargo-target/stc46-engine/debug/codex-pack-check src 2>&1 | awk -F: '$1==\"derived_value.json\"' | awk 'END{print NR}')\" = 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E3.MC": {
+  "cmd": "test -s docs/stc/stc-46-rule-packs/artifacts/epic_3/E3.MC_cycle_receipt.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E4.1": {
+  "cmd": "test \"$(cd \"$(cat ~/.config/codex/pack_a_dir)\" && /home/ubuntu/cargo-target/stc46-engine/debug/codex-pack-check src 2>&1 | awk -F: '$1==\"derived_value.json\"' | awk 'END{print NR}')\" = 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E4.2": {
+  "cmd": "test -f \"$(cat ~/.config/codex/pack_a_dir)\"/src/layout/sheet.json",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E4.3": {
+  "cmd": "git -C \"$(cat ~/.config/codex/pack_a_dir)\" rev-parse -q --verify refs/tags/v0.2.0 >/dev/null 2>&1",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E4.MC": {
+  "cmd": "test -s docs/stc/stc-46-rule-packs/artifacts/epic_4/E4.MC_cycle_receipt.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E5.1": {
+  "cmd": "test -f apps/desktop/src-tauri/src/packs/store.rs",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E5.2": {
+  "cmd": "grep -rqs \"tauri::command\" apps/desktop/src-tauri/src/packs",
+  "exit": 2,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E5.3": {
+  "cmd": "grep -rqs \"releases/latest\" apps/desktop/src-tauri/src/packs",
+  "exit": 2,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E5.4": {
+  "cmd": "grep -qs \"^keyring\" apps/desktop/src-tauri/Cargo.toml",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E5.5": {
+  "cmd": "test -d apps/desktop/src/packs",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E5.6": {
+  "cmd": "grep -qi pack apps/desktop/src/characterHub/LandingScreen.tsx",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E5.MC": {
+  "cmd": "test -s docs/stc/stc-46-rule-packs/artifacts/epic_5/E5.MC_cycle_receipt.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E2.8": {
+  "cmd": "grep -qs \"no die\" docs/packs/formulas.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E2.9": {
+  "cmd": "grep -rqs \"printed sentence\" crates/codex-pack",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E6.1": {
+  "cmd": "test -f apps/desktop/src-tauri/src/packs/character.rs",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E6.2": {
+  "cmd": "test -d apps/desktop/src/packs/build",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E6.3": {
+  "cmd": "grep -rqs \"example_expected_rows\" apps/desktop/src",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E6.4": {
+  "cmd": "grep -rqs \"fn pack_print\" apps/desktop/src-tauri/src",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E6.5": {
+  "cmd": "grep -qs \"PACK_A_TOKEN\" .github/workflows/pr-tests.yml",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E6.MC": {
+  "cmd": "test -s docs/stc/stc-46-rule-packs/artifacts/epic_6/E6.MC_cycle_receipt.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E5.7": {
+  "cmd": "grep -qs \"packs::\" .github/workflows/*.yml",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E5.8": {
+  "cmd": "test -s docs/stc/stc-46-rule-packs/artifacts/epic_5/E5.8_cycle_receipt.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E5.9": {
+  "cmd": "test -z \"$(awk '/type RuleSetId/ && /\\x27/' apps/desktop/src/characterHub/LandingScreen.tsx)\"",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E5.10": {
+  "cmd": "test -s docs/stc/stc-46-rule-packs/artifacts/epic_5/E5.10_cycle_receipt.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E0.7": {
+  "cmd": "grep -rqs \"needs no card\" scripts",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E0.8": {
+  "cmd": "grep -qs \"cargo-limit\" docs/stc/stc-46-rule-packs/workflow-instruction.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E0.9": {
+  "cmd": "grep -qs \"out of disk\" scripts/run_tests.sh",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E2.10": {
+  "cmd": "grep -qsE \"die stands only|only in a derived value\" docs/packs/formulas.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E3.6": {
+  "cmd": "grep -qs 'part(\"cap\"' crates/formula-sheet/src/rows.rs",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E4.4": {
+  "cmd": "git -C \"$(cat ~/.config/codex/pack_a_dir)\" rev-parse -q --verify refs/tags/v0.2.1 >/dev/null 2>&1",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E5.11": {
+  "cmd": "grep -qs \"cfg(unix)\" apps/desktop/src-tauri/tests/packaged_resources.rs",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E6.6": {
+  "cmd": "test \"$(grep -rl PackSheetTab apps/desktop/src | grep -v \"PackSheetTab\\.\" | wc -l)\" != 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E2.11": {
+  "cmd": "test -s docs/stc/stc-46-rule-packs/artifacts/epic_2/E2.11_cycle_receipt.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E3.7": {
+  "cmd": "test -s docs/stc/stc-46-rule-packs/artifacts/epic_3/E3.7_cycle_receipt.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E0.10": {
+  "cmd": "python3 scripts/receipt_return_check.py docs/stc/stc-46-rule-packs/artifacts/epic_2/E2.10_cycle_receipt.md 071495d4b4^ 071495d4b4",
+  "exit": 1,
+  "line": "REFUSED: file outside the closure list and not named as a fence exit: docs/packs/safety.md"
+ },
+ "E6.7": {
+  "cmd": "grep -rqs \"'pack_print'\" apps/desktop/src --include=*.ts --include=*.tsx",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E6.8": {
+  "cmd": "grep -rqs \"'pack_load_character'\" apps/desktop/src --include=*.ts --include=*.tsx",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E7.1": {
+  "cmd": "test -f docs/retro/rule-packs-retrospective.md && grep -qs rule-packs-retrospective docs/stc/stc-46-rule-packs/references/README.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E7.2": {
+  "cmd": "test \"$(awk '/STC-46 INTERIM NOTES/' docs/stc/stc-46-rule-packs/release-notes.md | awk 'END{print NR}')\" = 0",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E7.3": {
+  "cmd": "test -f docs/architecture/rule-packs.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E7.4": {
+  "cmd": "test -s docs/stc/stc-46-rule-packs/artifacts/epic_7/E7.4_cycle_receipt.md",
+  "exit": 1,
+  "line": "(no output: the thing the check looks for is absent)"
+ },
+ "E7.5": {
+  "cmd": "test -s docs/stc/stc-46-rule-packs/artifacts/epic_7/E7.5_cycle_receipt.md",
   "exit": 1,
   "line": "(no output: the thing the check looks for is absent)"
  }

@@ -1,0 +1,31 @@
+run_tests.sh: running on guest test-01 at 29c911edd35b3e68e5c3fd5436ee34862c5a31da plus the uncommitted tree
+    |
+help: a local variable with a similar name exists
+    |
+566 -         assert!(render_pdf(&app, &id, &request).unwrap().pdf == rendered.pdf, "two renders are byte-equal");
+566 +         assert!(rendered(&app, &id, &request).unwrap().pdf == rendered.pdf, "two renders are byte-equal");
+    |
+
+error[E0277]: can't compare `str` with `&str`
+   --> src/packs/character.rs:559:9
+    |
+559 | ...   assert_eq!(foot, "Lantern Road 0.1.0 · Example Maker · CC0-1.0: No rights reserved: copy, change and share this pack freely.");
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ no implementation for `str == &str`
+    |
+    = help: the trait `PartialEq<&str>` is not implemented for `str`
+    = help: the following other types implement trait `PartialEq<Rhs>`:
+              `&str` implements `PartialEq<Authority>`
+              `&str` implements `PartialEq<ByteStr>`
+              `&str` implements `PartialEq<ByteString>`
+              `&str` implements `PartialEq<Cow<'_, str>>`
+              `&str` implements `PartialEq<EcoString>`
+              `&str` implements `PartialEq<HeaderName>`
+              `&str` implements `PartialEq<HeaderValue>`
+              `&str` implements `PartialEq<Method>`
+            and 70 others
+
+Some errors have detailed explanations: E0277, E0425.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `codex-desktop` (bin "codex-desktop" test) due to 4 previous errors
+warning: build failed, waiting for other jobs to finish...
+warning: `codex-desktop` (bin "codex-desktop") generated 79 warnings (run `cargo fix --bin "codex-desktop" -p codex-desktop` to apply 2 suggestions)

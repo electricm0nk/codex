@@ -1,0 +1,66 @@
+name: Pack key and pull tests
+
+# The pack module's tests (`cargo test --locked packs::`) on the three systems the app ships for.
+# `keyring` uses a different key store on each (apps/desktop/src-tauri/Cargo.toml: apple-native,
+# windows-native, sync-secret-service), so a Linux run alone says nothing about the macOS Keychain or
+# the Windows Credential Manager. On macOS and Windows CODEX_KEY_STORE_REQUIRED makes the key store
+# round trip a failure instead of a counted skip. No key is used: the tests make up their own key text.
+# Uploads nothing, publishes nothing. `push` with `paths:` runs it on any branch that changes the pack
+# module (workflow_dispatch alone cannot run a workflow that is not yet on the default branch).
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'apps/desktop/src-tauri/src/packs/**'
+      - 'apps/desktop/src-tauri/Cargo.toml'
+      - 'apps/desktop/src-tauri/Cargo.lock'
+      - '.github/workflows/pack-key-tests.yml'
+  push:
+    paths:
+      - 'apps/desktop/src-tauri/src/packs/**'
+      - 'apps/desktop/src-tauri/Cargo.toml'
+      - 'apps/desktop/src-tauri/Cargo.lock'
+      - '.github/workflows/pack-key-tests.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  pack-tests:
+    name: Pack tests (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            key_store_required: ''
+          - os: macos-latest
+            key_store_required: '1'
+          - os: windows-latest
+            key_store_required: '1'
+    runs-on: ${{ matrix.os }}
+    env:
+      CODEX_KEY_STORE_REQUIRED: ${{ matrix.key_store_required }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Linux build dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf mold
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust build artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: apps/desktop/src-tauri -> target
+
+      - name: Run the pack tests
+        working-directory: apps/desktop/src-tauri
+        shell: bash
+        run: |
+          # An empty value means "not set" to the tests (they read the variable's presence).
+          if [ -z "$CODEX_KEY_STORE_REQUIRED" ]; then unset CODEX_KEY_STORE_REQUIRED; fi
+          cargo test --locked packs::

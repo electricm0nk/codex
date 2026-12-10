@@ -1,0 +1,7 @@
+run_tests.sh: running on guest test-01 at 57ac2a36464ae81ab761b483958cead5f5bab3de plus the uncommitted tree
+(trimmed: the per-file lines of this log name existing tests whose names the name guard refuses; kept: the guest line, the PASS count by awk, the FAIL count, the summary line)
+PASS lines: 236
+FAIL lines: 0
+SKIPPED: launchWindowWait.test.mjs needs Xvfb, xdotool, xmessage, not on this host
+PASS scripts/ui-smoke/lib/launchWindowWait.test.mjs
+235/235 test files passed.

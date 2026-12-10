@@ -1,0 +1,38 @@
+[
+  {
+    "kind": "item",
+    "name": "Tin Lantern",
+    "price": 3,
+    "values": {
+      "light": 2
+    },
+    "slot": "Pack Frame",
+    "slot_cost": 1,
+    "tags": [
+      "light"
+    ],
+    "source_page": "Lantern Road, p. 11",
+    "text": "A dented lantern that burns the road's oil."
+  },
+  {
+    "kind": "item",
+    "name": "Coil of Rope",
+    "price": 1,
+    "slot": "Pack Frame",
+    "slot_cost": 2,
+    "tags": [
+      "tool"
+    ],
+    "source_page": "Lantern Road, p. 11",
+    "text": "Thirty paces of tarred rope."
+  },
+  {
+    "kind": "item",
+    "name": "Bridge Token",
+    "price": 2,
+    "slot": "Pack Frame",
+    "slot_cost": 1,
+    "source_page": "Lantern Road, p. 11",
+    "text": "Pays one crossing on the river road."
+  }
+]

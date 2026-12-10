@@ -1,0 +1,105 @@
+# Sheet layout (rules 1.0)
+
+A pack may say how its printed sheet looks, in one member of the pack file: `layout/sheet.json`. The layout lists
+**pages**; each page lists **pieces**, each with a place on a **12-column grid**. The app turns the layout into the
+same printed-sheet document every sheet uses and prints it through the shared print frame; the sheet tab shows the
+same layout on screen. The schema is `schema/layout.schema.json`; every example here is invented, and the schema's
+example layouts are in `schema/examples/` (`layout-*.json`). The test `scripts/tests/test_pack_sheet_layout.py`
+checks that the table below and the schema list the same pieces, that the schema's grid is the print grid, and that
+the example below passes.
+
+A layout is data, never code: it places pieces, and it never computes a number. Every number on the sheet is an
+engine explanation row (`number`) or the current and maximum of a track (`track`), both worked out by the engine.
+
+## The file
+
+| Field | Meaning |
+|---|---|
+| `pages` | the sheet's pages, in print order; at least one, at most 50 |
+| `pages[].title` | optional: printed at the top of the page |
+| `pages[].pieces` | the page's pieces, in print order; at least one |
+
+Nothing else may sit at the top of the file; a misspelt field is refused at check time.
+
+## The grid
+
+Each piece has a `place`:
+
+| Field | Meaning |
+|---|---|
+| `x` | the first column, 0 to 11 |
+| `span` | how many columns wide, 1 to 12; `x + span` is at most 12 (the schema refuses a piece past the last column, at its `span`) |
+| `under` | optional, `true`: stacked under the piece before it, in that piece's cell (give the same `x` and `span`) |
+| `row_span` | optional: how many grid rows the cell is tall (default 1) |
+
+Pieces fill a page's grid row by row, left to right, in the order listed. Each piece starts where the one before it
+in its row ended, and a row is filled to column 12 before the next row starts: `{x: 0, span: 4}`,
+`{x: 4, span: 8}` is one full row; a piece across the whole page is `{x: 0, span: 12}`. The print refuses a layout
+that leaves a gap in a row or starts a piece out of order, naming the piece.
+
+## The sheet pieces
+
+Every piece names its kind in `piece`, has a `place`, and may have a `heading` printed above it. A piece is closed:
+a field its piece does not have is refused.
+
+| Piece | Prints | Its own fields |
+|---|---|---|
+| `text` | fixed words, as they stand (a section title, a short note) | `text` |
+| `number` | one engine explanation row: its label and value | `row` (the row's id); optional `label` in place of the row's own |
+| `box_group` | a row of empty boxes the player writes or ticks in | `boxes` (how many, 1 to 100); optional `label` |
+| `track` | a track's current and maximum, with room to write the current | `track` (a pointer to a `track` record) |
+| `list` | a line for each record of the named kinds the character has | `kinds` (one or more kind names); optional `blank_lines` (empty lines after, 0 to 50) |
+| `image` | a picture from the pack | `image`: a member under `images/`, a PNG or JPEG name with no folder (`images/crest.png`) |
+| `rule_text` | a record's text, as printed in its book | `record` (a pointer to the record) |
+
+`piece` must be one of the seven. A layout naming any other piece fails the checker **at that piece**
+(`/pages/<n>/pieces/<m>/piece`). A new piece is a new rules version (`versions.md`).
+
+A pointer (`track`, `record`) is the record envelope's pointer, `{kind, name}`; the checker refuses one that names
+no record of the pack. An image names a member of the pack, never a web address or a file outside it.
+
+## The foot line
+
+The foot of every page of a pack's sheet prints the pack's **name, version, maker and licence line**, from the
+pack's `MANIFEST.json`. The app prints it; a layout cannot set, move or remove it (a `foot` field is refused).
+
+## A pack with no layout
+
+A pack with no `layout/sheet.json` gets the default sheet: every row of every ability, derived value and track,
+then the lists.
+
+## An example layout
+
+Invented, and checked by the test:
+
+```json
+{
+  "pages": [
+    {
+      "title": "The Lamplighter",
+      "pieces": [
+        { "piece": "image", "place": { "x": 0, "span": 3 }, "image": "images/crest.png" },
+        { "piece": "text", "place": { "x": 3, "span": 9 }, "heading": "Who", "text": "Name, calling and town" },
+        { "piece": "number", "place": { "x": 0, "span": 4 }, "row": "Grit" },
+        { "piece": "number", "place": { "x": 0, "span": 4, "under": true }, "row": "Stamina", "label": "Stamina" },
+        { "piece": "track", "place": { "x": 4, "span": 4 }, "heading": "Oil", "track": { "kind": "track", "name": "Oil" } },
+        { "piece": "box_group", "place": { "x": 8, "span": 4 }, "label": "Wounds", "boxes": 5 },
+        { "piece": "list", "place": { "x": 0, "span": 12 }, "heading": "Gear", "kinds": ["item"], "blank_lines": 3 }
+      ]
+    },
+    {
+      "title": "Rules at hand",
+      "pieces": [
+        { "piece": "rule_text", "place": { "x": 0, "span": 12 }, "record": { "kind": "ability", "name": "Grit" } }
+      ]
+    }
+  ]
+}
+```
+
+## What the checker refuses
+
+- a piece the rules do not have, at `/pages/<n>/pieces/<m>/piece`;
+- a piece past the grid's last column, at its `place/span`;
+- a field a piece, a place, a page or the file does not have (a `foot` among them);
+- an image that is not a PNG or JPEG member under `images/`.

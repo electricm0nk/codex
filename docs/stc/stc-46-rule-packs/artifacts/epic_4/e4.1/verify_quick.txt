@@ -1,0 +1,7 @@
+command: scripts/run_tests.sh -- bash scripts/verify.sh --quick
+sha: b4f0931e36   host: local (run_tests.sh: running here (test-01 held, test-02 held))
+RESULT: PASS (--quick subset only; run without --quick before merging)
+  passed:  41  preflight-disk preflight-oracle oracle-pin-selftest producer-selftest doneness-selftest package-name-guard-selftest package-name-guard name-terms slow-list-check doc-links-selftest doc-links test-inventory pi-redaction-selftest provenance-selftest reachability-audit-selftest reachability-audit groundtruth-guard-selftest supersession-gate-selftest shape-coverage-standing-gate-selftest shape-coverage-standing-gate cycle-scope-gate-selftest missing-engine-tables corpus-bundle tauri-resources-tracked pcgen-residue-gate crate-wall token-coverage-selftest token-coverage pi-sweep declared-pi-audit audit-selftest reclaim-selftest driver-selftest corpus-sweep-selftest corpus-trap-audit-selftest root-lib frontend-install frontend-test frontend-typecheck class-dump class-census
+PASS  root-lib  (3284 passed)
+test result: FAILED lines: 0
+build folder: the tree's own target/ (no CARGO_TARGET_DIR was exported to this run); removed after the run

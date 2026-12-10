@@ -1,0 +1,14 @@
+{
+  "schema": "kinds/creation_step.schema.json",
+  "fails_because": {
+    "keyword": "required",
+    "at": "",
+    "reason": "a step that is not text-only asks for something, so it carries pieces"
+  },
+  "instance": {
+    "kind": "creation_step",
+    "name": "Calling",
+    "order": 1,
+    "text": "Pick a calling."
+  }
+}

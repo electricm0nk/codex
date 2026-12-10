@@ -1,0 +1,4 @@
+8a31c1ad2e52
+creation steps: 7; pick lists: 7; pick lists offering a slotted kind: 0
+slotted records: 131; slotted records with a numeric price (buyable by kit_or_money money): 0
+kit_or_money pieces: 1; derived values whose formula reads a worn slot: 3

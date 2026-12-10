@@ -1,0 +1,20 @@
+id	page	claim	doc_says_refused	checker_refused	exit	error_lines	agree	at
+m-base	README	the example pack passes	no	no	0	0	yes	
+m-when-no-comparison	formulas	when: a condition is a formula with ONE comparison (none given)	yes	no	0	0	NO	
+m-die-in-bracket	formulas	a die inside a bracket is refused	yes	yes	1	1	yes	derived_value.json:formula
+m-die-top-level-control	formulas	control: a die as a top-level term passes	no	no	0	0	yes	
+m-grammar-track-max	formulas	the grammar is checked in a track's max	yes	yes	1	1	yes	track.json:max
+m-grammar-by-choice	formulas	the grammar is checked in each by_choice formula	yes	yes	1	1	yes	derived_value.json:by_choice/formulas/Ferryman
+m-by-choice-control	formulas	control: a good by_choice map passes	no	no	0	0	yes	
+m-grammar-effect-value	formulas	the grammar is checked in an effect's value	yes	yes	1	1	yes	derived_value.json:effects/0/value
+m-grammar-effect-cap	formulas	the grammar is checked in an effect's cap	yes	yes	1	1	yes	derived_value.json:effects/0/cap
+m-grammar-effect-minimum	formulas	the grammar is checked in an effect's minimum	yes	yes	1	1	yes	derived_value.json:effects/0/minimum
+m-compare-in-track-max	formulas	a comparison only in an effect's when (a track's max)	yes	yes	1	1	yes	track.json:max
+m-compare-in-effect-value	formulas	a comparison only in an effect's when (an effect's value)	yes	yes	1	1	yes	derived_value.json:effects/0/value
+m-reserved-track-name	formulas	no value may be named by a function name (a track)	yes	yes	1	3	yes	layout/sheet.json:pages/0/pieces/4/track; layout/sheet.json:pages/1/pieces/0/record; track
+m-layout-51-pages	sheet-layout	pages: at most 50	yes	yes	1	1	yes	layout/sheet.json:pages
+m-layout-page-no-pieces	sheet-layout	a page's pieces: at least one	yes	yes	1	1	yes	layout/sheet.json:pages/0/pieces
+m-layout-top-misspelt	sheet-layout	a misspelt field at the top of the layout is refused	yes	yes	1	1	yes	layout/sheet.json:
+m-layout-piece-extra-field	sheet-layout	a field a sheet piece does not have is refused	yes	yes	1	1	yes	layout/sheet.json:pages/0/pieces/0
+m-layout-span-13	sheet-layout	span is 1 to 12	yes	yes	1	1	yes	layout/sheet.json:pages/0/pieces/0/place/span
+m-step-order-zero	build-steps	order counts from 1	yes	yes	1	1	yes	creation_step.json:order

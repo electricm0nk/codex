@@ -1,0 +1,16 @@
+[
+  {
+    "kind": "calling",
+    "name": "Ferryman",
+    "text_only": true,
+    "source_page": "Lantern Road, p. 8",
+    "text": "You know every crossing on the river road and what each one costs."
+  },
+  {
+    "kind": "calling",
+    "name": "Lamplighter",
+    "text_only": true,
+    "source_page": "Lantern Road, p. 8",
+    "text": "You keep the road's lamps lit, and the lamps keep you."
+  }
+]

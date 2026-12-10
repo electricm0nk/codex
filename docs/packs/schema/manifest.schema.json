@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:codex-pack:rules-1.0:manifest",
+  "x-rules-version": "1.0",
+  "x-limits": {
+    "pack_bytes": 52428800,
+    "image_bytes": 5242880,
+    "records": 20000
+  },
+  "title": "Pack manifest (MANIFEST.json)",
+  "description": "What the pack is, who made it, its licence, the rules version and engine it needs, and how many records of each kind it carries. x-limits are the pack limits of rules 1.0: the whole file, one image, all records together. The checker enforces the totals; this schema enforces the per-kind count.",
+  "type": "object",
+  "required": ["pack_id", "name", "version", "rules_version", "engine", "maker", "license", "kinds"],
+  "properties": {
+    "pack_id": {
+      "description": "Lowercase letters, digits and hyphens; the file is <pack_id>-<version>.codexpack.",
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+    },
+    "name": { "type": "string", "minLength": 1 },
+    "description": { "type": "string" },
+    "version": {
+      "description": "The pack's own version, semver major.minor.patch.",
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "rules_version": {
+      "description": "The major.minor of docs/packs the pack follows. The app loads a pack whose major matches its own.",
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "engine": {
+      "description": "The engine that computes the sheet.",
+      "enum": ["formula-sheet"]
+    },
+    "maker": {
+      "description": "Who made the pack; shown on the pack's info screen and at the foot of every printed sheet.",
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "license": {
+      "description": "The licence: its text, or an SPDX id plus its text.",
+      "oneOf": [
+        { "type": "string", "minLength": 1, "pattern": "\\S" },
+        {
+          "type": "object",
+          "required": ["spdx", "text"],
+          "properties": {
+            "spdx": { "type": "string", "pattern": "^[A-Za-z0-9.+-]+$" },
+            "text": { "type": "string", "minLength": 1, "pattern": "\\S" }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "kinds": {
+      "description": "The record count of each <kind>.json member.",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "pattern": "^[a-z][a-z0-9_]{0,63}$" },
+      "additionalProperties": { "type": "integer", "minimum": 0, "maximum": 20000 }
+    }
+  },
+  "additionalProperties": false
+}

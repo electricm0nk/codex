@@ -154,6 +154,25 @@ class Cli(unittest.TestCase):
         r = self.run_guard("--scan-stdin", stdin=f"+the {WORD}\n")
         self.assertEqual(r.returncode, 1, r.stdout)
 
+    def test_plain_text_on_stdin_without_plain_is_refused_and_with_plain_is_scanned(self):
+        text = f"clean line\nthe {WORD} rule\n"
+        r = self.run_guard("--scan-stdin", stdin=text)
+        self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+        self.assertIn("--plain", r.stderr)
+        r = self.run_guard("--scan-stdin", "--plain", stdin=text)
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn("stdin:2", r.stdout)
+        self.assertNotIn(WORD, r.stdout + r.stderr)
+        r = self.run_guard("--scan-stdin", "--plain", stdin="clean\n")
+        self.assertEqual(r.returncode, 0, r.stdout)
+
+    def test_empty_stdin_and_diff_text_need_no_plain_flag(self):
+        self.assertEqual(self.run_guard("--scan-stdin", stdin="").returncode, 0)
+        self.assertEqual(self.run_guard("--scan-stdin", stdin="+clean\n").returncode, 0)
+
+    def test_plain_without_scan_stdin_is_a_usage_error(self):
+        self.assertEqual(self.run_guard("--plain").returncode, 2)
+
     def test_empty_hash_file_is_an_error(self):
         self.hashes.write_text("# nothing\n")
         r = self.run_guard("docs/packs")

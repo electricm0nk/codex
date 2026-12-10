@@ -1,0 +1,4 @@
+MANIFEST.json::maker: the maker is missing or blank. Fix: name who made the pack; the info screen and the foot of every printed sheet show it.
+ability.json:Grit:text: the value is a web address. Fix: a pack is data only; remove it or write it inside printed words.
+<planted copy of docs/packs/example>: 2 errors
+planted exit 1

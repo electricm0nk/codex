@@ -1,6 +1,6 @@
 ---
 title: STC-46 — Rule Packs — Release Package
-status: launched 2026-12-06 — scope ACCEPTED by the operator (P-10)
+status: closed 2026-12-10 (PR #440 merged as 9eb6b6cbec; launched 2026-12-06)
 bundle_id: STC-46
 slug: rule-packs
 scope: docs/stc/stc-46-rule-packs

@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:codex-pack:rules-1.0:record",
+  "x-rules-version": "1.0",
+  "title": "Record envelope",
+  "description": "The fields every record of every kind shares. A kind with a schema under kinds/ adds its own fields; a kind without one is carried as a text-only record. A field no schema names is allowed and is printed as text, never computed.",
+  "type": "object",
+  "required": ["kind", "name"],
+  "properties": {
+    "kind": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,63}$" },
+    "name": {
+      "description": "Unique within its kind; pointers and formulas name a record by it.",
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "source_page": { "description": "Where the rule is printed (book and page).", "type": "string" },
+    "text": { "description": "The rule as printed on the sheet.", "type": "string" },
+    "text_only": {
+      "description": "true: the engine does not compute this record; the app prints its text.",
+      "type": "boolean"
+    },
+    "choices": { "type": "array", "items": { "$ref": "#/$defs/choice" } },
+    "effects": { "type": "array", "items": { "$ref": "#/$defs/effect" } },
+    "transcription_note": { "description": "How the record was read from its source.", "type": "string" }
+  },
+  "if": { "required": ["text_only"], "properties": { "text_only": { "const": true } } },
+  "then": { "required": ["text"], "properties": { "text": { "minLength": 1, "pattern": "\\S" } } },
+  "$defs": {
+    "pointer": {
+      "description": "Names another record. An unresolved pointer carries unresolved: true and a note saying why.",
+      "type": "object",
+      "required": ["kind", "name"],
+      "properties": {
+        "kind": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,63}$" },
+        "name": { "type": "string", "minLength": 1 },
+        "unresolved": { "const": true },
+        "note": { "type": "string", "minLength": 1 }
+      },
+      "dependentRequired": { "unresolved": ["note"] },
+      "additionalProperties": false
+    },
+    "formula": {
+      "description": "A formula string; its grammar is formulas.md. The pattern admits only the grammar's characters; the checker parses the rest.",
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.+*/(),<>=! -]*[A-Za-z0-9_)][A-Za-z0-9_.+*/(),<>=! -]*$"
+    },
+    "choice": {
+      "description": "A pick the player makes: count records from a kind, or from a named list.",
+      "type": "object",
+      "required": ["name", "from"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "count": { "type": "integer", "minimum": 1, "default": 1 },
+        "from": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": ["kind"],
+              "properties": { "kind": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,63}$" } },
+              "additionalProperties": false
+            },
+            { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/pointer" } }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "effect": {
+      "description": "Changes a value while the record is on the character.",
+      "type": "object",
+      "required": ["target", "op", "value"],
+      "properties": {
+        "target": { "description": "The name of the value changed.", "type": "string", "minLength": 1 },
+        "op": { "enum": ["add", "set"] },
+        "value": { "oneOf": [{ "type": "number" }, { "$ref": "#/$defs/formula" }] },
+        "when": { "$ref": "#/$defs/formula" },
+        "cap": { "oneOf": [{ "type": "number" }, { "$ref": "#/$defs/formula" }] },
+        "minimum": { "oneOf": [{ "type": "number" }, { "$ref": "#/$defs/formula" }] }
+      },
+      "additionalProperties": false
+    }
+  }
+}

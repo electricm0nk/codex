@@ -1,0 +1,6 @@
+== example pieces ==
+ok: 12 records in 8 kinds
+== planted-error copy ==
+ability.json:Grit:range_max: "six" is not of type "integer". Fix: follow docs/packs/schema/kinds/ability.schema.json.
+item.json:#1:: "name" is a required property. Fix: follow docs/packs/schema/kinds/item.schema.json.
+MANIFEST.json::kinds/item: the manifest counts 1 records, item.json holds 2. Fix: set kinds.item to 2.

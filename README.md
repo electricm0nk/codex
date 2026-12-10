@@ -191,6 +191,14 @@ Docs to read first:
 Each bundle's `docs/release/<bundle>/release-notes.md` is also a CI contract.
 `tools/release/check_release_manifest.py` checks its required section headers.
 
+## Rule packs
+
+A rule pack is a game system the app does not ship with, written as data: one `.codexpack` file of records, a
+sheet layout and images, never code. Anyone may write one; the app itself is always free.
+
+- [`docs/packs/README.md`](docs/packs/README.md): what a pack is, the rules it follows, and the checker.
+- [`docs/packs/ai-start-here.md`](docs/packs/ai-start-here.md): the page to give an AI that is making a pack.
+
 ## Troubleshooting
 
 ### `npm run typecheck` fails with `sh: 1: tsc: not found`

@@ -1,0 +1,21 @@
+{
+  "schema": "manifest.schema.json",
+  "fails_because": {
+    "keyword": "pattern",
+    "at": "/rules_version",
+    "reason": "rules_version is major.minor"
+  },
+  "instance": {
+    "pack_id": "lantern-road",
+    "name": "Lantern Road",
+    "version": "0.1.0",
+    "rules_version": "1",
+    "engine": "formula-sheet",
+    "maker": "Example Maker",
+    "license": "Free to copy and share.",
+    "kinds": {
+      "ability": 3,
+      "derived_value": 2
+    }
+  }
+}

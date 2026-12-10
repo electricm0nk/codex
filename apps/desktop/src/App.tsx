@@ -997,7 +997,7 @@ export default function App() {
       {/* The ☰ menu with Options (decisions.md §24.10): App's own, top-right, on every screen whose top bar has none. */}
       {screenMenus === 0 ? <AppMenu items={[]} fixed /> : null}
 
-      <CharacterHubPage claimMain={menuCallbacks.claimMain} />
+      <CharacterHubPage claimMain={menuCallbacks.claimMain} settingsOpen={settingsOpen} />
 
       <SettingsModal
         open={settingsOpen}

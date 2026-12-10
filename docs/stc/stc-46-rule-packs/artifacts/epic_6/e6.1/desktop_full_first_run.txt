@@ -1,0 +1,4 @@
+run_tests.sh: running on guest test-02 at c57dc1c56c1f0f5a9db59f5695c08712192441cc plus the uncommitted tree
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc46-character/debug/deps/codex_desktop-f0dd96ccb5ff399c)
+thread 'packs::character::tests::old_saves_of_every_existing_system_still_load_beside_a_pack_character' (88743) panicked at src/packs/character.rs:576:9:
+test result: FAILED. 1360 passed; 1 failed; 230 ignored; 0 measured; 0 filtered out; finished in 235.61s

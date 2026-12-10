@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import type { StarfinderCatalogKind } from '../boundary/loadStarfinderCatalog';
 import { STARFINDER_CATALOG_TABS } from '../starfinderCatalog/starfinderCatalogModel';
+import type { StoredPack } from '../packs/packStore';
 import { CYBERPUNK_CATALOG_GROUPS, firstKindOfGroup } from '../cyberpunkCatalog/cyberpunkCatalogModel';
 
 /**
@@ -11,10 +12,12 @@ import { CYBERPUNK_CATALOG_GROUPS, firstKindOfGroup } from '../cyberpunkCatalog/
  * present as unselectable stubs until their rules land.
  */
 
-export type RuleSetId = 'pathfinder-1e' | 'solarus-arcanum' | 'traveller' | 'cyberpunk-red' | 'starfinder-1e' | 'world-of-darkness';
+type TileId<T extends { id: string }> = T['id'];
+// Derived from the tiles, so the type cannot name an id that has no tile.
+export type RuleSetId = TileId<(typeof RULE_SETS)[number]>;
 
 export interface RuleSet {
-  id: RuleSetId;
+  id: string;
   name: string;
   tagline: string;
   available: boolean;
@@ -27,7 +30,7 @@ export interface RuleSet {
 // Amber/Wasp-toned gradient placeholders standing in for per-rule-set artwork.
 // Exported so other screens (e.g. campaign creation's rule-set picker) share
 // one catalogue instead of maintaining their own copy of the list.
-export const RULE_SETS: readonly RuleSet[] = [
+export const RULE_SETS = [
   {
     id: 'pathfinder-1e',
     name: 'Pathfinder 1e',
@@ -36,16 +39,6 @@ export const RULE_SETS: readonly RuleSet[] = [
     art: {
       create: 'linear-gradient(115deg, #3a2a08 0%, #6b4e10 45%, #f8c537 130%)',
       load: 'linear-gradient(115deg, #241a05 0%, #4a3608 50%, #c88a1e 135%)',
-    },
-  },
-  {
-    id: 'solarus-arcanum',
-    name: 'Solarus Arcanum',
-    tagline: 'Arcane sci-fantasy',
-    available: false,
-    art: {
-      create: 'linear-gradient(115deg, #241634 0%, #4a2e6b 60%, #a06bd4 130%)',
-      load: 'linear-gradient(115deg, #180f24 0%, #382050 60%, #7c4ea0 130%)',
     },
   },
   {
@@ -90,7 +83,7 @@ export const RULE_SETS: readonly RuleSet[] = [
       load: 'linear-gradient(115deg, #180505 0%, #420e0e 55%, #96202c 135%)',
     },
   },
-];
+] as const satisfies readonly RuleSet[];
 
 function RuleSetChip(props: { ruleSet: RuleSet; selected: boolean; onSelect: () => void }) {
   const { ruleSet, selected } = props;
@@ -241,6 +234,39 @@ export function ActionBanner(props: { title: string; art: string; onClick: () =>
   );
 }
 
+/** Each offered pack by its manifest name; shown only when at least one pack is loaded. */
+function LandingPackList(props: { packs: StoredPack[]; onOpenPack?: (pack: StoredPack) => void }) {
+  const offered = props.packs.filter((pack) => pack.offered);
+  if (offered.length === 0) return null;
+  return (
+    <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.75rem' }}>
+      <span style={{ color: 'var(--color-text-muted)', fontSize: '0.8rem', fontWeight: 700 }}>Rule packs</span>
+      {offered.map((pack) => (
+        <button
+          type="button"
+          key={pack.packId}
+          aria-label={`Make a ${pack.name ?? pack.packId} character`}
+          onClick={() => props.onOpenPack?.(pack)}
+          title={pack.maker ? `${pack.name} by ${pack.maker}` : (pack.name ?? pack.packId)}
+          style={{
+            backgroundColor: 'var(--color-surface-2)',
+            border: '1px solid var(--color-border)',
+            borderRadius: 999,
+            color: 'var(--color-text-secondary)',
+            cursor: 'pointer',
+            fontSize: '0.95rem',
+            fontWeight: 800,
+            padding: '0.5rem 1rem',
+          }}
+        >
+          {pack.name ?? pack.packId}
+          {pack.version ? <span style={{ fontWeight: 400, marginLeft: '0.4rem', opacity: 0.8 }}>{pack.version}</span> : null}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 const BROWSE_LINK: CSSProperties = {
   background: 'none',
   border: 'none',
@@ -273,6 +299,10 @@ export function LandingScreen(props: {
   onBrowseCyberpunk: (kind: string) => void;
   onCampaignManager: () => void;
   onDmToolkit: () => void;
+  /** The stored packs (`list_packs`); only the offered ones are listed, beside the built-in systems. */
+  packs: StoredPack[];
+  /** A pack tile opens that pack's build screens (the hub passes it; optional for older static renders). */
+  onOpenPack?: (pack: StoredPack) => void;
 }) {
   const active = RULE_SETS.find((rs) => rs.id === props.selectedRuleSet) ?? RULE_SETS[0];
 
@@ -288,6 +318,8 @@ export function LandingScreen(props: {
           />
         ))}
       </div>
+
+      <LandingPackList packs={props.packs} onOpenPack={props.onOpenPack} />
 
       <ActionBanner
         title={'New\nCharacter'}
