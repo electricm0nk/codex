@@ -70,9 +70,10 @@ fn p1_flurry_attack_bonus_in_a_mix_adds_the_other_classes_bab() {
 fn p2_multiclass_save_explanation_lists_each_class_s_save_term() {
     let receipt = build_pilot_headless_receipt(&mix(&[("barbarian", 12), ("fighter", 1)]));
     for (save, terms) in [
-        ("fortitude", ["class:barbarian 12: Fortitude 8", "class:fighter 1: Fortitude 2.5"]),
-        ("reflex", ["class:barbarian 12: Reflex 4", "class:fighter 1: Reflex 0.333"]),
-        ("will", ["class:barbarian 12: Will 4", "class:fighter 1: Will 0.333"]),
+        // STC-47 ruling Q-5b (decisions §7.6): each class's term is rounded down before the sum.
+        ("fortitude", ["class:barbarian 12: Fortitude 8", "class:fighter 1: Fortitude 2"]),
+        ("reflex", ["class:barbarian 12: Reflex 4", "class:fighter 1: Reflex 0"]),
+        ("will", ["class:barbarian 12: Will 4", "class:fighter 1: Will 0"]),
     ] {
         let detail = &explanation(&receipt, &format!("class_chassis.base_save.{save}")).detail;
         assert!(!detail.contains("base attack bonus"), "{save}: {detail}");

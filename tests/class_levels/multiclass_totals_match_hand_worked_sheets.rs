@@ -98,8 +98,9 @@ const ORACLES: [Oracle; 15] = [
     Oracle {
         classes: &[("magus", 4), ("samurai", 2)],
         bab: 5,
-        base_saves: (7, 2, 4),
-        total_saves: (9, 4, 5),
+        // STC-47 ruling Q-5b (decisions §7.6): each class's base save rounds down, then adds.
+        base_saves: (7, 1, 4),
+        total_saves: (9, 3, 5),
         hit_points: 47,
         skill_points_pf1: 16,
         blocked_only_by: None,
@@ -107,8 +108,9 @@ const ORACLES: [Oracle; 15] = [
     Oracle {
         classes: &[("wizard", 5), ("loremaster", 2)],
         bab: 3,
-        base_saves: (2, 2, 6),
-        total_saves: (4, 4, 7),
+        // STC-47 ruling Q-5b: Will 4 (5/2 + 2) + 1 ((2+1)/2), not floor(4.5 + 1.5) = 6.
+        base_saves: (2, 2, 5),
+        total_saves: (4, 4, 6),
         hit_points: 44,
         skill_points_pf1: 18,
         // Loremaster "gains no proficiency with any weapon or armor" (CRB p.385). Its
@@ -129,8 +131,9 @@ const ORACLES: [Oracle; 15] = [
     Oracle {
         classes: &[("sorcerer", 5), ("dragon_disciple", 3)],
         bab: 4,
-        base_saves: (3, 3, 6),
-        total_saves: (5, 5, 7),
+        // STC-47 ruling Q-5b: Reflex 1 (5/3) + 1 ((3+1)/3), not floor(1.67 + 1.33) = 3.
+        base_saves: (3, 2, 6),
+        total_saves: (5, 4, 7),
         hit_points: 59,
         skill_points_pf1: 16,
         blocked_only_by: None,

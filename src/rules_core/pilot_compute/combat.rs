@@ -794,8 +794,11 @@ mod base_class_weapon_and_armor_proficiency_tests {
     }
 }
 
-/// One of the seven parts the sheet prints beside the Armor Class (`defense.armor_class.<part>`).
-/// PF1: AC = 10 + armor + shield + Dexterity + size + natural armor + deflection + misc.
+/// The row stating the Armor Class's base, 10, beside its parts (`ac.base` on PCGen's sheet).
+pub const ARMOR_CLASS_BASE_ROW_ID: &str = "defense.armor_class.base";
+
+/// One of the eight parts the sheet prints beside the Armor Class (`defense.armor_class.<part>`).
+/// PF1: AC = 10 + armor + shield + Dexterity + size + natural armor + deflection + misc + dodge.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ArmorClassPart {
     Armor,
@@ -805,11 +808,13 @@ pub enum ArmorClassPart {
     Natural,
     Deflection,
     Misc,
+    Dodge,
 }
 
 impl ArmorClassPart {
-    /// In the order the sheet prints them.
-    pub const ALL: [ArmorClassPart; 7] = [
+    /// In the order the sheet prints them. Dodge is last, so a reader that pairs the first seven
+    /// with its own labels keeps them right.
+    pub const ALL: [ArmorClassPart; 8] = [
         ArmorClassPart::Armor,
         ArmorClassPart::Shield,
         ArmorClassPart::Dexterity,
@@ -817,6 +822,7 @@ impl ArmorClassPart {
         ArmorClassPart::Natural,
         ArmorClassPart::Deflection,
         ArmorClassPart::Misc,
+        ArmorClassPart::Dodge,
     ];
 
     /// The explanation row's id.
@@ -829,6 +835,7 @@ impl ArmorClassPart {
             ArmorClassPart::Natural => "defense.armor_class.natural",
             ArmorClassPart::Deflection => "defense.armor_class.deflection",
             ArmorClassPart::Misc => "defense.armor_class.misc",
+            ArmorClassPart::Dodge => "defense.armor_class.dodge",
         }
     }
 
@@ -841,6 +848,7 @@ impl ArmorClassPart {
             ArmorClassPart::Natural => "Natural armor",
             ArmorClassPart::Deflection => "Deflection",
             ArmorClassPart::Misc => "Misc",
+            ArmorClassPart::Dodge => "Dodge",
         }
     }
 
@@ -852,6 +860,7 @@ impl ArmorClassPart {
             Some("Shield" | "ShieldEnhancement") => ArmorClassPart::Shield,
             Some("NaturalArmor" | "NaturalArmorEnhancement") => ArmorClassPart::Natural,
             Some("Deflection") => ArmorClassPart::Deflection,
+            Some("Dodge") => ArmorClassPart::Dodge,
             _ => ArmorClassPart::Misc,
         }
     }
@@ -892,11 +901,15 @@ impl ArmorClassParts {
         ARMOR_CLASS_BASE + self.terms.iter().map(|(_, _, value)| value).sum::<i16>()
     }
 
-    /// The seven `defense.armor_class.<part>` rows, each naming its terms.
+    /// The base row (10), then the eight `defense.armor_class.<part>` rows, each naming its terms.
     pub fn explanations(&self) -> Vec<ComputationExplanation> {
-        ArmorClassPart::ALL
-            .iter()
-            .map(|&part| {
+        let base = ComputationExplanation {
+            id: ARMOR_CLASS_BASE_ROW_ID.to_owned(),
+            value: ARMOR_CLASS_BASE,
+            detail: format!("Armor Class base: {ARMOR_CLASS_BASE}"),
+        };
+        std::iter::once(base)
+            .chain(ArmorClassPart::ALL.iter().map(|&part| {
                 let value = self.value(part);
                 let named: Vec<String> = self
                     .terms
@@ -910,9 +923,61 @@ impl ArmorClassParts {
                     value,
                     detail: format!("Armor Class part, {}: {named} = {value}", part.words()),
                 }
-            })
+            }))
             .collect()
     }
+}
+
+/// The part rows `upsert_total_part_rows` states, beside the totals they part.
+pub const TOTAL_PART_ROW_IDS: [&str; 7] = [
+    "defense.save_misc.fortitude",
+    "defense.save_misc.reflex",
+    "defense.save_misc.will",
+    "combat.baseline_melee_attack_misc",
+    "combat.baseline_ranged_attack_misc",
+    "initiative.misc",
+    "initiative.bonus",
+];
+
+/// STC-47 (total-parts): the misc part of each total PCGen prints apart, from the totals already in
+/// `explanations`: a save's misc is the total less its base save (PCGen's `CHECK.n.MISC`, ability
+/// included); an attack's misc is the total less base attack, the ability (Strength melee, Dexterity
+/// ranged) and size; initiative's misc and bonus are the total less Dexterity. A total not stated
+/// gives no part; an unknown size (`None`) gives no attack part. Replaces the rows of an earlier call,
+/// so a caller that moves a total afterwards (worn items) calls it again.
+pub fn upsert_total_part_rows(
+    explanations: &mut Vec<ComputationExplanation>,
+    base_attack_bonus: i16,
+    base_saves: BaseSaves,
+    ability: AbilityModifiers,
+    size_modifier: Option<i16>,
+) {
+    explanations.retain(|row| !TOTAL_PART_ROW_IDS.contains(&row.id.as_str()));
+    let total = |id: &str| explanations.iter().find(|row| row.id == id).map(|row| row.value);
+    let mut parts = Vec::new();
+    for (save, base) in [("fortitude", base_saves.fortitude), ("reflex", base_saves.reflex), ("will", base_saves.will)] {
+        if let Some(sum) = total(&format!("defense.total_save.{save}")) {
+            parts.push((format!("defense.save_misc.{save}"), sum - base, format!("{save} total {sum} less base save {base}")));
+        }
+    }
+    if let Some(size) = size_modifier {
+        for (kind, ability_name, ability_value) in [("melee", "Strength", ability.strength), ("ranged", "Dexterity", ability.dexterity)] {
+            if let Some(sum) = total(&format!("combat.baseline_{kind}_attack_bonus")) {
+                parts.push((
+                    format!("combat.baseline_{kind}_attack_misc"),
+                    sum - base_attack_bonus - ability_value - size,
+                    format!("{kind} attack {sum} less base attack {base_attack_bonus}, {ability_name} {ability_value} and size {size}"),
+                ));
+            }
+        }
+    }
+    if let Some(sum) = total(INITIATIVE_TOTAL_ID) {
+        let misc = sum - ability.dexterity;
+        for id in ["initiative.misc", "initiative.bonus"] {
+            parts.push((id.to_owned(), misc, format!("initiative {sum} less Dexterity {}", ability.dexterity)));
+        }
+    }
+    explanations.extend(parts.into_iter().map(|(id, value, words)| ComputationExplanation { id, value, detail: format!("Misc part: {words} = {value}") }));
 }
 
 /// SD-41 E1.5: the Unarmed row's attack, feat damage and threat range rows
@@ -1356,11 +1421,11 @@ pub(super) fn compute_combat_baseline(
         draconic_dragon_resistances_natural_armor_bonus,
     );
     armor_class_parts.add(ArmorClassPart::Natural, "ARG Armor of the Pit natural armor bonus", armor_of_the_pit_natural_armor_bonus);
-    armor_class_parts.add(ArmorClassPart::Misc, format!("Dodge ({DODGE_FEAT_ID})"), dodge_armor_class_bonus);
+    armor_class_parts.add(ArmorClassPart::Dodge, format!("Dodge ({DODGE_FEAT_ID})"), dodge_armor_class_bonus);
     armor_class_parts.add(ArmorClassPart::Misc, "Barbarian Rage penalty", rage_armor_class_penalty);
     armor_class_parts.add(ArmorClassPart::Misc, "Skald Inspired Rage penalty", inspired_rage_armor_class_penalty);
     armor_class_parts.add(ArmorClassPart::Misc, "Bloodrager Bloodrage penalty", bloodrage_armor_class_penalty);
-    armor_class_parts.add(ArmorClassPart::Misc, "Brawler AC Bonus (dodge)", brawler_ac_bonus_value);
+    armor_class_parts.add(ArmorClassPart::Dodge, "Brawler AC Bonus (dodge)", brawler_ac_bonus_value);
     armor_class_parts.add(ArmorClassPart::Misc, "Inquisitor Protection judgment sacred/profane bonus", protection_judgment_ac_bonus);
     armor_class_parts.add(ArmorClassPart::Misc, "Oracle Nature's Whispers Charisma-for-Dexterity substitution", natures_whispers_ac_bonus);
     armor_class_parts.add(ArmorClassPart::Misc, "Cavalier Challenge penalty", challenge_armor_class_penalty);
@@ -2367,9 +2432,14 @@ mod armor_class_parts_tests {
         explanations.iter().filter(|row| row.id.starts_with(id)).collect()
     }
 
-    /// The parts stated beside `defense.baseline_armor_class`, in print order, as (id, value).
+    /// The parts stated beside `defense.baseline_armor_class`, in print order, as (id, value); the
+    /// base row (10) is not a part.
     fn parts_of(explanations: &[ComputationExplanation]) -> Vec<(String, i16)> {
-        rows(explanations, "defense.armor_class.").iter().map(|row| (row.id.clone(), row.value)).collect()
+        rows(explanations, "defense.armor_class.")
+            .iter()
+            .filter(|row| row.id != ARMOR_CLASS_BASE_ROW_ID)
+            .map(|row| (row.id.clone(), row.value))
+            .collect()
     }
 
     fn armor_class_of(explanations: &[ComputationExplanation]) -> Option<i16> {
@@ -2386,6 +2456,7 @@ mod armor_class_parts_tests {
         parts.add_typed("Ring of Protection +1", Some("Deflection"), 1);
         parts.add_typed("Dusty Rose Prism", Some("Insight"), 1);
         parts.add_typed("Robe of Vermin", None, -2);
+        parts.add_typed("Dodge", Some("Dodge"), 1);
         parts.add_typed("a beaten deflection bonus", Some("Deflection"), 0);
         parts.add(ArmorClassPart::Dexterity, "Dexterity contribution", 0);
         parts.add(ArmorClassPart::Size, "Small size modifier", 1);
@@ -2393,6 +2464,7 @@ mod armor_class_parts_tests {
         assert_eq!(
             values,
             [
+                ("defense.armor_class.base", 10),
                 ("defense.armor_class.armor", 5),
                 ("defense.armor_class.shield", 2),
                 ("defense.armor_class.dexterity", 0),
@@ -2400,16 +2472,17 @@ mod armor_class_parts_tests {
                 ("defense.armor_class.natural", 1),
                 ("defense.armor_class.deflection", 1),
                 ("defense.armor_class.misc", -1),
+                ("defense.armor_class.dodge", 1),
             ]
             .map(|(id, value)| (id.to_owned(), value))
         );
-        assert_eq!(parts.total(), 10 + 5 + 2 + 1 + 1 + 1 - 1);
+        assert_eq!(parts.total(), 10 + 5 + 2 + 1 + 1 + 1 - 1 + 1);
         let misc = parts.explanations().into_iter().find(|row| row.id == "defense.armor_class.misc").unwrap();
         assert_eq!(misc.detail, "Armor Class part, Misc: Dusty Rose Prism (Insight) (+1) + Robe of Vermin (untyped) (-2) = -1");
         let deflection = parts.explanations().into_iter().find(|row| row.id == "defense.armor_class.deflection").unwrap();
         assert!(!deflection.detail.contains("beaten"), "a zero term is not named: {}", deflection.detail);
         let empty = ArmorClassParts::default().explanations();
-        assert_eq!(empty[1].detail, "Armor Class part, Shield: none = 0");
+        assert_eq!(empty[2].detail, "Armor Class part, Shield: none = 0");
     }
 
     #[test]
@@ -2427,13 +2500,16 @@ mod armor_class_parts_tests {
                 ("defense.armor_class.size", 0),
                 ("defense.armor_class.natural", 0),
                 ("defense.armor_class.deflection", 0),
-                ("defense.armor_class.misc", 1),
+                ("defense.armor_class.misc", 0),
+                ("defense.armor_class.dodge", 1),
             ]
             .map(|(id, value)| (id.to_owned(), value))
         );
         assert_eq!(armor_class, 10 + 4 + 2 + 1);
-        let misc = rows(explanations, "defense.armor_class.misc")[0];
-        assert!(misc.detail.contains("Dodge") && misc.detail.contains("(+1)"), "{}", misc.detail);
+        // A dodge bonus is its own part, not misc (PCGen prints AC.DODGE apart from AC.MISC).
+        let dodge = rows(explanations, "defense.armor_class.dodge")[0];
+        assert!(dodge.detail.contains("Dodge") && dodge.detail.contains("(+1)"), "{}", dodge.detail);
+        assert_eq!(rows(explanations, ARMOR_CLASS_BASE_ROW_ID)[0].value, 10, "the base row states 10");
         let armor = rows(explanations, "defense.armor_class.armor")[0];
         assert!(armor.detail.contains("Chain Shirt"), "{}", armor.detail);
     }
@@ -2517,5 +2593,66 @@ mod two_weapon_attack_penalty_tests {
         assert_eq!(two_weapon_attack_penalties(false, false, true), (-6, -6), "Ambidextrous: no off-hand penalty");
         assert_eq!(two_weapon_attack_penalties(true, false, true), (-4, -4), "Ambidextrous, light");
         assert_eq!(two_weapon_attack_penalties(true, true, true), (-2, -2), "Ambidextrous adds nothing to the feat");
+    }
+}
+
+/// STC-47 batch 1 (A1, total-parts): the misc part beside each total PCGen prints apart (save,
+/// attack, initiative), derived from the totals already stated, so a part cannot drift from its total.
+#[cfg(test)]
+mod total_part_rows_tests {
+    use super::*;
+    use crate::rules_core::class_census::load_sweep_fixture;
+    use crate::rules_core::class_seeds::input_for;
+
+    fn row(id: &str, value: i16) -> ComputationExplanation {
+        ComputationExplanation { id: id.to_owned(), value, detail: String::new() }
+    }
+
+    fn value(explanations: &[ComputationExplanation], id: &str) -> Option<i16> {
+        explanations.iter().find(|row| row.id == id).map(|row| row.value)
+    }
+
+    #[test]
+    fn total_part_rows_state_total_less_base_and_ability_once_each() {
+        let mut explanations = vec![
+            row("defense.total_save.fortitude", 8),
+            row("defense.total_save.reflex", 7),
+            row("defense.total_save.will", 9),
+            row(INITIATIVE_TOTAL_ID, 7),
+            row("combat.baseline_melee_attack_bonus", 9),
+            row("combat.baseline_ranged_attack_bonus", 8),
+        ];
+        let ability = AbilityModifiers { strength: 3, dexterity: 3, ..AbilityModifiers::default() };
+        let base_saves = BaseSaves { fortitude: 4, reflex: 2, will: 2 };
+        upsert_total_part_rows(&mut explanations, 5, base_saves, ability, Some(0));
+        // A second call replaces the rows, it does not add a second set.
+        upsert_total_part_rows(&mut explanations, 5, base_saves, ability, Some(0));
+        assert_eq!(value(&explanations, "defense.save_misc.fortitude"), Some(4), "total 8 - base 4");
+        assert_eq!(value(&explanations, "defense.save_misc.reflex"), Some(5));
+        assert_eq!(value(&explanations, "defense.save_misc.will"), Some(7));
+        assert_eq!(value(&explanations, "initiative.misc"), Some(4), "total 7 - Dexterity 3");
+        assert_eq!(value(&explanations, "initiative.bonus"), Some(4));
+        assert_eq!(value(&explanations, "combat.baseline_melee_attack_misc"), Some(1), "9 - BAB 5 - Str 3 - size 0");
+        assert_eq!(value(&explanations, "combat.baseline_ranged_attack_misc"), Some(0), "8 - BAB 5 - Dex 3 - size 0");
+        assert_eq!(explanations.iter().filter(|row| row.id == "defense.save_misc.will").count(), 1);
+    }
+
+    #[test]
+    fn total_part_rows_skip_a_total_not_stated_and_an_unknown_size() {
+        let mut explanations = vec![row("combat.baseline_melee_attack_bonus", 9)];
+        upsert_total_part_rows(&mut explanations, 5, BaseSaves::default(), AbilityModifiers::default(), None);
+        assert_eq!(explanations.len(), 1, "no total, no part; no size, no attack part: {explanations:?}");
+    }
+
+    #[test]
+    fn total_part_rows_ride_on_the_compute_for_a_census_fighter() {
+        let fixture = load_sweep_fixture().expect("census fixture");
+        let receipt = build_pilot_headless_receipt(&input_for(&fixture, "fighter", 3));
+        let explanations = &receipt.computation.explanations;
+        let total = value(explanations, "defense.total_save.fortitude").expect("the fixed path states Fortitude");
+        let base = receipt.computation.base_saves.fortitude;
+        assert_eq!(value(explanations, "defense.save_misc.fortitude"), Some(total - base));
+        let initiative = value(explanations, INITIATIVE_TOTAL_ID).expect("initiative");
+        assert_eq!(value(explanations, "initiative.misc"), Some(initiative - receipt.computation.ability_modifiers.dexterity));
     }
 }

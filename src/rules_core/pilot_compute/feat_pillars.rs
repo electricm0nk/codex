@@ -2375,3 +2375,74 @@ mod resiliency_talent_tests {
     }
 }
 
+
+/// STC-47 batch 1 (A1, granted feats; operator answer Q2, decisions §7.11): a feat a held record
+/// grants (a class level's feature, a worn item) is a `feat.granted.<f>` row whose words name its
+/// source. It is never added to the chosen feats.
+#[cfg(test)]
+mod granted_feat_rows_tests {
+    use crate::rules_core::character_input::{ActiveState, CharacterInput, EquipmentSelection};
+    use crate::rules_core::class_census::load_sweep_fixture;
+    use crate::rules_core::class_seeds::input_for;
+    use crate::rules_core::pilot_compute::{compute_pilot_base_chassis, ComputationExplanation};
+    use crate::rules_core::sheet_rule::SheetRulePackage;
+    use crate::rules_core::sheet_rule_package;
+
+    fn package() -> &'static SheetRulePackage {
+        sheet_rule_package::package().as_ref().expect("the converted package loads")
+    }
+
+    fn rows(input: &CharacterInput) -> Vec<ComputationExplanation> {
+        compute_pilot_base_chassis(input).held_record_rows(input, package(), &[])
+    }
+
+    fn granted<'a>(rows: &'a [ComputationExplanation], feat: &str) -> Option<&'a ComputationExplanation> {
+        rows.iter().find(|row| row.id == format!("feat.granted.{feat}"))
+    }
+
+    fn wearing(mut input: CharacterInput, item_id: &str, state: ActiveState) -> CharacterInput {
+        input.chosen.equipment_selections.push(EquipmentSelection {
+            item_id: item_id.to_owned(),
+            equipped_or_active: state == ActiveState::EquippedActive,
+            active_state: state,
+            applied_modifiers: Vec::new(),
+        });
+        input
+    }
+
+    #[test]
+    fn a_class_level_grant_is_a_granted_feat_row_and_not_a_chosen_feat() {
+        let fixture = load_sweep_fixture().expect("census fixture");
+        for (class, level, feat) in [("monk", 1, "improved_unarmed_strike"), ("monk", 1, "stunning_fist"), ("ranger", 3, "endurance")] {
+            let input = input_for(&fixture, class, level);
+            let rows = rows(&input);
+            let row = granted(&rows, feat).unwrap_or_else(|| panic!("a {class} {level} is granted {feat}: {rows:?}"));
+            assert_eq!(row.value, 1);
+            assert!(row.detail.contains("granted by"), "{}", row.detail);
+            assert!(!input.chosen.selected_feats.iter().any(|chosen| chosen.contains(feat)), "never a chosen feat");
+        }
+    }
+
+    #[test]
+    fn a_worn_item_grant_names_the_item_and_a_stowed_one_grants_nothing() {
+        let fixture = load_sweep_fixture().expect("census fixture");
+        let base = input_for(&fixture, "fighter", 1);
+        let item = "item:ioun_stone_dark_blue_rhomboid";
+        let worn = rows(&wearing(base.clone(), item, ActiveState::EquippedActive));
+        let row = granted(&worn, "alertness").unwrap_or_else(|| panic!("the worn ioun stone grants Alertness: {worn:?}"));
+        assert!(row.detail.contains("granted by the worn") && row.detail.to_lowercase().contains("ioun stone"), "{}", row.detail);
+        let stowed = rows(&wearing(base, item, ActiveState::SelectedInactive));
+        assert!(granted(&stowed, "alertness").is_none(), "a stowed item grants no feat");
+    }
+
+    #[test]
+    fn a_chosen_feat_is_not_also_a_granted_row() {
+        let fixture = load_sweep_fixture().expect("census fixture");
+        let input = input_for(&fixture, "fighter", 1);
+        let rows = rows(&input);
+        for feat in &input.chosen.selected_feats {
+            let slug = crate::rules_core::sheet_rule::id_slug(feat);
+            assert!(granted(&rows, &slug).is_none(), "{feat} is chosen, not granted: {rows:?}");
+        }
+    }
+}
