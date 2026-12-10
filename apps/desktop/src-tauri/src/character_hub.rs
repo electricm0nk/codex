@@ -23585,9 +23585,7 @@ mod tests {
         assert!(matches!(response.outcome, CreateCharacterResponse::Saved { .. }), "{:?}", response.outcome);
         let loaded = load_saved_character_at_root(&root).unwrap();
         let names: Vec<Option<&str>> = loaded.weapon_damage.iter().map(|row| row.name.as_deref()).collect();
-        for name in ["Flail +1 (Heavy)"] {
-            assert!(names.contains(&Some(name)), "{name}: {names:?}");
-        }
+        assert!(names.contains(&Some("Flail +1 (Heavy)")), "{names:?}");
         let labels = weapon_copy_name_print_labels(&root);
         assert!(labels.iter().any(|label| label == "Flail +1 (Heavy)"), "{labels:?}");
         assert!(labels.iter().any(|label| label.starts_with("Gauntlet, Spiked")), "{labels:?}");
