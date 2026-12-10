@@ -1,0 +1,63 @@
+{
+ "card": "E5.1",
+ "run": "B4",
+ "sha": "60cf1ffb54e7011acf16ae3b418c44b92c7f7000",
+ "commands": [
+  {
+   "name": "desktop",
+   "cmd": "cd apps/desktop/src-tauri && cargo test --locked --no-fail-fast",
+   "exit": 101,
+   "passed": "6 result lines, 1596 passed, 1 failed: Running unittests src/main.rs (codex_desktop) -> character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_pf_goldielocks (the comparison row this card moves; the fold rewrites it)",
+   "host": "local: guests held (test-02 out of disk earlier)",
+   "log": "/home/ubuntu/cargo-target/stc47-handoff/B4/e5.1/logs/verify-desktop.log"
+  },
+  {
+   "name": "root",
+   "cmd": "cargo test --locked --no-fail-fast",
+   "exit": 0,
+   "passed": "17 result lines, 6975 passed, 0 failed",
+   "host": "local: no guest free",
+   "log": "/home/ubuntu/cargo-target/stc47-handoff/B4/e5.1/logs/verify-root.log"
+  },
+  {
+   "name": "ingest",
+   "cmd": "cargo test --locked --no-fail-fast -p codex-ingest",
+   "exit": 0,
+   "passed": "177 result lines, 1867 passed, 0 failed",
+   "host": "local",
+   "log": "/home/ubuntu/cargo-target/stc47-handoff/B4/e5.1/logs/verify-ingest.log"
+  },
+  {
+   "name": "npm",
+   "cmd": "cd apps/desktop && npm ci && npm run typecheck && npm test",
+   "exit": 0,
+   "passed": "231/231 test files passed",
+   "host": "guest test-01",
+   "log": "/home/ubuntu/cargo-target/stc47-handoff/B4/e5.1/logs/verify-npm.log"
+  },
+  {
+   "name": "parity_desktop",
+   "cmd": "cd apps/desktop/src-tauri && PCG_PARITY_OUT=$HAND/parity cargo test --locked --bin codex-desktop pcg_import_parity_desktop -- --include-ignored",
+   "exit": 101,
+   "passed": "12 passed; 1 failed (pcg_import_parity_desktop_pf_goldielocks: 1 row moved, see receipt)",
+   "host": "local: keeps PCG_PARITY_OUT",
+   "log": "/home/ubuntu/cargo-target/stc47-handoff/B4/e5.1/logs/parity_desktop.log"
+  },
+  {
+   "name": "parity_ingest",
+   "cmd": "PCG_PARITY_OUT=$HAND/parity cargo test --locked -p codex-ingest --test pcg_import_parity -- --include-ignored",
+   "exit": 0,
+   "passed": "7 passed; 0 failed",
+   "host": "local: keeps PCG_PARITY_OUT",
+   "log": "/home/ubuntu/cargo-target/stc47-handoff/B4/e5.1/logs/parity_ingest.log"
+  },
+  {
+   "name": "acceptance",
+   "cmd": "cd apps/desktop/src-tauri && cargo test --locked --bin codex-desktop a_monster_race_holds_its_racial_hit_dice_as_class_levels",
+   "exit": 0,
+   "passed": "inside the desktop run above: test character_hub::tests::a_monster_race_holds_its_racial_hit_dice_as_class_levels ... ok; targeted run 14 passed at 0fcf15f022",
+   "host": "local",
+   "log": "/home/ubuntu/cargo-target/stc47-handoff/B4/e5.1/logs/targeted-desktop.log"
+  }
+ ]
+}

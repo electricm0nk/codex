@@ -763,6 +763,28 @@ pub(super) fn is_supported_multiclass_mix(input: &CharacterInput) -> bool {
         && multiclass_fold::multiclass_mix_rejections(input).is_empty()
 }
 
+/// STC-47 E5.1: the claim-blocking diagnostic a Monster-tagged class gets when the character's
+/// race does not grant it at exactly this level (its racial hit dice). The class is known, so
+/// `class_chassis.unsupported` stands down for it, as for a prestige class alone.
+pub(crate) const MONSTER_CLASS_NOT_GRANTED_DIAGNOSTIC_ID: &str = "class_chassis.monster_class_not_granted";
+
+/// The words of [`MONSTER_CLASS_NOT_GRANTED_DIAGNOSTIC_ID`] for `class_id` at `level`.
+pub(crate) fn monster_class_not_granted_message(input: &CharacterInput, class_id: &str, level: u8) -> String {
+    let granted = super::class_chassis_sheet_rules::racial_class_level(&input.chosen.race_id)
+        .map_or("grants no racial hit dice".to_owned(), |(class, n)| format!("grants {class} {n}"));
+    format!(
+        "{class_id} {level}: a monster class is held only as a race's racial hit dice, at the count \
+         the race's record states; {} {granted}, so no chassis values were computed",
+        input.chosen.race_id
+    )
+}
+
+/// Whether `class_id` at `level` is a Monster-tagged class the character's race does not grant.
+pub(crate) fn monster_class_not_granted(input: &CharacterInput, class_id: &str, level: u8) -> bool {
+    generic_class_chassis::monster_record(class_id).is_some()
+        && generic_class_chassis::resolve_racial(&input.chosen.race_id, class_id, level).is_none()
+}
+
 /// SD-36 Epic F2b: the claim-blocking diagnostic a prestige class as a
 /// character's only class gets (see `compute_class_chassis`).
 pub(crate) const PRESTIGE_REQUIRES_BASE_CLASS_LEVELS_DIAGNOSTIC_ID: &str =
@@ -783,6 +805,14 @@ pub(super) fn compute_class_chassis(
     let [class_level] = input.chosen.class_levels.as_slice() else {
         return None;
     };
+    if monster_class_not_granted(input, &class_level.class_id, class_level.level) {
+        diagnostics.push(ComputationDiagnostic {
+            id: MONSTER_CLASS_NOT_GRANTED_DIAGNOSTIC_ID.to_owned(),
+            message: monster_class_not_granted_message(input, &class_level.class_id, class_level.level),
+            claim_blocking: true,
+        });
+        return None;
+    }
     if generic_class_chassis::is_prestige(&class_level.class_id) {
         // SD-36 Epic F2b (`epic-f-class-completion.md` §4, F2.2): the
         // prestige-alone game rule. A prestige class cannot be a character's
@@ -1090,7 +1120,10 @@ pub(super) fn compute_class_chassis(
             ),
         });
         Some((base_attack_bonus, base_saves))
-    } else if let Some(row) = generic_class_chassis::resolve(&class_level.class_id, class_level.level) {
+    } else if let Some(row) = generic_class_chassis::resolve(&class_level.class_id, class_level.level)
+        .or_else(|| generic_class_chassis::resolve_racial(&input.chosen.race_id, &class_level.class_id, class_level.level))
+    {
+        // STC-47 E5.1: also a Monster-typed class held as the race's racial hit dice.
         // SD-36 Epic F2a: the LAST chassis arm. Its population now also covers
         // `core_rulebook`/`advanced_players_guide` (122 classes); every base class
         // a bespoke arm above owns is dispatched there first, so what this arm

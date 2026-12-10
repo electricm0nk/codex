@@ -100,6 +100,19 @@ fn all_book_records() -> &'static BTreeMap<String, ClassChassis> {
 /// Every conventional chassis-bearing class record in every book, grouped by slug (each group in
 /// book-directory order).
 pub(crate) fn printings_by_slug() -> BTreeMap<String, Vec<ClassChassis>> {
+    let mut out: BTreeMap<String, Vec<ClassChassis>> = BTreeMap::new();
+    for book in &class_books() {
+        for ((_, slug), chassis) in class_chassis_sheet_rules::records(&[book.as_str()]) {
+            if chassis.is_conventional() {
+                out.entry(slug).or_default().push(chassis);
+            }
+        }
+    }
+    out
+}
+
+/// Every book of the Pathfinder package with a `class/` folder, in directory-name order.
+pub(crate) fn class_books() -> Vec<String> {
     let root = crate::support::paths::repo_root().join("data/sheet_rules");
     let mut books: Vec<String> = std::fs::read_dir(&root)
         .map(|entries| {
@@ -111,15 +124,7 @@ pub(crate) fn printings_by_slug() -> BTreeMap<String, Vec<ClassChassis>> {
         })
         .unwrap_or_default();
     books.sort();
-    let mut out: BTreeMap<String, Vec<ClassChassis>> = BTreeMap::new();
-    for book in &books {
-        for ((_, slug), chassis) in class_chassis_sheet_rules::records(&[book.as_str()]) {
-            if chassis.is_conventional() {
-                out.entry(slug).or_default().push(chassis);
-            }
-        }
-    }
-    out
+    books
 }
 
 /// One slug's chassis from its printings, by the supersession ruling (`decisions.md` §12: the
@@ -160,6 +165,7 @@ pub(crate) fn resolve_printings(printings: Vec<ClassChassis>) -> Option<ClassCha
 pub(crate) fn chassis_record(class_id: &str) -> Option<&'static ClassChassis> {
     generic_class_chassis::record(class_id)
         .or_else(|| all_book_records().get(class_id.strip_prefix("class:")?))
+        .or_else(|| generic_class_chassis::monster_record(class_id))
 }
 
 fn blocking(id: &str, message: String) -> ComputationDiagnostic {
@@ -187,6 +193,9 @@ pub(crate) fn multiclass_member(
     let class_id = class_level.class_id.as_str();
     let level = class_level.level;
     let prestige = generic_class_chassis::is_prestige(class_id);
+    if monster_class_not_granted(input, class_id, level) {
+        return Err(blocking(MONSTER_CLASS_NOT_GRANTED_DIAGNOSTIC_ID, monster_class_not_granted_message(input, class_id, level)));
+    }
     let has_chassis = if prestige {
         generic_class_chassis::resolve(class_id, level).is_some()
     } else {
@@ -278,6 +287,7 @@ pub fn mix_blocker_summary(id: &str) -> String {
         SAVE_SHAPE_UNKNOWN => "no source states this class's save progressions".to_owned(),
         MULTICLASS_CLASS_UNSUPPORTED => "no class chassis at this class level".to_owned(),
         PRESTIGE_REQUIRES_BASE_CLASS_LEVELS_DIAGNOSTIC_ID => PRESTIGE_REQUIRES_BASE_CLASS_LEVELS_MESSAGE.to_owned(),
+        MONSTER_CLASS_NOT_GRANTED_DIAGNOSTIC_ID => "a monster class is held only as a race's racial hit dice".to_owned(),
         other => other.to_owned(),
     }
 }
