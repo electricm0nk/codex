@@ -244,7 +244,7 @@ pub(super) fn tabled_spells_known(class_id: &str, class_level: u8) -> Option<Vec
 fn granted_casting_levels(input: &CharacterInput) -> Vec<CharacterClassLevel> {
     use crate::rules_core::sheet_rule::BonusTarget;
     let mut granted: std::collections::BTreeMap<String, u8> = std::collections::BTreeMap::new();
-    for (class_id, value) in held_numbers(input, |target| match target {
+    for (class_id, value) in held_numbers(input, |_, target| match target {
         BonusTarget::SpellcastingLevels(class) if tabled_caster(class).is_some() => Some(format!("class:{class}")),
         _ => None,
     }) {
@@ -263,8 +263,10 @@ fn granted_casting_levels(input: &CharacterInput) -> Vec<CharacterClassLevel> {
 pub(super) fn spell_cell_bonuses(input: &CharacterInput, class: &str) -> [i16; 10] {
     use crate::rules_core::sheet_rule::BonusTarget;
     let mut bonuses = [0i16; 10];
-    for (level, value) in held_numbers(input, |target| match target {
-        BonusTarget::SpellCell { class: of, level } if of == class => Some(usize::from(*level).min(9)),
+    // The class record's own `SpellCell` rules are its table (read by `converted_class_table`), not a bonus.
+    let own_table = |id: &str| matches!(crate::rules_core::sheet_rule::split_rule_id(id), (_, "class", record) if record == class);
+    for (level, value) in held_numbers(input, |id, target| match target {
+        BonusTarget::SpellCell { class: of, level } if of == class && !own_table(id) => Some(usize::from(*level).min(9)),
         _ => None,
     }) {
         bonuses[level] += i16::try_from(value).unwrap_or(0);
@@ -272,8 +274,8 @@ pub(super) fn spell_cell_bonuses(input: &CharacterInput, class: &str) -> [i16; 1
     bonuses
 }
 
-/// Each held, unremoved rule whose target `pick` names, with its number, truncated.
-fn held_numbers<K>(input: &CharacterInput, pick: impl Fn(&crate::rules_core::sheet_rule::BonusTarget) -> Option<K>) -> Vec<(K, i64)> {
+/// Each held, unremoved rule whose id and target `pick` names, with its number, truncated.
+fn held_numbers<K>(input: &CharacterInput, pick: impl Fn(&str, &crate::rules_core::sheet_rule::BonusTarget) -> Option<K>) -> Vec<(K, i64)> {
     use crate::rules_core::sheet_rule::{evaluate_expr, held_set, CharacterFacts, EvalContext, HeldSeed, SheetValue};
     let Ok(package) = crate::rules_core::sheet_rule_package::package() else { return Vec::new() };
     let facts = CharacterFacts::from_record(input);
@@ -284,7 +286,7 @@ fn held_numbers<K>(input: &CharacterInput, pick: impl Fn(&crate::rules_core::she
         .filter_map(|id| {
             let rule = package.rule(id)?;
             let (Some(target), SheetValue::Number(expr)) = (&rule.target, &rule.value) else { return None };
-            Some((pick(target)?, evaluate_expr(expr, &held, package, &facts, EvalContext::default()).trunc()))
+            Some((pick(id, target)?, evaluate_expr(expr, &held, package, &facts, EvalContext::default()).trunc()))
         })
         .collect()
 }
@@ -1080,5 +1082,26 @@ mod converted_table_proof_tests {
         // Before the converter lowers the Pack A tables, no class record states one: 0 compared.
         eprintln!("{} class records state a table; {compared} class-level tables compared with the hand tables", classes.len());
         assert!(departures.is_empty(), "{} departures:\n{}", departures.len(), departures.join("\n"));
+    }
+}
+
+#[cfg(test)]
+mod spell_cell_bonus_tests {
+    use super::{converted_class_table, spell_cell_bonuses};
+    use crate::rules_core::character_input::{load_character_input_fixture, CharacterClassLevel};
+
+    /// A plain Investigator 4: the converted class record holds its own per-day table as
+    /// `SpellCell` rules (`<class record>#spells_per_day_<n>`). That table is read by
+    /// `converted_class_table`, so it is not a bonus: with no other record moving a column every
+    /// bonus is 0, and the extracts per day are not doubled.
+    #[test]
+    fn the_class_records_own_table_is_not_a_spell_cell_bonus() {
+        let mut input = load_character_input_fixture(include_str!("../../../tests/fixtures/rules_core/pf1_human_fighter_level1_ge06_deterministic_input.txt"))
+            .character_input
+            .expect("the fixture loads");
+        input.chosen.class_levels = vec![CharacterClassLevel { class_id: "class:investigator".to_owned(), level: 4 }];
+        let (per_day, _) = converted_class_table(&input, "class:investigator");
+        assert!(per_day.iter().any(Option::is_some), "the converted record states the Investigator table: {per_day:?}");
+        assert_eq!(spell_cell_bonuses(&input, "investigator"), [0; 10]);
     }
 }
