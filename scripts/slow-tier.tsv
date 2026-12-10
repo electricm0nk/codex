@@ -197,7 +197,7 @@ desktop	unittests src/main.rs [codex_desktop]	equipment_catalog::tests::filter_e
 desktop	unittests src/main.rs [codex_desktop]	equipment_catalog::tests::filter_equipment_catalog_with_no_filter_fields_returns_the_full_catalog	117.946
 desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_an_override_tag_prints_on_what_it_let_in	78.304
 desktop	unittests src/main.rs [codex_desktop]	pf1_adapter::tests::armor_class_parts_sum_to_the_armor_class_for_every_seed_and_probe	138.086
-desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::per_copy_weapon_rows_one_per_kind_unchanged	119.319
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::per_copy_weapon_rows_every_copy_is_a_line	119.319
 desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_abilities_print_six_boxes_with_write_in_cells	115.853
 desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_bio_prints_the_bio_and_the_campaigns_description	110.706
 desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::worn_vs_carried_a_carried_item_moves_no_number_on_the_sheet	343.012
