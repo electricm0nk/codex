@@ -1596,10 +1596,8 @@ pub(crate) mod tests {
 
         /// The card that owns each gap verdict. A
         /// card that closes its gaps strikes its line: a gap with no card then fails the census.
-        const GAP_CARDS: &[(&str, &str)] = &[
-            ("gate not enforced", "E6.4"),
-            ("count not enforced", "E6.4"),
-        ];
+        /// Every line is struck: any gap verdict fails the census.
+        const GAP_CARDS: &[(&str, &str)] = &[];
         /// Verdicts that are not gaps.
         const NOT_GAPS: [&str; 5] = ["ok", "creation fact", "granted", "not a class, theme, race or archetype choice", "no record grants it"];
         /// The given-by of a record that no `granted_by`, offer or pool member list reaches: a helper
