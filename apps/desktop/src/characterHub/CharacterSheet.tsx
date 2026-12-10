@@ -160,7 +160,6 @@ import { LevelUpDialog } from './LevelUpDialog';
 import { SkillAllocationDialog } from './SkillAllocationDialog';
 import {
   DEFAULT_PICK_MARKER,
-  SKILLS,
   allocationFromPersisted,
   classSkillLookup,
   featSkillBonusesWithoutARow,
@@ -169,6 +168,7 @@ import {
   type ClassSkillLookup,
   persistedFromAllocation,
   skillPointsSpent,
+  skillRows,
   totalSkillPointsAvailable,
 } from './skillsModel';
 import { AbilitiesPanel } from './panels/AbilitiesPanel';
@@ -528,7 +528,7 @@ function SkillsPanel(props: {
         </p>
       ) : null}
       <div className="skill-rows" style={{ display: 'flex', flexDirection: 'column', gap: '0.15rem' }}>
-        {SKILLS.map((skill) => {
+        {skillRows(props.allocation).map((skill) => {
           const classSkill = isClassSkill(props.classSkills, skill.name);
           const ranks = props.allocation[skill.name] ?? 0;
           const total = sheetSkillTotal(props.explanations, skill.name);

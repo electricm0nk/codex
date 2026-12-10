@@ -81,6 +81,143 @@ impl PilotBaseChassisComputation {
     }
 }
 
+/// The senses a `senses.<sense>` row may name (the STC-47 row-id contract).
+pub const HELD_SENSES: [&str; 7] = ["darkvision", "low_light_vision", "blindsense", "blindsight", "tremorsense", "see_in_darkness", "scent"];
+
+/// One stat-block `Senses` entry as `(sense slug, range)`: `Darkvision 60 ft.` is
+/// `("darkvision", 60)`, a sense with no range is 1. `None` for a `.CLEAR.` entry or a sense
+/// [`HELD_SENSES`] does not name.
+pub(crate) fn parse_sense(entry: &str) -> Option<(String, i16)> {
+    let entry = entry.trim();
+    if entry.starts_with('.') {
+        return None;
+    }
+    let (name, range) = match entry.find(|c: char| c.is_ascii_digit()) {
+        Some(at) => {
+            let digits: String = entry[at..].chars().take_while(char::is_ascii_digit).collect();
+            (&entry[..at], digits.parse::<i16>().ok()?)
+        }
+        None => (entry, 1),
+    };
+    let sense = crate::rules_core::sheet_rule::slug(name);
+    HELD_SENSES.contains(&sense.as_str()).then_some((sense, range))
+}
+
+impl PilotBaseChassisComputation {
+    /// STC-47 batch 1: the rows the held records state, over the same held set as
+    /// [`with_sheet_rules`](Self::with_sheet_rules) (printed and unprinted records alike):
+    /// - `feat.granted.<feat>` (value 1) for every held feat the character did not choose, its
+    ///   words naming the source: "granted by the worn <item>", the granting record, the class or
+    ///   the race (operator answer Q2, decisions §7.11: never added to the chosen feats);
+    /// - `senses.<sense>` for every sense a held record's `Senses` entry states, the longest range
+    ///   of its sources, every source named;
+    ///
+    /// A record held only through an item the character does not wear (`EquippedActive`) gives
+    /// nothing.
+    pub fn held_record_rows(
+        &self,
+        input: &CharacterInput,
+        package: &crate::rules_core::sheet_rule::SheetRulePackage,
+        extra_race_traits: &[String],
+    ) -> Vec<ComputationExplanation> {
+        use crate::rules_core::sheet_rule::{held_set, id_slug, render_held_unprinted, render_sheet, split_rule_id};
+        let (seed, facts) = self.sheet_rule_seed(input, package, extra_race_traits);
+        let held = held_set(package, &seed, &facts);
+        let worn: Vec<&String> = input
+            .chosen
+            .equipment_selections
+            .iter()
+            .filter(|selection| selection.active_state == ActiveState::EquippedActive)
+            .filter_map(|selection| package.find("equipment", &id_slug(&selection.item_id)))
+            .collect();
+        // The record a held record's grant chain starts from (itself when nothing granted it).
+        let root = |id: &str| -> String {
+            let mut at = id.split('#').next().unwrap_or(id).to_owned();
+            for _ in 0..32 {
+                match held.rules.get(&at).and_then(|entry| entry.via.clone()) {
+                    Some(via) if via != at => at = via.split('#').next().unwrap_or(&via).to_owned(),
+                    _ => break,
+                }
+            }
+            at
+        };
+        let label = |id: &str| package.rule(id).map_or_else(|| id.to_owned(), |rule| rule.label.clone());
+        let through_a_stowed_item = |id: &str| {
+            let root = root(id);
+            split_rule_id(&root).1 == "equipment" && !worn.iter().any(|worn| **worn == root)
+        };
+        let mut rows = Vec::new();
+
+        // Granted feats.
+        let mut granted: Vec<String> = Vec::new();
+        for (id, entry) in &held.rules {
+            let (_, kind, feat) = split_rule_id(id);
+            if kind != "feat" || id.contains('#') || held.removed.contains(id) || seed.feats.iter().any(|chosen| chosen == feat) {
+                continue;
+            }
+            if granted.iter().any(|done| done == feat) || through_a_stowed_item(id) {
+                continue;
+            }
+            let root = root(id);
+            let source = if split_rule_id(&root).1 == "equipment" {
+                format!("the worn {}", label(&root))
+            } else if let Some(via) = &entry.via {
+                label(via)
+            } else if let Some(class) = &entry.holder_class {
+                format!("the {class} class")
+            } else {
+                seed.race.as_deref().map_or_else(|| "a held record".to_owned(), |race| format!("the {race} race"))
+            };
+            granted.push(feat.to_owned());
+            rows.push(ComputationExplanation {
+                id: format!("feat.granted.{feat}"),
+                value: 1,
+                detail: format!("{}: granted by {source}; not a chosen feat", label(id)),
+            });
+        }
+
+        // The class grants the held set does not reach yet (`class_granted_feats`).
+        for name in class_granted_feats(input) {
+            let feat = crate::rules_core::sheet_rule::slug(name);
+            if seed.feats.contains(&feat) || granted.contains(&feat) {
+                continue;
+            }
+            granted.push(feat.clone());
+            rows.push(ComputationExplanation {
+                id: format!("feat.granted.{feat}"),
+                value: 1,
+                detail: format!("{name}: granted by a class feature at the class level that grants it; not a chosen feat"),
+            });
+        }
+
+        // Senses, from the printed and unprinted lines alike.
+        let mut senses: Vec<(String, i16, Vec<String>)> = Vec::new();
+        let lines = render_sheet(package, &seed, &facts).into_iter().chain(render_held_unprinted(package, &seed, &facts));
+        for line in lines.filter(|line| !through_a_stowed_item(&line.id)) {
+            for entry in line.prose.lines().filter_map(|text| text.strip_prefix("Senses: ")) {
+                let Some((sense, range)) = parse_sense(entry) else { continue };
+                let source = format!("{} ({})", line.label, entry.trim());
+                match senses.iter_mut().find(|(held_sense, _, _)| *held_sense == sense) {
+                    Some((_, best, sources)) => {
+                        *best = (*best).max(range);
+                        if !sources.contains(&source) {
+                            sources.push(source);
+                        }
+                    }
+                    None => senses.push((sense, range, vec![source])),
+                }
+            }
+        }
+        rows.extend(senses.into_iter().map(|(sense, range, sources)| ComputationExplanation {
+            id: format!("senses.{sense}"),
+            value: range,
+            detail: format!("{sense}: {range} from {}", sources.join("; ")),
+        }));
+
+        rows
+    }
+}
+
 /// A stowed item's line keeps its words and gives no bonus, so the printed sheet agrees with its own
 /// totals: only `EquippedActive` feeds them. A held rule that targets a stat stops being a number; a
 /// `#` sibling that is only that bonus goes. A copy worn beside a copy stowed keeps the bonus.
@@ -2214,6 +2351,9 @@ pub fn compute_pilot_base_chassis(input: &CharacterInput) -> PilotBaseChassisCom
 
     // Brief 2 E1: last, so every initiative record above is already in `explanations`.
     ground_initiative_total(ability_modifiers.dexterity, &mut explanations);
+    // STC-47 total-parts: the misc parts beside the totals above.
+    let size_modifier = race_size_for_race_token(&input.chosen.race_id).map(SizeCategory::armor_class_size_modifier);
+    upsert_total_part_rows(&mut explanations, base_attack_bonus, base_saves, ability_modifiers, size_modifier);
 
     PilotBaseChassisComputation {
         ability_modifiers,
@@ -3962,3 +4102,67 @@ mod generic_class_family_gate_tests {
         assert!(!is_supported_generic_class_family_single_class(&mix));
     }
 }
+
+/// STC-47 batch 1 (A1, vision): one `senses.<sense>` row per sense a held record states (race trait,
+/// worn item, class feature), the range its value; a stowed item states none.
+#[cfg(test)]
+mod held_record_senses_tests {
+    use super::*;
+    use crate::rules_core::character_input::EquipmentSelection;
+    use crate::rules_core::class_census::load_sweep_fixture;
+    use crate::rules_core::class_seeds::input_for;
+    use crate::rules_core::sheet_rule::SheetRulePackage;
+    use crate::rules_core::sheet_rule_package;
+
+    fn package() -> &'static SheetRulePackage {
+        sheet_rule_package::package().as_ref().expect("the converted package loads")
+    }
+
+    fn sense(rows: &[ComputationExplanation], id: &str) -> Option<(i16, String)> {
+        rows.iter().find(|row| row.id == id).map(|row| (row.value, row.detail.clone()))
+    }
+
+    fn with_goggles(state: ActiveState) -> CharacterInput {
+        let fixture = load_sweep_fixture().expect("census fixture");
+        let mut input = input_for(&fixture, "fighter", 1);
+        input.chosen.equipment_selections.push(EquipmentSelection {
+            item_id: "item:goggles_of_night".to_owned(),
+            equipped_or_active: state == ActiveState::EquippedActive,
+            active_state: state,
+            applied_modifiers: Vec::new(),
+        });
+        input
+    }
+
+    #[test]
+    fn worn_goggles_of_night_state_darkvision_sixty_and_stowed_ones_none() {
+        let input = with_goggles(ActiveState::EquippedActive);
+        let rows = compute_pilot_base_chassis(&input).held_record_rows(&input, package(), &[]);
+        let (range, detail) = sense(&rows, "senses.darkvision").unwrap_or_else(|| panic!("darkvision: {rows:?}"));
+        assert_eq!(range, 60);
+        assert!(detail.contains("Goggles of Night"), "the source is named: {detail}");
+        let stowed = with_goggles(ActiveState::SelectedInactive);
+        let rows = compute_pilot_base_chassis(&stowed).held_record_rows(&stowed, package(), &[]);
+        assert_eq!(sense(&rows, "senses.darkvision"), None, "{rows:?}");
+    }
+
+    #[test]
+    fn a_race_trait_states_its_sense_and_the_longest_range_wins() {
+        let input = with_goggles(ActiveState::EquippedActive);
+        let traits = ["Drow ~ Vision".to_owned()];
+        let rows = compute_pilot_base_chassis(&input).held_record_rows(&input, package(), &traits);
+        let (range, detail) = sense(&rows, "senses.darkvision").expect("darkvision");
+        assert_eq!(range, 120, "Drow 120 ft. beats the goggles' 60 ft.: {detail}");
+        assert_eq!(rows.iter().filter(|row| row.id == "senses.darkvision").count(), 1);
+    }
+
+    #[test]
+    fn a_sense_with_no_range_states_one() {
+        assert_eq!(parse_sense("Low-Light Vision"), Some(("low_light_vision".to_owned(), 1)));
+        assert_eq!(parse_sense("Darkvision 60 ft."), Some(("darkvision".to_owned(), 60)));
+        assert_eq!(parse_sense("Tremorsense 30 ft."), Some(("tremorsense".to_owned(), 30)));
+        assert_eq!(parse_sense(".CLEAR.Darkvision"), None, "a clear states no sense");
+        assert_eq!(parse_sense("Smog Sight"), None, "a sense the row-id contract does not name");
+    }
+}
+

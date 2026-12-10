@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import {
   skillPointsStatus,
   allocationFromPersisted,
@@ -292,7 +293,15 @@ function verifiesEachSpecialtyIsASkillOfItsOwn() {
   );
 }
 
+/** The Skills panel lists its rows from `skillRows`, so a specialty held is a line of its own on the sheet. */
+function verifiesTheSkillsPanelListsEachSpecialty() {
+  const sheet = readFileSync(new URL('./CharacterSheet.tsx', import.meta.url), 'utf8');
+  assert(sheet.includes('skillRows(props.allocation).map((skill) =>'), 'the Skills box maps skillRows over the allocation');
+  assert(!/\bSKILLS\.map\(/.test(sheet), 'no Skills panel row list from SKILLS alone');
+}
+
 async function main() {
+  verifiesTheSkillsPanelListsEachSpecialty();
   verifiesEachSpecialtyIsASkillOfItsOwn();
   verifiesSkillIdForOnAParentheticalSkillName();
   verifiesSkillIdForOnMultiWordNonParentheticalNames();

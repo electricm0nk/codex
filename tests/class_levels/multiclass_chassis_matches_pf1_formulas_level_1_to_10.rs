@@ -24,10 +24,9 @@
 //! - the base attack bonus / base save totals match canonical PF1 stacking
 //!   exactly: Fighter is full BAB / good Fortitude / poor Reflex+Will;
 //!   Wizard is half BAB / poor Fortitude+Reflex / good Will; a multiclass
-//!   mix sums each class's own *unrounded* fractional save contribution and
-//!   floors only once for the total (SD-21 E7.29's rule, the same one
-//!   `fighter_wizard_split_keeps_both_classes_features.rs` and the two `*_lv10.rs` tests
-//!   already exercise at their own single endpoints).
+//!   mix rounds each class's own save down, then adds (the Core Rulebook's rule and
+//!   PCGen's; STC-47 ruling Q-5b, decisions §7.6, replaced SD-21 E7.29's
+//!   sum-the-fractions rule).
 //!
 //! Per-cycle input/output is captured in
 //! `docs/stc/stc-24-beta-readiness-and-multiclass/artifacts/epic_5/multiclass-fixture.md`.
@@ -220,9 +219,9 @@ fn cycles_21_to_25_fighter_side_split_advance_level_6_to_10_matches_canonical_ch
             computation.explanations
         );
 
-        let expected_fort = (good_save_fraction(fighter_level) + poor_save_fraction(1)).floor() as i16;
-        let expected_ref = (poor_save_fraction(fighter_level) + poor_save_fraction(1)).floor() as i16;
-        let expected_will = (poor_save_fraction(fighter_level) + good_save_fraction(1)).floor() as i16;
+        let expected_fort = good_save_fraction(fighter_level).floor() as i16 + poor_save_fraction(1).floor() as i16;
+        let expected_ref = poor_save_fraction(fighter_level).floor() as i16 + poor_save_fraction(1).floor() as i16;
+        let expected_will = poor_save_fraction(fighter_level).floor() as i16 + good_save_fraction(1).floor() as i16;
         assert_eq!(
             computation.base_saves.fortitude, expected_fort,
             "Fighter {fighter_level} / Wizard 1 Fortitude mismatch: {:?}",
@@ -278,9 +277,9 @@ fn cycles_26_to_30_wizard_side_split_advance_level_6_to_10_matches_canonical_cha
             computation.explanations
         );
 
-        let expected_fort = (good_save_fraction(1) + poor_save_fraction(wizard_level)).floor() as i16;
-        let expected_ref = (poor_save_fraction(1) + poor_save_fraction(wizard_level)).floor() as i16;
-        let expected_will = (poor_save_fraction(1) + good_save_fraction(wizard_level)).floor() as i16;
+        let expected_fort = good_save_fraction(1).floor() as i16 + poor_save_fraction(wizard_level).floor() as i16;
+        let expected_ref = poor_save_fraction(1).floor() as i16 + poor_save_fraction(wizard_level).floor() as i16;
+        let expected_will = poor_save_fraction(1).floor() as i16 + good_save_fraction(wizard_level).floor() as i16;
         assert_eq!(
             computation.base_saves.fortitude, expected_fort,
             "Wizard {wizard_level} / Fighter 1 Fortitude mismatch: {:?}",

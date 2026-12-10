@@ -110,6 +110,50 @@ impl Resistances {
     }
 }
 
+impl Resistances {
+    /// STC-47 (damage reduction): the DR a worn item's modifiers state (`Material ~ Adamantine ~
+    /// Armor / Heavy` holds `DR 3/-`), each modifier key read off its converted
+    /// `equipment_modifier` record's `DR` stat-block words. A key with no record, or a record with
+    /// no DR, adds nothing.
+    pub fn add_item_modifier_damage_reduction(
+        &mut self,
+        package: &crate::rules_core::sheet_rule::SheetRulePackage,
+        item_name: &str,
+        modifier_keys: &[String],
+    ) {
+        use crate::rules_core::sheet_rule::{slug, ProseFamily, ProsePiece};
+        for key in modifier_keys {
+            let Some(rule) = package.find("equipment_modifier", &slug(key)).and_then(|id| package.rule(id)) else { continue };
+            for segment in rule.prose.iter().filter(|segment| segment.family == ProseFamily::StatBlock("DR".to_owned())) {
+                let words: String = segment.pieces.iter().filter_map(|piece| if let ProsePiece::Text(text) = piece { Some(text.as_str()) } else { None }).collect();
+                if let Some((amount, bypass)) = words.split_once('/').and_then(|(n, bypass)| Some((n.trim().parse::<i16>().ok()?, bypass))) {
+                    self.add_damage_reduction(amount, bypass, &format!("the worn {item_name}"));
+                }
+            }
+        }
+    }
+}
+
+/// STC-47 (damage reduction): one `defense.damage_reduction.<bypass>` row per DR with a number
+/// (`none` for DR nothing overcomes), its value the amount; the words hold ` DR <amount>/<bypass>`
+/// as the sheet prints it (`-` for nothing).
+pub fn damage_reduction_rows(resistances: &Resistances) -> Vec<crate::rules_core::pilot_compute::ComputationExplanation> {
+    resistances
+        .damage_reduction
+        .iter()
+        .filter_map(|dr| {
+            let amount = dr.amount?;
+            let (subject, printed) =
+                if dr.bypass == "—" { ("none".to_owned(), "-".to_owned()) } else { (crate::rules_core::sheet_rule::slug(&dr.bypass), dr.bypass.clone()) };
+            Some(crate::rules_core::pilot_compute::ComputationExplanation {
+                id: format!("defense.damage_reduction.{subject}"),
+                value: amount,
+                detail: format!("Damage reduction: DR {amount}/{printed} from {}", dr.source),
+            })
+        })
+        .collect()
+}
+
 /// `"-"`, `"--"` and `"—"` (DR that nothing overcomes) all print `"—"`.
 fn normalize_bypass(bypass: &str) -> String {
     let bypass = bypass.trim();
@@ -210,5 +254,36 @@ mod tests {
         out.add_energy("fire", 5, "ARG");
         assert_eq!(out.energy[0].energy, "Fire");
         assert_eq!(out.energy.len(), 1);
+    }
+}
+
+/// STC-47 batch 1 (A1, damage reduction): one `defense.damage_reduction.<bypass>` row per DR the
+/// character holds, a worn armour's material modifier (adamantine) included.
+#[cfg(test)]
+mod damage_reduction_rows_tests {
+    use super::*;
+    use crate::rules_core::sheet_rule_package;
+
+    #[test]
+    fn damage_reduction_rows_state_amount_and_bypass_as_printed() {
+        let mut out = Resistances::default();
+        out.add_damage_reduction(1, "—", "class_feature.barbarian.damage_reduction");
+        out.add_damage_reduction(5, "silver", "Ectoplasmic Body");
+        out.damage_reduction.push(DamageReduction { amount: None, bypass: String::new(), words: Some("(choice)".into()), source: "x".into() });
+        let rows = damage_reduction_rows(&out);
+        let got: Vec<(&str, i16)> = rows.iter().map(|row| (row.id.as_str(), row.value)).collect();
+        assert_eq!(got, [("defense.damage_reduction.none", 1), ("defense.damage_reduction.silver", 5)]);
+        assert!(rows[0].detail.contains(" DR 1/- "), "{}", rows[0].detail);
+        assert!(rows[1].detail.contains(" DR 5/silver "), "{}", rows[1].detail);
+    }
+
+    #[test]
+    fn a_worn_adamantine_heavy_armour_holds_dr_three() {
+        let package = sheet_rule_package::package().as_ref().expect("the converted package loads");
+        let mut out = Resistances::default();
+        out.add_item_modifier_damage_reduction(package, "+4 adamantine full plate", &["Material ~ Adamantine ~ Armor / Heavy".to_owned(), "Special Ability ~ +4 ~ Armor".to_owned()]);
+        let rows = damage_reduction_rows(&out);
+        assert_eq!(rows.iter().map(|row| (row.id.as_str(), row.value)).collect::<Vec<_>>(), [("defense.damage_reduction.none", 3)]);
+        assert!(rows[0].detail.contains("+4 adamantine full plate"), "{}", rows[0].detail);
     }
 }

@@ -2083,6 +2083,117 @@ pub fn weapon_damage_total_row(
     })
 }
 
+/// STC-47 F3: the id of one weapon line, `<slug>` for a kind's first held copy and `<slug>.<n>` for
+/// the n-th further copy (the hub's SD-42 E4.15 `copy_row` form). The attack rows
+/// (`pilot_compute_corpus`, `ground_per_weapon_combat_totals`) and [`weapon_copy_lines`] count the copies
+/// the same way: in hand first, then carried, each in saved order.
+pub fn weapon_copy_line(slug: &str, nth: usize) -> String {
+    if nth == 0 { slug.to_owned() } else { format!("{slug}.{nth}") }
+}
+
+/// The [`weapon_copy_line`] of each Weapons row, in order: its kind is its record's slug, and the n-th
+/// row of a kind is the kind's n-th further copy. The breakdowns' order (in hand, then carried, then
+/// granted, then Unarmed) is the attack rows' order, so a row and its attack rows share the line id.
+pub fn weapon_copy_lines(breakdowns: &[WeaponDamageBreakdown]) -> Vec<String> {
+    let mut seen: Vec<String> = Vec::new();
+    breakdowns
+        .iter()
+        .map(|breakdown| {
+            let key = breakdown.base_dice.as_ref().map_or(breakdown.weapon_item_id.as_str(), |dice| dice.weapon_record_key.as_str());
+            let kind = normalize_weapon_identity(key);
+            let nth = seen.iter().filter(|seen| **seen == kind).count();
+            seen.push(kind.clone());
+            weapon_copy_line(&kind, nth)
+        })
+        .collect()
+}
+
+/// STC-47 weapon-line parts: `combat.weapon_base_damage.<line>`, the die the copy deals as printed
+/// (`1d8`), value 0: its size's die, or the die its file writes, which the breakdown already holds.
+/// `None` when the row states no die.
+pub fn weapon_base_damage_row(line: &str, breakdown: &WeaponDamageBreakdown) -> Option<ComputationExplanation> {
+    let (die, key) = match (&breakdown.base_dice, &breakdown.damage_override) {
+        (Some(dice), _) => (format!("{}d{}", dice.base_dice.count, dice.base_dice.die_size), dice.weapon_record_key.clone()),
+        (None, Some(written)) => (written.trim().to_owned(), breakdown.weapon_item_id.clone()),
+        (None, None) => return None,
+    };
+    Some(ComputationExplanation {
+        id: format!("combat.weapon_base_damage.{line}"),
+        value: 0,
+        detail: format!("{die}: base damage of the {key}, the die this copy deals (its size's, or the die its file writes)."),
+    })
+}
+
+/// The type tags of a weapon (`data/equipment_types.json`): its own, else `<key> (Base)`'s, else its
+/// record's or its base item's when a corpus is given.
+fn weapon_line_type_tags(weapon_record_key: &str, corpus: Option<&SourcePackageContent>) -> Option<&'static Vec<String>> {
+    let types = crate::rules_core::equipment_types::equipment_types().as_ref().ok()?;
+    let key = weapon_record_key.strip_prefix("item:").unwrap_or(weapon_record_key);
+    types.get(key).or_else(|| types.get(&format!("{key} (Base)"))).or_else(|| {
+        let record = equipment_converted_resolve(weapon_record_key, corpus?)?;
+        types.get(&record.identity).or_else(|| types.get(record.base_item.as_deref()?))
+    })
+}
+
+/// STC-47 weapon-line parts: a line's category as the sheet prints it, `<proficiency>-<use>`:
+/// the proficiency its tags name (`Simple`, `Martial`, `Exotic`; `Martial/Exotic` for a weapon tagged
+/// both, as the bastard sword; `Natural`; else `Non-Standard`, a shield or a splash weapon), and its use
+/// (`Melee`, `Ranged`, or `Both (Melee)` and `Both (Ranged)` for a melee weapon that is also thrown, its
+/// melee line and its thrown line). `None` for a record with no tags.
+pub fn weapon_category_words(weapon_record_key: &str, corpus: Option<&SourcePackageContent>, thrown_line: bool) -> Option<String> {
+    let tags = weapon_line_type_tags(weapon_record_key, corpus)?;
+    let has = |tag: &str| tags.iter().any(|t| t == tag);
+    let proficiency = if has("Natural") {
+        "Natural"
+    } else if has("Martial") && has("Exotic") {
+        "Martial/Exotic"
+    } else if has("Simple") {
+        "Simple"
+    } else if has("Martial") {
+        "Martial"
+    } else if has("Exotic") {
+        "Exotic"
+    } else {
+        "Non-Standard"
+    };
+    let both = has("Melee") && has("Thrown");
+    let use_words = match (thrown_line, both, has("Melee"), has("Ranged")) {
+        (true, _, _, _) => "Both (Ranged)",
+        (false, true, _, _) => "Both (Melee)",
+        (false, false, true, _) => "Melee",
+        (false, false, false, true) => "Ranged",
+        _ => return None,
+    };
+    Some(format!("{proficiency}-{use_words}"))
+}
+
+/// STC-47 weapon-line parts: a line's category row (`combat.weapon_category.<line>`, value 0, its words
+/// first, [`weapon_category_words`]) and its critical multiplier row (`combat.weapon_crit_multiplier.<line>`).
+pub fn weapon_line_part_rows(
+    line: &str,
+    weapon_record_key: &str,
+    corpus: Option<&SourcePackageContent>,
+    thrown_line: bool,
+    critical_multiplier: Option<u8>,
+) -> Vec<ComputationExplanation> {
+    let mut rows = Vec::new();
+    if let Some(words) = weapon_category_words(weapon_record_key, corpus, thrown_line) {
+        rows.push(ComputationExplanation {
+            id: format!("combat.weapon_category.{line}"),
+            value: 0,
+            detail: format!("{words}: category of the {weapon_record_key}, its proficiency and its use, from its type tags."),
+        });
+    }
+    if let Some(multiplier) = critical_multiplier {
+        rows.push(ComputationExplanation {
+            id: format!("combat.weapon_crit_multiplier.{line}"),
+            value: i16::from(multiplier),
+            detail: format!("x{multiplier}: critical multiplier of the {weapon_record_key}, its record's CRITMULT."),
+        });
+    }
+    rows
+}
+
 /// The id of the row holding a weapon's feat damage (`combat.weapon_damage_bonus.<weapon>`), the
 /// part [`weapon_damage_total_row`] reads as `feat_row`.
 pub fn weapon_feat_damage_row_id(weapon_record_key: &str) -> String {
@@ -2257,18 +2368,22 @@ pub fn weapon_line_name(weapon_record_key: &str, label: &str) -> String {
 ///
 /// The damage total of each is the hub's (Strength in full, as a thrown weapon's). `melee` is the
 /// base attack bonus and the melee line's ability modifier; `name` the weapon's name, whose letters
-/// and digits are its rows' key. Nothing for a weapon with no melee attack row in `rows`.
+/// and digits are its rows' key; `nth` the copy's place among its kind (STC-47 F3): the n-th further
+/// copy's lines are `<slug>.<n>` and `<slug>thrown.<n>`. Nothing for a weapon with no melee attack row in `rows`.
+#[allow(clippy::too_many_arguments)]
 pub fn thrown_line_rows(
     character: &CharacterInput,
     corpus: Option<&SourcePackageContent>,
     weapon_record_key: &str,
     name: &str,
+    nth: usize,
     melee: (i16, i16),
     modifiers: &crate::rules_core::pilot_compute::AbilityModifiers,
     rows: &mut Vec<ComputationExplanation>,
 ) {
     let (base_attack_bonus, melee_ability) = melee;
-    let slug = normalize_weapon_identity(name);
+    let kind = normalize_weapon_identity(name);
+    let slug = weapon_copy_line(&kind, nth);
     let Some(attack) = rows.iter().find(|row| row.id == format!("combat.weapon_attack_bonus.{slug}")).map(|row| row.value) else { return };
     let Some(package) = crate::rules_core::sheet_rule_package::package().as_ref().ok() else { return };
     let tagged = |tag: &str| weapon_rule_reading(package, corpus, weapon_record_key, |rule| rule.tags.iter().any(|t| t == tag).then_some(())).is_some();
@@ -2294,13 +2409,13 @@ pub fn thrown_line_rows(
             "Hand of the Acolyte (Magic domain): one attack with the melee weapon in hand at a foe within 30 feet, a standard action, Wisdom in place of Dexterity",
         ));
     }
-    let named = |rows: &[ComputationExplanation], prefix: &str, line: &str| rows.iter().find(|row| row.id == format!("{prefix}{slug}")).map(|row| ComputationExplanation {
-        id: format!("{prefix}{slug}{line}"),
+    let named = |rows: &[ComputationExplanation], prefix: &str, line_slug: &str| rows.iter().find(|row| row.id == format!("{prefix}{slug}")).map(|row| ComputationExplanation {
+        id: format!("{prefix}{line_slug}"),
         ..row.clone()
     });
     for ((suffix, label), ability_name, ability, why) in lines {
         let line = weapon_line_name(name, label);
-        let line_slug = format!("{slug}{suffix}");
+        let line_slug = weapon_copy_line(&format!("{kind}{suffix}"), nth);
         let value = attack - melee_ability + ability;
         let mut added = vec![ComputationExplanation {
             id: format!("combat.weapon_attack_bonus.{line_slug}"),
@@ -2310,9 +2425,12 @@ pub fn thrown_line_rows(
                  its melee ability ({melee_ability:+}) = {value}: {why}; its damage adds Strength."
             ),
         }];
-        added.extend(named(rows, "combat.weapon_threat_range_low.", suffix));
-        added.extend(named(rows, "combat.weapon_damage_bonus.", suffix));
+        added.extend(named(rows, "combat.weapon_threat_range_low.", &line_slug));
+        added.extend(named(rows, "combat.weapon_damage_bonus.", &line_slug));
+        added.extend(named(rows, "combat.weapon_crit_multiplier.", &line_slug));
         if suffix == THROWN_LINE.0 {
+            let tagged_key = if weapon_line_type_tags(weapon_record_key, corpus).is_some() { weapon_record_key } else { name };
+            added.extend(weapon_line_part_rows(&line_slug, tagged_key, corpus, true, None));
             let iterative = crate::rules_core::pilot_compute::iterative_attack_rows(&line_slug, &line, base_attack_bonus, value);
             let attacks: Vec<i16> = iterative.iter().map(|row| row.value).collect();
             added.extend(iterative);
@@ -3937,5 +4055,75 @@ mod granted_attack_tests {
         assert_eq!(blast.value, 9, "{}", blast.detail);
         let hair = attack(&with_prehensile_hair(character("class:witch:1", &[])), "combat.weapon_attack_bonus.hair");
         assert_eq!(hair.value, -1, "{}", hair.detail);
+    }
+}
+
+/// STC-47 batch 1, F3 and weapon-line parts: the line id of each Weapons row (`<slug>` for the
+/// kind's first copy, `<slug>.<n>` for the n-th further one, in hand then carried, as the attack rows
+/// are keyed), and each line's base damage row: the die the copy deals (its size's, or the die its file
+/// writes), never the record's when they differ.
+#[cfg(test)]
+mod weapon_line_part_tests {
+    use super::*;
+    use crate::rules_core::character_input::{load_character_input_fixture, EquipmentSelection};
+    use crate::rules_core::corpus_loader::{load_equipment_corpus, BookCorpusRoot};
+    use crate::rules_core::size::SizeCategory;
+    use std::path::Path;
+
+    fn breakdowns(items: &[(&str, ActiveState)], sizes: &[(CopyKey, SizeCategory)]) -> Vec<WeaponDamageBreakdown> {
+        let corpus = load_equipment_corpus(&[BookCorpusRoot { book_id: "core_rulebook", dir: Path::new("data/corpus/core_rulebook") }]);
+        let mut input = load_character_input_fixture(
+            "case_id=case:test\nsource_package_id=core_rulebook\nrace_id=race:human\nclass_level=class:fighter:3\n\
+             ability=strength:14\nability=dexterity:13\nability=constitution:14\nability=intelligence:10\n\
+             ability=wisdom:12\nability=charisma:8\n",
+        )
+        .character_input
+        .expect("the fixture loads");
+        input.chosen.equipment_selections = items
+            .iter()
+            .map(|(item, state)| EquipmentSelection {
+                item_id: (*item).to_owned(),
+                equipped_or_active: *state == ActiveState::EquippedActive,
+                active_state: *state,
+                applied_modifiers: Vec::new(),
+            })
+            .collect();
+        resolve_weapon_damage_breakdown_with_carried(&input, &corpus, &EquipmentEffects::default(), 2, &[], sizes)
+    }
+
+    #[test]
+    fn weapon_lines_name_each_copy_in_hand_then_carried() {
+        let rows = breakdowns(
+            &[("Dagger (Base)", ActiveState::SelectedInactive), ("Light Crossbow (Base)", ActiveState::EquippedActive), ("Dagger (Base)", ActiveState::EquippedActive)],
+            &[],
+        );
+        let lines = weapon_copy_lines(&rows);
+        assert_eq!(
+            lines,
+            vec!["lightcrossbow".to_owned(), "dagger".to_owned(), "dagger.1".to_owned(), "unarmedstrike".to_owned()],
+            "in hand first (the crossbow, the dagger), then the carried dagger, then the Unarmed row"
+        );
+    }
+
+    #[test]
+    fn a_line_base_damage_is_the_die_its_copy_deals() {
+        let small = CopyKey { item_id: "Light Crossbow (Base)".to_owned(), bonus: 0, ordinal: 1 };
+        let rows = breakdowns(&[("Light Crossbow (Base)", ActiveState::EquippedActive), ("Light Crossbow (Base)", ActiveState::EquippedActive)], &[(small, SizeCategory::Small)]);
+        let lines = weapon_copy_lines(&rows);
+        let printed: Vec<(String, String)> = rows
+            .iter()
+            .zip(&lines)
+            .take(2)
+            .filter_map(|(row, line)| weapon_base_damage_row(line, row))
+            .map(|row| (row.id.clone(), row.detail.split_once(':').map_or(String::new(), |(die, _)| die.to_owned())))
+            .collect();
+        assert_eq!(
+            printed,
+            vec![
+                ("combat.weapon_base_damage.lightcrossbow".to_owned(), "1d8".to_owned()),
+                ("combat.weapon_base_damage.lightcrossbow.1".to_owned(), "1d6".to_owned()),
+            ],
+            "the record's 1d8, and the Small copy's 1d6"
+        );
     }
 }

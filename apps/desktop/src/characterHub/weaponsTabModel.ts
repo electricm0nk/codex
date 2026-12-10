@@ -185,20 +185,25 @@ function numbered(explanations: readonly ExplanationDto[], prefix: string, key: 
     .sort(([a], [b]) => a - b);
 }
 
+/** A line's thrown line: `dagger` -> `daggerthrown`, `dagger.1` -> `daggerthrown.1` (the copy's ordinal kept). */
+function thrownLineOf(line: string): string {
+  const dot = line.indexOf('.');
+  return dot < 0 ? `${line}thrown` : `${line.slice(0, dot)}thrown${line.slice(dot)}`;
+}
+
 /**
- * The engine rows behind the to-hit, attacks, range and firearm cells. A copy whose rows differ
- * reads its own (`<copy_row>`, E3.9); every other row, and a copy without its own, reads its kind's.
+ * The engine rows behind the to-hit, attacks, range and firearm cells: the weapon's own line's
+ * (`<copy_row>`: every copy is a line, STC-47 F3), else its kind's when the wire names no line.
  */
 function attackFacets(weapon: WeaponDamageDto, key: string, explanations: readonly ExplanationDto[]) {
-  const keys = weapon.copyRow ? [weapon.copyRow, key] : [key];
-  const one = (prefix: string) =>
-    keys.map((k) => explanations.find((row) => row.id === `${prefix}${k}`)).find((row) => row !== undefined) ?? null;
-  const many = (prefix: string) =>
-    keys.map((k) => numbered(explanations, prefix, k)).find((rows) => rows.length > 0) ?? [];
+  const line = weapon.copyRow ?? key;
+  const one = (prefix: string) => explanations.find((row) => row.id === `${prefix}${line}`) ?? null;
+  const many = (prefix: string) => numbered(explanations, prefix, line);
   const attackRow = one('combat.weapon_attack_bonus.');
   const iterative = many('combat.weapon_iterative_attack.');
   // A weapon swung reads range 0; thrown, its range and bands are its thrown line's (`<weapon>thrown`, E3.14).
-  const thrown = (prefix: string) => explanations.find((row) => row.id === `${prefix}${key}thrown`) ?? null;
+  const thrownLine = thrownLineOf(line);
+  const thrown = (prefix: string) => explanations.find((row) => row.id === `${prefix}${thrownLine}`) ?? null;
   const own = one('combat.weapon_range_increment.');
   const increment = own && own.value > 0 ? own : thrown('combat.weapon_range_increment.') ?? own;
   const bandRows = many('combat.weapon_range_band.');
@@ -208,7 +213,7 @@ function attackFacets(weapon: WeaponDamageDto, key: string, explanations: readon
     attack: signed(attackRow?.value ?? null),
     attacks: iterative.length === 0 ? ABSENT : iterative.map(([, row]) => signed(row.value)).join('/'),
     range: increment && increment.value > 0 ? `${increment.value} ft.` : ABSENT,
-    bands: (bandRows.length > 0 ? bandRows : numbered(explanations, 'combat.weapon_range_band.', `${key}thrown`)).map(([band, row]) => ({
+    bands: (bandRows.length > 0 ? bandRows : numbered(explanations, 'combat.weapon_range_band.', thrownLine)).map(([band, row]) => ({
       band,
       reach: /\(([^)]*)\)/.exec(row.detail)?.[1] ?? ABSENT,
       attacks: printed(row),

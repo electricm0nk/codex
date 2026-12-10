@@ -263,7 +263,12 @@ pub(crate) fn multiclass_member(
     input: &CharacterInput,
     class_level: &CharacterClassLevel,
 ) -> Result<MulticlassMember, ComputationDiagnostic> {
-    multiclass_member_with(input, class_level, declared_prestige_save_shape)
+    // STC-47 base-save (operator ruling Q-5b, decisions §7.6: "PCGen's way"): each class's base save
+    // is rounded down on its own, then the classes add.
+    multiclass_member_with(input, class_level, declared_prestige_save_shape).map(|mut member| {
+        member.saves = member.saves.map(Rat::floor);
+        member
+    })
 }
 
 /// [`multiclass_member`] with the declared-shape lookup passed in, so a test can drive the
@@ -703,6 +708,21 @@ pub(crate) fn explain_multiclass_fold(
 mod tests {
     use super::*;
 
+    /// STC-47 base-save (operator ruling Q-5b, decisions §7.6, "PCGen's way"): a mix rounds each
+    /// class's base save down, then adds. Fighter 1 and Barbarian 1 each have good Fortitude
+    /// `1/2 + 2`: +2 each, so +4 (not the 5 of `floor(2.5 + 2.5)`).
+    #[test]
+    fn a_mix_rounds_each_class_base_save_then_adds() {
+        let mut input = crate::rules_core::class_census::load_sweep_fixture().expect("fixture");
+        input.chosen.class_levels = vec![
+            CharacterClassLevel { class_id: "class:fighter".to_owned(), level: 1 },
+            CharacterClassLevel { class_id: "class:barbarian".to_owned(), level: 1 },
+        ];
+        let computation = crate::rules_core::pilot_compute::compute_pilot_base_chassis(&input);
+        assert_eq!(computation.base_saves.fortitude, 4, "{:?}", computation.diagnostics);
+        assert_eq!(computation.base_saves.reflex, 0, "1/3 + 1/3: 0 + 0");
+    }
+
     #[test]
     fn a_prestige_save_folds_its_own_table_form_exactly() {
         // Arcane Archer good Fortitude `(level+1)/2`: exactly 2 at 3rd (the prestige
@@ -776,7 +796,8 @@ mod tests {
                         (_, DeclaredSave::Poor) => prestige_save_value(3, false),
                         (_, DeclaredSave::Conflict) => panic!("{class_id} {}: a conflict must not fold", SAVE_NAMES[index]),
                     };
-                    assert_eq!(save, expected, "{class_id} {}", SAVE_NAMES[index]);
+                    // Each class's save rounds down on its own (ruling Q-5b).
+                    assert_eq!(save, expected.floor(), "{class_id} {}", SAVE_NAMES[index]);
                 }
                 assert!(member.prestige, "{class_id}");
             }
@@ -1031,7 +1052,7 @@ mod tests {
             assert!(chassis_record(class_id).is_none(), "{class_id} has no converted record");
             let level = CharacterClassLevel { class_id: class_id.to_owned(), level: 3 };
             let member = multiclass_member(&fixture, &level).unwrap_or_else(|d| panic!("{class_id}: {d:?}"));
-            assert_eq!(member.saves, good.map(|g| table_save_value(3, g)), "{class_id}");
+            assert_eq!(member.saves, good.map(|g| table_save_value(3, g).floor()), "{class_id}");
             assert!(!member.prestige, "{class_id}");
         }
     }
