@@ -323,7 +323,7 @@ other Run C lanes go on.
 | E7.1 | 2026-12-09 Run D | complete | (this commit; code in `0d367a4301`, `64c2f931da`, `c7cc90e417`) | `artifacts/epic_7/E7.1_cycle_receipt.md` |
 | E7.2 | 2026-12-09 Run D | complete | `0654f253cb` | `artifacts/epic_7/E7.2_cycle_receipt.md` |
 | E7.3 | 2026-12-09 Run D | complete | `0662967bcc` + (this commit); docs only, no cargo command; audits after the local commit: OK_NO_BUNDLE_TAGS; OK_NO_TOKENS · OK_NO_NOOP_HANDLERS · OK_NO_MOCK_LEAKS · OK_NO_WOULD_STRINGS; `name-terms` PASS; push-guard scan exit 0 | `artifacts/epic_7/E7.3_cycle_receipt.md` |
-| E7.4 | 2026-12-09 Run D | complete | (the commit that carries the receipt); no cargo command; gate `graphify-update.sh` exit 0, 58767 -> 58767 nodes (cluster-only, no re-extraction); name-terms PASS | `artifacts/epic_7/E7.4_cycle_receipt.md` |
+| E7.4 | 2026-12-09 Run D | complete | `ce7600ec50`; no cargo command; gate `graphify-update.sh` exit 0, 58767 -> 58767 nodes (cluster-only, no re-extraction); name-terms PASS | `artifacts/epic_7/E7.4_cycle_receipt.md` |
 
 ## Epic reports
 
