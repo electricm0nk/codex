@@ -1,0 +1,61 @@
+"""ruled_rows.py: only mechanisms marked ruled get ledger rows, each in the list it was measured in."""
+import pathlib
+import tempfile
+import unittest
+
+import ruled_rows
+
+TABLE = (
+    "character\tvalue\tpcgen\tcodex\tmechanism\tlist\n"
+    "pf_Cleric\tspells.cleric.1.per_day\t4\t3\tdomain-slot-counted-apart\tsheet\n"
+    "pf_Paladin\tgear.gauntlet@notcarried\tabsent\t1\titem-outside-the-equipment-set\timport\n"
+    "aegis\tac\t12\t11\tsome-fixed-mechanism\tsheet\n"
+    "bard\tski.x\t5\t4\tpcgen-lists-a-both-hands-item-twice\tsheet\n"
+)
+RULINGS = (
+    "mechanism\tstatus\tdecision\n"
+    "domain-slot-counted-apart\truled\tQ-E1.7-2, decisions.md §2.4\n"
+    "item-outside-the-equipment-set\truled\tQ-E1.7-6, decisions.md §2.8\n"
+    "pcgen-lists-a-both-hands-item-twice\tfix\tPCGen is right\n"
+)
+
+
+class RuledRows(unittest.TestCase):
+    def run_in(self, ledgers=None):
+        tmp = pathlib.Path(tempfile.mkdtemp())
+        (tmp / "table.tsv").write_text(TABLE, encoding="utf-8")
+        (tmp / "rulings.tsv").write_text(RULINGS, encoding="utf-8")
+        for name, text in (ledgers or {}).items():
+            (tmp / name).write_text(text, encoding="utf-8")
+        args = ["--table", str(tmp / "table.tsv"), "--rulings", str(tmp / "rulings.tsv"), "--out-dir", str(tmp)]
+        return tmp, args
+
+    def test_only_ruled_mechanisms_get_a_row_in_their_own_list(self):
+        tmp, args = self.run_in()
+        self.assertEqual(ruled_rows.main(args), 0)
+        sheet = (tmp / "explained_desktop.tsv").read_text(encoding="utf-8").splitlines()
+        imported = (tmp / "explained.tsv").read_text(encoding="utf-8").splitlines()
+        self.assertEqual(sheet[1:], ["pf_Cleric\tspells.cleric.1.per_day\t4\t3\truled\tQ-E1.7-2, decisions.md §2.4"])
+        self.assertEqual(imported[1:], ["pf_Paladin\tgear.gauntlet@notcarried\tabsent\t1\truled\tQ-E1.7-6, decisions.md §2.8"])
+
+    def test_a_second_write_changes_nothing_and_another_decisions_rows_stay(self):
+        other = "pf_Rogue\thp\t1\t2\truled\tQ-5c, decisions.md §2.11"
+        tmp, args = self.run_in({"explained_desktop.tsv": "build\tfield\tpcgen\tcodex\twhy\tdecision\n" + other + "\n"})
+        ruled_rows.main(args)
+        first = (tmp / "explained_desktop.tsv").read_text(encoding="utf-8")
+        self.assertIn(other, first)
+        self.assertEqual(ruled_rows.main(args), 0)
+        self.assertEqual((tmp / "explained_desktop.tsv").read_text(encoding="utf-8"), first)
+        self.assertEqual(ruled_rows.main(args + ["--check"]), 0)
+
+    def test_check_reports_a_ledger_a_write_would_change(self):
+        tmp, args = self.run_in()
+        self.assertEqual(ruled_rows.main(args + ["--check"]), 1)
+
+    def test_a_ruled_decision_must_name_a_section(self):
+        with self.assertRaises(SystemExit):
+            ruled_rows.ruled_mechanisms([{"mechanism": "m", "status": "ruled", "decision": "Q-E1.7-2"}])
+
+
+if __name__ == "__main__":
+    unittest.main()
