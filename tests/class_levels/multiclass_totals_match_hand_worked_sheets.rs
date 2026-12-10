@@ -76,7 +76,7 @@ struct Oracle {
     blocked_only_by: Option<(&'static str, &'static str)>,
 }
 
-const ORACLES: [Oracle; 14] = [
+const ORACLES: [Oracle; 15] = [
     Oracle {
         classes: &[("barbarian", 12), ("fighter", 1)],
         bab: 13,
@@ -230,6 +230,17 @@ const ORACLES: [Oracle; 14] = [
         skill_points_pf1: 16,
         blocked_only_by: None,
     },
+    // Fighter 6 + sentinel 1: good Fort 1 (the operator's ruling Q-6, 2026-12-09), declared poor
+    // Ref/Will 2/3; full BAB; HD:10; STARTSKILLPTS:2.
+    Oracle {
+        classes: &[("fighter", 6), ("sentinel", 1)],
+        bab: 7,
+        base_saves: (6, 2, 2),
+        total_saves: (8, 4, 3),
+        hit_points: 60,
+        skill_points_pf1: 14,
+        blocked_only_by: None,
+    },
 ];
 
 fn check(oracle: &Oracle) {
@@ -301,7 +312,7 @@ fn sorcerer5_dragon_disciple3_computes_the_hand_worked_sheet() {
 }
 
 /// STC-47 E4.2: "there is no such thing as an unsupported mix". Fighter 6 plus each class the
-/// gate refused at a level it has (four Pathfinder Unchained classes, five prestige classes whose
+/// gate refused at a level it has (four Pathfinder Unchained classes, six prestige classes whose
 /// converted save formula is no PF1 form) computes the hand-worked sheet.
 #[test]
 fn fighter6_beside_each_formerly_refused_class_computes_the_hand_worked_sheet() {
@@ -359,24 +370,6 @@ fn a_mix_of_prestige_classes_only_states_the_game_rule() {
         "{:?}",
         receipt.computation.diagnostics
     );
-}
-
-/// Negative control: a class whose save progression is Unrecognized and whose oracle
-/// declaration disagrees with its own formula (Sentinel's converted Fortitude
-/// `classlevel+1/2`, declared poor) stays Blocked in a mix with a NAMED diagnostic -- never
-/// folded in as a poor save. STC-47 E4.2: open until the operator rules on the printed table.
-#[test]
-fn an_unrecognized_save_shape_blocks_the_mix_by_name() {
-    let receipt = build_pilot_headless_receipt(&mix(&[("fighter", 6), ("sentinel", 1)]));
-    assert_eq!(receipt.status, HeadlessReceiptStatus::Blocked);
-    let named = receipt
-        .computation
-        .diagnostics
-        .iter()
-        .find(|d| d.id == "multiclass.save_shape.unrecognized")
-        .unwrap_or_else(|| panic!("{:?}", receipt.computation.diagnostics));
-    assert!(named.claim_blocking);
-    assert!(named.message.contains("class:sentinel") && named.message.contains("Fortitude"), "{}", named.message);
 }
 
 /// Weapon proficiency is a union: one class that grants the weapon decides it, whatever

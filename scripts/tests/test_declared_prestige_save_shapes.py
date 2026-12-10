@@ -54,6 +54,18 @@ class DeclaredShapes(unittest.TestCase):
         )
         self.assertEqual(got, {"Fortitude": "good", "Reflex": "poor", "Will": "poor"})
 
+    def test_a_ruling_settles_a_conflict(self):
+        self.assertEqual(
+            D.apply_rulings("Ruled", {"Fortitude": "conflict", "Reflex": "poor", "Will": "poor"},
+                            {("Ruled", "Fortitude"): "good"}),
+            {"Fortitude": "good", "Reflex": "poor", "Will": "poor"},
+        )
+
+    def test_a_ruling_on_a_slot_that_is_no_conflict_stops_the_script(self):
+        with self.assertRaises(SystemExit):
+            D.apply_rulings("Ruled", {"Fortitude": "good", "Reflex": "poor", "Will": "poor"},
+                            {("Ruled", "Fortitude"): "good"})
+
     def test_a_missing_declaration_stops_the_script(self):
         with self.assertRaises(SystemExit):
             D.shapes(fields({"Fortitude": "Good"}, {"Fortitude": f"{CL}/2"}), "missing")

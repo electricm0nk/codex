@@ -152,7 +152,7 @@ actually measures.
 | ...reach `Computed` at no level (non-prestige) | **0** | of 63 | `blocked` |
 | Prestige ids swept (never measured alone — see the carrier rule below) | **74** | of 137 total ids | `prestige_swept` |
 | ...Blocked alone (negative control) | **74** | of 74 | `prestige_alone_blocked` |
-| ...`Computed` in their deterministic carrier mix | **72** | of 74 | `prestige_mix_computed` |
+| ...`Computed` in their deterministic carrier mix | **73** | of 74 | `prestige_mix_computed` |
 | Multiclass mix-panel rows swept (existing negative-control inputs, re-used) | **185** | — | `mix_panel_swept` |
 | ...reach `Computed` | **185** | of 185 | `mix_panel_computed` |
 | ...stay `Blocked` | **0** | of 185 | `mix_panel_blocked` |
@@ -169,7 +169,7 @@ actually measures.
 | Untabled exotic base classes | advanced_players_guide, occult_adventures, ultimate_intrigue, ultimate_magic, ultimate_psionics, ultimate_wilderness | 20 | 20 |
 | CRB NPC / Ex-* classes | core_rulebook | 7 | 7 |
 | generic_class_chassis-only (unclaimed by any of the eight canonical sources) | advanced_players_guide | 2 | 2 |
-| Prestige | see per-class `books` in the census JSON (11 source books) | 74 | n/a alone (never a legitimate measurement — see headline numbers: 72 of 74 `Computed` in carrier mix) |
+| Prestige | see per-class `books` in the census JSON (11 source books) | 74 | n/a alone (never a legitimate measurement — see headline numbers: 73 of 74 `Computed` in carrier mix) |
 | **Total** | | **137** (63 non-prestige + 74 prestige) | **63** of 63 non-prestige ids Computed alone (prestige carrier-mix result kept separate, per headline numbers above — the bin's own `--json` output never folds the two together) |
 <!-- class-census:end -->
 
@@ -250,10 +250,10 @@ for):
   operator ruling (SD-36 Epic F §9); 0 of 63 carry `not_computed` or
   `hit_die_absent`. Pinned by
   `class_census::tests::no_computed_class_is_unoffered_without_a_named_reason`.
-- **Prestige in a carrier mix (68 of 74 `Computed`)**: census
-  `prestige_mix_computed=68 prestige_mix_unknown=0`, 2026-09-25, SD-36 F3c5
-  (`artifacts/epic-f/census-f3c5.json`); re-measured unchanged 2026-09-26
-  (`artifacts/epic-f/stage-f4-f5/census-f5.json`).
+- **Prestige in a carrier mix (73 of 74 `Computed`)**: census
+  `prestige_mix_computed=73` by the class-census stage of
+  `bash scripts/verify.sh --quick`, 2026-12-09, STC-47 E4.2 (was 68 from SD-36
+  F3c5, `artifacts/epic-f/census-f3c5.json`, to 2026-12-07).
   - **How the carrier is chosen.** The carrier chooser walks an `AtLeast`
     clause's branches in oracle order and takes the first branch that
     translates to a carrier and a level. It reads `HighestSpellLevel(Any)` as
@@ -267,15 +267,21 @@ for):
     Dragon Bite (`sheet_rule/natural_attack.rs`), so the closure is attested.
     The proficiency reader answers Known(empty): "Dragon disciples gain no
     proficiency with any weapon or armor" (CRB p.380).
-  - **The other 6 are Blocked on `multiclass.save_shape.unrecognized`.** This
-    is an oracle `BONUS:SAVE` formula defect, in Evangelist, Exalted, Mammoth
-    Rider, Pure Legion Enforcer, Sentinel and Ulfen Guard. It can be closed
-    only by a book-cited override (`forward-scope-register.md` FS-15).
+  - **The 6 FS-15 save-formula classes fold their declared saves since STC-47
+    E4.2.** Evangelist, Exalted, Mammoth Rider, Pure Legion Enforcer, Sentinel
+    and Ulfen Guard carry an oracle `BONUS:SAVE` formula defect; the fold reads
+    the oracle's own good/poor declaration instead
+    (`tests/fixtures/rules_core/declared-prestige-save-shapes.json`, written by
+    `scripts/declared_prestige_save_shapes.py`; Sentinel's Fortitude, where the
+    two statements disagree, is good by the operator's ruling Q-6). 5 compute;
+    Exalted's cleric-carrier mix is Blocked on
+    `combat.baseline_weapon_proficiency_unknown`.
   A prestige class alone is never `Computed` (74 of 74 Blocked, the game rule).
-- **Multiclass scope**: every family can mix since SD-36 F3b, with two named
-  save-source remainders: the 4 Pathfinder Unchained classes (no CRB table row
-  and no converted chassis record: `multiclass.save_shape.unknown`) and the 6
-  prestige records with an Unrecognized save (`multiclass.save_shape.unrecognized`).
+- **Multiclass scope**: every family can mix since SD-36 F3b, and every class
+  joins a two-class mix at every level it has since STC-47 E4.2: the 4
+  Pathfinder Unchained classes fold the saves their own chassis rows state, and
+  the 6 prestige records with an Unrecognized save fold their declared shape.
+  A level above a class's own maximum stays refused.
 
 **Refuted claims — corrected here, not restated anywhere else in this
 repo**:

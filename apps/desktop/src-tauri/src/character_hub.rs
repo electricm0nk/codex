@@ -21833,9 +21833,8 @@ mod tests {
     /// SD-36 F6c (a): Level Up names the engine's refusal on the option BEFORE Accept. For a
     /// Fighter 6, every prestige option is taken for real (the leveled build computed through
     /// `resolve_unified_pilot_snapshot`, what Accept runs): an option carries a blocker exactly
-    /// when the build is refused by the mix gate. Since STC-47 E4.2 the one blocked option is
-    /// Sentinel, named `multiclass.save_shape.unrecognized`: its oracle declares Fortitude poor
-    /// while its own formula gives the good save's shape (an operator ruling, open).
+    /// when the build is refused by the mix gate. Since STC-47 E4.2 no option is blocked: the last
+    /// one, Sentinel, folds its Fortitude as good by the operator's ruling Q-6 of 2026-12-09.
     #[test]
     #[ignore = "slow"]
     fn level_up_options_name_the_engines_mix_refusal_before_accept() {
@@ -21854,11 +21853,7 @@ mod tests {
             .collect();
         blocked.sort_by_key(|(id, _)| *id);
         let ids: Vec<&str> = blocked.iter().map(|(id, _)| *id).collect();
-        assert_eq!(
-            ids,
-            vec!["class:sentinel"],
-            "the one prestige option carrying a blocker is Sentinel"
-        );
+        assert_eq!(ids, Vec::<&str>::new(), "no prestige option carries a blocker");
         for (id, blocker) in &blocked {
             assert_eq!(blocker.id, "multiclass.save_shape.unrecognized", "{id}");
             assert_eq!(blocker.summary, "save progression in the source data matches no PF1 form", "{id}");
@@ -21923,7 +21918,7 @@ mod tests {
             options.add_prestige.len(),
             refused_other.len()
         );
-        assert_eq!(refused_named, 1, "Sentinel only");
+        assert_eq!(refused_named, 0, "no option is refused by the mix gate");
     }
 
     struct LevelUpOptionProbe<'a> {
