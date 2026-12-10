@@ -299,6 +299,9 @@ not silently diverge from this shared file:
   and a hit stops the generator, as for the held setting books.
 - No posture is claimed here for any book of the line; each book's own `LICENSE.json` (§5) and its
   per-book row in `docs/governance/license-matrix.md` come with the book.
+- Per-record exception: Chance Savior trait (STC-47 E4.13n4, D-5). Book not held; record is the name
+  and +2 initiative in Codex's own words, no source description; licence checked (ISOGL:YES, OGL 1.0a
+  line present); 0 PI_BLACKLIST_TERMS hits.
 
 No other entries yet — cycles 2.0.6-2.0.9 (CRB, APG, ACG, Bestiary 1 retro-fits)
 append here as they run.
