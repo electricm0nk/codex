@@ -10,12 +10,40 @@
   },
   "rows": [
     [
+      "Absolution",
+      4
+    ],
+    [
       "Animal Purpose Training",
+      1
+    ],
+    [
+      "Aquatic Cavalry",
+      2
+    ],
+    [
+      "Archon's Aura",
+      3
+    ],
+    [
+      "Arrow of Law",
+      2
+    ],
+    [
+      "Aspect of the Nightingale",
       1
     ],
     [
       "Aura of Greater Courage",
       2
+    ],
+    [
+      "Ban Corruption",
+      4
+    ],
+    [
+      "Beacon of Luck",
+      4
     ],
     [
       "Bestow Auras",
@@ -26,8 +54,20 @@
       2
     ],
     [
+      "Bestow Grace of the Champion",
+      4
+    ],
+    [
       "Bestow Weapon Proficiency",
       2
+    ],
+    [
+      "Blade of Bright Victory",
+      3
+    ],
+    [
+      "Blade of Light",
+      4
     ],
     [
       "Blaze of Glory",
@@ -54,12 +94,28 @@
       2
     ],
     [
+      "Blessing of the Mole",
+      3
+    ],
+    [
+      "Blessing of the Watch",
+      1
+    ],
+    [
       "Bowstaff",
       1
     ],
     [
       "Break Enchantment",
       4
+    ],
+    [
+      "Brightest Light",
+      4
+    ],
+    [
+      "Build Trust",
+      1
     ],
     [
       "Bull's Strength",
@@ -70,6 +126,10 @@
       2
     ],
     [
+      "Burst of Glory",
+      4
+    ],
+    [
       "Burst of Speed",
       3
     ],
@@ -78,8 +138,36 @@
       1
     ],
     [
+      "Cleansing Fire",
+      4
+    ],
+    [
+      "Codex-Named Unit (spell_inner_sea_gods_isg_spells_lst_7)",
+      1
+    ],
+    [
+      "Codex-Named Unit (spell_inner_sea_magic_ism_spells_lst_28)",
+      2
+    ],
+    [
+      "Codex-Named Unit (spell_inner_sea_world_guide_iswg_spells_lst_15)",
+      4
+    ],
+    [
+      "Companion Transposition",
+      4
+    ],
+    [
       "Compel Hostility",
       1
+    ],
+    [
+      "Conditional Favor",
+      1
+    ],
+    [
+      "Contest of Skill",
+      2
     ],
     [
       "Corruption Resistance",
@@ -88,6 +176,10 @@
     [
       "Create Water",
       1
+    ],
+    [
+      "Crusader's Edge",
+      4
     ],
     [
       "Cure Light Wounds",
@@ -102,12 +194,20 @@
       4
     ],
     [
+      "Damnation",
+      3
+    ],
+    [
       "Daybreak Arrow",
       3
     ],
     [
       "Daylight",
       3
+    ],
+    [
+      "Deadeye's Arrow",
+      1
     ],
     [
       "Deadly Juggernaut",
@@ -126,11 +226,35 @@
       3
     ],
     [
+      "Detect Anxieties",
+      3
+    ],
+    [
+      "Detect Charm",
+      1
+    ],
+    [
+      "Detect Desires",
+      3
+    ],
+    [
       "Detect Poison",
       1
     ],
     [
       "Detect Undead",
+      1
+    ],
+    [
+      "Detect the Faithful",
+      1
+    ],
+    [
+      "Detoxify",
+      3
+    ],
+    [
+      "Diagnose Disease",
       1
     ],
     [
@@ -166,6 +290,10 @@
       2
     ],
     [
+      "Eaglesoul",
+      4
+    ],
+    [
       "Effortless Armor",
       2
     ],
@@ -176,6 +304,18 @@
     [
       "Endure Elements (Communal)",
       2
+    ],
+    [
+      "Enhance Water",
+      1
+    ],
+    [
+      "Fairness",
+      2
+    ],
+    [
+      "Fallback Strategy",
+      1
     ],
     [
       "Fire of Entanglement",
@@ -190,8 +330,20 @@
       4
     ],
     [
+      "Firebelly",
+      1
+    ],
+    [
       "Forced Repentance",
       4
+    ],
+    [
+      "Forceful Strike",
+      4
+    ],
+    [
+      "Funereal Weapon",
+      1
     ],
     [
       "Ghostbane Dirge",
@@ -210,8 +362,16 @@
       4
     ],
     [
+      "Haze of Dreams",
+      1
+    ],
+    [
       "Heal Mount",
       3
+    ],
+    [
+      "Hedging Weapons",
+      1
     ],
     [
       "Hero's Defiance",
@@ -220,6 +380,14 @@
     [
       "Heroic Fortune",
       3
+    ],
+    [
+      "Holy Javelin",
+      2
+    ],
+    [
+      "Holy Shield",
+      2
     ],
     [
       "Holy Sword",
@@ -234,7 +402,19 @@
       1
     ],
     [
+      "Horn of Pursuit",
+      1
+    ],
+    [
+      "Inheritor's Smite",
+      2
+    ],
+    [
       "Instant Armor",
+      2
+    ],
+    [
+      "Ironskin",
       2
     ],
     [
@@ -243,6 +423,14 @@
     ],
     [
       "Knight's Calling",
+      1
+    ],
+    [
+      "Know Peerage",
+      1
+    ],
+    [
+      "Know the Enemy",
       1
     ],
     [
@@ -334,8 +522,20 @@
       3
     ],
     [
+      "Martyr's Bargain",
+      2
+    ],
+    [
+      "Murderous Crow",
+      1
+    ],
+    [
       "Neutralize Poison",
       4
+    ],
+    [
+      "Oath of Anonymity",
+      1
     ],
     [
       "Oath of Peace",
@@ -358,6 +558,10 @@
       3
     ],
     [
+      "Preserve Grace",
+      1
+    ],
+    [
       "Protection from Chaos",
       1
     ],
@@ -374,12 +578,20 @@
       2
     ],
     [
+      "Raise Animal Companion",
+      4
+    ],
+    [
       "Rally Point",
       1
     ],
     [
       "Read Magic",
       1
+    ],
+    [
+      "Red Hand of the Killer",
+      4
     ],
     [
       "Remove Blindness/Deafness",
@@ -392,6 +604,10 @@
     [
       "Remove Paralysis",
       2
+    ],
+    [
+      "Reprobation",
+      4
     ],
     [
       "Resist Energy",
@@ -426,6 +642,10 @@
       2
     ],
     [
+      "Sacred Nimbus",
+      4
+    ],
+    [
       "Sacrificial Oath",
       4
     ],
@@ -436,6 +656,22 @@
     [
       "Sanctify Armor",
       3
+    ],
+    [
+      "Sanctify Corpse",
+      1
+    ],
+    [
+      "Sea Stallion",
+      4
+    ],
+    [
+      "Sea Steed",
+      2
+    ],
+    [
+      "Sense Madness",
+      2
     ],
     [
       "Shield Companion",
@@ -454,6 +690,18 @@
       3
     ],
     [
+      "Sky Steed",
+      3
+    ],
+    [
+      "Slave to Sin",
+      2
+    ],
+    [
+      "Stave Off Corruption",
+      2
+    ],
+    [
       "Stay the Hand",
       4
     ],
@@ -470,7 +718,27 @@
       1
     ],
     [
+      "Suppress Charms and Compulsions",
+      2
+    ],
+    [
+      "Symbol of Healing",
+      4
+    ],
+    [
       "Tactical Acumen",
+      1
+    ],
+    [
+      "They Know",
+      3
+    ],
+    [
+      "Tracking Mark",
+      1
+    ],
+    [
+      "Unbreakable Heart",
       1
     ],
     [
@@ -478,8 +746,20 @@
       2
     ],
     [
+      "Unwelcome Halo",
+      1
+    ],
+    [
       "Veil of Positive Energy",
       1
+    ],
+    [
+      "Vestment of the Champion",
+      2
+    ],
+    [
+      "Vigilant Rest",
+      3
     ],
     [
       "Virtue",
@@ -490,12 +770,24 @@
       2
     ],
     [
+      "Wartrain Mount",
+      1
+    ],
+    [
       "Weapon of Awe",
       2
     ],
     [
+      "Weapons Against Evil",
+      1
+    ],
+    [
       "Widen Auras",
       2
+    ],
+    [
+      "Word of Resolve",
+      1
     ],
     [
       "Wrathful Mantle",

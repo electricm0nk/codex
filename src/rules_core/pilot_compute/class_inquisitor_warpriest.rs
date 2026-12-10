@@ -1325,7 +1325,7 @@ pub(super) fn unmet_inquisitor_known_spell_conditions(input: &CharacterInput, in
 
     let mut known_per_level: [i16; 7] = [0; 7];
     for spell_id in &known {
-        let Some(spell_level) = inquisitor_spell_list::inquisitor_spell_level(spell_id) else {
+        let Some(spell_level) = crate::rules_core::rules_catalog::class_spell_levels::class_spell_level("class:inquisitor", spell_id) else {
             unmet.push(format!(
                 "known spell '{spell_id}' is not on the real PF1 inquisitor spell list"
             ));

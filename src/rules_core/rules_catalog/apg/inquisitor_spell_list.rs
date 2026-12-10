@@ -23,8 +23,9 @@ mod tests {
 
     #[test]
     fn the_list_matches_the_verified_corpus_extraction() {
-        assert_eq!(INQUISITOR_SPELL_LIST.len(), 219, "219 real Inquisitor spell records");
-        let expected = [15, 38, 43, 44, 35, 24, 20];
+        // STC-47 E4.1: the list carries every held book's rows (class/spell census), not only CRB/APG/ACG.
+        assert_eq!(INQUISITOR_SPELL_LIST.len(), 451, "451 real Inquisitor spell records");
+        let expected = [16, 87, 106, 86, 79, 44, 33];
         for (level, want) in expected.iter().enumerate() {
             let count = INQUISITOR_SPELL_LIST
                 .iter()

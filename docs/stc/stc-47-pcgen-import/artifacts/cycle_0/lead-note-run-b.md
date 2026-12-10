@@ -17,3 +17,17 @@ Every stage of every Run B card reads this file first. It wins over older card t
 - A PUSHED CARD BRANCH IS NEVER FORCE-PUSHED. To bring it up to date, merge origin/tranche-47 into it (a merge commit is fine), or rebase a local copy and push the result to tranche-47 fast-forward in the close step. "The rebase needs a force-push" is not a reason to stop.
 - E4.1: the fold now runs (D-33). The close step needs 0 of the card's rows left in the committed lists after the fold; if rows are left, the fix stage closes them or names each by sub-cause.
 - NAME GATE BEFORE EVERY COMMIT THAT REACHES tranche-47 (fold and close stages too): run `git diff origin/develop...HEAD | python3 -I scripts/name_term_guard.py --scan-stdin --token-shapes` after the commit and before the push; it must print 0 hits. On 2026-12-09 two copied refuter verdicts (E4.3, E6.5) put a guarded word on the branch; the lead reworded them. A third-party game is "Pack A" or "Pack B" in every file of this package, a verdict or a log line included.
+
+## Added 2026-12-09 (2): cargo limit
+
+- A cargo stage that ends with exit 75 ("cargo slot wait ran out") is a slot wait. It is not a test failure and it is not a pass. Run the stage again.
+- Before a long local verify, count the cargo processes: `pgrep -c -x cargo`. If the count is 3 or more, wait or use a test guest.
+- Do not edit `scripts/verify.sh`, `scripts/run_tests.sh`, `scripts/compile-cache.sh` or `scripts/cargo_shards.py`. STC-46 card E7.1 changes them (commit `c7cc90e417` on `origin/tranche-46`). The change reaches this branch through `develop`.
+
+## Added 2026-12-09 (3): rulings D-37 to D-39, lock waits, verdict files
+
+- D-37: E4.1 is complete. Its 2 rows left belong to E4.13h by the owner map.
+- D-38: E4.13n2 holds `sheet`, `adapter` and `print` also. It finishes the Skills panel, the worn custom item and Show the math.
+- D-39: E4.13n4 holds `map` and `hub` also, cargo `all`.
+- Lock wait: if a token lock is held by a card of a live run, poll every 60 s for up to 240 min (not 90). Take no other lock while you wait, and free every lock you hold before you wait. Then return `declined` and name the holder.
+- A refuter verdict file that goes into the repo: before the commit, run `python3 scripts/name_term_guard.py --scan-stdin --token-shapes < <file>`. It must print 0 hits. A file name or a short name of another pack's engine is a hit also; write "the Pack A adapter file" or "the Pack B adapter file". 3 cards failed this in runs B2 and B3.

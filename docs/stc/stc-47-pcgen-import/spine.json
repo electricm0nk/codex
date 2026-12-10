@@ -1162,12 +1162,19 @@
    "tokens": [
     "data",
     "hub",
+    "sheet",
+    "adapter",
+    "print",
     "diff"
    ],
    "files": [
     "data/** (skill keys, by script)",
     "src/rules_core/skill_allocation.rs",
-    "apps/desktop/src-tauri/src/character_hub.rs"
+    "apps/desktop/src-tauri/src/character_hub.rs",
+    "apps/desktop/src/characterHub/CharacterSheet.tsx",
+    "apps/desktop/src-tauri/src/character_custom.rs",
+    "apps/desktop/src-tauri/src/print/blocks/skills.rs",
+    "apps/desktop/src/characterHub/skillsModel.ts and the allocation dialog files (D-38)"
    ],
    "files_estimate": true,
    "depends_on": [
@@ -1183,15 +1190,20 @@
    "epic": "E4",
    "title": "Q-E1.7-11: the Chance Savior trait record, as a one-record exception",
    "tier": "opus",
-   "cargo": "root",
+   "cargo": "all",
    "hub": true,
    "tokens": [
     "data",
+    "map",
+    "hub",
     "diff"
    ],
    "files": [
     "data/** (one trait record, by script)",
-    "tests/<a test named for the trait's initiative bonus>.rs"
+    "tests/<a test named for the trait's initiative bonus>.rs",
+    "crates/codex-ingest/src/pcg_import/map.rs",
+    "src/rules_core/trait_effects.rs",
+    "the trait pool, reference catalog and corpus bundle files a new book folder reaches (D-39)"
    ],
    "files_estimate": true,
    "depends_on": [

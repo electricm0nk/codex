@@ -6,7 +6,7 @@ E4.13d	664	armour-and-shield-lines-no-engine-row:536,armour-check-penalty:112,ar
 E4.13e	1305	gear-weight-not-read:1015,load-and-carried-weight-no-engine-row:290
 E4.13f	862	weapon-row-names-the-base-weapon:709,weapon-line-parts-no-engine-row:147,weapon-attack-total:4,pcgen-prints-no-attack-for-a-weapon:2
 E4.13g	667	special-ability-no-engine-row:431,class-granted-bonus-feats:102,feat-target-not-resolved:73,class-granted-proficiency-feats:41,feat-only-codex-holds:13,damage-reduction-no-engine-row:4,feat-target-only-codex-holds:3
-E4.13h	474	casting-no-engine-row:220,per-spell-numbers-no-engine-row:106,class-list-spell-codex-lacks:67,class-spell-not-imported:30,class-list-not-held-by-the-engine:29,casting-row-read-value-differs:18,spell-only-codex-holds:4
+E4.13h	380	casting-no-engine-row:220,per-spell-numbers-no-engine-row:106,class-spell-not-imported:30,casting-row-read-value-differs:18,spell-only-codex-holds:4,class-list-spell-codex-lacks:2
 E4.13i	194	racial-spell-like-abilities:73,tiefling-aasimar-ability-modifiers:71,racial-spell-not-imported:22,vision-from-a-source-the-race-row-lacks:16,tiefling-aasimar-skill-bonus:6,vision-no-engine-row:6
 E4.13j	76	worn-item-skill-bonus:25,natural-armour-bonus:18,combat-maneuver-totals:13,armour-class-misc-part:10,armour-class-total-unattributed:5,armour-class-dexterity-part:4,item-granted-skill-ranks:1
 E4.13k	49	base-save-bonus:24,dragon-disciple-ability-boost:9,uncanny-dodge-flat-footed:7,antipaladin-charisma-to-saves:3,class-speed-bonus:3,base-attack-bonus:2,psionic-body-hit-points:1

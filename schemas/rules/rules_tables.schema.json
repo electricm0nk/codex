@@ -326,7 +326,7 @@
       "type": "object"
     },
     "ClassSpellListIndexRow": {
-      "description": "One `STATIC_CLASS_SPELL_LISTS` dispatch row, naming its list by table id.",
+      "description": "One `STATIC_CLASS_SPELL_LISTS` dispatch row, naming its list by table id. A class that casts from two lists (the Oracle reads the Cleric's and its own) has one row for each; a spell on both is the lower of its two levels.",
       "properties": {
         "class_id": {
           "type": "string"
@@ -10523,6 +10523,156 @@
       "properties": {
         "rows": {
           "items": {
+            "items": [
+              {
+                "type": "string"
+              },
+              {
+                "format": "uint8",
+                "minimum": 0.0,
+                "type": "integer"
+              }
+            ],
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "table": {
+          "const": "apg/antipaladin_spell_list/ANTIPALADIN_SPELL_LIST"
+        }
+      },
+      "required": [
+        "table",
+        "rows"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "rows": {
+          "items": {
+            "items": [
+              {
+                "type": "string"
+              },
+              {
+                "format": "uint8",
+                "minimum": 0.0,
+                "type": "integer"
+              }
+            ],
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "table": {
+          "const": "apg/oracle_spell_list/ORACLE_SPELL_LIST"
+        }
+      },
+      "required": [
+        "table",
+        "rows"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "rows": {
+          "items": {
+            "items": [
+              {
+                "type": "string"
+              },
+              {
+                "format": "uint8",
+                "minimum": 0.0,
+                "type": "integer"
+              }
+            ],
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "table": {
+          "const": "crb/adept_spell_list/ADEPT_SPELL_LIST"
+        }
+      },
+      "required": [
+        "table",
+        "rows"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "rows": {
+          "items": {
+            "items": [
+              {
+                "type": "string"
+              },
+              {
+                "format": "uint8",
+                "minimum": 0.0,
+                "type": "integer"
+              }
+            ],
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "table": {
+          "const": "ultimate_magic/magus_spell_list/MAGUS_SPELL_LIST"
+        }
+      },
+      "required": [
+        "table",
+        "rows"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "rows": {
+          "items": {
+            "items": [
+              {
+                "type": "string"
+              },
+              {
+                "format": "uint8",
+                "minimum": 0.0,
+                "type": "integer"
+              }
+            ],
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "table": {
+          "const": "adventurers_guide/red_mantis_assassin_spell_list/RED_MANTIS_ASSASSIN_SPELL_LIST"
+        }
+      },
+      "required": [
+        "table",
+        "rows"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "rows": {
+          "items": {
             "$ref": "#/definitions/MonsterBookIndexRow"
           },
           "type": "array"
@@ -10854,6 +11004,11 @@
         "occult_adventures/psychic_spell_list/PSYCHIC_SPELL_LIST",
         "occult_adventures/psychic_detective_spell_list/PSYCHIC_DETECTIVE_SPELL_LIST",
         "occult_adventures/spiritualist_spell_list/SPIRITUALIST_SPELL_LIST",
+        "apg/antipaladin_spell_list/ANTIPALADIN_SPELL_LIST",
+        "apg/oracle_spell_list/ORACLE_SPELL_LIST",
+        "crb/adept_spell_list/ADEPT_SPELL_LIST",
+        "ultimate_magic/magus_spell_list/MAGUS_SPELL_LIST",
+        "adventurers_guide/red_mantis_assassin_spell_list/RED_MANTIS_ASSASSIN_SPELL_LIST",
         "monster_chassis/MONSTER_BOOKS",
         "companion_chassis/COMPANION_BOOKS"
       ],

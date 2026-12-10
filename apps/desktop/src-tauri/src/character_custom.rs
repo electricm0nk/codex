@@ -1132,7 +1132,7 @@ pub fn save_character_custom(app: tauri::AppHandle, request: SaveCharacterCustom
 }
 
 #[cfg(test)]
-mod tests {
+pub(crate) mod tests {
     use super::*;
     use crate::character_hub::{load_saved_character_at_root, seed_default_characters_at};
 
@@ -1334,17 +1334,18 @@ mod tests {
         std::fs::remove_dir_all(&app_data).ok();
     }
 
-    /// Each word of a PDF with its page and the height it prints at.
+    /// Each word of a PDF with its page and the height it prints at (the Starfinder print's wrap
+    /// test reads it too).
     #[derive(Default)]
-    struct WordHeights {
-        words: Vec<(String, u32, f64)>,
+    pub(crate) struct WordHeights {
+        pub(crate) words: Vec<(String, u32, f64)>,
         page: u32,
         word: String,
         y: f64,
     }
 
     impl WordHeights {
-        fn flush(&mut self) {
+        pub(crate) fn flush(&mut self) {
             if !self.word.is_empty() {
                 self.words.push((std::mem::take(&mut self.word), self.page, self.y));
             }

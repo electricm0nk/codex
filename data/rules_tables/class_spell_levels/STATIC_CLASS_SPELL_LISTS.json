@@ -123,6 +123,96 @@
       "class_id": "class:summoner",
       "list": "apg/summoner_spell_list/SUMMONER_SPELL_LIST",
       "corpus_class_id": "class:summoner"
+    },
+    {
+      "class_id": "class:magus",
+      "list": "ultimate_magic/magus_spell_list/MAGUS_SPELL_LIST",
+      "corpus_class_id": "class:magus"
+    },
+    {
+      "class_id": "class:antipaladin",
+      "list": "apg/antipaladin_spell_list/ANTIPALADIN_SPELL_LIST",
+      "corpus_class_id": "class:antipaladin"
+    },
+    {
+      "class_id": "class:adept",
+      "list": "crb/adept_spell_list/ADEPT_SPELL_LIST",
+      "corpus_class_id": "class:adept"
+    },
+    {
+      "class_id": "class:oracle",
+      "list": "crb/cleric_spell_list/CLERIC_SPELL_LIST",
+      "corpus_class_id": "class:cleric"
+    },
+    {
+      "class_id": "class:oracle",
+      "list": "apg/oracle_spell_list/ORACLE_SPELL_LIST",
+      "corpus_class_id": "class:oracle"
+    },
+    {
+      "class_id": "class:daughter_of_urgathoa",
+      "list": "crb/cleric_spell_list/CLERIC_SPELL_LIST",
+      "corpus_class_id": "class:cleric"
+    },
+    {
+      "class_id": "class:vcabalist",
+      "list": "apg/witch_spell_list/WITCH_SPELL_LIST",
+      "corpus_class_id": "class:witch"
+    },
+    {
+      "class_id": "class:couatl_outsider",
+      "list": "crb/sorcerer_spell_list/SORCERER_SPELL_LIST",
+      "corpus_class_id": "class:sorcerer"
+    },
+    {
+      "class_id": "class:couatl_outsider",
+      "list": "crb/cleric_spell_list/CLERIC_SPELL_LIST",
+      "corpus_class_id": "class:cleric"
+    },
+    {
+      "class_id": "class:guardian_naga",
+      "list": "crb/sorcerer_spell_list/SORCERER_SPELL_LIST",
+      "corpus_class_id": "class:sorcerer"
+    },
+    {
+      "class_id": "class:guardian_naga",
+      "list": "crb/cleric_spell_list/CLERIC_SPELL_LIST",
+      "corpus_class_id": "class:cleric"
+    },
+    {
+      "class_id": "class:spirit_naga",
+      "list": "crb/sorcerer_spell_list/SORCERER_SPELL_LIST",
+      "corpus_class_id": "class:sorcerer"
+    },
+    {
+      "class_id": "class:spirit_naga",
+      "list": "crb/cleric_spell_list/CLERIC_SPELL_LIST",
+      "corpus_class_id": "class:cleric"
+    },
+    {
+      "class_id": "class:sorcerer_cleric_arcane",
+      "list": "crb/sorcerer_spell_list/SORCERER_SPELL_LIST",
+      "corpus_class_id": "class:sorcerer"
+    },
+    {
+      "class_id": "class:sorcerer_cleric_arcane",
+      "list": "crb/cleric_spell_list/CLERIC_SPELL_LIST",
+      "corpus_class_id": "class:cleric"
+    },
+    {
+      "class_id": "class:red_mantis_assassin",
+      "list": "adventurers_guide/red_mantis_assassin_spell_list/RED_MANTIS_ASSASSIN_SPELL_LIST",
+      "corpus_class_id": "class:red_mantis_assassin"
+    },
+    {
+      "class_id": "class:vwarlock",
+      "list": "crb/sorcerer_spell_list/SORCERER_SPELL_LIST",
+      "corpus_class_id": "class:sorcerer"
+    },
+    {
+      "class_id": "class:vwarlock",
+      "list": "crb/wizard_spell_list/WIZARD_SPELL_LIST",
+      "corpus_class_id": "class:wizard"
     }
   ]
 }
