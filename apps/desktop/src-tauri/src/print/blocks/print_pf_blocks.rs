@@ -514,6 +514,51 @@ fn print_pf_blocks_every_class_features_panel_row_prints_its_label_and_value() {
     }
 }
 
+/// STC-47 F1: the printed blocks read the engine's part rows and add nothing: the Skill Breakdown's
+/// ability modifier, ranks and armor-check mark are the `skill.<part>.<skill>` rows (rows moved here
+/// print as moved), the Armor Class box prints its eighth part, Dodge, and the Melee line prints every
+/// attack the engine states (`combat.baseline_melee_iterative_attack.<n>`).
+#[test]
+fn print_pf_blocks_parts_print_the_engine_rows_as_they_are() {
+    let root = seeded("part-rows", ALDRIC_ID);
+    let mut loaded = load_saved_character_at_root(&root).expect("Aldric loads");
+    let set = |loaded: &mut crate::character_hub::LoadSavedCharacterResponse, id: &str, value: i16| {
+        loaded.explanations.retain(|row| row.id != id);
+        loaded.explanations.push(crate::character_hub::ExplanationDto { id: id.to_owned(), value, detail: String::new() });
+    };
+    set(&mut loaded, "skill.ranks.climb", 9);
+    set(&mut loaded, "skill.ability_modifier.climb", -1);
+    set(&mut loaded, "skill.armor_check.knowledge_arcana", 1);
+    set(&mut loaded, "skill.armor_check.climb", 0);
+    set(&mut loaded, "defense.armor_class.dodge", 1);
+    let melee = loaded.explanations.iter().find(|row| row.id == "combat.baseline_melee_attack_bonus").expect("the melee row").value;
+    set(&mut loaded, "combat.baseline_melee_iterative_attack.2", melee - 5);
+    let basic = request(false, true, false);
+    let sources = super::SheetSources {
+        loaded: &loaded,
+        held: list_held_equipment_at_root(&root).expect("held copies list"),
+        custom: load_character_custom_at_root(&root).unwrap_or_default(),
+        bio: crate::character_hub::load_character_bio_at_root(&root).expect("bio loads"),
+        money: None,
+        portrait: None,
+        progression: None,
+        chosen_abilities: Vec::new(),
+        request: &basic,
+    };
+    let breakdown = super::skills::skills_breakdown(&sources);
+    let line = |name: &str| breakdown.rows.iter().find(|row| row.label == name).unwrap_or_else(|| panic!("a {name} line: {:?}", breakdown.rows)).values.clone();
+    let climb = line("Climb");
+    assert_eq!((climb[2].as_str(), climb[3].as_str(), climb[4].as_str()), ("Str -1", "9", ""), "Climb reads its rows: {climb:?}");
+    assert_eq!(line("Knowledge (Arcana)")[4], "*", "the armor-check mark is the row's");
+    let armor_class = super::core::armor_class(&sources);
+    let dodge = armor_class.rows.iter().find(|row| row.label == "Dodge").expect("the Dodge part prints");
+    assert_eq!(dodge.values, ["+1"]);
+    let attack = super::core::attack(&sources);
+    let printed = &attack.rows.iter().find(|row| row.label == "Melee").expect("the Melee line").values[0];
+    let signed = |n: i16| if n >= 0 { format!("+{n}") } else { n.to_string() };
+    assert_eq!(printed, &format!("{}/{}", signed(melee), signed(melee - 5)), "the whole attack line");
+}
+
 /// E8.8: the Defense tab shows `Damage Reduction: <n>/—` whenever the snapshot holds one, so the
 /// basic sheet prints it then, and not otherwise. No seed holds one (the engine grounds it for a
 /// Barbarian), so the snapshot is given one here.
@@ -734,6 +779,7 @@ fn print_pf_blocks_the_split_combat_blocks_print_the_same_values() {
             ("armorClass", "", "armor-class", "Natural", vec![part("defense.armor_class.natural")], Some("defense.armor_class.natural")),
             ("armorClass", "", "armor-class", "Deflection", vec![part("defense.armor_class.deflection")], Some("defense.armor_class.deflection")),
             ("armorClass", "", "armor-class", "Misc", vec![part("defense.armor_class.misc")], Some("defense.armor_class.misc")),
+            ("armorClass", "", "armor-class", "Dodge", vec![part("defense.armor_class.dodge")], Some("defense.armor_class.dodge")),
             ("saves", "Saving Throws", "saves", "Fortitude", vec![signed(snapshot.total_saves.fortitude)], Some("defense.total_save.fortitude")),
             ("saves", "Saving Throws", "saves", "Reflex", vec![signed(snapshot.total_saves.reflex)], Some("defense.total_save.reflex")),
             ("saves", "Saving Throws", "saves", "Will", vec![signed(snapshot.total_saves.will)], Some("defense.total_save.will")),
@@ -762,7 +808,7 @@ fn print_pf_blocks_the_split_combat_blocks_print_the_same_values() {
             assert_eq!(line.derivation, source.map(behind), "{tag}: {id} `{label}` has the same engine row behind it");
             numbers += usize::from(source.is_some());
         }
-        assert_eq!(numbers, 13 + 7 + 1, "{tag}: the 13 numbers the Combat block printed, the AC's seven parts (E2.12) and the ranged attack (E4.20)");
+        assert_eq!(numbers, 13 + 8 + 1, "{tag}: the 13 numbers the Combat block printed, the AC's eight parts (E2.12, STC-47 F1's Dodge) and the ranged attack (E4.20)");
         for id in ["armorClass", "saves", "attack", "speed"] {
             let rows = expected.iter().filter(|line| line.0 == id).count();
             assert_eq!(block(id).rows.len(), rows, "{tag}: {id} prints exactly its rows");
@@ -898,7 +944,16 @@ fn print_pf_blocks_weapons_print_as_one_table() {
             .iter()
             .filter(|row| {
                 row.id.starts_with("combat.weapon_")
-                    && !["combat.weapon_iterative_attack.", "combat.weapon_range_", "combat.weapon_misfire.", "combat.weapon_capacity."]
+                    && ![
+                        "combat.weapon_iterative_attack.",
+                        "combat.weapon_range_",
+                        "combat.weapon_misfire.",
+                        "combat.weapon_capacity.",
+                        // STC-47 F3: a line's parts, behind its cells.
+                        "combat.weapon_base_damage.",
+                        "combat.weapon_category.",
+                        "combat.weapon_crit_multiplier.",
+                    ]
                         .iter()
                         .any(|prefix| row.id.starts_with(prefix))
                     // A thrown or Hand of the Acolyte line's rows print under its weapon's line.
@@ -2865,27 +2920,28 @@ fn per_copy_weapon_rows_two_longswords_print_their_own_dice() {
     assert!(text.contains("1d8") && text.contains("2d4"), "{text}");
 }
 
-/// SD-42 E4.15: a character with one weapon per kind, or two copies that total the same, gets no
-/// per-copy row and no copy key on the wire: every seed, and Aldric holding two plain Daggers.
+/// STC-47 F3: every copy is a line of its own: each Weapons row names its line (`copyRow`), the first
+/// copy of a kind its kind (`dagger`), a further one `<kind>.<n>`, and two plain Daggers each have a
+/// damage total, even where the two totals are the same.
 #[test]
 #[ignore = "slow"]
-fn per_copy_weapon_rows_one_per_kind_unchanged() {
-    let per_copy = |loaded: &crate::character_hub::LoadSavedCharacterResponse| -> Vec<String> {
-        let ids = loaded.explanations.iter().filter_map(|row| row.id.strip_prefix("combat.weapon_damage_total.")).filter(|key| key.contains('.')).map(str::to_owned);
-        let keys = loaded.weapon_damage.iter().filter_map(|w| serde_json::to_value(w).unwrap().get("copyRow").map(|value| value.to_string()));
-        ids.chain(keys).collect()
+fn per_copy_weapon_rows_every_copy_is_a_line() {
+    let lines = |loaded: &crate::character_hub::LoadSavedCharacterResponse, record: &str| -> Vec<Option<String>> {
+        loaded.weapon_damage.iter().filter(|w| w.weapon_record_key.as_deref() == Some(record)).map(|w| w.copy_row.clone()).collect()
     };
     for id in [ALDRIC_ID, ELOWEN_ID, TOMAS_ID] {
-        let root = seeded(&format!("per-copy-unchanged-{id}"), id);
+        let root = seeded(&format!("per-copy-lines-{id}"), id);
         let loaded = load_saved_character_at_root(&root).expect("the seed loads");
-        assert_eq!(per_copy(&loaded), Vec::<String>::new(), "{id}");
+        assert!(loaded.weapon_damage.iter().all(|w| w.copy_row.is_some()), "{id}: {:?}", loaded.weapon_damage);
     }
     let root = seeded("per-copy-two-daggers", ALDRIC_ID);
     hold(&root, "Dagger (Base)", ActiveState::SelectedInactive);
     hold(&root, "Dagger (Base)", ActiveState::SelectedInactive);
     let loaded = load_saved_character_at_root(&root).expect("Aldric loads");
-    assert_eq!(loaded.weapon_damage.iter().filter(|w| w.weapon_record_key.as_deref() == Some("Dagger (Base)")).count(), 2);
-    assert_eq!(per_copy(&loaded), Vec::<String>::new(), "two plain daggers share the kind's row");
+    assert_eq!(lines(&loaded, "Dagger (Base)"), [Some("dagger".to_owned()), Some("dagger.1".to_owned())]);
+    for line in ["dagger", "dagger.1"] {
+        assert!(loaded.explanations.iter().any(|row| row.id == format!("combat.weapon_damage_total.{line}")), "{line}");
+    }
 }
 
 /// SD-41 E4.1 (`decisions.md §25, §28`): identical copies print as one stack, `<name> ×<pieces>`

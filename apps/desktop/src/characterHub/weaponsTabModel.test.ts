@@ -256,7 +256,7 @@ function verifiesAThrownWeaponReadsItsRangeAndBandsFromItsThrownLine() {
   assertEqual(JSON.stringify(row.bands), JSON.stringify([{ band: 1, reach: 'up to 10 ft.', attacks: '+14/+9/+4', touch: false }]), 'the thrown line\'s bands');
 }
 
-/** E3.9: a copy whose attack differs reads its own rows (`<copy_row>`), the rest from its kind's. */
+/** E3.9: a copy reads its own line's rows (`<copy_row>`), never another copy's. */
 function verifiesACopyReadsItsOwnAttackRows() {
   const kind: ExplanationDto[] = [
     { id: 'combat.weapon_attack_bonus.longsword', value: 15, detail: '' },
@@ -271,7 +271,25 @@ function verifiesACopyReadsItsOwnAttackRows() {
   assertEqual(`${copy.attack} ${copy.attacks}`, '+16 +16/+11', 'the copy reads its own rows');
 }
 
+/** STC-47 F3: every copy is a line; a second Dagger (`dagger.1`) reads its own thrown line (`daggerthrown.1`), never the first's. */
+function verifiesASecondCopyReadsItsOwnThrownLineAndNothingOfTheFirsts() {
+  const dagger = (copyRow: string) => longsword({ weaponItemId: 'item:dagger', weaponRecordKey: 'Dagger (Base)', copyRow });
+  const rows: ExplanationDto[] = [
+    { id: 'combat.weapon_attack_bonus.dagger', value: 12, detail: 'attack' },
+    { id: 'combat.weapon_range_increment.daggerthrown', value: 10, detail: '10 ft.' },
+    { id: 'combat.weapon_attack_bonus.dagger.1', value: 13, detail: 'attack' },
+    { id: 'combat.weapon_range_increment.daggerthrown.1', value: 20, detail: '20 ft.' },
+    { id: 'combat.weapon_range_band.daggerthrown.1.1', value: 15, detail: '+15: range band 1 of 5 (up to 20 ft.)' },
+  ];
+  const [first, second] = buildWeaponsTabSurface([dagger('dagger'), dagger('dagger.1')], null, rows).rows;
+  assertEqual(`${first.attack} ${first.range} ${first.bands.length}`, '+12 10 ft. 0', "the first copy's own line");
+  assertEqual(`${second.attack} ${second.range} ${second.bands.length}`, '+13 20 ft. 1', "the second copy's own line and thrown line");
+  const lone = buildWeaponsTabSurface([dagger('dagger.2')], null, rows).rows[0];
+  assertEqual(lone.attack, ABSENT, "a copy with no rows of its own reads none of the first copy's");
+}
+
 async function main() {
+  verifiesASecondCopyReadsItsOwnThrownLineAndNothingOfTheFirsts();
   verifiesTheRifleReadsItsAttacksBandsAndFirearmLinesFromTheEngineRows();
   verifiesAWeaponWithoutRangeOrFirearmRowsShowsNone();
   verifiesAThrownWeaponReadsItsRangeAndBandsFromItsThrownLine();
