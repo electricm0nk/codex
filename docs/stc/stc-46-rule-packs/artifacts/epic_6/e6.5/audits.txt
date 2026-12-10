@@ -1,0 +1,19 @@
+## identifier audit
+OK_NO_BUNDLE_TAGS
+## four-check
+OK_NO_TOKENS
+OK_NO_NOOP_HANDLERS
+OK_NO_MOCK_LEAKS
+OK_NO_WOULD_STRINGS
+## card-range four-check (base bab4555779cddc8a6f03751a5478e312921b6a3c)
+OK_CARD_RANGE_CLEAN
+## push scan
+name-terms: stdin 413 lines, 0 hits
+exit 0
+## package name guard
+PASS: no class rose above the baseline
+exit 0
+  passed:  1  name-terms
+
+RESULT: PASS
+logs in /tmp/codex-verify-28zjlW

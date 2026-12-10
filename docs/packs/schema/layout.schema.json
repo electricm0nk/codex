@@ -1,0 +1,591 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:codex-pack:rules-1.0:layout",
+  "x-rules-version": "1.0",
+  "x-grid-columns": 12,
+  "title": "Sheet layout",
+  "description": "A pack's layout/sheet.json: its printed sheet as pages of pieces on the 12-column grid. sheet-layout.md describes each piece. The foot line (the pack's name, version, maker and licence) is printed by the app from the manifest on every page; a layout cannot set it.",
+  "type": "object",
+  "required": [
+    "pages"
+  ],
+  "properties": {
+    "pages": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "items": {
+        "$ref": "#/$defs/page"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "page": {
+      "type": "object",
+      "required": [
+        "pieces"
+      ],
+      "properties": {
+        "title": {
+          "description": "Printed at the top of the page.",
+          "type": "string",
+          "minLength": 1
+        },
+        "pieces": {
+          "description": "The page's pieces, in print order: each row of the grid left to right, then the next row.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/piece"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "place": {
+      "description": "A piece's cell on the 12-column grid: from column x (0 to 11), span columns wide, never past the last column.",
+      "type": "object",
+      "required": [
+        "x",
+        "span"
+      ],
+      "properties": {
+        "x": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 11
+        },
+        "span": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "under": {
+          "description": "true: stacked under the piece before it, in that piece's cell (the same x and span).",
+          "type": "boolean",
+          "default": false
+        },
+        "row_span": {
+          "description": "How many grid rows the cell is tall.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20,
+          "default": 1
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "x"
+            ],
+            "properties": {
+              "x": {
+                "const": 1
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "span": {
+                "maximum": 11
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "x"
+            ],
+            "properties": {
+              "x": {
+                "const": 2
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "span": {
+                "maximum": 10
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "x"
+            ],
+            "properties": {
+              "x": {
+                "const": 3
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "span": {
+                "maximum": 9
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "x"
+            ],
+            "properties": {
+              "x": {
+                "const": 4
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "span": {
+                "maximum": 8
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "x"
+            ],
+            "properties": {
+              "x": {
+                "const": 5
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "span": {
+                "maximum": 7
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "x"
+            ],
+            "properties": {
+              "x": {
+                "const": 6
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "span": {
+                "maximum": 6
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "x"
+            ],
+            "properties": {
+              "x": {
+                "const": 7
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "span": {
+                "maximum": 5
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "x"
+            ],
+            "properties": {
+              "x": {
+                "const": 8
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "span": {
+                "maximum": 4
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "x"
+            ],
+            "properties": {
+              "x": {
+                "const": 9
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "span": {
+                "maximum": 3
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "x"
+            ],
+            "properties": {
+              "x": {
+                "const": 10
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "span": {
+                "maximum": 2
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "x"
+            ],
+            "properties": {
+              "x": {
+                "const": 11
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "span": {
+                "maximum": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "heading": {
+      "description": "Printed above the piece.",
+      "type": "string",
+      "minLength": 1
+    },
+    "piece": {
+      "type": "object",
+      "required": [
+        "piece",
+        "place"
+      ],
+      "properties": {
+        "piece": {
+          "description": "Which sheet piece. A piece the rules do not have fails here.",
+          "enum": [
+            "text",
+            "number",
+            "box_group",
+            "track",
+            "list",
+            "image",
+            "rule_text"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "piece"
+            ],
+            "properties": {
+              "piece": {
+                "const": "text"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "piece"
+            ],
+            "properties": {
+              "piece": {
+                "const": "number"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/number"
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "piece"
+            ],
+            "properties": {
+              "piece": {
+                "const": "box_group"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/box_group"
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "piece"
+            ],
+            "properties": {
+              "piece": {
+                "const": "track"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/track"
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "piece"
+            ],
+            "properties": {
+              "piece": {
+                "const": "list"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/list"
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "piece"
+            ],
+            "properties": {
+              "piece": {
+                "const": "image"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/image"
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "piece"
+            ],
+            "properties": {
+              "piece": {
+                "const": "rule_text"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/rule_text"
+          }
+        }
+      ]
+    },
+    "text": {
+      "properties": {
+        "piece": true,
+        "place": {
+          "$ref": "#/$defs/place"
+        },
+        "heading": {
+          "$ref": "#/$defs/heading"
+        },
+        "text": {
+          "description": "The words printed, as they stand.",
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "number": {
+      "properties": {
+        "piece": true,
+        "place": {
+          "$ref": "#/$defs/place"
+        },
+        "heading": {
+          "$ref": "#/$defs/heading"
+        },
+        "row": {
+          "description": "The id of the engine explanation row whose value is printed. The layout never computes a number.",
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "label": {
+          "description": "Printed beside the value; without one, the row's own label.",
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "row"
+      ],
+      "additionalProperties": false
+    },
+    "box_group": {
+      "properties": {
+        "piece": true,
+        "place": {
+          "$ref": "#/$defs/place"
+        },
+        "heading": {
+          "$ref": "#/$defs/heading"
+        },
+        "boxes": {
+          "description": "How many empty boxes the player writes or ticks in.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "label": {
+          "description": "Printed before the boxes.",
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "boxes"
+      ],
+      "additionalProperties": false
+    },
+    "track": {
+      "properties": {
+        "piece": true,
+        "place": {
+          "$ref": "#/$defs/place"
+        },
+        "heading": {
+          "$ref": "#/$defs/heading"
+        },
+        "track": {
+          "description": "The track record whose current and maximum are printed: a pointer to a record of kind track.",
+          "$ref": "urn:codex-pack:rules-1.0:record#/$defs/pointer",
+          "properties": {
+            "kind": {
+              "const": "track"
+            }
+          }
+        }
+      },
+      "required": [
+        "track"
+      ],
+      "additionalProperties": false
+    },
+    "list": {
+      "properties": {
+        "piece": true,
+        "place": {
+          "$ref": "#/$defs/place"
+        },
+        "heading": {
+          "$ref": "#/$defs/heading"
+        },
+        "kinds": {
+          "description": "The kinds whose records the character has are listed, a line each.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,63}$"
+          }
+        },
+        "blank_lines": {
+          "description": "Empty write-in lines after the list.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 50,
+          "default": 0
+        }
+      },
+      "required": [
+        "kinds"
+      ],
+      "additionalProperties": false
+    },
+    "image": {
+      "properties": {
+        "piece": true,
+        "place": {
+          "$ref": "#/$defs/place"
+        },
+        "heading": {
+          "$ref": "#/$defs/heading"
+        },
+        "image": {
+          "description": "A member of the pack under images/: a PNG or JPEG file name, no folder, no web address.",
+          "type": "string",
+          "pattern": "^images/[A-Za-z0-9][A-Za-z0-9_-]{0,63}\\.(png|jpg|jpeg)$"
+        }
+      },
+      "required": [
+        "image"
+      ],
+      "additionalProperties": false
+    },
+    "rule_text": {
+      "properties": {
+        "piece": true,
+        "place": {
+          "$ref": "#/$defs/place"
+        },
+        "heading": {
+          "$ref": "#/$defs/heading"
+        },
+        "record": {
+          "description": "The record whose text is printed.",
+          "$ref": "urn:codex-pack:rules-1.0:record#/$defs/pointer"
+        }
+      },
+      "required": [
+        "record"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

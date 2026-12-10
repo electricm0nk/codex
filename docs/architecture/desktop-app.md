@@ -2,7 +2,9 @@
 
 > Scope: How the Tauri desktop shell is built, how it talks to the Rust backend, and how its frontend surfaces are organized.
 > Merge pass: **2026-10-07, `tranche/17` merged with `develop` @ `fd68740f60` (PR #396)** (SD-37 E7.9a) — the bundled resources, the command count (92) and the root-resolution chain were re-derived on the merged tree; the two passes below are otherwise kept as written.
-> Last verified: **2026-10-15 against `tranche-18` (`9d23977679`, SD-38 closure truth-up)** for the command count (103) and
+> Last verified: **2026-12-09 against `tranche-46` (`0247d630ba`, STC-46 E7.3)** for the command count (184), the `packs/*`
+> inventory rows and the pack sheet in §"Print: blocks, looks, layouts".
+> Earlier: **2026-10-15 against `tranche-18` (`9d23977679`, SD-38 closure truth-up)** for the command count (103) and
 > inventory rows, the rule-system adapter seam (three adapters), §"Cyberpunk RED surface", the bundled-resources list, the
 > Landing chips and the boundary file count.
 > Earlier: **2026-10-07 against `tranche/17` (`b99c3d4b02`, SD-37 closure truth-up)** for the command inventory (86
@@ -133,7 +135,7 @@ export function formatError(cause: unknown): string {
 
 ## The complete Tauri command inventory
 
-**169 commands are registered** (reachable via `invoke()`; the same parse gives 158 at the SD-42 close, 128 at `d6890a6c73`, before SD-42, and 116 at `83a8a4f414`, before SD-41), re-derived by parsing every entry of
+**184 commands are registered** (reachable via `invoke()`; the same parse gives 169 at `origin/develop` before STC-46, 158 at the SD-42 close, 128 at `d6890a6c73`, before SD-42, and 116 at `83a8a4f414`, before SD-41), re-derived by parsing every entry of
 `tauri::generate_handler![...]` in `apps/desktop/src-tauri/src/main.rs` with comments stripped
 (`python3` one-liner splitting on `,` after a regex-stripped comment pass — a plain `grep -c ','`
 overcounts because several list entries carry inline `//` explanatory comments of their own with
@@ -200,6 +202,8 @@ Grouped by the Rust file that defines each command:
 | `dm_console_export.rs` | `export_dm_console` | Writes the DM console's session record/links/history to a caller-chosen path | `dmToolkit/DmToolkitScreen.tsx` |
 | `corpus_ingest_diagnostic.rs` | `corpus_ingest_diagnostic` | Per-book ingested-record-kind counts, read from the package-backed catalog tables | `CorpusIngestDiagnosticPanel.tsx` |
 | `ui_probe.rs` | `record_ui_probe`, `poll_ui_probe_command` | Dev-only ui-smoke DOM-snapshot sink and command channel — see below | `testSupport/uiProbe.ts` (dev builds only) |
+| `packs/store.rs`, `packs/key.rs`, `packs/github.rs` | `list_packs`, `upload_pack`, `remove_pack`, `save_pack_key`, `forget_pack_key`, `add_github_pack` | The rule-pack store, a private repo's key in the system key store, a GitHub release pull — see [rule-packs.md](./rule-packs.md) | `packs/packStore.ts` (Settings' Packs tab, `packs/PacksPanel.tsx`) |
+| `packs/character.rs` | `pack_build_steps`, `pack_new_character`, `pack_apply_step`, `pack_compute`, `pack_save_character`, `pack_load_character`, `pack_list_characters`, `pack_sheet_inputs`, `pack_print` | A rule-pack character: build steps, engine rows, save/load ([persistence.md](./persistence.md)), the sheet tab's inputs, print | `packs/build/buildSteps.ts` (`PackBuildScreen.tsx`); `pack_compute` has no frontend caller |
 
 ## Sequence — `create_character` end to end
 
@@ -434,6 +438,16 @@ The printed sheet has three layers (`apps/desktop/src-tauri/src/print/`); the pr
   (`pick_counts`), with the note of any Custom tab grant that raised it. The free-text boxes (Biography, Notes, the
   Custom record description, the GM's rest text) print their Markdown through `print/blocks/markdown.rs`: headings,
   paragraphs and list items with bold, italic and link spans, each printed as text, never as Typst markup.
+
+- **A rule pack's sheet** (`print/layout/pack.rs` `layout`) is built from the pack's own `layout/sheet.json`, not a
+  Rust list: each layout page's title is a section title and each later page opens a new page; each piece (`text`,
+  `number`, `track`, `box_group`, `list`, `rule_text`, `image`) becomes one block at its `place`; a piece of any other
+  name is refused. Every number is an engine explanation row's `value` with its parts as notes (`row_line`); a row the
+  engine did not give prints `not computed`, and a row no piece placed prints under "More rows". A pack with no layout
+  prints every row, then the records picked at each pick list. `print::render_document_pdf` typesets it through the
+  same frame with a `foot` line (`foot_line`: the pack's name, version, maker and licence), which `frame.typ` prints
+  above the page line of every page; the three systems' sheets pass none (`typst::typeset`). Command: `pack_print`
+  ([rule-packs.md](./rule-packs.md)).
 
 Adding a print style means adding a list to a layout file, not code in a look. See [testing.md](./testing.md) §"Print tests" for
 the golden, block and proof suites.

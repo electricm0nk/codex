@@ -1,0 +1,10 @@
+[truth-up] receipts.md: /home/ubuntu/workspace/repos/codex/.worktrees/stc46-main/docs/stc/stc-46-rule-packs/receipts.md
+[truth-up] repo root: /home/ubuntu/workspace/repos/codex/.worktrees/stc46-main
+[truth-up] working tree: skipped (--force)
+[truth-up] branch: 0662967bccb2f4dd641bc43770d60bb99e4143fc (0662967b)
+[truth-up] integration target: origin/develop
+[truth-up] diff path count: 532 (in arch scope: 48, out of scope: 484)
+[truth-up] docs touched: none — no architecture impact
+[truth-up] verification: cited-path check + relative-link check both pass
+[truth-up] appended receipt to /home/ubuntu/workspace/repos/codex/.worktrees/stc46-main/docs/stc/stc-46-rule-packs/receipts.md
+[truth-up] architecture truth-up complete

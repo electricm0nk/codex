@@ -1,0 +1,80 @@
+run_tests.sh: running on guest test-01 at 150f1eb1474c1fadf226981cfd44dfe80b70a3ff plus the uncommitted tree
+EEE.EF
+======================================================================
+ERROR: test_every_checker_check_is_in_the_docs (scripts.tests.test_pack_rule_docs.PackRuleDocs.test_every_checker_check_is_in_the_docs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/trees/stc46-rules/scripts/tests/test_pack_rule_docs.py", line 68, in test_every_checker_check_is_in_the_docs
+    named = {c for name in RULE_DOCS for _, cs in rule_rows(name) for c in cs}
+                                                  ^^^^^^^^^^^^^^^
+  File "/home/ubuntu/trees/stc46-rules/scripts/tests/test_pack_rule_docs.py", line 41, in rule_rows
+    for line in (PACKS / name).read_text().splitlines():
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/ubuntu/trees/stc46-rules/docs/packs/safety.md'
+
+======================================================================
+ERROR: test_every_rule_names_a_check_the_checker_has (scripts.tests.test_pack_rule_docs.PackRuleDocs.test_every_rule_names_a_check_the_checker_has)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/trees/stc46-rules/scripts/tests/test_pack_rule_docs.py", line 60, in test_every_rule_names_a_check_the_checker_has
+    rows = rule_rows(name)
+           ^^^^^^^^^^^^^^^
+  File "/home/ubuntu/trees/stc46-rules/scripts/tests/test_pack_rule_docs.py", line 41, in rule_rows
+    for line in (PACKS / name).read_text().splitlines():
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/ubuntu/trees/stc46-rules/docs/packs/safety.md'
+
+======================================================================
+ERROR: test_limits_are_the_schema_limits (scripts.tests.test_pack_rule_docs.PackRuleDocs.test_limits_are_the_schema_limits)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/trees/stc46-rules/scripts/tests/test_pack_rule_docs.py", line 73, in test_limits_are_the_schema_limits
+    text = (PACKS / "safety.md").read_text()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/ubuntu/trees/stc46-rules/docs/packs/safety.md'
+
+======================================================================
+ERROR: test_readme_links_every_page (scripts.tests.test_pack_rule_docs.PackRuleDocs.test_readme_links_every_page)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/trees/stc46-rules/scripts/tests/test_pack_rule_docs.py", line 79, in test_readme_links_every_page
+    text = (PACKS / "README.md").read_text()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/ubuntu/trees/stc46-rules/docs/packs/README.md'
+
+======================================================================
+FAIL: test_the_four_pages_exist (scripts.tests.test_pack_rule_docs.PackRuleDocs.test_the_four_pages_exist)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/trees/stc46-rules/scripts/tests/test_pack_rule_docs.py", line 54, in test_the_four_pages_exist
+    self.assertTrue((PACKS / name).is_file(), f"docs/packs/{name} is missing")
+AssertionError: False is not true : docs/packs/README.md is missing
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.751s
+
+FAILED (failures=1, errors=4)

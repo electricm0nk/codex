@@ -1,0 +1,5 @@
+pack-a key read: repo 34 chars, token 93 chars
+run_tests.sh: running here (no guest configured)
+pack-a end to end: 7 steps, 7 picks, 19 rows, 9 pages, 154 numbers checked; worn-slot rows with a picked add, by the pick's kind: ["constellation_node", "talent"]
+test packs::character::tests::pack_a_character_made_through_every_step_prints_only_engine_row_numbers ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1595 filtered out; finished in 6.45s

@@ -46,6 +46,71 @@ pub enum ReadError {
     ShaMismatch { member: String },
 }
 
+impl std::fmt::Display for ReadError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let mb = MAX_PACK_BYTES / (1024 * 1024);
+        let image_mb = MAX_IMAGE_BYTES / (1024 * 1024);
+        match self {
+            Self::PackTooLarge { bytes } => write!(
+                f,
+                "::: the pack file is {bytes} bytes, over the limit of {mb} MB. Fix: split it into smaller packs."
+            ),
+            Self::UnpackedTooLarge => write!(
+                f,
+                "::: the pack unpacks to over {mb} MB. Fix: split it into smaller packs."
+            ),
+            Self::NotGzipTar(e) => write!(
+                f,
+                "::: it is not a gzip tar ({e}). Fix: build the pack with the pack tool, or as tar -czf."
+            ),
+            Self::UnsafePath { member } => write!(
+                f,
+                "{member}::: the path climbs out of the pack or starts at /. Fix: name members by paths inside the pack."
+            ),
+            Self::Link { member } => write!(
+                f,
+                "{member}::: it is a link. Fix: put the file itself in the pack."
+            ),
+            Self::NotData { member } => write!(
+                f,
+                "{member}::: it is not JSON, PNG or JPEG. Fix: a pack is data only; remove it."
+            ),
+            Self::DuplicateMember { member } => write!(
+                f,
+                "{member}::: the pack holds this member twice. Fix: keep one."
+            ),
+            Self::ImageTooLarge { member, bytes } => write!(
+                f,
+                "{member}::: the image is {bytes} bytes, over the limit of {image_mb} MB. Fix: make it smaller."
+            ),
+            Self::ImageBytesNotItsType { member } => write!(
+                f,
+                "{member}::: its bytes are not the image type its name says. Fix: save it as that type or rename it."
+            ),
+            Self::ShaListMissing => write!(
+                f,
+                "{SHA_LIST}::: the pack has no SHA list. Fix: add {SHA_LIST} as sha256sum writes it."
+            ),
+            Self::ShaListMalformed { line } => write!(
+                f,
+                "{SHA_LIST}::line {line}: the line is not <sha256 hex>  <member>. Fix: write it as sha256sum does."
+            ),
+            Self::ShaNotListed { member } => write!(
+                f,
+                "{member}::: the SHA list does not name it. Fix: add its line to {SHA_LIST}."
+            ),
+            Self::ShaListedButAbsent { member } => write!(
+                f,
+                "{member}::: the SHA list names it but the pack does not hold it. Fix: add it or drop its line from {SHA_LIST}."
+            ),
+            Self::ShaMismatch { member } => write!(
+                f,
+                "{member}::: its SHA does not match the list. Fix: write {SHA_LIST} again after the last change."
+            ),
+        }
+    }
+}
+
 /// Reads a `.codexpack` and runs the safety checks; the whole pack is refused on any error.
 pub fn read(bytes: &[u8]) -> Result<Pack, Vec<ReadError>> {
     if bytes.len() as u64 > MAX_PACK_BYTES {
@@ -175,6 +240,1406 @@ fn check_sha_list(
     }
 }
 
+/// The member holding the manifest.
+pub const MANIFEST: &str = "MANIFEST.json";
+/// The `major.minor` of the pack rules this checker follows (`docs/packs`, D-5).
+pub const RULES_VERSION: (u64, u64) = (1, 0);
+
+const MANIFEST_SCHEMA: &str = include_str!("../../../docs/packs/schema/manifest.schema.json");
+
+/// Why `check_manifest` refused a pack. Every error found is reported.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum ManifestError {
+    Missing,
+    NotJson(String),
+    /// decisions.md §4.4: absent or blank.
+    MakerMissing,
+    /// decisions.md §4.4: absent, or its text blank.
+    LicenseMissing,
+    /// decisions.md §4.3: the pack's `rules_version` is newer than this app's.
+    UpdateTheApp {
+        pack: String,
+    },
+    /// decisions.md §4.3: the pack's major is older than this app's.
+    PackMakerMustUpdate {
+        pack: String,
+    },
+    /// Any other break of `manifest.schema.json`, at `field` (a JSON pointer without its leading `/`).
+    Schema {
+        field: String,
+        message: String,
+    },
+}
+
+impl std::fmt::Display for ManifestError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let (major, minor) = RULES_VERSION;
+        match self {
+            Self::Missing => write!(
+                f,
+                "{MANIFEST}::: the pack has no manifest. Fix: add {MANIFEST} at the top of the pack."
+            ),
+            Self::NotJson(e) => write!(
+                f,
+                "{MANIFEST}::: it is not JSON ({e}). Fix: write it as one JSON object."
+            ),
+            Self::MakerMissing => write!(
+                f,
+                "{MANIFEST}::maker: the maker is missing or blank. Fix: name who made the pack; the info screen and the foot of every printed sheet show it."
+            ),
+            Self::LicenseMissing => write!(
+                f,
+                "{MANIFEST}::license: the licence is missing or blank. Fix: give the licence text, or an SPDX id plus its text."
+            ),
+            Self::UpdateTheApp { pack } => write!(
+                f,
+                "{MANIFEST}::rules_version: the pack follows rules {pack}, newer than this app's {major}.{minor}. Fix: update the app."
+            ),
+            Self::PackMakerMustUpdate { pack } => write!(
+                f,
+                "{MANIFEST}::rules_version: the pack follows rules {pack}, an older major than this app's {major}.{minor}. Fix: the pack maker must update it to rules {major}.x."
+            ),
+            Self::Schema { field, message } => write!(
+                f,
+                "{MANIFEST}::{field}: {message}. Fix: follow docs/packs/schema/manifest.schema.json."
+            ),
+        }
+    }
+}
+
+/// Checks the pack's MANIFEST.json and returns it parsed. A blank or absent
+/// maker or licence and the `rules_version` rule get their own errors; every
+/// other break of the manifest schema is a `Schema` error.
+pub fn check_manifest(pack: &Pack) -> Result<serde_json::Value, Vec<ManifestError>> {
+    let Some(bytes) = pack.members.get(MANIFEST) else {
+        return Err(vec![ManifestError::Missing]);
+    };
+    let manifest: serde_json::Value =
+        serde_json::from_slice(bytes).map_err(|e| vec![ManifestError::NotJson(e.to_string())])?;
+
+    let mut errors = Vec::new();
+    let blank = |v: Option<&serde_json::Value>| {
+        v.and_then(|v| v.as_str())
+            .is_none_or(|s| s.trim().is_empty())
+    };
+    let maker_missing = blank(manifest.get("maker"));
+    let license = manifest.get("license");
+    let license_missing = match license.and_then(|l| l.as_object()) {
+        Some(l) => blank(l.get("text")),
+        None => blank(license),
+    };
+    if maker_missing {
+        errors.push(ManifestError::MakerMissing);
+    }
+    if license_missing {
+        errors.push(ManifestError::LicenseMissing);
+    }
+    if let Some(pack) = manifest.get("rules_version").and_then(|v| v.as_str())
+        && let Some(e) = version_rule(pack)
+    {
+        errors.push(e);
+    }
+
+    let schema: serde_json::Value =
+        serde_json::from_str(MANIFEST_SCHEMA).expect("the embedded manifest schema is JSON");
+    let validator =
+        jsonschema::validator_for(&schema).expect("the embedded manifest schema compiles");
+    for e in validator.iter_errors(&manifest) {
+        let field = e
+            .instance_path()
+            .as_str()
+            .trim_start_matches('/')
+            .to_string();
+        let top = field.split('/').next().unwrap_or_default();
+        // A missing or blank maker or licence already has its own error above.
+        let named = match e.kind() {
+            jsonschema::error::ValidationErrorKind::Required { property } => {
+                property.as_str().unwrap_or_default()
+            }
+            _ => top,
+        };
+        if (named == "maker" && maker_missing) || (named == "license" && license_missing) {
+            continue;
+        }
+        errors.push(ManifestError::Schema {
+            field,
+            message: e.to_string(),
+        });
+    }
+
+    if errors.is_empty() {
+        Ok(manifest)
+    } else {
+        Err(errors)
+    }
+}
+
+/// decisions.md §4.3: same major loads; a newer pack asks for a newer app; an
+/// older major asks the pack maker. `None` when it loads or is not `major.minor`
+/// (the schema reports the shape).
+fn version_rule(pack: &str) -> Option<ManifestError> {
+    let (major, minor) = pack.split_once('.')?;
+    let (major, minor): (u64, u64) = (major.parse().ok()?, minor.parse().ok()?);
+    if format!("{major}.{minor}") != pack {
+        return None;
+    }
+    let pack = pack.to_string();
+    if (major, minor) > RULES_VERSION {
+        Some(ManifestError::UpdateTheApp { pack })
+    } else if major < RULES_VERSION.0 {
+        Some(ManifestError::PackMakerMustUpdate { pack })
+    } else {
+        None
+    }
+}
+
+/// D-16: all records of a pack together (`x-limits.records` in the manifest schema).
+pub const MAX_RECORDS: usize = 20_000;
+
+/// Every `*.schema.json` under `docs/packs/schema`, by its path there, embedded
+/// at build time (build.rs): a schema changed there changes the check without a code change.
+pub const SCHEMAS: &[(&str, &str)] = include!(concat!(env!("OUT_DIR"), "/schemas.rs"));
+
+/// The schema of a kind that has none of its own under `kinds/`.
+const ENVELOPE: &str = "record.schema.json";
+
+/// Why `check_records` refused a pack. Every error found is reported.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum RecordError {
+    NotJson {
+        member: String,
+        message: String,
+    },
+    NotAnArray {
+        member: String,
+    },
+    /// A break of `schema` by `record` (its name, or `#<index>`), at `field`
+    /// (a JSON pointer without its leading `/`).
+    Schema {
+        member: String,
+        record: String,
+        field: String,
+        message: String,
+        schema: String,
+    },
+    /// A record whose `kind` is not its file's, in a kind with no schema of its own.
+    KindDiffersFromFile {
+        member: String,
+        record: String,
+        kind: String,
+    },
+    /// The manifest's `kinds` count is not the number of records in `<kind>.json`.
+    CountDiffers {
+        kind: String,
+        manifest: u64,
+        records: usize,
+    },
+    KindNotInManifest {
+        kind: String,
+    },
+    TooManyRecords {
+        records: usize,
+    },
+}
+
+impl std::fmt::Display for RecordError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::NotJson { member, message } => write!(
+                f,
+                "{member}::: it is not JSON ({message}). Fix: write the kind's records as one JSON array."
+            ),
+            Self::NotAnArray { member } => write!(
+                f,
+                "{member}::: it is not a JSON array. Fix: write the kind's records as one JSON array."
+            ),
+            Self::Schema {
+                member,
+                record,
+                field,
+                message,
+                schema,
+            } => write!(
+                f,
+                "{member}:{record}:{field}: {message}. Fix: follow docs/packs/schema/{schema}."
+            ),
+            Self::KindDiffersFromFile {
+                member,
+                record,
+                kind,
+            } => write!(
+                f,
+                "{member}:{record}:kind: the record's kind is {kind}, not its file's. Fix: move it to {kind}.json or correct its kind."
+            ),
+            Self::CountDiffers {
+                kind,
+                manifest,
+                records,
+            } => write!(
+                f,
+                "{MANIFEST}::kinds/{kind}: the manifest counts {manifest} records, {kind}.json holds {records}. Fix: set kinds.{kind} to {records}."
+            ),
+            Self::KindNotInManifest { kind } => write!(
+                f,
+                "{MANIFEST}::kinds/{kind}: {kind}.json is in the pack but the manifest does not count it. Fix: add {kind} and its record count to kinds."
+            ),
+            Self::TooManyRecords { records } => write!(
+                f,
+                "{MANIFEST}::kinds: the pack holds {records} records, over the limit of {MAX_RECORDS}. Fix: split it into smaller packs."
+            ),
+        }
+    }
+}
+
+/// `check_records_with` against the schemas embedded from `docs/packs/schema`.
+pub fn check_records(pack: &Pack, manifest: &serde_json::Value) -> Result<usize, Vec<RecordError>> {
+    check_records_with(pack, manifest, SCHEMAS)
+}
+
+/// Checks every top-level `<kind>.json` member: one JSON array, each record
+/// against `kinds/<kind>.schema.json` or else the record envelope; the
+/// manifest's `kinds` counts against the arrays' lengths; the record limit.
+/// Returns the record total. `schemas` are `(path under docs/packs/schema, text)`.
+pub fn check_records_with(
+    pack: &Pack,
+    manifest: &serde_json::Value,
+    schemas: &[(&str, &str)],
+) -> Result<usize, Vec<RecordError>> {
+    let mut compiled = compile_schemas(schemas);
+    let envelope = compiled
+        .remove(ENVELOPE)
+        .expect("the record envelope schema");
+    let kinds: BTreeMap<&str, (&str, jsonschema::Validator)> = compiled
+        .into_iter()
+        .filter_map(|(path, validator)| {
+            let kind = path.strip_prefix("kinds/")?.strip_suffix(".schema.json")?;
+            Some((kind, (path, validator)))
+        })
+        .collect();
+
+    let mut errors = Vec::new();
+    // Each kind file's record count; `None` when it is not an array.
+    let mut found: BTreeMap<&str, Option<usize>> = BTreeMap::new();
+    for (member, bytes) in &pack.members {
+        let Some(kind) = kind_of_member(member) else {
+            continue;
+        };
+        let records: serde_json::Value = match serde_json::from_slice(bytes) {
+            Ok(v) => v,
+            Err(e) => {
+                found.insert(kind, None);
+                errors.push(RecordError::NotJson {
+                    member: member.clone(),
+                    message: e.to_string(),
+                });
+                continue;
+            }
+        };
+        let Some(records) = records.as_array() else {
+            found.insert(kind, None);
+            errors.push(RecordError::NotAnArray {
+                member: member.clone(),
+            });
+            continue;
+        };
+        found.insert(kind, Some(records.len()));
+        let own = kinds.get(kind);
+        let (schema, validator) = own.map_or((ENVELOPE, &envelope), |(p, v)| (*p, v));
+        for (i, record) in records.iter().enumerate() {
+            let label = record
+                .get("name")
+                .and_then(|n| n.as_str())
+                .map_or_else(|| format!("#{i}"), str::to_string);
+            // A kind with its own schema reports this through the schema's `kind` const.
+            if own.is_none()
+                && let Some(k) = record.get("kind").and_then(|k| k.as_str())
+                && k != kind
+            {
+                errors.push(RecordError::KindDiffersFromFile {
+                    member: member.clone(),
+                    record: label.clone(),
+                    kind: k.to_string(),
+                });
+            }
+            for e in validator.iter_errors(record) {
+                errors.push(RecordError::Schema {
+                    member: member.clone(),
+                    record: label.clone(),
+                    field: e
+                        .instance_path()
+                        .as_str()
+                        .trim_start_matches('/')
+                        .to_string(),
+                    message: e.to_string(),
+                    schema: schema.to_string(),
+                });
+            }
+        }
+    }
+
+    let counted = manifest.get("kinds").and_then(|k| k.as_object());
+    for (kind, n) in counted.into_iter().flatten() {
+        // A count that is not a whole number is the manifest schema's error.
+        let Some(n) = n.as_u64() else { continue };
+        let records = match found.get(kind.as_str()) {
+            Some(Some(len)) => *len,
+            Some(None) => continue,
+            None => 0,
+        };
+        if n != records as u64 {
+            errors.push(RecordError::CountDiffers {
+                kind: kind.clone(),
+                manifest: n,
+                records,
+            });
+        }
+    }
+    for kind in found.keys() {
+        if !counted.is_some_and(|c| c.contains_key(*kind)) {
+            errors.push(RecordError::KindNotInManifest {
+                kind: kind.to_string(),
+            });
+        }
+    }
+    let total: usize = found.values().flatten().sum();
+    if total > MAX_RECORDS {
+        errors.push(RecordError::TooManyRecords { records: total });
+    }
+
+    if errors.is_empty() {
+        Ok(total)
+    } else {
+        Err(errors)
+    }
+}
+
+/// Every schema compiled, by its path, with the others registered by `$id` so a `$ref` between them resolves.
+fn compile_schemas<'s>(schemas: &[(&'s str, &str)]) -> BTreeMap<&'s str, jsonschema::Validator> {
+    let mut registry = jsonschema::Registry::new();
+    let mut parsed = BTreeMap::new();
+    for (path, text) in schemas {
+        let schema: serde_json::Value = serde_json::from_str(text).expect("a pack schema is JSON");
+        if let Some(id) = schema.get("$id").and_then(|v| v.as_str()) {
+            registry = registry
+                .add(id, schema.clone())
+                .expect("a pack schema's $id is a URI");
+        }
+        parsed.insert(*path, schema);
+    }
+    let registry = registry.prepare().expect("the pack schemas resolve");
+    parsed
+        .into_iter()
+        .map(|(path, schema)| {
+            let validator = jsonschema::options()
+                .with_registry(&registry)
+                .build(&schema)
+                .expect("a pack schema compiles");
+            (path, validator)
+        })
+        .collect()
+}
+
+/// The kind of a top-level `<kind>.json` member other than the manifest.
+fn kind_of_member(member: &str) -> Option<&str> {
+    let (kind, ext) = member.rsplit_once('.')?;
+    (member != MANIFEST && !kind.contains('/') && ext.eq_ignore_ascii_case("json")).then_some(kind)
+}
+
+/// The pack's sheet layout member; a pack without one gets the default sheet.
+pub const LAYOUT: &str = "layout/sheet.json";
+const LAYOUT_SCHEMA: &str = "layout.schema.json";
+/// formulas.md: a function name is a function only before `(`.
+const FUNCTIONS: &[&str] = &["ceil", "floor", "round", "min", "max"];
+
+/// Why `check_links` refused a pack. Every error found is reported. `record` is
+/// the record's name (or `#<index>`), empty for the layout and the manifest;
+/// `field` is a JSON pointer without its leading `/`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum LinkError {
+    /// Two records of one kind share a name, so a pointer to it is ambiguous.
+    DuplicateName { member: String, name: String },
+    /// A pointer (or an item's `slot`) names no record and is not marked `unresolved`.
+    NoSuchRecord {
+        member: String,
+        record: String,
+        field: String,
+        kind: String,
+        name: String,
+    },
+    /// `choices.from`, a step's `from`/`targets` or a layout list names a kind with no records.
+    NoSuchKind {
+        member: String,
+        record: String,
+        field: String,
+        kind: String,
+    },
+    /// A name in a formula, an effect's `target` or a sheet field's `value` is no known value.
+    UnknownValue {
+        member: String,
+        record: String,
+        field: String,
+        name: String,
+    },
+    /// A `from_choice` or `by_choice.step` names no build step and no pick list.
+    NoSuchPick {
+        member: String,
+        record: String,
+        field: String,
+        name: String,
+    },
+    /// A layout image that is not a member of the pack.
+    NoSuchImage { field: String, image: String },
+    /// A break of `layout.schema.json` (a piece the rules do not have, among others).
+    Layout { field: String, message: String },
+    /// A whole string that is a web address: the app would follow it.
+    Url {
+        member: String,
+        record: String,
+        field: String,
+    },
+    /// A whole string that is a file path outside the pack.
+    FilePath {
+        member: String,
+        record: String,
+        field: String,
+    },
+    /// A formula that breaks formulas.md "The grammar"; `reason` names the shape.
+    Formula {
+        member: String,
+        record: String,
+        field: String,
+        reason: &'static str,
+    },
+    /// A formula with a comparison anywhere but an effect's `when`.
+    ComparisonOutsideWhen {
+        member: String,
+        record: String,
+        field: String,
+    },
+    /// A value named by a function name or a word of the shape of a die.
+    ReservedName {
+        member: String,
+        record: String,
+        field: String,
+        name: String,
+    },
+    /// Two build steps with one `order`.
+    DuplicateOrder {
+        member: String,
+        record: String,
+        order: String,
+    },
+    /// Two pieces of one build step with one `name`.
+    DuplicatePieceName {
+        member: String,
+        record: String,
+        field: String,
+        name: String,
+    },
+    /// A `from_choice` that names no pick list of its own step or an earlier one.
+    FromChoiceNotEarlier {
+        member: String,
+        record: String,
+        field: String,
+        name: String,
+    },
+}
+
+impl std::fmt::Display for LinkError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::DuplicateName { member, name } => write!(
+                f,
+                "{member}:{name}:name: two records of this kind are named {name}. Fix: give each record of a kind its own name."
+            ),
+            Self::NoSuchRecord {
+                member,
+                record,
+                field,
+                kind,
+                name,
+            } => write!(
+                f,
+                "{member}:{record}:{field}: no {kind} record is named {name}. Fix: name a record of the pack, or mark the pointer unresolved: true with a note."
+            ),
+            Self::NoSuchKind {
+                member,
+                record,
+                field,
+                kind,
+            } => write!(
+                f,
+                "{member}:{record}:{field}: the pack has no {kind} records. Fix: add {kind}.json or name a kind the pack has."
+            ),
+            Self::UnknownValue {
+                member,
+                record,
+                field,
+                name,
+            } => write!(
+                f,
+                "{member}:{record}:{field}: {name} is no known value. Fix: name an ability, a derived value, a track (.current or .max), a worn slot's field or a build choice's field; see docs/packs/formulas.md."
+            ),
+            Self::NoSuchPick {
+                member,
+                record,
+                field,
+                name,
+            } => write!(
+                f,
+                "{member}:{record}:{field}: no build step or pick list is named {name}. Fix: name a pick_list of a creation_step."
+            ),
+            Self::NoSuchImage { field, image } => write!(
+                f,
+                "{LAYOUT}::{field}: the pack has no member {image}. Fix: add the image to the pack or name one it has."
+            ),
+            Self::Layout { field, message } => write!(
+                f,
+                "{LAYOUT}::{field}: {message}. Fix: follow docs/packs/schema/{LAYOUT_SCHEMA}."
+            ),
+            Self::Url {
+                member,
+                record,
+                field,
+            } => write!(
+                f,
+                "{member}:{record}:{field}: the value is a web address. Fix: a pack is data only; remove it or write it inside printed words."
+            ),
+            Self::FilePath {
+                member,
+                record,
+                field,
+            } => write!(
+                f,
+                "{member}:{record}:{field}: the value is a file path. Fix: a pack names only its own members; remove it."
+            ),
+            Self::Formula {
+                member,
+                record,
+                field,
+                reason,
+            } => write!(
+                f,
+                "{member}:{record}:{field}: the formula does not follow the grammar: {reason}. Fix: write it as docs/packs/formulas.md shows."
+            ),
+            Self::ComparisonOutsideWhen {
+                member,
+                record,
+                field,
+            } => write!(
+                f,
+                "{member}:{record}:{field}: a comparison stands outside an effect's when. Fix: put the condition in an effect's when, or drop the comparison."
+            ),
+            Self::ReservedName {
+                member,
+                record,
+                field,
+                name,
+            } => write!(
+                f,
+                "{member}:{record}:{field}: {name} is reserved (a function name or a die) and cannot name a value. Fix: choose another name; see docs/packs/formulas.md."
+            ),
+            Self::DuplicateOrder {
+                member,
+                record,
+                order,
+            } => write!(
+                f,
+                "{member}:{record}:order: another build step already has order {order}. Fix: give each step its own order."
+            ),
+            Self::DuplicatePieceName {
+                member,
+                record,
+                field,
+                name,
+            } => write!(
+                f,
+                "{member}:{record}:{field}: another piece of this step is named {name}. Fix: give each piece of a step its own name."
+            ),
+            Self::FromChoiceNotEarlier {
+                member,
+                record,
+                field,
+                name,
+            } => write!(
+                f,
+                "{member}:{record}:{field}: no pick_list of this step or an earlier one is named {name}. Fix: name a pick_list the player has already made; see docs/packs/build-steps.md."
+            ),
+        }
+    }
+}
+
+/// What the link check looks names up in: every record of every kind file.
+struct Index<'a> {
+    /// `(kind, name)` as written.
+    records: BTreeMap<(&'a str, &'a str), &'a serde_json::Value>,
+    /// Kinds with at least one record.
+    kinds: BTreeMap<&'a str, Vec<&'a serde_json::Value>>,
+    /// Pick-list (and build-step) names, `_` for space, to the records the player picks from.
+    picks: BTreeMap<String, Vec<&'a serde_json::Value>>,
+    /// Each pick list's name, `_` for space, with its step's `order`.
+    pick_lists: Vec<(String, Option<f64>)>,
+}
+
+fn under(name: &str) -> String {
+    name.replace(' ', "_")
+}
+
+fn str_of<'a>(v: &'a serde_json::Value, key: &str) -> Option<&'a str> {
+    v.get(key).and_then(|v| v.as_str())
+}
+
+impl<'a> Index<'a> {
+    fn new(files: &'a [(String, String, Vec<serde_json::Value>)]) -> Self {
+        let mut index = Index {
+            records: BTreeMap::new(),
+            kinds: BTreeMap::new(),
+            picks: BTreeMap::new(),
+            pick_lists: Vec::new(),
+        };
+        for (_, kind, records) in files {
+            for r in records {
+                index.kinds.entry(kind.as_str()).or_default().push(r);
+                if let Some(name) = str_of(r, "name") {
+                    index.records.insert((kind.as_str(), name), r);
+                }
+            }
+        }
+        for step in index.kinds.get("creation_step").into_iter().flatten() {
+            if let Some(name) = str_of(step, "name") {
+                index.picks.entry(under(name)).or_default();
+            }
+            let pieces = step.get("pieces").and_then(|p| p.as_array());
+            for piece in pieces.into_iter().flatten() {
+                let (Some("pick_list"), Some(name)) =
+                    (str_of(piece, "piece"), str_of(piece, "name"))
+                else {
+                    continue;
+                };
+                let order = step.get("order").and_then(serde_json::Value::as_f64);
+                index.pick_lists.push((under(name), order));
+                let from = piece.get("from");
+                let picked: Vec<_> = match from.and_then(|f| f.as_array()) {
+                    Some(pointers) => pointers
+                        .iter()
+                        .filter_map(|p| {
+                            index
+                                .records
+                                .get(&(str_of(p, "kind")?, str_of(p, "name")?))
+                                .copied()
+                        })
+                        .collect(),
+                    None => from
+                        .and_then(|f| str_of(f, "kind"))
+                        .and_then(|k| index.kinds.get(k))
+                        .cloned()
+                        .unwrap_or_default(),
+                };
+                index.picks.entry(under(name)).or_default().extend(picked);
+            }
+        }
+        index
+    }
+
+    fn named(&self, kind: &str, written: &str) -> Option<&'a serde_json::Value> {
+        self.kinds
+            .get(kind)?
+            .iter()
+            .find(|r| str_of(r, "name").is_some_and(|n| under(n) == written))
+            .copied()
+    }
+
+    /// formulas.md "Names": an ability (name or abbreviation), a derived value, a
+    /// track or its `.current`/`.max`, `<slot>.<field>` of an item worn there, or
+    /// `<pick list>.<field>` of a record it picks from.
+    fn knows_value(&self, written: &str) -> bool {
+        let Some((head, field)) = written.split_once('.') else {
+            return self.named("derived_value", written).is_some()
+                || self.named("track", written).is_some()
+                || self.named("ability", written).is_some()
+                || self
+                    .kinds
+                    .get("ability")
+                    .into_iter()
+                    .flatten()
+                    .any(|a| str_of(a, "abbreviation") == Some(written));
+        };
+        if field.is_empty() || field.contains('.') {
+            return false;
+        }
+        let has = |r: &serde_json::Value| {
+            r.get(field).is_some() || r.get("values").and_then(|v| v.get(field)).is_some()
+        };
+        (self.named("track", head).is_some() && matches!(field, "current" | "max"))
+            || self.named("slot_container", head).is_some_and(|slot| {
+                let slot = str_of(slot, "name");
+                self.kinds.get("item").into_iter().flatten().any(|i| {
+                    str_of(i, "slot") == slot
+                        && i.get("values").and_then(|v| v.get(field)).is_some()
+                })
+            })
+            || self
+                .picks
+                .get(head)
+                .is_some_and(|recs| recs.iter().any(|r| has(r)))
+    }
+}
+
+/// The value names a formula reads: every name token that is not a die or a function call.
+fn formula_names(formula: &str) -> Vec<&str> {
+    let bytes = formula.as_bytes();
+    let word = |b: u8| b.is_ascii_alphanumeric() || b == b'_' || b == b'.';
+    let mut names = Vec::new();
+    let mut i = 0;
+    while i < bytes.len() {
+        let start = i;
+        if !word(bytes[i]) {
+            i += 1;
+            continue;
+        }
+        while i < bytes.len() && word(bytes[i]) {
+            i += 1;
+        }
+        let token = &formula[start..i];
+        // A digit-led token is a number or a die (`2d6`), never a name.
+        if bytes[start].is_ascii_digit() {
+            continue;
+        }
+        let die = token
+            .strip_prefix('d')
+            .is_some_and(|n| !n.is_empty() && n.bytes().all(|b| b.is_ascii_digit()));
+        let call = FUNCTIONS.contains(&token) && formula[i..].trim_start().starts_with('(');
+        if !die && !call {
+            names.push(token);
+        }
+    }
+    names
+}
+
+/// `[digits] "d" digits`: a die, and so a word no value may be named by.
+fn is_die(word: &str) -> bool {
+    word.trim_start_matches(|c: char| c.is_ascii_digit())
+        .strip_prefix('d')
+        .is_some_and(|n| !n.is_empty() && n.bytes().all(|b| b.is_ascii_digit()))
+}
+
+/// The characters `record.schema.json#/$defs/formula` lets through; any other is the schema's error.
+fn formula_char(c: char) -> bool {
+    c.is_ascii_alphanumeric() || "_.+*/(),<>=! -".contains(c)
+}
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+enum Tok<'a> {
+    Die,
+    Num,
+    Name(&'a str),
+    Op(&'a str),
+}
+
+fn tokens(text: &str) -> Result<Vec<Tok<'_>>, &'static str> {
+    let b = text.as_bytes();
+    let word = |c: u8| c.is_ascii_alphanumeric() || c == b'_';
+    let mut out = Vec::new();
+    let mut i = 0;
+    while i < b.len() {
+        if b[i] == b' ' {
+            i += 1;
+            continue;
+        }
+        let start = i;
+        if b[i].is_ascii_alphanumeric() || b[i] == b'_' {
+            while i < b.len() && word(b[i]) {
+                i += 1;
+            }
+            let w = &text[start..i];
+            if is_die(w) {
+                out.push(Tok::Die);
+            } else if w.as_bytes()[0].is_ascii_digit() {
+                if !w.bytes().all(|c| c.is_ascii_digit()) {
+                    return Err("a number run into letters");
+                }
+                // A fraction: `.` then digits.
+                if i + 1 < b.len() && b[i] == b'.' && b[i + 1].is_ascii_digit() {
+                    i += 1;
+                    while i < b.len() && b[i].is_ascii_digit() {
+                        i += 1;
+                    }
+                }
+                out.push(Tok::Num);
+            } else {
+                out.push(Tok::Name(w));
+            }
+            continue;
+        }
+        let two = text.get(i..i + 2).unwrap_or("");
+        let op = if matches!(two, "<=" | ">=" | "==" | "!=") {
+            two
+        } else if "+-*/(),.<>".contains(b[i] as char) {
+            &text[i..i + 1]
+        } else {
+            return Err("a character the grammar does not use there");
+        };
+        i += op.len();
+        out.push(Tok::Op(op));
+    }
+    Ok(out)
+}
+
+/// The recogniser of formulas.md "The grammar": it says yes or no, it computes nothing.
+struct Recogniser<'a> {
+    t: Vec<Tok<'a>>,
+    i: usize,
+    /// Brackets and function calls open around the current token.
+    depth: usize,
+}
+
+const COMPARE: &[&str] = &["<", "<=", ">", ">=", "==", "!="];
+
+impl<'a> Recogniser<'a> {
+    fn peek(&self) -> Option<Tok<'a>> {
+        self.t.get(self.i).copied()
+    }
+
+    fn peek_op(&self, ops: &[&str]) -> bool {
+        matches!(self.peek(), Some(Tok::Op(o)) if ops.contains(&o))
+    }
+
+    fn sum(&mut self) -> Result<(), &'static str> {
+        self.summand()?;
+        while self.peek_op(&["+", "-"]) {
+            self.i += 1;
+            self.summand()?;
+        }
+        Ok(())
+    }
+
+    fn summand(&mut self) -> Result<(), &'static str> {
+        if self.peek() == Some(Tok::Die) {
+            if self.depth > 0 {
+                return Err("a die inside a bracket or a function");
+            }
+            self.i += 1;
+            if self.peek_op(&["*", "/"]) {
+                return Err("a die in a product");
+            }
+            return Ok(());
+        }
+        self.unary()?;
+        while self.peek_op(&["*", "/"]) {
+            self.i += 1;
+            self.unary()?;
+        }
+        Ok(())
+    }
+
+    fn unary(&mut self) -> Result<(), &'static str> {
+        if self.peek_op(&["-"]) {
+            self.i += 1;
+        }
+        let tok = self.peek().ok_or("an operator with nothing after it")?;
+        self.i += 1;
+        match tok {
+            Tok::Num => Ok(()),
+            Tok::Die if self.depth > 0 => Err("a die inside a bracket or a function"),
+            Tok::Die => Err("a die in a product"),
+            Tok::Op("(") => {
+                self.depth += 1;
+                self.sum()?;
+                self.close()
+            }
+            Tok::Name(f) if FUNCTIONS.contains(&f) => {
+                if !self.peek_op(&["("]) {
+                    return Err("a function name with no ( after it");
+                }
+                self.i += 1;
+                self.depth += 1;
+                let mut args = 1;
+                self.sum()?;
+                while self.peek_op(&[","]) {
+                    self.i += 1;
+                    self.sum()?;
+                    args += 1;
+                }
+                self.close()?;
+                match (f, args) {
+                    ("ceil" | "floor" | "round", 1) | ("min" | "max", 2..) => Ok(()),
+                    ("min" | "max", _) => Err("min and max take two or more arguments"),
+                    _ => Err("ceil, floor and round take one argument"),
+                }
+            }
+            Tok::Name(_) => {
+                while self.peek_op(&["."]) {
+                    self.i += 1;
+                    if !matches!(self.peek(), Some(Tok::Name(_))) {
+                        return Err("a . with no field after it");
+                    }
+                    self.i += 1;
+                }
+                Ok(())
+            }
+            Tok::Op(_) => Err("an operator where a value belongs"),
+        }
+    }
+
+    fn close(&mut self) -> Result<(), &'static str> {
+        if !self.peek_op(&[")"]) {
+            return Err("an unclosed bracket");
+        }
+        self.i += 1;
+        self.depth -= 1;
+        Ok(())
+    }
+}
+
+/// Whether `text` is a formula of formulas.md "The grammar": `Ok(true)` when it is a
+/// condition (holds one comparison, legal only in an effect's `when`), `Ok(false)` when it
+/// is a plain formula, `Err` with the shape it breaks otherwise.
+pub fn parse_formula(text: &str) -> Result<bool, &'static str> {
+    let t = tokens(text)?;
+    if t.is_empty() {
+        return Err("an empty formula");
+    }
+    let mut r = Recogniser { t, i: 0, depth: 0 };
+    r.sum()?;
+    let condition = r.peek_op(COMPARE);
+    if condition {
+        r.i += 1;
+        r.sum()?;
+    }
+    match r.peek() {
+        None => Ok(condition),
+        Some(Tok::Op(o)) if COMPARE.contains(&o) => Err("more than one comparison"),
+        Some(Tok::Op(")")) => Err("a ) with no ( before it"),
+        Some(_) => Err("two values with no operator between them"),
+    }
+}
+
+/// A whole string, without spaces, the app would open as a web address. A string with a
+/// space in it is printed words, even one that opens with a scheme word and a colon.
+fn is_url(s: &str) -> bool {
+    let s = s.trim().to_ascii_lowercase();
+    !s.contains(char::is_whitespace)
+        && [
+            "http:",
+            "https:",
+            "ftp:",
+            "file:",
+            "data:",
+            "javascript:",
+            "mailto:",
+            "//",
+            "www.",
+        ]
+        .iter()
+        .any(|p| s.starts_with(p))
+}
+
+/// A whole string, without spaces, that is a path on a disk rather than words.
+fn is_file_path(s: &str) -> bool {
+    let s = s.trim();
+    let b = s.as_bytes();
+    !s.is_empty()
+        && !s.contains(char::is_whitespace)
+        && (s.starts_with('/')
+            || s.starts_with("~/")
+            || s.starts_with("./")
+            || s.starts_with("../")
+            || s.contains('\\')
+            || (b.len() > 2
+                && b[0].is_ascii_alphabetic()
+                && b[1] == b':'
+                && matches!(b[2], b'/' | b'\\')))
+}
+
+/// Every node under `value` (not `value` itself) with its path segments, in document order.
+fn nodes<'v>(
+    value: &'v serde_json::Value,
+    path: &mut Vec<String>,
+    out: &mut Vec<(Vec<String>, &'v serde_json::Value)>,
+) {
+    let children: Vec<(String, &serde_json::Value)> = match value {
+        serde_json::Value::Object(o) => o.iter().map(|(k, v)| (k.clone(), v)).collect(),
+        serde_json::Value::Array(a) => a
+            .iter()
+            .enumerate()
+            .map(|(i, v)| (i.to_string(), v))
+            .collect(),
+        _ => return,
+    };
+    for (key, child) in children {
+        path.push(key);
+        out.push((path.clone(), child));
+        nodes(child, path, out);
+        path.pop();
+    }
+}
+
+fn pointer_text(segs: &[String]) -> String {
+    segs.iter()
+        .map(|s| s.replace('~', "~0").replace('/', "~1"))
+        .collect::<Vec<_>>()
+        .join("/")
+}
+
+/// A `{kind, name}` pointer (with `unresolved` and `note` its only other fields).
+fn as_pointer(v: &serde_json::Value) -> Option<(&str, &str, bool)> {
+    let o = v.as_object()?;
+    if !o
+        .keys()
+        .all(|k| matches!(k.as_str(), "kind" | "name" | "unresolved" | "note"))
+    {
+        return None;
+    }
+    let unresolved = o.get("unresolved") == Some(&serde_json::Value::Bool(true));
+    Some((str_of(v, "kind")?, str_of(v, "name")?, unresolved))
+}
+
+/// `{kind}` alone: every record of a kind (`choices.from`, a step's `from` or `targets`).
+fn as_kind_set(v: &serde_json::Value) -> Option<&str> {
+    let o = v.as_object()?;
+    (o.len() == 1).then(|| str_of(v, "kind")).flatten()
+}
+
+/// Checks every link of a pack (technical-design §4 step 5), after `check_records`:
+/// pointers, `choices.from`, formula names, effect targets, build-step choices, an
+/// item's slot, the layout (its schema, pointers, image and kinds), and that no
+/// string in a kind file, the layout or the manifest is a web address or a file path.
+pub fn check_links(pack: &Pack) -> Result<(), Vec<LinkError>> {
+    let files: Vec<(String, String, Vec<serde_json::Value>)> = pack
+        .members
+        .iter()
+        .filter_map(|(member, bytes)| {
+            let kind = kind_of_member(member)?;
+            // Not JSON or not an array is check_records' error.
+            let records = serde_json::from_slice::<serde_json::Value>(bytes)
+                .ok()?
+                .as_array()?
+                .clone();
+            Some((member.clone(), kind.to_string(), records))
+        })
+        .collect();
+    let index = Index::new(&files);
+    let mut errors = Vec::new();
+
+    for (member, kind, records) in &files {
+        let mut seen = std::collections::BTreeSet::new();
+        for name in records.iter().filter_map(|r| str_of(r, "name")) {
+            if !seen.insert(name) {
+                errors.push(LinkError::DuplicateName {
+                    member: member.clone(),
+                    name: name.to_string(),
+                });
+            }
+        }
+        // build-steps.md: `order` unique within the pack, a piece's `name` unique within its step.
+        let mut orders = std::collections::BTreeSet::new();
+        for (i, record) in records.iter().enumerate() {
+            let label = str_of(record, "name").map_or_else(|| format!("#{i}"), str::to_string);
+            if kind == "creation_step" {
+                if let Some(order) = record.get("order")
+                    && !orders.insert(order.to_string())
+                {
+                    errors.push(LinkError::DuplicateOrder {
+                        member: member.clone(),
+                        record: label.clone(),
+                        order: order.to_string(),
+                    });
+                }
+                let mut names = std::collections::BTreeSet::new();
+                let pieces = record.get("pieces").and_then(|p| p.as_array());
+                for (p, piece) in pieces.into_iter().flatten().enumerate() {
+                    if let Some(name) = str_of(piece, "name")
+                        && !names.insert(name)
+                    {
+                        errors.push(LinkError::DuplicatePieceName {
+                            member: member.clone(),
+                            record: label.clone(),
+                            field: format!("pieces/{p}/name"),
+                            name: name.to_string(),
+                        });
+                    }
+                }
+            }
+            let mut all = Vec::new();
+            nodes(record, &mut Vec::new(), &mut all);
+            for (segs, value) in &all {
+                let field = pointer_text(segs);
+                check_node(&index, member, &label, &field, value, &mut errors);
+                let s: Vec<&str> = segs.iter().map(String::as_str).collect();
+                let Some(text) = value.as_str() else { continue };
+                // Only a derived value's formula is print text, so only it may print a die.
+                let prints_die = matches!(
+                    (kind.as_str(), s.as_slice()),
+                    ("derived_value", ["formula"])
+                ) || matches!(s.as_slice(), ["by_choice", "formulas", _]);
+                let formula = prints_die
+                    || matches!(
+                        (kind.as_str(), s.as_slice()),
+                        ("track", ["max"]) | ("slot_container", ["slots"])
+                    )
+                    || matches!(
+                        s.as_slice(),
+                        ["effects", _, "value" | "cap" | "minimum" | "when"]
+                    );
+                let value_name = matches!(s.as_slice(), ["effects", _, "target"])
+                    || matches!(
+                        (kind.as_str(), s.as_slice()),
+                        ("sheet_field", ["filled_by", "value"])
+                    );
+                // formulas.md: no value is named by a function name or a die.
+                let names_value = matches!(
+                    (kind.as_str(), s.as_slice()),
+                    (
+                        "ability" | "derived_value" | "track" | "slot_container" | "creation_step",
+                        ["name"]
+                    ) | ("ability", ["abbreviation"])
+                ) || (kind == "creation_step"
+                    && matches!(s.as_slice(), ["pieces", _, "name"])
+                    && str_of(
+                        &record["pieces"][s[1].parse::<usize>().unwrap_or(0)],
+                        "piece",
+                    ) == Some("pick_list"));
+                let word = under(text);
+                if names_value && (FUNCTIONS.contains(&word.as_str()) || is_die(&word)) {
+                    errors.push(LinkError::ReservedName {
+                        member: member.clone(),
+                        record: label.clone(),
+                        field: field.clone(),
+                        name: text.to_string(),
+                    });
+                }
+                let names = if formula {
+                    match parse_formula(text) {
+                        Ok(condition) => {
+                            if condition && s.last() != Some(&"when") {
+                                errors.push(LinkError::ComparisonOutsideWhen {
+                                    member: member.clone(),
+                                    record: label.clone(),
+                                    field: field.clone(),
+                                });
+                            } else if !condition && s.last() == Some(&"when") {
+                                errors.push(LinkError::Formula {
+                                    member: member.clone(),
+                                    record: label.clone(),
+                                    field: field.clone(),
+                                    reason: "an effect's when is a condition and needs one comparison",
+                                });
+                            } else if condition && tokens(text).is_ok_and(|t| t.contains(&Tok::Die))
+                            {
+                                // The engine never rolls (D-15), so it cannot decide a die.
+                                errors.push(LinkError::Formula {
+                                    member: member.clone(),
+                                    record: label.clone(),
+                                    field: field.clone(),
+                                    reason: "a condition holds no die, for the engine never rolls",
+                                });
+                            } else if !prints_die
+                                && tokens(text).is_ok_and(|t| t.contains(&Tok::Die))
+                            {
+                                errors.push(LinkError::Formula {
+                                    member: member.clone(),
+                                    record: label.clone(),
+                                    field: field.clone(),
+                                    reason: "a die stands only in a derived value's formula, for this field gives a number and the engine never rolls",
+                                });
+                            }
+                            formula_names(text)
+                        }
+                        // A formula that does not parse reads no names; a character the
+                        // schema's pattern refuses is the schema's error alone.
+                        Err(reason) => {
+                            if text.chars().all(formula_char) {
+                                errors.push(LinkError::Formula {
+                                    member: member.clone(),
+                                    record: label.clone(),
+                                    field: field.clone(),
+                                    reason,
+                                });
+                            }
+                            Vec::new()
+                        }
+                    }
+                } else if value_name {
+                    vec![text]
+                } else {
+                    Vec::new()
+                };
+                for name in names.into_iter().filter(|n| !index.knows_value(n)) {
+                    errors.push(LinkError::UnknownValue {
+                        member: member.clone(),
+                        record: label.clone(),
+                        field: field.clone(),
+                        name: name.to_string(),
+                    });
+                }
+                let pick = matches!(s.as_slice(), ["by_choice", "step"])
+                    || (kind == "creation_step" && s.ends_with(&["kit", "from_choice"]));
+                if pick && !index.picks.contains_key(&under(text)) {
+                    errors.push(LinkError::NoSuchPick {
+                        member: member.clone(),
+                        record: label.clone(),
+                        field: field.clone(),
+                        name: text.to_string(),
+                    });
+                } else if kind == "creation_step" && s.ends_with(&["kit", "from_choice"]) {
+                    // build-steps.md: the pick list of this step or an earlier one.
+                    let here = record.get("order").and_then(serde_json::Value::as_f64);
+                    let earlier = index
+                        .pick_lists
+                        .iter()
+                        .any(|(n, o)| *n == word && o.zip(here).is_none_or(|(o, h)| o <= h));
+                    if !earlier {
+                        errors.push(LinkError::FromChoiceNotEarlier {
+                            member: member.clone(),
+                            record: label.clone(),
+                            field: field.clone(),
+                            name: text.to_string(),
+                        });
+                    }
+                }
+                if kind == "item"
+                    && s == ["slot"]
+                    && !index.records.contains_key(&("slot_container", text))
+                {
+                    errors.push(LinkError::NoSuchRecord {
+                        member: member.clone(),
+                        record: label.clone(),
+                        field: field.clone(),
+                        kind: "slot_container".into(),
+                        name: text.to_string(),
+                    });
+                }
+            }
+        }
+    }
+
+    if let Some(bytes) = pack.members.get(LAYOUT) {
+        match serde_json::from_slice::<serde_json::Value>(bytes) {
+            Err(e) => errors.push(LinkError::Layout {
+                field: String::new(),
+                message: format!("it is not JSON ({e})"),
+            }),
+            Ok(layout) => {
+                let schema = compile_schemas(SCHEMAS)
+                    .remove(LAYOUT_SCHEMA)
+                    .expect("the layout schema");
+                for e in schema.iter_errors(&layout) {
+                    errors.push(LinkError::Layout {
+                        field: e
+                            .instance_path()
+                            .as_str()
+                            .trim_start_matches('/')
+                            .to_string(),
+                        message: e.to_string(),
+                    });
+                }
+                let mut all = Vec::new();
+                nodes(&layout, &mut Vec::new(), &mut all);
+                for (segs, value) in &all {
+                    let field = pointer_text(segs);
+                    let s: Vec<&str> = segs.iter().map(String::as_str).collect();
+                    match (s.as_slice(), value.as_str()) {
+                        (["pages", _, "pieces", _, "image"], Some(image))
+                            if !pack.members.contains_key(image) =>
+                        {
+                            errors.push(LinkError::NoSuchImage {
+                                field,
+                                image: image.to_string(),
+                            });
+                            continue;
+                        }
+                        (["pages", _, "pieces", _, "kinds", _], Some(kind))
+                            if !index.kinds.contains_key(kind) =>
+                        {
+                            errors.push(LinkError::NoSuchKind {
+                                member: LAYOUT.into(),
+                                record: String::new(),
+                                field,
+                                kind: kind.to_string(),
+                            });
+                            continue;
+                        }
+                        _ => {}
+                    }
+                    check_node(&index, LAYOUT, "", &field, value, &mut errors);
+                }
+            }
+        }
+    }
+
+    if let Some(manifest) = pack
+        .members
+        .get(MANIFEST)
+        .and_then(|b| serde_json::from_slice::<serde_json::Value>(b).ok())
+    {
+        let mut all = Vec::new();
+        nodes(&manifest, &mut Vec::new(), &mut all);
+        for (segs, value) in &all {
+            check_node(
+                &index,
+                MANIFEST,
+                "",
+                &pointer_text(segs),
+                value,
+                &mut errors,
+            );
+        }
+    }
+
+    if errors.is_empty() {
+        Ok(())
+    } else {
+        Err(errors)
+    }
+}
+
+/// The checks every node gets wherever it stands: a pointer resolves, a `{kind}`
+/// set names a kind with records, a string is neither a web address nor a file path.
+fn check_node(
+    index: &Index,
+    member: &str,
+    record: &str,
+    field: &str,
+    value: &serde_json::Value,
+    errors: &mut Vec<LinkError>,
+) {
+    let (member, record, field) = (member.to_string(), record.to_string(), field.to_string());
+    if let Some(text) = value.as_str() {
+        if is_url(text) {
+            errors.push(LinkError::Url {
+                member,
+                record,
+                field,
+            });
+        } else if is_file_path(text) {
+            errors.push(LinkError::FilePath {
+                member,
+                record,
+                field,
+            });
+        }
+    } else if let Some((kind, name, unresolved)) = as_pointer(value) {
+        if !unresolved && !index.records.contains_key(&(kind, name)) {
+            errors.push(LinkError::NoSuchRecord {
+                member,
+                record,
+                field,
+                kind: kind.to_string(),
+                name: name.to_string(),
+            });
+        }
+    } else if let Some(kind) = as_kind_set(value)
+        && !index.kinds.contains_key(kind)
+    {
+        errors.push(LinkError::NoSuchKind {
+            member,
+            record,
+            field,
+            kind: kind.to_string(),
+        });
+    }
+}
+
 /// No absolute path, no parent step, no Windows separator or drive.
 fn is_safe_path(path: &str) -> bool {
     !path.is_empty()
@@ -192,4 +1657,91 @@ fn extension(path: &str) -> String {
     path.rsplit_once('.')
         .map(|(_, e)| e.to_ascii_lowercase())
         .unwrap_or_default()
+}
+
+/// What `check` found: one line per error, each
+/// `<member>:<record>:<field>: <what is wrong>. Fix: <how>` (technical-design §4).
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Report {
+    pub lines: Vec<String>,
+}
+
+impl Report {
+    /// The pack passed every check.
+    pub fn is_ok(&self) -> bool {
+        self.lines.is_empty()
+    }
+}
+
+/// Runs the manifest, record and link checks over a pack that passed `read` and
+/// reports every error of all three, not the first. The records are counted
+/// against the manifest whenever it is a JSON object, even one with errors.
+pub fn check(pack: &Pack) -> Report {
+    let mut lines = Vec::new();
+    let manifest = match check_manifest(pack) {
+        Ok(m) => Some(m),
+        Err(errors) => {
+            lines.extend(errors.iter().map(ToString::to_string));
+            pack.members
+                .get(MANIFEST)
+                .and_then(|b| serde_json::from_slice::<serde_json::Value>(b).ok())
+                .filter(serde_json::Value::is_object)
+        }
+    };
+    if let Some(manifest) = manifest
+        && let Err(errors) = check_records(pack, &manifest)
+    {
+        lines.extend(errors.iter().map(ToString::to_string));
+    }
+    if let Err(errors) = check_links(pack) {
+        lines.extend(errors.iter().map(ToString::to_string));
+    }
+    Report { lines }
+}
+
+/// Builds a `.codexpack` from a source folder the way a pack repo's build does: every
+/// file beneath it by its `/` path, in sorted order, with a fresh SHA list (a source
+/// `SHA256SUMS` is replaced), as a gzip USTAR tar with mtime 0 and mode 644, so the
+/// same folder gives the same bytes. Non-data files go in too, so `read` names them.
+pub fn build(dir: &std::path::Path) -> std::io::Result<Vec<u8>> {
+    fn walk(
+        root: &std::path::Path,
+        dir: &std::path::Path,
+        out: &mut BTreeMap<String, Vec<u8>>,
+    ) -> std::io::Result<()> {
+        for entry in std::fs::read_dir(dir)? {
+            let path = entry?.path();
+            if path.is_dir() {
+                walk(root, &path, out)?;
+            } else {
+                let rel = path.strip_prefix(root).expect("a path beneath the root");
+                let name = rel
+                    .components()
+                    .map(|c| c.as_os_str().to_string_lossy())
+                    .collect::<Vec<_>>()
+                    .join("/");
+                out.insert(name, std::fs::read(&path)?);
+            }
+        }
+        Ok(())
+    }
+    let mut members = BTreeMap::new();
+    walk(dir, dir, &mut members)?;
+    members.remove(SHA_LIST);
+    let list: String = members
+        .iter()
+        .map(|(name, data)| format!("{:x}  {name}\n", Sha256::digest(data)))
+        .collect();
+    members.insert(SHA_LIST.to_string(), list.into_bytes());
+
+    let gz = flate2::write::GzEncoder::new(Vec::new(), flate2::Compression::default());
+    let mut tar = tar::Builder::new(gz);
+    for (name, data) in &members {
+        let mut header = tar::Header::new_ustar();
+        header.set_size(data.len() as u64);
+        header.set_mode(0o644);
+        header.set_mtime(0);
+        tar.append_data(&mut header, name, data.as_slice())?;
+    }
+    tar.into_inner()?.finish()
 }

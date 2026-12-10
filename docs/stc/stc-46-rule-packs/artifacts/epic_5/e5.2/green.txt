@@ -1,0 +1,11 @@
+run_tests.sh: running on guest test-02 at 3a396562142b17bdc5e786d92e3d913acb7e72f0 plus the uncommitted tree
+test packs::store::tests::load_refuses_a_name_that_is_not_a_pack_id ... ok
+test packs::store::tests::bad_pack_is_not_stored_and_returns_every_error ... ok
+test packs::store::tests::unreadable_stored_pack_lists_with_its_errors ... ok
+test packs::store::tests::uploaded_bad_file_stores_nothing_and_returns_every_error ... ok
+test packs::store::tests::stored_bad_pack_lists_with_its_errors_and_is_not_offered ... ok
+test packs::store::tests::newer_pack_replaces_the_stored_one ... ok
+test packs::store::tests::stored_good_pack_lists_and_is_offered ... ok
+test packs::store::tests::uploaded_example_pack_is_stored_and_offered ... ok
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 1565 filtered out; finished in 0.08s
+clippy_pipe=0

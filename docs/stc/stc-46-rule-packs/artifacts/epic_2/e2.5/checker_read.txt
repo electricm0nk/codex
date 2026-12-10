@@ -1,0 +1,7 @@
+--- good pack
+--- planted copy (5 errors)
+ability.json:Grit:range_max: "six" is not of type "integer". Fix: follow docs/packs/schema/kinds/ability.schema.json.
+item.json:Lantern:values/light: "bright" is not of type "number". Fix: follow docs/packs/schema/kinds/item.schema.json.
+ability.json:Wits:text: the value is a web address. Fix: a pack is data only; remove it or write it inside printed words.
+derived_value.json:Stamina:formula: Nerve is no known value. Fix: name an ability, a derived value, a track (.current or .max), a worn slot's field or a build choice's field; see docs/packs/formulas.md.
+item.json:Rope:slot: no slot_container record is named Belt. Fix: name a record of the pack, or mark the pointer unresolved: true with a note.

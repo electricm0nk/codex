@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:codex-pack:rules-1.0:kinds:derived_value",
+  "x-rules-version": "1.0",
+  "title": "Derived value",
+  "description": "A number the engine computes from a formula. A text-only derived value carries text and no formula. Effects that target it stack by `stacking`.",
+  "allOf": [
+    {
+      "$ref": "urn:codex-pack:rules-1.0:record"
+    }
+  ],
+  "type": "object",
+  "required": [
+    "kind"
+  ],
+  "properties": {
+    "kind": {
+      "const": "derived_value"
+    },
+    "formula": {
+      "$ref": "urn:codex-pack:rules-1.0:record#/$defs/formula"
+    },
+    "formula_text": {
+      "description": "The formula as printed on the sheet.",
+      "type": "string"
+    },
+    "by_choice": {
+      "description": "Pick the formula by an earlier build step's choice: formulas maps each choice's record name to its formula.",
+      "type": "object",
+      "required": [
+        "step",
+        "formulas"
+      ],
+      "properties": {
+        "step": {
+          "type": "string",
+          "minLength": 1
+        },
+        "formulas": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "$ref": "urn:codex-pack:rules-1.0:record#/$defs/formula"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "minimum": {
+      "type": "number"
+    },
+    "stacking": {
+      "enum": [
+        "sum",
+        "highest"
+      ],
+      "default": "sum"
+    },
+    "sheet_label": {
+      "type": "string"
+    }
+  },
+  "if": {
+    "not": {
+      "required": [
+        "text_only"
+      ],
+      "properties": {
+        "text_only": {
+          "const": true
+        }
+      }
+    }
+  },
+  "then": {
+    "anyOf": [
+      {
+        "required": [
+          "formula"
+        ]
+      },
+      {
+        "required": [
+          "by_choice"
+        ]
+      }
+    ]
+  }
+}

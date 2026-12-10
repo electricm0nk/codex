@@ -1,0 +1,13 @@
+run_tests.sh: running on guest test-01 at f36140bfe4f3694573c284ebf434aee449ffd126 plus the uncommitted tree
+test_every_checker_check_is_in_the_docs (scripts.tests.test_pack_rule_docs.PackRuleDocs.test_every_checker_check_is_in_the_docs) ... ok
+test_every_rule_names_a_check_the_checker_has (scripts.tests.test_pack_rule_docs.PackRuleDocs.test_every_rule_names_a_check_the_checker_has) ... ok
+test_limits_are_the_schema_limits (scripts.tests.test_pack_rule_docs.PackRuleDocs.test_limits_are_the_schema_limits) ... ok
+test_no_broken_link_under_docs_packs (scripts.tests.test_pack_rule_docs.PackRuleDocs.test_no_broken_link_under_docs_packs) ... ok
+test_readme_links_every_page (scripts.tests.test_pack_rule_docs.PackRuleDocs.test_readme_links_every_page) ... ok
+test_repo_readme_has_a_rule_packs_section_linking_the_two_entry_pages (scripts.tests.test_pack_rule_docs.PackRuleDocs.test_repo_readme_has_a_rule_packs_section_linking_the_two_entry_pages) ... ok
+test_the_four_pages_exist (scripts.tests.test_pack_rule_docs.PackRuleDocs.test_the_four_pages_exist) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.580s
+
+OK

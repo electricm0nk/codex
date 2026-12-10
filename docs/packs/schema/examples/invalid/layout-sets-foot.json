@@ -1,0 +1,25 @@
+{
+  "schema": "layout.schema.json",
+  "fails_because": {
+    "keyword": "additionalProperties",
+    "at": "",
+    "reason": "the foot line (name, version, maker, licence) is printed by the app from the manifest; a layout cannot set it"
+  },
+  "instance": {
+    "pages": [
+      {
+        "pieces": [
+          {
+            "piece": "text",
+            "place": {
+              "x": 0,
+              "span": 12
+            },
+            "text": "Notes"
+          }
+        ]
+      }
+    ],
+    "foot": "Made by nobody"
+  }
+}

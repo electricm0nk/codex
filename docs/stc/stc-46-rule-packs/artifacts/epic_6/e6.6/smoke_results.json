@@ -1,0 +1,16 @@
+[
+  {
+    "id": "pack-sheet-tab-shows-example-character-rows-and-parts",
+    "status": "green",
+    "screenshot": "/tmp/claude-1000/s/632431519402/scratchpad/smoke/pack-sheet-tab-shows-example-character-rows-and-parts.png",
+    "rendered_excerpt": "☰ Menu\nLantern Road character saved\nClose\nSaved with lantern-road 0.1.0.\nSheet\nLantern Road\n\nWho\nName and calling\nGrit\n4\nchosen: 4\nWits\n3\nchosen: 3\nNerve\n4\nchosen: 4\nOil\nOil current\n7\nOil max\n7\nGRT + 3: 7\nStamina\n4\n(Grit + Wits) / 2, round up: 4\nGuard\n10\n6 + Nerve: 10\nPack Frame slots\nGear\nTin Lantern\nCoil of Rope\nRules at hand\n\nYour lamp's oil. Strike a box for each night on the road; at none, th",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc46-character-e66-O4GLRq/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [],
+      "deleted": [],
+      "leftover": [],
+      "errors": {}
+    }
+  }
+]

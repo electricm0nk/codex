@@ -1,0 +1,110 @@
+{
+  "pages": [
+    {
+      "title": "Lantern Road",
+      "pieces": [
+        {
+          "piece": "text",
+          "place": {
+            "x": 0,
+            "span": 12
+          },
+          "heading": "Who",
+          "text": "Name and calling"
+        },
+        {
+          "piece": "number",
+          "place": {
+            "x": 0,
+            "span": 4
+          },
+          "row": "Grit"
+        },
+        {
+          "piece": "number",
+          "place": {
+            "x": 0,
+            "span": 4,
+            "under": true
+          },
+          "row": "Wits"
+        },
+        {
+          "piece": "number",
+          "place": {
+            "x": 0,
+            "span": 4,
+            "under": true
+          },
+          "row": "Nerve"
+        },
+        {
+          "piece": "track",
+          "place": {
+            "x": 4,
+            "span": 4
+          },
+          "heading": "Oil",
+          "track": {
+            "kind": "track",
+            "name": "Oil"
+          }
+        },
+        {
+          "piece": "number",
+          "place": {
+            "x": 8,
+            "span": 4
+          },
+          "row": "Stamina"
+        },
+        {
+          "piece": "number",
+          "place": {
+            "x": 8,
+            "span": 4,
+            "under": true
+          },
+          "row": "Guard"
+        },
+        {
+          "piece": "box_group",
+          "place": {
+            "x": 0,
+            "span": 12
+          },
+          "label": "Pack Frame slots",
+          "boxes": 4
+        },
+        {
+          "piece": "list",
+          "place": {
+            "x": 0,
+            "span": 12
+          },
+          "heading": "Gear",
+          "kinds": [
+            "item"
+          ],
+          "blank_lines": 2
+        }
+      ]
+    },
+    {
+      "title": "Rules at hand",
+      "pieces": [
+        {
+          "piece": "rule_text",
+          "place": {
+            "x": 0,
+            "span": 12
+          },
+          "record": {
+            "kind": "track",
+            "name": "Oil"
+          }
+        }
+      ]
+    }
+  ]
+}

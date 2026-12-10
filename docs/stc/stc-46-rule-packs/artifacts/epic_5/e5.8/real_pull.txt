@@ -1,0 +1,22 @@
+$ RUN_TESTS_GUESTS= scripts/run_tests.sh -- bash -c "cd apps/desktop/src-tauri && cargo test --locked packs::github::tests::real_pull_of_a_private_pack_repo -- --nocapture"   (PACK_A_REPO, PACK_A_TOKEN in the environment only)
+exit 0
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc46-import/debug/deps/codex_desktop-27891c0d082135b2)
+running 1 test
+real pull: downloaded, checked, stored and offered
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1591 filtered out; finished in 1.11s
+     Running tests/build_script_git_head.rs (/home/ubuntu/cargo-target/stc46-import/debug/deps/build_script_git_head-4f6faf8b4b0a7e13)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+     Running tests/every_character_root_writer_mirrors.rs (/home/ubuntu/cargo-target/stc46-import/debug/deps/every_character_root_writer_mirrors-ea1e22179c4d41b2)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+     Running tests/market_counts.rs (/home/ubuntu/cargo-target/stc46-import/debug/deps/market_counts-7ea0c8df0a0304cc)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 143 filtered out; finished in 0.00s
+     Running tests/market_price_census.rs (/home/ubuntu/cargo-target/stc46-import/debug/deps/market_price_census-901a30821629ed95)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 145 filtered out; finished in 0.00s
+     Running tests/old_save_loads_unchanged.rs (/home/ubuntu/cargo-target/stc46-import/debug/deps/old_save_loads_unchanged-8b26e26d38f3dded)
+     Running tests/packaged_resources.rs (/home/ubuntu/cargo-target/stc46-import/debug/deps/packaged_resources-43bbd2cb7b7816f5)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s

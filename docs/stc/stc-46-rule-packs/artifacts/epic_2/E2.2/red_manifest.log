@@ -1,0 +1,38 @@
+run_tests.sh: running on guest test-01 at f4735534c960f9b95328e0ba2eec2580b5066ec3 plus the uncommitted tree
+   Compiling codex-pack v0.1.0 (/home/ubuntu/trees/stc46-checker/crates/codex-pack)
+error[E0432]: unresolved imports `codex_pack::ManifestError`, `codex_pack::RULES_VERSION`, `codex_pack::check_manifest`
+ --> crates/codex-pack/tests/manifest.rs:6:18
+  |
+6 | use codex_pack::{ManifestError, Pack, RULES_VERSION, check_manifest};
+  |                  ^^^^^^^^^^^^^        ^^^^^^^^^^^^^  ^^^^^^^^^^^^^^ no `check_manifest` in the root
+  |                  |                    |
+  |                  |                    no `RULES_VERSION` in the root
+  |                  no `ManifestError` in the root
+
+error[E0432]: unresolved import `serde_json`
+ --> crates/codex-pack/tests/manifest.rs:7:5
+  |
+7 | use serde_json::{Value, json};
+  |     ^^^^^^^^^^ use of unresolved module or unlinked crate `serde_json`
+  |
+  = help: if you wanted to use a crate named `serde_json`, use `cargo add serde_json` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `serde_json` in this scope
+  --> crates/codex-pack/tests/manifest.rs:62:9
+   |
+62 |         serde_json::from_str(include_str!("../../../docs/packs/schema/manifest.schema.json")).unwrap();
+   |         ^^^^^^^^^^ use of unresolved module or unlinked crate `serde_json`
+   |
+   = help: if you wanted to use a crate named `serde_json`, use `cargo add serde_json` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `serde_json` in this scope
+   --> crates/codex-pack/tests/manifest.rs:190:34
+    |
+190 |             let example: Value = serde_json::from_slice(&std::fs::read(&path).unwrap()).unwrap();
+    |                                  ^^^^^^^^^^ use of unresolved module or unlinked crate `serde_json`
+    |
+    = help: if you wanted to use a crate named `serde_json`, use `cargo add serde_json` to add it to your `Cargo.toml`
+
+Some errors have detailed explanations: E0432, E0433.
+For more information about an error, try `rustc --explain E0432`.
+error: could not compile `codex-pack` (test "manifest") due to 4 previous errors

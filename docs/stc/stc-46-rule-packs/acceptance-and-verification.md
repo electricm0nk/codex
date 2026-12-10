@@ -15,7 +15,7 @@ status: planning — no gate run yet
 
 | ID | Gate | Command | Pass |
 |---|---|---|---|
-| G-CL | Every card complete | `awk -F'\|' '$2 ~ /^ (C\|E)[0-9]/ && $2 !~ /E7\.[1-5]/ && $5 !~ /complete/' kanban.md` | prints nothing; the row count of `awk -F'\|' '$2 ~ /^ (C\|E)[0-9]/' kanban.md \| awk 'END{print NR}'` is 52 (51 at authoring plus the discovered card E0.5) |
+| G-CL | Every card complete | `awk -F'\|' '$2 ~ /^ (C\|E)[0-9]/ && $2 !~ /E7\.[1-5]/ && $5 !~ /complete/' kanban.md` | prints nothing; the row count of `awk -F'\|' '$2 ~ /^ (C\|E)[0-9]/' kanban.md \| awk 'END{print NR}'` is 73 (51 at authoring plus the discovered cards E0.5, E0.6, E0.7, E0.8, E0.9, E2.7, E2.8, E2.9, E2.10, E3.6, E4.4, E5.7, E5.8, E5.9, E5.10, E5.11, E6.6, E2.11, E3.7, E0.10, E6.7 and E6.8) |
 | G-1 | DoD 1: add a pack from GitHub and from a file | `cd apps/desktop/src-tauri && cargo test --locked packs::` ; the UI smoke rows `packs-add-file`, `packs-add-github` | all pass; the `N passed` lines quoted |
 | G-2 | DoD 2: one checker, errors that say how to fix | `cargo test --locked -p codex-pack`; `cargo run -p codex-pack --bin codex-pack-check -- docs/packs/example` exits 0; the planted-error copy exits non-zero with one `Fix:` per error | as stated |
 | G-3 | DoD 3: the rules written down | `ls docs/packs/{README.md,ai-start-here.md,formulas.md,build-steps.md,sheet-layout.md,versions.md,safety.md} docs/packs/schema/*.schema.json`; `bash scripts/verify.sh --only doc-links`; the README section | all present; links pass |
@@ -26,7 +26,7 @@ status: planning — no gate run yet
 | G-7 | DoD 7: Pack A uses the shared checker; v0.2.0 | `gh release view v0.2.0 -R "$PACK_A_REPO" --json assets -q '.assets[].name'`; `codex-pack-check` on the asset | one `.codexpack`; 0 errors |
 | G-8 | DoD 8: no game names in new work | `bash scripts/verify.sh --only name-terms` | passes |
 | G-9 | DoD 9: nothing that exists breaks | `bash scripts/verify.sh --release`; the three systems' print golden tests; compare to `artifacts/epic_0/baseline.md` | green; no test lost against the baseline |
-| G-K | No key anywhere | E5.4's log test; `git log -p 66b71cbd2c..origin/tranche-46 \| python3 scripts/name_term_guard.py --scan-stdin --token-shapes` and the same with `origin/develop..66b71cbd2c~1` (E0.1 adds the token-shape check). Commit `66b71cbd2c` is left out: the operator accepted its 7 hits on 2026-12-06 (copies of paths `develop` already holds; 0 token shapes; `progress.md ## Operator replies`) | pass |
+| G-K | No key anywhere | E5.4's log test; `git log -p bcc55d4581..origin/tranche-46 \| python3 scripts/name_term_guard.py --scan-stdin --token-shapes`, and the same with `66b71cbd2c..bcc55d4581~1` and with `origin/develop..66b71cbd2c~1` (E0.1 adds the token-shape check). Two commits are left out, each accepted by the operator on 2026-12-06 (`progress.md ## Operator replies`): `66b71cbd2c` (7 hits, copies of paths `develop` already holds) and `bcc55d4581` (4 hits, a copy of the `develop` README in a stored test output); 0 token shapes in both. E0.6's push hook stops a third | pass |
 | G-W | Wired-integration and identifier audits | `workflow-instruction.md §6` step 5 over `origin/develop...origin/tranche-46` | every `OK_*` line |
 | G-TI | Test inventory | `python3 scripts/test_inventory.py check` | passes |
 | G-PN | Package names | `python3 scripts/package_name_guard.py --baseline scripts/package_name_guard_baseline.json` | exit 0 |

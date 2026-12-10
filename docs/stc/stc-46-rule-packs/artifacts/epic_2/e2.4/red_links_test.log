@@ -1,0 +1,14 @@
+run_tests.sh: running on guest test-02 at 71d3617b9c577068b406a4e3cbbe395afdf4415a plus the uncommitted tree
+   Compiling codex-pack v0.1.0 (/home/ubuntu/trees/stc46-checker/crates/codex-pack)
+error[E0432]: unresolved imports `codex_pack::LAYOUT`, `codex_pack::LinkError`, `codex_pack::check_links`
+  --> crates/codex-pack/tests/links.rs:10:18
+   |
+10 | use codex_pack::{LAYOUT, LinkError, MANIFEST, Pack, check_links};
+   |                  ^^^^^^  ^^^^^^^^^                  ^^^^^^^^^^^ no `check_links` in the root
+   |                  |       |
+   |                  |       no `LinkError` in the root
+   |                  no `LAYOUT` in the root
+
+For more information about this error, try `rustc --explain E0432`.
+error: could not compile `codex-pack` (test "links") due to 1 previous error
+warning: build failed, waiting for other jobs to finish...

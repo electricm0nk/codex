@@ -1,0 +1,29 @@
+run_tests.sh: running on guest test-02 at c57dc1c56c1f0f5a9db59f5695c08712192441cc plus the uncommitted tree
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc46-character/debug/deps/codex_desktop-f0dd96ccb5ff399c)
+test packs::character::tests::a_character_of_a_pack_that_is_gone_is_refused_with_the_reason ... ok
+test packs::character::tests::pack_character_saves_and_loads_with_its_pack_and_rows ... ok
+test packs::character::tests::pack_character_loads_after_its_pack_drops_a_record_with_a_warning_row ... ok
+test packs::github::tests::network_down_keeps_the_last_pack ... ok
+test packs::character::tests::step_answers_the_pack_does_not_allow_are_refused ... ok
+test packs::github::tests::real_pull_of_a_private_pack_repo ... ok
+test packs::github::tests::new_version_is_downloaded_checked_and_stored ... ok
+test packs::github::tests::refused_key_keeps_the_last_pack ... ok
+test packs::github::tests::release_with_no_pack_asset_keeps_the_last_pack ... ok
+test packs::github::tests::newer_pack_that_fails_the_checker_keeps_the_last_pack ... ok
+test packs::key::tests::failed_pull_puts_the_key_in_no_log_line_and_no_error_text ... ok
+test packs::key::tests::key_is_stored_read_and_deleted_in_the_system_key_store ... ok
+test packs::github::tests::release_with_two_pack_assets_keeps_the_last_pack ... ok
+test packs::store::tests::load_refuses_a_name_that_is_not_a_pack_id ... ok
+test packs::store::tests::bad_pack_is_not_stored_and_returns_every_error ... ok
+test packs::github::tests::same_version_is_not_downloaded_again ... ok
+test packs::store::tests::newer_pack_replaces_the_stored_one ... ok
+test packs::store::tests::source_record_written_before_pull_errors_still_loads ... ok
+test packs::store::tests::removed_pack_leaves_the_store_and_the_list ... ok
+test packs::store::tests::stored_bad_pack_lists_with_its_errors_and_is_not_offered ... ok
+test packs::store::tests::unreadable_stored_pack_lists_with_its_errors ... ok
+test packs::store::tests::pack_whose_source_record_is_lost_or_broken_is_still_listed_and_offered ... ok
+test packs::store::tests::uploaded_bad_file_stores_nothing_and_returns_every_error ... ok
+test packs::store::tests::stored_good_pack_lists_and_is_offered ... ok
+test packs::store::tests::uploaded_example_pack_is_stored_and_offered ... ok
+test packs::character::tests::old_saves_of_every_existing_system_still_load_beside_a_pack_character ... ok
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 1565 filtered out; finished in 6.51s

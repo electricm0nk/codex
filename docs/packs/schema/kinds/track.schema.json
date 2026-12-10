@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:codex-pack:rules-1.0:kinds:track",
+  "x-rules-version": "1.0",
+  "title": "Track",
+  "description": "A two-value track: a max from a formula and a current side; formulas read either side (<name>.current, <name>.max). Effects may lower the max.",
+  "allOf": [
+    {
+      "$ref": "urn:codex-pack:rules-1.0:record"
+    }
+  ],
+  "type": "object",
+  "required": [
+    "kind",
+    "max"
+  ],
+  "properties": {
+    "kind": {
+      "const": "track"
+    },
+    "max": {
+      "oneOf": [
+        {
+          "type": "number"
+        },
+        {
+          "$ref": "urn:codex-pack:rules-1.0:record#/$defs/formula"
+        }
+      ]
+    },
+    "start": {
+      "description": "The current side at creation.",
+      "enum": [
+        "max",
+        "zero"
+      ],
+      "default": "max"
+    },
+    "boxes": {
+      "description": "Printed boxes, when the sheet prints the track as boxes.",
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}

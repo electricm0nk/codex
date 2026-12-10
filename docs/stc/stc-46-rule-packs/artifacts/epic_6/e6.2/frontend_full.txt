@@ -1,0 +1,2 @@
+run_tests.sh: running here (no guest configured)
+236/236 test files passed.

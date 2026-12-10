@@ -1,0 +1,12 @@
+{
+  "schema": "kinds/derived_value.schema.json",
+  "fails_because": {
+    "keyword": "anyOf",
+    "at": "",
+    "reason": "a computed derived value needs a formula or a formula by choice"
+  },
+  "instance": {
+    "kind": "derived_value",
+    "name": "Stamina"
+  }
+}

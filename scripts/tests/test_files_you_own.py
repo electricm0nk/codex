@@ -44,10 +44,64 @@ class Fixture(unittest.TestCase):
             self.assertNotIn("src/unrelated.rs", every)
             self.assertEqual(len(every), len(set(every)), "a file lists in one category only")
 
+    def test_existing_path_is_listed_first_even_when_its_own_text_never_names_it(self):
+        with tempfile.TemporaryDirectory() as root:
+            make_repo(root)
+            Path(root, "docs").mkdir()
+            Path(root, "docs/notes.md").write_text("no stem here\n")
+            got = F.closure(root, ["docs/notes.md", "src/rules.rs"])
+            self.assertEqual(got["named"], ["docs/notes.md", "src/rules.rs"])
+            self.assertNotIn("src/rules.rs", got["callers"])
+
+    def test_line_with_a_form_feed_or_a_byte_that_is_not_utf8_is_read_as_one_line(self):
+        with tempfile.TemporaryDirectory() as root:
+            make_repo(root)
+            Path(root, "src/odd.rs").write_bytes(b"fn a() { pick_widget(); } // \x0c \x1c: tail \x9c\n")
+            subprocess.run(["git", "-C", root, "add", "."], check=True)
+            self.assertIn("src/odd.rs", F.closure(root, ["pick_widget"])["callers"])
+
     def test_unknown_symbol_fails(self):
         with tempfile.TemporaryDirectory() as d:
             make_repo(d)
             self.assertEqual(F.main(["--repo", d, "no_such_symbol_anywhere"]), 1)
+
+
+class Redaction(unittest.TestCase):
+    """A listed path that holds a guarded word is written redacted, and the count goes to stderr."""
+    WORD = "zorblequix"  # invented word; its hash goes in a throwaway hash file
+
+    def run_cli(self, d, hashes):
+        import io, contextlib
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            rc = F.main(["--repo", d, "--hashes", hashes, "pick_widget"])
+        return rc, out.getvalue(), err.getvalue()
+
+    def test_path_with_a_guarded_word_is_redacted_and_counted(self):
+        import hashlib
+        with tempfile.TemporaryDirectory() as d, tempfile.TemporaryDirectory() as h:
+            make_repo(d)
+            bad = Path(d, f"src/{self.WORD}.rs")
+            bad.write_text("fn x() { pick_widget(); }\n")
+            subprocess.run(["git", "-C", d, "add", "."], check=True)
+            hf = Path(h, "hashes.txt")
+            hf.write_text(hashlib.sha256(self.WORD.encode()).hexdigest() + "\n")
+            rc, out, err = self.run_cli(d, str(hf))
+            self.assertEqual(rc, 0)
+            self.assertNotIn(self.WORD, out + err)
+            self.assertIn("<existing path redacted: holds a guarded word; sha256 ", out)
+            self.assertIn("src/caller.rs", out)
+            self.assertEqual(err.strip(), "1 listed lines redacted: hold a guarded word")
+
+    def test_clean_listing_prints_no_redaction_count(self):
+        import hashlib
+        with tempfile.TemporaryDirectory() as d, tempfile.TemporaryDirectory() as h:
+            make_repo(d)
+            hf = Path(h, "hashes.txt")
+            hf.write_text(hashlib.sha256(self.WORD.encode()).hexdigest() + "\n")
+            rc, out, err = self.run_cli(d, str(hf))
+            self.assertEqual(err, "")
+            self.assertNotIn("redacted", out)
 
 
 class RealIncidents(unittest.TestCase):

@@ -1,0 +1,25 @@
+{
+  "schema": "layout.schema.json",
+  "fails_because": {
+    "keyword": "maximum",
+    "at": "/pages/0/pieces/0/place/span",
+    "reason": "x + span is at most 12: a piece from column 9 is at most 3 columns wide"
+  },
+  "instance": {
+    "pages": [
+      {
+        "pieces": [
+          {
+            "piece": "box_group",
+            "place": {
+              "x": 9,
+              "span": 4
+            },
+            "label": "Wounds",
+            "boxes": 5
+          }
+        ]
+      }
+    ]
+  }
+}

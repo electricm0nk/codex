@@ -1,0 +1,13 @@
+run_tests.sh: running on guest test-01 at a544a2603d554619ed57a028b04cb971686e1d48 plus the uncommitted tree
+run_tests.sh: running here (no guest configured)
+codex verify — mode: quick, jobs: 2
+    PASS  name-terms  (name-terms: 2 of 5 folders present, 74 files scanned, 0 hits)
+    PASS  test-inventory  (10 selftest cases; ok: 1379 units = 1379 inventory rows)
+    PASS  root-lib  (3284 passed)
+    PASS  frontend-test  (231/231 files)
+SUMMARY
+  passed:  44  preflight-disk preflight-oracle oracle-pin-selftest producer-selftest doneness-selftest package-name-guard-selftest package-name-guard name-terms slow-list-check doc-links-selftest doc-links test-inventory pi-redaction-selftest provenance-selftest reachability-audit-selftest reachability-audit groundtruth-guard-selftest supersession-gate-selftest shape-coverage-standing-gate-selftest shape-coverage-standing-gate cycle-scope-gate-selftest missing-engine-tables corpus-bundle tauri-resources-tracked pcgen-residue-gate crate-wall token-coverage-selftest token-coverage pi-sweep declared-pi-audit audit-selftest reclaim-selftest driver-selftest corpus-sweep-selftest corpus-trap-audit-selftest root-lib frontend-install frontend-test frontend-typecheck class-dump class-census corpus-sweep sheet-rules-check sf-sheet-rules-check
+
+RESULT: PASS (--quick subset only; run without --quick before merging)
+logs in /tmp/codex-verify-I8vEb4
+test result: FAILED lines: 0

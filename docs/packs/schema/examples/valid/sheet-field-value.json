@@ -1,0 +1,14 @@
+{
+  "schema": "kinds/sheet_field.schema.json",
+  "instance": {
+    "kind": "sheet_field",
+    "name": "Stamina box",
+    "sheet_page": 1,
+    "position": 3,
+    "section": "Values",
+    "field_type": "number",
+    "filled_by": {
+      "value": "Stamina"
+    }
+  }
+}

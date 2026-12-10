@@ -1,0 +1,14 @@
+run_tests.sh: running on guest test-01 at f36140bfe4f3694573c284ebf434aee449ffd126 plus the uncommitted tree
+.....F.
+======================================================================
+FAIL: test_repo_readme_has_a_rule_packs_section_linking_the_two_entry_pages (scripts.tests.test_pack_rule_docs.PackRuleDocs.test_repo_readme_has_a_rule_packs_section_linking_the_two_entry_pages)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/trees/stc46-rules/scripts/tests/test_pack_rule_docs.py", line 89, in test_repo_readme_has_a_rule_packs_section_linking_the_two_entry_pages
+    self.assertRegex(text, r"(?mi)^#+ .*rule packs")
+AssertionError: Regex didn't match: '(?mi)^#+ .*rule packs' not found in <the repo README's whole text, 9,814 characters on this line: left out by E1.MC on 2026-12-06, the copy held guarded words the README already holds; sha256 prefix of the line as E1.7 wrote it: 159d140adb70>
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.598s
+
+FAILED (failures=1)

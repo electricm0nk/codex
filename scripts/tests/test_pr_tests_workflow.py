@@ -15,6 +15,8 @@ REPO = Path(__file__).resolve().parents[2]
 WF = yaml.safe_load((REPO / ".github/workflows/pr-tests.yml").read_text())
 JOBS = WF["jobs"]
 REPORT_NAME = "Test (PR into develop)"
+PACK_A_WF = yaml.safe_load((REPO / ".github/workflows/pack-a-tests.yml").read_text())
+PACK_A_TEST = "packs::character::tests::pack_a_character_made_through_every_step_prints_only_engine_row_numbers"
 
 
 def runs(job):
@@ -87,8 +89,31 @@ class Shape(unittest.TestCase):
         r = JOBS["report"]
         self.assertEqual(r["name"], REPORT_NAME)
         self.assertEqual(r["if"], "always()")
-        self.assertEqual(sorted(r["needs"]), ["changes", "desktop", "root"])
+        self.assertEqual(sorted(r["needs"]), ["changes", "desktop", "pack-a", "root"])
         self.assertEqual([j for j in JOBS.values() if j.get("name") == REPORT_NAME], [r])
+
+
+class PackA(unittest.TestCase):
+    def test_pack_a_job_runs_the_end_to_end_test_with_both_secrets_after_the_classifier(self):
+        job = JOBS["pack-a"]
+        self.assertEqual(job["needs"], "changes")
+        self.assertIn("needs.changes.outputs.code == 'true'", job["if"])
+        self.assertEqual(job["uses"], "./.github/workflows/pack-a-tests.yml")
+        self.assertEqual(job["secrets"], {"PACK_A_REPO": "${{ secrets.PACK_A_REPO }}", "PACK_A_TOKEN": "${{ secrets.PACK_A_TOKEN }}"})
+
+    def test_pack_a_workflow_runs_the_one_test_by_name_and_needs_its_pass_line(self):
+        on = PACK_A_WF[True] if True in PACK_A_WF else PACK_A_WF["on"]
+        self.assertEqual(sorted(on["workflow_call"]["secrets"]), ["PACK_A_REPO", "PACK_A_TOKEN"])
+        [job] = PACK_A_WF["jobs"].values()
+        self.assertEqual(job["env"], {"PACK_A_REPO": "${{ secrets.PACK_A_REPO }}", "PACK_A_TOKEN": "${{ secrets.PACK_A_TOKEN }}"})
+        run = " ".join(s.get("run", "") for s in job["steps"])
+        self.assertIn(f"cargo test --locked --bin codex-desktop {PACK_A_TEST} -- --ignored --exact", run)
+        self.assertIn("test result: ok. 1 passed", run)
+
+    def test_the_named_test_exists_and_is_ignored_by_a_plain_run(self):
+        src = (REPO / "apps/desktop/src-tauri/src/packs/character.rs").read_text()
+        name = PACK_A_TEST.rsplit("::", 1)[1]
+        self.assertRegex(src, r'#\[ignore = "[^"]*PACK_A_REPO[^"]*"\]\s*fn ' + name + r"\(")
 
 
 class Classify(unittest.TestCase):
@@ -107,19 +132,19 @@ class Classify(unittest.TestCase):
 
 
 class Report(unittest.TestCase):
-    def test_code_pr_passes_only_when_both_sweeps_pass(self):
-        ok = dict(changes="success", code="true", root="success", desktop="success")
+    def test_code_pr_passes_only_when_both_sweeps_and_the_pack_a_job_pass(self):
+        ok = dict(changes="success", code="true", root="success", desktop="success", pack_a="success")
         self.assertEqual(verdict(**ok), 0)
-        for job in ("root", "desktop"):
+        for job in ("root", "desktop", "pack_a"):
             for bad in ("failure", "cancelled", "skipped"):
                 self.assertNotEqual(verdict(**dict(ok, **{job: bad})), 0, (job, bad))
 
     def test_docs_only_pr_passes_with_both_sweeps_skipped(self):
-        self.assertEqual(verdict(changes="success", code="false", root="skipped", desktop="skipped"), 0)
+        self.assertEqual(verdict(changes="success", code="false", root="skipped", desktop="skipped", pack_a="skipped"), 0)
 
     def test_a_failed_classifier_fails_the_check(self):
         for c in ("failure", "cancelled"):
-            self.assertNotEqual(verdict(changes=c, code="", root="skipped", desktop="skipped"), 0)
+            self.assertNotEqual(verdict(changes=c, code="", root="skipped", desktop="skipped", pack_a="skipped"), 0)
 
 
 if __name__ == "__main__":

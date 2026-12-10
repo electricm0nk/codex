@@ -1,0 +1,4 @@
+run_tests.sh: running on guest test-02 at c57dc1c56c1f0f5a9db59f5695c08712192441cc plus the uncommitted tree
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc46-character/debug/deps/codex_desktop-f0dd96ccb5ff399c)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1586 filtered out; finished in 0.00s

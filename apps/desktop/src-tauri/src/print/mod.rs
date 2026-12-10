@@ -188,9 +188,20 @@ pub struct SavedSheetPdf {
 
 /// Renders the sheet and writes it to `target`. A refused write names the path and writes nothing.
 pub fn write_sheet_pdf_at_root(root: &Path, request: &PrintRequest, target: &Path) -> Result<SavedSheetPdf, String> {
-    let rendered = render_sheet_pdf_at_root(root, request)?;
+    write_rendered_pdf(render_sheet_pdf_at_root(root, request)?, target)
+}
+
+/// Writes a rendered sheet to `target`. A refused write names the path.
+pub fn write_rendered_pdf(rendered: RenderedSheet, target: &Path) -> Result<SavedSheetPdf, String> {
     std::fs::write(target, &rendered.pdf).map_err(|err| format!("{}: {err}", target.display()))?;
     Ok(SavedSheetPdf { file_path: target.display().to_string(), bytes: rendered.pdf.len(), warnings: rendered.warnings })
+}
+
+/// Typesets a sheet already laid out (a pack character's, `layout::pack`) through the shared frame,
+/// with `foot` printed at the foot of every page.
+pub fn render_document_pdf(document: &model::SheetDocument, foot: Option<&str>) -> Result<RenderedSheet, String> {
+    let typeset = typst::typeset_with_foot(document, foot)?;
+    Ok(RenderedSheet { pdf: typeset.pdf, warnings: typeset.warnings })
 }
 
 #[derive(Debug, Clone, Deserialize)]

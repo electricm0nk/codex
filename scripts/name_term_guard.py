@@ -9,7 +9,9 @@ Output names a file and line, never the word.
 
 Usage:
   name_term_guard.py [FOLDER ...]              scan the new folders (default below); a missing one is skipped
-  name_term_guard.py --scan-stdin              scan a diff (or `git log -p`) on stdin: added lines and messages
+  name_term_guard.py --scan-stdin              scan a diff (or `git log -p`) on stdin: added lines and messages;
+                                               text with no diff line in it is refused (exit 2), not scanned as 0 lines
+  name_term_guard.py --scan-stdin --plain      scan every line of plain text on stdin
   name_term_guard.py --scan-stdin --token-shapes   also fail on any stdin line shaped like a GitHub token
 Exit: 0 clean, 1 a hit, 2 a usage or hash-list error.
 """
@@ -35,6 +37,8 @@ LETTER_RUN = re.compile(r"[A-Za-z]+")
 CAMEL_WORD = re.compile(r"[A-Z]+(?![a-z])|[A-Z]?[a-z]+")
 TOKEN_SHAPE = re.compile(r"\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})")
 HUNK = re.compile(r"^@@ ")
+# shortcut: any one of these lines makes stdin a diff; plain text with a line starting "+" passes as a diff. Use --plain for plain text.
+DIFF_LINE = re.compile(r"^(\+|@@ |diff --git |commit [0-9a-f]{7,})")
 
 
 def words(text):
@@ -121,7 +125,10 @@ def main(argv=None):
     ap.add_argument("--hashes", default=str(REPO_ROOT / "scripts/name_term_hashes.txt"))
     ap.add_argument("--scan-stdin", action="store_true", help="scan a diff read from stdin")
     ap.add_argument("--token-shapes", action="store_true", help="with --scan-stdin: fail on GitHub-token-shaped text")
+    ap.add_argument("--plain", action="store_true", help="with --scan-stdin: scan every line, not only diff lines")
     args = ap.parse_args(argv)
+    if args.plain and not args.scan_stdin:
+        ap.error("--plain needs --scan-stdin")
     if args.token_shapes and not args.scan_stdin:
         ap.error("--token-shapes needs --scan-stdin")
     try:
@@ -132,7 +139,10 @@ def main(argv=None):
 
     if args.scan_stdin:
         text = sys.stdin.read()
-        hits = [(n, f"guarded word (hash {h})") for n, h in scan_diff(text, hashes)]
+        if text.strip() and not args.plain and not any(DIFF_LINE.match(l) for l in text.splitlines()):
+            print("Error: stdin has lines and none is a diff line; scanned 0 lines. Add --plain to scan plain text.", file=sys.stderr)
+            return 2
+        hits = [(n, f"guarded word (hash {h})") for n, h in (scan_text(text, hashes) if args.plain else scan_diff(text, hashes))]
         if args.token_shapes:
             hits += [(n, "token shape") for n, _ in token_shapes(text)]
         for n, what in sorted(hits):

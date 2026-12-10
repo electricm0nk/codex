@@ -1,0 +1,20 @@
+ui-smoke (0)
+registrations (0)
+boundary (0)
+producers (0)
+tests (0)
+callers (0)
+docs (12)
+  docs/stc/stc-46-rule-packs/acceptance-and-verification.md
+  docs/stc/stc-46-rule-packs/artifacts/cycle_0/C0_cycle_receipt.md
+  docs/stc/stc-46-rule-packs/artifacts/cycle_0/red_checks.tsv
+  docs/stc/stc-46-rule-packs/artifacts/cycle_0/reds.json
+  docs/stc/stc-46-rule-packs/artifacts/cycle_0/workflow.js
+  docs/stc/stc-46-rule-packs/artifacts/epic_2/E2.2_cycle_receipt.md
+  docs/stc/stc-46-rule-packs/artifacts/epic_2/E2.3_cycle_receipt.md
+  docs/stc/stc-46-rule-packs/decisions.md
+  docs/stc/stc-46-rule-packs/epic-breakdown.md
+  docs/stc/stc-46-rule-packs/progress.md
+  docs/stc/stc-46-rule-packs/technical-design.md
+  docs/stc/stc-46-rule-packs/workflow-instruction.md
+total files: 12

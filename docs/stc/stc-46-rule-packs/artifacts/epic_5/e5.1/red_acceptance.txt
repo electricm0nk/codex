@@ -1,0 +1,8 @@
+run_tests.sh: running on guest test-02 at ed6b3528c7a62a867b8acb5439b505da2641ecb3 plus the uncommitted tree
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc46-import/debug/deps/codex_desktop-5957c6a214a4257f)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1565 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 143 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 145 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s

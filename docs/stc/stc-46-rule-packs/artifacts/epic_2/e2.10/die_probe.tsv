@@ -1,0 +1,10 @@
+id	field	planted	checker_refused	checker_fix_lines	engine_rows	engine_error_lines	engine_refused	agree	engine_says
+base	none (the example pack as it is)		no	0	9	0	no	yes	
+effect-control	an effect with value, when, cap, minimum and no die	GRT / WIT > 1 / 20 / 1	no	0	9	0	no	yes	
+die-derived-formula	formula of a derived_value (top level)	d20 + NRV	no	0	9	0	no	yes	
+die-effect-when	when of an effect	d20 >= GRT	yes	1	9	1	yes	yes	Lamplighter: an effect on Guard: a condition cannot hold a die: the engine never rolls
+die-effect-value	value of an effect	d6 + 1	yes	1	9	1	yes	yes	Lamplighter: an effect on Guard: a die in an effect's value, cap or minimum: the engine never rolls
+die-effect-cap	cap of an effect	d6 + 1	yes	1	9	1	yes	yes	Lamplighter: an effect on Guard: a die in an effect's value, cap or minimum: the engine never rolls
+die-effect-minimum	minimum of an effect	d6 + 1	yes	1	9	1	yes	yes	Lamplighter: an effect on Guard: a die in an effect's value, cap or minimum: the engine never rolls
+die-track-max	max of a track	d6 + GRT	yes	1	7	1	yes	yes	track:Oil: a die in a track's max: the engine never rolls
+die-container-slots	slots of a slot_container	d6 + 1	yes	1	7	1	yes	yes	slot_container:Pack Frame: a die in a container's slots: the engine never rolls

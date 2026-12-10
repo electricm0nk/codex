@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:codex-pack:rules-1.0:kinds:rules_table",
+  "x-rules-version": "1.0",
+  "title": "Rules table",
+  "description": "A printed table: column headings and rows of cells. Each row has one cell per column (the checker counts them).",
+  "allOf": [
+    {
+      "$ref": "urn:codex-pack:rules-1.0:record"
+    }
+  ],
+  "type": "object",
+  "required": [
+    "kind",
+    "columns",
+    "rows"
+  ],
+  "properties": {
+    "kind": {
+      "const": "rules_table"
+    },
+    "title": {
+      "type": "string"
+    },
+    "columns": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": [
+            "string",
+            "number",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

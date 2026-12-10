@@ -99,8 +99,11 @@ ENVIRONMENT (STC-46, binding — every rule here applies to you):
   goes through it unless given `--local`. The door takes a free test guest (test-01, test-02) and runs here, under
   the 3-cargo limit, only when both are held or do not answer; it never waits for a guest. The PACK A TEST and any
   test that needs PACK_A_TOKEN runs with `--local` only: no key goes onto a guest.
-- AT MOST 3 CARGO PROCESSES on the box: before any cargo command, `pgrep -x cargo | awk 'END{print NR}'` must
-  print < 3; else poll every 60 s inside this turn, up to 40 min.
+- AT MOST 3 CARGO PROCESSES on the box (recurrence key `cargo-limit`): the control is the `cargo` function that
+  `scripts/compile-cache.sh` defines. After the `source` line a `cargo` call waits up to 40 min for a slot, then
+  exits 75 without starting; a run through the door (`CARGO_SLOT_HELD=1`) is not held twice. Source it in the same
+  command as every cargo call; a `cargo` run any other way (`command cargo`, `exec cargo`, a full path) is outside
+  the control and is the incident.
 - NEVER `git stash`. NEVER `git add -A` (stage explicit paths). NEVER force-push.
   `git status --porcelain` before EVERY write; if it lists a file you did not modify, stop and report.
 - TWO CARGO WORKSPACES: the repo root (src/, crates/) and apps/desktop/src-tauri are separate. A test filter
@@ -109,6 +112,9 @@ ENVIRONMENT (STC-46, binding — every rule here applies to you):
   a third-party game. The two third-party packs are "Pack A" and "Pack B". Pathfinder and Starfinder may be named.
   `bash scripts/verify.sh --only name-terms` must pass (after E0.1). You never write the guarded words anywhere,
   including receipts and retro events.
+- PUSH GUARD: run `bash scripts/install_git_hooks.sh 'refs/heads/tranche-46 refs/heads/stc46/*'` once (the hooks folder is shared by every worktree). Its
+  `pre-push` hook scans the commits a push to `tranche-46` or `stc46/*` adds, and refuses on a guarded word or key
+  shape (other refs pass untouched). Before your push, run the same scan on your range; amend an unpushed commit.
 - NO BOOK CONTENT: nothing from a third-party pack's records (names, text, numbers) enters this repo, a receipt or a
   retro event. Receipts carry counts, kinds and field names only.
 - KEYS: PACK_A_TOKEN is read from the environment only. Never echo it, write it, pass it on a command line that is
@@ -222,7 +228,7 @@ checks `git log` and the target files, never the summary.
 | E0 | E0.1 – E0.3, E0.P, E0.MC | lanes `main`, `rules` | `scripts/name_term_guard.py` *new*, `scripts/name_term_hashes.txt` *new*, its test, `scripts/verify.sh` (`gate`); `scripts/pack_shape_census.py` *new*; `artifacts/epic_0/**` | C0 |
 | E1 | E1.1 – E1.7, E1.MC | lane `rules` | `docs/packs/**` *new*; `README.md` (`readme`, E1.7); schema tests under `scripts/tests/` | E0.MC |
 | E2 | E2.1 – E2.6, E2.MC | lane `checker`, beside E0 and E1 | `crates/codex-pack/**` *new*; `Cargo.lock`; `scripts/verify.sh`, `.github/workflows/pr-tests.yml` (`gate`, E2.6) | C0; E1.1, E1.4, E1.5 for later cards |
-| E3 | E3.1 – E3.5, E3.MC | lane `engine` | `crates/formula-sheet/**` *new*; `Cargo.lock`; `docs/packs/example/expected_rows.json` | E2.MC |
+| E3 | E3.1 – E3.5, E3.MC | lane `engine` | `crates/formula-sheet/**` *new*; `Cargo.lock`; `docs/packs/example_expected_rows.json` | E2.MC |
 | E4 | E4.1 – E4.3, E4.MC | lane `packa` | the Pack A repo only (D-4); receipts here | E2.MC |
 | E5 | E5.1 – E5.6, E5.MC | lane `import` | `apps/desktop/src-tauri/src/packs/**` *new*, `apps/desktop/src-tauri/src/main.rs` (command registration, `generate_handler!`), `apps/desktop/src-tauri/Cargo.toml` and lock; `apps/desktop/src/packs/**` *new*; `LandingScreen.tsx` (`landing`); `apps/desktop/scripts/ui-smoke/spec.json` | E2.MC |
 | E6 | E6.1 – E6.5, E6.MC | lane `character` | `apps/desktop/src-tauri/src/packs/**`; `src/saved_character/mod.rs` (`save`); `apps/desktop/src/packs/**`; `apps/desktop/src-tauri/src/print/**` (a pack layout entry, no change to the three systems' layouts); `.github/workflows/pr-tests.yml` (`gate`, E6.5) | E3.MC, E5.MC; E6.5 also E4.MC |
@@ -277,6 +283,8 @@ commits the same way to `pack-rules-1` in the Pack A repo, and its receipt and k
      | awk '/^\+/ && !/^\+\+\+/' | grep -nE '"Would [^"]*"' || echo OK_NO_WOULD_STRINGS
    # Name guard (after E0.1)
    bash scripts/verify.sh --local --only name-terms
+   # Push guard: the same scan the pre-push hook runs, on this card's commits (exit 0 required)
+   git log -p --format=medium "${CARD_BASE}..HEAD" | python3 scripts/name_term_guard.py --scan-stdin --token-shapes
    ```
    A single-token violation is fixed by a new commit and the audit re-run. A real stub, mock or "Would …" string
    in shipping code, or a guarded word anywhere, is non-self-healable (§8).
@@ -296,7 +304,8 @@ commits the same way to `pack-rules-1` in the Pack A repo, and its receipt and k
    `git status --porcelain` prints nothing afterwards. Push via §5. When your lane has no card left, delete your
    `CARGO_TARGET_DIR`.
 9. **Report:** status (`complete | partial | blocked-escalated | declined`), SHA, receipt path, audit results,
-   RED → GREEN lines, what you read, discoveries, next card.
+   RED → GREEN lines, what you read, discoveries, next card. The lead's return check runs
+   `python3 scripts/receipt_return_check.py <receipt> <base-sha> <sha>` on every returned card; non-zero exit refuses it.
 
 ## 7. Per-cycle receipt schema
 

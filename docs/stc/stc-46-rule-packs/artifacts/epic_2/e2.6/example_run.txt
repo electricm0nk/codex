@@ -1,0 +1,2 @@
+docs/packs/example: 0 errors
+example exit 0

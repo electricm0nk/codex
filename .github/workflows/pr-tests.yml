@@ -17,7 +17,8 @@ name: PR tests (develop)
 # Shape: `changes` lists the PR's files; `root` and `desktop` run the two
 # cargo workspaces as parallel jobs (wall time is the longer job, not the
 # sum), and both are skipped when every changed file is under docs/ or ends
-# in .md. `report` always runs and carries the check name, so a skipped
+# in .md. `pack-a` (pack-a-tests.yml) runs the Pack A end-to-end test with
+# the PACK_A_REPO and PACK_A_TOKEN secrets, skipped on the same rule. `report` always runs and carries the check name, so a skipped
 # sweep can neither hang a required check nor pass a failed one.
 # Tested by scripts/tests/test_pr_tests_workflow.py.
 
@@ -217,9 +218,20 @@ jobs:
         working-directory: apps/desktop
         run: npm test
 
+  # The end-to-end test with Pack A's real file, with the two Pack A secrets (R-12: it fails without
+  # them). A PR from a fork gets no secrets, so its check fails here.
+  pack-a:
+    name: Pack A end to end
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    uses: ./.github/workflows/pack-a-tests.yml
+    secrets:
+      PACK_A_REPO: ${{ secrets.PACK_A_REPO }}
+      PACK_A_TOKEN: ${{ secrets.PACK_A_TOKEN }}
+
   report:
     name: Test (PR into develop)
-    needs: [changes, root, desktop]
+    needs: [changes, root, desktop, pack-a]
     if: always()
     runs-on: ubuntu-latest
     steps:
@@ -230,9 +242,11 @@ jobs:
           CODE: ${{ needs.changes.outputs.code }}
           ROOT: ${{ needs.root.result }}
           DESKTOP: ${{ needs.desktop.result }}
+          PACK_A: ${{ needs.pack-a.result }}
         run: |
-          echo "changes=$CHANGES code=$CODE root=$ROOT desktop=$DESKTOP"
+          echo "changes=$CHANGES code=$CODE root=$ROOT desktop=$DESKTOP pack_a=$PACK_A"
           test "$CHANGES" = success
           if [ "$CODE" = true ]; then want=success; else want=skipped; fi
           test "$ROOT" = "$want"
           test "$DESKTOP" = "$want"
+          test "$PACK_A" = "$want"

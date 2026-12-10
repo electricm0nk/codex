@@ -1,0 +1,21 @@
+run_tests.sh: running on guest test-02 at e99a20b55ed6439c408c6d4f8a3ef2f5acbbaf71 plus the uncommitted tree
+   Compiling codex-pack v0.1.0 (/home/ubuntu/trees/stc46-checker/crates/codex-pack)
+error[E0432]: unresolved imports `codex_pack::MAX_RECORDS`, `codex_pack::RecordError`, `codex_pack::SCHEMAS`, `codex_pack::check_records`, `codex_pack::check_records_with`
+ --> crates/codex-pack/tests/records.rs:7:18
+  |
+7 | use codex_pack::{MAX_RECORDS, Pack, RecordError, SCHEMAS, check_records, check_records_with};
+  |                  ^^^^^^^^^^^        ^^^^^^^^^^^  ^^^^^^^  ^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^ no `check_records_with` in the root
+  |                  |                  |            |        |
+  |                  |                  |            |        no `check_records` in the root
+  |                  |                  |            no `SCHEMAS` in the root
+  |                  |                  no `RecordError` in the root
+  |                  no `MAX_RECORDS` in the root
+  |
+help: a similar name exists in the module
+  |
+7 - use codex_pack::{MAX_RECORDS, Pack, RecordError, SCHEMAS, check_records, check_records_with};
+7 + use codex_pack::{MAX_RECORDS, Pack, ReadError, SCHEMAS, check_records, check_records_with};
+  |
+
+For more information about this error, try `rustc --explain E0432`.
+error: could not compile `codex-pack` (test "records") due to 1 previous error
