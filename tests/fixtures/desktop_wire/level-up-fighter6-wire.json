@@ -2436,11 +2436,7 @@
       "requirementsAllMet": false
     },
     {
-      "blocker": {
-        "id": "multiclass.save_shape.unrecognized",
-        "message": "class:sentinel 1: the converted Fortitude save progression (inner_sea_gods:class:sentinel) is neither PF1's good nor poor class-level save, and the oracle's good/poor declaration for it disagrees with its own formula, so it cannot be folded into a mix (never assumed poor)",
-        "summary": "save progression in the source data matches no PF1 form"
-      },
+      "blocker": null,
       "book": "inner_sea_gods",
       "classId": "class:sentinel",
       "entryRequirements": [

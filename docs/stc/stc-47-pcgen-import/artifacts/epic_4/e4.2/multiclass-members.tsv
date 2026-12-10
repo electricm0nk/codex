@@ -2019,16 +2019,16 @@ class:sanguine_angel	Prestige	true	10	17	above	class:fighter 1	rejected	multicla
 class:sanguine_angel	Prestige	true	10	18	above	class:fighter 1	rejected	multiclass.class_unsupported	class:sanguine_angel 18: no class chassis at this level (the class alone does not pass the chassis gate; its converted record has no row at this level), so the mix cannot fold it
 class:sanguine_angel	Prestige	true	10	19	above	class:fighter 1	rejected	multiclass.class_unsupported	class:sanguine_angel 19: no class chassis at this level (the class alone does not pass the chassis gate; its converted record has no row at this level), so the mix cannot fold it
 class:sanguine_angel	Prestige	true	10	20	above	class:fighter 1	rejected	multiclass.class_unsupported	class:sanguine_angel 20: no class chassis at this level (the class alone does not pass the chassis gate; its converted record has no row at this level), so the mix cannot fold it
-class:sentinel	Prestige	true	10	1	within	class:fighter 1	rejected	multiclass.save_shape.unrecognized	class:sentinel 1: the converted Fortitude save progression (inner_sea_gods:class:sentinel) is neither PF1's good nor poor class-level save, and the oracle's good/poor declaration for it disagrees with its own formula, so it cannot be folded into a mix (never assumed poor)
-class:sentinel	Prestige	true	10	2	within	class:fighter 1	rejected	multiclass.save_shape.unrecognized	class:sentinel 2: the converted Fortitude save progression (inner_sea_gods:class:sentinel) is neither PF1's good nor poor class-level save, and the oracle's good/poor declaration for it disagrees with its own formula, so it cannot be folded into a mix (never assumed poor)
-class:sentinel	Prestige	true	10	3	within	class:fighter 1	rejected	multiclass.save_shape.unrecognized	class:sentinel 3: the converted Fortitude save progression (inner_sea_gods:class:sentinel) is neither PF1's good nor poor class-level save, and the oracle's good/poor declaration for it disagrees with its own formula, so it cannot be folded into a mix (never assumed poor)
-class:sentinel	Prestige	true	10	4	within	class:fighter 1	rejected	multiclass.save_shape.unrecognized	class:sentinel 4: the converted Fortitude save progression (inner_sea_gods:class:sentinel) is neither PF1's good nor poor class-level save, and the oracle's good/poor declaration for it disagrees with its own formula, so it cannot be folded into a mix (never assumed poor)
-class:sentinel	Prestige	true	10	5	within	class:fighter 1	rejected	multiclass.save_shape.unrecognized	class:sentinel 5: the converted Fortitude save progression (inner_sea_gods:class:sentinel) is neither PF1's good nor poor class-level save, and the oracle's good/poor declaration for it disagrees with its own formula, so it cannot be folded into a mix (never assumed poor)
-class:sentinel	Prestige	true	10	6	within	class:fighter 1	rejected	multiclass.save_shape.unrecognized	class:sentinel 6: the converted Fortitude save progression (inner_sea_gods:class:sentinel) is neither PF1's good nor poor class-level save, and the oracle's good/poor declaration for it disagrees with its own formula, so it cannot be folded into a mix (never assumed poor)
-class:sentinel	Prestige	true	10	7	within	class:fighter 1	rejected	multiclass.save_shape.unrecognized	class:sentinel 7: the converted Fortitude save progression (inner_sea_gods:class:sentinel) is neither PF1's good nor poor class-level save, and the oracle's good/poor declaration for it disagrees with its own formula, so it cannot be folded into a mix (never assumed poor)
-class:sentinel	Prestige	true	10	8	within	class:fighter 1	rejected	multiclass.save_shape.unrecognized	class:sentinel 8: the converted Fortitude save progression (inner_sea_gods:class:sentinel) is neither PF1's good nor poor class-level save, and the oracle's good/poor declaration for it disagrees with its own formula, so it cannot be folded into a mix (never assumed poor)
-class:sentinel	Prestige	true	10	9	within	class:fighter 1	rejected	multiclass.save_shape.unrecognized	class:sentinel 9: the converted Fortitude save progression (inner_sea_gods:class:sentinel) is neither PF1's good nor poor class-level save, and the oracle's good/poor declaration for it disagrees with its own formula, so it cannot be folded into a mix (never assumed poor)
-class:sentinel	Prestige	true	10	10	within	class:fighter 1	rejected	multiclass.save_shape.unrecognized	class:sentinel 10: the converted Fortitude save progression (inner_sea_gods:class:sentinel) is neither PF1's good nor poor class-level save, and the oracle's good/poor declaration for it disagrees with its own formula, so it cannot be folded into a mix (never assumed poor)
+class:sentinel	Prestige	true	10	1	within	class:fighter 1	joins	-	-
+class:sentinel	Prestige	true	10	2	within	class:fighter 1	joins	-	-
+class:sentinel	Prestige	true	10	3	within	class:fighter 1	joins	-	-
+class:sentinel	Prestige	true	10	4	within	class:fighter 1	joins	-	-
+class:sentinel	Prestige	true	10	5	within	class:fighter 1	joins	-	-
+class:sentinel	Prestige	true	10	6	within	class:fighter 1	joins	-	-
+class:sentinel	Prestige	true	10	7	within	class:fighter 1	joins	-	-
+class:sentinel	Prestige	true	10	8	within	class:fighter 1	joins	-	-
+class:sentinel	Prestige	true	10	9	within	class:fighter 1	joins	-	-
+class:sentinel	Prestige	true	10	10	within	class:fighter 1	joins	-	-
 class:sentinel	Prestige	true	10	11	above	class:fighter 1	rejected	multiclass.class_unsupported	class:sentinel 11: no class chassis at this level (the class alone does not pass the chassis gate; its converted record has no row at this level), so the mix cannot fold it
 class:sentinel	Prestige	true	10	12	above	class:fighter 1	rejected	multiclass.class_unsupported	class:sentinel 12: no class chassis at this level (the class alone does not pass the chassis gate; its converted record has no row at this level), so the mix cannot fold it
 class:sentinel	Prestige	true	10	13	above	class:fighter 1	rejected	multiclass.class_unsupported	class:sentinel 13: no class chassis at this level (the class alone does not pass the chassis gate; its converted record has no row at this level), so the mix cannot fold it
@@ -2739,9 +2739,9 @@ class:wizard	Crb	false	20	17	within	class:fighter 1	joins	-	-
 class:wizard	Crb	false	20	18	within	class:fighter 1	joins	-	-
 class:wizard	Crb	false	20	19	within	class:fighter 1	joins	-	-
 class:wizard	Crb	false	20	20	within	class:fighter 1	joins	-	-
-# total	pairs=2740	classes=137	levels=1..=20	joins=1978
+# total	pairs=2740	classes=137	levels=1..=20	joins=1988
 # count	multiclass.class_unsupported	752	within_max_level=0	above_max_level=752
 # count	multiclass.save_shape.unknown	0	within_max_level=0	above_max_level=0
 # count	multiclass.save_shape.degraded	0	within_max_level=0	above_max_level=0
-# count	multiclass.save_shape.unrecognized	10	within_max_level=10	above_max_level=0
+# count	multiclass.save_shape.unrecognized	0	within_max_level=0	above_max_level=0
 # count	prestige_class.requires_base_class_levels	0	within_max_level=0	above_max_level=0
