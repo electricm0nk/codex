@@ -739,8 +739,8 @@ mod tests {
 
     /// E4.2: an unrecognized prestige save folds the oracle's own good/poor declaration
     /// (`declared-prestige-save-shapes.json`), in the exact prestige form; a recognized save keeps
-    /// its converted value; a save whose declaration disagrees with the class's own formula
-    /// (Sentinel's Fortitude) is still refused by name.
+    /// its converted value; a save whose declaration disagrees with the class's own formula and
+    /// has no ruling is still refused by name.
     fn assert_declared_saves_fold(class_id: &str) {
         let fixture = crate::rules_core::class_census::load_sweep_fixture().expect("fixture");
         let level = CharacterClassLevel { class_id: class_id.to_owned(), level: 3 };
@@ -780,8 +780,9 @@ mod tests {
 
     /// The declared-shape fixture names exactly the prestige classes whose converted record has
     /// an unrecognized save (over every chassis-bearing record), so a class that joins or leaves
-    /// that population fails here by name. Sentinel's Fortitude is the one conflict: its formula
-    /// is the good save's beside two poor ones, and its declaration says poor.
+    /// that population fails here by name. No conflict is left: Sentinel's Fortitude (its formula
+    /// the good save's, its declaration poor) is good by the operator's ruling of 2026-12-09
+    /// (Q-6), which `scripts/declared_prestige_save_shapes.py` applies.
     #[test]
     fn every_unrecognized_prestige_save_has_a_declared_shape_entry() {
         let unrecognized: Vec<String> = all_book_records()
@@ -798,7 +799,8 @@ mod tests {
             .iter()
             .flat_map(|(c, s)| (0..3).filter(|i| s[*i] == DeclaredSave::Conflict).map(move |i| (c, i)))
             .collect();
-        assert_eq!(conflicts, vec![(&"class:sentinel".to_owned(), 0)]);
+        assert_eq!(conflicts, Vec::<(&String, usize)>::new());
+        assert_eq!(declared_prestige_save_shape("class:sentinel", 0), Some(DeclaredSave::Good), "Q-6: good");
     }
 
     #[test]
@@ -940,8 +942,7 @@ mod tests {
 
     /// The ten classes the member census refused at a level they have: the four Pathfinder
     /// Unchained classes (no CRB table, no converted record) and the six prestige classes whose
-    /// converted save formula is no PF1 form. Each joins a mix beside a Fighter 1 at 3rd level --
-    /// except Sentinel, whose oracle states its Fortitude two ways (the next test but one).
+    /// converted save formula is no PF1 form. Each joins a mix beside a Fighter 1 at 3rd level.
     #[test]
     fn every_class_at_a_level_it_has_joins_a_mix_beside_a_fighter() {
         let fixture = crate::rules_core::class_census::load_sweep_fixture().expect("fixture");
@@ -956,6 +957,7 @@ mod tests {
             "class:ulfen_guard",
             "class:mammoth_rider",
             "class:pure_legion_enforcer",
+            "class:sentinel",
         ] {
             let mut input = fixture.clone();
             input.chosen.class_levels = vec![
@@ -1062,14 +1064,8 @@ mod tests {
         }
         // "There is no such thing as an unsupported mix": no class is refused at a level it has.
         // A level above the class's own `max_level` stays refused (no such level exists).
-        // The one remainder is Sentinel (10 levels): its oracle declares Fortitude poor while its
-        // own formula gives the good save's shape, and only the printed table settles it -- an
-        // operator ruling, open. When the ruling lands, the fixture changes and this list is empty.
-        let within: Vec<&String> = rows
-            .iter()
-            .filter(|r| r.contains("\twithin\t") && r.contains("\trejected\t"))
-            .filter(|r| !(r.starts_with("class:sentinel\t") && r.contains("disagrees with its own formula")))
-            .collect();
+        let within: Vec<&String> =
+            rows.iter().filter(|r| r.contains("\twithin\t") && r.contains("\trejected\t")).collect();
         assert_eq!(within.len(), 0, "rejected at a level the class has: {within:#?}");
     }
 }
