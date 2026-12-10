@@ -290,6 +290,19 @@ Row counts are the scouts', not re-run.
 
 The pinned PCGen data states the Sentinel prestige class's Fortitude save two ways: its save formula says good, and its `ClassSavePoor_Fortitude` line says poor. 10 within-level rows of E4.2 waited on it. The lead asked the operator with three options (good; poor; leave Sentinel out of class mixes) and recommended good. **The operator: "1" (good).** The Sentinel's Fortitude save is good. The lead did not look up the printed table; the recommendation said so.
 
+### §7.10 Operator ruling, 2026-12-10: step back, generic fixes first, one full test run for all causes
+
+The operator saw 4 cards close in about 24 hours (board 14 of 58 on 2026-12-09, 18 of 58 on 2026-12-10; the board check in `artifacts/cycle_0/gen_workflow.py --rows`). The operator's words:
+
+- "let's definitely take a step back and do the data scan for generic fixes."
+- "instead of doing a fix for a cause, then a test, then another fix - can we implement all the causes fixes at once and then run our test suite? Doing a full regression test on each cause seems like overkill. I feel like we can rely on unit tests for each cause, then run the full suite and re-evaluate."
+
+What follows from it:
+
+1. Runs B4 and B5 were stopped by the lead on 2026-12-10. All lane trees were clean; the work of each card is on its `origin/stc47/<id>` branch.
+2. A read-only scan (`wf_fab10cba-c12`) classifies each mechanism of `artifacts/epic_0/e0.3/mechanisms.tsv`: data, one generic mechanism, hand code, ruling, or done. Its files are in the run handoff folder `stc47-handoff/scan`.
+3. The per-card full regression is replaced: each cause fix is proven by its own unit tests; the full suite runs once after all fixes are merged; the difference table is made again once; then the lead and the operator re-evaluate. The package text (board, close checks, workflow-instruction) changes after the scan returns and the operator has seen its plan.
+
 ## §8 The cross-bundle rule with STC-46
 
 1. **Who rebases.** The second package to merge into `develop` rebases on `origin/develop`. Each merge check

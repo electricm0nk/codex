@@ -46,6 +46,7 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
 | B3 | 2026-12-09 | `artifacts/cycle_0/workflow.js` | E4.1, E4.2, E4.7, E4.13n3, E6.4a (5): the cards that stopped in B2 on a ruling, sent again with Q-6 and D-33 to D-36. It runs beside B2; the lock folders keep one writer per lane and per token | `wf_6c26604f-ea9` |
 | B4 | 2026-12-09 | `artifacts/cycle_0/workflow.js` | E4.7, E4.13n2, E4.13n4, E5.1, E5.2, E5.3, E5.4, E5.MC, E4.8, E4.11 (10): the cards run B2 left that do not wait on E4.2 or E6.4a. Run B2 ended with 1 card complete (E6.4b); run B3 closed E4.13n3 and E4.1 (D-37). New rulings D-37 to D-39 | `wf_c3123e46-675` (B2 was `wf_29801b12-4a7`, ended) |
 | B5 | 2026-12-10 | `artifacts/cycle_0/workflow.js` | E4.2, E4.7, E4.4, E4.5, E4.6, E4.8, E4.11, E4.12, E6.MC (9). Run B3 ended: E6.4a, E4.13n3 and E4.1 complete; E4.2 stopped at close on a stale verify; E4.7 stopped in B4's fix on a build slot of the other run. B5 runs beside B4 (E5.1 to E5.MC, E4.13n2, E4.13n4) | `wf_3550d488-e67` (B3 was `wf_6c26604f-ea9`, ended) |
+| scan | 2026-12-10 | inline script | Runs B4 and B5 STOPPED by the lead at the operator's order (decisions.md §7.10). Board 18 of 58. A read-only scan for generic fixes runs; no card is dispatched until the operator has seen its plan | `wf_fab10cba-c12` |
 
 ## Pause (2026-12-07, operator's order)
 
