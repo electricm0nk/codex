@@ -395,7 +395,7 @@ export interface WeaponDamageDto {
   damageOverride?: string;
   /** The copy's properties (a `.pcg` line's `SPROP`), printed as text; absent when it has none. */
   properties?: string[];
-  /** The name the row prints under: the copy's custom name, else an alias's base record name (`Heavy Flail`); absent when the record's own name serves. */
+  /** The name the row prints under: the copy's custom name (`Flail +1 (Heavy)`); absent when the record's own name serves. */
   name?: string;
   /** The key of this copy's own `combat.weapon_*` rows (`longsword.1`) when they differ from its kind's; absent when it reads its kind's. */
   copyRow?: string;

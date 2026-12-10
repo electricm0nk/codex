@@ -751,7 +751,10 @@ fn hidden_from_market(entry: &EquipmentCatalogEntryDto) -> bool {
 
 /// A row with no price whose priced twin `<key> (Base)` the catalog holds.
 pub(crate) fn is_template(entry: &EquipmentCatalogEntryDto) -> bool {
-    entry.cost_gp.is_none() && codex::rules_core::equipment_resolver::equipment_catalog_row_by_key(&format!("{} (Base)", entry.key)).is_some()
+    // The catalog's keys, once: the Market asks this of every unpriced row on every listing.
+    static KEYS: std::sync::OnceLock<std::collections::HashSet<&'static str>> = std::sync::OnceLock::new();
+    let keys = KEYS.get_or_init(|| codex::rules_core::equipment_resolver::equipment_catalog_rows().iter().map(|row| row.key).collect());
+    entry.cost_gp.is_none() && keys.contains(format!("{} (Base)", entry.key).as_str())
 }
 
 /// The name a Market row shows. On a derived row the catalog's `name` is its base (`Arrows (20)`

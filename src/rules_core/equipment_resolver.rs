@@ -149,7 +149,13 @@ fn resolve_equipment_pair<'a>(
         }
     }
 
-    None
+    // A legacy `item:<slug>` minted from a name the record no longer carries (PCGen's name replaced
+    // it): the identity it normalizes from, the least when two do, so disk order never decides.
+    records
+        .iter()
+        .filter(|converted| normalize_equipment_name(&converted.identity) == normalized_needle)
+        .min_by_key(|converted| converted.identity.as_str())
+        .map(|converted| (*converted, table_cell_for(rule_set, &converted.identity)))
 }
 
 /// Which ingested book a [`EquipmentCatalogRow`] came from. These codes are
@@ -563,7 +569,7 @@ pub fn equipment_cost_gp_headless_resolve(item_id: &str) -> Option<f64> {
     resolve_catalog_row(equipment_catalog_rows(), item_id).and_then(|row| row.cost_gp)
 }
 
-/// The five-stage identity match this resolver has always used, over one row
+/// The five-stage identity match this resolver has always used (and a legacy-slug sixth), over one row
 /// set. Returns the ROW rather than its cost, so "matched a row whose price is
 /// honestly `None`" stays distinguishable from "matched nothing" — the
 /// distinction the two-pass caller above depends on.
@@ -588,6 +594,13 @@ fn resolve_catalog_row<'a>(
             rows.iter()
                 .filter(is_crb)
                 .find(|row| normalize_equipment_name(row.name) == normalized_needle)
+        })
+        // A legacy `item:<slug>` minted from a name the record no longer carries: its identity.
+        .or_else(|| {
+            rows.iter()
+                .filter(is_crb)
+                .filter(|row| normalize_equipment_name(row.key) == normalized_needle)
+                .min_by_key(|row| row.key)
         })
 }
 

@@ -130,7 +130,7 @@ function formatCritical(weapon: WeaponDamageDto): string {
 
 /**
  * Resolves a weapon's display name: the engine's own name for the row (a
- * copy's custom name, an alias's base name, SD-42 E4.21), else the
+ * copy's custom name, SD-42 E4.21), else the
  * corpus-resolved equipment the same response already carries, falling back to the engine's own record
  * key and then to the raw item id. Nothing here fabricates a name.
  */
