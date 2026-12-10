@@ -376,6 +376,10 @@ struct Importer<'a> {
     favored_hit_points: i32,
     /// The favored class bonus taken as skill ranks: one skill name per rank.
     favored_skill_ranks: Vec<String>,
+    /// A core class the file holds as its unchained class: (core id, unchained id).
+    unchained: Vec<(String, String)>,
+    /// The traits the engine holds, as `selected_traits` names them.
+    traits: Vec<String>,
 }
 
 impl<'a> Importer<'a> {
@@ -408,7 +412,14 @@ impl<'a> Importer<'a> {
             level_hit_points: Vec::new(),
             favored_hit_points: 0,
             favored_skill_ranks: Vec::new(),
+            unchained: Vec::new(),
+            traits: Vec::new(),
         }
+    }
+
+    /// The class id Codex holds for `class_id`: its unchained class when the file says so.
+    fn held_class_id(&self, class_id: &str) -> String {
+        self.unchained.iter().find(|(core, _)| core == class_id).map_or(class_id, |(_, unchained)| unchained).to_owned()
     }
 
     /// EQUIPSET lines may sit before or after what they name, so they are read first. Each entry of
@@ -438,13 +449,14 @@ impl<'a> Importer<'a> {
         {
             self.set_name = name.chars().take(codex::saved_character::equipment_sets::SET_NAME_MAX_CHARS).collect();
         }
-        let items: Vec<(String, Vec<String>)> = lines
+        let items: Vec<(String, Vec<String>, Option<&str>)> = lines
             .iter()
             .filter(|line| line.key() == "EQUIPNAME")
             .map(|line| {
                 let (base_item, data) = customization(line);
+                let record = self.item_key(line.value(), base_item.as_deref(), &data);
                 let others = [data.get("KEY").cloned(), base_item].into_iter().flatten().map(|name| fold(&name)).collect();
-                (fold(line.value()), others)
+                (fold(line.value()), others, record)
             })
             .collect();
         let mut left: Vec<u32> = lines.iter().filter(|line| line.key() == "EQUIPNAME").map(|line| quantity(line.get("QUANTITY"))).collect();
@@ -456,10 +468,14 @@ impl<'a> Importer<'a> {
             if !id.starts_with(&format!("{worn_set}.")) {
                 continue;
             }
+            // PCGen writes the item's output name here (`Winged Boots` for `Boots (Winged)`): the
+            // record that name resolves to is the line's record.
+            let record = self.catalog.equipment_key(value);
             let value = fold(value);
-            let by_name = items.iter().enumerate().position(|(at, (name, _))| *name == value && left[at] > 0);
-            let by_key = || items.iter().enumerate().position(|(at, (_, others))| others.contains(&value) && left[at] > 0);
-            let Some(at) = by_name.or_else(by_key) else {
+            let by_name = items.iter().enumerate().position(|(at, (name, _, _))| *name == value && left[at] > 0);
+            let by_key = || items.iter().enumerate().position(|(at, (_, others, _))| others.contains(&value) && left[at] > 0);
+            let by_record = || record.and_then(|record| items.iter().enumerate().position(|(at, (_, _, held))| *held == Some(record) && left[at] > 0));
+            let Some(at) = by_name.or_else(by_key).or_else(by_record) else {
                 self.report.warnings.push(format!("EQUIPSET {id} ({}) names no line with pieces left; not read", line.get("VALUE").unwrap_or_default()));
                 continue;
             };
@@ -485,6 +501,12 @@ impl<'a> Importer<'a> {
                 places.push(Placement { entry: None, word: unplaced.to_owned(), parent: None, pieces: rest, weight_lbs, held: None, facts: CopyFacts::default() });
             }
         }
+    }
+
+    /// The record an `EQUIPNAME` line names: its base item, its `KEY`, then its own name.
+    fn item_key(&self, name: &str, base_item: Option<&str>, data: &BTreeMap<String, String>) -> Option<&'a str> {
+        let catalog: &'a Catalog = self.catalog;
+        [base_item, data.get("KEY").map(String::as_str), Some(name)].into_iter().flatten().find_map(|candidate| catalog.equipment_key(candidate))
     }
 
     fn read(&mut self, line: &Line) {
@@ -648,6 +670,16 @@ impl<'a> Importer<'a> {
         if self.catalog.starfinder_package().is_none() && self.read_favored_class_bonus(line, &name) {
             return;
         }
+        // `Monk ~ Unchained Class`: PCGen holds the unchained class as the core class plus this line.
+        if category == "Class"
+            && let Some(core) = name.strip_suffix(" ~ Unchained Class")
+            && let (Some(core_id), Some(unchained_id)) = (self.catalog.class_id(core), self.catalog.class_id(&format!("Unchained {core}")))
+        {
+            let (core_id, unchained_id) = (core_id.to_owned(), unchained_id.to_owned());
+            self.mapped(line, &format!("{unchained_id} (PCGen's {core} with this line)"));
+            self.unchained.push((core_id, unchained_id));
+            return;
+        }
         if category == "FEAT" {
             let targets = applied_to(line);
             self.read_feat(line, &name, &targets);
@@ -659,6 +691,13 @@ impl<'a> Importer<'a> {
         if let Some(ability) = floating_bonus_ability(&name) {
             self.floating.push(ability);
             self.mapped(line, &format!("abilityScores.{ability} +2"));
+            return;
+        }
+        // D-39: a trait line is a selected trait when the engine holds the trait; else a custom feat.
+        let is_trait = line.tags.iter().any(|tag| tag.key == "TYPE" && tag.value.split('.').next() == Some("Trait"));
+        if let Some(trait_id) = is_trait.then(|| held_trait_id(name.strip_suffix(" ~ Trait").unwrap_or(&name))).flatten() {
+            self.mapped(line, &format!("selectedTraits {trait_id}"));
+            self.traits.push(trait_id);
             return;
         }
         if line.get("TYPE") == Some("VIRTUAL") || line.get("TYPE") == Some("AUTOMATIC") {
@@ -865,12 +904,7 @@ impl<'a> Importer<'a> {
         let places = self.placements.get(index).map_or(&[][..], Vec::as_slice);
         let worn: u32 = places.iter().filter(|place| !matches!(place.word.as_str(), "" | "Carried" | "Not Carried")).map(|place| place.pieces).sum();
         let carried = places.iter().map(|place| place.pieces).sum::<u32>() - worn;
-        let item_key = [base_item.as_deref(), data.get("KEY").map(String::as_str), Some(name.as_str())]
-            .into_iter()
-            .flatten()
-            .find_map(|candidate| self.catalog.equipment_key(candidate))
-            .map(str::to_owned);
-        let Some(item_key) = item_key else {
+        let Some(item_key) = self.item_key(&name, base_item.as_deref(), &data).map(str::to_owned) else {
             let before = self.custom.equipment.len();
             self.custom_item(line, &name, base_item.as_deref().unwrap_or(&name), &data);
             if self.custom.equipment.len() > before {
@@ -1224,7 +1258,7 @@ impl<'a> Importer<'a> {
                     skill_allocations: self.skills,
                     equipment_selections: self.equipment,
                     selected_choices: self.choices,
-                    selected_traits: Vec::new(),
+                    selected_traits: self.traits,
                     spells_selected: self.spells,
                 },
             },
@@ -1247,7 +1281,7 @@ impl<'a> Importer<'a> {
         let levels: Vec<HitPointLevelWire> = self
             .level_hit_points
             .iter()
-            .filter_map(|(class, _, rolled)| Some(HitPointLevelWire { class_id: self.catalog.class_id(class)?.to_owned(), value: (*rolled)? }))
+            .filter_map(|(class, _, rolled)| Some(HitPointLevelWire { class_id: self.held_class_id(self.catalog.class_id(class)?), value: (*rolled)? }))
             .collect();
         let whole = class_levels
             .iter()
@@ -1373,6 +1407,7 @@ impl<'a> Importer<'a> {
     fn class_levels(&mut self) -> Vec<ClassLevelWire> {
         let mut levels: Vec<ClassLevelWire> = Vec::new();
         for (class_id, level) in &self.classes {
+            let class_id = &self.held_class_id(class_id);
             match levels.iter_mut().find(|held| held.class_id == *class_id) {
                 Some(held) => held.level = held.level.saturating_add(*level),
                 None => levels.push(ClassLevelWire { class_id: class_id.clone(), level: *level }),
@@ -1435,6 +1470,9 @@ impl<'a> Importer<'a> {
     /// refuses the whole character, so a spell that brings a new refusal becomes a custom spell.
     fn keep_the_spells_the_engine_takes(&mut self, race_id: &str, class_levels: &[ClassLevelWire], scores: &AbilitiesWire) {
         let mut file_spells = std::mem::take(&mut self.file_spells);
+        for spell in &mut file_spells {
+            spell.wire.source_class_id = self.held_class_id(&spell.wire.source_class_id);
+        }
         file_spells.sort_by_key(|spell| spell.wire.acquisition_mode != "Known");
         let refusals = |this: &Self| -> usize {
             let input = engine_input(&this.chosen_so_far(race_id, class_levels, scores));
@@ -1479,7 +1517,7 @@ impl<'a> Importer<'a> {
             skill_allocations: self.skills.clone(),
             equipment_selections: self.equipment.clone(),
             selected_choices: self.choices.clone(),
-            selected_traits: Vec::new(),
+            selected_traits: self.traits.clone(),
             spells_selected: self.spells.clone(),
         }
     }
@@ -1656,7 +1694,7 @@ fn engine_input(chosen: &ChosenWire) -> CharacterInput {
                 .iter()
                 .map(|choice| SelectedChoice { choice_set_id: choice.choice_set_id.clone(), selection_id: choice.selection_id.clone() })
                 .collect(),
-            selected_traits: Vec::new(),
+            selected_traits: chosen.selected_traits.clone(),
             spells_selected: chosen
                 .spells_selected
                 .iter()
@@ -1675,6 +1713,24 @@ fn engine_input(chosen: &ChosenWire) -> CharacterInput {
         },
         selection_provenance: Vec::new(),
     }
+}
+
+/// The `selected_traits` id of the trait `name` when the engine computes it with no pick: a row of
+/// one of `trait_effects`'s tables. A trait whose bonus needs the player's pick (a skill of a
+/// choice) is not one: the file does not carry the pick.
+fn held_trait_id(name: &str) -> Option<String> {
+    use codex::rules_core::trait_effects as t;
+    let id = format!("trait:trait_{}", slug(name));
+    let held = [
+        t::FLAT_SKILL_TRAIT_BONUSES.iter().map(|row| row.trait_id).collect::<Vec<_>>(),
+        t::SAVE_TRAIT_BONUSES.iter().map(|row| row.trait_id).collect(),
+        t::INITIATIVE_TRAIT_BONUSES.iter().map(|row| row.trait_id).collect(),
+        t::CONCENTRATION_TRAIT_BONUSES.iter().map(|row| row.trait_id).collect(),
+        t::ABILITY_DIFF_SKILL_TRAIT_BONUSES.iter().map(|row| row.trait_id).collect(),
+        t::SITUATIONAL_SKILL_TRAIT_BONUSES.iter().map(|row| row.trait_id).collect(),
+        t::CASTER_LEVEL_SKILL_TRAIT_BONUSES.iter().map(|row| row.trait_id).collect(),
+    ];
+    held.iter().flatten().any(|held| *held == id).then_some(id)
 }
 
 fn custom_record(kind: &str, index: usize, name: &str, description: &str, stats: Vec<CustomStat>) -> CustomRecord {
