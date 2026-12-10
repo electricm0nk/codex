@@ -133,12 +133,12 @@ core:ability:android	option	race core:race:android	-	yes	yes	n/a	yes	ok	-	3 opti
 core:ability:android_default_upgrade_slot	option	race core:race:android	-	yes	yes	n/a	yes	ok	-	32 option(s), count 1
 core:ability:another_field_of_biological_science	text	theme core:ability:scholar	-	yes	yes	n/a	yes	ok	-	0 option(s), count 1
 core:ability:another_field_of_physical_science	text	theme core:ability:scholar	-	yes	yes	n/a	yes	ok	-	0 option(s), count 1
-core:ability:drone	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
-core:ability:drone_mod_greater_resistance	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
-core:ability:drone_mod_resistance	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
-core:ability:drone_mod_skill_subroutines	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
-core:ability:drone_mod_skill_subroutines_ii	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
-core:ability:drone_mod_weapon_proficiency	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+core:ability:drone	option	race core:race:drone	-	yes	yes	n/a	yes	ok	-	2 option(s), count 1
+core:ability:drone_mod_greater_resistance	option	race core:race:drone	-	yes	yes	yes	yes	ok	-	1 option(s), count 1
+core:ability:drone_mod_resistance	option	race core:race:drone	-	yes	yes	n/a	yes	ok	-	5 option(s), count 1
+core:ability:drone_mod_skill_subroutines	option	race core:race:drone	-	yes	yes	n/a	yes	ok	-	6 option(s), count 1
+core:ability:drone_mod_skill_subroutines_ii	skill	race core:race:drone	-	yes	yes	n/a	yes	ok	-	58 option(s), count 1
+core:ability:drone_mod_weapon_proficiency	option	race core:race:drone	-	yes	yes	yes	yes	ok	-	60 option(s), count 1
 core:ability:envoy	option	class core:class:envoy	1	yes	yes	yes	yes	ok	-	24 option(s), count 1
 core:ability:envoy_class_feature_envoy_improvisation	option	class core:class:envoy	1	yes	yes	yes	yes	ok	-	44 option(s), count 11
 core:ability:envoy_class_feature_expertise_talent	option	class core:class:envoy	3	yes	yes	yes	yes	ok	-	3 option(s), count 5
@@ -160,7 +160,7 @@ core:ability:lashunta	option	race core:race:lashunta	-	yes	yes	n/a	yes	ok	-	3 op
 core:ability:lashunta_default_dimorphic	option	race core:race:lashunta	-	yes	yes	n/a	yes	ok	-	2 option(s), count 1
 core:ability:lashunta_default_student pool 2_racial_bonus_to_skill	pool	race core:race:lashunta	-	yes	n/a	n/a	granted	granted	-	holds core:ability:2_racial_bonus_to_skill, whose own choice is its own site
 core:ability:mechanic	option	class core:class:mechanic	1	yes	yes	yes	yes	ok	-	24 option(s), count 1
-core:ability:mechanic_artificial_intelligence_drone	other	class core:class:mechanic	1	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
+core:ability:mechanic_artificial_intelligence_drone	option	class core:class:mechanic	1	yes	yes	n/a	yes	ok	-	1 option(s), count 1
 core:ability:mechanic_class_feature_artificial_intelligence	option	class core:class:mechanic	1	yes	yes	n/a	yes	ok	-	2 option(s), count 1
 core:ability:mechanic_class_feature_control_net	option	class core:class:mechanic	17	yes	yes	n/a	yes	ok	-	2 option(s), count 1
 core:ability:mechanic_class_feature_mechanic_trick	option	class core:class:mechanic	2	yes	yes	yes	yes	ok	-	45 option(s), count 10
@@ -201,10 +201,10 @@ core:ability:themeless_theme_benefit_general_knowledge#bonus1	option	theme core:
 core:ability:understand_language	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
 core:ability:vesk	option	race core:race:vesk	-	yes	yes	n/a	yes	ok	-	6 option(s), count 1
 core:ability:ysoki	option	race core:race:ysoki	-	yes	yes	n/a	yes	ok	-	4 option(s), count 1
-core:companion_mod:drone	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
-core:companion_mod:drone#bonus1	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
-core:companion_mod:drone#bonus2	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
-core:companion_mod:drone#bonus3	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+core:companion_mod:drone	option	race core:race:drone	-	yes	yes	n/a	yes	ok	-	3 option(s), count 1
+core:companion_mod:drone#bonus1	option	race core:race:drone	-	yes	yes	n/a	yes	ok	-	6 option(s), count 1
+core:companion_mod:drone#bonus2	option	race core:race:drone	-	yes	yes	yes	yes	ok	-	33 option(s), count 7
+core:companion_mod:drone#bonus3	option	race core:race:drone	-	yes	yes	yes	yes	ok	-	29 option(s), count 10
 core:equipment:personal_upgrade_mk_1#pool_personal_upgrade_lvl_03	never offered	out of scope (equipment)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
 core:equipment:personal_upgrade_mk_2#pool_personal_upgrade_lvl_07	never offered	out of scope (equipment)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
 core:equipment:personal_upgrade_mk_3#pool_personal_upgrade_lvl_14	never offered	out of scope (equipment)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
@@ -219,20 +219,20 @@ core:feat:connection_inkling#bonus1	never offered	out of scope (feat)	-	no	no	n/
 core:feat:enhanced_resistance	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
 core:feat:improved_combat_maneuver	option	out of scope (feat)	-	yes	yes	yes	yes	not a class, theme, race or archetype choice	-	7 option(s), count 1
 core:feat:major_psychic_power	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
-core:feat:master_crafter	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+core:feat:master_crafter	option	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no option in the package: printed as chosen on the sheet
 core:feat:minor_psychic_power	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
 core:feat:psychic_power	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
 core:feat:skill_focus	skill	out of scope (feat)	-	yes	yes	n/a	yes	not a class, theme, race or archetype choice	-	58 option(s), count 1
-core:feat:skill_synergy	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+core:feat:skill_synergy	option	out of scope (feat)	-	yes	yes	n/a	yes	not a class, theme, race or archetype choice	-	57 option(s), count 2
 core:feat:technomantic_dabbler	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
 core:feat:technomantic_dabbler#bonus1	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
-core:feat:weapon_focus	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
-core:feat:weapon_specialization	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
-core:pool_option:drone_chassis_selection_combat pool combat_drone_initial_mod	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
-core:pool_option:drone_chassis_selection_combat pool drone_weapon_proficiency	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
-core:pool_option:drone_feat_skill_focus pool skill_focus	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
-core:pool_option:drone_feat_weapon_focus pool weapon_focus	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
-core:pool_option:drone_feat_weapon_specialization pool weapon_specialization	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+core:feat:weapon_focus	option	out of scope (feat)	-	yes	yes	n/a	yes	not a class, theme, race or archetype choice	-	27 option(s), count 1
+core:feat:weapon_specialization	option	out of scope (feat)	-	yes	yes	n/a	yes	not a class, theme, race or archetype choice	-	27 option(s), count 1
+core:pool_option:drone_chassis_selection_combat pool combat_drone_initial_mod	pool	race core:race:drone	-	yes	yes	yes	yes	ok	-	2 option(s), count 2
+core:pool_option:drone_chassis_selection_combat pool drone_weapon_proficiency	pool	race core:race:drone	-	yes	yes	yes	yes	ok	-	1 option(s), count 1
+core:pool_option:drone_feat_skill_focus pool skill_focus	pool	race core:race:drone	-	yes	yes	yes	yes	ok	-	1 option(s), count 1
+core:pool_option:drone_feat_weapon_focus pool weapon_focus	pool	race core:race:drone	-	yes	yes	yes	yes	ok	-	1 option(s), count 1
+core:pool_option:drone_feat_weapon_specialization pool weapon_specialization	pool	race core:race:drone	-	yes	yes	yes	yes	ok	-	1 option(s), count 1
 core:pool_option:mechanic_control_net_selection_add_another_ai	option	class core:class:mechanic	17	yes	yes	n/a	yes	ok	-	2 option(s), count 1
 core:pool_option:mechanic_control_net_selection_add_another_ai pool mechanic_ai_level_divestment	pool	class core:class:mechanic	17	yes	yes	yes	yes	ok	-	added and removed on the Abilities tab's Class Features: count and gate refused in the backend
 core:pool_option:opening_volley_choice_choose_combat_feat	feat pool	class core:class:soldier	1	yes	yes	yes	yes	ok	-	feats are chosen in the feats dialog; the offer's count joins the feats count it refuses past
