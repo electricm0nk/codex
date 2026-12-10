@@ -34,17 +34,17 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E0.3 | The difference table re-derived at the base, with an owner card of this board for every row and a population file per card | opus | complete | E0.4 | cmp | all | diff (fold) | A | — | artifacts/epic_0/E0.3_cycle_receipt.md, f1332c09f4 |
 | E0.P | The run plan: a measured projection, the E4.13 cards priced by rows, the 7-day rule | opus | complete | E0.1, E0.2, E0.3 | main | none | — | A | — | artifacts/epic_0/E0.P_cycle_receipt.md, decde40d03 |
 | E0.MC | Merge check for Run A: re-verify, the full-verify baseline, the STC-46 fence, the name scan, the next run's projection | fable | complete | C1, E0.1, E0.2, E0.3, E0.4, E0.P | main | all | — | A | — | `artifacts/epic_0/E0.MC_cycle_receipt.md` dc730155bf (gate: D-32, 9d32fe0605) |
-| E4.1 | Class spell lists from every book we hold | opus | todo | E0.MC | spells | all | data | B | — | — |
+| E4.1 | Class spell lists from every book we hold | opus | complete | E0.MC | spells | all | data,diff (fold) | B | — | `artifacts/epic_4/E4.1_cycle_receipt.md` 182b546811 (D-37) |
 | E4.2 | Every class mix | opus | todo | E0.MC | mix | all | hub,gate,classcore | B | — | — |
-| E4.3 | The worn-items refusal | opus | todo | E0.MC | hubimport | desktop | adapter | B | — | — |
+| E4.3 | The worn-items refusal | opus | complete | E0.MC | hubimport | desktop | adapter | B | — | `artifacts/epic_4/E4.3_cycle_receipt.md` 62b0ea7133 |
 | E4.4 | The import leaves out what the engine refuses, and lists it under Import Errors | opus | todo | E4.3, E4.2 | hubimport | desktop | hub | B | fable | — |
 | E4.5 | The report prompt | opus | todo | E4.4 | hubimport | desktop | — | B | — | — |
-| E4.9 | A player's own item keeps its numbers | opus | todo | E0.MC | ingest | all | map,diff (fold) | B | — | — |
-| E4.13n3 | Q-E1.7-7: a player-made item keeps its whole name; the sheet wraps it | opus | todo | E4.9 | ingest | all | map,adapter,sheet,diff (fold) | B | — | — |
+| E4.9 | A player's own item keeps its numbers | opus | complete | E0.MC | ingest | all | map,diff (fold) | B | — | `artifacts/epic_4/E4.9_cycle_receipt.md` de628ae417 |
+| E4.13n3 | Q-E1.7-7: a player-made item keeps its whole name; the sheet wraps it | opus | complete | E4.9 | ingest | all | map,adapter,sheet,print,diff (fold) | B | — | `artifacts/epic_4/E4.13n3_cycle_receipt.md` cb61d137b5 |
 | E4.6 | Languages, biography and notes in their own fields | opus | todo | E4.4 | ingest | all | map,diff (fold) | B | — | — |
-| E4.7 | Wrong record names | opus | todo | E0.MC | names | all | data,diff (fold) | B | — | — |
+| E4.7 | Wrong record names | opus | todo | E0.MC | names | all | data,hub,diff (fold) | B | — | — |
 | E4.8 | Item matching | opus | todo | E4.7 | ingest | root | map,diff (fold) | B | — | — |
-| E4.10 | The path for a new Pathfinder book | opus | todo | E0.MC | books | root | — | B | fable | — |
+| E4.10 | The path for a new Pathfinder book | opus | complete | E0.MC | books | root | — | B | fable | `artifacts/epic_4/E4.10_cycle_receipt.md` 7da9ca6a6a |
 | E4.11 | Adventurer's Armory 2 and Melee Tactics Toolbox | opus | todo | E4.10, E4.7 | books | all | data,hub | B | — | — |
 | E4.12 | The starter character of the operator's 2026-12-03 ruling (a drow two-weapon ranger), under its own name | opus | todo | E4.4, E4.7, E4.9, E4.11 | hubimport | desktop | hub,print | B | — | — |
 | E5.1 | A monster race is a race; its racial hit dice are class levels (the generic path) | opus | todo | E0.MC, E0.1 | monster | all | data,hub,classcore | B | fable | — |
@@ -52,13 +52,13 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E5.3 | Sorcerer/Cleric (Arcane) from its host race; a host-granted caster prints its spell rows | opus | todo | E5.2 | monster | all | adapter,classcore,print | B | — | — |
 | E5.4 | The dragon's age kit and racial traits: the race of pf_goldielocks | opus | todo | E5.3 | monster | all | data,map,classcore | B | — | — |
 | E5.MC | Merge check for Epic 5 | fable | todo | E5.1, E5.2, E5.3, E5.4, E0.1 | monster | all | — | B | — | — |
-| E6.5 | Starfinder skill ranks at creation and on the sheet; the per-skill maximum refused in the backend | opus | todo | E0.MC | sf-sheet | desktop | sfcensus (fold) | B | — | — |
-| E6.4b | An ability increase can be changed after the level-up | sonnet | todo | E6.5 | sf-sheet | desktop | sfcensus (fold) | B | — | — |
-| E6.4a | The drone's picks are offered, saved and changed | opus | todo | E0.MC | sf-drone | desktop | sfcensus (fold) | B | — | — |
+| E6.5 | Starfinder skill ranks at creation and on the sheet; the per-skill maximum refused in the backend | opus | complete | E0.MC | sf-sheet | desktop | sfcensus (fold) | B | — | `artifacts/epic_6/E6.5_cycle_receipt.md` 5f9f2b75c1 |
+| E6.4b | An ability increase can be changed after the level-up | sonnet | complete | E6.5 | sf-sheet | desktop | sfcensus (fold) | B | — | `artifacts/epic_6/E6.4b_cycle_receipt.md` 234015a15c |
+| E6.4a | The drone's picks are offered, saved and changed | opus | complete | E0.MC | sf-drone | all | classcore,sfcensus (fold) | B | — | `artifacts/epic_6/E6.4a_cycle_receipt.md` 9b292ddd3b (D-36) |
 | E6.MC | Merge check for Epic 6: the census made again, 0 gap rows, GAP_CARDS empty | fable | todo | E6.4a, E6.4b, E6.5 | sf-sheet | all | sfcensus (fold) | B | — | — |
-| E4.13a | The comparison reads the engine rows it skips | opus | todo | E0.MC | cmp | all | diff (fold) | B | — | — |
-| E4.13n2 | Q-E1.7-3: Craft, Perform and Profession are one skill per specialty | opus | todo | E0.MC | skills | all | data,hub,diff (fold) | B | — | — |
-| E4.13n4 | Q-E1.7-11: the Chance Savior trait record, as a one-record exception | opus | todo | E0.MC, E0.2 | traits | root | data,diff (fold) | B | — | — |
+| E4.13a | The comparison reads the engine rows it skips | opus | complete | E0.MC | cmp | all | diff (fold) | B | — | `artifacts/epic_4/E4.13a_cycle_receipt.md` 8209c2fa1f |
+| E4.13n2 | Q-E1.7-3: Craft, Perform and Profession are one skill per specialty | opus | todo | E0.MC | skills | all | data,hub,sheet,adapter,print,diff (fold) | B | — | — |
+| E4.13n4 | Q-E1.7-11: the Chance Savior trait record, as a one-record exception | opus | todo | E0.MC, E0.2 | traits | all | data,map,hub,diff (fold) | B | — | — |
 | E4.13b | A skill's parts are engine rows | opus | todo | E4.13a, E4.13n2 | skills | all | hub,print,diff (fold) | C | — | — |
 | E4.13c | The parts of the totals are engine rows | opus | todo | E4.13a | engine | all | adapter,print,diff (fold) | C | — | — |
 | E4.13n1 | Q-E1.7-1: the melee and ranged attack lines are base attack + ability + size, with every iterative attack | opus | todo | E4.13c | engine | all | hub,adapter,sheet,print,diff (fold) | C | fable | — |

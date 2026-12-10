@@ -1993,7 +1993,7 @@ pub(super) fn unmet_skald_known_spell_conditions(input: &CharacterInput, skald_l
 
     let mut known_per_level: [i16; 7] = [0; 7];
     for spell_id in &known {
-        let Some(spell_level) = bard_spell_list::bard_spell_level(spell_id) else {
+        let Some(spell_level) = crate::rules_core::rules_catalog::class_spell_levels::class_spell_level("class:skald", spell_id) else {
             unmet.push(format!(
                 "known spell '{spell_id}' is not on the real PF1 Bard spell list Skald casts \
                  from"
@@ -3489,7 +3489,7 @@ pub(super) fn unmet_bard_known_spell_conditions(input: &CharacterInput, bard_lev
 
     let mut known_per_level: [i16; 7] = [0; 7];
     for spell_id in &known {
-        let Some(spell_level) = bard_spell_list::bard_spell_level(spell_id) else {
+        let Some(spell_level) = crate::rules_core::rules_catalog::class_spell_levels::class_spell_level("class:bard", spell_id) else {
             unmet.push(format!(
                 "known spell '{spell_id}' is not on the real PF1 bard spell list"
             ));
@@ -4138,6 +4138,40 @@ mod skald_dispatch_widening_safety_tests {
                     && d.claim_blocking),
             "an off-list spell must trip the spell-posture diagnostic: {:?}",
             receipt.computation.diagnostics
+        );
+    }
+
+    /// Six Bard spells of Ultimate Magic, Ultimate Combat and Inner Sea Gods sit on the Bard list
+    /// at their PCGen `CLASSES:Bard=` level (class/spell census), not only the Core/APG/ACG ones.
+    #[test]
+    fn the_bard_list_holds_the_later_books_bard_spells_at_their_level() {
+        for (spell, level) in [
+            ("Allegro", 2),
+            ("Blistering Invective", 2),
+            ("Chord of Shards", 1),
+            ("Compel Hostility", 1),
+            ("Masterwork Transformation", 2),
+            ("Tap Inner Beauty", 1),
+        ] {
+            assert_eq!(super::bard_spell_list::bard_spell_level(spell), Some(level), "{spell}");
+        }
+    }
+
+    /// A Skald with 2nd-level access knowing Allegro (a 2nd-level Bard spell of Ultimate Magic) is
+    /// not told the spell is off the Bard list.
+    #[test]
+    fn a_skald_knowing_a_later_book_bard_spell_is_not_told_it_is_off_the_list() {
+        let mut input = human_skald_input(4);
+        input.chosen.spells_selected.push(SpellSelection {
+            spell_id: "Allegro".to_owned(),
+            source_class_id: SKALD_CLASS_ID.to_owned(),
+            acquisition_mode: AcquisitionMode::Known,
+        });
+        assert!(super::bard_spell_level_access(4) >= 2);
+        let unmet = super::unmet_skald_known_spell_conditions(&input, 4);
+        assert!(
+            !unmet.iter().any(|line| line.contains("is not on the real PF1 Bard spell list")),
+            "{unmet:?}"
         );
     }
 

@@ -239,7 +239,8 @@ fn pcgen_view(text: &str, starfinder: bool) -> (BTreeMap<String, String>, Vec<St
     for (key, value) in &kv {
         let parts: Vec<&str> = key.split('.').collect();
         match parts.as_slice() {
-            ["FEAT", _, "NAME"] => {
+            // A feat line with no name (`FEAT.5.NAME=`) holds no feat.
+            ["FEAT", _, "NAME"] if !value.trim().is_empty() => {
                 out.extend(feat_fields(catalog, value).into_iter().map(|field| (field, "held".to_owned())));
             }
             // A spell the character chose: in the Known Spells book (0) at a level where its class
@@ -685,6 +686,14 @@ fn pcg_import_parity_a_feat_parameter_that_differs_is_a_difference() {
     let compared = compare(&pcgen, &view(&[("feat.spellfocus", "held"), ("feat.spellfocus.evocation", "held")]));
     let differing: Vec<&str> = compared.iter().filter(|(f, p, c)| f.starts_with("feat.") && p != c).map(|(f, _, _)| f.as_str()).collect();
     assert_eq!(differing, ["feat.spellfocus.enchantment", "feat.spellfocus.evocation"]);
+}
+
+/// PCGen prints a feat line with no name (`FEAT.5.NAME=`); it holds no feat, so it is no field.
+#[test]
+fn pcg_import_parity_a_feat_line_with_no_name_is_no_feat() {
+    let (pcgen, _) = pcgen_view("FEAT.0.NAME=\nFEAT.1.NAME=Dodge\n", false);
+    assert!(!pcgen.contains_key("feat."), "{pcgen:?}");
+    assert!(pcgen.contains_key("feat.dodge"), "{pcgen:?}");
 }
 
 /// `SMALL ARMS-Ranged` is read with its proficiency part: the freeze ray's record names the Longarms

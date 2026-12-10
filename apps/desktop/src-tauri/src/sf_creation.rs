@@ -84,11 +84,33 @@ const FEAT_POOLS: [&str; 2] = ["feat", "combat_feat"];
 /// Whether the package's member list for `pool` (`_pool_members.json`) names feats (the battleflower's
 /// training feat): its picks are feats the feats count makes room for.
 fn pool_lists_feats(pool: &str) -> bool {
+    pool_lists()[pool]["member_pool"] == "feat"
+}
+
+/// The package's pool member lists (`_pool_members.json`).
+fn pool_lists() -> &'static serde_json::Value {
     static LISTS: std::sync::OnceLock<serde_json::Value> = std::sync::OnceLock::new();
-    let lists = LISTS.get_or_init(|| {
+    LISTS.get_or_init(|| {
         serde_json::from_str(include_str!("../../../../data/starfinder-1e/sheet_rules/_pool_members.json")).expect("the member lists parse")
-    });
-    lists[pool]["member_pool"] == "feat"
+    })
+}
+
+/// The records `pool`'s member list names (`_pool_members.json`: its named rules, and the
+/// principals of its member pool carrying one of its tags); empty for a pool with no list.
+pub(crate) fn pool_member_ids(package: &SheetRulePackage, pool: &str) -> Vec<String> {
+    let list = &pool_lists()[pool];
+    let strings = |key: &str| -> Vec<&str> { list[key].as_array().into_iter().flatten().filter_map(|v| v.as_str()).collect() };
+    let (named, tags) = (strings("rules"), strings("any_tags"));
+    let member_pool = list["member_pool"].as_str().unwrap_or_default();
+    package
+        .rules
+        .values()
+        .filter(|r| {
+            !r.id.contains('#')
+                && (named.contains(&r.id.as_str()) || (r.pool == member_pool && r.tags.iter().any(|t| tags.iter().any(|x| x.eq_ignore_ascii_case(t)))))
+        })
+        .map(|r| r.id.clone())
+        .collect()
 }
 
 /// Points spent on each ability, Str Dex Con Int Wis Cha.
@@ -374,7 +396,13 @@ fn compose_input(request: &SfCreationRequest, auto_picks: &[String], answered: &
                 charisma: s[5],
             },
             selected_feats,
-            skill_allocations: Vec::new(),
+            // The ranks asked at creation are held while the picks are discovered: a gate reads them.
+            skill_allocations: request
+                .choices
+                .as_ref()
+                .and_then(|c| c.skill_ranks.as_deref())
+                .map(crate::sf_choices::allocations_of)
+                .unwrap_or_default(),
             equipment_selections: Vec::new(),
             selected_choices,
             selected_traits: Vec::new(),
@@ -474,7 +502,59 @@ pub(crate) struct Discovery {
     pub(crate) feat_picks: i64,
 }
 
+/// What the held set asks for, with the picks of every follower it holds (the mechanic's drone,
+/// `sf_drone_print::follower_held`) beside its own: each keyed by the follower's choosing rule,
+/// its options gated and counted by the follower's own held set. The follower's feats count and
+/// automatic picks stay its own, and its picks never block creation. A follower the save cannot
+/// settle (several races, none chosen) offers nothing here; the sheet names the refusal.
 pub(crate) fn discover(package: &SheetRulePackage, sf: &SfHeld, pool_counts_from: &BTreeMap<String, i64>) -> Discovery {
+    let mut found = discover_held(package, sf, pool_counts_from, false);
+    for follower in crate::sf_drone_print::follower_held(package, sf).unwrap_or_default() {
+        let own = discover_held(package, &follower, &pool_counts(package, &follower), true);
+        for mut slot in own.slots.into_iter().chain(member_list_slots(package, &follower)) {
+            if !found.slots.iter().any(|s| s.slot_id == slot.slot_id) {
+                slot.required = false;
+                found.slots.push(slot);
+            }
+        }
+    }
+    found
+}
+
+/// A follower's pool lines whose pool lists its members (the combat chassis's initial mods, a
+/// drone feat's feat): each an option slot of the members whose own gate includes the follower.
+fn member_list_slots(package: &SheetRulePackage, sf: &SfHeld) -> Vec<SfCreationSlotDto> {
+    let mut out = Vec::new();
+    for rule in held_rules(package, sf) {
+        let (None, Some(BonusTarget::Pool(pool)), SheetValue::Number(value)) = (&rule.offers, &rule.target, &rule.value) else { continue };
+        let count = count_of(package, sf, rule, value);
+        let members: Vec<&SheetRule> = pool_member_ids(package, pool)
+            .iter()
+            .filter_map(|id| package.rule(id))
+            .filter(|m| evaluate_applies(&m.applies, &sf.held, package, &sf.facts, ctx_of(sf, &m.id)).includes())
+            .collect();
+        if count <= 0 || members.is_empty() {
+            continue;
+        }
+        let mut options: Vec<SfOptionDto> = members.iter().map(|r| SfOptionDto { id: r.id.clone(), label: r.label.clone() }).collect();
+        options.sort_by(|a, b| a.label.cmp(&b.label).then(a.id.cmp(&b.id)));
+        out.push(SfCreationSlotDto {
+            slot_id: rule.id.clone(),
+            label: rule.label.clone(),
+            kind: "option".into(),
+            count: count as usize,
+            repeatable: members.iter().all(|m| m.repeatable),
+            options,
+            default_option_id: None,
+            required: false,
+        });
+    }
+    out
+}
+
+/// What one held set asks for. A follower's (`follower`) feat picks are its own: an offer from a
+/// feat pool is an option slot, not a pick of the master's feats dialog.
+fn discover_held(package: &SheetRulePackage, sf: &SfHeld, pool_counts_from: &BTreeMap<String, i64>, follower: bool) -> Discovery {
     let mut slots: Vec<SfCreationSlotDto> = Vec::new();
     let mut later: Vec<String> = Vec::new();
     let mut pools: BTreeMap<String, (i64, Vec<String>)> = BTreeMap::new();
@@ -507,7 +587,7 @@ pub(crate) fn discover(package: &SheetRulePackage, sf: &SfHeld, pool_counts_from
             continue;
         }
         match &offer.from {
-            OptionSet::Rules { pool, .. } if FEAT_POOLS.contains(&pool.as_str()) => {
+            OptionSet::Rules { pool, .. } if FEAT_POOLS.contains(&pool.as_str()) && !follower => {
                 feat_picks += count;
                 later.push(format!("{} ({count} {pool} pick{})", rule.label, if count == 1 { "" } else { "s" }));
             }
@@ -621,6 +701,21 @@ pub(crate) fn discover(package: &SheetRulePackage, sf: &SfHeld, pool_counts_from
                     repeatable: false,
                     options,
                     default_option_id: None,
+                    required: false,
+                });
+            }
+            // A follower's race (the mechanic's AI taken as a drone): the one race is preselected.
+            OptionSet::Races(races) => {
+                let options: Vec<SfOptionDto> =
+                    races.iter().filter_map(|id| package.rule(id)).map(|r| SfOptionDto { id: r.id.clone(), label: r.label.clone() }).collect();
+                slots.push(SfCreationSlotDto {
+                    slot_id: rule.id.clone(),
+                    label: rule.label.clone(),
+                    kind: "option".into(),
+                    count: count as usize,
+                    repeatable: false,
+                    default_option_id: (options.len() == 1).then(|| options[0].id.clone()),
+                    options,
                     required: false,
                 });
             }
@@ -1352,6 +1447,101 @@ pub(crate) mod tests {
         discover(package(), &sf, &pool_counts(package(), &sf))
     }
 
+    /// A mechanic whose AI is the drone is offered the drone's own picks (the chassis, the skill
+    /// unit, the drone feats, the drone mods, the initial proficiency), keyed by the drone's choosing
+    /// rules; the drone's feats do not join the master's feats count.
+    #[test]
+    fn a_mechanic_with_the_drone_is_offered_the_chassis_slot() {
+        let drone = crate::sf_drone_print::tests::mechanic_1_input();
+        let found = discover_in(&drone);
+        let ids: Vec<&str> = found.slots.iter().map(|s| s.slot_id.as_str()).collect();
+        let chassis = found.slots.iter().find(|s| s.slot_id == "core:companion_mod:drone").unwrap_or_else(|| panic!("no chassis slot in {ids:?}"));
+        assert_eq!(chassis.count, 1);
+        for option in ["combat", "hover", "stealth"] {
+            let id = format!("core:pool_option:drone_chassis_selection_{option}");
+            assert!(chassis.options.iter().any(|o| o.id == id), "{id} offered: {:?}", chassis.options);
+        }
+        for slot in ["core:companion_mod:drone#bonus1", "core:companion_mod:drone#bonus2", "core:companion_mod:drone#bonus3", "core:ability:drone"] {
+            assert!(ids.contains(&slot), "{slot} offered: {ids:?}");
+        }
+        let mut exocortex = drone.clone();
+        for feat in exocortex.chosen.selected_feats.iter_mut().filter(|f| f.ends_with("_drone")) {
+            *feat = "core:ability:mechanic_artificial_intelligence_exocortex".to_owned();
+        }
+        let plain = discover_in(&exocortex);
+        assert!(plain.slots.iter().all(|s| !s.slot_id.starts_with("core:companion_mod:")), "no drone, no drone slot");
+        let (build, _) = sf_adapter::build_from_input(package(), &drone).expect("builds");
+        let sf = sf_defense::held(package(), &build).expect("held");
+        let master = discover_held(package(), &sf, &pool_counts(package(), &sf), false);
+        assert_eq!(found.feat_picks, master.feat_picks, "the drone's feats are the drone's");
+        assert_eq!(found.auto_picks, master.auto_picks, "the drone's automatic picks are the drone's");
+    }
+
+    /// A drone mod the chosen chassis does not allow (the flight system on a combat drone below
+    /// 11th level) is not offered, and the save refuses it; an allowed mod is not refused.
+    #[test]
+    fn a_drone_mod_the_chassis_does_not_allow_blocks_the_save() {
+        let mechanic = |chassis: &str, drone_mod: &str| {
+            request(
+                "core:race:human",
+                "core:ability:themeless",
+                "core:class:mechanic",
+                None,
+                [0, 0, 0, 10, 0, 0],
+                vec![
+                    pick("core:ability:mechanic_class_feature_artificial_intelligence", "core:ability:mechanic_artificial_intelligence_drone"),
+                    pick("core:companion_mod:drone", &format!("core:pool_option:drone_chassis_selection_{chassis}")),
+                    pick("core:companion_mod:drone#bonus3", &format!("core:ability:drone_mod_{drone_mod}")),
+                ],
+            )
+        };
+        let refused = |r: &SfCreationRequest| preview(package(), r).0.problems.into_iter().filter(|p| p.id == REFUSED_CHOICE_NOT_OFFERED).collect::<Vec<_>>();
+        let allowed = mechanic("combat", "camera");
+        assert!(refused(&allowed).is_empty(), "{:?}", refused(&allowed));
+        let flying = mechanic("combat", "flight_system");
+        let problems = refused(&flying);
+        assert!(problems.iter().any(|p| p.claim_blocking && p.message.contains("drone_mod_flight_system")), "{problems:?}");
+        let root = tempdir("drone-mod").join("flying");
+        let created = create_at_root(package(), &root, &flying, "test".into()).expect("answers");
+        assert!(matches!(created, SfCreateResponse::Blocked { .. }), "{created:?}");
+        assert!(!root.exists(), "nothing saved");
+    }
+
+    /// Greater resistance is gated "greater taken < resistance taken": with resistance held it is
+    /// offered (its own pick does not count against its gate), and once held it offers the greater
+    /// resistance to the energy its resistance holds.
+    #[test]
+    fn a_drone_with_resistance_is_offered_greater_resistance_to_its_energy() {
+        let with = |mods: &[&str], energy: bool| {
+            let mut input = crate::sf_drone_print::tests::mechanic_1_input();
+            input.chosen.class_levels[0].level = 20;
+            let choices = &mut input.chosen.selected_choices;
+            choices.retain(|c| c.choice_set_id != "core:companion_mod:drone#bonus3");
+            choices.extend(mods.iter().map(|m| SelectedChoice { choice_set_id: "core:companion_mod:drone#bonus3".into(), selection_id: format!("core:ability:drone_mod_{m}") }));
+            if energy {
+                choices.push(SelectedChoice { choice_set_id: "core:ability:drone_mod_resistance".into(), selection_id: "core:ability:drone_resistance_acid".into() });
+            }
+            discover_in(&input)
+        };
+        let mods = |found: &Discovery| found.slots.iter().find(|s| s.slot_id == "core:companion_mod:drone#bonus3").map(|s| s.options.iter().map(|o| o.id.clone()).collect::<Vec<_>>()).unwrap_or_default();
+        assert!(!mods(&with(&["camera"], false)).contains(&"core:ability:drone_mod_greater_resistance".to_owned()), "no resistance, no greater resistance");
+        let found = with(&["resistance"], true);
+        assert!(mods(&found).contains(&"core:ability:drone_mod_greater_resistance".to_owned()), "{:?}", mods(&found));
+        let found = with(&["resistance", "greater_resistance"], true);
+        let ids: Vec<&str> = found.slots.iter().map(|s| s.slot_id.as_str()).collect();
+        let greater = found.slots.iter().find(|s| s.slot_id == "core:ability:drone_mod_greater_resistance").unwrap_or_else(|| panic!("no greater resistance slot in {ids:?}"));
+        assert_eq!(greater.options.iter().map(|o| o.id.as_str()).collect::<Vec<_>>(), ["core:ability:drone_greater_resistance_acid"]);
+        // Held, the pick stays among the mods slot's options, so the save keeps it and the slot can change it.
+        assert!(mods(&found).contains(&"core:ability:drone_mod_greater_resistance".to_owned()), "held greater resistance left the mods slot: {:?}", mods(&found));
+        let picks: Vec<SfPickDto> = ["resistance", "greater_resistance"]
+            .iter()
+            .map(|m| SfPickDto { slot_id: "core:companion_mod:drone#bonus3".into(), option_id: format!("core:ability:drone_mod_{m}") })
+            .collect();
+        let refused: Vec<String> =
+            pick_problems(&picks, &found.slots).into_iter().filter(|p| p.id == REFUSED_CHOICE_NOT_OFFERED).map(|p| p.message).collect();
+        assert!(refused.is_empty(), "the save refuses the held picks: {refused:?}");
+    }
+
     /// The technomancer's cache capacitor holds 1, 2 and 3 spells from 6th, 12th and 18th level (its
     /// progression variable reads the technomancer's level): each capacity is a slot whose one option is
     /// that spell slot, and a held spell slot is typed in.
@@ -1404,12 +1594,9 @@ pub(crate) mod tests {
         use codex::rules_core::character_input::SkillAllocation;
         use codex::rules_core::sheet_rule::{offer_requires, Applies, Expr, Granter};
 
-        /// The card that owns each gap verdict (`skill ranks` is a site kind, matched first). A
+        /// The card that owns each gap verdict. A
         /// card that closes its gaps strikes its line: a gap with no card then fails the census.
         const GAP_CARDS: &[(&str, &str)] = &[
-            ("skill ranks", "E6.5"),
-            ("cannot pick", "E6.4"),
-            ("cannot change", "E6.4"),
             ("gate not enforced", "E6.4"),
             ("count not enforced", "E6.4"),
         ];
@@ -1683,6 +1870,10 @@ pub(crate) mod tests {
                 if count_of(package, sf, rule, value) <= 0 {
                     return None;
                 }
+                // A follower's pool line whose pool lists its members is a slot of its own (`member_list_slots`).
+                if let Some(slot) = found.slots.iter().find(|s| s.slot_id == rule.id) {
+                    return Some(row("pool", "yes", changeable(&slot.slot_id), "yes", "yes", format!("{} option(s), count {}", slot.options.len(), slot.count)));
+                }
                 if FEAT_POOLS.contains(&pool.as_str()) {
                     return Some(row("feat pool", "yes", "yes", "yes", "yes", "feats are chosen in the feats dialog; the pool's count joins the feats count it refuses past"));
                 }
@@ -1782,7 +1973,7 @@ pub(crate) mod tests {
             // Each (slot, option) is branched once, from the first build that offers it.
             let mut tried: BTreeSet<(String, String)> = BTreeSet::new();
             let mut sites: BTreeMap<String, Row> = BTreeMap::new();
-            let (mut builds, mut refused) = (0usize, 0usize);
+            let (mut builds, mut refused, mut save_refused) = (0usize, 0usize, 0usize);
             while let Some((request, held)) = queue.pop_front() {
                 builds += 1;
                 assert!(builds <= MAX_BUILDS, "the branch walk passed {MAX_BUILDS} builds");
@@ -1800,11 +1991,53 @@ pub(crate) mod tests {
                         sites.entry(site).or_insert(r);
                     }
                 }
+                // The save check of this build's own picks (`pick_problems`' "not one of its options"). A pick the save refuses
+                // that the same build without it offers is a pick its slot drops once held: its site cannot be
+                // picked. A pick that needs the pick it replaced (a feat after its prerequisite) is refused rightly.
+                for slot in &found.slots {
+                    let picks: Vec<SfPickDto> = request.picks.iter().filter(|p| p.slot_id == slot.slot_id).cloned().collect();
+                    let offered = |id: &str| slot.options.iter().any(|o| o.id == id);
+                    for pick in picks.iter().filter(|p| slot.kind != TEXT_SLOT && !offered(&p.option_id)) {
+                        let mut without = request.clone();
+                        without.picks.retain(|p| p != pick);
+                        let drops_once_held = settle_at(package, &without, &held)
+                            .is_some_and(|(_, f, _)| f.slots.iter().any(|s| s.slot_id == slot.slot_id && s.options.iter().any(|o| o.id == pick.option_id)));
+                        println!("save refused\t{}\t{}\t{}", slot.slot_id, pick.option_id, if drops_once_held { "dropped once held" } else { "needs the pick it replaced" });
+                        if drops_once_held {
+                            save_refused += 1;
+                            let site = package.rule(&slot.slot_id).and_then(site_of).unwrap_or_else(|| slot.slot_id.clone());
+                            sites.insert(site, row(&slot.kind, "no", "no", "n/a", "yes", "the save refuses a pick this slot offers before it is held"));
+                        }
+                    }
+                }
+                // A follower's choices (the drone's), each read in the follower's own held set.
+                for follower in crate::sf_drone_print::follower_held(package, &sf).unwrap_or_default() {
+                    let counts = pool_counts(package, &follower);
+                    for rule in held_rules(package, &follower) {
+                        let Some(site) = site_of(rule) else { continue };
+                        if let Some(r) = classify(package, &follower, &found, &counts, &dialog, &BTreeSet::new(), rule) {
+                            sites.entry(site).or_insert(r);
+                        }
+                    }
+                }
                 for slot in found.slots.iter().filter(|s| s.kind == "option") {
                     for option in &slot.options {
                         if tried.insert((slot.slot_id.clone(), option.id.clone())) {
                             let mut child = request.clone();
-                            child.picks.retain(|p| p.slot_id != slot.slot_id);
+                            // A slot with room left takes one more pick (a drone's greater resistance
+                            // needs its resistance taken); a full slot's picks are replaced.
+                            if child.picks.iter().filter(|p| p.slot_id == slot.slot_id).count() >= slot.count {
+                                child.picks.retain(|p| p.slot_id != slot.slot_id);
+                            } else if child.picks.iter().any(|p| p.slot_id == slot.slot_id) {
+                                // An added pick may gate on the own choice of a pick already in the slot (greater
+                                // resistance to an energy needs resistance to it): each such empty choice takes its first option.
+                                let own_choices: BTreeSet<String> = child.picks.iter().filter(|p| p.slot_id == slot.slot_id).map(|p| p.option_id.clone()).collect();
+                                for other in found.slots.iter().filter(|s| s.kind == "option" && own_choices.contains(&s.slot_id)) {
+                                    if let Some(first) = other.options.first().filter(|_| !child.picks.iter().any(|p| p.slot_id == other.slot_id)) {
+                                        child.picks.push(SfPickDto { slot_id: other.slot_id.clone(), option_id: first.id.clone() });
+                                    }
+                                }
+                            }
                             child.picks.push(SfPickDto { slot_id: slot.slot_id.clone(), option_id: option.id.clone() });
                             queue.push_back((child, held.clone()));
                         }
@@ -1834,16 +2067,54 @@ pub(crate) mod tests {
 
             // The per-level choices every class gives, read from the creation, level-up and choices code.
             let mut level_rows: Vec<(String, Row)> = Vec::new();
+            // Skill ranks: `pick` reads the ranks the creation saves, `change` an edit through the choices
+            // path (the sheet's "Skill ranks" dialog), `count` the per-skill maximum refused on that path.
+            use crate::sf_choices::{apply as apply_choices, preview as preview_choices, SfChoicesDto};
+            use crate::sf_level_up::{SfSkillRanksDto, REFUSED_SKILL_RANKS};
+            let skills = skill_options(package, &[]);
+            let ranks_in = |skill: &str, ranks: i64| SfChoicesDto { skill_ranks: Some(vec![SfSkillRanksDto { skill: skill.to_owned(), ranks }]), ..SfChoicesDto::default() };
+            let over_maximum = |input: &CharacterInput| preview_choices(package, input).problems.iter().any(|p| p.id == REFUSED_SKILL_RANKS);
+            let yes_no = |b: bool| if b { "yes" } else { "no" };
             for class in &lists.classes {
-                let saved_at_creation = settle(package, &start(race0, theme0, class)).is_ok_and(|(_, _, input)| !input.chosen.skill_allocations.is_empty());
-                let mut ranks = row("skill ranks", if saved_at_creation { "yes" } else { "no" }, "no", "n/a", "yes", "creation saves no ranks; the level-up adds ranks (refused over the maximum); no screen edits them after");
+                let asked = SfCreationRequest { choices: Some(ranks_in(&skills[0].id, 1)), ..start(race0, theme0, class) };
+                let (shown, created) = preview(package, &asked);
+                let created = created.filter(|_| !shown.problems.iter().any(|p| p.id == REFUSED_SKILL_RANKS));
+                let pick = created.as_ref().is_some_and(|i| i.chosen.skill_allocations.iter().any(|a| a.skill_id == skills[0].id && a.ranks == 1));
+                let change = created.as_ref().is_some_and(|i| {
+                    let edited = apply_choices(i, &ranks_in(&skills[1].id, 1));
+                    edited.chosen.skill_allocations.iter().map(|a| (a.skill_id.as_str(), a.ranks)).eq([(skills[1].id.as_str(), 1)]) && !over_maximum(&edited)
+                });
+                let count = created.as_ref().is_some_and(|i| over_maximum(&apply_choices(i, &ranks_in(&skills[1].id, 2))));
+                let mut ranks = row("skill ranks", yes_no(pick), yes_no(change), "n/a", yes_no(count), "asked at creation and saved; the sheet's Skill ranks dialog edits them (the choices path); the level-up adds them; ranks in one skill above the character level are refused on each");
                 (ranks.root, ranks.level) = (format!("class {}", class.id), "1-20".to_owned());
                 level_rows.push((format!("{} skill ranks", class.id), ranks));
             }
             let mut feats = row("advancement feats", "yes", "yes", "yes", "yes", "the feats dialog checks prerequisites and repeats, and refuses a feat past the count (advancement, feat pools, the Custom tab's feat add)");
             (feats.root, feats.level) = ("character level".to_owned(), "1, 3, 5, ...".to_owned());
             level_rows.push(("character feats".to_owned(), feats));
-            let mut increases = row("ability increases", "yes", "no", "yes", "yes", "the level-up refuses an increase not due or not four different scores; no screen changes one after");
+            // Ability increases: a level-5 soldier built through the level-up, its increase changed through
+            // the choices path (`save_at_root`); `change` is `yes` only if the saved scores move.
+            let moved = {
+                use crate::sf_choices::{choices_of, save_at_root, SfChoicesDto, SfChoicesRequest, SfIncreaseDto};
+                let root = tempdir("sf-census-increase").join("soldier");
+                crate::sf_level_up::tests::create_seed("SF-Soldier-3", &root);
+                for level in 2..=5u8 {
+                    let four: Vec<String> = if level == 5 { ["STR", "DEX", "CON", "INT"].map(String::from).to_vec() } else { Vec::new() };
+                    crate::sf_level_up::tests::level_once(&root, "core:class:soldier", &BTreeMap::new(), &four);
+                }
+                let before = SavedCharacterStore::load(&root).expect("loads").character_input;
+                let changed = SfChoicesDto {
+                    class_picks: None,
+                    ability_increases: Some(vec![SfIncreaseDto { level: 5, abilities: ["STR", "DEX", "CON", "WIS"].map(String::from).to_vec() }]),
+                    ..choices_of(&before)
+                };
+                let request = SfChoicesRequest { character_id: "soldier".into(), saved_at: "2026-12-07T00:00:00Z".into(), choices: Some(changed) };
+                let saved = matches!(save_at_root(package, &root, &request), Ok(SfCreateResponse::Saved { .. }));
+                let after = SavedCharacterStore::load(&root).expect("loads").character_input;
+                std::fs::remove_dir_all(root.parent().expect("the temp folder")).ok();
+                saved && crate::sf_level_up::finals(&after) != crate::sf_level_up::finals(&before)
+            };
+            let mut increases = row("ability increases", "yes", yes_no(moved), "yes", "yes", "the level-up records each raised score and refuses an increase not due or not four different scores; the sheet's Ability increases picker changes one after, undoing it and replaying the later levels by the engine's step");
             (increases.root, increases.level) = ("character level".to_owned(), "5, 10, 15, 20".to_owned());
             level_rows.push(("character ability increases".to_owned(), increases));
 
@@ -1865,7 +2136,7 @@ pub(crate) mod tests {
                     r.kind, r.root, r.level, r.pick, r.change, r.gate, r.count, card.unwrap_or("NONE"), r.note
                 );
             }
-            println!("builds\t{builds}\trefused\t{refused}\tsites\t{}", sites.len() + level_rows.len());
+            println!("builds\t{builds}\trefused\t{refused}\tsave refused\t{save_refused}\tsites\t{}", sites.len() + level_rows.len());
             for (verdict, n) in &verdicts {
                 println!("verdict\t{verdict}\t{n}");
             }

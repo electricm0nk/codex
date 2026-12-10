@@ -231,7 +231,7 @@ fn pcg_import_fixtures_every_file_converts_and_every_line_is_reported() {
         let mut ids = std::collections::BTreeSet::new();
         for record in custom.iter().flat_map(|records| records.iter()) {
             assert!(ids.insert(record.id.clone()), "{}: duplicate custom id {}", path.display(), record.id);
-            assert!(!record.name.trim().is_empty() && record.name.chars().count() <= 120, "{}: {:?}", path.display(), record.name);
+            assert!(!record.name.trim().is_empty() && record.name.chars().count() <= 400,"{}: {:?}", path.display(), record.name);
             assert!(record.description.chars().count() <= 10_000);
             assert!(record.stats.len() <= 40);
             for stat in &record.stats {

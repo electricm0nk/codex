@@ -613,7 +613,9 @@ pub struct UnchainedSummonerFeatureRow {
     pub min_level: u8,
 }
 
-/// One `STATIC_CLASS_SPELL_LISTS` dispatch row, naming its list by table id.
+/// One `STATIC_CLASS_SPELL_LISTS` dispatch row, naming its list by table id. A class that casts
+/// from two lists (the Oracle reads the Cleric's and its own) has one row for each; a spell on both
+/// is the lower of its two levels.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(test, derive(schemars::JsonSchema))]
 pub struct ClassSpellListIndexRow {
@@ -1059,6 +1061,11 @@ rules_tables_registry! {
         "occult_adventures/psychic_spell_list/PSYCHIC_SPELL_LIST" => PhantomData::<(&'static str, u8)>;
         "occult_adventures/psychic_detective_spell_list/PSYCHIC_DETECTIVE_SPELL_LIST" => PhantomData::<(&'static str, u8)>;
         "occult_adventures/spiritualist_spell_list/SPIRITUALIST_SPELL_LIST" => PhantomData::<(&'static str, u8)>;
+        "apg/antipaladin_spell_list/ANTIPALADIN_SPELL_LIST" => PhantomData::<(&'static str, u8)>;
+        "apg/oracle_spell_list/ORACLE_SPELL_LIST" => PhantomData::<(&'static str, u8)>;
+        "crb/adept_spell_list/ADEPT_SPELL_LIST" => PhantomData::<(&'static str, u8)>;
+        "ultimate_magic/magus_spell_list/MAGUS_SPELL_LIST" => PhantomData::<(&'static str, u8)>;
+        "adventurers_guide/red_mantis_assassin_spell_list/RED_MANTIS_ASSASSIN_SPELL_LIST" => PhantomData::<(&'static str, u8)>;
         "monster_chassis/MONSTER_BOOKS" => PhantomData::<MonsterBookIndexRow>;
         "companion_chassis/COMPANION_BOOKS" => PhantomData::<CompanionBookIndexRow>;
     }

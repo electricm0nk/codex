@@ -183,9 +183,40 @@ function aSelectedRowIsMarkedAndItsPanelMountsUnderTheTables() {
   assert(sheet.includes('describe={(copy) => describeHeldEquipment({ characterId: props.characterId, copy })}'), 'the sheet reads the panel through the boundary');
 }
 
+/** Q-E1.7-7: the sheet's Gear tab shows a 150-character name whole, in a row that wraps: no cut, no ellipsis, no nowrap. */
+function aLongItemNameShowsWholeAndWraps() {
+  const noop = () => undefined;
+  const name = 'Long custom item name '.repeat(7).slice(0, 150);
+  const model = gearScreenModel([copyOf('Long', { name, baseName: name })], { perItem: [], containerLoads: [] });
+  const markup = renderToStaticMarkup(
+    createElement(GearPanels, {
+      model,
+      armorClass: null,
+      carriedLbs: null,
+      busy: false,
+      refusal: null,
+      onMove: noop,
+      onDrop: noop,
+      onSell: noop, loadSellPrice: async () => null,
+      onDiscard: noop,
+      onSets: { activate: noop, create: noop, rename: noop, remove: noop },
+      onCustomizeName: noop,
+      onCustomizeModifier: noop,
+    }),
+  );
+  const row = markup.slice(markup.indexOf('data-testid="gear-row-Long-0-0"'));
+  assert(row.includes(`>${name}<`), 'the row shows the whole name');
+  const rowStart = row.slice(0, row.indexOf(name));
+  assert(rowStart.includes('flex-wrap:wrap'), 'the row wraps');
+  for (const cut of ['nowrap', 'ellipsis', 'overflow:hidden']) {
+    assert(!rowStart.includes(cut), `nothing around the name cuts it (${cut})`);
+  }
+}
+
 everyFieldRendersTheDtoValueOrADash();
 aRenamedCopyShowsBothNames();
 aWeightlessContainerShowsTheWords();
 thePanelDoesNoArithmeticAndReusesTheCatalogDescriptionTest();
 aSelectedRowIsMarkedAndItsPanelMountsUnderTheTables();
+aLongItemNameShowsWholeAndWraps();
 console.log('GearDetail.test.ts: all assertions passed');
