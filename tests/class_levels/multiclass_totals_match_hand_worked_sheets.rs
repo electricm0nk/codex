@@ -76,7 +76,7 @@ struct Oracle {
     blocked_only_by: Option<(&'static str, &'static str)>,
 }
 
-const ORACLES: [Oracle; 5] = [
+const ORACLES: [Oracle; 15] = [
     Oracle {
         classes: &[("barbarian", 12), ("fighter", 1)],
         bab: 13,
@@ -133,6 +133,112 @@ const ORACLES: [Oracle; 5] = [
         total_saves: (5, 5, 7),
         hit_points: 59,
         skill_points_pf1: 16,
+        blocked_only_by: None,
+    },
+    // STC-47 E4.2: each class the member census refused at a level it has, beside Fighter 6
+    // (hand-worked before the fold first ran them; the sweep fixture's Con +2, Dex +2, Wis +1,
+    // Int +0). Fighter 6 alone: BAB 6; exact saves Fort 5, Ref 2, Will 2 (CRB p.55); hit points
+    // 10 + 5 x 6 (the non-rolling average) + 6 x Con 2 = 52; skill points 6 x 2 = 12. Each
+    // class adds its own 1st level: exact saves summed, floored once; its die's average + 2.
+    // Fighter 6 + unchained_barbarian 1: good Fort 5/2, poor Ref/Will 1/3; d12 average 7; 4 ranks (taken on Barbarian).
+    Oracle {
+        classes: &[("fighter", 6), ("unchained_barbarian", 1)],
+        bab: 7,
+        base_saves: (7, 2, 2),
+        total_saves: (9, 4, 3),
+        hit_points: 61,
+        skill_points_pf1: 16,
+        blocked_only_by: None,
+    },
+    // Fighter 6 + unchained_monk 1: good Fort/Ref 5/2, poor Will 1/3; full BAB; d10 average 6; 4 ranks.
+    Oracle {
+        classes: &[("fighter", 6), ("unchained_monk", 1)],
+        bab: 7,
+        base_saves: (7, 4, 2),
+        total_saves: (9, 6, 3),
+        hit_points: 60,
+        skill_points_pf1: 16,
+        blocked_only_by: None,
+    },
+    // Fighter 6 + unchained_rogue 1: good Ref 5/2, poor Fort/Will 1/3; 3/4 BAB +0; d8 average 5; 8 ranks.
+    Oracle {
+        classes: &[("fighter", 6), ("unchained_rogue", 1)],
+        bab: 6,
+        base_saves: (5, 4, 2),
+        total_saves: (7, 6, 3),
+        hit_points: 59,
+        skill_points_pf1: 20,
+        blocked_only_by: None,
+    },
+    // Fighter 6 + unchained_summoner 1: good Will 5/2, poor Fort/Ref 1/3; 3/4 BAB +0; d8 average 5; 2 ranks.
+    Oracle {
+        classes: &[("fighter", 6), ("unchained_summoner", 1)],
+        bab: 6,
+        base_saves: (5, 2, 4),
+        total_saves: (7, 4, 5),
+        hit_points: 59,
+        skill_points_pf1: 14,
+        blocked_only_by: None,
+    },
+    // Fighter 6 + exalted 1: declared poor Fort/Ref 2/3, good Will 1; BAB *3/4 +0; HD:8; STARTSKILLPTS:2.
+    Oracle {
+        classes: &[("fighter", 6), ("exalted", 1)],
+        bab: 6,
+        base_saves: (5, 2, 3),
+        total_saves: (7, 4, 4),
+        hit_points: 59,
+        skill_points_pf1: 14,
+        blocked_only_by: None,
+    },
+    // Fighter 6 + evangelist 1: declared poor Fort/Will 2/3, good Ref 1; BAB *3/4 +0; HD:8; STARTSKILLPTS:6.
+    Oracle {
+        classes: &[("fighter", 6), ("evangelist", 1)],
+        bab: 6,
+        base_saves: (5, 3, 2),
+        total_saves: (7, 5, 3),
+        hit_points: 59,
+        skill_points_pf1: 18,
+        blocked_only_by: None,
+    },
+    // Fighter 6 + ulfen_guard 1: declared good Fort/Will 1, poor Ref 2/3; full BAB; HD:10; STARTSKILLPTS:4.
+    Oracle {
+        classes: &[("fighter", 6), ("ulfen_guard", 1)],
+        bab: 7,
+        base_saves: (6, 2, 3),
+        total_saves: (8, 4, 4),
+        hit_points: 60,
+        skill_points_pf1: 16,
+        blocked_only_by: None,
+    },
+    // Fighter 6 + mammoth_rider 1: declared good Fort 1; Ref/Will convert as base poor 1/3; full BAB; HD:12; STARTSKILLPTS:4.
+    Oracle {
+        classes: &[("fighter", 6), ("mammoth_rider", 1)],
+        bab: 7,
+        base_saves: (6, 2, 2),
+        total_saves: (8, 4, 3),
+        hit_points: 61,
+        skill_points_pf1: 16,
+        blocked_only_by: None,
+    },
+    // Fighter 6 + pure_legion_enforcer 1: declared good Fort/Will 1, poor Ref 2/3; full BAB; HD:10; STARTSKILLPTS:4.
+    Oracle {
+        classes: &[("fighter", 6), ("pure_legion_enforcer", 1)],
+        bab: 7,
+        base_saves: (6, 2, 3),
+        total_saves: (8, 4, 4),
+        hit_points: 60,
+        skill_points_pf1: 16,
+        blocked_only_by: None,
+    },
+    // Fighter 6 + sentinel 1: good Fort 1 (the operator's ruling Q-6, 2026-12-09), declared poor
+    // Ref/Will 2/3; full BAB; HD:10; STARTSKILLPTS:2.
+    Oracle {
+        classes: &[("fighter", 6), ("sentinel", 1)],
+        bab: 7,
+        base_saves: (6, 2, 2),
+        total_saves: (8, 4, 3),
+        hit_points: 60,
+        skill_points_pf1: 14,
         blocked_only_by: None,
     },
 ];
@@ -205,6 +311,16 @@ fn sorcerer5_dragon_disciple3_computes_the_hand_worked_sheet() {
     check(&ORACLES[4]);
 }
 
+/// STC-47 E4.2: "there is no such thing as an unsupported mix". Fighter 6 plus each class the
+/// gate refused at a level it has (four Pathfinder Unchained classes, six prestige classes whose
+/// converted save formula is no PF1 form) computes the hand-worked sheet.
+#[test]
+fn fighter6_beside_each_formerly_refused_class_computes_the_hand_worked_sheet() {
+    for oracle in &ORACLES[5..] {
+        check(oracle);
+    }
+}
+
 /// A prestige class in a mix PRINTS its entry requirements (met or unmet), never
 /// claim-blocks on them.
 #[test]
@@ -254,23 +370,6 @@ fn a_mix_of_prestige_classes_only_states_the_game_rule() {
         "{:?}",
         receipt.computation.diagnostics
     );
-}
-
-/// Negative control: a class whose save progression is Unrecognized (Sentinel's
-/// converted Fortitude `classlevel+1/2`, F3a's named list) stays Blocked in a mix with
-/// a NAMED diagnostic -- never folded in as a poor save.
-#[test]
-fn an_unrecognized_save_shape_blocks_the_mix_by_name() {
-    let receipt = build_pilot_headless_receipt(&mix(&[("fighter", 6), ("sentinel", 1)]));
-    assert_eq!(receipt.status, HeadlessReceiptStatus::Blocked);
-    let named = receipt
-        .computation
-        .diagnostics
-        .iter()
-        .find(|d| d.id == "multiclass.save_shape.unrecognized")
-        .unwrap_or_else(|| panic!("{:?}", receipt.computation.diagnostics));
-    assert!(named.claim_blocking);
-    assert!(named.message.contains("class:sentinel") && named.message.contains("Fortitude"), "{}", named.message);
 }
 
 /// Weapon proficiency is a union: one class that grants the weapon decides it, whatever

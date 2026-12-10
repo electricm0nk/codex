@@ -22109,8 +22109,8 @@ mod tests {
     /// SD-36 F6c (a): Level Up names the engine's refusal on the option BEFORE Accept. For a
     /// Fighter 6, every prestige option is taken for real (the leveled build computed through
     /// `resolve_unified_pilot_snapshot`, what Accept runs): an option carries a blocker exactly
-    /// when the build is refused by the mix gate, and the blocked options are the six FS-15 prestige
-    /// classes, named `multiclass.save_shape.unrecognized`.
+    /// when the build is refused by the mix gate. Since STC-47 E4.2 no option is blocked: the last
+    /// one, Sentinel, folds its Fortitude as good by the operator's ruling Q-6 of 2026-12-09.
     #[test]
     #[ignore = "slow"]
     fn level_up_options_name_the_engines_mix_refusal_before_accept() {
@@ -22129,41 +22129,21 @@ mod tests {
             .collect();
         blocked.sort_by_key(|(id, _)| *id);
         let ids: Vec<&str> = blocked.iter().map(|(id, _)| *id).collect();
-        assert_eq!(
-            ids,
-            vec![
-                "class:evangelist",
-                "class:exalted",
-                "class:mammoth_rider",
-                "class:pure_legion_enforcer",
-                "class:sentinel",
-                "class:ulfen_guard",
-            ],
-            "the prestige options carrying a blocker are the six FS-15 classes"
-        );
+        assert_eq!(ids, Vec::<&str>::new(), "no prestige option carries a blocker");
         for (id, blocker) in &blocked {
             assert_eq!(blocker.id, "multiclass.save_shape.unrecognized", "{id}");
             assert_eq!(blocker.summary, "save progression in the source data matches no PF1 form", "{id}");
             assert!(blocker.message.contains(*id), "{id}: {}", blocker.message);
         }
         assert!(options.advance.iter().all(|o| o.blocker.is_none()), "{:?}", options.advance);
-        // The four Pathfinder Unchained classes: no class table and no converted chassis record
-        // states their saves, so the mix gate refuses them by name (`a_class_with_no_table_and_no_record_is_named_unknown`).
+        // The four Pathfinder Unchained classes fold the saves their own chassis rows state
+        // (`an_unchained_class_folds_the_save_shape_its_own_rows_state`): no base option is refused.
         let base_blocked: Vec<(&str, &str)> = options
             .add_base
             .iter()
             .filter_map(|o| o.blocker.as_ref().map(|b| (o.class_id.as_str(), b.id.as_str())))
             .collect();
-        assert_eq!(
-            base_blocked,
-            vec![
-                ("class:unchained_barbarian", "multiclass.save_shape.unknown"),
-                ("class:unchained_monk", "multiclass.save_shape.unknown"),
-                ("class:unchained_rogue", "multiclass.save_shape.unknown"),
-                ("class:unchained_summoner", "multiclass.save_shape.unknown"),
-            ],
-            "base classes a Fighter 6 cannot add"
-        );
+        assert_eq!(base_blocked, Vec::<(&str, &str)>::new(), "base classes a Fighter 6 cannot add");
 
         // Accept, for real, for every option in every group.
         let every: Vec<(&str, Option<&LevelUpBlockerDto>)> = options
@@ -22214,7 +22194,7 @@ mod tests {
             options.add_prestige.len(),
             refused_other.len()
         );
-        assert_eq!(refused_named, 10, "6 FS-15 prestige + 4 Unchained base classes");
+        assert_eq!(refused_named, 0, "no option is refused by the mix gate");
     }
 
     struct LevelUpOptionProbe<'a> {

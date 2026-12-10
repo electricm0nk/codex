@@ -1,0 +1,163 @@
+{
+  "card": "E4.2",
+  "run": "B3",
+  "sha": "fd6815d6de",
+  "rows": [
+    {
+      "stage": "red",
+      "cmd": "scripts/run_tests.sh -- cargo test --locked --lib -- rules_core::pilot_compute::multiclass_fold::tests::",
+      "exit": 101,
+      "passed": "test result: FAILED. 10 passed; 2 failed; 1 ignored",
+      "host": "guest test-01",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e4.2/logs/red.log",
+      "sha": "acd95bbe53"
+    },
+    {
+      "stage": "green",
+      "cmd": "scripts/run_tests.sh -- cargo test --locked --lib -- rules_core::pilot_compute::multiclass_fold::tests::",
+      "exit": 0,
+      "passed": "test result: ok. 12 passed; 0 failed; 1 ignored",
+      "host": "guest test-01",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e4.2/logs/green-fast.log",
+      "sha": "da9f97c8fd (content of ba05711f00)"
+    },
+    {
+      "stage": "green",
+      "cmd": "scripts/run_tests.sh -- cargo test --locked --test class_levels -- multiclass_totals_match_hand_worked_sheets",
+      "exit": 0,
+      "passed": "test result: ok. 11 passed; 0 failed; 1 ignored",
+      "host": "guest test-01",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e4.2/logs/handworked.log",
+      "sha": "da9f97c8fd (content of ba05711f00)"
+    },
+    {
+      "stage": "acceptance",
+      "cmd": "RUN_TESTS_GUESTS= scripts/run_tests.sh -- env MULTICLASS_MEMBERS_OUT=<lane>/docs/stc/stc-47-pcgen-import/artifacts/epic_4/e4.2/multiclass-members.tsv cargo test --locked --lib -- --ignored --exact rules_core::pilot_compute::multiclass_fold::tests::every_census_class_at_levels_1_to_20_is_asked_whether_it_joins_a_two_class_mix --nocapture",
+      "exit": 0,
+      "passed": "test result: ok. 1 passed; 0 failed",
+      "host": "local (writes the TSV)",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e4.2/logs/census.log",
+      "sha": "da9f97c8fd (content of ba05711f00)"
+    },
+    {
+      "stage": "wire",
+      "cmd": "RUN_TESTS_GUESTS= scripts/run_tests.sh -- bash -c 'cd apps/desktop/src-tauri && CODEX_REPO_ROOT=<lane> CODEX_WRITE_F4C_WIRE=1 cargo test --locked -- --include-ignored character_hub::tests::level_up_options_name_the_engines_mix_refusal_before_accept character_hub::tests::list_class_roster_wire_ --nocapture'",
+      "exit": 0,
+      "passed": "test result: ok. 2 passed; 0 failed",
+      "host": "local (rewrites the wire)",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e4.2/logs/hubwire.log",
+      "sha": "da9f97c8fd (content of ba05711f00)"
+    },
+    {
+      "stage": "clippy",
+      "cmd": "cargo clippy --locked --tests (root); cd apps/desktop/src-tauri && cargo clippy --locked --tests",
+      "exit": 0,
+      "passed": "0 warning/error lines in each",
+      "host": "local",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e4.2/logs/clippy-root.log, /home/ubuntu/cargo-target/stc47-handoff/B3/e4.2/logs/clippy-desktop.log",
+      "sha": "c4b5af5490 content"
+    },
+    {
+      "stage": "script",
+      "cmd": "python3 scripts/tests/test_declared_prestige_save_shapes.py",
+      "exit": 0,
+      "passed": "Ran 7 tests ... OK",
+      "host": "local",
+      "log": "(terminal)",
+      "sha": "ba05711f00"
+    },
+    {
+      "stage": "verify",
+      "cmd": "scripts/run_tests.sh -- cargo test --locked --no-fail-fast -p codex",
+      "exit": 0,
+      "passed": "17 suites, 6978 passed, 0 failed (lib: test result: ok. 3293 passed; 0 failed; 55 ignored)",
+      "host": "guest test-01",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e4.2/logs/verify-root.log",
+      "sha": "fd6815d6de"
+    },
+    {
+      "stage": "verify",
+      "cmd": "scripts/run_tests.sh -- bash -c 'cd apps/desktop/src-tauri && cargo test --locked --no-fail-fast'",
+      "exit": 0,
+      "passed": "6 suites, 1593 passed, 0 failed",
+      "host": "guest test-01",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e4.2/logs/verify-desktop.log",
+      "sha": "fd6815d6de"
+    },
+    {
+      "stage": "verify",
+      "cmd": "bash scripts/verify.sh --quick",
+      "exit": 0,
+      "passed": "passed: 44, RESULT: PASS (frontend-test 231/231 files; class-census prestige_mix_computed=73)",
+      "host": "guest test-01",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e4.2/logs/verify-quick.log",
+      "sha": "fd6815d6de"
+    },
+    {
+      "stage": "screen",
+      "cmd": "RUN_DESKTOP_AGENT=stc47-e4.2-B3 CODEX_REPO_ROOT=<lane> node scripts/ui-smoke/run.mjs --only level-up-fighter6-blockers-and-labels",
+      "exit": 0,
+      "passed": "1/1 green",
+      "host": "local",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e4.2/logs/smoke.log",
+      "sha": "fd6815d6de"
+    }
+  ],
+  "fix_rows": [
+    {
+      "stage": "fix-red",
+      "cmd": "cargo test --locked --lib -p codex a_conflicting_or_missing_save_declaration",
+      "exit": 101,
+      "passed": "error[E0425]: cannot find function `multiclass_member_with` in this scope",
+      "host": "local",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e4.2/logs/fix/red.log",
+      "sha": "8198358249 + uncommitted test"
+    },
+    {
+      "stage": "fix-green",
+      "cmd": "cargo test --locked --lib -p codex multiclass_fold",
+      "exit": 0,
+      "passed": "test result: ok. 13 passed; 0 failed; 1 ignored",
+      "host": "local",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e4.2/logs/fix/green.log",
+      "sha": "2fea5890c4 (pre-commit tree)"
+    },
+    {
+      "stage": "fix-mutant",
+      "cmd": "conflict folded as poor, then cargo test --locked --lib -p codex a_conflicting_or_missing_save_declaration",
+      "exit": 101,
+      "passed": "test result: FAILED. 0 passed; 1 failed",
+      "host": "local",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e4.2/logs/fix/mutant.log",
+      "sha": "mutant, reverted"
+    },
+    {
+      "stage": "fix-clippy",
+      "cmd": "cargo clippy --locked --tests -p codex",
+      "exit": 0,
+      "passed": "0 warning/error lines",
+      "host": "local",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e4.2/logs/fix/clippy.log",
+      "sha": "2fea5890c4 (pre-commit tree)"
+    },
+    {
+      "stage": "fix-verify",
+      "cmd": "scripts/run_tests.sh -- cargo test --locked --no-fail-fast -p codex",
+      "exit": 0,
+      "passed": "17 test result lines, 0 FAILED; 6979 passed (awk sum)",
+      "host": "guest test-01",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e4.2/logs/fix/verify-root.log",
+      "sha": "2fea5890c4"
+    },
+    {
+      "stage": "fix-verify",
+      "cmd": "bash scripts/verify.sh --quick",
+      "exit": 0,
+      "passed": "RESULT: PASS, 44 PASS stages",
+      "host": "local",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e4.2/logs/fix/verify-quick.log",
+      "sha": "2fea5890c4"
+    }
+  ],
+  "fix_sha": "2fea5890c4"
+}
