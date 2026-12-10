@@ -1519,7 +1519,7 @@ Profession.
 
 ### E4.13n3 — Q-E1.7-7: a player-made item keeps its whole name; the sheet wraps it
 
-Tier `opus`; cargo all; lane `ingest`; run B; tokens `map`, `adapter`, `sheet`, `diff` (fold). **Depends on:** E4.9.
+Tier `opus`; cargo all; lane `ingest`; run B; tokens `map`, `adapter`, `sheet`, `print`, `diff` (fold; D-35). **Depends on:** E4.9.
 Split from STC-45 E4.13n (`decisions.md §4.2`). Scout plan: `../stc-45-abilities-feedback/artifacts/epic_4/scout/E4.13n.md`.
 
 Ruling (`decisions.md §2.5`): a player-made item's name is not cut at 120 characters; the sheet wraps a long name.

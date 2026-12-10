@@ -1,5 +1,6 @@
-import { useState, type CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { loadSavedCharacterDetail, type LoadSavedCharacterResponse } from '../boundary/loadSavedCharacterDetail';
+import { loadCharacterCustom } from '../boundary/characterCustom';
 import { loadSystemMarketState, type MarketShellStateDto } from '../boundary/systemMarket';
 import { addAbilitySelection, removeAbilitySelection } from '../boundary/abilities';
 import { AbilitiesTab } from './AbilitiesTab';
@@ -13,6 +14,7 @@ import { STARFINDER_MARKET_CATEGORIES, SystemMarketDialog } from './SystemMarket
 import { MarketButton } from './MarketButton';
 import { PrintDialog } from './PrintDialog';
 import { SheetFrame } from './SheetFrame';
+import type { CharacterCustom, CustomRecord } from './customModel';
 import { buildStarfinderSheet, type StarfinderSheetCell, type StarfinderSheetSection } from './starfinderSheetModel';
 
 /**
@@ -32,6 +34,9 @@ import { buildStarfinderSheet, type StarfinderSheetCell, type StarfinderSheetSec
  * "Abilities" opens the Abilities tab with the sub-tabs the engine serves a Starfinder character
  * (Class Features: `ability_budget::SubTab::of_system`); Add and Remove go to the engine's commands,
  * whose refusal is shown word for word, and the sheet re-reads after a save.
+ * "Player-made items" lists the character's `custom.json` equipment (an imported character's own items,
+ * read with `load_character_custom`), each whole name in a cell that wraps, with its description; the
+ * print's block of that name reads the same records.
  */
 export function StarfinderCharacterSheet(props: {
   detail: LoadSavedCharacterResponse;
@@ -50,6 +55,9 @@ export function StarfinderCharacterSheet(props: {
   const [abilitiesOpen, setAbilitiesOpen] = useState(false);
   const sheet = buildStarfinderSheet(detail);
   const characterId = detail.summary.characterId;
+  const [playerMadeItems, setPlayerMadeItems] = useState<CustomRecord[]>([]);
+
+  useEffect(() => startPlayerMadeItemsLoad(characterId, loadCharacterCustom, setPlayerMadeItems, setStatus), [characterId]);
 
   async function reread(done: string) {
     try {
@@ -215,6 +223,8 @@ export function StarfinderCharacterSheet(props: {
         </div>
       )}
 
+      <PlayerMadeItemsList items={playerMadeItems} />
+
       <RulesAndFeaturesSection lines={sheet.sheetLines} unavailableReason={sheet.sheetRulesUnavailableReason} />
         </>
       }
@@ -277,5 +287,46 @@ function Value(props: { cell: StarfinderSheetCell }) {
     <span data-sf-row={props.cell.rowId} data-testid={props.cell.rowId} title={props.cell.detail} style={{ color: 'var(--color-accent)', fontSize: '0.95rem', fontWeight: 800 }}>
       {props.cell.value}
     </span>
+  );
+}
+
+/**
+ * Starts the read of a character's player-made items (its `custom.json` equipment): `show` gets the
+ * records, `fail` the status line of a failed read. Returns the cancel the sheet calls when it closes.
+ */
+export function startPlayerMadeItemsLoad(
+  characterId: string,
+  load: (characterId: string) => Promise<CharacterCustom>,
+  show: (items: CustomRecord[]) => void,
+  fail: (message: string) => void,
+): () => void {
+  let cancelled = false;
+  load(characterId)
+    .then((custom) => {
+      if (!cancelled) show(custom.equipment);
+    })
+    .catch((cause: unknown) => {
+      if (!cancelled) fail(`The player-made items did not load: ${cause instanceof Error ? cause.message : String(cause)}`);
+    });
+  return () => {
+    cancelled = true;
+  };
+}
+
+/** The Starfinder sheet's "Player-made items": each whole name in a cell that wraps, its description under it; none, nothing. */
+export function PlayerMadeItemsList(props: { items: CustomRecord[] }) {
+  if (props.items.length === 0) return null;
+  return (
+    <section data-testid="sf-sheet-player-made-items" aria-label="Player-made items" style={{ border: '1px solid var(--color-border)', borderRadius: 8, marginTop: '1rem', padding: '0.75rem' }}>
+      <p style={{ color: 'var(--color-text-muted)', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.04em', margin: '0 0 0.5rem', textTransform: 'uppercase' }}>Player-made items</p>
+      <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+        {props.items.map((item) => (
+          <li key={item.id} style={{ margin: '0 0 0.4rem' }}>
+            <span style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, overflowWrap: 'anywhere', whiteSpace: 'normal' }}>{item.name}</span>
+            {item.description === '' ? null : <span style={{ color: 'var(--color-text-muted)', display: 'block', fontSize: '0.8rem', whiteSpace: 'pre-wrap' }}>{item.description}</span>}
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

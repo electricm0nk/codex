@@ -2041,6 +2041,11 @@ impl<'a> Evaluator<'a> {
             if !base_state && !self.rule_counts_as_held(&c.rule_id) {
                 continue;
             }
+            // A not-yet-held candidate's own contribution counts only to a var it declares itself:
+            // its gate reads the character before the pick ("taken < 1" reads 0, not its own 1).
+            if !base_state && !self.held.holds_itself(&c.rule_id) && !table.declared_by.contains(&c.rule_id) {
+                continue;
+            }
             let holder = self.held.rules.get(&c.rule_id).cloned().unwrap_or_default();
             let mut inner = Evaluator::new(
                 self.package,
@@ -2725,10 +2730,21 @@ pub fn offer_open(package: &SheetRulePackage, held: &HeldSet, facts: &CharacterF
 /// Whether the held `chooser`'s offer may take `option`: the option set selects it, and the set's
 /// own condition (`requires`) and the option's own gate (`applies`) include this character,
 /// evaluated as the option (the test the held set's choice step applies before it holds a pick).
+/// An option already held is tested the same way, as the candidate it was before its pick, so a
+/// saved pick stays offered (its own +1 to a "taken < 1" var another rule declares does not count).
 pub fn offer_option_includes(package: &SheetRulePackage, held: &HeldSet, facts: &CharacterFacts, chooser: &SheetRule, option: &SheetRule) -> bool {
     let Some(offer) = chooser.offers.as_ref() else { return false };
     let via = held.rules.get(&chooser.id).cloned().unwrap_or_default();
     let ctx = EvalContext { holder_class: via.holder_class, spell_level: via.spell_level.unwrap_or(0), item_tags: Vec::new() };
+    let before_pick;
+    let held = if held.rules.contains_key(&option.id) {
+        let mut h = held.clone();
+        h.rules.remove(&option.id);
+        before_pick = h;
+        &before_pick
+    } else {
+        held
+    };
     let self_ev = Evaluator::new(package, held, facts, ctx).evaluating(&option.id);
     offer_selects(offer, option) && self_ev.applies(&offer_requires(offer)).includes() && self_ev.applies(&option.applies).includes()
 }
@@ -3495,6 +3511,73 @@ mod evaluate_tests {
         let facts0 = CharacterFacts { level: 1, class_levels: vec![], ..Default::default() };
         let held0 = held_set(&package, &seed0, &facts0);
         assert!(!held0.holds("core_rulebook:class_feature:self_gated"));
+    }
+
+    /// An option gated "taken < 1" on a var ANOTHER rule declares, to which the option only
+    /// contributes +1 (real shape: a drone mod whose gate reads a "greater taken" var the default
+    /// ability declares). While the option is tested before it is held, its own +1 must not count:
+    /// the gate reads the character before the pick (0 < 1), so the option is offered and held.
+    #[test]
+    fn a_candidate_option_does_not_count_its_own_contribution_to_a_var_it_does_not_declare() {
+        let mut package = SheetRulePackage::new();
+        let mut declarer = rule_with_value(SheetValue::Text);
+        declarer.id = "core_rulebook:class_feature:declarer".into();
+        declarer.granted_by = vec![Grant { by: Granter::Class { id: "fighter".into(), at_level: 1 }, when: Applies::Always }];
+        declarer.offers = Some(Choice { id: "core_rulebook:class_feature:declarer".into(), count: Expr::Const(1), from: OptionSet::Rules { pool: "special_ability".into(), tags: vec![], requires: Applies::Always } });
+        package.insert_rule(declarer);
+        let mut option = rule_with_value(SheetValue::Text);
+        option.id = "core_rulebook:class_feature:taken_once".into();
+        option.applies = Applies::Compare { lhs: Expr::Var("vtaken".into()), op: Cmp::Lt, rhs: Expr::Const(1) };
+        package.insert_rule(option);
+        package.insert_var(VarTable {
+            var: "vtaken".into(),
+            label: String::new(),
+            declared_by: vec!["core_rulebook:class_feature:declarer".into()],
+            contributions: vec![VarContribution { rule_id: "core_rulebook:class_feature:taken_once".into(), expr: Expr::Const(1), bonus_type: None, when: Applies::Always }],
+            provenance: VarProvenance::default(),
+        });
+        package.finish();
+        let seed = HeldSeed { classes: vec![("fighter".into(), 1)], ..Default::default() };
+        let mut facts = CharacterFacts { level: 1, class_levels: vec![("fighter".into(), 1)], ..Default::default() };
+        let held = held_set(&package, &seed, &facts);
+        let chooser = package.rule("core_rulebook:class_feature:declarer").unwrap();
+        let option = package.rule("core_rulebook:class_feature:taken_once").unwrap();
+        assert!(offer_option_includes(&package, &held, &facts, chooser, option), "the option's own +1 to a var it does not declare counted toward its own gate (1 < 1)");
+        facts.choices.insert("core_rulebook:class_feature:declarer".into(), vec![("core_rulebook:class_feature:taken_once".into(), "Taken once".into())]);
+        let held = held_set(&package, &seed, &facts);
+        assert!(held.holds("core_rulebook:class_feature:taken_once"), "the picked option is held");
+    }
+
+    /// The same shape once the option is held: re-checked for its slot (the save, a change of the
+    /// pick), the option reads the character before its pick, so it stays offered (0 < 1, not 1 < 1).
+    #[test]
+    fn a_held_option_stays_offered_by_its_gate_read_before_its_pick() {
+        let mut package = SheetRulePackage::new();
+        let mut declarer = rule_with_value(SheetValue::Text);
+        declarer.id = "core_rulebook:class_feature:declarer".into();
+        declarer.granted_by = vec![Grant { by: Granter::Class { id: "fighter".into(), at_level: 1 }, when: Applies::Always }];
+        declarer.offers = Some(Choice { id: "core_rulebook:class_feature:declarer".into(), count: Expr::Const(1), from: OptionSet::Rules { pool: "special_ability".into(), tags: vec![], requires: Applies::Always } });
+        package.insert_rule(declarer);
+        let mut option = rule_with_value(SheetValue::Text);
+        option.id = "core_rulebook:class_feature:taken_once".into();
+        option.applies = Applies::Compare { lhs: Expr::Var("vtaken".into()), op: Cmp::Lt, rhs: Expr::Const(1) };
+        package.insert_rule(option);
+        package.insert_var(VarTable {
+            var: "vtaken".into(),
+            label: String::new(),
+            declared_by: vec!["core_rulebook:class_feature:declarer".into()],
+            contributions: vec![VarContribution { rule_id: "core_rulebook:class_feature:taken_once".into(), expr: Expr::Const(1), bonus_type: None, when: Applies::Always }],
+            provenance: VarProvenance::default(),
+        });
+        package.finish();
+        let seed = HeldSeed { classes: vec![("fighter".into(), 1)], ..Default::default() };
+        let mut facts = CharacterFacts { level: 1, class_levels: vec![("fighter".into(), 1)], ..Default::default() };
+        facts.choices.insert("core_rulebook:class_feature:declarer".into(), vec![("core_rulebook:class_feature:taken_once".into(), "Taken once".into())]);
+        let held = held_set(&package, &seed, &facts);
+        assert!(held.holds("core_rulebook:class_feature:taken_once"), "the picked option is held");
+        let chooser = package.rule("core_rulebook:class_feature:declarer").unwrap();
+        let option = package.rule("core_rulebook:class_feature:taken_once").unwrap();
+        assert!(offer_option_includes(&package, &held, &facts, chooser, option), "the held option's own +1 closed its own slot (1 < 1)");
     }
 
     /// SD-36 Epic F1 merge-readiness blocker 3: two DIFFERENT rule ids that are both held and

@@ -1,0 +1,69 @@
+{
+ "lens": "criterion",
+ "card": "E6.4a",
+ "run": "B3",
+ "read_sha": {
+  "origin/stc47/e6.4a": "8814ddf8bb9be49d70621f87752f9efc254bb367",
+  "origin/tranche-47": "a516dffeb3e40dda7f53a4163418251fb58592f1"
+ },
+ "refuted": true,
+ "points": [
+  {
+   "id": 1,
+   "severity": "blocking",
+   "claim": "16 of 16 drone rows closed: each pick is offered, saved and changed (receipt B3 'Population: 16 closed'; card title 'offered, saved and changed').",
+   "evidence": "Greater resistance, once picked, is refused at the save. Its gate is All[level>=11, Var vd79a53344db7e250 ('Greater Resistance Taken', declared_by core:ability:default, +1 from drone_mod_greater_resistance) Lt Var vb99e6b6b34e5df99]. D-36's skip in Evaluator::var (sheet_rule.rs:2042) applies only while the rule is NOT held (!holds_itself). With resistance and greater resistance both picked, greater resistance is held, so its own +1 counts: 1 < 1 is false. discover_held filters the drone-mods slot's options with offer_option_includes against that held set (sf_creation.rs:606), so greater resistance drops out of the slot's options. preview then runs pick_problems(&request.picks, &found.slots) (sf_creation.rs:917), which pushes REFUSED_CHOICE_NOT_OFFERED '<slot>: core:ability:drone_mod_greater_resistance is not one of its options' (sf_creation.rs:~845, claim_blocking). create_at_root refuses the build. The choices dialog (sf_choices.rs:501,520,529) uses the same discover and pick_problems, so the pick cannot be kept or changed either. The receipt names this mechanism itself (B3 'Does not cover (2)': 're-checking a held greater resistance against its own gate reads 1 < 1') and dismisses it with 'the save check of a held pick is not this rule'. The code says it is that rule.",
+   "command": "git show origin/stc47/e6.4a:src/rules_core/sheet_rule.rs | sed -n 2030,2050p; git show origin/stc47/e6.4a:apps/desktop/src-tauri/src/sf_creation.rs | sed -n '600,607p;816,850p;910,920p'; git show origin/stc47/e6.4a:data/starfinder-1e/sheet_rules/core/ability/drone_mod_greater_resistance.json; git show origin/stc47/e6.4a:data/starfinder-1e/sheet_rules/_vars/vd79a53344db7e250.json",
+   "status": "PLAUSIBLE (code read; no cargo in this stage). Decisive check for the fix stage: preview(package, request with #bonus3 picks [resistance, greater_resistance] + resistance energy + greater energy) must have no REFUSED_CHOICE_NOT_OFFERED problem."
+  },
+  {
+   "id": 2,
+   "severity": "blocking",
+   "claim": "The new desktop test a_drone_with_resistance_is_offered_greater_resistance_to_its_energy proves the row closed.",
+   "evidence": "Case 2 (resistance only) checks that the mods slot offers greater resistance. Case 3 (both held) checks only the greater-resistance energy slot. It does not check that the mods slot still offers the held greater resistance, and it does not check that preview or create accepts the build. Point 1 says both would fail. The receipt also says the test's RED 'was not run separately' (TDD rule).",
+   "command": "git show origin/stc47/e6.4a:apps/desktop/src-tauri/src/sf_creation.rs | sed -n 1510,1535p"
+  },
+  {
+   "id": 3,
+   "severity": "blocking",
+   "claim": "The Starfinder census at 0 'cannot pick' E6.4 rows proves the 16 sites are offered, changeable and gated.",
+   "evidence": "For the greater-resistance site, 'pick yes' means the record is held and its own energy slot is offered (classify; settle_at uses compose_input + build_from_input). The census never runs preview or pick_problems on a build that holds the pick, so a save refusal cannot show up. The row reads ok under exactly the failure in point 1. The awk count = 0 does reproduce (0 of 286 census lines; 285 sites plus the header line).",
+   "command": "awk -F'\\t' '$1==\"census\" && $10==\"cannot pick\" && $11==\"E6.4\"' $HAND/logs/census3.log | awk 'END{print NR}'; git show origin/stc47/e6.4a:apps/desktop/src-tauri/src/sf_creation.rs | sed -n 1760,1800p"
+  },
+  {
+   "id": 4,
+   "severity": "minor",
+   "claim": "Desktop suite at a34e96716b: 7 suites, packaged_resources 2 passed.",
+   "evidence": "$HAND/logs/desktop.log has 6 'test result:' lines (1592 passed, 0 failed, 0 FAILED lines). packaged_resources has a 'Running' line but no result line of its own; the last result line (2 passed, 1 ignored) follows old_save_loads_unchanged's two tests. results.tsv gives desktop rc=0, so the run passed. The per-suite figure for packaged_resources is not in the log.",
+   "command": "grep -a 'Running\\|^test result' $HAND/logs/desktop.log; awk '/^test result:/{n++;p+=$4} END{print n,p}' $HAND/logs/desktop.log"
+  },
+  {
+   "id": 5,
+   "severity": "minor",
+   "claim": "Root sweep at 76a297898c, exit 0.",
+   "evidence": "The log does reproduce 17 result lines, 6970 passed, 0 failed, 0 FAILED lines. But results.tsv has no rc row for root (only 'root\\twaited=0'), so the exit code is not on file.",
+   "command": "cat $HAND/results.tsv; awk '/^test result:/{n++;p+=$4;f+=$6} /test result: FAILED/{F++} END{print n,p,f,F+0}' $HAND/logs/root.log"
+  },
+  {
+   "id": 6,
+   "severity": "info",
+   "claim": "Acceptance clause 2 holds.",
+   "evidence": "At origin/stc47/e6.4a the STC-47 census TSV still counts 16 'cannot pick' E6.4 rows. The fold writes that file, so this is expected by design. It cannot pass honestly while point 1 stands: the census would still read 0 rows even though the pick is not saveable.",
+   "command": "git show origin/stc47/e6.4a:docs/stc/stc-47-pcgen-import/artifacts/epic_6/sf-choice-census.tsv | awk -F'\\t' 'NR>1 && $10==\"E6.4\" && $9==\"cannot pick\"' | awk 'END{print NR}'"
+  }
+ ],
+ "reproduced_ok": [
+  "engine RED: red2.log 'test result: FAILED. 0 passed; 1 failed' on the named test (red.log was a disk-full abort)",
+  "lead RED: STC-45 tsv 16 rows -> exit 1",
+  "census3: 0 E6.4 cannot-pick of 286 census lines; builds 1300 refused 2",
+  "crates 180 lines 1881 passed 0 failed",
+  "pfcensus_root 41 passed; pfcensus_desktop 1 passed",
+  "parity desktop 13 passed; ingest 7 passed",
+  "D-36 change narrow: the new skip fires only when evaluating_self==contributor and contributor not held and not a declarer"
+ ],
+ "not_checked": [
+  "no cargo run in this stage (read-only)",
+  "the parity dump set compare (8859 rows)",
+  "name and package guards were not re-run"
+ ]
+}

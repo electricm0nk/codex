@@ -47,20 +47,21 @@ mod tests {
     }
 
     #[test]
-    fn union_of_the_two_source_lists_has_300_distinct_keys() {
-        assert_eq!(union_keys().len(), 300);
+    fn union_of_the_two_source_lists_counts_its_distinct_keys() {
+        // STC-47 E4.1: the list carries every held book's rows (class/spell census), not only CRB/APG/ACG.
+        assert_eq!(union_keys().len(), 586);
     }
 
     #[test]
-    fn exactly_85_keys_are_on_both_source_lists() {
+    fn the_keys_on_both_source_lists_are_counted() {
         let druid_keys: BTreeSet<&str> = DRUID_SPELL_LIST.iter().map(|(k, _)| *k).collect();
         let ranger_keys: BTreeSet<&str> = RANGER_SPELL_LIST.iter().map(|(k, _)| *k).collect();
         let both = druid_keys.intersection(&ranger_keys).count();
-        assert_eq!(both, 85);
+        assert_eq!(both, 168);
     }
 
     #[test]
-    fn exactly_27_of_the_shared_keys_conflict_in_level() {
+    fn the_shared_keys_that_conflict_in_level_are_counted() {
         let druid_keys: std::collections::BTreeMap<&str, u8> =
             DRUID_SPELL_LIST.iter().cloned().collect();
         let ranger_keys: std::collections::BTreeMap<&str, u8> =
@@ -71,7 +72,7 @@ mod tests {
                 ranger_keys.get(*key).is_some_and(|ranger_level| ranger_level != *druid_level)
             })
             .count();
-        assert_eq!(conflicts, 27);
+        assert_eq!(conflicts, 51);
     }
 
     /// `Cure Light Wounds` is Druid 1st / Ranger 2nd -- a real conflicting
@@ -147,12 +148,11 @@ mod tests {
         assert_eq!(hunter_spell_level("Definitely Not A Real Spell"), None);
     }
 
-    /// The full castable union (post-ceiling-filter) is exactly 255
-    /// spells, distributed 14/56/65/45/32/21/22 across levels 0-6 --
-    /// independently re-derived from the live source lists, matching the
-    /// scoping session's own re-derivation.
+    /// The full castable union (post-ceiling-filter), re-derived from the live source lists: 255
+    /// spells while the lists held CRB/APG/ACG only, 514 since STC-47 E4.1 gave them every held
+    /// book's rows.
     #[test]
-    fn castable_union_has_255_spells_with_the_expected_level_distribution() {
+    fn castable_union_has_the_expected_level_distribution() {
         let mut counts = [0u32; 7];
         let mut total = 0u32;
         for key in union_keys() {
@@ -161,7 +161,7 @@ mod tests {
                 total += 1;
             }
         }
-        assert_eq!(total, 255);
-        assert_eq!(counts, [14, 56, 65, 45, 32, 21, 22]);
+        assert_eq!(total, 514);
+        assert_eq!(counts, [14, 107, 125, 111, 76, 42, 39]);
     }
 }

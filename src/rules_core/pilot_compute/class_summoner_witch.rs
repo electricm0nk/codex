@@ -1007,7 +1007,7 @@ pub(super) fn unmet_witch_prepared_spell_conditions(
     let total_per_day = witch_total_spells_per_day(witch_level, intelligence_modifier);
 
     for spell_id in &stored {
-        if witch_spell_list::witch_spell_level(spell_id).is_none() {
+        if crate::rules_core::rules_catalog::class_spell_levels::class_spell_level("class:witch", spell_id).is_none() {
             unmet.push(format!(
                 "spell '{spell_id}' stored in the familiar is not on the real PF1 witch spell \
                  list"
@@ -1017,7 +1017,7 @@ pub(super) fn unmet_witch_prepared_spell_conditions(
 
     let mut consumed_per_level: [i16; 10] = [0; 10];
     for spell_id in &prepared {
-        let Some(spell_level) = witch_spell_list::witch_spell_level(spell_id) else {
+        let Some(spell_level) = crate::rules_core::rules_catalog::class_spell_levels::class_spell_level("class:witch", spell_id) else {
             unmet.push(format!(
                 "prepared spell '{spell_id}' is not on the real PF1 witch spell list"
             ));
