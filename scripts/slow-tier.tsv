@@ -166,7 +166,7 @@ desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::progression_
 desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::pcg_sidecar_a_failed_file_write_leaves_no_half_imported_character	168.776
 desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::pcg_sidecar_a_character_with_no_money_writes_no_money_file	181.794
 desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::pcg_sidecar_a_built_binary_saves_a_character_that_loads_with_its_bio_money_and_custom_records	190.583
-desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::weapon_copy_name_market_alias_reads_its_base_records_name	97.967
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::weapon_copy_name_market_record_prints_its_own_name_or_the_copys	97.967
 desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::worn_item_applies_attack_a_pale_green_prism_moves_melee_everywhere_it_is_read	72.708
 desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::worn_item_applies_attack_boots_of_striding_move_speed	73.428
 desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::worn_item_applies_a_belt_to_the_score_and_what_it_drives_and_not_the_save_file	97.177

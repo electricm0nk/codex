@@ -5,7 +5,7 @@
     "cost_gp": 50.0,
     "description": "Target cannot be perceived by animals for 10 minutes",
     "key": "Potion of Hide from Animals",
-    "name": "Potion",
+    "name": "Potion of Hide from Animals",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

@@ -5,7 +5,7 @@
     "cost_gp": 750.0,
     "description": "This spell functions like charm person, except that it affects a creature of the animal type.",
     "key": "Wand of Charm Animal",
-    "name": "Wand",
+    "name": "Wand of Charm Animal",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

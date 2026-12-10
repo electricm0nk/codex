@@ -5,7 +5,7 @@
     "cost_gp": 3000.0,
     "description": "Devastating yell deals 10d6 sonic damage; stuns creatures.",
     "key": "Scroll of Shout (Greater)",
-    "name": "Scroll",
+    "name": "Scroll of Greater Shout",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

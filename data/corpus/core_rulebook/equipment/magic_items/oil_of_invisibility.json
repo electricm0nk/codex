@@ -5,7 +5,7 @@
     "cost_gp": 300.0,
     "description": "Object becomes invisible for 3 minutes.",
     "key": "Oil of Invisibility",
-    "name": "Potion",
+    "name": "Oil of Invisibility",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

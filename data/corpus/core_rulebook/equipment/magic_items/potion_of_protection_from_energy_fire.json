@@ -5,7 +5,7 @@
     "cost_gp": 750.0,
     "description": "Grants immunity to fire for 50 minutes or until 60 points of fire damage have been prevented",
     "key": "Potion of Protection from Energy (Fire)",
-    "name": "Potion",
+    "name": "Potion of Protection from Fire",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

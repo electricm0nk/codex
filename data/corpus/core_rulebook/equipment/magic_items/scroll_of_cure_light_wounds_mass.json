@@ -5,7 +5,7 @@
     "cost_gp": 1125.0,
     "description": "Cures 1d8 damage + 1/level, affects 1 subject/level.",
     "key": "Scroll of Cure Light Wounds (Mass)",
-    "name": "Scroll",
+    "name": "Scroll of Mass Cure Light Wounds",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

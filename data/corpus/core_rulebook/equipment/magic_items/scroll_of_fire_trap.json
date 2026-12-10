@@ -5,7 +5,7 @@
     "cost_gp": 25.0,
     "description": "Opened object deals 1d4 damage + 1/level.",
     "key": "Scroll of Fire Trap",
-    "name": "Scroll",
+    "name": "Scroll of Fire Trap",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

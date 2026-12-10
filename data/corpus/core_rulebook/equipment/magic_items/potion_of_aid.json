@@ -5,7 +5,7 @@
     "cost_gp": 300.0,
     "description": "+1 morale bonus on attack rolls and saves vs. fear, plus 1d8+1 temporary hp for 1 minute",
     "key": "Potion of Aid",
-    "name": "Potion",
+    "name": "Potion of Aid",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

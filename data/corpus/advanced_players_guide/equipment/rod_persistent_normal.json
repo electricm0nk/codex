@@ -5,7 +5,7 @@
     "cost_gp": 32500.0,
     "description": "A metamagic rod letting its wielder cast up to three spells per day as though using the Persistent Spell feat.",
     "key": "Rod (Persistent/Normal)",
-    "name": "Metamagic Rod of [NAME]",
+    "name": "Rod (Persistent/Normal)",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

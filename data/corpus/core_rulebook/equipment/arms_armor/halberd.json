@@ -5,10 +5,16 @@
   "data": {
     "key": "Halberd",
     "category": "arms_armor",
-    "name": "Halberd (Base)",
+    "name": "Halberd",
     "cost_gp": 10.0,
     "weight_lbs": null,
-    "description": "A halberd is similar to a 5-foot-long spear, but it also has a small, axe-like head mounted near the tip."
+    "description": "A halberd is similar to a 5-foot-long spear, but it also has a small, axe-like head mounted near the tip.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Halberd (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_inherited_copy",

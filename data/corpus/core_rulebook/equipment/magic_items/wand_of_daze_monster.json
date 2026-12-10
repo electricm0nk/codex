@@ -5,7 +5,7 @@
     "cost_gp": 4500.0,
     "description": "This spell functions like daze, but it can affect any one living creature of any type.",
     "key": "Wand of Daze Monster",
-    "name": "Wand",
+    "name": "Wand of Daze Monster",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

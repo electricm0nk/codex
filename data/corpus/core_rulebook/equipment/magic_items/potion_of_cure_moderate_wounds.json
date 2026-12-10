@@ -5,7 +5,7 @@
     "cost_gp": 300.0,
     "description": "Cures 2d8+3 points of damage",
     "key": "Potion of Cure Moderate Wounds",
-    "name": "Potion",
+    "name": "Potion of Cure Moderate Wounds",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

@@ -708,7 +708,7 @@
     {
       "key": "Psicrown (Astral Legion)",
       "category": "MagicItems",
-      "name": "True Psicrown of the [NAME]",
+      "name": "Psicrown (Astral Legion)",
       "cost_gp": 122400.0,
       "weight_lbs": 0.0,
       "description": "Power Points - 170; Manifester Level - 17; Powers - Astral Construct; Recharge Cost 17 pp, Gain 17 pp"
@@ -716,7 +716,7 @@
     {
       "key": "Psicrown (Beast)",
       "category": "MagicItems",
-      "name": "Lesser Psicrown of the [NAME]",
+      "name": "Psicrown (Beast)",
       "cost_gp": 23400.0,
       "weight_lbs": 0.0,
       "description": "Power Points - 30; Manifester Level - 9; Powers - Claw of Energy, Duodimensional Claw, Prevenom, Truevenom; Recharge Cost 9 pp, Gain 3 pp"
@@ -724,7 +724,7 @@
     {
       "key": "Psicrown (Cautious Warrior)",
       "category": "MagicItems",
-      "name": "Greater Psicrown of the [NAME]",
+      "name": "Psicrown (Cautious Warrior)",
       "cost_gp": 61600.0,
       "weight_lbs": 0.0,
       "description": "Power Points - 60; Manifester Level - 11; Powers - Adapt Body, Body Adjustment, Precognition (Defensive), Inertial Barrier; Recharge Cost 11 pp, Gain 6 pp"
@@ -732,7 +732,7 @@
     {
       "key": "Psicrown (Discerning Watcher)",
       "category": "MagicItems",
-      "name": "Greater Psicrown of the [NAME]",
+      "name": "Psicrown (Discerning Watcher)",
       "cost_gp": 105600.0,
       "weight_lbs": 0.0,
       "description": "Power Points - 60; Manifester Level - 11; Powers - Aura Sight, Clairtangent Hand, Clairvoyant Sense, Heightened Vision, Pierce the Veils, Remote Viewing; Recharge Cost 11 pp, Gain 6 pp"
@@ -740,7 +740,7 @@
     {
       "key": "Psicrown (Dominator)",
       "category": "MagicItems",
-      "name": "Greater Psicrown of the [NAME]",
+      "name": "Psicrown (Dominator)",
       "cost_gp": 39600.0,
       "weight_lbs": 0.0,
       "description": "Power Points - 60; Manifester Level - 11; Powers - Empathic Connection, Mind Control, Compelling Voice; Recharge Cost 11 pp, Gain 6 pp"
@@ -756,7 +756,7 @@
     {
       "key": "Psicrown (Evader)",
       "category": "MagicItems",
-      "name": "True Psicrown of the [NAME]",
+      "name": "Psicrown (Evader)",
       "cost_gp": 145600.0,
       "weight_lbs": 0.0,
       "description": "Power Points - 140; Manifester Level - 14; Powers - Flight, Slip the Bonds, Wall Walker; Recharge Cost 14 pp, Gain 14 pp"
@@ -764,7 +764,7 @@
     {
       "key": "Psicrown (Fiery Ruin)",
       "category": "MagicItems",
-      "name": "Lesser Psicrown of [NAME]",
+      "name": "Psicrown (Fiery Ruin)",
       "cost_gp": 57000.0,
       "weight_lbs": 0.0,
       "description": "Power Points - 50; Manifester Level - 15; Powers - Energy Ball, Energy Cone, Energy Missile, Energy Stun, Fiery Discorporation; Recharge Cost 15 pp, Gain 5 pp"
@@ -772,7 +772,7 @@
     {
       "key": "Psicrown (Temporal Juggler)",
       "category": "MagicItems",
-      "name": "Greater Psicrown of the [NAME]",
+      "name": "Psicrown (Temporal Juggler)",
       "cost_gp": 122400.0,
       "weight_lbs": 0.0,
       "description": "Power Points - 90; Manifester Level - 17; Powers - Temporal Acceleration, Time Hop, Timeless Body; Recharge Cost 17 pp, Gain 9 pp"
@@ -780,7 +780,7 @@
     {
       "key": "Psicrown (Traveler)",
       "category": "MagicItems",
-      "name": "Lesser Psicrown of the [NAME]",
+      "name": "Psicrown (Traveler)",
       "cost_gp": 54000.0,
       "weight_lbs": 0.0,
       "description": "Power Points - 50; Manifester Level - 15; Powers - Astral Traveler, Fold Space, Psychoport (Greater), Psychoport; Recharge Cost 15 pp, Gain 5 pp"
@@ -788,7 +788,7 @@
     {
       "key": "Psicrown (Kinetic Control)",
       "category": "MagicItems",
-      "name": "True Psicrown of [NAME]",
+      "name": "Psicrown (Kinetic Control)",
       "cost_gp": 130400.0,
       "weight_lbs": 0.0,
       "description": "Power Points - 150; Manifester Level - 15; Powers - Psychokinetic Sphere, Telekinetic Force, Telekinetic Maneuver; Recharge Cost 15 pp, Gain 15 pp"
@@ -804,7 +804,7 @@
     {
       "key": "Psicrown (Force and Fire)",
       "category": "MagicItems",
-      "name": "True Psicrown of [NAME]",
+      "name": "Psicrown (Force and Fire)",
       "cost_gp": 61600.0,
       "weight_lbs": 0.0,
       "description": "Power Points - 140; Manifester Level - 14; Powers - Deflect Missiles, Energy Burst, Energy Push, Force Screen; Recharge Cost 14 pp, Gain 14 pp"
@@ -956,7 +956,7 @@
     {
       "key": "Companion Stone (Diplomacy)",
       "category": "MagicItems",
-      "name": "Companion Stone of [NAME]",
+      "name": "Companion Stone (Diplomacy)",
       "cost_gp": 1700.0,
       "weight_lbs": 0.0,
       "description": null
@@ -964,7 +964,7 @@
     {
       "key": "Companion Stone (Electrical Protection)",
       "category": "MagicItems",
-      "name": "Companion Stone of [NAME]",
+      "name": "Companion Stone (Electrical Protection)",
       "cost_gp": 27200.0,
       "weight_lbs": 0.0,
       "description": null
@@ -972,7 +972,7 @@
     {
       "key": "Companion Stone (Far Sight)",
       "category": "MagicItems",
-      "name": "Companion Stone of [NAME]",
+      "name": "Companion Stone (Far Sight)",
       "cost_gp": 7500.0,
       "weight_lbs": 0.0,
       "description": "+2 save vs. illusions"
@@ -980,7 +980,7 @@
     {
       "key": "Companion Stone (Fire)",
       "category": "MagicItems",
-      "name": "Companion Stone of [NAME]",
+      "name": "Companion Stone (Fire)",
       "cost_gp": 17000.0,
       "weight_lbs": 0.0,
       "description": "energy cone [fire]; 30 charges"
@@ -988,7 +988,7 @@
     {
       "key": "Companion Stone (Fortify)",
       "category": "MagicItems",
-      "name": "Companion Stone of [NAME]",
+      "name": "Companion Stone (Fortify)",
       "cost_gp": 9000.0,
       "weight_lbs": 0.0,
       "description": "1/day +4 resistance bonus to saves for 5 minutes"
@@ -996,7 +996,7 @@
     {
       "key": "Companion Stone (Truthful Dealings)",
       "category": "MagicItems",
-      "name": "Companion Stone of [NAME]",
+      "name": "Companion Stone (Truthful Dealings)",
       "cost_gp": 10800.0,
       "weight_lbs": 0.0,
       "description": "1/day read thoughts for 3 minutes"
@@ -1500,7 +1500,7 @@
     {
       "key": "Ioun Stone (Dull Grey)",
       "category": "MagicItems",
-      "name": "Ioun Stone, [NAME]",
+      "name": "Ioun Stone (Dull Grey)",
       "cost_gp": 25.0,
       "weight_lbs": 0.02,
       "description": "Provides 1 psionic power point then disintegrates."
@@ -1508,7 +1508,7 @@
     {
       "key": "Ioun Stone (Green and White)",
       "category": "MagicItems",
-      "name": "Ioun Stone, [NAME]",
+      "name": "Ioun Stone (Green and White)",
       "cost_gp": 12000.0,
       "weight_lbs": 0.0,
       "description": "Grants an additional power known."
@@ -1516,7 +1516,7 @@
     {
       "key": "Ioun Stone (Rainbow)",
       "category": "MagicItems",
-      "name": "Ioun Stone, [NAME]",
+      "name": "Ioun Stone (Rainbow)",
       "cost_gp": 16000.0,
       "weight_lbs": 0.02,
       "description": "Provides 5 psionic power points per day (regenerates)"
@@ -1556,7 +1556,7 @@
     {
       "key": "Meld Stone (Alchemist)",
       "category": "MagicItems",
-      "name": "Meld Stone of the [NAME]",
+      "name": "Meld Stone (Alchemist)",
       "cost_gp": 3040.0,
       "weight_lbs": 0.0,
       "description": "+8 to Craft (Alchemy), +6 to Appraise and Use Magic Device, +4 to Knowledge (Arcana), if set in a Synaptic Mask"
@@ -1564,7 +1564,7 @@
     {
       "key": "Meld Stone (Inflitrator)",
       "category": "MagicItems",
-      "name": "Meld Stone of the [NAME]",
+      "name": "Meld Stone (Inflitrator)",
       "cost_gp": 3040.0,
       "weight_lbs": 0.0,
       "description": "+8 to Bluff, +6 to Disguise and Forgery, +4 to Gather Information, if set in a Synaptic Mask"
@@ -1572,7 +1572,7 @@
     {
       "key": "Meld Stone (Nimble Trickster)",
       "category": "MagicItems",
-      "name": "Meld Stone of the [NAME]",
+      "name": "Meld Stone (Nimble Trickster)",
       "cost_gp": 3040.0,
       "weight_lbs": 0.0,
       "description": "+8 to Tumble, +6 to Escape Artist and Stealth"
@@ -1716,7 +1716,7 @@
     {
       "key": "Psionatrix (Clairsentience)",
       "category": "MagicItems",
-      "name": "Psionatrix of [NAME]",
+      "name": "Psionatrix (Clairsentience)",
       "cost_gp": 8000.0,
       "weight_lbs": 0.0,
       "description": null
@@ -1724,7 +1724,7 @@
     {
       "key": "Psionatrix (Metacreativity)",
       "category": "MagicItems",
-      "name": "Psionatrix of [NAME]",
+      "name": "Psionatrix (Metacreativity)",
       "cost_gp": 8000.0,
       "weight_lbs": 0.0,
       "description": null
@@ -1732,7 +1732,7 @@
     {
       "key": "Psionatrix (Psychokinesis)",
       "category": "MagicItems",
-      "name": "Psionatrix of [NAME]",
+      "name": "Psionatrix (Psychokinesis)",
       "cost_gp": 8000.0,
       "weight_lbs": 0.0,
       "description": null
@@ -1740,7 +1740,7 @@
     {
       "key": "Psionatrix (Psychometabolism)",
       "category": "MagicItems",
-      "name": "Psionatrix of [NAME]",
+      "name": "Psionatrix (Psychometabolism)",
       "cost_gp": 8000.0,
       "weight_lbs": 0.0,
       "description": null
@@ -1748,7 +1748,7 @@
     {
       "key": "Psionatrix (Psychoportation)",
       "category": "MagicItems",
-      "name": "Psionatrix of [NAME]",
+      "name": "Psionatrix (Psychoportation)",
       "cost_gp": 8000.0,
       "weight_lbs": 0.0,
       "description": null
@@ -1756,7 +1756,7 @@
     {
       "key": "Psionatrix (Telepathy)",
       "category": "MagicItems",
-      "name": "Psionatrix of [NAME]",
+      "name": "Psionatrix (Telepathy)",
       "cost_gp": 8000.0,
       "weight_lbs": 0.0,
       "description": null
@@ -1764,7 +1764,7 @@
     {
       "key": "Psionic Restraint (Lesser)",
       "category": "MagicItems",
-      "name": "Psionic Restraint, [NAME]",
+      "name": "Psionic Restraint (Lesser)",
       "cost_gp": 1000.0,
       "weight_lbs": 0.0,
       "description": "Wearer can use at most 5PP/round"
@@ -1772,7 +1772,7 @@
     {
       "key": "Psionic Restraint (Average)",
       "category": "MagicItems",
-      "name": "Psionic Restraint, [NAME]",
+      "name": "Psionic Restraint (Average)",
       "cost_gp": 6000.0,
       "weight_lbs": 0.0,
       "description": "Wearer can use at most 3PP/round"
@@ -1780,7 +1780,7 @@
     {
       "key": "Psionic Restraint (Greater)",
       "category": "MagicItems",
-      "name": "Psionic Restraint, [NAME]",
+      "name": "Psionic Restraint (Greater)",
       "cost_gp": 12000.0,
       "weight_lbs": 0.0,
       "description": "Wearer can use at most 1PP/round"
@@ -1788,7 +1788,7 @@
     {
       "key": "Psionic Restraint (Damping)",
       "category": "MagicItems",
-      "name": "Psionic Restraint, [NAME]",
+      "name": "Psionic Restraint (Damping)",
       "cost_gp": 24000.0,
       "weight_lbs": 0.0,
       "description": "Wearer can use no PP"
@@ -1796,7 +1796,7 @@
     {
       "key": "Psychoactive Skin (Chameleon)",
       "category": "MagicItems",
-      "name": "Skin of the [NAME]",
+      "name": "Psychoactive Skin (Chameleon)",
       "cost_gp": 18000.0,
       "weight_lbs": 2.0,
       "description": null
@@ -1804,7 +1804,7 @@
     {
       "key": "Psychoactive Skin (Claw)",
       "category": "MagicItems",
-      "name": "Skin of the [NAME]",
+      "name": "Psychoactive Skin (Claw)",
       "cost_gp": 16000.0,
       "weight_lbs": 2.0,
       "description": "Claws of the Beast at will, as free action.  Only for Psychic Warrior."
@@ -1812,7 +1812,7 @@
     {
       "key": "Psychoactive Skin (Defender)",
       "category": "MagicItems",
-      "name": "Skin of the [NAME]",
+      "name": "Psychoactive Skin (Defender)",
       "cost_gp": 32000.0,
       "weight_lbs": 2.0,
       "description": null
@@ -1820,7 +1820,7 @@
     {
       "key": "Psychoactive Skin (Fiery Response)",
       "category": "MagicItems",
-      "name": "Skin of [NAME]",
+      "name": "Psychoactive Skin (Fiery Response)",
       "cost_gp": 60000.0,
       "weight_lbs": 2.0,
       "description": "1/round Energy Retort [fire]"
@@ -1828,7 +1828,7 @@
     {
       "key": "Psychoactive Skin (Hero)",
       "category": "MagicItems",
-      "name": "Skin of the [NAME]",
+      "name": "Psychoactive Skin (Hero)",
       "cost_gp": 77500.0,
       "weight_lbs": 2.0,
       "description": null
@@ -1836,7 +1836,7 @@
     {
       "key": "Psychoactive Skin (Iron)",
       "category": "MagicItems",
-      "name": "Skin of [NAME]",
+      "name": "Psychoactive Skin (Iron)",
       "cost_gp": 129600.0,
       "weight_lbs": 2.0,
       "description": "3/day Psionic Iron Body for 15 minutes"
@@ -1844,7 +1844,7 @@
     {
       "key": "Psychoactive Skin (Nimbleness)",
       "category": "MagicItems",
-      "name": "Skin of [NAME]",
+      "name": "Psychoactive Skin (Nimbleness)",
       "cost_gp": 10000.0,
       "weight_lbs": 2.0,
       "description": null
@@ -1852,7 +1852,7 @@
     {
       "key": "Psychoactive Skin (Proteus)",
       "category": "MagicItems",
-      "name": "Skin of [NAME]",
+      "name": "Psychoactive Skin (Proteus)",
       "cost_gp": 84000.0,
       "weight_lbs": 2.0,
       "description": "continuous Metamorphosis"
@@ -1860,7 +1860,7 @@
     {
       "key": "Psychoactive Skin (Psion)",
       "category": "MagicItems",
-      "name": "Skin of the [NAME]",
+      "name": "Psychoactive Skin (Psion)",
       "cost_gp": 151000.0,
       "weight_lbs": 2.0,
       "description": "Power Resistance 21"
@@ -1868,7 +1868,7 @@
     {
       "key": "Psychoactive Skin (Spider)",
       "category": "MagicItems",
-      "name": "Skin of the [NAME]",
+      "name": "Psychoactive Skin (Spider)",
       "cost_gp": 79080.0,
       "weight_lbs": 2.0,
       "description": "continual Body Equilibrium; Entangling Ectoplasm 3/day, 30 ft."
@@ -1876,7 +1876,7 @@
     {
       "key": "Psychoactive Skin (Troll)",
       "category": "MagicItems",
-      "name": "Skin of the [NAME]",
+      "name": "Psychoactive Skin (Troll)",
       "cost_gp": 61200.0,
       "weight_lbs": 2.0,
       "description": "continual True Metabolism except heal 5 HP/minute."
@@ -1924,7 +1924,7 @@
     {
       "key": "Setting Stone (Invigoration)",
       "category": "MagicItems",
-      "name": "Setting Stone of [NAME]",
+      "name": "Setting Stone (Invigoration)",
       "cost_gp": 10080.0,
       "weight_lbs": 0.0,
       "description": "1/day invigorate self for 10 minutes"
@@ -1932,7 +1932,7 @@
     {
       "key": "Setting Stone (Kenosis)",
       "category": "MagicItems",
-      "name": "Setting Stone of [NAME]",
+      "name": "Setting Stone (Kenosis)",
       "cost_gp": 29000.0,
       "weight_lbs": 0.0,
       "description": "1/day ranged touch to suppress psi-like, spell-like, and supernatural abilities for 1d4 rounds"
@@ -1940,7 +1940,7 @@
     {
       "key": "Setting Stone (Power Echo (3rd))",
       "category": "MagicItems",
-      "name": "Setting Stone of [NAME]",
+      "name": "Setting Stone (Power Echo (3rd))",
       "cost_gp": 9000.0,
       "weight_lbs": 0.0,
       "description": "1/day manifest 3rd or lower level power manifested earlier that day as free manifestation"
@@ -1948,7 +1948,7 @@
     {
       "key": "Setting Stone (Power Echo (6th))",
       "category": "MagicItems",
-      "name": "Setting Stone of [NAME]",
+      "name": "Setting Stone (Power Echo (6th))",
       "cost_gp": 36000.0,
       "weight_lbs": 0.0,
       "description": "1/day manifest 6th or lower level power manifested earlier that day as free manifestation"
@@ -1956,7 +1956,7 @@
     {
       "key": "Setting Stone (Power Echo (9th))",
       "category": "MagicItems",
-      "name": "Setting Stone of [NAME]",
+      "name": "Setting Stone (Power Echo (9th))",
       "cost_gp": 81000.0,
       "weight_lbs": 0.0,
       "description": "1/day manifest 9th or lower level power manifested earlier that day as free manifestation"
@@ -1964,7 +1964,7 @@
     {
       "key": "Setting Stone (Reconstruction)",
       "category": "MagicItems",
-      "name": "Setting Stone of [NAME]",
+      "name": "Setting Stone (Reconstruction)",
       "cost_gp": 2500.0,
       "weight_lbs": 0.0,
       "description": "1/day psicrystal heals 5 hit points per round, up to wielder's manifester level"

@@ -5,7 +5,7 @@
     "cost_gp": 3000.0,
     "description": "A metamagic rod letting its wielder cast up to three spells per day with a one-step increase to their range category, as though using the Reach Spell feat.",
     "key": "Rod (Reach/Lesser)",
-    "name": "Metamagic Rod of [NAME]",
+    "name": "Rod (Reach/Lesser)",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

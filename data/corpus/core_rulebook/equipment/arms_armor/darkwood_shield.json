@@ -5,10 +5,16 @@
   "data": {
     "key": "Darkwood Shield",
     "category": "arms_armor",
-    "name": "Heavy Wooden Shield (Base)",
+    "name": "Darkwood Shield",
     "cost_gp": 257.0,
     "weight_lbs": null,
-    "description": "This nonmagical heavy wooden shield is made out of darkwood. It has no enhancement bonus, but its construction material makes it lighter than a normal wooden shield. It has no armor check penalty."
+    "description": "This nonmagical heavy wooden shield is made out of darkwood. It has no enhancement bonus, but its construction material makes it lighter than a normal wooden shield. It has no armor check penalty.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Heavy Wooden Shield (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_corrected_ingest",

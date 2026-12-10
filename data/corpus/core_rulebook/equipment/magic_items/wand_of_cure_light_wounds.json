@@ -5,7 +5,7 @@
     "cost_gp": 750.0,
     "description": "When laying your hand upon a living creature, you channel positive energy that cures 1d8+1/level, max 5 points of damage.",
     "key": "Wand of Cure Light Wounds",
-    "name": "Wand",
+    "name": "Wand of Cure Light Wounds",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

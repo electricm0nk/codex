@@ -5,7 +5,7 @@
     "cost_gp": 25.0,
     "description": "Allies gain +1 on attack rolls and saves against fear.",
     "key": "Scroll of Bless",
-    "name": "Scroll",
+    "name": "Scroll of Bless",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

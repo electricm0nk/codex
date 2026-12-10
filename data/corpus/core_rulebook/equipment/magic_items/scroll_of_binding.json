@@ -5,7 +5,7 @@
     "cost_gp": 3000.0,
     "description": "Utilizes an array of techniques to imprison a creature.",
     "key": "Scroll of Binding",
-    "name": "Scroll",
+    "name": "Scroll of Binding",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

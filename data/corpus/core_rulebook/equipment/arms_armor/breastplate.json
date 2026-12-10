@@ -5,10 +5,16 @@
   "data": {
     "key": "Breastplate",
     "category": "arms_armor",
-    "name": "Breastplate (Base)",
+    "name": "Breastplate",
     "cost_gp": 200.0,
     "weight_lbs": null,
-    "description": "Covering only the torso, a breastplate is made up of a single piece of sculpted metal."
+    "description": "Covering only the torso, a breastplate is made up of a single piece of sculpted metal.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Breastplate (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_inherited_copy",

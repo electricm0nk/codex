@@ -5,7 +5,7 @@
     "cost_gp": 750.0,
     "description": "This spell creates the visual illusion of an object, creature, or force, as visualized by you.",
     "key": "Wand of Silent Image",
-    "name": "Wand",
+    "name": "Wand of Silent Image",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

@@ -5,7 +5,7 @@
     "cost_gp": 750.0,
     "description": "Erase removes writings of either magical or mundane nature from a scroll or from one or two pages of paper, parchment, or similar surfaces.",
     "key": "Wand of Erase",
-    "name": "Wand",
+    "name": "Wand of Erase",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

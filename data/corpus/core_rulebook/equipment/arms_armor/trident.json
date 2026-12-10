@@ -5,10 +5,16 @@
   "data": {
     "key": "Trident",
     "category": "arms_armor",
-    "name": "Trident (Base)",
+    "name": "Trident",
     "cost_gp": 15.0,
     "weight_lbs": null,
-    "description": "A trident has three metal prongs at end of a 4-foot-long shaft. This weapon can be thrown."
+    "description": "A trident has three metal prongs at end of a 4-foot-long shaft. This weapon can be thrown.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Trident (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_inherited_copy",

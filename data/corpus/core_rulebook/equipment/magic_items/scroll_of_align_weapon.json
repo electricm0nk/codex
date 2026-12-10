@@ -5,7 +5,7 @@
     "cost_gp": 150.0,
     "description": "Weapon becomes good, evil, lawful, or chaotic.",
     "key": "Scroll of Align Weapon",
-    "name": "Scroll",
+    "name": "Scroll of Align Weapon",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

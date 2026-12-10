@@ -5,7 +5,7 @@
     "cost_gp": 750.0,
     "description": "The affected creature becomes frightened.",
     "key": "Wand of Cause Fear",
-    "name": "Wand",
+    "name": "Wand of Cause Fear",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

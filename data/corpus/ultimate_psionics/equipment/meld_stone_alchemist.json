@@ -5,7 +5,7 @@
     "cost_gp": 3040.0,
     "description": "+8 to Craft (Alchemy), +6 to Appraise and Use Magic Device, +4 to Knowledge (Arcana), if set in a Synaptic Mask",
     "key": "Meld Stone (Alchemist)",
-    "name": "Meld Stone of the [NAME]",
+    "name": "Meld Stone (Alchemist)",
     "raw_bonus_chains": [
       {
         "qualifiers": [

@@ -5,10 +5,16 @@
   "data": {
     "key": "Bullet (Sling)",
     "category": "arms_armor",
-    "name": "Sling Bullet (Base)",
+    "name": "Bullet, Sling",
     "cost_gp": 0.01,
     "weight_lbs": null,
-    "description": "Bullets are shaped metal balls, designed to be used by a sling or halfling sling staff. Bullets come in a leather pouch that holds 10 bullets."
+    "description": "Bullets are shaped metal balls, designed to be used by a sling or halfling sling staff. Bullets come in a leather pouch that holds 10 bullets.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Sling Bullet (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_inherited_copy",

@@ -5,7 +5,7 @@
     "cost_gp": 11250.0,
     "description": "Electricity deals 1d6/level damage.",
     "key": "Wand of Lightning Bolt",
-    "name": "Wand",
+    "name": "Wand of Lightning Bolt",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

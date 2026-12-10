@@ -5,10 +5,16 @@
   "data": {
     "key": "Musical Instrument (Flute)",
     "category": "general",
-    "name": "Flute (Base)",
+    "name": "Musical Instrument, Flute",
     "cost_gp": 5.0,
     "weight_lbs": null,
-    "description": "A masterwork instrument grants a +2 circumstance bonus on Perform checks involving its use."
+    "description": "A masterwork instrument grants a +2 circumstance bonus on Perform checks involving its use.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Flute (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_inherited_copy",

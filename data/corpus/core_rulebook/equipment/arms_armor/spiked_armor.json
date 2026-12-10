@@ -5,10 +5,16 @@
   "data": {
     "key": "Spiked Armor",
     "category": "arms_armor",
-    "name": "Spiked Armor (Base)",
+    "name": "Spiked Armor",
     "cost_gp": null,
     "weight_lbs": null,
-    "description": "You can outfit your armor with spikes, which can deal damage in a grapple or as a separate attack."
+    "description": "You can outfit your armor with spikes, which can deal damage in a grapple or as a separate attack.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Spiked Armor (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_inherited_copy",

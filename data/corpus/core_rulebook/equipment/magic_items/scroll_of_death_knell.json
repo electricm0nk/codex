@@ -5,7 +5,7 @@
     "cost_gp": 150.0,
     "description": "Kills dying creature; you gain 1d8 temporary hp, +2 to Str, and +1 caster level.",
     "key": "Scroll of Death Knell",
-    "name": "Scroll",
+    "name": "Scroll of Death Knell",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

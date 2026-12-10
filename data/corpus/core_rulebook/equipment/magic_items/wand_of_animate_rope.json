@@ -5,7 +5,7 @@
     "cost_gp": 750.0,
     "description": "Makes a rope move at your command.",
     "key": "Wand of Animate Rope",
-    "name": "Wand",
+    "name": "Wand of Animate Rope",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

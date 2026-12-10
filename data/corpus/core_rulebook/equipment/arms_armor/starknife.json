@@ -5,10 +5,16 @@
   "data": {
     "key": "Starknife",
     "category": "arms_armor",
-    "name": "Starknife (Base)",
+    "name": "Starknife",
     "cost_gp": 24.0,
     "weight_lbs": null,
-    "description": "From a central metal ring, four tapering metal blades extend like points on a compass rose. A wielder can stab with the starknife or throw it."
+    "description": "From a central metal ring, four tapering metal blades extend like points on a compass rose. A wielder can stab with the starknife or throw it.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Starknife (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_inherited_copy",

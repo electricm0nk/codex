@@ -5,7 +5,7 @@
     "cost_gp": 4500.0,
     "description": "Aid grants +1 morale bonus on attack rolls and saves vs fear effects, plus 1d8 + Level (max 10) temporary hit points.",
     "key": "Wand of Aid",
-    "name": "Wand",
+    "name": "Wand of Aid",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

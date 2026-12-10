@@ -5,7 +5,7 @@
     "cost_gp": 50.0,
     "description": "Fills area with negative energy, making undead stronger.",
     "key": "Scroll of Desecrate",
-    "name": "Scroll",
+    "name": "Scroll of Desecrate",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

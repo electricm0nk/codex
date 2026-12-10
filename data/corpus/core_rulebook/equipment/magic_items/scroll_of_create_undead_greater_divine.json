@@ -5,7 +5,7 @@
     "cost_gp": 3000.0,
     "description": "Create shadows, wraiths, spectres, or devourers.",
     "key": "Scroll of Create Undead (Greater) (Divine)",
-    "name": "Scroll",
+    "name": "Scroll of Create Greater Undead (Divine)",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

@@ -5,7 +5,7 @@
     "cost_gp": 23500.0,
     "description": "This device pulses in the wielder's hand and points in the direction of any creature or creatures hostile to the bearer of the device (nearest ones first). These creatures can be invisible, ethereal, hidden, disguised, or in plain sight. Detection range is 60 feet. If the bearer of the rod concentrates for a full round, the rod pinpoints the location of the nearest enemy and indicates how many enemies are within range. The rod can be used to pinpoint three times each day, each use lasting up to 10 minutes. Activating the rod is a standard action.",
     "key": "Rod (Enemy Detection)",
-    "name": "Rod",
+    "name": "Rod of Enemy Detection",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

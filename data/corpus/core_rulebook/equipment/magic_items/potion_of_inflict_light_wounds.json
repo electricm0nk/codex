@@ -5,7 +5,7 @@
     "cost_gp": 50.0,
     "description": "Inflicts 1d8+1 points of damage",
     "key": "Potion of Inflict Light Wounds",
-    "name": "Potion",
+    "name": "Potion of Inflict Light Wounds",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

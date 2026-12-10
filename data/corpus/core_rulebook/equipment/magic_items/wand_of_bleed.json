@@ -5,7 +5,7 @@
     "cost_gp": 375.0,
     "description": "You cause a living creature that is below 0 hit points but stabilized to resume dying.",
     "key": "Wand of Bleed",
-    "name": "Wand",
+    "name": "Wand of Bleed",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

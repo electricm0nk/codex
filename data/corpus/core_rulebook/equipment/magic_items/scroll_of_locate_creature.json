@@ -5,7 +5,7 @@
     "cost_gp": 700.0,
     "description": "Indicates direction to familiar creature.",
     "key": "Scroll of Locate Creature",
-    "name": "Scroll",
+    "name": "Scroll of Locate Creature",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

@@ -5,7 +5,7 @@
     "cost_gp": 375.0,
     "description": "Gives +2 bonus on attack rolls, saves, skill checks.",
     "key": "Scroll of Heroism",
-    "name": "Scroll",
+    "name": "Scroll of Heroism",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

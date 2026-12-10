@@ -5,7 +5,7 @@
     "cost_gp": 26150.0,
     "description": "This staff of dark wood is relatively more stout and sturdy than most magical staves, with a gnarled and twisted knot of wood at the top end. It allows use of the following spells:\n* Enlarge person (1 charge)\n* Reduce person (1 charge)\n* Shrink item (2 charges)\n* Mass enlarge person (3 charges)\n* Mass reduce person (3 charges)",
     "key": "Staff of Size Alteration",
-    "name": "Staff",
+    "name": "Staff of Size Alteration",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

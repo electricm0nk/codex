@@ -5,10 +5,16 @@
   "data": {
     "key": "Leather",
     "category": "arms_armor",
-    "name": "Leather Armor (Base)",
+    "name": "Leather Armor",
     "cost_gp": 10.0,
     "weight_lbs": null,
-    "description": "Leather armor is made up of pieces of hard boiled leather carefully sewn together."
+    "description": "Leather armor is made up of pieces of hard boiled leather carefully sewn together.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Leather Armor (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_inherited_copy",

@@ -5,7 +5,7 @@
     "cost_gp": 21000.0,
     "description": "Grants bonuses against death spells and negative energy.",
     "key": "Wand of Death Ward",
-    "name": "Wand",
+    "name": "Wand of Death Ward",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

@@ -5,10 +5,16 @@
   "data": {
     "key": "Morningstar",
     "category": "arms_armor",
-    "name": "Morningstar (Base)",
+    "name": "Morningstar",
     "cost_gp": 8.0,
     "weight_lbs": null,
-    "description": "A morningstar is a spiked metal ball, affixed to the top of a long handle."
+    "description": "A morningstar is a spiked metal ball, affixed to the top of a long handle.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Morningstar (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_inherited_copy",

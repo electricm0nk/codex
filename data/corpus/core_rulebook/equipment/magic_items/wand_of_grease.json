@@ -5,7 +5,7 @@
     "cost_gp": 750.0,
     "description": "A grease spell covers a solid surface with a layer of slippery grease.",
     "key": "Wand of Grease",
-    "name": "Wand",
+    "name": "Wand of Grease",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

@@ -5,7 +5,7 @@
     "cost_gp": 4500.0,
     "description": "By means of this spell, you misdirect the information from divination spells that reveal auras (detect evil, detect magic, discern lies, and the like).",
     "key": "Wand of Misdirection",
-    "name": "Wand",
+    "name": "Wand of Misdirection",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

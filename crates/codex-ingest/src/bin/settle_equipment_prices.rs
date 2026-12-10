@@ -14,8 +14,8 @@
 //!
 //! It writes the price to the record's `data.cost_gp` (the one field, edited in place: the file's
 //! key order, license and PI stamps stay byte for byte) and to the Market's `data/rules_tables`
-//! rows of that book and key whose price is missing, zero or negative (template rows, `name` =
-//! `<key> (Base)` with no price, stay as they are: the Market hides them; eqmod rows stay too). A positive price is
+//! rows of that book and key whose price is missing, zero or negative (template rows, no price and a
+//! twin keyed `<key> (Base)`, stay as they are: the Market hides them; eqmod rows stay too). A positive price is
 //! never replaced. `gen_settled_corpus` then carries the price into `_settled/equipment.json`
 //! (`corpus_equipment_json` reads the settled `cost_gp` over a non-positive `COST` literal).
 //!
@@ -339,7 +339,9 @@ fn main() {
                 continue;
             }
             let old = row["cost_gp"].as_f64();
-            let template = old.is_none() && row["name"].as_str() == Some(&format!("{key} (Base)"));
+            // A template has no price and a priced twin keyed `<key> (Base)`; its name is its own.
+            let twin = format!("{key} (Base)");
+            let template = old.is_none() && rows.iter().any(|other| other["key"].as_str() == Some(twin.as_str()));
             // An eqmod row is not an item (its price is Buy Custom's, `decisions.md §30` Q6), even
             // when an item shares its key (UE `Masterwork Tool`).
             let eqmod = row["category"].as_str().is_some_and(|c| c.eq_ignore_ascii_case("equipmods"));

@@ -5,7 +5,7 @@
     "cost_gp": 11250.0,
     "description": "One creature/level moves faster, receives +1 on attack rolls, AC, and Reflex saves.",
     "key": "Wand of Haste",
-    "name": "Wand",
+    "name": "Wand of Haste",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

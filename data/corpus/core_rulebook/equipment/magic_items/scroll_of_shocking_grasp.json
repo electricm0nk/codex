@@ -5,7 +5,7 @@
     "cost_gp": 25.0,
     "description": "Touch delivers 1d6/level electricity damage (max 5d6).",
     "key": "Scroll of Shocking Grasp",
-    "name": "Scroll",
+    "name": "Scroll of Shocking Grasp",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

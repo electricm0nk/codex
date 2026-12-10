@@ -5,7 +5,7 @@
     "cost_gp": 750.0,
     "description": "Magic fang gives one natural weapon or unarmed strike of the subject a +1 enhancement bonus on attack and damage rolls.",
     "key": "Wand of Magic Fang",
-    "name": "Wand",
+    "name": "Wand of Magic Fang",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

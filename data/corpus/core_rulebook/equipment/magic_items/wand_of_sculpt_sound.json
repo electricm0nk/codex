@@ -5,7 +5,7 @@
     "cost_gp": 11250.0,
     "description": "Creates new sounds or changes existing ones into new sounds.",
     "key": "Wand of Sculpt Sound",
-    "name": "Wand",
+    "name": "Wand of Sculpt Sound",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

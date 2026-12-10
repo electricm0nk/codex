@@ -5,7 +5,7 @@
     "cost_gp": 300.0,
     "description": "Grants invisibility for 3 minutes or until you attack",
     "key": "Potion of Invisibility",
-    "name": "Potion",
+    "name": "Potion of Invisibility",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

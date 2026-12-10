@@ -5,7 +5,7 @@
     "cost_gp": 1650.0,
     "description": "Cures 10 points/level damage, all diseases and mental conditions.",
     "key": "Scroll of Heal",
-    "name": "Scroll",
+    "name": "Scroll of Heal",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

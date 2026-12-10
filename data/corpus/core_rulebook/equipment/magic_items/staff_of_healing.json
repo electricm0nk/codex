@@ -5,7 +5,7 @@
     "cost_gp": 29600.0,
     "description": "This white ash staff is decorated with inlaid silver runes. It allows use of the following spells:\n* Cure serious wounds (1 charge)\n* Lesser restoration (1 charge)\n* Remove blindness/deafness (2 charges)\n* Remove disease (3 charges)",
     "key": "Staff of Healing",
-    "name": "Staff",
+    "name": "Staff of Healing",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

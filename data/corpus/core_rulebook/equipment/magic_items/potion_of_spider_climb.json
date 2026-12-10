@@ -5,7 +5,7 @@
     "cost_gp": 300.0,
     "description": "Climb and travel on vertical surfaces for 30 minutes",
     "key": "Potion of Spider Climb",
-    "name": "Potion",
+    "name": "Potion of Spider Climb",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

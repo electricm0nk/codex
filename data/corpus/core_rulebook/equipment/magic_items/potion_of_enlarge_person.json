@@ -5,7 +5,7 @@
     "cost_gp": 50.0,
     "description": "Target's size category increases to next larger category for 1 minute",
     "key": "Potion of Enlarge Person",
-    "name": "Potion",
+    "name": "Potion of Enlarge Person",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

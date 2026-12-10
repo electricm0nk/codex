@@ -5,10 +5,16 @@
   "data": {
     "key": "Dagger",
     "category": "arms_armor",
-    "name": "Dagger (Base)",
+    "name": "Dagger",
     "cost_gp": 2.0,
     "weight_lbs": null,
-    "description": "A dagger has a blade that is about 1 foot in length. You get a +2 bonus on Sleight of Hand skill checks made to conceal a dagger on your body."
+    "description": "A dagger has a blade that is about 1 foot in length. You get a +2 bonus on Sleight of Hand skill checks made to conceal a dagger on your body.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Dagger (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_inherited_copy",

@@ -149,7 +149,13 @@ fn resolve_equipment_pair<'a>(
         }
     }
 
-    None
+    // A legacy `item:<slug>` minted from a name the record no longer carries (PCGen's name replaced
+    // it): the identity it normalizes from, the least when two do, so disk order never decides.
+    records
+        .iter()
+        .filter(|converted| normalize_equipment_name(&converted.identity) == normalized_needle)
+        .min_by_key(|converted| converted.identity.as_str())
+        .map(|converted| (*converted, table_cell_for(rule_set, &converted.identity)))
 }
 
 /// Which ingested book a [`EquipmentCatalogRow`] came from. These codes are
@@ -563,7 +569,7 @@ pub fn equipment_cost_gp_headless_resolve(item_id: &str) -> Option<f64> {
     resolve_catalog_row(equipment_catalog_rows(), item_id).and_then(|row| row.cost_gp)
 }
 
-/// The five-stage identity match this resolver has always used, over one row
+/// The five-stage identity match this resolver has always used (and a legacy-slug sixth), over one row
 /// set. Returns the ROW rather than its cost, so "matched a row whose price is
 /// honestly `None`" stays distinguishable from "matched nothing" — the
 /// distinction the two-pass caller above depends on.
@@ -589,6 +595,13 @@ fn resolve_catalog_row<'a>(
                 .filter(is_crb)
                 .find(|row| normalize_equipment_name(row.name) == normalized_needle)
         })
+        // A legacy `item:<slug>` minted from a name the record no longer carries: its identity.
+        .or_else(|| {
+            rows.iter()
+                .filter(is_crb)
+                .filter(|row| normalize_equipment_name(row.key) == normalized_needle)
+                .min_by_key(|row| row.key)
+        })
 }
 
 #[cfg(test)]
@@ -601,6 +614,42 @@ mod tests {
 
 
 
+
+    /// A record cut from a base carries its own name, in the catalog and in the settled corpus the
+    /// printed sheet reads; the base it was cut from stays its `base_item`.
+    #[test]
+    fn a_potion_and_the_darkwood_buckler_carry_their_own_names() {
+        use crate::rules_core::corpus_loader::{load_equipment_corpus, BookCorpusRoot};
+        let roots = [BookCorpusRoot { book_id: "core_rulebook", dir: std::path::Path::new("data/corpus/core_rulebook") }];
+        let corpus = load_equipment_corpus(&roots);
+        for key in ["Potion of Cure Light Wounds", "Potion of Cure Moderate Wounds", "Darkwood Buckler"] {
+            assert_eq!(equipment_catalog_row_by_key(key).map(|row| row.name), Some(key), "catalog name of {key}");
+            let (record, _) = equipment_id_resolve(key, RuleSetId::Crb, &corpus).unwrap_or_else(|| panic!("{key} resolves"));
+            assert_eq!(record.name, key, "settled name of {key}");
+        }
+        let (buckler, _) = equipment_id_resolve("Darkwood Buckler", RuleSetId::Crb, &corpus).unwrap();
+        assert_eq!(buckler.base_item.as_deref(), Some("Light Wooden Shield (Base)"));
+    }
+
+    /// A legacy `item:<slug>` minted from a record's old name still answers after the record took
+    /// PCGen's name (`Mug (Clay)` now reads `Mug, Clay`): the slug falls back to the identity it
+    /// normalizes from, at the price it resolved to before the rename.
+    #[test]
+    fn a_legacy_item_slug_still_resolves_after_its_record_is_renamed() {
+        use crate::rules_core::corpus_loader::{load_equipment_corpus, BookCorpusRoot};
+        let roots = [BookCorpusRoot { book_id: "core_rulebook", dir: std::path::Path::new("data/corpus/core_rulebook") }];
+        let corpus = load_equipment_corpus(&roots);
+        for (slug, identity, cost) in [
+            ("item:mug", "Mug (Clay)", Some(0.02)),
+            ("item:scroll_case", "Scroll Case", Some(1.0)),
+            ("item:sling_bullet", "Sling Bullet (Base)", Some(0.01)),
+            ("item:studded_leather", "Studded Leather", None),
+        ] {
+            assert_eq!(equipment_cost_gp_headless_resolve(slug), cost, "price of {slug}");
+            let record = equipment_converted_resolve(slug, &corpus).unwrap_or_else(|| panic!("{slug} resolves"));
+            assert_eq!(record.identity, identity, "record of {slug}");
+        }
+    }
 
     #[test]
     fn equipment_cost_gp_headless_resolve_finds_a_real_item_by_the_legacy_item_prefix() {

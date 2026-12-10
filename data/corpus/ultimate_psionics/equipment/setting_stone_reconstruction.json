@@ -5,7 +5,7 @@
     "cost_gp": 2500.0,
     "description": "1/day psicrystal heals 5 hit points per round, up to wielder's manifester level",
     "key": "Setting Stone (Reconstruction)",
-    "name": "Setting Stone of [NAME]",
+    "name": "Setting Stone (Reconstruction)",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

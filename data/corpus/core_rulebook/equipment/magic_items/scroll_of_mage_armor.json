@@ -5,7 +5,7 @@
     "cost_gp": 25.0,
     "description": "Gives subject +4 armor bonus.",
     "key": "Scroll of Mage Armor",
-    "name": "Scroll",
+    "name": "Scroll of Mage Armor",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

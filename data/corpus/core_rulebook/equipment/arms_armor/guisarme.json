@@ -5,10 +5,16 @@
   "data": {
     "key": "Guisarme",
     "category": "arms_armor",
-    "name": "Guisarme (Base)",
+    "name": "Guisarme",
     "cost_gp": 9.0,
     "weight_lbs": null,
-    "description": "A guisarme is an 8-foot-long shaft with a blade and a hook mounted at the tip."
+    "description": "A guisarme is an 8-foot-long shaft with a blade and a hook mounted at the tip.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Guisarme (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_inherited_copy",

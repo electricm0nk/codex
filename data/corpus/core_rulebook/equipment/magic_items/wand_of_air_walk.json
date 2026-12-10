@@ -5,7 +5,7 @@
     "cost_gp": 21000.0,
     "description": "Subject treads on air as if solid (climb or descend at 45-degree angle).",
     "key": "Wand of Air Walk",
-    "name": "Wand",
+    "name": "Wand of Air Walk",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

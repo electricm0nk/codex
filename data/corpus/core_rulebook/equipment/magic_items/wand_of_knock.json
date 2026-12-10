@@ -5,7 +5,7 @@
     "cost_gp": 4500.0,
     "description": "Knock opens stuck, barred, or locked doors, as well as those subject to hold portal or arcane lock.",
     "key": "Wand of Knock",
-    "name": "Wand",
+    "name": "Wand of Knock",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

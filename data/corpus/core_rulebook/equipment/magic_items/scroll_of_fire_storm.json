@@ -5,7 +5,7 @@
     "cost_gp": 3000.0,
     "description": "Deals 1d6/level fire damage.",
     "key": "Scroll of Fire Storm",
-    "name": "Scroll",
+    "name": "Scroll of Fire Storm",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

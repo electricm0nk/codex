@@ -5,7 +5,7 @@
     "cost_gp": 4500.0,
     "description": "The creature or object touched becomes invisible.",
     "key": "Wand of Invisibility",
-    "name": "Wand",
+    "name": "Wand of Invisibility",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

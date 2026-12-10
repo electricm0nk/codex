@@ -5,7 +5,7 @@
     "cost_gp": 750.0,
     "description": "This spell fills a single subject with a feeling of horrible dread that causes it to become shaken.",
     "key": "Wand of Doom",
-    "name": "Wand",
+    "name": "Wand of Doom",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

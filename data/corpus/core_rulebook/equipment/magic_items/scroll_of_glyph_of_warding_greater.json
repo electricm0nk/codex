@@ -5,7 +5,7 @@
     "cost_gp": 400.0,
     "description": "As glyph of warding, but up to 10d8 damage or 6th-level spell.",
     "key": "Scroll of Glyph of Warding (Greater)",
-    "name": "Scroll",
+    "name": "Scroll of Greater Glyph of Warding",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

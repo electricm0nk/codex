@@ -5,7 +5,7 @@
     "cost_gp": 750.0,
     "description": "This spell summons an extraplanar creature.",
     "key": "Wand of Summon Monster I",
-    "name": "Wand",
+    "name": "Wand of Summon Monster I",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

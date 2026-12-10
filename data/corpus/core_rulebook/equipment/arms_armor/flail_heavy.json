@@ -5,10 +5,16 @@
   "data": {
     "key": "Flail (Heavy)",
     "category": "arms_armor",
-    "name": "Heavy Flail (Base)",
+    "name": "Flail, Heavy",
     "cost_gp": 15.0,
     "weight_lbs": null,
-    "description": "Similar to a flail, a heavy flail has a larger metal ball and a longer handle."
+    "description": "Similar to a flail, a heavy flail has a larger metal ball and a longer handle.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Heavy Flail (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_inherited_copy",

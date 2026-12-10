@@ -5,7 +5,7 @@
     "cost_gp": 4500.0,
     "description": "Align weapon makes a weapon chaotic, evil, good, or lawful, as you choose.",
     "key": "Wand of Align Weapon",
-    "name": "Wand",
+    "name": "Wand of Align Weapon",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

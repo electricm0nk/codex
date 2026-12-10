@@ -5,7 +5,7 @@
     "cost_gp": 300.0,
     "description": "Object radiates darkness out to a 20-foot radius for 3 minutes.",
     "key": "Oil of Darkness",
-    "name": "Potion",
+    "name": "Oil of Darkness",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

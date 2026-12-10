@@ -5,7 +5,7 @@
     "cost_gp": 150.0,
     "description": "Ranged touch attack; 2d4 damage for 1 round + 1 round/three levels.",
     "key": "Scroll of Acid Arrow",
-    "name": "Scroll",
+    "name": "Scroll of Acid Arrow",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

@@ -41,7 +41,8 @@ def _pcgen(tmp):
         "Longsword.MOD\tCOST:20\n"
         "Sword (Base)\tOUTPUTNAME:Sword\n"
         "Sword (Base).COPY=Fancy Sword\tKEY:Fancy Sword\n"
-        "Sword (Base).COPY=Plain Sword\tKEY:Plain Sword\n",
+        "Sword (Base).COPY=Plain Sword\tKEY:Plain Sword\n"
+        "|Shield Spikes\tKEY:Spikes ~ Shield\n",
     )
     comp = os.path.join(root, "pathfinder/paizo/companion")
     _touch(os.path.join(comp, "comp.pcc"), "CAMPAIGN:Companion Book\nEQUIPMENT:x_equip_arms_armor.lst\n")
@@ -129,6 +130,15 @@ class NameListTest(unittest.TestCase):
         self.assertEqual(tally["pi-neutral"], 1)
         self.assertEqual(tally["no PCGen record"], 1)
         self.assertEqual(tally["served"], len(CATALOG))
+
+
+    def test_an_equipmod_name_pcgen_leads_with_a_bar_matches_without_it(self):
+        catalog = [ENC.CatalogRow("CRB", "Spikes ~ Shield", "Shield Spikes", None, "crb/m"),
+                   ENC.CatalogRow("CRB", "Spikes ~ Shield", "Spikes ~ Shield", None, "crb/m")]
+        with tempfile.TemporaryDirectory() as tmp:
+            rows, tally = ENC.name_list(catalog, ENC.PcgenIndex(_pcgen(tmp)))
+        self.assertEqual([(r["catalog_name"], r["kind"]) for r in rows], [("Spikes ~ Shield", "key-as-name")])
+        self.assertEqual(tally["right"], 1)
 
 
 class MatchListTest(unittest.TestCase):

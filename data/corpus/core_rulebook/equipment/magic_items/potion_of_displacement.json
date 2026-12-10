@@ -5,7 +5,7 @@
     "cost_gp": 750.0,
     "description": "Grants 50%% miss chance for 3 rounds",
     "key": "Potion of Displacement",
-    "name": "Potion",
+    "name": "Potion of Displacement",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

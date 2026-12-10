@@ -1225,9 +1225,8 @@ pub struct WeaponDamageDto {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub copy_row: Option<String>,
     /// The name the Weapons tab and the print give this row (SD-42 E4.21, `decisions.md §6`): the
-    /// copy's custom name (`CopyFacts.name`), else, for a `BASEITEM:` alias whose record name is its
-    /// base's key (`Flail (Heavy)` → `Heavy Flail (Base)`), the base record's name (`Heavy Flail`).
-    /// Left out when the record's own name serves.
+    /// copy's custom name (`CopyFacts.name`). Left out when the record's own name serves; every
+    /// record carries its own name (`Flail (Heavy)` reads `Flail, Heavy`), so none borrows its base's.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
 }
@@ -1303,19 +1302,9 @@ pub(crate) fn map_weapon_damage_dto(
             damage_override: breakdown.damage_override.clone(),
             properties: Vec::new(),
             copy_row: None,
-            name: alias_base_name(&breakdown.weapon_item_id),
+            name: None,
         })
         .collect()
-}
-
-/// A `BASEITEM:` alias's player-facing name (SD-42 E4.21): an alias whose record name is its base's
-/// key (`Flail (Heavy)` names itself `Heavy Flail (Base)`) takes its base record's name (`Heavy Flail`).
-/// `None` for any other record.
-fn alias_base_name(item_id: &str) -> Option<String> {
-    let corpus = corpus_fixture_bundle();
-    let record = codex::rules_core::equipment_resolver::equipment_converted_resolve(item_id, corpus)?;
-    let base_key = record.base_item.as_deref().filter(|base| *base == record.name)?;
-    codex::rules_core::equipment_resolver::equipment_converted_resolve(base_key, corpus).map(|base| base.name.clone())
 }
 
 /// Wire form of `feat_effects::ChosenFeatTargets`.
@@ -20481,7 +20470,7 @@ mod tests {
             &["Shield (Heavy/Steel)", "Shield (Light/Steel)", "Dagger (Base)"],
         );
         assert_worn(&slot_conflict_wear(&root, "Shield (Heavy/Steel)"));
-        assert_slot_refused(&slot_conflict_wear(&root, "Shield (Light/Steel)"), "shield slot is taken by Shield (Heavy/Steel)");
+        assert_slot_refused(&slot_conflict_wear(&root, "Shield (Light/Steel)"), "shield slot is taken by Shield, Heavy Steel");
         assert_slot_refused(&slot_conflict_wear(&root, "Dagger (Base)"), "main hand slot is taken by Longsword");
         std::fs::remove_dir_all(&root).ok();
     }
@@ -23821,18 +23810,18 @@ mod tests {
         weapons.rows.iter().map(|row| row.label.clone()).collect()
     }
 
-    /// SD-42 E4.21 (`decisions.md §6`): a Market `Flail (Heavy)` is a `BASEITEM:` alias whose record
-    /// name is its base's key (`Heavy Flail (Base)`); its Weapons row and printed line read the base
-    /// record's name, `Heavy Flail`. Given a custom name, the copy prints under that instead.
+    /// SD-42 E4.21 (`decisions.md §6`): a Market `Flail (Heavy)` carries its own record name,
+    /// `Flail, Heavy`; its Weapons row states no name and its printed line reads the record's. Given
+    /// a custom name, the copy prints under that instead.
     #[test]
     #[ignore = "slow"]
-    fn weapon_copy_name_market_alias_reads_its_base_records_name() {
+    fn weapon_copy_name_market_record_prints_its_own_name_or_the_copys() {
         let root = sets_root("weapon-copy-name-market", &[("Flail (Heavy)", ActiveState::SelectedInactive)]);
         let loaded = load_saved_character_at_root(&root).unwrap();
         let flail = loaded.weapon_damage.iter().find(|row| row.weapon_item_id == "Flail (Heavy)").expect("the flail's row");
-        assert_eq!(flail.name.as_deref(), Some("Heavy Flail"));
+        assert_eq!(flail.name.as_deref(), None, "the record carries its own name, `Flail, Heavy`");
         let labels = weapon_copy_name_print_labels(&root);
-        assert!(labels.iter().any(|label| label == "Heavy Flail (carried)"), "{labels:?}");
+        assert!(labels.iter().any(|label| label == "Flail, Heavy (carried)"), "{labels:?}");
         assert!(!labels.iter().any(|label| label.contains("(Base)")), "{labels:?}");
 
         copy_overrides_write(&root, &sets_key("Flail (Heavy)", 0), |facts| facts.name = Some("Flail +1 (Heavy)".to_owned()));
@@ -23849,9 +23838,9 @@ mod tests {
     }
 
     /// SD-42 E4.21: PCGen's `pf_Paladin.pcg` imports `Flail +1 (Heavy)` (a custom `NAME=`) and
-    /// `Gauntlet, Spiked` (a `NAME=` the converter folds to its record's key, so no custom name: it
-    /// reads its alias's base name, `Spiked Gauntlet`); the Weapons rows and the printed Weapons block
-    /// name them so, never `Heavy Flail (Base)`. Skips loudly when the pinned oracle's sample is absent.
+    /// `Gauntlet, Spiked` (a `NAME=` the converter folds to its record's key, so no custom name: its
+    /// row reads its record's own name, `Gauntlet, Spiked`); the Weapons rows and the printed Weapons
+    /// block name them so, never `Heavy Flail (Base)`. Skips loudly when the pinned oracle's sample is absent.
     #[test]
     #[ignore = "slow"]
     fn weapon_copy_name_imported_paladin_names_its_rows_and_print() {
@@ -23872,12 +23861,19 @@ mod tests {
         assert!(matches!(response.outcome, CreateCharacterResponse::Saved { .. }), "{:?}", response.outcome);
         let loaded = load_saved_character_at_root(&root).unwrap();
         let names: Vec<Option<&str>> = loaded.weapon_damage.iter().map(|row| row.name.as_deref()).collect();
-        for name in ["Flail +1 (Heavy)", "Spiked Gauntlet"] {
-            assert!(names.contains(&Some(name)), "{name}: {names:?}");
-        }
+        assert!(names.contains(&Some("Flail +1 (Heavy)")), "{names:?}");
+        let gauntlet = loaded
+            .weapon_damage
+            .iter()
+            .find(|row| {
+                codex::rules_core::equipment_resolver::equipment_converted_resolve(&row.weapon_item_id, corpus_fixture_bundle())
+                    .is_some_and(|record| record.name == "Gauntlet, Spiked")
+            })
+            .expect("the spiked gauntlet's row");
+        assert_eq!(gauntlet.name, None, "the gauntlet's row reads its record's own name");
         let labels = weapon_copy_name_print_labels(&root);
         assert!(labels.iter().any(|label| label == "Flail +1 (Heavy)"), "{labels:?}");
-        assert!(labels.iter().any(|label| label.starts_with("Spiked Gauntlet")), "{labels:?}");
+        assert!(labels.iter().any(|label| label.starts_with("Gauntlet, Spiked")), "{labels:?}");
         assert!(!labels.iter().any(|label| label.contains("(Base)")), "{labels:?}");
         std::fs::remove_dir_all(&scratch).ok();
     }
@@ -25478,7 +25474,7 @@ mod tests {
     #[test]
     fn describe_market_bastard_sword_states_damage_and_critical() {
         let root = sets_root("describe-market-bastard", &[]);
-        let key = market_key(crate::equipment_catalog::MarketCategory::Weapon, "Sword (Bastard)");
+        let key = market_key(crate::equipment_catalog::MarketCategory::Weapon, "Sword, Bastard");
         let detail = describe_market_entry_at_root(&root, &key, 0).expect("the sword is on the Market");
         std::fs::remove_dir_all(&root).ok();
         let weapon = detail.weapon.as_ref().expect("a bastard sword has weapon stats");

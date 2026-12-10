@@ -5,7 +5,7 @@
     "cost_gp": 750.0,
     "description": "A creature protected by endure elements suffers no harm from being in a hot or cold environment.",
     "key": "Wand of Endure Elements",
-    "name": "Wand",
+    "name": "Wand of Endure Elements",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {
