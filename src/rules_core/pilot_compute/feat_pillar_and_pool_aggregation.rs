@@ -1923,7 +1923,7 @@ pub(super) fn ground_orphan_trait_facts(input: &CharacterInput, explanations: &m
             id: "trait.standalone.initiative_bonus".to_owned(),
             value: initiative,
             detail: format!(
-                "A selected trait (Tactician and/or Arcane Temper) grants a +{initiative} bonus \
+                "A selected trait grants a +{initiative} bonus \
                  on initiative checks. This engine computes no initiative total anywhere, so \
                  this grounds as a standalone flat record -- the same shape as Improved \
                  Initiative's own already-grounded standalone record"
