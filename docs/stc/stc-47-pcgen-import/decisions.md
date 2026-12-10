@@ -303,6 +303,24 @@ What follows from it:
 2. A read-only scan (`wf_fab10cba-c12`) classifies each mechanism of `artifacts/epic_0/e0.3/mechanisms.tsv`: data, one generic mechanism, hand code, ruling, or done. Its files are in the run handoff folder `stc47-handoff/scan`.
 3. The per-card full regression is replaced: each cause fix is proven by its own unit tests; the full suite runs once after all fixes are merged; the difference table is made again once; then the lead and the operator re-evaluate. The package text (board, close checks, workflow-instruction) changes after the scan returns and the operator has seen its plan.
 
+### §7.11 Operator answers, 2026-12-10: the scan's plan and its 3 questions
+
+The scan returned (`artifacts/batch_1/plan.md`, `plan-class.tsv`): of 69 mechanisms and 10,298 rows, 33 mechanisms (9,179 rows) close by a shared mechanism, 17 (749) by data, 16 (356) by hand code, 2 (10) need a ruling, 1 (4) is built (`awk -F'\t' 'NR>1{c[$5]++;r[$5]+=$3} END{for(k in c)print k,c[k],r[k]}' artifacts/batch_1/plan-class.tsv`). The row figures are upper bounds: a new row closes a difference only when its value equals PCGen's.
+
+The operator's answers:
+
+1. **Q1 (10 rows: thrown and splash Strength, domain spells in the class list):** "keep our numbers if pcgen looks to be incorrect". So each of the 10 rows is checked against the rule text. Where PCGen departs from the rule, Codex keeps its figure and the row is a ruled row. Where PCGen is right, Codex changes.
+2. **Q2 (166 rows: a feat a worn item grants):** "show it as granted". The sheet shows a granted feat line that names the item; the feat is not added to the chosen feats; the comparison counts it.
+3. **Q3 (442 rows: the monster file and the drone file):** "second batch".
+
+**How the work runs from here (replaces the per-card pipeline for the open cards; ruling §7.10):**
+
+- The open work is 10 packets partitioned by file (`artifacts/batch_1/plan.md` §3). A packet owns its files; no token locks. A packet is proven by its own unit tests and a build of the crates it touches. No per-packet full regression, fold, or refuter round.
+- A packet writes no rendered or pinned file. The integration step writes those once.
+- One integration step merges the packets, makes the difference table again once, and runs the full suite once. That run may be red on pins that moved as meant; triage names each failure as "moved pin" or "defect".
+- The board rows stay as they are. A card is complete when every mechanism it owns (`artifacts/epic_0/e0.3/mechanisms.tsv`) has 0 rows in the regenerated table, or its rows are ruled rows, and the full suite is green. `plan-class.tsv` maps each mechanism to its packet.
+- Never two Workflow runs at one time on the same files.
+
 ## §8 The cross-bundle rule with STC-46
 
 1. **Who rebases.** The second package to merge into `develop` rebases on `origin/develop`. Each merge check
