@@ -257,6 +257,16 @@ pub(crate) fn multiclass_member(
     input: &CharacterInput,
     class_level: &CharacterClassLevel,
 ) -> Result<MulticlassMember, ComputationDiagnostic> {
+    multiclass_member_with(input, class_level, declared_prestige_save_shape)
+}
+
+/// [`multiclass_member`] with the declared-shape lookup passed in, so a test can drive the
+/// conflict refusal the committed fixture no longer reaches.
+fn multiclass_member_with(
+    input: &CharacterInput,
+    class_level: &CharacterClassLevel,
+    declared_save: impl Fn(&str, usize) -> Option<DeclaredSave>,
+) -> Result<MulticlassMember, ComputationDiagnostic> {
     let class_id = class_level.class_id.as_str();
     let level = class_level.level;
     let prestige = generic_class_chassis::is_prestige(class_id);
@@ -323,7 +333,7 @@ pub(crate) fn multiclass_member(
             Some(SaveProgression::Unrecognized) | None => {
                 // A prestige class's formula that is no PF1 form: the oracle's own good/poor
                 // declaration answers, when the class's formulas agree with it.
-                let declared = if prestige { declared_prestige_save_shape(class_id, index) } else { None };
+                let declared = if prestige { declared_save(class_id, index) } else { None };
                 *save = match declared {
                     Some(DeclaredSave::Good) => prestige_save_value(level, true),
                     Some(DeclaredSave::Poor) => prestige_save_value(level, false),
@@ -766,6 +776,30 @@ mod tests {
                 assert!(d.message.contains("disagrees with its own formula"), "{}", d.message);
             }
         }
+    }
+
+    /// Negative control for the refusal the committed fixture no longer reaches: Sentinel's three
+    /// converted saves are unrecognized, so a declaration that conflicts with the formula, or no
+    /// declaration, refuses the member by name -- never folds it as a poor save.
+    #[test]
+    fn a_conflicting_or_missing_save_declaration_refuses_the_member_by_name() {
+        let fixture = crate::rules_core::class_census::load_sweep_fixture().expect("fixture");
+        let level = CharacterClassLevel { class_id: "class:sentinel".to_owned(), level: 1 };
+        let conflict = multiclass_member_with(&fixture, &level, |_, i| {
+            Some(if i == 0 { DeclaredSave::Conflict } else { DeclaredSave::Poor })
+        })
+        .err()
+        .expect("a conflicting declaration must refuse the member");
+        assert_eq!(conflict.id, SAVE_SHAPE_UNRECOGNIZED, "{conflict:?}");
+        assert!(conflict.claim_blocking);
+        for word in ["class:sentinel", "Fortitude", "disagrees with its own formula"] {
+            assert!(conflict.message.contains(word), "{word}: {}", conflict.message);
+        }
+        let missing = multiclass_member_with(&fixture, &level, |_, _| None)
+            .err()
+            .expect("a missing declaration must refuse the member");
+        assert_eq!(missing.id, SAVE_SHAPE_UNRECOGNIZED, "{missing:?}");
+        assert!(missing.claim_blocking && !missing.message.contains("disagrees"), "{}", missing.message);
     }
 
     /// The prestige-good (`(level+1)/2`) and prestige-poor (`(level+1)/3`) exact forms: +1 and
