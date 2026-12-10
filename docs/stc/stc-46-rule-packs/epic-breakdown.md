@@ -169,7 +169,7 @@ and one recurrence key, `cargo-limit`. A test named by what it checks, with its 
 `docs/testing/test-inventory.*`; `workflow-instruction.md §2.1`. No `gate` file is touched. Lane `main`, Run C.
 **Acceptance:** with 3 processes named `cargo` running, a `cargo` call in a shell that sourced
 `scripts/compile-cache.sh` does not start its work (it exits non-zero, or waits to its limit and then does); with 2
-running it starts; a run through the door is not held twice; the test's `Ran N tests` line is quoted. **RED:** that
+running it starts; a run through the door is not held twice (changed by E7.1, 2026-12-09: every cargo start is counted, also inside a door run); the test's `Ran N tests` line is quoted. **RED:** that
 test fails: with 3 running, the call starts.
 
 ### E0.9 — The door resets a guest that is out of disk (discovered by E3.MC)

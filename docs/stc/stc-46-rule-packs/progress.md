@@ -5,7 +5,7 @@ slug: rule-packs
 canonical_branch: tranche-46
 target_version: 0.46.0
 date: 2026-12-05
-status: launched 2026-12-06
+status: closed 2026-12-10 (PR #440 merged as 9eb6b6cbec; launched 2026-12-06)
 ---
 
 # STC-46 Progress
@@ -22,7 +22,7 @@ status: launched 2026-12-06
 | E4 Pack A meets the rules | 5 | 5 | complete (E4.4 discovered by E4.MC, complete in run `rC2`; Pack A `v0.2.1`) |
 | E5 the app gets packs | 12 | 12 | complete (E5.7, E5.8, E5.9, E5.10 discovered by E5.MC; E5.11 by E5.7) |
 | E6 a character from a pack | 9 | 9 | complete (E6.MC complete 2026-12-09; E6.6 discovered by E6.3; E6.7 and E6.8 discovered by E6.MC, complete 2026-12-09 in run `rC6`) |
-| E7 closure | 5 | 1 | in progress (E7.1 complete 2026-12-09) |
+| E7 closure | 5 | 5 | complete (PR #440 merged 2026-12-10 as `9eb6b6cbec`; publish run 180 green; build `0.46.180`) |
 
 Re-derive: `awk -F'|' '$2 ~ /^ (C|E)[0-9]/ {gsub(/ /,"",$2); split($2,a,"."); g=(a[1] ~ /^C/)?"C":a[1]; n[g]++; if ($5 ~ /^ complete *$/) c[g]++} END {for (e in n) print e, n[e], c[e]+0}' kanban.md | sort`.
 
@@ -96,6 +96,35 @@ Run C is `complete`: 23 of 23 cards
 The report and the Run D estimate: `artifacts/epic_0/run-plan.md §10`. The resume receipt:
 `artifacts/epic_6/runC_resume_receipt.md`. The 1.5 rule and the 7-day rule do not fire. Next: Run D in a new
 session, `START=E7.1` (E7.1 – E7.5, lane `main`). No run is live.
+
+## Run D closed, the package closed (the lead, 2026-12-10)
+
+Run D is `complete`: 5 of 5 cards, run `rD` (`wf_b7e33d55-be7`), one attempt each. The board is 73 of 73
+(`awk -F'|' '$2 ~ /^ (C|E)[0-9]/ {n++; if ($5 ~ /^ complete *$/) c++} END{print c" of "n}' docs/stc/stc-46-rule-packs/kanban.md`).
+
+- **Checked by the lead, not taken from a card's message:** PR #440 `MERGED` as `9eb6b6cbec`, 9 of 9 checks green
+  (`gh pr view 440 --json state,mergeCommit,statusCheckRollup`); publish run 180 on that commit, 6 of 6 jobs
+  `success` on linux, windows and macos (`gh run view 48464863651 --json jobs`); the 8 card commits are ancestors of
+  `origin/develop` (`git merge-base --is-ancestor <sha> origin/develop`); `python3 scripts/receipt_return_check.py`
+  prints `OK` on the own commits of E7.1 to E7.5 (5 of 5) and on the 4 old refusals E0.8, E0.9, E2.10, E5.6 (4 of 4);
+  each receipt has the rows `closure check`, `RED`, `Does not cover`; each card's `files_you_own.txt` is in its first
+  own commit or before it; the name guard on `dab6614489..ed4377d227` exits 0.
+- **Lead rulings in the run:** 3, all for E7.1 (`## Run handle`): the return check reads a redaction line; every
+  cargo start is counted (2 rulings). The operator was told of each and did not object.
+- **This commit** closes E7.5's row and receipt (the card committed them before the PR, as §11 step 7 says, and the
+  merge removed the remote branch), corrects 3 gate texts and 2 doc lines, and reaches `develop` by a second,
+  docs-only PR.
+- **Gate text corrected (`acceptance-and-verification.md`):** G-1 named 2 smoke rows that do not exist by those ids:
+  the file add is the row `settings-tab-packs-add-example-pack-from-file`; the GitHub add is card E5.8's run on the
+  real screen and the CI job "Pack key and pull tests" (a smoke row cannot type a key; E5.8's receipt). G-7 named
+  `v0.2.0`; the release is `v0.2.1` (E4.4). G-K's third range is empty since Run 0 merged.
+- **Open, for the operator (not a card of this package):** (1) the graph of E7.4 was re-clustered only: 58767 nodes
+  before and after, 0 nodes for this package's code; a true refresh is a paid semantic run or `graphify update`,
+  which the standing rule forbids. (2) The Pack A branch `pack-rules-1` is 2 commits ahead of that repo's default
+  branch; it was not removed. (3) STC-47 and older packages' docs still describe `CARGO_SLOT_HELD`.
+- **Does not cover:** the lead ran no test and started no installer; test counts are the cards' own. E7.3's claims
+  critic ran inside the same agent, not as a second agent. The full verify and the release check ran before the
+  last 23 docs-only files changed. macOS and Windows: the publish built them; nothing clicked a pack screen there.
 
 ## Dispatch log
 
