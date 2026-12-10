@@ -635,6 +635,16 @@ pub enum Fact {
 /// `Effect::FactDeclare` name on a deity's record: one weapon it favors.
 pub const DEITY_FAVORED_WEAPON_FACT: &str = "DeityFavoredWeapon";
 
+/// `Effect::FactDeclare` name on a rule that grants a feat with a target (`ABILITY:FEAT|AUTOMATIC|
+/// Improved Critical(Longbow)`): `<granted rule id>|<target as the source writes it>`. The grant
+/// edge itself names only the feat; this is where the target lives (STC-47 batch 1, row-id
+/// contract `feat.granted.<f>.<t>`).
+pub const GRANTED_RULE_OPTION_FACT: &str = "GrantedRuleOption";
+
+/// `Effect::FactDeclare` name on a class: the ability its spells read (`SPELLSTAT:WIS` -> `Wis`,
+/// the `Ability` name).
+pub const SPELL_STAT_FACT: &str = "SpellStat";
+
 /// `Effect::FactDeclare` name on a rule: a weapon that is Martial for whoever holds the rule.
 pub const WEAPON_TREATED_AS_MARTIAL_FACT: &str = "WeaponTreatedAsMartial";
 

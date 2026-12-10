@@ -20,16 +20,6 @@ use codex::rules_core::sheet_rule::*;
 
 pub const CONVERTER_VERSION: &str = "sheet_rule_convert/0.16.0";
 
-/// `Effect::FactDeclare` name on a rule that grants a feat with a target (`ABILITY:FEAT|AUTOMATIC|
-/// Improved Critical(Longbow)`): `<granted rule id>|<target as the source writes it>`. The grant
-/// edge itself names only the feat; this is where the target lives (STC-47 batch 1, row-id
-/// contract `feat.granted.<f>.<t>`).
-pub const GRANTED_RULE_OPTION_FACT: &str = "GrantedRuleOption";
-
-/// `Effect::FactDeclare` name on a class: the ability its spells read (`SPELLSTAT:WIS` -> `Wis`,
-/// the `Ability` name).
-pub const SPELL_STAT_FACT: &str = "SpellStat";
-
 /// The result of converting one record.
 #[derive(Debug, Default)]
 pub struct Converted {
