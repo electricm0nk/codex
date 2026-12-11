@@ -16,7 +16,7 @@ file and YouTrack disagree on a card's state, YouTrack is right. Server `https:/
 
 | Kind | Type | Marker | On the board? | Made by |
 |---|---|---|---|---|
-| Intake card | `Feature` (one `Bug`: CODEX-52) | tag `STC-49-intake` | yes; closed when its work cards are made | the operator, with the lead |
+| Intake card | `Feature` (two `Bug`: CODEX-52, CODEX-80) | tag `STC-49-intake` | yes; closed when its work cards are made | the operator, with the lead |
 | Work card | `Task` | subtask of `CODEX-53`; on the sprint | yes | the lead at package build, or any agent that finds work mid-run |
 | Epic card | `Epic` | `CODEX-53` | yes | the lead |
 
@@ -24,7 +24,7 @@ The operator moves an intake card to another package by changing its tag. Work c
 one: a work card links `relates to` every intake card it serves. **Whether the work is finished is read from the work
 cards, not from the intake card** (E7.1 checks both).
 
-## 2. Intake cards (tag `STC-49-intake`) — 14
+## 2. Intake cards (tag `STC-49-intake`) — 15
 
 | Intake | What | Served by |
 |---|---|---|
@@ -42,11 +42,12 @@ cards, not from the intake card** (E7.1 checks both).
 | CODEX-50 | Menu always at the top left | E4.2 = CODEX-65 |
 | CODEX-51 | Campaign Manager screen: static display, Open campaign button | E5.1 = CODEX-68 |
 | CODEX-52 | Defect: Open then Cancel loses the open character | E4.3 = CODEX-66 |
+| CODEX-80 | Defect: a rule-pack character is lost on Close, or cannot be found (added 2026-12-11) | E4.4 = CODEX-81 |
 
-14 rows. Check: the YouTrack search `tag: STC-49-intake` returns these 14 and no other. E0.1 runs that search again
+15 rows. Check: the YouTrack search `tag: STC-49-intake` returns these 15 and no other. E0.1 runs that search again
 and compares it with this table; a new tagged card needs a work card.
 
-## 3. Work cards — 26
+## 3. Work cards — 27
 
 | Card | YouTrack | Tier | Depends on | Serves intake |
 |---|---|---|---|---|
@@ -64,11 +65,12 @@ and compares it with this table; a new tagged card needs a work card.
 | E4.2 Menu top left | CODEX-65 | sonnet | E0.1 | CODEX-50 |
 | E4.3 Open then Cancel | CODEX-66 | sonnet | E4.2 | CODEX-52 |
 | E4.1 Collapse the stat block | CODEX-67 | opus | E4.3, E1.1 | CODEX-48 |
+| E4.4 Rule-pack characters: find and keep | CODEX-81 | opus | E4.1 | CODEX-80 |
 | E5.1 Campaign Manager screen | CODEX-68 | sonnet | E0.1 | CODEX-51 |
 | E5.2 Date column option | CODEX-69 | sonnet | E5.1 | CODEX-49 |
 | E5.3 Delete a recap, backend | CODEX-70 | opus | E5.2 | CODEX-49 |
 | E5.4 Adventure Log screen | CODEX-71 | opus | E5.3 | CODEX-49 |
-| E6.1 Independent check | CODEX-72 | opus | E3.4, E4.1, E5.4 | all |
+| E6.1 Independent check | CODEX-72 | opus | E3.4, E4.4, E5.4 | all |
 | E6.2 Smoke rows and the full check | CODEX-73 | sonnet | E6.1 and the cards it raised | all |
 | E7.1 Closure scan | CODEX-74 | sonnet | E6.2 | all |
 | E7.2 Retrospective | CODEX-75 | opus | E7.1 | — |
@@ -78,7 +80,7 @@ and compares it with this table; a new tagged card needs a work card.
 | E7.6 Graphify, last | CODEX-79 | haiku | E7.5 | — |
 
 Check that the table and the board agree (E0.1, and the lead at every wave end): the YouTrack search
-`subtask of: CODEX-53` returns these 26 cards plus any card made mid-run (§5); compare its ID list with the YouTrack
+`subtask of: CODEX-53` returns these 27 cards plus any card made mid-run (§5); compare its ID list with the YouTrack
 column above. A card on the board but not in the table is a mid-run card and must have its own comment saying where
 it came from.
 
@@ -114,6 +116,6 @@ id=$(yt -g "$B/issues/CODEX-NN?fields=id" | jq -r .id)
 yt "$B/agiles/218-5/sprints/233-4/issues?fields=idReadable" -d "{\"id\":\"$id\",\"\$type\":\"Issue\"}"
 ```
 
-On the board at package build (2026-12-10): 41 cards = CODEX-53, the 26 work cards and the 14 intake cards (the
+On the board after CODEX-80 was added (2026-12-11): 43 cards = CODEX-53, the 27 work cards and the 15 intake cards (the
 second `yt` line above, counted with `jq length`; denominator: every card on sprint `233-4`). A new tag, if one is
 made, must be shared with user `todd`, or the operator cannot see it.

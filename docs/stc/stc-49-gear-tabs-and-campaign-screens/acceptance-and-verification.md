@@ -25,6 +25,7 @@ Test names are written by the cards into their receipts; E7.1 reads them from th
 | 10 | `artifacts/epic_6/independent-check.md`; `search_issues` `Found in E6.1`; the smoke result file; `scripts/verify.sh` (full, no `--quick`) via `scripts/run_tests.sh`, then `echo $?`; the four checks of `no-stub-mvp-doctrine.md` on `git diff origin/develop...` | report exists; every raised card `Done`; smoke green; `0`; clean |
 | 11 | YouTrack: `subtask of: CODEX-53 State: -Done` (CODEX-79 excepted until E7.6); `tag: STC-49-intake State: -Done`; `tag: needs-todd #Unresolved` | all three empty |
 | 12 | E7 receipts; `gh pr view`; the `develop` pipeline run | merged; green |
+| 13 | the tests of E4.4; the pack-character smoke row of E6.2 | pass |
 
 ## 2. Rules for every figure
 

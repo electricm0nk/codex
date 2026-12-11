@@ -39,7 +39,8 @@ STC-49 is screen work on the desktop app. It has three parts:
 3. **Campaign screens.** The Campaign Manager screen gets a static title display and an Open campaign button. The
    Adventure Log gets a view pane, a smaller date column that a campaign option hides, and Add / Edit / Delete.
 
-All of it comes from 14 intake cards the operator made on 2026-12-09 and 2026-12-10 (`youtrack.md §2`).
+All of it comes from 14 intake cards the operator made on 2026-12-09 and 2026-12-10, and one defect card of
+2026-12-11 (CODEX-80: a rule-pack character is lost or cannot be found) (`youtrack.md §2`).
 
 **Names.** This repo is public. No third-party game is named in work this package makes, except PF and SF. New tests
 and files are named by what they do, not by the package.
@@ -54,9 +55,9 @@ Figures are as of `tranche-49` at `2d30b76c08` (= `origin/develop`, 2026-12-10).
 | Slug | `gear-tabs-and-campaign-screens` |
 | Canonical branch | `tranche-49` (local only; pushed at launch, `workflow-instruction.md §1`) |
 | Board | YouTrack `CODEX`, board `Codex STC-49` (agile `218-5`, sprint `233-4`), epic `CODEX-53`; shared with user `todd`, read and update |
-| Epics / cards | 8 (E0–E7) / 26 (`awk '/^### E[0-9]+\.[0-9]+/{n++} END{print n}' docs/stc/stc-49-gear-tabs-and-campaign-screens/epic-breakdown.md`) |
-| Intake cards | 14 tagged `STC-49-intake`: CODEX-39…52 (`youtrack.md §2`; YouTrack search `tag: STC-49-intake`, denominator: all CODEX cards with that tag) |
-| Definition of Done | 12 rows, `scope-draft.md §4` (`awk '/^## 4/{f=1;next} /^## 5/{f=0} f && /^[0-9]+\. /{n++} END{print n}' docs/stc/stc-49-gear-tabs-and-campaign-screens/scope-draft.md`) |
+| Epics / cards | 8 (E0–E7) / 27 (`awk '/^### E[0-9]+\.[0-9]+/{n++} END{print n}' docs/stc/stc-49-gear-tabs-and-campaign-screens/epic-breakdown.md`) |
+| Intake cards | 15 tagged `STC-49-intake`: CODEX-39…52 and CODEX-80 (`youtrack.md §2`; YouTrack search `tag: STC-49-intake`, denominator: all CODEX cards with that tag) |
+| Definition of Done | 13 rows, `scope-draft.md §4` (`awk '/^## 4/{f=1;next} /^## 5/{f=0} f && /^[0-9]+\. /{n++} END{print n}' docs/stc/stc-49-gear-tabs-and-campaign-screens/scope-draft.md`) |
 | Target version | `0.49.0`; the publish stamps `0.49.<run>` |
 | Dispatch mechanism | `Workflow` script from a live local session, three lanes at once, `workflow-instruction.md §2` |
 | Cadence | N/A |

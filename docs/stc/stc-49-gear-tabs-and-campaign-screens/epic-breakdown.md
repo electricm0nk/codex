@@ -29,13 +29,14 @@ Three lanes run at once after E0.1. Inside a lane, one card after the other.
 | E4.2 Menu top left | CODEX-65 | yes-after-E0.1 | sonnet | owns `layout/AppMenu.tsx`, `App.tsx` |
 | E4.3 Open then Cancel | CODEX-66 | no (after E4.2) | sonnet | owns `CharacterHubPage.tsx` |
 | E4.1 Collapse the stat block | CODEX-67 | no (after E4.3 **and E1.1**) | opus | `CharacterSheet.tsx`: waits for E1.1 |
+| E4.4 Rule-pack characters: find and keep | CODEX-81 | no (after E4.1) | opus | `CharacterHubPage.tsx`, `LoadCharacterScreen.tsx`, `packs/build/PackBuildScreen.tsx` |
 | **Lane C — campaign** | | | | owns the campaign files (§2) |
 | E5.1 Campaign Manager screen | CODEX-68 | yes-after-E0.1 | sonnet | frontend only |
 | E5.2 Date column option | CODEX-69 | no (after E5.1) | sonnet | backend exception (`decisions.md` D-22) |
 | E5.3 Delete a recap, backend | CODEX-70 | no (after E5.2) | opus | backend exception; `main.rs` |
 | E5.4 Adventure Log screen | CODEX-71 | no (after E5.3) | opus | |
 | **Join** | | | | |
-| E6.1 Independent check | CODEX-72 | no (after E3.4, E4.1, E5.4) | opus | read-only on shipping code; raises cards |
+| E6.1 Independent check | CODEX-72 | no (after E3.4, E4.4, E5.4) | opus | read-only on shipping code; raises cards |
 | E6.2 Smoke rows and the full check | CODEX-73 | no (after E6.1 and every card it raised) | sonnet | only writer of the UI smoke spec |
 | E7.1 Closure scan | CODEX-74 | no | sonnet | stops the closure if short |
 | E7.2 Retrospective | CODEX-75 | no | opus | |
@@ -58,7 +59,7 @@ file must sit in the lane's folder and match its pattern. A write outside is a `
 | Lane | Files |
 |---|---|
 | G | `apps/desktop/src/characterHub/GearScreen.tsx`, `gearScreenModel.ts`, `GearDetail.tsx`, their tests; new files `apps/desktop/src/characterHub/gear*.ts(x)`, `Loadout*.ts(x)`, `loadout*.ts`, `Pack*.tsx`, `Stash*.tsx` and their tests; `CharacterSheet.tsx` in E1.1 only, at the gear screen's mount |
-| N | `apps/desktop/src/layout/AppMenu.tsx`, `AppMenu.test.ts`, `apps/desktop/src/App.tsx`, `apps/desktop/src/characterHub/CharacterHubPage.tsx`, new `characterHub/hubNavigation*.ts`; for E4.1: `CharacterSheet.tsx`, `sheetLayout.ts`, `panels/SquareBlock.tsx`, new `characterHub/statLine*.ts(x)`; a screen file only to make room for the moved menu (E4.2 names each in its receipt) |
+| N | `apps/desktop/src/layout/AppMenu.tsx`, `AppMenu.test.ts`, `apps/desktop/src/App.tsx`, `apps/desktop/src/characterHub/CharacterHubPage.tsx`, new `characterHub/hubNavigation*.ts`; for E4.1: `CharacterSheet.tsx`, `sheetLayout.ts`, `panels/SquareBlock.tsx`, new `characterHub/statLine*.ts(x)`; for E4.4: `characterHub/LoadCharacterScreen.tsx` and its test, `packs/build/PackBuildScreen.tsx`, new `packs/build/packCharacterList*.ts` and its test; a screen file only to make room for the moved menu (E4.2 names each in its receipt) |
 | C | `apps/desktop/src/campaign/**`, `apps/desktop/src/boundary/campaignFolder/**`; for E5.2 and E5.3 also `src/campaign/mod.rs`, `src/campaign/adventure_log.rs`, `apps/desktop/src-tauri/src/campaign_folder.rs`, `apps/desktop/src-tauri/src/main.rs` (one command registration) |
 | E6.2 | `apps/desktop/scripts/ui-smoke/spec.json`, `docs/testing/ui-smoke-inventory.md`, `apps/desktop/src/testSupport/uiProbe.ts` only if a row needs a new probe field |
 
@@ -228,6 +229,25 @@ Create screen. Print unchanged.
 the same source; a test checks the line's labels are `HP`, `Initiative`, `AC`, `Encumbrance` and that no condition
 shows; a test checks the Create screen has no triangle. The receipt lists the smoke row for E6.2. **RED:** the list of
 values does not exist.
+
+### E4.4 — Rule-pack characters: find and keep (opus)
+Per `decisions.md` D-29. Frontend files only; no backend file changes (the commands `pack_list_characters`,
+`pack_load_character` and `pack_save_character` exist). Three parts:
+1. **Find.** The Load screen also lists the saved characters of every stored pack (`packListCharacters` per pack),
+   each with its pack's name. A pure function builds that list from the packs and their saved characters. Open on one
+   shows it on the pack screen's saved view (`PackBuildScreen` gets the character to open; it calls its own `open`).
+   A pack whose list fails shows the error lines and does not hide the other characters.
+2. **Keep.** Close on the build screen, when at least one step has an answer and the character is not saved, asks
+   first: "Close and lose this character?" With no answer given, or after the save, Close closes with no question.
+   Use the confirm pattern the app already has; no draft file.
+3. **Fresh.** After "Finish and save" the pack screen's own saved list is loaded again, so the new character is in it
+   without a remount.
+**Acceptance:** tests: the list function gives pack characters with their pack name, newest first inside a pack, and
+keeps the good packs when one pack fails; the "must Close ask" function is true only with an answer and no save; the
+Load screen test shows a pack character row and its Open target. The receipt lists the smoke row for E6.2: make a
+pack character, close, open it again from the Load list. **RED:** the list function does not exist; the Load screen
+test finds no pack row. **Not covered by the unit tests:** the real pack files on disk; E6.2's smoke row covers one
+pack.
 
 ---
 

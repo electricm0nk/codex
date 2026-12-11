@@ -141,6 +141,10 @@ exists only in this failure state **(lead)**.
 - **Cancel (E4.3):** a small pure function decides where Cancel goes, from "was a sheet open when Load was entered"
   and "does that character still exist". `CharacterHubPage.tsx` calls it. The earlier `sheetReturnMode` is kept while
   the Load screen is open from a sheet and restored on Cancel.
+- **Rule-pack characters (E4.4):** the Load screen asks `packListCharacters` for each stored pack and shows those
+  rows beside the others; one pure function builds the rows. Open sets the pack and the character to open, and the
+  hub shows `PackBuildScreen`, which calls its own `open`. Close asks when an answer exists and no save was made. The
+  saved list is loaded again after a save. No backend change.
 
 ## 4. Campaign design
 

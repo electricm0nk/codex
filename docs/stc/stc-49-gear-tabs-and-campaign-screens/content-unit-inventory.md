@@ -27,6 +27,7 @@ how it counted. **The number of single rulings is not derived here.**
 | D-14 | the collapsed stat line | E4.1 | same |
 | D-15 | the menu | E4.2 | same |
 | D-16 | Open then Cancel | E4.3 | same |
+| D-29 | rule-pack characters: Load list, Close question | E4.4 | same |
 | D-17 | Campaign Manager screen | E5.1 | same |
 | D-18 to D-21 | Adventure Log | E5.2, E5.3, E5.4 | same |
 

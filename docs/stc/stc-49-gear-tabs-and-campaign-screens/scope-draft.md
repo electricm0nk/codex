@@ -67,6 +67,8 @@ Cards are listed with their YouTrack numbers in `youtrack.md §3`; the criteria 
 12. Closure is done: the retrospective (with the section "How the YouTrack process worked and did not") written and
     cited, sweep, version `0.49.0`, architecture docs, release notes, the `tranche-49 → develop` PR merged, the alpha
     pipeline green, graphify last.
+13. A saved rule-pack character shows in the home screen Load list and opens from it; Close on the build screen asks
+    before answers are lost (`decisions.md` D-29). (Added 2026-12-11 from CODEX-80; the row order has no meaning.)
 
 ## 5. Cycle dispatch model
 
@@ -74,7 +76,7 @@ One `Workflow` script. Each card is **one dispatched agent call in its own workt
 line. Three lanes run at once, each lane one card after the other (`epic-breakdown.md §1`):
 
 - **Lane G** (gear): E1.1 to E3.4, ten cards.
-- **Lane N** (sheet and navigation): E4.2, E4.3, E4.1.
+- **Lane N** (sheet and navigation): E4.2, E4.3, E4.1, E4.4.
 - **Lane C** (campaign): E5.1 to E5.4.
 
 A card runs only its own unit tests and the type check. The full check runs **once**, in E6.2

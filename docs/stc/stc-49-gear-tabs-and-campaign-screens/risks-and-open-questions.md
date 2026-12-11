@@ -89,3 +89,5 @@ Each is marked **(lead)** in `decisions.md`. None changes a ruling; each fills a
 | 12 | Delete removes the recap file only; attached pictures stay | D-21 |
 | 13 | Two backend cards (E5.2, E5.3) are an exception to "frontend files only" | D-22 |
 | 14 | Three lanes at once; the full check once at the end | D-23 |
+| 15 | Saved rule-pack characters show in the home screen Load list (not behind the pack tile) | D-29 |
+| 16 | Close on the pack build screen asks first; no draft is kept | D-29 |

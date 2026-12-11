@@ -26,7 +26,7 @@ Each line prints its expected output. Paste the output in the receipt.
 | 5 | the overlap command of `risks-and-open-questions.md §4` | the list in that table, or the difference written down |
 | 6 | `ls scripts/run_tests.sh apps/desktop/scripts/ui-smoke/run.mjs` | both exist |
 | 7 | `df -h --output=avail $HOME \| tail -1` | at least 40 GB (the full check of E6.2 needs about 24 GB) |
-| 8 | YouTrack: search `tag: STC-49-intake` and `subtask of: CODEX-53`; compare with `youtrack.md §2–3` | 14 and 26 cards (plus mid-run cards), or the difference written down |
+| 8 | YouTrack: search `tag: STC-49-intake` and `subtask of: CODEX-53`; compare with `youtrack.md §2–3` | 15 and 27 cards (plus mid-run cards), or the difference written down |
 | 9 | YouTrack: the board read of `youtrack.md §6` (`GET` only) | `200`, and the board lists CODEX-53 |
 | 10 | `tag: needs-todd #Unresolved` | read every answered question; none unanswered that blocks the next card |
 
@@ -67,7 +67,7 @@ export const meta = { name: 'stc-49', description: 'Gear tabs, mannequin, campai
   phases: [{title:'E0'},{title:'Lanes G, N, C'},{title:'E6'},{title:'E7'}] }
 const card = (id, tier) => agent(prompt(id), { model: tier, label: id, phase: ... }) // model on every call
 // E0.1; then parallel([laneG, laneN, laneC]) where each lane is a for-loop over its cards, in order;
-// laneN awaits E1.1 before E4.1; then E6.1, found cards, E6.2; then E7.1 … E7.6 one after the other.
+// laneN awaits E1.1 before E4.1, then runs E4.4; then E6.1, found cards, E6.2; then E7.1 … E7.6 one after the other.
 ```
 After each call the **lead reads the receipt and the card in YouTrack** (§2.7) before it dispatches that lane's next
 card. A card whose receipt is not `complete` is dispatched again (`partial`) or waits for the operator

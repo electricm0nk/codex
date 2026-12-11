@@ -22,6 +22,7 @@ date: 2026-12-10
 | Menu at the top left | CODEX-50 | E4.2 |
 | Campaign Manager screen | CODEX-51 | E5.1 |
 | Open then Cancel defect | CODEX-52 | E4.3 |
+| Rule-pack character lost or not found | CODEX-80 (2026-12-11) | E4.4 |
 | Run beside STC-48 | CODEX-42 | E0.1; the write-scope rule |
 
 ## Structurally implied

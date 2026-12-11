@@ -17,8 +17,8 @@ the youtrack cards and reference them in the stc package. Ensure that the run wi
 Card status lives only in YouTrack; the repo keeps the proof. Consequence: this package has `youtrack.md` and no
 `kanban.md`.
 
-**D-2. Intake cards become work cards at package build.** Operator, 2026-12-07. The 14 intake cards (type `Feature` or
-`Bug`, tag `STC-49-intake`) keep their history. The 26 work cards (type `Task`, subtask of `CODEX-53`) are what runs. A
+**D-2. Intake cards become work cards at package build.** Operator, 2026-12-07. The 15 intake cards (type `Feature` or
+`Bug`, tag `STC-49-intake`) keep their history. The 27 work cards (type `Task`, subtask of `CODEX-53`) are what runs. A
 work card links `relates to` each intake card it serves. An intake card is closed (`Done`) when its work cards are
 made, with a comment that names them.
 
@@ -157,3 +157,10 @@ package or tranche name in code, tests or file names. `scripts/name_term_guard.p
 
 **D-28. Closed bundles are not reopened.** STC-40, STC-41 and STC-42 built the screens this package changes. A fault
 found in their work becomes a card here (`stc-lifecycle-routing`).
+
+**D-29. Rule-pack characters: find and keep (CODEX-80).** Operator, 2026-12-11: this defect goes into STC-49. A
+character made from a rule pack was lost on Close before the last step, and a saved one showed only on the pack's own
+build screen. **(lead)** Saved pack characters show in the home screen Load list, each with its pack's name, and open
+from there. **(lead)** Close before the save asks first ("Close and lose this character?"); no draft is kept. The
+operator was asked both points and answered only the package; these two are the lead's picks. Frontend files only: the
+list, load and save commands exist. The cause was read from the code at `2d30b76c08`; the app was not run.
