@@ -593,3 +593,44 @@ fn pcg_import_fixtures_a_trait_the_engine_holds_is_a_selected_trait() {
     without.chosen.selected_traits.clear();
     assert_eq!(initiative(&input).zip(initiative(&without)).map(|(with, without)| with - without), Some(2));
 }
+
+
+/// A row the file does not hold is added only while the engine refuses the character without it:
+/// an Alchemist whose file records its own extracts is given no default extract.
+#[test]
+fn pcg_import_fixtures_a_default_row_is_added_only_while_the_engine_needs_it() {
+    let text = "PCGVERSION:2.0\nCHARACTERNAME:Test\nGAMEMODE:Pathfinder_RPG\nRACE:Human\nCLASS:Alchemist|LEVEL:1\n\
+        SPELLNAME:Shield|TIMES:1|CLASS:Alchemist|BOOK:Known Spells|SPELLLEVEL:1|SOURCE:[TYPE:CLASS|NAME:Alchemist]\n\
+        SPELLNAME:Shield|TIMES:1|CLASS:Alchemist|BOOK:Prepared Spells|SPELLLEVEL:1|SOURCE:[TYPE:CLASS|NAME:Alchemist]\n";
+    let file = convert(text, "inline.pcg", catalog()).unwrap();
+    let spells: Vec<(&str, &str)> =
+        file.character_input.chosen.spells_selected.iter().map(|spell| (spell.spell_id.as_str(), spell.acquisition_mode.as_str())).collect();
+    assert_eq!(spells, [("Shield", "Known"), ("Shield", "Prepared")], "the file's own extracts, and no default one");
+    assert!(!file.report.lines.iter().any(|line| line.outcome == Outcome::Added && line.to.contains("Cure Light Wounds")), "no report line for a row not added");
+    engine_verdict(&character_input(&file)).expect("the file's own extracts compute");
+
+    // The same class with no extract in its file still computes: the default is added, and reported.
+    let bare = convert("PCGVERSION:2.0\nCHARACTERNAME:Test\nGAMEMODE:Pathfinder_RPG\nRACE:Human\nCLASS:Alchemist|LEVEL:1\n", "inline.pcg", catalog()).unwrap();
+    engine_verdict(&character_input(&bare)).expect("computes with the default");
+    assert!(bare.report.lines.iter().any(|line| line.outcome == Outcome::Added && line.to.contains("Cure Light Wounds")), "{:?}", bare.report.lines);
+}
+
+/// PCGen writes a special material as an eqmod and no `WT` (`Material ~ Mithril ~ Armor / Light`):
+/// the material that divides the item's weight is a modifier the engine reads, so mithral and
+/// darkwood weigh half, as PCGen weighs them.
+#[test]
+fn pcg_import_fixtures_a_material_that_lightens_an_item_is_a_modifier_the_engine_weighs() {
+    use codex::rules_core::encumbrance::modifier_weight_divisor;
+    let text = format!(
+        "{ONE_FIGHTER}EQUIPNAME:+1 mithral chain shirt|CUSTOMIZATION:[BASEITEM:Chain Shirt|DATA:NAME=+1 mithral chain shirt$EQMOD=Material ~ Mithril ~ Armor / Light.Special Ability ~ +1 ~ Armor]|OUTPUTORDER:0|QUANTITY:1.0\n\
+         EQUIPNAME:+1 darkwood heavy wooden shield|CUSTOMIZATION:[BASEITEM:Shield (Heavy/Wooden)|DATA:NAME=+1 darkwood heavy wooden shield$EQMOD=Material ~ Darkwood.Special Ability ~ +1 ~ Shield]|OUTPUTORDER:1|QUANTITY:1.0\n\
+         EQUIPNAME:Cold iron dagger|CUSTOMIZATION:[BASEITEM:Dagger|DATA:NAME=Cold iron dagger$EQMOD=Material ~ Cold Iron]|OUTPUTORDER:2|QUANTITY:1.0\n"
+    );
+    let file = convert(&text, "inline.pcg", catalog()).unwrap();
+    let row = |item: &str| file.character_input.chosen.equipment_selections.iter().find(|row| row.item_id == item).unwrap_or_else(|| panic!("{item}"));
+    let divisor = |item: &str| modifier_weight_divisor(&row(item).applied_modifiers, super::map::equipment_corpus());
+    assert_eq!([divisor("Chain Shirt"), divisor("Shield (Heavy/Wooden)"), divisor("Dagger")], [2.0, 2.0, 1.0]);
+    assert_eq!(row("Chain Shirt").applied_modifiers, ["Special Ability ~ +1 ~ Armor", "Material ~ Mithril ~ Armor / Light"], "the +N stays first");
+    assert!(row("Dagger").applied_modifiers.is_empty(), "a material that does not lighten stays a Buy Custom part only");
+    assert_eq!(row("Chain Shirt").eqmods, ["Material ~ Mithril ~ Armor / Light"], "the Buy Custom part is kept");
+}
