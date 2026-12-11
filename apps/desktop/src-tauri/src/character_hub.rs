@@ -3128,11 +3128,12 @@ fn load_saved_character_and_weapon_copies_at_root(root: &Path) -> Result<(LoadSa
         explanations.extend(map_explanations_dto(&rows));
     }
     let bow_ratings = copy_facts(&sets, &copy_keys, |facts| codex::rules_core::damage_total::composite_bow_rating(&facts.properties));
-    // The copies the active set holds in the off hand: each adds half Strength to its damage (CRB p.187).
-    let off_hand: Vec<CopyKey> = copy_keys
+    // The copy worn in the off hand (its held row's slot, as the two-weapon rows read it) adds half
+    // Strength to its damage (CRB p.187).
+    let off_hand: Vec<CopyKey> = held_rows
         .iter()
-        .filter(|copy| matches!(equipment_sets::location_of(sets.active_set(), copy), Location::Slot { slot: BodySlot::WieldOff }))
-        .cloned()
+        .filter(|row| row.slot == BodySlot::WieldOff && row.active_state == ActiveStateDto::EquippedActive)
+        .filter_map(|row| row.copies.first().cloned())
         .collect();
     let breakdowns = resolve_weapon_damage_breakdown_with_hands(
         &sheet_input,
