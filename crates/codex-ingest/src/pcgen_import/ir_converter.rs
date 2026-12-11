@@ -2569,6 +2569,70 @@ mod tests {
         let missing: Vec<&str> = rows.iter().map(|row| row.key.as_str()).filter(|key| !corpus.contains(*key)).collect();
         assert_eq!(missing, Vec::<&str>::new());
     }
+
+    /// The penalty a record's own description prints, read from its words alone: "no armor check
+    /// penalty" is 0, "an armor check penalty of -2" and "a -1 armor check penalty" are the number.
+    fn printed_penalty(description: &str) -> Option<i16> {
+        let text = description.to_ascii_lowercase();
+        if text.contains("no armor check penalty") {
+            return Some(0);
+        }
+        let number = |s: &str| s.trim_start().split(|c: char| !(c == '-' || c.is_ascii_digit())).next().and_then(|n| n.parse::<i16>().ok());
+        if let Some((_, after)) = text.split_once("armor check penalty of ") {
+            return number(after);
+        }
+        let (before, _) = text.split_once(" armor check penalty")?;
+        number(before.rsplit(' ').next()?)
+    }
+
+    #[test]
+    fn printed_penalty_reads_the_three_forms_the_book_writes() {
+        assert_eq!(printed_penalty("It has no armor check penalty."), Some(0));
+        assert_eq!(printed_penalty("a maximum Dexterity bonus of +8, an armor check penalty of -2, and"), Some(-2));
+        assert_eq!(printed_penalty("it has a -1 armor check penalty and deals"), Some(-1));
+        assert_eq!(printed_penalty("otherwise identical to masterwork full plate"), None);
+    }
+
+    /// The armor-check list against the book, not against itself: each row's number is the one its
+    /// record's own description prints (read from the corpus record's words, never from the list),
+    /// or, for a record whose words name a masterwork base ("otherwise identical to masterwork full
+    /// plate"), the base's settled penalty lessened by masterwork's 1.
+    #[test]
+    fn every_armor_check_override_is_the_number_its_record_prints() {
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let mut words = std::collections::BTreeMap::<String, String>::new();
+        let mut stack = vec![root.join("data/corpus/core_rulebook/equipment")];
+        while let Some(dir) = stack.pop() {
+            for entry in std::fs::read_dir(&dir).expect("the equipment folder reads").flatten() {
+                let path = entry.path();
+                if path.is_dir() {
+                    if !path.ends_with("_settled") {
+                        stack.push(path);
+                    }
+                    continue;
+                }
+                let Ok(doc) = serde_json::from_str::<serde_json::Value>(&std::fs::read_to_string(&path).unwrap_or_default()) else { continue };
+                if let (Some(key), Some(text)) = (doc["data"]["key"].as_str(), doc["data"]["description"].as_str()) {
+                    words.insert(key.to_string(), text.to_string());
+                }
+            }
+        }
+        let bundle = codex::rules_core::settled_corpus::read_equipment_bundle(&root.join("data/corpus/core_rulebook")).expect("the settled bundle reads");
+        let settled_penalty = |identity: &str| bundle.records.values().find(|e| e.record.identity == identity).and_then(|e| e.record.stat_effect.armor_check_penalty);
+        let mut wrong = Vec::new();
+        for row in armor_check_overrides() {
+            let text = words.get(&row.key).unwrap_or_else(|| panic!("{}: no description in the corpus", row.key));
+            let printed = printed_penalty(text).or_else(|| {
+                let base = text.to_ascii_lowercase().split_once("masterwork ").map(|(_, rest)| rest.split(|c: char| !c.is_ascii_alphabetic() && c != ' ').next().unwrap_or("").trim().to_string())?;
+                let base = base.split(' ').map(|w| format!("{}{}", w[..1].to_ascii_uppercase(), &w[1..])).collect::<Vec<_>>().join(" ");
+                settled_penalty(&format!("{base} (Base)")).map(|p| (p + 1).min(0))
+            });
+            if printed != Some(row.armor_check_penalty) {
+                wrong.push(format!("{}: list {} printed {printed:?}", row.key, row.armor_check_penalty));
+            }
+        }
+        assert_eq!(wrong, Vec::<String>::new());
+    }
 }
 
 #[cfg(test)]

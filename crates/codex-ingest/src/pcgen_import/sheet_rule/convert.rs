@@ -117,6 +117,10 @@ struct Acc {
     /// SD-37 E4.4: spell-hop lines (`internal_spell_known_grants`), kept apart from `lines` so a
     /// line numbered by `lines.len()` (`#bonus<n>`) keeps its id; appended after every other line.
     sf_spell_hop_lines: Vec<Line>,
+    /// The armour lines an item's built-in equipment modifiers lend it (`EQMOD:`), kept apart
+    /// like the spell-hop lines and appended after the item's own lines, numbered there: no own
+    /// line's id moves, and the order the item's rows state `EQMOD:` in does not move them.
+    eqmod_armour_lines: Vec<Line>,
     /// SD-37 E6.2: a selection hop's ability-pool lines (`internal_hop_ability_pools`), siblings
     /// pushed after the principal and label rules (like E4.1's `#race_hp`), so no existing
     /// line's id, label or value moves.
@@ -712,9 +716,10 @@ struct SfSpellProgressionRow {
 /// class casts per day (a column that is 0 at every level -- the 0-level column, "no limit" in the
 /// SRD -- is no per-day number and gets no row) and one `SpellsKnown` row per spell level. `Ok(vec![])`:
 /// the class casts no spells. A column with a gap, or a level line stated twice, is an `Err`.
-fn sf_spell_progression(closure: &Closure, class: &str) -> Result<Vec<SfSpellProgressionRow>, String> {
+/// A cell that is a formula (`4+InquisitorKnownHack`, `VitalistPowersKnown`) is read as one.
+fn sf_spell_progression(ctx: &mut RecordCtx, closure: &Closure, class: &str) -> Result<Vec<SfSpellProgressionRow>, String> {
     // (known?, spell level) -> class level -> value
-    let mut columns: BTreeMap<(bool, u8), BTreeMap<u8, i64>> = BTreeMap::new();
+    let mut columns: BTreeMap<(bool, u8), BTreeMap<u8, Expr>> = BTreeMap::new();
     for row in closure.rows.iter().filter(|r| r.kind == ClosureRowKind::LevelLine) {
         let Some(class_level) = row.level_gate else { continue };
         for (key, value) in &row.tokens {
@@ -725,7 +730,10 @@ fn sf_spell_progression(closure: &Closure, class: &str) -> Result<Vec<SfSpellPro
             };
             for (i, cell) in value.split(',').enumerate() {
                 let spell_level = u8::try_from(i).map_err(|_| format!("{key}:{value} at level {class_level}: too many columns"))?;
-                let n: i64 = cell.trim().parse().map_err(|_| format!("{key}:{value} at level {class_level}: {cell:?} is not an integer"))?;
+                let n = match cell.trim().parse::<i32>() {
+                    Ok(n) => Expr::Const(n),
+                    Err(_) => super::formula::convert_formula(ctx, cell).map_err(|why| format!("{key}:{value} at level {class_level}: {cell:?}: {why}"))?,
+                };
                 if columns.entry((known, spell_level)).or_default().insert(class_level, n).is_some() {
                     return Err(format!("{key} stated twice at class level {class_level}"));
                 }
@@ -734,19 +742,23 @@ fn sf_spell_progression(closure: &Closure, class: &str) -> Result<Vec<SfSpellPro
     }
     let mut out = Vec::new();
     for ((known, spell_level), by_level) in columns {
-        if !known && by_level.values().all(|n| *n == 0) {
+        if !known && by_level.values().all(|n| *n == Expr::Const(0)) {
             continue;
         }
-        let (&first, &first_value) = by_level.first_key_value().expect("a column has a first level");
-        let mut terms = vec![Expr::Const(first_value as i32)];
+        let (&first, first_value) = by_level.first_key_value().expect("a column has a first level");
+        let mut terms = vec![first_value.clone()];
         let mut previous = (first, first_value);
-        for (&level, &n) in by_level.iter().skip(1) {
+        for (&level, n) in by_level.iter().skip(1) {
             if level != previous.0 + 1 {
                 return Err(format!("{} column {spell_level} jumps from class level {} to {level}", if known { "KNOWN" } else { "CAST" }, previous.0));
             }
             if n != previous.1 {
                 let step = Expr::min(Expr::Const(1), Expr::max(Expr::Const(0), Expr::sum(vec![Expr::ClassLevel(class.to_string()), Expr::Const(1 - i32::from(level))])));
-                terms.push(Expr::mul(Expr::Const((n - previous.1) as i32), step));
+                let change = match (n, previous.1) {
+                    (Expr::Const(a), Expr::Const(b)) => Expr::Const(a - b),
+                    (a, b) => Expr::sum(vec![a.clone(), Expr::mul(Expr::Const(-1), b.clone())]),
+                };
+                terms.push(Expr::mul(change, step));
             }
             previous = (level, n);
         }
@@ -1427,6 +1439,7 @@ pub fn convert_record(tree: &PinnedTree, index: &CorpusIndex, record: &RecordRef
         tempdesc_seen: false,
         pool_picks: Vec::new(),
         sf_spell_hop_lines: Vec::new(),
+        eqmod_armour_lines: Vec::new(),
         sf_hop_pool_lines: Vec::new(),
         firearm_misfire: None,
         firearm_capacity: None,
@@ -1557,6 +1570,10 @@ pub fn convert_record(tree: &PinnedTree, index: &CorpusIndex, record: &RecordRef
     // two grants resolve to the same member set only the first survives.
     acc.grants = dedup_weapon_set_grants(acc.grants);
     // SD-37 E4.4: the spell-hop lines go after every other line, so no existing line's id moves.
+    for mut line in std::mem::take(&mut acc.eqmod_armour_lines) {
+        line.suffix = Some(format!("bonus{}", acc.lines.len()));
+        acc.lines.push(line);
+    }
     let hop_lines = std::mem::take(&mut acc.sf_spell_hop_lines);
     acc.lines.extend(hop_lines);
     // SD-36 F1c-5 (D8): a record that raises a variable pool offers the pick (`pool_pick.rs`).
@@ -1701,10 +1718,10 @@ pub fn convert_record(tree: &PinnedTree, index: &CorpusIndex, record: &RecordRef
     lines.extend(std::mem::take(&mut acc.sf_hop_pool_lines));
     // SD-37 E4.4: a Starfinder class's spell progression (`sf_spell_progression`), siblings of
     // their own pushed after every existing line, so no existing line's id, label or value moves.
-    // STC-47 batch 1: a Pathfinder class's `CAST:` / `KNOWN:` level lines lower the same way.
+    // A Pathfinder class's `CAST:` / `KNOWN:` level lines lower the same way.
     if record.kind == "class" {
         let class = super::ctx::own_class_id(record);
-        match sf_spell_progression(closure, &class) {
+        match sf_spell_progression(&mut ctx, closure, &class) {
             Ok(rows) => {
                 for r in rows {
                     let (target, words, suffix) = if r.known {
@@ -2020,7 +2037,7 @@ fn convert_token(ctx: &mut RecordCtx, acc: &mut Acc, out: &mut Converted, key: &
                 None => ctx.defect("unresolved-references", format!("{}: MONSTERCLASS|{v}", ctx.record.id)),
             }
         }
-        // STC-47 E5.1: a Pathfinder creature's `MONSTERCLASS:<class>:<n>` is its racial hit dice:
+        // A Pathfinder creature's `MONSTERCLASS:<class>:<n>` is its racial hit dice:
         // `<n>` levels of that Monster-typed class, held as class levels by a character of the
         // race. Declared on the record as `<class rule id>:<n>`; a later row restates it. A class
         // no record stands for, or a count that is not a whole number from 1 to 255, is named.
@@ -2080,7 +2097,7 @@ fn convert_token(ctx: &mut RecordCtx, acc: &mut Acc, out: &mut Converted, key: &
                 }
             }
         }
-        // STC-47 batch 1: a Pathfinder item's `EQMOD:` names the equipment modifiers built into it
+        // A Pathfinder item's `EQMOD:` names the equipment modifiers built into it
         // (Celestial Armor's `Special Ability ~ +3 ~ Armor`, `cr_equip_arms_armor.lst:66`). Each
         // modifier's armour bonus (`BONUS:COMBAT|AC|3|TYPE=ArmorEnhancement`, `cr_equipmods.lst:300`)
         // is a line of the item, under the bonus's own gates. Its other rows (price, weight, check
@@ -2100,9 +2117,9 @@ fn convert_token(ctx: &mut RecordCtx, acc: &mut Acc, out: &mut Converted, key: &
                         }
                         let line = gates_of(ctx, &gates, level_gate).and_then(|when| Ok((when, convert_formula(ctx, &fields[2])?)));
                         match line {
-                            Ok((applies, expr)) => acc.lines.push(Line {
+                            Ok((applies, expr)) => acc.eqmod_armour_lines.push(Line {
                                 seq: ctx.current_seq,
-                                suffix: Some(format!("bonus{}", acc.lines.len())),
+                                suffix: None, // numbered when appended after the item's own lines
                                 label: format!("{} ({})", ctx.record.name, name.trim()),
                                 value: SheetValue::Number(expr),
                                 also: Vec::new(),
@@ -2117,7 +2134,7 @@ fn convert_token(ctx: &mut RecordCtx, acc: &mut Acc, out: &mut Converted, key: &
                 }
             }
         }
-        // STC-47 batch 1: a Pathfinder class's `SPELLSTAT:<ability>` is the ability its spell DCs
+        // A Pathfinder class's `SPELLSTAT:<ability>` is the ability its spell DCs
         // and concentration read, declared on the class (`SPELL_STAT_FACT`). A later row restates
         // it. `SPELLSTAT:OTHER` (the ability is set elsewhere) names no ability and declares nothing.
         "SPELLSTAT" if ctx.tree.system == GameSystem::Pathfinder1e && ctx.record.kind == "class" => {
@@ -3852,7 +3869,7 @@ mod firearm_line_tests {
     }
 }
 
-/// STC-47 batch 1 (packet B1): the tokens the casting, granted-feat and held-line packets read as
+/// The tokens the casting, granted-feat and held-line packets read as
 /// data -- a feat granted with its target, an equipment modifier's armour bonus on the item that
 /// names it, a class's casting ability and its spell table, a speed bonus gated on load and
 /// armour, a hit-point bonus counted over held feats of a type, and an at-will spell.
@@ -3938,6 +3955,19 @@ mod token_lowering_tests {
         // An item naming no modifier with an armour bonus lends none.
         let c = convert(&tree, &index, "book:equipment:a_shield", vec![row(&[("EQMOD", "Material ~ Steel")], ClosureRowKind::Base, None)]);
         assert!(armour(&c).is_empty());
+        // The lent line goes after the item's own lines, wherever the item states its `EQMOD:`:
+        // no own line's id moves, and two printings that state the same tokens in another order
+        // (an `EQMOD:` on the item's row, its bonus on a `.MOD` row) convert to the same lines.
+        let own = ("BONUS", "SITUATION|Bluff=Feint|5|TYPE=Competence");
+        let eqmod = ("EQMOD", "Special Ability ~ +3 ~ Armor");
+        let lines = |rows: Vec<ClosureRow>| -> Vec<(String, Option<BonusTarget>)> {
+            convert(&tree, &index, "book:equipment:celestial_armor", rows).rules.iter().map(|r| (r.id.clone(), r.target.clone())).collect()
+        };
+        let one_row = lines(vec![row(&[own, eqmod], ClosureRowKind::Base, None)]);
+        let eqmod_first = lines(vec![row(&[eqmod], ClosureRowKind::Base, None), row(&[own], ClosureRowKind::Mod, None)]);
+        assert_eq!(one_row, eqmod_first);
+        assert!(matches!(one_row[0].1, Some(BonusTarget::SkillSituation { .. })), "the item's own line keeps the principal: {one_row:?}");
+        assert_eq!(one_row.last().map(|(id, t)| (id.as_str(), t.clone())), Some(("book:equipment:celestial_armor#bonus1", Some(BonusTarget::Ac))));
     }
 
     /// `SPELLSTAT:WIS` on a class (`cr_classes.lst`, Cleric) is the ability its spell DCs and
@@ -3973,6 +4003,33 @@ mod token_lowering_tests {
         // Level-1 spells known: 2 at both levels, one constant.
         assert_eq!(rows[3].1, "Number(Const(2))");
         assert!(rows[0].1.contains("Const(3)") && rows[0].1.contains("ClassLevel(\"sorcerer\")"), "{}", rows[0].1);
+    }
+
+    /// A level line whose cells are formulas (`1 KNOWN:4+InquisitorKnownHack,2+InquisitorKnownHack`,
+    /// `apg_classes.lst:65`; `KNOWN:0,VitalistPowersKnown`) lowers each cell as a formula: one
+    /// `SpellsKnown` row per spell level, never a refused progression.
+    #[test]
+    fn a_level_line_whose_cells_are_formulas_lowers_each_cell_as_a_formula() {
+        let index = index_of(vec![of_kind(record("book:class:inquisitor", "Inquisitor", "", ""), "class")]);
+        let c = convert(
+            &empty_tree(),
+            &index,
+            "book:class:inquisitor",
+            vec![
+                row(&[("HD", "8")], ClosureRowKind::Base, None),
+                row(&[("CAST", "0,1"), ("KNOWN", "4+KnownHack,2+KnownHack")], ClosureRowKind::LevelLine, Some(1)),
+                row(&[("CAST", "0,2"), ("KNOWN", "5+KnownHack,3+KnownHack")], ClosureRowKind::LevelLine, Some(2)),
+            ],
+        );
+        assert!(c.defects.get("spell-progression-unresolved").is_none_or(Vec::is_empty), "{:?}", c.defects);
+        let known = |level| c.rules.iter().find(|r| r.target == Some(BonusTarget::SpellsKnown { class: "inquisitor".into(), level })).map(|r| format!("{:?}", r.value));
+        let zero = known(0).expect("a level-0 known row");
+        // An undeclared name reads as the oracle's 0, so the cells settle to 4 then 5.
+        assert!(zero.starts_with("Number(Sum([Const(4)") && zero.contains("ClassLevel(\"inquisitor\")"), "{zero}");
+        assert!(known(1).expect("a level-1 known row").contains("Const(2)"));
+        // An integer table is unchanged by the formula reader: a constant column stays one constant.
+        let c = convert(&empty_tree(), &index, "book:class:inquisitor", vec![row(&[("KNOWN", "4,2")], ClosureRowKind::LevelLine, Some(1)), row(&[("KNOWN", "5,2")], ClosureRowKind::LevelLine, Some(2))]);
+        assert_eq!(c.rules.iter().find(|r| r.target == Some(BonusTarget::SpellsKnown { class: "inquisitor".into(), level: 1 })).map(|r| r.value.clone()), Some(SheetValue::Number(Expr::Const(2))));
     }
 
     /// Fast Movement's `BONUS:MOVEADD|TYPE=Walk|10|PREVARLT:ENCUMBERANCE,2,var("COUNT[EQTYPE.ARMOR.EQUIPPED.IS.HEAVY]"),1`
@@ -4024,7 +4081,7 @@ mod token_lowering_tests {
     }
 }
 
-/// STC-47 batch 1 (packet B1): the regenerated Pathfinder package (`sheet_rule_convert --write`,
+/// The regenerated Pathfinder package (`sheet_rule_convert --write`,
 /// kept fresh by `--check`) carries the rows `token_lowering_tests` lower, on the records the
 /// difference table names.
 #[cfg(test)]
