@@ -2161,7 +2161,7 @@ mod term_level_refusal_gate {
         // 424 -> 422 (SD-43 E3.29): Blood God Disciple ~ Rage Power and Plant Master ~ Plant Focus read their repaired pool lines.
         // 422 -> 375: 47 records whose only degraded token was an identifier redacted whole (a counter, a
         // pool category name, a type tag, a record name) convert it now that it keeps a neutral name.
-        // 375 -> 350 (STC-47 batch 1, B1): 25 records (16 class features, 6 feats, an ability, a companion,
+        // 375 -> 350 (the load-gate and feat-count lowering): 25 records (16 class features, 6 feats, an ability, a companion,
         // a race trait) whose only degraded token was a load gate (`PREVAR*:ENCUMBERANCE`) or a
         // `COUNT[FEATTYPE=...]` term convert it now; no record became degraded.
         assert_eq!(degraded.len(), 350, "degraded-record count moved -- re-derive and update this pin (command in the doc comment)");
@@ -2180,9 +2180,12 @@ mod term_level_refusal_gate {
         // `-1PRECLASS` is split), so its `plant_master_plant_focus` pool line leaves this count.
         // 635 -> 558: the 47 records that left the degraded count above (their redacted identifier keeps a
         // neutral name and converts) take their 77 numbered lines with them.
-        // 558 -> 575 (STC-47 batch 1, B1): degraded class records keep their newly lowered `CAST:` / `KNOWN:`
+        // 558 -> 575 (the Pathfinder spell-table lowering): degraded class records keep their newly lowered `CAST:` / `KNOWN:`
         // spell-table rows (+18); the 25 records that left the degraded count take their 1 numbered line with them.
-        assert_eq!(numbered_count, 575, "numbered-lines-inside-a-degraded-record count moved (CONV-05 baseline) -- re-derive and update this pin, or investigate if it jumped unexpectedly: sample {numbered:?}");
+        // 575 -> 489 (a `.MOD` row the shipped list already holds is read once): 86 lines that were a
+        // second copy of a line of the same record (78 in class features, 8 in spells) go; the set of
+        // distinct numbered lines of every degraded record is unchanged.
+        assert_eq!(numbered_count, 489, "numbered-lines-inside-a-degraded-record count moved (CONV-05 baseline) -- re-derive and update this pin, or investigate if it jumped unexpectedly: sample {numbered:?}");
     }
 
     /// The report's own sums: a degraded record is a CONVERTED record, and the per-shape

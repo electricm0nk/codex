@@ -959,9 +959,19 @@ impl PinnedTree {
         // record with no list, so its bonuses, grants and prose stay.
         let base_tokens = tokenize_row(&base_row_text).1;
         let omits_a_base_key = |t: &[(String, String)]| base_tokens.iter().any(|(key, _)| !t.iter().any(|(k, _)| k == key));
-        let own_tokens = match shipped_tokens {
-            Some(t) if !t.is_empty() && !omits_a_base_key(t) => copy_own_tokens_last(t, &base_row_text, &base_identity),
-            _ => base_tokens.clone(),
+        let shipped_list = shipped_tokens.filter(|t| !t.is_empty() && !omits_a_base_key(t));
+        let own_tokens = match shipped_list {
+            Some(t) => copy_own_tokens_last(t, &base_row_text, &base_identity),
+            None => base_tokens.clone(),
+        };
+        // The ingest folds a record's own-book `.MOD` row into its shipped list: that row is
+        // already read once, as the record's own tokens, when the list holds each of its tokens
+        // as many times over as the base row and the `.MOD` row state it together.
+        let count = |list: &[(String, String)], tok: &(String, String)| list.iter().filter(|t| *t == tok).count();
+        let already_folded = |mod_tokens: &[(String, String)]| {
+            shipped_list.is_some_and(|shipped| {
+                !mod_tokens.is_empty() && mod_tokens.iter().all(|tok| count(shipped, tok) >= count(&base_tokens, tok) + count(mod_tokens, tok))
+            })
         };
         if let Some(r) = base_ref {
             out.own_rows.insert(r);
@@ -1028,7 +1038,10 @@ impl PinnedTree {
             other => other,
         };
         for r in self.mods_for(mod_family, &cat_u, &key_u) {
-            let (_, tokens) = tokenize_row(self.row_text(*r));
+            let (_, mut tokens) = tokenize_row(self.row_text(*r));
+            if already_folded(&tokens) {
+                tokens.clear(); // still cited; its tokens are the record's own
+            }
             out.rows.push(ClosureRow { cite: self.cite(*r), row: Some(*r), tokens, kind: ClosureRowKind::Mod, level_gate: None });
         }
         out
@@ -1360,5 +1373,32 @@ mod tests {
         assert_eq!(own(&[("SPELLS", "Magic Item|TIMES=1|Dispel Magic")]), tokenize_row(row).1);
         let full = [("TYPE", "Weapon"), ("BONUS", "VAR|SR|5"), ("SPELLS", "Magic Item|TIMES=1|Dispel Magic"), ("DESC", "[redacted PI]")];
         assert_eq!(own(&full), full.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect::<Vec<_>>());
+    }
+
+    /// A shipped token list that already holds a `.MOD` row's tokens (the ingest folded its own
+    /// book's `.MOD` row into the record) does not get that row a second time: the item's
+    /// bonus and description are read once. A `.MOD` row the shipped list does not hold (another
+    /// book's printing of the same item) still applies.
+    #[test]
+    fn a_mod_row_the_shipped_list_already_holds_is_read_once() {
+        let base = "Leather Armor (Base)\tTYPE:Armor\tACCHECK:-1";
+        let copy = "Leather Armor (Base).COPY=Red Armor\tEQMOD:Special Ability ~ +1 ~ Armor\tVISIBLE:YES";
+        let modr = "Red Armor.MOD\tTYPE:Magic\tBONUS:SITUATION|Bluff=Feint|5|TYPE=Competence\tDESC:Red.";
+        let tree = tree_from_lines(vec![("isg_equip.lst", vec![base, copy, modr])]);
+        let bonus_rows = |shipped: Option<&[(String, String)]>| -> usize {
+            tree.closure("isg_equip.lst", 2, shipped, "", "Red Armor", None)
+                .rows
+                .iter()
+                .filter(|r| r.tokens.iter().any(|(k, v)| k == "BONUS" && v.starts_with("SITUATION")))
+                .count()
+        };
+        let folded: Vec<(String, String)> = [("TYPE", "Magic"), ("DESC", "Red."), ("BONUS", "SITUATION|Bluff=Feint|5|TYPE=Competence"), ("EQMOD", "Special Ability ~ +1 ~ Armor"), ("VISIBLE", "YES")]
+            .iter()
+            .map(|(k, v)| (k.to_string(), v.to_string()))
+            .collect();
+        assert_eq!(bonus_rows(Some(&folded)), 1, "the folded .MOD row is read once");
+        let own_only: Vec<(String, String)> = [("EQMOD", "Special Ability ~ +1 ~ Armor"), ("VISIBLE", "YES")].iter().map(|(k, v)| (k.to_string(), v.to_string())).collect();
+        assert_eq!(bonus_rows(Some(&own_only)), 1, "a .MOD row the list does not hold still applies");
+        assert_eq!(bonus_rows(None), 1);
     }
 }

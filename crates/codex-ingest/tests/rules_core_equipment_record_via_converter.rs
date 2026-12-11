@@ -235,8 +235,11 @@ mod tests {
             }
 
             // The book's stated penalty for an item whose line holds only `BASEITEM`, read from the
-            // cited map independently of the converter. A `TEMPBONUS` AC is a conditional line, not
-            // a standing bonus (Cloak of the Manta Ray: fuses to the wearer in salt water).
+            // cited map. This proves the converter reads the map, not the map's numbers: those are
+            // checked against each record's own words by
+            // `ir_converter::tests::every_armor_check_override_is_the_number_its_record_prints`.
+            // A `TEMPBONUS` AC is a conditional line, not a standing bonus (Cloak of the Manta Ray:
+            // fuses to the wearer in salt water).
             let printed_acp = {
                 let identity = token_value("KEY").unwrap_or(row.name.as_str());
                 let rows: Vec<serde_json::Value> = serde_json::from_str(include_str!("../../../data/armor_check_overrides/armor-check-penalties.json")).unwrap();
