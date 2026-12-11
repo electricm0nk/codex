@@ -150,12 +150,32 @@ fn resolve_equipment_pair<'a>(
     }
 
     // A legacy `item:<slug>` minted from a name the record no longer carries (PCGen's name replaced
-    // it): the identity it normalizes from, the least when two do, so disk order never decides.
+    // it): the identity it normalizes from, and only when that is one item.
+    let identity = the_one_identity(
+        records
+            .iter()
+            .filter(|converted| normalize_equipment_name(&converted.identity) == normalized_needle)
+            .map(|converted| converted.identity.as_str())
+            .collect(),
+    )?;
     records
         .iter()
-        .filter(|converted| normalize_equipment_name(&converted.identity) == normalized_needle)
-        .min_by_key(|converted| converted.identity.as_str())
+        .find(|converted| converted.identity == identity)
         .map(|converted| (*converted, table_cell_for(rule_set, &converted.identity)))
+}
+
+/// The one item a legacy slug's identities name, or none when they name several: `item:shield` is
+/// five shields, and picking one would list a shield nobody holds. `X` and `X (Base)` are one item
+/// (the base it is cut from), and `X` answers.
+fn the_one_identity(mut identities: Vec<&str>) -> Option<&str> {
+    identities.sort_unstable();
+    identities.dedup();
+    let all = identities.clone();
+    identities.retain(|identity| !identity.strip_suffix(" (Base)").is_some_and(|item| all.contains(&item)));
+    match identities[..] {
+        [one] => Some(one),
+        _ => None,
+    }
 }
 
 /// Which ingested book a [`EquipmentCatalogRow`] came from. These codes are
@@ -566,10 +586,13 @@ pub fn equipment_cost_gp_headless_resolve(item_id: &str) -> Option<f64> {
     if let Some(row) = resolve_catalog_row(hand_authored_equipment_rows(), item_id) {
         return row.cost_gp;
     }
-    resolve_catalog_row(equipment_catalog_rows(), item_id).and_then(|row| row.cost_gp)
+    // The legacy slug stage runs last, so it never answers before another book's exact key.
+    resolve_catalog_row(equipment_catalog_rows(), item_id)
+        .or_else(|| legacy_catalog_row(hand_authored_equipment_rows(), item_id))
+        .and_then(|row| row.cost_gp)
 }
 
-/// The five-stage identity match this resolver has always used (and a legacy-slug sixth), over one row
+/// The five-stage identity match this resolver has always used, over one row
 /// set. Returns the ROW rather than its cost, so "matched a row whose price is
 /// honestly `None`" stays distinguishable from "matched nothing" — the
 /// distinction the two-pass caller above depends on.
@@ -595,13 +618,15 @@ fn resolve_catalog_row<'a>(
                 .filter(is_crb)
                 .find(|row| normalize_equipment_name(row.name) == normalized_needle)
         })
-        // A legacy `item:<slug>` minted from a name the record no longer carries: its identity.
-        .or_else(|| {
-            rows.iter()
-                .filter(is_crb)
-                .filter(|row| normalize_equipment_name(row.key) == normalized_needle)
-                .min_by_key(|row| row.key)
-        })
+}
+
+/// A legacy `item:<slug>` minted from a name the CRB record no longer carries: its identity, when
+/// that is one item ([`the_one_identity`]).
+fn legacy_catalog_row<'a>(rows: &'a [EquipmentCatalogRow], item_id: &str) -> Option<&'a EquipmentCatalogRow> {
+    let normalized_needle = normalize_equipment_name(item_id.strip_prefix("item:").unwrap_or(item_id));
+    let crb = || rows.iter().filter(|row| row.book == EQUIPMENT_BOOK_CRB);
+    let key = the_one_identity(crb().filter(|row| normalize_equipment_name(row.key) == normalized_needle).map(|row| row.key).collect())?;
+    crb().find(|row| row.key == key)
 }
 
 #[cfg(test)]
@@ -648,6 +673,27 @@ mod tests {
             assert_eq!(equipment_cost_gp_headless_resolve(slug), cost, "price of {slug}");
             let record = equipment_converted_resolve(slug, &corpus).unwrap_or_else(|| panic!("{slug} resolves"));
             assert_eq!(record.identity, identity, "record of {slug}");
+        }
+    }
+
+    /// A legacy slug that several items normalize from names none of them: the seeds' Absent
+    /// `item:shield` is five shields, and answering one would list a shield nobody holds.
+    #[test]
+    fn a_legacy_item_slug_naming_several_items_answers_nothing() {
+        use crate::rules_core::corpus_loader::{load_equipment_corpus, BookCorpusRoot};
+        let roots = [BookCorpusRoot { book_id: "core_rulebook", dir: std::path::Path::new("data/corpus/core_rulebook") }];
+        let corpus = load_equipment_corpus(&roots);
+        assert_eq!(equipment_converted_resolve("item:shield", &corpus).map(|record| record.identity.as_str()), None);
+        assert_eq!(equipment_cost_gp_headless_resolve("item:shield"), None);
+    }
+
+    /// The legacy stage answers after every book's exact key: a gap row keyed `Saddle (Gorthek)`
+    /// prices as itself, not as the one hand-authored `Saddle (...)` its slug also names.
+    #[test]
+    fn a_legacy_item_slug_never_answers_before_an_exact_key() {
+        for key in ["Saddle (Gorthek)", "Bolts (Bolas/10)"] {
+            let by_key = equipment_catalog_row_by_key(key).unwrap_or_else(|| panic!("{key} is a catalog key"));
+            assert_eq!(equipment_cost_gp_headless_resolve(key), by_key.cost_gp, "{key}");
         }
     }
 
