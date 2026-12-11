@@ -292,6 +292,20 @@ pub fn creature_ability_adjustments(input: &CharacterInput) -> [i16; 6] {
     out
 }
 
+/// The natural armour a creature race with no Create record carries: the held `NaturalArmor`-typed
+/// Armor Class rules of a `monster` record and of the `internal_flag` rows its racial traits reach
+/// (`ce_abilities_race.lst:1221`, True Dragon Defaults: `BONUS:COMBAT|AC|DragonNaturalArmor|TYPE=NaturalArmor`),
+/// each gate checked, summed.
+pub fn creature_natural_armor(input: &CharacterInput) -> i16 {
+    use crate::rules_core::sheet_rule::{split_rule_id, BonusTarget};
+    let Ok(package) = crate::rules_core::sheet_rule_package::package() else { return 0 };
+    let natural = |id: &str| package.rule(id).and_then(|rule| rule.bonus_type.as_ref()).is_some_and(|t| t.name == "NaturalArmor");
+    held_numbers_in(package, input, |id, target| (matches!(target, BonusTarget::Ac) && matches!(split_rule_id(id).1, "monster" | "internal_flag") && natural(id)).then_some(()))
+        .into_iter()
+        .map(|(_, value)| i16::try_from(value).unwrap_or(0))
+        .sum()
+}
+
 /// What the held records' `SpellCell` rules (PCGen's `BONUS:SPELLCAST`) add to each spell level's
 /// per-day column of `class` (a slug). The Psychic Detective template's `-10` at every level takes
 /// the Investigator's extracts (`oa_templates.lst:10`).

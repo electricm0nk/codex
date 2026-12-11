@@ -117,3 +117,32 @@ fn a_creature_race_adds_its_records_and_its_age_rows_ability_adjustments() {
     let want: Vec<i16> = (0..6).map(|n| exported(&export, &format!("STAT.{n}.SCORE")).parse().unwrap()).collect();
     assert_eq!(got.to_vec(), want);
 }
+
+/// The creature's natural armour (`ce_abilities_race.lst:1221`, True Dragon Defaults:
+/// `BONUS:COMBAT|AC|DragonNaturalArmor|TYPE=NaturalArmor`, 7 for the gold dragon + 3 per age
+/// category past the first) is the Armor Class's natural part, as PCGen exports it, on the headless
+/// receipt and on the corpus path alike; a touch attack ignores it and CMD does not take it.
+#[test]
+fn a_creatures_natural_armor_is_its_armor_class_natural_part_on_both_twins() {
+    use codex::rules_core::corpus_loader::{load_equipment_corpus, BookCorpusRoot};
+    use codex::rules_core::pilot_compute::compute_pilot_base_chassis;
+    use codex::rules_core::pilot_compute_corpus::compute_combat_baseline_from_corpus;
+    let Some((_, file)) = great_wyrm() else { return };
+    let export = std::fs::read_to_string(repo_root().join("scripts/oracle_harness/pcg_import_parity/exports/pf_goldielocks.txt")).expect("the committed export");
+    let natural: i16 = exported(&export, "AC.NATURALARMOR").parse().unwrap();
+    let input = character_input_of(&file);
+    let base = compute_pilot_base_chassis(&input);
+    let row = |id: &str| base.explanations.iter().find(|row| row.id == id).map(|row| row.value).unwrap_or_else(|| panic!("the receipt holds {id}"));
+    assert_eq!(row("defense.armor_class.natural"), natural, "the receipt's natural part");
+    let ac = row("defense.baseline_armor_class");
+    assert_eq!(row("defense.touch_armor_class"), ac - natural, "touch AC drops the natural armour");
+    let core = repo_root().join("data/corpus/core_rulebook");
+    let corpus = load_equipment_corpus(&[BookCorpusRoot { book_id: "core_rulebook", dir: &core }]);
+    let twin = compute_combat_baseline_from_corpus(&base, &input, &corpus).unwrap_or_else(|unmet| panic!("{unmet:?}"));
+    assert_eq!(twin.armor_class, ac, "the corpus path's Armor Class");
+    assert_eq!(twin.touch_armor_class, ac - natural, "the corpus path's touch AC");
+    assert_eq!(twin.combat_maneuver_defense, row("defense.combat_maneuver_defense"), "CMD");
+    let flat = row("defense.flat_footed_armor_class");
+    assert_eq!(twin.flat_footed_armor_class, flat, "flat-footed AC");
+    assert!(flat >= natural, "flat-footed AC keeps the natural armour");
+}

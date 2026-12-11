@@ -1454,7 +1454,8 @@ pub(super) fn compute_combat_baseline(
         // from re-listing its fields here: a feat added to
         // `FeatDerivedPillarContributions` as natural armor must leave touch AC
         // on both twins at once, and re-listing is how one twin drifts.
-        + feat_contributions.excluded_from_touch_armor_class();
+        + feat_contributions.excluded_from_touch_armor_class()
+        + class_armor_class_bonuses_not_against_touch(&class_armor_class_bonuses);
     let touch_armor_class_total = touch_armor_class(armor_class, excluded_from_touch);
     explanations.push(ComputationExplanation {
         id: "defense.touch_armor_class".to_owned(),
