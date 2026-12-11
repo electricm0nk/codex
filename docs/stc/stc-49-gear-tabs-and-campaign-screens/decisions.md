@@ -170,3 +170,11 @@ to do a pull from the develop branch to the worktree."* Before any other launch 
 brings `origin/develop` into the `tranche-49` worktree. **(lead)** By merge, not rebase: the same command is then safe
 at a resume, when the branch is already on origin and a rebase would need a forced push, which is never allowed. A
 conflict stops the launch.
+
+**D-31. Unattended run; a merge conflict at go is the lead's to solve (operator, 2026-12-11).** *"if there is a merge
+conflict, you should address it autonomously, and then start the run. i'm on the road and can't answer questions.
+Even if i were able to, all my answers would be - go figure it out."* This replaces the last sentence of D-30 (a
+conflict no longer stops the launch) and D-25 for this run: a `needs-todd` question no longer waits; the lead or the
+card's agent decides, flags the decision on the card with the tag, and continues. The limits that stay are listed in
+`workflow-instruction.md §2` (the unattended-mode note). The operator reads the flagged decisions after the run:
+YouTrack search `tag: needs-todd`.

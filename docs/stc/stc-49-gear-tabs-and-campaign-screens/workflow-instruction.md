@@ -19,7 +19,7 @@ Each line prints its expected output. Paste the output in the receipt.
 
 | # | Check | Expected |
 |---|---|---|
-| 1 | **First step of every go (operator, 2026-12-11; `decisions.md` D-30).** In the `tranche-49` worktree: `git status --porcelain \| wc -l`, then `git fetch origin && git merge --no-edit origin/develop`; `git rev-parse --abbrev-ref HEAD`; `git merge-base --is-ancestor origin/develop HEAD; echo $?` | `0` before the pull; branch `tranche-49`; merge clean; `0` (develop is inside the branch). A conflict stops the launch: the lead reports it and dispatches nothing |
+| 1 | **First step of every go (operator, 2026-12-11; `decisions.md` D-30).** In the `tranche-49` worktree: `git status --porcelain \| wc -l`, then `git fetch origin && git merge --no-edit origin/develop`; `git rev-parse --abbrev-ref HEAD`; `git merge-base --is-ancestor origin/develop HEAD; echo $?` | `0` before the pull; branch `tranche-49`; merge clean; `0` (develop is inside the branch). **A conflict does not stop the launch (operator, 2026-12-11; D-31):** the lead resolves it itself (keep both sides' rows in the shared files of `risks-and-open-questions.md §4`; this package's folder keeps this branch's text; for any other file, read both sides and keep what `develop` did plus what this branch needs), runs `bash scripts/verify.sh --only doc-links` and the type check if a frontend file was in conflict, commits the merge, logs a retro `incident` that names each file, and goes on |
 | 2 | `grep -c 'Operator replies' docs/stc/stc-49-gear-tabs-and-campaign-screens/progress.md` then read the section | a written "go" from the operator |
 | 3 | `git status --porcelain \| wc -l` and `git worktree list` | `0`; no `stc49-*` worktree yet, or only known ones |
 | 4 | `git push -u origin tranche-49` (first launch only) | branch exists on origin |
@@ -31,6 +31,16 @@ Each line prints its expected output. Paste the output in the receipt.
 | 10 | `tag: needs-todd #Unresolved` | read every answered question; none unanswered that blocks the next card |
 
 ## 2. Orchestration
+
+> 🟡 **UNATTENDED MODE (operator, 2026-12-11; `decisions.md` D-31).** The operator is on the road and cannot answer.
+> *"all my answers would be - go figure it out."* So: (1) decide and flag, do not ask; (2) no question waits for the
+> operator: where this file or a card says "`needs-todd`, then wait", the lead (or the agent, for its own card)
+> picks the option it recommends, writes the question, the options and the pick as a comment on the card, adds the
+> tag `needs-todd` as a marker "decided without the operator, may be overturned", logs it in `progress.md
+> ## DISCOVERED`, and **continues**; (3) a blocker is cleared by work, not parked; (4) closure is the goal. What
+> this does **not** permit: a forced push, a commit on `develop`, `develop → test` or `test → main`, a write in
+> another package's files, a secret in any output, or publisher art in the repo. If only one of those would clear
+> a blocker, that card stops and the other lanes go on.
 
 ### 2.1 Limits
 Three lanes at once (`epic-breakdown.md §1`), one card at a time in each. At most 3 cargo lanes on this machine; only

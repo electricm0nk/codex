@@ -17,6 +17,8 @@ Card state lives in YouTrack (`youtrack.md`). This file holds the log, the opera
   In Progress and Done; the cards are on a board Todd can see. (Not a go.)
 - 2026-12-11, Todd: the rule-pack character defect (CODEX-80) goes into STC-49. Card E4.4 = CODEX-81 added.
 - 2026-12-11, Todd: step 1 of a go is a pull from `develop` into the worktree (`decisions.md` D-30).
+- 2026-12-11, Todd: on the road; a merge conflict at go is solved by the lead, then the run starts; no question
+  waits for the operator (`decisions.md` D-31).
 - **Go:** not given yet.
 
 ## Status matrix
