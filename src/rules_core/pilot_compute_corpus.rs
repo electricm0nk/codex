@@ -1759,6 +1759,23 @@ mod weapon_line_per_copy_tests {
         assert_eq!(value(&in_hand(&trained), line), Some(before + 1));
     }
 
+    /// The table weapon's line takes Fighter Weapon Training as the corpus variant's line does, so a
+    /// plain longsword and a cold iron one move together.
+    #[test]
+    fn fighter_weapon_training_is_on_the_table_weapon_line_as_on_the_corpus_line() {
+        let items = [("Longsword (Base)", IN_HAND, &[] as &[&str]), ("Longsword (Cold Iron/Masterwork)", IN_HAND, &[])];
+        let untrained = fighter(5, &items);
+        let mut trained = untrained.clone();
+        trained.chosen.selected_choices.push(crate::rules_core::character_input::SelectedChoice {
+            choice_set_id: "choice:fighter_weapon_training_group".to_owned(),
+            selection_id: "group:heavy_blades".to_owned(),
+        });
+        for line in ["combat.weapon_attack_bonus.longsword", "combat.weapon_attack_bonus.longswordcoldironmasterwork"] {
+            let before = value(&in_hand(&untrained), line).unwrap_or_else(|| panic!("{line}"));
+            assert_eq!(value(&in_hand(&trained), line), Some(before + 1), "{line}");
+        }
+    }
+
     #[test]
     fn two_copies_of_a_corpus_weapon_are_two_lines() {
         let rows = in_hand(&fighter(1, &[("Dagger (Adamantine)", IN_HAND, &[]), ("Dagger (Adamantine)", IN_HAND, &[])]));

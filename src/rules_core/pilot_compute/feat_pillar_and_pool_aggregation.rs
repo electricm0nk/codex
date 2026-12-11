@@ -3009,11 +3009,18 @@ pub(super) fn ground_per_weapon_combat_totals(
             Some(weapon.key),
             &selection.applied_modifiers,
         );
-        let training_term = if swashbuckler_training == 0 {
+        let mut training_term = if swashbuckler_training == 0 {
             String::new()
         } else {
             format!(" + Swashbuckler Weapon Training ({swashbuckler_training:+})")
         };
+        // Fighter Weapon Training on its group, the corpus line's term: the training less the
+        // swashbuckler half it also holds, which `swashbuckler_training` reads with this copy's modifiers.
+        let fighter_training = weapon_training_bonus_for(input, weapon, supported_fighter_level(input).unwrap_or(1))
+            - crate::rules_core::damage_total::swashbuckler_weapon_training_attack(input, weapon.key, Some(weapon.key), &[]);
+        if fighter_training != 0 {
+            training_term.push_str(&format!(" + Fighter Weapon Training ({fighter_training:+})"));
+        }
         let finesse_detail = if !weapon.is_melee {
             format!(" Dexterity ({dexterity_modifier:+}) governs a weapon used at range.")
         } else if !has_weapon_finesse {
@@ -3085,7 +3092,8 @@ pub(super) fn ground_per_weapon_combat_totals(
             + focus_bonus
             + nonproficiency_penalty
             + size_attack_modifier
-            + swashbuckler_training;
+            + swashbuckler_training
+            + fighter_training;
         let focus_detail = if focus_bonus == 0 {
             " No Weapon Focus or Greater Weapon Focus names this weapon, so no feat bonus applies to \
              the attack roll."
