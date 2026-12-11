@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-11T22:27:09Z",
+  "data": {
+    "key": "Castellan ~ Supreme Defense",
+    "name": "Supreme Defense",
+    "class": "Cavalier",
+    "description": "Whenever the castellan readies an action to make a melee attack against a creature that is not yet adjacent to him, his readied attack deals double the normal amount of damage (or triple the damage if using a brace weapon against a charge). In addition, if the cavalier confirms a critical hit on the readied attack, the target is stunned for 1d4 rounds. A successful Will save (DC %1) reduces this to being staggered for 1d4 rounds.|10+floor(CavalierLVL/2)+STR",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Castellan ~ Supreme Defense"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cavalier Class Feature.ArchetypeAbility.SpecialQuality.CavalierSupremeCharge"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever the castellan readies an action to make a melee attack against a creature that is not yet adjacent to him, his readied attack deals double the normal amount of damage (or triple the damage if using a brace weapon against a charge). In addition, if the cavalier confirms a critical hit on the readied attack, the target is stunned for 1d4 rounds. A successful Will save (DC %1) reduces this to being staggered for 1d4 rounds.|10+floor(CavalierLVL/2)+STR"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/melee_tactics_toolbox/mtt_abilities_class.lst",
+    "sha256": "e34778d22f859f1d8526b7d5c06ed2528032f7ca0a304c5338a5e6d8e2585181",
+    "line": 33,
+    "record_key": "Castellan ~ Supreme Defense"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

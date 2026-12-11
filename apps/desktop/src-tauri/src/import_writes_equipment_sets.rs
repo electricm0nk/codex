@@ -189,6 +189,32 @@ fn import_starfinder_file_saves_a_starfinder_character() {
     assert_eq!(equipment_sets::load(&root).unwrap().expect("a sets file"), wire.equipment_sets);
     let loaded = crate::rule_system_adapter::load_saved_character_via_envelope(&root).unwrap();
     assert_eq!(loaded.summary.display_label, envelope.display_label);
+    assert!(!wire.bio.languages.is_empty(), "the file's LANGUAGE line");
+    assert_eq!(loaded.languages.known, wire.bio.languages, "the Starfinder load reads the bio's languages");
+}
+
+/// The file's languages, biography and notes reach their own fields: the sheet's language list,
+/// the Biography, and the Notes (the player's text first); none is a custom feat.
+#[test]
+fn import_bio_fields_reach_the_sheet() {
+    let dir = tempdir("bio-pcg");
+    let pcg = dir.join("bio.pcg");
+    std::fs::write(
+        &pcg,
+        "PCGVERSION:2.0\nGAMEMODE:Pathfinder_RPG\nCHARACTERNAME:Bio Tester\nSTAT:STR|SCORE:14\nSTAT:DEX|SCORE:12\n\
+STAT:CON|SCORE:14\nSTAT:INT|SCORE:10\nSTAT:WIS|SCORE:10\nSTAT:CHA|SCORE:10\nRACE:Human\nCLASS:Fighter|LEVEL:1\n\
+LANGUAGE:Varisian|LANGUAGE:Common\nCHARACTERBIO:Born in a port town.\nCHARACTERCOMP:A mule.\n\
+NOTE:Debts|ID:0|PARENTID:-1|VALUE:Owes 10 gp\nNOTE:Empty|ID:1|PARENTID:-1|VALUE:\nTABNAME:Tab\n",
+    )
+    .unwrap();
+    let (root, _, _) = import(&pcg, &tempdir("bio"), "bio");
+    assert_eq!(load_saved_character_at_root(&root).unwrap().languages.known, ["Varisian", "Common"]);
+    let bio = load_character_bio_at_root(&root).unwrap();
+    assert_eq!(bio.biography, "Born in a port town.");
+    assert!(bio.notes.starts_with("## Companions\n\nA mule.\n\n## Note: Debts\n\nOwes 10 gp\n\n## Imported from PCGen ("), "{}", bio.notes);
+    let custom = load_character_custom_at_root(&root).unwrap();
+    let names: Vec<&str> = custom.feats.iter().map(|feat| feat.name.as_str()).collect();
+    assert!(!names.iter().any(|name| ["Languages", "Biography", "Debts", "Empty", "Tab"].contains(name)), "{names:?}");
 }
 
 /// E4.9: an own armour (`fixtures/pcg_own_item.pcg`, `EQMOD=PLUS3A`, no record) is worn in its place

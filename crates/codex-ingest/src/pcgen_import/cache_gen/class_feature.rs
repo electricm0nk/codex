@@ -191,6 +191,7 @@ pub const BOOK_PRIMARY_FILES: &[(&str, &str, &str)] = &[
     ("bestiary_4", "pathfinder/paizo/roleplaying_game/bestiary_4", "b4_abilities_class.lst"),
     ("ultimate_psionics", "pathfinder/dreamscarred_press/ultimate_psionics", "up_abilities_class.lst"),
     ("pathfinder_unchained", "pathfinder/paizo/roleplaying_game/pathfinder_unchained", "pu_abilities_class.lst"),
+    ("melee_tactics_toolbox", "pathfinder/paizo/player_companion/melee_tactics_toolbox", "mtt_abilities_class.lst"),
 ];
 
 /// Substring every `class_feature` book's own `*abilities_class*.lst`
@@ -1776,7 +1777,8 @@ mod tests {
 
     #[test]
     fn book_primary_files_covers_the_23_in_scope_books() {
-        assert_eq!(BOOK_PRIMARY_FILES.len(), 23);
+        // 23 + melee_tactics_toolbox, a Player Companion book added through the one book table.
+        assert_eq!(BOOK_PRIMARY_FILES.len(), 24);
         // `ultimate_psionics` is back in scope this cycle -- the
         // `book_dir_of` 5-segment-path finding that excluded it went stale
         // once `book_dir_of` gained a 4-segment `dreamscarred_press`

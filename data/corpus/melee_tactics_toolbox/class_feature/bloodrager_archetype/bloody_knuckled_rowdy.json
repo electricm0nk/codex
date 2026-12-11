@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-11T22:27:09Z",
+  "data": {
+    "key": "Bloodrager Archetype ~ Bloody-Knuckled Rowdy",
+    "name": "Bloody-Knuckled Rowdy",
+    "class": "Bloodrager Archetype",
+    "description": "The bloody-knuckled rowdy focuses on tricks and maneuvers that are quick and effective, duplicating combat styles from professional brawlers, street thugs, and even trapped animals.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bloodrager Archetype ~ Bloody-Knuckled Rowdy"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.BloodragerArchetype.BloodragerDamageReduction.BloodragerFastMovement.BloodragerUncannyDodge.BloodragerImprovedUncannyDodge"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Bloodrager=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Bloodrager Archetype ~ Bloody-Knuckled Rowdy],[!PREABILITY:1,CATEGORY=Archetype,TYPE.BloodragerDamageReduction,TYPE.BloodragerFastMovement,TYPE.BloodragerUncannyDodge,TYPE.BloodragerImprovedUncannyDodge]"
+      },
+      {
+        "key": "DESC",
+        "value": "The bloody-knuckled rowdy focuses on tricks and maneuvers that are quick and effective, duplicating combat styles from professional brawlers, street thugs, and even trapped animals."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Bloodrager Class Feature|AUTOMATIC|Bloody-Knuckled Rowdy ~ Bloody Knuckles|PRECLASS:1,Bloodrager=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Bloodrager Class Feature|AUTOMATIC|Bloody-Knuckled Rowdy ~ Reduced Spells Known|PRECLASS:1,Bloodrager=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Bloodrager Class Feature|AUTOMATIC|Bloody-Knuckled Rowdy ~ Pugilist|PRECLASS:1,Bloodrager=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Bloodrager Class Feature|AUTOMATIC|Bloody-Knuckled Rowdy ~ Combat Style Student|PRECLASS:1,Bloodrager=2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Bloodrager Class Feature|AUTOMATIC|Bloody-Knuckled Rowdy ~ Hand-to-Hand Training|PRECLASS:1,Bloodrager=3"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Archetype Base Class|Bloodrager"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/melee_tactics_toolbox/mtt_abilities_class.lst",
+    "sha256": "e34778d22f859f1d8526b7d5c06ed2528032f7ca0a304c5338a5e6d8e2585181",
+    "line": 12,
+    "record_key": "Bloodrager Archetype ~ Bloody-Knuckled Rowdy"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

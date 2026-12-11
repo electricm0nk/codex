@@ -1,0 +1,2602 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/ADVENTURERS_ARMORY_2_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "AA2",
+      "key": "Bolt (Acid)",
+      "name": "Bolt, Acid",
+      "category": "ArmsArmor",
+      "cost_gp": 40.0,
+      "weight_lbs": null,
+      "description": "Deals an additional 1d4 points of acid damage, does not cause splash damage.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Bolt (Alchemical Fire)",
+      "name": "Bolt, Alchemical Fire",
+      "category": "ArmsArmor",
+      "cost_gp": 50.0,
+      "weight_lbs": null,
+      "description": "Deals an additional 1d4 points of fire damage, does not cause splash damage or set target on fire.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Bolt (Liquid Ice)",
+      "name": "Bolt, Liquid Ice",
+      "category": "ArmsArmor",
+      "cost_gp": 40.0,
+      "weight_lbs": null,
+      "description": "Deals an additional 1d4 points of cold damage, does not cause splash damage.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Bolt (Poison)",
+      "name": "Bolt, Poison",
+      "category": "ArmsArmor",
+      "cost_gp": 25.0,
+      "weight_lbs": null,
+      "description": "Double all range increment penalties, bolt's cost does not include the cost of the injury or contact poison, which must be included during creation.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Alkenstar Fortress Plate",
+      "name": "Alkenstar Fortress Plate",
+      "category": "ArmsArmor",
+      "cost_gp": 2100.0,
+      "weight_lbs": 75.0,
+      "description": "If targeted by a ranged weapon (not energy or magical attacks) that ignores armor bonus to AC, add half the fortress plate's bonus (including enhancement bonuses) to the AC against that attack. The dwarven weapon familiarity racial trait increases this projectile-only bonus by 1. Fortress plate's armor category can't be reduced by any effect (including by special materials, such as mithral).",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Chain Coat",
+      "name": "Chain Coat",
+      "category": "ArmsArmor",
+      "cost_gp": 75.0,
+      "weight_lbs": 40.0,
+      "description": "If wielding a spiked chain, you can affix it to one hand. If proficient with spiked chains, you can treat it as a one-handed weapon while attached. You can affix a spiked chain to each hand this way.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Erutaki Coat",
+      "name": "Erutaki Coat",
+      "category": "ArmsArmor",
+      "cost_gp": 80.0,
+      "weight_lbs": 24.0,
+      "description": "Treat as armored coat and cold weather outfit. +2 on stealth checks in snowy environments.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Reinforced Tunic",
+      "name": "Reinforced Tunic",
+      "category": "ArmsArmor",
+      "cost_gp": 1.0,
+      "weight_lbs": 5.0,
+      "description": "Additional +2 AC vs. attack rolls made to confirm critical hits against the wearer.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Spider-silk Bodysuit",
+      "name": "Spider-silk Bodysuit",
+      "category": "ArmsArmor",
+      "cost_gp": 850.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Codex-Named Unit (equipment_adventurers_armory_2_aa2_equip_arms_armor_lst_25)",
+      "name": "Codex-Named Unit (equipment_adventurers_armory_2_aa2_equip_arms_armor_lst_25)",
+      "category": "ArmsArmor",
+      "cost_gp": 150.0,
+      "weight_lbs": 8.0,
+      "description": "When you move at least 10 feet during your turn, gain additional +2 AC until your next turn.",
+      "name_pi_citation": [
+        "aa2_equip_arms_armor",
+        25
+      ]
+    },
+    {
+      "book": "AA2",
+      "key": "Snarlshield (Steel)",
+      "name": "Snarlshield, Steel",
+      "category": "ArmsArmor",
+      "cost_gp": 50.0,
+      "weight_lbs": 20.0,
+      "description": "The snarlshield has the disarm quality when used as a weapon to bash an opponent.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Snarlshield (Wooden)",
+      "name": "Snarlshield, Wooden",
+      "category": "ArmsArmor",
+      "cost_gp": 37.0,
+      "weight_lbs": 15.0,
+      "description": "The snarlshield has the disarm quality when used as a weapon to bash an opponent.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "War-Shield (Dwarven/as Shield)",
+      "name": "War-Shield, Dwarven",
+      "category": "ArmsArmor",
+      "cost_gp": 50.0,
+      "weight_lbs": 8.0,
+      "description": "If using the Two-Weapon Fighting feat and wielding two dwarven war-shields, increase the higher of the two shield bonuses by 1. Lose this benefit for 1 round after a shield bash (unless also using Improved Shield Bash feat or a similar benefit). A dwarven war-shield gains no benefit from shield spikes.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Lantern Staff",
+      "name": "Lantern Staff",
+      "category": "ArmsArmor",
+      "cost_gp": 15.0,
+      "weight_lbs": 9.0,
+      "description": "Deals 1 point of fire damage in addition to the normal damage when lit.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Boarding Axe",
+      "name": "Boarding Axe",
+      "category": "ArmsArmor",
+      "cost_gp": 6.0,
+      "weight_lbs": 3.0,
+      "description": "+2 circumstance bonus on Climb checks to scale wooden or other penetrable surfaces, such as ice.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Cat-O'-Nine-Tails",
+      "name": "Cat-O'-Nine-Tails",
+      "category": "ArmsArmor",
+      "cost_gp": 1.0,
+      "weight_lbs": 1.0,
+      "description": "Deals no damage to creatures with an armor bonus of +1 or higher or a natural armor bonus of +3 or higher.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Dueling Dagger",
+      "name": "Dueling Dagger",
+      "category": "ArmsArmor",
+      "cost_gp": 12.0,
+      "weight_lbs": 1.0,
+      "description": "When fighting defensively or using Combat Expertise, increase AC 1. If not proficient, treat as a dagger with no special benefits.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Katar (Tri-Bladed)",
+      "name": "Katar, Tri-Bladed",
+      "category": "ArmsArmor",
+      "cost_gp": 6.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Cutlass",
+      "name": "Cutlass",
+      "category": "ArmsArmor",
+      "cost_gp": 15.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Flying Talon",
+      "name": "Flying Talon",
+      "category": "ArmsArmor",
+      "cost_gp": 15.0,
+      "weight_lbs": 5.0,
+      "description": "You cannot make attacks of opportunity with a flying talon and do not threaten any squares with it.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Razor (Drow)",
+      "name": "Razor, Drow",
+      "category": "ArmsArmor",
+      "cost_gp": 25.0,
+      "weight_lbs": 2.0,
+      "description": "A confirmed critical hit or sneak attack deals an additional 2 points of damage; this is precision damage and not multiplied on a critical hit.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Sanpkhang",
+      "name": "Sanpkhang",
+      "category": "ArmsArmor",
+      "cost_gp": 60.0,
+      "weight_lbs": 1.0,
+      "description": "Any injury poison delivered with a sanpkhang has its DC increased by 1, or by 2 if delivered as part of a critical hit or sneak attack.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "War-Shield (Dwarven/as Weapon)",
+      "name": "War-Shield, Dwarven",
+      "category": "ArmsArmor",
+      "cost_gp": 0.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Waveblade",
+      "name": "Waveblade",
+      "category": "ArmsArmor",
+      "cost_gp": 5.0,
+      "weight_lbs": 2.0,
+      "description": "You gain a +2 bonus to your CMD against disarm attempts made to disarm you of a waveblade.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Sickle-Sword",
+      "name": "Sickle-Sword",
+      "category": "ArmsArmor",
+      "cost_gp": 20.0,
+      "weight_lbs": 4.0,
+      "description": "When wielded in one hand with nothing in the other, you can spend a swift action to gain a +2 bonus on your next attack roll before the end of your turn.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Spiral Rapier",
+      "name": "Spiral Rapier",
+      "category": "ArmsArmor",
+      "cost_gp": 80.0,
+      "weight_lbs": 3.0,
+      "description": "You can't wield a spiral rapier in two hands in order to apply 1-1/2 times your Strength modifier to its damage.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Battle Ladder (Gnome)",
+      "name": "Battle Ladder, Gnome",
+      "category": "ArmsArmor",
+      "cost_gp": 20.0,
+      "weight_lbs": 8.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Boarding Gaff",
+      "name": "Boarding Gaff",
+      "category": "ArmsArmor",
+      "cost_gp": 8.0,
+      "weight_lbs": 8.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Butchering Axe",
+      "name": "Butchering Axe",
+      "category": "ArmsArmor",
+      "cost_gp": 65.0,
+      "weight_lbs": 25.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Chain-Hammer",
+      "name": "Chain-Hammer",
+      "category": "ArmsArmor",
+      "cost_gp": 35.0,
+      "weight_lbs": 8.0,
+      "description": "The chain-hammer's maximum throwing range is 10 feet.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Dorn-Dergar (Dwarven)",
+      "name": "Dorn-Dergar, Dwarven",
+      "category": "ArmsArmor",
+      "cost_gp": 50.0,
+      "weight_lbs": 15.0,
+      "description": "The weapon can be used either with or without reach; changing between the two is a move action.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Fauchard",
+      "name": "Fauchard",
+      "category": "ArmsArmor",
+      "cost_gp": 14.0,
+      "weight_lbs": 10.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Piston Maul (Gnome)",
+      "name": "Piston Maul, Gnome",
+      "category": "ArmsArmor",
+      "cost_gp": 70.0,
+      "weight_lbs": 15.0,
+      "description": "Successful sunder attacks deal an additional 4 points of damage. Requires a thunderstone to function; otherwise, it functions as a greatclub. Inserting a thunderstone is a standard action, and powers the weapon for 24 hours, after which the thunderstone is consumed.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Ripsaw Glaive (Gnome)",
+      "name": "Ripsaw Glaive, Gnome",
+      "category": "ArmsArmor",
+      "cost_gp": 30.0,
+      "weight_lbs": 12.0,
+      "description": "When the cord is pulled as a move action, the blade spins rapidly for %1 rounds. While spinning, gain a +2 bonus on damage rolls with the weapon. When not spinning, treat this weapon as a glaive.|STR",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Switchscythe",
+      "name": "Switchscythe",
+      "category": "ArmsArmor",
+      "cost_gp": 18.0,
+      "weight_lbs": 10.0,
+      "description": "Opening the blade is a swift action, and closing it again is a standard action. Use Bluff or Sleight of Hand to treat as a hidden weapon; 1 minute of work grants a +5 bonus on such checks. This disguise is ruined when the weapon is opened.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Flask Thrower",
+      "name": "Flask Thrower",
+      "category": "ArmsArmor",
+      "cost_gp": 25.0,
+      "weight_lbs": 4.0,
+      "description": "Launches thrown substances that deal splash damage, such as acid, alchemist's fire, or holy water, as well as tools such as tanglefoot bags, thunderstones, or caltrops.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Hornbow (Orc)",
+      "name": "Hornbow, Orc",
+      "category": "ArmsArmor",
+      "cost_gp": 130.0,
+      "weight_lbs": 7.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Stormshaft Javelin",
+      "name": "Stormshaft Javelin",
+      "category": "ArmsArmor",
+      "cost_gp": 35.0,
+      "weight_lbs": 3.0,
+      "description": "Uses a thunderstone behind the head. A successful strike causes target to take damage as normal and be the center of the thunderstone's effect. On a miss, roll as a missed splash weapon to determine the center of the thunderstone's effect.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Greatclub (Brutally Weighted)",
+      "name": "Greatclub, Brutally Weighted",
+      "category": "ArmsArmor",
+      "cost_gp": 3005.0,
+      "weight_lbs": 9.0,
+      "description": "Creatures hit taks a -2 penalty to CMD against bull rush, reposition, and trip combat maneuvers until the end of their next turn or until after being subject to such a maneuver (whichever comes first).",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Tetsubo (Brutally Weighted)",
+      "name": "Tetsubo, Brutally Weighted",
+      "category": "ArmsArmor",
+      "cost_gp": 3020.0,
+      "weight_lbs": 10.0,
+      "description": "Creatures hit taks a -2 penalty to CMD against bull rush, reposition, and trip combat maneuvers until the end of their next turn or until after being subject to such a maneuver (whichever comes first).",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Rhoka Sword (Serrated Edge)",
+      "name": "Rhoka Sword, Serrated Edge",
+      "category": "ArmsArmor",
+      "cost_gp": 4025.0,
+      "weight_lbs": 6.0,
+      "description": "When you make an attack, you can take a -2 penalty on the attack roll. If you do and the attack deals damage, the weapon also inflicts 1 point of bleed damage. This bleed stacks with itself (up to a total of 2 points of bleed), but does not stack with bleed from other sources.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Sawtooth Sabre (Serrated Edge)",
+      "name": "Sawtooth Sabre, Serrated Edge",
+      "category": "ArmsArmor",
+      "cost_gp": 4035.0,
+      "weight_lbs": 2.0,
+      "description": "When you make an attack, you can take a -2 penalty on the attack roll. If you do and the attack deals damage, the weapon also inflicts 1 point of bleed damage. This bleed stacks with itself (up to a total of 2 points of bleed), but does not stack with bleed from other sources.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Arcane Adept Package",
+      "name": "Arcane Adept Package",
+      "category": "General",
+      "cost_gp": 0.0,
+      "weight_lbs": 0.0,
+      "description": "Price 997 gp. Weight approx 45 lbs. (28-3/4 lbs. for a Small character).",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Daring Bravo Package",
+      "name": "Daring Bravo Package",
+      "category": "General",
+      "cost_gp": 0.0,
+      "weight_lbs": 0.0,
+      "description": "Price 995 gp. Weight approx 76-1/2 lbs. (40-1/2 lbs. for a Small character).",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Elemental Explorer's Kit (Divine)",
+      "name": "Elemental Explorer's Kit (Divine)",
+      "category": "General",
+      "cost_gp": 0.0,
+      "weight_lbs": 0.0,
+      "description": "Price 2,700 gp. Weight 8 lbs. This waterproof and flame-resistant case contains durable guides to each of the four Elemental Planes. Each grants a +2 bonus on Knowledge (planes) checks and Survival checks for its plane. This kit also contains 3 scrolls of comprehend languages, 2 scrolls of planar adaptation, and a scroll of plane shift attuned to the Material Plane so the kit's owner can return home.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Elemental Explorer's Kit (Arcane)",
+      "name": "Elemental Explorer's Kit (Arcane)",
+      "category": "General",
+      "cost_gp": 0.0,
+      "weight_lbs": 0.0,
+      "description": "Price 2,700 gp. Weight 8 lbs. This waterproof and flame-resistant case contains durable guides to each of the four Elemental Planes. Each grants a +2 bonus on Knowledge (planes) checks and Survival checks for its plane. This kit also contains 3 scrolls of comprehend languages, 2 scrolls of planar adaptation, and a scroll of plane shift attuned to the Material Plane so the kit's owner can return home.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Emergency Interrogation Kit",
+      "name": "Emergency Interrogation Kit",
+      "category": "General",
+      "cost_gp": 0.0,
+      "weight_lbs": 0.0,
+      "description": "Price 1,665 gp. Weight 3 lbs. This wooden box contains masterwork manacles with an average lock, a vial of gravelly tonic, 2 elixirs of truth, a scroll of detect thoughts, and a scroll of speak with dead.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Fiendslayer's Kit",
+      "name": "Fiendslayer's Kit",
+      "category": "General",
+      "cost_gp": 0.0,
+      "weight_lbs": 0.0,
+      "description": "Price 1100 gp. Weight 9 lbs. The kit contains a celestial censer, a silver holy symbol, 2 cold iron weapon blanches, 2 vials of holy water, 10 sticks of incense, an oil of align weapon (good), a vial of silversheen, and a scroll of magic circle against evil.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Holy Warrior Package",
+      "name": "Holy Warrior Package",
+      "category": "General",
+      "cost_gp": 0.0,
+      "weight_lbs": 0.0,
+      "description": "Price 993 gp. Weight approx 102 lbs. (57-1/4 lbs. for a Small character).",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Invisible Enemies Kit",
+      "name": "Invisible Enemies Kit",
+      "category": "General",
+      "cost_gp": 0.0,
+      "weight_lbs": 0.0,
+      "description": "Price 900 gp. Weight 4 lbs. This small, waterproof satchel contains 2 scrolls of glitterdust, 6 1/2-pound packages of powder such as flour, and one packet of dust of appearance.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Lore Seeker Package",
+      "name": "Lore Seeker Package",
+      "category": "General",
+      "cost_gp": 0.0,
+      "weight_lbs": 0.0,
+      "description": "Price 992 gp. Weight approx 44 lbs. (27-3/4 lbs. for a Small character).",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Mystic Guide Package",
+      "name": "Mystic Guide Package",
+      "category": "General",
+      "cost_gp": 0.0,
+      "weight_lbs": 0.0,
+      "description": "Price 999.6 gp. Weight approx 67 lbs. (39-1/4 lbs. for a Small character).",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Questing Knight Package",
+      "name": "Questing Knight Package",
+      "category": "General",
+      "cost_gp": 0.0,
+      "weight_lbs": 0.0,
+      "description": "Price 992 gp. Weight approx 127-1/2 lbs. (73-3/4 lbs. for a Small character).",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Shadowy Stalker Package",
+      "name": "Shadowy Stalker Package",
+      "category": "General",
+      "cost_gp": 0.0,
+      "weight_lbs": 0.0,
+      "description": "Price 999 gp. Weight approx 63 lbs. (33-1/4 lbs. for a Small character).",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Undead Survivor's Kit",
+      "name": "Undead Survivor's Kit",
+      "category": "General",
+      "cost_gp": 0.0,
+      "weight_lbs": 0.0,
+      "description": "Price 900 gp. Weight 3 lbs. This sturdy leather bandolier contains 4 potions of hide from undead, a potion of lesser restoration, 2 flasks of holy water, 2 doses of holy weapon balm, a vial of soul stimulant, and 2 vials of twitch tonic.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Underground Survival Kit",
+      "name": "Underground Survival Kit",
+      "category": "General",
+      "cost_gp": 0.0,
+      "weight_lbs": 0.0,
+      "description": "Price 664 gp. Weight 30 lbs. This backpack contains chalk, a climber's kit, a compass UE , a grappling hook, a hammer, 5 pitons, 100 feet of silk rope, an everburning torch, a potion of darkvision, 2 alkali flasks, a dose of bladeguard, and a guidebook with helpful information about underground flora and fauna, granting a +2 circumstance bonus on Knowledge (dungeoneering) checks to identify the abilities and weaknesses of creatures encountered in that terrain.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Wilderness Wanderer Package (Melee Focus)",
+      "name": "Wilderness Wanderer Package (Melee Focus)",
+      "category": "General",
+      "cost_gp": 0.0,
+      "weight_lbs": 0.0,
+      "description": "Price 999.8 gp. Weight approx 108-1/2 lbs. (63-1/4 lbs. for a Small character).",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Wilderness Wanderer Package (Ranged Focus)",
+      "name": "Wilderness Wanderer Package (Ranged Focus)",
+      "category": "General",
+      "cost_gp": 0.0,
+      "weight_lbs": 0.0,
+      "description": "Price 999.8 gp. Weight approx 108-1/2 lbs. (63-1/4 lbs. for a Small character).",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Adventurer's Sash",
+      "name": "Adventurer's Sash",
+      "category": "General",
+      "cost_gp": 20.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Bear Trap (Offset)",
+      "name": "Bear Trap (Offset)",
+      "category": "General",
+      "cost_gp": 3.0,
+      "weight_lbs": 10.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Bear Trap (Sawtooth)",
+      "name": "Bear Trap (Sawtooth)",
+      "category": "General",
+      "cost_gp": 1800.0,
+      "weight_lbs": 20.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Boline",
+      "name": "Boline",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Cane (Simple)",
+      "name": "Cane (Simple)",
+      "category": "General",
+      "cost_gp": 2.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Cane (Common)",
+      "name": "Cane (Common)",
+      "category": "General",
+      "cost_gp": 0.1,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Cane (Elegant)",
+      "name": "Cane (Elegant)",
+      "category": "General",
+      "cost_gp": 25.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Cane (Simple/Hollow)",
+      "name": "Cane (Simple/Hollow)",
+      "category": "General",
+      "cost_gp": 3.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Cane (Common/Hollow)",
+      "name": "Cane (Common/Hollow)",
+      "category": "General",
+      "cost_gp": 1.1,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Cane (Elegant/Hollow)",
+      "name": "Cane (Elegant/Hollow)",
+      "category": "General",
+      "cost_gp": 26.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Charcoal (1 stick)",
+      "name": "Charcoal (1 stick)",
+      "category": "General",
+      "cost_gp": 0.5,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Chest (Small Treasure)",
+      "name": "Chest (Small Treasure)",
+      "category": "General",
+      "cost_gp": 3.0,
+      "weight_lbs": 25.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Chest (Medium Treasure)",
+      "name": "Chest (Medium Treasure)",
+      "category": "General",
+      "cost_gp": 7.0,
+      "weight_lbs": 50.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Chest (Large Treasure)",
+      "name": "Chest (Large Treasure)",
+      "category": "General",
+      "cost_gp": 15.0,
+      "weight_lbs": 100.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Chest (Huge Treasure)",
+      "name": "Chest (Huge Treasure)",
+      "category": "General",
+      "cost_gp": 37.0,
+      "weight_lbs": 250.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Climber's Planks",
+      "name": "Climber's Planks",
+      "category": "General",
+      "cost_gp": 20.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Conversation Tube",
+      "name": "Conversation Tube",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Crutch",
+      "name": "Crutch",
+      "category": "General",
+      "cost_gp": 0.5,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Dissipating Fan",
+      "name": "Dissipating Fan",
+      "category": "General",
+      "cost_gp": 150.0,
+      "weight_lbs": 6.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Drowner's Helm",
+      "name": "Drowner's Helm",
+      "category": "General",
+      "cost_gp": 35.0,
+      "weight_lbs": 10.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Dusk Lantern",
+      "name": "Dusk Lantern",
+      "category": "General",
+      "cost_gp": 35.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "False Teeth (Clockwork)",
+      "name": "False Teeth (Clockwork)",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "False Teeth (Common)",
+      "name": "False Teeth (Common)",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "False Teeth (Masterwork)",
+      "name": "False Teeth (Masterwork)",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Gauntlet Magnet",
+      "name": "Gauntlet Magnet",
+      "category": "General",
+      "cost_gp": 75.0,
+      "weight_lbs": 0.5,
+      "description": "Provides +2 bonus to CMD against disarm attempts while holding a magnetic metal weapon, shield, or item (such as one made from steel or iron); +1 bonus on disarm attempts made with the gauntlet against magnetic objects.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Guidebook (Regional)",
+      "name": "Guidebook (Regional)",
+      "category": "General",
+      "cost_gp": 0.0,
+      "weight_lbs": 1.0,
+      "description": "Provides details on an environment or a region. Price varies.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Hanging Board",
+      "name": "Hanging Board",
+      "category": "General",
+      "cost_gp": 75.0,
+      "weight_lbs": 7.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Imperial Conquest",
+      "name": "Imperial Conquest",
+      "category": "General",
+      "cost_gp": 250.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Linguist's Codex (Standard)",
+      "name": "Linguist's Codex (Standard)",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Linguist's Codex (Expanded)",
+      "name": "Linguist's Codex (Expanded)",
+      "category": "General",
+      "cost_gp": 200.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Mirror Ball",
+      "name": "Mirror Ball",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Nautical Chart",
+      "name": "Nautical Chart",
+      "category": "General",
+      "cost_gp": 25.0,
+      "weight_lbs": null,
+      "description": "Grants a +4 circumstance bonus on Profession (sailor) checks to navigate in the area detailed by the chart.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Pantograph",
+      "name": "Pantograph",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Portable Terrarium",
+      "name": "Portable Terrarium",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Practice Straitjacket",
+      "name": "Practice Straitjacket",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Rope Recaller",
+      "name": "Rope Recaller",
+      "category": "General",
+      "cost_gp": 250.0,
+      "weight_lbs": 30.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Scroll Case (Spring Loaded)",
+      "name": "Scroll Case (Spring Loaded)",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Shears (Small)",
+      "name": "Shears (Small)",
+      "category": "General",
+      "cost_gp": 0.5,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Shears (Lopping)",
+      "name": "Shears (Lopping)",
+      "category": "General",
+      "cost_gp": 3.0,
+      "weight_lbs": 8.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Shears (Adamantine)",
+      "name": "Shears (Adamantine)",
+      "category": "General",
+      "cost_gp": 3003.0,
+      "weight_lbs": 8.0,
+      "description": "On any item the shears can fit around (such as a chain or iron bar, but not an iron door), they provide a +10 bonus on Strength checks to break or burst it.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Thief Trainer",
+      "name": "Thief Trainer",
+      "category": "General",
+      "cost_gp": 200.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Wheelchair",
+      "name": "Wheelchair",
+      "category": "General",
+      "cost_gp": 20.0,
+      "weight_lbs": 25.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Wing Sheaths",
+      "name": "Wing Sheaths",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": 10.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Anesthetic Wine",
+      "name": "Anesthetic Wine",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 1.0,
+      "description": "For 1 hour after drinking, gain a +5 bonus on saves vs. pain effects, reduce the amount of any nonlethal damage taken by 1.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Beast-Scent",
+      "name": "Beast-Scent",
+      "category": "General",
+      "cost_gp": 75.0,
+      "weight_lbs": 0.5,
+      "description": "+2 bonus on Handle Animal and wild empathy checks and a -5 penalty on attempts to track the wearer by his original scent. If tracking the smell of beast-scent itself, +10 bonus instead.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Crystal-Sweet Concoction",
+      "name": "Crystal-Sweet Concoction",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": null,
+      "description": "Grants +2 bonus on Diplomacy checks, -4 penalty on Sense Motive checks. Unstable if mixed with other concoctions!",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Curative Myrrh",
+      "name": "Curative Myrrh",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Darkflare",
+      "name": "Darkflare",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Darting-Eye Concoction",
+      "name": "Darting-Eye Concoction",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": null,
+      "description": "Grants +2 bonus on Perception checks, -1 penalty on Will saves. Unstable if mixed with other concoctions!",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Fear-Killer Concoction",
+      "name": "Fear-Killer Concoction",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": null,
+      "description": "Grants +2 bonus on saves against fear effects, healing effects heal 2 fewer hit points (to a minimum of 1 point of healing per effect). Unstable if mixed with other concoctions!",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Ghost Ink",
+      "name": "Ghost Ink",
+      "category": "General",
+      "cost_gp": 25.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Gloomstick",
+      "name": "Gloomstick",
+      "category": "General",
+      "cost_gp": 25.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Liquid Breeze",
+      "name": "Liquid Breeze",
+      "category": "General",
+      "cost_gp": 30.0,
+      "weight_lbs": null,
+      "description": "Grants the benefits of endure elements for 8 hours, but only against hot environments. This effect is nonmagical and can't be dispelled.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Codex-Named Unit (equipment_adventurers_armory_2_aa2_equip_general_lst_90)",
+      "name": "Codex-Named Unit (equipment_adventurers_armory_2_aa2_equip_general_lst_90)",
+      "category": "General",
+      "cost_gp": 75.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": [
+        "aa2_equip_general",
+        90
+      ]
+    },
+    {
+      "book": "AA2",
+      "key": "Codex-Named Unit (equipment_adventurers_armory_2_aa2_equip_general_lst_91)",
+      "name": "Codex-Named Unit (equipment_adventurers_armory_2_aa2_equip_general_lst_91)",
+      "category": "General",
+      "cost_gp": 900.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": [
+        "aa2_equip_general",
+        91
+      ]
+    },
+    {
+      "book": "AA2",
+      "key": "Quick-Step Concoction",
+      "name": "Quick-Step Concoction",
+      "category": "General",
+      "cost_gp": 75.0,
+      "weight_lbs": null,
+      "description": "Grants +2 bonus on Acrobatics checks and CMD against trip attempts, -2 penalty on Perception checks. Unstable if mixed with other concoctions!",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Slow-Heart Concoction",
+      "name": "Slow-Heart Concoction",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": null,
+      "description": "Reduces any bleed damage by 2 and automatically stabilize when dying, -1 penalty on your Reflex saves. Unstable if mixed with other concoctions!",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Snake-Tongue Concoction",
+      "name": "Snake-Tongue Concoction",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": null,
+      "description": "Once during duration, as a swift action, lick or spit on a held weapon to apply a dose of black adder venom. Vishkanya apply their racial poison instead; this does not count against that trait's uses per day. Imparts a -1 penalty on Fort saves. Unstable if mixed with other concoctions!",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Sphere-Song Concoction",
+      "name": "Sphere-Song Concoction",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": null,
+      "description": "Grants +1 bonus on Will saves, -2 penalty on initiative checks. Unstable if mixed with other concoctions!",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Spirit-Vision Ink",
+      "name": "Spirit-Vision Ink",
+      "category": "General",
+      "cost_gp": 25.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Surgical Jelly",
+      "name": "Surgical Jelly",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 2.0,
+      "description": "Immediately ends any infestations, implanted eggs, or other non-disease effects that can be cured by remove disease that do not require a caster level check.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Tress Tincture",
+      "name": "Tress Tincture",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Troll Styptic",
+      "name": "Troll Styptic",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": null,
+      "description": "Grants fast healing 2 for 2d4 rounds, closes any open wounds, negating bleed effects. Must succeed at a DC 15 Fort save or be sickened for duration.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Wild-Blood Concoction",
+      "name": "Wild-Blood Concoction",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": null,
+      "description": "Grants +2 bonus on melee damage rolls with natural and manufactured weapons, -2 penalty to AC. Unstable if mixed with other concoctions!",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Chausses",
+      "name": "Chausses",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Corset (Common)",
+      "name": "Corset (Common)",
+      "category": "General",
+      "cost_gp": 0.1,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Dancer's Garb",
+      "name": "Dancer's Garb",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": 5.0,
+      "description": "+2 on Perform (Dance) checks.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Dancer's Garb (Silver)",
+      "name": "Dancer's Garb (Silver)",
+      "category": "General",
+      "cost_gp": 200.0,
+      "weight_lbs": 5.0,
+      "description": "+2 on Perform (Dance) checks. Considered a silver instrument for silver balladeer bards.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Dancer's Garb (Sunsilver)",
+      "name": "Dancer's Garb (Sunsilver)",
+      "category": "General",
+      "cost_gp": 3200.0,
+      "weight_lbs": 5.0,
+      "description": "+2 on Perform (Dance) checks. Considered a silver instrument for silver balladeer bards. Grants the same benefits as armor made of sunsilver.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Gambeson",
+      "name": "Gambeson",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Headscarf (Common)",
+      "name": "Headscarf (Common)",
+      "category": "General",
+      "cost_gp": 0.1,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Outfit (Burglar's)",
+      "name": "Outfit (Burglar's)",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Outfit (Courtesan's)",
+      "name": "Outfit (Courtesan's)",
+      "category": "General",
+      "cost_gp": 8.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Outfit (Executioner's)",
+      "name": "Outfit (Executioner's)",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 8.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Outfit (Squire's)",
+      "name": "Outfit (Squire's)",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 8.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Shinobi Shozoku",
+      "name": "Shinobi Shozoku",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 2.0,
+      "description": "+2 on Stealth checks unless also wearing armor with a base armor bonus higher than +1, heavy clothing or carrying heavy equipment.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Silk Kimono",
+      "name": "Silk Kimono",
+      "category": "General",
+      "cost_gp": 200.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Sparring Gear",
+      "name": "Sparring Gear",
+      "category": "General",
+      "cost_gp": 3.5,
+      "weight_lbs": 15.0,
+      "description": "Grants DR 2/- against nonlethal damage.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Stiletto Boots",
+      "name": "Stiletto Boots",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Poison (Grinding Joint Paste)",
+      "name": "Poison (Grinding Joint Paste)",
+      "category": "General",
+      "cost_gp": 2100.0,
+      "weight_lbs": null,
+      "description": "Ingested; Fort DC 16; Onset 10 min; Freq 1 min (6); Effect 1d4 Dex dmg; Cure 1 save. While still suffering from Dex damage, 2-handed attacks or movement more than 10 ft./round deals 2d6 damage.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Poison (Halo Mushroom Toxin)",
+      "name": "Poison (Halo Mushroom Toxin)",
+      "category": "General",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "Ingested; Fort DC 18; Onset 10 min; Freq 1 min (6); Initial Effect distraction; Secondary Effect 1d4 Wis dmg; Cure 2 consecutive saves. Distraction - Treats all targets as if they had concealment, suffering a 20% miss chance on all attack rolls.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Poison (Leng's Tears)",
+      "name": "Poison (Leng's Tears)",
+      "category": "General",
+      "cost_gp": 1500.0,
+      "weight_lbs": null,
+      "description": "Contact; Fort DC 18; Onset 1 round; Freq 10 min (60); Effect 1d2 Wis dmg, terrifying hallucinations, and paralyzed for 10 minutes; Cure 1 save",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Poison (Night's-Eye Dust)",
+      "name": "Poison (Night's-Eye Dust)",
+      "category": "General",
+      "cost_gp": 900.0,
+      "weight_lbs": null,
+      "description": "Inhaled; Fort DC 14; Freq 1 rnd (6); Initial Effect shaken; Secondary Effect blinded for 6 rnds; Cure 2 consecutive saves. Creatures immune to fear are not shaken, get +4 on save against secondary effect.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Poison (Rainbow Scarab Shell)",
+      "name": "Poison (Rainbow Scarab Shell)",
+      "category": "General",
+      "cost_gp": 150.0,
+      "weight_lbs": null,
+      "description": "Injury; Fort DC 14; Onset 1 round; Freq 1 rnd (4); Effect 1d4 Str damage and suffocation; Cure 1 save. Suffocation - Breathing creatures reduced to 0 Strength asphyxiate and immediately begin suffocating.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Poison (Skinsap Extract)",
+      "name": "Poison (Skinsap Extract)",
+      "category": "General",
+      "cost_gp": 1400.0,
+      "weight_lbs": null,
+      "description": "Injury; Fort DC 16; Freq 1 rnd (6); Initial Effect staggered and confused; Secondary Effect 1d2 Dex damage; Cure 1 save. Confused - A creature that fails two consecutive saving throws against this effect is confused.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Poison (Sweetdream)",
+      "name": "Poison (Sweetdream)",
+      "category": "General",
+      "cost_gp": 900.0,
+      "weight_lbs": null,
+      "description": "Inhaled; Fort DC 19; Onset 1 round; Freq 1 min (2); Initial Effect sleep for 1 min and forget events of 1d4 rnds prior to exposure; Secondary Effect sleep for 1d4 hours; Cure 1 save",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Gloves of Improvised Might +1",
+      "name": "Gloves of Improvised Might +1",
+      "category": "MagicItems",
+      "cost_gp": 4000.0,
+      "weight_lbs": 1.0,
+      "description": "Grants an enhancement bonus of +1 on attack and damage rolls with improvised weapons. Grants any weapon special abilities it possesses to improvised weapons as well. Has no effect on normal weapons unless used in a manner that causes them to be treated as improvised weapons.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Gloves of Improvised Might +2",
+      "name": "Gloves of Improvised Might +2",
+      "category": "MagicItems",
+      "cost_gp": 16000.0,
+      "weight_lbs": 1.0,
+      "description": "Grants an enhancement bonus of +2 on attack and damage rolls with improvised weapons. Grants any weapon special abilities it possesses to improvised weapons as well. Has no effect on normal weapons unless used in a manner that causes them to be treated as improvised weapons.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Gloves of Improvised Might +3",
+      "name": "Gloves of Improvised Might +3",
+      "category": "MagicItems",
+      "cost_gp": 36000.0,
+      "weight_lbs": 1.0,
+      "description": "Grants an enhancement bonus of +3 on attack and damage rolls with improvised weapons. Grants any weapon special abilities it possesses to improvised weapons as well. Has no effect on normal weapons unless used in a manner that causes them to be treated as improvised weapons.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Gloves of Improvised Might +4",
+      "name": "Gloves of Improvised Might +4",
+      "category": "MagicItems",
+      "cost_gp": 64000.0,
+      "weight_lbs": 1.0,
+      "description": "Grants an enhancement bonus of +4 on attack and damage rolls with improvised weapons. Grants any weapon special abilities it possesses to improvised weapons as well. Has no effect on normal weapons unless used in a manner that causes them to be treated as improvised weapons.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Gloves of Improvised Might +5",
+      "name": "Gloves of Improvised Might +5",
+      "category": "MagicItems",
+      "cost_gp": 100000.0,
+      "weight_lbs": 1.0,
+      "description": "Grants an enhancement bonus of +5 on attack and damage rolls with improvised weapons. Grants any weapon special abilities it possesses to improvised weapons as well. Has no effect on normal weapons unless used in a manner that causes them to be treated as improvised weapons.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Quickmetal Bracers (Adamantine)",
+      "name": "Quickmetal Bracers (Adamantine)",
+      "category": "MagicItems",
+      "cost_gp": 5000.0,
+      "weight_lbs": 1.0,
+      "description": "1/day, for 10 rounds, can make held melee weapon overcome damage reduction as though made of adamantine. Manufactured weapon suffer a -2 on attack rolls.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Quickmetal Bracers (Cold Iron)",
+      "name": "Quickmetal Bracers (Cold Iron)",
+      "category": "MagicItems",
+      "cost_gp": 2000.0,
+      "weight_lbs": 1.0,
+      "description": "1/day, for 10 rounds, can make held melee weapon overcome damage reduction as though made of cold iron. Manufactured weapon suffer a -2 on attack rolls.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Quickmetal Bracers (Silver)",
+      "name": "Quickmetal Bracers (Silver)",
+      "category": "MagicItems",
+      "cost_gp": 1000.0,
+      "weight_lbs": 1.0,
+      "description": "1/day, for 10 rounds, can make held melee weapon overcome damage reduction as though made of silver. Manufactured weapon suffer a -2 on attack rolls.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Ring of Balanced Grip",
+      "name": "Ring of Balanced Grip",
+      "category": "MagicItems",
+      "cost_gp": 16000.0,
+      "weight_lbs": 0.0,
+      "description": "User ignores the nonproficiency penalty for using a particular type of improvised weapon, such as a crowbar or pitchfork; gains +1 enhancement bonus on attack rolls with that item.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Scrap Collector's Strap",
+      "name": "Scrap Collector's Strap",
+      "category": "MagicItems",
+      "cost_gp": 500.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Bead of Blessing",
+      "name": "Bead of Blessing",
+      "category": "MagicItems",
+      "cost_gp": 600.0,
+      "weight_lbs": 0.5,
+      "description": "Wearer can cast bless 1/day.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Oil of Align Weapon (Good)",
+      "name": "Oil of Align Weapon (Good)",
+      "category": "MagicItems",
+      "cost_gp": 300.0,
+      "weight_lbs": 0.0,
+      "description": "Makes a manufactured weapon good; can bypass the damage reduction of certain creatures.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Oil of Erase",
+      "name": "Oil of Erase",
+      "category": "MagicItems",
+      "cost_gp": 50.0,
+      "weight_lbs": 0.0,
+      "description": "Removes writings of either magical or mundane nature from a scroll or from one or two pages of paper, parchment, or similar surfaces.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Potion of Keen Senses",
+      "name": "Potion of Keen Senses",
+      "category": "MagicItems",
+      "cost_gp": 50.0,
+      "weight_lbs": 0.0,
+      "description": "Gain +2 Perception and low-light vision (or see twice as far if already have low-light vision) for 3 minutes.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Scroll (Planar Adaptation/Arcane)",
+      "name": "Scroll (Planar Adaptation/Arcane)",
+      "category": "MagicItems",
+      "cost_gp": 1125.0,
+      "weight_lbs": 0.01,
+      "description": "Grants immunity to the harmful environmental effects of a particular plane of existence, (toxicity, extreme temperatures, lack of air, etc). Grants energy resistance 20 to a single energy type prevalent on that plane.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Scroll (Planar Adaptation/Divine)",
+      "name": "Scroll (Planar Adaptation/Divine)",
+      "category": "MagicItems",
+      "cost_gp": 700.0,
+      "weight_lbs": 0.01,
+      "description": "Grants immunity to the harmful environmental effects of a particular plane of existence, (toxicity, extreme temperatures, lack of air, etc). Grants energy resistance 20 to a single energy type prevalent on that plane.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Burnished ~ Armor",
+      "name": "Burnished",
+      "category": "Equipmods",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "In areas of bright light, enemies within 30 feet must succeed at a Will saving throw (DC %) or be dazzled for 1 round. A target may only be affected by this armor once per day.|10+BAB",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Deflecting ~ Armor",
+      "name": "Deflecting",
+      "category": "Equipmods",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": "If attacked by a bludgeoning or slashing melee weapon that misses by 5 or less, wearer gains +1 on his next melee attack roll against that opponent if made in the next round.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Double-Plated ~ Armor / Light",
+      "name": "Double-Plated",
+      "category": "Equipmods",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": "Treat as medium armor rather than as light armor for purposes of proficiencies.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Double-Plated ~ Armor / Medium",
+      "name": "Double-Plated",
+      "category": "Equipmods",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": "Treat as heavy armor rather than as medium armor for purposes of proficiencies.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Double-Plated ~ Armor / Heavy",
+      "name": "Double-Plated",
+      "category": "Equipmods",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": "Heavy armor that has the double-plated modification added to it is too restrictive to use without the Armor Adept (double-plated) feat.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Jarring ~ Armor",
+      "name": "Jarring (Non-Magical)",
+      "category": "Equipmods",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": "If attacked by Power Attack with a melee weapon that misses by 5 or less, attacker must make a Fortitude (DC 10 plus bonus Power Attack would have applied to damage).",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Nimble ~ Armor",
+      "name": "Nimble",
+      "category": "Equipmods",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Razored ~ Armor",
+      "name": "Razored",
+      "category": "Equipmods",
+      "cost_gp": 1350.0,
+      "weight_lbs": null,
+      "description": "Counts as having masterwork armor spikes; if it already has spikes, decrease the cost by the cost of the existing spikes. Whenever an opponent hits with a melee touch attack or succeeds at a grapple, they must succeed at a Reflex save (DC %) or take piercing damage equal to 1d6 plus the armor's enhancement bonus. In addition, razored armor takes twice as long to don or remove without the Armor Adept (razored) feat.|10+BAB",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Slumbering ~ Armor",
+      "name": "Slumbering",
+      "category": "Equipmods",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "Slumbering armor is considered to be one category lighter for the purpose of sleeping in the armor.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Vitalguard ~ Armor",
+      "name": "Vitalguard",
+      "category": "Equipmods",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "Treat the wearer's armor bonus as +2 higher than normal for the confirmation roll against critical threats.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Material ~ Singing Steel ~ Ammunition",
+      "name": "Singing Steel",
+      "category": "Equipmods",
+      "cost_gp": 120.0,
+      "weight_lbs": null,
+      "description": "20 hp/inch, hardness 10",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Material ~ Singing Steel ~ Armor / Light",
+      "name": "Singing Steel",
+      "category": "Equipmods",
+      "cost_gp": 750.0,
+      "weight_lbs": null,
+      "description": "20 hp/inch, hardness 10",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Material ~ Singing Steel ~ Armor / Medium",
+      "name": "Singing Steel",
+      "category": "Equipmods",
+      "cost_gp": 9000.0,
+      "weight_lbs": null,
+      "description": "20 hp/inch, hardness 10",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Material ~ Singing Steel ~ Armor / Heavy",
+      "name": "Singing Steel",
+      "category": "Equipmods",
+      "cost_gp": 12000.0,
+      "weight_lbs": null,
+      "description": "20 hp/inch, hardness 10",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Material ~ Singing Steel ~ Shield",
+      "name": "Singing Steel",
+      "category": "Equipmods",
+      "cost_gp": 7000.0,
+      "weight_lbs": null,
+      "description": "20 hp/inch, hardness 10",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Material ~ Singing Steel ~ Weapon",
+      "name": "Singing Steel",
+      "category": "Equipmods",
+      "cost_gp": 6000.0,
+      "weight_lbs": null,
+      "description": "20 hp/inch, hardness 10",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Material ~ Singing Steel ~ Item",
+      "name": "Singing Steel",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "20 hp/inch, hardness 10",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Material ~ Sunsilver ~ Weapon",
+      "name": "Sunsilver",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "10 hp/inch, hardness 8. Immune to rust effects. Treat as a silvered weapon.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Material ~ Sunsilver ~ Armor",
+      "name": "Sunsilver",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "10 hp/inch, hardness 8. Immune to rust effects. In bright light, wearer may reflect light at nearby foes as a move action; DC 12 Fort save or target is dazzled for 1 round.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Material ~ Sunsilver ~ Item",
+      "name": "Sunsilver",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "10 hp/inch, hardness 8. Immune to rust effects.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Brutally Weighted ~ Weapon / Simple",
+      "name": "Brutally Weighted",
+      "category": "Equipmods",
+      "cost_gp": 1500.0,
+      "weight_lbs": null,
+      "description": "Creatures hit taks a -2 penalty to CMD against bull rush, reposition, and trip combat maneuvers until the end of their next turn or until after being subject to such a maneuver (whichever comes first).",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Brutally Weighted ~ Weapon / Martial",
+      "name": "Brutally Weighted",
+      "category": "Equipmods",
+      "cost_gp": 1500.0,
+      "weight_lbs": null,
+      "description": "Creatures hit taks a -2 penalty to CMD against bull rush, reposition, and trip combat maneuvers until the end of their next turn or until after being subject to such a maneuver (whichever comes first).",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Brutally Weighted ~ Weapon / Exotic",
+      "name": "Brutally Weighted",
+      "category": "Equipmods",
+      "cost_gp": 1500.0,
+      "weight_lbs": null,
+      "description": "Creatures hit taks a -2 penalty to CMD against bull rush, reposition, and trip combat maneuvers until the end of their next turn or until after being subject to such a maneuver (whichever comes first).",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Dual-Balanced ~ Weapon / Simple",
+      "name": "Dual-Balanced",
+      "category": "Equipmods",
+      "cost_gp": 2000.0,
+      "weight_lbs": null,
+      "description": "When wielding two weapons with the dual-balanced modification, reduce any two-weapon fighting penalties by 1 for both weapons.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Dual-Balanced ~ Weapon / Martial",
+      "name": "Dual-Balanced",
+      "category": "Equipmods",
+      "cost_gp": 2000.0,
+      "weight_lbs": null,
+      "description": "When wielding two weapons with the dual-balanced modification, reduce any two-weapon fighting penalties by 1 for both weapons.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Dual-Balanced ~ Weapon / Exotic",
+      "name": "Dual-Balanced",
+      "category": "Equipmods",
+      "cost_gp": 2000.0,
+      "weight_lbs": null,
+      "description": "When wielding two weapons with the dual-balanced modification, reduce any two-weapon fighting penalties by 1 for both weapons.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Jagged Hooks ~ Weapon / Simple",
+      "name": "Jagged Hooks",
+      "category": "Equipmods",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": "A weapon with jagged hooks deals additional damage equal to the weapon's critical hit multiplier on a confirmed critical hit; this additional damage is added to the final total, and is not multiplied by the critical hit multiplier.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Jagged Hooks ~ Weapon / Martial",
+      "name": "Jagged Hooks",
+      "category": "Equipmods",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": "A weapon with jagged hooks deals additional damage equal to the weapon's critical hit multiplier on a confirmed critical hit; this additional damage is added to the final total, and is not multiplied by the critical hit multiplier.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Jagged Hooks ~ Weapon / Exotic",
+      "name": "Jagged Hooks",
+      "category": "Equipmods",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": "A weapon with jagged hooks deals additional damage equal to the weapon's critical hit multiplier on a confirmed critical hit; this additional damage is added to the final total, and is not multiplied by the critical hit multiplier.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Razor Sharp ~ Weapon / Simple",
+      "name": "Razor Sharp",
+      "category": "Equipmods",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": "A razor-sharp weapon gains a +1 bonus on weapon damage rolls for % attacks each day.|3+BAB",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Razor Sharp ~ Weapon / Martial",
+      "name": "Razor Sharp",
+      "category": "Equipmods",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": "A razor-sharp weapon gains a +1 bonus on weapon damage rolls for % attacks each day.|3+BAB",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Razor Sharp ~ Weapon / Exotic",
+      "name": "Razor Sharp",
+      "category": "Equipmods",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": "A razor-sharp weapon gains a +1 bonus on weapon damage rolls for % attacks each day.|3+BAB",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Serrated Edge ~ Weapon / Simple",
+      "name": "Serrated Edge",
+      "category": "Equipmods",
+      "cost_gp": 2000.0,
+      "weight_lbs": null,
+      "description": "When you make an attack, you can take a -2 penalty on the attack roll. If you do and the attack deals damage, the weapon also inflicts 1 point of bleed damage. This bleed stacks with itself (to a maximum equal to the weapon's critical multiplier), but does not stack with bleed from other sources.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Serrated Edge ~ Weapon / Martial",
+      "name": "Serrated Edge",
+      "category": "Equipmods",
+      "cost_gp": 2000.0,
+      "weight_lbs": null,
+      "description": "When you make an attack, you can take a -2 penalty on the attack roll. If you do and the attack deals damage, the weapon also inflicts 1 point of bleed damage. This bleed stacks with itself (to a maximum equal to the weapon's critical multiplier), but does not stack with bleed from other sources.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Serrated Edge ~ Weapon / Exotic",
+      "name": "Serrated Edge",
+      "category": "Equipmods",
+      "cost_gp": 2000.0,
+      "weight_lbs": null,
+      "description": "When you make an attack, you can take a -2 penalty on the attack roll. If you do and the attack deals damage, the weapon also inflicts 1 point of bleed damage. This bleed stacks with itself (to a maximum equal to the weapon's critical multiplier), but does not stack with bleed from other sources.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Tactically Adapted / Blocking ~ Weapon / Simple",
+      "name": "Tactically Adapted (Blocking)",
+      "category": "Equipmods",
+      "cost_gp": 2000.0,
+      "weight_lbs": null,
+      "description": "Treat as a martial weapon, rather than as a simple weapon.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Tactically Adapted / Blocking ~ Weapon / Martial",
+      "name": "Tactically Adapted (Blocking)",
+      "category": "Equipmods",
+      "cost_gp": 2000.0,
+      "weight_lbs": null,
+      "description": "Treat as an exotic weapon, rather than as a martial weapon.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Tactically Adapted / Blocking ~ Weapon / Exotic",
+      "name": "Tactically Adapted (Blocking)",
+      "category": "Equipmods",
+      "cost_gp": 2000.0,
+      "weight_lbs": null,
+      "description": "This weapon is beyond your ability to use.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Tactically Adapted / Brace ~ Weapon / Simple",
+      "name": "Tactically Adapted (Brace)",
+      "category": "Equipmods",
+      "cost_gp": 2000.0,
+      "weight_lbs": null,
+      "description": "Treat as a martial weapon, rather than as a simple weapon.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Tactically Adapted / Brace ~ Weapon / Martial",
+      "name": "Tactically Adapted (Brace)",
+      "category": "Equipmods",
+      "cost_gp": 2000.0,
+      "weight_lbs": null,
+      "description": "Treat as an exotic weapon, rather than as a martial weapon.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Tactically Adapted / Brace ~ Weapon / Exotic",
+      "name": "Tactically Adapted (Brace)",
+      "category": "Equipmods",
+      "cost_gp": 2000.0,
+      "weight_lbs": null,
+      "description": "This weapon is beyond your ability to use.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Tactically Adapted / Disarm ~ Weapon / Simple",
+      "name": "Tactically Adapted (Disarm)",
+      "category": "Equipmods",
+      "cost_gp": 2000.0,
+      "weight_lbs": null,
+      "description": "Treat as a martial weapon, rather than as a simple weapon.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Tactically Adapted / Disarm ~ Weapon / Martial",
+      "name": "Tactically Adapted (Disarm)",
+      "category": "Equipmods",
+      "cost_gp": 2000.0,
+      "weight_lbs": null,
+      "description": "Treat as an exotic weapon, rather than as a martial weapon.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Tactically Adapted / Disarm ~ Weapon / Exotic",
+      "name": "Tactically Adapted (Disarm)",
+      "category": "Equipmods",
+      "cost_gp": 2000.0,
+      "weight_lbs": null,
+      "description": "This weapon is beyond your ability to use.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Tactically Adapted / Distracting ~ Weapon / Simple",
+      "name": "Tactically Adapted (Distracting)",
+      "category": "Equipmods",
+      "cost_gp": 2000.0,
+      "weight_lbs": null,
+      "description": "Treat as a martial weapon, rather than as a simple weapon.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Tactically Adapted / Distracting ~ Weapon / Martial",
+      "name": "Tactically Adapted (Distracting)",
+      "category": "Equipmods",
+      "cost_gp": 2000.0,
+      "weight_lbs": null,
+      "description": "Treat as an exotic weapon, rather than as a martial weapon.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Tactically Adapted / Distracting ~ Weapon / Exotic",
+      "name": "Tactically Adapted (Distracting)",
+      "category": "Equipmods",
+      "cost_gp": 2000.0,
+      "weight_lbs": null,
+      "description": "This weapon is beyond your ability to use.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Tactically Adapted / Nonlethal ~ Weapon / Simple",
+      "name": "Tactically Adapted (Nonlethal)",
+      "category": "Equipmods",
+      "cost_gp": 2000.0,
+      "weight_lbs": null,
+      "description": "Treat as a martial weapon, rather than as a simple weapon.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Tactically Adapted / Nonlethal ~ Weapon / Martial",
+      "name": "Tactically Adapted (Nonlethal)",
+      "category": "Equipmods",
+      "cost_gp": 2000.0,
+      "weight_lbs": null,
+      "description": "Treat as an exotic weapon, rather than as a martial weapon.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Tactically Adapted / Nonlethal ~ Weapon / Exotic",
+      "name": "Tactically Adapted (Nonlethal)",
+      "category": "Equipmods",
+      "cost_gp": 2000.0,
+      "weight_lbs": null,
+      "description": "This weapon is beyond your ability to use.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Tactically Adapted / Performance ~ Weapon / Simple",
+      "name": "Tactically Adapted (Performance)",
+      "category": "Equipmods",
+      "cost_gp": 2000.0,
+      "weight_lbs": null,
+      "description": "Treat as a martial weapon, rather than as a simple weapon.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Tactically Adapted / Performance ~ Weapon / Martial",
+      "name": "Tactically Adapted (Performance)",
+      "category": "Equipmods",
+      "cost_gp": 2000.0,
+      "weight_lbs": null,
+      "description": "Treat as an exotic weapon, rather than as a martial weapon.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Tactically Adapted / Performance ~ Weapon / Exotic",
+      "name": "Tactically Adapted (Performance)",
+      "category": "Equipmods",
+      "cost_gp": 2000.0,
+      "weight_lbs": null,
+      "description": "This weapon is beyond your ability to use.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Tactically Adapted / Trip ~ Weapon / Simple",
+      "name": "Tactically Adapted (Trip)",
+      "category": "Equipmods",
+      "cost_gp": 2000.0,
+      "weight_lbs": null,
+      "description": "Treat as a martial weapon, rather than as a simple weapon.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Tactically Adapted / Trip ~ Weapon / Martial",
+      "name": "Tactically Adapted (Trip)",
+      "category": "Equipmods",
+      "cost_gp": 2000.0,
+      "weight_lbs": null,
+      "description": "Treat as an exotic weapon, rather than as a martial weapon.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Tactically Adapted / Trip ~ Weapon / Exotic",
+      "name": "Tactically Adapted (Trip)",
+      "category": "Equipmods",
+      "cost_gp": 2000.0,
+      "weight_lbs": null,
+      "description": "This weapon is beyond your ability to use.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Axes ~ Weapon / Simple",
+      "name": "Versatile Design (Axes)",
+      "category": "Equipmods",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "Treat as a martial weapon, rather than as a simple weapon.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Axes ~ Weapon / Martial",
+      "name": "Versatile Design (Axes)",
+      "category": "Equipmods",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "Treat as an exotic weapon, rather than as a martial weapon.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Axes ~ Weapon / Exotic",
+      "name": "Versatile Design (Axes)",
+      "category": "Equipmods",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "This weapon is beyond your ability to use.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Bows ~ Weapon / Simple",
+      "name": "Versatile Design (Bows)",
+      "category": "Equipmods",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "Treat as a martial weapon, rather than as a simple weapon.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Bows ~ Weapon / Martial",
+      "name": "Versatile Design (Bows)",
+      "category": "Equipmods",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "Treat as an exotic weapon, rather than as a martial weapon.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Bows ~ Weapon / Exotic",
+      "name": "Versatile Design (Bows)",
+      "category": "Equipmods",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "This weapon is beyond your ability to use.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Crossbows ~ Weapon / Simple",
+      "name": "Versatile Design (Crossbows)",
+      "category": "Equipmods",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "Treat as a martial weapon, rather than as a simple weapon.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Crossbows ~ Weapon / Martial",
+      "name": "Versatile Design (Crossbows)",
+      "category": "Equipmods",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "Treat as an exotic weapon, rather than as a martial weapon.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Crossbows ~ Weapon / Exotic",
+      "name": "Versatile Design (Crossbows)",
+      "category": "Equipmods",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "This weapon is beyond your ability to use.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Firearms ~ Weapon / Simple",
+      "name": "Versatile Design (Firearms)",
+      "category": "Equipmods",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "Treat as a martial weapon, rather than as a simple weapon.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Firearms ~ Weapon / Martial",
+      "name": "Versatile Design (Firearms)",
+      "category": "Equipmods",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "Treat as an exotic weapon, rather than as a martial weapon.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Firearms ~ Weapon / Exotic",
+      "name": "Versatile Design (Firearms)",
+      "category": "Equipmods",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "This weapon is beyond your ability to use.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Heavy Blades ~ Weapon / Simple",
+      "name": "Versatile Design (Heavy Blades)",
+      "category": "Equipmods",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "Treat as a martial weapon, rather than as a simple weapon.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Heavy Blades ~ Weapon / Martial",
+      "name": "Versatile Design (Heavy Blades)",
+      "category": "Equipmods",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "Treat as an exotic weapon, rather than as a martial weapon.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Heavy Blades ~ Weapon / Exotic",
+      "name": "Versatile Design (Heavy Blades)",
+      "category": "Equipmods",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "This weapon is beyond your ability to use.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Light Blades ~ Weapon / Simple",
+      "name": "Versatile Design (Light Blades)",
+      "category": "Equipmods",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "Treat as a martial weapon, rather than as a simple weapon.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Light Blades ~ Weapon / Martial",
+      "name": "Versatile Design (Light Blades)",
+      "category": "Equipmods",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "Treat as an exotic weapon, rather than as a martial weapon.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Light Blades ~ Weapon / Exotic",
+      "name": "Versatile Design (Light Blades)",
+      "category": "Equipmods",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "This weapon is beyond your ability to use.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Close ~ Weapon / Simple",
+      "name": "Versatile Design (Close)",
+      "category": "Equipmods",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "Treat as a martial weapon, rather than as a simple weapon.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Close ~ Weapon / Martial",
+      "name": "Versatile Design (Close)",
+      "category": "Equipmods",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "Treat as an exotic weapon, rather than as a martial weapon.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Close ~ Weapon / Exotic",
+      "name": "Versatile Design (Close)",
+      "category": "Equipmods",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "This weapon is beyond your ability to use.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Double ~ Weapon / Simple",
+      "name": "Versatile Design (Double)",
+      "category": "Equipmods",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "Treat as a martial weapon, rather than as a simple weapon.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Double ~ Weapon / Martial",
+      "name": "Versatile Design (Double)",
+      "category": "Equipmods",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "Treat as an exotic weapon, rather than as a martial weapon.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Double ~ Weapon / Exotic",
+      "name": "Versatile Design (Double)",
+      "category": "Equipmods",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "This weapon is beyond your ability to use.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Flails ~ Weapon / Simple",
+      "name": "Versatile Design (Flails)",
+      "category": "Equipmods",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "Treat as a martial weapon, rather than as a simple weapon.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Flails ~ Weapon / Martial",
+      "name": "Versatile Design (Flails)",
+      "category": "Equipmods",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "Treat as an exotic weapon, rather than as a martial weapon.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Flails ~ Weapon / Exotic",
+      "name": "Versatile Design (Flails)",
+      "category": "Equipmods",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "This weapon is beyond your ability to use.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Hammers ~ Weapon / Simple",
+      "name": "Versatile Design (Hammers)",
+      "category": "Equipmods",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "Treat as a martial weapon, rather than as a simple weapon.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Hammers ~ Weapon / Martial",
+      "name": "Versatile Design (Hammers)",
+      "category": "Equipmods",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "Treat as an exotic weapon, rather than as a martial weapon.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Hammers ~ Weapon / Exotic",
+      "name": "Versatile Design (Hammers)",
+      "category": "Equipmods",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "This weapon is beyond your ability to use.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Monk ~ Weapon / Simple",
+      "name": "Versatile Design (Monk)",
+      "category": "Equipmods",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "Treat as a martial weapon, rather than as a simple weapon.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Monk ~ Weapon / Martial",
+      "name": "Versatile Design (Monk)",
+      "category": "Equipmods",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "Treat as an exotic weapon, rather than as a martial weapon.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Monk ~ Weapon / Exotic",
+      "name": "Versatile Design (Monk)",
+      "category": "Equipmods",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "This weapon is beyond your ability to use.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Polearms ~ Weapon / Simple",
+      "name": "Versatile Design (Polearms)",
+      "category": "Equipmods",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "Treat as a martial weapon, rather than as a simple weapon.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Polearms ~ Weapon / Martial",
+      "name": "Versatile Design (Polearms)",
+      "category": "Equipmods",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "Treat as an exotic weapon, rather than as a martial weapon.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Polearms ~ Weapon / Exotic",
+      "name": "Versatile Design (Polearms)",
+      "category": "Equipmods",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "This weapon is beyond your ability to use.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Spears ~ Weapon / Simple",
+      "name": "Versatile Design (Spears)",
+      "category": "Equipmods",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "Treat as a martial weapon, rather than as a simple weapon.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Spears ~ Weapon / Martial",
+      "name": "Versatile Design (Spears)",
+      "category": "Equipmods",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "Treat as an exotic weapon, rather than as a martial weapon.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Spears ~ Weapon / Exotic",
+      "name": "Versatile Design (Spears)",
+      "category": "Equipmods",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "This weapon is beyond your ability to use.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Thrown ~ Weapon / Simple",
+      "name": "Versatile Design (Thrown)",
+      "category": "Equipmods",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "Treat as a martial weapon, rather than as a simple weapon.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Thrown ~ Weapon / Martial",
+      "name": "Versatile Design (Thrown)",
+      "category": "Equipmods",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "Treat as an exotic weapon, rather than as a martial weapon.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Thrown ~ Weapon / Exotic",
+      "name": "Versatile Design (Thrown)",
+      "category": "Equipmods",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "This weapon is beyond your ability to use.",
+      "name_pi_citation": null
+    }
+  ]
+}

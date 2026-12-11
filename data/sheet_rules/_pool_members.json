@@ -1237,6 +1237,13 @@
       "core_rulebook\u003afeat\u003amaster_craftsman"
     ]
   },
+  "masterpiece_battle_song_of_the_people_s_revolt": {
+    "member_pool": "special_ability",
+    "any_tags": [],
+    "rules": [
+      "melee_tactics_toolbox\u003aclass_feature\u003amasterpiece_battle_song_of_the_people_s_revolt"
+    ]
+  },
   "mendevian_priest_teamwork_feat": {
     "member_pool": "feat",
     "any_tags": [

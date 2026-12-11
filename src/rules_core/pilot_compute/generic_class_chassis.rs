@@ -65,7 +65,7 @@ use crate::rules_core::game_system::{BookRegistry, GameSystem};
 /// Their base classes also have their own, earlier dispatch arms in
 /// `compute_class_chassis`, so what the append newly reaches is their 18
 /// prestige classes' converted chassis rows.
-const CLASS_FAMILY_BOOKS: [&str; 16] = [
+const CLASS_FAMILY_BOOKS: [&str; 17] = [
     "adventurers_guide",
     "book_of_the_damned_volume_1",
     "book_of_the_damned_volume_2",
@@ -80,6 +80,8 @@ const CLASS_FAMILY_BOOKS: [&str; 16] = [
     "ultimate_magic",
     "ultimate_wilderness",
     "ultimate_psionics",
+    // Its class lines only modify other books' classes (no class record of its own today).
+    "melee_tactics_toolbox",
     "core_rulebook",
     "advanced_players_guide",
 ];

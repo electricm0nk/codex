@@ -31,6 +31,8 @@ export interface PcgImportReport {
   unmappedClasses: string[];
   unmappedRace: string | null;
   warnings: string[];
+  /** What the import left out because the engine refused it (what, and why); the notes' Import Errors lines. */
+  importErrors: string[];
   lines: PcgReportLine[];
 }
 

@@ -10,6 +10,7 @@
 import {
   loadReportAvailability,
   sendReport,
+  type ImportReportPreview,
   type ReportAvailability,
   type ReportKind,
   type ReportOutcome,
@@ -80,4 +81,13 @@ export async function routeReport(
   } catch (cause: unknown) {
     return { route: 'api', sent: false, message: `${formatError(cause)}. Nothing was sent.` };
   }
+}
+
+/** Yes on the import report: the shown title and body, once, through the report API (never the browser). */
+export async function sendImportReport(preview: ImportReportPreview, deps: ReportRouteDeps = DEFAULT_DEPS): Promise<{ sent: boolean; message: string }> {
+  const outcome = await routeReport(
+    { kind: 'bug', anonymous: true, handle: '', draft: { title: preview.title, markdownBody: preview.body, labels: [] } },
+    deps,
+  );
+  return outcome.route === 'api' ? { sent: outcome.sent, message: outcome.message } : { sent: false, message: 'Nothing was sent.' };
 }

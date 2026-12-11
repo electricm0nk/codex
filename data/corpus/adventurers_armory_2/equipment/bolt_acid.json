@@ -1,0 +1,63 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 40.0,
+    "description": "Deals an additional 1d4 points of acid damage, does not cause splash damage.",
+    "key": "Bolt (Acid)",
+    "name": "Bolt, Acid",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bolt (Acid)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ammunition.Resizable.Specific.Bolt.Individual.Alchemical"
+      },
+      {
+        "key": "COST",
+        "value": "40"
+      },
+      {
+        "key": "BASEQTY",
+        "value": "1"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Material ~ Steel"
+      },
+      {
+        "key": "MODS",
+        "value": "NO"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      },
+      {
+        "key": "SPROP",
+        "value": "Deals an additional 1d4 points of acid damage, does not cause splash damage."
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-11T22:10:55Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 11,
+    "path": "pathfinder/paizo/player_companion/adventurers_armory_2/aa2_equip_arms_armor.lst",
+    "record_key": "Bolt (Acid)",
+    "sha256": "c2b0148a9dcde8433f1b42efe4b7f3022e56b7d811a638b7295de4099db55ec4"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

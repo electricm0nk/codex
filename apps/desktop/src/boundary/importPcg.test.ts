@@ -8,6 +8,7 @@ const report = (outcomes: string[]): PcgImportReport => ({
   unmappedClasses: [],
   unmappedRace: null,
   warnings: [],
+  importErrors: [],
   lines: outcomes.map((outcome, index) => ({ key: `K${index}`, from: '', outcome, to: '' })),
 });
 

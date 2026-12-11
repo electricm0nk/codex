@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-11T22:10:55Z",
+  "data": {
+    "key": "Codex-Named Unit (equipment_adventurers_armory_2_aa2_equip_general_lst_91)",
+    "category": "General",
+    "name": "Codex-Named Unit (equipment_adventurers_armory_2_aa2_equip_general_lst_91)",
+    "cost_gp": 900.0,
+    "weight_lbs": null,
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/adventurers_armory_2/aa2_equip_general.lst",
+    "sha256": "4fb71f1e700573133154ba8c7b5d5c638f6601810aece51c5846733d5152bb5c",
+    "line": 91,
+    "record_key": "Codex-Named Unit (equipment_adventurers_armory_2_aa2_equip_general_lst_91)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "adventurers_armory_2:aa2_equip_general.lst:91"
+  }
+}

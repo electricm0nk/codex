@@ -39,6 +39,7 @@ use codex::rules_core::pilot_compute::sf_defense::{self, SfBuild};
 use codex::rules_core::pilot_compute::sf_loadout::{self, SfLoadout};
 use codex::rules_core::pilot_compute::{sf_attack, sf_skills, sf_spells};
 use codex::rules_core::sheet_rule::{Ability, Effect, Fact, SheetRulePackage, offer_selects, split_rule_id};
+use codex::rules_core::sheet_rule_package::linked_picks;
 use codex::saved_character::equipment_sets::{
     CopyFacts, CopyKey, DEFAULT_SET_NAME, EquipmentSet, EquipmentSets, Location, SetEntry, copy_keys, eqmod_option_key, project,
 };
@@ -73,7 +74,7 @@ pub const MAPPING: &[(&str, KeyRule)] = &[
     ("EQUIPSET", KeyRule::Field("equipmentSets: a slot word to a Slot (PCGEN_SLOTS), Equipped, Carried, Not Carried, or inside the entry above it; activeState is the set's projection")),
     ("CALCEQUIPSET", KeyRule::Field("which EQUIPSET is the set imported, and its name")),
     ("MONEY", KeyRule::Field("money.totalCopper, gp x 100")),
-    ("LANGUAGE", KeyRule::Field("the Languages custom feat (the Pathfinder sheet has no language list to fill)")),
+    ("LANGUAGE", KeyRule::Field("bio.languages, in file order, once each")),
     ("ALIGN", KeyRule::Field("bio.alignment")),
     ("DEITY", KeyRule::Field("bio.deity")),
     ("CHARACTERNAME", KeyRule::Field("displayLabel")),
@@ -84,32 +85,32 @@ pub const MAPPING: &[(&str, KeyRule)] = &[
     ("WEIGHT", KeyRule::Field("bio.weight")),
     ("HAIRCOLOR", KeyRule::Field("bio.hair")),
     ("EYECOLOR", KeyRule::Field("bio.eyes")),
-    ("CHARACTERBIO", KeyRule::Record("Biography")),
-    ("CHARACTERDESC", KeyRule::Record("Biography")),
-    ("CHARACTERCOMP", KeyRule::Record("Biography")),
-    ("CHARACTERASSET", KeyRule::Record("Biography")),
-    ("CHARACTERMAGIC", KeyRule::Record("Biography")),
-    ("CHARACTERDMNOTES", KeyRule::Record("Biography")),
-    ("TABNAME", KeyRule::Record("Biography")),
-    ("EXPERIENCE", KeyRule::Record("Biography")),
-    ("HANDED", KeyRule::Record("Biography")),
-    ("SKINCOLOR", KeyRule::Record("Biography")),
-    ("HAIRSTYLE", KeyRule::Record("Biography")),
-    ("LOCATION", KeyRule::Record("Biography")),
-    ("CITY", KeyRule::Record("Biography")),
-    ("BIRTHDAY", KeyRule::Record("Biography")),
-    ("BIRTHPLACE", KeyRule::Record("Biography")),
-    ("PERSONALITYTRAIT1", KeyRule::Record("Biography")),
-    ("PERSONALITYTRAIT2", KeyRule::Record("Biography")),
-    ("SPEECHPATTERN", KeyRule::Record("Biography")),
-    ("PHOBIAS", KeyRule::Record("Biography")),
-    ("INTERESTS", KeyRule::Record("Biography")),
-    ("CATCHPHRASE", KeyRule::Record("Biography")),
-    ("REGION", KeyRule::Record("Biography")),
-    ("NOTE", KeyRule::Record("a custom feat named by the note")),
+    ("CHARACTERBIO", KeyRule::Field("bio.biography, a paragraph")),
+    ("CHARACTERDESC", KeyRule::Field("bio.biography, a paragraph")),
+    ("CHARACTERCOMP", KeyRule::Field("bio.notes, under its own heading before the import block")),
+    ("CHARACTERASSET", KeyRule::Field("bio.notes, under its own heading before the import block")),
+    ("CHARACTERMAGIC", KeyRule::Field("bio.notes, under its own heading before the import block")),
+    ("CHARACTERDMNOTES", KeyRule::Field("bio.notes, under its own heading before the import block")),
+    ("TABNAME", KeyRule::Setting),
+    ("EXPERIENCE", KeyRule::Field("bio.biography, one Label: value line")),
+    ("HANDED", KeyRule::Field("bio.biography, one Label: value line")),
+    ("SKINCOLOR", KeyRule::Field("bio.biography, one Label: value line")),
+    ("HAIRSTYLE", KeyRule::Field("bio.biography, one Label: value line")),
+    ("LOCATION", KeyRule::Field("bio.biography, one Label: value line")),
+    ("CITY", KeyRule::Field("bio.biography, one Label: value line")),
+    ("BIRTHDAY", KeyRule::Field("bio.biography, one Label: value line")),
+    ("BIRTHPLACE", KeyRule::Field("bio.biography, one Label: value line")),
+    ("PERSONALITYTRAIT1", KeyRule::Field("bio.biography, one Label: value line")),
+    ("PERSONALITYTRAIT2", KeyRule::Field("bio.biography, one Label: value line")),
+    ("SPEECHPATTERN", KeyRule::Field("bio.biography, one Label: value line")),
+    ("PHOBIAS", KeyRule::Field("bio.biography, one Label: value line")),
+    ("INTERESTS", KeyRule::Field("bio.biography, one Label: value line")),
+    ("CATCHPHRASE", KeyRule::Field("bio.biography, one Label: value line")),
+    ("REGION", KeyRule::Field("bio.biography, one Label: value line")),
+    ("NOTE", KeyRule::Field("bio.notes, under Note: and its name, before the import block; an empty note is skipped")),
     ("TEMPLATESAPPLIED", KeyRule::Record("a custom feat per template")),
     ("TEMPLATE", KeyRule::Record("a custom feat per template")),
-    ("DOMAIN", KeyRule::Record("a custom feat per domain (the cleric's engine pick stays its default)")),
+    ("DOMAIN", KeyRule::Field("selectedChoices: its class's domain pick, in place of the default one; a domain the class cannot pick is a custom feat")),
     ("KIT", KeyRule::Record("a custom feat")),
     ("MASTER", KeyRule::Record("a custom feat")),
     ("FOLLOWER", KeyRule::Record("a custom feat")),
@@ -146,6 +147,7 @@ pub const MAPPING: &[(&str, KeyRule)] = &[
     ("IGNORECOST", KeyRule::Setting),
     ("ALLOWDEBT", KeyRule::Setting),
     ("AUTORESIZEGEAR", KeyRule::Setting),
+    ("AUTOSORTGEAR", KeyRule::Setting),
     ("PORTRAIT", KeyRule::Setting),
     ("PORTRAITTHUMBNAILRECT", KeyRule::Setting),
     ("SUPPRESSBIOFIELDS", KeyRule::Setting),
@@ -291,7 +293,8 @@ pub fn convert_onto_master(master_text: &str, master_file: &str, text: &str, sou
     let name = lines.iter().find(|line| line.key() == "CHARACTERNAME").map_or("", |line| line.value().trim()).to_owned();
     let package = catalog.for_game_mode(&file.report.game_mode)?.starfinder_package().filter(|package| holds_a_follower(package, &character_input_of(&file), &kind));
     let Some(package) = package else {
-        file.bio.notes.push_str(&format!("\n## Import Errors\n\n- {kind} {name} ({source_file}): {master_file} holds no {kind}, so nothing of it was taken\n"));
+        // A line names no character and no file: either may carry a name, and the line may be reported.
+        file.bio.notes.push_str(&format!("\n## Import Errors\n\n- {kind}: the master holds no {kind}, so nothing of it was taken\n"));
         return Ok(file);
     };
     let mut taken = Vec::new();
@@ -450,6 +453,10 @@ struct Importer<'a> {
     bio: BioWire,
     money: MoneyWire,
     biography: Vec<(String, String)>,
+    /// The player's notes: each box's or `NOTE`'s heading and text, in file order.
+    player_notes: Vec<(String, String)>,
+    /// The file's domain picks, until the engine has had its say: the pick, its line and report line.
+    domains: Vec<(ChoiceWire, Line, usize)>,
     custom: CustomWire,
     /// Each `EQUIPNAME` line's places, in file order, and the next line's index.
     placements: Vec<Vec<Placement>>,
@@ -497,6 +504,8 @@ impl<'a> Importer<'a> {
             bio: BioWire::default(),
             money: MoneyWire::default(),
             biography: Vec::new(),
+            player_notes: Vec::new(),
+            domains: Vec::new(),
             custom: CustomWire::default(),
             placements: Vec::new(),
             next_item: 0,
@@ -656,9 +665,22 @@ impl<'a> Importer<'a> {
             "EQUIPNAME" => self.read_item(line),
             "MONEY" => self.read_money(line),
             "LANGUAGE" => {
-                self.languages.extend(line.tags.iter().filter(|tag| tag.key == "LANGUAGE").map(|tag| tag.value.clone()));
-                self.mapped(line, "the Languages custom feat");
+                self.languages.extend(line.tags.iter().filter(|tag| tag.key == "LANGUAGE").map(|tag| tag.value.trim().to_owned()));
+                self.mapped(line, "bio.languages");
             }
+            "CHARACTERBIO" | "CHARACTERDESC" => self.player_text(line, "bio.biography", None),
+            key if BIOGRAPHY_FACTS.contains(&key) => self.player_text(line, "bio.biography", None),
+            "CHARACTERCOMP" | "CHARACTERASSET" | "CHARACTERMAGIC" | "CHARACTERDMNOTES" => self.player_text(line, "bio.notes", Some(bio_label(&key).to_owned())),
+            "NOTE" => {
+                let text = line.get("VALUE").unwrap_or_default().trim().to_owned();
+                if text.is_empty() {
+                    self.note(line, Outcome::Derived, "an empty note; nothing to keep");
+                } else {
+                    self.player_notes.push((format!("Note: {}", line.value().trim()), text));
+                    self.mapped(line, "bio.notes");
+                }
+            }
+            "DOMAIN" => self.read_domain(line),
             "ALIGN" => {
                 self.bio.alignment = alignment_name(line.value());
                 self.mapped(line, "bio.alignment");
@@ -685,16 +707,83 @@ impl<'a> Importer<'a> {
         }
     }
 
+    /// The player's own text: a biography line (`heading` none) or a notes box under `heading`.
+    fn player_text(&mut self, line: &Line, to: &str, heading: Option<String>) {
+        let text = line.value().trim().to_owned();
+        if !text.is_empty() {
+            match heading {
+                Some(heading) => self.player_notes.push((heading, text)),
+                None => self.biography.push((line.key().to_owned(), text)),
+            }
+        }
+        self.mapped(line, to);
+    }
+
+    /// `DOMAIN:Glory|…|SOURCE:[TYPE:PCClass|NAME:Cleric|…]`: the class's domain pick, which takes the
+    /// place of the class's default one ([`Self::keep_the_domains_the_engine_takes`]). A domain the
+    /// package links to no option of the class's chooser stays a custom feat.
+    fn read_domain(&mut self, line: &Line) {
+        let class = line.tags.iter().filter(|tag| tag.key == "SOURCE").flat_map(Tag::nested).find(|tag| tag.key == "NAME").and_then(|tag| self.catalog.class_id(&tag.value));
+        let pick = class.map(|id| ChoiceWire {
+            choice_set_id: format!("choice:{}_domain", id.strip_prefix("class:").unwrap_or(id)),
+            selection_id: format!("domain:{}", slug(line.value())),
+        });
+        match pick.filter(|pick| self.links(pick)) {
+            Some(pick) => {
+                let to = format!("{} {}", pick.choice_set_id, pick.selection_id);
+                self.domains.push((pick, line.clone(), self.report.lines.len()));
+                self.mapped(line, &to);
+            }
+            None => self.custom_feat(line, DOMAIN_NOT_PICKED),
+        }
+    }
+
+    /// Each file domain the engine computes in its class's default's place is a pick, and the default
+    /// goes ([`Self::add_engine_rows`]). One the engine refuses where the default computes (a domain
+    /// whose granted powers it does not compute) stays a custom feat, with a Notes line and a warning.
+    fn keep_the_domains_the_engine_takes(&mut self, race_id: &str, class_levels: &[ClassLevelWire], scores: &AbilitiesWire) {
+        for (pick, line, report_line) in std::mem::take(&mut self.domains) {
+            let class = pick.choice_set_id.trim_start_matches("choice:").trim_end_matches("_domain").to_owned();
+            let level = class_levels.iter().find(|held| held.class_id == format!("class:{class}")).map_or(1, |held| held.level);
+            let default = canonical_seeds_for(&class, level).0.into_iter().find(|seed| seed.choice_set_id == pick.choice_set_id);
+            let reasons = |this: &Self, choice: Option<ChoiceWire>| {
+                let mut chosen = this.chosen_so_far(race_id, class_levels, scores);
+                chosen.selected_choices.extend(choice);
+                blocking_reasons(&engine_input(&chosen))
+            };
+            let with_default = reasons(self, default.map(|seed| ChoiceWire { choice_set_id: seed.choice_set_id, selection_id: seed.selection_id }));
+            if reasons(self, Some(pick.clone())).is_subset(&with_default) {
+                self.choices.push(pick);
+                continue;
+            }
+            self.custom_feat(&line, DOMAIN_NOT_PICKED);
+            // The custom feat wrote a new report line; it replaces the pick's own.
+            let written = self.report.lines.pop().expect("the custom feat's report line");
+            self.report.lines[report_line] = written;
+            self.report.warnings.push(format!("{}: the engine does not compute this domain's powers, so it is a custom feat", line.value().trim()));
+        }
+    }
+
+    /// Whether the package links `pick` to an option a chooser of the file's race and classes offers.
+    fn links(&self, pick: &ChoiceWire) -> bool {
+        let chosen = ChosenWire {
+            race_id: self.catalog.race(&self.race_name).map(|race| race.id.clone()).unwrap_or_default(),
+            class_levels: self.classes.iter().map(|(class_id, level)| ClassLevelWire { class_id: class_id.clone(), level: *level }).collect(),
+            ability_scores: AbilitiesWire { strength: 10, dexterity: 10, constitution: 10, intelligence: 10, wisdom: 10, charisma: 10 },
+            selected_feats: Vec::new(),
+            skill_allocations: Vec::new(),
+            equipment_selections: Vec::new(),
+            selected_choices: vec![pick.clone()],
+            selected_traits: Vec::new(),
+            spells_selected: Vec::new(),
+        };
+        linked_picks(&engine_input(&chosen)).iter().any(|link| link.choice_set_id == pick.choice_set_id)
+    }
+
     fn read_by_rule(&mut self, line: &Line, key: &str) {
         match MAPPING.iter().find(|(name, _)| *name == key).map(|(_, rule)| *rule) {
             Some(KeyRule::Setting) => self.note(line, Outcome::Setting, ""),
             Some(KeyRule::Derived(what)) => self.note(line, Outcome::Derived, what),
-            Some(KeyRule::Record("Biography")) => {
-                if !line.value().trim().is_empty() {
-                    self.biography.push((key.to_owned(), line.value().trim().to_owned()));
-                }
-                self.note(line, Outcome::Custom, "the Biography custom feat");
-            }
             Some(KeyRule::Record(_)) => self.custom_feat(line, "Imported from PCGen."),
             Some(KeyRule::Field(_)) | None => {
                 if !self.report.unknown_keys.iter().any(|known| known == key) {
@@ -1368,6 +1457,7 @@ impl<'a> Importer<'a> {
             }
             None => {
                 self.add_favored_class_bonus();
+                self.keep_the_domains_the_engine_takes(&race_id, &class_levels, &ability_scores);
                 self.add_engine_rows(&class_levels, &race_id);
                 self.keep_the_spells_the_engine_takes(&race_id, &class_levels, &ability_scores);
                 self.keep_the_defaults_the_engine_needs(&race_id, &class_levels, &ability_scores);
@@ -1376,7 +1466,9 @@ impl<'a> Importer<'a> {
         };
         let hit_points = if starfinder.is_none() { self.hit_points(&class_levels) } else { None };
         self.close_biography();
-        self.bio.notes = self.notes_block();
+        // The player's notes first, so what the app adds after the import block stays under it.
+        let player: String = self.player_notes.iter().map(|(heading, text)| format!("## {heading}\n\n{text}\n\n")).collect();
+        self.bio.notes = player + &self.notes_block();
 
         let display_label = if self.label.trim().is_empty() { "Imported character".to_owned() } else { self.label.trim().to_owned() };
         let mut file = ImportFile {
@@ -1565,6 +1657,10 @@ impl<'a> Importer<'a> {
             let slug = class.class_id.strip_prefix("class:").unwrap_or(&class.class_id);
             let (choices, spells) = canonical_seeds_for(slug, class.level);
             for choice in choices {
+                // The file's own domain picks (`DOMAIN` lines) take the default's place.
+                if choice.choice_set_id.ends_with("_domain") && self.choices.iter().any(|held| held.choice_set_id == choice.choice_set_id) {
+                    continue;
+                }
                 let to = format!("{} {} (default pick)", choice.choice_set_id, choice.selection_id);
                 // A seed naming a plain feat (the Monk's Dodge) is checked against the feat list.
                 let grants_a_feat = choice.selection_id.starts_with("feat:") && !choice.selection_id.contains(":weapon:");
@@ -1700,20 +1796,18 @@ impl<'a> Importer<'a> {
         }
     }
 
-    /// The Languages and Biography custom feats, written last because many lines feed each.
+    /// The bio's languages and biography, written last because many lines feed each: the
+    /// biography's paragraphs, then its short facts, one `Label: value` line each.
     fn close_biography(&mut self) {
-        if !self.languages.is_empty() && self.custom.feats.len() < MAX_RECORDS {
-            let description = self.languages.join(", ");
-            let record = custom_record("feat", self.custom.feats.len(), "Languages", &description, Vec::new());
-            self.custom.feats.push(record);
+        for language in &self.languages {
+            if !language.is_empty() && !self.bio.languages.contains(language) {
+                self.bio.languages.push(language.clone());
+            }
         }
-        if !self.biography.is_empty() && self.custom.feats.len() < MAX_RECORDS {
-            let (text, stats): (Vec<_>, Vec<_>) = self.biography.iter().partition(|(key, _)| key == "CHARACTERBIO" || key == "CHARACTERDESC");
-            let description = text.iter().map(|(_, value)| value.as_str()).collect::<Vec<_>>().join("\n\n");
-            let stats = stats.iter().take(MAX_STATS).map(|(key, value)| CustomStat { label: bio_label(key).to_owned(), value: value.clone() }).collect();
-            let record = custom_record("feat", self.custom.feats.len(), "Biography", &description, stats);
-            self.custom.feats.push(record);
-        }
+        let (text, facts): (Vec<_>, Vec<_>) = self.biography.iter().partition(|(key, _)| key == "CHARACTERBIO" || key == "CHARACTERDESC");
+        let facts = facts.iter().map(|(key, value)| format!("{}: {value}", bio_label(key))).collect::<Vec<_>>().join("\n");
+        let paragraphs = text.iter().map(|(_, value)| value.clone()).chain((!facts.is_empty()).then_some(facts));
+        self.bio.biography = paragraphs.collect::<Vec<_>>().join("\n\n");
     }
 }
 
@@ -2148,13 +2242,20 @@ fn alignment_name(code: &str) -> String {
     .to_owned()
 }
 
+const DOMAIN_NOT_PICKED: &str = "A domain Codex cannot pick for this class.";
+
+/// The short personal facts PCGen keeps; each is a `Label: value` line of the biography.
+const BIOGRAPHY_FACTS: [&str; 15] = [
+    "EXPERIENCE", "HANDED", "SKINCOLOR", "HAIRSTYLE", "LOCATION", "CITY", "BIRTHDAY", "BIRTHPLACE", "PERSONALITYTRAIT1", "PERSONALITYTRAIT2",
+    "SPEECHPATTERN", "PHOBIAS", "INTERESTS", "CATCHPHRASE", "REGION",
+];
+
 fn bio_label(key: &str) -> &'static str {
     match key {
         "CHARACTERCOMP" => "Companions",
         "CHARACTERASSET" => "Assets",
         "CHARACTERMAGIC" => "Magic items",
         "CHARACTERDMNOTES" => "GM notes",
-        "TABNAME" => "Tab name",
         "EXPERIENCE" => "Experience",
         "HANDED" => "Handed",
         "SKINCOLOR" => "Skin",

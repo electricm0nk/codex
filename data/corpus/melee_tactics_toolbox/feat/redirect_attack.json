@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-11T22:25:39Z",
+  "data": {
+    "key": "Redirect Attack",
+    "category": "Combat",
+    "name": "Redirect Attack",
+    "description": "When you dodge an attack, you can def lect it toward another opponent. Once per turn, when an opponent only you threaten fails an attack against you, you can redirect the attack to target another foe. The new target must be adjacent to you and within reach of the opponent that missed you. Attempt a combat maneuver check; if the result exceeds both the Combat Maneuver Defense of the opponent who missed you and the Armor Class of the new target, the attack strikes and deals its normal damage.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Dodge",
+      "PREMULT:1,[PREVARGTEQ:PreStatScore_DEX,15],[PREVARGTEQ:FeatDexRequirement,15]",
+      "PRESTAT:1,INT=15",
+      "PRETEXT:Dex 15, Int 15, Dodge."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/melee_tactics_toolbox/mtt_feats.lst",
+    "sha256": "8cfeac1e2e2d58a0930b120134f365a27d522a3eba1dc17fe67218de7d1ee5db",
+    "line": 32,
+    "record_key": "Redirect Attack"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

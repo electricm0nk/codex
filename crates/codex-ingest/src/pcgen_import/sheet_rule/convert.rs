@@ -1494,6 +1494,19 @@ fn declared_pi(record: &RecordRef) -> (bool, bool) {
     (name, desc)
 }
 
+/// The hit-dice gate of a template band (`HD:<lo>-<hi>:TEMPLATE:<name>`); `<lo>+` has no upper bound.
+fn hit_dice_band(band: &str) -> Applies {
+    let at_least = |lo: &str| Applies::Compare { lhs: Expr::HitDice, op: Cmp::Gte, rhs: Expr::Const(lo.trim().parse().unwrap_or(0)) };
+    if let Some(lo) = band.trim().strip_suffix('+') {
+        return at_least(lo);
+    }
+    let (lo, hi) = band.split_once('-').unwrap_or((band, band));
+    Applies::all(vec![
+        at_least(lo),
+        Applies::Compare { lhs: Expr::HitDice, op: Cmp::Lte, rhs: Expr::Const(hi.trim().parse().unwrap_or(99)) },
+    ])
+}
+
 pub fn convert_record(tree: &PinnedTree, index: &CorpusIndex, record: &RecordRef, closure: &Closure) -> Converted {
     let mut ctx = RecordCtx::new(tree, index, record, closure);
     let mut out = Converted::default();
@@ -2838,13 +2851,9 @@ fn convert_token(ctx: &mut RecordCtx, acc: &mut Acc, out: &mut Converted, key: &
             if v.contains("TEMPLATE") {
                 // Row HD (template band): the band gates a template grant.
                 let (band, rest) = v.split_once(':').unwrap_or((v, ""));
-                let (lo, hi) = band.split_once('-').unwrap_or((band, band));
                 let name = rest.trim_start_matches("TEMPLATE:").trim();
                 let id = ctx.resolve_kind("template", name).unwrap_or_else(|| slug(name));
-                let when = Applies::all(vec![
-                    Applies::Compare { lhs: Expr::HitDice, op: Cmp::Gte, rhs: Expr::Const(lo.trim().parse().unwrap_or(0)) },
-                    Applies::Compare { lhs: Expr::HitDice, op: Cmp::Lte, rhs: Expr::Const(hi.trim().parse().unwrap_or(99)) },
-                ]);
+                let when = hit_dice_band(band);
                 out.grants_out.push((id, Grant { by: Granter::Rule(ctx.record.id.clone()), when }));
             } else {
                 push_stat(acc, "Hit die", vec![ProsePiece::Text(format!("d{}", v.trim()))]);
@@ -4490,5 +4499,28 @@ mod token_lowering_package_tests {
         }
         let cleric = rules("core_rulebook/class/cleric.json");
         assert!(cleric.iter().flat_map(|r| &r.grants).any(|e| *e == Effect::FactDeclare { name: SPELL_STAT_FACT.into(), value: "Wis".into() }));
+    }
+}
+
+#[cfg(test)]
+mod hit_dice_band_tests {
+    use super::hit_dice_band;
+    use codex::rules_core::sheet_rule::{Applies, Cmp, Expr};
+
+    fn at_least(n: i32) -> Applies {
+        Applies::Compare { lhs: Expr::HitDice, op: Cmp::Gte, rhs: Expr::Const(n) }
+    }
+
+    /// `HD:30+:TEMPLATE:Great Wyrm` (`ce_templates.lst:956`) grants from 30 hit dice up, with no
+    /// upper bound; it must not read as 0..99, which granted the band at every hit die.
+    #[test]
+    fn an_open_hit_dice_band_grants_from_its_floor_up() {
+        assert_eq!(hit_dice_band("30+"), at_least(30));
+    }
+
+    #[test]
+    fn a_closed_hit_dice_band_keeps_both_bounds() {
+        let want = Applies::all(vec![at_least(1), Applies::Compare { lhs: Expr::HitDice, op: Cmp::Lte, rhs: Expr::Const(3) }]);
+        assert_eq!(hit_dice_band("1-3"), want);
     }
 }

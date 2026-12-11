@@ -49,6 +49,12 @@ pub struct InternalFlagDecl {
     /// `KEY` (or the name), upper-cased.
     pub key: String,
     pub name: String,
+    /// The row's `CATEGORY:` as written (`Internal`, or `Special Ability` for a row a creature's
+    /// racial traits grant).
+    pub category: String,
+    /// Reached through a creature's racial-traits row (not the row itself): it converts whatever
+    /// book its file is in.
+    pub racial: bool,
     pub closure: Closure,
 }
 
@@ -61,7 +67,7 @@ impl InternalFlagDecl {
             kind: INTERNAL_FLAG_KIND.into(),
             name: self.name.clone(),
             key: self.key.clone(),
-            category: "Internal".into(),
+            category: self.category.clone(),
             type_facet: String::new(),
             rel_path: self.rel_path.clone(),
             line: self.row.line,
@@ -108,6 +114,42 @@ fn automatic_internal_targets(tree: &PinnedTree, of: impl Fn(FileFamily) -> bool
     out
 }
 
+/// What a creature's racial-traits rows grant, transitively, as `(CATEGORY, KEY)` pairs (upper):
+/// starting from the `Internal` targets a race-file row names, every `ABILITY:<category>|AUTOMATIC`
+/// target of an ability-family row in the set that no unit owns (`ce_abilities_race.lst:1221`, True
+/// Dragon Defaults, grants the `Dragon Age Category` special ability, which grants `Dragon Age (2)`
+/// ... `(12)`). A row of the same name in another category is not reached.
+fn racial_grant_closure(tree: &PinnedTree, seed: &BTreeSet<String>, owned: &dyn Fn(RowRef) -> bool) -> BTreeSet<(String, String)> {
+    let mut grants: BTreeMap<(String, String), Vec<(String, String)>> = BTreeMap::new();
+    for (fi, file) in tree.files.iter().enumerate().filter(|(_, f)| !f.is_pfs && f.family == FileFamily::Ability) {
+        for (li, raw) in file.lines.iter().enumerate() {
+            let ident = row_identity(raw);
+            if ident.shape != RowShape::Plain || owned(RowRef { file: fi, line: li + 1 }) {
+                continue;
+            }
+            let targets = grants.entry((ident.category.clone(), ident.key.clone())).or_default();
+            for (k, v) in tokenize_row(raw).1 {
+                let (fields, _) = split_gates(&v);
+                if k.trim() != "ABILITY" || fields.len() < 3 || !fields[1].trim().eq_ignore_ascii_case("AUTOMATIC") {
+                    continue;
+                }
+                let category = fields[0].trim().to_ascii_uppercase();
+                targets.extend(fields.iter().skip(2).map(|t| t.trim().to_ascii_uppercase()).filter(|t| !t.is_empty()).map(|t| (category.clone(), t)));
+            }
+        }
+    }
+    let mut out: BTreeSet<(String, String)> = seed.iter().map(|t| (INTERNAL.to_string(), t.clone())).collect();
+    let mut todo: Vec<(String, String)> = out.iter().cloned().collect();
+    while let Some(at) = todo.pop() {
+        for next in grants.get(&at).into_iter().flatten() {
+            if out.insert(next.clone()) {
+                todo.push(next.clone());
+            }
+        }
+    }
+    out
+}
+
 /// Every flag row of the tree (module doc), with the defects named. `owned(row)` says whether a
 /// unit owns the row; `answered(cat, key_or_name)` whether a unit or an earlier option answers
 /// the pair.
@@ -116,7 +158,8 @@ pub fn scan(tree: &PinnedTree, owned: &dyn Fn(RowRef) -> bool, answered: &dyn Fn
     // A creature's racial-traits row (`b1_races.lst:136`, the gold dragon's
     // `ABILITY:Internal|AUTOMATIC|Racial Traits ~ Gold Dragon`): named by a race-file row, it converts
     // with every token it carries (its `BONUS:PCLEVEL`, its variables), not only when bare.
-    let racial = automatic_internal_targets(tree, |family| family == FileFamily::Race);
+    let racial_named = automatic_internal_targets(tree, |family| family == FileFamily::Race);
+    let racial = racial_grant_closure(tree, &racial_named, owned);
     // Every `Internal` row name (upper): a flag `X` that another row `X (Y)` extends is not converted, since a
     // reference to the unconverted `X (Y)` would then resolve as `X` with option `Y` (`b3_abilities_race.lst:278-279`:
     // `Racial Traits ~ Vulture`, and `Racial Traits ~ Vulture (Giant)`, which carries a grant).
@@ -138,22 +181,28 @@ pub fn scan(tree: &PinnedTree, owned: &dyn Fn(RowRef) -> bool, answered: &dyn Fn
         for (li, raw) in file.lines.iter().enumerate() {
             let row = RowRef { file: fi, line: li + 1 };
             let ident = row_identity(raw);
-            if ident.shape != RowShape::Plain || ident.category != INTERNAL {
+            if ident.shape != RowShape::Plain {
                 continue;
             }
             let (head, tokens) = tokenize_row(raw);
             let name = head.trim().to_string();
             let upper = name.to_ascii_uppercase();
-            if !named.contains(&ident.key) && !named.contains(&upper) {
+            let in_racial = racial.contains(&(ident.category.clone(), ident.key.clone())) || (ident.category == INTERNAL && racial_named.contains(&upper));
+            // A row of another category converts only as part of a creature's racial grants.
+            if ident.category != INTERNAL && !in_racial {
                 continue;
             }
-            if owned(row) || answered(INTERNAL, &ident.key) || answered(INTERNAL, &upper) {
+            if !named.contains(&ident.key) && !named.contains(&upper) && !in_racial {
                 continue;
             }
+            if owned(row) || answered(&ident.category, &ident.key) || answered(&ident.category, &upper) {
+                continue;
+            }
+            let category = tokens.iter().find(|(k, _)| k.trim() == "CATEGORY").map(|(_, v)| v.trim().to_string()).unwrap_or_else(|| "Internal".into());
             let mods = tree.mods_for(FileFamily::Ability, INTERNAL, &ident.key);
             let bare = tokens.iter().all(|(k, _)| is_identity(k))
                 && mods.iter().all(|m| tokenize_row(tree.row_text(*m)).1.iter().all(|(k, _)| is_identity(k)));
-            if !bare && !racial.contains(&ident.key) && !racial.contains(&upper) {
+            if !bare && !in_racial {
                 continue;
             }
             let cite = tree.cite(row);
@@ -168,7 +217,7 @@ pub fn scan(tree: &PinnedTree, owned: &dyn Fn(RowRef) -> bool, answered: &dyn Fn
             }
             seen.insert(id.clone(), cite);
             let closure = tree.closure(&file.rel_path, row.line, None, "", "", None);
-            out.push(InternalFlagDecl { id, row, book: file.book.clone(), rel_path: file.rel_path.clone(), key: ident.key.clone(), name, closure });
+            out.push(InternalFlagDecl { id, row, book: file.book.clone(), rel_path: file.rel_path.clone(), key: ident.key.clone(), name, category, racial: in_racial && !racial_named.contains(&upper), closure });
         }
     }
     (out, defects)
@@ -200,5 +249,37 @@ mod tests {
         let (flags, defects) = scan(&tree, &|_| false, &|_, _| false);
         let names: Vec<&str> = flags.iter().map(|d| d.name.as_str()).collect();
         assert_eq!(names, ["Racial Traits ~ Gold Dragon", "Allow Vows"], "{defects:?}");
+    }
+
+    /// What a creature's racial-traits row grants automatically, and what those rows grant in
+    /// turn, converts with its tokens too (`ce_abilities_race.lst:1221-1260`: the defaults row,
+    /// the age-category special ability, and the age rows that carry the ability increases),
+    /// unless a unit owns it. A special ability a class grants does not.
+    #[test]
+    fn what_a_creatures_racial_traits_grant_converts_with_its_tokens() {
+        let tree = tree_from_lines(vec![
+            ("x/b1_races.lst", vec!["Dragon (Gold)\tABILITY:Internal|AUTOMATIC|Racial Traits ~ Gold Dragon"]),
+            ("x/cr_classes.lst", vec!["CLASS:Monk\tABILITY:Special Ability|AUTOMATIC|Ki Pool"]),
+            (
+                "x/ce_abilities_race.lst",
+                vec![
+                    "Racial Traits ~ Gold Dragon\tCATEGORY:Internal\tABILITY:Internal|AUTOMATIC|True Dragon Defaults",
+                    "True Dragon Defaults\tCATEGORY:Internal\tDEFINE:DragonSizeTracker|0\tABILITY:Special Ability|AUTOMATIC|Dragon Age Category|Owned Bite",
+                    "Dragon Age Category\tCATEGORY:Special Ability\tDEFINE:DragonAgeCategory|0\tABILITY:Internal|AUTOMATIC|Dragon Age (2)|PREVARGTEQ:DragonAgeCategory,2",
+                    "Dragon Age (2)\tCATEGORY:Internal\tBONUS:STAT|STR|4|TYPE=Racial.STACK",
+                    "Owned Bite\tCATEGORY:Special Ability\tBONUS:VAR|X|1",
+                    "Ki Pool\tCATEGORY:Special Ability\tBONUS:VAR|Ki|1",
+                    "Dragon Age (2)\tCATEGORY:Mythic Spell\tBONUS:VAR|Y|1",
+                ],
+            ),
+        ]);
+        let owned_line = 5;
+        let (flags, defects) = scan(&tree, &|row| row.line == owned_line, &|_, _| false);
+        let names: Vec<(&str, &str)> = flags.iter().map(|d| (d.name.as_str(), d.category.as_str())).collect();
+        assert_eq!(
+            names,
+            [("Racial Traits ~ Gold Dragon", "Internal"), ("True Dragon Defaults", "Internal"), ("Dragon Age Category", "Special Ability"), ("Dragon Age (2)", "Internal")],
+            "{defects:?}"
+        );
     }
 }

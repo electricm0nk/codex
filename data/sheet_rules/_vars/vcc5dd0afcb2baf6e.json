@@ -1,0 +1,1 @@
+{"var":"vcc5dd0afcb2baf6e","label":"Brutally Weighted Drawback","declared_by":["adventurers_armory_2:feat:weapon_adept"],"contributions":[{"rule_id":"adventurers_armory_2:ability:brutally_weighted_weapon_tracker","expr":{"Const":1},"when":"Always"}],"provenance":{}}

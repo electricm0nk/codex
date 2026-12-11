@@ -303,6 +303,17 @@ not silently diverge from this shared file:
   and +2 initiative in Codex's own words, no source description; licence checked (ISOGL:YES, OGL 1.0a
   line present); 0 PI_BLACKLIST_TERMS hits.
 
+### Named exception: one starter character (operator ruling 2026-12-03, kept 2026-12-06)
+
+- The starter character "Drizzt Do'Urden" (a drow Fighter 10 / Barbarian 1 / Ranger 5, the app's
+  seventh starter seed) keeps that one third-party name: the operator's ruling of 2026-12-03, and the
+  operator's answer "Keep the name" of 2026-12-06.
+- It covers that one name on that one starter character, in the files that hold his seed, its
+  display label and his committed test build, and nothing else. It is not a precedent for a second
+  name; the brand-name rule of 2026-12-05 stands for everything else.
+- No text is copied: his seed is the converter's output for a build made of rules facts, and the two
+  entries his build cannot hold (a fighting style and a figurine) are text in Codex's own words.
+
 No other entries yet — cycles 2.0.6-2.0.9 (CRB, APG, ACG, Bestiary 1 retro-fits)
 append here as they run.
 

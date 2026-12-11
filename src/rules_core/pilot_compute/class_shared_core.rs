@@ -1805,16 +1805,28 @@ pub fn class_armor_class_bonuses(input: &CharacterInput, ability_modifiers: &Abi
     if let Some(bonus) = level_of("class:shifter").and_then(|level| shifter_features::defensive_instinct_ac_bonus(level, ability_modifiers.wisdom)) {
         bonuses.push(ClassArmorClassBonus { part: ArmorClassPart::Misc, words: "Shifter Defensive Instinct".to_owned(), value: bonus, kept_when_flat_footed: true });
     }
+    // A creature race's natural armour: kept when flat-footed, ignored by a touch attack and by CMD.
+    bonuses.push(ClassArmorClassBonus {
+        part: ArmorClassPart::Natural,
+        words: "Natural armor (creature)".to_owned(),
+        value: super::creature_natural_armor(input),
+        kept_when_flat_footed: true,
+    });
     bonuses.retain(|bonus| bonus.value != 0);
     bonuses
 }
 
+/// What a touch attack ignores of the [`class_armor_class_bonuses`]: their natural armour.
+pub fn class_armor_class_bonuses_not_against_touch(bonuses: &[ClassArmorClassBonus]) -> i16 {
+    bonuses.iter().filter(|bonus| bonus.part == ArmorClassPart::Natural).map(|bonus| bonus.value).sum()
+}
+
 /// The bonuses to Armor Class that Combat Maneuver Defense also takes and no worn item states (CRB
 /// "Combat Maneuver Defense": dodge, and the other types a class feature gives): the feat dodge bonus
-/// and every [`class_armor_class_bonuses`] term. A worn item's are left out: the sheet adds those itself.
+/// and every [`class_armor_class_bonuses`] term but natural armour. A worn item's are left out: the sheet adds those itself.
 pub fn armor_class_bonuses_to_cmd(input: &CharacterInput, ability_modifiers: &AbilityModifiers) -> i16 {
     feat_derived_pillar_contributions(input, ability_modifiers.strength).dodge_armor_class_bonus
-        + class_armor_class_bonuses(input, ability_modifiers).iter().map(|bonus| bonus.value).sum::<i16>()
+        + class_armor_class_bonuses(input, ability_modifiers).iter().filter(|bonus| bonus.part != ArmorClassPart::Natural).map(|bonus| bonus.value).sum::<i16>()
 }
 
 /// What a class adds to Combat Maneuver Bonus over base attack, ability and size: Monk Maneuver

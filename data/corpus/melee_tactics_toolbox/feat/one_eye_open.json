@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-11T22:25:39Z",
+  "data": {
+    "key": "One Eye Open",
+    "category": "General",
+    "name": "One Eye Open",
+    "description": "Your senses seek out threats even while you sleep. The DCs of your Perception checks don't change when you are asleep. If you succeed at a Perception check to notice something dangerous while asleep, you can wake up to confront the danger.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Alertness",
+      "PRESTAT:1,WIS=13",
+      "PRETEXT:Wis 13, Alertness."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/melee_tactics_toolbox/mtt_feats.lst",
+    "sha256": "8cfeac1e2e2d58a0930b120134f365a27d522a3eba1dc17fe67218de7d1ee5db",
+    "line": 27,
+    "record_key": "One Eye Open"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

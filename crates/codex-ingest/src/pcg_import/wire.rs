@@ -126,6 +126,12 @@ pub struct BioWire {
     pub weight: String,
     pub hair: String,
     pub eyes: String,
+    /// The file's `LANGUAGE` tags, in file order, once each.
+    #[serde(default)]
+    pub languages: Vec<String>,
+    /// The file's biography and description, then its short facts, one `Label: value` line each.
+    #[serde(default)]
+    pub biography: String,
     /// The Notes block (`decisions.md §7`): every line the import could not map directly, once.
     #[serde(default)]
     pub notes: String,

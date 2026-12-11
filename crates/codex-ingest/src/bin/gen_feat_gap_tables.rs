@@ -283,6 +283,18 @@ const BOOK_INPUTS: &[BookInput] = &[
         slug: "inner_sea_gods",
         files: &["pathfinder/paizo/campaign_setting/inner_sea_gods/isg_abilities_feat.lst"],
     },
+    // The two Player Companion books added through the one book table: every feat unit of each
+    // is in `docs/work-inventory.pathfinder-1e-added.json`, from the one file named here.
+    BookInput {
+        rule_set: RuleSetId::AdventurersArmory2,
+        slug: "adventurers_armory_2",
+        files: &["pathfinder/paizo/player_companion/adventurers_armory_2/aa2_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::MeleeTacticsToolbox,
+        slug: "melee_tactics_toolbox",
+        files: &["pathfinder/paizo/player_companion/melee_tactics_toolbox/mtt_feats.lst"],
+    },
 ];
 
 /// One parsed corpus feat record, before the already-held filter runs.

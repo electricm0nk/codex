@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-11T22:25:39Z",
+  "data": {
+    "key": "Cudgeler Style",
+    "category": "Combat,Style",
+    "name": "Cudgeler Style",
+    "description": "You have learned how to rush your foe and deliver an incapacitating blow. When you hit with a charge attack to deal nonlethal damage while using this style, your weapon deals damage as if it were one size category larger than it actually is. If you have the ability to make more thanone attack on a charge, this increase applies only to your first attack.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Bludgeoner",
+      "PRETEXT:Bludgeoner."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/melee_tactics_toolbox/mtt_feats.lst",
+    "sha256": "8cfeac1e2e2d58a0930b120134f365a27d522a3eba1dc17fe67218de7d1ee5db",
+    "line": 37,
+    "record_key": "Cudgeler Style"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-11T22:25:39Z",
+  "data": {
+    "key": "Kraken Throttle",
+    "category": "Combat,Style",
+    "name": "Kraken Throttle",
+    "description": "You tighten your grip around your target's throat. The damage that you deal with the Kraken Style feat on a successful grapple combat maneuver check increases to . While using this style, you can choke your opponent when you successfully maintain a grapple instead of choosing to damage, move, pin, or tie up your opponent. This suffocates your opponent (CRB p.445). The grappled opponent can take a breath during any round in which you do not maintain the grapple.",
+    "prerequisites": [
+      "PREABILITY:3,CATEGORY=FEAT,Improved Grapple,Improved Unarmed Strike,Kraken Style",
+      "PREMULT:1,[PRETOTALAB:5],[PREVARGTEQ:MonkFeatQualify,5]",
+      "PRESTAT:1,WIS=13",
+      "PRETEXT:Wis 13, Improved Grapple, Improved Unarmed Strike, Kraken Style, base attack bonus +5 or monk level 5th."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/melee_tactics_toolbox/mtt_feats.lst",
+    "sha256": "8cfeac1e2e2d58a0930b120134f365a27d522a3eba1dc17fe67218de7d1ee5db",
+    "line": 41,
+    "record_key": "Kraken Throttle"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

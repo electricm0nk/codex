@@ -173,7 +173,8 @@ fn a_drone_file_whose_master_holds_no_drone_is_listed_under_import_errors() {
     let (Some(master), Some(text)) = (sample("sf_soldier"), sample("sf_mechanic_drone")) else { return };
     let file = convert_onto_master(&master, "sf_soldier.pcg", &text, "sf_mechanic_drone.pcg", catalog()).expect("the soldier imports");
     let errors = file.bio.notes.split("## Import Errors").nth(1).unwrap_or_else(|| panic!("no Import Errors section: {}", file.bio.notes));
-    assert!(errors.contains("sf_mechanic_drone.pcg") && errors.contains("holds no Drone"), "{errors}");
+    assert!(errors.contains("- Drone: the master holds no Drone"), "{errors}");
+    assert!(!errors.contains(".pcg"), "a line names no file (it may carry a name): {errors}");
     assert!(!file.character_input.chosen.selected_choices.iter().any(|c| c.choice_set_id.contains("drone")), "nothing of the drone is taken");
 }
 

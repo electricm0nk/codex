@@ -120,8 +120,8 @@ MONEY:lots\n";
     }
 }
 
-/// The same rule over PCGen's 7 samples: every custom feat but the Languages and Biography records
-/// the import itself assembles is named in Notes. Skips loudly when the oracle is absent.
+/// The same rule over PCGen's samples: every custom feat is named in Notes. Skips loudly when the
+/// oracle is absent.
 #[test]
 fn notes_block_names_every_custom_feat_of_the_samples() {
     let dir = std::env::var("PCGEN_REPO_DIR")
@@ -136,7 +136,7 @@ fn notes_block_names_every_custom_feat_of_the_samples() {
             return;
         };
         let file = import(&String::from_utf8_lossy(&bytes), &format!("{sample}.pcg"));
-        for feat in file.custom.feats.iter().filter(|feat| feat.name != "Languages" && feat.name != "Biography") {
+        for feat in &file.custom.feats {
             // An unknown key's lines are listed once by the key (`notes_block_lists_every_unmapped_line_once`).
             let key = feat.stats.iter().find(|stat| stat.label == "PCGen key").map(|stat| stat.value.as_str()).unwrap_or_default();
             assert!(
@@ -149,4 +149,47 @@ fn notes_block_names_every_custom_feat_of_the_samples() {
         }
     }
     println!("custom feats named in Notes: {checked}");
+}
+
+/// The player's own text goes to its own fields: the languages to `bio.languages`, the biography,
+/// the description and the short facts to `bio.biography`, and each notes box and each non-empty
+/// `NOTE` to `bio.notes` under its own heading, before the import block. A note is headed
+/// `## Note: <name>`, so one named "Import Errors" is never the error list. PCGen's tab name and
+/// gear sorting are its own settings. None of it is a custom feat.
+#[test]
+fn pcg_import_notes_player_text_goes_to_its_own_fields_and_first() {
+    let text = "PCGVERSION:2.0\nGAMEMODE:Pathfinder_RPG\nCHARACTERNAME:Bio Tester\nSTAT:STR|SCORE:14\nSTAT:DEX|SCORE:12\n\
+STAT:CON|SCORE:14\nSTAT:INT|SCORE:10\nSTAT:WIS|SCORE:10\nSTAT:CHA|SCORE:10\nRACE:Human\nCLASS:Fighter|LEVEL:1\n\
+LANGUAGE:Varisian|LANGUAGE:Common\nCHARACTERBIO:Born in a port town.\nCHARACTERDESC:Tall.\nEXPERIENCE:0\nHANDED:Left\n\
+CHARACTERCOMP:A mule.\nNOTE:Debts|ID:0|PARENTID:-1|VALUE:Owes 10 gp\nNOTE:Empty|ID:1|PARENTID:-1|VALUE:\n\
+NOTE:Import Errors|ID:2|PARENTID:-1|VALUE:Not a real error\nTABNAME:Tab\nAUTOSORTGEAR:Y\n";
+    let file = import(text, "bio_fields.pcg");
+    assert_eq!(file.bio.languages, ["Varisian", "Common"]);
+    assert_eq!(file.bio.biography, "Born in a port town.\n\nTall.\n\nExperience: 0\nHanded: Left");
+    let (player, block) = file.bio.notes.split_once("## Imported from PCGen (").unwrap_or_else(|| panic!("{}", file.bio.notes));
+    assert_eq!(player, "## Companions\n\nA mule.\n\n## Note: Debts\n\nOwes 10 gp\n\n## Note: Import Errors\n\nNot a real error\n\n");
+    assert!(!file.bio.notes.contains("Empty"), "an empty note is skipped: {}", file.bio.notes);
+    assert!(!block.contains("## Import Errors"), "{}", file.bio.notes);
+    assert!(file.custom.feats.is_empty(), "{:?}", file.custom.feats.iter().map(|f| &f.name).collect::<Vec<_>>());
+    assert!(file.report.unknown_keys.is_empty(), "{:?}", file.report.unknown_keys);
+}
+
+/// Neither a Pathfinder nor a Starfinder import makes a custom feat named "Languages" or "Biography":
+/// both write `bio.languages`. Skips loudly when the oracle is absent.
+#[test]
+fn pcg_import_notes_no_import_makes_a_languages_or_biography_feat() {
+    let dir = std::env::var("PCGEN_REPO_DIR")
+        .ok()
+        .filter(|dir| !dir.is_empty())
+        .map_or_else(|| PathBuf::from(std::env::var("HOME").expect("HOME")).join("workspace/repos/pcgen"), PathBuf::from);
+    for sample in ["pf_Paladin", "sf_soldier"] {
+        let path = dir.join(format!("code/testsuite/PCGfiles/{sample}.pcg"));
+        let Ok(bytes) = std::fs::read(&path) else {
+            println!("SKIPPED: PCGen oracle absent at {} (decisions.md §22)", path.display());
+            return;
+        };
+        let file = import(&String::from_utf8_lossy(&bytes), &format!("{sample}.pcg"));
+        assert!(!file.bio.languages.is_empty(), "{sample}: the file's LANGUAGE line");
+        assert!(!file.custom.feats.iter().any(|feat| feat.name == "Languages" || feat.name == "Biography"), "{sample}: {:?}", file.custom.feats);
+    }
 }

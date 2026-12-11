@@ -33,7 +33,7 @@ use crate::rules_core::equipment_resolver::{equipment_converted_resolve, equipme
 use crate::rules_core::race_resolver::race_size_for_race_token;
 use crate::rules_core::pilot_compute::{
     apply_human_ability_bonus, armor_class_bonuses_to_cmd, character_is_proficient_with, choice_selection,
-    class_armor_class_bonuses, class_combat_maneuver_bonus,
+    class_armor_class_bonuses, class_armor_class_bonuses_not_against_touch, class_combat_maneuver_bonus,
     combat_maneuver_bonus, combat_maneuver_defense, compute_pilot_base_chassis,
     equipped_weapon_stat_block, feat_derived_pillar_contributions, per_weapon_combat_rows, fighter_armor_training,
     fighter_level_in_mix, flat_footed_armor_class, iterative_attack_rows, touch_armor_class,
@@ -682,7 +682,8 @@ pub fn compute_combat_baseline_from_corpus(
     // correct for a touch attack.
     let touch = touch_armor_class(
         armor_class,
-        effects.armor_class_not_against_touch() + feat_contributions.excluded_from_touch_armor_class(),
+        effects.armor_class_not_against_touch() + feat_contributions.excluded_from_touch_armor_class()
+            + class_armor_class_bonuses_not_against_touch(&class_bonuses),
     );
     // SD-27, decisions.md §28 (flat-footed defect, 2026-07-31): flat-footed AC
     // on the path the shipped sheet reads. It was the LAST of the four defense
