@@ -105,7 +105,7 @@ All 58 cards (source: `kanban.md`). Launch waits for the operator's go in `## Op
 - **Run A** (8 cards; C0, C1, E0): C0, C1, E0.1, E0.2, E0.4, E0.3, E0.P, E0.MC
 - **Run B** (25 cards; E4.1 - E4.12, E5, E6, E4.13a, E4.13n2, E4.13n3, E4.13n4): E4.1, E4.2, E4.3, E4.4, E4.5, E4.9, E4.13n3, E4.6, E4.7, E4.8, E4.10, E4.11, E4.12, E5.1, E5.2, E5.3, E5.4, E5.MC, E6.5, E6.4b, E6.4a, E6.MC, E4.13a, E4.13n2, E4.13n4
 - **Run C** (20 cards; the rest of E4.13, E4.MC): E4.13b, E4.13c, E4.13n1, E4.13d, E4.13e, E4.13k, E4.13f, E4.13o, E4.13j, E4.13h, E4.13p, E4.13q, E4.13i, E4.13g, E4.13l1, E4.13l2, E4.13m, E4.13n5, E4.13, E4.MC
-- **Run D** (5 cards; E7): E7.1, E7.2, E7.3, E7.4, E7.5
+- **Run D** (6 cards; E7): E7.1, E7.2, E7.3, E7.4, E7.5, E7.6
 
 ## DONE
 
@@ -177,6 +177,7 @@ All 58 cards (source: `kanban.md`). Launch waits for the operator's go in `## Op
 | E7.3 | opus | main | D | not started |
 | E7.4 | sonnet | main | D | not started |
 | E7.5 | fable | main | D | not started |
+| E7.6 | sonnet | main | D | not started |
 
 ## Epic report: E0 and Run A (E0.MC, 2026-12-07)
 

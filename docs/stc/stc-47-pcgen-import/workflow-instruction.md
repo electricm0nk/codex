@@ -1227,6 +1227,10 @@ C0 runs the gate and pastes the full output in its receipt.
    `publish-tester-release.yml` to green on all three OSes, with `scripts/wait_for.py --run` and a limit. A red
    publish is a blocker. The operator gates `develop → test` and `test → main`; the lead never opens or merges
    those.
+8a. **The merged code goes into the next two trees (E7.6; operator ruling 2026-12-11, `decisions.md §7.12`).** After the
+   publish is green, E7.6 merges `origin/develop` into `tranche-48` and `tranche-49`, each only when its tree is clean
+   (`epic-breakdown.md` E7.6). Wherever this package exempts E7.5 from a scan before the merge, E7.6 is exempt too.
+   The lead's commit in step 9 marks E7.6 `complete` with E7.5.
 9. **The lead's last commit and the last folders.** E7.5 commits nothing after the merge; it returns the merge
    commit and the publish run id. After it returns, the lead makes the one commit that marks E7.5 `complete` in
    `kanban.md` and writes the merge commit and the publish run in `progress.md` (it touches only those two files),

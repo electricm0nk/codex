@@ -84,3 +84,4 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E7.3 | Architecture docs, with a claims critic over every added line | opus | todo | E7.2 | main | none | — | D | — | — |
 | E7.4 | Graphify, last, on a clean tree equal to origin/tranche-47 | sonnet | todo | E7.3 | main | none | — | D | — | — |
 | E7.5 | The pull request, the merge, and the publish watch on three systems (gate) | fable | todo | E7.4 | main | none | gate | D | — | — |
+| E7.6 | The merged develop goes into the tranche-48 and tranche-49 trees | sonnet | todo | E7.5 | main | none | — | D | — | — |

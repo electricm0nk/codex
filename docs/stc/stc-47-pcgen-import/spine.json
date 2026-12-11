@@ -8,7 +8,7 @@
  "date": "2026-12-06",
  "status": "AUTHORED - not launched; launch waits for the operator's go in progress.md '## Operator replies'",
  "conventions": {
-  "card_count": 58,
+  "card_count": 59,
   "tier": "the model of the card's main agent call: fable | opus | sonnet | haiku; 'lead' is never dispatched. Every agent() call sets model on the same line.",
   "plan_tier": "when present, a read-only planning step on that tier runs before the main call",
   "review": "every opus or sonnet card gets two read-only opus refuters with different lenses (criterion, damage), the four that are not code cards (E0.P, E7.2, E7.3, E7.4) included; fable cards get none. A refuter takes no lane, token or build slot",
@@ -200,7 +200,8 @@
    "E7.2",
    "E7.3",
    "E7.4",
-   "E7.5"
+   "E7.5",
+   "E7.6"
   ],
   "inst-a": [
    "E0.1"
@@ -1968,6 +1969,26 @@
    "lane": "main",
    "run": "D",
    "note": "The lead merges tranche-47 into develop when its checks are green. develop to test and test to main stay the operator's."
+  },
+  {
+   "id": "E7.6",
+   "epic": "E7",
+   "title": "The merged develop goes into the tranche-48 and tranche-49 trees",
+   "tier": "sonnet",
+   "cargo": "none",
+   "hub": true,
+   "tokens": [],
+   "files": [
+    "docs/stc/stc-47-pcgen-import/progress.md"
+   ],
+   "files_estimate": false,
+   "depends_on": [
+    "E7.5"
+   ],
+   "parallel_after": "E7.5",
+   "lane": "main",
+   "run": "D",
+   "note": "Operator ruling 2026-12-11 (decisions.md §7.12). After E7.5's merge and green publish: merge origin/develop into tranche-48 and tranche-49, each only when its tree is clean. No close stage: the lead's last commit marks it complete."
   }
  ],
  "dod_rows": [

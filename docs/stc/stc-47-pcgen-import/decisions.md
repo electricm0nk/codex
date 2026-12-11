@@ -325,6 +325,21 @@ The operator's answers:
 - The board rows stay as they are. A card is complete when every mechanism it owns (`artifacts/epic_0/e0.3/mechanisms.tsv`) has 0 rows in the regenerated table, or its rows are ruled rows, and the full suite is green. `plan-class.tsv` maps each mechanism to its packet.
 - Never two Workflow runs at one time on the same files.
 
+### §7.12 Operator ruling, 2026-12-11: a last card, E7.6
+
+The operator: "I do want a final card added. After we get a successful merge to deploy along with a successful
+build - i want to push that code to the tranche-48 and tranche-49 worktrees so that they start up-to-date."
+
+- Card **E7.6** is added after E7.5 (`epic-breakdown.md`, `kanban.md`, `spine.json`). The board has 59 cards from
+  this date (58 at authoring); texts that say 58 with "at authoring" stay as history.
+- The lead reads "merge to deploy" as the merge of `tranche-47` into `develop`, and "successful build" as the green
+  `publish-tester-release.yml` run that E7.5 watches.
+- A tree with uncommitted work is not merged into (one writer per tree). On 2026-12-11 `tranche-48` held
+  uncommitted files (`git -C .worktrees/tranche-48 status --porcelain | wc -l` printed 17), and `tranche-49` had no
+  copy on `origin`.
+- Wherever the package exempts E7.5 from a scan that runs before the merge (E7.1's scan, G-13's first clause), E7.6
+  is exempt in the same way. The lead's last commit marks both `complete`.
+
 ## §8 The cross-bundle rule with STC-46
 
 1. **Who rebases.** The second package to merge into `develop` rebases on `origin/develop`. Each merge check
