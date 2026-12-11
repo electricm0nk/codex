@@ -3399,17 +3399,6 @@ pub(crate) fn weapon_training_bonus_for(
     }
 }
 
-/// Strength, or Dexterity through Weapon Finesse, then a census attack rule's higher ability
-/// (`damage_total::ATTACK_ABILITY_RULES`: Swashbuckler Finesse, Dervish Dance ...).
-pub(crate) fn melee_attack_ability_modifier(
-    input: &CharacterInput,
-    weapon: &weapon_tables::WeaponTableEntry,
-    ability_modifiers: &AbilityModifiers,
-) -> i16 {
-    let governing = finesse_attack_ability_modifier(input, weapon, ability_modifiers);
-    with_attack_ability_rule(input, weapon.key, Some(weapon.key), ability_modifiers, governing)
-}
-
 /// A melee weapon's attack ability before the census rules: Strength, or Dexterity through Weapon
 /// Finesse on a finesseable weapon when it is the higher.
 pub(crate) fn finesse_attack_ability_modifier(
@@ -3424,10 +3413,6 @@ pub(crate) fn finesse_attack_ability_modifier(
     } else {
         ability_modifiers.strength
     }
-}
-
-fn with_attack_ability_rule(input: &CharacterInput, item_id: &str, table_key: Option<&str>, modifiers: &AbilityModifiers, governing: i16) -> i16 {
-    crate::rules_core::damage_total::attack_ability_rule(input, item_id, table_key, modifiers, governing).map_or(governing, |(value, _)| value)
 }
 
 /// Record an unmet condition unless the named item has exactly `expected` state.

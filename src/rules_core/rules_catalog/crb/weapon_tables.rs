@@ -49,8 +49,8 @@ pub struct WeaponTableEntry {
     /// Weapon size is `Improvised Weapon`.
     ///
     /// `None` for the four shields, which carry no `PROFICIENCY:WEAPON`
-    /// token at all — shield bash proficiency comes from shield
-    /// proficiency, which is a different mechanic this does not model.
+    /// token at all. A shield bash is read as a Martial weapon (CRB
+    /// Table 6-4), not from the shield's own proficiency.
     pub proficiency_name: Option<&'static str>,
     /// `None` for the 29 records with no proficiency facet.
     pub proficiency: Option<WeaponProficiency>,
