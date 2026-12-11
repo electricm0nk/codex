@@ -23,29 +23,24 @@ armour-class-misc-part	E4.13j	the misc part of AC differs and it is not the Dodg
 armour-class-dexterity-part	E4.13j	the Dexterity part of AC differs by 1 with equal Dexterity scores (a max-Dex cap applied on one side only)	sheet
 armour-class-total-unattributed	E4.13j	an AC total differs and its exported parts do not sum to the difference (brawler, swashbuckler, wilder); cause not established by E1.7	sheet
 combat-maneuver-totals	E4.13j	CMD or CMB differs and no ability or base attack difference explains it (dodge, deflection, class bonuses to CMD); cause not established by E1.7	sheet
-antipaladin-charisma-to-saves	E4.13k	PCGen adds the antipaladin's Charisma to every save (Unholy Resilience); Codex does not	sheet
-uncanny-dodge-flat-footed	E4.13k	PCGen's flat-footed AC keeps the Dexterity and dodge parts for a character with Uncanny Dodge; Codex's drops them	sheet
 class-speed-bonus	E4.13k	PCGen's walk speed is 10 ft. higher on the two builds with a barbarian level (Fast Movement) and 5 ft. higher on pf_Rogue; Codex's speed.land lacks the bonus	sheet
 psionic-body-hit-points	E4.13k	PCGen adds the Psionic Body feat's hit points (+2 per psionic feat); Codex does not	sheet
 dragon-disciple-ability-boost	E4.13k	PCGen adds the dragon disciple's ability boost (+2 Strength at its 2nd and 4th level: 18 against 14 on the sorcerer 5 / dragon disciple 4); Codex does not; every value that follows from the score is named here	sheet
-monster-character-refused	E4.13l1	pf_goldielocks is a Great Wyrm gold dragon of class Dragon: the engine refuses the import (no Dragon class, no monster race as a player character), so every value PCGen exports is a difference	import
 drone-file-refused	E4.13l2	sf_mechanic_drone.pcg is a Drone file, a companion; the import refuses it, so every value PCGen exports is a difference	import
 starfinder-ability-names	E4.13m	Starfinder class features, racial traits and theme benefits: PCGen prints the base name (Bypass, Scrounger, Theme Knowledge) and the import the name with its choice, or the import lacks the feature	import
 starfinder-bulk-and-credits	E4.13m	sf_mechanic's carried bulk (0 against 1) and credits spent differ	import
 baseline-attack-figure	E4.13n1	codex-rule: PCGen's ATTACK.MELEE and ATTACK.RANGED are base attack + ability + size, every iterative attack, no weapon; Codex's figure is one number, the melee one with the weapon in hand	ruling
 weapon-damage-ability	E4.13o	a weapon's damage ability term differs: an off-hand weapon's half Strength, a thrown or splash weapon's Strength, a shuriken's	sheet
 second-copy-of-a-weapon	E4.13o	PCGen prints a line per copy of a weapon (two pistols, a second dagger, a second stake); Codex's rows name one	sheet
-shield-as-a-weapon-line	E4.13o	PCGen prints a shield or buckler among the weapons (the shield bash); Codex has no weapon row for it	sheet
 weapon-with-no-codex-row	E4.13o	PCGen prints a weapon line Codex has no row for: acid, alchemist's fire, holy water (splash weapons) and a weapon not in hand	sheet
 armour-or-shield-bonus-of-an-item	E4.13d	the armour or shield part of AC is lower in Codex by the item's own bonus (celestial armour 9 against 6; a +4 shield 7 against 6)	sheet
 item-spell-numbers	E4.13p	a worn item's spell (ring of feather falling, ring of freedom of movement, helm of telepathy, PCGen's Magic Item book) has no engine rows for caster level, DC and uses	sheet
 psionic-manifesting-numbers	E4.13q	a psionic class's powers known, per-day and DC numbers, caster level and concentration have no engine rows the comparison reads (power points are not slots)	sheet
-class-list-spell-codex-lacks	E4.13h	PCGen's class list holds a spell the class list the app offers lacks at that level (druid, ranger, paladin; the cleric's two are domain spells PCGen adds to the class list); cause per spell not established by E0.3	sheet
 feat-target-not-resolved	E4.13g	both sides hold the feat; PCGen holds its chosen target (`feat.<feat>.<target>`) and the import's chooser holds none or another	import
 feat-target-only-codex-holds	E4.13g	both sides hold the feat; the import holds a chosen target PCGen's export does not list for it	import
-two-weapon-penalty-not-in-the-weapon-row	E4.13	STC-47 batch 1: per-copy weapon lines are now compared; an off-hand or two-weapon line's attack differs from PCGen's by the two-weapon penalty the row does not hold	sheet
 special-ability-row-not-read	E4.13	STC-47 batch 1: PCGen lists a race ability (ability.<race>) the comparison does not read from a held special-ability line	sheet
 casting-total-unattributed	E4.13	STC-47 batch 1: a casting total (per day, known, caster level) the new casting block emits differs from PCGen's; cause not attributed	sheet
 thrown-weapon-line	E4.13	STC-47 batch 1: a thrown line of a renamed copy (cold iron dagger) is not matched to PCGen's thrown line	sheet
-unchained-class-named-apart	E4.13	STC-47 batch 1: the import maps a '<Class> ~ Unchained Class' line to the unchained class record (class.unchained<class>); PCGen's export names the core class	import
 natural-attack-as-a-gear-line	E4.13	STC-47 batch 1: PCGen lists a natural attack as an equipped gear line the import does not hold	import
+creature-race-not-on-the-sheet	E4.13l1	the monster file imports (race, class, scores, hit points held by the import) but the sheet does not apply the creature race: Strength 16 not 42, size +2 not -8, natural armour 0 not 40, no natural attack lines, no racial abilities, senses, DR, SR or fly speed; saves, skills, spell DCs and loads follow from the scores	sheet
+feat-only-codex-holds	E4.13g	the import holds a feat PCGen's export does not list by that name (run 2: Extra Bombs, Eschew Materials, Skill Focus (Handle Animal), a mythic hex feat: the import gate now reads granted feats too)	import
