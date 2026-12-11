@@ -1360,7 +1360,7 @@ impl SheetRulePackage {
     }
 
     /// The siblings a record file carries alongside its principal rule (`id#suffix`).
-    fn siblings_of<'a>(&'a self, id: &str) -> Vec<&'a RuleId> {
+    pub(crate) fn siblings_of<'a>(&'a self, id: &str) -> Vec<&'a RuleId> {
         let prefix = format!("{id}#");
         self.rules.range(prefix.clone()..).take_while(|(k, _)| k.starts_with(&prefix)).map(|(k, _)| k).collect()
     }

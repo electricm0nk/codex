@@ -1812,8 +1812,8 @@ mod tests {
     /// class's own spell. The Psychic Detective is an Investigator holding the archetype whose record
     /// carries `TEMPLATE:Psychic Detective` (the oracle gives the class no chassis of its own).
     /// Guardian Naga and Spirit Naga are classes only their own naga race may take: that naga holds
-    /// its racial hit dice first, then the class levels. Sorcerer/Cleric (Arcane), a creature kit's
-    /// class, waits on the operator's ruling; its rule is `class_casting_tables`' own test.
+    /// its racial hit dice first, then the class levels. A Couatl, holding only its racial hit dice,
+    /// casts as a Sorcerer/Cleric (Arcane) of the level its race grants (8).
     #[test]
     fn a_spell_past_the_known_count_of_a_tabled_caster_is_refused_the_class_list_switch_does_not_lift_it_and_a_spells_known_grant_does() {
         use crate::character_custom::{load_character_custom_at_root, save_character_custom_at_root, CustomGrantDto};
@@ -1832,6 +1832,7 @@ mod tests {
             ("psychic_detective", "investigator", Some("occult_adventures:class_feature:investigator_archetype_psychic_detective"), 1, None),
             ("guardian_naga", "guardian_naga", None, 12, Some("race:naga (guardian)")),
             ("spirit_naga", "spirit_naga", None, 10, Some("race:naga (spirit)")),
+            ("sorcerer_cleric_arcane", "couatl_outsider", None, 12, Some("race:couatl")),
         ] {
             let class_id = format!("class:{slug}");
             let root = tempdir(&format!("known-count-{slug}"));
@@ -1843,8 +1844,10 @@ mod tests {
                 ..request_for(&format!("known-count-{slug}"), level)
             };
             envelope.character_input = compose_character_input(&request);
-            // A monster race holds its racial hit dice first, as creation gives them.
-            if let Some((racial_class, hit_dice)) = race.and_then(codex::rules_core::pilot_compute::class_chassis_sheet_rules::racial_class_level) {
+            // A monster race holds its racial hit dice first, as creation gives them (once: the Couatl's host is them).
+            if let Some((racial_class, hit_dice)) =
+                race.and_then(codex::rules_core::pilot_compute::class_chassis_sheet_rules::racial_class_level).filter(|(racial_class, _)| *racial_class != format!("class:{host}"))
+            {
                 envelope.character_input.chosen.class_levels.insert(0, CharacterClassLevel { class_id: racial_class, level: hit_dice });
             }
             SavedCharacterStore::save(&envelope, &root).expect("save");

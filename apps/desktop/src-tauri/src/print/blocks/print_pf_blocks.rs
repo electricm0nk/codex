@@ -3395,6 +3395,57 @@ fn print_pf_blocks_spell_page_prints_an_archetypes_granted_casting_class() {
     }
 }
 
+/// A monster class's casting on the printed spell page: the character holds its race's racial hit
+/// dice and `levels`, and knows one 1st-level spell of `slug`'s list. The page prints one line for
+/// the caster, and its level-1 line is the engine's `<prefix>.total_spells_per_day.spell_level_1`
+/// and `spells_known` rows.
+fn assert_monster_tabled_caster_prints_its_spell_rows(slug: &str, prefix: &str, race: &str, levels: &[(&str, u8)]) {
+    use codex::rules_core::character_input::{AcquisitionMode, CharacterClassLevel, SpellSelection};
+    use codex::rules_core::pilot_compute::class_chassis_sheet_rules::racial_class_level;
+    use codex::rules_core::rules_catalog::class_spell_levels::class_spell_list_entries;
+    use codex::saved_character::local_store::SavedCharacterStore;
+    let class_id = format!("class:{slug}");
+    let spell = class_spell_list_entries(&class_id).expect("the class's spell list").into_iter().find(|(_, level)| *level == 1).expect("a 1st-level spell").0;
+    let root = seeded(&format!("spell-page-{slug}"), ALDRIC_ID);
+    let mut envelope = SavedCharacterStore::load(&root).expect("the seed's envelope loads");
+    let (racial_class, hit_dice) = racial_class_level(race).expect("the race's racial hit dice");
+    envelope.character_input.chosen.race_id = race.to_owned();
+    envelope.character_input.chosen.class_levels = std::iter::once(CharacterClassLevel { class_id: racial_class, level: hit_dice })
+        .chain(levels.iter().map(|(class_id, level)| CharacterClassLevel { class_id: (*class_id).to_owned(), level: *level }))
+        .collect();
+    envelope.character_input.chosen.selected_feats.clear();
+    envelope.character_input.chosen.spells_selected = vec![SpellSelection { spell_id: spell.to_owned(), source_class_id: class_id.clone(), acquisition_mode: AcquisitionMode::Known }];
+    SavedCharacterStore::save(&envelope, &root).expect("the character saves");
+    let loaded = load_saved_character_at_root(&root).expect("the character loads");
+    let row = |what: &str| loaded.explanations.iter().find(|row| row.id == format!("{prefix}.{what}.spell_level_1")).unwrap_or_else(|| panic!("{slug}: the engine's {what} row")).value;
+    let (per_day, known) = (row("total_spells_per_day"), row("spells_known"));
+    let document = sheet_document_at_root(&root, &request(false, false, false)).expect("the document builds");
+    let spells = document.blocks.iter().find(|block| block.id == "spells").expect("the Spells block");
+    let classes: Vec<&str> = spells.rows.iter().filter(|row| row.kind == "class").map(|row| row.label.as_str()).collect();
+    assert_eq!(classes, [super::words_of(slug)], "{slug}: the caster's line");
+    let level_one = spells.rows.iter().find(|row| row.kind == "level" && row.label == "Level 1").unwrap_or_else(|| panic!("{slug}: a level-1 line: {:?}", spells.rows));
+    assert_eq!(level_one.values[1..], [per_day.to_string(), format!("1 of {known} / 0")], "{slug}: the engine's per day and spells known");
+    assert!(spells.rows.iter().any(|row| row.kind == "spell" && row.label == spell), "{slug}: {spell}'s line: {:?}", spells.rows);
+}
+
+/// A Naga (Guardian) with Guardian Naga 12, the level its table opens 1st-level spells.
+#[test]
+fn print_pf_blocks_a_guardian_naga_tabled_caster_prints_its_spell_rows() {
+    assert_monster_tabled_caster_prints_its_spell_rows("guardian_naga", "class_spell.b1.guardian_naga", "race:naga (guardian)", &[("class:guardian_naga", 12)]);
+}
+
+/// A Naga (Spirit) with Spirit Naga 10, the level its table opens 1st-level spells.
+#[test]
+fn print_pf_blocks_a_spirit_naga_tabled_caster_prints_its_spell_rows() {
+    assert_monster_tabled_caster_prints_its_spell_rows("spirit_naga", "class_spell.b1.spirit_naga", "race:naga (spirit)", &[("class:spirit_naga", 10)]);
+}
+
+/// A Couatl holding only its racial hit dice: its race grants Sorcerer/Cleric (Arcane) caster level 8.
+#[test]
+fn print_pf_blocks_a_couatls_sorcerer_cleric_arcane_tabled_caster_prints_its_spell_rows() {
+    assert_monster_tabled_caster_prints_its_spell_rows("sorcerer_cleric_arcane", "class_spell.ce.sorcerer_cleric_arcane", "race:couatl", &[]);
+}
+
 /// E3.3 (`decisions.md §22` "2: A": the Spellbook prints spells only; R3: PCGen's 3x5 cards as the
 /// picture): one entry per held spell, its name, school, level for the class that holds it, casting
 /// time, range, duration, saving throw, spell resistance and its text, the entries two to a line.

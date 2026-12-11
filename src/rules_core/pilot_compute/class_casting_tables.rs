@@ -283,15 +283,19 @@ pub(super) fn spell_cell_bonuses(input: &CharacterInput, class: &str) -> [i16; 1
     bonuses
 }
 
-/// Each held, unremoved rule whose id and target `pick` names, with its number, truncated.
+/// Each held, unremoved rule whose id and target `pick` names, with its number, truncated. A monster
+/// race's own record (`<book>:monster:<race>`, its `BONUS:PCLEVEL` among its rules) counts as held:
+/// the held set seeds only a `race` record, as the race resolver reads a monster's size and abilities.
 fn held_numbers<K>(input: &CharacterInput, pick: impl Fn(&str, &crate::rules_core::sheet_rule::BonusTarget) -> Option<K>) -> Vec<(K, i64)> {
-    use crate::rules_core::sheet_rule::{evaluate_expr, held_set, CharacterFacts, EvalContext, HeldSeed, SheetValue};
+    use crate::rules_core::sheet_rule::{evaluate_expr, held_set, id_slug, CharacterFacts, EvalContext, HeldSeed, SheetValue};
     let Ok(package) = crate::rules_core::sheet_rule_package::package() else { return Vec::new() };
     let facts = CharacterFacts::from_record(input);
     let held = held_set(package, &HeldSeed::from_record(input), &facts);
-    held.rules
-        .keys()
-        .filter(|id| !held.removed.contains(*id))
+    let race = id_slug(&input.chosen.race_id);
+    let monster_race = package.find("race", &race).is_none().then(|| package.find("monster", &race)).flatten();
+    let race_rules = monster_race.into_iter().flat_map(|id| std::iter::once(id).chain(package.siblings_of(id)));
+    let ids: std::collections::BTreeSet<&String> = held.rules.keys().filter(|id| !held.removed.contains(*id)).chain(race_rules).collect();
+    ids.into_iter()
         .filter_map(|id| {
             let rule = package.rule(id)?;
             let (Some(target), SheetValue::Number(expr)) = (&rule.target, &rule.value) else { return None };
@@ -1022,6 +1026,43 @@ mod granted_class_spell_rows_tests {
                 assert_eq!(value("spells_known"), known, "{archetype} at Vigilante 4: spells known");
             }
         }
+    }
+
+    /// A Couatl, holding only its racial hit dice (Couatl Outsider 12), casts as a Sorcerer/Cleric
+    /// (Arcane) of the level its race grants (`BONUS:PCLEVEL|Sorcerer/Cleric (Arcane)|8`): the
+    /// engine's per-day and known rows are that table's row 8 (`ce_classes_race.lst:146`), and a sixth
+    /// 1st-level spell known past the row's five is refused.
+    #[test]
+    fn a_couatl_is_a_tabled_caster_of_the_level_its_race_grants() {
+        use super::diagnose_tabled_caster_known_counts;
+        use crate::rules_core::rules_catalog::class_spell_levels::class_spell_list_entries;
+        const PREFIX: &str = "class_spell.ce.sorcerer_cleric_arcane";
+        let mut input = load_character_input_fixture(include_str!("../../../tests/fixtures/rules_core/pf1_human_fighter_level1_ge06_deterministic_input.txt"))
+            .character_input
+            .expect("the fixture loads");
+        input.chosen.race_id = "race:couatl".to_owned();
+        input.chosen.class_levels = vec![CharacterClassLevel { class_id: "class:couatl_outsider".to_owned(), level: 12 }];
+        let rows = build_pilot_headless_receipt(&input).computation.explanations;
+        let value = |what: &str, spell_level: usize| rows.iter().find(|row| row.id == format!("{PREFIX}.{what}.spell_level_{spell_level}")).map(|row| row.value);
+        for (spell_level, (base, known)) in [6, 6, 6, 5, 3].into_iter().zip([8, 5, 3, 2, 1]).enumerate() {
+            assert_eq!(value("base_spells_per_day", spell_level), Some(base), "spell level {spell_level}: the table's per day at level 8");
+            assert_eq!(value("spells_known", spell_level), Some(known), "spell level {spell_level}: the table's known at level 8");
+        }
+
+        let class_id = "class:sorcerer_cleric_arcane";
+        input.chosen.spells_selected = class_spell_list_entries(class_id)
+            .expect("a spell list")
+            .iter()
+            .filter(|(_, spell_level)| *spell_level == 1)
+            .take(6)
+            .map(|(spell, _)| SpellSelection { spell_id: (*spell).to_owned(), source_class_id: class_id.to_owned(), acquisition_mode: AcquisitionMode::Known })
+            .collect();
+        let mut diagnostics = Vec::new();
+        diagnose_tabled_caster_known_counts(&input, &mut diagnostics);
+        assert!(
+            diagnostics.len() == 1 && diagnostics[0].message.contains("6 distinct spells known but only 5 slots") && diagnostics[0].message.contains("level 8"),
+            "the race's grant holds the Couatl to the table's count: {diagnostics:?}"
+        );
     }
 }
 
