@@ -102,6 +102,30 @@ class StandInReset(http.server.BaseHTTPRequestHandler):
         self._json({"data": {"data": {"url": f"{base}/2222", "url2": f"{base}/2223", "header": "X-H", "integration_token": "x"}}})
 
 
+class StandInBroker(http.server.BaseHTTPRequestHandler):
+    """Stands in for the test broker: GET /status with a bearer token; records every request line."""
+
+    machines = []
+    seen = []
+    delay = 0
+
+    def log_message(self, *a):
+        pass
+
+    def do_GET(self):
+        import time
+
+        StandInBroker.seen.append((self.command, self.path, self.headers.get("Authorization")))
+        time.sleep(StandInBroker.delay)
+        data = json.dumps({"machines": StandInBroker.machines}).encode()
+        self.send_response(200 if self.headers.get("Authorization") == "Bearer secret-client-token" else 401)
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    do_POST = do_PUT = do_DELETE = do_GET
+
+
 def git(cwd, *args):
     subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
 
@@ -294,6 +318,98 @@ class Door(unittest.TestCase):
         src = VERIFY.read_text()
         self.assertIn('run_tests.sh" --tree "$REPO_ROOT" -- bash scripts/verify.sh --local', src)
         self.assertIn("--local)", src)
+
+    # --- shadow mode: the broker is asked, the lock files still decide ---
+
+    def broker(self, machines, delay=0):
+        StandInBroker.machines, StandInBroker.seen, StandInBroker.delay = machines, [], delay
+        server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), StandInBroker)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.shutdown)
+        token = self.tmp / "client.token"
+        token.write_text("secret-client-token\n")
+        return {"TEST_BROKER_URL": f"http://127.0.0.1:{server.server_port}", "TEST_BROKER_TOKEN_FILE": str(token),
+                "NO_PROXY": "127.0.0.1", "no_proxy": "127.0.0.1"}
+
+    def test_shadow_logs_what_the_broker_would_grant_beside_what_the_locks_gave(self):
+        env = self.broker([
+            {"name": "test-02", "tier": "terminus", "state": "free"},
+            {"name": "test-01", "tier": "terminus", "state": "leased"},
+            {"name": "clone-1", "tier": "elastic", "state": "free"},
+        ])
+        self.hold("g1")
+        r = self.door("--tree", str(self.tree), "--", "bash", "probe.sh", "3", **env)
+        self.assertEqual(r.returncode, 3, r.stderr)  # the run is as without the broker
+        [res] = self.results()
+        self.assertEqual((res["host"], res["guest"]), ("guest", "g2"))  # the locks decided
+        self.assertEqual((res["shadow"]["status"], res["shadow"]["would_grant"]), ("ok", "clone-1"))
+        self.assertEqual(res["shadow"]["free"], ["clone-1", "test-02"])
+        self.assertIn("would grant clone-1; locks gave g2", r.stderr)
+        self.assertEqual([x[:2] for x in StandInBroker.seen], [("GET", "/status")], "shadow mode never leases")
+        self.assertNotIn("secret-client-token", r.stdout + r.stderr + json.dumps(res) + Path(res["log"]).read_text())
+
+    def test_shadow_with_no_free_machine_records_the_refusal(self):
+        env = self.broker([{"name": "test-01", "tier": "terminus", "state": "leased"}])
+        self.door("--tree", str(self.tree), "--", "true", **env)
+        [res] = self.results()
+        self.assertEqual((res["shadow"]["would_grant"], res["shadow"]["refusal"]), (None, "no free machine"))
+
+    def test_broker_down_changes_nothing(self):
+        import socket
+
+        with socket.socket() as s:
+            s.bind(("127.0.0.1", 0))
+            port = s.getsockname()[1]
+        token = self.tmp / "client.token"
+        token.write_text("secret-client-token\n")
+        env = {"TEST_BROKER_URL": f"http://127.0.0.1:{port}", "TEST_BROKER_TOKEN_FILE": str(token)}
+        base = self.door("--tree", str(self.tree), "--", "bash", "probe.sh", "4")
+        r = self.door("--tree", str(self.tree), "--", "bash", "probe.sh", "4", **env)
+        self.assertEqual((r.returncode, r.stdout.replace(str(self.tmp), "")), (base.returncode, base.stdout.replace(str(self.tmp), "")))
+        res = self.results()[-1]
+        self.assertEqual((res["host"], res["guest"], res["exit"]), ("guest", "g1", 4))
+        self.assertTrue(res["shadow"]["status"].startswith("down"), res["shadow"])
+        self.assertNotIn("127.0.0.1:%d" % port, json.dumps(res), "the address is not recorded")
+
+    def test_broker_that_hangs_is_cut_off_at_the_timeout(self):
+        import time
+
+        env = self.broker([], delay=4)
+        t0 = time.time()
+        r = self.door("--tree", str(self.tree), "--", "bash", "probe.sh", RUN_TESTS_SHADOW_TIMEOUT="1", **env)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertLess(time.time() - t0, 4)
+        [res] = self.results()
+        self.assertEqual(res["host"], "guest")
+        self.assertTrue(res["shadow"]["status"].startswith("down"), res["shadow"])
+
+    def test_shadow_without_a_token_does_not_call_the_broker(self):
+        env = self.broker([])
+        env["TEST_BROKER_TOKEN_FILE"] = str(self.tmp / "missing.token")
+        self.door("--tree", str(self.tree), "--", "true", **env)
+        self.assertEqual(StandInBroker.seen, [])
+        self.assertEqual(self.results()[0]["shadow"]["status"], "no token")
+
+    def test_broker_url_unset_is_a_no_op(self):
+        self.door("--tree", str(self.tree), "--", "true")
+        [res] = self.results()
+        self.assertNotIn("shadow", res)
+        self.assertEqual(list(self.state.glob("shadow.*")), [])
+
+    def test_guests_set_empty_is_logged_as_forced_and_counted(self):
+        r = self.door("--tree", str(self.tree), "--", "bash", "probe.sh", RUN_TESTS_GUESTS="")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        [res] = self.results()
+        self.assertEqual((res["host"], res["forced_empty"]), ("local", True))
+        self.assertEqual(res["reason"], "no guest configured (RUN_TESTS_GUESTS set empty)")
+        self.assertIn("local: no guest configured: 1", self.door("--usage").stdout)
+        self.assertIn("local: forced empty: 1", self.door("--usage").stdout)
+
+    def test_guests_unset_and_no_config_is_not_forced(self):
+        env = {k: v for k, v in self.env.items() if k != "RUN_TESTS_GUESTS"}
+        subprocess.run(["bash", str(DOOR), "--tree", str(self.tree), "--", "true"], capture_output=True, text=True, env=env, timeout=120)
+        [res] = self.results()
+        self.assertEqual((res["forced_empty"], res["reason"]), (False, "no guest configured"))
 
 
 if __name__ == "__main__":
