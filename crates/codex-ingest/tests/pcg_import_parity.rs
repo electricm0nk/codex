@@ -301,9 +301,10 @@ fn feat_fields(catalog: &Catalog, name: &str) -> Vec<String> {
     }
 }
 
-/// A held class's field, as PCGen keys it.
+/// A held class's field, as PCGen keys it: an unchained class under its core class's name.
 fn class_field(class_id: &str) -> String {
-    format!("class.{}", id_tail(class_id))
+    let tail = id_tail(class_id);
+    format!("class.{}", tail.strip_prefix("unchained").unwrap_or(&tail))
 }
 
 /// A printed ability's key: its name without a chosen sub-option, as PCGen keys the parent
