@@ -2,7 +2,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { assert } from '../testSupport/asserts';
 import type { PcgImportReport } from '../boundary/importPcg';
-import { ImportFileChoices, PcgImportReportPanel } from './LoadCharacterScreen';
+import { ImportFileChoices, PcgImportReportPanel, pcgImportedStatus } from './LoadCharacterScreen';
 
 const report = (over: Partial<PcgImportReport> = {}): PcgImportReport => ({
   sourceFile: 'pf_Rogue.pcg',
@@ -11,6 +11,7 @@ const report = (over: Partial<PcgImportReport> = {}): PcgImportReport => ({
   unmappedClasses: [],
   unmappedRace: null,
   warnings: [],
+  importErrors: [],
   lines: [
     { key: 'RACE', from: 'Human', outcome: 'mapped', to: 'race:human' },
     { key: 'EQUIPNAME', from: 'Odd Hat', outcome: 'custom', to: 'custom equipment' },
@@ -54,7 +55,21 @@ function verifiesAReportWithNothingToFlagHasNoEmptySections() {
   }
 }
 
+function verifiesTheReportListsWhatTheImportLeftOut() {
+  const html = panel({ importErrors: ['spell Haste: not on the Skald list'] });
+  assert(html.includes('Import Errors') && html.includes('spell Haste: not on the Skald list'), 'the Import Errors section');
+  assert(!panel().includes('Import Errors'), 'no section when nothing was left out');
+}
+
+function verifiesAnImportWithErrorsSaysHowManyAndStillSaves() {
+  assert(pcgImportedStatus('Aldric', report()) === 'Imported "Aldric".', 'no errors');
+  assert(pcgImportedStatus('Aldric', report({ importErrors: ['a', 'b'] })) === 'Imported "Aldric" with 2 errors (see Import Errors in its notes).', 'two errors');
+  assert(pcgImportedStatus('Aldric', report({ importErrors: ['a'] })) === 'Imported "Aldric" with 1 error (see Import Errors in its notes).', 'one error');
+}
+
 verifiesTheImportButtonOffersBothKindsOfFile();
+verifiesTheReportListsWhatTheImportLeftOut();
+verifiesAnImportWithErrorsSaysHowManyAndStillSaves();
 verifiesTheReportNamesTheFileAndEveryLine();
 verifiesTheReportShowsWarningsAndWhatCodexDoesNotHold();
 verifiesAReportWithNothingToFlagHasNoEmptySections();

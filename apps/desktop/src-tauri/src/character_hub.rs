@@ -9114,6 +9114,10 @@ pub struct PcgImportReportDto {
     pub unmapped_race: Option<String>,
     pub warnings: Vec<String>,
     pub lines: Vec<PcgReportLineDto>,
+    /// What the import left out because the engine refused it, one line each (what, and why); the
+    /// notes' "Import Errors" section holds the same lines. The converter writes no such field.
+    #[serde(default)]
+    pub import_errors: Vec<String>,
 }
 
 /// The sidecar file's fields `ImportedCharacterFileDto` does not read. Its `custom` that DTO does.
@@ -9247,6 +9251,168 @@ fn place_pcg_create_items(file: &mut serde_json::Value, sets: &EquipmentSets) {
     }
 }
 
+/// Whether a refusal's words name `id`: quoted (`'id'`, `"id"` or `` `id` ``), or, for an id with a
+/// `:` (never a plain word), standing alone: not inside a longer id.
+fn refusal_names(message: &str, id: &str) -> bool {
+    let part_of_an_id = |c: char| c.is_alphanumeric() || c == '_' || c == ':';
+    !id.is_empty()
+        && (['\'', '"', '`'].iter().any(|quote| message.contains(&format!("{quote}{id}{quote}")))
+            || id.contains(':')
+                && message.match_indices(id).any(|(at, _)| {
+                    !message[..at].chars().next_back().is_some_and(part_of_an_id) && !message[at + id.len()..].chars().next().is_some_and(part_of_an_id)
+                }))
+}
+
+/// Takes out of the import every element (a spell, a feat, a trait, an item, a choice pick) a
+/// claim-blocking line names, and returns one `<kind> <id>: <the engine's words>` line each. A class
+/// level is never taken out. Every copy of a named item goes, from the sets too (a copy inside it
+/// is then carried).
+fn leave_out_what_the_engine_refuses(file: &mut serde_json::Value, sets: &mut EquipmentSets, diagnostics: &[DiagnosticDto]) -> Vec<String> {
+    const ELEMENTS: [(&str, &str, Option<&str>); 5] = [
+        ("spell", "spellsSelected", Some("spellId")),
+        ("feat", "selectedFeats", None),
+        ("trait", "selectedTraits", None),
+        ("item", "equipmentSelections", Some("itemId")),
+        ("choice", "selectedChoices", Some("selectionId")),
+    ];
+    let blocking: Vec<&DiagnosticDto> = diagnostics.iter().filter(|diagnostic| diagnostic.claim_blocking).collect();
+    let mut lines = Vec::new();
+    let mut items = BTreeSet::new();
+    for (kind, list, field) in ELEMENTS {
+        let Some(elements) = file.pointer_mut(&format!("/characterInput/chosen/{list}")).and_then(serde_json::Value::as_array_mut) else { continue };
+        let mut named = BTreeSet::new();
+        elements.retain(|element| {
+            let id = field.map_or(element.as_str(), |field| element.get(field).and_then(serde_json::Value::as_str)).unwrap_or_default();
+            let Some(why) = blocking.iter().find(|diagnostic| refusal_names(&diagnostic.message, id)) else { return true };
+            if named.insert(id.to_owned()) {
+                lines.push(format!("{kind} {id}: {}", why.message));
+            }
+            false
+        });
+        if kind == "item" {
+            items = named;
+        }
+    }
+    let gone = |copy: &CopyKey| items.contains(&copy.item_id);
+    for set in &mut sets.sets {
+        set.locations.retain(|entry| !gone(&entry.copy) && !matches!(&entry.location, Location::Inside { container } if gone(container)));
+    }
+    sets.copies.retain(|key, _| !items.iter().any(|item| key.starts_with(&format!("{item}|"))));
+    lines
+}
+
+/// The lines under the notes' `## Import Errors` heading, without their `- `.
+fn import_error_lines(notes: &str) -> Vec<String> {
+    notes
+        .lines()
+        .skip_while(|line| line.trim() != "## Import Errors")
+        .skip(1)
+        .take_while(|line| !line.starts_with('#'))
+        .filter_map(|line| line.trim().strip_prefix("- ").map(str::to_owned))
+        .collect()
+}
+
+/// Adds `lines` to the notes' `## Import Errors` section, the one the converter wrote when there is
+/// one (a companion its master cannot take), else a new one at the end.
+fn add_import_errors(notes: &mut String, lines: &[String]) {
+    if lines.is_empty() {
+        return;
+    }
+    let block: String = lines.iter().map(|line| format!("- {line}\n")).collect();
+    match notes.find("## Import Errors\n") {
+        Some(at) => {
+            let body = at + "## Import Errors\n".len();
+            let end = notes[body..].find("\n#").map_or(notes.len(), |next| body + next + 1);
+            let end = if notes[..end].ends_with('\n') { end } else {
+                notes.insert(end, '\n');
+                end + 1
+            };
+            notes.insert_str(end, &block);
+        }
+        None => notes.push_str(&format!("\n\n## Import Errors\n\n{block}")),
+    }
+}
+
+#[cfg(test)]
+mod import_errors_tests {
+    use super::*;
+
+    fn blocking(message: &str) -> DiagnosticDto {
+        DiagnosticDto { id: "x.unsupported".into(), message: message.into(), claim_blocking: true }
+    }
+
+    fn file() -> serde_json::Value {
+        serde_json::json!({"characterInput": {"chosen": {
+            "spellsSelected": [{"spellId": "Light", "sourceClassId": "class:bard"}, {"spellId": "Haste", "sourceClassId": "class:bard"}],
+            "selectedFeats": ["feat:power_attack", "feat:dodge"],
+            "selectedTraits": [],
+            "equipmentSelections": [{"itemId": "item:bag", "activeState": "EquippedActive"}, {"itemId": "item:wand", "activeState": "EquippedActive"}, {"itemId": "item:wand", "activeState": "SelectedInactive"}],
+            "selectedChoices": [{"choiceSetId": "core:pool:x", "selectionId": "core:pool_option:y"}]
+        }}})
+    }
+
+    fn sets() -> EquipmentSets {
+        let copy = |item: &str, ordinal| CopyKey { item_id: item.into(), bonus: 0, ordinal };
+        let mut sets = EquipmentSets::new(equipment_sets::EquipmentSet {
+            name: "Default".into(),
+            locations: vec![
+                equipment_sets::SetEntry { copy: copy("item:wand", 0), location: Location::Equipped },
+                equipment_sets::SetEntry { copy: copy("item:wand", 1), location: Location::Inside { container: copy("item:bag", 0) } },
+                equipment_sets::SetEntry { copy: copy("item:bag", 0), location: Location::Equipped },
+            ],
+        });
+        sets.copies.insert(copy("item:wand", 0).map_key(), equipment_sets::CopyFacts::default());
+        sets
+    }
+
+    #[test]
+    fn each_element_a_blocking_line_names_is_left_out_and_listed_once() {
+        let (mut file, mut sets) = (file(), sets());
+        let lines = leave_out_what_the_engine_refuses(
+            &mut file,
+            &mut sets,
+            &[blocking("known spell 'Haste' is not on the list; feat:dodge needs Dex 13; item:wand is not computed; the Low-light rule"), blocking("again 'Haste'")],
+        );
+        assert_eq!(
+            lines,
+            [
+                "spell Haste: known spell 'Haste' is not on the list; feat:dodge needs Dex 13; item:wand is not computed; the Low-light rule",
+                "feat feat:dodge: known spell 'Haste' is not on the list; feat:dodge needs Dex 13; item:wand is not computed; the Low-light rule",
+                "item item:wand: known spell 'Haste' is not on the list; feat:dodge needs Dex 13; item:wand is not computed; the Low-light rule",
+            ]
+        );
+        let chosen = &file["characterInput"]["chosen"];
+        assert_eq!(chosen["spellsSelected"].as_array().unwrap().len(), 1, "Light stays: an unquoted word inside another is no name");
+        assert_eq!(chosen["selectedFeats"], serde_json::json!(["feat:power_attack"]));
+        assert_eq!(chosen["equipmentSelections"].as_array().unwrap().len(), 1, "every copy of the item goes");
+        assert_eq!(chosen["selectedChoices"].as_array().unwrap().len(), 1);
+        assert!(sets.sets[0].locations.iter().all(|entry| entry.copy.item_id == "item:bag"), "the item leaves the sets: {:?}", sets.sets[0].locations);
+        assert!(sets.copies.is_empty(), "and the copies' facts");
+    }
+
+    #[test]
+    fn an_id_inside_a_longer_id_and_a_line_that_does_not_block_name_nothing() {
+        let (mut file, mut sets) = (file(), sets());
+        let not_blocking = DiagnosticDto { claim_blocking: false, ..blocking("'Haste'") };
+        assert!(leave_out_what_the_engine_refuses(&mut file, &mut sets, &[blocking("core:feat:dodge and xitem:bag"), not_blocking]).is_empty());
+        assert_eq!(file, self::file());
+    }
+
+    #[test]
+    fn import_errors_join_the_section_the_converter_wrote() {
+        let mut notes = "Story.\n## Import Errors\n\n- drone: the master holds no drone\n".to_owned();
+        add_import_errors(&mut notes, &["spell Haste: not on the list".to_owned()]);
+        assert_eq!(import_error_lines(&notes), ["drone: the master holds no drone", "spell Haste: not on the list"]);
+        assert_eq!(notes.matches("## Import Errors").count(), 1);
+        let mut fresh = "Story.".to_owned();
+        add_import_errors(&mut fresh, &["feat x: why".to_owned()]);
+        assert_eq!(import_error_lines(&fresh), ["feat x: why"]);
+        let mut untouched = "Story.".to_owned();
+        add_import_errors(&mut untouched, &[]);
+        assert_eq!(untouched, "Story.");
+    }
+}
+
 /// Reads the sidecar's JSON through `import_character_from_json`, then writes what it ignores:
 /// `bio.json` (the Notes block), `equipment_sets.json` (every stack where the file puts it, with its
 /// pieces, so the Default migration never runs on an import) and the envelope's game system.
@@ -9270,7 +9436,21 @@ pub(crate) fn import_pcg_json(
     }
     place_pcg_create_items(&mut file, &extras.equipment_sets);
     let starfinder = extras.game_system == crate::sf_adapter::STARFINDER_RULE_SYSTEM_ID;
-    let written = import_character_from_json(&file.to_string(), root, fresh_character_id, saved_at, app_version).and_then(|outcome| {
+    // What the engine refuses is left out and listed, round after round (a corpus refusal shows only
+    // once the headless one is gone), until the character computes or a refusal names nothing.
+    let mut import_errors = Vec::new();
+    let written = loop {
+        let outcome = import_character_from_json(&file.to_string(), root, fresh_character_id, saved_at, app_version);
+        let Ok(CreateCharacterResponse::Blocked { diagnostics }) = &outcome else { break outcome };
+        let left_out = leave_out_what_the_engine_refuses(&mut file, &mut extras.equipment_sets, diagnostics);
+        if left_out.is_empty() {
+            break outcome;
+        }
+        import_errors.extend(left_out);
+    };
+    add_import_errors(&mut extras.bio.notes, &import_errors);
+    extras.report.import_errors = import_error_lines(&extras.bio.notes);
+    let written = written.and_then(|outcome| {
         let CreateCharacterResponse::Saved { summary, snapshot, corpus_derived, starting_wealth_note, .. } = outcome else {
             return Ok(outcome);
         };

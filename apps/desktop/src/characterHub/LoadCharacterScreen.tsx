@@ -179,6 +179,12 @@ function ReportList(props: { heading: string; items: string[] }) {
   );
 }
 
+/** The status line of a saved PCGen import: how many things it left out, when it left any out. */
+export function pcgImportedStatus(displayLabel: string, report: PcgImportReport): string {
+  const count = report.importErrors.length;
+  return count === 0 ? `Imported "${displayLabel}".` : `Imported "${displayLabel}" with ${count} ${count === 1 ? 'error' : 'errors'} (see Import Errors in its notes).`;
+}
+
 /** The sidecar's report: what became of every line of the file, and every row the engine needed. */
 export function PcgImportReportPanel(props: { report: PcgImportReport; onClose: () => void }) {
   const { report } = props;
@@ -201,6 +207,7 @@ export function PcgImportReportPanel(props: { report: PcgImportReport; onClose: 
       <ReportList heading="Classes Codex does not hold" items={report.unmappedClasses} />
       <ReportList heading="Race Codex does not hold" items={report.unmappedRace ? [report.unmappedRace] : []} />
       <ReportList heading="Unknown keys" items={report.unknownKeys} />
+      <ReportList heading="Import Errors" items={report.importErrors} />
       <ReportList heading="Warnings" items={report.warnings} />
       <table style={{ borderCollapse: 'collapse', marginTop: '0.5rem', width: '100%' }}>
         <thead>
@@ -416,7 +423,7 @@ export function LoadCharacterScreen(props: {
       const { outcome, report } = await importPcg({ filePath, savedAt: new Date().toISOString() });
       setImportReport(report);
       if (outcome.kind === 'Saved') {
-        setStatus(`Imported "${outcome.summary.displayLabel}".`);
+        setStatus(pcgImportedStatus(outcome.summary.displayLabel, report));
         setSelectedId(outcome.summary.characterId);
         props.onRefresh();
       } else {
