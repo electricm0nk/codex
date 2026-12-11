@@ -283,7 +283,16 @@ fn pcgen_view(text: &str) -> (BTreeMap<String, String>, Vec<String>) {
                     put(format!("spell.{book}.{level}.{name}.{}", sub.to_ascii_lowercase()), text);
                 }
             }
-            ["SA", _, "NAME"] => put(format!("ability.{}", fold(text)), "held"),
+            // The race's own name, a class's bonus-feat bookkeeping (`Monk Bonus Feat`) and a feat the
+            // export lists as a feat too are no ability the sheet holds.
+            ["SA", _, "NAME"] => {
+                let name = fold(text);
+                let a_feat = kv.iter().any(|(key, feat)| key.starts_with("FEAT.") && key.ends_with(".NAME") && fold(feat) == name);
+                let bookkeeping = name.strip_suffix("bonusfeat").is_some_and(|class| !class.is_empty());
+                if name != fold(get("RACE")) && !a_feat && !bookkeeping {
+                    put(format!("ability.{name}"), "held");
+                }
+            }
             _ => match SCALARS.iter().find(|(scalar, _)| scalar == key) {
                 Some((_, field)) => put((*field).to_owned(), text),
                 None => unread.push((*key).to_owned()),
@@ -310,17 +319,7 @@ fn codex_view(sheet: &LoadSavedCharacterResponse) -> BTreeMap<String, String> {
             weapons.entry(slug).or_insert_with(|| unique(&mut seen, format!("weapon.{}", weapon_key(name.0))));
         }
     }
-    // With a weapon in each hand PCGen's line for it is its two-weapon attack: the hand's row
-    // ("Two-weapon fighting, main hand (<record key>): ...") is that weapon's attack, the main hand's
-    // first when both hands hold one kind.
-    for hand in ["main", "off"] {
-        let Some(row) = sheet.explanations.iter().find(|row| row.id == format!("combat.weapon_attack_bonus.two_weapon_{hand}_hand")) else { continue };
-        let key = row.detail.split_once(" hand (").and_then(|(_, rest)| rest.split_once("): ")).map(|(key, _)| key);
-        let slug = key.map(|key| codex::rules_core::damage_total::weapon_feat_damage_row_id(key).replacen("combat.weapon_damage_bonus.", "", 1));
-        if let Some(weapon) = slug.and_then(|slug| weapons.get(slug.as_str())) {
-            out.entry(format!("{weapon}.attack.0")).or_insert(row.value.to_string());
-        }
-    }
+    out.extend(two_weapon_view(&sheet.explanations, &weapons));
     // The parts the row-id contract names, read through one table; a full attack, the senses, the load
     // and the special abilities of the sheet's lines. They go first: a row read here answers before the
     // arms below, which read the single attack and the race's senses.
@@ -328,6 +327,8 @@ fn codex_view(sheet: &LoadSavedCharacterResponse) -> BTreeMap<String, String> {
     fields.extend(["melee", "ranged"].into_iter().filter_map(|kind| Some((format!("attack.{kind}"), full_attack(&sheet.explanations, kind)?))));
     fields.extend(sense_words(&sheet.explanations).map(|senses| ("vision".to_owned(), senses)));
     fields.extend(encumbrance_view(&sheet.corpus_derived.encumbrance));
+    fields.extend(wizard_cantrip_view(&sheet.explanations, &held_classes(&sheet.summary.class_summary)));
+    fields.extend(read_item_spells(&sheet.explanations));
     let sheet_rules = sheet_rule_package_for(codex::rules_core::game_system::GameSystem::Pathfinder1e).as_ref().ok();
     fields.extend(special_ability_view(&sheet.sheet_lines, |id| sheet_rules?.rule(id).map(|rule| rule.pool.clone())));
     for (field, value) in fields {
@@ -366,7 +367,7 @@ fn codex_view(sheet: &LoadSavedCharacterResponse) -> BTreeMap<String, String> {
         // the engine words as "correctly absent" at the character's level is a feature not held.
         if ["class_feature.", "race.", "multiclass."].iter().any(|prefix| id.starts_with(prefix)) && !row.detail.contains("correctly absent") {
             for segment in id.split('.').skip(1) {
-                put(format!("ability.{}", fold(segment)), "held".to_owned());
+                put(format!("ability.{}", ability_name(segment)), "held".to_owned());
             }
         }
         // A race's senses: the row's value is the darkvision range and its words name low-light vision;
@@ -393,6 +394,72 @@ fn codex_view(sheet: &LoadSavedCharacterResponse) -> BTreeMap<String, String> {
             if let (Some(weapon), Ok(n @ 2..)) = (weapons.get(slug), n.parse::<usize>()) {
                 put(format!("{weapon}.attack.{}", n - 1), row.value.to_string());
             }
+        }
+    }
+    out
+}
+
+/// With a weapon in each hand PCGen's line for it is its two-weapon attack: the hand's row
+/// ("Two-weapon fighting, main hand (<record key>): ...") is that weapon's attack, the main hand's
+/// first when both hands hold one kind. The hand's penalty (the hand row less the weapon's own attack
+/// row) is on each iterative attack of the line too, as PCGen prints the whole line with it.
+fn two_weapon_view(rows: &[ExplanationDto], weapons: &BTreeMap<&str, String>) -> BTreeMap<String, String> {
+    let mut out = BTreeMap::new();
+    for hand in ["main", "off"] {
+        let Some(row) = rows.iter().find(|row| row.id == format!("combat.weapon_attack_bonus.two_weapon_{hand}_hand")) else { continue };
+        let key = row.detail.split_once(" hand (").and_then(|(_, rest)| rest.split_once("): ")).map(|(key, _)| key);
+        let slug = key.map(|key| codex::rules_core::damage_total::weapon_feat_damage_row_id(key).replacen("combat.weapon_damage_bonus.", "", 1));
+        let Some((slug, weapon)) = slug.and_then(|slug| weapons.get(slug.as_str()).map(|weapon| (slug, weapon))) else { continue };
+        if out.contains_key(&format!("{weapon}.attack.0")) {
+            continue;
+        }
+        out.insert(format!("{weapon}.attack.0"), row.value.to_string());
+        let own = rows.iter().find(|r| r.id == format!("combat.weapon_attack_bonus.{slug}")).map_or(row.value, |r| r.value);
+        for later in rows {
+            let n = later.id.strip_prefix(&format!("combat.weapon_iterative_attack.{slug}.")).and_then(|n| n.parse::<usize>().ok());
+            if let Some(n @ 2..) = n {
+                out.insert(format!("{weapon}.attack.{}", n - 1), (later.value + row.value - own).to_string());
+            }
+        }
+    }
+    out
+}
+
+/// A wizard knows every 0-level spell of its list (the spellbook holds them all): each is a known
+/// spell at the wizard's caster level, used 1 time, with the save DC of a 0-level spell (the 1st-level DC
+/// less 1). `held` is the sheet's `class:<id>`s; no wizard, no rows.
+fn wizard_cantrip_view(rows: &[ExplanationDto], held: &BTreeSet<String>) -> BTreeMap<String, String> {
+    let value_of = |id: &str| rows.iter().find(|row| row.id == id).map(|row| row.value);
+    let Some(entries) = held.contains("class:wizard").then(|| codex::rules_core::rules_catalog::class_spell_levels::class_spell_list_entries("class:wizard")).flatten() else { return BTreeMap::new() };
+    let (level, dc) = (value_of("class_chassis.wizard.caster_level"), value_of("class_chassis.wizard.spell_save_dc.spell_level_1").map(|dc| dc - 1));
+    let mut out = BTreeMap::new();
+    for (key, _) in entries.into_iter().filter(|(_, level)| *level == 0) {
+        let name = fold(key);
+        out.insert(format!("spell.knownspells.0.{name}.times"), "1".to_owned());
+        out.extend(level.map(|level| (format!("spell.knownspells.0.{name}.casterlevel"), level.to_string())));
+        out.extend(dc.map(|dc| (format!("spell.knownspells.0.{name}.dc"), dc.to_string())));
+    }
+    out
+}
+
+/// A special ability's name as PCGen's field keys it: a row family (`bomb_damage`, `bomb_dc`) is its
+/// one ability, any other name its folded words.
+fn ability_name(segment: &str) -> String {
+    if segment.starts_with("bomb_") { "bomb".to_owned() } else { fold(segment) }
+}
+
+/// An item's spell the sheet holds as an `item_spell.<item>.<spell>` row, as PCGen's per-spell numbers:
+/// under the `magicitem` book and the item's own, level 0; the uses are the row's value (0 is at will).
+fn read_item_spells(rows: &[ExplanationDto]) -> BTreeMap<String, String> {
+    let mut out = BTreeMap::new();
+    for row in rows {
+        let Some((item, spell)) = row.id.strip_prefix("item_spell.").and_then(|rest| rest.split_once('.')) else { continue };
+        let level = row.detail.split_once("caster level ").and_then(|(_, rest)| rest.split(|c: char| !c.is_ascii_digit()).next()).filter(|n| !n.is_empty());
+        for book in ["magicitem", item] {
+            let key = |part: &str| format!("spell.{book}.0.{spell}.{part}");
+            out.extend(level.map(|level| (key("casterlevel"), level.to_owned())));
+            out.insert(key("times"), if row.value == 0 { "At Will".to_owned() } else { row.value.to_string() });
+            out.insert(key("timeunit"), "Day".to_owned());
         }
     }
     out
@@ -1208,4 +1275,62 @@ fn pcg_import_parity_desktop_reads_the_special_ability_lines_of_the_sheet() {
     let view = special_ability_view(&lines, pool_of);
     assert_eq!(view.keys().map(String::as_str).collect::<Vec<_>>(), ["ability.evasion", "ability.trapsense"]);
     assert!(view.values().all(|v| v == "held"));
+}
+
+/// A weapon in each hand: PCGen's line for it is its two-weapon attack, and the hand's penalty (the
+/// hand row less the weapon's own attack row) is on each of the iterative attacks of that line too.
+#[test]
+fn pcg_import_parity_desktop_the_two_weapon_penalty_is_on_every_attack_of_the_line() {
+    let rows = [
+        row("combat.weapon_attack_bonus.lance", 18, "Attack bonus with the equipped Lance: x"),
+        row("combat.weapon_attack_bonus.two_weapon_main_hand", 12, "Two-weapon fighting, main hand (Lance (Base)): x"),
+        row("combat.weapon_iterative_attack.lance.1", 18, "x"),
+        row("combat.weapon_iterative_attack.lance.2", 13, "x"),
+        row("combat.weapon_iterative_attack.lance.3", 8, "x"),
+    ];
+    let weapons = BTreeMap::from([("lance", "weapon.lance".to_owned())]);
+    let view = two_weapon_view(&rows, &weapons);
+    let field = |key: &str| view.get(key).map_or("absent", String::as_str);
+    assert_eq!([field("weapon.lance.attack.0"), field("weapon.lance.attack.1"), field("weapon.lance.attack.2")], ["12", "7", "2"]);
+}
+
+/// The wizard knows every 0-level spell of its list; the sheet reads each as a known spell at the
+/// wizard's level, with the save DC of a 0-level spell (the 1st-level DC less 1).
+#[test]
+fn pcg_import_parity_desktop_a_wizard_knows_every_cantrip_of_its_list() {
+    let rows = [row("class_chassis.wizard.caster_level", 5, "x"), row("class_chassis.wizard.spell_save_dc.spell_level_1", 16, "x")];
+    let view = wizard_cantrip_view(&rows, &BTreeSet::from(["class:wizard".to_owned()]));
+    let field = |key: &str| view.get(key).map_or("absent", String::as_str);
+    assert_eq!([field("spell.knownspells.0.acidsplash.casterlevel"), field("spell.knownspells.0.acidsplash.times"), field("spell.knownspells.0.acidsplash.dc")], ["5", "1", "15"]);
+    assert!(wizard_cantrip_view(&rows, &BTreeSet::from(["class:fighter".to_owned()])).is_empty(), "another class has no cantrip book");
+}
+
+/// An alchemist's bomb rows (`bomb_damage`, `bomb_dc`, `bomb_uses_per_day`) are the one `Bomb` ability.
+#[test]
+fn pcg_import_parity_desktop_a_row_family_reads_as_its_one_ability() {
+    assert_eq!(ability_name("bomb_damage"), "bomb");
+    assert_eq!(ability_name("bomb_uses_per_day"), "bomb");
+    assert_eq!(ability_name("astral_repair"), "astralrepair");
+}
+
+/// PCGen lists the race, a class's bonus-feat bookkeeping and a feat it also lists as special
+/// abilities; none is an ability the sheet holds.
+#[test]
+fn pcg_import_parity_desktop_the_races_name_and_bonus_feat_bookkeeping_are_no_abilities() {
+    let export = "RACE=Tiefling\nSA.0.NAME=Tiefling\nSA.1.NAME=Bonus Feat\nSA.2.NAME=Monk Bonus Feat\nSA.3.NAME=Scribe Scroll\nSA.4.NAME=Evasion\nFEAT.0.NAME=Scribe Scroll\n";
+    let (view, _) = pcgen_view(export);
+    let abilities: Vec<&str> = view.keys().filter(|key| key.starts_with("ability.")).map(String::as_str).collect();
+    assert_eq!(abilities, ["ability.bonusfeat", "ability.evasion"]);
+}
+
+/// An item's spell the sheet holds as an `item_spell` row (the item's folded name, the spell) is
+/// PCGen's per-spell numbers under the `magicitem` book and the item's own book.
+#[test]
+fn pcg_import_parity_desktop_an_item_spell_row_reads_under_the_magic_item_book_and_the_items_name() {
+    let rows = [row("item_spell.ringoffeatherfalling.featherfall", 0, "Ring of Feather Falling: Feather Fall, at will, caster level 1")];
+    let view = read_item_spells(&rows);
+    let field = |key: &str| view.get(key).map_or("absent", String::as_str);
+    for book in ["magicitem", "ringoffeatherfalling"] {
+        assert_eq!([field(&format!("spell.{book}.0.featherfall.casterlevel")), field(&format!("spell.{book}.0.featherfall.times")), field(&format!("spell.{book}.0.featherfall.timeunit"))], ["1", "At Will", "Day"], "{book}");
+    }
 }

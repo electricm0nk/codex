@@ -57,7 +57,7 @@ use codex::rules_core::pilot_compute::{sf_abilities, sf_attack, sf_chassis, sf_d
 use codex::rules_core::sheet_rule::SheetRulePackage;
 use codex::saved_character::equipment_sets::{CopyKey, EquipmentSets, Location, copy_keys, location_of};
 use codex_ingest::pcg_import::catalog::{Catalog, fold};
-use codex_ingest::pcg_import::map::{character_input_of, convert, record_base_quantity, starfinder_build};
+use codex_ingest::pcg_import::map::{character_input_of, companion_master_file, convert, convert_onto_master, record_base_quantity, starfinder_build};
 use codex_ingest::pcg_import::parse::parse;
 
 #[path = "common/operator_samples.rs"]
@@ -178,6 +178,10 @@ fn pcgen_view(text: &str, starfinder: bool) -> (BTreeMap<String, String>, Vec<St
                 word @ ("Equipped" | "Carried" | "Not Carried") => fold(word),
                 container => gear_key(catalog, &long(container)),
             };
+            // A natural attack (`Claws (Natural/Primary)`) is a line PCGen prints in its gear list; the sheet's is not gear.
+            if is_natural_attack(&long(parts[0])) {
+                continue;
+            }
             let line = format!("gear.{}@{place}", gear_key(catalog, &long(parts[0])));
             *gear.entry(line.clone()).or_insert(0) += part("qty=").and_then(number).unwrap_or(0);
             // The line's total weight, the printed inventory's Weight column.
@@ -439,6 +443,9 @@ fn codex_view(file: &ImportFile) -> BTreeMap<String, String> {
         for spell in &chosen.spells_selected {
             out.insert(format!("spell.{}", id_tail(&spell.spell_id)), "held".into());
         }
+        for field in wizard_cantrip_fields(chosen.class_levels.iter().map(|class| class.class_id.as_str())) {
+            out.entry(field).or_insert_with(|| "held".into());
+        }
     }
     // Every stack, at its place: its custom name keyed as PCGen's name is ([`gear_name`]), else the
     // Create item's name, else the record.
@@ -566,6 +573,38 @@ fn starfinder_totals(input: &CharacterInput, named: &BTreeMap<String, String>, o
     }
 }
 
+/// A creature's natural attack, as PCGen names its gear line: `Claws (Natural/Primary)`.
+fn is_natural_attack(long_name: &str) -> bool {
+    long_name.contains("(Natural/")
+}
+
+/// The wizard's spellbook holds every 0-level spell of its list; the import reads them as known spells,
+/// keyed as [`codex_view`] keys a chosen spell. `class_ids` are the classes the file holds.
+fn wizard_cantrip_fields<'a>(class_ids: impl IntoIterator<Item = &'a str>) -> Vec<String> {
+    if !class_ids.into_iter().any(|id| id == "class:wizard") {
+        return Vec::new();
+    }
+    let entries = codex::rules_core::rules_catalog::class_spell_levels::class_spell_list_entries("class:wizard").unwrap_or_default();
+    entries.into_iter().filter(|(_, level)| *level == 0).map(|(key, _)| format!("spell.{}", id_tail(key))).collect()
+}
+
+/// A companion file (a mechanic's drone) is read through its master: the master's own import, with the
+/// companion's picks on it. `folder` holds the master file the companion's `MASTER` line names.
+fn import_file(pcg: &str, file_name: &str, folder: &Path) -> Result<ImportFile, String> {
+    let master = companion_master_file(pcg).and_then(|name| Some((std::fs::read_to_string(folder.join(&name)).ok()?, name)));
+    match master {
+        Some((master, name)) => convert_onto_master(&master, &name, pcg, file_name, catalog()),
+        None => convert(pcg, file_name, catalog()),
+    }
+}
+
+/// What a companion file's own sheet holds that the master's import carries: its race, the follower's
+/// role (`Drone`). The companion's totals are no field of the master's import, so they read `absent`.
+fn companion_view(pcg: &str) -> Option<BTreeMap<String, String>> {
+    let kind = parse(pcg).iter().find(|line| line.key() == "MASTER")?.get("TYPE")?.to_owned();
+    Some(BTreeMap::from([("race".to_owned(), fold(&kind))]))
+}
+
 /// One `explained.tsv` row.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
 struct Explained {
@@ -646,14 +685,14 @@ struct Compared {
 
 /// Compares one build and applies its rulings. Writes both views to `PCG_PARITY_OUT/<build>.json`
 /// when it is set (`compare.py`).
-fn gate(build: &str, pcg: &str, export: &str, rows: &[Explained]) -> Compared {
+fn gate(build: &str, pcg: &str, folder: &Path, export: &str, rows: &[Explained]) -> Compared {
     let starfinder = pcg.lines().any(|line| line == "GAMEMODE:Starfinder");
     let name_key = if starfinder { "name=" } else { "NAME=" };
     let exported = export.lines().find_map(|line| line.strip_prefix(name_key)).unwrap_or("");
     assert_eq!(exported.trim(), character_name(pcg), "{build}: the export is of another character; re-run run.sh");
     let (mut pcgen, unread) = pcgen_view(export, starfinder);
-    let codex = match convert(pcg, &format!("{build}.pcg"), catalog()) {
-        Ok(file) => codex_view(&file),
+    let codex = match import_file(pcg, &format!("{build}.pcg"), folder) {
+        Ok(file) => companion_view(pcg).unwrap_or_else(|| codex_view(&file)),
         // A refused file has none of PCGen's values: every one is a difference, and so is the refusal.
         Err(reason) => {
             pcgen.insert("import".into(), "computes".into());
@@ -744,7 +783,7 @@ fn pcg_import_parity_every_difference_is_listed_and_the_count_only_goes_down() {
             continue;
         };
         let export = std::fs::read_to_string(&export_path).unwrap_or_else(|e| panic!("{}: {e}; run run.sh", export_path.display()));
-        let result = gate(&build, &String::from_utf8_lossy(&bytes), &export, &rows);
+        let result = gate(&build, &String::from_utf8_lossy(&bytes), pcg.parent().unwrap_or(Path::new(".")), &export, &rows);
         println!("{build}: fields compared {}, equal {}, ruled {}, differences {}", result.fields, result.equal, result.ruled, result.differences.len());
         measured.extend(result.differences);
         failures.extend(result.failures);
@@ -781,7 +820,7 @@ fn operator_file(failures: &mut Vec<String>) {
         return;
     };
     let rows: Vec<Explained> = ledger(&dir.join("explained.tsv"), false).into_iter().filter(|row| row.build == "operator").collect();
-    let result = gate("operator", &String::from_utf8_lossy(&bytes), &export, &rows);
+    let result = gate("operator", &String::from_utf8_lossy(&bytes), pcg.parent().unwrap_or(Path::new(".")), &export, &rows);
     println!("operator: fields compared {}, equal {}, ruled {}, differences {} (counted, not held to the committed number)", result.fields, result.equal, result.ruled, result.differences.len());
     failures.extend(result.failures);
 }
@@ -977,4 +1016,32 @@ fn pcg_import_parity_a_create_items_line_weighs_its_records_weight() {
     assert_eq!(custom_copy_weight(&records, "custom:pcg-equipment-1", 1), Some(0.0));
     assert_eq!(custom_copy_weight(&records, "custom:pcg-equipment-2", 3), Some(4.5));
     assert_eq!(custom_copy_weight(&records, "Longsword (Base)", 1), None);
+}
+
+/// A natural attack is a line in PCGen's gear list and no gear of the sheet's.
+#[test]
+fn pcg_import_parity_a_natural_attack_is_no_gear_line() {
+    let export = "pcg.gear.0=Claws|long=Claws (Natural/Primary)|qty=1|location=Equipped|wt=0\npcg.gear.1=Dagger|long=Dagger|qty=1|location=Equipped|wt=1\n";
+    let (pcgen, _) = pcgen_view(export, false);
+    let gear: Vec<&str> = pcgen.keys().filter(|key| key.starts_with("gear.")).map(String::as_str).collect();
+    assert_eq!(gear, ["gear.dagger@equipped", "gear.dagger@equipped.weight"]);
+}
+
+/// The wizard's spellbook holds each 0-level spell of its list; another class holds no such book.
+#[test]
+fn pcg_import_parity_a_wizard_holds_every_cantrip_of_its_list() {
+    let fields = wizard_cantrip_fields(["class:fighter", "class:wizard"]);
+    assert!(fields.contains(&"spell.acidsplash".to_owned()) && fields.contains(&"spell.magehand".to_owned()), "{fields:?}");
+    assert!(!fields.contains(&"spell.magicmissile".to_owned()), "a 1st-level spell is no cantrip");
+    assert!(wizard_cantrip_fields(["class:fighter"]).is_empty());
+}
+
+/// A companion file is read through its master: the master's file beside it is the base, and the
+/// companion's own view is its race, not the master's totals.
+#[test]
+fn pcg_import_parity_a_companion_file_is_read_through_its_master() {
+    let drone = "CHARACTERNAME:R2\nMASTER:Mechanic|TYPE:Drone|FILE:mechanic.pcg\n";
+    assert_eq!(companion_master_file(drone).as_deref(), Some("mechanic.pcg"));
+    assert_eq!(companion_view(drone), Some(view(&[("race", "drone")])));
+    assert_eq!(companion_view("CHARACTERNAME:Anyone\n"), None);
 }
