@@ -52,6 +52,7 @@ use codex::rules_core::game_system::GameSystem;
 use codex::rules_core::source_content::SourcePackageContent;
 use codex::rules_core::feat_effects::chosen_feat_targets;
 use codex::rules_core::pilot_compute::sf_attack::SfAttackKind;
+use codex::rules_core::pilot_compute::{GrantedFeat, granted_feats};
 use codex::rules_core::pilot_compute::{sf_abilities, sf_attack, sf_chassis, sf_defense, sf_loadout, sf_skills, sf_spells};
 use codex::rules_core::sheet_rule::SheetRulePackage;
 use codex::saved_character::equipment_sets::{CopyKey, EquipmentSets, Location, copy_keys, location_of};
@@ -292,6 +293,22 @@ fn feat_fields(catalog: &Catalog, name: &str) -> Vec<String> {
     }
 }
 
+/// A printed ability's key: its name without a chosen sub-option, as PCGen keys the parent
+/// (`Bypass (Computers)` is `bypass`, `Theme Knowledge (Int)` is `themeknowledge`).
+fn parent_name(label: &str) -> String {
+    fold(label.split_once(" (").map_or(label, |(parent, _)| parent))
+}
+
+/// The fields of the feats the held records grant (a worn item's Improved Critical, a class's
+/// bonus feat): `feat.<record>` and `feat.<record>.<target>` per target, as [`feat_fields`] keys PCGen's.
+/// The sheet shows them as granted lines, apart from the chosen feats; PCGen lists them with those.
+fn granted_feat_fields(granted: &[GrantedFeat]) -> Vec<String> {
+    granted
+        .iter()
+        .flat_map(|g| std::iter::once(format!("feat.{}", id_tail(&g.feat))).chain(g.targets.iter().map(|t| format!("feat.{}.{}", id_tail(&g.feat), gear_name(t)))))
+        .collect()
+}
+
 /// A Starfinder weapon record's proficiency group (`Prof Group Longarms` -> `longarms`).
 fn weapon_proficiency(package: &SheetRulePackage, item: &str) -> Option<String> {
     package.rule(item)?.tags.iter().find_map(|tag| tag.strip_prefix("Prof Group ")).map(fold)
@@ -387,6 +404,10 @@ fn codex_view(file: &ImportFile) -> BTreeMap<String, String> {
         }
     }
     if !starfinder {
+        let package = codex::rules_core::sheet_rule_package::package().as_ref().expect("the converted package loads");
+        for field in granted_feat_fields(&granted_feats(&input, package, &[])) {
+            out.entry(field).or_insert_with(|| "held".into());
+        }
         for spell in &chosen.spells_selected {
             out.insert(format!("spell.{}", id_tail(&spell.spell_id)), "held".into());
         }
@@ -457,7 +478,7 @@ fn starfinder_totals(input: &CharacterInput, named: &BTreeMap<String, String>, o
         // printed is a selector or a helper of one that is).
         match package.rule(id) {
             Some(rule) if rule.pool == "feat" => out.insert(format!("feat.{}", id_tail(id)), "held".into()),
-            Some(rule) if rule.print && HELD_POOLS.contains(&rule.pool.as_str()) => out.insert(format!("{}.{}", rule.pool, fold(&rule.label)), "held".into()),
+            Some(rule) if rule.print && HELD_POOLS.contains(&rule.pool.as_str()) => out.insert(format!("{}.{}", rule.pool, parent_name(&rule.label)), "held".into()),
             _ => None,
         };
     }
@@ -766,6 +787,24 @@ fn pcg_import_parity_a_feat_parameter_that_differs_is_a_difference() {
 }
 
 /// PCGen prints a feat line with no name (`FEAT.5.NAME=`); it holds no feat, so it is no field.
+/// A Starfinder ability that names a chosen sub-option is read by its parent, as PCGen keys it.
+#[test]
+fn pcg_import_parity_a_sub_option_ability_is_read_by_its_parent_name() {
+    assert_eq!(parent_name("Bypass (Computers)"), "bypass");
+    assert_eq!(parent_name("Theme Knowledge (Int)"), "themeknowledge");
+    assert_eq!(parent_name("Quick Patch"), "quickpatch");
+}
+
+/// A feat a worn item grants is read as held, with each target its record names, keyed like PCGen's.
+#[test]
+fn pcg_import_parity_a_granted_feat_is_read_with_its_targets() {
+    let granted = [
+        GrantedFeat { feat: "improved_critical".into(), targets: vec!["Longbow".into(), "Crossbow (Hand)".into()], source: "the worn Bracers".into() },
+        GrantedFeat { feat: "uncanny_dodge".into(), targets: vec![], source: "the rogue class".into() },
+    ];
+    assert_eq!(granted_feat_fields(&granted), ["feat.improvedcritical", "feat.improvedcritical.longbow", "feat.improvedcritical.crossbow_hand", "feat.uncannydodge"]);
+}
+
 #[test]
 fn pcg_import_parity_a_feat_line_with_no_name_is_no_feat() {
     let (pcgen, _) = pcgen_view("FEAT.0.NAME=\nFEAT.1.NAME=Dodge\n", false);
