@@ -556,7 +556,8 @@ fn read_engine_rows(rows: &[ExplanationDto], weapons: &BTreeMap<&str, String>, s
             let Some(rest) = row.id.strip_prefix(prefix).and_then(|rest| rest.strip_suffix(suffix)) else { continue };
             let fields: Vec<String> = match tail {
                 Tail::Exact if rest.is_empty() => vec![field.to_owned()],
-                Tail::Fold if !rest.is_empty() && !rest.contains('.') => vec![field.replace("{}", &fold(rest))],
+                // An unchained class's rows are its core class's (`casting_field`).
+                Tail::Fold if !rest.is_empty() && !rest.contains('.') => vec![field.replace("{}", &fold(rest.strip_prefix("unchained_").filter(|_| prefix == "class_chassis.").unwrap_or(rest)))],
                 Tail::Weapon => weapons.get(rest).map(|line| field.replace("{}", line)).into_iter().collect(),
                 Tail::Armour => armour.get(rest).map(|line| field.replace("{}", line)).into_iter().collect(),
                 Tail::Shield => shields.get(rest).map(|line| field.replace("{}", line)).into_iter().collect(),
@@ -1350,4 +1351,12 @@ fn pcg_import_parity_desktop_a_flask_and_a_wooden_stake_key_as_pcgen_names_them(
         assert_eq!(weapon_key(codex), weapon_key(pcgen), "{codex}");
     }
     assert_eq!(weapon_key("Stake (Wood)"), "stake_wood");
+}
+
+/// An unchained caster's level and concentration rows are keyed by its core class, as PCGen prints them.
+#[test]
+fn pcg_import_parity_desktop_an_unchained_casters_level_and_concentration_read_under_its_core_class() {
+    let fields = read(&[row("class_chassis.unchained_summoner.concentration", 8, "x"), row("class_chassis.unchained_summoner.class_level", 4, "x")], &[]);
+    assert_eq!(fields.get("spells.summoner.concentration").map(String::as_str), Some("8"), "{fields:?}");
+    assert_eq!(fields.get("spells.summoner.level").map(String::as_str), Some("4"), "{fields:?}");
 }
