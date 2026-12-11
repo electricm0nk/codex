@@ -1,0 +1,83 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 20.0,
+    "description": "When wielded in one hand with nothing in the other, you can spend a swift action to gain a +2 bonus on your next attack roll before the end of your turn.",
+    "key": "Sickle-Sword",
+    "name": "Sickle-Sword",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Sickle-Sword"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Resizable.Melee.OneHanded.Exotic.Standard.Slashing.Sword"
+      },
+      {
+        "key": "COST",
+        "value": "20"
+      },
+      {
+        "key": "WT",
+        "value": "4"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "2"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d8"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Material ~ Steel.Special Quality ~ Distracting"
+      },
+      {
+        "key": "WIELD",
+        "value": "OneHanded"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "SPROP",
+        "value": "When wielded in one hand with nothing in the other, you can spend a swift action to gain a +2 bonus on your next attack roll before the end of your turn."
+      },
+      {
+        "key": "TYPE",
+        "value": "Bladeheavy.Weapon Group Blades Heavy"
+      }
+    ],
+    "weight_lbs": 4.0
+  },
+  "ingested_at": "2026-12-11T22:10:55Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 50,
+    "path": "pathfinder/paizo/player_companion/adventurers_armory_2/aa2_equip_arms_armor.lst",
+    "record_key": "Sickle-Sword",
+    "sha256": "c2b0148a9dcde8433f1b42efe4b7f3022e56b7d811a638b7295de4099db55ec4"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

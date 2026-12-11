@@ -1,0 +1,47 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 2100.0,
+    "description": "Ingested; Fort DC 16; Onset 10 min; Freq 1 min (6); Effect 1d4 Dex dmg; Cure 1 save. While still suffering from Dex damage, 2-handed attacks or movement more than 10 ft./round deals 2d6 damage.",
+    "key": "Poison (Grinding Joint Paste)",
+    "name": "Poison (Grinding Joint Paste)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Poison.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "2100"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      },
+      {
+        "key": "SPROP",
+        "value": "Ingested; Fort DC 16; Onset 10 min; Freq 1 min (6); Effect 1d4 Dex dmg; Cure 1 save. While still suffering from Dex damage, 2-handed attacks or movement more than 10 ft./round deals 2d6 damage."
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-11T22:10:55Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 126,
+    "path": "pathfinder/paizo/player_companion/adventurers_armory_2/aa2_equip_general.lst",
+    "record_key": "Poison (Grinding Joint Paste)",
+    "sha256": "4fb71f1e700573133154ba8c7b5d5c638f6601810aece51c5846733d5152bb5c"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

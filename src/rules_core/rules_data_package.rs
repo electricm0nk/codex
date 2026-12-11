@@ -802,6 +802,8 @@ rules_tables_registry! {
         "equipment_gap_tables/ADVENTURERS_GUIDE_GAP_ROWS" => of_table(&cat::equipment_gap_tables::ADVENTURERS_GUIDE_GAP_ROWS);
         "equipment_gap_tables/ULTIMATE_MAGIC_GAP_ROWS" => of_table(&cat::equipment_gap_tables::ULTIMATE_MAGIC_GAP_ROWS);
         "equipment_gap_tables/BEGINNER_BOX_GAP_ROWS" => of_table(&cat::equipment_gap_tables::BEGINNER_BOX_GAP_ROWS);
+        "equipment_gap_tables/ADVENTURERS_ARMORY_2_GAP_ROWS" => of_table(&cat::equipment_gap_tables::ADVENTURERS_ARMORY_2_GAP_ROWS);
+        "equipment_gap_tables/MELEE_TACTICS_TOOLBOX_GAP_ROWS" => of_table(&cat::equipment_gap_tables::MELEE_TACTICS_TOOLBOX_GAP_ROWS);
         "feat_gap_tables/CORE_RULEBOOK_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::CORE_RULEBOOK_FEAT_GAP_ROWS);
         "feat_gap_tables/CORE_ESSENTIALS_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::CORE_ESSENTIALS_FEAT_GAP_ROWS);
         "feat_gap_tables/ADVANCED_RACE_GUIDE_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::ADVANCED_RACE_GUIDE_FEAT_GAP_ROWS);

@@ -1,0 +1,59 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "Equipmods",
+    "cost_gp": 18000.0,
+    "description": "Positive or negative keyed, 3/day wielder of same key can add 1 die to channeled energy, resist opposite energy 10 points.",
+    "key": "Special Ability ~ Channeling ~ Shield",
+    "name": "Channeling",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Special Ability ~ Channeling ~ Shield"
+      },
+      {
+        "key": "TYPE",
+        "value": "Shield"
+      },
+      {
+        "key": "COST",
+        "value": "18000"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "2,ShieldEnhancement,Shield"
+      },
+      {
+        "key": "SPROP",
+        "value": "Positive or negative keyed, 3/day wielder of same key can add 1 die to channeled energy, resist opposite energy 10 points."
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-11T22:10:55Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 12,
+    "path": "pathfinder/paizo/player_companion/melee_tactics_toolbox/mtt_equipmods.lst",
+    "record_key": "Special Ability ~ Channeling ~ Shield",
+    "sha256": "9ee53e2f9da008ff1f15ca7cc8df4f0383fe4669987581ffb553682859d90407"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ]
+}

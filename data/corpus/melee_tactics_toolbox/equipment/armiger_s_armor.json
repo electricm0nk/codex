@@ -1,0 +1,87 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 1500.0,
+    "description": "Adamantine, lt. fortified, armor can be donned, removed with a command word.",
+    "key": "Armiger's Armor",
+    "name": "Armiger's Armor",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "COMBAT",
+          "AC",
+          "9",
+          "TYPE=Armor"
+        ]
+      },
+      {
+        "qualifiers": [
+          "VAR",
+          "ArmorCheckPenalty",
+          "6"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Full Plate"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Armor.Heavy.ArmorProfHeavy.Suit.Specific"
+      },
+      {
+        "key": "COST",
+        "value": "1500"
+      },
+      {
+        "key": "WT",
+        "value": "50"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "-6"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Special Ability ~ Fortification / Light ~ Armor.Special Ability ~ Enhancement Cost|1850.Special Ability ~ +1 ~ Armor.Material ~ Adamantine ~ Armor / Heavy"
+      },
+      {
+        "key": "MAXDEX",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "SPELLFAILURE",
+        "value": "35"
+      },
+      {
+        "key": "SPROP",
+        "value": "Adamantine, lt. fortified, armor can be donned, removed with a command word."
+      }
+    ],
+    "weight_lbs": 50.0
+  },
+  "ingested_at": "2026-12-11T22:10:55Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 40,
+    "path": "pathfinder/paizo/player_companion/melee_tactics_toolbox/mtt_equip_arms_armor.lst",
+    "record_key": "Armiger's Armor",
+    "sha256": "804aef2132f97a7508faff5db24c68d54690672aeed60ecba5d61eb3d6967263"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

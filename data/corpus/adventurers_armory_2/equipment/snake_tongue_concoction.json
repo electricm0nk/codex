@@ -1,0 +1,47 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 50.0,
+    "description": "Once during duration, as a swift action, lick or spit on a held weapon to apply a dose of black adder venom. Vishkanya apply their racial poison instead; this does not count against that trait's uses per day. Imparts a -1 penalty on Fort saves. Unstable if mixed with other concoctions!",
+    "key": "Snake-Tongue Concoction",
+    "name": "Snake-Tongue Concoction",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Alchemical.Consumable.Concoction"
+      },
+      {
+        "key": "COST",
+        "value": "50"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      },
+      {
+        "key": "SPROP",
+        "value": "Once during duration, as a swift action, lick or spit on a held weapon to apply a dose of black adder venom. Vishkanya apply their racial poison instead; this does not count against that trait's uses per day. Imparts a -1 penalty on Fort saves. Unstable if mixed with other concoctions!"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-11T22:10:55Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 94,
+    "path": "pathfinder/paizo/player_companion/adventurers_armory_2/aa2_equip_general.lst",
+    "record_key": "Snake-Tongue Concoction",
+    "sha256": "4fb71f1e700573133154ba8c7b5d5c638f6601810aece51c5846733d5152bb5c"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

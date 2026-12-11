@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 75.0,
+    "description": "+2 bonus on Handle Animal and wild empathy checks and a -5 penalty on attempts to track the wearer by his original scent. If tracking the smell of beast-scent itself, +10 bonus instead.",
+    "key": "Beast-Scent",
+    "name": "Beast-Scent",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Alchemical.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "75"
+      },
+      {
+        "key": "WT",
+        "value": "0.5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      },
+      {
+        "key": "SPROP",
+        "value": "+2 bonus on Handle Animal and wild empathy checks and a -5 penalty on attempts to track the wearer by his original scent. If tracking the smell of beast-scent itself, +10 bonus instead."
+      }
+    ],
+    "weight_lbs": 0.5
+  },
+  "ingested_at": "2026-12-11T22:10:55Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 81,
+    "path": "pathfinder/paizo/player_companion/adventurers_armory_2/aa2_equip_general.lst",
+    "record_key": "Beast-Scent",
+    "sha256": "4fb71f1e700573133154ba8c7b5d5c638f6601810aece51c5846733d5152bb5c"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

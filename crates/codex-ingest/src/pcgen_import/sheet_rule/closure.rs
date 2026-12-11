@@ -1053,7 +1053,7 @@ pub(crate) mod tests {
     use super::*;
 
     /// SD-37 E1.3: the Pathfinder 1e registry entries are the paths the converter has always
-    /// read: the one book table holds 38 books, 13 of them outside the one book subtree. E3.4:
+    /// read: the one book table holds 40 books, 15 of them outside the one book subtree. E3.4:
     /// Starfinder registers no subtree; it is read through its converted books' `.pcc`
     /// (`system_books::CONVERTED_BOOKS`), so a missing checkout is refused naming the `.pcc` --
     /// never converted from Pathfinder's books.
@@ -1061,12 +1061,12 @@ pub(crate) mod tests {
     fn the_book_subtree_is_keyed_by_game_system() {
         assert_eq!(BOOKS_RELATIVE.books(GameSystem::Pathfinder1e), &["pathfinder/paizo/roleplaying_game"]);
         let table = system_books::BOOK_DIRS.books(GameSystem::Pathfinder1e);
-        assert_eq!(table.len(), 38);
+        assert_eq!(table.len(), 40);
         assert!(table.iter().all(|d| d.starts_with("pathfinder/")));
         let ids: Vec<&str> = table.iter().map(|d| d.rsplit('/').next().unwrap_or_default()).collect();
         assert!(ids.windows(2).all(|w| w[0] < w[1]), "rows sorted by book id, no id twice: {ids:?}");
         let outside = table.iter().filter(|d| !d.starts_with("pathfinder/paizo/roleplaying_game/")).count();
-        assert_eq!(outside, 13);
+        assert_eq!(outside, 15);
         for other in GameSystem::ALL.into_iter().filter(|s| *s != GameSystem::Pathfinder1e) {
             assert!(system_books::BOOK_DIRS.books(other).is_empty(), "{other}");
         }

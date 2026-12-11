@@ -205,6 +205,7 @@ fn corpus_book_dir_opt(short_code: &str) -> Option<&'static str> {
         BOOK_UPSI => "ultimate_psionics",
         BOOK_UC => "ultimate_combat",
         // The corpus-gap lane's rows carry books the compiled tables never did.
+        "AA2" => "adventurers_armory_2",
         "AG" => "adventurers_guide",
         "B2" => "bestiary_2",
         "B3" => "bestiary_3",
@@ -220,6 +221,7 @@ fn corpus_book_dir_opt(short_code: &str) -> Option<&'static str> {
         "ISTEM" => "inner_sea_temples",
         "ISWG" => "inner_sea_world_guide",
         "MC" => "monster_codex",
+        "MTT" => "melee_tactics_toolbox",
         "MYTHIC" => "mythic_adventures",
         "OA" => "occult_adventures",
         "UW" => "ultimate_wilderness",

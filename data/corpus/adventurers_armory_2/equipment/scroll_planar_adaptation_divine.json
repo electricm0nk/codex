@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 700.0,
+    "description": "Grants immunity to the harmful environmental effects of a particular plane of existence, (toxicity, extreme temperatures, lack of air, etc). Grants energy resistance 20 to a single energy type prevalent on that plane.",
+    "key": "Scroll (Planar Adaptation/Divine)",
+    "name": "Scroll (Planar Adaptation/Divine)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Scroll.Divine.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "700"
+      },
+      {
+        "key": "WT",
+        "value": "0.01"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "SPROP",
+        "value": "Grants immunity to the harmful environmental effects of a particular plane of existence, (toxicity, extreme temperatures, lack of air, etc). Grants energy resistance 20 to a single energy type prevalent on that plane."
+      }
+    ],
+    "weight_lbs": 0.01
+  },
+  "ingested_at": "2026-12-11T22:10:55Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 28,
+    "path": "pathfinder/paizo/player_companion/adventurers_armory_2/aa2_equip_magic_items.lst",
+    "record_key": "Scroll (Planar Adaptation/Divine)",
+    "sha256": "a7d242629cb18e80a4cbc625910766126b8a26aa3116fa584dbe81b29a76270c"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

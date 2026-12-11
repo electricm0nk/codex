@@ -27777,6 +27777,12 @@ mod pf_seed_render_hash;
 #[path = "import_writes_equipment_sets.rs"]
 mod import_writes_equipment_sets;
 
+/// An item of each added Player Companion book imports as a catalog item, and the worn armour
+/// reaches the Armor Class.
+#[cfg(test)]
+#[path = "import_the_two_new_books.rs"]
+mod import_the_two_new_books;
+
 /// The two-master checks on the desktop's writers (SD-42 E4.3). A child module so it reaches
 /// `after_write`'s writers and `set_character_campaigns_at_root`.
 #[cfg(test)]

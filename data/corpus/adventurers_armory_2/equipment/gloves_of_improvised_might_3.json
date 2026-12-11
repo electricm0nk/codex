@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 36000.0,
+    "description": "Grants an enhancement bonus of +3 on attack and damage rolls with improvised weapons. Grants any weapon special abilities it possesses to improvised weapons as well. Has no effect on normal weapons unless used in a manner that causes them to be treated as improvised weapons.",
+    "key": "Gloves of Improvised Might +3",
+    "name": "Gloves of Improvised Might +3",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Glove.Enhancement.Weapon.Melee.Thrown"
+      },
+      {
+        "key": "COST",
+        "value": "36000"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "SPROP",
+        "value": "Grants an enhancement bonus of +3 on attack and damage rolls with improvised weapons. Grants any weapon special abilities it possesses to improvised weapons as well. Has no effect on normal weapons unless used in a manner that causes them to be treated as improvised weapons."
+      }
+    ],
+    "weight_lbs": 1.0
+  },
+  "ingested_at": "2026-12-11T22:10:55Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 13,
+    "path": "pathfinder/paizo/player_companion/adventurers_armory_2/aa2_equip_magic_items.lst",
+    "record_key": "Gloves of Improvised Might +3",
+    "sha256": "a7d242629cb18e80a4cbc625910766126b8a26aa3116fa584dbe81b29a76270c"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

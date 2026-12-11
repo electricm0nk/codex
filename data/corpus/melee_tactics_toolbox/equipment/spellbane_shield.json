@@ -1,0 +1,103 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 30.0,
+    "description": "can grant full cover, +3 on saves against spells, spell-like and supernatural abilities, -10 points of damage from such sources.",
+    "key": "Spellbane Shield",
+    "name": "Spellbane Shield",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "COMBAT",
+          "AC",
+          "4",
+          "TYPE=Shield"
+        ]
+      },
+      {
+        "qualifiers": [
+          "COMBAT",
+          "TOHIT",
+          "-2",
+          "PREABILITY:1,CATEGORY=FEAT,Tower Shield Proficiency"
+        ]
+      },
+      {
+        "qualifiers": [
+          "COMBAT",
+          "TOHIT",
+          "SHIELDACCHECK",
+          "!PREABILITY:1,CATEGORY=FEAT,Tower Shield Proficiency"
+        ]
+      },
+      {
+        "qualifiers": [
+          "VAR",
+          "ArmorCheckPenalty",
+          "10"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "SHIELD|Tower Shield"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Shield.Tower.Specific.Close.Nonmetal"
+      },
+      {
+        "key": "COST",
+        "value": "30"
+      },
+      {
+        "key": "WT",
+        "value": "45"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "-10"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Special Ability ~ Enhancement Cost|75000.Special Ability ~ +2 ~ Shield.Material ~ Wood"
+      },
+      {
+        "key": "MAXDEX",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "SPELLFAILURE",
+        "value": "50"
+      },
+      {
+        "key": "SPROP",
+        "value": "can grant full cover, +3 on saves against spells, spell-like and supernatural abilities, -10 points of damage from such sources."
+      }
+    ],
+    "weight_lbs": 45.0
+  },
+  "ingested_at": "2026-12-11T22:10:55Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 54,
+    "path": "pathfinder/paizo/player_companion/melee_tactics_toolbox/mtt_equip_arms_armor.lst",
+    "record_key": "Spellbane Shield",
+    "sha256": "804aef2132f97a7508faff5db24c68d54690672aeed60ecba5d61eb3d6967263"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ]
+}

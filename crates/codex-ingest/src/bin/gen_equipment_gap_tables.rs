@@ -199,6 +199,11 @@ const EQUIPMENT_BOOK_AG: &str = "AG";
 // new-content book, routed in `cache_gen::equipment_gap`'s `book_routing`
 // alongside this constant.
 const EQUIPMENT_BOOK_BB: &str = "BB";
+// Two Player Companion books added through the one book table: every equipment and
+// equipment-modifier unit of each is in `docs/work-inventory.pathfinder-1e-added.json`, from the
+// files below. Routed in `cache_gen::equipment_gap`'s `book_routing` alongside these constants.
+const EQUIPMENT_BOOK_AA2: &str = "AA2";
+const EQUIPMENT_BOOK_MTT: &str = "MTT";
 
 /// Refuses to ship a description whose rendering the player would see as
 /// broken PCGen syntax -- an unsubstituted `%N`/`%<KEYWORD>` reference or a
@@ -747,6 +752,25 @@ const BOOK_INPUTS: &[BookInput] = &[
         files: &[
             "pathfinder/paizo/roleplaying_game/beginner_box/bbox_equip_magic_items.lst",
             "pathfinder/paizo/roleplaying_game/beginner_box/bbox_equip_arms_armor.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_AA2,
+        slug: "adventurers_armory_2",
+        files: &[
+            "pathfinder/paizo/player_companion/adventurers_armory_2/aa2_equip_arms_armor.lst",
+            "pathfinder/paizo/player_companion/adventurers_armory_2/aa2_equip_general.lst",
+            "pathfinder/paizo/player_companion/adventurers_armory_2/aa2_equip_magic_items.lst",
+            "pathfinder/paizo/player_companion/adventurers_armory_2/aa2_equipmods.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_MTT,
+        slug: "melee_tactics_toolbox",
+        files: &[
+            "pathfinder/paizo/player_companion/melee_tactics_toolbox/mtt_equip_arms_armor.lst",
+            "pathfinder/paizo/player_companion/melee_tactics_toolbox/mtt_equip_general.lst",
+            "pathfinder/paizo/player_companion/melee_tactics_toolbox/mtt_equipmods.lst",
         ],
     },
 ];
