@@ -171,6 +171,8 @@ impl SavedCharacterStore {
         let mut character_input = parse_character_input(&character_input_text)?;
         if metadata.game_system == PATHFINDER_GAME_SYSTEM {
             keep_deity_row_equal_to_the_bio(root, &mut character_input);
+            // An old save's family ranks (`skill:perform`) read on one specialty, on every load path.
+            crate::rules_core::skill_allocation::family_ranks_to_one_specialty(&mut character_input);
         }
 
         Ok(SavedCharacterEnvelope {
