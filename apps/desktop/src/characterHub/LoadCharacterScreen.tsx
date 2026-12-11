@@ -8,6 +8,8 @@ import { cloneCharacter } from '../boundary/cloneCharacter';
 import { loadDeleteCharacter } from '../boundary/loadDeleteCharacter';
 import { loadImportCharacter } from '../boundary/loadImportCharacter';
 import { importPcg, PCG_FILE_FILTER, pcgReportCounts, type PcgImportReport } from '../boundary/importPcg';
+import { loadImportReportPreview, type ImportReportPreview } from '../boundary/sendReport';
+import { sendImportReport } from '../feedback/reportRoute';
 import { loadCharacterPortrait } from '../boundary/characterPortrait';
 import { listStarterSeedErrors, restoreStarterCharacters } from '../boundary/restoreStarterCharacters';
 import { buildPreviewDetail } from './previewData';
@@ -185,6 +187,49 @@ export function pcgImportedStatus(displayLabel: string, report: PcgImportReport)
   return count === 0 ? `Imported "${displayLabel}".` : `Imported "${displayLabel}" with ${count} ${count === 1 ? 'error' : 'errors'} (see Import Errors in its notes).`;
 }
 
+/** The PCGen version the file states (its `VERSION` line), else null. */
+export function pcgenVersionOf(report: PcgImportReport): string | null {
+  return report.lines.find((line) => line.key === 'VERSION')?.from ?? null;
+}
+
+/**
+ * After an import that left things out: the exact text a report would send, and the question. Once
+ * answered Yes, the outcome in its own words, and Close.
+ */
+export function ImportReportPrompt(props: {
+  preview: ImportReportPreview;
+  result: string | null;
+  sending: boolean;
+  onYes: () => void;
+  onNo: () => void;
+  onClose: () => void;
+}) {
+  return (
+    <section role="dialog" aria-label="Send an import report" style={{ border: '1px solid var(--color-border)', borderRadius: 12, marginTop: '0.75rem', padding: '0.75rem 1rem' }}>
+      <h3 style={{ fontSize: '0.95rem', margin: 0 }}>Send a report of what the import left out?</h3>
+      <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.8rem', margin: '0.35rem 0' }}>This is the whole text that would be sent. It holds no name, notes or file name.</p>
+      <pre style={{ fontSize: '0.75rem', maxHeight: '12rem', overflowY: 'auto', whiteSpace: 'pre-wrap' }}>{props.preview.shown}</pre>
+      {props.result === null ? (
+        <div style={{ display: 'flex', gap: '0.6rem' }}>
+          <button type="button" onClick={props.onYes} disabled={props.sending} style={barButton('primary', !props.sending)}>
+            Yes, send it
+          </button>
+          <button type="button" onClick={props.onNo} disabled={props.sending} style={barButton('default', !props.sending)}>
+            No
+          </button>
+        </div>
+      ) : (
+        <div style={{ alignItems: 'baseline', display: 'flex', gap: '0.6rem' }}>
+          <p style={{ fontSize: '0.85rem', margin: 0 }}>{props.result}</p>
+          <button type="button" onClick={props.onClose} style={barButton('default', true)}>
+            Close
+          </button>
+        </div>
+      )}
+    </section>
+  );
+}
+
 /** The sidecar's report: what became of every line of the file, and every row the engine needed. */
 export function PcgImportReportPanel(props: { report: PcgImportReport; onClose: () => void }) {
   const { report } = props;
@@ -251,6 +296,9 @@ export function LoadCharacterScreen(props: {
   const [importing, setImporting] = useState(false);
   const [choosingImport, setChoosingImport] = useState(false);
   const [importReport, setImportReport] = useState<PcgImportReport | null>(null);
+  const [reportPreview, setReportPreview] = useState<ImportReportPreview | null>(null);
+  const [reportResult, setReportResult] = useState<string | null>(null);
+  const [reportSending, setReportSending] = useState(false);
   const [restoring, setRestoring] = useState(false);
   const [seedNotice, setSeedNotice] = useState<string | null>(null);
 
@@ -418,6 +466,8 @@ export function LoadCharacterScreen(props: {
 
     setImporting(true);
     setImportReport(null);
+    setReportPreview(null);
+    setReportResult(null);
     setStatus(`Importing ${filePath}…`);
     try {
       const { outcome, report } = await importPcg({ filePath, savedAt: new Date().toISOString() });
@@ -426,6 +476,13 @@ export function LoadCharacterScreen(props: {
         setStatus(pcgImportedStatus(outcome.summary.displayLabel, report));
         setSelectedId(outcome.summary.characterId);
         props.onRefresh();
+        if (report.importErrors.length > 0) {
+          try {
+            setReportPreview(await loadImportReportPreview(report.importErrors, pcgenVersionOf(report)));
+          } catch {
+            // No prompt when the report cannot be built; the notes still list the errors.
+          }
+        }
       } else {
         const refresh = toCharacterMutationRefresh(outcome, [], []);
         setStatus(refresh.kind === 'blocked' ? `Import failed: ${refresh.message}` : 'Import failed.');
@@ -434,6 +491,18 @@ export function LoadCharacterScreen(props: {
       setStatus(cause instanceof Error ? cause.message : 'Could not import the PCGen file.');
     } finally {
       setImporting(false);
+    }
+  }
+
+  async function handleSendImportReport() {
+    if (!reportPreview) {
+      return;
+    }
+    setReportSending(true);
+    try {
+      setReportResult((await sendImportReport(reportPreview)).message);
+    } finally {
+      setReportSending(false);
     }
   }
 
@@ -570,6 +639,16 @@ export function LoadCharacterScreen(props: {
       </div>
 
       {status ? <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.85rem', margin: '0.75rem 0 0' }}>{status}</p> : null}
+      {reportPreview ? (
+        <ImportReportPrompt
+          preview={reportPreview}
+          result={reportResult}
+          sending={reportSending}
+          onYes={() => void handleSendImportReport()}
+          onNo={() => setReportPreview(null)}
+          onClose={() => setReportPreview(null)}
+        />
+      ) : null}
       {importReport ? <PcgImportReportPanel report={importReport} onClose={() => setImportReport(null)} /> : null}
 
       {/* Action bar */}

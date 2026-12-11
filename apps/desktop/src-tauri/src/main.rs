@@ -289,6 +289,7 @@ fn main() {
             browser_handoff::handoff_defect_report_to_browser,
             report_api::report_api_availability,
             report_api::send_report,
+            report_api::import_report_preview,
             is_install_eligible,
             perform_install,
             perform_restore_previous,
