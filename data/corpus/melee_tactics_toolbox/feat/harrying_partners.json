@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-11T22:25:39Z",
+  "data": {
+    "key": "Harrying Partners",
+    "category": "Combat,Teamwork",
+    "name": "Harrying Partners",
+    "description": "Your movements perfectly synchronize with your ally's to greater effect. When you successfully use the aid another action to improve the Armor Class or attack roll of an ally who also has this feat, the benefit from aid another lasts until the beginning of your next turn.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,TYPE.Teamwork",
+      "PRETEXT:Any teamwork feat, base attack bonus +6.",
+      "PRETOTALAB:6"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/melee_tactics_toolbox/mtt_feats.lst",
+    "sha256": "8cfeac1e2e2d58a0930b120134f365a27d522a3eba1dc17fe67218de7d1ee5db",
+    "line": 21,
+    "record_key": "Harrying Partners"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-11T22:25:39Z",
+  "data": {
+    "key": "Improvisational Healer",
+    "category": "General",
+    "name": "Improvisational Healer",
+    "description": "In any urban or natural setting, you can scavenge for useful medical supplies. When attempting a Heal check that normally requires a healer's kit, you don't take a penalty on the check for not having a healer's kit. When you use a healer's kit, you can augment it with improvised supplies, gaining an additional +2 circumstance bonus on your check. Finally, you can treat any potion of cure light wounds, potion of cure moderate wounds, or potion of cure serious wounds you drink yourself or administer to another character as though its caster level were equal to the number of ranks you have in the Heal skill. The spell's normal limitations apply; for example, a potion of cure light wounds can cure a maximum of 1d8+5 points of damage, even if you have more than 5 ranks in the Heal skill.",
+    "prerequisites": [
+      "PRESKILL:1,Heal=1",
+      "PRETEXT:Heal 1 rank."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/adventurers_armory_2/aa2_feats.lst",
+    "sha256": "9ca5df50911cbfc5853b93dc18c3721f91320880dd8b63dcf9f8972e713ea527",
+    "line": 19,
+    "record_key": "Improvisational Healer"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

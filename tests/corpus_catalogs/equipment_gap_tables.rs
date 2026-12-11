@@ -149,6 +149,12 @@ const EXPECTED_PER_BOOK: &[(&str, usize)] = &[
     // lst:16`, a declared/blacklisted name INCLUDED under a Codex-generated
     // neutral identity per `decisions.md §24`, not excluded).
     ("BB", 19),
+    // The two Player Companion books added through the one book table: each figure is the book's
+    // `equipment` + `equipment_modifier` units in `docs/work-inventory.pathfinder-1e-added.json`
+    // (AA2 258, of them 3 under a Codex-generated neutral name; MTT 91), equal to the rows of its
+    // generated table.
+    ("AA2", 258),
+    ("MTT", 91),
 ];
 
 #[test]
@@ -161,8 +167,9 @@ fn the_gap_lane_carries_one_row_per_previously_engine_does_not_hold_unit() {
          re-derive the per-book figures from docs/work-inventory.json before changing them"
     );
     assert_eq!(
-        total, 1973,
-        "1973 = 1954 + 19 (`decisions.md §27b`: `beginner_box` \
+        total, 2322,
+        "2322 = 1973 + 349 (the two added Player Companion books: AA2 258 + MTT 91, see \
+         EXPECTED_PER_BOOK). 1973 = 1954 + 19 (`decisions.md §27b`: `beginner_box` \
          had no BOOK_INPUT entry at all -- see EXPECTED_PER_BOOK's `BB` entry above). \
          1954 = 1953 + 1 (the book-onboarding pass, group C, `decisions.md §20` residual: \
          `ag_equipmods.lst` was absent from adventurers_guide's BOOK_INPUTS, so its one real \

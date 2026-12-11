@@ -268,6 +268,18 @@ pub(crate) const BOOK_SPECS: &[BookSpec] = &[
         dir: "pathfinder/paizo/campaign_setting/inner_sea_gods",
         files: &["pathfinder/paizo/campaign_setting/inner_sea_gods/isg_abilities_feat.lst"],
     },
+    BookSpec {
+        rule_set: RuleSetId::AdventurersArmory2,
+        book_id: "adventurers_armory_2",
+        dir: "pathfinder/paizo/player_companion/adventurers_armory_2",
+        files: &["pathfinder/paizo/player_companion/adventurers_armory_2/aa2_feats.lst"],
+    },
+    BookSpec {
+        rule_set: RuleSetId::MeleeTacticsToolbox,
+        book_id: "melee_tactics_toolbox",
+        dir: "pathfinder/paizo/player_companion/melee_tactics_toolbox",
+        files: &["pathfinder/paizo/player_companion/melee_tactics_toolbox/mtt_feats.lst"],
+    },
 ];
 
 /// Hoisted to `cache_gen` (R14-04).
@@ -548,7 +560,8 @@ mod tests {
     /// test rather than silently under-covered.
     #[test]
     fn book_specs_matches_gen_feat_gap_tables_book_count() {
-        assert_eq!(BOOK_SPECS.len(), 19, "BOOK_SPECS must mirror gen_feat_gap_tables.rs's BOOK_INPUTS 1:1");
+        // 19 + the two Player Companion books.
+        assert_eq!(BOOK_SPECS.len(), 21, "BOOK_SPECS must mirror gen_feat_gap_tables.rs's BOOK_INPUTS 1:1");
     }
 
     #[test]

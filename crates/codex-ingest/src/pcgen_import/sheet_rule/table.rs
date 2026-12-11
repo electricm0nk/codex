@@ -194,6 +194,7 @@ pub const ROWS: &[Row] = &[
     Row { token_type: "PREDOMAIN", family: Family::Prereq, maps_to: MapsTo::Applies },
     Row { token_type: "PREWEAPONPROF", family: Family::Prereq, maps_to: MapsTo::Applies },
     Row { token_type: "PREPROFWITHSHIELD", family: Family::Prereq, maps_to: MapsTo::Applies },
+    Row { token_type: "PREPROFWITHARMOR", family: Family::Prereq, maps_to: MapsTo::Applies },
     Row { token_type: "PREARMORTYPE", family: Family::Prereq, maps_to: MapsTo::Applies },
     Row { token_type: "PRESPELL", family: Family::Prereq, maps_to: MapsTo::Applies },
     Row { token_type: "PRESPELLTYPE", family: Family::Prereq, maps_to: MapsTo::Applies },
@@ -455,11 +456,11 @@ mod tests {
             .map(|r| r["token_type"].as_str().unwrap().to_string())
             .collect();
         let rust_types: BTreeSet<String> = ROWS.iter().map(|r| r.token_type.to_string()).collect();
-        assert_eq!(json["rows"].as_array().unwrap().len(), 273, "the table has 273 rows (decisions.md §15's 249 plus AT-35-E4-001's 24)");
-        assert_eq!(ROWS.len(), 273, "every JSON row is transcribed, duplicates included");
-        // 273 rows spell 269 distinct token types: four rows repeat a type string (two families
-        // wrote a row for the same head); the transcription keeps all 273.
-        assert_eq!(json_types.len(), 269);
+        assert_eq!(json["rows"].as_array().unwrap().len(), 274, "the table has 274 rows (decisions.md §15's 249 plus AT-35-E4-001's 24 plus PREPROFWITHARMOR)");
+        assert_eq!(ROWS.len(), 274, "every JSON row is transcribed, duplicates included");
+        // 274 rows spell 270 distinct token types: four rows repeat a type string (two families
+        // wrote a row for the same head); the transcription keeps all 274.
+        assert_eq!(json_types.len(), 270);
         let missing: Vec<_> = json_types.difference(&rust_types).collect();
         let extra: Vec<_> = rust_types.difference(&json_types).collect();
         assert!(missing.is_empty() && extra.is_empty(), "missing={missing:?} extra={extra:?}");

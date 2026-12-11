@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-11T22:25:39Z",
+  "data": {
+    "key": "Steadfast Slayer",
+    "category": "Combat",
+    "name": "Steadfast Slayer",
+    "description": "Like the dragonslayers and giantslayers of legend, you stand alone against creatures far larger than you. If you are the only character threatening an opponent and you successfully attack the opponent with a two-handed melee weapon, for each size category larger than you that opponent is, you gain a +2 bonus on your melee damage roll.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/melee_tactics_toolbox/mtt_feats.lst",
+    "sha256": "8cfeac1e2e2d58a0930b120134f365a27d522a3eba1dc17fe67218de7d1ee5db",
+    "line": 34,
+    "record_key": "Steadfast Slayer"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

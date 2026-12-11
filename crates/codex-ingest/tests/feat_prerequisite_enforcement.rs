@@ -337,7 +337,10 @@ fn the_number_of_records_carrying_any_prerequisite_is_the_real_one() {
     // + 108 of SD-32 T9 onboarding's (card 11) 109 new rows (inner_sea_combat
     // 23 + inner_sea_gods 86) carry a real `PRE`-family token -- re-derived
     // via `feats_all::tests::the_per_book_prerequisite_coverage_is_the_real_one`.
-    assert_eq!(with_any, 2030, "of 2227");
+    // + 41 of the two Player Companion books' 46 gap rows (adventurers_armory_2 13 of 15,
+    // melee_tactics_toolbox 28 of 31, the per-book lines `gen_feat_gap_tables` writes into
+    // `feat_gap_prereq_tokens.rs`) carry a real `PRE`-family token.
+    assert_eq!(with_any, 2071, "of 2273");
 }
 
 // ---------------------------------------------------------------------------
@@ -546,7 +549,7 @@ fn every_ineligible_feat_states_a_reason_for_every_build() {
         let level = input.chosen.class_levels[0].level;
         let facts = prereq_facts(input);
         let reports = evaluate_every_catalog_feat(&facts);
-        assert_eq!(reports.len(), 2227);
+        assert_eq!(reports.len(), 2273);
         for report in &reports {
             if report.is_eligible {
                 assert_eq!(report.unavailable_reason(), None);

@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-11T22:25:39Z",
+  "data": {
+    "key": "Cudgeler Takedown",
+    "category": "Combat,Style",
+    "name": "Cudgeler Takedown",
+    "description": "Opponents you batter to the ground stay down. When you hit with a charge attack using the Cudgeler Style feat, your weapon deals damage as though it were one size category larger for 1 round or until it leaves your hand. When you successfully trip an opponent with the Cudgeler Sweep feat, your opponent must succeed at a Fortitude save (DC ) or be stunned for 1 round.",
+    "prerequisites": [
+      "PREABILITY:3,CATEGORY=FEAT,Bludgeoner,Cudgeler Style,Cudgeler Sweep",
+      "PREMULT:1,[PRETOTALAB:9],[PREVARGTEQ:MonkFeatQualify,9]",
+      "PRETEXT:Bludgeoner, Cudgeler Style, Cudgeler Sweep, base attack bonus +9 or monk level 9th."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/melee_tactics_toolbox/mtt_feats.lst",
+    "sha256": "8cfeac1e2e2d58a0930b120134f365a27d522a3eba1dc17fe67218de7d1ee5db",
+    "line": 39,
+    "record_key": "Cudgeler Takedown"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

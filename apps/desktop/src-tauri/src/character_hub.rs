@@ -19140,8 +19140,9 @@ mod tests {
         // (card 11) 109: inner_sea_combat 23 + inner_sea_gods 86). This is
         // the character sheet's own feat list, so this number moving is
         // the evidence that the gap lane's rows reach a player and not
-        // only a table.
-        assert_eq!(response.entries.len(), 2227, "no record may be filtered away");
+        // only a table. + 46 gap rows of the two Player Companion books
+        // (adventurers_armory_2 15, melee_tactics_toolbox 31): 2227 -> 2273.
+        assert_eq!(response.entries.len(), 2273, "no record may be filtered away");
         for entry in &response.entries {
             let eligibility = entry
                 .eligibility
@@ -19186,7 +19187,7 @@ mod tests {
     #[test]
     fn the_character_less_catalog_sends_no_eligibility_key() {
         let response = crate::feat_catalog::build_feat_catalog();
-        assert_eq!(response.entries.len(), 2227);
+        assert_eq!(response.entries.len(), 2273);
         assert!(response.entries.iter().all(|entry| entry.eligibility.is_none()));
         let json = serde_json::to_string(&response.entries[0]).expect("serialises");
         assert!(!json.contains("eligibility"), "{json}");

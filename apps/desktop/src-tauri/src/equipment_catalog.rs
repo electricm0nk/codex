@@ -1141,7 +1141,8 @@ mod tests {
         println!("described by book: {by_book:?}");
         assert_eq!(
             entries.len(),
-            8119,
+            // 8119 + 349 gap rows of the two Player Companion books (258 + 91).
+            8468,
             "the equipment catalog's served-row count moved; re-derive the floor below before \
              changing it"
         );
@@ -1787,6 +1788,11 @@ mod tests {
         // directly against the regenerated `equipment_gap_tables.rs`
         // (`grep -c 'book: "BB"'`).
         assert_eq!(count_by_book(&response, "BB"), 19);
+        // The two Player Companion books added through the one book table, one row per row of
+        // their generated gap tables (`tests/corpus_catalogs/equipment_gap_tables.rs`
+        // `EXPECTED_PER_BOOK`).
+        assert_eq!(count_by_book(&response, "AA2"), 258);
+        assert_eq!(count_by_book(&response, "MTT"), 91);
 
         // Pinned as a total as well as per book so that a book silently
         // dropping out of the chain cannot be masked by another book
@@ -1808,8 +1814,9 @@ mod tests {
         // ingestion, `decisions.md §27b` -- a pinned-count staleness
         // regression, not a logic regression: this workspace is a
         // SEPARATE cargo build from the root-level sweep that ingested
-        // `beginner_box`, so nothing here re-ran until now).
-        assert_eq!(response.entries.len(), 8119);
+        // `beginner_box`, so nothing here re-ran until now) -> 8468 (+349,
+        // `AA2` 258 + `MTT` 91 above).
+        assert_eq!(response.entries.len(), 8468);
     }
 
     #[test]
@@ -2323,7 +2330,9 @@ mod tests {
         // SD-32 desktop count re-sweep: 1095 -> 1097 (+2, `BB`'s 2
         // `ArmsArmor` rows -- `beginner_box` ingestion, `decisions.md
         // §27b`).
-        assert_eq!(response.entries.len(), 1097);
+        // 1097 -> 1180 (+83): the two Player Companion books' `ArmsArmor` gap rows
+        // (adventurers_armory_2 42 + melee_tactics_toolbox 41, their `_GAP_ROWS.json` categories).
+        assert_eq!(response.entries.len(), 1180);
         for entry in &response.entries {
             assert_eq!(entry.category, "ArmsArmor");
         }

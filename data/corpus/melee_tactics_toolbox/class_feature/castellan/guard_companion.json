@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-11T22:27:09Z",
+  "data": {
+    "key": "Castellan ~ Guard Companion",
+    "name": "Guard Companion",
+    "class": "Cavalier",
+    "description": "The castellan forms a bond with an animal companion that serves as a guard. While most castellans select birds or canines, the castellan can choose any animal companions available to rangers. This ability functions like the druid nature bond ability, except that the castellan's effective druid level is equal to his cavalier level - 3 and his animal companion doesn't gain the share spells special ability.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Castellan ~ Guard Companion"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cavalier Class Feature.ArchetypeAbility.SpecialQuality.CavalierExpertTrainer"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AnimalCompanionLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AnimalCompanionMasterLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AnimalCompanionGranted|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CompanionMasterLVL_Druid|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The castellan forms a bond with an animal companion that serves as a guard. While most castellans select birds or canines, the castellan can choose any animal companions available to rangers. This ability functions like the druid nature bond ability, except that the castellan's effective druid level is equal to his cavalier level - 3 and his animal companion doesn't gain the share spells special ability."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Animal Companion ~ Standard Companions"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Animal Companion ~ Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AnimalCompanionGranted|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AnimalCompanionMasterLVL|CompanionMasterLVL_Druid"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CompanionMasterLVL_Druid|CavalierLVL-3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/melee_tactics_toolbox/mtt_abilities_class.lst",
+    "sha256": "e34778d22f859f1d8526b7d5c06ed2528032f7ca0a304c5338a5e6d8e2585181",
+    "line": 30,
+    "record_key": "Castellan ~ Guard Companion"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

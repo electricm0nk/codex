@@ -8341,6 +8341,30 @@
       ]
     },
     {
+      "token_type": "PREPROFWITHARMOR",
+      "family": "prereq",
+      "maps_to": "Applies",
+      "rule": "PREPROFWITHARMOR:1,TYPE.Medium -> AtLeast{1, [Holds{Proficiency(ArmorGroup(tag))}]}, the PREPROFWITHSHIELD shape with ArmorGroup. Its first record-level instance (not inside a PREMULT) came with melee_tactics_toolbox.",
+      "expr_shape": "n/a",
+      "applies_shape": "Holds{Proficiency}",
+      "prose_effect": "none",
+      "units": {
+        "non_done": 1,
+        "of": 1,
+        "basis": "the record-level heads in melee_tactics_toolbox's feats (docs/work-inventory.pathfinder-1e-added.json)",
+        "lane_units": 1,
+        "note": null
+      },
+      "examples": [
+        {
+          "record": "melee_tactics_toolbox:feat:Shrug On",
+          "source": "pathfinder/paizo/player_companion/melee_tactics_toolbox/mtt_feats.lst:33",
+          "raw": "PREPROFWITHARMOR:1,TYPE.Medium",
+          "sheet_line": "held when the character holds medium armor proficiency"
+        }
+      ]
+    },
+    {
       "token_type": "PREARMORTYPE",
       "family": "prereq",
       "maps_to": "Applies",

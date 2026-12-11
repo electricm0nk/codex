@@ -198,7 +198,9 @@ mod tests {
         // 9 inner_sea_taverns rows + SD-32 T9 onboarding's (card 11) 109
         // (inner_sea_combat 23 + inner_sea_gods 86)). Re-derived from the
         // live catalog, not incremented on faith.
-        assert_eq!(checked, 2227, "the whole ingested feat catalog must be checked");
+        // + 46 gap rows of the two Player Companion books (adventurers_armory_2 15,
+        // melee_tactics_toolbox 31): 2227 -> 2273.
+        assert_eq!(checked, 2273, "the whole ingested feat catalog must be checked");
     }
 
     /// A longer feat whose name merely begins with a grounded key must not

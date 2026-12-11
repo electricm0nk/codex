@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-11T22:25:39Z",
+  "data": {
+    "key": "Cudgeler Sweep",
+    "category": "Combat,Style",
+    "name": "Cudgeler Sweep",
+    "description": "Your powerful blows can knock down your opponents. When you hit with a charge attack using the Cudgeler Style feat, you can immediately attempt a single trip combat maneuver check against the target with a +2 competence bonus as a free action. This provokes an attack of opportunity as normal for a trip combat maneuver.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Bludgeoner,Cudgeler Style",
+      "PREMULT:1,[PRETOTALAB:5],[PREVARGTEQ:MonkFeatQualify,5]",
+      "PRETEXT:Bludgeoner, Cudgeler Style, base attack bonus +5 or monk level 5th."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/melee_tactics_toolbox/mtt_feats.lst",
+    "sha256": "8cfeac1e2e2d58a0930b120134f365a27d522a3eba1dc17fe67218de7d1ee5db",
+    "line": 38,
+    "record_key": "Cudgeler Sweep"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

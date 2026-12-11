@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-11T22:27:09Z",
+  "data": {
+    "key": "Bloody-Knuckled Rowdy ~ Hand-to-Hand Training",
+    "name": "Hand-to-Hand Training",
+    "class": "Bloodrager",
+    "description": "A bloodyknuckled rowdy deals unarmed damage as a monk of a level equal to his bloodrager level - 2.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bloody-Knuckled Rowdy ~ Hand-to-Hand Training"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bloodrager Class Feature.ArchetypeAbility.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A bloodyknuckled rowdy deals unarmed damage as a monk of a level equal to his bloodrager level - 2."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bloody-Knuckled Rowdy ~ Unarmed Damage"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/melee_tactics_toolbox/mtt_abilities_class.lst",
+    "sha256": "e34778d22f859f1d8526b7d5c06ed2528032f7ca0a304c5338a5e6d8e2585181",
+    "line": 18,
+    "record_key": "Bloody-Knuckled Rowdy ~ Hand-to-Hand Training"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

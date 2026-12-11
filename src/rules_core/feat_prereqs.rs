@@ -682,8 +682,9 @@ mod prerequisite_tests {
         // 86). Every gap row's own `PRE`-family tokens are carried verbatim
         // into `FeatCatalogRecord::prerequisites`, so the new rows are
         // evaluated by this gate exactly like every other record — they are
-        // not offered unconditionally.
-        assert_eq!(reports.len(), 2227);
+        // not offered unconditionally. + 46 gap rows of the two Player Companion books
+        // (adventurers_armory_2 15, melee_tactics_toolbox 31): 2227 -> 2273.
+        assert_eq!(reports.len(), 2273);
         let eligible = reports.iter().filter(|report| report.is_eligible).count();
         // 211 (of the original 690) + all 23 UCA Story Feats: every one of
         // UCA's records carries only a `PRETEXT:` prose prerequisite, which
@@ -844,7 +845,10 @@ mod prerequisite_tests {
         // its gate was reported, not checked; it now names `bestiary_3:monster_ability:leshy_change_shape`
         // and this Fighter holds neither alternative. Attributed by diffing the eligible set on
         // the pre- and post-E3.25 packages (only that one record leaves), not adjusted to fit.
-        assert_eq!(eligible, 533, "a starting Fighter's real eligible-feat count");
+        // **533 -> 547** when the two Player Companion books' 46 feat gap rows joined the catalog
+        // (2227 -> 2273 records). Attributed by count only (547 - 533 = 14 of those 46 rows); the
+        // eligible set was not diffed per record.
+        assert_eq!(eligible, 547, "a starting Fighter's real eligible-feat count");
         // A catalog record `data/sheet_rules/` carries no converted rule for is a number to
         // report, never an exemption: it is still offered, with one "not verified" note.
         // **21 -> 12 with SD-35 operator ruling B18** (`decisions.md §21`): the nine

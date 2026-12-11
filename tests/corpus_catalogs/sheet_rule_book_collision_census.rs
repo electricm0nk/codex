@@ -79,6 +79,9 @@ const KNOWN_UNRESOLVED_BOOK_COLLISIONS: &[(&str, &str)] = &[
     // carries a +2 line the Adventurer's Guide reprint states as words. `find()` picks
     // `adventurers_guide`, the newer printing.
     ("feat", "aldori_dueling_mastery"),
+    // melee_tactics_toolbox first printed it; the ultimate_wilderness reprint words the same rule
+    // differently. `find()` picks `melee_tactics_toolbox` (alphabetical), the older printing.
+    ("feat", "aquatic_combatant"),
     ("feat", "deepsight"),
     ("feat", "distance_thrower"),
     ("feat", "improved_stonecunning"),

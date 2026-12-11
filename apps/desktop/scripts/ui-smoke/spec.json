@@ -294,6 +294,20 @@
       "notes": "This is the item-8-class check that historically catches the race-select-empty defect (see the harness spec's own precedent): the race select must carry more than zero <option>s, not merely render. Brief 1 F1: the operator saw a stray 'H2' before the title; `headingExact` requires a heading reading exactly 'Create a character' and `forbid: H2` fails on any 'H2' text. Neither sees CSS ::before content (innerText/textContent exclude it), which is where the Ayu Mirage community theme's `h2:before { content: \"H2 \" }` put it; `noHeadingMarkers` reads the computed ::before content (uiProbe headingMarkers) and the theme bridge stylesheet now switches the markers off. The class select now lives in the Levels panel (LevelsPanel.tsx) with aria-label 'Class to add', and the probe names a select by its aria-label before its id, so the row requires 'Class to add' (id character-class) non-empty."
     },
     {
+      "id": "create-character-race-picker-monster-group",
+      "screen": "create",
+      "setup": ["create-character-render"],
+      "steps": [
+        { "op": "click", "target": "Filter races", "by": "label" },
+        { "op": "type", "text": "Couatl" },
+        { "op": "select", "target": "Couatl (", "text": "Couatl (" }
+      ],
+      "marker": "Create a character",
+      "expect": ["Couatl ("],
+      "forbid": ["Character not created"],
+      "notes": "The race picker's Monster group (CreateCharacterForm.tsx: an <optgroup label=\"Monster\"> beside \"Races\", fed by list_race_creation_roster's monster: true rows): typing 'Couatl' into the 'Filter races' search box narrows the select, and the creature race the engine offers (character_hub.rs a_monster_race_holds_its_racial_hit_dice_as_class_levels creates race:couatl) can be picked from it. The select target is an option-text substring, as the select op's own $comment entry describes."
+    },
+    {
       "id": "create-character-fill-and-submit",
       "screen": "create",
       "setup": ["create-character-render"],

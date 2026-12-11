@@ -1,0 +1,1 @@
+{"var":"v76da0b7d93235768","label":"Deflecting Armor Drawback","declared_by":["adventurers_armory_2:feat:armor_adept"],"contributions":[{"rule_id":"adventurers_armory_2:ability:deflecting_armor_tracker","expr":{"Const":1},"when":"Always"}],"provenance":{}}

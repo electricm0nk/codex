@@ -1,0 +1,1 @@
+{"var":"v349f42b46f4387e7","label":"Nimble Armor Drawback","declared_by":["adventurers_armory_2:feat:armor_adept"],"contributions":[{"rule_id":"adventurers_armory_2:ability:nimble_armor_tracker","expr":{"Const":1},"when":"Always"}],"provenance":{}}

@@ -915,7 +915,9 @@ mod tests {
         // unchanged (still 6,146, asserted above, still passing) --
         // 6,146 + 1,973 = 8,119, matching `rows.len()` live. Retargeted to
         // the proven total.
-        assert_eq!(rows.len(), 8_119);
+        // + 349 gap rows of the two Player Companion books (adventurers_armory_2 258 +
+        // melee_tactics_toolbox 91, `tests/corpus_catalogs/equipment_gap_tables.rs`): 8,468.
+        assert_eq!(rows.len(), 8_468);
 
         // CRB first, then the documented chain order -- the property the
         // "CRB behaviour unchanged" guarantee rests on.

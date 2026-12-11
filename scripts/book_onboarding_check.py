@@ -70,7 +70,7 @@ PLACES = (
     Place("spell_lane_books", "registration", "block", "crates/codex-ingest/src/pcgen_import/cache_gen/spell_lane_dump.rs",
           "fn book_specs() -> Vec<BookSpec> {", r"^\}", "spell", "the spell lane dump reads these books"),
     Place("class_family_books", "registration", "block", "src/rules_core/pilot_compute/generic_class_chassis.rs",
-          "const CLASS_FAMILY_BOOKS: [&str; 16] = [", r"^\];", "class",
+          "const CLASS_FAMILY_BOOKS: [&str; 17] = [", r"^\];", "class",
           "the generic class chassis reads class records only from these books"),
     Place("equipment_gap_routing", "registration", "line", "crates/codex-ingest/src/pcgen_import/cache_gen/equipment_gap.rs",
           r'=> Some\(\("{book}",', None, "equipment", "an equipment gap row's book code routes to the book's folder"),
