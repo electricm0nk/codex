@@ -3310,7 +3310,8 @@ fn push_thrown_line_damage_total_rows(sheet: &mut LoadSavedCharacterResponse) {
     let mut rows: Vec<ExplanationDto> = Vec::new();
     for weapon in &sheet.weapon_damage {
         let Some(line) = weapon.copy_row.as_deref() else { continue };
-        let key = weapon.weapon_record_key.as_deref().unwrap_or(&weapon.weapon_item_id);
+        // A named copy's lines are named after the copy, as its attack rows are (`name_weapon_copies`).
+        let key = weapon.name.as_deref().or(weapon.weapon_record_key.as_deref()).unwrap_or(&weapon.weapon_item_id);
         for (suffix, label) in [THROWN_LINE, HAND_OF_THE_ACOLYTE_LINE] {
             let name = weapon_line_name(key, label);
             let second = second_line_of(line, suffix);
@@ -3499,13 +3500,20 @@ fn push_two_weapon_attack_rows(
 /// A copy its owner named reads that name in its attack row: "Attack bonus with the equipped
 /// <copy name>: ..." (the row-id contract), the words the comparison keys the line by.
 fn name_weapon_copies(sheet: &mut LoadSavedCharacterResponse) {
+    use codex::rules_core::damage_total::{weapon_line_name, HAND_OF_THE_ACOLYTE_LINE, THROWN_LINE};
     const EQUIPPED: &str = "with the equipped ";
     for weapon in &sheet.weapon_damage {
         let (Some(line), Some(name)) = (weapon.copy_row.as_deref(), weapon.name.as_deref()) else { continue };
-        let id = format!("combat.weapon_attack_bonus.{line}");
-        let Some(row) = sheet.explanations.iter_mut().find(|row| row.id == id) else { continue };
-        if let Some((head, tail)) = row.detail.split_once(EQUIPPED).and_then(|(head, rest)| rest.split_once(':').map(|(_, tail)| (head.to_owned(), tail.to_owned()))) {
-            row.detail = format!("{head}{EQUIPPED}{name}:{tail}");
+        // The copy's own line, then its thrown and Hand of the Acolyte lines, each named after the copy.
+        let lines = [(line.to_owned(), name.to_owned())]
+            .into_iter()
+            .chain([THROWN_LINE, HAND_OF_THE_ACOLYTE_LINE].map(|(suffix, label)| (second_line_of(line, suffix), weapon_line_name(name, label))));
+        for (line, name) in lines {
+            let id = format!("combat.weapon_attack_bonus.{line}");
+            let Some(row) = sheet.explanations.iter_mut().find(|row| row.id == id) else { continue };
+            if let Some((head, tail)) = row.detail.split_once(EQUIPPED).and_then(|(head, rest)| rest.split_once(':').map(|(_, tail)| (head.to_owned(), tail.to_owned()))) {
+                row.detail = format!("{head}{EQUIPPED}{name}:{tail}");
+            }
         }
     }
 }
