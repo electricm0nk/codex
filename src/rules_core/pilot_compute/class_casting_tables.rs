@@ -357,7 +357,7 @@ pub(super) fn worn_item_slot_terms_in(package: &crate::rules_core::sheet_rule::S
         let Some(rule) = package.find("equipment", slug).and_then(|id| package.rule(id)) else { continue };
         for effect in &rule.grants {
             let Effect::FactDeclare { name, value } = effect else { continue };
-            if name != "SpellCastMultiplier" {
+            if name != crate::rules_core::sheet_rule::SPELL_CAST_MULTIPLIER_FACT {
                 continue;
             }
             let mut fields = value.split('|');

@@ -655,6 +655,9 @@ pub const RACIAL_HIT_DICE_FACT: &str = "RacialHitDice";
 /// `Effect::FactDeclare` name on a Monster-typed class record: a creature kit that adds levels of
 /// the class to a creature's racial hit dice (a dragon's age kit), as `<kit name>:<n>`.
 pub const CREATURE_KIT_LEVELS_FACT: &str = "CreatureKitLevels";
+/// A worn item that multiplies a casting class's base spells per day of one level (Ring of Wizardry):
+/// value `<casting type or class>|<spell level>|<multiplier>`, e.g. `Arcane|1|2`.
+pub const SPELL_CAST_MULTIPLIER_FACT: &str = "SpellCastMultiplier";
 
 #[cfg_attr(test, derive(schemars::JsonSchema))]
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
