@@ -839,7 +839,8 @@ pub(crate) fn resolve_unified_pilot_snapshot(
             let baseline_melee = baseline_attacks
                 .iter()
                 .find(|row| row.id == "combat.baseline_melee_attack_bonus")
-                .map_or(combat.melee_attack_bonus + worn_items.attack(), |row| row.value);
+                .map(|row| row.value)
+                .expect("the corpus path computed, so the race's size is known and the melee line is written");
             let snapshot = PilotSnapshot {
                 ability_modifiers: receipt.computation.ability_modifiers,
                 base_attack_bonus: receipt.computation.base_attack_bonus,
@@ -896,8 +897,7 @@ pub(crate) fn resolve_unified_pilot_snapshot(
             // `corpus_receipt.base.explanations` straight onto the wire), so
             // the corpus-aware values must be substituted into it here --
             // exactly the substitution this function already performs one field
-            // up, where `combat.melee_attack_bonus`/`combat.armor_class`
-            // replace the receipt's own hardcoded pair.
+            // up, where `combat.armor_class` replaces the receipt's own.
             //
             // Without it the sheet would render the hardcoded path's numbers
             // beside the corpus path's Armor Class. The two agree for every
@@ -1057,9 +1057,10 @@ fn upsert_corpus_aware_combat_explanations(
             });
     }
 
-    // Melee and Armor Class keep the row the fixed-posture path wrote, whose prose names its terms.
-    // That path refuses armor it holds no numbers for, and the sheet reads this one, so the row is
-    // written here then.
+    // Armor Class keeps the row the fixed-posture path wrote, whose prose names its terms. That path
+    // refuses armor it holds no numbers for, and the sheet reads this one, so the row is written here
+    // then. The melee row is never this path's: its sum holds weapon terms (ruling Q-E1.7-1), and the
+    // caller writes the line from `baseline_attack_rows`.
     let corpus_detail = |id: &str, value: i16| {
         format!(
             "{id} = {value}, computed by the corpus-aware combat baseline \
@@ -1067,12 +1068,6 @@ fn upsert_corpus_aware_combat_explanations(
              character's actual resolved equipment loadout"
         )
     };
-    let id = "combat.baseline_melee_attack_bonus";
-    if !corpus_receipt.base.explanations.iter().any(|explanation| explanation.id == id) {
-        let detail = corpus_detail(id, combat.melee_attack_bonus);
-        corpus_receipt.base.explanations.push(ComputationExplanation { id: id.to_owned(), value: combat.melee_attack_bonus, detail });
-    }
-
     // SD-40 E2.7: the Armor Class row and its seven parts are the number the sheet prints
     // (`PilotDefenseViewModel.baseline_armor_class = combat.armor_class`). The fixed path's row and
     // parts stay, verbatim, when its sum is this one. A worn item it does not read (a Ring of
@@ -2096,6 +2091,20 @@ mod tests {
             explanation("defense.combat_maneuver_defense"),
             snapshot.combat.baseline_melee_attack_bonus,
         )
+    }
+
+    /// Ruling Q-E1.7-1: the corpus path's `melee_attack_bonus` holds weapon terms (Weapon Focus here),
+    /// so the substitution writes no melee row from it; the sheet's melee row is `baseline_attack_rows`'.
+    #[test]
+    fn the_corpus_substitution_writes_no_melee_row_with_weapon_terms() {
+        let input = compose_character_input(&measured_screen_build("no-weapon-melee-row", "race:human"));
+        let receipt = build_pilot_headless_receipt(&input);
+        let combat = compute_combat_baseline_from_corpus(&receipt.computation, &input, corpus_fixture_bundle()).expect("the build computes");
+        let mut corpus_receipt = compute_pilot_with_corpus(&input, corpus_fixture_bundle());
+        corpus_receipt.base.explanations.retain(|row| row.id != "combat.baseline_melee_attack_bonus");
+        upsert_corpus_aware_combat_explanations(&mut corpus_receipt, &combat);
+        let melee = corpus_receipt.base.explanations.iter().find(|row| row.id == "combat.baseline_melee_attack_bonus");
+        assert!(melee.is_none(), "a melee row from the weapon-term sum: {melee:?}");
     }
 
     /// The no-extra-feats case, which is what `create_character` actually
