@@ -938,12 +938,15 @@ pub fn build_index(tree: &PinnedTree, records: Vec<RecordRef>) -> (CorpusIndex, 
     };
     // Only a book the inventory converts gets a flag rule: a flag of another book no converted record names.
     let books: BTreeSet<&str> = records.iter().map(|r| r.book.as_str()).collect();
-    let flags: Vec<_> = flags.into_iter().filter(|d| books.contains(d.book.as_str())).collect();
+    // A row a creature's racial traits reach converts in its own file's book (`core_essentials`'s
+    // shared dragon rows, reached from a gold dragon in `bestiary`).
+    let flags: Vec<_> = flags.into_iter().filter(|d| d.racial || books.contains(d.book.as_str())).collect();
     for (k, v) in flag_defects {
         index.index_defects.entry(k).or_default().extend(v);
     }
     for d in &flags {
-        for pair in [("INTERNAL".to_string(), d.key.clone()), ("INTERNAL".to_string(), d.name.to_ascii_uppercase())] {
+        let category = d.category.to_ascii_uppercase();
+        for pair in [(category.clone(), d.key.clone()), (category, d.name.to_ascii_uppercase())] {
             match index.by_cat_key.get(&pair) {
                 None => {
                     index.by_cat_key.insert(pair, d.id.clone());

@@ -6,8 +6,8 @@
 //! `scripts/oracle_harness/pcg_import_parity/exports/`. Every number is read from the converted data or
 //! from that export at test time, never typed.
 //!
-//! **Does not cover:** the sheet's totals for the character (the desktop comparison); the age
-//! template's own stat changes; any other monster race or kit.
+//! **Does not cover:** the sheet's totals for the character (the desktop comparison); the unused
+//! age-category templates' stat changes; any other monster race or kit.
 
 use std::path::{Path, PathBuf};
 
@@ -104,12 +104,16 @@ fn the_spells_of_a_casting_class_the_race_grants_are_known_spells() {
 }
 
 /// A creature race with no Create record adds its record's own ability adjustments
-/// (`b1_races.lst:136`, the gold dragon: `BONUS:STAT|STR|6`, `DEX,CON,WIS,CHA|4`, `INT|4`) to the
-/// file's scores (all 10), as a Create race's adjustments are added.
+/// (`b1_races.lst:136`, the gold dragon: `BONUS:STAT|STR|6`, `DEX,CON,WIS,CHA|4`, `INT|4`) and the
+/// ones its racial traits grant (`ce_abilities_race.lst:1224-1234`, the `Dragon Age (2)` ...
+/// `(12)` rows its age category reaches) to the file's scores (all 10), as PCGen's export shows
+/// them.
 #[test]
-fn a_creature_race_adds_its_records_ability_adjustments() {
+fn a_creature_race_adds_its_records_and_its_age_rows_ability_adjustments() {
     let Some((_, file)) = great_wyrm() else { return };
+    let export = std::fs::read_to_string(repo_root().join("scripts/oracle_harness/pcg_import_parity/exports/pf_goldielocks.txt")).expect("the committed export");
     let scores = character_input_of(&file).chosen.ability_scores;
     let got = [scores.strength, scores.dexterity, scores.constitution, scores.intelligence, scores.wisdom, scores.charisma];
-    assert_eq!(got, [16, 14, 14, 14, 14, 14]);
+    let want: Vec<i16> = (0..6).map(|n| exported(&export, &format!("STAT.{n}.SCORE")).parse().unwrap()).collect();
+    assert_eq!(got.to_vec(), want);
 }
