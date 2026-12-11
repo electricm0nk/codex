@@ -147,8 +147,14 @@ fn pcgen_view(text: &str, starfinder: bool) -> (BTreeMap<String, String>, Vec<St
         })
         .collect();
     let long = |name: &str| long_of.get(name).copied().unwrap_or(name).to_owned();
-    // A gear line's output and long names: a book named for an item is that item's granted spells.
-    let gear_names: BTreeSet<&str> = long_of.keys().chain(long_of.values()).copied().collect();
+    // A gear line's output and long names: a book named for an item is that item's granted spells;
+    // a book named for a held class (`Inquisitor`) is that class's spell-like abilities.
+    let gear_names: BTreeSet<&str> = long_of
+        .keys()
+        .chain(long_of.values())
+        .copied()
+        .chain(kv.iter().filter(|(key, _)| key.starts_with("CLASS.") && key.ends_with(".NAME")).map(|(_, value)| *value))
+        .collect();
     let mut gear: BTreeMap<String, i64> = BTreeMap::new();
     let mut weight: BTreeMap<String, f64> = BTreeMap::new();
     for (key, value) in &kv {
@@ -268,13 +274,15 @@ fn pcgen_view(text: &str, starfinder: bool) -> (BTreeMap<String, String>, Vec<St
 
 /// Whether a spell PCGen lists is one the character chose. In the Known Spells book (0) it is chosen at
 /// a level where its class has a number known (a prepared caster's book 0 is its whole class list). A
-/// book that is a grant is not a choice: Innate, Class, Racial (the race's), Magic Item, and a book
-/// named for a gear line (an item's own). Any other book (`Prepared Spells`, a spellbook) is chosen.
-fn spell_is_chosen(book: &str, book_name: &str, known_at_level: bool, gear_names: &BTreeSet<&str>) -> bool {
+/// book that is a grant is not a choice: Innate, Class (in any case), Racial (the race's), Magic Item,
+/// and a book named for a gear line (an item's own) or a held class (its spell-like abilities). Any
+/// other book (`Prepared Spells`, a spellbook) is chosen.
+fn spell_is_chosen(book: &str, book_name: &str, known_at_level: bool, granting_books: &BTreeSet<&str>) -> bool {
     match (book, book_name) {
         ("0", _) => known_at_level,
-        (_, "Innate" | "Class" | "Racial" | "Magic Item") => false,
-        (_, name) => !gear_names.contains(name),
+        (_, "Innate" | "Racial" | "Magic Item") => false,
+        (_, name) if name.eq_ignore_ascii_case("class") => false,
+        (_, name) => !granting_books.contains(name),
     }
 }
 
