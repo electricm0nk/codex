@@ -296,12 +296,28 @@ impl EncumbranceLevel {
     }
 }
 
-fn classify_encumbrance(total_weight_lbs: f64, thresholds: &CarryingCapacityThresholds) -> EncumbranceLevel {
-    if total_weight_lbs <= thresholds.light_max_lbs {
+/// The heavy load before any truncation: the `load.lst` value (extrapolated past Strength 29 as
+/// [`carrying_capacity_thresholds`] does) times the size's multiplier with `added` on it.
+fn exact_heavy_load_lbs(strength_score: i16, size: SizeCategory, added: i16) -> f64 {
+    let clamped = strength_score.max(1);
+    let (row, scale) = if clamped <= 29 {
+        (clamped, 1.0)
+    } else {
+        let base = 20 + ((clamped - 20) % 10 + 10) % 10;
+        (base, 4.0_f64.powf(f64::from((clamped - base) / 10)))
+    };
+    let (numerator, denominator) = size.load_capacity_ratio();
+    PCGEN_LOAD_LST_HEAVY_BY_STRENGTH[(row - 1) as usize] as f64 * scale * (numerator + i64::from(added) * denominator) as f64 / denominator as f64
+}
+
+/// The load against the exact tiers (PCGen divides the weight by the exact maximum load); the
+/// printed thresholds are the truncated ones.
+fn classify_encumbrance(total_weight_lbs: f64, heavy_load_lbs: f64) -> EncumbranceLevel {
+    if total_weight_lbs * 3.0 <= heavy_load_lbs {
         EncumbranceLevel::Light
-    } else if total_weight_lbs <= thresholds.medium_max_lbs {
+    } else if total_weight_lbs * 3.0 <= heavy_load_lbs * 2.0 {
         EncumbranceLevel::Medium
-    } else if total_weight_lbs <= thresholds.heavy_max_lbs {
+    } else if total_weight_lbs <= heavy_load_lbs {
         EncumbranceLevel::Heavy
     } else {
         EncumbranceLevel::OverHeavyCapacity
@@ -481,7 +497,7 @@ pub fn compute_encumbrance_sized(
 
     let worn = worn_item_stated_bonuses(equipment_selections, corpus);
     let thresholds = thresholds_with_size_multiplier(carrying_capacity_thresholds(strength_score + worn.load_score(), size), size, worn.load_multiplier());
-    let level = classify_encumbrance(total_carried_weight_lbs, &thresholds);
+    let level = classify_encumbrance(total_carried_weight_lbs, exact_heavy_load_lbs(strength_score + worn.load_score(), size, worn.load_multiplier()));
 
     EncumbranceComputation {
         per_item,
@@ -799,6 +815,20 @@ mod tests {
         let load = compute_encumbrance(&[held("Chain Shirt (Base)")], &core_rulebook(), 1, SizeCategory::Medium, &[], &[]);
         assert_eq!((load.level, load.thresholds.heavy_max_lbs), (EncumbranceLevel::OverHeavyCapacity, 10.0), "{load:#?}");
         assert_eq!(load.remaining_lbs(), 0.0);
+    }
+
+    /// The load is classified against the exact tier, the printed limit is the truncated one: a Small
+    /// Strength 12 character (heavy 130 x 3/4 = 97.5 lb, light 32.5, printed 32) carrying 32.06 lb is
+    /// lightly loaded (PCGen divides the weight by the exact maximum load).
+    #[test]
+    fn the_load_is_classified_against_the_exact_tier_not_the_printed_one() {
+        let carried = |lbs: f64| WeighedCopy { id: "custom:pack".to_owned(), weight_lbs: lbs, active_state: ActiveState::SelectedInactive };
+        let load = compute_encumbrance(&[], &core_rulebook(), 12, SizeCategory::Small, &[carried(32.06)], &[]);
+        assert_eq!((load.thresholds.light_max_lbs, load.level), (32.0, EncumbranceLevel::Light), "{load:#?}");
+        let load = compute_encumbrance(&[], &core_rulebook(), 12, SizeCategory::Small, &[carried(32.6)], &[]);
+        assert_eq!(load.level, EncumbranceLevel::Medium, "{load:#?}");
+        let load = compute_encumbrance(&[], &core_rulebook(), 10, SizeCategory::Medium, &[carried(200.0)], &[]);
+        assert_eq!(load.level, EncumbranceLevel::OverHeavyCapacity, "heavy 100 lb");
     }
 
     /// SD-41 E1.7 (`decisions.md §25`): a created item with no corpus record ("Food", 5 lb) weighs
