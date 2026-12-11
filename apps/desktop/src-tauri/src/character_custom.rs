@@ -623,7 +623,11 @@ impl WornItemBonuses {
         targets.dedup();
         for target in targets {
             let sources = self.sources(target);
-            if let Some(skill) = target.strip_prefix("skill:").filter(|skill| !skill_has_a_sheet_row(skill)) {
+            // Untrained Perform (Craft, Profession) is the family's one row.
+            let skill = target.strip_prefix("skill:").map(|skill| {
+                skill.strip_suffix("_untrained").filter(|family| SHEET_FAMILY_SKILLS.contains(family)).unwrap_or(skill)
+            });
+            if let Some(skill) = skill.filter(|skill| !skill_has_a_sheet_row(skill)) {
                 // `Perform` is one row, and a bonus on one Perform is on no other: the number prints
                 // under the panel with its subtype, where the panel prints what no row adds.
                 for bonus in self.0.iter().filter(|bonus| bonus.target == target) {
@@ -634,7 +638,7 @@ impl WornItemBonuses {
                         reason: "no row of its own on the sheet".to_owned(),
                     });
                 }
-            } else if let Some(skill) = target.strip_prefix("skill:") {
+            } else if let Some(skill) = skill {
                 let id = format!("skill.trait_modifier.{skill}");
                 match sheet.explanations.iter_mut().find(|row| row.id == id) {
                     Some(row) => {

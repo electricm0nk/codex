@@ -15023,6 +15023,22 @@ mod tests {
         assert_eq!(trait_row, None, "no row nothing reads");
     }
 
+    /// A bonus on untrained Perform (Circlet of Persuasion, +3 competence) is on the one Perform row the
+    /// sheet prints; its bonus on each named Perform still prints under the panel.
+    #[test]
+    fn worn_item_applies_an_untrained_perform_bonus_on_the_perform_row() {
+        let (dir, root) = enhancement_rows_aldric("worn-item-untrained-perform");
+        worn_vs_carried_hold(&root, "Circlet of Persuasion", ActiveState::SelectedInactive);
+        let carried = worn_item_applies_row(&root, "skill.trait_modifier.perform").unwrap_or(0);
+        worn_vs_carried_set(&root, "Circlet of Persuasion", ActiveState::EquippedActive);
+        let worn = worn_item_applies_row(&root, "skill.trait_modifier.perform").unwrap_or(0);
+        let notes = load_saved_character_at_root(&root).unwrap().feat_skill_bonuses.situational;
+        std::fs::remove_dir_all(&dir).ok();
+        assert_eq!(worn - carried, 3, "the circlet's +3 on the Perform row");
+        assert!(notes.iter().any(|note| note.skill == "perform_dance"), "a named Perform keeps its note: {notes:?}");
+        assert!(!notes.iter().any(|note| note.skill == "perform_untrained"), "untrained Perform is the row, not a note");
+    }
+
     /// What the Skills panel adds to each of its rows: the sheet's skills and the three families.
     fn worn_item_every_skill_rows(root: &Path) -> std::collections::BTreeMap<String, i16> {
         let loaded = load_saved_character_at_root(root).unwrap();
