@@ -337,14 +337,17 @@ fn companion_pick(package: &SheetRulePackage, line: &Line, key: &str) -> Option<
     Some(pick)
 }
 
-/// The option record one of `wanted` names (a core record first), under the first rule that offers it.
-fn starfinder_pick(package: &SheetRulePackage, wanted: &[String]) -> Option<ChoiceWire> {
+/// The option record one of `wanted` names (a core record first), under the first rule that offers it
+/// (a core rule first).
+pub(super) fn starfinder_pick(package: &SheetRulePackage, wanted: &[String]) -> Option<ChoiceWire> {
     let option = package
         .rules
         .values()
         .filter(|rule| !rule.id.contains('#') && wanted.iter().any(|w| split_rule_id(&rule.id).2 == w))
         .min_by_key(|rule| !rule.id.starts_with("core:"))?;
-    let slot = package.rules.values().find(|rule| rule.offers.as_ref().is_some_and(|offer| offer_selects(offer, option)))?;
+    // A core slot first, as for the option: another book's rule that also offers it (a trick that
+    // grants tricks) is one the character may not hold.
+    let slot = package.rules.values().filter(|rule| rule.offers.as_ref().is_some_and(|offer| offer_selects(offer, option))).min_by_key(|rule| !rule.id.starts_with("core:"))?;
     Some(ChoiceWire { choice_set_id: slot.id.clone(), selection_id: option.id.clone() })
 }
 
