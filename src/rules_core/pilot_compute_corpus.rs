@@ -754,11 +754,16 @@ pub fn compute_combat_baseline_from_corpus(
     //     own accessor rather than by re-listing its fields.
     //   KEPT -- `effects.armor_class_delta` less any dodge-typed item, `size_armor_class_modifier`, and the seam's natural-armor
     //     half. None of the three is a dodge bonus or a Dexterity bonus.
-    let flat_footed = flat_footed_armor_class(
-        armor_class,
-        dexterity_contribution,
-        effects.armor_class_lost_flat_footed() + feat_contributions.denied_to_flat_footed_armor_class(),
-    );
+    // Uncanny Dodge: the character is never caught flat-footed, so nothing is denied (CRB Rogue 4).
+    let flat_footed = if crate::rules_core::pilot_compute::keeps_dexterity_when_flat_footed(input, base) {
+        armor_class
+    } else {
+        flat_footed_armor_class(
+            armor_class,
+            dexterity_contribution,
+            effects.armor_class_lost_flat_footed() + feat_contributions.denied_to_flat_footed_armor_class(),
+        )
+    };
     // Shared formulas, deliberately not re-derived: `pilot_compute` owns both,
     // so the two engine paths cannot drift into two different CMB/CMD rules the
     // way they nearly did on the nonproficiency penalty. `dexterity_modifier`
