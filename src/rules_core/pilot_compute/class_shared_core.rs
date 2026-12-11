@@ -188,8 +188,17 @@ impl PilotBaseChassisComputation {
         }
         let mut granted: Vec<GrantedFeat> = Vec::new();
         for (id, entry) in &held.rules {
-            let (_, kind, feat) = split_rule_id(id);
-            if kind != "feat" || id.contains('#') || held.removed.contains(id) {
+            let (_, kind, slug) = split_rule_id(id);
+            // A class feature in the feat pool prints as the feat its label names (Martial Weapon
+            // Proficiency Output is Martial Weapon Proficiency).
+            let printed = (kind == "class_feature")
+                .then(|| package.rule(id))
+                .flatten()
+                .filter(|rule| rule.pool == "feat")
+                .and_then(|rule| package.find("feat", &crate::rules_core::sheet_rule::slug(&rule.label)))
+                .map(|feat_id| split_rule_id(feat_id).2);
+            let feat = printed.unwrap_or(slug);
+            if (kind != "feat" && printed.is_none()) || id.contains('#') || held.removed.contains(id) {
                 continue;
             }
             if granted.iter().any(|done| done.feat == feat) || through_a_stowed_item(id) {
@@ -4455,6 +4464,17 @@ mod held_record_senses_tests {
         let ranger = granted_feats(&class_at("ranger", 3), package(), &[]);
         assert!(ranger.iter().any(|g| g.feat == "endurance"), "{ranger:?}");
         assert!(granted_feats(&class_at("fighter", 1), package(), &[]).is_empty(), "a Fighter 1 is granted no feat");
+    }
+
+    /// A class feature in the feat pool that prints as a feat (`Martial Weapon Proficiency Output`,
+    /// granted by the Samurai and the Aegis at 1st level) is a granted line of the feat it prints.
+    #[test]
+    fn a_feat_pool_class_feature_is_granted_as_the_feat_it_prints() {
+        for class in ["samurai", "aegis"] {
+            let granted = granted_feats(&class_at(class, 1), package(), &[]);
+            assert!(granted.iter().any(|g| g.feat == "martial_weapon_proficiency"), "{class}: {granted:?}");
+            assert!(!granted.iter().any(|g| g.feat == "martial_weapon_proficiency_output"), "{class}: keyed as the feat, not the output record");
+        }
     }
 
     /// The shared Uncanny Dodge record is held from the record every character holds (`Default`,
