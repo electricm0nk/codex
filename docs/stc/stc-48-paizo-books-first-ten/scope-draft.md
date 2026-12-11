@@ -14,6 +14,10 @@ Put the ten largest not-yet-held Paizo Pathfinder 1e books into Codex's data, th
 (`technical-design.md §1`). Prove, as a side effect, that YouTrack cards can carry a whole run: the operator reads progress on
 the board `Codex STC-48`, not in this folder.
 
+**Late requirement (operator, 2026-12-11; intake card CODEX-82).** A rule pack may carry the publisher's own character
+sheet as a PDF form. The app fills the form with the character's values and saves that as the printed sheet. The app
+side is Epic E6. The pack side is not in this package (§3).
+
 ## 2. Epics
 
 | Epic | What | Cards |
@@ -24,6 +28,7 @@ the board `Codex STC-48`, not in this folder.
 | E3 | Research: the license sort of every other publisher and system (read-only; runs beside E1) | 1 |
 | E4 | Retire two legacy wire values (waits on the testers' version) | 2 |
 | E5 | Closure | 6 |
+| E6 | Late requirement: a rule pack prints on its own sheet form (PDF). Runs beside E1 and ends before E2.2 (`decisions.md` D-19) | 5 |
 
 Cards are listed with their YouTrack numbers in `youtrack.md §3`; the criteria are in `epic-breakdown.md`.
 
@@ -36,6 +41,12 @@ Cards are listed with their YouTrack numbers in `youtrack.md §3`; the criteria 
 - Changing the book tools. A fault in them is a new card (`workflow-instruction.md §2.6`), raised to the operator, not
   fixed inline unless the fix is the card's own criterion.
 - Starfinder and every other game system.
+- **The pack side of E6.** The smaller copy of the PDF, the field map and the sources of the pack's blank sheet fields
+  are work in the pack's own private repo (`forward-scope-register.md`). This was outside the Definition of Done when E6
+  was scoped: a planned deferral, not a blocker. Revisit: when that repo's package carries them, print Pack A once and look.
+- The publisher's PDF, art or font in this repo, in any form, tests included (`decisions.md` D-17).
+- Any screen change for E6, and a new Print control (`decisions.md` D-20).
+- Options 2 and 3 of CODEX-82: copying the arrangement (pack work only) and free placement in the app's own print.
 
 ## 4. Definition of Done
 
@@ -54,21 +65,27 @@ Cards are listed with their YouTrack numbers in `youtrack.md §3`; the criteria 
 8. The two legacy wire values are retired (E4.1, E4.2) with the testers' version confirmed by the operator, **or** the operator
    has ruled in writing that they move to a later package (`## Open blockers` is not that ruling).
 9. The four-check wired-integration audit of `docs/governance/no-stub-mvp-doctrine.md` is clean on the whole diff.
-10. Every work card is `Done`; every card tagged `STC-48-intake` was closed (`Done`) when its work cards were made, with a comment naming them (`decisions.md` D-2); the YouTrack search `tag: needs-todd #Unresolved` returns nothing.
+10. Every work card is `Done`; every card tagged `STC-48-intake` was closed (`Done`) when its work cards were made, with a comment naming them (`decisions.md` D-2); the YouTrack search `project: CODEX tag: needs-todd #Unresolved` returns nothing.
 11. The retrospective has the section "How the YouTrack process worked and did not" (`decisions.md` D-14), built from the `youtrack` retro notes of the run.
 12. Closure is done: retrospective written and cited, sweep, architecture docs, release notes, the `tranche-48 → develop` PR
     merged, the alpha pipeline green, graphify last.
+13. **The sheet form (E6).** A pack that holds a sheet form prints through it: a test fills a form made by the test, reads
+    it back, and each mapped field equals its engine row. A pack with no form prints as before. The checker refuses each
+    of the 8 unsafe or wrong shapes of `epic-breakdown.md` E6.3, one test each. The example pack carries a small form and
+    prints through it. `bash scripts/verify.sh --only packs-full` and `--only desktop` pass. No `.pdf` file is in the diff
+    except the forms a repo script builds (`workflow-instruction.md §6` audit 6).
 
 ## 5. Cycle dispatch model
 
 One `Workflow` script, one phase per epic row of `epic-breakdown.md`. Each card is **one dispatched agent call in its own
 worktree**, with its model set on the same line. The ten book cards run **one after the other**: every book touches the same
-shared files (the book table, the count pins), and speed is not what this run is for (`decisions.md` D-7). E3.1 is the one
-card that runs beside them.
+shared files (the book table, the count pins), and speed is not what this run is for (`decisions.md` D-7). Two things run beside
+them: E3.1, and the E6 chain (one E6 card at a time; it writes no book file).
 
 ## 6. Out of scope
 
-Everything in §3, plus: any change to the app's screens, to the pack system, to STC-47's or STC-46's files, and to the
+Everything in §3, plus: any change to the app's screens; any change to the pack system outside E6's write scope
+(`technical-requirements.md §3` item 4); STC-47's files; and the
 cleanup of the `docs/stc/stc-48-intake.md` file (which STC-47 carries; see `forward-scope-register.md`).
 
 ## 7. Launch gates and operator replies

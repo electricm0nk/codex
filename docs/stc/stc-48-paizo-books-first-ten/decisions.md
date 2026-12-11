@@ -75,3 +75,51 @@ the commit.
 package that owns the file (`stc-lifecycle-routing`).
 
 **D-14. The YouTrack process is itself a result of this run (operator, 2026-12-09).** The operator asked for a special note: document how the YouTrack process works, or does not work, in the retrospective log, for discussion after the run. Mechanism, not a warning: every agent logs a retro event `note` with tag `youtrack` each time a YouTrack step works, fails, needs a workaround, or costs time (`workflow-instruction.md §2.6` step 8); the lead's reconcile logs its fixes the same way; E5.2 has a required section built from those events; E5.1 fails if the section is missing.
+
+## Late requirement of 2026-12-11: the sheet form (E6)
+
+**D-15. CODEX-82 is in STC-48 (operator, 2026-12-11).** The operator said the requirement *"belongs in either 48 or 49"* and
+let the STC-49 lead choose; that lead chose STC-48 (the work is backend: pack crate, checker, print; STC-49 is frontend
+only; STC-47 changes `apps/desktop/src-tauri/src/print/mod.rs` and STC-48 already waits for STC-47). The operator then told
+this lead to put it in the package and make the cards. The requirement, verbatim: *"The outbox folder from which you sourced
+the rules also has a pdf of a character sheet. We need to use this as our template."* The handover file is outside the repo
+because it names the pack (`references/README.md`).
+
+**D-16. "Template" means: fill the PDF form (lead; NOT yet confirmed by the operator).** Three readings exist (CODEX-82):
+fill the publisher's PDF form; copy its arrangement in the pack's grid layout; draw it the same in the app's own print. The
+STC-49 lead and this lead both pick the first: exact look, least new drawing code. The operator has not said which. E6.1
+holds the question (`needs-todd` on CODEX-83, asked 2026-12-11). **E6.2 to E6.5 do not start without the answer.** If the
+answer is "copy the arrangement", E6 leaves this package (pack work only). If it is "draw it the same", E6 is planned again.
+
+**D-17. The publisher's file never enters this repo (hard rule from the handover).** Not the PDF, not its art, not its
+font, not its field names; tests included. Tests and the example pack use a small form that a script in this repo builds.
+The repo says "Pack A". Mechanism, not a warning: audit 6 of `workflow-instruction.md §6` fails a card whose diff adds any
+other `.pdf` file; the name guard (`scripts/name_term_guard.py`) already scans the pack folders.
+
+**D-18. The 50 MB pack limit stays; the pack carries a smaller copy (lead; question to the operator on CODEX-83).** The
+PDF is 58,079,950 bytes (`ls -l`, 2026-12-11); a pack file may be 50 MB (`docs/packs/safety.md`, "The limits"). A limit
+change is a **major** rules version (`docs/packs/versions.md`: a major "may ... change a limit"), which makes every pack
+maker update. Adding a member type is a minor (1.0 to 1.1: it "only adds"). So E6 adds the PDF member under the same
+50 MB, and making the copy smaller is pack-repo work.
+
+**D-19. E6 has the last number and does not run last (lead).** Renumbering closure (E5) to make room would rename six
+live YouTrack cards for no gain. E6.1 starts after E0.1. E6.1 to E6.5 run one after the other, beside the book cards.
+E2.2 (the full check) waits for E6.5, so the full check still runs after the last write that can move a figure. E5 is
+still the end.
+
+**D-20. E6 is backend and docs only (lead).** It writes: `crates/codex-pack/`, `apps/desktop/src-tauri/src/packs/`,
+`apps/desktop/src-tauri/src/print/` only if the fill needs it, `apps/desktop/src-tauri/Cargo.toml` and its lock file,
+`docs/packs/`, `docs/architecture/rule-packs.md`, the pack tests under `scripts/tests/`, and the test inventory. It adds no
+screen and no Print control: the existing print command (`pack_print`) takes the new path by itself. Reason: STC-49 card
+CODEX-81 changes the screens that find and open saved pack characters; two packages in those files means a rebase for
+the second.
+
+**D-21. The licence must allow the PDF to travel in the pack (open; operator).** The handover says the operator must
+confirm this; it is a new question beside the pack's own licence line. Asked on CODEX-83. On "no", E6 stops: an app that
+fills a form the pack may not carry has no use. The app-side feature itself carries no publisher content either way.
+
+**D-22. At the go, the lead asks nothing (operator, 2026-12-11).** *"If there is a merge conflict, you should address it
+autonomously, and then start the run. I'm on the road and can't answer questions. Even if I were able to, all my answers
+would be - go figure it out."* Step 1 of the go is a pull of `develop` into the worktree (operator, same day). The rule is in
+`workflow-instruction.md §0`. It does not change `needs-todd` for the rulings only the operator can give (licence, the
+testers' version): those cards wait, and every card that does not depend on them runs.

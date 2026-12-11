@@ -34,11 +34,13 @@ This folder is the canonical surface for STC-48, built to the STC standard (the 
 STC-48 puts ten Paizo Pathfinder 1e books into Codex's data, the first chunk of the books the pinned PCGen data holds and
 Codex does not. Paizo OGL books only; no other publisher (`decisions.md` D-4). Beside them it carries three small things
 that were in the STC-48 intake: a license sort of every other publisher and game system (research only), and the
-retirement of two legacy wire values (waiting on the testers' version). The run is an **experiment in visibility**: the
+retirement of two legacy wire values (waiting on the testers' version). A **late requirement** (operator, 2026-12-11,
+intake card CODEX-82) adds one epic, E6: a rule pack may print on its own sheet form, a PDF the app fills
+(`decisions.md` D-15 to D-20). The run is an **experiment in visibility**: the
 operator reads progress from the YouTrack board, not from this folder.
 
 **Names.** This repo is public. No third-party game is named in work this package makes, except PF and SF
-(`../stc-47-pcgen-import/decisions.md §9`). New tests and fixtures are named by what they guard, not by the package.
+(`../stc-47-pcgen-import/decisions.md §9`). The rule pack E6 serves is named **"Pack A"** only. New tests and fixtures are named by what they guard, not by the package.
 
 ## 1. Bundle snapshot
 
@@ -50,10 +52,10 @@ Figures are as of `tranche-48` at `354fa5e310` (= `origin/develop`, 2026-12-06).
 | Slug | `paizo-books-first-ten` |
 | Canonical branch | `tranche-48` (local only; pushed at launch, `workflow-instruction.md §1`) |
 | Board | YouTrack `CODEX`, board `Codex STC-48` (agile `218-4`, sprint `233-3`), epic `CODEX-1` |
-| Epics / cards | 6 (E0–E5) / 23 (`awk '/^### E[0-9]+\.[0-9]+/{n++} END{print n}' docs/stc/stc-48-paizo-books-first-ten/epic-breakdown.md`) |
-| Intake cards | 13 tagged `STC-48-intake`: CODEX-2…13 and CODEX-15 (`youtrack.md §2`; YouTrack search `tag: STC-48-intake`, denominator: all CODEX cards with that tag) |
+| Epics / cards | 7 (E0–E6) / 28 (`awk '/^### E[0-9]+\.[0-9]+/{n++} END{print n}' docs/stc/stc-48-paizo-books-first-ten/epic-breakdown.md`) |
+| Intake cards | 14 tagged `STC-48-intake`: CODEX-2…13, CODEX-15 and CODEX-82 (`youtrack.md §2`; YouTrack search `tag: STC-48-intake`, denominator: all CODEX cards with that tag) |
 | Books in scope | 10 of the 121 Paizo book folders held by none of our data (`awk -F'\t' '$1=="paizo"&&$4=="none"{u++} END{print u}' docs/stc/stc-45-abilities-feedback/artifacts/epic_0/book-census.tsv` → `121`); the ten are the 10 largest by record count (`decisions.md` D-3). The count of records per book is **estimated** until E0.2 re-derives it |
-| Definition of Done | 12 rows, `scope-draft.md §4` (`awk '/^## 4/{f=1;next} /^## 5/{f=0} f && /^[0-9]+\. /{n++} END{print n}' docs/stc/stc-48-paizo-books-first-ten/scope-draft.md`) |
+| Definition of Done | 13 rows, `scope-draft.md §4` (`awk '/^## 4/{f=1;next} /^## 5/{f=0} f && /^[0-9]+\. /{n++} END{print n}' docs/stc/stc-48-paizo-books-first-ten/scope-draft.md`) |
 | Target version | `0.48.0`; the publish stamps `0.48.<run>` |
 | Dispatch mechanism | `Workflow` script from a live local session, `workflow-instruction.md §2` |
 | Cadence | N/A |
@@ -89,7 +91,10 @@ first real use) and `../stc-45-abilities-feedback/` (the book census).
 
 - **STC-47 runs first.** It owns the book tools, the one book table, and the first two real books. STC-48 does not
   launch until it is merged (`decisions.md` D-6). STC-48 changes none of STC-47's files before then.
-- **STC-46** (rule packs) is a separate lane. Pack-model ingest of other publishers waits for it (`decisions.md` D-4).
+- **STC-46** (rule packs) is closed and merged (`git merge-base --is-ancestor 9eb6b6cbec origin/develop` exits 0,
+  2026-12-11). Pack-model ingest of other publishers still waits (`decisions.md` D-4). **E6 changes pack files**, on the
+  merged code, inside its own write scope (`technical-requirements.md §3` item 4).
+- **STC-49** (gear screens) may run beside this package on frontend files only. E6 changes no screen (`decisions.md` D-20).
 
 ## 5. Build version target
 
@@ -98,7 +103,7 @@ launch (E0.1), not guessed here: the `develop` tip carries the last build number
 
 ## 6. Architecture-docs and closure obligation
 
-Closure fires once, as Epic E5, in this order: final scan (E5.1), retrospective written and cited (E5.2), branch and
+Closure fires once, as Epic E5 (E6 has a higher number but runs **before** E2.2; `decisions.md` D-19), in this order: final scan (E5.1), retrospective written and cited (E5.2), branch and
 worktree sweep (E5.3), architecture docs, release notes and receipt (E5.4), pull request, merge and alpha pipeline
 (E5.5), graphify last (E5.6). If E5.1 finds anything short, the closure stops there: no retrospective, no sweep, no
 pull request. `workflow-instruction.md §11` has the steps; `epic-breakdown.md` has each criterion.

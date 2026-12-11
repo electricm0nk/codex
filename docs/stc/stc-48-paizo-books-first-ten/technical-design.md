@@ -106,3 +106,34 @@ path. STC-47 may already have fixed some of this; E5.4 reads the merged files fi
 
 `youtrack.md`. The one design choice worth stating: the board is a **sprint** with manual membership (the only mode that
 worked on 2026-12-09), so a card made mid-run needs the add-to-sprint call of `youtrack.md §6` or it will not show.
+
+## 8. The sheet form (E6)
+
+**Provenance.** Read, not run, at `24d1af5c24` on 2026-12-11, from the handover of the STC-49 lead and then checked by
+command by this lead. STC-47 changes print files before launch. **E6.1 and each E6 card re-read these against the merged
+code; a difference is a `correction`.**
+
+| Fact today | Command |
+|---|---|
+| A pack member is JSON, PNG, JPEG or the SHA list; anything else is `ReadError::NotData` | `grep -n NotData docs/packs/safety.md` |
+| A pack file is at most 50 MB, one image 5 MB | `sed -n '/## The limits/,/## The rules/p' docs/packs/safety.md` |
+| The printed sheet of a pack is a 12-column grid of 7 piece kinds; no PDF member, no page background, no free placement | `docs/packs/sheet-layout.md`, "The sheet pieces" |
+| The rules are 1.0; a minor only adds, a limit change is a major | `grep -n RULES_VERSION crates/codex-pack/src/lib.rs`; `docs/packs/versions.md` |
+| Pack print: `print_document` and `pack_print`, typeset by the shared print frame | `grep -n "fn print_document\|fn pack_print" apps/desktop/src-tauri/src/packs/character.rs` → lines 480, 592 |
+| `lopdf = "0.42"` is a test-only dependency of the desktop crate | `grep -n lopdf apps/desktop/src-tauri/Cargo.toml` → line 59, under `[dev-dependencies]` (line 47) |
+| The pack checks have their own stage | `bash scripts/verify.sh --list \| grep packs-full` |
+| The real form: 4 pages, A4, `Form: AcroForm`, 58,079,950 bytes; **fields not counted** | `pdfinfo <file>`, `ls -l <file>` (the file is outside the repo); E6.1 counts |
+
+**The shape E6 builds (`decisions.md` D-16, D-18).**
+
+1. **Pack:** one optional PDF form member, and a field map: form field name → one engine row, one track, or one list of
+   kinds. Rules 1.1. The grid layout stays as it is; a pack may have both (the form prints, the grid draws the sheet tab).
+2. **Checker (`crates/codex-pack`):** the form is read as data. It is refused if it can do anything: script, link,
+   embedded file, launch or open action. The map is checked against the form's own field names and the pack's rows.
+3. **Print (`pack_print`):** form present → fill each mapped field from the engine row, save the file. Form absent → the
+   path of today, untouched. The fill never computes a number.
+4. **What the app repo holds:** the feature, a small form a script builds for tests and for the example pack. Nothing of
+   the publisher's.
+
+**Open design points the cards settle and record:** the fixed member path of the form (E6.2); what a too-long value does
+(E6.4); whether the foot line prints on a form sheet (E6.4); what happens if the real form has no usable fields (E6.1).

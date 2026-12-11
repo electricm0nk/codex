@@ -20,8 +20,9 @@ date: 2026-12-09
 | 7 | `artifacts/epic_3/license-sort.md` row count against the two `ls` counts of E3.1 | equal |
 | 8 | the grep of E4.1; the grep of E4.2 | prints nothing; or an operator ruling is in `progress.md` |
 | 9 | the four checks of `no-stub-mvp-doctrine.md` "Per-cycle audit" on `git diff origin/develop...` | clean |
-| 10 | YouTrack: `subtask of: CODEX-1 State: -Done`; `tag: STC-48-intake State: -Done`; `tag: needs-todd #Unresolved` | all three empty |
+| 10 | YouTrack: `subtask of: CODEX-1 State: -Done`; `tag: STC-48-intake State: -Done`; `project: CODEX tag: needs-todd #Unresolved` | all three empty |
 | 11 | E5 receipts; `gh pr view`; the `develop` pipeline run | merged; green |
+| 13 | `bash scripts/verify.sh --only packs-full`; `--only desktop`; the fill test and the 8 refusal tests named in the E6.3 and E6.4 receipts, via `scripts/run_tests.sh`; `git diff --name-only --diff-filter=A origin/develop... \| grep -i '\.pdf$'` | pass; pass; pass; only the forms a repo script builds |
 
 ## 2. Rules for every figure
 Each figure carries its command and its denominator. A figure not yet derived is marked "estimated". Two implementations for any figure that moves a baseline (`awk` and one other).
@@ -34,3 +35,6 @@ Each figure carries its command and its denominator. A figure not yet derived is
 - `corpus-sweep` checks shipped data against the oracle; it does not check a book's printed text.
 - The checker is a floor.
 - A passing gate says nothing about a record that is in the oracle but in no inventory unit. E2.1 samples for this.
+- **E6:** the fill is proved on a small form the test builds and on the example pack. It is **not** proved on the real
+  Pack A form: that file may not enter this repo, and its field map and field sources are pack-repo work. The 8 checker
+  rules do not prove the form is harmless in every PDF reader; E6.3's receipt lists what it did not look at.

@@ -23,7 +23,7 @@ The operator moves an intake card to another package by changing its tag. **Read
 earlier list. Work cards do not match intake cards one to one: a work card links `relates to` every intake card it serves.
 **An intake card is closed (`Done`) when its work cards are made**, with a comment that names them. It stays on the board as a closed card. Whether the work is finished is read from the work cards, not from the intake card (E5.1 checks both).
 
-## 2. Intake cards (tag `STC-48-intake`) — 13
+## 2. Intake cards (tag `STC-48-intake`) — 14
 
 | Intake | What | Served by |
 |---|---|---|
@@ -40,12 +40,13 @@ earlier list. Work cards do not match intake cards one to one: a work card links
 | CODEX-12 | Retire the old release-notes label | E4.1 = CODEX-31 |
 | CODEX-13 | Retire the other old values kept for installed apps | E4.2 = CODEX-32 |
 | CODEX-15 | License sort of every other publisher and system | E3.1 = CODEX-30 |
+| CODEX-82 | Pack A: the publisher's sheet PDF is the template for the printed sheet (late, 2026-12-11) | E6.1–E6.5 = CODEX-83…87 |
 
-13 rows: 10 books + CODEX-12 + CODEX-13 + CODEX-15. Check: the YouTrack search `tag: STC-48-intake` returns these 13 and no
+14 rows: 10 books + CODEX-12 + CODEX-13 + CODEX-15 + CODEX-82. Check: the YouTrack search `tag: STC-48-intake` returns these 14 and no
 other; `tag: STC-49-intake` returns CODEX-14 (the other 111 books). E0.1 re-reads both searches and compares them with this
 table. A card the operator moved is a card this table must follow, and a new tagged card needs a work card (§1).
 
-## 3. Work cards — 23
+## 3. Work cards — 28
 
 | Card | YouTrack | Tier | Depends on | Serves intake |
 |---|---|---|---|---|
@@ -62,7 +63,7 @@ table. A card the operator moved is a card this table must follow, and a new tag
 | E1.9 Heroes of Golarion | CODEX-26 | opus | E1.8 | CODEX-8 |
 | E1.10 Blood of the Beast | CODEX-27 | opus | E1.9 | CODEX-2 |
 | E2.1 Independent check of the 10 books | CODEX-28 | opus | E1.10 | — |
-| E2.2 Full check and count floors | CODEX-29 | sonnet | E2.1 | — |
+| E2.2 Full check and count floors | CODEX-29 | sonnet | E2.1, E6.5 | — |
 | E3.1 License sort | CODEX-30 | opus | E0.1 | CODEX-15 |
 | E4.1 Retire the release-notes label | CODEX-31 | opus | E2.2 | CODEX-12 |
 | E4.2 Retire the other legacy values | CODEX-32 | opus | E4.1 | CODEX-13 |
@@ -72,9 +73,14 @@ table. A card the operator moved is a card this table must follow, and a new tag
 | E5.4 Architecture docs and release notes | CODEX-36 | sonnet | E5.3 | — |
 | E5.5 Pull request, merge, alpha | CODEX-37 | haiku | E5.4 | — |
 | E5.6 Graphify, last | CODEX-38 | haiku | E5.5 | — |
+| E6.1 Read the sheet form; three rulings | CODEX-83 | opus | E0.1 | CODEX-82 |
+| E6.2 Pack rules 1.1: sheet form and field map | CODEX-84 | opus | E6.1 | CODEX-82 |
+| E6.3 Checker refuses an unsafe form | CODEX-85 | opus | E6.2 | CODEX-82 |
+| E6.4 Print fills the form | CODEX-86 | opus | E6.3 | CODEX-82 |
+| E6.5 Example pack form; docs | CODEX-87 | sonnet | E6.4 | CODEX-82 |
 
 Check that the table and the board agree (E0.1, and the lead at every wave end): the YouTrack search `subtask of: CODEX-1`
-returns these 23 cards plus any card made mid-run (`§5`); compare its ID list with the YouTrack column above. A card on the
+returns these 28 cards plus any card made mid-run (`§5`); compare its ID list with the YouTrack column above. A card on the
 board but not in the table is a mid-run card and must have its own comment saying where it came from.
 
 ## 4. States
@@ -99,7 +105,7 @@ id=$(yt -g "$B/issues/CODEX-NN?fields=id" | jq -r .id)
 yt -g "$B/agiles/218-4/sprints/233-3/issues?fields=idReadable" -d "{\"id\":\"$id\",\"\$type\":\"Issue\"}"
 ```
 
-The board `Codex STC-48` is shared with `todd` (read and update). Intake cards are on the board too (37 cards: CODEX-1, 23 work, 13 intake; check `Board {Codex STC-48}: STC-48`): when the operator moves an intake card to another package by tag, the lead moves it to that package's board at the next reconcile.
+The board `Codex STC-48` is shared with `todd` (read and update). Intake cards are on the board too (43 cards: CODEX-1, 28 work, 14 intake; check `Board {Codex STC-48}: STC-48`): when the operator moves an intake card to another package by tag, the lead moves it to that package's board at the next reconcile.
 
 Check it landed: `search_issues` with query `Board {Codex STC-48}: STC-48`. Never print the key. (A tag that adds a card to the
 board was tried on 2026-12-09 and does **not** work; do not rely on one.)

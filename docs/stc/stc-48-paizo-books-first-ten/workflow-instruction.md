@@ -12,6 +12,21 @@ status: authored, not launched
 > per card, in its own worktree, model set on the call. **The cards live in YouTrack** (§2.6). The lead never edits shipping
 > code. A dispatched agent gets one turn: it commits and pushes before it ends, even a partial result.
 
+## 0. The go command (operator says "go"; the lead does these in order)
+
+| Step | Do | Expected |
+|---|---|---|
+| 1 | **Pull `develop` into this worktree.** `git status --porcelain \| wc -l` first; if it is not `0`, the lead commits its own planning-doc changes and goes on (a file the lead did not change is another writer: find it with `git worktree list` and the reflog before any write). Then `git pull --no-rebase origin develop`; then `git rev-list --count HEAD..origin/develop` | the pull is clean, or **the lead resolves the conflict itself and goes on** (rule below); `0` |
+| 2 | Write the go in `progress.md ## Operator replies`, with the date and the `develop` SHA of step 1 (`git rev-parse --short origin/develop`) | one new line |
+| 3 | Run the preflight of §1 | every check prints its expected output |
+| 4 | Write the `Workflow` script (§2.3) and start it | E0.1 is dispatched |
+
+**The operator is away after the go (operator, 2026-12-11: *"address it autonomously, and then start the run ... all my answers would be - go figure it out"*; `decisions.md` D-22).** The lead asks nothing at the go. It fixes what it finds and starts the run.
+
+- **A merge conflict in step 1:** the lead resolves it. In a package doc under `docs/stc/stc-48-paizo-books-first-ten/`: keep this branch's text and take the other side's new facts. In any other file: take `develop`'s side (this branch has changed only package docs and retro events before launch; check with `git diff --name-only origin/develop...HEAD`). Then `bash scripts/verify.sh --only doc-links`, commit the merge, and log a retro `incident` with the files and the choice made.
+- **A preflight check that fails in step 3:** the lead fixes the cause and runs the check again. It logs what it did.
+- **The one thing the lead cannot fix:** STC-47 not merged (check 2). Then the run does not start; the lead says so and waits for the merge. It does not ask.
+
 ## 1. Preflight (E0.1 runs it; the lead runs it again at every resume)
 
 Each line prints its expected output. Paste the output in the receipt.
@@ -20,22 +35,22 @@ Each line prints its expected output. Paste the output in the receipt.
 |---|---|---|
 | 1 | `grep -c 'Operator replies' docs/stc/stc-48-paizo-books-first-ten/progress.md` then read the section | a written "go" from the operator |
 | 2 | `git fetch origin && git merge-base --is-ancestor 7da9ca6a6a origin/develop; echo $?` | `0` (STC-47's book tools are in `develop`) |
-| 3 | `git rebase origin/develop` on `tranche-48`; `git rev-parse --abbrev-ref HEAD` | branch `tranche-48`; rebase clean |
+| 3 | `git rev-list --count HEAD..origin/develop` on `tranche-48` (the pull is step 1 of §0; at a resume, pull again the same way); `git rev-parse --abbrev-ref HEAD` | `0`; branch `tranche-48` |
 | 4 | `ls scripts/book_onboarding_check.py scripts/book_inventory_producer.py scripts/book_census.py` | all three exist |
 | 5 | `bash scripts/verify.sh --only preflight-oracle` | exit 0; `PCGEN_ORACLE_SHA` equals `scripts/pcgen-oracle-pin.env` |
 | 6 | `df -h --output=avail $HOME \| tail -1` | at least 60 GB |
 | 7 | `git status --porcelain \| wc -l` and `git worktree list` | `0`; no worktree of this package yet, or only known ones |
 | 8 | `git push -u origin tranche-48` (first launch only) | branch exists on origin |
-| 9 | YouTrack: search `tag: STC-48-intake` and `subtask of: CODEX-1`; compare with `youtrack.md §2–3` | 13 and 23 cards (plus mid-run cards), or the difference is written down |
+| 9 | YouTrack: search `tag: STC-48-intake` and `subtask of: CODEX-1`; compare with `youtrack.md §2–3` | 14 and 28 cards (plus mid-run cards), or the difference is written down |
 | 10 | YouTrack: sprint add of `youtrack.md §6` on a throwaway read (`GET` only) | `200` |
-| 11 | `tag: needs-todd #Unresolved` | read every answered question; none unanswered that blocks the next card |
+| 11 | `project: CODEX tag: needs-todd #Unresolved` | read every answered question; none unanswered that blocks the next card |
 
 If check 2 fails, **stop**: the package is not launchable. Say so in `progress.md ## Open blockers`; do not work around it.
 
 ## 2. Orchestration
 
 ### 2.1 Limits
-At most 3 cargo lanes at once. Book cards run one at a time (`epic-breakdown.md §1`), so in practice: one book card, plus E3.1 beside it.
+At most 3 cargo lanes at once. Book cards run one at a time (`epic-breakdown.md §1`), so in practice: one book card, plus E3.1 and one E6 card beside it (3 lanes, the limit).
 Each agent sets `CARGO_TARGET_DIR=$HOME/cargo-target/stc48-<card>`, one per worktree, deleted when it finishes.
 Test lanes: `technical-requirements.md §2`. Tests go through `scripts/run_tests.sh`.
 
@@ -50,15 +65,17 @@ Test lanes: `technical-requirements.md §2`. Tests go through `scripts/run_tests
 6. Run tests through `scripts/run_tests.sh`, with your own `CARGO_TARGET_DIR`; try `test-01` and `test-02` first, local if busy; never wait for a guest. Exit code 75 = no cargo slot, no tests ran: run it again (§2.1).
 7. Log retro events as they happen (`scripts/retro.py`, `RETRO_ACTOR=stc48-<card>`).
 8. Write your receipt (§7). Move your card (§2.6). Commit and push (§5). Then end.
+9. **E6 cards only:** read `technical-design.md §8` and `technical-requirements.md §5` first. The pack is "Pack A". No publisher file, art, font or field name enters the repo. Write only the files of `decisions.md` D-20. Run audit 6 of §6.
 
 ### 2.3 Script shape
 ```js
 export const meta = { name: 'stc-48', description: 'Ten Paizo books, cards in YouTrack',
   phases: [{title:'E0'},{title:'E1 books'},{title:'E2'},{title:'E4'},{title:'E5'}] }
 // E3.1 starts at the same time as E0.2 and joins before E5.1.
+// The E6 chain (E6.1..E6.5, a for loop) starts after E0.1, runs beside E1, and joins before E2.2.
 const card = (id, tier, ...) => agent(prompt(id), { model: tier, label: id, phase: ... }) // model on every call
 ```
-Phase order: E0.1, E0.2; then the E1 cards in the order of `epic-breakdown.md` (a `for` loop, never `parallel`); E2.1, E2.2; E4.1, E4.2; E5.1 to E5.6. E3.1 runs inside the E1 phase as one extra `agent()` call. After each call the **lead reads the receipt and the card in YouTrack** (§2.7) before it dispatches the next. Models: `epic-breakdown.md` and `decisions.md` D-8. Never omit `model`.
+Phase order: E0.1, E0.2; then the E1 cards in the order of `epic-breakdown.md` (a `for` loop, never `parallel`); E2.1, E2.2; E4.1, E4.2; E5.1 to E5.6. E3.1 runs inside the E1 phase as one extra `agent()` call. The E6 cards run inside the E1 phase as one more serial chain; E2.2 is not dispatched until E6.5 is `Done`. If E6.1 is waiting on the operator when E2.1 ends, the lead stops there and says so (`decisions.md` D-11): E2.2 depends on E6. After each call the **lead reads the receipt and the card in YouTrack** (§2.7) before it dispatches the next. Models: `epic-breakdown.md` and `decisions.md` D-8. Never omit `model`.
 
 ### 2.4 Waves and the lead's reconcile (§2.7)
 A wave is one card (or E3.1 beside one). After every wave the lead does the reconcile of §2.7, appends one line to `progress.md`, then dispatches the next card in the same turn. A landed wave triggers the next dispatch; the lead does not stop to report.
@@ -91,7 +108,7 @@ A new intake card made mid-run (`STC-49-intake`) needs no work card until a pack
    - a card `Done` and no receipt, or a receipt that is not `complete`: **reopen** the card, comment, log a `rework`;
    - a card `In Progress` with no live agent: set it back to `Open` and re-dispatch.
 2. Every card on `subtask of: CODEX-1` is on the board (`Board {Codex STC-48}: STC-48`); add any that are not.
-3. `tag: needs-todd #Unresolved`: list them in `progress.md`.
+3. `project: CODEX tag: needs-todd #Unresolved`: list them in `progress.md`.
 4. Add every new card to `youtrack.md §3` (a "Mid-run" table at the end).
 5. Write the one-line wave result in `progress.md`.
 
@@ -113,6 +130,7 @@ No two agents write in one tree. No agent is dispatched for a card whose depende
 3. Name guard: `git diff origin/develop... | python3 scripts/name_term_guard.py --scan-stdin` exits 0.
 4. PI: `bash scripts/verify.sh --only pi-sweep` and `--only declared-pi-audit` pass; the per-record `license` and `pi_marker` rules of the overlay hold for every new record.
 5. Wired integration: the four checks of `docs/governance/no-stub-mvp-doctrine.md`, section "Per-cycle audit", output pasted.
+6. **E6 cards: no foreign PDF.** `git diff --name-only --diff-filter=A origin/develop... | grep -i '\.pdf$'` lists only forms a repo script builds (the receipt names the script for each), and `git diff --name-only --diff-filter=A origin/develop... | grep -i '\.pdf$' | xargs -r ls -l | awk '$5>200000'` prints nothing. Any other line fails the card (`decisions.md` D-17).
 
 ## 7. Receipt
 Path `artifacts/epic_<n>/<card>_cycle_receipt.md`. The chassis schema (Card ID = the CODEX number; Status: `complete | partial | blocked-escalated`), plus three rows for this package: **YouTrack:** the card's final state and the comment count; **Found cards:** IDs made; **Does not cover:** what the proof leaves out (AGENTS.md rule 7). A receipt without figures, commands, row-count output, and build scope with SHA is a summary, not evidence. `partial` needs its remainder to sum to its total. Needing more cycles is `partial`, never `blocked-escalated`.

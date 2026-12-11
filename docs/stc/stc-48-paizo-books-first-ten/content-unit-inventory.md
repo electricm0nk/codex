@@ -29,3 +29,10 @@ Command for the book list and the size order (denominator: the 121 Paizo book fo
 "Held now = 0" is by the census column 4 (`none`) for each book (`awk -F'\t' '$1=="paizo"&&$4=="none"' ... | grep -c <id>`).
 
 The order of the cards is `decisions.md` D-7, not the size order above. The "Done means" figures per kind are filled in by E0.2 and are checked by E5.1.
+
+## E6 units (the sheet form)
+
+**Unit:** one checker rule with its refusal test. **Count: 8, by design, not measured** (`epic-breakdown.md` E6.3, rules 1–8).
+Done means 8 of 8 rules have a test that went red for the intended reason and is green. A second unit, the form fields of the
+real Pack A form, has **no figure yet**: E6.1 counts them (denominator: all fields of the form, 4 pages) and writes the count
+here with its command. That count is a fact about the pack, not a Done figure of this package.
