@@ -6,11 +6,12 @@
 //!
 //! **Rows the file does not hold.** The app saves a character only when the rules engine computes
 //! it, and today the engine reads its combat baseline off a held Weapon Focus and each class's
-//! default picks, the rows Create gives every new character. Those rows are added here,
-//! each with an `Added` report line, rather than the import being refused for lacking them. A spell
+//! default picks, the rows Create gives every new character. Those rows are added here, each with
+//! an `Added` report line, rather than the import being refused for lacking them; a row the engine
+//! computes the character without is not added, since the file does not hold it. A spell
 //! the engine's class list refuses would refuse the whole character, so it becomes a custom spell.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::sync::OnceLock;
 
 use codex::rules_core::body_slots::{BodySlot, Enhanceable};
@@ -30,6 +31,7 @@ use codex::rules_core::character_input::{
 use codex::rules_core::feat_effects::chooser_contract_for_feat;
 use codex::rules_core::feat_identity;
 use codex::rules_core::pilot_compute::build_pilot_headless_receipt;
+use codex::rules_core::pilot_compute_corpus::{compute_combat_baseline_from_corpus, compute_selected_skill_modifiers_from_corpus};
 use codex::rules_core::pilot_compute::sf_abilities::{self, SfAbilityBuild};
 use codex::rules_core::pilot_compute::sf_chassis::{self, SfChassisBuild};
 use codex::rules_core::pilot_compute::sf_defense::{self, SfBuild};
@@ -163,6 +165,8 @@ const POWER_ATTACK_ROW: &str = "power_attack";
 const WEAPON_FOCUS_FEAT: &str = "feat:weapon_focus";
 const FIGHTER_BONUS_CHOICE: &str = "choice:fighter_bonus_feat";
 const FIGHTER_BONUS_SELECTION: &str = "feat:weapon_focus:weapon:longsword";
+/// Why a row the file does not hold is added (module doc).
+const ENGINE_ROW_WHY: &str = "the rules engine computes a character only with this row, as Create gives every character";
 const ABILITY_NAMES: [(&str, &str); 6] = [
     ("STR", "strength"),
     ("DEX", "dexterity"),
@@ -331,6 +335,16 @@ impl NoteKind {
     }
 }
 
+/// A row the file does not hold, added for the engine (module doc), until the engine has had its
+/// say: a choice (with the feat it adds), a spell, and the report lines it writes when kept.
+#[derive(Clone)]
+struct DefaultRow {
+    choice: Option<ChoiceWire>,
+    feat: Option<String>,
+    spell: Option<SpellWire>,
+    report: Vec<String>,
+}
+
 /// A spell the file names and Codex holds, until the engine has had its say.
 struct FileSpell {
     wire: SpellWire,
@@ -380,6 +394,9 @@ struct Importer<'a> {
     unchained: Vec<(String, String)>,
     /// The traits the engine holds, as `selected_traits` names them.
     traits: Vec<String>,
+    /// The rows the file does not hold, added for the engine, and the default spells still to add.
+    defaults: Vec<DefaultRow>,
+    default_spells: Vec<SpellWire>,
 }
 
 impl<'a> Importer<'a> {
@@ -414,6 +431,8 @@ impl<'a> Importer<'a> {
             favored_skill_ranks: Vec::new(),
             unchained: Vec::new(),
             traits: Vec::new(),
+            defaults: Vec::new(),
+            default_spells: Vec::new(),
         }
     }
 
@@ -943,6 +962,7 @@ impl<'a> Importer<'a> {
         }
         let eqmods = ["EQMOD", "ALTEQMOD"].into_iter().filter_map(|field| data.get(field)).flat_map(|mods| mods.split('.'));
         let held = held_qualities(item_key);
+        let mut lightening: Vec<String> = Vec::new();
         for eqmod in eqmods.map(|eqmod| eqmod.trim().replace("&pipe;", "|")).filter(|eqmod| !eqmod.is_empty()) {
             if let Some(die) = eqmod.strip_prefix("_DAMAGE|") {
                 out.facts.damage_override.get_or_insert_with(|| die.trim().to_owned());
@@ -951,6 +971,11 @@ impl<'a> Importer<'a> {
                     out.modifiers.push(modifier);
                 }
             } else if let Some(option) = eqmod_option_key(&eqmod) {
+                // A material that divides the weight (mithral, darkwood) is also a modifier the
+                // engine weighs by: PCGen writes no `WT` for it, and weighs the copy at its share.
+                if lightens(&option) && !lightening.contains(&option) {
+                    lightening.push(option.clone());
+                }
                 if !out.eqmods.contains(&option) {
                     out.eqmods.push(option);
                 }
@@ -963,6 +988,7 @@ impl<'a> Importer<'a> {
                 kept_as_text.push(format!("EQMOD {eqmod}"));
             }
         }
+        out.modifiers.extend(lightening);
         out.facts.properties.extend(kept_as_text.iter().cloned());
         if let Some(sprop) = data.get("SPROP") {
             out.facts.properties.extend(sprop.split("; ").map(str::trim).filter(|part| !part.is_empty()).map(str::to_owned));
@@ -1237,6 +1263,7 @@ impl<'a> Importer<'a> {
                 self.add_favored_class_bonus();
                 self.add_engine_rows(&class_levels, &race_id);
                 self.keep_the_spells_the_engine_takes(&race_id, &class_levels, &ability_scores);
+                self.keep_the_defaults_the_engine_needs(&race_id, &class_levels, &ability_scores);
                 (SOURCE_PACKAGE_ID, PF_GAME_SYSTEM)
             }
         };
@@ -1424,8 +1451,9 @@ impl<'a> Importer<'a> {
         levels
     }
 
+    /// Adds each class's default picks and the Fighter's bonus-feat row; the default spells wait
+    /// until the file's own spells are in ([`Self::keep_the_defaults_the_engine_needs`]).
     fn add_engine_rows(&mut self, class_levels: &[ClassLevelWire], race_id: &str) {
-        const WHY: &str = "the rules engine computes a character only with this row, as Create gives every character";
         for class in class_levels {
             let slug = class.class_id.strip_prefix("class:").unwrap_or(&class.class_id);
             let (choices, spells) = canonical_seeds_for(slug, class.level);
@@ -1433,36 +1461,79 @@ impl<'a> Importer<'a> {
                 let to = format!("{} {} (default pick)", choice.choice_set_id, choice.selection_id);
                 // A seed naming a plain feat (the Monk's Dodge) is checked against the feat list.
                 let grants_a_feat = choice.selection_id.starts_with("feat:") && !choice.selection_id.contains(":weapon:");
-                if grants_a_feat && !feat_identity::holds(&self.feats, &choice.selection_id) {
-                    self.feats.push(choice.selection_id.clone());
-                }
-                self.choices.push(ChoiceWire { choice_set_id: choice.choice_set_id, selection_id: choice.selection_id });
-                self.added(&to, WHY);
+                let feat = (grants_a_feat && !feat_identity::holds(&self.feats, &choice.selection_id)).then(|| choice.selection_id.clone());
+                self.feats.extend(feat.clone());
+                let choice = ChoiceWire { choice_set_id: choice.choice_set_id, selection_id: choice.selection_id };
+                self.choices.push(choice.clone());
+                self.defaults.push(DefaultRow { choice: Some(choice), feat, spell: None, report: vec![to] });
             }
-            for spell in spells {
-                let wire = SpellWire { spell_id: spell.spell_id, source_class_id: spell.source_class_id, acquisition_mode: mode_name(spell.acquisition_mode) };
-                if !self.spells.contains(&wire) {
-                    let to = format!("spellsSelected {} ({})", wire.spell_id, wire.acquisition_mode);
-                    self.spells.push(wire);
-                    self.added(&to, WHY);
-                }
-            }
+            self.default_spells.extend(spells.into_iter().map(|spell| SpellWire {
+                spell_id: spell.spell_id,
+                source_class_id: spell.source_class_id,
+                acquisition_mode: mode_name(spell.acquisition_mode),
+            }));
         }
         if class_levels.iter().any(|class| class.class_id == "class:fighter") {
             self.choices.retain(|choice| choice.choice_set_id != FIGHTER_BONUS_CHOICE);
-            self.choices.push(ChoiceWire { choice_set_id: FIGHTER_BONUS_CHOICE.to_owned(), selection_id: FIGHTER_BONUS_SELECTION.to_owned() });
-            self.added(&format!("{FIGHTER_BONUS_CHOICE} {FIGHTER_BONUS_SELECTION}"), WHY);
-            // The bonus feat that slot picks is Weapon Focus; a non-Fighter is given none (E4.17 (h)).
-            if !feat_identity::holds(&self.feats, WEAPON_FOCUS_FEAT) {
-                self.feats.push(WEAPON_FOCUS_FEAT.to_owned());
-                self.added(&format!("selectedFeats {WEAPON_FOCUS_FEAT}"), WHY);
+            let choice = ChoiceWire { choice_set_id: FIGHTER_BONUS_CHOICE.to_owned(), selection_id: FIGHTER_BONUS_SELECTION.to_owned() };
+            self.choices.push(choice.clone());
+            let mut report = vec![format!("{FIGHTER_BONUS_CHOICE} {FIGHTER_BONUS_SELECTION}")];
+            // The bonus feat that slot picks is Weapon Focus; a non-Fighter is given none.
+            let feat = (!feat_identity::holds(&self.feats, WEAPON_FOCUS_FEAT)).then(|| WEAPON_FOCUS_FEAT.to_owned());
+            if let Some(feat) = &feat {
+                self.feats.push(feat.clone());
+                report.push(format!("selectedFeats {feat}"));
             }
+            self.defaults.push(DefaultRow { choice: Some(choice), feat, spell: None, report });
         }
         if let (true, Some(ability)) = (race_id == "race:human", self.floating.first().copied()) {
             self.choices.push(ChoiceWire { choice_set_id: "choice:human_ability_bonus".to_owned(), selection_id: format!("ability:{ability}") });
         }
         self.equipment.push(EquipmentWire { item_id: POWER_ATTACK_ROW.to_owned(), active_state: CARRIED.to_owned(), applied_modifiers: Vec::new(), eqmods: Vec::new() });
-        self.added(&format!("equipmentSelections {POWER_ATTACK_ROW}"), WHY);
+        self.added(&format!("equipmentSelections {POWER_ATTACK_ROW}"), ENGINE_ROW_WHY);
+    }
+
+    /// The default spells go in after the file's own, then every default row is tried away, last
+    /// first: a row the character computes as well without (no blocking reason it does not
+    /// already have) is not added, so the import holds no pick the file does not hold unless the
+    /// engine refuses the character without it. Each kept row writes its `Added` report lines.
+    fn keep_the_defaults_the_engine_needs(&mut self, race_id: &str, class_levels: &[ClassLevelWire], scores: &AbilitiesWire) {
+        for spell in std::mem::take(&mut self.default_spells) {
+            if !self.spells.contains(&spell) {
+                let report = vec![format!("spellsSelected {} ({})", spell.spell_id, spell.acquisition_mode)];
+                self.spells.push(spell.clone());
+                self.defaults.push(DefaultRow { choice: None, feat: None, spell: Some(spell), report });
+            }
+        }
+        if self.defaults.is_empty() {
+            return;
+        }
+        let reasons = |this: &Self| blocking_reasons(&engine_input(&this.chosen_so_far(race_id, class_levels, scores)));
+        let mut kept = Vec::new();
+        let mut with = reasons(self);
+        for row in std::mem::take(&mut self.defaults).into_iter().rev() {
+            let held = (self.choices.clone(), self.feats.clone(), self.spells.clone());
+            // The row's own entries were pushed after the file's, so the last equal one is the row's.
+            if let Some(at) = row.choice.as_ref().and_then(|choice| self.choices.iter().rposition(|held| held == choice)) {
+                self.choices.remove(at);
+            }
+            if let Some(at) = row.feat.as_ref().and_then(|feat| self.feats.iter().rposition(|held| held == feat)) {
+                self.feats.remove(at);
+            }
+            if let Some(at) = row.spell.as_ref().and_then(|spell| self.spells.iter().rposition(|held| held == spell)) {
+                self.spells.remove(at);
+            }
+            let without = reasons(self);
+            if without.is_subset(&with) {
+                with = without;
+                continue;
+            }
+            (self.choices, self.feats, self.spells) = held;
+            kept.push(row);
+        }
+        for to in kept.into_iter().rev().flat_map(|row| row.report) {
+            self.added(&to, ENGINE_ROW_WHY);
+        }
     }
 
     /// Adds the file's spells one at a time, known before prepared. The engine's class lists are
@@ -1715,6 +1786,25 @@ fn engine_input(chosen: &ChosenWire) -> CharacterInput {
     }
 }
 
+/// Why the app would refuse to save `input` (`resolve_unified_pilot_snapshot` in `pf1_adapter.rs`):
+/// every blocking diagnostic but the two posture ones, which the corpus pillars decide, and those
+/// pillars' unmet conditions, read against the import's own corpus.
+fn blocking_reasons(input: &CharacterInput) -> BTreeSet<String> {
+    let receipt = build_pilot_headless_receipt(input);
+    let mut reasons: BTreeSet<String> = receipt
+        .computation
+        .diagnostics
+        .iter()
+        .filter(|diagnostic| {
+            diagnostic.claim_blocking && diagnostic.id != "combat.baseline_unsupported" && diagnostic.id != "skill.selected_modifier.unsupported"
+        })
+        .map(|diagnostic| diagnostic.id.clone())
+        .collect();
+    reasons.extend(compute_combat_baseline_from_corpus(&receipt.computation, input, equipment_corpus()).err().into_iter().flatten());
+    reasons.extend(compute_selected_skill_modifiers_from_corpus(&receipt.computation, input, equipment_corpus()).err().into_iter().flatten());
+    reasons
+}
+
 /// The `selected_traits` id of the trait `name` when the engine computes it with no pick: a row of
 /// one of `trait_effects`'s tables. A trait whose bonus needs the player's pick (a skill of a
 /// choice) is not one: the file does not carry the pick.
@@ -1829,6 +1919,12 @@ fn held_qualities(item_key: &str) -> Vec<String> {
         .flat_map(|record| &record.eqmod_references)
         .map(|reference| fold(reference.rsplit(" ~ ").next().unwrap_or(reference)))
         .collect()
+}
+
+/// Whether `material` (a Buy Custom material key) divides an item's weight (`BONUS:EQM|WEIGHTDIV`).
+fn lightens(material: &str) -> bool {
+    material.starts_with("Material ~ ")
+        && equipment_converted_resolve(material, equipment_corpus()).and_then(|record| record.weight_divisor).is_some_and(|divisor| divisor > 1.0)
 }
 
 /// A line's `CUSTOMIZATION`: its `BASEITEM` and its `DATA` fields.
