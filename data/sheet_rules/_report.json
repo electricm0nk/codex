@@ -2,7 +2,7 @@
   "records": 49450,
   "converted": 49450,
   "refused": 0,
-  "rules_written": 77282,
+  "rules_written": 77584,
   "var_tables": 6356,
   "by_kind": {
     "ability": {
@@ -102,7 +102,7 @@
     }
   },
   "refused_by_token_type": {},
-  "degraded_records": 350,
+  "degraded_records": 346,
   "degraded_by_token_type": {
     "ADD (CLASSSKILLS)": 2,
     "ASPECT\u003a<malformed sub-key>": 1,
@@ -110,7 +110,6 @@
     "BONUS\u003aLOADMULT": 4,
     "BONUS\u003aSITUATION (target shape)": 15,
     "BONUS\u003aSPELLCAST (target shape)": 2,
-    "BONUS\u003aSPELLCASTMULT": 4,
     "BONUS\u003aSTAT (target )": 1,
     "BONUS\u003aSTAT (target BASESPELLKNOWNSTAT;Class)": 7,
     "BONUS\u003aSTAT (target BASESPELLSTAT)": 2,
