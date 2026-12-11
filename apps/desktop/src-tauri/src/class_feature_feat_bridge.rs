@@ -397,6 +397,16 @@ mod tests {
         );
     }
 
+    /// A rule whose only effect names the target of the feat it grants (a `GrantedRuleOption`
+    /// declaration) does nothing else of its own: refusal 2 lets it through. The Alchemist's
+    /// Skill Focus (Heal) discovery lends Skill Focus's words.
+    #[test]
+    fn a_rule_whose_only_effect_names_its_granted_feats_target_is_bridged() {
+        let descriptions = load_class_feature_feat_bridge_descriptions(&repo_root());
+        let heal = descriptions.iter().find(|d| d.book == "ultimate_magic" && d.key == "Discovery ~ Skill Focus (Heal)");
+        assert_eq!(heal.and_then(|d| d.granted_feat.as_deref()), Some("Skill Focus"), "{heal:?}");
+    }
+
     /// T4-L9 (`decisions.md §13`) -- closed by class, not by instance: every
     /// record this module serves must carry `granted_feat`, not merely the
     /// sampled `Golden Legionnaire ~ Swift Aid` case above. A record reaching

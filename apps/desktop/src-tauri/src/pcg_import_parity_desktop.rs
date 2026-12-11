@@ -1107,6 +1107,15 @@ fn pcg_import_parity_desktop_reads_a_per_spell_row_under_the_book_pcgen_prints()
     assert_eq!([field("spell.knownspells.1.bless.dc"), field("spell.preparedspells.1.bless.dc"), field("spell.cleric.1.bless.dc")], ["12"; 3]);
 }
 
+/// A partial caster's caster level (Paladin, Ranger) is its chassis's `partial_caster.effective_caster_level`
+/// row; an unchained class's casting rows are keyed by its core class's name, as PCGen prints them.
+#[test]
+fn pcg_import_parity_desktop_reads_a_partial_casters_level_and_an_unchained_casters_rows() {
+    assert_eq!(casting_field("class_chassis.paladin.partial_caster.effective_caster_level").as_deref(), Some("spells.paladin.casterlevel"));
+    assert_eq!(casting_field("class_spell.pu.unchained_summoner.total_spells_per_day.spell_level_1").as_deref(), Some("spells.summoner.1.per_day"));
+    assert_eq!(casting_field("class_chassis.wizard.caster_level").as_deref(), Some("spells.wizard.casterlevel"));
+}
+
 /// A sense is one row per sense held from any source; the sheet prints them by name, ranged ones with
 /// their feet. No sense row is no field, so the race row's read (`none`) still answers.
 #[test]

@@ -15855,6 +15855,35 @@ mod tests {
         assert_eq!((range("combat.weapon_range_increment.dagger"), range("combat.weapon_range_increment.daggerthrown")), (Some(0), Some(10)));
     }
 
+    /// CRB p.187: the weapon in the off hand adds half Strength to its damage. A Longsword in the
+    /// main hand, a Dagger worn beside it in the off hand.
+    #[test]
+    fn weapon_damage_an_off_hand_copy_adds_half_strength() {
+        let root = slot_conflict_character("off-hand-half-strength", &["Dagger (Base)"]);
+        assert_worn(&slot_conflict_wear(&root, "Dagger (Base)"));
+        let loaded = load_saved_character_at_root(&root).unwrap();
+        std::fs::remove_dir_all(&root).ok();
+        let strength = |item: &str| loaded.weapon_damage.iter().find(|w| w.weapon_item_id == item && w.in_hand).and_then(|w| w.str_damage_modifier);
+        let full = strength("item:longsword").expect("the Longsword's Strength part");
+        assert!(full > 1, "the test needs a Strength bonus to halve: {full}");
+        assert_eq!(strength("Dagger (Base)"), Some(full / 2), "the off-hand Dagger");
+    }
+
+    /// A named copy's thrown line is named after the copy, as its melee line is.
+    #[test]
+    fn weapon_copy_name_names_the_thrown_line() {
+        let (dir, root) = enhancement_rows_aldric("thrown-line-copy-name");
+        enhancement_buy(&root, "Dagger (Base)", ActiveState::EquippedActive, 2);
+        let copy = CopyKey { item_id: "Dagger (Base)".to_owned(), bonus: 2, ordinal: 0 };
+        copy_overrides_write(&root, &copy, |facts| facts.name = Some("Cold Iron Dagger".to_owned()));
+        let loaded = load_saved_character_at_root(&root).unwrap();
+        std::fs::remove_dir_all(&dir).ok();
+        let detail = |id: &str| loaded.explanations.iter().find(|row| row.id == id).map(|row| row.detail.clone()).unwrap_or_else(|| panic!("no {id}"));
+        assert!(detail("combat.weapon_attack_bonus.dagger").contains("with the equipped Cold Iron Dagger:"), "{}", detail("combat.weapon_attack_bonus.dagger"));
+        assert!(detail("combat.weapon_attack_bonus.daggerthrown").contains("with the equipped Cold Iron Dagger (Thrown):"), "{}", detail("combat.weapon_attack_bonus.daggerthrown"));
+        assert!(detail("combat.weapon_damage_total.daggerthrown").contains("damage with the equipped Cold Iron Dagger (Thrown)"), "{}", detail("combat.weapon_damage_total.daggerthrown"));
+    }
+
     /// A dagger in the pack: its thrown line's damage total is the carried weapon's own row, as its
     /// attack rows are (`CARRIED_WEAPON_ROW_NOTE`), and says carried, not equipped.
     #[test]

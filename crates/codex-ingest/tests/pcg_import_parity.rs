@@ -293,6 +293,11 @@ fn feat_fields(catalog: &Catalog, name: &str) -> Vec<String> {
     }
 }
 
+/// A held class's field, as PCGen keys it.
+fn class_field(class_id: &str) -> String {
+    format!("class.{}", id_tail(class_id))
+}
+
 /// A printed ability's key: its name without a chosen sub-option, as PCGen keys the parent
 /// (`Bypass (Computers)` is `bypass`, `Theme Knowledge (Int)` is `themeknowledge`).
 fn parent_name(label: &str) -> String {
@@ -390,7 +395,7 @@ fn codex_view(file: &ImportFile) -> BTreeMap<String, String> {
     let mut out = BTreeMap::new();
     out.insert("race".into(), id_tail(&chosen.race_id));
     for class in &chosen.class_levels {
-        out.insert(format!("class.{}", id_tail(&class.class_id)), class.level.to_string());
+        out.insert(class_field(&class.class_id), class.level.to_string());
     }
     out.insert("money".into(), file.money.total_copper.to_string());
     for feat in &chosen.selected_feats {
@@ -885,6 +890,25 @@ fn pcg_import_parity_a_spell_in_a_granted_book_is_not_chosen() {
     let (pcgen, _) = pcgen_view(export, false);
     let spells: Vec<&str> = pcgen.keys().filter(|key| key.starts_with("spell.")).map(String::as_str).collect();
     assert_eq!(spells, ["spell.bless"]);
+}
+
+/// A class's own spell-like abilities sit in a book named for the class (`Inquisitor`), or `Class`
+/// in any case (`CLASS`): PCGen grants them, the character did not choose them.
+#[test]
+fn pcg_import_parity_a_spell_in_a_book_named_for_a_held_class_is_not_chosen() {
+    let export = "CLASS.0.NAME=Inquisitor\nSPELLBOOK.0.NAME=Known Spells\nSPELLBOOK.2.NAME=Inquisitor\nSPELLBOOK.3.NAME=CLASS\n\
+        SPELLLISTKNOWN.1.1=3\nSPELLMEM.1.0.1.0.NAME=Bless\nSPELLMEM.0.2.0.0.NAME=Detect Chaos\nSPELLMEM.0.3.2.0.NAME=Summon Monster II\n";
+    let (pcgen, _) = pcgen_view(export, false);
+    let spells: Vec<&str> = pcgen.keys().filter(|key| key.starts_with("spell.")).map(String::as_str).collect();
+    assert_eq!(spells, ["spell.bless"]);
+}
+
+/// PCGen's export lists an unchained class under its core class's name (`Monk`), so Codex keys it so.
+#[test]
+fn pcg_import_parity_an_unchained_class_is_keyed_by_its_core_name() {
+    assert_eq!(class_field("class:unchained_monk"), "class.monk");
+    assert_eq!(class_field("class:unchained_summoner"), "class.summoner");
+    assert_eq!(class_field("class:fighter"), "class.fighter");
 }
 
 /// A copy's weight is the record's weight times the pieces the sets file states, as the sheet's load

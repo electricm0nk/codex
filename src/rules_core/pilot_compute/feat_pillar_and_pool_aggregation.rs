@@ -4096,3 +4096,29 @@ mod race_weapon_proficiency_tests {
         assert_eq!(melee(&character("race:elf", "class:wizard")), melee(&character("race:dwarf", "class:wizard")) + 4);
     }
 }
+
+#[cfg(test)]
+mod unholy_resilience_save_tests {
+    use crate::rules_core::character_input::load_character_input_fixture;
+    use crate::rules_core::pilot_compute::compute_pilot_base_chassis;
+
+    fn save(level: u8, charisma: u8, id: &str) -> i16 {
+        let input = load_character_input_fixture(&format!(
+            "case_id=case:test\nsource_package_id=core_rulebook\nrace_id=race:human\nclass_level=class:antipaladin:{level}\n\
+             ability=strength:14\nability=dexterity:12\nability=constitution:14\nability=intelligence:10\n\
+             ability=wisdom:10\nability=charisma:{charisma}\n"
+        ))
+        .character_input
+        .expect("the fixture loads");
+        compute_pilot_base_chassis(&input).explanations.iter().find(|row| row.id == id).map(|row| row.value).expect("the save row")
+    }
+
+    /// APG Antipaladin, Unholy Resilience (2nd level): his Charisma bonus on all saving throws.
+    #[test]
+    fn unholy_resilience_adds_the_charisma_bonus_to_every_save() {
+        for id in ["defense.total_save.fortitude", "defense.total_save.reflex", "defense.total_save.will"] {
+            assert_eq!(save(6, 16, id) - save(6, 10, id), 3, "{id}: an Antipaladin 6 with Charisma 16");
+            assert_eq!(save(1, 16, id) - save(1, 10, id), 0, "{id}: not before 2nd level");
+        }
+    }
+}

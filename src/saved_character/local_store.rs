@@ -808,6 +808,22 @@ mod tests {
         fs::remove_dir_all(&root).ok();
     }
 
+    /// A save written before each specialty was a skill of its own holds ranks on the family
+    /// (`skill:perform`). Every load reads them on the family's untrained specialty, so no reader
+    /// past the store sees the old shape.
+    #[test]
+    fn load_moves_family_ranks_to_one_specialty() {
+        let root = tempdir("family-ranks-on-load");
+        let mut envelope = envelope_with(Vec::new());
+        envelope.character_input.chosen.skill_allocations =
+            vec![crate::rules_core::character_input::SkillAllocation { skill_id: "skill:perform".to_owned(), ranks: 1 }];
+        SavedCharacterStore::save(&envelope, &root).expect("save should succeed");
+        let reloaded = SavedCharacterStore::load(&root).expect("load should succeed");
+        let skills: Vec<&str> = reloaded.character_input.chosen.skill_allocations.iter().map(|a| a.skill_id.as_str()).collect();
+        assert_eq!(skills, ["skill:perform_untrained"]);
+        fs::remove_dir_all(&root).ok();
+    }
+
     /// SD-36 Epic E desktop-P1-02 (SD-34 R14-02): a save that fails partway through
     /// writing must leave the PREVIOUS successful save completely intact -- not a fresh
     /// envelope paired with a stale/missing character-input file. Forces the failure

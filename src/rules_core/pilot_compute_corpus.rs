@@ -1410,6 +1410,28 @@ mod sheet_terms_tests {
         }
     }
 
+    /// Uncanny Dodge (CRB Rogue 4): the character keeps its Dexterity bonus when flat-footed, so the
+    /// flat-footed AC is the AC. A Rogue 3 has not got it yet.
+    #[test]
+    fn sheet_terms_uncanny_dodge_keeps_dexterity_on_flat_footed_armor_class() {
+        let armor = |level: u8| {
+            let mut input = character("human", 16);
+            input.chosen.class_levels = vec![crate::rules_core::character_input::CharacterClassLevel { class_id: "class:rogue".to_owned(), level }];
+            input.chosen.equipment_selections.push(EquipmentSelection {
+                item_id: POWER_ATTACK_ITEM_ID.to_owned(),
+                equipped_or_active: false,
+                active_state: ActiveState::SelectedInactive,
+                applied_modifiers: Vec::new(),
+            });
+            let baseline = compute_combat_baseline_from_corpus(&compute_pilot_base_chassis(&input), &input, &corpus()).unwrap_or_else(|unmet| panic!("{unmet:?}"));
+            (baseline.armor_class, baseline.flat_footed_armor_class)
+        };
+        let (ac, flat_footed) = armor(4);
+        assert_eq!(flat_footed, ac, "a Rogue 4 keeps Dexterity +3 when flat-footed");
+        let (ac, flat_footed) = armor(3);
+        assert_eq!(flat_footed, ac - 3, "a Rogue 3 loses Dexterity +3");
+    }
+
     #[test]
     fn sheet_terms_weapon_focus_is_not_required() {
         let input = character("human", 12);
