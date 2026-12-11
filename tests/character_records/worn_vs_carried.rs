@@ -223,6 +223,17 @@ fn worn_item_applies_only_what_is_worn_and_stacks_each_target() {
     assert_eq!(none.save("will"), 0, "carried adds 0");
 }
 
+/// A worn copy's special ability states its own bonus: a chain shirt with the Shadow ability gives
+/// +5 competence on Stealth (CRB Shadow armor); stowed, none.
+#[test]
+fn worn_armor_with_a_special_ability_states_the_abilitys_bonus() {
+    let corpus = core_rulebook();
+    let shadow = |state| EquipmentSelection { applied_modifiers: vec!["Special Ability ~ Shadow ~ Armor".to_owned()], ..selection("Chain Shirt (Base)", state) };
+    let worn = worn_item_stated_bonuses(&[shadow(ActiveState::EquippedActive)], &corpus);
+    assert_eq!(worn.counted("skill:stealth", "Competence"), Some(5), "{:?}", worn.rows());
+    assert_eq!(worn_item_stated_bonuses(&[shadow(ActiveState::SelectedInactive)], &corpus).counted("skill:stealth", "Competence"), None);
+}
+
 /// Attack, initiative and speed, each by its settled type; carried, none.
 #[test]
 fn worn_item_applies_attack_initiative_and_speed_by_type() {

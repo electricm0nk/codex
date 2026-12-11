@@ -212,7 +212,9 @@ pub fn worn_item_stated_bonuses(selections: &[EquipmentSelection], corpus: &Sour
             Some(base) if record.stated_bonuses.is_empty() => &base.stated_bonuses,
             _ => &record.stated_bonuses,
         };
-        for bonus in stated {
+        // A special ability on the copy (Shadow armor's Stealth) states its own bonus.
+        let on_the_copy = selection.applied_modifiers.iter().filter_map(|id| equipment_converted_resolve(id, corpus)).map(|modifier| modifier.stated_bonuses.as_slice());
+        for bonus in std::iter::once(stated).chain(on_the_copy).flatten() {
             let targets = match bonus.target.strip_prefix("skill_set:") {
                 Some(set) => skill_set_rows(set),
                 None => vec![bonus.target.clone()],
