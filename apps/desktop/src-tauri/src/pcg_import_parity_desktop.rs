@@ -180,14 +180,15 @@ fn unique(seen: &mut BTreeMap<String, usize>, name: String) -> String {
     if *n == 1 { name } else { format!("{name}#{n}") }
 }
 
-/// A weapon as both sides name it: its words, lower case and sorted, without `+N`, `Masterwork` or
-/// `Small` (the character's size, not the weapon's kind).
+/// A weapon as both sides name it: its words, lower case and sorted, without `+N`, `Masterwork`,
+/// `Small` (the character's size, not the weapon's kind) or `Flask` (Codex's splash weapon record
+/// names its container); Codex's `Wooden` is PCGen's `Wood`.
 fn weapon_key(name: &str) -> String {
     let name = name.trim_start_matches('*');
     let mut words: Vec<String> = name
         .split(|c: char| !c.is_ascii_alphanumeric() && c != '+')
-        .filter(|w| !w.is_empty() && !w.starts_with('+') && !["masterwork", "small"].iter().any(|skip| w.eq_ignore_ascii_case(skip)))
-        .map(str::to_ascii_lowercase)
+        .filter(|w| !w.is_empty() && !w.starts_with('+') && !["masterwork", "small", "flask"].iter().any(|skip| w.eq_ignore_ascii_case(skip)))
+        .map(|w| if w.eq_ignore_ascii_case("wooden") { "wood".to_owned() } else { w.to_ascii_lowercase() })
         .collect();
     words.sort();
     words.join("_")
@@ -1333,4 +1334,20 @@ fn pcg_import_parity_desktop_an_item_spell_row_reads_under_the_magic_item_book_a
     for book in ["magicitem", "ringoffeatherfalling"] {
         assert_eq!([field(&format!("spell.{book}.0.featherfall.casterlevel")), field(&format!("spell.{book}.0.featherfall.times")), field(&format!("spell.{book}.0.featherfall.timeunit"))], ["1", "At Will", "Day"], "{book}");
     }
+}
+
+/// A splash weapon's flask and a wooden stake name one weapon on both sides: Codex's record names
+/// (`Acid (Flask)`, `Wooden Stake`) key as PCGen's (`Acid`, `Stake (Wood)`).
+#[test]
+fn pcg_import_parity_desktop_a_flask_and_a_wooden_stake_key_as_pcgen_names_them() {
+    for (codex, pcgen) in [
+        ("Acid (Flask)", "Acid"),
+        ("Alchemist's Fire (Flask)", "Alchemist's Fire"),
+        ("Holy Water (Flask)", "Holy Water"),
+        ("Wooden Stake", "Stake (Wood)"),
+        ("Wooden Stake (Thrown)", "Stake (Thrown/Wood)"),
+    ] {
+        assert_eq!(weapon_key(codex), weapon_key(pcgen), "{codex}");
+    }
+    assert_eq!(weapon_key("Stake (Wood)"), "stake_wood");
 }
