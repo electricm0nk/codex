@@ -111,9 +111,18 @@ fn explain_held_spell_lines(input: &CharacterInput, package: &SheetRulePackage, 
             },
             _ => continue,
         };
-        let spell = fold(&line.label);
+        // A spell line is labelled with the spell's key (`Summoner Summon Monster II`); the spell's
+        // own record, named by the line's `#spell<n>_<spell>` suffix, carries its name.
+        let label = line
+            .id
+            .split_once("#spell")
+            .and_then(|(_, rest)| rest.split_once('_'))
+            .and_then(|(_, spell)| package.find("spell", spell))
+            .and_then(|id| package.rule(id))
+            .map_or_else(|| line.label.clone(), |rule| rule.label.clone());
+        let spell = fold(&label);
         let prefix = format!("spell_use.{source}.0.{spell}");
-        let label = &line.label;
+        let label = &label;
         let mut unit = None;
         for ((role, _), (_, value)) in rule.also.iter().zip(&line.also) {
             let SheetLineValue::Resolved(n) = value else { continue };
@@ -227,6 +236,58 @@ mod tests {
         assert!(row(&rows, "spell_use.item.hand_of_the_mage.0.magehand.times").is_none(), "at will has no uses number");
         let unit = row(&rows, "spell_use.item.hand_of_the_mage.0.magehand.time_unit").expect("the time unit");
         assert!(unit.value == 0 && unit.detail.starts_with("At Will:"), "{unit:?}");
+    }
+
+    /// An item that casts one spell at will: its record and the spell line it states
+    /// (`<item>#spell<n>_<spell>`, value Text, a caster level and a save DC, no uses). The use rows are
+    /// keyed by the item record: caster level, save DC and the unit "At Will", no uses number.
+    #[test]
+    fn an_at_will_item_spell_has_its_caster_level_dc_and_an_at_will_unit() {
+        use crate::rules_core::pilot_compute::class_casting_tables::spell_cell_bonus_tests::record;
+        let mut package = crate::rules_core::sheet_rule::SheetRulePackage::new();
+        package.insert_rule(record(serde_json::json!({"id": "testbook:equipment:ring_of_falling_slowly", "label": "Ring of Falling Slowly"})));
+        package.insert_rule(record(serde_json::json!({
+            "id": "testbook:equipment:ring_of_falling_slowly#spell1_feather_fall", "label": "Feather Fall",
+            "also": [["CasterLevel", {"Number": {"Const": 1}}], ["SaveDc", {"Number": {"Const": 11}}]]
+        })));
+        package.finish();
+        let mut input = character("race:human", &[("fighter", 1)], ("cha", 10));
+        input.chosen.equipment_selections.push(crate::rules_core::character_input::EquipmentSelection {
+            item_id: "item:ring_of_falling_slowly".to_owned(),
+            ..input.chosen.equipment_selections[0].clone()
+        });
+        let mut rows = Vec::new();
+        super::explain_held_spell_lines(&input, &package, &mut rows);
+        let prefix = "spell_use.item.ring_of_falling_slowly.0.featherfall";
+        assert_eq!(row(&rows, &format!("{prefix}.caster_level")).map(|r| r.value), Some(1), "{rows:?}");
+        assert_eq!(row(&rows, &format!("{prefix}.save_dc")).map(|r| r.value), Some(11));
+        assert!(row(&rows, &format!("{prefix}.times")).is_none(), "at will has no uses number");
+        assert!(row(&rows, &format!("{prefix}.time_unit")).is_some_and(|r| r.detail.starts_with("At Will:")), "{rows:?}");
+    }
+
+    /// A class's spell-like ability line is labelled with the spell's key (`Summoner Summon Monster
+    /// II`, PCGen's key for the summoner's own copy of the spell); the use rows carry the spell's
+    /// own name, its record's label ("Summon Monster II"), as the comparison and the printed spell
+    /// page name it.
+    #[test]
+    fn a_class_spell_like_ability_is_keyed_by_the_spells_own_name() {
+        use crate::rules_core::pilot_compute::class_casting_tables::spell_cell_bonus_tests::record;
+        let mut package = crate::rules_core::sheet_rule::SheetRulePackage::new();
+        package.insert_rule(record(serde_json::json!({"id": "testbook:class:caller", "label": "Caller"})));
+        package.insert_rule(record(serde_json::json!({
+            "id": "testbook:class:caller#spell1_summoner_summon_monster_ii", "label": "Summoner Summon Monster II",
+            "value": {"Number": {"Const": 7}},
+            "also": [[{"Uses": {"period": "day"}}, {"Number": {"Const": 7}}], ["CasterLevel", {"Number": {"Const": 4}}]]
+        })));
+        package.insert_rule(record(serde_json::json!({"id": "testbook:spell:summoner_summon_monster_ii", "label": "Summon Monster II", "print": false})));
+        package.finish();
+        let input = character("race:human", &[("caller", 4)], ("cha", 18));
+        let mut rows = Vec::new();
+        super::explain_held_spell_lines(&input, &package, &mut rows);
+        let prefix = "spell_use.class.caller.0.summonmonsterii";
+        assert_eq!(row(&rows, &format!("{prefix}.caster_level")).map(|r| r.value), Some(4), "{rows:?}");
+        assert_eq!(row(&rows, &format!("{prefix}.times")).map(|r| r.value), Some(7));
+        assert!(!rows.iter().any(|r| r.id.contains("summonersummonmonster")), "{rows:?}");
     }
 
     /// A creature race's spell-like ability, granted by the racial-traits row its creature record

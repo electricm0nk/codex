@@ -804,7 +804,61 @@ pub(super) fn explain_casting_blocks(input: &CharacterInput, ability_modifiers: 
             );
         }
     }
+    for class_level in input.chosen.class_levels.iter().chain(&granted).filter(|class_level| class_level.level <= 20) {
+        let slug = class_level.class_id.strip_prefix("class:").unwrap_or(&class_level.class_id);
+        let terms = super::class_casting_tables::worn_item_slot_terms(input, slug);
+        apply_worn_item_slot_terms(&class_level.class_id, class_level.level, &terms, explanations);
+    }
     spell_use::explain_spell_uses(input, ability_modifiers, explanations);
+}
+
+/// Adds the worn items' terms ([`class_casting_tables::worn_item_slot_terms`]) to every per-day row
+/// of the class, so each twin of one number agrees, with a row of its own per spell level naming the
+/// items. A multiplier multiplies the base slots only (CRB Ring of Wizardry: "Bonus spells from high
+/// ability scores or school specialization are not doubled"): the class's base row, else its table.
+/// A spell level with no per-day row gains no row.
+fn apply_worn_item_slot_terms(
+    class_id: &str,
+    level: u8,
+    terms: &super::class_casting_tables::WornSlotTerms,
+    explanations: &mut Vec<ComputationExplanation>,
+) {
+    let slug = class_id.strip_prefix("class:").unwrap_or(class_id);
+    let table = super::class_casting_tables::base_spells_per_day_table(class_id, level).unwrap_or([None; 10]);
+    let mut own_rows = Vec::new();
+    for spell_level in 0..=9u8 {
+        let at = usize::from(spell_level);
+        let key = |row: &ComputationExplanation, kind: &str| casting_key(&row.id).is_some_and(|(c, k, l)| c == slug && k == kind && l == Some(spell_level));
+        if !explanations.iter().any(|row| key(row, "per_day")) {
+            continue;
+        }
+        let (added, adders) = &terms.added[at];
+        let (factor, multipliers) = &terms.multiplied[at];
+        let base = explanations.iter().find(|row| key(row, "base")).map(|row| row.value).or(table[at]).unwrap_or(0);
+        let extra_base = if *factor > 1 { base * (factor - 1) } else { 0 };
+        let term = added + extra_base;
+        if term == 0 {
+            continue;
+        }
+        let mut words = Vec::new();
+        if *added != 0 {
+            words.push(format!("{added:+} from {}", adders.join(", ")));
+        }
+        if extra_base != 0 {
+            words.push(format!("{extra_base:+}: {} multiplies the {base} base slots by {factor}", multipliers.join(", ")));
+        }
+        let words = words.join("; ");
+        for row in explanations.iter_mut().filter(|row| key(row, "per_day")) {
+            row.value += term;
+            row.detail.push_str(&format!("; worn items {words}"));
+        }
+        own_rows.push(ComputationExplanation {
+            id: format!("class_chassis.{slug}.worn_item_spells_per_day.spell_level_{spell_level}"),
+            value: term,
+            detail: format!("Worn items' term on {slug} spells per day at spell level {spell_level}: {words}"),
+        });
+    }
+    explanations.extend(own_rows);
 }
 
 /// The engine key a casting row is read under: `(class slug, kind, spell level)`. It mirrors the
@@ -1032,6 +1086,99 @@ pub(super) mod casting_block_tests {
         for level in 1..=highest {
             assert_eq!(read(&rows, "psion", "dc", Some(u8::try_from(level).unwrap())), Some(13 + level), "power level {level}");
         }
+    }
+
+    fn wearing(mut input: CharacterInput, item: &str, state: crate::rules_core::character_input::ActiveState) -> CharacterInput {
+        let mut selection = input.chosen.equipment_selections[0].clone();
+        selection.item_id = item.to_owned();
+        selection.active_state = state;
+        input.chosen.equipment_selections.push(selection);
+        input
+    }
+
+    /// A hand-made package: a class record of `spell_type` and a ring record carrying the
+    /// converter's `SpellCastMultiplier` fact (`Arcane|1|2`, the shape PCGen's
+    /// `BONUS:SPELLCASTMULT|TYPE=Arcane;LEVEL=1|2` lowers to).
+    fn ring_package(class: &str, spell_type: &str) -> crate::rules_core::sheet_rule::SheetRulePackage {
+        use crate::rules_core::pilot_compute::class_casting_tables::spell_cell_bonus_tests::record;
+        let mut package = crate::rules_core::sheet_rule::SheetRulePackage::new();
+        package.insert_rule(record(serde_json::json!({"id": format!("testbook:class:{class}"), "grants": [{"FactDeclare": {"name": "SpellType", "value": spell_type}}]})));
+        package.insert_rule(record(serde_json::json!({
+            "id": "testbook:equipment:ring_of_wizardry_i", "label": "Ring of Wizardry I",
+            "grants": [{"FactDeclare": {"name": "SpellCastMultiplier", "value": "Arcane|1|2"}}]
+        })));
+        package.finish();
+        package
+    }
+
+    fn with_ring_terms(input: &CharacterInput, class: &str, spell_type: &str) -> Vec<ComputationExplanation> {
+        let mut rows = rows(input);
+        let level = input.chosen.class_levels[0].level;
+        let terms = super::super::class_casting_tables::worn_item_slot_terms_in(&ring_package(class, spell_type), input, class);
+        super::apply_worn_item_slot_terms(&format!("class:{class}"), level, &terms, &mut rows);
+        rows
+    }
+
+    /// CRB Ring of Wizardry: a worn ring doubles the arcane spells per day of one spell level; bonus
+    /// spells from a high ability score are not doubled. Sorcerer 5, Charisma 18: 1st level 6 + 1 =
+    /// 7; Ring of Wizardry I worn: 6 x 2 + 1 = 13, every row under the key agreeing, and a row naming
+    /// the ring's term. The 2nd level is not touched; a ring carried, not worn, doubles nothing.
+    #[test]
+    fn a_worn_ring_of_wizardry_doubles_the_base_slots_of_its_level() {
+        use crate::rules_core::character_input::ActiveState;
+        let plain = character("race:human", &[("sorcerer", 5)], ("cha", 18));
+        assert_eq!(read(&rows(&plain), "sorcerer", "per_day", Some(1)), Some(7));
+        let worn = with_ring_terms(&wearing(plain.clone(), "item:ring_of_wizardry_i", ActiveState::EquippedActive), "sorcerer", "Arcane");
+        assert_eq!(read(&worn, "sorcerer", "per_day", Some(1)), Some(13));
+        assert_eq!(read(&worn, "sorcerer", "per_day", Some(2)), read(&rows(&plain), "sorcerer", "per_day", Some(2)));
+        let term = worn.iter().find(|row| row.id == "class_chassis.sorcerer.worn_item_spells_per_day.spell_level_1").expect("the ring's own row");
+        assert_eq!(term.value, 6);
+        assert!(term.detail.contains("Ring of Wizardry I"), "{term:?}");
+        let carried = with_ring_terms(&wearing(plain, "item:ring_of_wizardry_i", ActiveState::SelectedInactive), "sorcerer", "Arcane");
+        assert_eq!(read(&carried, "sorcerer", "per_day", Some(1)), Some(7), "a ring carried, not worn");
+    }
+
+    /// The ring is arcane only (CRB Ring of Wizardry, "useful only to arcane spellcasters"): a cleric
+    /// 5 wearing Ring of Wizardry I keeps its 1st-level count.
+    #[test]
+    fn a_ring_of_wizardry_doubles_no_divine_slot() {
+        use crate::rules_core::character_input::ActiveState;
+        let plain = character("race:human", &[("cleric", 5)], ("wis", 16));
+        let worn = with_ring_terms(&wearing(plain.clone(), "item:ring_of_wizardry_i", ActiveState::EquippedActive), "cleric", "Divine");
+        assert_eq!(read(&worn, "cleric", "per_day", Some(1)), read(&rows(&plain), "cleric", "per_day", Some(1)));
+    }
+
+    /// Cassock of the Clergy (`BONUS:SPELLCAST|TYPE=Divine;LEVEL=0|1`): a divine caster wearing it
+    /// prepares one more 0-level spell a day. Druid 5, Wisdom 16: 4 orisons, 5 with the cassock worn;
+    /// every row under the key agrees. A sorcerer (arcane) wearing it gains nothing.
+    #[test]
+    fn a_worn_items_spell_slot_bonus_reaches_the_casters_of_its_spell_type() {
+        use crate::rules_core::character_input::ActiveState;
+        let druid = character("race:human", &[("druid", 5)], ("wis", 16));
+        assert_eq!(read(&rows(&druid), "druid", "per_day", Some(0)), Some(4));
+        let worn = rows(&wearing(druid.clone(), "item:cassock_of_the_clergy", ActiveState::EquippedActive));
+        assert_eq!(read(&worn, "druid", "per_day", Some(0)), Some(5));
+        assert_eq!(read(&rows(&wearing(druid, "item:cassock_of_the_clergy", ActiveState::SelectedInactive)), "druid", "per_day", Some(0)), Some(4));
+        let sorcerer = character("race:human", &[("sorcerer", 5)], ("cha", 18));
+        let worn = rows(&wearing(sorcerer.clone(), "item:cassock_of_the_clergy", ActiveState::EquippedActive));
+        assert_eq!(read(&worn, "sorcerer", "per_day", Some(1)), read(&rows(&sorcerer), "sorcerer", "per_day", Some(1)));
+    }
+
+    /// ACG Arcanist: spells per day are the Spells per Day table plus the Intelligence bonus spells;
+    /// the Spells Prepared table is a separate number (`acg_abilities_class.lst:76-77`, PCGen's
+    /// `ArcanistCastLVL_n` and `ArcanistPreparedLVL_n`). Arcanist 10, Intelligence 20: per day
+    /// 4+2, 4+1, 4+1, 4+1, 2+1; prepared 5, 4, 3, 2, 1.
+    #[test]
+    fn an_arcanists_spells_per_day_come_from_its_spells_per_day_table() {
+        let rows = rows(&character("race:human", &[("arcanist", 10)], ("int", 20)));
+        for (level, (per_day, prepared)) in [(6i16, 5i16), (5, 4), (5, 3), (5, 2), (3, 1)].into_iter().enumerate() {
+            let level = u8::try_from(level + 1).unwrap();
+            assert_eq!(read(&rows, "arcanist", "per_day", Some(level)), Some(per_day), "per day at {level}");
+            let tables = (super::super::class_summoner_witch::arcanist_spells_per_day(10), super::super::class_summoner_witch::arcanist_base_spells_per_day(10));
+            assert_eq!((tables.0[usize::from(level)], tables.1[usize::from(level)]), (Some(per_day - [2, 1, 1, 1, 1][usize::from(level) - 1]), Some(prepared)), "the tables at {level}");
+        }
+        assert_eq!(super::super::class_summoner_witch::arcanist_spells_per_day(1)[..3], [Some(4), Some(2), None], "Arcanist 1: 2 first-level slots");
+        assert_eq!(super::super::class_summoner_witch::arcanist_spells_per_day(20)[1..], [Some(4); 9], "Arcanist 20: 4 slots at every level");
     }
 
     /// A kineticist 18 with Constitution 18: caster level 18 (its wild talents), concentration 22.

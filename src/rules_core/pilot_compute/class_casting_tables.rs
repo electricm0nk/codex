@@ -91,7 +91,7 @@ pub(super) fn base_spells_per_day_table(class_id: &str, class_level: u8) -> Opti
         "shaman" => super::class_druid_shaman::shaman_base_spells_per_day_table(class_level),
         "wizard" => super::class_wizard_prepared_spellbook::wizard_base_spells_per_day(class_level),
         "witch" => super::class_summoner_witch::witch_base_spells_per_day_table(class_level),
-        "arcanist" => super::class_summoner_witch::arcanist_base_spells_per_day(class_level),
+        "arcanist" => super::class_summoner_witch::arcanist_spells_per_day(class_level),
         "warpriest" => super::class_summoner_witch::warpriest_base_spells_per_day(class_level),
         "bard" | "skald" => from_first(super::class_bard_skald::bard_base_spells_per_day_table(class_level)),
         "sorcerer" => from_first(super::class_sorcerer_wizard::sorcerer_base_spells_per_day_table(class_level)),
@@ -252,9 +252,14 @@ pub(super) fn tabled_spells_known(class_id: &str, class_level: u8) -> Option<Vec
 /// PCGen totals `PCLEVEL` (a couatl's 8 and the 1 its one named spellcasting class adds), so no row id
 /// is pushed twice.
 pub fn granted_casting_levels(input: &CharacterInput) -> Vec<CharacterClassLevel> {
+    let Ok(package) = crate::rules_core::sheet_rule_package::package() else { return Vec::new() };
+    granted_casting_levels_in(package, input)
+}
+
+fn granted_casting_levels_in(package: &crate::rules_core::sheet_rule::SheetRulePackage, input: &CharacterInput) -> Vec<CharacterClassLevel> {
     use crate::rules_core::sheet_rule::BonusTarget;
     let mut granted: std::collections::BTreeMap<String, i64> = std::collections::BTreeMap::new();
-    for (class_id, value) in held_numbers(input, |_, target| match target {
+    for (class_id, value) in held_numbers_in(package, input, |_, target| match target {
         BonusTarget::SpellcastingLevels(class) if tabled_caster(class).is_some() => Some(format!("class:{class}")),
         _ => None,
     }) {
@@ -304,17 +309,99 @@ pub(super) fn spell_cell_bonuses(input: &CharacterInput, class: &str) -> [i16; 1
     bonuses
 }
 
+/// What worn items do to the spells per day of `class` (a slug), by spell level: the slots their
+/// `SpellCell` rules for the class's spell type add (PCGen's `BONUS:SPELLCAST|TYPE=Divine;LEVEL=0|1`,
+/// the Cassock of the Clergy), and the multiplier their `SpellCastMultiplier` fact sets on the
+/// class table's base slots (`Arcane|1|2`, Ring of Wizardry I; PCGen's `BONUS:SPELLCASTMULT`). Each
+/// term names its item. An item counts only while worn (`EquippedActive`).
+pub(super) struct WornSlotTerms {
+    pub(super) added: [(i16, Vec<String>); 10],
+    pub(super) multiplied: [(i16, Vec<String>); 10],
+}
+
+pub(super) fn worn_item_slot_terms(input: &CharacterInput, class: &str) -> WornSlotTerms {
+    let empty = WornSlotTerms { added: Default::default(), multiplied: Default::default() };
+    let Ok(package) = crate::rules_core::sheet_rule_package::package() else { return empty };
+    worn_item_slot_terms_in(package, input, class)
+}
+
+pub(super) fn worn_item_slot_terms_in(package: &crate::rules_core::sheet_rule::SheetRulePackage, input: &CharacterInput, class: &str) -> WornSlotTerms {
+    use crate::rules_core::character_input::ActiveState;
+    use crate::rules_core::sheet_rule::{id_slug, split_rule_id, BonusTarget, Effect};
+    let mut terms = WornSlotTerms { added: Default::default(), multiplied: Default::default() };
+    // The class's casting type, from its record's `SpellType` fact (a class-selection class: its base class's).
+    let spell_type = [Some(class), package.base_class_of(class)]
+        .into_iter()
+        .flatten()
+        .filter_map(|slug| package.find("class", slug).and_then(|id| package.rule(id)))
+        .flat_map(|rule| rule.grants.iter())
+        .find_map(|effect| match effect {
+            Effect::FactDeclare { name, value } if name == "SpellType" => Some(value.to_ascii_lowercase()),
+            _ => None,
+        });
+    let Some(spell_type) = spell_type else { return terms };
+    let worn: Vec<String> = input.chosen.equipment_selections.iter().filter(|e| e.active_state == ActiveState::EquippedActive).map(|e| id_slug(&e.item_id)).collect();
+    let label = |id: &str| package.rule(id.split('#').next().unwrap_or(id)).map_or_else(|| split_rule_id(id).2.to_owned(), |rule| rule.label.clone());
+    for ((level, item), value) in held_numbers_in(package, input, |id, target| match target {
+        BonusTarget::SpellCell { class: of, level }
+            if of.eq_ignore_ascii_case(&spell_type) && split_rule_id(id).1 == "equipment" && worn.iter().any(|slug| slug == split_rule_id(id).2) =>
+        {
+            Some((usize::from(*level).min(9), label(id)))
+        }
+        _ => None,
+    }) {
+        terms.added[level].0 += i16::try_from(value).unwrap_or(0);
+        terms.added[level].1.push(item);
+    }
+    for slug in &worn {
+        let Some(rule) = package.find("equipment", slug).and_then(|id| package.rule(id)) else { continue };
+        for effect in &rule.grants {
+            let Effect::FactDeclare { name, value } = effect else { continue };
+            if name != "SpellCastMultiplier" {
+                continue;
+            }
+            let mut fields = value.split('|');
+            let (Some(of), Some(Ok(level)), Some(Ok(factor))) = (fields.next(), fields.next().map(str::parse::<usize>), fields.next().map(str::parse::<i16>)) else { continue };
+            if (of.eq_ignore_ascii_case(&spell_type) || of.eq_ignore_ascii_case(class)) && level <= 9 {
+                let cell = &mut terms.multiplied[level];
+                cell.0 = cell.0.max(1) * factor;
+                cell.1.push(rule.label.clone());
+            }
+        }
+    }
+    terms
+}
+
 /// Each held, unremoved rule whose id and target `pick` names and whose gate admits it, with its
 /// number, truncated. A monster race's own record is held with what it grants ([`held_set`]: its
 /// racial traits, the gold dragon's `BONUS:PCLEVEL` by age, `b1_abilities_race.lst:484`).
 fn held_numbers<K>(input: &CharacterInput, pick: impl Fn(&str, &crate::rules_core::sheet_rule::BonusTarget) -> Option<K>) -> Vec<(K, i64)> {
-    use crate::rules_core::sheet_rule::{evaluate_applies, evaluate_expr, held_set, CharacterFacts, EvalContext, Gate, HeldSeed, SheetValue};
     let Ok(package) = crate::rules_core::sheet_rule_package::package() else { return Vec::new() };
+    held_numbers_in(package, input, pick)
+}
+
+fn held_numbers_in<K>(
+    package: &crate::rules_core::sheet_rule::SheetRulePackage,
+    input: &CharacterInput,
+    pick: impl Fn(&str, &crate::rules_core::sheet_rule::BonusTarget) -> Option<K>,
+) -> Vec<(K, i64)> {
+    use crate::rules_core::sheet_rule::{evaluate_applies, evaluate_expr, held_set, CharacterFacts, EvalContext, Gate, HeldSeed, SheetValue};
     let facts = CharacterFacts::from_record(input);
     let held = held_set(package, &HeldSeed::from_record(input), &facts);
     // A record that states one bonus twice (the Warlock's `BONUS:PCLEVEL|VWarlock|var("VigilanteLVL")-1`
-    // and `...|VigilanteLVL-1`, `ui_abilities_class.lst:973`) counts it once.
-    let mut stated = std::collections::BTreeSet::new();
+    // and `...|VigilanteLVL-1`, `ui_abilities_class.lst:973`) counts it once; so does one bonus a
+    // record and a record up its grant chain both state (a race and the racial-traits row it grants).
+    let record_of = |id: &str| id.split('#').next().unwrap_or(id).to_owned();
+    let chain = |id: &str| {
+        let mut records = vec![record_of(id)];
+        let mut at = id.to_owned();
+        while let Some(via) = held.rules.get(&at).and_then(|entry| entry.via.clone()).filter(|via| records.len() < 16 && !records.contains(&record_of(via))) {
+            records.push(record_of(&via));
+            at = via;
+        }
+        records
+    };
+    let mut stated: Vec<(String, Vec<String>)> = Vec::new();
     held.rules
         .keys()
         .filter(|id| !held.removed.contains(*id))
@@ -322,10 +409,12 @@ fn held_numbers<K>(input: &CharacterInput, pick: impl Fn(&str, &crate::rules_cor
             let rule = package.rule(id)?;
             let (Some(target), SheetValue::Number(expr)) = (&rule.target, &rule.value) else { return None };
             let key = pick(id, target)?;
-            let record = id.split('#').next().unwrap_or(id);
-            if !stated.insert(format!("{record} {target:?} {expr:?} {:?}", rule.applies)) {
+            let statement = format!("{target:?} {expr:?} {:?}", rule.applies);
+            let records = chain(id);
+            if stated.iter().any(|(said, by)| *said == statement && (records.contains(&by[0]) || by.contains(&records[0]))) {
                 return None;
             }
+            stated.push((statement, records));
             if evaluate_applies(&rule.applies, &held, package, &facts, EvalContext::default()) == Gate::Exclude {
                 return None;
             }
@@ -1214,7 +1303,7 @@ mod converted_table_proof_tests {
 }
 
 #[cfg(test)]
-mod spell_cell_bonus_tests {
+pub(in crate::rules_core::pilot_compute) mod spell_cell_bonus_tests {
     use super::{converted_class_table, spell_cell_bonuses};
     use crate::rules_core::character_input::{load_character_input_fixture, CharacterClassLevel};
 
@@ -1249,6 +1338,45 @@ mod spell_cell_bonus_tests {
         assert_eq!((known[1], known[2]), (Some(2), None), "Bard 1 known: {known:?}");
         let (per_day, known) = bard(4);
         assert_eq!((per_day[2], known[2]), (Some(1), Some(2)), "Bard 4: per day {per_day:?}, known {known:?}");
+    }
+
+    /// One rule record as a converted package holds it, for a hand-made package.
+    pub(in crate::rules_core::pilot_compute) fn record(json: serde_json::Value) -> crate::rules_core::sheet_rule::SheetRule {
+        let mut rule = serde_json::json!({
+            "label": "", "value": "Text", "applies": "Always", "print": true, "pool": "", "subject": "Character", "repeatable": false,
+            "provenance": {"book": "testbook", "kind": "", "closure_rows": [], "oracle_pin": "", "converter_version": ""}
+        });
+        rule.as_object_mut().expect("an object").extend(json.as_object().expect("an object").clone());
+        serde_json::from_value(rule).expect("a sheet rule")
+    }
+
+    /// A race record states 4 Oracle casting levels, and so does the racial-traits row it grants:
+    /// one grant said twice, so 4 levels, not 8. A second row the race grants with its own 1 level
+    /// (PCGen's `ADD:SPELLCASTER`, the couatl's shape) still adds: 5.
+    #[test]
+    fn a_casting_grant_restated_by_the_row_a_race_grants_counts_once() {
+        use crate::rules_core::sheet_rule::SheetRulePackage;
+        let levels = serde_json::json!({"Number": {"Const": 4}});
+        let mut package = SheetRulePackage::new();
+        package.insert_rule(record(serde_json::json!({"id": "testbook:race:testling", "value": levels, "target": {"SpellcastingLevels": "oracle"}})));
+        package.insert_rule(record(serde_json::json!({
+            "id": "testbook:internal_flag:racial_traits_testling", "value": levels, "target": {"SpellcastingLevels": "oracle"},
+            "granted_by": [{"by": {"Rule": "testbook:race:testling"}, "when": "Always"}]
+        })));
+        package.finish();
+        let mut input = load_character_input_fixture(include_str!("../../../tests/fixtures/rules_core/pf1_human_fighter_level1_ge06_deterministic_input.txt"))
+            .character_input
+            .expect("the fixture loads");
+        input.chosen.race_id = "race:testling".to_owned();
+        let granted = super::granted_casting_levels_in(&package, &input);
+        assert_eq!(granted, vec![CharacterClassLevel { class_id: "class:oracle".to_owned(), level: 4 }]);
+
+        package.insert_rule(record(serde_json::json!({
+            "id": "testbook:internal_flag:racial_traits_testling#bonus2", "value": {"Number": {"Const": 1}}, "target": {"SpellcastingLevels": "oracle"},
+            "granted_by": [{"by": {"Rule": "testbook:race:testling"}, "when": "Always"}]
+        })));
+        package.finish();
+        assert_eq!(super::granted_casting_levels_in(&package, &input)[0].level, 5, "a row with its own number adds");
     }
 
     /// The Sorcerer's base per-day table is reachable here (it was inline in the Sorcerer's own
