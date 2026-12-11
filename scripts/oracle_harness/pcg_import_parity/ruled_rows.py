@@ -16,10 +16,12 @@ ledger row as it is.
 import argparse
 import csv
 import pathlib
+import re
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
-TABLE = HERE.parents[2] / "docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv"
+# The table sits in the import bundle's epic_0 folder; found by its shape, not named by a bundle number.
+TABLE = next(iter(sorted(HERE.parents[2].glob("docs/stc/stc-*-pcgen-import/artifacts/epic_0/difference-table.tsv"))), HERE / "difference-table.tsv")
 LEDGERS = {"sheet": "explained_desktop.tsv", "import": "explained.tsv"}
 HEADER = ["build", "field", "pcgen", "codex", "why", "decision"]
 
@@ -30,7 +32,10 @@ def read_tsv(path):
 
 
 def ruled_mechanisms(rulings):
-    """mechanism -> decision, for the rows marked `ruled`; anything else is refused."""
+    """mechanism -> (decision, fields), for the rows marked `ruled`; anything else is refused.
+
+    `fields` is an optional column: a regex a row's field must match in full, so a ruling covers
+    one part of a mechanism (empty: every row of it)."""
     out = {}
     for row in rulings:
         if row["status"] not in ("ruled", "fix"):
@@ -38,7 +43,7 @@ def ruled_mechanisms(rulings):
         if row["status"] == "ruled":
             if "§" not in row["decision"]:
                 raise SystemExit(f"{row['mechanism']}: a ruled row names the section of the ruling (a §)")
-            out[row["mechanism"]] = row["decision"]
+            out[row["mechanism"]] = (row["decision"], re.compile(row.get("fields") or ".*"))
     return out
 
 
@@ -46,10 +51,10 @@ def ledger_rows(table, decisions):
     """list name -> the sorted ledger rows (as cells) for the ruled mechanisms."""
     rows = {name: set() for name in LEDGERS}
     for t in table:
-        if t["mechanism"] in decisions:
+        if t["mechanism"] in decisions and decisions[t["mechanism"]][1].fullmatch(t["value"]):
             if t["list"] not in rows:
                 raise SystemExit(f"{t['character']} {t['value']}: unknown list {t['list']!r}")
-            rows[t["list"]].add((t["character"], t["value"], t["pcgen"], t["codex"], "ruled", decisions[t["mechanism"]]))
+            rows[t["list"]].add((t["character"], t["value"], t["pcgen"], t["codex"], "ruled", decisions[t["mechanism"]][0]))
     return {name: sorted(cells) for name, cells in rows.items()}
 
 
@@ -59,7 +64,7 @@ def merged(path, made, decisions):
     if path.exists():
         for line in path.read_text(encoding="utf-8").splitlines()[1:]:
             cells = line.split("\t")
-            if line.strip() and not line.startswith("#") and (len(cells) != 6 or cells[5] not in decisions.values()):
+            if line.strip() and not line.startswith("#") and (len(cells) != 6 or cells[5] not in {d for d, _ in decisions.values()}):
                 kept.append(tuple(cells))
     body = sorted(set(kept) | set(made))
     return "\n".join("\t".join(c) for c in [tuple(HEADER)] + body) + "\n"

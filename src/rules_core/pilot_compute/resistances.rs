@@ -111,7 +111,7 @@ impl Resistances {
 }
 
 impl Resistances {
-    /// STC-47 (damage reduction): the DR a worn item's modifiers state (`Material ~ Adamantine ~
+    /// The DR a worn item's modifiers state (`Material ~ Adamantine ~
     /// Armor / Heavy` holds `DR 3/-`), each modifier key read off its converted
     /// `equipment_modifier` record's `DR` stat-block words. A key with no record, or a record with
     /// no DR, adds nothing.
@@ -134,7 +134,7 @@ impl Resistances {
     }
 }
 
-/// STC-47 (damage reduction): one `defense.damage_reduction.<bypass>` row per DR with a number
+/// Damage reduction: one `defense.damage_reduction.<bypass>` row per DR with a number
 /// (`none` for DR nothing overcomes), its value the amount; the words hold ` DR <amount>/<bypass>`
 /// as the sheet prints it (`-` for nothing).
 pub fn damage_reduction_rows(resistances: &Resistances) -> Vec<crate::rules_core::pilot_compute::ComputationExplanation> {
@@ -257,7 +257,7 @@ mod tests {
     }
 }
 
-/// STC-47 batch 1 (A1, damage reduction): one `defense.damage_reduction.<bypass>` row per DR the
+/// Damage reduction: one `defense.damage_reduction.<bypass>` row per DR the
 /// character holds, a worn armour's material modifier (adamantine) included.
 #[cfg(test)]
 mod damage_reduction_rows_tests {

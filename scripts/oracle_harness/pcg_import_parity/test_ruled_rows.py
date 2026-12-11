@@ -52,6 +52,11 @@ class RuledRows(unittest.TestCase):
         tmp, args = self.run_in()
         self.assertEqual(ruled_rows.main(args + ["--check"]), 1)
 
+    def test_a_fields_pattern_rules_only_the_rows_whose_field_matches_it(self):
+        decisions = ruled_rows.ruled_mechanisms([{"mechanism": "m", "status": "ruled", "decision": "answer 1, §7.11", "fields": r"weapon\..*\.damage"}])
+        table = [{"character": "a", "value": v, "pcgen": "1", "codex": "2", "mechanism": "m", "list": "sheet"} for v in ("weapon.x_thrown.damage", "weapon.x_thrown.attack.0")]
+        self.assertEqual([c[1] for c in ruled_rows.ledger_rows(table, decisions)["sheet"]], ["weapon.x_thrown.damage"])
+
     def test_a_ruled_decision_must_name_a_section(self):
         with self.assertRaises(SystemExit):
             ruled_rows.ruled_mechanisms([{"mechanism": "m", "status": "ruled", "decision": "Q-E1.7-2"}])

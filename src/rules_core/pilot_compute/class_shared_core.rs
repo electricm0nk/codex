@@ -81,7 +81,7 @@ impl PilotBaseChassisComputation {
     }
 }
 
-/// The senses a `senses.<sense>` row may name (the STC-47 row-id contract).
+/// The senses a `senses.<sense>` row may name (the row-id contract).
 pub const HELD_SENSES: [&str; 7] = ["darkvision", "low_light_vision", "blindsense", "blindsight", "tremorsense", "see_in_darkness", "scent"];
 
 /// One stat-block `Senses` entry as `(sense slug, range)`: `Darkvision 60 ft.` is
@@ -103,24 +103,50 @@ pub(crate) fn parse_sense(entry: &str) -> Option<(String, i16)> {
     HELD_SENSES.contains(&sense.as_str()).then_some((sense, range))
 }
 
+/// One feat a held record grants and the character did not choose (operator answer Q2: shown as
+/// granted, never added to the chosen feats).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct GrantedFeat {
+    /// The feat's id tail (`improved_critical`), as `feat.granted.<feat>` keys it.
+    pub feat: String,
+    /// Each target the granting records name for this feat (their `GrantedRuleOption` facts), as the
+    /// source writes it (`Longbow`, `Crossbow (Hand)`), sorted; empty when the grant names none.
+    pub targets: Vec<String>,
+    /// What grants it, in words: `the worn <item>`, the granting record's label, `the <class> class`
+    /// or `the <race> race`.
+    pub source: String,
+}
+
+/// Every feat the character's held records grant and the character did not choose, with its targets
+/// and source: the import comparison's reader of the `feat.granted.*` rows. Computes the chassis
+/// (`compute_pilot_base_chassis`); `extra_race_traits` are the race resolver's traits, as
+/// [`PilotBaseChassisComputation::with_sheet_rules`] takes them. A record held only through an item
+/// that is not `EquippedActive` grants nothing.
+pub fn granted_feats(
+    input: &CharacterInput,
+    package: &crate::rules_core::sheet_rule::SheetRulePackage,
+    extra_race_traits: &[String],
+) -> Vec<GrantedFeat> {
+    compute_pilot_base_chassis(input).granted_feats(input, package, extra_race_traits)
+}
+
+/// A feat target as a row-id tail: its words lower-cased and sorted, joined by `_`
+/// (`Crossbow (Hand)` -> `crossbow_hand`), the comparison's own key for a gear or target name.
+fn target_slug(target: &str) -> String {
+    let mut words: Vec<String> = target.split(|c: char| !c.is_ascii_alphanumeric()).filter(|w| !w.is_empty()).map(str::to_ascii_lowercase).collect();
+    words.sort();
+    words.join("_")
+}
+
 impl PilotBaseChassisComputation {
-    /// STC-47 batch 1: the rows the held records state, over the same held set as
-    /// [`with_sheet_rules`](Self::with_sheet_rules) (printed and unprinted records alike):
-    /// - `feat.granted.<feat>` (value 1) for every held feat the character did not choose, its
-    ///   words naming the source: "granted by the worn <item>", the granting record, the class or
-    ///   the race (operator answer Q2, decisions §7.11: never added to the chosen feats);
-    /// - `senses.<sense>` for every sense a held record's `Senses` entry states, the longest range
-    ///   of its sources, every source named;
-    ///
-    /// A record held only through an item the character does not wear (`EquippedActive`) gives
-    /// nothing.
-    pub fn held_record_rows(
+    /// [`granted_feats`] over this computation.
+    pub(crate) fn granted_feats(
         &self,
         input: &CharacterInput,
         package: &crate::rules_core::sheet_rule::SheetRulePackage,
         extra_race_traits: &[String],
-    ) -> Vec<ComputationExplanation> {
-        use crate::rules_core::sheet_rule::{held_set, id_slug, render_held_unprinted, render_sheet, split_rule_id};
+    ) -> Vec<GrantedFeat> {
+        use crate::rules_core::sheet_rule::{held_set, id_slug, split_rule_id, Effect, GRANTED_RULE_OPTION_FACT};
         let (seed, facts) = self.sheet_rule_seed(input, package, extra_race_traits);
         let held = held_set(package, &seed, &facts);
         let worn: Vec<&String> = input
@@ -146,16 +172,25 @@ impl PilotBaseChassisComputation {
             let root = root(id);
             split_rule_id(&root).1 == "equipment" && !worn.iter().any(|worn| **worn == root)
         };
-        let mut rows = Vec::new();
-
-        // Granted feats.
-        let mut granted: Vec<String> = Vec::new();
+        // Targets by granted feat rule id, from every held granter's `GrantedRuleOption` facts.
+        let mut targets: std::collections::BTreeMap<&str, Vec<String>> = std::collections::BTreeMap::new();
+        for id in held.rules.keys().filter(|id| !held.removed.contains(*id) && !through_a_stowed_item(id)) {
+            for effect in package.rule(id).map_or(&[][..], |rule| rule.grants.as_slice()) {
+                let Effect::FactDeclare { name, value } = effect else { continue };
+                let Some((feat, target)) = value.split_once('|').filter(|_| name == GRANTED_RULE_OPTION_FACT) else { continue };
+                let list = targets.entry(feat).or_default();
+                if !list.iter().any(|held| held == target) {
+                    list.push(target.to_owned());
+                }
+            }
+        }
+        let mut granted: Vec<GrantedFeat> = Vec::new();
         for (id, entry) in &held.rules {
             let (_, kind, feat) = split_rule_id(id);
             if kind != "feat" || id.contains('#') || held.removed.contains(id) || seed.feats.iter().any(|chosen| chosen == feat) {
                 continue;
             }
-            if granted.iter().any(|done| done == feat) || through_a_stowed_item(id) {
+            if granted.iter().any(|done| done.feat == feat) || through_a_stowed_item(id) {
                 continue;
             }
             let root = root(id);
@@ -168,26 +203,67 @@ impl PilotBaseChassisComputation {
             } else {
                 seed.race.as_deref().map_or_else(|| "a held record".to_owned(), |race| format!("the {race} race"))
             };
-            granted.push(feat.to_owned());
-            rows.push(ComputationExplanation {
-                id: format!("feat.granted.{feat}"),
-                value: 1,
-                detail: format!("{}: granted by {source}; not a chosen feat", label(id)),
-            });
+            let mut feat_targets = targets.get(id.as_str()).cloned().unwrap_or_default();
+            feat_targets.sort();
+            granted.push(GrantedFeat { feat: feat.to_owned(), targets: feat_targets, source });
         }
+        granted
+    }
 
-        // The class grants the held set does not reach yet (`class_granted_feats`).
-        for name in class_granted_feats(input) {
-            let feat = crate::rules_core::sheet_rule::slug(name);
-            if seed.feats.contains(&feat) || granted.contains(&feat) {
-                continue;
+    /// The rows the held records state, over the same held set as
+    /// [`with_sheet_rules`](Self::with_sheet_rules) (printed and unprinted records alike):
+    /// - `feat.granted.<feat>` (value 1) for every feat [`granted_feats`] names, and
+    ///   `feat.granted.<feat>.<target>` for each of its targets, its words naming the source
+    ///   ("granted by the worn <item>", the granting record, the class or the race; operator
+    ///   answer Q2, decisions §7.11: never added to the chosen feats);
+    /// - `senses.<sense>` for every sense a held record's `Senses` entry states, the longest range
+    ///   of its sources, every source named;
+    ///
+    /// A record held only through an item the character does not wear (`EquippedActive`) gives
+    /// nothing.
+    pub fn held_record_rows(
+        &self,
+        input: &CharacterInput,
+        package: &crate::rules_core::sheet_rule::SheetRulePackage,
+        extra_race_traits: &[String],
+    ) -> Vec<ComputationExplanation> {
+        use crate::rules_core::sheet_rule::{id_slug, render_held_unprinted, render_sheet, split_rule_id};
+        let (seed, facts) = self.sheet_rule_seed(input, package, extra_race_traits);
+        let held = crate::rules_core::sheet_rule::held_set(package, &seed, &facts);
+        let worn: Vec<&String> = input
+            .chosen
+            .equipment_selections
+            .iter()
+            .filter(|selection| selection.active_state == ActiveState::EquippedActive)
+            .filter_map(|selection| package.find("equipment", &id_slug(&selection.item_id)))
+            .collect();
+        let root = |id: &str| -> String {
+            let mut at = id.split('#').next().unwrap_or(id).to_owned();
+            for _ in 0..32 {
+                match held.rules.get(&at).and_then(|entry| entry.via.clone()) {
+                    Some(via) if via != at => at = via.split('#').next().unwrap_or(&via).to_owned(),
+                    _ => break,
+                }
             }
-            granted.push(feat.clone());
-            rows.push(ComputationExplanation {
-                id: format!("feat.granted.{feat}"),
-                value: 1,
-                detail: format!("{name}: granted by a class feature at the class level that grants it; not a chosen feat"),
-            });
+            at
+        };
+        let through_a_stowed_item = |id: &str| {
+            let root = root(id);
+            split_rule_id(&root).1 == "equipment" && !worn.iter().any(|worn| **worn == root)
+        };
+        let mut rows = Vec::new();
+
+        for granted in self.granted_feats(input, package, extra_race_traits) {
+            let name = package.find("feat", &granted.feat).and_then(|id| package.rule(id)).map_or_else(|| granted.feat.clone(), |rule| rule.label.clone());
+            let detail = format!("{name}: granted by {}; not a chosen feat", granted.source);
+            for target in &granted.targets {
+                rows.push(ComputationExplanation {
+                    id: format!("feat.granted.{}.{}", granted.feat, target_slug(target)),
+                    value: 1,
+                    detail: format!("{name} ({target}): granted by {}; not a chosen feat", granted.source),
+                });
+            }
+            rows.push(ComputationExplanation { id: format!("feat.granted.{}", granted.feat), value: 1, detail });
         }
 
         // Senses, from the printed and unprinted lines alike.
@@ -1716,6 +1792,22 @@ pub(crate) fn flat_footed_armor_class(
     armor_class - dexterity_contribution_to_armor_class.max(0) - dodge_typed_bonuses
 }
 
+/// The shared Uncanny Dodge record every class's own Uncanny Dodge reaches (through `Default`, once
+/// the class's tracker raises the Uncanny Dodge level).
+pub const UNCANNY_DODGE_RULE: &str = "core_rulebook:class_feature:uncanny_dodge";
+
+/// Uncanny Dodge (CRB Barbarian, Rogue): the character "does not lose his Dexterity bonus to AC
+/// if the attacker is invisible" nor when flat-footed -- so it keeps its Dexterity and dodge
+/// bonuses on the flat-footed figure ([`flat_footed_armor_class`] then denies nothing). Read from
+/// the held set over the process's converted package; false when the package does not load.
+pub fn keeps_dexterity_when_flat_footed(input: &CharacterInput, base: &PilotBaseChassisComputation) -> bool {
+    use crate::rules_core::sheet_rule::{held_set, CharacterFacts, HeldSeed};
+    let Ok(package) = crate::rules_core::sheet_rule_package::package() else { return false };
+    let seed = HeldSeed::from_character(input, base);
+    let facts = CharacterFacts::from_character(input, base).with_linked_picks(package, &seed);
+    held_set(package, &seed, &facts).holds(UNCANNY_DODGE_RULE)
+}
+
 /// The PF1 size-category name, for explanation strings.
 pub(super) fn size_label(size: SizeCategory) -> &'static str {
     match size {
@@ -1966,7 +2058,7 @@ pub fn compute_pilot_base_chassis(input: &CharacterInput) -> PilotBaseChassisCom
     // known, so the "unrecognized class" fallback below stands down for it.
     // The `0`s it substitutes stay gated: that rule id is claim-blocking and
     // `contract::printed_sheet_cell_map` blocks the chassis cells on it.
-    // STC-47 E5.1: a monster class the race does not grant stands it down the same way.
+    // A monster class the race does not grant stands it down the same way.
     let prestige_alone = diagnostics.iter().any(|d| {
         d.id == PRESTIGE_REQUIRES_BASE_CLASS_LEVELS_DIAGNOSTIC_ID || d.id == MONSTER_CLASS_NOT_GRANTED_DIAGNOSTIC_ID
     });
@@ -2351,7 +2443,7 @@ pub fn compute_pilot_base_chassis(input: &CharacterInput) -> PilotBaseChassisCom
 
     // Brief 2 E1: last, so every initiative record above is already in `explanations`.
     ground_initiative_total(ability_modifiers.dexterity, &mut explanations);
-    // STC-47 total-parts: the misc parts beside the totals above.
+    // The misc parts beside the totals above.
     let size_modifier = race_size_for_race_token(&input.chosen.race_id).map(SizeCategory::armor_class_size_modifier);
     upsert_total_part_rows(&mut explanations, base_attack_bonus, base_saves, ability_modifiers, size_modifier);
 
@@ -4103,7 +4195,7 @@ mod generic_class_family_gate_tests {
     }
 }
 
-/// STC-47 batch 1 (A1, vision): one `senses.<sense>` row per sense a held record states (race trait,
+/// Vision: one `senses.<sense>` row per sense a held record states (race trait,
 /// worn item, class feature), the range its value; a stowed item states none.
 #[cfg(test)]
 mod held_record_senses_tests {
@@ -4123,15 +4215,7 @@ mod held_record_senses_tests {
     }
 
     fn with_goggles(state: ActiveState) -> CharacterInput {
-        let fixture = load_sweep_fixture().expect("census fixture");
-        let mut input = input_for(&fixture, "fighter", 1);
-        input.chosen.equipment_selections.push(EquipmentSelection {
-            item_id: "item:goggles_of_night".to_owned(),
-            equipped_or_active: state == ActiveState::EquippedActive,
-            active_state: state,
-            applied_modifiers: Vec::new(),
-        });
-        input
+        with_worn(class_at("fighter", 1), "item:goggles_of_night", state)
     }
 
     #[test]
@@ -4154,6 +4238,86 @@ mod held_record_senses_tests {
         let (range, detail) = sense(&rows, "senses.darkvision").expect("darkvision");
         assert_eq!(range, 120, "Drow 120 ft. beats the goggles' 60 ft.: {detail}");
         assert_eq!(rows.iter().filter(|row| row.id == "senses.darkvision").count(), 1);
+    }
+
+    fn held_ids(input: &CharacterInput) -> Vec<String> {
+        use crate::rules_core::sheet_rule::{held_set, CharacterFacts, HeldSeed};
+        let computation = compute_pilot_base_chassis(input);
+        let seed = HeldSeed::from_character(input, &computation);
+        let facts = CharacterFacts::from_character(input, &computation).with_linked_picks(package(), &seed);
+        held_set(package(), &seed, &facts).rules.into_keys().collect()
+    }
+
+    fn class_at(class: &str, level: u8) -> CharacterInput {
+        input_for(&load_sweep_fixture().expect("census fixture"), class, level)
+    }
+
+    fn with_worn(mut input: CharacterInput, item: &str, state: ActiveState) -> CharacterInput {
+        input.chosen.equipment_selections.push(EquipmentSelection {
+            item_id: item.to_owned(),
+            equipped_or_active: state == ActiveState::EquippedActive,
+            active_state: state,
+            applied_modifiers: Vec::new(),
+        });
+        input
+    }
+
+    /// Operator answer Q2: a feat a worn item grants is a granted line naming the item, with each
+    /// target the item's grant names, and is never a chosen feat. A first-level Fighter (base attack
+    /// +1) still gets it: an automatic grant does not ask the feat's own prerequisite (base attack +8).
+    #[test]
+    fn worn_bracers_grant_improved_critical_with_its_bow_targets_and_stowed_ones_nothing() {
+        let input = with_worn(class_at("fighter", 1), "item:bracers_of_falcon_s_aim", ActiveState::EquippedActive);
+        let granted = granted_feats(&input, package(), &[]);
+        let critical = granted.iter().find(|g| g.feat == "improved_critical").unwrap_or_else(|| panic!("{granted:?}"));
+        assert_eq!(critical.source, "the worn Bracers of Falcon's Aim");
+        for target in ["Longbow", "Shortbow", "Crossbow (Hand)"] {
+            assert!(critical.targets.iter().any(|t| t == target), "{target}: {critical:?}");
+        }
+        assert!(!input.chosen.selected_feats.iter().any(|f| f.contains("critical")), "never a chosen feat");
+        let rows = compute_pilot_base_chassis(&input).held_record_rows(&input, package(), &[]);
+        for id in ["feat.granted.improved_critical", "feat.granted.improved_critical.longbow", "feat.granted.improved_critical.crossbow_hand"] {
+            let row = rows.iter().find(|row| row.id == id).unwrap_or_else(|| panic!("{id}: {rows:?}"));
+            assert!(row.detail.contains("Bracers of Falcon's Aim"), "{row:?}");
+        }
+        let stowed = with_worn(class_at("fighter", 1), "item:bracers_of_falcon_s_aim", ActiveState::SelectedInactive);
+        assert!(!granted_feats(&stowed, package(), &[]).iter().any(|g| g.feat == "improved_critical"));
+    }
+
+    /// The class grants come from the converted class records, not a hand list: the Monk's Stunning
+    /// Fist (granted "even if he does not meet the prerequisites") and Improved Unarmed Strike at 1st
+    /// level, the Ranger's Endurance from 3rd.
+    #[test]
+    fn class_granted_feats_come_from_the_class_records() {
+        let monk = granted_feats(&class_at("monk", 1), package(), &[]);
+        for feat in ["stunning_fist", "improved_unarmed_strike"] {
+            let grant = monk.iter().find(|g| g.feat == feat).unwrap_or_else(|| panic!("{feat}: {monk:?}"));
+            assert!(grant.source.starts_with("Monk") || grant.source.contains("Stunning Fist") || grant.source.contains("Unarmed Strike"), "the class record is named: {grant:?}");
+        }
+        assert!(!granted_feats(&class_at("ranger", 2), package(), &[]).iter().any(|g| g.feat == "endurance"));
+        let ranger = granted_feats(&class_at("ranger", 3), package(), &[]);
+        assert!(ranger.iter().any(|g| g.feat == "endurance"), "{ranger:?}");
+        assert!(granted_feats(&class_at("fighter", 1), package(), &[]).is_empty(), "a Fighter 1 is granted no feat");
+    }
+
+    /// The shared Uncanny Dodge record is held from the record every character holds (`Default`,
+    /// once the class's tracker raises the Uncanny Dodge level), so only from the class level that
+    /// grants it: Rogue 4, not Rogue 2.
+    #[test]
+    fn uncanny_dodge_is_held_from_the_class_level_that_grants_it() {
+        let uncanny = "core_rulebook:class_feature:uncanny_dodge".to_owned();
+        assert!(held_ids(&class_at("rogue", 4)).contains(&uncanny), "a Rogue 4 holds Uncanny Dodge");
+        assert!(!held_ids(&class_at("rogue", 2)).contains(&uncanny), "a Rogue 2 does not");
+        assert!(held_ids(&class_at("barbarian", 2)).contains(&uncanny), "a Barbarian 2 holds Uncanny Dodge");
+        assert!(!held_ids(&class_at("fighter", 4)).contains(&uncanny), "a Fighter 4 does not");
+    }
+
+    #[test]
+    fn uncanny_dodge_keeps_dexterity_when_flat_footed_from_the_level_that_grants_it() {
+        for (class, level, keeps) in [("rogue", 4, true), ("rogue", 2, false), ("barbarian", 2, true), ("barbarian", 1, false), ("fighter", 4, false)] {
+            let input = class_at(class, level);
+            assert_eq!(keeps_dexterity_when_flat_footed(&input, &compute_pilot_base_chassis(&input)), keeps, "{class} {level}");
+        }
     }
 
     #[test]

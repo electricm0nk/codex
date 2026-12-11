@@ -425,7 +425,7 @@ enum Form {
     Words,
 }
 
-/// Every engine row id of `artifacts/batch_1/row-id-contract.tsv` this gate reads, as
+/// Every engine row id of the row-id contract this gate reads, as
 /// `(id prefix, id suffix, PCGen field, what the tail names, form)`; `{}` in the field is the tail
 /// (a [`Tail::Spell`] row's field is the part's name). One table: a row is added here, not as an arm.
 const ENGINE_READS: [(&str, &str, &str, Tail, Form); 32] = [
@@ -463,12 +463,12 @@ const ENGINE_READS: [(&str, &str, &str, Tail, Form); 32] = [
     ("spell_use.", ".time_unit", "timeunit", Tail::Spell, Form::Words),
 ];
 
-/// The name a worn armour or shield copy's total row gives it (`the worn <name>: ...`), keyed like
+/// The name a worn armour or shield copy's total row gives it (`+5: AC of the worn <name>: ...`), keyed like
 /// PCGen's line: `<group>.<words>`, its `#k` the k-th time one list holds it.
 fn worn_names<'a>(rows: &'a [ExplanationDto], prefix: &str, group: &str, seen: &mut BTreeMap<String, usize>) -> BTreeMap<&'a str, String> {
     let mut names = BTreeMap::new();
     for row in rows {
-        if let Some((slug, name)) = row.id.strip_prefix(prefix).zip(row.detail.strip_prefix("the worn ").and_then(|rest| rest.split_once(':'))) {
+        if let Some((slug, name)) = row.id.strip_prefix(prefix).zip(row.detail.split_once("AC of the worn ").and_then(|(_, rest)| rest.split_once(':'))) {
             names.entry(slug).or_insert_with(|| unique(seen, format!("{group}.{}", weapon_key(name.0))));
         }
     }
@@ -1013,7 +1013,7 @@ fn read(rows: &[ExplanationDto], weapons: &[(&str, &str)]) -> BTreeMap<String, S
     read_engine_rows(rows, &weapons, &mut BTreeMap::new())
 }
 
-/// Every row id of the row-id contract (`artifacts/batch_1/row-id-contract.tsv`) the one table
+/// Every row id of the row-id contract the one table
 /// `ENGINE_READS` reads is keyed as PCGen's export keys it, in the form PCGen prints.
 #[test]
 fn pcg_import_parity_desktop_the_one_table_reads_every_part_row_of_the_contract() {
@@ -1035,11 +1035,11 @@ fn pcg_import_parity_desktop_the_one_table_reads_every_part_row_of_the_contract(
         row("defense.armor_check_penalty", -3, "x"),
         row("defense.max_dex_bonus", 4, "x"),
         row("defense.arcane_spell_failure", 15, "x"),
-        row("defense.armor_total_ac.chainshirt", 4, "the worn Chain Shirt: +4"),
+        row("defense.armor_total_ac.chainshirt", 4, "+4: AC of the worn Chain Shirt: its armor bonus +4 and enhancement +0"),
         row("defense.armor_check_penalty.chainshirt", -2, "x"),
         row("defense.armor_max_dex.chainshirt", 4, "x"),
         row("defense.armor_spell_failure.chainshirt", 20, "x"),
-        row("defense.shield_total_ac.buckler", 1, "the worn Buckler: +1"),
+        row("defense.shield_total_ac.buckler", 1, "+1: AC of the worn Buckler: its shield bonus +1 and enhancement +0"),
         row("defense.shield_check_penalty.buckler", -1, "x"),
         row("defense.shield_spell_failure.buckler", 5, "x"),
         row("combat.weapon_base_damage.longsword", 0, "1d8: base die"),

@@ -637,7 +637,7 @@ pub const DEITY_FAVORED_WEAPON_FACT: &str = "DeityFavoredWeapon";
 
 /// `Effect::FactDeclare` name on a rule that grants a feat with a target (`ABILITY:FEAT|AUTOMATIC|
 /// Improved Critical(Longbow)`): `<granted rule id>|<target as the source writes it>`. The grant
-/// edge itself names only the feat; this is where the target lives (STC-47 batch 1, row-id
+/// edge itself names only the feat; this is where the target lives (the row-id
 /// contract `feat.granted.<f>.<t>`).
 pub const GRANTED_RULE_OPTION_FACT: &str = "GrantedRuleOption";
 
@@ -2598,7 +2598,10 @@ fn held_set_skipping(package: &SheetRulePackage, seed: &HeldSeed, facts: &Charac
     for _round in 0..64 {
         let before = held.rules.len() + held.declared.len() + held.counts_as.len() + held.removed.len();
         let mut candidates: BTreeSet<RuleId> = BTreeSet::new();
-        for id in held.rules.keys() {
+        // A record every character holds (`always_held`: `Default`) grants as a held one does, though it
+        // is not itself in the set (it prints no line): the shared Uncanny Dodge once a class's tracker
+        // raises its level.
+        for id in held.rules.keys().chain(package.always_held_ids()) {
             if let Some(granted) = package.grants_from_rule.get(id) {
                 candidates.extend(granted.iter().cloned());
             }
@@ -2613,7 +2616,7 @@ fn held_set_skipping(package: &SheetRulePackage, seed: &HeldSeed, facts: &Charac
             let mut entry: Option<HeldRule> = None;
             for grant in &rule.granted_by {
                 let (satisfied, via) = match &grant.by {
-                    Granter::Rule(g) => (held.holds(g), held.rules.get(g).cloned()),
+                    Granter::Rule(g) => (held.holds(g) || package.is_always_held(g), held.rules.get(g).cloned()),
                     Granter::Class { id: class, at_level } => {
                         let lvl = seed_classes.iter().filter(|(c, _)| c == class).map(|(_, l)| *l).sum::<i64>();
                         (lvl >= i64::from(*at_level), Some(HeldRule { holder_class: Some(class.clone()), ..Default::default() }))
@@ -2640,7 +2643,11 @@ fn held_set_skipping(package: &SheetRulePackage, seed: &HeldSeed, facts: &Charac
                 // id "counting as held" for this one pre-check -- see `Evaluator::evaluating_self`
                 // doc comment.
                 let self_ev = Evaluator::new(package, &held, facts, ctx).evaluating(&id);
-                if ev.applies(&grant.when).includes() && self_ev.applies(&rule.applies).includes() {
+                // A feat a held record or a class level grants (`ABILITY:FEAT|AUTOMATIC|...`, `VIRTUAL`) is
+                // held whether or not its own prerequisites are met (the Monk's Stunning Fist, a worn item's
+                // Improved Critical): its `applies` is the prerequisite a pick must meet, not the grant's.
+                let automatic_feat = split_rule_id(&id).1 == "feat" && matches!(grant.by, Granter::Rule(_) | Granter::Class { .. });
+                if ev.applies(&grant.when).includes() && (automatic_feat || self_ev.applies(&rule.applies).includes()) {
                     let mut e = via.unwrap_or_default();
                     e.via = match &grant.by {
                         Granter::Rule(g) => Some(g.clone()),
