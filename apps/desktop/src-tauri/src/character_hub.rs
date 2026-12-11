@@ -2509,6 +2509,15 @@ const THIRD_SEED_CHARACTER_ID: &str = "00000000-0000-0000-0000-000000000003";
 const CLERIC_CLASS_ID_FOR_SEED: &str = "class:cleric";
 const FIGHTER_CLASS_ID_FOR_SEED: &str = "class:fighter";
 
+/// The imported starter: a drow Fighter 10 / Barbarian 1 / Ranger 5 under his own name (the operator's
+/// exception of 2026-12-03, kept 2026-12-06). Markers 4 to 6 are taken by the other system's three starters.
+const SEVENTH_SEED_MARKER: &str = ".default_character_seeded_7";
+const SEVENTH_SEED_CHARACTER_ID: &str = "00000000-0000-0000-0000-000000000007";
+const IMPORTED_STARTER_LABEL: &str = "Drizzt Do'Urden";
+/// The converter's output for his committed build, with no line of the file and no file path in it
+/// (`imported_starter_json_of`, in the tests, makes it and checks it still matches).
+const IMPORTED_STARTER_JSON: &str = include_str!("starter_drow_ranger.import.json");
+
 /// Cure Light Wounds (Cleric 1) and Spiritual Weapon (Cleric 2) as the engine and the Add Spell
 /// picker name them: CRB spell-list keys, the labels of the converted records
 /// `core_rulebook:spell:cure_light_wounds` / `core_rulebook:spell:spiritual_weapon`. Pinned by
@@ -2537,6 +2546,8 @@ enum StarterBuild {
     Pathfinder(Box<PathfinderStarter>),
     /// Built through the Cyberpunk RED Create screen's path (`cpr_adapter::starter_requests`).
     CyberpunkRed(Box<crate::cpr_creation::CprCreateRequest>),
+    /// Saved through the PCGen import's path ([`import_pcg_json`]) from a committed import JSON.
+    Imported { character_id: &'static str, display_label: &'static str, json: &'static str },
 }
 
 impl StarterSeed {
@@ -2544,6 +2555,7 @@ impl StarterSeed {
         match &self.build {
             StarterBuild::Pathfinder(build) => &build.request.character_id,
             StarterBuild::CyberpunkRed(request) => &request.character_id,
+            StarterBuild::Imported { character_id, .. } => character_id,
         }
     }
 
@@ -2551,6 +2563,7 @@ impl StarterSeed {
         match &self.build {
             StarterBuild::Pathfinder(build) => &build.request.display_label,
             StarterBuild::CyberpunkRed(request) => &request.display_label,
+            StarterBuild::Imported { display_label, .. } => display_label,
         }
     }
 }
@@ -2668,6 +2681,11 @@ fn starter_seed_request(
 /// canonical seed (`class_seeds::canonical_seeds_for("cleric")`); no deity is recorded. Cure
 /// Light Wounds (1st) and Spiritual Weapon (2nd) are recorded and prepared -- a Cleric 3 has
 /// 2nd-level slots (CRB p.39 Table 3-6), and Wis 18 adds a bonus slot at 1st-4th (CRB p.17).
+///
+/// **Drizzt Do'Urden** (Drow Fighter 10 / Barbarian 1 / Ranger 5), last: the imported starter,
+/// saved through the PCGen import's path from [`IMPORTED_STARTER_JSON`]. His skill ranks stay
+/// unspent, as in his file; the style and the figurine his file cannot hold are text on the Custom
+/// tab, each with its note, and the figurine is Not Carried.
 fn starter_seeds() -> Vec<StarterSeed> {
     vec![
         StarterSeed {
@@ -2749,6 +2767,14 @@ fn starter_seeds() -> Vec<StarterSeed> {
             .into_iter()
             .map(|(marker, request)| StarterSeed { marker, build: StarterBuild::CyberpunkRed(Box::new(request)) }),
     )
+    .chain(std::iter::once(StarterSeed {
+        marker: SEVENTH_SEED_MARKER,
+        build: StarterBuild::Imported {
+            character_id: SEVENTH_SEED_CHARACTER_ID,
+            display_label: IMPORTED_STARTER_LABEL,
+            json: IMPORTED_STARTER_JSON,
+        },
+    }))
     .collect()
 }
 
@@ -2858,8 +2884,32 @@ fn seed_one_starter(
     match seed.build {
         StarterBuild::Pathfinder(build) => save_pathfinder_starter(&root, app_version, *build)?,
         StarterBuild::CyberpunkRed(request) => crate::cpr_adapter::create_starter_at(&root, &request, app_version)?,
+        StarterBuild::Imported { character_id, display_label, json } => save_imported_starter(&root, character_id, display_label, json, app_version)?,
     }
     write_marker().map(|()| true)
+}
+
+/// Saves an imported starter at `root` through the PCGen import's path, only if it computes whole:
+/// a refusal, a warning or an element left out is an error, and nothing stays at `root`. The import
+/// does not check the `custom` block, so this does first.
+fn save_imported_starter(root: &Path, character_id: &str, display_label: &str, json: &str, app_version: &str) -> Result<(), String> {
+    let refused = |why: String| format!("starter character '{display_label}' did not compute ({why}); not seeding");
+    let file: serde_json::Value = serde_json::from_str(json).map_err(|err| refused(format!("invalid import JSON: {err}")))?;
+    let custom: CharacterCustomDto = serde_json::from_value(file["custom"].clone()).map_err(|err| refused(format!("invalid custom block: {err}")))?;
+    crate::character_custom::validate_custom(&custom).map_err(refused)?;
+    let response = import_pcg_json(json, root, character_id, DEFAULT_CHARACTER_SAVED_AT, app_version)?;
+    let why = match response.outcome {
+        CreateCharacterResponse::Blocked { diagnostics } => {
+            let blocking: Vec<&str> = diagnostics.iter().filter(|diagnostic| diagnostic.claim_blocking).map(|diagnostic| diagnostic.id.as_str()).collect();
+            format!("blocking: {blocking:?}")
+        }
+        CreateCharacterResponse::Saved { .. } if response.report.warnings.is_empty() && response.report.import_errors.is_empty() => return Ok(()),
+        CreateCharacterResponse::Saved { .. } => {
+            let _ = std::fs::remove_dir_all(root);
+            format!("warnings: {:?}; left out: {:?}", response.report.warnings, response.report.import_errors)
+        }
+    };
+    Err(refused(why))
 }
 
 /// Builds one Pathfinder starter and saves it at `root`, only if the build computes.
@@ -26975,10 +27025,10 @@ mod starter_seed_tests {
         assert_eq!(all_three + some_cross_class + unknown, 59);
     }
 
-    /// Brief 3: a fresh install holds all three starters, in seed (id) order, with the classes
-    /// each one was written with, and all three markers.
+    /// A fresh install holds every Pathfinder starter, in seed (id) order, with the classes each one
+    /// was written with, and each one's marker.
     #[test]
-    fn a_fresh_install_seeds_all_three_characters_and_all_three_markers() {
+    fn a_fresh_install_seeds_every_pathfinder_starter_and_its_marker() {
         let app_data_dir = temp_app_data_dir("fresh");
         seed_default_characters_at(&app_data_dir, "0.0.0-test").expect("seeding succeeds");
         let listing =
@@ -26991,7 +27041,7 @@ mod starter_seed_tests {
             .collect();
         summaries.sort_unstable();
         let labels: Vec<&str> = summaries.iter().map(|(_, label)| *label).collect();
-        assert_eq!(labels, vec!["Aldric Ironhand", "Elowen Ashgrave", "Brother Tomas Vane"]);
+        assert_eq!(labels, vec!["Aldric Ironhand", "Elowen Ashgrave", "Brother Tomas Vane", IMPORTED_STARTER_LABEL]);
 
         let classes = |id: &str| -> Vec<(String, u8)> {
             SavedCharacterStore::load(&character_root(&app_data_dir, id))
@@ -27009,9 +27059,14 @@ mod starter_seed_tests {
             classes("00000000-0000-0000-0000-000000000003"),
             vec![("class:cleric".to_owned(), 3), ("class:fighter".to_owned(), 2)]
         );
+        assert_eq!(
+            classes(SEVENTH_SEED_CHARACTER_ID),
+            vec![("class:fighter".to_owned(), 10), ("class:barbarian".to_owned(), 1), ("class:ranger".to_owned(), 5)]
+        );
         assert!(app_data_dir.join(DEFAULT_CHARACTER_SEED_MARKER).exists());
         assert!(app_data_dir.join(SECOND_SEED_MARKER).exists());
         assert!(app_data_dir.join(".default_character_seeded_3").exists());
+        assert!(app_data_dir.join(SEVENTH_SEED_MARKER).exists());
         std::fs::remove_dir_all(&app_data_dir).ok();
     }
 
@@ -27344,6 +27399,102 @@ mod starter_seed_tests {
         assert!(state.current().is_empty());
     }
 
+    /// The imported starter's build: a `.pcg` the comparison set holds (the name may stand only in
+    /// the files the operator's exception lists).
+    const IMPORTED_STARTER_PCG: &str = "tests/fixtures/pcg_characters/drizzt_dourden/drizzt_dourden.pcg";
+
+    /// The seed's form of the converter's output: no line of the file (`report.lines`), no file
+    /// name, no player or date note; the starter's own name; and what the file cannot hold, as text
+    /// on the Custom tab, each with its note: the style is a feat the rules have none of by that
+    /// name, and the figurine an item they have none of, kept Not Carried as it is in no set.
+    fn imported_starter_json_of(mut file: serde_json::Value) -> serde_json::Value {
+        file["displayLabel"] = serde_json::json!(IMPORTED_STARTER_LABEL);
+        file["report"]["sourceFile"] = serde_json::json!("");
+        file["report"]["lines"] = serde_json::json!([]);
+        file["bio"]["playerName"] = serde_json::json!("");
+        file["bio"]["notes"] = serde_json::json!("");
+        file["custom"]["feats"].as_array_mut().expect("the converter writes custom.feats").push(serde_json::json!({
+            "id": "starter_twin_sword_style",
+            "name": "Twin Sword Style",
+            "description": "The printed build's fighting style with a blade in each hand. The rules hold no feat of this name, so it is kept as text and adds no number.",
+        }));
+        file["custom"]["equipment"].as_array_mut().expect("the converter writes custom.equipment").push(serde_json::json!({
+            "id": "starter_figurine_onyx_panther",
+            "name": "Figurine of wondrous power (onyx panther)",
+            "description": "The printed build's figurine. The rules hold no onyx panther figurine, so it is kept as text, with no weight, price or power; it is in no equipment set, so it is Not Carried.",
+            "leftBehind": true,
+        }));
+        file
+    }
+
+    /// The committed starter JSON is the converter's output for the build's file, in the seed's
+    /// form. `CODEX_WRITE_IMPORTED_STARTER=1` rewrites it.
+    #[test]
+    fn starter_seed_the_imported_starter_json_is_the_converters_output_for_its_build() {
+        let repo = crate::authoring_workbench::codex_repo_root().expect("repo root");
+        let scratch = temp_app_data_dir("imported-starter-json");
+        let out = scratch.join("out.json");
+        codex_ingest::pcg_import::run(&repo.join(IMPORTED_STARTER_PCG), &out, &repo).expect("the converter reads the build");
+        let live = imported_starter_json_of(serde_json::from_str(&std::fs::read_to_string(&out).expect("the converter's output")).expect("JSON"));
+        std::fs::remove_dir_all(&scratch).ok();
+        let path = repo.join("apps/desktop/src-tauri/src/starter_drow_ranger.import.json");
+        if std::env::var_os("CODEX_WRITE_IMPORTED_STARTER").is_some() {
+            std::fs::write(&path, serde_json::to_string_pretty(&live).expect("serialize") + "\n").unwrap_or_else(|e| panic!("{}: {e}", path.display()));
+            return;
+        }
+        let committed: serde_json::Value = std::fs::read_to_string(&path)
+            .ok()
+            .and_then(|text| serde_json::from_str(&text).ok())
+            .unwrap_or_else(|| panic!("{} is missing or not JSON; rerun with CODEX_WRITE_IMPORTED_STARTER=1", path.display()));
+        assert!(committed == live, "{} drifted from the converter's output; rerun with CODEX_WRITE_IMPORTED_STARTER=1", path.display());
+    }
+
+    /// Restore brings back the imported starter: his three classes and his race from the file, his
+    /// two custom entries with their notes, and the figurine Not Carried.
+    #[test]
+    fn starter_seed_restore_brings_back_the_imported_starter_with_its_custom_entries_and_their_notes() {
+        let app_data_dir = temp_app_data_dir("imported-starter");
+        let response = restore_starter_characters_at(&app_data_dir, "0.0.0-test");
+        assert!(response.errors.is_empty(), "{:?}", response.errors);
+        assert_eq!(response.restored.last().map(String::as_str), Some("Drizzt Do'Urden"), "{:?}", response.restored);
+        assert!(app_data_dir.join(".default_character_seeded_7").exists());
+
+        let root = character_root(&app_data_dir, "00000000-0000-0000-0000-000000000007");
+        let envelope = SavedCharacterStore::load(&root).expect("the starter is saved");
+        assert_eq!(envelope.display_label, "Drizzt Do'Urden");
+        let classes: Vec<(&str, u8)> = envelope.character_input.chosen.class_levels.iter().map(|c| (c.class_id.as_str(), c.level)).collect();
+        assert_eq!(classes, [("class:fighter", 10), ("class:barbarian", 1), ("class:ranger", 5)]);
+        assert_eq!(envelope.character_input.chosen.race_id, "race:drow");
+        load_saved_character_at_root(&root).expect("the starter loads");
+
+        let custom = load_character_custom_at_root(&root).expect("custom.json");
+        let style = custom.feats.iter().find(|record| record.name == "Twin Sword Style").expect("the style is a custom feat");
+        let figurine = custom.equipment.iter().find(|record| record.name == "Figurine of wondrous power (onyx panther)").expect("the figurine is custom equipment");
+        assert!(!style.description.is_empty() && !figurine.description.is_empty(), "each entry has its note");
+        assert!(figurine.left_behind && !figurine.worn, "the figurine is Not Carried: {figurine:?}");
+        std::fs::remove_dir_all(&app_data_dir).ok();
+    }
+
+    /// An imported starter whose import warns, or whose custom block the Custom tab would refuse,
+    /// is not seeded, and nothing of it stays on disk.
+    #[test]
+    fn starter_seed_an_imported_starter_that_warns_or_holds_a_bad_custom_entry_is_refused() {
+        let app_data_dir = temp_app_data_dir("imported-starter-refused");
+        let root = character_root(&app_data_dir, SEVENTH_SEED_CHARACTER_ID);
+        let mut warned: serde_json::Value = serde_json::from_str(IMPORTED_STARTER_JSON).expect("JSON");
+        warned["report"]["warnings"] = serde_json::json!(["a part was not applied"]);
+        let err = save_imported_starter(&root, SEVENTH_SEED_CHARACTER_ID, IMPORTED_STARTER_LABEL, &warned.to_string(), "0.0.0-test").unwrap_err();
+        assert!(err.contains("a part was not applied") && err.contains("not seeding"), "{err}");
+        assert!(!root.exists(), "a refused starter leaves nothing");
+
+        let mut bad: serde_json::Value = serde_json::from_str(IMPORTED_STARTER_JSON).expect("JSON");
+        bad["custom"]["feats"][0]["id"] = serde_json::json!("");
+        let err = save_imported_starter(&root, SEVENTH_SEED_CHARACTER_ID, IMPORTED_STARTER_LABEL, &bad.to_string(), "0.0.0-test").unwrap_err();
+        assert!(err.contains("not seeding"), "{err}");
+        assert!(!root.exists());
+        std::fs::remove_dir_all(&app_data_dir).ok();
+    }
+
     /// The Load list the app serves on a fresh install, pinned as the wire the frontend's
     /// Load-list test reads (`src/testSupport/starterSeedListWire.ts`), so "the Load screen
     /// lists all three seeds" is asserted against the real `list_saved_characters` payload, never a
@@ -27416,7 +27567,7 @@ mod starter_seed_tests {
         assert!(response.errors.is_empty(), "{:?}", response.errors);
         assert_eq!(
             response.restored,
-            ["Aldric Ironhand", "Elowen Ashgrave", "Brother Tomas Vane", "Jax Moreno", "Nyx Calder", "Imani Okafor"]
+            ["Aldric Ironhand", "Elowen Ashgrave", "Brother Tomas Vane", "Jax Moreno", "Nyx Calder", "Imani Okafor", IMPORTED_STARTER_LABEL]
         );
         for marker in [".default_character_seeded_4", ".default_character_seeded_5", ".default_character_seeded_6"] {
             assert!(app_data_dir.join(marker).exists(), "{marker}");
@@ -27432,7 +27583,7 @@ mod starter_seed_tests {
         assert_eq!(listed, CPR_STARTERS.iter().map(|(id, name, _)| (*id, *name)).collect::<Vec<_>>());
         assert_eq!(cpr.unreadable_count, 0);
         let pf = SavedCharacterStore::list_all(&characters_root).expect("the PF listing");
-        assert_eq!((pf.characters.len(), pf.unreadable_entries.len()), (3, 0));
+        assert_eq!((pf.characters.len(), pf.unreadable_entries.len()), (4, 0));
 
         let stat_ids = ["int", "ref", "dex", "tech", "cool", "will", "luck", "move", "body", "emp"];
         let mut sheets = Vec::new();

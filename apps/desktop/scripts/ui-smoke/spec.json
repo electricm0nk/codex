@@ -598,8 +598,8 @@
         { "op": "click", "target": "Load\nCharacter" }
       ],
       "marker": "Brother Tomas Vane",
-      "expect": ["Aldric Ironhand", "Fighter 3", "Elowen Ashgrave", "Wizard 5", "Brother Tomas Vane", "Cleric 3"],
-      "notes": "A fresh install's Load screen lists ALL THREE starter seeds -- Aldric Ironhand (Human Fighter 3), Elowen Ashgrave (Human Wizard 5) and Brother Tomas Vane (Cleric 3 / Fighter 2). (The row id keeps its historical name.) run.mjs gives every run a fresh isolated app-data root (F6d), so the app seeds all three on its first launch; no setup row is needed and nothing is created, so the row's cleanup deletes nothing. The seeds come from character_hub.rs seed_default_characters_at, built through compose_character_input (the create path)."
+      "expect": ["Aldric Ironhand", "Fighter 3", "Elowen Ashgrave", "Wizard 5", "Brother Tomas Vane", "Cleric 3", "Drizzt Do'Urden", "Fighter 10 / Barbarian 1 / Ranger 5"],
+      "notes": "A fresh install's Load screen lists EVERY Pathfinder starter seed -- Aldric Ironhand (Human Fighter 3), Elowen Ashgrave (Human Wizard 5), Brother Tomas Vane (Cleric 3 / Fighter 2) and Drizzt Do'Urden (Drow Fighter 10 / Barbarian 1 / Ranger 5, the imported starter). (The row id keeps its historical name.) run.mjs gives every run a fresh isolated app-data root (F6d), so the app seeds all four on its first launch; no setup row is needed and nothing is created, so the row's cleanup deletes nothing. The seeds come from character_hub.rs seed_default_characters_at, built through compose_character_input (the create path); the imported one through import_pcg_json (the PCGen import's path)."
     },
     {
       "id": "load-restore-starter-characters",
@@ -611,7 +611,7 @@
       ],
       "marker": "All starter characters are already here.",
       "expect": ["Restore starter characters", "All starter characters are already here."],
-      "notes": "The Load screen's 'Restore starter characters' button. On a fresh isolated app-data root all three seeds are present (see load-seed-list-both), so clicking it restores nothing and the status line reads 'All starter characters are already here.' The restore-after-delete path is pinned by the Rust starter_seed_tests, not by this row; this row proves the button is on the real screen and wired to the restore_starter_characters command."
+      "notes": "The Load screen's 'Restore starter characters' button. On a fresh isolated app-data root every seed is present (see load-seed-list-both), so clicking it restores nothing and the status line reads 'All starter characters are already here.' The restore-after-delete path is pinned by the Rust starter_seed_tests, not by this row; this row proves the button is on the real screen and wired to the restore_starter_characters command."
     },
     {
       "id": "load-character-delete-clone",

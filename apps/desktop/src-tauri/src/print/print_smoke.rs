@@ -285,7 +285,7 @@ fn print_smoke_every_pf_seed_renders_through_the_grid_with_no_diagnostics() {
         })
         .collect();
     roots.sort();
-    assert_eq!(roots.len(), 3, "the Pathfinder starter seeds: Aldric, Elowen, Tomas: {roots:?}");
+    assert_eq!(roots.len(), 4, "the Pathfinder starter seeds: Aldric, Elowen, Tomas and the imported drow ranger: {roots:?}");
     let mut rendered = 0;
     for root in &roots {
         for paper in [Paper::A4, Paper::Letter] {
