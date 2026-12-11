@@ -1792,6 +1792,22 @@ pub(crate) fn flat_footed_armor_class(
     armor_class - dexterity_contribution_to_armor_class.max(0) - dodge_typed_bonuses
 }
 
+/// The shared Uncanny Dodge record every class's own Uncanny Dodge reaches (through `Default`, once
+/// the class's tracker raises the Uncanny Dodge level).
+pub const UNCANNY_DODGE_RULE: &str = "core_rulebook:class_feature:uncanny_dodge";
+
+/// Uncanny Dodge (CRB Barbarian, Rogue): the character "does not lose his Dexterity bonus to AC
+/// if the attacker is invisible" nor when flat-footed -- so it keeps its Dexterity and dodge
+/// bonuses on the flat-footed figure ([`flat_footed_armor_class`] then denies nothing). Read from
+/// the held set over the process's converted package; false when the package does not load.
+pub fn keeps_dexterity_when_flat_footed(input: &CharacterInput, base: &PilotBaseChassisComputation) -> bool {
+    use crate::rules_core::sheet_rule::{held_set, CharacterFacts, HeldSeed};
+    let Ok(package) = crate::rules_core::sheet_rule_package::package() else { return false };
+    let seed = HeldSeed::from_character(input, base);
+    let facts = CharacterFacts::from_character(input, base).with_linked_picks(package, &seed);
+    held_set(package, &seed, &facts).holds(UNCANNY_DODGE_RULE)
+}
+
 /// The PF1 size-category name, for explanation strings.
 pub(super) fn size_label(size: SizeCategory) -> &'static str {
     match size {
@@ -4294,6 +4310,14 @@ mod held_record_senses_tests {
         assert!(!held_ids(&class_at("rogue", 2)).contains(&uncanny), "a Rogue 2 does not");
         assert!(held_ids(&class_at("barbarian", 2)).contains(&uncanny), "a Barbarian 2 holds Uncanny Dodge");
         assert!(!held_ids(&class_at("fighter", 4)).contains(&uncanny), "a Fighter 4 does not");
+    }
+
+    #[test]
+    fn uncanny_dodge_keeps_dexterity_when_flat_footed_from_the_level_that_grants_it() {
+        for (class, level, keeps) in [("rogue", 4, true), ("rogue", 2, false), ("barbarian", 2, true), ("barbarian", 1, false), ("fighter", 4, false)] {
+            let input = class_at(class, level);
+            assert_eq!(keeps_dexterity_when_flat_footed(&input, &compute_pilot_base_chassis(&input)), keeps, "{class} {level}");
+        }
     }
 
     #[test]
