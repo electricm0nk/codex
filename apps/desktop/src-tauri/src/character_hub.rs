@@ -3208,11 +3208,7 @@ fn load_saved_character_and_weapon_copies_at_root(root: &Path) -> Result<(LoadSa
         &breakdowns
             .iter()
             .zip(&lines)
-            .filter_map(|(breakdown, line)| {
-                let mut row = codex::rules_core::damage_total::weapon_base_damage_row(line, breakdown)?;
-                row.detail = carried_weapon_row_detail(row.detail, breakdown.in_hand);
-                Some(row)
-            })
+            .filter_map(|(breakdown, line)| codex::rules_core::damage_total::weapon_base_damage_row(line, breakdown))
             .collect::<Vec<_>>(),
     ));
     push_weapon_damage_total_rows(&mut sheet, &lines);
@@ -3315,6 +3311,9 @@ fn push_thrown_line_damage_total_rows(sheet: &mut LoadSavedCharacterResponse) {
             if !held(&attack_id) || held(&total_id) {
                 continue;
             }
+            // The line's die (written below), as the copy's own line has it (`damage_total::weapon_base_damage_row`).
+            let die_id = format!("combat.weapon_base_damage.{second}");
+            let die_held = held(&die_id);
             let feat_row = sheet.explanations.iter().find(|row| row.id == feat_id).map(|row| row.value);
             let bonuses: Vec<(String, i16)> = weapon.feat_effects.iter().map(|feat| (feat.feat_key.clone(), feat.damage_bonus)).collect();
             let row = weapon_damage_total_row(
@@ -3325,8 +3324,12 @@ fn push_thrown_line_damage_total_rows(sheet: &mut LoadSavedCharacterResponse) {
                 feat_row,
                 &bonuses,
             );
-            // A weapon in the pack: its line is a carried weapon's row, as its attack rows are (STC-45 E3.18).
+            // A weapon in the pack: its line is a carried weapon's row, as its attack rows are.
             rows.extend(row.map(|row| ExplanationDto { id: total_id.clone(), value: row.value, detail: carried_weapon_row_detail(row.detail, weapon.in_hand) }));
+            if let (Some(dice), false) = (weapon.base_dice, die_held) {
+                let detail = format!("{}d{}: base damage of the {name}, the die this copy deals.", dice.count, dice.die_size);
+                rows.push(ExplanationDto { id: die_id, value: 0, detail: carried_weapon_row_detail(detail, weapon.in_hand) });
+            }
         }
     }
     sheet.explanations.extend(rows);
@@ -15893,6 +15896,8 @@ mod tests {
         // Its thrown line: Strength in full and the +2, beside the melee line's range of 0.
         let thrown = loaded.explanations.iter().find(|row| row.id == "combat.weapon_damage_total.daggerthrown").expect("the thrown dagger's total");
         assert!(thrown.detail.starts_with("1d4+6: damage with the equipped Dagger (Thrown)"), "{}", thrown.detail);
+        let thrown_die = loaded.explanations.iter().find(|row| row.id == "combat.weapon_base_damage.daggerthrown").expect("the thrown line's die");
+        assert!(thrown_die.detail.starts_with("1d4: base damage of the Dagger (Thrown)"), "{}", thrown_die.detail);
         let range = |id: &str| loaded.explanations.iter().find(|row| row.id == id).map(|row| row.value);
         assert_eq!((range("combat.weapon_range_increment.dagger"), range("combat.weapon_range_increment.daggerthrown")), (Some(0), Some(10)));
     }
@@ -15942,6 +15947,11 @@ mod tests {
         let thrown = loaded.explanations.iter().find(|row| row.id == "combat.weapon_damage_total.daggerthrown").expect("the carried dagger's thrown total");
         assert!(thrown.detail.contains("damage with the carried Dagger (Thrown)"), "{}", thrown.detail);
         assert!(thrown.detail.ends_with(codex::rules_core::pilot_compute_corpus::CARRIED_WEAPON_ROW_NOTE), "{}", thrown.detail);
+        // Each base-damage row of the carried copy, its own line's and its thrown line's, says carried once.
+        for id in ["combat.weapon_base_damage.dagger", "combat.weapon_base_damage.daggerthrown"] {
+            let row = loaded.explanations.iter().find(|row| row.id == id).unwrap_or_else(|| panic!("no {id}"));
+            assert_eq!(row.detail.matches(codex::rules_core::pilot_compute_corpus::CARRIED_WEAPON_ROW_NOTE).count(), 1, "{id}: {}", row.detail);
+        }
     }
 
     /// SD-40 E2.14: Weapon Specialization (Longsword), saved the way the app saves a feat and its
