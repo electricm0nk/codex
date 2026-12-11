@@ -502,6 +502,12 @@ fn read_engine_rows(rows: &[ExplanationDto], weapons: &BTreeMap<&str, String>, s
                 },
             };
             for field in fields {
+                // At will: PCGen prints the uses as `At Will` and the unit as `Day`.
+                if matches!(tail, Tail::Spell) && text == "At Will" && field.ends_with(".timeunit") {
+                    out.entry(field.replace(".timeunit", ".times")).or_insert_with(|| text.clone());
+                    out.entry(field).or_insert_with(|| "Day".to_owned());
+                    continue;
+                }
                 out.entry(field).or_insert_with(|| text.clone());
             }
         }
@@ -510,13 +516,13 @@ fn read_engine_rows(rows: &[ExplanationDto], weapons: &BTreeMap<&str, String>, s
 }
 
 /// A spell use's fields (`<kind>.<source>.<n>.<spell>`): PCGen keys a spell by its book, and the engine
-/// by its source. A race's is the `racial` book; an item's the `magicitem` book or a book named for the
+/// by its source. A race's is the `racial` or `Innate` book (a creature's); an item's the `magicitem` book or a book named for the
 /// item; a class's its known or prepared book, or one named for the class.
 fn spell_fields(rest: &str, part: &str) -> Vec<String> {
     let mut words = rest.splitn(4, '.');
     let (Some(kind), Some(source), Some(level), Some(spell)) = (words.next(), words.next(), words.next(), words.next()) else { return Vec::new() };
     let books = match kind {
-        "race" => vec!["racial".to_owned()],
+        "race" => vec!["racial".to_owned(), "innate".to_owned()],
         "item" => vec!["magicitem".to_owned(), fold(source)],
         "class" => vec!["knownspells".to_owned(), "preparedspells".to_owned(), fold(source)],
         _ => Vec::new(),
@@ -1108,6 +1114,17 @@ fn pcg_import_parity_desktop_reads_a_per_spell_row_under_the_book_pcgen_prints()
     assert_eq!(field("spell.ringoffeatherfalling.0.featherfall.times"), "0");
     assert_eq!(field("spell.ringoffeatherfalling.0.featherfall.timeunit"), "Day");
     assert_eq!([field("spell.knownspells.1.bless.dc"), field("spell.preparedspells.1.bless.dc"), field("spell.cleric.1.bless.dc")], ["12"; 3]);
+}
+
+/// A creature's spell-like ability sits in PCGen's `Innate` book as well as `racial`; an at-will use
+/// (the engine's time unit "At Will", no uses row) is printed by PCGen as uses "At Will" per "Day".
+#[test]
+fn pcg_import_parity_desktop_reads_an_innate_at_will_spell_as_pcgen_prints_it() {
+    let rows = [row("spell_use.race.dragon_gold.0.bless.caster_level", 30, "x"), row("spell_use.race.dragon_gold.0.bless.time_unit", 0, "At Will: Bless")];
+    let view = read(&rows, &[]);
+    let field = |key: &str| view.get(key).map_or("absent", String::as_str);
+    assert_eq!([field("spell.innate.0.bless.casterlevel"), field("spell.racial.0.bless.casterlevel")], ["30"; 2]);
+    assert_eq!([field("spell.innate.0.bless.times"), field("spell.innate.0.bless.timeunit")], ["At Will", "Day"]);
 }
 
 /// A partial caster's caster level (Paladin, Ranger) is its chassis's `partial_caster.effective_caster_level`

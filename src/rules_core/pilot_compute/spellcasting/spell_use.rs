@@ -9,7 +9,7 @@ use crate::rules_core::character_input::CharacterInput;
 use crate::rules_core::feat_identity::fold;
 use crate::rules_core::pilot_compute::{AbilityModifiers, ComputationExplanation};
 use crate::rules_core::sheet_rule::{
-    held_set, id_slug, render_sheet, slug, split_rule_id, CharacterFacts, HeldSeed, HeldSet, ProseFamily, ProsePiece, SheetLineValue, SheetRulePackage, SheetValue,
+    held_set, id_slug, render_held_unprinted, render_sheet, slug, split_rule_id, CharacterFacts, HeldSeed, HeldSet, ProseFamily, ProsePiece, SheetLineValue, SheetRulePackage, SheetValue,
     ValueRole,
 };
 
@@ -77,7 +77,7 @@ fn explain_class_spells(
 }
 
 /// A held sheet line that casts a spell -- a racial spell-like ability (pool `spell_like_ability` on
-/// a race trait) or a spell a held item casts (an item record's `spell<n>_<spell>` line) -- with
+/// a race trait, or a creature race's line on its record or a racial-traits row) or a spell a held item casts (an item record's `spell<n>_<spell>` line) -- with
 /// its numbers as the line resolves them: caster level, save DC, uses and their unit. An at-will
 /// line has no uses number and the unit "At Will" (a constant one, "Constant"). Spell level 0, as
 /// the comparison keys these books.
@@ -92,7 +92,9 @@ fn explain_held_spell_lines(input: &CharacterInput, package: &SheetRulePackage, 
         &crate::rules_core::pilot_compute::selected_alternate_trait_keys(input),
     );
     let held = held_set(package, &seed, &facts);
-    for line in render_sheet(package, &seed, &facts) {
+    // A creature race's racial-traits rows are internal (not printed); their spell lines are its own.
+    let creature_lines = render_held_unprinted(package, &seed, &facts).into_iter().filter(|line| split_rule_id(&line.id).1 == "internal_flag");
+    for line in render_sheet(package, &seed, &facts).into_iter().chain(creature_lines) {
         let Some(rule) = package.rule(&line.id) else { continue };
         if !rule.also.iter().any(|(role, _)| *role == ValueRole::CasterLevel) {
             continue;
@@ -100,7 +102,8 @@ fn explain_held_spell_lines(input: &CharacterInput, package: &SheetRulePackage, 
         let (_, kind, record) = split_rule_id(&line.id);
         let casts = rule.pool == "spell_like_ability" || line.id.contains("#spell");
         let source = match kind {
-            "race_trait" if casts => format!("race.{race}"),
+            // A creature race's: its record's, or a racial-traits row it grants.
+            "race_trait" | "monster" | "internal_flag" if casts => format!("race.{race}"),
             "equipment" if casts => format!("item.{record}"),
             "class_feature" | "ability" | "class" if casts => match holding_class(&held, package, &line.id) {
                 Some(class) => format!("class.{class}"),
@@ -224,5 +227,17 @@ mod tests {
         assert!(row(&rows, "spell_use.item.hand_of_the_mage.0.magehand.times").is_none(), "at will has no uses number");
         let unit = row(&rows, "spell_use.item.hand_of_the_mage.0.magehand.time_unit").expect("the time unit");
         assert!(unit.value == 0 && unit.detail.starts_with("At Will:"), "{unit:?}");
+    }
+
+    /// A creature race's spell-like ability, granted by the racial-traits row its creature record
+    /// grants (the gold dragon's `SPELLS:Innate|TIMES=ATWILL|CASTERLEVEL=(max(TL,1))|Bless`, from age
+    /// category 4, `b1_abilities_race.lst:484`), is a race spell use: a Dragon 30 casts Bless at will
+    /// at caster level 30.
+    #[test]
+    fn a_creature_races_spell_like_ability_is_a_race_spell_use() {
+        let rows = rows(&character("race:dragon_gold", &[("dragon", 30)], ("cha", 26)));
+        assert_eq!(row(&rows, "spell_use.race.dragon_gold.0.bless.caster_level").map(|r| r.value), Some(30));
+        let unit = row(&rows, "spell_use.race.dragon_gold.0.bless.time_unit").expect("the time unit");
+        assert!(unit.detail.starts_with("At Will:"), "{unit:?}");
     }
 }

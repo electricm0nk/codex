@@ -305,19 +305,13 @@ pub(super) fn spell_cell_bonuses(input: &CharacterInput, class: &str) -> [i16; 1
 }
 
 /// Each held, unremoved rule whose id and target `pick` names and whose gate admits it, with its
-/// number, truncated. A monster race's own record (`<book>:monster:<race>`) is held with what it
-/// grants (its racial traits: the gold dragon's `BONUS:PCLEVEL` by age, `b1_abilities_race.lst:484`):
-/// the held set seeds only a `race` record, as the race resolver reads a monster's size and abilities.
+/// number, truncated. A monster race's own record is held with what it grants ([`held_set`]: its
+/// racial traits, the gold dragon's `BONUS:PCLEVEL` by age, `b1_abilities_race.lst:484`).
 fn held_numbers<K>(input: &CharacterInput, pick: impl Fn(&str, &crate::rules_core::sheet_rule::BonusTarget) -> Option<K>) -> Vec<(K, i64)> {
-    use crate::rules_core::sheet_rule::{evaluate_applies, evaluate_expr, held_set, id_slug, CharacterFacts, EvalContext, Gate, HeldSeed, SheetValue};
+    use crate::rules_core::sheet_rule::{evaluate_applies, evaluate_expr, held_set, CharacterFacts, EvalContext, Gate, HeldSeed, SheetValue};
     let Ok(package) = crate::rules_core::sheet_rule_package::package() else { return Vec::new() };
     let facts = CharacterFacts::from_record(input);
-    let mut seed = HeldSeed::from_record(input);
-    let race = id_slug(&input.chosen.race_id);
-    if package.find("race", &race).is_none() {
-        seed.rule_ids.extend(package.find("monster", &race).cloned());
-    }
-    let held = held_set(package, &seed, &facts);
+    let held = held_set(package, &HeldSeed::from_record(input), &facts);
     // A record that states one bonus twice (the Warlock's `BONUS:PCLEVEL|VWarlock|var("VigilanteLVL")-1`
     // and `...|VigilanteLVL-1`, `ui_abilities_class.lst:973`) counts it once.
     let mut stated = std::collections::BTreeSet::new();

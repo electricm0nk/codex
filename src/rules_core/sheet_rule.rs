@@ -2543,9 +2543,10 @@ fn held_set_skipping(package: &SheetRulePackage, seed: &HeldSeed, facts: &Charac
         }
     };
 
-    // 1. The seed.
+    // 1. The seed. A creature race with no race record is held through its creature record
+    // (`<book>:monster:<race>`), as the race resolver reads a monster's size and abilities.
     if let Some(race) = &seed.race
-        && let Some(id) = package.find("race", race)
+        && let Some(id) = package.find("race", race).or_else(|| package.find("monster", race))
     {
         add(&mut held, id, HeldRule::default());
     }
@@ -4390,6 +4391,26 @@ mod tests {
         let lines = render_sheet(package, &HeldSeed::from_record(&input), &CharacterFacts::from_character(&input, &computation));
         let prose = lines.iter().find(|l| l.kind == "spell" && l.label == "Entangle").map(|l| l.prose.clone()).expect("Entangle is held");
         assert!(prose.lines().any(|l| l == "Range: 440 ft."), "Entangle at ranger caster level 1: {prose}");
+    }
+
+    /// A creature race with no race record is held through its creature record, with what that
+    /// grants: a gold dragon great wyrm (Dragon 30: age category 12, `floor((DragonLVL-6)/2)`,
+    /// `b1_abilities_race.lst:484`) holds Luck, which its racial traits grant from age category 6,
+    /// and a wyrmling (Dragon 8: age category 1) does not.
+    #[test]
+    fn a_creature_race_is_held_through_its_creature_record() {
+        let package = crate::rules_core::sheet_rule_package::package().as_ref().expect("the converted package loads");
+        let held_luck = |dragon_levels: u8| {
+            let fixture = format!(
+                "case_id=gold-dragon\nsource_package_id=pf1.core_rulebook\nrace_id=race:dragon_gold\nclass_level=class:dragon:{dragon_levels}\n\
+                ability=strength:10\nability=dexterity:10\nability=constitution:10\nability=intelligence:10\nability=wisdom:10\nability=charisma:10\n"
+            );
+            let input = crate::rules_core::character_input::load_character_input_fixture(&fixture).character_input.expect("the fixture loads");
+            let held = held_set(package, &HeldSeed::from_record(&input), &CharacterFacts::from_record(&input));
+            assert!(held.holds("bestiary:monster:dragon_gold"), "the creature record is held at Dragon {dragon_levels}");
+            held.holds("bestiary:monster_ability:gold_dragon_luck")
+        };
+        assert_eq!((held_luck(30), held_luck(8)), (true, false));
     }
 }
 
