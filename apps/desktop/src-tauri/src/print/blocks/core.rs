@@ -67,17 +67,36 @@ pub fn character_details(sources: &SheetSources) -> SheetBlock {
 
 /// The Details panel's Size and Vision: the race roster's (`list_race_creation_roster`, what
 /// `deriveRaceTraits` reads), `Unknown` for a race it does not hold, and an alternate racial trait's
-/// senses row where the engine computed one (Minesight), as the screen shows them.
+/// senses row where the engine computed one (Minesight), else every sense the engine states
+/// (`senses.<sense>`: the race's, a worn item's, a class's), as the screen shows them.
 fn size_and_vision(sources: &SheetSources) -> (String, String) {
     const UNKNOWN: &str = "Unknown";
     let roster = crate::character_hub::list_race_creation_roster();
     let race = roster.races.iter().find(|race| race.race_id == sources.loaded.summary.race_id);
     let size = race.map_or_else(|| UNKNOWN.to_owned(), |race| race.size.clone());
+    let senses: Vec<String> = sources
+        .loaded
+        .explanations
+        .iter()
+        .filter_map(|row| row.id.strip_prefix("senses.").map(|sense| sense_text(sense, row.value)))
+        .collect();
     let vision = match sources.explanation("race.dwarf.alternate_trait.minesight.senses") {
         Some(row) => format!("Darkvision {} ft.", row.value),
+        None if !senses.is_empty() => senses.join(", "),
         None => race.map_or_else(|| UNKNOWN.to_owned(), |race| race.vision.clone()),
     };
     (size, vision)
+}
+
+/// `darkvision` 60 reads `Darkvision 60 ft.`; a sense with no range (value 1) reads its name
+/// (`grantedLinesModel.ts`'s `senseText`, the screen's words).
+fn sense_text(sense: &str, range: i16) -> String {
+    let name = match sense {
+        "low_light_vision" => "Low-Light Vision".to_owned(),
+        "see_in_darkness" => "See in Darkness".to_owned(),
+        other => other.split('_').filter(|word| !word.is_empty()).map(|word| word[..1].to_uppercase() + &word[1..]).collect::<Vec<_>>().join(" "),
+    };
+    if range > 1 { format!("{name} {range} ft.") } else { name }
 }
 
 /// A cell the player fills in at the table: printed as an empty ruled box.
@@ -166,7 +185,7 @@ fn load_name(level: &str) -> String {
 }
 
 /// The screen's Armor Class box (`armorClass`): AC, Touch and Flat-Footed, then the AC's eight
-/// parts (Dodge last, STC-47 F1) (SD-40 E2.12, `decisions.md §23.1` item 4), each the engine's `defense.armor_class.<part>`
+/// parts (Dodge last) (SD-40 E2.12, `decisions.md §23.1` item 4), each the engine's `defense.armor_class.<part>`
 /// row (E2.7) with that row behind it: signed, `0` where the engine states 0, blank where it states
 /// no part (never worked out here, NR-2).
 pub fn armor_class(sources: &SheetSources) -> SheetBlock {

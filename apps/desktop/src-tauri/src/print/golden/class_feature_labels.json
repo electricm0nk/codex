@@ -62,6 +62,12 @@
         "value": 1,
         "classLabel": "Fighter",
         "label": "Bonus Feats"
+      },
+      {
+        "id": "class_chassis.character_level",
+        "value": 3,
+        "classLabel": null,
+        "label": "Character Level"
       }
     ],
     "notComputed": []
@@ -191,6 +197,24 @@
         "label": "Caster Level"
       },
       {
+        "id": "class_chassis.wizard.class_level",
+        "value": 5,
+        "classLabel": "Wizard",
+        "label": "Class Level"
+      },
+      {
+        "id": "class_chassis.wizard.concentration",
+        "value": 9,
+        "classLabel": "Wizard",
+        "label": "Concentration"
+      },
+      {
+        "id": "class_chassis.wizard.spell_save_dc.spell_level_0",
+        "value": 14,
+        "classLabel": "Wizard",
+        "label": "Spell Save Dc Spell Level 0"
+      },
+      {
         "id": "class_chassis.skill_points",
         "value": 30,
         "classLabel": null,
@@ -231,6 +255,12 @@
         "value": 1,
         "classLabel": "Wizard",
         "label": "Spells"
+      },
+      {
+        "id": "class_chassis.character_level",
+        "value": 5,
+        "classLabel": null,
+        "label": "Character Level"
       }
     ],
     "notComputed": []
@@ -269,7 +299,7 @@
       },
       {
         "id": "class_chassis.base_save.will",
-        "value": 4,
+        "value": 3,
         "classLabel": null,
         "label": "Base Save Will"
       },
@@ -302,6 +332,48 @@
         "value": 0,
         "classLabel": null,
         "label": "Domain Good Touch Of Good Not Active"
+      },
+      {
+        "id": "class_chassis.cleric.class_level",
+        "value": 3,
+        "classLabel": "Cleric",
+        "label": "Class Level"
+      },
+      {
+        "id": "class_chassis.cleric.caster_level",
+        "value": 3,
+        "classLabel": "Cleric",
+        "label": "Caster Level"
+      },
+      {
+        "id": "class_chassis.cleric.concentration",
+        "value": 7,
+        "classLabel": "Cleric",
+        "label": "Concentration"
+      },
+      {
+        "id": "class_chassis.cleric.spell_save_dc.spell_level_0",
+        "value": 14,
+        "classLabel": "Cleric",
+        "label": "Spell Save Dc Spell Level 0"
+      },
+      {
+        "id": "class_chassis.cleric.spell_save_dc.spell_level_1",
+        "value": 15,
+        "classLabel": "Cleric",
+        "label": "Spell Save Dc Spell Level 1"
+      },
+      {
+        "id": "class_chassis.cleric.spell_save_dc.spell_level_2",
+        "value": 16,
+        "classLabel": "Cleric",
+        "label": "Spell Save Dc Spell Level 2"
+      },
+      {
+        "id": "class_chassis.character_level",
+        "value": 5,
+        "classLabel": null,
+        "label": "Character Level"
       }
     ],
     "notComputed": []

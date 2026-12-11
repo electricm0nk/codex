@@ -175,7 +175,7 @@ function verifiesLevelUpChoiceGroupsForAFighter6() {
   assertEqual(archer!.requirements.map((line) => line.status).join(','), 'unmet,unmet,unmet,met', 'met/unmet notes');
   assertEqual(archer!.requirements[3].text, 'base attack bonus at least 6', 'BAB line in the rule’s words');
   // SD-36 F6c: an option the engine refuses is shown with its named refusal and is not selectable.
-  // Since STC-47 E4.2 (Sentinel's Fortitude by ruling Q-6) the engine refuses none for a Fighter 6.
+  // Since ruling Q-6 (Sentinel's Fortitude) the engine refuses none for a Fighter 6.
   assertEqual(
     addPrestige.choices.filter((choice) => !choice.selectable).map((choice) => choice.classId).join(','),
     '',

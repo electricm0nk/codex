@@ -141,6 +141,7 @@ import {
   type HeldClass,
   type LevelEntry,
 } from './characterProgression';
+import { readGrantedFeats, readSenses, visionCell, type GrantedFeatLine } from './grantedLinesModel';
 import {
   LOADING_CLASS_FACTS,
   classFactsNotice,
@@ -2305,6 +2306,8 @@ export function FeatsTab(props: {
   chosenFeatTargets: ChosenFeatTargetsDto[];
   /** The engine's `feats.budget.*` rows, read: the badge and the Add control follow them. */
   featBudget: FeatBudgetView;
+  /** The feats a held record grants (`feat.granted.*`): shown, each naming its source; never chosen feats. */
+  grantedFeats: GrantedFeatLine[];
   /** What the character holds under an override; a feat's row shows its flags. */
   admitted: AdmittedRecordDto[];
   onAddFeat: () => void;
@@ -2454,6 +2457,12 @@ export function FeatsTab(props: {
           </div>
         ))
       )}
+      {props.grantedFeats.map((granted) => (
+        <div key={granted.id} style={{ borderBottom: '1px solid var(--color-border)', padding: '0.5rem 0' }}>
+          <span style={{ fontWeight: 700 }}>{granted.name}</span>
+          <p style={{ color: 'var(--color-text-muted)', fontSize: '0.78rem', margin: '0.25rem 0 0' }}>{granted.source}</p>
+        </div>
+      ))}
     </div>
   );
 }
@@ -4003,7 +4012,8 @@ export function CharacterSheet(props: {
     engineRecords.explanations,
     'race.dwarf.alternate_trait.minesight.senses'
   );
-  const vision = alternateVisionFt === null ? standardVision : `Darkvision ${alternateVisionFt} ft.`;
+  // The engine's senses rows (every sense held, from the race, a worn item or a class) come next.
+  const vision = visionCell(alternateVisionFt, readSenses(engineRecords.explanations), standardVision);
   const baseAttackBonus = recomputed?.baseAttackBonus ?? snapshot?.baseAttackBonus ?? 0;
   const meleeAttackBonus = recomputed?.baselineMeleeAttackBonus ?? snapshot?.baselineMeleeAttackBonus ?? 0;
   // v0.8 F-10: the same routing `handleAddSpell` / `loadSpellPickerEntries`
@@ -4455,6 +4465,7 @@ export function CharacterSheet(props: {
                           selectedFeats={props.detail?.selectedFeats ?? []}
                           chosenFeatTargets={props.detail?.chosenFeatTargets ?? []}
                           featBudget={readFeatBudget(engineRecords.explanations)}
+                          grantedFeats={readGrantedFeats(engineRecords.explanations)}
                           admitted={engineRecords.admittedUnderOverride}
                           onAddFeat={() => setItemPickerOpen('feat')}
                           onRemoveFeat={(featId, target) => void handleRemoveFeat(featId, target)}

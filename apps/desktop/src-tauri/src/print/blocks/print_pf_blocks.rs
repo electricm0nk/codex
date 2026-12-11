@@ -514,7 +514,7 @@ fn print_pf_blocks_every_class_features_panel_row_prints_its_label_and_value() {
     }
 }
 
-/// STC-47 F1: the printed blocks read the engine's part rows and add nothing: the Skill Breakdown's
+/// The printed blocks read the engine's part rows and add nothing: the Skill Breakdown's
 /// ability modifier, ranks and armor-check mark are the `skill.<part>.<skill>` rows (rows moved here
 /// print as moved), the Armor Class box prints its eighth part, Dodge, and the Melee line prints every
 /// attack the engine states (`combat.baseline_melee_iterative_attack.<n>`).
@@ -557,6 +557,48 @@ fn print_pf_blocks_parts_print_the_engine_rows_as_they_are() {
     let printed = &attack.rows.iter().find(|row| row.label == "Melee").expect("the Melee line").values[0];
     let signed = |n: i16| if n >= 0 { format!("+{n}") } else { n.to_string() };
     assert_eq!(printed, &format!("{}/{}", signed(melee), signed(melee - 5)), "the whole attack line");
+}
+
+/// The printed sheet shows what the screen shows from the engine's own rows, and sums nothing: a
+/// feat a held record grants (`feat.granted.<feat>`) is a Feats line of its own naming its source,
+/// never a chosen feat; the Vision detail is every `senses.<sense>` row; and the ranks of a skill
+/// with no Skills panel total are its `skill.ranks.<skill>` row, not a sum of the saved allocations.
+#[test]
+fn print_pf_blocks_granted_feats_senses_and_unpanelled_ranks_print_the_engine_rows() {
+    use crate::character_hub::{ExplanationDto, SkillAllocationDto};
+    let root = seeded("granted-senses", ALDRIC_ID);
+    let mut loaded = load_saved_character_at_root(&root).expect("Aldric loads");
+    let row = |id: &str, value: i16, detail: &str| ExplanationDto { id: id.to_owned(), value, detail: detail.to_owned() };
+    loaded.explanations.retain(|row| !row.id.starts_with("senses.") && !row.id.starts_with("feat.granted."));
+    loaded.explanations.extend([
+        row("feat.granted.improved_critical", 1, "Improved Critical: granted by the worn Bracers of Falcons Aim; not a chosen feat"),
+        row("senses.darkvision", 60, "darkvision: 60 from Goggles (Darkvision 60 ft.)"),
+        row("senses.low_light_vision", 1, "low_light_vision: 1 from a race (Low-Light Vision)"),
+        row("skill.ranks.made_up_lore", 3, "3 ranks in made_up_lore"),
+    ]);
+    loaded.skill_allocations.extend([2, 2].map(|ranks| SkillAllocationDto { skill_id: "skill:made_up_lore".to_owned(), ranks }));
+    let basic = request(false, false, true);
+    let sources = super::SheetSources {
+        loaded: &loaded,
+        held: list_held_equipment_at_root(&root).expect("held copies list"),
+        custom: load_character_custom_at_root(&root).unwrap_or_default(),
+        bio: crate::character_hub::load_character_bio_at_root(&root).expect("bio loads"),
+        money: None,
+        portrait: None,
+        progression: None,
+        chosen_abilities: Vec::new(),
+        request: &basic,
+    };
+    let feats = super::feats::feats(&sources);
+    let granted = feats.rows.iter().find(|line| line.label == "Improved Critical").unwrap_or_else(|| panic!("the granted feat prints: {:?}", feats.rows));
+    assert_eq!(granted.notes, vec!["granted by the worn Bracers of Falcons Aim".to_owned()], "its line names its source");
+    assert!(!loaded.selected_feats.iter().any(|feat| feat.contains("improved_critical")), "never a chosen feat");
+    let details = super::core::character_details(&sources);
+    let vision = details.rows.iter().find(|line| line.label == "Vision").expect("the Vision detail");
+    assert_eq!(vision.values, vec!["Darkvision 60 ft., Low-Light Vision".to_owned()], "every senses row, as the screen shows them");
+    let skills = super::skills::skills(&sources);
+    let note = skills.rows.iter().find(|line| line.label == "Ranks with no Skills panel total:").expect("the unpanelled ranks note");
+    assert_eq!(note.notes, vec!["Made Up Lore: 3 ranks, total —".to_owned()], "the ranks row's value, not 2 + 2 summed here");
 }
 
 /// E8.8: the Defense tab shows `Damage Reduction: <n>/—` whenever the snapshot holds one, so the
@@ -808,7 +850,7 @@ fn print_pf_blocks_the_split_combat_blocks_print_the_same_values() {
             assert_eq!(line.derivation, source.map(behind), "{tag}: {id} `{label}` has the same engine row behind it");
             numbers += usize::from(source.is_some());
         }
-        assert_eq!(numbers, 13 + 8 + 1, "{tag}: the 13 numbers the Combat block printed, the AC's eight parts (E2.12, STC-47 F1's Dodge) and the ranged attack (E4.20)");
+        assert_eq!(numbers, 13 + 8 + 1, "{tag}: the 13 numbers the Combat block printed, the AC's eight parts (E2.12, with Dodge) and the ranged attack (E4.20)");
         for id in ["armorClass", "saves", "attack", "speed"] {
             let rows = expected.iter().filter(|line| line.0 == id).count();
             assert_eq!(block(id).rows.len(), rows, "{tag}: {id} prints exactly its rows");
@@ -949,7 +991,7 @@ fn print_pf_blocks_weapons_print_as_one_table() {
                         "combat.weapon_range_",
                         "combat.weapon_misfire.",
                         "combat.weapon_capacity.",
-                        // STC-47 F3: a line's parts, behind its cells.
+                        // A line's parts, behind its cells.
                         "combat.weapon_base_damage.",
                         "combat.weapon_category.",
                         "combat.weapon_crit_multiplier.",
@@ -1686,8 +1728,8 @@ fn print_pf_blocks_skills_print_one_line_each_with_name_and_total() {
     assert!(lines.iter().any(|line| line.contains(&full)), "a Knowledge name that fits is never shortened: `{full}`: {lines:#?}");
 }
 
-/// E2.12 (`decisions.md §23.1` item 4, the AC exception): the Armor Class box prints its seven
-/// parts (Armor, Shield, Dex, Size, Natural, Deflection, Misc), each the value of E2.7's
+/// E2.12 (`decisions.md §23.1` item 4, the AC exception): the Armor Class box prints its eight
+/// parts (Armor, Shield, Dex, Size, Natural, Deflection, Misc, Dodge), each the value of E2.7's
 /// `defense.armor_class.<part>` row (signed, `0` where the engine states 0) with that row behind
 /// it (Show the math). For Aldric and Aldric wearing a Ring of Protection +1 bought at the Market,
 /// on Letter and A4, the parts printed on page 1 add up, with 10, to the AC printed beside them;
@@ -1699,7 +1741,7 @@ fn print_pf_blocks_armor_class_prints_every_part_from_the_engine() {
     use crate::equipment_catalog::{list_market, MarketCategory, MarketFilter};
     use crate::print::model::Derivation;
 
-    const PARTS: [(&str, &str); 7] = [
+    const PARTS: [(&str, &str); 8] = [
         ("Armor", "armor"),
         ("Shield", "shield"),
         ("Dex", "dexterity"),
@@ -1707,6 +1749,7 @@ fn print_pf_blocks_armor_class_prints_every_part_from_the_engine() {
         ("Natural", "natural"),
         ("Deflection", "deflection"),
         ("Misc", "misc"),
+        ("Dodge", "dodge"),
     ];
     let aldric = seeded("ac-parts-aldric", ALDRIC_ID);
     let ringed = seeded("ac-parts-ringed", ALDRIC_ID);
@@ -2920,7 +2963,7 @@ fn per_copy_weapon_rows_two_longswords_print_their_own_dice() {
     assert!(text.contains("1d8") && text.contains("2d4"), "{text}");
 }
 
-/// STC-47 F3: every copy is a line of its own: each Weapons row names its line (`copyRow`), the first
+/// Every copy is a line of its own: each Weapons row names its line (`copyRow`), the first
 /// copy of a kind its kind (`dagger`), a further one `<kind>.<n>`, and two plain Daggers each have a
 /// damage total, even where the two totals are the same.
 #[test]

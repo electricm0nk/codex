@@ -2,7 +2,7 @@
 //! the `skills` look: one column, each row the name and the load response's total (the one value
 //! the panel reads too) and nothing else (SD-40 E2.11, `decisions.md §23.1` item 3c: page 1 prints
 //! totals only; the breakdown is Show the math's, E3.5). A skill the character put ranks in with no
-//! panel row has no total: it prints under the column, with its ranks and `—` (what a feat states on
+//! panel row has no total: it prints under the column, with its `skill.ranks.<skill>` row and `—` (what a feat states on
 //! a skill and no total adds prints in the Conditional Bonuses box, E2.20).
 
 use super::{words_of, SheetSources};
@@ -18,12 +18,14 @@ const CLASS_SKILL_STATED: &str = "class skill +3";
 
 pub fn skills(sources: &SheetSources) -> SheetBlock {
     let loaded = sources.loaded;
-    let mut slugs: Vec<String> = loaded
-        .skill_allocations
-        .iter()
-        .filter(|allocation| allocation.ranks > 0)
-        .map(|allocation| allocation.skill_id.strip_prefix("skill:").unwrap_or(&allocation.skill_id).to_owned())
-        .collect();
+    let mut slugs: Vec<String> = Vec::new();
+    // A skill saved in more than one allocation is one line.
+    for allocation in loaded.skill_allocations.iter().filter(|allocation| allocation.ranks > 0) {
+        let slug = allocation.skill_id.strip_prefix("skill:").unwrap_or(&allocation.skill_id);
+        if !slugs.iter().any(|held| held == slug) {
+            slugs.push(slug.to_owned());
+        }
+    }
     for row in &loaded.explanations {
         // Every Skills panel row has its total (E8.7), ranked or not, and the panel lists them all.
         if let Some(slug) = row.id.strip_prefix(ENGINE_TOTAL_PREFIX).or_else(|| row.id.strip_prefix(TOTAL_PREFIX)) {
@@ -35,14 +37,9 @@ pub fn skills(sources: &SheetSources) -> SheetBlock {
     let mut lines: Vec<(String, SheetRow)> = Vec::new();
     let mut no_total: Vec<(String, String)> = Vec::new();
     for slug in &slugs {
-        let ranks = loaded
-            .skill_allocations
-            .iter()
-            .filter(|allocation| allocation.skill_id.strip_prefix("skill:") == Some(slug.as_str()))
-            .map(|allocation| u32::from(allocation.ranks))
-            .sum::<u32>();
         let name = skill_name(slug);
         let Some(total) = sources.explanation(&format!("{TOTAL_PREFIX}{slug}")) else {
+            let ranks = sources.explanation(&format!("skill.ranks.{slug}")).map_or_else(|| NO_VALUE.to_owned(), |row| row.value.to_string());
             no_total.push((name.clone(), format!("{name}: {ranks} ranks, total {NO_VALUE}")));
             continue;
         };
@@ -66,7 +63,7 @@ pub fn skills(sources: &SheetSources) -> SheetBlock {
 /// panel row with a total, by name, its cells the ones page 1 dropped at E2.11: the class-skill mark
 /// (`X` where the total states a class skill's +3), the total, the key ability and its modifier, the
 /// ranks and the armor-check mark (`*`). Every number is the engine's row for that part of the total
-/// (`skill.ability_modifier.<skill>`, `skill.ranks.<skill>`, `skill.armor_check.<skill>`, STC-47 F1):
+/// (`skill.ability_modifier.<skill>`, `skill.ranks.<skill>`, `skill.armor_check.<skill>`):
 /// nothing is summed or looked up here.
 pub(super) fn skills_breakdown(sources: &SheetSources) -> SheetBlock {
     let loaded = sources.loaded;

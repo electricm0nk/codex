@@ -828,7 +828,7 @@ pub(crate) fn resolve_unified_pilot_snapshot(
 
     match (combat_result, skills_result) {
         (Ok(combat), Ok(skills)) if !other_diagnostics_present => {
-            // STC-47 (ruling Q-E1.7-1): the sheet's melee and ranged lines are base attack, ability and
+            // Ruling Q-E1.7-1: the sheet's melee and ranged lines are base attack, ability and
             // size with no weapon, each further attack its own row; a weapon's line keeps its own number.
             let worn_attack_sources = worn_items.attack_sources();
             let baseline_attacks = codex::rules_core::pilot_compute_corpus::baseline_attack_rows(
@@ -911,7 +911,7 @@ pub(crate) fn resolve_unified_pilot_snapshot(
             upsert_corpus_aware_combat_explanations(&mut corpus_receipt, &combat);
             let weapon_rows = corpus_weapon_attack_rows(&corpus_receipt.base, character_input, corpus);
             corpus_receipt.base.explanations.extend(weapon_rows);
-            // SD-42 E4.17 (d) and STC-47: the melee and ranged lines, what a worn item states on every
+            // SD-42 E4.17 (d) and the row-id contract: the melee and ranged lines, what a worn item states on every
             // attack on each; a row already filed keeps its place and takes these words.
             for row in baseline_attacks {
                 match corpus_receipt.base.explanations.iter_mut().find(|held| held.id == row.id) {
@@ -1724,9 +1724,9 @@ mod tests {
         }
         let (aldric_ac, aldric) = &seeds[0];
         assert_eq!(
-            (part(aldric, "armor"), part(aldric, "dexterity"), part(aldric, "misc"), part(aldric, "deflection")),
-            (4, 1, 1, 0),
-            "Aldric: Chain Shirt +4, Dex +1, Dodge +1: {aldric:?}"
+            (part(aldric, "armor"), part(aldric, "dexterity"), part(aldric, "misc"), part(aldric, "deflection"), part(aldric, "dodge")),
+            (4, 1, 0, 0, 1),
+            "Aldric: Chain Shirt +4, Dex +1, Dodge +1 in its own part: {aldric:?}"
         );
 
         // E2.MC's probe: a Ring of Protection +1 bought from the Market and worn.
@@ -2046,7 +2046,7 @@ mod tests {
     /// TOUCH    14     15
     /// CMB      +3     +2
     /// CMD      17     16
-    /// MELEE    +4     +5   (the weapon line's; the sheet's melee line is +4 since STC-47: no weapon term)
+    /// MELEE    +4     +5   (the weapon line's; the sheet's melee line is +4 now: no weapon term)
     /// ```
     ///
     /// Asserted through `resolve_unified_pilot_snapshot` rather than against
@@ -2068,10 +2068,10 @@ mod tests {
         );
         assert_eq!(cmb, 2, "CMB: BAB +1 + STR +2 + special size -1");
         assert_eq!(cmd, 16, "CMD: 10 + BAB +1 + STR +2 + DEX +4 + special size -1");
-        assert_eq!(melee, 4, "melee: BAB +1 + STR +2 + size +1, no weapon term (STC-47, ruling Q-E1.7-1: Weapon Focus is the weapon line's)");
+        assert_eq!(melee, 4, "melee: BAB +1 + STR +2 + size +1, no weapon term (ruling Q-E1.7-1: Weapon Focus is the weapon line's)");
     }
 
-    /// STC-47 batch 1: the sheet's melee and ranged lines (base attack, ability, size; no weapon term)
+    /// The sheet's melee and ranged lines (base attack, ability, size; no weapon term)
     /// reach the adapter's output with their misc parts, computed after the ranged row and the worn
     /// items are in (A1's `upsert_total_part_rows`), and the snapshot's melee is the melee row.
     #[test]
@@ -2099,7 +2099,7 @@ mod tests {
         assert_eq!(flat_footed, 14);
         assert_eq!(cmb, 3);
         assert_eq!(cmd, 17);
-        assert_eq!(melee, 3, "BAB +1 + STR +2, no weapon term (STC-47, ruling Q-E1.7-1)");
+        assert_eq!(melee, 3, "BAB +1 + STR +2, no weapon term (ruling Q-E1.7-1)");
     }
 
     /// SD-27 `decisions.md §28`, the flat-footed defect, closed end to end on
