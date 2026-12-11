@@ -77,16 +77,40 @@ fn every_pcg_in_the_sample_dir_saves_or_says_why() {
     let _ = std::fs::remove_dir_all(&scratch);
 }
 
-/// One of PCGen's own samples (`$PCGEN_REPO_DIR/code/testsuite/PCGfiles/<name>.pcg`) through the
-/// converter and the app's import into a fresh root: the converter's file, and the saved notes'
-/// import errors or the claim-blocking messages. `None` when the oracle checkout is absent.
-fn import_oracle_sample(name: &str) -> Option<(codex_ingest::pcg_import::wire::ImportFile, Result<Vec<String>, Vec<String>>)> {
-    let oracle = std::env::var("PCGEN_REPO_DIR").ok().filter(|dir| !dir.is_empty()).map(PathBuf::from).unwrap_or_else(|| PathBuf::from(std::env::var("HOME").expect("HOME")).join("workspace/repos/pcgen"));
-    let pcg = oracle.join(format!("code/testsuite/PCGfiles/{name}.pcg"));
-    if !pcg.exists() {
-        println!("SKIPPED: the oracle's sample is absent at {} (run scripts/fetch-pcgen-oracle.sh)", pcg.display());
-        return None;
+/// Where one of PCGen's own samples lives: `$PCGEN_REPO_DIR/code/testsuite/PCGfiles/<name>.pcg`, through
+/// that variable only (`scripts/fetch-pcgen-oracle.sh` prints it). `Err` says why the test is skipped.
+fn oracle_sample_path(repo_dir: Option<&str>, name: &str) -> Result<PathBuf, String> {
+    match repo_dir.filter(|dir| !dir.is_empty()) {
+        Some(dir) => Ok(Path::new(dir).join(format!("code/testsuite/PCGfiles/{name}.pcg"))),
+        None => Err(format!("SKIPPED {name}: PCGEN_REPO_DIR is not set (run scripts/fetch-pcgen-oracle.sh and export what it prints)")),
     }
+}
+
+#[test]
+fn the_oracle_sample_resolves_only_through_its_variable() {
+    assert_eq!(oracle_sample_path(Some("/oracle"), "x"), Ok(PathBuf::from("/oracle/code/testsuite/PCGfiles/x.pcg")));
+    for unset in [None, Some("")] {
+        let why = oracle_sample_path(unset, "x").expect_err("no variable, no path");
+        assert!(why.starts_with("SKIPPED x: PCGEN_REPO_DIR is not set"), "{why}");
+    }
+}
+
+/// The converter's file, and the saved notes' import errors (`Ok`) or the claim-blocking messages (`Err`).
+type OracleImport = (codex_ingest::pcg_import::wire::ImportFile, Result<Vec<String>, Vec<String>>);
+
+/// One of PCGen's own samples through the converter and the app's import into a fresh root. `None`
+/// (a loud skip that names the sample) when `PCGEN_REPO_DIR` is unset; a set variable whose checkout
+/// lacks the sample fails, so a broken oracle never reads green.
+fn import_oracle_sample(name: &str) -> Option<OracleImport> {
+    let pcg = match oracle_sample_path(std::env::var("PCGEN_REPO_DIR").ok().as_deref(), name) {
+        Ok(pcg) => pcg,
+        Err(why) => {
+            eprintln!("{why}");
+            println!("{why}");
+            return None;
+        }
+    };
+    assert!(pcg.is_file(), "PCGEN_REPO_DIR is set but the oracle sample {} is absent (run scripts/fetch-pcgen-oracle.sh)", pcg.display());
     let scratch = std::env::temp_dir().join(format!("codex-pcg-oracle-{name}-{}", std::process::id()));
     std::fs::create_dir_all(&scratch).unwrap();
     let out = scratch.join("out.json");

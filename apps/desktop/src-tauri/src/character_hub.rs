@@ -3038,14 +3038,8 @@ pub(crate) fn load_saved_character_at_root(
 /// [`load_saved_character_at_root`], and beside it the copy each `weapon_damage` row is (`None` for
 /// the Unarmed row), for the gear detail panel (SD-42 E4.10).
 fn load_saved_character_and_weapon_copies_at_root(root: &Path) -> Result<(LoadSavedCharacterResponse, Vec<Option<CopyKey>>), String> {
+    // The store's load already moves an old save's family ranks to one specialty (`decisions.md §2.2`).
     let mut envelope = SavedCharacterStore::load(root).map_err(|err| err.message)?;
-    // An old save's ranks on one Craft, Perform or Profession go to one specialty (`decisions.md §2.2`),
-    // and the save keeps that shape, so a path that reads the file after this load reads no family id.
-    let saved_allocations = envelope.character_input.chosen.skill_allocations.clone();
-    codex::rules_core::skill_allocation::family_ranks_to_one_specialty(&mut envelope.character_input);
-    if envelope.character_input.chosen.skill_allocations != saved_allocations {
-        save_and_mirror(&envelope, root)?;
-    }
     build_character_ledger_on_first_load(root, &envelope.character_input);
     // Before anything computes: an old save gets its Default set and its bundle pieces (§8, §30).
     let held_rows = held_copy_rows(root, &envelope.character_input)?;
@@ -3128,12 +3122,12 @@ fn load_saved_character_and_weapon_copies_at_root(root: &Path) -> Result<(LoadSa
         explanations.extend(map_explanations_dto(&rows));
     }
     let bow_ratings = copy_facts(&sets, &copy_keys, |facts| codex::rules_core::damage_total::composite_bow_rating(&facts.properties));
-    // The copy worn in the off hand (its held row's slot, as the two-weapon rows read it) adds half
-    // Strength to its damage (CRB p.187).
-    let off_hand: Vec<CopyKey> = held_rows
+    // Only a copy whose off hand is recorded (by the file or the player) adds half Strength to its
+    // damage (CRB p.187); one the slot assigner put beside another is swung alone.
+    let off_hand: Vec<CopyKey> = copy_keys
         .iter()
-        .filter(|row| row.slot == BodySlot::WieldOff && row.active_state == ActiveStateDto::EquippedActive)
-        .filter_map(|row| row.copies.first().cloned())
+        .filter(|copy| matches!(equipment_sets::location_of(sets.active_set(), copy), Location::Slot { slot: BodySlot::WieldOff }))
+        .cloned()
         .collect();
     let breakdowns = resolve_weapon_damage_breakdown_with_hands(
         &sheet_input,
@@ -15440,14 +15434,27 @@ mod tests {
     fn enhancement_rows_a_bought_sword_goes_in_hand_and_counts_there() {
         let (dir, root) = enhancement_rows_aldric("enh-bought-sword");
         let before = enhancement_read(&root);
+        // Each copy's own attack line: the plain sword's (`longsword`) and the +1's (its copy row).
+        let attack_lines = || {
+            let loaded = load_saved_character_at_root(&root).unwrap();
+            let value = |key: &str| loaded.explanations.iter().find(|row| row.id == format!("combat.weapon_attack_bonus.{key}")).map(|row| row.value);
+            let bought = loaded.weapon_damage.iter().find(|w| w.in_hand && w.enhancement_attack_bonus == Some(1)).map(|w| w.copy_row.clone().unwrap_or_else(|| "longsword".to_owned()));
+            let plain = loaded.weapon_damage.iter().any(|w| w.in_hand && w.weapon_item_id == "item:longsword").then(|| value("longsword")).flatten();
+            (plain, bought.and_then(|key| value(&key)))
+        };
+        let (plain, none) = attack_lines();
+        let plain = plain.expect("the plain sword's attack line");
+        assert_eq!(none, None, "no +1 sword yet");
         enhancement_buy(&root, MARKET_SWORD, ActiveState::SelectedInactive, 1);
         let at = "2026-11-02T00:00:00Z";
         let wield = set_equipment_active_state_at_root(&root, MARKET_SWORD, ActiveState::EquippedActive, at).unwrap();
         assert!(matches!(wield, CreateCharacterResponse::Saved { .. }), "{wield:?}");
+        assert_eq!(attack_lines(), (Some(plain), Some(plain + 1)), "both in hand: each copy's line holds its own bonus");
         // Ruling Q-E1.7-1: the Melee line is base attack, Strength and size; a weapon's terms are its own line's.
         assert_eq!(enhancement_read(&root).melee, before.melee, "both in hand: no weapon term in the Melee line");
         let stow = set_equipment_active_state_at_root(&root, "item:longsword", ActiveState::SelectedInactive, at).unwrap();
         assert!(matches!(stow, CreateCharacterResponse::Saved { .. }), "{stow:?}");
+        assert_eq!(attack_lines().1, Some(plain + 1), "the plain sword stowed: the +1's line keeps its +1");
         let after = enhancement_read(&root);
         assert_eq!(after.melee, before.melee);
         assert_eq!((after.sword_attack, after.sword_damage), (Some(1), Some(1)), "the +1 is on the sword's own line");
@@ -15891,17 +15898,22 @@ mod tests {
     }
 
     /// CRB p.187: the weapon in the off hand adds half Strength to its damage. A Longsword in the
-    /// main hand, a Dagger worn beside it in the off hand.
+    /// main hand; a Dagger worn beside it takes full Strength (swung alone, its hand unrecorded) until
+    /// the player puts it in the off hand.
     #[test]
     fn weapon_damage_an_off_hand_copy_adds_half_strength() {
         let root = slot_conflict_character("off-hand-half-strength", &["Dagger (Base)"]);
         assert_worn(&slot_conflict_wear(&root, "Dagger (Base)"));
-        let loaded = load_saved_character_at_root(&root).unwrap();
-        std::fs::remove_dir_all(&root).ok();
-        let strength = |item: &str| loaded.weapon_damage.iter().find(|w| w.weapon_item_id == item && w.in_hand).and_then(|w| w.str_damage_modifier);
+        let strength = |item: &str| {
+            let loaded = load_saved_character_at_root(&root).unwrap();
+            loaded.weapon_damage.iter().find(|w| w.weapon_item_id == item && w.in_hand).and_then(|w| w.str_damage_modifier)
+        };
         let full = strength("item:longsword").expect("the Longsword's Strength part");
         assert!(full > 1, "the test needs a Strength bonus to halve: {full}");
-        assert_eq!(strength("Dagger (Base)"), Some(full / 2), "the off-hand Dagger");
+        assert_eq!(strength("Dagger (Base)"), Some(full), "worn beside, no hand recorded: full Strength");
+        move_saved(&root, &sets_key("Dagger (Base)", 0), Location::Slot { slot: BodySlot::WieldOff }, None);
+        assert_eq!(strength("Dagger (Base)"), Some(full / 2), "put in the off hand");
+        std::fs::remove_dir_all(&root).ok();
     }
 
     /// A named copy's thrown line is named after the copy, as its melee line is.
@@ -19218,7 +19230,7 @@ mod tests {
             .into_iter()
             .map(|allocation| (allocation.skill_id, allocation.ranks))
             .collect();
-        assert_eq!(saved, vec![("skill:perform_untrained".to_owned(), 1), ("skill:climb".to_owned(), 1)], "the load saves the moved ranks, so every later path reads them");
+        assert_eq!(saved, vec![("skill:perform_untrained".to_owned(), 1), ("skill:climb".to_owned(), 1)], "every load through the store reads the moved ranks");
         std::fs::remove_dir_all(&root).ok();
     }
 
@@ -23574,9 +23586,25 @@ mod tests {
             engine.base.explanations.len(),
             "no explanation record may be dropped at the boundary"
         );
+        // The four cells the load re-points at the corpus path (`upsert_corpus_aware_combat_explanations`):
+        // their reference is that path, which reads the held set (this Rogue 11's Uncanny Dodge keeps
+        // Dexterity on flat-footed AC). The fixed path agrees once it reads the held set too.
+        let corpus_combat = codex::rules_core::pilot_compute_corpus::compute_combat_baseline_from_corpus(
+            &codex::rules_core::pilot_compute::build_pilot_headless_receipt(&input).computation,
+            &input,
+            corpus_fixture_bundle(),
+        )
+        .expect("the corpus path computes the rogue");
+        let corpus_value = |id: &str| match id {
+            "defense.touch_armor_class" => Some(corpus_combat.touch_armor_class),
+            "defense.flat_footed_armor_class" => Some(corpus_combat.flat_footed_armor_class),
+            "combat.combat_maneuver_bonus" => Some(corpus_combat.combat_maneuver_bonus),
+            "defense.combat_maneuver_defense" => Some(corpus_combat.combat_maneuver_defense),
+            _ => None,
+        };
         for (wire, engine_record) in chassis.into_iter().zip(&engine.base.explanations) {
             assert_eq!(wire.id, engine_record.id);
-            assert_eq!(wire.value, engine_record.value, "value of {}", engine_record.id);
+            assert_eq!(wire.value, corpus_value(&wire.id).unwrap_or(engine_record.value), "value of {}", engine_record.id);
             if engine_record.id == "combat.baseline_melee_attack_bonus" {
                 // The one row the load words as the sheet's attack line (`baseline_attack_rows`): the
                 // full attack, then the terms. Base attack +8 (Rogue 11) + Strength +4 + size +0 = 12; one

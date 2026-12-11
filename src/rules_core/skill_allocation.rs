@@ -1053,12 +1053,24 @@ pub fn allocated_specialty_ids(input: &CharacterInput) -> Vec<String> {
 /// A save written before the families were one skill per specialty holds ranks on the family id
 /// (`skill:perform`). Those ranks move to the book's own untrained record of that family
 /// (`skill:perform_untrained`, `Perform (Untrained)`), so the save loads with every rank on a specialty.
+/// When the save also holds that record, the two are one allocation, the ranks summed, so the rank
+/// cap of [`allocate_skill_ranks`] reads the sum.
 pub fn family_ranks_to_one_specialty(input: &mut CharacterInput) {
+    let mut moved_to: Vec<String> = Vec::new();
     for allocation in &mut input.chosen.skill_allocations {
         if let Some(family) = allocation.skill_id.strip_prefix("skill:").filter(|rest| SPECIALTY_FAMILIES.contains(rest)) {
             allocation.skill_id = format!("skill:{family}_untrained");
+            moved_to.push(allocation.skill_id.clone());
         }
     }
+    let mut merged: Vec<SkillAllocation> = Vec::new();
+    for allocation in input.chosen.skill_allocations.drain(..) {
+        match merged.iter_mut().find(|held| held.skill_id == allocation.skill_id && moved_to.contains(&held.skill_id)) {
+            Some(held) => held.ranks = held.ranks.saturating_add(allocation.ranks),
+            None => merged.push(allocation),
+        }
+    }
+    input.chosen.skill_allocations = merged;
 }
 
 /// The trait and drawback modifier on each [`SHEET_SKILL_IDS`] skill the character can use, and on
@@ -1566,6 +1578,26 @@ mod sheet_skill_trait_modifier_tests {
         super::family_ranks_to_one_specialty(&mut input);
         let ids: Vec<&str> = input.chosen.skill_allocations.iter().map(|allocation| allocation.skill_id.as_str()).collect();
         assert_eq!(ids, vec!["skill:profession_untrained", "skill:perform_sing", "skill:perform_sing", "skill:climb"]);
+    }
+
+    /// A save holding ranks on both the family id and its untrained record ends with one allocation,
+    /// the ranks summed, so the rank cap reads the sum.
+    #[test]
+    fn an_old_family_rank_merges_into_a_held_untrained_record_and_the_cap_reads_the_sum() {
+        let mut input = fighter(&[]);
+        input.chosen.skill_allocations = [("skill:perform", 2), ("skill:climb", 1), ("skill:perform_untrained", 3)]
+            .iter()
+            .map(|(id, ranks)| SkillAllocation { skill_id: (*id).to_owned(), ranks: *ranks })
+            .collect();
+        super::family_ranks_to_one_specialty(&mut input);
+        let held: Vec<(&str, u8)> = input.chosen.skill_allocations.iter().map(|allocation| (allocation.skill_id.as_str(), allocation.ranks)).collect();
+        assert_eq!(held, vec![("skill:perform_untrained", 5), ("skill:climb", 1)]);
+        let totals = super::allocate_skill_ranks(&input);
+        assert!(
+            totals.diagnostics.iter().any(|d| d.message.starts_with("skill:perform_untrained allocated 5 ranks exceeds")),
+            "a level 1 fighter's 5 ranks break a cap: {:?}",
+            totals.diagnostics
+        );
     }
 }
 
