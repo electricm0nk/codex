@@ -2376,7 +2376,7 @@ mod resiliency_talent_tests {
 }
 
 
-/// STC-47 batch 1 (A1, granted feats; operator answer Q2, decisions §7.11): a feat a held record
+/// Granted feats (operator answer Q2): a feat a held record
 /// grants (a class level's feature, a worn item) is a `feat.granted.<f>` row whose words name its
 /// source. It is never added to the chosen feats.
 #[cfg(test)]

@@ -939,7 +939,7 @@ pub const TOTAL_PART_ROW_IDS: [&str; 7] = [
     "initiative.bonus",
 ];
 
-/// STC-47 (total-parts): the misc part of each total PCGen prints apart, from the totals already in
+/// Total parts: the misc part of each total PCGen prints apart, from the totals already in
 /// `explanations`: a save's misc is the total less its base save (PCGen's `CHECK.n.MISC`, ability
 /// included); an attack's misc is the total less base attack, the ability (Strength melee, Dexterity
 /// ranged) and size; initiative's misc and bonus are the total less Dexterity. A total not stated
@@ -1043,8 +1043,10 @@ pub fn two_weapon_attack_penalties(off_hand_light: bool, two_weapon_fighting: bo
 /// Compute the baseline melee attack bonus and armor class from what is in hand and worn, or block
 /// the claim on what this path has no number for (`unmet_combat_posture_conditions`).
 ///
-/// This is intentionally not a combat engine. Melee is the first melee weapon in hand's, or base
-/// attack, Strength and size with none; Armor Class reads a worn Chain Shirt, or no armor.
+/// This is intentionally not a combat engine. Melee is base attack, Strength and size with no
+/// weapon term (ruling Q-E1.7-1: a weapon's Focus, Weapon Training, finesse and proficiency stay on
+/// its own line, `combat.weapon_attack_bonus.<weapon>`), the line the sheet prints; Armor Class reads
+/// a worn Chain Shirt, or no armor.
 pub(super) fn compute_combat_baseline(
     input: &CharacterInput,
     ability_modifiers: &AbilityModifiers,
@@ -1073,16 +1075,12 @@ pub(super) fn compute_combat_baseline(
     // unknown-race diagnostic four times for the same single unknown.
     let size = combat_size_modifiers(input, diagnostics);
 
-    // Baseline melee attack bonus: BAB + the governing ability + the weapon in hand's Weapon Focus
-    // and Weapon Training (from level 5, Heavy Blades). Power Attack is selected but inactive,
-    // contributing 0.
+    // Baseline melee attack bonus: BAB + Strength + size, no weapon term (ruling Q-E1.7-1). Power
+    // Attack is selected but inactive, contributing 0.
     let level = supported_fighter_level(input).unwrap_or(1);
     let strength_modifier = ability_modifiers.strength;
     let in_hand = melee_weapon_in_hand(input);
-    let attack_ability_modifier =
-        in_hand.map_or(strength_modifier, |(_, weapon)| melee_attack_ability_modifier(input, weapon, ability_modifiers));
-    let focus_bonus = in_hand.map_or(0, |(_, weapon)| weapon_focus_bonus_for(input, weapon.key));
-    let weapon_training_bonus = in_hand.map_or(0, |(_, weapon)| weapon_training_bonus_for(input, weapon, level));
+    let attack_ability_modifier = strength_modifier;
     // v0.6 alpha swarm, risks item 8: Bard Inspire Courage's competence
     // bonus on attack rolls applies here -- class-ownership-gated by
     // `active_bard_inspire_courage_attack_bonus` construction, 0 for every
@@ -1127,16 +1125,10 @@ pub(super) fn compute_combat_baseline(
     // and Inquisitor (`apg_abilities_globalvar.lst:340`,
     // `CATEGORY=Class|Inquisitor.MOD`) carry `AUTO:WEAPONPROF|DEITYWEAPONS` on top of
     // their listed grants: the verdict reads the character's recorded deity.
+    // Ruling Q-E1.7-1: the penalty is the weapon line's; an unknown verdict still claim-blocks the
+    // receipt, as the weapon line in hand depends on it.
     let full_verdict = in_hand.map(|(_, weapon)| character_weapon_proficiency(input, weapon));
     let proficiency_verdict = full_verdict.as_ref().and_then(WeaponProficiencyVerdict::proficient);
-    let nonproficiency_penalty = match proficiency_verdict {
-        Some(false) => WEAPON_NONPROFICIENCY_ATTACK_PENALTY,
-        Some(true) => 0,
-        // Unknown: refuse to guess in either direction. The diagnostic
-        // below claim-blocks so no number is presented as trustworthy.
-        // No weapon in hand: there is no proficiency to ask about.
-        None => 0,
-    };
     if let (Some((item_id, _)), None) = (in_hand, proficiency_verdict) {
         // SD-36 Epic F step 2: the reason is the converted-record reader's own
         // (`class_proficiency_sheet_rules`), per class -- a class with neither a
@@ -1148,13 +1140,13 @@ pub(super) fn compute_combat_baseline(
         diagnostics.push(ComputationDiagnostic {
             id: "combat.baseline_weapon_proficiency_unknown".to_owned(),
             message: format!(
-                "the baseline melee attack bonus applies PF1's \
+                "the melee weapon line in hand applies PF1's \
                  {WEAPON_NONPROFICIENCY_ATTACK_PENALTY} nonproficiency penalty only when \
                  this character's proficiency with {item_id} is actually known, \
                  and it is not: at least one class in {:?} has neither a \
                  {COMPILED_MODULE_CITATION}::crb::weapon_tables::CLASS_WEAPON_PROFICIENCIES row nor a Known \
-                 answer from the converted rule package ({reason}), so the attack total below \
-                 is NOT claimed to be correct",
+                 answer from the converted rule package ({reason}), so that weapon's attack \
+                 total is NOT claimed to be correct",
                 input
                     .chosen
                     .class_levels
@@ -1175,18 +1167,10 @@ pub(super) fn compute_combat_baseline(
     // and that doc comment is updated in the same change.
     let melee_attack_bonus = base_attack_bonus
         + attack_ability_modifier
-        + focus_bonus
         + size.armor_class_and_attack
-        + weapon_training_bonus
         + inspire_courage_attack_bonus
         + touch_of_good_attack_bonus
-        + justice_judgment_attack_bonus
-        + nonproficiency_penalty;
-    let weapon_training_detail = if weapon_training_bonus > 0 {
-        format!(" + Weapon Training (Heavy Blades) (+{weapon_training_bonus})")
-    } else {
-        String::new()
-    };
+        + justice_judgment_attack_bonus;
     let inspire_courage_detail = if inspire_courage_attack_bonus > 0 {
         format!(" + Bard Inspire Courage competence bonus (+{inspire_courage_attack_bonus})")
     } else {
@@ -1202,45 +1186,18 @@ pub(super) fn compute_combat_baseline(
     } else {
         String::new()
     };
-    // Stated explicitly rather than folded silently into the total: a
-    // player looking at a lower-than-expected attack bonus must be able to
-    // see WHY from the explanation alone.
-    let weapon_words = in_hand.map_or("no weapon in hand", |(_, weapon)| weapon.key);
-    let nonproficiency_detail = match (in_hand, proficiency_verdict) {
-        (None, _) | (_, Some(true)) => String::new(),
-        (_, Some(false)) => format!(
-            " {WEAPON_NONPROFICIENCY_ATTACK_PENALTY} nonproficiency penalty (this class has no \
-             {weapon_words} proficiency in the corpus)"
-        ),
-        (_, None) => " (nonproficiency penalty UNRESOLVED -- see \
-                 combat.baseline_weapon_proficiency_unknown)"
-            .to_owned(),
-    };
-    // Paper-sheet doctrine: a converted grant the class-level facts cannot
-    // decide is printed with its condition, never counted. Empty for every
-    // static-row class.
-    let nonproficiency_detail = format!(
-        "{nonproficiency_detail}{}",
-        full_verdict.as_ref().map(WeaponProficiencyVerdict::printed_detail).unwrap_or_default()
-    );
-
     let class_label = class_summary_label(input);
-    let ability_words = if attack_ability_modifier == strength_modifier { "Strength" } else { "Dexterity" };
-    let (weapon_heading, focus_detail) = match in_hand {
-        Some((_, weapon)) if focus_bonus != 0 => {
-            (format!("for the {}", weapon.key), format!(" + Weapon Focus ({}) (+{focus_bonus})", weapon.key))
-        }
-        Some((_, weapon)) => (format!("for the {}", weapon.key), String::new()),
-        None => (format!("with {weapon_words}"), String::new()),
-    };
+    // Paper-sheet doctrine: a converted grant the class-level facts cannot decide is printed with its
+    // condition, never counted. Empty for every static-row class.
+    let proficiency_detail = full_verdict.as_ref().map(WeaponProficiencyVerdict::printed_detail).unwrap_or_default();
     explanations.push(ComputationExplanation {
         id: "combat.baseline_melee_attack_bonus".to_owned(),
         value: melee_attack_bonus,
         detail: format!(
-            "Baseline melee attack bonus {weapon_heading}: {class_label} base attack bonus (+{base_attack_bonus}) \
-             + {ability_words} modifier (+{attack_ability_modifier}){focus_detail} \
+            "Baseline melee attack bonus, no weapon (ruling Q-E1.7-1: a weapon's own terms are on its line): \
+             {class_label} base attack bonus (+{base_attack_bonus}) + Strength modifier (+{attack_ability_modifier}) \
              + {} size modifier ({:+}, PF1 Table 8-1 -- attack rolls take the same size modifier as Armor Class)\
-             {weapon_training_detail}{inspire_courage_detail}{touch_of_good_detail}{justice_judgment_detail}{nonproficiency_detail}; \
+             {inspire_courage_detail}{touch_of_good_detail}{justice_judgment_detail}{proficiency_detail}; \
              Power Attack is selected but inactive (+0) = {melee_attack_bonus}",
             size.label, size.armor_class_and_attack
         ),
@@ -1992,27 +1949,27 @@ mod weapon_proficiency_feat_tests {
             .map(|e| e.value)
     }
 
-    /// The headline interaction the slice exists to prove: Martial Weapon
-    /// Proficiency naming the Longsword REMOVES the -4 nonproficiency
-    /// penalty from the shipped baseline total.
+    /// Ruling Q-E1.7-1: the melee line is base attack + Strength + size with no weapon term, so the
+    /// headless twin reads what the sheet reads. The Longsword's Weapon Focus (the Fighter) and its
+    /// -4 nonproficiency penalty (the Wizard) stay on the weapon's own line; a proficiency feat moves
+    /// that line and not the melee line.
     #[test]
-    fn martial_weapon_proficiency_removes_the_nonproficiency_penalty_from_the_baseline() {
-        let without = value(&wizard_fixture(), "combat.baseline_melee_attack_bonus")
-            .expect("the baseline total must ground for a Wizard");
-
-        let mut with = wizard_fixture();
-        with.chosen.selected_feats.push("Martial Weapon Proficiency".to_owned());
-        with.chosen
+    fn the_melee_line_is_base_attack_strength_and_size_with_no_weapon_term() {
+        let mut proficient_wizard = wizard_fixture();
+        proficient_wizard.chosen.selected_feats.push("Martial Weapon Proficiency".to_owned());
+        proficient_wizard
+            .chosen
             .selected_choices
             .push(choice("choice:martial_weapon_proficiency_target", "weapon:Longsword"));
-        let with_value = value(&with, "combat.baseline_melee_attack_bonus").expect("present");
-
-        assert_eq!(
-            with_value - without,
-            -WEAPON_NONPROFICIENCY_ATTACK_PENALTY,
-            "granting Longsword proficiency must raise the baseline by exactly 4 \
-             (was {without}, now {with_value})"
-        );
+        for input in [fixture(), wizard_fixture(), proficient_wizard] {
+            let computation = build_pilot_headless_receipt(&input).computation;
+            // The fixture's Human is Medium: size 0.
+            let line = computation.base_attack_bonus + computation.ability_modifiers.strength;
+            assert_eq!(computation.baseline_melee_attack_bonus, line, "{:?}", input.chosen.class_levels);
+            assert_eq!(value(&input, "combat.baseline_melee_attack_bonus"), Some(line));
+            let weapon = value(&input, "combat.weapon_attack_bonus.longsword").expect("the Longsword's own line");
+            assert_ne!(weapon, line, "the Longsword's Focus or penalty is on its own line: {:?}", input.chosen.class_levels);
+        }
     }
 
     /// The same removal must reach the per-weapon total, which had no
@@ -2596,7 +2553,7 @@ mod two_weapon_attack_penalty_tests {
     }
 }
 
-/// STC-47 batch 1 (A1, total-parts): the misc part beside each total PCGen prints apart (save,
+/// Total parts: the misc part beside each total PCGen prints apart (save,
 /// attack, initiative), derived from the totals already stated, so a part cannot drift from its total.
 #[cfg(test)]
 mod total_part_rows_tests {
