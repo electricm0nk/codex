@@ -769,6 +769,13 @@
     ],
     "rules": []
   },
+  "dire_corby_choice": {
+    "member_pool": "internal",
+    "any_tags": [
+      "DireCorbyChoice"
+    ],
+    "rules": []
+  },
   "disciple_of_the_raging_sea_feat_or_rage_power": {
     "member_pool": "special_ability",
     "any_tags": [
@@ -1305,6 +1312,13 @@
     ],
     "rules": []
   },
+  "nixie_choice": {
+    "member_pool": "internal",
+    "any_tags": [
+      "NixieChoice"
+    ],
+    "rules": []
+  },
   "noral_additional_language": {
     "member_pool": "special_ability",
     "any_tags": [],
@@ -1338,6 +1352,13 @@
     "member_pool": "internal",
     "any_tags": [
       "Outsider Plane Choice"
+    ],
+    "rules": []
+  },
+  "phantom_size": {
+    "member_pool": "internal",
+    "any_tags": [
+      "Phantom Size"
     ],
     "rules": []
   },
@@ -1462,6 +1483,13 @@
     ],
     "rules": []
   },
+  "ruinous_revivification": {
+    "member_pool": "special_ability",
+    "any_tags": [],
+    "rules": [
+      "bestiary_3\u003amonster_ability\u003agraveknight_ruinous_revivification"
+    ]
+  },
   "samurai_expertise": {
     "member_pool": "special_ability",
     "any_tags": [],
@@ -1528,6 +1556,13 @@
     "rules": [
       "ultimate_combat\u003aclass_feature\u003asiege_school_display"
     ]
+  },
+  "size": {
+    "member_pool": "internal",
+    "any_tags": [
+      "Size"
+    ],
+    "rules": []
   },
   "slotted_ioun_rule": {
     "member_pool": "special_ability",

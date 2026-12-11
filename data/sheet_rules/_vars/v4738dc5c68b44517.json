@@ -1,0 +1,1 @@
+{"var":"v4738dc5c68b44517","label":"Dragon LVL","declared_by":["bestiary:class:dragon"],"contributions":[{"rule_id":"bestiary:class:dragon","expr":{"ClassLevel":"dragon"},"when":"Always"}],"provenance":{}}

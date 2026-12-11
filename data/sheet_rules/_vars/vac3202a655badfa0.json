@@ -1,1 +1,1 @@
-{"var":"vac3202a655badfa0","label":"Phantom Skill Rank Bonus","declared_by":[],"contributions":[],"provenance":{"outside_corpus_rows":["pathfinder/paizo/roleplaying_game/occult_adventures/oa_abilities_race.lst:33"]}}
+{"var":"vac3202a655badfa0","label":"Phantom Skill Rank Bonus","declared_by":["occult_adventures:internal_flag:racial_traits_phantom"],"contributions":[{"rule_id":"occult_adventures:internal_flag:racial_traits_phantom","expr":{"Max":[{"Const":1},{"Div":["HitDice",{"Const":2}]}]},"when":"Always"}],"provenance":{}}
