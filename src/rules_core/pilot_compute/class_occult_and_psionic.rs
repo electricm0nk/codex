@@ -763,26 +763,42 @@ pub(super) fn is_supported_multiclass_mix(input: &CharacterInput) -> bool {
         && multiclass_fold::multiclass_mix_rejections(input).is_empty()
 }
 
-/// STC-47 E5.1: the claim-blocking diagnostic a Monster-tagged class gets when the character's
-/// race does not grant it at exactly this level (its racial hit dice). The class is known, so
-/// `class_chassis.unsupported` stands down for it, as for a prestige class alone.
+/// The claim-blocking diagnostic a Monster-tagged class gets when the character's race may not
+/// hold it at this level: neither the race's racial hit dice at exactly their count, nor a class
+/// whose record names this race. The class is known, so `class_chassis.unsupported` stands down
+/// for it, as for a prestige class alone.
 pub(crate) const MONSTER_CLASS_NOT_GRANTED_DIAGNOSTIC_ID: &str = "class_chassis.monster_class_not_granted";
 
-/// The words of [`MONSTER_CLASS_NOT_GRANTED_DIAGNOSTIC_ID`] for `class_id` at `level`.
+/// The words of [`MONSTER_CLASS_NOT_GRANTED_DIAGNOSTIC_ID`] for `class_id` at `level`: the race the
+/// class's record requires when it names one, else the racial hit dice rule.
 pub(crate) fn monster_class_not_granted_message(input: &CharacterInput, class_id: &str, level: u8) -> String {
-    let granted = super::class_chassis_sheet_rules::racial_class_level(&input.chosen.race_id)
-        .map_or("grants no racial hit dice".to_owned(), |(class, n)| format!("grants {class} {n}"));
-    format!(
-        "{class_id} {level}: a monster class is held only as a race's racial hit dice, at the count \
-         the race's record states; {} {granted}, so no chassis values were computed",
-        input.chosen.race_id
-    )
+    let race_id = &input.chosen.race_id;
+    let racial = super::class_chassis_sheet_rules::racial_class_level(race_id);
+    match generic_class_chassis::prerace(class_id) {
+        Some(race) if racial.as_ref().is_none_or(|(held, _)| held != class_id) => {
+            if generic_class_chassis::prerace_admits(race_id, class_id) {
+                format!("{class_id} {level}: its record has no row at this level, so no chassis values were computed")
+            } else {
+                format!(
+                    "{class_id} {level}: its record admits only the race {race}; {race_id} is not that race, so no \
+                     chassis values were computed"
+                )
+            }
+        }
+        _ => {
+            let granted = racial.map_or("grants no racial hit dice".to_owned(), |(class, n)| format!("grants {class} {n}"));
+            format!(
+                "{class_id} {level}: a monster class is held only as a race's racial hit dice, at the count \
+                 the race's record states; {race_id} {granted}, so no chassis values were computed"
+            )
+        }
+    }
 }
 
-/// Whether `class_id` at `level` is a Monster-tagged class the character's race does not grant.
+/// Whether `class_id` at `level` is a Monster-tagged class the character's race may not hold there.
 pub(crate) fn monster_class_not_granted(input: &CharacterInput, class_id: &str, level: u8) -> bool {
     generic_class_chassis::monster_record(class_id).is_some()
-        && generic_class_chassis::resolve_racial(&input.chosen.race_id, class_id, level).is_none()
+        && generic_class_chassis::resolve_monster(&input.chosen.race_id, class_id, level).is_none()
 }
 
 /// SD-36 Epic F2b: the claim-blocking diagnostic a prestige class as a
@@ -1121,9 +1137,9 @@ pub(super) fn compute_class_chassis(
         });
         Some((base_attack_bonus, base_saves))
     } else if let Some(row) = generic_class_chassis::resolve(&class_level.class_id, class_level.level)
-        .or_else(|| generic_class_chassis::resolve_racial(&input.chosen.race_id, &class_level.class_id, class_level.level))
+        .or_else(|| generic_class_chassis::resolve_monster(&input.chosen.race_id, &class_level.class_id, class_level.level))
     {
-        // STC-47 E5.1: also a Monster-typed class held as the race's racial hit dice.
+        // Also a Monster-typed class its race may hold (`generic_class_chassis::resolve_monster`).
         // SD-36 Epic F2a: the LAST chassis arm. Its population now also covers
         // `core_rulebook`/`advanced_players_guide` (122 classes); every base class
         // a bespoke arm above owns is dispatched there first, so what this arm

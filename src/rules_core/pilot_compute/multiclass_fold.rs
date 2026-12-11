@@ -395,7 +395,7 @@ pub fn mix_blocker_summary(id: &str) -> String {
         SAVE_SHAPE_UNKNOWN => "no source states this class's save progressions".to_owned(),
         MULTICLASS_CLASS_UNSUPPORTED => "no class chassis at this class level".to_owned(),
         PRESTIGE_REQUIRES_BASE_CLASS_LEVELS_DIAGNOSTIC_ID => PRESTIGE_REQUIRES_BASE_CLASS_LEVELS_MESSAGE.to_owned(),
-        MONSTER_CLASS_NOT_GRANTED_DIAGNOSTIC_ID => "a monster class is held only as a race's racial hit dice".to_owned(),
+        MONSTER_CLASS_NOT_GRANTED_DIAGNOSTIC_ID => "a monster class only the race it names may hold: its racial hit dice, or its own class".to_owned(),
         other => other.to_owned(),
     }
 }

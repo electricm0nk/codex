@@ -9908,9 +9908,27 @@ pub fn build_level_up_class_options(input: &CharacterInput) -> Result<LevelUpCla
         input.chosen.class_levels.iter().find(|held| held.class_id == class_id).map(|held| held.level)
     };
 
+    // A monster class whose record names this character's race (a naga's own naga class): offered to
+    // that race only, beside the roster's classes; the census does not hold it.
+    let race_named = codex::rules_core::pilot_compute::class_chassis_sheet_rules::race_named_classes(&input.chosen.race_id);
+    let race_named_option = |(class_id, label, max_level): &(String, String, u8), current_level: u8| LevelUpClassOptionDto {
+        class_id: class_id.clone(),
+        label: label.clone(),
+        family: "monster".to_owned(),
+        family_label: "Monster classes".to_owned(),
+        current_level,
+        next_level: current_level + 1,
+        max_level: *max_level,
+        blocker: level_up_blocker(input, class_id),
+    };
+
     for held in &input.chosen.class_levels {
         let Some(entry) = census.get(&held.class_id) else {
-            response.diagnostics.push(format!("{}: held, but not a census class; its max level is unknown", held.class_id));
+            match race_named.iter().find(|(class_id, ..)| *class_id == held.class_id) {
+                Some(class) if held.level < class.2 => response.advance.push(race_named_option(class, held.level)),
+                Some(class) => response.diagnostics.push(format!("{}: at its max class level {}", held.class_id, class.2)),
+                None => response.diagnostics.push(format!("{}: held, but not a census class; its max level is unknown", held.class_id)),
+            }
             continue;
         };
         if held.level >= entry.max_level {
@@ -9944,6 +9962,7 @@ pub fn build_level_up_class_options(input: &CharacterInput) -> Result<LevelUpCla
             blocker: level_up_blocker(input, &class.class_id),
         })
         .collect();
+    response.add_base.extend(race_named.iter().filter(|(class_id, ..)| held_level(class_id).is_none()).map(|class| race_named_option(class, 0)));
 
     let package = sheet_rule_package().as_ref().map_err(|reason| format!("prestige entry requirements unavailable: {reason}"))?;
     let base = compute_pilot_base_chassis(input);

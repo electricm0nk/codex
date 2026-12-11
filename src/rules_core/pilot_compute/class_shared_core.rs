@@ -3803,7 +3803,7 @@ pub(super) fn is_supported_generic_class_family_single_class(input: &CharacterIn
         return false;
     }
     generic_class_chassis::resolve(&class_level.class_id, class_level.level)
-        .or_else(|| generic_class_chassis::resolve_racial(&input.chosen.race_id, &class_level.class_id, class_level.level))
+        .or_else(|| generic_class_chassis::resolve_monster(&input.chosen.race_id, &class_level.class_id, class_level.level))
         .is_some()
 }
 

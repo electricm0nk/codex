@@ -475,7 +475,7 @@ pub fn hit_die_from_package(class_slug: &str) -> Option<(u8, String)> {
     read(class_slug).or_else(|| read(package.base_class_of(class_slug)?))
 }
 
-/// STC-47 E5.1: a race's racial hit dice as its converted record states them
+/// A race's racial hit dice as its converted record states them
 /// ([`RACIAL_HIT_DICE_FACT`]): `(class rule id, n)`, `n` levels of that Monster-typed class.
 /// `race_id` is a `race:<key>` token or a bare key; the record is the one of that slug in kind
 /// `race`, else in kind `monster`: the first of the two whose record states the fact (a slug both
@@ -496,15 +496,25 @@ pub fn racial_hit_dice(race_id: &str) -> Option<(String, u8)> {
     })
 }
 
-/// STC-47 E5.1: the class level a character of `race_id` holds for its racial hit dice --
+/// The class level a character of `race_id` holds for its racial hit dice --
 /// `("class:<slug>", n)` -- only when the engine's chassis gate accepts it: the record states
 /// the fact, the class is a Monster-tagged class record, and that record has a row at `n`.
 /// The one predicate creation, the race roster and the chassis share.
 pub fn racial_class_level(race_id: &str) -> Option<(String, u8)> {
     let (class_rule, n) = racial_hit_dice(race_id)?;
     let class_id = format!("class:{}", crate::rules_core::sheet_rule::split_rule_id(&class_rule).2);
-    super::generic_class_chassis::resolve_racial(race_id, &class_id, n)?;
+    super::generic_class_chassis::resolve_monster(race_id, &class_id, n)?;
     Some((class_id, n))
+}
+
+/// The Monster-typed classes a character of `race_id` may take level by level, as
+/// `("class:<slug>", display name, max level)`: each class whose record names this race and is not
+/// the race's racial hit dice (a naga's own naga class). The level-up picker offers these.
+pub fn race_named_classes(race_id: &str) -> Vec<(String, String, u8)> {
+    super::generic_class_chassis::race_named_classes(race_id)
+        .into_iter()
+        .map(|record| (format!("class:{}", record.slug), record.display_name.clone(), record.max_level))
+        .collect()
 }
 
 /// Builds one class's chassis from its converted rule file's rows, or `None`

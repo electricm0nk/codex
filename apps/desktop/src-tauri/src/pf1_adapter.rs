@@ -1811,34 +1811,42 @@ mod tests {
     /// class-list switch does not lift it, and a `spells_known:<class>:1` grant admits it as the
     /// class's own spell. The Psychic Detective is an Investigator holding the archetype whose record
     /// carries `TEMPLATE:Psychic Detective` (the oracle gives the class no chassis of its own).
-    /// Guardian Naga, Spirit Naga and Sorcerer/Cleric (Arcane) are host-only classes (a naga race, a
-    /// creature kit) whose hub path waits on the operator's ruling; their rule is
-    /// `class_casting_tables`' own test.
+    /// Guardian Naga and Spirit Naga are classes only their own naga race may take: that naga holds
+    /// its racial hit dice first, then the class levels. Sorcerer/Cleric (Arcane), a creature kit's
+    /// class, waits on the operator's ruling; its rule is `class_casting_tables`' own test.
     #[test]
     fn a_spell_past_the_known_count_of_a_tabled_caster_is_refused_the_class_list_switch_does_not_lift_it_and_a_spells_known_grant_does() {
         use crate::character_custom::{load_character_custom_at_root, save_character_custom_at_root, CustomGrantDto};
         use codex::rules_core::rules_catalog::class_spell_levels::class_spell_list_entries;
         const AT: &str = "2026-12-05T00:00:00Z";
         // (caster, the class the character takes, the archetype that makes it the caster, the class
-        // level its table first opens 1st-level spells at: the Medium's at 4).
-        for (slug, host, archetype, level) in [
-            ("summoner", "summoner", None, 1),
-            ("medium", "medium", None, 4),
-            ("mesmerist", "mesmerist", None, 1),
-            ("occultist", "occultist", None, 1),
-            ("psychic", "psychic", None, 1),
-            ("spiritualist", "spiritualist", None, 1),
-            ("psychic_detective", "investigator", Some("occult_adventures:class_feature:investigator_archetype_psychic_detective"), 1),
+        // level its table first opens 1st-level spells at: the Medium's at 4, the race when it is
+        // not a Human).
+        for (slug, host, archetype, level, race) in [
+            ("summoner", "summoner", None, 1, None),
+            ("medium", "medium", None, 4, None),
+            ("mesmerist", "mesmerist", None, 1, None),
+            ("occultist", "occultist", None, 1, None),
+            ("psychic", "psychic", None, 1, None),
+            ("spiritualist", "spiritualist", None, 1, None),
+            ("psychic_detective", "investigator", Some("occult_adventures:class_feature:investigator_archetype_psychic_detective"), 1, None),
+            ("guardian_naga", "guardian_naga", None, 12, Some("race:naga (guardian)")),
+            ("spirit_naga", "spirit_naga", None, 10, Some("race:naga (spirit)")),
         ] {
             let class_id = format!("class:{slug}");
             let root = tempdir(&format!("known-count-{slug}"));
             let mut envelope = seed_envelope(&format!("known-count-{slug}"), level);
             let request = CreateCharacterRequest {
+                race_id: race.unwrap_or("race:human").to_owned(),
                 class_id: format!("class:{host}"),
                 ability_scores: AbilityScoresDto { strength: 16, dexterity: 16, constitution: 16, intelligence: 16, wisdom: 16, charisma: 16 },
                 ..request_for(&format!("known-count-{slug}"), level)
             };
             envelope.character_input = compose_character_input(&request);
+            // A monster race holds its racial hit dice first, as creation gives them.
+            if let Some((racial_class, hit_dice)) = race.and_then(codex::rules_core::pilot_compute::class_chassis_sheet_rules::racial_class_level) {
+                envelope.character_input.chosen.class_levels.insert(0, CharacterClassLevel { class_id: racial_class, level: hit_dice });
+            }
             SavedCharacterStore::save(&envelope, &root).expect("save");
             if let Some(archetype) = archetype {
                 let response = crate::abilities::add_ability_selection_at_root(&root, "archetype", archetype, AT).expect("the archetype add runs");
@@ -1881,6 +1889,61 @@ mod tests {
             assert_eq!(held(&spell), vec![(class_id.clone(), AcquisitionMode::Known)], "{slug}: held as the class's own known spell");
             std::fs::remove_dir_all(&root).ok();
         }
+    }
+
+    /// A monster class whose record names the one race that may take it (Guardian Naga: the Naga
+    /// (Guardian)) is refused to every other race, alone, beside a Fighter level or beside another
+    /// naga's racial hit dice, with that race named. Its own naga takes it beside its racial hit
+    /// dice, on the class record's row, and the level-up picker offers it to that naga only.
+    #[test]
+    fn a_monster_class_is_refused_to_a_race_its_prerace_does_not_name() {
+        use codex::rules_core::pilot_compute::class_chassis_sheet_rules;
+        use codex::rules_core::pilot_compute::{compute_pilot_base_chassis, level_up_mix_blocker};
+        const NOT_GRANTED: &str = "class_chassis.monster_class_not_granted";
+        const GUARDIAN: &str = "class:guardian_naga";
+        let input_of = |race: &str, levels: &[(&str, u8)]| -> CharacterInput {
+            let mut input = compose_character_input(&CreateCharacterRequest { race_id: race.to_owned(), ..request_for("prerace", 1) });
+            input.chosen.class_levels =
+                levels.iter().map(|(class_id, level)| CharacterClassLevel { class_id: (*class_id).to_owned(), level: *level }).collect();
+            input
+        };
+
+        for (race, levels) in [
+            ("race:human", &[(GUARDIAN, 1)][..]),
+            ("race:human", &[("class:fighter", 1), (GUARDIAN, 1)][..]),
+            ("race:naga (spirit)", &[("class:aberration", 10), (GUARDIAN, 1)][..]),
+        ] {
+            let base = compute_pilot_base_chassis(&input_of(race, levels));
+            let refusal = base.diagnostics.iter().find(|d| d.id == NOT_GRANTED);
+            assert!(
+                refusal.is_some_and(|d| d.claim_blocking && d.message.contains("bestiary:monster:naga_guardian")),
+                "{race} {levels:?}: refused, naming the race the record requires: {:?}",
+                base.diagnostics
+            );
+        }
+        let mut leveled = input_of("race:human", &[("class:fighter", 1)]);
+        apply_level_up(&mut leveled, GUARDIAN);
+        let blocker = level_up_mix_blocker(&leveled, GUARDIAN).expect("the level-up into it is refused");
+        assert_eq!(blocker.id, NOT_GRANTED, "{blocker:?}");
+
+        // Its own naga: Aberration 12 (base attack 9) and Guardian Naga 4 (the record's row, x3/4: 3).
+        let base = compute_pilot_base_chassis(&input_of("race:naga (guardian)", &[("class:aberration", 12), (GUARDIAN, 4)]));
+        assert!(!base.diagnostics.iter().any(|d| d.claim_blocking && d.id.starts_with("class_chassis")), "{:?}", base.diagnostics);
+        let row = class_chassis_sheet_rules::record("bestiary", "guardian_naga").and_then(|record| record.row_at(4)).expect("a row at 4");
+        assert_eq!(row.base_attack_bonus, 3, "x3/4 of 4, by hand");
+        assert_eq!(base.base_attack_bonus, 9 + row.base_attack_bonus);
+
+        let offered = |input: &CharacterInput| {
+            crate::character_hub::build_level_up_class_options(input)
+                .expect("options")
+                .add_base
+                .into_iter()
+                .find(|option| option.class_id == GUARDIAN)
+        };
+        let option = offered(&input_of("race:naga (guardian)", &[("class:aberration", 12)])).expect("offered to its naga");
+        assert_eq!(option.blocker, None, "{option:?}");
+        assert_eq!(offered(&input_of("race:human", &[("class:fighter", 1)])), None, "not offered to a Human");
+        assert_eq!(offered(&input_of("race:naga (spirit)", &[("class:aberration", 10)])), None, "not offered to the other naga");
     }
 
     /// A psionic class's count of powers known is the engine's `<class>_manifesting.powers_known` row:
@@ -2068,7 +2131,7 @@ mod tests {
         );
         assert_eq!(cmb, 2, "CMB: BAB +1 + STR +2 + special size -1");
         assert_eq!(cmd, 16, "CMD: 10 + BAB +1 + STR +2 + DEX +4 + special size -1");
-        assert_eq!(melee, 4, "melee: BAB +1 + STR +2 + size +1, no weapon term (ruling Q-E1.7-1: Weapon Focus is the weapon line's)");
+        assert_eq!(melee, 4, "melee: BAB +1 + STR +2 + size +1, no weapon term (Weapon Focus is the weapon line's)");
     }
 
     /// The sheet's melee and ranged lines (base attack, ability, size; no weapon term)
@@ -2099,7 +2162,7 @@ mod tests {
         assert_eq!(flat_footed, 14);
         assert_eq!(cmb, 3);
         assert_eq!(cmd, 17);
-        assert_eq!(melee, 3, "BAB +1 + STR +2, no weapon term (ruling Q-E1.7-1)");
+        assert_eq!(melee, 3, "BAB +1 + STR +2, no weapon term");
     }
 
     /// SD-27 `decisions.md §28`, the flat-footed defect, closed end to end on

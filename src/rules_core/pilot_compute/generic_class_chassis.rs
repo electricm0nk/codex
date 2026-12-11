@@ -181,9 +181,9 @@ pub(crate) fn record(class_id_str: &str) -> Option<&'static ClassChassis> {
     generic_class_records().get(class_id_str.strip_prefix("class:")?)
 }
 
-/// STC-47 E5.1: every Monster-typed class record in every book with a `class/` folder, keyed by
-/// slug (supersession as above). A separate population: [`covered_classes`] and the conventional
-/// map do not see it, so a monster class is never a free pick.
+/// Every Monster-typed class record in every book with a `class/` folder, keyed by slug
+/// (supersession as above). A separate population: [`covered_classes`] and the conventional map do
+/// not see it, so a monster class is never a free pick.
 fn monster_class_records() -> &'static BTreeMap<String, ClassChassis> {
     static TABLE: OnceLock<BTreeMap<String, ClassChassis>> = OnceLock::new();
     TABLE.get_or_init(|| {
@@ -207,13 +207,57 @@ pub(crate) fn monster_record(class_id_str: &str) -> Option<&'static ClassChassis
     monster_class_records().get(class_id_str.strip_prefix("class:")?)
 }
 
-/// STC-47 E5.1: the chassis row of a Monster-typed class held as the race's racial hit dice --
-/// only when the held race's converted record states exactly this class at exactly this level
-/// ([`class_chassis_sheet_rules::racial_hit_dice`]). Any other holder or count resolves nothing.
-pub(crate) fn resolve_racial(race_id: &str, class_id_str: &str, level: u8) -> Option<GenericChassisRow> {
+/// The rule id of the one race a Monster-typed class's record admits (its `applies` holds that
+/// `Race`, the record's race prerequisite), or `None` when the record names no race.
+pub(crate) fn prerace(class_id_str: &str) -> Option<String> {
+    use crate::rules_core::sheet_rule::{Applies, Holdable};
+    fn race_of(applies: &Applies) -> Option<&str> {
+        match applies {
+            Applies::Holds { what: Holdable::Race(id), .. } => Some(id),
+            Applies::All(all) => all.iter().find_map(race_of),
+            _ => None,
+        }
+    }
     let record = monster_record(class_id_str)?;
-    let (class_rule, hit_dice) = class_chassis_sheet_rules::racial_hit_dice(race_id)?;
-    if class_rule != format!("{}:class:{}", record.book, record.slug) || hit_dice != level {
+    let package = crate::rules_core::sheet_rule_package::package().as_ref().ok()?;
+    race_of(&package.rule(&format!("{}:class:{}", record.book, record.slug))?.applies).map(str::to_owned)
+}
+
+/// Whether `race_id` (`race:<key>`) is the race [`prerace`] names for `class_id_str`, matched by
+/// slug as [`class_chassis_sheet_rules::racial_hit_dice`] matches a race to its record.
+pub(crate) fn prerace_admits(race_id: &str, class_id_str: &str) -> bool {
+    use crate::rules_core::sheet_rule::{slug, split_rule_id};
+    let key = race_id.trim();
+    prerace(class_id_str).is_some_and(|race| split_rule_id(&race).2 == slug(key.strip_prefix("race:").unwrap_or(key)))
+}
+
+/// The Monster-typed class records a character of `race_id` may take level by level: each whose
+/// record names this race ([`prerace_admits`]) and is not the race's racial hit dice.
+pub(crate) fn race_named_classes(race_id: &str) -> Vec<&'static ClassChassis> {
+    let racial = class_chassis_sheet_rules::racial_hit_dice(race_id).map(|(class_rule, _)| class_rule);
+    monster_class_records()
+        .iter()
+        .filter(|(slug, record)| {
+            racial.as_deref() != Some(format!("{}:class:{}", record.book, record.slug).as_str())
+                && prerace_admits(race_id, &format!("class:{slug}"))
+        })
+        .map(|(_, record)| record)
+        .collect()
+}
+
+/// The chassis row of a Monster-typed class a character of `race_id` may hold at `level`, read
+/// from the class record. Two ways in: the class is the race's racial hit dice, held only at
+/// exactly the count the race's record states ([`class_chassis_sheet_rules::racial_hit_dice`]); or
+/// the class's record names this race ([`prerace_admits`]) and is not its racial hit dice, so it
+/// is taken level by level like any class. Any other holder or count resolves nothing.
+pub(crate) fn resolve_monster(race_id: &str, class_id_str: &str, level: u8) -> Option<GenericChassisRow> {
+    let record = monster_record(class_id_str)?;
+    let racial = class_chassis_sheet_rules::racial_hit_dice(race_id);
+    let admitted = match &racial {
+        Some((class_rule, hit_dice)) if *class_rule == format!("{}:class:{}", record.book, record.slug) => *hit_dice == level,
+        _ => prerace_admits(race_id, class_id_str),
+    };
+    if !admitted {
         return None;
     }
     let row = record.row_at(level)?;
