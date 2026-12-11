@@ -17,6 +17,18 @@
       {
         "key": "BASEITEM",
         "value": "Chainmail (Base)"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Material ~ Steel.Special Ability ~ +3 ~ Armor.Special Ability ~ Enhancement Cost|13100"
+      },
+      {
+        "key": "MAXDEX",
+        "value": "8"
+      },
+      {
+        "key": "SPELLFAILURE",
+        "value": "15"
       }
     ]
   },

@@ -1344,8 +1344,15 @@ fn weapon_enhancement_of(record: &EquipmentRecord) -> Option<WeaponEnhancementBo
             continue;
         }
 
+        // A chain typed other than Enhancement (the archery bracers' Proficiency and Competence
+        // chains) is a typed bonus of its own, carried by the item's sheet rules, not the weapon's.
+        let other_type = qualifiers
+            .iter()
+            .filter_map(|q| q.strip_prefix("TYPE="))
+            .any(|t| !t.eq_ignore_ascii_case("Enhancement"));
         if let Some(name) = subject.and_then(|s| s.strip_prefix("WEAPONPROF="))
             && !name.starts_with("TYPE.")
+            && !other_type
             && is_roll_shape
             && qualifiers.len() >= 3
             && let Ok(bonus_value) = qualifiers[2].parse::<i16>()
@@ -2707,6 +2714,50 @@ mod price_tests {
             is_record_start: true,
             diagnostics: Vec::new(),
         }
+    }
+
+    /// A `WEAPONPROF=<weapon>` chain typed other than Enhancement is no enhancement of the weapon:
+    /// the Greater Bracers of Archery (`cr_equip_magic_items.lst`) state a +4 Proficiency (when not
+    /// proficient) and a +2 Competence (when proficient) for each of two bows, and summing them read
+    /// +12 to hit, scoped to the last bow named. Enhancement-typed and untyped chains are kept.
+    #[test]
+    fn a_weapon_bonus_typed_other_than_enhancement_is_not_the_weapons_enhancement() {
+        let bracers = equipment_record_to_corpus(&eqmod_record(
+            &[("KEY", "Bracers of Archery (Greater)")],
+            &[
+                &["WEAPONPROF=Longbow", "TOHIT", "4", "!PREWEAPONPROF:1,Longbow", "TYPE=Proficiency"],
+                &["WEAPONPROF=Shortbow", "TOHIT", "4", "!PREWEAPONPROF:1,Shortbow", "TYPE=Proficiency"],
+                &["WEAPONPROF=Longbow", "TOHIT", "2", "PREWEAPONPROF:1,Longbow", "TYPE=Competence"],
+                &["WEAPONPROF=Longbow", "DAMAGE", "1", "PREWEAPONPROF:1,Longbow", "TYPE=Competence"],
+                &["WEAPONPROF=Shortbow", "TOHIT", "2", "PREWEAPONPROF:1,Shortbow", "TYPE=Competence"],
+                &["WEAPONPROF=Shortbow", "DAMAGE", "1", "PREWEAPONPROF:1,Shortbow", "TYPE=Competence"],
+            ],
+        ));
+        assert_eq!(bracers.weapon_enhancement, None);
+        let horseshoes = equipment_record_to_corpus(&eqmod_record(
+            &[("KEY", "Horseshoes of Crushing Blows +1")],
+            &[&["WEAPONPROF=Hoof", "DAMAGE,TOHIT", "1", "TYPE=Enhancement", "PREWEAPONPROF:1,Hoof"]],
+        ));
+        let hoof = horseshoes.weapon_enhancement.expect("an enhancement-typed chain is kept");
+        assert_eq!((hoof.tohit_bonus, hoof.damage_bonus, hoof.weapon_prof_scope.as_deref()), (Some(1), Some(1), Some("Hoof")));
+        let sword = equipment_record_to_corpus(&eqmod_record(&[("KEY", "Cursed Sword -2")], &[&["WEAPONPROF=Longsword", "TOHIT,DAMAGE", "-2"]]));
+        assert_eq!(sword.weapon_enhancement.and_then(|w| w.tohit_bonus), Some(-2), "an untyped chain is kept");
+    }
+
+    /// Celestial Armor (`cr_equip_arms_armor.lst:66`, `Chainmail (Base).COPY=Celestial Armor`:
+    /// `EQMOD:...Special Ability ~ +3 ~ Armor...`, `MAXDEX:8`, `SPELLFAILURE:15`; CRB "This bright
+    /// silver or gold +3 chainmail ... maximum Dexterity bonus of +8 ... arcane spell failure chance
+    /// of 15%") settles with its +3 armour modifier, its own maximum Dexterity bonus and its spell
+    /// failure, not the chainmail's.
+    #[test]
+    fn celestial_armor_settles_its_plus_three_max_dex_and_spell_failure() {
+        let path = crate::repo_root().join("data/corpus/core_rulebook/_settled/equipment.json");
+        let bundle: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(&path).expect("the settled bundle reads")).expect("parses");
+        let record = &bundle["records"]["arms_armor/celestial_armor.json"]["record"];
+        let eqmods: Vec<&str> = record["eqmod_references"].as_array().expect("a list").iter().filter_map(|v| v.as_str()).collect();
+        assert!(eqmods.iter().any(|e| e.contains("+3 ~ Armor")), "{eqmods:?}");
+        assert_eq!(record["stat_effect"]["max_dex"], serde_json::json!(8));
+        assert_eq!(record["stat_effect"]["spell_failure"].as_f64(), Some(15.0));
     }
 
     /// SD-41 E2.6: the settled terms price an item as [`equipment_price_gp`] does from the tokens

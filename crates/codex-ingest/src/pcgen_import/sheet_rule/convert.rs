@@ -20,6 +20,11 @@ use codex::rules_core::sheet_rule::*;
 
 pub const CONVERTER_VERSION: &str = "sheet_rule_convert/0.16.0";
 
+/// `Effect::FactDeclare` name on an item that multiplies a casting type's (or a class's) spells
+/// per day of one level (`BONUS:SPELLCASTMULT|TYPE=Arcane;LEVEL=1|2`, Ring of Wizardry I):
+/// `<type or class>|<spell level>|<multiplier>`.
+pub const SPELL_CAST_MULTIPLIER_FACT: &str = "SpellCastMultiplier";
+
 /// The result of converting one record.
 #[derive(Debug, Default)]
 pub struct Converted {
@@ -117,6 +122,9 @@ struct Acc {
     /// SD-37 E4.4: spell-hop lines (`internal_spell_known_grants`), kept apart from `lines` so a
     /// line numbered by `lines.len()` (`#bonus<n>`) keeps its id; appended after every other line.
     sf_spell_hop_lines: Vec<Line>,
+    /// A class's `KNOWNSPELLS:<name>` spells and its `SPELLLIST` classes (`known_spell_lines`).
+    known_spells: Vec<String>,
+    spell_lists: Vec<String>,
     /// The armour lines an item's built-in equipment modifiers lend it (`EQMOD:`), kept apart
     /// like the spell-hop lines and appended after the item's own lines, numbered there: no own
     /// line's id moves, and the order the item's rows state `EQMOD:` in does not move them.
@@ -697,6 +705,79 @@ fn sf_race_hit_points(tree: &PinnedTree, closure: &Closure) -> Result<Option<(Bo
     }
 }
 
+/// The `CLASSES:` value of a spell record: its shipped tokens, else its source row.
+fn spell_classes(tree: &PinnedTree, spell: &RecordRef) -> Vec<String> {
+    if let Some(tokens) = &spell.shipped_tokens {
+        return tokens.iter().filter(|(k, _)| k.trim() == "CLASSES").map(|(_, v)| v.clone()).collect();
+    }
+    let Some(text) = tree.file_index(&spell.rel_path).and_then(|i| tree.files[i].lines.get(spell.line.checked_sub(1)?)) else { return Vec::new() };
+    super::closure::tokenize_row(text).1.into_iter().filter(|(k, _)| k.trim() == "CLASSES").map(|(_, v)| v).collect()
+}
+
+/// A class's `KNOWNSPELLS:<name>` spells (`acg_classes.lst:114`, the Hunter: "all the Summon
+/// Nature's Ally spells are automatically known in addition"): one more spell known per spell, at
+/// its level on the class's lists (the class's own and its `SPELLLIST` classes, read from the
+/// spell's `CLASSES`), from the first class level whose `CAST:`/`KNOWN:` cell of that spell level
+/// is not 0 (class level 1 for a class with no such table). A spell the corpus does not hold, or
+/// whose level no list of the class states, is a defect, never a guessed level.
+fn known_spell_lines(ctx: &mut RecordCtx, closure: &Closure, class: &str, label: &str, known: &[String], spell_lists: &[String]) -> Vec<Line> {
+    let lists: Vec<String> = std::iter::once(ctx.record.name.clone()).chain(spell_lists.iter().cloned()).map(|c| c.to_ascii_uppercase()).collect();
+    let mut first_cast: BTreeMap<u8, u8> = BTreeMap::new();
+    let mut has_table = false;
+    for row in closure.rows.iter().filter(|r| r.kind == ClosureRowKind::LevelLine) {
+        let Some(class_level) = row.level_gate else { continue };
+        for (_, value) in row.tokens.iter().filter(|(k, _)| matches!(k.trim(), "CAST" | "KNOWN")) {
+            has_table = true;
+            for (i, cell) in value.split(',').enumerate() {
+                if cell.trim().parse::<i32>() != Ok(0) && let Ok(level) = u8::try_from(i) {
+                    let at = first_cast.entry(level).or_insert(class_level);
+                    *at = (*at).min(class_level);
+                }
+            }
+        }
+    }
+    let mut out = Vec::new();
+    for spell in known {
+        if pi_hit(ctx.tree.system, spell).is_some() {
+            ctx.pi_term_hits.push("spell known".into());
+            continue;
+        }
+        let records: Vec<RecordRef> = ctx.index.records.iter().filter(|r| r.kind == "spell" && r.name.eq_ignore_ascii_case(spell)).cloned().collect();
+        let level = records
+            .iter()
+            .flat_map(|r| spell_classes(ctx.tree, r))
+            .flat_map(|v| v.split('|').map(str::to_string).collect::<Vec<_>>())
+            .filter_map(|group| {
+                let body = group.split('[').next().unwrap_or("");
+                let (classes, level) = body.split_once('=')?;
+                let level: u8 = level.trim().parse().ok()?;
+                classes.split(',').any(|c| lists.contains(&c.trim().to_ascii_uppercase())).then_some(level)
+            })
+            .min();
+        let first = match level {
+            Some(_) if !has_table => Some(1),
+            Some(l) => first_cast.get(&l).copied(),
+            None => None,
+        };
+        let (Some(level), Some(first)) = (level, first) else {
+            ctx.defect("known-spell-unresolved", format!("{}: {spell}", ctx.record.id));
+            continue;
+        };
+        out.push(Line {
+            seq: None,
+            suffix: Some(format!("known_spell_{}", slug(spell))),
+            label: format!("{label}: {spell} (level {level} spell known)"),
+            value: SheetValue::Number(Expr::Const(1)),
+            also: Vec::new(),
+            target: Some(BonusTarget::SpellsKnown { class: class.to_string(), level }),
+            bonus_type: None,
+            applies: Applies::Compare { lhs: Expr::ClassLevel(class.to_string()), op: Cmp::Gte, rhs: Expr::Const(i32::from(first)) },
+            prose: Vec::new(),
+        });
+    }
+    out
+}
+
 /// SD-37 E4.4: one row of a Starfinder class's spell progression -- the class's spells per day
 /// (`CAST:`) or spells known (`KNOWN:`) at one spell level, over every class level.
 #[derive(Debug, Clone, PartialEq)]
@@ -979,6 +1060,10 @@ fn bonus_targets(ctx: &mut RecordCtx, sub: &str, target: &str) -> Result<Vec<(Bo
                     (BonusTarget::BaseAttack, "base attack".to_string())
                 } else if cu == "INITIATIVE" {
                     (BonusTarget::Initiative, "initiative".to_string())
+                } else if cu == "TOHIT.MELEE" {
+                    (BonusTarget::WeaponAttack(WeaponRef::Melee), "melee attack".to_string())
+                } else if cu == "TOHIT.RANGED" {
+                    (BonusTarget::WeaponAttack(WeaponRef::Ranged), "ranged attack".to_string())
                 } else if cu.starts_with("TOHIT") {
                     (BonusTarget::Attack, "attack".to_string())
                 } else if cu.starts_with("DAMAGE") {
@@ -1442,6 +1527,8 @@ pub fn convert_record(tree: &PinnedTree, index: &CorpusIndex, record: &RecordRef
         tempdesc_seen: false,
         pool_picks: Vec::new(),
         sf_spell_hop_lines: Vec::new(),
+        known_spells: Vec::new(),
+        spell_lists: Vec::new(),
         eqmod_armour_lines: Vec::new(),
         spellcaster_lines: Vec::new(),
         sf_hop_pool_lines: Vec::new(),
@@ -1695,6 +1782,10 @@ pub fn convert_record(tree: &PinnedTree, index: &CorpusIndex, record: &RecordRef
         // labels resolves exactly as before.
         let principal_label = if lines.len() > 1 { lines[0].label.clone() } else { label.clone() };
         lines.insert(0, Line { seq: None, suffix: None, label: principal_label, value: SheetValue::Text, also: Vec::new(), target: None, bonus_type: None, applies: Applies::Always, prose: Vec::new() });
+    } else if record.kind == "equipment" && lines[0].suffix.as_deref().is_some_and(|s| s.starts_with("spell")) {
+        // An item's principal is the item: a spell it casts keeps its own `#spell<n>_<spell>` line
+        // and the spell's name, which the principal (labelled with the item) would lose.
+        lines.insert(0, Line { seq: None, suffix: None, label: label.clone(), value: SheetValue::Text, also: Vec::new(), target: None, bonus_type: None, applies: Applies::Always, prose: Vec::new() });
     }
     // SD-36 Epic E CONV-02: a single-line record's one line IS the record -- the assembled
     // (OUTPUTNAME/PI-aware) `label` above is always right for it, and must never be second-
@@ -1759,6 +1850,8 @@ pub fn convert_record(tree: &PinnedTree, index: &CorpusIndex, record: &RecordRef
             Err(why) if ctx.tree.system == GameSystem::Starfinder1e => ctx.defect("sf-spell-progression-unresolved", format!("{}: {why}", record.id)),
             Err(why) => ctx.defect("spell-progression-unresolved", format!("{}: {why}", record.id)),
         }
+        let known = std::mem::take(&mut acc.known_spells);
+        lines.extend(known_spell_lines(&mut ctx, closure, &class, &label, &known, &acc.spell_lists));
     }
     let mut principal_also = std::mem::take(&mut acc.also);
     for (i, line) in lines.into_iter().enumerate() {
@@ -2196,6 +2289,17 @@ fn convert_token(ctx: &mut RecordCtx, acc: &mut Acc, out: &mut Converted, key: &
             if let Some(ab) = super::formula::ability(&v.to_ascii_uppercase()) {
                 acc.grants.push(Effect::FactDeclare { name: SPELL_STAT_FACT.to_string(), value: format!("{ab:?}") });
             }
+        }
+        // A class's named known spells (`KNOWNSPELLS:Detect Psionics`); `LEVEL=n` (the whole list)
+        // stays metadata. Lowered at assembly, where the class's spell table is read.
+        "KNOWNSPELLS" if ctx.record.kind == "class" => {
+            for name in v.split('|').map(str::trim).filter(|n| !n.is_empty() && !n.contains('=')) {
+                acc.known_spells.push(name.to_string());
+            }
+        }
+        // The class lists a class's spells come from (`SPELLLIST:2|Druid|Ranger`).
+        "SPELLLIST" if ctx.record.kind == "class" => {
+            acc.spell_lists.extend(v.split('|').skip(1).map(|c| c.trim().to_string()).filter(|c| !c.is_empty()));
         }
         // ---- identity / metadata rows ------------------------------------------------------
         "KEY" | "SORTKEY" | "SOURCEPAGE" | "SOURCELONG" | "SOURCESHORT" | "SOURCEWEB" | "SOURCEDATE" | "SOURCELINK" | "KIT" | "STARTFEATS" | "LEVELSPERFEAT" | "RACETYPE"
@@ -2864,6 +2968,24 @@ fn convert_token(ctx: &mut RecordCtx, acc: &mut Acc, out: &mut Converted, key: &
                 // rows are Metadata for the same reason); the modifier's own sheet line is
                 // its name and words.
                 "SLOTS" | "FOLLOWERS" | "MONSKILLPTS" | "EQM" | "EQMWEAPON" | "ITEMCOST" => {}
+                // A multiplier, not a bonus: a `SpellCell` line would add it to the slots. Each
+                // `TYPE=`/`CLASS=` and `LEVEL=` pair is declared on the record as one fact.
+                "SPELLCASTMULT" => {
+                    let multiplier = integer_literal(&formula).ok_or_else(|| "BONUS:SPELLCASTMULT (value)".to_string())?;
+                    if when != Applies::Always {
+                        return Err("BONUS:SPELLCASTMULT (gated)".into());
+                    }
+                    let (mut caster, mut level) = (None, None);
+                    for p in target.split(';') {
+                        if let Some(t) = p.trim().strip_prefix("TYPE=").or_else(|| p.trim().strip_prefix("CLASS=")) {
+                            caster = Some(t.trim().to_string());
+                        } else if let Some(l) = p.trim().strip_prefix("LEVEL=") {
+                            level = l.trim().parse::<u8>().ok();
+                        }
+                    }
+                    let (Some(caster), Some(level)) = (caster, level) else { return Err("BONUS:SPELLCASTMULT (target shape)".into()) };
+                    acc.grants.push(Effect::FactDeclare { name: SPELL_CAST_MULTIPLIER_FACT.to_string(), value: format!("{caster}|{level}|{multiplier}") });
+                }
                 "WEAPONPROF" => {
                     // Row BONUS:WEAPONPROF=<name>: the property named by the second field.
                     let weapon = weapon_ref(ctx, sub_arg.as_deref().unwrap_or(""));
@@ -4217,6 +4339,88 @@ mod token_lowering_tests {
             assert!(!line.also.iter().any(|(role, _)| matches!(role, ValueRole::Uses { .. })), "{spells}: no count of uses");
             assert!(line.also.iter().any(|(role, v)| *role == ValueRole::CasterLevel && *v == SheetValue::Number(Expr::Const(1))), "{spells}: {:?}", line.also);
         }
+    }
+
+    /// An item whose only line is one spell (`SPELLS:Ring of Feather Falling|TIMES=ATWILL|
+    /// CASTERLEVEL=1|Feather Fall`, `cr_equip_magic_items.lst:388`) keeps the spell on a sibling
+    /// line named for the spell (`#spell0_feather_fall`, label `Feather Fall`); the principal is
+    /// the item. Folded into the principal, the spell's name and its `#spell` id were lost.
+    #[test]
+    fn an_item_with_one_spell_keeps_the_spell_on_its_own_line() {
+        let index = index_of(vec![of_kind(record("book:equipment:ring", "Ring of Feather Falling", "", "Ring"), "equipment")]);
+        let c = convert(&empty_tree(), &index, "book:equipment:ring", vec![row(&[("SPELLS", "Ring of Feather Falling|TIMES=ATWILL|CASTERLEVEL=1|Feather Fall")], ClosureRowKind::Base, None)]);
+        assert_eq!(c.rules[0].id, "book:equipment:ring");
+        assert_eq!(c.rules[0].label, "Ring of Feather Falling");
+        assert!(c.rules[0].also.is_empty(), "the principal is the item: {:?}", c.rules[0].also);
+        let spell = c.rules.iter().find(|r| r.id == "book:equipment:ring#spell0_feather_fall").unwrap_or_else(|| panic!("{:?}", c.rules.iter().map(|r| &r.id).collect::<Vec<_>>()));
+        assert_eq!(spell.label, "Feather Fall");
+        assert_eq!(spell.also, vec![(ValueRole::CasterLevel, SheetValue::Number(Expr::Const(1)))]);
+    }
+
+    /// `BONUS:SPELLCASTMULT|TYPE=Arcane;LEVEL=1|2` (Ring of Wizardry I, `cr_equip_magic_items.lst:414`):
+    /// the doubling is declared on the item, `<type>|<level>|<multiplier>`, and the record does not
+    /// degrade. A `SpellCell` line would be read as +2 slots, so none is written.
+    #[test]
+    fn a_spells_per_day_multiplier_is_declared_on_the_item() {
+        let index = index_of(vec![of_kind(record("book:equipment:ring_w", "Ring of Wizardry I", "", "Ring"), "equipment")]);
+        let c = convert(&empty_tree(), &index, "book:equipment:ring_w", vec![row(&[("BONUS", "SPELLCASTMULT|TYPE=Arcane;LEVEL=1|2")], ClosureRowKind::Base, None)]);
+        assert!(c.degradations.is_empty() && c.refusals.is_empty(), "{:?} {:?}", c.degradations, c.refusals);
+        assert!(c.rules[0].grants.contains(&Effect::FactDeclare { name: SPELL_CAST_MULTIPLIER_FACT.into(), value: "Arcane|1|2".into() }), "{:?}", c.rules[0].grants);
+        assert!(!c.rules.iter().any(|r| matches!(r.target, Some(BonusTarget::SpellCell { .. }))), "{:?}", c.rules);
+    }
+
+    /// `BONUS:COMBAT|TOHIT.Ranged|1|TYPE=Competence` (Aspect of the Falcon, `apg_abilities.lst`)
+    /// reaches ranged attacks only, and `TOHIT.Melee` melee attacks only; a bare `TOHIT` stays
+    /// every attack.
+    #[test]
+    fn a_ranged_or_melee_attack_bonus_names_its_attack_kind() {
+        let index = index_of(vec![record("book:ability:aspect", "Aspect", "Internal", "")]);
+        for (target, want) in [
+            ("TOHIT.Ranged", BonusTarget::WeaponAttack(WeaponRef::Ranged)),
+            ("TOHIT.RANGED", BonusTarget::WeaponAttack(WeaponRef::Ranged)),
+            ("TOHIT.Melee", BonusTarget::WeaponAttack(WeaponRef::Melee)),
+            ("TOHIT.MELEE", BonusTarget::WeaponAttack(WeaponRef::Melee)),
+            ("TOHIT", BonusTarget::Attack),
+        ] {
+            let c = convert(&empty_tree(), &index, "book:ability:aspect", vec![row(&[("BONUS", &format!("COMBAT|{target}|1|TYPE=Competence"))], ClosureRowKind::Base, None)]);
+            let targets: Vec<&BonusTarget> = c.rules.iter().filter_map(|r| r.target.as_ref()).collect();
+            assert_eq!(targets, [&want], "{target}");
+        }
+    }
+
+    /// `KNOWNSPELLS:Summon Nature's Ally I|Summon Nature's Ally II` on the Hunter's class line
+    /// (`acg_classes.lst:114`, "all the Summon Nature's Ally spells are automatically known in
+    /// addition"): each named spell is one more spell known of its level on the class's lists (its
+    /// own and its `SPELLLIST` classes, read from the spell's `CLASSES`), from the class level its
+    /// spell level is first cast at. `KNOWNSPELLS:LEVEL=n` (the whole list) stays metadata.
+    #[test]
+    fn a_class_that_knows_named_spells_knows_one_more_of_each_level() {
+        let mut sna1 = of_kind(record("book:spell:sna1", "Summon Nature's Ally I", "", ""), "spell");
+        sna1.shipped_tokens = Some(vec![("CLASSES".into(), "Druid,Ranger=1".into())]);
+        let mut sna2 = of_kind(record("book:spell:sna2", "Summon Nature's Ally II", "", ""), "spell");
+        sna2.shipped_tokens = Some(vec![("CLASSES".into(), "Druid,Ranger=2|Shaman=3".into())]);
+        let index = index_of(vec![of_kind(record("book:class:hunter", "Hunter", "", ""), "class"), sna1, sna2]);
+        let rows = vec![
+            row(&[("CLASS", "Hunter"), ("KNOWNSPELLS", "Summon Nature's Ally I|Summon Nature's Ally II"), ("SPELLLIST", "2|Druid|Ranger")], ClosureRowKind::Base, None),
+            row(&[("CAST", "4,2,0")], ClosureRowKind::LevelLine, Some(1)),
+            row(&[("CAST", "4,2,0")], ClosureRowKind::LevelLine, Some(2)),
+            row(&[("CAST", "4,3,0")], ClosureRowKind::LevelLine, Some(3)),
+            row(&[("CAST", "4,3,1")], ClosureRowKind::LevelLine, Some(4)),
+        ];
+        let c = convert(&empty_tree(), &index, "book:class:hunter", rows);
+        let known: Vec<(&BonusTarget, &SheetValue, &Applies)> = c.rules.iter().filter(|r| r.id.contains("#known_spell_")).map(|r| (r.target.as_ref().expect("a target"), &r.value, &r.applies)).collect();
+        let gate = |n| Applies::Compare { lhs: Expr::ClassLevel("hunter".into()), op: Cmp::Gte, rhs: Expr::Const(n) };
+        assert_eq!(
+            known,
+            [
+                (&BonusTarget::SpellsKnown { class: "hunter".into(), level: 1 }, &SheetValue::Number(Expr::Const(1)), &gate(1)),
+                (&BonusTarget::SpellsKnown { class: "hunter".into(), level: 2 }, &SheetValue::Number(Expr::Const(1)), &gate(4)),
+            ],
+            "{:?}",
+            c.rules.iter().map(|r| &r.id).collect::<Vec<_>>()
+        );
+        let whole = convert(&empty_tree(), &index, "book:class:hunter", vec![row(&[("CLASS", "Hunter"), ("KNOWNSPELLS", "LEVEL=0|LEVEL=1")], ClosureRowKind::Base, None)]);
+        assert!(!whole.rules.iter().any(|r| r.id.contains("#known_spell_")), "a whole-list KNOWNSPELLS adds no line");
     }
 }
 
