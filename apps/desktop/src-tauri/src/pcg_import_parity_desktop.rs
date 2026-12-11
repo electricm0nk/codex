@@ -588,15 +588,18 @@ fn special_ability_view(lines: &[SheetLineDto], pool_of: impl Fn(&str) -> Option
 /// `multiclass.<class>.` row; a book's segment, `spontaneous` or `partial_caster` may stand before the
 /// class's kind): `total_(spells|extracts)_per_day.(spell|extract)_level_<n>` -> `spells.<class>.<n>.per_day`,
 /// `(spell|extract)_save_dc.…` -> `.dc`, `spells_known.…` -> `.known`, and `class_chassis.<class>.caster_level`
-/// -> `spells.<class>.casterlevel`. The class is folded as PCGen's is (`psychic_warrior` -> `psychicwarrior`).
+/// -> `spells.<class>.casterlevel`, as is a partial caster's `class_chassis.<class>.partial_caster.effective_caster_level`.
+/// The class is folded as PCGen's is (`psychic_warrior` -> `psychicwarrior`); an unchained class is its
+/// core class, which is the name PCGen prints (`unchained_summoner` -> `summoner`).
 fn casting_field(id: &str) -> Option<String> {
+    let class_key = |class: &str| fold(class.strip_prefix("unchained_").unwrap_or(class));
     let id = match id.strip_prefix("multiclass.") {
         Some(rest) => rest.split_once('.')?.1,
         None => id,
     };
     let segments: Vec<&str> = id.split('.').collect();
-    if let ["class_chassis", class, "caster_level"] = segments.as_slice() {
-        return Some(format!("spells.{}.casterlevel", fold(class)));
+    if let ["class_chassis", class, "caster_level"] | ["class_chassis", class, "partial_caster", "effective_caster_level"] = segments.as_slice() {
+        return Some(format!("spells.{}.casterlevel", class_key(class)));
     }
     let ["class_chassis" | "class_spell", between @ .., kind, level] = segments.as_slice() else { return None };
     let level = level.strip_prefix("spell_level_").or_else(|| level.strip_prefix("extract_level_")).filter(|n| !n.is_empty() && n.bytes().all(|b| b.is_ascii_digit()))?;
@@ -607,7 +610,7 @@ fn casting_field(id: &str) -> Option<String> {
         _ => return None,
     };
     let class = between.iter().rev().find(|segment| !matches!(**segment, "spontaneous" | "partial_caster"))?;
-    Some(format!("spells.{}.{level}.{kind}", fold(class)))
+    Some(format!("spells.{}.{level}.{kind}", class_key(class)))
 }
 
 /// The classes PCGen prints a spell list for (`SPELLLISTCLASS.<n>`).
