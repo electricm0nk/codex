@@ -30,7 +30,7 @@ use codex::rules_core::character_input::{
     AbilityScores, AcquisitionMode, ActiveState, CharacterClassLevel, CharacterInput,
     ChosenCharacterState, EquipmentSelection, SelectedChoice, SkillAllocation, SpellSelection,
 };
-use codex::rules_core::damage_total::{resolve_weapon_damage_breakdown_with_copies, WeaponDamageBreakdown};
+use codex::rules_core::damage_total::{resolve_weapon_damage_breakdown_with_hands, WeaponDamageBreakdown};
 use codex::rules_core::feat_effects;
 use codex::rules_core::game_system::GameSystem;
 use codex::rules_core::level_up::{compute_level_up_grants_for_class, LevelUpPlan};
@@ -3128,7 +3128,13 @@ fn load_saved_character_and_weapon_copies_at_root(root: &Path) -> Result<(LoadSa
         explanations.extend(map_explanations_dto(&rows));
     }
     let bow_ratings = copy_facts(&sets, &copy_keys, |facts| codex::rules_core::damage_total::composite_bow_rating(&facts.properties));
-    let breakdowns = resolve_weapon_damage_breakdown_with_copies(
+    // The copies the active set holds in the off hand: each adds half Strength to its damage (CRB p.187).
+    let off_hand: Vec<CopyKey> = copy_keys
+        .iter()
+        .filter(|copy| matches!(equipment_sets::location_of(sets.active_set(), copy), Location::Slot { slot: BodySlot::WieldOff }))
+        .cloned()
+        .collect();
+    let breakdowns = resolve_weapon_damage_breakdown_with_hands(
         &sheet_input,
         corpus_fixture_bundle(),
         &corpus_receipt.corpus_derived.equipment_effects,
@@ -3137,6 +3143,7 @@ fn load_saved_character_and_weapon_copies_at_root(root: &Path) -> Result<(LoadSa
         &item_sizes,
         &copy_facts(&sets, &copy_keys, |facts| facts.damage_override.clone()),
         &bow_ratings,
+        &off_hand,
     );
     // The rating's attack half, on a copy the Composite Bow Strength Rating rule reached (not an adaptive bow).
     let bow_attack_penalties: Vec<Option<(i16, String)>> = breakdowns
