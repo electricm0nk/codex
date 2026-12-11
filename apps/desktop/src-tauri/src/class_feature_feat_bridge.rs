@@ -179,6 +179,14 @@ fn sole_granted_feat<'a>(
     package.rule(only)
 }
 
+/// Refusal 2: whether the rule does anything of its own besides grant its feat. A
+/// `GrantedRuleOption` declaration names the target of the feat this rule grants
+/// (`Skill Focus` -> `Heal`): it is the grant, not another effect.
+fn has_other_effect(rule: &codex::rules_core::sheet_rule::SheetRule) -> bool {
+    use codex::rules_core::sheet_rule::{Effect, GRANTED_RULE_OPTION_FACT};
+    rule.offers.is_some() || rule.grants.iter().any(|effect| !matches!(effect, Effect::FactDeclare { name, .. } if name == GRANTED_RULE_OPTION_FACT))
+}
+
 /// Reads every `class_feature` cache record under `<repo_root>/data/corpus/
 /// */class_feature/**/*.json` for its identity, and the converted package for
 /// everything else: a record survives only when its own rule states no
@@ -225,7 +233,7 @@ fn load_class_feature_feat_bridge_descriptions(repo_root: &Path) -> Vec<ClassFea
             }
             // Refusal 2: a rule that does anything else of its own is not
             // "sole content is one feat grant".
-            if !rule.grants.is_empty() || rule.offers.is_some() {
+            if has_other_effect(rule) {
                 continue;
             }
             let Some(feat) = sole_granted_feat(package, &index, &id) else { continue };
@@ -332,7 +340,7 @@ mod tests {
             if catalog_description(package, rule).is_some() {
                 continue;
             }
-            if !rule.grants.is_empty() || rule.offers.is_some() {
+            if has_other_effect(rule) {
                 effectful += 1;
             } else {
                 clean += 1;
