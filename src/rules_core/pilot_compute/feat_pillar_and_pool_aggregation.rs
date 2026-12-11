@@ -2531,6 +2531,10 @@ pub(super) fn unmet_selected_skill_posture_conditions(input: &CharacterInput) ->
 /// identities for the engine. Different languages, different processes,
 /// no seam between them to share across. If a third instance ever appears
 /// *within* Rust, that one should be shared with this rather than added.
+fn names_the_same_weapon(a: &str, b: &str) -> bool {
+    normalize_weapon_identity(a) == normalize_weapon_identity(b)
+}
+
 pub(crate) fn normalize_weapon_identity(raw: &str) -> String {
     let without_prefix = raw.strip_prefix("item:").unwrap_or(raw);
     without_prefix
@@ -2965,9 +2969,10 @@ pub(super) fn ground_per_weapon_combat_totals(
         // feats, each counted exactly once. The producer has already summed
         // Greater onto base, so this reads one resolved bonus per weapon
         // rather than adding two facts together here.
+        // Weapon Focus names a weapon as a proficiency does: the longbow's covers the composite longbow.
         let focus_bonus = focus_facts
             .iter()
-            .find(|fact| names_this_weapon(&fact.weapon_name))
+            .find(|fact| names_this_weapon(&fact.weapon_name) || weapon.proficiency_name.is_some_and(|named| names_the_same_weapon(named, &fact.weapon_name)))
             .map_or(0, |fact| fact.attack_bonus);
 
         // Weapon Finesse (combat feat-effects slice, 2026-07-29). Corpus
@@ -3380,7 +3385,11 @@ pub(crate) fn weapon_focus_bonus_for(input: &CharacterInput, weapon_name: &str) 
         &input.chosen.selected_choices,
     );
     let wanted = normalize_weapon_identity(weapon_name);
-    match facts.iter().find(|fact| normalize_weapon_identity(&fact.weapon_name) == wanted) {
+    // The weapon a proficiency names covers its variants: Weapon Focus (Longbow) is on the composite longbow.
+    let proficiency = equipped_weapon_stat_block(weapon_name).and_then(|weapon| weapon.proficiency_name);
+    match facts.iter().find(|fact| {
+        normalize_weapon_identity(&fact.weapon_name) == wanted || proficiency.is_some_and(|named| names_the_same_weapon(named, &fact.weapon_name))
+    }) {
         Some(fact) => fact.attack_bonus,
         None if facts.is_empty()
             && feat_identity::holds(&effective_character_feats(input), WEAPON_FOCUS_FEAT_ID)

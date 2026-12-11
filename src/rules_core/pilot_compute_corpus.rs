@@ -1776,6 +1776,26 @@ mod weapon_line_per_copy_tests {
         }
     }
 
+    /// Weapon Focus (Longbow) covers the composite longbow, the longbow a proficiency names: both lines
+    /// take its +1, and a shortbow's does not.
+    #[test]
+    fn weapon_focus_on_the_longbow_covers_the_composite_longbow() {
+        let items = [("Longbow (Base)", IN_HAND, &[] as &[&str]), ("Longbow (Composite)", IN_HAND, &[]), ("Shortbow (Base)", IN_HAND, &[])];
+        let plain = fighter(1, &items);
+        let mut focused = plain.clone();
+        focused.chosen.selected_feats.push("feat:weapon_focus".to_owned());
+        focused.chosen.selected_choices.push(crate::rules_core::character_input::SelectedChoice {
+            choice_set_id: "choice:weapon_focus_target".to_owned(),
+            selection_id: "weapon:longbow".to_owned(),
+        });
+        let (before, after) = (in_hand(&plain), in_hand(&focused));
+        let line = |rows: &[ComputationExplanation], id: &str| value(rows, &format!("combat.weapon_attack_bonus.{id}")).unwrap_or_else(|| panic!("{id}: {:?}", rows.iter().map(|r| &r.id).collect::<Vec<_>>()));
+        for id in ["longbow", "longbowcomposite"] {
+            assert_eq!(line(&after, id), line(&before, id) + 1, "{id}");
+        }
+        assert_eq!(line(&after, "shortbow"), line(&before, "shortbow"));
+    }
+
     #[test]
     fn two_copies_of_a_corpus_weapon_are_two_lines() {
         let rows = in_hand(&fighter(1, &[("Dagger (Adamantine)", IN_HAND, &[]), ("Dagger (Adamantine)", IN_HAND, &[])]));
