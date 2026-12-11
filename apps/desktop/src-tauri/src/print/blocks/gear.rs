@@ -30,7 +30,7 @@ fn weapon_row_key(record: &str) -> String {
 }
 
 /// The line a weapon's rows are filed under: its copy's (`longsword`, `longsword.1`: every copy is a
-/// line, STC-47 F3), else its kind's ([`weapon_row_key`]).
+/// line), else its kind's ([`weapon_row_key`]).
 fn weapon_line(weapon: &WeaponDamageDto, kind: &str) -> String {
     weapon.copy_row.clone().unwrap_or_else(|| kind.to_owned())
 }

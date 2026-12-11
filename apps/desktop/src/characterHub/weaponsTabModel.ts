@@ -193,7 +193,7 @@ function thrownLineOf(line: string): string {
 
 /**
  * The engine rows behind the to-hit, attacks, range and firearm cells: the weapon's own line's
- * (`<copy_row>`: every copy is a line, STC-47 F3), else its kind's when the wire names no line.
+ * (`<copy_row>`: every copy is a line), else its kind's when the wire names no line.
  */
 function attackFacets(weapon: WeaponDamageDto, key: string, explanations: readonly ExplanationDto[]) {
   const line = weapon.copyRow ?? key;

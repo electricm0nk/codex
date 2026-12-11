@@ -271,7 +271,7 @@ function verifiesACopyReadsItsOwnAttackRows() {
   assertEqual(`${copy.attack} ${copy.attacks}`, '+16 +16/+11', 'the copy reads its own rows');
 }
 
-/** STC-47 F3: every copy is a line; a second Dagger (`dagger.1`) reads its own thrown line (`daggerthrown.1`), never the first's. */
+/** every copy is a line; a second Dagger (`dagger.1`) reads its own thrown line (`daggerthrown.1`), never the first's. */
 function verifiesASecondCopyReadsItsOwnThrownLineAndNothingOfTheFirsts() {
   const dagger = (copyRow: string) => longsword({ weaponItemId: 'item:dagger', weaponRecordKey: 'Dagger (Base)', copyRow });
   const rows: ExplanationDto[] = [
