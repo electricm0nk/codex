@@ -1,4 +1,4 @@
-//! Per-spell rows (STC-47 batch 1, packet C): for every spell the character holds a use of -- a
+//! Per-spell rows: for every spell the character holds a use of -- a
 //! spell recorded under a class, a racial spell-like ability, a spell a worn item casts -- its caster
 //! level, its save DC when the spell allows a save, and its uses with their time unit, under
 //! `spell_use.<kind>.<source>.<spell level>.<spell>.<field>` (`<kind>`: `class`, `race`, `item`).

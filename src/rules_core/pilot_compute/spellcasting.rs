@@ -675,7 +675,7 @@ mod spellcasting_shaped_class_closure_tests {
 }
 
 
-/// One casting block per held casting class (STC-47 packet C): the class level, the caster level,
+/// One casting block per held casting class: the class level, the caster level,
 /// concentration (caster level + casting ability modifier), a save DC per spell level the class casts
 /// (10 + spell level + casting ability modifier), and the per-day and known rows a class table holds
 /// that the class's own code did not emit. A row the class's code or tables already emit under the
@@ -683,9 +683,11 @@ mod spellcasting_shaped_class_closure_tests {
 /// ([`spell_use::explain_spell_uses`]).
 ///
 /// - **Casting ability**: [`class_casting_tables::casting_stat`]. A class with none casts nothing.
-/// - **Caster level**: the class's own caster-level row (or its `partial_caster.effective_caster_level`
-///   row); else the class record's caster-level rule (`class_facts`); else, for a psionic manifester
-///   and the Kineticist, the class level. Below 1 is no caster level: no caster level, concentration
+/// - **Class levels past 20**: none. PF1 has no 21st class level (`MAXLEVEL:20` on every class record).
+/// - **Caster level**: the class's own caster-level row (a partial caster's is its
+///   `partial_caster.effective_caster_level` row, [`casting_key`]); else the class record's caster-level
+///   rule (`class_facts`); else, for a psionic manifester, the Kineticist and the Unchained Summoner
+///   (whose record has no caster-level rule; it casts as the Summoner, at its class level), the class level. Below 1 is no caster level: no caster level, concentration
 ///   or DC row.
 /// - **Spell levels with a DC**: every level the class has a per-day, base or known row or table
 ///   entry for (a 0-level column of 0 per day and no cantrip known is no 0-level spell), and a
@@ -699,6 +701,9 @@ pub(super) fn explain_casting_blocks(input: &CharacterInput, ability_modifiers: 
         let class_id = class_level.class_id.as_str();
         let slug = class_id.strip_prefix("class:").unwrap_or(class_id);
         let level = class_level.level;
+        if level > 20 {
+            continue;
+        }
         let Some(stat) = super::class_casting_tables::casting_stat(slug) else { continue };
         let (stat_name, modifier) = stat.modifier(ability_modifiers);
         let name = capitalized_class_name(slug);
@@ -759,17 +764,11 @@ pub(super) fn explain_casting_blocks(input: &CharacterInput, ability_modifiers: 
         let manifester = explanations.iter().find(|row| row.id.starts_with(&format!("class_feature.untabled.{slug}.")) && row.id.ends_with("_manifesting.max_power_level")).map(|row| row.value);
         let caster_level = value_of(explanations, "caster_level", None)
             .map(|value| (value, "the class's caster-level row".to_owned()))
-            .or_else(|| {
-                explanations
-                    .iter()
-                    .find(|row| row.id == format!("{prefix}.partial_caster.effective_caster_level"))
-                    .map(|row| (row.value, format!("{name}'s effective caster level row")))
-            })
             .or_else(|| match super::class_facts_sheet_rules::class_facts(class_id, level).caster_level {
                 super::class_facts_sheet_rules::CasterLevelFact::Caster { value, rule } => i16::try_from(value).ok().map(|value| (value, rule)),
                 _ => None,
             })
-            .or_else(|| (manifester.is_some() || slug == "kineticist").then(|| (i16::from(level), format!("the {name} level"))))
+            .or_else(|| (manifester.is_some() || matches!(slug, "kineticist" | "unchained_summoner")).then(|| (i16::from(level), format!("the {name} level"))))
             .filter(|(value, _)| *value >= 1);
         let Some((caster_level, rule)) = caster_level else { continue };
         push(explanations, "caster_level", None, format!("{prefix}.caster_level"), caster_level, format!("{name} caster level {caster_level}, from {rule}"));
@@ -806,13 +805,17 @@ pub(super) fn explain_casting_blocks(input: &CharacterInput, ability_modifiers: 
 /// The engine key a casting row is read under: `(class slug, kind, spell level)`. It mirrors the
 /// comparison reader: a `multiclass.<x>.` prefix is dropped, a `class_spell.<book>.` prefix is not
 /// the class, and `spontaneous` and `partial_caster` are not the class. Kinds: `class_level`,
-/// `caster_level`, `concentration` (no level); `per_day`, `base`, `dc`, `known` (with a level).
+/// `caster_level`, `concentration` (no level); `per_day`, `base`, `dc`, `known` (with a level). A
+/// partial caster's `partial_caster.effective_caster_level` row is its caster level.
 pub(crate) fn casting_key(id: &str) -> Option<(String, &'static str, Option<u8>)> {
     let id = match id.strip_prefix("multiclass.") {
         Some(rest) => rest.split_once('.')?.1,
         None => id,
     };
     let segments: Vec<&str> = id.split('.').collect();
+    if let ["class_chassis", class, "partial_caster", "effective_caster_level"] = segments.as_slice() {
+        return Some(((*class).to_owned(), "caster_level", None));
+    }
     if let ["class_chassis", class, kind] = segments.as_slice() {
         let kind = match *kind {
             "class_level" => "class_level",
@@ -835,9 +838,9 @@ pub(crate) fn casting_key(id: &str) -> Option<(String, &'static str, Option<u8>)
     Some(((*class).to_owned(), kind, Some(level)))
 }
 
-/// STC-47 batch 1, packet C: one casting block per held casting class (class level, caster level,
-/// concentration, a save DC per spell level, and the per-day and known rows a class table holds
-/// but the class's own code does not emit).
+/// One casting block per held casting class (class level, caster level, concentration, a save DC
+/// per spell level, and the per-day and known rows a class table holds but the class's own code
+/// does not emit).
 #[cfg(test)]
 pub(super) mod casting_block_tests {
     use super::casting_key;
@@ -884,8 +887,52 @@ pub(super) mod casting_block_tests {
         assert_eq!(casting_key("class_spell.apg.alchemist.extract_save_dc.extract_level_2"), Some(("alchemist".into(), "dc", Some(2))));
         assert_eq!(casting_key("class_chassis.paladin.partial_caster.spell_save_dc.spell_level_1"), Some(("paladin".into(), "dc", Some(1))));
         assert_eq!(casting_key("class_chassis.wizard.concentration"), Some(("wizard".into(), "concentration", None)));
+        assert_eq!(casting_key("class_chassis.paladin.partial_caster.effective_caster_level"), Some(("paladin".into(), "caster_level", None)));
+        assert_eq!(casting_key("multiclass.ranger.class_chassis.ranger.partial_caster.effective_caster_level"), Some(("ranger".into(), "caster_level", None)));
         assert_eq!(casting_key("class_chassis.monk.abundant_step_caster_level"), None);
         assert_eq!(casting_key("class_chassis.druid.animal_companion.base_save.fortitude"), None);
+    }
+
+    /// PF1 has no 21st class level (every class record states `MAXLEVEL:20`): a class past 20 gets no
+    /// casting block at all.
+    #[test]
+    fn a_class_past_its_twentieth_level_has_no_casting_block() {
+        for (class, stat) in [("wizard", ("int", 16)), ("bard", ("cha", 16)), ("paladin", ("cha", 16))] {
+            let rows = rows(&character("race:human", &[(class, 21)], stat));
+            for kind in ["class_level", "caster_level", "concentration"] {
+                assert_eq!(read(&rows, class, kind, None), None, "{class} 21 {kind}");
+            }
+        }
+    }
+
+    /// A partial caster's caster level is its own `partial_caster.effective_caster_level` row (paladin
+    /// level - 3). The block reads that row and pushes no second caster-level row beside it.
+    #[test]
+    fn a_partial_caster_keeps_its_own_caster_level_row_and_gains_no_second() {
+        for class in ["paladin", "ranger"] {
+            let stat = if class == "paladin" { ("cha", 16) } else { ("wis", 16) };
+            let rows = rows(&character("race:human", &[(class, 10)], stat));
+            assert!(!rows.iter().any(|row| row.id == format!("class_chassis.{class}.caster_level")), "{class}: a second caster-level row");
+            assert_eq!(read(&rows, class, "caster_level", None), Some(7), "{class} 10: caster level 10 - 3");
+            assert_eq!(read(&rows, class, "concentration", None), Some(10), "{class} 10: 7 + 3");
+        }
+    }
+
+    /// The Unchained Summoner casts from the Summoner's table (Charisma; caster level = class level).
+    /// Unchained Summoner 4, Charisma 18: 1st 3 + 1, 2nd 1 + 1 per day; known 6 / 4 / 2; DC 14 at 0.
+    #[test]
+    fn an_unchained_summoner_has_the_summoners_casting_block() {
+        let rows = rows(&character("race:human", &[("unchained_summoner", 4)], ("cha", 18)));
+        let class = "unchained_summoner";
+        assert_eq!(read(&rows, class, "class_level", None), Some(4));
+        assert_eq!(read(&rows, class, "caster_level", None), Some(4));
+        assert_eq!(read(&rows, class, "concentration", None), Some(8));
+        assert_eq!(read(&rows, class, "per_day", Some(1)), Some(4));
+        assert_eq!(read(&rows, class, "per_day", Some(2)), Some(2));
+        for (level, known) in [(0u8, 6i16), (1, 4), (2, 2)] {
+            assert_eq!(read(&rows, class, "known", Some(level)), Some(known), "known at {level}");
+            assert_eq!(read(&rows, class, "dc", Some(level)), Some(14 + i16::from(level)), "dc at {level}");
+        }
     }
 
     /// A cleric 5 with Wisdom 16: class level 5, caster level 5, concentration 5 + 3 = 8, and a save
@@ -914,12 +961,14 @@ pub(super) mod casting_block_tests {
         assert_eq!(read(&rows, "antipaladin", "dc", Some(0)), None);
     }
 
-    /// A paladin 2 casts nothing yet: its class level row, and no caster level, concentration or DC.
+    /// A paladin 2 casts nothing yet: its class level row, its own effective caster level row at 0
+    /// (paladin level - 3, floored at 0), and no concentration or DC.
     #[test]
     fn a_paladin_2_has_a_class_level_and_no_casting_numbers() {
         let rows = rows(&character("race:human", &[("paladin", 2)], ("cha", 16)));
         assert_eq!(read(&rows, "paladin", "class_level", None), Some(2));
-        assert_eq!(read(&rows, "paladin", "caster_level", None), None);
+        assert_eq!(read(&rows, "paladin", "caster_level", None), Some(0));
+        assert!(!rows.iter().any(|row| row.id == "class_chassis.paladin.caster_level"));
         assert_eq!(read(&rows, "paladin", "concentration", None), None);
         assert_eq!(read(&rows, "paladin", "dc", Some(1)), None);
     }

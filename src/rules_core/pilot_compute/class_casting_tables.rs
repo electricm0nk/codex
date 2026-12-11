@@ -60,8 +60,8 @@ const OTHER_CASTING_STATS: &[(&str, Stat)] = &[("paladin", Stat::Charisma), ("ra
 /// casters' caster-level rows (`CASTER_LEVEL_RULES`), the psionic manifesters' key ability, and
 /// [`OTHER_CASTING_STATS`]. `None`: the class does not cast.
 ///
-/// shortcut: a hand roster; once the converter keeps `SPELLSTAT:` on the class record (packet B1),
-/// read it from the record and keep this as the fallback.
+/// shortcut: a hand roster; the converter now keeps `SPELLSTAT:` on the class record as a
+/// `SpellStat` fact: read it from the record and keep this as the fallback.
 pub(super) fn casting_stat(slug: &str) -> Option<Stat> {
     let class_id = format!("class:{slug}");
     tabled_caster(slug)
@@ -105,10 +105,12 @@ pub(super) fn base_spells_per_day_table(class_id: &str, class_level: u8) -> Opti
 /// A class's spells per day and spells known as its converted class record states them for this
 /// character: the held `SpellCell` and `SpellsKnown` rules ON the class record
 /// (`<book>:class:<slug>`), which the converter lowers from the class's `CAST:` and `KNOWN:` level
-/// lines, each indexed by spell level. A rule another record holds (a bonus spell, a template's
-/// `-10`) is not the table and is not read. Both arrays all `None`: the record states no table.
+/// lines, each indexed by spell level. A rule counts only where its own gate passes (each level
+/// line applies from the class level it is written at). A rule another record holds (a bonus
+/// spell, a template's `-10`) is not the table and is not read. Both arrays all `None`: the record
+/// states no table.
 pub(super) fn converted_class_table(input: &CharacterInput, class_id: &str) -> ([Option<i16>; 10], [Option<i16>; 10]) {
-    use crate::rules_core::sheet_rule::{evaluate_expr, held_set, split_rule_id, BonusTarget, CharacterFacts, EvalContext, HeldSeed, SheetValue};
+    use crate::rules_core::sheet_rule::{evaluate_applies, evaluate_expr, held_set, split_rule_id, BonusTarget, CharacterFacts, EvalContext, HeldSeed, SheetValue};
     let (mut per_day, mut known) = ([None; 10], [None; 10]);
     let Ok(package) = crate::rules_core::sheet_rule_package::package() else { return (per_day, known) };
     let slug = class_id.strip_prefix("class:").unwrap_or(class_id);
@@ -123,6 +125,9 @@ pub(super) fn converted_class_table(input: &CharacterInput, class_id: &str) -> (
             BonusTarget::SpellsKnown { class, level } if class == slug => (&mut known, *level),
             _ => continue,
         };
+        if !evaluate_applies(&rule.applies, &held, package, &facts, EvalContext::default()).includes() {
+            continue;
+        }
         let value = i16::try_from(evaluate_expr(expr, &held, package, &facts, EvalContext::default()).trunc()).unwrap_or(i16::MAX);
         let cell = &mut column[usize::from(level).min(9)];
         *cell = Some(cell.unwrap_or(0) + value);
@@ -160,6 +165,9 @@ const CASTERS: &[TabledCaster] = &[
     caster("inquisitor", "apg", "Inquisitor", "Advanced Player's Guide", Stat::Wisdom, Known::Table, None, INQUISITOR_ROWS),
     caster("oracle", "apg", "Oracle", "Advanced Player's Guide", Stat::Charisma, Known::Table, None, ORACLE_ROWS),
     caster("summoner", "apg", "Summoner", "Advanced Player's Guide", Stat::Charisma, Known::Table, None, SUMMONER_ROWS),
+    // The Unchained Summoner keeps the Summoner's spells per day and known; PCGen holds it as the
+    // Summoner class with a flag, so it has no CAST: lines of its own.
+    caster("unchained_summoner", "pu", "Unchained Summoner", "Pathfinder Unchained", Stat::Charisma, Known::Table, None, SUMMONER_ROWS),
     caster("guardian_naga", "b1", "Guardian Naga", "Bestiary", Stat::Charisma, Known::Table, None, GUARDIAN_NAGA_ROWS),
     caster("sorcerer_cleric_arcane", "ce", "Sorcerer/Cleric (Arcane)", "Core Essentials", Stat::Charisma, Known::Table, None, SORCERER_CLERIC_ARCANE_ROWS),
     caster("spirit_naga", "b1", "Spirit Naga", "Bestiary", Stat::Charisma, Known::Table, None, SPIRIT_NAGA_ROWS),
@@ -499,8 +507,8 @@ pub(super) fn explain_tabled_caster_spell_rows(
             );
         }
     }
-    // STC-47 packet C: every held casting class's block, after the rows the class code and the tables
-    // above emit, so it adds only what they leave out.
+    // Every held casting class's block, after the rows the class code and the tables above emit, so
+    // it adds only what they leave out.
     super::spellcasting::explain_casting_blocks(input, ability_modifiers, explanations);
 }
 
@@ -1031,8 +1039,8 @@ fn table_departures(slug: &str, level: u8, what: &str, hand: &[Option<i16>], con
         .collect()
 }
 
-/// STC-47 packet C, a proof and not a swap: where the converter lowers a class's `CAST:` and `KNOWN:`
-/// level lines onto its class record (packet B1), the converted table equals the engine's hand table
+/// A proof and not a swap: where the converter lowers a class's `CAST:` and `KNOWN:` level lines
+/// onto its class record, the converted table equals the engine's hand table
 /// at every class level 1-20, for every class that has both. The hand tables stay the source.
 #[cfg(test)]
 mod converted_table_proof_tests {
@@ -1104,6 +1112,24 @@ mod spell_cell_bonus_tests {
         let (per_day, _) = converted_class_table(&input, "class:investigator");
         assert!(per_day.iter().any(Option::is_some), "the converted record states the Investigator table: {per_day:?}");
         assert_eq!(spell_cell_bonuses(&input, "investigator"), [0; 10]);
+    }
+
+    /// A converted class row holds only where its own gate passes: `bard#spells_per_day_2` and
+    /// `bard#spells_known_2` apply from Bard 4, so a Bard 1 has no 2nd-level column and a Bard 4 has one.
+    #[test]
+    fn a_converted_class_row_counts_only_where_its_gate_passes() {
+        let bard = |level: u8| {
+            let mut input = load_character_input_fixture(include_str!("../../../tests/fixtures/rules_core/pf1_human_fighter_level1_ge06_deterministic_input.txt"))
+                .character_input
+                .expect("the fixture loads");
+            input.chosen.class_levels = vec![CharacterClassLevel { class_id: "class:bard".to_owned(), level }];
+            converted_class_table(&input, "class:bard")
+        };
+        let (per_day, known) = bard(1);
+        assert_eq!((per_day[1], per_day[2]), (Some(1), None), "Bard 1 per day: {per_day:?}");
+        assert_eq!((known[1], known[2]), (Some(2), None), "Bard 1 known: {known:?}");
+        let (per_day, known) = bard(4);
+        assert_eq!((per_day[2], known[2]), (Some(1), Some(2)), "Bard 4: per day {per_day:?}, known {known:?}");
     }
 
     /// The Sorcerer's base per-day table is reachable here (it was inline in the Sorcerer's own

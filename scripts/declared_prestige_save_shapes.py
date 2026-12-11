@@ -17,11 +17,11 @@ with the same declaration have equal formula values. A save that breaks the rule
 statements disagree and only the printed table can settle it. An operator ruling settles a
 conflict (`RULINGS`); a ruling on a slot that is no conflict stops the script.
 
-The fixture holds words (`good`, `poor`, `conflict`), never oracle text.
+The table holds words (`good`, `poor`, `conflict`), never oracle text.
 
     eval "$(scripts/fetch-pcgen-oracle.sh --check --quiet)"
-    python3 scripts/declared_prestige_save_shapes.py          # write the fixture
-    python3 scripts/declared_prestige_save_shapes.py --check  # exit 1 when the fixture differs
+    python3 scripts/declared_prestige_save_shapes.py          # write the table
+    python3 scripts/declared_prestige_save_shapes.py --check  # exit 1 when the table differs
 """
 
 from __future__ import annotations
@@ -36,7 +36,7 @@ from fractions import Fraction
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-OUT = REPO_ROOT / "tests" / "fixtures" / "rules_core" / "declared-prestige-save-shapes.json"
+OUT = REPO_ROOT / "data" / "class_saves" / "declared-prestige-save-shapes.json"
 
 # The classes whose converted save shape is Unrecognized. A Rust test
 # (`every_unrecognized_save_has_a_declared_shape_entry`) checks this list against the converted
@@ -170,7 +170,7 @@ def build() -> dict:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--check", action="store_true", help="exit 1 when the committed fixture differs")
+    parser.add_argument("--check", action="store_true", help="exit 1 when the committed table differs")
     args = parser.parse_args()
     text = json.dumps(build(), indent=2) + "\n"
     if args.check:

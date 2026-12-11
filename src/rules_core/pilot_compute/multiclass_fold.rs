@@ -10,10 +10,10 @@
 //!   or a prestige class whose converted record has a chassis row at that level; AND
 //! - each of its three save progressions has a source the fold can sum: the CRB class
 //!   table (`good_saves_for`, the pre-F3b reading for the 11 tabled classes); a Pathfinder
-//!   Unchained class's own chassis rows (STC-47 E4.2); or else the converted chassis record's
+//!   Unchained class's own chassis rows; or else the converted chassis record's
 //!   [`ClassChassis::save_shape`] is `Good` or `Poor`; for a prestige save that is
 //!   `Unrecognized`, the oracle's own good/poor declaration
-//!   (`tests/fixtures/rules_core/declared-prestige-save-shapes.json`) when the class's formulas
+//!   (`data/class_saves/declared-prestige-save-shapes.json`) when the class's formulas
 //!   agree with it. Otherwise `Degraded`, `Unrecognized` or no record at all is a NAMED claim-blocking diagnostic
 //!   ([`SAVE_SHAPE_DEGRADED`], [`SAVE_SHAPE_UNRECOGNIZED`], [`SAVE_SHAPE_UNKNOWN`]) --
 //!   never folded in as a poor save.
@@ -214,7 +214,7 @@ fn unchained_save_values(class_id: &str, level: u8) -> Option<[Rat; 3]> {
 }
 
 /// The good/poor word the pinned oracle declares for a prestige class's save whose converted
-/// formula is no PF1 form, from the committed fixture `scripts/declared_prestige_save_shapes.py`
+/// formula is no PF1 form, from the committed table `scripts/declared_prestige_save_shapes.py`
 /// writes (it holds words, never oracle text).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Deserialize)]
 #[serde(rename_all = "lowercase")]
@@ -233,6 +233,9 @@ struct DeclaredEntry {
     will: DeclaredSave,
 }
 
+/// The oracle's good/poor save declarations, written by `scripts/declared_prestige_save_shapes.py`.
+const DECLARED_PRESTIGE_SAVE_SHAPES: &str = include_str!("../../../data/class_saves/declared-prestige-save-shapes.json");
+
 fn declared_prestige_saves() -> &'static BTreeMap<String, [DeclaredSave; 3]> {
     static TABLE: OnceLock<BTreeMap<String, [DeclaredSave; 3]>> = OnceLock::new();
     TABLE.get_or_init(|| {
@@ -240,14 +243,12 @@ fn declared_prestige_saves() -> &'static BTreeMap<String, [DeclaredSave; 3]> {
         struct File {
             entries: Vec<DeclaredEntry>,
         }
-        let file: File =
-            serde_json::from_str(include_str!("../../../tests/fixtures/rules_core/declared-prestige-save-shapes.json"))
-                .expect("tests/fixtures/rules_core/declared-prestige-save-shapes.json must parse");
+        let file: File = serde_json::from_str(DECLARED_PRESTIGE_SAVE_SHAPES).expect("the declared prestige save table must parse");
         file.entries.into_iter().map(|e| (e.class_id, [e.fortitude, e.reflex, e.will])).collect()
     })
 }
 
-/// Save `index`'s declared shape for `class_id`, or `None` when the fixture has no entry.
+/// Save `index`'s declared shape for `class_id`, or `None` when the table has no entry.
 pub(crate) fn declared_prestige_save_shape(class_id: &str, index: usize) -> Option<DeclaredSave> {
     declared_prestige_saves().get(class_id)?.get(index).copied()
 }
@@ -263,7 +264,7 @@ pub(crate) fn multiclass_member(
     input: &CharacterInput,
     class_level: &CharacterClassLevel,
 ) -> Result<MulticlassMember, ComputationDiagnostic> {
-    // STC-47 base-save (operator ruling Q-5b, decisions §7.6: "PCGen's way"): each class's base save
+    // Base-save ruling Q-5b ("PCGen's way"): each class's base save
     // is rounded down on its own, then the classes add.
     multiclass_member_with(input, class_level, declared_prestige_save_shape).map(|mut member| {
         member.saves = member.saves.map(Rat::floor);
@@ -272,7 +273,7 @@ pub(crate) fn multiclass_member(
 }
 
 /// [`multiclass_member`] with the declared-shape lookup passed in, so a test can drive the
-/// conflict refusal the committed fixture no longer reaches.
+/// conflict refusal the committed table no longer reaches.
 fn multiclass_member_with(
     input: &CharacterInput,
     class_level: &CharacterClassLevel,
@@ -708,7 +709,17 @@ pub(crate) fn explain_multiclass_fold(
 mod tests {
     use super::*;
 
-    /// STC-47 base-save (operator ruling Q-5b, decisions §7.6, "PCGen's way"): a mix rounds each
+    /// The declared save table is shipping data: the engine reads it from `data/`, not from a test
+    /// fixture, and the file there is the table the fold reads.
+    #[test]
+    fn the_declared_prestige_save_table_ships_under_data() {
+        let shipped = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/data/class_saves/declared-prestige-save-shapes.json"))
+            .expect("the declared save table is under data/class_saves");
+        assert_eq!(DECLARED_PRESTIGE_SAVE_SHAPES, shipped);
+        assert!(!declared_prestige_saves().is_empty());
+    }
+
+    /// Base-save ruling Q-5b ("PCGen's way"): a mix rounds each
     /// class's base save down, then adds. Fighter 1 and Barbarian 1 each have good Fortitude
     /// `1/2 + 2`: +2 each, so +4 (not the 5 of `floor(2.5 + 2.5)`).
     #[test]
@@ -809,7 +820,7 @@ mod tests {
         }
     }
 
-    /// Negative control for the refusal the committed fixture no longer reaches: Sentinel's three
+    /// Negative control for the refusal the committed table no longer reaches: Sentinel's three
     /// converted saves are unrecognized, so a declaration that conflicts with the formula, or no
     /// declaration, refuses the member by name -- never folds it as a poor save.
     #[test]
