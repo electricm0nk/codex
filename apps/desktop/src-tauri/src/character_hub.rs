@@ -3124,11 +3124,7 @@ fn load_saved_character_and_weapon_copies_at_root(root: &Path) -> Result<(LoadSa
     let bow_ratings = copy_facts(&sets, &copy_keys, |facts| codex::rules_core::damage_total::composite_bow_rating(&facts.properties));
     // Only a copy whose off hand is recorded (by the file or the player) adds half Strength to its
     // damage (CRB p.187); one the slot assigner put beside another is swung alone.
-    let off_hand: Vec<CopyKey> = copy_keys
-        .iter()
-        .filter(|copy| matches!(equipment_sets::location_of(sets.active_set(), copy), Location::Slot { slot: BodySlot::WieldOff }))
-        .cloned()
-        .collect();
+    let off_hand = codex::rules_core::damage_total::recorded_off_hand_copies(sets.active_set(), &copy_keys);
     let breakdowns = resolve_weapon_damage_breakdown_with_hands(
         &sheet_input,
         corpus_fixture_bundle(),
