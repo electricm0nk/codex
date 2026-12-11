@@ -822,7 +822,7 @@ fn args_situation_tokens_are_three_across_two_feats() {
 /// keys*, so a feat claimed wired but producing nothing fails here — the exact
 /// failure mode this bundle's history is made of.
 #[test]
-fn twenty_four_of_args_forty_nine_unconditionally_bonused_feats_now_move_a_number() {
+fn twenty_six_of_args_forty_nine_unconditionally_bonused_feats_now_move_a_number() {
     let unconditionally_bonused: Vec<&str> = arg_feats::feat_tables()
         .iter()
         .filter(|entry| {
@@ -849,8 +849,9 @@ fn twenty_four_of_args_forty_nine_unconditionally_bonused_feats_now_move_a_numbe
 
     assert_eq!(
         moving.len(),
-        24,
-        "17 wired in the first pass + 7 in the second. Feats that move a number: {moving:?}"
+        26,
+        "17 wired in the first pass + 7 in the second + 2 whose FEAT target now resolves \
+         (Gnome Weapon Focus, Tree Hanger). Feats that move a number: {moving:?}"
     );
     for key in [
         "Echoes of Stone",
@@ -860,6 +861,8 @@ fn twenty_four_of_args_forty_nine_unconditionally_bonused_feats_now_move_a_numbe
         "Stretched Wings",
         "Defiant Luck",
         "Fiend Sight",
+        "Gnome Weapon Focus",
+        "Tree Hanger",
     ] {
         assert!(moving.contains(&key), "{key} was wired this cycle and must move a number");
     }

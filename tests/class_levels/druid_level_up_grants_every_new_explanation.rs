@@ -128,8 +128,9 @@ const FLAT_LEVEL_ONE_ID: &str = "class_chassis.druid.nature_sense";
 /// onward), so neither can ever appear as a grant within the
 /// `from_level >= 1` sweep -- verified, not assumed (see
 /// `flat_level_one_spell_math_ids_are_verified_constant_across_the_whole_range`).
-const FLAT_LEVEL_ONE_SPELL_MATH_IDS: [&str; 2] = [
+const FLAT_LEVEL_ONE_SPELL_MATH_IDS: [&str; 3] = [
     "class_chassis.druid.bonus_spells_per_day.spell_level_1",
+    "class_chassis.druid.spell_save_dc.spell_level_0",
     "class_chassis.druid.spell_save_dc.spell_level_1",
 ];
 

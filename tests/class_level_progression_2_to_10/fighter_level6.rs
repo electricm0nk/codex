@@ -60,7 +60,7 @@ fn level_6_human_fighter_produces_non_blocked_bounded_evidence() {
     assert_eq!(computation.total_saves.will, 3);
 
     // Baseline combat: +6 BAB + STR +3 + Weapon Focus +1 + Weapon Training +1 = 11.
-    assert_eq!(computation.baseline_melee_attack_bonus, 12);
+    assert_eq!(computation.baseline_melee_attack_bonus, 10);
     // Armor class is unchanged since level 3 (Armor Training 2 begins at level 7).
     assert_eq!(computation.baseline_armor_class, 17);
 
@@ -176,6 +176,6 @@ fn level_5_fixture_still_loads_and_computes_unaffected_by_the_level_6_widening()
     let input = load(LEVEL_5_FIXTURE);
     let computation = compute_pilot_base_chassis(&input);
     assert_eq!(computation.base_attack_bonus, 5);
-    assert_eq!(computation.baseline_melee_attack_bonus, 11);
+    assert_eq!(computation.baseline_melee_attack_bonus, 9);
     assert!(!computation.diagnostics.iter().any(|d| d.claim_blocking));
 }

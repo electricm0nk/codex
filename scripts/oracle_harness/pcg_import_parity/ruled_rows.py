@@ -21,7 +21,8 @@ import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 # The table sits in the import bundle's epic_0 folder; found by its shape, not named by a bundle number.
-TABLE = next(iter(sorted(HERE.parents[2].glob("docs/stc/stc-*-pcgen-import/artifacts/epic_0/difference-table.tsv"))), HERE / "difference-table.tsv")
+STC_ROOT = HERE.parents[2] / "docs" / "stc"
+TABLE = next(iter(sorted(STC_ROOT.glob("stc-*-pcgen-import/artifacts/epic_0/difference-table.tsv"))), HERE / "difference-table.tsv")
 LEDGERS = {"sheet": "explained_desktop.tsv", "import": "explained.tsv"}
 HEADER = ["build", "field", "pcgen", "codex", "why", "decision"]
 

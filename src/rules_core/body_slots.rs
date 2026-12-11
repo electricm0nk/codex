@@ -764,10 +764,10 @@ mod tests {
         println!("WieldMain with no hand tag (handedness unknown from tags): {weapons_no_hand_tag}");
         println!("#bonus rows whose slot_of differs from their principal: {bonus_rows_differ}");
 
-        assert_eq!(rules.len(), 7386);
-        assert_eq!(with_tag, 2906);
+        assert_eq!(rules.len(), 7506);
+        assert_eq!(with_tag, 3018);
         assert_eq!(with_line, 1617);
-        assert_eq!(resolved(&all), 2838);
+        assert_eq!(resolved(&all), 2950);
         assert_eq!(resolved(&principals), 2130);
         assert!(unknown_words.is_empty(), "a Slot: line we cannot read: {unknown_words:?}");
         assert_eq!(no_codex_slot.len(), 11, "{no_codex_slot:?}");

@@ -40,6 +40,42 @@ pub fn has_explanation(computation: &PilotBaseChassisComputation, id: &str) -> b
     computation.explanations.iter().any(|e| e.id == id)
 }
 
+/// True for an explanation id that belongs to a held casting class's casting block: its class
+/// level, caster level, concentration, and its per-day, base, known and save-DC rows per spell
+/// level. A multiclass mix gives every held casting class such a block, so the multiclass
+/// negative controls (which assert the mix gains none of the class's own bounded chassis
+/// explanations) must not count these. Mirrors `casting_key` in
+/// `src/rules_core/pilot_compute/spellcasting.rs`.
+pub fn is_held_casting_block_id(id: &str) -> bool {
+    let id = match id.strip_prefix("multiclass.") {
+        Some(rest) => match rest.split_once('.') {
+            Some((_, tail)) => tail,
+            None => return false,
+        },
+        None => id,
+    };
+    let segments: Vec<&str> = id.split('.').collect();
+    match segments.as_slice() {
+        ["class_chassis", _, "class_level" | "caster_level" | "concentration"] => true,
+        ["class_chassis", _, "partial_caster", "effective_caster_level"] => true,
+        ["class_chassis" | "class_spell", _, .., kind, level] => {
+            matches!(
+                *kind,
+                "total_spells_per_day"
+                    | "total_extracts_per_day"
+                    | "base_spells_per_day"
+                    | "spell_save_dc"
+                    | "extract_save_dc"
+                    | "spells_known"
+            ) && level
+                .strip_prefix("spell_level_")
+                .or_else(|| level.strip_prefix("extract_level_"))
+                .is_some_and(|n| n.parse::<u8>().is_ok())
+        }
+        _ => false,
+    }
+}
+
 /// SD-36 Epic F3d (decisions.md §14): the multiclass negative controls' assertion (b),
 /// STATUS PARITY with the class alone. Formerly "must stay claim-blocked in this slice".
 ///

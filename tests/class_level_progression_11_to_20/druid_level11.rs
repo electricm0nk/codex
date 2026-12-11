@@ -87,6 +87,7 @@ fn is_animal_companion_record(id: &str) -> bool {
 /// not the level-generic animal companion above.
 fn is_gated_druid_chassis_record(id: &str) -> bool {
     !is_animal_companion_record(id)
+        && !crate::common::is_held_casting_block_id(id)
         && (id.starts_with("class_chassis.druid.")
             || id.starts_with("class_feature.druid.")
             || id == "class_chassis.spell_baseline.druid")

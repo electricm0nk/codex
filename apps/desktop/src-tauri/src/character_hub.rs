@@ -3044,7 +3044,7 @@ fn load_saved_character_and_weapon_copies_at_root(root: &Path) -> Result<(LoadSa
     let saved_allocations = envelope.character_input.chosen.skill_allocations.clone();
     codex::rules_core::skill_allocation::family_ranks_to_one_specialty(&mut envelope.character_input);
     if envelope.character_input.chosen.skill_allocations != saved_allocations {
-        SavedCharacterStore::save(&envelope, root).map_err(|err| err.message)?;
+        save_and_mirror(&envelope, root)?;
     }
     build_character_ledger_on_first_load(root, &envelope.character_input);
     // Before anything computes: an old save gets its Default set and its bundle pieces (§8, §30).
@@ -23577,6 +23577,16 @@ mod tests {
         for (wire, engine_record) in chassis.into_iter().zip(&engine.base.explanations) {
             assert_eq!(wire.id, engine_record.id);
             assert_eq!(wire.value, engine_record.value, "value of {}", engine_record.id);
+            if engine_record.id == "combat.baseline_melee_attack_bonus" {
+                // The one row the load words as the sheet's attack line (`baseline_attack_rows`): the
+                // full attack, then the terms. Base attack +8 (Rogue 11) + Strength +4 + size +0 = 12; one
+                // further attack at +7 (CRB Chapter 8, "Full Attack").
+                assert_eq!(
+                    wire.detail,
+                    "+12/+7: melee attack, base attack bonus (+8) + Strength modifier (+4) + size modifier (+0) = 12, no weapon; each further attack 5 lower."
+                );
+                continue;
+            }
             assert_eq!(
                 wire.detail, engine_record.detail,
                 "detail for {} must cross verbatim",

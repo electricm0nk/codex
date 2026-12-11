@@ -168,6 +168,10 @@ fn wizard_level1_fabricates_no_spell_math() {
             explanation.id == RECOGNITION_ID
                 || explanation.id == SPECIALIST_BONUS_SLOT_EXPLANATION_ID
                 || explanation.id.starts_with("class_chassis.wizard.spell_save_dc.")
+                // The class's casting block (class level, caster level, concentration, per-day
+                // and known rows per spell level) is the real casting grounding every held
+                // casting class now carries.
+                || crate::common::is_held_casting_block_id(&explanation.id)
                 // SD-34 decisions.md section 18: widened BY CONSTRUCTION, not narrowed --
                 // class_feature_grant_consumer now emits real, citation-backed corpus_record
                 // ids for Wizard (previously wholesale-excluded); this shape carve-out admits

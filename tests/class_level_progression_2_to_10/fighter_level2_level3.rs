@@ -61,7 +61,7 @@ fn level_2_human_fighter_produces_non_blocked_bounded_evidence() {
     assert_eq!(computation.total_saves.will, 1);
 
     // Baseline combat advances with BAB: +2 BAB + STR +3 + Weapon Focus +1 = 6.
-    assert_eq!(computation.baseline_melee_attack_bonus, 7);
+    assert_eq!(computation.baseline_melee_attack_bonus, 6);
     // Armor class is unchanged at level 2 (no armor training yet): 10 + 4 + DEX 2 + Dodge 1.
     assert_eq!(computation.baseline_armor_class, 17);
 
@@ -131,7 +131,7 @@ fn level_3_human_fighter_produces_non_blocked_bounded_evidence() {
     assert_eq!(computation.total_saves.will, 2);
 
     // Baseline melee advances with BAB: +3 BAB + STR +3 + Weapon Focus +1 = 7.
-    assert_eq!(computation.baseline_melee_attack_bonus, 8);
+    assert_eq!(computation.baseline_melee_attack_bonus, 7);
     // Armor class is unchanged (DEX +2 stays under the raised MAXDEX): 10 + 4 + 2 + 1.
     assert_eq!(computation.baseline_armor_class, 17);
 }

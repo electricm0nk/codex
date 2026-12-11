@@ -338,9 +338,10 @@ fn bard_level8_gains_no_new_bard_namespaced_explanation_id() {
         computation
             .explanations
             .iter()
-            .filter(|e| e.id.starts_with("class_chassis.bard.")
+            .filter(|e| (e.id.starts_with("class_chassis.bard.")
                 || e.id.starts_with("class_feature.bard.")
                 || e.id == "class_chassis.spell_baseline.bard")
+                && !crate::common::is_held_casting_block_id(&e.id))
             .all(|e| known_bard_ids.contains(&e.id.as_str())
                 // SD-34 decisions.md section 18: widened BY CONSTRUCTION, not narrowed --
                 // class_feature_grant_consumer now emits real, citation-backed

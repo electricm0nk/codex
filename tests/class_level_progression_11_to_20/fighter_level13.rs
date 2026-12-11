@@ -174,7 +174,7 @@ fn fighter_level13_baseline_melee_attack_bonus_rises() {
     // Baseline melee attack bonus rises by the base-attack-bonus delta (+1)
     // plus the first-group Weapon Training delta (+1), from 18 at level 12
     // to 20 at level 13.
-    assert_eq!(computation.baseline_melee_attack_bonus, 21);
+    assert_eq!(computation.baseline_melee_attack_bonus, 17);
 
     // Baseline armor class is unchanged: Armor Training's rank (and thus
     // maximum Dexterity bonus) does not rise again at level 13.
@@ -205,7 +205,7 @@ fn fighter_level12_truth_is_unchanged_by_this_slice() {
         "level-12 Fighter must not gain the level-13 third weapon-training-group seam"
     );
 
-    assert_eq!(computation.baseline_melee_attack_bonus, 19);
+    assert_eq!(computation.baseline_melee_attack_bonus, 16);
 }
 
 // ----- Negative control: level 21 stays claim-blocked (PF1 has no 21st character level) -----

@@ -1805,11 +1805,11 @@ pub fn chosen_feat_targets(
 // §24: no interpreter, one corpus-verified formula per feat, each pinned by its
 // own test.
 //
-// **The ledger, as of 2026-08-01: 24 of ARG's 49 move a number, 25 do not.**
+// **The ledger: 26 of ARG's 49 move a number, 23 do not (24 and 25 on 2026-08-01, before two feats' FEAT target resolved).**
 // Derived, not declared: `tests/corpus_catalogs/race_guide_and_unchained_feats_apply_their_bonuses.rs`'s
-// `twenty_four_of_args_forty_nine_unconditionally_bonused_feats_now_move_a_number`
+// `twenty_six_of_args_forty_nine_unconditionally_bonused_feats_now_move_a_number`
 // runs the real pipeline once per catalog key and fails if the count drifts in
-// either direction. The 25 still deferred, by the engine dimension that does not
+// either direction. The still-deferred feats (the list below still names Gnome Weapon Focus and Tree Hanger, which now move a number), by the engine dimension that does not
 // exist for them:
 //
 // | dimension that does not exist | feats |

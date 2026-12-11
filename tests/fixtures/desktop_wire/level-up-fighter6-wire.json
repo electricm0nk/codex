@@ -1343,7 +1343,7 @@
         {
           "condition": null,
           "status": "unmet",
-          "text": "at least 2 of: requires Deific Obedience, requires skill focus (knowledge (religion)) from feat (no record in the corpus)"
+          "text": "at least 2 of: requires Deific Obedience, requires Skill Focus and requires Knowledge religion chosen for Skill Focus"
         },
         {
           "condition": null,
