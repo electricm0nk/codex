@@ -634,3 +634,36 @@ fn pcg_import_fixtures_a_material_that_lightens_an_item_is_a_modifier_the_engine
     assert!(row("Dagger").applied_modifiers.is_empty(), "a material that does not lighten stays a Buy Custom part only");
     assert_eq!(row("Chain Shirt").eqmods, ["Material ~ Mithril ~ Armor / Light"], "the Buy Custom part is kept");
 }
+
+/// A Starfinder pick goes under the class's own core slot when a core rule offers it: a mechanic
+/// trick is the Mechanic Trick class feature's pick, not the pick of another book's trick that also
+/// offers tricks (Technological Innovator), which the character does not hold.
+#[test]
+fn pcg_import_fixtures_a_starfinder_pick_goes_under_the_core_rule_that_offers_it() {
+    let package = catalog().for_game_mode("Starfinder").expect("the Starfinder catalog").starfinder_package().expect("its package");
+    let pick = super::map::starfinder_pick(package, &["mechanic_trick_overclocking".to_owned()]).expect("a rule offers the trick");
+    assert_eq!(pick.selection_id, "core:ability:mechanic_trick_overclocking");
+    assert_eq!(pick.choice_set_id, "core:ability:mechanic_class_feature_mechanic_trick");
+}
+
+/// The oracle's level-20 mechanic chose ten mechanic tricks; the import holds every one of them,
+/// so the Starfinder engine prints each as a class feature.
+#[test]
+fn pcg_import_fixtures_a_mechanics_chosen_tricks_are_held() {
+    use codex::rules_core::pilot_compute::sf_defense;
+    let file = oracle_fixture("sf_mechanic.pcg");
+    let package = catalog().for_game_mode("Starfinder").expect("the Starfinder catalog").starfinder_package().expect("its package");
+    let (build, _) = super::map::starfinder_build(package, &character_input_of(&file));
+    let held = sf_defense::held(package, &build).expect("held");
+    let tricks: Vec<&str> = file
+        .character_input
+        .chosen
+        .selected_choices
+        .iter()
+        .map(|choice| choice.selection_id.as_str())
+        .filter(|id| id.contains(":mechanic_trick_"))
+        .collect();
+    assert_eq!(tricks.len(), 10, "{tricks:?}");
+    let missing: Vec<&&str> = tricks.iter().filter(|id| !held.held.rules.contains_key(**id) || held.held.removed.contains(**id)).collect();
+    assert!(missing.is_empty(), "chosen tricks the engine does not hold: {missing:?}");
+}
