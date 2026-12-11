@@ -332,6 +332,7 @@ fn codex_view(sheet: &LoadSavedCharacterResponse) -> BTreeMap<String, String> {
     fields.extend(read_item_spells(&sheet.explanations));
     let sheet_rules = sheet_rule_package_for(codex::rules_core::game_system::GameSystem::Pathfinder1e).as_ref().ok();
     fields.extend(special_ability_view(&sheet.sheet_lines, |id| sheet_rules?.rule(id).map(|rule| rule.pool.clone())));
+    fields.extend(trait_ability_view(&sheet.selected_traits));
     for (field, value) in fields {
         out.entry(field).or_insert(value);
     }
@@ -658,6 +659,16 @@ fn special_ability_view(lines: &[SheetLineDto], pool_of: impl Fn(&str) -> Option
         .iter()
         .filter(|line| pool_of(&line.id).is_some_and(|pool| pool == "special_ability"))
         .map(|line| (format!("ability.{}", fold(&line.label)), "held".to_owned()))
+        .collect()
+}
+
+/// The character's selected traits, which PCGen lists among its special abilities (`SA`), by folded
+/// name: `trait:trait_chance_savior` -> `ability.chancesavior`.
+fn trait_ability_view(selected_traits: &[String]) -> BTreeMap<String, String> {
+    selected_traits
+        .iter()
+        .filter_map(|id| id.strip_prefix("trait:"))
+        .map(|slug| (format!("ability.{}", fold(slug.strip_prefix("trait_").unwrap_or(slug))), "held".to_owned()))
         .collect()
 }
 
@@ -1276,6 +1287,16 @@ fn pcg_import_parity_desktop_reads_the_special_ability_lines_of_the_sheet() {
     };
     let view = special_ability_view(&lines, pool_of);
     assert_eq!(view.keys().map(String::as_str).collect::<Vec<_>>(), ["ability.evasion", "ability.trapsense"]);
+    assert!(view.values().all(|v| v == "held"));
+}
+
+/// PCGen lists a trait among the special abilities; the sheet holds it as a selected trait, keyed
+/// by its folded name (the id's `trait_` part is no part of the name). An id of another kind is none.
+#[test]
+fn pcg_import_parity_desktop_a_selected_trait_is_a_special_ability_pcgen_lists() {
+    let selected = ["trait:trait_chance_savior".to_owned(), "trait:reactionary".to_owned(), "trait_choice:x".to_owned()];
+    let view = trait_ability_view(&selected);
+    assert_eq!(view.keys().map(String::as_str).collect::<Vec<_>>(), ["ability.chancesavior", "ability.reactionary"]);
     assert!(view.values().all(|v| v == "held"));
 }
 
