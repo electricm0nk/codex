@@ -1002,8 +1002,18 @@ pub fn resolve_weapon_damage_breakdown_with_copies(
     resolve_weapon_damage_breakdown_with_hands(character, corpus, equipment_effects, str_modifier, quantities, sizes, damage_overrides, bow_ratings, &[])
 }
 
-/// [`resolve_weapon_damage_breakdown_with_copies`] with `off_hand`, the copies the equipment set
-/// holds in the off hand: each adds half Strength to its damage (CRB p.187), the others full.
+/// The copies whose hand `set` records as the off hand, by the imported file or the player's move
+/// (ruling D-42). A copy with no recorded hand, such as a second weapon bought beside the first, is
+/// swung alone and takes full Strength, even when a slot assigner shows it in the off hand.
+pub fn recorded_off_hand_copies(set: &crate::saved_character::equipment_sets::EquipmentSet, copies: &[CopyKey]) -> Vec<CopyKey> {
+    use crate::saved_character::equipment_sets::{location_of, Location};
+    let off_hand = Location::Slot { slot: crate::rules_core::body_slots::BodySlot::WieldOff };
+    copies.iter().filter(|copy| location_of(set, copy) == off_hand).cloned().collect()
+}
+
+/// [`resolve_weapon_damage_breakdown_with_copies`] with `off_hand`, the copies whose hand is recorded
+/// as the off hand ([`recorded_off_hand_copies`]): each adds half Strength to its damage (CRB p.187),
+/// the others full.
 #[allow(clippy::too_many_arguments)]
 pub fn resolve_weapon_damage_breakdown_with_hands(
     character: &CharacterInput,
@@ -2064,7 +2074,7 @@ fn weapon_rows(
 /// the printed `1d8+4` and names every part. `None` when the weapon has no dice: absence, never `0`.
 ///
 /// The Strength part is the one the copy's hand gives (`resolve_weapon_damage_breakdown_with_hands`):
-/// half for a copy in the off hand (CRB p.187).
+/// half for a copy whose hand is recorded as the off hand (CRB p.187, ruling D-42).
 pub fn weapon_damage_total_row(
     weapon_record_key: &str,
     dice: Option<DiceExpression>,
@@ -4218,6 +4228,8 @@ mod weapon_copy_terms_tests {
     fn a_shields_own_material_does_not_improve_its_bash() {
         let darkwood = breakdowns(&[("Shield (Heavy/Wooden)", ActiveState::EquippedActive, &["Material ~ Darkwood"])], &[]);
         assert_eq!(attack_enhancement(of(&darkwood, "Shield (Heavy/Wooden)")), 0, "darkwood makes the shield lighter, not a masterwork weapon");
+        let armor = breakdowns(&[("Shield (Heavy/Wooden)", ActiveState::EquippedActive, &["Material ~ Darkwood", "Special Ability ~ +1 ~ Shield"])], &[]);
+        assert_eq!(attack_enhancement(of(&armor, "Shield (Heavy/Wooden)")), 0, "a +1 shield enhancement improves its Armor Class, not its bash");
         let weapon = breakdowns(&[("Shield (Heavy/Wooden)", ActiveState::EquippedActive, &["Special Ability ~ +1 ~ Weapon"])], &[]);
         assert_eq!(attack_enhancement(of(&weapon, "Shield (Heavy/Wooden)")), 1, "a +1 weapon enhancement on the shield reaches its bash");
     }
@@ -4252,6 +4264,34 @@ mod weapon_copy_terms_tests {
         let strength: Vec<(i16, WeaponHandSlot)> =
             rows.iter().filter(|row| row.weapon_item_id == "Dagger (Base)").filter_map(|row| row.str_modifier.as_ref().map(|part| (part.str_damage_modifier, part.hand))).collect();
         assert_eq!(strength, vec![(2, WeaponHandSlot::Primary), (1, WeaponHandSlot::OffHand)]);
+    }
+
+    /// Two daggers in hand, the first recorded in the main hand; the second's hand as the set records it.
+    fn dagger_strength_with_second_at(second_location: Option<crate::saved_character::equipment_sets::Location>) -> Vec<i16> {
+        use crate::rules_core::body_slots::BodySlot;
+        use crate::saved_character::equipment_sets::{EquipmentSet, Location, SetEntry};
+        let key = |ordinal| CopyKey { item_id: "Dagger (Base)".to_owned(), bonus: 0, ordinal };
+        let mut locations = vec![SetEntry { copy: key(0), location: Location::Slot { slot: BodySlot::WieldMain } }];
+        locations.extend(second_location.map(|location| SetEntry { copy: key(1), location }));
+        let set = EquipmentSet { name: "Default".to_owned(), locations };
+        let off_hand = recorded_off_hand_copies(&set, &[key(0), key(1)]);
+        let rows = breakdowns(&[("Dagger (Base)", ActiveState::EquippedActive, &[]), ("Dagger (Base)", ActiveState::EquippedActive, &[])], &off_hand);
+        rows.iter().filter(|row| row.weapon_item_id == "Dagger (Base)").filter_map(|row| row.str_modifier.as_ref().map(|part| part.str_damage_modifier)).collect()
+    }
+
+    /// Ruling D-42: a second weapon bought beside the first has no recorded hand, so it is swung
+    /// alone and adds full Strength (CRB p.187 halves it only for an off-hand attack).
+    #[test]
+    fn a_weapon_bought_beside_another_with_no_recorded_hand_adds_full_strength() {
+        assert_eq!(dagger_strength_with_second_at(None), vec![2, 2]);
+    }
+
+    /// Ruling D-42: a copy the file or the player puts in the off hand adds half Strength.
+    #[test]
+    fn a_copy_recorded_in_the_off_hand_adds_half_strength() {
+        use crate::rules_core::body_slots::BodySlot;
+        use crate::saved_character::equipment_sets::Location;
+        assert_eq!(dagger_strength_with_second_at(Some(Location::Slot { slot: BodySlot::WieldOff })), vec![2, 1]);
     }
 
     /// A record whose sheet rule holds two books' Range lines (`10` and `10`) reads 10 feet, not

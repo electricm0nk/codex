@@ -36,7 +36,7 @@ use crate::rules_core::pilot_compute::{
     combat_maneuver_bonus, combat_maneuver_defense, compute_pilot_base_chassis,
     equipped_weapon_stat_block, feat_derived_pillar_contributions, per_weapon_combat_rows, fighter_armor_training,
     fighter_level_in_mix, flat_footed_armor_class, iterative_attack_rows, touch_armor_class,
-    finesse_attack_ability_modifier, has_supported_class_chassis, melee_attack_ability_modifier, normalize_weapon_identity, require_active_state,
+    finesse_attack_ability_modifier, has_supported_class_chassis, normalize_weapon_identity, require_active_state,
     ArmorClassPart, ArmorClassParts, ComputationExplanation, FeatDerivedPillarContributions,
     weapon_focus_bonus_for, weapon_specialization_bonus_for, weapon_training_bonus_for,
     selected_skill_climb_is_class_skill, selected_skill_ranks,
@@ -377,11 +377,9 @@ pub fn item_spell_rows(equipped: &[EquipmentSelection], corpus: &SourcePackageCo
 /// requiring it forced character creation to claim the feat for characters
 /// no slot had granted it to.
 ///
-/// The one real, meaningful attack-bonus widening this DOES capture: the
-/// required Longsword may now carry `applied_modifiers` (sub-task 1/2/6),
-/// and a real attached enhancement's `to_hit_bonus` folds into
-/// `melee_attack_bonus` for the first time -- today's hardcoded formula has
-/// no awareness of equipment modifiers at all.
+/// `melee_attack_bonus` is base attack + Strength + size (ruling Q-E1.7-1),
+/// the fixed path's number: a weapon's enhancement, focus and training are
+/// on that weapon's own line (`combat.weapon_attack_bonus.<line>`).
 ///
 /// Returns `Err` with the unmet-condition messages (mirroring
 /// `unmet_combat_posture_conditions`'s own message shape) when any
@@ -557,62 +555,31 @@ pub fn compute_combat_baseline_from_corpus(
         .collect();
     let effects = compute_equipment_effects(&equipped, corpus);
 
-    // The number is the first melee weapon in hand's. Another weapon in hand has its own row
-    // (`damage_total::resolve_weapon_damage_breakdown`) and does not change it; with two copies of
-    // that weapon in hand the better one is the one swung. With none in hand it is base attack, the
-    // governing ability and size.
+    // Ruling Q-E1.7-1: the melee number is base attack + Strength + size, with no weapon term; every
+    // weapon's focus, training, finesse, enhancement and proficiency live on its own line
+    // (`corpus_weapon_attack_rows`). The first melee weapon in hand is read only for the refusal
+    // below, which the fixed path also makes (`combat.baseline_weapon_proficiency_unknown`).
     let main_hand = effects.per_item.iter().find(|item| {
         is_weapon_in_hand(&item.equipment_record_key, corpus)
             // A bow in hand is not swung. The table or the tags say; a weapon neither holds counts as swung.
             && weapon_entry_of(&item.equipment_record_key, corpus).is_none_or(|weapon| weapon.is_melee)
     });
-    let attack_bonus_delta = main_hand.map_or(0, |main| {
-        effects
-            .per_item
-            .iter()
-            .filter(|item| item.equipment_record_key == main.equipment_record_key)
-            .filter_map(|item| item.to_hit_bonus)
-            .max()
-            .unwrap_or(0)
-    });
     let weapon = main_hand.and_then(|main| weapon_entry_of(&main.equipment_record_key, corpus));
     // Only the table's answer can refuse; a weapon read from its tags owes the penalty it is known to.
     let on_table = main_hand.is_some_and(|main| weapon_table_row_of(&main.equipment_record_key, corpus).is_some());
-
-    // v0.6 alpha swarm, risks item #89 / tasks #80+#86 (2026-07-29): the
-    // nonproficiency penalty must be applied HERE TOO, not only in
-    // `pilot_compute::compute_combat_baseline`.
-    //
-    // This is the exact divergence
-    // `matches_the_hardcoded_baseline_exactly_for_every_currently_computed_build`
-    // exists to catch, and it caught it: applying the penalty on only one
-    // of the two paths made Wizard level 1 read 4 here and 0 there. Both
-    // paths swing the same weapon against the same character,
-    // so any proficiency rule that applies to one applies identically to
-    // the other -- and this corpus-aware path is the intended eventual
-    // replacement for the hardcoded one, so shipping it without the
-    // penalty would just re-introduce the same silent overstatement later.
-    //
-    // A weapon the CRB table does not hold has no answer here and owes no penalty; it has its own row.
-    let nonproficiency_penalty = match main_hand
+    // Unknown, never assumed: refuse rather than guess, as the fixed path does.
+    if let Some((weapon, None)) = main_hand
         .zip(weapon.as_ref())
         .map(|(main, weapon)| (weapon, held_weapon_proficiency(input, &main.equipment_record_key, weapon, corpus)))
+        .filter(|_| on_table)
     {
-        Some((_, Some(false))) => WEAPON_NONPROFICIENCY_ATTACK_PENALTY,
-        Some((_, Some(true))) | None => 0,
-        Some((_, None)) if !on_table => 0,
-        Some((weapon, None)) => {
-            // Unknown, never assumed. Same contract as the hardcoded path:
-            // refuse to produce a number rather than guess a penalty.
-            unmet.push(format!(
-                "this character's proficiency with {} is unknown (a class in \
-                 the mix has no ingested weapon-proficiency record), so the nonproficiency \
-                 penalty cannot be resolved",
-                weapon.key
-            ));
-            0
-        }
-    };
+        unmet.push(format!(
+            "this character's proficiency with {} is unknown (a class in \
+             the mix has no ingested weapon-proficiency record), so the nonproficiency \
+             penalty cannot be resolved",
+            weapon.key
+        ));
+    }
 
     if !unmet.is_empty() {
         return Err(unmet);
@@ -635,28 +602,7 @@ pub fn compute_combat_baseline_from_corpus(
 
     let level = supported_fighter_level(input).unwrap_or(1);
     let strength_modifier = base.ability_modifiers.strength;
-    let weapon_training_bonus = weapon.as_ref().map_or(0, |weapon| weapon_training_bonus_for(input, weapon, level));
-    let attack_ability_modifier = weapon
-        .as_ref()
-        .map_or(strength_modifier, |weapon| melee_attack_ability_modifier(input, weapon, &base.ability_modifiers));
-    let focus_bonus = main_hand.map_or(0, |main| {
-        weapon_focus_bonus_by_record(input, &main.equipment_record_key, weapon.as_ref().map(|weapon| weapon.key))
-    });
-    // The size modifier is applied HERE TOO, not only in
-    // `pilot_compute::compute_combat_baseline`, for exactly the reason the
-    // nonproficiency penalty above states: this is the path
-    // `resolve_unified_pilot_snapshot` gates on, so it is the number the
-    // player's sheet reads, while
-    // `matches_the_hardcoded_baseline_exactly_for_every_currently_computed_build`
-    // pins the two paths equal. One-sided application would both leave the
-    // shipped sheet wrong and break that parity test.
-    let melee_attack_bonus = base.base_attack_bonus
-        + attack_ability_modifier
-        + focus_bonus
-        + size_armor_class_modifier
-        + weapon_training_bonus
-        + attack_bonus_delta
-        + nonproficiency_penalty;
+    let melee_attack_bonus = base.base_attack_bonus + strength_modifier + size_armor_class_modifier;
 
     let armor_training = fighter_armor_training(level);
     let effective_max_dex = effects.max_dex_cap.map(|cap| cap + armor_training.max_dex_increase);
@@ -899,8 +845,19 @@ pub fn corpus_weapon_attack_rows(
         let ability = rule.as_ref().map_or(governing, |(value, _)| *value);
         let rule_detail = rule.map_or_else(String::new, |(_, words)| format!(" {words}."));
         let applied = selection.applied_modifiers.as_slice();
-        let training = crate::rules_core::damage_total::swashbuckler_weapon_training_attack(input, key, table_key, applied);
-        let training_term = if training == 0 { String::new() } else { format!(" + Swashbuckler Weapon Training ({training:+})") };
+        use crate::rules_core::damage_total::swashbuckler_weapon_training_attack;
+        let training = swashbuckler_weapon_training_attack(input, key, table_key, applied);
+        // Fighter Weapon Training on its group (ruling Q-E1.7-1: a weapon term): `weapon_training_bonus_for`
+        // less the swashbuckler half it also holds, which `training` reads with this copy's modifiers.
+        let level = supported_fighter_level(input).unwrap_or(1);
+        let fighter_training = weapon.as_ref().map_or(0, |weapon| {
+            weapon_training_bonus_for(input, weapon, level) - swashbuckler_weapon_training_attack(input, weapon.key, Some(weapon.key), &[])
+        });
+        let mut training_term = if training == 0 { String::new() } else { format!(" + Swashbuckler Weapon Training ({training:+})") };
+        if fighter_training != 0 {
+            training_term.push_str(&format!(" + Fighter Weapon Training ({fighter_training:+})"));
+        }
+        let training = training + fighter_training;
         let focus = weapon_focus_bonus_by_record(input, key, weapon.as_ref().map(|weapon| weapon.key));
         let (penalty, proficiency_detail) = match weapon.as_ref().and_then(|weapon| held_weapon_proficiency(input, key, weapon, corpus)) {
             Some(false) => (WEAPON_NONPROFICIENCY_ATTACK_PENALTY, ""),
@@ -1775,6 +1732,23 @@ mod weapon_line_per_copy_tests {
         let rows = in_hand(&fighter(1, &[("Rapier (Base)", IN_HAND, &[]), ("Rapier (Base)", IN_HAND, &[keen])]));
         assert_eq!(value(&rows, "combat.weapon_threat_range_low.rapier"), Some(18));
         assert_eq!(value(&rows, "combat.weapon_threat_range_low.rapier.1"), Some(15), "the keen copy doubles 18-20");
+    }
+
+    /// Fighter Weapon Training is a weapon term, so it is on the line of a weapon in its group
+    /// (ruling Q-E1.7-1), not on the melee line: a Fighter 5 with Heavy Blades adds +1 to a
+    /// variant longsword's line (CRB Fighter, "Weapon Training").
+    #[test]
+    fn fighter_weapon_training_is_on_the_line_of_a_weapon_in_its_group() {
+        let sword = [("Longsword (Cold Iron/Masterwork)", IN_HAND, &[] as &[&str])];
+        let line = "combat.weapon_attack_bonus.longswordcoldironmasterwork";
+        let untrained = fighter(5, &sword);
+        let mut trained = untrained.clone();
+        trained.chosen.selected_choices.push(crate::rules_core::character_input::SelectedChoice {
+            choice_set_id: "choice:fighter_weapon_training_group".to_owned(),
+            selection_id: "group:heavy_blades".to_owned(),
+        });
+        let before = value(&in_hand(&untrained), line).expect("the variant longsword's line");
+        assert_eq!(value(&in_hand(&trained), line), Some(before + 1));
     }
 
     #[test]
