@@ -4605,6 +4605,29 @@ mod class_armor_and_maneuver_tests {
             assert_eq!(sheet.flat_footed_armor_class == sheet.armor_class, keeps, "{class} {level} corpus path");
         }
     }
+
+    /// The twins agree: the headless receipt and the corpus path give one melee line, one Armor Class,
+    /// one flat-footed AC, one CMB and one CMD; the melee line is also the sheet's baseline row.
+    #[test]
+    fn the_headless_receipt_and_the_corpus_path_agree_on_every_defense_and_maneuver_total() {
+        let corpus = corpus();
+        for (class, level) in [("brawler", 18), ("monk", 5), ("swashbuckler", 14), ("wilder", 11), ("shifter", 10), ("rogue", 4), ("rogue", 3), ("fighter", 5)] {
+            let input = class_at(class, level);
+            let base = compute_pilot_base_chassis(&input);
+            let corpus_path = compute_combat_baseline_from_corpus(&base, &input, &corpus).unwrap_or_else(|unmet| panic!("{class} {level}: {unmet:?}"));
+            let sheet_melee = crate::rules_core::pilot_compute_corpus::baseline_attack_rows(&base, &input, (0, ""))
+                .into_iter()
+                .find(|row| row.id == "combat.baseline_melee_attack_bonus")
+                .map(|row| row.value);
+            let at = format!("{class} {level}");
+            assert_eq!(row(&base, "combat.baseline_melee_attack_bonus"), corpus_path.melee_attack_bonus, "{at} melee");
+            assert_eq!(sheet_melee, Some(corpus_path.melee_attack_bonus), "{at} sheet melee row");
+            assert_eq!(row(&base, "defense.baseline_armor_class"), corpus_path.armor_class, "{at} AC");
+            assert_eq!(row(&base, "defense.flat_footed_armor_class"), corpus_path.flat_footed_armor_class, "{at} flat-footed AC");
+            assert_eq!(row(&base, "combat.combat_maneuver_bonus"), corpus_path.combat_maneuver_bonus, "{at} CMB");
+            assert_eq!(row(&base, "defense.combat_maneuver_defense"), corpus_path.combat_maneuver_defense, "{at} CMD");
+        }
+    }
 }
 
 /// Dragon Disciple Ability Boost on the scores every total reads.

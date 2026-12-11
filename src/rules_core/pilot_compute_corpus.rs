@@ -32,7 +32,8 @@ use crate::rules_core::equipment_effects::{compute_equipment_effects, stand_in_r
 use crate::rules_core::equipment_resolver::{equipment_converted_resolve, equipment_id_resolve};
 use crate::rules_core::race_resolver::race_size_for_race_token;
 use crate::rules_core::pilot_compute::{
-    apply_human_ability_bonus, character_is_proficient_with, choice_selection,
+    apply_human_ability_bonus, armor_class_bonuses_to_cmd, character_is_proficient_with, choice_selection,
+    class_armor_class_bonuses, class_combat_maneuver_bonus,
     combat_maneuver_bonus, combat_maneuver_defense, compute_pilot_base_chassis,
     equipped_weapon_stat_block, feat_derived_pillar_contributions, per_weapon_combat_rows, fighter_armor_training,
     fighter_level_in_mix, flat_footed_armor_class, iterative_attack_rows, touch_armor_class,
@@ -647,16 +648,21 @@ pub fn compute_combat_baseline_from_corpus(
     // size per creature so non-stacking holds structurally. `size` and
     // `size_armor_class_modifier` are resolved once, above the attack bonus,
     // because attack rolls take the identical Table 8-1 value.
-    let armor_class_parts = armor_class_parts_from_corpus(
+    let mut armor_class_parts = armor_class_parts_from_corpus(
         &effects,
         (dexterity_modifier, effective_max_dex, dexterity_contribution),
         (format!("{size:?}"), size_armor_class_modifier),
         &feat_contributions,
     );
+    let class_bonuses = class_armor_class_bonuses(input, &base.ability_modifiers);
+    for bonus in &class_bonuses {
+        armor_class_parts.add(bonus.part, bonus.words.clone(), bonus.value);
+    }
     let armor_class = armor_class_parts.total();
     debug_assert_eq!(
         armor_class,
-        ARMOR_CLASS_BASE + effects.armor_class_delta + dexterity_contribution + size_armor_class_modifier + feat_armor_class_bonus,
+        ARMOR_CLASS_BASE + effects.armor_class_delta + dexterity_contribution + size_armor_class_modifier + feat_armor_class_bonus
+            + class_bonuses.iter().map(|b| b.value).sum::<i16>(),
         "the parts hold every term of this path's sum"
     );
 
@@ -707,7 +713,9 @@ pub fn compute_combat_baseline_from_corpus(
         flat_footed_armor_class(
             armor_class,
             dexterity_contribution,
-            effects.armor_class_lost_flat_footed() + feat_contributions.denied_to_flat_footed_armor_class(),
+            effects.armor_class_lost_flat_footed()
+                + feat_contributions.denied_to_flat_footed_armor_class()
+                + class_bonuses.iter().filter(|b| !b.kept_when_flat_footed).map(|b| b.value).sum::<i16>(),
         )
     };
     // Shared formulas, deliberately not re-derived: `pilot_compute` owns both,
@@ -722,13 +730,13 @@ pub fn compute_combat_baseline_from_corpus(
         dexterity_modifier,
         Some(size),
         size.special_size_modifier(),
-    );
+    ) + class_combat_maneuver_bonus(input);
     let cmd = combat_maneuver_defense(
         base.base_attack_bonus,
         strength_modifier,
         dexterity_modifier,
         size.special_size_modifier(),
-    );
+    ) + armor_class_bonuses_to_cmd(input, &base.ability_modifiers);
 
     Ok(CorpusAwareCombatBaseline {
         melee_attack_bonus,
