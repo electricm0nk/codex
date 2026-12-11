@@ -697,7 +697,11 @@ mod spellcasting_shaped_class_closure_tests {
 /// - **Known**: [`spells_known_table`]; for a class with no hand known table, its converted class
 ///   record's `SpellsKnown` rows ([`class_casting_tables::converted_class_table`]).
 pub(super) fn explain_casting_blocks(input: &CharacterInput, ability_modifiers: &AbilityModifiers, explanations: &mut Vec<ComputationExplanation>) {
-    for class_level in &input.chosen.class_levels {
+    // A class a held record grants casting levels in (a creature's race, an archetype's template)
+    // casts at that level: PCGen's `PCLEVEL` is its caster level.
+    let granted = super::class_casting_tables::granted_casting_levels(input);
+    let blocks = input.chosen.class_levels.iter().map(|class_level| (class_level, false)).chain(granted.iter().map(|class_level| (class_level, true)));
+    for (class_level, is_granted) in blocks {
         let class_id = class_level.class_id.as_str();
         let slug = class_id.strip_prefix("class:").unwrap_or(class_id);
         let level = class_level.level;
@@ -769,6 +773,7 @@ pub(super) fn explain_casting_blocks(input: &CharacterInput, ability_modifiers: 
                 _ => None,
             })
             .or_else(|| (manifester.is_some() || matches!(slug, "kineticist" | "unchained_summoner")).then(|| (i16::from(level), format!("the {name} level"))))
+            .or_else(|| is_granted.then(|| (i16::from(level), format!("the {name} levels a held record grants"))))
             .filter(|(value, _)| *value >= 1);
         let Some((caster_level, rule)) = caster_level else { continue };
         push(explanations, "caster_level", None, format!("{prefix}.caster_level"), caster_level, format!("{name} caster level {caster_level}, from {rule}"));

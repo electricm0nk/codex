@@ -62,7 +62,7 @@ use codex_ingest::pcg_import::parse::parse;
 
 #[path = "common/operator_samples.rs"]
 mod operator_samples;
-use codex_ingest::pcg_import::wire::ImportFile;
+use codex_ingest::pcg_import::wire::{CustomRecord, ImportFile};
 
 const SAMPLES: [&str; 7] = ["pf_Cleric", "pf_Paladin", "pf_Rogue", "pf_goldielocks", "sf_mechanic", "sf_mechanic_drone", "sf_soldier"];
 const HARNESS: &str = "scripts/oracle_harness/pcg_import_parity";
@@ -133,6 +133,12 @@ fn pcgen_view(text: &str, starfinder: bool) -> (BTreeMap<String, String>, Vec<St
         }
     };
     let race = get(if starfinder { "race" } else { "RACE" }).unwrap_or("");
+    // `Dragon (Gold) (Great Wyrm)`: a race record's name holds one parenthesised part at most; a
+    // second is the SUBRACE of a template the character holds, which PCGen prints after the name.
+    let race = match (race.find(" ("), race.rfind(" (")) {
+        (Some(first), Some(last)) if last > first => &race[..last],
+        _ => race,
+    };
     // `Human (Varisian)`: the race by its stem when the full name is no record.
     let race_entry = catalog.race(race).or_else(|| catalog.race(race.split(" (").next().unwrap_or(race)));
     out.insert("race".into(), race_entry.map_or_else(|| fold(race), |entry| id_tail(&entry.id)));
@@ -158,7 +164,8 @@ fn pcgen_view(text: &str, starfinder: bool) -> (BTreeMap<String, String>, Vec<St
     let mut gear: BTreeMap<String, i64> = BTreeMap::new();
     let mut weight: BTreeMap<String, f64> = BTreeMap::new();
     for (key, value) in &kv {
-        if let Some(class) = key.strip_prefix("pcg.class.") {
+        // A class held at level 0 (a creature's casting class, its level printed empty) holds no level.
+        if let Some(class) = key.strip_prefix("pcg.class.").filter(|_| !value.trim().is_empty()) {
             out.insert(format!("class.{}", catalog.class_id(class).map_or_else(|| fold(class), id_tail)), value.to_string());
         } else if *key == "pcg.gold" {
             put(&mut out, "money".into(), value.trim().replace(',', "").parse::<f64>().ok().map(|gp| ((gp * 100.0).round() as i64).to_string()));
@@ -395,6 +402,13 @@ fn copy_weights(selections: &[EquipmentSelection], sets: &EquipmentSets, corpus:
     out
 }
 
+/// What a copy of a Create item weighs: its record's weight per piece times its pieces; `None` for
+/// a copy of no Create item or of one with no weight.
+fn custom_copy_weight(records: &[CustomRecord], item_id: &str, pieces: u32) -> Option<f64> {
+    let id = item_id.strip_prefix("custom:")?;
+    Some(records.iter().find(|record| record.id == id)?.weight_lbs? * f64::from(pieces))
+}
+
 /// Codex's view of one imported file, keyed like [`pcgen_view`].
 fn codex_view(file: &ImportFile) -> BTreeMap<String, String> {
     let starfinder = file.report.game_mode == "Starfinder";
@@ -449,7 +463,7 @@ fn codex_view(file: &ImportFile) -> BTreeMap<String, String> {
         };
         // PCGen's QTY counts bundles; a stack counts pieces (E1.8), so compare in bundles.
         let line = format!("gear.{}@{place}", name_of(&key));
-        if let Some(lbs) = weights.get(map_key) {
+        if let Some(lbs) = weights.get(map_key).copied().or_else(|| custom_copy_weight(&file.custom.equipment, &key.item_id, facts.quantity.unwrap_or(1))) {
             *weight.entry(format!("{line}.weight")).or_insert(0.0) += lbs;
         }
         *gear.entry(line).or_insert(0) += u64::from(facts.quantity.unwrap_or(1) / record_base_quantity(&key.item_id));
@@ -934,4 +948,33 @@ fn pcg_import_parity_a_gear_line_weighs_what_the_sheets_load_weighs() {
     let corpus = load_equipment_corpus(&[BookCorpusRoot { book_id: "core_rulebook", dir: &core }]);
     let weights = copy_weights(&selections, &sets, &corpus);
     assert_eq!([weights.get(&keys[0].map_key()).copied(), weights.get(&keys[1].map_key()).copied(), weights.get(&keys[2].map_key()).copied()], [Some(25.0), Some(8.0), None], "{weights:?}");
+}
+
+/// PCGen prints a race with the SUBRACE of a template it holds after the race's own name
+/// (`Dragon (Gold) (Great Wyrm)`: the age template `Great Wyrm`, `ce_templates.lst:948`). A race
+/// record's name holds one parenthesised part at most, so a second one is the template's, not the race.
+#[test]
+fn pcg_import_parity_a_templates_subrace_is_not_part_of_the_race() {
+    let (pcgen, _) = pcgen_view("RACE=Dragon (Gold) (Great Wyrm)\n", false);
+    assert_eq!(pcgen.get("race").map(String::as_str), Some("dragongold"), "{pcgen:?}");
+}
+
+/// A class the file holds at level 0 (a creature's casting class, `CLASS:Sorcerer/Cleric
+/// (Arcane)|LEVEL:0`, printed with an empty level) holds no level, so it is no class field.
+#[test]
+fn pcg_import_parity_a_class_held_at_level_0_is_no_class_field() {
+    let (pcgen, _) = pcgen_view("pcg.class.Sorcerer/Cleric (Arcane)=\npcg.class.Dragon=30\n", false);
+    let classes: Vec<&str> = pcgen.keys().filter(|key| key.starts_with("class.")).map(String::as_str).collect();
+    assert_eq!(classes, ["class.dragon"], "{pcgen:?}");
+}
+
+/// A Create item weighs its record's weight per piece times its pieces (`Bite (Natural/Primary)`:
+/// `WT:0.0`, so 0), as PCGen's line does; a copy of no Create item has no such weight.
+#[test]
+fn pcg_import_parity_a_create_items_line_weighs_its_records_weight() {
+    let record = |id: &str, weight_lbs: Option<f64>| CustomRecord { id: id.to_owned(), name: id.to_owned(), description: String::new(), stats: Vec::new(), weight_lbs, price_gp: None, container_capacity_lbs: None, bonuses: Vec::new() };
+    let records = [record("pcg-equipment-1", Some(0.0)), record("pcg-equipment-2", Some(1.5))];
+    assert_eq!(custom_copy_weight(&records, "custom:pcg-equipment-1", 1), Some(0.0));
+    assert_eq!(custom_copy_weight(&records, "custom:pcg-equipment-2", 3), Some(4.5));
+    assert_eq!(custom_copy_weight(&records, "Longsword (Base)", 1), None);
 }

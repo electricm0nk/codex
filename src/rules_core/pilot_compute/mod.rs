@@ -281,7 +281,7 @@ mod class_alchemist_investigator;
 mod class_barbarian;
 mod class_bard_skald;
 mod class_casting_tables;
-pub use class_casting_tables::granted_casting_levels;
+pub use class_casting_tables::{creature_ability_adjustments, granted_casting_levels};
 mod class_cleric;
 mod class_dispatch;
 mod class_druid_shaman;

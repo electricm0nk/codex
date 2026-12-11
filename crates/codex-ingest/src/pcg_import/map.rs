@@ -30,7 +30,8 @@ use codex::rules_core::character_input::{
 };
 use codex::rules_core::feat_effects::chooser_contract_for_feat;
 use codex::rules_core::feat_identity;
-use codex::rules_core::pilot_compute::build_pilot_headless_receipt;
+use codex::rules_core::pilot_compute::{build_pilot_headless_receipt, creature_ability_adjustments};
+use codex::rules_core::rules_catalog::class_spell_levels::class_spell_list_entries;
 use codex::rules_core::pilot_compute_corpus::{compute_combat_baseline_from_corpus, compute_selected_skill_modifiers_from_corpus};
 use codex::rules_core::pilot_compute::sf_abilities::{self, SfAbilityBuild};
 use codex::rules_core::pilot_compute::sf_chassis::{self, SfChassisBuild};
@@ -437,6 +438,39 @@ impl<'a> Importer<'a> {
     }
 
     /// The class id Codex holds for `class_id`: its unchained class when the file says so.
+    /// The held class a file's class name is: its record's, or the id a class Codex has no record of
+    /// is held by (a creature's racial class, [`Self::class_levels`]) when the character holds it.
+    fn held_class_of(&self, name: &str, class_levels: &[ClassLevelWire]) -> Option<String> {
+        match self.catalog.class_id(name) {
+            Some(id) => Some(self.held_class_id(id)),
+            None => Some(format!("class:{}", slug(name))).filter(|id| class_levels.iter().any(|held| held.class_id == *id)),
+        }
+    }
+
+    /// A creature race with no Create record: its record's ability adjustments, and those of the
+    /// racial-traits rows it grants ([`creature_ability_adjustments`]), added to the file's scores,
+    /// as a Create race's adjustments are ([`Self::final_scores`]).
+    fn add_creature_adjustments(&mut self, race_id: &str, class_levels: &[ClassLevelWire], scores: &mut AbilitiesWire) {
+        let adjustments = creature_ability_adjustments(&engine_input(&self.chosen_so_far(race_id, class_levels, scores)));
+        let fields = [&mut scores.strength, &mut scores.dexterity, &mut scores.constitution, &mut scores.intelligence, &mut scores.wisdom, &mut scores.charisma];
+        for (score, adjustment) in fields.into_iter().zip(adjustments) {
+            *score += adjustment;
+        }
+        if adjustments == [0; 6] {
+            return;
+        }
+        // The race's note and Create feat said no adjustment was applied; its record's were.
+        const APPLIED: &str = "its creature record's ability adjustments are applied";
+        for (kind, _, text) in &mut self.notes {
+            if *kind == NoteKind::Race {
+                *text = text.replace("no racial ability adjustment applied", APPLIED);
+            }
+        }
+        for feat in &mut self.custom.feats {
+            feat.description = feat.description.replace("no racial ability adjustment was applied", APPLIED);
+        }
+    }
+
     fn held_class_id(&self, class_id: &str) -> String {
         self.unchained.iter().find(|(core, _)| core == class_id).map_or(class_id, |(_, unchained)| unchained).to_owned()
     }
@@ -876,7 +910,12 @@ impl<'a> Importer<'a> {
     fn read_spell(&mut self, line: &Line) {
         let name = line.value().to_owned();
         let class = line.get("CLASS").unwrap_or_default();
-        let class_id = self.catalog.class_id(class).map(str::to_owned);
+        // A class Codex holds no record of but casts from a list of its own (a creature's casting
+        // class, which its race grants levels in: `Sorcerer/Cleric (Arcane)`).
+        let class_id = self.catalog.class_id(class).map(str::to_owned).or_else(|| {
+            let id = format!("class:{}", slug(class));
+            class_spell_list_entries(&id).is_some().then_some(id)
+        });
         let (true, Some(source_class_id)) = (self.catalog.holds_spell(&name), class_id) else {
             let why = if self.catalog.holds_spell(&name) { "no Codex class to cast it" } else { "no Codex record" };
             self.unmapped(NoteKind::Spell, format!("{name} ({class}): {why}; kept as a custom spell"));
@@ -1253,6 +1292,9 @@ impl<'a> Importer<'a> {
         let mut ability_scores = self.final_scores(race.as_ref());
         let race_id = race.as_ref().map_or_else(|| format!("race:{}", self.race_name.to_lowercase()), |race| race.id.clone());
         let class_levels = self.class_levels();
+        if race.is_none() && starfinder.is_none() {
+            self.add_creature_adjustments(&race_id, &class_levels, &mut ability_scores);
+        }
         let (source_package_id, game_system) = match starfinder {
             Some(package) => {
                 ability_scores = self.starfinder_scores(package, &race_id, &class_levels, ability_scores);
@@ -1308,7 +1350,7 @@ impl<'a> Importer<'a> {
         let levels: Vec<HitPointLevelWire> = self
             .level_hit_points
             .iter()
-            .filter_map(|(class, _, rolled)| Some(HitPointLevelWire { class_id: self.held_class_id(self.catalog.class_id(class)?), value: (*rolled)? }))
+            .filter_map(|(class, _, rolled)| Some(HitPointLevelWire { class_id: self.held_class_of(class, class_levels)?, value: (*rolled)? }))
             .collect();
         let whole = class_levels
             .iter()

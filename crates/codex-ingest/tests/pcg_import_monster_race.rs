@@ -60,3 +60,56 @@ fn a_great_wyrm_gold_dragon_imports_with_its_race_kit_and_caster_level() {
     let granted: Vec<_> = granted_casting_levels(&input).into_iter().map(|c| (c.class_id, c.level)).collect();
     assert_eq!(granted, [("class:sorcerer_cleric_arcane".to_owned(), caster)], "the race grants the export's caster level");
 }
+
+/// The sample's file, converted, and its text; `None` when the oracle's sample is absent.
+fn great_wyrm() -> Option<(String, codex_ingest::pcg_import::wire::ImportFile)> {
+    let pcg = oracle_repo().join("code/testsuite/PCGfiles/pf_goldielocks.pcg");
+    if !pcg.exists() {
+        println!("SKIPPED: the oracle's sample is absent at {} (run scripts/fetch-pcgen-oracle.sh)", pcg.display());
+        return None;
+    }
+    let text = std::fs::read_to_string(&pcg).unwrap();
+    let catalog = Catalog::load(&repo_root()).expect("the checkout holds converted rules");
+    let file = convert(&text, "pf_goldielocks.pcg", &catalog).expect("the file converts");
+    Some((text, file))
+}
+
+/// Each level's saved hit die result (`CLASSABILITIESLEVEL:Dragon=n|HITPOINTS:10`) is kept for the
+/// creature's racial class, which Codex holds by its racial hit dice, not by a class record.
+#[test]
+fn a_creatures_racial_class_keeps_each_levels_saved_hit_points() {
+    let Some((text, file)) = great_wyrm() else { return };
+    let saved: Vec<u8> = text.lines().filter(|line| line.starts_with("CLASSABILITIESLEVEL:Dragon=")).filter_map(|line| line.split("HITPOINTS:").nth(1)?.split('|').next()?.parse().ok()).collect();
+    let kept: Vec<(String, u8)> = file.hit_points.iter().flat_map(|hp| &hp.levels).map(|level| (level.class_id.clone(), level.value)).collect();
+    assert_eq!(kept, saved.iter().map(|value| ("class:dragon".to_owned(), *value)).collect::<Vec<_>>());
+}
+
+/// The spells the file's creature knows through the casting class its race grants (`Known Spells`,
+/// `CLASS:Sorcerer/Cleric (Arcane)`) are the character's known spells of that class, not Create
+/// spells; the import is not refused for them.
+///
+/// **One is not:** the class reads a spell on both its lists at the lower level (Antimagic Field:
+/// sorcerer 6, cleric 8), while the file knows Antimagic Field as an 8th-level spell. Codex counts
+/// it at 6, so 6th level holds one spell over the table's 3, and the last 6th-level spell read
+/// (Heal) is kept as a Create spell. A chosen spell carries no level of its own in Codex yet.
+#[test]
+fn the_spells_of_a_casting_class_the_race_grants_are_known_spells() {
+    let Some((text, file)) = great_wyrm() else { return };
+    let named = text.lines().filter(|line| line.starts_with("SPELLNAME:") && line.contains("|CLASS:Sorcerer/Cleric (Arcane)|")).count();
+    let input = character_input_of(&file);
+    let known = input.chosen.spells_selected.iter().filter(|spell| spell.source_class_id == "class:sorcerer_cleric_arcane").count();
+    let created: Vec<&str> = file.custom.spells.iter().map(|spell| spell.name.as_str()).collect();
+    assert_eq!((named, known, created), (33, 32, vec!["Heal"]), "{:?}", file.report.warnings);
+    assert!(blocking_reasons(&input).is_empty(), "the spells refuse nothing: {:?}", blocking_reasons(&input));
+}
+
+/// A creature race with no Create record adds its record's own ability adjustments
+/// (`b1_races.lst:136`, the gold dragon: `BONUS:STAT|STR|6`, `DEX,CON,WIS,CHA|4`, `INT|4`) to the
+/// file's scores (all 10), as a Create race's adjustments are added.
+#[test]
+fn a_creature_race_adds_its_records_ability_adjustments() {
+    let Some((_, file)) = great_wyrm() else { return };
+    let scores = character_input_of(&file).chosen.ability_scores;
+    let got = [scores.strength, scores.dexterity, scores.constitution, scores.intelligence, scores.wisdom, scores.charisma];
+    assert_eq!(got, [16, 14, 14, 14, 14, 14]);
+}

@@ -268,6 +268,25 @@ pub fn granted_casting_levels(input: &CharacterInput) -> Vec<CharacterClassLevel
         .collect()
 }
 
+/// The ability adjustments a creature race with no Create record carries (PCGen's `BONUS:STAT` on
+/// its race row and on the racial-traits rows it grants, `b1_races.lst:136`), in the order
+/// Strength, Dexterity, Constitution, Intelligence, Wisdom, Charisma: the held `Ability` rules of
+/// a `monster` record and of the `internal_flag` rows a race row grants (the only flag rows that
+/// convert with their bonuses), each gate checked. A Create race's adjustments are its chassis's.
+pub fn creature_ability_adjustments(input: &CharacterInput) -> [i16; 6] {
+    use crate::rules_core::sheet_rule::{split_rule_id, Ability, BonusTarget};
+    let mut out = [0i16; 6];
+    for (index, value) in held_numbers(input, |id, target| match target {
+        BonusTarget::Ability(ability) if matches!(split_rule_id(id).1, "monster" | "internal_flag") => {
+            Some([Ability::Str, Ability::Dex, Ability::Con, Ability::Int, Ability::Wis, Ability::Cha].iter().position(|a| a == ability)?)
+        }
+        _ => None,
+    }) {
+        out[index] += i16::try_from(value).unwrap_or(0);
+    }
+    out
+}
+
 /// What the held records' `SpellCell` rules (PCGen's `BONUS:SPELLCAST`) add to each spell level's
 /// per-day column of `class` (a slug). The Psychic Detective template's `-10` at every level takes
 /// the Investigator's extracts (`oa_templates.lst:10`).
@@ -1081,6 +1100,53 @@ mod granted_class_spell_rows_tests {
             diagnostics.len() == 1 && diagnostics[0].message.contains("6 distinct spells known but only 5 slots") && diagnostics[0].message.contains("level 9"),
             "the race's grant holds the Couatl to the table's count: {diagnostics:?}"
         );
+    }
+
+    /// A class the race grants casting levels in has the casting block a held class has: its class
+    /// level and caster level are the granted level (PCGen's `PCLEVEL`, the couatl's 9), its
+    /// concentration that plus Charisma's modifier, and a save DC at each spell level it casts.
+    #[test]
+    fn a_granted_casting_class_has_its_level_caster_level_concentration_and_save_dcs() {
+        const PREFIX: &str = "class_chassis.sorcerer_cleric_arcane";
+        let mut input = load_character_input_fixture(include_str!("../../../tests/fixtures/rules_core/pf1_human_fighter_level1_ge06_deterministic_input.txt"))
+            .character_input
+            .expect("the fixture loads");
+        input.chosen.race_id = "race:couatl".to_owned();
+        input.chosen.class_levels = vec![CharacterClassLevel { class_id: "class:couatl_outsider".to_owned(), level: 12 }];
+        input.chosen.ability_scores.charisma = 16;
+        let rows = build_pilot_headless_receipt(&input).computation.explanations;
+        let value = |id: String| rows.iter().find(|row| row.id == id).map(|row| row.value);
+        assert_eq!(value(format!("{PREFIX}.class_level")), Some(9));
+        assert_eq!(value(format!("{PREFIX}.caster_level")), Some(9));
+        assert_eq!(value(format!("{PREFIX}.concentration")), Some(9 + 3));
+        assert_eq!((0..=4).map(|level| value(format!("{PREFIX}.spell_save_dc.spell_level_{level}"))).collect::<Vec<_>>(), [13, 14, 15, 16, 17].map(Some));
+        assert_eq!(value(format!("{PREFIX}.spell_save_dc.spell_level_5")), None, "no DC at a spell level the 9th-level table does not cast");
+    }
+
+    /// A creature race with no Create record carries its record's own ability adjustments
+    /// (`b1_races.lst:74`, the couatl: `BONUS:STAT|STR|...`), read from the converted record.
+    #[test]
+    fn a_creature_races_record_gives_its_ability_adjustments() {
+        use super::creature_ability_adjustments;
+        let package = crate::rules_core::sheet_rule_package::package().as_ref().expect("the package");
+        let id = package.find("monster", "couatl").expect("the couatl's record");
+        let mut stated = [0i16; 6];
+        for (rule_id, rule) in package.rules.iter().filter(|(rule_id, _)| rule_id.split('#').next() == Some(id.as_str())) {
+            use crate::rules_core::sheet_rule::{Ability, BonusTarget, Expr, SheetValue};
+            if let (Some(BonusTarget::Ability(ability)), SheetValue::Number(Expr::Const(n))) = (&rule.target, &rule.value) {
+                let at = [Ability::Str, Ability::Dex, Ability::Con, Ability::Int, Ability::Wis, Ability::Cha].iter().position(|a| a == ability).unwrap();
+                stated[at] += i16::try_from(*n).unwrap_or_else(|_| panic!("{rule_id}"));
+            }
+        }
+        assert_ne!(stated, [0; 6], "the couatl's record states adjustments");
+        let mut input = load_character_input_fixture(include_str!("../../../tests/fixtures/rules_core/pf1_human_fighter_level1_ge06_deterministic_input.txt"))
+            .character_input
+            .expect("the fixture loads");
+        input.chosen.race_id = "race:couatl".to_owned();
+        input.chosen.class_levels = vec![CharacterClassLevel { class_id: "class:couatl_outsider".to_owned(), level: 12 }];
+        assert_eq!(creature_ability_adjustments(&input), stated);
+        input.chosen.race_id = "race:human".to_owned();
+        assert_eq!(creature_ability_adjustments(&input), [0; 6], "a Create race's adjustments are its chassis's");
     }
 }
 
