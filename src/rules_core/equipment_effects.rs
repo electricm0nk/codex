@@ -669,9 +669,13 @@ pub(crate) fn attached_weapon_enhancement(
     corpus: &SourcePackageContent,
 ) -> AttachedWeaponEnhancement {
     let weapon_is_natural_attack = is_natural_attack_weapon(weapon_record);
+    // CRB "Shield Bash Attacks": a shield's own enhancement or material does not improve its bash;
+    // only a weapon enhancement put on it (`Special Ability ~ +1 ~ Weapon`) does.
+    let host_is_shield = weapon_record.is_shield || stand_in_record(weapon_record, corpus).is_some_and(|base| base.is_shield);
     let records: Vec<&CorpusEquipmentRecord> = applied_modifiers
         .iter()
         .filter_map(|modifier_item_id| equipment_converted_resolve(modifier_item_id, corpus))
+        .filter(|record| !host_is_shield || record.identity.ends_with("~ Weapon"))
         .filter(|record| {
             // `compute_equipmods_effect` already reads the record's own settled enhancement and
             // returns `None` if it has none -- that alone is the precise "is this an equipmods

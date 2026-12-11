@@ -2931,7 +2931,7 @@ pub(super) fn ground_per_weapon_combat_totals(
         &input.chosen.selected_choices,
     );
 
-    // STC-47 F3: one line per copy in hand; a kind's n-th further copy is `<slug>.<n>`.
+    // One line per copy in hand; a kind's n-th further copy is `<slug>.<n>`.
     let mut grounded: Vec<&str> = Vec::new();
 
     for selection in &input.chosen.equipment_selections {

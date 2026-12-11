@@ -823,19 +823,27 @@ pub fn armor_class_parts_from_corpus(
 /// (`Shield (Light/Steel)`, `Lion's Shield`) is a shield.
 fn is_weapon_in_hand(record_key: &str, corpus: &SourcePackageContent) -> bool {
     (resolve_base_damage_dice(record_key, corpus).is_some() || weapon_entry_of(record_key, corpus).is_some())
-        && !equipment_converted_resolve(record_key, corpus).is_some_and(|record| {
-            record.is_shield || stand_in_record(record, corpus).is_some_and(|base| base.is_shield)
-        })
+        && !is_shield(record_key, corpus)
 }
 
-/// STC-47 F3: a worn shield whose record (or its base item) states a damage die is swung as a weapon,
-/// its bash line (CRB, "Shield Bash Attacks"). A buckler is not, whatever its data's die: the rule text
-/// says "you can't bash someone with a buckler" (operator Q1: the rule text over the oracle's figure).
+/// A worn shield whose record (or its base item) states a damage die is swung as a weapon, its bash
+/// line (CRB, "Shield Bash Attacks"). A buckler is not ([`is_shield_with_no_bash`]): the rule text
+/// over the oracle's figure.
 fn is_bash_line(record_key: &str, corpus: &SourcePackageContent) -> bool {
+    is_shield(record_key, corpus) && !is_shield_with_no_bash(record_key, corpus) && resolve_base_damage_dice(record_key, corpus).is_some()
+}
+
+fn is_shield(record_key: &str, corpus: &SourcePackageContent) -> bool {
+    equipment_converted_resolve(record_key, corpus).is_some_and(|record| record.is_shield || stand_in_record(record, corpus).is_some_and(|base| base.is_shield))
+}
+
+/// A buckler: a shield no one bashes with, whatever its data's die (CRB, "you can't bash someone
+/// with a buckler"), so it has no weapon line at all.
+pub fn is_shield_with_no_bash(record_key: &str, corpus: &SourcePackageContent) -> bool {
     let Some(record) = equipment_converted_resolve(record_key, corpus) else { return false };
     let base = stand_in_record(record, corpus);
-    let buckler = [Some(record), base].into_iter().flatten().any(|r| r.name.to_ascii_lowercase().contains("buckler") || r.identity.to_ascii_lowercase().contains("buckler"));
-    (record.is_shield || base.is_some_and(|base| base.is_shield)) && !buckler && resolve_base_damage_dice(record_key, corpus).is_some()
+    is_shield(record_key, corpus)
+        && [Some(record), base].into_iter().flatten().any(|r| r.name.to_ascii_lowercase().contains("buckler") || r.identity.to_ascii_lowercase().contains("buckler"))
 }
 
 /// The attack row of a weapon in hand the CRB table does not hold by its own name, which the headless
@@ -858,7 +866,7 @@ pub fn corpus_weapon_attack_rows(
         .collect();
     let size = race_size_for_race_token(&input.chosen.race_id).map_or(0, |size| size.armor_class_size_modifier());
     let mut rows: Vec<ComputationExplanation> = Vec::new();
-    // STC-47 F3: one line per copy in hand, each read with its own selection's modifiers (a keen copy);
+    // One line per copy in hand, each read with its own selection's modifiers (a keen copy);
     // a kind's n-th further copy is `<slug>.<n>`.
     let mut kinds: Vec<String> = Vec::new();
     let mut cursor = 0;
@@ -964,7 +972,7 @@ pub fn ranged_attack_baseline_row(base: &PilotBaseChassisComputation, input: &Ch
     })
 }
 
-/// STC-47 batch 1, baseline attack (ruling Q-E1.7-1, `decisions.md §2.1`): the sheet's melee and
+/// Baseline attack (ruling Q-E1.7-1, `decisions.md §2.1`): the sheet's melee and
 /// ranged lines, `combat.baseline_melee_attack_bonus` and `combat.baseline_ranged_attack_bonus`: base
 /// attack + Strength (melee) or Dexterity (ranged) + size, with no weapon term, plus what a worn item
 /// states on every attack (`worn`: its value and its words); then each further attack of the full
@@ -1057,7 +1065,7 @@ pub const CARRIED_WEAPON_ROW_NOTE: &str = " Carried, not in hand: the total as i
 /// hand, through the same two producers a weapon in hand reads (the CRB table's
 /// [`per_weapon_combat_rows`], then [`corpus_weapon_attack_rows`]). Additive: a caller keeps any row
 /// the weapons in hand already hold under the same id. A carried copy's line follows its kind's
-/// copies in hand (STC-47 F3): with one dagger in hand, a carried dagger is `dagger.1`.
+/// copies in hand: with one dagger in hand, a carried dagger is `dagger.1`.
 pub fn carried_weapon_combat_rows(
     base: &PilotBaseChassisComputation,
     input: &CharacterInput,
@@ -1666,7 +1674,7 @@ mod item_spell_row_tests {
     }
 }
 
-/// STC-47 batch 1, F3: one weapon line per held copy. Every copy of a kind gets its own rows, keyed
+/// One weapon line per held copy. Every copy of a kind gets its own rows, keyed
 /// `<slug>` for the kind's first copy and `<slug>.<n>` for the n-th further one, in hand first, then
 /// carried; each line holds its category and critical multiplier; a shield that states a damage die
 /// is a bash line (a buckler is not: CRB, "you can't bash someone with a buckler"); the sheet's melee
