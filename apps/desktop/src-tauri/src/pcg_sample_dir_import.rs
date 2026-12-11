@@ -6,8 +6,8 @@
 //! (`tests/fixtures/pcg_characters/skald`, our own file) goes the same path on every run.
 //!
 //! **Does not cover:** PCGen's totals (`pcg_import_parity_desktop`); the screen and the print. It asserts
-//! only that the fixture saves, and that PCGen's own sample gold dragon great wyrm saves with no import
-//! error; a sample that does not save is printed, not failed (the gate on all of them saving is a later
+//! only that the fixture saves, that PCGen's own sample gold dragon great wyrm saves with no import
+//! error, and that its sample drone file saves onto its mechanic with no import error; a sample that does not save is printed, not failed (the gate on all of them saving is a later
 //! card's).
 
 use std::path::{Path, PathBuf};
@@ -77,27 +77,58 @@ fn every_pcg_in_the_sample_dir_saves_or_says_why() {
     let _ = std::fs::remove_dir_all(&scratch);
 }
 
-/// PCGen's sample gold dragon great wyrm (`$PCGEN_REPO_DIR/code/testsuite/PCGfiles/pf_goldielocks.pcg`)
-/// saves through the app's import: its race, its 30 Dragon levels (8 racial hit dice, 22 from its age
-/// kit) and its race's casting are all held, and the notes list no import error.
-#[test]
-fn a_great_wyrm_gold_dragon_saves_with_no_import_error() {
+/// One of PCGen's own samples (`$PCGEN_REPO_DIR/code/testsuite/PCGfiles/<name>.pcg`) through the
+/// converter and the app's import into a fresh root: the converter's file, and the saved notes'
+/// import errors or the claim-blocking messages. `None` when the oracle checkout is absent.
+fn import_oracle_sample(name: &str) -> Option<(codex_ingest::pcg_import::wire::ImportFile, Result<Vec<String>, Vec<String>>)> {
     let oracle = std::env::var("PCGEN_REPO_DIR").ok().filter(|dir| !dir.is_empty()).map(PathBuf::from).unwrap_or_else(|| PathBuf::from(std::env::var("HOME").expect("HOME")).join("workspace/repos/pcgen"));
-    let pcg = oracle.join("code/testsuite/PCGfiles/pf_goldielocks.pcg");
+    let pcg = oracle.join(format!("code/testsuite/PCGfiles/{name}.pcg"));
     if !pcg.exists() {
         println!("SKIPPED: the oracle's sample is absent at {} (run scripts/fetch-pcgen-oracle.sh)", pcg.display());
-        return;
+        return None;
     }
-    let scratch = std::env::temp_dir().join(format!("codex-pcg-gold-dragon-{}", std::process::id()));
+    let scratch = std::env::temp_dir().join(format!("codex-pcg-oracle-{name}-{}", std::process::id()));
     std::fs::create_dir_all(&scratch).unwrap();
     let out = scratch.join("out.json");
-    let root = scratch.join("characters").join("dragon");
-    codex_ingest::pcg_import::run(&pcg, &out, &repo_root()).expect("the converter reads the file");
-    let response = import_pcg_json(&std::fs::read_to_string(&out).unwrap(), &root, "dragon", "2026-12-10T00:00:00Z", "0.0.0-test").expect("the import runs");
+    let root = scratch.join("characters").join(name);
+    let file = codex_ingest::pcg_import::run(&pcg, &out, &repo_root()).expect("the converter reads the file");
+    let response = import_pcg_json(&std::fs::read_to_string(&out).unwrap(), &root, name, "2026-12-10T00:00:00Z", "0.0.0-test").expect("the import runs");
     let outcome = match response.outcome {
         CreateCharacterResponse::Saved { .. } => Ok(import_error_lines(&load_character_bio_at_root(&root).expect("the bio loads").notes)),
         CreateCharacterResponse::Blocked { diagnostics } => Err(diagnostics.into_iter().filter(|d| d.claim_blocking).map(|d| format!("{}: {}", d.id, d.message)).collect::<Vec<_>>()),
     };
     let _ = std::fs::remove_dir_all(&scratch);
+    Some((file, outcome))
+}
+
+/// PCGen's sample gold dragon great wyrm saves through the app's import: its race, its 30 Dragon
+/// levels (8 racial hit dice, 22 from its age kit) and its race's casting are all held, and the notes
+/// list no import error.
+#[test]
+fn a_great_wyrm_gold_dragon_saves_with_no_import_error() {
+    let Some((_, outcome)) = import_oracle_sample("pf_goldielocks") else { return };
     assert_eq!(outcome, Ok(Vec::new()), "the file saves and its notes list no import error");
+}
+
+/// PCGen's sample drone file imports onto its mechanic (the master file beside it): the mechanic
+/// saves with no import error, holds its drone (the block prints the drone race), and its save holds
+/// the drone's chassis under the drone's chooser.
+///
+/// **Does not cover:** the chassis, feats and mods printing on the block. This mechanic holds two AIs,
+/// so its drone's level comes from its `Mechanic AI Level Divestment` picks, whose records the
+/// converted package does not hold; the drone's level reads 0 and its companion modifier is not held.
+#[test]
+fn a_drone_file_saves_onto_its_mechanic_with_no_import_error() {
+    use crate::rule_system_adapter::RuleSystemAdapter;
+    let Some((file, outcome)) = import_oracle_sample("sf_mechanic_drone") else { return };
+    assert_eq!(outcome, Ok(Vec::new()), "the mechanic saves and its notes list no import error");
+    let chosen = &file.character_input.chosen;
+    assert!(chosen.class_levels.iter().any(|c| c.class_id == "core:class:mechanic"), "{:?}", chosen.class_levels);
+    assert!(
+        chosen.selected_choices.iter().any(|c| c.choice_set_id == "core:companion_mod:drone" && c.selection_id == "core:pool_option:drone_chassis_selection_stealth"),
+        "{:?}",
+        chosen.selected_choices
+    );
+    let chassis = crate::sf_adapter::StarfinderAdapter.chassis_resolve(&codex_ingest::pcg_import::map::character_input_of(&file));
+    assert!(chassis.sheet_lines.iter().any(|l| l.kind == crate::sf_drone_print::COMPANION_KIND && l.id == "core:race:drone"), "the drone block prints");
 }

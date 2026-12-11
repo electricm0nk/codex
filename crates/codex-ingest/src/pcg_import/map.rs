@@ -38,7 +38,7 @@ use codex::rules_core::pilot_compute::sf_chassis::{self, SfChassisBuild};
 use codex::rules_core::pilot_compute::sf_defense::{self, SfBuild};
 use codex::rules_core::pilot_compute::sf_loadout::{self, SfLoadout};
 use codex::rules_core::pilot_compute::{sf_attack, sf_skills, sf_spells};
-use codex::rules_core::sheet_rule::{Ability, SheetRulePackage, offer_selects, split_rule_id};
+use codex::rules_core::sheet_rule::{Ability, Effect, Fact, SheetRulePackage, offer_selects, split_rule_id};
 use codex::saved_character::equipment_sets::{
     CopyFacts, CopyKey, DEFAULT_SET_NAME, EquipmentSet, EquipmentSets, Location, SetEntry, copy_keys, eqmod_option_key, project,
 };
@@ -258,9 +258,9 @@ pub fn convert(text: &str, source_file: &str, catalog: &Catalog) -> Result<Impor
         importer.read(line);
     }
     let file = importer.finish(&lines);
-    // `decisions.md §21` Q-A: a companion file (a `MASTER` line: `sf_mechanic_drone`'s drone) imports
-    // as its own character only when the Starfinder engine computes it as one; Codex computes a drone
-    // on its master's sheet (`sf_drone_print`), so otherwise the file is refused by name.
+    // A companion file (a `MASTER` line: a mechanic's drone) imports onto its master
+    // ([`convert_onto_master`]); read alone, it is a character only when the Starfinder engine
+    // computes it as one, and is otherwise refused by name.
     if let (Some(package), Some(master)) = (catalog.starfinder_package(), lines.iter().find(|line| line.key() == "MASTER"))
         && let Err(reason) = starfinder_verdict(package, &character_input_of(&file))
     {
@@ -272,6 +272,80 @@ pub fn convert(text: &str, source_file: &str, catalog: &Catalog) -> Result<Impor
         ));
     }
     Ok(file)
+}
+
+/// The master's file a companion file names (`MASTER:<name>|...|FILE:<file>`), when it is one.
+pub fn companion_master_file(text: &str) -> Option<String> {
+    parse(text).iter().find(|line| line.key() == "MASTER").and_then(|line| line.get("FILE")).map(str::to_owned)
+}
+
+/// A companion file (a mechanic's drone) imported onto its master: the master's own import, with
+/// each pick of the companion saved as the master's choice for the companion's chooser (the key the
+/// master's companion block reads). A master that holds no follower of the companion's kind takes
+/// nothing: the companion is listed under the notes' "Import Errors".
+pub fn convert_onto_master(master_text: &str, master_file: &str, text: &str, source_file: &str, catalog: &Catalog) -> Result<ImportFile, String> {
+    let mut file = convert(master_text, master_file, catalog)?;
+    let lines = parse(text);
+    let master = lines.iter().find(|line| line.key() == "MASTER").ok_or_else(|| format!("{source_file} is not a companion file: it has no MASTER line"))?;
+    let kind = master.get("TYPE").unwrap_or("companion").to_owned();
+    let name = lines.iter().find(|line| line.key() == "CHARACTERNAME").map_or("", |line| line.value().trim()).to_owned();
+    let package = catalog.for_game_mode(&file.report.game_mode)?.starfinder_package().filter(|package| holds_a_follower(package, &character_input_of(&file), &kind));
+    let Some(package) = package else {
+        file.bio.notes.push_str(&format!("\n## Import Errors\n\n- {kind} {name} ({source_file}): {master_file} holds no {kind}, so nothing of it was taken\n"));
+        return Ok(file);
+    };
+    let mut taken = Vec::new();
+    for line in lines.iter().filter(|line| line.key() == "ABILITY" && line.get("CATEGORY") != Some("FEAT")) {
+        let key = line.get("KEY").unwrap_or(line.value());
+        let Some(pick) = companion_pick(package, line, key) else { continue };
+        file.report.lines.push(ReportLine {
+            key: line.key().to_owned(),
+            from: format!("{source_file}: {key}"),
+            outcome: Outcome::Mapped,
+            to: format!("selectedChoices {} {} ({kind} {name})", pick.choice_set_id, pick.selection_id),
+        });
+        taken.push(key.to_owned());
+        file.character_input.chosen.selected_choices.push(pick);
+    }
+    file.bio.notes.push_str(&format!("\n### {kind} {name} ({source_file})\n- taken onto {master_file}: {}\n", taken.join(", ")));
+    Ok(file)
+}
+
+/// Whether a rule the master holds hands out a follower of role `kind` (`Fact::CompanionSlots`).
+fn holds_a_follower(package: &SheetRulePackage, input: &CharacterInput, kind: &str) -> bool {
+    let (build, _) = starfinder_build(package, input);
+    let Ok(held) = sf_defense::held(package, &build) else { return false };
+    held.held.rules.keys().filter(|id| !held.held.removed.contains(*id)).filter_map(|id| package.rule(id)).any(|rule| {
+        rule.grants.iter().any(|effect| matches!(effect, Effect::FactGrant(Fact::CompanionSlots { role, .. }) if role.eq_ignore_ascii_case(kind)))
+    })
+}
+
+/// A companion's pick line (`Drone Chassis Selection` keyed `Drone Chassis ~ Stealth`, `Drone Feat ~
+/// Far Shot`): the option its key names, alone or as the line's name with the key's choice.
+fn companion_pick(package: &SheetRulePackage, line: &Line, key: &str) -> Option<ChoiceWire> {
+    let choice = key.split_once(" ~ ").map_or(key, |(_, right)| right);
+    let mut pick = starfinder_pick(package, &[slug(key), slug(&format!("{} {choice}", line.value()))])?;
+    // An option a drone mod offers too (Skill Subroutines' skill units) is the companion modifier's pick.
+    let option = package.rule(&pick.selection_id)?;
+    if let Some(slot) = package
+        .rules
+        .values()
+        .find(|rule| split_rule_id(&rule.id).1 == "companion_mod" && rule.offers.as_ref().is_some_and(|offer| offer_selects(offer, option)))
+    {
+        pick.choice_set_id = slot.id.clone();
+    }
+    Some(pick)
+}
+
+/// The option record one of `wanted` names (a core record first), under the first rule that offers it.
+fn starfinder_pick(package: &SheetRulePackage, wanted: &[String]) -> Option<ChoiceWire> {
+    let option = package
+        .rules
+        .values()
+        .filter(|rule| !rule.id.contains('#') && wanted.iter().any(|w| split_rule_id(&rule.id).2 == w))
+        .min_by_key(|rule| !rule.id.starts_with("core:"))?;
+    let slot = package.rules.values().find(|rule| rule.offers.as_ref().is_some_and(|offer| offer_selects(offer, option)))?;
+    Some(ChoiceWire { choice_set_id: slot.id.clone(), selection_id: option.id.clone() })
 }
 
 /// Some of an `EQUIPNAME` line's pieces in one place of the imported set: one stack.
@@ -796,19 +870,7 @@ impl<'a> Importer<'a> {
     /// no record or no offer matches.
     fn read_starfinder_pick(&mut self, line: &Line, key: &str) -> bool {
         let Some(package) = self.catalog.starfinder_package() else { return false };
-        let wanted = [slug(key), slug(&format!("{} {key}", line.value()))];
-        let Some(option) = package
-            .rules
-            .values()
-            .filter(|rule| !rule.id.contains('#') && wanted.iter().any(|w| split_rule_id(&rule.id).2 == w))
-            .min_by_key(|rule| !rule.id.starts_with("core:"))
-        else {
-            return false;
-        };
-        let Some(slot) = package.rules.values().find(|rule| rule.offers.as_ref().is_some_and(|offer| offer_selects(offer, option))) else {
-            return false;
-        };
-        let pick = ChoiceWire { choice_set_id: slot.id.clone(), selection_id: option.id.clone() };
+        let Some(pick) = starfinder_pick(package, &[slug(key), slug(&format!("{} {key}", line.value()))]) else { return false };
         self.mapped(line, &format!("selectedChoices {} {}", pick.choice_set_id, pick.selection_id));
         self.picks.push((pick.clone(), line.clone(), self.report.lines.len() - 1));
         self.choices.push(pick);
