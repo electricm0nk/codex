@@ -6,8 +6,8 @@ Joins `ruled_rows.tsv` (mechanism, status, decision) to the difference table
 whose status is `ruled`: a `sheet` row to `explained_desktop.tsv`, an `import` row to `explained.tsv`
 (`build, field, pcgen, codex, why, decision`). A mechanism whose status is `fix` gets no row: where PCGen
 is right, Codex changes and the difference goes away. Run it after the values settle (the table is made
-again); it writes only rows it can name, replaces the rows of the mechanisms it owns, and leaves every other
-ledger row as it is.
+again); it writes only rows it can name, keeps every ledger row the table does not measure again, and replaces
+the rest by what the table now says.
 
     ruled_rows.py [--table PATH] [--rulings PATH] [--out-dir DIR] [--check]
 
@@ -44,6 +44,8 @@ def ruled_mechanisms(rulings):
         if row["status"] == "ruled":
             if "§" not in row["decision"]:
                 raise SystemExit(f"{row['mechanism']}: a ruled row names the section of the ruling (a §)")
+            if "answer 1" in row["decision"] and "(" not in row["decision"]:
+                raise SystemExit(f"{row['mechanism']}: an answer-1 ruling cites the rule text (book and rule) in brackets")
             out[row["mechanism"]] = (row["decision"], re.compile(row.get("fields") or ".*"))
     return out
 
@@ -59,15 +61,19 @@ def ledger_rows(table, decisions):
     return {name: sorted(cells) for name, cells in rows.items()}
 
 
-def merged(path, made, decisions):
-    """The ledger at `path` with the rows of the owned decisions replaced by `made`."""
-    kept = []
+def merged(path, made, in_table):
+    """The ledger at `path`: every row it holds stays, except one the current table measures again.
+
+    A ruled row leaves the table once it is a ledger row, so a row is dropped only when the table holds
+    its (build, field) again: `made` then carries the fresh row if it is still ruled, and none if not."""
+    kept = {}
     if path.exists():
         for line in path.read_text(encoding="utf-8").splitlines()[1:]:
             cells = line.split("\t")
-            if line.strip() and not line.startswith("#") and (len(cells) != 6 or cells[5] not in {d for d, _ in decisions.values()}):
-                kept.append(tuple(cells))
-    body = sorted(set(kept) | set(made))
+            if line.strip() and not line.startswith("#") and (len(cells) != 6 or tuple(cells[:2]) not in in_table):
+                kept[tuple(cells[:2])] = tuple(cells)
+    kept.update({c[:2]: c for c in made})
+    body = sorted(kept.values())
     return "\n".join("\t".join(c) for c in [tuple(HEADER)] + body) + "\n"
 
 
@@ -79,11 +85,13 @@ def main(argv=None):
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args(argv)
     decisions = ruled_mechanisms(read_tsv(args.rulings))
-    made = ledger_rows(read_tsv(args.table), decisions)
+    table = read_tsv(args.table)
+    made = ledger_rows(table, decisions)
+    in_table = {name: {(t["character"], t["value"]) for t in table if t["list"] == name} for name in LEDGERS}
     stale = []
     for name, filename in LEDGERS.items():
         path = pathlib.Path(args.out_dir) / filename
-        text = merged(path, made[name], decisions)
+        text = merged(path, made[name], in_table[name])
         if args.check:
             if not path.exists() or path.read_text(encoding="utf-8") != text:
                 stale.append(filename)

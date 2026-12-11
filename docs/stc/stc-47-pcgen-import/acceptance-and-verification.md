@@ -50,7 +50,7 @@ Local-only parts (they read `$CODEX_SAMPLE_DIR`, `$PCGEN_REPO_DIR` or the releas
 **Command.**
 
 ```bash
-bash scripts/verify.sh --local --only preflight-oracle && test "$(cat tests/fixtures/pcg_characters/difference-count.txt)" = 0 && scripts/run_tests.sh -- cargo test --locked --no-fail-fast -p codex-ingest --test pcg_import_parity && python3 scripts/slow_tier.py run desktop && test "$(awk -F'\t' 'FNR>1 && $5=="ruled" && $6 !~ /(Q-E1\.7-(2|4|6|8|9|10)|Q-5c)([^0-9a-z]|$)/' scripts/oracle_harness/pcg_import_parity/explained.tsv scripts/oracle_harness/pcg_import_parity/explained_desktop.tsv | awk 'END{print NR}')" = 0 && test -s docs/stc/stc-47-pcgen-import/artifacts/epic_0/missing-traits.tsv && echo G1_OK
+bash scripts/verify.sh --local --only preflight-oracle && test "$(cat tests/fixtures/pcg_characters/difference-count.txt)" = 0 && scripts/run_tests.sh -- cargo test --locked --no-fail-fast -p codex-ingest --test pcg_import_parity && python3 scripts/slow_tier.py run desktop && test "$(awk -F'\t' 'FNR>1 && $5=="ruled" && $6 !~ /(Q-E1\.7-(2|4|6|8|9|10)|Q-5c)([^0-9a-z]|$)|answer 1, decisions\.md §7\.11 \([A-Z]/' scripts/oracle_harness/pcg_import_parity/explained.tsv scripts/oracle_harness/pcg_import_parity/explained_desktop.tsv | awk 'END{print NR}')" = 0 && test -s docs/stc/stc-47-pcgen-import/artifacts/epic_0/missing-traits.tsv && echo G1_OK
 ```
 
 **Pass.** Prints `G1_OK`. The committed count reads 0 **and** both comparison tests pass at the same commit; only then

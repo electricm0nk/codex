@@ -48,12 +48,29 @@ class RuledRows(unittest.TestCase):
         self.assertEqual((tmp / "explained_desktop.tsv").read_text(encoding="utf-8"), first)
         self.assertEqual(ruled_rows.main(args + ["--check"]), 0)
 
+    def test_a_ruled_row_whose_mechanism_left_the_table_stays_and_a_contradicted_one_goes(self):
+        kept = "pf_Rogue\thp\t1\t2\truled\tQ-E1.7-2, decisions.md §2.4"
+        contradicted = "pf_Cleric\tspells.cleric.1.per_day\t9\t8\truled\tQ-E1.7-2, decisions.md §2.4"
+        tmp, args = self.run_in({"explained_desktop.tsv": "build\tfield\tpcgen\tcodex\twhy\tdecision\n" + kept + "\n" + contradicted + "\n"})
+        ruled_rows.main(args)
+        first = (tmp / "explained_desktop.tsv").read_text(encoding="utf-8")
+        self.assertIn(kept, first)
+        self.assertNotIn(contradicted, first)
+        self.assertIn("pf_Cleric\tspells.cleric.1.per_day\t4\t3\truled", first)
+        ruled_rows.main(args)
+        self.assertEqual((tmp / "explained_desktop.tsv").read_text(encoding="utf-8"), first)
+
+    def test_an_answer_1_ruling_must_cite_the_rule_text(self):
+        with self.assertRaises(SystemExit):
+            ruled_rows.ruled_mechanisms([{"mechanism": "m", "status": "ruled", "decision": "answer 1, decisions.md §7.11"}])
+        ruled_rows.ruled_mechanisms([{"mechanism": "m", "status": "ruled", "decision": "answer 1, decisions.md §7.11 (CRB Improved Critical: no stacking)"}])
+
     def test_check_reports_a_ledger_a_write_would_change(self):
         tmp, args = self.run_in()
         self.assertEqual(ruled_rows.main(args + ["--check"]), 1)
 
     def test_a_fields_pattern_rules_only_the_rows_whose_field_matches_it(self):
-        decisions = ruled_rows.ruled_mechanisms([{"mechanism": "m", "status": "ruled", "decision": "answer 1, §7.11", "fields": r"weapon\..*\.damage"}])
+        decisions = ruled_rows.ruled_mechanisms([{"mechanism": "m", "status": "ruled", "decision": "answer 1, §7.11 (CRB x)", "fields": r"weapon\..*\.damage"}])
         table = [{"character": "a", "value": v, "pcgen": "1", "codex": "2", "mechanism": "m", "list": "sheet"} for v in ("weapon.x_thrown.damage", "weapon.x_thrown.attack.0")]
         self.assertEqual([c[1] for c in ruled_rows.ledger_rows(table, decisions)["sheet"]], ["weapon.x_thrown.damage"])
 

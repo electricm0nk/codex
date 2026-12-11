@@ -1588,7 +1588,7 @@ fixes land.
 
 **Acceptance:** each row of the six mechanisms is gone from the lists and covered by a `ruled` row; no `ruled` row
 names another Q id (DoD row 1's check:
-`awk -F'\t' 'FNR>1 && $5=="ruled" && $6 !~ /(Q-E1\.7-(2|4|6|8|9|10)|Q-5c)([^0-9a-z]|$)/' scripts/oracle_harness/pcg_import_parity/explained.tsv scripts/oracle_harness/pcg_import_parity/explained_desktop.tsv | awk 'END{print NR}'`
+`awk -F'\t' 'FNR>1 && $5=="ruled" && $6 !~ /(Q-E1\.7-(2|4|6|8|9|10)|Q-5c)([^0-9a-z]|$)|answer 1, decisions\.md §7\.11 \([A-Z]/' scripts/oracle_harness/pcg_import_parity/explained.tsv scripts/oracle_harness/pcg_import_parity/explained_desktop.tsv | awk 'END{print NR}'`
 prints 0; the Q-5c rows are E4.13d's, D-25); `difference-count.txt` is lowered by the rows removed; the two comparison tests pass with the oracle
 present.
 Changed from STC-45: `ruled` rows for these six only; the other four rulings are fixes or data (E4.13n1 – n4).
