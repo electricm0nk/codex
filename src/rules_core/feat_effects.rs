@@ -118,7 +118,22 @@ pub fn hp_bonus_from_feats(selected_feats: &[String], hit_dice: u8) -> i16 {
     if feat_identity::holds(selected_feats, TOUGHNESS_FEAT_KEY) {
         bonus += TOUGHNESS_HP_BONUS.max(i16::from(hit_dice));
     }
-    bonus
+    bonus + psionic_body_hp_bonus(selected_feats)
+}
+
+/// Ultimate Psionics, Psionic Body: "+2 hit points for each psionic feat you have", this one
+/// included. A feat is psionic when its converted record carries the `Psionic` tag. 0 when the
+/// package does not load.
+fn psionic_body_hp_bonus(selected_feats: &[String]) -> i16 {
+    use crate::rules_core::sheet_rule::id_slug;
+    let Ok(package) = crate::rules_core::sheet_rule_package::package() else { return 0 };
+    let psionic = |feat: &String| {
+        package.find("feat", &id_slug(feat)).and_then(|id| package.rule(id)).is_some_and(|rule| rule.tags.iter().any(|tag| tag == "Psionic"))
+    };
+    if !selected_feats.iter().any(|feat| id_slug(feat) == "psionic_body") {
+        return 0;
+    }
+    2 * selected_feats.iter().filter(|feat| psionic(feat)).count() as i16
 }
 
 /// The real PF1 Core Rulebook catalog keys for the three save-boosting
@@ -1809,7 +1824,8 @@ pub fn chosen_feat_targets(
 // Derived, not declared: `tests/corpus_catalogs/race_guide_and_unchained_feats_apply_their_bonuses.rs`'s
 // `twenty_six_of_args_forty_nine_unconditionally_bonused_feats_now_move_a_number`
 // runs the real pipeline once per catalog key and fails if the count drifts in
-// either direction. The still-deferred feats (the list below still names Gnome Weapon Focus and Tree Hanger, which now move a number), by the engine dimension that does not
+// either direction. The still-deferred feats (Gnome Weapon Focus and Tree Hanger move a number and are in
+// no row below), by the engine dimension that does not
 // exist for them:
 //
 // | dimension that does not exist | feats |
@@ -2732,6 +2748,16 @@ mod tests {
     #[test]
     fn grounds_toughness_from_the_engine_token_shape_too() {
         assert_eq!(hp_bonus_from_feats(&["feat:toughness".to_owned()], 1), 3);
+    }
+
+    /// Ultimate Psionics, Psionic Body: +2 hit points for each psionic feat, this one included.
+    #[test]
+    fn psionic_body_adds_two_hit_points_per_psionic_feat() {
+        let feats = |list: &[&str]| list.iter().map(|f| (*f).to_owned()).collect::<Vec<String>>();
+        assert_eq!(hp_bonus_from_feats(&feats(&["feat:psionic_body"]), 5), 2);
+        assert_eq!(hp_bonus_from_feats(&feats(&["feat:psionic_body", "feat:psionic_meditation"]), 5), 4);
+        assert_eq!(hp_bonus_from_feats(&feats(&["feat:psionic_meditation"]), 5), 0, "no Psionic Body, no bonus");
+        assert_eq!(hp_bonus_from_feats(&feats(&["feat:psionic_body", "feat:toughness"]), 5), 2 + 5, "Toughness is not psionic");
     }
 
     /// The fold must not turn a *different* feat into Toughness.

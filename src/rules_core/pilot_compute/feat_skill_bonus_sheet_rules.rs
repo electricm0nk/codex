@@ -24,11 +24,13 @@
 //! Not in this fold (named remainder): `BonusTarget::Chosen` feats whose target is the
 //! character's pick (Skill Focus: `pilot_compute_corpus::skill_focus_bonus`), `SkillSituation`
 //! targets (printed with their situation), and character traits (`skill_allocation`'s trait rows).
-//! Racial traits and class features fold the same way, apart ([`FeatSkillBonuses::racial_and_class`]).
+//! Racial traits, class features and the abilities a worn item grants (the bracers' Aspect of the
+//! Falcon) fold the same way, apart ([`FeatSkillBonuses::racial_and_class`]). A stowed item's
+//! granted lines carry no number (`with_sheet_rules`), so they add nothing.
 
 use std::collections::BTreeMap;
 
-use crate::rules_core::sheet_rule::{BonusTarget, SheetLine, SheetLineValue, SheetRulePackage, STACKING_TYPES};
+use crate::rules_core::sheet_rule::{split_rule_id, BonusTarget, Granter, SheetLine, SheetLineValue, SheetRulePackage, WeaponRef, STACKING_TYPES};
 
 /// One feat line's contribution to a skill (or a skill family).
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
@@ -110,15 +112,50 @@ fn fold(contributions: &[&FeatSkillContribution]) -> i32 {
 /// The feat skill-bonus fold over a character's rendered `lines`, and beside it
 /// ([`FeatSkillBonuses::racial_and_class`]) the same fold over its racial traits and class features.
 pub fn feat_skill_bonuses(package: &SheetRulePackage, lines: &[SheetLine]) -> FeatSkillBonuses {
-    let mut out = skill_bonuses_of(package, lines, &["feat"]);
-    out.racial_and_class = Some(Box::new(skill_bonuses_of(package, lines, &["race_trait", "class_feature"])));
+    let mut out = skill_bonuses_of(package, lines, |line| line.kind == "feat");
+    out.racial_and_class = Some(Box::new(skill_bonuses_of(package, lines, |line| {
+        matches!(line.kind.as_str(), "race_trait" | "class_feature") || is_item_granted_ability(package, line)
+    })));
     out
 }
 
-/// The skill-bonus fold over the `lines` of the named kinds.
-fn skill_bonuses_of(package: &SheetRulePackage, lines: &[SheetLine], kinds: &[&str]) -> FeatSkillBonuses {
+/// An `ability` line an equipment record grants (`ABILITY:...|AUTOMATIC|...` on the item).
+fn is_item_granted_ability(package: &SheetRulePackage, line: &SheetLine) -> bool {
+    let principal = line.id.split('#').next().unwrap_or(&line.id);
+    line.kind == "ability"
+        && package.rule(principal).is_some_and(|rule| {
+            rule.granted_by.iter().any(|grant| matches!(&grant.by, Granter::Rule(granter) if split_rule_id(granter).1 == "equipment"))
+        })
+}
+
+/// What the abilities a worn item grants add to ranged attack rolls (the bracers' Aspect of the
+/// Falcon, +1 competence): their resolved, unconditional lines that target every attack or ranged
+/// attacks, folded by bonus type. Returns the total and each line as `<label> <+n>`.
+// shortcut: an `Attack` line here reaches the ranged total only; melee totals do not read it yet. Fold it there too once a melee consumer exists.
+pub fn worn_item_ranged_attack_bonus(package: &SheetRulePackage, lines: &[SheetLine]) -> (i32, Vec<String>) {
+    let mut contributions = Vec::new();
+    for line in lines.iter().filter(|line| line.condition.is_none() && is_item_granted_ability(package, line)) {
+        let Some(rule) = package.rule(&line.id) else { continue };
+        let SheetLineValue::Resolved(value) = line.value else { continue };
+        if matches!(rule.target, Some(BonusTarget::Attack | BonusTarget::WeaponAttack(WeaponRef::Any | WeaponRef::Ranged))) {
+            contributions.push(FeatSkillContribution {
+                skill: "ranged_attack".to_owned(),
+                group: false,
+                value,
+                rule_id: line.id.clone(),
+                label: line.label.clone(),
+                bonus_type: rule.bonus_type.as_ref().map(|t| t.name.clone()),
+            });
+        }
+    }
+    let of: Vec<&FeatSkillContribution> = contributions.iter().collect();
+    (fold(&of), contributions.iter().map(|c| format!("{} {:+}", c.label, c.value)).collect())
+}
+
+/// The skill-bonus fold over the `lines` the filter keeps.
+fn skill_bonuses_of(package: &SheetRulePackage, lines: &[SheetLine], keep: impl Fn(&SheetLine) -> bool) -> FeatSkillBonuses {
     let mut out = FeatSkillBonuses::default();
-    for line in lines.iter().filter(|l| kinds.contains(&l.kind.as_str())) {
+    for line in lines.iter().filter(|l| keep(l)) {
         let Some(rule) = package.rule(&line.id) else { continue };
         let Some((skill, group)) = skill_target(rule.target.as_ref()) else { continue };
         if let Some(condition) = &line.condition {
@@ -216,6 +253,66 @@ mod tests {
         let input = crate::rules_core::class_seeds::input_for(&fixture, "fighter", 1);
         let bonuses = fold_for(&input);
         assert!(bonuses.contributions.is_empty() && bonuses.groups.is_empty(), "{bonuses:#?}");
+    }
+
+    fn wearing_bracers(mut input: CharacterInput, state: crate::rules_core::character_input::ActiveState) -> CharacterInput {
+        input.chosen.equipment_selections.push(crate::rules_core::character_input::EquipmentSelection {
+            item_id: "item:bracers_of_falcon_s_aim".to_owned(),
+            equipped_or_active: state == crate::rules_core::character_input::ActiveState::EquippedActive,
+            active_state: state,
+            applied_modifiers: Vec::new(),
+        });
+        input
+    }
+
+    fn sheet_lines(input: &CharacterInput) -> Vec<SheetLine> {
+        crate::rules_core::pilot_compute::compute_pilot_base_chassis(input).with_sheet_rules(input, package(), &[]).sheet_lines
+    }
+
+    /// APG Aspect of the Falcon, which worn Bracers of Falcon's Aim grant: +3 competence on
+    /// Perception and +1 competence on ranged attack rolls. The same bracers carried, not worn, give
+    /// nothing.
+    #[test]
+    fn worn_bracers_fold_perception_three_and_ranged_attack_one_and_carried_ones_nothing() {
+        use crate::rules_core::character_input::ActiveState;
+        let fixture = load_sweep_fixture().expect("census fixture");
+        let fighter = crate::rules_core::class_seeds::input_for(&fixture, "fighter", 1);
+        let worn = wearing_bracers(fighter.clone(), ActiveState::EquippedActive);
+        let folded = fold_for(&worn).racial_and_class.expect("the racial and class fold");
+        assert_eq!(folded.skills.get("perception"), Some(&3), "{folded:#?}");
+        assert_eq!(worn_item_ranged_attack_bonus(package(), &sheet_lines(&worn)).0, 1);
+        let carried = wearing_bracers(fighter, ActiveState::SelectedInactive);
+        let folded = fold_for(&carried).racial_and_class.expect("the racial and class fold");
+        assert_eq!(folded.skills.get("perception"), None, "{folded:#?}");
+        assert_eq!(worn_item_ranged_attack_bonus(package(), &sheet_lines(&carried)).0, 0);
+    }
+
+    /// No double count: over every census class at levels 1 and 10, wearing the bracers moves the
+    /// racial-and-class fold by Perception +3 alone, and the feat fold not at all.
+    #[test]
+    #[ignore = "slow"]
+    fn worn_bracers_add_perception_three_once_for_every_census_class() {
+        use crate::rules_core::character_input::ActiveState;
+        let fixture = load_sweep_fixture().expect("census fixture");
+        let mut checked = 0;
+        for (id, entry) in crate::rules_core::class_census::census() {
+            if entry.is_prestige {
+                continue;
+            }
+            let class = id.trim_start_matches("class:");
+            for level in [1, 10].into_iter().filter(|level| *level <= entry.max_level) {
+                let bare = crate::rules_core::class_seeds::input_for(&fixture, class, level);
+                let worn = wearing_bracers(bare.clone(), ActiveState::EquippedActive);
+                let (before, after) = (fold_for(&bare), fold_for(&worn));
+                assert_eq!(before.skills, after.skills, "{class} {level}: the feat fold");
+                let (mut expected, got) = (before.racial_and_class.expect("fold").skills, after.racial_and_class.expect("fold").skills);
+                *expected.entry("perception".to_owned()).or_default() += 3;
+                assert_eq!(got, expected, "{class} {level}: only Perception +3");
+                checked += 1;
+            }
+        }
+        eprintln!("census class/level pairs checked: {checked}");
+        assert!(checked > 100, "{checked}");
     }
 
     /// Typed bonuses of one type take the max; untyped and stacking types sum.

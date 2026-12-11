@@ -2652,14 +2652,17 @@ pub(crate) fn character_weapon_proficiency(
     input: &CharacterInput,
     weapon: &weapon_tables::WeaponTableEntry,
 ) -> WeaponProficiencyVerdict {
-    use crate::rules_core::pilot_compute::class_proficiency_sheet_rules::{held_shield_proficiency, held_weapon_grant};
-    // The table's four shields name no weapon proficiency: a bash is read by the shield's own.
-    if weapon.proficiency_name.is_none() {
-        return match held_shield_proficiency(input, weapon) {
-            Some(proficient) => WeaponProficiencyVerdict::Known { proficient, printed: Vec::new(), granted_by: None },
-            None => WeaponProficiencyVerdict::Unknown { reason: format!("nothing states who is proficient with a {}", weapon.key) },
-        };
-    }
+    use crate::rules_core::pilot_compute::class_proficiency_sheet_rules::held_weapon_grant;
+    // The table's four shields name no weapon proficiency. Their bash is a martial weapon (CRB
+    // Table 6-4, "Shield, light" and "Shield, heavy"); Shield Proficiency is only the right to wear one.
+    let bash;
+    let weapon = if weapon.proficiency_name.is_none() {
+        let name = if weapon.key.starts_with("Light") { "Shield, Light" } else { "Shield, Heavy" };
+        bash = weapon_tables::WeaponTableEntry { proficiency: Some(weapon_tables::WeaponProficiency::Martial), proficiency_name: Some(name), ..*weapon };
+        &bash
+    } else {
+        weapon
+    };
     let grants = crate::rules_core::feat_effects::weapon_proficiency_grants_from_feats(
         &effective_character_feats(input),
         &input.chosen.selected_choices,
@@ -4098,12 +4101,28 @@ mod race_weapon_proficiency_tests {
         assert!(row.contains("-4 nonproficiency penalty: nothing this character holds grants"), "{row}");
     }
 
-    /// The same weapon, in hand: Melee moves by exactly the 4.
+    /// A shield bash is a martial weapon (CRB Table 6-4): a Fighter is proficient, a Cleric (simple
+    /// weapons and its deity's) and a Druid (its own list) are not, though both wear shields.
+    #[test]
+    fn a_shield_bash_is_a_martial_weapon() {
+        for shield in ["Light Steel Shield", "Heavy Steel Shield", "Light Wooden Shield", "Heavy Wooden Shield"] {
+            assert_eq!(proficient(&character("race:human", "class:fighter"), shield), Some(true), "fighter {shield}");
+            assert_eq!(proficient(&character("race:human", "class:cleric"), shield), Some(false), "cleric {shield}");
+            assert_eq!(proficient(&character("race:human", "class:druid"), shield), Some(false), "druid {shield}");
+        }
+    }
+
+    /// The same weapon, in hand: its own attack row moves by exactly the 4 (ruling Q-E1.7-1: the
+    /// proficiency term is on the weapon's line, not on the headless melee line).
     #[test]
     fn race_weapon_proficiency_reaches_the_melee_total() {
-        let melee = |input: &CharacterInput| build_pilot_headless_receipt(input).computation.baseline_melee_attack_bonus;
+        let longsword = |input: &CharacterInput| {
+            let id = "combat.weapon_attack_bonus.longsword";
+            let receipt = build_pilot_headless_receipt(input);
+            receipt.computation.explanations.iter().find(|e| e.id == id).map(|e| e.value).unwrap_or_else(|| panic!("no {id} row"))
+        };
         // A Dwarf has no familiarity with a Longsword, and neither race moves Strength or size.
-        assert_eq!(melee(&character("race:elf", "class:wizard")), melee(&character("race:dwarf", "class:wizard")) + 4);
+        assert_eq!(longsword(&character("race:elf", "class:wizard")), longsword(&character("race:dwarf", "class:wizard")) + 4);
     }
 }
 
