@@ -302,5 +302,5 @@ fn print_smoke_every_pf_seed_renders_through_the_grid_with_no_diagnostics() {
         }
     }
     let _ = std::fs::remove_dir_all(&dir);
-    assert_eq!(rendered, 24, "3 seeds x 2 papers x 4 option sets");
+    assert_eq!(rendered, 32, "4 seeds x 2 papers x 4 option sets");
 }
