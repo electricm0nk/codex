@@ -812,6 +812,16 @@ pub(super) fn compute_total_saves(
     };
     // Named in each save's derivation only when it applies, so no other character's text moves.
     let divine_grace_words = if divine_grace_save_bonus > 0 { format!(" + Paladin Divine Grace (+{divine_grace_save_bonus})") } else { String::new() };
+    // APG Antipaladin, Unholy Resilience (2nd level): his Charisma bonus, if any, on all saves --
+    // the magnitude `class_feature.untabled.antipaladin.unholy_resilience.save_bonus` explains.
+    let antipaladin_level: u8 = input.chosen.class_levels.iter().filter(|c| c.class_id == "class:antipaladin").map(|c| c.level).sum();
+    let unholy_resilience_save_bonus =
+        crate::rules_core::rules_catalog::apg::antipaladin_features::unholy_resilience_save_bonus(antipaladin_level, ability_modifiers.charisma).unwrap_or(0);
+    let divine_grace_words = if unholy_resilience_save_bonus > 0 {
+        format!("{divine_grace_words} + Antipaladin Unholy Resilience (+{unholy_resilience_save_bonus})")
+    } else {
+        divine_grace_words
+    };
     // SD-42 E4.17 (b): Halfling Luck (CRB): +1 on all saves, unless an alternate racial trait
     // replaced it -- the magnitude `race.halfling.trait_bundle.halfling_luck` explains.
     let halfling_luck = if input.chosen.race_id == "race:halfling" && !replaced_by_alternate_trait(input, "Halfling_ReplaceHalflingLuck") {
@@ -821,7 +831,7 @@ pub(super) fn compute_total_saves(
     };
     // Named in each save's derivation only when they apply, as Divine Grace is.
     let divine_grace_words = if halfling_luck > 0 { format!("{divine_grace_words} + Halfling Luck (+{halfling_luck})") } else { divine_grace_words };
-    let all_saves_bonus = divine_grace_save_bonus + halfling_luck;
+    let all_saves_bonus = divine_grace_save_bonus + unholy_resilience_save_bonus + halfling_luck;
     let total_saves = BaseSaves {
         fortitude: base_saves.fortitude
             + ability_modifiers.constitution
