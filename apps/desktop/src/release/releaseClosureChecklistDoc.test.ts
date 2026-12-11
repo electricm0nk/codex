@@ -3,22 +3,24 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { assert } from '../testSupport/asserts';
 
-// SD-21 E5.27: docs/release/SD-21/release-closure-checklist.md must exist and
+// SD-21 E5.27: docs/stc/stc-21/release-closure-checklist.md must exist and
 // spell out the four-step version-bump process so a future closure cycle (or
 // a human operator) has a single authoritative place to follow, rather than
 // re-deriving the steps from scratch each release.
+// Read from docs/governance/version-bump-checklist.md since STC-44 (one checklist outside the
+// packages, decisions.md §20 R1); the assertions are unchanged.
 // Relocated 2026-07-20 from docs/SD-21/ (a stray one-level-too-shallow path)
-// into docs/release/SD-21/, the canonical per-bundle doc home.
+// into docs/stc/stc-21/, the canonical per-bundle doc home.
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '..');
-const docPath = join(repoRoot, 'docs', 'release', 'SD-21', 'release-closure-checklist.md');
+const docPath = join(repoRoot, 'docs', 'governance', 'version-bump-checklist.md');
 
 function verifiesChecklistDocCoversAllFourSteps() {
   let text: string;
   try {
     text = readFileSync(docPath, 'utf8');
   } catch {
-    throw new Error(`expected docs/release/SD-21/release-closure-checklist.md to exist at ${docPath}`);
+    throw new Error(`expected docs/governance/version-bump-checklist.md to exist at ${docPath}`);
   }
 
   assert(text.includes('package.json'), 'checklist must name package.json in the version-bump step');
@@ -34,7 +36,7 @@ function verifiesChecklistDocCoversAllFourSteps() {
   );
   assert(/cargo check/.test(text), 'checklist must include the cargo check / Cargo.lock refresh step');
   assert(
-    text.includes('feat(sd21): bump version to'),
+    /feat\([a-z0-9]+\): bump version to/.test(text),
     'checklist must specify the commit message shape'
   );
   assert(

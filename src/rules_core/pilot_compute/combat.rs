@@ -5,7 +5,7 @@ pub(crate) use super::*;
 /// SD-27 `decisions.md §28` defect 1: the three formulas above, pinned against
 /// the published PF1 arithmetic on their own, independent of any fixture.
 ///
-/// `tests/sd27_size_modifiers_to_touch_cmb_cmd_and_attack.rs` pins the same
+/// `tests/character_records/size_modifiers_on_touch_cmb_cmd_and_attack.rs` pins the same
 /// three through the real compute path across all 18 in-scope races. These
 /// unit tests exist for the branch that file *cannot* reach: no creatable race
 /// is Tiny or smaller, so CMB's Dexterity substitution has no integration

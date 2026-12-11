@@ -27,6 +27,7 @@
 //! operator-approved per-book additions to 60 terms; see the term list's
 //! own inline comments for each addition's provenance.
 
+use crate::rules_core::codex_neutral_name::neutral_identifier;
 use crate::rules_core::shape_b_v1::{License, PI_MARKER_REDACTED, REDACTED_PI_MARKER};
 
 /// The 20 canonical core Golarion deities plus 34 sampled setting
@@ -205,7 +206,7 @@ pub fn classify_field_sf(field_name: &str, value: &str) -> (License, Option<Stri
 // (found by the `class_feature` lane, closed by the SD-32 integrity-sweep
 // cycle, 2026-08-23): this copy and `pi_scrub.py`'s used to disagree by one
 // term -- `pi_scrub.py`'s copy now carries the same trailing per-book
-// addition this array does, and `tests/pi_blacklist_terms_rust_python_agree.rs`
+// addition this array does, and `tests/source_audits/pi_blacklist_terms_rust_python_agree.rs`
 // fails the build if the two ever diverge again. Every OTHER behaviour (fold
 // table, word-boundary rule, concatenated-match bound) is a byte-identical
 // port.
@@ -410,6 +411,128 @@ pub fn blacklist_term_hit_including_concatenated(value: &str) -> Option<&'static
         }
     }
     None
+}
+
+// ---------------------------------------------------------------------------
+// A redacted identifier keeps a neutral name. A token value the engine reads as an identifier (a
+// `<Class>LVL` counter, a pool category name, a type tag, a record name) is not redacted whole:
+// only the Product Identity word in it is replaced by its neutral key, so the rest still links
+// one record to another. Prose is still redacted whole.
+// ---------------------------------------------------------------------------
+
+/// Whether a token of this key keeps a neutral name: its value is an identifier the engine reads,
+/// not prose.
+pub fn keeps_neutral_name(key: &str) -> bool {
+    let key = key.trim_start_matches('!');
+    matches!(key, "DEFINE" | "BONUS" | "TYPE" | "CATEGORY" | "KEY" | "ABILITY" | "CHOOSE" | "PREABILITY" | "PREMULT")
+        || key.starts_with("PREVAR")
+}
+
+/// The neutral key of the blacklist term at `index`. Its coordinate is its place in
+/// [`PI_BLACKLIST_TERMS`] (append-only: `a_term_keeps_its_place_in_the_list`), never the term
+/// itself, and it has the identifier form so it can stand inside a variable name or a type tag.
+pub fn term_neutral_key(index: usize) -> String {
+    neutral_identifier("term", "pi_blacklist", "pi_screening.rs", index as u32 + 1)
+}
+
+/// The first blacklist term either screen finds in `value`: [`classify_field`]'s bare substring
+/// scan, then [`blacklist_term_hit_including_concatenated`].
+pub fn any_term_hit(value: &str) -> Option<&'static str> {
+    PI_BLACKLIST_TERMS.iter().copied().find(|term| value.contains(term)).or_else(|| blacklist_term_hit_including_concatenated(value))
+}
+
+/// Where `needle` stands in `value`: as written, else whatever its case, else (for a needle of
+/// [`MIN_NORMALIZED_NEEDLE_LEN`] letters and digits or more) joined into an identifier with its
+/// own separators dropped. `from` is where the search starts.
+fn name_span(value: &str, needle: &str, from: usize) -> Option<std::ops::Range<usize>> {
+    if needle.is_empty() {
+        return None;
+    }
+    if let Some(at) = value[from..].find(needle) {
+        return Some(from + at..from + at + needle.len());
+    }
+    if let Some(at) = value[from..].to_ascii_lowercase().find(&needle.to_ascii_lowercase()) {
+        return Some(from + at..from + at + needle.len());
+    }
+    let joined = alnum_normalize(needle);
+    if joined.len() < MIN_NORMALIZED_NEEDLE_LEN {
+        return None;
+    }
+    // Each letter or digit of `value` with its own byte range; white space stays a separator.
+    let letters: Vec<(u8, usize)> = value
+        .bytes()
+        .enumerate()
+        .skip(from)
+        .filter(|(_, b)| b.is_ascii_alphanumeric() || b.is_ascii_whitespace())
+        .map(|(at, b)| (b.to_ascii_lowercase(), at))
+        .collect();
+    let folded: Vec<u8> = letters.iter().map(|(b, _)| *b).collect();
+    let at = folded.windows(joined.len()).position(|window| window == joined.as_bytes())?;
+    Some(letters[at].1..letters[at + joined.len() - 1].1 + 1)
+}
+
+/// `value` with every blacklist term in it replaced by its [`term_neutral_key`], or
+/// [`REDACTED_PI_MARKER`] when a hit cannot be placed in the text (a misspelling only the
+/// character fold sees). The result never carries a term either screen finds.
+pub fn replace_terms_with_neutral_key(value: &str) -> String {
+    let mut out = value.to_string();
+    for _ in 0..64 {
+        let Some(term) = any_term_hit(&out) else { return out };
+        // The longest listed term that starts with the hit and stands in the text: a derived
+        // form ("<term>n") is replaced whole, not left with a stray letter.
+        let stem = term.to_ascii_lowercase();
+        let found = PI_BLACKLIST_TERMS
+            .iter()
+            .enumerate()
+            .filter(|(_, listed)| listed.to_ascii_lowercase().starts_with(&stem))
+            .filter_map(|(index, listed)| name_span(&out, listed, 0).map(|span| (listed.len(), index, span)))
+            .max_by_key(|(len, ..)| *len);
+        let Some((_, index, span)) = found else { break };
+        out.replace_range(span, &term_neutral_key(index));
+    }
+    REDACTED_PI_MARKER.to_string()
+}
+
+/// Whether `value` restates a record's own Product Identity name. `needles` are the record's
+/// original name, key and key segments, lowercased: a needle stands as whole words, or (for one of
+/// [`MIN_NORMALIZED_NEEDLE_LEN`] letters and digits or more) anywhere, also joined into an
+/// identifier. The union of `scripts/pi_scrub.py::scrub_name_pi_tokens`'s checks 2 and 3 and the
+/// word-bounded check `cache_gen::class_feature` ran before.
+pub fn own_name_hit(value: &str, needles: &[String]) -> bool {
+    let lower = value.to_lowercase();
+    let joined = alnum_normalize_haystack(value);
+    needles.iter().any(|needle| {
+        let norm = alnum_normalize(needle);
+        word_bounded_contains(&lower, needle) || (norm.len() >= MIN_NORMALIZED_NEEDLE_LEN && (lower.contains(needle.as_str()) || joined.contains(&norm)))
+    })
+}
+
+/// `value` with each restatement of the record's own name (`needles`, as [`own_name_hit`] reads
+/// them) replaced by the record's own neutral name: `neutral_key` where the name stands as words,
+/// `neutral_identifier` where it is joined into an identifier (`<Class>LVL`). Returns
+/// [`REDACTED_PI_MARKER`] when a restatement is left that it could not place.
+pub fn replace_own_name_with_neutral_key(value: &str, needles: &[String], neutral_key: &str, neutral_identifier: &str) -> String {
+    let mut out = value.to_string();
+    let mut longest_first: Vec<&String> = needles.iter().collect();
+    longest_first.sort_by_key(|needle| std::cmp::Reverse(needle.len()));
+    for needle in longest_first {
+        let whole_words_only = alnum_normalize(needle).len() < MIN_NORMALIZED_NEEDLE_LEN;
+        let mut from = 0;
+        while let Some(span) = name_span(&out, needle, from) {
+            let bytes = out.as_bytes();
+            let bounded = (span.start == 0 || !bytes[span.start - 1].is_ascii_alphanumeric()) && (span.end == bytes.len() || !bytes[span.end].is_ascii_alphanumeric());
+            if whole_words_only && !bounded {
+                from = span.end;
+                continue;
+            }
+            let neutral = if bounded { neutral_key } else { neutral_identifier };
+            from = span.start + neutral.len();
+            out.replace_range(span, neutral);
+        }
+    }
+    // The neutral names themselves are not a restatement: read what is left without them.
+    let rest = out.replace(neutral_key, " ").replace(neutral_identifier, " ");
+    if own_name_hit(&rest, needles) { REDACTED_PI_MARKER.to_string() } else { out }
 }
 
 /// [`classify_field`] over an `Option<&str>` field (a record whose free-text
@@ -1032,5 +1155,84 @@ mod tests {
         let (license, pi_field, ..) = classify_field_sf("description", REDACTED_PI_MARKER);
         assert_eq!(license, License::PiRedacted);
         assert_eq!(pi_field.as_deref(), Some("description"));
+    }
+
+    /// A term's neutral key is its place in the list, so a term keeps its place: a new term is
+    /// added at the end. The last term of the list as it stood when the keys were first written.
+    #[test]
+    fn a_term_keeps_its_place_in_the_list() {
+        assert_eq!(PI_BLACKLIST_TERMS[0], "Iomedae");
+        assert_eq!(PI_BLACKLIST_TERMS.iter().position(|term| *term == "gozreh's"), Some(60));
+        assert_eq!(term_neutral_key(0), "codex_named_unit_term_pi_blacklist_pi_screening_rs_1");
+    }
+
+    #[test]
+    fn no_term_neutral_key_carries_a_term_alone_or_joined_to_a_name() {
+        for index in 0..PI_BLACKLIST_TERMS.len() {
+            let key = term_neutral_key(index);
+            for value in [key.clone(), format!("{key}LVL"), format!("Master{key}Reward"), format!("{key} Student ~ {key}")] {
+                assert_eq!(any_term_hit(&value), None, "{value}");
+            }
+        }
+    }
+
+    /// The four value shapes: a counter, a pool category name, a type tag, a record name. Only the
+    /// term is replaced; the same term gets the same key in every record, so the values still link.
+    #[test]
+    fn a_term_in_an_identifier_is_replaced_by_its_neutral_key_and_the_rest_is_kept() {
+        for term in PI_BLACKLIST_TERMS {
+            // A term with a listed derived form: `a_derived_form_of_a_term_is_replaced_whole`.
+            if PI_BLACKLIST_TERMS.iter().any(|listed| listed.len() > term.len() && listed.to_lowercase().starts_with(&term.to_lowercase())) {
+                continue;
+            }
+            // Two spellings of one term share the later one's key.
+            let key = term_neutral_key(PI_BLACKLIST_TERMS.iter().rposition(|listed| listed.eq_ignore_ascii_case(term)).unwrap());
+            assert_eq!(replace_terms_with_neutral_key(&format!("VAR|{term} Rank|1")), format!("VAR|{key} Rank|1"));
+            assert_eq!(replace_terms_with_neutral_key(&format!("ABILITYPOOL|{term} Boon|1|PREVARGTEQ:Level,2")), format!("ABILITYPOOL|{key} Boon|1|PREVARGTEQ:Level,2"));
+            assert_eq!(replace_terms_with_neutral_key(&format!("Special Ability|AUTOMATIC|{term} ~ Ember Lance")), format!("Special Ability|AUTOMATIC|{key} ~ Ember Lance"));
+            let joined: String = term.chars().filter(|c| c.is_ascii_alphanumeric()).collect();
+            if joined.len() >= MIN_NORMALIZED_NEEDLE_LEN {
+                assert_eq!(replace_terms_with_neutral_key(&format!("{joined}StudentLVL,2")), format!("{key}StudentLVL,2"));
+                assert_eq!(replace_terms_with_neutral_key(&format!("SpecialQuality.{joined}Reward")), format!("SpecialQuality.{key}Reward"));
+            }
+        }
+    }
+
+    #[test]
+    fn a_derived_form_of_a_term_is_replaced_whole() {
+        let stem = PI_BLACKLIST_TERMS.iter().position(|term| PI_BLACKLIST_TERMS.iter().any(|longer| longer.len() == term.len() + 1 && longer.starts_with(term))).expect("a term with a listed derived form");
+        let derived = PI_BLACKLIST_TERMS.iter().position(|longer| longer.len() == PI_BLACKLIST_TERMS[stem].len() + 1 && longer.starts_with(PI_BLACKLIST_TERMS[stem])).unwrap();
+        assert_eq!(replace_terms_with_neutral_key(&format!("{}InitiateClassFeatures", PI_BLACKLIST_TERMS[derived])), format!("{}InitiateClassFeatures", term_neutral_key(derived)));
+    }
+
+    /// A hit only the character fold sees (a misspelling) has no place in the text to replace.
+    #[test]
+    fn a_misspelled_term_is_redacted_whole() {
+        let misspelled = PI_BLACKLIST_TERMS[0].replace('I', "1");
+        assert!(blacklist_term_hit_including_concatenated(&format!("1,{misspelled}")).is_some());
+        assert_eq!(replace_terms_with_neutral_key(&format!("1,{misspelled}")), REDACTED_PI_MARKER);
+    }
+
+    #[test]
+    fn a_clean_value_is_returned_as_it_is() {
+        for value in ["VAR|DomainChaosLVL|2", "Trait.ReligionTrait", "SKILL|Diplomacy|Sense Motive|1|TYPE=Trait", ""] {
+            assert_eq!(replace_terms_with_neutral_key(value), value);
+        }
+    }
+
+    /// Fictional stand-ins, not real Product Identity names.
+    #[test]
+    fn a_records_own_name_is_replaced_by_its_own_neutral_name() {
+        let needles = vec!["ember lancer".to_string(), "order ~ ember lancer".to_string(), "order".to_string()];
+        let (key, id) = ("Codex-Named Unit (class_x_1)", "codex_named_unit_class_x_1");
+        let narrowed = |value: &str| replace_own_name_with_neutral_key(value, &needles, key, id);
+        assert_eq!(narrowed("Order ~ Ember Lancer"), key, "the key restated");
+        assert_eq!(narrowed("EmberLancerLVL|0"), format!("{id}LVL|0"), "the counter");
+        assert_eq!(narrowed("VAR|EmberLancerLVL|CL"), format!("VAR|{id}LVL|CL"));
+        assert_eq!(narrowed("ABILITYPOOL|Ember Lancer Talent|1"), format!("ABILITYPOOL|{key} Talent|1"), "the pool category name");
+        assert_eq!(narrowed("ClassFeatures.Ember Lancer Class Feature"), format!("ClassFeatures.{key} Class Feature"), "the type tag");
+        assert_eq!(narrowed("VAR|BorderGuardLVL|2"), "VAR|BorderGuardLVL|2", "a short segment inside another word is not the name");
+        assert_eq!(narrowed("Trait.ReligionTrait"), "Trait.ReligionTrait");
+        assert!(!own_name_hit(&narrowed("1,[PREABILITY:1,CATEGORY=Special Ability,Order ~ Ember Lancer],EmberLancerLVL"), &needles));
     }
 }

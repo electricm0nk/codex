@@ -6,7 +6,7 @@
 //! ([`crate::pcgen_import::sheet_rule::closure::BOOKS_RELATIVE`]). Starfinder cannot be read
 //! that way: `starfinder/paizo/` also holds the Starfinder Society guide, and the core
 //! book's directory nests the Society add-on (`core/_society/`), both excluded by licence
-//! (`docs/release/SD-37-starfinder-1e/decisions.md §6`, `docs/governance/license-matrix.md`).
+//! (`docs/stc/stc-37-starfinder-1e/decisions.md §6`, `docs/governance/license-matrix.md`).
 //! So a Starfinder book is named by its `.pcc`, and its files are exactly the `.lst` that
 //! `.pcc` includes. An excluded book is absent from [`BOOK_PCCS`] and named in
 //! [`EXCLUDED_BOOK_PCCS`]; [`resolve_book_includes`] refuses any include that reaches one.
@@ -68,7 +68,7 @@ pub const BOOK_PCCS: BookRegistry<SystemBook> = PerSystem {
 
 /// The books the sheet-rule converter and the corpus generator convert, per system: a subset of
 /// [`BOOK_PCCS`]. Starfinder was tuned on the Core Rulebook alone, then went wide in one batch
-/// (`docs/release/SD-37-starfinder-1e/decisions.md §4`), so it converts every registered book.
+/// (`docs/stc/stc-37-starfinder-1e/decisions.md §4`), so it converts every registered book.
 /// Pathfinder is read by directory and registers none here.
 pub const CONVERTED_BOOKS: BookRegistry<SystemBook> =
     PerSystem { pathfinder_1e: &[], starfinder_1e: BOOK_PCCS.starfinder_1e, cyberpunk_red: &[] };
@@ -79,7 +79,7 @@ pub const GAME_MODES: PerSystem<Option<&str>> =
     PerSystem { pathfinder_1e: Some("Pathfinder"), starfinder_1e: Some("Starfinder"), cyberpunk_red: None };
 
 /// The refusal every converter entry point gives a system with no PCGen data: Cyberpunk RED's
-/// source is its corebook text, not a PCGen checkout (`docs/release/SD-38-cyberpunk-red/decisions.md
+/// source is its corebook text, not a PCGen checkout (`docs/stc/stc-38-cyberpunk-red/decisions.md
 /// §23`), so it is refused by name, never converted as Pathfinder or Starfinder.
 pub fn require_pcgen_data(system: GameSystem) -> Result<(), String> {
     match system {

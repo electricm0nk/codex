@@ -1,0 +1,6 @@
+RUSTC_WRAPPER=/home/ubuntu/workspace/repos/codex/.worktrees/stc44-speed/scripts/sccache-rustc.sh sha=acb5040bf60a14b74c82c91a55007f29cc8a82af
+2026-12-02T16:18:42Z start root-warm
+2026-12-02T16:29:14Z end root-warm
+2026-12-02T16:29:14Z start desktop-warm
+2026-12-02T16:35:00Z end desktop-warm
+ALL_DONE

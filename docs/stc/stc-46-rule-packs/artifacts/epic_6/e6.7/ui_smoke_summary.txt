@@ -1,0 +1,10 @@
+UI smoke, row pack-print-example-character-save-pdf, local (the guests have no X server), tree at CARD_BASE 79d6601a5a + this card's working changes
+PASS  pack-print-example-character-save-pdf
+Real store after:  15379 entries, sha256 ddfc4461e3f278447373d61e1eff268905da65d3894566b68ab1bc2cbdf9b8bf -- UNTOUCHED (count and sha256 equal)
+1/1 green, 0 red, 0 blocked, 0 manual, 0 not-run (M = 1 rows)
+screen line read from the run's screenshot: Saved /tmp/codex-ui-smoke-print-pack-wren.pdf (39259 bytes) and opened it.
+file: PDF document, version 1.7, 2 page(s); first bytes: %PDF-1.7
+foot lines in pdftotext output (example pack, repo-authored): 2 of 2 pages
+Lantern Road 0.1.0 · Example Maker · CC0-1.0: No rights reserved: copy, change and share this pack freely.
+
+frontend: npm run typecheck (clean) && npm test -> 237/237 test files passed., local

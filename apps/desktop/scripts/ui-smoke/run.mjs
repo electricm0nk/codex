@@ -45,6 +45,7 @@ import {
   removeDataRoot,
 } from './lib/appDataIsolation.mjs';
 import { extractScreenText } from './lib/clipboard.mjs';
+import { folderPickProblem, removeIfMadeSince, shownCampaignPath } from './lib/folderPickGuard.mjs';
 import { sendUntilOk } from './lib/commandChannel.mjs';
 import {
   centerOf,
@@ -59,6 +60,8 @@ import { applyResult, buildResumeState, buildSkeleton, hasNotRun, summaryLine } 
 import { selectRows } from './lib/rowSelection.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
+// A stray folder is removed only when everything in it is newer than this (lib/folderPickGuard.mjs).
+const RUN_START_MS = Date.now();
 const SPEC_PATH = join(HERE, 'spec.json');
 
 // Applied to EVERY row on top of its own `forbid` list (spec.json's own
@@ -380,8 +383,11 @@ function clickByName(name, index, by) {
  * per-op difference -- whichever command happens to be in flight when a
  * stall hits was failing fast here while its neighbors rode it out.
  */
-function typeText(text) {
-  if (USE_XDOTOOL) {
+function typeText(text, keys = false) {
+  if (USE_XDOTOOL || keys) {
+    // A step's `keys: true`: real key presses through the X server (driver.sh, xdotool), which a rich-text editor
+    // takes as typing (its Markdown shortcuts, Enter); the DOM channel inserts the text in one edit.
+    if (keys) driver.focus();
     driver.type(text);
     return;
   }
@@ -438,8 +444,9 @@ function selectByName(target, text, index, by) {
  * open behind it, blocked every row after it) while an identical stall
  * hitting a `click` step would have been silently ridden out.
  */
-function pressKey(key) {
-  if (USE_XDOTOOL) {
+function pressKey(key, keys = false) {
+  if (USE_XDOTOOL || keys) {
+    if (keys) driver.focus();
     driver.key(key);
     return;
   }
@@ -491,7 +498,8 @@ function chooseInNativeFileDialog(relativePath) {
     throw new Error('no native file dialog appeared');
   }
   const target = resolve(driver.APP_ROOT, '..', '..', relativePath);
-  const saving = xdotool('getwindowname', dialog).stdout.startsWith('Save');
+  const title = xdotool('getwindowname', dialog).stdout.trim();
+  const saving = title.startsWith('Save');
   if (saving) {
     rmSync(target, { force: true });
   }
@@ -499,8 +507,22 @@ function chooseInNativeFileDialog(relativePath) {
   // the path is typed again (at most 3 times) while the dialog is still open after Return.
   sleepMs(700);
   const stillOpen = () => xdotool('search', '--onlyvisible', '--name', '.').stdout.split(/\s+/).includes(dialog);
+  // No window manager runs under Xvfb, so the app's window can take X input focus back while the dialog is
+  // open; the unqualified `type` and `Return` then reach the app (the path into the campaign-name field, Return
+  // submitting the form with the chooser's default folder). Each is sent only while the dialog holds focus.
+  const dialogHasFocus = () => xdotool('getwindowfocus').stdout.trim() === dialog;
+  const focusDialog = () => {
+    for (let tries = 0; tries < 10; tries += 1) {
+      xdotool('windowfocus', '--sync', dialog);
+      sleepMs(100);
+      if (dialogHasFocus()) return true;
+    }
+    return false;
+  };
   for (let attempt = 0; attempt < 3; attempt += 1) {
-    xdotool('windowfocus', '--sync', dialog);
+    if (!focusDialog()) {
+      continue;
+    }
     if (!saving) {
       xdotool('key', '--window', dialog, 'alt+Home');
       sleepMs(500);
@@ -511,6 +533,9 @@ function chooseInNativeFileDialog(relativePath) {
     // path: select all of it, so the typed path replaces it whole rather than becoming "path.pdf.pdf".
     xdotool('key', '--window', dialog, 'ctrl+a');
     sleepMs(200);
+    if (!focusDialog()) {
+      continue;
+    }
     xdotool('type', '--delay', '30', '--', target);
     sleepMs(300);
     if (!saving) {
@@ -518,6 +543,9 @@ function chooseInNativeFileDialog(relativePath) {
       // `<dir>/` picks <dir> itself.
       xdotool('key', '--window', dialog, 'Delete');
       sleepMs(200);
+    }
+    if (!dialogHasFocus()) {
+      continue; // the path went (partly) elsewhere: retype rather than let Return land in the app
     }
     xdotool('key', 'Return');
     const closeBy = Date.now() + (saving ? 45000 : 3000);
@@ -529,10 +557,28 @@ function chooseInNativeFileDialog(relativePath) {
         waitWhileSaving();
         savedAFile = true;
       }
-      return;
+      return title;
     }
   }
   throw new Error(`the native dialog stayed open after typing ${target} three times`);
+}
+
+// The control for a campaign folder pick: the path the app took (read from the screen) must be inside the
+// run's data root, else the row fails naming both, and a folder this run made there is removed. A pick
+// that shows no path yet gets no verdict here; the row's own steps and expects judge it.
+function checkCampaignFolderPick() {
+  const dataRoot = resolve(isolatedAppDataDir, '..', '..');
+  const deadline = Date.now() + 5000;
+  let shown = null;
+  while (!shown && Date.now() < deadline) {
+    shown = shownCampaignPath(latestSnapshot({ requireFresh: false, timeoutMs: 500 }).snapshot);
+    if (!shown) sleepMs(250);
+  }
+  const problem = shown && folderPickProblem(shown, dataRoot);
+  if (!problem) return;
+  const { removed, older } = removeIfMadeSince(shown, RUN_START_MS);
+  const cleanup = removed ? `removed '${shown}' (made by this run)` : older ? `kept '${shown}': ${older} entries predate this run` : 'no folder was made there';
+  throw new Error(`${problem}; ${cleanup}`);
 }
 
 // A row with `sidecar: true` runs the app's `pcg_import`: built into the target directory the app
@@ -550,10 +596,41 @@ function buildSidecar() {
   }
 }
 
+// A row with `examplePack: true` adds the example pack from a file: docs/packs/example built the way a
+// pack's build does (every file by its path, a fresh SHA256SUMS, a gzip tar) into
+// {XDG_DATA_HOME}/example.codexpack, which lives and dies with the run.
+function buildExamplePack(xdgDataHome) {
+  const source = resolve(driver.APP_ROOT, '..', '..', 'docs', 'packs', 'example');
+  const out = join(xdgDataHome, 'example.codexpack');
+  mkdirSync(xdgDataHome, { recursive: true });
+  const script = [
+    'import hashlib, io, os, sys, tarfile',
+    'src, out = sys.argv[1], sys.argv[2]',
+    'members = {}',
+    'for root, _, files in os.walk(src):',
+    '    for name in files:',
+    '        path = os.path.join(root, name)',
+    "        members[os.path.relpath(path, src).replace(os.sep, '/')] = open(path, 'rb').read()",
+    "members.pop('SHA256SUMS', None)",
+    "members['SHA256SUMS'] = ''.join(f'{hashlib.sha256(d).hexdigest()}  {n}\\n' for n, d in sorted(members.items())).encode()",
+    "with tarfile.open(out, 'w:gz', format=tarfile.USTAR_FORMAT) as tar:",
+    '    for name, data in sorted(members.items()):',
+    '        info = tarfile.TarInfo(name); info.size = len(data); info.mode = 0o644',
+    '        tar.addfile(info, io.BytesIO(data))',
+  ].join('\n');
+  const result = spawnSync('python3', ['-c', script, source, out], { stdio: 'inherit' });
+  if (result.status !== 0) {
+    throw new Error('building the example pack failed');
+  }
+  console.log(`Example pack built: ${out}`);
+}
+
 function runStep(step) {
   switch (step.op) {
     case 'nativeFile':
-      chooseInNativeFileDialog(expandRunPaths(step.text, isolatedAppDataDir && dirname(isolatedAppDataDir), PCGEN_REPO_DIR));
+      if (chooseInNativeFileDialog(expandRunPaths(step.text, isolatedAppDataDir && dirname(isolatedAppDataDir), PCGEN_REPO_DIR)).startsWith('Create the campaign folder')) {
+        checkCampaignFolderPick();
+      }
       break;
     case 'click':
       if (step.offset) {
@@ -563,13 +640,13 @@ function runStep(step) {
       }
       break;
     case 'type':
-      typeText(expandRunPaths(step.text, isolatedAppDataDir && dirname(isolatedAppDataDir), PCGEN_REPO_DIR));
+      typeText(expandRunPaths(step.text, isolatedAppDataDir && dirname(isolatedAppDataDir), PCGEN_REPO_DIR), step.keys === true);
       break;
     case 'select':
       selectByName(step.target, step.text, step.index, step.by);
       break;
     case 'key':
-      pressKey(step.key);
+      pressKey(step.key, step.keys === true);
       break;
     case 'scroll':
       driver.scroll(960, 600, step.ticks ?? 5, step.direction ?? 'down');
@@ -647,7 +724,7 @@ function resetToLanding(maxAttempts = 6) {
       // cancel control every attempt, not only as a last resort once
       // nothing else is recognized (the previous behavior, which is what
       // let a still-open SettingsModal block every row after it for the
-      // rest of a run -- see docs/release/SD-36-consolidation/artifacts/
+      // rest of a run -- see docs/stc/stc-36-consolidation/artifacts/
       // ui-smoke/final/RECEIPT.md's "4 blocked" rows).
       //
       // `pressKey` can throw (a `key` command that never gets acknowledged
@@ -1013,6 +1090,9 @@ function main() {
     return;
   }
   console.log(`App data root: ${isolatedAppDataDir} (isolated; the real store ${realAppDataDir} is never opened)`);
+  if (selected.some((row) => row.examplePack)) {
+    buildExamplePack(dirname(isolatedAppDataDir));
+  }
   // R5 (SD-37): the real store's entry count + sha256 before the app launches, compared after the
   // last row. Written to <out>/real_store.json; a difference fails the run.
   const realStoreBefore = fingerprintStore(realAppDataDir);

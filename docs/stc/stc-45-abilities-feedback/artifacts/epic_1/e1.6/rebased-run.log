@@ -1,0 +1,27 @@
+SHA 595b5a6fdd
+   Compiling codex v0.1.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-tests)
+   Compiling codex-ingest v0.1.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-tests/crates/codex-ingest)
+    Finished `test` profile [optimized] target(s) in 1m 59s
+     Running tests/pcg_sample_dir_import.rs (/home/ubuntu/cargo-target/stc45-tests/debug/deps/pcg_sample_dir_import-d5a024d265787f70)
+
+running 1 test
+fixture skald: converted
+skipped: CODEX_SAMPLE_DIR is not set
+test every_pcg_in_the_sample_dir_converts_or_says_why ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.18s
+
+   Compiling codex v0.1.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-tests)
+   Compiling codex-desktop v0.45.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-tests/apps/desktop/src-tauri)
+   Compiling codex-ingest v0.1.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-tests/crates/codex-ingest)
+    Finished `test` profile [optimized] target(s) in 3m 28s
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc45-tests/debug/deps/codex_desktop-5323960f1caf3bfc)
+
+running 2 tests
+test pcg_sample_dir_import::import_error_lines_reads_only_its_own_section ... ok
+fixture skald: saved
+skipped: CODEX_SAMPLE_DIR is not set
+test pcg_sample_dir_import::every_pcg_in_the_sample_dir_saves_or_says_why ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 1521 filtered out; finished in 45.72s
+

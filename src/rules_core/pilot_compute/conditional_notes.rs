@@ -284,20 +284,26 @@ mod tests {
         assert!(elsewhere.iter().all(|l| l.iter().all(|n| !n.rule_id.contains("dwarf_hardy"))), "{notes:#?}");
     }
 
-    /// APG p.333, Veteran of Battle (combat trait): "+1 trait bonus on initiative checks". The
-    /// converted record targets `Initiative` with a situational gate, so the line is printed with
-    /// its condition and never added to the total: it lands in `initiative` with the line's own
-    /// printed value and condition.
+    /// UC p.11, Gunslinger Initiative (3rd-level deed): a bonus on initiative checks "as long as
+    /// the gunslinger has at least 1 grit point". The converted record targets `Initiative` with a
+    /// situational gate, so the line is printed with its condition and never added to the total: it
+    /// lands in `initiative` with the line's own printed value and condition.
+    ///
+    /// APG p.333, Veteran of Battle: "+1 trait bonus on initiative checks", with no condition. Its
+    /// only gate is the trait's own prerequisite (one trait of a kind), which a character who holds
+    /// it meets, so it is a bonus and not a note. (While that prerequisite was redacted whole it was
+    /// read as "requirement withheld".)
     #[test]
     fn conditional_notes_put_a_situational_initiative_line_under_initiative() {
-        let mut input = census("fighter", 1);
+        let mut input = census("gunslinger", 3);
         input.chosen.selected_traits.push("trait:trait_veteran_of_battle".to_owned());
         let notes = notes_for(&input, &[]);
-        let veteran: Vec<&ConditionalNote> =
-            notes.initiative.iter().filter(|n| n.rule_id == "advanced_players_guide:trait:trait_veteran_of_battle").collect();
-        assert_eq!(veteran.len(), 1, "{notes:#?}");
-        assert_eq!(veteran[0].value, "+1");
-        assert_eq!(veteran[0].condition, "requirement withheld", "the engine's own condition words");
+        let deed: Vec<&ConditionalNote> =
+            notes.initiative.iter().filter(|n| n.rule_id == "ultimate_combat:class_feature:gunslinger_gunslinger_initiative").collect();
+        assert_eq!(deed.len(), 1, "{notes:#?}");
+        assert_eq!(deed[0].value, "+2");
+        assert_eq!(deed[0].condition, "when active", "the engine's own condition words");
+        assert!(notes.initiative.iter().all(|n| n.rule_id != "advanced_players_guide:trait:trait_veteran_of_battle"), "{notes:#?}");
     }
 
     /// A Human Fighter 3 (Aldric's build on the census fixture): CRB p.55, Bravery "Starting at
@@ -422,7 +428,7 @@ mod tests {
     /// The population the two rules read, counted over the whole converted package: rules with a
     /// situational gate per target list (rule 1), and gathered Aspect prose entries (rule 2).
     /// The same figures as the replan census, a second implementation
-    /// (`python3 -I docs/release/SD-40-pf-sheet-design/artifacts/epic_2/replan-r1/census.py`:
+    /// (`python3 -I docs/stc/stc-40-pf-sheet-design/artifacts/epic_2/replan-r1/census.py`:
     /// Hp 15, Initiative 10, Fortitude 52, Reflex 58, Will 78, Ac 178; SaveBonus 407,
     /// AllSaveBonus 3, Save Bonus 2, WillSaveBonus 3, RefSaveBonus 2, ModifyAC 6). A converter
     /// change that moves the population shows here. SD-40 E2.19: + the 22 CombatBonus entries
@@ -472,7 +478,9 @@ mod tests {
             ("Initiative", 10),
             ("Fortitude", 52),
             ("Reflex", 58),
-            ("Will", 78),
+            // 77, not 78: one Will line's gate was a redacted prerequisite ("requirement withheld");
+            // it is the record's own prerequisite now, so the line is a bonus and not a note.
+            ("Will", 77),
             ("Ac", 178),
             ("aspect entries", 407 + 3 + 2 + 3 + 2 + 6),
             // replan-r2/census.py (c): "of the 314 CombatBonus aspects 22 name CMB, CMD or combat

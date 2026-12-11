@@ -8,7 +8,13 @@
     "name": "Longsword (Base)",
     "cost_gp": 120630.0,
     "weight_lbs": null,
-    "description": "This +2 cold iron longsword becomes a +5 holy cold iron longsword in the hands of a paladin.\nThis sacred weapon provides spell resistance of 5 + the paladin's level to the wielder and anyone adjacent to her. It also enables the paladin to use greater dispel magic (once per round as a standard action) at the class level of the paladin. Only the area dispel is possible, not the targeted dispel or counterspell versions of greater dispel magic."
+    "description": "This +2 cold iron longsword becomes a +5 holy cold iron longsword in the hands of a paladin.\nThis sacred weapon provides spell resistance of 5 + the paladin's level to the wielder and anyone adjacent to her. It also enables the paladin to use greater dispel magic (once per round as a standard action) at the class level of the paladin. Only the area dispel is possible, not the targeted dispel or counterspell versions of greater dispel magic.",
+    "raw_tokens": [
+      {
+        "key": "SPELLS",
+        "value": "Magic Item|TIMES=1|TIMEUNIT=Round|CASTERLEVEL=HolyAvengerCL|Dispel Magic (Greater),19|PREVARGTEQ:AllowHolyAvenger,1"
+      }
+    ]
   },
   "source": {
     "kind": "lst_corrected_ingest",
@@ -16,7 +22,7 @@
     "sha256": "93dbb7ca43793137955851a68d745a069885e059f5eed8d77402380fea934f3a",
     "line": 263,
     "record_key": "Holy Avenger",
-    "original_ingest_defect": "same-line 'DESC:.CLEAR' sentinel followed by a real DESC: token on the same corpus row; an earlier codegen pass captured only the .CLEAR sentinel (SD-25 criterion 7.N fix)"
+    "original_ingest_defect": "same-line 'DESC:.CLEAR' sentinel followed by a real DESC: token on the same corpus row; an earlier codegen pass captured only the .CLEAR sentinel"
   },
   "wiring_class": "computed",
   "wiring_class_signals": [

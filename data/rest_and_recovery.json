@@ -1,5 +1,5 @@
 {
-  "about": "SD-43 E2.4 (decisions.md §8): the rest and recovery rules the Bio page and the Biography tab print, one row per rule, each row's text the book's words with its book and page. `applies` names who a row is for: `all` (every character of `system`), `class:<slug>` (a held class), `race:<slug>` (the character's race) or `trait:<record key>` (a held alternate racial trait). A row with `record` is quoted from that corpus record's description; a row without one is the book's chapter prose, which the corpus does not hold (E0.5 receipt, 'Does not cover'). No number is computed from this table: it is printed as text.",
+  "about": "The rest and recovery rules the Bio page and the Biography tab print, one row per rule, each row's text the book's words with its book and page. `applies` names who a row is for: `all` (every character of `system`), `class:<slug>` (a held class), `race:<slug>` (the character's race) or `trait:<record key>` (a held alternate racial trait). A row with `record` is quoted from that corpus record's description; a row without one is the book's chapter prose, which the corpus does not hold (E0.5 receipt, 'Does not cover'). No number is computed from this table: it is printed as text.",
   "rows": [
     {
       "id": "pf1.all.natural_healing",

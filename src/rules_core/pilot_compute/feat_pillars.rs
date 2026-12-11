@@ -79,7 +79,7 @@ pub(super) fn extra_resource_feat_bonus(selected_feats: &[String], feat_key: &st
 /// CHOICE_ID`) -- the same talent, two classes' pools, distinguished by
 /// which `choice_set_id` it is found under, not by a per-class selection
 /// string. Matches the pre-existing `talent:resiliency` fixture value
-/// already used by `tests/sd25_rogue_level_up_explanation_filter_audit.rs`
+/// already used by `tests/class_levels/rogue_level_up_grants_every_new_explanation.rs`
 /// (slot 5, rogue level 10), so this grounding recognizes that exact
 /// fixture rather than inventing a second naming convention.
 pub(super) const RESILIENCY_TALENT_SELECTION: &str = "talent:resiliency";

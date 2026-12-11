@@ -1,0 +1,21 @@
+run_tests.sh: running on guest test-02 at 63594941183195bf31ecb9869f80a8ee7e45897e plus the uncommitted tree
+test character_hub::tests::no_required_gear_a_shield_is_not_the_melee_number ... ignored, slow
+test character_hub::tests::no_required_gear_a_weapon_off_the_table_has_its_own_attack_row ... ok
+test character_hub::tests::no_required_gear_a_ranged_weapon_reads_dexterity ... ok
+test character_hub::tests::no_required_gear_armor_the_headless_twin_cannot_read_is_not_read_as_none ... ok
+test character_hub::tests::no_required_gear_both_twins_read_the_same_loadout ... ok
+test character_hub::tests::no_required_gear_creation_still_gives_the_starting_items ... ok
+test character_hub::tests::no_required_gear_every_item_stowed_saves_and_computes ... ok
+test character_hub::tests::no_required_gear_every_market_weapon_has_an_attack_row_and_ammunition_none ... ignored, slow
+test character_hub::tests::no_required_gear_a_weapon_stating_no_damage_has_its_own_attack_row ... ok
+test character_hub::tests::no_required_gear_a_bought_greatsword_goes_in_hand_once_the_longsword_is_stowed ... ok
+test cpr_adapter::tests::no_required_gear_cyberpunk_solo_loads_with_nothing_held ... ok
+test character_hub::tests::no_required_gear_no_items_at_all_saves_and_computes ... ok
+test sf_adapter::tests::no_required_gear_starfinder_soldier_computes_with_nothing_worn ... ok
+test character_hub::tests::weapon_damage_total_and_range_of_a_second_weapon ... ok
+test character_hub::tests::iterative_attacks_hold_the_weapons_own_enhancement_and_each_copys_own ... ok
+test result: ok. 13 passed; 0 failed; 2 ignored; 0 measured; 1527 filtered out; finished in 15.57s
+run_tests.sh: running on guest test-02 at 63594941183195bf31ecb9869f80a8ee7e45897e plus the uncommitted tree
+test character_hub::tests::no_required_gear_a_shield_is_not_the_melee_number ... ok
+test character_hub::tests::no_required_gear_every_market_weapon_has_an_attack_row_and_ammunition_none ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 1540 filtered out; finished in 35.68s

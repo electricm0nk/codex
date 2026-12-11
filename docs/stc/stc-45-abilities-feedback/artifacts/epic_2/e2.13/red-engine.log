@@ -1,0 +1,24 @@
+run_tests.sh: running on guest test-01 at ee9f742602b46619bd2be3baa65a0970842e4c3f plus the uncommitted tree
+   Compiling codex v0.1.0 (/home/ubuntu/trees/stc45-engine)
+    Finished `test` profile [optimized] target(s) in 45.62s
+     Running unittests src/lib.rs (/home/ubuntu/cargo-target/stc45-engine/debug/deps/codex-b63d3f1d10a568ed)
+
+running 2 tests
+test rules_core::pilot_compute::class_casting_tables::known_count_tests::an_investigator_with_the_psychic_detective_archetype_is_held_to_the_psychic_detective_known_count ... FAILED
+test rules_core::pilot_compute::class_casting_tables::known_count_tests::a_tabled_caster_knowing_one_spell_past_its_table_is_refused_and_a_spells_known_grant_lifts_it ... ok
+
+failures:
+
+---- rules_core::pilot_compute::class_casting_tables::known_count_tests::an_investigator_with_the_psychic_detective_archetype_is_held_to_the_psychic_detective_known_count stdout ----
+
+thread 'rules_core::pilot_compute::class_casting_tables::known_count_tests::an_investigator_with_the_psychic_detective_archetype_is_held_to_the_psychic_detective_known_count' (140989) panicked at src/rules_core/pilot_compute/class_casting_tables.rs:670:9:
+the archetype holds the Investigator to the Psychic Detective table: []
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    rules_core::pilot_compute::class_casting_tables::known_count_tests::an_investigator_with_the_psychic_detective_archetype_is_held_to_the_psychic_detective_known_count
+
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 3312 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `--lib`

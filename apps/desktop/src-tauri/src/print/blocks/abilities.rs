@@ -33,17 +33,59 @@ pub(crate) fn chosen_abilities_at_root(root: &Path) -> Result<Vec<ChosenAbilitie
         .iter()
         .map(|&(subtab, heading)| {
             let listed = crate::abilities::list_ability_options_at_root(root, subtab)?;
-            let picks = listed
-                .selected
-                .iter()
-                .map(|held| match listed.options.iter().find(|option| &option.id == held) {
-                    Some(option) => (option.label.clone(), option.description.clone()),
-                    None => (held.clone(), None),
-                })
-                .collect();
-            Ok(ChosenAbilities { heading, picks })
+            Ok(ChosenAbilities { heading, picks: held_picks(&listed) })
         })
         .collect()
+}
+
+/// Each held pick once, at its first place, by its Selected name and rule text; a repeatable pick held more than
+/// once carries its count the way the sub-tab's Selected row does (`Minor Magic x2`).
+fn held_picks(listed: &crate::abilities::AbilityOptionsDto) -> Vec<(String, Option<String>)> {
+    let mut held: Vec<(&String, usize)> = Vec::new();
+    for id in &listed.selected {
+        match held.iter_mut().find(|(seen, _)| *seen == id) {
+            Some((_, copies)) => *copies += 1,
+            None => held.push((id, 1)),
+        }
+    }
+    held.into_iter()
+        .map(|(id, copies)| {
+            let (name, text) = match listed.options.iter().find(|option| &option.id == id) {
+                Some(option) => (option.label.clone(), option.description.clone()),
+                None => (id.clone(), None),
+            };
+            (if copies > 1 { format!("{name} x{copies}") } else { name }, text)
+        })
+        .collect()
+}
+
+/// The engine's pool rows (`ability_budget_now`, with the Custom tab's `ability_pool:` grants):
+/// `abilities.budget.<sub-tab>.<pool>.{granted,spent,remaining}`.
+const BUDGET_PREFIX: &str = "abilities.budget.";
+
+/// Each pooled sub-tab's pick count as one line, the Feats block's way: `<pool> <spent> of <granted>`
+/// per pool, in the engine's order, with every row behind it. It prints on the math sheet only (E2.7:
+/// a Custom tab `ability_pool:` grant's note prints on the row of the count it raised); the Abilities
+/// page stays rule text (SD-43 `decisions.md §20`).
+pub fn pick_counts(sources: &SheetSources) -> SheetBlock {
+    let rows = SUBTABS
+        .iter()
+        .filter_map(|&(subtab, heading)| {
+            let prefix = format!("{BUDGET_PREFIX}{subtab}.");
+            let budget: Vec<_> = sources.loaded.explanations.iter().filter(|row| row.id.starts_with(&prefix)).collect();
+            let mut pools: Vec<&str> = Vec::new();
+            for row in &budget {
+                let pool = row.id[prefix.len()..].rsplit_once('.').map_or(&row.id[prefix.len()..], |(pool, _)| pool);
+                if !pools.contains(&pool) {
+                    pools.push(pool);
+                }
+            }
+            let field = |pool: &str, field: &str| budget.iter().find(|row| row.id == format!("{prefix}{pool}.{field}")).map_or_else(|| "?".to_owned(), |row| row.value.to_string());
+            let line = pools.iter().map(|pool| format!("{} {} of {}", pool.replace('_', " "), field(pool, "spent"), field(pool, "granted"))).collect::<Vec<_>>().join(" · ");
+            (!pools.is_empty()).then(|| SheetRow::new(format!("{heading} picks"), [line]).of_kind("budget").derived(budget.iter().map(|row| super::derivation(row)).collect()))
+        })
+        .collect();
+    SheetBlock::new("Chosen Abilities", rows)
 }
 
 pub fn chosen_abilities(sources: &SheetSources) -> SheetBlock {
@@ -56,4 +98,44 @@ pub fn chosen_abilities(sources: &SheetSources) -> SheetBlock {
         rows.push(SheetRow::new("No ability is chosen on the Abilities tab.", Vec::<String>::new()));
     }
     SheetBlock::new("Chosen Abilities", rows)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::held_picks;
+    use crate::abilities::{AbilityOptionDto, AbilityOptionsDto};
+
+    fn option(id: &str, label: &str, text: &str) -> AbilityOptionDto {
+        AbilityOptionDto {
+            id: id.to_owned(),
+            label: label.to_owned(),
+            pool: "rogue_talent".to_owned(),
+            category: None,
+            qualified: true,
+            unmet: Vec::new(),
+            description: Some(text.to_owned()),
+            replaces: None,
+            parameter: None,
+            repeatable: false,
+        }
+    }
+
+    /// A repeatable pick held twice prints once with its count (`Minor Magic x2`), at its first place in the held
+    /// order; a pick held once prints its name alone; an id the engine does not list prints as itself.
+    #[test]
+    fn print_chosen_abilities_a_pick_held_twice_prints_once_with_x2() {
+        let listed = AbilityOptionsDto {
+            budget: Vec::new(),
+            options: vec![option("rogue_talent:minor_magic", "Minor Magic", "A cantrip."), option("rogue_talent:fast_stealth", "Fast Stealth", "Full speed.")],
+            selected: vec!["rogue_talent:minor_magic".to_owned(), "rogue_talent:fast_stealth".to_owned(), "rogue_talent:minor_magic".to_owned(), "gone".to_owned()],
+        };
+        assert_eq!(
+            held_picks(&listed),
+            [
+                ("Minor Magic x2".to_owned(), Some("A cantrip.".to_owned())),
+                ("Fast Stealth".to_owned(), Some("Full speed.".to_owned())),
+                ("gone".to_owned(), None),
+            ]
+        );
+    }
 }

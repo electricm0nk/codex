@@ -279,7 +279,7 @@ Unarmed Strike\tKEY:Unarmed Strike\tTYPE:Weapon.Resizable.Melee.Special.Unarmed.
             .expect("Longsword (Base) must resolve");
         assert_eq!(
             resolved.attack_bonus, 0,
-            "the Amulet of Mighty Fists must not bonus an ordinary weapon -- SD31-W17-INTEGRATE-001 row 309"
+            "the Amulet of Mighty Fists must not bonus an ordinary weapon -- row 309"
         );
         assert_eq!(resolved.damage_bonus, 0);
     }

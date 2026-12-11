@@ -1727,7 +1727,7 @@ pub(super) fn ground_wizard_prepared_spellbook(
 /// in this file, unlike Paladin/Ranger/Sorcerer/Bard which all have the
 /// standard `10 + spell_level + ability_modifier` formula grounded with
 /// their own `tests/sd13_*_spell_save_dcs.rs` catalogue files. Inline here
-/// (rather than a new `tests/sd13_wizard_spell_save_dcs.rs`) for the same
+/// (rather than a new `tests/class_features/wizard_spell_save_dcs.rs`) for the same
 /// reason as `multiclass_bab_save_stacking_generalization_tests` above:
 /// `tests/**` is the QA teammate's owned surface for this swarm; this uses
 /// the exact same public entry point (`compute_pilot_base_chassis`) so it is

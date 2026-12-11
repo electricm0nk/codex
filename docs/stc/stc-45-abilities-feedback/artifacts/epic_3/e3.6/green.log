@@ -1,0 +1,4 @@
+test rules_core::pilot_compute_corpus::range_band_row_tests::range_bands_of_a_projectile_and_a_thrown_table_weapon ... ok
+test rules_core::pilot_compute_corpus::range_band_row_tests::range_bands_of_the_pepperbox_rifle_read_three_attacks_two_less_per_band_and_touch_ac_in_the_first ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 3309 filtered out; finished in 6.01s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 748 filtered out; finished in 0.00s

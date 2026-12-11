@@ -10,7 +10,7 @@
     "raw_tokens": [
       {
         "key": "KEY",
-        "value": "[redacted PI]"
+        "value": "Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_18)"
       },
       {
         "key": "CATEGORY",
@@ -22,7 +22,7 @@
       },
       {
         "key": "PREABILITY",
-        "value": "[redacted PI]"
+        "value": "2,CATEGORY=FEAT,Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_18),codex_named_unit_term_pi_blacklist_pi_screening_rs_55 Dueling Mastery"
       },
       {
         "key": "BONUS",

@@ -2,7 +2,9 @@
 
 > Scope: How the Tauri desktop shell is built, how it talks to the Rust backend, and how its frontend surfaces are organized.
 > Merge pass: **2026-10-07, `tranche/17` merged with `develop` @ `fd68740f60` (PR #396)** (SD-37 E7.9a) — the bundled resources, the command count (92) and the root-resolution chain were re-derived on the merged tree; the two passes below are otherwise kept as written.
-> Last verified: **2026-10-15 against `tranche-18` (`9d23977679`, SD-38 closure truth-up)** for the command count (103) and
+> Last verified: **2026-12-09 against `tranche-46` (`0247d630ba`, STC-46 E7.3)** for the command count (184), the `packs/*`
+> inventory rows and the pack sheet in §"Print: blocks, looks, layouts".
+> Earlier: **2026-10-15 against `tranche-18` (`9d23977679`, SD-38 closure truth-up)** for the command count (103) and
 > inventory rows, the rule-system adapter seam (three adapters), §"Cyberpunk RED surface", the bundled-resources list, the
 > Landing chips and the boundary file count.
 > Earlier: **2026-10-07 against `tranche/17` (`b99c3d4b02`, SD-37 closure truth-up)** for the command inventory (86
@@ -10,7 +12,7 @@
 > resources and the frontend map; the E7.7 claims critic (2026-10-07) also re-derived the **Landing** paragraph of
 > §"Character flow" (rule-set chips, per-system catalog links). Sections not named here (the Mode machine, boundary layer,
 > persistence-facing commands, ui_probe, the rest of character flow) were last verified 2026-09-28 against `tranche/16` (`b021509e23`) and not re-derived this pass.
-> Last verified: **2026-11-29 against `tranche-43` (SD-43 E7.3)** for the command inventory (169: 11 added by SD-43: the three `abilities.rs` commands, `report_api::report_api_availability` and `send_report`, `describe_market_entry`, `load_rest_text`, `relocate_campaign_folder`, `custom_items_folder`, `export_custom_items`, `import_custom_items`; none removed; both derivations below). Earlier pass: **2026-11-20 against `tranche-22` (`fc465cddd1`, SD-42 E5.3)** for the command inventory (158: 35 added, the five `campaign_drive.rs` commands removed), the `boundary/` count (85 top-level + 10 under `boundary/campaignFolder/`), the campaign folder screens and commands, the editor, the gear screen's SD-42 additions (slot kinds, Customize, the detail panel, stacks), the Settings tabs and the localStorage list. Earlier pass: **2026-11-16 against `tranche-21` (`be27ecc83d`, SD-41 E5.3)** for the command inventory (128), the `boundary/` count (85), the gear screen, the Market, Create and Buy Custom, the campaign dialog and write-through, and the Print path's Inventory and page-1 changes. Earlier pass: **2026-11-14 against `tranche-20` (`2fd74a5c15`, SD-40 E5.4)** for the command inventory (116), the `boundary/` count (75), the Print path (layouts on a 12-column grid, 30 looks, eight section checkboxes), the ☰ menu on every screen, the Biography and Notes tabs, the mutation table (no hit-point tracking), the ui-smoke `spec.json` size and the localStorage list. Earlier pass: **2026-11-07 against `tranche-19` (`e5c7415d7f`)** for the command inventory (118), the `boundary/` count (76), the Print path (Rust and Typst, no `window.print()`), the Settings tabs and the print-assets rule under "Corpus root resolution"; the rest of this file was last verified in the passes that follow. Earlier pass: **2026-10-07 against branch `tranche-16-ui` (base `develop` @ `157873a67e`)** for bundled resources, the dependency list, `load_backend_health`, the update commands, the root-resolution chain and its pitfalls, the command inventory (84) and the Create-screen section; the rest of this file was last verified in the pass that follows. Earlier pass: **2026-09-28 against `tranche/16`, HEAD `b021509e23`** (SD-36 Epic F7: Abilities panel and Weapons tab read the engine's own numbers, class-skill lists hold only skills, prestige/Level-Up requirement labels, Expert/Summoner/Psion default-pick markers — no command added or removed). Earlier pass: **2026-09-27 against `tranche/16`, HEAD `08f8cb5ace`** (SD-36 Epic F6: class facts from the engine, HP source rule, Level Up blockers). Earlier pass: **2026-09-26 against `tranche/16`, HEAD `e70a8745ed`** (SD-36 Epic F5: the class roster from the engine, level-up with prestige classes, and the command count re-derived — **77**, the two roster commands SD-36 Epic F4 added). Earlier pass: **2026-09-20 against `tranche/16`, HEAD `424e93e93c`** (SD-36 consolidation, architecture-docs truth-up; capability-claims pass). Full re-derivation of the command inventory (**75** registered commands, re-counted directly from `generate_handler![...]`), the `CharacterHubPage` Mode machine, the boundary layer, the corpus-root resolution chain, the ui-smoke harness, and the character-mutation surfaces added since the 2026-09-15 pass (equipment purchase/attach, feat/trait selection, skill allocation, bio/money/HP sidecars, DM Toolkit). Several claims in the prior pass were stale and are corrected here (see "Corrections since the last pass" below) rather than annotated as deprecated. This pass additionally re-audits every capability/limitation claim in the file against a fresh instrument run and the code, correcting the "Create" section's Fighter-1-3-only claim (at that pass the create-flow class picker was a hardcoded list of 31 classes; SD-36 Epic F4 replaced it with the engine-served roster — see §"Character flow" for the current roster count).
+> Last verified: **2026-12-06 against `tranche-45` (STC-45 E7.3)** for the command inventory (169, unchanged: no command added or removed), `discard_equipment_copy`'s "Empty first?" answer, the Abilities tab under the Starfinder chip, the Custom tab's count grants, the Gear screen's Drop and Discard, and §"STC-45 print content". Earlier: **2026-11-29 against `tranche-43` (SD-43 E7.3)** for the command inventory (169: 11 added by SD-43: the three `abilities.rs` commands, `report_api::report_api_availability` and `send_report`, `describe_market_entry`, `load_rest_text`, `relocate_campaign_folder`, `custom_items_folder`, `export_custom_items`, `import_custom_items`; none removed; both derivations below). Earlier pass: **2026-11-20 against `tranche-22` (`fc465cddd1`, SD-42 E5.3)** for the command inventory (158: 35 added, the five `campaign_drive.rs` commands removed), the `boundary/` count (85 top-level + 10 under `boundary/campaignFolder/`), the campaign folder screens and commands, the editor, the gear screen's SD-42 additions (slot kinds, Customize, the detail panel, stacks), the Settings tabs and the localStorage list. Earlier pass: **2026-11-16 against `tranche-21` (`be27ecc83d`, SD-41 E5.3)** for the command inventory (128), the `boundary/` count (85), the gear screen, the Market, Create and Buy Custom, the campaign dialog and write-through, and the Print path's Inventory and page-1 changes. Earlier pass: **2026-11-14 against `tranche-20` (`2fd74a5c15`, SD-40 E5.4)** for the command inventory (116), the `boundary/` count (75), the Print path (layouts on a 12-column grid, 30 looks, eight section checkboxes), the ☰ menu on every screen, the Biography and Notes tabs, the mutation table (no hit-point tracking), the ui-smoke `spec.json` size and the localStorage list. Earlier pass: **2026-11-07 against `tranche-19` (`e5c7415d7f`)** for the command inventory (118), the `boundary/` count (76), the Print path (Rust and Typst, no `window.print()`), the Settings tabs and the print-assets rule under "Corpus root resolution"; the rest of this file was last verified in the passes that follow. Earlier pass: **2026-10-07 against branch `tranche-16-ui` (base `develop` @ `157873a67e`)** for bundled resources, the dependency list, `load_backend_health`, the update commands, the root-resolution chain and its pitfalls, the command inventory (84) and the Create-screen section; the rest of this file was last verified in the pass that follows. Earlier pass: **2026-09-28 against `tranche/16`, HEAD `b021509e23`** (SD-36 Epic F7: Abilities panel and Weapons tab read the engine's own numbers, class-skill lists hold only skills, prestige/Level-Up requirement labels, Expert/Summoner/Psion default-pick markers — no command added or removed). Earlier pass: **2026-09-27 against `tranche/16`, HEAD `08f8cb5ace`** (SD-36 Epic F6: class facts from the engine, HP source rule, Level Up blockers). Earlier pass: **2026-09-26 against `tranche/16`, HEAD `e70a8745ed`** (SD-36 Epic F5: the class roster from the engine, level-up with prestige classes, and the command count re-derived — **77**, the two roster commands SD-36 Epic F4 added). Earlier pass: **2026-09-20 against `tranche/16`, HEAD `424e93e93c`** (SD-36 consolidation, architecture-docs truth-up; capability-claims pass). Full re-derivation of the command inventory (**75** registered commands, re-counted directly from `generate_handler![...]`), the `CharacterHubPage` Mode machine, the boundary layer, the corpus-root resolution chain, the ui-smoke harness, and the character-mutation surfaces added since the 2026-09-15 pass (equipment purchase/attach, feat/trait selection, skill allocation, bio/money/HP sidecars, DM Toolkit). Several claims in the prior pass were stale and are corrected here (see "Corrections since the last pass" below) rather than annotated as deprecated. This pass additionally re-audits every capability/limitation claim in the file against a fresh instrument run and the code, correcting the "Create" section's Fighter-1-3-only claim (at that pass the create-flow class picker was a hardcoded list of 31 classes; SD-36 Epic F4 replaced it with the engine-served roster — see §"Character flow" for the current roster count).
 > Maintenance: updated at SD closure — see [README.md](./README.md) §Maintenance contract
 
 ## Corrections since the last pass
@@ -53,7 +55,7 @@ The desktop app lives at `apps/desktop/` and is a React 18 + Tauri 2 application
 - **src-tauri is a thin IPC shell over the root crate**: `apps/desktop/src-tauri/Cargo.toml` declares `codex = { path = "../../.." }` by relative path, not a published version. Other dependencies: `serde`, `serde_json`, `sha2`, `base64`, `tauri`, `tauri-plugin-opener`, `tauri-plugin-dialog`. `ureq` (blocking HTTP, rustls only — no OpenSSL link dependency) is the one HTTP client; it exists for the `.deb` self-update download (see [update-and-feedback.md](./update-and-feedback.md)).
 - **npm scripts** (`apps/desktop/package.json`): `dev` → `vite`; `typecheck` → `tsc --noEmit`; `test` → `node scripts/run-tests.mjs`; `build` → `node ../../scripts/gen-corpus-bundle.mjs && vite build` (the corpus bundle is regenerated on every frontend build, not hand-maintained); `tauri:check` → `cargo check --manifest-path src-tauri/Cargo.toml`. Frontend dependencies: `@tauri-apps/api`, `@tauri-apps/plugin-dialog`, `ajv`, `react`, `react-dom`; dev dependencies include `@tauri-apps/cli`, `vite`, `typescript`, `tsx`.
 - **`tsconfig.json`** targets ES2020, `moduleResolution: "Bundler"`, `resolveJsonModule`. Its `include` list additively pulls in `../../schemas/update/*.json` and `../../tests/fixtures/update/**/*.json` from the repo root, which is how `update/loadSchemas.ts` imports the canonical JSON Schema documents as typed modules.
-- **Git-sha embedding**: `apps/desktop/src-tauri/build.rs` runs `git rev-parse --short=12 HEAD` at compile time into `CODEX_GIT_SHA`, falling back to `"unknown"` outside a git checkout, and emits `cargo:rerun-if-changed=../../../.git/HEAD` so any commit in the repo invalidates the cached build. `load_backend_health` reads this via `env!("CODEX_GIT_SHA")` alongside Tauri's `app.package_info().version` (the stamped version from `tauri.conf.json`). It does not use `CARGO_PKG_VERSION`: the release stamp does not touch `Cargo.toml`, so that value stays `0.<tranche>.0` in every published build.
+- **Git-sha embedding**: `apps/desktop/src-tauri/build.rs` runs `git rev-parse --short=12 HEAD` at compile time into `CODEX_GIT_SHA`, falling back to `"unknown"` outside a git checkout, and emits `cargo:rerun-if-changed=<HEAD>`, where `<HEAD>` is the absolute path `git rev-parse --git-path HEAD` gives (`build_git_head.rs`; `<repo>/.git/HEAD` in a plain checkout, `<repo>/.git/worktrees/<name>/HEAD` in a git worktree), so the build script re-runs when HEAD moves (checkout, switch, detached commit). A commit on a branch moves the branch ref, not HEAD, and does not re-run it. A watched path that does not exist would re-run it, and recompile the crate, on every build (`apps/desktop/src-tauri/tests/build_script_git_head.rs`). `load_backend_health` reads this via `env!("CODEX_GIT_SHA")` alongside Tauri's `app.package_info().version` (the stamped version from `tauri.conf.json`). It does not use `CARGO_PKG_VERSION`: the release stamp does not touch `Cargo.toml`, so that value stays `0.<tranche>.0` in every published build.
 
 ## The `CharacterHubPage` Mode machine
 
@@ -133,7 +135,7 @@ export function formatError(cause: unknown): string {
 
 ## The complete Tauri command inventory
 
-**169 commands are registered** (reachable via `invoke()`; the same parse gives 158 at the SD-42 close, 128 at `d6890a6c73`, before SD-42, and 116 at `83a8a4f414`, before SD-41), re-derived by parsing every entry of
+**184 commands are registered** (reachable via `invoke()`; the same parse gives 169 at `origin/develop` before STC-46, 158 at the SD-42 close, 128 at `d6890a6c73`, before SD-42, and 116 at `83a8a4f414`, before SD-41), re-derived by parsing every entry of
 `tauri::generate_handler![...]` in `apps/desktop/src-tauri/src/main.rs` with comments stripped
 (`python3` one-liner splitting on `,` after a regex-stripped comment pass — a plain `grep -c ','`
 overcounts because several list entries carry inline `//` explanatory comments of their own with
@@ -168,7 +170,7 @@ Grouped by the Rust file that defines each command:
 | `character_hub.rs` (starter seeds) | `restore_starter_characters`, `list_starter_seed_errors` | Re-create the starter characters, returning `{restored, errors}`; return the latest seeding pass's errors (see §"Starter seed characters") | `boundary/restoreStarterCharacters.ts` (`starterCharactersModel.ts`) |
 | `character_hub.rs` (SD-39 additions) | `list_held_equipment`, `list_progression_ledger`, `list_feat_levels`, `import_pcg` | What the character holds, as stacks (`list_held_equipment_stacks_at_root`: copies with the same item, bonus, name, location, size, abilities and override flag are one row with a piece `quantity` and their `copies`), each with its `location` in the active set, for the Market's Sell list and the gear screen; the level ledger (`character_ledger.rs`, `ledger.json` beside the character: at what level each feat, spell, skill rank and ability increase was taken); the character levels that grant a feat; a PCGen 6 `.pcg` imported by running the `pcg_import` sidecar (`async`, see [pcg-import.md](./pcg-import.md)) | `GearScreen.tsx` (and both Market dialogs), `ProgressionDrawer.tsx`, `LoadCharacterScreen.tsx` via `boundary/listHeldEquipment.ts`, `boundary/listProgressionLedger.ts`, `boundary/importPcg.ts`; `list_feat_levels` is invoked directly by `characterHub/classRoster.ts` (no boundary file) |
 | `equipment_catalog.rs` (Market) | `list_market` | One Market category with the `+N` each row can be bought at, its price, weight and body `slot` (`body_slot_of_item`); which rows exist and what they cost are the backend's answer. A row with no price from any source is served with none and is bought through Negotiate | `MarketDialog.tsx` via `boundary/listMarket.ts` |
-| `character_hub.rs` (SD-41 equipment sets) | `move_equipment_copy`, `create_equipment_set`, `rename_equipment_set`, `delete_equipment_set`, `activate_equipment_set`, `discard_equipment_copy`, `rename_equipment_copy` | Edit `equipment_sets.json` (see [persistence.md](./persistence.md)): move n pieces of a stack to a slot, Equipped, Carried, Not Carried or inside a container copy (a move that would put a container inside itself is refused); set CRUD and activation; discard (no refund); a copy's custom name. Each re-projects the active set onto the saved `active_state`s. Move, delete, activate and discard answer with the reloaded sheet, create and rename-set with the sets summary, rename-copy with the held stacks | `GearScreen.tsx` via `boundary/moveEquipmentCopy.ts`, `boundary/equipmentSets.ts`, `boundary/discardEquipmentCopy.ts`, `boundary/renameEquipmentCopy.ts` |
+| `character_hub.rs` (SD-41 equipment sets) | `move_equipment_copy`, `create_equipment_set`, `rename_equipment_set`, `delete_equipment_set`, `activate_equipment_set`, `discard_equipment_copy`, `rename_equipment_copy` | Edit `equipment_sets.json` (see [persistence.md](./persistence.md)): move n pieces of a stack to a slot, Equipped, Carried, Not Carried or inside a container copy (a move that would put a container inside itself is refused); set CRUD and activation; discard (no refund; a container copy holding anything is refused unless the request answers "Empty first?": `emptyFirst` true moves its contents to Carried, false discards them with it); a copy's custom name. Each re-projects the active set onto the saved `active_state`s. Move, delete, activate and discard answer with the reloaded sheet, create and rename-set with the sets summary, rename-copy with the held stacks | `GearScreen.tsx` via `boundary/moveEquipmentCopy.ts`, `boundary/equipmentSets.ts`, `boundary/discardEquipmentCopy.ts`, `boundary/renameEquipmentCopy.ts` |
 | `character_hub.rs` (SD-41 Buy Custom) | `list_custom_equipment_options`, `quote_custom_equipment`, `purchase_custom_equipment` | The options a base item can take (masterwork, enhancement, special abilities, material, Small / Large), the quote (price and weight from the settled modifier prices and the size rule; an unpriced modifier is named and the buy goes through Negotiate) and the purchase (the base copy plus its modifiers, Carried, with its custom name) | `BuyCustomDialog.tsx` via `boundary/listCustomEquipmentOptions.ts`, `boundary/quoteCustomEquipment.ts`, `boundary/purchaseCustomEquipment.ts` |
 | `character_hub.rs` (SD-41 campaigns) | `set_character_campaigns` | Writes the character's `campaigns.json` and copies the character to each active campaign at once; answers with the copy warnings | `CampaignMembershipDialog.tsx` via `boundary/setCharacterCampaigns.ts` (the dialog lists the known campaign folders through `boundary/campaignFolder/knownCampaigns.ts` → `list_known_campaigns`) |
 | `sf_adapter.rs`, `sf_catalog.rs` (Market) | `starfinder_market_state`, `list_starfinder_market`, `buy_starfinder_market`, `sell_starfinder_market` | The Starfinder Market over the system's own catalog and currency | `SystemMarketDialog.tsx` via `boundary/systemMarket.ts` |
@@ -181,7 +183,7 @@ Grouped by the Rust file that defines each command:
 | `character_hub.rs` (SD-42 gear detail) | `describe_held_equipment` | One held copy's record (weight, cost, type, slot, weapon or armor stats, capacity, description, book) and the copy itself (name, size, modifiers, overrides, quantity, location) | `GearDetail.tsx` via `boundary/describeHeldEquipment.ts` |
 | `equipment_catalog.rs` | `list_equipment_catalog`, `list_equipment` | The equipment table store of **every ingested PF1 book**, not CRB alone (module's own header doc comment) — **8,119** entries test-pinned (`:1237`) across **29** distinct books; the full book roster and its derivation live in [status.md](./status.md)'s capability matrix, not restated here; additive filtered query | `EquipmentCatalogScreen.tsx`; `CharacterSheet.tsx`'s item pickers |
 | `spell_catalog.rs` | `list_spell_catalog`, `list_spells` | **2,481** entries test-pinned (`:945`) across **26** distinct books, exhaustive; the full book roster and its derivation live in [status.md](./status.md)'s capability matrix, not restated here; additive filtered query | `SpellCatalogScreen.tsx`; `CharacterSheet.tsx`'s spell picker |
-| `abilities.rs` (SD-43) | `list_ability_options`, `add_ability_selection`, `remove_ability_selection` | The Abilities tab's seven sub-tabs over `src/rules_core/ability_budget.rs` and `ability_prereqs.rs`: the engine lists each sub-tab's pools, members, budgets and refusal reasons; the UI renders those rows and sums nothing. |
+| `abilities.rs` (SD-43) | `list_ability_options`, `add_ability_selection`, `remove_ability_selection` | The Abilities tab's seven sub-tabs over `src/rules_core/ability_budget.rs` and `ability_prereqs.rs`: the engine lists each sub-tab's pools, members, budgets and refusal reasons; the UI renders those rows and sums nothing. The list command reads the saved character under the game system its envelope names, with the sub-tabs the engine has for that system (Starfinder's class pools are Class Features); add and remove save a Pathfinder pick through the Pathfinder adapter and a Starfinder pick as a held record, and refuse another system's character. |
 | `feat_catalog.rs` | `list_feat_catalog`, `list_feats`, `list_weapon_targets` | Full feat catalog (2,227 entries across 23 books, see [rules-data-tables.md](./rules-data-tables.md)); filtered query; the weapon-name options a "Weapon Focus"-shaped feat's target picker offers | `FeatsTab`/`buildItemPickerConfig` |
 | `class_catalog.rs` | `list_class_catalog` | Class progression table, **1,318** rows test-pinned (`class_catalog.rs`'s own test) — the 11 CRB + 4 Pathfinder Unchained hand-tabled classes at 20 levels each, plus a much larger converted-corpus set of generic PC-class and prestige-class progressions; this is a reference/browse catalog, not a claim that every listed class/level reaches `Computed` (see [rules-engine.md](./rules-engine.md) §1 for which classes actually do) | `ClassCatalogScreen.tsx` |
 | `class_facts.rs` | `list_class_facts` | Each requested class-and-level's facts from the engine (weapon proficiency, caster level, class skills, hit die), never a desktop table | `boundary/listClassFacts.ts` (`classFactsModel.ts`, `skillsModel.ts`, `characterProgression.ts`) |
@@ -200,6 +202,8 @@ Grouped by the Rust file that defines each command:
 | `dm_console_export.rs` | `export_dm_console` | Writes the DM console's session record/links/history to a caller-chosen path | `dmToolkit/DmToolkitScreen.tsx` |
 | `corpus_ingest_diagnostic.rs` | `corpus_ingest_diagnostic` | Per-book ingested-record-kind counts, read from the package-backed catalog tables | `CorpusIngestDiagnosticPanel.tsx` |
 | `ui_probe.rs` | `record_ui_probe`, `poll_ui_probe_command` | Dev-only ui-smoke DOM-snapshot sink and command channel — see below | `testSupport/uiProbe.ts` (dev builds only) |
+| `packs/store.rs`, `packs/key.rs`, `packs/github.rs` | `list_packs`, `upload_pack`, `remove_pack`, `save_pack_key`, `forget_pack_key`, `add_github_pack` | The rule-pack store, a private repo's key in the system key store, a GitHub release pull — see [rule-packs.md](./rule-packs.md) | `packs/packStore.ts` (Settings' Packs tab, `packs/PacksPanel.tsx`) |
+| `packs/character.rs` | `pack_build_steps`, `pack_new_character`, `pack_apply_step`, `pack_compute`, `pack_save_character`, `pack_load_character`, `pack_list_characters`, `pack_sheet_inputs`, `pack_print` | A rule-pack character: build steps, engine rows, save/load ([persistence.md](./persistence.md)), the sheet tab's inputs, print | `packs/build/buildSteps.ts` (`PackBuildScreen.tsx`); `pack_compute` has no frontend caller |
 
 ## Sequence — `create_character` end to end
 
@@ -272,7 +276,7 @@ app-data dir and runs `seed_default_characters_at(app_data_dir, app_version)` ov
   written), marker or not — a player's edits survive a lost marker.
 - **Tests.** `character_hub::starter_seed_tests` (20 tests; count: `cargo test --locked -p codex-desktop --bins starter_seed_tests -- --list | grep -c ": test"`, run from `apps/desktop/src-tauri`, includes the list-wire pin); the Load list the frontend
   test reads is the pinned artifact
-  `docs/release/SD-36-consolidation/artifacts/epic-f/stage-f6/f6e-starter-seed-list-wire.json`
+  `docs/stc/stc-36-consolidation/artifacts/epic-f/stage-f6/f6e-starter-seed-list-wire.json`
   (`CODEX_WRITE_F6E_WIRE=1` rewrites it). ui-smoke rows `load-seed-list-both`, `load-restore-starter-characters` and
   `load-seed-wizard-fireball` prove the three seeds and the restore button in the real app against an isolated app-data root.
 - **Known limit, by mechanism.** `compose_character_input` applies one fixed starter loadout to every
@@ -317,7 +321,7 @@ directory (falling back to a source-tree path for tests), and everything else an
 
 `main.rs`'s `.setup()` calls `codex::set_data_root(authoring_workbench::codex_repo_root()?)` right after `set_app_resource_dir`, before anything touches the engine; `repo_root()` returns that root when installed and the checkout otherwise (tests, bins, `cargo tauri dev`). It is a process-wide `OnceLock`: first call wins. Two controls keep it honest:
 
-- `tests/no_baked_manifest_dir_in_production.rs` (root crate) fails if production code, before a file's first `#[cfg(test)]`, reads `CARGO_MANIFEST_DIR` outside `support/paths.rs`. It does not see a baked path built another way or a production read placed after a file's first `#[cfg(test)]` module.
+- `tests/source_audits/no_baked_manifest_dir_in_production.rs` (root crate) fails if production code, before a file's first `#[cfg(test)]`, reads `CARGO_MANIFEST_DIR` outside `support/paths.rs`. It does not see a baked path built another way or a production read placed after a file's first `#[cfg(test)]` module.
 - `apps/desktop/src-tauri/tests/packaged_resources.rs` reads `tauri.conf.json`, lays out **only** what `bundle.resources` lists (symlinks, nothing else) as the resource root, installs it with `set_data_root`, asserts every path the engine joins onto its root exists there (`FIXTURE_RELATIVE_PATH`, `MIX_PANEL_RELATIVE_PATH`, `RECORD_VARS_PATH`, `data/sheet_rules`, `data/class_feature_grants`, `data/corpus`, `data/cyberpunk-red/corpus`), and builds the class roster (more than the 31-class fallback), the sweep fixture, the mix panel and the sheet-rule package from it. It is one `#[test]` in its own process because the root is process-wide.
 
 A new file the engine reads at runtime therefore needs three things at once: the read through `repo_root()`, a `bundle.resources` entry in `tauri.conf.json`, and an assertion in `packaged_resources.rs`. The print fonts (`resources/fonts/*.ttf`) and Typst templates (`resources/print/*.typ` and the looks in `resources/print/looks/*.typ`) are the exception: `print/typst.rs` compiles them into the binary (`include_bytes!`, `include_str!`), so they have no `bundle.resources` entry, and `packaged_resources.rs` asserts that every face and template on disk is compiled in. The `pcg_import` sidecar is bundled as `bundle.externalBin` through `tauri.sidecar.json` (see [pcg-import.md](./pcg-import.md)).
@@ -424,6 +428,27 @@ The printed sheet has three layers (`apps/desktop/src-tauri/src/print/`); the pr
   else the system logo compiled in from `resources/print/logos/{pf1e,sf1e,cpr}.png` (sources in
   `resources/print/logos/SOURCES.md`), never a word.
 
+- **STC-45 print content.** Each weapon's line prints, under it, its full attack (`combat.weapon_iterative_attack.*`),
+  its range bands (`combat.weapon_range_band.*`) and a firearm's misfire and capacity, each in the engine's words
+  (`print_pf_blocks.rs` `attack_lines`; the Weapons tab shows the same). The Spells block prints, per class and spell level,
+  the spells per day with that many tick boxes, the number known beside the count held for a caster who knows spells,
+  each spell's component codes, a psionic class's power points with one box per point, and "Spells from items" (each
+  item spell's rule with one box per daily use); it prints the rule and tracks no use. A repeatable pick held more than
+  once prints once with its count (`x2`); each pooled Abilities sub-tab's pick count prints on the math sheet only
+  (`pick_counts`), with the note of any Custom tab grant that raised it. The free-text boxes (Biography, Notes, the
+  Custom record description, the GM's rest text) print their Markdown through `print/blocks/markdown.rs`: headings,
+  paragraphs and list items with bold, italic and link spans, each printed as text, never as Typst markup.
+
+- **A rule pack's sheet** (`print/layout/pack.rs` `layout`) is built from the pack's own `layout/sheet.json`, not a
+  Rust list: each layout page's title is a section title and each later page opens a new page; each piece (`text`,
+  `number`, `track`, `box_group`, `list`, `rule_text`, `image`) becomes one block at its `place`; a piece of any other
+  name is refused. Every number is an engine explanation row's `value` with its parts as notes (`row_line`); a row the
+  engine did not give prints `not computed`, and a row no piece placed prints under "More rows". A pack with no layout
+  prints every row, then the records picked at each pick list. `print::render_document_pdf` typesets it through the
+  same frame with a `foot` line (`foot_line`: the pack's name, version, maker and licence), which `frame.typ` prints
+  above the page line of every page; the three systems' sheets pass none (`typst::typeset`). Command: `pack_print`
+  ([rule-packs.md](./rule-packs.md)).
+
 Adding a print style means adding a list to a layout file, not code in a look. See [testing.md](./testing.md) §"Print tests" for
 the golden, block and proof suites.
 
@@ -485,6 +510,8 @@ Under the Starfinder 1e chip on `LandingScreen.tsx`:
   CMB, CMD, Touch and Flat-Footed do not appear. Every number is an engine explanation row rendered once, pinned by
   `apps/desktop/src/characterHub/starfinderSheet.test.ts` (an `sf.*` row is the only source of a total, so there is no
   hand-kept desktop table).
+- **Abilities** — the sheet's "Abilities" button opens the same `AbilitiesTab.tsx` the Pathfinder sheet uses, over
+  `abilities.rs` with the sub-tabs the engine serves a Starfinder character; picks are made and removed there.
 - **Level up** — `StarfinderLevelUpDialog.tsx` over `preview_starfinder_level_up` / `level_up_starfinder_character`.
   Multiclass is refused by the engine (`sf_chassis.multiclass_key_ability`).
 - **Feats, spells and gear** — `StarfinderChoicesDialog.tsx` / `StarfinderChoicesPanel.tsx` over `sf_choices.rs`; gear is
@@ -550,10 +577,9 @@ pure models (`campaignFolderModel.ts`, `campaignMembersModel.ts`, `campaignMigra
 `charactersModel.ts`, `adventureLogModel.ts`, `mapsModel.ts`, `wikiModel.ts`, `tabs/partyResourcesModel.ts`).
 Everything is read from the folder through `boundary/campaignFolder/` — see [persistence.md](./persistence.md).
 
-**`editor/`** — the Markdown editor every campaign tab mounts (`MarkdownEditor.tsx`, CodeMirror 6 with
-`@codemirror/lang-markdown`): `livePreview.ts` (live preview of the source), `readingView.ts` (the Reading view,
-`marked` with every raw-HTML token escaped and unsafe link schemes refused — a shared folder is untrusted input),
-`wikilinks.ts` (`[[` completion and link clicks), `Toolbar.tsx`, `autosave.ts` (writes 1 s after the last edit and on blur,
+**`editor/`** — the Markdown editor every campaign tab mounts (`MdxMarkdownEditor.tsx`, MDXEditor; `mdxPlugins.ts`
+its plugin list) and the free-text field the sheet and dialogs mount (`MarkdownField.tsx`): `mdxWikilinks.tsx` with
+`wikilinks.ts` (`[[` completion and link clicks), `autosave.ts` (writes 1 s after the last edit and on blur,
 comparing the file's mtime first; a difference raises "Changed on disk" and blocks writes until answered), `imageDrop.ts` (drag-in images to
 `Attachments/`) and `roundTrip.ts` (the file is written back byte-for-byte: BOM, line endings and the final newline
 kept; fixtures under `editor/fixtures/`).
@@ -579,8 +605,9 @@ component.
 submission, both covered in [update-and-feedback.md](./update-and-feedback.md).
 
 **`release/`, `releaseChecks/`** — tests-only directories (only `*.test.ts` files, no implementation
-module): `release/` holds `buildVersionTriple.test.ts` and `releaseClosureChecklistDoc.test.ts`;
-`releaseChecks/` holds re-anchored copies of both plus `buildLabelFixtureFreshness.test.ts`. See
+module): `release/` holds `buildVersionTriple.test.ts`, `releaseClosureChecklistDoc.test.ts` and `windowConfig.test.ts`;
+`releaseChecks/` holds a re-anchored `releaseClosureChecklistDoc.test.ts` and `buildLabelFixtureFreshness.test.ts`
+(its `buildVersionTriple.test.ts` duplicate was merged into `release/`'s in STC-44 E3.3). See
 [release-pipeline.md](./release-pipeline.md).
 
 **`settings/`** — the settings modal and its panels. `SettingsModal.tsx` defines `SettingsTab =
@@ -669,7 +696,11 @@ The window opens maximized (`tauri.conf.json`) and the Create screen uses the wh
 - **Custom** (`character_custom.rs`, `customModel.ts`, `CustomDialog.tsx`, `CustomTab.tsx`): grants
   and house-rule records in `custom.json`. An *ability* grant is baked into the saved ability score
   (new revision), so every derived number stays the engine's. *Hit point* and *skill point* grants
-  are added by the sheet to the HP total and the skill pool. Custom feats, spells and magic devices
+  are added by the sheet to the HP total and the skill pool. A count grant raises a maximum by its amount
+  (at least 1; many may stack): `feat_budget` adds the feat budget's `custom` pool, `ability_pool:<traits |
+  class_features | background | misc>` that Abilities sub-tab's pool, and `spells_known:<class>:<spell level>` is saved
+  on the character as a selected choice the engine's known count reads. A `feat_budget` or `ability_pool:` grant prints
+  on the math sheet as a step of the count it raised, with its amount and its note. Custom feats, spells and magic devices
   are raw objects (name, stat lines, description) that are listed and printed; the engine does not
   compute from them. Custom **equipment** may also state `bonuses` (target from a fixed list:
   attack, damage, ac, each save, each ability, each skill, speed, initiative, hit_points, cmb, cmd;
@@ -677,8 +708,8 @@ The window opens maximized (`tauri.conf.json`) and the Create screen uses the wh
   are stacked by the engine's type rule (`WornItemBonuses`) and its slot counts against stock items'
   (`list_held_equipment_at_root`). A text-only record is unchanged. `custom.json` also holds the
   **Overrides** group (`Overrides`: feats without prerequisites, weapons and armor without
-  proficiency, spells outside the class list, ignore slot limits, feat budget, alignment
-  restrictions, encumbrance), each flag read by the command that enforces the rule it names; what a
+  proficiency, spells outside the class list, ignore slot limits, alignment
+  restrictions, encumbrance; no flag lifts a count, which a Custom tab grant raises), each flag read by the command that enforces the rule it names; what a
   flag let in is recorded in `ledger.json`'s `admitted` list and tagged on the sheet and the print.
 - **Gear screen** (`GearScreen.tsx`, `gearScreenModel.ts`, SD-41): the Gear tab's equipment area. The left side
   lists the held stacks with the engine's weight labels (filter All / Equipped / Not equipped), then one table per
@@ -686,7 +717,9 @@ The window opens maximized (`tauri.conf.json`) and the Create screen uses the wh
   Equipped, Carried with containers nested, and Not Carried, each container showing its `containerLoads` figure
   ("x of y lb", flagged when over capacity unless the "Ignore container capacity limits" override is on). A row moves
   through its "Move to" menu or by drag and drop (`DRAG_FORMAT`; `tauri.conf.json` sets `dragDropEnabled: false` so the
-  webview receives HTML drag events); Drop moves it to Not Carried, Sell and Discard are separate. The set bar creates,
+  webview receives HTML drag events); Drop moves it to Not Carried (a container with its contents still inside), Sell
+  and Discard are separate; Discard of a container holding anything asks "Empty first?" with Yes (its contents move to
+  Carried), No (they are discarded with it) and Cancel. The set bar creates,
   renames, deletes and activates sets. A copy is offered and accepted only in a slot of its kind
   (`slot_kinds_allowed`; the slot override lifts it). Identical copies at one place are one row with a count; a
   container copy that holds anything is its own row, and copies with different names never share one; Move to asks "how many?" to split a stack.
@@ -708,7 +741,7 @@ The window opens maximized (`tauri.conf.json`) and the Create screen uses the wh
 - **Print** (`PrintDialog.tsx`, `boundary/saveSheetPdf.ts`, `print/`): the sheet's "Print" opens a dialog with the paper (A4 or US Letter, starting from Settings, Print) and eight section checkboxes in box order (Primary, Abilities and Feats, Inventory, Spellbook, Bio, Progression, Math, Notes), remembered per character by `settings/printSections.ts`; Starfinder and Cyberpunk RED read Primary, Spellbook, Bio and Math. The dialog sends the character's campaigns with every print. **Save PDF** asks where with the native save-as dialog; **Print** has the backend write the same PDF to a temp file and open it in the system PDF viewer. Rust makes the PDF (`save_sheet_pdf`, `print_sheet_pdf`); there is no `@media print` path and no `window.print()`.
 
 Class facts come from the engine, not desktop tables (SD-36 F6a/F6b,
-`docs/release/SD-36-consolidation/artifacts/epic-f/stage-f6/`): `list_class_facts`
+`docs/stc/stc-36-consolidation/artifacts/epic-f/stage-f6/`): `list_class_facts`
 (`class_facts_sheet_rules.rs`) serves each held class's weapon proficiency, caster level and class
 skills; `classFactsModel.ts` folds them for the Weapons tab, the Caster Level box and the Skills panel.
 Answered at every level on the 59 offered classes (`every_roster_class_answer_is_counted`): weapon
@@ -720,7 +753,7 @@ converted record), so 0 of 59 print HP `Unknown`. Hand-kept class tables in `app
 read only when the roster command fails, with the failure printed. Feat skill bonuses (Alertness and
 39 more of 43) fold from the feat record into the skill totals.
 
-**F7 sheet-visible fixes** (`docs/release/SD-36-consolidation/artifacts/epic-f/stage-f7/`): the
+**F7 sheet-visible fixes** (`docs/stc/stc-36-consolidation/artifacts/epic-f/stage-f7/`): the
 Weapons tab's "Also proficient with" line filters to weapon records only — PCGen pseudo-weapons
 (Flurry of Blows, Spells (Ray)/(Touch), Splash Weapon, Unarmed Strike, Grapple) print on 0 of 8
 sampled app characters (were shown on several NPC/monk/samurai-style classes). A class-skill list
@@ -736,7 +769,7 @@ roster base class, or add any census prestige class. Prestige classes are always
 prints its entry requirements met/unmet/situational (by label, not raw choice id: 0 of 286 requirement lines carry a raw id, re-confirmed unchanged by SD-36 F7c) and never blocks the choice (SD-36 Epic F §9). An option the multiclass gate refuses (`level_up_mix_blocker`) is shown disabled with the gate's named reason, listed under "Cannot be taken (N)", and Accept stays disabled for it (SD-36 F6c: on a Human Fighter 6, 123 of 133 options compute, 10 are refused with the blocker shown — the 6 FS-15 prestige classes and the 4 Unchained base classes, FS-27).
 UI evidence: ui-smoke rows `create-character-{samurai,magus,warrior,kineticist,inquisitor-generic}`
 and `level-up-fighter6-into-arcane-archer[-accept]`, 7 of 7 green
-(`docs/release/SD-36-consolidation/artifacts/ui-smoke/f4/results.json`). See
+(`docs/stc/stc-36-consolidation/artifacts/ui-smoke/f4/results.json`). See
 [status.md](./status.md) §"Class/level compute coverage — corpus-wide" for the full class table —
 not restated here.
 

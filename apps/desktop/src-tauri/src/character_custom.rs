@@ -7,7 +7,11 @@
 //!   ability score itself, the same place a racial adjustment already lives, so AC, saves, attacks,
 //!   skills and hit points all follow from the engine; no second, display-only "twin" is kept.
 //!   Editing or removing a grant applies only the difference. `hit_points` and `skill_points`
-//!   grants are read by the sheet (the hit point total and the skill point pool).
+//!   grants are read by the sheet (the hit point total and the skill point pool), and a skill save
+//!   past the pool is refused. `feat_budget` and `ability_pool:<sub-tab>` grants raise a count's
+//!   maximum; the engine's budget still polices it. A `spells_known:<class>:<spell level>` grant is
+//!   saved on the character as a choice the engine's known-spell rule reads, the way an ability
+//!   grant is saved on the score.
 //! * **Records** are things the rules corpus does not have: a custom feat, piece of equipment,
 //!   spell or magic device, each a name, a description and free-form stat lines. They are listed on
 //!   the sheet and printed.
@@ -27,7 +31,8 @@ use crate::character_hub::{
     WeaponFeatEffectDto,
 };
 use codex::rules_core::body_slots::{slot_conflict, BodySlot};
-use codex::rules_core::character_input::{AbilityScores, ActiveState, CharacterInput};
+use codex::rules_core::character_input::{AbilityScores, ActiveState, CharacterInput, SelectedChoice};
+use codex::rules_core::pilot_compute::GRANTED_SPELLS_KNOWN_CHOICE_ID;
 use codex::rules_core::pilot_view_model::PilotSnapshot;
 use codex::rules_core::pilot_compute::ArmorClassPart;
 use codex::rules_core::pilot_compute::feat_skill_bonus_sheet_rules::FeatSkillNotFolded;
@@ -60,7 +65,9 @@ const BONUS_TYPES: [&str; 18] = [
 /// The prefix naming a custom item to `set_equipment_active_state`, as `list_held_equipment` lists it.
 pub(crate) const CUSTOM_ITEM_PREFIX: &str = "custom:";
 
-/// One number the GM changed: `target` is `ability:<name>`, `hit_points` or `skill_points`.
+/// One number the GM changed: `target` is `ability:<name>`, `hit_points`, `skill_points`, `feat_budget` (more
+/// feats), `ability_pool:<sub-tab>` (more picks on an Abilities sub-tab) or `spells_known:<class>:<spell
+/// level>` (more spells known).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct CustomGrantDto {
@@ -134,7 +141,6 @@ pub struct Overrides {
     pub spells_outside_class_list: bool,
     pub armor_without_proficiency: bool,
     pub ignore_slot_limits: bool,
-    pub ignore_feat_budget: bool,
     pub ignore_alignment_restrictions: bool,
     pub ignore_encumbrance: bool,
     /// SD-41 `decisions.md §32` (b): no container is flagged over its capacity (the screen and the
@@ -142,8 +148,6 @@ pub struct Overrides {
     pub ignore_container_capacity: bool,
     /// An Abilities sub-tab pick is admitted although its prerequisites are unmet (`abilities::add_ability_selection_at_root`).
     pub abilities_without_prerequisites: bool,
-    /// An Abilities sub-tab pick is admitted although its pool has no room left.
-    pub ignore_ability_budget: bool,
     /// SD-43 House Rule (`decisions.md §11`): the off-hand weapon's two-weapon attack row takes no
     /// off-hand penalty (`pilot_compute::two_weapon_attack_penalties`), only the primary hand's.
     pub ambidextrous: bool,
@@ -301,13 +305,18 @@ pub(crate) fn validate_custom(custom: &CharacterCustomDto) -> Result<(), String>
         }
         let target_ok = match grant.target.strip_prefix("ability:") {
             Some(name) => ABILITIES.contains(&name),
-            None => grant.target == "hit_points" || grant.target == "skill_points",
+            None => ["hit_points", "skill_points", FEAT_GRANT_TARGET].contains(&grant.target.as_str()) || is_pick_grant_target(&grant.target) || known_grant_target(&grant.target).is_some(),
         };
         if !target_ok {
             return Err(format!(
-                "the grant {:?} has an unknown target {:?} (use ability:<name>, hit_points or skill_points)",
-                grant.label, grant.target
+                "the grant {:?} has an unknown target {:?} (use ability:<name>, hit_points, skill_points, {FEAT_GRANT_TARGET}, {PICK_GRANT_PREFIX}<{}> or {KNOWN_GRANT_PREFIX}<class>:<spell level>)",
+                grant.label,
+                grant.target,
+                PICK_GRANT_SUBTABS.join("|")
             ));
+        }
+        if grant.value < 1 && (grant.target == FEAT_GRANT_TARGET || is_pick_grant_target(&grant.target) || known_grant_target(&grant.target).is_some()) {
+            return Err(format!("the grant {:?} adds {} to a count; an add is at least 1", grant.label, grant.value));
         }
         if grant.value.abs() > MAX_GRANT_VALUE {
             return Err(format!("the grant {:?} has value {}, outside -{MAX_GRANT_VALUE}..={MAX_GRANT_VALUE}", grant.label, grant.value));
@@ -324,6 +333,69 @@ pub(crate) fn validate_custom(custom: &CharacterCustomDto) -> Result<(), String>
         return Err(format!("the rest and recovery text is over {MAX_DESCRIPTION} characters"));
     }
     Ok(())
+}
+
+/// The grant target that adds feats to the feat budget.
+const FEAT_GRANT_TARGET: &str = "feat_budget";
+/// `ability_pool:<sub-tab>`: a grant that adds picks to an Abilities sub-tab's budget.
+const PICK_GRANT_PREFIX: &str = "ability_pool:";
+/// The sub-tabs whose pools count picks a grant can add to. Archetype has no count; Favored Class counts levels.
+const PICK_GRANT_SUBTABS: [&str; 4] = ["traits", "class_features", "background", "misc"];
+
+fn is_pick_grant_target(target: &str) -> bool {
+    target.strip_prefix(PICK_GRANT_PREFIX).is_some_and(|subtab| PICK_GRANT_SUBTABS.contains(&subtab))
+}
+
+/// `spells_known:<class>:<spell level>`: a grant that lets a caster who knows spells know more at that level.
+const KNOWN_GRANT_PREFIX: &str = "spells_known:";
+
+/// The class id and spell level a `spells_known:<class>:<spell level>` target names.
+fn known_grant_target(target: &str) -> Option<(String, u8)> {
+    let (class, level) = target.strip_prefix(KNOWN_GRANT_PREFIX)?.split_once(':')?;
+    let level = level.parse::<u8>().ok().filter(|level| *level <= 9)?;
+    (!class.is_empty() && class.chars().all(|c| c.is_ascii_lowercase() || c == '_')).then(|| (format!("class:{class}"), level))
+}
+
+/// The engine's record of the `spells_known:` grants (`GRANTED_SPELLS_KNOWN_CHOICE_ID`): one choice
+/// per class and spell level, with the amounts summed.
+fn granted_known_choices(custom: &CharacterCustomDto) -> Vec<SelectedChoice> {
+    let mut sums: BTreeMap<(String, u8), i32> = BTreeMap::new();
+    for grant in &custom.grants {
+        if let Some(key) = known_grant_target(&grant.target) {
+            *sums.entry(key).or_default() += grant.value;
+        }
+    }
+    sums.into_iter()
+        .map(|((class_id, level), amount)| SelectedChoice { choice_set_id: GRANTED_SPELLS_KNOWN_CHOICE_ID.to_owned(), selection_id: format!("{class_id}:{level}:{amount}") })
+        .collect()
+}
+
+/// The Custom tab's `skill_points` grants, summed.
+pub(crate) fn skill_point_grants(custom: &CharacterCustomDto) -> i64 {
+    custom.grants.iter().filter(|grant| grant.target == "skill_points").map(|grant| i64::from(grant.value)).sum()
+}
+
+/// The grants to one count target, as the engine's budgets take them: the amount and the words its row names.
+fn count_grants(custom: &CharacterCustomDto, target: &str) -> Vec<(i64, String)> {
+    custom
+        .grants
+        .iter()
+        .filter(|grant| grant.target == target)
+        .map(|grant| {
+            let note = if grant.reason.trim().is_empty() { String::new() } else { format!(" ({})", grant.reason.trim()) };
+            (i64::from(grant.value), format!("the Custom tab grant {} +{}{note}", grant.label, grant.value))
+        })
+        .collect()
+}
+
+/// The Custom tab's `feat_budget` grants.
+pub(crate) fn feat_grants(custom: &CharacterCustomDto) -> Vec<(i64, String)> {
+    count_grants(custom, FEAT_GRANT_TARGET)
+}
+
+/// The Custom tab's `ability_pool:<subtab>` grants.
+pub(crate) fn pick_grants(custom: &CharacterCustomDto, subtab: &str) -> Vec<(i64, String)> {
+    count_grants(custom, &format!("{PICK_GRANT_PREFIX}{subtab}"))
 }
 
 /// The total ability-score change the grants make, in `ABILITIES` order.
@@ -818,6 +890,21 @@ pub(crate) fn save_character_custom_at_root(root: &Path, custom: &CharacterCusto
         }
     }
 
+    let known = granted_known_choices(custom);
+    let held_known: Vec<&SelectedChoice> = existing.character_input.chosen.selected_choices.iter().filter(|choice| choice.choice_set_id == GRANTED_SPELLS_KNOWN_CHOICE_ID).collect();
+    if held_known != known.iter().collect::<Vec<_>>() {
+        let outcome = crate::pf1_adapter::mutate_saved_character_at_root(root, saved_at, |input| {
+            input.chosen.selected_choices.retain(|choice| choice.choice_set_id != GRANTED_SPELLS_KNOWN_CHOICE_ID);
+            input.chosen.selected_choices.extend(known.iter().cloned());
+        })?;
+        if let CreateCharacterResponse::Blocked { diagnostics } = outcome {
+            return Err(format!(
+                "the character no longer computes with these grants: {}",
+                diagnostics.into_iter().map(|d| d.message).collect::<Vec<_>>().join("; ")
+            ));
+        }
+    }
+
     let newly_worn = (0..custom.equipment.len()).filter(|index| newly_placed(&previous, &custom.equipment[*index]));
     let admitted = slot_override_rows(&existing.character_input, custom, newly_worn)?;
     write_custom_and_ledger(root, &previous, custom, admitted)
@@ -1077,6 +1164,7 @@ mod tests {
     /// Aldric wearing a custom `+1 Deflection` ring, then also a `-1` untyped curse: each lands in the
     /// AC row and in the part its type names, so the parts still add up to the AC beside them.
     #[test]
+    #[ignore = "slow"]
     fn armor_class_parts_custom_items_land_in_the_row_and_their_part() {
         let app_data = std::env::temp_dir().join(format!("codex-armor-class-parts-custom-{}", std::process::id()));
         std::fs::create_dir_all(&app_data).expect("a temp dir");

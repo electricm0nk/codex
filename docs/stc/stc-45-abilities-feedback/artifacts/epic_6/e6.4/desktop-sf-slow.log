@@ -1,0 +1,14 @@
+run_tests.sh: running here (test-01 held, test-02 held)
+   Compiling codex-desktop v0.45.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-systems/apps/desktop/src-tauri)
+    Finished `test` profile [optimized] target(s) in 38.79s
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc45-systems/debug/deps/codex_desktop-346c12b7d701f02b)
+
+running 4 tests
+test sf_adapter::tests::starfinder_package_from_a_packaged_resource_root_probe ... ok
+test sf_level_up::tests::the_seeds_leveled_through_the_level_up_have_their_totals ... ok
+test sf_choices::tests::the_seeds_given_their_loadout_through_the_dialog_have_their_hand_values ... ok
+test sf_creation::tests::choice_census::starfinder_choice_census_every_class_theme_race_and_archetype_choice_has_a_verdict_and_each_gap_a_card has been running for over 60 seconds
+test sf_creation::tests::choice_census::starfinder_choice_census_every_class_theme_race_and_archetype_choice_has_a_verdict_and_each_gap_a_card ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 1544 filtered out; finished in 181.03s
+

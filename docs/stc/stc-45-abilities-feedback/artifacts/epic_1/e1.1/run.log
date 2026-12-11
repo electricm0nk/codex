@@ -1,0 +1,35 @@
+status: not-run
+command: bash scripts/oracle_harness/pcg_import_parity/run.sh (all 7 PCGen sample characters)
+pf_Cleric.pcg ok -> /home/ubuntu/workspace/repos/codex/.worktrees/stc45-tests/scripts/oracle_harness/pcg_import_parity/exports/pf_Cleric.txt
+pf_Cleric.pcg ok -> /home/ubuntu/workspace/repos/codex/.worktrees/stc45-tests/scripts/oracle_harness/pcg_import_parity/exports/pf_Cleric.pdf
+pf_Paladin.pcg ok -> /home/ubuntu/workspace/repos/codex/.worktrees/stc45-tests/scripts/oracle_harness/pcg_import_parity/exports/pf_Paladin.txt
+pf_Paladin.pcg ok -> /home/ubuntu/workspace/repos/codex/.worktrees/stc45-tests/scripts/oracle_harness/pcg_import_parity/exports/pf_Paladin.pdf
+pf_Rogue.pcg ok -> /home/ubuntu/workspace/repos/codex/.worktrees/stc45-tests/scripts/oracle_harness/pcg_import_parity/exports/pf_Rogue.txt
+pf_Rogue.pcg ok -> /home/ubuntu/workspace/repos/codex/.worktrees/stc45-tests/scripts/oracle_harness/pcg_import_parity/exports/pf_Rogue.pdf
+pf_goldielocks.pcg ok -> /home/ubuntu/workspace/repos/codex/.worktrees/stc45-tests/scripts/oracle_harness/pcg_import_parity/exports/pf_goldielocks.txt
+pf_goldielocks.pcg ok -> /home/ubuntu/workspace/repos/codex/.worktrees/stc45-tests/scripts/oracle_harness/pcg_import_parity/exports/pf_goldielocks.pdf
+sf_mechanic.pcg ok -> /home/ubuntu/workspace/repos/codex/.worktrees/stc45-tests/scripts/oracle_harness/pcg_import_parity/exports/sf_mechanic.txt
+sf_mechanic.pcg PDF FAILED
+
+
+> Task :run FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':run' (registered by plugin 'org.gradle.application').
+> Process 'command '/home/ubuntu/.sdkman/candidates/java/25-tem/bin/java'' finished with non-zero exit value 1
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 49s
+26 actionable tasks: 1 executed, 25 up-to-date
+Configuration cache entry stored.
+pcgen-run-character.sh: PCGen Gradle run failed
+--- after the Pathfinder-only PDF change: sf_mechanic_drone sf_soldier
+sf_mechanic_drone.pcg ok -> /home/ubuntu/workspace/repos/codex/.worktrees/stc45-tests/scripts/oracle_harness/pcg_import_parity/exports/sf_mechanic_drone.txt
+sf_soldier.pcg ok -> /home/ubuntu/workspace/repos/codex/.worktrees/stc45-tests/scripts/oracle_harness/pcg_import_parity/exports/sf_soldier.txt

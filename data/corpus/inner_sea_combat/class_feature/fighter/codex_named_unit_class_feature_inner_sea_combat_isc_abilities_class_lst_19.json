@@ -10,7 +10,7 @@
     "raw_tokens": [
       {
         "key": "KEY",
-        "value": "[redacted PI]"
+        "value": "Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_19)"
       },
       {
         "key": "NAMEISPI",
@@ -30,7 +30,7 @@
       },
       {
         "key": "PREMULT",
-        "value": "[redacted PI]"
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_19)],[!PREABILITY:1,CATEGORY=Archetype,TYPE.FighterBravery,TYPE.FighterWeaponTraining1,TYPE.FighterWeaponTraining2,TYPE.FighterWeaponTraining3,TYPE.FighterWeaponTraining4,TYPE.FighterWeaponMastery]"
       },
       {
         "key": "DESC",
@@ -38,35 +38,35 @@
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Fighter Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_19) ~ Weapon and Armor Proficiency|PRECLASS:1,Fighter=1"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Fighter Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_19) ~ Class Skills|PRECLASS:1,Fighter=1"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Fighter Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_19) ~ Tenacious Tracker|PRECLASS:1,Fighter=2"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Fighter Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_19) ~ Vengeance|PRECLASS:1,Fighter=5"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Fighter Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_19) ~ Savor the Sting|PRECLASS:1,Fighter=9"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Fighter Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_19) ~ Swift Revenge|PRECLASS:1,Fighter=13"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Fighter Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_19) ~ Perceived Wrongs|PRECLASS:1,Fighter=17"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Fighter Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_19) ~ Certain Revenge|PRECLASS:1,Fighter=20"
       },
       {
         "key": "COST",

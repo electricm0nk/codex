@@ -1,0 +1,15 @@
+run_tests.sh: running on guest test-01 at d92c8df0bd59470082d26f19cf77ec255441cecc plus the uncommitted tree
+warning: `codex-desktop` (bin "codex-desktop") generated 79 warnings (run `cargo fix --bin "codex-desktop" -p codex-desktop` to apply 2 suggestions)
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc46-import/debug/deps/codex_desktop-a213ebd2618b9693)
+test result: ok. 1354 passed; 0 failed; 230 ignored; 0 measured; 0 filtered out; finished in 226.32s
+     Running tests/build_script_git_head.rs (/home/ubuntu/cargo-target/stc46-import/debug/deps/build_script_git_head-3d9767c0ac484cf4)
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/every_character_root_writer_mirrors.rs (/home/ubuntu/cargo-target/stc46-import/debug/deps/every_character_root_writer_mirrors-b6bf47fdbfc1c4f8)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test authoring_workbench::tests::baseline_armor_class_wire_shape_matches_the_ts_boundary ...      Running tests/market_counts.rs (/home/ubuntu/cargo-target/stc46-import/debug/deps/market_counts-67b5c5de052c2106)
+test result: ok. 118 passed; 0 failed; 25 ignored; 0 measured; 0 filtered out; finished in 14.61s
+     Running tests/market_price_census.rs (/home/ubuntu/cargo-target/stc46-import/debug/deps/market_price_census-e5f65abb00e3ae8c)
+test result: ok. 120 passed; 0 failed; 25 ignored; 0 measured; 0 filtered out; finished in 14.53s
+     Running tests/old_save_loads_unchanged.rs (/home/ubuntu/cargo-target/stc46-import/debug/deps/old_save_loads_unchanged-081b61a11c064790)
+test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/packaged_resources.rs (/home/ubuntu/cargo-target/stc46-import/debug/deps/packaged_resources-cb13d89be57aeb0e)

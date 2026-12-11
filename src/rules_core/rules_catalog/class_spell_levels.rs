@@ -54,7 +54,9 @@ fn hunter_arg_supplement_level(spell_key: &str) -> Option<u8> {
     (union_level <= acg::hunter_spell_list::HUNTER_SPELL_CEILING).then_some(union_level)
 }
 pub fn class_has_spell_list(class_id: &str) -> bool {
-    class_id == HUNTER_CLASS_ID
+    power_lists().contains_key(class_id)
+        || class_id == HUNTER_CLASS_ID
+        || casts_from_the_sorcerer_and_cleric_lists(class_id)
         || STATIC_CLASS_SPELL_LISTS
             .iter()
             .any(|(id, _, _)| *id == class_id)
@@ -65,13 +67,24 @@ pub fn classes_with_spell_lists() -> Vec<&'static str> {
         .map(|(id, _, _)| *id)
         .collect();
     ids.push(HUNTER_CLASS_ID);
+    // The classes of `casts_from_the_sorcerer_and_cleric_lists`.
+    ids.extend(["class:guardian_naga", "class:sorcerer_cleric_arcane", "class:spirit_naga"]);
     ids.sort_unstable();
     ids
 }
 pub fn class_spell_level(class_id: &str, spell_key: &str) -> Option<u8> {
+    if casts_from_the_sorcerer_and_cleric_lists(class_id) {
+        // A spell on both lists is the lower of its two levels, as the Hunter reads Druid and Ranger.
+        let sorcerer = class_spell_level("class:sorcerer", spell_key);
+        let cleric = class_spell_level("class:cleric", spell_key);
+        return sorcerer.into_iter().chain(cleric).min();
+    }
     if class_id == HUNTER_CLASS_ID {
         return acg::hunter_spell_list::hunter_spell_level(spell_key)
             .or_else(|| hunter_arg_supplement_level(spell_key));
+    }
+    if let Some(powers) = power_lists().get(class_id) {
+        return powers.iter().find(|(key, _)| key == spell_key).map(|(_, level)| *level);
     }
     let (_, list, corpus_class_id) = STATIC_CLASS_SPELL_LISTS
         .iter()
@@ -82,6 +95,20 @@ pub fn class_spell_level(class_id: &str, spell_key: &str) -> Option<u8> {
         .or_else(|| arg_supplement_level(corpus_class_id, spell_key))
 }
 pub fn class_spell_list_entries(class_id: &str) -> Option<Vec<(&'static str, u8)>> {
+    if casts_from_the_sorcerer_and_cleric_lists(class_id) {
+        let mut keys: Vec<&'static str> = ["class:sorcerer", "class:cleric"]
+            .into_iter()
+            .flat_map(|member| class_spell_list_entries(member).unwrap_or_default())
+            .map(|(key, _)| key)
+            .collect();
+        keys.sort_unstable();
+        keys.dedup();
+        return Some(
+            keys.into_iter()
+                .filter_map(|key| class_spell_level(class_id, key).map(|level| (key, level)))
+                .collect(),
+        );
+    }
     if class_id == HUNTER_CLASS_ID {
         let mut keys: Vec<&'static str> = crb::druid_spell_list::DRUID_SPELL_LIST
             .iter()
@@ -112,6 +139,9 @@ pub fn class_spell_list_entries(class_id: &str) -> Option<Vec<(&'static str, u8)
         return Some(entries);
     }
 
+    if let Some(powers) = power_lists().get(class_id) {
+        return Some(powers.iter().map(|(key, level)| (key.as_str(), *level)).collect());
+    }
     STATIC_CLASS_SPELL_LISTS
         .iter()
         .find(|(id, _, _)| *id == class_id)
@@ -127,6 +157,47 @@ pub fn class_spell_list_entries(class_id: &str) -> Option<Vec<(&'static str, u8)
         })
 }
 const HUNTER_CLASS_ID: &str = "class:hunter";
+
+/// The psionic classes' power lists (Ultimate Psionics), by class id, each sorted by key: every
+/// converted `power` rule's `ClassSpellList` grants (the record's `CLASSES:` tag), keyed by the
+/// rule's label. Only a list named for a class the book itself converts (`ultimate_psionics:class:`)
+/// is a class's: the discipline lists (`egoist`, `kineticist`, ...) share their names with no
+/// class of the book, and Occult Adventures' Kineticist, Psychic, Mesmerist and Spiritualist are
+/// other classes. A class with a list of its own above is never read here; `classes_with_spell_lists`
+/// stays the spell casters' roster.
+fn power_lists() -> &'static std::collections::BTreeMap<String, Vec<(String, u8)>> {
+    use crate::rules_core::sheet_rule::{display_label, Granter};
+    static LISTS: std::sync::OnceLock<std::collections::BTreeMap<String, Vec<(String, u8)>>> = std::sync::OnceLock::new();
+    LISTS.get_or_init(|| {
+        let mut lists: std::collections::BTreeMap<String, Vec<(String, u8)>> = std::collections::BTreeMap::new();
+        let Ok(package) = crate::rules_core::sheet_rule_package::package() else { return lists };
+        for rule in package.rules_of_kind("power").filter(|rule| rule.id.starts_with("ultimate_psionics:") && !rule.id.contains('#')) {
+            for grant in &rule.granted_by {
+                let Granter::ClassSpellList { id, spell_level } = &grant.by else { continue };
+                if package.rule(&format!("ultimate_psionics:class:{id}")).is_some() {
+                    lists.entry(format!("class:{id}")).or_default().push((display_label(rule), *spell_level));
+                }
+            }
+        }
+        // Classes that manifest from another class's list (`SPELLLIST:1|<Class>`, `up_classes.lst`).
+        for (class, from) in [("psychic_fist", "psychic_warrior"), ("war_mind", "psychic_warrior"), ("gifted_blade_marksman_power_list", "marksman"), ("unlocked_talent", "psion")] {
+            let powers = lists.get(&format!("class:{from}")).cloned().unwrap_or_default();
+            lists.entry(format!("class:{class}")).or_default().extend(powers);
+        }
+        for list in lists.values_mut() {
+            list.sort();
+            list.dedup_by(|a, b| a.0 == b.0);
+        }
+        lists.retain(|class_id, _| !STATIC_CLASS_SPELL_LISTS.iter().any(|(id, _, _)| id == class_id));
+        lists
+    })
+}
+/// The Bestiary's Guardian Naga and Spirit Naga, and Sorcerer/Cleric (Arcane), cast as sorcerers
+/// "and can cast spells from the cleric list as well as those normally available to sorcerers":
+/// their list is the Sorcerer's and the Cleric's together.
+fn casts_from_the_sorcerer_and_cleric_lists(class_id: &str) -> bool {
+    matches!(class_id, "class:guardian_naga" | "class:sorcerer_cleric_arcane" | "class:spirit_naga")
+}
 
 #[cfg(test)]
 mod tests {
@@ -149,7 +220,6 @@ mod tests {
         assert_eq!(class_spell_level("class:magus", "Hideous Laughter"), None);
         // Magus really does name itself in the corpus, so this is a gap in
         // what has been ingested, not a claim that a Magus casts nothing.
-        assert!(!class_has_spell_list("class:summoner"));
         assert!(!class_has_spell_list("class:oracle"));
         // A non-caster, and an id that is not a class at all.
         assert!(!class_has_spell_list("class:fighter"));
@@ -234,9 +304,10 @@ mod tests {
     }
 
     #[test]
-    fn the_dispatch_roster_is_the_sixteen_static_classes_plus_hunter() {
+    fn the_dispatch_roster_is_the_static_classes_the_hunter_and_the_three_sorcerer_and_cleric_casters() {
         let ids = classes_with_spell_lists();
-        assert_eq!(ids.len(), 17);
+        assert_eq!(ids.len(), STATIC_CLASS_SPELL_LISTS.len() + 1 + 3);
+        assert_eq!(ids.len(), 27);
         assert!(ids.contains(&"class:hunter"));
         assert!(ids.contains(&"class:wizard"));
         // Sorted, so a caller can binary-search or diff it stably.
@@ -315,14 +386,14 @@ mod tests {
         assert_eq!(conflicts, Vec::new(), "static vs ARG per-class level conflicts");
     }
 
-    /// ARG's `CLASSES:` token names Magus on 25 spells, Summoner on 5 and
-    /// Antipaladin on 13 — real corpus facts. They are deliberately NOT
+    /// ARG's `CLASSES:` token names Magus on 25 spells and
+    /// Antipaladin on 13 — real corpus facts (and Summoner on 5, which has its own list now). They are deliberately NOT
     /// used to make those classes answerable, because a 25-spell "Magus
     /// spell list" is a far worse answer than "not known here": the real
     /// list is in Ultimate Magic, which this repo has not ingested.
     #[test]
     fn the_arg_supplement_never_promotes_a_class_that_has_no_static_list() {
-        for class_id in ["class:magus", "class:summoner", "class:antipaladin", "class:oracle"] {
+        for class_id in ["class:magus", "class:antipaladin", "class:oracle"] {
             assert!(!class_has_spell_list(class_id), "{class_id}");
             assert!(class_spell_list_entries(class_id).is_none(), "{class_id}");
             // A spell ARG genuinely puts on the Magus list still answers
@@ -376,7 +447,22 @@ mod tests {
                 gaps.push((class_id, missing));
             }
         }
-        assert_eq!(gaps, vec![("class:bloodrager", 30), ("class:shaman", 15)]);
+        // The Occult Adventures casters' and the Summoner's lists are the class/spell census's rows whose
+        // key the package carries in any book; the gap against these five books is those other books' spells.
+        assert_eq!(
+            gaps,
+            vec![
+                ("class:bloodrager", 30),
+                ("class:medium", 145),
+                ("class:mesmerist", 225),
+                ("class:occultist", 145),
+                ("class:psychic", 375),
+                ("class:psychic_detective", 376),
+                ("class:shaman", 15),
+                ("class:spiritualist", 131),
+                ("class:summoner", 82),
+            ]
+        );
     }
 
     #[test]

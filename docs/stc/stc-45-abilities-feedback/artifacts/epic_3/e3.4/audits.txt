@@ -1,0 +1,6 @@
+base: dbf1b52b66 (as E3.3: the package's base on develop)
+OK_NO_BUNDLE_TAGS
+OK_NO_TOKENS
+OK_NO_NOOP_HANDLERS
+OK_NO_MOCK_LEAKS
+OK_NO_WOULD_STRINGS

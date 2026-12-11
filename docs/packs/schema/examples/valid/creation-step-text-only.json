@@ -1,0 +1,10 @@
+{
+  "schema": "kinds/creation_step.schema.json",
+  "instance": {
+    "kind": "creation_step",
+    "name": "Set Out",
+    "order": 4,
+    "text_only": true,
+    "text": "Print your sheet; the road is waiting."
+  }
+}

@@ -422,7 +422,7 @@ function BugReportComposer(props: { surface: TesterWorkbenchSurface }) {
       <h2 style={{ marginTop: 0 }}>Report a bug</h2>
       <p style={{ color: 'var(--color-text-secondary)', lineHeight: 1.6 }}>
         This is the governed <strong>bug-report</strong> flow: it captures an observable failure with structured,
-        required fields and composes a GitHub issue per the SD-11 bug-report intake contract. It is deliberately
+        required fields and composes a GitHub issue per the bug-report intake contract. It is deliberately
         separate from enhancement requests, which are not handled here. Observed and expected behavior are kept
         distinct so triage can tell what happened from what the tester believed should happen.
       </p>
@@ -651,7 +651,7 @@ function EnhancementRequestComposer(props: { surface: TesterWorkbenchSurface }) 
       <h2 style={{ marginTop: 0 }}>Request an enhancement</h2>
       <p style={{ color: 'var(--color-text-secondary)', lineHeight: 1.6 }}>
         This is the governed <strong>enhancement-request</strong> flow: it captures a real blocked workflow or
-        missing capability with structured, required fields and composes a GitHub issue per the SD-11
+        missing capability with structured, required fields and composes a GitHub issue per the
         enhancement-request intake contract. It is deliberately separate from bug reports, which are not handled
         here, and it is bounded structured intake — not a general roadmap idea box. Goal, friction, requested
         capability, and affected surface are kept distinct so triage can tell what the tester wanted from what
@@ -997,7 +997,7 @@ export default function App() {
       {/* The ☰ menu with Options (decisions.md §24.10): App's own, top-right, on every screen whose top bar has none. */}
       {screenMenus === 0 ? <AppMenu items={[]} fixed /> : null}
 
-      <CharacterHubPage claimMain={menuCallbacks.claimMain} />
+      <CharacterHubPage claimMain={menuCallbacks.claimMain} settingsOpen={settingsOpen} />
 
       <SettingsModal
         open={settingsOpen}

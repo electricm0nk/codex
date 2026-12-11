@@ -1,0 +1,22 @@
+run_tests.sh: running on guest test-01 at 2c96e4a37093c5e9cef3e389b7b165f22e690db1 plus the uncommitted tree
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc46-character/debug/deps/codex_desktop-f0dd96ccb5ff399c)
+test result: ok. 1363 passed; 0 failed; 230 ignored; 0 measured; 0 filtered out; finished in 212.92s
+     Running tests/build_script_git_head.rs (/home/ubuntu/cargo-target/stc46-character/debug/deps/build_script_git_head-e2f228de55ea1869)
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/every_character_root_writer_mirrors.rs (/home/ubuntu/cargo-target/stc46-character/debug/deps/every_character_root_writer_mirrors-736bbd271cada365)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/market_counts.rs (/home/ubuntu/cargo-target/stc46-character/debug/deps/market_counts-4ce335bcb2144f0d)
+test result: ok. 118 passed; 0 failed; 25 ignored; 0 measured; 0 filtered out; finished in 12.84s
+     Running tests/market_price_census.rs (/home/ubuntu/cargo-target/stc46-character/debug/deps/market_price_census-9526d36462434805)
+test result: ok. 120 passed; 0 failed; 25 ignored; 0 measured; 0 filtered out; finished in 14.88s
+     Running tests/old_save_loads_unchanged.rs (/home/ubuntu/cargo-target/stc46-character/debug/deps/old_save_loads_unchanged-c634b762c22f1a7c)
+     Running tests/packaged_resources.rs (/home/ubuntu/cargo-target/stc46-character/debug/deps/packaged_resources-8e86eb63c623145d)
+test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+=== print goldens incl. ignored
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc46-character/debug/deps/codex_desktop-f0dd96ccb5ff399c)
+test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 1563 filtered out; finished in 44.27s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 143 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 145 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s

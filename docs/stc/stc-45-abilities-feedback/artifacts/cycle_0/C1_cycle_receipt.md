@@ -1,0 +1,26 @@
+# Cycle C1 — cycle_0 / Version 0.45.0, the release pointer, interim notes
+
+- **Card ID:** C1   **Model:** sonnet   **RETRO_ACTOR:** stc45-c1
+- **Commit SHA(s):** see kanban row C1   **Base SHA:** b774761bab000c976288c36f9e76d5cf5f215ad2   **Lane / tree:** main / .worktrees/stc45-main
+- **Files touched:** apps/desktop/package.json, apps/desktop/src-tauri/tauri.conf.json, apps/desktop/src-tauri/Cargo.toml, apps/desktop/src-tauri/Cargo.lock (codex-desktop row), docs/stc/current-release.json, docs/stc/stc-45-abilities-feedback/release-notes.md, kanban.md, progress.md, this receipt
+- **FILES YOU OWN closure check:** version strings only. `git grep -n '0\.44\.0' -- scripts tools tests apps src crates ':!*.lock' ':!*package-lock.json'` lists only `0.44.0-test` test fixtures (self-consistent literals, not the app version). apps/desktop/package-lock.json carries 0.22.0 (stale before this card, untouched). No symbol edited, so files_you_own.py and graphify not applicable.
+- **Acceptance criterion (verbatim from epic-breakdown.md):** `node -p "require('./apps/desktop/package.json').version"` → `0.45.0`; `python3 tools/release/resolve_release_notes.py --repo-root .` → this package's `release-notes.md`.
+- **RED (pre-change):** same node command printed `0.44.0`; resolver printed docs/stc/stc-44-test-and-package-hygiene/release-notes.md. The lead's check `test "$(node -p ...)" = 0.45.0` exits 1.
+- **GREEN:** node prints `0.45.0`; resolver prints `docs/stc/stc-45-abilities-feedback/release-notes.md`; `grep -c 'STC-45 INTERIM NOTES' release-notes.md` prints 1.
+- **Figures:** none beyond the above.
+- **Row-count command output:** n/a
+- **Timing:** n/a
+- **Tests added, with their inventory rows:** none (version/doc card; acceptance is the two commands)
+- **Saved-shape check:** n/a
+- **Licence step:** n/a (no data/ write)
+- **Samples:** no sample file, name or text is in this receipt or the commit
+- **Build scope verified:** none run (no cargo, per card). Cargo.lock edited by hand to the one codex-desktop row, which is what cargo would write.
+- **Identifier audit:** n/a (no added line in src crates apps scripts tests tools data matches a bundle tag; only version literals)
+- **Wired-integration four-check audit:** n/a (no code lines added)
+- **Movement, four buckets:** closure 1 / reclassification 0 / reachability 0 / measurement-correction 0
+- **Rulings and defaults applied:** none needed
+- **Does not cover:** a cargo/tauri build with the new version (not run); CI release-note resolver beyond this one invocation; package-lock.json (0.22.0, pre-existing drift).
+- **Status:** complete
+- **Retro events emitted:** none
+- **Discovered cards:** none
+- **Next-cycle plan:** E0.* and the other run-1 cards.

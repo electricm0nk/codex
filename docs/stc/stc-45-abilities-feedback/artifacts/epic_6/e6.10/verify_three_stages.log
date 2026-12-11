@@ -1,0 +1,21 @@
+codex verify — mode: --only, jobs: 2
+repo:  /home/ubuntu/workspace/repos/codex/.worktrees/stc45-systems
+logs:  /tmp/codex-verify-Lsai3C
+---------------------------------------------------------------
+==> sf-sheet-rules-check — sheet_rule_convert --system starfinder-1e --check; sf_corpus --check  (repo root)
+    PASS  sf-sheet-rules-check  (package: records=8582 converted=8582 refused=0 rules=11416 var_tables=238 verdict=PASS (26.6s); corpus: records=8582 redacted=289 renamed=137 description_redacted=192 files=8590 verdict=PASS)
+---------------------------------------------------------------
+==> sheet-rules-check — cargo run --locked -p codex-ingest --bin sheet_rule_convert -- --check  (repo root)
+    PASS  sheet-rules-check  (records=49450 converted=49450 refused=0 rules=75540 var_tables=6350 verdict=PASS (425.4s))
+---------------------------------------------------------------
+==> corpus-sweep — cargo run --locked --bin corpus_literal_sweep  (repo root)
+    PASS  corpus-sweep  (48727 records examined of 51523 read, 413346 tokens compared (9 synthesized), 51463 digests checked, 0 findings)
+---------------------------------------------------------------
+SUMMARY
+  passed:  3  sf-sheet-rules-check sheet-rules-check corpus-sweep
+
+BASELINE NOTES (not failures — update deliberately):
+  - BASELINE_CORPUS_LITERAL_RECORDS=48727 (was 48706)
+
+RESULT: PASS
+logs in /tmp/codex-verify-Lsai3C

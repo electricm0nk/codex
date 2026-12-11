@@ -1,0 +1,25 @@
+#!/bin/bash
+# E1.9 third root run: both earlier root runs overlapped the ci lane's cargo test --lib (stc44-ci). Root alone, cold.
+export PATH="$HOME/.cargo/bin:$PATH"
+T=/home/ubuntu/workspace/repos/codex/.worktrees/stc44-speed
+L=/home/ubuntu/cargo-target/stc44-speed-logs/e19-root3
+B=/home/ubuntu/cargo-target/stc44-speed
+cd $T
+eval "$(bash scripts/fetch-pcgen-oracle.sh --check --quiet)" || { echo ORACLE_OFF_PIN; exit 1; }
+[ -n "$PCGEN_CORPUS_ROOT" ] || { echo ORACLE_ENV_EMPTY; exit 1; }
+( while true; do echo "$(date -u +%FT%TZ) $(pgrep -x cargo | awk 'END{print NR}')"; sleep 60; done ) > $L/load.log 2>&1 &
+SAMPLER=$!
+quiet() { for i in $(seq 1 40); do n=$(pgrep -x cargo | awk 'END{print NR}'); [ "$n" = 0 ] && return 0; echo "$(date -u +%T) waiting, cargo=$n"; sleep 60; done; return 1; }
+one() { # name suite targetdir
+  local name=$1 suite=$2 tdir=$3
+  quiet || { echo "$name: box never quiet" > $L/$name.status; return; }
+  echo "$(date -u +%FT%TZ) start $name" >> $L/progress
+  env -u CARGO_PROFILE_TEST_OPT_LEVEL -u CARGO_PROFILE_TEST_DEBUG -u CARGO_PROFILE_DEV_DEBUG CARGO_TARGET_DIR=$tdir \
+    python3 scripts/test_timing.py run $suite --out $L/$name.json --tests-tsv $L/$name.tsv --log $L/$name.log
+  echo "$name exit=$?" > $L/$name.status
+  echo "$(date -u +%FT%TZ) end $name" >> $L/progress
+}
+rm -rf $B/e19-root3
+one root-config-profile-cold root $B/e19-root3
+kill $SAMPLER
+echo ALL_DONE >> $L/progress

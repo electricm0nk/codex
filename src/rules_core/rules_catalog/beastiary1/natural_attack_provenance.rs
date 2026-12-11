@@ -9,8 +9,7 @@
 )]
 
 /// Where a single natural attack's `damage_dice` value actually came
-/// from. Mirrors the two `SD-26 decisions.md §11.2` discriminated-union
-/// kinds that apply to this data; the other three kinds
+/// from. Mirrors the two provenance discriminated-union kinds that apply to this data; the other three kinds
 /// (`lst_inherited_copy`, `lst_corrected_ingest`, `same_book_fallback`)
 /// have no instance here.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
@@ -32,7 +31,7 @@ pub enum AttackSource {
         /// Independent agreeing sources. `§11.5` permits only
         /// `aonprd.com` / `legacy.aonprd.com` / `d20pfsrd.com`; the
         /// grounding bar requires **at least two**, both asserted by
-        /// `tests/v06_beastiary1_natural_attack_grounding.rs`.
+        /// `tests/corpus_catalogs/bestiary1_natural_attack_provenance.rs`.
         #[serde(deserialize_with = "crate::rules_core::rules_data_package::leak_slice")]
         urls: &'static [&'static str],
         /// ISO-8601 date the sources were read.

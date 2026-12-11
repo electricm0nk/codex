@@ -1,0 +1,34 @@
+  stale on disk: _report.json
+  stale on disk: _tokens.json
+  stale on disk: _vars/v00994c773b8dd46b.json
+  stale on disk: _vars/v1abf7cd29b4081d7.json
+  stale on disk: _vars/v5c590188ce40343d.json
+  stale on disk: _vars/v739d293d006df3dc.json
+  stale on disk: _vars/v834eb5b65b86e91b.json
+  stale on disk: _vars/vb16380cb41aa917c.json
+  stale on disk: adventurers_guide/ability/equipment_wayfinder.json
+  stale on disk: adventurers_guide/equipment/maiden_s_helm.json
+  stale on disk: adventurers_guide/equipment/mantis_blade.json
+  stale on disk: adventurers_guide/equipment/wayfinder.json
+  stale on disk: adventurers_guide/equipment/wayfinder_ebon.json
+  stale on disk: adventurers_guide/equipment/wayfinder_of_hidden_strength.json
+  stale on disk: adventurers_guide/equipment/wayfinder_shining.json
+  stale on disk: adventurers_guide/equipment/wayfinder_vanishing.json
+  stale on disk: adventurers_guide/equipment/zoic_fetish_amphibian.json
+  stale on disk: adventurers_guide/equipment/zoic_fetish_bird.json
+  stale on disk: adventurers_guide/equipment/zoic_fetish_fish.json
+  stale on disk: adventurers_guide/equipment/zoic_fetish_mammal.json
+  stale on disk: adventurers_guide/equipment/zoic_fetish_reptile.json
+  stale on disk: bestiary/race_trait/resistance_to_fire.json
+  stale on disk: book_of_the_damned_volume_2/equipment/amulet_of_the_abyss_lamashtu.json
+  stale on disk: core_rulebook/ability/negative_levels.json
+  stale on disk: core_rulebook/class_feature/sneak_attack.json
+  stale on disk: core_rulebook/equipment/celestial_armor.json
+  stale on disk: core_rulebook/equipment/holy_avenger.json
+  stale on disk: core_rulebook/equipment/winged_shield.json
+  stale on disk: inner_sea_gods/equipment/barbed_pentacle_of_asmodeus.json
+  stale on disk: inner_sea_gods/equipment/droskar_s_guiding_ring.json
+  stale on disk: inner_sea_gods/equipment/shad_gorum_nugget.json
+  stale on disk: inner_sea_world_guide/equipment/shield_of_aroden.json
+  unexpected file on disk: _vars/v98552ab3a6c0e58b.json
+records=49450 converted=49450 refused=0 rules=75528 var_tables=6349 verdict=FAIL problems=33

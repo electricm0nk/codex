@@ -72,7 +72,7 @@ def _valid_manifest_yaml(tranche_id: str = "2.5") -> str:
         tranche_id: "{tranche_id}"
         channel: "alpha"
         promotion_branch: "develop"
-        release_notes_path: "docs/release/SD-16/release-notes.md"
+        release_notes_path: "release-notes.md"
         """
     )
 
@@ -95,7 +95,7 @@ class _Workspace:
         channel: str = "alpha",
         promotion_branch: str = "develop",
         notes_subdir: str | None = None,
-        spec_dir: str = "SD-16-feedback-loop-and-self-update-hardening",
+        spec_dir: str = "feedback-loop-and-self-update-hardening",
     ) -> Path:
         # Spec-domain directory layout: programs/codex/requirements/<spec_dir>/tranche-<id>/manifest.yaml
         mdir = (
@@ -173,7 +173,7 @@ class ManifestValidationTest(unittest.TestCase):
                 / "programs"
                 / "codex"
                 / "requirements"
-                / "SD-16-feedback-loop-and-self-update-hardening"
+                / "feedback-loop-and-self-update-hardening"
                 / "tranche-2.5"
             )
             _write_release_notes(spec_dir / "release-notes.md", bad_body)
@@ -201,7 +201,7 @@ class ManifestValidationTest(unittest.TestCase):
                 / "programs"
                 / "codex"
                 / "requirements"
-                / "SD-16-feedback-loop-and-self-update-hardening"
+                / "feedback-loop-and-self-update-hardening"
                 / "tranche-2.5"
             )
             _write_release_notes(spec_dir / "release-notes.md", bad_body)
@@ -241,7 +241,7 @@ class ManifestValidationTest(unittest.TestCase):
                 / "programs"
                 / "codex"
                 / "requirements"
-                / "SD-16-feedback-loop-and-self-update-hardening"
+                / "feedback-loop-and-self-update-hardening"
                 / "tranche-2.5"
             )
             bad_dir.mkdir(parents=True, exist_ok=True)
@@ -318,7 +318,7 @@ class ManifestValidationTest(unittest.TestCase):
                 / "programs"
                 / "codex"
                 / "requirements"
-                / "SD-16-feedback-loop-and-self-update-hardening"
+                / "feedback-loop-and-self-update-hardening"
                 / "tranche-2.5"
             )
             _write_release_notes(spec_dir / "release-notes.md", bad_body)

@@ -1,0 +1,4 @@
+20261205T083822Z-865674	guest	test-01	61b2d70b4a	True	0	6989	bash scripts/verify.sh --local -j 6 --show-actuals
+20261205T103513Z-1137076	guest	test-01	61b2d70b4a	False	0	4	bash -c L=/tmp/codex-verify-AuPjDT; ls $L | tr "\n" " "; echo; echo FAILED_LINES; grep -c "test result: FAILED" $L/*.log
+20261205T103525Z-1137394	guest	test-01	61b2d70b4a	False	0	708	bash -c cargo test --locked -j 8 --lib ability_budget_class_features_census_every_class_granted_choice_site -- --ignored
+20261205T103541Z-1137892	guest	test-02	61b2d70b4a	False	1	14	bash -c cd apps/desktop && { [ -d node_modules ] || npm ci >/dev/null 2>&1; } && RUN_DESKTOP_AGENT=stc45-engine node scr

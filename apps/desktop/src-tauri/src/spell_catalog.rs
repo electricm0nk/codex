@@ -57,7 +57,7 @@
 //! and rendered as a row of empty columns. `apg::spell_list` now resolves
 //! every one against its CRB base, pinned record-by-record against the
 //! live CRB table by
-//! `tests/sd27_apg_delta_spell_rows_resolve_against_their_base.rs`.
+//! `tests/corpus_catalogs/copied_spell_rows_inherit_their_base_spell_fields.rs`.
 //!
 //! The remainder are real corpus absences, not unresolved deltas: mostly
 //! Summoner eidolon-only spells that PF1 grants automatically and so never
@@ -82,6 +82,7 @@ use codex::rules_core::rules_catalog::{
     occult_adventures, ultimate_combat, ultimate_equipment, ultimate_intrigue, ultimate_magic,
     ultimate_magic_wordsofpower, ultimate_wilderness,
 };
+use codex::rules_core::sheet_rule::{ProseFamily, ProsePiece};
 use codex::rules_core::spell_resolver;
 
 use crate::authoring_workbench::codex_repo_root;
@@ -176,6 +177,25 @@ pub struct SpellCatalogEntryDto {
     /// depends on a caster level this reference catalog has no character
     /// context for.
     pub range: Option<String>,
+    /// Every domain the record's `DOMAINS:` names, with the spell's level in it (the add-spell
+    /// windows' Domain filter reads the names). Empty for a record with no `DOMAINS:`.
+    pub domains: Vec<SpellDomainLevelDto>,
+    /// The record's component codes verbatim (`"V, S, M"`, `"V, S, DF"`), from its converted rule's
+    /// `Components` line. `None` for a record that states none.
+    #[serde(default)]
+    pub components: Option<String>,
+}
+
+/// One entry of [`SpellCatalogEntryDto::domains`].
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SpellDomainLevelDto {
+    pub domain: String,
+    pub level: u8,
+}
+
+fn domains_dto(domains: &[crb::spell_list::SpellDomainLevel]) -> Vec<SpellDomainLevelDto> {
+    domains.iter().map(|d| SpellDomainLevelDto { domain: d.domain.to_string(), level: d.level }).collect()
 }
 
 /// `(book corpus dir, record key) -> parsed caster-level-linear DURATION`
@@ -223,6 +243,45 @@ fn range_for(book_short_code: &str, key: &str) -> Option<String> {
         .map(format_spell_range_formula)
 }
 
+/// The component codes for one catalog row, or `None` — see [`SpellCatalogEntryDto::components`].
+///
+/// Read off the converted rule's `Components` stat-block line (the same line the printed Spellbook
+/// card fills its Components field from), never off the ingest format: the shipped corpus bundle
+/// carries no `raw_tokens`. The book's own record first, then the description join; a `.COPY`
+/// variant (`Nondetection (self only)`) whose own rule states no line reads its base spell's.
+pub(crate) fn components_for(book_short_code: &str, key: &str) -> Option<String> {
+    let package = converted_prose::package()?;
+    let dir = corpus_book_dir(book_short_code);
+    let base = converted_prose::base_name(key);
+    let candidates = [
+        Some(converted_prose::converted_id(dir, "spell", key)),
+        converted_prose::rule_id_for(dir, "spell", key),
+        converted_prose::rule_id_by_source_row(dir, "spell", key),
+        base.map(|base| converted_prose::converted_id(dir, "spell", base)),
+        base.and_then(|base| converted_prose::rule_id_for(dir, "spell", base)),
+    ];
+    candidates.into_iter().flatten().find_map(|id| components_line(package.rule(&id)?))
+}
+
+/// The `Components` stat-block line of one converted rule, trimmed, or `None`.
+fn components_line(rule: &codex::rules_core::sheet_rule::SheetRule) -> Option<String> {
+    rule.prose.iter().find_map(|segment| {
+        let ProseFamily::StatBlock(name) = &segment.family else { return None };
+        if name != "Components" {
+            return None;
+        }
+        let text: Option<String> = segment
+            .pieces
+            .iter()
+            .map(|piece| match piece {
+                ProsePiece::Text(text) => Some(text.as_str()),
+                _ => None,
+            })
+            .collect();
+        text.map(|text| text.trim().to_owned()).filter(|text| !text.is_empty())
+    })
+}
+
 /// The corpus/converted-package directory each wire book code addresses.
 ///
 /// A closed-set lookup, the same shape `v06_work_inventory::spell_book_slug_for`
@@ -260,6 +319,7 @@ fn corpus_book_dir(short_code: &str) -> &'static str {
         "MC" => "monster_codex",
         "MYTHIC" => "mythic_adventures",
         "UE" => "ultimate_equipment",
+        "UP" => "ultimate_psionics",
         other => panic!(
             "spell_resolver::spell_catalog_rows() carries an unmapped book code {other:?} -- \
              add it to corpus_book_dir so the catalog does not silently serve no prose"
@@ -308,6 +368,8 @@ fn map_crb_entry(entry: &crb::spell_list::SpellListEntry) -> SpellCatalogEntryDt
         description: serve_description(BOOK_CRB, entry.key),
         duration: duration_for(BOOK_CRB, entry.key),
         range: range_for(BOOK_CRB, entry.key),
+        components: components_for(BOOK_CRB, entry.key),
+        domains: domains_dto(entry.domains),
     }
 }
 
@@ -320,6 +382,8 @@ fn map_apg_entry(entry: &apg::spell_list::SpellListEntry) -> SpellCatalogEntryDt
         description: serve_description(BOOK_APG, entry.key),
         duration: duration_for(BOOK_APG, entry.key),
         range: range_for(BOOK_APG, entry.key),
+        components: components_for(BOOK_APG, entry.key),
+        domains: domains_dto(entry.domains),
     }
 }
 
@@ -332,6 +396,8 @@ fn map_acg_entry(entry: &acg::spell_list::SpellListEntry) -> SpellCatalogEntryDt
         description: serve_description(BOOK_ACG, entry.key),
         duration: duration_for(BOOK_ACG, entry.key),
         range: range_for(BOOK_ACG, entry.key),
+        components: components_for(BOOK_ACG, entry.key),
+        domains: domains_dto(entry.domains),
     }
 }
 
@@ -348,6 +414,8 @@ fn map_arg_entry(entry: &advanced_race_guide::spell_list::SpellListEntry) -> Spe
         description: serve_description(BOOK_ARG, entry.key),
         duration: duration_for(BOOK_ARG, entry.key),
         range: range_for(BOOK_ARG, entry.key),
+        components: components_for(BOOK_ARG, entry.key),
+        domains: Vec::new(),
     }
 }
 
@@ -370,6 +438,8 @@ fn map_um_entry(entry: &ultimate_magic::spell_list::SpellListEntry) -> SpellCata
         description: serve_description(BOOK_UM, entry.key),
         duration: duration_for(BOOK_UM, entry.key),
         range: range_for(BOOK_UM, entry.key),
+        components: components_for(BOOK_UM, entry.key),
+        domains: domains_dto(entry.domains),
     }
 }
 
@@ -382,6 +452,8 @@ fn map_ui_entry(entry: &ultimate_intrigue::spell_list::SpellListEntry) -> SpellC
         description: serve_description(BOOK_UI, entry.key),
         duration: duration_for(BOOK_UI, entry.key),
         range: range_for(BOOK_UI, entry.key),
+        components: components_for(BOOK_UI, entry.key),
+        domains: Vec::new(),
     }
 }
 
@@ -398,6 +470,8 @@ fn map_oa_entry(entry: &occult_adventures::spell_list::SpellListEntry) -> SpellC
         description: serve_description(BOOK_OA, entry.key),
         duration: duration_for(BOOK_OA, entry.key),
         range: range_for(BOOK_OA, entry.key),
+        components: components_for(BOOK_OA, entry.key),
+        domains: Vec::new(),
     }
 }
 
@@ -414,6 +488,8 @@ fn map_uc_entry(entry: &ultimate_combat::spell_list::SpellListEntry) -> SpellCat
         description: serve_description(BOOK_UC, entry.key),
         duration: duration_for(BOOK_UC, entry.key),
         range: range_for(BOOK_UC, entry.key),
+        components: components_for(BOOK_UC, entry.key),
+        domains: Vec::new(),
     }
 }
 
@@ -431,6 +507,8 @@ fn map_isg_entry(entry: &inner_sea_gods::spell_list::SpellListEntry) -> SpellCat
         description: serve_description(BOOK_ISG, entry.key),
         duration: duration_for(BOOK_ISG, entry.key),
         range: range_for(BOOK_ISG, entry.key),
+        components: components_for(BOOK_ISG, entry.key),
+        domains: Vec::new(),
     }
 }
 
@@ -449,6 +527,8 @@ fn map_uw_entry(entry: &ultimate_wilderness::spell_list::SpellListEntry) -> Spel
         description: serve_description(BOOK_UW, entry.key),
         duration: duration_for(BOOK_UW, entry.key),
         range: range_for(BOOK_UW, entry.key),
+        components: components_for(BOOK_UW, entry.key),
+        domains: domains_dto(entry.domains),
     }
 }
 
@@ -465,6 +545,8 @@ fn map_ag_entry(entry: &adventurers_guide::spell_list::SpellListEntry) -> SpellC
         description: serve_description(BOOK_AG, entry.key),
         duration: duration_for(BOOK_AG, entry.key),
         range: range_for(BOOK_AG, entry.key),
+        components: components_for(BOOK_AG, entry.key),
+        domains: Vec::new(),
     }
 }
 
@@ -483,6 +565,8 @@ fn map_isf_entry(entry: &inner_sea_faiths::spell_list::SpellListEntry) -> SpellC
         description: serve_description(BOOK_ISF, entry.key),
         duration: duration_for(BOOK_ISF, entry.key),
         range: range_for(BOOK_ISF, entry.key),
+        components: components_for(BOOK_ISF, entry.key),
+        domains: Vec::new(),
     }
 }
 
@@ -498,6 +582,8 @@ fn map_ism_entry(entry: &inner_sea_magic::spell_list::SpellListEntry) -> SpellCa
         description: serve_description(BOOK_ISM, entry.key),
         duration: duration_for(BOOK_ISM, entry.key),
         range: range_for(BOOK_ISM, entry.key),
+        components: components_for(BOOK_ISM, entry.key),
+        domains: Vec::new(),
     }
 }
 
@@ -513,6 +599,8 @@ fn map_istem_entry(entry: &inner_sea_temples::spell_list::SpellListEntry) -> Spe
         description: serve_description(BOOK_ISTEM, entry.key),
         duration: duration_for(BOOK_ISTEM, entry.key),
         range: range_for(BOOK_ISTEM, entry.key),
+        components: components_for(BOOK_ISTEM, entry.key),
+        domains: Vec::new(),
     }
 }
 
@@ -529,6 +617,8 @@ fn map_ha_entry(entry: &horror_adventures::spell_list::SpellListEntry) -> SpellC
         description: serve_description(BOOK_HA, entry.key),
         duration: duration_for(BOOK_HA, entry.key),
         range: range_for(BOOK_HA, entry.key),
+        components: components_for(BOOK_HA, entry.key),
+        domains: Vec::new(),
     }
 }
 
@@ -544,6 +634,8 @@ fn map_b1_entry(entry: &bestiary::spell_list::SpellListEntry) -> SpellCatalogEnt
         description: serve_description(BOOK_B1, entry.key),
         duration: duration_for(BOOK_B1, entry.key),
         range: range_for(BOOK_B1, entry.key),
+        components: components_for(BOOK_B1, entry.key),
+        domains: Vec::new(),
     }
 }
 fn map_b4_entry(entry: &bestiary_4::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
@@ -555,6 +647,8 @@ fn map_b4_entry(entry: &bestiary_4::spell_list::SpellListEntry) -> SpellCatalogE
         description: serve_description(BOOK_B4, entry.key),
         duration: duration_for(BOOK_B4, entry.key),
         range: range_for(BOOK_B4, entry.key),
+        components: components_for(BOOK_B4, entry.key),
+        domains: Vec::new(),
     }
 }
 fn map_botd1_entry(
@@ -568,6 +662,8 @@ fn map_botd1_entry(
         description: serve_description(BOOK_BOTD1, entry.key),
         duration: duration_for(BOOK_BOTD1, entry.key),
         range: range_for(BOOK_BOTD1, entry.key),
+        components: components_for(BOOK_BOTD1, entry.key),
+        domains: Vec::new(),
     }
 }
 fn map_botd2_entry(
@@ -581,6 +677,8 @@ fn map_botd2_entry(
         description: serve_description(BOOK_BOTD2, entry.key),
         duration: duration_for(BOOK_BOTD2, entry.key),
         range: range_for(BOOK_BOTD2, entry.key),
+        components: components_for(BOOK_BOTD2, entry.key),
+        domains: Vec::new(),
     }
 }
 fn map_isi_entry(entry: &inner_sea_intrigue::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
@@ -592,6 +690,8 @@ fn map_isi_entry(entry: &inner_sea_intrigue::spell_list::SpellListEntry) -> Spel
         description: serve_description(BOOK_ISI, entry.key),
         duration: duration_for(BOOK_ISI, entry.key),
         range: range_for(BOOK_ISI, entry.key),
+        components: components_for(BOOK_ISI, entry.key),
+        domains: Vec::new(),
     }
 }
 fn map_isr_entry(entry: &inner_sea_races::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
@@ -603,6 +703,8 @@ fn map_isr_entry(entry: &inner_sea_races::spell_list::SpellListEntry) -> SpellCa
         description: serve_description(BOOK_ISR, entry.key),
         duration: duration_for(BOOK_ISR, entry.key),
         range: range_for(BOOK_ISR, entry.key),
+        components: components_for(BOOK_ISR, entry.key),
+        domains: Vec::new(),
     }
 }
 fn map_iswg_entry(
@@ -616,6 +718,8 @@ fn map_iswg_entry(
         description: serve_description(BOOK_ISWG, entry.key),
         duration: duration_for(BOOK_ISWG, entry.key),
         range: range_for(BOOK_ISWG, entry.key),
+        components: components_for(BOOK_ISWG, entry.key),
+        domains: domains_dto(entry.domains),
     }
 }
 fn map_mc_entry(entry: &monster_codex::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
@@ -627,6 +731,8 @@ fn map_mc_entry(entry: &monster_codex::spell_list::SpellListEntry) -> SpellCatal
         description: serve_description(BOOK_MC, entry.key),
         duration: duration_for(BOOK_MC, entry.key),
         range: range_for(BOOK_MC, entry.key),
+        components: components_for(BOOK_MC, entry.key),
+        domains: Vec::new(),
     }
 }
 fn map_mythic_entry(
@@ -640,6 +746,8 @@ fn map_mythic_entry(
         description: serve_description(BOOK_MYTHIC, entry.key),
         duration: duration_for(BOOK_MYTHIC, entry.key),
         range: range_for(BOOK_MYTHIC, entry.key),
+        components: components_for(BOOK_MYTHIC, entry.key),
+        domains: Vec::new(),
     }
 }
 fn map_ue_entry(entry: &ultimate_equipment::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
@@ -651,6 +759,8 @@ fn map_ue_entry(entry: &ultimate_equipment::spell_list::SpellListEntry) -> Spell
         description: serve_description(BOOK_UE, entry.key),
         duration: duration_for(BOOK_UE, entry.key),
         range: range_for(BOOK_UE, entry.key),
+        components: components_for(BOOK_UE, entry.key),
+        domains: Vec::new(),
     }
 }
 fn map_umwp_entry(
@@ -664,6 +774,8 @@ fn map_umwp_entry(
         description: serve_description(BOOK_UMWP, entry.key),
         duration: duration_for(BOOK_UMWP, entry.key),
         range: range_for(BOOK_UMWP, entry.key),
+        components: components_for(BOOK_UMWP, entry.key),
+        domains: Vec::new(),
     }
 }
 
@@ -697,9 +809,59 @@ pub fn build_spell_catalog() -> SpellCatalogResponse {
             description: serve_description(row.book, row.key),
             duration: duration_for(row.book, row.key),
             range: range_for(row.book, row.key),
+            domains: domains_dto(row.domains),
+            components: components_for(row.book, row.key),
         })
+        .chain(power_entries().iter().cloned())
         .collect();
     SpellCatalogResponse { entries }
+}
+
+/// Ultimate Psionics' wire book code: its powers, which the Spells tab, the add-spell window and the
+/// printed spell page show beside spells (`decisions.md §12` D-21, overruled by the operator).
+pub const BOOK_UP: &str = "UP";
+
+/// Ultimate Psionics' powers as catalog rows (book `UP`), read off the converted `power` rules:
+/// the rule's label, its discipline (its `School` line), its lowest level on any power list (`None`
+/// for a power no list names), its prose and its `Components` line. A power whose name a spell
+/// already serves is left out, as the spell chain's own "first key wins" leaves a later book's
+/// duplicate out. Kept out of `spell_resolver::spell_catalog_rows`, the spell books' registry the
+/// work inventory shares.
+pub(crate) fn power_entries() -> &'static [SpellCatalogEntryDto] {
+    use codex::rules_core::sheet_rule::{display_label, Granter};
+    static POWERS: OnceLock<Vec<SpellCatalogEntryDto>> = OnceLock::new();
+    POWERS.get_or_init(|| {
+        let Some(package) = converted_prose::package() else { return Vec::new() };
+        let spells: std::collections::BTreeSet<String> = spell_resolver::spell_catalog_rows().iter().map(|row| row.key.to_ascii_lowercase()).collect();
+        let stat_line = |rule: &codex::rules_core::sheet_rule::SheetRule, label: &str| {
+            rule.prose.iter().find_map(|segment| {
+                let ProseFamily::StatBlock(name) = &segment.family else { return None };
+                (name == label).then(|| segment.pieces.iter().filter_map(|piece| if let ProsePiece::Text(text) = piece { Some(text.as_str()) } else { None }).collect::<String>().trim().to_owned()).filter(|text| !text.is_empty())
+            })
+        };
+        package
+            .rules_of_kind("power")
+            .filter(|rule| rule.id.starts_with("ultimate_psionics:") && !rule.id.contains('#'))
+            .filter_map(|rule| {
+                let key = display_label(rule);
+                if spells.contains(&key.to_ascii_lowercase()) {
+                    return None;
+                }
+                let level = rule.granted_by.iter().filter_map(|grant| if let Granter::ClassSpellList { spell_level, .. } = &grant.by { Some(*spell_level) } else { None }).min();
+                Some(SpellCatalogEntryDto {
+                    description: converted_prose::description_for("ultimate_psionics", "power", &key),
+                    school: stat_line(rule, "School"),
+                    level,
+                    duration: None,
+                    range: None,
+                    domains: Vec::new(),
+                    components: components_line(rule),
+                    book: BOOK_UP.to_owned(),
+                    key,
+                })
+            })
+            .collect()
+    })
 }
 
 #[tauri::command]
@@ -778,6 +940,62 @@ mod tests {
     /// the record's short-form description (a line the source shows only when the full text is
     /// off), and a mythic line under the sentence "If requires Fireball from mythic spell (no
     /// record in the corpus)": a condition whose target is outside the converted inventory.
+    /// The add-spell windows' Domain filter reads these names off the served rows.
+    /// The Spells tab prints each spell's component codes from this field. Fireball's come from a
+    /// Core Rulebook record that always held them; Absorb Rune I's (Adventurer's Guide) from a record
+    /// that held none until its PCGen line's `COMPS:` was written to it.
+    #[test]
+    fn the_catalog_serves_each_spells_component_codes() {
+        let entries = build_spell_catalog().entries;
+        let components_of = |key: &str| {
+            entries.iter().find(|entry| entry.key == key).unwrap_or_else(|| panic!("the catalog serves {key}")).components.clone()
+        };
+        assert_eq!(components_of("Fireball").as_deref(), Some("V, S, M"));
+        assert_eq!(components_of("Absorb Rune I").as_deref(), Some("V,S,M"));
+    }
+
+    /// Ultimate Psionics' powers are served beside the spells (book `UP`): each with its discipline as
+    /// its school, its lowest level on a power list and its component codes (`up_powers.lst`: Control
+    /// Sound is `SCHOOL:Psychokinesis`, `CLASSES:Cryptic,Psion,Wilder=2`, `COMPS:Au`).
+    #[test]
+    fn the_catalog_serves_the_psionic_powers_with_their_discipline_and_level() {
+        let entries = build_spell_catalog().entries;
+        let sound = entries.iter().find(|entry| entry.key == "Control Sound").expect("the catalog serves Control Sound");
+        assert_eq!((sound.book.as_str(), sound.school.as_deref(), sound.level, sound.components.as_deref()), ("UP", Some("Psychokinesis"), Some(2), Some("Au")));
+        assert!(sound.description.is_some(), "its text");
+        let powers = entries.iter().filter(|entry| entry.book == "UP").count();
+        assert!(powers > 400, "the book's powers are served: {powers}");
+    }
+
+    /// Every served row whose converted rule (own record, the description join, a neutral-name key's
+    /// source row, or a `.COPY` variant's base) states a `Components` line serves it. The 36 that do
+    /// not are rows whose PCGen line holds no `COMPS:` at all (or that have no PCGen line), named
+    /// with their line in the Spells-tab card's `served-rows-without-components.tsv`.
+    #[test]
+    fn every_row_whose_rule_states_components_serves_them() {
+        let entries = build_spell_catalog().entries;
+        let without = entries.iter().filter(|entry| entry.components.is_none()).count();
+        // Plus Ultimate Psionics' 403 served powers (`power_entries`), 13 of them with no `Components`
+        // line in their converted rule.
+        assert_eq!((entries.len(), without), (2481 + 403, 36 + 13));
+    }
+
+    #[test]
+    fn the_catalog_serves_each_spells_domains_with_their_levels() {
+        let entries = build_spell_catalog().entries;
+        let domains_of = |key: &str| {
+            entries
+                .iter()
+                .find(|entry| entry.key == key)
+                .map(|entry| entry.domains.iter().map(|d| (d.domain.as_str(), d.level)).collect::<Vec<_>>())
+                .unwrap_or_else(|| panic!("the catalog serves {key}"))
+        };
+        assert_eq!(domains_of("Fireball"), vec![("Fire", 3), ("Ash Subdomain", 3)]);
+        assert_eq!(domains_of("Frostbite"), vec![("Arctic", 1)]);
+        assert_eq!(domains_of("Magic Missile"), vec![]);
+        assert_eq!(entries.iter().filter(|entry| !entry.domains.is_empty()).count(), 368);
+    }
+
     #[test]
     fn fireball_prints_its_damage_as_prose() {
         let entry = build_spell_catalog()
@@ -927,7 +1145,8 @@ mod tests {
         let mut seen = std::collections::HashSet::new();
         let expected: Vec<SpellCatalogEntryDto> =
             expected.into_iter().filter(|e| seen.insert(e.key.clone())).collect();
-        let actual = build_spell_catalog().entries;
+        // The powers (`power_entries`) come after the registry's rows and are not the registry's.
+        let actual: Vec<SpellCatalogEntryDto> = build_spell_catalog().entries.into_iter().filter(|entry| entry.book != BOOK_UP).collect();
         assert_eq!(actual.len(), expected.len());
         for (a, e) in actual.iter().zip(expected.iter()) {
             assert_eq!(a.key, e.key);
@@ -981,7 +1200,10 @@ mod tests {
         // + 25 ISI (26 - 1 collision with AG) + 29 ISR (33 - 4 within-book
         // dupes) + 14 ISWG (22 - 8 collisions with UW/UM/AG/B4) + 24 MC +
         // 10 MYTHIC + 1 UE + 3 UMWP (no collisions for these four).
-        assert_eq!(response.entries.len(), 2481);
+        // Then Ultimate Psionics' powers: 421 converted `power` records, less the 18 whose name a
+        // spell already serves, 2481 -> 2884.
+        assert_eq!(response.entries.len(), 2481 + 403);
+        assert_eq!(book_entries(BOOK_UP).len(), 403);
         assert_eq!(book_entries(BOOK_CRB).len(), 664);
         assert_eq!(book_entries(BOOK_APG).len(), 297);
         assert_eq!(book_entries(BOOK_ACG).len(), 144);
@@ -1041,7 +1263,7 @@ mod tests {
                     BOOK_CRB, BOOK_APG, BOOK_ACG, BOOK_ARG, BOOK_UI, BOOK_UM, BOOK_OA, BOOK_UC,
                     BOOK_ISG, BOOK_UW, BOOK_AG, BOOK_ISF, BOOK_ISM, BOOK_ISTEM, BOOK_HA, BOOK_B1,
                     BOOK_B4, BOOK_BOTD1, BOOK_BOTD2, BOOK_ISI, BOOK_ISR, BOOK_ISWG, BOOK_MC,
-                    BOOK_MYTHIC, BOOK_UE, BOOK_UMWP,
+                    BOOK_MYTHIC, BOOK_UE, BOOK_UMWP, BOOK_UP,
                 ]
                 .contains(&entry.book.as_str())
             );
@@ -1080,10 +1302,10 @@ mod tests {
         let entries = build_spell_catalog().entries;
         let described = entries.iter().filter(|e| e.description.as_deref().is_some_and(|d| !d.is_empty())).count();
         println!("spell catalog rows served={} with a description={}", entries.len(), described);
-        assert_eq!(entries.len(), 2481, "the served row count is the registry's, unchanged by this swap");
+        assert_eq!(entries.len(), 2481 + 403, "the served row count is the registry's and the 403 served powers, unchanged by this swap");
         assert!(
             described >= 2410,
-            "the converted package served {described} of {} descriptions; the floor SD-35 \
+            "the converted package served {described} of {} descriptions; the floor \
              AT-35-E6-003 cycle 6 recorded is 2410",
             entries.len()
         );
@@ -1274,7 +1496,7 @@ mod tests {
                 .as_deref()
                 .is_some_and(|text| text.contains("breathe water")),
             // Phrased without the word this repo's wired-integration audit
-            // treats as a stub marker (tests/sd24_wired_integration_audit.rs):
+            // treats as a stub marker (tests/source_audits/shipping_source_has_no_stubs_audit.rs):
             // the assertion is that the record's shipped description arrives
             // verbatim.
             "the ARG record must carry its real corpus description verbatim"
@@ -1351,7 +1573,7 @@ mod tests {
         );
         assert!(
             description.contains("contained within you for up to caster level rounds"),
-            "SD-35 `AT-35-E6-003` cycle 6: the term is no longer DROPPED -- the converted \
+            "The term is no longer DROPPED -- the converted \
              record prints the rule's own words where the catalog screen has no character to \
              settle the number (`decisions.md §1` form 3): {description}"
         );

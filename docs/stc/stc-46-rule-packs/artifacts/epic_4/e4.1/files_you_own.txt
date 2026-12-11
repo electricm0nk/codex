@@ -1,0 +1,99 @@
+no tracked file mentions 'rules-1.0-map.json'
+no tracked file mentions 'to_rules_1'
+33 listed lines redacted: hold a guarded word
+ui-smoke (0)
+registrations (0)
+boundary (0)
+producers (0)
+tests (13)
+  apps/desktop/src-tauri/tests/packaged_resources.rs
+  <existing path redacted: holds a guarded word; sha256 bd8392f3f454>
+  <existing path redacted: holds a guarded word; sha256 c5cafc4a1048>
+  crates/codex-pack/tests/check_binary.rs
+  crates/codex-pack/tests/doc_rules.rs
+  crates/codex-pack/tests/manifest.rs
+  crates/codex-pack/tests/read.rs
+  crates/codex-pack/tests/records.rs
+  crates/codex-pack/tests/report.rs
+  scripts/tests/test_pack_example.py
+  scripts/tests/test_pack_shape_census.py
+  <existing path redacted: holds a guarded word; sha256 58f107849a2c>
+  <existing path redacted: holds a guarded word; sha256 a118751f91fb>
+callers (6)
+  <existing path redacted: holds a guarded word; sha256 2b60e2ea5d08>
+  <existing path redacted: holds a guarded word; sha256 15655e5a879b>
+  crates/codex-pack/src/lib.rs
+  <existing path redacted: holds a guarded word; sha256 9193478337fb>
+  <existing path redacted: holds a guarded word; sha256 236797fd2e0d>
+  scripts/pack_shape_census.py
+docs (69)
+  docs/architecture/corpus-ingest.md
+  docs/architecture/overview.md
+  docs/architecture/status.md
+  docs/governance/license-matrix.md
+  docs/packs/README.md
+  docs/packs/ai-start-here.md
+  docs/packs/safety.md
+  docs/packs/schema/manifest.schema.json
+  docs/packs/sheet-layout.md
+  docs/packs/versions.md
+  <existing path redacted: holds a guarded word; sha256 15a7f093873b>
+  <existing path redacted: holds a guarded word; sha256 b1c54198cdb0>
+  <existing path redacted: holds a guarded word; sha256 9b71a0527fb8>
+  <existing path redacted: holds a guarded word; sha256 98f3b2d6923b>
+  <existing path redacted: holds a guarded word; sha256 b4d2765ca4c4>
+  <existing path redacted: holds a guarded word; sha256 21edbdd32f7b>
+  <existing path redacted: holds a guarded word; sha256 bbbaefbf8d86>
+  <existing path redacted: holds a guarded word; sha256 b744b661f7ff>
+  <existing path redacted: holds a guarded word; sha256 27716f74692c>
+  <existing path redacted: holds a guarded word; sha256 42cec2ebc006>
+  <existing path redacted: holds a guarded word; sha256 2661efb23682>
+  <existing path redacted: holds a guarded word; sha256 d9d205aa6011>
+  <existing path redacted: holds a guarded word; sha256 ec8b050a9ec1>
+  <existing path redacted: holds a guarded word; sha256 44217cdf86b4>
+  <existing path redacted: holds a guarded word; sha256 0e02b33fe3e9>
+  <existing path redacted: holds a guarded word; sha256 1518eb671a3c>
+  <existing path redacted: holds a guarded word; sha256 5bafcd21590a>
+  <existing path redacted: holds a guarded word; sha256 de9b0c4ef1bd>
+  <existing path redacted: holds a guarded word; sha256 0131de35590c>
+  <existing path redacted: holds a guarded word; sha256 9235252fc8f7>
+  <existing path redacted: holds a guarded word; sha256 20d0c32b13a9>
+  <existing path redacted: holds a guarded word; sha256 d37d9c0ef2de>
+  <existing path redacted: holds a guarded word; sha256 dcc1e7e8245a>
+  <existing path redacted: holds a guarded word; sha256 fc8052c1ec3c>
+  <existing path redacted: holds a guarded word; sha256 0de11b053b2b>
+  docs/stc/stc-44-test-and-package-hygiene/artifacts/epic_0/E0.3/hits.tsv
+  docs/stc/stc-44-test-and-package-hygiene/artifacts/epic_3/verdicts.tsv
+  docs/stc/stc-44-test-and-package-hygiene/artifacts/epic_4/E4.2/before-path-reads.tsv
+  docs/stc/stc-44-test-and-package-hygiene/artifacts/epic_4/E4.2/path-read-dispositions.tsv
+  docs/stc/stc-44-test-and-package-hygiene/artifacts/epic_4/E4.3/prose-map.jsonl
+  docs/stc/stc-44-test-and-package-hygiene/artifacts/epic_4/E4.3/remainder.tsv
+  docs/stc/stc-44-test-and-package-hygiene/artifacts/epic_4/E4.3/wave2/counted.tsv
+  docs/stc/stc-44-test-and-package-hygiene/artifacts/epic_4/E4.3/wave2/guard-hits.tsv
+  docs/stc/stc-44-test-and-package-hygiene/artifacts/epic_4/E4.3/wave2/remainder.tsv
+  docs/stc/stc-44-test-and-package-hygiene/artifacts/epic_4/E4.3/wave3/apply_d1.py
+  docs/stc/stc-45-abilities-feedback/artifacts/epic_7/e7.3/added_lines.tsv
+  docs/stc/stc-46-rule-packs/artifacts/cycle_0/C0_cycle_receipt.md
+  docs/stc/stc-46-rule-packs/artifacts/cycle_0/red_checks.tsv
+  docs/stc/stc-46-rule-packs/artifacts/cycle_0/reds.json
+  docs/stc/stc-46-rule-packs/artifacts/cycle_0/workflow.js
+  docs/stc/stc-46-rule-packs/artifacts/epic_1/E1.5_cycle_receipt.md
+  docs/stc/stc-46-rule-packs/artifacts/epic_1/E1.MC_cycle_receipt.md
+  docs/stc/stc-46-rule-packs/artifacts/epic_1/e1.5/read.txt
+  docs/stc/stc-46-rule-packs/artifacts/epic_1/e1.5/red.txt
+  docs/stc/stc-46-rule-packs/artifacts/epic_1/e1.mc/doc_rule_probe.py
+  docs/stc/stc-46-rule-packs/artifacts/epic_2/E2.2_cycle_receipt.md
+  docs/stc/stc-46-rule-packs/artifacts/epic_2/E2.3_cycle_receipt.md
+  docs/stc/stc-46-rule-packs/artifacts/epic_2/E2.6_cycle_receipt.md
+  docs/stc/stc-46-rule-packs/artifacts/epic_2/E2.MC_cycle_receipt.md
+  docs/stc/stc-46-rule-packs/artifacts/epic_2/e2.3/readout.txt
+  docs/stc/stc-46-rule-packs/artifacts/epic_2/e2.6/planted_run.txt
+  docs/stc/stc-46-rule-packs/content-unit-inventory.md
+  docs/stc/stc-46-rule-packs/epic-breakdown.md
+  docs/stc/stc-46-rule-packs/intake.md
+  docs/stc/stc-46-rule-packs/progress.md
+  docs/stc/stc-46-rule-packs/technical-design.md
+  docs/stc/stc-46-rule-packs/technical-requirements.md
+  docs/testing/test-inventory.md
+  docs/testing/test-inventory.tsv
+total files: 88

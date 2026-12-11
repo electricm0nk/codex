@@ -899,7 +899,7 @@ fn is_non_record_line(first: &str, fields: &[&str]) -> bool {
     // `Maul of the Titans` row (whose own `KEY:` is the archetype-qualified
     // `Elysian Maul of the Titans`) and was shipped as if it were a second,
     // distinct catalog entry citing the real row's line -- a genuine
-    // `record_key`/cited-line mismatch `tests/v06_corpus_trap_report.rs`'s
+    // `record_key`/cited-line mismatch `tests/corpus_trap_report_matches_baseline.rs`'s
     // `ingested_record_keys_match_their_cited_line` caught. `bestiary_3`'s
     // `pfs_b3_equip_arms_armor.lst` had the identical shape for `Ranged
     // Cannon` (real row's own `KEY:` is `Ranged Cannon ~ Clockwork
@@ -1071,7 +1071,7 @@ fn parse_lst(text: &str, category: &'static str, base_fields: &HashMap<String, B
 
 /// The corpus checkout, from the environment only.
 ///
-/// No default and no tilde expansion: `tests/no_foreign_home_paths.rs` treats
+/// No default and no tilde expansion: `tests/source_audits/no_foreign_home_paths.rs` treats
 /// both an absolute `/home/<someone>` literal and an unexpanded `~` default in
 /// Rust source as failures, and it is right to — a baked-in path is one
 /// machine's truth shipped as everyone's. `PCGEN_CORPUS_ROOT` is the same

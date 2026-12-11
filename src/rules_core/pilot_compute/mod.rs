@@ -261,7 +261,7 @@ pub use class_slayer::*;
 use class_ultimate_combat::compute_uc_class_chassis;
 use domain_power::*;
 
-/// SD-36 Epic F0a (`docs/release/SD-36-consolidation/epic-f-class-completion.md`
+/// SD-36 Epic F0a (`docs/stc/stc-36-consolidation/epic-f-class-completion.md`
 /// §2): a re-export, not a visibility widening of the `generic_class_chassis`
 /// module itself (still crate-private, `mod generic_class_chassis;` above).
 /// `rules_core::class_census`, a sibling of `pilot_compute` rather than a
@@ -270,7 +270,7 @@ use domain_power::*;
 /// anything else this module's own private items rely on staying private.
 pub(crate) use generic_class_chassis::covered_classes as generic_class_chassis_covered_classes;
 
-// SD-36 Epic C1 (`docs/release/SD-36-consolidation/technical-design.md` §3):
+// SD-36 Epic C1 (`docs/stc/stc-36-consolidation/technical-design.md` §3):
 // this file used to hold ~88,800 lines of per-class dispatch, per-class
 // tests, and shared combat/race/feat/companion/spellcasting machinery
 // directly. It is now split by class/system into the submodules below, each
@@ -283,6 +283,7 @@ pub(crate) use generic_class_chassis::covered_classes as generic_class_chassis_c
 mod class_alchemist_investigator;
 mod class_barbarian;
 mod class_bard_skald;
+mod class_casting_tables;
 mod class_cleric;
 mod class_dispatch;
 mod class_druid_shaman;
@@ -325,7 +326,7 @@ pub fn spells_known_table(class_id: &str, class_level: u8) -> Option<Vec<Option<
         "bloodrager" => std::iter::once(None)
             .chain(class_barbarian::bloodrager_spells_known(class_level).unwrap_or_default().into_iter().map(|known| (known > 0).then_some(known)))
             .collect(),
-        _ => return None,
+        _ => return class_casting_tables::tabled_spells_known(class_id, class_level),
     })
 }
 mod untabled_base_class_features;

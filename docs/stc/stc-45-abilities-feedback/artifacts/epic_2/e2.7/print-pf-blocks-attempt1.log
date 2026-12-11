@@ -1,0 +1,635 @@
+   Compiling codex-desktop v0.45.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-engine/apps/desktop/src-tauri)
+warning: unused imports: `add_feat_selection_at_root`, `add_spell_selection_at_root`, and `record_and_prepare_spell_selection_at_root`
+    --> src/character_hub.rs:1403:38
+     |
+1403 |     add_equipment_selection_at_root, add_feat_selection_at_root, add_spell_selection_at_root,
+     |                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+1404 |     apply_attach_equipment_modifier, compose_character_input, level_up_character_at_root,
+1405 |     mutate_saved_character_at_root, record_and_prepare_spell_selection_at_root,
+     |                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `PathBuf`
+  --> src/characterHub/recomputeCharacter.rs:26:23
+   |
+26 | use std::path::{Path, PathBuf};
+   |                       ^^^^^^^
+
+warning: enum `SavedCharacterMutationOp` is never used
+    --> src/character_hub.rs:1699:10
+     |
+1699 | pub enum SavedCharacterMutationOp {
+     |          ^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: struct `SavedCharacterMutationOpDescriptor` is never constructed
+    --> src/character_hub.rs:1710:12
+     |
+1710 | pub struct SavedCharacterMutationOpDescriptor {
+     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `SAVED_CHARACTER_MUTATION_OPERATIONS` is never used
+    --> src/character_hub.rs:1734:11
+     |
+1734 | pub const SAVED_CHARACTER_MUTATION_OPERATIONS: [SavedCharacterMutationOpDescriptor; 6] = [
+     |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `seed_default_characters_at` is never used
+    --> src/character_hub.rs:2782:15
+     |
+2782 | pub(crate) fn seed_default_characters_at(
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `purchase_equipment_at_root` is never used
+    --> src/character_hub.rs:4228:15
+     |
+4228 | pub(crate) fn purchase_equipment_at_root(
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `purchase_equipment_priced_at_root` is never used
+    --> src/character_hub.rs:4396:15
+     |
+4396 | pub(crate) fn purchase_equipment_priced_at_root(
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `attach_equipment_modifier_at_root` is never used
+    --> src/character_hub.rs:4898:15
+     |
+4898 | pub(crate) fn attach_equipment_modifier_at_root(
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `apply_remove_equipment_selection` is never used
+    --> src/character_hub.rs:5707:15
+     |
+5707 | pub(crate) fn apply_remove_equipment_selection(
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `remove_equipment_selection_at_root` is never used
+    --> src/character_hub.rs:5722:15
+     |
+5722 | pub(crate) fn remove_equipment_selection_at_root(
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `remove_equipment_selection_priced_at_root` is never used
+    --> src/character_hub.rs:5748:15
+     |
+5748 | pub(crate) fn remove_equipment_selection_priced_at_root(
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `sell_equipment_copy_at_root` is never used
+    --> src/character_hub.rs:5772:15
+     |
+5772 | pub(crate) fn sell_equipment_copy_at_root(
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `set_equipment_copy_state_at_root` is never used
+    --> src/character_hub.rs:6561:15
+     |
+6561 | pub(crate) fn set_equipment_copy_state_at_root(
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: fields `slug` and `max_level` are never read
+   --> src/class_catalog_generic.rs:131:9
+    |
+120 | pub struct GenericClassRecord {
+    |            ------------------ fields in this struct
+...
+131 |     pub slug: String,
+    |         ^^^^
+132 |     pub max_level: u8,
+    |         ^^^^^^^^^
+
+warning: function `live_on_disk_record_count` is never used
+   --> src/corpus_ingest_diagnostic.rs:723:4
+    |
+723 | fn live_on_disk_record_count(book_corpus_dir: &Path) -> u32 {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `equipment_catalog_books` is never used
+  --> src/equipment_catalog.rs:96:8
+   |
+96 | pub fn equipment_catalog_books() -> Vec<&'static str> {
+   |        ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `feat_description_by_exact_name` is never used
+   --> src/feat_catalog.rs:291:8
+    |
+291 | pub fn feat_description_by_exact_name(name: &str) -> Option<String> {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `load_record_rows` is never used
+   --> src/intelligent_item_catalog.rs:378:4
+    |
+378 | fn load_record_rows(repo_root: &Path) -> Vec<RecordRow> {
+    |    ^^^^^^^^^^^^^^^^
+
+warning: function `add_feat_selection_at_root` is never used
+    --> src/pf1_adapter.rs:1436:15
+     |
+1436 | pub(crate) fn add_feat_selection_at_root(
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `add_spell_selection_at_root` is never used
+    --> src/pf1_adapter.rs:1466:15
+     |
+1466 | pub(crate) fn add_spell_selection_at_root(
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `record_and_prepare_spell_selection_at_root` is never used
+    --> src/pf1_adapter.rs:1597:15
+     |
+1597 | pub(crate) fn record_and_prepare_spell_selection_at_root(
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `repo_root` is never used
+   --> src/reference_library_catalog.rs:130:4
+    |
+130 | fn repo_root() -> PathBuf {
+    |    ^^^^^^^^^
+
+warning: struct `ClassLevelDelta` is never constructed
+  --> src/rule_system_adapter.rs:64:12
+   |
+64 | pub struct ClassLevelDelta {
+   |            ^^^^^^^^^^^^^^^
+
+warning: methods `rule_system_id`, `chassis_resolve`, and `level_up` are never used
+  --> src/rule_system_adapter.rs:77:8
+   |
+72 | pub trait RuleSystemAdapter {
+   |           ----------------- methods in this trait
+...
+77 |     fn rule_system_id(&self) -> &'static str;
+   |        ^^^^^^^^^^^^^^
+...
+83 |     fn chassis_resolve(&self, input: &CharacterInput) -> PilotBaseChassisComputation;
+   |        ^^^^^^^^^^^^^^^
+...
+88 |     fn level_up(&self, character: &CharacterInput, deltas: &[ClassLevelDelta]) -> LevelUpPlan;
+   |        ^^^^^^^^
+
+warning: associated constant `ALL` is never used
+  --> src/sf_catalog.rs:49:15
+   |
+48 | impl SfCatalogKind {
+   | ------------------ associated constant in this implementation
+49 |     pub const ALL: [SfCatalogKind; 6] = [
+   |               ^^^
+
+warning: constant `BOOK_CRB` is never used
+  --> src/spell_catalog.rs:92:7
+   |
+92 | const BOOK_CRB: &str = "CRB";
+   |       ^^^^^^^^
+
+warning: constant `BOOK_APG` is never used
+  --> src/spell_catalog.rs:93:7
+   |
+93 | const BOOK_APG: &str = "APG";
+   |       ^^^^^^^^
+
+warning: constant `BOOK_ACG` is never used
+  --> src/spell_catalog.rs:94:7
+   |
+94 | const BOOK_ACG: &str = "ACG";
+   |       ^^^^^^^^
+
+warning: constant `BOOK_ARG` is never used
+  --> src/spell_catalog.rs:95:7
+   |
+95 | const BOOK_ARG: &str = "ARG";
+   |       ^^^^^^^^
+
+warning: constant `BOOK_UI` is never used
+  --> src/spell_catalog.rs:96:7
+   |
+96 | const BOOK_UI: &str = "UI";
+   |       ^^^^^^^
+
+warning: constant `BOOK_UM` is never used
+  --> src/spell_catalog.rs:97:7
+   |
+97 | const BOOK_UM: &str = "UM";
+   |       ^^^^^^^
+
+warning: constant `BOOK_OA` is never used
+  --> src/spell_catalog.rs:98:7
+   |
+98 | const BOOK_OA: &str = "OA";
+   |       ^^^^^^^
+
+warning: constant `BOOK_UC` is never used
+  --> src/spell_catalog.rs:99:7
+   |
+99 | const BOOK_UC: &str = "UC";
+   |       ^^^^^^^
+
+warning: constant `BOOK_ISG` is never used
+   --> src/spell_catalog.rs:100:7
+    |
+100 | const BOOK_ISG: &str = "ISG";
+    |       ^^^^^^^^
+
+warning: constant `BOOK_UW` is never used
+   --> src/spell_catalog.rs:101:7
+    |
+101 | const BOOK_UW: &str = "UW";
+    |       ^^^^^^^
+
+warning: constant `BOOK_AG` is never used
+   --> src/spell_catalog.rs:104:7
+    |
+104 | const BOOK_AG: &str = "AG";
+    |       ^^^^^^^
+
+warning: constant `BOOK_ISF` is never used
+   --> src/spell_catalog.rs:108:7
+    |
+108 | const BOOK_ISF: &str = "ISF";
+    |       ^^^^^^^^
+
+warning: constant `BOOK_ISM` is never used
+   --> src/spell_catalog.rs:112:7
+    |
+112 | const BOOK_ISM: &str = "ISM";
+    |       ^^^^^^^^
+
+warning: constant `BOOK_ISTEM` is never used
+   --> src/spell_catalog.rs:116:7
+    |
+116 | const BOOK_ISTEM: &str = "ISTEM";
+    |       ^^^^^^^^^^
+
+warning: constant `BOOK_HA` is never used
+   --> src/spell_catalog.rs:120:7
+    |
+120 | const BOOK_HA: &str = "HA";
+    |       ^^^^^^^
+
+warning: constant `BOOK_B1` is never used
+   --> src/spell_catalog.rs:124:7
+    |
+124 | const BOOK_B1: &str = "B1";
+    |       ^^^^^^^
+
+warning: constant `BOOK_B4` is never used
+   --> src/spell_catalog.rs:125:7
+    |
+125 | const BOOK_B4: &str = "B4";
+    |       ^^^^^^^
+
+warning: constant `BOOK_BOTD1` is never used
+   --> src/spell_catalog.rs:126:7
+    |
+126 | const BOOK_BOTD1: &str = "BOTD1";
+    |       ^^^^^^^^^^
+
+warning: constant `BOOK_BOTD2` is never used
+   --> src/spell_catalog.rs:127:7
+    |
+127 | const BOOK_BOTD2: &str = "BOTD2";
+    |       ^^^^^^^^^^
+
+warning: constant `BOOK_ISI` is never used
+   --> src/spell_catalog.rs:128:7
+    |
+128 | const BOOK_ISI: &str = "ISI";
+    |       ^^^^^^^^
+
+warning: constant `BOOK_ISR` is never used
+   --> src/spell_catalog.rs:129:7
+    |
+129 | const BOOK_ISR: &str = "ISR";
+    |       ^^^^^^^^
+
+warning: constant `BOOK_ISWG` is never used
+   --> src/spell_catalog.rs:130:7
+    |
+130 | const BOOK_ISWG: &str = "ISWG";
+    |       ^^^^^^^^^
+
+warning: constant `BOOK_MC` is never used
+   --> src/spell_catalog.rs:131:7
+    |
+131 | const BOOK_MC: &str = "MC";
+    |       ^^^^^^^
+
+warning: constant `BOOK_MYTHIC` is never used
+   --> src/spell_catalog.rs:132:7
+    |
+132 | const BOOK_MYTHIC: &str = "MYTHIC";
+    |       ^^^^^^^^^^^
+
+warning: constant `BOOK_UE` is never used
+   --> src/spell_catalog.rs:133:7
+    |
+133 | const BOOK_UE: &str = "UE";
+    |       ^^^^^^^
+
+warning: constant `BOOK_UMWP` is never used
+   --> src/spell_catalog.rs:134:7
+    |
+134 | const BOOK_UMWP: &str = "UMWP";
+    |       ^^^^^^^^^
+
+warning: function `map_crb_entry` is never used
+   --> src/spell_catalog.rs:317:4
+    |
+317 | fn map_crb_entry(entry: &crb::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^^
+
+warning: function `map_apg_entry` is never used
+   --> src/spell_catalog.rs:330:4
+    |
+330 | fn map_apg_entry(entry: &apg::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^^
+
+warning: function `map_acg_entry` is never used
+   --> src/spell_catalog.rs:343:4
+    |
+343 | fn map_acg_entry(entry: &acg::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^^
+
+warning: function `map_arg_entry` is never used
+   --> src/spell_catalog.rs:360:4
+    |
+360 | fn map_arg_entry(entry: &advanced_race_guide::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^^
+
+warning: function `map_um_entry` is never used
+   --> src/spell_catalog.rs:383:4
+    |
+383 | fn map_um_entry(entry: &ultimate_magic::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^
+
+warning: function `map_ui_entry` is never used
+   --> src/spell_catalog.rs:396:4
+    |
+396 | fn map_ui_entry(entry: &ultimate_intrigue::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^
+
+warning: function `map_oa_entry` is never used
+   --> src/spell_catalog.rs:413:4
+    |
+413 | fn map_oa_entry(entry: &occult_adventures::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^
+
+warning: function `map_uc_entry` is never used
+   --> src/spell_catalog.rs:430:4
+    |
+430 | fn map_uc_entry(entry: &ultimate_combat::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^
+
+warning: function `map_isg_entry` is never used
+   --> src/spell_catalog.rs:448:4
+    |
+448 | fn map_isg_entry(entry: &inner_sea_gods::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^^
+
+warning: function `map_uw_entry` is never used
+   --> src/spell_catalog.rs:467:4
+    |
+467 | fn map_uw_entry(entry: &ultimate_wilderness::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^
+
+warning: function `map_ag_entry` is never used
+   --> src/spell_catalog.rs:484:4
+    |
+484 | fn map_ag_entry(entry: &adventurers_guide::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^
+
+warning: function `map_isf_entry` is never used
+   --> src/spell_catalog.rs:503:4
+    |
+503 | fn map_isf_entry(entry: &inner_sea_faiths::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^^
+
+warning: function `map_ism_entry` is never used
+   --> src/spell_catalog.rs:519:4
+    |
+519 | fn map_ism_entry(entry: &inner_sea_magic::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^^
+
+warning: function `map_istem_entry` is never used
+   --> src/spell_catalog.rs:535:4
+    |
+535 | fn map_istem_entry(entry: &inner_sea_temples::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^^^^
+
+warning: function `map_ha_entry` is never used
+   --> src/spell_catalog.rs:552:4
+    |
+552 | fn map_ha_entry(entry: &horror_adventures::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^
+
+warning: function `map_b1_entry` is never used
+   --> src/spell_catalog.rs:568:4
+    |
+568 | fn map_b1_entry(entry: &bestiary::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^
+
+warning: function `map_b4_entry` is never used
+   --> src/spell_catalog.rs:580:4
+    |
+580 | fn map_b4_entry(entry: &bestiary_4::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^
+
+warning: function `map_botd1_entry` is never used
+   --> src/spell_catalog.rs:592:4
+    |
+592 | fn map_botd1_entry(
+    |    ^^^^^^^^^^^^^^^
+
+warning: function `map_botd2_entry` is never used
+   --> src/spell_catalog.rs:606:4
+    |
+606 | fn map_botd2_entry(
+    |    ^^^^^^^^^^^^^^^
+
+warning: function `map_isi_entry` is never used
+   --> src/spell_catalog.rs:620:4
+    |
+620 | fn map_isi_entry(entry: &inner_sea_intrigue::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^^
+
+warning: function `map_isr_entry` is never used
+   --> src/spell_catalog.rs:632:4
+    |
+632 | fn map_isr_entry(entry: &inner_sea_races::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^^
+
+warning: function `map_iswg_entry` is never used
+   --> src/spell_catalog.rs:644:4
+    |
+644 | fn map_iswg_entry(
+    |    ^^^^^^^^^^^^^^
+
+warning: function `map_mc_entry` is never used
+   --> src/spell_catalog.rs:658:4
+    |
+658 | fn map_mc_entry(entry: &monster_codex::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^
+
+warning: function `map_mythic_entry` is never used
+   --> src/spell_catalog.rs:670:4
+    |
+670 | fn map_mythic_entry(
+    |    ^^^^^^^^^^^^^^^^
+
+warning: function `map_ue_entry` is never used
+   --> src/spell_catalog.rs:684:4
+    |
+684 | fn map_ue_entry(entry: &ultimate_equipment::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^
+
+warning: function `map_umwp_entry` is never used
+   --> src/spell_catalog.rs:696:4
+    |
+696 | fn map_umwp_entry(
+    |    ^^^^^^^^^^^^^^
+
+warning: `codex-desktop` (bin "codex-desktop") generated 78 warnings (run `cargo fix --bin "codex-desktop" -p codex-desktop` to apply 2 suggestions)
+    Finished `test` profile [optimized] target(s) in 39.64s
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc45-engine/debug/deps/codex_desktop-0679d40e62205c01)
+
+running 86 tests
+test print::blocks::print_pf_blocks::print_pf_blocks_a_row_left_open_or_out_of_order_is_refused ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_absent_sections_print_the_first_time_three ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_a_left_behind_item_is_owned_with_no_weight ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_a_place_past_the_grid_is_refused ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_abilities_print_six_boxes_with_write_in_cells ... ok
+test print::blocks::print_pf_blocks::per_copy_weapon_rows_one_per_kind_unchanged ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_an_override_tag_prints_on_what_it_let_in ... ok
+test print::blocks::print_pf_blocks::per_copy_weapon_rows_two_longswords_print_their_own_dice ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_bio_prints_the_bio_and_the_campaigns_description ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_bio_prints_every_detail_then_notes_then_ruled_lines ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_a_grants_note_prints_on_the_math_row_of_the_number_it_changed has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_a_table_line_keeps_its_words_on_its_page has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_campaign_prints_names_or_a_blank_line ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_conditional_bonuses_overflow_continues_on_page_two ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_damage_reduction_prints_as_the_defense_tab_shows_it ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_a_grants_note_prints_on_the_math_row_of_the_number_it_changed ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_armor_class_prints_every_part_from_the_engine has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_custom_record_and_rest_override_print_their_markdown ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_chosen_abilities_per_subtab_print_under_each_heading ... FAILED
+test print::blocks::print_pf_blocks::print_pf_blocks_a_table_line_keeps_its_words_on_its_page ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_class_features_print_in_two_columns has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_conditional_bonuses_box_lists_every_conditional has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_armor_class_prints_every_part_from_the_engine ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_every_look_has_its_template ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_conditional_bonuses_box_lists_every_conditional ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_class_features_print_in_two_columns ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_each_section_starts_a_page_under_its_title ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_each_option_adds_pages has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_each_section_is_a_list has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_every_ranked_skill_prints_the_load_responses_total ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_every_pf_block_id_is_in_the_shared_vocabulary ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_every_block_heading_prints_in_layout_order has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_every_class_features_panel_row_prints_its_label_and_value has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_gear_ammunition_boxes_only_under_projectile_weapons ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_every_class_features_panel_row_prints_its_label_and_value ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_every_skills_panel_total_prints_ranked_or_not ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_gear_capacity_override_hides_the_flag ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_each_option_adds_pages ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_gear_nests_container_contents ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_every_block_heading_prints_in_layout_order ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_feats_print_name_target_and_text has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_gear_renamed_copy_prints_its_base_name ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_gear_stacks_a_filled_container_prints_apart ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_each_section_is_a_list ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_gear_prints_the_active_set_by_location ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_gear_properties ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_gear_stacks_and_created_items ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_gate_stocked_set_prints_by_location has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_feats_print_name_target_and_text ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_gear_stacks_empty_containers_print_one_line ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_gear_weapons_in_hand_then_carried_then_unarmed ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_money_size_and_vision_print_as_the_sheet_shows_them ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_math_pages_print_without_the_main_sheet ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_no_section_is_refused ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_gate_stocked_set_prints_by_location ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_notes_and_biography_print_their_markdown ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_money_prints_four_coin_boxes ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_no_identity_block_before_the_bio ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_inventory_starts_on_a_new_page has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_languages_print_a_comma_list_and_write_in_lines has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_math_pages_print_every_page_one_breakdown has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_page1_conditional_box_has_no_ruled_lines ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_inventory_starts_on_a_new_page ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_page1_no_portrait_prints_the_system_logo_never_the_word ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_languages_print_a_comma_list_and_write_in_lines ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_math_pages_print_every_page_one_breakdown ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_page1_portrait_prints_the_stored_image ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_page1_resistances_precede_conditional_bonuses ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_notes_section_prints_only_when_ticked has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_page1_every_section_title_is_a_filled_box has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_page1_every_section_title_is_a_filled_box ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_notes_section_prints_only_when_ticked ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_page1_skills_alternate_rows_shaded has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_page_one_names_the_campaign_without_the_bio_section ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_page1_speed_is_a_2x2_with_climb_dash has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_page1_speed_is_a_2x2_with_climb_dash ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_page1_weapons_has_no_blank_rows has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_page_one_carries_no_section_title has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_page1_skills_alternate_rows_shaded ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_page_one_follows_the_round_two_grid has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_page_one_holds_the_step_one_blocks_on_both_papers has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_page_one_carries_no_section_title ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_page_one_opens_with_the_portrait_and_name_campaign ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_page1_weapons_has_no_blank_rows ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_page_one_follows_the_round_two_grid ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_page_one_lists_continue_on_page_two_and_no_block_leaves has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_ranks_with_no_panel_total_print_their_words ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_rest_prints_the_wizard_elf_rows_after_the_bio_page_and_the_override_instead ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_page_one_prints_totals_only has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_page_one_lists_continue_on_page_two_and_no_block_leaves ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_page_one_stays_whole_with_a_bought_weapon_and_ring_with_no_ranks_and_for_elowen has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_progression_prints_each_level has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_save_notes_print_under_the_saves ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_page_one_prints_totals_only ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_seven_languages_print_whole_under_the_portrait ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_resistances_print_boxes_and_values has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_page_one_holds_the_step_one_blocks_on_both_papers ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_show_the_math_prints_every_derivation_and_names_the_rest ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_page_one_stays_whole_with_a_bought_weapon_and_ring_with_no_ranks_and_for_elowen ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_skills_print_every_panel_row_in_one_column has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_spellbook_prints_card_entries ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_skills_print_one_line_each_with_name_and_total has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_progression_prints_each_level ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_spellbook_prints_each_known_spells_full_text ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_speed_prints_land_swim_fly_boxes has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_skills_print_every_panel_row_in_one_column ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_the_blocks_print_the_values_the_response_holds ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_square_block_prints_hp_initiative_encumbrance_and_conditions ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_skills_print_one_line_each_with_name_and_total ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_weapon_line_prints_the_range_improved_critical_doubles ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_speed_prints_land_swim_fly_boxes ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_square_block_prints_the_engine_notes ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_spells_print_used_boxes_per_level has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_spells_print_used_boxes_per_level ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_the_split_combat_blocks_print_the_same_values has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_the_split_combat_blocks_print_the_same_values ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_weapons_print_as_one_table has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_resistances_print_boxes_and_values ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_weapons_print_as_one_table ... ok
+
+failures:
+
+---- print::blocks::print_pf_blocks::print_pf_blocks_chosen_abilities_per_subtab_print_under_each_heading stdout ----
+
+thread 'print::blocks::print_pf_blocks::print_pf_blocks_chosen_abilities_per_subtab_print_under_each_heading' (2893151) panicked at src/print/blocks/print_pf_blocks.rs:3982:5:
+assertion `left == right` failed: each pick under its sub-tab's heading, the empty sub-tabs left out
+  left: ["Class Features", "Assault Leader", "Befuddling Strike", "Bleeding Attack", "Favored Class Bonus", "Rogue", "Bonus Hit Point (level 1)", "Traits picks", "Background picks", "Class Features picks"]
+ right: ["Class Features", "Assault Leader", "Befuddling Strike", "Bleeding Attack", "Favored Class Bonus", "Rogue", "Bonus Hit Point (level 1)"]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    print::blocks::print_pf_blocks::print_pf_blocks_chosen_abilities_per_subtab_print_under_each_heading
+
+test result: FAILED. 85 passed; 1 failed; 0 ignored; 0 measured; 1448 filtered out; finished in 578.92s
+
+error: test failed, to rerun pass `--bin codex-desktop`
+EXIT 101

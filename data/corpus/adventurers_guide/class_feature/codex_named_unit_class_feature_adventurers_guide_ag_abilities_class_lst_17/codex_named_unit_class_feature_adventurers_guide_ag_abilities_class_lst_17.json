@@ -10,7 +10,7 @@
     "raw_tokens": [
       {
         "key": "KEY",
-        "value": "[redacted PI]"
+        "value": "Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_17)"
       },
       {
         "key": "CATEGORY",
@@ -18,15 +18,15 @@
       },
       {
         "key": "TYPE",
-        "value": "[redacted PI]"
+        "value": "codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_17FeatChoice"
       },
       {
         "key": "PREABILITY",
-        "value": "[redacted PI]"
+        "value": "1,CATEGORY=FEAT,Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_17)"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "FEAT|AUTOMATIC|Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_17)"
       }
     ]
   },

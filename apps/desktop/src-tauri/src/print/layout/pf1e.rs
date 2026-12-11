@@ -110,9 +110,11 @@ pub fn layout(sources: &SheetSources) -> SheetDocument {
         let Some((id, words)) = title.filter(|_| ticked.has(*box_)) else { continue };
         let blocks = if *box_ == Section::Math {
             // The breakdowns (E3.5) are built from the sources, not from page 1's printed blocks; the
-            // derivation lines then follow, in two columns (the `math` look).
+            // derivation lines then follow, in two columns (the `math` look), with the Abilities
+            // sub-tabs' pick counts, which print here only (E2.7).
             let mut math = blocks::breakdowns(sources);
-            math.push(blocks::math(&sheet).in_look(Look::Math).with_id("math"));
+            let lines: Vec<SheetBlock> = sheet.iter().cloned().chain([blocks::pick_counts(sources)]).collect();
+            math.push(blocks::math(&lines).in_look(Look::Math).with_id("math"));
             math
         } else {
             placed(list)

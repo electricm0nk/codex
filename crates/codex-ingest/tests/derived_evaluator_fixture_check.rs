@@ -246,7 +246,7 @@ fn reference_bonus_stat(field: &str) -> Option<(Vec<String>, i16)> {
 
 /// The PCGen checkout's `data/` root: `PCGEN_CORPUS_ROOT`, else the repo-wide
 /// convention `$HOME/workspace/repos/pcgen/data` (operator ruling recorded in
-/// `tests/no_foreign_home_paths.rs` — resolved through `$HOME` at run time,
+/// `tests/source_audits/no_foreign_home_paths.rs` — resolved through `$HOME` at run time,
 /// never written as a literal).
 fn pcgen_data_root() -> Option<PathBuf> {
     if let Ok(root) = std::env::var("PCGEN_CORPUS_ROOT") {

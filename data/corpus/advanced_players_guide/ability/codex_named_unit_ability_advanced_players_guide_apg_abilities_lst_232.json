@@ -8,7 +8,7 @@
     "raw_tokens": [
       {
         "key": "KEY",
-        "value": "[redacted PI]"
+        "value": "Codex-Named Unit (ability_advanced_players_guide_apg_abilities_lst_232)"
       },
       {
         "key": "CATEGORY",
@@ -16,11 +16,11 @@
       },
       {
         "key": "TYPE",
-        "value": "[redacted PI]"
+        "value": "Trait.ReligionTrait"
       },
       {
         "key": "PREMULT",
-        "value": "[redacted PI]"
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Codex-Named Unit (ability_advanced_players_guide_apg_abilities_lst_232)],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.ReligionTrait]"
       },
       {
         "key": "DESC",
@@ -28,7 +28,7 @@
       },
       {
         "key": "BONUS",
-        "value": "[redacted PI]"
+        "value": "SKILL|Diplomacy|2|TYPE=Trait"
       },
       {
         "key": "SOURCEPAGE",

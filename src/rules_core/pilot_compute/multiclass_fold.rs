@@ -1,4 +1,4 @@
-//! SD-36 Epic F3b (`docs/release/SD-36-consolidation/epic-f-class-completion.md` §5):
+//! SD-36 Epic F3b (`docs/stc/stc-36-consolidation/epic-f-class-completion.md` §5):
 //! the multiclass gate and fold for EVERY class with a chassis -- one mechanical rule,
 //! no class named.
 //!
@@ -344,7 +344,7 @@ pub(crate) fn member_base_attack_bonus(
 /// classes give adds to it (the fold's total BAB minus this class's own). Monk's Flurry of Blows
 /// (CRB p.57): "the monk's base attack bonus from monk levels is equal to her monk level", and
 /// BAB from other classes adds. Classification of every class line that speaks of a base attack
-/// bonus: `tests/sd36_f3_polish.rs::p1_scan_every_class_line_that_speaks_of_a_base_attack_bonus_is_classified`.
+/// bonus: `tests/class_levels/multiclass_sheet_line_details.rs::p1_scan_every_class_line_that_speaks_of_a_base_attack_bonus_is_classified`.
 pub(crate) const LINES_READING_CHARACTER_BAB: &[&str] = &["class_chassis.monk.flurry_of_blows_attack_bonus"];
 
 /// `explanation` (a [`LINES_READING_CHARACTER_BAB`] line from a class's isolated run) with the
@@ -802,6 +802,78 @@ mod tests {
         match multiclass_member(&fixture, &level) {
             Err(d) => assert_eq!(d.id, SAVE_SHAPE_UNKNOWN, "{d:?}"),
             Ok(_) => panic!("unchained_rogue must not fold without a save source"),
+        }
+    }
+
+    /// The member census: every census class at each level 1 to 20, as one member of a
+    /// two-class mix beside a base partner that joins (Fighter 1; Rogue 1 for Fighter), asked of
+    /// `multiclass_mix_rejections`. One row per (class, level), joining or not, with each reason.
+    /// A level above the class's own `max_level` has no row and is rejected by design; the
+    /// `ceiling` column says which. The partner is a base class, so the all-prestige rule cannot
+    /// fire here: its count is printed and is 0 by construction. Set `MULTICLASS_MEMBERS_OUT` to
+    /// write the TSV.
+    #[test]
+    #[ignore = "slow"]
+    fn every_census_class_at_levels_1_to_20_is_asked_whether_it_joins_a_two_class_mix() {
+        let reasons = [
+            MULTICLASS_CLASS_UNSUPPORTED,
+            SAVE_SHAPE_UNKNOWN,
+            SAVE_SHAPE_DEGRADED,
+            SAVE_SHAPE_UNRECOGNIZED,
+            PRESTIGE_REQUIRES_BASE_CLASS_LEVELS_DIAGNOSTIC_ID,
+        ];
+        let fixture = crate::rules_core::class_census::load_sweep_fixture().expect("fixture");
+        let census = crate::rules_core::class_census::census();
+        let mut counts: BTreeMap<(&str, bool), usize> = BTreeMap::new();
+        let (mut pairs, mut joins) = (0usize, 0usize);
+        let mut rows = vec!["class_id\tfamily\tprestige\tmax_level\tlevel\tceiling\tpartner\tstatus\treason\tmessage".to_owned()];
+        for (class_id, entry) in &census {
+            let partner = if class_id == "class:fighter" { "class:rogue" } else { "class:fighter" };
+            let partner_level = CharacterClassLevel { class_id: partner.to_owned(), level: 1 };
+            assert!(multiclass_member(&fixture, &partner_level).is_ok(), "partner {partner} must join");
+            for level in 1..=20u8 {
+                pairs += 1;
+                let within = level <= entry.max_level;
+                let mut input = fixture.clone();
+                input.chosen.class_levels =
+                    vec![CharacterClassLevel { class_id: class_id.clone(), level }, partner_level.clone()];
+                let rejections = multiclass_mix_rejections(&input);
+                assert_eq!(is_supported_multiclass_mix(&input), rejections.is_empty(), "{class_id} {level}");
+                let head = format!(
+                    "{class_id}\t{:?}\t{}\t{}\t{level}\t{}\t{partner} 1",
+                    entry.family,
+                    entry.is_prestige,
+                    entry.max_level,
+                    if within { "within" } else { "above" }
+                );
+                if rejections.is_empty() {
+                    joins += 1;
+                    rows.push(format!("{head}\tjoins\t-\t-"));
+                }
+                for d in &rejections {
+                    let reason = reasons
+                        .into_iter()
+                        .find(|r| *r == d.id)
+                        .unwrap_or_else(|| panic!("{class_id} {level}: unnamed reason {d:?}"));
+                    *counts.entry((reason, within)).or_default() += 1;
+                    rows.push(format!("{head}\trejected\t{reason}\t{}", d.message.replace(['\t', '\n'], " ")));
+                }
+            }
+        }
+        let mut summary = vec![format!("# total\tpairs={pairs}\tclasses={}\tlevels=1..=20\tjoins={joins}", census.len())];
+        for reason in reasons {
+            let within = counts.get(&(reason, true)).copied().unwrap_or(0);
+            let above = counts.get(&(reason, false)).copied().unwrap_or(0);
+            summary.push(format!("# count\t{reason}\t{}\twithin_max_level={within}\tabove_max_level={above}", within + above));
+        }
+        println!("{}", summary.join("\n"));
+        for class_id in ["class:skald", "class:shifter"] {
+            assert!(rows.iter().any(|row| row.starts_with(&format!("{class_id}\t"))), "{class_id} has no row");
+        }
+        assert_eq!(pairs, census.len() * 20);
+        if let Ok(out) = std::env::var("MULTICLASS_MEMBERS_OUT") {
+            rows.extend(summary);
+            std::fs::write(&out, rows.join("\n") + "\n").unwrap_or_else(|e| panic!("{out}: {e}"));
         }
     }
 }

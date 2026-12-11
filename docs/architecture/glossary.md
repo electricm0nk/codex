@@ -99,7 +99,7 @@ states (census-only by ruling). Each class not offered carries a `roster_reason`
 The state a bundle (or one of its epics) reaches when every acceptance criterion is done, its
 architecture docs are refreshed, graphify has run against the final tree, its PR is open and
 merged, and its worktree/branches are swept — a fixed, sequential pipeline, never a partial
-subset. See `docs/release/<bundle>/workflow-instruction.md §11` for the exact steps a given
+subset. See `docs/stc/<bundle>/workflow-instruction.md §11` for the exact steps a given
 bundle runs, and [README.md](./README.md) §Maintenance contract for what architecture-docs closure
 specifically requires.
 
@@ -176,7 +176,7 @@ The directory the rules crate joins every runtime data path onto (`data/sheet_ru
 
 ## Denominator gate
 
-`scripts/denominator_gate.py --check` (`verify.sh` stage `denominator-gate`) — fails a bundle's
+Archived in STC-44 (`archived-tests/scripts/denominator_gate.py`; no `verify.sh` stage runs it). It failed a bundle's
 own headline docs and receipts if a line states a bare percentage without a same-line denominator
 marker ("of N", "N/M", "out of N"). Exists because a **true number over the wrong population** is
 the costliest error shape this program has recorded — it survives review because it is not false.
@@ -195,7 +195,7 @@ Distinct from the corpus classifier's unrelated "consumer-delta probe" heuristic
 
 A named subdivision of an SD-N bundle (e.g. "Epic A — PCGen wall", "Epic C1 — source-side
 refactor"), each with its own acceptance criteria in that bundle's `epic-breakdown.md`. See
-[README.md](./README.md) and any `docs/release/<bundle>/epic-breakdown.md`.
+[README.md](./README.md) and any `docs/stc/<bundle>/epic-breakdown.md`.
 
 ## Equipment set
 
@@ -213,7 +213,7 @@ doctrine" and [conventions.md](./conventions.md) §"Fail-honest computation".
 
 ## Figure-provenance
 
-`scripts/denominator_gate.py --check-provenance` (`verify.sh` stage `figure-provenance`) — a
+Archived in STC-44 with the denominator gate (`--check-provenance`; no `verify.sh` stage runs it). It was a
 **different check from `--check`** (the denominator gate above): it enforces that every figure in
 a "Figures + their re-derive commands" section carries its own re-derive command on its own line.
 See `AGENTS.md` rule 9 and [testing.md](./testing.md).
@@ -249,7 +249,7 @@ set (`sf_defense::held`), so a total on the sheet is the number the package's ow
 
 ## Kanban
 
-`docs/release/<bundle>/kanban.md` — the per-bundle task board tracking each epic/criterion's
+`docs/stc/<bundle>/kanban.md` — the per-bundle task board tracking each epic/criterion's
 dispatch status (READY, blocked, complete). Read alongside `workflow-instruction.md`, not a
 substitute for it.
 
@@ -279,8 +279,8 @@ A letter naming WHY a converted reference did not resolve, so a remainder is nam
 "the rest": A child category with a converted target, B child category with an unconverted target,
 D plain category with a converted target the resolver still misses, E target in a book not
 ingested, F target found nowhere; G/H/N name closure-defect causes in the proficiency reader's
-remainder. Re-derive with `docs/release/SD-36-consolidation/artifacts/epic-f/scripts/unres2.py`;
-open rows are in `docs/release/SD-36-consolidation/forward-scope-register.md`.
+remainder. Re-derive with `docs/stc/stc-36-consolidation/artifacts/epic-f/scripts/unres2.py`;
+open rows are in `docs/stc/stc-36-consolidation/forward-scope-register.md`.
 
 ## Oracle
 
@@ -314,7 +314,7 @@ call sites (`pilot_compute::...`) did not change. See [rules-engine.md](./rules-
 A **presence gate** checks that something exists or was attempted (a field is non-null, a stage
 ran); a **correctness gate** checks the value itself is right. "Every gate this program has built
 so far checks presence... a wrong computed number looks exactly like a right one"
-(`docs/release/SD-33-computed-value-verification/README.md`) — the distinction this program built
+(`docs/stc/stc-33-computed-value-verification/README.md`) — the distinction this program built
 `denominator-gate`/`figure-provenance` and the derived-evaluator fixture seam to close. See
 [testing.md](./testing.md).
 
@@ -346,7 +346,7 @@ engine, which still reads only the saved input.
 
 Three distinct senses, disambiguated by context:
 1. **Cycle receipt** — a per-criterion markdown proof file under
-   `docs/release/<bundle>/artifacts/<epic>/<criterion>_cycle_receipt.md`, following the schema in
+   `docs/stc/<bundle>/artifacts/<epic>/<criterion>_cycle_receipt.md`, following the schema in
    `docs/governance/workflow-instruction-template.md §7`.
 2. **`PilotHeadlessReceipt`/`PilotReceipt`** — the rules-engine's own computed-value struct
    (`build_pilot_headless_receipt`, `contract.rs::to_pilot_receipt`), carrying a `Computed`/
@@ -356,7 +356,7 @@ Three distinct senses, disambiguated by context:
 
 ## Release-notes pointer
 
-`docs/release/current-release.json` (`{"tranche": N, "notes_path": "docs/release/<spec-dir>/release-notes.md"}`): the only thing that tells the publish workflow which notes to ship. `tools/release/resolve_release_notes.py` reads it and fails when it disagrees with the app's tranche or names placeholder notes. See [release-pipeline.md](./release-pipeline.md) §How the release notes are chosen.
+`docs/stc/current-release.json` (`{"tranche": N, "notes_path": "docs/stc/<package-dir>/release-notes.md"}`): the only thing that tells the publish workflow which notes to ship. `tools/release/resolve_release_notes.py` reads it and fails when it disagrees with the app's tranche or names placeholder notes. See [release-pipeline.md](./release-pipeline.md) §How the release notes are chosen.
 
 ## Residue gate
 
@@ -415,7 +415,7 @@ See [rules-data-tables.md](./rules-data-tables.md).
 ## SD-NN (Spec Domain)
 
 One numbered release bundle (e.g. SD-35, SD-36) — the unit of planning, dispatch, and closure this
-whole program is organized around. Its full package lives at `docs/release/<bundle>/`. See
+whole program is organized around. Its full package lives at `docs/stc/<bundle>/`. See
 [README.md](./README.md) and [getting-started.md](./getting-started.md) §"Pointers".
 
 ## `_settled` bundle
@@ -437,11 +437,11 @@ special abilities and override flag are one row with a piece `quantity`
 
 The assertion the multiclass negative controls make since SD-36 F3d: a mix's receipt status equals
 the class-alone status, and its claim-blocking set (re-scope stripped) equals the class-alone set.
-See [testing.md](./testing.md) and `docs/release/SD-36-consolidation/decisions.md` §14.2.
+See [testing.md](./testing.md) and `docs/stc/stc-36-consolidation/decisions.md` §14.2.
 
 ## STC package
 
-The standard chassis every `docs/release/<bundle>/` folder follows: `scope-draft.md`,
+The standard chassis every `docs/stc/<bundle>/` folder follows: `scope-draft.md`,
 `decisions.md`, `epic-breakdown.md`, `technical-design.md`, `workflow-instruction.md`,
 `progress.md`, `receipts.md`, `release-notes.md`, and a per-cycle `artifacts/` directory — see
 `docs/release/README.md`'s `layout_rule` and `docs/governance/STC-Skill-Creation.md`. **Not
@@ -454,7 +454,7 @@ for this chassis shape, not as an expansion this doc can confirm.
 The gate every converter change passes: regenerate the sheet-rule package into a scratch directory,
 diff it against the committed package field by field, and require every delta to fall in a pinned
 delta class, with records unmoved and planted mutations failing
-(`docs/release/SD-36-consolidation/artifacts/epic-f/scripts/structural_diff.py`). See
+(`docs/stc/stc-36-consolidation/artifacts/epic-f/scripts/structural_diff.py`). See
 [testing.md](./testing.md).
 
 ## Tranche

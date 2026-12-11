@@ -1,0 +1,5 @@
+id	value	parts	parts_name_the_bound
+add	15	6 + Nerve 10; Lamplighter +5	n/a
+add-with-cap-that-binds	12	6 + Nerve 10; Lamplighter +5; cap 12	yes
+add-with-minimum-that-binds	6	6 + Nerve 10; Lamplighter -8; minimum 6	yes
+two-sets	7	6 + Nerve 10; Lamplighter = 7	yes

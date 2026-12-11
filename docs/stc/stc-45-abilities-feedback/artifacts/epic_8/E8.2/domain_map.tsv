@@ -1,0 +1,952 @@
+table	key	domain	level
+crb/spell_list/SPELL_LIST	Aid	Luck	2
+crb/spell_list/SPELL_LIST	Aid	Curse Subdomain	2
+crb/spell_list/SPELL_LIST	Aid	Tactics Subdomain	2
+crb/spell_list/SPELL_LIST	Air Walk	Air	4
+crb/spell_list/SPELL_LIST	Air Walk	Wind Subdomain	4
+crb/spell_list/SPELL_LIST	Animal Shapes	Animal	7
+crb/spell_list/SPELL_LIST	Animal Shapes	Feather Subdomain	7
+crb/spell_list/SPELL_LIST	Animal Shapes	Fur Subdomain	7
+crb/spell_list/SPELL_LIST	Animate Dead	Death	3
+crb/spell_list/SPELL_LIST	Animate Dead	Undead Subdomain	3
+crb/spell_list/SPELL_LIST	Animate Dead	Souls Subdomain	3
+crb/spell_list/SPELL_LIST	Animate Objects	Chaos	6
+crb/spell_list/SPELL_LIST	Animate Plants	Plant	7
+crb/spell_list/SPELL_LIST	Animate Plants	Decay Subdomain	7
+crb/spell_list/SPELL_LIST	Animate Plants	Growth Subdomain	7
+crb/spell_list/SPELL_LIST	Animate Rope	Artifice	1
+crb/spell_list/SPELL_LIST	Animate Rope	Construct Subdomain	1
+crb/spell_list/SPELL_LIST	Antilife Shell	Animal	6
+crb/spell_list/SPELL_LIST	Antilife Shell	Fur Subdomain	6
+crb/spell_list/SPELL_LIST	Antilife Shell	Souls Subdomain	6
+crb/spell_list/SPELL_LIST	Antimagic Field	Magic	6
+crb/spell_list/SPELL_LIST	Antimagic Field	Protection	6
+crb/spell_list/SPELL_LIST	Antimagic Field	Divine Subdomain	6
+crb/spell_list/SPELL_LIST	Antimagic Field	Defense Subdomain	6
+crb/spell_list/SPELL_LIST	Antimagic Field	Purity Subdomain	6
+crb/spell_list/SPELL_LIST	Astral Projection	Travel	9
+crb/spell_list/SPELL_LIST	Barkskin	Plant	2
+crb/spell_list/SPELL_LIST	Barkskin	Decay Subdomain	2
+crb/spell_list/SPELL_LIST	Barkskin	Growth Subdomain	2
+crb/spell_list/SPELL_LIST	Barkskin	Defense Subdomain	2
+crb/spell_list/SPELL_LIST	Blade Barrier	Good	6
+crb/spell_list/SPELL_LIST	Blade Barrier	War	6
+crb/spell_list/SPELL_LIST	Blade Barrier	Azata Subdomain (Good)	6
+crb/spell_list/SPELL_LIST	Blade Barrier	Blood Subdomain	6
+crb/spell_list/SPELL_LIST	Blade Barrier	Tactics Subdomain	6
+crb/spell_list/SPELL_LIST	Blasphemy	Evil	7
+crb/spell_list/SPELL_LIST	Blasphemy	Daemon Subdomain	7
+crb/spell_list/SPELL_LIST	Blasphemy	Demon Subdomain (Evil)	7
+crb/spell_list/SPELL_LIST	Blasphemy	Devil Subdomain (Evil)	7
+crb/spell_list/SPELL_LIST	Bless	Community	1
+crb/spell_list/SPELL_LIST	Bless	Family Subdomain	1
+crb/spell_list/SPELL_LIST	Bless	Leadership Subdomain	1
+crb/spell_list/SPELL_LIST	Bless	Resolve Subdomain	1
+crb/spell_list/SPELL_LIST	Bless Weapon	Glory	2
+crb/spell_list/SPELL_LIST	Bless Weapon	Heroism Subdomain	2
+crb/spell_list/SPELL_LIST	Break Enchantment	Liberation	5
+crb/spell_list/SPELL_LIST	Break Enchantment	Luck	5
+crb/spell_list/SPELL_LIST	Break Enchantment	Restoration Subdomain	5
+crb/spell_list/SPELL_LIST	Break Enchantment	Revolution Subdomain	5
+crb/spell_list/SPELL_LIST	Break Enchantment	Curse Subdomain	5
+crb/spell_list/SPELL_LIST	Break Enchantment	Fate Subdomain	5
+crb/spell_list/SPELL_LIST	Breath of Life	Healing	5
+crb/spell_list/SPELL_LIST	Bull's Strength	Strength	2
+crb/spell_list/SPELL_LIST	Bull's Strength	Rage Subdomain	2
+crb/spell_list/SPELL_LIST	Bull's Strength	Ferocity Subdomain	2
+crb/spell_list/SPELL_LIST	Bull's Strength	Resolve Subdomain	2
+crb/spell_list/SPELL_LIST	Burning Hands	Fire	1
+crb/spell_list/SPELL_LIST	Burning Hands	Ash Subdomain	1
+crb/spell_list/SPELL_LIST	Burning Hands	Smoke Subdomain	1
+crb/spell_list/SPELL_LIST	Call Lightning	Weather	3
+crb/spell_list/SPELL_LIST	Call Lightning	Catastrophe Subdomain	3
+crb/spell_list/SPELL_LIST	Call Lightning	Seasons Subdomain	3
+crb/spell_list/SPELL_LIST	Call Lightning	Storms Subdomain	3
+crb/spell_list/SPELL_LIST	Calm Animals	Animal	1
+crb/spell_list/SPELL_LIST	Calm Animals	Feather Subdomain	1
+crb/spell_list/SPELL_LIST	Calm Emotions	Charm	2
+crb/spell_list/SPELL_LIST	Calm Emotions	Family Subdomain	2
+crb/spell_list/SPELL_LIST	Cause Fear	Death	1
+crb/spell_list/SPELL_LIST	Cause Fear	Murder Subdomain	1
+crb/spell_list/SPELL_LIST	Cause Fear	Undead Subdomain	1
+crb/spell_list/SPELL_LIST	Cause Fear	Daemon Subdomain	1
+crb/spell_list/SPELL_LIST	Chain Lightning	Air	6
+crb/spell_list/SPELL_LIST	Chain Lightning	Cloud Subdomain	6
+crb/spell_list/SPELL_LIST	Chaos Hammer	Chaos	4
+crb/spell_list/SPELL_LIST	Chaos Hammer	Azata Subdomain (Chaos)	4
+crb/spell_list/SPELL_LIST	Chaos Hammer	Demon Subdomain (Chaos)	4
+crb/spell_list/SPELL_LIST	Chaos Hammer	Protean Subdomain	4
+crb/spell_list/SPELL_LIST	Charm Monster	Charm	5
+crb/spell_list/SPELL_LIST	Charm Monster	Love Subdomain	5
+crb/spell_list/SPELL_LIST	Charm Monster	Lust Subdomain	5
+crb/spell_list/SPELL_LIST	Charm Person	Charm	1
+crb/spell_list/SPELL_LIST	Charm Person	Love Subdomain	1
+crb/spell_list/SPELL_LIST	Charm Person	Lust Subdomain	1
+crb/spell_list/SPELL_LIST	Clenched Fist	Strength	8
+crb/spell_list/SPELL_LIST	Clenched Fist	Ferocity Subdomain	8
+crb/spell_list/SPELL_LIST	Clenched Fist	Resolve Subdomain	8
+crb/spell_list/SPELL_LIST	Cloak of Chaos	Chaos	8
+crb/spell_list/SPELL_LIST	Cloak of Chaos	Azata Subdomain (Chaos)	8
+crb/spell_list/SPELL_LIST	Cloak of Chaos	Demon Subdomain (Chaos)	8
+crb/spell_list/SPELL_LIST	Cloak of Chaos	Protean Subdomain	8
+crb/spell_list/SPELL_LIST	Command (Greater)	Nobility	5
+crb/spell_list/SPELL_LIST	Command (Greater)	Inevitable Subdomain	5
+crb/spell_list/SPELL_LIST	Command (Greater)	Leadership Subdomain	5
+crb/spell_list/SPELL_LIST	Command (Greater)	Martyr Subdomain	5
+crb/spell_list/SPELL_LIST	Command (Greater)	Tactics Subdomain	5
+crb/spell_list/SPELL_LIST	Command Plants	Plant	4
+crb/spell_list/SPELL_LIST	Command Plants	Growth Subdomain	4
+crb/spell_list/SPELL_LIST	Comprehend Languages	Knowledge	1
+crb/spell_list/SPELL_LIST	Comprehend Languages	Memory Subdomain	1
+crb/spell_list/SPELL_LIST	Comprehend Languages	Thought Subdomain	1
+crb/spell_list/SPELL_LIST	Comprehend Languages	Language Subdomain	1
+crb/spell_list/SPELL_LIST	Cone of Cold	Water	6
+crb/spell_list/SPELL_LIST	Cone of Cold	Ice Subdomain	6
+crb/spell_list/SPELL_LIST	Cone of Cold	Oceans Subdomain	6
+crb/spell_list/SPELL_LIST	Confusion	Madness	4
+crb/spell_list/SPELL_LIST	Confusion	Trickery	4
+crb/spell_list/SPELL_LIST	Confusion	Lust Subdomain	4
+crb/spell_list/SPELL_LIST	Confusion	Deception Subdomain	4
+crb/spell_list/SPELL_LIST	Confusion	Thievery Subdomain	4
+crb/spell_list/SPELL_LIST	Confusion (Lesser)	Madness	1
+crb/spell_list/SPELL_LIST	Confusion (Lesser)	Protean Subdomain	1
+crb/spell_list/SPELL_LIST	Confusion (Lesser)	Insanity Subdomain	1
+crb/spell_list/SPELL_LIST	Confusion (Lesser)	Nightmare Subdomain	1
+crb/spell_list/SPELL_LIST	Control Plants	Plant	8
+crb/spell_list/SPELL_LIST	Control Plants	Decay Subdomain	8
+crb/spell_list/SPELL_LIST	Control Plants	Growth Subdomain	8
+crb/spell_list/SPELL_LIST	Control Water	Water	4
+crb/spell_list/SPELL_LIST	Control Water	Ice Subdomain	4
+crb/spell_list/SPELL_LIST	Control Water	Oceans Subdomain	4
+crb/spell_list/SPELL_LIST	Control Weather	Weather	7
+crb/spell_list/SPELL_LIST	Control Weather	Catastrophe Subdomain	7
+crb/spell_list/SPELL_LIST	Control Weather	Seasons Subdomain	7
+crb/spell_list/SPELL_LIST	Control Weather	Storms Subdomain	7
+crb/spell_list/SPELL_LIST	Control Winds	Air	5
+crb/spell_list/SPELL_LIST	Control Winds	Weather	6
+crb/spell_list/SPELL_LIST	Control Winds	Cloud Subdomain	5
+crb/spell_list/SPELL_LIST	Control Winds	Wind Subdomain	5
+crb/spell_list/SPELL_LIST	Control Winds	Seasons Subdomain	6
+crb/spell_list/SPELL_LIST	Create Greater Undead	Death	8
+crb/spell_list/SPELL_LIST	Create Greater Undead	Murder Subdomain	8
+crb/spell_list/SPELL_LIST	Create Greater Undead	Undead Subdomain	8
+crb/spell_list/SPELL_LIST	Create Undead	Death	6
+crb/spell_list/SPELL_LIST	Create Undead	Evil	6
+crb/spell_list/SPELL_LIST	Create Undead	Murder Subdomain	6
+crb/spell_list/SPELL_LIST	Create Undead	Undead Subdomain	6
+crb/spell_list/SPELL_LIST	Crushing Hand	Strength	9
+crb/spell_list/SPELL_LIST	Crushing Hand	Ferocity Subdomain	9
+crb/spell_list/SPELL_LIST	Crushing Hand	Resolve Subdomain	9
+crb/spell_list/SPELL_LIST	Cure Critical Wounds	Healing	4
+crb/spell_list/SPELL_LIST	Cure Critical Wounds	Resurrection Subdomain	4
+crb/spell_list/SPELL_LIST	Cure Critical Wounds (Mass)	Community	8
+crb/spell_list/SPELL_LIST	Cure Critical Wounds (Mass)	Healing	8
+crb/spell_list/SPELL_LIST	Cure Critical Wounds (Mass)	Family Subdomain	8
+crb/spell_list/SPELL_LIST	Cure Critical Wounds (Mass)	Home Subdomain	8
+crb/spell_list/SPELL_LIST	Cure Critical Wounds (Mass)	Restoration Subdomain	8
+crb/spell_list/SPELL_LIST	Cure Critical Wounds (Mass)	Resurrection Subdomain	8
+crb/spell_list/SPELL_LIST	Cure Light Wounds	Healing	1
+crb/spell_list/SPELL_LIST	Cure Light Wounds	Restoration Subdomain	1
+crb/spell_list/SPELL_LIST	Cure Light Wounds	Resurrection Subdomain	1
+crb/spell_list/SPELL_LIST	Cure Moderate Wounds	Healing	2
+crb/spell_list/SPELL_LIST	Cure Moderate Wounds	Resurrection Subdomain	2
+crb/spell_list/SPELL_LIST	Cure Serious Wounds	Healing	3
+crb/spell_list/SPELL_LIST	Cure Serious Wounds	Restoration Subdomain	3
+crb/spell_list/SPELL_LIST	Cure Serious Wounds	Resurrection Subdomain	3
+crb/spell_list/SPELL_LIST	Death Knell	Death	2
+crb/spell_list/SPELL_LIST	Death Knell	Murder Subdomain	2
+crb/spell_list/SPELL_LIST	Death Ward	Death	4
+crb/spell_list/SPELL_LIST	Death Ward	Repose	4
+crb/spell_list/SPELL_LIST	Death Ward	Murder Subdomain	4
+crb/spell_list/SPELL_LIST	Death Ward	Souls Subdomain	4
+crb/spell_list/SPELL_LIST	Deathwatch	Repose	1
+crb/spell_list/SPELL_LIST	Deathwatch	Ancestors Subdomain	1
+crb/spell_list/SPELL_LIST	Deathwatch	Souls Subdomain	1
+crb/spell_list/SPELL_LIST	Deeper Darkness	Darkness	3
+crb/spell_list/SPELL_LIST	Deeper Darkness	Loss Subdomain	3
+crb/spell_list/SPELL_LIST	Deeper Darkness	Night Subdomain	3
+crb/spell_list/SPELL_LIST	Demand	Charm	8
+crb/spell_list/SPELL_LIST	Demand	Nobility	8
+crb/spell_list/SPELL_LIST	Demand	Lust Subdomain	8
+crb/spell_list/SPELL_LIST	Demand	Leadership Subdomain	8
+crb/spell_list/SPELL_LIST	Demand	Martyr Subdomain	8
+crb/spell_list/SPELL_LIST	Destruction	Death	7
+crb/spell_list/SPELL_LIST	Destruction	Repose	7
+crb/spell_list/SPELL_LIST	Destruction	Murder Subdomain	7
+crb/spell_list/SPELL_LIST	Destruction	Undead Subdomain	7
+crb/spell_list/SPELL_LIST	Destruction	Ancestors Subdomain	7
+crb/spell_list/SPELL_LIST	Destruction	Souls Subdomain	7
+crb/spell_list/SPELL_LIST	Detect Thoughts	Knowledge	2
+crb/spell_list/SPELL_LIST	Detect Thoughts	Thought Subdomain	2
+crb/spell_list/SPELL_LIST	Dictum	Law	7
+crb/spell_list/SPELL_LIST	Dictum	Archon Subdomain (Law)	7
+crb/spell_list/SPELL_LIST	Dictum	Devil Subdomain (Law)	7
+crb/spell_list/SPELL_LIST	Dictum	Inevitable Subdomain	7
+crb/spell_list/SPELL_LIST	Dimension Door	Travel	4
+crb/spell_list/SPELL_LIST	Dimension Door	Trade Subdomain	4
+crb/spell_list/SPELL_LIST	Discern Lies	Nobility	4
+crb/spell_list/SPELL_LIST	Discern Lies	Leadership Subdomain	4
+crb/spell_list/SPELL_LIST	Discern Lies	Martyr Subdomain	4
+crb/spell_list/SPELL_LIST	Discern Location	Knowledge	8
+crb/spell_list/SPELL_LIST	Disguise Self	Trickery	1
+crb/spell_list/SPELL_LIST	Disguise Self	Deception Subdomain	1
+crb/spell_list/SPELL_LIST	Disguise Self	Thievery Subdomain	1
+crb/spell_list/SPELL_LIST	Disintegrate	Destruction	7
+crb/spell_list/SPELL_LIST	Disintegrate	Rage Subdomain	7
+crb/spell_list/SPELL_LIST	Disintegrate	Ash Subdomain	7
+crb/spell_list/SPELL_LIST	Dispel Chaos	Law	5
+crb/spell_list/SPELL_LIST	Dispel Chaos	Archon Subdomain (Law)	5
+crb/spell_list/SPELL_LIST	Dispel Chaos	Devil Subdomain (Law)	5
+crb/spell_list/SPELL_LIST	Dispel Evil	Good	5
+crb/spell_list/SPELL_LIST	Dispel Evil	Agathion Subdomain	5
+crb/spell_list/SPELL_LIST	Dispel Evil	Archon Subdomain (Good)	5
+crb/spell_list/SPELL_LIST	Dispel Evil	Azata Subdomain (Good)	5
+crb/spell_list/SPELL_LIST	Dispel Good	Evil	5
+crb/spell_list/SPELL_LIST	Dispel Good	Daemon Subdomain	5
+crb/spell_list/SPELL_LIST	Dispel Good	Demon Subdomain (Evil)	5
+crb/spell_list/SPELL_LIST	Dispel Good	Devil Subdomain (Evil)	5
+crb/spell_list/SPELL_LIST	Dispel Law	Chaos	5
+crb/spell_list/SPELL_LIST	Dispel Law	Azata Subdomain (Chaos)	5
+crb/spell_list/SPELL_LIST	Dispel Law	Demon Subdomain (Chaos)	5
+crb/spell_list/SPELL_LIST	Dispel Law	Protean Subdomain	5
+crb/spell_list/SPELL_LIST	Dispel Magic	Magic	3
+crb/spell_list/SPELL_LIST	Dispel Magic	Arcane Subdomain	3
+crb/spell_list/SPELL_LIST	Dispel Magic	Divine Subdomain	3
+crb/spell_list/SPELL_LIST	Dispel Magic (Greater)	Liberation	6
+crb/spell_list/SPELL_LIST	Dispel Magic (Greater)	Freedom Subdomain	6
+crb/spell_list/SPELL_LIST	Divination	Knowledge	4
+crb/spell_list/SPELL_LIST	Divination	Memory Subdomain	4
+crb/spell_list/SPELL_LIST	Divination	Thought Subdomain	4
+crb/spell_list/SPELL_LIST	Divine Favor	Nobility	1
+crb/spell_list/SPELL_LIST	Divine Favor	Archon Subdomain (Good)	1
+crb/spell_list/SPELL_LIST	Divine Favor	Archon Subdomain (Law)	1
+crb/spell_list/SPELL_LIST	Divine Favor	Martyr Subdomain	1
+crb/spell_list/SPELL_LIST	Divine Power	War	4
+crb/spell_list/SPELL_LIST	Divine Power	Blood Subdomain	4
+crb/spell_list/SPELL_LIST	Divine Power	Tactics Subdomain	4
+crb/spell_list/SPELL_LIST	Dominate Animal	Animal	3
+crb/spell_list/SPELL_LIST	Dominate Monster	Charm	9
+crb/spell_list/SPELL_LIST	Dominate Monster	Love Subdomain	9
+crb/spell_list/SPELL_LIST	Dominate Monster	Lust Subdomain	9
+crb/spell_list/SPELL_LIST	Earthquake	Destruction	8
+crb/spell_list/SPELL_LIST	Earthquake	Earth	8
+crb/spell_list/SPELL_LIST	Earthquake	Catastrophe Subdomain	8
+crb/spell_list/SPELL_LIST	Earthquake	Rage Subdomain	8
+crb/spell_list/SPELL_LIST	Earthquake	Caves Subdomain	8
+crb/spell_list/SPELL_LIST	Endure Elements	Sun	1
+crb/spell_list/SPELL_LIST	Endure Elements	Day Subdomain	1
+crb/spell_list/SPELL_LIST	Enlarge Person	Strength	1
+crb/spell_list/SPELL_LIST	Enlarge Person	Growth Subdomain	1
+crb/spell_list/SPELL_LIST	Enlarge Person	Ferocity Subdomain	1
+crb/spell_list/SPELL_LIST	Entangle	Plant	1
+crb/spell_list/SPELL_LIST	Entangle	Decay Subdomain	1
+crb/spell_list/SPELL_LIST	Enthrall	Nobility	2
+crb/spell_list/SPELL_LIST	Enthrall	Love Subdomain	2
+crb/spell_list/SPELL_LIST	Enthrall	Revolution Subdomain	1
+crb/spell_list/SPELL_LIST	Enthrall	Leadership Subdomain	2
+crb/spell_list/SPELL_LIST	Erase	Rune	1
+crb/spell_list/SPELL_LIST	Explosive Runes	Rune	4
+crb/spell_list/SPELL_LIST	Explosive Runes	Language Subdomain	4
+crb/spell_list/SPELL_LIST	Fabricate	Artifice	5
+crb/spell_list/SPELL_LIST	Fabricate	Construct Subdomain	5
+crb/spell_list/SPELL_LIST	False Vision	Trickery	5
+crb/spell_list/SPELL_LIST	False Vision	Deception Subdomain	5
+crb/spell_list/SPELL_LIST	False Vision	Thievery Subdomain	5
+crb/spell_list/SPELL_LIST	Find the Path	Knowledge	6
+crb/spell_list/SPELL_LIST	Find the Path	Travel	6
+crb/spell_list/SPELL_LIST	Find the Path	Thought Subdomain	6
+crb/spell_list/SPELL_LIST	Find the Path	Exploration Subdomain	6
+crb/spell_list/SPELL_LIST	Find the Path	Trade Subdomain	6
+crb/spell_list/SPELL_LIST	Fire Shield	Sun	4
+crb/spell_list/SPELL_LIST	Fire Shield	Fire	5
+crb/spell_list/SPELL_LIST	Fire Shield	Ash Subdomain	5
+crb/spell_list/SPELL_LIST	Fire Shield	Smoke Subdomain	5
+crb/spell_list/SPELL_LIST	Fire Shield	Day Subdomain	4
+crb/spell_list/SPELL_LIST	Fire Shield	Light Subdomain	4
+crb/spell_list/SPELL_LIST	Fire Seeds	Fire	6
+crb/spell_list/SPELL_LIST	Fire Seeds	Sun	6
+crb/spell_list/SPELL_LIST	Fire Seeds	Ash Subdomain	6
+crb/spell_list/SPELL_LIST	Fire Seeds	Smoke Subdomain	6
+crb/spell_list/SPELL_LIST	Fire Seeds	Day Subdomain	6
+crb/spell_list/SPELL_LIST	Fire Seeds	Light Subdomain	6
+crb/spell_list/SPELL_LIST	Fireball	Fire	3
+crb/spell_list/SPELL_LIST	Fireball	Ash Subdomain	3
+crb/spell_list/SPELL_LIST	Flame Strike	Sun	5
+crb/spell_list/SPELL_LIST	Flame Strike	War	5
+crb/spell_list/SPELL_LIST	Flame Strike	Day Subdomain	5
+crb/spell_list/SPELL_LIST	Flame Strike	Light Subdomain	5
+crb/spell_list/SPELL_LIST	Fly	Travel	3
+crb/spell_list/SPELL_LIST	Fly	Feather Subdomain	3
+crb/spell_list/SPELL_LIST	Fly	Azata Subdomain (Chaos)	3
+crb/spell_list/SPELL_LIST	Fly	Exploration Subdomain	3
+crb/spell_list/SPELL_LIST	Fly	Trade Subdomain	3
+crb/spell_list/SPELL_LIST	Fog Cloud	Water	2
+crb/spell_list/SPELL_LIST	Fog Cloud	Weather	2
+crb/spell_list/SPELL_LIST	Fog Cloud	Ice Subdomain	2
+crb/spell_list/SPELL_LIST	Fog Cloud	Seasons Subdomain	2
+crb/spell_list/SPELL_LIST	Fog Cloud	Storms Subdomain	2
+crb/spell_list/SPELL_LIST	Foresight	Knowledge	9
+crb/spell_list/SPELL_LIST	Foresight	Memory Subdomain	9
+crb/spell_list/SPELL_LIST	Foresight	Thought Subdomain	9
+crb/spell_list/SPELL_LIST	Freedom	Liberation	9
+crb/spell_list/SPELL_LIST	Freedom	Freedom Subdomain	9
+crb/spell_list/SPELL_LIST	Freedom	Revolution Subdomain	9
+crb/spell_list/SPELL_LIST	Freedom of Movement	Liberation	4
+crb/spell_list/SPELL_LIST	Freedom of Movement	Luck	4
+crb/spell_list/SPELL_LIST	Freedom of Movement	Freedom Subdomain	4
+crb/spell_list/SPELL_LIST	Freedom of Movement	Revolution Subdomain	4
+crb/spell_list/SPELL_LIST	Freedom of Movement	Curse Subdomain	4
+crb/spell_list/SPELL_LIST	Freedom of Movement	Fate Subdomain	4
+crb/spell_list/SPELL_LIST	Gaseous Form	Air	3
+crb/spell_list/SPELL_LIST	Gaseous Form	Cloud Subdomain	3
+crb/spell_list/SPELL_LIST	Gaseous Form	Wind Subdomain	3
+crb/spell_list/SPELL_LIST	Gate	Glory	9
+crb/spell_list/SPELL_LIST	Gate	Heroism Subdomain	9
+crb/spell_list/SPELL_LIST	Gate	Honor Subdomain	9
+crb/spell_list/SPELL_LIST	Gate	Trade Subdomain	9
+crb/spell_list/SPELL_LIST	Geas/Quest	Charm	6
+crb/spell_list/SPELL_LIST	Geas/Quest	Nobility	6
+crb/spell_list/SPELL_LIST	Geas/Quest	Love Subdomain	6
+crb/spell_list/SPELL_LIST	Geas/Quest	Lust Subdomain	6
+crb/spell_list/SPELL_LIST	Geas/Quest	Honor Subdomain	6
+crb/spell_list/SPELL_LIST	Geas/Quest	Ancestors Subdomain	6
+crb/spell_list/SPELL_LIST	Gentle Repose	Repose	2
+crb/spell_list/SPELL_LIST	Gentle Repose	Ancestors Subdomain	2
+crb/spell_list/SPELL_LIST	Gentle Repose	Souls Subdomain	2
+crb/spell_list/SPELL_LIST	Glyph of Warding	Rune	3
+crb/spell_list/SPELL_LIST	Glyph of Warding	Home Subdomain	3
+crb/spell_list/SPELL_LIST	Glyph of Warding	Wards Subdomain	3
+crb/spell_list/SPELL_LIST	Glyph of Warding (Greater)	Rune	6
+crb/spell_list/SPELL_LIST	Glyph of Warding (Greater)	Language Subdomain	6
+crb/spell_list/SPELL_LIST	Grasping Hand	Strength	7
+crb/spell_list/SPELL_LIST	Grasping Hand	Ferocity Subdomain	7
+crb/spell_list/SPELL_LIST	Grasping Hand	Resolve Subdomain	7
+crb/spell_list/SPELL_LIST	Harm	Destruction	6
+crb/spell_list/SPELL_LIST	Harm	Catastrophe Subdomain	6
+crb/spell_list/SPELL_LIST	Harm	Decay Subdomain	6
+crb/spell_list/SPELL_LIST	Heal	Healing	6
+crb/spell_list/SPELL_LIST	Heal	Restoration Subdomain	6
+crb/spell_list/SPELL_LIST	Heal	Resurrection Subdomain	6
+crb/spell_list/SPELL_LIST	Heal (Mass)	Healing	9
+crb/spell_list/SPELL_LIST	Heal (Mass)	Restoration Subdomain	9
+crb/spell_list/SPELL_LIST	Heat Metal	Sun	2
+crb/spell_list/SPELL_LIST	Heat Metal	Metal Subdomain	2
+crb/spell_list/SPELL_LIST	Heat Metal	Light Subdomain	2
+crb/spell_list/SPELL_LIST	Heroes' Feast	Community	6
+crb/spell_list/SPELL_LIST	Heroes' Feast	Family Subdomain	6
+crb/spell_list/SPELL_LIST	Heroes' Feast	Home Subdomain	6
+crb/spell_list/SPELL_LIST	Heroes' Feast	Resolve Subdomain	6
+crb/spell_list/SPELL_LIST	Heroism	Charm	4
+crb/spell_list/SPELL_LIST	Heroism	Love Subdomain	4
+crb/spell_list/SPELL_LIST	Heroism	Heroism Subdomain	3
+crb/spell_list/SPELL_LIST	Hold Animal	Animal	2
+crb/spell_list/SPELL_LIST	Hold Animal	Fur Subdomain	2
+crb/spell_list/SPELL_LIST	Hold Monster	Law	6
+crb/spell_list/SPELL_LIST	Holy Aura	Glory	8
+crb/spell_list/SPELL_LIST	Holy Aura	Good	8
+crb/spell_list/SPELL_LIST	Holy Aura	Heroism Subdomain	8
+crb/spell_list/SPELL_LIST	Holy Aura	Honor Subdomain	8
+crb/spell_list/SPELL_LIST	Holy Aura	Agathion Subdomain	8
+crb/spell_list/SPELL_LIST	Holy Aura	Archon Subdomain (Good)	8
+crb/spell_list/SPELL_LIST	Holy Aura	Azata Subdomain (Good)	8
+crb/spell_list/SPELL_LIST	Holy Smite	Glory	4
+crb/spell_list/SPELL_LIST	Holy Smite	Good	4
+crb/spell_list/SPELL_LIST	Holy Smite	Heroism Subdomain	4
+crb/spell_list/SPELL_LIST	Holy Smite	Honor Subdomain	4
+crb/spell_list/SPELL_LIST	Holy Smite	Agathion Subdomain	4
+crb/spell_list/SPELL_LIST	Holy Smite	Archon Subdomain (Good)	4
+crb/spell_list/SPELL_LIST	Holy Smite	Azata Subdomain (Good)	4
+crb/spell_list/SPELL_LIST	Holy Sword	Glory	7
+crb/spell_list/SPELL_LIST	Holy Sword	Heroism Subdomain	7
+crb/spell_list/SPELL_LIST	Holy Sword	Honor Subdomain	7
+crb/spell_list/SPELL_LIST	Holy Word	Good	7
+crb/spell_list/SPELL_LIST	Holy Word	Agathion Subdomain	7
+crb/spell_list/SPELL_LIST	Holy Word	Archon Subdomain (Good)	7
+crb/spell_list/SPELL_LIST	Holy Word	Azata Subdomain (Good)	7
+crb/spell_list/SPELL_LIST	Horrid Wilting	Water	8
+crb/spell_list/SPELL_LIST	Horrid Wilting	Ice Subdomain	8
+crb/spell_list/SPELL_LIST	Horrid Wilting	Oceans Subdomain	8
+crb/spell_list/SPELL_LIST	Ice Storm	Water	5
+crb/spell_list/SPELL_LIST	Ice Storm	Weather	5
+crb/spell_list/SPELL_LIST	Ice Storm	Ice Subdomain	5
+crb/spell_list/SPELL_LIST	Ice Storm	Oceans Subdomain	5
+crb/spell_list/SPELL_LIST	Ice Storm	Seasons Subdomain	5
+crb/spell_list/SPELL_LIST	Identify	Magic	1
+crb/spell_list/SPELL_LIST	Identify	Divine Subdomain	1
+crb/spell_list/SPELL_LIST	Imbue with Spell Ability	Community	4
+crb/spell_list/SPELL_LIST	Imbue with Spell Ability	Magic	4
+crb/spell_list/SPELL_LIST	Imbue with Spell Ability	Family Subdomain	4
+crb/spell_list/SPELL_LIST	Imbue with Spell Ability	Home Subdomain	4
+crb/spell_list/SPELL_LIST	Imbue with Spell Ability	Divine Subdomain	4
+crb/spell_list/SPELL_LIST	Implosion	Destruction	9
+crb/spell_list/SPELL_LIST	Implosion	Catastrophe Subdomain	9
+crb/spell_list/SPELL_LIST	Implosion	Rage Subdomain	9
+crb/spell_list/SPELL_LIST	Incendiary Cloud	Fire	8
+crb/spell_list/SPELL_LIST	Incendiary Cloud	Ash Subdomain	8
+crb/spell_list/SPELL_LIST	Incendiary Cloud	Smoke Subdomain	8
+crb/spell_list/SPELL_LIST	Inflict Critical Wounds	Destruction	4
+crb/spell_list/SPELL_LIST	Inflict Critical Wounds	Catastrophe Subdomain	4
+crb/spell_list/SPELL_LIST	Inflict Critical Wounds	Rage Subdomain	4
+crb/spell_list/SPELL_LIST	Insanity	Charm	7
+crb/spell_list/SPELL_LIST	Insanity	Madness	7
+crb/spell_list/SPELL_LIST	Insanity	Love Subdomain	7
+crb/spell_list/SPELL_LIST	Insanity	Lust Subdomain	7
+crb/spell_list/SPELL_LIST	Insanity	Insanity Subdomain	7
+crb/spell_list/SPELL_LIST	Insanity	Nightmare Subdomain	7
+crb/spell_list/SPELL_LIST	Instant Summons	Artifice	7
+crb/spell_list/SPELL_LIST	Instant Summons	Rune	7
+crb/spell_list/SPELL_LIST	Instant Summons	Toil Subdomain	8
+crb/spell_list/SPELL_LIST	Instant Summons	Language Subdomain	7
+crb/spell_list/SPELL_LIST	Instant Summons	Wards Subdomain	7
+crb/spell_list/SPELL_LIST	Invisibility	Trickery	2
+crb/spell_list/SPELL_LIST	Invisibility	Thievery Subdomain	2
+crb/spell_list/SPELL_LIST	Invisibility (Mass)	Trickery	8
+crb/spell_list/SPELL_LIST	Invisibility (Mass)	Deception Subdomain	8
+crb/spell_list/SPELL_LIST	Invisibility (Mass)	Thievery Subdomain	8
+crb/spell_list/SPELL_LIST	Legend Lore	Knowledge	7
+crb/spell_list/SPELL_LIST	Legend Lore	Memory Subdomain	7
+crb/spell_list/SPELL_LIST	Legend Lore	Thought Subdomain	7
+crb/spell_list/SPELL_LIST	Locate Object	Travel	2
+crb/spell_list/SPELL_LIST	Locate Object	Exploration Subdomain	2
+crb/spell_list/SPELL_LIST	Locate Object	Trade Subdomain	2
+crb/spell_list/SPELL_LIST	Locate Object	Thievery Subdomain	3
+crb/spell_list/SPELL_LIST	Longstrider	Travel	1
+crb/spell_list/SPELL_LIST	Mage's Disjunction	Magic	9
+crb/spell_list/SPELL_LIST	Mage's Disjunction	Arcane Subdomain	9
+crb/spell_list/SPELL_LIST	Magic Circle against Chaos	Law	3
+crb/spell_list/SPELL_LIST	Magic Circle against Evil	Good	3
+crb/spell_list/SPELL_LIST	Magic Circle against Evil	Azata Subdomain (Good)	3
+crb/spell_list/SPELL_LIST	Magic Circle against Good	Evil	3
+crb/spell_list/SPELL_LIST	Magic Circle against Law	Chaos	3
+crb/spell_list/SPELL_LIST	Magic Mouth	Magic	2
+crb/spell_list/SPELL_LIST	Magic Mouth	Arcane Subdomain	2
+crb/spell_list/SPELL_LIST	Magic Stone	Earth	1
+crb/spell_list/SPELL_LIST	Magic Stone	Caves Subdomain	1
+crb/spell_list/SPELL_LIST	Magic Stone	Metal Subdomain	1
+crb/spell_list/SPELL_LIST	Magic Vestment	Nobility	3
+crb/spell_list/SPELL_LIST	Magic Vestment	Strength	3
+crb/spell_list/SPELL_LIST	Magic Vestment	War	3
+crb/spell_list/SPELL_LIST	Magic Vestment	Martyr Subdomain	3
+crb/spell_list/SPELL_LIST	Magic Vestment	Resolve Subdomain	3
+crb/spell_list/SPELL_LIST	Magic Vestment	Tactics Subdomain	3
+crb/spell_list/SPELL_LIST	Magic Weapon	War	1
+crb/spell_list/SPELL_LIST	Magic Weapon	Blood Subdomain	1
+crb/spell_list/SPELL_LIST	Magic Weapon	Tactics Subdomain	1
+crb/spell_list/SPELL_LIST	Major Creation	Artifice	6
+crb/spell_list/SPELL_LIST	Major Creation	Construct Subdomain	6
+crb/spell_list/SPELL_LIST	Major Creation	Toil Subdomain	6
+crb/spell_list/SPELL_LIST	Mind Blank	Liberation	8
+crb/spell_list/SPELL_LIST	Mind Blank	Protection	8
+crb/spell_list/SPELL_LIST	Mind Blank	Thought Subdomain	8
+crb/spell_list/SPELL_LIST	Mind Blank	Freedom Subdomain	8
+crb/spell_list/SPELL_LIST	Mind Blank	Revolution Subdomain	8
+crb/spell_list/SPELL_LIST	Mind Blank	Defense Subdomain	8
+crb/spell_list/SPELL_LIST	Mind Blank	Purity Subdomain	8
+crb/spell_list/SPELL_LIST	Minor Creation	Artifice	4
+crb/spell_list/SPELL_LIST	Minor Creation	Construct Subdomain	4
+crb/spell_list/SPELL_LIST	Minor Creation	Toil Subdomain	4
+crb/spell_list/SPELL_LIST	Miracle	Community	9
+crb/spell_list/SPELL_LIST	Miracle	Luck	9
+crb/spell_list/SPELL_LIST	Miracle	Family Subdomain	9
+crb/spell_list/SPELL_LIST	Miracle	Home Subdomain	9
+crb/spell_list/SPELL_LIST	Miracle	Curse Subdomain	9
+crb/spell_list/SPELL_LIST	Miracle	Fate Subdomain	9
+crb/spell_list/SPELL_LIST	Miracle	Divine Subdomain	9
+crb/spell_list/SPELL_LIST	Mislead	Luck	6
+crb/spell_list/SPELL_LIST	Mislead	Trickery	6
+crb/spell_list/SPELL_LIST	Mislead	Fate Subdomain	6
+crb/spell_list/SPELL_LIST	Mislead	Deception Subdomain	6
+crb/spell_list/SPELL_LIST	Mislead	Thievery Subdomain	6
+crb/spell_list/SPELL_LIST	Moment of Prescience	Luck	8
+crb/spell_list/SPELL_LIST	Moment of Prescience	Memory Subdomain	8
+crb/spell_list/SPELL_LIST	Moment of Prescience	Curse Subdomain	8
+crb/spell_list/SPELL_LIST	Moment of Prescience	Fate Subdomain	8
+crb/spell_list/SPELL_LIST	Nightmare	Madness	5
+crb/spell_list/SPELL_LIST	Nightmare	Night Subdomain	6
+crb/spell_list/SPELL_LIST	Nightmare	Insanity Subdomain	5
+crb/spell_list/SPELL_LIST	Nightmare	Nightmare Subdomain	5
+crb/spell_list/SPELL_LIST	Nondetection	Trickery	3
+crb/spell_list/SPELL_LIST	Nondetection	Deception Subdomain	3
+crb/spell_list/SPELL_LIST	Obscuring Mist	Air	1
+crb/spell_list/SPELL_LIST	Obscuring Mist	Darkness	1
+crb/spell_list/SPELL_LIST	Obscuring Mist	Water	1
+crb/spell_list/SPELL_LIST	Obscuring Mist	Weather	1
+crb/spell_list/SPELL_LIST	Obscuring Mist	Cloud Subdomain	1
+crb/spell_list/SPELL_LIST	Obscuring Mist	Loss Subdomain	1
+crb/spell_list/SPELL_LIST	Obscuring Mist	Ice Subdomain	1
+crb/spell_list/SPELL_LIST	Obscuring Mist	Oceans Subdomain	1
+crb/spell_list/SPELL_LIST	Obscuring Mist	Storms Subdomain	1
+crb/spell_list/SPELL_LIST	Order's Wrath	Law	4
+crb/spell_list/SPELL_LIST	Order's Wrath	Archon Subdomain (Law)	4
+crb/spell_list/SPELL_LIST	Order's Wrath	Devil Subdomain (Law)	4
+crb/spell_list/SPELL_LIST	Order's Wrath	Inevitable Subdomain	4
+crb/spell_list/SPELL_LIST	Phantasmal Killer	Madness	6
+crb/spell_list/SPELL_LIST	Phantasmal Killer	Nightmare Subdomain	4
+crb/spell_list/SPELL_LIST	Phase Door	Travel	8
+crb/spell_list/SPELL_LIST	Phase Door	Exploration Subdomain	8
+crb/spell_list/SPELL_LIST	Phase Door	Trade Subdomain	8
+crb/spell_list/SPELL_LIST	Planar Binding	Rune	5
+crb/spell_list/SPELL_LIST	Plant Growth	Plant	3
+crb/spell_list/SPELL_LIST	Plant Growth	Growth Subdomain	3
+crb/spell_list/SPELL_LIST	Power Word Blind	Darkness	7
+crb/spell_list/SPELL_LIST	Power Word Blind	War	7
+crb/spell_list/SPELL_LIST	Power Word Blind	Loss Subdomain	7
+crb/spell_list/SPELL_LIST	Power Word Blind	Night Subdomain	7
+crb/spell_list/SPELL_LIST	Power Word Blind	Tactics Subdomain	7
+crb/spell_list/SPELL_LIST	Power Word Kill	War	9
+crb/spell_list/SPELL_LIST	Power Word Kill	Blood Subdomain	9
+crb/spell_list/SPELL_LIST	Power Word Kill	Tactics Subdomain	9
+crb/spell_list/SPELL_LIST	Power Word Stun	War	8
+crb/spell_list/SPELL_LIST	Power Word Stun	Blood Subdomain	8
+crb/spell_list/SPELL_LIST	Prayer	Community	3
+crb/spell_list/SPELL_LIST	Prayer	Archon Subdomain (Good)	3
+crb/spell_list/SPELL_LIST	Prayer	Archon Subdomain (Law)	3
+crb/spell_list/SPELL_LIST	Prayer	Leadership Subdomain	3
+crb/spell_list/SPELL_LIST	Prismatic Sphere	Artifice	9
+crb/spell_list/SPELL_LIST	Prismatic Sphere	Protection	9
+crb/spell_list/SPELL_LIST	Prismatic Sphere	Sun	9
+crb/spell_list/SPELL_LIST	Prismatic Sphere	Construct Subdomain	9
+crb/spell_list/SPELL_LIST	Prismatic Sphere	Toil Subdomain	9
+crb/spell_list/SPELL_LIST	Prismatic Sphere	Defense Subdomain	9
+crb/spell_list/SPELL_LIST	Prismatic Sphere	Purity Subdomain	9
+crb/spell_list/SPELL_LIST	Prismatic Sphere	Day Subdomain	9
+crb/spell_list/SPELL_LIST	Prismatic Sphere	Light Subdomain	9
+crb/spell_list/SPELL_LIST	Produce Flame	Fire	2
+crb/spell_list/SPELL_LIST	Produce Flame	Ash Subdomain	2
+crb/spell_list/SPELL_LIST	Protection from Chaos	Law	1
+crb/spell_list/SPELL_LIST	Protection from Chaos	Inevitable Subdomain	1
+crb/spell_list/SPELL_LIST	Protection from Chaos	Purity Subdomain	1
+crb/spell_list/SPELL_LIST	Protection from Energy	Luck	3
+crb/spell_list/SPELL_LIST	Protection from Energy	Protection	3
+crb/spell_list/SPELL_LIST	Protection from Energy	Purity Subdomain	3
+crb/spell_list/SPELL_LIST	Protection from Evil	Good	1
+crb/spell_list/SPELL_LIST	Protection from Evil	Azata Subdomain (Good)	1
+crb/spell_list/SPELL_LIST	Protection from Evil	Purity Subdomain	1
+crb/spell_list/SPELL_LIST	Protection from Good	Evil	1
+crb/spell_list/SPELL_LIST	Protection from Good	Purity Subdomain	1
+crb/spell_list/SPELL_LIST	Protection from Law	Chaos	1
+crb/spell_list/SPELL_LIST	Protection from Law	Purity Subdomain	1
+crb/spell_list/SPELL_LIST	Protection from Spells	Magic	8
+crb/spell_list/SPELL_LIST	Protection from Spells	Arcane Subdomain	8
+crb/spell_list/SPELL_LIST	Protection from Spells	Divine Subdomain	8
+crb/spell_list/SPELL_LIST	Rage	Destruction	3
+crb/spell_list/SPELL_LIST	Rage	Madness	3
+crb/spell_list/SPELL_LIST	Rage	Demon Subdomain (Chaos)	3
+crb/spell_list/SPELL_LIST	Rage	Rage Subdomain	3
+crb/spell_list/SPELL_LIST	Rage	Demon Subdomain (Evil)	3
+crb/spell_list/SPELL_LIST	Rage	Insanity Subdomain	3
+crb/spell_list/SPELL_LIST	Rage	Nightmare Subdomain	3
+crb/spell_list/SPELL_LIST	Rage	Ferocity Subdomain	3
+crb/spell_list/SPELL_LIST	Refuge	Community	7
+crb/spell_list/SPELL_LIST	Refuge	Liberation	7
+crb/spell_list/SPELL_LIST	Refuge	Family Subdomain	7
+crb/spell_list/SPELL_LIST	Refuge	Freedom Subdomain	7
+crb/spell_list/SPELL_LIST	Refuge	Revolution Subdomain	7
+crb/spell_list/SPELL_LIST	Regenerate	Healing	7
+crb/spell_list/SPELL_LIST	Regenerate	Restoration Subdomain	7
+crb/spell_list/SPELL_LIST	Remove Curse	Liberation	3
+crb/spell_list/SPELL_LIST	Remove Curse	Freedom Subdomain	3
+crb/spell_list/SPELL_LIST	Remove Curse	Revolution Subdomain	3
+crb/spell_list/SPELL_LIST	Remove Fear	Liberation	1
+crb/spell_list/SPELL_LIST	Remove Paralysis	Liberation	2
+crb/spell_list/SPELL_LIST	Remove Paralysis	Freedom Subdomain	2
+crb/spell_list/SPELL_LIST	Remove Paralysis	Revolution Subdomain	2
+crb/spell_list/SPELL_LIST	Repel Wood	Plant	6
+crb/spell_list/SPELL_LIST	Repel Wood	Growth Subdomain	6
+crb/spell_list/SPELL_LIST	Repulsion	Nobility	7
+crb/spell_list/SPELL_LIST	Repulsion	Protection	7
+crb/spell_list/SPELL_LIST	Repulsion	Leadership Subdomain	7
+crb/spell_list/SPELL_LIST	Repulsion	Martyr Subdomain	7
+crb/spell_list/SPELL_LIST	Repulsion	Purity Subdomain	7
+crb/spell_list/SPELL_LIST	Righteous Might	Glory	5
+crb/spell_list/SPELL_LIST	Righteous Might	Strength	5
+crb/spell_list/SPELL_LIST	Righteous Might	Heroism Subdomain	5
+crb/spell_list/SPELL_LIST	Righteous Might	Honor Subdomain	5
+crb/spell_list/SPELL_LIST	Righteous Might	Growth Subdomain	5
+crb/spell_list/SPELL_LIST	Righteous Might	Ferocity Subdomain	5
+crb/spell_list/SPELL_LIST	Righteous Might	Resolve Subdomain	5
+crb/spell_list/SPELL_LIST	Sanctuary	Protection	1
+crb/spell_list/SPELL_LIST	Sanctuary	Freedom Subdomain	1
+crb/spell_list/SPELL_LIST	Scintillating Pattern	Madness	8
+crb/spell_list/SPELL_LIST	Scintillating Pattern	Insanity Subdomain	8
+crb/spell_list/SPELL_LIST	Scintillating Pattern	Nightmare Subdomain	8
+crb/spell_list/SPELL_LIST	Screen	Trickery	7
+crb/spell_list/SPELL_LIST	Searing Light	Glory	3
+crb/spell_list/SPELL_LIST	Searing Light	Sun	3
+crb/spell_list/SPELL_LIST	Searing Light	Honor Subdomain	3
+crb/spell_list/SPELL_LIST	Secret Page	Rune	2
+crb/spell_list/SPELL_LIST	Secret Page	Wards Subdomain	2
+crb/spell_list/SPELL_LIST	Shades	Darkness	9
+crb/spell_list/SPELL_LIST	Shades	Night Subdomain	9
+crb/spell_list/SPELL_LIST	Shadow Conjuration	Darkness	4
+crb/spell_list/SPELL_LIST	Shadow Conjuration	Loss Subdomain	4
+crb/spell_list/SPELL_LIST	Shadow Conjuration	Night Subdomain	4
+crb/spell_list/SPELL_LIST	Shadow Evocation (Greater)	Darkness	8
+crb/spell_list/SPELL_LIST	Shadow Evocation (Greater)	Loss Subdomain	8
+crb/spell_list/SPELL_LIST	Shadow Evocation (Greater)	Night Subdomain	8
+crb/spell_list/SPELL_LIST	Shadow Walk	Darkness	6
+crb/spell_list/SPELL_LIST	Shambler	Plant	9
+crb/spell_list/SPELL_LIST	Shambler	Decay Subdomain	9
+crb/spell_list/SPELL_LIST	Shambler	Growth Subdomain	9
+crb/spell_list/SPELL_LIST	Shapechange	Animal	9
+crb/spell_list/SPELL_LIST	Shapechange	Feather Subdomain	9
+crb/spell_list/SPELL_LIST	Shapechange	Fur Subdomain	9
+crb/spell_list/SPELL_LIST	Shield of Faith	Glory	1
+crb/spell_list/SPELL_LIST	Shield of Faith	Heroism Subdomain	1
+crb/spell_list/SPELL_LIST	Shield of Faith	Honor Subdomain	1
+crb/spell_list/SPELL_LIST	Shield of Faith	Agathion Subdomain	1
+crb/spell_list/SPELL_LIST	Shield of Law	Law	8
+crb/spell_list/SPELL_LIST	Shield of Law	Archon Subdomain (Law)	8
+crb/spell_list/SPELL_LIST	Shield of Law	Devil Subdomain (Law)	8
+crb/spell_list/SPELL_LIST	Shield of Law	Inevitable Subdomain	8
+crb/spell_list/SPELL_LIST	Shield Other	Community	2
+crb/spell_list/SPELL_LIST	Shield Other	Protection	2
+crb/spell_list/SPELL_LIST	Shield Other	Home Subdomain	2
+crb/spell_list/SPELL_LIST	Shield Other	Martyr Subdomain	2
+crb/spell_list/SPELL_LIST	Shield Other	Purity Subdomain	2
+crb/spell_list/SPELL_LIST	Shout	Destruction	5
+crb/spell_list/SPELL_LIST	Shout	Catastrophe Subdomain	5
+crb/spell_list/SPELL_LIST	Shout	Rage Subdomain	5
+crb/spell_list/SPELL_LIST	Slay Living	Death	5
+crb/spell_list/SPELL_LIST	Slay Living	Repose	5
+crb/spell_list/SPELL_LIST	Slay Living	Undead Subdomain	5
+crb/spell_list/SPELL_LIST	Slay Living	Ancestors Subdomain	5
+crb/spell_list/SPELL_LIST	Slay Living	Souls Subdomain	5
+crb/spell_list/SPELL_LIST	Sleet Storm	Weather	4
+crb/spell_list/SPELL_LIST	Sleet Storm	Storms Subdomain	4
+crb/spell_list/SPELL_LIST	Soften Earth and Stone	Earth	2
+crb/spell_list/SPELL_LIST	Speak with Dead	Knowledge	3
+crb/spell_list/SPELL_LIST	Speak with Dead	Repose	3
+crb/spell_list/SPELL_LIST	Speak with Dead	Memory Subdomain	3
+crb/spell_list/SPELL_LIST	Speak with Dead	Ancestors Subdomain	3
+crb/spell_list/SPELL_LIST	Spell Immunity	Protection	4
+crb/spell_list/SPELL_LIST	Spell Immunity	Strength	4
+crb/spell_list/SPELL_LIST	Spell Immunity	Defense Subdomain	4
+crb/spell_list/SPELL_LIST	Spell Immunity	Purity Subdomain	4
+crb/spell_list/SPELL_LIST	Spell Immunity	Ferocity Subdomain	4
+crb/spell_list/SPELL_LIST	Spell Immunity	Resolve Subdomain	4
+crb/spell_list/SPELL_LIST	Spell Resistance	Magic	5
+crb/spell_list/SPELL_LIST	Spell Resistance	Protection	5
+crb/spell_list/SPELL_LIST	Spell Resistance	Arcane Subdomain	5
+crb/spell_list/SPELL_LIST	Spell Resistance	Defense Subdomain	5
+crb/spell_list/SPELL_LIST	Spell Turning	Luck	7
+crb/spell_list/SPELL_LIST	Spell Turning	Magic	7
+crb/spell_list/SPELL_LIST	Spell Turning	Curse Subdomain	7
+crb/spell_list/SPELL_LIST	Spell Turning	Fate Subdomain	7
+crb/spell_list/SPELL_LIST	Spell Turning	Arcane Subdomain	7
+crb/spell_list/SPELL_LIST	Spike Stones	Earth	4
+crb/spell_list/SPELL_LIST	Spike Stones	Caves Subdomain	4
+crb/spell_list/SPELL_LIST	Spike Stones	Metal Subdomain	4
+crb/spell_list/SPELL_LIST	Spiritual Weapon	War	2
+crb/spell_list/SPELL_LIST	Spiritual Weapon	Blood Subdomain	2
+crb/spell_list/SPELL_LIST	Stone Shape	Artifice	3
+crb/spell_list/SPELL_LIST	Stone Shape	Earth	3
+crb/spell_list/SPELL_LIST	Stone Shape	Construct Subdomain	3
+crb/spell_list/SPELL_LIST	Stone Shape	Toil Subdomain	3
+crb/spell_list/SPELL_LIST	Stone Shape	Metal Subdomain	3
+crb/spell_list/SPELL_LIST	Stoneskin	Earth	6
+crb/spell_list/SPELL_LIST	Stoneskin	Strength	6
+crb/spell_list/SPELL_LIST	Storm of Vengeance	Nobility	9
+crb/spell_list/SPELL_LIST	Storm of Vengeance	Weather	9
+crb/spell_list/SPELL_LIST	Storm of Vengeance	Cloud Subdomain	9
+crb/spell_list/SPELL_LIST	Storm of Vengeance	Leadership Subdomain	9
+crb/spell_list/SPELL_LIST	Storm of Vengeance	Martyr Subdomain	9
+crb/spell_list/SPELL_LIST	Storm of Vengeance	Seasons Subdomain	9
+crb/spell_list/SPELL_LIST	Storm of Vengeance	Storms Subdomain	9
+crb/spell_list/SPELL_LIST	Suggestion	Charm	3
+crb/spell_list/SPELL_LIST	Suggestion	Love Subdomain	3
+crb/spell_list/SPELL_LIST	Suggestion	Lust Subdomain	3
+crb/spell_list/SPELL_LIST	Suggestion	Devil Subdomain (Evil)	3
+crb/spell_list/SPELL_LIST	Suggestion	Devil Subdomain (Law)	3
+crb/spell_list/SPELL_LIST	Sunbeam	Sun	7
+crb/spell_list/SPELL_LIST	Sunbeam	Day Subdomain	7
+crb/spell_list/SPELL_LIST	Sunbeam	Light Subdomain	7
+crb/spell_list/SPELL_LIST	Sunburst	Sun	8
+crb/spell_list/SPELL_LIST	Sunburst	Day Subdomain	8
+crb/spell_list/SPELL_LIST	Sunburst	Light Subdomain	8
+crb/spell_list/SPELL_LIST	Sunburst	Seasons Subdomain	8
+crb/spell_list/SPELL_LIST	Symbol of Death	Rune	8
+crb/spell_list/SPELL_LIST	Symbol of Death	Language Subdomain	8
+crb/spell_list/SPELL_LIST	Symbol of Death	Wards Subdomain	8
+crb/spell_list/SPELL_LIST	Telepathic Bond	Community	5
+crb/spell_list/SPELL_LIST	Telepathic Bond	Family Subdomain	5
+crb/spell_list/SPELL_LIST	Telepathic Bond	Home Subdomain	5
+crb/spell_list/SPELL_LIST	Telepathic Bond	Thought Subdomain	5
+crb/spell_list/SPELL_LIST	Telepathic Bond	Language Subdomain	5
+crb/spell_list/SPELL_LIST	Teleport	Travel	5
+crb/spell_list/SPELL_LIST	Teleport	Exploration Subdomain	5
+crb/spell_list/SPELL_LIST	Teleport (Greater)	Travel	7
+crb/spell_list/SPELL_LIST	Teleport (Greater)	Exploration Subdomain	7
+crb/spell_list/SPELL_LIST	Teleport (Greater)	Trade Subdomain	7
+crb/spell_list/SPELL_LIST	Teleportation Circle	Rune	9
+crb/spell_list/SPELL_LIST	Teleportation Circle	Language Subdomain	9
+crb/spell_list/SPELL_LIST	Teleportation Circle	Wards Subdomain	9
+crb/spell_list/SPELL_LIST	Time Stop	Trickery	9
+crb/spell_list/SPELL_LIST	Time Stop	Deception Subdomain	9
+crb/spell_list/SPELL_LIST	Time Stop	Thievery Subdomain	9
+crb/spell_list/SPELL_LIST	Touch of Idiocy	Madness	2
+crb/spell_list/SPELL_LIST	Touch of Idiocy	Lust Subdomain	2
+crb/spell_list/SPELL_LIST	Touch of Idiocy	Insanity Subdomain	2
+crb/spell_list/SPELL_LIST	Touch of Idiocy	Nightmare Subdomain	2
+crb/spell_list/SPELL_LIST	True Seeing	Knowledge	5
+crb/spell_list/SPELL_LIST	True Seeing	Memory Subdomain	5
+crb/spell_list/SPELL_LIST	True Strike	Destruction	1
+crb/spell_list/SPELL_LIST	True Strike	Luck	1
+crb/spell_list/SPELL_LIST	True Strike	Catastrophe Subdomain	1
+crb/spell_list/SPELL_LIST	True Strike	Rage Subdomain	1
+crb/spell_list/SPELL_LIST	True Strike	Fate Subdomain	1
+crb/spell_list/SPELL_LIST	Undeath to Death	Glory	6
+crb/spell_list/SPELL_LIST	Undeath to Death	Repose	6
+crb/spell_list/SPELL_LIST	Unholy Aura	Evil	8
+crb/spell_list/SPELL_LIST	Unholy Aura	Daemon Subdomain	8
+crb/spell_list/SPELL_LIST	Unholy Aura	Demon Subdomain (Evil)	8
+crb/spell_list/SPELL_LIST	Unholy Aura	Devil Subdomain (Evil)	8
+crb/spell_list/SPELL_LIST	Unholy Blight	Evil	4
+crb/spell_list/SPELL_LIST	Unholy Blight	Daemon Subdomain	4
+crb/spell_list/SPELL_LIST	Unholy Blight	Demon Subdomain (Evil)	4
+crb/spell_list/SPELL_LIST	Unholy Blight	Devil Subdomain (Evil)	4
+crb/spell_list/SPELL_LIST	Wail of the Banshee	Death	9
+crb/spell_list/SPELL_LIST	Wail of the Banshee	Repose	9
+crb/spell_list/SPELL_LIST	Wail of the Banshee	Ancestors Subdomain	9
+crb/spell_list/SPELL_LIST	Wall of Fire	Fire	4
+crb/spell_list/SPELL_LIST	Wall of Fire	Ash Subdomain	4
+crb/spell_list/SPELL_LIST	Wall of Fire	Smoke Subdomain	4
+crb/spell_list/SPELL_LIST	Wall of Iron	Artifice	7
+crb/spell_list/SPELL_LIST	Wall of Iron	Metal Subdomain	6
+crb/spell_list/SPELL_LIST	Wall of Stone	Earth	5
+crb/spell_list/SPELL_LIST	Wall of Stone	Caves Subdomain	5
+crb/spell_list/SPELL_LIST	Wall of Stone	Metal Subdomain	5
+crb/spell_list/SPELL_LIST	Wall of Thorns	Plant	5
+crb/spell_list/SPELL_LIST	Wall of Thorns	Decay Subdomain	5
+crb/spell_list/SPELL_LIST	Water Breathing	Water	3
+crb/spell_list/SPELL_LIST	Water Breathing	Ice Subdomain	3
+crb/spell_list/SPELL_LIST	Waves of Exhaustion	Repose	8
+crb/spell_list/SPELL_LIST	Waves of Exhaustion	Toil Subdomain	7
+crb/spell_list/SPELL_LIST	Waves of Exhaustion	Ancestors Subdomain	8
+crb/spell_list/SPELL_LIST	Waves of Exhaustion	Souls Subdomain	8
+crb/spell_list/SPELL_LIST	Weird	Madness	9
+crb/spell_list/SPELL_LIST	Weird	Insanity Subdomain	9
+crb/spell_list/SPELL_LIST	Weird	Nightmare Subdomain	9
+crb/spell_list/SPELL_LIST	Whirlwind	Air	8
+crb/spell_list/SPELL_LIST	Whirlwind	Weather	8
+crb/spell_list/SPELL_LIST	Whirlwind	Cloud Subdomain	8
+crb/spell_list/SPELL_LIST	Whirlwind	Wind Subdomain	8
+crb/spell_list/SPELL_LIST	Whirlwind	Storms Subdomain	8
+crb/spell_list/SPELL_LIST	Wind Wall	Air	2
+crb/spell_list/SPELL_LIST	Wind Wall	Cloud Subdomain	2
+crb/spell_list/SPELL_LIST	Wind Wall	Wind Subdomain	2
+crb/spell_list/SPELL_LIST	Wood Shape	Artifice	2
+crb/spell_list/SPELL_LIST	Wood Shape	Construct Subdomain	2
+crb/spell_list/SPELL_LIST	Wood Shape	Toil Subdomain	2
+crb/spell_list/SPELL_LIST	Word of Chaos	Chaos	7
+crb/spell_list/SPELL_LIST	Word of Chaos	Azata Subdomain (Chaos)	7
+crb/spell_list/SPELL_LIST	Word of Chaos	Demon Subdomain (Chaos)	7
+crb/spell_list/SPELL_LIST	Word of Chaos	Protean Subdomain	7
+crb/spell_list/SPELL_LIST	Align Weapon (Chaos Only)	Chaos	2
+crb/spell_list/SPELL_LIST	Align Weapon (Chaos Only)	Azata Subdomain (Chaos)	2
+crb/spell_list/SPELL_LIST	Align Weapon (Chaos Only)	Demon Subdomain (Chaos)	2
+crb/spell_list/SPELL_LIST	Align Weapon (Chaos Only)	Protean Subdomain	2
+crb/spell_list/SPELL_LIST	Align Weapon (Evil Only)	Evil	2
+crb/spell_list/SPELL_LIST	Align Weapon (Evil Only)	Daemon Subdomain	2
+crb/spell_list/SPELL_LIST	Align Weapon (Evil Only)	Demon Subdomain (Evil)	2
+crb/spell_list/SPELL_LIST	Align Weapon (Evil Only)	Devil Subdomain (Evil)	2
+crb/spell_list/SPELL_LIST	Align Weapon (Good Only)	Good	2
+crb/spell_list/SPELL_LIST	Align Weapon (Good Only)	Agathion Subdomain	2
+crb/spell_list/SPELL_LIST	Align Weapon (Good Only)	Archon Subdomain (Good)	2
+crb/spell_list/SPELL_LIST	Align Weapon (Good Only)	Azata Subdomain (Good)	2
+crb/spell_list/SPELL_LIST	Align Weapon (Law Only)	Law	2
+crb/spell_list/SPELL_LIST	Align Weapon (Law Only)	Archon Subdomain (Law)	2
+crb/spell_list/SPELL_LIST	Align Weapon (Law Only)	Devil Subdomain (Law)	2
+crb/spell_list/SPELL_LIST	Align Weapon (Law Only)	Inevitable Subdomain	2
+crb/spell_list/SPELL_LIST	Beast Shape III (Animals Only)	Animal	4
+crb/spell_list/SPELL_LIST	Beast Shape III (Animals Only)	Feather Subdomain	5
+crb/spell_list/SPELL_LIST	Beast Shape III (Animals Only)	Fur Subdomain	5
+crb/spell_list/SPELL_LIST	Blindness/Deafness (Blindness Only)	Darkness	2
+crb/spell_list/SPELL_LIST	Elemental Body IV (Air Only)	Air	7
+crb/spell_list/SPELL_LIST	Elemental Body IV (Air Only)	Cloud Subdomain	7
+crb/spell_list/SPELL_LIST	Elemental Body IV (Air Only)	Wind Subdomain	7
+crb/spell_list/SPELL_LIST	Elemental Body IV (Earth Only)	Earth	7
+crb/spell_list/SPELL_LIST	Elemental Body IV (Earth Only)	Caves Subdomain	7
+crb/spell_list/SPELL_LIST	Elemental Body IV (Earth Only)	Metal Subdomain	7
+crb/spell_list/SPELL_LIST	Elemental Body IV (Fire Only)	Fire	7
+crb/spell_list/SPELL_LIST	Elemental Body IV (Fire Only)	Smoke Subdomain	7
+crb/spell_list/SPELL_LIST	Elemental Body IV (Water Only)	Water	7
+crb/spell_list/SPELL_LIST	Elemental Body IV (Water Only)	Oceans Subdomain	7
+crb/spell_list/SPELL_LIST	Elemental Swarm (Air Spell Only)	Air	9
+crb/spell_list/SPELL_LIST	Elemental Swarm (Earth Spell Only)	Earth	9
+crb/spell_list/SPELL_LIST	Elemental Swarm (Earth Spell Only)	Caves Subdomain	9
+crb/spell_list/SPELL_LIST	Elemental Swarm (Earth Spell Only)	Metal Subdomain	9
+crb/spell_list/SPELL_LIST	Elemental Swarm (Fire Spell Only)	Fire	9
+crb/spell_list/SPELL_LIST	Elemental Swarm (Fire Spell Only)	Smoke Subdomain	9
+crb/spell_list/SPELL_LIST	Elemental Swarm (Water Spell Only)	Water	9
+crb/spell_list/SPELL_LIST	Summon Nature's Ally IV (Animals Only)	Animal	4
+crb/spell_list/SPELL_LIST	Summon Nature's Ally IV (Animals Only)	Feather Subdomain	4
+crb/spell_list/SPELL_LIST	Summon Nature's Ally IV (Animals Only)	Fur Subdomain	4
+crb/spell_list/SPELL_LIST	Summon Nature's Ally VIII (Animals Only)	Animal	8
+crb/spell_list/SPELL_LIST	Summon Nature's Ally VIII (Animals Only)	Feather Subdomain	8
+crb/spell_list/SPELL_LIST	Summon Nature's Ally VIII (Animals Only)	Fur Subdomain	8
+crb/spell_list/SPELL_LIST	Summon Monster V (1d3 Shadows)	Darkness	5
+crb/spell_list/SPELL_LIST	Summon Monster IX (Chaos Spell Only)	Chaos	9
+crb/spell_list/SPELL_LIST	Summon Monster IX (Chaos Spell Only)	Azata Subdomain (Chaos)	9
+crb/spell_list/SPELL_LIST	Summon Monster IX (Chaos Spell Only)	Demon Subdomain (Chaos)	9
+crb/spell_list/SPELL_LIST	Summon Monster IX (Chaos Spell Only)	Protean Subdomain	9
+crb/spell_list/SPELL_LIST	Summon Monster IX (Evil Spell Only)	Evil	9
+crb/spell_list/SPELL_LIST	Summon Monster IX (Evil Spell Only)	Daemon Subdomain	9
+crb/spell_list/SPELL_LIST	Summon Monster IX (Evil Spell Only)	Demon Subdomain (Evil)	9
+crb/spell_list/SPELL_LIST	Summon Monster IX (Evil Spell Only)	Devil Subdomain (Evil)	9
+crb/spell_list/SPELL_LIST	Summon Monster IX (Good Spell Only)	Good	9
+crb/spell_list/SPELL_LIST	Summon Monster IX (Good Spell Only)	Agathion Subdomain	9
+crb/spell_list/SPELL_LIST	Summon Monster IX (Good Spell Only)	Archon Subdomain (Good)	9
+crb/spell_list/SPELL_LIST	Summon Monster IX (Good Spell Only)	Azata Subdomain (Good)	9
+crb/spell_list/SPELL_LIST	Summon Monster IX (Law Spell Only)	Law	9
+crb/spell_list/SPELL_LIST	Summon Monster IX (Law Spell Only)	Archon Subdomain (Law)	9
+crb/spell_list/SPELL_LIST	Summon Monster IX (Law Spell Only)	Devil Subdomain (Law)	9
+crb/spell_list/SPELL_LIST	Summon Monster IX (Law Spell Only)	Inevitable Subdomain	9
+crb/spell_list/SPELL_LIST	Whispering Wind	Wind Subdomain	1
+crb/spell_list/SPELL_LIST	Solid Fog	Cloud Subdomain	4
+crb/spell_list/SPELL_LIST	Wind Walk	Wind Subdomain	6
+apg/spell_list/SPELL_LIST	Winds of Vengeance	Wind Subdomain	9
+crb/spell_list/SPELL_LIST	Magic Fang	Fur Subdomain	1
+crb/spell_list/SPELL_LIST	Feather Fall	Feather Subdomain	2
+apg/spell_list/SPELL_LIST	Beast Shape I (Animals Only)	Fur Subdomain	3
+apg/spell_list/SPELL_LIST	Fly (Mass)	Feather Subdomain	6
+crb/spell_list/SPELL_LIST	Command	Toil Subdomain	1
+crb/spell_list/SPELL_LIST	Command	Devil Subdomain (Evil)	1
+crb/spell_list/SPELL_LIST	Command	Devil Subdomain (Law)	1
+crb/spell_list/SPELL_LIST	Waves of Fatigue	Toil Subdomain	5
+crb/spell_list/SPELL_LIST	Limited Wish	Construct Subdomain	7
+crb/spell_list/SPELL_LIST	Polymorph Any Object	Construct Subdomain	8
+crb/spell_list/SPELL_LIST	Doom	Demon Subdomain (Chaos)	1
+crb/spell_list/SPELL_LIST	Doom	Demon Subdomain (Evil)	1
+crb/spell_list/SPELL_LIST	Expeditious Retreat	Azata Subdomain (Chaos)	1
+crb/spell_list/SPELL_LIST	Expeditious Retreat	Exploration Subdomain	1
+crb/spell_list/SPELL_LIST	Displacement	Protean Subdomain	3
+apg/spell_list/SPELL_LIST	Planar Binding (Proteans Only)	Protean Subdomain	6
+apg/spell_list/SPELL_LIST	Planar Binding (Demons Only)	Demon Subdomain (Chaos)	6
+apg/spell_list/SPELL_LIST	Planar Binding (Demons Only)	Demon Subdomain (Evil)	6
+apg/spell_list/SPELL_LIST	Planar Ally (Azata Only)	Azata Subdomain (Chaos)	6
+apg/spell_list/SPELL_LIST	Euphoric Tranquility	Love Subdomain	8
+crb/spell_list/SPELL_LIST	Alarm	Home Subdomain	1
+crb/spell_list/SPELL_LIST	Create Food and Water	Family Subdomain	3
+crb/spell_list/SPELL_LIST	Guards and Wards	Home Subdomain	7
+crb/spell_list/SPELL_LIST	Guards and Wards	Wards Subdomain	6
+crb/spell_list/SPELL_LIST	Sleep	Night Subdomain	1
+apg/spell_list/SPELL_LIST	Blindness/Deafness (Only Cause Blindness)	Loss Subdomain	2
+apg/spell_list/SPELL_LIST	Blindness/Deafness (Only Cause Blindness)	Night Subdomain	2
+crb/spell_list/SPELL_LIST	Enervation	Loss Subdomain	5
+crb/spell_list/SPELL_LIST	Enervation	Undead Subdomain	4
+apg/spell_list/SPELL_LIST	Summon Monster V (Summons 1d3 Shadows)	Night Subdomain	5
+crb/spell_list/SPELL_LIST	Modify Memory	Loss Subdomain	6
+crb/spell_list/SPELL_LIST	Modify Memory	Memory Subdomain	6
+crb/spell_list/SPELL_LIST	Energy Drain	Loss Subdomain	9
+crb/spell_list/SPELL_LIST	Energy Drain	Undead Subdomain	9
+crb/spell_list/SPELL_LIST	Ghoul Touch	Undead Subdomain	2
+crb/spell_list/SPELL_LIST	Keen Edge	Murder Subdomain	3
+apg/spell_list/SPELL_LIST	Suffocation	Murder Subdomain	5
+apg/spell_list/SPELL_LIST	Suffocation (Mass)	Murder Subdomain	9
+crb/spell_list/SPELL_LIST	Gust of Wind	Catastrophe Subdomain	2
+apg/spell_list/SPELL_LIST	Moonstruck	Rage Subdomain	6
+apg/spell_list/SPELL_LIST	Moonstruck	Insanity Subdomain	4
+apg/spell_list/SPELL_LIST	Create Pit	Caves Subdomain	2
+apg/spell_list/SPELL_LIST	Spiked Pit	Caves Subdomain	3
+apg/spell_list/SPELL_LIST	Hungry Pit	Caves Subdomain	6
+crb/spell_list/SPELL_LIST	Iron Body	Metal Subdomain	8
+crb/spell_list/SPELL_LIST	Vampiric Touch	Daemon Subdomain	3
+crb/spell_list/SPELL_LIST	Vampiric Touch	Blood Subdomain	3
+apg/spell_list/SPELL_LIST	Planar Binding (Devils Only)	Devil Subdomain (Evil)	6
+apg/spell_list/SPELL_LIST	Planar Binding (Devils Only)	Devil Subdomain (Law)	6
+apg/spell_list/SPELL_LIST	Planar Binding (Daemons Only)	Daemon Subdomain	6
+crb/spell_list/SPELL_LIST	Pyrotechnics	Smoke Subdomain	2
+crb/spell_list/SPELL_LIST	Stinking Cloud	Smoke Subdomain	3
+apg/spell_list/SPELL_LIST	Fiery Body	Ash Subdomain	9
+crb/spell_list/SPELL_LIST	Zone of Truth	Honor Subdomain	2
+crb/spell_list/SPELL_LIST	Heroism (Greater)	Heroism Subdomain	6
+crb/spell_list/SPELL_LIST	Tongues	Agathion Subdomain	3
+crb/spell_list/SPELL_LIST	Tongues	Language Subdomain	3
+apg/spell_list/SPELL_LIST	Planar Ally (Agathions Only)	Agathion Subdomain	6
+apg/spell_list/SPELL_LIST	Planar Ally (Archon Only)	Archon Subdomain (Good)	6
+apg/spell_list/SPELL_LIST	Planar Ally (Archon Only)	Archon Subdomain (Law)	6
+crb/spell_list/SPELL_LIST	Remove Disease	Restoration Subdomain	2
+crb/spell_list/SPELL_LIST	Neutralize Poison	Restoration Subdomain	4
+crb/spell_list/SPELL_LIST	Raise Dead	Resurrection Subdomain	5
+crb/spell_list/SPELL_LIST	Resurrection	Resurrection Subdomain	7
+crb/spell_list/SPELL_LIST	Resurrection	Divine Subdomain	7
+crb/spell_list/SPELL_LIST	True Resurrection	Resurrection Subdomain	9
+apg/spell_list/SPELL_LIST	Memory Lapse	Memory Subdomain	2
+apg/spell_list/SPELL_LIST	Seek Thoughts	Thought Subdomain	3
+crb/spell_list/SPELL_LIST	Command Undead	Inevitable Subdomain	3
+apg/spell_list/SPELL_LIST	Planar Binding (Inevitables Only)	Inevitable Subdomain	6
+crb/spell_list/SPELL_LIST	Plane Shift	Freedom Subdomain	5
+crb/spell_list/SPELL_LIST	Symbol of Persuasion	Revolution Subdomain	6
+crb/spell_list/SPELL_LIST	Bane	Curse Subdomain	1
+crb/spell_list/SPELL_LIST	Augury	Fate Subdomain	2
+apg/spell_list/SPELL_LIST	Borrow Fortune	Fate Subdomain	3
+crb/spell_list/SPELL_LIST	Bestow Curse	Curse Subdomain	3
+crb/spell_list/SPELL_LIST	Eyebite	Curse Subdomain	6
+apg/spell_list/SPELL_LIST	Phantasmal Web	Insanity Subdomain	6
+apg/spell_list/SPELL_LIST	Cloak of Dreams	Nightmare Subdomain	6
+crb/spell_list/SPELL_LIST	Magic Aura	Arcane Subdomain	1
+crb/spell_list/SPELL_LIST	Bless Water	Divine Subdomain	2
+crb/spell_list/SPELL_LIST	Arcane Eye	Arcane Subdomain	4
+apg/spell_list/SPELL_LIST	Cleanse	Divine Subdomain	5
+crb/spell_list/SPELL_LIST	Analyze Dweomer	Arcane Subdomain	6
+apg/spell_list/SPELL_LIST	Brilliant Inspiration	Leadership Subdomain	6
+apg/spell_list/SPELL_LIST	Sacrificial Oath	Martyr Subdomain	6
+crb/spell_list/SPELL_LIST	Contagion	Decay Subdomain	3
+crb/spell_list/SPELL_LIST	Poison	Decay Subdomain	4
+crb/spell_list/SPELL_LIST	Shield	Defense Subdomain	1
+crb/spell_list/SPELL_LIST	Remove Blindness/Deafness	Defense Subdomain	3
+crb/spell_list/SPELL_LIST	Atonement	Purity Subdomain	5
+apg/spell_list/SPELL_LIST	Deflection	Defense Subdomain	7
+apg/spell_list/SPELL_LIST	Rest Eternal	Ancestors Subdomain	4
+crb/spell_list/SPELL_LIST	Trap the Soul	Souls Subdomain	9
+crb/spell_list/SPELL_LIST	Arcane Lock	Wards Subdomain	1
+apg/spell_list/SPELL_LIST	Share Language	Language Subdomain	2
+crb/spell_list/SPELL_LIST	Dimensional Anchor	Wards Subdomain	4
+crb/spell_list/SPELL_LIST	Planar Binding (Lesser)	Wards Subdomain	5
+crb/spell_list/SPELL_LIST	Bull's Strength (Mass)	Ferocity Subdomain	6
+crb/spell_list/SPELL_LIST	Faerie Fire	Light Subdomain	1
+crb/spell_list/SPELL_LIST	Continual Flame	Day Subdomain	2
+crb/spell_list/SPELL_LIST	Daylight	Light Subdomain	3
+crb/spell_list/SPELL_LIST	Daylight	Day Subdomain	3
+crb/spell_list/SPELL_LIST	Floating Disk	Trade Subdomain	1
+crb/spell_list/SPELL_LIST	Locate Creature	Exploration Subdomain	4
+crb/spell_list/SPELL_LIST	Overland Flight	Trade Subdomain	5
+apg/spell_list/SPELL_LIST	World Wave	Exploration Subdomain	9
+crb/spell_list/SPELL_LIST	Mirror Image	Deception Subdomain	2
+crb/spell_list/SPELL_LIST	Ethereal Jaunt	Thievery Subdomain	7
+crb/spell_list/SPELL_LIST	Project Image	Deception Subdomain	7
+apg/spell_list/SPELL_LIST	Wall of Thorms	Blood Subdomain	5
+crb/spell_list/SPELL_LIST	Inflict Serious Wounds (Mass)	Blood Subdomain	7
+crb/spell_list/SPELL_LIST	Planar Ally (Greater)	Tactics Subdomain	8
+apg/spell_list/SPELL_LIST	Slipstream	Oceans Subdomain	2
+crb/spell_list/SPELL_LIST	Water Walk	Oceans Subdomain	3
+crb/spell_list/SPELL_LIST	Freezing Sphere	Ice Subdomain	7
+crb/spell_list/SPELL_LIST	Polar Ray	Ice Subdomain	9
+apg/spell_list/SPELL_LIST	Tsunami	Oceans Subdomain	9
+crb/spell_list/SPELL_LIST	Goodberry	Seasons Subdomain	1
+crb/spell_list/SPELL_LIST	Blight	Seasons Subdomain	4
+crb/spell_list/SPELL_LIST	Call Lightning Storm	Storms Subdomain	5
+apg/spell_list/SPELL_LIST	Sirocco	Storms Subdomain	6
+acg/spell_list/SPELL_LIST	Summon Monster V (fire elementals only)	Flame (Spirit)	5
+bestiary_6/spell_list/SPELL_LIST	Animal Growth (Reptiles Only)	Scalykind	5
+bestiary_6/spell_list/SPELL_LIST	Animal Shapes (Reptiles Only)	Scalykind	8
+ultimate_magic/spell_list/SPELL_LIST	Animal Shapes (Aquatic Creatures Only)	Aquatic	7
+ultimate_magic/spell_list/SPELL_LIST	Animal Shapes (Amphibians Only)	Frog	7
+ultimate_magic/spell_list/SPELL_LIST	Animal Shapes (Apes and Monkeys Only)	Monkey	7
+ultimate_magic/spell_list/SPELL_LIST	Animal Shapes (Birds Only)	Eagle	7
+ultimate_magic/spell_list/SPELL_LIST	Animal Shapes (Canines Only)	Wolf	7
+ultimate_magic/spell_list/SPELL_LIST	Animal Shapes (Reptiles and Snakes Only)	Serpent	7
+ultimate_magic/spell_list/SPELL_LIST	Statue (looking like a stalagmite or stalactite)	Cave	7
+ultimate_magic/spell_list/SPELL_LIST	Summon Nature's Ally V (Dire Ape or Girallon only)	Monkey	5
+ultimate_magic/spell_list/SPELL_LIST	Transmute Rock to Mud (loose sand instead of mud)	Desert	5
+ultimate_magic/spell_list/SPELL_LIST	Frostbite	Arctic	1
+apg/spell_list/SPELL_LIST	Glide	Jungle	1
+apg/spell_list/SPELL_LIST	Stone Fist	Mountain	1
+crb/spell_list/SPELL_LIST	Mount	Plains	1
+apg/spell_list/SPELL_LIST	Hydraulic Push	Swamp	1
+ultimate_wilderness/spell_list/SPELL_LIST	Animal Growth (Reptiles Only)	Scalykind	5
+ultimate_wilderness/spell_list/SPELL_LIST	Animal Shapes (Reptiles Only)	Scalykind	8
+inner_sea_world_guide/spell_list/SPELL_LIST	Interplanetary Teleport	Void	9
+inner_sea_world_guide/spell_list/SPELL_LIST	Animal Growth (Reptiles Only)	Scalykind	5
+inner_sea_world_guide/spell_list/SPELL_LIST	Animal Shapes (Reptiles Only)	Scalykind	8

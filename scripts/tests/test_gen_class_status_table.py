@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Regression test for `scripts/gen_class_status_table.py`.
 
-SD-36 Epic F, batch F0, step F0e (`docs/release/SD-36-consolidation/
+SD-36 Epic F, batch F0, step F0e (`docs/stc/stc-36-consolidation/
 epic-f-class-completion.md` §2, F0.3). Pure unit tests against synthetic
 census documents and a synthetic `status.md`-shaped fixture -- never
 invokes the real `class_census` bin (that would make this suite pay for a

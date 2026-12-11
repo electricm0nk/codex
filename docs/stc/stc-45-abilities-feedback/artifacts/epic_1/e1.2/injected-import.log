@@ -1,0 +1,34 @@
+    Finished `test` profile [optimized] target(s) in 0.11s
+     Running tests/pcg_import_parity.rs (/home/ubuntu/cargo-target/stc45-tests/debug/deps/pcg_import_parity-70f0b3017856b7a8)
+
+running 4 tests
+test pcg_import_parity_a_committed_ledger_row_that_is_not_ruled_is_refused - should panic ... ok
+test pcg_import_parity_a_value_codex_lacks_is_a_difference ... ok
+test pcg_import_parity_names_a_difference_the_list_does_not_hold ... ok
+test pcg_import_parity_every_difference_is_listed_and_the_count_only_goes_down ... FAILED
+
+failures:
+
+---- pcg_import_parity_every_difference_is_listed_and_the_count_only_goes_down stdout ----
+pf_Cleric: fields compared 48, equal 27, ruled 0, differences 21
+pf_Paladin: fields compared 66, equal 36, ruled 0, differences 30
+pf_Rogue: fields compared 96, equal 53, ruled 0, differences 43
+pf_goldielocks: fields compared 58, equal 19, ruled 0, differences 39
+sf_mechanic: fields compared 173, equal 120, ruled 0, differences 53
+sf_mechanic_drone: fields compared 60, equal 0, ruled 0, differences 60
+sf_soldier: fields compared 107, equal 96, ruled 0, differences 11
+SKIPPED: the operator's export is absent under /home/ubuntu/workspace/outbox/codex/samples/parity (run.sh --operator; decisions.md §10)
+pcg_import_parity: 7 of 7 builds compared, 257 differences (committed number, both gates: 1233)
+
+thread 'pcg_import_parity_every_difference_is_listed_and_the_count_only_goes_down' (2750613) panicked at crates/codex-ingest/tests/pcg_import_parity.rs:596:5:
+2 failures:
+a difference the committed list does not hold: sf_soldier	hp	75	74
+1234 differences, above the committed 1233 (difference-count.txt): that number only goes down
+
+
+failures:
+    pcg_import_parity_every_difference_is_listed_and_the_count_only_goes_down
+
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.08s
+
+error: test failed, to rerun pass `-p codex-ingest --test pcg_import_parity`

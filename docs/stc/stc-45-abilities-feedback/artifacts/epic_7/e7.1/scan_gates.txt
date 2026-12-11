@@ -1,0 +1,90 @@
+## kanban not complete:
+ E7.1   E7.2   E7.3   E7.4   E7.5  
+## card count:
+91
+## C0 remote:
+1
+## C0 gen_workflow:
+wrote docs/stc/stc-45-abilities-feedback/artifacts/cycle_0/workflow.js: 91 cards (sections only; the rows are read from the board at run time), 119 REDs, 0 shards
+## C1 version:
+0.45.0
+## C1 notes:
+docs/stc/stc-45-abilities-feedback/release-notes.md
+## E0.1:
+Ran 9 tests in 6.709s
+
+OK
+## E0.2:
+Ran 7 tests in 3.046s
+
+OK
+## E0.3:
+0 lines
+## E0.5:
+PCGEN_CORPUS_ROOT is unset or has no pathfinder/ folder; run: eval "$(bash scripts/fetch-pcgen-oracle.sh --check --quiet)"
+exit 0
+## E0.6-9 files:
+15682 docs/stc/stc-45-abilities-feedback/artifacts/epic_0/book-census.tsv
+9473339 docs/stc/stc-45-abilities-feedback/artifacts/epic_0/class-spell-lists.tsv
+399145 docs/stc/stc-45-abilities-feedback/artifacts/epic_0/equipment-names.tsv
+11126 docs/stc/stc-45-abilities-feedback/artifacts/epic_0/equipment-unmatched.tsv
+382718 docs/stc/stc-45-abilities-feedback/artifacts/epic_0/multiclass-members.tsv
+6075 docs/stc/stc-45-abilities-feedback/artifacts/epic_0/pcg-line-routing.tsv
+## E0.P:
+exit 0
+## E1 builds:
+54 rows, 54 classes, 7 multiclass, seed 20261203: OK
+exit 0
+## E1 files:
+55
+58 builds.tsv rows
+## E1 export+pdf:
+0 missing
+## E1 no sample:
+0
+## E2 cards table:
+0
+## E2 switches:
+4
+## E5 codemirror:
+0
+## E5 package:
+0
+## E5 textarea:
+apps/desktop/src/App.tsx
+## E6 census open rows:
+27
+## doc links:
+0 broken relative links in docs/**/*.md
+exit 0
+## name guard:
+PASS: no class rose above the baseline
+exit 0
+## inventory:
+ok: 1368 units = 1368 inventory rows
+exit 0
+## E0.5 (oracle env set):
+rows=186 pcc_total=339 difference=153 (extra .pcc inside book folders=150, .pcc outside any book folder=3) our_folders=38 mapped_rows=38
+exit 0
+## E2 switches lines:
+apps/desktop/src-tauri/src/character_hub.rs:19063:        for legacy_switch in ["ignoreFeatBudget", "ignoreAbilityBudget"] {
+apps/desktop/src-tauri/src/character_hub.rs:19068:        let legacy_rows = serde_json::json!([{"kind": "feat", "id": "Toughness", "override": "ignoreFeatBudget"}, {"kind": "ability", "id": "class_fea
+apps/desktop/src-tauri/src/character_hub.rs:24335:        let legacy = r#"{"grants":[],"feats":[],"equipment":[{"id":"r1","name":"Ring of Hats","description":"","stats":[],"slot":"ring"}],"spells":[],
+apps/desktop/src-tauri/src/character_ledger.rs:202:        .filter(|row| !row["override"].as_str().is_some_and(|legacy| ["ignoreFeatBudget", "ignoreAbilityBudget"].contains(&legacy)))
+## fresh census runs at aac8273fdf
+$ class_spell_census --check
+spelllevel_groups_skipped=14
+rows=63330
+exit=1
+$ pcg_line_census --check
+rows=89 lines=15411 oracle_files=48 (refused 2) sample_files=38 (refused 0) right=56 custom-wrong=11 custom-right=22 dropped=0
+exit=1
+cmp exit=0
+$ equipment_name_census --check
+FAIL: list (a) has 1780 rows; list (b) has 1 `in our data, not matched` lines
+exit=1
+equipment-names.tsv
+equipment-unmatched.tsv
+pcg-line-routing.tsv
+cmp equipment-names exit=0
+cmp equipment-unmatched exit=0

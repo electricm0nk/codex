@@ -1,27 +1,40 @@
-//! Pathfinder whole-character parity at the desktop (SD-42 `decisions.md §9`, E4.13; OPERATOR Q3, Q4).
+//! Pathfinder whole-character parity at the desktop (SD-42 `decisions.md §9`; STC-45 E1.2).
 //!
-//! The sidecar's gate (`crates/codex-ingest/tests/pcg_import_parity.rs`, E1.7) cannot link this crate,
-//! so it reads every Pathfinder total `not-computed`. Here each Pathfinder sample (`pf_*.pcg` under
-//! `$PCGEN_REPO_DIR/code/testsuite/PCGfiles`) and, on the operator's machine, the operator's file go
-//! the way a player's import goes: the converter the sidecar runs, the app's `import_pcg_json` into a
-//! fresh root, then `load_saved_character_at_root`. The sheet's own numbers -- the effective ability
-//! scores and the engine's explanation rows -- are compared with PCGen's export of the same file
-//! (`scripts/oracle_harness/pcg_import_parity/exports/<sample>.txt`, the real engine at the pin):
-//! the six scores, HP, AC, base attack, melee and ranged attack, initiative, the three saves, every
-//! skill PCGen lists, every weapon's attack, and spells per day and DC by class and level.
+//! The sidecar's gate (`crates/codex-ingest/tests/pcg_import_parity.rs`) cannot link this crate, so it
+//! compares what the importer reads and leaves every Pathfinder total to this gate. Here each Pathfinder
+//! sample (`pf_*.pcg` under `$PCGEN_REPO_DIR/code/testsuite/PCGfiles`), every committed test character
+//! (a folder of `tests/fixtures/pcg_characters/`) and, on the operator's machine, the operator's file
+//! go the way a player's import goes: the converter the sidecar runs, the app's `import_pcg_json` into
+//! a fresh root, then `load_saved_character_at_root`. The sheet's own numbers -- the effective ability
+//! scores and the engine's explanation rows -- are compared with PCGen's export of the same file (the
+//! real engine at the pin).
 //!
-//! A difference is a row of `explained_desktop.tsv` beside the sidecar's `explained.tsv`, in its shape
-//! and with its rules (`build, field, pcgen, codex, why, decision`; a field ending `*` is a prefix; a
-//! `*` value matches any; a row that explains no difference fails). The operator's rows stay in
-//! `$HOME/sample_pcg/parity/explained_desktop.tsv` (`decisions.md §10`); only counts are printed.
+//! **Every exported value is compared.** [`pcgen_view`] turns each line of the export into a field, or
+//! names it a label, a count, prose, or a line the sidecar's gate compares; a key it does not know
+//! fails the test. A value the sheet does not have reads `absent` and is a difference: a weapon only
+//! PCGen lists, each attack of a full attack after the first, a refused import's every value.
 //!
-//! **Does not cover:** a skill PCGen leaves out of its export (a trained-only skill with no ranks;
-//! Codex's number for it is not compared); a weapon's damage, critical or range (attack only); a
-//! weapon only one side lists (PCGen lists every weapon held, a mount's too; the sidecar's gate
-//! compares where each line is); a thrown use or a Power Attack line of a weapon; a weapon is matched
-//! by its name's words with `+N`, `Masterwork` and `Small` removed, so two weapons of one kind compare
-//! as one (E4.15); feats, spells, gear and money (the sidecar's gate compares them);
-//! Starfinder (E1.7, E1.10, E4.14); any `.pcg` but the 4 samples and the operator's file.
+//! **A difference is a row of `tests/fixtures/pcg_characters/differences-sheet.tsv`** (`build, field,
+//! pcgen, codex`). A test fails on a measured difference the list does not hold (it names the row) and
+//! on a listed row no longer measured (delete the row and lower the count). The rows of this list and
+//! of the sidecar's `differences-import.tsv` together are the number in `difference-count.txt`, which
+//! only goes down.
+//!
+//! **One reason lets a difference stand:** a row of `explained_desktop.tsv` (beside the sidecar's
+//! `explained.tsv`, in its shape) whose `why` is `ruled` and whose decision names the section (`§`) of
+//! the operator's ruling. A ruled row that covers no difference fails. The operator's rows stay in
+//! `$HOME/workspace/outbox/codex/samples/parity/explained_desktop.tsv` (`decisions.md §10`); only
+//! counts are printed, and its differences are not held to the committed number.
+//!
+//! **Does not cover:** a value the sheet shows that PCGen's export does not hold (a skill PCGen leaves
+//! out; a weapon row only Codex lists); `absent` says this gate found no engine row for the value,
+//! which is either a value the sheet lacks or a row [`codex_view`] does not read yet -- the difference
+//! table separates the two; a prepared caster's class list (book 0 at a level with no number known);
+//! PCGen prose (`DESC`); a second copy of one spell in one book; a weapon is matched by its name's
+//! words with `+N`, `Masterwork` and `Small` removed, a second weapon of the same words as `<name>#2`,
+//! a thrown line as its gear line's long name with `Thrown` (Codex's `<weapon> (Thrown)` line);
+//! feats, chosen spells, gear lines and money (the sidecar's gate compares them); Starfinder (the
+//! sidecar's gate); any `.pcg` but the 4 samples, the committed characters and the operator's file.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
@@ -34,8 +47,80 @@ use super::*;
 const HARNESS: &str = "scripts/oracle_harness/pcg_import_parity";
 const LEDGER: &str = "explained_desktop.tsv";
 const SAMPLES: [&str; 4] = ["pf_Cleric", "pf_Paladin", "pf_Rogue", "pf_goldielocks"];
-/// The sidecar's `why` vocabulary (`pcg_import_parity.rs` `WHYS`).
-const WHYS: [&str; 6] = ["fixable", "desktop-computes", "engine-does-not-compute", "oracle-departs", "codex-rule", "import-refuses"];
+/// The committed test characters, the list of this gate's differences, the sidecar gate's list and
+/// the number the two lists' rows together are.
+const CHARACTERS: &str = "tests/fixtures/pcg_characters";
+const DIFFERENCES: &str = "differences-sheet.tsv";
+const IMPORT_DIFFERENCES: &str = "differences-import.tsv";
+const DIFFERENCE_COUNT: &str = "difference-count.txt";
+/// The one reason a difference may stand: the operator ruled on it (the decision names the section).
+const RULED: &str = "ruled";
+/// An export line that is one value by itself, and its field.
+const SCALARS: [(&str, &str); 35] = [
+    ("TOTALLEVELS", "level"),
+    ("HP", "hp"),
+    ("AC.TOTAL", "ac"),
+    ("AC.TOUCH", "ac.touch"),
+    ("AC.FLATFOOTED", "ac.flatfooted"),
+    ("AC.BASE", "ac.base"),
+    ("AC.ARMOR", "ac.armor"),
+    ("AC.SHIELD", "ac.shield"),
+    ("AC.ABILITY", "ac.ability"),
+    ("AC.SIZE", "ac.size"),
+    ("AC.NATURALARMOR", "ac.naturalarmor"),
+    ("AC.DEFLECTION", "ac.deflection"),
+    ("AC.DODGE", "ac.dodge"),
+    ("AC.MISC", "ac.misc"),
+    ("ACCHECK", "armor_check"),
+    ("MAXDEX", "max_dex"),
+    ("SPELLFAILURE", "spell_failure"),
+    ("BAB", "bab"),
+    ("ATTACK.MELEE.TOTAL", "attack.melee"),
+    ("ATTACK.MELEE.MISC", "attack.melee.misc"),
+    ("ATTACK.RANGED.TOTAL", "attack.ranged"),
+    ("ATTACK.RANGED.MISC", "attack.ranged.misc"),
+    ("VAR.CMB", "cmb"),
+    ("VAR.CMD", "cmd"),
+    ("INITIATIVEMOD", "initiative"),
+    ("INITIATIVEMISC", "initiative.misc"),
+    ("INITIATIVEBONUS", "initiative.bonus"),
+    ("VISION", "vision"),
+    ("DR", "dr"),
+    ("SR", "sr"),
+    ("TOTAL.WEIGHT", "carried.weight"),
+    ("TOTAL.LOAD", "carried.load"),
+    ("WEIGHT.LIGHT", "load.light"),
+    ("WEIGHT.MEDIUM", "load.medium"),
+    ("WEIGHT.HEAVY", "load.heavy"),
+];
+
+/// An engine row that is one of PCGen's values by itself, and its field.
+const ENGINE_ROWS: [(&str, &str); 24] = [
+    ("hit_points.max", "hp"),
+    ("defense.baseline_armor_class", "ac"),
+    ("defense.touch_armor_class", "ac.touch"),
+    ("defense.flat_footed_armor_class", "ac.flatfooted"),
+    ("defense.armor_class.armor", "ac.armor"),
+    ("defense.armor_class.shield", "ac.shield"),
+    ("defense.armor_class.dexterity", "ac.ability"),
+    ("defense.armor_class.size", "ac.size"),
+    ("defense.armor_class.natural", "ac.naturalarmor"),
+    ("defense.armor_class.deflection", "ac.deflection"),
+    ("defense.armor_class.misc", "ac.misc"),
+    ("class_chassis.base_attack_bonus", "bab"),
+    ("combat.baseline_melee_attack_bonus", "attack.melee"),
+    ("combat.baseline_ranged_attack_bonus", "attack.ranged"),
+    ("combat.combat_maneuver_bonus", "cmb"),
+    ("defense.combat_maneuver_defense", "cmd"),
+    ("initiative.total", "initiative"),
+    ("speed.land", "move.walk"),
+    ("ability_modifier.strength", "stat.STR.mod"),
+    ("ability_modifier.dexterity", "stat.DEX.mod"),
+    ("ability_modifier.constitution", "stat.CON.mod"),
+    ("ability_modifier.intelligence", "stat.INT.mod"),
+    ("ability_modifier.wisdom", "stat.WIS.mod"),
+    ("ability_modifier.charisma", "stat.CHA.mod"),
+];
 
 fn repo_root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../../..")
@@ -53,11 +138,30 @@ fn oracle_dir() -> PathBuf {
     }
 }
 
-/// `+3` / `-1` / `+10/+5` / `3+1` -> the first number, or the sum of a `3+1` (a domain slot).
-fn number(text: &str) -> Option<i64> {
-    let first = text.trim().split('/').next()?.trim();
-    let body = first.strip_prefix('+').unwrap_or(first);
-    body.parse::<i64>().ok().or_else(|| body.parse::<f64>().ok().map(|f| f.round() as i64)).or_else(|| body.split('+').map(|p| p.trim().parse::<i64>().ok()).sum())
+/// One number as both sides print it: `+3` -> `3`, `80 ft.` -> `80`, `1,000` -> `1000`, `12.0` -> `12`,
+/// `3+1` (a per-day with a domain slot) -> `4`.
+fn number(part: &str) -> Option<String> {
+    let word = part.split_whitespace().next()?;
+    let body = word.strip_prefix('+').unwrap_or(word).replace(',', "");
+    if let Ok(n) = body.parse::<f64>() {
+        return Some(if n.fract() == 0.0 { (n as i64).to_string() } else { n.to_string() });
+    }
+    body.split('+').map(|p| p.parse::<i64>().ok()).sum::<Option<i64>>().map(|n| n.to_string())
+}
+
+/// A value as both sides print it: every number of it (`+10/+5` -> `10/5`, each attack of a full
+/// attack); a value that is no number (`1d8+4`, `19-20`) as PCGen prints it; nothing when PCGen holds none.
+fn value(text: &str) -> Option<String> {
+    let text = text.trim();
+    // `null` is PCGen's print of a value it does not hold.
+    (!text.is_empty() && text != "null").then(|| text.split('/').map(number).collect::<Option<Vec<_>>>().map_or_else(|| text.to_owned(), |all| all.join("/")))
+}
+
+/// `name`, or `name#2` the second time one list holds it.
+fn unique(seen: &mut BTreeMap<String, usize>, name: String) -> String {
+    let n = seen.entry(name.clone()).or_insert(0);
+    *n += 1;
+    if *n == 1 { name } else { format!("{name}#{n}") }
 }
 
 /// A weapon as both sides name it: its words, lower case and sorted, without `+N`, `Masterwork` or
@@ -81,10 +185,11 @@ fn skill_key(name: &str) -> String {
     catalog().skill_id(name).map_or_else(|| fold(name), |id| fold(id.rsplit(':').next().unwrap_or(&id)))
 }
 
-/// PCGen's export of a Pathfinder character, as `field -> value` (the module doc's totals).
-fn pcgen_view(text: &str) -> BTreeMap<String, String> {
-    let kv: BTreeMap<&str, &str> = text.lines().filter_map(|line| line.split_once('=')).collect();
-    let get = |key: &str| kv.get(key).copied().unwrap_or("");
+/// PCGen's export of a Pathfinder character as `field -> value`, and every key no arm reads.
+fn pcgen_view(text: &str) -> (BTreeMap<String, String>, Vec<String>) {
+    let kv: Vec<(&str, &str)> = text.lines().filter_map(|line| line.split_once('=')).collect();
+    let by_key: BTreeMap<&str, &str> = kv.iter().copied().collect();
+    let get = |key: &str| by_key.get(key).copied().unwrap_or("");
     // A gear line's output name -> its long name (the `.pcg`'s, the one Codex keys a record by).
     let long_of: BTreeMap<&str, &str> = kv
         .iter()
@@ -94,42 +199,77 @@ fn pcgen_view(text: &str) -> BTreeMap<String, String> {
             Some((parts[0], parts.iter().find_map(|p| p.strip_prefix("long="))?))
         })
         .collect();
-    let mut out = BTreeMap::new();
-    let mut put = |key: String, value: Option<i64>| {
-        if let Some(v) = value {
-            out.entry(key).or_insert_with(|| v.to_string());
-        }
-    };
-    for (key, value) in &kv {
-        let parts: Vec<&str> = key.split('.').collect();
-        match parts.as_slice() {
-            ["STAT", i, "SCORE"] => put(format!("stat.{}", get(&format!("STAT.{i}.NAME"))), number(value)),
-            ["HP"] => put("hp".into(), number(value)),
-            ["AC", "TOTAL"] => put("ac".into(), number(value)),
-            ["BAB"] => put("bab".into(), number(value)),
-            ["ATTACK", kind @ ("MELEE" | "RANGED"), "TOTAL"] => put(format!("attack.{}", kind.to_ascii_lowercase()), number(value)),
-            ["INITIATIVEMOD"] => put("initiative".into(), number(value)),
-            ["CHECK", i, "TOTAL"] => put(format!("save.{}", get(&format!("CHECK.{i}.NAME")).to_ascii_lowercase()), number(value)),
-            ["SKILL", i, "TOTAL"] => put(format!("skill.{}", skill_key(get(&format!("SKILL.{i}.NAME")))), number(value)),
-            ["WEAPON", i, "TOTALHIT"] => {
-                // A thrown use and a Power Attack line are modes of a weapon, not weapons.
-                let name = get(&format!("WEAPON.{i}.NAME")).trim_start_matches('*');
-                if !name.contains("Thrown") && !name.contains('[') {
-                    put(format!("weapon.{}.attack", weapon_key(long_of.get(name).copied().unwrap_or(name))), number(value));
-                }
-            }
-            ["SPELLLISTCAST", sc, level] => {
-                let per_day = number(value).unwrap_or(0);
-                if per_day > 0 {
-                    let class = fold(get(&format!("SPELLLISTCLASS.{sc}")));
-                    put(format!("spells.{class}.{level}.per_day"), Some(per_day));
-                    put(format!("spells.{class}.{level}.dc"), number(get(&format!("SPELLLISTDC.{sc}.{level}"))));
-                }
-            }
-            _ => {}
+    // A weapon, armour, shield or firearm line by its name, in the export's order.
+    let mut seen = BTreeMap::new();
+    let mut named: BTreeMap<(&str, &str), String> = BTreeMap::new();
+    for (key, name) in &kv {
+        if let [group @ ("WEAPON" | "ARMOR" | "SHIELD" | "FIREARM"), i, "NAME"] = key.split('.').collect::<Vec<_>>().as_slice() {
+            let name = name.trim_start_matches('*');
+            // A thrown line (`Wooden Stake (Thrown)`, `Dagger +1 (Small/Thrown)`) is its gear line's long name, thrown.
+            let thrown = name.strip_suffix(" (Thrown)").map(str::to_owned).or_else(|| name.strip_suffix("/Thrown)").map(|base| format!("{base})")));
+            let key = match thrown.as_deref().and_then(|base| long_of.get(base)) {
+                Some(long) => weapon_key(&format!("{long} Thrown")),
+                None => weapon_key(long_of.get(name).copied().unwrap_or(name)),
+            };
+            let line = format!("{}.{key}", group.to_ascii_lowercase());
+            named.insert((*group, *i), unique(&mut seen, line));
         }
     }
-    out
+    let (mut out, mut unread) = (BTreeMap::new(), Vec::new());
+    let mut put = |key: String, text: &str| {
+        if let Some(v) = value(text) {
+            out.entry(key).or_insert(v);
+        }
+    };
+    // `TOTAL` is the line's own value; any other part is `<line>.<part>`.
+    let part = |line: String, sub: &str| if matches!(sub, "TOTAL" | "SCORE") { line } else { format!("{line}.{}", sub.to_ascii_lowercase()) };
+    for (key, text) in &kv {
+        let parts: Vec<&str> = key.split('.').collect();
+        match parts.as_slice() {
+            // The sidecar's gate compares these (the name, race, classes, feats, gear and money).
+            ["NAME" | "RACE"] | ["CLASS" | "FEAT" | "pcg", ..] => {}
+            // A count of lines; PCGen's prose; a name another line is keyed by.
+            [.., "COUNT"] | [.., "DESC"] | ["STAT" | "CHECK" | "SKILL" | "MOVE" | "POOL" | "SPELLBOOK" | "WEAPON" | "ARMOR" | "SHIELD" | "FIREARM", _, "NAME"] | ["SPELLLISTCLASS", _] | ["SPELLMEM", _, _, _, _, "NAME"] => {}
+            ["STAT", i, sub @ ("SCORE" | "MOD")] => put(part(format!("stat.{}", get(&format!("STAT.{i}.NAME"))), sub), text),
+            ["CHECK", i, sub] => put(part(format!("save.{}", get(&format!("CHECK.{i}.NAME")).to_ascii_lowercase()), sub), text),
+            ["SKILL", i, sub] => put(part(format!("skill.{}", skill_key(get(&format!("SKILL.{i}.NAME")))), sub), text),
+            ["MOVE", i, "RATE"] => put(format!("move.{}", fold(get(&format!("MOVE.{i}.NAME")))), text),
+            ["POOL", i, "SIZE"] => put(format!("pool.{}", fold(get(&format!("POOL.{i}.NAME")))), text),
+            // A spell class slot with no class in it (PCGen prints one past the character's classes).
+            ["SPELLLISTCLASS" | "SPELLLISTCAST" | "SPELLLISTKNOWN" | "SPELLLISTDC", sc, _] if get(&format!("SPELLLISTCLASS.{sc}")).is_empty() => {}
+            ["SPELLLISTCLASS", sc, sub] => put(format!("spells.{}.{}", fold(get(&format!("SPELLLISTCLASS.{sc}"))), sub.to_ascii_lowercase()), text),
+            // A level the class casts: it has a number per day or a number known.
+            [list @ ("SPELLLISTCAST" | "SPELLLISTKNOWN" | "SPELLLISTDC"), sc, level] => {
+                let of = |list: &str| value(get(&format!("{list}.{sc}.{level}"))).filter(|n| n != "0");
+                let kind = match *list {
+                    "SPELLLISTCAST" => "per_day",
+                    "SPELLLISTKNOWN" => "known",
+                    _ => "dc",
+                };
+                if (of("SPELLLISTCAST").is_some() || of("SPELLLISTKNOWN").is_some()) && (kind == "dc" || of(list).is_some()) {
+                    put(format!("spells.{}.{level}.{kind}", fold(get(&format!("SPELLLISTCLASS.{sc}")))), text);
+                }
+            }
+            // `TOTALHIT` is the full attack; each of its attacks is its own `ATTACK.<n>` line.
+            ["WEAPON", _, "TOTALHIT"] => {}
+            ["WEAPON", i, "ATTACK", n] => put(format!("{}.attack.{n}", named[&("WEAPON", *i)]), text),
+            [group @ ("WEAPON" | "ARMOR" | "SHIELD" | "FIREARM"), i, sub] => put(format!("{}.{}", named[&(*group, *i)], sub.to_ascii_lowercase()), text),
+            // A spell's own numbers, in the book that holds it. Book 0 at a level with no number known
+            // is a prepared caster's whole class list, not the character's.
+            ["SPELLMEM", sc, book, level, sp, sub] => {
+                if *book != "0" || value(get(&format!("SPELLLISTKNOWN.{sc}.{level}"))).is_some_and(|n| n != "0") {
+                    let (book, name) = (fold(get(&format!("SPELLBOOK.{book}.NAME"))), fold(get(&format!("SPELLMEM.{sc}.{book}.{level}.{sp}.NAME"))));
+                    put(format!("spell.{book}.{level}.{name}.{}", sub.to_ascii_lowercase()), text);
+                }
+            }
+            ["SA", _, "NAME"] => put(format!("ability.{}", fold(text)), "held"),
+            _ => match SCALARS.iter().find(|(scalar, _)| scalar == key) {
+                Some((_, field)) => put((*field).to_owned(), text),
+                None => unread.push((*key).to_owned()),
+            },
+        }
+    }
+    (out, unread)
 }
 
 /// The sheet's view of the imported character, keyed like [`pcgen_view`]: the load response's
@@ -140,52 +280,66 @@ fn codex_view(sheet: &LoadSavedCharacterResponse) -> BTreeMap<String, String> {
         .into_iter()
         .map(|(name, score)| (format!("stat.{name}"), score.to_string()))
         .collect();
+    // A weapon's rows end in the engine's own word for it; the attack row's words name the weapon:
+    // "Attack bonus with the equipped <name>: ...".
+    let mut seen = BTreeMap::new();
+    let mut weapons: BTreeMap<&str, String> = BTreeMap::new();
+    for row in &sheet.explanations {
+        if let (Some(slug), Some(name)) = (row.id.strip_prefix("combat.weapon_attack_bonus."), row.detail.split_once("with the equipped ").and_then(|(_, rest)| rest.split_once(':'))) {
+            weapons.entry(slug).or_insert_with(|| unique(&mut seen, format!("weapon.{}", weapon_key(name.0))));
+        }
+    }
+    // With a weapon in each hand PCGen's line for it is its two-weapon attack: the hand's row
+    // ("Two-weapon fighting, main hand (<record key>): ...") is that weapon's attack, the main hand's
+    // first when both hands hold one kind.
+    for hand in ["main", "off"] {
+        let Some(row) = sheet.explanations.iter().find(|row| row.id == format!("combat.weapon_attack_bonus.two_weapon_{hand}_hand")) else { continue };
+        let key = row.detail.split_once(" hand (").and_then(|(_, rest)| rest.split_once("): ")).map(|(key, _)| key);
+        let slug = key.map(|key| codex::rules_core::damage_total::weapon_feat_damage_row_id(key).replacen("combat.weapon_damage_bonus.", "", 1));
+        if let Some(weapon) = slug.and_then(|slug| weapons.get(slug.as_str())) {
+            out.entry(format!("{weapon}.attack.0")).or_insert(row.value.to_string());
+        }
+    }
     for row in &sheet.explanations {
         let id = row.id.as_str();
-        let field = match id {
-            "hit_points.max" => Some("hp".to_owned()),
-            "defense.baseline_armor_class" => Some("ac".to_owned()),
-            "class_chassis.base_attack_bonus" => Some("bab".to_owned()),
-            "combat.baseline_melee_attack_bonus" => Some("attack.melee".to_owned()),
-            "combat.baseline_ranged_attack_bonus" => Some("attack.ranged".to_owned()),
-            "initiative.total" => Some("initiative".to_owned()),
-            _ => None,
-        }
-        .or_else(|| id.strip_prefix("defense.total_save.").map(|save| format!("save.{save}")))
-        .or_else(|| id.strip_prefix("skill.total.").map(|skill| format!("skill.{}", fold(skill))))
-        .or_else(|| {
-            // The row's own words name the weapon: "Attack bonus with the equipped <name>: ...".
-            id.strip_prefix("combat.weapon_attack_bonus.")?;
-            let name = row.detail.split_once("with the equipped ")?.1.split_once(':')?.0;
-            Some(format!("weapon.{}.attack", weapon_key(name)))
-        })
-        .or_else(|| {
-            let rest = id.strip_prefix("class_chassis.")?;
-            let (class, rest) = rest.split_once('.')?;
-            let rest = rest.strip_prefix("partial_caster.").unwrap_or(rest);
-            let (kind, level) = rest.split_once(".spell_level_")?;
-            let kind = match kind {
-                "total_spells_per_day" => "per_day",
-                "spell_save_dc" => "dc",
-                _ => return None,
-            };
-            Some(format!("spells.{class}.{level}.{kind}"))
-        });
-        if let Some(field) = field {
-            out.entry(field).or_insert_with(|| row.value.to_string());
+        let of_weapon = |prefix: &str| id.strip_prefix(prefix).and_then(|slug| weapons.get(slug));
+        let field = ENGINE_ROWS
+            .iter()
+            .find(|(engine, _)| *engine == id)
+            .map(|(_, field)| ((*field).to_owned(), row.value.to_string()))
+            .or_else(|| id.strip_prefix("defense.total_save.").map(|save| (format!("save.{save}"), row.value.to_string())))
+            .or_else(|| id.strip_prefix("class_chassis.base_save.").map(|save| (format!("save.{save}.base"), row.value.to_string())))
+            .or_else(|| id.strip_prefix("skill.total.").map(|skill| (format!("skill.{}", fold(skill)), row.value.to_string())))
+            .or_else(|| of_weapon("combat.weapon_attack_bonus.").map(|weapon| (format!("{weapon}.attack.0"), row.value.to_string())))
+            // The row holds the low end of the threat range; the sheet prints the range (`19-20`).
+            .or_else(|| of_weapon("combat.weapon_threat_range_low.").map(|weapon| (format!("{weapon}.crit"), if row.value == 20 { "20".to_owned() } else { format!("{}-20", row.value) })))
+            // The range increment in feet; 0 for a weapon its record states no range for, as PCGen prints it.
+            .or_else(|| of_weapon("combat.weapon_range_increment.").map(|weapon| (format!("{weapon}.range"), row.value.to_string())))
+            // The row's words open with the damage the sheet prints (`1d8+4: damage with ...`).
+            .or_else(|| of_weapon("combat.weapon_damage_total.").zip(row.detail.split_once(':')).map(|(weapon, (damage, _))| (format!("{weapon}.damage"), damage.to_owned())))
+            .or_else(|| {
+                let rest = id.strip_prefix("class_chassis.")?;
+                let (class, rest) = rest.split_once('.')?;
+                let rest = rest.strip_prefix("partial_caster.").unwrap_or(rest);
+                let (kind, level) = rest.split_once(".spell_level_")?;
+                let kind = match kind {
+                    "total_spells_per_day" => "per_day",
+                    "spell_save_dc" => "dc",
+                    _ => return None,
+                };
+                Some((format!("spells.{class}.{level}.{kind}"), row.value.to_string()))
+            });
+        if let Some((field, value)) = field {
+            out.entry(field).or_insert(value);
         }
     }
     out
 }
 
-/// `(field, pcgen, codex)` over PCGen's fields; a skill PCGen leaves out of its export, and a weapon
-/// only one side lists, are not compared (module doc).
+/// `(field, pcgen, codex)` over every field of PCGen's view. A value the sheet lacks reads `absent`,
+/// and differs.
 fn compare(pcgen: &BTreeMap<String, String>, codex: &BTreeMap<String, String>) -> Vec<(String, String, String)> {
-    let fields: BTreeSet<&String> = pcgen.keys().filter(|f| !f.starts_with("weapon.") || codex.contains_key(*f)).collect();
-    fields
-        .into_iter()
-        .map(|f| (f.clone(), pcgen.get(f).cloned().unwrap_or_else(|| "absent".into()), codex.get(f).cloned().unwrap_or_else(|| "absent".into())))
-        .collect()
+    pcgen.iter().map(|(field, value)| (field.clone(), value.clone(), codex.get(field).cloned().unwrap_or_else(|| "absent".into()))).collect()
 }
 
 #[derive(Debug)]
@@ -207,17 +361,22 @@ impl Explained {
     }
 }
 
-fn ledger(path: &Path) -> Vec<Explained> {
+/// The rulings of `path`. A committed ledger holds `ruled` rows only (`committed`); the operator's own
+/// file, which this repo cannot edit, may hold older reasons, and those rows explain nothing.
+fn ledger(path: &Path, committed: bool) -> Vec<Explained> {
     let Ok(text) = std::fs::read_to_string(path) else { return Vec::new() };
     text.lines()
         .skip(1)
         .filter(|line| !line.starts_with('#') && !line.trim().is_empty())
-        .map(|line| {
+        .filter_map(|line| {
             let c: Vec<&str> = line.split('\t').collect();
             assert_eq!(c.len(), 6, "{}: 6 tab-separated cells: {line:?}", path.display());
-            assert!(WHYS.contains(&c[4]), "{}: why is one of {WHYS:?}: {line:?}", path.display());
-            assert!(!c[5].trim().is_empty(), "{}: a decision: {line:?}", path.display());
-            Explained { build: c[0].into(), field: c[1].into(), pcgen: c[2].into(), codex: c[3].into() }
+            if c[4] != RULED {
+                assert!(!committed, "{}: the one reason a difference may stand is `{RULED}`: {line:?}", path.display());
+                return None;
+            }
+            assert!(c[5].contains('§'), "{}: a ruled row names the section of the operator's ruling: {line:?}", path.display());
+            Some(Explained { build: c[0].into(), field: c[1].into(), pcgen: c[2].into(), codex: c[3].into() })
         })
         .collect()
 }
@@ -242,31 +401,87 @@ fn sheet_of(pcg: &Path, label: &str) -> Result<LoadSavedCharacterResponse, Strin
     sheet
 }
 
-/// One build against its ledger rows: `Ok((fields, equal, explained))`, or every failure.
-fn gate(build: &str, pcg: &Path, export: &str, rows: &[Explained]) -> Result<(usize, usize, usize), Vec<String>> {
-    let compared = match sheet_of(pcg, build) {
-        Ok(sheet) => compare(&pcgen_view(export), &codex_view(&sheet)),
-        // A refused import compares one field: whether it computes.
-        Err(refused) => vec![("import".to_owned(), "computes".to_owned(), format!("refused: {refused}"))],
+/// One build's comparison.
+#[derive(Debug, Default)]
+struct Compared {
+    fields: usize,
+    equal: usize,
+    ruled: usize,
+    /// Every difference no ruling covers: a `build, field, pcgen, codex` row of the committed list.
+    differences: BTreeSet<String>,
+    /// An export key nothing reads; a ruled row that covers no difference.
+    failures: Vec<String>,
+}
+
+/// Compares one build and applies its rulings. With `PCG_PARITY_OUT` set, writes the build's
+/// difference rows (`<build>.differences.tsv`) and every engine row of its sheet (`<build>.rows.tsv`).
+fn gate(build: &str, pcg: &Path, export: &str, rows: &[Explained]) -> Compared {
+    let (mut pcgen, unread) = pcgen_view(export);
+    let sheet = sheet_of(pcg, build);
+    let codex = match &sheet {
+        Ok(sheet) => codex_view(sheet),
+        // A refused import has none of PCGen's values: every one is a difference, and so is the refusal.
+        Err(refused) => {
+            pcgen.insert("import".into(), "computes".into());
+            BTreeMap::from([("import".to_owned(), format!("refused: {refused}"))])
+        }
     };
     let mine: Vec<&Explained> = rows.iter().filter(|row| row.build == build).collect();
     let mut used = vec![false; mine.len()];
-    let (mut equal, mut explained, mut failures) = (0, 0, Vec::new());
-    for (field, pcgen, codex) in &compared {
+    let mut out = Compared { failures: unread.iter().map(|key| format!("{build}: the export's `{key}` is read by no arm of pcgen_view")).collect(), ..Compared::default() };
+    for (field, pcgen, codex) in compare(&pcgen, &codex) {
+        out.fields += 1;
         if pcgen == codex {
-            equal += 1;
-            continue;
-        }
-        match mine.iter().position(|row| row.covers(field, pcgen, codex)) {
-            Some(at) => {
-                used[at] = true;
-                explained += 1;
-            }
-            None => failures.push(format!("{build}\t{field}\t{pcgen}\t{codex}\t(unexplained)")),
+            out.equal += 1;
+        } else if let Some(at) = mine.iter().position(|row| row.covers(&field, &pcgen, &codex)) {
+            used[at] = true;
+            out.ruled += 1;
+        } else {
+            out.differences.insert(format!("{build}\t{field}\t{pcgen}\t{codex}"));
         }
     }
-    failures.extend(mine.iter().zip(used).filter(|(_, used)| !used).map(|(row, _)| format!("stale ledger row (explains no difference): {row:?}")));
-    if failures.is_empty() { Ok((compared.len(), equal, explained)) } else { Err(failures) }
+    out.failures.extend(mine.iter().zip(used).filter(|(_, used)| !used).map(|(row, _)| format!("stale ruled row (covers no difference): {row:?}")));
+    if let Ok(dir) = std::env::var("PCG_PARITY_OUT") {
+        std::fs::create_dir_all(&dir).expect("dump dir");
+        let lines = |rows: Vec<String>| rows.join("\n") + "\n";
+        std::fs::write(Path::new(&dir).join(format!("{build}.differences.tsv")), lines(out.differences.iter().cloned().collect())).expect("writes");
+        let engine_rows = sheet.iter().flat_map(|sheet| &sheet.explanations).map(|row| format!("{}\t{}\t{}", row.id, row.value, row.detail.replace(['\t', '\n'], " "))).collect();
+        std::fs::write(Path::new(&dir).join(format!("{build}.rows.tsv")), lines(engine_rows)).expect("writes");
+    }
+    out
+}
+
+/// The rows of a committed difference list (`build, field, pcgen, codex` under a header line).
+fn listed(name: &str) -> Vec<String> {
+    let path = repo_root().join(CHARACTERS).join(name);
+    let text = std::fs::read_to_string(&path).unwrap_or_else(|e| panic!("{}: {e}", path.display()));
+    text.lines().skip(1).filter(|line| !line.trim().is_empty()).map(str::to_owned).collect()
+}
+
+/// What the committed list says of one build's `measured` differences: every failure, by name.
+fn verdict(build: &str, measured: &BTreeSet<String>, listed: &[String]) -> Vec<String> {
+    let held: BTreeSet<&String> = listed.iter().filter(|row| row.split('\t').next() == Some(build)).collect();
+    let new = measured.iter().filter(|row| !held.contains(row)).map(|row| format!("a difference the committed list does not hold: {row}"));
+    let gone = held.iter().filter(|row| !measured.contains(**row)).map(|row| format!("a listed difference is no longer measured (delete its row and lower {DIFFERENCE_COUNT}): {row}"));
+    new.chain(gone).collect()
+}
+
+/// Compares one committed build and holds it to the committed list: its failures, by name.
+fn held_to_the_list(build: &str, pcg: &Path, export: &str) -> Vec<String> {
+    let mut result = gate(build, pcg, export, &ledger(&repo_root().join(HARNESS).join(LEDGER), true));
+    println!("{build} (desktop): fields compared {}, equal {}, ruled {}, differences {}", result.fields, result.equal, result.ruled, result.differences.len());
+    result.failures.extend(verdict(build, &result.differences, &listed(DIFFERENCES)));
+    result.failures
+}
+
+/// Every build's failures, each build checked even after one fails, so one `PCG_PARITY_OUT` run writes
+/// every build's list.
+fn every_build_failure(builds: impl IntoIterator<Item = String>, mut check: impl FnMut(&str) -> Vec<String>) -> Vec<String> {
+    builds.into_iter().flat_map(|build| check(&build)).collect()
+}
+
+fn assert_no_failure(failures: &[String]) {
+    assert!(failures.is_empty(), "{} failures:\n{}", failures.len(), failures.join("\n"));
 }
 
 fn sample(name: &str) {
@@ -275,25 +490,40 @@ fn sample(name: &str) {
         println!("SKIPPED: the oracle's {name}.pcg is absent at {} (decisions.md §22)", pcg.display());
         return;
     }
-    let harness = repo_root().join(HARNESS);
-    let export = std::fs::read_to_string(harness.join("exports").join(format!("{name}.txt"))).expect("the committed export; run run.sh");
-    match gate(name, &pcg, &export, &ledger(&harness.join(LEDGER))) {
-        Ok((fields, equal, explained)) => println!("{name} (desktop): fields compared {fields}, equal {equal}, explained {explained}"),
-        Err(failures) => panic!("{} failures:\n{}", failures.len(), failures.join("\n")),
-    }
+    let export = std::fs::read_to_string(repo_root().join(HARNESS).join("exports").join(format!("{name}.txt"))).expect("the committed export; run run.sh");
+    assert_no_failure(&held_to_the_list(name, &pcg, &export));
+}
+
+/// Every committed test character: `(folder name, its .pcg, its .values.txt)`.
+fn committed_characters() -> Vec<(String, PathBuf, PathBuf)> {
+    let mut folders: Vec<PathBuf> = std::fs::read_dir(repo_root().join(CHARACTERS)).expect("the test characters' folder").flatten().map(|entry| entry.path()).filter(|path| path.is_dir()).collect();
+    folders.sort();
+    folders
+        .into_iter()
+        .map(|folder| {
+            let with = |end: &str| {
+                let found = std::fs::read_dir(&folder).unwrap().flatten().map(|entry| entry.path()).find(|path| path.to_string_lossy().ends_with(end));
+                found.unwrap_or_else(|| panic!("{}: a test character holds a `{end}` file", folder.display()))
+            };
+            (folder.file_name().unwrap().to_string_lossy().into_owned(), with(".pcg"), with(".values.txt"))
+        })
+        .collect()
 }
 
 #[test]
+#[ignore = "slow"]
 fn pcg_import_parity_desktop_pf_cleric() {
     sample("pf_Cleric");
 }
 
 #[test]
+#[ignore = "slow"]
 fn pcg_import_parity_desktop_pf_paladin() {
     sample("pf_Paladin");
 }
 
 #[test]
+#[ignore = "slow"]
 fn pcg_import_parity_desktop_pf_rogue() {
     sample("pf_Rogue");
 }
@@ -303,22 +533,95 @@ fn pcg_import_parity_desktop_pf_goldielocks() {
     sample("pf_goldielocks");
 }
 
+/// Every committed Pathfinder test character (a Starfinder one is the sidecar gate's).
 #[test]
-fn pcg_import_parity_desktop_ledger_names_only_the_samples() {
-    let rows = ledger(&repo_root().join(HARNESS).join(LEDGER));
-    let unknown: Vec<&Explained> = rows.iter().filter(|row| !SAMPLES.contains(&row.build.as_str())).collect();
-    assert!(unknown.is_empty(), "ledger rows for no sample: {unknown:?}");
+#[ignore = "slow"]
+fn pcg_import_parity_desktop_committed_characters() {
+    let characters: BTreeMap<String, (PathBuf, PathBuf)> = committed_characters().into_iter().map(|(build, pcg, export)| (build, (pcg, export))).collect();
+    let failures = every_build_failure(characters.keys().cloned(), |build| {
+        let (pcg, export) = &characters[build];
+        let export = std::fs::read_to_string(export).expect("the character's export");
+        if export.lines().any(|line| line.starts_with("name=")) {
+            println!("{build}: a Starfinder character (the sidecar's gate compares it)");
+            return Vec::new();
+        }
+        held_to_the_list(build, pcg, &export)
+    });
+    assert_no_failure(&failures);
 }
 
-/// The operator's file (`decisions.md §10`): `$CODEX_SD42_PCG`, else the one `.pcg` in
-/// `$HOME/sample_pcg/`; its export and ledger stay under `$HOME/sample_pcg/parity/`. Counts only.
 #[test]
+fn pcg_import_parity_desktop_the_lists_hold_the_committed_number_and_name_known_builds() {
+    let characters = committed_characters();
+    let known: BTreeSet<&str> = SAMPLES.iter().copied().chain(characters.iter().map(|(name, _, _)| name.as_str())).collect();
+    let rows = ledger(&repo_root().join(HARNESS).join(LEDGER), true);
+    let unknown: Vec<&Explained> = rows.iter().filter(|row| !known.contains(row.build.as_str())).collect();
+    assert!(unknown.is_empty(), "ruled rows for no build: {unknown:?}");
+    let sheet = listed(DIFFERENCES);
+    let strangers: Vec<&String> = sheet.iter().filter(|row| !known.contains(row.split('\t').next().unwrap_or(""))).collect();
+    assert!(strangers.is_empty(), "listed differences of no build: {strangers:?}");
+    assert_eq!(sheet.iter().collect::<BTreeSet<_>>().len(), sheet.len(), "{DIFFERENCES} holds a row twice");
+    let path = repo_root().join(CHARACTERS).join(DIFFERENCE_COUNT);
+    let count: usize = std::fs::read_to_string(&path).expect("the committed difference count").trim().parse().expect("one number");
+    let total = sheet.len() + listed(IMPORT_DIFFERENCES).len();
+    assert_eq!(total, count, "{DIFFERENCES} and {IMPORT_DIFFERENCES} hold {total} rows; {DIFFERENCE_COUNT} says {count} (that number only goes down)");
+}
+
+#[test]
+fn pcg_import_parity_desktop_a_value_the_sheet_lacks_is_a_difference_and_is_named() {
+    let view = |pairs: &[(&str, &str)]| pairs.iter().map(|(field, value)| ((*field).to_owned(), (*value).to_owned())).collect::<BTreeMap<String, String>>();
+    // A weapon only PCGen lists, and the second attack of a full attack, are compared.
+    let (pcgen, unread) = pcgen_view("WEAPON.0.NAME=Dagger\nWEAPON.0.TOTALHIT=+9/+4\nWEAPON.0.ATTACK.COUNT=2\nWEAPON.0.ATTACK.0=+9\nWEAPON.0.ATTACK.1=+4\nWEAPON.0.CRIT=19-20\nWEAPON.1.NAME=Dagger\nWEAPON.1.RANGE=10 ft.\nHP=30\n");
+    assert_eq!(unread, Vec::<String>::new());
+    assert_eq!(pcgen, view(&[("hp", "30"), ("weapon.dagger.attack.0", "9"), ("weapon.dagger.attack.1", "4"), ("weapon.dagger.crit", "19-20"), ("weapon.dagger#2.range", "10")]));
+    let compared = compare(&pcgen, &view(&[("hp", "30"), ("weapon.dagger.attack.0", "9")]));
+    assert_eq!(compared.iter().filter(|(_, pcgen, codex)| pcgen != codex).count(), 3);
+    assert!(compared.contains(&("weapon.dagger.attack.1".to_owned(), "4".to_owned(), "absent".to_owned())));
+    // A thrown line is its gear line's long name, thrown (Codex's `Stake (Wood) (Thrown)`).
+    let (thrown, _) = pcgen_view("pcg.gear.1=Wooden Stake|long=Stake (Wood)|qty=1\nWEAPON.0.NAME=Wooden Stake\nWEAPON.0.RANGE=0 ft.\nWEAPON.1.NAME=Wooden Stake (Thrown)\nWEAPON.1.RANGE=10 ft.\nWEAPON.2.NAME=*Dagger +1 (Small/Thrown)\nWEAPON.2.RANGE=10 ft.\n");
+    assert_eq!(thrown, view(&[("weapon.stake_wood.range", "0"), ("weapon.stake_thrown_wood.range", "10"), ("weapon.dagger_thrown.range", "10")]));
+    // An export line no arm reads is named, not skipped.
+    assert_eq!(pcgen_view("A.NEW.TOKEN=1\n").1, ["A.NEW.TOKEN"]);
+    // One more difference than the list holds fails and is named; so does a listed one that is gone.
+    let listed = ["a_build\thp\t2\t1".to_owned(), "another\thp\t2\t1".to_owned()];
+    let measured = BTreeSet::from(["a_build\thp\t2\t1".to_owned()]);
+    assert_eq!(verdict("a_build", &measured, &listed), Vec::<String>::new());
+    let injected = BTreeSet::from(["a_build\thp\t2\t1".to_owned(), "a_build\tac\t24\t19".to_owned()]);
+    assert_eq!(verdict("a_build", &injected, &listed), ["a difference the committed list does not hold: a_build\tac\t24\t19"]);
+    assert!(verdict("a_build", &BTreeSet::new(), &listed)[0].contains("no longer measured"));
+}
+
+#[test]
+fn pcg_import_parity_desktop_every_build_is_compared_before_the_gate_fails() {
+    let mut seen = Vec::new();
+    let failures = every_build_failure(["a", "b", "c"].map(str::to_owned), |build| {
+        seen.push(build.to_owned());
+        if build == "a" { Vec::new() } else { vec![format!("{build}: a difference")] }
+    });
+    assert_eq!(seen, ["a", "b", "c"], "a failing build does not stop the builds after it");
+    assert_eq!(failures, ["b: a difference", "c: a difference"]);
+}
+
+#[test]
+#[should_panic(expected = "the one reason a difference may stand is `ruled`")]
+fn pcg_import_parity_desktop_a_committed_ledger_row_that_is_not_ruled_is_refused() {
+    let path = std::env::temp_dir().join(format!("codex-parity-desktop-ledger-{}.tsv", std::process::id()));
+    std::fs::write(&path, "build\tfield\tpcgen\tcodex\twhy\tdecision\na_build\thp\t2\t1\tfixable\ta card will fix it\n").unwrap();
+    let rows = std::panic::catch_unwind(|| ledger(&path, true));
+    let _ = std::fs::remove_file(&path);
+    if let Err(panic) = rows {
+        std::panic::resume_unwind(panic);
+    }
+}
+
+/// The operator's file (`decisions.md §10`): `$CODEX_OPERATOR_PCG`, else the one `.pcg` in
+/// `$HOME/workspace/outbox/codex/samples/`; its export and ledger stay in `parity/` there. Counts only:
+/// its differences are printed, not held to the committed number.
+#[test]
+#[ignore = "slow"]
 fn pcg_import_parity_desktop_operator_file() {
-    let input = PathBuf::from(std::env::var("HOME").expect("HOME")).join("sample_pcg");
-    let pcg = match std::env::var("CODEX_SD42_PCG") {
-        Ok(path) if !path.is_empty() => PathBuf::from(path),
-        _ => std::fs::read_dir(&input).into_iter().flatten().flatten().map(|e| e.path()).find(|p| p.extension().is_some_and(|ext| ext == "pcg")).unwrap_or_else(|| input.join("<operator>.pcg")),
-    };
+    let input = super::operator_samples::operator_samples_dir();
+    let pcg = super::operator_samples::operator_pcg();
     if !pcg.is_file() {
         println!("SKIPPED: operator .pcg absent at {} (decisions.md §10)", pcg.display());
         return;
@@ -329,11 +632,31 @@ fn pcg_import_parity_desktop_operator_file() {
         return;
     };
     if export.lines().any(|line| line.starts_with("name=")) {
-        println!("SKIPPED: the operator's file is a Starfinder character (E1.7 compares it)");
+        println!("SKIPPED: the operator's file is a Starfinder character (the sidecar's gate compares it)");
         return;
     }
-    match gate("operator", &pcg, &export, &ledger(&dir.join(LEDGER))) {
-        Ok((fields, equal, explained)) => println!("operator (desktop): fields compared {fields}, equal {equal}, explained {explained}"),
-        Err(failures) => panic!("{} failures:\n{}", failures.len(), failures.join("\n")),
-    }
+    let result = gate("operator", &pcg, &export, &ledger(&dir.join(LEDGER), false));
+    println!("operator (desktop): fields compared {}, equal {}, ruled {}, differences {} (counted, not held to the committed number)", result.fields, result.equal, result.ruled, result.differences.len());
+    assert!(result.failures.is_empty(), "{} failures:\n{}", result.failures.len(), result.failures.join("\n"));
+}
+
+/// PCGen's line for a weapon in each hand is its two-weapon attack (CRB Table 8-7), so the view reads
+/// the hand's `combat.weapon_attack_bonus.two_weapon_<hand>_hand` row as that weapon's attack, not its
+/// single-attack row. The gunslinger's two pistols (the second a copy with its own damage row and no
+/// attack row of its own): -6 and -10, a pistol not being light. The halfling rogue's Medium short
+/// swords are one-handed for her (CRB "Inappropriately Sized Weapons"), so Two-Weapon Fighting leaves
+/// -4 in each hand, PCGen's 4.
+#[test]
+#[ignore = "slow"]
+fn pcg_import_parity_desktop_two_weapons_in_hand_are_read_as_each_hands_attack() {
+    let row = |sheet: &LoadSavedCharacterResponse, id: &str| {
+        sheet.explanations.iter().find(|row| row.id == format!("combat.weapon_attack_bonus.{id}")).map(|row| row.value).unwrap_or_else(|| panic!("no {id} row"))
+    };
+    let gunslinger = sheet_of(&repo_root().join(CHARACTERS).join("gunslinger/gunslinger.pcg"), "gunslinger").expect("the gunslinger loads");
+    let pistol = row(&gunslinger, "pistol");
+    assert_eq!((row(&gunslinger, "two_weapon_main_hand"), row(&gunslinger, "two_weapon_off_hand")), (pistol - 6, pistol - 10));
+    assert_eq!(codex_view(&gunslinger).get("weapon.pistol.attack.0"), Some(&(pistol - 6).to_string()), "the main hand's two-weapon attack");
+    let rogue = sheet_of(&repo_root().join(CHARACTERS).join("unchained_rogue/unchained_rogue.pcg"), "unchained_rogue").expect("the rogue loads");
+    assert_eq!(row(&rogue, "two_weapon_main_hand"), row(&rogue, "swordshort") - 4, "a Medium short sword is not light for a halfling");
+    assert_eq!(codex_view(&rogue).get("weapon.short_sword.attack.0").map(String::as_str), Some("4"), "PCGen's 4");
 }

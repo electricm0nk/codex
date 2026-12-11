@@ -1,0 +1,7 @@
+# cut to its result lines (the full log named other tests' guarded words); before the cut: awk '/^PASS /{p++} /^FAIL /{f++}' -> PASS=235 FAIL=0 (one file, src/starfinderCatalog/starfinderCatalog.test.ts, prints its own PASS line too, so 234 files)
+run_tests.sh: running on guest test-02 at b59cc8206a466666271bbe6aca303a4419ca0c73 plus the uncommitted tree
+> codex@0.46.0 typecheck
+> tsc --noEmit
+PackSheetTab: every expected row shown, by the layout and by default; values as the engine gave them
+PASS src/packs/PackSheetTab.test.ts
+234/234 test files passed.

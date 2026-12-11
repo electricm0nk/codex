@@ -90,7 +90,47 @@ WEAPON.${weap}.TOTALHIT=${pcstring('WEAPON.${weap}.TOTALHIT')}
 WEAPON.${weap}.DAMAGE=${pcstring('WEAPON.${weap}.DAMAGE')}
 WEAPON.${weap}.CRIT=${pcstring('WEAPON.${weap}.CRIT')}
 WEAPON.${weap}.MULT=${pcstring('WEAPON.${weap}.MULT')}
+<#-- STC-45 E1.1: the printed weapon line's other values; TOTALHIT's full attack split one value per attack. -->
+WEAPON.${weap}.CATEGORY=${pcstring('WEAPON.${weap}.CATEGORY')}
+WEAPON.${weap}.RANGE=${pcstring('WEAPON.${weap}.RANGE')}
+WEAPON.${weap}.BASEDAMAGE=${pcstring('WEAPON.${weap}.BASEDAMAGE')}
+<#assign weap_attacks = pcstring('WEAPON.${weap}.TOTALHIT')?split('/') />
+WEAPON.${weap}.ATTACK.COUNT=${weap_attacks?size?c}
+<#list weap_attacks as weap_attack>
+WEAPON.${weap}.ATTACK.${weap_attack?index}=${weap_attack?trim}
+</#list>
 </@loop>
+<#-- STC-45 E1.1: a firearm's misfire (PCGen's fumble range) and capacity (the Capacity quality;
+     a Pathfinder core firearm carries none, so the line is empty for it). -->
+FIREARM.COUNT=${pcvar('COUNT[EQTYPE.Firearm]')?c}
+<@loop from=0 to=pcvar('COUNT[EQTYPE.Firearm]-1') ; fa , fa_has_next>
+FIREARM.${fa}.NAME=${pcstring('EQTYPE.Firearm.${fa}.NAME')}
+FIREARM.${fa}.MISFIRE=${pcstring('EQTYPE.Firearm.${fa}.FUMBLERANGE')}
+FIREARM.${fa}.CAPACITY=${pcstring('EQTYPE.Firearm.${fa}.QUALITY.Capacity')}
+</@loop>
+<#-- STC-45 E1.1: the Defense block's worn armour and shields, and the Encumbrance block. -->
+MAXDEX=${pcstring('MAXDEX')}
+SPELLFAILURE=${pcstring('SPELLFAILURE')}
+ARMOR.COUNT=${pcvar('COUNT[EQTYPE.Armor]')?c}
+<@loop from=0 to=pcvar('COUNT[EQTYPE.Armor]-1') ; arm , arm_has_next>
+ARMOR.${arm}.NAME=${pcstring('ARMOR.Armor.ALL.${arm}.NAME')}
+ARMOR.${arm}.TOTALAC=${pcstring('ARMOR.Armor.ALL.${arm}.TOTALAC')}
+ARMOR.${arm}.MAXDEX=${pcstring('ARMOR.Armor.ALL.${arm}.MAXDEX')}
+ARMOR.${arm}.ACCHECK=${pcstring('ARMOR.Armor.ALL.${arm}.ACCHECK')}
+ARMOR.${arm}.SPELLFAIL=${pcstring('ARMOR.Armor.ALL.${arm}.SPELLFAIL')}
+</@loop>
+SHIELD.COUNT=${pcvar('COUNT[EQTYPE.Shield]')?c}
+<@loop from=0 to=pcvar('COUNT[EQTYPE.Shield]-1') ; shd , shd_has_next>
+SHIELD.${shd}.NAME=${pcstring('ARMOR.SHIELD.ALL.${shd}.NAME')}
+SHIELD.${shd}.TOTALAC=${pcstring('ARMOR.SHIELD.ALL.${shd}.TOTALAC')}
+SHIELD.${shd}.ACCHECK=${pcstring('ARMOR.SHIELD.ALL.${shd}.ACCHECK')}
+SHIELD.${shd}.SPELLFAIL=${pcstring('ARMOR.SHIELD.ALL.${shd}.SPELLFAIL')}
+</@loop>
+TOTAL.WEIGHT=${pcstring('TOTAL.WEIGHT')}
+TOTAL.LOAD=${pcstring('TOTAL.LOAD')}
+WEIGHT.LIGHT=${pcstring('WEIGHT.LIGHT')}
+WEIGHT.MEDIUM=${pcstring('WEIGHT.MEDIUM')}
+WEIGHT.HEAVY=${pcstring('WEIGHT.HEAVY')}
 <#-- Ability-category pools (cycle 3): PCGen has no export token for a category's pool, so
      the JEP `charbonusto("ABILITYPOOL", <category>)` total is emitted for every category the
      pinned Core Rulebook chain declares. `sheet_parity.py export` fills the list below from

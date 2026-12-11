@@ -15,7 +15,7 @@ const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../../..'
 
 export const CLASS_FACTS_WIRE_PATH = join(
   REPO_ROOT,
-  'docs/release/SD-36-consolidation/artifacts/epic-f/stage-f6/f6a-class-facts-wire.json'
+  'tests/fixtures/desktop_wire/class-facts-wire.json'
 );
 
 export function classFactsWire(): ListClassFactsResponse {

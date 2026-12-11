@@ -33,7 +33,7 @@ fn device_a_in_a_campaign(label: &str) -> (PathBuf, PathBuf, PathBuf) {
     let base = tempdir(label);
     let campaign = base.join("campaign");
     std::fs::create_dir_all(&campaign).unwrap();
-    let fixture = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../tests/fixtures/sd14/pf1_human_fighter_level1_saved_character");
+    let fixture = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../tests/fixtures/saved_characters/pf1_human_fighter_level1_saved_character");
     let mut envelope = SavedCharacterStore::load(&fixture).expect("fixture loads");
     envelope.character_id = "char-1".to_owned();
     envelope.display_label = "Aldric".to_owned();

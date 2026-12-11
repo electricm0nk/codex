@@ -4,8 +4,8 @@ owner: AT-35-E7-002
 purpose: SD-35 retrospective, grounded in the 731-event retro log and in re-derivable commands rather than recollection.
 date: 2026-09-15
 board: 26,123 of 49,438 DONE at the tranche/15 cut -> 49,450 of 49,450 DONE at closure
-bundle: docs/release/SD-35-corpus-sheet-completion/
-cited_from: docs/release/SD-35-corpus-sheet-completion/references/README.md
+bundle: docs/stc/stc-35-corpus-sheet-completion/
+cited_from: docs/stc/stc-35-corpus-sheet-completion/references/README.md
 ---
 
 # SD-35 retrospective — the corpus sheet-completion bundle
@@ -42,13 +42,13 @@ python3 scripts/retro.py summary --since 2026-09-08 --json
 
 | figure | value | command |
 |---|---|---|
-| board at the cut | 26,123 DONE of 49,438 | `git show 4c6c57eb9f:docs/release/SD-34-book-completion/artifacts/epic-1-atlas/completion-atlas.json` |
+| board at the cut | 26,123 DONE of 49,438 | `git show 4c6c57eb9f:docs/stc/stc-34-book-completion/artifacts/epic-1-atlas/completion-atlas.json` |
 | board at closure | 49,450 DONE of 49,450 | `python3 scripts/completion_atlas.py --check` |
-| corpus-side headline | 48,864 of 48,864 real `data/corpus` rules records | cited from `docs/release/SD-35-corpus-sheet-completion/artifacts/epic-7-closure/population-census-final.json` |
+| corpus-side headline | 48,864 of 48,864 real `data/corpus` rules records | cited from `docs/stc/stc-35-corpus-sheet-completion/artifacts/epic-7-closure/population-census-final.json` |
 | rules written | 70,317 rules over 49,450 unit files | `python3 -c "import json;print(json.load(open('data/sheet_rules/_report.json'))['rules_written'])"` |
 | refused tokens | 0 refused of 49,450 records | `python3 scripts/token_coverage.py --check` |
 | live PCGen residue | 0 live files, 0 live hits | `python3 scripts/pcgen_residue_gate.py --check --closure` |
-| build time before / after | 188.97 s -> 145.89 s, cold, paired | `python3 -c "import json;d=json.load(open('docs/release/SD-35-corpus-sheet-completion/artifacts/epic-1-tax-cut/build-time.json'))['paired_rerun'];print(d)"` |
+| build time before / after | 188.97 s -> 145.89 s, cold, paired | `python3 -c "import json;d=json.load(open('docs/stc/stc-35-corpus-sheet-completion/artifacts/epic-1-tax-cut/build-time.json'))['paired_rerun'];print(d)"` |
 | full gate | 49 of 49 stages PASS | `bash scripts/verify.sh` |
 
 ---
@@ -62,7 +62,7 @@ a per-unit pass. Measured against the scope gate's own `closed=` row on all 127 
 python3 - <<'PY'
 import glob,re,statistics
 v=[]
-for f in glob.glob('docs/release/SD-35-corpus-sheet-completion/artifacts/*/*receipt*.md'):
+for f in glob.glob('docs/stc/stc-35-corpus-sheet-completion/artifacts/*/*receipt*.md'):
     m=re.findall(r'closed=(\d+)',open(f,errors='replace').read())
     if m: v.append(max(int(x) for x in m))
 v.sort(); print(len(v), 'receipts; min',v[0],'median',statistics.median(v),'max',v[-1])
@@ -223,7 +223,7 @@ on the same quiet box. Test binaries 544 -> 362 (−182 links); the test *entrie
 at 8,723 with `0` only-in-before and `0` only-in-after.
 
 ```
-python3 -c "import json;print(json.load(open('docs/release/SD-35-corpus-sheet-completion/artifacts/epic-1-tax-cut/build-time.json'))['paired_rerun'])"
+python3 -c "import json;print(json.load(open('docs/stc/stc-35-corpus-sheet-completion/artifacts/epic-1-tax-cut/build-time.json'))['paired_rerun'])"
 ```
 
 The instructive part is run 2. Taken alone it says the consolidation made the build **80% slower**,
@@ -268,7 +268,7 @@ in a long monotonic descent: 254 → 208 → 197 → 81 → 45 → 25 → 16 →
 python3 - <<'PY'
 import glob,re,os,collections
 per=collections.defaultdict(list)
-for f in sorted(glob.glob('docs/release/SD-35-corpus-sheet-completion/artifacts/*/*receipt*.md')):
+for f in sorted(glob.glob('docs/stc/stc-35-corpus-sheet-completion/artifacts/*/*receipt*.md')):
     v=re.findall(r'pcgen_live_files=(\d+)',open(f,errors='replace').read())
     if v: per[f.split('/')[-2]].append(int(v[0]))
 for e in sorted(per): print(e, 'receipts',len(per[e]), 'first',per[e][0], 'last',per[e][-1])
@@ -276,7 +276,7 @@ PY
 ```
 
 ```
-grep -ho 'pcgen_live_files=[0-9]*' docs/release/SD-35-corpus-sheet-completion/artifacts/*/*receipt*.md | sort -u
+grep -ho 'pcgen_live_files=[0-9]*' docs/stc/stc-35-corpus-sheet-completion/artifacts/*/*receipt*.md | sort -u
 ```
 
 SD-34's `content-unit-inventory.md §6` sized this at **78 files by coarse grep**. The gate,

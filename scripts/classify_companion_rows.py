@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Classify a book's `companion` corpus ROWS before a round commits to it.
 
-`docs/release/SD-29-corpus-wide-catch-up-lanes/decisions.md §45.1` is the reason
+`docs/stc/stc-29-corpus-wide-catch-up-lanes/decisions.md §45.1` is the reason
 this file exists at all: a lane that ranks books by `docs/work-inventory.json`'s
 *evidence token* is reading a statement about what the engine has compiled when
 the question is what the **corpus rows** are, and the race-trait lane got its

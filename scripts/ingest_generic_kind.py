@@ -23,7 +23,7 @@ per-kind, per-book transcriber when the fourth (`scripts/ingest_ability.py`,
 then `scripts/ingest_race_trait_generic.py`) already proved the shape safe.
 This module is that same shape, parameterized by `--kind` instead of forked
 per kind, for `race` (59), `monster` (28) and `class` (21) -- SD-32's
-"small tails" (`docs/release/SD-32-compute-library-and-cause-closure/
+"small tails" (`docs/stc/stc-32-compute-library-and-cause-closure/
 decisions.md §20`'s per-kind table).
 
 **Why a sibling directory, not `<kind>/` itself.** `race/`, `monster/` and
@@ -75,7 +75,7 @@ import sys
 from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from sd32_t9_pi_review_feat_equipment import (  # noqa: E402
+from pi_review_feat_equipment import (  # noqa: E402
     PI_BLACKLIST_TERMS,
     extract_free_text,
     normalized_term_hit,

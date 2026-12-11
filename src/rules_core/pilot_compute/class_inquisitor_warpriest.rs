@@ -1137,8 +1137,8 @@ pub(super) fn ground_or_block_inquisitor_domain_power(
              not in `domain_power::DOMAIN_POWER_CATALOG` (Good, War, Strength, Destruction, \
              Glory, Undead Subdomain, Construct Subdomain) remains entirely unproven and is \
              still not claimed anywhere -- selecting one keeps this diagnostic claim-blocking \
-             (Path A canonical narrowing, 2026-07-29, widened SD-31 wave 25, widened again \
-             SD-31 wave 26, widened again SD-34 wave 37, widened again SD-34 wave 38, \
+ (Path A canonical narrowing, 2026-07-29, widened wave 25, widened again \
+             wave 26, widened again wave 37, widened again wave 38, \
              mirroring Cleric's own domain-power seam)",
             domain = spec.domain_display_name,
             power = spec.granted_power_name,
@@ -1345,7 +1345,7 @@ pub(super) fn unmet_inquisitor_known_spell_conditions(input: &CharacterInput, in
         if *count == 0 {
             continue;
         }
-        let cap = known_table[index].unwrap_or(0);
+        let cap = known_table[index].unwrap_or(0) + granted_spells_known(input, INQUISITOR_CLASS_ID, index);
         if *count > cap {
             unmet.push(format!(
                 "spell level {index} over-known: {count} distinct spells known but only {cap} \

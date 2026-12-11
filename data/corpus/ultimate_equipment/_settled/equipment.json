@@ -1630,6 +1630,26 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "11",
+            "spell": "Make Whole",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "11",
+            "spell": "Mending",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "11",
+            "spell": "Animate Objects",
+            "times": 2,
+            "uses": "2 charges a use"
+          }
+        ],
         "name": "Animate Staff",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -1825,6 +1845,20 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "3",
+            "spell": "Mage Hand",
+            "times": 0,
+            "uses": "at will"
+          },
+          {
+            "caster_level": "3",
+            "spell": "Prestidigitation",
+            "times": 0,
+            "uses": "at will"
+          }
+        ],
         "name": "Apprentice's Cheating Gloves",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -5235,6 +5269,15 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "AntipaladinLVL",
+            "prerequisite": true,
+            "spell": "Unholy Blight",
+            "times": 0,
+            "uses": "at will"
+          }
+        ],
         "name": "Bastard's Sting",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -8949,6 +8992,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "7",
+            "spell": "Glibness",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Bracers of the Glib Entertainer",
         "skill_check_bonus": {
           "bonus": 5,
@@ -8997,6 +9048,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "PaladinLVL",
+            "spell": "Restoration (Lesser)",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Bracers of the Merciful Knight",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -10716,6 +10775,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "1",
+            "spell": "Light",
+            "times": 0,
+            "uses": "at will"
+          }
+        ],
         "name": "Cap of Light",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -11032,6 +11099,20 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "1",
+            "spell": "Bless",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "1",
+            "spell": "Sanctuary",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Cassock of the Clergy",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -11191,6 +11272,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "10",
+            "spell": "Clairaudience/Clairvoyance",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Cat's Eye Crown",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -11804,6 +11893,32 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "19",
+            "spell": "Chaos Hammer",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "19",
+            "spell": "Confusion (Lesser)",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "19",
+            "spell": "Entropic Shield",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "19",
+            "spell": "Magic Circle against Law",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Chaos Emerald",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -11846,6 +11961,32 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "8",
+            "spell": "Align Weapon",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Detect Law",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Chaos Hammer",
+            "times": 2,
+            "uses": "2 charges a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Magic Circle against Law",
+            "times": 2,
+            "uses": "2 charges a use"
+          }
+        ],
         "name": "Chaotic Staff",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -12049,6 +12190,20 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "3",
+            "spell": "Dimension Door",
+            "times": 3,
+            "uses": "3/day"
+          },
+          {
+            "caster_level": "3",
+            "spell": "Ethereal Jaunt",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Charlatan's Cape",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -12517,6 +12672,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "3",
+            "spell": "Spider Climb",
+            "times": 3,
+            "uses": "3/day"
+          }
+        ],
         "name": "Claws of the Ice Bear",
         "skill_check_bonus": {
           "bonus": 2,
@@ -12839,6 +13002,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "3",
+            "spell": "Darkness",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Cloak of the Duskwalker",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -12880,6 +13051,26 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "1",
+            "spell": "Resistance",
+            "times": 0,
+            "uses": "at will"
+          },
+          {
+            "caster_level": "1",
+            "spell": "Endure Elements",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "1",
+            "spell": "Shield",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Cloak of the Hedge Wizard (Abjuration)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -12921,6 +13112,26 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "1",
+            "spell": "Acid Splash",
+            "times": 0,
+            "uses": "at will"
+          },
+          {
+            "caster_level": "1",
+            "spell": "Mage Armor",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "1",
+            "spell": "Unseen Servant",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Cloak of the Hedge Wizard (Conjuration)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -12962,6 +13173,26 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "1",
+            "spell": "Detect Magic",
+            "times": 0,
+            "uses": "at will"
+          },
+          {
+            "caster_level": "1",
+            "spell": "Detect Secret Doors",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "1",
+            "spell": "True Strike",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Cloak of the Hedge Wizard (Divination)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -13003,6 +13234,26 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "1",
+            "spell": "Daze",
+            "times": 0,
+            "uses": "at will"
+          },
+          {
+            "caster_level": "1",
+            "spell": "Charm Person",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "1",
+            "spell": "Sleep",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Cloak of the Hedge Wizard (Enchantment)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -13044,6 +13295,26 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "1",
+            "spell": "Light",
+            "times": 0,
+            "uses": "at will"
+          },
+          {
+            "caster_level": "1",
+            "spell": "Floating Disk",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "1",
+            "spell": "Magic Missile",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Cloak of the Hedge Wizard (Evocation)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -13085,6 +13356,26 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "1",
+            "spell": "Ghost Sound",
+            "times": 0,
+            "uses": "at will"
+          },
+          {
+            "caster_level": "1",
+            "spell": "Color Spray",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "1",
+            "spell": "Silent Image",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Cloak of the Hedge Wizard (Illusion)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -13126,6 +13417,26 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "1",
+            "spell": "Touch of Fatigue",
+            "times": 0,
+            "uses": "at will"
+          },
+          {
+            "caster_level": "1",
+            "spell": "Cause Fear",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "1",
+            "spell": "Ray of Enfeeblement",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Cloak of the Hedge Wizard (Necromancy)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -13167,6 +13478,26 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "1",
+            "spell": "Mage Hand",
+            "times": 0,
+            "uses": "at will"
+          },
+          {
+            "caster_level": "1",
+            "spell": "Enlarge Person",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "1",
+            "spell": "Expeditious Retreat",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Cloak of the Hedge Wizard (Transmutation)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -14611,6 +14942,20 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "10",
+            "spell": "Detect Evil",
+            "times": 0,
+            "uses": "at will"
+          },
+          {
+            "caster_level": "10",
+            "spell": "Tongues",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Crown of Heaven",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -16539,6 +16884,32 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "13",
+            "spell": "Fly",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "13",
+            "spell": "Protection from Energy",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "13",
+            "spell": "Dragon's Breath",
+            "times": 2,
+            "uses": "2 charges a use"
+          },
+          {
+            "caster_level": "13",
+            "spell": "Form of the Dragon II",
+            "times": 4,
+            "uses": "4 charges a use"
+          }
+        ],
         "name": "Dragon Staff",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -26231,6 +26602,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "10",
+            "spell": "Righteous Might",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Unbound",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -26354,6 +26733,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "10",
+            "spell": "Righteous Might",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Vigilant",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -27170,6 +27557,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "11",
+            "spell": "Eyebite",
+            "times": 11,
+            "uses": "11/day"
+          }
+        ],
         "name": "Eyes of Eyebite",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -27764,6 +28159,32 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "prerequisite": true,
+            "spell": "Dancing Lights",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "prerequisite": true,
+            "spell": "Ghost Sound",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "prerequisite": true,
+            "spell": "Prestidigitation",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "prerequisite": true,
+            "spell": "Speak with Animals",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Feychild Necklace",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -29334,6 +29755,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "7",
+            "spell": "Rusting Grasp",
+            "times": 3,
+            "uses": "3/day"
+          }
+        ],
         "name": "Gauntlet of Rust (Greater)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -29465,6 +29894,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "10",
+            "spell": "Heroism (Greater)",
+            "times": 3,
+            "uses": "3/day"
+          }
+        ],
         "name": "Gauntlets of the Weaponmaster",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -31973,6 +32410,20 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "3",
+            "spell": "Break",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "3",
+            "spell": "Shatter",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Harp of Shattering",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -32266,6 +32717,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "8",
+            "spell": "Fly",
+            "times": 3,
+            "uses": "3/day"
+          }
+        ],
         "name": "Headband of Aerial Agility (CHA) +4",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -32314,6 +32773,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "8",
+            "spell": "Fly",
+            "times": 0,
+            "uses": "at will"
+          }
+        ],
         "name": "Headband of Aerial Agility (CHA) +6",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -32410,6 +32877,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "8",
+            "spell": "Fly",
+            "times": 3,
+            "uses": "3/day"
+          }
+        ],
         "name": "Headband of Aerial Agility (INT) +4",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -32458,6 +32933,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "8",
+            "spell": "Fly",
+            "times": 0,
+            "uses": "at will"
+          }
+        ],
         "name": "Headband of Aerial Agility (INT) +6",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -32554,6 +33037,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "8",
+            "spell": "Fly",
+            "times": 3,
+            "uses": "3/day"
+          }
+        ],
         "name": "Headband of Aerial Agility (WIS) +4",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -32602,6 +33093,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "8",
+            "spell": "Fly",
+            "times": 0,
+            "uses": "at will"
+          }
+        ],
         "name": "Headband of Aerial Agility (WIS) +6",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -32945,6 +33444,20 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "9",
+            "spell": "Command Undead",
+            "times": 3,
+            "uses": "3/day"
+          },
+          {
+            "caster_level": "9",
+            "spell": "Animate Dead",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Headband of Knucklebones",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -33756,6 +34269,32 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "8",
+            "spell": "Castigate",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Command",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Zone of Truth",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Denounce",
+            "times": 2,
+            "uses": "2 charges a use"
+          }
+        ],
         "name": "Heretic's Bane",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -34127,6 +34666,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "3",
+            "spell": "Goodberry",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Hollywreath Band",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -34169,6 +34716,32 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "8",
+            "spell": "Align Weapon",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Detect Evil",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Holy Smite",
+            "times": 2,
+            "uses": "2 charges a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Magic Circle against Evil",
+            "times": 2,
+            "uses": "2 charges a use"
+          }
+        ],
         "name": "Holy Staff",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -34692,6 +35265,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "9",
+            "spell": "Ghostbane Dirge",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Horn of Judgment",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -34770,6 +35351,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "10",
+            "spell": "Vampiric Touch",
+            "times": 0,
+            "uses": "at will"
+          }
+        ],
         "name": "Horns of Naraga",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -35937,6 +36526,13 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "spell": "Zone of Truth",
+            "times": 2,
+            "uses": "2/day"
+          }
+        ],
         "name": "Inquisitor's Monocle",
         "skill_check_bonus": {
           "bonus": 5,
@@ -36819,6 +37415,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "7",
+            "spell": "Discern Lies",
+            "times": 0,
+            "uses": "at will"
+          }
+        ],
         "name": "Judge's Wig",
         "skill_check_bonus": {
           "bonus": 4,
@@ -36874,6 +37478,20 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "5",
+            "spell": "Enlarge Person",
+            "times": 0,
+            "uses": "at will"
+          },
+          {
+            "caster_level": "5",
+            "spell": "Deadly Juggernaut",
+            "times": 3,
+            "uses": "3/day"
+          }
+        ],
         "name": "Juggernaut's Pauldrons",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -38588,6 +39206,32 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "8",
+            "spell": "Align Weapon",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Detect Chaos",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Magic Circle against Chaos",
+            "times": 2,
+            "uses": "2 charges a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Order's Wrath",
+            "times": 2,
+            "uses": "2 charges a use"
+          }
+        ],
         "name": "Lawful Staff",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -40531,6 +41175,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "7",
+            "spell": "Dragon's Breath",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Maw of the Wyrm",
         "skill_check_bonus": {
           "bonus": 4,
@@ -40735,6 +41387,13 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "spell": "Medusa Mask Gaze",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Medusa Mask",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -41304,6 +41963,20 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "11",
+            "spell": "Charm Monster",
+            "times": 0,
+            "uses": "at will"
+          },
+          {
+            "caster_level": "11",
+            "spell": "Dominate Person",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Mindmaster's Eyes",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -41586,6 +42259,22 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "9",
+            "prerequisite": true,
+            "spell": "Commune",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "9",
+            "prerequisite": true,
+            "spell": "Atonement",
+            "times": 1,
+            "uses": "1/week"
+          }
+        ],
         "name": "Miser's Mask",
         "skill_check_bonus": {
           "bonus": 5,
@@ -42252,6 +42941,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "5",
+            "spell": "Ventriloquism",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Mummer's Ruff",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -42909,6 +43606,32 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "8",
+            "spell": "Ghost Sound",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Piercing Shriek",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Sculpt Sound",
+            "times": 2,
+            "uses": "2 charges a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Wall of Sound",
+            "times": 2,
+            "uses": "2 charges a use"
+          }
+        ],
         "name": "Musical Staff",
         "skill_check_bonus": {
           "bonus": 5,
@@ -43275,6 +43998,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "11",
+            "spell": "Hypnotism",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Naga-Scale Bindi (Lunar Naga)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -43314,6 +44045,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "11",
+            "spell": "Blindness/Deafness",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Naga-Scale Bindi (Royal Naga)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -43353,6 +44092,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "11",
+            "spell": "Charm Person",
+            "times": 1,
+            "uses": "1/minute"
+          }
+        ],
         "name": "Naga-Scale Bindi (Spirit Naga)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -44352,6 +45099,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "10",
+            "spell": "Dread Bolt",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Orb of Foul Abaddon",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -44396,6 +45151,22 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "10",
+            "prerequisite": true,
+            "spell": "Consecrate",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "10",
+            "prerequisite": true,
+            "spell": "Searing Light",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Orb of Golden Heaven",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -44440,6 +45211,34 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "10",
+            "spell": "Detect Chaos",
+            "times": 0,
+            "uses": "at will"
+          },
+          {
+            "caster_level": "10",
+            "spell": "Detect Law",
+            "times": 0,
+            "uses": "at will"
+          },
+          {
+            "caster_level": "10",
+            "prerequisite": true,
+            "spell": "Arrow of Law",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "10",
+            "prerequisite": true,
+            "spell": "Dispel Chaos",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Orb of Pure Law",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -44484,6 +45283,26 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "10",
+            "spell": "Aid",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "10",
+            "spell": "Dispel Magic",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "10",
+            "spell": "Entropic Shield",
+            "times": 0,
+            "uses": "at will"
+          }
+        ],
         "name": "Orb of Utter Chaos",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -46173,6 +46992,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "3",
+            "spell": "Status",
+            "times": 3,
+            "uses": "3/day"
+          }
+        ],
         "name": "Phylactery of the Shepherd",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -46368,6 +47195,20 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "2",
+            "spell": "Expeditious Retreat",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "2",
+            "spell": "Touch of the Sea",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Pirate's Eye Patch",
         "skill_check_bonus": {
           "bonus": 2,
@@ -46821,6 +47662,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "5",
+            "spell": "Remove Disease",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Plague Mask",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -48749,6 +49598,13 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "spell": "Gust of Wind",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Quarterstaff (Hurricane)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -49122,6 +49978,26 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "15",
+            "spell": "Color Spray",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "15",
+            "spell": "Hypnotic Pattern",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "15",
+            "spell": "Rainbow Pattern",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Rainbow Lenses",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -50113,6 +50989,13 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "spell": "Elemental Aura",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Ring of Energy Shroud (Acid)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -50152,6 +51035,13 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "spell": "Elemental Aura",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Ring of Energy Shroud (Cold)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -50191,6 +51081,13 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "spell": "Elemental Aura",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Ring of Energy Shroud (Electricity)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -50230,6 +51127,13 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "spell": "Elemental Aura",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Ring of Energy Shroud (Fire)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -50269,6 +51173,13 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "spell": "Elemental Aura",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Ring of Energy Shroud (Sonic)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -51287,6 +52198,13 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "spell": "Arcane Mark",
+            "times": 0,
+            "uses": "at will"
+          }
+        ],
         "name": "Ring of the Ecclesiarch",
         "skill_check_bonus": {
           "bonus": 5,
@@ -51379,6 +52297,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "7",
+            "spell": "Dimension Door",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Ring of the Sea Strider",
         "skill_check_bonus": {
           "bonus": 16,
@@ -51427,6 +52353,18 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "spell": "Locate Creature",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "spell": "Locate Object",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Ring of the Sophisticate",
         "skill_check_bonus": {
           "bonus": 4,
@@ -53395,6 +54333,20 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "7",
+            "spell": "Detect Thoughts",
+            "times": 3,
+            "uses": "3/day"
+          },
+          {
+            "caster_level": "7",
+            "spell": "Discern Lies",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Rod (Mind Mastery)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -53851,6 +54803,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "8",
+            "spell": "Deeper Darkness",
+            "times": 3,
+            "uses": "3/day"
+          }
+        ],
         "name": "Rod (Shadows)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -55854,6 +56814,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "15",
+            "spell": "Charm Monster (Mass)",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Sea Tyrant's Patch",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -58756,6 +59724,20 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "5",
+            "spell": "Feather Fall",
+            "times": 0,
+            "uses": "at will"
+          },
+          {
+            "caster_level": "5",
+            "spell": "Invisibility",
+            "times": 0,
+            "uses": "at will"
+          }
+        ],
         "name": "Snapleaf",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -59570,6 +60552,18 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "spell": "Speak with Dead",
+            "times": 3,
+            "uses": "3/day"
+          },
+          {
+            "spell": "Spectral Hand",
+            "times": 3,
+            "uses": "3/day"
+          }
+        ],
         "name": "Spiritualist Rings",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -59690,6 +60684,26 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "8",
+            "spell": "Chord of Shards",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Saving Finale",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Allegro",
+            "times": 2,
+            "uses": "2 charges a use"
+          }
+        ],
         "name": "Staff of Accompaniment",
         "skill_check_bonus": {
           "bonus": 2,
@@ -59741,6 +60755,26 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "11",
+            "spell": "Corrosive Touch",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "11",
+            "spell": "Acid Arrow",
+            "times": 2,
+            "uses": "2 charges a use"
+          },
+          {
+            "caster_level": "11",
+            "spell": "Acid Fog",
+            "times": 3,
+            "uses": "3 charges a use"
+          }
+        ],
         "name": "Staff of Acid",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -59790,6 +60824,32 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "9",
+            "spell": "Aspect of the Bear",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "9",
+            "spell": "Aspect of the Falcon",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "9",
+            "spell": "Aspect of the Stag",
+            "times": 2,
+            "uses": "2 charges a use"
+          },
+          {
+            "caster_level": "9",
+            "spell": "Aspect of the Wolf",
+            "times": 3,
+            "uses": "3 charges a use"
+          }
+        ],
         "name": "Staff of Aspects",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -59839,6 +60899,26 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "8",
+            "spell": "Forced Quiet",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Interrogation",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Oppressive Boredom",
+            "times": 2,
+            "uses": "2 charges a use"
+          }
+        ],
         "name": "Staff of Authority",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -59881,6 +60961,32 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "8",
+            "spell": "Reduce Person",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Reduce Animal",
+            "times": 2,
+            "uses": "2 charges a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Shrink Item",
+            "times": 2,
+            "uses": "2 charges a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Reduce Person (Mass)",
+            "times": 4,
+            "uses": "4 charges a use"
+          }
+        ],
         "name": "Staff of Belittling",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -59923,6 +61029,26 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "8",
+            "spell": "Create Water",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Stabilize",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Bless",
+            "times": 2,
+            "uses": "2 charges a use"
+          }
+        ],
         "name": "Staff of Blessed Relief",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -59965,6 +61091,32 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "8",
+            "spell": "Bless",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Remove Fear",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Prayer",
+            "times": 2,
+            "uses": "2 charges a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Remove Paralysis",
+            "times": 2,
+            "uses": "2 charges a use"
+          }
+        ],
         "name": "Staff of Courage",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -60014,6 +61166,32 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "9",
+            "spell": "Blindness/Deafness",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "9",
+            "spell": "Ill Omen",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "9",
+            "spell": "Baleful Polymorph",
+            "times": 2,
+            "uses": "2 charges a use"
+          },
+          {
+            "caster_level": "9",
+            "spell": "Bestow Curse",
+            "times": 2,
+            "uses": "2 charges a use"
+          }
+        ],
         "name": "Staff of Curses",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -60063,6 +61241,38 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "8",
+            "spell": "False Life",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Ray of Enfeeblement",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Scorching Ray",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Fireball",
+            "times": 2,
+            "uses": "2 charges a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Animate Dead",
+            "times": 3,
+            "uses": "3 charges a use"
+          }
+        ],
         "name": "Staff of Dark Flame",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -60105,6 +61315,26 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "8",
+            "spell": "Rejuvenate Eidolon (Lesser)",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Unfetter",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Evolution Surge (Lesser)",
+            "times": 2,
+            "uses": "2 charges a use"
+          }
+        ],
         "name": "Staff of Eidolons",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -60147,6 +61377,26 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "13",
+            "spell": "Shocking Grasp",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "13",
+            "spell": "Lightning Bolt",
+            "times": 2,
+            "uses": "2 charges a use"
+          },
+          {
+            "caster_level": "13",
+            "spell": "Chain Lightning",
+            "times": 3,
+            "uses": "3 charges a use"
+          }
+        ],
         "name": "Staff of Electricity",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -60189,6 +61439,38 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "8",
+            "spell": "Create Water",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Goodberry",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Purify Food and Drink",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Cup of Dust",
+            "times": 2,
+            "uses": "2 charges a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Feast of Ashes",
+            "times": 2,
+            "uses": "2 charges a use"
+          }
+        ],
         "name": "Staff of Feast and Famine",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -60231,6 +61513,38 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "9",
+            "spell": "Gust of Wind",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "9",
+            "spell": "Stone Shape",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "9",
+            "spell": "Air Walk",
+            "times": 2,
+            "uses": "2 charges a use"
+          },
+          {
+            "caster_level": "9",
+            "spell": "Control Winds",
+            "times": 2,
+            "uses": "2 charges a use"
+          },
+          {
+            "caster_level": "9",
+            "spell": "Spike Stones",
+            "times": 2,
+            "uses": "2 charges a use"
+          }
+        ],
         "name": "Staff of Heaven and Earth",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -60273,6 +61587,44 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "13",
+            "spell": "Darkness",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "13",
+            "spell": "Ray of Enfeeblement",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "13",
+            "spell": "Vampiric Touch",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "13",
+            "spell": "Enervation",
+            "times": 2,
+            "uses": "2 charges a use"
+          },
+          {
+            "caster_level": "13",
+            "spell": "Summon Monster V",
+            "times": 2,
+            "uses": "2 charges a use"
+          },
+          {
+            "caster_level": "13",
+            "spell": "Planar Binding",
+            "times": 3,
+            "uses": "3 charges a use"
+          }
+        ],
         "name": "Staff of Hungry Shadows",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -60315,6 +61667,20 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "8",
+            "spell": "Shield",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Magic Missile",
+            "times": 2,
+            "uses": "2 charges a use"
+          }
+        ],
         "name": "Staff of Minor Arcana",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -60367,6 +61733,32 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "11",
+            "spell": "Bull's Strength",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "11",
+            "spell": "Enlarge Person",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "11",
+            "spell": "Telekinesis",
+            "times": 3,
+            "uses": "3 charges a use"
+          },
+          {
+            "caster_level": "11",
+            "spell": "Flesh to Stone",
+            "times": 4,
+            "uses": "4 charges a use"
+          }
+        ],
         "name": "Staff of Mithral Might",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -60454,6 +61846,44 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "17",
+            "spell": "Forceful Hand",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "17",
+            "spell": "Interposing Hand",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "17",
+            "spell": "Clenched Fist",
+            "times": 2,
+            "uses": "2 charges a use"
+          },
+          {
+            "caster_level": "17",
+            "spell": "Grasping Hand",
+            "times": 2,
+            "uses": "2 charges a use"
+          },
+          {
+            "caster_level": "17",
+            "spell": "Crushing Hand",
+            "times": 3,
+            "uses": "3 charges a use"
+          },
+          {
+            "caster_level": "17",
+            "spell": "Mage Hand",
+            "times": 0,
+            "uses": "at will"
+          }
+        ],
         "name": "Staff of One Hundred Hands",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -60496,6 +61926,26 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "8",
+            "spell": "Glitterdust",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Daylight",
+            "times": 2,
+            "uses": "2 charges a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Searing Light",
+            "times": 2,
+            "uses": "2 charges a use"
+          }
+        ],
         "name": "Staff of Radiance",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -60538,6 +61988,38 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "9",
+            "spell": "Suggestion",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "9",
+            "spell": "Tongues",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "9",
+            "spell": "Denounce",
+            "times": 2,
+            "uses": "2 charges a use"
+          },
+          {
+            "caster_level": "9",
+            "spell": "Glibness",
+            "times": 2,
+            "uses": "2 charges a use"
+          },
+          {
+            "caster_level": "9",
+            "spell": "Suggestion (Mass)",
+            "times": 4,
+            "uses": "4 charges a use"
+          }
+        ],
         "name": "Staff of Speaking",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -60587,6 +62069,26 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "8",
+            "spell": "Spider Climb",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Web",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Summon Monster III",
+            "times": 2,
+            "uses": "2 charges a use"
+          }
+        ],
         "name": "Staff of Spiders",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -60629,6 +62131,32 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "10",
+            "spell": "Bless Weapon",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "10",
+            "spell": "Shield Other",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "10",
+            "spell": "Discern Lies",
+            "times": 2,
+            "uses": "2 charges a use"
+          },
+          {
+            "caster_level": "10",
+            "spell": "Holy Sword",
+            "times": 4,
+            "uses": "4 charges a use"
+          }
+        ],
         "name": "Staff of the Avenger",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -60678,6 +62206,68 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "15",
+            "spell": "Bless",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "15",
+            "spell": "Cure Moderate Wounds",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "15",
+            "spell": "Freedom of Movement",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "15",
+            "spell": "Hold Person",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "15",
+            "spell": "Prayer",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "15",
+            "spell": "Searing Light",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "15",
+            "spell": "Cure Critical Wounds",
+            "times": 2,
+            "uses": "2 charges a use"
+          },
+          {
+            "caster_level": "15",
+            "spell": "Flame Strike",
+            "times": 2,
+            "uses": "2 charges a use"
+          },
+          {
+            "caster_level": "15",
+            "spell": "Righteous Might",
+            "times": 2,
+            "uses": "2 charges a use"
+          },
+          {
+            "caster_level": "15",
+            "spell": "True Seeing",
+            "times": 2,
+            "uses": "2 charges a use"
+          }
+        ],
         "name": "Staff of the Hierophant",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -60743,6 +62333,26 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "8",
+            "spell": "Ray of Enfeeblement",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Spectral Hand",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Vampiric Touch",
+            "times": 2,
+            "uses": "2 charges a use"
+          }
+        ],
         "name": "Staff of the Master",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -60785,6 +62395,26 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "13",
+            "spell": "Planar Adaptation",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "13",
+            "spell": "Plane Shift",
+            "times": 5,
+            "uses": "5 charges a use"
+          },
+          {
+            "caster_level": "13",
+            "spell": "Planar Binding",
+            "times": 2,
+            "uses": "2 charges a use"
+          }
+        ],
         "name": "Staff of the Planes",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -60827,6 +62457,26 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "8",
+            "spell": "Know Direction",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Pass without Trace",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Summon Nature's Ally I",
+            "times": 2,
+            "uses": "2 charges a use"
+          }
+        ],
         "name": "Staff of the Scout",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -60869,6 +62519,26 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "9",
+            "spell": "Dimension Door",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "9",
+            "spell": "Fly",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "9",
+            "spell": "Teleport",
+            "times": 2,
+            "uses": "2 charges a use"
+          }
+        ],
         "name": "Staff of Travel",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -60917,6 +62587,32 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "8",
+            "spell": "Ghost Sound",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Mage Hand",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Prestidigitation",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Silent Image",
+            "times": 2,
+            "uses": "2 charges a use"
+          }
+        ],
         "name": "Staff of Tricks",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -60959,6 +62655,26 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "8",
+            "spell": "Comprehend Languages",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Detect Thoughts",
+            "times": 2,
+            "uses": "2 charges a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Tongues",
+            "times": 2,
+            "uses": "2 charges a use"
+          }
+        ],
         "name": "Staff of Understanding",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -61767,6 +63483,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "3",
+            "spell": "Obscuring Mist",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Stonemist Cloak",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -62446,6 +64170,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "7",
+            "spell": "Good Hope",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Suzerain Scepter",
         "skill_check_bonus": {
           "bonus": 5,
@@ -64211,6 +65943,26 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "3",
+            "spell": "Detect Secret Doors",
+            "times": 0,
+            "uses": "at will"
+          },
+          {
+            "caster_level": "3",
+            "spell": "Locate Object",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "3",
+            "spell": "Identify",
+            "times": 3,
+            "uses": "3/day"
+          }
+        ],
         "name": "Treasure Hunter's Goggles",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -64376,6 +66128,18 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "spell": "Hydraulic Push",
+            "times": 3,
+            "uses": "3/day"
+          },
+          {
+            "spell": "Hydraulic Torrent",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Trident, Triton's",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -64493,6 +66257,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "11",
+            "spell": "Analyze Dweomer",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Truesight Goggles",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -64916,6 +66688,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "7",
+            "spell": "Freedom of Movement",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Unfettered Shirt",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -64997,6 +66777,32 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "8",
+            "spell": "Align Weapon",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Detect Good",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Magic Circle against Good",
+            "times": 2,
+            "uses": "2 charges a use"
+          },
+          {
+            "caster_level": "8",
+            "spell": "Unholy Blight",
+            "times": 2,
+            "uses": "2 charges a use"
+          }
+        ],
         "name": "Unholy Staff",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -65458,6 +67264,26 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "5",
+            "spell": "Gaseous Form",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "5",
+            "spell": "Invisibility",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "5",
+            "spell": "Wind Wall",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Vambraces of the Genie (Djinni)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -65497,6 +67323,26 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "5",
+            "spell": "Invisibility",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "5",
+            "spell": "Produce Flame",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "5",
+            "spell": "Pyrotechnics",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Vambraces of the Genie (Efreeti)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -65536,6 +67382,26 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "5",
+            "spell": "Hydraulic Torrent",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "5",
+            "spell": "Invisibility",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "5",
+            "spell": "Water Breathing",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Vambraces of the Genie (Marid)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -65575,6 +67441,26 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "5",
+            "spell": "Glitterdust",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "5",
+            "spell": "Meld into Stone",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "5",
+            "spell": "Stone Shape",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Vambraces of the Genie (Shaitan)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -65658,6 +67544,20 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "5",
+            "spell": "Bleed",
+            "times": 3,
+            "uses": "3/day"
+          },
+          {
+            "caster_level": "5",
+            "spell": "Vampiric Touch",
+            "times": 3,
+            "uses": "3/day"
+          }
+        ],
         "name": "Vampiric Gloves",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -65853,6 +67753,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "5",
+            "spell": "Entangle",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Verdant Vine",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -67198,6 +69106,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "3",
+            "spell": "Alter Winds",
+            "times": 4,
+            "uses": "4/day"
+          }
+        ],
         "name": "Wind-Caller Compass",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -67761,6 +69677,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "7",
+            "spell": "Fly",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Wyvern Cloak",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,

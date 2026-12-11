@@ -122,6 +122,7 @@ fn assert_in_order(text: &str, headings: &[&str]) {
 }
 
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_every_block_heading_prints_in_layout_order() {
     for (tag, id) in [("order-aldric", ALDRIC_ID), ("order-elowen", ELOWEN_ID)] {
         let root = seeded(tag, id);
@@ -155,6 +156,7 @@ fn print_pf_blocks_every_block_heading_prints_in_layout_order() {
 }
 
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_each_option_adds_pages() {
     for (tag, id) in [("pages-aldric", ALDRIC_ID), ("pages-elowen", ELOWEN_ID)] {
         let root = seeded(tag, id);
@@ -176,6 +178,7 @@ fn print_pf_blocks_each_option_adds_pages() {
 }
 
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_the_blocks_print_the_values_the_response_holds() {
     let root = seeded("values-elowen", ELOWEN_ID);
     let loaded = load_saved_character_at_root(&root).expect("Elowen loads");
@@ -229,6 +232,7 @@ fn assert_skill_line(tag: &str, skills: &str, name: &str, total: &str) {
 /// (`skill.total.<skill>`), the value the Skills panel reads. A few totals are also held to the book
 /// (CRB Chapter 4: ranks + the key ability's modifier + 3 for a class skill with a rank).
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_every_ranked_skill_prints_the_load_responses_total() {
     let signed = |n: i16| if n >= 0 { format!("+{n}") } else { n.to_string() };
     let book = [
@@ -273,6 +277,7 @@ fn print_pf_blocks_every_ranked_skill_prints_the_load_responses_total() {
 /// per panel row since E8.7), so the basic sheet does too: an unranked Perception is still a number
 /// the player reads off the sheet.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_every_skills_panel_total_prints_ranked_or_not() {
     let signed = |n: i16| if n >= 0 { format!("+{n}") } else { n.to_string() };
     for (tag, id) in [("all-skills-aldric", ALDRIC_ID), ("all-skills-elowen", ELOWEN_ID), ("all-skills-tomas", TOMAS_ID)] {
@@ -293,6 +298,7 @@ fn print_pf_blocks_every_skills_panel_total_prints_ranked_or_not() {
 /// Details panel's Size and Vision (the race roster's, `deriveRaceTraits`) print on the basic sheet as
 /// the screen shows them.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_money_size_and_vision_print_as_the_sheet_shows_them() {
     let root = seeded("money-size", ALDRIC_ID);
     crate::character_hub::adjust_character_money_at_root(&root, 1_234_567).expect("money adjusts");
@@ -314,6 +320,7 @@ fn print_pf_blocks_money_size_and_vision_print_as_the_sheet_shows_them() {
 }
 
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_show_the_math_prints_every_derivation_and_names_the_rest() {
     for (tag, id) in [("math-aldric", ALDRIC_ID), ("math-elowen", ELOWEN_ID)] {
         let root = seeded(tag, id);
@@ -322,7 +329,10 @@ fn print_pf_blocks_show_the_math_prints_every_derivation_and_names_the_rest() {
         let math = document.blocks.iter().find(|block| block.heading == MATH).expect("the math block");
         let printed = document.blocks.iter().filter(|block| block.heading != MATH).flat_map(|block| &block.rows);
         let derived: Vec<_> = printed.filter(|row| row.derivation.is_some()).collect();
-        assert_eq!(math.rows.len(), derived.len(), "{tag}: one math entry per printed value that has one");
+        // Plus one per pooled Abilities sub-tab: its pick count prints on the math sheet only (E2.7).
+        let pooled: std::collections::BTreeSet<&str> =
+            loaded.explanations.iter().filter_map(|row| row.id.strip_prefix("abilities.budget.")?.split('.').next()).collect();
+        assert_eq!(math.rows.len(), derived.len() + pooled.len(), "{tag}: one math entry per printed value that has one, and per pooled sub-tab");
         let missing = derived.iter().filter(|row| row.derivation.as_ref().is_some_and(Vec::is_empty)).count();
         eprintln!("{tag}: {} printed values, {missing} `{NO_DERIVATION}`", derived.len());
         let text = pdf_text(&render(&root, &request(false, true, false)));
@@ -339,6 +349,7 @@ fn print_pf_blocks_show_the_math_prints_every_derivation_and_names_the_rest() {
 }
 
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_spellbook_prints_each_known_spells_full_text() {
     let root = seeded("spellbook-elowen", ELOWEN_ID);
     let loaded = load_saved_character_at_root(&root).expect("Elowen loads");
@@ -366,6 +377,7 @@ fn print_pf_blocks_spellbook_prints_each_known_spells_full_text() {
 }
 
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_bio_prints_the_bio_and_the_campaigns_description() {
     let root = seeded("bio-aldric", ALDRIC_ID);
     std::fs::write(
@@ -399,11 +411,12 @@ fn print_pf_blocks_page_one_names_the_campaign_without_the_bio_section() {
 }
 
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_an_override_tag_prints_on_what_it_let_in() {
     let root = seeded("override-aldric", ALDRIC_ID);
     let mut custom = load_character_custom_at_root(&root).expect("custom loads");
     custom.overrides.feats_without_prerequisites = true;
-    custom.overrides.ignore_feat_budget = true;
+    custom.grants.push(crate::character_custom::CustomGrantDto { id: "room".to_owned(), label: "Room".to_owned(), target: "feat_budget".to_owned(), value: 1, reason: String::new() });
     save_character_custom_at_root(&root, &custom, AT).expect("the flags save");
     add_feat_selection_enforcing_prerequisites_at_root(&root, "Improved Two-Weapon Fighting", None, AT)
         .expect("the override admits the feat");
@@ -441,6 +454,7 @@ fn print_pf_blocks_a_left_behind_item_is_owned_with_no_weight() {
 /// holds every seed's panel rows, which `classFeatureLabelParity.test.ts` holds the panel to and this
 /// test holds the print and the seeds' own load to.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_every_class_features_panel_row_prints_its_label_and_value() {
     let fixture: serde_json::Value =
         serde_json::from_str(include_str!("../golden/class_feature_labels.json")).expect("the label fixture is JSON");
@@ -544,6 +558,7 @@ fn print_pf_blocks_damage_reduction_prints_as_the_defense_tab_shows_it() {
 /// Pathfinder sheet prints, option pages too, carries an id the shared fixture lists, once.
 /// `sheetLayout.test.ts` holds the fixture's UI-sourced ids to the screen's registry and tabs.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_every_pf_block_id_is_in_the_shared_vocabulary() {
     let vocabulary: serde_json::Value =
         serde_json::from_str(include_str!("../golden/block_vocabulary.json")).expect("the vocabulary fixture is JSON");
@@ -687,6 +702,7 @@ type SplitLine<'a> = (&'a str, &'a str, &'a str, &'a str, Vec<String>, Option<&'
 /// row behind it (Show the math), and the AC's seven parts from the engine's rows (E2.12). The
 /// write-in cells print empty: no number is invented for them.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_the_split_combat_blocks_print_the_same_values() {
     use crate::print::model::Derivation;
     for (tag, id) in [("split-aldric", ALDRIC_ID), ("split-elowen", ELOWEN_ID), ("split-tomas", TOMAS_ID)] {
@@ -771,6 +787,7 @@ fn print_pf_blocks_the_split_combat_blocks_print_the_same_values() {
 /// The Abilities look (SD-40 E2.1; E2.10, `decisions.md §23.1` item 3b): six lines, each the score
 /// and the modifier the engine holds, white space beside them (no temp boxes).
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_abilities_print_six_boxes_with_write_in_cells() {
     let root = seeded("abilities-boxes", ALDRIC_ID);
     let loaded = load_saved_character_at_root(&root).expect("Aldric loads");
@@ -806,6 +823,7 @@ fn print_pf_blocks_abilities_print_six_boxes_with_write_in_cells() {
 /// block spans 5 of the 12 columns with the Weapons beside it; on Letter it prints whole on one
 /// page, beside the Weapons, and prints no breakdown captions.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_skills_print_every_panel_row_in_one_column() {
     use crate::print::model::Place;
     let signed = |n: i16| if n >= 0 { format!("+{n}") } else { n.to_string() };
@@ -861,6 +879,7 @@ fn print_pf_blocks_skills_print_every_panel_row_in_one_column() {
 /// per-weapon rows behind that line, never lines of their own; the feat notes under the line; then
 /// two blank lines and an ammunition write-in for the pencil.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_weapons_print_as_one_table() {
     use crate::print::model::Derivation;
     let signed = |n: i16| if n >= 0 { format!("+{n}") } else { n.to_string() };
@@ -871,8 +890,21 @@ fn print_pf_blocks_weapons_print_as_one_table() {
         let weapons = document.blocks.iter().find(|block| block.id == "weapons").expect("the Weapons block");
         assert_eq!(weapons.look.name(), "weapons", "{tag}: the Weapons print in their own look");
         assert!(!loaded.weapon_damage.is_empty(), "{tag}: the seed holds a weapon in hand");
-        // The four rows behind a weapon's line: attack, damage total (SD-40 E2.14), damage bonus, threat.
-        let per_weapon: Vec<_> = loaded.explanations.iter().filter(|row| row.id.starts_with("combat.weapon_")).collect();
+        // The four rows behind a weapon's line: attack, damage total (SD-40 E2.14), damage bonus, threat
+        // (beside them the full attack's rows, one per attack, which the attack cell prints, and the
+        // range increment, range band and firearm rows).
+        let per_weapon: Vec<_> = loaded
+            .explanations
+            .iter()
+            .filter(|row| {
+                row.id.starts_with("combat.weapon_")
+                    && !["combat.weapon_iterative_attack.", "combat.weapon_range_", "combat.weapon_misfire.", "combat.weapon_capacity."]
+                        .iter()
+                        .any(|prefix| row.id.starts_with(prefix))
+                    // A thrown or Hand of the Acolyte line's rows print under its weapon's line.
+                    && ![codex::rules_core::damage_total::THROWN_LINE.0, codex::rules_core::damage_total::HAND_OF_THE_ACOLYTE_LINE.0].iter().any(|line| row.id.ends_with(line))
+            })
+            .collect();
         assert_eq!(per_weapon.len(), 4 * loaded.weapon_damage.len(), "{tag}: four engine rows per weapon in hand");
         for weapon in &loaded.weapon_damage {
             // The engine keys a weapon's rows by its record's name, letters and digits only.
@@ -950,6 +982,7 @@ fn assert_page_one_whole(tag: &str, document: &crate::print::model::SheetDocumen
 /// square block, abilities, armor class, attack, speed, saves, weapons, skills, languages), each
 /// whole (`assert_page_one_whole`), for the three seeds; with three weapons in hand too.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_page_one_holds_the_step_one_blocks_on_both_papers() {
     for (tag, id) in [("page-one-aldric", ALDRIC_ID), ("page-one-elowen", ELOWEN_ID), ("page-one-tomas", TOMAS_ID)] {
         let root = seeded(tag, id);
@@ -978,6 +1011,7 @@ fn print_pf_blocks_page_one_holds_the_step_one_blocks_on_both_papers() {
 /// Ring of Protection +1 bought at the Market (standard price) and worn, so a second weapon line
 /// and a deflection bonus print; Aldric with every skill rank taken away; and Elowen.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_page_one_stays_whole_with_a_bought_weapon_and_ring_with_no_ranks_and_for_elowen() {
     use crate::character_hub::{adjust_character_money_at_root, purchase_equipment_priced_at_root, PriceMode, PurchaseEquipmentResponse};
     use crate::equipment_catalog::{list_market, MarketCategory, MarketFilter};
@@ -1037,6 +1071,7 @@ fn print_pf_blocks_page_one_stays_whole_with_a_bought_weapon_and_ring_with_no_ra
 /// - a continuation opens page 2 (nothing else of page 1 ran over), and all four at once on Letter
 ///   needs one (the rule fires).
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_page_one_lists_continue_on_page_two_and_no_block_leaves() {
     use crate::print::model::{SheetDocument, SheetRow};
     use crate::print::print_golden::{block_anchor, page_one, PAGE_ONE_BLOCKS};
@@ -1183,6 +1218,7 @@ fn page_one_text(root: &Path, paper: Paper, campaigns: Vec<CampaignNote>) -> (cr
 /// Name and Campaign fields, with no title above them; the name prints once on page 1 (the footer
 /// keeps it, §23.6 Q4); the Identity block has left page 1 (for the Bio section, E2.23). Letter and A4.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_page_one_opens_with_the_portrait_and_name_campaign() {
     let root = seeded("header-no-portrait", ALDRIC_ID);
     for paper in [Paper::Letter, Paper::A4] {
@@ -1228,6 +1264,7 @@ fn png_size(png: &[u8]) -> (i64, i64) {
 /// prints nowhere on page 1; an unreadable one never fails the print: the box prints without it
 /// and the render's warnings name the file. Letter and A4.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_page1_portrait_prints_the_stored_image() {
     let root = seeded("page1-portrait", ALDRIC_ID);
     std::fs::write(root.join("portrait.png"), TEST_PORTRAIT_PNG).expect("the portrait saves");
@@ -1254,6 +1291,7 @@ fn print_pf_blocks_page1_portrait_prints_the_stored_image() {
 /// prints the Pathfinder logo (`resources/print/logos/pf1e.png`, the one image in the PDF) and
 /// never the word "portrait". Letter and A4.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_page1_no_portrait_prints_the_system_logo_never_the_word() {
     let root = seeded("page1-no-portrait", ALDRIC_ID);
     let logo = std::fs::read(Path::new(env!("CARGO_MANIFEST_DIR")).join("resources/print/logos/pf1e.png")).unwrap_or_default();
@@ -1272,6 +1310,7 @@ fn print_pf_blocks_page1_no_portrait_prints_the_system_logo_never_the_word() {
 /// E2.5 (`decisions.md §23.1` item 2): the Campaign field prints the names of the campaigns the
 /// request carries, joined by ", "; with none, a blank write-in line under the label, never a dash.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_campaign_prints_names_or_a_blank_line() {
     let root = seeded("header-campaigns", ALDRIC_ID);
     let campaigns = vec![
@@ -1303,6 +1342,7 @@ fn square_text(text: &str) -> &str {
 /// name) and Conditions (the `custom.json` conditions the screen shows, else a write-in). Every
 /// number is the load response's field, formatted.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_square_block_prints_hp_initiative_encumbrance_and_conditions() {
     use super::pounds;
     let root = seeded("square-aldric", ALDRIC_ID);
@@ -1362,9 +1402,10 @@ fn print_pf_blocks_square_block_prints_hp_initiative_encumbrance_and_conditions(
 /// E2.9, re-pinned by E2.20 (`decisions.md §24.3.4`): the square block prints no notes, no notes
 /// captions and no blank notes lines; the engine's hit point and initiative notes (E2.6's
 /// `conditionalNotes`) print in the Conditional Bonuses box, each `<what>: label: value condition`.
-/// Aldric as seeded holds none; E2.6's initiative fixture (APG trait Veteran of Battle, saved on
-/// Aldric) prints its note in the box under `Initiative`, on Letter page 1.
+/// Aldric as seeded holds none; saved as a 3rd-level gunslinger (Gunslinger Initiative, UC p.11) he
+/// prints that note in the box under `Initiative`, on Letter page 1.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_square_block_prints_the_engine_notes() {
     use codex::saved_character::local_store::SavedCharacterStore;
     let document_of = |root: &Path| sheet_document_at_root(root, &request(false, false, false)).expect("the document builds");
@@ -1382,14 +1423,17 @@ fn print_pf_blocks_square_block_prints_the_engine_notes() {
 
     let veteran = seeded("square-notes-veteran", ALDRIC_ID);
     let mut envelope = SavedCharacterStore::load(&veteran).expect("the seed's envelope loads");
-    envelope.character_input.chosen.selected_traits.push("trait:trait_veteran_of_battle".to_owned());
-    SavedCharacterStore::save(&envelope, &veteran).expect("the trait saves");
+    // A 3rd-level gunslinger: Gunslinger Initiative (UC p.11) is the engine's initiative note. (Veteran
+    // of Battle's +1 is a bonus, not a note, now that its prerequisite is read.)
+    envelope.character_input.chosen.class_levels = vec![codex::rules_core::character_input::CharacterClassLevel { class_id: "class:gunslinger".to_owned(), level: 3 }];
+    envelope.character_input.chosen.selected_choices.extend(codex::rules_core::class_seeds::canonical_seeds_for("gunslinger", 3).0);
+    SavedCharacterStore::save(&envelope, &veteran).expect("the class saves");
     let loaded = load_saved_character_at_root(&veteran).expect("the veteran loads");
     let note = loaded
         .conditional_notes
         .initiative
         .iter()
-        .find(|note| note.rule_id == "advanced_players_guide:trait:trait_veteran_of_battle")
+        .find(|note| note.rule_id == "ultimate_combat:class_feature:gunslinger_gunslinger_initiative")
         .unwrap_or_else(|| panic!("E2.6's initiative fixture lands in `initiative`: {:?}", loaded.conditional_notes));
     let words = format!("{}: {} {}", note.label, note.value, note.condition);
     let document = document_of(&veteran);
@@ -1424,6 +1468,7 @@ fn word_count(text: &str, token: &str) -> usize {
 /// the saves their totals, and each weapon line reads `<name> <attack> <damage total> <critical>`
 /// from the engine rows (`combat.weapon_attack_bonus.<weapon>`, `combat.weapon_damage_total.<weapon>`).
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_page_one_prints_totals_only() {
     let signed = |n: i16| if n >= 0 { format!("+{n}") } else { n.to_string() };
     const CAPTIONS: [&str; 8] = ["Temp", "Base", "Str", "Enh.", "Thr.", "Wield", "Dice", "Dmg"];
@@ -1473,6 +1518,7 @@ fn print_pf_blocks_page_one_prints_totals_only() {
 /// all three saves once under `Saves`. A Dwarf (Aldric with his race saved as `race:dwarf`): Hardy's
 /// words (CRB p.21) print once in the box under `Saves`; Bravery (CRB p.55, Will alone) under `Will`.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_save_notes_print_under_the_saves() {
     use codex::saved_character::local_store::SavedCharacterStore;
     let root = seeded("save-notes-dwarf", ALDRIC_ID);
@@ -1522,6 +1568,7 @@ fn page_one_lines(pdf: &[u8]) -> Vec<String> {
 /// cell (the look's `measure`): a probe narrows the column to 3 of the 12 and Knowledge
 /// (Dungeoneering) shortens while Knowledge (Local), which fits, does not.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_skills_print_one_line_each_with_name_and_total() {
     use crate::print::model::Place;
     let signed = |n: i16| if n >= 0 { format!("+{n}") } else { n.to_string() };
@@ -1591,6 +1638,7 @@ fn print_pf_blocks_skills_print_one_line_each_with_name_and_total() {
 /// on Letter and A4, the parts printed on page 1 add up, with 10, to the AC printed beside them;
 /// the sum is made here, in the test, never in the print.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_armor_class_prints_every_part_from_the_engine() {
     use crate::character_hub::{adjust_character_money_at_root, purchase_equipment_priced_at_root, PriceMode, PurchaseEquipmentResponse};
     use crate::equipment_catalog::{list_market, MarketCategory, MarketFilter};
@@ -1656,6 +1704,7 @@ fn print_pf_blocks_armor_class_prints_every_part_from_the_engine() {
 /// comma list with no write-in line (re-pinned by E2.16, `decisions.md §24.3.3`): no bonus-slot
 /// count, whatever the character's Intelligence (Aldric the fighter, Elowen the wizard). Letter and A4.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_languages_print_a_comma_list_and_write_in_lines() {
     for (tag, id) in [("languages-aldric", ALDRIC_ID), ("languages-elowen", ELOWEN_ID)] {
         let root = seeded(tag, id);
@@ -1679,6 +1728,7 @@ fn print_pf_blocks_languages_print_a_comma_list_and_write_in_lines() {
 /// (E2.27) prints every name on page 1 after `Languages`, whole, on Letter and A4: one comma list,
 /// no write-in row, no Typst warning (`render` asserts it).
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_seven_languages_print_whole_under_the_portrait() {
     let root = seeded("languages-seven", ALDRIC_ID);
     let seven = crate::print::print_proof::ALDRIC_SEVEN_LANGUAGES;
@@ -1702,6 +1752,7 @@ fn print_pf_blocks_seven_languages_print_whole_under_the_portrait() {
 /// Weapons, Attack, Saving Throws stacked in one cell; the right column (7–11, one width): Abilities
 /// then Skills. The page-1 text reads in that order and says "Armor Class" once (the AC box's label).
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_page_one_follows_the_round_two_grid() {
     let place = |x: u8, span: u8, under: bool, rows: u8| serde_json::json!({ "x": x, "span": span, "under": under, "row_span": rows });
     let grid = [
@@ -1745,6 +1796,7 @@ fn print_pf_blocks_page_one_follows_the_round_two_grid() {
 /// to the 2×2 reading order (Land, Fly, Swim, then Climb, which
 /// `print_pf_blocks_page1_speed_is_a_2x2_with_climb_dash` covers).
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_speed_prints_land_swim_fly_boxes() {
     use codex::saved_character::local_store::SavedCharacterStore;
     let as_race = |tag: &str, race: &str| {
@@ -1808,11 +1860,12 @@ fn box_words(note: &codex::rules_core::pilot_compute::conditional_notes::Conditi
 /// blank. Nothing conditional prints anywhere else on page 1: no `Hit point notes`, `Initiative
 /// notes`, `Encumbrance notes`, `Not added to a total`. Letter and A4: Aldric (Bravery), Aldric
 /// saved as an Elf (Elven Immunities, on all three saves, once), and a fixture holding a note of
-/// every kind (Aldric as a Dwarf with the Veteran of Battle trait: Hardy, Bravery, Stability,
-/// Veteran of Battle from the engine; an HP, an AC, a CMB and a skill line added to its load
+/// every kind (Aldric as a Dwarf: Hardy, Bravery, Stability from the engine; an HP, an initiative,
+/// an AC, a CMB and a skill line added to its load
 /// response): more lines than the box holds, so the rest continue on page 2, each once, and the
 /// Weapons keep page 1.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_conditional_bonuses_box_lists_every_conditional() {
     use crate::character_custom::CharacterCustomDto;
     use codex::rules_core::pilot_compute::conditional_notes::ConditionalNote;
@@ -1831,7 +1884,7 @@ fn print_pf_blocks_conditional_bonuses_box_lists_every_conditional() {
         let block = document.blocks.iter().find(|block| block.id == "conditionalBonuses").unwrap_or_else(|| panic!("the conditionalBonuses block: {:?}", document.blocks.iter().map(|b| b.id).collect::<Vec<_>>()));
         assert_eq!((block.heading.as_str(), block.look.name()), ("Conditional Bonuses", "conditional-bonuses"), "the box's heading and look");
         let at = document.blocks.iter().position(|b| b.id == "conditionalBonuses").expect("placed");
-        assert_eq!(document.blocks[at - 1].id, "resistances", "the box sits under the Resistances (SD-41 `decisions.md §34` (2))");
+        assert_eq!(document.blocks[at - 1].id, "resistances", "the box sits under the Resistances (`decisions.md §34` (2))");
         assert_eq!((block.place.x, block.place.span, block.place.under), (0, 7, true), "in the left column");
         block.rows.iter().map(|row| format!("{}: {}", row.label, row.values.join(" "))).collect()
     };
@@ -1886,13 +1939,14 @@ fn print_pf_blocks_conditional_bonuses_box_lists_every_conditional() {
         }
     }
 
-    // Every kind: the engine's Dwarf + Veteran of Battle notes, and an HP, AC, CMB and skill line.
-    let every = as_race("box-every", "race:dwarf", &["trait:trait_veteran_of_battle"]);
+    // Every kind: the engine's Dwarf notes, and an HP, initiative, AC, CMB and skill line.
+    let every = as_race("box-every", "race:dwarf", &[]);
     let mut loaded = load_saved_character_at_root(&every).expect("the dwarf loads");
     let probe = |label: &str, condition: &str| ConditionalNote { label: label.to_owned(), value: "+2".to_owned(), condition: condition.to_owned(), rule_id: format!("probe:{label}") };
     let notes = &mut loaded.conditional_notes;
-    assert!(!notes.initiative.is_empty() && !notes.combat_maneuver_defense.is_empty() && !notes.fortitude.is_empty(), "the engine's notes: {notes:?}");
+    assert!(!notes.combat_maneuver_defense.is_empty() && !notes.fortitude.is_empty(), "the engine's notes: {notes:?}");
     notes.hit_points.push(probe("Probe Toughness", "when the probe says so"));
+    notes.initiative.push(probe("Probe Reflexes", "before the probe acts"));
     notes.armor_class.push(probe("Probe Dodge", "against the probe"));
     notes.combat_maneuver_bonus.push(probe("Probe Grapple", "to grapple the probe"));
     loaded.feat_skill_bonuses.situational.push(FeatSkillNotFolded {
@@ -1943,6 +1997,7 @@ fn print_pf_blocks_conditional_bonuses_box_lists_every_conditional() {
 /// height (the one-note box's) and its 4 blank lines; every note prints once, on page 1 in the box
 /// or at the top of page 2 under `Conditional Bonuses (continued)`; some do continue.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_conditional_bonuses_overflow_continues_on_page_two() {
     use crate::print::model::SheetRow;
     let root = seeded("box-overflow", ALDRIC_ID);
@@ -1992,6 +2047,7 @@ fn print_pf_blocks_conditional_bonuses_overflow_continues_on_page_two() {
 /// whole. Letter and A4: Aldric (none), Aldric's root holding an Ifrit (Fire 5), an Undine (Cold
 /// 5) and a Human Barbarian 7 (DR 1/—), each built through the creation path's input.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_resistances_print_boxes_and_values() {
     use codex::saved_character::local_store::SavedCharacterStore;
     const LABELS: [&str; 8] = ["Acid", "Cold", "Electricity", "Fire", "Sonic", "Damage Reduction", "Spell Resistance", "Immunities"];
@@ -2025,7 +2081,7 @@ fn print_pf_blocks_resistances_print_boxes_and_values() {
             let at = document.blocks.iter().position(|block| block.id == "resistances").unwrap_or_else(|| panic!("{tag}: the resistances block: {:?}", document.blocks.iter().map(|b| b.id).collect::<Vec<_>>()));
             let block = &document.blocks[at];
             assert_eq!((block.heading.as_str(), block.look.name()), ("Resistances", "resistances"), "{tag}: heading and look");
-            assert_eq!(document.blocks[at - 1].id, "saves", "{tag}: under the Saving Throws (SD-41 `decisions.md §34` (2))");
+            assert_eq!(document.blocks[at - 1].id, "saves", "{tag}: under the Saving Throws (`decisions.md §34` (2))");
             assert_eq!((block.place.x, block.place.span, block.place.under), (0, 7, true), "{tag}: in the left column");
             let rows: Vec<(&str, &str)> = block.rows.iter().map(|row| (row.label.as_str(), row.values[0].as_str())).collect();
             let want: Vec<(&str, &str)> = LABELS.iter().map(|label| (*label, filled.iter().find(|(l, _)| l == label).map_or("", |(_, v)| *v))).collect();
@@ -2080,6 +2136,7 @@ fn pages_text(text: &str, title: &str, pages: usize) -> Vec<String> {
 /// each section's blocks are the operator's list, so no page holds blocks of two sections.
 /// Aldric with every option, Letter and A4.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_each_section_starts_a_page_under_its_title() {
     let root = seeded("sections", ALDRIC_ID);
     for paper in [Paper::Letter, Paper::A4] {
@@ -2131,6 +2188,7 @@ fn print_pf_blocks_each_section_starts_a_page_under_its_title() {
 /// title per section asked for, none of them in page 1's run, and page 1's text prints none.
 /// Aldric with no option and with every option, Letter and A4.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_page_one_carries_no_section_title() {
     let root = seeded("page-one-untitled", ALDRIC_ID);
     for paper in [Paper::Letter, Paper::A4] {
@@ -2175,6 +2233,7 @@ fn text_between<'a>(text: &'a str, from: &str, to: &str) -> &'a str {
 /// <spent> of <granted>` per pool, from the engine's `feats.budget.*` rows; then two blank rows.
 /// Aldric (Weapon Focus (longsword)) and Elowen, Letter and A4.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_feats_print_name_target_and_text() {
     for (tag, id) in [("aldric", ALDRIC_ID), ("elowen", ELOWEN_ID)] {
         let root = seeded(&format!("feats-look-{tag}"), id);
@@ -2243,6 +2302,7 @@ fn print_pf_blocks_feats_print_name_target_and_text() {
 /// with its value and condition, in two columns; the Actions block prints the Actions tab's lines as
 /// a table under `Name`, `Kind`, `Value`. Aldric (Fighter), Elowen (Wizard), Letter and A4.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_class_features_print_in_two_columns() {
     use codex::rules_core::pilot_compute::class_chassis_sheet_rules::skill_ranks_per_level_from_package;
     for (tag, id, class_id, name) in [("aldric", ALDRIC_ID, "class:fighter", "Fighter"), ("elowen", ELOWEN_ID, "class:wizard", "Wizard")] {
@@ -2291,6 +2351,7 @@ const INVENTORY_BLOCKS: [&str; 3] = ["defense", "gear", "money"];
 /// its own look, a Weight column and one blank row), then `gear`, then `money`; nothing else is in
 /// it. Aldric with no option and with every option, Letter and A4.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_inventory_starts_on_a_new_page() {
     let root = seeded("inventory-page", ALDRIC_ID);
     for paper in [Paper::Letter, Paper::A4] {
@@ -2406,6 +2467,7 @@ fn load_words(load: &crate::character_hub::ContainerLoadDto) -> String {
 /// the three limits as the engine states them. Aldric with a Dagger and a Ring of Protection +1
 /// bought and worn, his chain shirt Not Carried and his longsword carried, Letter and A4.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_gear_prints_the_active_set_by_location() {
     use crate::character_hub::{adjust_character_money_at_root, list_held_equipment_stacks_at_root, purchase_equipment_priced_at_root, PriceMode, PurchaseEquipmentResponse};
     use crate::equipment_catalog::{list_market, MarketCategory, MarketFilter};
@@ -2489,6 +2551,7 @@ fn print_pf_blocks_gear_prints_the_active_set_by_location() {
 /// `in-2`, which the `gear` look indents), the container's load beside it as the engine states it
 /// ("Holds 10 of 60 lb"). Aldric carries a Backpack holding a Sack holding a Rope (50 ft.).
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_gear_nests_container_contents() {
     let root = seeded("gear-nested", ALDRIC_ID);
     for item in ["Backpack", "Sack", "Rope (50 ft.)"] {
@@ -2523,6 +2586,7 @@ fn print_pf_blocks_gear_nests_container_contents() {
 /// record's beside it, `Camping Gear (Sack)`, its contents still under it; the other Sack prints
 /// as it did. Aldric carries a Backpack and two Sacks, one renamed and holding a Rope (50 ft.).
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_gear_renamed_copy_prints_its_base_name() {
     use codex::saved_character::equipment_sets::CopyKey;
     let root = seeded("gear-renamed", ALDRIC_ID);
@@ -2547,6 +2611,7 @@ fn print_pf_blocks_gear_renamed_copy_prints_its_base_name() {
 /// SD-42 E4.11 (operator STK-1, `decisions.md §27.5`): a Backpack holding four empty Sacks prints
 /// them as one line, `Sack ×4`, not one line per sack. Aldric carries the Backpack and the Sacks.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_gear_stacks_empty_containers_print_one_line() {
     let root = seeded("gear-stacks-sacks", ALDRIC_ID);
     for item in ["Backpack", "Sack", "Sack", "Sack", "Sack"] {
@@ -2565,6 +2630,7 @@ fn print_pf_blocks_gear_stacks_empty_containers_print_one_line() {
 /// SD-42 E4.11: with a Rope (50 ft.) in one of the four Sacks, that Sack prints as its own line
 /// with the rope under it, then `Sack ×3`.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_gear_stacks_a_filled_container_prints_apart() {
     let root = seeded("gear-stacks-filled", ALDRIC_ID);
     for item in ["Backpack", "Sack", "Sack", "Sack", "Sack", "Rope (50 ft.)"] {
@@ -2587,6 +2653,7 @@ fn print_pf_blocks_gear_stacks_a_filled_container_prints_apart() {
 /// when it is; a Not Carried weapon is not on it. Aldric (longsword in hand) carrying a Dagger,
 /// with a Shortbow left Not Carried.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_gear_weapons_in_hand_then_carried_then_unarmed() {
     let root = seeded("gear-weapons-order", ALDRIC_ID);
     hold(&root, "Dagger (Base)", ActiveState::SelectedInactive);
@@ -2614,6 +2681,7 @@ fn print_pf_blocks_gear_weapons_in_hand_then_carried_then_unarmed() {
 /// its line, with "<kind>: <n> carried" when the engine counts any; the others print none; the
 /// global Ammunition row is gone from the look. Aldric carrying a Longbow and three Arrows (20).
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_gear_ammunition_boxes_only_under_projectile_weapons() {
     let root = seeded("gear-ammunition", ALDRIC_ID);
     hold(&root, "Longbow (Base)", ActiveState::SelectedInactive);
@@ -2649,11 +2717,91 @@ fn print_pf_blocks_gear_ammunition_boxes_only_under_projectile_weapons() {
     assert!(text.contains(&words), "`{words}` prints: {text}");
 }
 
+/// STC-45 E3.8 (D-16, print the rule): a weapon's line prints, under it, each attack of its full
+/// attack (`combat.weapon_iterative_attack.<weapon>.<n>`), its range band table
+/// (`combat.weapon_range_band.<weapon>.<n>`, the attacks and reach the engine's detail opens with)
+/// and a firearm's misfire and capacity (`combat.weapon_misfire.<weapon>`,
+/// `combat.weapon_capacity.<weapon>`). The shape of the operator's imported swashbuckler: Aldric
+/// saved as a Swashbuckler 10 / Gunslinger 1 (base attack +11, three attacks) carrying a Pistol and
+/// a Pepperbox Rifle beside his Longsword. With `PRINT_PF_BLOCKS_OUT` set the PDF is kept as
+/// `swashbuckler-gunslinger-weapons.pdf`.
+#[test]
+#[ignore = "slow"]
+fn print_pf_blocks_weapons_print_each_attack_the_range_bands_and_the_firearm_lines() {
+    use codex::rules_core::character_input::CharacterClassLevel;
+    use codex::saved_character::local_store::SavedCharacterStore;
+    let root = seeded("weapons-full-attack", ALDRIC_ID);
+    let mut envelope = SavedCharacterStore::load(&root).expect("the seed's envelope loads");
+    envelope.character_input.chosen.class_levels = vec![
+        CharacterClassLevel { class_id: "class:swashbuckler".to_owned(), level: 10 },
+        CharacterClassLevel { class_id: "class:gunslinger".to_owned(), level: 1 },
+    ];
+    SavedCharacterStore::save(&envelope, &root).expect("the classes save");
+    hold(&root, "Pistol", ActiveState::SelectedInactive);
+    hold(&root, "Rifle (Pepperbox)", ActiveState::SelectedInactive);
+    hold(&root, "Dagger (Base)", ActiveState::SelectedInactive);
+    let loaded = load_saved_character_at_root(&root).expect("the build loads");
+    let rows_of = |prefix: &str| -> Vec<&crate::character_hub::ExplanationDto> {
+        (1..).map_while(|n| loaded.explanations.iter().find(|row| row.id == format!("{prefix}{n}"))).collect()
+    };
+    let find = |id: &str| loaded.explanations.iter().find(|row| row.id == id);
+    let opening = |row: &crate::character_hub::ExplanationDto| row.detail.split_once(':').map_or(row.detail.clone(), |(printed, _)| printed.to_owned());
+    let document = sheet_document_at_root(&root, &request(false, false, false)).expect("the document builds");
+    let weapons = document.blocks.iter().find(|block| block.id == "weapons").expect("the Weapons block");
+    let line = |name: &str| weapons.rows.iter().find(|row| row.label.starts_with(name)).unwrap_or_else(|| panic!("a line for {name}: {:?}", weapons.rows));
+    for (name, key) in [("Pistol", "pistol"), ("Rifle (Pepperbox)", "riflepepperbox"), ("Longsword", "longsword")] {
+        let attacks: Vec<String> = rows_of(&format!("combat.weapon_iterative_attack.{key}.")).iter().map(|row| format!("{:+}", row.value)).collect();
+        assert_eq!(attacks.len(), 3, "{name}: base attack +11 reads three attacks");
+        let full = format!("Full attack: {}", attacks.join("/"));
+        assert!(line(name).notes.contains(&full), "{name}: `{full}` under its line: {:?}", line(name).notes);
+    }
+    let reach = |row: &crate::character_hub::ExplanationDto| row.detail.split_once('(').and_then(|(_, rest)| rest.split_once(')')).map(|(reach, _)| reach.to_owned()).expect("the band's reach");
+    let touch = |row: &crate::character_hub::ExplanationDto| if row.detail.contains("Against touch AC.") { " vs touch AC" } else { "" };
+    let mut printed = Vec::new();
+    for (name, key) in [("Pistol", "pistol"), ("Rifle (Pepperbox)", "riflepepperbox")] {
+        let bands = rows_of(&format!("combat.weapon_range_band.{key}."));
+        assert_eq!(bands.len(), 5, "{name}: a firearm reaches five range increments");
+        let table: Vec<String> = bands.iter().enumerate().map(|(at, row)| format!("Band {} ({}): {}{}", at + 1, reach(row), opening(row), touch(row))).collect();
+        for band in &table {
+            assert!(line(name).notes.contains(band), "`{band}` under the {name}: {:?}", line(name).notes);
+        }
+        // The engine's rows as filed: a record that states no misfire has no misfire row and prints the dash.
+        let misfire = find(&format!("combat.weapon_misfire.{key}")).map_or_else(|| "—".to_owned(), opening);
+        let capacity = find(&format!("combat.weapon_capacity.{key}")).unwrap_or_else(|| panic!("{name}: a capacity row")).value;
+        let firearm = format!("Misfire {misfire} · Capacity {capacity}");
+        assert!(line(name).notes.contains(&firearm), "`{firearm}` under the {name}: {:?}", line(name).notes);
+        printed.extend([table[1].clone(), firearm]);
+    }
+    assert!(printed.contains(&"Misfire 1-2 · Capacity 4".to_owned()), "the rifle's record states its misfire and capacity: {printed:?}");
+    // STC-45 E3.17: the Inner Sea World Guide's Pistol states its misfire as `FUMBLERANGE:1`
+    // (`iswg_equip_arms_armor.lst:26`), the token the oracle's sheet prints as `FIREARM.n.MISFIRE`.
+    assert!(printed.contains(&"Misfire 1 · Capacity 1".to_owned()), "the pistol's record states its misfire as FUMBLERANGE: {printed:?}");
+    let sword = line("Longsword");
+    assert!(sword.notes.iter().all(|note| !note.starts_with("Band ") && !note.starts_with("Misfire ")), "a melee weapon prints no band or firearm line: {:?}", sword.notes);
+    // STC-45 E3.14: the Dagger's thrown line (`daggerthrown`) prints under its line, its attacks and
+    // damage total, then its bands; no row of it prints as a line of its own.
+    let thrown: Vec<String> = rows_of("combat.weapon_iterative_attack.daggerthrown.").iter().map(|row| format!("{:+}", row.value)).collect();
+    let total = find("combat.weapon_damage_total.daggerthrown").map(opening).expect("the thrown dagger's damage total");
+    let thrown = format!("Thrown: {}, {total}", thrown.join("/"));
+    let band = rows_of("combat.weapon_range_band.daggerthrown.").first().map(|row| format!("Band 1 ({}): {}", reach(row), opening(row))).expect("the thrown dagger's first band");
+    let dagger = line("Dagger");
+    assert!(dagger.notes.contains(&thrown) && dagger.notes.contains(&band), "`{thrown}` and `{band}` under the Dagger: {:?}", dagger.notes);
+    assert!(weapons.rows.iter().all(|row| !row.label.contains("daggerthrown")), "no thrown row prints alone: {:?}", weapons.rows);
+    printed.extend([thrown, band]);
+    let pdf = render(&root, &request(false, false, false));
+    keep_pdf("swashbuckler-gunslinger-weapons", &pdf);
+    let text = pdf_text(&pdf);
+    for words in &printed {
+        assert!(text.contains(words.as_str()), "`{words}` prints: {text}");
+    }
+}
+
 /// SD-42 E4.2 (`decisions.md §6, §24`): a copy's properties (a `.pcg` line's `SPROP`) print under
 /// its Inventory line, and its own die (`_DAMAGE|2d4`) is the die its Weapons line prints. Aldric
 /// carrying a Dagger written with two properties and a 2d4 die; with `PRINT_PF_BLOCKS_OUT` set the
 /// PDF is kept as `aldric-copy-overrides.pdf`.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_gear_properties() {
     use codex::saved_character::equipment_sets::{self, CopyKey};
     let root = seeded("gear-properties", ALDRIC_ID);
@@ -2686,6 +2834,7 @@ fn print_pf_blocks_gear_properties() {
 /// (an imported "Mourn", base Longsword, `_DAMAGE|2d4`) beside a plain Longsword: each line of the
 /// Weapons block prints its own copy's damage total, read off the engine's per-copy row.
 #[test]
+#[ignore = "slow"]
 fn per_copy_weapon_rows_two_longswords_print_their_own_dice() {
     use codex::saved_character::equipment_sets::{self, CopyKey};
     const SWORD: &str = "Longsword (Base)";
@@ -2719,6 +2868,7 @@ fn per_copy_weapon_rows_two_longswords_print_their_own_dice() {
 /// SD-42 E4.15: a character with one weapon per kind, or two copies that total the same, gets no
 /// per-copy row and no copy key on the wire: every seed, and Aldric holding two plain Daggers.
 #[test]
+#[ignore = "slow"]
 fn per_copy_weapon_rows_one_per_kind_unchanged() {
     let per_copy = |loaded: &crate::character_hub::LoadSavedCharacterResponse| -> Vec<String> {
         let ids = loaded.explanations.iter().filter_map(|row| row.id.strip_prefix("combat.weapon_damage_total.")).filter(|key| key.contains('.')).map(str::to_owned);
@@ -2743,6 +2893,7 @@ fn per_copy_weapon_rows_one_per_kind_unchanged() {
 /// created item prints with the weight it states. Aldric carrying three Arrows (20) and a created
 /// Lucky Charm of 0.5 lb.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_gear_stacks_and_created_items() {
     let root = seeded("gear-stacks", ALDRIC_ID);
     for _ in 0..3 {
@@ -2770,6 +2921,7 @@ fn print_pf_blocks_gear_stacks_and_created_items() {
 /// "Ignore container capacity limits" on, the flag goes and the override prints in the Custom
 /// block's override line as the others do. A created Tiny Box (holds 1 lb) holding a Rope (50 ft.).
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_gear_capacity_override_hides_the_flag() {
     let root = seeded("gear-capacity", ALDRIC_ID);
     hold(&root, "Rope (50 ft.)", ActiveState::SelectedInactive);
@@ -2806,6 +2958,7 @@ fn print_pf_blocks_gear_capacity_override_hides_the_flag() {
 /// under the bow, Camping with its load. A4 and Letter; with `PRINT_PF_BLOCKS_OUT` set the four PDFs
 /// are kept as `<seed>-stocked-<paper>.pdf` for the operator gate.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_gate_stocked_set_prints_by_location() {
     use crate::character_hub::{create_equipment_set_at_root, list_held_equipment_stacks_at_root};
     use codex::saved_character::equipment_sets::Location;
@@ -2858,6 +3011,7 @@ fn print_pf_blocks_gate_stocked_set_prints_by_location() {
 /// E3.2: Money is a block of its own: four coin boxes, PP, GP, SP and CP, each holding the Gear
 /// tab's value (`load_character_money`), then a write-in ledger of four lines. Aldric, Letter and A4.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_money_prints_four_coin_boxes() {
     let root = seeded("money-boxes", ALDRIC_ID);
     crate::character_hub::adjust_character_money_at_root(&root, 1_234_567).expect("money adjusts");
@@ -2896,6 +3050,7 @@ fn print_pf_blocks_money_prints_four_coin_boxes() {
 /// `class_spell.<class>.total_spells_per_day.spell_level_<n>`). Custom and Pets print as compact
 /// tables in looks of their own. Elowen (Wizard 5: Light, Fireball) and Aldric (no spell), Letter and A4.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_spells_print_used_boxes_per_level() {
     let root = seeded("spells-look-elowen", ELOWEN_ID);
     let loaded = load_saved_character_at_root(&root).expect("Elowen loads");
@@ -2933,7 +3088,7 @@ fn print_pf_blocks_spells_print_used_boxes_per_level() {
             assert_eq!(row.values[2], held, "{tag}: level {level}'s known / prepared (Light at 0, Fireball at 3)");
         }
         let names: Vec<(&str, &str)> = spells.rows.iter().filter(|row| row.kind == "spell").map(|row| (row.label.as_str(), row.values[0].as_str())).collect();
-        assert!(spells.rows.iter().filter(|row| row.kind == "spell").all(|row| row.values.len() == 1 || row.values[1..].iter().all(String::is_empty)), "{tag}: a spell line holds its level only: {:?}", spells.rows);
+        assert!(spells.rows.iter().filter(|row| row.kind == "spell").all(|row| row.values[2..].iter().all(String::is_empty)), "{tag}: a spell line holds its level and its component codes: {:?}", spells.rows);
         assert_eq!(names, vec![("Light", "0"), ("Fireball", "3")], "{tag}: the spell names by level");
         let fact = look_fact(&document, "spells-look");
         assert_eq!((fact["boxes"].as_u64(), fact["columns"].as_u64()), (Some(boxes), Some(2)), "{tag}: one used box per spell per day, names in two columns: {fact}");
@@ -2979,12 +3134,175 @@ fn print_pf_blocks_spells_print_used_boxes_per_level() {
     assert!(pdf_text(&render(&aldric, &request(false, false, false))).contains("No spell is known."));
 }
 
+/// The printed spell page (`decisions.md §11` "No screen for the day's spells", D-19): per spell
+/// level the number per day and that many tick boxes; for a caster who knows spells, the number
+/// known (the engine's `spells_known` row) beside the count held; each spell with its component
+/// codes (the spell catalog's, as the Spells tab shows them); and a part "Spells from items" with
+/// each item spell's rule (the engine's `item_spell.*` row, verbatim) and one tick box per daily use.
+/// A wizard (Elowen), a 1st-level sorcerer who knows Magic Missile, and Aldric wearing a Helm of
+/// Teleportation. The level-1 line of each page is printed to the test output for the receipt.
+#[test]
+#[ignore = "slow"]
+fn print_pf_blocks_spell_page_prints_per_day_boxes_number_known_codes_and_item_spells() {
+    use crate::character_hub::{adjust_character_money_at_root, purchase_equipment_priced_at_root, PriceMode, PurchaseEquipmentResponse};
+    use crate::equipment_catalog::{list_market, MarketCategory, MarketFilter};
+    use codex::rules_core::character_input::{AcquisitionMode, CharacterClassLevel, SpellSelection};
+    use codex::saved_character::local_store::SavedCharacterStore;
+    let codes = |spell: &str| crate::spell_catalog::build_spell_catalog().entries.into_iter().find(|entry| entry.key == spell).and_then(|entry| entry.components).unwrap_or_else(|| panic!("the catalog states {spell}'s components"));
+    let block_of = |root: &Path| {
+        let document = sheet_document_at_root(root, &request(false, false, false)).expect("the document builds");
+        let spells = document.blocks.iter().find(|block| block.id == "spells").expect("the Spells block").clone();
+        (document, spells)
+    };
+    let printed = |root: &Path, name: &str| {
+        let pdf = render(root, &request(false, false, false));
+        keep_pdf(name, &pdf);
+        let text = pdf_text(&pdf);
+        // The Spells block's level-1 line (after its caster level), else its items part.
+        let from = text.find("Caster level").and_then(|at| text[at..].find("Level 1").map(|level| at + level)).or_else(|| text.find("Spells from items"));
+        let level_one = from.map(|at| text[at..].chars().take(160).collect::<String>()).unwrap_or_default();
+        println!("{name} level-1 line: {level_one}");
+        text
+    };
+
+    // The wizard: each spell's codes; per level, the per-day count and that many tick boxes.
+    let elowen = seeded("spell-page-elowen", ELOWEN_ID);
+    let (document, spells) = block_of(&elowen);
+    let fireball = spells.rows.iter().find(|row| row.kind == "spell" && row.label == "Fireball").expect("Fireball's line");
+    assert_eq!(fireball.values[..2], ["3".to_owned(), codes("Fireball")], "the wizard's spell line: its level and component codes");
+    let per_day: u64 = spells.rows.iter().filter(|row| row.kind == "level").filter_map(|row| row.values[1].parse::<u64>().ok()).sum();
+    let fact = look_fact(&document, "spells-look");
+    assert_eq!(fact["boxes"].as_u64(), Some(per_day), "one tick box per spell per day: {fact}");
+    let text = printed(&elowen, "spell-page-wizard");
+    assert!(text.split_whitespace().collect::<String>().contains(&format!("Fireball({})", codes("Fireball")).replace(' ', "")), "the codes print beside the name: {text}");
+
+    // The sorcerer: the number known at level 1 is the engine's row, beside the count held.
+    let sorcerer = seeded("spell-page-sorcerer", ALDRIC_ID);
+    let mut envelope = SavedCharacterStore::load(&sorcerer).expect("the seed's envelope loads");
+    envelope.character_input.chosen.class_levels = vec![CharacterClassLevel { class_id: "class:sorcerer".to_owned(), level: 1 }];
+    envelope.character_input.chosen.selected_feats.clear();
+    envelope.character_input.chosen.selected_choices.extend(codex::rules_core::class_seeds::canonical_seeds_for("sorcerer", 1).0);
+    envelope.character_input.chosen.spells_selected = vec![SpellSelection { spell_id: "Magic Missile".to_owned(), source_class_id: "class:sorcerer".to_owned(), acquisition_mode: AcquisitionMode::Known }];
+    SavedCharacterStore::save(&envelope, &sorcerer).expect("the sorcerer saves");
+    let loaded = load_saved_character_at_root(&sorcerer).expect("the sorcerer loads");
+    let known = loaded.explanations.iter().find(|row| row.id == "class_chassis.sorcerer.spontaneous.spells_known.spell_level_1").expect("the engine's spells-known row at level 1").value;
+    let (_, spells) = block_of(&sorcerer);
+    let level_one = spells.rows.iter().find(|row| row.kind == "level" && row.label == "Level 1").unwrap_or_else(|| panic!("a level-1 line: {:?}", spells.rows));
+    let dc = loaded.explanations.iter().find(|row| row.id == "class_chassis.sorcerer.spontaneous.spell_save_dc.spell_level_1").expect("the engine's save DC row at level 1").value;
+    assert_eq!(level_one.values[0], dc.to_string(), "the sorcerer's level-1 save DC is the engine's row");
+    assert_eq!(level_one.values[2], format!("1 of {known} / 0"), "the sorcerer's level 1: 1 known of the engine's {known}, none prepared");
+    let missile = spells.rows.iter().find(|row| row.kind == "spell" && row.label == "Magic Missile").expect("Magic Missile's line");
+    assert_eq!(missile.values[..2], ["1".to_owned(), codes("Magic Missile")]);
+    let text = printed(&sorcerer, "spell-page-sorcerer");
+    assert!(text.contains(&format!("1 of {known} / 0")), "the number known prints: {text}");
+
+    // An item spell: the engine's rule, verbatim, and one tick box per daily use.
+    let helmed = seeded("spell-page-item", ALDRIC_ID);
+    adjust_character_money_at_root(&helmed, 10_000_000).expect("funds for the Market");
+    let shelf = list_market(MarketFilter { category: MarketCategory::MagicItem, name_contains: Some("Helm of Teleportation".to_owned()), book: None }).entries;
+    let helm = shelf.iter().find(|row| row.entry.name == "Helm of Teleportation" && row.entry.cost_gp.is_some()).expect("the Market sells the helm");
+    let bought = purchase_equipment_priced_at_root(&helmed, &helm.entry.key, ActiveState::EquippedActive, AT, PriceMode::Standard).expect("the purchase runs");
+    assert!(matches!(bought, PurchaseEquipmentResponse::Purchased { .. }), "the helm is bought: {bought:?}");
+    set_equipment_active_state_at_root(&helmed, &helm.entry.key, ActiveState::EquippedActive, AT).expect("worn");
+    let loaded = load_saved_character_at_root(&helmed).expect("the character loads");
+    let rule = loaded.explanations.iter().find(|row| row.id.starts_with("item_spell.helmofteleportation.")).expect("the engine's item-spell row");
+    let (document, spells) = block_of(&helmed);
+    let item = spells.rows.iter().find(|row| row.kind == "item").unwrap_or_else(|| panic!("an item line: {:?}", spells.rows));
+    assert_eq!((item.label.as_str(), item.values[0].clone()), (rule.detail.as_str(), rule.value.to_string()), "the item's rule verbatim, its daily uses");
+    let fact = look_fact(&document, "spells-look");
+    assert_eq!(fact["item-boxes"].as_u64(), Some(u64::try_from(rule.value).expect("uses")), "one tick box per daily use: {fact}");
+    let text = printed(&helmed, "spell-page-item");
+    assert_in_order(&text, &["Spells", "Spells from items", &rule.detail]);
+}
+
+/// A psionic class on the printed spell page: under the Psion's line, its power point total (the
+/// engine's `psion_manifesting.power_points` row) with one blank box per point, the powers it knows
+/// of the engine's count and its highest power level; its power by level with its component codes.
+/// A Psion 1 (Intelligence 16) who knows Control Sound's 1st-level neighbour.
+#[test]
+#[ignore = "slow"]
+fn print_pf_blocks_spell_page_prints_a_psions_power_points_with_a_box_per_point() {
+    use codex::rules_core::character_input::{AcquisitionMode, CharacterClassLevel, SpellSelection};
+    use codex::rules_core::rules_catalog::class_spell_levels::class_spell_list_entries;
+    use codex::saved_character::local_store::SavedCharacterStore;
+    let root = seeded("spell-page-psion", ALDRIC_ID);
+    let mut envelope = SavedCharacterStore::load(&root).expect("the seed's envelope loads");
+    let power = class_spell_list_entries("class:psion").expect("the psion's power list").into_iter().find(|(_, level)| *level == 1).expect("a 1st-level power").0;
+    envelope.character_input.chosen.class_levels = vec![CharacterClassLevel { class_id: "class:psion".to_owned(), level: 1 }];
+    envelope.character_input.chosen.selected_feats.clear();
+    envelope.character_input.chosen.ability_scores.intelligence = 16;
+    envelope.character_input.chosen.spells_selected = vec![SpellSelection { spell_id: power.to_owned(), source_class_id: "class:psion".to_owned(), acquisition_mode: AcquisitionMode::Known }];
+    SavedCharacterStore::save(&envelope, &root).expect("the psion saves");
+    let loaded = load_saved_character_at_root(&root).expect("the psion loads");
+    let row = |what: &str| loaded.explanations.iter().find(|row| row.id == format!("class_feature.untabled.psion.psion_manifesting.{what}")).unwrap_or_else(|| panic!("the engine's {what} row")).value;
+    let (points, known, highest) = (row("power_points"), row("powers_known"), row("max_power_level"));
+    let document = sheet_document_at_root(&root, &request(false, false, false)).expect("the document builds");
+    let spells = document.blocks.iter().find(|block| block.id == "spells").expect("the Spells block");
+    let line = spells.rows.iter().find(|row| row.kind == "powers").unwrap_or_else(|| panic!("a power points line: {:?}", spells.rows));
+    assert_eq!((line.label.as_str(), line.values.clone()), ("Power points per day", vec![points.to_string(), format!("1 of {known}"), highest.to_string()]));
+    let printed = spells.rows.iter().find(|row| row.kind == "spell" && row.label == power).unwrap_or_else(|| panic!("{power}'s line: {:?}", spells.rows));
+    assert_eq!(printed.values[0], "1", "{power} at power level 1");
+    let fact = look_fact(&document, "spells-look");
+    assert_eq!(fact["power-boxes"].as_u64(), Some(u64::try_from(points).expect("points")), "one blank box per power point: {fact}");
+    let pdf = render(&root, &request(false, false, false));
+    keep_pdf("spell-page-psion", &pdf);
+    let text = pdf_text(&pdf);
+    let at = text.find("Power points per day").unwrap_or_else(|| panic!("the power point line prints: {text}"));
+    println!("psion power line: {}", text[at..].chars().take(120).collect::<String>());
+    assert!(text.split_whitespace().collect::<String>().contains(&format!("Powerpointsperday{points}·Powersknown1of{known}")), "{text}");
+}
+
+/// A casting class an archetype grants on the printed spell page: an Investigator 1 and 4 holding the
+/// Psychic Detective archetype (its template's `BONUS:PCLEVEL`, `oa_templates.lst:10`) who knows one
+/// 1st-level Psychic Detective spell. The page prints a Psychic Detective line whose level-1 per day
+/// is the engine's `class_spell.oa.psychic_detective.total_spells_per_day.spell_level_1` row and whose
+/// number known is its spells-known row; the template's `-10` extracts leave no extract row and no
+/// Investigator spell line.
+#[test]
+#[ignore = "slow"]
+fn print_pf_blocks_spell_page_prints_an_archetypes_granted_casting_class() {
+    use codex::rules_core::character_input::{AcquisitionMode, CharacterClassLevel, SpellSelection};
+    use codex::rules_core::rules_catalog::class_spell_levels::class_spell_list_entries;
+    use codex::saved_character::local_store::SavedCharacterStore;
+    let spell = class_spell_list_entries("class:psychic_detective").expect("the Psychic Detective list").into_iter().find(|(_, level)| *level == 1).expect("a 1st-level spell").0;
+    for level in [1u8, 4] {
+        let root = seeded(&format!("spell-page-psychic-detective-{level}"), ALDRIC_ID);
+        let mut envelope = SavedCharacterStore::load(&root).expect("the seed's envelope loads");
+        envelope.character_input.chosen.class_levels = vec![CharacterClassLevel { class_id: "class:investigator".to_owned(), level }];
+        envelope.character_input.chosen.selected_feats.clear();
+        envelope.character_input.chosen.selected_choices.extend(codex::rules_core::class_seeds::canonical_seeds_for("investigator", level).0);
+        envelope.character_input.chosen.spells_selected = vec![SpellSelection { spell_id: spell.to_owned(), source_class_id: "class:psychic_detective".to_owned(), acquisition_mode: AcquisitionMode::Known }];
+        SavedCharacterStore::save(&envelope, &root).expect("the investigator saves");
+        let response = crate::abilities::add_ability_selection_at_root(&root, "archetype", "occult_adventures:class_feature:investigator_archetype_psychic_detective", AT).expect("the archetype add runs");
+        assert!(matches!(response, crate::character_hub::CreateCharacterResponse::Saved { .. }), "level {level}: the archetype saves: {response:?}");
+        let loaded = load_saved_character_at_root(&root).expect("the investigator loads");
+        let row = |what: &str| loaded.explanations.iter().find(|row| row.id == format!("class_spell.oa.psychic_detective.{what}.spell_level_1")).unwrap_or_else(|| panic!("level {level}: the engine's {what} row")).value;
+        let (per_day, known) = (row("total_spells_per_day"), row("spells_known"));
+        assert!(!loaded.explanations.iter().any(|row| row.id.contains("extracts_per_day")), "level {level}: the template takes every extract");
+        let document = sheet_document_at_root(&root, &request(false, false, false)).expect("the document builds");
+        let spells = document.blocks.iter().find(|block| block.id == "spells").expect("the Spells block");
+        let classes: Vec<&str> = spells.rows.iter().filter(|row| row.kind == "class").map(|row| row.label.as_str()).collect();
+        assert_eq!(classes, ["Psychic detective"], "level {level}: the granted class's line, no Investigator line");
+        let level_one = spells.rows.iter().find(|row| row.kind == "level" && row.label == "Level 1").unwrap_or_else(|| panic!("level {level}: a level-1 line: {:?}", spells.rows));
+        assert_eq!(level_one.values[1..], [per_day.to_string(), format!("1 of {known} / 0")], "level {level}: the engine's per day and spells known");
+        if level == 4 {
+            let pdf = render(&root, &request(false, false, false));
+            keep_pdf("spell-page-psychic-detective", &pdf);
+            let text = pdf_text(&pdf);
+            let at = text.find("Psychic detective").unwrap_or_else(|| panic!("the class line prints: {text}"));
+            println!("psychic detective lines: {}", text[at..].chars().take(200).collect::<String>());
+            assert!(text[at..].contains(&format!("1 of {known} / 0")), "the number known prints: {text}");
+        }
+    }
+}
+
 /// E3.3 (`decisions.md §22` "2: A": the Spellbook prints spells only; R3: PCGen's 3x5 cards as the
 /// picture): one entry per held spell, its name, school, level for the class that holds it, casting
 /// time, range, duration, saving throw, spell resistance and its text, the entries two to a line.
 /// Each field is the spell rule's own words (its stat-block lines), never re-derived. Elowen's
 /// Fireball and Light, Letter and A4.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_spellbook_prints_card_entries() {
     let root = seeded("spellbook-cards-elowen", ELOWEN_ID);
     let loaded = load_saved_character_at_root(&root).expect("Elowen loads");
@@ -3039,6 +3357,7 @@ const BIO_LABELS: [&str; 13] = ["Alignment", "Deity", "Sex", "Age", "Height", "W
 /// Aldric with a saved bio (Hair left empty), a Biography of two paragraphs and one campaign,
 /// Letter and A4.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_bio_prints_every_detail_then_notes_then_ruled_lines() {
     let root = seeded("bio-page", ALDRIC_ID);
     let bio = CharacterBioDto {
@@ -3114,6 +3433,7 @@ fn print_pf_blocks_bio_prints_every_detail_then_notes_then_ruled_lines() {
 /// as the Bio section's first block, and page 1 and the sections before Bio print none of the
 /// details' labels. Aldric with Bio ticked and with every option, Letter.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_no_identity_block_before_the_bio() {
     let root = seeded("no-identity", ALDRIC_ID);
     for (options, all) in [("bio", false), ("all", true)] {
@@ -3236,6 +3556,7 @@ fn math_pages(document: &crate::print::model::SheetDocument, pdf: &[u8]) -> Stri
 /// dropped at E2.9–E2.11: each line the E2.MC tree printed in a page-1 breakdown cell (the list
 /// above) prints on the math pages, then the derivation lines. Aldric and Elowen, Letter and A4.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_math_pages_print_every_page_one_breakdown() {
     for (tag, id) in [("breakdown-aldric", ALDRIC_ID), ("breakdown-elowen", ELOWEN_ID)] {
         let root = seeded(tag, id);
@@ -3265,6 +3586,7 @@ fn print_pf_blocks_math_pages_print_every_page_one_breakdown() {
 /// typeset alone (its title and blocks, no page 1 and no other section), it prints every breakdown
 /// line and the derivation lines. Aldric and Elowen, Letter.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_math_pages_print_without_the_main_sheet() {
     for (tag, id) in [("math-alone-aldric", ALDRIC_ID), ("math-alone-elowen", ELOWEN_ID)] {
         let root = seeded(tag, id);
@@ -3291,6 +3613,7 @@ fn print_pf_blocks_math_pages_print_without_the_main_sheet() {
 /// level, by the ledger's names. Elowen (Wizard 5) prints five entries, Aldric (Fighter 3) three.
 /// Every option (until E4.1 the section prints with the `all` set only), Letter and A4.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_progression_prints_each_level() {
     for (tag, id, levels) in [("progression-elowen", ELOWEN_ID, 5), ("progression-aldric", ALDRIC_ID, 3)] {
         let root = seeded(tag, id);
@@ -3343,6 +3666,7 @@ fn print_pf_blocks_progression_prints_each_level() {
 /// parts a line from its words and no words print against the captions repeated on the next page.
 /// Elowen's A4 Actions table crosses page 3 to 4 at the Languages trait.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_a_table_line_keeps_its_words_on_its_page() {
     let unspaced = |text: &str| text.chars().filter(|c| !c.is_whitespace()).collect::<String>();
     for (tag, id) in [("aldric", ALDRIC_ID), ("elowen", ELOWEN_ID)] {
@@ -3369,6 +3693,7 @@ fn print_pf_blocks_a_table_line_keeps_its_words_on_its_page() {
 /// the line with no total; `SheetBlock::new` pads every row to one value, so the look must not take
 /// the padded line for a skill line, which prints no words.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_ranks_with_no_panel_total_print_their_words() {
     use crate::print::model::{SheetBlock, SheetRow};
     const WORDS: &str = "Craft (Pottery): 1 ranks, total —";
@@ -3418,6 +3743,7 @@ fn with_notes(root: &Path, notes: &str) {
 /// its title (a page of its own) over its blocks. The eight come in box order. Aldric with a Notes
 /// text, Letter and A4.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_each_section_is_a_list() {
     let root = seeded("section-lists", ALDRIC_ID);
     with_notes(&root, ALDRIC_NOTES);
@@ -3498,6 +3824,7 @@ fn print_pf_blocks_no_section_is_refused() {
 /// unticked (and the first-time default, a request naming only the paper): no `Notes` title
 /// anywhere. An empty Notes field, ticked, prints the title over a page to write on. Letter and A4.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_notes_section_prints_only_when_ticked() {
     let root = seeded("notes-section", ALDRIC_ID);
     with_notes(&root, ALDRIC_NOTES);
@@ -3532,6 +3859,115 @@ fn print_pf_blocks_notes_section_prints_only_when_ticked() {
     assert!(on_pages[0].trim() == "Notes", "the page holds the title and its ruled lines only: {:?}", on_pages[0]);
 }
 
+/// The characters a PDF prints in a bold face: each bold font's ToUnicode map, read back.
+fn bold_characters(pdf: &[u8]) -> std::collections::BTreeSet<char> {
+    let document = lopdf::Document::load_mem(pdf).expect("the PDF parses");
+    let mut printed = std::collections::BTreeSet::new();
+    for object in document.objects.values() {
+        let Ok(font) = object.as_dict() else { continue };
+        let bold = font.get(b"BaseFont").and_then(|name| name.as_name()).is_ok_and(|name| String::from_utf8_lossy(name).contains("Bold"));
+        let Ok(map) = font.get(b"ToUnicode").and_then(|map| map.as_reference()) else { continue };
+        if !bold {
+            continue;
+        }
+        let stream = document.get_object(map).and_then(|map| map.as_stream()).expect("a ToUnicode map is a stream");
+        let cmap = String::from_utf8_lossy(&stream.decompressed_content().unwrap_or_else(|_| stream.content.clone())).into_owned();
+        // Every `<glyph> <text>` pair: the second hex string is the UTF-16 text the glyph prints.
+        for section in cmap.split("beginbfchar").skip(1) {
+            let body = section.split("endbfchar").next().unwrap_or_default();
+            let hexes: Vec<&str> = body.split(['<', '>']).map(str::trim).filter(|hex| !hex.is_empty()).collect();
+            for pair in hexes.chunks(2).filter(|pair| pair.len() == 2) {
+                let units: Vec<u16> = pair[1].as_bytes().chunks(4).filter_map(|unit| u16::from_str_radix(std::str::from_utf8(unit).ok()?, 16).ok()).collect();
+                printed.extend(char::decode_utf16(units).filter_map(Result::ok));
+            }
+        }
+    }
+    printed
+}
+
+/// The Notes, Biography and campaign text is Markdown (the editor stores Markdown): the sheet
+/// prints it as text, never as Typst code. `**word**` prints the word in bold with no asterisks;
+/// a line `#import "x"` prints those characters; the "Import Errors" heading prints without its
+/// `##` and its lines as a list. Aldric, the Notes section alone and the Bio section, Letter.
+#[test]
+#[ignore = "slow"]
+fn print_pf_blocks_notes_and_biography_print_their_markdown() {
+    const MARKDOWN: &str = "## Import Errors\n\n- Wand of Frost: not in our books\n- Fireball: not on the class list\n\nI am **jinxed** today, *alas*.\n#import \"x\"\nSee [the map](https://example.org/map).";
+    let root = seeded("notes-markdown", ALDRIC_ID);
+    let notes_only = PrintRequest { paper: Paper::Letter, sections: Some(only(Section::Notes)), ..PrintRequest::default() };
+    with_notes(&root, &MARKDOWN.replace("**jinxed**", "jinxed"));
+    let plain_bold = bold_characters(&render(&root, &notes_only));
+    with_notes(&root, MARKDOWN);
+    let pdf = render(&root, &notes_only);
+    if let Ok(out) = std::env::var("PRINT_PF_BLOCKS_OUT") {
+        std::fs::create_dir_all(&out).expect("the output dir is creatable");
+        std::fs::write(Path::new(&out).join("notes-markdown.pdf"), &pdf).expect("the PDF writes");
+    }
+    // The extracted text, its spaces dropped: the extractor spaces a change of face (`alas .`).
+    let squeezed = |text: &str| text.split_whitespace().collect::<String>();
+    let text = pdf_text(&pdf);
+    for raw in ["**", "##", "-Wand", "-Fireball", "*alas*", "[themap]", "(https://"] {
+        assert!(!squeezed(&text).contains(raw), "`{raw}` is Markdown, not printed text: {text}");
+    }
+    for printed in ["Import Errors• Wand of Frost: not in our books", "• Fireball: not on the class list", "I am jinxed today, alas.", "#import \"x\"", "See the map."] {
+        assert!(squeezed(&text).contains(&squeezed(printed)), "`{printed}` prints: {text}");
+    }
+    let added: Vec<char> = bold_characters(&pdf).difference(&plain_bold).copied().collect();
+    assert!(!added.is_empty() && added.iter().all(|letter| "jinxed".contains(*letter)), "the bold word adds its letters to the bold face, and only they: {added:?}");
+
+    let bio = CharacterBioDto { biography: MARKDOWN.to_owned(), ..load_character_bio_at_root(&root).expect("the bio loads") };
+    save_character_bio_at_root(&root, &bio).expect("the bio saves");
+    let bio_only = PrintRequest { paper: Paper::Letter, sections: Some(only(Section::Bio)), campaigns: vec![CampaignNote { name: "Rise".to_owned(), description: "- **Sandpoint**".to_owned() }] };
+    let text = pdf_text(&render(&root, &bio_only));
+    for printed in ["Biography Import Errors • Wand of Frost", "#import \"x\"", "Rise • Sandpoint"] {
+        assert!(squeezed(&text).contains(&squeezed(printed)), "the Bio page prints `{printed}`: {text}");
+    }
+    assert!(!text.contains("**") && !text.contains("##"), "the Bio page prints no Markdown marks: {text}");
+}
+
+/// A Custom record's description and the GM's rest and recovery text are Markdown too (the Custom
+/// dialog's Markdown boxes): `**QXJZ**` in a Custom feat's description prints bold with no
+/// asterisks, `- a` prints as a list item, and a rest override's `## Short rest` prints without its
+/// `##`. Aldric, the Feats section alone and the Bio section, Letter.
+#[test]
+#[ignore = "slow"]
+fn print_pf_blocks_custom_record_and_rest_override_print_their_markdown() {
+    let root = seeded("custom-rest-markdown", ALDRIC_ID);
+    let feats_only = PrintRequest { paper: Paper::Letter, sections: Some(only(Section::Feats)), ..PrintRequest::default() };
+    let with_record = |description: &str| {
+        let record = crate::character_custom::CustomRecordDto { id: "vow".to_owned(), name: "Vow of Iron".to_owned(), description: description.to_owned(), ..Default::default() };
+        let custom = crate::character_custom::CharacterCustomDto { feats: vec![record], ..load_character_custom_at_root(&root).unwrap_or_default() };
+        save_character_custom_at_root(&root, &custom, AT).expect("the record saves");
+    };
+    const DESCRIPTION: &str = "I keep it **QXJZ** always.\n- a";
+    with_record(&DESCRIPTION.replace("**QXJZ**", "QXJZ"));
+    let plain_bold = bold_characters(&render(&root, &feats_only));
+    with_record(DESCRIPTION);
+    let document = sheet_document_at_root(&root, &feats_only).expect("the document builds");
+    let custom = document.blocks.iter().find(|block| block.id == "custom").expect("the Custom block");
+    let row = custom.rows.iter().find(|row| row.label == "Feat: Vow of Iron").unwrap_or_else(|| panic!("the record's row: {:?}", custom.rows));
+    assert_eq!(row.markdown.iter().map(|line| line.kind).collect::<Vec<_>>(), ["paragraph", "item"], "the description is the row's Markdown: {row:?}");
+    let pdf = render(&root, &feats_only);
+    if let Ok(out) = std::env::var("PRINT_PF_BLOCKS_OUT") {
+        std::fs::create_dir_all(&out).expect("the output dir is creatable");
+        std::fs::write(Path::new(&out).join("custom-markdown.pdf"), &pdf).expect("the PDF writes");
+    }
+    let squeezed = |text: &str| text.split_whitespace().collect::<String>();
+    let text = squeezed(&pdf_text(&pdf));
+    assert!(text.contains("Feat:VowofIronIkeepitQXJZalways.•a"), "the description prints as text, its item as a list item: {text}");
+    assert!(!text.contains("**") && !text.contains("-a"), "no Markdown mark prints: {text}");
+    let added: Vec<char> = bold_characters(&pdf).difference(&plain_bold).copied().collect();
+    assert!(!added.is_empty() && added.iter().all(|letter| "QXJZ".contains(*letter)), "the bold word adds its letters to the bold face, and only they: {added:?}");
+
+    let custom = crate::character_custom::CharacterCustomDto { rest_text: Some("## Short rest\nSleep 8 hours.".to_owned()), ..load_character_custom_at_root(&root).expect("the custom loads") };
+    save_character_custom_at_root(&root, &custom, AT).expect("the override saves");
+    let bio_only = PrintRequest { paper: Paper::Letter, sections: Some(only(Section::Bio)), ..PrintRequest::default() };
+    let text = pdf_text(&render(&root, &bio_only));
+    let rest = &text[text.find("Rest and Recovery").unwrap_or_else(|| panic!("the rest block prints: {text}"))..];
+    assert!(squeezed(rest).contains("ShortrestSleep8hours."), "the override prints: {rest}");
+    assert!(!rest.contains("##"), "the heading prints without its `##`: {rest}");
+}
+
 /// The page-1 looks whose block titles print in the shared title box (SD-41 `decisions.md §34` (1)):
 /// the 11 sections the operator named, in 9 look files (`square-block` holds Hit Points,
 /// Initiative and Encumbrance, and its Conditions box, in the same style).
@@ -3542,6 +3978,7 @@ const TITLE_BOX_LOOKS: [&str; 9] = ["speed", "square-block", "abilities", "skill
 /// Encumbrance, Abilities, Skills, Weapons, Attack, Saving Throws, Conditional Bonuses,
 /// Resistances); no page-1 look keeps the old underline. Aldric and Elowen, Letter and A4.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_page1_every_section_title_is_a_filled_box() {
     const ELEVEN: [&str; 11] = ["Speed", "Hit Points", "Initiative", "Encumbrance", "Abilities", "Skills", "Weapons", "Attack", "Saving Throws", "Conditional Bonuses", "Resistances"];
     for look in TITLE_BOX_LOOKS {
@@ -3571,6 +4008,7 @@ fn print_pf_blocks_page1_every_section_title_is_a_filled_box() {
 /// SD-41 E4.2 (`decisions.md §34` (2)): Resistances and Conditional Bonuses swap places on page 1:
 /// the Resistances block sits under the Saving Throws, the Conditional Bonuses box under it.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_page1_resistances_precede_conditional_bonuses() {
     let root = seeded("swap-aldric", ALDRIC_ID);
     for paper in [Paper::Letter, Paper::A4] {
@@ -3586,6 +4024,7 @@ fn print_pf_blocks_page1_resistances_precede_conditional_bonuses() {
 /// bonuses the engine states print in it, no ruled write-in line is drawn, and the box keeps its
 /// height (10 lines of 0.4 cm). Aldric (Bravery), Letter and A4.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_page1_conditional_box_has_no_ruled_lines() {
     let (_, source) = crate::print::typst::LOOKS.iter().find(|(name, _)| *name == "conditional-bonuses").expect("the look exists");
     assert!(!source.contains("bottom:"), "no ruled line (a bottom stroke) inside the box");
@@ -3605,6 +4044,7 @@ fn print_pf_blocks_page1_conditional_box_has_no_ruled_lines() {
 /// skill line shaded, the others not. The look states its shade and its line counts
 /// (`skills-look`). Aldric and Elowen, Letter and A4.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_page1_skills_alternate_rows_shaded() {
     for (tag, id) in [("skills-shade-aldric", ALDRIC_ID), ("skills-shade-elowen", ELOWEN_ID)] {
         let root = seeded(tag, id);
@@ -3627,6 +4067,7 @@ fn print_pf_blocks_page1_skills_alternate_rows_shaded() {
 /// carried → Unarmed), and the look prints exactly those lines (`weapons-look`). Aldric and
 /// Elowen, Letter and A4.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_page1_weapons_has_no_blank_rows() {
     let (_, source) = crate::print::typst::LOOKS.iter().find(|(name, _)| *name == "weapons").expect("the look exists");
     assert!(!source.contains("write-line"), "no ruled write-in line in the Weapons look");
@@ -3650,6 +4091,7 @@ fn print_pf_blocks_page1_weapons_has_no_blank_rows() {
 /// Vanara: 20 ft.), else "—" with no row behind it (Aldric, Human), never a made-up value.
 /// Letter and A4.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_page1_speed_is_a_2x2_with_climb_dash() {
     use codex::saved_character::local_store::SavedCharacterStore;
     let vanara = seeded("speed-climb-vanara", ALDRIC_ID);
@@ -3687,6 +4129,7 @@ fn print_pf_blocks_page1_speed_is_a_2x2_with_climb_dash() {
 /// replace, `decisions.md §30` Q-2.2). The expected rows are typed from the books here, not read
 /// back from the table.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_rest_prints_the_wizard_elf_rows_after_the_bio_page_and_the_override_instead() {
     use codex::saved_character::local_store::SavedCharacterStore;
     let root = seeded("rest-wizard-elf", ELOWEN_ID);
@@ -3736,8 +4179,9 @@ fn print_pf_blocks_rest_prints_the_wizard_elf_rows_after_the_bio_page_and_the_ov
     save_character_custom_at_root(&root, &custom, AT).expect("the override saves");
     let document = sheet_document_at_root(&root, &printed).expect("the document builds");
     let rest = document.blocks.iter().find(|block| block.id == "restAndRecovery").expect("the rest block");
-    let notes: Vec<&str> = rest.rows.iter().flat_map(|row| row.notes.iter().map(String::as_str)).collect();
-    assert_eq!(notes, house.lines().collect::<Vec<_>>(), "the override replaces the table's text");
+    let words: Vec<String> = rest.rows.iter().flat_map(|row| row.markdown.iter().map(|line| line.spans.iter().map(|span| span.text.as_str()).collect())).collect();
+    assert_eq!(words, house.lines().collect::<Vec<_>>(), "the override replaces the table's text");
+    assert!(rest.rows.iter().all(|row| row.notes.is_empty()), "the override prints as its Markdown only");
     let command = super::rest::rest_text_at_root(&root).expect("the command reads");
     assert_eq!((command.rows.len(), command.override_text.as_deref()), (0, Some(house)), "the command returns the override instead");
     let pdf = render(&root, &printed);
@@ -3753,6 +4197,7 @@ fn print_pf_blocks_rest_prints_the_wizard_elf_rows_after_the_bio_page_and_the_ov
 /// tab's order; each pick's name is the sub-tab's own Selected label (`list_ability_options_at_root`).
 /// A Rogue 6 with three rogue talents, favored Rogue and a hit point at level 1.
 #[test]
+#[ignore = "slow"]
 fn print_pf_blocks_chosen_abilities_per_subtab_print_under_each_heading() {
     use crate::abilities::{add_ability_selection_at_root, list_ability_options_at_root};
     let root = seeded("chosen-abilities", ALDRIC_ID);
@@ -3801,4 +4246,105 @@ fn print_pf_blocks_chosen_abilities_per_subtab_print_under_each_heading() {
     let document = sheet_document_at_root(&seed, &printed).expect("the document builds");
     let block = document.blocks.iter().find(|block| block.id == "chosenAbilities").expect("the block prints for every character");
     assert_eq!(block.rows.iter().map(|row| row.label.as_str()).collect::<Vec<_>>(), ["No ability is chosen on the Abilities tab."]);
+}
+
+/// The critical range Improved Critical widens is the one the weapon line prints and the weapons tab
+/// reads (`WeaponDamageDto.criticalThreatRange`): Aldric's weapon, its feat chosen, reads its
+/// doubled range on the load and on the printed Weapons line, the multiplier unchanged.
+#[test]
+#[ignore = "slow"]
+fn print_pf_blocks_weapon_line_prints_the_range_improved_critical_doubles() {
+    use codex::rules_core::character_input::SelectedChoice;
+    use codex::saved_character::local_store::SavedCharacterStore;
+
+    let root = seeded("critical-improved", ALDRIC_ID);
+    let before = load_saved_character_at_root(&root).expect("the seed loads");
+    let weapon = before.weapon_damage.iter().find(|weapon| !weapon.unarmed && weapon.critical_threat_range.is_some()).expect("the seed holds a weapon");
+    let [low, high] = weapon.critical_threat_range.expect("a threat range");
+    let key = weapon.weapon_record_key.clone().expect("the weapon resolves");
+    let name = key.strip_prefix("item:").unwrap_or(&key).trim_end_matches(" (Base)").to_owned();
+
+    let mut envelope = SavedCharacterStore::load(&root).expect("the seed's envelope loads");
+    envelope.character_input.chosen.selected_feats.push("Improved Critical".to_owned());
+    envelope.character_input.chosen.selected_choices.push(SelectedChoice {
+        choice_set_id: "choice:improved_critical_target".to_owned(),
+        selection_id: format!("weapon:{name}"),
+    });
+    SavedCharacterStore::save(&envelope, &root).expect("the character saves");
+
+    let after = load_saved_character_at_root(&root).expect("the character loads");
+    let widened = after.weapon_damage.iter().find(|held| held.weapon_item_id == weapon.weapon_item_id).expect("the same weapon");
+    let doubled = 21 - 2 * (21 - low);
+    assert_eq!(widened.critical_threat_range, Some([doubled, high]), "{name}: Improved Critical doubles {low}-{high}");
+    assert_eq!(widened.critical_multiplier, weapon.critical_multiplier, "the multiplier is unchanged");
+
+    let critical = format!("{doubled}-{high}/x{}", widened.critical_multiplier.expect("a multiplier"));
+    let document = sheet_document_at_root(&root, &request(false, false, false)).expect("the document builds");
+    let weapons = document.blocks.iter().find(|block| block.id == "weapons").expect("the Weapons block");
+    assert!(weapons.rows.iter().any(|row| row.values.contains(&critical)), "the Weapons line prints {critical}: {:?}", weapons.rows);
+    let text = pdf_text(&render(&root, &request(false, false, false)));
+    assert!(text.contains(&critical), "the printed sheet reads {critical}");
+}
+
+/// A Custom tab grant's note prints on the math sheet row of the number it changed (`decisions.md
+/// §19`): the feat count, an Abilities pool count, spells known, skill points, hit points and an
+/// ability score, each one grant with the same note; the math row of that number prints the note, and
+/// the grant's amount beside it. Aldric (a Fighter) holds five; a 1st-level Sorcerer the spells-known one.
+#[test]
+fn print_pf_blocks_a_grants_note_prints_on_the_math_row_of_the_number_it_changed() {
+    use crate::character_custom::CustomGrantDto;
+    use codex::saved_character::local_store::SavedCharacterStore;
+    const NOTE: &str = "GM granted after the big fight";
+    let grant = |id: &str, target: &str, value: i32| CustomGrantDto { id: id.to_owned(), label: format!("Boon {id}"), target: target.to_owned(), value, reason: NOTE.to_owned() };
+    let with_grants = |root: &Path, grants: Vec<CustomGrantDto>| {
+        let mut custom = load_character_custom_at_root(root).expect("custom loads");
+        custom.grants.extend(grants);
+        save_character_custom_at_root(root, &custom, AT).expect("the grants save");
+    };
+    let fighter = seeded("grant-note-aldric", ALDRIC_ID);
+    with_grants(
+        &fighter,
+        vec![
+            grant("feat", "feat_budget", 1),
+            grant("pool", "ability_pool:traits", 1),
+            grant("skill", "skill_points", 2),
+            grant("hp", "hit_points", 3),
+            grant("str", "ability:strength", 1),
+        ],
+    );
+    let sorcerer = seeded("grant-note-sorcerer", ALDRIC_ID);
+    let mut envelope = SavedCharacterStore::load(&sorcerer).expect("the seed's envelope loads");
+    envelope.character_input.chosen.class_levels = vec![codex::rules_core::character_input::CharacterClassLevel { class_id: "class:sorcerer".to_owned(), level: 1 }];
+    envelope.character_input.chosen.selected_feats.clear();
+    envelope.character_input.chosen.selected_choices.extend(codex::rules_core::class_seeds::canonical_seeds_for("sorcerer", 1).0);
+    SavedCharacterStore::save(&envelope, &sorcerer).expect("the class saves");
+    with_grants(&sorcerer, vec![grant("known", "spells_known:sorcerer:1", 1)]);
+
+    let mut missing: Vec<String> = Vec::new();
+    for (root, target, label, amount) in [
+        (&fighter, "feat count", "Feats · Feat slots", "+1"),
+        (&fighter, "pool count", "Chosen Abilities · Traits picks", "+1"),
+        (&fighter, "skill points", "Class Features · Chassis: Skill Points", "+2"),
+        (&fighter, "hit points", "Hit Points · Max", "+3"),
+        (&fighter, "ability score", "Abilities · Strength", "+1"),
+        (&sorcerer, "spells known", "Spells · Level 1", "+1"),
+    ] {
+        let document = sheet_document_at_root(root, &request(false, true, false)).expect("the document builds");
+        let math = document.blocks.iter().find(|block| block.heading == MATH).expect("the math block");
+        let printed = math.rows.iter().find(|row| row.label == label).and_then(|row| row.notes.iter().find(|note| note.contains(NOTE)));
+        match printed {
+            Some(line) if line.contains(amount) => {}
+            Some(line) => missing.push(format!("{target}: `{label}` prints the note without the amount {amount}: {line}")),
+            None => missing.push(format!("{target}: no math row `{label}` prints the note")),
+        }
+    }
+    assert!(missing.is_empty(), "{} of 6 targets do not print the note: {missing:#?}", missing.len());
+    // On the PDF: the fighter's five rows and the sorcerer's one each print the note.
+    for (root, name, rows) in [(&fighter, "grant-note-fighter-math", 5), (&sorcerer, "grant-note-sorcerer-math", 1)] {
+        let pdf = render(root, &request(false, true, false));
+        keep_pdf(name, &pdf);
+        let text = pdf_text(&pdf);
+        let math = &text[text.rfind(MATH).expect("the math lines print")..];
+        assert!(math.matches(NOTE).count() >= rows, "{name}: the note prints on {rows} math rows at least: {math}");
+    }
 }

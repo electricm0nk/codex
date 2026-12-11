@@ -8,7 +8,21 @@
     "name": "Staff of Swampy Dread",
     "cost_gp": 6000.0,
     "weight_lbs": 5.0,
-    "description": null
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "SPELLS",
+        "value": "Staff|TIMES=1|TIMEUNIT=Charge|CASTERLEVEL=5|Cause Fear"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Staff|TIMES=2|TIMEUNIT=Charges|CASTERLEVEL=5|Vampiric Touch|Web"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Staff|TIMES=3|TIMEUNIT=Charges|CASTERLEVEL=5|Stinking Cloud"
+      }
+    ]
   },
   "source": {
     "kind": "lst_token",

@@ -2439,7 +2439,7 @@ def transcribe(
             f"//! under one wire code). {len(cross_table_abilities)} further ability row(s) ARE"
         )
         out.append(
-            "//! transcribed below despite this (`SD31-W23-MONSTER-001`, `§58.3`'s own deferred"
+            "//! transcribed below despite this (`§58.3`'s own deferred"
         )
         out.append(
             "//! 'different remedy'): CROSS-TABLE OWNER rows are well-formed and owned, only by"

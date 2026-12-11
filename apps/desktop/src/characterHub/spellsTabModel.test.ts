@@ -1,9 +1,19 @@
 import {
+  buildSpellPickerOffering,
+  castableSpellLevels,
+  copiedSpellKeys,
   describeSpellAcquisition,
   describeSpellSchoolAndLevel,
+  itemSpellLines,
   resolveSelectedSpellEntries,
+  powerLines,
+  spellLevelSections,
   spellSourceClassIds,
+  spellbookClass,
+  spellsTabOpening,
 } from './spellsTabModel';
+import type { ProgressionLedgerDto } from '../boundary/listProgressionLedger';
+import type { ExplanationDto } from '../boundary/loadSavedCharacterDetail';
 import type { SpellCatalogEntryDto } from '../boundary/loadSpellCatalog';
 import type { ClassSpellLevelsDto } from '../boundary/loadClassSpellLevels';
 import type { SpellSelectionDto } from '../boundary/loadSavedCharacterDetail';
@@ -397,7 +407,268 @@ function verifiesTheDistinctSourceClassesAreDerivedFromTheSelectionsThemselves()
   assertEqual(spellSourceClassIds([]).length, 0, 'a character with no spells requests nothing');
 }
 
+/** A spells-known engine row, in the id shape `spellDialogModel.ts`'s `KNOWN_ID` reads. */
+function knownRow(classToken: string, spellLevel: number, value: number): ExplanationDto {
+  return { id: `class_chassis.${classToken}.spontaneous.spells_known.spell_level_${spellLevel}`, value, detail: 'engine row' } as ExplanationDto;
+}
+
+function verifiesTheTabHasOneSectionPerSpellLevelInLevelOrder() {
+  const rows = resolveSelectedSpellEntries(
+    [selection("Mage's Disjunction"), selection('Shield'), selection('Hideous Laughter'), selection('Magic Missile')],
+    CATALOG_WITH_HIDEOUS_LAUGHTER,
+    CLASS_LEVELS
+  );
+  const sections = spellLevelSections(rows, []);
+  assertEqual(sections.map((section) => section.heading).join('|'), 'Level 1|Level 2|Level 9', 'one section per spell level, lowest first');
+  assertEqual(sections[0].rows.map((row) => row.name).join('|'), 'Shield|Magic Missile', 'a section holds the spells of its level in saved order');
+  assertEqual(sections[1].rows[0].name, 'Hideous Laughter', 'a wizard reads Hideous Laughter under level 2, its wizard level');
+  assertEqual(sections[0].known.length, 0, 'a caster with no spells-known row shows no known count');
+}
+
+function verifiesACasterWhoKnowsSpellsReadsKnownNOfMPerLevel() {
+  const levels: ClassSpellLevelsDto[] = [
+    { classId: 'class:sorcerer', known: true, spellcasting: 'listIngested', spellType: 'Arcane', entries: [{ key: 'Shield', level: 1 }, { key: 'Magic Missile', level: 1 }] },
+  ];
+  const rows = resolveSelectedSpellEntries(
+    [selection('Shield', 'Known', 'class:sorcerer'), selection('Magic Missile', 'Known', 'class:sorcerer')],
+    CATALOG,
+    levels
+  );
+  const sections = spellLevelSections(rows, [knownRow('sorcerer', 0, 4), knownRow('sorcerer', 1, 2)]);
+  assertEqual(sections.map((section) => section.heading).join('|'), 'Level 0|Level 1', 'a level the engine caps gets its section even with no spell in it yet');
+  assertEqual(sections[0].known.join('|'), 'Sorcerer: known 0 of 4', 'an empty level still reads its cap');
+  assertEqual(sections[1].known.join('|'), 'Sorcerer: known 2 of 2', 'the count is the known spells of that class at that level, the cap the engine row');
+}
+
+function verifiesARowWithNoClassLevelIsSectionedApartNotGuessed() {
+  const rows = resolveSelectedSpellEntries([selection('Shield', 'Known', 'class:magus'), selection('Magic Missile')], CATALOG, CLASS_LEVELS);
+  const sections = spellLevelSections(rows, []);
+  assertEqual(sections.map((section) => section.heading).join('|'), 'Level 1|Level not known', 'a row with no class level is not filed under the record minimum');
+  assertEqual(sections[1].rows[0].name, 'Shield', 'the magus row sits in the not-known section');
+}
+
+function verifiesEachSpellShowsItsComponentCodes() {
+  const catalog: SpellCatalogEntryDto[] = [{ ...CATALOG[0], components: 'V, S' }, CATALOG[1]];
+  const rows = resolveSelectedSpellEntries([selection('Shield'), selection('Magic Missile')], catalog);
+  assertEqual(rows[0].components, 'V, S', 'the catalog record component codes reach the row verbatim');
+  assertEqual(rows[1].components, null, 'a record without codes carries null, never a guessed code');
+}
+
+/** An engine row in the given id, as the saved detail serves it. */
+function engineRow(id: string, value: number): ExplanationDto {
+  return { id, value, detail: 'engine row' } as ExplanationDto;
+}
+
+/** A spellbook caster's catalog: two 1st-level spells, a 3rd and a 5th. */
+const BOOK_CATALOG: SpellCatalogEntryDto[] = [
+  CATALOG[0],
+  CATALOG[1],
+  { key: 'Fireball', book: 'CRB', school: 'Evocation', level: 3, description: '1d6 damage per level, 20-ft. radius.', duration: null, range: null },
+  { key: 'Cone of Cold', book: 'CRB', school: 'Evocation', level: 5, description: '1d6/level cold damage.', duration: null, range: null },
+];
+
+/** A ledger whose only copied spell is `spellId` for `classId`; every other spell came in by "add". */
+function ledgerCopying(classId: string, spellId: string): ProgressionLedgerDto {
+  return {
+    levels: [],
+    withoutLevel: {
+      feats: [],
+      spells: [
+        { id: 'Shield', classId, wayIn: 'add' },
+        { id: spellId, classId, wayIn: 'copy' },
+      ],
+      ranks: [],
+      abilityIncreases: [],
+    },
+  };
+}
+
+/**
+ * A Wizard 3: the engine's per-day rows for levels 0-2 (the levels it casts) and its spellbook rows
+ * (every cantrip; 7 of level 1 or higher; 2 of level 2 or higher). Two 1st-level spells were added,
+ * a 5th-level one copied from a found book.
+ */
+function verifiesAWizardTabHoldsPerDayNumbersBookRoomAndMarksACopiedSpellItCannotCastYet() {
+  const explanations = [
+    engineRow('class_spell.wizard.total_spells_per_day.spell_level_0', 4),
+    engineRow('class_spell.wizard.total_spells_per_day.spell_level_1', 3),
+    engineRow('class_spell.wizard.total_spells_per_day.spell_level_2', 2),
+    engineRow('class_spell.wizard.spellbook_size.spell_level_0', 21),
+    engineRow('class_spell.wizard.spellbook_size.spell_level_1_and_higher', 7),
+    engineRow('class_spell.wizard.spellbook_size.spell_level_2_and_higher', 2),
+  ];
+  const levels: ClassSpellLevelsDto[] = [
+    {
+      classId: 'class:wizard',
+      known: true,
+      spellcasting: 'listIngested',
+      spellType: 'Arcane',
+      entries: [{ key: 'Shield', level: 1 }, { key: 'Magic Missile', level: 1 }, { key: 'Fireball', level: 3 }, { key: 'Cone of Cold', level: 5 }],
+    },
+  ];
+  const rows = resolveSelectedSpellEntries([selection('Shield'), selection('Magic Missile'), selection('Cone of Cold')], BOOK_CATALOG, levels);
+  const sections = spellLevelSections(rows, explanations, copiedSpellKeys(ledgerCopying('class:wizard', 'Cone of Cold')));
+
+  assertEqual(sections.map((section) => section.heading).join('|'), 'Level 0|Level 1|Level 2|Level 5', 'a section for every castable level, and one for the copied spell');
+  for (const [index, count] of [4, 3, 2].entries()) {
+    assertEqual(sections[index].perDay.join('|'), `Wizard: ${count} per day`, `level ${index} states the engine's per-day number`);
+  }
+  assertEqual(sections[3].perDay.length, 0, 'a level the wizard cannot cast has no per-day number');
+  assertEqual(sections[0].spellbook.join('|'), 'Wizard: 21 of 21 left at this level', 'every cantrip still fits');
+  assertEqual(sections[1].spellbook.join('|'), 'Wizard: 5 of 7 left at this level', 'two added 1st-level spells take two of the seven');
+  assertEqual(sections[2].spellbook.join('|'), 'Wizard: 2 of 2 left at this level', 'the level-2 bound is its own row');
+  assertEqual(sections[3].spellbook.length, 0, 'no room is stated at a level the class does not add to yet');
+
+  const cone = sections[3].rows[0];
+  assertEqual(cone.name, 'Cone of Cold', 'the copied level-5 spell is in the spellbook');
+  assert(cone.notCastableYet, 'a level-5 spell on a wizard 3 is marked not castable yet');
+  assertEqual(cone.wayIn, 'copy', 'the copied spell shows its way in');
+  assertEqual(describeSpellAcquisition(cone), 'Known · Wizard · copied from a spellbook', 'the row reads its way in');
+  const shield = sections[1].rows[0];
+  assert(!shield.notCastableYet, 'a 1st-level spell is castable');
+  assertEqual(describeSpellAcquisition(shield), 'Known · Wizard · added to the spellbook', 'an added spell reads so');
+}
+
+/** The tab's first sentence names only what the tab does not show: never slot totals above engine per-day lines. */
+function verifiesTheOpeningSentenceDoesNotDenyThePerDayNumbersUnderIt() {
+  const explanations = [engineRow('class_spell.wizard.total_spells_per_day.spell_level_1', 3)];
+  const sections = spellLevelSections([], explanations);
+  assertEqual(sections[0].perDay.join('|'), 'Wizard: 3 per day', 'the tab prints a per-day line');
+  const opening = spellsTabOpening(sections, false);
+  assert(!/slot totals/i.test(opening), `with a per-day line the opening does not deny it: "${opening}"`);
+  assertEqual(opening, 'Spells this character knows, from the real spell catalog. Save DCs are not shown for this build yet.', 'only the missing save DC is named');
+  assertEqual(
+    spellsTabOpening([], false),
+    'Spells this character knows, from the real spell catalog. Save DCs and spells per day are not shown for this build yet.',
+    'with no per-day line, both missing numbers are named'
+  );
+  assertEqual(spellsTabOpening(sections, true), 'Spells this character knows, from the real spell catalog. Save DCs and slot totals below are real computed values.', 'a build with a save DC block keeps its line');
+}
+
+/** The same test for a Magus 4 (E8.1's spellbook kind), its ids namespaced by its book. */
+function verifiesAMagusTabHoldsPerDayNumbersAndMarksACopiedSpellItCannotCastYet() {
+  const explanations = [
+    engineRow('class_spell.um.magus.total_spells_per_day.spell_level_0', 4),
+    engineRow('class_spell.um.magus.total_spells_per_day.spell_level_1', 3),
+    engineRow('class_spell.um.magus.spellbook_size.spell_level_0', 0),
+    engineRow('class_spell.um.magus.spellbook_size.spell_level_1_and_higher', 8),
+  ];
+  const levels: ClassSpellLevelsDto[] = [
+    { classId: 'class:magus', known: true, spellcasting: 'listIngested', spellType: 'Arcane', entries: [{ key: 'Shield', level: 1 }, { key: 'Fireball', level: 3 }] },
+  ];
+  const rows = resolveSelectedSpellEntries([selection('Shield', 'Known', 'class:magus'), selection('Fireball', 'Known', 'class:magus')], BOOK_CATALOG, levels);
+  const sections = spellLevelSections(rows, explanations, copiedSpellKeys(ledgerCopying('class:magus', 'Fireball')));
+  assertEqual(sections.map((section) => section.heading).join('|'), 'Level 0|Level 1|Level 3', 'every castable level, and the copied spell');
+  assertEqual(sections[0].perDay.join('|'), 'Magus: 4 per day', 'level 0 per day');
+  assertEqual(sections[1].perDay.join('|'), 'Magus: 3 per day', 'level 1 per day');
+  assertEqual(sections[1].spellbook.join('|'), 'Magus: 7 of 8 left at this level', 'a copied spell takes no room');
+  assert(sections[2].rows[0].notCastableYet, 'a level-3 spell on a magus 4 is marked not castable yet');
+  assertEqual(sections[2].rows[0].wayIn, 'copy', 'the copied spell shows its way in');
+  assert(spellbookClass(explanations, 'class:magus'), 'the magus keeps a spellbook');
+  assertEqual(castableSpellLevels(explanations, 'class:magus').join('|'), '0|1', 'the levels the magus casts now');
+}
+
+/** A caster with no spellbook shows no way in and no mark: knowing a spell is not copying one. */
+function verifiesACasterWithoutASpellbookShowsNoWayInOrMark() {
+  const levels: ClassSpellLevelsDto[] = [
+    { classId: 'class:sorcerer', known: true, spellcasting: 'listIngested', spellType: 'Arcane', entries: [{ key: 'Shield', level: 1 }] },
+  ];
+  const rows = resolveSelectedSpellEntries([selection('Shield', 'Known', 'class:sorcerer')], CATALOG, levels);
+  const sections = spellLevelSections(rows, [engineRow('class_chassis.sorcerer.spontaneous.total_spells_per_day.spell_level_1', 3)], copiedSpellKeys(ledgerCopying('class:sorcerer', 'Shield')));
+  assertEqual(sections[0].rows[0].wayIn, null, 'no way in for a class with no book');
+  assert(!sections[0].rows[0].notCastableYet, 'no mark for a class with no book');
+  assertEqual(sections[0].spellbook.length, 0, 'no book room for a class with no book');
+  assert(!spellbookClass([], 'class:sorcerer'), 'a sorcerer keeps no spellbook');
+}
+
+/** "Add to spellbook" offers only the levels the class casts now; "Copy from a spellbook" any level on its list. */
+function verifiesTheAddWayOffersOnlyCastableLevelsAndTheCopyWayEveryLevel() {
+  const levels: ClassSpellLevelsDto[] = [
+    { classId: 'class:wizard', known: true, spellcasting: 'listIngested', spellType: 'Arcane', entries: [{ key: 'Shield', level: 1 }, { key: 'Cone of Cold', level: 5 }] },
+  ];
+  const added = buildSpellPickerOffering(BOOK_CATALOG, levels, 'class:wizard', [0, 1, 2]);
+  assertEqual(added.map((entry) => entry.key).join('|'), 'Shield', 'the add way leaves out a level the wizard cannot cast yet');
+  const copied = buildSpellPickerOffering(BOOK_CATALOG, levels, 'class:wizard');
+  assertEqual(copied.map((entry) => entry.key).join('|'), 'Shield|Cone of Cold', 'the copy way offers every level on the list');
+}
+
+/** E8.5: the Items section reads each worn item's spell from its engine row, verbatim; no other row. */
+function verifiesTheItemsSectionReadsEachItemSpellEngineRowVerbatim(): void {
+  const explanations: ExplanationDto[] = [
+    { id: 'item_spell.helmofteleportation.teleport', value: 3, detail: 'Helm of Teleportation: Teleport, 3/day, caster level 9' },
+    { id: 'class_spell.wizard.spells_per_day.spell_level_1', value: 2, detail: 'Wizard 1: 2 level-1 spells a day' },
+    { id: 'item_spell.daystarhalfplate.daylight', value: 0, detail: 'Daystar Half-Plate: Daylight, at will, caster level 15' },
+  ];
+  assertEqual(
+    JSON.stringify(itemSpellLines(explanations)),
+    JSON.stringify(['Helm of Teleportation: Teleport, 3/day, caster level 9', 'Daystar Half-Plate: Daylight, at will, caster level 15']),
+    'each item spell row, in engine order, and no class row',
+  );
+  assertEqual(itemSpellLines(explanations.slice(1, 2)).length, 0, 'no item spell row: no line');
+}
+
+/**
+ * A psionic class (Ultimate Psionics) on the Spells tab: its Powers line reads the engine's power
+ * point total (not slots), "known N of M" against the engine's powers-known row, and its highest
+ * power level; its power levels get sections headed "Power level N", each power under its level on
+ * the class's power list.
+ */
+function verifiesAPsionReadsItsPowerPointsKnownNOfMAndPowerLevelSections() {
+  const levels: ClassSpellLevelsDto[] = [
+    { classId: 'class:psion', known: true, spellcasting: 'listIngested', spellType: 'Psionic', entries: [{ key: 'Control Sound', level: 2 }, { key: 'Astral Traveler', level: 1 }] },
+  ];
+  const catalog: SpellCatalogEntryDto[] = [
+    { key: 'Astral Traveler', book: 'UP', school: 'Psychoportation', level: 1, description: 'Travel the Astral Plane.', duration: null, range: null },
+  ];
+  const rows = resolveSelectedSpellEntries([selection('Astral Traveler', 'Known', 'class:psion')], catalog, levels);
+  const explanations = [
+    engineRow('class_feature.untabled.psion.psion_manifesting.power_points', 3),
+    engineRow('class_feature.untabled.psion.psion_manifesting.powers_known', 3),
+    engineRow('class_feature.untabled.psion.psion_manifesting.max_power_level', 2),
+  ];
+  assertEqual(powerLines(rows, explanations).join('|'), 'Psion: 3 power points per day · known 1 of 3 powers · highest power level 2', 'the power point total, known N of M and the highest level are the engine rows');
+  const sections = spellLevelSections(rows, explanations);
+  assertEqual(sections.map((section) => section.heading).join('|'), 'Power level 1|Power level 2', 'one section per power level the class manifests, an empty one included');
+  assertEqual(sections[0].rows.map((row) => row.name).join('|'), 'Astral Traveler', 'a power sits under its level on the class list');
+  assertEqual(sections[0].perDay.length, 0, 'a power level has no per-day slots line');
+  assertEqual(powerLines(rows, []).length, 0, 'a character with no psionic class has no Powers line');
+}
+
+/**
+ * A casting class an archetype grants (the Investigator's Psychic Detective): the engine's
+ * `class_spell.oa.psychic_detective.*` rows give the tab its per-day and known lines under the granted
+ * class, and its spell sits at its level on that class's list. No extract row, no Investigator line.
+ */
+function verifiesAnArchetypesGrantedCastingClassReadsItsPerDayAndKnownRows() {
+  const levels: ClassSpellLevelsDto[] = [
+    { classId: 'class:psychic_detective', known: true, spellcasting: 'listIngested', spellType: 'Psychic', entries: [{ key: 'Shield', level: 1 }] },
+  ];
+  const rows = resolveSelectedSpellEntries([selection('Shield', 'Known', 'class:psychic_detective')], CATALOG, levels);
+  const explanations = [
+    engineRow('class_spell.oa.psychic_detective.base_spells_per_day.spell_level_1', 3),
+    engineRow('class_spell.oa.psychic_detective.total_spells_per_day.spell_level_1', 4),
+    engineRow('class_spell.oa.psychic_detective.spells_known.spell_level_0', 6),
+    engineRow('class_spell.oa.psychic_detective.spells_known.spell_level_1', 4),
+  ];
+  const sections = spellLevelSections(rows, explanations);
+  assertEqual(sections.map((section) => section.heading).join('|'), 'Level 0|Level 1', 'the granted class caps 0-level and 1st-level spells');
+  assertEqual(sections[1].perDay.join('|'), 'Psychic Detective: 4 per day', 'the per day is the engine total row, under the granted class');
+  assertEqual(sections[1].known.join('|'), 'Psychic Detective: known 1 of 4', 'the known cap is the engine row');
+  assertEqual(sections[1].rows.map((row) => row.name).join('|'), 'Shield', 'the spell sits at its level on the granted class list');
+  assert(!sections.some((section) => section.perDay.some((line) => line.startsWith('Investigator'))), 'no extract line');
+}
+
 async function main() {
+  verifiesAnArchetypesGrantedCastingClassReadsItsPerDayAndKnownRows();
+  verifiesAPsionReadsItsPowerPointsKnownNOfMAndPowerLevelSections();
+  verifiesAWizardTabHoldsPerDayNumbersBookRoomAndMarksACopiedSpellItCannotCastYet();
+  verifiesAMagusTabHoldsPerDayNumbersAndMarksACopiedSpellItCannotCastYet();
+  verifiesACasterWithoutASpellbookShowsNoWayInOrMark();
+  verifiesTheAddWayOffersOnlyCastableLevelsAndTheCopyWayEveryLevel();
+  verifiesTheTabHasOneSectionPerSpellLevelInLevelOrder();
+  verifiesACasterWhoKnowsSpellsReadsKnownNOfMPerLevel();
+  verifiesARowWithNoClassLevelIsSectionedApartNotGuessed();
+  verifiesEachSpellShowsItsComponentCodes();
   verifiesAWizardSeesHideousLaughterAtLevelTwoAndABardAtLevelOne();
   verifiesEachRowUsesItsOwnSourceClassOnAMulticlassCharacter();
   verifiesAnUningestedSourceClassLabelsTheRecordLevelRatherThanClaimingIt();
@@ -420,6 +691,8 @@ async function main() {
   verifiesAcquisitionDescriptionReadsForAPlayer();
   verifiesAnEmptyCatalogStillRendersEverySelectionAsRawIds();
   verifiesTheSourceClassLabelIsTheServedRosterLabel();
+  verifiesTheItemsSectionReadsEachItemSpellEngineRowVerbatim();
+  verifiesTheOpeningSentenceDoesNotDenyThePerDayNumbersUnderIt();
 }
 
 main().catch((error: unknown) => {

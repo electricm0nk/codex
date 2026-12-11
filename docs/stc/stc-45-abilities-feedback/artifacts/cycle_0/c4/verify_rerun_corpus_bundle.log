@@ -1,0 +1,12 @@
+codex verify — mode: --only, jobs: 2
+repo:  /home/ubuntu/workspace/repos/codex/.worktrees/stc45-main
+logs:  /tmp/codex-verify-rXf7z1
+---------------------------------------------------------------
+==> corpus-bundle — node scripts/gen-corpus-bundle.mjs, then 0 residue hits
+    PASS  corpus-bundle  (files_copied=14029 pattern_sync=ok scoped_residue_hits=0 full_gate=live_files=0 live_hits=0 verdict=PASS)
+---------------------------------------------------------------
+SUMMARY
+  passed:  1  corpus-bundle
+
+RESULT: PASS
+logs in /tmp/codex-verify-rXf7z1

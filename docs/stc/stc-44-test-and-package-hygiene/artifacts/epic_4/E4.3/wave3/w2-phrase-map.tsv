@@ -1,0 +1,36 @@
+old	new
+the two `SD-26 decisions.md §11.2` discriminated-union kinds	the two provenance discriminated-union kinds
+(SD-32 Epic 3's 20-real-base-classes-without-tables cycle)	(the 20-real-base-classes-without-tables work)
+(SD-13/v0.6 alpha swarm durability calc)	(the v0.6 alpha swarm durability calc)
+SD-35 `AT-35-E6-003-SWEEP` cycle 7	the ingest-vocabulary sweep (cycle 7)
+SD-35 `AT-35-E6-003-SWEEP` cycle 9	the ingest-vocabulary sweep (cycle 9)
+SD-35 `AT-35-E6-003-SWEEP` cycle 12	the ingest-vocabulary sweep (cycle 12)
+SD-35 `AT-35-E6-003-SWEEP` cycle 13	the ingest-vocabulary sweep (cycle 13)
+(SD-24 criterion 6.4, ACG scope)	(field completion, ACG scope)
+(SD-24 criterion 6.3, ACG scope)	(field completion, ACG scope)
+(SD-24 criterion 6.2 widened this from	(field completion widened this from
+(SD-24 criterion 6.5)	(field completion)
+but SD-25 criterion 7.N's web second-source pass (register A16 / SD-24 Open Blocker #2)	but the web second-source pass (register A16)
+(widened from the SD-22 bootstrap's 3-school subset	(widened from the bootstrap's 3-school subset
+(SD-24 criterion 6.2 audited this:	(the field-completion audit checked this:
+(SD-24 criterion 6.4; ceiling raised by SD-25 criterion 7.N)	(field completion; ceiling raised by the web second-source pass)
+(the original SD-24 source;	(the original source;
+SD-25 criterion 7.N fixed an SD-24 codegen bug	the web second-source pass fixed a codegen bug
+(SD-25 criterion 7.N, register A11)	(register A11)
+(SD-25 criterion 7.N; 83	(83
+(SD-24 criterion 6.3)	(field completion)
+(SD-20 Epic 6's `feat_effect` damage-class criterion)	(the `feat_effect` damage-class criterion)
+(SD31-E6-F1-002, `OPEN-ISSUES.md` row 44)	(`OPEN-ISSUES.md` row 44)
+(SD31-E6-F9-003, `OPEN-ISSUES.md` row 44's own follow-on, already forecast in `progress.md`'s `SD31-E6-F11-002` receipt as "a follow-on within THIS seam")	(`OPEN-ISSUES.md` row 44's own follow-on)
+(SD31-E6-F1-002, `OPEN-ISSUES.md` row 26)	(`OPEN-ISSUES.md` row 26)
+(SD-36 F1c-4, defect D7)	(defect D7)
+(SD-36 F1c-3, defect D4; `epic-f-class-completion.md` §3.4)	(defect D4)
+SD-36 Epic F1-2, review finding 1	review finding 1
+(SD-36 F1c-3, defect D3)	(defect D3)
+natural attack (SD-36 F3c5).	natural attack.
+SD-36 F6c: one printing	One printing
+SD-36 Epic F1-3 (`epic-f-class-completion.md` §3.2/§3.3): today's converter	The earlier converter
+(SD-36 Epic F1-3, review finding 15)	(review finding 15)
+SD-36 F7b: dice whose	Dice whose
+SD-36 F6c: on a class record	On a class record
+SD-36 F3b2b: variable names	Variable names

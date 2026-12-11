@@ -1,0 +1,8 @@
+OK_NO_BUNDLE_TAGS
+OK_NO_TOKENS
+OK_NO_NOOP_HANDLERS
+OK_NO_MOCK_LEAKS
+OK_NO_WOULD_STRINGS
+    PASS  name-terms  (name-terms: 2 of 5 folders present, 80 files scanned, 0 hits)
+  passed:  1  name-terms
+RESULT: PASS

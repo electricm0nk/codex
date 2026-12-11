@@ -1,0 +1,21 @@
+{
+  "schema": "manifest.schema.json",
+  "fails_because": {
+    "keyword": "oneOf",
+    "at": "/license",
+    "reason": "the licence is blank"
+  },
+  "instance": {
+    "pack_id": "lantern-road",
+    "name": "Lantern Road",
+    "version": "0.1.0",
+    "rules_version": "1.0",
+    "engine": "formula-sheet",
+    "maker": "Example Maker",
+    "license": "   ",
+    "kinds": {
+      "ability": 3,
+      "derived_value": 2
+    }
+  }
+}

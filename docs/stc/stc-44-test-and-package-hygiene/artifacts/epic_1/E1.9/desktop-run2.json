@@ -1,0 +1,388 @@
+{
+ "source": "local",
+ "suite": "desktop",
+ "dir": "/home/ubuntu/workspace/repos/codex/.worktrees/stc44-speed/apps/desktop/src-tauri",
+ "command": "cargo test --locked --no-fail-fast",
+ "cargo_processes_before": 0,
+ "target_dir": "/home/ubuntu/cargo-target/stc44-speed/e19-desktop2",
+ "target_dir_empty_at_start": true,
+ "env_profile": {},
+ "build_seconds": 728.753,
+ "link_invocations": 160,
+ "link_seconds_sum": 29.007,
+ "link_seconds_wall": 27.453,
+ "run_seconds": 1049.765,
+ "exit_code": 0,
+ "log": "/home/ubuntu/cargo-target/stc44-speed-logs/e19-rerun/desktop-config-profile-cold.log",
+ "suites": [
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "seconds": 774.1788,
+   "passed": 1505,
+   "failed": 0,
+   "ignored": 2,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/every_character_root_writer_mirrors.rs [every_character_root_writer_mirrors]",
+   "seconds": 0.0515,
+   "passed": 1,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/market_counts.rs [market_counts]",
+   "seconds": 82.7311,
+   "passed": 138,
+   "failed": 0,
+   "ignored": 1,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/market_price_census.rs [market_price_census]",
+   "seconds": 87.0279,
+   "passed": 140,
+   "failed": 0,
+   "ignored": 1,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/old_save_loads_unchanged.rs [old_save_loads_unchanged]",
+   "seconds": 16.2296,
+   "passed": 0,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": false
+  },
+  {
+   "suite": "tests/packaged_resources.rs [packaged_resources]",
+   "seconds": 42.6188,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  }
+ ],
+ "counts": {
+  "suites": 6,
+  "passed": 1787,
+  "failed": 0,
+  "ignored": 4,
+  "filtered_out": 0,
+  "run": 1787,
+  "test_lines": 1793
+ },
+ "counts_from_test_lines": {
+  "ok": 1789,
+  "ignored": 4
+ },
+ "slowest": [
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "character_hub::tests::every_alternate_the_picker_offers_for_a_crb_race_is_one_creation_accepts",
+   "status": "ok",
+   "seconds": 499.022
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "print::blocks::print_pf_blocks::print_pf_blocks_resistances_print_boxes_and_values",
+   "status": "ok",
+   "seconds": 262.566
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "print::print_smoke::print_smoke_every_pf_seed_renders_through_the_grid_with_no_diagnostics",
+   "status": "ok",
+   "seconds": 251.447
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "character_hub::tests::feat_budget_no_census_class_is_over_budget_at_birth",
+   "status": "ok",
+   "seconds": 229.65
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "equipment_catalog::tests::filter_equipment_catalog_narrows_to_one_book",
+   "status": "ok",
+   "seconds": 203.289
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "print::blocks::print_pf_blocks::print_pf_blocks_page_one_holds_the_step_one_blocks_on_both_papers",
+   "status": "ok",
+   "seconds": 200.65
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "print::blocks::print_pf_blocks::print_pf_blocks_progression_prints_each_level",
+   "status": "ok",
+   "seconds": 187.56
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "print::blocks::print_pf_blocks::print_pf_blocks_each_section_is_a_list",
+   "status": "ok",
+   "seconds": 186.695
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "print::blocks::print_pf_blocks::print_pf_blocks_page_one_stays_whole_with_a_bought_weapon_and_ring_with_no_ranks_and_for_elowen",
+   "status": "ok",
+   "seconds": 180.692
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "character_hub::tests::pcg_sidecar_a_built_binary_saves_a_character_that_loads_with_its_bio_money_and_custom_records",
+   "status": "ok",
+   "seconds": 167.218
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "print::blocks::print_pf_blocks::print_pf_blocks_each_option_adds_pages",
+   "status": "ok",
+   "seconds": 165.238
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "character_hub::tests::pcg_sidecar_a_character_with_no_money_writes_no_money_file",
+   "status": "ok",
+   "seconds": 165.141
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "character_hub::tests::pcg_sidecar_a_failed_file_write_leaves_no_half_imported_character",
+   "status": "ok",
+   "seconds": 162.888
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "print::blocks::print_pf_blocks::print_pf_blocks_every_block_heading_prints_in_layout_order",
+   "status": "ok",
+   "seconds": 152.341
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "print::blocks::print_pf_blocks::print_pf_blocks_page_one_lists_continue_on_page_two_and_no_block_leaves",
+   "status": "ok",
+   "seconds": 151.923
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "print::blocks::print_pf_blocks::print_pf_blocks_speed_prints_land_swim_fly_boxes",
+   "status": "ok",
+   "seconds": 146.297
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "character_hub::tests::pcg_sidecar_a_file_the_converter_refuses_returns_its_reason",
+   "status": "ok",
+   "seconds": 145.433
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "character_hub::tests::pcg_sidecar_a_file_the_engine_refuses_saves_nothing_and_still_reports",
+   "status": "ok",
+   "seconds": 145.277
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "print::blocks::print_pf_blocks::print_pf_blocks_skills_print_one_line_each_with_name_and_total",
+   "status": "ok",
+   "seconds": 143.085
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "print::blocks::print_pf_blocks::print_pf_blocks_notes_section_prints_only_when_ticked",
+   "status": "ok",
+   "seconds": 139.1
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "print::blocks::print_pf_blocks::print_pf_blocks_gate_stocked_set_prints_by_location",
+   "status": "ok",
+   "seconds": 135.109
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "print::blocks::print_pf_blocks::print_pf_blocks_math_pages_print_every_page_one_breakdown",
+   "status": "ok",
+   "seconds": 129.43
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "print::blocks::print_pf_blocks::print_pf_blocks_chosen_abilities_per_subtab_print_under_each_heading",
+   "status": "ok",
+   "seconds": 127.603
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "print::blocks::print_pf_blocks::print_pf_blocks_page_one_prints_totals_only",
+   "status": "ok",
+   "seconds": 127.264
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "print::blocks::print_pf_blocks::print_pf_blocks_languages_print_a_comma_list_and_write_in_lines",
+   "status": "ok",
+   "seconds": 124.401
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "print::blocks::print_pf_blocks::print_pf_blocks_page1_weapons_has_no_blank_rows",
+   "status": "ok",
+   "seconds": 124.291
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "print::blocks::print_pf_blocks::print_pf_blocks_class_features_print_in_two_columns",
+   "status": "ok",
+   "seconds": 123.182
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "print::blocks::print_pf_blocks::print_pf_blocks_feats_print_name_target_and_text",
+   "status": "ok",
+   "seconds": 121.104
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "print::blocks::print_pf_blocks::print_pf_blocks_page1_skills_alternate_rows_shaded",
+   "status": "ok",
+   "seconds": 120.895
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "print::blocks::print_pf_blocks::print_pf_blocks_page1_every_section_title_is_a_filled_box",
+   "status": "ok",
+   "seconds": 118.973
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "character_hub::tests::no_required_gear_every_market_weapon_has_an_attack_row_and_ammunition_none",
+   "status": "ok",
+   "seconds": 117.96
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "print::blocks::print_pf_blocks::print_pf_blocks_a_table_line_keeps_its_words_on_its_page",
+   "status": "ok",
+   "seconds": 117.162
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "print::blocks::print_pf_blocks::print_pf_blocks_page_one_follows_the_round_two_grid",
+   "status": "ok",
+   "seconds": 114.948
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "print::blocks::print_pf_blocks::print_pf_blocks_every_class_features_panel_row_prints_its_label_and_value",
+   "status": "ok",
+   "seconds": 107.634
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "print::blocks::print_pf_blocks::print_pf_blocks_skills_print_every_panel_row_in_one_column",
+   "status": "ok",
+   "seconds": 107.06
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "print::blocks::print_pf_blocks::print_pf_blocks_page_one_carries_no_section_title",
+   "status": "ok",
+   "seconds": 106.942
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "print::blocks::print_pf_blocks::print_pf_blocks_inventory_starts_on_a_new_page",
+   "status": "ok",
+   "seconds": 105.975
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "print::blocks::print_pf_blocks::print_pf_blocks_the_split_combat_blocks_print_the_same_values",
+   "status": "ok",
+   "seconds": 105.332
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "print::blocks::print_pf_blocks::print_pf_blocks_weapons_print_as_one_table",
+   "status": "ok",
+   "seconds": 103.604
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "print::blocks::print_pf_blocks::print_pf_blocks_conditional_bonuses_box_lists_every_conditional",
+   "status": "ok",
+   "seconds": 103.238
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "print::blocks::print_pf_blocks::print_pf_blocks_page1_speed_is_a_2x2_with_climb_dash",
+   "status": "ok",
+   "seconds": 98.531
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "print::blocks::print_pf_blocks::print_pf_blocks_spells_print_used_boxes_per_level",
+   "status": "ok",
+   "seconds": 96.107
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "print::blocks::print_pf_blocks::print_pf_blocks_armor_class_prints_every_part_from_the_engine",
+   "status": "ok",
+   "seconds": 93.758
+  },
+  {
+   "suite": "tests/market_price_census.rs [market_price_census]",
+   "test": "equipment_catalog::tests::filter_equipment_catalog_narrows_to_one_book",
+   "status": "ok",
+   "seconds": 86.872
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "print::print_golden::pf1e_letter_all",
+   "status": "ok",
+   "seconds": 85.917
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "print::print_golden::pf1e_a4_all",
+   "status": "ok",
+   "seconds": 85.794
+  },
+  {
+   "suite": "tests/market_counts.rs [market_counts]",
+   "test": "equipment_catalog::tests::filter_equipment_catalog_narrows_to_one_book",
+   "status": "ok",
+   "seconds": 82.578
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "print::blocks::print_pf_blocks::print_pf_blocks_spellbook_prints_card_entries",
+   "status": "ok",
+   "seconds": 79.431
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_operator_file",
+   "status": "ok",
+   "seconds": 74.701
+  },
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "test": "character_hub::tests::worn_vs_carried_weight_is_the_same_worn_and_carried_and_is_counted",
+   "status": "ok",
+   "seconds": 74.063
+  }
+ ]
+}

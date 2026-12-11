@@ -1,0 +1,5 @@
+run	workspace	exit	wall_s	compiling_lines	pgrep_cargo_before	sha
+before	root	0	191.6	25	0	74956f79d0
+before	desktop	0	542.6	548	0	74956f79d0
+after	root	0	0.2	0	0	74956f79d0
+after	desktop	0	19.9	1	0	74956f79d0

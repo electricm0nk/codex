@@ -217,6 +217,7 @@ fn main() -> ExitCode {
             // SD-41 E1.9 settles formula and eqmod-sum prices into `cost_gp`; one with no flat
             // `COST:` token in the closure is proven by re-running the converter's derivation.
             let mut record = record.clone();
+            record.source_row_name = base_row.split('\t').next().map(|name| name.trim().to_string());
             if cost_needs_rederivation(&record, &closure) {
                 record.settled_cost_gp = match rederived_cost(&mut pricing, &repo_root, &corpus_root, &record) {
                     Ok(price) => price,
@@ -260,6 +261,10 @@ fn main() -> ExitCode {
             "{LABEL}: {} tokens exempted under decisions.md §24 redaction across {} codex_generated_name records",
             tally.codex_generated_name_tokens_exempted,
             tally.codex_generated_name_records_exempted.len(),
+        );
+        println!(
+            "{LABEL}: {} tokens matched their corpus line with Product Identity parts redacted",
+            tally.part_redacted_tokens_exempted,
         );
     }
 

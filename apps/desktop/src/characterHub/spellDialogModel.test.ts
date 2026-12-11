@@ -4,7 +4,9 @@ import type { ClassSpellLevelsDto } from '../boundary/loadClassSpellLevels';
 import type { SpellCatalogEntryDto } from '../boundary/loadSpellCatalog';
 import {
   creationSpellDialog,
+  filterSpellRows,
   keepOfferedSpells,
+  spellFilterColumns,
   spellClassTokens,
   spellOptionsKey,
   spellPicksLeft,
@@ -224,6 +226,45 @@ function verifiesWitchAndArcanistPickFromTheirBooks() {
   }
 }
 
+// The add-spell window's filters: Level and School, their values read off the offered spell rows.
+function verifiesLevelAndSchoolFiltersListOnlyMatchingSpells() {
+  const schools = [spell('Light'), spell('Daze', { school: 'Enchantment' }), spell('Magic Missile'), spell('Sleep', { school: 'Enchantment' }), spell('Invisibility', { school: 'Illusion' }), spell('Fireball'), spell('Scorching Ray'), spell('Glitterdust', { school: 'Conjuration' })];
+  const levels = classLevels('class:wizard', { ...arcane, 'Scorching Ray': 2, Glitterdust: 2 });
+  const dialog = creationSpellDialog(
+    input({ catalog: schools, classLevels: [levels], known: [spellbook('0', 2), spellbook('1_and_higher', 14), spellbook('2_and_higher', 6), spellbook('3_and_higher', 2)] })
+  );
+  const columns = spellFilterColumns(dialog.items);
+  assertEqual(JSON.stringify(columns), JSON.stringify([
+    { label: 'Level', values: ['0', '1', '2', '3'] },
+    { label: 'School', values: ['Conjuration', 'Enchantment', 'Evocation', 'Illusion'] },
+  ]), 'the filter values are the levels and schools of the offered spells, no list of its own');
+  const shown = filterSpellRows(dialog.items, { Level: '2', School: 'Evocation' });
+  assertEqual(shown.map((item) => item.label).join(','), 'Scorching Ray', 'level 2 + Evocation lists only those');
+  assertEqual(filterSpellRows(dialog.items, { Level: '2', School: null }).map((item) => item.label).join(','), 'Invisibility,Scorching Ray,Glitterdust', 'All on School keeps every school');
+  const unschooled = creationSpellDialog(input({ catalog: [spell('Light', { school: null })], classLevels: [levels], known: [spellbook('0', 2)] }));
+  assertEqual(JSON.stringify(spellFilterColumns(unschooled.items).map((column) => column.label)), JSON.stringify(['Level']), 'a spell with no school in the data adds no School value');
+}
+
+function verifiesTheDomainFilterListsTheDomainsTheOfferedSpellsName() {
+  const domains = (...names: string[]) => names.map((domain) => ({ domain, level: 1 }));
+  const records = [
+    spell('Burning Hands', { domains: domains('Fire', 'Ash Subdomain') }),
+    spell('Protection from Evil', { school: 'Abjuration', domains: domains('Good') }),
+    spell('Command', { school: 'Enchantment', domains: [] }),
+  ];
+  const list = { 'Burning Hands': 1, 'Protection from Evil': 1, Command: 1 };
+  const inquisitorKnown = row('class_spell.apg.inquisitor.spells_known.spell_level_1', 3);
+  const dialog = creationSpellDialog(input({ catalog: records, classLevels: [classLevels('class:inquisitor', list)], known: [inquisitorKnown] }));
+  const domainColumn = spellFilterColumns(dialog.items).find((column) => column.label === 'Domain');
+  assertEqual(JSON.stringify(domainColumn?.values), JSON.stringify(['Ash Subdomain', 'Fire', 'Good']), 'the Domain values are the domains the offered records name');
+  assertEqual(filterSpellRows(dialog.items, { Domain: 'Fire' }).map((item) => item.label).join(','), 'Burning Hands', 'Domain Fire lists only the spells in it');
+  assertEqual(filterSpellRows(dialog.items, { Level: '1', Domain: 'Good' }).map((item) => item.label).join(','), 'Protection from Evil', 'Domain combines with Level');
+  const wizardDialog = creationSpellDialog(input({ catalog: records, classLevels: [classLevels('class:wizard', list)], known: [spellbook('1_and_higher', 3)] }));
+  assert(!spellFilterColumns(wizardDialog.items).some((column) => column.label === 'Domain'), 'a class with no domains gets no Domain filter');
+}
+
+verifiesTheDomainFilterListsTheDomainsTheOfferedSpellsName();
+verifiesLevelAndSchoolFiltersListOnlyMatchingSpells();
 verifiesWitchAndArcanistPickFromTheirBooks();
 verifiesHunterSkaldAlchemistAndInvestigatorGetAPicker();
 verifiesTheReloadKeyChangesWhenALevelIsAdded();

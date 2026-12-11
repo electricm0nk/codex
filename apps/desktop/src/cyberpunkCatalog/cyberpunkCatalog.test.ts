@@ -89,6 +89,7 @@ function landing(selectedRuleSet: RuleSetId): string {
         onBrowseCyberpunk: noop,
         onCampaignManager: noop,
         onDmToolkit: noop,
+        packs: [],
       })
     )
   );

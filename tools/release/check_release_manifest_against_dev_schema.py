@@ -3,7 +3,8 @@
 Validate an update-manifest.json against schemas/update/update-manifest.schema.json
 (the dev/schema-conformant shape produced by scripts/release/write_release_manifest.py),
 then re-run check_release_manifest.py's `_coherence_check` (tranche_id /
-release-notes binding) against the same manifest.
+release-notes binding) against the same manifest, with the notes the release
+pointer names (the manifest's `release_notes_path` is a label nothing reads).
 
 This shim exists because tools/release/check_release_manifest.py validates
 against the LEGACY tools/release/release-manifest.schema.json shape, not the
@@ -35,6 +36,7 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from tools.release.check_release_manifest import _coherence_check  # noqa: E402
+from tools.release.resolve_release_notes import read_pointer  # noqa: E402
 
 SCHEMA_PATH = REPO_ROOT / "schemas" / "update" / "update-manifest.schema.json"
 
@@ -65,7 +67,9 @@ def _check(manifest_path: Path) -> int:
             print(f"  - {where}: {err.message}", file=sys.stderr)
         return 2
 
-    coherence_errors = _coherence_check(REPO_ROOT, manifest, manifest_path)
+    # The notes come from the release pointer; the update file's label is a fixed legacy string.
+    notes_rel = read_pointer(REPO_ROOT).get("notes_path", "")
+    coherence_errors = _coherence_check(REPO_ROOT, manifest, manifest_path, notes_rel)
     if coherence_errors:
         for err in coherence_errors:
             print(f"FAIL  {err}", file=sys.stderr)

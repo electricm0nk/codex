@@ -1,0 +1,20 @@
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/codex_desktop-9b8110f7bdcc55a3)
+test result: ok. 1325 passed; 0 failed; 228 ignored; 0 measured; 0 filtered out; finished in 262.04s
+     Running tests/build_script_git_head.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/build_script_git_head-6011d386903ed98a)
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/every_character_root_writer_mirrors.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/every_character_root_writer_mirrors-5a86a4b4eecd1d02)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+     Running tests/market_counts.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/market_counts-f7e449d0ee547e0a)
+test result: ok. 117 passed; 0 failed; 25 ignored; 0 measured; 0 filtered out; finished in 25.18s
+     Running tests/market_price_census.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/market_price_census-12e6c53bd632cda6)
+test result: ok. 119 passed; 0 failed; 25 ignored; 0 measured; 0 filtered out; finished in 27.28s
+     Running tests/old_save_loads_unchanged.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/old_save_loads_unchanged-cb1945cad883db90)
+     Running tests/packaged_resources.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/packaged_resources-6b7409b95cf688fb)
+test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+DESKTOP_PLAIN_EXIT=0
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/codex_desktop-9b8110f7bdcc55a3)
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_pf_rogue ... FAILED
+pf_Rogue (desktop): fields compared 304, equal 76, ruled 0, differences 228
+a listed difference is no longer measured (delete its row and lower difference-count.txt): pf_Rogue	weapon.sling.damage	1d3+1	1d3
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 1540 filtered out; finished in 1532.19s
+DESKTOP_SLOW_EXIT=101

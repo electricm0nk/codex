@@ -1,0 +1,24 @@
+test print::blocks::print_pf_blocks::print_pf_blocks_weapons_print_each_attack_the_range_bands_and_the_firearm_lines has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_weapons_print_each_attack_the_range_bands_and_the_firearm_lines ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1541 filtered out; finished in 61.69s
+
+--
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+--
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+--
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 142 filtered out; finished in 0.00s
+
+--
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 144 filtered out; finished in 0.00s
+
+--
+test old_save_loads_unchanged ... ok
+test old_save_has_no_ability_selections_and_a_new_one_round_trips ... ok
+     Running tests/packaged_resources.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/packaged_resources-6b7409b95cf688fb)
+--
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+

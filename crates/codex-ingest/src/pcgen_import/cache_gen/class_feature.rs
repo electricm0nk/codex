@@ -148,7 +148,7 @@ use serde::Serialize;
 use serde_json::Value;
 
 use crate::pcgen_import::cache_gen::WiringClassIndex;
-use codex::rules_core::codex_neutral_name::{neutral_key, neutral_name};
+use codex::rules_core::codex_neutral_name::{neutral_identifier, neutral_key, neutral_name};
 use crate::pcgen_import::corpus_literal_sweep::tab_tokens;
 use codex::rules_core::pi_screening::{self, DeclaredProductIdentity, PI_BLACKLIST_TERMS};
 
@@ -663,7 +663,7 @@ fn true_class_by_key(grants_root: &Path, book: &str) -> BTreeMap<String, String>
 // that prefix is a category-label OPTION POOL ("Rage Power", "Domain",
 // "Mystery", ...) rather than a class's own name: T2a's own name for this
 // shape ("`data.class` read from the wrong place"). `MEASURE-TWICE.md`
-// (`docs/release/SD-31-corpus-closure-grind/artifacts/`) measured 8,243
+// (`docs/stc/stc-31-corpus-closure-grind/artifacts/`) measured 8,243
 // such records; this cycle's own re-derivation (cycle receipt) found the
 // corpus-wide non-dispatched population had already shrunk to 5,678 by the
 // time this cycle ran (the wave-22/23 `true_class_by_key` fix landing in
@@ -1142,7 +1142,12 @@ fn redact_concatenated_blacklist_tokens(tokens: &mut [RawToken]) -> bool {
             continue;
         }
         if pi_screening::blacklist_term_hit_including_concatenated(&t.value).is_some() {
-            t.value = codex::rules_core::shape_b_v1::REDACTED_PI_MARKER.to_string();
+            // An identifier keeps a neutral name: only the term is replaced. Prose is redacted whole.
+            t.value = if pi_screening::keeps_neutral_name(&t.key) {
+                pi_screening::replace_terms_with_neutral_key(&t.value)
+            } else {
+                codex::rules_core::shape_b_v1::REDACTED_PI_MARKER.to_string()
+            };
             any_redacted = true;
         }
     }
@@ -1162,14 +1167,14 @@ fn redact_concatenated_blacklist_tokens(tokens: &mut [RawToken]) -> bool {
 /// Never mutates the input; returns `(scrubbed_tokens, any_redacted)`.
 // `decisions.md §24b`-2, this cycle's own live finding: the shared
 // `pi_screening::PI_BLACKLIST_TERMS` (57 terms) is stale against
-// `scripts/sd32_t9_pi_review_feat_equipment.py`'s actively-amended 60-term
+// `scripts/pi_review_feat_equipment.py`'s actively-amended 60-term
 // SD-32 T9 list -- `ingest_ability.py`'s own module doc comment already
 // names this exact gap ("rather than forking a fourth copy of the stale
 // 57-term substring scan"). Found live: `adventurers_guide/
 // ag_abilities_class.lst:889`'s `ABILITY:...TYPE=MagaambyaSpellAccess` and
 // `:1086`'s `KEY:...Aldori...` both survived the shared list unredacted.
 // Widening the SHARED constant was tried and reverted this cycle: it makes
-// `tests/pi_table_sweep.rs`'s corpus-wide gate newly fail against
+// `tests/corpus_catalogs/pi_table_sweep.rs`'s corpus-wide gate newly fail against
 // `feat_gap_tables.rs`'s own already-shipped, out-of-this-cycle's-scope
 // "Aldori"/"Magaambya" prose (a pre-existing, unrelated leak this cycle
 // does not own fixing). This LOCAL supplement is scoped to exactly the
@@ -1177,7 +1182,10 @@ fn redact_concatenated_blacklist_tokens(tokens: &mut [RawToken]) -> bool {
 // without touching the shared list's broader blast radius.
 const RENAME_SCRUB_SUPPLEMENTAL_TERMS: &[&str] = &["Aldori", "Magaambya", "Magaambyan"];
 
-fn scrub_name_pi_tokens(tokens: &[RawToken], name: &str, key: &str) -> (Vec<RawToken>, bool) {
+/// `neutral` is the record's own neutral name, as (`neutral_key`, `neutral_identifier`): in a token
+/// that keeps a neutral name (`pi_screening::keeps_neutral_name`) only the restated name and the
+/// blacklist term are replaced by their neutral keys; any other token is redacted whole.
+fn scrub_name_pi_tokens(tokens: &[RawToken], name: &str, key: &str, neutral: (&str, &str)) -> (Vec<RawToken>, bool) {
     let mut needles: Vec<String> = Vec::new();
     for s in [name, key] {
         let s = s.trim();
@@ -1227,7 +1235,12 @@ fn scrub_name_pi_tokens(tokens: &[RawToken], name: &str, key: &str) -> (Vec<RawT
                 !value.is_empty() && needles.iter().any(|n| pi_screening::word_bounded_contains(&lower_value, n));
             if blacklist_hit || identity_hit {
                 any_redacted = true;
-                RawToken { key: t.key.clone(), value: codex::rules_core::shape_b_v1::REDACTED_PI_MARKER.to_string() }
+                let value = if pi_screening::keeps_neutral_name(&t.key) {
+                    pi_screening::replace_terms_with_neutral_key(&pi_screening::replace_own_name_with_neutral_key(value, &needles, neutral.0, neutral.1))
+                } else {
+                    codex::rules_core::shape_b_v1::REDACTED_PI_MARKER.to_string()
+                };
+                RawToken { key: t.key.clone(), value }
             } else {
                 t.clone()
             }
@@ -1609,7 +1622,8 @@ pub fn generate(
             ) = if name_is_pi {
                 let codex_name = neutral_name("class_feature", book, &unit.source_file, unit.source_line);
                 let codex_key = neutral_key("class_feature", book, &unit.source_file, unit.source_line);
-                let (scrubbed_tokens, extra_redacted) = scrub_name_pi_tokens(&tokens, &unit.name, &unit.key);
+                let codex_identifier = neutral_identifier("class_feature", book, &unit.source_file, unit.source_line);
+                let (scrubbed_tokens, extra_redacted) = scrub_name_pi_tokens(&tokens, &unit.name, &unit.key, (&codex_key, &codex_identifier));
                 report.name_pi_skipped += 1;
                 report.name_pi_renamed_records.push(serde_json::json!({
                     "kind": "class_feature",
@@ -2019,10 +2033,10 @@ mod tests {
             RawToken { key: "SOURCEPAGE".to_string(), value: "p.12".to_string() },
         ];
         let (scrubbed, any_redacted) =
-            scrub_name_pi_tokens(&tokens, "Ember Lance", "Exalted Boon ~ Fictional Patron ~ Ember Lance");
+            scrub_name_pi_tokens(&tokens, "Ember Lance", "Exalted Boon ~ Fictional Patron ~ Ember Lance", ("Codex-Named Unit (class_feature_x_1)", "codex_named_unit_class_feature_x_1"));
         assert!(any_redacted);
         let by_key: BTreeMap<&str, &str> = scrubbed.iter().map(|t| (t.key.as_str(), t.value.as_str())).collect();
-        assert_eq!(by_key["KEY"], codex::rules_core::shape_b_v1::REDACTED_PI_MARKER, "own key restatement must scrub");
+        assert_eq!(by_key["KEY"], "Codex-Named Unit (class_feature_x_1)", "the key restated becomes the record's own neutral key");
         assert_eq!(by_key["CATEGORY"], "Special Ability", "an ordinary token must survive untouched");
         assert_eq!(by_key["SOURCEPAGE"], "p.12");
     }
@@ -2044,9 +2058,9 @@ mod tests {
             RawToken { key: "BONUS".to_string(), value: "VAR|DomainChaosLVL|2".to_string() },
             RawToken { key: "CATEGORY".to_string(), value: "Special Ability".to_string() },
         ];
-        let (scrubbed, any_redacted) = scrub_name_pi_tokens(&tokens, "Chaos", "Domain Feature ~ Chaos");
+        let (scrubbed, any_redacted) = scrub_name_pi_tokens(&tokens, "Chaos", "Domain Feature ~ Chaos", ("Codex-Named Unit (class_feature_x_1)", "codex_named_unit_class_feature_x_1"));
         let by_key: BTreeMap<&str, &str> = scrubbed.iter().map(|t| (t.key.as_str(), t.value.as_str())).collect();
-        assert_eq!(by_key["KEY"], codex::rules_core::shape_b_v1::REDACTED_PI_MARKER, "own key restatement must still scrub");
+        assert_eq!(by_key["KEY"], "Codex-Named Unit (class_feature_x_1)", "own key restatement must still scrub");
         assert_eq!(
             by_key["BONUS"], "VAR|DomainChaosLVL|2",
             "a clean formula must survive even though its identifier coincidentally contains the generic segment \"chaos\" with no separator"
@@ -2066,7 +2080,7 @@ mod tests {
     fn scrub_name_pi_tokens_is_a_no_op_when_nothing_restates_the_identity() {
         let tokens =
             vec![RawToken { key: "CATEGORY".to_string(), value: "Special Ability".to_string() }];
-        let (scrubbed, any_redacted) = scrub_name_pi_tokens(&tokens, "Bravery", "Fighter ~ Bravery");
+        let (scrubbed, any_redacted) = scrub_name_pi_tokens(&tokens, "Bravery", "Fighter ~ Bravery", ("Codex-Named Unit (class_feature_x_1)", "codex_named_unit_class_feature_x_1"));
         assert!(!any_redacted);
         assert_eq!(scrubbed[0].value, "Special Ability");
     }
@@ -2491,9 +2505,12 @@ mod tests {
         ];
         let any_redacted = redact_concatenated_blacklist_tokens(&mut tokens);
         assert!(any_redacted);
-        assert_eq!(tokens[0].value, codex::rules_core::shape_b_v1::REDACTED_PI_MARKER, "KEY carries a word-bounded hit too");
-        assert_eq!(tokens[1].value, codex::rules_core::shape_b_v1::REDACTED_PI_MARKER);
-        assert_eq!(tokens[2].value, codex::rules_core::shape_b_v1::REDACTED_PI_MARKER);
+        // Each identifier keeps a neutral name: the term alone is replaced, by the same key in all three.
+        let term = tokens[1].value.strip_suffix("DefensiveParryLVL|0").expect("the counter keeps its own suffix").to_string();
+        assert!(term.starts_with("codex_named_unit_term_"), "{term}");
+        assert_eq!(tokens[0].value, format!("{term} Defender ~ Defensive Parry"), "KEY carries a word-bounded hit too");
+        assert_eq!(tokens[2].value, format!("VAR|{term}DefensiveParryLVL|FighterLVL"));
+        assert!(tokens.iter().all(|t| pi_screening::any_term_hit(&t.value).is_none()));
         // The unrelated CATEGORY token is untouched.
         assert_eq!(tokens[3].value, "Special Ability");
     }
@@ -2891,7 +2908,7 @@ mod tests {
     /// `corpus_class_names` parameter is actually wired, not merely
     /// accepted.
     #[test]
-    fn generate_writes_the_corpus_declared_undispatched_owner_for_the_t2a_t12_overlap() {
+    fn generate_writes_the_corpus_declared_undispatched_owner_for_a_category_label_overlap() {
         let tmp = std::env::temp_dir().join(format!("cf-generate-corpusclass-{}", std::process::id()));
         let corpus_root = tmp.join("corpus_root");
         let grants_root = tmp.join("grants_root");
@@ -3332,10 +3349,10 @@ mod tests {
         let tokens = json["data"]["raw_tokens"].as_array().unwrap();
         let bonus = tokens.iter().find(|t| t["key"].as_str() == Some("BONUS"));
         assert!(bonus.is_some(), "the nested support/ file's .MOD row must be found: {written}");
-        assert_eq!(
-            bonus.unwrap()["value"].as_str(),
-            Some(codex::rules_core::shape_b_v1::REDACTED_PI_MARKER),
-            "a real PI term (\"Aldori\") in a newly-surfaced .MOD token must still be redacted, never shipped raw: {written}"
+        let value = bonus.unwrap()["value"].as_str().unwrap();
+        assert!(
+            pi_screening::any_term_hit(value).is_none() && value.starts_with("VAR|MonkBonusFeat_codex_named_unit_term_") && value.ends_with("Style|1"),
+            "a real PI term (\"Aldori\") in a newly-surfaced .MOD token must still be redacted (replaced by its neutral key), never shipped raw: {written}"
         );
         assert_eq!(json["license"].as_str(), Some("PI-REDACTED"), "license must reflect the redaction: {written}");
 

@@ -121,6 +121,13 @@ struct Acc {
     /// pushed after the principal and label rules (like E4.1's `#race_hp`), so no existing
     /// line's id, label or value moves.
     sf_hop_pool_lines: Vec<Line>,
+    /// A firearm's misfire value (`SPROP:Misfire 1-2 (5 ft.)` -> `1-2`) and capacity (the most
+    /// shots its `CONTAINS:` row loads, `CONTAINS:1|FirearmCartridge=4` -> 4), printed as its
+    /// `Misfire` and `Capacity` stat-block lines when the record is tagged `Firearm`.
+    firearm_misfire: Option<String>,
+    firearm_capacity: Option<u32>,
+    /// A firearm's `FUMBLERANGE:` value (`FUMBLERANGE:1-2` -> `1-2`): its misfire where no `SPROP` states one.
+    firearm_fumble_range: Option<String>,
 }
 
 /// A die literal with an optional flat modifier: `"1d8"` -> `("1d8", None)`, `"1d8+2"` ->
@@ -897,6 +904,20 @@ fn repair_ability_pool_defects(classes: &BTreeMap<String, (RuleId, ClassId)>, fi
     }
 }
 
+/// STC-45 E6.10: class-level variable names the pinned oracle misspells in a `BONUS` formula, read as
+/// the name its record states. `TechnomacerLVL` (the Cache Capacitor, `scr_abilities.lst:2042`) is
+/// DEFINEd nowhere, so the oracle reads it as 0 and the capacitor never opens; its record states the
+/// technomancer's 6th, 12th and 18th level (`TechnomancerLVL`, `scr_classes.lst:159`).
+const MISSPELT_VARIABLES: [(&str, &str); 1] = [("TechnomacerLVL", "TechnomancerLVL")];
+
+fn repair_misspelt_variables(fields: &mut [String]) {
+    if let Some(formula) = fields.get_mut(2) {
+        for (wrong, right) in MISSPELT_VARIABLES {
+            *formula = formula.replace(wrong, right);
+        }
+    }
+}
+
 /// The sheet total(s) a `BONUS:<sub>|<target>` feeds, with the label words for the line.
 fn bonus_targets(ctx: &mut RecordCtx, sub: &str, target: &str) -> Result<Vec<(BonusTarget, String)>, String> {
     let t = target.trim();
@@ -1407,6 +1428,9 @@ pub fn convert_record(tree: &PinnedTree, index: &CorpusIndex, record: &RecordRef
         pool_picks: Vec::new(),
         sf_spell_hop_lines: Vec::new(),
         sf_hop_pool_lines: Vec::new(),
+        firearm_misfire: None,
+        firearm_capacity: None,
+        firearm_fumble_range: None,
     };
     // The choice id is the record's own id when it carries a CHOOSE (pre-scan so %CHOICE
     // markers before the CHOOSE token still bind).
@@ -1568,6 +1592,14 @@ pub fn convert_record(tree: &PinnedTree, index: &CorpusIndex, record: &RecordRef
     prose.append(&mut acc.special);
     for (_, segs) in acc.aspects.iter_mut() {
         prose.append(segs);
+    }
+    if acc.tags.iter().any(|tag| tag == "Firearm") {
+        if let Some(misfire) = acc.firearm_misfire.take().or(acc.firearm_fumble_range.take()) {
+            push_stat(&mut acc, "Misfire", vec![ProsePiece::Text(misfire)]);
+        }
+        if let Some(capacity) = acc.firearm_capacity.take() {
+            push_stat(&mut acc, "Capacity", vec![ProsePiece::Text(capacity.to_string())]);
+        }
     }
     prose.append(&mut acc.stat_block);
     prose.append(&mut acc.when_active);
@@ -1906,6 +1938,22 @@ fn sf_kit_base_scores(tree: &PinnedTree, value: &str) -> Option<String> {
     None
 }
 
+/// The misfire value a firearm's special property states: `Misfire 1-2 (5 ft.)` -> `1-2`,
+/// `Misfire on 1-5 (5 ft)` -> `1-5`; `None` when the words do not open with `Misfire`.
+pub fn firearm_misfire(sprop: &str) -> Option<String> {
+    let rest = sprop.trim().strip_prefix("Misfire ")?;
+    let rest = rest.strip_prefix("on ").unwrap_or(rest);
+    let value: String = rest.chars().take_while(|c| c.is_ascii_digit() || *c == '-').collect();
+    let value = value.trim_end_matches('-');
+    (!value.is_empty() && value.starts_with(|c: char| c.is_ascii_digit())).then(|| value.to_owned())
+}
+
+/// The most of any one load a `CONTAINS:` row holds (`1|FirearmBullet=1|FirearmPellet=1` -> 1,
+/// `1|FirearmCartridge=4` -> 4): a firearm's capacity. `None` when no load names a count.
+pub fn firearm_capacity(contains: &str) -> Option<u32> {
+    contains.split('|').skip(1).filter_map(|load| load.split_once('=')?.1.trim().parse::<u32>().ok()).max()
+}
+
 fn push_stat(acc: &mut Acc, label: &str, pieces: Vec<ProsePiece>) {
     if pieces.is_empty() {
         return;
@@ -2017,7 +2065,7 @@ fn convert_token(ctx: &mut RecordCtx, acc: &mut Acc, out: &mut Converted, key: &
         "KEY" | "SORTKEY" | "SOURCEPAGE" | "SOURCELONG" | "SOURCESHORT" | "SOURCEWEB" | "SOURCEDATE" | "SOURCELINK" | "KIT" | "STARTFEATS" | "LEVELSPERFEAT" | "RACETYPE"
         | "RACESUBTYPE" | "SUBRACE" | "DEITYWEAP" | "ALIGN" | "USEUNTRAINED" | "ROLE" | "NAMEOPT" | "ITYPE" | "REPLACES" | "FORMATCAT" | "ASSIGNTOALL" | "REGION" | "REMOVABLE" | "VARIANTS"
         | "INFO" | "EXCLUSIVE" | "ALLOWBASECLASS" | "EXCLASS" | "WEAPONBONUS" | "ACHECK" | "CHANGEPROF" | "ADDSPELLLEVEL" | "WT" | "COST" | "PLUS" | "ADDLEVEL" | "KEYSTAT" | "ITEM" | "EQMOD"
-        | "ALTEQMOD" | "PROFICIENCY" | "WIELD" | "CONTAINS" | "CHARGES" | "BASEITEM" | "BASEQTY" | "MODS" | "FUMBLERANGE" | "SIZE" | "LEGS" | "HANDS" | "SPELLLEVEL" | "SPELLKNOWN" | "CRMOD"
+        | "ALTEQMOD" | "PROFICIENCY" | "WIELD" | "CHARGES" | "BASEITEM" | "BASEQTY" | "MODS" | "SIZE" | "LEGS" | "HANDS" | "SPELLLEVEL" | "SPELLKNOWN" | "CRMOD"
         | "DEFINESTAT" | "STAT" | "AC" | "LEVELADJUSTMENT" | "SITUATION" | "MONSTERCLASS" | "FACTSET"
         // SD-35 AT-35-E4-001. The class-chassis and equipment-bookkeeping heads the table
         // maps `Metadata`: the class chassis / equipment record already holds each of these,
@@ -2112,6 +2160,9 @@ fn convert_token(ctx: &mut RecordCtx, acc: &mut Acc, out: &mut Converted, key: &
             acc.print = matches!(head.as_str(), "YES" | "EXPORT" | "QUALIFY" | "");
         }
         "MULT" => acc.repeatable = v.eq_ignore_ascii_case("YES"),
+        // `STACK` is not carried: the engine counts each held copy of a repeatable record (`HeldSet::copies`), as
+        // PCGen applies every `BONUS` once per association whatever `STACK` says; `STACK:NO` only refuses the same
+        // choice twice, which the pick's own target already refuses.
         "STACK" => {}
         "NAMEISPI" => {
             if v.eq_ignore_ascii_case("YES") {
@@ -2179,6 +2230,15 @@ fn convert_token(ctx: &mut RecordCtx, acc: &mut Acc, out: &mut Converted, key: &
                 acc.benefit.push(seg);
             }
         }
+        "FUMBLERANGE" => {
+            let range = v.trim();
+            acc.firearm_fumble_range = (!range.is_empty()).then(|| range.to_owned());
+        }
+        "CONTAINS" => {
+            if let Some(capacity) = firearm_capacity(v) {
+                acc.firearm_capacity = Some(capacity);
+            }
+        }
         "SPROP" | "SAB" => {
             // SD-36 Epic E engine-P2-1: a handful of source `.lst` rows double the token key
             // into the free-text value itself (`SPROP:SPROP:On command...`), so the value the
@@ -2187,6 +2247,15 @@ fn convert_token(ctx: &mut RecordCtx, acc: &mut Acc, out: &mut Converted, key: &
             // `inner_sea_intrigue:equipment_modifier:special_ability_transformative_greater_melee`
             // is the one live corpus record this fires on today.
             let v = v.strip_prefix(&format!("{key}:")).unwrap_or(v);
+            if key == "SPROP" {
+                if let Some(misfire) = firearm_misfire(v) {
+                    acc.firearm_misfire = Some(misfire);
+                } else if v.to_ascii_lowercase().contains("never misfires") {
+                    // A copy that never misfires (Pistol of the Infinite Sky) drops its base's value.
+                    acc.firearm_misfire = None;
+                    acc.firearm_fumble_range = None;
+                }
+            }
             if key == "SPROP"
                 && let Some((label, text)) = sf_modifier_stat(ctx.tree.system, &ctx.record.kind, v)
             {
@@ -2311,7 +2380,7 @@ fn convert_token(ctx: &mut RecordCtx, acc: &mut Acc, out: &mut Converted, key: &
         "NATURALATTACKS" => {
             // Row NATURALATTACKS: one Dice line per entry (name, count, die).
             //
-            // SD-36 Epic F1 rule-gap investigation (`docs/release/SD-36-consolidation/
+            // SD-36 Epic F1 rule-gap investigation (`docs/stc/stc-36-consolidation/
             // artifacts/epic-f/stage4/rule-gap-receipt.md`): the suffix used to be
             // `format!("natural{i}")` where `i` is this ONE token occurrence's own
             // `v.split('|')` position, reset to 0 every time this arm runs. A record whose
@@ -2577,6 +2646,7 @@ fn convert_token(ctx: &mut RecordCtx, acc: &mut Acc, out: &mut Converted, key: &
             let (mut fields, mut gates) = split_gates(v);
             if key == "BONUS" {
                 repair_ability_pool_defects(&ctx.index.classes, &mut fields, &mut gates);
+                repair_misspelt_variables(&mut fields);
             }
             let situational = if key == "TEMPBONUS" {
                 // Row TEMPBONUS (C16): drop the target-scope field; the line is situational.
@@ -3316,7 +3386,7 @@ mod ability_type_selector_tests {
     use super::super::closure::ClosureRow;
     use std::path::PathBuf;
 
-    fn empty_tree() -> PinnedTree {
+    pub(super) fn empty_tree() -> PinnedTree {
         PinnedTree {
             system: codex::rules_core::game_system::GameSystem::Pathfinder1e,
             root: PathBuf::new(),
@@ -3339,7 +3409,7 @@ mod ability_type_selector_tests {
         }
     }
 
-    fn record(id: &str, name: &str, category: &str, type_facet: &str) -> RecordRef {
+    pub(super) fn record(id: &str, name: &str, category: &str, type_facet: &str) -> RecordRef {
         RecordRef {
             id: id.to_string(),
             book: "book".into(),
@@ -3364,7 +3434,7 @@ mod ability_type_selector_tests {
 
     /// A corpus index holding the granting record plus the given targets, joined the same way
     /// `build_index` joins them (`(CATEGORY upper, KEY upper)` and NAME).
-    fn index_of(records: Vec<RecordRef>) -> CorpusIndex {
+    pub(super) fn index_of(records: Vec<RecordRef>) -> CorpusIndex {
         let mut index = CorpusIndex::default();
         for r in &records {
             let cat = r.category.to_ascii_uppercase();
@@ -3618,6 +3688,22 @@ mod ability_pool_defect_tests {
             .collect()
     }
 
+    /// The Cache Capacitor's progression (`scr_abilities.lst:2042`) reads `TechnomacerLVL`, DEFINEd
+    /// nowhere (0 in the oracle): it reads the technomancer's level its record states (6th, 12th, 18th).
+    #[test]
+    fn a_misspelt_class_level_variable_reads_the_class_level() {
+        let fields_of = |v: &str| {
+            let (mut fields, _) = split_gates(v);
+            repair_misspelt_variables(&mut fields);
+            fields
+        };
+        assert_eq!(
+            fields_of("VAR|CacheCapacitorProgession|(TechnomacerLVL>=6)+(TechnomacerLVL>=12)+(TechnomacerLVL>=18)")[2],
+            "(TechnomancerLVL>=6)+(TechnomancerLVL>=12)+(TechnomancerLVL>=18)"
+        );
+        assert_eq!(fields_of("VAR|Foo|TechnomancerLVL")[2], "TechnomancerLVL", "a well-spelt name is read as it is");
+    }
+
     #[test]
     fn the_three_oracle_ability_pool_defects_repair_to_their_stated_rule() {
         let s = |v: &[&str]| v.iter().map(|x| x.to_string()).collect::<Vec<_>>();
@@ -3642,5 +3728,56 @@ mod ability_pool_defect_tests {
             let lines = pool_lines(&myrm, pool);
             assert!(lines.len() == 1 && lines[0].0 == 1 && lines[0].1.contains("magus") && lines[0].1.contains(level), "Myrmidarch {pool} at magus {level}: {lines:?}");
         }
+    }
+}
+
+/// A firearm's misfire value and capacity, read from its `SPROP:` and `CONTAINS:` rows (Ultimate
+/// Combat, "Firearms"; `uc_equip_arms_armor.lst`).
+#[cfg(test)]
+mod firearm_line_tests {
+    use super::{firearm_capacity, firearm_misfire};
+
+    #[test]
+    fn firearm_misfire_reads_the_value_its_special_property_opens_with() {
+        assert_eq!(firearm_misfire("Misfire 1-2").as_deref(), Some("1-2"));
+        assert_eq!(firearm_misfire("Misfire 1 (5 ft)").as_deref(), Some("1"));
+        assert_eq!(firearm_misfire("Misfire 1-2 (10 ft); Scatter 15' cone").as_deref(), Some("1-2"));
+        assert_eq!(firearm_misfire("Misfire on 1-5 (5 ft)").as_deref(), Some("1-5"));
+        assert_eq!(firearm_misfire("Misfire 1; Only functions on low-gravity worlds.").as_deref(), Some("1"));
+        assert_eq!(firearm_misfire("Never needs to be reloaded, never misfires."), None);
+        assert_eq!(firearm_misfire("Reduces the misfire value of the affected firearm by 1 (minimum 0)."), None);
+    }
+
+    #[test]
+    fn firearm_capacity_is_the_most_of_one_load() {
+        assert_eq!(firearm_capacity("1|FirearmCartridge=4"), Some(4));
+        assert_eq!(firearm_capacity("1|FirearmBullet=1|FirearmPellet=1"), Some(1));
+        assert_eq!(firearm_capacity("1|FirearmBullet=2"), Some(2));
+        assert_eq!(firearm_capacity("25%|UNLIM"), None);
+        assert_eq!(firearm_capacity("2"), None);
+    }
+
+    fn misfire_line(tokens: &[(&str, &str)]) -> Option<String> {
+        use super::super::closure::{Closure, ClosureRow, ClosureRowKind};
+        use super::ability_type_selector_tests::{empty_tree, index_of, record};
+        let index = index_of(vec![record("book:equipment:pistol", "Pistol", "", "Weapon.Ranged.Firearm")]);
+        let closure = Closure {
+            rows: vec![ClosureRow { cite: "book/equip.lst:1".into(), row: None, tokens: tokens.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect(), kind: ClosureRowKind::Base, level_gate: None }],
+            ..Closure::default()
+        };
+        let converted = super::convert_record(&empty_tree(), &index, &index.records[0], &closure);
+        converted.rules.iter().flat_map(|rule| rule.prose.iter()).find(|seg| seg.family == super::ProseFamily::StatBlock("Misfire".into())).map(|seg| format!("{:?}", seg.pieces))
+    }
+
+    /// The Inner Sea World Guide's firearms state their misfire as `FUMBLERANGE:1` / `FUMBLERANGE:1-2`
+    /// (`iswg_equip_arms_armor.lst:25`-`28`), the token the oracle's sheet prints as `FIREARM.n.MISFIRE`;
+    /// a `Misfire` special property, where one is stated, is the value the record prints.
+    #[test]
+    fn firearm_misfire_reads_fumblerange_where_no_special_property_states_one() {
+        assert_eq!(misfire_line(&[("FUMBLERANGE", "1-2"), ("CONTAINS", "1|Firearm Bullet=1")]).as_deref(), Some(r#"[Text("1-2")]"#));
+        assert_eq!(misfire_line(&[("FUMBLERANGE", "1"), ("SPROP", "Misfire 1-3 (5 ft.)")]).as_deref(), Some(r#"[Text("1-3")]"#));
+        assert_eq!(misfire_line(&[("SPROP", "Misfire 1-3 (5 ft.)"), ("FUMBLERANGE", "1")]).as_deref(), Some(r#"[Text("1-3")]"#));
+        assert_eq!(misfire_line(&[("FUMBLERANGE", "1"), ("SPROP", "Never needs to be reloaded, never misfires.")]), None);
+        assert_eq!(misfire_line(&[("CONTAINS", "1|Firearm Bullet=1")]), None);
     }
 }

@@ -976,9 +976,14 @@ impl PinnedTree {
             out.rows.push(ClosureRow { cite: self.cite(*r), row: Some(*r), tokens, kind: ClosureRowKind::CopyBase, level_gate: None });
         }
         // Own row(s).
+        // A shipped list that omits a key its base row states is not the row's token list (an
+        // item's `SPELLS:` tokens given to a record that held none): the row is read as for a
+        // record with no list, so its bonuses, grants and prose stay.
+        let base_tokens = tokenize_row(&base_row_text).1;
+        let omits_a_base_key = |t: &[(String, String)]| base_tokens.iter().any(|(key, _)| !t.iter().any(|(k, _)| k == key));
         let own_tokens = match shipped_tokens {
-            Some(t) if !t.is_empty() => copy_own_tokens_last(t, &base_row_text, &base_identity),
-            _ => tokenize_row(&base_row_text).1,
+            Some(t) if !t.is_empty() && !omits_a_base_key(t) => copy_own_tokens_last(t, &base_row_text, &base_identity),
+            _ => base_tokens.clone(),
         };
         if let Some(r) = base_ref {
             out.own_rows.insert(r);
@@ -1329,5 +1334,22 @@ mod tests {
             1,
             "no CLASS:Winter Witch row exists anywhere in the pinned tree -- this Aligned Class row is the ONLY declarer, so it must stay indexed: {rows:?}"
         );
+    }
+
+    /// A record that holds no full token list, given only the tokens of one key (an item's
+    /// `SPELLS:` line), reads its whole base row as it did before: the list does not stand for
+    /// the row, so the row's bonuses, grants and description stay. A full shipped list still
+    /// replaces the row.
+    #[test]
+    fn a_shipped_list_that_omits_a_key_of_its_base_row_reads_the_base_row() {
+        let row = "Holy Blade\tTYPE:Weapon\tBONUS:VAR|SR|5\tSPELLS:Magic Item|TIMES=1|Dispel Magic\tDESC:A sword.";
+        let tree = tree_from_lines(vec![("cr_equip.lst", vec![row])]);
+        let own = |shipped: &[(&str, &str)]| {
+            let shipped: Vec<(String, String)> = shipped.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect();
+            tree.closure("cr_equip.lst", 1, Some(&shipped), "", "Holy Blade", None).rows[0].tokens.clone()
+        };
+        assert_eq!(own(&[("SPELLS", "Magic Item|TIMES=1|Dispel Magic")]), tokenize_row(row).1);
+        let full = [("TYPE", "Weapon"), ("BONUS", "VAR|SR|5"), ("SPELLS", "Magic Item|TIMES=1|Dispel Magic"), ("DESC", "[redacted PI]")];
+        assert_eq!(own(&full), full.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect::<Vec<_>>());
     }
 }

@@ -1,0 +1,27 @@
+   Compiling codex-desktop v0.44.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc44-tests/apps/desktop/src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 56.13s
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc44-tests/debug/deps/codex_desktop-307d442c085f8a7f)
+
+running 7 tests
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_ledger_names_only_the_samples ... ok
+pf_goldielocks (desktop): fields compared 1, equal 0, explained 1
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_pf_goldielocks ... ok
+test character_hub::import_operator_file::import_operator_file_held_list has been running for over 60 seconds
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_operator_file has been running for over 60 seconds
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_pf_cleric has been running for over 60 seconds
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_pf_paladin has been running for over 60 seconds
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_pf_rogue has been running for over 60 seconds
+pf_Rogue (desktop): fields compared 49, equal 42, explained 7
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_pf_rogue ... ok
+pf_Cleric (desktop): fields compared 45, equal 41, explained 4
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_pf_cleric ... ok
+pf_Paladin (desktop): fields compared 47, equal 43, explained 4
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_pf_paladin ... ok
+operator app: held rows 90, stacks on the wire 90, stacks listed 90, pieces wire 333 rows 333, custom names 27 shown 27, rows of 84 1
+test character_hub::import_operator_file::import_operator_file_held_list ... ok
+operator (desktop): fields compared 49, equal 21, explained 28
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_operator_file ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 1500 filtered out; finished in 153.37s
+
+exit 0

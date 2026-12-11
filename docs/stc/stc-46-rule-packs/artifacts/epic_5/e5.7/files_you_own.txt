@@ -1,0 +1,19 @@
+ui-smoke (0)
+registrations (1)
+  apps/desktop/src-tauri/src/main.rs
+boundary (0)
+producers (0)
+tests (0)
+callers (3)
+  apps/desktop/src-tauri/src/packs/github.rs
+  apps/desktop/src-tauri/src/packs/key.rs
+  apps/desktop/src/packs/packStore.ts
+docs (7)
+  docs/stc/stc-46-rule-packs/artifacts/cycle_0/workflow.js
+  docs/stc/stc-46-rule-packs/artifacts/epic_5/E5.3_cycle_receipt.md
+  docs/stc/stc-46-rule-packs/artifacts/epic_5/E5.4_cycle_receipt.md
+  docs/stc/stc-46-rule-packs/artifacts/epic_5/E5.5_cycle_receipt.md
+  docs/stc/stc-46-rule-packs/artifacts/epic_5/E5.MC_cycle_receipt.md
+  docs/stc/stc-46-rule-packs/artifacts/epic_5/e5.4/red_test.txt
+  docs/stc/stc-46-rule-packs/epic-breakdown.md
+total files: 11

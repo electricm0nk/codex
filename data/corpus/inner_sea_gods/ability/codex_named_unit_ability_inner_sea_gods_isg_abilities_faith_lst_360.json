@@ -8,7 +8,7 @@
     "raw_tokens": [
       {
         "key": "KEY",
-        "value": "[redacted PI]"
+        "value": "Codex-Named Unit (ability_inner_sea_gods_isg_abilities_faith_lst_360)"
       },
       {
         "key": "NAMEISPI",
@@ -36,7 +36,7 @@
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Internal|AUTOMATIC|Codex-Named Unit (ability_inner_sea_gods_isg_abilities_faith_lst_360) ~ Wicked Claws|PREVARGTEQ:SentinelBoonLVL,6"
       },
       {
         "key": "ASPECT",

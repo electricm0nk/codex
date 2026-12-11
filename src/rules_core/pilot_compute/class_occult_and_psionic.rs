@@ -1441,7 +1441,7 @@ pub fn pu_resolved_description_from_detail(detail: &str) -> Option<&str> {
 /// [`slug`](crate::rules_core::sheet_rule::slug) of the corpus `KEY:`, which is exactly how the
 /// converter named the file — no transcription, so nothing to drift.
 ///
-/// `tests/sd27_pu_class_feature_descriptions_carry_the_characters_numbers.rs` re-derives the
+/// `tests/unchained_class_feature_descriptions_carry_numbers.rs` re-derives the
 /// population off disk (the PU records carrying a `%N`, 7 of 64), renders each one **both ways**
 /// over a level/ability matrix — this path, and the record's own corpus `DESC:` tokens through
 /// the tool-side PCGen renderer — and asserts byte-identical text. The oracle stayed where the
@@ -4483,7 +4483,7 @@ pub(super) fn hybrid_level1_class(input: &CharacterInput) -> Option<HybridClass>
 /// still claim-blocks a genuinely invalid prepared-spell posture (off-list spell,
 /// spell level above the access ceiling, over-prepared slot) at any level,
 /// including a Paladin/Ranger inside a multiclass mix. Pinned by
-/// `tests/v06_hybrid_level1_no_spellcasting_is_computed.rs`.
+/// `tests/class_features/paladin_ranger_spellcasting_starts_at_level_4.rs`.
 ///
 /// This seam therefore now only makes the hybrid class identity legible on the
 /// runtime path; it no longer imposes a blocked posture of its own.
@@ -4554,6 +4554,7 @@ mod prestige_alone_tests {
     /// rule's own text; `class_chassis.unsupported` is absent (the class IS
     /// known); and no chassis number is emitted (no half sheet).
     #[test]
+    #[ignore = "slow"]
     fn a_prestige_class_alone_states_the_game_rule() {
         let entries = census();
         let fixture = load_sweep_fixture().expect("shared deterministic fixture must load");

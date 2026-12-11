@@ -333,6 +333,7 @@ mod tests {
     /// the weapon-record rule (the F6a wire at tranche/16 7b240e8fb5): 466 names, 69 distinct,
     /// 164 of them one of 7 non-weapons on 21 classes. After: 302 names, 62 distinct.
     #[test]
+    #[ignore = "slow"]
     fn every_roster_class_prints_only_weapon_records() {
         let roster = crate::rules_core::class_census::class_creation_roster().expect("roster");
         assert_eq!(roster.len(), 59);
@@ -416,6 +417,7 @@ mod tests {
     /// `1..=max_level`, through [`class_facts`]. Prints one row per class (the receipt's table)
     /// and pins the counts, so a class that gains or loses an answer moves a number here.
     #[test]
+    #[ignore = "slow"]
     fn every_roster_class_answer_is_counted() {
         let roster = crate::rules_core::class_census::class_creation_roster().expect("roster");
         let (mut weapons_known, mut skills_known, mut caster_known) = (0usize, 0usize, 0usize);

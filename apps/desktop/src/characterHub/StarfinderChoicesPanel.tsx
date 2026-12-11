@@ -14,6 +14,7 @@ import {
   removeGearAt,
   removeModifierAt,
   removeSpell,
+  setClassPick,
   setFeatPick,
   setGearEquipped,
 } from './starfinderChoicesModel';
@@ -68,6 +69,19 @@ export function StarfinderChoicesPanel(props: {
 
   return (
     <div data-testid="sf-choices">
+      {preview.classSlots.length > 0 ? (
+        <div style={SECTION_STYLE}>
+          <p style={{ fontWeight: 700, margin: '0 0 0.3rem' }}>Class, race and theme choices</p>
+          {preview.classSlots.map((slot) => (
+            <SlotPicker
+              key={slot.slotId}
+              slot={slot}
+              chosen={picksForSlot(choices.classPicks ?? [], slot.slotId)}
+              onChange={(position, optionId) => onChange(setClassPick(choices, slot, position, optionId))}
+            />
+          ))}
+        </div>
+      ) : null}
       <div style={SECTION_STYLE}>
         <p style={{ fontWeight: 700, margin: '0 0 0.3rem' }}>Feats</p>
         {preview.featRules.map((line) => (

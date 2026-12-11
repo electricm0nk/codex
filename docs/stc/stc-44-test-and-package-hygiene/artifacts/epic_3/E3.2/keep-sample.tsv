@@ -1,0 +1,62 @@
+path	assert_tokens	screen_flags	second_reader	note
+tests/sd35_class_feature_catalogs_read_converted_prose.rs	5	-	UPHELD	UPHELD (screen only, not read end to end): asserts, no #[ignore], no skip path, no package path.
+apps/desktop/src-tauri/src/sf_drone_print.rs	20	-	UPHELD	UPHELD (screen only, not read end to end): asserts, no #[ignore], no skip path, no package path.
+tests/sd13_progression/fighter_level5.rs	33	-	UPHELD	UPHELD (screen only, not read end to end): asserts, no #[ignore], no skip path, no package path.
+apps/desktop/scripts/ui-smoke/lib/rowSelection.test.mjs	15	-	UPHELD	UPHELD (screen only, not read end to end): asserts, no #[ignore], no skip path, no package path.
+src/rules_core/rules_catalog/crb/bard_spell_list.rs	17	-	UPHELD	UPHELD (screen only, not read end to end): asserts, no #[ignore], no skip path, no package path.
+crates/codex-ingest/src/pcgen_import/cache_gen/feat_gap.rs	21	SKIP	UPHELD	UPHELD (verdict read): 14 unit tests of a live generator; the skip is one real-corpus test.
+apps/desktop/src-tauri/src/stub_adapter.rs	13	-	UPHELD	UPHELD (verdict read): StubAdapter is built for unknown ids in rule_system_adapter.rs; the tests check its error.
+apps/desktop/src/settings/printSections.test.ts	14	-	UPHELD	UPHELD (screen only, not read end to end): asserts, no #[ignore], no skip path, no package path.
+apps/desktop/src-tauri/src/ui_probe.rs	21	-	UPHELD	UPHELD (verdict read): dev-only sink used by the ui-smoke harness.
+src/rules_core/rules_data_package.rs	49	PKGPATH	UPHELD	UPHELD (screen only, not read end to end): flags are skip or package-path lines inside a suite that asserts.
+apps/desktop/src/settings/featPickerPreference.test.ts	9	-	UPHELD	UPHELD (screen only, not read end to end): asserts, no #[ignore], no skip path, no package path.
+apps/desktop/src-tauri/src/character_hub.rs	3243	IGNORE,SKIP,PKGPATH	UPHELD	UPHELD (screen): the ignore, skip and package-path hits are single tests in a file of live tests.
+scripts/tests/test_shape_ledger.py	128	-	UPHELD	UPHELD (screen only, not read end to end): asserts, no #[ignore], no skip path, no package path.
+scripts/tests/test_ingest_ability_raw_tokens_pi_screen.py	12	-	UPHELD	UPHELD (screen only, not read end to end): asserts, no #[ignore], no skip path, no package path.
+apps/desktop/src-tauri/src/sf_adapter.rs	182	IGNORE,PKGPATH	UPHELD	UPHELD (screen): the ignore and package-path hits are single tests in a file of live tests.
+apps/desktop/src-tauri/src/rule_system_adapter.rs	35	PKGPATH	UPHELD	UPHELD (screen only, not read end to end): flags are skip or package-path lines inside a suite that asserts.
+scripts/tests/test_missing_engine_tables.py	24	-	UPHELD	UPHELD (verdict read): tests a script that scripts/verify.sh runs.
+apps/desktop/src-tauri/src/corpus_ingest_diagnostic.rs	73	SKIP	UPHELD	UPHELD (verdict read; git grep main.rs): a registered Tauri command, not a one-off diagnosis.
+scripts/tests/test_pi_key_rawtokens_defect1_regen.py	21	-	UPHELD	UPHELD (verdict read): reads 4 shipped corpus records that still exist; a live regression guard.
+apps/desktop/src-tauri/src/cpr_improve.rs	275	-	UPHELD	UPHELD (screen only, not read end to end): asserts, no #[ignore], no skip path, no package path.
+tests/sd18_widening/bard_level16.rs	21	-	UPHELD	UPHELD (screen only, not read end to end): asserts, no #[ignore], no skip path, no package path.
+apps/desktop/src-tauri/src/cpr_creation.rs	275	-	UPHELD	UPHELD (screen only, not read end to end): asserts, no #[ignore], no skip path, no package path.
+apps/desktop/src/settings/communityTheme.test.ts	5	-	UPHELD	UPHELD (screen only, not read end to end): asserts, no #[ignore], no skip path, no package path.
+src/rules_core/description_completion.rs	23	-	UPHELD	UPHELD (screen only, not read end to end): asserts, no #[ignore], no skip path, no package path.
+apps/desktop/src-tauri/src/class_feature_feat_bridge.rs	39	-	UPHELD	UPHELD (screen only, not read end to end): asserts, no #[ignore], no skip path, no package path.
+scripts/tests/test_sd32_t9_pi_normalization_and_inheritance.py	31	-	UPHELD	UPHELD (screen only, not read end to end): asserts, no #[ignore], no skip path, no package path.
+tests/worn_vs_carried.rs	78	PKGPATH	UPHELD	UPHELD (screen only, not read end to end): flags are skip or package-path lines inside a suite that asserts.
+apps/desktop/src-tauri/src/import_writes_equipment_sets.rs	43	SKIP	UPHELD	UPHELD (screen only, not read end to end): flags are skip or package-path lines inside a suite that asserts.
+tests/sd13_progression/barbarian_level2.rs	30	-	UPHELD	UPHELD (screen only, not read end to end): asserts, no #[ignore], no skip path, no package path.
+scripts/tests/test_ingest_generic_kind.py	23	-	UPHELD	UPHELD (screen only, not read end to end): asserts, no #[ignore], no skip path, no package path.
+apps/desktop/src/testerWorkbench/status/createWorkbenchStatus.test.ts	17	-	UPHELD	UPHELD (screen only, not read end to end): asserts, no #[ignore], no skip path, no package path.
+apps/desktop/scripts/ui-smoke/lib/commandChannel.test.mjs	11	-	UPHELD	UPHELD (screen only, not read end to end): asserts, no #[ignore], no skip path, no package path.
+src/rules_core/pilot_compute/race_seams.rs	120	PKGPATH	UPHELD	UPHELD (screen only, not read end to end): flags are skip or package-path lines inside a suite that asserts.
+apps/desktop/src-tauri/src/print/print_proof.rs	12	-	BORDERLINE	BORDERLINE, stays KEEP (read): as a test it returns at once without PRINT_PROOF_OUT and cannot fail, so (c) fits the test; but it is the only way to write the proof PDFs, a tool whose job is not done. A bin or example is the fit, which is a move, not a delete.
+tests/sd20_contract_skill_wiring.rs	29	-	UPHELD	UPHELD (screen only, not read end to end): asserts, no #[ignore], no skip path, no package path.
+crates/codex-ingest/src/pcgen_import/sheet_rule/pool_link.rs	14	-	UPHELD	UPHELD (screen only, not read end to end): asserts, no #[ignore], no skip path, no package path.
+apps/desktop/src-tauri/src/companion_pool_catalog.rs	52	-	UPHELD	UPHELD (screen only, not read end to end): asserts, no #[ignore], no skip path, no package path.
+tests/sd13_progression/monk_level3.rs	25	-	UPHELD	UPHELD (screen only, not read end to end): asserts, no #[ignore], no skip path, no package path.
+scripts/tests/test_declared_pi_shipping_defect2_regen.py	3	-	UPHELD	UPHELD (verdict read): fails if the 28 old PI-named records return; a live regression guard.
+apps/desktop/src-tauri/src/race_trait_picker.rs	194	-	UPHELD	UPHELD (screen only, not read end to end): asserts, no #[ignore], no skip path, no package path.
+crates/codex-ingest/tests/sd26_parity_report.rs	22	-	UPHELD	UPHELD (screen only, not read end to end): asserts, no #[ignore], no skip path, no package path.
+apps/desktop/src-tauri/src/sf_choices.rs	66	PKGPATH	UPHELD	UPHELD (screen only, not read end to end): flags are skip or package-path lines inside a suite that asserts.
+apps/desktop/src-tauri/src/sf_sheet_print.rs	81	PKGPATH	UPHELD	UPHELD (screen only, not read end to end): flags are skip or package-path lines inside a suite that asserts.
+tests/sd13_paladin_spell_save_dcs.rs	17	-	UPHELD	UPHELD (screen only, not read end to end): asserts, no #[ignore], no skip path, no package path.
+tests/no_baked_manifest_dir_in_production.rs	1	-	UPHELD	UPHELD (verdict read): one assertion, a live guard over production source.
+tests/sd18_widening/cleric_level15.rs	18	-	UPHELD	UPHELD (screen only, not read end to end): asserts, no #[ignore], no skip path, no package path.
+crates/codex-ingest/src/bin/restamp_wiring_class.rs	18	SKIP,PKGPATH	UPHELD	UPHELD (verdict read): tests the restamp pass that still exists.
+tests/sd34_wave51_racial_sla_catalog_matches_the_corpus.rs	20	-	UPHELD	UPHELD (screen only, not read end to end): asserts, no #[ignore], no skip path, no package path.
+crates/codex-ingest/tests/sd17_b_monster_stat_block.rs	241	IGNORE,PKGPATH	UPHELD	UPHELD, noted (read): all 7 tests are #[ignore] (PCGEN_CORPUS_ROOT) and no gate runs ignored tests, so it never runs today; it is the only outside-src check of parse_monster_stat_block_entries. Unchecked behaviour, not a done job.
+crates/codex-ingest/src/pcgen_import/equipment_types.rs	12	-	UPHELD	UPHELD (screen only, not read end to end): asserts, no #[ignore], no skip path, no package path.
+apps/desktop/src-tauri/src/report_api.rs	28	-	UPHELD	UPHELD (screen only, not read end to end): asserts, no #[ignore], no skip path, no package path.
+src/rules_core/pilot_compute/companion.rs	44	-	UPHELD	UPHELD (screen only, not read end to end): asserts, no #[ignore], no skip path, no package path.
+apps/desktop/src-tauri/src/spell_catalog.rs	115	-	UPHELD	UPHELD (screen only, not read end to end): asserts, no #[ignore], no skip path, no package path.
+crates/codex-ingest/src/pcgen_import/race_trait_tokens.rs	53	-	UPHELD	UPHELD (screen only, not read end to end): asserts, no #[ignore], no skip path, no package path.
+crates/codex-ingest/src/pcgen_import/lst_parser/equipment.rs	43	SKIP	UPHELD	UPHELD (screen only, not read end to end): flags are skip or package-path lines inside a suite that asserts.
+crates/codex-ingest/src/pcgen_import/equipment_bonus_reader.rs	15	-	UPHELD	UPHELD (screen only, not read end to end): asserts, no #[ignore], no skip path, no package path.
+tests/sd13_fighter_favored_class_bonus_choice.rs	15	-	UPHELD	UPHELD (screen only, not read end to end): asserts, no #[ignore], no skip path, no package path.
+apps/desktop/src-tauri/src/characterHub/recomputeCharacter.rs	39	-	UPHELD	UPHELD (screen only, not read end to end): asserts, no #[ignore], no skip path, no package path.
+apps/desktop/src-tauri/src/authoring_workbench.rs	49	IGNORE	UPHELD	UPHELD (verdict read; ignore count): 1 of 11 tests is #[ignore].
+apps/desktop/src-tauri/src/reference_library_catalog.rs	33	-	UPHELD	UPHELD (screen only, not read end to end): asserts, no #[ignore], no skip path, no package path.
+crates/codex-ingest/tests/class_records_and_closure_attestation.rs	34	-	UPHELD	UPHELD (screen only, not read end to end): asserts, no #[ignore], no skip path, no package path.

@@ -9,8 +9,7 @@
 )]
 
 use crate::rules_core::rules_catalog::RuleSetId;
-/// The full 9-school PF1 spell-school enum (SD-24 criterion 6.2 widened
-/// this from the 4-school bootstrap subset — `Universal` does not appear
+/// The full 9-school PF1 spell-school enum (field completion widened this from the 4-school bootstrap subset — `Universal` does not appear
 /// in `acg_spells` today but is included for parity with
 /// `rules_catalog::crb::spell_list::Pf1SchoolId`, which this mirrors).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, serde::Serialize, serde::Deserialize)]
@@ -88,10 +87,18 @@ pub struct SpellListEntry {
     /// records, which carry neither tag) the level encoded in the
     /// record's own roman-numeral name suffix.
     pub level: u8,
-    /// Full corpus spell text (SD-24 criterion 6.5) -- see this module's
+    /// Full corpus spell text (field completion) -- see this module's
     /// doc comment for why ACG's base record already carries the full
     /// text, unlike CRB.
     pub description: &'static str,
+    /// The record's `DOMAINS:` entries (see `crb::spell_list::SpellDomainLevel`). Empty, and
+    /// absent from the package row, for a record with no `DOMAINS:` token.
+    #[serde(
+        default,
+        skip_serializing_if = "<[_]>::is_empty",
+        deserialize_with = "crate::rules_core::rules_data_package::leak_slice"
+    )]
+    pub domains: &'static [crate::rules_core::rules_catalog::crb::spell_list::SpellDomainLevel],
 }
 pub static SPELL_LIST: crate::rules_core::rules_catalog::Table<SpellListEntry> =
     crate::rules_core::rules_catalog::Table::new("acg/spell_list/SPELL_LIST");

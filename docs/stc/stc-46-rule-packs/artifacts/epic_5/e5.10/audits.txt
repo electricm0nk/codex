@@ -1,0 +1,17 @@
+# rerun on rebased HEAD fffc6e2524, card base 6083cf889a
+# Identifier audit (card range)
+OK_NO_BUNDLE_TAGS
+# Identifier audit (merge-base with develop)
+hits on whole tranche diff: 0
+# four-check (card range)
+OK_NO_TOKENS
+OK_NO_NOOP_HANDLERS
+OK_NO_MOCK_LEAKS
+OK_NO_WOULD_STRINGS
+# four-check tokens on driver.sh + test (outside the glob)
+OK_CARD_CLEAN
+# push guard
+name-terms: stdin 308 lines, 0 hits
+push-guard exit=0
+# package name guard
+package_name_guard exit=0

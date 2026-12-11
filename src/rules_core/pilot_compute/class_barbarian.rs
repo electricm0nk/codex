@@ -1648,7 +1648,7 @@ pub(super) fn unmet_bloodrager_known_spell_conditions(input: &CharacterInput, le
         if *count == 0 {
             continue;
         }
-        let cap = known_table[index];
+        let cap = known_table[index] + granted_spells_known(input, BLOODRAGER_CLASS_ID, index + 1);
         if *count > cap {
             unmet.push(format!(
                 "spell level {} over-known: {count} distinct spells known but only {cap} slots \
@@ -1747,7 +1747,7 @@ pub(super) fn ground_bloodrager_spell_tables(
             continue;
         }
         explanations.push(ComputationExplanation {
-            id: format!("class_spell.acg.bloodrager.spells_per_day.spell_level_{spell_level}"),
+            id: format!("class_spell.acg.bloodrager.base_spells_per_day.spell_level_{spell_level}"),
             value: *slots,
             detail: format!(
                 "Bloodrager level {level} spells per day at spell level {spell_level}: {slots}, \
@@ -3666,7 +3666,7 @@ mod raging_climber_and_swimmer_tests {
         let (climb, swim) = climb_and_swim(&input);
         // Fighter's own golden Climb/Swim total (rank 1 + Strength +4 +
         // class-skill bonus +3 + Chain Shirt ACP -2 = 6, matching
-        // ge06_pilot_selected_skill_modifiers.rs's own golden value) must be
+        // pilot_selected_skill_modifiers.rs's own golden value) must be
         // unaffected by a stray Barbarian/Skald rage activation.
         assert_eq!(climb, 6, "a Fighter's Climb total must never be inflated by a spoofed rage activation");
         assert_eq!(swim, 6, "a Fighter's Swim total must never be inflated by a spoofed rage activation");

@@ -1,0 +1,13 @@
+run_tests.sh: running here (no guest configured)
+
+> codex@0.46.0 typecheck
+> tsc --noEmit
+
+
+> codex@0.46.0 test
+> node scripts/run-tests.mjs packs
+
+PacksPanel.test.ts: all assertions passed
+PASS src/packs/PacksPanel.test.ts
+
+1/1 test files passed.

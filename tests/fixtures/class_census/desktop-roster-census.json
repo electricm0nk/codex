@@ -1,0 +1,555 @@
+{
+  "roster_offered": 59,
+  "classes": [
+    {
+      "class_id": "class:adept",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:aegis",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:alchemist",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:antipaladin",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:arcanist",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:aristocrat",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:barbarian",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:bard",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:bloodrager",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:brawler",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:cavalier",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:cleric",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:commoner",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:cryptic",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:dread",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:druid",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:ex_antipaladin",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:ex_barbarian",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:ex_inquisitor",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:ex_paladin",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:expert",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:fighter",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:gunslinger",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:hunter",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:inquisitor",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:investigator",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:kineticist",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:magus",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:marksman",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:medium",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:mesmerist",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:monk",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:ninja",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:occultist",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:oracle",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:paladin",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:psion",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:psychic",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:psychic_warrior",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:ranger",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:rogue",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:samurai",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:shaman",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:shifter",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:skald",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:slayer",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:sorcerer",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:soulknife",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:spiritualist",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:summoner",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:swashbuckler",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:tactician",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:unchained_barbarian",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:unchained_monk",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:unchained_rogue",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:unchained_summoner",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:vigilante",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:vitalist",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:warpriest",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:warrior",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:wilder",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:witch",
+      "in_desktop_roster": true
+    },
+    {
+      "class_id": "class:wizard",
+      "in_desktop_roster": true
+    }
+  ],
+  "prestige": [
+    {
+      "class_id": "class:adaptive_warrior",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:aldori_swordlord",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:arcane_archer",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:arcane_trickster",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:argent_dramaturge",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:asavir",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:aspis_agent",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:assassin",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:battle_herald",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:bellflower_tiller",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:body_snatcher",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:cerebremancer",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:cyphermage",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:dark_tempest",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:death_slayer",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:demoniac",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:diabolist",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:divine_scion",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:dragon_disciple",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:duelist",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:eldritch_knight",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:elocater",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:enchanting_courtesan",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:evangelist",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:exalted",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:golden_legionnaire",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:gray_corsair",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:harrower",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:hellknight",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:hellknight_signifer",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:holy_vindicator",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:horizon_walker",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:lantern_bearer",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:lion_blade",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:loremaster",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:low_templar",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:magaambyan_arcanist",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:mammoth_rider",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:master_chymist",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:master_spy",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:metaforge",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:metamind",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:metamorph",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:mystic_archer",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:mystic_theurge",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:nature_warden",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:pathfinder_chronicler",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:pathfinder_delver",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:pathfinder_savant",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:phrenic_slayer",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:psicrystal_imprinter",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:psion_uncarnate",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:psychic_fist",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:pure_legion_enforcer",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:pyrokineticist",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:rage_prophet",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:red_mantis_assassin",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:rivethun_emissary",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:sanguine_angel",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:sentinel",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:shadowdancer",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:sighted_seeker",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:soul_archer",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:stalwart_defender",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:steel_falcon",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:storm_kindler",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:student_of_perfection",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:student_of_war",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:telekinetic_weaponmaster",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:thrallherd",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:twilight_talon",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:ulfen_guard",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:war_mind",
+      "in_desktop_roster": false
+    },
+    {
+      "class_id": "class:westcrown_devil",
+      "in_desktop_roster": false
+    }
+  ]
+}

@@ -16,6 +16,7 @@ mod core;
 mod extras;
 mod feats;
 mod gear;
+pub(crate) mod markdown;
 mod math;
 mod notes;
 mod progression;
@@ -24,7 +25,7 @@ mod skills;
 mod spells;
 
 pub(crate) use abilities::chosen_abilities_at_root;
-pub use abilities::{chosen_abilities, ChosenAbilities};
+pub use abilities::{chosen_abilities, pick_counts, ChosenAbilities};
 pub use bio_notes::bio_notes;
 pub use core::{abilities, armor_class, attack, character_details, conditional_bonuses, languages, name_campaign, portrait, resistances, saves, speed, square_block};
 pub use extras::{custom, pets};
@@ -76,6 +77,20 @@ impl SheetSources<'_> {
         self.explanation(id).map(derivation).into_iter().collect()
     }
 
+    /// The Custom tab's grants to `target`, each its amount and note, as steps of the derivation of the
+    /// number it changes: the saved grant as it is, never a sum.
+    pub(crate) fn grant_steps(&self, target: &str) -> Vec<Derivation> {
+        self.custom
+            .grants
+            .iter()
+            .filter(|grant| grant.target == target)
+            .map(|grant| Derivation {
+                source: format!("the Custom tab grant {} {:+}", grant.label, grant.value),
+                detail: if grant.reason.trim().is_empty() { "(no note)".to_owned() } else { grant.reason.trim().to_owned() },
+            })
+            .collect()
+    }
+
     /// The override tags on a record of `kind` held by `id`, in the words the sheet's tag prints.
     pub(crate) fn override_tags(&self, kind: AdmittedKind, id: &str) -> Vec<String> {
         self.loaded
@@ -101,11 +116,9 @@ pub(crate) fn override_tag(flag: OverrideFlag) -> String {
         OverrideFlag::SpellsOutsideClassList => "Spells outside the class list or level",
         OverrideFlag::ArmorWithoutProficiency => "Armor and shields without proficiency",
         OverrideFlag::IgnoreSlotLimits => "Ignore body slot limits",
-        OverrideFlag::IgnoreFeatBudget => "Ignore the feat budget",
         OverrideFlag::IgnoreAlignmentRestrictions => "Ignore alignment restrictions",
         OverrideFlag::IgnoreEncumbrance => "Ignore encumbrance",
         OverrideFlag::AbilitiesWithoutPrerequisites => "Abilities without prerequisites",
-        OverrideFlag::IgnoreAbilityBudget => "Ignore the ability budget",
     };
     format!("Override: {label}")
 }

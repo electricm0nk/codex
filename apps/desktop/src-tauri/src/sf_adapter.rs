@@ -1,5 +1,5 @@
 //! `StarfinderAdapter` — the Starfinder 1e `RuleSystemAdapter` (SD-37 E4.6,
-//! `docs/release/SD-37-starfinder-1e/epic-breakdown.md` Epic E4).
+//! `docs/stc/stc-37-starfinder-1e/epic-breakdown.md` Epic E4).
 //!
 //! # The id
 //!
@@ -45,10 +45,14 @@ use codex::rules_core::level_up::LevelUpPlan;
 use codex::rules_core::pilot_compute::sf_abilities;
 use codex::rules_core::pilot_compute::sf_attack::{self, SfAttacks};
 use codex::rules_core::pilot_compute::sf_chassis::{
-    self, ability_modifier, SfChassis, SfChassisBuild, SfChassisRefusal, SfTerm, SfTotal,
+    self, ability_modifier, SfChassis, SfChassisRefusal, SfTerm, SfTotal,
 };
-use codex::rules_core::pilot_compute::sf_defense::{self, SfBuild, SfDefense};
-use codex::rules_core::pilot_compute::sf_loadout::{self, SfCarried, SfLoadout};
+use codex::rules_core::pilot_compute::sf_defense::{self, SfDefense};
+use codex::rules_core::pilot_compute::sf_loadout::{self, SfCarried};
+// The saved character's build is read in the engine, where the ability budget reads it too.
+pub use codex::rules_core::pilot_compute::sf_loadout::{build_from_input, MARKET_CREDITS_CHOICE};
+#[cfg(test)]
+use codex::rules_core::pilot_compute::sf_loadout::REFUSED_TWO_ARMORS;
 use codex::rules_core::pilot_compute::sf_skills::{self, SfSkills};
 use codex::rules_core::pilot_compute::sf_spells::{self, SfSpellcasting};
 use codex::rules_core::pilot_compute::{
@@ -79,16 +83,9 @@ use crate::sf_catalog::{MarketShellCopyDto, MarketShellOutcome, MarketShellReque
 pub const STARFINDER_RULE_SYSTEM_ID: &str = GameSystem::Starfinder1e.id();
 
 pub const REFUSED_PACKAGE_MISSING: &str = "sf_adapter.package_missing";
-pub const REFUSED_TWO_THEMES: &str = "sf_adapter.two_themes";
-pub const REFUSED_TWO_ARMORS: &str = "sf_adapter.two_armors";
-pub const REFUSED_KEY_ABILITY_CHOICE: &str = "sf_adapter.key_ability_choice";
 pub const REFUSED_NOT_STARFINDER: &str = "sf_adapter.not_a_starfinder_character";
-pub const REFUSED_MARKET_CREDITS: &str = "sf_adapter.market_credits";
 /// The Market's money label on this system.
 pub const MARKET_CURRENCY: &str = "credits";
-/// The `selected_choices` set holding the credits the price modes moved ([`SfLoadout::credits_adjustment`]):
-/// the engine derives Credits remaining from the items held, so what a sale lost must be saved.
-pub const MARKET_CREDITS_CHOICE: &str = "market.credits_adjustment";
 
 const SRD_BULK: &str = "SRD Bulk Limits (https://www.aonsrd.com/Equipment.aspx)";
 const SRD_CONDITIONS: &str = "SRD Conditions: Encumbered, Overburdened (https://www.aonsrd.com/Rules.aspx?ID=165)";
@@ -122,132 +119,6 @@ pub(crate) fn package() -> Result<&'static SheetRulePackage, SfChassisRefusal> {
             ),
         )
     })
-}
-
-/// `STR`, `Dex`, `Strength` -> the ability.
-fn parse_ability(option: &str) -> Option<Ability> {
-    match option.trim().to_ascii_uppercase().as_str() {
-        "STR" | "STRENGTH" => Some(Ability::Str),
-        "DEX" | "DEXTERITY" => Some(Ability::Dex),
-        "CON" | "CONSTITUTION" => Some(Ability::Con),
-        "INT" | "INTELLIGENCE" => Some(Ability::Int),
-        "WIS" | "WISDOM" => Some(Ability::Wis),
-        "CHA" | "CHARISMA" => Some(Ability::Cha),
-        _ => None,
-    }
-}
-
-/// The Starfinder build and carried loadout a saved `CharacterInput` holds
-/// (the table in this module's doc comment).
-pub fn build_from_input(
-    package: &SheetRulePackage,
-    input: &CharacterInput,
-) -> Result<(SfBuild, SfLoadout), SfChassisRefusal> {
-    let chosen = &input.chosen;
-    let classes: Vec<(String, u8)> =
-        chosen.class_levels.iter().map(|c| (c.class_id.clone(), c.level)).collect();
-    let scores = &chosen.ability_scores;
-    let ability_scores = [
-        scores.strength,
-        scores.dexterity,
-        scores.constitution,
-        scores.intelligence,
-        scores.wisdom,
-        scores.charisma,
-    ]
-    .map(i64::from);
-
-    let mut key_ability_choice = None;
-    let mut choices: std::collections::BTreeMap<String, Vec<String>> = Default::default();
-    let mut credits_adjustment = 0_i64;
-    for choice in &chosen.selected_choices {
-        if choice.choice_set_id == MARKET_CREDITS_CHOICE {
-            credits_adjustment += choice.selection_id.parse::<i64>().map_err(|_| {
-                refuse(REFUSED_MARKET_CREDITS, format!("{MARKET_CREDITS_CHOICE}: {:?} is not a number", choice.selection_id))
-            })?;
-        } else if classes.iter().any(|(class, _)| *class == choice.choice_set_id) {
-            let ability = parse_ability(&choice.selection_id).ok_or_else(|| {
-                refuse(
-                    REFUSED_KEY_ABILITY_CHOICE,
-                    format!("{}: key ability choice {:?} names no ability", choice.choice_set_id, choice.selection_id),
-                )
-            })?;
-            if key_ability_choice.replace(ability).is_some_and(|earlier| earlier != ability) {
-                return Err(refuse(
-                    REFUSED_KEY_ABILITY_CHOICE,
-                    format!("{}: two different key ability choices", choice.choice_set_id),
-                ));
-            }
-        } else {
-            choices.entry(choice.choice_set_id.clone()).or_default().push(choice.selection_id.clone());
-        }
-    }
-
-    let mut theme = None;
-    let mut picks = Vec::new();
-    for id in &chosen.selected_feats {
-        // A record the package does not hold stays a pick; `sf_defense::held` refuses it by name.
-        if package.rule(id).is_some_and(|r| r.pool == "theme") {
-            if let Some(first) = theme.replace(id.clone()) {
-                return Err(refuse(REFUSED_TWO_THEMES, format!("two themes selected: {first}, {id}")));
-            }
-        } else {
-            picks.push(id.clone());
-        }
-    }
-
-    let is_armor = |s: &EquipmentSelection| {
-        package.rule(&s.item_id).is_some_and(|r| r.tags.iter().any(|t| t == "ARMOR"))
-    };
-    let mut armor = None;
-    let mut carried: Vec<(String, u32)> = Vec::new();
-    let mut applied: Vec<String> = Vec::new();
-    for selection in &chosen.equipment_selections {
-        if selection.active_state == ActiveState::Absent {
-            continue;
-        }
-        // Upgrades, fusions and special materials on a carried item were bought with it:
-        // their price and bulk reach the carried totals (`sf_loadout`, SD-37 decisions.md §20).
-        applied.extend(selection.applied_modifiers.iter().cloned());
-        if selection.active_state == ActiveState::EquippedActive && is_armor(selection) {
-            if let Some(first) = armor.replace(selection.item_id.clone()) {
-                return Err(refuse(
-                    REFUSED_TWO_ARMORS,
-                    format!("two armours worn: {first}, {}", selection.item_id),
-                ));
-            }
-            continue;
-        }
-        // An equipped (worn, installed) item is held: its bonus to a sheet total reaches the
-        // total E4's readers add (an aeon stone's insight bonus to Perception). Carried but
-        // not equipped, it only prints and costs credits and bulk.
-        if selection.active_state == ActiveState::EquippedActive && !picks.contains(&selection.item_id) {
-            picks.push(selection.item_id.clone());
-        }
-        match carried.iter_mut().find(|(id, _)| *id == selection.item_id) {
-            Some((_, quantity)) => *quantity += 1,
-            None => carried.push((selection.item_id.clone(), 1)),
-        }
-    }
-
-    let build = SfBuild {
-        chassis: SfChassisBuild {
-            classes,
-            race: chosen.race_id.clone(),
-            ability_scores,
-            key_ability_choice,
-        },
-        theme,
-        armor,
-        picks,
-        skill_ranks: chosen
-            .skill_allocations
-            .iter()
-            .map(|s| (s.skill_id.clone(), i64::from(s.ranks)))
-            .collect(),
-        choices,
-    };
-    Ok((build, SfLoadout { starting_credits: None, carried, applied, credits_adjustment }))
 }
 
 /// Every Starfinder sheet total of one character.
@@ -1045,10 +916,10 @@ pub(crate) mod tests {
 
     /// The SRD hand-value files the seed fixtures read (E0.4, E4.2, E4.4, E4.5).
     const HAND_VALUE_FILES: [&str; 4] = [
-        "docs/release/SD-37-starfinder-1e/artifacts/epic_0/seed-hand-values.md",
-        "docs/release/SD-37-starfinder-1e/artifacts/epic_4/E4.2-initiative-hand-values.md",
-        "docs/release/SD-37-starfinder-1e/artifacts/epic_4/E4.4-spell-dc-hand-values.md",
-        "docs/release/SD-37-starfinder-1e/artifacts/epic_4/E4.5-loadout-hand-values.md",
+        "tests/fixtures/starfinder/seed-hand-values.md",
+        "tests/fixtures/starfinder/initiative-hand-values.md",
+        "tests/fixtures/starfinder/spell-dc-hand-values.md",
+        "tests/fixtures/starfinder/loadout-hand-values.md",
     ];
 
     fn repo_root() -> PathBuf {
@@ -1094,7 +965,7 @@ pub(crate) mod tests {
 
     /// One seed as a saved `CharacterInput` (`seed-builds.md` §1–§4): final scores, theme
     /// and picks as `selected_feats`, worn armour equipped, carried gear inactive.
-    fn seed_input(
+    pub(crate) fn seed_input(
         (class, level, race): (&str, u8, &str),
         [strength, dexterity, constitution, intelligence, wisdom, charisma]: [i16; 6],
         feats: &[&str],
@@ -1610,7 +1481,7 @@ pub(crate) mod tests {
         path
     }
 
-    fn envelope(character_id: &str, game_system: &str, character_input: CharacterInput) -> SavedCharacterEnvelope {
+    pub(crate) fn envelope(character_id: &str, game_system: &str, character_input: CharacterInput) -> SavedCharacterEnvelope {
         SavedCharacterEnvelope {
             character_id: character_id.to_owned(),
             revision_id: format!("{character_id}.rev.1"),

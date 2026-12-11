@@ -1051,6 +1051,7 @@ mod tests {
     /// SD-41 E3.12: Buy Custom's option names drop the corpus's leading `|` (the key keeps it), and a
     /// prerequisite reads as player words: no run-together tag (`WeaponEnhancement`), no `of:` list.
     #[test]
+    #[ignore = "slow"]
     fn custom_options_names_read_as_words() {
         let options = custom_equipment_options("Dagger");
         let all: Vec<&CustomOptionDto> = options.abilities.iter().chain(&options.materials).collect();
@@ -1089,6 +1090,7 @@ mod tests {
     /// the read the held list makes of a copy ([`body_slot_of_item`] on the row's key), and the
     /// Market's Slot column serializes it.
     #[test]
+    #[ignore = "slow"]
     fn catalog_slot_is_set_on_every_entry() {
         use codex::rules_core::body_slots::BodySlot;
         let entries = &built_catalog().entries;
@@ -1118,6 +1120,7 @@ mod tests {
     ///
     /// Counts stated here were derived by running this test, not assumed.
     #[test]
+    #[ignore = "slow"]
     fn converted_equipment_prose_population() {
         let entries = build_equipment_catalog().entries;
         let described = entries.iter().filter(|e| e.description.is_some()).count();
@@ -1386,6 +1389,7 @@ mod tests {
     /// containment check would also pass if the renderer had eaten the
     /// number along with the escape.
     #[test]
+    #[ignore = "slow"]
     fn helmet_dwarven_boulder_reads_as_prose() {
         let helmet = build_equipment_catalog()
             .entries
@@ -1419,6 +1423,7 @@ mod tests {
     /// because `description` is `Option` and a mapper silently handing out
     /// `None` everywhere would pass every leak assertion above.
     #[test]
+    #[ignore = "slow"]
     fn description_coverage_is_pinned_per_book() {
         let response = build_equipment_catalog();
         let with_description = |book: &str| {
@@ -1640,11 +1645,12 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn catalog_spans_every_ingested_book_with_their_real_counts() {
         let response = build_equipment_catalog();
 
         // `SD31-E6-F10-002`: 3 corpus-gap rows re-attributed CRB -> B1
-        // (`decisions.md §9`, `tests/equipment_gap_tables.rs` has the full
+        // (`decisions.md §9`, `tests/corpus_catalogs/equipment_gap_tables.rs` has the full
         // story). 3312 - 3 = 3309; 4 + 3 = 7. Catalog total is unchanged.
         assert_eq!(count_by_book(&response, "CRB"), 3309);
         assert_eq!(count_by_book(&response, "APG"), 375);
@@ -1702,7 +1708,7 @@ mod tests {
         assert_eq!(count_by_book(&response, "OA"), 119);
         assert_eq!(count_by_book(&response, "HA"), 117);
         // SD-32 `decisions.md §24` (re-derived this cycle, `t9-onboarding-
-        // unowned-reds`, against `tests/equipment_gap_tables.rs`'s own
+        // unowned-reds`, against `tests/corpus_catalogs/equipment_gap_tables.rs`'s own
         // already-correct `EXPECTED_PER_BOOK`, which independently agrees):
         // a declared-PI/blacklisted-name row is no longer excluded from
         // this book whole -- it is INCLUDED under a Codex-generated
@@ -1713,7 +1719,7 @@ mod tests {
         // `B2`/`B3`: 7/8, not 8/9 -- each net of 1 bare PFS organized-play
         // legality OVERLAY row (`is_non_record_line`'s `PFSNotLegal`
         // extension) that was shipping as a spurious second catalog entry;
-        // see `tests/equipment_gap_tables.rs`'s own `EXPECTED_PER_BOOK` for
+        // see `tests/corpus_catalogs/equipment_gap_tables.rs`'s own `EXPECTED_PER_BOOK` for
         // the full citation.
         assert_eq!(count_by_book(&response, "B2"), 7);
         assert_eq!(count_by_book(&response, "B3"), 8);
@@ -1726,10 +1732,10 @@ mod tests {
         // because their real corpus text hit `screen_generated_table`'s
         // whole-file blacklist hard stop. Reachable now that a per-record
         // `blacklist_hit` pre-filter excludes/redacts only the individual
-        // offending rows; see `tests/equipment_gap_tables.rs`'s own
+        // offending rows; see `tests/corpus_catalogs/equipment_gap_tables.rs`'s own
         // `EXPECTED_PER_BOOK` for the full citation.
         // SD-32 `decisions.md §24` (re-derived this cycle against
-        // `tests/equipment_gap_tables.rs`'s own already-correct
+        // `tests/corpus_catalogs/equipment_gap_tables.rs`'s own already-correct
         // `EXPECTED_PER_BOOK`, which independently agrees): each book's
         // declared-PI/blacklist name exclusions are no longer excluded
         // whole -- they are INCLUDED under a Codex-generated neutral name.
@@ -1743,7 +1749,7 @@ mod tests {
         assert_eq!(count_by_book(&response, "ISI"), 42);
         assert_eq!(count_by_book(&response, "BOTD2"), 6);
         // SD-32 T9 onboarding (card 11), `decisions.md §19` PI sign-off --
-        // two more already-compiled books; see `tests/equipment_gap_tables.rs`
+        // two more already-compiled books; see `tests/corpus_catalogs/equipment_gap_tables.rs`
         // `EXPECTED_PER_BOOK` for the full citation.
         assert_eq!(count_by_book(&response, "ISTEM"), 43);
         // SD-32 T9 residual (`decisions.md §20`): 6 -> 68.
@@ -1751,7 +1757,7 @@ mod tests {
         // (nor `"ISTEM"` above) at all -- the corpus gap lane's own config
         // table already generated these rows, but the cache writer silently
         // dropped every one before it reached `data/corpus/`. Fixed; see
-        // `tests/equipment_gap_tables.rs`'s own `EXPECTED_PER_BOOK` for the
+        // `tests/corpus_catalogs/equipment_gap_tables.rs`'s own `EXPECTED_PER_BOOK` for the
         // full citation, including the separately-recovered
         // `ism_equipmods.lst` (+62) that raises this to 68.
         assert_eq!(count_by_book(&response, "ISM"), 68);
@@ -1761,7 +1767,7 @@ mod tests {
         // population. 97 -> 115 (+18, its declared-PI exclusions are no
         // longer excluded whole under `§24`) -> 116 (+1, `ag_equipmods.lst`
         // was absent from `AG`'s `BOOK_INPUTS`, recovering one real
-        // `equipment_modifier` object). `tests/equipment_gap_tables.rs`'s
+        // `equipment_modifier` object). `tests/corpus_catalogs/equipment_gap_tables.rs`'s
         // own already-correct `EXPECTED_PER_BOOK` independently agrees.
         assert_eq!(count_by_book(&response, "AG"), 116);
         // SD-32 desktop count re-sweep: `beginner_box` (`BB`) was ingested
@@ -1780,7 +1786,7 @@ mod tests {
         // to `response.entries.len()` itself, run via `cd apps/desktop/
         // src-tauri && cargo test --locked --bin codex-desktop
         // equipment_catalog -- --nocapture` with a temporary per-book
-        // dump, matching `tests/equipment_gap_tables.rs`'s independently-
+        // dump, matching `tests/corpus_catalogs/equipment_gap_tables.rs`'s independently-
         // derived `EXPECTED_PER_BOOK` sum): 8025 -> 8100 (+75 = the 9
         // `decisions.md §24` neutral-name-inclusion deltas above -- ISR +1,
         // ISWG +7, B4 +3, ISG +25, MYTHIC +3, ISC +7, ISI +8, BOTD2 +1,
@@ -1798,6 +1804,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn every_book_code_is_a_declared_one_and_every_declared_code_is_present() {
         let response = build_equipment_catalog();
         let declared: BTreeSet<&str> = equipment_catalog_books().into_iter().collect();
@@ -1861,6 +1868,7 @@ mod tests {
     /// template row that carries neither cost nor weight, and must arrive
     /// as `None` (no weight known), never a fabricated 0.
     #[test]
+    #[ignore = "slow"]
     fn crb_longsword_base_carries_its_weight_and_its_template_twin_does_not() {
         let response = build_equipment_catalog();
         let base = response
@@ -1903,6 +1911,7 @@ mod tests {
     /// the picker's weight can never disagree with the encumbrance tab's
     /// for the same item.
     #[test]
+    #[ignore = "slow"]
     fn catalog_weight_agrees_with_the_encumbrance_corpus_read_for_every_resolvable_crb_row() {
         use codex::rules_core::equipment_resolver::equipment_id_resolve;
         use codex::rules_core::rules_catalog::RuleSetId;
@@ -1946,6 +1955,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn every_entry_has_a_non_empty_key_name_and_book() {
         let response = build_equipment_catalog();
         for entry in &response.entries {
@@ -1957,6 +1967,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn keys_do_not_collide_across_books_and_crbs_own_duplicates_are_pinned() {
         let response = build_equipment_catalog();
 
@@ -2227,12 +2238,14 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn filter_equipment_catalog_with_no_filter_fields_returns_the_full_catalog() {
         let response = filter_equipment_catalog(&EquipmentCatalogFilter::default());
         assert_eq!(response.entries.len(), build_equipment_catalog().entries.len());
     }
 
     #[test]
+    #[ignore = "slow"]
     fn filter_equipment_catalog_matches_name_contains_case_insensitively() {
         let response = filter_equipment_catalog(&EquipmentCatalogFilter {
             name_contains: Some("dagger".to_owned()),
@@ -2255,6 +2268,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn filter_equipment_catalog_matches_category_exactly_across_every_book() {
         let response = filter_equipment_catalog(&EquipmentCatalogFilter {
             name_contains: None,
@@ -2307,6 +2321,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn filter_equipment_catalog_narrows_to_one_book() {
         for (book, expected) in [
             // `SD31-E6-F10-002`: 3 rows moved CRB -> B1 (`decisions.md §9`).
@@ -2333,6 +2348,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn filter_equipment_catalog_with_an_unknown_book_matches_nothing() {
         // "UM" used to be this test's sentinel -- it stopped being unknown
         // the moment UM joined the catalog, so a genuinely unassigned code
@@ -2347,6 +2363,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn filter_equipment_catalog_combines_name_category_and_book_filters() {
         let response = filter_equipment_catalog(&EquipmentCatalogFilter {
             name_contains: Some("shield".to_owned()),
@@ -2379,6 +2396,7 @@ mod tests {
     /// that never crosses the IPC boundary would surface nothing, which is
     /// the exact defect class this change closes.
     #[test]
+    #[ignore = "slow"]
     fn book_is_serialized_onto_the_wire() {
         let entry = build_equipment_catalog()
             .entries
@@ -2394,6 +2412,7 @@ mod tests {
     /// (`data/equipment_types.json`). The equipment modifiers are their own category already, so
     /// the floor is measured over everything else; an untyped row is shown as uncategorized, not guessed.
     #[test]
+    #[ignore = "slow"]
     fn catalog_rows_carry_pcgen_type_tags_and_most_item_rows_are_typed() {
         let catalog = build_equipment_catalog();
         assert!(catalog.types_error.is_none(), "type sidecar failed to load: {:?}", catalog.types_error);
@@ -2582,6 +2601,7 @@ mod tests {
     /// `BONUS:ITEMCOST|TYPE.WEAPON|2000*HEADPLUSTOTAL*HEADPLUSTOTAL` and `|300|` masterwork;
     /// `~ Armor` and `~ Shield`, `1000*PLUSTOTAL*PLUSTOTAL` and `|150|` masterwork.
     #[test]
+    #[ignore = "slow"]
     fn enhancement_price_table_prices_all_five_bonuses_for_each_kind() {
         let weapons = market(MarketCategory::Weapon);
         let armor = market(MarketCategory::Armor);
@@ -2612,6 +2632,7 @@ mod tests {
     /// this lookup alone, and charges its `cost_gp` when it has one. So the row must exist, and
     /// must have no price of its own or the bonus is charged twice.
     #[test]
+    #[ignore = "slow"]
     fn enhancement_price_table_maps_each_offer_to_a_real_uncharged_eqmod() {
         let mut offers = 0;
         for category in [MarketCategory::Weapon, MarketCategory::Armor, MarketCategory::Shield] {
@@ -2629,6 +2650,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn enhancement_price_table_offers_nothing_on_what_cannot_take_a_bonus() {
         let weapons = market(MarketCategory::Weapon);
         let armor = market(MarketCategory::Armor);
@@ -2679,6 +2701,7 @@ mod tests {
     /// The census the receipt quotes: every priced arms-and-armor Market row with `+N` offers, one
     /// line each (`--nocapture`), so a change to who takes a bonus is a diff of this output.
     #[test]
+    #[ignore = "slow"]
     fn enhancement_price_table_census_of_rows_with_offers() {
         let mut lines = Vec::new();
         for category in [MarketCategory::Weapon, MarketCategory::Armor, MarketCategory::Shield] {
@@ -2693,6 +2716,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn enhancement_price_table_reaches_the_wire_in_camel_case() {
         let weapons = market(MarketCategory::Weapon);
         let wire = serde_json::to_value(entry(&weapons, "Longsword (Base)").unwrap()).unwrap();

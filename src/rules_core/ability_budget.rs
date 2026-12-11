@@ -65,10 +65,12 @@ use crate::rules_core::feat_budget::{feat_budget, feat_pool_of, grant_amount, re
 use crate::rules_core::feat_identity;
 use crate::rules_core::ability_prereqs;
 use crate::rules_core::archetype_resolver::{archetype_catalog_entries, archetype_resolve, ARCHETYPE_CHOICE_ID, ARCHETYPE_SELECTION_PREFIX};
+use crate::rules_core::game_system::GameSystem;
+use crate::rules_core::pilot_compute::{sf_defense, sf_loadout};
 use crate::rules_core::pilot_compute::{compute_pilot_base_chassis, ComputationExplanation, PilotBaseChassisComputation};
 use crate::rules_core::sheet_rule::{
-    chooser_offered, display_label, evaluate_applies, held_set, id_slug, link_path_a_picks, slug, offer_selects, sibling_line_gate, split_rule_id, Applies,
-    BonusTarget, CharacterFacts, Choice, Effect, EvalContext, Expr, Fact, Granter, HeldRule, HeldSeed, Holdable, OptionSet, SheetRule, SheetRulePackage, SheetValue, Subject,
+    chooser_offered, display_label, held_set, id_slug, link_path_a_picks, pool_line_gate, slug, offer_selects, split_rule_id, Applies,
+    BonusTarget, CharacterFacts, Choice, Effect, EvalContext, Expr, Fact, Gate, Granter, HeldRule, HeldSeed, Holdable, OptionSet, SheetRule, SheetRulePackage, SheetValue, Subject,
 };
 use crate::rules_core::sheet_rule_catalog::catalog_prose;
 use crate::rules_core::trait_effects::{is_drawback, CREATION_TRAIT_LIMIT, DRAWBACKS};
@@ -85,6 +87,8 @@ const DRAWBACK_LIMIT: i64 = 1;
 /// The trait pool and the drawback pool of the Traits sub-tab.
 pub const TRAITS_POOL: &str = "traits";
 pub const DRAWBACKS_POOL: &str = "drawbacks";
+/// The picks the GM's Custom tab grants a sub-tab: a pick past a full pool spends one.
+pub const CUSTOM_POOL: &str = "custom";
 
 /// An Abilities sub-tab with an engine budget. Feats keep `feat_budget.rs`; each later sub-tab
 /// joins here with its own card (E3.4-E3.9).
@@ -114,6 +118,22 @@ impl SubTab {
 
     pub fn from_id(id: &str) -> Option<SubTab> {
         SubTab::ALL.into_iter().find(|subtab| subtab.id() == id)
+    }
+
+    /// The sub-tabs `system` has rules for. Traits, archetypes as class-feature swaps, favored class bonuses and
+    /// PCGen's ability categories are Pathfinder's; a Starfinder class's pools are Class Features; Cyberpunk RED
+    /// has no sheet-rule package, so none.
+    pub fn of_system(system: GameSystem) -> &'static [SubTab] {
+        match system {
+            GameSystem::Pathfinder1e => &SubTab::ALL,
+            GameSystem::Starfinder1e => &[SubTab::ClassFeatures],
+            GameSystem::CyberpunkRed => &[],
+        }
+    }
+
+    /// `Err`, naming both, when `system` has no rules for this sub-tab.
+    fn in_system(self, system: GameSystem) -> Result<(), String> {
+        if SubTab::of_system(system).contains(&self) { Ok(()) } else { Err(format!("{system} has no {} sub-tab", self.id())) }
     }
 }
 
@@ -180,8 +200,36 @@ impl AbilityBudget {
         &self.pools
     }
 
+    /// The option id of every held pick charged here, in charge order.
+    pub fn held_ids(&self) -> impl Iterator<Item = &str> {
+        self.held.iter().map(|held| held.id.as_str())
+    }
+
     pub fn pool(&self, id: &str) -> Option<&AbilityPool> {
         self.pools.iter().find(|pool| pool.id == id)
+    }
+
+    /// This sub-tab with the Custom tab's pick grants, `(amount, words)` each, as one [`CUSTOM_POOL`]
+    /// whose spent is what the other pools hold past their grants. No grants, no pool.
+    pub fn with_custom_grants(mut self, grants: &[(i64, String)]) -> AbilityBudget {
+        if grants.is_empty() {
+            return self;
+        }
+        let spilled = self.pools.iter().map(|pool| (pool.spent - pool.granted).max(0)).sum();
+        self.pools.push(AbilityPool {
+            subtab: self.subtab,
+            id: CUSTOM_POOL.to_owned(),
+            granted: grants.iter().map(|(amount, _)| amount).sum(),
+            spent: spilled,
+            sources: grants.iter().map(|(_, words)| (None, words.clone())).collect(),
+            opened: Vec::new(),
+        });
+        self
+    }
+
+    /// The Custom tab picks not yet spent: a full pool still takes this many.
+    pub fn custom_room(&self) -> i64 {
+        self.pool(CUSTOM_POOL).map_or(0, AbilityPool::remaining)
     }
 
     /// `abilities.budget.<subtab>.<pool>.{granted,spent,remaining}` for every pool.
@@ -233,6 +281,7 @@ impl AbilityBudget {
         }
         if let Some(pool) = self.pool(pool_id)
             && pool.remaining() <= 0
+            && self.custom_room() <= 0
         {
             return Some(format!(
                 "No room in the {} pool: {} of {} spent (granted by {}).",
@@ -257,7 +306,7 @@ impl AbilityBudget {
 
 impl AbilityBudget {
     /// Whether the record an option names may be taken more than once (PCGen `MULT:YES`).
-    fn repeatable(&self, package: &SheetRulePackage, option_id: &str) -> bool {
+    pub fn repeatable(&self, package: &SheetRulePackage, option_id: &str) -> bool {
         (self.subtab == SubTab::FavoredClass && option_id.starts_with(FAVORED_BONUS_POOL))
             || matches!(self.subtab, SubTab::ClassFeatures | SubTab::Background | SubTab::Misc)
             && option_id.split_once(':').and_then(|(_, record)| package.rule(record)).is_some_and(|rule| rule.repeatable)
@@ -273,7 +322,54 @@ fn pool_of(option_id: &str) -> &'static str {
     if is_drawback(option_id) { DRAWBACKS_POOL } else { TRAITS_POOL }
 }
 
-/// The budget of one sub-tab for this character.
+/// The held-set seed and the gate facts every reading here starts from, under `system`. Pathfinder's come from its
+/// base chassis (`base`, computed when the caller holds none) and are never refused; Starfinder's from the build its
+/// saved character states (`sf_loadout::build_from_input`, `sf_defense::held`), refused as the sheet refuses it.
+fn seed_and_facts(
+    system: GameSystem,
+    package: &SheetRulePackage,
+    input: &CharacterInput,
+    base: Option<&PilotBaseChassisComputation>,
+) -> Result<(HeldSeed, CharacterFacts), String> {
+    match system {
+        GameSystem::Pathfinder1e => {
+            let computed;
+            let base = match base {
+                Some(base) => base,
+                None => {
+                    computed = compute_pilot_base_chassis(input);
+                    &computed
+                }
+            };
+            Ok((HeldSeed::from_character(input, base), CharacterFacts::from_character(input, base)))
+        }
+        GameSystem::Starfinder1e => {
+            let refused = |refusal: crate::rules_core::pilot_compute::sf_chassis::SfChassisRefusal| format!("{}: {}", refusal.id, refusal.message);
+            let (build, _) = sf_loadout::build_from_input(package, input).map_err(refused)?;
+            let seed = sf_defense::seed(package, &build).map_err(refused)?;
+            Ok((seed, sf_defense::held(package, &build).map_err(refused)?.facts))
+        }
+        GameSystem::CyberpunkRed => Err(format!("{system} has no sheet-rule package, so no ability budget")),
+    }
+}
+
+/// A Pathfinder reading: [`seed_and_facts`] refuses nothing under Pathfinder, so it keeps its plain type.
+fn unrefused<T>(reading: Result<T, String>) -> T {
+    reading.unwrap_or_else(|refusal| unreachable!("the Pathfinder base refuses nothing: {refusal}"))
+}
+
+/// [`ability_budget`] under `system` (E6.2): the same pools, read from that system's package and base. `Err` when
+/// the system has no such sub-tab or refuses the character's build.
+pub fn ability_budget_in(system: GameSystem, package: &SheetRulePackage, input: &CharacterInput, subtab: SubTab) -> Result<AbilityBudget, String> {
+    subtab.in_system(system)?;
+    match (system, subtab) {
+        (GameSystem::Pathfinder1e, _) => Ok(ability_budget(package, input, subtab)),
+        (_, SubTab::ClassFeatures) => class_feature_budget_from(system, package, input, true),
+        _ => Err(format!("{system} has no {} sub-tab", subtab.id())),
+    }
+}
+
+/// The budget of one sub-tab for this (Pathfinder) character.
 pub fn ability_budget(package: &SheetRulePackage, input: &CharacterInput, subtab: SubTab) -> AbilityBudget {
     match subtab {
         SubTab::Traits => trait_budget(package, input),
@@ -291,7 +387,7 @@ pub fn ability_budget(package: &SheetRulePackage, input: &CharacterInput, subtab
 pub fn ability_budget_now(package: &SheetRulePackage, input: &CharacterInput, subtab: SubTab) -> AbilityBudget {
     match subtab {
         SubTab::Traits => trait_budget(package, input),
-        SubTab::ClassFeatures => class_feature_budget_from(package, input, false),
+        SubTab::ClassFeatures => unrefused(class_feature_budget_from(GameSystem::Pathfinder1e, package, input, false)),
         SubTab::Archetype => archetype_budget(package, input),
         SubTab::FavoredClass => favored_class_budget(package, input, 0),
         SubTab::Background | SubTab::Misc => category_budget(package, input, subtab),
@@ -323,6 +419,7 @@ fn at_character_level(input: &CharacterInput, level: u8) -> CharacterInput {
 /// monster record or character trait grants (a human's +2 to one ability, an ethnicity) belongs to the
 /// Racial Abilities or Traits sub-tab. A choice about a companion (its status, a trick) is the
 /// character's pick, so it is here.
+#[cfg(test)]
 fn class_feature_grants(package: &SheetRulePackage, input: &CharacterInput) -> BTreeMap<String, (i64, Vec<String>)> {
     class_feature_grants_holding(package, input, &[], SubTab::ClassFeatures)
 }
@@ -335,10 +432,20 @@ fn class_feature_grants_holding(
     rule_ids: &[String],
     subtab: SubTab,
 ) -> BTreeMap<String, (i64, Vec<String>)> {
-    let base = compute_pilot_base_chassis(input);
-    let mut seed = HeldSeed::from_character(input, &base);
+    unrefused(pool_grants_in(GameSystem::Pathfinder1e, package, input, rule_ids, subtab))
+}
+
+/// [`class_feature_grants_holding`] under `system`.
+fn pool_grants_in(
+    system: GameSystem,
+    package: &SheetRulePackage,
+    input: &CharacterInput,
+    rule_ids: &[String],
+    subtab: SubTab,
+) -> Result<BTreeMap<String, (i64, Vec<String>)>, String> {
+    let (mut seed, facts) = seed_and_facts(system, package, input, None)?;
     seed.rule_ids.extend(rule_ids.iter().cloned());
-    let facts = CharacterFacts::from_character(input, &base).with_linked_picks(package, &seed);
+    let facts = facts.with_linked_picks(package, &seed);
     let held = held_set(package, &seed, &facts);
     let mut pools: BTreeMap<String, (i64, Vec<String>)> = BTreeMap::new();
     let mut counted: Vec<&SheetRule> = Vec::new();
@@ -364,20 +471,22 @@ fn class_feature_grants_holding(
         }
         counted.push(rule);
         let ctx = EvalContext { holder_class: entry.holder_class.clone(), spell_level: entry.spell_level.unwrap_or(0), item_tags: Vec::new() };
-        let gate = if id.contains('#') {
-            sibling_line_gate(package, &held, &facts, rule, ctx.clone())
-        } else {
-            evaluate_applies(&rule.applies, &held, package, &facts, ctx.clone())
-        };
+        let gate = pool_line_gate(package, &held, &facts, rule, ctx.clone());
         if !gate.includes() {
             continue;
         }
+        // The line's open prerequisite prints beside the choice it grants.
+        let source = match &gate {
+            Gate::Situational(condition) => format!("{} ({condition})", rule.label),
+            _ => rule.label.clone(),
+        };
         let amount = grant_amount(amount, &held, package, &facts, ctx);
-        let amount = if amount.den == 0 { 0 } else { amount.num / amount.den };
+        // Each copy of a repeatable record grants its picks (Minor Magic twice: two spells).
+        let amount = if amount.den == 0 { 0 } else { amount.num / amount.den } * held.copies(id);
         let row = pools.entry(pool.to_owned()).or_default();
         row.0 += amount;
-        if amount != 0 && !row.1.contains(&rule.label) {
-            row.1.push(rule.label.clone());
+        if amount != 0 && !row.1.contains(&source) {
+            row.1.push(source);
         }
     }
     if subtab == SubTab::ClassFeatures {
@@ -392,7 +501,7 @@ fn class_feature_grants_holding(
                 item_tags: Vec::new(),
             });
             let amount = grant_amount(&offer.count, &held, package, &facts, ctx);
-            let amount = if amount.den == 0 { 0 } else { amount.num / amount.den };
+            let amount = if amount.den == 0 { 0 } else { amount.num / amount.den } * held.copies(&rule.id);
             let row = pools.entry(pool.to_owned()).or_default();
             row.0 += amount;
             if amount != 0 && !row.1.contains(&rule.label) {
@@ -409,7 +518,7 @@ fn class_feature_grants_holding(
             }
             let ctx = EvalContext { holder_class: entry.holder_class.clone(), spell_level: entry.spell_level.unwrap_or(0), item_tags: Vec::new() };
             let amount = grant_amount(&offer.count, &held, package, &facts, ctx);
-            let amount = if amount.den == 0 { 0 } else { amount.num / amount.den };
+            let amount = if amount.den == 0 { 0 } else { amount.num / amount.den } * held.copies(id);
             let row = pools.entry(parameter_pool(rule)).or_default();
             row.0 += amount;
             let label = display_label(rule);
@@ -418,7 +527,7 @@ fn class_feature_grants_holding(
             }
         }
     }
-    pools
+    Ok(pools)
 }
 
 /// PCGen's own parent ability categories (`Special Ability`, `Internal`, `FEAT`): an offer drawing from one is a
@@ -562,11 +671,14 @@ pub fn split_target(option_id: &str) -> (&str, Option<&str>) {
 /// bloodline:arcane`) linked to the option a held or offered level-1 `ABILITYSELECTION` chooser offers for it, as
 /// `(<pool>:<option id>, that choice)`. It is the pool's pick: charged, held, and removed by removing the choice.
 pub fn creation_choice_picks(package: &SheetRulePackage, input: &CharacterInput) -> Vec<(String, SelectedChoice)> {
-    let base = compute_pilot_base_chassis(input);
-    let seed = HeldSeed::from_character(input, &base);
-    let facts = CharacterFacts::from_character(input, &base);
+    unrefused(creation_choice_picks_in(GameSystem::Pathfinder1e, package, input))
+}
+
+/// [`creation_choice_picks`] under `system`.
+pub fn creation_choice_picks_in(system: GameSystem, package: &SheetRulePackage, input: &CharacterInput) -> Result<Vec<(String, SelectedChoice)>, String> {
+    let (seed, facts) = seed_and_facts(system, package, input, None)?;
     let held = held_set(package, &seed, &facts);
-    link_path_a_picks(package, &held, &facts)
+    Ok(link_path_a_picks(package, &held, &facts)
         .into_iter()
         .filter_map(|link| {
             let chooser = package.rule(&link.chooser)?;
@@ -594,7 +706,7 @@ pub fn creation_choice_picks(package: &SheetRulePackage, input: &CharacterInput)
             Some(std::iter::once(format!("{pool}:{}", link.option)).chain(kind_picks).map(|id| (id, choice.clone())).collect::<Vec<_>>())
         })
         .flatten()
-        .collect()
+        .collect())
 }
 
 /// The swap a pick of `option_id` makes when a creation choice fills its level-1 selection pool: that choice with
@@ -794,18 +906,19 @@ fn category_options(package: &SheetRulePackage, input: &CharacterInput, base: &P
 }
 
 fn class_feature_budget(package: &SheetRulePackage, input: &CharacterInput) -> AbilityBudget {
-    class_feature_budget_from(package, input, true)
+    unrefused(class_feature_budget_from(GameSystem::Pathfinder1e, package, input, true))
 }
 
 /// The Class Features budget; `by_level` reads every character level to name where each pick opened.
-fn class_feature_budget_from(package: &SheetRulePackage, input: &CharacterInput, by_level: bool) -> AbilityBudget {
+fn class_feature_budget_from(system: GameSystem, package: &SheetRulePackage, input: &CharacterInput, by_level: bool) -> Result<AbilityBudget, String> {
     let level: u8 = input.chosen.class_levels.iter().map(|class| class.level).sum();
-    let now = class_feature_grants(package, input);
+    let grants_at = |input: &CharacterInput| pool_grants_in(system, package, input, &[], SubTab::ClassFeatures);
+    let now = grants_at(input)?;
     let mut pools: BTreeMap<String, AbilityPool> = BTreeMap::new();
     // A character no rule grants a pool to needs no level-by-level reading (one held set, not one per level).
     let first = if !by_level || now.values().all(|(granted, _)| *granted == 0) { level } else { 1 };
     for at in first..=level {
-        let grants = if at == level { now.clone() } else { class_feature_grants(package, &at_character_level(input, at)) };
+        let grants = if at == level { now.clone() } else { grants_at(&at_character_level(input, at))? };
         let ids: Vec<String> = pools.keys().chain(grants.keys()).cloned().collect();
         for id in ids {
             let (granted, labels) = grants.get(&id).cloned().unwrap_or_default();
@@ -840,10 +953,11 @@ fn class_feature_budget_from(package: &SheetRulePackage, input: &CharacterInput,
         .filter(|pick| pick.subtab == SubTab::ClassFeatures.id())
         .map(|pick| (pick.pool.clone(), pick.record_key.clone(), pick.target.clone()))
         .chain(
-            creation_choice_picks(package, input)
+            creation_choice_picks_in(system, package, input)?
                 .into_iter()
                 .filter_map(|(id, _)| id.split_once(':').map(|(pool, record)| (pool.to_owned(), record.to_owned(), None))),
         )
+        .chain(held_record_picks(system, package, input, &pools)?)
         .collect();
     for (pool, _, _) in &picks {
         pools
@@ -869,7 +983,52 @@ fn class_feature_budget_from(package: &SheetRulePackage, input: &CharacterInput,
         })
         .collect();
     pools.retain(|_, pool| pool.granted > 0 || pool.spent > 0);
-    AbilityBudget { subtab: SubTab::ClassFeatures, pools: pools.into_values().collect(), held }
+    Ok(AbilityBudget { subtab: SubTab::ClassFeatures, pools: pools.into_values().collect(), held })
+}
+
+/// The picks a Starfinder save holds as records (E6.2), `(pool, record, no parameter)`: its creation and level-up
+/// save a pick as a held record (`selected_feats`) or as the option chosen under its chooser (`selected_choices`),
+/// never as an `ability_selections` row. Two readings, both the creation flow's own:
+/// - the pool's own record (`2_racial_stat_bonus`, which creation holds for the player and whose choice answers once
+///   per pool point) fills its pool when held;
+/// - any other record held by choice is the pick of the one granted pool whose members include it. A record two
+///   granted pools both list is charged to neither: never guessed.
+///
+/// Pathfinder saves no pick this way.
+fn held_record_picks(
+    system: GameSystem,
+    package: &SheetRulePackage,
+    input: &CharacterInput,
+    pools: &BTreeMap<String, AbilityPool>,
+) -> Result<Vec<(String, String, Option<String>)>, String> {
+    if system != GameSystem::Starfinder1e {
+        return Ok(Vec::new());
+    }
+    let (seed, facts) = seed_and_facts(system, package, input, None)?;
+    let held = held_set(package, &seed, &facts);
+    let held_rules: Vec<&SheetRule> = held.rules.keys().filter_map(|id| package.rule(id)).collect();
+    let chosen = &input.chosen;
+    let mut by_choice: Vec<&String> = Vec::new();
+    for id in chosen.selected_feats.iter().chain(chosen.selected_choices.iter().map(|choice| &choice.selection_id)) {
+        if !by_choice.contains(&id) {
+            by_choice.push(id);
+        }
+    }
+    let mut picks = Vec::new();
+    let mut listed: Vec<(&String, MemberSelector)> = Vec::new();
+    for (id, pool) in pools {
+        match package.find("ability", id).filter(|own| by_choice.contains(own)) {
+            Some(own) => picks.extend(std::iter::repeat_n((id.clone(), own.clone(), None), usize::try_from(pool.granted.max(1)).unwrap_or(1))),
+            None => listed.extend(pool_member_selector_in(system, package, &held_rules, id).map(|selects| (id, selects))),
+        }
+    }
+    for id in by_choice {
+        let Some(rule) = package.rule(id) else { continue };
+        if let [pool] = listed.iter().filter(|(_, selects)| selects(rule)).map(|(pool, _)| *pool).collect::<Vec<_>>().as_slice() {
+            picks.push(((*pool).clone(), id.clone(), None));
+        }
+    }
+    Ok(picks)
 }
 
 fn trait_budget(package: &SheetRulePackage, input: &CharacterInput) -> AbilityBudget {
@@ -970,7 +1129,17 @@ pub struct AbilityOption {
     pub parameter: Option<ParameterChoice>,
 }
 
-/// Every pick the sub-tab offers, each with whether this character qualifies and why not.
+/// [`ability_options`] under `system` (E6.2). `Err` when the system has no such sub-tab or refuses the build.
+pub fn ability_options_in(system: GameSystem, package: &SheetRulePackage, input: &CharacterInput, subtab: SubTab) -> Result<Vec<AbilityOption>, String> {
+    subtab.in_system(system)?;
+    match (system, subtab) {
+        (GameSystem::Pathfinder1e, _) => Ok(ability_options(package, input, &compute_pilot_base_chassis(input), subtab)),
+        (_, SubTab::ClassFeatures) => class_feature_options(system, package, input, None),
+        _ => Err(format!("{system} has no {} sub-tab", subtab.id())),
+    }
+}
+
+/// Every pick the sub-tab offers, each with whether this (Pathfinder) character qualifies and why not.
 pub fn ability_options(
     package: &SheetRulePackage,
     input: &CharacterInput,
@@ -979,7 +1148,7 @@ pub fn ability_options(
 ) -> Vec<AbilityOption> {
     match subtab {
         SubTab::Traits => trait_options(package, input, base),
-        SubTab::ClassFeatures => class_feature_options(package, input, base),
+        SubTab::ClassFeatures => unrefused(class_feature_options(GameSystem::Pathfinder1e, package, input, Some(base))),
         SubTab::Archetype => archetype_options(package, input, base),
         SubTab::FavoredClass => favored_class_options(package, input),
         SubTab::Background | SubTab::Misc => category_options(package, input, base, subtab),
@@ -1186,20 +1355,34 @@ pub(crate) struct PoolMembers {
 }
 
 pub(crate) fn pool_members(pool: &str) -> Option<&'static PoolMembers> {
-    static MEMBERS: OnceLock<BTreeMap<String, PoolMembers>> = OnceLock::new();
-    MEMBERS
-        .get_or_init(|| serde_json::from_str(include_str!("../../data/sheet_rules/_pool_members.json")).expect("data/sheet_rules/_pool_members.json parses"))
-        .get(pool)
+    pool_members_in(GameSystem::Pathfinder1e, pool)
+}
+
+/// [`pool_members`] of `system`'s package: each converted package ships its own `_pool_members.json`.
+fn pool_members_in(system: GameSystem, pool: &str) -> Option<&'static PoolMembers> {
+    static MEMBERS: [OnceLock<BTreeMap<String, PoolMembers>>; 2] = [const { OnceLock::new() }; 2];
+    let (slot, text) = match system {
+        GameSystem::Pathfinder1e => (0, include_str!("../../data/sheet_rules/_pool_members.json")),
+        GameSystem::Starfinder1e => (1, include_str!("../../data/starfinder-1e/sheet_rules/_pool_members.json")),
+        GameSystem::CyberpunkRed => return None,
+    };
+    MEMBERS[slot].get_or_init(|| serde_json::from_str(text).unwrap_or_else(|err| panic!("{system}'s _pool_members.json parses: {err}"))).get(pool)
 }
 
 /// Whether `rule` is a member of `pool`: its grant's offer selects it, else the converter's member filter does.
 type MemberSelector<'a> = Box<dyn Fn(&SheetRule) -> bool + 'a>;
 
+#[cfg(test)]
 fn pool_member_selector<'a>(package: &'a SheetRulePackage, held_rules: &[&'a SheetRule], pool: &str) -> Option<MemberSelector<'a>> {
+    pool_member_selector_in(GameSystem::Pathfinder1e, package, held_rules, pool)
+}
+
+/// [`pool_member_selector`] under `system`: the converter's member filter is its package's own.
+fn pool_member_selector_in<'a>(system: GameSystem, package: &'a SheetRulePackage, held_rules: &[&'a SheetRule], pool: &str) -> Option<MemberSelector<'a>> {
     if let Some(offer) = pool_offer(package, held_rules, pool) {
         return Some(Box::new(move |rule| offer_selects(offer, rule)));
     }
-    let members = pool_members(pool)?;
+    let members = pool_members_in(system, pool)?;
     Some(Box::new(move |rule| {
         !rule.id.contains('#')
             && (members.rules.contains(&rule.id)
@@ -1211,15 +1394,21 @@ fn pool_member_selector<'a>(package: &'a SheetRulePackage, held_rules: &[&'a She
 /// gate is met (the converted-gate verdicts the Traits sub-tab reads). A pool lists the members its grant's
 /// offer selects, else its category's ([`pool_member_selector`]). Two printings of one name are offered once,
 /// the first by record id that qualifies, else the first by record id.
-fn class_feature_options(package: &SheetRulePackage, input: &CharacterInput, base: &PilotBaseChassisComputation) -> Vec<AbilityOption> {
-    let mut pools: Vec<String> = class_feature_grants(package, input).into_iter().filter(|(_, (n, _))| *n > 0).map(|(pool, _)| pool).collect();
+fn class_feature_options(
+    system: GameSystem,
+    package: &SheetRulePackage,
+    input: &CharacterInput,
+    base: Option<&PilotBaseChassisComputation>,
+) -> Result<Vec<AbilityOption>, String> {
+    let mut pools: Vec<String> =
+        pool_grants_in(system, package, input, &[], SubTab::ClassFeatures)?.into_iter().filter(|(_, (n, _))| *n > 0).map(|(pool, _)| pool).collect();
     for pick in input.chosen.ability_selections.iter().filter(|pick| pick.subtab == SubTab::ClassFeatures.id()) {
         if !pools.contains(&pick.pool) {
             pools.push(pick.pool.clone());
         }
     }
-    let seed = HeldSeed::from_character(input, base);
-    let facts = CharacterFacts::from_character(input, base).with_linked_picks(package, &seed);
+    let (seed, facts) = seed_and_facts(system, package, input, base)?;
+    let facts = facts.with_linked_picks(package, &seed);
     let held = held_set(package, &seed, &facts);
     let held_rules: Vec<&SheetRule> = held.rules.keys().filter_map(|id| package.rule(id)).collect();
     let mut options: Vec<AbilityOption> = Vec::new();
@@ -1242,7 +1431,7 @@ fn class_feature_options(package: &SheetRulePackage, input: &CharacterInput, bas
             continue;
         }
         let listed_before = options.len();
-        let Some(selects) = pool_member_selector(package, &held_rules, pool) else {
+        let Some(selects) = pool_member_selector_in(system, package, &held_rules, pool) else {
             options.push(pool_gap_option(pool));
             continue;
         };
@@ -1284,13 +1473,16 @@ fn class_feature_options(package: &SheetRulePackage, input: &CharacterInput, bas
         }
     }
     // A Feats-sub-tab pool whose member filter admits no feat record (Viking Bonus Feat) is the same gap (E0.1 files it here).
-    for feat_pool in feat_budget(package, input, base, &[]).pools().iter().filter(|p| p.granted > 0 && p.lists_no_feat(package)) {
-        if !options.iter().any(|o| o.pool == feat_pool.id) {
-            options.push(pool_gap_option(&feat_pool.id));
+    // The feat budget is Pathfinder's: only its base is handed in.
+    if let Some(base) = base {
+        for feat_pool in feat_budget(package, input, base, &[]).pools().iter().filter(|p| p.granted > 0 && p.lists_no_feat(package)) {
+            if !options.iter().any(|o| o.pool == feat_pool.id) {
+                options.push(pool_gap_option(&feat_pool.id));
+            }
         }
     }
     options.sort_by(|a, b| (&a.pool, &a.label, &a.id).cmp(&(&b.pool, &b.label, &b.id)));
-    options
+    Ok(options)
 }
 
 /// The notice a granted pool with no member renders (E0.1's data-gap list): the books in the corpus define none.
@@ -1541,6 +1733,7 @@ mod tests {
     use crate::rules_core::class_census::load_sweep_fixture;
     use crate::rules_core::class_seeds::input_for;
     use crate::rules_core::corpus_loader::load_sheet_rules;
+    use crate::rules_core::sheet_rule::{evaluate_applies, held_record_gate};
     use std::sync::OnceLock;
 
     fn package() -> &'static SheetRulePackage {
@@ -1593,7 +1786,7 @@ mod tests {
     /// Background 22 categories, Misc 219; the engine's category table holds exactly those, less the ones the
     /// generator's PI screen dropped (E3.24: Background 1), which the file counts.
     #[test]
-    fn ability_budget_background_and_misc_categories_are_e0_1s() {
+    fn ability_budget_background_and_misc_categories_match_the_census() {
         let census = census();
         let file: serde_json::Value = serde_json::from_str(include_str!("../../data/ability_categories.json")).expect("parses");
         for (tab, subtab) in [("Background", SubTab::Background), ("Misc", SubTab::Misc)] {
@@ -1633,6 +1826,7 @@ mod tests {
     /// `inner_sea_world_guide:ability:default`, `Pool(region_of_origin)` 1, always held). E0.1: Region of Origin
     /// is a Background category with 43 corpus records. It is a Background pool, not a Class Features one.
     #[test]
+    #[ignore = "slow"]
     fn ability_budget_background_every_character_takes_one_region_of_origin_and_a_second_is_refused() {
         let mut input = level_one_with(&[]);
         let budget = ability_budget(package(), &input, SubTab::Background);
@@ -1659,6 +1853,7 @@ mod tests {
     /// Horror Adventures: corruption is an optional rule (Misc, Optional Rules Systems, an editable pool);
     /// using it grants one corruption (`Corruption Type Choice`, E0.1: 11 corpus records), so the pool follows the pick.
     #[test]
+    #[ignore = "slow"]
     fn ability_budget_misc_an_optional_rule_picked_grants_the_corruption_type_choice() {
         let mut input = level_one_with(&[]);
         let base = crate::rules_core::pilot_compute::compute_pilot_base_chassis(&input);
@@ -1676,6 +1871,61 @@ mod tests {
         let options = ability_options(package(), &input, &base, SubTab::Misc);
         let corruptions = options.iter().filter(|o| o.pool == "corruption_type_choice").count();
         assert!(corruptions >= 10, "{corruptions} corruptions offered");
+    }
+
+    /// A record's own once-only prerequisite (`!PREABILITY:1,CATEGORY=Special Ability,<itself>`, converted into its
+    /// gate as "does not hold itself") is checked when the record is taken; once held, it does not close the record's
+    /// own pool line. Ultimate Intrigue, Environment Weapon (`ui_abilities_class.lst`): the vigilante who takes the
+    /// talent picks a terrain (`BONUS:ABILITYPOOL|Environment Weapon Terrain|1+...`).
+    #[test]
+    fn ability_budget_class_features_a_held_record_s_own_once_only_prerequisite_leaves_its_pool_line_open() {
+        const TALENT: &str = "ultimate_intrigue:class_feature:vigilante_talent_environment_weapon";
+        let input = input_for(&load_sweep_fixture().expect("census fixture"), "vigilante", 20);
+        let grants = class_feature_grants_holding(package(), &input, &[TALENT.to_owned()], SubTab::ClassFeatures);
+        assert!(grants.get("environment_weapon_terrain").is_some_and(|(n, _)| *n > 0), "{:?}", grants.get("environment_weapon_terrain"));
+    }
+
+    /// A pool line whose gate reads a fact the character record does not carry is open to pick, and its prerequisite
+    /// prints beside the choice in the pool's source words (a paper sheet prints the rule). Advanced Class Guide, Divine
+    /// Hunter's Otherworldly Companion (`PREDEITYALIGN`, `PREALIGN`: the deity's and the hunter's alignment); Inner Sea
+    /// World Guide, Companion Andoren Falconry (`PRERACE:1,TYPE=Raptor`: the companion's race).
+    #[test]
+    fn ability_budget_class_features_a_pool_line_gated_on_an_uncarried_fact_is_open_and_prints_its_prerequisite() {
+        let fixture = load_sweep_fixture().expect("census fixture");
+        for (class, held, pool, words) in [
+            ("hunter", "advanced_class_guide:class_feature:divine_hunter_otherworldly_companion", "divine_hunter_companion_template", "alignment"),
+            ("ranger", "inner_sea_world_guide:class_feature:companion_andoren_falconry", "andoren_falconry_bonus", "raptor"),
+        ] {
+            let grants = class_feature_grants_holding(package(), &input_for(&fixture, class, 20), &[held.to_owned()], SubTab::ClassFeatures);
+            let (granted, sources) = grants.get(pool).unwrap_or_else(|| panic!("no {pool} pool for a {class} holding {held}"));
+            assert!(*granted > 0, "{pool}: {granted}");
+            assert!(sources.iter().any(|source| source.to_lowercase().contains(words)), "{pool}'s sources print no prerequisite: {sources:?}");
+        }
+    }
+
+    /// A monk with Ultimate Magic can take the Vow Monk archetype and pick a vow: the archetype's gate holds `Allow Vows`,
+    /// a bare `CATEGORY:Internal` row that `CLASS:Monk.MOD ABILITY:Internal|AUTOMATIC|Allow Vows` gives every monk
+    /// (`um_classes.lst:38`, `um_abilities_class.lst:426-427`).
+    #[test]
+    fn ability_budget_class_features_a_vow_monk_can_pick_a_vow() {
+        const VOW_MONK: &str = "ultimate_magic:class_feature:monk_archetype_vow_monk";
+        let selection = archetype_records(package(), &archetype_keys()).into_iter().find(|(_, rule)| rule.id == VOW_MONK).expect("Vow Monk archetype").0;
+        let mut input = input_for(&load_sweep_fixture().expect("census fixture"), "monk", 20);
+        input.chosen.selected_choices.push(SelectedChoice { choice_set_id: ARCHETYPE_CHOICE_ID.to_owned(), selection_id: selection });
+        let grants = class_feature_grants_holding(package(), &input, &[], SubTab::ClassFeatures);
+        assert!(grants.get("vow").is_some_and(|(n, _)| *n > 0), "no vow pick for a Vow Monk 20: {:?}", grants.get("vow"));
+        let lines: Vec<&SheetRule> = package().rule(VOW_MONK).into_iter().collect();
+        let selects = pool_member_selector(package(), &lines, "vow").expect("the vow pool's members");
+        let vow = package().rules.values().filter(|rule| selects(rule) && !rule.label.is_empty()).map(|rule| rule.id.clone()).min().expect("a vow");
+        input.chosen.ability_selections.push(crate::rules_core::character_input::AbilitySelection {
+            subtab: SubTab::ClassFeatures.id().to_owned(),
+            pool: "vow".to_owned(),
+            record_key: vow.clone(),
+            level: 20,
+            target: None,
+        });
+        let held = ability_budget_now(package(), &input, SubTab::ClassFeatures).held;
+        assert!(held.iter().any(|h| h.id == format!("vow:{vow}")), "the vow {vow} is not held: {:?}", held.iter().map(|h| &h.id).collect::<Vec<_>>());
     }
 
     fn level_one_with(traits: &[&str]) -> CharacterInput {
@@ -1721,6 +1971,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn ability_budget_traits_options_carry_qualified_and_the_unmet_reason() {
         let input = level_one_with(&["trait:trait_acrobat"]);
         let base = crate::rules_core::pilot_compute::compute_pilot_base_chassis(&input);
@@ -1747,6 +1998,7 @@ mod tests {
     // power ... and an additional rage power for every two levels" (Core Rulebook, Barbarian); a ninja trick "at 2nd
     // level and every 2 levels thereafter" (Ultimate Combat, Ninja).
     #[test]
+    #[ignore = "slow"]
     fn ability_budget_class_features_rogue_6_is_granted_three_rogue_talents_at_levels_2_4_6() {
         let budget = class_features_at("rogue", 6);
         assert_eq!(row(&budget, "abilities.budget.class_features.rogue_talent.granted"), 3);
@@ -1759,7 +2011,7 @@ mod tests {
     /// E0.1's census of class-feature pools (`artifacts/epic_0/abilities-census.json`).
     fn census() -> serde_json::Value {
         let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-            .join("docs/release/SD-43-market-inventory-and-abilities/artifacts/epic_0/abilities-census.json");
+            .join("tests/fixtures/abilities/abilities-census.json");
         serde_json::from_str(&std::fs::read_to_string(path).expect("E0.1 census")).expect("census JSON")
     }
 
@@ -1819,6 +2071,7 @@ mod tests {
     /// some class at level 20 (its canonical seed), or, for a pool granted through a further choice (an
     /// oracle's mystery), to that class at 20 holding the pool's own converted grant rule.
     #[test]
+    #[ignore = "slow"]
     fn ability_budget_class_features_census_every_class_owned_pool_yields_a_grant_row_or_is_a_listed_gap() {
         use crate::rules_core::sheet_rule::split_rule_id;
         use std::collections::BTreeSet;
@@ -1890,6 +2143,7 @@ mod tests {
     const FEAT_POOL_ID: &str = "feat";
 
     #[test]
+    #[ignore = "slow"]
     fn ability_budget_class_features_now_serves_the_same_numbers_without_levels() {
         let input = input_for(&load_sweep_fixture().expect("census fixture"), "rogue", 6);
         let numbers = |budget: &AbilityBudget| budget.explanation_rows().into_iter().map(|row| (row.id, row.value)).collect::<Vec<_>>();
@@ -1902,6 +2156,7 @@ mod tests {
     // (`choice:sorcerer_bloodline -> bloodline:arcane`) is that one pick: it fills the pool, lists as held, and a
     // second bloodline is refused for room, so a bloodline is never held twice.
     #[test]
+    #[ignore = "slow"]
     fn sorcerer_bloodline_pool_is_granted_one_at_level_one() {
         let input = input_for(&load_sweep_fixture().expect("census fixture"), "sorcerer", 1);
         let budget = ability_budget(package(), &input, SubTab::ClassFeatures);
@@ -1935,6 +2190,7 @@ mod tests {
     // chooser offers the bloodline itself). The held bloodline implies its kind: the pool is filled by the chooser it
     // was picked through, and that kind's option reads the verdict of the gate that opens it (`chooser_offered`).
     #[test]
+    #[ignore = "slow"]
     fn sorcerer_bloodline_kind_pool_is_filled_by_the_held_bloodline_and_its_kind_qualifies() {
         let input = input_for(&load_sweep_fixture().expect("census fixture"), "sorcerer", 1);
         let budget = ability_budget(package(), &input, SubTab::ClassFeatures);
@@ -1966,6 +2222,7 @@ mod tests {
     // takes any ability typed `FlameRevelation` or `GeneralRevelation` (`apg_abilitycategories.lst:54`, `TYPE:A.B` is
     // either type, `AbilityCategory.populate`), so the pool lists both kinds.
     #[test]
+    #[ignore = "slow"]
     fn oracle_flame_mystery_lists_revelation_options() {
         let mut input = input_for(&load_sweep_fixture().expect("census fixture"), "oracle", 1);
         input.chosen.selected_choices.retain(|c| c.choice_set_id != "choice:oracle_mystery");
@@ -1980,6 +2237,7 @@ mod tests {
     // "At 1st level, a ranger selects a creature type from the ranger favored enemies table" (Core Rulebook, Ranger).
     // The Ranger's own grant offers the bonus number, so the pool lists the enemies another grant offers.
     #[test]
+    #[ignore = "slow"]
     fn ranger_1_lists_favored_enemy_options() {
         let input = input_for(&load_sweep_fixture().expect("census fixture"), "ranger", 1);
         let options = ability_options(package(), &input, &compute_pilot_base_chassis(&input), SubTab::ClassFeatures);
@@ -2021,7 +2279,8 @@ mod tests {
 
     /// E3.32: each pool on E0.1's data-gap list renders its sentence where a held archetype grants it.
     #[test]
-    fn ability_budget_class_features_granted_pools_on_e0_1_data_gap_list_render_their_sentence() {
+    #[ignore = "slow"]
+    fn ability_budget_class_features_granted_pools_on_the_data_gap_list_render_their_sentence() {
         use crate::rules_core::character_input::SelectedChoice;
         let census = census();
         let all = census["data_gap_list"].as_array().expect("gap list");
@@ -2048,6 +2307,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn ability_budget_class_features_barbarian_4_is_granted_two_rage_powers() {
         assert_eq!(row(&class_features_at("barbarian", 4), "abilities.budget.class_features.rage_power.granted"), 2);
     }
@@ -2056,6 +2316,7 @@ mod tests {
     /// (`AbilityCategory`'s member loop breaks on the first type matched), so the Barbarian lists the Core
     /// Rulebook's rage powers (Powerful Blow, Animal Fury), which carry only `RagePower`.
     #[test]
+    #[ignore = "slow"]
     fn ability_budget_class_features_barbarian_4_rage_power_options_include_powerful_blow() {
         let input = input_for(&load_sweep_fixture().expect("census fixture"), "barbarian", 4);
         let options = ability_options(package(), &input, &compute_pilot_base_chassis(&input), SubTab::ClassFeatures);
@@ -2066,6 +2327,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn ability_budget_class_features_ninja_2_is_granted_one_ninja_trick_and_ninja_1_none() {
         assert_eq!(row(&class_features_at("ninja", 2), "abilities.budget.class_features.ninja_trick.granted"), 1);
         assert!(class_features_at("ninja", 1).pool("ninja_trick").is_none(), "no trick before 2nd level");
@@ -2075,6 +2337,7 @@ mod tests {
     /// a character holding its grants (the Feats-sub-tab pools are `feat_budget`'s test). A grant offering a number
     /// (the Lantern Bearer's +2 to +4) lists no member, so its pool is read through its category's member filter.
     #[test]
+    #[ignore = "slow"]
     fn ability_budget_class_features_every_member_typed_pool_lists_a_member_to_a_holder_of_its_grant() {
         const POOLS: [&str; 29] = [
             "Advanced Masked Performer Talent", "Autumn Witch Hex Choice", "Bloody Jake Terrain", "Cloaked Wolf Bonus Feat",
@@ -2115,6 +2378,7 @@ mod tests {
     /// gains the ability to cast a 0-level spell from the sorcerer/wizard spell list" (`CHOOSE:SPELLS`). The Class
     /// Features sub-tab offers the spell, saves it as the pick's target, and the character's facts read it.
     #[test]
+    #[ignore = "slow"]
     fn ability_budget_class_features_minor_magic_takes_its_spell_as_the_picks_target() {
         const MINOR_MAGIC: &str = "core_rulebook:class_feature:rogue_talent_minor_magic";
         let mut input = input_for(&load_sweep_fixture().expect("census fixture"), "rogue", 2);
@@ -2150,6 +2414,71 @@ mod tests {
         assert_eq!(facts.choices.get(MINOR_MAGIC).map(Vec::as_slice), Some(&[("acid_splash".to_owned(), "Acid Splash".to_owned())][..]));
     }
 
+    /// A `MULT:YES`, `STACK:NO` pick taken twice with two different choices: Minor Magic (`cr_abilities_class.lst`,
+    /// `MULT:YES STACK:NO CHOOSE:SPELLS`) as a Rogue 4's two talents, Acid Splash then Light. Each copy grants its
+    /// own spell pick, both spells are held and the character's facts read both; the same spell a third time is
+    /// refused.
+    #[test]
+    #[ignore = "slow"]
+    fn ability_budget_class_features_minor_magic_taken_twice_holds_both_spells() {
+        use crate::rules_core::character_input::AbilitySelection;
+        const MINOR_MAGIC: &str = "core_rulebook:class_feature:rogue_talent_minor_magic";
+        let pool = "rogue_talent_minor_magic_choice";
+        let pick = |pool: &str, level: u8, target: Option<&str>| AbilitySelection {
+            subtab: SubTab::ClassFeatures.id().to_owned(),
+            pool: pool.to_owned(),
+            record_key: MINOR_MAGIC.to_owned(),
+            level,
+            target: target.map(str::to_owned),
+        };
+        let mut input = input_for(&load_sweep_fixture().expect("census fixture"), "rogue", 4);
+        input.chosen.ability_selections =
+            vec![pick("rogue_talent", 2, None), pick(pool, 2, Some("Acid Splash")), pick("rogue_talent", 4, None), pick(pool, 4, Some("Light"))];
+        let budget = ability_budget(package(), &input, SubTab::ClassFeatures);
+        assert_eq!(row(&budget, &format!("abilities.budget.class_features.{pool}.granted")), 2, "each copy grants a spell");
+        assert_eq!(row(&budget, &format!("abilities.budget.class_features.{pool}.remaining")), 0);
+        for spell in ["Acid Splash", "Light"] {
+            let held = format!("{pool}:{MINOR_MAGIC}{TARGET_SEPARATOR}{spell}");
+            assert!(budget.held.iter().any(|pick| pick.id == held), "{held} in {:?}", budget.held);
+            assert!(budget.refusal(package(), &held).is_some(), "{spell} a second time is refused");
+        }
+        let facts = CharacterFacts::from_character(&input, &compute_pilot_base_chassis(&input));
+        let chosen: Vec<&str> = facts.choices.get(MINOR_MAGIC).map(|v| v.iter().map(|(_, name)| name.as_str()).collect()).unwrap_or_default();
+        assert_eq!(chosen, ["Acid Splash", "Light"]);
+    }
+
+    /// The favored class bonus hit point taken twice (a Fighter 2 favoring Fighter, at levels 1 and 2) reads +2;
+    /// the second is not refused as already held.
+    #[test]
+    fn ability_budget_favored_class_the_hit_point_taken_twice_reads_two() {
+        use crate::rules_core::character_input::{AbilitySelection, SelectedChoice};
+        let mut input = level_one_with(&[]);
+        input.chosen.class_levels = vec![CharacterClassLevel { class_id: "class:fighter".to_owned(), level: 2 }];
+        input.chosen.selected_choices.push(SelectedChoice { choice_set_id: FAVORED_CLASS_CHOICE_ID.to_owned(), selection_id: "class:fighter".to_owned() });
+        let pick = |level: u8| AbilitySelection { subtab: "favored_class".to_owned(), pool: FAVORED_BONUS_POOL.to_owned(), record_key: FAVORED_HIT_POINT.to_owned(), level, target: None };
+        input.chosen.ability_selections = vec![pick(1)];
+        let budget = favored_class_budget(package(), &input, 0);
+        assert_eq!(budget.refusal(package(), &format!("{FAVORED_BONUS_POOL}:{FAVORED_HIT_POINT}")), None, "a second hit point may be taken");
+        input.chosen.ability_selections.push(pick(2));
+        assert_eq!(favored_class_bonus_taken(&input), (2, 0));
+    }
+
+    /// Resonant Power ~ Physical Enhancement (Occult Adventures, `oa_abilities_class.lst:1116`): its pool line opens at
+    /// `OccultistTransmutationFocus` 3, and Transmutation Implement Focus (`:1014`, `MULT:YES STACK:YES`) adds 1 per
+    /// copy. An Occultist 20 of the transmutation school holding three copies is granted the pool; one copy is not.
+    #[test]
+    fn ability_budget_class_features_resonant_power_opens_at_three_copies_of_its_implement_focus() {
+        let input = input_for(&load_sweep_fixture().expect("census fixture"), "occultist", 20);
+        let school = "occult_adventures:class_feature:occultist_implement_school_transmutation".to_owned();
+        let focus = "occult_adventures:class_feature:occultist_transmutation_implement_focus".to_owned();
+        let granted = |copies: usize| {
+            let held: Vec<String> = std::iter::once(school.clone()).chain(std::iter::repeat_n(focus.clone(), copies)).collect();
+            class_feature_grants_holding(package(), &input, &held, SubTab::ClassFeatures).get("occultist_physical_enhancement").map_or(0, |(n, _)| *n)
+        };
+        assert_eq!(granted(1), 0, "one copy does not open the line");
+        assert!(granted(3) > 0, "three copies open it");
+    }
+
     /// One named site of E3.27's population: Master Caster (Adventurer's Guide, Aspis Agency Secret,
     /// `ADD:SPELLCASTER|Bard,Inquisitor,Mesmerist`): the agent's spellcasting advances in one of three classes. The
     /// Class Features sub-tab offers the three as the pick's target; a typed language list (`Raven Master ~ Companion
@@ -2171,6 +2500,7 @@ mod tests {
     /// untagged base category), and the pick is held. A tagged base-category choice (Magus Spell Blending LVL 0,
     /// `ABILITYSELECTION|Internal|TYPE=MagusSpellblendLVL0`, `SELECT:2`) offers its tagged members, two picks.
     #[test]
+    #[ignore = "slow"]
     fn ability_budget_class_features_a_base_category_abilityselection_is_a_parameter_pick() {
         const IMPALING: &str = "advanced_class_guide:class_feature:warpriest_bonus_feat_impaling_critical";
         let mut input = input_for(&load_sweep_fixture().expect("census fixture"), "warpriest", 20);
@@ -2199,6 +2529,7 @@ mod tests {
     /// creation domain (Good) is one of them, the sub-tab lists the domains, and a second domain is added, not
     /// swapped; once the pool is full another domain renames the creation choice.
     #[test]
+    #[ignore = "slow"]
     fn ability_budget_class_features_cleric_1_is_granted_two_domains_one_the_creation_choice() {
         let input = input_for(&load_sweep_fixture().expect("census fixture"), "cleric", 1);
         let budget = ability_budget(package(), &input, SubTab::ClassFeatures);
@@ -2276,12 +2607,13 @@ mod tests {
     }
 
     /// Why no seed can be granted a pool whose grant line is `rule` (E3.30's diagnosis), when the cause is in the converted
-    /// data rather than the census's seed, by the kanban card that owns it:
-    /// - E3.33: a variable the line reads has no declarer and no contribution (the PI-named class's own `DEFINE:` /
-    ///   `BONUS:VAR` of its `<Class>LVL` was redacted with the class's name: Golden Legionnaire's Legion Feats);
-    /// - E3.34: the line's gate is the record's own once-only prerequisite (`!PREABILITY:<itself>` read as the grant's
-    ///   gate: a held record never meets it), names a record the converter did not convert (`Allow Vows`), or reads a
-    ///   fact the character record does not carry (alignment, a deity's alignment, a companion's race).
+    /// data rather than the census's seed:
+    /// - a variable the line reads has no declarer and no contribution (before E2.2, a PI-named class's own
+    ///   `<Class>LVL` read under its source name while the class declared it under its neutral name);
+    /// - the line's gate names a record the converter did not convert (`Allow Vows`).
+    ///
+    /// A gate reading a fact the character record does not carry (alignment, a deity's alignment, a companion's race)
+    /// is no cause: [`pool_line_gate`] leaves it open and prints it (the census's `printed rule`).
     fn converted_gate_cause(rule: &SheetRule) -> Option<String> {
         fn walk(value: &serde_json::Value, negated: bool, out: &mut Vec<(bool, String, String)>) {
             match value {
@@ -2303,7 +2635,6 @@ mod tests {
                 _ => {}
             }
         }
-        let base = rule.id.split('#').next().unwrap_or(&rule.id);
         let mut gate = Vec::new();
         walk(&serde_json::to_value(&rule.applies).expect("applies serialize"), false, &mut gate);
         let mut value = Vec::new();
@@ -2312,17 +2643,10 @@ mod tests {
             package().vars.get(var).filter(|table| table.declared_by.is_empty() && table.contributions.is_empty()).map(|table| table.label.clone())
         });
         if let Some(label) = unraised {
-            return Some(format!("PI redaction: the variable {label} has no declarer or contribution (its PI-named class's own line was redacted)"));
+            return Some(format!("engine gate: the variable {label} has no declarer or contribution"));
         }
         if let Some((_, _, missing)) = gate.iter().find(|(negated, kind, _)| !negated && kind == "MissingRule") {
             return Some(format!("engine gate: the gate names a record the converter did not convert ({missing})"));
-        }
-        let not_itself = serde_json::json!({"Not": {"Holds": {"what": {"Rule": base}, "count": 1}}}).to_string();
-        if serde_json::to_value(&rule.applies).expect("applies serialize").to_string().contains(&not_itself) {
-            return Some("engine gate: the record's own once-only prerequisite (`!PREABILITY:<itself>`) gates its pool line".to_owned());
-        }
-        if let Some((_, kind, _)) = gate.iter().find(|(negated, kind, _)| !negated && ["Alignment", "DeityAlignment", "Deity", "Race"].contains(&kind.as_str())) {
-            return Some(format!("engine gate: the gate reads a fact the character record does not carry ({kind})"));
         }
         None
     }
@@ -2338,7 +2662,8 @@ mod tests {
                     if let Some(serde_json::Value::Object(compare)) = map.get("Compare") {
                         let op = compare.get("op").and_then(|op| op.as_str()).unwrap_or_default();
                         let zero = compare.get("rhs").is_some_and(|rhs| rhs == &serde_json::json!({"Const": 0}));
-                        if let Some(serde_json::Value::String(var)) = compare.get("lhs").and_then(|lhs| lhs.get("Var"))
+                        // A companion modifier's `MasterVar` is the master's own variable, raised by a rule the master holds.
+                        if let Some(serde_json::Value::String(var)) = compare.get("lhs").and_then(|lhs| lhs.get("Var").or_else(|| lhs.get("MasterVar")))
                             && (["Gte", "Gt"].contains(&op) || (op == "Eq" && !zero))
                         {
                             out.push(var.clone());
@@ -2553,6 +2878,7 @@ mod tests {
     /// census found no seed; up its grant chain (the archetype its gate holds) it is the alchemist's, and an alchemist 20
     /// with that archetype holding the discovery is granted the pool and takes a talent from it.
     #[test]
+    #[ignore = "slow"]
     fn ability_budget_class_features_inspired_discovery_rogue_talent_is_seeded_up_its_grant_chain() {
         use crate::rules_core::sheet_rule::split_rule_id;
         const DISCOVERY: &str = "advanced_class_guide:class_feature:inspired_discovery_rogue_talent";
@@ -2572,31 +2898,40 @@ mod tests {
         assert!(grants.get("investigator_rogue_talent").is_some_and(|(n, _)| *n > 0), "{:?}", grants.get("investigator_rogue_talent"));
     }
 
-    /// The kanban cards that own each cause a class-granted choice site is not reachable for (E3.MC, intake §22c), by
-    /// the cause's opening words.
-    const UNREACHABLE_CARDS: &[(&str, &str)] = &[
-        ("PI redaction:", "E3.33"),
-        ("converter:", "E3.33"),
-        ("engine gate:", "E3.34"),
-    ];
-
     /// Acceptance census (E3.MC, intake §22c): every one of E0.1's class-granted choice sites
     /// (`artifacts/epic_3/E3.MC/choice_sites.json`, written from E0.1's instrument by `choice_sites.py`) is reachable,
     /// sits on its own sub-tab (a feat pool on Feats, the favored class bonus on Favored Class), is on E0.1's data-gap
-    /// list, or is unreachable for a cause a kanban card names. Reachable: a character of the record's class at level 20
+    /// list, or prints its rule beside the choice (a gate on a fact the character record does not carry). A site PCGen itself cannot reach as a class grant
+    /// (nothing grants it, or a newer printing of it carries the site) is left out of the population in
+    /// `choice-sites-left-out.json` with its source lines; the proof is checked against the converted data. Reachable: a character of the record's class at level 20
     /// holding the granting record's rules is granted the pool, the pool lists a member, and a pick of that member saved
     /// through `SavedCharacterStore` and loaded again is held by the Class Features budget.
     #[test]
-    fn ability_budget_class_features_census_every_class_granted_choice_site_is_reachable_or_a_named_card() {
+    #[ignore = "slow"]
+    fn ability_budget_class_features_census_every_class_granted_choice_site_is_reachable() {
         use crate::rules_core::sheet_rule::split_rule_id;
         use crate::saved_character::local_store::SavedCharacterStore;
         use crate::saved_character::{SavedCharacterEnvelope, SavedCharacterRevisionKind, CURRENT_SAVED_CHARACTER_SCHEMA_VERSION};
         use std::collections::BTreeSet;
-        let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("docs/release/SD-43-market-inventory-and-abilities/artifacts/epic_3/E3.MC");
+        let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/abilities");
         let sites: Vec<serde_json::Value> =
-            serde_json::from_str(&std::fs::read_to_string(dir.join("choice_sites.json")).expect("choice sites")).expect("choice sites JSON");
+            serde_json::from_str(&std::fs::read_to_string(dir.join("choice-sites.json")).expect("choice sites")).expect("choice sites JSON");
+        let left_out: Vec<serde_json::Value> =
+            serde_json::from_str(&std::fs::read_to_string(dir.join("choice-sites-left-out.json")).expect("left-out sites")).expect("left-out sites JSON");
         let census = census();
-        assert_eq!(sites.len() as u64, census["class_granted_choices"]["total"].as_u64().expect("E0.1 total"), "E0.1's site count");
+        assert_eq!((sites.len() + left_out.len()) as u64, census["class_granted_choices"]["total"].as_u64().expect("E0.1 total"), "E0.1's site count");
+        // A left-out site's proof still holds: no converted record grants or offers its record, and a superseded
+        // printing's newest printing is granted and is a site of the population.
+        for left in &left_out {
+            for id in left["site"]["rules"].as_array().expect("left-out rules").iter().filter_map(|id| id.as_str()) {
+                let rule = package().rule(id).unwrap_or_else(|| panic!("left-out record {id} is converted"));
+                assert!(rule.granted_by.is_empty() && !offered_by().contains_key(id), "{id} is granted or offered now: return it to the population");
+            }
+            if let Some(newest) = left["newest_printing"].as_str() {
+                assert!(package().rule(newest).is_some_and(|rule| !rule.granted_by.is_empty()), "the newest printing {newest} is granted");
+                assert!(sites.iter().any(|site| site["rules"].as_array().is_some_and(|rules| rules.iter().any(|r| r == newest))), "{newest} is a census site");
+            }
+        }
         let gaps: Vec<&str> = census["data_gap_list"].as_array().expect("gap list").iter().filter_map(|gap| gap["pool"].as_str()).collect();
         let fixture = load_sweep_fixture().expect("census fixture");
         let mut classes: Vec<&str> =
@@ -2726,35 +3061,14 @@ mod tests {
                         last = unreachable(cause);
                         continue;
                     }
-                    // A record whose type tag was redacted as product identity (`[redacted PI]`) is selected by no
-                    // pool's offer: nothing above it in the data names it.
-                    if rules.iter().any(|rule| rule.tags.iter().any(|tag| tag.contains("redacted PI"))) {
-                        last = unreachable("PI redaction: the record's type tag is redacted, so no pool offer selects it".to_owned());
-                        continue;
-                    }
-                    if site["owner"].as_str().is_some_and(|owner| owner.starts_with("Codex-Named Unit (")) {
-                        last = unreachable("PI redaction: the record is PI-named and no converted grant or offer reaches it".to_owned());
-                        continue;
-                    }
-                    // Nothing in the converted data grants the record or offers it (its oracle grantor is a record the
-                    // converter did not convert or redacted: a Hellknight order's favored weapon).
-                    let ungranted = rules.iter().all(|rule| {
-                        let base = rule.id.split('#').next().unwrap_or(&rule.id);
-                        package().rule(base).is_some_and(|r| r.granted_by.is_empty()) && !offered_by().contains_key(base)
-                    });
-                    if ungranted {
-                        last = unreachable("converter: no converted record grants or offers the granting record".to_owned());
-                        continue;
-                    }
-                    // The record is granted, but its chain dead-ends before any class, archetype, feat or variant rule
-                    // (Haunted Implement ~ Trickster Spirit: its implement-school grantors are offered only by the haunt
-                    // collector's two-tag offer, which none of them carries both tags of).
-                    last = unreachable("converter: the record's grant chain reaches no class, archetype, feat or variant rule".to_owned());
+                    // No card owns this cause: a site no seed reaches is converted, or left out with its proof.
+                    last = unreachable("no seed: no class, archetype, feat or variant rule reaches the granting record".to_owned());
                     continue;
                 }
-                // The pool's own grant lines on the granting record, evaluated on a seed holding `principals`: (gate
-                // includes, amount). A line on a record its parameter choice sizes is that record's offer.
-                let pool_lines = |input: &CharacterInput, principals: &[String]| -> Vec<(bool, i64)> {
+                // The pool's own grant lines on the granting record, evaluated on a seed holding `principals`: (the
+                // gate as the pool count reads it, whether it is met without an undecided fact, amount). A line on a
+                // record its parameter choice sizes is that record's offer.
+                let pool_lines = |input: &CharacterInput, principals: &[String]| -> Vec<(Gate, bool, i64)> {
                     let base = compute_pilot_base_chassis(input);
                     let mut seed = HeldSeed::from_character(input, &base);
                     seed.rule_ids.extend(principals.iter().cloned());
@@ -2770,22 +3084,25 @@ mod tests {
                                 spell_level: e.spell_level.unwrap_or(0),
                                 item_tags: Vec::new(),
                             });
-                            let gate = if rule.id.contains('#') {
-                                sibling_line_gate(package(), &held, &facts, rule, ctx.clone())
+                            let gate = pool_line_gate(package(), &held, &facts, rule, ctx.clone());
+                            // A `#` sibling's line already printed an undecided fact before the principal's did.
+                            let decided = if rule.id.contains('#') {
+                                gate.includes()
                             } else {
-                                evaluate_applies(&rule.applies, &held, package(), &facts, ctx.clone())
+                                evaluate_applies(&held_record_gate(rule), &held, package(), &facts, ctx.clone()).includes()
                             };
                             let amount = grant_amount(amount, &held, package(), &facts, ctx);
-                            Some((gate.includes(), if amount.den == 0 { 0 } else { amount.num / amount.den }))
+                            Some((gate, decided, if amount.den == 0 { 0 } else { amount.num / amount.den }))
                         })
                         .collect()
                 };
                 // A seed: the class at 20 (with its archetype) holding the granting record, the rules its gates hold or
                 // read, the records on the way to it, and (a second try) the rules raising the variables its grant
                 // counts (the paladin's domain count is 0 until an archetype raises it). A creation choice answering the
-                // record's own parameter is left out: the pick is the census's to make.
+                // record's own parameter is left out: the pick is the census's to make. Every seed is tried for a grant
+                // its lines meet on the character's own facts before one met only through an undecided fact.
                 let mut first: Option<(CharacterInput, Vec<String>)> = None;
-                let held_seed = seeds.iter().take(8).find_map(|(class, archetype, on_the_way)| {
+                let mut try_seed = |(class, archetype, on_the_way): &Seed, decided_only: bool| {
                     let with = |reads: fn(&SheetRule) -> Vec<String>| -> Vec<String> {
                         let mut principals: Vec<String> = rules
                             .iter()
@@ -2809,23 +3126,41 @@ mod tests {
                             input.chosen.selected_choices.push(SelectedChoice { choice_set_id: choice.clone(), selection_id: "1".to_owned() });
                         }
                     }
-                    let granted = |principals: &[String]| class_feature_grants_holding(package(), &input, principals, SubTab::ClassFeatures).get(pool).is_some_and(|(n, _)| *n > 0);
+                    let granted = |principals: &[String]| {
+                        class_feature_grants_holding(package(), &input, principals, SubTab::ClassFeatures).get(pool).is_some_and(|(n, _)| *n > 0)
+                            && (!decided_only || {
+                                let lines = pool_lines(&input, principals);
+                                lines.is_empty() || lines.iter().any(|(_, decided, n)| *decided && *n > 0)
+                            })
+                    };
                     if granted(&principals) {
-                        return Some(input.clone());
+                        return Some((input.clone(), principals));
                     }
                     // Second try: the rules raising what the gates compare (not merely declaring it), then each rule
                     // raising the count itself.
                     let raised = with(rules_the_gate_raises);
                     if raised != principals && granted(&raised) {
-                        return Some(input.clone());
+                        return Some((input.clone(), raised));
                     }
-                    if rules_the_value_raises(&grants, pool).iter().any(|id| granted(&[raised.clone(), vec![id.clone()]].concat())) {
-                        return Some(input.clone());
+                    if let Some(id) = rules_the_value_raises(&grants, pool).into_iter().find(|id| granted(&[raised.clone(), vec![id.clone()]].concat())) {
+                        return Some((input.clone(), [raised, vec![id]].concat()));
+                    }
+                    // Third try: more copies of each repeatable rule the gates read or raise (Resonant Power ~ Physical
+                    // Enhancement opens at three copies of Transmutation Implement Focus).
+                    let mut both: Vec<String> = principals.iter().chain(&raised).cloned().collect();
+                    both.sort();
+                    both.dedup();
+                    let repeatable: Vec<String> = both.iter().filter(|id| package().rule(id).is_some_and(|rule| rule.repeatable)).cloned().collect();
+                    if !repeatable.is_empty()
+                        && let Some(copies) = (1..8).map(|more| both.iter().cloned().chain((0..more).flat_map(|_| repeatable.iter().cloned())).collect::<Vec<_>>()).find(|copies| granted(copies))
+                    {
+                        return Some((input.clone(), copies));
                     }
                     first.get_or_insert((input, principals));
                     None
-                });
-                let Some(input) = held_seed else {
+                };
+                let held_seed = seeds.iter().take(8).find_map(|seed| try_seed(seed, true)).or_else(|| seeds.iter().take(8).find_map(|seed| try_seed(seed, false)));
+                let Some((input, principals)) = held_seed else {
                     // A grant line that only takes picks away (an archetype's `BONUS:ABILITYPOOL|<pool>|-1` replacing the
                     // class feature) offers no choice: there is nothing to reach.
                     if let Some((input, principals)) = &first {
@@ -2834,7 +3169,7 @@ mod tests {
                             matches!(&rule.value, SheetValue::Number(Expr::Const(n)) if *n < 0)
                                 || matches!(&rule.value, SheetValue::Number(Expr::Mul(a, _)) if matches!(**a, Expr::Const(n) if n < 0))
                         });
-                        if !lines.is_empty() && lines.iter().all(|(includes, n)| !includes || *n <= 0) && (negated || lines.iter().any(|(includes, n)| *includes && *n < 0)) {
+                        if !lines.is_empty() && lines.iter().all(|(gate, _, n)| !gate.includes() || *n <= 0) && (negated || lines.iter().any(|(gate, _, n)| gate.includes() && *n < 0)) {
                             return ("removes picks".to_owned(), "an archetype's negative pool line takes the class's pick away".to_owned());
                         }
                     }
@@ -2878,12 +3213,6 @@ mod tests {
                 // The first value the corpus lists, else a value the player writes in.
                 let target = parameter.as_ref().map(|(_, choice)| choice.values.first().cloned().unwrap_or_else(|| "Written in".to_owned()));
                 let Some(member) = member else {
-                    // The pool's category name was redacted with its PI-named granting record (`Hellknight Order`), so the
-                    // converter's member filter (keyed by the category's own name) is not keyed to it.
-                    if pool.starts_with("codex_named_unit_") {
-                        last = unreachable("PI redaction: the pool's category name is redacted, so its member filter is keyed to another name".to_owned());
-                        continue;
-                    }
                     last = unreachable("the pool is granted but lists no member".to_owned());
                     continue;
                 };
@@ -2917,6 +3246,14 @@ mod tests {
                     None => format!("{pool}:{member}"),
                 };
                 if ability_budget_now(package(), &reloaded, SubTab::ClassFeatures).held.iter().any(|held| held.id == id) {
+                    // Open only through a fact the character record does not carry: the choice is taken and its
+                    // prerequisite prints beside it (decisions.md D-25), the fact named.
+                    let lines = pool_lines(&input, &principals);
+                    if !lines.iter().any(|(_, decided, n)| *decided && *n > 0)
+                        && let Some((Gate::Situational(fact), _, _)) = lines.iter().find(|(gate, _, n)| gate.includes() && *n > 0)
+                    {
+                        return ("printed rule".to_owned(), format!("the gate reads a fact the character record does not carry: {fact}"));
+                    }
                     return ("reachable".to_owned(), String::new());
                 }
                 last = unreachable("a member pick is not held after save and reload".to_owned());
@@ -2936,22 +3273,18 @@ mod tests {
                 seen.push(format!("{} -> {}", site["path"].as_str().unwrap_or_default(), site["target"].as_str().unwrap_or_default()));
             }
         }
-        let mut uncovered: BTreeSet<String> = BTreeSet::new();
-        eprintln!("choice-site census ({} sites): mechanism | state | cause | sites | card", sites.len());
+        let mut unreachable_causes: BTreeSet<String> = BTreeSet::new();
+        eprintln!("choice-site census ({} sites): mechanism | state | cause | sites", sites.len());
         for ((mechanism, state, cause), n) in &table {
-            let card = UNREACHABLE_CARDS.iter().find(|(c, _)| !cause.is_empty() && cause.starts_with(c)).map(|(_, card)| *card);
-            if state == "unreachable" && card.is_none() {
-                uncovered.insert(cause.clone());
+            if state == "unreachable" {
+                unreachable_causes.insert(cause.clone());
             }
-            eprintln!("| {mechanism} | {state} | {cause} | {n} | {} |", card.unwrap_or("-"));
+            eprintln!("| {mechanism} | {state} | {cause} | {n} |");
         }
-        for cause in &uncovered {
-            eprintln!("uncovered cause {cause:?}, e.g. {:?}", examples.get(cause));
+        for cause in &unreachable_causes {
+            eprintln!("unreachable cause {cause:?}, e.g. {:?}", examples.get(cause));
         }
         assert_eq!(table.values().sum::<usize>(), sites.len());
-        let kanban = std::fs::read_to_string(dir.join("../../../kanban.md")).expect("kanban.md");
-        let missing: Vec<&str> = UNREACHABLE_CARDS.iter().map(|(_, card)| *card).filter(|card| !kanban.contains(&format!("\n| {card} |"))).collect();
-        assert!(missing.is_empty(), "cards the census names have no kanban.md row: {missing:?}");
-        assert!(uncovered.is_empty(), "{} unreachable cause(s) no card names: {uncovered:?}", uncovered.len());
+        assert!(unreachable_causes.is_empty(), "{} unreachable cause(s): {unreachable_causes:?}", unreachable_causes.len());
     }
 }

@@ -13,6 +13,14 @@ name: PR tests (develop)
 # `cargo test`, Node setup, npm install, typecheck, frontend test). If you
 # change one, change the other — that is the whole point of this file
 # existing separately from relying on the post-merge lane alone.
+#
+# Shape: `changes` lists the PR's files; `root` and `desktop` run the two
+# cargo workspaces as parallel jobs (wall time is the longer job, not the
+# sum), and both are skipped when every changed file is under docs/ or ends
+# in .md. `pack-a` (pack-a-tests.yml) runs the Pack A end-to-end test with
+# the PACK_A_REPO and PACK_A_TOKEN secrets, skipped on the same rule. `report` always runs and carries the check name, so a skipped
+# sweep can neither hang a required check nor pass a failed one.
+# Tested by scripts/tests/test_pr_tests_workflow.py.
 
 on:
   pull_request:
@@ -21,14 +29,48 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read  # the changes job lists the PR's files
 
 concurrency:
   group: pr-tests-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  test:
-    name: Test (PR into develop)
+  changes:
+    name: Classify changed files
+    runs-on: ubuntu-latest
+    outputs:
+      code: ${{ steps.classify.outputs.code }}
+    steps:
+      # code=false only when every file is under docs/ or ends in .md. An
+      # empty listing, or one at the API's 3,000-file cap, runs the sweep.
+      # Here-strings, not pipes: under pipefail an early-exiting grep -q can
+      # fail its writer and flip the test.
+      - id: classify
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          files=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files" --jq '.[].filename')
+          n=$(awk 'NF{c++} END{print c+0}' <<<"$files")
+          code=true
+          if [ "$n" -gt 0 ] && [ "$n" -lt 3000 ] && ! grep -qvE '^docs/|\.md$' <<<"$files"; then code=false; fi
+          echo "$n changed files; code=$code"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+      # Every test file is a row of docs/testing/test-inventory.tsv. Here, not in
+      # a sweep job, so a docs-only PR that edits the inventory is checked too.
+      - uses: actions/checkout@v7
+      - name: Check the test inventory
+        run: python3 scripts/test_inventory.py check
+      # The package-name ratchet: fails when any class of package names in code
+      # rises above the committed baseline (scripts/verify.sh stage package-name-guard).
+      - name: Check package names in code do not rise
+        run: python3 scripts/package_name_guard.py --baseline scripts/package_name_guard_baseline.json
+
+  root:
+    name: Test root workspace
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
 
     env:
@@ -57,7 +99,8 @@ jobs:
             libwebkit2gtk-4.1-dev \
             libappindicator3-dev \
             librsvg2-dev \
-            patchelf
+            patchelf \
+            mold
 
       - uses: dtolnay/rust-toolchain@stable
 
@@ -66,7 +109,6 @@ jobs:
         with:
           workspaces: |
             . -> target
-            apps/desktop/src-tauri -> target
 
       # Fetches the pinned PCGen oracle checkout so `cargo test` has a real
       # corpus to read. Without this step, CI runs 35050389421 ("Publish
@@ -84,9 +126,81 @@ jobs:
       - name: Run core crate tests
         run: cargo test --locked --workspace
 
+      # Every crate under crates/ but codex-ingest, found from crates/*/Cargo.toml, with a per-crate
+      # `N passed` line; fails when there is none (scripts/verify.sh stage packs-full). Same profile, no rebuild.
+      - name: Run the packs-full stage
+        env:
+          RETRO_DISABLE: "1"
+        run: bash scripts/verify.sh --local --only packs-full
+
+      # The `slow` tier (scripts/slow-tier.tsv): tests marked #[ignore = "slow"] skip the local
+      # default run but still run before every merge (STC-44 decisions.md §17). Same profile, no rebuild.
+      - name: Run core slow-tier tests
+        run: python3 scripts/slow_tier.py run root
+
+
+  desktop:
+    name: Test desktop (shell and frontend)
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-latest
+
+    env:
+      # Tests are built with light optimization (opt-level 1) in CI only. The
+      # oracle-reading suites parse the PCGen corpus; unoptimized they took
+      # 69 min (core) + 14 min (desktop) on job 123177169190. Local builds
+      # are unchanged: this is a CI env var, not a Cargo.toml profile.
+      CARGO_PROFILE_TEST_OPT_LEVEL: "1"
+      # Drop debuginfo: the ubuntu-latest runner disk filled during desktop shell
+      # tests (ld Bus error / No space left on device).
+      CARGO_PROFILE_TEST_DEBUG: "0"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+
+    steps:
+      - name: Free runner disk
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost "$AGENT_TOOLSDIRECTORY/CodeQL" || true
+          df -h /
+
+      - uses: actions/checkout@v7
+
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev \
+            libappindicator3-dev \
+            librsvg2-dev \
+            patchelf \
+            mold
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust build artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            apps/desktop/src-tauri -> target
+
+      # Fetches the pinned PCGen oracle checkout so `cargo test` has a real
+      # corpus to read. Without this step, CI runs 35050389421 ("Publish
+      # tester release" on develop after PR #391) and 35045137495 both hit
+      # `PinnedTree::load(...).expect(...)` panics in oracle-reading tests —
+      # PR #391 guarded one lib test, but the wider `cargo test` run reaches
+      # dozens more that assume the oracle is present. The oracle is test
+      # input only; it is never shipped.
+      - name: Fetch the pinned PCGen oracle (test input only; never shipped)
+        run: |
+          scripts/fetch-pcgen-oracle.sh --dest "$HOME/workspace/repos/pcgen" --quiet
+          echo "PCGEN_REPO_DIR=$HOME/workspace/repos/pcgen" >> "$GITHUB_ENV"
+          echo "PCGEN_CORPUS_ROOT=$HOME/workspace/repos/pcgen/data" >> "$GITHUB_ENV"
+
       - name: Run desktop shell tests
         working-directory: apps/desktop/src-tauri
         run: cargo test --locked
+
+      - name: Run desktop slow-tier tests
+        run: python3 scripts/slow_tier.py run desktop
 
       - uses: actions/setup-node@v6
         with:
@@ -103,3 +217,36 @@ jobs:
       - name: Run frontend tests
         working-directory: apps/desktop
         run: npm test
+
+  # The end-to-end test with Pack A's real file, with the two Pack A secrets (R-12: it fails without
+  # them). A PR from a fork gets no secrets, so its check fails here.
+  pack-a:
+    name: Pack A end to end
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    uses: ./.github/workflows/pack-a-tests.yml
+    secrets:
+      PACK_A_REPO: ${{ secrets.PACK_A_REPO }}
+      PACK_A_TOKEN: ${{ secrets.PACK_A_TOKEN }}
+
+  report:
+    name: Test (PR into develop)
+    needs: [changes, root, desktop, pack-a]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      # Pass: the classifier succeeded, and both sweeps succeeded (code PR) or
+      # were both skipped (docs-only PR). Anything else fails the check.
+      - env:
+          CHANGES: ${{ needs.changes.result }}
+          CODE: ${{ needs.changes.outputs.code }}
+          ROOT: ${{ needs.root.result }}
+          DESKTOP: ${{ needs.desktop.result }}
+          PACK_A: ${{ needs.pack-a.result }}
+        run: |
+          echo "changes=$CHANGES code=$CODE root=$ROOT desktop=$DESKTOP pack_a=$PACK_A"
+          test "$CHANGES" = success
+          if [ "$CODE" = true ]; then want=success; else want=skipped; fi
+          test "$ROOT" = "$want"
+          test "$DESKTOP" = "$want"
+          test "$PACK_A" = "$want"

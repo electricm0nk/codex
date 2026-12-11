@@ -130,10 +130,16 @@ pub(super) const BARD_THIRD_LEVEL_SPELLS_BEGIN_AT_CLASS_LEVEL: u8 = 7;
 /// The bard level at which 4th-level bard spells first become available,
 /// verified against the raw table rows (both sources): level 9 shows
 /// "5/4/3/—/…", level 10 shows "5/4/3/1/—/—" — the first non-"—" 4th-level
-/// column. The 5th-level column stays "—" through level 10 (5th-level bard
-/// spells begin at 13, outside the tranche ceiling), so no 5th-level
-/// threshold const is grounded.
+/// column.
 pub(super) const BARD_FOURTH_LEVEL_SPELLS_BEGIN_AT_CLASS_LEVEL: u8 = 10;
+
+/// The bard level at which 5th-level bard spells first become available: the first `CAST:` row
+/// with a 5th-level column, `cr_classes.lst:42` (level 13, `CAST:0,5,5,4,3,1`).
+pub(super) const BARD_FIFTH_LEVEL_SPELLS_BEGIN_AT_CLASS_LEVEL: u8 = 13;
+
+/// The bard level at which 6th-level bard spells first become available: `cr_classes.lst:45`
+/// (level 16, `CAST:0,5,5,5,4,3,1`).
+pub(super) const BARD_SIXTH_LEVEL_SPELLS_BEGIN_AT_CLASS_LEVEL: u8 = 16;
 
 /// PF1 Core Rulebook Versatile Performance slots, verified identically on
 /// both primary sources: "At 2nd level, a bard can choose one type of
@@ -1922,31 +1928,39 @@ pub(super) fn push_skald_other_features_deferred_diagnostic(diagnostics: &mut Ve
     });
 }
 
-/// Skald's base spells-per-day table (v0.6 alpha swarm, risks item 8,
-/// Skald spellcasting closure), verified byte-identical to Bard's own
-/// inline `bard_base_spells_per_day` table (`explain_bard_level1_spell_baseline`)
-/// against two independent primary sources (aonprd.com and d20pfsrd.com,
-/// agreeing with each other). Duplicated here as a small, separate,
-/// Skald-named table rather than extracting Bard's own inline table into
-/// a shared function -- Bard's table lives inline inside an already-
-/// shipped, already-tested function, and extracting it would be a
-/// refactor touching that function for zero necessary benefit (the table
-/// is only 10 short match arms), the same "parallel copy over refactor-
-/// risk" discipline the Wolf/Horse companion functions established.
-pub(super) fn skald_base_spells_per_day_table(level: u8) -> [Option<i16>; 4] {
-    match level {
-        1 => [Some(1), None, None, None],
-        2 => [Some(2), None, None, None],
-        3 => [Some(3), None, None, None],
-        4 => [Some(3), Some(1), None, None],
-        5 => [Some(4), Some(2), None, None],
-        6 => [Some(4), Some(3), None, None],
-        7 => [Some(4), Some(3), Some(1), None],
-        8 => [Some(4), Some(4), Some(2), None],
-        9 => [Some(5), Some(4), Some(3), None],
-        10 => [Some(5), Some(4), Some(3), Some(1)],
-        _ => [None, None, None, None],
+/// The Bard and Skald base spells-per-day table, spell levels 1-6 (`None` for a "—" column),
+/// transcribed from the pinned PCGen oracle's `CAST:` column (leading 0-level column dropped: it
+/// has no per-day row): Bard `cr_classes.lst:30-49`, Skald `acg_classes.lst:301-320`, the two
+/// rows equal at every level 1-20.
+pub(super) fn bard_base_spells_per_day_table(level: u8) -> [Option<i16>; 6] {
+    let row: &[i16] = match level {
+        1 => &[1],
+        2 => &[2],
+        3 => &[3],
+        4 => &[3, 1],
+        5 => &[4, 2],
+        6 => &[4, 3],
+        7 => &[4, 3, 1],
+        8 => &[4, 4, 2],
+        9 => &[5, 4, 3],
+        10 => &[5, 4, 3, 1],
+        11 => &[5, 4, 4, 2],
+        12 => &[5, 5, 4, 3],
+        13 => &[5, 5, 4, 3, 1],
+        14 => &[5, 5, 4, 4, 2],
+        15 => &[5, 5, 5, 4, 3],
+        16 => &[5, 5, 5, 4, 3, 1],
+        17 => &[5, 5, 5, 4, 4, 2],
+        18 => &[5, 5, 5, 5, 4, 3],
+        19 => &[5, 5, 5, 5, 5, 4],
+        20 => &[5, 5, 5, 5, 5, 5],
+        _ => &[],
+    };
+    let mut table = [None; 6];
+    for (index, count) in row.iter().enumerate() {
+        table[index] = Some(*count);
     }
+    table
 }
 
 /// Skald's spell-level access ladder and base spells-known/spells-per-day
@@ -1975,9 +1989,9 @@ pub(super) fn unmet_skald_known_spell_conditions(input: &CharacterInput, skald_l
         .collect();
 
     let access_ceiling = bard_spell_level_access(skald_level);
-    let known_table = bard_spells_known_table(skald_level);
+    let known_table = skald_spells_known_table(skald_level);
 
-    let mut known_per_level: [i16; 5] = [0; 5];
+    let mut known_per_level: [i16; 7] = [0; 7];
     for spell_id in &known {
         let Some(spell_level) = bard_spell_list::bard_spell_level(spell_id) else {
             unmet.push(format!(
@@ -1996,7 +2010,7 @@ pub(super) fn unmet_skald_known_spell_conditions(input: &CharacterInput, skald_l
         if usize::from(spell_level) >= known_per_level.len() {
             unmet.push(format!(
                 "known spell '{spell_id}' targets spell level {spell_level}, beyond this bounded \
-                 seam's verified spells-known table (spell levels 0-4 only)"
+                 spells-known table (spell levels 0-6 only)"
             ));
             continue;
         }
@@ -2007,7 +2021,7 @@ pub(super) fn unmet_skald_known_spell_conditions(input: &CharacterInput, skald_l
         if *count == 0 {
             continue;
         }
-        let cap = known_table[index].unwrap_or(0);
+        let cap = known_table[index].unwrap_or(0) + granted_spells_known(input, SKALD_CLASS_ID, index);
         if *count > cap {
             unmet.push(format!(
                 "spell level {index} over-known: {count} distinct spells known but only {cap} \
@@ -2109,7 +2123,7 @@ pub(super) fn ground_or_block_skald_spellcasting(
         });
     }
 
-    let base_spells_per_day = skald_base_spells_per_day_table(skald_level);
+    let base_spells_per_day = bard_base_spells_per_day_table(skald_level);
     for (index, base_count) in base_spells_per_day.iter().enumerate() {
         let Some(base_count) = base_count else {
             continue;
@@ -3120,8 +3134,9 @@ pub(super) fn explain_bard_level1_spell_baseline(
              both primary sources: 1st-level spells from level 1 — the ladder has no zero \
              step — 2nd-level at {BARD_SECOND_LEVEL_SPELLS_BEGIN_AT_CLASS_LEVEL}, 3rd-level \
              at {BARD_THIRD_LEVEL_SPELLS_BEGIN_AT_CLASS_LEVEL}, 4th-level at \
-             {BARD_FOURTH_LEVEL_SPELLS_BEGIN_AT_CLASS_LEVEL}; the 5th-level column stays \
-             \"—\" through level 10). Cantrips are \"spells known\" only and sit outside \
+             {BARD_FOURTH_LEVEL_SPELLS_BEGIN_AT_CLASS_LEVEL}, 5th-level at \
+             {BARD_FIFTH_LEVEL_SPELLS_BEGIN_AT_CLASS_LEVEL}, 6th-level at \
+             {BARD_SIXTH_LEVEL_SPELLS_BEGIN_AT_CLASS_LEVEL}). Cantrips are \"spells known\" only and sit outside \
              the spells-per-day ladder, so they are not counted. This grounds the access \
              ladder only: no spells-per-day counts, no spells-known posture, no bonus slots \
              from a high Charisma, and no spell save DCs are computed"
@@ -3142,19 +3157,7 @@ pub(super) fn explain_bard_level1_spell_baseline(
     // spell levels ("—" columns) get no record at all. Only the base
     // counts are grounded: bonus spells per day from a high Charisma are
     // never computed, and spells KNOWN (a separate table) stays untouched.
-    let bard_base_spells_per_day: [Option<i16>; 4] = match level {
-        1 => [Some(1), None, None, None],
-        2 => [Some(2), None, None, None],
-        3 => [Some(3), None, None, None],
-        4 => [Some(3), Some(1), None, None],
-        5 => [Some(4), Some(2), None, None],
-        6 => [Some(4), Some(3), None, None],
-        7 => [Some(4), Some(3), Some(1), None],
-        8 => [Some(4), Some(4), Some(2), None],
-        9 => [Some(5), Some(4), Some(3), None],
-        10 => [Some(5), Some(4), Some(3), Some(1)],
-        _ => [None, None, None, None],
-    };
+    let bard_base_spells_per_day = bard_base_spells_per_day_table(level);
     for (index, base_count) in bard_base_spells_per_day.iter().enumerate() {
         let Some(base_count) = base_count else {
             continue;
@@ -3170,7 +3173,7 @@ pub(super) fn explain_bard_level1_spell_baseline(
                  {base_count}, read directly from the PF1 Core Rulebook Bard class table's \
                  spells-per-day row (verified against the raw table rows of both primary \
                  sources; a literal table lookup, not a derived formula; the Bard table has \
-                 no \"0\" entries at levels 1-10). This grounds the base count only: bonus \
+                 no \"0\" entries). This grounds the base count only: bonus \
                  spells per day from a high Charisma are never computed, spells KNOWN (a \
                  separate table) is not grounded, and no spell save DCs are computed"
             ),
@@ -3219,7 +3222,7 @@ pub(super) fn explain_bard_level1_spell_baseline(
     // (cantrips) — exactly where the access-ladder record's "cantrips are
     // spells known only" note lands. Only the known COUNTS are grounded:
     // the selection of WHICH spells are known is never computed.
-    let bard_spells_known: [Option<i16>; 5] = bard_spells_known_table(level);
+    let bard_spells_known = bard_spells_known_table(level);
     for (spell_level, known_count) in bard_spells_known.iter().enumerate() {
         let Some(known_count) = known_count else {
             continue;
@@ -3376,14 +3379,14 @@ pub(super) fn explain_bard_level1_spell_baseline(
 /// ladder. Pure function (v0.6 alpha swarm, risks item 8) so the
 /// informational explanation record and the real known-spell validation
 /// (`unmet_bard_known_spell_conditions`) share one source of truth,
-/// mirroring `sorcerer_spell_level_access`'s own shape. Levels 11+ are not
-/// yet verified beyond this bounded seam's existing level-1-10 table, so
-/// this stays capped at 4 (the highest level this seam has verified data
-/// for) -- a future widening must extend both this and
-/// `bard_spells_known_table` together, the same split Sorcerer's own
-/// bonus-spells-at-3rd+ level required.
+/// mirroring `sorcerer_spell_level_access`'s own shape. Levels 1-20, spell levels 1-6, the
+/// first non-"—" column of each spell level in `bard_base_spells_per_day_table`.
 pub(super) fn bard_spell_level_access(level: u8) -> i16 {
-    if level >= BARD_FOURTH_LEVEL_SPELLS_BEGIN_AT_CLASS_LEVEL {
+    if level >= BARD_SIXTH_LEVEL_SPELLS_BEGIN_AT_CLASS_LEVEL {
+        6
+    } else if level >= BARD_FIFTH_LEVEL_SPELLS_BEGIN_AT_CLASS_LEVEL {
+        5
+    } else if level >= BARD_FOURTH_LEVEL_SPELLS_BEGIN_AT_CLASS_LEVEL {
         4
     } else if level >= BARD_THIRD_LEVEL_SPELLS_BEGIN_AT_CLASS_LEVEL {
         3
@@ -3394,16 +3397,6 @@ pub(super) fn bard_spell_level_access(level: u8) -> i16 {
     }
 }
 
-/// PF1 Core Rulebook Bard Spells Known table (0th through 4th spell
-/// level), verified against the raw table rows of both primary sources.
-/// Pure function (v0.6 alpha swarm, risks item 8) mirroring
-/// `sorcerer_spells_known_table`'s own shape -- levels 11-20 return all
-/// `None` (this seam's verified data stops at level 10 / spell level 4;
-/// a future widening must extend this table for real, not silently
-/// assume higher levels), which correctly still validates a genuinely
-/// empty (zero known spells) posture as valid at any level, the same
-/// "zero selected spells is always valid" idiom every prepared/known
-/// caster class this session already uses.
 /// Skald's spells-known table (Brief 1 F7), one entry per spell level 0-6 (`None` for an
 /// inaccessible column), transcribed literally from the pinned PCGen oracle's `CLASS:Skald` level
 /// progression `KNOWN:` column, `acg_classes.lst:301-320`. Level 19's row (`6,6,5,6,5,5,4`) is
@@ -3439,20 +3432,37 @@ pub(super) fn skald_spells_known_table(level: u8) -> [Option<i16>; 7] {
     table
 }
 
-pub(super) fn bard_spells_known_table(level: u8) -> [Option<i16>; 5] {
-    match level {
-        1 => [Some(4), Some(2), None, None, None],
-        2 => [Some(5), Some(3), None, None, None],
-        3 => [Some(6), Some(4), None, None, None],
-        4 => [Some(6), Some(4), Some(2), None, None],
-        5 => [Some(6), Some(4), Some(3), None, None],
-        6 => [Some(6), Some(4), Some(4), None, None],
-        7 => [Some(6), Some(5), Some(4), Some(2), None],
-        8 => [Some(6), Some(5), Some(4), Some(3), None],
-        9 => [Some(6), Some(5), Some(4), Some(4), None],
-        10 => [Some(6), Some(5), Some(5), Some(4), Some(2)],
-        _ => [None, None, None, None, None],
+/// The Bard spells-known table, spell levels 0-6 (`None` for a "—" column), transcribed from the
+/// pinned PCGen oracle's `CLASS:Bard` `KNOWN:` column, `cr_classes.lst:30-49`.
+pub(super) fn bard_spells_known_table(level: u8) -> [Option<i16>; 7] {
+    let row: &[i16] = match level {
+        1 => &[4, 2],
+        2 => &[5, 3],
+        3 => &[6, 4],
+        4 => &[6, 4, 2],
+        5 => &[6, 4, 3],
+        6 => &[6, 4, 4],
+        7 => &[6, 5, 4, 2],
+        8 => &[6, 5, 4, 3],
+        9 => &[6, 5, 4, 4],
+        10 => &[6, 5, 5, 4, 2],
+        11 => &[6, 6, 5, 4, 3],
+        12 => &[6, 6, 5, 4, 4],
+        13 => &[6, 6, 5, 5, 4, 2],
+        14 => &[6, 6, 6, 5, 4, 3],
+        15 => &[6, 6, 6, 5, 4, 4],
+        16 => &[6, 6, 6, 5, 5, 4, 2],
+        17 => &[6, 6, 6, 6, 5, 4, 3],
+        18 => &[6, 6, 6, 6, 5, 4, 4],
+        19 => &[6, 6, 6, 6, 5, 5, 4],
+        20 => &[6, 6, 6, 6, 6, 5, 5],
+        _ => &[],
+    };
+    let mut table = [None; 7];
+    for (index, count) in row.iter().enumerate() {
+        table[index] = Some(*count);
     }
+    table
 }
 
 /// Return the list of unmet conditions for the Bard's spontaneous
@@ -3477,7 +3487,7 @@ pub(super) fn unmet_bard_known_spell_conditions(input: &CharacterInput, bard_lev
     let access_ceiling = bard_spell_level_access(bard_level);
     let known_table = bard_spells_known_table(bard_level);
 
-    let mut known_per_level: [i16; 5] = [0; 5];
+    let mut known_per_level: [i16; 7] = [0; 7];
     for spell_id in &known {
         let Some(spell_level) = bard_spell_list::bard_spell_level(spell_id) else {
             unmet.push(format!(
@@ -3495,7 +3505,7 @@ pub(super) fn unmet_bard_known_spell_conditions(input: &CharacterInput, bard_lev
         if usize::from(spell_level) >= known_per_level.len() {
             unmet.push(format!(
                 "known spell '{spell_id}' targets spell level {spell_level}, beyond this bounded \
-                 seam's verified spells-known table (spell levels 0-4 only)"
+                 spells-known table (spell levels 0-6 only)"
             ));
             continue;
         }
@@ -3506,7 +3516,7 @@ pub(super) fn unmet_bard_known_spell_conditions(input: &CharacterInput, bard_lev
         if *count == 0 {
             continue;
         }
-        let cap = known_table[index].unwrap_or(0);
+        let cap = known_table[index].unwrap_or(0) + granted_spells_known(input, BARD_CLASS_ID, index);
         if *count > cap {
             unmet.push(format!(
                 "spell level {index} over-known: {count} distinct spells known but only {cap} \

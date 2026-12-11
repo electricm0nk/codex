@@ -27,7 +27,7 @@ AUTOSPELLS:Y
 
 # Character Bio
 CHARACTERNAME:{charname}
-PLAYERNAME:sd-33-e5-remainder-charbuild
+PLAYERNAME:charbuild-remainder
 
 # Character Attributes
 STAT:STR|SCORE:{STR}

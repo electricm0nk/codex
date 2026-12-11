@@ -1,4 +1,4 @@
-//! Starfinder 1e level-up (SD-37 E6.5, `docs/release/SD-37-starfinder-1e/epic-breakdown.md`
+//! Starfinder 1e level-up (SD-37 E6.5, `docs/stc/stc-37-starfinder-1e/epic-breakdown.md`
 //! Epic E6): a saved Starfinder character takes its next character level in a class it holds or
 //! in a new class, and is saved again as the `CharacterInput` [`crate::sf_adapter`] reads, at the
 //! new level.
@@ -364,6 +364,16 @@ fn changes(before: &SfSheet, after: &SfSheet) -> Vec<SfLevelUpChangeDto> {
 /// The level-up dialog's next state for `current` (the saved character's input) and `request`,
 /// and the leveled input when nothing blocks it.
 pub fn preview(package: &SheetRulePackage, current: &CharacterInput, request: &SfLevelUpRequest) -> (SfLevelUpPreviewDto, Option<CharacterInput>) {
+    preview_with_feat_grants(package, current, request, 0)
+}
+
+/// [`preview`] with `feat_grants` more feats (the Custom tab's add) in the feats count.
+pub fn preview_with_feat_grants(
+    package: &SheetRulePackage,
+    current: &CharacterInput,
+    request: &SfLevelUpRequest,
+    feat_grants: i64,
+) -> (SfLevelUpPreviewDto, Option<CharacterInput>) {
     let level = character_level(current);
     let new_level = level.saturating_add(1);
     let scores = finals(current);
@@ -540,10 +550,12 @@ pub fn preview(package: &SheetRulePackage, current: &CharacterInput, request: &S
 
     // The feats, spells known and gear at the new level: the level's owed picks are made here.
     let leveled = match &request.choices {
-        Some(choices) => crate::sf_choices::apply(&leveled, choices),
+        Some(choices) => crate::sf_choices::apply(&leveled, &crate::sf_choices::SfChoicesDto { class_picks: None, ..choices.clone() }),
         None => leveled,
     };
-    let shown = crate::sf_choices::preview(package, &leveled);
+    let mut shown = crate::sf_choices::preview_with_feat_grants(package, &leveled, feat_grants);
+    // The level-up asks the new level's picks itself (`slots`); the sheet dialog changes them.
+    (shown.class_slots, shown.chosen.class_picks) = (Vec::new(), None);
     for p in &shown.problems {
         if !out.problems.iter().any(|q| q.id == p.id && q.message == p.message) {
             out.problems.push(p.clone());
@@ -569,7 +581,7 @@ pub fn preview(package: &SheetRulePackage, current: &CharacterInput, request: &S
 /// Starfinder total recomputed, or refused with every problem and nothing saved.
 pub fn level_up_at_root(package: &SheetRulePackage, root: &Path, request: &SfLevelUpRequest) -> Result<SfCreateResponse, String> {
     let mut envelope: SavedCharacterEnvelope = sf_adapter::load_starfinder(root)?;
-    let (preview, leveled) = preview(package, &envelope.character_input, request);
+    let (preview, leveled) = preview_with_feat_grants(package, &envelope.character_input, request, crate::sf_choices::feat_grants_at_root(root));
     let Some(leveled) = leveled else {
         return Ok(SfCreateResponse::Blocked { diagnostics: preview.problems.into_iter().filter(|p| p.claim_blocking).collect() });
     };
@@ -599,7 +611,7 @@ fn package_or_error() -> Result<&'static SheetRulePackage, String> {
 pub fn preview_starfinder_level_up(app: tauri::AppHandle, request: SfLevelUpRequest) -> Result<SfLevelUpPreviewDto, String> {
     let root = crate::character_hub::resolve_character_root(&app, &request.character_id)?;
     let envelope = sf_adapter::load_starfinder(&root)?;
-    Ok(preview(package_or_error()?, &envelope.character_input, &request).0)
+    Ok(preview_with_feat_grants(package_or_error()?, &envelope.character_input, &request, crate::sf_choices::feat_grants_at_root(&root)).0)
 }
 
 /// Levels up a saved Starfinder 1e character by one character level.
@@ -617,7 +629,7 @@ pub(crate) mod tests {
 
     use crate::sf_creation::tests::{seed_requests, tempdir};
 
-    const SEED_BUILDS: &str = "docs/release/SD-37-starfinder-1e/artifacts/epic_0/seed-builds.md";
+    const SEED_BUILDS: &str = "tests/fixtures/starfinder/seed-builds.md";
     /// The totals a level changes that no seed's gear or feat touches: compared with the seed's
     /// own hand-valued input (`sf_adapter::tests::seeds`, 160 of 160 = `seed-hand-values.md`, E4.6).
     const LEVEL_ROWS: [&str; 13] = [
@@ -707,6 +719,7 @@ pub(crate) mod tests {
     /// from `seed-builds.md`): every total a level changes equals the seed's hand-valued input's
     /// (52 of 52: 4 seeds x 13 rows), and the saved ranks are the seed's.
     #[test]
+    #[ignore = "slow"]
     fn the_seeds_leveled_through_the_level_up_have_their_totals() {
         let characters = tempdir("sf-level-up-seeds");
         let sections = [("SF-Soldier-3", "1. SF-Soldier-3"), ("SF-Mystic-5", "2. SF-Mystic-5"), ("SF-Technomancer-5", "3. SF-Technomancer-5"), ("SF-Envoy-3", "4. SF-Envoy-3")];

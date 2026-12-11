@@ -1149,35 +1149,35 @@ mod tests {
         assert_eq!(
             menu.races.len(),
             39,
-            "39 in-scope races: decisions.md §25.3's original 18 + SD-31 Epic 1-F2's \
+            "39 in-scope races: decisions.md §25.3's original 18 + the 2026-08-15 race batch's \
              Bestiary 2 batch of 6 (2026-08-15) + the Skinwalker follow-on batch's 1 + \
-             SD-31-E6-F4-002's Advanced Race Guide batch of 6 (2026-08-16: Catfolk, Kitsune, \
-             Ratfolk, Strix, Suli, Wayang) + SD31-E6-F4-004's Advanced Race Guide follow-on \
-             batch of 4 (2026-08-17: Gillman, Nagaji, Vanara, Vishkanya) + SD31-E6-F4-007's \
+ Advanced Race Guide batch of 6 (2026-08-16: Catfolk, Kitsune, \
+ Ratfolk, Strix, Suli, Wayang) + Advanced Race Guide follow-on \
+ batch of 4 (2026-08-17: Gillman, Nagaji, Vanara, Vishkanya) + \
              Advanced Race Guide follow-on batch of 2 (2026-08-17: Changeling, Samsaran -- \
-             closing `arg_races.lst`'s full 37-row playable-race roster) + SD-31 wave-24's \
+             closing `arg_races.lst`'s full 37-row playable-race roster) + the Rougarou batch's \
              Rougarou (Bestiary 6, 2026-08-20, chassis + 8 standard-tier traits, no ARG \
-             alternate-trait content) + SD-32 card-11 T2b lane's Dhampir (Bestiary 2, \
+             alternate-trait content) + the race-onboarding lane's Dhampir (Bestiary 2, \
              2026-08-23, chassis + standard tier only)"
         );
         let total: usize = menu.races.iter().map(|race| race.alternates.len()).sum();
         assert_eq!(
             total, 415,
-            "ARG's 153 Alternate-classified records + Monster Codex's 8 (4 original, SD-29 \
-             decisions.md §43, + SD-32 card-11 T2b lane's 4 new Ratfolk alternates, \
+            "ARG's 153 Alternate-classified records + Monster Codex's 8 (4 original, \
+             decisions.md §43, + the race-onboarding lane's 4 new Ratfolk alternates, \
              2026-08-23) \
-             + APG's 1 (`Half-Orc ~ Plagueborn`, decisions.md §39's deferral, closed by SD-29's \
+             + APG's 1 (`Half-Orc ~ Plagueborn`, decisions.md §39's deferral, closed by the \
              race-trait extend lane) + Inner Sea Races' 76 (67, §45, the same lane's round 2, \
-             + 9 from a sibling SD-32 card-11 T2b lane's stale-regen fix, 2026-08-22) \
+             + 9 from a sibling lane's stale-regen fix, 2026-08-22) \
              + Horror Adventures' 41 (§47, round 3) \
              + Core Essentials' 16 heritages (§49, round 4; the book's other 48 records \
              are the replacement rows those heritages grant and are never menu rows) \
-             + SD-31 Epic 1-F2's Bestiary 2 batch of 48 (ARG's 42 + Inner Sea Races' 6, \
-             2026-08-15) + SD-31-E6-F4-003's 19 (2026-08-16, ARG's own 6-race chassis batch's \
+             + the 2026-08-15 Bestiary 2 race batch of 48 (ARG's 42 + Inner Sea Races' 6, \
+ 2026-08-15) + 19 (2026-08-16, ARG's own 6-race chassis batch's \
              real alternate-trait rows, minus Strix's Wing-Clipped-granted Flight and Suli's \
-             Energy-Strike-granted Earthfoot/Firehand/Icewalk/Shockshield) + SD31-E6-F4-006's 8 \
+ Energy-Strike-granted Earthfoot/Firehand/Icewalk/Shockshield) + 8 \
              (2026-08-17, ARG's own follow-on 4-race chassis batch's real alternate-trait rows) \
-             + SD-33 Epic 6's 45 folded Skinwalker heritage records (2026-08-26: 9 kin \
+             + the 45 folded Skinwalker heritage records (2026-08-26: 9 kin \
              selectors + their 36 replacement rows, ALL `TraitRole::Alternate` -- unlike Core \
              Essentials' 16+48 above, Skinwalker's replacement rows carry their own \
              `FACT:Skinwalker_Replace<Trait>|True` and are not `FlagGranted`; see \
@@ -1345,7 +1345,7 @@ mod tests {
                 match alternate.source_page.as_deref() {
                     Some(page) if !page.is_empty() => {
                         // Not spelled with the word the wired-integration audit
-                        // scans for: `tests/sd24_wired_integration_audit.rs`
+                        // scans for: `tests/source_audits/shipping_source_has_no_stubs_audit.rs`
                         // greps shipping source for stub markers, and a test
                         // message using that word reads to it as a new,
                         // unreviewed stub. The check is unchanged.
@@ -1362,12 +1362,12 @@ mod tests {
         assert_eq!(
             paged,
             BTreeSet::from(["APG", "ARG", "B5", "HA", "ISR", "MC"]),
-            "the books whose alternates carry a real page. HA joined with SD-29's race-trait \
+            "the books whose alternates carry a real page. HA joined with the race-trait \
              lane round 3: all 41 of its alternates cite a real `SOURCEPAGE` too, which is why \
              the `pageless` pin below did NOT move for this book either. ISR joined with \
-             SD-29's race-trait \
+             the race-trait \
              lane round 2: all 68 of its alternates cite a real `SOURCEPAGE`, none the literal \
-             `p.xx` stand-in that `ingest_races.rs` filters out. B5 joined with SD-33 Epic 6's \
+             `p.xx` stand-in that `ingest_races.rs` filters out. B5 joined with the \
              Skinwalker fold (2026-08-26): of the fold's 45 Alternate records, Wereraptor-Kin's \
              5 (the selector + its 4 replacement rows) genuinely cite `SOURCEPAGE:p.89` in the \
              pinned oracle -- a real page from a DIFFERENT sourcebook than the other 8 kins \
@@ -1445,7 +1445,7 @@ mod tests {
                 "Werewolf-Kin ~ Spell-Like Ability",
             ]),
             // The stand-in spellings are quoted rather than described with the
-            // word `tests/sd24_wired_integration_audit.rs` scans shipping
+            // word `tests/source_audits/shipping_source_has_no_stubs_audit.rs` scans shipping
             // source for -- that audit reads such a word here as a new,
             // unreviewed stub marker. Same reason the `p.xx` check above
             // carries its own note.
@@ -1455,7 +1455,7 @@ mod tests {
              24 Aasimar ones. `ingest_race_traits::is_placeholder_source_page` drops those at \
              ingest so the panel shows no page rather than a fake one; none of the four books \
              ingested before Core Essentials carries such a value at all, so this pin moving \
-             for any OTHER book means real page data was lost. SD-33 Epic 6's Skinwalker fold \
+             for any OTHER book means real page data was lost. The Skinwalker fold \
              (2026-08-26) adds 40 more pageless keys (see above), all `p.xx` in the pinned \
              oracle; the 45th and final new Alternate record's own doc comment on `paged` above \
              explains why Wereraptor-Kin's 5 records are absent from this list instead"
@@ -1585,14 +1585,14 @@ mod tests {
         }
         assert_eq!(
             checked, 415,
-            "153 ARG + 8 Monster Codex (4 original + SD-32 card-11 T2b's 4 Ratfolk \
-             alternates, 2026-08-23) + 1 APG (SD-29 decisions.md §43) + 76 Inner Sea Races \
-             (67, §45, + 9 from a sibling SD-32 card-11 T2b lane's stale-regen fix, \
+            "153 ARG + 8 Monster Codex (4 original + the race-onboarding lane's 4 Ratfolk \
+ alternates, 2026-08-23) + 1 APG + 76 Inner Sea Races \
+             (67, §45, + 9 from a sibling lane's stale-regen fix, \
              2026-08-22) + 41 Horror Adventures (§47) + 16 Core Essentials heritages (§49) + \
-             48 SD-31 Epic 1-F2 Bestiary 2 batch (ARG's 42 + Inner Sea Races' 6, 2026-08-15) + \
-             19 SD-31-E6-F4-003 (2026-08-16, ARG's own 6-race chassis batch) + 8 \
-             SD31-E6-F4-006 (2026-08-17, ARG's own follow-on 4-race chassis batch) + 45 \
-             SD-33 Epic 6 (2026-08-26, folded Skinwalker heritage records: 9 kin selectors + \
+             48-row 2026-08-15 Bestiary 2 race batch (ARG's 42 + Inner Sea Races' 6, 2026-08-15) + \
+ 19 (2026-08-16, ARG's own 6-race chassis batch) + 8 \
+ (2026-08-17, ARG's own follow-on 4-race chassis batch) + 45 \
+             the Skinwalker fold (2026-08-26, folded Skinwalker heritage records: 9 kin selectors + \
              their 36 replacement rows)"
         );
         assert!(unmatched.is_empty(), "no alternate may name a flag nothing declares: {unmatched:?}");
@@ -2364,7 +2364,9 @@ mod tests {
             ("Adopted Race ~ Grippli", 1),
             ("Adopted Race ~ Half-Elf", 4),
             ("Adopted Race ~ Half-Orc", 4),
-            ("Adopted Race ~ Halfling", 3),
+            // 4, not 3: an Inner Sea Races halfling trait's type tag (`Halfling Race Trait`) was redacted
+            // whole with its Product Identity name; the tag is kept now, so the pool selects the record.
+            ("Adopted Race ~ Halfling", 4),
             ("Adopted Race ~ Human", 4),
             ("Adopted Race ~ Ifrit", 1),
             ("Adopted Race ~ Oread", 1),

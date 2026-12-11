@@ -4,8 +4,7 @@
   "ingested_at": "2026-08-23T18:50:56Z",
   "data": {
     "member_types": [
-      "SpecialQuality",
-      "[redacted PI]"
+      "codex_named_unit_term_pi_blacklist_pi_screening_rs_12TeratomaAbility"
     ],
     "key": "Teratoma (Bleed)",
     "name": "Teratoma (Bleed)",
@@ -18,7 +17,7 @@
       },
       {
         "key": "TYPE",
-        "value": "[redacted PI]"
+        "value": "SpecialQuality.codex_named_unit_term_pi_blacklist_pi_screening_rs_12TeratomaAbility"
       },
       {
         "key": "DESC",

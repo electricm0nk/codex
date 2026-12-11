@@ -233,6 +233,26 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "11",
+            "spell": "Summon Monster II (octopus or squid only)",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "11",
+            "spell": "Black Tentacles",
+            "times": 3,
+            "uses": "3 charges a use"
+          },
+          {
+            "caster_level": "11",
+            "spell": "Summon Monster VI (giant octopus only)",
+            "times": 5,
+            "uses": "5 charges a use"
+          }
+        ],
         "name": "Cephalopod Staff",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -1973,6 +1993,26 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "9",
+            "spell": "Magic Mouth",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "9",
+            "spell": "Beast Shape I",
+            "times": 2,
+            "uses": "2 charges a use"
+          },
+          {
+            "caster_level": "9",
+            "spell": "Hungry Pit",
+            "times": 3,
+            "uses": "3 charges a use"
+          }
+        ],
         "name": "Hungering Staff",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -2262,6 +2302,26 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "9",
+            "spell": "Blindness/Deafness (Blindness Only)",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "9",
+            "spell": "Summon Monster II (giant spider only)",
+            "times": 2,
+            "uses": "2 charges a use"
+          },
+          {
+            "caster_level": "9",
+            "spell": "Prying Eyes",
+            "times": 3,
+            "uses": "3 charges a use"
+          }
+        ],
         "name": "Many-Eyed Staff",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,

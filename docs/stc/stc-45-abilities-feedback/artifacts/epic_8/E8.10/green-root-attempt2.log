@@ -1,0 +1,14 @@
+run_tests.sh: running on guest test-02 at b7656b7726eb4380fb312bb501318d3443659eef plus the uncommitted tree
+   Compiling codex v0.1.0 (/home/ubuntu/trees/stc45-spells)
+    Finished `test` profile [optimized] target(s) in 0.85s
+     Running tests/class_levels/main.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/class_levels-ed44c28246fa9e4f)
+
+running 5 tests
+test psionic_powers_known_and_power_points::each_psionic_class_holds_its_power_list ... ok
+test psionic_powers_known_and_power_points::a_psionic_class_power_points_are_its_base_ladder_summed_to_its_level ... ok
+test psionic_powers_known_and_power_points::each_psionic_class_reads_its_power_points_and_powers_known_at_its_first_manifesting_level ... ok
+test psionic_powers_known_and_power_points::a_psionic_class_knowing_one_power_past_its_count_is_refused_and_a_spells_known_grant_lifts_it ... ok
+test psionic_powers_known_and_power_points::each_psionic_pseudo_and_prestige_class_reads_its_known_table_at_every_level ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 369 filtered out; finished in 6.06s
+

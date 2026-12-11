@@ -83,9 +83,28 @@ pub fn neutral_key(kind: &str, book: &str, source_file: &str, source_line: u32) 
     neutral_name(kind, book, source_file, source_line)
 }
 
+/// A neutral key in the identifier form (`codex_named_unit_<coordinates>`, the form a renamed
+/// record's file name already has): it can stand inside a variable name or a type tag, where the
+/// spaces and brackets of [`neutral_key`] cannot.
+pub fn identifier_of(neutral_key: &str) -> String {
+    slug(neutral_key)
+}
+
+/// [`neutral_key`] in the identifier form ([`identifier_of`]).
+pub fn neutral_identifier(kind: &str, book: &str, source_file: &str, source_line: u32) -> String {
+    identifier_of(&neutral_key(kind, book, source_file, source_line))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_identifier_form_is_the_slug_of_the_neutral_key() {
+        let id = neutral_identifier("class", "adventurers_guide", "a/b/ag_classes.lst", 136);
+        assert_eq!(id, "codex_named_unit_class_adventurers_guide_ag_classes_lst_136");
+        assert_eq!(id, identifier_of("Codex-Named Unit (class_adventurers_guide_ag_classes_lst_136)"));
+    }
 
     /// `§24b`-1's own required proof: the generator's output is unchanged
     /// when the (never-passed) PI name is swapped for a different string.

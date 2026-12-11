@@ -10,7 +10,7 @@
     "raw_tokens": [
       {
         "key": "KEY",
-        "value": "[redacted PI]"
+        "value": "Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_23)"
       },
       {
         "key": "NAMEISPI",
@@ -30,7 +30,7 @@
       },
       {
         "key": "PREMULT",
-        "value": "[redacted PI]"
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_23)],[!PREABILITY:1,CATEGORY=Archetype,TYPE.PaladinArmorProficiencyHeavy,TYPE.PaladinArmorProficiencyMedium,TYPE.PaladinShieldProficiency,TYPE.PaladinAuraOfCourage,TYPE.PaladinDivineBond,TYPE.PaladinAuraOfGood,TYPE.PaladinAuraOfJustice,TYPE.PaladinSmiteEvil,TYPE.PaladinChannelPositiveEnergy,TYPE.PaladinDetectEvil]"
       },
       {
         "key": "DESC",
@@ -38,43 +38,43 @@
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Paladin Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_23) ~ Skills|PRECLASS:1,Paladin=1"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Paladin Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_23) ~ Confident Defense|PRECLASS:1,Paladin=1"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Paladin Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_23) ~ Unarmed Strike|PRECLASS:1,Paladin=1"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Paladin Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_23) ~ Aura of Law|PRECLASS:1,Paladin=1"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Paladin Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_23) ~ Sense Perfection|PRECLASS:1,Paladin=1"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Paladin Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_23) ~ Personal Trial|PRECLASS:1,Paladin=1"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Paladin Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_23) ~ Aura of Excellence|PRECLASS:1,Paladin=3"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Paladin Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_23) ~ Ki Pool|PRECLASS:1,Paladin=4"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Paladin Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_23) ~ Divine Body|PRECLASS:1,Paladin=5"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Paladin Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_23) ~ Aura of Perfection|PRECLASS:1,Paladin=11"
       },
       {
         "key": "COST",

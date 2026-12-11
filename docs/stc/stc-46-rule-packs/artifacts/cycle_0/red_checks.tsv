@@ -1,0 +1,72 @@
+C1	test "$(node -p "require('./apps/desktop/package.json').version")" = 0.46.0
+E0.1	test -f scripts/name_term_guard.py && grep -q 'name-terms' scripts/verify.sh
+E2.1	test -f crates/codex-pack/Cargo.toml
+E0.4	grep -q 'packs-full' scripts/verify.sh && grep -q 'packs-full' .github/workflows/pr-tests.yml
+E0.3	test -s docs/stc/stc-46-rule-packs/artifacts/epic_0/baseline.md
+E0.MC	test -s docs/stc/stc-46-rule-packs/artifacts/epic_0/E0.MC_cycle_receipt.md
+E0.2	test -f scripts/pack_shape_census.py && test -s docs/stc/stc-46-rule-packs/artifacts/epic_0/pack_a_shape.tsv
+E0.P	test -s docs/stc/stc-46-rule-packs/artifacts/epic_0/run-plan.md
+E1.1	test -f docs/packs/schema/manifest.schema.json && test -f docs/packs/schema/record.schema.json
+E1.2	test -f docs/packs/formulas.md
+E1.3	test -f docs/packs/schema/kinds/creation_step.schema.json && test -f docs/packs/build-steps.md
+E1.4	test -f docs/packs/schema/layout.schema.json && test -f docs/packs/sheet-layout.md
+E1.5	test -f docs/packs/example/MANIFEST.json
+E1.6	test -f docs/packs/README.md && test -f docs/packs/ai-start-here.md && test -f docs/packs/versions.md && test -f docs/packs/safety.md
+E1.7	grep -qi '^#.*rule packs' README.md
+E1.MC	test -s docs/stc/stc-46-rule-packs/artifacts/epic_1/E1.MC_cycle_receipt.md
+E2.2	grep -rqs 'fn manifest_' crates/codex-pack
+E2.3	grep -rqs 'fn records_' crates/codex-pack
+E2.4	grep -rqs 'fn links_' crates/codex-pack
+E2.5	grep -rqs 'Fix:' crates/codex-pack/src
+E2.6	grep -qs 'codex-pack-check' crates/codex-pack/Cargo.toml
+E2.MC	test -s docs/stc/stc-46-rule-packs/artifacts/epic_2/E2.MC_cycle_receipt.md
+E0.5	python3 scripts/files_you_own.py docs/stc/stc-46-rule-packs/kanban.md | sed 's/^/+/' | python3 scripts/name_term_guard.py --scan-stdin >/dev/null 2>&1
+E0.6	test -n "$(ls "$(git rev-parse --git-common-dir)/hooks" | grep -v sample)"
+E2.7	test -s docs/stc/stc-46-rule-packs/artifacts/epic_2/E2.7_cycle_receipt.md
+E3.1	test -f crates/formula-sheet/Cargo.toml
+E3.2	grep -rqs "fn effect_" crates/formula-sheet
+E3.3	grep -rqs "fn track_" crates/formula-sheet
+E3.4	grep -rqs "fn gear_" crates/formula-sheet
+E3.5	test "$(cd "$(cat ~/.config/codex/pack_a_dir)" && /home/ubuntu/cargo-target/stc46-engine/debug/codex-pack-check src 2>&1 | awk -F: '$1=="derived_value.json"' | awk 'END{print NR}')" = 0
+E3.MC	test -s docs/stc/stc-46-rule-packs/artifacts/epic_3/E3.MC_cycle_receipt.md
+E4.1	test "$(cd "$(cat ~/.config/codex/pack_a_dir)" && /home/ubuntu/cargo-target/stc46-engine/debug/codex-pack-check src 2>&1 | awk -F: '$1=="derived_value.json"' | awk 'END{print NR}')" = 0
+E4.2	test -f "$(cat ~/.config/codex/pack_a_dir)"/src/layout/sheet.json
+E4.3	git -C "$(cat ~/.config/codex/pack_a_dir)" rev-parse -q --verify refs/tags/v0.2.0 >/dev/null 2>&1
+E4.MC	test -s docs/stc/stc-46-rule-packs/artifacts/epic_4/E4.MC_cycle_receipt.md
+E5.1	test -f apps/desktop/src-tauri/src/packs/store.rs
+E5.2	grep -rqs "tauri::command" apps/desktop/src-tauri/src/packs
+E5.3	grep -rqs "releases/latest" apps/desktop/src-tauri/src/packs
+E5.4	grep -qs "^keyring" apps/desktop/src-tauri/Cargo.toml
+E5.5	test -d apps/desktop/src/packs
+E5.6	grep -qi pack apps/desktop/src/characterHub/LandingScreen.tsx
+E5.MC	test -s docs/stc/stc-46-rule-packs/artifacts/epic_5/E5.MC_cycle_receipt.md
+E2.8	grep -qs "no die" docs/packs/formulas.md
+E2.9	grep -rqs "printed sentence" crates/codex-pack
+E6.1	test -f apps/desktop/src-tauri/src/packs/character.rs
+E6.2	test -d apps/desktop/src/packs/build
+E6.3	grep -rqs "example_expected_rows" apps/desktop/src
+E6.4	grep -rqs "fn pack_print" apps/desktop/src-tauri/src
+E6.5	grep -qs "PACK_A_TOKEN" .github/workflows/pr-tests.yml
+E6.MC	test -s docs/stc/stc-46-rule-packs/artifacts/epic_6/E6.MC_cycle_receipt.md
+E5.7	grep -qs "packs::" .github/workflows/*.yml
+E5.8	test -s docs/stc/stc-46-rule-packs/artifacts/epic_5/E5.8_cycle_receipt.md
+E5.9	test -z "$(awk '/type RuleSetId/ && /\x27/' apps/desktop/src/characterHub/LandingScreen.tsx)"
+E5.10	test -s docs/stc/stc-46-rule-packs/artifacts/epic_5/E5.10_cycle_receipt.md
+E0.7	grep -rqs "needs no card" scripts
+E0.8	grep -qs "cargo-limit" docs/stc/stc-46-rule-packs/workflow-instruction.md
+E0.9	grep -qs "out of disk" scripts/run_tests.sh
+E2.10	grep -qsE "die stands only|only in a derived value" docs/packs/formulas.md
+E3.6	grep -qs 'part("cap"' crates/formula-sheet/src/rows.rs
+E4.4	git -C "$(cat ~/.config/codex/pack_a_dir)" rev-parse -q --verify refs/tags/v0.2.1 >/dev/null 2>&1
+E5.11	grep -qs "cfg(unix)" apps/desktop/src-tauri/tests/packaged_resources.rs
+E6.6	test "$(grep -rl PackSheetTab apps/desktop/src | grep -v "PackSheetTab\." | wc -l)" != 0
+E2.11	test -s docs/stc/stc-46-rule-packs/artifacts/epic_2/E2.11_cycle_receipt.md
+E3.7	test -s docs/stc/stc-46-rule-packs/artifacts/epic_3/E3.7_cycle_receipt.md
+E0.10	python3 scripts/receipt_return_check.py docs/stc/stc-46-rule-packs/artifacts/epic_2/E2.10_cycle_receipt.md 071495d4b4^ 071495d4b4
+E6.7	grep -rqs "'pack_print'" apps/desktop/src --include=*.ts --include=*.tsx
+E6.8	grep -rqs "'pack_load_character'" apps/desktop/src --include=*.ts --include=*.tsx
+E7.1	test -f docs/retro/rule-packs-retrospective.md && grep -qs rule-packs-retrospective docs/stc/stc-46-rule-packs/references/README.md
+E7.2	test "$(awk '/STC-46 INTERIM NOTES/' docs/stc/stc-46-rule-packs/release-notes.md | awk 'END{print NR}')" = 0
+E7.3	test -f docs/architecture/rule-packs.md
+E7.4	test -s docs/stc/stc-46-rule-packs/artifacts/epic_7/E7.4_cycle_receipt.md
+E7.5	test -s docs/stc/stc-46-rule-packs/artifacts/epic_7/E7.5_cycle_receipt.md

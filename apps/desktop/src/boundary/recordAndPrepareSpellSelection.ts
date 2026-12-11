@@ -1,6 +1,7 @@
 import { invoke } from '@tauri-apps/api/core';
 import { formatError, hasTauriRuntime } from './runtime';
 import type { CreateCharacterOutcome } from './loadCreateCharacter';
+import type { SpellWayInDto } from './addSpellSelection';
 
 /**
  * Write desktop boundary for atomically recording AND preparing a spell for
@@ -21,6 +22,8 @@ export interface RecordAndPrepareSpellSelectionRequest {
   characterId: string;
   spellId: string;
   sourceClassId: string;
+  /** As `AddSpellSelectionRequest.wayIn`. */
+  wayIn?: SpellWayInDto;
   savedAt: string;
 }
 

@@ -1,5 +1,5 @@
 //! SD-41 E2.1, G-1's second leg (`acceptance-and-verification.md` G-1, `decisions.md §8`): a
-//! pre-SD-41 character root (`tests/fixtures/sd41-old-save/`, Aldric Ironhand's seed files, no
+//! pre-SD-41 character root (`tests/fixtures/old-save/`, Aldric Ironhand's seed files, no
 //! `equipment_sets.json`) loads; the first load writes the Default set; and Armor Class, carried
 //! weight, load level and every `defense.armor_class.*` row equal what the base (`tranche-21` @
 //! `0d04f5730d`) read from the same files (its `pf_seed_render_hash` render of Aldric).
@@ -115,8 +115,8 @@ use codex::saved_character::equipment_sets;
 use std::path::{Path, PathBuf};
 
 fn old_save_root() -> PathBuf {
-    let fixture = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/sd41-old-save");
-    let root = std::env::temp_dir().join(format!("codex-sd41-old-save-{}", std::process::id()));
+    let fixture = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/old-save");
+    let root = std::env::temp_dir().join(format!("codex-old-save-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&root);
     std::fs::create_dir_all(&root).expect("temp root");
     for entry in std::fs::read_dir(&fixture).expect("the fixture root") {
@@ -163,7 +163,7 @@ fn old_save_has_no_ability_selections_and_a_new_one_round_trips() {
 
 fn old_save_loads_unchanged() {
     let root = old_save_root();
-    assert!(!root.join(equipment_sets::EQUIPMENT_SETS_FILE).exists(), "the fixture is a pre-SD-41 root");
+    assert!(!root.join(equipment_sets::EQUIPMENT_SETS_FILE).exists(), "the fixture is a pre-equipment-sets root");
 
     let sheet = character_hub::load_saved_character_at_root(&root).expect("the old save loads");
 

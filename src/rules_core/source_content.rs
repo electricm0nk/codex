@@ -10,7 +10,7 @@
 //! # Authoritative contract
 //!
 //! The authoritative specification is
-//! `docs/release/SD-17/artifacts/canonical-source-ir-contract-2026-07-12.md`.
+//! `docs/stc/stc-17/artifacts/canonical-source-ir-contract-2026-07-12.md`.
 //! Every field, lossy mapping, and intentional non-translation
 //! listed in that document is reflected here. If this
 //! implementation and the contract disagree, the contract wins;
@@ -114,8 +114,8 @@ impl<'a> SourceContentPayload<'a> {
     /// Same answer as the matching [`SourceContentKind::source_slice`].
     pub fn source_slice(&self) -> &'static str {
         match self {
-            SourceContentPayload::Spell(_) => "SD17-B-4",
-            SourceContentPayload::Equipment(_) => "SD17-B-5",
+            SourceContentPayload::Spell(_) => "lst-spell",
+            SourceContentPayload::Equipment(_) => "lst-equipment",
             SourceContentPayload::Unsettled { kind, .. } => kind.source_slice(),
         }
     }
@@ -274,12 +274,12 @@ impl SourceContentKind {
     /// the parser entry type this kind projects.
     pub fn source_slice(&self) -> &'static str {
         match self {
-            SourceContentKind::Class => "SD17-B-1",
-            SourceContentKind::SpellcastingClass => "SD17-B-2",
-            SourceContentKind::Race | SourceContentKind::Ability => "SD17-B-3",
-            SourceContentKind::Spell => "SD17-B-4",
-            SourceContentKind::Equipment => "SD17-B-5",
-            SourceContentKind::Metadata(_) => "SD17-B-6",
+            SourceContentKind::Class => "lst-class",
+            SourceContentKind::SpellcastingClass => "lst-spellcasting-class",
+            SourceContentKind::Race | SourceContentKind::Ability => "lst-race-ability",
+            SourceContentKind::Spell => "lst-spell",
+            SourceContentKind::Equipment => "lst-equipment",
+            SourceContentKind::Metadata(_) => "lst-metadata",
         }
     }
 }
@@ -299,7 +299,7 @@ impl MetadataKindInner {
 
     /// The originating B-family slice tag. Always `SD17-B-6`.
     pub fn source_slice(&self) -> &'static str {
-        "SD17-B-6"
+        "lst-metadata"
     }
 }
 
@@ -469,7 +469,7 @@ pub enum SourceContentDiagnosticKind {
     /// surface them.
     PartialTranslation,
     /// SD-36 Epic F1 rule-gap investigation
-    /// (`docs/release/SD-36-consolidation/artifacts/epic-f/stage4/rule-gap-receipt.md`):
+    /// (`docs/stc/stc-36-consolidation/artifacts/epic-f/stage4/rule-gap-receipt.md`):
     /// two rule files (or two entries in one file) minted the SAME `RuleId`. The package's
     /// `BTreeMap<RuleId, SheetRule>` keeps only the later write; the earlier rule for that id
     /// is entirely absent from the live package -- never a partial or lossy projection of it,
@@ -774,18 +774,18 @@ mod tests {
 
     #[test]
     fn kind_source_slice_covers_all_variants() {
-        assert_eq!(SourceContentKind::Class.source_slice(), "SD17-B-1");
+        assert_eq!(SourceContentKind::Class.source_slice(), "lst-class");
         assert_eq!(
             SourceContentKind::SpellcastingClass.source_slice(),
-            "SD17-B-2"
+            "lst-spellcasting-class"
         );
-        assert_eq!(SourceContentKind::Race.source_slice(), "SD17-B-3");
-        assert_eq!(SourceContentKind::Ability.source_slice(), "SD17-B-3");
-        assert_eq!(SourceContentKind::Spell.source_slice(), "SD17-B-4");
-        assert_eq!(SourceContentKind::Equipment.source_slice(), "SD17-B-5");
+        assert_eq!(SourceContentKind::Race.source_slice(), "lst-race-ability");
+        assert_eq!(SourceContentKind::Ability.source_slice(), "lst-race-ability");
+        assert_eq!(SourceContentKind::Spell.source_slice(), "lst-spell");
+        assert_eq!(SourceContentKind::Equipment.source_slice(), "lst-equipment");
         assert_eq!(
             SourceContentKind::Metadata(MetadataKindInner::Domain).source_slice(),
-            "SD17-B-6"
+            "lst-metadata"
         );
     }
 
@@ -799,7 +799,7 @@ mod tests {
             MetadataKindInner::Template,
             MetadataKindInner::CompanionMod,
         ] {
-            assert_eq!(inner.source_slice(), "SD17-B-6");
+            assert_eq!(inner.source_slice(), "lst-metadata");
         }
     }
 

@@ -40,11 +40,29 @@
 # USAGE
 # -----
 #   scripts/verify.sh                  # full gate (slow: builds ~490 test binaries)
-#   scripts/verify.sh --quick          # fast subset, no full sweep, no clippy
+#   scripts/verify.sh --quick          # fast subset, no full sweep, no clippy; when data/ differs from
+#                                      # the fork point off origin/develop (or it is unknown) it adds
+#                                      # corpus-sweep, sheet-rules-check and sf-sheet-rules-check
+#   scripts/verify.sh --plan ...       # print the stages the run would select, run none
+#   scripts/verify.sh --local ...      # run on this box, not through scripts/run_tests.sh (a free
+#                                      # test guest first): the default goes through that door
 #   scripts/verify.sh --only clippy    # one stage (repeatable)
 #   scripts/verify.sh --list           # list stages and which set they're in
 #   scripts/verify.sh --show-actuals   # also print measured numbers in baseline format
 #   scripts/verify.sh -j 4             # cargo build parallelism (default 2)
+#   scripts/verify.sh --release        # the release check: full gate at this tree's commit, run in
+#                                      # the one permanent release tree and build folder (warm)
+#
+# BUILD FOLDER GUARD
+# ------------------
+# A run with CARGO_TARGET_DIR set writes this tree's path to `$CARGO_TARGET_DIR/.source-tree` and
+# refuses (exit 2) a folder last used by another tree: cargo would serve that tree's artifacts.
+# `--release` checks out the caller's committed HEAD in `.worktrees/release-check` beside the main
+# checkout (VERIFY_RELEASE_TREE) and builds in `$HOME/cargo-target/release-check`
+# (VERIFY_RELEASE_TARGET_DIR), the one folder AGENTS.md lets outlive its run. There its root-full,
+# ingest-full and desktop suites run as resumable shards (scripts/cargo_shards.py, state in
+# `$CARGO_TARGET_DIR/shards/<stage>`): a release check stopped midway, run again on the same commit,
+# skips the shards that passed and re-runs only the tests that failed.
 #
 # RETROSPECTIVE EVENT
 # -------------------
@@ -74,6 +92,31 @@ SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 REPO_ROOT=$(cd -- "$SCRIPT_DIR/.." && pwd)
 DESKTOP_DIR="$REPO_ROOT/apps/desktop"
 TAURI_DIR="$DESKTOP_DIR/src-tauri"
+
+# A quick run on a tree whose data/ differs from its fork point off origin/develop also runs the package
+# checks (corpus-sweep, sheet-rules-check, sf-sheet-rules-check); an unknown fork point counts as changed.
+# Retro key data-card-skips-corpus-sweep-and-rule-package-check: twice a card that wrote data/ ran only
+# --quick and a red package check reached a merge check. Decided here, where the caller's origin/develop
+# is, and passed through the door as --data-changed / --data-unchanged (a guest holds only the sent commit).
+case " $* " in
+    *" --data-changed "*|*" --data-unchanged "*|*" --only "*) ;;
+    *" --quick "*)
+        fork=$(git -C "$REPO_ROOT" merge-base HEAD origin/develop 2>/dev/null)
+        if [[ -z "$fork" ]] || ! git -C "$REPO_ROOT" diff --quiet "$fork" -- data/ \
+            || [[ -n "$(git -C "$REPO_ROOT" ls-files --others --exclude-standard -- data/)" ]]; then
+            set -- "$@" --data-changed
+        else
+            set -- "$@" --data-unchanged
+        fi ;;
+esac
+# The test door (scripts/run_tests.sh): a run goes to a free test guest first and runs here otherwise.
+# `--local` runs here directly (the door itself passes it); the release check, --list and --help stay here.
+case " $* " in
+    *" --local "*|*" --release "*|*" --list "*|*" -h "*|*" --help "*) ;;
+    *) exec bash "$SCRIPT_DIR/run_tests.sh" --tree "$REPO_ROOT" -- bash scripts/verify.sh --local "$@" ;;
+esac
+# Shared compile cache (sccache) for every cargo stage below, when it is installed.
+source "$REPO_ROOT/scripts/compile-cache.sh"
 BASELINES_FILE="$SCRIPT_DIR/verify-baselines.env"
 PIN_FILE="$SCRIPT_DIR/pcgen-oracle-pin.env"
 
@@ -99,6 +142,10 @@ JOBS=2
 MODE=full
 SHOW_ACTUALS=0
 ONLY_STAGES=()
+RELEASE=0
+DATA_CHANGED=0
+PLAN=0
+ARGS=("$@")
 
 # Stage sets. `quick` is everything that does not build the ~490-binary root
 # sweep or run clippy over the whole tree — on a 4-core box those two dominate.
@@ -107,17 +154,22 @@ ONLY_STAGES=()
 # §4.1, 5 of 34) and a ~490-binary root-full build is exactly what tips a box
 # over — it must fail loudly before that build starts, not be discovered by
 # `ld terminated with signal 7 [Bus error]` partway through it.
-ALL_STAGES=(preflight-disk preflight-oracle oracle-pin-selftest producer-selftest doneness-selftest pi-redaction-selftest provenance-selftest reachability-audit-selftest reachability-audit groundtruth-guard-selftest supersession-gate-selftest shape-coverage-standing-gate-selftest shape-coverage-standing-gate cycle-scope-gate-selftest missing-engine-tables denominator-gate figure-provenance corpus-bundle tauri-resources-tracked pcgen-residue-gate crate-wall token-coverage-selftest token-coverage pi-sweep declared-pi-audit audit-selftest reclaim-selftest driver-selftest corpus-sweep-selftest corpus-trap-audit-selftest root-lib root-full ingest-full desktop corpus-sweep sheet-rules-check sf-sheet-rules-check rules-schema-check corpus-trap-audit supersession-gate frontend-install frontend-test frontend-typecheck clippy class-dump class-census)
-QUICK_STAGES=(preflight-disk preflight-oracle oracle-pin-selftest producer-selftest doneness-selftest pi-redaction-selftest provenance-selftest reachability-audit-selftest reachability-audit groundtruth-guard-selftest supersession-gate-selftest shape-coverage-standing-gate-selftest shape-coverage-standing-gate cycle-scope-gate-selftest missing-engine-tables denominator-gate figure-provenance corpus-bundle tauri-resources-tracked pcgen-residue-gate crate-wall token-coverage-selftest token-coverage pi-sweep declared-pi-audit audit-selftest reclaim-selftest driver-selftest corpus-sweep-selftest corpus-trap-audit-selftest root-lib frontend-install frontend-test frontend-typecheck class-dump class-census)
+ALL_STAGES=(preflight-disk preflight-oracle oracle-pin-selftest producer-selftest doneness-selftest package-name-guard-selftest package-name-guard name-terms slow-list-check doc-links-selftest doc-links test-inventory pi-redaction-selftest provenance-selftest reachability-audit-selftest reachability-audit groundtruth-guard-selftest supersession-gate-selftest shape-coverage-standing-gate-selftest shape-coverage-standing-gate cycle-scope-gate-selftest missing-engine-tables corpus-bundle tauri-resources-tracked pcgen-residue-gate crate-wall token-coverage-selftest token-coverage pi-sweep declared-pi-audit audit-selftest reclaim-selftest driver-selftest corpus-sweep-selftest corpus-trap-audit-selftest root-lib root-full ingest-full packs-full desktop slow corpus-sweep sheet-rules-check sf-sheet-rules-check rules-schema-check corpus-trap-audit supersession-gate frontend-install frontend-test frontend-typecheck clippy class-dump class-census)
+QUICK_STAGES=(preflight-disk preflight-oracle oracle-pin-selftest producer-selftest doneness-selftest package-name-guard-selftest package-name-guard name-terms slow-list-check doc-links-selftest doc-links test-inventory pi-redaction-selftest provenance-selftest reachability-audit-selftest reachability-audit groundtruth-guard-selftest supersession-gate-selftest shape-coverage-standing-gate-selftest shape-coverage-standing-gate cycle-scope-gate-selftest missing-engine-tables corpus-bundle tauri-resources-tracked pcgen-residue-gate crate-wall token-coverage-selftest token-coverage pi-sweep declared-pi-audit audit-selftest reclaim-selftest driver-selftest corpus-sweep-selftest corpus-trap-audit-selftest root-lib frontend-install frontend-test frontend-typecheck class-dump class-census)
 
 usage() {
-    sed -n '3,48p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+    sed -n '3,51p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
 }
 
 while [[ $# -gt 0 ]]; do
     case "$1" in
         --quick)        MODE=quick ;;
+        --local)        ;;  # handled above: run here, not through the test door
+        --data-changed) DATA_CHANGED=1 ;;  # set above, before the door
+        --data-unchanged) DATA_CHANGED=0 ;;
+        --plan)         PLAN=1 ;;
         --full)         MODE=full ;;
+        --release)      RELEASE=1 ;;
         --show-actuals) SHOW_ACTUALS=1 ;;
         --only)
             [[ $# -ge 2 ]] || { printf 'verify.sh: --only needs a stage name\n' >&2; exit 2; }
@@ -132,6 +184,8 @@ while [[ $# -gt 0 ]]; do
                 for q in "${QUICK_STAGES[@]}"; do [[ "$q" == "$stage" ]] && in_quick=yes; done
                 printf '%-20s yes   %s\n' "$stage" "$in_quick"
             done
+            printf '\nslow tier: tests marked #[ignore = "slow"], listed in scripts/slow-tier.tsv; skipped by a plain\n'
+            printf 'cargo test, run by stage `slow` here and by the PR check. Run it alone: python3 scripts/slow_tier.py run\n'
             exit 0 ;;
         -h|--help)      usage; exit 0 ;;
         *)              printf 'verify.sh: unknown argument: %s\n' "$1" >&2; exit 2 ;;
@@ -148,8 +202,52 @@ if [[ ${#ONLY_STAGES[@]} -gt 0 ]]; then
     done
 elif [[ "$MODE" == quick ]]; then
     SELECTED=("${QUICK_STAGES[@]}")
+    (( DATA_CHANGED )) && SELECTED+=(corpus-sweep sheet-rules-check sf-sheet-rules-check)
 else
     SELECTED=("${ALL_STAGES[@]}")
+fi
+if (( PLAN )); then
+    printf '%s\n' "${SELECTED[@]}"
+    exit 0
+fi
+
+# ---------------------------------------------------------------------------
+# Release check and build folder guard (see BUILD FOLDER GUARD above)
+# ---------------------------------------------------------------------------
+
+refuse() { printf 'verify.sh: %s\n' "$1" >&2; exit 2; }
+HERE=$(cd -- "$REPO_ROOT" && pwd -P)
+
+if (( RELEASE )); then
+    main_checkout=$(dirname -- "$(git -C "$REPO_ROOT" rev-parse --path-format=absolute --git-common-dir)")
+    RELEASE_TREE=${VERIFY_RELEASE_TREE:-$main_checkout/.worktrees/release-check}
+    export CARGO_TARGET_DIR=${VERIFY_RELEASE_TARGET_DIR:-$HOME/cargo-target/release-check}
+    mkdir -p "$CARGO_TARGET_DIR"
+    exec 9>"$CARGO_TARGET_DIR/.release-check.lock"
+    flock -n 9 || refuse "another release check holds $CARGO_TARGET_DIR; wait for it"
+    if [[ "$HERE" != "$(cd -- "$RELEASE_TREE" 2>/dev/null && pwd -P)" ]]; then
+        [[ -z "$(git -C "$REPO_ROOT" status --porcelain)" ]] \
+            || refuse "the release check runs a commit; $REPO_ROOT has uncommitted changes"
+        sha=$(git -C "$REPO_ROOT" rev-parse HEAD)
+        if [[ -d "$RELEASE_TREE" ]]; then
+            [[ -z "$(git -C "$RELEASE_TREE" status --porcelain)" ]] \
+                || refuse "the release tree $RELEASE_TREE has uncommitted changes; nothing but the release check writes there"
+            git -C "$RELEASE_TREE" checkout -q --detach "$sha" || refuse "could not check out $sha in $RELEASE_TREE"
+        else
+            git -C "$REPO_ROOT" worktree add -q --detach "$RELEASE_TREE" "$sha" \
+                || refuse "could not create the release tree $RELEASE_TREE"
+        fi
+        # fd 9 (the lock) stays open across exec; the commit's own verify.sh runs the check.
+        exec bash "$RELEASE_TREE/scripts/verify.sh" "${ARGS[@]}"
+    fi
+fi
+
+if [[ -n "${CARGO_TARGET_DIR:-}" ]]; then
+    stamp="$CARGO_TARGET_DIR/.source-tree"
+    if [[ -f "$stamp" && "$(<"$stamp")" != "$HERE" ]]; then
+        refuse "build folder $CARGO_TARGET_DIR was last used by $(<"$stamp"), not $HERE; give this tree its own CARGO_TARGET_DIR (or delete the folder)"
+    fi
+    mkdir -p "$CARGO_TARGET_DIR" && printf '%s\n' "$HERE" >"$stamp"
 fi
 
 # ---------------------------------------------------------------------------
@@ -184,7 +282,30 @@ stage_start() {
 }
 
 stage_pass() { PASS_NAMES+=("$1"); printf '    PASS  %s%s\n' "$1" "${2:+  ($2)}"; }
-stage_fail() { FAIL_NAMES+=("$1"); printf '    FAIL  %s%s\n' "$1" "${2:+  ($2)}"; }
+stage_fail() {
+    local why="${2:-}"
+    # A stage whose cargo never started for want of a slot says so by name: it is not a test failure.
+    if compgen -G "$CARGO_SLOT_MARK*" >/dev/null; then
+        rm -f -- "$CARGO_SLOT_MARK"*
+        SLOT_WAIT_NAMES+=("$1")
+        why="cargo slot wait ran out: ${RUN_TESTS_MAX_CARGO:-3} or more other cargo processes ran on this machine for the whole wait; not a test failure, run the stage again${why:+ — $why}"
+    fi
+    FAIL_NAMES+=("$1"); printf '    FAIL  %s%s\n' "$1" "${why:+  ($why)}"
+}
+
+# ---------------------------------------------------------------------------
+# The cargo limit inside a run
+# ---------------------------------------------------------------------------
+# The door (scripts/run_tests.sh) lets a run start on a box with a free slot. Between two stages the run
+# holds no cargo process, so another lane takes the slot and the next stage was one process too many (retro
+# key cargo-limit). So every cargo start of this run goes through the stand-in of scripts/compile-cache.sh,
+# first on PATH: a stage's own, the shard tool's, a script's (slow_tier.py). It waits for a slot on this
+# machine (a test guest or a CI runner counts its own processes), and when the wait runs out it leaves
+# $CARGO_SLOT_MARK and exits 75 without starting. A wait cut short from outside (a stage's `timeout`) leaves
+# its `.waiting` file, which stage_fail reads as the same thing.
+SLOT_WAIT_NAMES=()
+export CARGO_SLOT_MARK="$LOG_DIR/cargo-slot-wait-ran-out"
+cargo_slot_standin "$LOG_DIR/bin" && export PATH="$LOG_DIR/bin:$PATH"
 
 # Sums cargo's `test result: ok. N passed;` lines in a log.
 # Pure log parsing — never consulted to decide pass/fail on its own.
@@ -211,10 +332,20 @@ count_matching() {
     fi
 }
 
-# Counts the test binaries cargo actually executed.
+# Counts the test binaries cargo actually executed: distinct `Running` lines, since a shard re-run of failed
+# tests (release check) prints its binary's line again.
 count_running() {
-    local n; n=$(count_matching '^[[:space:]]*Running ' "$1")
-    printf '%s' "${n:-0}"
+    awk '/^[[:space:]]*Running / && !seen[$0]++ { n++ } END { print n + 0 }' "$1" 2>/dev/null || printf '0'
+}
+
+# Runs `cargo test <args>` in <dir>, output to <log>. The release check runs it as resumable shards.
+cargo_suite() {
+    local log="$1" dir="$2" stage="$3"; shift 3
+    if (( RELEASE )); then
+        ( cd "$dir" && exec python3 "$REPO_ROOT/scripts/cargo_shards.py" --state "$CARGO_TARGET_DIR/shards/$stage" -- "$@" ) >"$log" 2>&1
+    else
+        ( cd "$dir" && exec cargo test "$@" ) >"$log" 2>&1
+    fi
 }
 
 # Enforces a FLOOR. Passing when actual >= baseline; notes a stale baseline
@@ -292,7 +423,8 @@ run_preflight_disk() {
             "$PREFLIGHT_DISK_MAX_PERCENT" "$PREFLIGHT_DISK_MIN_FREE_GB"
         printf '    A full sweep builds ~490 test binaries and needs real headroom; this is\n'
         printf '    exactly the condition that produced "ld terminated with signal 7 [Bus\n'
-        printf '    error]" and aborted builds in this repo before (tranche-7-retrospective\n'
+        printf '    error]" and aborted builds in this repo before (the tranche 7 retrospective
+'
         printf '    §4.1). Reclaim space before re-running:\n'
         printf '        scripts/reclaim.sh --apply\n'
         printf '    (dry-run first with no flags to see what it would remove). Override the\n'
@@ -315,7 +447,7 @@ run_preflight_disk() {
 # command when the oracle is absent or off-pin — placed in BOTH stage sets
 # (right after preflight-disk) because a `--quick` run with no
 # `PCGEN_CORPUS_ROOT` set does not fail today: corpus-gated tests print
-# `skipping: no PCGEN_CORPUS_ROOT...` and pass (e.g. `tests/sd17_b5_equipment.rs:501`),
+# `skipping: no PCGEN_CORPUS_ROOT...` and pass (e.g. `tests/lst_equipment_parser.rs:501`),
 # so a corpus-less quick run is a weaker green with nothing saying so.
 # ---------------------------------------------------------------------------
 
@@ -493,6 +625,189 @@ run_doneness_selftest() {
     fi
 
     stage_pass doneness-selftest "$ran cases passed"
+}
+
+# ---------------------------------------------------------------------------
+# Stage: package-name-guard-selftest
+#
+# Selftest for scripts/package_name_guard.py, the count-only guard on package
+# names and package paths in code outside comments and in names
+# (STC-44 E0.3, decisions.md section 9). One fixture per language; a fixture
+# with the name only in a comment must count 0. Python, no build, no network:
+# in BOTH stage sets. The ratchet itself is the next stage, package-name-guard.
+# ---------------------------------------------------------------------------
+
+run_package_name_guard_selftest() {
+    stage_start "package-name-guard-selftest — python3 -m unittest scripts/tests/test_package_name_guard.py"
+    local log="$LOG_DIR/package-name-guard-selftest.log"
+    local script="$REPO_ROOT/scripts/tests/test_package_name_guard.py"
+
+    if [[ ! -f "$script" ]]; then
+        stage_fail package-name-guard-selftest "self-test script missing at scripts/tests/test_package_name_guard.py"
+        return
+    fi
+
+    ( cd "$REPO_ROOT" && exec python3 -m unittest -v "$script" ) >"$log" 2>&1
+    local status=$?
+
+    local ran
+    ran=$(sed -n 's/^Ran \([0-9]*\) tests\? in .*$/\1/p' "$log" | tail -1)
+
+    if (( status != 0 )); then
+        stage_fail package-name-guard-selftest "self-test exit $status${ran:+; ran $ran} — $log"
+        return
+    fi
+
+    if [[ -z "$ran" || "$ran" -eq 0 ]]; then
+        stage_fail package-name-guard-selftest "0 cases ran — the self-test asserts nothing — $log"
+        return
+    fi
+
+    stage_pass package-name-guard-selftest "$ran cases passed"
+}
+
+# ---------------------------------------------------------------------------
+# Stage: name-terms
+#
+# The name guard (STC-46 E0.1, decisions.md D-8): no third-party game name in
+# the pack path's new folders (scripts/name_term_guard.py NEW_FOLDERS; a missing
+# folder is skipped). scripts/name_term_hashes.txt holds SHA-256 hashes, never
+# the words. Its self-test runs first. Python, no build: in BOTH stage sets.
+# ---------------------------------------------------------------------------
+
+run_name_terms() {
+    stage_start "name-terms — python3 scripts/name_term_guard.py"
+    local log="$LOG_DIR/name-terms.log"
+    ( cd "$REPO_ROOT" && python3 -m unittest scripts/tests/test_name_term_guard.py \
+        && python3 scripts/name_term_guard.py ) >"$log" 2>&1
+    local status=$?
+    if (( status != 0 )); then
+        stage_fail name-terms "exit $status; $(grep -E '^(FAIL|Error)' "$log" | head -1) — $log"
+        return
+    fi
+    stage_pass name-terms "$(tail -1 "$log")"
+}
+
+# ---------------------------------------------------------------------------
+# Stage: slow-list-check
+#
+# A test marked #[ignore = "slow"] with no row in scripts/slow-tier.tsv (or a
+# row with no marked test) cannot land: the full gate's `slow` stage would
+# run nothing for it. Python + git grep, no cargo: in BOTH stage sets. Its
+# self-test (a fixture tree holding an unlisted slow test must fail) is in
+# scripts/tests/test_slow_tier.py and runs first.
+# ---------------------------------------------------------------------------
+
+run_slow_list_check() {
+    stage_start "slow-list-check — python3 scripts/slow_tier.py check"
+    local log="$LOG_DIR/slow-list-check.log"
+    ( cd "$REPO_ROOT" && python3 -m unittest scripts/tests/test_slow_tier.py && python3 scripts/slow_tier.py check ) >"$log" 2>&1
+    local status=$?
+    if (( status != 0 )); then
+        stage_fail slow-list-check "exit $status; $(grep -vE '^(\.|-|Ran|OK|$)' "$log" | head -1) — $log"
+        return
+    fi
+    stage_pass slow-list-check "$(tail -1 "$log")"
+}
+
+# ---------------------------------------------------------------------------
+# Stage: package-name-guard
+#
+# The ratchet (STC-44 E4.1): fails when any class of package names in code
+# rises above scripts/package_name_guard_baseline.json. A fall passes; lower the
+# baseline in the same commit. Python, no build: in BOTH stage sets. The PR
+# check runs the same command (.github/workflows/pr-tests.yml, job changes).
+# ---------------------------------------------------------------------------
+
+run_package_name_guard() {
+    stage_start "package-name-guard — python3 scripts/package_name_guard.py --baseline scripts/package_name_guard_baseline.json"
+    local log="$LOG_DIR/package-name-guard.log"
+
+    ( cd "$REPO_ROOT" && exec python3 scripts/package_name_guard.py \
+        --baseline scripts/package_name_guard_baseline.json ) >"$log" 2>&1
+    local status=$?
+
+    if (( status != 0 )); then
+        stage_fail package-name-guard "$(grep -E '^FAIL|Error' "$log" | head -1) (exit $status) — $log"
+        return
+    fi
+    stage_pass package-name-guard "no class rose above the baseline"
+}
+
+# ---------------------------------------------------------------------------
+# Stage: doc-links-selftest, doc-links
+#
+# Every relative link in a tracked docs/**/*.md resolves to a tracked file or
+# folder (scripts/check_doc_links.py, STC-44 E4.4). The selftest runs first;
+# then the check on this tree. Python, no build, no network: in BOTH stage sets.
+# ---------------------------------------------------------------------------
+
+run_doc_links_selftest() {
+    stage_start "doc-links-selftest — python3 -m unittest scripts/tests/test_check_doc_links.py"
+    local log="$LOG_DIR/doc-links-selftest.log"
+
+    ( cd "$REPO_ROOT" && exec python3 -m unittest -v scripts/tests/test_check_doc_links.py ) >"$log" 2>&1
+    local status=$?
+
+    local ran
+    ran=$(sed -n 's/^Ran \([0-9]*\) tests\? in .*$/\1/p' "$log" | tail -1)
+
+    if (( status != 0 )); then
+        stage_fail doc-links-selftest "self-test exit $status${ran:+; ran $ran} — $log"
+        return
+    fi
+    if [[ -z "$ran" || "$ran" -eq 0 ]]; then
+        stage_fail doc-links-selftest "0 cases ran — the self-test asserts nothing — $log"
+        return
+    fi
+    stage_pass doc-links-selftest "$ran cases passed"
+}
+
+run_doc_links() {
+    stage_start "doc-links — python3 scripts/check_doc_links.py"
+    local log="$LOG_DIR/doc-links.log"
+
+    ( cd "$REPO_ROOT" && exec python3 scripts/check_doc_links.py --repo-root . ) >"$log" 2>&1
+    local status=$?
+
+    if (( status != 0 )); then
+        stage_fail doc-links "$(tail -1 "$log"); first: $(head -1 "$log") (exit $status) — $log"
+        return
+    fi
+    stage_pass doc-links "$(tail -1 "$log")"
+}
+
+# ---------------------------------------------------------------------------
+# Stage: test-inventory
+#
+# Every test unit is a row of docs/testing/test-inventory.tsv and every row's
+# file is still a test unit; the .md is rendered from the .tsv. Runs the
+# selftest (scripts/tests/test_test_inventory.py) first, then the check on this
+# tree. Python, no build, no network: in BOTH stage sets.
+# ---------------------------------------------------------------------------
+
+run_test_inventory() {
+    stage_start "test-inventory — scripts/test_inventory.py selftest, then check"
+    local log="$LOG_DIR/test-inventory.log"
+
+    ( cd "$REPO_ROOT" && python3 -m unittest -v scripts/tests/test_test_inventory.py \
+        && exec python3 scripts/test_inventory.py check ) >"$log" 2>&1
+    local status=$?
+
+    local ran
+    ran=$(sed -n 's/^Ran \([0-9]*\) tests\? in .*$/\1/p' "$log" | tail -1)
+
+    if (( status != 0 )); then
+        stage_fail test-inventory "exit $status${ran:+; selftest ran $ran} — $log"
+        return
+    fi
+
+    if [[ -z "$ran" || "$ran" -eq 0 ]]; then
+        stage_fail test-inventory "0 selftest cases ran — $log"
+        return
+    fi
+
+    stage_pass test-inventory "$ran selftest cases; $(tail -1 "$log")"
 }
 
 # ---------------------------------------------------------------------------
@@ -928,110 +1243,9 @@ run_missing_engine_tables() {
     stage_pass missing-engine-tables "population=${population} kinds=${kinds:-?}"
 }
 
-# ---------------------------------------------------------------------------
-# Stage: denominator-gate
-#
-# Runs `scripts/denominator_gate.py --check` -- `AT-33-E1-004`
-# (`docs/release/SD-33-computed-value-verification/epic-breakdown.md`),
-# enforcing `decisions.md` §2: a percentage reported without its
-# denominator stated in the same construct (the same line) fails the
-# build. Default target (`DEFAULT_GLOBS` in the script) is SD-33's
-# receipts, `progress.md` and seven headline docs, SD-34's receipts and
-# root `.md` (`AT-34-E1-006`), and every SD-35 `.md` -- root plus
-# `artifacts/**` (`AT-35-E1-004`); each widening is additive, nothing
-# already scanned stops being scanned. Still not every prior bundle's
-# receipts (261 files, unaudited, a separate task).
-# `DENOMINATOR_GATE_PATHS` (space-separated globs) overrides the
-# default, matching the `${VAR:-default}` shape `VERIFY_LOG_DIR` and
-# `PREFLIGHT_DISK_MIN_FREE_GB` already use -- this is how a deliberately-
-# malformed receipt is proven to fail this exact stage without permanently
-# committing a violation (see `AT-33-E1-004`'s cycle receipt for the live
-# transcript). Cheap (stdlib re/glob, no build, no network) -- placed in
-# BOTH stage sets next to shape-coverage-standing-gate, the same
-# live-check-with-an-exit-code reasoning that stage carries.
-# ---------------------------------------------------------------------------
-
-run_denominator_gate() {
-    stage_start "denominator-gate — python3 scripts/denominator_gate.py --check"
-    local log="$LOG_DIR/denominator-gate.log"
-    local script="$REPO_ROOT/scripts/denominator_gate.py"
-
-    if [[ ! -f "$script" ]]; then
-        stage_fail denominator-gate "script missing at scripts/denominator_gate.py"
-        return
-    fi
-
-    local -a paths=()
-    if [[ -n "${DENOMINATOR_GATE_PATHS:-}" ]]; then
-        # shellcheck disable=SC2206
-        paths=( ${DENOMINATOR_GATE_PATHS} )
-    fi
-
-    ( cd "$REPO_ROOT" && exec python3 "$script" --check "${paths[@]}" ) >"$log" 2>&1
-    local status=$?
-
-    local checked violations
-    checked=$(sed -n 's/^files_checked=\([0-9]*\)$/\1/p' "$log" | tail -1)
-    violations=$(sed -n 's/^violations=\([0-9]*\)$/\1/p' "$log" | tail -1)
-
-    if (( status != 0 )); then
-        stage_fail denominator-gate "violations=${violations:-?} of files_checked=${checked:-?} — $log"
-        return
-    fi
-
-    stage_pass denominator-gate "files_checked=${checked:-?} violations=0"
-}
-
-# ---------------------------------------------------------------------------
-# Stage: figure-provenance
-#
-# Runs `scripts/denominator_gate.py --check-provenance` -- `AT-34-E1-006`
-# (`docs/release/SD-34-book-completion/epic-breakdown.md`), enforcing
-# `AGENTS.md` rule 9: a figure with no re-derive command reachable from it
-# is not a figure, it is a recollection. Wired alongside `denominator-gate`
-# in the same script, not as a standalone tool. Default target
-# (`PROVENANCE_DEFAULT_GLOBS`) is SD-34's receipts and root `.md` plus
-# every SD-35 `.md`, root and `artifacts/**` (`AT-35-E1-004`) --
-# deliberately not SD-33's folder, which no later bundle may write to and
-# which reads 44 provenance violations of 137 figures at the widening
-# (measured in the script's own comment). `FIGURE_PROVENANCE_PATHS`
-# (space-separated globs) overrides the default, the same `${VAR:-default}`
-# shape `DENOMINATOR_GATE_PATHS` already uses. The PASS line states the
-# figure population examined, closing `workflow-instruction.md §12` row 15
-# ("a vacuous pass is not a pass").
-# ---------------------------------------------------------------------------
-
-run_figure_provenance() {
-    stage_start "figure-provenance — python3 scripts/denominator_gate.py --check-provenance"
-    local log="$LOG_DIR/figure-provenance.log"
-    local script="$REPO_ROOT/scripts/denominator_gate.py"
-
-    if [[ ! -f "$script" ]]; then
-        stage_fail figure-provenance "script missing at scripts/denominator_gate.py"
-        return
-    fi
-
-    local -a paths=()
-    if [[ -n "${FIGURE_PROVENANCE_PATHS:-}" ]]; then
-        # shellcheck disable=SC2206
-        paths=( ${FIGURE_PROVENANCE_PATHS} )
-    fi
-
-    ( cd "$REPO_ROOT" && exec python3 "$script" --check-provenance "${paths[@]}" ) >"$log" 2>&1
-    local status=$?
-
-    local checked figures violations
-    checked=$(sed -n 's/^files_checked=\([0-9]*\)$/\1/p' "$log" | tail -1)
-    figures=$(sed -n 's/^figures_examined=\([0-9]*\)$/\1/p' "$log" | tail -1)
-    violations=$(sed -n 's/^violations=\([0-9]*\)$/\1/p' "$log" | tail -1)
-
-    if (( status != 0 )); then
-        stage_fail figure-provenance "violations=${violations:-?} of figures_examined=${figures:-?} (files_checked=${checked:-?}) — $log"
-        return
-    fi
-
-    stage_pass figure-provenance "files_checked=${checked:-?} figures_examined=${figures:-?} violations=0"
-}
+# Stages denominator-gate and figure-provenance were archived with scripts/denominator_gate.py
+# (archived-tests/INVENTORY.tsv; STC-44 decisions.md section 20, R1): their subject was closed
+# packages' documents.
 
 # ---------------------------------------------------------------------------
 # Stage: corpus-bundle (SD-36 consolidation, corpus-bundle correctness follow-up / decisions.md §8)
@@ -1252,7 +1466,7 @@ def tracked(rel):
                          capture_output=True, text=True, check=False)
     return out.returncode == 0
 
-# SD-39 E9.1 (`decisions.md §25`): the `.pcg` import sidecar is an `externalBin` named only in
+# `decisions.md §25`: the `.pcg` import sidecar is an `externalBin` named only in
 # `tauri.sidecar.json` (passed at bundling), and each name is a binary codex-ingest builds from a
 # tracked source. A clean clone without the config or the source ships no importer.
 sidecar_path = os.path.join(tauri_dir, "tauri.sidecar.json")
@@ -1276,7 +1490,7 @@ for entry in external_bins:
         problems.append(f"sidecar {entry} has no tracked binary source {src}")
 print(f"sidecar_external_bins={len(external_bins)}")
 
-# SD-39 E9.1 (`decisions.md §25`): the print fonts and templates are compiled in with
+# `decisions.md §25`: the print fonts and templates are compiled in with
 # include_bytes!/include_str! (`print/typst.rs`), not bundled as resources, so a clean clone
 # compiles only when each named file is tracked.
 typst_rs = os.path.join(tauri_dir, "src/print/typst.rs")
@@ -1317,7 +1531,7 @@ PYEOF
 # Stage: pcgen-residue-gate
 #
 # Runs `scripts/pcgen_residue_gate.py --check` -- `AT-35-E1-005`
-# (`docs/release/SD-35-corpus-sheet-completion/epic-breakdown.md`), enforcing
+# (`docs/stc/stc-35-corpus-sheet-completion/epic-breakdown.md`), enforcing
 # SD-35 `decisions.md` §11: PCGen is a converter input and a test oracle,
 # never live code. The script greps the LIVE side (`src/rules_core` minus
 # `cache_gen/`, `src/saved_character`, `src/campaign`, `src/homebrew_authoring`,
@@ -1650,7 +1864,8 @@ run_root_lib() {
 
 expected_test_suites() {
     local dir="${1:-$REPO_ROOT/tests}"
-    find "$dir" -maxdepth 1 -name '*.rs' -printf '%f\n' 2>/dev/null \
+    # a folder with a main.rs is one grouped program too: cargo prints it as `Running tests/<dir>/main.rs`
+    { find "$dir" -maxdepth 1 -name '*.rs' -printf '%f\n'; find "$dir" -mindepth 2 -maxdepth 2 -name main.rs -printf '%P\n'; } 2>/dev/null \
         | sed 's/\.rs$//' | sort
 }
 
@@ -1669,7 +1884,7 @@ run_root_full() {
     stage_start "root-full — cargo test --locked --no-fail-fast -j $JOBS  (repo root)"
     say "    building ~490 test binaries; this is the slow one"
     local log="$LOG_DIR/root-full.log"
-    ( cd "$REPO_ROOT" && exec cargo test --locked --no-fail-fast -j "$JOBS" ) >"$log" 2>&1
+    cargo_suite "$log" "$REPO_ROOT" root-full --locked --no-fail-fast -j "$JOBS"
     local status=$?
 
     local passed binaries
@@ -1717,7 +1932,7 @@ run_root_full() {
 run_ingest_full() {
     stage_start "ingest-full — cargo test --locked --no-fail-fast -p codex-ingest -j $JOBS  (repo root)"
     local log="$LOG_DIR/ingest-full.log"
-    ( cd "$REPO_ROOT" && exec cargo test --locked --no-fail-fast -p codex-ingest -j "$JOBS" ) >"$log" 2>&1
+    cargo_suite "$log" "$REPO_ROOT" ingest-full --locked --no-fail-fast -p codex-ingest -j "$JOBS"
     local status=$?
 
     local passed binaries
@@ -1750,6 +1965,51 @@ run_ingest_full() {
 }
 
 # ---------------------------------------------------------------------------
+# Stage: every other crate under crates/ (STC-46 E0.4)
+#
+# ingest-full tests only codex-ingest and root-full only the root package, so a
+# new crate under crates/ was tested by no stage. This one finds them from
+# crates/*/Cargo.toml (the package name, not the folder), so a new crate needs
+# no edit here, and fails when it finds none rather than passing on nothing.
+# ---------------------------------------------------------------------------
+
+run_packs_full() {
+    stage_start "packs-full — cargo test --locked --no-fail-fast -p <crate> -j $JOBS for every crate under crates/ but codex-ingest  (repo root)"
+    local manifest name names=() results=() failed=0
+    for manifest in "$REPO_ROOT"/crates/*/Cargo.toml; do
+        [[ -f "$manifest" ]] || continue
+        name=$(awk -F'"' '/^\[/ { in_pkg = ($0 == "[package]") } in_pkg && /^name[[:space:]]*=/ { print $2; exit }' "$manifest")
+        [[ -n "$name" && "$name" != codex-ingest ]] && names+=("$name")
+    done
+    if (( ${#names[@]} == 0 )); then
+        stage_fail packs-full "no crate under crates/ but codex-ingest"
+        return
+    fi
+    for name in "${names[@]}"; do
+        local log="$LOG_DIR/packs-full-$name.log"
+        cargo_suite "$log" "$REPO_ROOT" "packs-full-$name" --locked --no-fail-fast -p "$name" -j "$JOBS"
+        local status=$?
+        local passed binaries
+        passed=$(count_passed "$log")
+        binaries=$(count_running "$log")
+        results+=("$name: $passed passed across $binaries suites")
+        if (( status != 0 )); then
+            printf '    %s: cargo exit %s — %s\n' "$name" "$status" "$log"
+            failed=1
+        elif (( passed == 0 )); then
+            printf '    %s: 0 tests passed — %s\n' "$name" "$log"
+            failed=1
+        fi
+    done
+    local IFS=';'
+    if (( failed )); then
+        stage_fail packs-full "${results[*]}"
+        return
+    fi
+    stage_pass packs-full "${results[*]}"
+}
+
+# ---------------------------------------------------------------------------
 # Stage: desktop crate
 #
 # Separate crate, separate Cargo.lock, separate invocation. Plain `cargo test`
@@ -1760,7 +2020,7 @@ run_ingest_full() {
 run_desktop() {
     stage_start "desktop — cargo test --locked -j $JOBS  (apps/desktop/src-tauri)"
     local log="$LOG_DIR/desktop.log"
-    ( cd "$TAURI_DIR" && exec cargo test --locked -j "$JOBS" ) >"$log" 2>&1
+    cargo_suite "$log" "$TAURI_DIR" desktop --locked -j "$JOBS"
     local status=$?
 
     if (( status != 0 )); then
@@ -1773,6 +2033,28 @@ run_desktop() {
         return
     fi
     stage_pass desktop "$passed passed"
+}
+
+# ---------------------------------------------------------------------------
+# Stage: the `slow` tier (STC-44 decisions.md §17)
+#
+# Single tests that took 60 s or more carry #[ignore = "slow"], so root-full,
+# ingest-full and desktop skip them. This stage runs exactly the tests listed in
+# scripts/slow-tier.tsv, in both workspaces, and fails unless every listed test
+# ran and passed and no unlisted test ran (scripts/slow_tier.py tallies it).
+# ---------------------------------------------------------------------------
+
+run_slow() {
+    stage_start "slow — python3 scripts/slow_tier.py run  (repo root and apps/desktop/src-tauri)"
+    local log="$LOG_DIR/slow.log"
+    ( cd "$REPO_ROOT" && exec python3 scripts/slow_tier.py run ) >"$log" 2>&1
+    local status=$?
+    local summary; summary=$(grep -E '^slow tier (root|desktop):' "$log" | tr '\n' ';')
+    if (( status != 0 )); then
+        stage_fail slow "exit $status; ${summary:-no tally} — $log"
+        return
+    fi
+    stage_pass slow "$summary"
 }
 
 # ---------------------------------------------------------------------------
@@ -1988,7 +2270,7 @@ run_pi_sweep() {
     local log="$LOG_DIR/pi-sweep.log"
 
     # The provenance gate for kind-lane ingestion
-    # (docs/release/SD-29-corpus-wide-catch-up-lanes/decisions.md §37.3,
+    # (docs/stc/stc-29-corpus-wide-catch-up-lanes/decisions.md §37.3,
     # AT-29-003a). Cheap — reads ~137 source files, builds one small bin — so
     # it runs in `quick` too: a lane must not be able to land a PI leak in a
     # generated table on a fast loop and discover it only on a full sweep.
@@ -2336,7 +2618,7 @@ run_rules_schema_check() {
 # Stage: sheet-rules-check
 #
 # Runs `cargo run --locked -p codex-ingest --bin sheet_rule_convert -- --check` -- `AT-35-E2-001`
-# (`docs/release/SD-35-corpus-sheet-completion/epic-breakdown.md`): the generated
+# (`docs/stc/stc-35-corpus-sheet-completion/epic-breakdown.md`): the generated
 # `data/sheet_rules/` package equals a fresh conversion of every
 # `docs/work-inventory.json` unit byte for byte, carries no source-format
 # literal (`BONUS:`, `DEFINE:`, `PRE<X>:`, `%CHOICE`, `CL=`, `TYPE=`, `%<n>`),
@@ -2364,7 +2646,7 @@ run_sheet_rule_convert_check() {
 # ---------------------------------------------------------------------------
 # Stage: sf-sheet-rules-check
 #
-# SD-37 E3.4 (`docs/release/SD-37-starfinder-1e/epic-breakdown.md` E3.4): the Starfinder
+# SD-37 E3.4 (`docs/stc/stc-37-starfinder-1e/epic-breakdown.md` E3.4): the Starfinder
 # package and corpus are fresh. Runs, from the repo root,
 #   cargo run --locked -p codex-ingest --bin sheet_rule_convert -- --system starfinder-1e --check
 #   cargo run --locked -p codex-ingest --bin sf_corpus -- --check
@@ -2446,7 +2728,7 @@ run_corpus_trap_audit_selftest() {
 # Stage: corpus-trap-audit
 #
 # Runs `v06_corpus_trap_report --audit --json` -- `AT-34-E1-007`
-# (`docs/release/SD-34-book-completion/epic-breakdown.md`), closing a gap
+# (`docs/stc/stc-34-book-completion/epic-breakdown.md`), closing a gap
 # `forward-scope-register.md` C1.8 carried unclosed through SD-31, SD-32,
 # and SD-33: this cross-checks every already-ingested `data/corpus/**`
 # record's `wiring_class` and citation against a fresh re-derivation from
@@ -2549,7 +2831,7 @@ run_corpus_trap_audit() {
 # Stage: supersession-gate
 #
 # Runs `scripts/supersession_register_gate.py` against the committed
-# `docs/release/SD-31-corpus-closure-grind/artifacts/SUPERSESSION-REGISTER.json`
+# `docs/stc/stc-31-corpus-closure-grind/artifacts/SUPERSESSION-REGISTER.json`
 # (SD31-D10-REGISTER-001, `decisions.md` Decision 10 + its amendment). For
 # every `objects[]` entry it RE-DERIVES both sides' raw `.lst` row from the
 # pinned oracle (never trusts the register's own cached copy) and refuses
@@ -2566,14 +2848,14 @@ run_supersession_gate() {
     stage_start "supersession-gate — python3 scripts/supersession_register_gate.py"
     local log="$LOG_DIR/supersession-gate.log"
     local script="$REPO_ROOT/scripts/supersession_register_gate.py"
-    local register="$REPO_ROOT/docs/release/SD-31-corpus-closure-grind/artifacts/SUPERSESSION-REGISTER.json"
+    local register="$REPO_ROOT/data/supersession-register.json"
 
     if [[ ! -f "$script" ]]; then
         stage_fail supersession-gate "script missing at scripts/supersession_register_gate.py"
         return
     fi
     if [[ ! -f "$register" ]]; then
-        stage_fail supersession-gate "register missing at docs/release/SD-31-corpus-closure-grind/artifacts/SUPERSESSION-REGISTER.json"
+        stage_fail supersession-gate "register missing at data/supersession-register.json"
         return
     fi
 
@@ -2731,6 +3013,13 @@ for stage in "${SELECTED[@]}"; do
         oracle-pin-selftest) run_oracle_pin_selftest ;;
         producer-selftest)   run_producer_selftest ;;
         doneness-selftest)   run_doneness_selftest ;;
+        package-name-guard-selftest) run_package_name_guard_selftest ;;
+        package-name-guard)  run_package_name_guard ;;
+        name-terms)          run_name_terms ;;
+        slow-list-check)     run_slow_list_check ;;
+        doc-links-selftest)  run_doc_links_selftest ;;
+        doc-links)           run_doc_links ;;
+        test-inventory)      run_test_inventory ;;
         pi-redaction-selftest) run_pi_redaction_selftest ;;
         provenance-selftest) run_provenance_selftest ;;
         reachability-audit-selftest) run_reachability_audit_selftest ;;
@@ -2741,8 +3030,6 @@ for stage in "${SELECTED[@]}"; do
         shape-coverage-standing-gate) run_shape_coverage_standing_gate ;;
         cycle-scope-gate-selftest) run_cycle_scope_gate_selftest ;;
         missing-engine-tables) run_missing_engine_tables ;;
-        denominator-gate)    run_denominator_gate ;;
-        figure-provenance)   run_figure_provenance ;;
         corpus-bundle)       run_corpus_bundle ;;
         tauri-resources-tracked) run_tauri_resources_tracked ;;
         pcgen-residue-gate)  run_pcgen_residue_gate ;;
@@ -2765,7 +3052,9 @@ for stage in "${SELECTED[@]}"; do
         root-lib)            run_root_lib ;;
         root-full)           run_root_full ;;
         ingest-full)         run_ingest_full ;;
+        packs-full)          run_packs_full ;;
         desktop)             run_desktop ;;
+        slow)                run_slow ;;
         frontend-install)    run_frontend_install ;;
         frontend-test)       run_frontend_test ;;
         frontend-typecheck)  run_frontend_typecheck ;;
@@ -2784,6 +3073,9 @@ say "SUMMARY"
 say "  passed:  ${#PASS_NAMES[@]}  ${PASS_NAMES[*]:-}"
 if (( ${#FAIL_NAMES[@]} > 0 )); then
     say "  FAILED:  ${#FAIL_NAMES[@]}  ${FAIL_NAMES[*]}"
+fi
+if (( ${#SLOT_WAIT_NAMES[@]} > 0 )); then
+    say "  slot wait ran out: ${SLOT_WAIT_NAMES[*]}  (no cargo slot within the wait; not test failures; run these stages again)"
 fi
 
 if (( ${#NOTES[@]} > 0 )); then

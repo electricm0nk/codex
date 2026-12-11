@@ -1,0 +1,11 @@
+    Finished `test` profile [optimized] target(s) in 0.11s
+     Running tests/pcg_import_parity.rs (/home/ubuntu/cargo-target/stc45-tests/debug/deps/pcg_import_parity-3df71496b12713e1)
+
+running 4 tests
+test pcg_import_parity_a_value_codex_lacks_is_a_difference ... ok
+test pcg_import_parity_names_a_difference_the_list_does_not_hold ... ok
+test pcg_import_parity_a_committed_ledger_row_that_is_not_ruled_is_refused - should panic ... ok
+test pcg_import_parity_every_difference_is_listed_and_the_count_only_goes_down ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 21.00s
+

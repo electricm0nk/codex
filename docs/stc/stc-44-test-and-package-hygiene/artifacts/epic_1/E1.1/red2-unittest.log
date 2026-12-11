@@ -1,0 +1,32 @@
+...F.E
+======================================================================
+ERROR: test_wrapper_hands_rustc_to_sccache_without_the_build_folder (scripts.tests.test_compile_cache.CompileCache.test_wrapper_hands_rustc_to_sccache_without_the_build_folder)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/workspace/repos/codex/.worktrees/stc44-speed/scripts/tests/test_compile_cache.py", line 43, in test_wrapper_hands_rustc_to_sccache_without_the_build_folder
+    out = subprocess.run([str(WRAPPER), "rustc", "--crate-name", "x"], capture_output=True, text=True, check=True,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: '/home/ubuntu/workspace/repos/codex/.worktrees/stc44-speed/scripts/sccache-rustc.sh'
+
+======================================================================
+FAIL: test_sccache_on_path_becomes_the_compiler_wrapper (scripts.tests.test_compile_cache.CompileCache.test_sccache_on_path_becomes_the_compiler_wrapper)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/workspace/repos/codex/.worktrees/stc44-speed/scripts/tests/test_compile_cache.py", line 40, in test_sccache_on_path_becomes_the_compiler_wrapper
+    self.assertEqual(env["RUSTC_WRAPPER"], str(WRAPPER))
+AssertionError: 'sccache' != '/home/ubuntu/workspace/repos/codex/.workt[37 chars]c.sh'
+- sccache
++ /home/ubuntu/workspace/repos/codex/.worktrees/stc44-speed/scripts/sccache-rustc.sh
+
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.023s
+
+FAILED (failures=1, errors=1)

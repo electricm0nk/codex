@@ -16,7 +16,7 @@ Run graphify against the codex repo and emit a receipt to the bundle's receipts.
 Usage:
     python3 update_graphify.py \
         --integration-target develop \
-        --receipts-md docs/release/SD-NN/receipts.md \
+        --receipts-md docs/stc/stc-NN/receipts.md \
         --bundle SD-NN
 
 Pairs with skill `graphify-update`. The script is the load-bearing entry point

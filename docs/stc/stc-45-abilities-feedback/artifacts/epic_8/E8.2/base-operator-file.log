@@ -1,0 +1,47 @@
+   Compiling version_check v0.9.5
+   Compiling proc-macro2 v1.0.106
+   Compiling unicode-ident v1.0.24
+   Compiling typenum v1.20.1
+   Compiling quote v1.0.46
+   Compiling serde_core v1.0.228
+   Compiling zmij v1.0.23
+   Compiling generic-array v0.14.7
+   Compiling serde_json v1.0.150
+   Compiling serde v1.0.228
+   Compiling itoa v1.0.18
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling cfg-if v1.0.4
+   Compiling memchr v2.8.3
+   Compiling digest v0.10.7
+   Compiling cpufeatures v0.2.17
+   Compiling sha2 v0.10.9
+   Compiling syn v2.0.119
+   Compiling serde_derive v1.0.228
+   Compiling codex v0.1.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-spells-base)
+   Compiling codex-ingest v0.1.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-spells-base/crates/codex-ingest)
+    Finished `test` profile [optimized] target(s) in 3m 32s
+     Running tests/pcg_import_operator_file.rs (/home/ubuntu/cargo-target/stc45-spells-base/debug/deps/pcg_import_operator_file-c848fc3b843d576b)
+
+running 1 test
+test pcg_import_operator_file_counts ... FAILED
+
+failures:
+
+---- pcg_import_operator_file_counts stdout ----
+operator: EQUIPNAME lines 71, zero 0, held 71, stacks 73, pieces 115, stacked 115
+operator: customised lines 50, NAME fields 48, custom names 47, names shown 47, NAME = BASEITEM 1 (held as their record 1), SPROP lines 11, SPROP lines whose stack carries properties 11
+
+thread 'pcg_import_operator_file_counts' (3656895) panicked at crates/codex-ingest/tests/pcg_import_operator_file.rs:130:5:
+assertion `left == right` failed: one stack holds the file's largest QUANTITY 10
+  left: 2
+ right: 1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    pcg_import_operator_file_counts
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 17.06s
+
+error: test failed, to rerun pass `-p codex-ingest --test pcg_import_operator_file`

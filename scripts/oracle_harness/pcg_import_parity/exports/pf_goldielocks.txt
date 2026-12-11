@@ -260,21 +260,53 @@ WEAPON.0.TOTALHIT=+38
 WEAPON.0.DAMAGE=4d8+24
 WEAPON.0.CRIT=20
 WEAPON.0.MULT=2
+WEAPON.0.CATEGORY=Natural-Natural,Melee
+WEAPON.0.RANGE=0 ft.
+WEAPON.0.BASEDAMAGE=4d8
+WEAPON.0.ATTACK.COUNT=1
+WEAPON.0.ATTACK.0=+38
 WEAPON.1.NAME=*Claws
 WEAPON.1.TOTALHIT=+38/+38
 WEAPON.1.DAMAGE=4d6+16
 WEAPON.1.CRIT=20
 WEAPON.1.MULT=2
+WEAPON.1.CATEGORY=Natural-Natural,Melee
+WEAPON.1.RANGE=0 ft.
+WEAPON.1.BASEDAMAGE=4d6
+WEAPON.1.ATTACK.COUNT=2
+WEAPON.1.ATTACK.0=+38
+WEAPON.1.ATTACK.1=+38
 WEAPON.2.NAME=*Tail Slap
 WEAPON.2.TOTALHIT=+36
 WEAPON.2.DAMAGE=4d6+24
 WEAPON.2.CRIT=20
 WEAPON.2.MULT=2
+WEAPON.2.CATEGORY=Natural-Natural,Melee
+WEAPON.2.RANGE=0 ft.
+WEAPON.2.BASEDAMAGE=4d6
+WEAPON.2.ATTACK.COUNT=1
+WEAPON.2.ATTACK.0=+36
 WEAPON.3.NAME=*Wing
 WEAPON.3.TOTALHIT=+36/+36
 WEAPON.3.DAMAGE=2d8+8
 WEAPON.3.CRIT=20
 WEAPON.3.MULT=2
+WEAPON.3.CATEGORY=Natural-Natural,Melee
+WEAPON.3.RANGE=0 ft.
+WEAPON.3.BASEDAMAGE=2d8
+WEAPON.3.ATTACK.COUNT=2
+WEAPON.3.ATTACK.0=+36
+WEAPON.3.ATTACK.1=+36
+FIREARM.COUNT=0
+MAXDEX=
+SPELLFAILURE=0
+ARMOR.COUNT=0
+SHIELD.COUNT=0
+TOTAL.WEIGHT=0 lbs.
+TOTAL.LOAD=Light
+WEIGHT.LIGHT=66560
+WEIGHT.MEDIUM=133120
+WEIGHT.HEAVY=199680
 POOL.COUNT=0
 SPELLBOOK.COUNT=2
 SPELLBOOK.0.NAME=Known Spells
@@ -525,7 +557,7 @@ pcg.class.Sorcerer/Cleric (Arcane)=
 pcg.class.Dragon=30
 pcg.gold=0
 pcg.gear=4
-pcg.gear.0=Bite|long=Bite (Natural/Primary)|qty=1|location=Equipped
-pcg.gear.1=Claws|long=Claws (Natural/Primary)|qty=1|location=Equipped
-pcg.gear.2=Tail Slap|long=Tail Slap (Natural/Primary)|qty=1|location=Equipped
-pcg.gear.3=Wing|long=Wing (Natural/Primary)|qty=1|location=Equipped
+pcg.gear.0=Bite|long=Bite (Natural/Primary)|qty=1|location=Equipped|wt=0
+pcg.gear.1=Claws|long=Claws (Natural/Primary)|qty=1|location=Equipped|wt=0
+pcg.gear.2=Tail Slap|long=Tail Slap (Natural/Primary)|qty=1|location=Equipped|wt=0
+pcg.gear.3=Wing|long=Wing (Natural/Primary)|qty=1|location=Equipped|wt=0

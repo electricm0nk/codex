@@ -2,7 +2,7 @@
 """SD-37 E7.1: the Starfinder oracle-parity roster as PCGen characters (.pcg).
 
 The roster is the four SD-37 seeds, one level-1 build of each of the 10 Starfinder player classes
-(the Mechanic 1 is E5.4's parity build, `docs/release/SD-37-starfinder-1e/artifacts/epic_5/E5.4-mechanic-1-build.md`),
+(the Mechanic 1 is E5.4's parity build, `docs/stc/stc-37-starfinder-1e/artifacts/epic_5/E5.4-mechanic-1-build.md`),
 and the Mechanic 1's drone. The engine side of every build is the `CharacterInput` the desktop
 test `sf_oracle_parity` renders (`apps/desktop/src-tauri/src/sf_oracle_parity.rs`): the seeds are
 `sf_adapter::tests::seeds()`, the Mechanic 1 is `sf_drone_print::tests::mechanic_1_input()`, the
@@ -213,7 +213,7 @@ AUTORESIZEGEAR:Y
 # Character Bio
 CHARACTERNAME:{stem(b["build"])}
 TABNAME:{stem(b["build"])}
-PLAYERNAME:SD-37 E7.1
+PLAYERNAME:sf-parity
 
 # Character Attributes
 {stats}
@@ -284,7 +284,7 @@ ALLOWDEBT:N
 AUTORESIZEGEAR:Y
 CHARACTERNAME:sf_mechanic_1_drone
 TABNAME:sf_mechanic_1_drone
-PLAYERNAME:SD-37 E7.1
+PLAYERNAME:sf-parity
 STAT:STR|SCORE:6
 STAT:DEX|SCORE:16
 STAT:CON|SCORE:10

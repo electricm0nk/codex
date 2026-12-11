@@ -21,7 +21,7 @@ use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
-use crate::character_custom::{load_character_custom_at_root, CharacterCustomDto, CUSTOM_ITEM_PREFIX};
+use crate::character_custom::{load_character_custom_at_root, skill_point_grants, CharacterCustomDto, CUSTOM_ITEM_PREFIX};
 use crate::character_hub::{feat_budget_for, load_character_hit_points_at_root, sheet_lines_for, SheetLineDto};
 use crate::feat_catalog::build_feat_catalog;
 use crate::pf1_adapter::OVERRIDE_SPELL_SOURCE;
@@ -100,6 +100,26 @@ pub struct LedgerEntryDto {
     /// The level was worked out afterwards, not recorded when the choice was made.
     #[serde(default)]
     pub assigned_on_upgrade: bool,
+    /// How a spell came into a spellbook. A row saved before this was recorded reads as `Add`.
+    #[serde(default, skip_serializing_if = "SpellWayIn::is_add")]
+    pub way_in: SpellWayIn,
+}
+
+/// The two ways a spell goes into a spellbook (`decisions.md §11a` of the abilities package): "add"
+/// is the class's own new spells, capped per level and only at a level the character casts now;
+/// "copy" is from a found spellbook or scroll, with no cap and at any level on the class list.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum SpellWayIn {
+    #[default]
+    Add,
+    Copy,
+}
+
+impl SpellWayIn {
+    fn is_add(&self) -> bool {
+        *self == Self::Add
+    }
 }
 
 /// The `Overrides` flag a record came in under, in the words `custom.json` saves it by.
@@ -111,11 +131,9 @@ pub enum OverrideFlag {
     SpellsOutsideClassList,
     ArmorWithoutProficiency,
     IgnoreSlotLimits,
-    IgnoreFeatBudget,
     IgnoreAlignmentRestrictions,
     IgnoreEncumbrance,
     AbilitiesWithoutPrerequisites,
-    IgnoreAbilityBudget,
 }
 
 impl OverrideFlag {
@@ -172,8 +190,18 @@ pub struct CharacterLedgerDto {
     #[serde(default)]
     pub entries: Vec<LedgerEntryDto>,
     /// `#[serde(default)]`: a ledger saved before this field existed admitted nothing.
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    #[serde(default, skip_serializing_if = "Vec::is_empty", deserialize_with = "admitted_without_legacy_count_switches")]
     pub admitted: Vec<AdmittedRecordDto>,
+}
+
+/// Reads `admitted` without the rows a removed count switch let in (a ledger saved before the two went:
+/// `decisions.md §12` D-2 of the abilities feedback package): the pick stays, with no override on it.
+fn admitted_without_legacy_count_switches<'de, D: serde::Deserializer<'de>>(deserializer: D) -> Result<Vec<AdmittedRecordDto>, D::Error> {
+    Vec::<serde_json::Value>::deserialize(deserializer)?
+        .into_iter()
+        .filter(|row| !row["override"].as_str().is_some_and(|legacy| ["ignoreFeatBudget", "ignoreAbilityBudget"].contains(&legacy)))
+        .map(|row| serde_json::from_value(row).map_err(serde::de::Error::custom))
+        .collect()
 }
 
 /// A thing the character holds that the ledger has a row for.
@@ -370,7 +398,7 @@ fn rows_of_a_character_with_no_ledger(input: &CharacterInput, custom: &Character
     let level = character_level(input);
     let at_levels: Vec<CharacterInput> = (1..=level).map(|at| input_at_level(input, at)).collect();
     let bases: Vec<PilotBaseChassisComputation> = at_levels.iter().map(compute_pilot_base_chassis).collect();
-    let budgets = at_levels.iter().zip(&bases).map(|(at, base)| feat_budget_for(at, base)).collect::<Result<Vec<_>, _>>()?;
+    let budgets = at_levels.iter().zip(&bases).map(|(at, base)| feat_budget_for(at, base, custom)).collect::<Result<Vec<_>, _>>()?;
 
     let mut feats = feat_slot_levels(&input.chosen.selected_feats, &budgets).into_iter();
     let mut spells = SpellSlots::of(&at_levels, &bases);
@@ -397,7 +425,7 @@ fn rows_of_a_character_with_no_ledger(input: &CharacterInput, custom: &Character
                     u8::try_from(increases * 4).ok().filter(|at| *at <= level)
                 }
             };
-            LedgerEntryDto { kind: held.kind, id: held.id, target: held.target, taken_at_level, assigned_on_upgrade: true }
+            LedgerEntryDto { kind: held.kind, id: held.id, target: held.target, taken_at_level, assigned_on_upgrade: true, way_in: SpellWayIn::Add }
         })
         .collect();
     Ok(CharacterLedgerDto { entries, admitted: Vec::new() })
@@ -447,6 +475,7 @@ fn in_step(ledger: &CharacterLedgerDto, held: &[Held], level: u8) -> CharacterLe
         target: thing.target.clone(),
         taken_at_level: Some(level),
         assigned_on_upgrade: false,
+        way_in: SpellWayIn::Add,
     });
     CharacterLedgerDto { entries: kept.chain(stamped).collect(), admitted: ledger.admitted.clone() }
 }
@@ -552,6 +581,83 @@ pub(crate) fn ledger_after_change_at_root(root: &Path, before: &CharacterInput, 
     next_ledger(root, || rows_of_a_character_with_no_ledger(before, &custom), &held_by(before, &custom), after, &custom, admitted)
 }
 
+/// Why the "add" way cannot put `spell_id` into `class_id`'s spellbook now: a refusal id and its
+/// words, or `None`. Only a class whose engine rows state a spellbook size has a book; a spell off
+/// the class's list is the class-list rule's, and one already in the book is not a new entry. The
+/// count is of the spells that came in by "add": a copied spell takes no room (`decisions.md §11a`).
+pub(crate) fn spellbook_add_refusal_at_root(root: &Path, input: &CharacterInput, class_id: &str, spell_id: &str) -> Result<Option<(&'static str, String)>, String> {
+    let known_of_class = |spell: &&codex::rules_core::character_input::SpellSelection| {
+        spell.source_class_id == class_id && spell.acquisition_mode == codex::rules_core::character_input::AcquisitionMode::Known
+    };
+    let Some(spell_level) = spell_level_for_class(class_id, spell_id) else { return Ok(None) };
+    if input.chosen.spells_selected.iter().filter(known_of_class).any(|spell| spell.spell_id.eq_ignore_ascii_case(spell_id)) {
+        return Ok(None);
+    }
+    let now_input = input_at_level(input, character_level(input));
+    let base = compute_pilot_base_chassis(&now_input);
+    let Some(now) = SpellSlots::of(std::slice::from_ref(&now_input), std::slice::from_ref(&base)).levels.pop() else { return Ok(None) };
+    if !now.book_limit.keys().any(|(id, _)| id == class_id) {
+        return Ok(None);
+    }
+    let name = class_id.strip_prefix("class:").unwrap_or(class_id);
+    if !now.can_cast.contains(&(class_id.to_owned(), spell_level)) {
+        return Ok(Some((
+            "spell.not_castable_yet",
+            format!("a {name} cannot cast level {spell_level} spells yet, so '{spell_id}' cannot be added to the spellbook; it can be copied from a spellbook or scroll"),
+        )));
+    }
+    let copied: Vec<String> = load_character_ledger_at_root(root)?
+        .map(|ledger| {
+            ledger.entries.into_iter().filter(|row| row.kind == LedgerKind::Spell && row.way_in == SpellWayIn::Copy && row.target.as_deref() == Some(class_id)).map(|row| row.id).collect()
+        })
+        .unwrap_or_default();
+    let mut added: Vec<u8> = Vec::new();
+    let mut seen = BTreeSet::new();
+    for spell in input.chosen.spells_selected.iter().filter(known_of_class) {
+        if seen.insert(spell.spell_id.to_ascii_lowercase()) && !copied.iter().any(|id| id.eq_ignore_ascii_case(&spell.spell_id)) {
+            added.extend(spell_level_for_class(class_id, &spell.spell_id));
+        }
+    }
+    let bounds: Vec<u8> = if spell_level == 0 { vec![0] } else { (1..=spell_level).collect() };
+    for bound in bounds {
+        let Some(limit) = now.book_limit.get(&(class_id.to_owned(), bound)) else { continue };
+        let held = added.iter().filter(|level| if bound == 0 { **level == 0 } else { **level >= bound }).count() as i64;
+        if held >= *limit {
+            let levels = if bound == 0 { "cantrips".to_owned() } else { format!("spells of level {bound} and higher") };
+            return Ok(Some((
+                "spell.spellbook_add_limit",
+                format!("the {name}'s spellbook holds the {limit} {levels} the class adds by now; '{spell_id}' can be copied from a spellbook or scroll instead"),
+            )));
+        }
+    }
+    Ok(None)
+}
+
+/// Records that the spellbook row of `spell_id` for `class_id` came in by "copy". Called after the
+/// save that put it there, which wrote its row.
+pub(crate) fn record_spell_copied_at_root(root: &Path, class_id: &str, spell_id: &str) -> Result<(), String> {
+    let mut ledger = load_character_ledger_at_root(root)?.ok_or_else(|| format!("'{spell_id}' was saved, but the ledger that records its way in is missing"))?;
+    let row = ledger
+        .entries
+        .iter_mut()
+        .rev()
+        .find(|row| row.kind == LedgerKind::Spell && row.id.eq_ignore_ascii_case(spell_id) && row.target.as_deref() == Some(class_id))
+        .ok_or_else(|| format!("'{spell_id}' was saved, but the ledger has no row to record its way in"))?;
+    row.way_in = SpellWayIn::Copy;
+    write_character_ledger_at_root(root, &ledger)
+}
+
+/// The skill points the character has to spend: the engine's class total, a Human's extra rank a
+/// level, the favored class ranks taken and the Custom tab's `skill_points` grants. `None` when a
+/// held class states no skill ranks per level: an unknown total refuses nothing.
+pub(crate) fn skill_point_total(input: &CharacterInput, custom: &CharacterCustomDto) -> Option<i64> {
+    let base = compute_pilot_base_chassis(&input_at_level(input, character_level(input)));
+    let class = explanation_value(&base, "class_chassis.skill_points").or_else(|| explanation_value(&base, "multiclass.skill_points"))?;
+    let human = explanation_value(&base, "race.human.trait_bundle.extra_skill_ranks").unwrap_or(0) * i64::from(character_level(input));
+    let (_, favored) = codex::rules_core::ability_budget::favored_class_bonus_taken(input);
+    Some(class + human + favored + skill_point_grants(custom))
+}
+
 /// [`ledger_after_change_at_root`] for a new character: everything it holds was taken at its level.
 pub(crate) fn ledger_of_a_new_character(root: &Path, input: &CharacterInput) -> Result<Option<CharacterLedgerDto>, String> {
     let custom = load_character_custom_at_root(root)?;
@@ -590,6 +696,8 @@ pub struct ProgressionSpellDto {
     /// The spell's id is the catalog's key, which is what the sheet's Spells tab prints.
     pub id: String,
     pub class_id: Option<String>,
+    /// How it came into a spellbook: the Spells tab shows it on each spellbook spell.
+    pub way_in: SpellWayIn,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
@@ -671,7 +779,7 @@ fn add_choice(into: &mut ProgressionChoicesDto, row: &LedgerEntryDto, feat_names
             let name = feat_names.iter().find(|(key, _)| feat_identity::same(key, &row.id)).map_or_else(|| row.id.clone(), |(_, name)| name.clone());
             into.feats.push(ProgressionFeatDto { id: row.id.clone(), name, target: row.target.clone() });
         }
-        LedgerKind::Spell => into.spells.push(ProgressionSpellDto { id: row.id.clone(), class_id: row.target.clone() }),
+        LedgerKind::Spell => into.spells.push(ProgressionSpellDto { id: row.id.clone(), class_id: row.target.clone(), way_in: row.way_in }),
         LedgerKind::SkillRank => match into.ranks.iter_mut().find(|skill| skill.skill_id.eq_ignore_ascii_case(&row.id)) {
             Some(skill) => skill.ranks += 1,
             None => into.ranks.push(ProgressionRanksDto { skill_id: row.id.clone(), ranks: 1 }),
@@ -754,14 +862,15 @@ fn gained_each_level(totals: impl Iterator<Item = i64>) -> Vec<i64> {
 /// load will write. An unreadable file is an error, not an empty history.
 pub(crate) fn list_progression_ledger_at_root(root: &Path) -> Result<ProgressionLedgerDto, String> {
     let input = SavedCharacterStore::load(root).map_err(|err| err.message)?.character_input;
+    let custom = load_character_custom_at_root(root)?;
     let ledger = match load_character_ledger_at_root(root)? {
         Some(ledger) => ledger,
-        None => rows_of_a_character_with_no_ledger(&input, &load_character_custom_at_root(root)?)?,
+        None => rows_of_a_character_with_no_ledger(&input, &custom)?,
     };
     let level = character_level(&input);
     let at_levels: Vec<CharacterInput> = (1..=level).map(|at| input_at_level(&input, at)).collect();
     let bases: Vec<PilotBaseChassisComputation> = at_levels.iter().map(compute_pilot_base_chassis).collect();
-    let budgets = at_levels.iter().zip(&bases).map(|(at, base)| feat_budget_for(at, base)).collect::<Result<Vec<_>, _>>()?;
+    let budgets = at_levels.iter().zip(&bases).map(|(at, base)| feat_budget_for(at, base, &custom)).collect::<Result<Vec<_>, _>>()?;
 
     let feat_names: Vec<(String, String)> = build_feat_catalog().entries.into_iter().map(|entry| (entry.key, entry.name)).collect();
     let mut result = ProgressionLedgerDto::default();
@@ -868,7 +977,7 @@ mod tests {
     fn ledger_migration_every_class_with_a_spell_list_can_place_a_spell() {
         let fixture = load_sweep_fixture().expect("census fixture");
         let classes: Vec<&str> = classes_with_spell_lists().into_iter().chain(["class:oracle"]).collect();
-        assert_eq!(classes.len(), 18, "the 17 lists and the Oracle, on the Cleric's: {classes:?}");
+        assert_eq!(classes.len(), 28, "the 27 lists and the Oracle, on the Cleric's: {classes:?}");
         for class_id in classes {
             let slug = class_id.strip_prefix("class:").unwrap_or(class_id);
             let at_levels = [input_for(&fixture, slug, 10), input_for(&fixture, slug, 20)];
@@ -877,5 +986,17 @@ mod tests {
             let can_cast = |spell_level: u8| slots.levels[1].can_cast.contains(&(class_id.to_owned(), spell_level));
             assert!(can_cast(1), "{class_id} states no 1st-level casting at 20: {:?}", slots.levels[1].can_cast);
         }
+    }
+
+    /// The Spells tab reads each spellbook spell's way in from the level history it already serves.
+    #[test]
+    fn the_level_history_serves_each_spells_way_in() {
+        let row = |id: &str, way_in| LedgerEntryDto { kind: LedgerKind::Spell, id: id.to_owned(), target: Some("class:wizard".to_owned()), taken_at_level: Some(1), assigned_on_upgrade: false, way_in };
+        let mut choices = ProgressionChoicesDto::default();
+        add_choice(&mut choices, &row("Shield", SpellWayIn::Add), &[]);
+        add_choice(&mut choices, &row("Cone of Cold", SpellWayIn::Copy), &[]);
+        let wire = serde_json::to_value(&choices.spells).unwrap();
+        assert_eq!(wire[0]["wayIn"], "add");
+        assert_eq!(wire[1]["wayIn"], "copy", "{wire}");
     }
 }

@@ -1,0 +1,9 @@
++Dark Studies	applied: damage_total::class_feature_attacks (a Weapons row of its own, no corpus weapon record behind it, with its attack row and damage total)
++Dragon Bite	applied: damage_total::class_feature_attacks (a Weapons row of its own, no corpus weapon record behind it, with its attack row and damage total)
++Emotional Intensity	applied: damage_total::class_feature_attacks (a Weapons row of its own, no corpus weapon record behind it, with its attack row and damage total)
++Focused Offense	applied: the attack rows (damage_total::ATTACK_ABILITY_RULES) (any melee weapon, printed as the rule while psionically focused)
++Hand of the Acolyte	no weapon row: an attack (natural, blast, bomb, hex) the sheet holds no weapon row for - a held melee weapon's thrown line (Wisdom to hit), which no weapon row prints yet; 1 of the census's 24 no-weapon-row rows
++KB Selector	applied: damage_total::class_feature_attacks (a Weapons row of its own, no corpus weapon record behind it, with its attack row and damage total)
++Mind Blade Finesse	applied: the attack rows (damage_total::ATTACK_ABILITY_RULES) (a carried mind blade, the pick held)
++Prehensile Hair	applied: damage_total::class_feature_attacks (a Weapons row of its own, no corpus weapon record behind it, with its attack row and damage total)
++Shifter Claw	applied: damage_total::class_feature_attacks (a Weapons row of its own, no corpus weapon record behind it, with its attack row and damage total) (two claws, so a sole natural attack's half Strength more never reaches them)

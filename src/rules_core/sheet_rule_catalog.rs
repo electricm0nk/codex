@@ -18,7 +18,7 @@
 //! evaluator's empty-facts answer for `CasterLevel`/`Level`/`AbilityMod` is `0` — so
 //! Advanced Race Guide's *Absorbing Inhalation* would read *"for up to 0 rounds"*. A wrong
 //! computed number looks right, which is the one failure mode a presence gate never catches
-//! (`docs/release/SD-35-corpus-sheet-completion/artifacts/epic-6-pcgen-exit/AT-35-E6-003_cycle1_receipt.md`).
+//! (`docs/stc/stc-35-corpus-sheet-completion/artifacts/epic-6-pcgen-exit/AT-35-E6-003_cycle1_receipt.md`).
 //!
 //! `decisions.md §1` already rules what to print instead: **a final number, dice in final
 //! form, or the rule's words.** A slot the catalog cannot settle is not a number — it is the

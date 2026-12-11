@@ -80,6 +80,16 @@ const roomless = buildAbilitySubTabModel({
   qualifiedOnly: false,
 });
 assertEqual(roomless.available[0].addBlockedBy, 'No room in the traits pool: 2 of 7 spent, 0 remaining.', 'a full pool names its rows');
+// A Custom tab grant (the engine's `custom` pool row with room) keeps Add live on a full pool.
+const granted = buildAbilitySubTabModel({
+  subtab: 'traits',
+  budget: [...budget, { id: 'abilities.budget.traits.custom.remaining', value: 1, detail: 'Granted minus spent in the custom pool' }],
+  options: [option('trait:trait_bastard', 'Bastard', 'traits')],
+  selectedIds: [],
+  search: '',
+  qualifiedOnly: false,
+});
+assertEqual(granted.available[0].addBlockedBy, null, 'a custom grant with room lets a pick past the full pool');
 // An option the engine says replaces the held pick (E3.13: another bloodline renames the creation choice) is live in a full pool.
 const swap = buildAbilitySubTabModel({
   subtab: 'traits',
@@ -178,13 +188,54 @@ assert(minorHtml.includes('title="Choose wizard spells of levels 0 to 0 first."'
 
 console.log('abilitySubTabModel tests passed');
 
-// SD-43 E3.10: the two Abilities overrides lift Add's block, and only when on.
+// The prerequisites override lifts Add's block, and only when on; a full pool blocks Add either way (decisions.md §3).
 {
   const full = buildAbilitySubTabModel({ subtab: 'traits', budget, options, selectedIds: [], search: '', qualifiedOnly: false });
-  const lifted = buildAbilitySubTabModel({ subtab: 'traits', budget, options, selectedIds: [], search: '', qualifiedOnly: false, allowUnqualified: true, ignoreBudget: true });
+  const lifted = buildAbilitySubTabModel({ subtab: 'traits', budget, options, selectedIds: [], search: '', qualifiedOnly: false, allowUnqualified: true });
   const row = (m: typeof full, id: string) => m.available.find((r) => r.id === id)?.addBlockedBy ?? null;
   assert(row(full, 'trait:trait_ambitious') !== null, 'off: an unqualified option blocks Add');
   assert(row(full, 'trait:trait_axe_to_grind') !== null, 'off: a full pool blocks Add');
-  assertEqual(row(lifted, 'trait:trait_ambitious'), null, 'on: an unqualified option can be added');
-  assertEqual(row(lifted, 'trait:trait_axe_to_grind'), null, 'on: a full pool does not block Add');
+  assert(row(full, 'trait:trait_ambitious') !== row(lifted, 'trait:trait_ambitious') && (row(lifted, 'trait:trait_ambitious') ?? '').startsWith('No room in the traits pool'), 'on: the prerequisite no longer blocks it; the full pool does');
+  assert(row(lifted, 'trait:trait_axe_to_grind') !== null, 'on: a full pool still blocks Add');
+}
+
+// A repeatable pick (PCGen `MULT:YES`, the engine's `repeatable`) held twice is one Selected row reading `x2`, with an
+// Add that takes one more copy and a Remove that takes one away; a pick the engine does not mark repeatable has no Add.
+{
+  const twice: AbilityOptionDto = { ...option('rogue_talent:core_rulebook:class_feature:rogue_talent_minor_magic', 'Minor Magic', 'rogue_talent'), repeatable: true };
+  const once = option('rogue_talent:core_rulebook:class_feature:rogue_talent_fast_stealth', 'Fast Stealth', 'rogue_talent');
+  const talentBudget = [
+    { id: 'abilities.budget.class_features.rogue_talent.granted', value: 3 },
+    { id: 'abilities.budget.class_features.rogue_talent.spent', value: 3 },
+    { id: 'abilities.budget.class_features.rogue_talent.remaining', value: 0 },
+  ];
+  const repeated = buildAbilitySubTabModel({ subtab: 'class_features', budget: talentBudget, options: [twice, once], selectedIds: [twice.id, once.id, twice.id], search: '', qualifiedOnly: false });
+  assertEqual(repeated.selected.map((row) => `${row.label}:${row.copies}`).join(), 'Minor Magic:2,Fast Stealth:1', 'one row per held pick, its copies counted');
+  assertEqual(repeated.selected[0].addBlockedBy, 'No room in the rogue_talent pool: 3 of 3 spent, 0 remaining.', 'a full pool blocks the copy Add, naming its rows');
+  assertEqual(repeated.selected[1].addBlockedBy, 'The engine does not mark Fast Stealth repeatable.', 'a pick that is not repeatable has no copy Add');
+  const roomy = buildAbilitySubTabModel({ subtab: 'class_features', budget: [], options: [twice], selectedIds: [twice.id, twice.id], search: '', qualifiedOnly: false });
+  assertEqual(roomy.selected[0].addBlockedBy, null, 'with room, the copy Add is live');
+  const view = createElement(AbilitySubTabView, {
+    title: 'Class Features',
+    model: roomy,
+    search: '',
+    qualifiedOnly: false,
+    focusedId: null,
+    info: () => null,
+    busy: false,
+    error: null,
+    onSearch: () => undefined,
+    onQualifiedOnly: () => undefined,
+    onFocus: () => undefined,
+    onAdd: () => undefined,
+    onRemove: () => undefined,
+  });
+  const repeatedHtml = renderToStaticMarkup(view);
+  assert(repeatedHtml.includes('Minor Magic x2'), `the held row reads x2: ${repeatedHtml}`);
+  assert(repeatedHtml.includes('aria-label="Add another Minor Magic"'), 'the held row carries an Add');
+  assert(repeatedHtml.includes('aria-label="Remove one Minor Magic"'), 'the held row carries a Remove');
+  const onceHtml = renderToStaticMarkup(
+    createElement(AbilitySubTabView, { title: 'Class Features', model: repeated, search: '', qualifiedOnly: false, focusedId: null, info: () => null, busy: false, error: null, onSearch: () => undefined, onQualifiedOnly: () => undefined, onFocus: () => undefined, onAdd: () => undefined, onRemove: () => undefined }),
+  );
+  assert(!onceHtml.includes('Fast Stealth x1') && !onceHtml.includes('aria-label="Add another Fast Stealth"'), 'a single, non-repeatable pick shows no count and no copy Add');
 }

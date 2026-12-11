@@ -142,6 +142,15 @@ Full doctrine: `docs/governance/blocker-closure-doctrine.md`. Distinguish a bloc
 *capability deferral* (`docs/governance/deferral-revisit-doctrine.md`) with one test: **was this
 scope in the Definition of Done when the work was scoped?** If yes, it is a blocker.
 
+## Test Inventory
+
+- **A new test adds its inventory row.** Every test file (Rust with `#[test]`, `*.test.{ts,tsx,mjs,js}`,
+  `test_*.py`, `test_*.sh`, …) is a row of `docs/testing/test-inventory.tsv`, with its purpose stated by function.
+  Adding, moving, renaming or archiving a test file changes its row in the same commit; then run
+  `python3 scripts/test_inventory.py render` and `python3 scripts/test_inventory.py check`.
+- The check fails on an unlisted test file, a row whose file is gone, or a stale `test-inventory.md`. It runs in
+  `scripts/verify.sh` (stage `test-inventory`, quick set) and on every PR.
+
 ## Retrospective Logging
 
 When you catch an error, hit an incident, defer work, or redo something, emit a one-line event to the retrospective log via `scripts/retro.py`. The log is append-only and survives the run — git does not.
@@ -168,6 +177,10 @@ largest incident class of that tranche — 10 of 34 — and nothing caught any o
 - **Delete your `CARGO_TARGET_DIR` when you finish, and check disk before a full sweep.** A full sweep
   needs ~24 G. Never place one under `/tmp`. `ld terminated with signal 7 [Bus error]` and "couldn't
   create a temp dir" are disk exhaustion wearing a compiler bug's clothes.
+  **The one exception:** the release check's own tree and build folder (`.worktrees/release-check`,
+  `$HOME/cargo-target/release-check`), made and used only by `scripts/verify.sh --release`, are kept so
+  the next release check starts warm. No agent points `CARGO_TARGET_DIR` at it, writes in that tree, or
+  prunes either. `verify.sh` refuses any build folder last used by another source tree.
 - **A verification stage red for more than one run is a blocker, not a background condition.** Before
   excusing a failure as environmental, attribute **every** `test result: FAILED` line back to its
   `Running` line and name each suite. "The N known environmental failures" is a bucket, not an
@@ -183,7 +196,7 @@ largest incident class of that tranche — 10 of 34 — and nothing caught any o
   `$PCGEN_REPO_DIR` (repo root), bootstrapped by `scripts/fetch-pcgen-oracle.sh` — never write
   `~/workspace/repos/pcgen` literally into new docs or scripts. `scripts/verify.sh` fails its
   `preflight-oracle` stage when the checkout is absent or off-pin.
-- **A magnitude is not wired until it moves on the twin the player reads** (`docs/release/SD-27-future-state-book-content-ingestion/decisions.md §29.1`).
+- **A magnitude is not wired until it moves on the twin the player reads** (`docs/stc/stc-27-future-state-book-content-ingestion/decisions.md §29.1`).
   Any surface that re-derives a rules number instead of rendering an engine `explanations` row is a
   candidate twin (`§29.2`).
 

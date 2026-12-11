@@ -1,0 +1,10 @@
+set -u
+echo "===ROOT_LIB"; cargo test --locked -j 6 --lib -- damage_ability_rule_tests iterative_attack_row_tests range_band_row_tests 2>&1 | awk '/^test |test result|^error/'; echo "rc=${PIPESTATUS[0]}"
+echo "===INGEST"; cargo test --locked -j 6 -p codex-ingest --lib -- firearm_line_tests 2>&1 | awk '/^test |test result|^error/'; echo "rc=${PIPESTATUS[0]}"
+cd apps/desktop/src-tauri
+echo "===DESKTOP"; cargo test --locked -j 6 -- discard_filled_container drop_container_keeps emptied_container_joins 2>&1 | awk '/^test |test result|^error/'; echo "rc=${PIPESTATUS[0]}"
+rm -rf /tmp/e3mc-pdf
+echo "===DESKTOP_SLOW"; PRINT_PF_BLOCKS_OUT=/tmp/e3mc-pdf cargo test --locked -j 6 -- --ignored print_pf_blocks_weapon pcg_import_parity_desktop_two_weapons_in_hand worn_vs_carried_a_carried_item_moves_no_number 2>&1 | awk '/^test |test result|^error/'; echo "rc=${PIPESTATUS[0]}"
+echo "===PDF"; ls -la /tmp/e3mc-pdf; for f in /tmp/e3mc-pdf/*.pdf; do echo "--- $f"; pdfinfo "$f" | awk '/Pages|Page size/'; done
+echo "===PDFTEXT"; pdftotext -layout -f 1 -l 2 /tmp/e3mc-pdf/swashbuckler-gunslinger-weapons.pdf - 
+echo "===FRONTEND"; cd ../ && { [ -d node_modules ] || npm ci >/dev/null 2>&1; }; npm test -- src/characterHub/weaponsTabModel.test.ts 2>&1 | tail -15; echo "rc=${PIPESTATUS[0]}"

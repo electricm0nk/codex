@@ -1,0 +1,20 @@
+[
+  {
+    "id": "choices-starfinder-soldier-change-fighting-style",
+    "status": "green",
+    "screenshot": "/home/ubuntu/workspace/repos/codex/.worktrees/stc45-systems/docs/stc/stc-45-abilities-feedback/artifacts/epic_6/e6.4/ui-smoke/choices-starfinder-soldier-change-fighting-style.png",
+    "rendered_excerpt": "☰ Menu\nSF Seed Soldier\nStarfinder · Human\nLevel up\nFeats, spells and gear\nAbilities\nPrint\nOpen\nClose\nMarket\nSaved feats, spells and gear: Energy Armor Class (EAC) 16 · Kinetic Armor Class (KAC) 19 · Credits remaining 2045 · Bulk carried 4\n\nFeats, spells and gear\n\nClass, race and theme choices\n+2 Racial Stat Bonus — adjusts ability scores\n\nHuman — adjusts ability scores\n\nSoldier\n\nGear Boost\n\nPrimar",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e6_4-VoEJL3/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [
+        "0798dd3c-6c22-42d1-a545-b49cb09c5f2f"
+      ],
+      "deleted": [
+        "0798dd3c-6c22-42d1-a545-b49cb09c5f2f"
+      ],
+      "leftover": [],
+      "errors": {}
+    }
+  }
+]

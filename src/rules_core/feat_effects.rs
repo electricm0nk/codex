@@ -921,6 +921,12 @@ pub fn weapon_specialization_facts_from_choices(
 const IMPROVED_CRITICAL_FEAT_KEY: &str = "Improved Critical";
 const IMPROVED_CRITICAL_TARGET_CHOICE_SET: &str = "choice:improved_critical_target";
 
+/// Slashing Grace's catalog key and the weapon it chose: the damage-ability rule
+/// (`damage_total::DAMAGE_ABILITY_RULES`) reads the target to put Dexterity in place of
+/// Strength on that weapon's damage.
+const SLASHING_GRACE_FEAT_KEY: &str = "Slashing Grace";
+const SLASHING_GRACE_TARGET_CHOICE_SET: &str = "choice:slashing_grace_target";
+
 /// Every weapon explicitly named by an Improved Critical selection, deduplicated
 /// case-insensitively, in first-seen order.
 ///
@@ -1625,6 +1631,12 @@ pub const CHOOSER_FEAT_CONTRACTS: &[ChooserFeatContract] = &[
         selection_prefix: WEAPON_SELECTION_PREFIX,
         target_kind: ChooserTargetKind::Weapon,
     },
+    ChooserFeatContract {
+        feat_key: SLASHING_GRACE_FEAT_KEY,
+        choice_set_id: SLASHING_GRACE_TARGET_CHOICE_SET,
+        selection_prefix: WEAPON_SELECTION_PREFIX,
+        target_kind: ChooserTargetKind::Weapon,
+    },
     // The two proficiency-granting chooser feats. Simple Weapon
     // Proficiency is deliberately absent: it grants a whole tier and
     // carries no `CHOOSE:` token, so offering a weapon picker for it would
@@ -1794,7 +1806,7 @@ pub fn chosen_feat_targets(
 // own test.
 //
 // **The ledger, as of 2026-08-01: 24 of ARG's 49 move a number, 25 do not.**
-// Derived, not declared: `tests/sd27_arg_and_pu_feat_effects.rs`'s
+// Derived, not declared: `tests/corpus_catalogs/race_guide_and_unchained_feats_apply_their_bonuses.rs`'s
 // `twenty_four_of_args_forty_nine_unconditionally_bonused_feats_now_move_a_number`
 // runs the real pipeline once per catalog key and fails if the count drifts in
 // either direction. The 25 still deferred, by the engine dimension that does not
@@ -1822,7 +1834,7 @@ pub fn chosen_feat_targets(
 // as a same-row constant, and the trait's own `DESC:` substitutes it as `%1`.
 // **Adaptive Fortune and Fortunate One therefore now move a rendered number**
 // — see [`FeatDisplayValueDeltas`] and
-// `tests/sd27_resolved_racial_trait_display_values.rs`, which pins a halfling's
+// `tests/racial_trait_description_display_values.rs`, which pins a halfling's
 // description reading "Three times per day" with neither feat, "4 times per
 // day" with Fortunate One, and "5 times per day … a +4 luck bonus" with both.
 // **Extra Elemental Assault stays deferred for a different and real reason**:
@@ -1844,7 +1856,7 @@ pub fn chosen_feat_targets(
 // it here — while **Bestow Luck** appears in no row at all. The headline "25 do
 // not" is therefore right only because the duplicate offsets the omission.
 // Bestow Luck's absence from the moving set is already explained and pinned by
-// `tests/sd27_arg_and_pu_feat_effects.rs`: alone it is not a legal character
+// `tests/corpus_catalogs/race_guide_and_unchained_feats_apply_their_bonuses.rs`: alone it is not a legal character
 // and has no Defiant Luck ability for its extra use to attach to, so it moves a
 // number only in the company its own prerequisite requires. It belongs in this
 // table under a reason of its own, not in the silence between rows.

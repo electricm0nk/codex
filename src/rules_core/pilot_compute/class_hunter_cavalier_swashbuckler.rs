@@ -1281,9 +1281,9 @@ pub(super) fn ground_or_block_swashbuckler_class_features(
              constant 13 instead -- genuine shared-idiom reuse, with the operand differing per \
              class. Grounds only the flat effective-score fact: this codebase's feat_prereqs modules \
              do not check ability scores as a prerequisite type, so no feat-prerequisite resolution \
-             runs against it. Finesse's OTHER half (gaining Weapon Finesse's benefits with light or \
-             one-handed piercing weapons) carries no corpus token and needs real attack mechanics, \
-             so it stays deferred",
+             runs against it. Finesse's other half (Weapon Finesse's benefit with light or one-handed \
+             piercing melee weapons, and a weapon Slashing Grace makes one) is in each such weapon's \
+             attack row",
             input.chosen.ability_scores.charisma, input.chosen.ability_scores.intelligence
         ),
     });
@@ -1295,10 +1295,9 @@ pub(super) fn ground_or_block_swashbuckler_class_features(
         detail: format!(
             "Swashbuckler level {level} Weapon Training: +{weapon_training} on attack and damage \
              rolls with light and one-handed piercing melee weapons ((level - 1)/4 -- +1 at 5th, \
-             +2 at 9th, +3 at 13th, +4 at 17th, and genuinely 0 below 5th). Grounds as a \
-             standalone magnitude: this engine computes a melee attack total only for its own \
-             fixed Longsword posture, which is not a light or piercing weapon, so there is no \
-             matching total to layer this onto"
+             +2 at 9th, +3 at 13th, +4 at 17th, and genuinely 0 below 5th). The damage half \
+             reaches each such weapon's damage total (and a weapon Slashing Grace or Dervish \
+             Dance makes one-handed piercing), and the attack half reaches each such weapon's attack row"
         ),
     });
 
@@ -1488,7 +1487,7 @@ pub(super) fn push_swashbuckler_other_features_deferred_diagnostic(
 /// directly against `acg_abilities_class.lst`'s own
 /// `BONUS:VAR|SwashbucklerWeaponTrainingBonus|(SwashbucklerWeaponTrainingLVL-1)/4`,
 /// where `SwashbucklerWeaponTrainingLVL` is set from `SwashbucklerLVL`.
-pub(super) fn swashbuckler_weapon_training_bonus(level: u8) -> i16 {
+pub(crate) fn swashbuckler_weapon_training_bonus(level: u8) -> i16 {
     (i16::from(level) - 1) / 4
 }
 
@@ -1792,7 +1791,7 @@ pub(super) fn unmet_hunter_known_spell_conditions(input: &CharacterInput, hunter
         if *count == 0 {
             continue;
         }
-        let cap = known_table[index].unwrap_or(0);
+        let cap = known_table[index].unwrap_or(0) + granted_spells_known(input, HUNTER_CLASS_ID, index);
         if *count > cap {
             unmet.push(format!(
                 "spell level {index} over-known: {count} distinct spells known but only {cap} \

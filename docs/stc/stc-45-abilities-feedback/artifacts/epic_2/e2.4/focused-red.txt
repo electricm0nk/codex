@@ -1,0 +1,22 @@
+   Compiling codex v0.1.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-engine)
+    Finished `test` profile [optimized] target(s) in 1m 12s
+     Running unittests src/lib.rs (/home/ubuntu/cargo-target/stc45-engine/debug/deps/codex-2fb0a48022bfc5b5)
+
+running 1 test
+test rules_core::ability_budget::tests::ability_budget_class_features_a_held_record_s_own_once_only_prerequisite_leaves_its_pool_line_open ... FAILED
+
+failures:
+
+---- rules_core::ability_budget::tests::ability_budget_class_features_a_held_record_s_own_once_only_prerequisite_leaves_its_pool_line_open stdout ----
+
+thread 'rules_core::ability_budget::tests::ability_budget_class_features_a_held_record_s_own_once_only_prerequisite_leaves_its_pool_line_open' (1016056) panicked at src/rules_core/ability_budget.rs:1692:9:
+None
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    rules_core::ability_budget::tests::ability_budget_class_features_a_held_record_s_own_once_only_prerequisite_leaves_its_pool_line_open
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3290 filtered out; finished in 11.01s
+
+error: test failed, to rerun pass `--lib`

@@ -1,0 +1,33 @@
+Weapon                                         Attack   Damage             Critical    Range
+Longsword                                       +16      1d8+4            19-20/x2      —
+Full attack: +16/+11/+6
+Pistol (carried)                                +12         1d8            20/x4        20 ft.
+Full attack: +12/+7/+2
+Band 1 (up to 20 ft.): +12/+7/+2 vs touch AC
+Band 2 (21-40 ft.): +10/+5/+0
+Band 3 (41-60 ft.): +8/+3/-2
+Band 4 (61-80 ft.): +6/+1/-4
+Band 5 (81-100 ft.): +4/-1/-6
+Misfire 1 · Capacity 1
+continued on page 2
+ Weapons (continued)
+Weapon                                   Attack   Damage    Critical   Range
+Rifle (Pepperbox) (carried)                +8      1d10     20/x4       80 ft.
+Full attack: +8/+3/-2
+Band 1 (up to 80 ft.): +8/+3/-2 vs touch AC
+Band 2 (81-160 ft.): +6/+1/-4
+Band 3 (161-240 ft.): +4/-1/-6
+Band 4 (241-320 ft.): +2/-3/-8
+Band 5 (321-400 ft.): +0/-5/-10
+Misfire 1-2 · Capacity 4
+Dagger (carried)                            +17   1d4+6    17-20/x2     10 ft.
+Full attack: +17/+12/+7
+Thrown: +14/+9/+4, 1d4+6
+Band 1 (up to 10 ft.): +14/+9/+4
+Band 2 (11-20 ft.): +12/+7/+2
+Band 3 (21-30 ft.): +10/+5/+0
+Band 4 (31-40 ft.): +8/+3/-2
+Band 5 (41-50 ft.): +6/+1/-4
+Swashbuckler Weapon Training: +2 damage
+Unarmed Strike (nonlethal)                  +15   1d3+4      20/x2       —
+Full attack: +15/+10/+5

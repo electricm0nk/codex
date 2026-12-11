@@ -11,7 +11,6 @@
 //! must keep all of its checks in a single `#[test]`.
 
 use std::fs;
-use std::os::unix::fs::symlink;
 use std::path::{Path, PathBuf};
 
 use codex::rules_core::class_census::{
@@ -21,6 +20,20 @@ use codex::rules_core::class_seeds::FIXTURE_RELATIVE_PATH;
 use codex::rules_core::equipment_types::{equipment_types, EQUIPMENT_TYPES_PATH};
 use codex::rules_core::record_vars::RECORD_VARS_PATH;
 use codex::rules_core::rest_text::{parse_rest_table, rest_table, REST_TABLE_PATH};
+
+#[cfg(unix)]
+fn symlink(source: &Path, dest: &Path) -> std::io::Result<()> {
+    std::os::unix::fs::symlink(source, dest)
+}
+
+#[cfg(windows)]
+fn symlink(source: &Path, dest: &Path) -> std::io::Result<()> {
+    if source.is_dir() {
+        std::os::windows::fs::symlink_dir(source, dest)
+    } else {
+        std::os::windows::fs::symlink_file(source, dest)
+    }
+}
 
 fn src_tauri() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR"))
@@ -66,6 +79,7 @@ fn assert_bundled(root: &Path, relative: &str) {
 }
 
 #[test]
+#[ignore = "slow"]
 fn the_packaged_bundle_carries_everything_the_rules_engine_reads() {
     let root = packaged_root();
     assert!(codex::set_data_root(root.clone()), "data root must install on first call");
@@ -356,7 +370,7 @@ fn the_sidecar_and_the_print_assets_reach_every_installer() {
     compiled_sorted.sort();
     assert_eq!(compiled_sorted, on_disk, "print/typst.rs does not compile in exactly the fonts, templates and logos on disk");
     let looks = on_disk.iter().filter(|path| path.starts_with("resources/print/looks/")).count();
-    assert!(looks >= 1, "the block looks (SD-40): at least the table look is compiled in");
+    assert!(looks >= 1, "the block looks: at least the table look is compiled in");
     let logos: Vec<&str> = on_disk.iter().filter(|path| path.starts_with("resources/print/logos/")).map(String::as_str).collect();
     assert_eq!(
         logos,

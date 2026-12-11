@@ -1,0 +1,29 @@
+   Compiling codex-desktop v0.45.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-engine/apps/desktop/src-tauri)
+    Finished `test` profile [optimized] target(s) in 2m 07s
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc45-engine/debug/deps/codex_desktop-0679d40e62205c01)
+
+running 2 tests
+test character_hub::tests::a_custom_feat_grant_raises_the_feat_maximum_and_removing_it_leaves_the_character_one_over ... FAILED
+test abilities::tests::abilities_a_custom_pick_grant_admits_a_pick_past_the_full_pool_and_removing_it_leaves_one_over ... FAILED
+
+failures:
+
+---- character_hub::tests::a_custom_feat_grant_raises_the_feat_maximum_and_removing_it_leaves_the_character_one_over stdout ----
+
+thread 'character_hub::tests::a_custom_feat_grant_raises_the_feat_maximum_and_removing_it_leaves_the_character_one_over' (2034298) panicked at src/character_hub.rs:18859:69:
+a +1 feat grant saves: "the grant \"Boon\" has an unknown target \"feat_budget\" (use ability:<name>, hit_points or skill_points)"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- abilities::tests::abilities_a_custom_pick_grant_admits_a_pick_past_the_full_pool_and_removing_it_leaves_one_over stdout ----
+
+thread 'abilities::tests::abilities_a_custom_pick_grant_admits_a_pick_past_the_full_pool_and_removing_it_leaves_one_over' (2034297) panicked at src/abilities.rs:495:90:
+a +1 pick grant saves: "the grant \"Campaign trait\" has an unknown target \"ability_pool:traits\" (use ability:<name>, hit_points or skill_points)"
+
+
+failures:
+    abilities::tests::abilities_a_custom_pick_grant_admits_a_pick_past_the_full_pool_and_removing_it_leaves_one_over
+    character_hub::tests::a_custom_feat_grant_raises_the_feat_maximum_and_removing_it_leaves_the_character_one_over
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 1525 filtered out; finished in 11.04s
+
+error: test failed, to rerun pass `--bin codex-desktop`

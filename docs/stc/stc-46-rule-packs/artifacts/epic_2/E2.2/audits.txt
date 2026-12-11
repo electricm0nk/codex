@@ -1,0 +1,17 @@
+# audits over f4735534c960f9b95328e0ba2eec2580b5066ec3..HEAD (card base; merge-base with origin/develop would also span other cards)
+OK_NO_BUNDLE_TAGS
+OK_NO_TOKENS
+OK_NO_NOOP_HANDLERS
+OK_NO_MOCK_LEAKS
+OK_NO_WOULD_STRINGS
+SUMMARY
+  passed:  1  name-terms
+
+RESULT: PASS
+logs in /tmp/codex-verify-3a4mk7
+# the procedure's literal range: merge-base with origin/develop 031c5084b4baa4e2347a0c137b89aa648bc225e3..HEAD
+OK_NO_BUNDLE_TAGS
+OK_NO_TOKENS
+OK_NO_NOOP_HANDLERS
+OK_NO_MOCK_LEAKS
+OK_NO_WOULD_STRINGS

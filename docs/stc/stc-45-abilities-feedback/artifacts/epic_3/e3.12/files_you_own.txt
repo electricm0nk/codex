@@ -1,0 +1,25 @@
+ui-smoke (0)
+registrations (0)
+boundary (0)
+producers (0)
+tests (1)
+  scripts/tests/test_damage_ability_census.py
+callers (4)
+  apps/desktop/src-tauri/src/character_hub.rs
+  scripts/damage_ability_census.py
+  src/rules_core/damage_total.rs
+  src/rules_core/feat_effects.rs
+docs (12)
+  docs/retro/events/stc45-e3.4.jsonl
+  docs/stc/stc-42-pcgen-import-and-campaign-folder/artifacts/epic_4/E4.2_cycle_receipt.md
+  docs/stc/stc-42-pcgen-import-and-campaign-folder/decisions.md
+  docs/stc/stc-42-pcgen-import-and-campaign-folder/progress.md
+  docs/stc/stc-45-abilities-feedback/artifacts/cycle_0/workflow.js
+  docs/stc/stc-45-abilities-feedback/artifacts/epic_3/E3.11_cycle_receipt.md
+  docs/stc/stc-45-abilities-feedback/artifacts/epic_3/E3.4_cycle_receipt.md
+  docs/stc/stc-45-abilities-feedback/artifacts/epic_3/e3.11/census-read.txt
+  docs/stc/stc-45-abilities-feedback/artifacts/epic_3/e3.4/damage-ability-census.tsv
+  docs/stc/stc-45-abilities-feedback/artifacts/epic_5/e5.mc/retro_summary.json
+  docs/stc/stc-45-abilities-feedback/epic-breakdown.md
+  docs/stc/stc-45-abilities-feedback/progress.md
+total files: 17

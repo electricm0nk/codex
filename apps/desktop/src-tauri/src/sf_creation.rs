@@ -1,4 +1,4 @@
-//! Starfinder 1e character creation (SD-37 E6.2, `docs/release/SD-37-starfinder-1e/epic-breakdown.md`
+//! Starfinder 1e character creation (SD-37 E6.2, `docs/stc/stc-37-starfinder-1e/epic-breakdown.md`
 //! Epic E6): race -> theme -> class -> point buy, read from the converted Starfinder package
 //! (`data/starfinder-1e/sheet_rules`) and saved as the `CharacterInput` [`crate::sf_adapter`] reads.
 //!
@@ -47,7 +47,7 @@ use codex::rules_core::pilot_compute::sf_abilities::{self, SfAbilityBuild, MAX_S
 use codex::rules_core::pilot_compute::sf_chassis::{self, SfChassisRefusal};
 use codex::rules_core::pilot_compute::sf_defense::{self, SfHeld};
 use codex::rules_core::sheet_rule::{
-    evaluate_applies, evaluate_expr, offer_open, offer_selects, split_rule_id, Ability, BonusTarget, EvalContext, OptionSet,
+    evaluate_applies, evaluate_expr, offer_open, offer_option_includes, offer_selects, split_rule_id, Ability, BonusTarget, EvalContext, OptionSet,
     SheetRule, SheetRulePackage, SheetValue,
 };
 #[cfg(test)]
@@ -67,6 +67,8 @@ pub const REFUSED_NO_NAME: &str = "sf_creation.name_missing";
 /// An optional pick left open: listed, never blocking.
 pub const NOT_CHOSEN_YET: &str = "sf_creation.not_chosen_yet";
 
+/// The kind of a slot answered in the player's own words (no option list).
+pub(crate) const TEXT_SLOT: &str = "text";
 const SRD_POINT_BUY: &str = "SRD Buying Ability Scores (https://www.aonsrd.com/Rules.aspx?ID=42)";
 pub(crate) const ABILITIES: [(Ability, &str, &str); 6] = [
     (Ability::Str, "STR", "Strength"),
@@ -78,6 +80,16 @@ pub(crate) const ABILITIES: [(Ability, &str, &str); 6] = [
 ];
 /// Pools whose picks are feats: chosen on the sheet, not in this flow.
 const FEAT_POOLS: [&str; 2] = ["feat", "combat_feat"];
+
+/// Whether the package's member list for `pool` (`_pool_members.json`) names feats (the battleflower's
+/// training feat): its picks are feats the feats count makes room for.
+fn pool_lists_feats(pool: &str) -> bool {
+    static LISTS: std::sync::OnceLock<serde_json::Value> = std::sync::OnceLock::new();
+    let lists = LISTS.get_or_init(|| {
+        serde_json::from_str(include_str!("../../../../data/starfinder-1e/sheet_rules/_pool_members.json")).expect("the member lists parse")
+    });
+    lists[pool]["member_pool"] == "feat"
+}
 
 /// Points spent on each ability, Str Dex Con Int Wis Cha.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -403,6 +415,32 @@ pub(crate) fn skill_options(package: &SheetRulePackage, listed: &[String]) -> Ve
     out
 }
 
+/// The class skills and skill families the held rules grant other than through `chooser`'s own
+/// picks: what a cross-class pick may not take.
+fn class_skills_but(package: &SheetRulePackage, sf: &SfHeld, chooser: &str) -> (BTreeSet<String>, BTreeSet<String>) {
+    use codex::rules_core::sheet_rule::{Effect, Fact};
+    let (mut skills, mut groups) = (BTreeSet::new(), BTreeSet::new());
+    // shortcut: a gated class-skill grant (`GatedFactGrant`) is not read; the package has none. Read it
+    // through `resolve_gated_fact_grant` when one appears.
+    for rule in held_rules(package, sf) {
+        for effect in &rule.grants {
+            match effect {
+                Effect::FactGrant(Fact::ClassSkill(s)) => {
+                    skills.insert(s.clone());
+                }
+                Effect::FactGrant(Fact::ClassSkillGroup(g)) => {
+                    groups.insert(g.clone());
+                }
+                Effect::FactGrant(Fact::ClassSkillChosen(c)) if c != chooser => {
+                    skills.extend(sf.facts.choices.get(c).into_iter().flatten().map(|(o, _)| o.clone()));
+                }
+                _ => {}
+            }
+        }
+    }
+    (skills, groups)
+}
+
 /// Every rule the held set holds, each once: the held records and their `#` siblings.
 fn held_rules<'a>(package: &'a SheetRulePackage, sf: &SfHeld) -> Vec<&'a SheetRule> {
     let mut rules: Vec<&SheetRule> = Vec::new();
@@ -431,6 +469,9 @@ pub(crate) struct Discovery {
     /// `Strength` / `Dexterity`): the choosing template and each option's ability. The form's
     /// key-ability field answers it, so it is not asked twice.
     pub(crate) key_ability_slots: Vec<(String, Vec<(Ability, String)>)>,
+    /// The feats the held set's feat pools and feat-pool offers grant (a race's bonus feat, a
+    /// soldier's combat feats), beside the advancement table's.
+    pub(crate) feat_picks: i64,
 }
 
 pub(crate) fn discover(package: &SheetRulePackage, sf: &SfHeld, pool_counts_from: &BTreeMap<String, i64>) -> Discovery {
@@ -439,6 +480,7 @@ pub(crate) fn discover(package: &SheetRulePackage, sf: &SfHeld, pool_counts_from
     let mut pools: BTreeMap<String, (i64, Vec<String>)> = BTreeMap::new();
     let mut auto_picks: Vec<String> = Vec::new();
     let mut key_ability_slots: Vec<(String, Vec<(Ability, String)>)> = Vec::new();
+    let mut feat_picks = 0;
 
     for rule in held_rules(package, sf) {
         let own_offer = rule.offers.as_ref().filter(|o| o.id == rule.id);
@@ -447,15 +489,26 @@ pub(crate) fn discover(package: &SheetRulePackage, sf: &SfHeld, pool_counts_from
             entry.0 += count_of(package, sf, rule, value);
             entry.1.push(rule.label.clone());
         }
+        // A class feature that names a feat and grants nothing itself (Weapon Specialization at 3rd, the
+        // technomancer's Spell Focus) is that feat, recorded as a feat pick: one more in the feats count.
+        let class_feature_feat = split_rule_id(&rule.id).2.split_once("_class_feature_").map(|(_, feat)| feat);
+        if class_feature_feat.is_some_and(|feat| rule.grants.is_empty() && rule.target.is_none() && package.find("feat", feat).is_some()) {
+            feat_picks += 1;
+        }
         let Some(offer) = own_offer else { continue };
         let count = count_of(package, sf, rule, &offer.count);
         // A record held for a pool (`2_racial_stat_bonus`) answers its own choice once per pool point.
         let count = pool_counts_from.get(&rule.id).map_or(count, |n| count * n);
+        // A repeatable chooser picked more than once (the solarian's Skill Adept choice, twice) answers
+        // its own choice once per time it was picked.
+        let times = sf.facts.choices.values().flatten().filter(|(o, _)| *o == rule.id).count() as i64;
+        let count = if rule.repeatable && times > 1 { count * times } else { count };
         if count <= 0 {
             continue;
         }
         match &offer.from {
             OptionSet::Rules { pool, .. } if FEAT_POOLS.contains(&pool.as_str()) => {
+                feat_picks += count;
                 later.push(format!("{} ({count} {pool} pick{})", rule.label, if count == 1 { "" } else { "s" }));
             }
             OptionSet::Rules { .. } => {
@@ -465,6 +518,14 @@ pub(crate) fn discover(package: &SheetRulePackage, sf: &SfHeld, pool_counts_from
                 let members: Vec<&SheetRule> = package.rules.values().filter(|r| offer_selects(offer, r)).collect();
                 if members.is_empty() {
                     later.push(format!("{} (no option in the package)", rule.label));
+                    continue;
+                }
+                // Each option's gate (the set's `requires`, the option's own `applies`), as the held
+                // set's choice step tests it before it holds a pick: a gated-out option is not offered.
+                let members: Vec<&SheetRule> =
+                    members.into_iter().filter(|m| offer_option_includes(package, &sf.held, &sf.facts, rule, m)).collect();
+                if members.is_empty() {
+                    later.push(format!("{} (no option open to this character yet)", rule.label));
                     continue;
                 }
                 let abilities: Option<Vec<(Ability, String)>> =
@@ -481,25 +542,39 @@ pub(crate) fn discover(package: &SheetRulePackage, sf: &SfHeld, pool_counts_from
                 let mut options: Vec<SfOptionDto> =
                     members.iter().map(|r| SfOptionDto { id: r.id.clone(), label: r.label.clone() }).collect();
                 options.sort_by(|a, b| a.label.cmp(&b.label).then(a.id.cmp(&b.id)));
+                // Options that are repeatable choosers of their own (`MULT:YES` with a `CHOOSE`) may be
+                // picked again: each pick asks its own choice once more.
+                let repeatable = members.iter().all(|m| m.repeatable && m.offers.as_ref().is_some_and(|o| o.id == m.id));
                 slots.push(SfCreationSlotDto {
                     slot_id: rule.id.clone(),
                     label: rule.label.clone(),
                     kind: "option".into(),
                     count: count as usize,
-                    repeatable: false,
+                    repeatable,
                     options,
                     default_option_id,
                     required,
                 });
             }
-            OptionSet::Skills(listed) if !listed.iter().any(|s| s == "crossclass") => {
+            OptionSet::Skills(listed) => {
+                // A cross-class pick (`CHOOSE:SKILL|CROSSCLASS`, the solarian's Skill Adept) offers the
+                // skills that are not class skills yet; its own saved pick, a class skill by this
+                // choice, stays offered so the slot can be changed.
+                let cross = listed.iter().any(|s| s == "crossclass");
+                let mut options = skill_options(package, if cross { &[] } else { listed.as_slice() });
+                if cross {
+                    let (skills, groups) = class_skills_but(package, sf, &rule.id);
+                    let grouped =
+                        |slug: &str| package.find("skill", slug).and_then(|id| package.rule(id)).is_some_and(|r| r.tags.iter().any(|t| groups.contains(t)));
+                    options.retain(|o| !skills.contains(&o.id) && !grouped(&o.id));
+                }
                 slots.push(SfCreationSlotDto {
                     slot_id: rule.id.clone(),
                     label: rule.label.clone(),
                     kind: "skill".into(),
                     count: count as usize,
                     repeatable: false,
-                    options: skill_options(package, listed),
+                    options,
                     default_option_id: None,
                     required: false,
                 });
@@ -516,7 +591,39 @@ pub(crate) fn discover(package: &SheetRulePackage, sf: &SfHeld, pool_counts_from
                     required: true,
                 });
             }
-            OptionSet::Languages(_) => later.push(format!("{} (languages)", rule.label)),
+            // Any other free-text pick (the scholar's other field of science): the player's own words,
+            // saved as `(rule, text)` and printed where the record names its choice.
+            OptionSet::FreeText => {
+                slots.push(SfCreationSlotDto {
+                    slot_id: rule.id.clone(),
+                    label: rule.label.clone(),
+                    kind: TEXT_SLOT.into(),
+                    count: count as usize,
+                    repeatable: false,
+                    options: Vec::new(),
+                    default_option_id: None,
+                    required: false,
+                });
+            }
+            // Bonus languages (`LANGBONUS`): the package's language records carrying an offered tag
+            // (`Spoken`), saved as `(rule, language)` like any other pick.
+            OptionSet::Languages(tags) => {
+                let mut options: Vec<SfOptionDto> = principals_of_kind(package, "language")
+                    .filter(|r| tags.is_empty() || r.tags.iter().any(|t| tags.iter().any(|w| w.eq_ignore_ascii_case(t))))
+                    .map(|r| SfOptionDto { id: r.id.clone(), label: r.label.clone() })
+                    .collect();
+                options.sort_by(|a, b| a.label.cmp(&b.label).then(a.id.cmp(&b.id)));
+                slots.push(SfCreationSlotDto {
+                    slot_id: rule.id.clone(),
+                    label: format!("{}: languages", rule.label),
+                    kind: "language".into(),
+                    count: count as usize,
+                    repeatable: false,
+                    options,
+                    default_option_id: None,
+                    required: false,
+                });
+            }
             _ => later.push(rule.label.clone()),
         }
     }
@@ -526,8 +633,14 @@ pub(crate) fn discover(package: &SheetRulePackage, sf: &SfHeld, pool_counts_from
             continue;
         }
         if FEAT_POOLS.contains(&pool.as_str()) {
+            feat_picks += n;
             later.push(format!("{} ({n} feat{})", from.join(", "), if n == 1 { "" } else { "s" }));
             continue;
+        }
+        // A pool whose one member is a feat (a verthani's or an exocortex's Skill Focus) is a feat the
+        // feats count makes room for: the feat is chosen in the feats dialog or on the Abilities tab.
+        if package.find("feat", &pool).is_some() || pool_lists_feats(&pool) {
+            feat_picks += n;
         }
         // The pool's one record: an ability-category pick named by the pool itself.
         let record = package.find("ability", &pool).and_then(|id| package.rule(id)).filter(|r| r.offers.is_some());
@@ -538,7 +651,7 @@ pub(crate) fn discover(package: &SheetRulePackage, sf: &SfHeld, pool_counts_from
     }
     later.sort();
     later.dedup();
-    Discovery { slots, chosen_on_the_sheet: later, auto_picks, key_ability_slots }
+    Discovery { slots, chosen_on_the_sheet: later, auto_picks, key_ability_slots, feat_picks }
 }
 
 /// The pool counts for each record a pool holds (the record's id -> pool points).
@@ -627,7 +740,11 @@ pub(crate) fn pick_problems(picks: &[SfPickDto], slots: &[SfCreationSlotDto]) ->
             out.push(problem(REFUSED_CHOICE_NOT_OFFERED, format!("{}: the same option chosen twice", slot.label)));
         }
         for option in &chosen {
-            if !slot.options.iter().any(|o| o.id == *option) {
+            if slot.kind == TEXT_SLOT {
+                if option.trim().is_empty() {
+                    out.push(problem(REFUSED_CHOICE_NOT_OFFERED, format!("{}: an answer is blank", slot.label)));
+                }
+            } else if !slot.options.iter().any(|o| o.id == *option) {
                 out.push(problem(REFUSED_CHOICE_NOT_OFFERED, format!("{}: {option} is not one of its options", slot.label)));
             }
         }
@@ -736,9 +853,11 @@ pub fn preview(package: &SheetRulePackage, request: &SfCreationRequest) -> (SfCr
             // Feats, spells known and gear: applied to the 1st-level character and previewed by
             // the same reader the sheet's dialog uses.
             if let Some(choices) = &request.choices {
-                input = crate::sf_choices::apply(&input, choices);
+                input = crate::sf_choices::apply(&input, &crate::sf_choices::SfChoicesDto { class_picks: None, ..choices.clone() });
             }
-            let shown = crate::sf_choices::preview(package, &input);
+            let mut shown = crate::sf_choices::preview(package, &input);
+            // This form asks the class, race and theme picks itself (`slots`); the sheet dialog changes them.
+            (shown.class_slots, shown.chosen.class_picks) = (Vec::new(), None);
             for p in &shown.problems {
                 if !out.problems.iter().any(|q| q.id == p.id && q.message == p.message) {
                     out.problems.push(p.clone());
@@ -826,7 +945,7 @@ pub(crate) mod tests {
     use crate::rule_system_adapter::RuleSystemAdapter;
     use crate::sf_adapter::StarfinderAdapter;
 
-    const SEED_BUILDS: &str = "docs/release/SD-37-starfinder-1e/artifacts/epic_0/seed-builds.md";
+    const SEED_BUILDS: &str = "tests/fixtures/starfinder/seed-builds.md";
 
     fn package() -> &'static SheetRulePackage {
         sf_adapter::package().expect("the Starfinder package loads")
@@ -1093,5 +1212,665 @@ pub(crate) mod tests {
         let (k, _) = preview(package(), &korasha);
         let (d, _) = preview(package(), &damaya);
         assert_ne!(scores(&k), scores(&d), "the subrace's own rows move the scores");
+    }
+
+    /// A race's bonus languages (`LANGBONUS`: the Int modifier's count of `Spoken` languages) are a
+    /// pick: offered from the package's language records with the offer's tag, refused over the
+    /// count or off the list, and changed afterwards through the sheet dialog with the same checks.
+    #[test]
+    fn a_races_bonus_languages_are_picked_and_changed_with_their_count_and_tag_enforced() {
+        // Int 14 (4 points spent): modifier +2, two bonus languages.
+        let r = request("core:race:human", "core:ability:mercenary", "core:class:envoy", None, [0, 0, 0, 4, 0, 0], vec![pick(
+            "core:ability:2_racial_stat_bonus",
+            "CHA",
+        )]);
+        let (open, _) = preview(package(), &r);
+        let languages = open.slots.iter().find(|s| s.slot_id == "core:race:human").expect("the human's bonus-language slot");
+        assert_eq!((languages.kind.as_str(), languages.count, languages.required), ("language", 2, false));
+        let ids: Vec<&str> = languages.options.iter().map(|o| o.id.as_str()).collect();
+        assert!(ids.contains(&"core:language:azlanti"), "a Spoken language is offered: {ids:?}");
+        assert!(!ids.contains(&"core:language:understand_ignan"), "an Understand-only language is not");
+        assert!(!open.chosen_on_the_sheet.iter().any(|l| l.contains("(languages)")), "{:?}", open.chosen_on_the_sheet);
+
+        let with = |langs: &[&str]| {
+            let mut c = r.clone();
+            c.picks.extend(langs.iter().map(|l| pick("core:race:human", l)));
+            c
+        };
+        let refused = |p: &SfCreationPreviewDto| p.problems.iter().any(|x| x.id == REFUSED_CHOICE_NOT_OFFERED);
+        let (over, _) = preview(package(), &with(&["core:language:azlanti", "core:language:auran", "core:language:brethedan"]));
+        assert!(refused(&over), "three picks over a count of two are refused");
+        let (off, _) = preview(package(), &with(&["core:language:understand_ignan"]));
+        assert!(refused(&off), "a language the offer's tag leaves out is refused");
+        let (two, input) = preview(package(), &with(&["core:language:azlanti", "core:language:auran"]));
+        assert!(!refused(&two), "{:?}", two.problems);
+
+        // The sheet dialog offers the same slot with the saved picks, and refuses a third.
+        let input = input.expect("a saveable build");
+        let dialog = crate::sf_choices::preview(package(), &input);
+        let slot = dialog.class_slots.iter().find(|s| s.slot_id == "core:race:human").expect("the dialog's bonus-language slot");
+        assert_eq!(slot.count, 2);
+        let saved = dialog.chosen.class_picks.clone().unwrap_or_default();
+        assert_eq!(saved.iter().filter(|p| p.slot_id == "core:race:human").count(), 2, "{saved:?}");
+        let mut changed = dialog.chosen.clone();
+        let picks = changed.class_picks.get_or_insert_with(Vec::new);
+        picks.retain(|p| p.slot_id != "core:race:human");
+        picks.extend(["core:language:azlanti", "core:language:brethedan", "core:language:auran"].map(|l| pick("core:race:human", l)));
+        let after = crate::sf_choices::preview(package(), &crate::sf_choices::apply(&input, &changed));
+        assert!(after.problems.iter().any(|x| x.id == REFUSED_CHOICE_NOT_OFFERED), "the dialog refuses a third language: {:?}", after.problems);
+    }
+
+    /// A free-text pick (the scholar's "another field of biological science") is a `text` slot: the
+    /// player's own words, saved as `(rule, text)`; a blank answer and a second answer over the count
+    /// are refused, and the sheet dialog changes the saved words with the same checks.
+    #[test]
+    fn a_free_text_pick_is_typed_saved_and_changed_with_its_count_enforced() {
+        let field = "core:ability:another_field_of_biological_science";
+        let (_, mut r, _) = seed_requests().remove(2);
+        r.picks.retain(|p| !p.slot_id.starts_with("core:ability:scholar") && !p.slot_id.starts_with("core:pool_option:scholar"));
+        r.picks.push(pick("core:ability:scholar_theme_benefit_theme_knowledge", "core:pool_option:scholar_theme_chosen_skill_life_science"));
+        r.picks.push(pick("core:pool_option:scholar_theme_chosen_skill_life_science", field));
+        let (open, _) = preview(package(), &r);
+        let text = open.slots.iter().find(|s| s.slot_id == field).unwrap_or_else(|| panic!("the field's text slot in {:?}", open.slots));
+        assert_eq!((text.kind.as_str(), text.count, text.options.len()), ("text", 1, 0));
+        assert!(!open.chosen_on_the_sheet.iter().any(|l| l.contains("Another Field")), "{:?}", open.chosen_on_the_sheet);
+        let refused = |p: &SfCreationPreviewDto| p.problems.iter().any(|x| x.id == REFUSED_CHOICE_NOT_OFFERED);
+        let with = |words: &[&str]| {
+            let mut c = r.clone();
+            c.picks.extend(words.iter().map(|w| pick(field, w)));
+            c
+        };
+        assert!(refused(&preview(package(), &with(&["  "])).0), "a blank answer is refused");
+        assert!(refused(&preview(package(), &with(&["Mycology", "Virology"])).0), "two answers over a count of one are refused");
+        let (typed, input) = preview(package(), &with(&["Mycology"]));
+        assert!(!refused(&typed) && typed.problems.iter().all(|p| !p.claim_blocking), "{:?}", typed.problems);
+        let input = input.expect("a saveable build");
+        assert!(input.chosen.selected_choices.iter().any(|c| c.choice_set_id == field && c.selection_id == "Mycology"), "saved as (rule, text)");
+
+        let dialog = crate::sf_choices::preview(package(), &input);
+        let slot = dialog.class_slots.iter().find(|s| s.slot_id == field).expect("the dialog's text slot");
+        assert_eq!(slot.kind, "text");
+        let mut changed = dialog.chosen.clone();
+        let picks = changed.class_picks.get_or_insert_with(Vec::new);
+        picks.retain(|p| p.slot_id != field);
+        picks.push(pick(field, "Xenomycology"));
+        let after_input = crate::sf_choices::apply(&input, &changed);
+        let after = crate::sf_choices::preview(package(), &after_input);
+        assert!(after.problems.iter().all(|p| p.id != REFUSED_CHOICE_NOT_OFFERED), "{:?}", after.problems);
+        assert!(after_input.chosen.selected_choices.iter().any(|c| c.choice_set_id == field && c.selection_id == "Xenomycology"), "the change is saved");
+    }
+
+    /// The solarian's cross-class skills (`Skill Adept`: its one repeatable choice, picked twice, each
+    /// `CHOOSE:SKILL|CROSSCLASS`) are a skill slot of count 2 over the skills that are not already the
+    /// character's class skills; a class skill is refused, and a chosen skill becomes a class skill.
+    #[test]
+    fn a_cross_class_skill_pick_offers_only_skills_that_are_not_class_skills() {
+        let feature = "core:ability:solarian_class_feature_skill_adept";
+        let adept = "core:pool_option:solarian_skill_adept_solarian_skill_adept_choice";
+        let mut r = request("core:race:android", "core:ability:themeless", "core:class:solarian", None, [0; 6], vec![pick(
+            "core:ability:android",
+            "core:ability:android_no_no_variant_ability",
+        )]);
+        let (first, _) = preview(package(), &r);
+        let choice = first.slots.iter().find(|s| s.slot_id == feature).expect("the Skill Adept slot");
+        assert_eq!((choice.count, choice.repeatable), (2, true), "its one repeatable option is picked twice");
+        r.picks.extend([pick(feature, adept), pick(feature, adept)]);
+        let (open, input) = preview(package(), &r);
+        assert!(open.problems.iter().all(|x| x.id != REFUSED_CHOICE_NOT_OFFERED), "{:?}", open.problems);
+        let slot = open.slots.iter().find(|s| s.slot_id == adept).unwrap_or_else(|| panic!("the skill adept slot in {:?}", open.slots));
+        assert_eq!((slot.kind.as_str(), slot.count), ("skill", 2));
+        let input = input.expect("computes");
+        let (build, _) = sf_adapter::build_from_input(package(), &input).expect("builds");
+        let class_skills = sf_defense::held(package(), &build).expect("held").class_skills;
+        assert!(class_skills.contains("athletics"), "{class_skills:?}");
+        let ids: Vec<&str> = slot.options.iter().map(|o| o.id.as_str()).collect();
+        assert!(!ids.contains(&"athletics"), "a class skill is not offered: {ids:?}");
+        assert!(ids.contains(&"computers"), "a cross-class skill is: {ids:?}");
+        let mut over = r.clone();
+        over.picks.push(pick(adept, "athletics"));
+        assert!(preview(package(), &over).0.problems.iter().any(|x| x.id == REFUSED_CHOICE_NOT_OFFERED), "a class skill is refused");
+        let mut chosen = r.clone();
+        chosen.picks.push(pick(adept, "computers"));
+        let (picked, input) = preview(package(), &chosen);
+        assert!(picked.problems.iter().all(|x| x.id != REFUSED_CHOICE_NOT_OFFERED), "{:?}", picked.problems);
+        let still = picked.slots.iter().find(|s| s.slot_id == adept).expect("the slot stays open to change");
+        assert!(still.options.iter().any(|o| o.id == "computers"), "the chosen skill stays an option of its own slot");
+        let (build, _) = sf_adapter::build_from_input(package(), &input.expect("computes")).expect("builds");
+        assert!(sf_defense::held(package(), &build).expect("held").class_skills.contains("computers"), "the pick is a class skill");
+    }
+
+    /// What `discover` asks of a single-class build of `request` at `level` (14s, no auto picks).
+    fn discover_at(request: &SfCreationRequest, level: u8) -> (Discovery, CharacterInput) {
+        let mut input = compose_input(request, &[], &[], [14; 6]);
+        input.chosen.class_levels.iter_mut().for_each(|c| c.level = level);
+        (discover_in(&input), input)
+    }
+
+    fn discover_in(input: &CharacterInput) -> Discovery {
+        let (build, _) = sf_adapter::build_from_input(package(), input).expect("builds");
+        let sf = sf_defense::held(package(), &build).expect("held");
+        discover(package(), &sf, &pool_counts(package(), &sf))
+    }
+
+    /// The technomancer's cache capacitor holds 1, 2 and 3 spells from 6th, 12th and 18th level (its
+    /// progression variable reads the technomancer's level): each capacity is a slot whose one option is
+    /// that spell slot, and a held spell slot is typed in.
+    #[test]
+    fn the_cache_capacitor_opens_one_slot_at_6th_12th_and_18th_level_and_each_is_typed() {
+        let lines = [
+            "core:ability:technomancer_class_feature_cache_capacitor",
+            "core:ability:technomancer_class_feature_cache_capacitor#bonus1",
+            "core:ability:technomancer_class_feature_cache_capacitor#bonus2",
+        ];
+        let race = pick("core:ability:android", "core:ability:android_no_no_variant_ability");
+        let r = request("core:race:android", "core:ability:themeless", "core:class:technomancer", None, [0; 6], vec![race.clone()]);
+        for (level, open) in [(5u8, 0usize), (6, 1), (11, 1), (12, 2), (17, 2), (18, 3), (20, 3)] {
+            let (found, _) = discover_at(&r, level);
+            let slots: Vec<&SfCreationSlotDto> = found.slots.iter().filter(|s| lines.contains(&s.slot_id.as_str())).collect();
+            assert_eq!(slots.len(), open, "technomancer {level}: {slots:?}");
+            assert!(slots.iter().all(|s| s.count == 1 && s.options.len() == 1), "{slots:?}");
+        }
+        let slot_1 = "core:ability:technomancer_cache_capacitor_slot_1";
+        let mut held = r.clone();
+        held.picks.push(pick(lines[0], slot_1));
+        let (found, _) = discover_at(&held, 6);
+        let typed = found.slots.iter().find(|s| s.slot_id == slot_1).unwrap_or_else(|| panic!("the spell slot's text slot in {:?}", found.slots));
+        assert_eq!((typed.kind.as_str(), typed.count), (TEXT_SLOT, 1));
+    }
+
+    /// The battleflower's training (`BONUS:ABILITYPOOL|Bellflower Training Feat|1`, a pool whose member
+    /// list names seven feats) is one more feat in the feats count the feats dialog refuses past.
+    #[test]
+    fn the_battleflower_training_is_one_more_feat_in_the_feats_count() {
+        // The archetype asks for 2 ranks in Profession (Dancer).
+        let envoy = |archetype: &str| {
+            let r = request("core:race:human", "core:ability:themeless", "core:class:envoy", None, [0; 6], vec![pick("core:ability:envoy", archetype)]);
+            let (_, mut input) = discover_at(&r, 2);
+            input.chosen.skill_allocations.push(codex::rules_core::character_input::SkillAllocation { skill_id: "profession_dancer".into(), ranks: 2 });
+            discover_in(&input)
+        };
+        let plain = envoy("core:ability:envoy_no_archetype");
+        let flower = envoy("character_operations_manual:ability:envoy_archetype_battleflower");
+        assert_eq!(flower.feat_picks - plain.feat_picks, 1, "{:?} vs {:?}", flower.chosen_on_the_sheet, plain.chosen_on_the_sheet);
+        assert!(flower.chosen_on_the_sheet.iter().any(|l| l.contains("Battleflower Training")), "{:?}", flower.chosen_on_the_sheet);
+    }
+
+    /// The Starfinder choice census (STC-45 E6.1, intake §2c): every choice a Starfinder class,
+    /// theme, race or archetype gives, with four answers each -- can the player pick it, can the
+    /// player change it after, is its gate (the option's own level or prerequisite) enforced, is
+    /// its count enforced -- and one verdict. A gap verdict names the card that owns it.
+    mod choice_census {
+        use super::*;
+        use codex::rules_core::character_input::SkillAllocation;
+        use codex::rules_core::sheet_rule::{offer_requires, Applies, Expr, Granter};
+
+        /// The card that owns each gap verdict (`skill ranks` is a site kind, matched first). A
+        /// card that closes its gaps strikes its line: a gap with no card then fails the census.
+        const GAP_CARDS: &[(&str, &str)] = &[
+            ("skill ranks", "E6.5"),
+            ("cannot pick", "E6.4"),
+            ("cannot change", "E6.4"),
+            ("gate not enforced", "E6.4"),
+            ("count not enforced", "E6.4"),
+        ];
+        /// Verdicts that are not gaps.
+        const NOT_GAPS: [&str; 5] = ["ok", "creation fact", "granted", "not a class, theme, race or archetype choice", "no record grants it"];
+        /// The given-by of a record that no `granted_by`, offer or pool member list reaches: a helper
+        /// record (a GM award, a template), not a class, theme, race or archetype choice.
+        const NO_GRANT: &str = "no record grants it (no grant, offer or pool member list reaches it)";
+        /// The census level: every class grant (`at_level` <= 20) is held.
+        const LEVEL: u8 = 20;
+        /// A guard on the branch walk, far above what the package needs.
+        const MAX_BUILDS: usize = 20_000;
+
+        #[derive(Clone)]
+        struct Row {
+            kind: String,
+            root: String,
+            level: String,
+            pick: String,
+            change: String,
+            gate: String,
+            count: String,
+            note: String,
+        }
+
+        impl Row {
+            fn verdict(&self) -> &'static str {
+                if self.root.starts_with("out of scope") {
+                    return "not a class, theme, race or archetype choice";
+                }
+                if self.root == NO_GRANT {
+                    return "no record grants it";
+                }
+                match (self.pick.as_str(), self.change.as_str(), self.gate.as_str(), self.count.as_str()) {
+                    ("no", ..) => "cannot pick",
+                    (_, "no", ..) => "cannot change",
+                    (_, _, "no", _) => "gate not enforced",
+                    (_, _, _, "no") => "count not enforced",
+                    (_, _, _, "creation fact") => "creation fact",
+                    (_, _, _, "granted") => "granted",
+                    _ => "ok",
+                }
+            }
+        }
+
+        fn row(kind: &str, pick: &str, change: &str, gate: &str, count: &str, note: impl Into<String>) -> Row {
+            Row {
+                kind: kind.into(),
+                root: String::new(),
+                level: String::new(),
+                pick: pick.into(),
+                change: change.into(),
+                gate: gate.into(),
+                count: count.into(),
+                note: note.into(),
+            }
+        }
+
+        fn base(id: &str) -> &str {
+            id.split('#').next().unwrap_or(id)
+        }
+
+        /// The site a rule is part of: its id for its own offer, or `<base> pool <pool>` for a pool
+        /// line (a record's `#bonusN` lines feeding one pool are one site).
+        fn site_of(rule: &SheetRule) -> Option<String> {
+            match (rule.offers.as_ref().filter(|o| o.id == rule.id), &rule.target, &rule.value) {
+                (Some(_), ..) => Some(rule.id.clone()),
+                // A constant of 0 or less takes picks away from a pool (a racial alternate's -1): no choice.
+                (None, Some(BonusTarget::Pool(_)), SheetValue::Number(Expr::Const(n))) if *n <= 0 => None,
+                (None, Some(BonusTarget::Pool(pool)), SheetValue::Number(_)) => Some(format!("{} pool {pool}", base(&rule.id))),
+                _ => None,
+            }
+        }
+
+        /// For each record, the rules that can hand it to a character other than its own
+        /// `granted_by`: a pool line holding its pool's one record (`discover`'s auto pick), and an
+        /// offer listing it.
+        fn choosers(package: &SheetRulePackage) -> BTreeMap<String, Vec<String>> {
+            let mut chooser_of: BTreeMap<String, Vec<String>> = BTreeMap::new();
+            for chooser in package.rules.values() {
+                if let Some(BonusTarget::Pool(pool)) = &chooser.target {
+                    if let Some(record) = package.find("ability", pool).or_else(|| package.find("pool_option", pool)) {
+                        chooser_of.entry(record.clone()).or_default().push(chooser.id.clone());
+                    }
+                }
+                let Some(offer) = chooser.offers.as_ref().filter(|o| o.id == chooser.id) else { continue };
+                if !matches!(offer.from, OptionSet::Rules { .. }) {
+                    continue;
+                }
+                for member in package.rules.values().filter(|r| offer_selects(offer, r)) {
+                    chooser_of.entry(member.id.clone()).or_default().push(chooser.id.clone());
+                }
+            }
+            // A pool line whose pool has a member list (`_pool_members.json`, the Abilities tab's
+            // members) reaches every member of that list.
+            let lists: BTreeMap<String, serde_json::Value> =
+                serde_json::from_str(include_str!("../../../../data/starfinder-1e/sheet_rules/_pool_members.json")).expect("the member lists parse");
+            for (pool, list) in &lists {
+                let lines: Vec<&String> = package.rules.values().filter(|r| r.target == Some(BonusTarget::Pool(pool.clone()))).map(|r| &r.id).collect();
+                if lines.is_empty() {
+                    continue;
+                }
+                let named: Vec<&str> = list["rules"].as_array().into_iter().flatten().filter_map(|v| v.as_str()).collect();
+                let tags: Vec<&str> = list["any_tags"].as_array().into_iter().flatten().filter_map(|v| v.as_str()).collect();
+                let member_pool = list["member_pool"].as_str().unwrap_or_default();
+                for member in package.rules.values().filter(|r| {
+                    !r.id.contains('#')
+                        && (named.contains(&r.id.as_str()) || (r.pool == member_pool && r.tags.iter().any(|t| tags.iter().any(|x| x.eq_ignore_ascii_case(t)))))
+                }) {
+                    chooser_of.entry(member.id.clone()).or_default().extend(lines.iter().map(|l| (*l).clone()));
+                }
+            }
+            chooser_of
+        }
+
+        /// Who gives a site, walking `granted_by`, the offers that list a record and the pool lines
+        /// that hold one up to a class, race, theme or archetype (or, out of scope, a site that is
+        /// itself an item, feat, spell, ...); with the class level of the first class grant on the way.
+        fn root_of(package: &SheetRulePackage, chooser_of: &BTreeMap<String, Vec<String>>, id: &str) -> (String, String) {
+            let mut queue = std::collections::VecDeque::from([(base(id).to_owned(), None::<u8>)]);
+            let mut seen = BTreeSet::new();
+            // Whether the walk reached a record of another kind (a feat, an item, a spell, ...), which
+            // a player may take: then the site is not traced, not "no record grants it".
+            let mut reached_other = false;
+            while let Some((id, level)) = queue.pop_front() {
+                // A chooser's `#bonusN` line is held through its record.
+                let id = base(&id).to_owned();
+                if !seen.insert(id.clone()) {
+                    continue;
+                }
+                let Some(rule) = package.rule(&id) else { continue };
+                let kind = split_rule_id(&id).1;
+                reached_other |= !matches!(kind, "ability" | "pool_option" | "template" | "companion_mod");
+                let tagged = |t: &str| rule.tags.iter().any(|x| x == t);
+                let found = match kind {
+                    "class" | "race" => Some(format!("{kind} {id}")),
+                    "ability" if rule.pool == "theme" && tagged("Theme Selection") => Some(format!("theme {id}")),
+                    "ability" if rule.pool == "archetype" && tagged("Archetype") => Some(format!("archetype {id}")),
+                    "ability" | "pool_option" | "template" | "companion_mod" => None,
+                    other if seen.len() == 1 => Some(format!("out of scope ({other})")),
+                    _ => None,
+                };
+                if let Some(found) = found {
+                    return (found, level.map_or_else(|| "-".to_owned(), |l| l.to_string()));
+                }
+                for grant in &rule.granted_by {
+                    match &grant.by {
+                        Granter::Class { id: class, at_level } => {
+                            if let Some(c) = package.find("class", class) {
+                                queue.push_back((c.clone(), level.or(Some(*at_level))));
+                            }
+                        }
+                        Granter::Race(race) => queue.push_back((race.clone(), level)),
+                        Granter::Rule(r) | Granter::Choice(r) => queue.push_back((r.clone(), level)),
+                        Granter::ClassSpellList { .. } | Granter::Deity(_) => {}
+                    }
+                }
+                for chooser in chooser_of.get(&id).into_iter().flatten() {
+                    queue.push_back((chooser.clone(), level));
+                }
+            }
+            // Every record on the walk is a helper no record grants (a GM award and the awards it offers).
+            if !reached_other {
+                return (NO_GRANT.to_owned(), "-".to_owned());
+            }
+            // Not traced is not out of scope: the site keeps its gap verdict.
+            ("not traced (no grant or offer reaches a class, race, theme or archetype)".to_owned(), "-".to_owned())
+        }
+
+        /// The held set of a 20th-level single-class character with its picks answered, every pool
+        /// record held and the key-ability pick answered (creation's `settle`, at the census level).
+        /// `held`: Abilities-tab picks the build holds (saved as held records, as the tab's Add saves them).
+        fn settle_at(package: &SheetRulePackage, request: &SfCreationRequest, held: &[String]) -> Option<(SfHeld, Discovery, CharacterInput)> {
+            let key = chosen_key_ability(package, request);
+            let mut auto: Vec<String> = held.to_vec();
+            let mut answered: Vec<SfPickDto> = Vec::new();
+            let mut last = None;
+            for _ in 0..5 {
+                // 14s: every count read off an ability modifier (bonus languages) opens.
+                let mut input = compose_input(request, &auto, &answered, [14; 6]);
+                input.chosen.class_levels.iter_mut().for_each(|c| c.level = LEVEL);
+                // Full ranks in every skill an option's gate reads (the battleflower's Profession (Dancer)):
+                // the level-up adds ranks, so a rank gate is one the player can meet.
+                input.chosen.skill_allocations =
+                    rank_gated_skills(package).iter().map(|s| SkillAllocation { skill_id: s.clone(), ranks: LEVEL }).collect();
+                let (build, _) = sf_adapter::build_from_input(package, &input).ok()?;
+                let sf = sf_defense::held(package, &build).ok()?;
+                let counts = pool_counts(package, &sf);
+                let found = discover(package, &sf, &counts);
+                let mut changed = false;
+                for p in &found.auto_picks {
+                    if !auto.contains(p) {
+                        auto.push(p.clone());
+                        changed = true;
+                    }
+                }
+                for (slot_id, options) in &found.key_ability_slots {
+                    if let Some((_, option)) = options.iter().find(|(a, _)| Some(*a) == key).or(options.first()) {
+                        let pick = SfPickDto { slot_id: slot_id.clone(), option_id: option.clone() };
+                        if !answered.contains(&pick) {
+                            answered.push(pick);
+                            changed = true;
+                        }
+                    }
+                }
+                if !changed {
+                    return Some((sf, found, input));
+                }
+                last = Some((sf, found, input));
+            }
+            last
+        }
+
+        /// The pools the Abilities tab's Class Features adds to and removes from for this build
+        /// (`abilities::add_starfinder_pick_at_root`): a pool the engine's budget grants that lists at
+        /// least one member taking no parameter; with the held record of each such member the
+        /// character qualifies for (what the tab's Add would save).
+        fn abilities_tab(package: &SheetRulePackage, input: &CharacterInput) -> (BTreeSet<String>, Vec<String>) {
+            use codex::rules_core::ability_budget::{ability_budget_in, ability_options_in, SubTab};
+            use codex::rules_core::game_system::GameSystem;
+            let system = GameSystem::Starfinder1e;
+            let Ok(budget) = ability_budget_in(system, package, input, SubTab::ClassFeatures) else { return Default::default() };
+            let Ok(options) = ability_options_in(system, package, input, SubTab::ClassFeatures) else { return Default::default() };
+            let open: Vec<_> = options.into_iter().filter(|o| o.parameter.is_none() && budget.pool(&o.pool).is_some_and(|p| p.granted > 0)).collect();
+            let records = open.iter().filter(|o| o.qualified).filter_map(|o| o.id.split_once(':').map(|(_, record)| record.to_owned())).collect();
+            (open.into_iter().map(|o| o.pool).collect(), records)
+        }
+
+        /// The skills a record's gate reads ranks of (`SkillRanks` in an `applies`).
+        fn rank_gated_skills(package: &SheetRulePackage) -> &'static [String] {
+            static SKILLS: std::sync::OnceLock<Vec<String>> = std::sync::OnceLock::new();
+            SKILLS.get_or_init(|| {
+                fn walk(v: &serde_json::Value, out: &mut BTreeSet<String>) {
+                    match v {
+                        serde_json::Value::Object(map) => map.iter().for_each(|(k, v)| match (k.as_str(), v.as_str()) {
+                            ("SkillRanks", Some(skill)) => {
+                                out.insert(skill.to_owned());
+                            }
+                            _ => walk(v, out),
+                        }),
+                        serde_json::Value::Array(items) => items.iter().for_each(|v| walk(v, out)),
+                        _ => {}
+                    }
+                }
+                let mut out = BTreeSet::new();
+                for rule in package.rules.values() {
+                    walk(&serde_json::to_value(&rule.applies).expect("an applies serializes"), &mut out);
+                }
+                out.into_iter().collect()
+            })
+        }
+
+        /// The four answers for one held choice rule in one build, from what `discover` made of it.
+        /// Changing a pick after creation or level-up: the "Feats, spells and gear" dialog does,
+        /// for every slot its preview of this build offers (`dialog`: a chosen feat's pick, or a
+        /// class, race or theme pick).
+        fn classify(
+            package: &SheetRulePackage,
+            sf: &SfHeld,
+            found: &Discovery,
+            counts: &BTreeMap<String, i64>,
+            dialog: &crate::sf_choices::SfChoicesPreviewDto,
+            tab_pools: &BTreeSet<String>,
+            rule: &SheetRule,
+        ) -> Option<Row> {
+            let changeable = |slot_id: &str| {
+                if dialog.feat_slots.iter().chain(&dialog.class_slots).any(|s| s.slot_id == slot_id) { "yes" } else { "no" }
+            };
+            let Some(offer) = rule.offers.as_ref().filter(|o| o.id == rule.id) else {
+                let (Some(BonusTarget::Pool(pool)), SheetValue::Number(value)) = (&rule.target, &rule.value) else { return None };
+                if count_of(package, sf, rule, value) <= 0 {
+                    return None;
+                }
+                if FEAT_POOLS.contains(&pool.as_str()) {
+                    return Some(row("feat pool", "yes", "yes", "yes", "yes", "feats are chosen in the feats dialog; the pool's count joins the feats count it refuses past"));
+                }
+                return Some(match package.find("ability", pool).filter(|r| found.auto_picks.contains(r)) {
+                    Some(record) => row("pool", "yes", "n/a", "n/a", "granted", format!("holds {record}, whose own choice is its own site")),
+                    None if tab_pools.contains(pool) => row("pool", "yes", "yes", "yes", "yes", "added and removed on the Abilities tab's Class Features: count and gate refused in the backend"),
+                    None if pool_lists_feats(pool) => row("feat pool", "yes", "yes", "yes", "yes", "its member list names feats: chosen in the feats dialog; the pool's count joins the feats count it refuses past"),
+                    None => row("pool", "no", "no", "n/a", "no", "no chooser record: printed as chosen on the sheet"),
+                });
+            };
+            if found.key_ability_slots.iter().any(|(id, _)| id == &rule.id) {
+                return Some(row("key ability", "yes", "n/a", "n/a", "creation fact", "answered by the class's key ability"));
+            }
+            if let Some(slot) = found.slots.iter().find(|s| s.slot_id == rule.id) {
+                // `discover` offers only the members whose gate (the set's `requires`, the member's own
+                // `applies`) includes this character: a gated set's gate is enforced when every option
+                // the slot offers passes the held set's own option test.
+                let gated = matches!(offer.from, OptionSet::Rules { .. })
+                    && (offer_requires(offer) != Applies::Always
+                        || package.rules.values().any(|r| offer_selects(offer, r) && r.applies != Applies::Always));
+                let enforced = slot.options.iter().all(|o| package.rule(&o.id).is_some_and(|m| offer_option_includes(package, &sf.held, &sf.facts, rule, m)));
+                let gate = match (gated, enforced) {
+                    (false, _) => "n/a",
+                    (true, true) => "yes",
+                    (true, false) => "no",
+                };
+                return Some(row(&slot.kind, "yes", changeable(&slot.slot_id), gate, "yes", format!("{} option(s), count {}", slot.options.len(), slot.count)));
+            }
+            let n = count_of(package, sf, rule, &offer.count);
+            if counts.get(&rule.id).map_or(n, |p| n * p) <= 0 {
+                return None;
+            }
+            Some(match &offer.from {
+                OptionSet::Rules { pool, .. } if FEAT_POOLS.contains(&pool.as_str()) => {
+                    row("feat pool", "yes", "yes", "yes", "yes", "feats are chosen in the feats dialog; the offer's count joins the feats count it refuses past")
+                }
+                OptionSet::Rules { .. } if !offer_open(package, &sf.held, &sf.facts, rule) => return None,
+                OptionSet::Rules { .. } => row("option", "no", "no", "n/a", "no", "no option in the package: printed as chosen on the sheet"),
+                OptionSet::Languages(_) => row("languages", "no", "no", "n/a", "no", "printed as chosen on the sheet"),
+                OptionSet::Skills(_) => row("skill", "no", "no", "n/a", "no", "a cross-class skill pick: printed as chosen on the sheet"),
+                _ => row("other", "no", "no", "n/a", "no", "printed as chosen on the sheet"),
+            })
+        }
+
+        /// A pool line of a negative constant takes a pick away (a racial alternate's -1 on the +2
+        /// stat bonus): it is not a choice site. A record that no grant, offer or pool member list
+        /// reaches (a GM award, a template) is not a gap; a member of a pool a class fills is traced
+        /// to that class.
+        #[test]
+        fn census_a_pool_deduction_is_no_site_and_a_record_nothing_grants_is_no_gap() {
+            let package = package();
+            let rule = |id: &str| package.rule(id).unwrap_or_else(|| panic!("{id} is in the package"));
+            assert_eq!(site_of(rule("core:ability:technomancer_class_feature_magic_hack#bonus1")), None, "a -1 pool line is no site");
+            assert_eq!(
+                site_of(rule("core:ability:operative_exploit_combat_trick")).as_deref(),
+                Some("core:ability:operative_exploit_combat_trick pool feat"),
+                "a +1 pool line stays a site"
+            );
+            let chooser_of = choosers(package);
+            let (root, _) = root_of(package, &chooser_of, "core:ability:1_bonus_feat");
+            assert_eq!(root, NO_GRANT, "a GM award is held by nothing");
+            let mut gap = row("never offered", "no", "no", "n/a", "no", "");
+            gap.root = root;
+            assert_eq!(gap.verdict(), "no record grants it");
+            let (root, _) = root_of(package, &chooser_of, "core:ability:1_level_1_spell_cast");
+            assert_eq!(root, NO_GRANT, "offered only by a GM award that nothing grants");
+            let (root, _) = root_of(package, &chooser_of, "core:ability:technomancer_cache_capacitor_slot_2");
+            assert_eq!(root, "class core:class:technomancer", "offered by the cache capacitor's second line");
+            let (root, _) = root_of(package, &chooser_of, "core:ability:operative_exploit_combat_trick");
+            assert_eq!(root, "class core:class:operative", "an exploit is a member of the operative's exploit pool");
+            let (root, _) = root_of(package, &chooser_of, "core:ability:drone_mod_weapon_proficiency");
+            assert_eq!(root, "race core:race:drone", "a member of the drone chassis's pool");
+        }
+
+        /// Census on the real package. Prints one `census` line per site and one `verdict` line per
+        /// verdict with its count; fails when a gap names no card.
+        #[test]
+        #[ignore = "slow"]
+        fn starfinder_choice_census_every_class_theme_race_and_archetype_choice_has_a_verdict_and_each_gap_a_card() {
+            let package = package();
+            let chooser_of = choosers(package);
+            let (lists, _) = preview(package, &SfCreationRequest::default());
+            let start = |race: &str, theme: &str, class: &SfClassOptionDto| SfCreationRequest {
+                race_id: Some(race.to_owned()),
+                theme_id: Some(theme.to_owned()),
+                class_id: Some(class.id.clone()),
+                key_ability: class.key_ability_options.first().map(|o| o.id.clone()),
+                ..SfCreationRequest::default()
+            };
+            let (race0, theme0, class0) = (&lists.races[0].id, &lists.themes[0].id, &lists.classes[0]);
+            // A build is a creation request and the Abilities-tab picks it holds.
+            let mut queue: std::collections::VecDeque<(SfCreationRequest, Vec<String>)> = std::collections::VecDeque::new();
+            queue.extend(lists.classes.iter().map(|c| (start(race0, theme0, c), Vec::new())));
+            queue.extend(lists.races.iter().map(|r| (start(&r.id, theme0, class0), Vec::new())));
+            queue.extend(lists.themes.iter().map(|t| (start(race0, &t.id, class0), Vec::new())));
+
+            // Each (slot, option) is branched once, from the first build that offers it.
+            let mut tried: BTreeSet<(String, String)> = BTreeSet::new();
+            let mut sites: BTreeMap<String, Row> = BTreeMap::new();
+            let (mut builds, mut refused) = (0usize, 0usize);
+            while let Some((request, held)) = queue.pop_front() {
+                builds += 1;
+                assert!(builds <= MAX_BUILDS, "the branch walk passed {MAX_BUILDS} builds");
+                let Some((sf, found, input)) = settle_at(package, &request, &held) else {
+                    refused += 1;
+                    println!("refused\t{:?}\t{:?}\t{:?}\t{held:?}", request.race_id, request.class_id, request.picks.iter().map(|p| &p.option_id).collect::<Vec<_>>());
+                    continue;
+                };
+                let counts = pool_counts(package, &sf);
+                let dialog = crate::sf_choices::preview(package, &input);
+                let (tab_pools, tab_records) = abilities_tab(package, &input);
+                for rule in held_rules(package, &sf) {
+                    let Some(site) = site_of(rule) else { continue };
+                    if let Some(r) = classify(package, &sf, &found, &counts, &dialog, &tab_pools, rule) {
+                        sites.entry(site).or_insert(r);
+                    }
+                }
+                for slot in found.slots.iter().filter(|s| s.kind == "option") {
+                    for option in &slot.options {
+                        if tried.insert((slot.slot_id.clone(), option.id.clone())) {
+                            let mut child = request.clone();
+                            child.picks.retain(|p| p.slot_id != slot.slot_id);
+                            child.picks.push(SfPickDto { slot_id: slot.slot_id.clone(), option_id: option.id.clone() });
+                            queue.push_back((child, held.clone()));
+                        }
+                    }
+                }
+                // Each Abilities-tab member that is a choice site itself is held once, from the first build
+                // that offers it (an operative exploit's own bonus feat is read only on a build that holds it).
+                let a_site = |id: &String| package.rule(id).into_iter().chain(siblings(package, id)).any(|r| site_of(r).is_some());
+                for record in tab_records.into_iter().filter(a_site) {
+                    if tried.insert(("abilities tab".to_owned(), record.clone())) {
+                        let mut more = held.clone();
+                        more.push(record);
+                        queue.push_back((request.clone(), more));
+                    }
+                }
+            }
+
+            // Every choice site in the package that no build held (or held open): nothing offers it.
+            for rule in package.rules.values() {
+                let Some(site) = site_of(rule) else { continue };
+                sites.entry(site).or_insert_with(|| row("never offered", "no", "no", "n/a", "no", "no census build holds it open: nothing in the app offers it"));
+            }
+            for (site, r) in sites.iter_mut() {
+                let id = site.split(' ').next().unwrap_or(site);
+                (r.root, r.level) = root_of(package, &chooser_of, id);
+            }
+
+            // The per-level choices every class gives, read from the creation, level-up and choices code.
+            let mut level_rows: Vec<(String, Row)> = Vec::new();
+            for class in &lists.classes {
+                let saved_at_creation = settle(package, &start(race0, theme0, class)).is_ok_and(|(_, _, input)| !input.chosen.skill_allocations.is_empty());
+                let mut ranks = row("skill ranks", if saved_at_creation { "yes" } else { "no" }, "no", "n/a", "yes", "creation saves no ranks; the level-up adds ranks (refused over the maximum); no screen edits them after");
+                (ranks.root, ranks.level) = (format!("class {}", class.id), "1-20".to_owned());
+                level_rows.push((format!("{} skill ranks", class.id), ranks));
+            }
+            let mut feats = row("advancement feats", "yes", "yes", "yes", "yes", "the feats dialog checks prerequisites and repeats, and refuses a feat past the count (advancement, feat pools, the Custom tab's feat add)");
+            (feats.root, feats.level) = ("character level".to_owned(), "1, 3, 5, ...".to_owned());
+            level_rows.push(("character feats".to_owned(), feats));
+            let mut increases = row("ability increases", "yes", "no", "yes", "yes", "the level-up refuses an increase not due or not four different scores; no screen changes one after");
+            (increases.root, increases.level) = ("character level".to_owned(), "5, 10, 15, 20".to_owned());
+            level_rows.push(("character ability increases".to_owned(), increases));
+
+            let card_of = |r: &Row| -> Option<&'static str> {
+                GAP_CARDS.iter().find(|(key, _)| *key == r.kind).or_else(|| GAP_CARDS.iter().find(|(key, _)| *key == r.verdict())).map(|(_, card)| *card)
+            };
+            let mut verdicts: BTreeMap<&str, usize> = BTreeMap::new();
+            let mut unowned: Vec<String> = Vec::new();
+            println!("census\tsite\tkind\tgiven by\tlevel\tpick\tchange\tgate\tcount\tverdict\tcard\tnote");
+            for (site, r) in sites.iter().chain(level_rows.iter().map(|(s, r)| (s, r))) {
+                let verdict = r.verdict();
+                *verdicts.entry(verdict).or_default() += 1;
+                let card = if NOT_GAPS.contains(&verdict) { Some("-") } else { card_of(r) };
+                if card.is_none() {
+                    unowned.push(format!("{site}: {verdict}"));
+                }
+                println!(
+                    "census\t{site}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{verdict}\t{}\t{}",
+                    r.kind, r.root, r.level, r.pick, r.change, r.gate, r.count, card.unwrap_or("NONE"), r.note
+                );
+            }
+            println!("builds\t{builds}\trefused\t{refused}\tsites\t{}", sites.len() + level_rows.len());
+            for (verdict, n) in &verdicts {
+                println!("verdict\t{verdict}\t{n}");
+            }
+            assert!(builds > refused, "every census build was refused");
+            assert!(unowned.is_empty(), "{} gap(s) name no card: {unowned:#?}", unowned.len());
+        }
     }
 }

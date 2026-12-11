@@ -1,0 +1,16 @@
+run_tests.sh: running on guest test-01 at a5c98b5865735aaec10c389e9e141f1dc024b348 plus the uncommitted tree
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc45-systems/debug/deps/codex_desktop-56996621afa6d3ad)
+test result: ok. 1332 passed; 0 failed; 230 ignored; 0 measured; 0 filtered out; finished in 214.98s
+     Running tests/build_script_git_head.rs (/home/ubuntu/cargo-target/stc45-systems/debug/deps/build_script_git_head-f5a79cdd1aa35f75)
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/every_character_root_writer_mirrors.rs (/home/ubuntu/cargo-target/stc45-systems/debug/deps/every_character_root_writer_mirrors-91bb8caa6e875123)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/market_counts.rs (/home/ubuntu/cargo-target/stc45-systems/debug/deps/market_counts-b66954326ec08046)
+test result: ok. 118 passed; 0 failed; 25 ignored; 0 measured; 0 filtered out; finished in 13.77s
+     Running tests/market_price_census.rs (/home/ubuntu/cargo-target/stc45-systems/debug/deps/market_price_census-d4bf13c15d44be21)
+test result: ok. 120 passed; 0 failed; 25 ignored; 0 measured; 0 filtered out; finished in 15.17s
+     Running tests/old_save_loads_unchanged.rs (/home/ubuntu/cargo-target/stc45-systems/debug/deps/old_save_loads_unchanged-fa07eacd4f800754)
+test old_save_loads_unchanged ... ok
+test old_save_has_no_ability_selections_and_a_new_one_round_trips ... ok
+     Running tests/packaged_resources.rs (/home/ubuntu/cargo-target/stc45-systems/debug/deps/packaged_resources-e65a6288d879ed83)
+test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s

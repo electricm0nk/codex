@@ -1,0 +1,9 @@
+$ test "$(awk ... | awk END{print NR})" = 0
+exit 1
+count: 11
+$ python3 scripts/damage_ability_census.py --check | awk /open: the attack ability/ | count
+rules: 68; unclassified: 0
+rules: 68; unclassified: 0
+11
+rules: 68; unclassified: 0
+11

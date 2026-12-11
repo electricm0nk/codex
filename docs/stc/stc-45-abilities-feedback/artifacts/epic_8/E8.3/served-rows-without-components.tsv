@@ -1,0 +1,37 @@
+book	spell_key	lst_line_kind	pcgen_line_has_comps	pcgen_line
+APG	Fester	no-lst-line	no	no PCGen line
+APG	Fester (Mass)	mod	no	$PCGEN_CORPUS_ROOT/pathfinder/paizo/roleplaying_game/advanced_players_guide/apg_spells.lst:1945
+APG	Fiery Body	mod	no	$PCGEN_CORPUS_ROOT/pathfinder/paizo/roleplaying_game/advanced_players_guide/apg_spells.lst:1945
+APG	Shared Wrath	base	no	$PCGEN_CORPUS_ROOT/pathfinder/paizo/roleplaying_game/advanced_players_guide/apg_spells.lst:218
+APG	Transmute Potion to Poison	mod	no	$PCGEN_CORPUS_ROOT/pathfinder/paizo/roleplaying_game/advanced_players_guide/apg_spells.lst:2094
+APG	Wall of Thorms	base	no	$PCGEN_CORPUS_ROOT/pathfinder/paizo/roleplaying_game/advanced_players_guide/apg_spells.lst:1555
+APG	Heroic Fortune	no-lst-line	no	no PCGen line
+APG	Heroic Fortune (Mass)	no-lst-line	no	no PCGen line
+APG	Malediction	no-lst-line	no	no PCGen line
+APG	Severed Fate	no-lst-line	no	no PCGen line
+APG	Unravel Destiny	no-lst-line	no	no PCGen line
+UM	Fickle Winds	base	no	$PCGEN_CORPUS_ROOT/pathfinder/paizo/roleplaying_game/ultimate_magic/um_spells.lst:98
+UM	Masterpiece (At the Heart of It All)	base	no	$PCGEN_CORPUS_ROOT/pathfinder/paizo/roleplaying_game/ultimate_magic/um_spells.lst:256
+UM	Masterpiece (Cat-Step)	base	no	$PCGEN_CORPUS_ROOT/pathfinder/paizo/roleplaying_game/ultimate_magic/um_spells.lst:257
+UM	Masterpiece (Dance of 23 Steps)	base	no	$PCGEN_CORPUS_ROOT/pathfinder/paizo/roleplaying_game/ultimate_magic/um_spells.lst:258
+UM	Masterpiece (Depths of the Mountain)	base	no	$PCGEN_CORPUS_ROOT/pathfinder/paizo/roleplaying_game/ultimate_magic/um_spells.lst:259
+UM	Masterpiece (Dumbshow of Gorroc)	base	no	$PCGEN_CORPUS_ROOT/pathfinder/paizo/roleplaying_game/ultimate_magic/um_spells.lst:260
+UM	Masterpiece (House of Imaginary Walls)	base	no	$PCGEN_CORPUS_ROOT/pathfinder/paizo/roleplaying_game/ultimate_magic/um_spells.lst:261
+UM	Masterpiece (Legato Piece on the Infernal Bargain)	base	no	$PCGEN_CORPUS_ROOT/pathfinder/paizo/roleplaying_game/ultimate_magic/um_spells.lst:262
+UM	Masterpiece (Lullaby of Ember the Ancient)	base	no	$PCGEN_CORPUS_ROOT/pathfinder/paizo/roleplaying_game/ultimate_magic/um_spells.lst:263
+UM	Masterpiece (Minuet of the Midnight Ivy)	base	no	$PCGEN_CORPUS_ROOT/pathfinder/paizo/roleplaying_game/ultimate_magic/um_spells.lst:264
+UM	Masterpiece (Quickening Pulse)	base	no	$PCGEN_CORPUS_ROOT/pathfinder/paizo/roleplaying_game/ultimate_magic/um_spells.lst:265
+UM	Masterpiece (Requiem of the Fallen Priest-King)	base	no	$PCGEN_CORPUS_ROOT/pathfinder/paizo/roleplaying_game/ultimate_magic/um_spells.lst:266
+UM	Masterpiece (Stone Face)	base	no	$PCGEN_CORPUS_ROOT/pathfinder/paizo/roleplaying_game/ultimate_magic/um_spells.lst:267
+UM	Masterpiece (Toccata and Fugue of the Danse Macabre)	base	no	$PCGEN_CORPUS_ROOT/pathfinder/paizo/roleplaying_game/ultimate_magic/um_spells.lst:268
+UM	Masterpiece (Triple Time)	base	no	$PCGEN_CORPUS_ROOT/pathfinder/paizo/roleplaying_game/ultimate_magic/um_spells.lst:269
+UM	Masterpiece (Winds of the Five Heavens)	base	no	$PCGEN_CORPUS_ROOT/pathfinder/paizo/roleplaying_game/ultimate_magic/um_spells.lst:270
+UW	Delectable Flesh	base	no	$PCGEN_CORPUS_ROOT/pathfinder/paizo/roleplaying_game/ultimate_wilderness/uw_spells.lst:128
+B1	Ethereal Jaunt ~ Cauchemar Nightmare	base	no	$PCGEN_CORPUS_ROOT/pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:11
+B1	Plane Shift ~ Nightmare	base	no	$PCGEN_CORPUS_ROOT/pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:17
+B1	Quickened Suggestion	base	no	$PCGEN_CORPUS_ROOT/pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:22
+B1	Quickened Wall of Fire	base	no	$PCGEN_CORPUS_ROOT/pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:24
+B1	Mothman Spell ~ Agent of Fate	base	no	$PCGEN_CORPUS_ROOT/pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:61
+B1	Keketar Spell ~ Reshape Reality	base	no	$PCGEN_CORPUS_ROOT/pathfinder/paizo/roleplaying_game/core_essentials/ce_spells.lst:92
+BOTD1	Greater Teleport (Self Plus 50 Lbs. Of Objects Only)	copy	no	$PCGEN_CORPUS_ROOT/pathfinder/paizo/campaign_setting/book_of_the_damned_volume_1/botd1_spells.lst:16
+MYTHIC	Elemental Body IIIMOD	base	no	$PCGEN_CORPUS_ROOT/pathfinder/paizo/roleplaying_game/mythic_adventures/ma_spells.lst:98

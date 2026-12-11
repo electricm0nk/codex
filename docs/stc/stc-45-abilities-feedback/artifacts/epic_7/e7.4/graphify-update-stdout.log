@@ -1,0 +1,11 @@
+[graphify-update] receipts.md: /home/ubuntu/workspace/repos/codex/.worktrees/stc45-main/docs/stc/stc-45-abilities-feedback/receipts.md
+[graphify-update] repo root: /home/ubuntu/workspace/repos/codex/.worktrees/stc45-main
+[graphify-update] working tree: clean
+[graphify-update] branch: 538c65ec9348bf0ef8a1e58347d8d07361f233e1 (538c65ec)
+[graphify-update] integration target: develop
+[graphify-update] graphify CLI: /home/ubuntu/.local/bin/graphify
+[graphify-update] invocation: /home/ubuntu/.local/bin/graphify cluster-only /home/ubuntu/workspace/repos/codex/.worktrees/stc45-main --budget 500000 --exclude node_modules,target,dist,build,.git,out,dist-ssr,.next,coverage
+[graphify-update] graphify exit=1, elapsed=0.2s, outcome=failed
+[graphify-update] log written: graphify-out/.truth-up-run-2026-12-06T11:25:36Z.log
+[graphify-update] appended receipt to /home/ubuntu/workspace/repos/codex/.worktrees/stc45-main/docs/stc/stc-45-abilities-feedback/receipts.md
+[graphify-update] graphify update complete (with failure receipt; pipeline continues per operator directive)

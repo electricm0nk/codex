@@ -137,7 +137,7 @@ pub fn load_equipment_corpus<'a>(roots: &[BookCorpusRoot<'_>]) -> SourcePackageC
 /// Loads every spell record from every given book's corpus directory into
 /// one `SourcePackageContent`, the spell-side sibling of
 /// [`load_equipment_corpus`] above (SD28-E14-F1: closes the observation gap
-/// `docs/release/SD-28-ultimate-book-content-ingestion/epic-breakdown.md`
+/// `docs/stc/stc-28-ultimate-book-content-ingestion/epic-breakdown.md`
 /// names for `Kind::Spell` -- there was no probe reading a spell's real
 /// on-disk record at all before this).
 ///
@@ -316,7 +316,7 @@ pub fn load_sheet_rules_filtered(dir: &Path, keep: &dyn Fn(&str, &str) -> bool) 
     // 369 more than the loaded package ever held before this loop started checking). Every
     // write is checked against what is already in the map BEFORE it overwrites, so a
     // collision becomes a named, loud `DuplicateRuleId` diagnostic naming the exact id and
-    // the file that lost -- never a silent shadow (`docs/release/SD-36-consolidation/
+    // the file that lost -- never a silent shadow (`docs/stc/stc-36-consolidation/
     // artifacts/epic-f/stage4/rule-gap-receipt.md`).
     for (path, parsed) in rule_paths.iter().zip(parse_all::<Vec<SheetRule>>(&rule_paths)) {
         match parsed {
@@ -744,9 +744,9 @@ mod tests {
     }
 
     /// SD-36 Epic F1 rule-gap investigation
-    /// (`docs/release/SD-36-consolidation/artifacts/epic-f/stage4/rule-gap-receipt.md`,
+    /// (`docs/stc/stc-36-consolidation/artifacts/epic-f/stage4/rule-gap-receipt.md`,
     /// closed by stage 5's population run,
-    /// `docs/release/SD-36-consolidation/artifacts/epic-f/stage5/population-receipt.md`):
+    /// `docs/stc/stc-36-consolidation/artifacts/epic-f/stage5/population-receipt.md`):
     /// `data/sheet_rules/_report.json`'s `rules_written` -- the converter's own count of
     /// `SheetRule` JSON entries it wrote -- must equal the loaded package's rule count
     /// exactly, with ZERO [`DuplicateRuleId`](crate::rules_core::source_content::

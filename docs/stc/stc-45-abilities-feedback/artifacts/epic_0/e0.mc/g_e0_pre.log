@@ -1,0 +1,74 @@
+$ python3 -m pytest scripts/tests/test_wait_for.py -q
+/usr/bin/python3: No module named pytest
+exit=1
+$ python3 -m unittest scripts.tests.test_wait_for scripts.tests.test_test_timing
+................
+----------------------------------------------------------------------
+Ran 16 tests in 6.851s
+
+OK
+exit=0
+$ python3 -m unittest scripts/tests/test_book_census.py scripts/tests/test_class_spell_census.py scripts/tests/test_pcg_line_census.py scripts/tests/test_equipment_name_census.py scripts/tests/test_files_you_own.py
+.............................no tracked file mentions 'no_such_symbol_anywhere'
+..
+----------------------------------------------------------------------
+Ran 31 tests in 13.911s
+
+OK
+ui-smoke (0)
+registrations (0)
+boundary (0)
+producers (0)
+tests (0)
+callers (0)
+docs (0)
+total files: 0
+exit=0
+$ awk '/agent\(/ && !/model:/' docs/stc/stc-45-abilities-feedback/artifacts/cycle_0/workflow.js | awk 'END{print NR" lines"; exit NR>0}'
+0 lines
+exit=0
+$ python3 scripts/book_census.py --check
+rows=186 pcc_total=339 difference=153 (extra .pcc inside book folders=150, .pcc outside any book folder=3) our_folders=37 mapped_rows=38
+exit=0
+$ python3 scripts/book_census.py --check --output docs/stc/stc-45-abilities-feedback/artifacts/epic_0/book-census.tsv
+rows=186 pcc_total=339 difference=153 (extra .pcc inside book folders=150, .pcc outside any book folder=3) our_folders=37 mapped_rows=38
+exit=0
+$ python3 scripts/class_spell_census.py --out docs/stc/stc-45-abilities-feedback/artifacts/epic_0/class-spell-lists.tsv --check
+classes_grants=18713
+classes_groups_unparsed=115
+clear_tokens_not_replayed=421
+spelllevel_grants=6911
+spelllevel_groups_skipped=14
+rows=61733
+current: docs/stc/stc-45-abilities-feedback/artifacts/epic_0/class-spell-lists.tsv
+exit=0
+$ python3 scripts/pcg_line_census.py --check
+FAIL: 11 custom-wrong rows: AUTOSORTGEAR, CHARACTERASSET, CHARACTERBIO, CHARACTERCOMP, CHARACTERDESC, CHARACTERDMNOTES, CHARACTERMAGIC, DOMAIN, LANGUAGE, NOTE, TABNAME
+rows=89 lines=6775 oracle_files=48 (refused 2) sample_files=not read right=56 custom-wrong=11 custom-right=22 dropped=0
+exit=1
+$ python3 scripts/pcg_line_census.py --check --output docs/stc/stc-45-abilities-feedback/artifacts/epic_0/pcg-line-routing.tsv
+FAIL: 11 custom-wrong rows: AUTOSORTGEAR, CHARACTERASSET, CHARACTERBIO, CHARACTERCOMP, CHARACTERDESC, CHARACTERDMNOTES, CHARACTERMAGIC, DOMAIN, LANGUAGE, NOTE, TABNAME
+rows=89 lines=6775 oracle_files=48 (refused 2) sample_files=not read right=56 custom-wrong=11 custom-right=22 dropped=0
+exit=1
+$ python3 scripts/equipment_name_census.py --check
+FAIL: list (a) has 1780 rows; list (b) has 1 `in our data, not matched` lines
+list (a): 1780 rows of 8119 catalog rows served (copy-base-name=1355 outputname-placeholder=111 key-as-name=314 case-only=0 other=0); not judged: pi-neutral=75 no-PCGen-record=2; right=6262
+list (b): 55 lines not matched of 234 EQUIPNAME lines (oracle 234, sample not read; files read 46, refused 2) in 47 rows: in our data, not matched=1 in PCGen, not in our data=28 natural attack=18 not in PCGen=8; matched=153 in our data, matched to its base=0 matched to a base record=0 0 copies: not looked up=0 Starfinder: another catalog=26
+exit=1
+$ python3 scripts/equipment_name_census.py --check --out-dir docs/stc/stc-45-abilities-feedback/artifacts/epic_0
+FAIL: list (a) has 1780 rows; list (b) has 1 `in our data, not matched` lines
+list (a): 1780 rows of 8119 catalog rows served (copy-base-name=1355 outputname-placeholder=111 key-as-name=314 case-only=0 other=0); not judged: pi-neutral=75 no-PCGen-record=2; right=6262
+list (b): 55 lines not matched of 234 EQUIPNAME lines (oracle 234, sample not read; files read 46, refused 2) in 47 rows: in our data, not matched=1 in PCGen, not in our data=28 natural attack=18 not in PCGen=8; matched=153 in our data, matched to its base=0 matched to a base record=0 0 copies: not looked up=0 Starfinder: another catalog=26
+exit=1
+$ test -s docs/stc/stc-45-abilities-feedback/artifacts/epic_0/class-spell-lists.tsv
+exit=0
+$ test -s docs/stc/stc-45-abilities-feedback/artifacts/epic_0/multiclass-members.tsv
+exit=0
+$ test -s docs/stc/stc-45-abilities-feedback/artifacts/epic_0/pcg-line-routing.tsv
+exit=0
+$ test -s docs/stc/stc-45-abilities-feedback/artifacts/epic_0/equipment-names.tsv
+exit=0
+$ test -s docs/stc/stc-45-abilities-feedback/artifacts/epic_0/book-census.tsv
+exit=0
+$ test -s docs/stc/stc-45-abilities-feedback/artifacts/epic_0/run-plan.md
+exit=0

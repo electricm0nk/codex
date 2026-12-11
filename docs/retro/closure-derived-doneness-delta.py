@@ -2,7 +2,7 @@
 """Recompute the dashboard's `done` count at arbitrary git revisions.
 
 Answers a question no existing tool in this repo answers: *did a commit move
-`done`, and which kinds moved?* `docs/release/SD-32-instrument-coverage-and-
+`done`, and which kinds moved?* `docs/stc/stc-32-instrument-coverage-and-
 consumer-wiring/artifacts/derive-movable-mass.py` transcribes the same verdict
 table but only ever reads the working-tree inventory, so it cannot attribute a
 movement to a commit.

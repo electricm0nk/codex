@@ -65,7 +65,7 @@
 //! count is in `data/corpus/advanced_race_guide/LICENSE.json` (649 records as
 //! of SD-29 Epic 7 round 9, which added the book's 14 companion records to the
 //! 635 it carried before; the artifact states the number and
-//! `tests/sd27_book_license_record_counts.rs` derives it from the files on
+//! `tests/corpus_catalogs/corpus_license_counts_match_records_on_disk.rs` derives it from the files on
 //! disk, so neither this comment nor that field is the source of truth), and
 //! every one of
 //! ARG's 153 *alternate* traits reaches the player through
@@ -81,7 +81,7 @@
 //! `resolve_race_alternate_selection`'s applied rows, which
 //! AlternateTraitPicker.tsx renders — the menu is still `Default | Alternate`,
 //! and it was never the only surface. See `reach_gate::race_traits_reach` and
-//! `tests/sd27_ability_automatic_granted_race_traits.rs`.
+//! `tests/race_rules/race_traits_granted_by_an_alternate_appear_only_when_chosen.rs`.
 //!
 //! **Sketch-only boundary (per `cycles/5_1.md`):** exactly four fields —
 //! `book_id`, `status`, `last_ingested_at`, `content_kind_counts`. SD-26
@@ -1333,8 +1333,8 @@ mod tests {
         // reader has to infer from an absence.
         assert!(
             !arg_book.content_kind_counts.contains_key("race_traits"),
-            "ARG's 283 racial-trait records (156 -> 201 by SD-31 Epic 1-F2, 2026-08-15; \
-             201 -> 259 by SD-31-E6-F4-002; 259 -> 283 by SD-31-E6-F4-003, both 2026-08-16) \
+            "ARG's 283 racial-trait records (156 -> 201 by the 2026-08-15 race batch, 2026-08-15; \
+ 201 -> 259; 259 -> 283, both 2026-08-16) \
              are corpus-JSON-only; see the module doc for why they are accounted for in \
              LICENSE.json rather than here"
         );
@@ -1635,19 +1635,19 @@ mod tests {
             races("advanced_race_guide"),
             Some(12),
             "ARG's own 12-race total: the 6-race batch (Catfolk, Kitsune, Ratfolk, Strix, \
-             Suli, Wayang; SD-31-E6-F4-002, 2026-08-16) -- ARG no longer declares zero races \
-             of its own (superseding `decisions.md §25.2`'s premise) -- plus SD31-E6-F4-004's \
+ Suli, Wayang; 2026-08-16) -- ARG no longer declares zero races \
+ of its own (superseding `decisions.md §25.2`'s premise) -- plus the \
              4-race follow-on (Gillman, Nagaji, Vanara, Vishkanya; 2026-08-17) plus \
-             SD31-E6-F4-007's 2-race follow-on (Changeling, Samsaran; 2026-08-17), closing \
+ 2-race follow-on (Changeling, Samsaran; 2026-08-17), closing \
              `arg_races.lst`'s full 37-row playable-race roster"
         );
         assert_eq!(
             races("bestiary_2"),
             Some(7),
-            "Bestiary 2's seven races: the original six (SD-31 Epic 1-F2, 2026-08-15) -- the \
+            "Bestiary 2's seven races: the original six (2026-08-15) -- the \
              first race batch this panel has reported since Bestiary 1's, and proof the \
              `diagnostic_book_id(\"B2\")` mapping this batch added actually attaches the \
-             count to the right book row -- plus Dhampir (SD-32 card-11 T2b lane, 2026-08-23)"
+ count to the right book row -- plus Dhampir (the race-onboarding lane, 2026-08-23)"
         );
     }
 
@@ -1673,13 +1673,13 @@ mod tests {
         assert_eq!(
             panel_total, 39,
             "39 in-scope races today: CRB's 7 plus Bestiary 1's 11 plus Bestiary 2's 7 (the \
-             original 6, SD-31 Epic 1-F2, 2026-08-15, plus Dhampir, SD-32 card-11 T2b lane, \
+             original 6, the 2026-08-15 race batch, 2026-08-15, plus Dhampir, the race-onboarding lane, \
              2026-08-23) plus Bestiary 5's 1 (Skinwalker follow-on batch, \
-             2026-08-15) plus Advanced Race Guide's 12 (SD-31-E6-F4-002, 2026-08-16: Catfolk, \
-             Kitsune, Ratfolk, Strix, Suli, Wayang; SD31-E6-F4-004, 2026-08-17: Gillman, \
-             Nagaji, Vanara, Vishkanya; SD31-E6-F4-007, 2026-08-17: Changeling, Samsaran -- \
+ 2026-08-15) plus Advanced Race Guide's 12 (2026-08-16: Catfolk, \
+ Kitsune, Ratfolk, Strix, Suli, Wayang; 2026-08-17: Gillman, \
+ Nagaji, Vanara, Vishkanya; 2026-08-17: Changeling, Samsaran -- \
              closing `arg_races.lst`'s full 37-row playable-race roster) plus Bestiary 6's 1 \
-             (Rougarou, SD-31 wave-24, 2026-08-20)"
+ (Rougarou, 2026-08-20)"
         );
     }
 

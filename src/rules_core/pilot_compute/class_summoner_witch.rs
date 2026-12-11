@@ -2492,7 +2492,7 @@ pub(super) fn ground_or_block_warpriest_class_features(
                 .to_owned()
         } else {
             "This chosen Blessing type's own minor/major power content beyond the single \
-                 generically-resolved magnitude above (SD-36 Epic E PC4-1) remains unmodeled: \
+ generically-resolved magnitude above (PC4-1) remains unmodeled: \
                  the generic pass grounds one real per-member formula or bonus value, never \
                  the type's full minor-then-major power progression. This does not block an \
                  otherwise-valid posture for this Blessing choice"

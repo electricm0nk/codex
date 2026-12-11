@@ -1,0 +1,3 @@
+run_tests.sh: running on guest test-02 at 9a0e3a2fca02d343fb0d125fd8234e69b646e4c5 plus the uncommitted tree
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 3315 filtered out; finished in 2.83s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 1548 filtered out; finished in 15.03s

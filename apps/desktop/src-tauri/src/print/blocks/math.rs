@@ -1,6 +1,7 @@
 //! Show the math (operator ruling R4, `decisions.md §19`): for every computed number the sheet
 //! printed, the engine's own rows behind it, verbatim; `(no derivation recorded)` where the
-//! engine recorded none. It prints the existing explanations, never a new derivation.
+//! engine recorded none. It prints the existing explanations, never a new derivation. A Custom tab
+//! grant prints as a step of the number it changed (E2.7): its amount and its note.
 
 use super::SheetSources;
 use crate::print::model::{SheetBlock, SheetRow};

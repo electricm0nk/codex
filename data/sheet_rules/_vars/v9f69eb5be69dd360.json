@@ -1,0 +1,1 @@
+{"var":"v9f69eb5be69dd360","label":"FSEPhandler","declared_by":["ultimate_psionics:ability:nightmare_constructor_fear_surge"],"contributions":[{"rule_id":"ultimate_psionics:ability:nightmare_constructor_fear_surge","expr":{"Var":"v9075bf6f24b3c40a"},"when":{"Situational":{"text":"when active"}}}],"provenance":{}}

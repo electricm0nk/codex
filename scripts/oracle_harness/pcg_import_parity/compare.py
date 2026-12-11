@@ -10,6 +10,10 @@ fix or to explain (why, decision), and every ledger row that explains nothing (s
     PCG_PARITY_OUT=/tmp/pcgp cargo test --locked --test pcg_import_parity   # in crates/codex-ingest
     python3 scripts/oracle_harness/pcg_import_parity/compare.py /tmp/pcgp [--ledger <explained.tsv>]
 
+Since STC-45 E1.2 the ledger holds operator rulings only (`why` = `ruled`), and a difference no ruling
+covers is a row of tests/fixtures/pcg_characters/differences-import.tsv, which the test itself writes
+to <dir>/differences-import.tsv; this script stays as the per-build view of those rows.
+
 Exit 1 when anything is unexplained or stale. The matching rule is the test's: a ledger field ending
 `*` covers every field with that prefix; a `*` value matches any value.
 """

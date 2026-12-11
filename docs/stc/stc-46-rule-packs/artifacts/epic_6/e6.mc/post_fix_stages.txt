@@ -1,0 +1,10 @@
+# scripts/run_tests.sh -- bash scripts/verify.sh --local --only frontend-install --only frontend-test --only frontend-typecheck --only test-inventory --only name-terms --only package-name-guard --only doc-links
+# guest test-02, tree 1ef6c8e958 plus this card's uncommitted docs, receipt and evidence (door result 20261209T163921Z-1368229, exit 0)
+    PASS  frontend-install  (node_modules present)
+    PASS  frontend-test  (236/236 files)
+    PASS  frontend-typecheck  (tsc --noEmit clean)
+    PASS  test-inventory  (10 selftest cases; ok: 1401 units = 1401 inventory rows)
+    PASS  name-terms  (name-terms: 5 of 5 folders present, 106 files scanned, 0 hits)
+    PASS  package-name-guard  (no class rose above the baseline)
+    PASS  doc-links  (0 broken relative links in docs/**/*.md)
+RESULT: PASS

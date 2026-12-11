@@ -1,0 +1,1 @@
+{"var":"vcedd28a8b1ddddef","label":"Saurian Champion Mount Bonuses","declared_by":["ultimate_wilderness:class_feature:saurian_champion_dinosaur_mount"],"contributions":[{"rule_id":"ultimate_wilderness:class_feature:saurian_champion_dinosaur_mount","expr":{"Const":1},"when":"Always"}],"provenance":{}}

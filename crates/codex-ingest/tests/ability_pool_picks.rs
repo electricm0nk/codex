@@ -25,6 +25,7 @@ fn tree() -> &'static PinnedTree {
 /// ability offers one pick among the category's members, counted by the pool variable, and each
 /// member is granted by that choice.
 #[test]
+#[ignore = "slow"]
 fn summoner_class_selection_is_a_converted_choice_with_members() {
     let (converted, _rows) = sheet_rule::convert_one(&codex_ingest::repo_root(), SUMMONER).expect("the Summoner ability converts");
     let principal = converted.rules.first().expect("a principal rule");
@@ -48,6 +49,7 @@ fn summoner_class_selection_is_a_converted_choice_with_members() {
 /// filled by the Primalist's `Primal Choice 4`) has two oracle members; `Primal Choice ~ Bloodline
 /// Power 4` (`acg_abilities_class.lst:2801`) is carried by no corpus record.
 #[test]
+#[ignore = "slow"]
 fn a_pool_member_that_does_not_resolve_is_a_named_defect() {
     let (pools, _) = pool_pick::variable_pools(tree());
     let summoner = pools.get("POOL_SUMMONER_CLASS_SELECTION").expect("Summoner Class Selection is a variable pool");

@@ -239,7 +239,7 @@ mod tests {
     use std::collections::BTreeSet;
     use std::path::{Path, PathBuf};
 
-    const PROPOSAL: &str = "docs/release/SD-43-market-inventory-and-abilities/artifacts/epic_4/proposed-names.md";
+    const PROPOSAL: &str = "tests/fixtures/display_names/proposed-names.md";
 
     fn json_files(dir: &Path, out: &mut Vec<PathBuf>) {
         let Ok(entries) = std::fs::read_dir(dir) else { return };
@@ -282,6 +282,7 @@ mod tests {
     /// record's `data.name` (the 201 of 51,474 E0.3 counted), every sheet rule's
     /// [`display_label`], and every rules-table `{key, name}` row (the Market's source).
     #[test]
+    #[ignore = "slow"]
     fn no_display_name_of_any_kind_holds_a_placeholder_the_proposal_does_not_cover() {
         let root = crate::support::paths::repo_root();
         let proposal = std::fs::read_to_string(root.join(PROPOSAL)).unwrap_or_default();

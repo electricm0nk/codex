@@ -1,0 +1,1 @@
+cargo clippy --locked --tests (apps/desktop/src-tauri) at 0663061c36's tree: no warning or error line

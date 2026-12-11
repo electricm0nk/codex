@@ -1,0 +1,24 @@
+sub_cause	path	old	new	count
+S	apps/desktop/src-tauri/src/character_hub.rs	RAISED 181 -> 258,, 2026-08-17	RAISED 181 -> 258, 2026-08-17	1
+S	apps/desktop/src-tauri/src/character_hub.rs	RAISED 137 -> 181,, 2026-08-16	RAISED 137 -> 181, 2026-08-16	1
+S	apps/desktop/src-tauri/src/corpus_ingest_diagnostic.rs	`decisions.md §25.2`'s premise) -- plus \	`decisions.md §25.2`'s premise) -- plus the \	1
+S	apps/desktop/src-tauri/src/corpus_ingest_diagnostic.rs	plus Dhampir (lane, 2026-08-23)	plus Dhampir (the race-onboarding lane, 2026-08-23)	1
+S	apps/desktop/src/boundary/loadUpdateAction.ts	reason: `${formatError(cause)}`,	reason: `Update-action command failed: ${formatError(cause)}`,	1
+S	apps/desktop/src/characterHub/raceCreationCoverage.test.ts	re:(?<=by )own 	ARG\\'s own 	4
+S	apps/desktop/src/characterHub/raceCreationCoverage.test.ts	re:^(\s*')own 	\1ARG\\'s own 	1
+S	crates/codex-ingest/src/bin/gen_core_rulebook_cache.rs	.CLEAR sentinel (fix)"	.CLEAR sentinel (fixed by the web second-source pass)"	1
+S	crates/codex-ingest/src/bin/ingest_apg_race_traits.rs	re:(?<=by )own 	ARG's own 	3
+S	crates/codex-ingest/src/bin/ingest_apg_race_traits.rs	re:^(\s*)own 	\1ARG's own 	2
+S	crates/codex-ingest/src/bin/ingest_race_traits.rs	"{added} is batch and must be in scope"	"{added} is in its race batch and must be in scope"	2
+S	crates/codex-ingest/src/bin/ingest_race_traits.rs	Samsaran, -- closing	Samsaran -- closing	1
+S	crates/codex-ingest/tests/feat_gap_tables.rs	Mythic Adventures (, 358 raw minus	Mythic Adventures (358 raw minus	1
+S	crates/codex-ingest/tests/feat_gap_tables.rs	twins excluded by) +	twins excluded) +	1
+S	crates/codex-ingest/tests/lst_race_and_ability_parser.rs	"diagnostic must classify as got {:?}",	"diagnostic must classify as a race/ability diagnostic, got {:?}",	1
+S	scripts/derive_monster_sla_spell_level_fixtures.py	        " and inventing one would be fabrication.	        "and inventing one would be fabrication.	1
+S	scripts/transcribe_monster_tables.py	despite this (, `§58.3`'s own deferred	despite this (`§58.3`'s own deferred	1
+S	scripts/wave_ledger.py	(default: cut)")	(default: the package cut date)")	1
+S	src/rules_core/pilot_compute/class_oracle.rs	grounded wired through the new	grounded, wired through the new	1
+S	src/rules_core/pilot_compute/class_ultimate_combat.rs	-- own new wiring	-- its own new wiring	2
+S	src/rules_core/pilot_compute/class_ultimate_combat.rs	Uncanny Dodge -- own \	Uncanny Dodge -- its own \	1
+S	tests/race_rules/alternate_racial_traits_change_computed_values.rs	re:(?<=by )own 	ARG's own 	6
+S	tests/race_rules/alternate_racial_traits_change_computed_values.rs	re:^(\s*)own 	\1ARG's own 	3

@@ -10,7 +10,7 @@
     "raw_tokens": [
       {
         "key": "KEY",
-        "value": "[redacted PI]"
+        "value": "Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_315)"
       },
       {
         "key": "NAMEISPI",
@@ -22,11 +22,11 @@
       },
       {
         "key": "TYPE",
-        "value": "[redacted PI]"
+        "value": "Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_315).SpecialQuality.Extraordinary"
       },
       {
         "key": "!PREABILITY",
-        "value": "[redacted PI]"
+        "value": "1,CATEGORY=Special Ability,Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_315)"
       },
       {
         "key": "DESCISPI",

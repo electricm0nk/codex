@@ -30,7 +30,7 @@
 //! So this is a **move, not a removal** (`decisions.md` §11: the converter
 //! side is KEPT and reused for Starfinder). The relocation is generated and
 //! checked by
-//! `docs/release/SD-35-corpus-sheet-completion/artifacts/epic-6-pcgen-exit/AT-35-E6-003-SWEEP_cycle6_relocate_um_effect_tokens.py`,
+//! `docs/stc/stc-35-corpus-sheet-completion/artifacts/epic-6-pcgen-exit/AT-35-E6-003-SWEEP_cycle6_relocate_um_effect_tokens.py`,
 //! whose `--check` mode re-reads both sides and fails unless every token
 //! string survives byte for byte.
 //!

@@ -1,6 +1,6 @@
 //! Price census of the Market (SD-41 E1.8, `decisions.md §26`): every row `list_market` serves
 //! whose price is missing, zero or negative, by book and category, each with the converter cause
-//! that left it so. Writes `docs/release/SD-41-gear-and-equipment-sets/artifacts/epic_1/E1.8/
+//! that left it so. Writes `docs/stc/stc-41-gear-and-equipment-sets/artifacts/epic_1/E1.8/
 //! market-prices.json`; E1.9 fixes the converter classes, E1.11 looks up what is left.
 //!
 //! This crate is a binary with no lib target, so the catalog modules are compiled into this test
@@ -58,7 +58,7 @@ fn repo_root() -> PathBuf {
 /// eqmods' cost kinds. The classifier reads the converted record's ingest tokens, so it lives
 /// tool side (`decisions.md §17`); this test reads only its verdicts.
 fn corpus_price_causes(root: &Path) -> HashMap<String, Value> {
-    let path = root.join("docs/release/SD-41-gear-and-equipment-sets/artifacts/epic_1/E1.8/corpus-price-causes.json");
+    let path = root.join("tests/fixtures/market/corpus-price-causes.json");
     let text = std::fs::read_to_string(&path).unwrap_or_else(|e| {
         panic!("{}: {e}; run `cargo run --locked -p codex-ingest --bin settle_equipment_prices` from the repo root", path.display())
     });
@@ -187,6 +187,11 @@ fn market_price_census() {
     assert_eq!(cause_of("Adamantine Breastplate"), None);
     assert_eq!(cause_of("Astral Armor"), Some("cost_offset_by_eqmod"));
     assert!(negative.is_empty(), "no Market row is negative after E1.9: {negative:?}");
+    // The census is a gate on its own rows: an unpriced or zero-priced row prints only if `price-unknown.json` lists it.
+    let listed = price_unknown_keys(&root);
+    let unlisted: Vec<&str> =
+        none.iter().chain(&zero).filter_map(|row| row["key"].as_str()).filter(|key| !listed.contains_key(*key)).collect();
+    assert!(unlisted.is_empty(), "{} none/zero rows are not in price-unknown.json: {unlisted:?}", unlisted.len());
 
     let counts = json!({
         "none": none.len(), "zero": zero.len(), "negative": negative.len(),
@@ -216,7 +221,8 @@ fn market_price_census() {
         "zero": zero,
         "negative": negative,
     });
-    let out = root.join("docs/release/SD-41-gear-and-equipment-sets/artifacts/epic_1/E1.8/market-prices.json");
+    // The report is a run output, not a fixture: it goes to the build folder, never into the repo.
+    let out = Path::new(env!("CARGO_TARGET_TMPDIR")).join("market-prices.json");
     std::fs::create_dir_all(out.parent().unwrap()).unwrap();
     std::fs::write(&out, serde_json::to_string_pretty(&report).unwrap() + "\n").unwrap();
     println!("market rows {market_rows:?}");

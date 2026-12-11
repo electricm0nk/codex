@@ -25,7 +25,7 @@
 use std::collections::BTreeMap;
 
 use crate::rules_core::character_input::{ActiveState, CharacterInput, EquipmentSelection};
-use crate::rules_core::damage_total::{resolve_base_damage_dice, weapon_feat_damage_row_id};
+use crate::rules_core::damage_total::{resolve_base_damage_dice, resolve_critical_multiplier, weapon_critical_threat_range, weapon_feat_damage_row_id};
 use crate::rules_core::encumbrance::{compute_encumbrance, EncumbranceComputation};
 use crate::rules_core::contract::encumbrance_size_for_race;
 use crate::rules_core::equipment_effects::{compute_equipment_effects, stand_in_record, EquipmentEffects};
@@ -35,8 +35,8 @@ use crate::rules_core::pilot_compute::{
     apply_human_ability_bonus, character_is_proficient_with, choice_selection,
     combat_maneuver_bonus, combat_maneuver_defense, compute_pilot_base_chassis,
     equipped_weapon_stat_block, feat_derived_pillar_contributions, per_weapon_combat_rows, fighter_armor_training,
-    fighter_level_in_mix, flat_footed_armor_class, touch_armor_class,
-    attack_ability_modifier_for, has_supported_class_chassis, melee_attack_ability_modifier, normalize_weapon_identity, require_active_state,
+    fighter_level_in_mix, flat_footed_armor_class, iterative_attack_rows, touch_armor_class,
+    finesse_attack_ability_modifier, has_supported_class_chassis, melee_attack_ability_modifier, normalize_weapon_identity, require_active_state,
     ArmorClassPart, ArmorClassParts, ComputationExplanation, FeatDerivedPillarContributions,
     weapon_focus_bonus_for, weapon_specialization_bonus_for, weapon_training_bonus_for,
     selected_skill_climb_is_class_skill, selected_skill_ranks,
@@ -283,6 +283,7 @@ pub fn compute_pilot_with_corpus(
         .cloned()
         .collect();
     let equipment_effects = compute_equipment_effects(&equipped, corpus);
+    base.explanations.extend(item_spell_rows(&equipped, corpus));
 
     // Carrying capacity needs the effective Strength *score* (not the
     // modifier `base` carries), and reads the unfiltered selection list --
@@ -320,6 +321,31 @@ pub fn compute_pilot_with_corpus(
             encumbrance,
         },
     }
+}
+
+/// One row per spell an item worn or held (`EquippedActive`) lets its user cast, from the item's
+/// record: `item_spell.<item>.<spell>`, its value the uses (0 at will), its detail the item, the spell,
+/// the uses and the caster level. The Spells tab's Items section reads these rows.
+pub fn item_spell_rows(equipped: &[EquipmentSelection], corpus: &SourcePackageContent) -> Vec<ComputationExplanation> {
+    let slug = |text: &str| text.chars().filter(char::is_ascii_alphanumeric).collect::<String>().to_ascii_lowercase();
+    let mut rows: Vec<ComputationExplanation> = Vec::new();
+    for selection in equipped.iter().filter(|selection| selection.active_state == ActiveState::EquippedActive) {
+        let Some(record) = equipment_converted_resolve(&selection.item_id, corpus) else { continue };
+        for spell in &record.item_spells {
+            let id = format!("item_spell.{}.{}", slug(&record.identity), slug(&spell.spell));
+            if rows.iter().any(|row| row.id == id) {
+                continue;
+            }
+            let caster_level = spell.caster_level.as_deref().map(|level| format!(", caster level {level}")).unwrap_or_default();
+            let prerequisite = if spell.prerequisite { " (the item states a prerequisite)" } else { "" };
+            rows.push(ComputationExplanation {
+                id,
+                value: i16::try_from(spell.times).unwrap_or(i16::MAX),
+                detail: format!("{}: {}, {}{caster_level}{prerequisite}", record.identity, spell.spell, spell.uses),
+            });
+        }
+    }
+    rows
 }
 
 /// v0.6 alpha swarm items 1+27 sub-task 4: real, corpus-resolved
@@ -832,26 +858,39 @@ pub fn corpus_weapon_attack_rows(
             continue;
         }
         let weapon = weapon_entry_of(key, corpus);
-        let ability = weapon.as_ref().map_or(base.ability_modifiers.strength, |weapon| {
-            attack_ability_modifier_for(input, weapon, &base.ability_modifiers)
+        let mods = &base.ability_modifiers;
+        let governing = weapon.as_ref().map_or(mods.strength, |weapon| {
+            if weapon.is_melee { finesse_attack_ability_modifier(input, weapon, mods) } else { mods.dexterity }
         });
+        // A census attack rule (Sabre Fighting, Swashbuckler Finesse ...) whose ability is the higher.
+        let table_key = weapon.as_ref().map(|weapon| weapon.key);
+        let rule = crate::rules_core::damage_total::attack_ability_rule(input, key, table_key, mods, governing);
+        let ability = rule.as_ref().map_or(governing, |(value, _)| *value);
+        let rule_detail = rule.map_or_else(String::new, |(_, words)| format!(" {words}."));
+        let applied = equipped.iter().find(|selection| selection.item_id == item.item_id).map_or(&[][..], |s| s.applied_modifiers.as_slice());
+        let training = crate::rules_core::damage_total::swashbuckler_weapon_training_attack(input, key, table_key, applied);
+        let training_term = if training == 0 { String::new() } else { format!(" + Swashbuckler Weapon Training ({training:+})") };
         let focus = weapon_focus_bonus_by_record(input, key, weapon.as_ref().map(|weapon| weapon.key));
         let (penalty, proficiency_detail) = match weapon.as_ref().and_then(|weapon| held_weapon_proficiency(input, key, weapon, corpus)) {
             Some(false) => (WEAPON_NONPROFICIENCY_ATTACK_PENALTY, ""),
             Some(true) => (0, ""),
             None => (0, " Whether this character is proficient with it is not known, so no penalty is applied."),
         };
-        let value = base.base_attack_bonus + ability + focus + penalty + size;
+        let value = base.base_attack_bonus + ability + focus + penalty + size + training;
         rows.push(ComputationExplanation {
             id,
             value,
             detail: format!(
                 "Attack bonus with the equipped {key}: base attack bonus ({:+}) + governing ability \
                  modifier ({ability:+}) + weapon feats ({focus:+}) + nonproficiency penalty ({penalty}) \
-                 + size modifier ({size:+}) = {value}.{proficiency_detail}",
+                 + size modifier ({size:+}){training_term} = {value}.{rule_detail}{proficiency_detail}",
                 base.base_attack_bonus
             ),
         });
+        let iterative = iterative_attack_rows(&normalize_weapon_identity(key), key, base.base_attack_bonus, value);
+        let attacks: Vec<i16> = iterative.iter().map(|row| row.value).collect();
+        rows.extend(iterative);
+        rows.extend(crate::rules_core::damage_total::weapon_range_and_firearm_rows(Some(corpus), key, &normalize_weapon_identity(key), &attacks));
         let damage = weapon_specialization_bonus_for(input, weapon.as_ref().map_or(key, |weapon| weapon.key));
         rows.push(ComputationExplanation {
             id: weapon_feat_damage_row_id(key),
@@ -862,6 +901,26 @@ pub fn corpus_weapon_attack_rows(
                  total: combat.weapon_damage_total.<weapon> is the total."
             ),
         });
+        // Its threat range row, as a table weapon has (`ground_per_weapon_combat_totals`).
+        let modifiers = equipped.iter().find(|selection| selection.item_id == item.item_id).map_or(&[][..], |s| s.applied_modifiers.as_slice());
+        if let Some((range, doubled_by)) = weapon_critical_threat_range(input, &item.item_id, modifiers, corpus) {
+            let (low, high) = range.critical_threat_range;
+            let multiplier = resolve_critical_multiplier(&item.item_id, corpus).map_or(String::new(), |m| format!("/x{}", m.critical_multiplier));
+            let doubling = doubled_by.map_or_else(
+                || "Neither Improved Critical nor keen applies to it, so its threat range is the record's.".to_owned(),
+                |source| format!("{source} doubles the record's threat range (once: Improved Critical and keen do not stack)."),
+            );
+            rows.push(ComputationExplanation {
+                id: format!("combat.weapon_threat_range_low.{}", normalize_weapon_identity(key)),
+                value: i16::from(low),
+                detail: format!(
+                    "Critical threat range with the equipped {key}: {low}-{high}{multiplier}. {doubling} The value is \
+                     the LOW end of the range."
+                ),
+            });
+        }
+        // Its thrown line and its Hand of the Acolyte line, beside the rows above.
+        crate::rules_core::damage_total::thrown_line_rows(input, Some(corpus), key, key, (base.base_attack_bonus, ability), mods, &mut rows);
     }
     rows
 }
@@ -903,6 +962,21 @@ pub fn weapon_size_attack_penalty(input: &CharacterInput, weapon_size: Option<cr
     let Some(wielder) = race_size_for_race_token(&input.chosen.race_id) else { return 0 };
     let weapon = weapon_size.unwrap_or(crate::rules_core::size::SizeCategory::Medium);
     -2 * ((wielder as i16) - (weapon as i16)).abs()
+}
+
+/// Whether a weapon is light in its wielder's hand (CRB Chapter 6, "Inappropriately Sized Weapons"):
+/// its effort category (light, one-handed) moves one step heavier per size category it is larger than
+/// its wielder, one lighter per category smaller. A copy with no size of its own is Medium; an unknown
+/// wielder size leaves the category as it is.
+pub fn weapon_is_light_for_its_wielder(input: &CharacterInput, wield_category: Option<&str>, weapon_size: Option<crate::rules_core::size::SizeCategory>) -> bool {
+    let step = match wield_category {
+        Some("Light") => 0,
+        Some("OneHanded") => 1,
+        _ => return false,
+    };
+    let Some(wielder) = race_size_for_race_token(&input.chosen.race_id) else { return step == 0 };
+    let weapon = weapon_size.unwrap_or(crate::rules_core::size::SizeCategory::Medium);
+    step + (weapon as i16) - (wielder as i16) <= 0
 }
 
 /// SD-42 E4.17 (b): Skill Focus on the skill (`skill:knowledge_planes`'s `knowledge_planes`): +3,
@@ -953,6 +1027,46 @@ pub fn carried_weapon_combat_rows(
     rows.extend(corpus_weapon_attack_rows(base, &carried, corpus));
     for row in &mut rows {
         row.detail.push_str(CARRIED_WEAPON_ROW_NOTE);
+    }
+    rows
+}
+
+/// The attack rows of the attacks a class feature gives (`damage_total::granted_attack_selections`:
+/// an alchemist's Bomb), through the producers a weapon in hand reads, the granted attacks alone;
+/// then one per `damage_total::class_feature_attacks` attack (a kinetic blast, a natural attack),
+/// which no corpus record holds: base attack + the ability it names + a secondary attack's `-5` +
+/// size. Additive, as [`carried_weapon_combat_rows`] is.
+pub fn granted_attack_combat_rows(
+    base: &PilotBaseChassisComputation,
+    input: &CharacterInput,
+    corpus: &SourcePackageContent,
+) -> Vec<ComputationExplanation> {
+    let mut granted = input.clone();
+    granted.chosen.equipment_selections = crate::rules_core::damage_total::granted_attack_selections(input);
+    let mut rows = Vec::new();
+    if !granted.chosen.equipment_selections.is_empty() {
+        rows.extend(per_weapon_combat_rows(base, &granted));
+        rows.extend(corpus_weapon_attack_rows(base, &granted, corpus));
+    }
+    let size = race_size_for_race_token(&input.chosen.race_id).map_or(0, |size| size.armor_class_size_modifier());
+    let mods = &base.ability_modifiers;
+    for attack in crate::rules_core::damage_total::class_feature_attacks(input, mods.strength) {
+        let ability = match attack.attack_ability {
+            "Dexterity" => mods.dexterity,
+            "Intelligence" => mods.intelligence,
+            _ => mods.strength,
+        };
+        let value = base.base_attack_bonus + ability + attack.attack_penalty + size;
+        let count = if attack.attacks > 1 { format!(" ({} attacks)", attack.attacks) } else { String::new() };
+        let secondary = if attack.attack_penalty == 0 { String::new() } else { format!(" + secondary natural attack ({:+})", attack.attack_penalty) };
+        rows.push(ComputationExplanation {
+            id: format!("combat.weapon_attack_bonus.{}", normalize_weapon_identity(attack.name)),
+            value,
+            detail: format!(
+                "Attack bonus with {}{count}: base attack bonus ({:+}) + {} ({ability:+}){secondary} + size modifier ({size:+}) = {value}.",
+                attack.name, base.base_attack_bonus, attack.attack_ability
+            ),
+        });
     }
     rows
 }
@@ -1199,6 +1313,17 @@ mod sheet_terms_tests {
     }
 
     #[test]
+    fn a_light_weapon_is_light_only_for_a_wielder_at_least_its_size() {
+        let (halfling, human) = (character("halfling", 12), character("human", 12));
+        assert!(weapon_is_light_for_its_wielder(&human, Some("Light"), None));
+        assert!(!weapon_is_light_for_its_wielder(&halfling, Some("Light"), None), "a Medium short sword is one-handed for a halfling");
+        assert!(weapon_is_light_for_its_wielder(&halfling, Some("Light"), Some(SizeCategory::Small)));
+        assert!(weapon_is_light_for_its_wielder(&human, Some("OneHanded"), Some(SizeCategory::Small)), "a Small longsword is light for a human");
+        assert!(!weapon_is_light_for_its_wielder(&human, Some("OneHanded"), None));
+        assert!(!weapon_is_light_for_its_wielder(&human, None, None), "no wield category: not light");
+    }
+
+    #[test]
     fn sheet_terms_skill_focus_names_its_skill_and_doubles_at_ten_ranks() {
         let mut input = character("human", 12);
         input.chosen.selected_feats.push("Skill Focus".to_owned());
@@ -1224,5 +1349,260 @@ mod sheet_terms_tests {
         assert!(!input.chosen.selected_feats.iter().any(|feat| feat.contains("weapon_focus")), "the fixture holds no Weapon Focus");
         let unmet = compute_combat_baseline_from_corpus(&compute_pilot_base_chassis(&input), &input, &corpus()).err().unwrap_or_default();
         assert!(!unmet.iter().any(|reason| reason.contains("missing selected feat")), "{unmet:?}");
+    }
+}
+
+/// The full attack (CRB Chapter 8, "Full Attack"): one attack per step of the base attack bonus,
+/// each 5 lower, a row per attack beside the weapon's attack row, for a table weapon and a corpus
+/// weapon alike. The rule printed, not a round played: haste, two weapons and natural attacks are
+/// not in these rows.
+#[cfg(test)]
+mod iterative_attack_row_tests {
+    use super::*;
+    use crate::rules_core::character_input::load_character_input_fixture;
+    use crate::rules_core::corpus_loader::{load_equipment_corpus, BookCorpusRoot};
+    use std::path::Path;
+
+    /// A Human Fighter of `level` (base attack = level), Strength 19 (+4), holding `weapon`.
+    fn fighter(level: u8, weapon: &str) -> CharacterInput {
+        let mut input = load_character_input_fixture(&format!(
+            "case_id=case:test\nsource_package_id=core_rulebook\nrace_id=race:human\nclass_level=class:fighter:{level}\n\
+             ability=strength:19\nability=dexterity:13\nability=constitution:14\nability=intelligence:14\n\
+             ability=wisdom:12\nability=charisma:8\n",
+        ))
+        .character_input
+        .expect("the fixture loads");
+        input.chosen.equipment_selections = vec![EquipmentSelection {
+            item_id: weapon.to_owned(),
+            equipped_or_active: true,
+            active_state: ActiveState::EquippedActive,
+            applied_modifiers: Vec::new(),
+        }];
+        input
+    }
+
+    /// Every row of the weapon's full attack, and its attack row's value.
+    fn full_attack(level: u8, weapon: &str, slug: &str) -> (Vec<i16>, i16) {
+        let input = fighter(level, weapon);
+        let base = compute_pilot_base_chassis(&input);
+        assert_eq!(base.base_attack_bonus, i16::from(level), "a Fighter's base attack is its level");
+        let corpus = load_equipment_corpus(&[BookCorpusRoot { book_id: "core_rulebook", dir: Path::new("data/corpus/core_rulebook") }]);
+        let mut rows = per_weapon_combat_rows(&base, &input);
+        rows.extend(corpus_weapon_attack_rows(&base, &input, &corpus));
+        let attack = rows.iter().find(|row| row.id == format!("combat.weapon_attack_bonus.{slug}")).expect("the attack row").value;
+        let prefix = format!("combat.weapon_iterative_attack.{slug}.");
+        let attacks = (1..=rows.len())
+            .map_while(|n| rows.iter().find(|row| row.id == format!("{prefix}{n}")).map(|row| row.value))
+            .collect();
+        (attacks, attack)
+    }
+
+    #[test]
+    fn iterative_attacks_follow_the_base_attack_bonus_for_a_table_weapon() {
+        for (level, count) in [(1, 1), (5, 1), (6, 2), (11, 3), (16, 4), (20, 4)] {
+            let (attacks, attack) = full_attack(level, "Longsword (Base)", "longsword");
+            assert_eq!(attacks.len(), count, "base attack +{level}: {attacks:?}");
+            let expected: Vec<i16> = (0..count).map(|step| attack - 5 * step as i16).collect();
+            assert_eq!(attacks, expected, "base attack +{level}: the first is the attack row, each next 5 lower");
+        }
+    }
+
+    #[test]
+    fn iterative_attacks_follow_the_base_attack_bonus_for_a_corpus_weapon() {
+        let (attacks, attack) = full_attack(11, "Dagger (Adamantine)", "daggeradamantine");
+        assert_eq!(attacks, vec![attack, attack - 5, attack - 10], "three attacks, 5 apart");
+        let (attacks, attack) = full_attack(5, "Dagger (Adamantine)", "daggeradamantine");
+        assert_eq!(attacks, vec![attack], "base attack +5 reads one attack");
+    }
+}
+
+/// Range bands (CRB Chapter 8, "Range": -2 per full range increment past the first; a thrown
+/// weapon reaches 5 increments, a projectile weapon 10) and the firearm lines (Ultimate Combat,
+/// "Firearms": a firearm reaches 5 increments and resolves against touch AC in the first; its
+/// misfire value and capacity are its record's own lines). A row per band, each holding every
+/// attack of the full attack at that band, and a row each for misfire and capacity.
+#[cfg(test)]
+mod range_band_row_tests {
+    use super::*;
+    use crate::rules_core::character_input::{load_character_input_fixture, SelectedChoice};
+    use crate::rules_core::corpus_loader::{load_equipment_corpus, BookCorpusRoot};
+    use std::path::Path;
+
+    /// A Human Fighter 11 (base attack +11), Dexterity `dexterity`, holding `weapon`; every row.
+    fn rows_of(weapon: &str, dexterity: u8) -> Vec<ComputationExplanation> {
+        let mut input = load_character_input_fixture(&format!(
+            "case_id=case:test\nsource_package_id=core_rulebook\nrace_id=race:human\nclass_level=class:fighter:11\n\
+             ability=strength:12\nability=dexterity:{dexterity}\nability=constitution:14\nability=intelligence:10\n\
+             ability=wisdom:12\nability=charisma:8\n",
+        ))
+        .character_input
+        .expect("the fixture loads");
+        input.chosen.equipment_selections = vec![EquipmentSelection {
+            item_id: weapon.to_owned(),
+            equipped_or_active: true,
+            active_state: ActiveState::EquippedActive,
+            applied_modifiers: Vec::new(),
+        }];
+        let base = compute_pilot_base_chassis(&input);
+        let corpus = load_equipment_corpus(&[
+            BookCorpusRoot { book_id: "core_rulebook", dir: Path::new("data/corpus/core_rulebook") },
+            BookCorpusRoot { book_id: "ultimate_combat", dir: Path::new("data/corpus/ultimate_combat") },
+        ]);
+        let mut rows = per_weapon_combat_rows(&base, &input);
+        rows.extend(corpus_weapon_attack_rows(&base, &input, &corpus));
+        rows
+    }
+
+    /// Each band's row value (its first attack) and the attacks its words open with.
+    fn bands(rows: &[ComputationExplanation], slug: &str) -> Vec<(i16, String)> {
+        let prefix = format!("combat.weapon_range_band.{slug}.");
+        (1..=rows.len())
+            .map_while(|n| rows.iter().find(|row| row.id == format!("{prefix}{n}")))
+            .map(|row| (row.value, row.detail.split_once(':').map_or(String::new(), |(attacks, _)| attacks.to_owned())))
+            .collect()
+    }
+
+    fn row<'a>(rows: &'a [ComputationExplanation], id: &str) -> &'a ComputationExplanation {
+        rows.iter().find(|row| row.id == id).unwrap_or_else(|| panic!("no row {id}"))
+    }
+
+    #[test]
+    fn range_bands_of_the_pepperbox_rifle_read_three_attacks_two_less_per_band_and_touch_ac_in_the_first() {
+        // A Fighter is not proficient with a firearm (-4): Dexterity 32 (+11) brings the attack to +18.
+        let rows = rows_of("Rifle (Pepperbox)", 32);
+        let slug = normalize_weapon_identity("Rifle (Pepperbox)");
+        let attack = row(&rows, &format!("combat.weapon_attack_bonus.{slug}")).value;
+        assert_eq!(attack, 18, "base attack +11, Dexterity +11, nonproficient -4: {}", row(&rows, &format!("combat.weapon_attack_bonus.{slug}")).detail);
+        assert_eq!(row(&rows, &format!("combat.weapon_range_increment.{slug}")).value, 80, "the rifle's Range line");
+        let bands = bands(&rows, &slug);
+        assert_eq!(bands.len(), 5, "a firearm reaches five range increments: {bands:?}");
+        assert_eq!(bands[0], (18, "+18/+13/+8".to_owned()));
+        assert_eq!(bands[1], (16, "+16/+11/+6".to_owned()));
+        assert_eq!(bands[4], (10, "+10/+5/+0".to_owned()));
+        let first = row(&rows, &format!("combat.weapon_range_band.{slug}.1"));
+        assert!(first.detail.contains("Against touch AC.") && first.detail.contains("up to 80 ft."), "{}", first.detail);
+        let second = row(&rows, &format!("combat.weapon_range_band.{slug}.2"));
+        assert!(!second.detail.contains("Against touch AC.") && second.detail.contains("81-160 ft."), "{}", second.detail);
+        let misfire = row(&rows, &format!("combat.weapon_misfire.{slug}"));
+        assert_eq!(misfire.value, 2, "{}", misfire.detail);
+        assert!(misfire.detail.starts_with("1-2:"), "{}", misfire.detail);
+        assert_eq!(row(&rows, &format!("combat.weapon_capacity.{slug}")).value, 4);
+    }
+
+    #[test]
+    fn range_bands_of_a_projectile_and_a_thrown_table_weapon() {
+        let rows = rows_of("Longbow (Base)", 14);
+        let bow = bands(&rows, "longbow");
+        assert_eq!(bow.len(), 10, "a projectile weapon reaches ten range increments: {bow:?}");
+        assert_eq!(bow[9].0, bow[0].0 - 18, "-2 per full increment past the first");
+        assert!(!rows.iter().any(|row| row.id.starts_with("combat.weapon_misfire.") || row.detail.contains("Against touch AC.")));
+        let rows = rows_of("Dagger (Base)", 14);
+        assert_eq!(bands(&rows, "daggerthrown").len(), 5, "a thrown weapon reaches five range increments");
+        let rows = rows_of("Longsword (Base)", 14);
+        assert!(bands(&rows, "longsword").is_empty(), "a melee weapon has no range band");
+        assert_eq!(row(&rows, "combat.weapon_range_increment.longsword").value, 0, "a melee weapon's range increment reads 0");
+    }
+
+    /// A melee weapon that can be thrown has a second line, `<weapon>thrown` (PCGen's `Dagger (Thrown)`):
+    /// its attack with Dexterity in place of the melee line's Strength, each attack of its full attack,
+    /// its threat range, its range increment and bands; the melee line's range reads 0, with no band.
+    #[test]
+    fn a_thrown_weapon_has_a_thrown_line_with_dexterity_its_full_attack_threat_and_range() {
+        // Fighter 11, Strength 12 (+1), Dexterity 16 (+3): the melee dagger +12, thrown +14.
+        for (weapon, slug) in [("Dagger (Base)", "dagger"), ("Dagger (Adamantine)", "daggeradamantine")] {
+            let rows = rows_of(weapon, 16);
+            assert_eq!(row(&rows, &format!("combat.weapon_attack_bonus.{slug}")).value, 12, "{weapon}: the melee line");
+            let thrown = row(&rows, &format!("combat.weapon_attack_bonus.{slug}thrown"));
+            assert_eq!(thrown.value, 14, "{weapon}: base attack +11, Dexterity +3: {}", thrown.detail);
+            assert!(thrown.detail.contains(" (Thrown): "), "{weapon}: the line names itself: {}", thrown.detail);
+            let attacks: Vec<i16> = (1..=3).map(|n| row(&rows, &format!("combat.weapon_iterative_attack.{slug}thrown.{n}")).value).collect();
+            assert_eq!(attacks, [14, 9, 4], "{weapon}: three attacks at base attack +11");
+            assert_eq!(row(&rows, &format!("combat.weapon_threat_range_low.{slug}thrown")).value, 19, "{weapon}: the dagger's 19-20");
+            assert_eq!(row(&rows, &format!("combat.weapon_range_increment.{slug}thrown")).value, 10, "{weapon}: the record's 10 ft.");
+            assert_eq!(bands(&rows, &format!("{slug}thrown"))[0], (14, "+14/+9/+4".to_owned()), "{weapon}: band 1 is the thrown attack");
+            assert_eq!(row(&rows, &format!("combat.weapon_range_increment.{slug}")).value, 0, "{weapon}: the melee line's range reads 0");
+            assert!(bands(&rows, slug).is_empty(), "{weapon}: the melee line has no band");
+        }
+        let rows = rows_of("Longsword (Base)", 16);
+        assert!(!rows.iter().any(|row| row.id.contains("thrown")), "a weapon that cannot be thrown has no thrown line");
+    }
+
+    /// Hand of the Acolyte (the Magic domain): the melee weapon in hand flies at a foe within 30 feet,
+    /// one attack, Wisdom in place of Dexterity. A Cleric 5 (base attack +3), Strength 10, Wisdom 18
+    /// (+4), holding a Heavy Mace: its line reads +7; without the domain it has none.
+    #[test]
+    fn hand_of_the_acolyte_gives_a_held_melee_weapon_a_line_with_wisdom_at_30_feet() {
+        let cleric = |domain: &str| {
+            let mut input = load_character_input_fixture(
+                "case_id=case:test\nsource_package_id=core_rulebook\nrace_id=race:human\nclass_level=class:cleric:5\n\
+                 ability=strength:10\nability=dexterity:10\nability=constitution:14\nability=intelligence:10\n\
+                 ability=wisdom:18\nability=charisma:8\n",
+            )
+            .character_input
+            .expect("the fixture loads");
+            input.chosen.selected_choices.push(SelectedChoice { choice_set_id: "choice:cleric_domain".to_owned(), selection_id: domain.to_owned() });
+            input.chosen.equipment_selections = vec![EquipmentSelection {
+                item_id: "Mace (Heavy)".to_owned(),
+                equipped_or_active: true,
+                active_state: ActiveState::EquippedActive,
+                applied_modifiers: Vec::new(),
+            }];
+            let base = compute_pilot_base_chassis(&input);
+            let corpus = load_equipment_corpus(&[BookCorpusRoot { book_id: "core_rulebook", dir: Path::new("data/corpus/core_rulebook") }]);
+            let mut rows = per_weapon_combat_rows(&base, &input);
+            rows.extend(corpus_weapon_attack_rows(&base, &input, &corpus));
+            rows
+        };
+        let rows = cleric("domain:magic");
+        let line = row(&rows, "combat.weapon_attack_bonus.maceheavyhandoftheacolyte");
+        assert_eq!(line.value, 7, "base attack +3, Wisdom +4: {}", line.detail);
+        assert!(line.detail.contains("Mace (Heavy) (Hand of the Acolyte): "), "{}", line.detail);
+        assert_eq!(row(&rows, "combat.weapon_range_increment.maceheavyhandoftheacolyte").value, 30);
+        assert!(!rows.iter().any(|row| row.id.starts_with("combat.weapon_iterative_attack.maceheavyhandoftheacolyte")), "one attack, a standard action");
+        assert!(!rows.iter().any(|row| row.id.contains("thrown")), "a heavy mace is not a thrown weapon");
+        assert!(!cleric("domain:good").iter().any(|row| row.id.contains("handoftheacolyte")), "no Magic domain, no line");
+    }
+}
+
+/// An item the character wears or holds that lets its user cast a spell adds an explanation row, read
+/// by the Spells tab's Items section; an item put away adds none.
+#[cfg(test)]
+mod item_spell_row_tests {
+    use super::*;
+    use crate::rules_core::character_input::load_character_input_fixture;
+    use crate::rules_core::corpus_loader::{load_equipment_corpus, BookCorpusRoot};
+    use std::path::Path;
+
+    fn rows_wearing_the_helm(state: ActiveState) -> Vec<ComputationExplanation> {
+        let mut input = load_character_input_fixture(
+            "case_id=case:test\nsource_package_id=core_rulebook\nrace_id=race:human\nclass_level=class:fighter:3\n\
+             ability=strength:14\nability=dexterity:12\nability=constitution:14\nability=intelligence:10\n\
+             ability=wisdom:10\nability=charisma:10\n",
+        )
+        .character_input
+        .expect("the fixture loads");
+        input.chosen.equipment_selections = vec![EquipmentSelection {
+            item_id: "Helm of Teleportation".to_owned(),
+            equipped_or_active: state == ActiveState::EquippedActive,
+            active_state: state,
+            applied_modifiers: Vec::new(),
+        }];
+        let corpus = load_equipment_corpus(&[BookCorpusRoot { book_id: "core_rulebook", dir: Path::new("data/corpus/core_rulebook") }]);
+        compute_pilot_with_corpus(&input, &corpus).base.explanations.into_iter().filter(|row| row.id.starts_with("item_spell.")).collect()
+    }
+
+    #[test]
+    fn item_spell_row_equipped_helm_gives_teleport_three_a_day() {
+        let rows = rows_wearing_the_helm(ActiveState::EquippedActive);
+        assert_eq!(rows.len(), 1, "{rows:?}");
+        assert_eq!(rows[0].id, "item_spell.helmofteleportation.teleport");
+        assert_eq!(rows[0].value, 3, "{}", rows[0].detail);
+        assert_eq!(rows[0].detail, "Helm of Teleportation: Teleport, 3/day, caster level 9");
+    }
+
+    #[test]
+    fn item_spell_row_absent_once_the_helm_is_put_away() {
+        assert_eq!(rows_wearing_the_helm(ActiveState::SelectedInactive), Vec::new());
+        assert_eq!(rows_wearing_the_helm(ActiveState::Absent), Vec::new());
     }
 }

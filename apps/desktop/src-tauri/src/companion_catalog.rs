@@ -1319,7 +1319,7 @@ mod tests {
                     // `AT-34-E3-001` (2026-08-27, `decisions.md §66`) adds the
                     // ELEVENTH through FIFTEENTH shapes -- all five from Core
                     // Rulebook's book-wide generic Animal Companion
-                    // progression table (`docs/release/SD-34-book-completion/
+                    // progression table (`docs/stc/stc-34-book-completion/
                     // artifacts/epic-6-closure/AT-34-E6-001_gate-lane-b_
                     // cycle_receipt.md`'s companion cascade, re-derived
                     // directly against the live table rather than copied:

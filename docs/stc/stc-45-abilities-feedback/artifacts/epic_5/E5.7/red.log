@@ -1,0 +1,29 @@
+1
+   Compiling codex v0.1.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-editor)
+   Compiling codex-desktop v0.45.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-editor/apps/desktop/src-tauri)
+   Compiling codex-ingest v0.1.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-editor/crates/codex-ingest)
+    Finished `test` profile [optimized] target(s) in 9m 46s
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc45-editor/debug/deps/codex_desktop-a48dd0aeed9506f0)
+
+running 1 test
+test print::blocks::print_pf_blocks::print_pf_blocks_custom_record_and_rest_override_print_their_markdown ... FAILED
+
+failures:
+
+---- print::blocks::print_pf_blocks::print_pf_blocks_custom_record_and_rest_override_print_their_markdown stdout ----
+
+thread 'print::blocks::print_pf_blocks::print_pf_blocks_custom_record_and_rest_override_print_their_markdown' (311974) panicked at src/print/blocks/print_pf_blocks.rs:3692:5:
+assertion `left == right` failed: the description is the row's Markdown: SheetRow { label: "Feat: Vow of Iron", values: [""], notes: ["I keep it **QXJZ** always.", "- a"], markdown: [], kind: "", derivation: None }
+  left: []
+ right: ["paragraph", "item"]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    print::blocks::print_pf_blocks::print_pf_blocks_custom_record_and_rest_override_print_their_markdown
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1523 filtered out; finished in 57.84s
+
+error: test failed, to rerun pass `--bin codex-desktop`
+
+[exited with code 0]

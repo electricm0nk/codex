@@ -1,0 +1,34 @@
+run_tests.sh: running on guest test-02 at 11f8a1c7976730332e02592d85d97b0a2027383b plus the uncommitted tree
+   Compiling codex-desktop v0.45.0 (/home/ubuntu/trees/stc45-systems/apps/desktop/src-tauri)
+warning: function `pool_lists_feats` is never used
+  --> src/sf_creation.rs:86:4
+   |
+86 | fn pool_lists_feats(pool: &str) -> bool {
+   |    ^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `codex-desktop` (bin "codex-desktop" test) generated 1 warning
+    Finished `test` profile [optimized] target(s) in 33.74s
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc45-systems/debug/deps/codex_desktop-56996621afa6d3ad)
+
+running 1 test
+test sf_creation::tests::the_battleflower_training_is_one_more_feat_in_the_feats_count ... FAILED
+
+failures:
+
+---- sf_creation::tests::the_battleflower_training_is_one_more_feat_in_the_feats_count stdout ----
+
+thread 'sf_creation::tests::the_battleflower_training_is_one_more_feat_in_the_feats_count' (137465) panicked at src/sf_creation.rs:1387:9:
+assertion `left == right` failed: ["BONUS FEAT (1 feat)"] vs ["BONUS FEAT (1 feat)"]
+  left: 0
+ right: 1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    sf_creation::tests::the_battleflower_training_is_one_more_feat_in_the_feats_count
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1563 filtered out; finished in 0.15s
+
+error: test failed, to rerun pass `--bin codex-desktop`

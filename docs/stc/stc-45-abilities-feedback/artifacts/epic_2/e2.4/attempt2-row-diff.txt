@@ -1,0 +1,16 @@
+('abilitypool', 'printed rule', 'the gate reads a fact the character record does not carry: requires a deity of alignment CG; requires alignment CG or CN; requires a deity of alignment CN; requires alignment CG or TN or CN or CE; requires a deity of alignment CE; requires alignment CN or CE; requires a deity of alignment TN; requires alignment TN or CN') 0 -> 1
+('abilitypool', 'printed rule', 'the gate reads a fact the character record does not carry: requires a deity of alignment LE; requires alignment LE or NE; requires a deity of alignment NE; requires alignment TN or LE or NE or CE; requires a deity of alignment CE; requires alignment NE or CE; requires a deity of alignment TN; requires alignment TN or NE') 0 -> 1
+('abilitypool', 'printed rule', 'the gate reads a fact the character record does not carry: requires a deity of alignment LG; requires alignment LG or LN; requires a deity of alignment LN; requires alignment LG or LN or TN or LE; requires a deity of alignment LE; requires alignment LN or LE; requires a deity of alignment TN; requires alignment LN or TN') 0 -> 1
+('abilitypool', 'printed rule', 'the gate reads a fact the character record does not carry: requires a deity of alignment LG; requires alignment LG or NG; requires a deity of alignment NG; requires alignment LG or NG or CG or TN; requires a deity of alignment CG; requires alignment NG or CG; requires a deity of alignment TN; requires alignment NG or TN') 0 -> 1
+('abilitypool', 'printed rule', 'the gate reads a fact the character record does not carry: requires a deity of alignment LN or TN or CN; requires alignment LN or TN or CN') 0 -> 1
+('abilitypool', 'reachable', '') 736 -> 732
+('abilitypool', 'unreachable', 'engine gate: the gate reads a fact the character record does not carry (DeityAlignment)') 1 -> 0
+('abilitypool', 'unreachable', 'engine gate: the gate reads a fact the character record does not carry (Race)') 1 -> 0
+('abilitypool', 'unreachable', 'no seed: no class, archetype, feat or variant rule reaches the granting record') 0 -> 1
+('domain_count', 'printed rule', 'the gate reads a fact the character record does not carry: requires alignment CG or CN or CE') 0 -> 1
+('domain_count', 'printed rule', 'the gate reads a fact the character record does not carry: requires alignment LE or NE or CE') 0 -> 1
+('domain_count', 'printed rule', 'the gate reads a fact the character record does not carry: requires alignment LG or LN or LE') 0 -> 1
+('domain_count', 'printed rule', 'the gate reads a fact the character record does not carry: requires alignment LG or NG or CG') 0 -> 1
+('domain_count', 'reachable', '') 44 -> 40
+census-after.txt total 1326 {'data gap': 2, "granted (its class's domains)": 1, 'granted (one option)': 24, 'own sub-tab': 224, 'reachable': 1041, 'removes picks': 30, 'unreachable': 4}
+attempt2-census.txt total 1326 {'data gap': 2, "granted (its class's domains)": 1, 'granted (one option)': 24, 'own sub-tab': 224, 'printed rule': 9, 'reachable': 1033, 'removes picks': 30, 'unreachable': 3}

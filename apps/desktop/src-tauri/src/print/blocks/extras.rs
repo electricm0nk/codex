@@ -13,7 +13,7 @@ fn record_row(kind: &str, record: &CustomRecordDto) -> SheetRow {
     SheetRow::new(format!("{kind}: {}", record.name), Vec::<String>::new())
         .with_notes(stats)
         .with_notes(bonuses)
-        .with_notes(record.description.split('\n').map(str::to_owned))
+        .with_markdown(&record.description)
 }
 
 fn signed_i32(value: i32) -> String {
@@ -43,11 +43,9 @@ pub fn custom(sources: &SheetSources) -> SheetBlock {
         (flags.spells_outside_class_list, crate::character_ledger::OverrideFlag::SpellsOutsideClassList),
         (flags.armor_without_proficiency, crate::character_ledger::OverrideFlag::ArmorWithoutProficiency),
         (flags.ignore_slot_limits, crate::character_ledger::OverrideFlag::IgnoreSlotLimits),
-        (flags.ignore_feat_budget, crate::character_ledger::OverrideFlag::IgnoreFeatBudget),
         (flags.ignore_alignment_restrictions, crate::character_ledger::OverrideFlag::IgnoreAlignmentRestrictions),
         (flags.ignore_encumbrance, crate::character_ledger::OverrideFlag::IgnoreEncumbrance),
         (flags.abilities_without_prerequisites, crate::character_ledger::OverrideFlag::AbilitiesWithoutPrerequisites),
-        (flags.ignore_ability_budget, crate::character_ledger::OverrideFlag::IgnoreAbilityBudget),
     ]
     .into_iter()
     .filter(|(set, _)| *set)

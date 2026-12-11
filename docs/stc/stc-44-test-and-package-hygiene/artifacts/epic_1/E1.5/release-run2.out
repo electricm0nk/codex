@@ -1,0 +1,16 @@
+codex verify — mode: --only, jobs: 2
+repo:  /home/ubuntu/workspace/repos/codex/.worktrees/stc44-speed-e15-release
+logs:  /tmp/claude-1000/69a1e532-f1e2-44ee-b4f9-67c61a869527/scratchpad/run2
+---------------------------------------------------------------
+==> ingest-full — cargo test --locked --no-fail-fast -p codex-ingest -j 2  (repo root)
+    PASS  ingest-full  (1828 passed across 174 suites, all 121 tests/*.rs suites executed)
+---------------------------------------------------------------
+SUMMARY
+  passed:  1  ingest-full
+
+BASELINE NOTES (not failures — update deliberately):
+  - BASELINE_INGEST_FULL_TESTS baseline is stale: 1814 recorded, 1828 measured. Update /home/ubuntu/workspace/repos/codex/.worktrees/stc44-speed-e15-release/scripts/verify-baselines.env.
+  - BASELINE_INGEST_TEST_BINARIES baseline is stale: 173 recorded, 174 measured. Update /home/ubuntu/workspace/repos/codex/.worktrees/stc44-speed-e15-release/scripts/verify-baselines.env.
+
+RESULT: PASS
+logs in /tmp/claude-1000/69a1e532-f1e2-44ee-b4f9-67c61a869527/scratchpad/run2

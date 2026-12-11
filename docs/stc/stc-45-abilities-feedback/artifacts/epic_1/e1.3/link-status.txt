@@ -1,0 +1,54 @@
+200 https://feeneygames.github.io/PFGuideArchive/archive/Archmage Variel's Guide to the Shifter/ArchmageVarielsGuidetotheShifter.html
+200 https://feeneygames.github.io/PFGuideArchive/archive/Dread Guide/DreadGuide.html
+200 https://feeneygames.github.io/PFGuideArchive/archive/Marksman Mastery։ You Only Get One Shot/MarksmanMasteryYouOnlyGetOneShot.html
+200 https://feeneygames.github.io/PFGuideArchive/archive/Memory Muscle։ The Psychic Warrior Handbook/MemoryMuscleThePsychicWarriorHandbook.html
+200 https://feeneygames.github.io/PFGuideArchive/archive/Mind Over Everything։ A Pathfinder Psion Handbook/MindOverEverythingAPathfinderPsionHandbook.html
+200 https://feeneygames.github.io/PFGuideArchive/archive/Seeing the Writing in the Wall։ A Cryptic Guide/SeeingtheWritingintheWallACrypticGuide.html
+200 https://feeneygames.github.io/PFGuideArchive/archive/[PF] Armor of the Mind։ The Aegis/PFArmoroftheMindTheAegis.html
+200 https://feeneygames.github.io/PFGuideArchive/archive/[PF] Where the Wilder Things Are։ The Pathfinder Wilder/PFWheretheWilderThingsAreThePathfinderWilder.html
+403 https://forums.giantitp.com/archive/index.php/t-228324.html
+403 https://forums.giantitp.com/archive/index.php/t-540623.html
+403 https://forums.giantitp.com/showthread.php?p=23310672
+200 https://rpgbot.net/pathfinder/characters/classes/alchemist/
+200 https://rpgbot.net/pathfinder/characters/classes/antipaladin/
+200 https://rpgbot.net/pathfinder/characters/classes/arcanist/
+200 https://rpgbot.net/pathfinder/characters/classes/barbarian/
+200 https://rpgbot.net/pathfinder/characters/classes/bard/
+200 https://rpgbot.net/pathfinder/characters/classes/bloodrager/
+200 https://rpgbot.net/pathfinder/characters/classes/brawler/
+200 https://rpgbot.net/pathfinder/characters/classes/cavalier/
+200 https://rpgbot.net/pathfinder/characters/classes/cleric/
+200 https://rpgbot.net/pathfinder/characters/classes/druid/
+200 https://rpgbot.net/pathfinder/characters/classes/fighter/
+200 https://rpgbot.net/pathfinder/characters/classes/gunslinger/
+200 https://rpgbot.net/pathfinder/characters/classes/hunter/
+200 https://rpgbot.net/pathfinder/characters/classes/inquisitor/
+200 https://rpgbot.net/pathfinder/characters/classes/investigator/
+200 https://rpgbot.net/pathfinder/characters/classes/kineticist/
+200 https://rpgbot.net/pathfinder/characters/classes/magus/
+200 https://rpgbot.net/pathfinder/characters/classes/medium/
+200 https://rpgbot.net/pathfinder/characters/classes/mesmerist/
+200 https://rpgbot.net/pathfinder/characters/classes/monk/
+200 https://rpgbot.net/pathfinder/characters/classes/ninja/
+200 https://rpgbot.net/pathfinder/characters/classes/occultist/
+200 https://rpgbot.net/pathfinder/characters/classes/oracle/
+200 https://rpgbot.net/pathfinder/characters/classes/paladin/
+200 https://rpgbot.net/pathfinder/characters/classes/psychic/
+200 https://rpgbot.net/pathfinder/characters/classes/ranger/
+200 https://rpgbot.net/pathfinder/characters/classes/rogue/
+200 https://rpgbot.net/pathfinder/characters/classes/samurai/
+200 https://rpgbot.net/pathfinder/characters/classes/shaman/
+200 https://rpgbot.net/pathfinder/characters/classes/skald/
+200 https://rpgbot.net/pathfinder/characters/classes/slayer/
+200 https://rpgbot.net/pathfinder/characters/classes/sorcerer/
+200 https://rpgbot.net/pathfinder/characters/classes/spiritualist/
+200 https://rpgbot.net/pathfinder/characters/classes/summoner/
+200 https://rpgbot.net/pathfinder/characters/classes/swashbuckler/
+200 https://rpgbot.net/pathfinder/characters/classes/unchained_barbarian/
+200 https://rpgbot.net/pathfinder/characters/classes/unchained_monk/
+200 https://rpgbot.net/pathfinder/characters/classes/unchained_rogue/
+200 https://rpgbot.net/pathfinder/characters/classes/unchained_summoner/
+200 https://rpgbot.net/pathfinder/characters/classes/vigilante/
+200 https://rpgbot.net/pathfinder/characters/classes/warpriest/
+200 https://rpgbot.net/pathfinder/characters/classes/witch/
+200 https://rpgbot.net/pathfinder/characters/classes/wizard/

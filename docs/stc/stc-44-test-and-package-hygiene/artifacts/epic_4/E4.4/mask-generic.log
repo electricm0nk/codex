@@ -1,0 +1,16 @@
+  acceptance-and-verification.md: 1
+  artifacts/cycle_0/workflow.js: 4
+  artifacts/epic_0/E0.3/hits.tsv: 5
+  artifacts/epic_0/run-plan.md: 1
+  artifacts/epic_4/E4.2/before-path-reads.tsv: 2
+  artifacts/epic_4/E4.2/path-read-dispositions.tsv: 2
+  artifacts/epic_4/E4.3/wave2/guard-hits.tsv: 3
+  content-unit-inventory.md: 1
+  decisions.md: 3
+  epic-breakdown.md: 4
+  intake.md: 5
+  references/README.md: 1
+  scope-draft.md: 2
+  technical-design.md: 1
+  workflow-instruction.md: 1
+respelled: 36

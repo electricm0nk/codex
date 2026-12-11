@@ -1,0 +1,23 @@
+{
+  "pack_id": "lantern-road",
+  "name": "Lantern Road",
+  "version": "0.1.0",
+  "description": "An invented game, made up to show the pack rules: every name, number and line of text in it is made up.",
+  "rules_version": "1.0",
+  "engine": "formula-sheet",
+  "maker": "Example Maker",
+  "license": {
+    "spdx": "CC0-1.0",
+    "text": "No rights reserved: copy, change and share this pack freely."
+  },
+  "kinds": {
+    "ability": 3,
+    "calling": 2,
+    "creation_step": 2,
+    "derived_value": 2,
+    "item": 3,
+    "rules_table": 1,
+    "slot_container": 1,
+    "track": 1
+  }
+}

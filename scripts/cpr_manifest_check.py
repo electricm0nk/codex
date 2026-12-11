@@ -24,7 +24,7 @@ Failures (each printed as `<CODE> <kind-or-file>: <detail>`):
   MANIFEST       the manifest itself is unreadable or malformed
 
 The sum check is always run: it parses the kind table in
-docs/release/SD-38-cyberpunk-red/content-unit-inventory.md section 3 and
+docs/stc/stc-38-cyberpunk-red/content-unit-inventory.md section 3 and
 compares kind names and the sum of the leading integer of each Expected cell
 with the manifest. It fails closed on a missing kind, an extra kind or a
 mismatch.
@@ -43,9 +43,7 @@ import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CORPUS = os.path.join(ROOT, "data", "cyberpunk-red", "corpus")
-CUI = os.path.join(
-    ROOT, "docs", "release", "SD-38-cyberpunk-red", "content-unit-inventory.md"
-)
+CUI = os.path.join(ROOT, "tests", "fixtures", "cpr", "content-unit-inventory.md")
 NON_KIND_FILES = {"MANIFEST.json", "LICENSE.json"}
 PAGE_RE = re.compile(r"^p(\d{3})$")
 MAX_PAGE = 459

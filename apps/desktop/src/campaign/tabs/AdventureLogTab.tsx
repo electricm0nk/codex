@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { MarkdownEditor } from '../../editor/MarkdownEditor';
+import { MdxMarkdownEditor } from '../../editor/MdxMarkdownEditor';
 import { campaignImageUrl, readCampaignFile, statCampaignFile, writeCampaignFile } from '../../boundary/campaignFolder/campaignFiles';
 import { saveAttachment } from '../../boundary/campaignFolder/attachments';
 import { listAdventureLog, newAdventureLogEntry, type AdventureLogEntry } from '../../boundary/campaignFolder/adventureLog';
@@ -119,7 +119,7 @@ export function AdventureLogTab(props: { campaignDir: string; tree: readonly Cam
         </table>
       )}
       {selected && (
-        <MarkdownEditor
+        <MdxMarkdownEditor
           key={selected}
           campaignDir={campaignDir}
           path={selected}

@@ -295,7 +295,7 @@ A blocker standing between the bundle and 100% of its Definition of Done has exa
 Grep the whole bundle directory for `<...>`-style placeholders and template markers (e.g. `0.5.<current_build>`) before publish:
 
 ```bash
-grep -rn '<[a-z_-]*>' docs/release/SD-N-<slug>/*.md
+grep -rn '<[a-z_-]*>' docs/stc/stc-NN-<description>/*.md
 ```
 
 Every match must be resolved to a real value, or explicitly justified as intentionally deferred (e.g., "filled in by Epic 8's cycle, not at authoring time").

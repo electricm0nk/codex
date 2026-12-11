@@ -15,7 +15,7 @@
 //! is a term-for-term translation of the interpreter's own evaluation rules -- `floor` toward
 //! negative infinity, `min`/`max` variadic, a comparison as a numeric 0/1, both sides of `&&`
 //! always evaluated, one truncation at the boundary. The corpus-wide before/after comparison in
-//! `docs/release/SD-35-corpus-sheet-completion/artifacts/epic-6-pcgen-exit/` is what proves it.
+//! `docs/stc/stc-35-corpus-sheet-completion/artifacts/epic-6-pcgen-exit/` is what proves it.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};

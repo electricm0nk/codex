@@ -13,8 +13,9 @@ Checks (all failures are reported, not just the first):
      `dpkg-deb -f` reports Package=codex and Version=<manifest version>.
   4. linux_appimage and windows_nsis (when present): the staged file matches the manifest's sha256
      and size (self-update refuses a mismatch), and windows_nsis.name contains the version.
-  5. release_notes_hash equals the sha256 of the notes file the manifest points at, and that file is
-     not a closure placeholder.
+  5. release_notes_hash equals the sha256 of the notes file the release pointer names, and that file
+     is not a closure placeholder. (The manifest's release_notes_path is a fixed legacy label that
+     nothing reads; decisions.md section 20.)
   6. with --fetch-notes: the bytes served at release_notes_url hash to release_notes_hash, which is
      what the desktop app checks before showing notes.
 
@@ -32,6 +33,9 @@ import urllib.request
 from pathlib import Path
 
 PLACEHOLDER_MARKERS = ("Populated at closure", "Pre-population placeholder")
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from resolve_release_notes import read_pointer  # noqa: E402
 
 
 def _sha(data: bytes) -> str:
@@ -106,15 +110,16 @@ def check(repo_root: Path, staging: Path, fetch_notes: bool) -> list[str]:
                 if deb_version != version:
                     errors.append(f"deb Version is {deb_version} but the manifest version is {version}")
 
-    notes_file = repo_root / manifest["release_notes_path"]
-    if not notes_file.is_file():
-        errors.append(f"release notes file {manifest['release_notes_path']} does not exist")
+    notes_rel = read_pointer(repo_root).get("notes_path", "")
+    notes_file = repo_root / notes_rel
+    if not notes_rel or not notes_file.is_file():
+        errors.append(f"release notes file {notes_rel!r} named by the release pointer does not exist")
     else:
         notes = notes_file.read_bytes()
         if _sha(notes) != manifest["release_notes_hash"]:
             errors.append(
                 f"release_notes_hash {manifest['release_notes_hash']} is not the sha256 of "
-                f"{manifest['release_notes_path']} ({_sha(notes)})"
+                f"{notes_rel} ({_sha(notes)})"
             )
         text = notes.decode("utf-8", errors="replace")
         for marker in PLACEHOLDER_MARKERS:

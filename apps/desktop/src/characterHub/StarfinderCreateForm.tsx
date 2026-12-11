@@ -83,22 +83,33 @@ export function SlotPicker(props: {
         {slot.count > 1 ? ` (choose ${slot.count})` : ''}
         {slot.required ? ' — adjusts ability scores' : ''}
       </span>
-      {Array.from({ length: slot.count }, (_, position) => (
-        <select
-          key={position}
-          aria-label={`${slot.label} ${position + 1}`}
-          style={{ ...INPUT_STYLE, marginBottom: '0.35rem' }}
-          value={props.chosen[position] ?? ''}
-          onChange={(event) => props.onChange(position, event.target.value)}
-        >
-          <option value="">{emptyLabel}</option>
-          {slot.options.map((option) => (
-            <option key={option.id} value={option.id}>
-              {option.label}
-            </option>
-          ))}
-        </select>
-      ))}
+      {Array.from({ length: slot.count }, (_, position) =>
+        slot.kind === 'text' ? (
+          <input
+            key={position}
+            type="text"
+            aria-label={`${slot.label} ${position + 1}`}
+            style={{ ...INPUT_STYLE, marginBottom: '0.35rem' }}
+            value={props.chosen[position] ?? ''}
+            onChange={(event) => props.onChange(position, event.target.value)}
+          />
+        ) : (
+          <select
+            key={position}
+            aria-label={`${slot.label} ${position + 1}`}
+            style={{ ...INPUT_STYLE, marginBottom: '0.35rem' }}
+            value={props.chosen[position] ?? ''}
+            onChange={(event) => props.onChange(position, event.target.value)}
+          >
+            <option value="">{emptyLabel}</option>
+            {slot.options.map((option) => (
+              <option key={option.id} value={option.id}>
+                {option.label}
+              </option>
+            ))}
+          </select>
+        ),
+      )}
     </div>
   );
 }

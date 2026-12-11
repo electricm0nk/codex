@@ -3,11 +3,17 @@
 // labelled rows; each row prints its label, then its values as given, then its notes (a rule's
 // words, a condition, an override tag) the width of the block. It formats; it computes nothing.
 
+#import "/looks/bio.typ": markdown
+
 #let sheet-row(r, columns) = {
   // A row of kind `heading` names the rows under it (the Chosen Abilities block's sub-tabs, SD-43 E3.11).
   let label = if r.at("kind", default: "") == "heading" { strong(r.label) } else { r.label }
   let line = (label, ..r.values.map(v => strong(v)))
-  if r.notes.len() == 0 {
+  let md = r.at("markdown", default: ())
+  if md.len() > 0 {
+    // A campaign's description: the player's Markdown, as text (bio.typ's `markdown`).
+    line + (table.cell(colspan: columns + 1, inset: (left: 10pt, right: 4pt, y: 2pt), markdown(md, size: 8.5pt)),)
+  } else if r.notes.len() == 0 {
     line
   } else {
     line + (table.cell(colspan: columns + 1, inset: (left: 10pt, right: 4pt, y: 2pt),

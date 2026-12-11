@@ -13,7 +13,6 @@ import {
   parseHeldClasses,
   previewLevelUp,
   readFeatBudget,
-  withBudgetOverride,
   totalCharacterLevel,
   totalSkillPoints,
   type HeldClass,
@@ -54,7 +53,7 @@ function verifiesALevelReadsAsItsChoicesAndGains() {
       { id: 'feat:weapon_focus', name: 'Weapon Focus', target: 'Longsword' },
       { id: 'feat:dodge', name: 'Dodge', target: null },
     ],
-    spells: [{ id: 'Magic Missile', classId: 'class:wizard' }],
+    spells: [{ id: 'Magic Missile', classId: 'class:wizard', wayIn: 'add' }],
     ranks: [
       { skillId: 'skill:knowledge_arcana', ranks: 3 },
       { skillId: 'skill:climb', ranks: 1 },
@@ -103,16 +102,6 @@ function verifiesTheChoicesOfNoLevelReadTheSameWay() {
   assertEqual(JSON.stringify(lines), JSON.stringify(['Feats: Toughness']), 'a feat with no level');
 }
 
-function verifiesTheBudgetOverrideFreesTheAddButtonAndKeepsTheBadge() {
-  const spent = readFeatBudget(budgetRows('level', 1, 3));
-  assertEqual(spent.canAdd, false, 'over budget, no add');
-  assertEqual(withBudgetOverride(spent, false), spent, 'flag off changes nothing');
-  const admitted = withBudgetOverride(spent, true);
-  assertEqual(admitted.canAdd, true, 'flag on, the button is live');
-  assertEqual(admitted.addBlockedReason, null, 'and says nothing blocks it');
-  assertEqual(admitted.overBy, spent.overBy, 'the badge still counts what is over');
-}
-
 function verifiesFeatBudgetReadsTheRowsAndDecidesNothingElse() {
   const noise = [{ id: 'initiative.total', value: 3 }];
   const room = readFeatBudget([...noise, ...budgetRows('level', 2, 1), ...budgetRows('fighter_bonus_feat', 2, 2)]);
@@ -159,7 +148,6 @@ async function main() {
   installClassRoster(classRosterWire());
   installFeatLevels([1, 3, 5, 7, 9, 11, 13, 15, 17, 19]);
   verifiesFeatBudgetReadsTheRowsAndDecidesNothingElse();
-verifiesTheBudgetOverrideFreesTheAddButtonAndKeepsTheBadge();
   verifiesOpenFeatSlotsCountOnlyThePoolsAnyFeatCanFill();
   verifiesAFeatLevelComesFromTheEngineList();
   verifiesParseHeldClassesSingleClass();
@@ -261,7 +249,7 @@ function verifiesClassHitDieReadsTheRoster() {
   assertEqual(classHitDie('class:wizard'), 6, 'Wizard has a d6 hit die');
   assertEqual(classHitDie('class:fighter'), 10, 'Fighter has a d10 hit die');
   assertEqual(classHitDie('class:arcanist'), 6, 'Arcanist has a d6 hit die');
-  assertEqual(classHitDie('class:monk'), 8, 'Monk d8 (CRB p.56): the die its HP is computed from, never the FS-23 d10 (SD-36 F6b)');
+  assertEqual(classHitDie('class:monk'), 8, 'Monk d8 (CRB p.56): the die its HP is computed from, never the FS-23 d10');
   assertEqual(classHitDie('class:samurai'), 10, 'Samurai: a newly offered class');
   assertEqual(classHitDie('class:some_future_class'), null, 'an unrecognized class has no hit die (no assumed d8)');
 }

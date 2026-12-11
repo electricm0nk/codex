@@ -1,0 +1,50 @@
+adventurers_guide/equipment/wayfinder_vanishing.json | license OGL | pi_field None | pi_marker None | key Wayfinder (Vanishing)
+   SPELLS Wayfinder|TIMES=ATWILL|CASTERLEVEL=5|Light
+inner_sea_gods/equipment/boots_of_the_eternal_rose.json | license PI-REDACTED | pi_field description | pi_marker redacted | key Boots Of The Eternal Rose
+   SPELLS Boots Of The Eternal Rose|TIMES=1|CASTERLEVEL=3|Daze Monster|PREDEITY:1,[redacted PI]
+inner_sea_gods/equipment/codex_named_unit_equipment_inner_sea_gods_isg_equip_lst_172.json | license PI-REDACTED | pi_field description | pi_marker redacted | key Codex-Named Unit (equipment_inner_sea_go
+   SPELLS [redacted PI]|TIMES=1|CASTERLEVEL=1|Charm Person,11|PREDEITY:1,[redacted PI]
+inner_sea_gods/equipment/father_s_forgehammer.json | license PI-REDACTED | pi_field description | pi_marker redacted | key Father's Forgehammer
+   SPELLS Father's Forgehammer|TIMES=1|CASTERLEVEL=3|Magic Weapon
+   SPELLS Father's Forgehammer|TIMES=1|CASTERLEVEL=3|Shield Other|PREDEITY:1,[redacted PI]
+inner_sea_gods/equipment/spellsight_bracer.json | license PI-REDACTED | pi_field description | pi_marker redacted | key Spellsight Bracer
+   SPELLS Spellsight Bracer|TIMES=1|CASTERLEVEL=5|Detect Magic|PREDEITY:1,[redacted PI]
+adventurers_guide/equipment/zoic_fetish_bird.json | license OGL | pi_field None | pi_marker None | key Zoic Fetish (Bird)
+   SPELLS Bird Zoic Fetish|TIMES=1|CASTERLEVEL=5|Dominate Animal,14
+book_of_the_damned_volume_2/equipment/codex_named_unit_equipment_book_of_the_damned_volume_2_botd2_equip_lst_15.json | license PI-REDACTED | pi_field name,description | pi_marker redacted | key Codex-Named Unit (equipment_book_of_the_
+   SPELLS [redacted PI]|TIMES=1|CASTERLEVEL=5|Confusion (Lesser),11|Summon Monster III,14|Touch of Idiocy,13
+adventurers_guide/equipment/zoic_fetish_amphibian.json | license OGL | pi_field None | pi_marker None | key Zoic Fetish (Amphibian)
+   SPELLS Amphibian Zoic Fetish|TIMES=1|CASTERLEVEL=5|Dominate Animal,14
+adventurers_guide/equipment/wayfinder_ebon.json | license OGL | pi_field None | pi_marker None | key Wayfinder (Ebon)
+   SPELLS Innate|TIMES=ATWILL|CASTERLEVEL=5|Darkvision
+   SPELLS Innate|TIMES=1|CASTERLEVEL=5|Darkness
+beginner_box/equipment/staff_of_guarding.json | license OGL | pi_field None | pi_marker None | key Staff of Guarding
+   SPELLS Staff of Guarding|TIMES=1|TIMEUNIT=Charge|CASTERLEVEL=5|Protection from Evil|Remove Fear|Shield of Faith
+   SPELLS Staff of Guarding|TIMES=3|TIMEUNIT=Charges|CASTERLEVEL=5|Invisibility Purge
+inner_sea_gods/equipment/cloak_of_the_night_sky.json | license PI-REDACTED | pi_field description | pi_marker redacted | key Cloak Of The Night Sky
+   SPELLS Cloak of the Night Sky|TIMES=1|CASTERLEVEL=5|Know Direction
+   SPELLS Cloak of the Night Sky|TIMES=1|CASTERLEVEL=5|Longstrider|Flare,10|PREDEITY:1,[redacted PI]
+adventurers_guide/equipment/wayfinder_shining.json | license OGL | pi_field None | pi_marker None | key Wayfinder (Shining)
+   SPELLS Wayfinder|TIMES=ATWILL|CASTERLEVEL=3|Light
+   SPELLS Wayfinder|TIMES=ATWILL|CASTERLEVEL=3|Detect Evil
+   SPELLS Wayfinder|TIMES=1|CASTERLEVEL=3|Protection from Evil,11
+beginner_box/equipment/staff_of_curing.json | license OGL | pi_field None | pi_marker None | key Staff of Curing
+   SPELLS Staff of Curing|TIMES=1|TIMEUNIT=Charge|CASTERLEVEL=5|Cure Light Wounds
+   SPELLS Staff of Curing|TIMES=2|TIMEUNIT=Charges|CASTERLEVEL=5|Cure Moderate Wounds
+   SPELLS Staff of Curing|TIMES=3|TIMEUNIT=Charges|CASTERLEVEL=5|Cure Serious Wounds
+inner_sea_gods/equipment/codex_named_unit_equipment_inner_sea_gods_isg_equip_lst_156.json | license PI-REDACTED | pi_field name | pi_marker redacted | key Codex-Named Unit (equipment_inner_sea_go
+   SPELLS [redacted PI]|TIMES=1|CASTERLEVEL=3|Charm Person,11
+inner_sea_gods/equipment/broken_chain_of_the_beast.json | license PI-REDACTED | pi_field description | pi_marker redacted | key Broken Chain Of The Beast
+   SPELLS Broken Chain Of The Beast|TIMES=1|CASTERLEVEL=7|Summon Monster I (Broken Chain Of The Beast)
+   SPELLS Broken Chain Of The Beast|TIMES=1|CASTERLEVEL=5|Rage (Self only)|PREDEITY:1,[redacted PI]
+inner_sea_world_guide/equipment/codex_named_unit_equipment_inner_sea_world_guide_iswg_equip_arms_armor_lst_8.json | license PI-REDACTED | pi_field name | pi_marker redacted | key Codex-Named Unit (equipment_inner_sea_wo
+   SPELLS [redacted PI]|TIMES=1|CASTERLEVEL=20|Fire Shield (warm),16
+inner_sea_gods/equipment/stinging_stiletto.json | license PI-REDACTED | pi_field description | pi_marker redacted | key Stinging Stiletto
+   SPELLS Stinging Stiletto|TIMES=1|CASTERLEVEL=3|Ghost Sound
+   SPELLS Stinging Stiletto|TIMES=1|CASTERLEVEL=3|Fox's Cunning|PREDEITY:1,[redacted PI]
+core_rulebook/equipment/arms_armor/winged_shield.json | license OGL | pi_field None | pi_marker None | key Winged Shield
+   SPELLS Magic Item|TIMES=1|CASTERLEVEL=5|Fly,14
+core_rulebook/equipment/arms_armor/holy_avenger.json | license OGL | pi_field None | pi_marker None | key Holy Avenger
+   SPELLS Magic Item|TIMES=1|TIMEUNIT=Round|CASTERLEVEL=HolyAvengerCL|Dispel Magic (Greater),19|PREVARGTEQ:AllowHolyAvenger,1
+core_rulebook/equipment/arms_armor/celestial_armor.json | license OGL | pi_field None | pi_marker None | key Celestial Armor
+   SPELLS Magic Item|TIMES=1|CASTERLEVEL=5|Fly,14

@@ -1,0 +1,4 @@
+run_tests.sh: running here (test-01 held, test-02 held)
+   Compiling codex-ingest v0.1.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-main/crates/codex-ingest)
+    Finished `test` profile [optimized] target(s) in 3m 00s
+test result: ok. 736 passed; 0 failed; 12 ignored; 0 measured; 0 filtered out; finished in 48.14s

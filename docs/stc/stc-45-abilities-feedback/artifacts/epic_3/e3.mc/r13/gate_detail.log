@@ -1,0 +1,18 @@
+run_tests.sh: running on guest test-02 at 7eed21f1a8887ed4226f1c34adc8456e4751fd38 plus the uncommitted tree
+===SF
+  stale on disk: _pool_members.json
+  stale on disk: _vars/v16b355a43c428daa.json
+records=8582 converted=8582 refused=0 rules=11416 var_tables=238 verdict=FAIL problems=2
+convert_exit=1
+records=8582 redacted=289 renamed=137 description_redacted=192 files=8590 verdict=PASS
+corpus_exit=0
+===FAILED_LINES
+===SLOW
+1280:slow tier root: 99 of 99 listed tests passed; cargo exit 0
+2024:test result: ok. 228 passed; 0 failed; 0 ignored; 0 measured; 1337 filtered out; finished in 1653.55s
+2030:test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+2036:test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+2066:test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 119 filtered out; finished in 39.46s
+2096:test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 121 filtered out; finished in 43.02s
+2106:test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 39.41s
+2108:slow tier desktop: 277 of 277 listed tests passed; cargo exit 0

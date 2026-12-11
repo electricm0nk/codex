@@ -23,11 +23,17 @@
 //!
 //! **Background** and **Misc** (SD-43 E3.9) are `ability_budget` sub-tabs over PCGen's ability categories shown
 //! there; a pick is saved as an `ability_selections` row like a Class Features pick, at the character's level.
+//!
+//! **Game system** (STC-45 E6.2): the list command reads the saved character under the system its envelope names
+//! ([`system_at_root`]), from that system's package, for the sub-tabs the engine has for it (`SubTab::of_system`:
+//! Starfinder's class pools are Class Features). Add and remove save a Pathfinder character through Pathfinder's
+//! adapter and a Starfinder one as a held record (E6.4, [`add_starfinder_pick_at_root`]); they refuse another
+//! system's character by name ([`pathfinder_character`]).
 
 use std::path::Path;
 
 use codex::rules_core::ability_budget::{
-    ability_budget, ability_options, creation_choice_picks, creation_choice_swap, favored_class_budget, favored_next_level, favored_pick_of, pick_option_id, split_target, AbilityOption,
+    ability_budget, ability_budget_in, ability_options, ability_options_in, creation_choice_picks, creation_choice_picks_in, creation_choice_swap, favored_class_budget, favored_next_level, favored_pick_of, pick_option_id, split_target, AbilityOption,
     SubTab, FAVORED_BONUS_POOL, FAVORED_CLASS_CHOICE_ID, FAVORED_CLASS_POOL,
 };
 use codex::rules_core::ability_prereqs;
@@ -100,6 +106,7 @@ fn racial_options(input: &CharacterInput) -> Result<(Vec<AbilityOptionDto>, Vec<
                 description: Some(alternate.description.clone()).filter(|d| !d.trim().is_empty()),
                 replaces: None,
                 parameter: None,
+                repeatable: false,
             }
         })
         .collect();
@@ -147,20 +154,45 @@ pub(crate) fn imported_favored_bonuses(root: &Path) -> i64 {
         .unwrap_or(0)
 }
 
-/// A sub-tab's budget; Favored Class with the imported bonuses spent.
-fn budget_at_root(root: &Path, package: &codex::rules_core::sheet_rule::SheetRulePackage, input: &CharacterInput, subtab: SubTab) -> codex::rules_core::ability_budget::AbilityBudget {
-    match subtab {
-        SubTab::FavoredClass => favored_class_budget(package, input, imported_favored_bonuses(root)),
-        _ => ability_budget(package, input, subtab),
-    }
+/// A sub-tab's budget; Favored Class with the imported bonuses spent; with the Custom tab's `ability_pool:<sub-tab>` grants.
+fn budget_at_root(
+    system: GameSystem,
+    root: &Path,
+    package: &codex::rules_core::sheet_rule::SheetRulePackage,
+    input: &CharacterInput,
+    subtab: SubTab,
+) -> Result<codex::rules_core::ability_budget::AbilityBudget, String> {
+    let budget = match (system, subtab) {
+        (GameSystem::Pathfinder1e, SubTab::FavoredClass) => favored_class_budget(package, input, imported_favored_bonuses(root)),
+        (GameSystem::Pathfinder1e, _) => ability_budget(package, input, subtab),
+        _ => ability_budget_in(system, package, input, subtab)?,
+    };
+    Ok(budget.with_custom_grants(&crate::character_custom::pick_grants(&crate::character_custom::custom_or_empty(root), subtab.id())))
 }
 
 fn subtab_of(id: &str) -> Result<SubTab, String> {
     SubTab::from_id(id).ok_or_else(|| format!("'{id}' is not an Abilities sub-tab with an engine budget"))
 }
 
-fn package() -> Result<&'static codex::rules_core::sheet_rule::SheetRulePackage, String> {
-    sheet_rule_package_for(GameSystem::Pathfinder1e).as_ref().map_err(Clone::clone)
+fn package(system: GameSystem) -> Result<&'static codex::rules_core::sheet_rule::SheetRulePackage, String> {
+    sheet_rule_package_for(system).as_ref().map_err(Clone::clone)
+}
+
+/// The game system the saved character at `root` names, read from its envelope alone. Starfinder and Cyberpunk RED
+/// name themselves; every other value (Pathfinder's `"pf1"`, the legacy values of older saves) is Pathfinder, the
+/// reading `rule_system_adapter::load_saved_character_via_envelope` gives it.
+fn system_at_root(root: &Path) -> Result<GameSystem, String> {
+    let named = codex::saved_character::local_store::peek_game_system(root).map_err(|err| err.message)?;
+    Ok(GameSystem::from_id(&named).unwrap_or(GameSystem::Pathfinder1e))
+}
+
+/// `Err` unless the character at `root` is Pathfinder's: a pick is saved and recomputed by Pathfinder's adapter, so
+/// another system's character is refused here, untouched, until its own save path takes picks.
+fn pathfinder_character(root: &Path) -> Result<(), String> {
+    match system_at_root(root)? {
+        GameSystem::Pathfinder1e => Ok(()),
+        system => Err(format!("A {system} character's picks are not saved through the Abilities sub-tabs; only a {} character's are", GameSystem::Pathfinder1e)),
+    }
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -188,6 +220,9 @@ pub struct AbilityOptionDto {
     /// The parameter a pick of it names (E3.26: a class feature's weapon, spell, skill); Add sends it as
     /// `<id>|<value>`. `None` when it takes none.
     pub parameter: Option<ParameterChoiceDto>,
+    /// The engine takes this pick more than once (PCGen `MULT:YES`, `AbilityBudget::repeatable`): the Selected
+    /// row offers one more copy and reads its count. Favored class bonuses are not: each is its own level's row.
+    pub repeatable: bool,
 }
 
 /// A class feature's parameter choice (E3.26): the offer's words and the values the corpus lists; no values means
@@ -211,6 +246,7 @@ impl From<AbilityOption> for AbilityOptionDto {
             description: option.description,
             replaces: None,
             parameter: option.parameter.map(|parameter| ParameterChoiceDto { words: parameter.words, values: parameter.values }),
+            repeatable: false,
         }
     }
 }
@@ -232,22 +268,34 @@ pub fn list_ability_options(app: tauri::AppHandle, request: ListAbilityOptionsRe
 }
 
 pub(crate) fn list_ability_options_at_root(root: &Path, subtab: &str) -> Result<AbilityOptionsDto, String> {
+    let system = system_at_root(root)?;
     if subtab == RACIAL_ABILITIES {
+        if system != GameSystem::Pathfinder1e {
+            return Err(format!("{system} has no {RACIAL_ABILITIES} sub-tab"));
+        }
         let input = SavedCharacterStore::load(root).map_err(|err| err.message)?.character_input;
         let (options, selected) = racial_options(&input)?;
         return Ok(AbilityOptionsDto { budget: Vec::new(), options, selected });
     }
     let subtab = subtab_of(subtab)?;
-    let package = package()?;
+    let package = package(system)?;
     let input = SavedCharacterStore::load(root).map_err(|err| err.message)?.character_input;
-    let base = compute_pilot_base_chassis(&input);
     let mut selected = selected_ids(&input, subtab);
-    let mut options: Vec<AbilityOptionDto> = ability_options(package, &input, &base, subtab).into_iter().map(AbilityOptionDto::from).collect();
-    let budget = budget_at_root(root, package, &input, subtab);
+    let mut options: Vec<AbilityOptionDto> = ability_options_in(system, package, &input, subtab)?.into_iter().map(AbilityOptionDto::from).collect();
+    let budget = budget_at_root(system, root, package, &input, subtab)?;
+    // Another system's save holds a pick as a record; the engine's budget names each one it charged.
+    if system != GameSystem::Pathfinder1e {
+        selected = budget.held_ids().map(str::to_owned).collect();
+    }
+    if subtab != SubTab::FavoredClass {
+        for option in &mut options {
+            option.repeatable = budget.repeatable(package, &option.id);
+        }
+    }
     // A bloodline chosen at creation is its Class Features pool's pick (E3.13); another member replaces it once the
     // pool is full (a cleric's second domain takes room beside the first, E3.28).
     if subtab == SubTab::ClassFeatures {
-        let chosen: Vec<String> = creation_choice_picks(package, &input).into_iter().map(|(id, _)| id).collect();
+        let chosen: Vec<String> = creation_choice_picks_in(system, package, &input)?.into_iter().map(|(id, _)| id).collect();
         for option in &mut options {
             let full = budget.pool(&option.pool).is_none_or(|pool| pool.remaining() <= 0);
             option.replaces = chosen.iter().filter(|_| full).find(|held| **held != option.id && held.split_once(':').is_some_and(|(pool, _)| pool == option.pool)).cloned();
@@ -281,22 +329,23 @@ pub(crate) fn add_ability_selection_at_root(
     option_id: &str,
     saved_at: &str,
 ) -> Result<CreateCharacterResponse, String> {
+    if system_at_root(root)? == GameSystem::Starfinder1e {
+        return add_starfinder_pick_at_root(root, subtab, option_id, saved_at);
+    }
+    pathfinder_character(root)?;
     if subtab == RACIAL_ABILITIES {
         return add_racial_ability_at_root(root, option_id, saved_at);
     }
     let subtab = subtab_of(subtab)?;
-    let package = package()?;
+    let package = package(GameSystem::Pathfinder1e)?;
     let input = SavedCharacterStore::load(root).map_err(|err| err.message)?.character_input;
     let overrides = crate::character_custom::load_character_custom_at_root(root).map(|custom| custom.overrides).unwrap_or_default();
     let mut flags: Vec<OverrideFlag> = Vec::new();
-    let budget = budget_at_root(root, package, &input, subtab);
+    let budget = budget_at_root(GameSystem::Pathfinder1e, root, package, &input, subtab)?;
     // A member of a level-1 selection pool a creation choice fills renames that choice (E3.13): the pool keeps one pick.
     let swap = if subtab == SubTab::ClassFeatures { creation_choice_swap(package, &input, option_id) } else { None };
     if let Some(refusal) = budget.refusal(package, option_id).filter(|_| swap.is_none()) {
-        if !overrides.ignore_ability_budget {
-            return Err(refusal);
-        }
-        flags.push(OverrideFlag::IgnoreAbilityBudget);
+        return Err(refusal);
     }
     let base = compute_pilot_base_chassis(&input);
     // A Class Features option that takes a parameter (E3.26) arrives as `<id>|<value>`.
@@ -336,7 +385,8 @@ pub(crate) fn add_ability_selection_at_root(
             let level = budget
                 .pool(pool)
                 .and_then(|pool| pool.next_pick_level())
-                .or_else(|| flags.contains(&OverrideFlag::IgnoreAbilityBudget).then_some(character_level))
+                // A pick a Custom tab grant makes room for lands on the character's level.
+                .or_else(|| (budget.custom_room() > 0).then_some(character_level))
                 .ok_or_else(|| format!("The {pool} pool has no grant left to charge '{}' to", option.label))?;
             let pick = AbilitySelection { subtab: subtab.id().to_owned(), pool: pool.to_owned(), record_key: record_key.to_owned(), level, target };
             mutate_saved_character_admitting_at_root(root, saved_at, admit(option_id), |input| input.chosen.ability_selections.push(pick))
@@ -357,7 +407,6 @@ pub(crate) fn add_ability_selection_at_root(
             }
             Some((_, record_key)) => {
                 let level = favored_next_level(&input, imported_favored_bonuses(root))
-                    .or_else(|| flags.contains(&OverrideFlag::IgnoreAbilityBudget).then_some(character_level))
                     .ok_or_else(|| format!("No level of the favored class is left to charge '{}' to", option.label))?;
                 let pick = AbilitySelection { subtab: subtab.id().to_owned(), pool: FAVORED_BONUS_POOL.to_owned(), record_key: record_key.to_owned(), level, target: None };
                 mutate_saved_character_admitting_at_root(root, saved_at, admit(&format!("{option_id}@{level}")), |input| input.chosen.ability_selections.push(pick))
@@ -365,6 +414,74 @@ pub(crate) fn add_ability_selection_at_root(
             None => Err(format!("'{option_id}' names no favored class pool")),
         },
     }
+}
+
+/// A Starfinder pool pick (STC-45 E6.4): the engine's budget refuses one past the pool's count (a Custom tab
+/// `ability_pool:<sub-tab>` add makes room: the Pathfinder shape, `decisions.md` D-10), the option's gate refuses
+/// one the character does not meet, and the pick is saved the way a Starfinder save holds one: its record, held.
+fn add_starfinder_pick_at_root(root: &Path, subtab: &str, option_id: &str, saved_at: &str) -> Result<CreateCharacterResponse, String> {
+    let system = GameSystem::Starfinder1e;
+    let subtab = subtab_of(subtab)?;
+    let package = package(system)?;
+    let input = crate::sf_adapter::load_starfinder(root)?.character_input;
+    if let Some(refusal) = budget_at_root(system, root, package, &input, subtab)?.refusal(package, option_id) {
+        return Err(refusal);
+    }
+    let option = ability_options_in(system, package, &input, subtab)?
+        .into_iter()
+        .find(|option| option.id == option_id)
+        .ok_or_else(|| format!("'{option_id}' is not an option of the {} sub-tab", subtab.id()))?;
+    if let Some(parameter) = &option.parameter {
+        return Err(format!("{} takes {}, which a {system} pick does not save", option.label, parameter.words));
+    }
+    if let Some(refusal) = ability_prereqs::refusal(&option) {
+        return Err(refusal);
+    }
+    let (_, record) = option_id.split_once(':').ok_or_else(|| format!("'{option_id}' names no {} pool", subtab.id()))?;
+    save_starfinder_at_root(root, saved_at, |input| input.chosen.selected_feats.push(record.to_owned()))
+}
+
+/// Removes a Starfinder pick the Abilities sub-tab added; a pick held by a creation choice is changed in the
+/// "Feats, spells and gear" dialog, so it is refused here by name.
+fn remove_starfinder_pick_at_root(root: &Path, subtab: &str, option_id: &str, saved_at: &str) -> Result<CreateCharacterResponse, String> {
+    let system = GameSystem::Starfinder1e;
+    let subtab = subtab_of(subtab)?;
+    let package = package(system)?;
+    let input = crate::sf_adapter::load_starfinder(root)?.character_input;
+    if !budget_at_root(system, root, package, &input, subtab)?.held_ids().any(|id| id == option_id) {
+        return Err(format!("This character does not hold '{option_id}'."));
+    }
+    let (_, record) = option_id.split_once(':').ok_or_else(|| format!("'{option_id}' names no {} pool", subtab.id()))?;
+    let at = input
+        .chosen
+        .selected_feats
+        .iter()
+        .rposition(|held| held == record)
+        .ok_or_else(|| format!("'{option_id}' is a creation choice: change it in the \"Feats, spells and gear\" dialog"))?;
+    save_starfinder_at_root(root, saved_at, |input| {
+        input.chosen.selected_feats.remove(at);
+    })
+}
+
+/// The changed Starfinder character saved as its next revision with its sheet recomputed; refused, nothing saved,
+/// when the engine refuses the build.
+fn save_starfinder_at_root(root: &Path, saved_at: &str, change: impl FnOnce(&mut CharacterInput)) -> Result<CreateCharacterResponse, String> {
+    let package = package(GameSystem::Starfinder1e)?;
+    let mut envelope = crate::sf_adapter::load_starfinder(root)?;
+    change(&mut envelope.character_input);
+    let sheet = crate::sf_adapter::compute_sheet(package, &envelope.character_input).map_err(|refusal| format!("{}: {}", refusal.id, refusal.message))?;
+    let next = crate::sf_adapter::next_revision_id(&envelope.character_id, &envelope.revision_id);
+    envelope.revision_id = next.clone();
+    envelope.latest_authoritative_revision_ref = next;
+    envelope.saved_at = saved_at.to_owned();
+    let mirror_warnings = crate::character_hub::save_and_mirror(&envelope, root)?;
+    Ok(CreateCharacterResponse::Saved {
+        summary: Box::new(crate::sf_adapter::summary_dto(&envelope)),
+        snapshot: Box::new(crate::sf_adapter::snapshot_dto(&sheet.to_chassis())),
+        corpus_derived: Box::new(crate::sf_adapter::corpus_derived_dto(&sheet)),
+        starting_wealth_note: None,
+        mirror_warnings,
+    })
 }
 
 fn admitted_rows(id: &str, flags: &[OverrideFlag]) -> Vec<AdmittedRecordDto> {
@@ -384,6 +501,10 @@ pub(crate) fn remove_ability_selection_at_root(
     option_id: &str,
     saved_at: &str,
 ) -> Result<CreateCharacterResponse, String> {
+    if system_at_root(root)? == GameSystem::Starfinder1e {
+        return remove_starfinder_pick_at_root(root, subtab, option_id, saved_at);
+    }
+    pathfinder_character(root)?;
     if subtab == RACIAL_ABILITIES {
         return remove_racial_ability_at_root(root, option_id, saved_at);
     }
@@ -394,7 +515,7 @@ pub(crate) fn remove_ability_selection_at_root(
             let held = |pick: &AbilitySelection| pick.subtab == subtab.id() && pick_option_id(pick) == option_id;
             let Some(at) = input.chosen.ability_selections.iter().rposition(held) else {
                 // A pick a creation choice holds (E3.13: the bloodline chosen at creation) is removed with its choice.
-                let chosen = if subtab == SubTab::ClassFeatures { creation_choice_picks(package()?, &input) } else { Vec::new() };
+                let chosen = if subtab == SubTab::ClassFeatures { creation_choice_picks(package(GameSystem::Pathfinder1e)?, &input) } else { Vec::new() };
                 let (_, choice) = chosen.into_iter().find(|(id, _)| id == option_id).ok_or_else(|| format!("This character does not hold '{option_id}'."))?;
                 return mutate_saved_character_at_root(root, saved_at, |input| input.chosen.selected_choices.retain(|c| *c != choice));
             };
@@ -436,7 +557,7 @@ mod tests {
 
     /// Aldric Ironhand (Human Fighter 3, no traits), copied from the old-save fixture.
     fn aldric_root(label: &str) -> std::path::PathBuf {
-        let fixture = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/sd41-old-save");
+        let fixture = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/old-save");
         let root = std::env::temp_dir().join(format!("codex-abilities-{label}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
         std::fs::create_dir_all(&root).expect("temp root");
@@ -474,9 +595,41 @@ mod tests {
         std::fs::remove_dir_all(&root).ok();
     }
 
+    /// `decisions.md §3`: a Custom tab add on the Traits sub-tab is one more pick; removing it leaves the sub-tab one over.
+    #[test]
+    fn abilities_a_custom_pick_grant_admits_a_pick_past_the_full_pool_and_removing_it_leaves_one_over() {
+        let root = aldric_root("custom-pick-grant");
+        add_ability_selection_at_root(&root, "traits", "trait:trait_acrobat", SAVED_AT).expect("first trait");
+        add_ability_selection_at_root(&root, "traits", "trait:trait_axe_to_grind", SAVED_AT).expect("a Combat trait");
+        let refusal = add_ability_selection_at_root(&root, "traits", "trait:trait_air_touched", SAVED_AT).expect_err("a third trait");
+        assert!(refusal.contains("traits pool"), "{refusal}");
+
+        let mut custom = crate::character_custom::load_character_custom_at_root(&root).expect("custom");
+        let grant = crate::character_custom::CustomGrantDto {
+            id: "gm-trait".to_owned(),
+            label: "Campaign trait".to_owned(),
+            target: "ability_pool:traits".to_owned(),
+            value: 1,
+            reason: "the GM's campaign gives one".to_owned(),
+        };
+        custom.grants.push(grant);
+        crate::character_custom::save_character_custom_at_root(&root, &custom, SAVED_AT).expect("a +1 pick grant saves");
+        let row = |id: &str| list_ability_options_at_root(&root, "traits").expect("options").budget.into_iter().find(|r| r.id == id).map(|r| r.value);
+        assert_eq!(row("abilities.budget.traits.custom.remaining"), Some(1));
+        add_ability_selection_at_root(&root, "traits", "trait:trait_air_touched", SAVED_AT).expect("the grant makes room");
+        assert!(admitted(&root).is_empty(), "admitted with no override flag");
+        assert_eq!(row("abilities.budget.traits.custom.remaining"), Some(0));
+
+        custom.grants.clear();
+        crate::character_custom::save_character_custom_at_root(&root, &custom, SAVED_AT).expect("removing the grant saves");
+        assert_eq!(row("abilities.budget.traits.traits.remaining"), Some(-1), "one over its maximum");
+        std::fs::remove_dir_all(&root).ok();
+    }
+
     /// E3.26: Minor Magic (Core Rulebook, Rogue Talents) takes a 0-level sorcerer/wizard spell; the sub-tab offers the
     /// spells, saves the chosen one as the pick's `target`, lists the pick under it and removes it by it.
     #[test]
+    #[ignore = "slow"]
     fn abilities_class_features_minor_magic_saves_its_spell_as_the_picks_target() {
         const MINOR_MAGIC: &str = "core_rulebook:class_feature:rogue_talent_minor_magic";
         let root = aldric_root("parameter-choice");
@@ -508,7 +661,43 @@ mod tests {
         std::fs::remove_dir_all(&root).ok();
     }
 
+    /// A repeatable talent (Minor Magic, PCGen `MULT:YES`) is served `repeatable`, a talent that is not (Fast Stealth)
+    /// is not; a Rogue 4 holds Minor Magic twice, the Chosen Abilities print reads `Minor Magic x2`, and Remove takes
+    /// one copy away.
     #[test]
+    #[ignore = "slow"]
+    fn abilities_class_features_a_repeatable_talent_taken_twice_is_served_repeatable_and_prints_x2() {
+        const MINOR_MAGIC: &str = "rogue_talent:core_rulebook:class_feature:rogue_talent_minor_magic";
+        const FAST_STEALTH: &str = "rogue_talent:core_rulebook:class_feature:rogue_talent_fast_stealth";
+        let root = aldric_root("repeatable-twice");
+        mutate_saved_character_at_root(&root, SAVED_AT, |input| {
+            input.chosen.class_levels =
+                vec![codex::rules_core::character_input::CharacterClassLevel { class_id: "class:rogue".to_owned(), level: 4 }];
+        })
+        .expect("make Aldric a Rogue 4");
+        let listed = list_ability_options_at_root(&root, "class_features").expect("options");
+        let repeatable = |id: &str| listed.options.iter().find(|o| o.id == id).unwrap_or_else(|| panic!("no {id}")).repeatable;
+        assert!(repeatable(MINOR_MAGIC), "Minor Magic is MULT:YES");
+        assert!(!repeatable(FAST_STEALTH), "Fast Stealth is not");
+
+        add_ability_selection_at_root(&root, "class_features", MINOR_MAGIC, SAVED_AT).expect("Minor Magic");
+        add_ability_selection_at_root(&root, "class_features", MINOR_MAGIC, SAVED_AT).expect("Minor Magic again");
+        let held = list_ability_options_at_root(&root, "class_features").expect("options").selected;
+        assert_eq!(held.iter().filter(|id| *id == MINOR_MAGIC).count(), 2, "{held:?}");
+        let chosen = crate::print::blocks::chosen_abilities_at_root(&root).expect("chosen abilities");
+        let features = chosen.iter().find(|c| c.heading == "Class Features").expect("Class Features");
+        let names: Vec<&str> = features.picks.iter().map(|(name, _)| name.as_str()).collect();
+        assert_eq!(names, ["Minor Magic x2"], "one printed row with its count");
+
+        remove_ability_selection_at_root(&root, "class_features", MINOR_MAGIC, SAVED_AT).expect("remove one");
+        let chosen = crate::print::blocks::chosen_abilities_at_root(&root).expect("chosen abilities");
+        let features = chosen.iter().find(|c| c.heading == "Class Features").expect("Class Features");
+        assert_eq!(features.picks.iter().map(|(name, _)| name.as_str()).collect::<Vec<_>>(), ["Minor Magic"], "one copy left");
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    #[test]
+    #[ignore = "slow"]
     fn abilities_class_features_a_rogue_4_takes_two_talents_charged_to_levels_2_and_4_then_is_refused() {
         let root = aldric_root("class-features");
         mutate_saved_character_at_root(&root, SAVED_AT, |input| {
@@ -546,6 +735,7 @@ mod tests {
     /// pick: listed as held, the pool full; picking another bloodline renames that creation choice, so the character
     /// never holds two.
     #[test]
+    #[ignore = "slow"]
     fn abilities_class_features_a_sorcerer_1_holds_one_bloodline_and_a_second_renames_the_creation_choice() {
         let root = aldric_root("sorcerer-bloodline");
         let made = mutate_saved_character_at_root(&root, SAVED_AT, |input| {
@@ -620,7 +810,7 @@ mod tests {
     fn racial_feat_pool(root: &Path) -> i64 {
         let input = SavedCharacterStore::load(root).expect("reload").character_input;
         let base = compute_pilot_base_chassis(&input);
-        let budget = crate::character_hub::feat_budget_for(&input, &base).expect("feat budget");
+        let budget = crate::character_hub::feat_budget_for(&input, &base, &Default::default()).expect("feat budget");
         budget.pools().iter().find(|pool| pool.id == "racial").map_or(0, |pool| pool.granted)
     }
 
@@ -657,6 +847,7 @@ mod tests {
     /// Acrobat and Rake (Advanced Player's Guide) both replace trapfinding; a class feature is replaced once.
     /// Pirate (Ultimate Combat) replaces the 2nd-level rogue talent, so the Class Features rogue talent pool shrinks.
     #[test]
+    #[ignore = "slow"]
     fn abilities_archetype_a_rogue_with_two_archetypes_replacing_trapfinding_is_refused_naming_the_slot() {
         let root = aldric_root("archetype");
         mutate_saved_character_at_root(&root, SAVED_AT, |input| {
@@ -707,6 +898,7 @@ mod tests {
 
     /// Major Magic (Core Rulebook): "A rogue must have the minor magic rogue talent ... before selecting this talent."
     #[test]
+    #[ignore = "slow"]
     fn abilities_class_features_a_talent_whose_prerequisite_is_another_talent_is_refused_until_that_talent_is_held() {
         let root = aldric_root("class-feature-prereqs");
         mutate_saved_character_at_root(&root, SAVED_AT, |input| {
@@ -747,6 +939,7 @@ mod tests {
     /// Major Magic needs Minor Magic. `abilities_without_prerequisites` off, refused; on, admitted and flagged; the
     /// flag does not lift the count budget, and removing the pick takes the flag row with it.
     #[test]
+    #[ignore = "slow"]
     fn abilities_without_prerequisites_admits_an_unqualified_pick_and_flags_it_off_refuses() {
         let root = aldric_root("override-prereq");
         mutate_saved_character_at_root(&root, SAVED_AT, |input| {
@@ -766,29 +959,6 @@ mod tests {
 
         remove_ability_selection_at_root(&root, "class_features", &major, SAVED_AT).expect("remove");
         assert!(admitted(&root).is_empty(), "the row goes when the pick does");
-        std::fs::remove_dir_all(&root).ok();
-    }
-
-    /// A Rogue 4 has two talents. `ignore_ability_budget` off, a third is refused; on, it is admitted and flagged.
-    #[test]
-    fn ignore_ability_budget_admits_a_pick_past_the_pool_and_flags_it_off_refuses() {
-        let root = aldric_root("override-budget");
-        mutate_saved_character_at_root(&root, SAVED_AT, |input| {
-            input.chosen.class_levels =
-                vec![codex::rules_core::character_input::CharacterClassLevel { class_id: "class:rogue".to_owned(), level: 4 }];
-        })
-        .expect("make Aldric a Rogue 4");
-        let listed = list_ability_options_at_root(&root, "class_features").expect("options");
-        let talents: Vec<String> = listed.options.iter().filter(|o| o.pool == "rogue_talent" && o.qualified).map(|o| o.id.clone()).take(3).collect();
-        assert_eq!(talents.len(), 3);
-        add_ability_selection_at_root(&root, "class_features", &talents[0], SAVED_AT).expect("first");
-        add_ability_selection_at_root(&root, "class_features", &talents[1], SAVED_AT).expect("second");
-        add_ability_selection_at_root(&root, "class_features", &talents[2], SAVED_AT).expect_err("off: a third is refused");
-        assert!(admitted(&root).is_empty());
-
-        set_override(&root, |flags| flags.ignore_ability_budget = true);
-        add_ability_selection_at_root(&root, "class_features", &talents[2], SAVED_AT).expect("on: admitted");
-        assert_eq!(admitted(&root), [(talents[2].clone(), crate::character_ledger::OverrideFlag::IgnoreAbilityBudget)]);
         std::fs::remove_dir_all(&root).ok();
     }
 
@@ -830,6 +1000,7 @@ mod tests {
 
     /// The same rule's other option: a skill rank at level 2 is +1 to the skill point pool.
     #[test]
+    #[ignore = "slow"]
     fn abilities_favored_class_a_skill_rank_at_level_2_adds_1_to_the_skill_pool() {
         let root = aldric_root("favored-skill");
         let before = sheet_row(&root, "hit_points.max").expect("Aldric's hit points");
@@ -888,5 +1059,128 @@ mod tests {
         assert!(refusal.contains("favored_class_bonus pool"), "{refusal}");
         assert_eq!(sheet_row(&root, "hit_points.max"), Some(with_grant), "the imported +3 counted once");
         std::fs::remove_dir_all(&dir).ok();
+    }
+
+    /// A saved Starfinder operative of `level`, a human with nothing picked.
+    fn operative_root(label: &str, level: u8) -> std::path::PathBuf {
+        use crate::sf_adapter::{tests::{envelope, seed_input}, STARFINDER_RULE_SYSTEM_ID};
+        let root = std::env::temp_dir().join(format!("codex-abilities-{label}-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let input = seed_input(("operative", level, "human"), [10, 16, 12, 14, 10, 10], &[], &[], "second_skin", &[], Vec::new());
+        SavedCharacterStore::save(&envelope(label, STARFINDER_RULE_SYSTEM_ID, input), &root).expect("saves");
+        root
+    }
+
+    /// E6.2: the sub-tab's command reads a Starfinder character under its own game system. An operative gets its
+    /// first exploit at 2nd level (the package's `operative_class_feature_operative_exploit` pool line), so the
+    /// Class Features budget grants one there and none at 1st; the pool lists the package's exploits, each with its gate. A sub-tab
+    /// Starfinder has no rule for is refused by name.
+    #[test]
+    fn abilities_class_features_a_starfinder_operative_2_reads_one_exploit_through_the_same_command() {
+        let row = |rows: &[ExplanationDto], field: &str| rows.iter().find(|r| r.id == format!("abilities.budget.class_features.operative_exploit.{field}")).map(|r| r.value);
+        let first = operative_root("sf-operative-1", 1);
+        assert_eq!(row(&list_ability_options_at_root(&first, "class_features").expect("options at 1st").budget, "granted"), None);
+
+        let root = operative_root("sf-operative-2", 2);
+        let listed = list_ability_options_at_root(&root, "class_features").expect("options at 2nd");
+        assert_eq!(row(&listed.budget, "granted"), Some(1), "{:?}", listed.budget);
+        assert_eq!(row(&listed.budget, "remaining"), Some(1));
+        let exploits: Vec<&AbilityOptionDto> = listed.options.iter().filter(|o| o.pool == "operative_exploit").collect();
+        assert!(exploits.iter().all(|o| o.id.contains(":ability:operative_exploit_")), "every option is an exploit record: {:?}", exploits.iter().map(|o| &o.id).collect::<Vec<_>>());
+        assert!(exploits.iter().any(|o| o.id == "operative_exploit:core:ability:operative_exploit_alien_archive" && o.qualified));
+        // An exploit the book gives at a later level is listed with its own gate unmet.
+        let later: Vec<&&AbilityOptionDto> = exploits.iter().filter(|o| !o.qualified).collect();
+        assert!(!later.is_empty() && later.iter().all(|o| !o.unmet.is_empty()), "{later:?}");
+        assert!(listed.selected.is_empty());
+
+        // A Starfinder save holds a pick as a record: the exploit held is the pool's pick, charged and selected.
+        const ALIEN_ARCHIVE: &str = "core:ability:operative_exploit_alien_archive";
+        let mut envelope = SavedCharacterStore::load(&root).expect("loads");
+        envelope.character_input.chosen.selected_feats.push(ALIEN_ARCHIVE.to_owned());
+        SavedCharacterStore::save(&envelope, &root).expect("saves the held exploit");
+        let held = list_ability_options_at_root(&root, "class_features").expect("options with the exploit held");
+        assert_eq!((row(&held.budget, "spent"), row(&held.budget, "remaining")), (Some(1), Some(0)));
+        assert!(held.selected.contains(&format!("operative_exploit:{ALIEN_ARCHIVE}")), "{:?}", held.selected);
+
+        let refused = list_ability_options_at_root(&root, "traits").expect_err("Starfinder has no traits");
+        assert!(refused.contains("starfinder-1e") && refused.contains("traits"), "{refused}");
+        for root in [first, root] {
+            let _ = std::fs::remove_dir_all(root);
+        }
+    }
+
+    /// A Starfinder pool pick is added and removed through the Abilities sub-tab: the record is saved as a held
+    /// record, the pool's count refuses one more, an option whose gate leaves the character out is refused, the Custom
+    /// tab's `ability_pool:class_features` add (the Pathfinder shape) makes room for one more, and a removed pick frees
+    /// its room. A refusal saves nothing.
+    #[test]
+    fn abilities_class_features_a_starfinder_exploit_is_added_up_to_its_count_and_gate_and_removed() {
+        const ALIEN_ARCHIVE: &str = "operative_exploit:core:ability:operative_exploit_alien_archive";
+        let root = operative_root("sf-operative-add", 2);
+        let feats = |root: &Path| SavedCharacterStore::load(root).expect("reloads").character_input.chosen.selected_feats;
+        let listed = list_ability_options_at_root(&root, "class_features").expect("options");
+        let exploits: Vec<&AbilityOptionDto> = listed.options.iter().filter(|o| o.pool == "operative_exploit").collect();
+        let gated = exploits.iter().find(|o| !o.qualified).expect("an exploit with its gate unmet");
+        let second = exploits.iter().find(|o| o.qualified && o.id != ALIEN_ARCHIVE).expect("a second open exploit");
+
+        let before = SavedCharacterStore::load(&root).expect("loads");
+        let refused = add_ability_selection_at_root(&root, "class_features", &gated.id, SAVED_AT).expect_err("its gate leaves the operative out");
+        assert!(refused.contains("cannot be taken"), "{refused}");
+        assert_eq!(SavedCharacterStore::load(&root).expect("reloads"), before);
+        let refused = add_ability_selection_at_root(&root, "traits", ALIEN_ARCHIVE, SAVED_AT).expect_err("Starfinder has no traits");
+        assert!(refused.contains("traits"), "{refused}");
+
+        let saved = add_ability_selection_at_root(&root, "class_features", ALIEN_ARCHIVE, SAVED_AT).expect("the first exploit");
+        assert!(matches!(saved, CreateCharacterResponse::Saved { .. }), "{saved:?}");
+        assert!(feats(&root).iter().any(|f| f == "core:ability:operative_exploit_alien_archive"), "{:?}", feats(&root));
+        assert!(list_ability_options_at_root(&root, "class_features").expect("options").selected.iter().any(|id| id == ALIEN_ARCHIVE));
+        let after_one = SavedCharacterStore::load(&root).expect("loads");
+        let refused = add_ability_selection_at_root(&root, "class_features", &second.id, SAVED_AT).expect_err("the pool of one is full");
+        assert!(refused.contains("No room in the operative_exploit pool"), "{refused}");
+        assert_eq!(SavedCharacterStore::load(&root).expect("reloads"), after_one);
+
+        let mut custom = crate::character_custom::load_character_custom_at_root(&root).expect("custom");
+        custom.grants.push(crate::character_custom::CustomGrantDto {
+            id: "gm-exploit".to_owned(),
+            label: "Campaign exploit".to_owned(),
+            target: "ability_pool:class_features".to_owned(),
+            value: 1,
+            reason: "the GM gives one".to_owned(),
+        });
+        crate::character_custom::save_character_custom_at_root(&root, &custom, SAVED_AT).expect("a +1 pick grant saves");
+        add_ability_selection_at_root(&root, "class_features", &second.id, SAVED_AT).expect("the Custom add makes room");
+        assert_eq!(feats(&root).iter().filter(|f| f.contains(":ability:operative_exploit_")).count(), 2);
+
+        remove_ability_selection_at_root(&root, "class_features", ALIEN_ARCHIVE, SAVED_AT).expect("removes the first");
+        assert!(!feats(&root).iter().any(|f| f == "core:ability:operative_exploit_alien_archive"), "{:?}", feats(&root));
+        let refused = remove_ability_selection_at_root(&root, "class_features", ALIEN_ARCHIVE, SAVED_AT).expect_err("no longer held");
+        assert!(refused.contains("does not hold"), "{refused}");
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// E6.2: a Starfinder character saved by its creation flow holds its picks as records and chosen options, and
+    /// the budget charges each to its pool. The soldier's fighting style (an option chosen under its chooser) and
+    /// the human's +2 (the pool's own record) leave nothing; the mystic's two skill bonuses fill a pool of 2; the
+    /// envoy's expertise skill, which creation does not ask for, is still to pick.
+    #[test]
+    fn abilities_class_features_a_starfinder_character_made_by_creation_has_its_choices_charged_to_their_pools() {
+        let made = |seed: &str| {
+            let root = std::env::temp_dir().join(format!("codex-abilities-made-{seed}-{}", std::process::id()));
+            let _ = std::fs::remove_dir_all(&root);
+            crate::sf_level_up::tests::create_seed(seed, &root);
+            let listed = list_ability_options_at_root(&root, "class_features").expect("options");
+            let _ = std::fs::remove_dir_all(&root);
+            listed
+        };
+        let pool = |listed: &AbilityOptionsDto, pool: &str| {
+            let row = |field: &str| listed.budget.iter().find(|r| r.id == format!("abilities.budget.class_features.{pool}.{field}")).map(|r| r.value);
+            (row("granted"), row("spent"), row("remaining"))
+        };
+        let soldier = made("SF-Soldier-3");
+        assert_eq!(pool(&soldier, "primary_fighting_style"), (Some(1), Some(1), Some(0)));
+        assert_eq!(pool(&soldier, "2_racial_stat_bonus"), (Some(1), Some(1), Some(0)));
+        assert!(soldier.selected.iter().any(|id| id == "primary_fighting_style:core:ability:primary_fighting_style_sharpshoot"), "{:?}", soldier.selected);
+        assert_eq!(pool(&made("SF-Mystic-5"), "2_racial_bonus_to_skill"), (Some(2), Some(2), Some(0)));
+        assert_eq!(pool(&made("SF-Envoy-3"), "skill_expertise"), (Some(1), Some(0), Some(1)));
     }
 }

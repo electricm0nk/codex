@@ -10,7 +10,7 @@
     "raw_tokens": [
       {
         "key": "KEY",
-        "value": "[redacted PI]"
+        "value": "Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_205)"
       },
       {
         "key": "NAMEISPI",
@@ -30,7 +30,7 @@
       },
       {
         "key": "PREMULT",
-        "value": "[redacted PI]"
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_205)],[!PREFACT:1,ABILITIES,Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_205)_MysterySkills=True,Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_205)_MysterySpell6=True,Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_205)_MysterySpell10=True,Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_205)_MysterySpell12=True,Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_205)_MysterySpell16=True,Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_205)_MysterySpell18=True,Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_205)_Revelation1=True]"
       },
       {
         "key": "DESCISPI",
@@ -42,15 +42,15 @@
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Internal|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_205) ~ Class Skills|PRECLASS:1,Oracle=1"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Internal|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_205) ~ Bonus Spells|PRECLASS:1,Oracle=1"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_205) ~ Divining Dance|PRECLASS:1,Oracle=1"
       },
       {
         "key": "COST",

@@ -1,0 +1,20 @@
+command: scripts/run_tests.sh -- bash -c 'cd apps/desktop/src-tauri && cargo test --locked --no-fail-fast; echo DESKTOP_EXIT=$?; cd ../../.. && python3 scripts/slow_tier.py run desktop; echo SLOW_EXIT=$?' (at 44697bd0c3)
+run_tests.sh: running on guest test-02 at 44697bd0c35e1cf290e55766c0d83fc41854c346 plus the uncommitted tree
+test character_hub::tests::thrown_damage_total_of_a_carried_dagger_reads_as_carried ... ok
+test character_hub::tests::worn_vs_carried_a_carried_item_moves_no_number_on_the_sheet ... ignored, slow
+test result: ok. 1335 passed; 0 failed; 230 ignored; 0 measured; 0 filtered out; finished in 364.18s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 118 passed; 0 failed; 25 ignored; 0 measured; 0 filtered out; finished in 25.21s
+test result: ok. 120 passed; 0 failed; 25 ignored; 0 measured; 0 filtered out; finished in 23.68s
+test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+DESKTOP_EXIT=0
+test character_hub::tests::worn_vs_carried_a_carried_item_moves_no_number_on_the_sheet ... ok
+test result: ok. 228 passed; 0 failed; 0 ignored; 0 measured; 1337 filtered out; finished in 1732.58s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 119 filtered out; finished in 39.18s
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 121 filtered out; finished in 37.94s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 38.12s
+slow tier desktop: 277 of 277 listed tests passed; cargo exit 0
+SLOW_EXIT=0

@@ -1,4 +1,5 @@
 import { buildSpellPickerOffering } from './spellsTabModel';
+import { filterSpellRows, spellFilterColumns } from './spellDialogModel';
 import type { SpellCatalogEntryDto } from '../boundary/loadSpellCatalog';
 import type { ClassSpellLevelsDto } from '../boundary/loadClassSpellLevels';
 import { assert, assertEqual } from '../testSupport/asserts';
@@ -35,7 +36,7 @@ const CATALOG: SpellCatalogEntryDto[] = [
   // (Bard's level), a Wizard learns it at 2.
   { key: 'Hideous Laughter', book: 'CRB', school: 'Enchantment', level: 1, description: 'Subject loses actions.', duration: null, range: null },
   // Cleric/Druid/Bard spell. On no wizard list — must be removed.
-  { key: 'Cure Light Wounds', book: 'CRB', school: 'Conjuration', level: 1, description: 'Cures 1d8 damage.', duration: null, range: null },
+  { key: 'Cure Light Wounds', book: 'CRB', school: 'Conjuration', level: 1, description: 'Cures 1d8 damage.', duration: null, range: null, domains: [{ domain: 'Healing', level: 1 }] },
   // Druid-only. Must be removed.
   { key: 'Antilife Shell', book: 'CRB', school: 'Abjuration', level: 6, description: '10-ft. field hedges out living creatures.', duration: null, range: null },
   // A real `apg_spells.lst` gap: resolves, but the corpus row carries no
@@ -76,6 +77,8 @@ async function main() {
   verifiesAClassWithNoIngestedListIsNotNarrowed();
   verifiesNoRoutedClassIsNotNarrowed();
   verifiesASchoolIsNeverFabricatedForACorpusGapRow();
+  verifiesTheSheetPickerFiltersOnTheClassLevelAndSchool();
+  verifiesTheSheetPickerOffersADomainFilterOnlyForAClassWithDomains();
 }
 
 function offering(classId: string | null) {
@@ -163,6 +166,35 @@ function verifiesASchoolIsNeverFabricatedForACorpusGapRow() {
     'a corpus row with no SCHOOL: token omits the school rather than inventing one, while ' +
       'still carrying the class level the class list does state'
   );
+}
+
+function verifiesTheSheetPickerFiltersOnTheClassLevelAndSchool() {
+  const rows = offering('class:wizard');
+  assertEqual(
+    JSON.stringify(spellFilterColumns(rows)),
+    JSON.stringify([
+      { label: 'Level', values: ['1', '2', '4', '9'] },
+      { label: 'School', values: ['Conjuration', 'Enchantment', 'Evocation'] },
+    ]),
+    "the filter values are the wizard's own levels and the records' schools"
+  );
+  assertEqual(filterSpellRows(rows, { Level: '2', School: 'Enchantment' }).map((row) => row.key).join(), 'Hideous Laughter', 'level 2 is the class level, not the record minimum of 1');
+  assertEqual(
+    JSON.stringify(spellFilterColumns(offering('class:magus')).map((column) => column.label)),
+    JSON.stringify(['School']),
+    'with no class list there is no class level to filter on, only the school'
+  );
+}
+
+function verifiesTheSheetPickerOffersADomainFilterOnlyForAClassWithDomains() {
+  const cleric = offering('class:cleric');
+  assertEqual(
+    JSON.stringify(spellFilterColumns(cleric).find((column) => column.label === 'Domain')?.values),
+    JSON.stringify(['Healing']),
+    "a cleric's Domain values are the domains its offered records name"
+  );
+  assertEqual(filterSpellRows(cleric, { Domain: 'Healing' }).map((row) => row.key).join(), 'Cure Light Wounds', 'Domain Healing lists that spell');
+  assert(!spellFilterColumns(offering('class:wizard')).some((column) => column.label === 'Domain'), 'a wizard gets no Domain filter');
 }
 
 void main();

@@ -1,0 +1,4 @@
+census-red.txt total 1326 unreachable 6 reachable 1039
+census-after.txt total 1326 unreachable 4 reachable 1041
+('abilitypool', 'reachable', '') 734 -> 736
+('abilitypool', 'unreachable', "engine gate: the record's own once-only prerequisite (`!PREABILITY:<itself>`) gates its pool line") 2 -> 0

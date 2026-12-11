@@ -3,18 +3,7 @@
   "completeness": "full",
   "data": {
     "member_types": [
-      "SpecialQuality",
-      "AcadamaeReward",
-      "ArcanamiriumReward",
-      "[redacted PI]",
-      "KintargoOperaHouseReward",
-      "OenopionFleshforgesReward",
-      "PoisionersGuildReward",
-      "WhiteGrottoReward",
-      "MonasteryReward",
-      "CitadelEnferacReward",
-      "TheHarrowedSocietyReward",
-      "CrimsonCitadelReward"
+      "codex_named_unit_term_pi_blacklist_pi_screening_rs_56Reward"
     ],
     "description": "Pay tuition for a semester.",
     "key": "Scholarship Aid ~ Secret Society",
@@ -30,7 +19,7 @@
       },
       {
         "key": "TYPE",
-        "value": "[redacted PI]"
+        "value": "SpecialQuality.AcadamaeReward.ArcanamiriumReward.codex_named_unit_term_pi_blacklist_pi_screening_rs_56Reward.KintargoOperaHouseReward.OenopionFleshforgesReward.PoisionersGuildReward.WhiteGrottoReward.MonasteryReward.CitadelEnferacReward.TheHarrowedSocietyReward.CrimsonCitadelReward"
       },
       {
         "key": "DESC",

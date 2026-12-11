@@ -40,7 +40,7 @@ function completeBugPayload(surface: TesterWorkbenchSurface): FeedbackEvidencePa
 
 function completeOperatorInput(overrides: Partial<OperatorInput> = {}): OperatorInput {
   return {
-    receiptId: 'SD15-RR-20260701-001',
+    receiptId: 'RR-20260701-001',
     createdAt: '2026-07-01T10:00:00Z',
     lastUpdatedAt: '2026-07-01T10:05:00Z',
     primaryClass: 'rules-engine-defect',
@@ -48,10 +48,10 @@ function completeOperatorInput(overrides: Partial<OperatorInput> = {}): Operator
     reproductionStatus: 'reproduced',
     reproductionStepsOrImpossibilityNote: 'Followed the tester launch path and reproduced on the governed alpha build.',
     adjacentAuthorityReferences: [
-      'programs/codex/plans/spec-domains/SD-13-core-class-race-roster-and-level-10-progression-matrix.md',
+      'evidence/core-class-race-roster-and-level-10-progression-matrix.md',
     ],
     evidenceSufficiencyNote: 'Sufficient for rules-engine triage; regression rerun receipt still needed for closure use.',
-    nextRequiredSurface: 'regression evidence receipt with SD-13 progression context',
+    nextRequiredSurface: 'regression evidence receipt with progression context',
     ...overrides,
   };
 }
@@ -73,7 +73,7 @@ async function main() {
 
 function exposesOnlyDictionaryVocabulary() {
   // The eight SD-15 triage classes from triage-class-dictionary.md, no invented extras.
-  assertEqual(PRIMARY_CLASSES.length, 8, 'exactly the eight SD-15 primary classes are defined');
+  assertEqual(PRIMARY_CLASSES.length, 8, 'exactly the eight primary triage classes are defined');
   const ids = PRIMARY_CLASSES.map((c) => c.id);
   for (const expected of [
     'ui-or-presentation-defect',
@@ -129,7 +129,7 @@ function partitionsPreserveTesterAutoOperatorSplit() {
 
   const build = partitions.autoCaptured.find((e) => e.key === 'buildLabel');
   assert(!!build, 'auto-captured partition includes build label');
-  assert(!!build && build.value === 'Codex 0.43.0-test', 'build label preserved from auto-captured evidence');
+  assert(!!build && build.value === 'Codex 0.46.0-test', 'build label preserved from auto-captured evidence');
 
   const primaryClass = partitions.operatorAdded.find((e) => e.key === 'primaryClass');
   assert(!!primaryClass, 'operator-added partition includes primary class');
@@ -327,8 +327,8 @@ function textDraftIsCopyableAndPreservesEvidence() {
   const text = result.textDraft;
   assertEqual(typeof text, 'string', 'text draft is a string');
   assert(text.length > 0, 'text draft is non-empty');
-  assert(text.includes('SD15-RR-20260701-001'), 'text draft carries the receipt id');
-  assert(text.includes('Codex 0.43.0-test'), 'text draft carries the build label');
+  assert(text.includes('RR-20260701-001'), 'text draft carries the receipt id');
+  assert(text.includes('Codex 0.46.0-test'), 'text draft carries the build label');
   assert(text.includes('The preview crashed when computing baseline AC.'), 'text draft carries observed behavior');
   assert(text.includes('rules-engine'), 'text draft carries the operator primary class');
   assert(/tester-supplied/i.test(text), 'text draft labels the tester-supplied partition');

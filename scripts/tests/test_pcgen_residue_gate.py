@@ -1,5 +1,5 @@
 """Unit tests for `scripts/pcgen_residue_gate.py` -- `AT-35-E1-005`
-(`docs/release/SD-35-corpus-sheet-completion/epic-breakdown.md`), enforcing
+(`docs/stc/stc-35-corpus-sheet-completion/epic-breakdown.md`), enforcing
 `decisions.md` §11 (no PCGen on the live side; the count never rises; zero at
 closure).
 

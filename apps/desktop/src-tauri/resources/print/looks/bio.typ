@@ -1,11 +1,34 @@
 // The `bio` look (SD-40 E3.4, decisions.md §23.1 item 5, §24.9): the Bio section's page. The heading
 // ("Details") over the details as a two-column form, each label beside its value on a ruled line
 // (an empty value is the bare line the player writes on); then each text row (the Biography, then
-// each campaign) under its name, a paragraph per line; then blank ruled lines of 0.5 cm (SD-m) to
+// each campaign) under its name, its Markdown as text; then blank ruled lines of 0.5 cm (SD-m) to
 // the foot of the page. It formats strings it is given; it computes nothing (NR-2).
 //
 // The rows, as `print/blocks/core.rs` `character_details` sends them: kind `detail` (label, value 0)
-// and kind `text` (label = the name, notes = the paragraphs); a row of another kind prints as a field.
+// and kind `text` (label = the name, markdown = its lines); a row of another kind prints as a field.
+
+// The player's Markdown (a row's `markdown`, as `print/blocks/markdown.rs` reads it): headings,
+// paragraphs and list items, each a run of spans. A span's words print through `text()`, so the
+// player's text is never Typst markup or code (`#import` prints as those characters).
+#let md-span(s) = {
+  let body = text(s.text)
+  if s.bold { body = strong(body) }
+  if s.italic { body = emph(body) }
+  let url = s.at("link", default: none)
+  if url != none { body = link(url, body) }
+  body
+}
+
+#let markdown(lines, size: 10pt) = for l in lines {
+  let body = text(size: size, l.spans.map(md-span).sum(default: []))
+  if l.kind == "heading" {
+    block(sticky: true, above: 0.8em, below: 0.5em, text(size: size + calc.max(0, 4 - l.level) * 1pt, weight: "bold", body))
+  } else if l.kind == "item" {
+    block(above: 0.35em, below: 0.35em, pad(left: l.level * 1.2em, grid(columns: (1.2em, 1fr), text(size: size, l.marker), body)))
+  } else {
+    block(above: 0.5em, below: 0.5em, body)
+  }
+}
 
 #let slot = 0.5cm
 // The page's bottom margin (frame.typ's `margin.y`): the ruled lines stop where the footer's band
@@ -35,9 +58,7 @@
   grid(columns: (1fr, 1fr), column-gutter: 1.4em, row-gutter: 0.3em, ..details.map(field))
   for r in texts {
     block(sticky: true, above: 1.2em, below: 0.5em, text(size: 11pt, weight: "bold", r.label))
-    for n in r.notes {
-      block(above: 0.5em, below: 0.5em, text(size: 10pt, n))
-    }
+    markdown(r.at("markdown", default: ()))
   }
   v(0.8em)
   // The lines that fit between here and the page's foot, whole: none spills onto a page of its own.

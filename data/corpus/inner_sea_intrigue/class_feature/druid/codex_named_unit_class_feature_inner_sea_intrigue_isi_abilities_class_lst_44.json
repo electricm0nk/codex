@@ -10,7 +10,7 @@
     "raw_tokens": [
       {
         "key": "KEY",
-        "value": "[redacted PI]"
+        "value": "Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_44)"
       },
       {
         "key": "NAMEISPI",
@@ -30,7 +30,7 @@
       },
       {
         "key": "PREMULT",
-        "value": "[redacted PI]"
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_44)],[!PREFACT:1,ABILITIES,Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_44)_NatureSense=True,Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_44)_NatureBond=True,Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_44)_SpontaneousCasting=True,Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_44)_ResistNaturesLure=True]"
       },
       {
         "key": "DESCISPI",
@@ -42,23 +42,23 @@
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Internal|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_44) ~ Nithveil Skills|PRECLASS:1,Druid=1"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_44) ~ Nature Bond|PRECLASS:1,Druid=1"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_44) ~ Animal Speech|PRECLASS:1,Druid=1"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_44) ~ Resist Fey Influence|PRECLASS:1,Druid=4"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_44) ~ Locate Nithveil|PRECLASS:1,Druid=9"
       },
       {
         "key": "COST",

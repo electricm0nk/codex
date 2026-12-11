@@ -14,6 +14,8 @@ import { StarfinderCharacterSheet } from './StarfinderCharacterSheet';
 import { CyberpunkCharacterSheet } from './CyberpunkCharacterSheet';
 import { isCyberpunkCharacter } from './cyberpunkSheetModel';
 import { isStarfinderCharacter } from './starfinderSheetModel';
+import { listPacks, type StoredPack } from '../packs/packStore';
+import { PackBuildScreen } from '../packs/build/PackBuildScreen';
 import { LandingScreen, type RuleSetId } from './LandingScreen';
 import { LoadCharacterScreen } from './LoadCharacterScreen';
 import { CharacterSheet } from './CharacterSheet';
@@ -52,17 +54,18 @@ type Mode =
   | 'campaign-list'
   | 'campaign-create'
   | 'campaign-edit'
-  | 'campaign-sheet';
+  | 'campaign-sheet'
+  | 'pack-build';
 
 /**
  * The hub inside its frame. Create a character uses the whole window; every other screen keeps the
  * centered reading width it was designed for (see `layout/screenLayout.ts`).
  */
-export function CharacterHubPage({ claimMain }: { claimMain: (goMain: () => void) => () => void }) {
+export function CharacterHubPage({ claimMain, settingsOpen }: { claimMain: (goMain: () => void) => () => void; settingsOpen: boolean }) {
   const [wide, setWide] = useState(false);
   return (
     <div style={hubFrameStyle(wide)}>
-      <CharacterHubScreens onWideChange={setWide} claimMain={claimMain} />
+      <CharacterHubScreens onWideChange={setWide} claimMain={claimMain} settingsOpen={settingsOpen} />
     </div>
   );
 }
@@ -70,10 +73,13 @@ export function CharacterHubPage({ claimMain }: { claimMain: (goMain: () => void
 function CharacterHubScreens({
   onWideChange,
   claimMain,
+  settingsOpen,
 }: {
   onWideChange: (wide: boolean) => void;
   /** App's menu host claim (`AppMenuHost.claimMain`). */
   claimMain: (goMain: () => void) => () => void;
+  /** Settings (App's modal) is open over this page; the packs are listed again when it closes. */
+  settingsOpen: boolean;
 }) {
   const [mode, setMode] = useState<Mode>('landing');
   // Layout effect, not a plain effect: the frame must widen before the Create form paints.
@@ -84,6 +90,15 @@ function CharacterHubScreens({
   const offMain = mode !== 'landing';
   useLayoutEffect(() => (offMain ? claimMain(() => setMode('landing')) : undefined), [offMain, claimMain]);
   const [ruleSet, setRuleSet] = useState<RuleSetId>('pathfinder-1e');
+  const [packs, setPacks] = useState<StoredPack[]>([]);
+  // The pack whose build screens are open (mode 'pack-build').
+  const [buildPack, setBuildPack] = useState<StoredPack | null>(null);
+  // Re-listed each time the landing screen shows and each time Settings closes over it, so a pack
+  // added or removed in Settings shows at once.
+  useEffect(() => {
+    if (mode !== 'landing' || settingsOpen) return;
+    listPacks().then(setPacks, () => setPacks([]));
+  }, [mode, settingsOpen]);
   const [starfinderCatalogKind, setStarfinderCatalogKind] = useState<StarfinderCatalogKind>('race');
   const [cyberpunkCatalogKind, setCyberpunkCatalogKind] = useState<string>('role');
   const [sheet, setSheet] = useState<{ row: CharacterHubListRowSurface; detail: LoadSavedCharacterResponse | null } | null>(null);
@@ -133,8 +148,17 @@ function CharacterHubScreens({
         }}
         onCampaignManager={() => setMode('campaign-list')}
         onDmToolkit={() => setMode('dm-toolkit')}
+        packs={packs}
+        onOpenPack={(pack) => {
+          setBuildPack(pack);
+          setMode('pack-build');
+        }}
       />
     );
+  }
+
+  if (mode === 'pack-build' && buildPack) {
+    return <PackBuildScreen packId={buildPack.packId} packName={buildPack.name ?? buildPack.packId} onClose={() => setMode('landing')} />;
   }
 
   if (mode === 'equipmentCatalog') {

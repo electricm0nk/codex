@@ -1,0 +1,11 @@
+{
+  "schema": "kinds/derived_value.schema.json",
+  "instance": {
+    "kind": "derived_value",
+    "name": "Stamina",
+    "formula": "ceil((GRT + WIT) / 2)",
+    "formula_text": "(Grit + Wits) / 2, round up",
+    "minimum": 1,
+    "sheet_label": "Stamina"
+  }
+}

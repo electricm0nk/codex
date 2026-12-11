@@ -10,7 +10,9 @@
 //   - AV-SCH-2: update-manifest schema exists and is used by shell tests.
 //   - AV-SCH-3: signature reserved, null allowed (positive manifest fixture).
 //   - AV-SCH-5: manifest locks `tranche_id` and `release_notes_path`.
-//   - AV-SCH-6: `release_notes_path` regex locks the path.
+//   - Notes label (decisions.md §20, DEF-5): `release_notes_path` is optional with no pattern; an
+//     update file with the old-form label and one without it both parse. AV-SCH-6 (the label's
+//     regex) is retired: the app reads the notes from `release_notes_url`, never from the label.
 //   - AV-SCH-8: manifest_url regex; sanity asserted post-parse (channel-index side).
 
 import { assert, assertEqual } from '../testSupport/asserts';
@@ -25,7 +27,7 @@ const UPDATE_MANIFEST_JSON = `{
   "source_branch": "develop",
   "source_commit": "d94edcbfc2f3a6f428895eb9c3e504fc7a363ade",
   "release_notes_path": "docs/release/SD-16/release-notes.md",
-  "release_notes_url": "https://raw.githubusercontent.com/electricm0nk/codex/develop/docs/release/SD-16/release-notes.md",
+  "release_notes_url": "https://raw.githubusercontent.com/electricm0nk/codex/develop/release-notes.md",
   "release_notes_hash": "0000000000000000000000000000000000000000000000000000000000000000",
   "linux_appimage": {
     "name": "codex_0.0.0-alpha.20260704.1_amd64.AppImage",
@@ -101,7 +103,7 @@ export function test_av_sch_2_update_manifest_positive(): void {
   if (result.ok) {
     assertEqual(result.data.tranche_id, 'STC-CODEX-SD-16', 'AV-SCH-5: tranche_id must be canonical');
     assert(
-      /^docs\/release\/[^/]+\/release-notes\.md$/.test(result.data.release_notes_path),
+      /^docs\/release\/[^/]+\/release-notes\.md$/.test(result.data.release_notes_path ?? ''),
       'AV-SCH-6: release_notes_path must match the canonical regex',
     );
     assert(result.data.linux_appimage.size_bytes >= 1, 'linux_appimage.size_bytes must be >= 1');
@@ -156,20 +158,33 @@ export function test_av_sch_5_manifest_tranche_id_and_path_locked_at_parse(): vo
   }
 }
 
-// ---------- AV-SCH-6 ----------
+// ---------- Notes label: optional, no pattern (decisions.md §20) ----------
 
-export function test_av_sch_6_manifest_rejects_bad_path(): void {
-  const result = parseUpdateManifest(BAD_PATH_JSON);
-  assert(!result.ok, 'release-manifest.bad-path fixture MUST be rejected');
-  if (!result.ok) {
-    const patternError = result.errors.find(
-      (e) => e.keyword === 'pattern' && (e.instancePath ?? '').endsWith('/release_notes_path'),
-    );
-    assert(
-      patternError !== undefined,
-      `expected pattern violation on release_notes_path, got ${JSON.stringify(result.errors)}`,
-    );
+// The same positive file with the label line removed: the shape 0.47 writes.
+const WITHOUT_NOTES_LABEL_JSON = UPDATE_MANIFEST_JSON.split('\n')
+  .filter((line) => !line.includes('release_notes_path'))
+  .join('\n');
+
+export function test_update_file_with_the_old_form_notes_label_parses(): void {
+  const result = parseUpdateManifest(UPDATE_MANIFEST_JSON);
+  assert(result.ok, `update file with the old-form label must parse: ${JSON.stringify(result.ok ? null : result.errors)}`);
+  if (result.ok) {
+    assertEqual(result.data.release_notes_path, 'docs/release/SD-16/release-notes.md', 'old-form label round-trips');
   }
+}
+
+export function test_update_file_without_the_notes_label_parses(): void {
+  assert(!WITHOUT_NOTES_LABEL_JSON.includes('release_notes_path'), 'fixture must drop the label');
+  const result = parseUpdateManifest(WITHOUT_NOTES_LABEL_JSON);
+  assert(result.ok, `update file without the label must parse: ${JSON.stringify(result.ok ? null : result.errors)}`);
+  if (result.ok) {
+    assertEqual(result.data.release_notes_path, undefined, 'absent label stays absent');
+  }
+}
+
+export function test_any_notes_label_value_parses(): void {
+  const result = parseUpdateManifest(BAD_PATH_JSON);
+  assert(result.ok, `a label outside the old form must parse: ${JSON.stringify(result.ok ? null : result.errors)}`);
 }
 
 // ---------- Invalid JSON input sanity ----------
@@ -193,7 +208,7 @@ const WINDOWS_MSI_MANIFEST_JSON = `{
   "source_branch": "develop",
   "source_commit": "d94edcbfc2f3a6f428895eb9c3e504fc7a363ade",
   "release_notes_path": "docs/release/SD-16/release-notes.md",
-  "release_notes_url": "https://raw.githubusercontent.com/electricm0nk/codex/develop/docs/release/SD-16/release-notes.md",
+  "release_notes_url": "https://raw.githubusercontent.com/electricm0nk/codex/develop/release-notes.md",
   "release_notes_hash": "0000000000000000000000000000000000000000000000000000000000000000",
   "linux_appimage": {
     "name": "codex_0.0.0-alpha.20260711.1_amd64.AppImage",
@@ -234,7 +249,7 @@ const MACOS_DMG_MANIFEST_JSON = `{
   "source_branch": "develop",
   "source_commit": "d94edcbfc2f3a6f428895eb9c3e504fc7a363ade",
   "release_notes_path": "docs/release/SD-16/release-notes.md",
-  "release_notes_url": "https://raw.githubusercontent.com/electricm0nk/codex/develop/docs/release/SD-16/release-notes.md",
+  "release_notes_url": "https://raw.githubusercontent.com/electricm0nk/codex/develop/release-notes.md",
   "release_notes_hash": "0000000000000000000000000000000000000000000000000000000000000000",
   "linux_appimage": {
     "name": "codex_0.0.0-alpha.20260711.1_amd64.AppImage",
@@ -373,7 +388,9 @@ function run(): void {
   test_av_sch_2_update_manifest_positive();
   test_av_sch_3_update_manifest_signature_missing_accepted();
   test_av_sch_5_manifest_tranche_id_and_path_locked_at_parse();
-  test_av_sch_6_manifest_rejects_bad_path();
+  test_update_file_with_the_old_form_notes_label_parses();
+  test_update_file_without_the_notes_label_parses();
+  test_any_notes_label_value_parses();
   test_parseUpdateManifest_invalid_json_returns_typed_error();
   test_windows_msi_block_optional_and_typed();
   test_macos_dmg_block_optional_and_typed();
@@ -382,7 +399,7 @@ function run(): void {
   test_manifest_1_1_0_without_linux_deb_still_parses();
   test_windows_nsis_block_optional_and_typed();
   test_windows_nsis_block_rejects_missing_sha256();
-  console.log('parseUpdateManifest.test.ts: 10/10 AV-SCH-* + Windows MSI + macOS DMG + Linux deb assertions passed');
+  console.log('parseUpdateManifest.test.ts: 14/14 AV-SCH-* + notes label + Windows MSI + macOS DMG + Linux deb assertions passed');
 }
 
 run();

@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:codex-pack:rules-1.0:kinds:sheet_field",
+  "x-rules-version": "1.0",
+  "title": "Sheet field",
+  "description": "One place on a printed sheet page and what fills it: a record (pointer), an engine value (value), or nothing (null: a blank the player writes in).",
+  "allOf": [
+    {
+      "$ref": "urn:codex-pack:rules-1.0:record"
+    }
+  ],
+  "type": "object",
+  "required": [
+    "kind",
+    "sheet_page",
+    "position",
+    "section",
+    "filled_by"
+  ],
+  "properties": {
+    "kind": {
+      "const": "sheet_field"
+    },
+    "sheet_page": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "position": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "section": {
+      "type": "string",
+      "minLength": 1
+    },
+    "field_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "boxes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "filled_by": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "urn:codex-pack:rules-1.0:record#/$defs/pointer"
+        },
+        {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "properties": {
+            "value": {
+              "description": "An engine value's name.",
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

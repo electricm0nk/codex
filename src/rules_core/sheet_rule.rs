@@ -91,7 +91,7 @@ pub struct SheetRule {
     /// What holding it does to the fact set.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub grants: Vec<Effect>,
-    /// On a CLASS principal only (SD-36 F1c-3, defect D4; `epic-f-class-completion.md` §3.4):
+    /// On a CLASS principal only (defect D4):
     /// the converter attests the class's grant closure complete -- every rule the class line
     /// reaches through `Granter::Class` / `Granter::Rule` edges (a class-selection class's base
     /// class line included) converted with ZERO closure defects (unresolved reference, ambiguous
@@ -100,7 +100,7 @@ pub struct SheetRule {
     /// a reader may answer a known EMPTY set only when this is true.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub closure_complete: bool,
-    /// On a record principal only (SD-36 F1c-4, defect D7): the converter attests that EVERY
+    /// On a record principal only (defect D7): the converter attests that EVERY
     /// character holds this record unconditionally -- a global ability the oracle grants from an
     /// object every character holds (PCGen gives every character every `STAT:` and `SAVE:` row,
     /// `PlayerCharacter.java:572-573`; the Pathfinder Strength row carries
@@ -173,7 +173,7 @@ pub enum ProsePiece {
     ChoiceName(ChoiceId),
     /// `"1d6+"` with a modifier stays dice.
     Dice { dice: String, modifier: Option<Expr> },
-    /// SD-36 F7b: dice whose NUMBER is a formula the source wrote into the words
+    /// Dice whose NUMBER is a formula the source wrote into the words
     /// (`(min(10,CASTERLEVEL))d6`, the Fireball damage): `count` dice of `sides` sides. The sheet
     /// prints `5d6` for a caster level 5 character; with no character the catalog prints the
     /// rule's words ("1d6 per caster level (maximum 10d6)").
@@ -516,8 +516,7 @@ pub enum ProfRef {
     Chosen(ChoiceId),
     /// A conjunctive weapon selector (PCGen's `TYPE=Martial.Ranged`) whose every tag the live
     /// `WeaponTableEntry` can answer directly -- a tier (`proficiency`) AND/OR a reach
-    /// (`is_melee`/`is_ranged`). SD-36 Epic F1-3 (`epic-f-class-completion.md` §3.2/§3.3): today's
-    /// converter joined a conjunction into one lossy word (`"Light.Martial"`); this is the list
+    /// (`is_melee`/`is_ranged`). The earlier converter joined a conjunction into one lossy word (`"Light.Martial"`); this is the list
     /// instead. A conjunct carrying a tag the table cannot answer (e.g. `Light`, `Thrown`) is
     /// never put here -- it becomes a [`ProfRef::WeaponSet`] instead, expanded at ingest.
     WeaponAllOf(Vec<Tag>),
@@ -527,7 +526,7 @@ pub enum ProfRef {
     /// carry it, never its own record), or a conjunction containing an unanswerable tag
     /// (`Light.Martial`). `members` is the literal weapon name list, resolved AT INGEST from the
     /// oracle's own weapon-proficiency rows (its base row plus every `.MOD` row naming it) --
-    /// never hand-typed (SD-36 Epic F1-3, review finding 15). `label` is the selector's own tag
+    /// never hand-typed (review finding 15). `label` is the selector's own tag
     /// text, kept for display; matching at read time is against `members`, never `label`.
     WeaponSet { label: Tag, members: Vec<String> },
 }
@@ -589,8 +588,7 @@ pub enum Effect {
     FactDeclare { name: String, value: String },
     /// A fact grant that is conditional on `when` -- the PRE-gate a PCGen `AUTO:WEAPONPROF`
     /// (etc.) row carries on the individual fact, distinct from `Grant.when` (which gates
-    /// whether the character may hold the whole RULE, not one fact inside it; SD-36 Epic F1-2,
-    /// review finding 1). Added as a new variant, never a field on `FactGrant`, so every
+    /// whether the character may hold the whole RULE, not one fact inside it; review finding 1). Added as a new variant, never a field on `FactGrant`, so every
     /// existing converted `{"FactGrant": ...}` row (ungated: the common case) still
     /// deserializes byte-for-byte unchanged -- the future population diff this enables stays
     /// small (`ungated_fact_grants_deserialize_unchanged`). `resolve_gated_fact_grant` is the
@@ -599,7 +597,7 @@ pub enum Effect {
     /// never approximated as granted.
     GatedFactGrant { fact: Fact, when: Applies },
     /// On a CLASS principal only: this class is a selection taken on the named base class, so
-    /// every level in it IS a level in the base class (SD-36 F1c-3, defect D3). PCGen declares no
+    /// every level in it IS a level in the base class (defect D3). PCGen declares no
     /// `CLASS:` object for such a class -- Pathfinder Unchained's four are `CATEGORY:CLASS`
     /// abilities in the base class's `<Base> Class Selection` pool (`pu_abilities_class.lst`) --
     /// so the character's class line is the base class's, with the selection held on it. The
@@ -623,7 +621,7 @@ pub enum Fact {
     CompanionSlots { role: String, count: Expr },
     /// The fact the player chose on this rule (a language, a proficiency) is granted.
     Chosen(ChoiceId),
-    /// The character has this natural attack (SD-36 F3c5). A PCGen `CATEGORY:Internal` helper
+    /// The character has this natural attack. A PCGen `CATEGORY:Internal` helper
     /// row (`Bite`, `ce_abilities_race.lst:249`) whose whole object -- its own row, its `.MOD`
     /// rows, the size helpers it grants and their templates -- carries nothing but one natural
     /// attack's bookkeeping (`DEFINE`, `BONUS:VAR`, `BONUS:WEAPONPROF=<the attack>`, `PRE*`,
@@ -671,12 +669,12 @@ pub struct Provenance {
     /// `"pfs"` when the record's own base row sits in an organized-play overlay file.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub overlay: Option<String>,
-    /// SD-36 F3b2b: variable names this record's formulas read that no row of the pinned oracle
+    /// Variable names this record's formulas read that no row of the pinned oracle
     /// tree declares and that are not oracle built-in terms. The oracle evaluates each as 0, so
     /// the converter wrote `Const(0)` for it; the names are kept here so the reading is visible.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub undeclared_in_pinned_tree: Vec<String>,
-    /// SD-36 F6c: on a class record whose slug another book's class record also states, the
+    /// On a class record whose slug another book's class record also states, the
     /// converter's supersession reading (`decisions.md` §12) -- the one place publication order
     /// and the one-object proof exist (`codex-ingest` `sheet_rule::reprint`); the runtime package
     /// carries neither otherwise. Absent on every other record.
@@ -684,7 +682,7 @@ pub struct Provenance {
     pub printing: Option<Printing>,
 }
 
-/// SD-36 F6c: one printing of an object several books state, as the converter reads it.
+/// One printing of an object several books state, as the converter reads it.
 #[cfg_attr(test, derive(schemars::JsonSchema))]
 #[derive(Debug, Clone, PartialEq, Eq, Default, Serialize, Deserialize)]
 pub struct Printing {
@@ -1715,10 +1713,18 @@ impl HeldSeed {
             // A saved Class Features, Background or Misc pick (Minor Magic, a corruption) is held outright, so its own
             // rules reach the sheet (E3.15, E3.17); a saved archetype is carried as its selection id, which `held_set`
             // resolves to its record (E3.16).
+            // A record's parameter pick (its own `<slug>_choice` pool: Minor Magic's spell) names the copy its pool
+            // pick already holds, so it seeds the record only when no pool pick does: a repeatable record counts
+            // once per copy.
             rule_ids: chosen
                 .ability_selections
                 .iter()
                 .filter(|pick| ["class_features", "background", "misc"].contains(&pick.subtab.as_str()))
+                .filter(|pick| {
+                    let parameter_pool = format!("{}_choice", split_rule_id(&pick.record_key).2);
+                    pick.pool != parameter_pool
+                        || !chosen.ability_selections.iter().any(|other| other.record_key == pick.record_key && other.pool != parameter_pool)
+                })
                 .map(|pick| pick.record_key.clone())
                 .chain(
                     chosen
@@ -1759,9 +1765,18 @@ pub struct HeldSet {
     /// it, and the class-level `Var`s the converter declares on the class record fold from
     /// `ClassLevel`, which the facts carry.
     pub classes: BTreeSet<ClassId>,
+    /// How many copies the character holds of a repeatable record (`SheetRule::repeatable`, PCGen `MULT:YES`) it
+    /// picked more than once; a record not here is held once. Read through [`HeldSet::copies`].
+    pub copies: BTreeMap<RuleId, i64>,
 }
 
 impl HeldSet {
+    /// How many copies of `id` (or of the record a `#` sibling belongs to) are held: each copy's effects count
+    /// (PCGen applies a held ability's every `BONUS` once per association, `BonusManager.getStringListFromBonus`).
+    pub fn copies(&self, id: &str) -> i64 {
+        self.copies.get(id.split('#').next().unwrap_or(id)).copied().unwrap_or(1)
+    }
+
     /// Whether a gate naming `id` is satisfied: held, counted-as, or a class the character has.
     pub fn holds(&self, id: &str) -> bool {
         self.holds_itself(id) || (!self.removed.contains(id) && self.counts_as.contains(id))
@@ -1862,6 +1877,12 @@ impl<'a> Evaluator<'a> {
         let f = self.facts;
         match what {
             Holdable::Alignment(_) => f.alignment.is_none(),
+            // A race no race or monster record is (`PRERACE:1,TYPE=Raptor` converted as `type_raptor`, an eidolon's
+            // form) is another creature's: a companion's, which the character record does not carry.
+            Holdable::Race(id) => {
+                f.race.is_none()
+                    || !["race", "monster"].iter().any(|kind| self.package.rules_of_kind(kind).any(|r| r.id == *id || split_rule_id(&r.id).2 == id.as_str()))
+            }
             Holdable::Deity(_) => f.deity.is_none(),
             Holdable::AlignmentMatchesDeity
             | Holdable::DeityInPantheon(_)
@@ -1987,7 +2008,8 @@ impl<'a> Evaluator<'a> {
                 HeldFilter::Tag(t) => r.tags.iter().any(|x| x == t),
                 HeldFilter::Rule(id) => &r.id == id,
             })
-            .count() as i64
+            .map(|r| self.held.copies(&r.id))
+            .sum()
     }
 
     /// The `Var` contribution fold (`technical-design.md` §2): no held declarer -> 0; else every
@@ -2027,7 +2049,7 @@ impl<'a> Evaluator<'a> {
             if !inner.applies(&c.when).includes() {
                 continue;
             }
-            let value = inner.expr(&c.expr);
+            let value = inner.expr(&c.expr).mul(Rat::int(self.held.copies(&c.rule_id)));
             match &c.bonus_type {
                 None => summed = summed.add(value),
                 Some(t) if t.mode == StackMode::Stack || value < Rat::ZERO || stacking_types(self.package.system).contains(&t.name.as_str()) => {
@@ -2545,6 +2567,14 @@ fn held_set_skipping(package: &SheetRulePackage, seed: &HeldSeed, facts: &Charac
         }
     }
 
+    // A repeatable record picked more than once is held once per copy.
+    for id in seed.rule_ids.iter().chain(seed.feats.iter().filter_map(|s| package.find("feat", s))) {
+        if package.rule(id).is_some_and(|rule| rule.repeatable) {
+            *held.copies.entry(id.clone()).or_insert(0) += 1;
+        }
+    }
+    held.copies.retain(|_, n| *n > 1);
+
     // 2. The fixpoint.
     for _round in 0..64 {
         let before = held.rules.len() + held.declared.len() + held.counts_as.len() + held.removed.len();
@@ -2622,9 +2652,7 @@ fn held_set_skipping(package: &SheetRulePackage, seed: &HeldSeed, facts: &Charac
                     continue;
                 }
                 let Some(rule) = package.rule(option) else { continue };
-                let ctx = EvalContext { holder_class: via.holder_class.clone(), spell_level: via.spell_level.unwrap_or(0), item_tags: Vec::new() };
-                let self_ev = Evaluator::new(package, &held, facts, ctx).evaluating(option);
-                if offer_selects(offer, rule) && self_ev.applies(&offer_requires(offer)).includes() && self_ev.applies(&rule.applies).includes() {
+                if offer_option_includes(package, &held, facts, chooser, rule) {
                     additions.push((option.clone(), HeldRule { via: Some(choice_id.clone()), ..via.clone() }));
                 }
             }
@@ -2688,6 +2716,17 @@ pub fn offer_open(package: &SheetRulePackage, held: &HeldSet, facts: &CharacterF
     let ctx = EvalContext { holder_class: via.holder_class, spell_level: via.spell_level.unwrap_or(0), item_tags: Vec::new() };
     let n = Evaluator::new(package, held, facts, ctx).evaluating(&chooser.id).expr(&offer.count);
     n.num > 0
+}
+
+/// Whether the held `chooser`'s offer may take `option`: the option set selects it, and the set's
+/// own condition (`requires`) and the option's own gate (`applies`) include this character,
+/// evaluated as the option (the test the held set's choice step applies before it holds a pick).
+pub fn offer_option_includes(package: &SheetRulePackage, held: &HeldSet, facts: &CharacterFacts, chooser: &SheetRule, option: &SheetRule) -> bool {
+    let Some(offer) = chooser.offers.as_ref() else { return false };
+    let via = held.rules.get(&chooser.id).cloned().unwrap_or_default();
+    let ctx = EvalContext { holder_class: via.holder_class, spell_level: via.spell_level.unwrap_or(0), item_tags: Vec::new() };
+    let self_ev = Evaluator::new(package, held, facts, ctx).evaluating(&option.id);
+    offer_selects(offer, option) && self_ev.applies(&offer_requires(offer)).includes() && self_ev.applies(&option.applies).includes()
 }
 
 /// The condition an offered option must meet besides membership (`OptionSet::Rules.requires`;
@@ -2997,6 +3036,35 @@ pub fn sibling_line_gate(
     Evaluator::new(package, held, facts, ctx).printing_undecided().applies(&line_gate(package, rule))
 }
 
+/// The gate of a held rule's pool line (a `BONUS:ABILITYPOOL` grant): a `#` sibling's [`sibling_line_gate`], a
+/// principal's [`held_record_gate`], each with a leaf over a fact the character record does not carry undecided
+/// ([`Evaluator::undecided_leaf`]). Such a line is open to pick and its `Situational` words are the prerequisite the
+/// pool prints beside the choice: the sheet prints the rule (a deity's alignment, a companion's race) rather than
+/// closing the choice as though the character had been checked.
+pub fn pool_line_gate(package: &SheetRulePackage, held: &HeldSet, facts: &CharacterFacts, rule: &SheetRule, ctx: EvalContext) -> Gate {
+    if rule.id.contains('#') {
+        return sibling_line_gate(package, held, facts, rule, ctx);
+    }
+    Evaluator::new(package, held, facts, ctx).printing_undecided().applies(&held_record_gate(rule))
+}
+
+/// A held record's own `applies` read as the gate of its own line: without the record's own
+/// once-only prerequisite (`!PREABILITY:1,<itself>`, converted as "does not hold itself"). PCGen
+/// checks that prerequisite when the record is taken; a held record never meets it again, so
+/// read as a line gate it closes the line for every character who holds the record (Ultimate
+/// Intrigue's Environment Weapon: no terrain pick).
+pub fn held_record_gate(rule: &SheetRule) -> Applies {
+    let base = rule.id.split('#').next().unwrap_or(&rule.id);
+    let itself = |a: &Applies| {
+        matches!(a, Applies::Not(inner) if matches!(&**inner, Applies::Holds { what: Holdable::Rule(id), .. } if id == base))
+    };
+    match &rule.applies {
+        a if itself(a) => Applies::Always,
+        Applies::All(terms) if terms.iter().any(itself) => Applies::all(terms.iter().filter(|t| !itself(t)).cloned().collect()),
+        other => other.clone(),
+    }
+}
+
 /// The gate `render_sheet` decides a `#` sibling's line by: the sibling's `applies` with the
 /// copy of its principal's own holding condition removed. The copy is recognised structurally,
 /// never by record: every decided term of the principal's `applies` (its `All` terms, or the
@@ -3048,9 +3116,9 @@ mod evaluate_tests {
     /// The live package, loaded once per test process from `data/sheet_rules/`.
     ///
     /// SD-36 Epic F1 rule-gap investigation
-    /// (`docs/release/SD-36-consolidation/artifacts/epic-f/stage4/rule-gap-receipt.md`),
+    /// (`docs/stc/stc-36-consolidation/artifacts/epic-f/stage4/rule-gap-receipt.md`),
     /// closed by stage 5's population run
-    /// (`docs/release/SD-36-consolidation/artifacts/epic-f/stage5/population-receipt.md`):
+    /// (`docs/stc/stc-36-consolidation/artifacts/epic-f/stage5/population-receipt.md`):
     /// the `NATURALATTACKS` suffix-collision fix in
     /// `crates/codex-ingest/src/pcgen_import/sheet_rule/convert.rs` is now baked into the
     /// TRACKED `data/sheet_rules/` (stage 5's `sheet_rule_convert -- --write` regen), so the
@@ -3284,10 +3352,11 @@ mod evaluate_tests {
     }
 
     /// The per-kind gate: every rule of every kind in the live package evaluates for a probe
-    /// character to a well-formed line -- a number, dice, or words -- with its label. All 21
+    /// character to a well-formed line -- a number, dice, or words -- with its label. All 23
     /// kinds are present (SD-36 F3c3 added `subclass`: the options of a class's converted
     /// sub-class choice, 52 rules; F3c4b added `pool_option`: the ability-category pick rows a
-    /// converted choice offers, 290 rules). Counts per kind are printed for the receipt.
+    /// converted choice offers, 290 rules; the Pathfinder `FOLLOWER:` companion modifiers added
+    /// `companion_mod`; the bare `CATEGORY:Internal` rows an automatic grant names, `internal_flag`). Counts per kind are printed for the receipt.
     #[test]
     fn every_kind_in_the_package_evaluates_to_a_well_formed_line() {
         let package = package();
@@ -3322,7 +3391,7 @@ mod evaluate_tests {
         for (kind, [n, d, w]) in &per_kind {
             eprintln!("kind={kind} number={n} dice={d} words={w}");
         }
-        assert_eq!(per_kind.len(), 21, "every kind the converter wrote: {:?}", per_kind.keys().collect::<Vec<_>>());
+        assert_eq!(per_kind.len(), 23, "every kind the converter wrote: {:?}", per_kind.keys().collect::<Vec<_>>());
     }
 
     /// The held set is a fixpoint: a granted rule joins when its grant's `when` and its own
@@ -3627,6 +3696,50 @@ mod evaluate_tests {
         assert!(line("core_rulebook:class:duelist#bonus1").is_none(), "the line's own extra term still decides it");
         let rage = line("core_rulebook:class_feature:rage#bonus0").expect("prints");
         assert_eq!(rage.condition.as_deref(), Some("when active"), "a Situational term of the copy stays the line's condition");
+    }
+
+    /// A repeatable record (PCGen `MULT:YES`) held three times folds its variable contribution three times and
+    /// counts three times toward a gate that counts held records; a record that is not repeatable, seeded twice,
+    /// counts once. PCGen applies a held ability's every `BONUS` once per association
+    /// (`BonusManager.getStringListFromBonus`), so each copy adds.
+    #[test]
+    fn a_repeatable_record_held_three_times_counts_once_per_copy() {
+        let mut package = SheetRulePackage::new();
+        let mut focus = rule_with_value(SheetValue::Number(Expr::Var("vfocus".into())));
+        focus.id = "occult_adventures:class_feature:focus".into();
+        focus.repeatable = true;
+        focus.tags = vec!["MentalFocus".into()];
+        let mut single = rule_with_value(SheetValue::Number(Expr::Var("vsingle".into())));
+        single.id = "occult_adventures:class_feature:single".into();
+        single.label = "Single".into();
+        let mut gated = rule_with_value(SheetValue::Number(Expr::Const(1)));
+        gated.id = "occult_adventures:class_feature:gated".into();
+        gated.label = "Gated".into();
+        gated.applies = Applies::Holds { what: Holdable::RuleTag { pool: "special_ability".into(), tag: "MentalFocus".into() }, count: 3 };
+        gated.granted_by = vec![Grant { by: Granter::Rule(focus.id.clone()), when: Applies::Always }];
+        for r in [focus, single, gated] {
+            package.insert_rule(r);
+        }
+        for (var, rule) in [("vfocus", "occult_adventures:class_feature:focus"), ("vsingle", "occult_adventures:class_feature:single")] {
+            package.insert_var(VarTable {
+                var: var.into(),
+                label: String::new(),
+                declared_by: vec![rule.into()],
+                contributions: vec![VarContribution { rule_id: rule.into(), expr: Expr::Const(1), bonus_type: None, when: Applies::Always }],
+                provenance: VarProvenance::default(),
+            });
+        }
+        package.finish();
+        let seed = HeldSeed {
+            rule_ids: ["focus", "focus", "focus", "single", "single"].map(|s| format!("occult_adventures:class_feature:{s}")).to_vec(),
+            ..Default::default()
+        };
+        let facts = CharacterFacts { level: 5, ..Default::default() };
+        let lines = render_sheet(&package, &seed, &facts);
+        let value = |id: &str| lines.iter().find(|l| l.id == format!("occult_adventures:class_feature:{id}")).map(|l| l.value.clone());
+        assert_eq!(value("focus"), Some(SheetLineValue::Resolved(3)), "three copies fold +1 each");
+        assert_eq!(value("single"), Some(SheetLineValue::Resolved(1)), "a record that is not repeatable counts once");
+        assert_eq!(value("gated"), Some(SheetLineValue::Resolved(1)), "three copies meet a gate counting three");
     }
 
     /// SD-36 Epic F1c merge-readiness blocker 2 (found by the 249-build render): a rule held

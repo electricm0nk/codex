@@ -1,0 +1,29 @@
+cat: write error: No space left on device
+run_tests.sh: could not send the tree to guest test-02; running here
+run_tests.sh: running here (test-01 held, test-02 sync failed)
+clippy_exit=0
+== no store on the session bus
+no key store answers on this host: the store/read/delete round trip was not run (the system's key store did not answer (Platform secure storage failure: DBus error: The name org.freedesktop.secrets was not provided by any .service files))
+test packs::key::tests::key_is_stored_read_and_deleted_in_the_system_key_store ... ok
+test packs::key::tests::failed_pull_puts_the_key_in_no_log_line_and_no_error_text ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 1573 filtered out; finished in 0.08s
+== no session bus at all
+test packs::key::tests::failed_pull_puts_the_key_in_no_log_line_and_no_error_text ... ok
+no key store answers on this host: the store/read/delete round trip was not run (the system's key store did not answer (Platform secure storage failure: DBus error: The name org.freedesktop.secrets was not provided by any .service files))
+test packs::key::tests::key_is_stored_read_and_deleted_in_the_system_key_store ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 1573 filtered out; finished in 0.04s
+== full desktop
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc46-import/debug/deps/codex_desktop-c83504714c122e0e)
+test result: ok. 1345 passed; 0 failed; 230 ignored; 0 measured; 0 filtered out; finished in 586.00s
+     Running tests/build_script_git_head.rs (/home/ubuntu/cargo-target/stc46-import/debug/deps/build_script_git_head-ec84adff98e438d6)
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+     Running tests/every_character_root_writer_mirrors.rs (/home/ubuntu/cargo-target/stc46-import/debug/deps/every_character_root_writer_mirrors-45ca2f9927986fdd)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+     Running tests/market_counts.rs (/home/ubuntu/cargo-target/stc46-import/debug/deps/market_counts-4cfb7660c5bfffa9)
+test result: ok. 118 passed; 0 failed; 25 ignored; 0 measured; 0 filtered out; finished in 53.13s
+     Running tests/market_price_census.rs (/home/ubuntu/cargo-target/stc46-import/debug/deps/market_price_census-1f5c196d0a243629)
+test result: ok. 120 passed; 0 failed; 25 ignored; 0 measured; 0 filtered out; finished in 47.76s
+     Running tests/old_save_loads_unchanged.rs (/home/ubuntu/cargo-target/stc46-import/debug/deps/old_save_loads_unchanged-52b6cf434030faea)
+     Running tests/packaged_resources.rs (/home/ubuntu/cargo-target/stc46-import/debug/deps/packaged_resources-75a96e9352d3d65d)
+test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.02s
+cargo_exit=0

@@ -8,7 +8,7 @@
     "raw_tokens": [
       {
         "key": "KEY",
-        "value": "[redacted PI]"
+        "value": "Codex-Named Unit (ability_inner_sea_faiths_isf_abilities_faith_lst_250)"
       },
       {
         "key": "NAMEISPI",
@@ -36,11 +36,11 @@
       },
       {
         "key": "BONUS",
-        "value": "[redacted PI]"
+        "value": "SKILL|Climb,Swim|2|TYPE=Sacred|PREVARGTEQ:EvangelistBoonLVL,6"
       },
       {
         "key": "BONUS",
-        "value": "[redacted PI]"
+        "value": "VAR|LOADSCORE|3|PREVARGTEQ:EvangelistBoonLVL,9"
       }
     ]
   },

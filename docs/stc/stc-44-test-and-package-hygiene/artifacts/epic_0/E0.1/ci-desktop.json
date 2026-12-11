@@ -1,0 +1,79 @@
+{
+ "suites": [
+  {
+   "suite": "unittests src/main.rs [codex_desktop]",
+   "seconds": 1318.5354,
+   "passed": 1505,
+   "failed": 0,
+   "ignored": 2,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/every_character_root_writer_mirrors.rs [every_character_root_writer_mirrors]",
+   "seconds": 0.0144,
+   "passed": 1,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/market_counts.rs [market_counts]",
+   "seconds": 45.7468,
+   "passed": 138,
+   "failed": 0,
+   "ignored": 1,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/market_price_census.rs [market_price_census]",
+   "seconds": 46.6105,
+   "passed": 140,
+   "failed": 0,
+   "ignored": 1,
+   "filtered_out": 0,
+   "has_result": true
+  },
+  {
+   "suite": "tests/old_save_loads_unchanged.rs [old_save_loads_unchanged]",
+   "seconds": 6.1099,
+   "passed": 0,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": false
+  },
+  {
+   "suite": "tests/packaged_resources.rs [packaged_resources]",
+   "seconds": 32.5741,
+   "passed": 3,
+   "failed": 0,
+   "ignored": 0,
+   "filtered_out": 0,
+   "has_result": true
+  }
+ ],
+ "counts": {
+  "suites": 6,
+  "passed": 1787,
+  "failed": 0,
+  "ignored": 4,
+  "filtered_out": 0,
+  "run": 1787,
+  "test_lines": 1793
+ },
+ "counts_from_test_lines": {
+  "ok": 1789,
+  "ignored": 4
+ },
+ "slowest": [],
+ "source": "ci",
+ "command": "cargo test --locked",
+ "build_seconds": 162.4232,
+ "run_seconds": 1452.5295,
+ "link_invocations": null,
+ "link_seconds_sum": null,
+ "link_seconds_wall": null
+}

@@ -1,0 +1,59 @@
+/* The `[[` page list (mdxWikilinks.tsx): Lexical's default typeahead markup, in the app's colours. */
+.wikilink-menu .typeahead-popover {
+  margin-top: 1.4em;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  max-height: 16em;
+  overflow-y: auto;
+  z-index: 10;
+}
+
+.wikilink-menu .typeahead-popover ul {
+  list-style: none;
+  margin: 0;
+  padding: 2px 0;
+}
+
+.wikilink-menu .typeahead-popover li {
+  padding: 2px 10px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.wikilink-menu .typeahead-popover li.selected {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+/* MDXEditor ships a light palette (dark text), unreadable on the app's dark surface; its base tokens take the app's
+   theme tokens, so the editor follows dark and light mode. Two classes outrank MDXEditor's own one-class root rule. */
+.markdown-editor .markdown-editor__source,
+.markdown-field.markdown-field {
+  --basePageBg: var(--color-surface);
+  --baseBase: var(--color-surface);
+  --baseBgSubtle: var(--color-surface-2);
+  --baseBg: var(--color-surface-2);
+  --baseBgHover: var(--color-border);
+  --baseBgActive: var(--color-border);
+  --baseLine: var(--color-border);
+  --baseBorder: var(--color-border);
+  --baseBorderHover: var(--color-text-faint);
+  --baseSolid: var(--color-text-faint);
+  --baseSolidHover: var(--color-text-muted);
+  --baseText: var(--color-text-secondary);
+  --baseTextContrast: var(--color-text);
+}
+
+/* A free-text box on MDXEditor (MarkdownField.tsx): framed like the inputs around it, a few lines tall. */
+.markdown-field {
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-surface-2);
+}
+
+.markdown-field .markdown-field__text {
+  min-height: 6em;
+}

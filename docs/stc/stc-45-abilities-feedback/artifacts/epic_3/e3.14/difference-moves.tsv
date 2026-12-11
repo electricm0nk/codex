@@ -1,0 +1,223 @@
+movement	character	value	pcgen	codex	mechanism	list
+reclassified	aegis	weapon.cold_dagger_iron_thrown.attack.0	7	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	aegis	weapon.cold_dagger_iron_thrown.basedamage	1d4	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	aegis	weapon.cold_dagger_iron_thrown.category	Simple-Both (Ranged)	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	aegis	weapon.cold_dagger_iron_thrown.crit	19-20	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	aegis	weapon.cold_dagger_iron_thrown.damage	1d4	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	aegis	weapon.cold_dagger_iron_thrown.mult	2	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	aegis	weapon.cold_dagger_iron_thrown.range	10	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	alchemist	weapon.cold_dagger_iron_thrown.attack.0	3	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	alchemist	weapon.cold_dagger_iron_thrown.basedamage	1d4	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	alchemist	weapon.cold_dagger_iron_thrown.category	Simple-Both (Ranged)	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	alchemist	weapon.cold_dagger_iron_thrown.crit	19-20	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	alchemist	weapon.cold_dagger_iron_thrown.damage	1d4	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	alchemist	weapon.cold_dagger_iron_thrown.mult	2	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	alchemist	weapon.cold_dagger_iron_thrown.range	10	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	bard	weapon.cold_dagger_iron_thrown.attack.0	9	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	bard	weapon.cold_dagger_iron_thrown.attack.1	4	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	bard	weapon.cold_dagger_iron_thrown.basedamage	1d4	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	bard	weapon.cold_dagger_iron_thrown.category	Simple-Both (Ranged)	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	bard	weapon.cold_dagger_iron_thrown.crit	19-20	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	bard	weapon.cold_dagger_iron_thrown.damage	1d4	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	bard	weapon.cold_dagger_iron_thrown.mult	2	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	bard	weapon.cold_dagger_iron_thrown.range	10	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	cryptic	weapon.cold_dagger_iron_thrown.attack.0	6	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	cryptic	weapon.cold_dagger_iron_thrown.basedamage	1d4	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	cryptic	weapon.cold_dagger_iron_thrown.category	Simple-Both (Ranged)	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	cryptic	weapon.cold_dagger_iron_thrown.crit	19-20	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	cryptic	weapon.cold_dagger_iron_thrown.damage	1d4	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	cryptic	weapon.cold_dagger_iron_thrown.mult	2	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	cryptic	weapon.cold_dagger_iron_thrown.range	10	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	inquisitor	weapon.cold_dagger_iron_thrown.attack.0	10	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	inquisitor	weapon.cold_dagger_iron_thrown.attack.1	5	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	inquisitor	weapon.cold_dagger_iron_thrown.basedamage	1d4	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	inquisitor	weapon.cold_dagger_iron_thrown.category	Simple-Both (Ranged)	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	inquisitor	weapon.cold_dagger_iron_thrown.crit	19-20	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	inquisitor	weapon.cold_dagger_iron_thrown.damage	1d4	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	inquisitor	weapon.cold_dagger_iron_thrown.mult	2	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	inquisitor	weapon.cold_dagger_iron_thrown.range	10	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	investigator	weapon.cold_dagger_iron_thrown.attack.0	7	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	investigator	weapon.cold_dagger_iron_thrown.basedamage	1d4	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	investigator	weapon.cold_dagger_iron_thrown.category	Simple-Both (Ranged)	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	investigator	weapon.cold_dagger_iron_thrown.crit	19-20	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	investigator	weapon.cold_dagger_iron_thrown.damage	1d4	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	investigator	weapon.cold_dagger_iron_thrown.mult	2	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	investigator	weapon.cold_dagger_iron_thrown.range	10	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	kineticist	weapon.cold_dagger_iron_thrown.attack.0	19	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	kineticist	weapon.cold_dagger_iron_thrown.attack.1	14	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	kineticist	weapon.cold_dagger_iron_thrown.attack.2	9	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	kineticist	weapon.cold_dagger_iron_thrown.basedamage	1d4	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	kineticist	weapon.cold_dagger_iron_thrown.category	Simple-Both (Ranged)	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	kineticist	weapon.cold_dagger_iron_thrown.crit	19-20	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	kineticist	weapon.cold_dagger_iron_thrown.damage	1d4+2	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	kineticist	weapon.cold_dagger_iron_thrown.mult	2	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	kineticist	weapon.cold_dagger_iron_thrown.range	10	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	mesmerist	weapon.cold_dagger_iron_thrown.attack.0	16	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	mesmerist	weapon.cold_dagger_iron_thrown.attack.1	11	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	mesmerist	weapon.cold_dagger_iron_thrown.attack.2	6	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	mesmerist	weapon.cold_dagger_iron_thrown.basedamage	1d4	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	mesmerist	weapon.cold_dagger_iron_thrown.category	Simple-Both (Ranged)	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	mesmerist	weapon.cold_dagger_iron_thrown.crit	19-20	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	mesmerist	weapon.cold_dagger_iron_thrown.damage	1d4+1	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	mesmerist	weapon.cold_dagger_iron_thrown.mult	2	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	mesmerist	weapon.cold_dagger_iron_thrown.range	10	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	occultist	weapon.cold_dagger_iron_thrown.attack.0	3	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	occultist	weapon.cold_dagger_iron_thrown.basedamage	1d4	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	occultist	weapon.cold_dagger_iron_thrown.category	Simple-Both (Ranged)	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	occultist	weapon.cold_dagger_iron_thrown.crit	19-20	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	occultist	weapon.cold_dagger_iron_thrown.damage	1d4	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	occultist	weapon.cold_dagger_iron_thrown.mult	2	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	occultist	weapon.cold_dagger_iron_thrown.range	10	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	paladin	weapon.cold_dagger_iron_thrown.attack.0	13	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	paladin	weapon.cold_dagger_iron_thrown.attack.1	8	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	paladin	weapon.cold_dagger_iron_thrown.basedamage	1d4	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	paladin	weapon.cold_dagger_iron_thrown.category	Simple-Both (Ranged)	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	paladin	weapon.cold_dagger_iron_thrown.crit	19-20	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	paladin	weapon.cold_dagger_iron_thrown.damage	1d4+1	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	paladin	weapon.cold_dagger_iron_thrown.mult	2	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	paladin	weapon.cold_dagger_iron_thrown.range	10	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+removed	pf_Paladin	weapon.dagger.range	0	10	thrown-weapon-line	sheet
+removed	pf_Paladin	weapon.dagger_thrown.attack.0	7	absent	thrown-weapon-line	sheet
+reclassified	pf_Paladin	weapon.dagger_thrown.attack.1	2	absent	thrown-weapon-line -> iterative-attack-row-not-read	sheet
+reclassified	pf_Paladin	weapon.dagger_thrown.basedamage	1d4	absent	thrown-weapon-line -> weapon-line-parts-no-engine-row	sheet
+reclassified	pf_Paladin	weapon.dagger_thrown.category	Simple-Both (Ranged)	absent	thrown-weapon-line -> weapon-line-parts-no-engine-row	sheet
+removed	pf_Paladin	weapon.dagger_thrown.crit	19-20	absent	thrown-weapon-line	sheet
+removed	pf_Paladin	weapon.dagger_thrown.damage	1d4	absent	thrown-weapon-line	sheet
+reclassified	pf_Paladin	weapon.dagger_thrown.mult	2	absent	thrown-weapon-line -> weapon-line-parts-no-engine-row	sheet
+removed	pf_Paladin	weapon.dagger_thrown.range	10	absent	thrown-weapon-line	sheet
+removed	pf_Paladin	weapon.stake_thrown_wooden#2.attack.0	7	absent	thrown-weapon-line	sheet
+removed	pf_Paladin	weapon.stake_thrown_wooden#2.attack.1	2	absent	thrown-weapon-line	sheet
+removed	pf_Paladin	weapon.stake_thrown_wooden#2.basedamage	1d4	absent	thrown-weapon-line	sheet
+removed	pf_Paladin	weapon.stake_thrown_wooden#2.category	Simple-Both (Ranged)	absent	thrown-weapon-line	sheet
+removed	pf_Paladin	weapon.stake_thrown_wooden#2.crit	20	absent	thrown-weapon-line	sheet
+removed	pf_Paladin	weapon.stake_thrown_wooden#2.damage	1d4	absent	thrown-weapon-line	sheet
+removed	pf_Paladin	weapon.stake_thrown_wooden#2.mult	2	absent	thrown-weapon-line	sheet
+removed	pf_Paladin	weapon.stake_thrown_wooden#2.range	10	absent	thrown-weapon-line	sheet
+removed	pf_Paladin	weapon.stake_thrown_wooden.attack.0	7	absent	thrown-weapon-line	sheet
+removed	pf_Paladin	weapon.stake_thrown_wooden.attack.1	2	absent	thrown-weapon-line	sheet
+removed	pf_Paladin	weapon.stake_thrown_wooden.basedamage	1d4	absent	thrown-weapon-line	sheet
+removed	pf_Paladin	weapon.stake_thrown_wooden.category	Simple-Both (Ranged)	absent	thrown-weapon-line	sheet
+removed	pf_Paladin	weapon.stake_thrown_wooden.crit	20	absent	thrown-weapon-line	sheet
+removed	pf_Paladin	weapon.stake_thrown_wooden.damage	1d4	absent	thrown-weapon-line	sheet
+removed	pf_Paladin	weapon.stake_thrown_wooden.mult	2	absent	thrown-weapon-line	sheet
+removed	pf_Paladin	weapon.stake_thrown_wooden.range	10	absent	thrown-weapon-line	sheet
+removed	pf_Paladin	weapon.stake_wood.range	0	10	thrown-weapon-line	sheet
+removed	pf_Rogue	weapon.dagger.range	0	10	thrown-weapon-line	sheet
+reclassified	pf_Rogue	weapon.dagger_thrown#2.attack.0	16	absent	thrown-weapon-line -> second-copy-of-a-weapon	sheet
+reclassified	pf_Rogue	weapon.dagger_thrown#2.attack.1	11	absent	thrown-weapon-line -> second-copy-of-a-weapon	sheet
+reclassified	pf_Rogue	weapon.dagger_thrown#2.basedamage	1d3	absent	thrown-weapon-line -> second-copy-of-a-weapon	sheet
+reclassified	pf_Rogue	weapon.dagger_thrown#2.category	Simple-Both (Ranged)	absent	thrown-weapon-line -> second-copy-of-a-weapon	sheet
+reclassified	pf_Rogue	weapon.dagger_thrown#2.crit	19-20	absent	thrown-weapon-line -> second-copy-of-a-weapon	sheet
+reclassified	pf_Rogue	weapon.dagger_thrown#2.damage	1d3	absent	thrown-weapon-line -> second-copy-of-a-weapon	sheet
+reclassified	pf_Rogue	weapon.dagger_thrown#2.mult	2	absent	thrown-weapon-line -> second-copy-of-a-weapon	sheet
+reclassified	pf_Rogue	weapon.dagger_thrown#2.range	10	absent	thrown-weapon-line -> second-copy-of-a-weapon	sheet
+removed	pf_Rogue	weapon.dagger_thrown.attack.0	17	absent	thrown-weapon-line	sheet
+reclassified	pf_Rogue	weapon.dagger_thrown.attack.1	12	absent	thrown-weapon-line -> iterative-attack-row-not-read	sheet
+reclassified	pf_Rogue	weapon.dagger_thrown.basedamage	1d3	absent	thrown-weapon-line -> weapon-line-parts-no-engine-row	sheet
+reclassified	pf_Rogue	weapon.dagger_thrown.category	Simple-Both (Ranged)	absent	thrown-weapon-line -> weapon-line-parts-no-engine-row	sheet
+removed	pf_Rogue	weapon.dagger_thrown.crit	19-20	absent	thrown-weapon-line	sheet
+removed	pf_Rogue	weapon.dagger_thrown.damage	1d3+1	absent	thrown-weapon-line	sheet
+reclassified	pf_Rogue	weapon.dagger_thrown.mult	2	absent	thrown-weapon-line -> weapon-line-parts-no-engine-row	sheet
+removed	pf_Rogue	weapon.dagger_thrown.range	10	absent	thrown-weapon-line	sheet
+reclassified	psion	weapon.cold_dagger_iron_thrown.attack.0	10	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	psion	weapon.cold_dagger_iron_thrown.attack.1	5	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	psion	weapon.cold_dagger_iron_thrown.basedamage	1d4	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	psion	weapon.cold_dagger_iron_thrown.category	Simple-Both (Ranged)	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	psion	weapon.cold_dagger_iron_thrown.crit	19-20	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	psion	weapon.cold_dagger_iron_thrown.damage	1d4	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	psion	weapon.cold_dagger_iron_thrown.mult	2	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	psion	weapon.cold_dagger_iron_thrown.range	10	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	psychic	weapon.cold_dagger_iron_thrown.attack.0	3	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	psychic	weapon.cold_dagger_iron_thrown.basedamage	1d4	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	psychic	weapon.cold_dagger_iron_thrown.category	Simple-Both (Ranged)	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	psychic	weapon.cold_dagger_iron_thrown.crit	19-20	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	psychic	weapon.cold_dagger_iron_thrown.damage	1d4	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	psychic	weapon.cold_dagger_iron_thrown.mult	2	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	psychic	weapon.cold_dagger_iron_thrown.range	10	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	psychic_warrior	weapon.cold_dagger_iron_thrown.attack.0	14	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	psychic_warrior	weapon.cold_dagger_iron_thrown.attack.1	9	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	psychic_warrior	weapon.cold_dagger_iron_thrown.attack.2	4	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	psychic_warrior	weapon.cold_dagger_iron_thrown.basedamage	1d4	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	psychic_warrior	weapon.cold_dagger_iron_thrown.category	Simple-Both (Ranged)	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	psychic_warrior	weapon.cold_dagger_iron_thrown.crit	19-20	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	psychic_warrior	weapon.cold_dagger_iron_thrown.damage	1d4	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	psychic_warrior	weapon.cold_dagger_iron_thrown.mult	2	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	psychic_warrior	weapon.cold_dagger_iron_thrown.range	10	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	spiritualist	weapon.cold_iron_spear_thrown.attack.0	12	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	spiritualist	weapon.cold_iron_spear_thrown.attack.1	7	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	spiritualist	weapon.cold_iron_spear_thrown.basedamage	1d8	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	spiritualist	weapon.cold_iron_spear_thrown.category	Simple-Both (Ranged)	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	spiritualist	weapon.cold_iron_spear_thrown.crit	20	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	spiritualist	weapon.cold_iron_spear_thrown.damage	1d8+2	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	spiritualist	weapon.cold_iron_spear_thrown.mult	3	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	spiritualist	weapon.cold_iron_spear_thrown.range	20	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	swashbuckler	weapon.cold_dagger_iron_thrown.attack.0	23	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	swashbuckler	weapon.cold_dagger_iron_thrown.attack.1	18	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	swashbuckler	weapon.cold_dagger_iron_thrown.attack.2	13	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	swashbuckler	weapon.cold_dagger_iron_thrown.basedamage	1d4	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	swashbuckler	weapon.cold_dagger_iron_thrown.category	Simple-Both (Ranged)	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	swashbuckler	weapon.cold_dagger_iron_thrown.crit	17-20	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	swashbuckler	weapon.cold_dagger_iron_thrown.damage	1d4+4	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	swashbuckler	weapon.cold_dagger_iron_thrown.mult	2	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	swashbuckler	weapon.cold_dagger_iron_thrown.range	10	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	tactician	weapon.cold_dagger_iron_thrown.attack.0	4	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	tactician	weapon.cold_dagger_iron_thrown.basedamage	1d4	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	tactician	weapon.cold_dagger_iron_thrown.category	Simple-Both (Ranged)	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	tactician	weapon.cold_dagger_iron_thrown.crit	19-20	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	tactician	weapon.cold_dagger_iron_thrown.damage	1d4	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	tactician	weapon.cold_dagger_iron_thrown.mult	2	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	tactician	weapon.cold_dagger_iron_thrown.range	10	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	unchained_summoner	weapon.cold_dagger_iron_thrown.attack.0	4	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	unchained_summoner	weapon.cold_dagger_iron_thrown.basedamage	1d4	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	unchained_summoner	weapon.cold_dagger_iron_thrown.category	Simple-Both (Ranged)	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	unchained_summoner	weapon.cold_dagger_iron_thrown.crit	19-20	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	unchained_summoner	weapon.cold_dagger_iron_thrown.damage	1d4	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	unchained_summoner	weapon.cold_dagger_iron_thrown.mult	2	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	unchained_summoner	weapon.cold_dagger_iron_thrown.range	10	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	vigilante	weapon.cold_dagger_iron_thrown.attack.0	11	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	vigilante	weapon.cold_dagger_iron_thrown.attack.1	6	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	vigilante	weapon.cold_dagger_iron_thrown.basedamage	1d4	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	vigilante	weapon.cold_dagger_iron_thrown.category	Simple-Both (Ranged)	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	vigilante	weapon.cold_dagger_iron_thrown.crit	19-20	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	vigilante	weapon.cold_dagger_iron_thrown.damage	1d4	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	vigilante	weapon.cold_dagger_iron_thrown.mult	2	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	vigilante	weapon.cold_dagger_iron_thrown.range	10	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	vitalist	weapon.cold_dagger_iron_thrown.attack.0	3	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	vitalist	weapon.cold_dagger_iron_thrown.basedamage	1d4	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	vitalist	weapon.cold_dagger_iron_thrown.category	Simple-Both (Ranged)	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	vitalist	weapon.cold_dagger_iron_thrown.crit	19-20	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	vitalist	weapon.cold_dagger_iron_thrown.damage	1d4	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	vitalist	weapon.cold_dagger_iron_thrown.mult	2	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	vitalist	weapon.cold_dagger_iron_thrown.range	10	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	warpriest	weapon.cold_dagger_iron_thrown.attack.0	19	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	warpriest	weapon.cold_dagger_iron_thrown.attack.1	14	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	warpriest	weapon.cold_dagger_iron_thrown.attack.2	9	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	warpriest	weapon.cold_dagger_iron_thrown.basedamage	1d4	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	warpriest	weapon.cold_dagger_iron_thrown.category	Simple-Both (Ranged)	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	warpriest	weapon.cold_dagger_iron_thrown.crit	19-20	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	warpriest	weapon.cold_dagger_iron_thrown.damage	1d4+1	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	warpriest	weapon.cold_dagger_iron_thrown.mult	2	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	warpriest	weapon.cold_dagger_iron_thrown.range	10	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	wilder	weapon.cold_dagger_iron_thrown.attack.0	10	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	wilder	weapon.cold_dagger_iron_thrown.attack.1	5	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	wilder	weapon.cold_dagger_iron_thrown.basedamage	1d4	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	wilder	weapon.cold_dagger_iron_thrown.category	Simple-Both (Ranged)	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	wilder	weapon.cold_dagger_iron_thrown.crit	19-20	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	wilder	weapon.cold_dagger_iron_thrown.damage	1d4	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	wilder	weapon.cold_dagger_iron_thrown.mult	2	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+reclassified	wilder	weapon.cold_dagger_iron_thrown.range	10	absent	thrown-weapon-line -> weapon-row-names-the-base-weapon	sheet
+added	pf_Paladin	weapon.dagger_thrown.damage	1d4	1d4+4	weapon-damage-ability	sheet
+added	pf_Paladin	weapon.stake_thrown_wood#2.attack.0	7	absent	second-copy-of-a-weapon	sheet
+added	pf_Paladin	weapon.stake_thrown_wood#2.attack.1	2	absent	second-copy-of-a-weapon	sheet
+added	pf_Paladin	weapon.stake_thrown_wood#2.basedamage	1d4	absent	second-copy-of-a-weapon	sheet
+added	pf_Paladin	weapon.stake_thrown_wood#2.category	Simple-Both (Ranged)	absent	second-copy-of-a-weapon	sheet
+added	pf_Paladin	weapon.stake_thrown_wood#2.crit	20	absent	second-copy-of-a-weapon	sheet
+added	pf_Paladin	weapon.stake_thrown_wood#2.damage	1d4	absent	second-copy-of-a-weapon	sheet
+added	pf_Paladin	weapon.stake_thrown_wood#2.mult	2	absent	second-copy-of-a-weapon	sheet
+added	pf_Paladin	weapon.stake_thrown_wood#2.range	10	absent	second-copy-of-a-weapon	sheet
+added	pf_Paladin	weapon.stake_thrown_wood.attack.1	2	absent	iterative-attack-row-not-read	sheet
+added	pf_Paladin	weapon.stake_thrown_wood.basedamage	1d4	absent	weapon-line-parts-no-engine-row	sheet
+added	pf_Paladin	weapon.stake_thrown_wood.category	Simple-Both (Ranged)	absent	weapon-line-parts-no-engine-row	sheet
+added	pf_Paladin	weapon.stake_thrown_wood.damage	1d4	1d4+4	weapon-damage-ability	sheet
+added	pf_Paladin	weapon.stake_thrown_wood.mult	2	absent	weapon-line-parts-no-engine-row	sheet
+added	pf_Rogue	weapon.dagger_thrown.damage	1d3+1	1d3+2	weapon-damage-ability	sheet

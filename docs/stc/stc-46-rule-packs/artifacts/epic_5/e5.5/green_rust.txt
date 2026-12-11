@@ -1,0 +1,8 @@
+run_tests.sh: running on guest test-01 at beef7eeadfd107f11062af543fed1be6a890062d plus the uncommitted tree
+warning: `codex-desktop` (bin "codex-desktop") generated 79 warnings (run `cargo fix --bin "codex-desktop" -p codex-desktop` to apply 2 suggestions)
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 1565 filtered out; finished in 0.27s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 143 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 145 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s

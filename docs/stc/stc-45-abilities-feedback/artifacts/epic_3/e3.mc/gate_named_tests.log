@@ -1,0 +1,147 @@
+run_tests.sh: running on guest test-01 at 14a8a7f16faa0488058702b1758e67c1b42a9c06 plus the uncommitted tree
+=====STAGE slow-list-check
+.F......
+======================================================================
+FAIL: test_the_committed_list_and_marks_agree (scripts.tests.test_slow_tier.Check.test_the_committed_list_and_marks_agree)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/trees/stc45-gear/scripts/tests/test_slow_tier.py", line 80, in test_the_committed_list_and_marks_agree
+    self.assertEqual(slow_tier.check(slow_tier.rows()), [])
+AssertionError: Lists differ: ['marked slow but not in slow-tier.tsv: pr[77 chars]lls'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'marked slow but not in slow-tier.tsv: print_pf_blocks_spell_page_prints_per_day_boxes_number_known_codes_and_item_spells'
+
++ []
+- ['marked slow but not in slow-tier.tsv: '
+-  'print_pf_blocks_spell_page_prints_per_day_boxes_number_known_codes_and_item_spells']
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.075s
+
+FAILED (failures=1)
+=====STAGE slow
+marked slow but not in slow-tier.tsv: print_pf_blocks_spell_page_prints_per_day_boxes_number_known_codes_and_item_spells
+=====STAGE corpus-sweep
+corpus-literal-sweep: 48727 records examined of 51523 read, 413346 tokens compared (9 synthesized), 51463 digests checked, 17 findings
+corpus-literal-sweep: 1241 of 10862 typed fields compared were cost_gp values re-derived by the converter, not read from a flat COST: token
+corpus-literal-sweep: 2577 tokens exempted under decisions.md §24 redaction across 1052 codex_generated_name records
+corpus-literal-sweep: MISMATCH data/corpus/book_of_the_damned_volume_2/equipment/codex_named_unit_equipment_book_of_the_damned_volume_2_botd2_equip_lst_15.json: token not byte-present in corpus token closure: SPELLS:[redacted PI]|TIMES=1|CASTERLEVEL=5|Confusion (Lesser),11|Summon Monster III,14|Touch of Idiocy,13
+corpus-literal-sweep: MISMATCH data/corpus/inner_sea_gods/equipment/boots_of_the_eternal_rose.json: token not byte-present in corpus token closure: SPELLS:Boots Of The Eternal Rose|TIMES=1|CASTERLEVEL=3|Daze Monster|PREDEITY:1,[redacted PI]
+corpus-literal-sweep: MISMATCH data/corpus/inner_sea_gods/equipment/broken_chain_of_the_beast.json: token not byte-present in corpus token closure: SPELLS:Broken Chain Of The Beast|TIMES=1|CASTERLEVEL=5|Rage (Self only)|PREDEITY:1,[redacted PI]
+corpus-literal-sweep: MISMATCH data/corpus/inner_sea_gods/equipment/bronze_skinning_knife.json: token not byte-present in corpus token closure: SPELLS:Bronze Skinning Knife|TIMES=1|CASTERLEVEL=5|True Strike|PREDEITY:1,[redacted PI]
+corpus-literal-sweep: MISMATCH data/corpus/inner_sea_gods/equipment/cloak_of_the_night_sky.json: token not byte-present in corpus token closure: SPELLS:Cloak of the Night Sky|TIMES=1|CASTERLEVEL=5|Longstrider|Flare,10|PREDEITY:1,[redacted PI]
+corpus-literal-sweep: MISMATCH data/corpus/inner_sea_gods/equipment/codex_named_unit_equipment_inner_sea_gods_isg_equip_lst_156.json: token not byte-present in corpus token closure: SPELLS:[redacted PI]|TIMES=1|CASTERLEVEL=3|Charm Person,11
+corpus-literal-sweep: MISMATCH data/corpus/inner_sea_gods/equipment/codex_named_unit_equipment_inner_sea_gods_isg_equip_lst_172.json: token not byte-present in corpus token closure: SPELLS:[redacted PI]|TIMES=1|CASTERLEVEL=1|Charm Person,11|PREDEITY:1,[redacted PI]
+corpus-literal-sweep: MISMATCH data/corpus/inner_sea_gods/equipment/codex_named_unit_equipment_inner_sea_gods_isg_equip_lst_222.json: token not byte-present in corpus token closure: SPELLS:[redacted PI]|TIMES=1|CASTERLEVEL=3|Chill Metal,13|PREDEITY:1,[redacted PI]
+corpus-literal-sweep: MISMATCH data/corpus/inner_sea_gods/equipment/dawnflower_sash.json: token not byte-present in corpus token closure: SPELLS:Dawnflower Sash|TIMES=1|CASTERLEVEL=5|Cure Light Wounds|PREDEITY:1,[redacted PI]
+corpus-literal-sweep: MISMATCH data/corpus/inner_sea_gods/equipment/demon_mother_s_mask.json: token not byte-present in corpus token closure: SPELLS:Demon Mother's Mask|TIMES=1|CASTERLEVEL=5|Summon Monster II (Demon Mother's Mask)|PREDEITY:1,[redacted PI]
+corpus-literal-sweep: MISMATCH data/corpus/inner_sea_gods/equipment/father_s_forgehammer.json: token not byte-present in corpus token closure: SPELLS:Father's Forgehammer|TIMES=1|CASTERLEVEL=3|Shield Other|PREDEITY:1,[redacted PI]
+corpus-literal-sweep: MISMATCH data/corpus/inner_sea_gods/equipment/icon_of_the_midwife.json: token not byte-present in corpus token closure: SPELLS:Icon of the Midwife|TIMES=1|CASTERLEVEL=3|Augury|PREDEITY:1,[redacted PI]
+corpus-literal-sweep: MISMATCH data/corpus/inner_sea_gods/equipment/pallid_crystal.json: token not byte-present in corpus token closure: SPELLS:Pallid Crystal|TIMES=1|CASTERLEVEL=3|Death Knell|PREDEITY:1,[redacted PI]
+corpus-literal-sweep: MISMATCH data/corpus/inner_sea_gods/equipment/spellsight_bracer.json: token not byte-present in corpus token closure: SPELLS:Spellsight Bracer|TIMES=1|CASTERLEVEL=5|Detect Magic|PREDEITY:1,[redacted PI]
+corpus-literal-sweep: MISMATCH data/corpus/inner_sea_gods/equipment/stinging_stiletto.json: token not byte-present in corpus token closure: SPELLS:Stinging Stiletto|TIMES=1|CASTERLEVEL=3|Fox's Cunning|PREDEITY:1,[redacted PI]
+corpus-literal-sweep: MISMATCH data/corpus/inner_sea_gods/equipment/windwave_kilt.json: token not byte-present in corpus token closure: SPELLS:Windwave Kilt|TIMES=1|CASTERLEVEL=5|Gaseous Form|PREDEITY:1,[redacted PI]
+corpus-literal-sweep: MISMATCH data/corpus/inner_sea_world_guide/equipment/codex_named_unit_equipment_inner_sea_world_guide_iswg_equip_arms_armor_lst_8.json: token not byte-present in corpus token closure: SPELLS:[redacted PI]|TIMES=1|CASTERLEVEL=20|Fire Shield (warm),16
+corpus-literal-sweep: 17 findings across 17 records
+=====STAGE sheet-rules-check
+  stale on disk: _report.json
+  stale on disk: _tokens.json
+  stale on disk: _vars/v00994c773b8dd46b.json
+  stale on disk: _vars/v1abf7cd29b4081d7.json
+  stale on disk: _vars/v5c590188ce40343d.json
+  stale on disk: _vars/v739d293d006df3dc.json
+  stale on disk: _vars/v834eb5b65b86e91b.json
+  stale on disk: _vars/vb16380cb41aa917c.json
+  stale on disk: adventurers_guide/ability/equipment_wayfinder.json
+  stale on disk: adventurers_guide/equipment/maiden_s_helm.json
+  stale on disk: adventurers_guide/equipment/mantis_blade.json
+  stale on disk: adventurers_guide/equipment/wayfinder.json
+  stale on disk: adventurers_guide/equipment/wayfinder_ebon.json
+  stale on disk: adventurers_guide/equipment/wayfinder_of_hidden_strength.json
+  stale on disk: adventurers_guide/equipment/wayfinder_shining.json
+  stale on disk: adventurers_guide/equipment/wayfinder_vanishing.json
+  stale on disk: adventurers_guide/equipment/zoic_fetish_amphibian.json
+  stale on disk: adventurers_guide/equipment/zoic_fetish_bird.json
+  stale on disk: adventurers_guide/equipment/zoic_fetish_fish.json
+  stale on disk: adventurers_guide/equipment/zoic_fetish_mammal.json
+  stale on disk: adventurers_guide/equipment/zoic_fetish_reptile.json
+  stale on disk: bestiary/race_trait/resistance_to_fire.json
+  stale on disk: book_of_the_damned_volume_2/equipment/amulet_of_the_abyss_lamashtu.json
+  stale on disk: core_rulebook/ability/negative_levels.json
+  stale on disk: core_rulebook/class_feature/sneak_attack.json
+  stale on disk: core_rulebook/equipment/celestial_armor.json
+  stale on disk: core_rulebook/equipment/holy_avenger.json
+  stale on disk: core_rulebook/equipment/winged_shield.json
+  stale on disk: inner_sea_gods/equipment/barbed_pentacle_of_asmodeus.json
+  stale on disk: inner_sea_gods/equipment/droskar_s_guiding_ring.json
+  stale on disk: inner_sea_gods/equipment/shad_gorum_nugget.json
+  stale on disk: inner_sea_world_guide/equipment/shield_of_aroden.json
+  unexpected file on disk: _vars/v98552ab3a6c0e58b.json
+records=49450 converted=49450 refused=0 rules=75528 var_tables=6349 verdict=FAIL problems=33
+
+FAILED_LINES
+NAMED
+test character_hub::tests::discard_filled_container_empty_first_yes_keeps_the_contents ... ok
+test character_hub::tests::discard_filled_container_without_an_answer_changes_nothing ... ok
+test character_hub::tests::drop_container_keeps_its_contents_inside ... ok
+test character_hub::tests::emptied_container_joins_its_stack ... ok
+test character_hub::tests::discard_filled_container_empty_first_no_discards_the_contents ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_weapon_line_prints_the_range_improved_critical_doubles ... ignored, slow
+test print::blocks::print_pf_blocks::print_pf_blocks_weapons_print_as_one_table ... ignored, slow
+test print::blocks::print_pf_blocks::print_pf_blocks_weapons_print_each_attack_the_range_bands_and_the_firearm_lines ... ignored, slow
+test pcgen_import::sheet_rule::convert::firearm_line_tests::firearm_capacity_is_the_most_of_one_load ... ok
+test pcgen_import::sheet_rule::convert::firearm_line_tests::firearm_misfire_reads_the_value_its_special_property_opens_with ... ok
+test rules_core::damage_total::damage_ability_rule_tests::a_composite_bow_rated_over_the_wielders_strength_is_minus_two_to_hit ... ok
+test rules_core::damage_total::damage_ability_rule_tests::a_damage_ability_swap_never_lowers_the_damage ... ok
+test rules_core::damage_total::damage_ability_rule_tests::a_sling_adds_the_wielders_strength_to_damage ... ok
+test rules_core::damage_total::damage_ability_rule_tests::a_composite_bows_rating_caps_the_strength_it_adds_to_damage ... ok
+test rules_core::damage_total::damage_ability_rule_tests::agile_property_adds_dexterity_in_place_of_strength_to_its_weapon ... ok
+test rules_core::damage_total::damage_ability_rule_tests::composite_bow_rating_reads_the_copys_bowstr_line ... ok
+test rules_core::damage_total::damage_ability_rule_tests::a_plain_bow_takes_the_wielders_strength_penalty_on_damage ... ok
+test rules_core::damage_total::damage_ability_rule_tests::an_adaptive_bow_adds_the_wielders_strength_to_damage ... ok
+test rules_core::damage_total::damage_ability_rule_tests::a_swashbucklers_slashing_grace_longsword_reads_its_die_plus_dexterity_and_weapon_training ... ok
+test rules_core::damage_total::damage_ability_rule_tests::crossbow_training_adds_dexterity_to_the_chosen_crossbows_damage ... ok
+test rules_core::damage_total::damage_ability_rule_tests::dervish_dance_adds_dexterity_in_place_of_strength_to_a_scimitar ... ok
+test rules_core::damage_total::damage_ability_rule_tests::every_weapon_has_a_threat_range_row_with_improved_critical_or_keen ... ok
+test rules_core::damage_total::damage_ability_rule_tests::fencing_grace_adds_dexterity_in_place_of_strength_to_a_rapier ... ok
+test rules_core::damage_total::damage_ability_rule_tests::gun_training_adds_dexterity_to_the_chosen_firearms_damage ... ok
+test rules_core::damage_total::damage_ability_rule_tests::finesse_training_puts_dexterity_in_place_of_strength_on_the_chosen_weapon ... ok
+test rules_core::damage_total::damage_ability_rule_tests::improved_critical_doubles_the_threat_range_of_its_chosen_weapon ... ok
+test rules_core::damage_total::damage_ability_rule_tests::keen_doubles_the_threat_range_and_never_stacks_with_improved_critical ... ok
+test rules_core::damage_total::damage_ability_rule_tests::musket_training_adds_dexterity_to_two_handed_firearms ... ok
+test rules_core::damage_total::damage_ability_rule_tests::slashing_grace_adds_dexterity_in_place_of_strength_to_its_chosen_weapon ... ok
+test rules_core::damage_total::damage_ability_rule_tests::starry_grace_adds_dexterity_in_place_of_strength_to_a_starknife ... ok
+test rules_core::damage_total::damage_ability_rule_tests::swashbuckler_weapon_training_doubles_the_threat_range_of_the_weapons_it_reaches ... ok
+test rules_core::damage_total::damage_ability_rule_tests::pistol_training_adds_dexterity_and_its_step_to_one_handed_firearms ... ok
+test rules_core::pilot_compute_corpus::iterative_attack_row_tests::iterative_attacks_follow_the_base_attack_bonus_for_a_corpus_weapon ... ok
+test rules_core::pilot_compute_corpus::iterative_attack_row_tests::iterative_attacks_follow_the_base_attack_bonus_for_a_table_weapon ... ok
+test rules_core::pilot_compute_corpus::range_band_row_tests::range_bands_of_a_projectile_and_a_thrown_table_weapon ... ok
+test rules_core::pilot_compute_corpus::range_band_row_tests::range_bands_of_the_pepperbox_rifle_read_three_attacks_two_less_per_band_and_touch_ac_in_the_first ... ok
+test rules_core::damage_total::damage_ability_rule_tests::a_composite_bow_rated_over_the_wielders_strength_is_minus_two_to_hit ... ok
+test rules_core::damage_total::damage_ability_rule_tests::a_damage_ability_swap_never_lowers_the_damage ... ok
+test rules_core::damage_total::damage_ability_rule_tests::a_sling_adds_the_wielders_strength_to_damage ... ok
+test rules_core::damage_total::damage_ability_rule_tests::agile_property_adds_dexterity_in_place_of_strength_to_its_weapon ... ok
+test rules_core::damage_total::damage_ability_rule_tests::a_composite_bows_rating_caps_the_strength_it_adds_to_damage ... ok
+test rules_core::damage_total::damage_ability_rule_tests::composite_bow_rating_reads_the_copys_bowstr_line ... ok
+test rules_core::damage_total::damage_ability_rule_tests::a_plain_bow_takes_the_wielders_strength_penalty_on_damage ... ok
+test rules_core::damage_total::damage_ability_rule_tests::an_adaptive_bow_adds_the_wielders_strength_to_damage ... ok
+test rules_core::damage_total::damage_ability_rule_tests::a_swashbucklers_slashing_grace_longsword_reads_its_die_plus_dexterity_and_weapon_training ... ok
+test rules_core::damage_total::damage_ability_rule_tests::crossbow_training_adds_dexterity_to_the_chosen_crossbows_damage ... ok
+test rules_core::damage_total::damage_ability_rule_tests::dervish_dance_adds_dexterity_in_place_of_strength_to_a_scimitar ... ok
+test rules_core::damage_total::damage_ability_rule_tests::finesse_training_puts_dexterity_in_place_of_strength_on_the_chosen_weapon ... ok
+test rules_core::damage_total::damage_ability_rule_tests::fencing_grace_adds_dexterity_in_place_of_strength_to_a_rapier ... ok
+test rules_core::damage_total::damage_ability_rule_tests::gun_training_adds_dexterity_to_the_chosen_firearms_damage ... ok
+test rules_core::damage_total::damage_ability_rule_tests::every_weapon_has_a_threat_range_row_with_improved_critical_or_keen ... ok
+test rules_core::damage_total::damage_ability_rule_tests::improved_critical_doubles_the_threat_range_of_its_chosen_weapon ... ok
+test rules_core::damage_total::damage_ability_rule_tests::keen_doubles_the_threat_range_and_never_stacks_with_improved_critical ... ok
+test rules_core::damage_total::damage_ability_rule_tests::musket_training_adds_dexterity_to_two_handed_firearms ... ok
+test rules_core::damage_total::damage_ability_rule_tests::slashing_grace_adds_dexterity_in_place_of_strength_to_its_chosen_weapon ... ok
+test rules_core::damage_total::damage_ability_rule_tests::starry_grace_adds_dexterity_in_place_of_strength_to_a_starknife ... ok
+test rules_core::damage_total::damage_ability_rule_tests::swashbuckler_weapon_training_doubles_the_threat_range_of_the_weapons_it_reaches ... ok
+test rules_core::damage_total::damage_ability_rule_tests::pistol_training_adds_dexterity_and_its_step_to_one_handed_firearms ... ok
+test rules_core::pilot_compute_corpus::iterative_attack_row_tests::iterative_attacks_follow_the_base_attack_bonus_for_a_corpus_weapon ... ok
+test rules_core::pilot_compute_corpus::iterative_attack_row_tests::iterative_attacks_follow_the_base_attack_bonus_for_a_table_weapon ... ok
+test rules_core::pilot_compute_corpus::range_band_row_tests::range_bands_of_a_projectile_and_a_thrown_table_weapon ... ok
+test rules_core::pilot_compute_corpus::range_band_row_tests::range_bands_of_the_pepperbox_rifle_read_three_attacks_two_less_per_band_and_touch_ac_in_the_first ... ok

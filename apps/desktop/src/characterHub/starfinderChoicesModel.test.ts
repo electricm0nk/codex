@@ -12,6 +12,7 @@ import {
   removeGearAt,
   removeModifierAt,
   removeSpell,
+  setClassPick,
   setFeatPick,
   setGearEquipped,
   spellPicksAt,
@@ -35,6 +36,7 @@ function preview(partial: Partial<SfChoicesPreviewDto> = {}): SfChoicesPreviewDt
     feats: [],
     featOptions: [],
     featSlots: [],
+    classSlots: [],
     spellLevels: [],
     gear: [],
     totals: [],
@@ -132,7 +134,36 @@ function testLabelsAndTheTotalsLineAreTheEngines() {
   assertEqual(blocking.map((p) => p.id).join(','), 'sf_loadout.over_budget', 'only the blocking problems block');
 }
 
+function testAClassRaceOrThemePickIsChangedInTheWholeSetTheDialogSends() {
+  const style: SfCreationSlotDto = {
+    slotId: 'core:ability:soldier_class_feature_primary_fighting_style',
+    label: 'Primary Fighting Style',
+    kind: 'option',
+    count: 1,
+    repeatable: false,
+    options: [],
+    defaultOptionId: null,
+    required: false,
+  };
+  const saved: SfChoicesDto = {
+    ...EMPTY_STARFINDER_CHOICES,
+    classPicks: [
+      { slotId: 'core:class:soldier_key', optionId: 'core:ability:str' },
+      { slotId: style.slotId, optionId: 'core:ability:armor_storm' },
+    ],
+  };
+  const changed = setClassPick(saved, style, 0, 'core:ability:blitz');
+  assertEqual(
+    (changed.classPicks ?? []).map((p) => `${p.slotId}=${p.optionId}`).join(','),
+    'core:class:soldier_key=core:ability:str,core:ability:soldier_class_feature_primary_fighting_style=core:ability:blitz',
+    'the slot is replaced; every other saved pick is sent back with it',
+  );
+  assertEqual((setClassPick(saved, style, 0, '').classPicks ?? []).length, 1, 'clearing the slot drops its pick');
+  assertEqual(EMPTY_STARFINDER_CHOICES.classPicks, undefined, 'the creation form and the level-up send none: the saved picks are kept');
+}
+
 testFeatsAreAddedAndRemovedWithTheirOwnPicks();
+testAClassRaceOrThemePickIsChangedInTheWholeSetTheDialogSends();
 testSpellsKnownAreKeptPerClass();
 testGearIsAddedEquippedOrCarriedWithUpgrades();
 testLabelsAndTheTotalsLineAreTheEngines();

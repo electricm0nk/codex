@@ -31,16 +31,24 @@ const harnessTestFiles = readdirSync(harnessLibRoot)
   .sort()
   .map((name) => join(harnessLibRoot, name));
 
-const testFiles = [...collectTestFiles(srcRoot), ...harnessTestFiles];
+// `npm test -- <word>...` runs only the files whose path holds one of the words; a filter that
+// matches no file is a failure, never a silent pass.
+const filters = process.argv.slice(2);
+const testFiles = [...collectTestFiles(srcRoot), ...harnessTestFiles].filter(
+  (file) => filters.length === 0 || filters.some((word) => file.slice(appRoot.length + 1).includes(word)),
+);
 if (testFiles.length === 0) {
-  console.error('No test files found under src/ or scripts/ui-smoke/lib/.');
+  console.error(`No test files found under src/ or scripts/ui-smoke/lib/${filters.length ? ` matching ${filters.join(', ')}` : ''}.`);
   process.exit(1);
 }
 
 const tsxBin = join(appRoot, 'node_modules', '.bin', 'tsx');
 const failures = [];
 for (const file of testFiles) {
-  const result = spawnSync(tsxBin, [file], { stdio: 'inherit', cwd: appRoot });
+  // `development` is the condition the app's bundler resolves with. Without it node takes the editor
+  // dependency's `node` entry files, each a top-level `await import(...)`, and a pending one can end a
+  // test's process with exit code 13 before its assertions run (1 of 300 runs of one file under load).
+  const result = spawnSync(tsxBin, ['--conditions=development', file], { stdio: 'inherit', cwd: appRoot });
   const label = file.slice(appRoot.length + 1);
   if (result.status === 0) {
     console.log(`PASS ${label}`);

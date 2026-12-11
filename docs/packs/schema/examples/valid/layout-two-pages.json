@@ -1,0 +1,96 @@
+{
+  "schema": "layout.schema.json",
+  "instance": {
+    "pages": [
+      {
+        "title": "The Lamplighter",
+        "pieces": [
+          {
+            "piece": "image",
+            "place": {
+              "x": 0,
+              "span": 3
+            },
+            "image": "images/crest.png"
+          },
+          {
+            "piece": "text",
+            "place": {
+              "x": 3,
+              "span": 9
+            },
+            "heading": "Who",
+            "text": "Name, calling and town"
+          },
+          {
+            "piece": "number",
+            "place": {
+              "x": 0,
+              "span": 4
+            },
+            "row": "Grit"
+          },
+          {
+            "piece": "number",
+            "place": {
+              "x": 0,
+              "span": 4,
+              "under": true
+            },
+            "row": "Stamina",
+            "label": "Stamina"
+          },
+          {
+            "piece": "track",
+            "place": {
+              "x": 4,
+              "span": 4
+            },
+            "heading": "Oil",
+            "track": {
+              "kind": "track",
+              "name": "Oil"
+            }
+          },
+          {
+            "piece": "box_group",
+            "place": {
+              "x": 8,
+              "span": 4
+            },
+            "label": "Wounds",
+            "boxes": 5
+          },
+          {
+            "piece": "list",
+            "place": {
+              "x": 0,
+              "span": 12
+            },
+            "heading": "Gear",
+            "kinds": [
+              "item"
+            ],
+            "blank_lines": 3
+          }
+        ]
+      },
+      {
+        "title": "Rules at hand",
+        "pieces": [
+          {
+            "piece": "rule_text",
+            "place": {
+              "x": 0,
+              "span": 12
+            },
+            "record": {
+              "kind": "ability",
+              "name": "Grit"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

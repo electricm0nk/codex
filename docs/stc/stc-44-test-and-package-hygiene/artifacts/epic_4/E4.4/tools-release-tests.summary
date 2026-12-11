@@ -1,0 +1,8 @@
+0 tools/release/test_assert_version_stamp.py
+5 tools/release/test_check_glibc_floor.py
+0 tools/release/test_check_release_manifest.py
+0 tools/release/test_check_release_manifest_against_dev_schema.py
+0 tools/release/test_emit_channel_index.py
+0 tools/release/test_resolve_release_notes.py
+0 tools/release/test_verify_release_consistency.py
+0 tools/release/test_write_release_manifest.py

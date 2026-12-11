@@ -370,7 +370,7 @@ someone who was not there.
     asserts the old figure, landing a red tree with no build error to
     catch it. (Real instance: GE-01's 2026-08-03 fossil-record deletion,
     `fc5f1fab`, compiled fine and passed its own new test, but left
-    `tests/sd26_cache_apg.rs`'s `306`/`305` spell-count assertions
+    `tests/corpus_cache_advanced_players_guide.rs`'s `306`/`305` spell-count assertions
     red — fixed in `92df2c9b`.) Before committing any change that adds or
     removes records, `grep` for the old and new counts across `tests/`,
     `src/`, and `apps/`, the same way any other cycle sweeps a moved

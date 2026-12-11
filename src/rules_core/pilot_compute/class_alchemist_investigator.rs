@@ -1345,6 +1345,7 @@ pub(super) fn unmet_investigator_extract_conditions(
     input: &CharacterInput,
     level: u8,
     ability_modifiers: &AbilityModifiers,
+    base_extracts_per_day: [Option<i16>; 6],
 ) -> Vec<String> {
     let mut unmet = Vec::new();
 
@@ -1380,7 +1381,6 @@ pub(super) fn unmet_investigator_extract_conditions(
         }
     }
 
-    let base_extracts_per_day = investigator_base_extracts_per_day(level);
     for (index, base_count) in base_extracts_per_day.iter().enumerate() {
         let extract_level = (index + 1) as u8;
         let Some(base_count) = base_count else {
@@ -1425,6 +1425,7 @@ pub(super) fn ground_investigator_prepared_extracts(
     input: &CharacterInput,
     level: u8,
     ability_modifiers: &AbilityModifiers,
+    base_extracts_per_day: [Option<i16>; 6],
     explanations: &mut Vec<ComputationExplanation>,
 ) {
     let investigator_spells = |mode: AcquisitionMode| {
@@ -1468,7 +1469,6 @@ pub(super) fn ground_investigator_prepared_extracts(
         ),
     });
 
-    let base_extracts_per_day = investigator_base_extracts_per_day(level);
     for (index, base_count) in base_extracts_per_day.iter().enumerate() {
         let Some(base_count) = base_count else {
             continue;
@@ -1783,29 +1783,40 @@ pub(super) fn ground_or_block_investigator_class_features(
         ),
     });
 
-    // Brief 1 F7: the formula book's size, stated whether or not any formula is recorded yet.
-    ground_formula_book_size(
-        "acg.investigator",
-        "Investigator",
-        level,
-        ability_modifiers.intelligence,
-        investigator_base_extracts_per_day,
-        explanations,
-    );
+    // A held record's `SpellCell` rule (PCGen `BONUS:SPELLCAST`) moves a column; one below 0 casts
+    // nothing. The Psychic Detective template's -10 at every level takes every extract.
+    let cells = class_casting_tables::spell_cell_bonuses(input, "investigator");
+    let mut base_extracts_per_day = investigator_base_extracts_per_day(level);
+    for (index, column) in base_extracts_per_day.iter_mut().enumerate() {
+        *column = column.map(|count| count + cells[index + 1]).filter(|count| *count >= 0);
+    }
+    // An Investigator whose extracts a template takes every column of has no formula book, slots or
+    // preparation to ground or refuse; extracts recorded before the archetype stay recorded, unpoliced.
+    if base_extracts_per_day.iter().any(Option::is_some) {
+        // Brief 1 F7: the formula book's size, stated whether or not any formula is recorded yet.
+        ground_formula_book_size(
+            "acg.investigator",
+            "Investigator",
+            level,
+            ability_modifiers.intelligence,
+            investigator_base_extracts_per_day,
+            explanations,
+        );
 
-    let extract_unmet = unmet_investigator_extract_conditions(input, level, ability_modifiers);
-    if extract_unmet.is_empty() {
-        ground_investigator_prepared_extracts(input, level, ability_modifiers, explanations);
-    } else {
-        diagnostics.push(ComputationDiagnostic {
-            id: "class_spell.acg.investigator.prepared_extracts.unsupported".to_owned(),
-            message: format!(
-                "Investigator remains blocked on its prepared extract / daily preparation / \
-                 extract slot posture burden: {}",
-                extract_unmet.join("; ")
-            ),
-            claim_blocking: true,
-        });
+        let extract_unmet = unmet_investigator_extract_conditions(input, level, ability_modifiers, base_extracts_per_day);
+        if extract_unmet.is_empty() {
+            ground_investigator_prepared_extracts(input, level, ability_modifiers, base_extracts_per_day, explanations);
+        } else {
+            diagnostics.push(ComputationDiagnostic {
+                id: "class_spell.acg.investigator.prepared_extracts.unsupported".to_owned(),
+                message: format!(
+                    "Investigator remains blocked on its prepared extract / daily preparation / \
+                     extract slot posture burden: {}",
+                    extract_unmet.join("; ")
+                ),
+                claim_blocking: true,
+            });
+        }
     }
 
     push_investigator_other_features_deferred_diagnostic(input, level, diagnostics);

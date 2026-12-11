@@ -45,7 +45,7 @@
 //! Str 15's medium maximum read 134 (the *heavy* tier's printed lower
 //! bound) instead of 133 -- which a three-row spot check missed. Every row
 //! is now asserted against the `load.lst`-derived values by
-//! `tests/v06_encumbrance.rs`'s
+//! `tests/encumbrance.rs`'s
 //! `carrying_capacity_thresholds_match_every_row_of_the_real_pcgen_load_lst_table`,
 //! and the light/medium columns are no longer transcribed at all: they are
 //! derived from the one `LOAD:` column, so the error class that produced

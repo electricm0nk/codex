@@ -1,0 +1,7 @@
+    PASS  root-lib  (3220 passed)
+    PASS  root-full  (6900 passed across 16 suites, all 10 tests/*.rs suites executed)
+    PASS  clippy  (root:0 desktop:0 ingest:0 warnings, 0 errors)
+    PASS  test-inventory  (8 selftest cases; ok: 1355 units = 1355 inventory rows)
+    PASS  package-name-guard  (no class rose above the baseline)
+    PASS  doc-links  (0 broken relative links in docs/**/*.md)
+RESULT: PASS

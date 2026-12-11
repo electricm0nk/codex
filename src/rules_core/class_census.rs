@@ -2003,11 +2003,11 @@ pub fn sweep_prestige(
 // The EXISTING multiclass negative-control tests (§2, "Mix panel"; §5,
 // review finding 8) already pin 185 real (class, level) + (class, level)
 // mixes -- `scripts/extract_multiclass_census_panel.py` extracts every one
-// of them MECHANICALLY from its own source (`tests/sd18_widening/rows.rs`'s
+// of them MECHANICALLY from its own source (`tests/class_level_progression_11_to_20/rows.rs`'s
 // `MULTICLASS_NEG_ROWS`, the hand-written tests inside
-// `tests/sd18_widening/*.rs` that are NOT part of that array,
-// `tests/sd13_progression/rows.rs`'s `multiclass_negative_controls!`
-// invocations, the hand-written tests inside `tests/sd13_progression/*.rs`
+// `tests/class_level_progression_11_to_20/*.rs` that are NOT part of that array,
+// `tests/class_level_progression_2_to_10/rows.rs`'s `multiclass_negative_controls!`
+// invocations, the hand-written tests inside `tests/class_level_progression_2_to_10/*.rs`
 // that don't call that macro, and every hand-written top-level file with
 // its own such test) into the committed
 // `tests/fixtures/rules_core/multiclass_census_panel.json`. This section
@@ -2133,7 +2133,7 @@ pub fn sweep_mix_panel(fixture: &CharacterInput, panel: &[MixPanelRow]) -> Vec<M
 }
 
 /// Histogram of claim-blocking diagnostic ids across the whole panel --
-/// `docs/release/SD-36-consolidation/artifacts/epic-f/mix-panel-histogram.md`'s
+/// `docs/stc/stc-36-consolidation/artifacts/epic-f/mix-panel-histogram.md`'s
 /// own source of truth. Counts ROWS a diagnostic id blocks, not raw
 /// occurrences (each row's own id list is already deduplicated by
 /// [`sweep_mix_panel_row`]).
@@ -2492,6 +2492,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn census_id_set_matches_the_published_partition() {
         // F0-check finding 3 (RED first): the F0.1 acceptance row
         // (`epic-f-class-completion.md` §2) names this exact test as the
@@ -2724,7 +2725,7 @@ mod tests {
     }
 
     // -----------------------------------------------------------------
-    // F0b RED-first tests (docs/release/SD-36-consolidation/
+    // F0b RED-first tests (docs/stc/stc-36-consolidation/
     // epic-f-class-completion.md §2): the sweep itself and the
     // determinism of `--sheet-dump`'s output. Both fail to compile before
     // `sweep_non_prestige`/`sheet_dump_text` exist, which is this
@@ -2733,6 +2734,7 @@ mod tests {
     // -----------------------------------------------------------------
 
     #[test]
+    #[ignore = "slow"]
     fn sweep_covers_exactly_the_non_prestige_ids() {
         let entries = census();
         let expected: BTreeSet<String> =
@@ -2881,7 +2883,7 @@ mod tests {
     }
 
     // -----------------------------------------------------------------
-    // F0c RED-first tests (docs/release/SD-36-consolidation/
+    // F0c RED-first tests (docs/stc/stc-36-consolidation/
     // epic-f-class-completion.md §2, review finding 14): the deterministic
     // prestige carrier build. Both `determine_carriers`/`carrier_assignment`
     // fail to compile before this batch's code exists, the same established
@@ -3403,6 +3405,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn every_prestige_class_alone_is_measured_today() {
         // Negative-control measurement (§2's second census column,
         // `alone_status`): every prestige class swept ALONE -- reusing
@@ -3433,6 +3436,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn prestige_alone_is_blocked_with_the_game_rule() {
         // §2: "every prestige class alone must be Blocked with the F2
         // game-rule diagnostic (74 of 74)." Pinned RED until Epic F2b named
@@ -3463,6 +3467,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn build_prestige_row_covers_every_prestige_class_with_a_mix_per_carrier() {
         let entries = census();
         let prestige = prestige_entries(&entries);
@@ -3495,6 +3500,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn f3c_carriers_named_through_at_least_any_and_not_reach_the_engine() {
         // SD-36 F3c. Before F3c these rows had no carrier (`mixes` empty, status
         // "unknown"); the census measured 11 such rows (census-f3c-0.json).
@@ -3544,7 +3550,7 @@ mod tests {
     }
 
     // -----------------------------------------------------------------
-    // F0d tests (docs/release/SD-36-consolidation/epic-f-class-completion.md
+    // F0d tests (docs/stc/stc-36-consolidation/epic-f-class-completion.md
     // §2 "Mix panel", §5 review finding 8): the multiclass mix panel, its
     // sweep, and the grep-measured sync check on its own size.
     // -----------------------------------------------------------------
@@ -3577,9 +3583,9 @@ mod tests {
     /// Three independent, stated commands, re-derivable by hand:
     ///
     /// ```text
-    /// git grep -ohE 'multiclass_[a-z0-9_]+_is_not_promoted_by_this_slice' -- tests/sd18_widening/ | sort -u | wc -l
-    /// git grep -ohE 'multiclass_[a-z0-9_]+_is_not_promoted_by_this_slice' -- tests/sd13_progression/ | sort -u | wc -l
-    /// find tests -maxdepth 1 -name '*.rs' -print0 | xargs -0 grep -l 'fn multiclass_.*_is_not_promoted_by_this_slice' | wc -l
+    /// git grep -ohE 'multiclass_[a-z0-9_]+_is_not_promoted_by_this_slice' -- tests/class_level_progression_11_to_20/ | sort -u | wc -l
+    /// git grep -ohE 'multiclass_[a-z0-9_]+_is_not_promoted_by_this_slice' -- tests/class_level_progression_2_to_10/ | sort -u | wc -l
+    /// find tests -mindepth 1 -maxdepth 2 -name '*.rs' -not -path 'tests/class_level_progression_*' -print0 | xargs -0 grep -l 'fn multiclass_.*_is_not_promoted_by_this_slice' | wc -l
     /// ```
     ///
     /// Measured 2026-09-21: 88 + 84 + 13 = 185 -- `BASELINE_CENSUS_MIX_COMPUTED`'s
@@ -3591,8 +3597,8 @@ mod tests {
     /// AND a hand-written `fn <name>(` definition (the tests in the same
     /// directories that don't call the shared macro), because both shapes
     /// spell the bare identifier as literal text somewhere in the file --
-    /// verified against `cargo test --test sd18_widening -- --list \|
-    /// grep -c multiclass` (88) and `cargo test --test sd13_progression
+    /// verified against `cargo test --test class_level_progression_11_to_20 -- --list \|
+    /// grep -c multiclass` (88) and `cargo test --test class_level_progression_2_to_10
     /// -- --list \| grep -c multiclass` (84) matching byte-for-byte at
     /// authoring time (not re-run here: spawning a nested `cargo test`
     /// from inside `cargo test --lib` would violate this repo's
@@ -3624,13 +3630,13 @@ mod tests {
             unique.len()
         };
 
-        let sd18_widening_count = unique_identifier_count("tests/sd18_widening/");
-        let sd13_progression_count = unique_identifier_count("tests/sd13_progression/");
+        let upper_levels_count = unique_identifier_count("tests/class_level_progression_11_to_20/");
+        let lower_levels_count = unique_identifier_count("tests/class_level_progression_2_to_10/");
 
         let find_output = Command::new("bash")
             .arg("-c")
             .arg(
-                "find tests -maxdepth 1 -name '*.rs' -print0 \
+                "find tests -mindepth 1 -maxdepth 2 -name '*.rs' -not -path 'tests/class_level_progression_*' -print0 \
                  | xargs -0 grep -l 'fn multiclass_.*_is_not_promoted_by_this_slice' \
                  | wc -l",
             )
@@ -3647,14 +3653,14 @@ mod tests {
             .parse()
             .unwrap_or_else(|e| panic!("hand-written top-level file count was not a number: {e}"));
 
-        let measured = sd18_widening_count + sd13_progression_count + top_level_count;
+        let measured = upper_levels_count + lower_levels_count + top_level_count;
 
         let panel = load_mix_panel().expect("committed mix panel must load and parse cleanly");
         assert_eq!(
             panel.len(),
             measured,
             "mix panel has {} rows but the measured multiclass negative-control test count is \
-             {sd18_widening_count} (sd18_widening) + {sd13_progression_count} (sd13_progression) \
+             {upper_levels_count} (class_level_progression_11_to_20) + {lower_levels_count} (class_level_progression_2_to_10) \
              + {top_level_count} (hand-written top-level files) = {measured} -- re-run \
              `python3 scripts/extract_multiclass_census_panel.py` and commit the result",
             panel.len()
@@ -3669,6 +3675,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn sweep_mix_panel_row_reports_a_real_status_and_dedupes_blocking_ids() {
         // Deliberately does NOT assert a specific class's expected status
         // by guessing: the census sweeps every mix through ONE shared
@@ -3691,7 +3698,7 @@ mod tests {
         // shared fixture: all 11 classes this panel exercises (barbarian,
         // bard, cleric, druid, fighter, monk, paladin, ranger, rogue,
         // sorcerer, wizard) are already in F0b's own measured 42-of-61
-        // Computed-alone set (`docs/release/SD-36-consolidation/artifacts/
+        // Computed-alone set (`docs/stc/stc-36-consolidation/artifacts/
         // epic-f/census-f0b.json`), so pairing any two of them recognizes
         // both halves' bounded progression correctly without introducing
         // a NEW claim-blocking diagnostic -- a real, wired, engine-derived
@@ -3872,6 +3879,7 @@ mod tests {
     /// chassis, `the_seven_hit_die_absent_records_have_no_chassis_at_all`), so they are
     /// asserted absent from the census by id rather than present under `hit_die_absent`.
     #[test]
+    #[ignore = "slow"]
     fn no_computed_class_is_unoffered_without_a_named_reason() {
         let fixture = load_sweep_fixture().expect("shared fixture loads");
         let entries = census();

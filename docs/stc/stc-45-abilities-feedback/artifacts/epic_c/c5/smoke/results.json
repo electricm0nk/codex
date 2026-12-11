@@ -1,0 +1,44 @@
+[
+  {
+    "id": "campaign-create",
+    "status": "green",
+    "screenshot": "/home/ubuntu/workspace/repos/codex/.worktrees/stc45-main/docs/stc/stc-45-abilities-feedback/artifacts/epic_c/c5/smoke/campaign-create.png",
+    "rendered_excerpt": "☰ Menu\nEdit campaign\nHelp\nBack\n/tmp/codex-ui-smoke-stc45-c5-8CR4uX/data/Smoke Campaign\nMove campaign folder…\nCampaign name\n\nCampaign rule set\n\nCampaign description\n\n\n\nBlock type\n\n\n\n\n\nCampaign members (1)\n×\n+ Add member\nSave\n",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-c5-8CR4uX/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [],
+      "deleted": [],
+      "leftover": [],
+      "errors": {}
+    }
+  },
+  {
+    "id": "campaign-map-pin",
+    "status": "green",
+    "screenshot": "/home/ubuntu/workspace/repos/codex/.worktrees/stc45-main/docs/stc/stc-45-abilities-feedback/artifacts/epic_c/c5/smoke/campaign-map-pin.png",
+    "rendered_excerpt": "☰ Menu\n✕\nMap Campaign — Pathfinder 1e\nHelp\nCHARACTERS (0)\n\nNo characters yet. A character joins from its sheet's Campaign dialog, which copies it into this folder's Characters/.\n\nParty Resources\nAdventure Log\nMaps\nWiki\nAdd map…\n128x128@2x1 pin\n1\nIronforge → [[Ironforge]] Open Delete\n\n\n\nBlock type\n\n\n\n\n\n\n\nThe files in /tmp/codex-ui-smoke-stc45-c5-8CR4uX/data/Map Campaign. Open the folder in Obsidian",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-c5-8CR4uX/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [],
+      "deleted": [],
+      "leftover": [],
+      "errors": {}
+    }
+  },
+  {
+    "id": "campaign-wiki-page-type-save-reopen",
+    "status": "green",
+    "screenshot": "/home/ubuntu/workspace/repos/codex/.worktrees/stc45-main/docs/stc/stc-45-abilities-feedback/artifacts/epic_c/c5/smoke/campaign-wiki-page-type-save-reopen.png",
+    "rendered_excerpt": "☰ Menu\n✕\nTyping Campaign — Pathfinder 1e\nHelp\nCHARACTERS (0)\n\nNo characters yet. A character joins from its sheet's Campaign dialog, which copies it into this folder's Characters/.\n\nParty Resources\nAdventure Log\nMaps\nWiki\nSearch\n+ Page\n+ Folder\nRename\nDelete\n▸ Wiki/ (1)\nLantern Quay\n▸ Factions/ (0)\n▸ Items/ (0)\n▸ NPCs/ (0)\n▸ Places/ (0)\nWiki/Lantern Quay.md\n\n\n\n\nBlock type\n\n\n\n\n\nLantern Quay\n\nThe fe",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-c5-8CR4uX/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [],
+      "deleted": [],
+      "leftover": [],
+      "errors": {}
+    }
+  }
+]

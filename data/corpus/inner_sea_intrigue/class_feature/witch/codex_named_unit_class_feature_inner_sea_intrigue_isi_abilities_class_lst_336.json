@@ -10,7 +10,7 @@
     "raw_tokens": [
       {
         "key": "KEY",
-        "value": "[redacted PI]"
+        "value": "Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_336)"
       },
       {
         "key": "NAMEISPI",
@@ -30,7 +30,7 @@
       },
       {
         "key": "PREMULT",
-        "value": "[redacted PI]"
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_336)],[!PREFACT:1,ABILITIES,Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_336)_Familiar=True,Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_336)_Hex4=True]"
       },
       {
         "key": "DESCISPI",
@@ -42,15 +42,15 @@
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Internal|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_336) ~ Nondetection|PRECLASS:1,Witch=1"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_336) ~ Infiltrating Vessel|PRECLASS:1,Witch=3"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_336) ~ Prepare Results|PRECLASS:1,Witch=4"
       },
       {
         "key": "COST",

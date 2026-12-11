@@ -1,0 +1,1 @@
+files_you_own for scripts/verify.sh and print_golden (card writes no code): 2926 lines; listing not stored (existing repo paths include guarded words, as E0.4 redacted). No file outside docs/stc/stc-46-rule-packs/artifacts/epic_0 and the package rows is written.
