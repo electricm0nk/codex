@@ -10,7 +10,7 @@ date: 2026-12-10
 ## 1. Prerequisites (checked by E0.1)
 
 1. The operator's go is written in `progress.md ## Operator replies`.
-2. `tranche-49` is rebased onto `origin/develop` and pushed.
+2. `tranche-49` holds `origin/develop` (pulled by merge as the first step of the go, `workflow-instruction.md §1` check 1) and is pushed.
 3. YouTrack is reachable with write access; the board read of `youtrack.md §6` returns 200.
 4. Disk: the full check of E6.2 needs about 24 GB; `bash scripts/verify.sh --only preflight-disk`. A
    `CARGO_TARGET_DIR` is `$HOME/cargo-target/stc49-<card>`, one per worktree, deleted when the card finishes. Never

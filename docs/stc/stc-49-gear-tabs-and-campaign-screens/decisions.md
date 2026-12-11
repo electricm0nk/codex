@@ -164,3 +164,9 @@ build screen. **(lead)** Saved pack characters show in the home screen Load list
 from there. **(lead)** Close before the save asks first ("Close and lose this character?"); no draft is kept. The
 operator was asked both points and answered only the package; these two are the lead's picks. Frontend files only: the
 list, load and save commands exist. The cause was read from the code at `2d30b76c08`; the app was not run.
+
+**D-30. The first step of a go is a pull from `develop` (operator, 2026-12-11).** *"let's make step 1 of a go command
+to do a pull from the develop branch to the worktree."* Before any other launch check and before any card, the lead
+brings `origin/develop` into the `tranche-49` worktree. **(lead)** By merge, not rebase: the same command is then safe
+at a resume, when the branch is already on origin and a rebase would need a forced push, which is never allowed. A
+conflict stops the launch.

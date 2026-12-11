@@ -91,3 +91,4 @@ Each is marked **(lead)** in `decisions.md`. None changes a ruling; each fills a
 | 14 | Three lanes at once; the full check once at the end | D-23 |
 | 15 | Saved rule-pack characters show in the home screen Load list (not behind the pack tile) | D-29 |
 | 16 | Close on the pack build screen asks first; no draft is kept | D-29 |
+| 17 | The pull from `develop` at go is a merge, not a rebase | D-30 |

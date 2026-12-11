@@ -19,8 +19,8 @@ Each line prints its expected output. Paste the output in the receipt.
 
 | # | Check | Expected |
 |---|---|---|
-| 1 | `grep -c 'Operator replies' docs/stc/stc-49-gear-tabs-and-campaign-screens/progress.md` then read the section | a written "go" from the operator |
-| 2 | `git fetch origin && git rebase origin/develop` on `tranche-49`; `git rev-parse --abbrev-ref HEAD` | branch `tranche-49`; rebase clean |
+| 1 | **First step of every go (operator, 2026-12-11; `decisions.md` D-30).** In the `tranche-49` worktree: `git status --porcelain \| wc -l`, then `git fetch origin && git merge --no-edit origin/develop`; `git rev-parse --abbrev-ref HEAD`; `git merge-base --is-ancestor origin/develop HEAD; echo $?` | `0` before the pull; branch `tranche-49`; merge clean; `0` (develop is inside the branch). A conflict stops the launch: the lead reports it and dispatches nothing |
+| 2 | `grep -c 'Operator replies' docs/stc/stc-49-gear-tabs-and-campaign-screens/progress.md` then read the section | a written "go" from the operator |
 | 3 | `git status --porcelain \| wc -l` and `git worktree list` | `0`; no `stc49-*` worktree yet, or only known ones |
 | 4 | `git push -u origin tranche-49` (first launch only) | branch exists on origin |
 | 5 | the overlap command of `risks-and-open-questions.md §4` | the list in that table, or the difference written down |
