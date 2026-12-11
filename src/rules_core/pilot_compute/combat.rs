@@ -1253,6 +1253,9 @@ pub(super) fn compute_combat_baseline(
     // activation-gated: it is always on for a Brawler (subject to the
     // provably-vacuous light-armor precondition -- see
     // `apply_brawler_ac_bonus_to_combat_baseline`'s own doc comment).
+    // The class features' bonuses to Armor Class (Brawler AC Bonus among them), one shared list both
+    // combat paths read (`class_armor_class_bonuses`).
+    let class_armor_class_bonuses = class_armor_class_bonuses(input, ability_modifiers);
     let brawler_ac_bonus_value = apply_brawler_ac_bonus_to_combat_baseline(input);
     // v0.6 alpha swarm, risks item 8 (Alchemist Mutagen closure): Mutagen's
     // natural armor bonus applies here too -- class-ownership-gated by
@@ -1382,7 +1385,9 @@ pub(super) fn compute_combat_baseline(
     armor_class_parts.add(ArmorClassPart::Misc, "Barbarian Rage penalty", rage_armor_class_penalty);
     armor_class_parts.add(ArmorClassPart::Misc, "Skald Inspired Rage penalty", inspired_rage_armor_class_penalty);
     armor_class_parts.add(ArmorClassPart::Misc, "Bloodrager Bloodrage penalty", bloodrage_armor_class_penalty);
-    armor_class_parts.add(ArmorClassPart::Dodge, "Brawler AC Bonus (dodge)", brawler_ac_bonus_value);
+    for bonus in &class_armor_class_bonuses {
+        armor_class_parts.add(bonus.part, bonus.words.clone(), bonus.value);
+    }
     armor_class_parts.add(ArmorClassPart::Misc, "Inquisitor Protection judgment sacred/profane bonus", protection_judgment_ac_bonus);
     armor_class_parts.add(ArmorClassPart::Misc, "Oracle Nature's Whispers Charisma-for-Dexterity substitution", natures_whispers_ac_bonus);
     armor_class_parts.add(ArmorClassPart::Misc, "Cavalier Challenge penalty", challenge_armor_class_penalty);
@@ -1485,23 +1490,14 @@ pub(super) fn compute_combat_baseline(
     //     Resistances, ARG Armor of the Pit), Inquisitor Protection judgment's
     //     sacred/profane bonus, every Rage / Inspired Rage / Bloodrage /
     //     Challenge PENALTY (a penalty is never forgiven by being caught
-    //     unprepared), and Brawler's AC Bonus.
+    //     unprepared), and Shifter Defensive Instinct (not a dodge bonus).
     //
-    // Brawler's AC Bonus is the one term whose reason has to be written down.
-    // It IS a dodge bonus (`ground_brawler_ac_bonus_and_defer_the_rest` says so
-    // from the corpus formula), but its own rule text carves itself out of the
-    // general dodge rule: "These bonuses to AC apply even against touch attacks
-    // or when the [character] is flat-footed." The ACG Brawler record in this
-    // repo is `completeness: chassis_only` and carries no DESC, but that exact
-    // sentence is in-corpus verbatim for the identical mechanic at
-    // `data/corpus/pathfinder_unchained/class_feature/monk_unchained_class/`
-    // `unchained_monk_ac_bonus.json` -- and this engine ALREADY implements its
-    // first clause, by leaving `brawler_ac_bonus_value` out of
-    // `excluded_from_touch` above. Denying it here would obey one half of one
-    // sentence and not the other.
+    // Brawler's AC Bonus is a dodge bonus. Its record text ("adds ... AC as a dodge bonus ... If a
+    // brawler is helpless or immobilized, she loses this bonus") names no flat-footed exception, so
+    // it is denied with every other class dodge bonus (`class_armor_class_bonuses`).
     //
-    // The six other dodge-typed magnitudes this file grounds -- Dwarf
-    // Defensive Training, Slayer/Investigator Trap Sense, Swashbuckler Nimble,
+    // The other dodge-typed magnitudes this file grounds -- Dwarf
+    // Defensive Training, Slayer/Investigator Trap Sense,
     // Dodging Panache and Dizzying Defense, and Bard Inspire Heroics -- are
     // deliberately NOT subtracted, because none of them is ADDED. Each is an
     // explanation-only recognition record and none appears in the `armor_class`
@@ -1513,7 +1509,9 @@ pub(super) fn compute_combat_baseline(
     // `dodge_armor_class_bonus`: a future feat-derived dodge bonus must leave
     // flat-footed AC on both twins at once, and re-listing is how one twin
     // drifts -- the same reason `excluded_from_touch` reads its accessor.
-    let dodge_typed_armor_class_bonuses = feat_contributions.denied_to_flat_footed_armor_class();
+    // The class dodge bonuses are denied too.
+    let dodge_typed_armor_class_bonuses = feat_contributions.denied_to_flat_footed_armor_class()
+        + class_armor_class_bonuses.iter().filter(|bonus| !bonus.kept_when_flat_footed).map(|bonus| bonus.value).sum::<i16>();
     let flat_footed_armor_class_total = flat_footed_armor_class(
         armor_class,
         dexterity_bonus_denied_when_flat_footed,
@@ -1533,26 +1531,28 @@ pub(super) fn compute_combat_baseline(
              to Armor Class also denies you dodge bonuses\"). The {armor_words} \
              (+{armor_bonus}), the {size_label} size modifier \
              ({size_armor_class_modifier:+}), every natural armor and sacred/profane bonus, \
-             every penalty, and Brawler's AC Bonus (+{brawler_ac_bonus_value}, whose own rule \
-             text applies it even when flat-footed) are all retained = \
+             every penalty and Shifter Defensive Instinct are all retained; a class dodge \
+             bonus (Brawler AC Bonus +{brawler_ac_bonus_value} among them) is denied = \
              {flat_footed_armor_class_total}"
         ),
     });
 
+    let class_maneuver_bonus = class_combat_maneuver_bonus(input);
     let combat_maneuver_bonus_total = combat_maneuver_bonus(
         base_attack_bonus,
         strength_modifier,
         dexterity_modifier,
         size.category,
         size.special,
-    );
+    ) + class_maneuver_bonus;
     explanations.push(ComputationExplanation {
         id: "combat.combat_maneuver_bonus".to_owned(),
         value: combat_maneuver_bonus_total,
         detail: format!(
             "Combat Maneuver Bonus: {class_label} base attack bonus (+{base_attack_bonus}) + \
              Strength modifier (+{strength_modifier}) + {size_label} special size modifier \
-             ({:+}) = {combat_maneuver_bonus_total}. The special size modifier runs OPPOSITE to \
+             ({:+}) + class terms (+{class_maneuver_bonus}, Monk Maneuver Training) = \
+             {combat_maneuver_bonus_total}. The special size modifier runs OPPOSITE to \
              Table 8-1's Armor Class column: being smaller makes a creature worse at combat \
              maneuvers, not better. No Improved/Greater maneuver feat or size-changing effect is \
              modelled by this engine, so none is summed here",
@@ -1560,12 +1560,13 @@ pub(super) fn compute_combat_baseline(
         ),
     });
 
+    let armor_class_bonuses_on_cmd = armor_class_bonuses_to_cmd(input, ability_modifiers);
     let combat_maneuver_defense_total = combat_maneuver_defense(
         base_attack_bonus,
         strength_modifier,
         dexterity_modifier,
         size.special,
-    );
+    ) + armor_class_bonuses_on_cmd;
     explanations.push(ComputationExplanation {
         id: "defense.combat_maneuver_defense".to_owned(),
         value: combat_maneuver_defense_total,
@@ -1573,10 +1574,8 @@ pub(super) fn compute_combat_baseline(
             "Combat Maneuver Defense: base {COMBAT_MANEUVER_DEFENSE_BASE} + {class_label} base \
              attack bonus (+{base_attack_bonus}) + Strength modifier (+{strength_modifier}) + \
              Dexterity modifier (+{dexterity_modifier}) + {size_label} special size modifier \
-             ({:+}) = {combat_maneuver_defense_total}. These are exactly the terms PF1's published \
-             CMD formula prints; the deflection/dodge/insight/luck/morale/profane/sacred bonuses \
-             to Armor Class that also apply to CMD in real PF1 are NOT folded in here yet, and \
-             are named rather than silently implied",
+             ({:+}) + the dodge and class bonuses to Armor Class CMD also takes \
+             (+{armor_class_bonuses_on_cmd}, CRB \"Combat Maneuver Defense\") = {combat_maneuver_defense_total}",
             size.special
         ),
     });
